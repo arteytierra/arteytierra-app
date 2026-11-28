@@ -21,22 +21,24 @@ const TEMAS = [
 ];
 
 const INCLUYE = [
-  { icon: '📹', text: '45–60 min video call' },
-  { icon: '📄', text: 'Summary with key points and resources' },
-  { icon: '💬', text: 'Follow-up questions by WhatsApp (48 h after the session)' },
+  { icon: '📹', text: 'One-hour video call' },
+  { icon: '📄', text: 'Written report: what we worked on and the next steps' },
+  { icon: '💬', text: 'Follow-up questions by WhatsApp' },
 ];
 
+/* Las dos opciones son las del castellano, y no hay una tercera: durante meses
+   esta página y la francesa vendieron un «acompañamiento de proyecto» de USD 40
+   por sesión que el sitio en castellano no ofrece. */
 const PRECIOS = [
-  { tipo: 'Single consultation', precio: 'USD 30', desc: '45 min · one specific topic' },
-  { tipo: 'Extended consultation', precio: 'USD 60', desc: '90 min · integral project review', featured: true },
-  { tipo: 'Project accompaniment', precio: 'USD 40 / session', desc: 'Monthly package · 4 sessions' },
+  { tipo: 'Specific consultation', precio: 'USD 30', desc: '1 hour · one specific topic' },
+  { tipo: 'Full diagnosis', precio: 'USD 60', desc: '1 hour · the whole project reviewed', featured: true },
 ];
 
 const PASOS = [
   { n: '01', title: 'Book your session', desc: 'Write to us on WhatsApp with your topic and available times.' },
   { n: '02', title: 'Fill in the form', desc: 'We send you a brief questionnaire to get the most out of the session.' },
   { n: '03', title: 'Video call', desc: 'We meet by video call (Google Meet or Zoom) at your confirmed time.' },
-  { n: '04', title: 'Summary + follow-up', desc: 'You receive a written summary within 24 hours and can follow up for 48 hours.' },
+  { n: '04', title: 'Report + follow-up', desc: 'You receive a written report with what we worked on and the next steps, and you can follow up by WhatsApp.' },
 ];
 
 export default function AsesoriasEnPage() {
@@ -104,7 +106,7 @@ export default function AsesoriasEnPage() {
               <p className="text-xs font-sans font-bold uppercase tracking-widest text-clay-700 mb-4">Investment</p>
               <h2 className="font-display text-4xl md:text-5xl text-ink-950">Rates.</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-3xl mb-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-2xl mb-10">
               {PRECIOS.map(p => (
                 <div key={p.tipo} className={`p-8 ${p.featured ? 'bg-clay-700' : 'bg-bone-50'}`}>
                   {p.featured && <span className="text-xs font-sans font-bold text-ink-950 bg-bone-50 px-2 py-1 inline-block mb-4">RECOMMENDED</span>}
@@ -165,7 +167,7 @@ export default function AsesoriasEnPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

@@ -11,6 +11,10 @@ interface FooterProps {
   tagline?: string;
   columns?: FooterColumn[];
   social?: { instagram?: string; whatsapp?: string; email?: string };
+  /** La línea legal, en el idioma de la página. El año y la marca los pone el pie. */
+  derechos?: string;
+  /** La firma del final, en el idioma de la página. */
+  hecho?: string;
   className?: string;
   LinkComponent?: React.ElementType;
 }
@@ -20,6 +24,8 @@ export function Footer({
   tagline = 'Educación regenerativa y diseño del territorio.',
   columns = [],
   social,
+  derechos = 'Todos los derechos reservados.',
+  hecho = 'Hecho con tierra, agua y código.',
   className,
   LinkComponent = 'a',
 }: FooterProps) {
@@ -75,8 +81,8 @@ export function Footer({
 
       <div className="border-t border-bone-100/10">
         <div className="mx-auto max-w-wide px-6 md:px-10 py-8 flex flex-col md:flex-row gap-3 justify-between text-xs text-bone-100/55">
-          <p>© {new Date().getFullYear()} {brand} · Tay Pichín. Todos los derechos reservados.</p>
-          <p>Hecho con tierra, agua y código.</p>
+          <p>© {new Date().getFullYear()} {brand} · Tay Pichín. {derechos}</p>
+          <p>{hecho}</p>
         </div>
       </div>
     </footer>

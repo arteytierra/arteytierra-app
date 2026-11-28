@@ -70,7 +70,7 @@ export default function ContactoEnPage() {
               {status === 'ok' ? (
                 <div className="bg-moss-700/10 border border-moss-700/30 p-8">
                   <p className="font-display text-2xl text-ink-950 mb-2">Message sent!</p>
-                  <p className="font-sans text-sm text-ink-700">We will reply within 24–48 hours. Thank you for writing.</p>
+                  <p className="font-sans text-sm text-ink-700">We usually reply within 24 hours. Thank you for writing.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -186,7 +186,7 @@ export default function ContactoEnPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

@@ -25,7 +25,7 @@ export default async function EbooksEnPage() {
         </Container>
       </Section>
       <Section tone="bone"><Container><ProductGrid products={products} /></Container></Section>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

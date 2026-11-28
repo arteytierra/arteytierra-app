@@ -254,7 +254,7 @@ export default function NosotrosFrPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

@@ -100,7 +100,7 @@ export default function ArteYTierraFrPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

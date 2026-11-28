@@ -262,7 +262,7 @@ export default function EnHomePage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

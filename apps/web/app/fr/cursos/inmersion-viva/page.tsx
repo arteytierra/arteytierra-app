@@ -36,7 +36,7 @@ export default function InmersionVivaFrPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <InmersionVivaTranslated course={course} t={t} locale="fr" base="/fr" whatsapp={whatsapp} />
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

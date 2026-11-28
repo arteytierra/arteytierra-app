@@ -207,7 +207,7 @@ export default function HospedajeFrPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

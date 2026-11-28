@@ -217,7 +217,7 @@ export default function DisenoDEsFrPage() {
           </Link>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

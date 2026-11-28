@@ -126,7 +126,7 @@ export default function AlquimiaNaturalFrPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

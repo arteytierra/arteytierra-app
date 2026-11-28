@@ -84,15 +84,18 @@ export default function NosotrosEnPage() {
             <div>
               <p className="text-xs font-sans font-bold uppercase tracking-widest text-clay-500 mb-4">Founder</p>
               <h2 className="font-display text-4xl text-bone-50 mb-2">Jonatan Palma</h2>
-              <p className="font-sans text-sm text-clay-300 italic mb-6">Bioarchitect · Permaculture Designer · Educator</p>
+              <p className="font-sans text-sm text-clay-300 italic mb-6">Director · Designer · Facilitator</p>
+              {/* La misma biografía que la ficha en castellano. Acá decía que
+                  había estudiado arquitectura y que había cofundado Tay Pichín:
+                  es un diseñador empírico y es el fundador. */}
               <p className="font-sans text-base text-bone-200 leading-relaxed mb-4">
-                Born in the city, called by the land. Jonatan studied architecture and then undertook a long journey through natural building, permaculture and sustainable design — learning by doing on real building sites across Latin America and Europe.
+                Natural builder and self-taught designer since 2010, specialising in earth construction, bioclimatic design and dowsing. He trained alongside Jorge Belanko, Gernot Minke, Marco Arestra and Daniel Smite.
               </p>
               <p className="font-sans text-base text-bone-200 leading-relaxed mb-4">
-                He co-founded Tay Pichín as a living laboratory: a space where the community learns, builds and inhabits — integrating bioarchitecture, agroecology and water design.
+                He founded Arte y Tierra and the Tay Pichín EcoSchool, a living laboratory where the community learns, builds and inhabits — integrating bioarchitecture, agroecology and water design.
               </p>
               <p className="font-sans text-base text-bone-200 leading-relaxed">
-                He has given training and workshops in 7 countries, touching the lives of over 10,000 people through direct and online education.
+                Fifteen years of work with the land, in Argentina, Colombia and across Latin America, teaching on real building sites.
               </p>
             </div>
           </div>
@@ -120,11 +123,14 @@ export default function NosotrosEnPage() {
         {/* STATS */}
         <section className="bg-clay-700 py-14 px-6">
           <div className="max-w-editorial mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {/* Las mismas cuatro cifras que el castellano y el francés. Acá decía
+                «+10k personas alcanzadas» y «+150 talleres» —veinte veces la
+                cifra pública— y se comía los quince años de trayectoria. */}
             {[
-              { n: '+10k', label: 'people reached' },
               { n: '+40',  label: 'projects built' },
-              { n: '+150', label: 'workshops given' },
+              { n: '15',   label: 'years of practice' },
               { n: '7',    label: 'countries' },
+              { n: '+500', label: 'people trained' },
             ].map(s => (
               <div key={s.n}>
                 <div className="font-display text-5xl md:text-6xl text-bone-50">{s.n}</div>
@@ -209,7 +215,7 @@ export default function NosotrosEnPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

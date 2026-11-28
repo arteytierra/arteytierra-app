@@ -126,7 +126,7 @@ export default function AlquimiaNaturalEnPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

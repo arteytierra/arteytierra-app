@@ -23,14 +23,16 @@ const TOPICS = [
 
 const INCLUYE = [
   { icon: '📹', title: 'Visioconférence 1 heure', desc: 'Séance en direct via Google Meet. Nous travaillons votre situation spécifique en profondeur.' },
-  { icon: '📄', title: 'Rapport écrit', desc: 'Document reprenant tout ce qui a été travaillé en séance : recommandations, étapes à suivre et ressources spécifiques pour votre projet. Livré sous 3 jours ouvrés.' },
+  { icon: '📄', title: 'Rapport écrit', desc: 'Document reprenant tout ce qui a été travaillé en séance : recommandations, étapes à suivre et ressources spécifiques pour votre projet.' },
   { icon: '🌍', title: '100% à distance', desc: 'Depuis n\'importe quel endroit dans le monde. Nous coordonnons le fuseau horaire, la langue et le format.' },
 ];
 
+/* Les deux options sont celles du castillan, et il n'y en a pas de troisième :
+   pendant des mois cette page et l'anglaise ont vendu un « suivi de projet »
+   à USD 40 la séance que le site en castillan ne propose pas. */
 const PRECIOS = [
   { title: 'Consultation 1 sujet', price: 'USD 30', desc: '1 heure · 1 thème central · Rapport écrit', featured: false },
   { title: 'Consultation intégrale', price: 'USD 60', desc: '1 heure · thèmes multiples · Rapport complet', featured: true },
-  { title: 'Suivi de projet', price: 'USD 40 / séance', desc: 'Accompagnement régulier de votre projet en cours', featured: false },
 ];
 
 export default function AsesoriasFrPage() {
@@ -124,7 +126,7 @@ export default function AsesoriasFrPage() {
                 Investissement.
               </h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
               {PRECIOS.map(p => (
                 <div key={p.title} className={`p-8 flex flex-col gap-4 text-center ${p.featured ? 'bg-clay-700 text-bone-50' : 'bg-bone-50'}`}>
                   {p.featured && <span className="text-xs font-sans font-bold uppercase tracking-widest text-ink-950 bg-bone-50 px-3 py-1 self-center">Recommandé</span>}
@@ -172,7 +174,7 @@ export default function AsesoriasFrPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

@@ -1,8 +1,16 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { getCourse } from '@/lib/courses/data';
+import { precioParaMostrar } from '@/lib/courses/formato';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
+
+/* El precio sale del catálogo: estaba escrito a mano dos veces en esta
+   página, y el pago en tres cuotas que ofrecía no existe —el castellano dice
+   «Pago único». */
+const MTMC = getCourse('mi-tierra-mi-casa')!;
+const MTMC_PRECIO = MTMC.opciones[0] ? precioParaMostrar(MTMC.opciones[0], 'en') : '';
 
 export const metadata: Metadata = {
   title: 'Mi Tierra Mi Casa — Online Natural Building Course',
@@ -75,7 +83,7 @@ export default function MiTierraMiCasaEnPage() {
                 target="_blank" rel="noopener noreferrer"
                 className="inline-flex bg-clay-700 text-bone-50 font-sans font-bold text-sm uppercase tracking-widest px-8 py-4 hover:bg-clay-900 transition-colors"
               >
-                Enroll — USD 80 →
+                Enroll — {MTMC_PRECIO} →
               </a>
               <Link href="/en/cursos" className="inline-flex border border-bone-50/50 text-bone-50 font-sans font-bold text-sm uppercase tracking-widest px-8 py-4 hover:border-bone-50 transition-colors">
                 All courses →
@@ -180,7 +188,7 @@ export default function MiTierraMiCasaEnPage() {
             Start your<br /><em>journey.</em>
           </h2>
           <p className="font-sans text-base text-bone-200 max-w-md mx-auto mb-3 leading-relaxed">
-            Lifetime access · USD 80 · Payment in 3 instalments available.
+            Lifetime access · {MTMC_PRECIO} · Single payment.
           </p>
           <p className="font-sans text-sm text-bone-200/70 mb-8">We process access within 24 working hours.</p>
           <div className="flex flex-wrap gap-4 justify-center">
@@ -197,7 +205,7 @@ export default function MiTierraMiCasaEnPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

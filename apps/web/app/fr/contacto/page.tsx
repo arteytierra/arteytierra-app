@@ -17,8 +17,13 @@ const INTERESES = [
 ];
 
 const CONTACTOS = [
-  { tipo: 'WhatsApp', valor: '+54 9 3549 43-1594', desc: 'Inscriptions aux formations', href: 'https://wa.me/5493549431594?text=Bonjour%2C%20j%27%C3%A9cris%20depuis%20arteytierra.org' },
-  { tipo: 'WhatsApp', valor: '+54 9 11 2750-6022', desc: 'Demandes générales · projets', href: 'https://wa.me/5491127506022?text=Bonjour%2C%20j%27%C3%A9cris%20depuis%20arteytierra.org' },
+  { tipo: 'WhatsApp', valor: '+54 9 3549 43-1594', desc: 'Inscriptions et demandes générales', href: 'https://wa.me/5493549431594?text=Bonjour%2C%20j%27%C3%A9cris%20depuis%20arteytierra.org' },
+  /* Acá había un segundo WhatsApp, +54 9 11 2750-6022, que no aparece en
+     ninguna otra parte del repositorio: ni en la página de contacto en
+     castellano ni en `lib/contact.ts`, que guarda los dos números
+     oficiales. Un canal que sólo ve quien lee en francés y que nadie
+     sabe si alguien atiende. Si el número vale, va en `lib/contact.ts`
+     y en las tres páginas. */
   { tipo: 'Email', valor: 'info.arteytierra@gmail.com', desc: 'Pour tout type de demande', href: 'mailto:info.arteytierra@gmail.com' },
 ];
 
@@ -149,7 +154,7 @@ export default function ContactoFrPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

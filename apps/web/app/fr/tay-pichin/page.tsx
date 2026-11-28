@@ -212,7 +212,7 @@ export default function TayPichinFrPage() {
           </a>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

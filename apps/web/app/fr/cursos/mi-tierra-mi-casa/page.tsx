@@ -1,8 +1,16 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { getCourse } from '@/lib/courses/data';
+import { precioParaMostrar } from '@/lib/courses/formato';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
+
+/* Le prix vient du catalogue : il était écrit à la main deux fois dans cette
+   page, et le paiement en trois fois proposé n'existe pas — le castillan dit
+   « paiement unique ». */
+const MTMC = getCourse('mi-tierra-mi-casa')!;
+const MTMC_PRECIO = MTMC.opciones[0] ? precioParaMostrar(MTMC.opciones[0], 'fr') : '';
 
 export const metadata: Metadata = {
   title: 'Mi Tierra Mi Casa — Formation en Ligne de Construction Naturelle',
@@ -75,7 +83,7 @@ export default function MiTierraMiCasaFrPage() {
                 target="_blank" rel="noopener noreferrer"
                 className="inline-flex bg-clay-700 text-bone-50 font-sans font-bold text-sm uppercase tracking-widest px-8 py-4 hover:bg-clay-900 transition-colors"
               >
-                M'inscrire — USD 80 →
+                M'inscrire — {MTMC_PRECIO} →
               </a>
               <Link href="/fr/cursos" className="inline-flex border border-bone-50/50 text-bone-50 font-sans font-bold text-sm uppercase tracking-widest px-8 py-4 hover:border-bone-50 transition-colors">
                 Voir toutes les formations →
@@ -180,7 +188,7 @@ export default function MiTierraMiCasaFrPage() {
             Commencez votre<br /><em>parcours.</em>
           </h2>
           <p className="font-sans text-base text-bone-200 max-w-md mx-auto mb-3 leading-relaxed">
-            Accès à vie · USD 80 · Paiement en 3 fois disponible.
+            Accès à vie · {MTMC_PRECIO} · Paiement unique.
           </p>
           <p className="font-sans text-sm text-bone-200/70 mb-8">Nous traitons l'accès dans les 24 heures ouvrées.</p>
           <div className="flex flex-wrap gap-4 justify-center">
@@ -197,7 +205,7 @@ export default function MiTierraMiCasaFrPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

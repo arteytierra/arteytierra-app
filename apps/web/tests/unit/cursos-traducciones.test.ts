@@ -14,6 +14,7 @@ import { describe, it, expect } from 'vitest';
 import { COURSES } from '@/lib/courses/data';
 import { COURSE_TRADUCCIONES } from '@/lib/courses/traducciones';
 import {
+  PRECIOS_SIN_IMPORTE,
   cantidadDeDias,
   diaDeLaSemana,
   horarioApertura,
@@ -139,6 +140,45 @@ describe('ningún precio lleva la unidad pegada al importe', () => {
     for (const [slug, c] of Object.entries(COURSES)) {
       for (const op of c.opciones) {
         expect(op.precio, `${slug} · ${op.id}`).not.toMatch(/\/\s*(semana|sem\.|mes|día|dia)/i);
+      }
+    }
+  });
+});
+
+describe('un precio sin importe también hay que traducirlo', () => {
+  it('cada precio sin importe del catálogo está en la tabla', () => {
+    // El catálogo guarda «Consultanos» y «Sin costo» como texto castellano, y
+    // hasta el 28/11/2026 salían tal cual en las otras tres lenguas.
+    for (const [slug, c] of Object.entries(COURSES)) {
+      for (const op of c.opciones) {
+        if (montoDePrecio(op.precio) !== null) continue;
+        expect(
+          PRECIOS_SIN_IMPORTE[op.precio],
+          `${slug} · ${op.id}: «${op.precio}» no está en PRECIOS_SIN_IMPORTE`,
+        ).toBeDefined();
+      }
+    }
+  });
+
+  it('se traduce de verdad, no se devuelve el castellano', () => {
+    const girgolas = COURSES['cultivo-girgolas']!.opciones[0]!;
+    expect(precioParaMostrar(girgolas, 'es')).toBe('Consultanos');
+    expect(precioParaMostrar(girgolas, 'en')).toBe('Ask us');
+    expect(precioParaMostrar(girgolas, 'fr')).toBe('Nous consulter');
+    expect(precioParaMostrar(girgolas, 'pt')).toBe('Consulte-nos');
+  });
+
+  it('el precioAlt de un curso traducido no es prosa castellana', () => {
+    // `precioAlt` se muestra tal cual en la ficha traducida. Mientras sea un
+    // importe («USD 85») eso está bien; «Consultanos cuotas» o «A convenir
+    // según predio» sale en castellano en medio de una página en inglés.
+    for (const slug of Object.keys(COURSE_TRADUCCIONES)) {
+      for (const op of COURSES[slug]!.opciones) {
+        if (!op.precioAlt) continue;
+        expect(
+          montoDePrecio(op.precioAlt),
+          `${slug} · ${op.id}: precioAlt «${op.precioAlt}» es prosa, no un importe`,
+        ).not.toBeNull();
       }
     }
   });

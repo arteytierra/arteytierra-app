@@ -36,7 +36,7 @@ export default function BioarquitecturaEnPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <CourseDetailTranslated course={course} t={t} locale="en" base="/en" whatsapp={whatsapp} />
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

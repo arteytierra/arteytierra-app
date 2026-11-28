@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getCourse } from '@/lib/courses/data';
-import { cantidadDeDias, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
+import { cantidadDeDias, precioParaMostrar, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
 
@@ -12,23 +12,32 @@ export const metadata: Metadata = {
   alternates: { canonical: '/fr/cursos' },
 };
 
-const CALENDARIO = [
-  { color: 'bg-moss-700',  text: 'text-bone-50',  tag: 'EN LIGNE · Page complète',         title: 'Mi Tierra Mi Casa →',                             href: '/fr/cursos/mi-tierra-mi-casa' },
-  { color: 'bg-moss-700',  text: 'text-bone-50',  tag: 'EN LIGNE',                          title: 'Tadelakt en Ligne',                               href: '/fr/cursos' },
-  { color: 'bg-clay-700',  text: 'text-ink-950',  tag: 'DÉC · 5-8',                        title: 'Bioarchitecture, Construction et Territoire →',   href: '/fr/cursos/bioarquitectura' },
-  { color: 'bg-sky-700',   text: 'text-bone-50',  tag: 'OCT · 10-12',                      title: 'Design Écosystémique de l\'Eau',                  href: '/fr/cursos' },
-  { color: 'bg-clay-700',  text: 'text-ink-950',  tag: 'DÉC · 5-8',                        title: 'Design Hydrologique + Bioconstruction',           href: '/fr/cursos' },
-  { color: 'bg-moss-700',  text: 'text-bone-50',  tag: 'Dates à confirmer',                title: 'Culture de Pleurotes — modulaire →',              href: '/fr/cursos/cultivo-girgolas' },
-  { color: 'bg-clay-900',  text: 'text-bone-50',  tag: 'Prochainement',                     title: 'Éco-citernes et Biopiscines',                     href: '/fr/cursos' },
-  { color: 'bg-clay-900',  text: 'text-bone-50',  tag: 'Prochainement',                     title: 'Atelier d\'Enduits',                              href: '/fr/cursos' },
-];
-
 /* Fechas y precios del intensivo: derivados del catálogo, no tipeados. */
 const BIOARQ = getCourse('bioarquitectura')!;
 const BIOARQ_FECHAS = BIOARQ.fechas ? rangoFechas(BIOARQ.fechas, 'fr') : '';
 const BIOARQ_DIAS = BIOARQ.fechas ? cantidadDeDias(BIOARQ.fechas) : 0;
 const BIOARQ_PRECIOS = rangoPrecios(BIOARQ.opciones) ?? '';
 
+/* Gírgolas no tiene precio cargado —las dos opciones dicen «Consultanos»— y
+   esta página anunciaba $60.000 ARS por módulo y $150.000 el ciclo. */
+const GIRGOLAS = getCourse('cultivo-girgolas')!;
+const GIRGOLAS_PRECIO = GIRGOLAS.opciones[0]
+  ? precioParaMostrar(GIRGOLAS.opciones[0], 'fr')
+  : '';
+
+/* El calendario, contra el catálogo en castellano. Tenía dos cursos que no
+   existen —un «Design Hydrologique + Bioconstruction» con las fechas del
+   intensivo de Bioarquitectura— y le ponía una fecha de octubre al taller del
+   agua, que en castellano figura sin fecha. La fecha del intensivo sale de
+   `BIOARQ_FECHAS`: acá estaba escrita a mano dos veces. */
+const CALENDARIO = [
+  { color: 'bg-moss-700',  text: 'text-bone-50',  tag: 'EN LIGNE · Page complète',  title: 'Mi Tierra Mi Casa →',                            href: '/fr/cursos/mi-tierra-mi-casa' },
+  { color: 'bg-clay-700',  text: 'text-ink-950',  tag: BIOARQ_FECHAS,                title: 'Bioarchitecture, Construction et Territoire →',  href: '/fr/cursos/bioarquitectura' },
+  { color: 'bg-moss-700',  text: 'text-bone-50',  tag: 'Dates à confirmer',         title: 'Culture de Pleurotes — modulaire →',             href: '/fr/cursos/cultivo-girgolas' },
+  { color: 'bg-clay-900',  text: 'text-bone-50',  tag: 'Prochainement',              title: 'Design Écosystémique de l\'Eau',                 href: '/fr/contacto' },
+  { color: 'bg-clay-900',  text: 'text-bone-50',  tag: 'Prochainement',              title: 'Biopiscines',                                   href: '/fr/contacto' },
+  { color: 'bg-clay-900',  text: 'text-bone-50',  tag: 'Prochainement',              title: 'Atelier d\'Enduits',                             href: '/fr/contacto' },
+];
 const DESTACADOS = [
   {
     href: '/fr/cursos/bioarquitectura',
@@ -47,7 +56,7 @@ const DESTACADOS = [
     title: 'Culture de Pleurotes',
     meta: 'Dates à confirmer · 3 rencontres indépendantes',
     desc: 'Trois rencontres pour parcourir tout le processus de culture des pleurotes : depuis la biologie du champignon jusqu\'à la récolte. Format modulaire — suivez un module seul ou le cycle complet.',
-    prix: '$60.000 ARS / module — cycle complet $150.000 ARS',
+    prix: GIRGOLAS_PRECIO,
     img: '/img/cursos/cultivo-girgolas/1.jpg',
   },
   // Alchimie Naturelle — en pause pour le moment. Gardé ici pour réactiver rapidement, hors du tableau pour ne pas être lié :
@@ -203,7 +212,7 @@ export default function CursosFrPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

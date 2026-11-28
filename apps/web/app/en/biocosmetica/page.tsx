@@ -222,7 +222,7 @@ export default async function BiocosmeticaEnPage() {
         </div>
       </section>
     </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

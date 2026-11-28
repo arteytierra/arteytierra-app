@@ -3,23 +3,39 @@
  *
  * Estrategia:
  *  - Default locale `es` en root path (sin prefijo).
- *  - Locales adicionales `en` / `pt` bajo `/en` / `/pt`.
+ *  - Locales adicionales `en` / `fr` / `pt` bajo `/en` / `/fr` / `/pt`.
  *  - Detección por:
  *      1. Prefijo de URL (más específico)
  *      2. Cookie `NEXT_LOCALE`
  *      3. Accept-Language header (fallback)
- *  - Configurable via `ENABLE_LOCALES=en,pt` para activar/desactivar sin redeploy.
+ *  - Configurable via `ENABLE_LOCALES=en,fr` para activar/desactivar sin redeploy.
  */
 
 export const DEFAULT_LOCALE = 'es' as const;
 export const ALL_LOCALES = ['es', 'en', 'fr', 'pt'] as const;
 export type Locale = (typeof ALL_LOCALES)[number];
 
+/**
+ * Los idiomas que tienen páginas escritas, además del castellano.
+ *
+ * El portugués tiene el diccionario completo —las 72 claves, igual que los
+ * otros tres— y **cero páginas**: no existe `app/pt`. Con
+ * `ENABLE_LOCALES=en,fr,pt` el selector ofrecía «Português» y `/pt` devolvía
+ * un 404. Una variable de entorno mal puesta en un panel no debería poder
+ * hacer eso, así que la bandera se cruza con esta lista: lo que no tiene
+ * páginas no se enciende, se encienda lo que se encienda.
+ *
+ * `tests/unit/i18n-paginas.test.ts` compara esta lista contra las carpetas que
+ * hay de verdad en `app/`, en los dos sentidos.
+ */
+export const LOCALES_CON_PAGINAS: readonly Locale[] = ['es', 'en', 'fr'];
+
 export const enabledLocales = (): Locale[] => {
   const extras = (process.env.ENABLE_LOCALES ?? '')
     .split(',')
     .map((s) => s.trim().toLowerCase())
-    .filter((s): s is 'en' | 'fr' | 'pt' => s === 'en' || s === 'fr' || s === 'pt');
+    .filter((s): s is 'en' | 'fr' | 'pt' => s === 'en' || s === 'fr' || s === 'pt')
+    .filter((s) => LOCALES_CON_PAGINAS.includes(s));
   return [DEFAULT_LOCALE, ...extras];
 };
 

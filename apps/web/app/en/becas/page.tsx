@@ -97,7 +97,7 @@ export default async function BecasEnPage() {
         </Container>
       </Section>
 
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

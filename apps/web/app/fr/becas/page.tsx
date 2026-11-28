@@ -97,7 +97,7 @@ export default async function BecasFrPage() {
         </Container>
       </Section>
 
-      <SiteFooter />
+      <SiteFooter locale="fr" />
     </>
   );
 }

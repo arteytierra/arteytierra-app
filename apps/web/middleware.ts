@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { enabledLocales } from '@/lib/i18n/config';
 // `@supabase/ssr` se carga cuando hace falta: el middleware corre en cada
 // request del sitio y la enorme mayoria son visitas anonimas a paginas publicas,
 // que ni siquiera llegan hasta aca.
@@ -23,11 +24,10 @@ const STAFF_PREFIXES = ['/admin'];
 
 const LOCALES = ['en', 'fr', 'pt'] as const;
 type Extra = 'en' | 'fr' | 'pt';
+// La lista sale de `enabledLocales()`, que cruza la bandera con los idiomas que
+// tienen páginas: si no, `ENABLE_LOCALES=pt` dejaba pasar `/pt` a un 404.
 const ENABLED_LOCALES = new Set(
-  (process.env.ENABLE_LOCALES ?? '')
-    .split(',')
-    .map((s) => s.trim().toLowerCase())
-    .filter((s): s is Extra => s === 'en' || s === 'fr' || s === 'pt'),
+  enabledLocales().filter((l): l is Extra => l !== 'es'),
 );
 
 export async function middleware(request: NextRequest) {

@@ -218,7 +218,7 @@ export default function TayPichinEnPage() {
           </a>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

@@ -85,7 +85,7 @@ export default function ProyectosEnPage() {
           </Link>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

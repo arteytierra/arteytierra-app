@@ -63,7 +63,7 @@ export default async function BlogIndexEn() {
         </Container>
       </Section>
 
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

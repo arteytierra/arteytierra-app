@@ -433,8 +433,163 @@ const INMERSION_VIVA: PorIdioma = {
   },
 };
 
+const CULTIVO_GIRGOLAS: PorIdioma = {
+  en: {
+    metaTitle: 'Oyster Mushroom Cultivation — Modular Workshop at Tay Pichín',
+    metaDescription:
+      'Three independent gatherings to learn the whole oyster mushroom cycle: fungal biology and spawn, substrate and incubation, fruiting and harvest. FUNGO × Tay Pichín, San Marcos Sierras.',
+    badge: 'Modular workshop · FUNGO × Tay Pichín',
+    titulo: { antes: 'Oyster mushroom', enfasis: 'cultivation.' },
+    introEyebrow: 'Three modular gatherings',
+    subtitle:
+      'Three gatherings covering the whole process: from understanding how a fungus lives and grows to bringing in the harvest. Join the full cycle or pick the module that speaks to you.',
+    intro: [
+      'An intensive, hands-on workshop with its feet on the ground, for anyone coming to the world of fungi for the first time — or for anyone who wants to take their production one step further.',
+      'The modular format lets you join the whole cycle or choose the gathering that matches your interest: the laboratory side, growing at home, or production as a livelihood.',
+    ],
+    areasEyebrow: 'The programme',
+    areasTitulo: { antes: 'Three modules, ', enfasis: 'one complete cycle.' },
+    areasNota:
+      'Each module is a closed, independent unit — you can join at any point in the cycle.',
+    modulos: {
+      'Módulo I': {
+        title: 'Fungal biology and spawn production',
+        nota: 'For the curious, for beginners, and for anyone who wants to get into the laboratory side of growing.',
+        items: [
+          'How a fungus works and its life cycle',
+          'What mycelium is and why it is the key',
+          'Types of spawn, grain and sterilisation',
+          'Preventing and handling contamination',
+          'Hands-on: inoculating grain jars',
+        ],
+      },
+      'Módulo II': {
+        title: 'Substrate, inoculation and incubation',
+        nota: 'Meant for anyone who wants to grow at home without setting up a laboratory.',
+        items: [
+          'Types of substrate and how to prepare them',
+          'Pasteurisation and simple sterilisation',
+          'Inoculating without a laboratory',
+          'Incubation conditions',
+          'Hands-on: preparing and seeding bags',
+        ],
+      },
+      'Módulo III': {
+        title: 'Fruiting, harvest and scaling up',
+        nota: 'For anyone who wants to scale production up or make a living from mushrooms.',
+        items: [
+          'What triggers fruiting',
+          'Temperature and humidity conditions',
+          'Harvesting at exactly the right moment',
+          'Keeping and cooking the harvest',
+          'Hands-on: looking after the crop and the first harvests',
+        ],
+      },
+    },
+    preciosEyebrow: 'Investment',
+    preciosTitulo: 'Rates.',
+    opciones: {
+      modulo: {
+        label: 'Single module',
+        includes: ['One in-person gathering', 'Materials included', 'Hands-on work with real supplies'],
+      },
+      ciclo: {
+        label: 'Full cycle · 3 modules',
+        includes: ['All 3 gatherings', 'Materials included', 'Special price for the full cycle'],
+      },
+    },
+    opcionesNota:
+      'Dates are still to be confirmed, so places and rates are arranged gathering by gathering — write to us and we will tell you where the cycle stands.',
+    recomendado: 'RECOMMENDED',
+    cta: {
+      inscribirme: 'Ask about a place →',
+      todosLosCursos: 'All courses →',
+      porWhatsapp: 'Ask on WhatsApp →',
+      escribinos: 'Write to us',
+    },
+    whatsappTexto: "Hello, I'd like information about the Oyster Mushroom Cultivation workshop",
+  },
+
+  fr: {
+    metaTitle: 'Culture de Pleurotes — Atelier Modulaire à Tay Pichín',
+    metaDescription:
+      "Trois rencontres indépendantes pour apprendre tout le cycle du pleurote : biologie et mycélium, substrat et incubation, fructification et récolte. FUNGO × Tay Pichín, San Marcos Sierras.",
+    badge: 'Atelier modulaire · FUNGO × Tay Pichín',
+    titulo: { antes: 'Culture de', enfasis: 'pleurotes.' },
+    introEyebrow: 'Trois rencontres modulaires',
+    subtitle:
+      "Trois rencontres pour parcourir tout le processus : de comprendre comment vit et grandit un champignon jusqu'à la récolte. Rejoignez le cycle complet ou choisissez le module qui vous parle le plus.",
+    intro: [
+      "Un atelier intensif, pratique et les pieds sur terre, pour celles et ceux qui approchent le monde des champignons pour la première fois — ou qui veulent aller un pas plus loin dans leur production.",
+      "Le format modulaire permet de rejoindre le cycle complet ou de choisir la rencontre qui correspond à votre intérêt : le laboratoire, l'autoproduction domestique ou l'activité professionnelle.",
+    ],
+    areasEyebrow: 'Le programme',
+    areasTitulo: { antes: 'Trois modules, ', enfasis: 'un cycle complet.' },
+    areasNota:
+      'Chaque module est une unité fermée et indépendante — vous pouvez rejoindre le cycle à tout moment.',
+    modulos: {
+      'Módulo I': {
+        title: 'Biologie du champignon et production de mycélium',
+        nota: "Pour les curieux, les débutants et celles et ceux qui veulent entrer dans le côté laboratoire de la culture.",
+        items: [
+          'Fonctionnement du champignon et cycle de vie',
+          "Ce qu'est le mycélium et pourquoi tout en dépend",
+          "Types d'inoculum, grain et stérilisation",
+          'Prévention et gestion des contaminations',
+          'Pratique : inoculation de bocaux de grain',
+        ],
+      },
+      'Módulo II': {
+        title: 'Substrat, inoculation et incubation',
+        nota: "Pensé pour celles et ceux qui veulent produire à la maison sans monter de laboratoire.",
+        items: [
+          'Types de substrat et préparation',
+          'Pasteurisation et stérilisation simple',
+          'Inoculation sans laboratoire',
+          "Conditions d'incubation",
+          'Pratique : préparation et ensemencement des sacs',
+        ],
+      },
+      'Módulo III': {
+        title: 'Fructification, récolte et mise à l’échelle',
+        nota: "Pour celles et ceux qui veulent augmenter la production ou en faire une activité.",
+        items: [
+          'Ce qui déclenche la fructification',
+          'Conditions de température et d’humidité',
+          'Récolter au bon moment',
+          'Conservation et usage culinaire',
+          'Pratique : entretien de la culture et premières récoltes',
+        ],
+      },
+    },
+    preciosEyebrow: 'Investissement',
+    preciosTitulo: 'Tarifs.',
+    opciones: {
+      modulo: {
+        label: 'Module seul',
+        includes: ['Une rencontre en présentiel', 'Matériaux inclus', 'Pratique avec de vrais intrants'],
+      },
+      ciclo: {
+        label: 'Cycle complet · 3 modules',
+        includes: ['Les 3 rencontres', 'Matériaux inclus', 'Prix spécial pour le cycle complet'],
+      },
+    },
+    opcionesNota:
+      "Les dates restent à confirmer : les places et les tarifs se fixent rencontre par rencontre — écrivez-nous et nous vous dirons où en est le cycle.",
+    recomendado: 'RECOMMANDÉ',
+    cta: {
+      inscribirme: 'Demander une place →',
+      todosLosCursos: 'Voir toutes les formations →',
+      porWhatsapp: 'Demander par WhatsApp →',
+      escribinos: 'Nous écrire',
+    },
+    whatsappTexto: "Bonjour, je souhaite des informations sur l'atelier de Culture de Pleurotes",
+  },
+};
+
 export const COURSE_TRADUCCIONES: Record<string, PorIdioma> = {
   bioarquitectura: BIOARQUITECTURA,
+  'cultivo-girgolas': CULTIVO_GIRGOLAS,
   'inmersion-viva': INMERSION_VIVA,
 };
 

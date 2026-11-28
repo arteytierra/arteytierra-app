@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getCourse } from '@/lib/courses/data';
-import { cantidadDeDias, rangoFechas } from '@/lib/courses/formato';
+import { cantidadDeDias, precioParaMostrar, rangoFechas } from '@/lib/courses/formato';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
 
@@ -12,17 +12,23 @@ export const metadata: Metadata = {
   alternates: { canonical: '/en/cursos' },
 };
 
-const CALENDARIO = [
-  { fecha: 'Oct 10–17', titulo: 'Bioconstruction Intensive (3 or 8 days)', tipo: 'Intensive', color: 'bg-clay-700' },
-  { fecha: 'Dec 5–8', titulo: 'Bioarchitecture & Territory — Intensive', tipo: 'Intensive', color: 'bg-clay-700' },
-  { fecha: 'TBC', titulo: 'Mushroom Cultivation — 3 modules', tipo: 'Workshop', color: 'bg-moss-700' },
-  { fecha: 'Year-round', titulo: 'Living Immersion (weekly stays)', tipo: 'Immersion', color: 'bg-ink-800' },
-];
-
 /* Fechas del intensivo: derivadas del catálogo, no tipeadas. */
 const BIOARQ = getCourse('bioarquitectura')!;
 const BIOARQ_FECHAS = BIOARQ.fechas ? rangoFechas(BIOARQ.fechas, 'en') : '';
 const BIOARQ_DIAS = BIOARQ.fechas ? cantidadDeDias(BIOARQ.fechas) : 0;
+
+/* El precio del curso online, del catálogo: estaba tipeado acá y en la ficha. */
+const MTMC = getCourse('mi-tierra-mi-casa')!;
+const MTMC_PRECIO = MTMC.opciones[0] ? precioParaMostrar(MTMC.opciones[0], 'en') : '';
+
+/* La fecha del intensivo sale de `BIOARQ_FECHAS` y no se escribe: esta misma
+   tarjeta decía «Dec 5–8» a mano, tres líneas arriba del dato derivado. */
+const CALENDARIO = [
+  { fecha: 'Oct 10–17', titulo: 'Bioconstruction Intensive (3 or 8 days)', tipo: 'Intensive', color: 'bg-clay-700' },
+  { fecha: BIOARQ_FECHAS, titulo: 'Bioarchitecture & Territory — Intensive', tipo: 'Intensive', color: 'bg-clay-700' },
+  { fecha: 'TBC', titulo: 'Mushroom Cultivation — 3 modules', tipo: 'Workshop', color: 'bg-moss-700' },
+  { fecha: 'Year-round', titulo: 'Living Immersion (weekly stays)', tipo: 'Immersion', color: 'bg-ink-800' },
+];
 
 const DESTACADOS = [
   {
@@ -124,8 +130,8 @@ export default function CursosEnPage() {
                 4-module online course in natural construction — 18 video lessons, community access and live video calls. Learn biobuilding at your own pace, from anywhere in the world.
               </p>
               <div className="flex items-center gap-6 mb-6">
-                <span className="font-display text-3xl text-clay-700">USD 80</span>
-                <span className="font-sans text-sm text-ink-700/70">· Lifetime access · Payment in 3 instalments available</span>
+                <span className="font-display text-3xl text-clay-700">{MTMC_PRECIO}</span>
+                <span className="font-sans text-sm text-ink-700/70">· Lifetime access · Single payment</span>
               </div>
               <Link href="/en/cursos/mi-tierra-mi-casa" className="inline-flex bg-clay-700 text-bone-50 font-sans font-bold text-sm uppercase tracking-widest px-7 py-4 hover:bg-clay-900 transition-colors">
                 Learn more →
@@ -184,7 +190,7 @@ export default function CursosEnPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter locale="en" />
     </>
   );
 }

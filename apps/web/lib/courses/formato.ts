@@ -141,11 +141,40 @@ const POR_SEMANA: Record<Locale, string> = {
 };
 
 /**
+ * Un precio que no es un importe —«Consultanos», «Sin costo»— es prosa
+ * castellana guardada en el catálogo, y hasta acá salía tal cual en las otras
+ * tres lenguas: la ficha de Gírgolas en inglés decía «Consultanos» o, peor,
+ * seguía anunciando el precio viejo escrito a mano.
+ *
+ * Se traduce por su texto castellano, que es la clave —igual que los módulos y
+ * las opciones en `traducciones.ts`—, y `cursos-traducciones.test.ts` marca en
+ * rojo cualquier precio sin importe que el catálogo agregue y esta tabla no
+ * conozca.
+ */
+export const PRECIOS_SIN_IMPORTE: Record<string, Record<Locale, string>> = {
+  Consultanos: {
+    es: 'Consultanos',
+    en: 'Ask us',
+    fr: 'Nous consulter',
+    pt: 'Consulte-nos',
+  },
+  'Sin costo': {
+    es: 'Sin costo',
+    en: 'Free of charge',
+    fr: 'Sans frais',
+    pt: 'Sem custo',
+  },
+};
+
+/**
  * El precio listo para mostrar: el importe con los separadores del idioma y,
  * si corresponde, la unidad de tiempo traducida. Es la única forma en que un
  * precio debería llegar a pantalla.
  */
 export function precioParaMostrar(op: CourseOption, locale: Locale): string {
+  if (montoDePrecio(op.precio) === null) {
+    return PRECIOS_SIN_IMPORTE[op.precio]?.[locale] ?? op.precio;
+  }
   const importe = precioLocalizado(op.precio, locale);
   return op.precioPor === 'semana' ? `${importe} ${POR_SEMANA[locale]}` : importe;
 }
