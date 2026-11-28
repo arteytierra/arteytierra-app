@@ -13,7 +13,7 @@ mezclarlas porque el trabajo de cada una es de otro tamaño:
 | superficie | dónde | estado de i18n |
 |---|---|---|
 | **acequia, la app** | `apps/terreno` | **cero**. `lang="es-AR"` fijo en el layout |
-| el sitio del estudio | `apps/web` | **construido y apagado** |
+| el sitio del estudio | `apps/web` | **publicado en `en` y `fr`**, 20 rutas de 123 |
 | la landing `acequia.app` | otro repositorio (`arteytierra/acequia-landing`) | sin relevar acá |
 
 Este plan es de la app. El sitio aparece porque **ahí está la mitad del trabajo
@@ -47,10 +47,21 @@ certificados ya se emiten en tres idiomas (`?lang=es|en|pt`).
 
 Lo que falta es lo que importa:
 
-- **`ENABLE_LOCALES` está vacío.** Toda esa maquinaria está oscura en
-  producción: no hay selector de idioma ni `hreflang`.
-- Hay **20 páginas traducidas de 123** en inglés y en francés. En portugués hay
+- **El inglés y el francés están publicados, no apagados.** La primera versión
+  de este plan decía lo contrario porque miró `.env.example`, donde
+  `ENABLE_LOCALES` está vacío, en vez de preguntarle a producción. El panel de
+  Vercel tiene `ENABLE_LOCALES=en,fr`: `/api/i18n/enabled` devuelve
+  `["es","en","fr"]` y `arteytierra.org/en` responde 200. El portugués sí está
+  apagado, y además no tendría a dónde ir.
+- Hay **20 páginas traducidas de 123** en inglés y en francés, así que apretar
+  «EN» en el 83 % del sitio lleva a la portada de ese idioma. En portugués hay
   diccionario y **ninguna página**.
+- Que estuvieran publicadas sin que nadie las comparara es lo que encontró la
+  auditoría de la fase 0: precios de 2026 vendidos en tres monedas para un
+  curso que el catálogo marca «Consultanos», un producto de asesoría que no
+  existe, pago en cuotas que el castellano niega, +10.000 personas formadas
+  donde el castellano dice +500, y un WhatsApp que no figura en ningún otro
+  archivo del repositorio. Ver el commit de la fase 0.
 - `apps/terreno` no importa nada de esto. Tiene **381 `toLocaleString('es-AR')`**
   clavados a mano.
 
@@ -183,13 +194,23 @@ dice por qué.
 
 ## 6. Las fases
 
-### Fase 0 — prender lo que ya está (sólo `apps/web`)
+### Fase 0 — que lo publicado diga la verdad (sólo `apps/web`) · **hecha**
 
-No toca acequia. Auditar las 20 páginas en inglés y francés contra el castellano
-de hoy —llevan meses sin que nadie las compare—, completar el portugués, sumar
-las rutas nuevas a `RUTAS_TRADUCIDAS` y recién entonces poner
-`ENABLE_LOCALES=en,fr,pt`. Es lo más barato que hay y es lo único que hoy está
-pago y sin usar.
+No toca acequia. La auditoría de las 20 páginas en inglés y francés contra el
+castellano de hoy, el arreglo de lo que decían mal, y los tests que lo impiden
+de nuevo. El guión de la auditoría quedó en
+`_research/i18n-medicion/auditar-deriva-paginas.py`.
+
+Lo que no se hizo y sigue abierto:
+
+- **El portugués.** No son veinte páginas de código: son unas siete mil palabras
+  de prosa, y esperan la decisión de qué idioma va primero. `LOCALES_CON_PAGINAS`
+  lo filtra, así que ponerlo en la bandera no lo enciende ni por accidente.
+- **Las 103 rutas sin traducir.** El selector manda a la portada del idioma, que
+  es la degradación elegida, pero el 83 % del sitio no tiene versión.
+- **El castellano de `/cursos` también está vencido**: sigue ofreciendo la
+  formación del 21 de septiembre al 30 de noviembre y el intensivo del 10 de
+  octubre. Eso es contenido, no traducción, y es de Jonatan.
 
 ### Fase 1 — los cimientos (nada visible, todo medible)
 
@@ -274,8 +295,8 @@ el portugués.
 ## 8. Lo que no haría
 
 - **Duplicar carpetas por idioma.** El sitio ya lo probó: `app/en` y `app/fr`
-  con 20 de 123 páginas, y la mitad sin comparar contra el castellano desde
-  entonces. No escala y se desfasa callado.
+  con 20 de 123 páginas, publicadas, y ninguna comparada contra el castellano
+  desde entonces. No escala y se desfasa callado —la fase 0 contó cuánto—.
 - **Traducir antes de sacar los números de la prosa.** Es el orden que convierte
   un refactor de 788 literales en 2.364 errores silenciosos.
 - **Tocar `especies.ts` con un traductor.** Eso es trabajo de fuente.
