@@ -210,6 +210,13 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
+
+            {/* La obra desde arriba, adentro de esta sección y no suelta más
+                abajo: también es obra realizada, y es la única que se ve en la
+                escala donde un sistema de agua se entiende. Las seis fichas de
+                arriba son paredes vistas de frente; esto es el predio. Trae su
+                propio `h3` y hereda el fondo y el ancho de acá. */}
+            <FranjaObra />
           </div>
         </section>
 
@@ -227,7 +234,7 @@ export default function HomePage() {
             </div>
             <div className="flex flex-col justify-center gap-6 p-10 md:p-16">
               <p className="text-xs font-sans font-bold uppercase tracking-widest text-moss-700">
-                Tay Pichín · San Marcos Sierras, Córdoba
+                La Ecoescuela en San Marcos Sierras
               </p>
               <h2 className="font-display text-4xl md:text-5xl text-ink-950">
                 Un lugar donde<br />todo esto <em>vive.</em>
@@ -265,14 +272,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-        {/* ── LA OBRA DESDE ARRIBA ──
-            Va pegada a Tay Pichín y no a «Obra realizada» porque la cisterna
-            que se ve es de ahí: la sección de arriba dice «un lugar donde todo
-            esto vive» y ésta lo muestra, en la única escala donde se entiende
-            un sistema de agua. Además corta el tramo más largo de la página sin
-            una imagen grande. */}
-        <FranjaObra />
 
         {/* ── TESTIMONIOS ── */}
         <section className="bg-clay-900 py-20 md:py-28 px-6">

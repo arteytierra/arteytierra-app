@@ -2,28 +2,34 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 /**
- * La franja de obra: catorce segundos cenitales sobre la cisterna de Tay Pichín.
+ * La obra desde arriba: catorce segundos cenitales sobre la cisterna de Tay
+ * Pichín, **adentro de «El territorio como obra»**.
  *
- * Es la misma pieza que corre en la portada de `acequia.app`, y acá hace otro
- * trabajo. Allá muestra qué pasa *después* del software; acá es al revés: la
- * página entera habla de diseñar el territorio y no había ninguna obra nuestra
- * **vista desde arriba**, que es la única escala en la que se entiende un
- * sistema de agua. Las fotos de `/proyectos` muestran paredes; esto muestra el
- * predio.
+ * Vivía suelta entre Tay Pichín y los testimonios. Es obra realizada, así que
+ * va en la sección que muestra obra realizada: las tarjetas de arriba son seis
+ * fichas vistas de frente y esto es la única pieza del sitio vista desde
+ * arriba, que es la escala donde un sistema de agua se entiende. Las fotos de
+ * `/proyectos` muestran paredes; esto muestra el predio.
  *
- * La toma arranca pegada al agua, sube hasta abrir sobre la escuela entera
- * —cinco techos, el espejo, el deck que los ata— y vuelve a bajar. Las líneas
- * que se dibujan en el vértice son la lectura del lugar: el mismo gesto que
- * hacemos en papel antes de mover un metro cúbico de tierra.
+ * Por eso tampoco se trae su propio fondo ni su propio ancho: hereda los de la
+ * sección y se separa con una línea. Y el título es un `h3`, porque el `h2` de
+ * esa sección ya existe y está arriba.
  *
- * **Lo que no dice es cuántos litros, y esa ausencia es deliberada.** Faltan dos
- * cosas para que un número de captación signifique algo y ninguna se lee desde
- * el aire: la escala —la toma no trae altura de vuelo— y la premisa de que esos
- * techos desagüen en ese espejo, que además es una biopiscina cubierta de
- * plantas flotantes y se llena de otra manera. Un área con 25 % de error
- * multiplicada por una lluvia real da litros falsos con cara de medidos.
+ * **El texto habla de cómo diseñamos, no de cómo se lee un predio.** Hasta el
+ * 28/11/2026 decía que las líneas del video son «el mismo gesto que hacemos en
+ * papel» y aclaraba por qué no publicamos los litros que junta: es el argumento
+ * de `acequia.app`, que es otro producto y otra página. Acá lo que tiene que
+ * quedar es el enfoque —el agua primero, y la obra como pieza de un sistema— y
+ * una puerta a `/diseno#hidrologia`, que es donde eso se contrata.
+ *
+ * **Lo que sigue sin decir es cuántos litros junta**, y esa ausencia se queda:
+ * para que un número de captación signifique algo hacen falta la escala —la
+ * toma no trae altura de vuelo— y saber que esos techos desaguan en ese espejo,
+ * que además es una biopiscina y se llena de otra manera. Un área con 25 % de
+ * error multiplicada por una lluvia real da litros falsos con cara de medidos.
  *
  * ── Las tres trampas del video en una página, todas medidas ───────────────
  *
@@ -136,86 +142,99 @@ export function FranjaObra() {
   useEffect(() => { if (aLaVista) void video.current?.play().catch(() => {}); }, [aLaVista]);
 
   return (
-    <section className="bg-ink-950 py-20 md:py-28 px-6" aria-labelledby="obra-agua-titulo">
-      <div className="max-w-wide mx-auto">
-        <div className="max-w-editorial mx-auto mb-10 md:mb-14">
-          <p className="text-xs font-sans font-bold uppercase tracking-widest text-clay-300 mb-3">
-            La obra, desde arriba
-          </p>
-          <h2 id="obra-agua-titulo" className="font-display text-4xl md:text-5xl text-bone-50">
-            Del techo al<br /><em>espejo de agua.</em>
-          </h2>
-          <p className="mt-6 font-sans text-lg text-bone-200 leading-relaxed max-w-2xl">
-            Catorce segundos sobre la cisterna de agua de lluvia de Tay Pichín. La toma sube desde
-            el agua, abre sobre la escuela entera —cinco techos, el espejo, el deck que los ata— y
-            vuelve a bajar. Las líneas que se dibujan encima son la lectura del lugar: el mismo
-            gesto que hacemos en papel antes de mover un metro cúbico de tierra.
-          </p>
-        </div>
+    <section
+      className="mt-20 md:mt-24 border-t border-bone-50/10 pt-16 md:pt-20"
+      aria-labelledby="obra-agua-titulo"
+    >
+      <div className="mb-10 md:mb-14">
+        <p className="text-xs font-sans font-bold uppercase tracking-widest text-clay-300 mb-3">
+          La obra, desde arriba
+        </p>
+        <h3 id="obra-agua-titulo" className="font-display text-4xl md:text-5xl text-bone-50">
+          Del techo al<br /><em>espejo de agua.</em>
+        </h3>
+        <p className="mt-6 font-sans text-lg text-bone-200 leading-relaxed max-w-2xl">
+          El agua de lluvia de estos cinco techos termina en una cisterna excavada a mano, que
+          hoy es un espejo con plantas y un deck. Desde arriba se ve lo que desde el suelo no se
+          nota: que los techos, el terreno y el agua son una sola pieza, y que fue pensada así
+          antes de levantar la primera pared.
+        </p>
+      </div>
 
-        <div ref={caja} className="relative aspect-video overflow-hidden bg-ink-800">
-          {quieto ? (
-            <Image
-              src={POSTER}
-              alt={DESCRIPCION}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1440px) 100vw, 1440px"
-            />
-          ) : (
-            <video
-              ref={video}
-              muted
-              playsInline
-              preload="none"
-              poster={POSTER}
-              aria-label={DESCRIPCION}
-              className="w-full h-full object-cover"
-            >
-              {cerca && <source src={PIEZA} type="video/mp4" />}
-            </video>
-          )}
-        </div>
+      <div ref={caja} className="relative aspect-video overflow-hidden bg-ink-800">
+        {quieto ? (
+          <Image
+            src={POSTER}
+            alt={DESCRIPCION}
+            fill
+            className="object-cover"
+            sizes="(max-width: 1440px) 100vw, 1440px"
+          />
+        ) : (
+          <video
+            ref={video}
+            muted
+            playsInline
+            preload="none"
+            poster={POSTER}
+            aria-label={DESCRIPCION}
+            className="w-full h-full object-cover"
+          >
+            {cerca && <source src={PIEZA} type="video/mp4" />}
+          </video>
+        )}
+      </div>
 
-        <div className="max-w-editorial mx-auto mt-8">
-          <p className="font-sans text-base text-bone-200/80 leading-relaxed max-w-2xl">
-            Lo que no decimos es cuántos litros junta. Para eso hay que medir los techos en el lugar
-            y saber de dónde se llena ese espejo, y ninguna de las dos cosas se lee desde el aire.
-            La cuenta está hecha; el dato que falta se busca con una cinta métrica.
-          </p>
+      <div className="mt-8">
+        <p className="font-sans text-base text-bone-200/80 leading-relaxed max-w-2xl">
+          Así diseñamos: el agua primero. Antes de dibujar un techo miramos qué hace la lluvia
+          cuando cae —por dónde entra, por dónde se va y dónde conviene que se quede—, porque de
+          eso dependen el suelo que se queda o se pierde, lo que crece y dónde conviene construir
+          y dónde no. Una casa, una cisterna o una huerta son piezas de ese sistema; apoyadas
+          encima del terreno sin leerlo, duran lo que dura la primera tormenta grande.
+        </p>
 
-          <ol className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {PROCESO.map(({ src, fecha, cuando, que, alt }) => (
-              <li key={fecha}>
-                <figure className="flex flex-col gap-3">
-                  <div className="relative aspect-video overflow-hidden bg-ink-800">
-                    <Image
-                      src={src}
-                      alt={alt}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 640px) 100vw, 33vw"
-                    />
-                  </div>
-                  <figcaption className="flex flex-col gap-1">
-                    <time
-                      dateTime={fecha}
-                      className="font-sans text-xs font-bold uppercase tracking-widest text-clay-300"
-                    >
-                      {cuando}
-                    </time>
-                    <span className="font-sans text-sm text-bone-200/80 leading-relaxed">{que}</span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ol>
+        <ol className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5">
+          {PROCESO.map(({ src, fecha, cuando, que, alt }) => (
+            <li key={fecha}>
+              <figure className="flex flex-col gap-3">
+                <div className="relative aspect-video overflow-hidden bg-ink-800">
+                  <Image
+                    src={src}
+                    alt={alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, 33vw"
+                  />
+                </div>
+                <figcaption className="flex flex-col gap-1">
+                  <time
+                    dateTime={fecha}
+                    className="font-sans text-xs font-bold uppercase tracking-widest text-clay-300"
+                  >
+                    {cuando}
+                  </time>
+                  <span className="font-sans text-sm text-bone-200/80 leading-relaxed">{que}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ol>
 
-          <p className="mt-8 font-sans text-sm text-bone-200/60 leading-relaxed">
-            Ecoescuela Tay Pichín · San Marcos Sierras, Córdoba · Imágenes de Arte y Tierra ·
-            Las fechas salen de los metadatos de cada toma
-          </p>
-        </div>
+        <p className="mt-8 font-sans text-sm text-bone-200/60 leading-relaxed">
+          Ecoescuela Tay Pichín · San Marcos Sierras, Córdoba · Imágenes de Arte y Tierra ·
+          Las fechas salen de los metadatos de cada toma
+        </p>
+
+        {/* Al ancla del agua y no al principio de /diseno: quien llega hasta
+            acá leyó tres párrafos de hidrología y lo que sigue es esa área,
+            con sus ocho técnicas y el formulario abajo. */}
+        <Link
+          href="/diseno#hidrologia"
+          className="mt-10 inline-flex font-sans text-sm font-semibold text-clay-300 hover:text-clay-100 underline underline-offset-4 transition-colors"
+        >
+          Cómo diseñamos el agua de un predio →
+        </Link>
       </div>
     </section>
   );
