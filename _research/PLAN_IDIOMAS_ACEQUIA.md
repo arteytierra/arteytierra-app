@@ -80,6 +80,32 @@ enormes y están en castellano, pero no los lee nadie que use la app):
 | **total visible, sin tests** | **1.306.763** | **~218.000** |
 | tests (no se traducen, pero ver §4) | 241.723 | — |
 
+#### Corrección de la fase 2: la cáscara son 23.537 palabras, no 8.600
+
+Las dos mediciones están bien y cuentan cosas distintas, y la diferencia es
+toda la que hay entre un presupuesto y un deseo. La de arriba contó **prosa**:
+literales de 25 caracteres o más con al menos tres espacios, que es lo que
+parece una oración. La de la fase 2
+(`_research/i18n-medicion/medir-cascara.py`) contó **todo lo que un traductor
+tiene que tocar**, que incluye las etiquetas de un par de palabras
+—«Nombre», «Guardando…», «Volver al mapa»— y el texto que vive suelto entre
+etiquetas JSX y no es ningún literal.
+
+| medición | literales | palabras |
+|---|---|---|
+| sólo oraciones (§3, arriba) | — | ~8.600 |
+| todo lo traducible, etiquetas y texto JSX incluidos | 4.059 | **23.537** |
+
+**2,7 veces más**, y la segunda es la que predice la factura. Dónde está:
+`MapaTerrenoApp.tsx` 1.980, `InformeView.tsx` 1.541 —que es fase 3—,
+`app/api/` 1.332, `CutFillPanel.tsx` 1.224, `app/guia/` 812; de ahí para abajo
+la cola es larga y pareja: hacen falta **dieciséis archivos para llegar a la
+mitad** y setenta y uno para el 90 %, de ciento cincuenta y tres que tienen
+prosa. No hay un atajo donde traducir tres archivos deje la app usable.
+
+Es la misma lección que la fase 1: el número que entra en un renglón de un
+plan es siempre el más chico de los que se podían contar.
+
 `apps/web` suma otros 113.674 caracteres (~19.000 palabras).
 
 Son 8.806 literales de prosa. **218.000 palabras es el largo de tres novelas**,
@@ -309,13 +335,88 @@ arruina el resto. No cambia una sola pantalla: los 3.891 tests de acequia y los
 
 ### Fase 2 — acequia en cuatro idiomas, con el contenido declarado
 
-**~8.600 palabras × 3 = ~26.000 palabras.** Interfaz, páginas, login, registro,
-cuenta y los avisos del mapa.
+**23.537 palabras por idioma**, no ~8.600: ver la corrección del §3. Interfaz,
+páginas, login, registro, cuenta y los avisos del mapa.
 
 Al terminar esta fase **la app se puede vender en tres idiomas**: la interfaz
 está en el idioma del usuario, los números salen bien formateados, y el
 contenido territorial sale en castellano con el cartel que lo dice. Eso es
 degradar avisando, que es la doctrina de la casa.
+
+#### 2a · El camino de la cuenta, en portugués · **hecho** (`bfb4753`)
+
+La parte que una persona ve **antes de pagar**, que es la que decide si el
+producto se puede vender afuera: ingreso, registro, recuperar contraseña,
+bienvenida, cuenta, completar datos, suscripción y canje de invitación. Más el
+selector de idioma de `/cuenta`, sin el cual nada de esto se podía elegir.
+
+**La clave de cada traducción es la oración en castellano**
+(`packages/i18n/src/catalogo.ts`). Con claves inventadas —`login.subtitulo`—
+hay que ir a otro archivo para saber qué dice la pantalla, y una clave que
+deja de describir su texto es la misma mentira silenciosa que una magnitud
+escrita dos veces. Además lo que falta degrada a castellano solo, que ya es la
+oración correcta. El precio es que editar una coma del castellano deja la
+entrada huérfana, y por eso el guardia no es un extra: es la mitad del
+contrato.
+
+`tests/unit/estetica/textos.test.ts`, en orden de qué tan caro sale:
+
+1. **Las marcas `{asi}` sobreviven a la traducción.** La única red que tapa
+   una mentira y no una degradación: sin la marca, «Seu teste de {dias} dias»
+   sale «Seu teste de dias» y el número **desaparece** de la pantalla sin que
+   nadie que lea portugués sepa que faltaba algo. Es el riesgo del §4.1 una
+   capa más arriba.
+2. Cobertura del 100 % sobre las pantallas declaradas traducidas.
+3. Sin entradas huérfanas —el rastro de una edición que dejó atrás la
+   traducción—.
+4. La degradación: sin catálogo, sin entrada, o con un idioma sin catálogo,
+   sale castellano.
+
+Más dos que cuidan la fuente única: un nombre de plan no se traduce («Semente»
+sería un quinto plan que no existe) y la Ley 24.240 se nombra como se llama.
+Verificado inyectando los dos defectos —una traducción que se come el `{dias}`
+y una oración nueva sin entrada—: cuatro tests en rojo.
+
+**El `lang` del `<html>` volvió a ser el problema, y por tercera vez.** La fase
+1 lo derivaba en el layout raíz y era seguro mientras hubiera un idioma solo.
+Con dos, esa línea lee la cookie en el layout y saca de prerenderizado todas
+las páginas. Ahora el layout sirve `es-AR` fijo y lo corrige
+`components/ScriptIdioma.tsx` antes de pintar, igual que `ScriptArranque` en el
+sitio. El script tiene dos formas: en el layout lee la cookie —para las
+estáticas—, y en una página dinámica recibe el locale resuelto, estampa el
+atributo y escribe la cookie. Esa segunda forma tapa un agujero que encontré
+probando con `curl` y no leyendo el código: un visitante brasileño sin cookie y
+sin cuenta recibía texto portugués con `lang="es-AR"`, que es exactamente la
+mentira que esta fase existe para no decir.
+
+Verificado en el build: **las trece rutas estáticas siguen estáticas**,
+`/auth/nueva-password` incluida, porque con la bandera apagada el atajo de
+`idiomaDeRenderizado()` sigue cortando. Esa es la única que pasaría a dinámica
+el día que se prenda el portugués, y se acepta: se llega con un token de un
+correo. `/terminos`, `/privacidad` y `/guia` no se traducen y se quedan
+estáticas.
+
+**Estar escrito no es estar prendido.** `LOCALES_CON_INTERFAZ` pasa a
+`['es', 'pt']` y dice que el portugués está *escrito*; `ENABLE_LOCALES` dice
+que se *sirve*, y en producción no está puesta. Hacen falta las dos, y por eso
+son dos: el día que se prenda no hay que deployar nada, y mientras tanto el
+portugués a medio escribir no sale por accidente. Hoy prenderlo daría una
+cuenta en portugués y un mapa en castellano.
+
+#### 2b · Lo que falta de la fase 2
+
+Los ~150 paneles del mapa y sus avisos: alrededor de 22.500 de las 23.537
+palabras —el camino de la cuenta son 1.008, en 164 entradas de catálogo—. Es el trabajo que hace que prender la bandera tenga sentido, y es el
+que necesita la decisión de traductor técnico contra máquina con revisión.
+`InformeView.tsx` (1.541) y `app/guia/` (812) son fase 3.
+
+**Lo que no se traduce, y no es un olvido:** `/terminos`, `/privacidad` y
+`/arrepentimiento` son el contrato bajo la ley argentina (Ley 24.240,
+Res. 424/2020). Una traducción de cortesía de un texto que obliga crea una
+segunda versión que nadie redactó y que podría decir otra cosa. Si alguna vez
+se traducen, las traduce un abogado, no un catálogo. Y los `metadata.title` de
+cada página —el texto de la pestaña del navegador— siguen en castellano:
+traducirlos pide `generateMetadata`, y es otra rebanada.
 
 ### Fase 3 — el informe, los motores y la guía
 
@@ -368,9 +469,12 @@ el portugués.
    idioma. Pasar 1,3 millones de caracteres de contenido con fuentes por una
    máquina y publicarlo sin revisión es, en este producto, el peor negocio
    posible.
-4. **La plata.** 218.000 palabras por idioma si se hiciera todo; ~26.000 para
-   tener la app usable en tres idiomas (fase 2); ~179.000 para las tres fases
-   traducibles completas en un idioma.
+4. **La plata.** 218.000 palabras por idioma si se hiciera todo; **23.537 por
+   idioma** para tener la app usable —70.600 para los tres, no 26.000: ver la
+   corrección del §3—; ~179.000 para las tres fases traducibles completas en un
+   idioma. De esas 23.537 ya están hechas **1.008 en portugués** —164 entradas
+   de catálogo, el camino de la cuenta—, y quedan ~22.500, que son los
+   paneles.
 5. **Si la landing entra.** Es otro repositorio y tiene su propia copia a mano
    de los planes. Yo resolvería esa copia antes de darle tres idiomas.
 
@@ -403,6 +507,7 @@ los números en vez de creerle a este documento:
 | `repartir-practicas-historicas.py` | `practicasHistoricas.ts` por territorio |
 | `repartir-magnitudes.py` | los 788 literales repartidos por fase (ver §4.1) |
 | `magnitud-duplicada.py` | las magnitudes que están dos veces en el mismo archivo |
+| `medir-cascara.py` | cuánta prosa castellana hay en la cáscara, por archivo (ver la corrección del §3) |
 | `auditar-deriva-paginas.py` | la deriva de las páginas traducidas del sitio (fase 0) |
 | `auditar-diccionarios.py` | las claves que le faltan a cada diccionario |
 
