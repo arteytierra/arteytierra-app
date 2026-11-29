@@ -77,6 +77,55 @@ export function traducir(
   return interpolar(t && t.trim() ? t : es, valores);
 }
 
+// ─── Énfasis dentro de la oración ───────────────────────────────────────────
+
+/** Un tramo de una oración con énfasis: el texto y si va resaltado. */
+export interface Tramo {
+  texto: string;
+  fuerte: boolean;
+}
+
+const ENFASIS = /\*([^*\n]+)\*/g;
+
+/**
+ * Parte una oración con énfasis `*así*` en tramos.
+ *
+ * ## Por qué existe
+ *
+ * Los paneles de acequia resaltan el término o el número en medio de la
+ * oración: «colocalo **a escala real** sobre el mapa», 215 `<b>` repartidos
+ * por los paneles técnicos. Eso deja dos salidas malas y hay que evitar las
+ * dos. Partir la oración en tres literales —antes, lo resaltado, después— la
+ * vuelve intraducible: ningún idioma garantiza ese orden, y el guardia de
+ * cobertura no puede encontrar una oración que no existe como literal.
+ * Mandar la traducción a `dangerouslySetInnerHTML` es peor: sería inyectar
+ * markup desde un archivo de datos.
+ *
+ * Así que la oración viaja entera, con el énfasis marcado adentro, y se parte
+ * al dibujarla. La marca es un asterisco simple porque ninguna prosa de la
+ * app usa asteriscos (verificado antes de elegirla).
+ *
+ * ## Qué pasa con una marca mal cerrada
+ *
+ * Nada: el asterisco solitario se muestra tal cual, igual que una `{marca}`
+ * sin valor. Degradar mostrando un asterisco de más es visible y se arregla;
+ * comerse el resto de la oración sería la clase de mentira silenciosa que
+ * esta cañería existe para no cometer.
+ */
+export function partirEnfasis(texto: string): Tramo[] {
+  const out: Tramo[] = [];
+  let i = 0;
+  for (const m of texto.matchAll(ENFASIS)) {
+    const antes = texto.slice(i, m.index);
+    if (antes) out.push({ texto: antes, fuerte: false });
+    out.push({ texto: m[1] ?? '', fuerte: true });
+    i = m.index + m[0].length;
+  }
+  const resto = texto.slice(i);
+  if (resto || out.length === 0) out.push({ texto: resto, fuerte: false });
+  return out;
+}
+
 /** El tipo de la función que recibe cada pantalla. */
 export type Traductor = (es: string, valores?: Valores) => string;
 

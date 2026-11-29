@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { MapPin, Cloud, FolderOpen, Mountain, Droplets, CalendarDays, Layers, Sun, LayoutGrid, Compass, Waves, Route, Eye, Wheat, Leaf, ChevronDown, Waypoints, Boxes, Spline, Sprout, Trees, Bird, SunDim, DollarSign, Wind, Lock, Ruler, Flame, Fence, CloudRain, Shapes, Target, Container, Sparkles, TreeDeciduous, ClipboardList, Scale } from 'lucide-react';
 import { type SeccionRepresa } from '../CutFillPanel';
+import { useTextos } from '@/lib/contextoIdioma';
+import type { Traductor } from '@arteytierra/i18n/catalogo';
 
 /**
  * El riel de navegación de /mapa: qué pestañas existen, cómo se agrupan y cómo
@@ -11,6 +13,23 @@ import { type SeccionRepresa } from '../CutFillPanel';
  * Vivía adentro de MapaTerrenoApp, que ya pasaba las 5.600 líneas. Nada de esto
  * toca el estado de la app —son definiciones y dos componentes de dibujo—, así
  * que se lee y se cambia sin abrir el archivo grande.
+ *
+ * ## Los labels están en castellano y se traducen donde se dibujan
+ *
+ * `TAB_DEFS` y `GRUPOS_RIEL` son constantes de módulo: se evalúan una vez al
+ * importar el archivo, mucho antes de que exista una request y de que se sepa
+ * en qué idioma hay que hablar. Convertirlas en funciones del traductor habría
+ * obligado a cambiar a los seis consumidores que las leen por el `id`
+ * —entitlements, snapshots, la paleta de Ctrl+K, el título del panel abierto—,
+ * ninguno de los cuales quiere texto.
+ *
+ * Así que el castellano del array es la clave, y la traducción pasa en el
+ * borde: `t(def.label)`. Es lo mismo que hace la suscripción con
+ * `rotuloEstado()`. Lo que sí hubo que cambiar son las concatenaciones:
+ * `` `${label} · plan pago` `` no se puede traducir —en otro idioma el orden
+ * puede ser otro— y además el guardia de `textos.test.ts` busca el literal tal
+ * cual está escrito, así que un texto armado a pedazos le resulta invisible.
+ * Cada una pasó a ser una oración entera con marcas.
  */
 
 // ─── Pestañas ───────────────────────────────────────────────────────────────
@@ -131,9 +150,14 @@ export const SUBS_REPRESA: Array<{ id: SubRepresa; label: string }> = [
 /** El tooltip del encabezado dice a qué herramienta abre, que es lo que el clic
  *  hace: sin eso el usuario no tiene cómo saber que el grupo lleva a algún lado
  *  y no sólo despliega. */
-function tituloEncabezado(label: string, primero: Tab | undefined): string {
+function tituloEncabezado(
+  t: Traductor, label: string, primero: Tab | undefined,
+): string {
   const def = primero ? TAB_DEF.get(primero) : undefined;
-  return def ? `${label} — abre ${def.label}` : label;
+  if (!def) return t(label);
+  return t('{grupo} — abre {herramienta}', {
+    grupo: t(label), herramienta: t(def.label),
+  });
 }
 
 /** Un botón de tab en el riel (ícono cuadrado con candado si está bloqueado). */
@@ -143,8 +167,10 @@ function RielTab({ def, activo, lock, onElegir }: {
   lock: boolean;
   onElegir: (id: Tab) => void;
 }) {
+  const t = useTextos();
+  const nombre = t(def.label);
   return (
-    <button title={lock ? `${def.label} · plan pago` : def.label} aria-label={def.label} aria-current={activo || undefined}
+    <button title={lock ? t('{herramienta} · plan pago', { herramienta: nombre }) : nombre} aria-label={nombre} aria-current={activo || undefined}
       onClick={() => onElegir(def.id)}
       className={`relative w-10 h-9 rounded-lg flex items-center justify-center transition-colors ${
         activo
@@ -177,6 +203,7 @@ export function RielAcordeon({ grupo, abierto, tabActivo, onToggle, onElegir, bl
   onElegir: (id: Tab) => void;
   bloqueada: (id: Tab) => boolean;
 }) {
+  const t = useTextos();
   const contieneActivo = grupo.tabs.includes(tabActivo);
 
   // Revelación progresiva: al abrir mostramos sólo las `esenciales`; el resto
@@ -197,7 +224,7 @@ export function RielAcordeon({ grupo, abierto, tabActivo, onToggle, onElegir, bl
     const lock = bloqueada(unico);
     return (
       <div className="w-full flex flex-col items-center">
-        <button onClick={() => onElegir(unico)} title={lock ? `${grupo.label} · plan pago` : grupo.label} aria-current={activo || undefined}
+        <button onClick={() => onElegir(unico)} title={lock ? t('{herramienta} · plan pago', { herramienta: t(grupo.label) }) : t(grupo.label)} aria-current={activo || undefined}
           className={`relative w-11 rounded-lg flex flex-col items-center gap-0.5 py-1 transition-colors ${
             activo
               ? 'bg-moss-700 text-bone-50 shadow-sm'
@@ -205,7 +232,7 @@ export function RielAcordeon({ grupo, abierto, tabActivo, onToggle, onElegir, bl
           }`}>
           {activo && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-sun-400" />}
           {grupo.icon}
-          <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">{grupo.corto}</span>
+          <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">{t(grupo.corto)}</span>
           {lock && (
             <span className="absolute -right-0.5 -top-0.5 w-3 h-3 rounded-full bg-bone-50 border border-bone-200 flex items-center justify-center">
               <Lock className="w-2 h-2 text-ink-700/70" />
@@ -218,7 +245,7 @@ export function RielAcordeon({ grupo, abierto, tabActivo, onToggle, onElegir, bl
 
   return (
     <div className="w-full flex flex-col items-center">
-      <button onClick={onToggle} title={tituloEncabezado(grupo.label, esenciales[0] ?? grupo.tabs[0])} aria-expanded={abierto}
+      <button onClick={onToggle} title={tituloEncabezado(t, grupo.label, esenciales[0] ?? grupo.tabs[0])} aria-expanded={abierto}
         className={`relative w-11 rounded-lg flex flex-col items-center gap-0.5 py-1 transition-colors ${
           contieneActivo && !abierto
             ? 'text-moss-700 bg-moss-50'
@@ -226,7 +253,7 @@ export function RielAcordeon({ grupo, abierto, tabActivo, onToggle, onElegir, bl
         }`}>
         {contieneActivo && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-sun-400" />}
         {grupo.icon}
-        <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">{grupo.corto}</span>
+        <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">{t(grupo.corto)}</span>
       </button>
       {abierto && (
         <div className="w-full flex flex-col items-center gap-0.5 pb-1.5 pt-1 ay-stagger">
@@ -243,12 +270,12 @@ export function RielAcordeon({ grupo, abierto, tabActivo, onToggle, onElegir, bl
           {resto.length > 0 && !activoEnResto && (
             <button
               onClick={() => setMasAbierto(v => !v)}
-              title={mostrarResto ? 'Mostrar menos' : `Más herramientas (${resto.length})`}
+              title={mostrarResto ? t('Mostrar menos') : t('Más herramientas ({cantidad})', { cantidad: resto.length })}
               aria-expanded={mostrarResto}
               className="w-10 rounded-lg flex flex-col items-center gap-0.5 py-0.5 text-ink-700/50 hover:text-ink-900 hover:bg-bone-200/60 transition-colors">
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${mostrarResto ? 'rotate-180' : ''}`} />
               <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">
-                {mostrarResto ? 'Menos' : 'Más'}
+                {mostrarResto ? t('Menos') : t('Más')}
               </span>
             </button>
           )}

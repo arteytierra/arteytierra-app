@@ -11,6 +11,7 @@ import type { TipoDibujo, DibujoEnCurso, MedidaDibujo } from '@/lib/dibujos';
 import { COLORES_DIBUJO } from '@/lib/dibujos';
 import type { CapaUsuario } from '@/lib/capasUsuario';
 import type { TransformarOp } from '@/lib/transformaciones';
+import { useTextos } from '@/lib/contextoIdioma';
 
 type Modo = TipoDibujo | 'seleccion' | 'medir' | 'rectangulo' | 'mano_libre' | 'radio_accion' | null;
 
@@ -39,6 +40,9 @@ interface Props {
   inHeader?:            boolean;
 }
 
+/** Las herramientas, con el título en castellano: la clave del catálogo.
+ *  Es una constante de módulo —se evalúa al importar, sin request ni idioma—,
+ *  así que se traduce donde se dibuja. Ver `mapa/riel.tsx`. */
 const HERRAMIENTAS: Array<{ modo: Modo; icon: React.ReactNode; title: string }> = [
   { modo: 'seleccion',   icon: <MousePointer2 className="w-4 h-4" />, title: 'Seleccionar / borrar' },
   { modo: 'linea',       icon: <Minus         className="w-4 h-4" />, title: 'Línea' },
@@ -63,6 +67,7 @@ export function DibujoToolbar({
   onModo, onColor, onFinalizar, onCancelar, onEliminar, onRenombrar,
   inHeader,
 }: Props) {
+  const t = useTextos();
   const dibujando  = enCurso !== null;
   const editando   = modoDibujo === 'seleccion' && !!seleccionado && !dibujando;
   const [panelOpen,       setPanelOpen]       = useState(false);
@@ -98,16 +103,18 @@ export function DibujoToolbar({
     if (!enCurso) return '';
     const n = enCurso.vertices.length;
     if (modoDibujo === 'circulo' || modoDibujo === 'radio_accion')
-      return n === 0 ? 'Clic: centro' : 'Clic: radio';
+      return n === 0 ? t('Clic: centro') : t('Clic: radio');
     if (modoDibujo === 'cota')
-      return n === 0 ? 'Clic: inicio' : 'Clic: fin';
+      return n === 0 ? t('Clic: inicio') : t('Clic: fin');
     if (modoDibujo === 'rectangulo')
-      return n === 0 ? 'Clic: esquina 1' : 'Clic: esquina opuesta';
+      return n === 0 ? t('Clic: esquina 1') : t('Clic: esquina opuesta');
     if (modoDibujo === 'flecha')
-      return n === 0 ? 'Clic: inicio' : 'Clic: punta';
+      return n === 0 ? t('Clic: inicio') : t('Clic: punta');
     if (modoDibujo === 'punto')
-      return 'Clic: colocar punto';
-    return `${n} pts${minVerts > 0 ? ` / mín ${minVerts}` : ''}`;
+      return t('Clic: colocar punto');
+    return minVerts > 0
+      ? t('{puntos} pts / mín {minimo}', { puntos: n, minimo: minVerts })
+      : t('{puntos} pts', { puntos: n });
   })();
 
   // ── Panel de propiedades (shared content) ──────────────────────────────────
@@ -142,7 +149,7 @@ export function DibujoToolbar({
       {/* Color del elemento seleccionado */}
       {editando && onCambiarColor && (
         <div className="border-t border-bone-200 pt-1.5">
-          <label className="block text-[8px] text-ink-700/50 uppercase mb-1">Color del elemento</label>
+          <label className="block text-[8px] text-ink-700/50 uppercase mb-1">{t('Color del elemento')}</label>
           <div className="grid grid-cols-8 gap-1">
             {COLORES_DIBUJO.map(c => (
               <button
@@ -163,13 +170,13 @@ export function DibujoToolbar({
           <label className="block text-[8px] text-ink-700/50 uppercase mb-1">Orden</label>
           <div className="flex items-center gap-1">
             {onMoverAtras && (
-              <button onClick={onMoverAtras} title="Mover atrás"
+              <button onClick={onMoverAtras} title={t('Mover atrás')}
                 className="flex-1 text-[9px] py-0.5 rounded bg-bone-100 hover:bg-bone-200 text-ink-700 transition-colors">
                 ← Atrás
               </button>
             )}
             {onMoverAdelante && (
-              <button onClick={onMoverAdelante} title="Mover adelante"
+              <button onClick={onMoverAdelante} title={t('Mover adelante')}
                 className="flex-1 text-[9px] py-0.5 rounded bg-bone-100 hover:bg-bone-200 text-ink-700 transition-colors">
                 Adelante →
               </button>
@@ -205,7 +212,7 @@ export function DibujoToolbar({
             type="text"
             value={nombreSeleccionado ?? ''}
             onChange={e => onRenombrar(e.target.value, notasSeleccionado ?? '')}
-            placeholder="Sin nombre…"
+            placeholder={t('Sin nombre…')}
             className="w-full px-2 py-1 rounded-md border border-bone-200 bg-white text-ink-900 text-[10px] placeholder-ink-700/30 focus:outline-none focus:border-moss-500 transition-colors"
           />
           <textarea
@@ -253,7 +260,7 @@ export function DibujoToolbar({
         {/* Color activo */}
         <div ref={colorRef} className="relative shrink-0">
           <button
-            title="Elegir color de dibujo"
+            title={t('Elegir color de dibujo')}
             onClick={() => setColorPickerOpen(o => !o)}
             className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-bone-100 transition-colors"
           >
@@ -285,12 +292,12 @@ export function DibujoToolbar({
               {hintText}
             </span>
             {puedeF && (
-              <button title="Finalizar (Enter)" onClick={onFinalizar}
+              <button title={t('Finalizar (Enter)')} onClick={onFinalizar}
                 className="w-8 h-8 rounded-lg flex items-center justify-center bg-moss-700 hover:bg-moss-600 text-white transition-colors shrink-0">
                 <Check className="w-4 h-4" />
               </button>
             )}
-            <button title="Cancelar (Esc)" onClick={onCancelar}
+            <button title={t('Cancelar (Esc)')} onClick={onCancelar}
               className="w-8 h-8 rounded-lg flex items-center justify-center bg-clay-700 hover:bg-clay-600 text-white transition-colors shrink-0">
               <X className="w-4 h-4" />
             </button>
@@ -301,14 +308,14 @@ export function DibujoToolbar({
         {modoDibujo === 'seleccion' && !dibujando && (
           <>
             <div className="w-px h-5 bg-bone-200 mx-0.5 shrink-0" />
-            <button title="Propiedades / transformar elemento" onClick={() => setPanelOpen(o => !o)}
+            <button title={t('Propiedades / transformar elemento')} onClick={() => setPanelOpen(o => !o)}
               className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
                 panelOpen ? 'bg-moss-100 text-moss-900 ring-1 ring-moss-400' : 'text-ink-700/60 hover:bg-bone-100'
               }`}>
               <SlidersHorizontal className="w-4 h-4" />
             </button>
             {editando && (
-              <button title="Eliminar seleccionado (Supr)" onClick={onEliminar}
+              <button title={t('Eliminar seleccionado (Supr)')} onClick={onEliminar}
                 className="w-8 h-8 rounded-lg flex items-center justify-center bg-clay-700 hover:bg-clay-600 text-white transition-colors shrink-0">
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -331,7 +338,7 @@ export function DibujoToolbar({
       <div style={{ pointerEvents: 'auto' }}>
         <button
           onClick={() => setColapsada(false)}
-          title="Mostrar herramientas de dibujo"
+          title={t('Mostrar herramientas de dibujo')}
           className="flex items-center gap-1.5 px-3 h-7 rounded-lg bg-white/97 backdrop-blur-sm shadow-paper border border-bone-200 text-[10px] text-ink-700/70 hover:text-moss-700 transition-colors"
         >
           <ChevronDown className="w-3.5 h-3.5" />
@@ -350,7 +357,7 @@ export function DibujoToolbar({
         {HERRAMIENTAS.map(({ modo, icon, title }) => (
           <button
             key={modo}
-            title={title}
+            title={t(title)}
             onClick={() => onModo(modoDibujo === modo ? null : modo)}
             className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
               modoDibujo === modo ? 'bg-sun-500 text-ink-950' : 'text-ink-700/80 hover:bg-bone-100'
@@ -364,7 +371,7 @@ export function DibujoToolbar({
 
         <div ref={colorRef} className="relative shrink-0">
           <button
-            title="Elegir color de dibujo"
+            title={t('Elegir color de dibujo')}
             onClick={() => setColorPickerOpen(o => !o)}
             className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-bone-100 transition-colors"
           >
@@ -395,12 +402,12 @@ export function DibujoToolbar({
               {hintText}
             </span>
             {puedeF && (
-              <button title="Finalizar (Enter)" onClick={onFinalizar}
+              <button title={t('Finalizar (Enter)')} onClick={onFinalizar}
                 className="w-8 h-8 rounded-lg flex items-center justify-center bg-moss-700 hover:bg-moss-600 text-white transition-colors shrink-0">
                 <Check className="w-4 h-4" />
               </button>
             )}
-            <button title="Cancelar (Esc)" onClick={onCancelar}
+            <button title={t('Cancelar (Esc)')} onClick={onCancelar}
               className="w-8 h-8 rounded-lg flex items-center justify-center bg-clay-700 hover:bg-clay-600 text-white transition-colors shrink-0">
               <X className="w-4 h-4" />
             </button>
@@ -410,14 +417,14 @@ export function DibujoToolbar({
         {modoDibujo === 'seleccion' && !dibujando && (
           <>
             <div className="w-px h-5 bg-bone-200 mx-0.5 shrink-0" />
-            <button title="Propiedades / transformar elemento" onClick={() => setPanelOpen(o => !o)}
+            <button title={t('Propiedades / transformar elemento')} onClick={() => setPanelOpen(o => !o)}
               className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
                 panelOpen ? 'bg-moss-100 text-moss-900 ring-1 ring-moss-400' : 'text-ink-700/80 hover:bg-bone-100'
               }`}>
               <SlidersHorizontal className="w-4 h-4" />
             </button>
             {editando && (
-              <button title="Eliminar seleccionado (Supr)" onClick={onEliminar}
+              <button title={t('Eliminar seleccionado (Supr)')} onClick={onEliminar}
                 className="w-8 h-8 rounded-lg flex items-center justify-center bg-clay-700 hover:bg-clay-600 text-white transition-colors shrink-0">
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
@@ -428,7 +435,7 @@ export function DibujoToolbar({
         <div className="w-px h-5 bg-bone-200 mx-0.5 shrink-0" />
 
         <button
-          title="Ocultar barra de herramientas"
+          title={t('Ocultar barra de herramientas')}
           onClick={() => setColapsada(true)}
           className="w-8 h-8 rounded-lg flex items-center justify-center text-ink-700/50 hover:bg-bone-100 transition-colors shrink-0"
         >
@@ -446,6 +453,7 @@ export function DibujoToolbar({
 const num = (s: string) => parseFloat(s.replace(',', '.'));
 
 function TransformarControles({ onTransformar, disabled = false }: { onTransformar: (op: TransformarOp) => void; disabled?: boolean }) {
+  const t = useTextos();
   const [escala, setEscala] = useState('1.1');
   const [rot,    setRot]    = useState('90');
   const [desf,   setDesf]   = useState('5');
@@ -467,7 +475,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
 
       <div className="flex items-center gap-1">
         <Scaling className="w-3 h-3 text-ink-700/50 shrink-0" />
-        <input className={inputCls} value={escala} onChange={e => setEscala(e.target.value)} title="Factor de escala" />
+        <input className={inputCls} value={escala} onChange={e => setEscala(e.target.value)} title={t('Factor de escala')} />
         <span className="text-[8px] text-ink-700/40">×</span>
         <button className={btnCls} title="Escalar" onClick={() => { const f = num(escala); if (f > 0) onTransformar({ op: 'escala', factor: f }); }}>
           <Check className="w-3 h-3" />
@@ -476,7 +484,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
 
       <div className="flex items-center gap-1">
         <RotateCw className="w-3 h-3 text-ink-700/50 shrink-0" />
-        <input className={inputCls} value={rot} onChange={e => setRot(e.target.value)} title="Ángulo (° antihorario)" />
+        <input className={inputCls} value={rot} onChange={e => setRot(e.target.value)} title={t('Ángulo (° antihorario)')} />
         <span className="text-[8px] text-ink-700/40">°</span>
         <button className={btnCls} title="Rotar" onClick={() => { const g = num(rot); if (Number.isFinite(g)) onTransformar({ op: 'rotar', grados: g }); }}>
           <Check className="w-3 h-3" />
@@ -485,27 +493,27 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
 
       <div className="flex items-center gap-1">
         <Spline className="w-3 h-3 text-ink-700/50 shrink-0" />
-        <input className={inputCls} value={desf} onChange={e => setDesf(e.target.value)} title="Distancia de desfase (m). Negativo = lado opuesto" />
+        <input className={inputCls} value={desf} onChange={e => setDesf(e.target.value)} title={t('Distancia de desfase (m). Negativo = lado opuesto')} />
         <span className="text-[8px] text-ink-700/40">m</span>
-        <button className={btnCls} title="Desfasar / offset" onClick={() => { const d = num(desf); if (Number.isFinite(d)) onTransformar({ op: 'desfase', distM: d }); }}>
+        <button className={btnCls} title={t('Desfasar / offset')} onClick={() => { const d = num(desf); if (Number.isFinite(d)) onTransformar({ op: 'desfase', distM: d }); }}>
           <Check className="w-3 h-3" />
         </button>
       </div>
 
       <div className="flex items-center gap-1">
         <span className="text-[8px] text-ink-700/40 shrink-0 w-9">Redond.</span>
-        <input className={inputCls} value={fil} onChange={e => setFil(e.target.value)} title="Radio de redondeo (m)" />
+        <input className={inputCls} value={fil} onChange={e => setFil(e.target.value)} title={t('Radio de redondeo (m)')} />
         <span className="text-[8px] text-ink-700/40">m</span>
-        <button className={btnCls} title="Redondear esquinas (fillet)" onClick={() => { const r = num(fil); if (r > 0) onTransformar({ op: 'fillet', radio: r }); }}>
+        <button className={btnCls} title={t('Redondear esquinas (fillet)')} onClick={() => { const r = num(fil); if (r > 0) onTransformar({ op: 'fillet', radio: r }); }}>
           <Check className="w-3 h-3" />
         </button>
       </div>
 
       <div className="flex items-center gap-1">
-        <span className="text-[8px] text-ink-700/40 shrink-0 w-9">Chaflán</span>
-        <input className={inputCls} value={cha} onChange={e => setCha(e.target.value)} title="Distancia de chaflán (m)" />
+        <span className="text-[8px] text-ink-700/40 shrink-0 w-9">{t('Chaflán')}</span>
+        <input className={inputCls} value={cha} onChange={e => setCha(e.target.value)} title={t('Distancia de chaflán (m)')} />
         <span className="text-[8px] text-ink-700/40">m</span>
-        <button className={btnCls} title="Achaflanar esquinas (chamfer)" onClick={() => { const x = num(cha); if (x > 0) onTransformar({ op: 'chamfer', dist: x }); }}>
+        <button className={btnCls} title={t('Achaflanar esquinas (chamfer)')} onClick={() => { const x = num(cha); if (x > 0) onTransformar({ op: 'chamfer', dist: x }); }}>
           <Check className="w-3 h-3" />
         </button>
       </div>
@@ -513,11 +521,11 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
       <div className="flex items-center gap-1">
         <span className="text-[8px] text-ink-700/40 mr-auto">Espejo</span>
         <button className="w-6 h-6 rounded flex items-center justify-center bg-bone-100 hover:bg-bone-200 text-ink-700 transition-colors"
-          title="Espejo horizontal" onClick={() => onTransformar({ op: 'espejo', eje: 'vertical' })}>
+          title={t('Espejo horizontal')} onClick={() => onTransformar({ op: 'espejo', eje: 'vertical' })}>
           <FlipHorizontal2 className="w-3.5 h-3.5" />
         </button>
         <button className="w-6 h-6 rounded flex items-center justify-center bg-bone-100 hover:bg-bone-200 text-ink-700 transition-colors"
-          title="Espejo vertical" onClick={() => onTransformar({ op: 'espejo', eje: 'horizontal' })}>
+          title={t('Espejo vertical')} onClick={() => onTransformar({ op: 'espejo', eje: 'horizontal' })}>
           <FlipVertical2 className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -534,8 +542,8 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
             <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={filas} onChange={e => setFilas(e.target.value)} title="Filas" />
             <span className="text-[8px] text-ink-700/40">×</span>
             <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={cols} onChange={e => setCols(e.target.value)} title="Columnas" />
-            <input className="w-10 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={paso} onChange={e => setPaso(e.target.value)} title="Paso (m)" />
-            <button className={btnCls} title="Matriz rectangular"
+            <input className="w-10 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={paso} onChange={e => setPaso(e.target.value)} title={t('Paso (m)')} />
+            <button className={btnCls} title={t('Matriz rectangular')}
               onClick={() => { const f = num(filas), c = num(cols), p = num(paso); if (f >= 1 && c >= 1 && p) onTransformar({ op: 'matrizRect', filas: f, cols: c, pasoX: p, pasoY: p }); }}>
               <Check className="w-3 h-3" />
             </button>
@@ -543,9 +551,9 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
           <p className="text-[8px] text-ink-700/40 uppercase">Polar</p>
           <div className="flex items-center gap-1">
             <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={pN} onChange={e => setPN(e.target.value)} title="Cantidad" />
-            <input className="w-10 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={pAng} onChange={e => setPAng(e.target.value)} title="Ángulo total (°)" />
+            <input className="w-10 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={pAng} onChange={e => setPAng(e.target.value)} title={t('Ángulo total (°)')} />
             <span className="text-[8px] text-ink-700/40">°</span>
-            <button className={btnCls} title="Matriz polar"
+            <button className={btnCls} title={t('Matriz polar')}
               onClick={() => { const n = num(pN), a = num(pAng); if (n >= 2 && Number.isFinite(a)) onTransformar({ op: 'matrizPolar', cantidad: n, anguloTotal: a }); }}>
               <Check className="w-3 h-3" />
             </button>

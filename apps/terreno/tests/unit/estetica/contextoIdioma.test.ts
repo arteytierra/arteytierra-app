@@ -1,0 +1,105 @@
+import { createElement, type ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { ProveedorIdioma, useTextos, useTextosRicos, rico } from '../../../lib/contextoIdioma';
+import { textos } from '../../../lib/textos';
+
+/**
+ * Que el idioma llegue de verdad al fondo del árbol.
+ *
+ * El resto de los tests de traducción miran el catálogo y el traductor, que
+ * son funciones puras. Lo que ninguno puede ver es la cañería: que el
+ * proveedor entregue el traductor a un componente que cuelga cinco niveles
+ * más abajo, y que un componente **sin** proveedor arriba muestre castellano
+ * en vez de romperse.
+ *
+ * Se renderiza con `renderToStaticMarkup` y `createElement` —sin JSX— para no
+ * tocar la configuración de vitest, que a propósito sólo toma `.test.ts`: los
+ * tests de esta app son de funciones puras y este es el único que necesita
+ * montar un componente. Tampoco hace falta un DOM: el render a texto alcanza
+ * para preguntar qué dice la pantalla.
+ */
+
+/** Un componente que sólo dice lo que le da el contexto. */
+function Sonda(): ReactNode {
+  const t = useTextos();
+  return createElement('span', null, t('Guardar en la nube'));
+}
+
+/** Uno que cuelga de otros tres, para que el contexto tenga que viajar. */
+function Hondo(): ReactNode {
+  return createElement('div', null, createElement('div', null, createElement(Sonda)));
+}
+
+/** Uno que usa el énfasis. */
+function ConEnfasis(): ReactNode {
+  const tr = useTextosRicos();
+  return createElement('p', null, tr('Elegí un elemento y colocalo *a escala real* sobre el mapa. Los redondos y los vehículos se estampan con un clic (el sello queda activo para poner varios); los *canteros y masas* se dibujan a mano (clic en cada vértice, Enter para cerrar). Se ven también en la vista 3D.'));
+}
+
+function renderizar(nodo: ReactNode): string {
+  return renderToStaticMarkup(nodo as Parameters<typeof renderToStaticMarkup>[0]);
+}
+
+describe('el idioma en el árbol cliente', () => {
+  it('EL PROVEEDOR LLEGA AL FONDO DEL ÁRBOL', () => {
+    const html = renderizar(
+      createElement(ProveedorIdioma, { locale: 'pt' }, createElement(Hondo)),
+    );
+    expect(html).toContain('Salvar na nuvem');
+  });
+
+  it('SIN PROVEEDOR SALE CASTELLANO, NO SE ROMPE', () => {
+    // La misma degradación que la de una entrada que falta, una capa afuera:
+    // olvidarse el proveedor tiene que costar una pantalla en castellano, no
+    // una pantalla en blanco.
+    expect(renderizar(createElement(Sonda))).toContain('Guardar en la nube');
+  });
+
+  it('EL CASTELLANO EXPLÍCITO NO TOCA NINGÚN CATÁLOGO', () => {
+    const html = renderizar(
+      createElement(ProveedorIdioma, { locale: 'es' }, createElement(Sonda)),
+    );
+    expect(html).toContain('Guardar en la nube');
+  });
+
+  it('UN IDIOMA SIN CATÁLOGO TAMPOCO ROMPE', () => {
+    const html = renderizar(
+      createElement(ProveedorIdioma, { locale: 'fr' }, createElement(Sonda)),
+    );
+    expect(html).toContain('Guardar en la nube');
+  });
+
+  it('EL ÉNFASIS SALE EN NEGRITA Y TRADUCIDO', () => {
+    const html = renderizar(
+      createElement(ProveedorIdioma, { locale: 'pt' }, createElement(ConEnfasis)),
+    );
+    expect(html).toContain('<b>em escala real</b>');
+    expect(html).toContain('<b>canteiros e maciços</b>');
+    // La oración entera, no tres pedazos: eso es lo que la hace traducible.
+    expect(html).toContain('Escolha um elemento');
+  });
+
+  it('LO RESALTADO PUEDE SER OTRA COSA QUE UNA NEGRITA', () => {
+    // Las notas de los paneles mandan a otra pestaña desde el medio de la
+    // frase, y la frase sigue siendo una.
+    const html = renderizar(
+      rico(
+        textos('pt'),
+        'Calculá primero la *topografía* (grilla densa) para analizar la visibilidad del terreno.',
+        undefined,
+        (txt) => createElement('button', null, txt),
+      ) as ReactNode,
+    );
+    expect(html).toContain('<button>topografia</button>');
+    expect(html).toContain('grade densa');
+  });
+
+  it('`rico` ES LO QUE USA QUIEN MONTA EL PROVEEDOR', () => {
+    // Un componente no puede leer el contexto que él mismo provee: el hook le
+    // devolvería castellano siempre, y en silencio. `MapaTerrenoApp` está en
+    // ese caso y por eso llama a la función con su propio traductor.
+    const html = renderizar(rico(textos('pt'), 'Guardar en la nube') as ReactNode);
+    expect(html).toContain('Salvar na nuvem');
+  });
+});

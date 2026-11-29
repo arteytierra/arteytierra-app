@@ -25,16 +25,27 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  *
  * ## Qué tan escrito está el portugués (fase 2, en curso)
  *
- * Traducido y con guardia: **el camino de la cuenta** —ingreso, registro,
- * recuperar contraseña, bienvenida, cuenta, completar datos, suscripción,
- * canje, el cartel de función bloqueada y las pantallas de error—. Es la
- * parte que una persona ve *antes* de pagar, y es la que decide si la app se
- * puede vender afuera.
+ * Traducido y con guardia, en dos rebanadas:
  *
- * Sin traducir todavía: los ~150 paneles de análisis del mapa, el informe y
- * la guía. Son otras ~22.000 palabras medidas, y el reparto está en
+ * - **El camino de la cuenta** —ingreso, registro, recuperar contraseña,
+ *   bienvenida, cuenta, completar datos, suscripción, canje, el cartel de
+ *   función bloqueada y las pantallas de error—. Es la parte que una persona
+ *   ve *antes* de pagar, y es la que decide si la app se puede vender afuera.
+ * - **El marco de `/mapa`** —el riel de la Escala de Permanencia, la barra
+ *   superior, la de estado, la barra de dibujo, la paleta de Ctrl+K, los menús
+ *   de Archivo y Ajustes, el onboarding, los avisos que contesta la app y el
+ *   candado de las features pagas—. Es todo lo que se ve de `/mapa` sin abrir
+ *   ningún análisis.
+ *
+ * Son 514 entradas de catálogo, 2.752 palabras de castellano, sobre 19
+ * archivos declarados en `tests/unit/estetica/textos.test.ts`.
+ *
+ * Sin traducir todavía: los paneles de cada análisis, el informe y la guía.
+ * Medidos: **12.761 palabras en 133 archivos** (y la cáscara entera son
+ * 15.925, no las ~23.500 que decía el plan antes de que el medidor dejara de
+ * contar genéricos de TypeScript como texto). El reparto está en
  * `_research/PLAN_IDIOMAS_ACEQUIA.md`. Hasta que eso esté, prender la bandera
- * daría una cuenta en portugués y un mapa en castellano.
+ * daría un mapa con el marco en portugués y cada análisis en castellano.
  *
  * Los textos legales —`/terminos`, `/privacidad`, `/arrepentimiento`— **no se
  * traducen y no es un olvido**: son el contrato bajo la ley argentina

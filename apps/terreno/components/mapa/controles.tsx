@@ -1,6 +1,7 @@
 'use client';
 
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
+import { useTextos } from '@/lib/contextoIdioma';
 import { useState, useEffect, useRef } from 'react';
 import { Trash2, Mountain, X, PenLine, FileDown, FileUp, ImagePlus } from 'lucide-react';
 import { decimalAGMS } from '@/lib/coordenadas';
@@ -52,6 +53,7 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
   pin: Pin; editando: boolean; onEdit: () => void;
   onUpdate: (campo: Partial<Pin>) => void; onDelete: () => void;
 }) {
+  const t = useTextos();
   const inputCls = 'w-full px-2 py-1.5 rounded-md border border-bone-200 bg-white text-ink-950 text-xs focus:outline-none focus:ring-2 focus:ring-moss-500/30 focus:border-moss-500 transition-colors';
   return (
     <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
@@ -71,11 +73,11 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
       {editando && (
         <div className="border-t border-bone-200 p-2.5 space-y-2">
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">Nombre</label>
+            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Nombre')}</label>
             <input className={inputCls} value={pin.nombre} onChange={e => onUpdate({ nombre: e.target.value })} />
           </div>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">Ícono</label>
+            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Ícono')}</label>
             <div className="flex flex-wrap gap-1">
               {ICONOS_PIN.map(ic => (
                 <button key={ic} onClick={() => onUpdate({ icono: ic })}
@@ -86,7 +88,7 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
             </div>
           </div>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">Color del marcador</label>
+            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Color del marcador')}</label>
             <div className="flex items-center gap-2">
               <input type="color" value={pin.color} onChange={e => onUpdate({ color: e.target.value })} className="w-8 h-8 rounded cursor-pointer border border-bone-200 p-0.5" />
               <span className="text-[10px] font-mono text-ink-700/50">{pin.color}</span>
@@ -129,6 +131,7 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
 
 // ─── Entrada por coordenadas relativas (distancia<azimut) ──────────────────────
 function EntradaCoordenada({ onEnviar }: { onEnviar: (distM: number, azDeg: number | null) => boolean }) {
+  const t = useTextos();
   const [valor, setValor] = useState('');
   const [error, setError] = useState(false);
 
@@ -148,16 +151,16 @@ function EntradaCoordenada({ onEnviar }: { onEnviar: (distM: number, azDeg: numb
 
   return (
     <div className="flex items-center gap-1.5" style={{ pointerEvents: 'auto' }}>
-      <span className="text-[10px] text-bone-50/50 font-mono" title="Escribí el largo en metros (usa la dirección del cursor) o largo<ángulo">m / m&lt;°</span>
+      <span className="text-[10px] text-bone-50/50 font-mono" title={t('Escribí el largo en metros (usa la dirección del cursor) o largo<ángulo')}>m / m&lt;°</span>
       <input
         value={valor}
         onChange={e => { setValor(e.target.value); setError(false); }}
         onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); enviar(); } e.stopPropagation(); }}
-        placeholder="20 · 20<90"
+        placeholder={t('20 · 20<90')}
         className={`w-24 text-[11px] font-mono bg-white/95 rounded px-2 py-0.5 text-ink-900 focus:outline-none ${error ? 'ring-1 ring-clay-500' : ''}`}
       />
       <button onClick={enviar} className="text-[10px] font-semibold text-bone-50 bg-moss-700 hover:bg-moss-600 rounded px-2 py-0.5 transition-colors">
-        +punto
+        {t('+punto')}
       </button>
     </div>
   );
@@ -165,6 +168,7 @@ function EntradaCoordenada({ onEnviar }: { onEnviar: (distM: number, azDeg: numb
 
 // ─── Coordenadas del cursor (lee un ref por rAF → aísla los re-renders) ─────────
 function CursorCoords({ cursorRef }: { cursorRef: React.RefObject<{ lat: number; lng: number } | null> }) {
+  const t = useTextos();
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   useEffect(() => {
     let raf = 0;
@@ -181,7 +185,7 @@ function CursorCoords({ cursorRef }: { cursorRef: React.RefObject<{ lat: number;
     return () => cancelAnimationFrame(raf);
   }, [cursorRef]);
   return (
-    <span className="tabular-nums whitespace-nowrap" title="Coordenadas del cursor">
+    <span className="tabular-nums whitespace-nowrap" title={t('Coordenadas del cursor')}>
       {pos ? `${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)}` : '—, —'}
     </span>
   );
@@ -190,7 +194,7 @@ function CursorCoords({ cursorRef }: { cursorRef: React.RefObject<{ lat: number;
 // ─── Barra de estado inferior (estilo CAD) ──────────────────────────────────────
 export function BarraEstado({
   cursorRef, escala, snapActivo, orthoActivo, onToggleSnap, onToggleOrtho,
-  modoLabel, entradaActiva, onEntradaCoord, areaHa, nMojones,
+  modoLabel, modoEnReposo, entradaActiva, onEntradaCoord, areaHa, nMojones,
   onExportarDXF, onImportarDXF, overlay, onCargarImagen, onCargarGeoTIFF, onOpacidadOverlay, onQuitarOverlay,
   onCargarDEM, onQuitarDEM, demCargado,
   onAbrirPaleta, onAbrirAyuda,
@@ -202,6 +206,11 @@ export function BarraEstado({
   onToggleSnap:     () => void;
   onToggleOrtho:    () => void;
   modoLabel:        string;
+  /** Si el mapa no espera ningún clic. Antes se deducía comparando `modoLabel`
+   *  con la palabra «Listo», que es inferir el estado del texto que se muestra:
+   *  traducido, el rótulo deja de coincidir y el punto late con el mapa
+   *  quieto. */
+  modoEnReposo:     boolean;
   entradaActiva:    boolean;
   onEntradaCoord:   (distM: number, azDeg: number | null) => boolean;
   areaHa:           number | null;
@@ -219,6 +228,7 @@ export function BarraEstado({
   onAbrirPaleta:    () => void;
   onAbrirAyuda:     () => void;
 }) {
+  const t = useTextos();
   const [cadOpen, setCadOpen] = useState(false);
   const tog = 'flex items-center gap-1 px-2 h-5 rounded text-[10px] font-bold tracking-wide transition-colors';
 
@@ -226,18 +236,18 @@ export function BarraEstado({
     <footer className="relative flex items-center gap-2.5 h-7 px-3 bg-ink-950 text-bone-50/75 text-[11px] font-mono shrink-0 border-t border-ink-800 z-[1200] no-print">
       {/* Modo activo */}
       <span className="flex items-center gap-1.5 min-w-0">
-        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${modoLabel === 'Listo' ? 'bg-bone-50/30' : 'bg-moss-400 animate-pulse'}`} />
+        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${modoEnReposo ? 'bg-bone-50/30' : 'bg-moss-400 animate-pulse'}`} />
         <span className="truncate text-bone-50/90">{modoLabel}</span>
       </span>
 
       <span className="w-px h-3.5 bg-ink-700" />
 
       {/* SNAP / ORTO */}
-      <button onClick={onToggleSnap} title="Snap a puntos (F3)"
+      <button onClick={onToggleSnap} title={t('Snap a puntos (F3)')}
         className={`${tog} ${snapActivo ? 'bg-moss-700 text-bone-50' : 'text-bone-50/40 hover:bg-ink-800'}`}>
         SNAP
       </button>
-      <button onClick={onToggleOrtho} title="Modo ortogonal 90° (F8)"
+      <button onClick={onToggleOrtho} title={t('Modo ortogonal 90° (F8)')}
         className={`${tog} ${orthoActivo ? 'bg-moss-700 text-bone-50' : 'text-bone-50/40 hover:bg-ink-800'}`}>
         ORTO
       </button>
@@ -258,7 +268,12 @@ export function BarraEstado({
           {/* La palabra entera y no un sufijo: el plural de «mojón» mueve el
               acento y lo pierde, así que pegarle «es» imprimía «4 mojónes».
               Y la superficie con coma, que es el separador decimal de acá. */}
-          {nMojones} {nMojones === 1 ? 'mojón' : 'mojones'}{areaHa ? ` · ${formatearDecimales(areaHa, 2)} ha` : ''}
+          {nMojones === 1
+            ? t('1 mojón{area}', { area: areaHa ? t(' · {ha} ha', { ha: formatearDecimales(areaHa, 2) }) : '' })
+            : t('{cuantos} mojones{area}', {
+                cuantos: nMojones,
+                area: areaHa ? t(' · {ha} ha', { ha: formatearDecimales(areaHa, 2) }) : '',
+              })}
         </span>
       )}
       <span className="w-px h-3.5 bg-ink-700 hidden sm:inline-block" />
@@ -269,7 +284,7 @@ export function BarraEstado({
       <span className="w-px h-3.5 bg-ink-700" />
 
       {/* Escala */}
-      <span className="flex items-center gap-1.5 whitespace-nowrap" title="Escala gráfica aproximada">
+      <span className="flex items-center gap-1.5 whitespace-nowrap" title={t('Escala gráfica aproximada')}>
         <span className="inline-block border-l-2 border-r-2 border-b-2 border-bone-50/60 h-1.5" style={{ width: Math.min(escala.pixeles, 60) }} />
         {escala.label}
       </span>
@@ -277,11 +292,11 @@ export function BarraEstado({
       <span className="w-px h-3.5 bg-ink-700" />
 
       {/* Paleta de comandos + ayuda */}
-      <button onClick={onAbrirPaleta} title="Paleta de comandos (Ctrl+K)"
+      <button onClick={onAbrirPaleta} title={t('Paleta de comandos (Ctrl+K)')}
         className={`${tog} text-bone-50/55 hover:bg-ink-800`}>
         ⌘K
       </button>
-      <button onClick={onAbrirAyuda} title="Atajos de teclado (?)"
+      <button onClick={onAbrirAyuda} title={t('Atajos de teclado (?)')}
         className={`${tog} text-bone-50/55 hover:bg-ink-800`}>
         ?
       </button>
@@ -290,7 +305,7 @@ export function BarraEstado({
 
       {/* Archivo CAD / plano (popover) */}
       <div className="relative">
-        <button onClick={() => setCadOpen(o => !o)} title="Archivo CAD / plano de referencia"
+        <button onClick={() => setCadOpen(o => !o)} title={t('Archivo CAD / plano de referencia')}
           className={`${tog} ${cadOpen || overlay ? 'bg-ink-700 text-bone-50' : 'text-bone-50/55 hover:bg-ink-800'}`}>
           <FileDown className="w-3 h-3" /> CAD
         </button>
@@ -334,6 +349,7 @@ function PanelArchivoCAD({
   onQuitarDEM:    () => void;
   demCargado:     boolean;
 }) {
+  const t = useTextos();
   const dxfRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLInputElement>(null);
   const tifRef = useRef<HTMLInputElement>(null);
@@ -342,12 +358,12 @@ function PanelArchivoCAD({
 
   return (
     <div className="flex flex-col gap-1 p-1.5 bg-white/97 backdrop-blur-sm rounded-xl shadow-paper border border-bone-200 w-44">
-      <p className="text-[8px] uppercase tracking-wide text-ink-700/50 px-0.5">Archivo CAD / plano</p>
+      <p className="text-[8px] uppercase tracking-wide text-ink-700/50 px-0.5">{t('Archivo CAD / plano')}</p>
       <div className="flex gap-1">
-        <button onClick={onExportarDXF} title="Exportar dibujos a DXF (AutoCAD)" className={`${btn} bg-moss-700 hover:bg-moss-600 text-white`}>
+        <button onClick={onExportarDXF} title={t('Exportar dibujos a DXF (AutoCAD)')} className={`${btn} bg-moss-700 hover:bg-moss-600 text-white`}>
           <FileDown className="w-3 h-3" /> DXF
         </button>
-        <button onClick={() => dxfRef.current?.click()} title="Importar un archivo DXF" className={`${btn} bg-bone-100 hover:bg-bone-200 text-ink-700`}>
+        <button onClick={() => dxfRef.current?.click()} title={t('Importar un archivo DXF')} className={`${btn} bg-bone-100 hover:bg-bone-200 text-ink-700`}>
           <FileUp className="w-3 h-3" /> DXF
         </button>
       </div>
@@ -355,27 +371,27 @@ function PanelArchivoCAD({
         onChange={e => { const f = e.target.files?.[0]; if (f) onImportarDXF(f); e.target.value = ''; }} />
 
       {!overlay ? (
-        <button onClick={() => imgRef.current?.click()} title="Pegar una imagen de plano para calcar encima"
+        <button onClick={() => imgRef.current?.click()} title={t('Pegar una imagen de plano para calcar encima')}
           className={`${btn} bg-bone-100 hover:bg-bone-200 text-ink-700`}>
-          <ImagePlus className="w-3 h-3" /> Pegar plano
+          <ImagePlus className="w-3 h-3" /> {t('Pegar plano')}
         </button>
       ) : (
         <div className="space-y-1 px-0.5 pt-0.5 border-t border-bone-200">
           <div className="flex items-center justify-between">
-            <span className="text-[9px] text-ink-700/60">Opacidad plano</span>
-            <button onClick={onQuitarImagen} title="Quitar plano" className="text-ink-700/40 hover:text-clay-500">
+            <span className="text-[9px] text-ink-700/60">{t('Opacidad plano')}</span>
+            <button onClick={onQuitarImagen} title={t('Quitar plano')} className="text-ink-700/40 hover:text-clay-500">
               <X className="w-3 h-3" />
             </button>
           </div>
           <input type="range" min={0} max={1} step={0.05} value={overlay.opacidad}
             onChange={e => onOpacidad(parseFloat(e.target.value))} className="w-full accent-moss-700" />
-          <p className="text-[8px] text-ink-700/40 leading-tight">Arrastrá ↙ ↗ para escalar y ✥ para mover.</p>
+          <p className="text-[8px] text-ink-700/40 leading-tight">{t('Arrastrá ↙ ↗ para escalar y ✥ para mover.')}</p>
         </div>
       )}
       <input ref={imgRef} type="file" accept="image/*" className="hidden"
         onChange={e => { const f = e.target.files?.[0]; if (f) onCargarImagen(f); e.target.value = ''; }} />
 
-      <button onClick={() => tifRef.current?.click()} title="Importar un GeoTIFF de dron o IGN (se georreferencia solo)"
+      <button onClick={() => tifRef.current?.click()} title={t('Importar un GeoTIFF de dron o IGN (se georreferencia solo)')}
         className={`${btn} bg-bone-100 hover:bg-bone-200 text-ink-700`}>
         <ImagePlus className="w-3 h-3" /> GeoTIFF
       </button>
@@ -383,13 +399,13 @@ function PanelArchivoCAD({
         onChange={e => { const f = e.target.files?.[0]; if (f) onCargarGeoTIFF(f); e.target.value = ''; }} />
 
       <button onClick={() => demRef.current?.click()}
-        title="Importar un modelo de elevación propio (dron RTK, estación total, MDE oficial). Reemplaza al satelital para las curvas de nivel."
+        title={t('Importar un modelo de elevación propio (dron RTK, estación total, MDE oficial). Reemplaza al satelital para las curvas de nivel.')}
         className={`${btn} ${demCargado ? 'bg-moss-100 text-moss-900 hover:bg-moss-200' : 'bg-bone-100 hover:bg-bone-200 text-ink-700'}`}>
-        <Mountain className="w-3 h-3" /> {demCargado ? 'MDE propio ✓' : 'MDE propio'}
+        <Mountain className="w-3 h-3" /> {demCargado ? t('MDE propio ✓') : t('MDE propio')}
       </button>
       {demCargado && (
         <button onClick={onQuitarDEM} className="text-[9px] text-clay-700 hover:underline px-0.5 text-left">
-          Volver al modelo satelital
+          {t('Volver al modelo satelital')}
         </button>
       )}
       <input ref={demRef} type="file" accept=".tif,.tiff,image/tiff" className="hidden"

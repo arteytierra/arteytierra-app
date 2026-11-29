@@ -15,6 +15,7 @@ import Image from 'next/image';
 import { Lock, ArrowRight } from 'lucide-react';
 import { NOMBRE_PLAN, planMinimo, type Feature, type Plan } from '@/lib/entitlements';
 import { registrarCandado } from '@/lib/telemetria';
+import { useTextos } from '@/lib/contextoIdioma';
 
 interface Props {
   feature:    Feature;
@@ -25,6 +26,7 @@ interface Props {
 }
 
 export function FeatureLock({ feature, plan, titulo, beneficio, previewSrc }: Props) {
+  const t = useTextos();
   const min = planMinimo(feature);
 
   useEffect(() => {
@@ -62,11 +64,11 @@ export function FeatureLock({ feature, plan, titulo, beneficio, previewSrc }: Pr
         onClick={() => registrarCandado(feature, plan, 'cta_click')}
         className="w-full flex items-center justify-center gap-1.5 text-[13px] font-medium bg-sun-500 text-ink-900 rounded-lg px-3 py-2.5 hover:brightness-95 transition-all"
       >
-        Desbloqueá con {NOMBRE_PLAN[min]}
+        {t('Desbloqueá con {plan}', { plan: NOMBRE_PLAN[min] })}
         <ArrowRight className="w-3.5 h-3.5" />
       </a>
       <p className="text-[10px] text-center text-ink-700/45">
-        Tu plan actual es {NOMBRE_PLAN[plan]}.
+        {t('Tu plan actual es {plan}.', { plan: NOMBRE_PLAN[plan] })}
       </p>
     </div>
   );

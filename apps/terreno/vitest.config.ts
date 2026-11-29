@@ -13,8 +13,17 @@ const here = path.dirname(fileURLToPath(import.meta.url));
  * de a grupos cuando se hace mantenimiento en una sola área:
  *
  *   pnpm --filter @arteytierra/terreno test tests/unit/diseno
+ *
+ * La excepción es `tests/unit/estetica/contextoIdioma.test.ts`, que monta un
+ * componente para comprobar que el idioma llega al fondo del árbol: eso no se
+ * puede verificar con una función pura. De ahí el `jsx: 'automatic'` de abajo.
  */
 export default defineConfig({
+  // El runtime automático de JSX, el mismo que usa Next. Con el clásico,
+  // esbuild compila el JSX a `React.createElement` y los archivos de la app no
+  // importan React, así que importar cualquier `.tsx` desde un test revienta
+  // con «React is not defined».
+  esbuild: { jsx: 'automatic' },
   test: {
     environment: 'node',
     include: ['tests/unit/**/*.test.ts'],

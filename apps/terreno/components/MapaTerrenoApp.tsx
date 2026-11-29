@@ -1,6 +1,6 @@
 'use client';
 
-import { etiquetaIntl } from '@arteytierra/i18n/config';
+import { etiquetaIntl, DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import { formatearFechaHoraCorta } from '@arteytierra/i18n/fechas';
 import dynamic from 'next/dynamic';
 import { useState, useReducer, useCallback, useMemo, useEffect, useRef } from 'react';
@@ -46,6 +46,9 @@ import { SombrasPanel } from './SombrasPanel';
 import type { ObjetoSombra } from '@/lib/objetosSombra';
 import { calcularViewshed, type ResultadoViewshed } from '@/lib/viewshed';
 import { calcularMetricas } from '@/lib/geometria';
+import { ProveedorIdioma, rico } from '@/lib/contextoIdioma';
+import type { Valores } from '@arteytierra/i18n/catalogo';
+import { textos } from '@/lib/textos';
 import * as turf from '@turf/turf';
 import { getSupabaseBrowserClient } from '@/lib/db/browser';
 import { guardarInformeBorrador } from '@/lib/informe';
@@ -197,7 +200,42 @@ interface DocDisenoSnapshot {
 }
 interface Escenario { id: string; nombre: string; creado: string; doc: DocDisenoSnapshot }
 
-interface Props { userName: string | null; plan: Plan; sinTope?: boolean }
+interface Props {
+  userName: string | null;
+  plan: Plan;
+  sinTope?: boolean;
+  /** El idioma que resolvió `/mapa/page.tsx`. De acá abajo viaja por contexto. */
+  locale?: Locale;
+}
+
+/*
+ * ─── Lo que se traduce y lo que no, en este archivo ─────────────────────────
+ *
+ * Se traduce la interfaz: rótulos, menús, avisos, la barra de estado, el
+ * candado de las features pagas. El idioma entra por el prop `locale` y baja
+ * por contexto (`lib/contextoIdioma.tsx`); este componente arma su `t` con
+ * `textos(locale)` porque es el que monta el proveedor y no puede leer su
+ * propio contexto.
+ *
+ * **No se traducen los nombres de los objetos que se dibujan** —«Swale 3»,
+ * «Cortina rompevientos (120 m)», «Keyline 820 m», «Espejo de agua 2»,
+ * «Acceso bebedero 1»—, y no es un olvido. Esos nombres se **guardan en el
+ * proyecto** y salen en el DXF y en el GeoJSON: no se vuelven a dibujar desde
+ * una clave, así que traducirlos no cambiaría el idioma de un proyecto viejo
+ * —cambiaría el de los objetos nuevos y nada más—, y un proyecto donde cada
+ * dibujo habla del idioma que tenía puesto quien lo hizo es peor que uno
+ * entero en castellano.
+ *
+ * Y hay una razón más dura, que ya estuvo a punto de romper algo: el nombre
+ * del espejo de agua se numera contando los que ya hay con
+ * `nombre.startsWith('Espejo de agua')`. Es un nombre que se usa como dato.
+ * Traducirlo habría hecho que el contador no encontrara ninguno y que todos
+ * los espejos nuevos se llamaran «Espejo de agua 1».
+ *
+ * La regla, entonces: **lo que se muestra se traduce; lo que se guarda o se
+ * compara, no.** Si alguna vez hay que traducir un nombre guardado, primero
+ * tiene que dejar de ser el dato con el que se lo compara.
+ */
 
 function errMsgApp(err: unknown): string {
   if (err instanceof Error) return err.message;
@@ -208,9 +246,13 @@ function errMsgApp(err: unknown): string {
   }
   return String(err);
 }
-/** Lo que se contesta cuando una cortina no tiene contra qué orientarse. */
-const SIN_VIENTO = 'Falta la dirección del viento: calculá el clima (pestaña Clima) '
-  + 'o elegí en el panel el rumbo del que entra.';
+/** Lo que se contesta cuando una cortina no tiene contra qué orientarse.
+ *
+ *  Va en una sola línea, aunque pase a lo ancho: la clave del catálogo es la
+ *  oración completa, y partida en dos literales no hay forma de que el guardia
+ *  de `textos.test.ts` la encuentre escrita. Se traduce en el borde, con
+ *  `t(SIN_VIENTO)`, porque es una constante de módulo. */
+const SIN_VIENTO = 'Falta la dirección del viento: calculá el clima (pestaña Clima) o elegí en el panel el rumbo del que entra.';
 
 /** Predio de ejemplo (~4 ha cerca de San Marcos Sierra, Córdoba) para que el
  *  usuario nuevo vea las herramientas funcionando sin tener que dibujar antes. */
@@ -235,8 +277,23 @@ function zoomParaBbox(bbox?: [number, number, number, number]): number {
   return 16;
 }
 
-export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
+export function MapaTerrenoApp({
+  userName, plan, sinTope = false, locale = DEFAULT_LOCALE,
+}: Props) {
   const router = useRouter();
+  // Este componente ES el que monta el proveedor, asi que no puede leer su
+  // propio contexto: arriba de el no hay ninguno. Tiene el locale como prop,
+  // que es de donde sale el de todos los demas, y lo usa directo.
+  const t = useMemo(() => textos(locale), [locale]);
+  // Las oraciones que resaltan algo adentro van por `rico`, la funcion, y
+  // no por el hook `useTextosRicos`: el hook lee el contexto, y arriba de
+  // este componente -que es el que lo monta- no hay ninguno, asi que
+  // devolveria castellano siempre y en silencio.
+  const tr = useCallback(
+    (es: string, valores?: Valores, fuerte?: (texto: string) => React.ReactNode) =>
+      rico(t, es, valores, fuerte),
+    [t],
+  );
 
   // ─── Modo del mapa ────────────────────────────────────────────────────────
   // Qué espera el próximo clic. Uno solo a la vez, por construcción: prender un
@@ -623,12 +680,26 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
       const ds = shaderDesdeDEM(dem.grilla, mojones);
       if (ds) dispatchRelieve({ t: 'poner', datos: ds });
       setCapas(prev => ({ ...prev, curvasNivel: true, shaderElev: ds ? true : prev.shaderElev }));
-      setModal({ type: 'alert', message:
-        `Modelo de elevación cargado: ${dem.ancho}×${dem.alto} px, paso ≈ ${dem.pasoM < 1 ? `${(dem.pasoM * 100).toFixed(0)} cm` : `${dem.pasoM.toFixed(1)} m`}, cotas ${dem.grilla.elev_min.toFixed(1)}–${dem.grilla.elev_max.toFixed(1)} m${dem.epsg ? ` (EPSG ${dem.epsg})` : ''}. Ahora las curvas de nivel${ds ? ', el sombreado de pendientes y los análisis' : ''} salen de este archivo.` });
+      // El paso, el EPSG y qué cosas pasan a salir del archivo son tres
+      // variantes, no tres pedazos de oración: cada una entra como marca y la
+      // oración viaja entera al catálogo.
+      setModal({ type: 'alert', message: t(
+        'Modelo de elevación cargado: {px} px, paso ≈ {paso}, cotas {min}–{max} m{epsg}. Ahora {derivados} salen de este archivo.',
+        {
+          px: `${dem.ancho}×${dem.alto}`,
+          paso: dem.pasoM < 1 ? `${(dem.pasoM * 100).toFixed(0)} cm` : `${dem.pasoM.toFixed(1)} m`,
+          min: dem.grilla.elev_min.toFixed(1),
+          max: dem.grilla.elev_max.toFixed(1),
+          epsg: dem.epsg ? ` (EPSG ${dem.epsg})` : '',
+          derivados: ds
+            ? t('las curvas de nivel, el sombreado de pendientes y los análisis')
+            : t('las curvas de nivel'),
+        },
+      ) });
     } catch (e) {
-      setModal({ type: 'alert', message: e instanceof Error ? e.message : 'No se pudo leer el modelo de elevación.' });
+      setModal({ type: 'alert', message: e instanceof Error ? e.message : t('No se pudo leer el modelo de elevación.') });
     }
-  }, [mojones]);
+  }, [mojones, t]);
 
   // ─── Dibujo libre ─────────────────────────────────────────────────────────
   const [dibujoEnCurso,  setDibujoEnCurso]  = useState<DibujoEnCurso | null>(null);
@@ -918,19 +989,19 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
       return { ...cam, nombre: `Swale ${i + 1} (${sw.cota.toFixed(0)} m · ${sw.volumen_m3} m³)`, color: '#00838F', longitud_m: sw.longitud_m };
     });
     setCaminos(prev => [...prev, ...nuevos]);
-    setModal({ type: 'alert', message: `Se colocaron ${nuevos.length} swales en el plano (pestaña Caminos). Podés editarlos o exportarlos.` });
-  }, [swales]);
+    setModal({ type: 'alert', message: t('Se colocaron {cuantos} swales en el plano (pestaña Caminos). Podés editarlos o exportarlos.', { cuantos: nuevos.length }) });
+  }, [swales, t]);
 
   // ─── Cortafuegos (fajas sobre líneas de cresta) ──────────────────────────
   const [cortafuegos, setCortafuegos] = useState<ResultadoCortafuegos | null>(null);
   const handleGenerarCortafuegos = useCallback((anchoM: number): ResultadoCortafuegos | null => {
-    if (!datosShader) { setModal({ type: 'alert', message: 'Primero calculá la topografía (Topografía → Calcular).' }); return null; }
+    if (!datosShader) { setModal({ type: 'alert', message: t('Primero calculá la topografía (Topografía → Calcular).') }); return null; }
     const r = calcularCortafuegos(datosShader, mojones, anchoM);
-    if (!r) setModal({ type: 'alert', message: 'No se detectaron líneas de cresta claras en el predio.' });
+    if (!r) setModal({ type: 'alert', message: t('No se detectaron líneas de cresta claras en el predio.') });
     setCortafuegos(r);
     setCapas(prev => ({ ...prev, cortafuegos: true }));
     return r;
-  }, [datosShader, mojones]);
+  }, [datosShader, mojones, t]);
   const handleColocarCortafuegos = useCallback(() => {
     if (!cortafuegos) return;
     const nuevos = cortafuegos.lineas.map((cf, i) => {
@@ -938,7 +1009,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
       return { ...cam, nombre: `Cortafuego ${i + 1} (${cf.longitud_m} m)`, color: '#E65100', longitud_m: cf.longitud_m };
     });
     setCaminos(prev => [...prev, ...nuevos]);
-    setModal({ type: 'alert', message: `Se colocaron ${nuevos.length} cortafuegos en el plano (pestaña Caminos).` });
+    setModal({ type: 'alert', message: t('Se colocaron {cuantos} cortafuegos en el plano (pestaña Caminos).', { cuantos: nuevos.length }) });
   }, [cortafuegos]);
 
   // La ficha del ecosistema del predio. Se pide acá arriba —y no junto a la
@@ -966,18 +1037,18 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
   }, [rumboCortina, vientoCortina]);
   const cortinaParamsRef = useRef<OpcionesCortina>({ ancho_m: 8, alto_m: 10, vientoFrioAz: 0 });
   const handleSugerirCortina = useCallback((ancho_m: number, alto_m: number) => {
-    if (mojones.length < 3) { setModal({ type: 'alert', message: 'Cargá el terreno (al menos 3 mojones) primero.' }); return; }
-    if (azCortina === null) { setModal({ type: 'alert', message: SIN_VIENTO }); return; }
+    if (mojones.length < 3) { setModal({ type: 'alert', message: t('Cargá el terreno (al menos 3 mojones) primero.') }); return; }
+    if (azCortina === null) { setModal({ type: 'alert', message: t(SIN_VIENTO) }); return; }
     const casa = zona0 ?? null;
     const r = sugerirCortina(casa, mojones, {
       ancho_m, alto_m, vientoFrioAz: azCortina, floraNativa: fichaBioma?.especies,
     });
-    if (!r) { setModal({ type: 'alert', message: 'No se pudo ubicar la cortina en el predio.' }); return; }
+    if (!r) { setModal({ type: 'alert', message: t('No se pudo ubicar la cortina en el predio.') }); return; }
     setCortina(r);
     setCapas(prev => ({ ...prev, cortinas: true }));
   }, [mojones, zona0, azCortina, fichaBioma]);
   const handleDibujarCortina = useCallback((ancho_m: number, alto_m: number) => {
-    if (azCortina === null) { setModal({ type: 'alert', message: SIN_VIENTO }); return; }
+    if (azCortina === null) { setModal({ type: 'alert', message: t(SIN_VIENTO) }); return; }
     cortinaParamsRef.current = {
       ancho_m, alto_m, vientoFrioAz: azCortina, floraNativa: fichaBioma?.especies,
     };
@@ -991,15 +1062,15 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
       simbolo: '🌲', nombre: `Cortina rompevientos (${cortina.ancho_m}×${cortina.alto_m} m · ${cortina.proteccion_m} m protegidos)`,
       capaId: capaActivaId, vertices: cortina.banda,
     }]);
-    setModal({ type: 'alert', message: `Cortina colocada en el plano (${cortina.longitud_m} m de largo, protege ${cortina.proteccion_m} m a sotavento). Queda como dibujo editable.` });
+    setModal({ type: 'alert', message: t('Cortina colocada en el plano ({largo} m de largo, protege {protegidos} m a sotavento). Queda como dibujo editable.', { largo: cortina.longitud_m, protegidos: cortina.proteccion_m }) });
   }, [cortina, capaActivaId]);
 
   // ─── Silvopastura (hileras de árboles a nivel) ───────────────────────────
   const [silvopastura, setSilvopastura] = useState<ResultadoSilvo | null>(null);
   const handleGenerarSilvopastura = useCallback((opts: OpcionesSilvo): ResultadoSilvo | null => {
-    if (!grillaActiva) { setModal({ type: 'alert', message: 'Primero calculá la topografía (Topografía → Calcular).' }); return null; }
+    if (!grillaActiva) { setModal({ type: 'alert', message: t('Primero calculá la topografía (Topografía → Calcular).') }); return null; }
     const r = calcularSilvopastura(grillaActiva, mojones, opts);
-    if (!r) setModal({ type: 'alert', message: 'No se pudieron trazar hileras con esos valores (poco desnivel o separación muy grande).' });
+    if (!r) setModal({ type: 'alert', message: t('No se pudieron trazar hileras con esos valores (poco desnivel o separación muy grande).') });
     setSilvopastura(r);
     setCapas(prev => ({ ...prev, silvopastura: true }));
     return r;
@@ -1011,7 +1082,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
       return { ...cam, nombre: `Hilera silvopastoril ${i + 1} (${h.arboles.length} árb.)`, color: '#2E7D32', longitud_m: h.longitud_m };
     });
     setCaminos(prev => [...prev, ...nuevos]);
-    setModal({ type: 'alert', message: `Se colocaron ${nuevos.length} hileras en el plano (pestaña Caminos). Los árboles quedan como referencia en la capa Silvopastura.` });
+    setModal({ type: 'alert', message: t('Se colocaron {cuantos} hileras en el plano (pestaña Caminos). Los árboles quedan como referencia en la capa Silvopastura.', { cuantos: nuevos.length }) });
   }, [silvopastura]);
 
   // ─── Aptitud de uso del suelo (7.2) ──────────────────────────────────────
@@ -1147,10 +1218,10 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
     if (mojones.length === 0) return;
     setModal({
       type: 'confirm',
-      message: `¿Eliminar los ${mojones.length} mojones y reiniciar el mapa?`,
+      message: t('¿Eliminar los {cuantos} mojones y reiniciar el mapa?', { cuantos: mojones.length }),
       onConfirm: () => { setMojones([]); setSeleccionado(null); },
     });
-  }, [mojones.length]);
+  }, [mojones.length, t]);
 
   // ─── Validación de orden de mojones ──────────────────────────────────────
   const tieneInterseccion = useMemo(() => {
@@ -1301,7 +1372,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
         if (herr === 'texto') {
           const pendLat = lat, pendLng = lng;
           setModal({
-            type: 'prompt', message: 'Escribí el texto a mostrar en el mapa:', placeholder: 'Texto…',
+            type: 'prompt', message: t('Escribí el texto a mostrar en el mapa:'), placeholder: t('Texto…'),
             onConfirm: texto => {
               setDibujos(prev => [...prev, {
                 id: crypto.randomUUID(), tipo: 'texto', color: colorDibujo,
@@ -1388,7 +1459,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
     if (modoCamino.proposito === 'cortina') {
       const r = construirCortina(modoCamino.vertices, cortinaParamsRef.current, mojones, 'dibujada');
       setModo(null);
-      if (!r) { setModal({ type: 'alert', message: 'No se pudo construir la cortina (trazá el eje dentro del predio).' }); return; }
+      if (!r) { setModal({ type: 'alert', message: t('No se pudo construir la cortina (trazá el eje dentro del predio).') }); return; }
       setCortina(r);
       setCapas(prev => ({ ...prev, cortinas: true }));
       return;
@@ -1614,7 +1685,11 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
     setArchivoOpen(false);
     setModal({
       type: 'confirm',
-      message: `${BENEFICIO_FEATURE[feature]}\n\nEsta descarga está incluida en el plan ${NOMBRE_PLAN[min]}. Tu plan actual es ${NOMBRE_PLAN[plan]}.\n\n¿Querés ver los planes?`,
+      message: t('{beneficio}\n\nEsta descarga está incluida en el plan {necesario}. Tu plan actual es {actual}.\n\n¿Querés ver los planes?', {
+        beneficio: t(BENEFICIO_FEATURE[feature]),
+        necesario: NOMBRE_PLAN[min],
+        actual: NOMBRE_PLAN[plan],
+      }),
       onConfirm: () => {
         registrarCandado(feature, plan, 'cta_click');
         window.location.href = `/suscribir?plan=${min}&periodo=anual`;
@@ -1650,9 +1725,9 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
       try {
         const nuevos = parsearDXF(String(reader.result ?? ''), origenGeo(), colorDibujo, capaActivaId);
         if (nuevos.length) setDibujos(prev => [...prev, ...nuevos]);
-        setModal({ type: 'alert', message: nuevos.length ? `Se importaron ${nuevos.length} elemento(s) del DXF.` : 'No se encontraron entidades compatibles en el DXF.' });
+        setModal({ type: 'alert', message: nuevos.length ? t('Se importaron {cuantos} elemento(s) del DXF.', { cuantos: nuevos.length }) : t('No se encontraron entidades compatibles en el DXF.') });
       } catch {
-        setModal({ type: 'alert', message: 'No se pudo leer el archivo DXF.' });
+        setModal({ type: 'alert', message: t('No se pudo leer el archivo DXF.') });
       }
     };
     reader.readAsText(file);
@@ -1660,7 +1735,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
 
   // ─── Guardado rápido en la nube (barra superior) ──────────────────────────
   const handleGuardarNube = useCallback(async () => {
-    if (mojones.length === 0) { setModal({ type: 'alert', message: 'Trazá al menos un mojón antes de guardar.' }); return; }
+    if (mojones.length === 0) { setModal({ type: 'alert', message: t('Trazá al menos un mojón antes de guardar.') }); return; }
     if (!proyectoActual) { setTab('proyectos'); setPanelAbierto(true); return; } // proyecto nuevo: necesita nombre
     setGuardandoNube(true);
     try {
@@ -1669,7 +1744,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
       setTimeout(() => setGuardadoTick(false), 2200);
       flashListo('Guardado en la nube');
     } catch (e) {
-      setModal({ type: 'alert', message: `No se pudo guardar en la nube: ${errMsgApp(e)}` });
+      setModal({ type: 'alert', message: t('No se pudo guardar en la nube: {motivo}', { motivo: errMsgApp(e) }) });
     } finally {
       setGuardandoNube(false);
     }
@@ -1683,14 +1758,14 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
   const handleExportGeoTIFF = useCallback(() => {
     if (pedirPlan('export.gis')) return;
     setArchivoOpen(false);
-    if (!grillaActiva) { setModal({ type: 'alert', message: 'Todavía no hay relieve. Marcá el terreno (o cargá un MDE propio) para generar el modelo de elevación.' }); return; }
+    if (!grillaActiva) { setModal({ type: 'alert', message: t('Todavía no hay relieve. Marcá el terreno (o cargá un MDE propio) para generar el modelo de elevación.') }); return; }
     descargarGeoTIFF(grillaActiva, proyectoActual?.nombre || 'terreno');
     flashListo('GeoTIFF de elevación descargado');
   }, [grillaActiva, proyectoActual, flashListo, pedirPlan]);
   const handleExportMDE = useCallback(() => {
     if (pedirPlan('export.gis')) return;
     setArchivoOpen(false);
-    if (!grillaActiva) { setModal({ type: 'alert', message: 'Todavía no hay relieve. Marcá el terreno (o cargá un MDE propio) para generar el modelo de elevación.' }); return; }
+    if (!grillaActiva) { setModal({ type: 'alert', message: t('Todavía no hay relieve. Marcá el terreno (o cargá un MDE propio) para generar el modelo de elevación.') }); return; }
     descargarMDE(grillaActiva, proyectoActual?.nombre || 'terreno');
     flashListo('MDE descargado');
   }, [grillaActiva, proyectoActual, flashListo, pedirPlan]);
@@ -1721,9 +1796,17 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
       const { cargarGeoTIFF } = await import('@/lib/geotiffImport');
       const g = await cargarGeoTIFF(file);
       setOverlay({ url: g.url, sw: g.sw, ne: g.ne, opacidad: 0.85 });
-      setModal({ type: 'alert', message: `GeoTIFF cargado y georreferenciado (${g.ancho}×${g.alto} px, ${g.bandas} banda${g.bandas !== 1 ? 's' : ''}${g.epsg ? `, EPSG ${g.epsg}` : ''}). Ajustá la opacidad desde el panel CAD.` });
+      // Una banda y varias bandas son dos oraciones: el plural es gramática,
+      // no una `s` concatenada.
+      setModal({ type: 'alert', message: g.bandas === 1
+        ? t('GeoTIFF cargado y georreferenciado ({px} px, 1 banda{epsg}). Ajustá la opacidad desde el panel CAD.', {
+            px: `${g.ancho}×${g.alto}`, epsg: g.epsg ? `, EPSG ${g.epsg}` : '',
+          })
+        : t('GeoTIFF cargado y georreferenciado ({px} px, {bandas} bandas{epsg}). Ajustá la opacidad desde el panel CAD.', {
+            px: `${g.ancho}×${g.alto}`, bandas: g.bandas, epsg: g.epsg ? `, EPSG ${g.epsg}` : '',
+          }) });
     } catch (e) {
-      setModal({ type: 'alert', message: e instanceof Error ? e.message : 'No se pudo leer el GeoTIFF.' });
+      setModal({ type: 'alert', message: e instanceof Error ? e.message : t('No se pudo leer el GeoTIFF.') });
     }
   }, []);
 
@@ -1922,12 +2005,18 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
   // esperaba el clic de la cuenca, del observador o del árbol.
   const modoEstadoLabel = useMemo(() => {
     if (avisoDibujo)                return avisoDibujo;
-    if (modoDibujo === 'medir')     return 'Midiendo';
-    if (modoDibujo === 'seleccion') return dibujoSelId ? 'Elemento seleccionado' : 'Seleccionar';
+    if (modoDibujo === 'medir')     return t('Midiendo');
+    if (modoDibujo === 'seleccion') return dibujoSelId ? t('Elemento seleccionado') : t('Seleccionar');
     // Con el nombre, no con la clave: la barra decía «Dibujando radio_accion».
-    if (modoDibujo)                 return `Dibujando ${NOMBRE_HERRAMIENTA[modoDibujo].toLowerCase()}`;
-    return etiquetaModo(modo) ?? 'Listo';
-  }, [modo, modoDibujo, dibujoSelId, avisoDibujo]);
+    if (modoDibujo)                 return t('Dibujando {herramienta}', {
+      herramienta: t(NOMBRE_HERRAMIENTA[modoDibujo]).toLowerCase(),
+    });
+    // `etiquetaModo` devuelve castellano y se traduce en el borde, igual que
+    // `rotuloEstado` de la suscripción: así `lib/mapa/modoMapa.ts` sigue siendo
+    // una función pura sin un traductor adentro.
+    const m = etiquetaModo(modo);
+    return m ? t(m) : t('Listo');
+  }, [modo, modoDibujo, dibujoSelId, avisoDibujo, t]);
 
   /**
    * Lo que el banner amarillo dice mientras hay un trazo en curso.
@@ -1942,11 +2031,22 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
     if (!dibujoEnCurso) return null;
     const n     = dibujoEnCurso.vertices.length;
     const faltan = faltanVertices(dibujoEnCurso);
+    // El singular y el plural son dos oraciones distintas, no una con una `s`
+    // pegada: la concatenación no se puede traducir —hay idiomas donde el
+    // plural cambia más que la última letra— y además el guardia de
+    // `textos.test.ts` busca el literal tal cual, así que un texto armado a
+    // pedazos le resulta invisible.
     const cola  = faltan <= 0
-      ? 'Enter finaliza · Esc cancela'
-      : `falta${faltan !== 1 ? 'n' : ''} ${faltan} punto${faltan !== 1 ? 's' : ''} para cerrar · Esc cancela`;
-    return `Dibujando ${dibujoEnCurso.tipo} — ${n} punto${n !== 1 ? 's' : ''} · ${cola}`;
-  }, [dibujoEnCurso]);
+      ? t('Enter finaliza · Esc cancela')
+      : faltan === 1
+      ? t('falta 1 punto para cerrar · Esc cancela')
+      : t('faltan {cuantos} puntos para cerrar · Esc cancela', { cuantos: faltan });
+    // Con el nombre, no con la clave: decía «Dibujando poligono».
+    const forma = t(NOMBRE_HERRAMIENTA[dibujoEnCurso.tipo]).toLowerCase();
+    return n === 1
+      ? t('Dibujando {forma} — 1 punto · {cola}', { forma, cola })
+      : t('Dibujando {forma} — {puntos} puntos · {cola}', { forma, puntos: n, cola });
+  }, [dibujoEnCurso, t]);
 
   // El aviso del trazo se borra solo: es una explicación, no un error que haya
   // que despachar. Un clic más sobre el mapa también lo levanta.
@@ -2098,7 +2198,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
     intervalos: Record<string, number>,
     opts: Omit<OpcionesSwales, 'intervaloV' | 'pendiente_pct'>,
   ) => {
-    if (!grillaActiva) { setModal({ type: 'alert', message: 'Primero calculá la topografía (Topografía → Calcular).' }); return; }
+    if (!grillaActiva) { setModal({ type: 'alert', message: t('Primero calculá la topografía (Topografía → Calcular).') }); return; }
     // El panel manda ids; los vértices los resuelve el contenedor, que es quien
     // tiene los polígonos dibujados.
     const conVertices = areas.map(a => areasSwales.find(x => x.id === a.id) ?? a);
@@ -2303,11 +2403,11 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
 
   // ─── Estado de guardado, para el menú de la barra superior ────────────────
   const estadoGuardado = useMemo(() => {
-    if (guardandoNube) return { label: 'Guardando…', titulo: 'Guardando en la nube',      icono: <Save    className="w-3.5 h-3.5 animate-pulse" />, clase: 'bg-moss-700 text-bone-50' };
-    if (guardadoTick)  return { label: 'Guardado',   titulo: 'Guardado en la nube',       icono: <Check   className="w-3.5 h-3.5" />,               clase: 'bg-moss-700 text-bone-50' };
-    if (proyectoActual) return { label: 'En la nube', titulo: `Proyecto: ${proyectoActual.nombre}`, icono: <Cloud className="w-3.5 h-3.5" />,       clase: 'bg-moss-100 text-moss-900 hover:bg-moss-200' };
-    return { label: 'Sin guardar', titulo: 'El trabajo todavía no está en la nube', icono: <CloudOff className="w-3.5 h-3.5" />, clase: 'bg-sun-500/20 text-clay-700 hover:bg-sun-500/30' };
-  }, [guardandoNube, guardadoTick, proyectoActual]);
+    if (guardandoNube) return { label: t('Guardando…'), titulo: t('Guardando en la nube'),      icono: <Save    className="w-3.5 h-3.5 animate-pulse" />, clase: 'bg-moss-700 text-bone-50' };
+    if (guardadoTick)  return { label: t('Guardado'),   titulo: t('Guardado en la nube'),       icono: <Check   className="w-3.5 h-3.5" />,               clase: 'bg-moss-700 text-bone-50' };
+    if (proyectoActual) return { label: t('En la nube'), titulo: t('Proyecto: {nombre}', { nombre: proyectoActual.nombre }), icono: <Cloud className="w-3.5 h-3.5" />, clase: 'bg-moss-100 text-moss-900 hover:bg-moss-200' };
+    return { label: t('Sin guardar'), titulo: t('El trabajo todavía no está en la nube'), icono: <CloudOff className="w-3.5 h-3.5" />, clase: 'bg-sun-500/20 text-clay-700 hover:bg-sun-500/30' };
+  }, [guardandoNube, guardadoTick, proyectoActual, t]);
 
   // ─── Navegación unificada (panel arriba a la derecha) ─────────────────────
   // `navegacion` es estado y no ref: el panel se dibuja antes que el mapa y
@@ -2416,28 +2516,32 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
 
   // Caminos de acceso/servicio a los bebederos de los potreros, por lomas.
   const handleCaminosAccesoPotreros = useCallback(async (layout: PotrerosLayout): Promise<{ ok: boolean; msg: string }> => {
-    if (mojones.length < 3) return { ok: false, msg: 'Cargá el terreno primero.' };
+    if (mojones.length < 3) return { ok: false, msg: t('Cargá el terreno primero.') };
     const destinos = layout.bebederos.map(b => ({ lat: b.lat, lng: b.lng }));
-    if (destinos.length === 0) return { ok: false, msg: 'No hay bebederos que conectar.' };
+    if (destinos.length === 0) return { ok: false, msg: t('No hay bebederos que conectar.') };
     const r = await sugerirCaminosAcceso(mojones, destinos);
-    if (!r || r.caminos.length === 0) return { ok: false, msg: 'No se pudieron trazar los caminos (relieve insuficiente).' };
+    if (!r || r.caminos.length === 0) return { ok: false, msg: t('No se pudieron trazar los caminos (relieve insuficiente).') };
     const nuevosCaminos = r.caminos.map((c, i) => { const cam = crearCamino(c.vertices); return { ...cam, nombre: `Acceso bebedero ${i + 1}`, color: '#8B4513', longitud_m: c.longitud_m }; });
     setCaminos(prev => [...prev, ...nuevosCaminos]);
     const cruces = r.caminos.flatMap((c, i) => c.cruces.map(cr => ({ id: crypto.randomUUID(), lat: cr.lat, lng: cr.lng, nombre: cr.tipo === 'puente' ? 'Puente' : 'Alcantarilla / tubo', icono: cr.tipo === 'puente' ? '🌉' : '🚧', color: '#6D4C41', notas: `Cruce de vertiente (${cr.tipo}) — acceso bebedero ${i + 1}` })));
     if (cruces.length) setPines(prev => [...prev, ...cruces]);
     const totalKm = r.caminos.reduce((s, c) => s + c.longitud_m, 0);
-    return { ok: true, msg: `${r.caminos.length} camino(s) por lomas · ${(totalKm / 1000).toFixed(2)} km en total${cruces.length ? ` · ${cruces.length} cruce(s) marcados` : ''}. Se guardaron en Caminos.` };
+    return { ok: true, msg: t('{caminos} camino(s) por lomas · {km} km en total{cruces}. Se guardaron en Caminos.', {
+      caminos: r.caminos.length,
+      km: (totalKm / 1000).toFixed(2),
+      cruces: cruces.length ? t(' · {cuantos} cruce(s) marcados', { cuantos: cruces.length }) : '',
+    }) };
   }, [mojones]);
 
   // ─── Master Plan: generar y convertir ─────────────────────────────────────
   const handleGenerarMasterPlan = useCallback(() => {
     if (!datosShader || !datosEscorrentia) {
-      setModal({ type: 'alert', message: 'Primero calculá la topografía (panel Capas → Calcular topografía) para poder ubicar los elementos.' });
+      setModal({ type: 'alert', message: t('Primero calculá la topografía (panel Capas → Calcular topografía) para poder ubicar los elementos.') });
       return;
     }
     if (programaMP.length === 0) return;
     if (!zona0 || !acceso) {
-      setModal({ type: 'alert', message: 'Marcá la zona 0 (casa) y el punto de acceso al terreno para generar el master plan.' });
+      setModal({ type: 'alert', message: t('Marcá la zona 0 (casa) y el punto de acceso al terreno para generar el master plan.') });
       return;
     }
     const resultado = calcularMasterPlan(programaMP, datosShader, datosEscorrentia, mojones, zona0, acceso);
@@ -2749,38 +2853,42 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
 
   // ─── Comandos para la paleta (Ctrl+K) ─────────────────────────────────────────
   const comandos = useMemo<Comando[]>(() => {
-    const irA: Comando[] = TAB_DEFS.map(t => ({
-      id: `tab-${t.id}`, grupo: 'Ir a', label: t.label, keywords: 'pestaña panel',
-      accion: () => { setTab(t.id); setPanelAbierto(true); },
+    // Las `keywords` son lo que alguien tipea para encontrar el comando, no
+    // texto que se lea en pantalla, y por eso también se traducen: quien busca
+    // «relevo» no encuentra «relieve». El catálogo de cada idioma puede poner
+    // ahí los sinónimos que quiera, incluidos los castellanos.
+    const irA: Comando[] = TAB_DEFS.map(d => ({
+      id: `tab-${d.id}`, grupo: t('Ir a'), label: t(d.label), keywords: t('pestaña panel'),
+      accion: () => { setTab(d.id); setPanelAbierto(true); },
     }));
     // Los nombres salen de `NOMBRE_HERRAMIENTA`: acá vive el orden, no la
     // traducción, que ya la tiene una sola cabeza.
     const herramientas: Comando[] = ([
       'seleccion', 'linea', 'poligono', 'circulo', 'curva', 'cota', 'medir', 'texto',
     ] as HerramientaDibujo[]).map(m => ({
-      id: `tool-${m}`, grupo: 'Herramienta', label: NOMBRE_HERRAMIENTA[m], keywords: 'dibujar dibujo',
+      id: `tool-${m}`, grupo: t('Herramienta'), label: t(NOMBRE_HERRAMIENTA[m]), keywords: t('dibujar dibujo'),
       accion: () => handleCambiarModo(m),
     }));
     const acciones: Comando[] = [
-      { id: 'save',    grupo: 'Acción',   label: 'Guardar en la nube',          keywords: 'supabase proyecto', accion: handleGuardarNube },
-      { id: 'undo',    grupo: 'Acción',   label: 'Deshacer',                    keywords: 'ctrl z',            accion: undo },
-      { id: 'redo',    grupo: 'Acción',   label: 'Rehacer',                     keywords: 'ctrl y',            accion: redo },
-      { id: 'informe', grupo: 'Exportar', label: 'Informe PDF',                 keywords: 'reporte imprimir',  accion: handleVerInforme },
-      { id: 'png',     grupo: 'Exportar', label: 'Imagen PNG del plano',        keywords: 'captura foto',      accion: iniciarCaptura },
-      { id: 'dxf',     grupo: 'Exportar', label: 'DXF (AutoCAD)',               keywords: 'cad autocad',       accion: handleExportarDXF },
-      { id: 'geotiff', grupo: 'Exportar', label: 'GeoTIFF de elevación',        keywords: 'mde dem relieve raster qgis', accion: handleExportGeoTIFF },
-      { id: 'mde',     grupo: 'Exportar', label: 'MDE (puntos XYZ)',            keywords: 'dem relieve cotas nube', accion: handleExportMDE },
-      { id: 'geojson', grupo: 'Exportar', label: 'GeoJSON',                     keywords: 'gis',               accion: handleExportGeoJSON },
-      { id: 'kml',     grupo: 'Exportar', label: 'KML (Google Earth)',          keywords: 'google earth',      accion: handleExportKML },
-      { id: 'gpx',     grupo: 'Exportar', label: 'GPX',                         keywords: 'gps',               accion: handleExportGPX },
-      { id: 'topo',    grupo: 'Análisis', label: 'Calcular topografía',         keywords: 'elevación shader',  accion: handleFetchShader },
-      { id: 'keyline', grupo: 'Capas',    label: 'Plantilla: Escala de permanencia (Keyline)', keywords: 'yeomans capas', accion: handleCargarPlantillaKeyline },
-      { id: 'snap',    grupo: 'CAD',      label: 'Activar / desactivar SNAP',   keywords: 'f3 imán',           accion: () => setSnapActivo(p => !p) },
-      { id: 'ortho',   grupo: 'CAD',      label: 'Activar / desactivar ORTO',   keywords: 'f8 ortogonal',      accion: () => setOrthoActivo(p => !p) },
-      { id: 'capas',   grupo: 'Vista',    label: 'Mostrar panel de Capas',      keywords: 'layers',            accion: () => setPanelDerecho('capas') },
-      { id: 'panel',   grupo: 'Vista',    label: 'Mostrar / ocultar panel lateral', keywords: 'sidebar',       accion: () => setPanelAbierto(p => !p) },
-      { id: 'ayuda',   grupo: 'Vista',    label: 'Ver atajos de teclado',       keywords: 'help shortcuts',    accion: () => setAyudaOpen(true) },
-      { id: 'guia',    grupo: 'Vista',    label: 'Abrir la guía de uso',        keywords: 'ayuda manual tutorial cómo funciona', accion: () => window.open('/guia', '_blank', 'noopener') },
+      { id: 'save',    grupo: t('Acción'),   label: t('Guardar en la nube'),          keywords: t('supabase proyecto'), accion: handleGuardarNube },
+      { id: 'undo',    grupo: t('Acción'),   label: t('Deshacer'),                    keywords: 'ctrl z',               accion: undo },
+      { id: 'redo',    grupo: t('Acción'),   label: t('Rehacer'),                     keywords: 'ctrl y',               accion: redo },
+      { id: 'informe', grupo: t('Exportar'), label: t('Informe PDF'),                 keywords: t('reporte imprimir'),  accion: handleVerInforme },
+      { id: 'png',     grupo: t('Exportar'), label: t('Imagen PNG del plano'),        keywords: t('captura foto'),      accion: iniciarCaptura },
+      { id: 'dxf',     grupo: t('Exportar'), label: 'DXF (AutoCAD)',                  keywords: 'cad autocad',          accion: handleExportarDXF },
+      { id: 'geotiff', grupo: t('Exportar'), label: t('GeoTIFF de elevación'),        keywords: t('mde dem relieve raster qgis'), accion: handleExportGeoTIFF },
+      { id: 'mde',     grupo: t('Exportar'), label: t('MDE (puntos XYZ)'),            keywords: t('dem relieve cotas nube'), accion: handleExportMDE },
+      { id: 'geojson', grupo: t('Exportar'), label: 'GeoJSON',                        keywords: 'gis',                  accion: handleExportGeoJSON },
+      { id: 'kml',     grupo: t('Exportar'), label: 'KML (Google Earth)',             keywords: 'google earth',         accion: handleExportKML },
+      { id: 'gpx',     grupo: t('Exportar'), label: 'GPX',                            keywords: 'gps',                  accion: handleExportGPX },
+      { id: 'topo',    grupo: t('Análisis'), label: t('Calcular topografía'),         keywords: t('elevación shader'),  accion: handleFetchShader },
+      { id: 'keyline', grupo: t('Capas'),    label: t('Plantilla: Escala de permanencia (Keyline)'), keywords: t('yeomans capas'), accion: handleCargarPlantillaKeyline },
+      { id: 'snap',    grupo: 'CAD',         label: t('Activar / desactivar SNAP'),   keywords: t('f3 imán'),           accion: () => setSnapActivo(p => !p) },
+      { id: 'ortho',   grupo: 'CAD',         label: t('Activar / desactivar ORTO'),   keywords: 'f8 ortogonal',         accion: () => setOrthoActivo(p => !p) },
+      { id: 'capas',   grupo: t('Vista'),    label: t('Mostrar panel de Capas'),      keywords: 'layers',               accion: () => setPanelDerecho('capas') },
+      { id: 'panel',   grupo: t('Vista'),    label: t('Mostrar / ocultar panel lateral'), keywords: 'sidebar',          accion: () => setPanelAbierto(p => !p) },
+      { id: 'ayuda',   grupo: t('Vista'),    label: t('Ver atajos de teclado'),       keywords: t('help shortcuts'),    accion: () => setAyudaOpen(true) },
+      { id: 'guia',    grupo: t('Vista'),    label: t('Abrir la guía de uso'),        keywords: t('ayuda manual tutorial cómo funciona'), accion: () => window.open('/guia', '_blank', 'noopener') },
     ];
     return [...irA, ...herramientas, ...acciones];
   }, [
@@ -2790,6 +2898,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
   ]);
 
   return (
+    <ProveedorIdioma locale={locale}>
     <ProveedorRelieve nombre={fuenteRelieveNombre} pasoM={pasoRelieveM}>
     <div className="flex flex-col h-screen overflow-hidden bg-bone-50">
 
@@ -2841,7 +2950,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
       <aside className="flex shrink-0 bg-bone-50">
 
         {/* ── Riel de íconos (acordeón de clústeres) ── */}
-        <nav className={`w-[56px] shrink-0 flex flex-col items-center py-2.5 gap-0.5 border-r border-bone-200 overflow-y-auto overflow-x-clip transition-opacity duration-300 ay-ease ${dibujando ? 'opacity-45' : 'opacity-100'}`} title={dibujando ? 'Dibujando… terminá el trazo para volver' : undefined}>
+        <nav className={`w-[56px] shrink-0 flex flex-col items-center py-2.5 gap-0.5 border-r border-bone-200 overflow-y-auto overflow-x-clip transition-opacity duration-300 ay-ease ${dibujando ? 'opacity-45' : 'opacity-100'}`} title={dibujando ? t('Dibujando… terminá el trazo para volver') : undefined}>
           {GRUPOS_RIEL.map(g => (
             <RielAcordeon
               key={g.id}
@@ -2858,7 +2967,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
               (el cierre de la lectura: cuánto cuesta lo diseñado). */}
           <button
             onClick={() => { setTab('economia'); setPanelAbierto(true); }}
-            title="Presupuesto — economía del proyecto"
+            title={t('Presupuesto — economía del proyecto')}
             aria-current={tab === 'economia' || undefined}
             className={`relative w-11 rounded-lg flex flex-col items-center gap-0.5 py-1 transition-colors ${
               tab === 'economia' ? 'bg-moss-700 text-bone-50 shadow-sm' : 'text-ink-700/60 hover:text-ink-900 hover:bg-bone-200/60'
@@ -2866,7 +2975,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
           >
             {tab === 'economia' && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-sun-400" />}
             <DollarSign className="w-4 h-4" />
-            <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">Presup.</span>
+            <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">{t('Presup.')}</span>
           </button>
 
           {/* ── Pie del riel: Archivo + Ajustes ──
@@ -2878,27 +2987,27 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
             {/* Archivo: guardar · importar · exportar. */}
             <button
               onClick={() => { setArchivoOpen(o => !o); setConfigOpen(false); }}
-              title="Archivo — guardar, importar y exportar"
+              title={t('Archivo — guardar, importar y exportar')}
               aria-expanded={archivoOpen}
               className={`w-11 rounded-lg flex flex-col items-center gap-0.5 py-1 transition-colors ${
                 archivoOpen ? 'text-moss-700 bg-moss-50' : 'text-ink-700/60 hover:text-ink-900 hover:bg-bone-200/60'
               }`}
             >
               <Archive className="w-4 h-4" />
-              <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">Archivo</span>
+              <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">{t('Archivo')}</span>
             </button>
 
             {/* Ajustes: guía, atajos, tema, perfil, salir. */}
             <button
               onClick={() => { setConfigOpen(o => !o); setArchivoOpen(false); }}
-              title="Ajustes"
+              title={t('Ajustes')}
               aria-expanded={configOpen}
               className={`w-11 rounded-lg flex flex-col items-center gap-0.5 py-1 transition-colors ${
                 configOpen ? 'text-moss-700 bg-moss-50' : 'text-ink-700/60 hover:text-ink-900 hover:bg-bone-200/60'
               }`}
             >
               <Settings className="w-4 h-4" />
-              <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">Ajustes</span>
+              <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">{t('Ajustes')}</span>
             </button>
 
             {/* Inputs ocultos para importar (mismos handlers que el panel CAD). */}
@@ -2916,24 +3025,24 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
               <>
                 <div className="fixed inset-0 z-[1250]" onClick={() => setArchivoOpen(false)} />
                 <div className="fixed bottom-2 left-[60px] w-60 max-h-[85vh] overflow-y-auto bg-white border border-bone-200 rounded-xl shadow-raised z-[1300] py-1.5">
-                  <p className="px-3 pt-0.5 pb-1 text-[10px] uppercase tracking-wider text-ink-700/50">Proyecto</p>
-                  <ExportItem icon={<Save className="w-3.5 h-3.5" />} label="Guardar en la nube" onClick={() => { setArchivoOpen(false); void handleGuardarNube(); }} />
-                  <ExportItem icon={<FolderOpen className="w-3.5 h-3.5" />} label={proyectoActual ? 'Guardar como…' : 'Mis proyectos'} onClick={() => { setArchivoOpen(false); setTab('proyectos'); setPanelAbierto(true); }} />
+                  <p className="px-3 pt-0.5 pb-1 text-[10px] uppercase tracking-wider text-ink-700/50">{t('Proyecto')}</p>
+                  <ExportItem icon={<Save className="w-3.5 h-3.5" />} label={t('Guardar en la nube')} onClick={() => { setArchivoOpen(false); void handleGuardarNube(); }} />
+                  <ExportItem icon={<FolderOpen className="w-3.5 h-3.5" />} label={proyectoActual ? t('Guardar como…') : t('Mis proyectos')} onClick={() => { setArchivoOpen(false); setTab('proyectos'); setPanelAbierto(true); }} />
 
                   <div className="h-px bg-bone-100 my-1" />
-                  <p className="px-3 py-1 text-[10px] uppercase tracking-wider text-ink-700/50 flex items-center gap-1.5"><Upload className="w-3 h-3" /> Importar</p>
+                  <p className="px-3 py-1 text-[10px] uppercase tracking-wider text-ink-700/50 flex items-center gap-1.5"><Upload className="w-3 h-3" /> {t('Importar')}</p>
                   <ExportItem icon={<FileUp className="w-3.5 h-3.5" />} label="DXF (AutoCAD)" onClick={() => { setArchivoOpen(false); impDxfRef.current?.click(); }} />
-                  <ExportItem icon={<ImagePlus className="w-3.5 h-3.5" />} label="Imagen (PNG/JPG)" onClick={() => { setArchivoOpen(false); impImgRef.current?.click(); }} />
-                  <ExportItem icon={<ImageIcon className="w-3.5 h-3.5" />} label="GeoTIFF (dron / IGN)" onClick={() => { setArchivoOpen(false); impTifRef.current?.click(); }} />
-                  <ExportItem icon={<Mountain className="w-3.5 h-3.5" />} label="MDE propio (relieve)" onClick={() => { setArchivoOpen(false); impDemRef.current?.click(); }} />
+                  <ExportItem icon={<ImagePlus className="w-3.5 h-3.5" />} label={t('Imagen (PNG/JPG)')} onClick={() => { setArchivoOpen(false); impImgRef.current?.click(); }} />
+                  <ExportItem icon={<ImageIcon className="w-3.5 h-3.5" />} label={t('GeoTIFF (dron / IGN)')} onClick={() => { setArchivoOpen(false); impTifRef.current?.click(); }} />
+                  <ExportItem icon={<Mountain className="w-3.5 h-3.5" />} label={t('MDE propio (relieve)')} onClick={() => { setArchivoOpen(false); impDemRef.current?.click(); }} />
 
                   <div className="h-px bg-bone-100 my-1" />
-                  <p className="px-3 py-1 text-[10px] uppercase tracking-wider text-ink-700/50 flex items-center gap-1.5"><Download className="w-3 h-3" /> Exportar</p>
-                  <ExportItem icon={<FileText className="w-3.5 h-3.5" />} label="Informe PDF" onClick={() => { setArchivoOpen(false); handleVerInforme(); }} />
-                  <ExportItem icon={<Camera className="w-3.5 h-3.5" />} label="Imagen PNG del plano" onClick={() => { setArchivoOpen(false); iniciarCaptura(); }} />
+                  <p className="px-3 py-1 text-[10px] uppercase tracking-wider text-ink-700/50 flex items-center gap-1.5"><Download className="w-3 h-3" /> {t('Exportar')}</p>
+                  <ExportItem icon={<FileText className="w-3.5 h-3.5" />} label={t('Informe PDF')} onClick={() => { setArchivoOpen(false); handleVerInforme(); }} />
+                  <ExportItem icon={<Camera className="w-3.5 h-3.5" />} label={t('Imagen PNG del plano')} onClick={() => { setArchivoOpen(false); iniciarCaptura(); }} />
                   <ExportItem icon={<FileDown className="w-3.5 h-3.5" />} label="DXF (AutoCAD)" onClick={() => { setArchivoOpen(false); handleExportarDXF(); }} />
-                  <ExportItem icon={<ImageIcon className="w-3.5 h-3.5" />} label="GeoTIFF de elevación" onClick={handleExportGeoTIFF} />
-                  <ExportItem icon={<Mountain className="w-3.5 h-3.5" />} label="MDE (puntos XYZ)" onClick={handleExportMDE} />
+                  <ExportItem icon={<ImageIcon className="w-3.5 h-3.5" />} label={t('GeoTIFF de elevación')} onClick={handleExportGeoTIFF} />
+                  <ExportItem icon={<Mountain className="w-3.5 h-3.5" />} label={t('MDE (puntos XYZ)')} onClick={handleExportMDE} />
                   <ExportItem icon={<Download className="w-3.5 h-3.5" />} label="GeoJSON" onClick={handleExportGeoJSON} />
                   <ExportItem icon={<Download className="w-3.5 h-3.5" />} label="KML (Google Earth)" onClick={handleExportKML} />
                   <ExportItem icon={<Download className="w-3.5 h-3.5" />} label="GPX" onClick={handleExportGPX} />
@@ -2946,29 +3055,32 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
               <>
                 <div className="fixed inset-0 z-[1250]" onClick={() => setConfigOpen(false)} />
                 <div className="fixed bottom-2 left-[60px] w-56 max-h-[85vh] overflow-y-auto bg-white border border-bone-200 rounded-xl shadow-raised z-[1300] py-1.5">
-                  <ExportItem icon={<BookOpen className="w-3.5 h-3.5" />} label="Guía de uso y fuentes" onClick={() => { setConfigOpen(false); window.open('/guia', '_blank', 'noopener'); }} />
-                  {process.env.NEXT_PUBLIC_PILOT_MODE_ENABLED === 'true' && <ExportItem icon={<ClipboardList className="w-3.5 h-3.5" />} label="Enviar devolución del piloto" onClick={() => { setConfigOpen(false); window.open(`${process.env.NEXT_PUBLIC_ACEQUIA_SITE_URL ?? 'https://acequia.app'}/devolucion`, '_blank', 'noopener'); }} />}
-                  <ExportItem icon={<Keyboard className="w-3.5 h-3.5" />} label="Atajos de teclado" onClick={() => { setConfigOpen(false); setAyudaOpen(true); }} />
+                  <ExportItem icon={<BookOpen className="w-3.5 h-3.5" />} label={t('Guía de uso y fuentes')} onClick={() => { setConfigOpen(false); window.open('/guia', '_blank', 'noopener'); }} />
+                  {process.env.NEXT_PUBLIC_PILOT_MODE_ENABLED === 'true' && <ExportItem icon={<ClipboardList className="w-3.5 h-3.5" />} label={t('Enviar devolución del piloto')} onClick={() => { setConfigOpen(false); window.open(`${process.env.NEXT_PUBLIC_ACEQUIA_SITE_URL ?? 'https://acequia.app'}/devolucion`, '_blank', 'noopener'); }} />}
+                  <ExportItem icon={<Keyboard className="w-3.5 h-3.5" />} label={t('Atajos de teclado')} onClick={() => { setConfigOpen(false); setAyudaOpen(true); }} />
                   <div className="h-px bg-bone-100 my-1" />
                   <button
                     onClick={ciclarTema}
                     className="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-ink-700 hover:bg-bone-50 transition-colors text-left"
                   >
                     <span className="text-ink-700/50 shrink-0">{tema === 'oscuro' ? <Moon className="w-3.5 h-3.5" /> : tema === 'sepia' ? <Palette className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}</span>
-                    Tema: <span className="font-medium capitalize">{tema}</span>
+                    {/* `tema` es el discriminante ('claro' | 'oscuro' | 'sepia') usado
+                        como rótulo. Las claves quedan en minúscula a propósito: son
+                        las palabras tal cual se muestran, con `capitalize` del CSS. */}
+                    {t('Tema')}: <span className="font-medium capitalize">{t(tema)}</span>
                   </button>
-                  <ExportItem icon={<IdCard className="w-3.5 h-3.5" />} label="Datos del profesional…" onClick={() => { setConfigOpen(false); setPerfilOpen(true); }} />
-                  <ExportItem icon={<DollarSign className="w-3.5 h-3.5" />} label={`Mi cuenta · ${NOMBRE_PLAN[plan]}`} onClick={() => { setConfigOpen(false); window.location.href = '/cuenta'; }} />
+                  <ExportItem icon={<IdCard className="w-3.5 h-3.5" />} label={t('Datos del profesional…')} onClick={() => { setConfigOpen(false); setPerfilOpen(true); }} />
+                  <ExportItem icon={<DollarSign className="w-3.5 h-3.5" />} label={t('Mi cuenta · {plan}', { plan: NOMBRE_PLAN[plan] })} onClick={() => { setConfigOpen(false); window.location.href = '/cuenta'; }} />
                   <div className="h-px bg-bone-100 my-1" />
-                  <ExportItem icon={<Scale className="w-3.5 h-3.5" />} label="Términos de Servicio" onClick={() => { setConfigOpen(false); window.open('/terminos', '_blank', 'noopener'); }} />
-                  <ExportItem icon={<ShieldCheck className="w-3.5 h-3.5" />} label="Política de Privacidad" onClick={() => { setConfigOpen(false); window.open('/privacidad', '_blank', 'noopener'); }} />
+                  <ExportItem icon={<Scale className="w-3.5 h-3.5" />} label={t('Términos de Servicio')} onClick={() => { setConfigOpen(false); window.open('/terminos', '_blank', 'noopener'); }} />
+                  <ExportItem icon={<ShieldCheck className="w-3.5 h-3.5" />} label={t('Política de Privacidad')} onClick={() => { setConfigOpen(false); window.open('/privacidad', '_blank', 'noopener'); }} />
                   <div className="h-px bg-bone-100 my-1" />
                   <button
                     onClick={() => { setConfigOpen(false); handleLogout(); }}
-                    title={userName ? `Sesión: ${userName}` : undefined}
+                    title={userName ? t('Sesión: {usuario}', { usuario: userName }) : undefined}
                     className="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-clay-600 hover:bg-clay-50 transition-colors text-left"
                   >
-                    <LogOut className="w-3.5 h-3.5 shrink-0" /> Cerrar sesión
+                    <LogOut className="w-3.5 h-3.5 shrink-0" /> {t('Cerrar sesión')}
                   </button>
                 </div>
               </>
@@ -2994,10 +3106,10 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
                 {GRUPOS_RIEL.find(g => g.tabs.includes(tab))?.label ?? (tab === 'proyectos' ? 'Proyectos' : tab === 'economia' ? 'Presupuesto' : 'Predio')}
               </p>
               <p className="text-[13px] font-semibold text-ink-900 truncate leading-tight mt-0.5 font-display">
-                {TAB_DEF.get(tab)?.label ?? ''}
+                {t(TAB_DEF.get(tab)?.label ?? '')}
               </p>
             </div>
-            <button onClick={() => setPanelAbierto(false)} title="Ocultar panel" className="shrink-0 p-1 -mr-1 rounded-md text-ink-700/40 hover:text-ink-900 hover:bg-bone-100 transition-colors">
+            <button onClick={() => setPanelAbierto(false)} title={t('Ocultar panel')} className="shrink-0 p-1 -mr-1 rounded-md text-ink-700/40 hover:text-ink-900 hover:bg-bone-100 transition-colors">
               <ChevronRight className="w-4 h-4 rotate-180" />
             </button>
           </div>
@@ -3010,8 +3122,8 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
             // del panel — así no se monta (ni dispara sus APIs) una feature paga.
             const fLock = featureDeTab(tab);
             if (fLock && !can(plan, fLock)) {
-              const label = TAB_DEF.get(tab)?.label ?? '';
-              return <FeatureLock feature={fLock} plan={plan} titulo={label} beneficio={BENEFICIO_FEATURE[fLock]} />;
+              const label = t(TAB_DEF.get(tab)?.label ?? '');
+              return <FeatureLock feature={fLock} plan={plan} titulo={label} beneficio={t(BENEFICIO_FEATURE[fLock])} />;
             }
             return (<>
           {tab === 'mojones' && (
@@ -3021,53 +3133,54 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
                   secciones hermanas (onboarding/mojones). Sin esto, la cascada .ay-reveal les
                   da un transform temporal que crea stacking context y el dropdown queda debajo. */}
               <div className="relative z-20">
-                <p className="eyebrow mb-1.5">Ubicar el predio</p>
+                <p className="eyebrow mb-1.5">{t('Ubicar el predio')}</p>
                 <BuscadorLugar onElegir={handleElegirLugar} />
               </div>
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <h2 className="text-xs font-semibold text-ink-700 uppercase tracking-wide">Mojones</h2>
+                    <h2 className="text-xs font-semibold text-ink-700 uppercase tracking-wide">{t('Mojones')}</h2>
                     <span className="text-xs text-moss-700 bg-moss-100 px-2 py-0.5 rounded-full font-medium">{mojones.length}</span>
                   </div>
                   {mojones.length > 0 && (
                     <button onClick={limpiarTodo} className="text-xs text-ink-700/40 hover:text-danger-500 flex items-center gap-1 transition-colors">
-                      <Trash2 className="w-3 h-3" />Limpiar
+                      <Trash2 className="w-3 h-3" />{t('Limpiar')}
                     </button>
                   )}
                 </div>
                 {tieneInterseccion && (
                   <div className="mb-2 flex items-center gap-2 bg-clay-50 border border-clay-200 rounded-xl px-3 py-2">
-                    <span className="text-[10px] text-clay-700 flex-1 leading-tight">⚠ El polígono tiene lados que se cruzan.</span>
-                    <button onClick={ordenarHorario} className="text-[10px] font-semibold text-clay-700 hover:text-clay-900 underline underline-offset-2 whitespace-nowrap">Ordenar auto</button>
+                    <span className="text-[10px] text-clay-700 flex-1 leading-tight">{t('⚠ El polígono tiene lados que se cruzan.')}</span>
+                    <button onClick={ordenarHorario} className="text-[10px] font-semibold text-clay-700 hover:text-clay-900 underline underline-offset-2 whitespace-nowrap">{t('Ordenar auto')}</button>
                   </div>
                 )}
                 {mojones.length === 0 ? (
                   <div className="space-y-3 py-1">
                     <p className="text-[13px] text-ink-800 leading-snug font-display">
-                      Empecemos por tu tierra 🌱
+                      {t('Empecemos por tu tierra 🌱')}
                     </p>
                     <ol className="space-y-2">
+                      {/* El tercer elemento se llamaba `t` y tapaba al traductor. */}
                       {([
                         ['1', 'Marcá tu terreno', 'Dibujá los mojones en el mapa, cargá coordenadas o importá un archivo.'],
                         ['2', 'Escuchá lo que dice', 'Subí la Escala de Permanencia desde el riel: 1 Clima, 2 Relieve, 3 Agua. El terreno te cuenta lo esencial antes de dibujar nada.'],
                         ['3', 'Diseñá encima', 'Zonas y sistemas productivos (4 y 5). Al final, el Presupuesto y tu informe, listos para compartir.'],
-                      ] as Array<[string, string, string]>).map(([n, t, d]) => (
+                      ] as Array<[string, string, string]>).map(([n, titulo, d]) => (
                         <li key={n} className="flex gap-2.5">
                           <span className="shrink-0 w-5 h-5 rounded-full bg-moss-100 text-moss-700 text-[10px] font-bold flex items-center justify-center mt-0.5">{n}</span>
                           <div className="min-w-0">
-                            <p className="text-[11px] font-semibold text-ink-800 leading-tight">{t}</p>
-                            <p className="text-[10px] text-ink-700/55 leading-snug">{d}</p>
+                            <p className="text-[11px] font-semibold text-ink-800 leading-tight">{t(titulo)}</p>
+                            <p className="text-[10px] text-ink-700/55 leading-snug">{t(d)}</p>
                           </div>
                         </li>
                       ))}
                     </ol>
                     <button onClick={handleCargarEjemplo}
                       className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sun-500 text-ink-900 hover:brightness-95 transition-all shadow-paper">
-                      <Sparkles className="w-3.5 h-3.5" /> Cargar terreno de ejemplo
+                      <Sparkles className="w-3.5 h-3.5" /> {t('Cargar terreno de ejemplo')}
                     </button>
                     <p className="text-[10px] text-ink-700/45 text-center leading-relaxed">
-                      …o agregá tus mojones abajo o haciendo clic en el mapa.
+                      {t('…o agregá tus mojones abajo o haciendo clic en el mapa.')}
                     </p>
                   </div>
                 ) : (
@@ -3118,11 +3231,11 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
                   }`}
                 >
                   <MapPin className="w-3.5 h-3.5" />
-                  {modoPinClick ? 'Hacé clic en el mapa…' : 'Agregar pin'}
+                  {modoPinClick ? t('Hacé clic en el mapa…') : t('Agregar pin')}
                 </button>
                 {modoPinClick && (
                   <button onClick={() => setModo(null)} className="w-full text-xs text-ink-700/50 hover:text-ink-700 py-1 transition-colors">
-                    Cancelar
+                    {t('Cancelar')}
                   </button>
                 )}
                 {pines.length > 0 && (
@@ -3145,16 +3258,16 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
           {tab === 'infra' && (
             <div className="px-4 py-4 space-y-2">
               <p className="text-[11px] text-ink-700/60 leading-relaxed">
-                Elegí un símbolo y hacé clic en el mapa para colocar infraestructuras y elementos. Aparecen como pines editables (en Mojones · Puntos de referencia).
+                {t('Elegí un símbolo y hacé clic en el mapa para colocar infraestructuras y elementos. Aparecen como pines editables (en Mojones · Puntos de referencia).')}
               </p>
               {bloqueActivo ? (
                 <div className="flex items-center gap-2 bg-sun-300/20 border border-sun-300 rounded-lg px-2.5 py-1.5">
                   <span className="text-base leading-none">{bloqueActivo.icono}</span>
-                  <span className="text-[11px] text-ink-900 flex-1 leading-tight">Hacé clic en el mapa: <b>{bloqueActivo.nombre}</b></span>
+                  <span className="text-[11px] text-ink-900 flex-1 leading-tight">{t('Hacé clic en el mapa: {simbolo}', { simbolo: bloqueActivo.nombre })}</span>
                   <button onClick={() => { setBloqueActivo(null); setModo(null); }} className="text-ink-700/40 hover:text-ink-700 transition-colors"><X className="w-3 h-3" /></button>
                 </div>
               ) : (
-                <p className="text-[10px] text-ink-700/50 leading-tight">Ningún símbolo seleccionado.</p>
+                <p className="text-[10px] text-ink-700/50 leading-tight">{t('Ningún símbolo seleccionado.')}</p>
               )}
               {/* Con qué se construye, al lado de qué se construye. Vivió en el
                   panel de Clima hasta el 07/10/2026 porque de ahí salen sus tres
@@ -3166,11 +3279,15 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
                 </div>
               ) : (
                 <p className="text-[10px] text-ink-700/50 leading-snug pt-1">
-                  Con qué técnica de tierra o de paja se puede construir acá sale de la serie
-                  climática mensual.{' '}
-                  <button onClick={() => setTab('clima')} className="text-water-600 hover:underline font-semibold">
-                    Traela desde Clima
-                  </button>{' '}y vuelve.
+                  {tr(
+                    'Con qué técnica de tierra o de paja se puede construir acá sale de la serie climática mensual. *Traela desde Clima* y vuelve.',
+                    undefined,
+                    txt => (
+                      <button onClick={() => setTab('clima')} className="text-water-600 hover:underline font-semibold">
+                        {txt}
+                      </button>
+                    ),
+                  )}
                 </p>
               )}
               {GRUPOS_BLOQUE.map(grupo => (
@@ -3194,20 +3311,20 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
           {tab === 'elementos' && (
             <div className="px-4 py-4 space-y-2">
               <p className="text-[11px] text-ink-700/60 leading-relaxed">
-                Elegí un elemento y colocalo <b>a escala real</b> sobre el mapa. Los redondos y los vehículos se estampan con un clic (el sello queda activo para poner varios); los <b>canteros y masas</b> se dibujan a mano (clic en cada vértice, Enter para cerrar). Se ven también en la vista 3D.
+                {tr('Elegí un elemento y colocalo *a escala real* sobre el mapa. Los redondos y los vehículos se estampan con un clic (el sello queda activo para poner varios); los *canteros y masas* se dibujan a mano (clic en cada vértice, Enter para cerrar). Se ven también en la vista 3D.')}
               </p>
               {elementoActivo ? (
                 <div className="flex items-center gap-2 bg-moss-100 border border-moss-300 rounded-lg px-2.5 py-1.5">
                   <span className="text-base leading-none">{elementoActivo.emoji}</span>
                   <span className="text-[11px] text-ink-900 flex-1 leading-tight">
                     {elementoActivo.forma === 'poligono'
-                      ? <>Dibujá el contorno de <b>{elementoActivo.nombre}</b> <span className="text-ink-700/50">· Enter para cerrar</span></>
-                      : <>Colocá en el mapa: <b>{elementoActivo.nombre}</b> <span className="text-ink-700/50">· {elementoActivo.forma === 'rect' ? `${elementoActivo.largo_m}×${elementoActivo.ancho_m} m` : `r ${elementoActivo.radio_m} m`}</span></>}
+                      ? <>{t('Dibujá el contorno de {elemento}', { elemento: elementoActivo.nombre })} <span className="text-ink-700/50">{t('· Enter para cerrar')}</span></>
+                      : <>{t('Colocá en el mapa: {elemento}', { elemento: elementoActivo.nombre })} <span className="text-ink-700/50">· {elementoActivo.forma === 'rect' ? `${elementoActivo.largo_m}×${elementoActivo.ancho_m} m` : `r ${elementoActivo.radio_m} m`}</span></>}
                   </span>
                   <button onClick={() => { setElementoActivo(null); setElementoPoli(null); if (modoDibujo) handleCancelarDibujo(); else setModo(null); }} className="text-ink-700/40 hover:text-ink-700 transition-colors"><X className="w-3 h-3" /></button>
                 </div>
               ) : (
-                <p className="text-[10px] text-ink-700/50 leading-tight">Ningún elemento seleccionado.</p>
+                <p className="text-[10px] text-ink-700/50 leading-tight">{t('Ningún elemento seleccionado.')}</p>
               )}
               {GRUPOS_ELEMENTO.map(grupo => (
                 <div key={grupo}>
@@ -3281,33 +3398,37 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
           )}
           {tab === 'visibilidad' && (
             <div className="px-4 py-4 space-y-4">
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">Visibilidad (viewshed)</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">{t('Visibilidad (viewshed)')}</p>
               {!datosShader ? (
                 <p className="text-[11px] text-ink-700/60 bg-bone-50 border border-bone-200 rounded-xl p-3 flex gap-2">
                   <span className="text-sun-500">⚠</span>
-                  <span>Calculá primero la <button onClick={() => setTab('topo')} className="underline text-moss-700">topografía</button> (grilla densa) para analizar la visibilidad del terreno.</span>
+                  <span>{tr(
+                    'Calculá primero la *topografía* (grilla densa) para analizar la visibilidad del terreno.',
+                    undefined,
+                    txt => <button onClick={() => setTab('topo')} className="underline text-moss-700">{txt}</button>,
+                  )}</span>
                 </p>
               ) : (
                 <>
                   <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-ink-700/60">Altura del observador (m)</span>
+                      <span className="text-[10px] text-ink-700/60">{t('Altura del observador (m)')}</span>
                       <span className="font-mono text-xs text-moss-700">{alturaObs} m</span>
                     </div>
                     <input type="range" min={1} max={30} step={0.5} value={alturaObs}
                       onChange={e => setAlturaObs(Number(e.target.value))} className="w-full accent-moss-700" />
-                    <p className="text-[9px] text-ink-700/45">Persona ≈ 1,7 m · vivienda ≈ 3–6 m · torre/molino ≈ 10–20 m.</p>
+                    <p className="text-[9px] text-ink-700/45">{t('Persona ≈ 1,7 m · vivienda ≈ 3–6 m · torre/molino ≈ 10–20 m.')}</p>
                   </div>
                   <button onClick={() => setModo(m => m?.k === 'viewshed' ? null : { k: 'viewshed' })}
                     className={`w-full flex items-center justify-center gap-2 text-xs font-medium rounded-xl px-3 py-2.5 transition-colors border ${modoViewshed ? 'bg-clay-100 text-clay-700 border-clay-300' : 'bg-moss-700 text-bone-50 border-moss-700 hover:bg-moss-800'}`}>
                     <Eye className="w-4 h-4" />
-                    {modoViewshed ? 'Hacé clic en el mapa…' : viewshed ? 'Elegir otro punto' : 'Elegir punto de observación'}
+                    {modoViewshed ? t('Hacé clic en el mapa…') : viewshed ? t('Elegir otro punto') : t('Elegir punto de observación')}
                   </button>
                   {viewshed && (
                     <>
                       <div className="grid grid-cols-2 gap-2">
                         <div className="rounded-xl border border-moss-200 bg-moss-50 p-2.5">
-                          <p className="text-[10px] text-moss-700/70 mb-0.5">Área visible</p>
+                          <p className="text-[10px] text-moss-700/70 mb-0.5">{t('Área visible')}</p>
                           <p className="font-mono text-sm font-bold text-moss-700">{viewshed.visibles_pct}%</p>
                         </div>
                         <div className="rounded-xl border border-bone-200 bg-white p-2.5">
@@ -3679,7 +3800,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
               onClick={handleDescartarAutosave}
               className="px-2.5 py-1 rounded-md bg-bone-100 text-ink-700 hover:bg-bone-200 transition-colors text-[10px] font-semibold"
             >
-              Descartar
+              {t('Descartar')}
             </button>
           </div>
         ))}
@@ -3691,20 +3812,25 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
             {/* El aviso desplaza al modo: mientras dura, lo urgente es que
                 falta un clic, no cómo se llama la herramienta. */}
             {avisoDibujo ? avisoDibujo :
-             modoZona    ? `Dibujando zona — ${modoZona.vertices.length} vértices · Enter finaliza · Esc cancela`   :
-             modoSector  ? `Dibujando sector — ${modoSector.vertices.length} vértices · Enter finaliza · Esc cancela` :
-             modoCamino  ? `${modoCamino.proposito === 'cortina' ? 'Trazando cortina' : 'Trazando camino'} — ${modoCamino.vertices.length} puntos · Enter finaliza · Esc cancela`  :
-             modoPinClick? 'Hacé clic en el mapa para colocar el pin' :
-             modoArbol   ? 'Hacé clic en el mapa para plantar el árbol' :
-             modoViewshed? 'Hacé clic en el mapa para elegir el punto de observación' :
-             modoCuenca  ? 'Hacé clic en el mapa para elegir el punto de cierre de la cuenca' :
+             modoZona    ? t('Dibujando zona — {vertices} vértices · Enter finaliza · Esc cancela', { vertices: modoZona.vertices.length })   :
+             modoSector  ? t('Dibujando sector — {vertices} vértices · Enter finaliza · Esc cancela', { vertices: modoSector.vertices.length }) :
+             modoCamino  ? t('{trazando} — {puntos} puntos · Enter finaliza · Esc cancela', {
+                             trazando: modoCamino.proposito === 'cortina' ? t('Trazando cortina') : t('Trazando camino'),
+                             puntos: modoCamino.vertices.length,
+                           })  :
+             modoPinClick? t('Hacé clic en el mapa para colocar el pin') :
+             modoArbol   ? t('Hacé clic en el mapa para plantar el árbol') :
+             modoViewshed? t('Hacé clic en el mapa para elegir el punto de observación') :
+             modoCuenca  ? t('Hacé clic en el mapa para elegir el punto de cierre de la cuenca') :
              modoDibujo === 'medir'
-               ? `Midiendo — ${medicionVertices.length} puntos · distancia · área · ∠ · Backspace borra · Enter/Esc limpia`
+               ? t('Midiendo — {puntos} puntos · distancia · área · ∠ · Backspace borra · Enter/Esc limpia', { puntos: medicionVertices.length })
                : modoDibujo === 'cota'
-               ? (dibujoEnCurso?.vertices.length ? 'Clic en el punto final de la cota' : 'Clic en el punto inicial de la cota')
+               ? (dibujoEnCurso?.vertices.length ? t('Clic en el punto final de la cota') : t('Clic en el punto inicial de la cota'))
                : modoDibujo && modoDibujo !== 'seleccion'
-               ? (bannerDibujo ?? `Dibujando ${modoDibujo} — hacé clic para el primer punto · Esc cancela`)
-               :            'Hacé clic en el mapa para agregar un mojón'}
+               ? (bannerDibujo ?? t('Dibujando {forma} — hacé clic para el primer punto · Esc cancela', {
+                   forma: t(NOMBRE_HERRAMIENTA[modoDibujo]).toLowerCase(),
+                 }))
+               :            t('Hacé clic en el mapa para agregar un mojón')}
           </div>
         )}
 
@@ -3915,7 +4041,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
             onAislarAnalisis={handleAislarAnalisis}
             onFlyTo={(lat, lng) => flyToRef.current?.(lat, lng, 17)}
             onCrearCapa={() => setModal({
-              type: 'prompt', message: 'Nombre de la nueva carpeta:', placeholder: 'Ej: Propuesta casa…',
+              type: 'prompt', message: t('Nombre de la nueva carpeta:'), placeholder: t('Ej: Propuesta casa…'),
               onConfirm: nombre => handleCrearCapa(nombre),
             })}
             onCargarPlantillaKeyline={handleCargarPlantillaKeyline}
@@ -3968,6 +4094,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
         onToggleSnap={() => setSnapActivo(p => !p)}
         onToggleOrtho={() => setOrthoActivo(p => !p)}
         modoLabel={modoEstadoLabel}
+        modoEnReposo={!avisoDibujo && !modoDibujo && etiquetaModo(modo) === null}
         entradaActiva={!!tipoActivo}
         onEntradaCoord={handleEntradaCoord}
         areaHa={metricas?.area_ha ?? null}
@@ -4016,5 +4143,6 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
       <Modal modal={modal} onClose={() => setModal(null)} />
     </div>
     </ProveedorRelieve>
+    </ProveedorIdioma>
   );
 }

@@ -24,7 +24,13 @@ ACENTO = re.compile(u'[\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00bf\u00a1'
                     u'\u00c1\u00c9\u00cd\u00d3\u00da\u00d1]')
 FUNC = re.compile(r'\b(de|la|el|que|los|las|un|una|con|por|para|del)\b')
 # Texto JSX suelto: >Hola que tal< entre etiquetas.
-JSX = re.compile(r'>([^<>{}\n][^<>{}]{3,})<')
+#
+# En una sola linea y sin punto y coma, flechas ni asignaciones: un generico de
+# TypeScript -useState<Foo>(null)- deja un >...< que se lee igual que texto, y
+# el patron anterior, que permitia saltos, se comia bloques enteros de
+# declaraciones. En MapaTerrenoApp.tsx contaba 1.987 palabras donde hay 1.329.
+JSX = re.compile(r'>([^<>{}\n]{4,})<')
+CODIGO = re.compile(r'[;=]|\)\s*$|^\s*\(')
 
 
 def prosa(t):
@@ -77,7 +83,7 @@ for base, dirs, files in os.walk(RAIZ):
                 pw += palabras(t)
         for m in JSX.finditer(s):
             t = m.group(1)
-            if prosa(t):
+            if prosa(t) and not CODIGO.search(t):
                 vistos += 1
                 pw += palabras(t)
         if vistos:
