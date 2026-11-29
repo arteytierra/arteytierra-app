@@ -18,6 +18,7 @@
  * La cuenta de cada una vive en `lib/planilla.ts`, `lib/materiales.ts` y
  * `lib/etapas.ts`, cada una con sus fuentes en el encabezado.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { ClipboardList, PackageCheck, CalendarRange, AlertTriangle } from 'lucide-react';
 
 import { planillaDeCierre, type Planilla } from '../lib/planilla';
@@ -65,7 +66,7 @@ const CIERRE_SUPUESTO: { especie: EspecieCierre; tipo: TipoDeCierre } = { especi
 const MAX_RENGLONES = 150;
 
 const fmt = (n: number, d = 0) =>
-  n.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  formatearDecimales(n, d);
 
 function Encabezado({ numero, titulo, icono }: { numero: string; titulo: string; icono: React.ReactNode }) {
   return (

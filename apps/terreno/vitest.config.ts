@@ -30,6 +30,7 @@ export default defineConfig({
     alias: {
       '@': here,
       '@arteytierra/config': path.resolve(here, '../../packages/config/src'),
+      '@arteytierra/i18n': path.resolve(here, '../../packages/i18n/src'),
       '@arteytierra/types': path.resolve(here, '../../packages/types/src'),
     },
   },

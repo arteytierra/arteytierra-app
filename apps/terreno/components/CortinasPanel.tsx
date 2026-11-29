@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useEffect } from 'react';
 import { Fence, MapPin, Sparkles, Pencil, X, AlertTriangle } from 'lucide-react';
 import type { CortinaResultado } from '@/lib/cortinas';
@@ -266,7 +267,7 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
 function Stat({ n, u }: { n: number; u: string }) {
   return (
     <div className="rounded-md bg-white/70 py-1.5">
-      <div className="text-[15px] font-bold text-green-900 tabular-nums leading-none">{n.toLocaleString('es-AR')}</div>
+      <div className="text-[15px] font-bold text-green-900 tabular-nums leading-none">{formatearNumero(n)}</div>
       <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
     </div>
   );

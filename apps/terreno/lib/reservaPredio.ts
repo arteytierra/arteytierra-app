@@ -84,6 +84,7 @@
  * que cambiar un consumo por defecto de allá mueve la autonomía de acá.
  */
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { KC_ESPEJO_SOMERO } from './represaDiseno';
 
 // ─── 1 · Las fuentes de agua del predio ──────────────────────────────────────
@@ -720,7 +721,7 @@ export function etpCritica(meses: ReadonlyArray<{ mes: string; etp_mm: number }>
     mes: elegido.mes,
     lectura:
       `Se usa la ETP de ${elegido.mes}, que es el mes de mayor demanda atmosférica `
-      + `(${(Math.round(elegido.mm_dia * 100) / 100).toLocaleString('es-AR')} mm/día de referencia). `
+      + `(${formatearNumero(Math.round(elegido.mm_dia * 100) / 100)} mm/día de referencia). `
       + 'No se usa el mes de balance más negativo porque en una racha seca no llueve: el término de '
       + 'lluvia no participa y sólo queda cuánto tira la atmósfera.',
   };

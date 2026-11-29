@@ -16,6 +16,7 @@
  * baja en PDF y se lleva al campo, y un panel cerrado en el papel es un panel
  * que no existe.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { Ruler, MountainSnow, ClipboardCheck, Scale } from 'lucide-react';
 
 import {
@@ -304,7 +305,7 @@ function fmt(n: number): string {
   if (!Number.isFinite(n)) return '—';
   if (n === 0) return '0';
   const dec = n < 0.1 ? 3 : n < 10 ? 2 : n < 1000 ? 1 : 0;
-  return n.toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return formatearDecimales(n, dec);
 }
 
 function distanciaM(

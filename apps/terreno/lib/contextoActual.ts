@@ -140,6 +140,7 @@
  * `cana-de-açúcar` en portugués (8.410), y `no` y `yes` suman casi 20.000 usos
  * que no nombran ningún cultivo. Un valor que no esté en la tabla no se muestra.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { rumboDeAzimut } from './sectores';
 
 /**
@@ -834,6 +835,6 @@ export function ubicacionTexto(p: Presencia): string {
   // la servidumbre, no la distancia.
   if (p.dist_km === 0 && p.clase === 'infraestructura') return 'cruza el predio o pasa al lado';
   if (p.dist_km === 0) return 'dentro del predio o lindando';
-  const km = p.dist_km < 10 ? p.dist_km.toLocaleString('es-AR') : String(p.dist_km);
+  const km = p.dist_km < 10 ? formatearNumero(p.dist_km) : String(p.dist_km);
   return `a ${km} km al ${p.rumbo}`;
 }

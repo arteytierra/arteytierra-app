@@ -56,6 +56,7 @@
  * una exactitud punto a punto con su base de comparación, acequia dice que no
  * puede declarar la incertidumbre de ese número, en vez de inventarle una.
  */
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { calcularMetricas } from './geometria';
 import { intervaloConfiableRemoto } from './curvasNivel';
 import {
@@ -378,10 +379,7 @@ export function redondearGUM(valor: number, u: number, cifras = 2): NumeroRedond
 }
 
 function conComa(n: number, decimales: number): string {
-  return n.toLocaleString('es-AR', {
-    minimumFractionDigits: decimales,
-    maximumFractionDigits: decimales,
-  });
+  return formatearDecimales(n, decimales);
 }
 
 // ─── El modelo declarado ──────────────────────────────────────────────────────
@@ -826,12 +824,12 @@ export function declararVolumenDeVaso(params: {
 
   const area_espejo = n * area_celda_m2;
   const advertencias = [
-    `La cota del agua es UNA celda y aparece en los ${n} términos de la suma, así que su error no se promedia: se multiplica por ${n}. Por eso la incertidumbre del volumen es, en la práctica, la superficie del espejo (${Math.round(area_espejo).toLocaleString('es-AR')} m²) por la incertidumbre punto a punto del modelo (${u.toFixed(2)} m), y no baja afinando la grilla.`,
+    `La cota del agua es UNA celda y aparece en los ${n} términos de la suma, así que su error no se promedia: se multiplica por ${n}. Por eso la incertidumbre del volumen es, en la práctica, la superficie del espejo (${formatearNumero(Math.round(area_espejo))} m²) por la incertidumbre punto a punto del modelo (${u.toFixed(2)} m), y no baja afinando la grilla.`,
     `Darle a cada celda su propia cota de agua independiente —la cuenta que sale sin pensarla— daría una incertidumbre ${Math.sqrt((n + 1) / 2).toFixed(1)} veces más chica, y sería la cuenta equivocada.`,
   ];
   if (inc.paso_m >= 30) {
     advertencias.push(
-      `Con celdas de ${inc.paso_m} m, un vaso de ${Math.round(area_espejo).toLocaleString('es-AR')} m² entra en ${(area_espejo / (inc.paso_m * inc.paso_m)).toFixed(1)} celdas del modelo original: todo lo que se ve adentro es interpolación.`,
+      `Con celdas de ${inc.paso_m} m, un vaso de ${formatearNumero(Math.round(area_espejo))} m² entra en ${(area_espejo / (inc.paso_m * inc.paso_m)).toFixed(1)} celdas del modelo original: todo lo que se ve adentro es interpolación.`,
     );
   }
 

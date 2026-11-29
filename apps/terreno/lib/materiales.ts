@@ -112,6 +112,7 @@
  * AH-590 (NRCS, 1997), p. 51-52; NRCS Texas, «Fence» (Code 382), Especificación,
  * octubre de 2015, Tabla 1 y secciones II-IV.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { PIE_M, PULGADA_M, YARDA3_M3 } from './represaDiseno';
 import type { ResultadoMuro, BalanceTierra } from './cutfill';
 import type { RedAguaResumen } from './hidraulica';
@@ -551,12 +552,12 @@ export function renglonesDeMuro(muro: ResultadoMuro, balance: BalanceTierra): Re
     unidad: 'm³',
     base: 'disponible_en_prestamo',
     calidad: null,
-    deDonde: `${t.compactado_m3} m³ compactados × ${FACTOR_DISPONIBLE_AH590} del mínimo publicado. El ejemplo resuelto de la fuente va de 8.099 a 12.148 yd³ (${Math.round(8099 * YARDA3_M3).toLocaleString('es-AR')} a ${Math.round(12148 * YARDA3_M3).toLocaleString('es-AR')} m³).`,
+    deDonde: `${t.compactado_m3} m³ compactados × ${FACTOR_DISPONIBLE_AH590} del mínimo publicado. El ejemplo resuelto de la fuente va de 8.099 a 12.148 yd³ (${formatearNumero(Math.round(8099 * YARDA3_M3))} a ${formatearNumero(Math.round(12148 * YARDA3_M3))} m³).`,
     fuente: FUENTE_AH590_CANTIDADES,
     margen: MARGEN_DISPONIBLE,
     estado: 'necesario',
     ...(t.corto
-      ? { advertencia: `El proyecto prevé ${t.previsto_m3.toLocaleString('es-AR')} m³ disponibles y el mínimo publicado son ${t.disponibleMinimo_m3.toLocaleString('es-AR')} m³: faltan ${t.faltante_m3.toLocaleString('es-AR')} m³ de material a la vista. No es un error del factor de contracción —ese mide la contracción y está bien—: son dos cosas distintas, y la que decide si la obra se queda sin tierra es esta.` }
+      ? { advertencia: `El proyecto prevé ${formatearNumero(t.previsto_m3)} m³ disponibles y el mínimo publicado son ${formatearNumero(t.disponibleMinimo_m3)} m³: faltan ${formatearNumero(t.faltante_m3)} m³ de material a la vista. No es un error del factor de contracción —ese mide la contracción y está bien—: son dos cosas distintas, y la que decide si la obra se queda sin tierra es esta.` }
       : {}),
   });
 
@@ -601,7 +602,7 @@ export function renglonDeTierraSinMuro(capacidad_m3: number): RenglonMaterial {
     fuente: FUENTE_AH590_CANTIDADES,
     margen: null,
     estado: 'necesario',
-    advertencia: `Falta el dimensionamiento del muro, así que el volumen de tierra no se puede dar. La capacidad embalsada (${Math.round(capacidad_m3).toLocaleString('es-AR')} m³) NO sirve para esto: es el agua, y la tierra de un muro no guarda ninguna relación fija con ella. Volvé a la pestaña Represa, elegí el lado del muro y la cota, y el renglón sale con los tres volúmenes.`,
+    advertencia: `Falta el dimensionamiento del muro, así que el volumen de tierra no se puede dar. La capacidad embalsada (${formatearNumero(Math.round(capacidad_m3))} m³) NO sirve para esto: es el agua, y la tierra de un muro no guarda ninguna relación fija con ella. Volvé a la pestaña Represa, elegí el lado del muro y la cota, y el renglón sale con los tres volúmenes.`,
   };
 }
 

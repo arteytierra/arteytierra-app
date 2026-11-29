@@ -13,6 +13,7 @@
  * Acá no se calcula nada: todo sale de `lib/ladoDeObra.ts`.
  */
 
+import { formatearHasta } from '@arteytierra/i18n/numeros';
 import { Info, TriangleAlert, Check, ArrowRightFromLine } from 'lucide-react';
 import type { LadoVertedero, CandidatoVertedero } from '@/lib/ladoDeObra';
 
@@ -69,7 +70,7 @@ export function VertederoBloque({ vertedero: v, rotuloA = 'Punta A', rotuloB = '
                   {rotulo(c.extremo)}
                 </span>
                 <span className="font-mono font-bold text-ink-900">
-                  {c.camino.pendiente_media_pct.toLocaleString('es-AR', { maximumFractionDigits: 2 })} %
+                  {formatearHasta(c.camino.pendiente_media_pct, 2)} %
                 </span>
                 <span className="text-ink-700/45"> · {c.camino.largo_m} m</span>
                 <br />

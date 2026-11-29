@@ -29,6 +29,9 @@ importers:
       '@arteytierra/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@arteytierra/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       '@arteytierra/types':
         specifier: workspace:*
         version: link:../../packages/types
@@ -135,6 +138,9 @@ importers:
       '@arteytierra/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@arteytierra/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
       '@arteytierra/types':
         specifier: workspace:*
         version: link:../../packages/types
@@ -235,6 +241,12 @@ importers:
       tailwindcss:
         specifier: ^3.4.17
         version: 3.4.19(tsx@4.23.15)(yaml@2.9.0)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
+  packages/i18n:
+    devDependencies:
       typescript:
         specifier: ^5.7.2
         version: 5.9.3
@@ -6399,13 +6411,13 @@ snapshots:
       '@remotion/timeline-utils': 4.0.524(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@rspack/core': 1.7.11(@swc/helpers@0.5.15)
       '@rspack/plugin-react-refresh': 1.6.1(react-refresh@0.18.0)
-      css-loader: 7.1.4(@rspack/core@1.7.11(@swc/helpers@0.5.15))(webpack@5.105.0(postcss@8.5.14))
+      css-loader: 7.1.4(@rspack/core@1.7.11(@swc/helpers@0.5.15))(webpack@5.105.0(esbuild@0.27.7)(postcss@8.5.14))
       esbuild: 0.27.7
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
       react-refresh: 0.18.0
       remotion: 4.0.524(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      style-loader: 4.0.0(webpack@5.105.0(postcss@8.5.14))
+      style-loader: 4.0.0(webpack@5.105.0(esbuild@0.27.7)(postcss@8.5.14))
       webpack: 5.105.0(esbuild@0.27.7)(postcss@8.5.14)
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -9237,7 +9249,7 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  css-loader@7.1.4(@rspack/core@1.7.11(@swc/helpers@0.5.15))(webpack@5.105.0(postcss@8.5.14)):
+  css-loader@7.1.4(@rspack/core@1.7.11(@swc/helpers@0.5.15))(webpack@5.105.0(esbuild@0.27.7)(postcss@8.5.14)):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.14)
       postcss: 8.5.14
@@ -11636,7 +11648,7 @@ snapshots:
       '@types/node': 22.19.19
       qs: 6.15.2
 
-  style-loader@4.0.0(webpack@5.105.0(postcss@8.5.14)):
+  style-loader@4.0.0(webpack@5.105.0(esbuild@0.27.7)(postcss@8.5.14)):
     dependencies:
       webpack: 5.105.0(esbuild@0.27.7)(postcss@8.5.14)
 

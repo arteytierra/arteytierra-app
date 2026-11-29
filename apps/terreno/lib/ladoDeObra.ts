@@ -59,6 +59,7 @@
  *   · K.D. Nelson (1985), «Design and Construction of Small Earth Dams», vía el
  *     relevamiento de la clase 9 del curso de Planificación de Tierras.
  */
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import type { GrillaElevacion } from './grillaElevacion';
 import { N8, dimsCelda, flujoD8 } from './cuencaHidro';
 import {
@@ -634,7 +635,7 @@ export function compararLadosDelMuro(
   const advertencias: string[] = [];
   if (g.rows * g.cols > CELDAS_MAX_COMPARACION) {
     advertencias.push(
-      `La grilla tiene ${(g.rows * g.cols).toLocaleString('es-AR')} celdas y comparar los ${n} lados pide ` +
+      `La grilla tiene ${formatearNumero(g.rows * g.cols)} celdas y comparar los ${n} lados pide ` +
       'recorrerla una vez por lado. Se omite la comparación para no colgar la pantalla; el lado se elige a mano.');
     return {
       candidatos: [], recomendado: null, empate: false, masBajo: null,
@@ -802,7 +803,7 @@ export function compararLadosDelMuro(
   }
 
   const partes: string[] = [];
-  const num = (v: number, d = 2) => v.toLocaleString('es-AR', { maximumFractionDigits: d });
+  const num = (v: number, d = 2) => formatearHasta(v, d);
   const mejorPorRelacion = vivos.length > 0
     ? vivos.reduce((p, q) => (q.relacion! > p.relacion! ? q : p)) : null;
 

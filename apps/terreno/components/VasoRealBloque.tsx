@@ -21,12 +21,13 @@
  * Acá no se calcula nada: todo sale de `lib/vaso.ts`.
  */
 
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { Info, TriangleAlert, ArrowDownToLine } from 'lucide-react';
 import { compararConPoligono, type Vaso, type NivelVaso } from '@/lib/vaso';
 import type { ResultadoEmbalse } from '@/lib/cutfill';
 
-const n0 = (v: number) => Math.round(v).toLocaleString('es-AR');
-const ha = (m2: number) => (m2 / 10_000).toLocaleString('es-AR', { maximumFractionDigits: 2 });
+const n0 = (v: number) => formatearNumero(Math.round(v));
+const ha = (m2: number) => formatearHasta(m2 / 10_000, 2);
 
 export interface Props {
   vaso:  Vaso;
@@ -56,7 +57,7 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
         <span className="shrink-0 font-mono text-[10px] font-bold text-ink-900">
           {n0(nv.volumen_m3)} m³
           <span className="ml-1 font-normal text-ink-700/45">
-            ({cmp.razonVolumen.toLocaleString('es-AR', { maximumFractionDigits: 2 })}× el dibujado)
+            ({formatearHasta(cmp.razonVolumen, 2)}× el dibujado)
           </span>
         </span>
       </summary>
@@ -92,14 +93,14 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
               {vaso.tipoTope === 'derrame' ? 'Cota de derrame' : 'Límite del relieve disponible'}
             </span>
             <span className="shrink-0 font-mono text-[10px] font-bold text-ink-900">
-              {vaso.cotaDerrame_m.toLocaleString('es-AR', { maximumFractionDigits: 1 })} m
+              {formatearHasta(vaso.cotaDerrame_m, 1)} m
             </span>
           </div>
           <p className="text-[9px] text-ink-700/55 leading-relaxed">
             {vaso.tipoTope === 'derrame'
               ? <>Por encima de esa cota el agua se va por la silla de montar más baja del contorno y el embalse
                   no existe. Ahí va el vertedero: el punto está marcado en el mapa.
-                  {!derrama && margen >= 0 && <> Al nivel actual quedan {margen.toLocaleString('es-AR', { maximumFractionDigits: 1 })} m de margen.</>}</>
+                  {!derrama && margen >= 0 && <> Al nivel actual quedan {formatearHasta(margen, 1)} m de margen.</>}</>
               : <>El vaso llega al límite de la ventana de relieve antes de encontrar por dónde derramar, así que esa
                   cota es lo que el modelo alcanza a ver y no la cota de derrame del terreno.</>}
           </p>
@@ -143,7 +144,7 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
           <span>
             El vaso real se inunda desde el muro con el método Priority-Flood (Barnes, Lehman y Mulla, 2014:
             <i> Computers &amp; Geosciences</i> 62: 117–127) sobre {n0(vaso.celdas.length)} celdas de{' '}
-            {vaso.paso_m.toLocaleString('es-AR', { maximumFractionDigits: 0 })} m. El polígono dibujado no define el
+            {formatearHasta(vaso.paso_m, 0)} m. El polígono dibujado no define el
             volumen: define de qué lado del muro está el agua. <b>Los dos números se muestran juntos a propósito</b>,
             hasta validar el nuevo con predios medidos; el que sigue alimentando el movimiento de tierra y la
             simulación anual es el del polígono.

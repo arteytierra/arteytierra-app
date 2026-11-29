@@ -1,7 +1,7 @@
 import 'server-only';
 import { createSupabaseAdminClient } from '@/lib/db/admin';
 import { getLocale } from '@/lib/i18n';
-import { localizeRow, localizeRows } from '@/lib/i18n/localize';
+import { localizeRow, localizeRows } from '@arteytierra/i18n/localize';
 import { getBuyerCurrency } from './geo';
 import { overlayDisplayPrices } from './pricing';
 

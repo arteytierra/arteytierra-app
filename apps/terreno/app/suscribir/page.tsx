@@ -1,3 +1,4 @@
+import { formatearFechaLarga } from '@arteytierra/i18n/fechas';
 import { redirect } from 'next/navigation';
 import {
   acequiaSelfCheckout,
@@ -49,11 +50,7 @@ export default async function SuscribirPage({
   const diasPrueba = pagos.prueba ? acequiaTrialDays(plan) : 0;
   const primerCobro = new Date();
   primerCobro.setUTCDate(primerCobro.getUTCDate() + diasPrueba);
-  const fechaPrimerCobro = new Intl.DateTimeFormat('es-AR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(primerCobro);
+  const fechaPrimerCobro = formatearFechaLarga(primerCobro);
 
   return (
     <SuscribirConfirm

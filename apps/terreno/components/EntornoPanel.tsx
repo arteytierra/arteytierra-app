@@ -3,6 +3,7 @@
 /**
  * Contexto vivo del predio (D1) — biodiversidad (GBIF), ubicación y entorno (OSM).
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useEffect } from 'react';
 import { Bird, TriangleAlert, Loader2, MapPin, ShieldAlert, Waves, Leaf, Factory, Pickaxe, Flame, Zap, Trash2, Cable, Warehouse, Wheat } from 'lucide-react';
 import {
@@ -84,9 +85,9 @@ export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
           {bio && bio.total > 0 && (
             <>
               <div className="grid grid-cols-3 gap-2">
-                <Stat label="Registros" value={bio.total.toLocaleString('es-AR')} sub={`en ${datos.radio_km} km`} color="moss" />
-                <Stat label="Fauna" value={datos.fauna.toLocaleString('es-AR')} icon="bird" />
-                <Stat label="Flora" value={datos.flora.toLocaleString('es-AR')} icon="leaf" />
+                <Stat label="Registros" value={formatearNumero(bio.total)} sub={`en ${datos.radio_km} km`} color="moss" />
+                <Stat label="Fauna" value={formatearNumero(datos.fauna)} icon="bird" />
+                <Stat label="Flora" value={formatearNumero(datos.flora)} icon="leaf" />
               </div>
 
               {datos.amenazadas > 0 && (
@@ -123,7 +124,7 @@ export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
                 {datos.especies_top.slice(0, 8).map((e, i) => (
                   <div key={i} className="flex items-center gap-2 text-[11px]">
                     <span className="flex-1 italic text-ink-700/85">{e.nombre}</span>
-                    <span className="font-mono text-ink-700/60">{e.obs.toLocaleString('es-AR')}</span>
+                    <span className="font-mono text-ink-700/60">{formatearNumero(e.obs)}</span>
                   </div>
                 ))}
               </div>

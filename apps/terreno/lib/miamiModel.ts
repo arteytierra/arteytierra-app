@@ -113,6 +113,8 @@
  * del borde: fríos y húmedos.
  */
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+
 /** Los cuatro números del modelo, con su fuente en el encabezado. */
 export const MIAMI = {
   /** La asíntota de las dos funciones, en g MS/m²/año. */
@@ -278,7 +280,7 @@ export function contrastarForraje(
   const veredicto: VeredictoContraste =
     fraccion > SESGO_PASTIZAL ? 'imposible' : fraccion > 1 ? 'alto' : 'plausible';
 
-  const kg = (n: number) => Math.round(n).toLocaleString('es-AR');
+  const kg = (n: number) => formatearNumero(Math.round(n));
   const porQue =
     m.limitante === 'temperatura' ? 'y lo que limita es la temperatura, no el agua'
     : m.limitante === 'lluvia'    ? 'y lo que limita es el agua'

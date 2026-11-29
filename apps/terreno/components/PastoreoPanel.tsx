@@ -9,6 +9,7 @@
  *
  * Las reglas, con sus fuentes, están en `lib/manejos.ts`. Acá se dibujan.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState, useEffect, useRef } from 'react';
 import { TriangleAlert, Fence, Droplet, Grid3x3, Eraser, Route, Loader2, Ruler } from 'lucide-react';
 import {
@@ -254,7 +255,7 @@ export function PastoreoPanel({
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
           Del plano salen {Math.round(noPast.fraccion * 100)} % que no es tierra de pastoreo
           ({noPast.exclusiones.map(e => `${e.nombre.toLowerCase()} ${e.pct} %`).join(', ')}), así que
-          la superficie arranca en {haPastoreables.toLocaleString('es-AR')} ha y no en {areaHa.toLocaleString('es-AR')}.
+          la superficie arranca en {formatearNumero(haPastoreables)} ha y no en {formatearNumero(areaHa)}.
         </p>
       )}
       {banda && (
@@ -343,7 +344,7 @@ export function PastoreoPanel({
                   <div className="min-w-0">
                     <p className="text-[10px] text-ink-900">
                       <b>{e.parcelas} parcelas</b> · descanso de {e.descanso_d} días ·
-                      {' '}{e.alambre_m.toLocaleString('es-AR')} m de alambre
+                      {' '}{formatearNumero(e.alambre_m)} m de alambre
                     </p>
                     <p className="text-[9px] text-ink-700/55 leading-relaxed">{e.nota}</p>
                   </div>
@@ -361,7 +362,7 @@ export function PastoreoPanel({
                   En la temporada de crecimiento rápido la rotación sólo necesita
                   {' '}<b>{fusible.parcelas_en_uso} de las {res.n_potreros} parcelas</b> para cubrir un
                   descanso de {descansoCorto} días. Las otras {fusible.parcelas_sobrantes}
-                  {' '}—{fusible.ha_sobrantes.toLocaleString('es-AR')} ha, un {fusible.pct_sobrante} %—
+                  {' '}—{formatearNumero(fusible.ha_sobrantes)} ha, un {fusible.pct_sobrante} %—
                   no sobran: <b>ésas son el heno</b>, y vuelven a la rotación cuando el crecimiento
                   cae. Es el mismo potrero cumpliendo dos funciones según la época.
                 </p>
@@ -412,7 +413,7 @@ export function PastoreoPanel({
 
           {/* Infraestructura */}
           <div className="grid grid-cols-3 gap-2">
-            <Stat label="Alambrado" value={`${res.alambrado_m.toLocaleString('es-AR')} m`} sub="subdivisión" icon="fence" />
+            <Stat label="Alambrado" value={`${formatearNumero(res.alambrado_m)} m`} sub="subdivisión" icon="fence" />
             <Stat label="Forma" value={`${res.grilla.relacion.toFixed(1)} : 1`}
               sub={res.grilla.relacion > RELACION_MAX ? 'pasa el tope' : 'largo / ancho'} icon="fence" />
             <Stat label="Puntos de agua" value={String(res.bebederos)} sub={`radio ${AGUA_INTENSIVA_M} m`} icon="water" />
@@ -569,7 +570,7 @@ function FilaManejo({ m, elegido, onElegir }: { m: Manejo; elegido: boolean; onE
           {m.ocupacion_d} {m.ocupacion_d === 1 ? 'día' : 'días'} · {m.parcelas} parcelas
         </span>
         <span className="font-mono text-[9px] text-ink-700/60 shrink-0">
-          {m.ha_parcela.toLocaleString('es-AR')} ha · {m.alambre_m.toLocaleString('es-AR')} m
+          {formatearNumero(m.ha_parcela)} ha · {formatearNumero(m.alambre_m)} m
         </span>
       </div>
       <p className="text-[9px] text-ink-700/55">

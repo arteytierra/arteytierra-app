@@ -31,6 +31,7 @@
  * acá las usan como piso. Las que había eran de criterio corriente y quedaban
  * por debajo del mínimo publicado, con el error creciendo con la altura.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { coronaMinima, taludesMinimos, FUENTE_AH590, PIE_M } from './represaDiseno';
 
 // ─── El contrato ──────────────────────────────────────────────────────────────
@@ -104,7 +105,7 @@ export function evaluar(valor: number, rec: Recomendacion): Evaluacion {
 
 function fmt(n: number): string {
   const r = Math.round(n * 100) / 100;
-  return Number.isInteger(r) ? String(r) : r.toLocaleString('es-AR');
+  return Number.isInteger(r) ? String(r) : formatearNumero(r);
 }
 
 /** Encierra un valor en el rango de la recomendación. */

@@ -15,6 +15,7 @@
  * depende del campo.
  */
 
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { Plus, X, Info } from 'lucide-react';
 import { CATEGORIAS, ESPECIES, categoriaPorId } from '@/lib/categorias';
 import {
@@ -40,7 +41,7 @@ function OpcionesCategoria() {
           <optgroup key={e.id} label={e.nombre}>
             {filas.map(c => (
               <option key={c.id} value={c.id}>
-                {c.nombre}{c.ev !== null ? ` · ${c.ev.toLocaleString('es-AR')} EV` : ' · no pastorea'}
+                {c.nombre}{c.ev !== null ? ` · ${formatearNumero(c.ev)} EV` : ' · no pastorea'}
               </option>
             ))}
           </optgroup>
@@ -131,7 +132,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
             </div>
             {cat && lote.cabezas > 0 && cat.ev !== null && (
               <p className="text-[9px] text-ink-700/45 font-mono">
-                {lote.cabezas} × {cat.ev.toLocaleString('es-AR')} EV = {(lote.cabezas * cat.ev).toLocaleString('es-AR', { maximumFractionDigits: 1 })} EV
+                {lote.cabezas} × {formatearNumero(cat.ev)} EV = {formatearHasta(lote.cabezas * cat.ev, 1)} EV
               </p>
             )}
           </div>
@@ -160,9 +161,9 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
       )}
 
       <div className="flex items-center justify-between gap-2 bg-bone-100 rounded-lg px-2 py-1 text-[9px] text-ink-700/70">
-        <span className="font-mono">{cabezas.toLocaleString('es-AR')} cabezas</span>
-        <span className="font-mono font-semibold text-moss-700">{ev.toLocaleString('es-AR', { maximumFractionDigits: 1 })} EV</span>
-        <span className="font-mono">{agua.toLocaleString('es-AR')} L/día</span>
+        <span className="font-mono">{formatearNumero(cabezas)} cabezas</span>
+        <span className="font-mono font-semibold text-moss-700">{formatearHasta(ev, 1)} EV</span>
+        <span className="font-mono">{formatearNumero(agua)} L/día</span>
       </div>
 
       {notas.length > 0 && (

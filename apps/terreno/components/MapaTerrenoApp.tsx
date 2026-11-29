@@ -1,5 +1,7 @@
 'use client';
 
+import { etiquetaIntl } from '@arteytierra/i18n/config';
+import { formatearFechaHoraCorta } from '@arteytierra/i18n/fechas';
 import dynamic from 'next/dynamic';
 import { useState, useReducer, useCallback, useMemo, useEffect, useRef } from 'react';
 import {
@@ -318,7 +320,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
   const [mostrarAptitud, setMostrarAptitud] = useState(false);
 
   // ─── Rótulo de plano ──────────────────────────────────────────────────────
-  const [rotulo,        setRotulo]        = useState<Rotulo>({ nombre: '', propietario: '', ubicacion: '', fecha: new Date().toLocaleDateString('es-AR'), escala: '', autor: '' });
+  const [rotulo,        setRotulo]        = useState<Rotulo>({ nombre: '', propietario: '', ubicacion: '', fecha: new Date().toLocaleDateString(etiquetaIntl()), escala: '', autor: '' });
   const [rotuloVisible, setRotuloVisible] = useState(false);
 
   // ─── Documento de diseño con historial (undo/redo) ───────────────────────
@@ -3665,7 +3667,7 @@ export function MapaTerrenoApp({ userName, plan, sinTope = false }: Props) {
         ) : (
           <div className="absolute top-3 left-3 z-[1001] no-print flex items-center gap-2 px-4 py-2 rounded-full shadow-raised text-xs font-medium bg-white border border-bone-200 text-ink-800 whitespace-nowrap">
             <span className="text-moss-700">
-              Trabajo sin guardar del {new Date(autosaveBanner.savedAt).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
+              Trabajo sin guardar del {formatearFechaHoraCorta(autosaveBanner.savedAt)}
             </span>
             <button
               onClick={handleRestaurarAutosave}

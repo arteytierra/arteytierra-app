@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useEffect } from 'react';
 import { Flame, MapPin, ArrowRight } from 'lucide-react';
 import type { ResultadoCortafuegos } from '@/lib/cortafuegos';
@@ -88,7 +89,7 @@ export function CortafuegosPanel({ topoLista, cortafuegos, onGenerar, onColocar,
 function Stat({ n, u }: { n: number; u: string }) {
   return (
     <div className="rounded-md bg-white/70 py-1.5">
-      <div className="text-[15px] font-bold text-orange-800 tabular-nums leading-none">{n.toLocaleString('es-AR')}</div>
+      <div className="text-[15px] font-bold text-orange-800 tabular-nums leading-none">{formatearNumero(n)}</div>
       <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
     </div>
   );

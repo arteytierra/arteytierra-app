@@ -3,6 +3,7 @@
  * Los resultados son aproximaciones basadas en el elipsoide terrestre — precisión
  * adecuada para predios rurales; no reemplaza un relevamiento topográfico oficial.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import * as turf from '@turf/turf';
 import type { Mojon } from './types';
 
@@ -71,16 +72,17 @@ function azimutARumbo(az: number): string {
   return `N ${f(360 - az)}° O`;
 }
 
-/** Un número con coma decimal y punto de miles, sin unidad. */
-export function numeroAR(n: number, decimales: number): string {
-  return esAR(n, decimales);
-}
-
-function esAR(n: number, decimales: number): string {
-  return n.toLocaleString('es-AR', {
-    minimumFractionDigits: decimales,
-    maximumFractionDigits: decimales,
-  });
+/**
+ * Un número con la cantidad de decimales pedida y sin unidad.
+ *
+ * Se llamaba `numeroAR` y el nombre dejó de ser cierto: el formato ya no
+ * sale de un `es-AR` escrito acá sino de `formatearDecimales`, que escribe
+ * en el idioma que se le pase. Un nombre que promete castellano arriba de
+ * una función que no lo promete es la clase de cosa que después nadie
+ * vuelve a mirar.
+ */
+export function numeroConDecimales(n: number, decimales: number): string {
+  return formatearDecimales(n, decimales);
 }
 
 /**
@@ -95,13 +97,13 @@ function esAR(n: number, decimales: number): string {
  * trampa, y la unidad grande es justo la que se lee mal por mil.
  */
 export function formatearDistancia(metros: number): string {
-  if (metros >= 1000) return `${esAR(metros / 1000, 3)} km`;
-  return `${esAR(metros, 1)} m`;
+  if (metros >= 1000) return `${formatearDecimales(metros / 1000, 3)} km`;
+  return `${formatearDecimales(metros, 1)} m`;
 }
 
 /** Siempre en metros, para las tablas donde todas las filas tienen que medir igual. */
 export function formatearMetros(metros: number): string {
-  return `${esAR(metros, 1)} m`;
+  return `${formatearDecimales(metros, 1)} m`;
 }
 
 /**
@@ -114,5 +116,5 @@ export function formatearMetros(metros: number): string {
  * «ruido con aspecto de dato».
  */
 export function formatearHa(hectareas: number): string {
-  return `${esAR(hectareas, 2)} ha`;
+  return `${formatearDecimales(hectareas, 2)} ha`;
 }

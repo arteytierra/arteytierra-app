@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useState, useEffect, useRef } from 'react';
 import { Trash2, Mountain, X, PenLine, FileDown, FileUp, ImagePlus } from 'lucide-react';
 import { decimalAGMS } from '@/lib/coordenadas';
@@ -257,7 +258,7 @@ export function BarraEstado({
           {/* La palabra entera y no un sufijo: el plural de «mojón» mueve el
               acento y lo pierde, así que pegarle «es» imprimía «4 mojónes».
               Y la superficie con coma, que es el separador decimal de acá. */}
-          {nMojones} {nMojones === 1 ? 'mojón' : 'mojones'}{areaHa ? ` · ${areaHa.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ha` : ''}
+          {nMojones} {nMojones === 1 ? 'mojón' : 'mojones'}{areaHa ? ` · ${formatearDecimales(areaHa, 2)} ha` : ''}
         </span>
       )}
       <span className="w-px h-3.5 bg-ink-700 hidden sm:inline-block" />

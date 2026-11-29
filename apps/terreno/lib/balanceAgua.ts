@@ -76,6 +76,7 @@
  * llena y el agua no llega igual.
  */
 
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import type { CaptacionSnapshot, ResultadoCaptacion, TipoConsumo } from './captacion';
 import type { RedAguaResumen } from './hidraulica';
 import type { RiegoResumen } from './riego';
@@ -254,7 +255,7 @@ export function reunirDemandas(e: EntradaDemandas): DemandaUnificada {
       id:     'riego',
       rubro:  'riego',
       origen: 'riego',
-      rotulo: `Riego · ${riego.cultivo}, ${riego.area_ha.toLocaleString('es-AR', { maximumFractionDigits: 2 })} ha`,
+      rotulo: `Riego · ${riego.cultivo}, ${formatearHasta(riego.area_ha, 2)} ha`,
       l_dia,
       pico_l_dia,
       mes_pico:   null,
@@ -305,8 +306,8 @@ export function reunirDemandas(e: EntradaDemandas): DemandaUnificada {
 
   if (pico_l_dia > total_l_dia * 1.05 && total_l_dia > 0) {
     advertencias.push(
-      `El día de más demanda pide ${Math.round(pico_l_dia).toLocaleString('es-AR')} L contra los ` +
-      `${Math.round(total_l_dia).toLocaleString('es-AR')} L del promedio del año. La racha seca se ` +
+      `El día de más demanda pide ${formatearNumero(Math.round(pico_l_dia))} L contra los ` +
+      `${formatearNumero(Math.round(total_l_dia))} L del promedio del año. La racha seca se ` +
       'simula con el pico, porque una racha seca no cae en un mes cualquiera: cae en la seca, que ' +
       'es cuando el riego está al máximo y la hacienda toma más. Los picos se suman como si cayeran ' +
       'juntos, que en verano es casi cierto y es el lado correcto para dimensionar una reserva.',
@@ -391,10 +392,10 @@ export function contrastarRed(
     horas_necesarias: Math.round(horas * 10) / 10,
     lectura: estrangula
       ? `La traza está dimensionada para ${Math.round(caudal * 10) / 10} L/min. Abierta las 24 h ` +
-        `mueve ${Math.round(techo).toLocaleString('es-AR')} L y el día pico pide ` +
-        `${Math.round(demanda_l_dia).toLocaleString('es-AR')}: el cuello no es el agua, es el caño.`
+        `mueve ${formatearNumero(Math.round(techo))} L y el día pico pide ` +
+        `${formatearNumero(Math.round(demanda_l_dia))}: el cuello no es el agua, es el caño.`
       : `Con ${Math.round(caudal * 10) / 10} L/min, el caño cubre el día pico en ` +
-        `${(Math.round(horas * 10) / 10).toLocaleString('es-AR')} h de bombeo.`,
+        `${formatearNumero(Math.round(horas * 10) / 10)} h de bombeo.`,
   };
 }
 
@@ -450,7 +451,7 @@ export function reunirFuentes(e: EntradaFuentes): FuentesDelPredio {
         volumen_m3: Math.round(r.ficha.capacidad_m3),
         espejo_m2:  Math.round(r.ficha.area_espejo_m2),
       },
-      de: `Represas · ${r.ficha.prof_max_m.toLocaleString('es-AR', { maximumFractionDigits: 1 })} m de profundidad máxima`,
+      de: `Represas · ${formatearHasta(r.ficha.prof_max_m, 1)} m de profundidad máxima`,
     });
   }
 

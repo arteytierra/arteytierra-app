@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState } from 'react';
 import { Leaf, Sprout, Users, Globe2, ExternalLink, Cloud, BookOpen, Bird, Mountain, Compass, AlertTriangle, MapPin, History, Landmark } from 'lucide-react';
 import { centroide, type DatosClima } from '@/lib/clima';
@@ -535,9 +536,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {censo.departamento.indigena === 1
                   ? 'Una persona se reconoce indígena o descendiente de pueblos originarios'
-                  : `${censo.departamento.indigena.toLocaleString('es-AR')} personas se reconocen indígenas o descendientes de pueblos originarios`}
+                  : `${formatearNumero(censo.departamento.indigena)} personas se reconocen indígenas o descendientes de pueblos originarios`}
                 : el {porcentaje(censo.departamento.indigena, censo.departamento.poblacion)}% de
-                las {censo.departamento.poblacion.toLocaleString('es-AR')} que viven ahí en
+                las {formatearNumero(censo.departamento.poblacion)} que viven ahí en
                 viviendas particulares.
               </p>
             </div>
@@ -549,7 +550,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           )}
 
           <p className="text-xs text-ink-700/80 leading-relaxed mt-2">
-            En toda la provincia son {censo.provincia.indigena.toLocaleString('es-AR')} personas,
+            En toda la provincia son {formatearNumero(censo.provincia.indigena)} personas,
             el {porcentaje(censo.provincia.indigena, censo.provincia.poblacion)}% de la población
             en viviendas particulares. En todo el país el promedio es{' '}
             {porcentaje(CENSO_PAIS.indigena, CENSO_PAIS.poblacion)}%.
@@ -566,20 +567,20 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <div className="flex flex-wrap gap-1">
             {censoPueblos.visibles.map(p => (
               <span key={p.pueblo} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                {p.pueblo} <span className="text-water-700/60">· {p.personas.toLocaleString('es-AR')}</span>
+                {p.pueblo} <span className="text-water-700/60">· {formatearNumero(p.personas)}</span>
               </span>
             ))}
           </div>
           {censoPueblos.resto.pueblos > 0 && (
             <p className="text-[10px] text-ink-700/55 leading-relaxed mt-1.5">
-              Y {censoPueblos.resto.pueblos} pueblos más, {censoPueblos.resto.personas.toLocaleString('es-AR')} personas
+              Y {censoPueblos.resto.pueblos} pueblos más, {formatearNumero(censoPueblos.resto.personas)} personas
               entre todos.
             </p>
           )}
 
           {censo.provincia.sinInformacion > 0 && (
             <p className="text-[10px] text-ink-700/55 leading-relaxed mt-2">
-              Otras {censo.provincia.sinInformacion.toLocaleString('es-AR')} personas
+              Otras {formatearNumero(censo.provincia.sinInformacion)} personas
               —el {porcentaje(censo.provincia.sinInformacion, censo.provincia.indigena)}% de las que
               se reconocen indígenas en la provincia— no declararon a qué pueblo pertenecen. La
               lista de arriba es lo que contestó quien contestó, no un padrón.
@@ -622,9 +623,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {censoCl.comuna.indigena === 1
                   ? 'Una persona es o se considera perteneciente a un pueblo indígena u originario'
-                  : `${censoCl.comuna.indigena.toLocaleString('es-AR')} personas son o se consideran pertenecientes a un pueblo indígena u originario`}
+                  : `${formatearNumero(censoCl.comuna.indigena)} personas son o se consideran pertenecientes a un pueblo indígena u originario`}
                 : el {porcentaje(censoCl.comuna.indigena, censoCl.comuna.poblacion)}% de
-                las {censoCl.comuna.poblacion.toLocaleString('es-AR')} censadas en la comuna.
+                las {formatearNumero(censoCl.comuna.poblacion)} censadas en la comuna.
               </p>
             </div>
           ) : censoCl.provincia ? (
@@ -633,9 +634,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 Provincia de {censoCl.provincia.provincia} · {censoCl.region.region}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
-                {censoCl.provincia.indigena.toLocaleString('es-AR')} personas
+                {formatearNumero(censoCl.provincia.indigena)} personas
                 —el {porcentaje(censoCl.provincia.indigena, censoCl.provincia.poblacion)}% de
-                las {censoCl.provincia.poblacion.toLocaleString('es-AR')} censadas en
+                las {formatearNumero(censoCl.provincia.poblacion)} censadas en
                 sus {censoCl.provincia.comunas} comunas—. La comuna exacta no se pudo fijar con lo
                 que devolvió el geocodificador, así que la respuesta es provincial.
               </p>
@@ -649,7 +650,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
 
           <p className="text-xs text-ink-700/80 leading-relaxed mt-2">
             En toda la región {censoCl.region.region} son{' '}
-            {censoCl.region.indigena.toLocaleString('es-AR')} personas, el{' '}
+            {formatearNumero(censoCl.region.indigena)} personas, el{' '}
             {porcentaje(censoCl.region.indigena, censoCl.region.poblacion)}% de la población
             censada. En todo Chile el promedio es {PORCENTAJE_PAIS_CL}%.
           </p>
@@ -660,14 +661,14 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <div className="flex flex-wrap gap-1">
             {censoClPueblos.visibles.map(p => (
               <span key={p.pueblo} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                {p.pueblo} <span className="text-water-700/60">· {p.personas.toLocaleString('es-AR')}</span>
+                {p.pueblo} <span className="text-water-700/60">· {formatearNumero(p.personas)}</span>
               </span>
             ))}
           </div>
 
           {censoCl.region.otroPueblo > 0 && (
             <p className="text-[10px] text-ink-700/55 leading-relaxed mt-2">
-              Otras {censoCl.region.otroPueblo.toLocaleString('es-AR')} personas marcaron «otro
+              Otras {formatearNumero(censoCl.region.otroPueblo)} personas marcaron «otro
               pueblo», que el censo no abre. <strong className="text-ink-700/70">La lista chilena
               es cerrada:</strong> son las {CENSO_CL_PAIS.pueblos} alternativas de la ley 19.253 y
               sus modificaciones, con Chango desde 2020 y Selk&#39;nam desde 2023. No se puede
@@ -691,7 +692,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               30/06/2025 y actualizada el 04/12/2025 · {FUENTE_CENSO_2024_CL.licencia}. El
               porcentaje se calcula sobre la población censada; el INE publica{' '}
               {CENSO_CL_PAIS.porcentajeIne}% para el país porque divide por las{' '}
-              {CENSO_CL_PAIS.respondieron.toLocaleString('es-AR')} personas que respondieron la
+              {formatearNumero(CENSO_CL_PAIS.respondieron)} personas que respondieron la
               pregunta, y ese denominador no está publicado por comuna.
             </p>
           </div>
@@ -709,7 +710,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             El operativo del IV Censo Indígena 2022 no relevó comunidades en {censoPy.departamento}:
             salió a censar catorce de los diecisiete departamentos del país, más Asunción.{' '}
             <strong className="text-ink-700/80">Eso dice adónde fue el operativo, no que no haya
-            gente.</strong> De hecho, las {CENSO_PY_PAIS.porCarnet.toLocaleString('es-AR')} personas
+            gente.</strong> De hecho, las {formatearNumero(CENSO_PY_PAIS.porCarnet)} personas
             que el Censo Nacional contó aparte, por declarar que tienen carnet indígena, no están
             abiertas por departamento en ningún cuadro.
           </p>
@@ -730,7 +731,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 Distrito de {censoPy.distrito.distrito} · {censoPy.departamento.departamento}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
-                {censoPy.distrito.censadas.toLocaleString('es-AR')} personas censadas
+                {formatearNumero(censoPy.distrito.censadas)} personas censadas
                 en {censoPy.distrito.localidades.length === 1
                   ? 'una comunidad'
                   : `${censoPy.distrito.localidades.length} comunidades, aldeas, barrios o núcleos de familias`}.
@@ -741,8 +742,8 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                   return (
                     <p key={`${l.nombre}-${l.censadas}`} className="text-[11px] text-ink-700/75 leading-snug">
                       <span className="font-medium text-ink-700">{l.nombre}</span>
-                      <span className="text-ink-700/55"> · {l.censadas.toLocaleString('es-AR')} personas
-                        · {l.viviendas.toLocaleString('es-AR')} viviendas · {l.urbana ? 'urbana' : 'rural'}</span>
+                      <span className="text-ink-700/55"> · {formatearNumero(l.censadas)} personas
+                        · {formatearNumero(l.viviendas)} viviendas · {l.urbana ? 'urbana' : 'rural'}</span>
                       <br />
                       <span className="text-ink-700/60">{pueblos.join(' · ')}</span>
                       {conNoIndigenas && <span className="text-ink-700/40"> · y personas que el censo cuenta como no indígenas</span>}
@@ -753,7 +754,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               {localidadesPy.resto.localidades > 0 && (
                 <p className="text-[10px] text-ink-700/50 leading-relaxed mt-1.5">
                   Y {localidadesPy.resto.localidades} más, con{' '}
-                  {localidadesPy.resto.personas.toLocaleString('es-AR')} personas entre todas.
+                  {formatearNumero(localidadesPy.resto.personas)} personas entre todas.
                 </p>
               )}
             </div>
@@ -766,12 +767,12 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
 
           <p className="text-xs text-ink-700/80 leading-relaxed mt-2">
             En todo {censoPy.departamento.departamento}, el operativo censó{' '}
-            {censoPy.departamento.indigena.toLocaleString('es-AR')} personas indígenas
+            {formatearNumero(censoPy.departamento.indigena)} personas indígenas
             en {censoPy.departamento.distritos.length === 1
               ? 'un distrito'
               : `${censoPy.departamento.distritos.length} distritos`}.{' '}
             {censoPy.departamento.noIndigena > 0 && (
-              <>Otras {censoPy.departamento.noIndigena.toLocaleString('es-AR')} personas viven en
+              <>Otras {formatearNumero(censoPy.departamento.noIndigena)} personas viven en
               esas mismas comunidades y el censo las cuenta como no indígenas. </>
             )}
             <strong className="text-ink-700/70">Acá no va ningún porcentaje</strong>, y no es un
@@ -785,14 +786,14 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <div className="flex flex-wrap gap-1">
             {censoPyPueblos.visibles.map(p => (
               <span key={p.pueblo} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                {p.pueblo} <span className="text-water-700/60">· {p.personas.toLocaleString('es-AR')}</span>
+                {p.pueblo} <span className="text-water-700/60">· {formatearNumero(p.personas)}</span>
               </span>
             ))}
           </div>
           {censoPyPueblos.resto.pueblos > 0 && (
             <p className="text-[10px] text-ink-700/50 leading-relaxed mt-1.5">
               Y {censoPyPueblos.resto.pueblos} pueblos más, con{' '}
-              {censoPyPueblos.resto.personas.toLocaleString('es-AR')} personas entre todos.
+              {formatearNumero(censoPyPueblos.resto.personas)} personas entre todos.
             </p>
           )}
 
@@ -823,10 +824,10 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               Relevado desde el 9 de noviembre de 2022, durante quince días
               · {FUENTE_CENSO_2022_PY.licencia}. El total oficial del país
-              es {CENSO_PY_PAIS.total.toLocaleString('es-AR')} personas —el {PORCENTAJE_PAIS_PY}%
-              de {CENSO_PY_PAIS.poblacionPais.toLocaleString('es-AR')}—: las{' '}
-              {CENSO_PY_PAIS.operativo.toLocaleString('es-AR')} de estas tablas más{' '}
-              {CENSO_PY_PAIS.porCarnet.toLocaleString('es-AR')} que el Censo Nacional captó aparte,
+              es {formatearNumero(CENSO_PY_PAIS.total)} personas —el {PORCENTAJE_PAIS_PY}%
+              de {formatearNumero(CENSO_PY_PAIS.poblacionPais)}—: las{' '}
+              {formatearNumero(CENSO_PY_PAIS.operativo)} de estas tablas más{' '}
+              {formatearNumero(CENSO_PY_PAIS.porCarnet)} que el Censo Nacional captó aparte,
               por declarar que tienen carnet indígena, y que ningún cuadro abre por departamento.
               Los nombres van como los escribe el cuadro: los archivos que publica el INE no traen
               tildes, aunque su propia publicación escriba Nivaclé, Angaité, Guaraní y Tavyterã.
@@ -848,15 +849,15 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               {censoPe.departamento.departamento}
             </p>
             <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
-              {censoPe.departamento.indigena.toLocaleString('es-AR')} personas se declararon
+              {formatearNumero(censoPe.departamento.indigena)} personas se declararon
               indígenas u originarias, sobre{' '}
-              {censoPe.departamento.censada12.toLocaleString('es-AR')} censadas{' '}
+              {formatearNumero(censoPe.departamento.censada12)} censadas{' '}
               <strong className="text-ink-700">de 12 y más años</strong>: el{' '}
               {porcentaje(censoPe.departamento.indigena, censoPe.departamento.censada12)}%.
             </p>
             <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
-              De los Andes {censoPe.departamento.andes.toLocaleString('es-AR')} · de la
-              Amazonía {censoPe.departamento.amazonia.toLocaleString('es-AR')}. El INEI las publica
+              De los Andes {formatearNumero(censoPe.departamento.andes)} · de la
+              Amazonía {formatearNumero(censoPe.departamento.amazonia)}. El INEI las publica
               separadas y acá van igual: el total no es una fila de ningún cuadro, es esta suma.
             </p>
           </div>
@@ -875,19 +876,19 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <div className="flex flex-wrap gap-1">
               {lenguasPe.originarias.map(l => (
                 <span key={l.lengua} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                  {l.lengua} <span className="text-water-700/60">· {l.personas.toLocaleString('es-AR')}</span>
+                  {l.lengua} <span className="text-water-700/60">· {formatearNumero(l.personas)}</span>
                 </span>
               ))}
               {lenguasPe.castellano > 0 && (
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-bone-200 text-ink-700/70 border border-bone-300">
-                  Castellano <span className="text-ink-700/45">· {lenguasPe.castellano.toLocaleString('es-AR')}</span>
+                  Castellano <span className="text-ink-700/45">· {formatearNumero(lenguasPe.castellano)}</span>
                 </span>
               )}
             </div>
             <Cautela claim="La lengua materna no es el pueblo.">
               Es la
-              que aprendió en la niñez, y en todo el país {CENSO_PE_PAIS.castellanoAndes.toLocaleString('es-AR')} de
-              los {CENSO_PE_PAIS.andes.toLocaleString('es-AR')} indígenas de los Andes declaran
+              que aprendió en la niñez, y en todo el país {formatearNumero(CENSO_PE_PAIS.castellanoAndes)} de
+              los {formatearNumero(CENSO_PE_PAIS.andes)} indígenas de los Andes declaran
               castellano. Está acá porque el censo no publica un conteo comparable para cada uno de
               los 55 pueblos que reconoce el Ministerio de Cultura, y esto es lo más cerca que
               llega. Las barras —Awajún/Aguaruna, Shipibo/Konibo— son dos nombres de una lengua, no
@@ -910,8 +911,8 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </a>
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               Momento censal del 22 de octubre de 2017 · {FUENTE_CENSO_2017_PE.licencia}. En todo
-              el país son {CENSO_PE_PAIS.indigena.toLocaleString('es-AR')} personas —el{' '}
-              {PORCENTAJE_PAIS_PE}% de {CENSO_PE_PAIS.censada12.toLocaleString('es-AR')} censadas de
+              el país son {formatearNumero(CENSO_PE_PAIS.indigena)} personas —el{' '}
+              {PORCENTAJE_PAIS_PE}% de {formatearNumero(CENSO_PE_PAIS.censada12)} censadas de
               12 y más años—. Los números son los de la publicación final, que recodifica las
               respuestas: dan 5.179.774 quechuas donde los primeros perfiles difundidos daban
               5.176.809.
@@ -936,14 +937,14 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 {censoBr.municipio.municipio} · {censoBr.uf.sigla}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
-                {censoBr.municipio.indigena.toLocaleString('es-AR')} personas indígenas sobre{' '}
-                {censoBr.municipio.poblacion.toLocaleString('es-AR')} habitantes del municipio: el{' '}
+                {formatearNumero(censoBr.municipio.indigena)} personas indígenas sobre{' '}
+                {formatearNumero(censoBr.municipio.poblacion)} habitantes del municipio: el{' '}
                 {porcentaje(censoBr.municipio.indigena, censoBr.municipio.poblacion)}%.
               </p>
               <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
                 En todo {censoBr.uf.estado} son{' '}
-                {censoBr.uf.indigena.toLocaleString('es-AR')} sobre{' '}
-                {censoBr.uf.poblacion.toLocaleString('es-AR')} —el{' '}
+                {formatearNumero(censoBr.uf.indigena)} sobre{' '}
+                {formatearNumero(censoBr.uf.poblacion)} —el{' '}
                 {porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion)}%—. El municipio brasileño
                 incluye la ciudad y toda su zona rural, así que es la escala que le corresponde a
                 un campo.
@@ -953,8 +954,8 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 {censoBr.uf.estado} · {censoBr.uf.sigla}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
-                {censoBr.uf.indigena.toLocaleString('es-AR')} personas indígenas sobre{' '}
-                {censoBr.uf.poblacion.toLocaleString('es-AR')} habitantes del estado: el{' '}
+                {formatearNumero(censoBr.uf.indigena)} personas indígenas sobre{' '}
+                {formatearNumero(censoBr.uf.poblacion)} habitantes del estado: el{' '}
                 {porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion)}%.
               </p>
               <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
@@ -973,9 +974,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
 
           <Cautela claim="El total son dos preguntas, no una.">
             De los{' '}
-            {CENSO_BR_PAIS.indigena.toLocaleString('es-AR')} del país,{' '}
-            {CENSO_BR_PAIS.corRaca.toLocaleString('es-AR')} declararon «cor ou raça indígena» en la
-            pregunta general y {CENSO_BR_PAIS.seConsidera.toLocaleString('es-AR')} no la declararon
+            {formatearNumero(CENSO_BR_PAIS.indigena)} del país,{' '}
+            {formatearNumero(CENSO_BR_PAIS.corRaca)} declararon «cor ou raça indígena» en la
+            pregunta general y {formatearNumero(CENSO_BR_PAIS.seConsidera)} no la declararon
             pero dijeron considerarse indígenas. Esa segunda pregunta sólo se hizo dentro de
             tierras y localidades indígenas, así que está concentrada donde hay tierras demarcadas
             y no se puede leer como si fuera comparable entre estados.
@@ -985,8 +986,8 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <Cautela claim="Cero también es un dato.">
               El censo no
               contó ninguna persona indígena en este municipio, y son{' '}
-              {CENSO_BR_PAIS.municipiosSinIndigenas.toLocaleString('es-AR')} de los{' '}
-              {CENSO_BR_PAIS.municipios.toLocaleString('es-AR')} del país. No dice que nunca haya
+              {formatearNumero(CENSO_BR_PAIS.municipiosSinIndigenas)} de los{' '}
+              {formatearNumero(CENSO_BR_PAIS.municipios)} del país. No dice que nunca haya
               habido nadie: dice qué contó este censo, en 2022, con estas preguntas.
             </Cautela>
           )}
@@ -1000,7 +1001,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <div className="flex flex-wrap gap-1">
                 {top.map(m => (
                   <span key={m.codigo} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                    {m.municipio} <span className="text-water-700/60">· {m.indigena.toLocaleString('es-AR')}</span>
+                    {m.municipio} <span className="text-water-700/60">· {formatearNumero(m.indigena)}</span>
                   </span>
                 ))}
               </div>
@@ -1020,9 +1021,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </a>
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               {FUENTE_CENSO_2022_BR.licencia}. En todo el país son{' '}
-              {CENSO_BR_PAIS.indigena.toLocaleString('es-AR')} personas —el {PORCENTAJE_PAIS_BR}% de{' '}
-              {CENSO_BR_PAIS.poblacion.toLocaleString('es-AR')} habitantes—, en{' '}
-              {CENSO_BR_PAIS.municipios.toLocaleString('es-AR')} municipios.
+              {formatearNumero(CENSO_BR_PAIS.indigena)} personas —el {PORCENTAJE_PAIS_BR}% de{' '}
+              {formatearNumero(CENSO_BR_PAIS.poblacion)} habitantes—, en{' '}
+              {formatearNumero(CENSO_BR_PAIS.municipios)} municipios.
             </p>
           </div>
         </>}
@@ -1045,22 +1046,22 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 {censoMx.municipio.municipio} · {censoMx.entidad.entidad}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
-                {censoMx.municipio.hablantes.toLocaleString('es-AR')} personas de 3 años y más
+                {formatearNumero(censoMx.municipio.hablantes)} personas de 3 años y más
                 hablan una lengua indígena, sobre{' '}
-                {censoMx.municipio.tresYMas.toLocaleString('es-AR')} de esa edad en el municipio:
+                {formatearNumero(censoMx.municipio.tresYMas)} de esa edad en el municipio:
                 el {porcentaje(censoMx.municipio.hablantes, censoMx.municipio.tresYMas)}%.
               </p>
               {censoMx.municipio.monolingues > 0 && (
                 <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
-                  De esas, {censoMx.municipio.monolingues.toLocaleString('es-AR')} no hablan
+                  De esas, {formatearNumero(censoMx.municipio.monolingues)} no hablan
                   español. Es el dato que decide en qué lengua se habla una reunión, y si hace
                   falta traducción para que el proyecto se discuta de verdad.
                 </p>
               )}
               <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
                 En todo {censoMx.entidad.entidad} son{' '}
-                {censoMx.entidad.hablantes.toLocaleString('es-AR')} sobre{' '}
-                {censoMx.entidad.tresYMas.toLocaleString('es-AR')} —el{' '}
+                {formatearNumero(censoMx.entidad.hablantes)} sobre{' '}
+                {formatearNumero(censoMx.entidad.tresYMas)} —el{' '}
                 {porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas)}%—.
               </p>
             </> : censoMx.estado === 'municipio_ambiguo' ? <>
@@ -1068,9 +1069,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 {censoMx.entidad.entidad}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
-                {censoMx.entidad.hablantes.toLocaleString('es-AR')} personas de 3 años y más hablan
+                {formatearNumero(censoMx.entidad.hablantes)} personas de 3 años y más hablan
                 una lengua indígena en {censoMx.entidad.entidad}, sobre{' '}
-                {censoMx.entidad.tresYMas.toLocaleString('es-AR')} de esa edad: el{' '}
+                {formatearNumero(censoMx.entidad.tresYMas)} de esa edad: el{' '}
                 {porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas)}%.
               </p>
               <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
@@ -1085,9 +1086,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 {censoMx.entidad.entidad}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
-                {censoMx.entidad.hablantes.toLocaleString('es-AR')} personas de 3 años y más hablan
+                {formatearNumero(censoMx.entidad.hablantes)} personas de 3 años y más hablan
                 una lengua indígena, sobre{' '}
-                {censoMx.entidad.tresYMas.toLocaleString('es-AR')} de esa edad en la entidad: el{' '}
+                {formatearNumero(censoMx.entidad.tresYMas)} de esa edad en la entidad: el{' '}
                 {porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas)}%.
               </p>
               <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
@@ -1110,7 +1111,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <Cautela claim="Esto cuenta lengua, no identidad.">
             El
             cuestionario que se le hizo a toda la población pregunta si la persona habla una lengua
-            indígena, y son {CENSO_MX_PAIS.hablantes.toLocaleString('es-AR')} en el país. La
+            indígena, y son {formatearNumero(CENSO_MX_PAIS.hablantes)} en el país. La
             pregunta por considerarse indígena se hizo aparte, en el cuestionario ampliado —que es
             una muestra— y da alrededor de {AUTOADSCRIPCION_MX.aproximado}: cerca de tres veces más
             gente. Esa cifra no está acá porque {AUTOADSCRIPCION_MX.porQueNoEstaPorMunicipio}. Así
@@ -1123,16 +1124,16 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               En 2020 nadie
               declaró hablar una lengua indígena en este municipio, y son{' '}
               {CENSO_MX_PAIS.municipiosSinHablantes} de los{' '}
-              {CENSO_MX_PAIS.municipios.toLocaleString('es-AR')} del país. No dice que no haya
+              {formatearNumero(CENSO_MX_PAIS.municipios)} del país. No dice que no haya
               pueblos originarios: dice que nadie declaró hablar la lengua.
             </Cautela>
           )}
 
           {censoMx.estado === 'con_censo' && censoMx.municipio.afro > 0 && (
             <Cautela claim="Otra pregunta, otra población.">
-              {censoMx.municipio.afro.toLocaleString('es-AR')} personas del municipio se consideran
+              {formatearNumero(censoMx.municipio.afro)} personas del municipio se consideran
               afromexicanas o afrodescendientes. No es población indígena y no se suma con la de
-              arriba: son {CENSO_MX_PAIS.afro.toLocaleString('es-AR')} en todo el país y el censo
+              arriba: son {formatearNumero(CENSO_MX_PAIS.afro)} en todo el país y el censo
               las cuenta con su propia pregunta.
             </Cautela>
           )}
@@ -1146,7 +1147,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <div className="flex flex-wrap gap-1">
                 {top.map(m => (
                   <span key={m.clave} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                    {m.municipio} <span className="text-water-700/60">· {m.hablantes.toLocaleString('es-AR')}</span>
+                    {m.municipio} <span className="text-water-700/60">· {formatearNumero(m.hablantes)}</span>
                   </span>
                 ))}
               </div>
@@ -1167,9 +1168,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </a>
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               {FUENTE_CENSO_2020_MX.atribucion}. {FUENTE_CENSO_2020_MX.licencia}. En todo el país
-              son {CENSO_MX_PAIS.hablantes.toLocaleString('es-AR')} personas —el{' '}
-              {PORCENTAJE_PAIS_MX}% de {CENSO_MX_PAIS.tresYMas.toLocaleString('es-AR')} de 3 años y
-              más—, en {CENSO_MX_PAIS.municipios.toLocaleString('es-AR')} municipios.{' '}
+              son {formatearNumero(CENSO_MX_PAIS.hablantes)} personas —el{' '}
+              {PORCENTAJE_PAIS_MX}% de {formatearNumero(CENSO_MX_PAIS.tresYMas)} de 3 años y
+              más—, en {formatearNumero(CENSO_MX_PAIS.municipios)} municipios.{' '}
               {FUENTE_CENSO_2020_MX.transformacion}.
             </p>
           </div>
@@ -1204,14 +1205,14 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                   : depto.departamento}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
-                Sobre {t.poblacion.toLocaleString('es-AR')} personas censadas
+                Sobre {formatearNumero(t.poblacion)} personas censadas
                 {censoGt.estado === 'con_censo' ? ' en el municipio' : ' en el departamento'}:{' '}
                 <strong className="text-ink-700">
-                  {t.maya.toLocaleString('es-AR')} del pueblo Maya
+                  {formatearNumero(t.maya)} del pueblo Maya
                 </strong>{' '}
                 —el {porcentaje(t.maya, t.poblacion)}%—,{' '}
-                {t.xinka.toLocaleString('es-AR')} Xinka y{' '}
-                {t.garifuna.toLocaleString('es-AR')} Garífuna.
+                {formatearNumero(t.xinka)} Xinka y{' '}
+                {formatearNumero(t.garifuna)} Garífuna.
               </p>
               {censoGt.estado === 'con_departamento' && (
                 <p className="text-[11px] text-ink-700/60 leading-relaxed mt-1.5">
@@ -1243,14 +1244,14 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <div className="flex flex-wrap gap-1">
                 {comunidades.map(([nombre, personas]) => (
                   <span key={nombre} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                    {nombre} <span className="text-water-700/60">· {personas.toLocaleString('es-AR')}</span>
+                    {nombre} <span className="text-water-700/60">· {formatearNumero(personas)}</span>
                   </span>
                 ))}
               </div>
               <Cautela claim="Estas 22 están adentro del pueblo Maya.">
                 No son
                 pueblos que se agreguen: son la subdivisión del cuadro A6 dentro de los{' '}
-                {t.maya.toLocaleString('es-AR')} mayas de acá, y suman exactamente ese número.
+                {formatearNumero(t.maya)} mayas de acá, y suman exactamente ese número.
                 Sumarlas al pueblo Maya contaría dos veces a la misma gente.
               </Cautela>
             </>}
@@ -1271,7 +1272,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <div className="flex flex-wrap gap-1">
                 {municipiosTop.map(m => (
                   <span key={m.codigo} className="text-[10px] px-2 py-0.5 rounded-full bg-earth-400/10 text-earth-700 border border-earth-400/30">
-                    {m.municipio} <span className="text-earth-700/60">· {m[mayor].toLocaleString('es-AR')}</span>
+                    {m.municipio} <span className="text-earth-700/60">· {formatearNumero(m[mayor])}</span>
                   </span>
                 ))}
               </div>
@@ -1298,11 +1299,11 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               </a>
               <p className="text-[10px] text-ink-700/50 leading-relaxed">
                 {FUENTE_CENSO_2018_GT.atribucion}. {FUENTE_CENSO_2018_GT.licencia}. En todo el país
-                son {CENSO_GT_PAIS.maya.toLocaleString('es-AR')} personas del pueblo Maya —el{' '}
-                {PORCENTAJES_PAIS_GT.maya}%—, {CENSO_GT_PAIS.xinka.toLocaleString('es-AR')} Xinka
+                son {formatearNumero(CENSO_GT_PAIS.maya)} personas del pueblo Maya —el{' '}
+                {PORCENTAJES_PAIS_GT.maya}%—, {formatearNumero(CENSO_GT_PAIS.xinka)} Xinka
                 —el {PORCENTAJES_PAIS_GT.xinka}%— y{' '}
-                {CENSO_GT_PAIS.garifuna.toLocaleString('es-AR')} Garífuna, sobre{' '}
-                {CENSO_GT_PAIS.poblacion.toLocaleString('es-AR')} personas censadas en{' '}
+                {formatearNumero(CENSO_GT_PAIS.garifuna)} Garífuna, sobre{' '}
+                {formatearNumero(CENSO_GT_PAIS.poblacion)} personas censadas en{' '}
                 {CENSO_GT_PAIS.municipios} municipios. La pregunta se le hizo a toda la población y
                 las categorías del cuadro suman exactamente ese total: no hay «no declarado».
               </p>
@@ -1330,17 +1331,17 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
             <p className="text-xs text-ink-700/80 leading-relaxed">
               {paisNac.total !== null ? <>
-                <strong className="text-ink-700">{paisNac.total.toLocaleString('es-AR')} personas</strong>
+                <strong className="text-ink-700">{formatearNumero(paisNac.total)} personas</strong>
                 {(() => {
                   const pct = porcentajeNacional(paisNac);
                   if (!pct) return ' en todo el país.';
                   return paisNac.base !== null
-                    ? <> en todo el país: el {pct}% de {paisNac.base.toLocaleString('es-AR')} {paisNac.baseDice}.</>
+                    ? <> en todo el país: el {pct}% de {formatearNumero(paisNac.base)} {paisNac.baseDice}.</>
                     : <> en todo el país, el {pct}% según {paisNac.organismoSigla}.</>;
                 })()}
               </> : <>
                 El {paisNac.porcentajePublicado}% de las{' '}
-                {paisNac.base?.toLocaleString('es-AR')} {paisNac.baseDice} contestó que sí.{' '}
+                {paisNac.base === null ? null : formatearNumero(paisNac.base)} {paisNac.baseDice} contestó que sí.{' '}
                 <strong className="text-ink-700">{paisNac.organismoSigla} no publica un total de
                 personas</strong>, así que acá no hay uno: sacarlo del porcentaje sería una
                 estimación nuestra.
@@ -1356,7 +1357,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 {paisNac.desglose.map(d => (
                   <span key={d.etiqueta}
                     className="text-[10px] px-1.5 py-0.5 bg-white rounded border border-bone-200 text-ink-700/70">
-                    {d.etiqueta} {d.personas.toLocaleString('es-AR')}
+                    {d.etiqueta} {formatearNumero(d.personas)}
                   </span>
                 ))}
               </div>

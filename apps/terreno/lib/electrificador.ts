@@ -58,6 +58,8 @@
  * un cálculo físico de otro: es una lista de compra y una lista de verificación.
  */
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+
 export const FUENTE_NRCS_382 =
   'USDA NRCS (2015) — Conservation Practice General Specification: Fence (Code 382), NRCS Texas, TX-382';
 export const FUENTE_KURTZ_FREY =
@@ -413,7 +415,7 @@ export function dimensionarElectrificador(p: {
   return {
     joules, tierra, conductor, objetivo,
     salida_min_bajo_carga_v: SALIDA_MIN_BAJO_CARGA_V,
-    a_medir: `Los joules son una estimación: nadie publica la fuga de un aislador ni de un metro de pasto mojado. Lo que está publicado es cuánto voltaje tiene que haber en la punta —${objetivo.volts.toLocaleString('es-AR')} V para ${objetivo.nombre.toLowerCase()}— y eso se mide, no se calcula.`,
+    a_medir: `Los joules son una estimación: nadie publica la fuga de un aislador ni de un metro de pasto mojado. Lo que está publicado es cuánto voltaje tiene que haber en la punta —${formatearNumero(objetivo.volts)} V para ${objetivo.nombre.toLowerCase()}— y eso se mide, no se calcula.`,
     avisos,
   };
 }

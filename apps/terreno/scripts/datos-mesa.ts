@@ -43,6 +43,7 @@
  * **programa declarado** —cuántas casas, cuántas hectáreas de qué— que este
  * predio no tiene. Inventarlo sería inventar el proyecto del cliente.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -477,8 +478,8 @@ async function main() {
       `(${vaso.tipoTope}) · pelo del buscador ${r1(nivelDisenio)} m`);
     for (const av of vaso.advertencias) console.log(`           aviso: ${av}`);
   }
-  console.log(`           el buscador: espejo ${sitio.area_ha} ha · ${sitio.volumen_agua_m3.toLocaleString('es-AR')} m³ · ` +
-    `muro de ${sitio.volumen_muro_m3.toLocaleString('es-AR')} m³`);
+  console.log(`           el buscador: espejo ${sitio.area_ha} ha · ${formatearNumero(sitio.volumen_agua_m3)} m³ · ` +
+    `muro de ${formatearNumero(sitio.volumen_muro_m3)} m³`);
 
   // El espejo que se dibuja es el anillo que publica `buscarSitiosRepresa`
   // para ESTE sitio: el mismo que ya muestra el panel de la app y el mismo que

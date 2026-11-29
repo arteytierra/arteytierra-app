@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { Loader2, Waves, Info, PenLine, CalendarClock, Droplets, Check, Archive } from 'lucide-react';
 import { obtenerGrillaDensa, grillaDesdeShader, type GrillaElevacion } from '@/lib/grillaElevacion';
@@ -792,7 +793,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                     )}
                     {cmp?.relacion != null && (
                       <span className={`block font-mono ${elegido ? 'text-bone-50/90' : 'text-ink-900'}`}>
-                        {cmp.relacion.toLocaleString('es-AR', { maximumFractionDigits: 1 })} m³/m³
+                        {formatearHasta(cmp.relacion, 1)} m³/m³
                       </span>
                     )}
                     {cmp?.descartado && (
@@ -890,7 +891,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                   </p>
                   <p className="text-[9px] text-ink-700/55 leading-tight">{resumenRepresa(g)}</p>
                   <p className="text-[9px] text-ink-700/40 leading-tight">
-                    {g.poligonoNombre} · nivel {g.ficha.nivel_m.toLocaleString('es-AR', { maximumFractionDigits: 1 })} m
+                    {g.poligonoNombre} · nivel {formatearHasta(g.ficha.nivel_m, 1)} m
                     {g.ficha.confiabilidad_pct !== undefined && ` · aguanta el ${g.ficha.confiabilidad_pct} % de los meses`}
                     {!g.ficha.perfilUsado && ' · muro sin perfil del eje'}
                   </p>
@@ -1032,7 +1033,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                 <Stat label="Áng. interno" valor={`${muro.anguloInterno_deg}°`} />
                 <Stat label="Áng. externo" valor={`${muro.anguloExterno_deg}°`} />
                 <Stat label="Sección máx. / media" valor={`${muro.seccion_m2} / ${muro.seccionMedia_m2} m²`} />
-                <Stat label="Vol. terraplén" valor={`${muro.volumenTierra_m3.toLocaleString('es-AR')} m³`} />
+                <Stat label="Vol. terraplén" valor={`${formatearNumero(muro.volumenTierra_m3)} m³`} />
               </div>
 
               {/* Por qué hay dos números y no uno. El muro es una cuña en planta:
@@ -1179,7 +1180,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
               )}
               {balance && (
                 <p className="text-[9px] text-ink-700/50 leading-relaxed">
-                  {balance.volumenAgua_m3.toLocaleString('es-AR')} m³ de agua ÷ {balance.banco_m3.toLocaleString('es-AR')} m³ de tierra movida (en banco, con factor de contracción {muro.factorContraccion}).
+                  {formatearNumero(balance.volumenAgua_m3)} m³ de agua ÷ {formatearNumero(balance.banco_m3)} m³ de tierra movida (en banco, con factor de contracción {muro.factorContraccion}).
                 </p>
               )}
 
@@ -1188,16 +1189,16 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                 <div className="rounded-lg border border-water-200 bg-water-50/60 p-2 space-y-1">
                   <p className="text-[10px] font-semibold text-ink-700">Balance de tierra</p>
                   <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-                    <Stat label="Compactado en obra" valor={`${balance.compactado_m3.toLocaleString('es-AR')} m³`} />
-                    <Stat label="A excavar (banco)" valor={`${balance.banco_m3.toLocaleString('es-AR')} m³`} />
-                    <Stat label="Agua que gana el vaso" valor={`+${balance.capacidadExtra_m3.toLocaleString('es-AR')} m³`} />
+                    <Stat label="Compactado en obra" valor={`${formatearNumero(balance.compactado_m3)} m³`} />
+                    <Stat label="A excavar (banco)" valor={`${formatearNumero(balance.banco_m3)} m³`} />
+                    <Stat label="Agua que gana el vaso" valor={`+${formatearNumero(balance.capacidadExtra_m3)} m³`} />
                     <Stat label="Baja el fondo" valor={`${(balance.profundizacionMedia_m * 100).toFixed(0)} cm`} />
                   </div>
                   <p className={`text-[9px] leading-relaxed ${balance.viable ? 'text-ink-700/55' : 'text-clay-700 font-medium'}`}>
                     {balance.nota}
                   </p>
                   <p className="text-[9px] text-ink-700/45 leading-relaxed">
-                    Agua sobre el terreno natural {res.volumen_m3.toLocaleString('es-AR')} m³ + {balance.capacidadExtra_m3.toLocaleString('es-AR')} m³ que gana la excavación del préstamo = <b>{balance.volumenAgua_m3.toLocaleString('es-AR')} m³</b>.
+                    Agua sobre el terreno natural {formatearNumero(res.volumen_m3)} m³ + {formatearNumero(balance.capacidadExtra_m3)} m³ que gana la excavación del préstamo = <b>{formatearNumero(balance.volumenAgua_m3)} m³</b>.
                   </p>
                 </div>
               )}
@@ -1545,7 +1546,7 @@ function RepresaSimSection({
                   </span>
                 </div>
                 <p className="text-[9px] text-ink-700/55 mt-0.5">
-                  confiabilidad · mín {sim.volumen_min_m3.toLocaleString('es-AR')} m³ ({MESES_NOMBRE[sim.mes_critico]})
+                  confiabilidad · mín {formatearNumero(sim.volumen_min_m3)} m³ ({MESES_NOMBRE[sim.mes_critico]})
                   {sim.meses_deficit > 0 ? ` · ${sim.meses_deficit} mes(es) con déficit` : ''}
                 </p>
               </div>
@@ -1578,12 +1579,12 @@ function RepresaSimSection({
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-                <Stat label="Aporte anual" valor={`${sim.aporte_anual_m3.toLocaleString('es-AR')} m³`} />
-                <Stat label="Demanda anual" valor={`${sim.demanda_anual_m3.toLocaleString('es-AR')} m³`} />
-                <Stat label="Evaporación anual" valor={`${sim.meses.reduce((s, m) => s + m.evap_m3, 0).toLocaleString('es-AR')} m³`} />
-                <Stat label="Infiltración anual" valor={`${sim.meses.reduce((s, m) => s + m.infiltr_m3, 0).toLocaleString('es-AR')} m³`} />
-                <Stat label="Derrame anual" valor={`${sim.derrame_anual_m3.toLocaleString('es-AR')} m³`} />
-                <Stat label="Demanda mensual" valor={`${demanda.toLocaleString('es-AR')} m³`} />
+                <Stat label="Aporte anual" valor={`${formatearNumero(sim.aporte_anual_m3)} m³`} />
+                <Stat label="Demanda anual" valor={`${formatearNumero(sim.demanda_anual_m3)} m³`} />
+                <Stat label="Evaporación anual" valor={`${formatearNumero(sim.meses.reduce((s, m) => s + m.evap_m3, 0))} m³`} />
+                <Stat label="Infiltración anual" valor={`${formatearNumero(sim.meses.reduce((s, m) => s + m.infiltr_m3, 0))} m³`} />
+                <Stat label="Derrame anual" valor={`${formatearNumero(sim.derrame_anual_m3)} m³`} />
+                <Stat label="Demanda mensual" valor={`${formatearNumero(demanda)} m³`} />
               </div>
             </>
           )}
@@ -1612,7 +1613,7 @@ function RepresaSimSection({
                 {' '}El factor del espejo sobre la ETP sale del cuadro 12 de FAO-56 según la profundidad del vaso y el clima:{' '}
                 {factorEspejo.regimen === 'profundo_templado'
                   ? <>varía entre <b>0,65</b> mientras el agua se calienta y <b>1,25</b> cuando devuelve el calor, porque un embalse hondo en clima templado guarda la radiación de una estación para la otra.</>
-                  : <>acá es <b>{factorEspejo.factor_mensual[0]!.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</b> todo el año.</>}
+                  : <>acá es <b>{formatearNumero(factorEspejo.factor_mensual[0]!, undefined, { decimalesMin: 2 })}</b> todo el año.</>}
               </p>
             </>
           )}
@@ -1683,7 +1684,7 @@ function Partida({ n, label, valor, nota }: { n: number; label: string; valor: n
         <div className="flex justify-between gap-2">
           <span className="text-[10px] text-ink-700/70">{label}</span>
           <span className="font-mono text-[10px] font-bold text-ink-900 shrink-0">
-            {valor.toLocaleString('es-AR')} m³
+            {formatearNumero(valor)} m³
           </span>
         </div>
         <p className="text-[9px] text-ink-700/45 leading-relaxed">{nota}</p>
@@ -1801,15 +1802,15 @@ function AguaDelRodeo({
       {demandaMeses && mesPico && minMes !== null && tPico ? (
         <>
           <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-            <Stat label={`Mes de más calor (${MESES_NOMBRE[tPico.mes]})`} valor={`${mesPico.m3.toLocaleString('es-AR')} m³`} />
-            <Stat label="Mes de menos" valor={`${minMes.toLocaleString('es-AR')} m³`} />
+            <Stat label={`Mes de más calor (${MESES_NOMBRE[tPico.mes]})`} valor={`${formatearNumero(mesPico.m3)} m³`} />
+            <Stat label="Mes de menos" valor={`${formatearNumero(minMes)} m³`} />
           </div>
           <p className="text-[9px] text-ink-700/55 leading-relaxed">
             El consumo sale de la <b>temperatura media de cada mes</b> y no de un litraje fijo por
             cabeza: entre el mes más fresco y el más caluroso hay{' '}
             <b>{minMes > 0 ? `${Math.round((mesPico.m3 / minMes - 1) * 100)} %` : '—'}</b> de
-            diferencia. A {tPico.t.toLocaleString('es-AR', { maximumFractionDigits: 1 })} °C este
-            rodeo toma {detalle ? detalle.l_dia.toLocaleString('es-AR') : '—'} L por día.
+            diferencia. A {formatearHasta(tPico.t, 1)} °C este
+            rodeo toma {detalle ? formatearNumero(detalle.l_dia) : '—'} L por día.
           </p>
         </>
       ) : (
@@ -1839,12 +1840,12 @@ function AguaDelRodeo({
         </div>
         <div className="grid grid-cols-2 gap-1.5 text-[10px]">
           <Stat label="Beben a la vez" valor={`${espaciosBebida(cabezas, llegada)} de ${cabezas}`} />
-          <Stat label="Caudal de pico" valor={`${caudal.toLocaleString('es-AR')} L/h`} />
+          <Stat label="Caudal de pico" valor={`${formatearNumero(caudal)} L/h`} />
         </div>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
           Es el caudal que elige el diámetro del caño y el tamaño del bebedero, y{' '}
           <b>no es el consumo diario dividido 24</b>: así daría{' '}
-          {factor ? `${factor.toLocaleString('es-AR', { maximumFractionDigits: 0 })} veces menos` : 'mucho menos'}.
+          {factor ? `${formatearHasta(factor, 0)} veces menos` : 'mucho menos'}.
           «De a poco» vale cuando hay agua en cada potrero y ningún animal camina más de{' '}
           {UMBRAL_DISTANCIA_M} m hasta ella; si el bebedero es uno solo y lejos, llegan juntos y se
           pelean el acceso.

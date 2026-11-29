@@ -12,6 +12,7 @@
  * Todo el cálculo está en `lib/sombraGanado.ts`.
  */
 
+import { formatearHasta } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Sun, TriangleAlert, Trees, MapPin } from 'lucide-react';
 import {
@@ -23,8 +24,8 @@ import {
 import type { Rodeo } from '@/lib/rodeo';
 import type { MesDato } from '@/lib/clima';
 
-const n0 = (v: number) => v.toLocaleString('es-AR', { maximumFractionDigits: 0 });
-const n1 = (v: number) => v.toLocaleString('es-AR', { maximumFractionDigits: 1 });
+const n0 = (v: number) => formatearHasta(v, 0);
+const n1 = (v: number) => formatearHasta(v, 1);
 
 export interface Props {
   rodeo: Rodeo;

@@ -1,9 +1,13 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo } from 'react';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { Waves, Mountain, MapPin } from 'lucide-react';
-import { calcularAguadas, type DatosAguadas, type ElementoAguada } from '@/lib/aguadas';
+import {
+  calcularAguadas, COEF_ESCORRENTIA_NATURAL, FRACCION_ELEVACION_KEYLINE,
+  type DatosAguadas, type ElementoAguada,
+} from '@/lib/aguadas';
 import type { DatosTopografia } from '@/lib/topografia';
 import type { DatosClima } from '@/lib/clima';
 import type { Mojon } from '@/lib/types';
@@ -94,12 +98,12 @@ export function AguadasPanel({ mojones, datosTopografia, datosClima, onIrATopo, 
               <p className="font-mono text-xs font-bold text-ink-900">{datos.caudal_estimado.area_ha} ha</p>
             </div>
             <div>
-              <p className="text-[9px] text-ink-700/50">Vol. anual (C=0.25)</p>
-              <p className="font-mono text-xs font-bold text-ink-900">{datos.caudal_estimado.volumen_m3_anual.toLocaleString('es-AR')} m³</p>
+              <p className="text-[9px] text-ink-700/50">Vol. anual (C={COEF_ESCORRENTIA_NATURAL})</p>
+              <p className="font-mono text-xs font-bold text-ink-900">{formatearNumero(datos.caudal_estimado.volumen_m3_anual)} m³</p>
             </div>
           </div>
           <p className="text-[9px] text-ink-700/50">
-            Coeficiente de escorrentía 0.25 para suelo natural con pastizal. Ajustar según cobertura.
+            Coeficiente de escorrentía {COEF_ESCORRENTIA_NATURAL} para suelo natural con pastizal. Ajustar según cobertura.
           </p>
         </div>
       )}
@@ -128,7 +132,7 @@ export function AguadasPanel({ mojones, datosTopografia, datosClima, onIrATopo, 
               {p.volumen_est_m3 && p.volumen_est_m3 > 0 && (
                 <p className="text-[10px] text-water-700">
                   Volumen estimado con represa de 1.5m de profundidad:{' '}
-                  <span className="font-semibold">{p.volumen_est_m3.toLocaleString('es-AR')} m³</span>
+                  <span className="font-semibold">{formatearNumero(p.volumen_est_m3)} m³</span>
                 </p>
               )}
               {onAgregarAguada && (
@@ -157,7 +161,7 @@ export function AguadasPanel({ mojones, datosTopografia, datosClima, onIrATopo, 
             <div>
               <p className="text-xs font-medium text-moss-900">〰️ Keyline</p>
               <p className="text-[10px] text-moss-700 leading-relaxed">
-                Línea de contorno aproximada al 25% de la elevación del predio —
+                Línea de contorno aproximada al {FRACCION_ELEVACION_KEYLINE * 100}% de la elevación del predio —
                 referencia para trazar zanjas de infiltración paralelas al keyline.
                 {datos.keyline.length} puntos identificados.
               </p>
@@ -168,7 +172,7 @@ export function AguadasPanel({ mojones, datosTopografia, datosClima, onIrATopo, 
                   id: crypto.randomUUID(),
                   tipo: 'keyline',
                   nombre: 'Keyline',
-                  notas: 'Contorno de infiltración al 25% de elevación',
+                  notas: `Contorno de infiltración al ${FRACCION_ELEVACION_KEYLINE * 100}% de elevación`,
                   vertices: datos.keyline!,
                 })}
                 className="shrink-0 text-[10px] text-moss-700 hover:text-moss-900 flex items-center gap-1 py-0.5 transition-colors"

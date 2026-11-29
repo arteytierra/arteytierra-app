@@ -10,6 +10,7 @@
  */
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Zap, TriangleAlert } from 'lucide-react';
 import {
@@ -38,7 +39,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
     <details className="bg-white rounded-xl border border-bone-200 overflow-hidden group">
       <summary className="px-3 py-2 text-[11px] font-medium text-ink-700 cursor-pointer select-none flex items-center gap-1.5 hover:bg-bone-50">
         <Zap className="w-3 h-3 text-amber-600" />
-        El electrificador para esos {alambrado_m.toLocaleString('es-AR')} m
+        El electrificador para esos {formatearNumero(alambrado_m)} m
       </summary>
 
       <div className="px-3 pb-3 space-y-3">
@@ -73,7 +74,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
             sub="joules de SALIDA, no almacenados" fuerte />
           <Caja label="Varilla de tierra" valor={`${r.tierra.metros_varilla.toFixed(1)} m`}
             sub={`${r.tierra.varillas} varillas de ${r.tierra.largo_varilla_m.toFixed(2)} m, cada ${r.tierra.separacion_m.toFixed(1)} m`} />
-          <Caja label="A medir en la punta" valor={`${r.objetivo.volts.toLocaleString('es-AR')} V`}
+          <Caja label="A medir en la punta" valor={`${formatearNumero(r.objetivo.volts)} V`}
             sub="con voltímetro, no con la cuenta" />
         </div>
 
@@ -94,7 +95,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
                 ? r.conductor.veces_referencia.toFixed(1)
                 : Math.round(r.conductor.veces_referencia)} veces la resistencia`}{' '}
           del calibre 12,5 que la fuente recomienda para alambrado permanente. Con{' '}
-          {r.conductor.alambre_total_m.toLocaleString('es-AR')} m de alambre energizado, el
+          {formatearNumero(r.conductor.alambre_total_m)} m de alambre energizado, el
           circuito queda en <b>{r.conductor.resistencia_ohm.toFixed(0)} Ω</b>.
         </p>
 
@@ -116,7 +117,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
           Resistencia por calibre, regla de varilla por joule y ensayo de la tierra:{' '}
           {FUENTE_KURTZ_FREY}. Las dos lecturas sobre los hilos: {FUENTE_BOOHER} y{' '}
           {FUENTE_ONTARIO}. El equipo tiene que entregar al menos{' '}
-          {r.salida_min_bajo_carga_v.toLocaleString('es-AR')} V con el alambrado cargado, y los
+          {formatearNumero(r.salida_min_bajo_carga_v)} V con el alambrado cargado, y los
           aisladores aguantar 10.000 V.
         </p>
       </div>

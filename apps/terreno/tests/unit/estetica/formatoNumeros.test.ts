@@ -14,7 +14,7 @@
  * de dato».
  */
 import { describe, it, expect } from 'vitest';
-import { formatearDistancia, formatearMetros, formatearHa, numeroAR } from '../../../lib/geometria';
+import { formatearDistancia, formatearMetros, formatearHa, numeroConDecimales } from '../../../lib/geometria';
 
 describe('los números que salen impresos', () => {
   it('UNA DISTANCIA LARGA VA EN km CON COMA DECIMAL, NO CON PUNTO', () => {
@@ -24,7 +24,7 @@ describe('los números que salen impresos', () => {
 
   it('Y EL PUNTO QUEDA RESERVADO PARA LOS MILES', () => {
     expect(formatearMetros(3669.4)).toBe('3.669,4 m');
-    expect(numeroAR(840769, 0)).toBe('840.769');
+    expect(numeroConDecimales(840769, 0)).toBe('840.769');
   });
 
   it('UNA DISTANCIA CORTA SE QUEDA EN METROS', () => {

@@ -4,6 +4,7 @@
  * elevación dentro del polígono a un nivel de agua dado.
  * Aproximación desde SRTM ~30 m — orientativa para predimensionar.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import type { GrillaElevacion } from './grillaElevacion';
 import { asentamientoPct, zanjaAnclaje, ZANJA_ANCHO_FONDO_MIN_M } from './represaDiseno';
 
@@ -542,7 +543,7 @@ export function balanceTierra(muro: ResultadoMuro, embalse: ResultadoEmbalse): B
   const nota = muro.sinMuro
     ? 'El terreno del eje ya está por encima del nivel de agua: la obra es excavación, no muro. Todo el movimiento de suelo se convierte en capacidad.'
     : viable
-      ? 'Sacando el material de adentro del vaso, del lado más alto, el fondo baja ' + (prof * 100).toFixed(0) + ' cm en promedio y el embalse gana ' + Math.round(extra).toLocaleString('es-AR') + ' m³.'
+      ? 'Sacando el material de adentro del vaso, del lado más alto, el fondo baja ' + (prof * 100).toFixed(0) + ' cm en promedio y el embalse gana ' + formatearNumero(Math.round(extra)) + ' m³.'
       : 'Para juntar el material habría que bajar el fondo ' + prof.toFixed(1) + ' m en promedio, que es demasiado para un préstamo interno: hay que traer material de un préstamo cercano o achicar el muro.';
 
   return {

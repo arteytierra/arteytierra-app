@@ -25,6 +25,7 @@
  */
 'use client';
 
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import {
   type Distribucion,
@@ -464,7 +465,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
 
       <div className="px-3 pb-3 space-y-3">
         <p className="text-[10px] text-ink-700/60 leading-relaxed">
-          Los {forrajeActual.toLocaleString('es-AR')} kg MS/ha·año de arriba salen de una escalera
+          Los {formatearNumero(forrajeActual)} kg MS/ha·año de arriba salen de una escalera
           por lluvia anual <b>sin fuente</b>, y ese número multiplica la carga, el rodeo y el agua.
           Un corte de pasto de este campo lo reemplaza por una medición, y además deja despejar el
           techo del sitio con el balance hídrico diario de Wight y Hanks.
@@ -511,7 +512,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
           )}
           {modo === 'aro' && (
             <p className="text-[9px] text-ink-700/50">
-              Son {rendimiento.toLocaleString('es-AR', { maximumFractionDigits: 0 })} kg MS/ha. Un
+              Son {formatearHasta(rendimiento, 0)} kg MS/ha. Un
               aro solo no alcanza: cortá varios y promedialos antes de cargar el número.
             </p>
           )}
@@ -611,7 +612,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
           <div className="space-y-2.5">
             <div className="grid grid-cols-2 gap-2">
               <Dato label="El corte medido"
-                valor={`${Math.round(rendimiento).toLocaleString('es-AR')} kg/ha`}
+                valor={`${formatearNumero(Math.round(rendimiento))} kg/ha`}
                 sub={`${res.dias} días, ${Math.round(res.lluvia_mm)} mm de lluvia`} />
               <Dato label="Sed de la temporada" valor={res.indice !== null ? res.indice.toFixed(2) : '—'}
                 sub="T/Tp: 1,00 es agua sin limitar" />
@@ -621,8 +622,8 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
               <div className="rounded-lg border border-bone-200 bg-bone-50 p-2.5 space-y-1">
                 <p className="text-[10px] text-ink-700/60">El techo del sitio (Yp), según el agua que tuviera el perfil</p>
                 <p className="font-mono text-sm text-ink-900">
-                  {Math.round(banda.perfil_lleno).toLocaleString('es-AR')} a{' '}
-                  {Math.round(banda.perfil_seco).toLocaleString('es-AR')} kg MS/ha
+                  {formatearNumero(Math.round(banda.perfil_lleno))} a{' '}
+                  {formatearNumero(Math.round(banda.perfil_seco))} kg MS/ha
                 </p>
                 <p className="text-[9px] text-ink-700/60 leading-relaxed">
                   La punta baja es la conservadora.
@@ -641,7 +642,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
             <button onClick={() => onForraje(Math.round(rendimiento))}
               className="w-full text-[11px] rounded-lg border border-moss-200 bg-moss-50 text-moss-700 px-3 py-1.5 flex items-center justify-center gap-1.5">
               <ArrowDownToLine className="w-3 h-3" />
-              Usar los {Math.round(rendimiento).toLocaleString('es-AR')} kg/ha del corte arriba
+              Usar los {formatearNumero(Math.round(rendimiento))} kg/ha del corte arriba
             </button>
             <p className="text-[9px] text-ink-700/50 leading-relaxed">
               Se ofrece el corte y no el techo: el Yp es lo que el campo daría con el agua sin
@@ -736,7 +737,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                           el agua con la que arrancó la cadena)</>
                         )}
                         . El techo que se reparte son{' '}
-                        <b>{Math.round(ypParaRepartir!.yp).toLocaleString('es-AR')} kg/ha</b>, y sale
+                        <b>{formatearNumero(Math.round(ypParaRepartir!.yp))} kg/ha</b>, y sale
                         de {ypParaRepartir!.de}
                         {ypParaRepartir!.indice !== null && (
                           <>: el balance continuo midió el agua que el perfil tenía cuando arrancó{' '}
@@ -762,7 +763,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                                 </span>
                               </span>
                               <span className="font-mono text-xs font-bold text-ink-900 shrink-0">
-                                {Math.round(a.forraje_kg_ha).toLocaleString('es-AR')}
+                                {formatearNumero(Math.round(a.forraje_kg_ha))}
                               </span>
                             </button>
                           );

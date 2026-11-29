@@ -255,6 +255,16 @@ export function seriesClima(clima: DatosClima): { eto: number[]; precip: number[
 }
 
 /** Agua útil por metro (mm/m) a partir del perfil de suelo (0–100 cm). */
+/**
+ * El agua útil que se asume cuando no se cargó el panel de Suelo.
+ *
+ * 120 mm por metro de perfil es un suelo franco medio, que es el supuesto
+ * menos comprometido para un predio del que todavía no se sabe la textura.
+ * El número estaba dos veces en `RiegoPanel.tsx` —como fallback y escrito
+ * a mano en el aviso de al lado—, a setenta líneas de distancia.
+ */
+export const AGUA_UTIL_ASUMIDA_MM_M = 120;
+
 export function aguaUtilPorMetro(suelo: DatosSuelo): number {
   // total_mm_100 es la AWC de 0–100 cm ≈ mm por metro
   return Math.round(suelo.agua_util.total_mm_100);

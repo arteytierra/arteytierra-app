@@ -71,6 +71,7 @@
  * y no recibe el de `aplicarCalibracionPrecip`.
  */
 
+import { formatearHasta } from '@arteytierra/i18n/numeros';
 import type { CalibracionPrecip } from './clima';
 import type { CalibracionSerie, Extremos, SerieDekadalPorAnio } from './climaExtremos';
 
@@ -245,7 +246,7 @@ export function calibrarExtremos(
 
   if (factor_anual < FACTOR_MIN || factor_anual > FACTOR_MAX) {
     advertencias.push(
-      `El factor es ${factor_anual.toLocaleString('es-AR', { maximumFractionDigits: 2 })}×, ` +
+      `El factor es ${formatearHasta(factor_anual, 2)}×, ` +
       `fuera de la banda ${FACTOR_MIN}–${FACTOR_MAX}× en la que un solo número describe ` +
       'el sesgo de una grilla. Una diferencia así no suele ser un sesgo: suele ser ' +
       'que la estación y el predio no están en el mismo régimen —otra ladera, otra ' +

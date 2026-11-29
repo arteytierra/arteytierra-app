@@ -21,6 +21,7 @@
  * terreno. Una planilla que trae esas dos columnas llenas con lo que dice un
  * modelo de elevación satelital es una planilla que invita a no medir.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useMemo } from 'react';
 import { ClipboardList, Ruler, TriangleAlert, Download } from 'lucide-react';
 
@@ -38,7 +39,7 @@ import { exportarPlanillaCSV } from '@/lib/exportar';
 const MAX_DEFAULT = 40;
 
 const fmt = (n: number, d = 0) =>
-  n.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  formatearDecimales(n, d);
 
 export interface Props {
   planilla: Planilla;

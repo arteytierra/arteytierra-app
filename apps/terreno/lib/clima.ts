@@ -8,6 +8,7 @@
  * Clasificación Köppen-Geiger según Peel et al. (2007).
  * Resultados son valores promedio históricos — orientativos, no de precisión agronómica.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { fuentesRegionalesClima } from './climaFuentes';
 import { diagnosticarAltura, type CorreccionAltura } from './climaAltura';
 import { rotuloKoppen } from './koppenTexto';
@@ -738,7 +739,7 @@ export function aplicarCorreccionAltura(
     koppen_mapa:    d.koppen_mapa,
     altura_celda_m: d.altura_celda_m,
     correccion_altura: correccion,
-    fuente: `${d.fuente} · temperatura corregida por altura (${delta > 0 ? '+' : ''}${delta.toLocaleString('es-AR')} °C)`,
+    fuente: `${d.fuente} · temperatura corregida por altura (${delta > 0 ? '+' : ''}${formatearNumero(delta)} °C)`,
   };
 }
 

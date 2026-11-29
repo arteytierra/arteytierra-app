@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { BrickWall, ChevronDown, Info, Ruler, Snowflake, Umbrella } from 'lucide-react';
 import type { DatosClima } from '@/lib/clima';
@@ -23,8 +24,8 @@ interface Props {
   extremos: Extremos | null;
 }
 
-const n0 = (x: number) => Math.round(x).toLocaleString('es-AR');
-const n1 = (x: number) => (Math.round(x * 10) / 10).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = (x: number) => formatearNumero(Math.round(x));
+const n1 = (x: number) => formatearDecimales(Math.round(x * 10) / 10, 1);
 
 /**
  * Las clases van escritas enteras y no armadas con una variable: Tailwind lee
@@ -401,7 +402,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
                 className="px-1.5 py-0.5 font-mono text-[11px] border border-bone-300 rounded bg-white"
               >
                 {SDS_TABLA1.map(s => (
-                  <option key={s} value={s}>{s.toLocaleString('es-AR')}</option>
+                  <option key={s} value={s}>{formatearNumero(s)}</option>
                 ))}
               </select>
             </label>

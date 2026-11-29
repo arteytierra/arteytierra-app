@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useCallback, useMemo, useState } from 'react';
 import { Loader2, Info, TriangleAlert, Check, Rows3 } from 'lucide-react';
 import * as turf from '@turf/turf';
@@ -78,7 +79,7 @@ function SalidaBloque({ s }: { s: SalidaResumen }) {
         <Dato rotulo="Pico" valor={`${coma(s.caudal_m3s)} m³/s`} />
         <Dato rotulo="Largo" valor={`${coma(s.largo_m)} m`} />
         <Dato rotulo="Velocidad" valor={`${coma(s.velocidad_ms)} m/s`} />
-        <Dato rotulo="Excavación" valor={`${s.excavacion_m3.toLocaleString('es-AR')} m³`} />
+        <Dato rotulo="Excavación" valor={`${formatearNumero(s.excavacion_m3)} m³`} />
       </div>
       <p className="text-[9px] text-ink-700/55 leading-relaxed">
         Para {coma(s.area_ha)} ha de aporte con CN {s.cn} y la tormenta de 10 años y 24 h
@@ -192,7 +193,7 @@ export function CamellonBloque({
             <Dato rotulo="Pend. terreno" valor={`${coma(resumen.pendienteTerreno_pct)} %`} />
             <Dato rotulo="Superficie" valor={resumen.superficie_ha != null ? `${coma(resumen.superficie_ha)} ha` : '—'} />
             <Dato rotulo="Unidad de drenaje" valor={resumen.anchoUnidad_m != null ? `${coma(resumen.anchoUnidad_m)} m` : '—'} />
-            <Dato rotulo="Surco" valor={resumen.surco_m != null ? `${resumen.surco_m.toLocaleString('es-AR')} m` : '—'} />
+            <Dato rotulo="Surco" valor={resumen.surco_m != null ? `${formatearNumero(resumen.surco_m)} m` : '—'} />
             <Dato
               rotulo="Yunta"
               valor={resumen.jornadasYunta

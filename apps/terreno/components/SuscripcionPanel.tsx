@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearFechaLarga } from '@arteytierra/i18n/fechas';
 import { useState } from 'react';
 import {
   ACEQUIA_PLANS,
@@ -19,12 +20,10 @@ import { estadoEfectivo, rotuloEstado, type EstadoEfectivo } from '@/lib/suscrip
  * base: por eso hay una confirmación antes, y el resultado dice si se cobró algo.
  */
 
-const FECHA = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
-
 function fecha(iso: string | null): string {
   if (!iso) return '—';
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '—' : FECHA.format(d);
+  return Number.isNaN(d.getTime()) ? '—' : formatearFechaLarga(d);
 }
 
 const PROVEEDOR: Record<string, string> = {

@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { TableProperties, ChevronDown } from 'lucide-react';
 import {
@@ -91,7 +92,7 @@ export function EscurrimientoTabla({
         <span className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">Segundo método · tabla 8.3</span>
         {!abierto && r.aplica && (
           <span className="ml-auto font-mono text-[10px] text-moss-700">
-            {m3Min.toLocaleString('es-AR')}–{m3Max.toLocaleString('es-AR')} m³
+            {formatearNumero(m3Min)}–{formatearNumero(m3Max)} m³
           </span>
         )}
         <ChevronDown className={`w-3 h-3 text-ink-700/40 transition-transform ${abierto ? 'rotate-180' : ''} ${!abierto && r.aplica ? '' : 'ml-auto'}`} />
@@ -139,10 +140,10 @@ export function EscurrimientoTabla({
               <div className="rounded-xl border border-moss-200 bg-moss-50 p-2.5">
                 <p className="text-[9px] uppercase tracking-wide text-ink-700/50">Escurrimiento anual de {queCapta}</p>
                 <p className="font-mono text-base font-bold text-moss-700 leading-tight">
-                  {m3Min.toLocaleString('es-AR')} – {m3Max.toLocaleString('es-AR')} <span className="text-xs font-sans font-normal text-ink-700/60">m³/año</span>
+                  {formatearNumero(m3Min)} – {formatearNumero(m3Max)} <span className="text-xs font-sans font-normal text-ink-700/60">m³/año</span>
                 </p>
                 <p className="text-[9px] text-ink-700/55 mt-0.5">
-                  {r.pct_min}–{r.pct_max}% de la lluvia · {Math.round(r.lamina_mm)} mm de lámina en el punto medio · {areaHa.toLocaleString('es-AR')} ha
+                  {r.pct_min}–{r.pct_max}% de la lluvia · {Math.round(r.lamina_mm)} mm de lámina en el punto medio · {formatearNumero(areaHa)} ha
                 </p>
               </div>
 
@@ -151,8 +152,8 @@ export function EscurrimientoTabla({
                   dentro ? 'bg-moss-50 border-moss-200 text-ink-700/75' : 'bg-clay-100 border-clay-200 text-clay-700'
                 }`}>
                   {dentro
-                    ? <>El {comparar.label} da {comparar.m3.toLocaleString('es-AR')} m³ y cae dentro de este rango: los dos métodos se dan la razón.</>
-                    : <>El {comparar.label} da {comparar.m3.toLocaleString('es-AR')} m³, {comparar.m3 > m3Max ? 'por encima' : 'por debajo'} de lo que da la tabla. No quiere decir que uno esté mal: quiere decir que el número todavía no está firme y conviene mirar el campo antes de dimensionar la obra.</>}
+                    ? <>El {comparar.label} da {formatearNumero(comparar.m3)} m³ y cae dentro de este rango: los dos métodos se dan la razón.</>
+                    : <>El {comparar.label} da {formatearNumero(comparar.m3)} m³, {comparar.m3 > m3Max ? 'por encima' : 'por debajo'} de lo que da la tabla. No quiere decir que uno esté mal: quiere decir que el número todavía no está firme y conviene mirar el campo antes de dimensionar la obra.</>}
                 </div>
               )}
 

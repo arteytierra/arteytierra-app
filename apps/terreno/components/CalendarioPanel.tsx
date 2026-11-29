@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState, useEffect } from 'react';
 import { Cloud, Sprout } from 'lucide-react';
 import {
@@ -420,7 +421,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
             </div>
             <div className="px-3 py-2">
               <p className="text-[10px] text-ink-700/60 mb-2">
-                GDD anual: <span className="font-bold text-moss-700 font-mono">{gddAnual.toLocaleString('es-AR')}</span> °C·día
+                GDD anual: <span className="font-bold text-moss-700 font-mono">{formatearNumero(gddAnual)}</span> °C·día
               </p>
               <div className="flex items-end gap-0.5 h-16">
                 {gdd.map(m => (

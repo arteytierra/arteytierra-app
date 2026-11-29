@@ -44,6 +44,7 @@
  * app: desnivel entre el punto más alto y el más bajo sobre la distancia entre
  * esos dos puntos.
  */
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,7 +61,7 @@ const GENERADO = path.resolve(aqui, '../../../packages/placas/generado');
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
 const r2 = (x: number) => Math.round(x * 100) / 100;
-const mil = (x: number) => Math.round(x).toLocaleString('es-AR');
+const mil = (x: number) => formatearNumero(Math.round(x));
 
 /**
  * Un número para MOSTRAR, en castellano: punto de miles y coma decimal.
@@ -73,7 +74,7 @@ const mil = (x: number) => Math.round(x).toLocaleString('es-AR');
  * números se puedan creer. Acá mandan las dos reglas del castellano juntas.
  */
 const num = (x: number, dec = 0) =>
-  x.toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  formatearDecimales(x, dec);
 
 /** Una fila de la página de números. */
 interface Fila {

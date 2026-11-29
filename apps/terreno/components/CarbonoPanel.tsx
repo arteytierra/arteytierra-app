@@ -4,6 +4,7 @@
  * Pestaña "Carbono": stock actual en el suelo + potencial de captura según las
  * prácticas regenerativas que se activen. Gancho de MRV, orientativo.
  */
+import { formatearHasta } from '@arteytierra/i18n/numeros';
 import { useMemo, useEffect } from 'react';
 import { useState } from 'react';
 import { Wind, Info } from 'lucide-react';
@@ -39,7 +40,7 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
     return <p className="text-sm text-ink-700/50">Dibujá el predio (3+ mojones) para estimar el carbono.</p>;
   }
 
-  const fmt = (v: number) => v.toLocaleString('es-AR', { maximumFractionDigits: 1 });
+  const fmt = (v: number) => formatearHasta(v, 1);
 
   return (
     <div className="space-y-4">

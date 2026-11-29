@@ -6,6 +6,7 @@
  *
  * ⚠️ Resultados orientativos (SRTM 30m). Verificar en campo.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import * as turf from '@turf/turf';
 import type { DatosShader, CeldaShader } from './shaders';
 import type { DatosEscorrentia } from './escorrentias';
@@ -134,7 +135,7 @@ export function dimensionarItem(item: ItemPrograma): Dimensionado {
     const espejo  = volumen / PROFUNDIDAD_RESERVORIO_M;
     return {
       area_m2: espejo,
-      detalle: `riego de ${haRiego} ha ≈ ${volumen.toLocaleString('es-AR')} m³ → espejo ${(espejo / 10_000).toFixed(2)} ha (prof. ${PROFUNDIDAD_RESERVORIO_M} m)`,
+      detalle: `riego de ${haRiego} ha ≈ ${formatearNumero(volumen)} m³ → espejo ${(espejo / 10_000).toFixed(2)} ha (prof. ${PROFUNDIDAD_RESERVORIO_M} m)`,
     };
   }
 

@@ -26,6 +26,7 @@
  * de ancho de corona, los números guardados siguen siendo los de ayer. Por eso
  * cada una lleva `creada`, y por eso el panel muestra la fecha al listarlas.
  */
+import { formatearHasta } from '@arteytierra/i18n/numeros';
 import type { RepresaInputs } from './represa';
 
 /**
@@ -142,9 +143,9 @@ export function yaArchivada(
  */
 export function resumenRepresa(r: RepresaGuardada): string {
   const { ficha } = r;
-  const agua = ficha.capacidad_m3.toLocaleString('es-AR', { maximumFractionDigits: 0 });
-  const ef   = ficha.eficiencia.toLocaleString('es-AR', { maximumFractionDigits: 2 });
-  return `${agua} m³ · muro ${ficha.alturaMuro_m.toLocaleString('es-AR', { maximumFractionDigits: 1 })} × ${Math.round(ficha.largoMuro_m)} m · ${ef} m³ agua/m³ tierra`;
+  const agua = formatearHasta(ficha.capacidad_m3, 0);
+  const ef   = formatearHasta(ficha.eficiencia, 2);
+  return `${agua} m³ · muro ${formatearHasta(ficha.alturaMuro_m, 1)} × ${Math.round(ficha.largoMuro_m)} m · ${ef} m³ agua/m³ tierra`;
 }
 
 /**

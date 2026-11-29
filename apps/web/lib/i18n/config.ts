@@ -1,19 +1,37 @@
 /**
- * i18n config · Arte y Tierra
+ * i18n del sitio · Arte y Tierra
  *
- * Estrategia:
- *  - Default locale `es` en root path (sin prefijo).
- *  - Locales adicionales `en` / `fr` / `pt` bajo `/en` / `/fr` / `/pt`.
- *  - Detección por:
- *      1. Prefijo de URL (más específico)
- *      2. Cookie `NEXT_LOCALE`
- *      3. Accept-Language header (fallback)
- *  - Configurable via `ENABLE_LOCALES=en,fr` para activar/desactivar sin redeploy.
+ * Lo que es de todos —la lista de idiomas, las etiquetas, los helpers de ruta,
+ * el formateo de números— se fue a `@arteytierra/i18n`, que comparten el sitio
+ * y acequia. Acá queda lo que sólo el sitio sabe: **qué rutas tiene traducidas
+ * y qué idiomas tienen páginas escritas**.
+ *
+ * Se re-exporta el package para que los veintidós archivos que importan
+ * `@/lib/i18n/config` sigan andando sin cambios: este archivo es la puerta del
+ * sitio a los idiomas, y conviene que lo siga siendo.
  */
 
-export const DEFAULT_LOCALE = 'es' as const;
-export const ALL_LOCALES = ['es', 'en', 'fr', 'pt'] as const;
-export type Locale = (typeof ALL_LOCALES)[number];
+export {
+  ALL_LOCALES,
+  DEFAULT_LOCALE,
+  LOCALE_LABELS,
+  LOCALE_NATIVE_TAGS,
+  detectLocaleFromPath,
+  esLocale,
+  esLocaleExtra,
+  pathWithLocale,
+  stripLocaleFromPath,
+  type Locale,
+  type LocaleExtra,
+} from '@arteytierra/i18n/config';
+
+import {
+  DEFAULT_LOCALE,
+  localesHabilitados,
+  pathWithLocale,
+  stripLocaleFromPath,
+  type Locale,
+} from '@arteytierra/i18n/config';
 
 /**
  * Los idiomas que tienen páginas escritas, además del castellano.
@@ -30,54 +48,23 @@ export type Locale = (typeof ALL_LOCALES)[number];
  */
 export const LOCALES_CON_PAGINAS: readonly Locale[] = ['es', 'en', 'fr'];
 
-export const enabledLocales = (): Locale[] => {
-  const extras = (process.env.ENABLE_LOCALES ?? '')
-    .split(',')
-    .map((s) => s.trim().toLowerCase())
-    .filter((s): s is 'en' | 'fr' | 'pt' => s === 'en' || s === 'fr' || s === 'pt')
-    .filter((s) => LOCALES_CON_PAGINAS.includes(s));
-  return [DEFAULT_LOCALE, ...extras];
-};
-
-export const LOCALE_LABELS: Record<Locale, string> = {
-  es: 'Español',
-  en: 'English',
-  fr: 'Français',
-  pt: 'Português',
-};
-
-export const LOCALE_NATIVE_TAGS: Record<Locale, string> = {
-  es: 'es-AR',
-  en: 'en-US',
-  fr: 'fr-FR',
-  pt: 'pt-BR',
-};
-
-export function detectLocaleFromPath(pathname: string): Locale {
-  const seg = pathname.split('/')[1];
-  if (seg === 'en' || seg === 'fr' || seg === 'pt') return seg;
-  return DEFAULT_LOCALE;
-}
-
-export function stripLocaleFromPath(pathname: string): string {
-  const seg = pathname.split('/')[1];
-  if (seg === 'en' || seg === 'fr' || seg === 'pt') return pathname.slice(seg.length + 1) || '/';
-  return pathname;
-}
-
-export function pathWithLocale(pathname: string, locale: Locale): string {
-  const clean = stripLocaleFromPath(pathname);
-  if (locale === DEFAULT_LOCALE) return clean;
-  return `/${locale}${clean === '/' ? '' : clean}`;
-}
+/**
+ * La bandera se lee acá y no en el package, y se lee en cada llamada.
+ *
+ * En Vercel `ENABLE_LOCALES` llega por entorno, así que resolverla al cargar
+ * el módulo la congelaría en el valor del build. El cruce con
+ * `LOCALES_CON_PAGINAS` lo hace `localesHabilitados`, que es puro y tiene test.
+ */
+export const enabledLocales = (): Locale[] =>
+  localesHabilitados(process.env.ENABLE_LOCALES, LOCALES_CON_PAGINAS);
 
 /**
  * Las rutas que existen traducidas, tal cual están en `app/en` y `app/fr`.
  *
  * El sitio en castellano tiene cuarenta y pico de rutas; en inglés y en francés
- * hay diecinueve. No es una lista de deseos: es el inventario de los
- * `page.tsx` que existen, y **si se traduce una página nueva hay que sumarla
- * acá** o el selector de idioma va a seguir mandando a la portada.
+ * hay veinte. No es una lista de deseos: es el inventario de los `page.tsx`
+ * que existen, y **si se traduce una página nueva hay que sumarla acá** o el
+ * selector de idioma va a seguir mandando a la portada.
  */
 export const RUTAS_TRADUCIDAS: readonly string[] = [
   '/',
@@ -105,11 +92,11 @@ export const RUTAS_TRADUCIDAS: readonly string[] = [
 /**
  * A dónde lleva el selector de idioma.
  *
- * No es `pathWithLocale` a secas, y la diferencia importa el día que se
- * encienden los idiomas: el carrito, el checkout, el aula, la búsqueda, la
- * ficha de un producto y cada post del blog **no tienen versión en inglés ni en
- * francés**, así que pegarles el prefijo devuelve un 404. Un 404 por apretar
- * «EN» es peor que leer esa página en castellano.
+ * No es `pathWithLocale` a secas, y la diferencia importa: el carrito, el
+ * checkout, el aula, la búsqueda, la ficha de un producto y cada post del blog
+ * **no tienen versión en inglés ni en francés**, así que pegarles el prefijo
+ * devuelve un 404. Un 404 por apretar «EN» es peor que leer esa página en
+ * castellano.
  *
  * Entonces: si la ruta está traducida se va a su equivalente; si no, a la
  * portada de ese idioma, que es contenido y no un error. Al volver al

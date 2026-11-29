@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useEffect, useMemo } from 'react';
 import { Ruler, Droplets, ArrowRight, AlertTriangle, Sparkles, SlidersHorizontal, Timer, Shovel, TriangleAlert, BookOpen } from 'lucide-react';
 import type {
@@ -458,9 +459,9 @@ function BloqueDetalle({ b, solo, fuenteRelieve, pasoFuenteRelieveM }: {
         </p>
       )}
       <p className="text-[10px] text-ink-700/70 tabular-nums leading-snug">
-        {r.swales.length} swales · {r.total_long_m.toLocaleString('es-AR')} m lineales ·
+        {r.swales.length} swales · {formatearNumero(r.total_long_m)} m lineales ·
         separación {r.intervaloV} m de desnivel ({r.ancho_franja_m} m de franja) ·
-        {' '}{r.total_vol_m3.toLocaleString('es-AR')} m³ interceptados
+        {' '}{formatearNumero(r.total_vol_m3)} m³ interceptados
       </p>
       {r.seccion && <Seccion s={r.seccion} rec={b.recomendacion} />}
       {r.infiltracion && <Infiltracion i={r.infiltracion} />}
@@ -584,7 +585,7 @@ function Seccion({ s, rec }: { s: SeccionSwale; rec: Recomendacion }) {
         taludes 1:{s.talud_z} → boca de {s.ancho_sup_m} m.
       </p>
       <p className="text-[9px] text-ink-700/60 leading-snug">
-        Sección {s.area_m2} m² · {s.capacidad_m3.toLocaleString('es-AR')} m³ de movimiento de suelo.
+        Sección {s.area_m2} m² · {formatearNumero(s.capacidad_m3)} m³ de movimiento de suelo.
       </p>
       {!s.suficiente && (
         <div className="rounded border border-amber-300 bg-amber-50 p-2 space-y-1">
@@ -682,7 +683,7 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
 function Stat({ n, u }: { n: number; u: string }) {
   return (
     <div className="rounded-md bg-white/70 py-1.5">
-      <div className="text-[15px] font-bold text-teal-800 tabular-nums leading-none">{n.toLocaleString('es-AR')}</div>
+      <div className="text-[15px] font-bold text-teal-800 tabular-nums leading-none">{formatearNumero(n)}</div>
       <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
     </div>
   );

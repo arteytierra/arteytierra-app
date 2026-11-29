@@ -1,3 +1,5 @@
+import { formatearEntero, formatearNumero } from '@arteytierra/i18n/numeros';
+
 /**
  * Cómo se escriben los números en pantalla.
  *
@@ -14,17 +16,15 @@
  *   · todo número que sea un total lleva dicho de qué período es el total.
  */
 
-const AR = 'es-AR';
-
 /** Entero con separador de miles (1.234.567). */
 export function miles(n: number): string {
-  return Math.round(n).toLocaleString(AR);
+  return formatearEntero(n);
 }
 
 /** Volumen en m³, con la precisión que corresponde a su magnitud. */
 export function volumenM3(m3: number): string {
   if (!Number.isFinite(m3)) return '—';
-  if (Math.abs(m3) < 10)  return `${(Math.round(m3 * 10) / 10).toLocaleString(AR)} m³`;
+  if (Math.abs(m3) < 10)  return `${formatearNumero(Math.round(m3 * 10) / 10)} m³`;
   return `${miles(m3)} m³`;
 }
 
@@ -38,7 +38,7 @@ export function volumenEnLitros(m3: number): string {
   const litros = m3 * 1000;
   if (litros >= 1e6) {
     const M = litros / 1e6;
-    return `${(Math.round(M * (M < 10 ? 10 : 1)) / (M < 10 ? 10 : 1)).toLocaleString(AR)} millones de litros`;
+    return `${formatearNumero(Math.round(M * (M < 10 ? 10 : 1)) / (M < 10 ? 10 : 1))} millones de litros`;
   }
   return `${miles(litros)} litros`;
 }
@@ -68,7 +68,7 @@ export function volumen(m3: number, unidad: UnidadVolumen): string {
 export function caudalM3s(m3s: number): string {
   if (!Number.isFinite(m3s)) return '—';
   if (m3s < 1) return `${miles(m3s * 1000)} L/s`;
-  return `${(Math.round(m3s * 100) / 100).toLocaleString(AR)} m³/s`;
+  return `${formatearNumero(Math.round(m3s * 100) / 100)} m³/s`;
 }
 
 /** El mismo caudal en litros por segundo (vacío si el principal ya son litros). */
@@ -96,7 +96,7 @@ export function superficie(m2: number): string {
 export function superficieEnHa(m2: number): string {
   if (!Number.isFinite(m2) || m2 < 5_000) return '';
   const ha = m2 / 10_000;
-  return `${(Math.round(ha * 100) / 100).toLocaleString(AR)} ha`;
+  return `${formatearNumero(Math.round(ha * 100) / 100)} ha`;
 }
 
 /** Duración en minutos escrita como la diría una persona. */

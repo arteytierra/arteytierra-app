@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Droplets, Sprout, Scale, Info, ChevronDown, Gauge } from 'lucide-react';
 import type { Extremos } from '@/lib/climaExtremos';
@@ -32,8 +33,8 @@ interface Props {
   precipCalibrada:       boolean;
 }
 
-const n0 = (x: number) => Math.round(x).toLocaleString('es-AR');
-const n1 = (x: number) => (Math.round(x * 10) / 10).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = (x: number) => formatearNumero(Math.round(x));
+const n1 = (x: number) => formatearDecimales(Math.round(x * 10) / 10, 1);
 
 /** Suma las tres décadas de cada mes para pasar de 36 a 12. */
 function mensualizar(dek: readonly number[]): number[] {

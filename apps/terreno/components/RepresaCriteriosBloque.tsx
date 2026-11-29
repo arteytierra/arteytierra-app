@@ -19,12 +19,14 @@
  * con la cita al lado.
  */
 
+import { formatearDecimales, formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo } from 'react';
 import { Info, TriangleAlert } from 'lucide-react';
 import {
   cotaCoronamiento, profundidadUtilMinima, factorEvaporacionEspejo,
   compararCotas, revanchaMinima,
   FUENTE_AH590, FUENTE_FAO56, PIE_M,
+  ASENTAMIENTO_RODILLO_PCT, ASENTAMIENTO_SIN_RODILLO_PCT,
   type CandidatoCota,
 } from '@/lib/represaDiseno';
 import { MESES_NOMBRE } from '@/lib/represa';
@@ -32,9 +34,9 @@ import type { ResultadoEmbalse, ResultadoMuro } from '@/lib/cutfill';
 import type { DatosClima } from '@/lib/clima';
 import type { RepresaGuardada } from '@/lib/represasGuardadas';
 
-const n1 = (v: number) => v.toLocaleString('es-AR', { maximumFractionDigits: 1 });
-const n2 = (v: number) => v.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const n0 = (v: number) => Math.round(v).toLocaleString('es-AR');
+const n1 = (v: number) => formatearHasta(v, 1);
+const n2 = (v: number) => formatearDecimales(v, 2);
+const n0 = (v: number) => formatearNumero(Math.round(v));
 
 function Fila({ rotulo, valor, detalle, fuerte }: { rotulo: string; valor: string; detalle?: string; fuerte?: boolean }) {
   return (
@@ -163,8 +165,8 @@ export function RepresaCriteriosBloque({
           </label>
           <p className="text-[9px] text-ink-700/45 leading-relaxed">
             {compactadoEnCapas
-              ? 'Con rodillo y control de humedad el sobrealto baja al 5 %.'
-              : 'Sin rodillo el sobrealto es del 10 %, que es lo que el manual asume para casi toda represa de predio: «Most pond dams less than 20 feet high, however, are not rolled fill».'}
+              ? `Con rodillo y control de humedad el sobrealto baja al ${ASENTAMIENTO_RODILLO_PCT} %.`
+              : `Sin rodillo el sobrealto es del ${ASENTAMIENTO_SIN_RODILLO_PCT} %, que es lo que el manual asume para casi toda represa de predio: «Most pond dams less than 20 feet high, however, are not rolled fill».`}
           </p>
 
           {cota.advertencias.map((a, i) => <Aviso key={i}>{a}</Aviso>)}

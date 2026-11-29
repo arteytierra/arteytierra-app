@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useCallback } from 'react';
 import { Cloud, Loader2, ExternalLink, Wind, Thermometer, Droplets, Sun, Snowflake, Gauge, Navigation, CloudRain, TriangleAlert, CalendarClock, Mountain } from 'lucide-react';
 import { obtenerClima, centroide, weatherSparkURL, type DatosClima, type MesDato, type CalibracionPrecip } from '@/lib/clima';
@@ -332,7 +333,7 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
                     Temperatura corregida por altura
                     <span className="ml-1.5 font-mono font-normal text-ink-700/70">
                       {datos.correccion_altura.delta_c > 0 ? '+' : ''}
-                      {datos.correccion_altura.delta_c.toLocaleString('es-AR')} °C
+                      {formatearNumero(datos.correccion_altura.delta_c)} °C
                     </span>
                   </p>
                   <p className="text-[10px] text-ink-700/70 leading-relaxed mt-0.5">
@@ -501,10 +502,10 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
           <div className="rounded-lg bg-moss-50 border border-moss-200 px-2.5 py-2">
             <p className="text-[10px] text-ink-800 leading-snug">
               <b>Esta serie está escalada al dato local.</b> De{' '}
-              <span className="font-mono">{cs.antes_mm.toLocaleString('es-AR')}</span> a{' '}
-              <span className="font-mono">{cs.despues_mm.toLocaleString('es-AR')} mm/año</span>
+              <span className="font-mono">{formatearNumero(cs.antes_mm)}</span> a{' '}
+              <span className="font-mono">{formatearNumero(cs.despues_mm)} mm/año</span>
               {cs.fuente ? <> con {cs.fuente}</> : null} (×
-              {cs.factor_anual.toLocaleString('es-AR', { maximumFractionDigits: 2 })}
+              {formatearHasta(cs.factor_anual, 2)}
               {cs.modo === 'mensual' ? ', mes por mes' : ''}). Lo escalado son las
               acumulaciones: el balance hídrico y los totales del año.{' '}
               <b>La tormenta de diseño de acá abajo no.</b>

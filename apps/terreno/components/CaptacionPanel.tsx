@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { Plus, Trash2, Droplets, Cloud } from 'lucide-react';
 import {
@@ -227,7 +228,7 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
                 {resultado.captacion_anual_m3.toFixed(1)} m³
               </p>
               <p className="text-xs text-ink-700/50">
-                {resultado.captacion_anual_litros.toLocaleString('es-AR')} L
+                {formatearNumero(resultado.captacion_anual_litros)} L
               </p>
             </div>
             <div className={`rounded-xl p-3 border ${resultado.balance_anual_m3 >= 0 ? 'bg-moss-50 border-moss-200' : 'bg-clay-100 border-clay-200'}`}>
@@ -590,7 +591,7 @@ function TanqueCard({
         {cierra ? 'Tanque / cisterna recomendado' : 'Lo que falta en el año'}
       </p>
       <p className={`font-mono text-xl font-bold ${txtMap[color]}`}>{volumen.toFixed(1)} m³</p>
-      <p className="text-xs text-ink-700/60 mt-0.5">= {Math.round(volumen * 1000).toLocaleString('es-AR')} litros</p>
+      <p className="text-xs text-ink-700/60 mt-0.5">= {formatearNumero(Math.round(volumen * 1000))} litros</p>
       {diasCobertura > 0 && (
         <p className="text-xs text-ink-700/70 mt-2">
           En el mes más seco, la captación cubre aprox.{' '}
@@ -607,7 +608,7 @@ function TanqueCard({
           grande que eso no se llena nunca, y el problema no es dónde guardar el
           agua sino que no llega.
           {techoNecesario != null && <> Para que cierre con lo que hoy se consume
-          hacen falta unos <b className="font-mono">{techoNecesario.toLocaleString('es-AR')} m²</b> de
+          hacen falta unos <b className="font-mono">{formatearNumero(techoNecesario)} m²</b> de
           superficie captante —la que hay rinde eso—, o bajar el consumo, o traer
           agua de otro lado.</>}
         </p>

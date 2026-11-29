@@ -37,6 +37,7 @@
  */
 'use client';
 
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Ban, Route, Waves } from 'lucide-react';
 import {
@@ -63,8 +64,8 @@ interface Props {
   acceso: { lat: number; lng: number } | null;
 }
 
-const n0 = (v: number) => Math.round(v).toLocaleString('es-AR');
-const n1 = (v: number) => v.toLocaleString('es-AR', { maximumFractionDigits: 1 });
+const n0 = (v: number) => formatearNumero(Math.round(v));
+const n1 = (v: number) => formatearHasta(v, 1);
 
 export function EmplazamientoBloque({ grilla, acceso }: Props) {
   const [proposito, setProposito] = useState<PropositoBuffer>('sedimento');

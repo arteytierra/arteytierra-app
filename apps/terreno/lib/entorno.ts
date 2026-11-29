@@ -5,6 +5,7 @@
  * Orientativo — depende de la densidad de observaciones ciudadanas (iNaturalist,
  * eBird…) agregadas por GBIF.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import type { Mojon } from './types';
 import { titulo, ubicacionTexto, type ContextoActual } from './contextoActual';
 
@@ -109,7 +110,7 @@ export async function obtenerEntorno(mojones: Mojon[]): Promise<DatosEntorno> {
     if (partes.length) resumen_texto.push(`Ubicación: ${partes.join(', ')}.`);
   }
   if (bio && bio.total > 0) {
-    resumen_texto.push(`${bio.total.toLocaleString('es-AR')} registros de biodiversidad en ${radio_km} km: ${fauna} de fauna, ${flora} de flora${hongos ? `, ${hongos} de hongos` : ''}.`);
+    resumen_texto.push(`${formatearNumero(bio.total)} registros de biodiversidad en ${radio_km} km: ${fauna} de fauna, ${flora} de flora${hongos ? `, ${hongos} de hongos` : ''}.`);
     if (amenazadas > 0) {
       const criticas = ['CR', 'EN'].reduce((s, k) => s + (bio.iucn?.[k] ?? 0), 0);
       resumen_texto.push(`${amenazadas} registros de especies con algún grado de amenaza (IUCN)${criticas ? `, ${criticas} en peligro o crítico` : ''}. Verificá presencia de especies protegidas antes de intervenir.`);

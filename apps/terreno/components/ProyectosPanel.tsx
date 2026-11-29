@@ -1,5 +1,6 @@
 'use client';
 
+import { etiquetaIntl } from '@arteytierra/i18n/config';
 import { useState, useEffect, useCallback } from 'react';
 import { Save, FolderOpen, Trash2, Download, Upload, Plus, Share2, Copy, Check, HardDrive } from 'lucide-react';
 import {
@@ -467,7 +468,7 @@ export function ProyectosPanel({
                   <p className="text-xs font-medium text-ink-900 truncate">{p.nombre}</p>
                   <p className="text-xs text-ink-700/50 truncate">
                     {p.mojones.length} moj.{p.informe_publico ? ' · compartido' : ''}{' '}
-                    · {new Date(p.updated_at).toLocaleDateString('es-AR', {
+                    · {new Date(p.updated_at).toLocaleDateString(etiquetaIntl(), {
                       day: '2-digit', month: '2-digit', year: '2-digit',
                     })}
                   </p>

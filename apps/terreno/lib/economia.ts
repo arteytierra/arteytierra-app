@@ -6,6 +6,7 @@
  * un ingreso anual esperado. Los precios son orientativos y editables: la app
  * aporta la estructura y las cantidades, el usuario pone los valores de su zona.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import type { MetricasPoligono } from './geometria';
 import type { RedAguaResumen }   from './hidraulica';
 import type { RepresaResumen }   from './represa';
@@ -162,6 +163,6 @@ export function calcularEconomia(
 }
 
 export function formatearMoneda(v: number, moneda: Moneda): string {
-  const s = Math.round(v).toLocaleString('es-AR');
+  const s = formatearNumero(Math.round(v));
   return moneda === 'USD' ? `US$ ${s}` : `$ ${s}`;
 }

@@ -77,6 +77,7 @@
  * conviven mientras se valide con predios reales, que es el paso 2 del plan
  * `PLAN-embalse-vaso-real.md`.
  */
+import { formatearHasta } from '@arteytierra/i18n/numeros';
 import { N8, dimsCelda } from './cuencaHidro';
 import { pasoEfectivoM, type GrillaElevacion } from './grillaElevacion';
 
@@ -882,7 +883,7 @@ export function compararConPoligono(p: {
 }): ComparacionVaso {
   const vm = p.nivelMuro.volumen_m3, vp = p.volumenPoligono_m3;
   const razon = vp > 0 ? vm / vp : 0;
-  const ha = (m2: number) => (m2 / 10_000).toLocaleString('es-AR', { maximumFractionDigits: 2 });
+  const ha = (m2: number) => formatearHasta(m2 / 10_000, 2);
   let lectura: string;
   if (vp <= 0) {
     lectura = 'El polígono no embalsa nada a este nivel; el vaso real sí.';

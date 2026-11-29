@@ -1,5 +1,6 @@
 'use client';
 
+import { etiquetaIntl } from '@arteytierra/i18n/config';
 import { useState, useEffect, useRef, useCallback } from 'react';
 
 /**
@@ -46,7 +47,7 @@ export function useCapturaPng(capturaTitulo: string, onError: (mensaje: string) 
       });
       const a = document.createElement('a');
       a.href = dataUrl;
-      a.download = `${capturaTitulo || 'mapa'}-${new Date().toLocaleDateString('es-AR').replace(/\//g, '-')}.png`;
+      a.download = `${capturaTitulo || 'mapa'}-${new Date().toLocaleDateString(etiquetaIntl()).replace(/\//g, '-')}.png`;
       a.click();
     } catch (e) {
       onErrorRef.current('No se pudo guardar la imagen. Usá el botón "Imprimir" y guardá como PDF.');

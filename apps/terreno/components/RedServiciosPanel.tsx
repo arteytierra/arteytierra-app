@@ -13,6 +13,7 @@
  * El caudal ya no se escribe a ojo: se arma con los artefactos que van a
  * colgar de la red y la app calcula cuánto tiene que circular por el caño.
  */
+import { formatearHasta } from '@arteytierra/i18n/numeros';
 import { useMemo, useState, useCallback, useEffect } from 'react';
 import {
   Droplet, Loader2, TriangleAlert, Gauge, Ruler, ArrowLeftRight, Zap,
@@ -590,7 +591,7 @@ function BloqueConjunto({ conjunto }: { conjunto: DemandaConjunto }) {
   const g = conjunto.grupos[0];
   if (!g) return null;
   const kv = g.kv;
-  const n3 = (v: number) => v.toLocaleString('es-AR', { maximumFractionDigits: 3 });
+  const n3 = (v: number) => formatearHasta(v, 3);
 
   return (
     <div className="space-y-1 border-t border-bone-200 pt-1.5">

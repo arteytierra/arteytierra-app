@@ -5,10 +5,12 @@
  * ETc = ETo·Kc → necesidad neta/bruta → caudal (nodo de consumo de la red B1),
  * diseño de goteo y calendario de riego según el agua útil del suelo.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState, useEffect } from 'react';
 import { Droplets, TriangleAlert, Gauge, CalendarClock } from 'lucide-react';
 import {
   calcularRiego, seriesClima, aguaUtilPorMetro, CULTIVOS, SISTEMAS,
+  AGUA_UTIL_ASUMIDA_MM_M,
   type ResultadoRiego, type RiegoResumen, type RiegoInputs,
 } from '@/lib/riego';
 import type { DatosClima } from '@/lib/clima';
@@ -62,7 +64,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
 
   const cultivo = CULTIVOS.find(c => c.id === cultivoId)!;
   const sistema = SISTEMAS.find(s => s.id === sistemaId)!;
-  const aguaUtil = datosSuelo ? aguaUtilPorMetro(datosSuelo) : 120;
+  const aguaUtil = datosSuelo ? aguaUtilPorMetro(datosSuelo) : AGUA_UTIL_ASUMIDA_MM_M;
 
   const res: ResultadoRiego | null = useMemo(() => {
     if (!datosClima) return null;
@@ -136,7 +138,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
         <Droplets className="w-3.5 h-3.5 shrink-0 text-moss-600" />
         {datosSuelo
           ? `Agua útil del suelo: ${aguaUtil} mm/m (de Suelo → agua útil 0–100 cm).`
-          : 'Agua útil asumida 120 mm/m. Cargá Suelo para afinar el turno de riego.'}
+          : `Agua útil asumida ${AGUA_UTIL_ASUMIDA_MM_M} mm/m. Cargá Suelo para afinar el turno de riego.`}
       </p>
 
       {res && (
@@ -146,7 +148,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
             <Stat label={`Pico (${res.mes_pico})`} value={`${res.neto_pico_mm_dia} mm/d`} color="moss" sub="necesidad neta de riego" icon="drop" />
             <Stat label="Caudal continuo" value={`${res.caudal_continuo_ls} L/s`} sub="nodo de consumo (red B1)" icon="gauge" />
             <Stat label={`Caudal en ${horas} h`} value={`${res.caudal_operativo_ls} L/s`} sub="si regás por turnos" icon="gauge" />
-            <Stat label="Volumen anual" value={`${res.volumen_anual_m3.toLocaleString('es-AR')} m³`} sub={`${res.neto_anual_mm} mm/año netos`} icon="drop" />
+            <Stat label="Volumen anual" value={`${formatearNumero(res.volumen_anual_m3)} m³`} sub={`${res.neto_anual_mm} mm/año netos`} icon="drop" />
           </div>
 
           {/* Turno de riego */}
@@ -165,8 +167,8 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
           {/* Diseño de emisores */}
           {res.n_emisores !== null && (
             <div className="grid grid-cols-3 gap-2">
-              <Stat label="Emisores" value={res.n_emisores.toLocaleString('es-AR')} sub={`${sistema.caudal_lh} L/h c/u`} />
-              <Stat label="Caudal sistema" value={`${((res.caudal_sistema_lh ?? 0) / 1000).toLocaleString('es-AR')} m³/h`} sub={`${(res.caudal_sistema_lh ?? 0).toLocaleString('es-AR')} L/h`} />
+              <Stat label="Emisores" value={formatearNumero(res.n_emisores)} sub={`${sistema.caudal_lh} L/h c/u`} />
+              <Stat label="Caudal sistema" value={`${formatearNumero((res.caudal_sistema_lh ?? 0) / 1000)} m³/h`} sub={`${formatearNumero(res.caudal_sistema_lh ?? 0)} L/h`} />
               <Stat label="Riego/día pico" value={res.horas_riego_dia !== null ? `${res.horas_riego_dia} h` : '—'} sub={res.tiempo_turno_h !== null ? `${res.tiempo_turno_h} h/turno` : undefined} />
             </div>
           )}
@@ -182,7 +184,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
                     <div className="h-full bg-moss-500 rounded-full" style={{ width: `${(m.volumen_m3 / maxVol) * 100}%` }} />
                   </div>
                   <span className="w-12 text-right font-mono text-ink-700/70">{m.neto_mm} mm</span>
-                  <span className="w-16 text-right font-mono text-ink-700/50">{m.volumen_m3.toLocaleString('es-AR')} m³</span>
+                  <span className="w-16 text-right font-mono text-ink-700/50">{formatearNumero(m.volumen_m3)} m³</span>
                 </div>
               ))}
             </div>

@@ -17,6 +17,7 @@
  * enterarse de qué pregunta estaba contestando.
  */
 
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import {
   ChevronDown, Droplets, Info, Plus, Trash2, TriangleAlert, Waves,
@@ -62,8 +63,8 @@ interface Props {
   onIrACaptacion?: () => void;
 }
 
-const n0 = (x: number) => Math.round(x).toLocaleString('es-AR');
-const n1 = (x: number) => (Math.round(x * 10) / 10).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const n0 = (x: number) => formatearNumero(Math.round(x));
+const n1 = (x: number) => formatearDecimales(Math.round(x * 10) / 10, 1);
 
 /** Los tipos agrupados, para que el selector no sea una lista de nueve. */
 const GRUPOS: ReadonlyArray<{ titulo: string; tipos: readonly TipoFuente[] }> = [

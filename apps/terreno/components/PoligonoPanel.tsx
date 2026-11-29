@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { Lock } from 'lucide-react';
 import type { MetricasPoligono } from '@/lib/geometria';
 import { formatearDistancia, formatearMetros, formatearHa } from '@/lib/geometria';
@@ -35,7 +36,7 @@ export function PoligonoPanel({ metricas, rumbosBloqueados = false, onDesbloquea
               repetía hectáreas con cuatro decimales y ahora eso es el renglón
               de arriba, así que repetirlo no diría nada. */}
           <p className="font-mono text-xs text-ink-700/60">
-            {`${Math.round(area_m2).toLocaleString('es-AR')} m²`}
+            {`${formatearNumero(Math.round(area_m2))} m²`}
           </p>
         </div>
         <div className="bg-white rounded-xl p-3 border border-bone-200">

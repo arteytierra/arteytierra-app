@@ -5,6 +5,7 @@
  * Muestra la composición de clases de uso/cobertura del predio y deriva el % de
  * vegetación, la banda de forraje medido de esas clases y una nota de CN.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useEffect } from 'react';
 import { Trees, TriangleAlert, Loader2, Sprout } from 'lucide-react';
 import { forrajePorCobertura, obtenerCobertura, resumirCobertura, type DatosCobertura, type CoberturaResumen } from '@/lib/cobertura';
@@ -101,7 +102,7 @@ export function CoberturaPanel({ mojones, datos, onDatos, onResumen }: Props) {
                 <p>
                   Forraje medido en clases de cobertura como las de este predio:{' '}
                   <span className="font-semibold">
-                    {forraje.kg_ms_ha_anio_min.toLocaleString('es-AR')} a {forraje.kg_ms_ha_anio_max.toLocaleString('es-AR')} kg MS/ha·año
+                    {formatearNumero(forraje.kg_ms_ha_anio_min)} a {formatearNumero(forraje.kg_ms_ha_anio_max)} kg MS/ha·año
                   </span>.
                 </p>
                 <p className="text-moss-700/75">

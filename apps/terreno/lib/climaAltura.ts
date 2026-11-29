@@ -76,6 +76,8 @@
  *    horquilla. https://glossary.ametsoc.org/wiki/Saturation-adiabatic_lapse_rate
  */
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+
 /**
  * Gradiente térmico vertical, en °C por kilómetro de altura.
  *
@@ -160,10 +162,10 @@ export function diagnosticarAltura(
   const signo   = delta_c > 0 ? '+' : '';
 
   const base =
-    `El predio está ${Math.abs(desnivel_m).toLocaleString('es-AR')} m más ${arriba ? 'arriba' : 'abajo'} `
-    + `que la celda de la que sale el dato climático (${Math.round(alturaCeldaM).toLocaleString('es-AR')} m), `
-    + `así que la temperatura se corrigió ${signo}${delta_c.toLocaleString('es-AR')} °C `
-    + `con el gradiente estándar de ${GRADIENTE_TERMICO_C_KM.toLocaleString('es-AR')} °C por kilómetro: `
+    `El predio está ${formatearNumero(Math.abs(desnivel_m))} m más ${arriba ? 'arriba' : 'abajo'} `
+    + `que la celda de la que sale el dato climático (${formatearNumero(Math.round(alturaCeldaM))} m), `
+    + `así que la temperatura se corrigió ${signo}${formatearNumero(delta_c)} °C `
+    + `con el gradiente estándar de ${formatearNumero(GRADIENTE_TERMICO_C_KM)} °C por kilómetro: `
     + `acá hace más ${masFrio ? 'frío' : 'calor'} que en el promedio de la celda.`;
 
   const aviso = confianza === 'gruesa'

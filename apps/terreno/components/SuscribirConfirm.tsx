@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState } from 'react';
 import { CreditCard, Wallet, Loader2, ArrowLeft } from 'lucide-react';
 import { ACEQUIA_PLANS, ACEQUIA_TRIAL_PLAN, acequiaPlanPrice } from '@arteytierra/config/acequia';
@@ -67,7 +68,7 @@ export function SuscribirConfirm({ plan, periodo, pagos, diasPrueba, fechaPrimer
           <div className="text-center pb-4 border-b border-bone-200">
             <p className="font-display text-3xl text-ink-950">USD {usd}<span className="text-base text-ink-700/50 font-sans">{sufijo}</span></p>
             {ars !== null && (
-              <p className="text-xs text-ink-700/60 mt-1">o AR$ {ars.toLocaleString('es-AR')}{sufijo} desde Argentina</p>
+              <p className="text-xs text-ink-700/60 mt-1">o AR$ {formatearNumero(ars)}{sufijo} desde Argentina</p>
             )}
             {diasPrueba > 0 && (
               <div className="mt-4 rounded-lg bg-moss-50 border border-moss-200 px-3 py-2 text-xs text-moss-900">

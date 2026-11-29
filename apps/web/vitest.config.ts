@@ -22,6 +22,7 @@ export default defineConfig({
       '@': here,
       '@arteytierra/ui': path.resolve(here, '../../packages/ui/src'),
       '@arteytierra/config': path.resolve(here, '../../packages/config/src'),
+      '@arteytierra/i18n': path.resolve(here, '../../packages/i18n/src'),
       '@arteytierra/types': path.resolve(here, '../../packages/types/src'),
     },
   },

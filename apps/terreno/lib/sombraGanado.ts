@@ -111,6 +111,7 @@
  * app va a mostrar dos sombras distintas para el mismo mediodía.
  */
 
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import type { MesDato } from './clima';
 import { MESES } from './clima';
 import { posicionSol, diaDelAnio } from './sombras';
@@ -423,14 +424,14 @@ export function sombraDelRodeo(rodeo: Rodeo): SombraRodeo {
       avisos.add(
         `Ojo con leer el número más alto como un techo: la tabla de diseño es, según su propia fuente, el ${Math.round(FRAC_PRACTICA * 100)} % del óptimo, ` +
         `y ese ${Math.round(FRAC_PRACTICA * 100)} % cierra en el extremo de abajo del óptimo (${OPTIMO_VACA_FT2[0]} × 0,75 = ${coh.piso_cierra ? SOMBRA_AEN99.find(f => f.id === 'vaca_carne')!.ft2[0] : '—'} pies²) y no en el de arriba, ` +
-        `donde daría ${coh.techo_esperado_ft2.toLocaleString('es-AR')} pies² y la tabla dice ${coh.techo_practico_ft2}. El techo de la tabla es el piso del óptimo.`,
+        `donde daría ${formatearNumero(coh.techo_esperado_ft2)} pies² y la tabla dice ${coh.techo_practico_ft2}. El techo de la tabla es el piso del óptimo.`,
       );
     }
     if (Math.abs(nrcs - az) > 0.5) {
       const alto = Math.max(nrcs, az), bajo = Math.min(nrcs, az);
       avisos.add(
-        `Las otras dos tablas no coinciden entre sí: ${r1(bajo).toLocaleString('es-AR')} m² contra ${r1(alto).toLocaleString('es-AR')} m² ` +
-        `(un factor ${(alto / Math.max(bajo, 0.001)).toLocaleString('es-AR', { maximumFractionDigits: 2 })}), y las dos se presentan como mínimo.`,
+        `Las otras dos tablas no coinciden entre sí: ${formatearNumero(r1(bajo))} m² contra ${formatearNumero(r1(alto))} m² ` +
+        `(un factor ${formatearHasta(alto / Math.max(bajo, 0.001), 2)}), y las dos se presentan como mínimo.`,
       );
     }
     avisos.add(
@@ -494,7 +495,7 @@ export function estructurasPortatiles(area_m2: readonly [number, number]): Estru
     unidad_nrcs_m2: r1(uN),
     n_nrcs: [cuenta(area_m2[0], uN), cuenta(area_m2[1], uN)],
     advertencias: [
-      `Los dos topes de unidad portátil que publican las fuentes difieren ${(uN / uA).toLocaleString('es-AR', { maximumFractionDigits: 2 })} veces: ` +
+      `Los dos topes de unidad portátil que publican las fuentes difieren ${formatearHasta(uN / uA, 2)} veces: ` +
       `${PORTATIL_AEN99_PIE[0]} × ${PORTATIL_AEN99_PIE[1]} pies por manejo (lo que se puede mover) y ` +
       `${PORTATIL_NRCS_PIE[0]} × ${PORTATIL_NRCS_PIE[1]} pies por estructura (lo que resiste el marco).`,
       `La tela tiene que cortar al menos el ${CORTE_LUZ_MIN_PCT} % de la luz, y la estructura portátil se mueve de lugar cada tanto: si se queda, abajo no hay más pasto y hay barro.`,

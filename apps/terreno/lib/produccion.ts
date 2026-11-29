@@ -5,6 +5,7 @@
  * 7.5 Cortinas rompevientos
  * Todos los valores son orientativos — no reemplazan asesoramiento agronómico.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import type { MesDato } from './clima';
 import { MESES } from './clima';
 import { CULTIVOS_KC, type CultivoKc } from './calendario';
@@ -589,8 +590,8 @@ export function forrajeDeCobertura(f: ForrajeDeCobertura): ForrajeDelPredio | nu
     fuente: `${f.sitios} ${f.sitios === 1 ? 'sitio medido' : 'sitios medidos'} con la misma clase de `
       + 'cobertura (ESA WorldCover), de `lib/forrajeMedido.ts`',
     pct_con_fuente: f.pct_con_fuente,
-    nota: `La banda medida de esta cobertura va de ${f.kg_ms_ha_anio_min.toLocaleString('es-AR')} a `
-      + `${f.kg_ms_ha_anio_max.toLocaleString('es-AR')} kg MS/ha·año sobre el `
+    nota: `La banda medida de esta cobertura va de ${formatearNumero(f.kg_ms_ha_anio_min)} a `
+      + `${formatearNumero(f.kg_ms_ha_anio_max)} kg MS/ha·año sobre el `
       + `${f.pct_con_fuente} % del predio. La carga se calcula con el extremo BAJO: adentro de la `
       + 'banda falta resolver un factor que la clase de cobertura no ve, y en una carga animal '
       + 'equivocarse para arriba es sobrecargar el campo.',

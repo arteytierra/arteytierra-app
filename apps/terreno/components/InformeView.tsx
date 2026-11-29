@@ -1,9 +1,11 @@
 'use client';
 
+import { formatearFechaLarga } from '@arteytierra/i18n/fechas';
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { FileDown, ArrowLeft, Lock } from 'lucide-react';
 import type { InformeData } from '@/lib/informe';
 import { ACEQUIA_APP_HOST } from '@/lib/sitio';
-import { calcularMetricas, formatearDistancia, formatearMetros, formatearHa, numeroAR, type MetricasPoligono } from '@/lib/geometria';
+import { calcularMetricas, formatearDistancia, formatearMetros, formatearHa, numeroConDecimales, type MetricasPoligono } from '@/lib/geometria';
 import { contrastarPrecip, DIF_PRECIP_SIGNIFICATIVA_PCT } from '@/lib/balanceHidrico';
 import { MESES, centroide } from '@/lib/clima';
 import { textoKoppen } from '@/lib/koppenTexto';
@@ -145,9 +147,7 @@ export function InformeView({ datos, compartido = false }: Props) {
 
   const fechaLarga = (() => {
     try {
-      return new Date(datos.fecha).toLocaleDateString('es-AR', {
-        day: 'numeric', month: 'long', year: 'numeric',
-      });
+      return formatearFechaLarga(datos.fecha);
     } catch { return datos.fecha; }
   })();
 
@@ -279,7 +279,7 @@ export function InformeView({ datos, compartido = false }: Props) {
             <>
               {metricas && (
                 <div className="grid grid-cols-3 gap-4 mb-4">
-                  <StatBlock label="Área" value={formatearHa(metricas.area_ha)} sub={`${Math.round(metricas.area_m2).toLocaleString('es-AR')} m²`} />
+                  <StatBlock label="Área" value={formatearHa(metricas.area_ha)} sub={`${formatearNumero(Math.round(metricas.area_m2))} m²`} />
                   <StatBlock label="Perímetro" value={formatearDistancia(metricas.perimetro_m)} sub={formatearMetros(metricas.perimetro_m)} />
                   <StatBlock label="Mojones" value={`${datos.mojones.length}`} sub="vértices" />
                 </div>
@@ -624,7 +624,7 @@ export function InformeView({ datos, compartido = false }: Props) {
               {censoPueblos.departamento && (
                 <p className="text-sm text-ink-700/80">
                   En {censoPueblos.departamento.departamento}, {censoPueblos.provincia.provincia}:{' '}
-                  {censoPueblos.departamento.indigena.toLocaleString('es-AR')} personas se reconocen
+                  {formatearNumero(censoPueblos.departamento.indigena)} personas se reconocen
                   indígenas o descendientes de pueblos originarios, el{' '}
                   {porcentaje(censoPueblos.departamento.indigena, censoPueblos.departamento.poblacion)}% de
                   la población en viviendas particulares.
@@ -632,17 +632,17 @@ export function InformeView({ datos, compartido = false }: Props) {
               )}
               <p className="text-sm text-ink-700/80 mt-1">
                 En toda la provincia de {censoPueblos.provincia.provincia}:{' '}
-                {censoPueblos.provincia.indigena.toLocaleString('es-AR')} personas, el{' '}
+                {formatearNumero(censoPueblos.provincia.indigena)} personas, el{' '}
                 {porcentaje(censoPueblos.provincia.indigena, censoPueblos.provincia.poblacion)}% de
                 la población en viviendas particulares, contra{' '}
                 {porcentaje(CENSO_PAIS.indigena, CENSO_PAIS.poblacion)}% en todo el país.
               </p>
               <p className="text-sm text-ink-700/80 mt-1">
                 Pueblos con más población declarada:{' '}
-                {censoLista.visibles.map(p => `${p.pueblo} (${p.personas.toLocaleString('es-AR')})`).join(', ')}
+                {censoLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', ')}
                 {censoLista.resto.pueblos > 0 && `, y ${censoLista.resto.pueblos} pueblos más`}.{' '}
                 {censoPueblos.provincia.sinInformacion > 0 && (
-                  <>Otras {censoPueblos.provincia.sinInformacion.toLocaleString('es-AR')} personas no
+                  <>Otras {formatearNumero(censoPueblos.provincia.sinInformacion)} personas no
                   declararon a qué pueblo pertenecen.</>
                 )}
               </p>
@@ -660,15 +660,15 @@ export function InformeView({ datos, compartido = false }: Props) {
               {censoCl.comuna ? (
                 <p className="text-sm text-ink-700/80">
                   En la comuna de {censoCl.comuna.comuna}, {censoCl.region.region}:{' '}
-                  {censoCl.comuna.indigena.toLocaleString('es-AR')} personas son o se consideran
+                  {formatearNumero(censoCl.comuna.indigena)} personas son o se consideran
                   pertenecientes a un pueblo indígena u originario, el{' '}
                   {porcentaje(censoCl.comuna.indigena, censoCl.comuna.poblacion)}% de
-                  las {censoCl.comuna.poblacion.toLocaleString('es-AR')} censadas ahí.
+                  las {formatearNumero(censoCl.comuna.poblacion)} censadas ahí.
                 </p>
               ) : censoCl.provincia && (
                 <p className="text-sm text-ink-700/80">
                   En la provincia de {censoCl.provincia.provincia}, {censoCl.region.region}:{' '}
-                  {censoCl.provincia.indigena.toLocaleString('es-AR')} personas, el{' '}
+                  {formatearNumero(censoCl.provincia.indigena)} personas, el{' '}
                   {porcentaje(censoCl.provincia.indigena, censoCl.provincia.poblacion)}% de la
                   población censada en sus {censoCl.provincia.comunas} comunas. La comuna exacta no
                   se pudo determinar.
@@ -676,15 +676,15 @@ export function InformeView({ datos, compartido = false }: Props) {
               )}
               <p className="text-sm text-ink-700/80 mt-1">
                 En toda la región {censoCl.region.region}:{' '}
-                {censoCl.region.indigena.toLocaleString('es-AR')} personas, el{' '}
+                {formatearNumero(censoCl.region.indigena)} personas, el{' '}
                 {porcentaje(censoCl.region.indigena, censoCl.region.poblacion)}% de la población
                 censada, contra {PORCENTAJE_PAIS_CL}% en todo Chile.
               </p>
               <p className="text-sm text-ink-700/80 mt-1">
                 Pueblos con más población declarada:{' '}
-                {censoClLista.visibles.map(p => `${p.pueblo} (${p.personas.toLocaleString('es-AR')})`).join(', ')}.{' '}
+                {censoClLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', ')}.{' '}
                 {censoCl.region.otroPueblo > 0 && (
-                  <>Otras {censoCl.region.otroPueblo.toLocaleString('es-AR')} personas marcaron «otro
+                  <>Otras {formatearNumero(censoCl.region.otroPueblo)} personas marcaron «otro
                   pueblo»: la lista del censo chileno es cerrada, son las {CENSO_CL_PAIS.pueblos}{' '}
                   alternativas reconocidas por la ley 19.253 y sus modificaciones.</>
                 )}
@@ -708,7 +708,7 @@ export function InformeView({ datos, compartido = false }: Props) {
                 El operativo del IV Censo Indígena 2022 no relevó comunidades
                 en {censoPy.departamento}: salió a censar catorce de los diecisiete departamentos
                 del país, más Asunción. Eso dice adónde fue el operativo, no que no haya gente. Las{' '}
-                {CENSO_PY_PAIS.porCarnet.toLocaleString('es-AR')} personas que el Censo Nacional
+                {formatearNumero(CENSO_PY_PAIS.porCarnet)} personas que el Censo Nacional
                 contó aparte, por declarar que tienen carnet indígena, no están abiertas por
                 departamento en ningún cuadro.
               </p>
@@ -720,7 +720,7 @@ export function InformeView({ datos, compartido = false }: Props) {
                 <>
                   <p className="text-sm text-ink-700/80">
                     En el distrito de {censoPy.distrito.distrito}, {censoPy.departamento.departamento}:{' '}
-                    {censoPy.distrito.censadas.toLocaleString('es-AR')} personas censadas
+                    {formatearNumero(censoPy.distrito.censadas)} personas censadas
                     en {censoPy.distrito.localidades.length === 1
                       ? 'una comunidad, aldea, barrio o núcleo de familias'
                       : `${censoPy.distrito.localidades.length} comunidades, aldeas, barrios o núcleos de familias`}.
@@ -728,10 +728,10 @@ export function InformeView({ datos, compartido = false }: Props) {
                   <p className="text-sm text-ink-700/80 mt-1">
                     {censoPyLocalidades.visibles.map(l => {
                       const { pueblos } = pueblosDeLocalidadPy(l);
-                      return `${l.nombre} (${l.censadas.toLocaleString('es-AR')} personas: ${pueblos.join(', ')})`;
+                      return `${l.nombre} (${formatearNumero(l.censadas)} personas: ${pueblos.join(', ')})`;
                     }).join('; ')}
                     {censoPyLocalidades.resto.localidades > 0
-                      && `; y ${censoPyLocalidades.resto.localidades} más, con ${censoPyLocalidades.resto.personas.toLocaleString('es-AR')} personas entre todas`}.
+                      && `; y ${censoPyLocalidades.resto.localidades} más, con ${formatearNumero(censoPyLocalidades.resto.personas)} personas entre todas`}.
                   </p>
                 </>
               ) : (
@@ -741,16 +741,16 @@ export function InformeView({ datos, compartido = false }: Props) {
               )}
               <p className="text-sm text-ink-700/80 mt-1">
                 En todo {censoPy.departamento.departamento}:{' '}
-                {censoPy.departamento.indigena.toLocaleString('es-AR')} personas indígenas
+                {formatearNumero(censoPy.departamento.indigena)} personas indígenas
                 en {censoPy.departamento.distritos.length} distritos.
                 {censoPy.departamento.noIndigena > 0 && (
-                  <> Otras {censoPy.departamento.noIndigena.toLocaleString('es-AR')} personas viven
+                  <> Otras {formatearNumero(censoPy.departamento.noIndigena)} personas viven
                   en esas mismas comunidades y el censo las cuenta como no indígenas.</>
                 )}
               </p>
               <p className="text-sm text-ink-700/80 mt-1">
                 Pueblos con más población censada:{' '}
-                {censoPyLista.visibles.map(p => `${p.pueblo} (${p.personas.toLocaleString('es-AR')})`).join(', ')}
+                {censoPyLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', ')}
                 {censoPyLista.resto.pueblos > 0 && `, y ${censoPyLista.resto.pueblos} pueblos más`}. Los
                 nombres con barra son un pueblo y no dos: el INE conserva las dos formas porque el
                 pueblo se cambió el nombre y no quiere perder la comparación con los censos
@@ -761,10 +761,10 @@ export function InformeView({ datos, compartido = false }: Props) {
                 desde el 9 de noviembre de 2022, durante quince días. No se publica porcentaje por
                 departamento a propósito: este censo es un operativo aparte del censo nacional, así
                 que el único denominador disponible mediría otra cosa que el numerador. El total
-                oficial del país es {CENSO_PY_PAIS.total.toLocaleString('es-AR')} personas
-                —el {PORCENTAJE_PAIS_PY}% de {CENSO_PY_PAIS.poblacionPais.toLocaleString('es-AR')}—,
-                que suma {CENSO_PY_PAIS.operativo.toLocaleString('es-AR')} del operativo indígena
-                y {CENSO_PY_PAIS.porCarnet.toLocaleString('es-AR')} captadas por el Censo Nacional
+                oficial del país es {formatearNumero(CENSO_PY_PAIS.total)} personas
+                —el {PORCENTAJE_PAIS_PY}% de {formatearNumero(CENSO_PY_PAIS.poblacionPais)}—,
+                que suma {formatearNumero(CENSO_PY_PAIS.operativo)} del operativo indígena
+                y {formatearNumero(CENSO_PY_PAIS.porCarnet)} captadas por el Censo Nacional
                 por tenencia de carnet, que ningún cuadro abre por departamento. El censo cuenta
                 personas donde viven, no territorio. La segunda fuente —el{' '}
                 {REGISTRO_PY_FALTANTE.organismo}— no está incluida: {REGISTRO_PY_FALTANTE.motivo}.
@@ -778,21 +778,21 @@ export function InformeView({ datos, compartido = false }: Props) {
               <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Población indígena u originaria (Censo 2017, Perú)</p>
               <p className="text-sm text-ink-700/80">
                 En {censoPe.departamento.departamento}:{' '}
-                {censoPe.departamento.indigena.toLocaleString('es-AR')} personas se declararon
+                {formatearNumero(censoPe.departamento.indigena)} personas se declararon
                 indígenas u originarias, el{' '}
                 {porcentaje(censoPe.departamento.indigena, censoPe.departamento.censada12)}% de
-                las {censoPe.departamento.censada12.toLocaleString('es-AR')} censadas de 12 y más
+                las {formatearNumero(censoPe.departamento.censada12)} censadas de 12 y más
                 años, contra {PORCENTAJE_PAIS_PE}% en todo el Perú. De los Andes{' '}
-                {censoPe.departamento.andes.toLocaleString('es-AR')} y de la Amazonía{' '}
-                {censoPe.departamento.amazonia.toLocaleString('es-AR')}; el INEI las publica
+                {formatearNumero(censoPe.departamento.andes)} y de la Amazonía{' '}
+                {formatearNumero(censoPe.departamento.amazonia)}; el INEI las publica
                 separadas y el total es esa suma.
               </p>
               {lenguasPe.originarias.length > 0 && (
                 <p className="text-sm text-ink-700/80 mt-1">
                   Lengua materna de esa población:{' '}
-                  {lenguasPe.originarias.map(l => `${l.lengua} (${l.personas.toLocaleString('es-AR')})`).join(', ')}
+                  {lenguasPe.originarias.map(l => `${l.lengua} (${formatearNumero(l.personas)})`).join(', ')}
                   {lenguasPe.castellano > 0
-                    && `, y castellano ${lenguasPe.castellano.toLocaleString('es-AR')}`}. La lengua
+                    && `, y castellano ${formatearNumero(lenguasPe.castellano)}`}. La lengua
                   materna no es el pueblo: es la que se aprendió en la niñez.
                 </p>
               )}
@@ -800,8 +800,8 @@ export function InformeView({ datos, compartido = false }: Props) {
                 Fuente: {FUENTE_CENSO_2017_PE.label} · {FUENTE_CENSO_2017_PE.licencia}. Momento
                 censal del 22 de octubre de 2017. El universo son las personas de 12 y más años,
                 que es a quienes se les hizo la pregunta: en todo el país{' '}
-                {CENSO_PE_PAIS.indigena.toLocaleString('es-AR')} de{' '}
-                {CENSO_PE_PAIS.censada12.toLocaleString('es-AR')}. La respuesta es departamental
+                {formatearNumero(CENSO_PE_PAIS.indigena)} de{' '}
+                {formatearNumero(CENSO_PE_PAIS.censada12)}. La respuesta es departamental
                 porque los anexos del INEI no bajan a provincia ni a distrito, y el censo no
                 publica un conteo comparable para cada uno de los 55 pueblos que reconoce el
                 Ministerio de Cultura. La segunda fuente —la {REGISTRO_PE_FALTANTE.organismo}— no
@@ -819,11 +819,11 @@ export function InformeView({ datos, compartido = false }: Props) {
               {censoBr.estado === 'con_censo' ? (
                 <p className="text-sm text-ink-700/80">
                   En {censoBr.municipio.municipio} ({censoBr.uf.sigla}):{' '}
-                  {censoBr.municipio.indigena.toLocaleString('es-AR')} personas indígenas sobre{' '}
-                  {censoBr.municipio.poblacion.toLocaleString('es-AR')} habitantes, el{' '}
+                  {formatearNumero(censoBr.municipio.indigena)} personas indígenas sobre{' '}
+                  {formatearNumero(censoBr.municipio.poblacion)} habitantes, el{' '}
                   {porcentaje(censoBr.municipio.indigena, censoBr.municipio.poblacion)}%. En todo{' '}
-                  {censoBr.uf.estado} son {censoBr.uf.indigena.toLocaleString('es-AR')} sobre{' '}
-                  {censoBr.uf.poblacion.toLocaleString('es-AR')} —el{' '}
+                  {censoBr.uf.estado} son {formatearNumero(censoBr.uf.indigena)} sobre{' '}
+                  {formatearNumero(censoBr.uf.poblacion)} —el{' '}
                   {porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion)}%—, contra{' '}
                   {PORCENTAJE_PAIS_BR}% en todo Brasil. El municipio brasileño incluye la ciudad y
                   toda su zona rural, así que es la escala que le corresponde a un campo.
@@ -831,8 +831,8 @@ export function InformeView({ datos, compartido = false }: Props) {
               ) : (
                 <p className="text-sm text-ink-700/80">
                   En {censoBr.uf.estado} ({censoBr.uf.sigla}):{' '}
-                  {censoBr.uf.indigena.toLocaleString('es-AR')} personas indígenas sobre{' '}
-                  {censoBr.uf.poblacion.toLocaleString('es-AR')} habitantes, el{' '}
+                  {formatearNumero(censoBr.uf.indigena)} personas indígenas sobre{' '}
+                  {formatearNumero(censoBr.uf.poblacion)} habitantes, el{' '}
                   {porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion)}%, contra{' '}
                   {PORCENTAJE_PAIS_BR}% en todo Brasil. <strong>Este dato es del estado entero y
                   no del municipio</strong>
@@ -847,13 +847,13 @@ export function InformeView({ datos, compartido = false }: Props) {
               )}
               <p className="text-[10px] text-ink-700/50 mt-1.5">
                 Fuente: {FUENTE_CENSO_2022_BR.label} · {FUENTE_CENSO_2022_BR.licencia}. En todo el
-                país son {CENSO_BR_PAIS.indigena.toLocaleString('es-AR')} personas sobre{' '}
-                {CENSO_BR_PAIS.poblacion.toLocaleString('es-AR')} habitantes, en{' '}
-                {CENSO_BR_PAIS.municipios.toLocaleString('es-AR')} municipios —
-                {CENSO_BR_PAIS.municipiosSinIndigenas.toLocaleString('es-AR')} de ellos sin ninguna
+                país son {formatearNumero(CENSO_BR_PAIS.indigena)} personas sobre{' '}
+                {formatearNumero(CENSO_BR_PAIS.poblacion)} habitantes, en{' '}
+                {formatearNumero(CENSO_BR_PAIS.municipios)} municipios —
+                {formatearNumero(CENSO_BR_PAIS.municipiosSinIndigenas)} de ellos sin ninguna
                 persona indígena censada—. El total combina dos preguntas:{' '}
-                {CENSO_BR_PAIS.corRaca.toLocaleString('es-AR')} declararon «cor ou raça indígena» y{' '}
-                {CENSO_BR_PAIS.seConsidera.toLocaleString('es-AR')} no la declararon pero dijeron
+                {formatearNumero(CENSO_BR_PAIS.corRaca)} declararon «cor ou raça indígena» y{' '}
+                {formatearNumero(CENSO_BR_PAIS.seConsidera)} no la declararon pero dijeron
                 considerarse indígenas, pregunta que sólo se hizo dentro de tierras y localidades
                 indígenas. Las tierras indígenas no están incluidas: las publica la{' '}
                 {REGISTRO_BR_FALTANTE.organismo} y {REGISTRO_BR_FALTANTE.motivo}.
@@ -872,23 +872,23 @@ export function InformeView({ datos, compartido = false }: Props) {
               {censoMx.estado === 'con_censo' ? (
                 <p className="text-sm text-ink-700/80">
                   En {censoMx.municipio.municipio} ({censoMx.entidad.entidad}):{' '}
-                  {censoMx.municipio.hablantes.toLocaleString('es-AR')} personas de 3 años y más
+                  {formatearNumero(censoMx.municipio.hablantes)} personas de 3 años y más
                   hablan una lengua indígena, sobre{' '}
-                  {censoMx.municipio.tresYMas.toLocaleString('es-AR')} de esa edad en el municipio,
+                  {formatearNumero(censoMx.municipio.tresYMas)} de esa edad en el municipio,
                   el {porcentaje(censoMx.municipio.hablantes, censoMx.municipio.tresYMas)}%
                   {censoMx.municipio.monolingues > 0
                     ? <>, y de ésas{' '}
-                        {censoMx.municipio.monolingues.toLocaleString('es-AR')} no hablan español</>
+                        {formatearNumero(censoMx.municipio.monolingues)} no hablan español</>
                     : null}
                   . En todo {censoMx.entidad.entidad} son{' '}
-                  {censoMx.entidad.hablantes.toLocaleString('es-AR')} —el{' '}
+                  {formatearNumero(censoMx.entidad.hablantes)} —el{' '}
                   {porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas)}%—, contra{' '}
                   {PORCENTAJE_PAIS_MX}% en todo México.
                 </p>
               ) : censoMx.estado === 'municipio_ambiguo' ? (
                 <p className="text-sm text-ink-700/80">
                   En {censoMx.entidad.entidad}:{' '}
-                  {censoMx.entidad.hablantes.toLocaleString('es-AR')} personas de 3 años y más
+                  {formatearNumero(censoMx.entidad.hablantes)} personas de 3 años y más
                   hablan una lengua indígena, el{' '}
                   {porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas)}%, contra{' '}
                   {PORCENTAJE_PAIS_MX}% en todo México. <strong>Este dato es de la entidad entera y
@@ -900,9 +900,9 @@ export function InformeView({ datos, compartido = false }: Props) {
               ) : (
                 <p className="text-sm text-ink-700/80">
                   En {censoMx.entidad.entidad}:{' '}
-                  {censoMx.entidad.hablantes.toLocaleString('es-AR')} personas de 3 años y más
+                  {formatearNumero(censoMx.entidad.hablantes)} personas de 3 años y más
                   hablan una lengua indígena, sobre{' '}
-                  {censoMx.entidad.tresYMas.toLocaleString('es-AR')} de esa edad, el{' '}
+                  {formatearNumero(censoMx.entidad.tresYMas)} de esa edad, el{' '}
                   {porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas)}%, contra{' '}
                   {PORCENTAJE_PAIS_MX}% en todo México. <strong>Este dato es de la entidad entera y
                   no del municipio</strong>
@@ -918,7 +918,7 @@ export function InformeView({ datos, compartido = false }: Props) {
               <p className="text-sm text-ink-700/80 mt-1.5">
                 <strong>Esto cuenta lengua, no identidad, y la diferencia es grande.</strong> El
                 censo le preguntó a toda la población si habla una lengua indígena:{' '}
-                {CENSO_MX_PAIS.hablantes.toLocaleString('es-AR')} personas en el país. La pregunta
+                {formatearNumero(CENSO_MX_PAIS.hablantes)} personas en el país. La pregunta
                 por considerarse indígena se hizo en el cuestionario ampliado, que es una muestra, y
                 da alrededor de {AUTOADSCRIPCION_MX.aproximado}, cerca de tres veces más. Esa cifra
                 no se puede repartir por municipio porque el INEGI la publica redondeada, así que el
@@ -926,12 +926,12 @@ export function InformeView({ datos, compartido = false }: Props) {
               </p>
               <p className="text-[10px] text-ink-700/50 mt-1.5">
                 {FUENTE_CENSO_2020_MX.atribucion} · {FUENTE_CENSO_2020_MX.licencia}. En todo el país
-                son {CENSO_MX_PAIS.hablantes.toLocaleString('es-AR')} personas sobre{' '}
-                {CENSO_MX_PAIS.tresYMas.toLocaleString('es-AR')} de 3 años y más, en{' '}
-                {CENSO_MX_PAIS.municipios.toLocaleString('es-AR')} municipios —
+                son {formatearNumero(CENSO_MX_PAIS.hablantes)} personas sobre{' '}
+                {formatearNumero(CENSO_MX_PAIS.tresYMas)} de 3 años y más, en{' '}
+                {formatearNumero(CENSO_MX_PAIS.municipios)} municipios —
                 {CENSO_MX_PAIS.municipiosSinHablantes} de ellos sin ningún hablante—.{' '}
                 {FUENTE_CENSO_2020_MX.transformacion}. Aparte, y sin sumarse,{' '}
-                {CENSO_MX_PAIS.afro.toLocaleString('es-AR')} personas del país se consideran
+                {formatearNumero(CENSO_MX_PAIS.afro)} personas del país se consideran
                 afromexicanas. El censo no desagrega por pueblo: la lista de los 71 pueblos la
                 publica el {REGISTRO_MX_FALTANTE.organismo} y {REGISTRO_MX_FALTANTE.motivo}.
               </p>
@@ -954,11 +954,11 @@ export function InformeView({ datos, compartido = false }: Props) {
                   Pueblo de pertenencia (Censo 2018, Guatemala)
                 </p>
                 <p className="text-sm text-ink-700/80">
-                  En {donde}, sobre {t.poblacion.toLocaleString('es-AR')} personas censadas:{' '}
-                  {t.maya.toLocaleString('es-AR')} del pueblo Maya —el{' '}
+                  En {donde}, sobre {formatearNumero(t.poblacion)} personas censadas:{' '}
+                  {formatearNumero(t.maya)} del pueblo Maya —el{' '}
                   {porcentaje(t.maya, t.poblacion)}%, contra {PORCENTAJES_PAIS_GT.maya}% en todo
-                  el país—, {t.xinka.toLocaleString('es-AR')} Xinka y{' '}
-                  {t.garifuna.toLocaleString('es-AR')} Garífuna.
+                  el país—, {formatearNumero(t.xinka)} Xinka y{' '}
+                  {formatearNumero(t.garifuna)} Garífuna.
                   {censoGt.estado === 'con_departamento' && <>
                     {' '}<strong>Este dato es del departamento entero y no del municipio</strong>
                     {censoGt.municipioBuscado
@@ -975,8 +975,8 @@ export function InformeView({ datos, compartido = false }: Props) {
                   {top.length > 0 && <>
                     {' '}Dentro del pueblo Maya, las comunidades lingüísticas más numerosas de{' '}
                     {censoGt.estado === 'con_censo' ? censoGt.municipio.municipio : depto.departamento}{' '}
-                    son {top.map(([n, p]) => `${n} (${p.toLocaleString('es-AR')})`).join(', ')}.
-                    Son una subdivisión de esos {t.maya.toLocaleString('es-AR')} mayas y suman
+                    son {top.map(([n, p]) => `${n} (${formatearNumero(p)})`).join(', ')}.
+                    Son una subdivisión de esos {formatearNumero(t.maya)} mayas y suman
                     exactamente ese número: no se agregan.
                   </>}
                 </p>
@@ -987,14 +987,14 @@ export function InformeView({ datos, compartido = false }: Props) {
                     <p className="text-sm text-ink-700/80 mt-1.5">
                       Los municipios con más población {ROTULO_PUEBLO_GT[mayor]} de{' '}
                       {depto.departamento} son{' '}
-                      {otros.map(m => `${m.municipio} (${m[mayor].toLocaleString('es-AR')})`).join(', ')}.
+                      {otros.map(m => `${m.municipio} (${formatearNumero(m[mayor])})`).join(', ')}.
                     </p>
                   ) : null;
                 })()}
                 <p className="text-[10px] text-ink-700/50 mt-1.5">
                   {FUENTE_CENSO_2018_GT.atribucion} · {FUENTE_CENSO_2018_GT.licencia}. La pregunta
                   por pueblo de pertenencia se le hizo a toda la población censada
-                  —{CENSO_GT_PAIS.poblacion.toLocaleString('es-AR')} personas en{' '}
+                  —{formatearNumero(CENSO_GT_PAIS.poblacion)} personas en{' '}
                   {CENSO_GT_PAIS.municipios} municipios— y las categorías del cuadro suman
                   exactamente ese total: no hay «no declarado», así que el porcentaje es directo.
                   El censo baja hasta lugar poblado y trae el centroide de cada uno; eso no se usa,
@@ -1015,18 +1015,18 @@ export function InformeView({ datos, compartido = false }: Props) {
               </p>
               <p className="text-sm text-ink-700/80">
                 {paisNac.total !== null ? <>
-                  En todo {paisNac.pais} son {paisNac.total.toLocaleString('es-AR')} personas
+                  En todo {paisNac.pais} son {formatearNumero(paisNac.total)} personas
                   {(() => {
                     const pct = porcentajeNacional(paisNac);
                     if (!pct) return '';
                     return paisNac.base !== null
-                      ? `, el ${pct}% de ${paisNac.base.toLocaleString('es-AR')} ${paisNac.baseDice}`
+                      ? `, el ${pct}% de ${formatearNumero(paisNac.base)} ${paisNac.baseDice}`
                       : `, el ${pct}% segun ${paisNac.organismoSigla}`;
                   })()}
                   , en respuesta a «{paisNac.pregunta}».
                 </> : <>
                   En todo {paisNac.pais}, el {paisNac.porcentajePublicado}% de las{' '}
-                  {paisNac.base?.toLocaleString('es-AR')} {paisNac.baseDice} contestó que sí a
+                  {paisNac.base === null ? null : formatearNumero(paisNac.base)} {paisNac.baseDice} contestó que sí a
                   «{paisNac.pregunta}». {paisNac.organismoSigla} no publica un total de personas y
                   acá no se calcula uno.
                 </>}{' '}
@@ -1042,7 +1042,7 @@ export function InformeView({ datos, compartido = false }: Props) {
                 Fuente: {paisNac.fuente.label} · {paisNac.organismo} ({paisNac.organismoSigla}).{' '}
                 {paisNac.licencia}.
                 {paisNac.desglose.length > 0 && <> Desglose que publica la fuente:{' '}
-                  {paisNac.desglose.map(d => `${d.etiqueta} ${d.personas.toLocaleString('es-AR')}`).join(' · ')}.</>}
+                  {paisNac.desglose.map(d => `${d.etiqueta} ${formatearNumero(d.personas)}`).join(' · ')}.</>}
                 {paisNac.atribucionExigida && <> {paisNac.atribucionExigida}</>}
               </p>
               </>}
@@ -1108,9 +1108,9 @@ export function InformeView({ datos, compartido = false }: Props) {
         {datos.entorno && (
           <Section numero={sec.entorno!} titulo="Contexto vivo (biodiversidad y entorno)">
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label="Registros GBIF" value={datos.entorno.total_bio.toLocaleString('es-AR')} sub={`en ${datos.entorno.radio_km} km`} />
-              <StatBlock label="Fauna" value={datos.entorno.fauna.toLocaleString('es-AR')} sub="registros" />
-              <StatBlock label="Flora" value={datos.entorno.flora.toLocaleString('es-AR')} sub="registros" />
+              <StatBlock label="Registros GBIF" value={formatearNumero(datos.entorno.total_bio)} sub={`en ${datos.entorno.radio_km} km`} />
+              <StatBlock label="Fauna" value={formatearNumero(datos.entorno.fauna)} sub="registros" />
+              <StatBlock label="Flora" value={formatearNumero(datos.entorno.flora)} sub="registros" />
               <StatBlock label="Amenazadas" value={String(datos.entorno.amenazadas)} sub="registros IUCN" />
             </div>
             {datos.entorno.ubicacion && (
@@ -1119,7 +1119,7 @@ export function InformeView({ datos, compartido = false }: Props) {
             {datos.entorno.especies_top.length > 0 && (
               <Table
                 head={['Especie más observada', 'Registros']}
-                rows={datos.entorno.especies_top.map(e => [e.nombre, e.obs.toLocaleString('es-AR')])}
+                rows={datos.entorno.especies_top.map(e => [e.nombre, formatearNumero(e.obs)])}
                 colAlign={['left', 'right']}
               />
             )}
@@ -1195,7 +1195,7 @@ export function InformeView({ datos, compartido = false }: Props) {
                 a 30,8 %. */}
             {datos.topo.base === 'grilla_densa' ? (
               <p className="text-xs text-ink-700/60 mb-4">
-                Medido sobre {(datos.topo.celdas_densas ?? 0).toLocaleString('es-AR')} celdas del
+                Medido sobre {formatearNumero(datos.topo.celdas_densas ?? 0)} celdas del
                 modelo de elevación que caen adentro del perímetro —el mismo relieve con el que se
                 trazan las curvas de nivel—.
               </p>
@@ -1271,14 +1271,14 @@ export function InformeView({ datos, compartido = false }: Props) {
 
             {/* Resultados anuales */}
             <div className="grid grid-cols-4 gap-3 mt-4 mb-4">
-              <StatBlock label="Captación anual" value={`${datos.captacion.resultado.captacion_anual_m3.toFixed(1)} m³`} sub={`${datos.captacion.resultado.captacion_anual_litros.toLocaleString('es-AR')} L`} />
+              <StatBlock label="Captación anual" value={`${datos.captacion.resultado.captacion_anual_m3.toFixed(1)} m³`} sub={`${formatearNumero(datos.captacion.resultado.captacion_anual_litros)} L`} />
               <StatBlock label="Consumo anual" value={`${datos.captacion.resultado.consumo_anual_m3.toFixed(1)} m³`} sub="estimado" />
               <StatBlock label="Balance anual" value={`${datos.captacion.resultado.balance_anual_m3 > 0 ? '+' : ''}${datos.captacion.resultado.balance_anual_m3.toFixed(1)} m³`} sub={`${datos.captacion.resultado.meses_deficit} ${datos.captacion.resultado.meses_deficit === 1 ? 'mes' : 'meses'} con déficit`} />
               {/* Con el año cerrado esto es un tanque. Sin cerrar es el faltante
                   del año, y sale con otro rótulo: un proyecto guardado antes del
                   09/10/2026 no trae `tanque_cierra`, así que se deduce del balance. */}
               {(datos.captacion.resultado.tanque_cierra ?? datos.captacion.resultado.balance_anual_m3 >= 0)
-                ? <StatBlock label="Tanque recomendado" value={`${datos.captacion.resultado.tanque_recomendado_m3.toFixed(1)} m³`} sub={`${Math.round(datos.captacion.resultado.tanque_recomendado_m3 * 1000).toLocaleString('es-AR')} L`} />
+                ? <StatBlock label="Tanque recomendado" value={`${datos.captacion.resultado.tanque_recomendado_m3.toFixed(1)} m³`} sub={`${formatearNumero(Math.round(datos.captacion.resultado.tanque_recomendado_m3 * 1000))} L`} />
                 : <StatBlock label="Lo que falta en el año" value={`${datos.captacion.resultado.tanque_recomendado_m3.toFixed(1)} m³`} sub="no es un tanque" />}
             </div>
 
@@ -1291,7 +1291,7 @@ export function InformeView({ datos, compartido = false }: Props) {
                 captación anual, un depósito más grande que eso no se llena nunca.
                 {datos.captacion.resultado.techo_necesario_m2 != null && <> Para que
                 cierre con el consumo declarado harían falta unos{' '}
-                <b>{datos.captacion.resultado.techo_necesario_m2.toLocaleString('es-AR')} m²</b>{' '}
+                <b>{formatearNumero(datos.captacion.resultado.techo_necesario_m2)} m²</b>{' '}
                 de superficie captante con los mismos coeficientes; si no, hay que
                 bajar el consumo o traer agua de otra fuente.</>}
               </p>
@@ -1453,7 +1453,7 @@ export function InformeView({ datos, compartido = false }: Props) {
                 <p className="text-xs text-ink-700/70 leading-relaxed">
                   {ROTULO_CONFIANZA[confianzaDelMapa(datos.suelo.roca.mapa.poligono_km2)]}
                   {datos.suelo.roca.mapa.poligono_km2 != null &&
-                    ` En este mapa el polígono promedio cubre ${datos.suelo.roca.mapa.poligono_km2.toLocaleString('es-AR')} km².`}
+                    ` En este mapa el polígono promedio cubre ${formatearNumero(datos.suelo.roca.mapa.poligono_km2)} km².`}
                 </p>
                 <p className="text-xs text-ink-700/70 leading-relaxed">
                   {ROCA_NO_ES_MATERIAL_PARENTAL}
@@ -1648,15 +1648,15 @@ export function InformeView({ datos, compartido = false }: Props) {
             <Table
               head={['Parámetro', 'Valor']}
               rows={[
-                ['Aporte anual estimado', `${datos.represa.aporte_anual_m3.toLocaleString('es-AR')} m³`],
-                ['Volumen mínimo (mes crítico)', `${datos.represa.volumen_min_m3.toLocaleString('es-AR')} m³`],
-                ['Demanda anual', `${(datos.represa.demanda_m3_mes * 12).toLocaleString('es-AR')} m³`],
+                ['Aporte anual estimado', `${formatearNumero(datos.represa.aporte_anual_m3)} m³`],
+                ['Volumen mínimo (mes crítico)', `${formatearNumero(datos.represa.volumen_min_m3)} m³`],
+                ['Demanda anual', `${formatearNumero(datos.represa.demanda_m3_mes * 12)} m³`],
                 // El consumo del rodeo sale de la temperatura de cada mes, así que
                 // el mes de más calor pide bastante más que el promedio. Mostrar
                 // sólo el promedio escondía justo el mes que dimensiona la obra.
                 ...(datos.represa.demanda_m3_mes_max !== undefined && datos.represa.mes_demanda_max !== undefined
                   ? [[`Demanda del mes de más calor (${MESES[datos.represa.mes_demanda_max] ?? ''})`,
-                      `${datos.represa.demanda_m3_mes_max.toLocaleString('es-AR')} m³`]] as Array<[string, string]>
+                      `${formatearNumero(datos.represa.demanda_m3_mes_max)} m³`]] as Array<[string, string]>
                   : []),
               ]}
               colAlign={['left', 'right']}
@@ -1673,7 +1673,7 @@ export function InformeView({ datos, compartido = false }: Props) {
             <div className="grid grid-cols-4 gap-3 mb-4">
               <StatBlock label="Necesidad pico" value={`${datos.riego.neto_pico_mm_dia} mm/d`} sub={`neto · ${datos.riego.mes_pico}`} />
               <StatBlock label="Caudal continuo" value={`${datos.riego.caudal_continuo_ls} L/s`} sub="nodo de consumo (red)" />
-              <StatBlock label="Volumen anual" value={`${datos.riego.volumen_anual_m3.toLocaleString('es-AR')} m³`} sub="bruto de riego" />
+              <StatBlock label="Volumen anual" value={`${formatearNumero(datos.riego.volumen_anual_m3)} m³`} sub="bruto de riego" />
               <StatBlock label="Turno de riego" value={`c/${datos.riego.intervalo_dias} d`} sub={`lámina ${datos.riego.lamina_neta_mm} mm`} />
             </div>
             <Table
@@ -1704,8 +1704,8 @@ export function InformeView({ datos, compartido = false }: Props) {
               rows={datos.zonas.map(z => [
                 z.nombre,
                 CATEGORIAS_ZONA[z.categoria].label,
-                numeroAR(z.area_ha, 2),
-                Math.round(z.area_m2).toLocaleString('es-AR'),
+                numeroConDecimales(z.area_ha, 2),
+                formatearNumero(Math.round(z.area_m2)),
                 z.notas || '—',
               ])}
               colAlign={['left', 'left', 'right', 'right', 'left']}
@@ -1723,7 +1723,7 @@ export function InformeView({ datos, compartido = false }: Props) {
                     head={['Categoría', 'Área (ha)', '% del total']}
                     rows={Object.entries(porCategoria).map(([cat, area]) => [
                       CATEGORIAS_ZONA[cat as keyof typeof CATEGORIAS_ZONA]?.label ?? cat,
-                      numeroAR(area / 10000, 2),
+                      numeroConDecimales(area / 10000, 2),
                       total > 0 ? `${((area / total) * 100).toFixed(1)}%` : '—',
                     ])}
                     colAlign={['left', 'right', 'right']}
@@ -1739,10 +1739,10 @@ export function InformeView({ datos, compartido = false }: Props) {
           <Section numero={sec.carbono!} titulo="Carbono">
             <div className="grid grid-cols-3 gap-4 mb-3">
               {datos.carbono.stock_suelo_tCO2e != null && (
-                <StatBlock label="Stock en suelo" value={`${Math.round(datos.carbono.stock_suelo_tCO2e).toLocaleString('es-AR')} t`} sub="CO₂e (0–30 cm)" />
+                <StatBlock label="Stock en suelo" value={`${formatearNumero(Math.round(datos.carbono.stock_suelo_tCO2e))} t`} sub="CO₂e (0–30 cm)" />
               )}
               <StatBlock label="Captura potencial" value={`${datos.carbono.captura_anual_tCO2e.toFixed(1)} t/año`} sub="CO₂e" />
-              <StatBlock label="En 10 años" value={`${Math.round(datos.carbono.captura_10anios_tCO2e).toLocaleString('es-AR')} t`} sub="CO₂e" />
+              <StatBlock label="En 10 años" value={`${formatearNumero(Math.round(datos.carbono.captura_10anios_tCO2e))} t`} sub="CO₂e" />
             </div>
             {datos.carbono.practicas.length > 0 && (
               <p className="text-sm text-ink-700/80">
@@ -1760,7 +1760,7 @@ export function InformeView({ datos, compartido = false }: Props) {
               head={['Concepto', 'Cantidad', 'Precio', 'Subtotal']}
               rows={datos.economia.rubros.map(r => [
                 r.concepto || '—',
-                `${r.cantidad.toLocaleString('es-AR')} ${r.unidad}`,
+                `${formatearNumero(r.cantidad)} ${r.unidad}`,
                 formatearMoneda(r.precioUnit, datos.economia!.moneda),
                 formatearMoneda(r.subtotal, datos.economia!.moneda),
               ])}
@@ -1895,7 +1895,7 @@ function Portada({ datos, metricas, fechaLarga }: { datos: InformeData; metricas
       )}
 
       <div className="mt-8 grid grid-cols-3 gap-4">
-        {metricas && <StatBlock label="Superficie" value={`${metricas.area_ha.toFixed(2)} ha`} sub={`${Math.round(metricas.area_m2).toLocaleString('es-AR')} m²`} />}
+        {metricas && <StatBlock label="Superficie" value={`${metricas.area_ha.toFixed(2)} ha`} sub={`${formatearNumero(Math.round(metricas.area_m2))} m²`} />}
         {metricas && <StatBlock label="Perímetro" value={formatearDistancia(metricas.perimetro_m)} sub={`${datos.mojones.length} mojones`} />}
         {datos.clima?.koppen && <StatBlock label="Clima" value={datos.clima.koppen.codigo} sub={datos.clima.koppen.descripcion} />}
       </div>

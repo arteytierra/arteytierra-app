@@ -1,5 +1,7 @@
 'use client';
 
+import { minusculas } from '@arteytierra/i18n/texto';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { ChevronDown, Compass, Footprints, Info, Layers, Ruler, TriangleAlert } from 'lucide-react';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
@@ -26,9 +28,9 @@ interface Props {
   usle:       EntradaUSLE | null;
 }
 
-const n0 = (x: number) => Math.round(x).toLocaleString('es-AR');
-const n1 = (x: number) => (Math.round(x * 10) / 10).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const n2 = (x: number) => (Math.round(x * 100) / 100).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const n0 = (x: number) => formatearNumero(Math.round(x));
+const n1 = (x: number) => formatearDecimales(Math.round(x * 10) / 10, 1);
+const n2 = (x: number) => formatearDecimales(Math.round(x * 100) / 100, 2);
 
 /** El rumbo en palabras, para no hacer leer grados. */
 function rumboEnPalabras(deg: number | null): string {
@@ -181,9 +183,9 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                           números quedan al abrir. */}
                       <span className="text-[9px] leading-snug block">
                         {v.exclusiones.length > 0
-                          ? <span className="text-clay-800">No va ahí: {v.exclusiones[0]?.titulo.toLocaleLowerCase('es-AR')}{v.exclusiones.length > 1 && <> y {v.exclusiones.length - 1} más</>}.</span>
+                          ? <span className="text-clay-800">No va ahí: {minusculas(v.exclusiones[0]?.titulo ?? '')}{v.exclusiones.length > 1 && <> y {v.exclusiones.length - 1} más</>}.</span>
                           : v.requisitos.length > 0
-                            ? <span className="text-sun-700">Va, pero pide {v.requisitos[0]?.titulo.toLocaleLowerCase('es-AR')}{v.requisitos.length > 1 && <> y {v.requisitos.length - 1} cosa{v.requisitos.length > 2 ? 's' : ''} más</>}.</span>
+                            ? <span className="text-sun-700">Va, pero pide {minusculas(v.requisitos[0]?.titulo ?? '')}{v.requisitos.length > 1 && <> y {v.requisitos.length - 1} cosa{v.requisitos.length > 2 ? 's' : ''} más</>}.</span>
                             : <span className="text-moss-800">Nada la objeta.</span>}
                         <span className="text-ink-700/50">
                           {' '}Pendiente {n1(v.geometria.pend_mediana_pct)} %, {n0(v.geometria.lambda_m)} m de

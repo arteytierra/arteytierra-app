@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useCallback, useEffect, useRef } from 'react';
 import { Mountain, Loader2, ArrowDown, ArrowRight, Grid3x3 } from 'lucide-react';
 import { obtenerTopografia, topografiaConGrillaDensa, type DatosTopografia } from '@/lib/topografia';
@@ -214,7 +215,7 @@ function BaseDelDato({ datos }: { datos: DatosTopografia }) {
           <>
             Medido sobre{' '}
             <span className="font-mono font-medium text-ink-900">
-              {(datos.celdas_densas ?? 0).toLocaleString('es-AR')}
+              {formatearNumero(datos.celdas_densas ?? 0)}
             </span>{' '}
             celdas del relieve que caen adentro del perímetro. Es el mismo relieve que dibuja las
             curvas de nivel, así que el máximo de acá y el rótulo de la curva más alta coinciden.

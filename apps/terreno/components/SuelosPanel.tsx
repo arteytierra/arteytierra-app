@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useCallback } from 'react';
 import { Layers, MapPin, Droplets, Waves, AlertTriangle, Cloud, Sprout, Bug, TreePine, Mountain } from 'lucide-react';
 import { obtenerSuelo, type DatosSuelo, type InterpItem, type CapaSuelo } from '@/lib/suelos';
@@ -393,7 +394,7 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
         {ROTULO_CONFIANZA[conf]}
         {r.mapa.poligono_km2 != null && (
           <> En este mapa el polígono promedio cubre{' '}
-            <span className="font-mono">{r.mapa.poligono_km2.toLocaleString('es-AR')} km²</span>,
+            <span className="font-mono">{formatearNumero(r.mapa.poligono_km2)} km²</span>,
             {' '}unos {ladoEquivalenteKm(r.mapa.poligono_km2)} km de lado.
           </>
         )}

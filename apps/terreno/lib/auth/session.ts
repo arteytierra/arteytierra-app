@@ -1,6 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
 import { redirect } from 'next/navigation';
+import { esLocale, type Locale } from '@arteytierra/i18n/config';
 import { createSupabaseServerClient } from '@/lib/db/server';
 import { rutaInterna } from '@/lib/rutaInterna';
 
@@ -8,6 +9,16 @@ export interface SessionUser {
   id: string;
   email: string;
   fullName?: string | null;
+  /**
+   * El idioma elegido para la cuenta, si es uno de los cuatro.
+   *
+   * `app.profiles.locale` está en la base desde la migración 0001 con
+   * default `'es'` y hasta la fase 1 del plan de idiomas nadie lo leía.
+   * Viene de la misma consulta que el nombre, así que no cuesta un viaje
+   * más. Un valor que no sea un idioma conocido llega como `null`: ver
+   * `lib/i18n.ts`.
+   */
+  locale: Locale | null;
 }
 
 export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
@@ -17,14 +28,15 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
 
   const { data: profile } = await supabase
     .schema('app').from('profiles')
-    .select('full_name')
+    .select('full_name, locale')
     .eq('id', user.id)
-    .single<{ full_name: string | null }>();
+    .single<{ full_name: string | null; locale: string | null }>();
 
   return {
     id: user.id,
     email: user.email ?? '',
     fullName: profile?.full_name ?? null,
+    locale: esLocale(profile?.locale) ? profile.locale : null,
   };
 });
 

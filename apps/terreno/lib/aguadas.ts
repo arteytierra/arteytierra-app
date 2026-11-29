@@ -3,9 +3,34 @@
  * Basado en los datos de topografía (OpenTopoData SRTM).
  * Metodología: análisis de cuenca simplificado + keyline básico.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import * as turf from '@turf/turf';
 import type { DatosTopografia, PuntoElevacion } from './topografia';
 import type { Mojon } from './types';
+
+/**
+ * Coeficiente de escorrentia anual para suelo natural con pastizal.
+ *
+ * Estaba escrito seis veces: cuatro literales sueltos en este archivo y dos
+ * más a mano en la prosa de `AguadasPanel.tsx`. Es un
+ * coeficiente grueso —escurrimiento anual sobre precipitación anual, no el
+ * C de una tormenta de diseño— y **no tiene fuente citada**: sale de la
+ * primera versión del panel. Con nombre, al menos se puede encontrar el día
+ * que haya que reemplazarlo por el método del Número de Curva, que es lo
+ * que pide la skill `motor-de-calculo`.
+ */
+export const COEF_ESCORRENTIA_NATURAL = 0.25;
+
+/**
+ * A qué altura del predio se traza el keyline: el cuartil inferior de las
+ * elevaciones muestreadas.
+ *
+ * Es otro 0,25 y no tiene nada que ver con el de arriba, lo que es
+ * exactamente el motivo para darles nombre. El comentario que tenía
+ * `calcularKeyline` decía «aprox. 1/3 desde abajo» arriba de un 0.25, que es
+ * un cuarto: el comentario ya estaba diciendo otra cosa que el código.
+ */
+export const FRACCION_ELEVACION_KEYLINE = 0.25;
 
 export interface ElementoAguada {
   id: string;
@@ -78,7 +103,7 @@ export function calcularAguadas(
       const coords = mojones.map(m => [m.lng, m.lat] as [number, number]);
       coords.push(coords[0]!);
       const area_ha = turf.area(turf.polygon([coords])) / 10000;
-      const coef = 0.25; // escorrentía promedio suelo natural
+      const coef = COEF_ESCORRENTIA_NATURAL;
       caudal_estimado = {
         precip_mm: precip_anual_mm,
         area_ha: Math.round(area_ha * 100) / 100,
@@ -168,7 +193,11 @@ function sugerirAguadas(
 
   bajos.forEach((p, i) => {
     const area_est = mojones.length >= 3 ? estimarAreaAporte(p, topo) : undefined;
-    const vol_est  = area_est ? Math.round((area_est / 10000) * 1000 * 0.25 / 3) : undefined; // 1m de lluvia, coef 0.25, represa 3m²/m³
+    // 1 m de lluvia, el coeficiente de escorrentía natural, y una represa
+    // que pide 3 m² de espejo por cada m³ embalsado.
+    const vol_est  = area_est
+      ? Math.round((area_est / 10000) * 1000 * COEF_ESCORRENTIA_NATURAL / 3)
+      : undefined;
 
     aguadas.push({
       lat: p.lat, lng: p.lng, elevation: p.elevation,
@@ -207,10 +236,10 @@ function estimarAreaAporte(bajo: PuntoElevacion, topo: DatosTopografia): number 
 }
 
 function calcularKeyline(puntos: PuntoElevacion[], topo: DatosTopografia): Array<{ lat: number; lng: number }> | null {
-  // Keyline: contorno a la elevación del punto más bajo externo (aprox. 1/3 desde abajo)
+  // Keyline: contorno al cuartil inferior de las elevaciones muestreadas.
   if (puntos.length < 4) return null;
   const sorted = [...puntos].sort((a, b) => a.elevation - b.elevation);
-  const targetElev = sorted[Math.floor(sorted.length * 0.25)]?.elevation;
+  const targetElev = sorted[Math.floor(sorted.length * FRACCION_ELEVACION_KEYLINE)]?.elevation;
   if (!targetElev) return null;
 
   // Puntos cercanos a la elevación objetivo (±2m)
@@ -251,7 +280,7 @@ function generarRecomendaciones(
 
   if (caudal) {
     recs.push(
-      `Con ${caudal.precip_mm} mm/año y ${caudal.area_ha} ha, se estima un escurrimiento de ~${caudal.volumen_m3_anual.toLocaleString('es-AR')} m³/año (coef. 0.25 suelo natural).`,
+      `Con ${caudal.precip_mm} mm/año y ${caudal.area_ha} ha, se estima un escurrimiento de ~${formatearNumero(caudal.volumen_m3_anual)} m³/año (coef. ${COEF_ESCORRENTIA_NATURAL} suelo natural).`,
     );
   }
 

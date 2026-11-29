@@ -18,6 +18,7 @@
  * arriba que el JSX al que apunta, y renombrar un `id` acá no avisaba allá.
  */
 
+import { etiquetaIntl } from '@arteytierra/i18n/config';
 import type { Dispatch, SetStateAction } from 'react';
 import { Camera, X } from 'lucide-react';
 import { Isotipo } from '../Isotipo';
@@ -105,7 +106,7 @@ export function OverlaysCaptura({
           {titulo || 'Mapa del terreno'}
         </p>
         <p className="text-[10px] text-ink-700/55 font-mono shrink-0">
-          {new Date().toLocaleDateString('es-AR', { year: 'numeric', month: 'short', day: 'numeric' })}
+          {new Date().toLocaleDateString(etiquetaIntl(), { year: 'numeric', month: 'short', day: 'numeric' })}
         </p>
         {/* Campo de edición — filtrado en PNG */}
         <input

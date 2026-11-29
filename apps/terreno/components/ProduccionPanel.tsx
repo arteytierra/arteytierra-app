@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useMemo } from 'react';
 import { Cloud, Droplets, Wheat } from 'lucide-react';
 import {
@@ -258,18 +259,18 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
           <div className="grid grid-cols-2 gap-2">
             <Chip
               label="Prod. forrajera"
-              value={`${ganaderia.ef_kg_ha.toLocaleString('es-AR')} kg/ha`}
+              value={`${formatearNumero(ganaderia.ef_kg_ha)} kg/ha`}
               sub={ganaderia.forraje.origen === 'cobertura_medida'
-                ? `kg MS/ha·año — piso de la banda medida, techo ${ganaderia.forraje.max_kg_ha!.toLocaleString('es-AR')}`
+                ? `kg MS/ha·año — piso de la banda medida, techo ${formatearNumero(ganaderia.forraje.max_kg_ha!)}`
                 : 'kg MS/ha·año — escalera por lluvia, sin fuente'}
               color={ganaderia.forraje.origen === 'cobertura_medida' ? 'neutro' : 'amarillo'}
             />
-            <Chip label="Aguanta el pasto" value={`${ganaderia.carga_ev.toLocaleString('es-AR')} EV`} sub={`${ganaderia.carga_ev_min}–${ganaderia.carga_ev_max} según la calidad del forraje`} color={ganaderia.carga_ev > 0 ? 'verde' : 'rojo'} />
-            <Chip label="Rodeo del predio" value={`${evTotal(rodeo).toLocaleString('es-AR')} EV`} sub={`${cabezasTotal(rodeo)} cabezas · ${rodeo.origen === 'receptividad' ? 'de la receptividad' : 'cargado a mano'}`} color="neutro" />
-            <Chip label="Agua necesaria" value={`${aguaHacienda_l_dia(rodeo, mesCaluroso?.t).toLocaleString('es-AR')} L/día`}
+            <Chip label="Aguanta el pasto" value={`${formatearNumero(ganaderia.carga_ev)} EV`} sub={`${ganaderia.carga_ev_min}–${ganaderia.carga_ev_max} según la calidad del forraje`} color={ganaderia.carga_ev > 0 ? 'verde' : 'rojo'} />
+            <Chip label="Rodeo del predio" value={`${formatearNumero(evTotal(rodeo))} EV`} sub={`${cabezasTotal(rodeo)} cabezas · ${rodeo.origen === 'receptividad' ? 'de la receptividad' : 'cargado a mano'}`} color="neutro" />
+            <Chip label="Agua necesaria" value={`${formatearNumero(aguaHacienda_l_dia(rodeo, mesCaluroso?.t))} L/día`}
               sub={mesCaluroso
-                ? `en ${MESES[mesCaluroso.mes]}, el mes de más calor · ${perfil.agua_l_dia.toLocaleString('es-AR', { maximumFractionDigits: 0 })} L por cabeza`
-                : `${perfil.agua_l_dia.toLocaleString('es-AR', { maximumFractionDigits: 0 })} L por cabeza en promedio`}
+                ? `en ${MESES[mesCaluroso.mes]}, el mes de más calor · ${formatearHasta(perfil.agua_l_dia, 0)} L por cabeza`
+                : `${formatearHasta(perfil.agua_l_dia, 0)} L por cabeza en promedio`}
               color="neutro" />
           </div>
 
@@ -329,7 +330,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               {ganaderia.contraste.frase}{' '}
               <span className="opacity-70">
                 Miami Model (Lieth, 1975) sobre {datosClima.precip_anual_mm} mm y{' '}
-                {datosClima.tmean_anual_c.toLocaleString('es-AR', { maximumFractionDigits: 1 })} °C
+                {formatearHasta(datosClima.tmean_anual_c, 1)} °C
                 de medias anuales. Es NPP total del ecosistema, no forraje: en un bosque la capa
                 herbácea medida es del 0,4 % al 10 % de ese número.
               </span>
@@ -363,15 +364,15 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
             )}
             {evTotal(rodeo) > ganaderia.carga_ev && ganaderia.carga_ev > 0 && (
               <p className="text-[9px] text-clay-700 leading-relaxed">
-                El rodeo declarado pide {(evTotal(rodeo) - ganaderia.carga_ev).toLocaleString('es-AR', { maximumFractionDigits: 1 })} EV
+                El rodeo declarado pide {formatearHasta(evTotal(rodeo) - ganaderia.carga_ev, 1)} EV
                 más que la receptividad estimada. O el campo produce más forraje del que estima el
                 modelo, o hace falta suplementar.
               </p>
             )}
             <p className="text-[9px] text-ink-700/50 leading-relaxed">
-              Este rodeo también dimensiona el agua de la represa: {demandaMensual_m3(rodeo, mesCaluroso?.t).toLocaleString('es-AR')} m³ en el mes de más calor
+              Este rodeo también dimensiona el agua de la represa: {formatearNumero(demandaMensual_m3(rodeo, mesCaluroso?.t))} m³ en el mes de más calor
               entre bebida y riego. Una cabeza promedio de este rodeo pesa{' '}
-              {evPorCabeza(rodeo).toLocaleString('es-AR', { maximumFractionDigits: 2 })} EV.
+              {formatearHasta(evPorCabeza(rodeo), 2)} EV.
             </p>
           </div>
 
@@ -507,9 +508,9 @@ function SuperficieYModulos({
       <p className="text-[10px] font-semibold text-ink-700">La superficie que el ganado usa</p>
 
       <div className="grid grid-cols-3 gap-1.5 text-[10px]">
-        <Mini label="Del plano" valor={`${superficie.ha_brutas.toLocaleString('es-AR')} ha`} />
-        <Mini label="De pastoreo" valor={`${superficie.ha_pastoreables.toLocaleString('es-AR')} ha`} />
-        <Mini label="Equivalente" valor={`${superficie.ha_equivalentes.toLocaleString('es-AR')} ha`} />
+        <Mini label="Del plano" valor={`${formatearNumero(superficie.ha_brutas)} ha`} />
+        <Mini label="De pastoreo" valor={`${formatearNumero(superficie.ha_pastoreables)} ha`} />
+        <Mini label="Equivalente" valor={`${formatearNumero(superficie.ha_equivalentes)} ha`} />
       </div>
 
       {superficie.exclusiones.length > 0 && (
@@ -566,8 +567,8 @@ function SuperficieYModulos({
       <div className="border-t border-bone-100 pt-1.5 space-y-1">
         <div className="grid grid-cols-3 gap-1.5 text-[10px]">
           <Mini label="Módulos" valor={`${modul.modulos}`} />
-          <Mini label="Cada uno" valor={`${modul.ha_modulo.toLocaleString('es-AR')} ha`} />
-          <Mini label="Camina hasta" valor={`${modul.distancia_maxima_m.toLocaleString('es-AR')} m`} />
+          <Mini label="Cada uno" valor={`${formatearNumero(modul.ha_modulo)} ha`} />
+          <Mini label="Camina hasta" valor={`${formatearNumero(modul.distancia_maxima_m)} m`} />
         </div>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
           Es <b>el número más chico que cumple</b>, no el que queda lindo: cada subdivisión es
@@ -586,10 +587,10 @@ function SuperficieYModulos({
         )}
         <p className="text-[9px] text-ink-700/50 leading-relaxed">
           Con el agua {aguaEn === 'centro' ? 'al medio' : aguaEn === 'borde' ? 'en un lado' : 'en una punta'} del
-          potrero, un módulo de hasta <b>{topeHa.toLocaleString('es-AR')} ha</b> no obliga a nadie a
+          potrero, un módulo de hasta <b>{formatearNumero(topeHa)} ha</b> no obliga a nadie a
           caminar más de 1,6 km, que es donde la tabla empieza a descontar.
           {aguaEn !== 'centro' && (
-            <> Al medio serían {areaMaxima_ha(MILLA_M, 'centro').toLocaleString('es-AR')} ha: mover el
+            <> Al medio serían {formatearNumero(areaMaxima_ha(MILLA_M, 'centro'))} ha: mover el
             bebedero es más barato que un alambrado.</>
           )}
         </p>
