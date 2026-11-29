@@ -25,12 +25,39 @@ ACENTO = re.compile(u'[\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00bf\u00a1'
 FUNC = re.compile(r'\b(de|la|el|que|los|las|un|una|con|por|para|del)\b')
 # Texto JSX suelto: >Hola que tal< entre etiquetas.
 #
-# En una sola linea y sin punto y coma, flechas ni asignaciones: un generico de
-# TypeScript -useState<Foo>(null)- deja un >...< que se lee igual que texto, y
-# el patron anterior, que permitia saltos, se comia bloques enteros de
-# declaraciones. En MapaTerrenoApp.tsx contaba 1.987 palabras donde hay 1.329.
-JSX = re.compile(r'>([^<>{}\n]{4,})<')
-CODIGO = re.compile(r'[;=]|\)\s*$|^\s*\(')
+# Este patron se equivoco dos veces, una para cada lado, y la historia
+# importa porque de el sale el presupuesto.
+#
+# Primero fue codicioso y cruzaba lineas, asi que un generico de TypeScript
+# -useState<Foo>(null)- dejaba un >...< que arrancaba como texto y se tragaba
+# bloques enteros de declaraciones: contaba de mas.
+#
+# Despues se le prohibieron los saltos de linea. Eso arreglo los genericos, y
+# de paso dejo de contar la prosa larga, porque el formateador parte las
+# oraciones en varias lineas: contaba de menos, y justo las oraciones mas
+# caras -las notas de metodo, las citas de fuente, las advertencias-. En
+# ContextoPanel.tsx veia 78 palabras de texto JSX donde hay 906.
+#
+# Lo que distingue el codigo del texto no es el salto de linea: es el punto y
+# coma y el signo igual. Asi que el patron vuelve a cruzar lineas, pero NO
+# codicioso -se queda con el tramo mas corto- y lo filtra CODIGO.
+JSX = re.compile(r'>([^<>{}]{4,}?)<', re.S)
+# Lo que delata al codigo ahora que el patron cruza lineas: un tramo
+# que abre o cierra un parentesis de JSX, o que trae un operador
+# logico. Sin esto entran 949 palabras de ') : (' y '0 && ('. El '?'
+# final y los dos puntos iniciales NO van en la lista: son
+# puntuacion castellana -'Tu pais no esta en la lista?'-.
+CODIGO = re.compile(r'[;=]|\)\s*$|^\s*\(|&&|\|\||=>|^\s*\)|\(\s*$')
+
+# Lo que sigue sin contarse, a proposito:
+#
+# - La prosa con una interpolacion en el medio -{dato}-, porque las llaves
+#   cortan el tramo. Es la misma razon por la que el guardia de cobertura
+#   pide que la oracion sea un literal entero.
+# - Las palabras sueltas capitalizadas: Bajo, Severo, Exportar. Contarlas
+#   seria peor: en esta app son 6.367 apariciones y la enorme mayoria son
+#   nombres propios -Kaqchikel, Mapuche, Valparaiso- que no se traducen. Un
+#   medidor no sabe distinguir un rotulo de un nombre de pueblo.
 
 
 def prosa(t):
@@ -73,7 +100,12 @@ for base, dirs, files in os.walk(RAIZ):
                 or rel.startswith('hooks/')):
             continue
         s = io.open(p, encoding='utf-8', errors='replace').read()
-        s = LINEA.sub(' ', BLOQUE.sub(' ', s))
+        # Los comentarios se borran dejando los saltos de linea donde
+        # estaban: si se colapsan a un espacio, dos textos JSX separados
+        # por un comentario se leen como uno solo.
+        s = LINEA.sub(lambda m: ' ' * len(m.group(0)),
+                      BLOQUE.sub(
+                          lambda m: re.sub(r'[^\n]', ' ', m.group(0)), s))
         vistos = 0
         pw = 0
         for m in LIT.finditer(s):
@@ -82,7 +114,7 @@ for base, dirs, files in os.walk(RAIZ):
                 vistos += 1
                 pw += palabras(t)
         for m in JSX.finditer(s):
-            t = m.group(1)
+            t = ' '.join(m.group(1).split())
             if prosa(t) and not CODIGO.search(t):
                 vistos += 1
                 pw += palabras(t)

@@ -1,6 +1,6 @@
 # acequia en inglés, francés y portugués — plan
 
-Medido el 28/11/2026 sobre `main`. Todas las cifras de este documento salen de
+Medido el 29/11/2026 sobre `main`. Todas las cifras de este documento salen de
 contar el repositorio, no de estimarlo; los scripts están al final.
 
 ---
@@ -80,44 +80,63 @@ enormes y están en castellano, pero no los lee nadie que use la app):
 | **total visible, sin tests** | **1.306.763** | **~218.000** |
 | tests (no se traducen, pero ver §4) | 241.723 | — |
 
-#### Corrección de la fase 2: la cáscara son 15.925 palabras, no 8.600
+#### Corrección de la fase 2: la cáscara son 26.835 palabras, no 8.600
 
-Este número se midió tres veces y cambió las tres. Vale dejar las tres, porque
-la diferencia entre ellas es toda la que hay entre un presupuesto y un deseo.
+Este número se midió **cuatro veces y cambió las cuatro**: ~8.600 → 23.537 →
+15.925 → 26.835, dos veces para abajo y dos para arriba. Vale dejar las
+cuatro, porque la diferencia entre ellas es toda la que hay entre un
+presupuesto y un deseo.
 
-La primera (la de arriba, §3) contó **prosa**: literales de 25 caracteres o
-más con al menos tres espacios, que es lo que parece una oración. Cuenta de
-menos: se le escapan las etiquetas de un par de palabras —«Nombre»,
-«Guardando…», «Volver al mapa»— y el texto que vive suelto entre etiquetas
-JSX y no es ningún literal, que un traductor también tiene que tocar.
+| medición | literales | palabras | qué le pasó |
+|---|---|---|---|
+| §3, arriba | — | ~8.600 | sólo lo que *parece* una oración |
+| fase 2a | 4.059 | 23.537 | contó genéricos de TypeScript como texto |
+| fase 2b | 3.251 | 15.925 | dejó de contar la prosa larga de JSX |
+| **fase 2c** | **3.886** | **26.835** | la que vale, y sigue siendo un piso |
 
-La segunda (la de la fase 2a) arregló eso y dio 23.537. **Contaba de más**, y
-el error estaba en mi medidor: la expresión que busca texto JSX suelto
-—`>...<` entre etiquetas— permitía saltos de línea, así que un genérico de
-TypeScript como `useState<Foo>(null)` le parecía texto y se comía bloques
-enteros de declaraciones. En `MapaTerrenoApp.tsx` contaba 1.987 palabras donde
-hay 1.329: un tercio de más.
+La primera contó **prosa**: literales de 25 caracteres o más con al menos tres
+espacios. Cuenta de menos: se le escapan las etiquetas de un par de palabras
+—«Nombre», «Guardando…», «Volver al mapa»— y el texto que vive suelto
+entre etiquetas JSX y no es ningún literal, que un traductor también tiene que
+tocar.
 
-La tercera, con el medidor arreglado (fase 2b), es la que vale:
+La segunda arregló eso y **contaba de más**: la expresión que busca texto JSX
+suelto —`>...<` entre etiquetas— permitía saltos de línea, así que un
+genérico como `useState<Foo>(null)` le parecía texto y se comía bloques
+enteros de declaraciones.
 
-| medición | literales | palabras |
-|---|---|---|
-| sólo oraciones (§3, arriba) | — | ~8.600 |
-| todo lo traducible, con los genéricos contados por error | 4.059 | 23.537 |
-| **todo lo traducible, medido bien** | **3.251** | **15.925** |
+La tercera lo arregló prohibiendo el salto de línea, y con eso **cometió el
+error exactamente opuesto**: el formateador parte las oraciones largas en
+varias líneas, así que toda la prosa larga dejó de contarse —las notas de
+método, las citas de fuente y las advertencias, que son justo las oraciones
+más caras de traducir—. En `ContextoPanel.tsx` daba 78 palabras de texto JSX
+donde hay 906.
 
-Dónde está: `MapaTerrenoApp.tsx` 1.465, `InformeView.tsx` 1.271 —que es fase
-3—, `app/api/` 1.217, `CutFillPanel.tsx` 864, `app/guia/` 685; de ahí para
-abajo la cola es larga y pareja: hacen falta **doce renglones para llegar a la
-mitad** y cincuenta y ocho para el 90 %, de ciento veintisiete. No hay un
-atajo donde traducir tres archivos deje la app usable.
+El discriminante entre código y texto no era el salto de línea: son el `;`, el
+`=` y el paréntesis de JSX. La cuarta medición cruza líneas, pide el tramo más
+corto posible y descarta por contenido. Se verificó en las dos direcciones:
+mirando los tramos más largos que acepta (prosa) y los que rechaza (código).
+
+Dónde está: `InformeView.tsx` 1.647 —que es fase 3—, `MapaTerrenoApp.tsx`
+1.477, `CutFillPanel.tsx` 1.409, `app/api/` 1.205, `ContextoPanel.tsx` 1.118;
+de ahí para abajo la cola es larga y pareja: hacen falta **quince renglones
+para llegar a la mitad** y cincuenta y siete para el 90 %, de ciento
+veintisiete. No hay un atajo donde traducir tres archivos deje la app usable.
+
+**Y 26.835 es un piso, no un techo.** No cuenta las oraciones que tienen una
+interpolación en el medio ni los rótulos de una sola palabra. Contar las
+palabras sueltas con mayúscula sumaría 6.367 apariciones más, y **ese habría
+sido el quinto error, el más grande de los cuatro**: la mayoría abrumadora son
+nombres propios —Kaqchikel, Mapuche, Diaguita, Valparaíso— que no se traducen
+nunca. Un medidor no puede distinguir un rótulo del nombre de un pueblo, así
+que no se cuentan, y eso queda escrito al lado del código que no los cuenta.
 
 La lección de la fase 1 era que el número que entra en un renglón de un plan
 es siempre el más chico de los que se podían contar. La de acá es la otra
-mitad: **un medidor también se equivoca para arriba, y un número que infla el
-presupuesto cuesta igual que uno que lo esconde.** Los dos se arreglan de la
-misma manera, que es mirar lo que el medidor cuenta en un archivo que uno
-pueda leer entero.
+mitad, y vino dos veces: **un medidor se equivoca para arriba igual que para
+abajo, y arreglar un error de más es la forma más común de cometer uno de
+menos.** Los cuatro se arreglaron de la misma manera, que es mirar lo que el
+medidor cuenta en un archivo que uno pueda leer entero.
 
 `apps/web` suma otros 113.674 caracteres (~19.000 palabras).
 
@@ -348,8 +367,8 @@ arruina el resto. No cambia una sola pantalla: los 3.891 tests de acequia y los
 
 ### Fase 2 — acequia en cuatro idiomas, con el contenido declarado
 
-**15.925 palabras por idioma**, no ~8.600 ni 23.537: ver la corrección
-del §3. Interfaz,
+**26.835 palabras por idioma**, no ~8.600 ni 23.537 ni 15.925: el número se
+midió cuatro veces y la historia está en la corrección del §3. Interfaz,
 páginas, login, registro, cuenta y los avisos del mapa.
 
 Al terminar esta fase **la app se puede vender en tres idiomas**: la interfaz
@@ -472,14 +491,76 @@ archivos. Verificado inyectando cuatro defectos, uno por red. Y hay un test
 que monta un componente —el único de esta app— porque que el idioma llegue al
 fondo del árbol no se puede comprobar con una función pura.
 
-#### 2c · Lo que falta de la fase 2
+#### 2c · El panel de capas, en portugués · **hecho**
 
-Los paneles de cada análisis: **12.761 palabras en 133 archivos**, medidas con
-el medidor arreglado. Es el trabajo que hace que prender la bandera tenga
-sentido, y el que necesita la decisión de traductor técnico contra máquina con
-revisión. `InformeView.tsx` (1.271) y `app/guia/` (685) son fase 3.
+El árbol entero de capas y carpetas: la topografía, el plano, las curvas de
+nivel con sus advertencias, la erosión, los overlays de diseño y las filas de
+cada carpeta; más los dos bloques que comparten **todos** los paneles —la
+cautela y la salud del cálculo—, que por eso se traducen ahora y no cuando le
+toque a cada panel.
 
-Hecho hasta acá: **514 entradas de catálogo, 2.752 palabras de castellano**.
+**La cobertura del 100 % era menos de lo que parecía.** El guardia preguntaba
+si el catálogo tiene lo que `t()` le pide, que es preguntarle al catálogo si
+está de acuerdo consigo mismo. Una oración que **nunca llegó a `t()`** no
+aparecía en ninguna de las dos direcciones. No era teórico: `MapaTerrenoApp`
+estaba declarado traducido con **treinta y tres oraciones en castellano
+adentro** —los avisos de cada exportación, los dos carteles de la barra de
+dibujo, el onboarding entero, los textos de carga, la leyenda del PNG— y los
+tests decían 100 %. Seis de ellas ya estaban traducidas y nadie las llamaba,
+que es la otra cara del mismo agujero: el test de huérfanas veía la clave
+escrita en el archivo y daba por hecho que alguien la usaba. Y `tr()` —el de
+las oraciones con énfasis, las seis más densas del panel— nunca se había
+contado: el guardia buscaba `t(`.
+
+Ahora hay una **tercera red**: ninguna oración de un archivo declarado puede
+quedarse sin pasar por `t()`, ni escrita como literal —de las dos comillas:
+`title="Texto"` es cómo se escribe el texto sin traducir, y
+`title={t('Texto')}` cómo se escribe el traducido— ni suelta entre etiquetas
+JSX. Lo que queda afuera a propósito se declara una por una con su motivo:
+veinte entradas en cinco grupos. Probada inyectando cuatro defectos; uno no
+saltó, y así se encontró un error mío —un pipe escapado con dos barras deja
+una alternativa vacía, que matchea todo y por lo tanto descartaba cada tramo
+de JSX—.
+
+**La regla de la 2b aguantó tres veces más** —lo que se muestra se traduce, lo
+que se guarda o se compara, no—: los ocho nombres de carpeta de la Escala se
+escriben en el proyecto y se comparan; el orden de los análisis se compara
+contra lo persistido; los nombres de los dibujos vienen del proyecto. Y el
+caso espejo: el rótulo por defecto de un dibujo sin nombre —«Línea 3»— **sí**
+se traduce, porque se calcula al dibujar y nunca se guarda. Para que eso fuera
+cierto hubo que arreglar el `Enter` del renombre, que guardaba el rótulo visto
+como si lo hubiera tipeado alguien.
+
+La costura que deja: en portugués el riel dice «3 · Água» y la carpeta del
+proyecto dice «3 · Agua», porque el tooltip promete los nombres que las
+carpetas van a tener de verdad. Unificarlas es una decisión de producto, no un
+efecto colateral de traducir un panel: está en el §7.
+
+**Un defecto encontrado por el camino**, de la misma clase que venía
+encontrando la traducción —un nombre usado como dato—: las ocho carpetas de la
+Escala se creaban con `crypto.randomUUID()` y dos funciones las identifican
+por el id estable `keyline-N`. No se veía nada raro —aparecían las ocho con el
+nombre correcto— y sin embargo el botón de restaurar nunca se iba y **cada
+camino, aguada, zona, sector y pin nuevo caía en «Dibujos»**. Ocho tests
+nuevos lo fijan.
+
+Hecho hasta acá: **691 entradas de catálogo, 3.630 palabras de castellano**,
+sobre 22 archivos y 6 bloques de constantes declarados.
+
+#### 2d · Lo que falta de la fase 2
+
+Los paneles de cada análisis: **22.990 palabras en 130 archivos**, con el
+medidor de la cuarta medición. Es el trabajo que hace que prender la bandera
+tenga sentido, y el que necesita la decisión de traductor técnico contra
+máquina con revisión.
+
+Los renglones de arriba: `CutFillPanel.tsx` 1.409, `app/api/` 1.205,
+`ContextoPanel.tsx` 1.118, `CorteDeForrajeBloque.tsx` 932,
+`PastoreoPanel.tsx` 718, `ReservaPredioPanel.tsx` 686,
+`RepresaCriteriosBloque.tsx` 675. Y dos libs que no son paneles pero escriben
+texto que sale en pantalla: `lib/saludCalculo.ts` 2.342 —el texto de cada
+observación, cuyo marco ya habla portugués— y `lib/planilla.ts` 2.025.
+`InformeView.tsx` (1.647) y `app/guia/` (921) son fase 3.
 
 **Lo que no se traduce, y no es un olvido:** `/terminos`, `/privacidad` y
 `/arrepentimiento` son el contrato bajo la ley argentina (Ley 24.240,
@@ -540,14 +621,23 @@ el portugués.
    idioma. Pasar 1,3 millones de caracteres de contenido con fuentes por una
    máquina y publicarlo sin revisión es, en este producto, el peor negocio
    posible.
-4. **La plata.** 218.000 palabras por idioma si se hiciera todo; **15.925 por
-   idioma** para tener la app usable —47.800 para los tres: ver la corrección
-   del §3, que corrige también los 70.600 que decía este renglón—; ~179.000
-   para las tres fases traducibles completas en un idioma. De esas 15.925 ya
-   están hechas **2.752 en portugués** —514 entradas de catálogo: el camino de
-   la cuenta y el marco del mapa—, y quedan 12.761, que son los paneles de
-   cada análisis.
-5. **Si la landing entra.** Es otro repositorio y tiene su propia copia a mano
+4. **La plata.** 218.000 palabras por idioma si se hiciera todo; **26.835 por
+   idioma** para tener la app usable —**80.505 para los tres**: ver la
+   corrección del §3, que corrige también los 70.600 y los 47.800 que dijo
+   este renglón antes—; ~179.000 para las tres fases traducibles completas en
+   un idioma. De esas 26.835 ya están hechas **3.630 en portugués** —691
+   entradas de catálogo: el camino de la cuenta, el marco del mapa y el panel
+   de capas—, y quedan **22.990**, que son los paneles de cada análisis.
+5. **Si los ocho nombres de la Escala se traducen.** Hoy no: se escriben como
+   nombre de carpeta del proyecto y salen en el DXF. El precio es una costura
+   visible —el riel dice «3 · Água», la carpeta «3 · Agua»—. Ahora que las
+   carpetas se identifican por id y no por nombre, traducirlas es posible; lo
+   que falta decidir es si un proyecto hecho en portugués y abierto en
+   castellano tiene que mostrar las carpetas en portugués (son suyas) o en
+   castellano (es el idioma de quien mira). Y, si se traducen, si los
+   proyectos viejos —los que tienen carpetas con id aleatorio— se adoptan
+   reescribiendo su id y el `capaId` de cada elemento guardado.
+6. **Si la landing entra.** Es otro repositorio y tiene su propia copia a mano
    de los planes. Yo resolvería esa copia antes de darle tres idiomas.
 
 ---
