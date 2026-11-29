@@ -4,6 +4,12 @@ import { requireUser } from '@/lib/auth/session';
 import { getPlan, leerSuscripcionActual } from '@/lib/auth/plan';
 import SuscripcionPanel from '@/components/SuscripcionPanel';
 import { estadoEfectivo, type EstadoEfectivo } from '@/lib/suscripcionEstado';
+import { SelectorIdioma } from '@/components/SelectorIdioma';
+import { idiomaDeRenderizado } from '@/lib/i18n';
+import { idiomasHabilitados } from '@/lib/idiomas';
+import { textos } from '@/lib/textos';
+import { ScriptIdioma } from '@/components/ScriptIdioma';
+import type { Traductor } from '@arteytierra/i18n/catalogo';
 
 export const metadata = { title: 'Mi cuenta' };
 
@@ -13,24 +19,33 @@ const acequiaSiteUrl = process.env.NEXT_PUBLIC_ACEQUIA_SITE_URL ?? 'https://aceq
  * Qué dice la tarjeta de "Cobro" para cada estado. Sale de `estadoEfectivo`,
  * la misma regla con la que el servidor decide el acceso: una fila `activa`
  * con la vigencia pasada mostraba "Al día" arriba y plan Semilla al lado.
+ *
+ * Es una función del traductor y no un objeto de módulo porque un objeto de
+ * módulo se evalúa al importar, antes de saber el idioma de la request.
  */
-const COBRO: Record<EstadoEfectivo, { titulo: string; nota: string }> = {
-  sin_suscripcion: { titulo: 'Sin cargo', nota: 'El plan Semilla no tiene ningún cobro asociado.' },
-  prueba:          { titulo: 'En prueba', nota: 'El detalle y la baja están más abajo.' },
-  activa:          { titulo: 'Al día',    nota: 'El detalle y la baja están más abajo.' },
-  vencida:         { titulo: 'Vencido',   nota: 'El acceso volvió a Semilla. El detalle está más abajo.' },
-  cancelada:       { titulo: 'Sin cargo', nota: 'Diste de baja la suscripción. El detalle está más abajo.' },
-};
+function cobroDe(t: Traductor): Record<EstadoEfectivo, { titulo: string; nota: string }> {
+  return {
+    sin_suscripcion: { titulo: t('Sin cargo'), nota: t('El plan Semilla no tiene ningún cobro asociado.') },
+    prueba:          { titulo: t('En prueba'), nota: t('El detalle y la baja están más abajo.') },
+    activa:          { titulo: t('Al día'),    nota: t('El detalle y la baja están más abajo.') },
+    vencida:         { titulo: t('Vencido'),   nota: t('El acceso volvió a Semilla. El detalle está más abajo.') },
+    cancelada:       { titulo: t('Sin cargo'), nota: t('Diste de baja la suscripción. El detalle está más abajo.') },
+  };
+}
 
 export default async function AccountPage() {
   const user = await requireUser('/cuenta');
   const plan = await getPlan(user.id);
   const planName = ACEQUIA_PLANS[plan].name;
   const suscripcion = await leerSuscripcionActual(user.id);
-  const cobro = COBRO[estadoEfectivo(suscripcion)];
+  const locale = await idiomaDeRenderizado();
+  const t = textos(locale);
+  const cobro = cobroDe(t)[estadoEfectivo(suscripcion)];
+  const idiomas = idiomasHabilitados();
 
   return (
     <main className="bg-bone-50 min-h-screen px-4 py-10">
+      <ScriptIdioma locale={locale} />
       <div className="mx-auto max-w-4xl">
         <header className="mb-9 flex flex-wrap items-center justify-between gap-4">
           <Link href="/mapa">
@@ -43,56 +58,58 @@ export default async function AccountPage() {
             />
           </Link>
           <Link href="/mapa" className="text-moss-700 text-sm hover:underline">
-            Volver al mapa
+            {t('Volver al mapa')}
           </Link>
         </header>
         <div className="mb-8">
-          <p className="eyebrow">Cuenta</p>
+          <p className="eyebrow">{t('Cuenta')}</p>
           <h1 className="font-display text-ink-950 mt-2 text-4xl">
-            Tu plan, tus datos y tus decisiones.
+            {t('Tu plan, tus datos y tus decisiones.')}
           </h1>
           <p className="text-ink-700/70 mt-3 text-sm">
-            El plan que ves acá es el que el servidor usa para habilitar las herramientas.
+            {t('El plan que ves acá es el que el servidor usa para habilitar las herramientas.')}
           </p>
         </div>
         <section className="grid gap-4 md:grid-cols-3">
           <article className="border-bone-200 rounded-2xl border bg-white p-6">
-            <span className="text-ink-700/50 text-xs uppercase tracking-wider">Plan actual</span>
+            <span className="text-ink-700/50 text-xs uppercase tracking-wider">{t('Plan actual')}</span>
             <h2 className="font-display text-ink-950 mt-5 text-3xl">{planName}</h2>
             <p className="text-ink-700/65 mt-2 text-sm">
-              Acceso efectivo calculado en el servidor.
+              {t('Acceso efectivo calculado en el servidor.')}
             </p>
           </article>
           <article className="border-bone-200 rounded-2xl border bg-white p-6">
-            <span className="text-ink-700/50 text-xs uppercase tracking-wider">Cuenta</span>
+            <span className="text-ink-700/50 text-xs uppercase tracking-wider">{t('Cuenta')}</span>
             <h2 className="text-ink-950 mt-5 break-words text-base font-semibold">{user.email}</h2>
-            <p className="text-ink-700/65 mt-2 text-sm">Sesión protegida con Supabase Auth.</p>
+            <p className="text-ink-700/65 mt-2 text-sm">{t('Sesión protegida con Supabase Auth.')}</p>
           </article>
           <article className="border-bone-200 rounded-2xl border bg-white p-6">
-            <span className="text-ink-700/50 text-xs uppercase tracking-wider">Cobro</span>
+            <span className="text-ink-700/50 text-xs uppercase tracking-wider">{t('Cobro')}</span>
             <h2 className="font-display text-ink-950 mt-5 text-3xl">{cobro.titulo}</h2>
             <p className="text-ink-700/65 mt-2 text-sm">{cobro.nota}</p>
           </article>
         </section>
         {!user.fullName && (
           <aside className="border-sun-300 bg-sun-50 text-ink-700/75 mt-5 flex flex-col gap-3 rounded-xl border p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-            <span><strong className="text-ink-950">Falta completar tu nombre.</strong> La cuenta funciona, pero la bienvenida y los mensajes no pueden personalizarse todavía.</span>
-            <Link href="/cuenta/completar" className="text-moss-700 shrink-0 font-semibold hover:underline">Completar cuenta</Link>
+            <span><strong className="text-ink-950">{t('Falta completar tu nombre.')}</strong>{' '}{t('La cuenta funciona, pero la bienvenida y los mensajes no pueden personalizarse todavía.')}</span>
+            <Link href="/cuenta/completar" className="text-moss-700 shrink-0 font-semibold hover:underline">{t('Completar cuenta')}</Link>
           </aside>
         )}
+        {/* El selector aparece sólo si hay más de un idioma habilitado: con uno
+            solo sería una tarjeta que no hace nada. */}
+        {idiomas.length > 1 && <SelectorIdioma locale={locale} disponibles={idiomas} />}
         {suscripcion ? (
-          <SuscripcionPanel suscripcion={suscripcion} />
+          <SuscripcionPanel suscripcion={suscripcion} locale={locale} />
         ) : (
           <section className="border-bone-200 mt-5 rounded-2xl border bg-white p-6 md:p-8">
             <div className="grid gap-8 md:grid-cols-2">
               <div>
-                <p className="eyebrow">Suscripción</p>
+                <p className="eyebrow">{t('Suscripción')}</p>
                 <h2 className="font-display text-ink-950 mt-3 text-2xl">
-                  Estás en Semilla, sin ningún cobro
+                  {t('Estás en Semilla, sin ningún cobro')}
                 </h2>
                 <p className="text-ink-700/70 mt-3 text-sm leading-relaxed">
-                  Semilla incluye un proyecto. Los planes pagos amplían el límite y las
-                  herramientas, y se dan de baja desde acá mismo, en un clic.
+                  {t('Semilla incluye un proyecto. Los planes pagos amplían el límite y las herramientas, y se dan de baja desde acá mismo, en un clic.')}
                 </p>
               </div>
               <div className="flex flex-col justify-center gap-3">
@@ -100,10 +117,10 @@ export default async function AccountPage() {
                   href={`${acequiaSiteUrl}/planes`}
                   className="bg-moss-700 hover:bg-moss-900 rounded-lg px-5 py-3 text-center text-sm font-semibold text-white"
                 >
-                  Ver planes
+                  {t('Ver planes')}
                 </a>
                 <Link href="/guia" className="text-moss-700 text-center text-sm hover:underline">
-                  Guía de uso y fuentes
+                  {t('Guía de uso y fuentes')}
                 </Link>
               </div>
             </div>

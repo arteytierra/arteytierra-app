@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth/session';
 import { CanjearForm } from '@/components/CanjearForm';
+import { idiomaDeRenderizado } from '@/lib/i18n';
 
 export const metadata = { title: 'Activar invitación' };
 
@@ -19,5 +20,5 @@ export default async function CanjearPage({
     redirect(`/registro?next=${encodeURIComponent(next)}`);
   }
 
-  return <CanjearForm codigoInicial={codigo} />;
+  return <CanjearForm codigoInicial={codigo} locale={await idiomaDeRenderizado()} />;
 }

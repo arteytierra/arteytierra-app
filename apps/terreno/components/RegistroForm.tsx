@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { getSupabaseBrowserClient } from '@/lib/db/browser';
 import { rutaInterna } from '@/lib/rutaInterna';
+import { textos } from '@/lib/textos';
+import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 
 /** Destino post-registro: `?next=` si es una ruta interna segura, si no la bienvenida. */
 function destinoNext(): string {
@@ -12,7 +14,8 @@ function destinoNext(): string {
   return rutaInterna(n, '/bienvenida');
 }
 
-export function RegistroForm() {
+export function RegistroForm({ locale = DEFAULT_LOCALE }: { locale?: Locale } = {}) {
+  const t = textos(locale);
   const router = useRouter();
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
@@ -35,7 +38,7 @@ export function RegistroForm() {
     setAviso(null);
 
     if (password.length < 8) {
-      setError('La contraseña necesita al menos 8 caracteres.');
+      setError(t('La contraseña necesita al menos 8 caracteres.'));
       return;
     }
 
@@ -52,8 +55,8 @@ export function RegistroForm() {
 
     if (error) {
       setError(error.message === 'User already registered'
-        ? 'Ese email ya tiene cuenta. Probá ingresar.'
-        : 'No pudimos crear la cuenta. Revisá los datos e intentá de nuevo.');
+        ? t('Ese email ya tiene cuenta. Probá ingresar.')
+        : t('No pudimos crear la cuenta. Revisá los datos e intentá de nuevo.'));
       setLoading(false);
       return;
     }
@@ -61,14 +64,14 @@ export function RegistroForm() {
     // Email ya registrado: Supabase devuelve un usuario "fantasma" sin identidades
     // (no filtra que el email existe). Lo tratamos como "ya tenés cuenta".
     if (data.user && data.user.identities && data.user.identities.length === 0) {
-      setError('Ese email ya tiene cuenta. Probá ingresar.');
+      setError(t('Ese email ya tiene cuenta. Probá ingresar.'));
       setLoading(false);
       return;
     }
 
     // Con confirmación de email activada no hay sesión todavía: avisamos que revise el correo.
     if (!data.session) {
-      setAviso('Te enviamos un email para confirmar tu cuenta. Revisá tu bandeja (y el spam).');
+      setAviso(t('Te enviamos un email para confirmar tu cuenta. Revisá tu bandeja (y el spam).'));
       setLoading(false);
       return;
     }
@@ -87,7 +90,7 @@ export function RegistroForm() {
       options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(destinoNext())}` },
     });
     if (error) {
-      setError('No pudimos abrir el registro con Google. Probá nuevamente.');
+      setError(t('No pudimos abrir el registro con Google. Probá nuevamente.'));
       setGoogleLoading(false);
     }
   }
@@ -101,7 +104,7 @@ export function RegistroForm() {
           </svg>
         </div>
         <p className="text-sm text-ink-700/80 leading-relaxed">{aviso}</p>
-        <a href={loginHref} className="inline-block text-sm text-moss-700 hover:underline">Ir a ingresar</a>
+        <a href={loginHref} className="inline-block text-sm text-moss-700 hover:underline">{t('Ir a ingresar')}</a>
       </div>
     );
   }
@@ -120,19 +123,19 @@ export function RegistroForm() {
           <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
           <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
         </svg>
-        {googleLoading ? 'Redirigiendo…' : 'Crear cuenta con Google'}
+        {googleLoading ? t('Redirigiendo…') : t('Crear cuenta con Google')}
       </button>
 
       <div className="flex items-center gap-3">
         <div className="flex-1 h-px bg-bone-200" />
-        <span className="text-xs text-ink-700/50">o</span>
+        <span className="text-xs text-ink-700/50">{t('o')}</span>
         <div className="flex-1 h-px bg-bone-200" />
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-ink-700 mb-1.5">
-            Nombre
+            {t('Nombre')}
           </label>
           <input
             type="text"
@@ -141,14 +144,14 @@ export function RegistroForm() {
             maxLength={120}
             value={nombre}
             onChange={e => setNombre(e.target.value)}
-            placeholder="Cómo te llamás"
+            placeholder={t('Cómo te llamás')}
             className="w-full px-3 py-2.5 rounded-lg border border-bone-200 bg-white text-ink-950 placeholder:text-ink-700/40 focus:outline-none focus:ring-2 focus:ring-moss-500/40 focus:border-moss-500 transition-colors text-sm"
           />
         </div>
 
         <div>
           <label className="block text-sm font-medium text-ink-700 mb-1.5">
-            Email
+            {t('Email')}
           </label>
           <input
             type="email"
@@ -162,14 +165,14 @@ export function RegistroForm() {
 
         <div>
           <label className="block text-sm font-medium text-ink-700 mb-1.5">
-            Contraseña
+            {t('Contraseña')}
           </label>
           <input
             type="password"
             required
             value={password}
             onChange={e => setPassword(e.target.value)}
-            placeholder="Mínimo 8 caracteres"
+            placeholder={t('Mínimo 8 caracteres')}
             className="w-full px-3 py-2.5 rounded-lg border border-bone-200 bg-white text-ink-950 placeholder:text-ink-700/40 focus:outline-none focus:ring-2 focus:ring-moss-500/40 focus:border-moss-500 transition-colors text-sm"
           />
         </div>
@@ -185,25 +188,25 @@ export function RegistroForm() {
           disabled={loading || googleLoading}
           className="w-full py-2.5 px-4 bg-moss-700 hover:bg-moss-900 text-bone-50 font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm"
         >
-          {loading ? 'Creando cuenta…' : 'Crear cuenta'}
+          {loading ? t('Creando cuenta…') : t('Crear cuenta')}
         </button>
 
         <p className="text-[11px] leading-relaxed text-center text-ink-700/55">
-          Al crear tu cuenta aceptás los{' '}
+          {t('Al crear tu cuenta aceptás los')}{' '}
           <a href="/terminos" target="_blank" rel="noopener" className="text-moss-700 underline">
-            Términos de Servicio
+            {t('Términos de Servicio')}
           </a>{' '}
-          y la{' '}
+          {t('y la')}{' '}
           <a href="/privacidad" target="_blank" rel="noopener" className="text-moss-700 underline">
-            Política de Privacidad
+            {t('Política de Privacidad')}
           </a>
           .
         </p>
       </form>
 
       <p className="text-xs text-center text-ink-700/60">
-        ¿Ya tenés cuenta?{' '}
-        <a href={loginHref} className="text-moss-700 hover:underline">Ingresá</a>
+        {t('¿Ya tenés cuenta?')}{' '}
+        <a href={loginHref} className="text-moss-700 hover:underline">{t('Ingresá')}</a>
       </p>
     </div>
   );

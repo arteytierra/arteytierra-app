@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { etiquetaIntl } from '@arteytierra/i18n/config';
+import { DEFAULT_LOCALE, etiquetaIntl } from '@arteytierra/i18n/config';
 import { Fraunces, Inter } from 'next/font/google';
 import './globals.css';
 import { RegistrarSW } from '@/components/RegistrarSW';
 import { ProductJourneyTracker } from '@/components/ProductJourneyTracker';
-import { idiomaDeRenderizado } from '@/lib/i18n';
+import { ScriptIdioma } from '@/components/ScriptIdioma';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -38,18 +38,19 @@ export const viewport: Viewport = {
 };
 
 /**
- * El `lang` sale del idioma en que se está renderizando, no de un literal.
+ * El layout sirve siempre el idioma de la casa, y el navegador lo corrige.
  *
- * Hoy da `es-AR` igual que antes, porque la interfaz existe en un idioma
- * solo. La diferencia es que cuando exista en dos, el atributo lo va a decir:
- * un `lang` que miente hace que el lector de pantalla lea castellano con voz
- * inglesa y que Google indexe la página en el idioma equivocado.
+ * La fase 1 derivaba el `lang` acá con `idiomaDeRenderizado()`, y era seguro
+ * mientras la interfaz existiera en un idioma solo: la función cortaba antes
+ * de leer nada. Con dos idiomas esa misma línea leería la cookie en el layout
+ * raíz y sacaría de prerenderizado **todas** las páginas de acequia. Por eso
+ * el atributo lo termina de resolver `ScriptIdioma`, antes de pintar. El
+ * porqué completo está en ese archivo.
  */
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const locale = await idiomaDeRenderizado();
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={etiquetaIntl(locale)} className={`${fraunces.variable} ${inter.variable}`}>
-      <body><ProductJourneyTracker />{children}<RegistrarSW /></body>
+    <html lang={etiquetaIntl(DEFAULT_LOCALE)} className={`${fraunces.variable} ${inter.variable}`}>
+      <body><ScriptIdioma /><ProductJourneyTracker />{children}<RegistrarSW /></body>
     </html>
   );
 }

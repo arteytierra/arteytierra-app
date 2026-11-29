@@ -7,6 +7,7 @@
  * el sitio tiene prefijo de ruta y acequia tiene el `locale` del perfil.
  */
 
+export * from './catalogo';
 export * from './config';
 export * from './deteccion';
 export * from './fechas';

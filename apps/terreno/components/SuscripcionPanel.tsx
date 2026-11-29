@@ -12,6 +12,8 @@ import {
 import { darDeBajaSuscripcion } from '@/lib/suscribir';
 import type { SuscripcionActual } from '@/lib/auth/plan';
 import { estadoEfectivo, rotuloEstado, type EstadoEfectivo } from '@/lib/suscripcionEstado';
+import { textos } from '@/lib/textos';
+import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 
 /**
  * Estado real de la suscripción y baja en un clic.
@@ -32,7 +34,8 @@ const PROVEEDOR: Record<string, string> = {
   stripe: 'Stripe',
 };
 
-export default function SuscripcionPanel({ suscripcion }: { suscripcion: SuscripcionActual }) {
+export default function SuscripcionPanel({ suscripcion, locale = DEFAULT_LOCALE }: { suscripcion: SuscripcionActual; locale?: Locale }) {
+  const t = textos(locale);
   // El estado que se muestra es el efectivo, no el crudo de la fila: una
   // suscripción `activa` con la vigencia pasada ya no da acceso, y decía "Activa".
   const [estado, setEstado] = useState<EstadoEfectivo>(() => estadoEfectivo(suscripcion));
@@ -67,13 +70,13 @@ export default function SuscripcionPanel({ suscripcion }: { suscripcion: Suscrip
       setConfirmando(false);
       setResultado(
         r.enPrueba
-          ? 'Listo. Cancelaste durante la prueba, así que no se te cobró nada.'
+          ? t('Listo. Cancelaste durante la prueba, así que no se te cobró nada.')
           : r.accesoHasta
-            ? `Listo. No se renueva más, y tenés acceso hasta el ${fecha(r.accesoHasta)}.`
-            : 'Listo. La suscripción quedó dada de baja.',
+            ? t('Listo. No se renueva más, y tenés acceso hasta el {fecha}.', { fecha: fecha(r.accesoHasta) })
+            : t('Listo. La suscripción quedó dada de baja.'),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'No pudimos dar de baja la suscripción.');
+      setError(e instanceof Error ? e.message : t('No pudimos dar de baja la suscripción.'));
     } finally {
       setEnviando(false);
     }
@@ -81,41 +84,46 @@ export default function SuscripcionPanel({ suscripcion }: { suscripcion: Suscrip
 
   return (
     <section className="border-bone-200 mt-5 rounded-2xl border bg-white p-6 md:p-8">
-      <p className="eyebrow">Suscripción</p>
+      <p className="eyebrow">{t('Suscripción')}</p>
       <h2 className="font-display text-ink-950 mt-3 text-2xl">
-        {enPrueba ? `Estás en la prueba de ${diasDeLaPrueba} días` : 'Tu suscripción'}
+        {enPrueba
+          ? t('Estás en la prueba de {dias} días', { dias: diasDeLaPrueba })
+          : t('Tu suscripción')}
       </h2>
 
       <dl className="mt-5 grid gap-4 sm:grid-cols-3">
         <div>
-          <dt className="text-ink-700/50 text-xs uppercase tracking-wider">Estado</dt>
+          <dt className="text-ink-700/50 text-xs uppercase tracking-wider">{t('Estado')}</dt>
+          {/* El rótulo lo decide el motor y vuelve en castellano; se traduce acá,
+              en el borde. Es la ventaja de que la clave sea el castellano: no
+              hay que meterle un traductor a `lib/suscripcionEstado.ts`. */}
           <dd className="text-ink-950 mt-1 text-sm font-semibold">
-            {rotuloEstado(estado, suscripcion.seDaDeBajaAlFinal)}
+            {t(rotuloEstado(estado, suscripcion.seDaDeBajaAlFinal))}
           </dd>
         </div>
         <div>
           <dt className="text-ink-700/50 text-xs uppercase tracking-wider">
-            {enPrueba ? 'Primer cobro' : 'Próximo cobro'}
+            {enPrueba ? t('Primer cobro') : t('Próximo cobro')}
           </dt>
           <dd className="text-ink-950 mt-1 text-sm font-semibold">
             {estado === 'cancelada'
-              ? 'No hay más cobros'
+              ? t('No hay más cobros')
               : estado === 'vencida'
-                ? 'Sin cobro programado'
+                ? t('Sin cobro programado')
                 : fecha(enPrueba ? suscripcion.finDePrueba : suscripcion.vigenteHasta)}
           </dd>
         </div>
         <div>
-          <dt className="text-ink-700/50 text-xs uppercase tracking-wider">Medio de pago</dt>
+          <dt className="text-ink-700/50 text-xs uppercase tracking-wider">{t('Medio de pago')}</dt>
           <dd className="text-ink-950 mt-1 text-sm font-semibold">
-            {esManual ? 'Sin cobro' : PROVEEDOR[suscripcion.provider!] ?? suscripcion.provider}
+            {esManual ? t('Sin cobro') : PROVEEDOR[suscripcion.provider!] ?? suscripcion.provider}
           </dd>
         </div>
       </dl>
 
       {enPrueba && (
         <p className="text-ink-700/70 mt-4 text-sm leading-relaxed">
-          Si das de baja antes del {fecha(suscripcion.finDePrueba)}, no se te cobra nada.
+          {t('Si das de baja antes del {fecha}, no se te cobra nada.', { fecha: fecha(suscripcion.finDePrueba) })}
         </p>
       )}
 
@@ -125,22 +133,22 @@ export default function SuscripcionPanel({ suscripcion }: { suscripcion: Suscrip
           dos cobros vivos; hacerlo durante la prueba no cobra nada acá. */}
       {!yaDeBaja && superiores.length > 0 && (
         <p className="text-ink-700/70 mt-4 text-sm leading-relaxed">
-          {enPrueba ? '¿Te queda chico?' : '¿Necesitás más?'} Podés pasar a{' '}
+          {enPrueba ? t('¿Te queda chico?') : t('¿Necesitás más?')} {t('Podés pasar a')}{' '}
           {superiores.map((p, i) => (
             <span key={p}>
-              {i > 0 && ' o '}
+              {i > 0 && ` ${t('o')} `}
               {ACEQUIA_PLANS[p].selfCheckout ? (
                 <a href={`/suscribir?plan=${p}&periodo=mensual`} className="text-moss-700 underline">
                   {ACEQUIA_PLANS[p].name}
                 </a>
               ) : (
-                `${ACEQUIA_PLANS[p].name} (el alta la hacemos nosotros: escribinos)`
+                t('{plan} (el alta la hacemos nosotros: escribinos)', { plan: ACEQUIA_PLANS[p].name })
               )}
             </span>
           ))}
           . {enPrueba
-            ? 'Cerramos esta prueba sin cobrarte y arranca el plan nuevo.'
-            : 'Cerramos esta suscripción y arranca la nueva.'}
+            ? t('Cerramos esta prueba sin cobrarte y arranca el plan nuevo.')
+            : t('Cerramos esta suscripción y arranca la nueva.')}
         </p>
       )}
 
@@ -153,8 +161,7 @@ export default function SuscripcionPanel({ suscripcion }: { suscripcion: Suscrip
 
       {esManual && !yaDeBaja && (
         <p className="text-ink-700/70 mt-4 text-sm leading-relaxed">
-          Este acceso fue otorgado a mano y no tiene ningún cobro asociado, así que no hay nada
-          que dar de baja. Si querés cerrarlo, escribinos.
+          {t('Este acceso fue otorgado a mano y no tiene ningún cobro asociado, así que no hay nada que dar de baja. Si querés cerrarlo, escribinos.')}
         </p>
       )}
 
@@ -166,19 +173,19 @@ export default function SuscripcionPanel({ suscripcion }: { suscripcion: Suscrip
               onClick={() => setConfirmando(true)}
               className="border-bone-200 text-clay-700 hover:border-clay-500 rounded-lg border px-5 py-3 text-sm font-semibold"
             >
-              Dar de baja la suscripción
+              {t('Dar de baja la suscripción')}
             </button>
           ) : (
             <div className="border-sun-300 bg-sun-50 rounded-xl border p-4">
               <p className="text-ink-950 text-sm font-semibold">
                 {enPrueba
-                  ? '¿Damos de baja? No se te va a cobrar nada.'
-                  : '¿Damos de baja la renovación?'}
+                  ? t('¿Damos de baja? No se te va a cobrar nada.')
+                  : t('¿Damos de baja la renovación?')}
               </p>
               <p className="text-ink-700/70 mt-1 text-sm leading-relaxed">
                 {enPrueba
-                  ? 'Perdés el acceso al plan y volvés a Semilla.'
-                  : 'No se cobra más. Conservás el acceso hasta que termine el período que ya pagaste.'}
+                  ? t('Perdés el acceso al plan y volvés a Semilla.')
+                  : t('No se cobra más. Conservás el acceso hasta que termine el período que ya pagaste.')}
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <button
@@ -187,7 +194,7 @@ export default function SuscripcionPanel({ suscripcion }: { suscripcion: Suscrip
                   disabled={enviando}
                   className="bg-clay-700 hover:bg-clay-900 rounded-lg px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
                 >
-                  {enviando ? 'Dando de baja…' : 'Sí, dar de baja'}
+                  {enviando ? t('Dando de baja…') : t('Sí, dar de baja')}
                 </button>
                 <button
                   type="button"
@@ -195,7 +202,7 @@ export default function SuscripcionPanel({ suscripcion }: { suscripcion: Suscrip
                   disabled={enviando}
                   className="text-ink-700/70 px-2 py-2.5 text-sm font-semibold hover:underline"
                 >
-                  Mejor no
+                  {t('Mejor no')}
                 </button>
               </div>
             </div>
@@ -204,8 +211,10 @@ export default function SuscripcionPanel({ suscripcion }: { suscripcion: Suscrip
       )}
 
       <p className="text-ink-700/60 mt-5 text-xs leading-relaxed">
-        Podés arrepentirte dentro de los 10 días de contratado y pedir el reintegro, según el
-        artículo 34 de la Ley 24.240.
+        {/* La oración se traduce porque es información para quien compra; el
+            nombre de la ley no, porque es la ley que rige el contrato. El
+            texto legal mismo está en /terminos y sigue en castellano. */}
+        {t('Podés arrepentirte dentro de los 10 días de contratado y pedir el reintegro, según el artículo 34 de la Ley 24.240.')}
       </p>
     </section>
   );

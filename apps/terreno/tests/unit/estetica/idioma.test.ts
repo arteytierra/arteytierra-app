@@ -169,16 +169,28 @@ describe('el mismo número en otro idioma es otro string, y ahí está el riesgo
 });
 
 describe('la bandera no puede ofrecer un idioma que no existe', () => {
-  it('ACEQUIA TIENE INTERFAZ EN CASTELLANO Y EN NINGÚN OTRO IDIOMA', () => {
-    // El día que la fase 2 traduzca la interfaz, este test cambia con el
-    // cambio. Hasta entonces, declarar un idioma más acá sin traducir nada
-    // haría que la app saliera en castellano con el `lang` de otro idioma.
-    expect([...LOCALES_CON_INTERFAZ]).toEqual(['es']);
+  it('ACEQUIA TIENE INTERFAZ EN CASTELLANO Y EN PORTUGUÉS, Y EN NADA MÁS', () => {
+    // Cambió con la fase 2, que es lo que el test anterior anunciaba. Sumar un
+    // idioma más acá sin traducir nada haría que la app saliera en castellano
+    // con el `lang` de otro idioma.
+    expect([...LOCALES_CON_INTERFAZ]).toEqual(['es', 'pt']);
   });
 
-  it('ENABLE_LOCALES=pt NO ENCIENDE EL PORTUGUÉS SI NO HAY PORTUGUÉS', () => {
-    expect(localesHabilitados('pt', LOCALES_CON_INTERFAZ)).toEqual(['es']);
-    expect(localesHabilitados('en,fr,pt', LOCALES_CON_INTERFAZ)).toEqual(['es']);
+  it('ESTAR ESCRITO NO ES ESTAR PRENDIDO: SIN BANDERA SALE CASTELLANO', () => {
+    // La red que impide que el portugués a medio escribir salga por accidente:
+    // en producción `ENABLE_LOCALES` no está puesta.
+    expect(localesHabilitados(undefined, LOCALES_CON_INTERFAZ)).toEqual(['es']);
+    expect(localesHabilitados('', LOCALES_CON_INTERFAZ)).toEqual(['es']);
+  });
+
+  it('ENABLE_LOCALES=fr NO ENCIENDE EL FRANCÉS, QUE NO ESTÁ ESCRITO', () => {
+    expect(localesHabilitados('fr', LOCALES_CON_INTERFAZ)).toEqual(['es']);
+    expect(localesHabilitados('en,fr', LOCALES_CON_INTERFAZ)).toEqual(['es']);
+  });
+
+  it('ENABLE_LOCALES=pt SÍ ENCIENDE EL PORTUGUÉS, QUE SÍ LO ESTÁ', () => {
+    expect(localesHabilitados('pt', LOCALES_CON_INTERFAZ)).toEqual(['es', 'pt']);
+    expect(localesHabilitados('en,fr,pt', LOCALES_CON_INTERFAZ)).toEqual(['es', 'pt']);
   });
 
   it('PERO SÍ LO ENCIENDE CUANDO EL IDIOMA ESTÁ ESCRITO', () => {
