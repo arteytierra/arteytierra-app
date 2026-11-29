@@ -131,6 +131,24 @@ nombres propios —Kaqchikel, Mapuche, Diaguita, Valparaíso— que no se traduc
 nunca. Un medidor no puede distinguir un rótulo del nombre de un pueblo, así
 que no se cuentan, y eso queda escrito al lado del código que no los cuenta.
 
+Que era un piso quedó **demostrado al traducir**, y no hubo que discutirlo: la
+2d-1 llevó el total de 26.835 a **27.062 sin agregar una sola pantalla**. Lo
+único que hizo fue juntar fragmentos en oraciones enteras —«Afinada a » más
+un número más « mm/año» pasa a ser una oración con una marca adentro—, y un
+fragmento no se cuenta como prosa aunque haya que traducirlo. Traducir un
+panel **sube** el corpus medido, porque recupera lo que el medidor no podía
+ver.
+
+**Y la cáscara no incluye `lib/`.** El medidor recorre `components/`, `app/` y
+`hooks/`, que es la definición de cáscara de este plan; los motores son el
+renglón de ~51.000 palabras de la tabla de arriba y el contenido territorial
+el de ~158.000, los dos en `lib/`. Vale decirlo porque algunos motores
+**escriben texto que sale en un panel de la fase 2**: `lib/saludCalculo.ts`
+(2.342 palabras), `lib/planilla.ts` (2.025) y `lib/balanceHidrico.ts` (1.181)
+no están en las 27.062 y aun así son la costura visible de cada rebanada —el
+marco del bloque habla portugués y lo que el motor escribe adentro, no—. El
+`lib/` entero, con el mismo medidor, son 255.322 palabras en 176 archivos.
+
 La lección de la fase 1 era que el número que entra en un renglón de un plan
 es siempre el más chico de los que se podían contar. La de acá es la otra
 mitad, y vino dos veces: **un medidor se equivoca para arriba igual que para
@@ -367,8 +385,9 @@ arruina el resto. No cambia una sola pantalla: los 3.891 tests de acequia y los
 
 ### Fase 2 — acequia en cuatro idiomas, con el contenido declarado
 
-**26.835 palabras por idioma**, no ~8.600 ni 23.537 ni 15.925: el número se
-midió cuatro veces y la historia está en la corrección del §3. Interfaz,
+**27.062 palabras por idioma**, no ~8.600 ni 23.537 ni 15.925 ni 26.835: el
+número se midió cuatro veces y después subió solo al traducir; la historia
+está en la corrección del §3. Interfaz,
 páginas, login, registro, cuenta y los avisos del mapa.
 
 Al terminar esta fase **la app se puede vender en tres idiomas**: la interfaz
@@ -544,22 +563,85 @@ nombre correcto— y sin embargo el botón de restaurar nunca se iba y **cada
 camino, aguada, zona, sector y pin nuevo caía en «Dibujos»**. Ocho tests
 nuevos lo fijan.
 
-Hecho hasta acá: **691 entradas de catálogo, 3.630 palabras de castellano**,
-sobre 22 archivos y 6 bloques de constantes declarados.
+Hecho al cerrar la 2c: **691 entradas de catálogo, 3.630 palabras de
+castellano**, sobre 22 archivos y 6 bloques de constantes declarados.
 
-#### 2d · Lo que falta de la fase 2
+#### 2d-1 · El clima del terreno, en portugués · **hecho**
 
-Los paneles de cada análisis: **22.990 palabras en 130 archivos**, con el
-medidor de la cuarta medición. Es el trabajo que hace que prender la bandera
-tenga sentido, y el que necesita la decisión de traductor técnico contra
-máquina con revisión.
+El escalón 1 de la Escala, entero: la clase de Köppen con su prosa y su
+deriva a futuro, el resumen anual, la corrección de temperatura por altura,
+los extremos y el clima de riesgo, los gráficos mensuales, la rosa de los
+vientos, las heladas y la calibración de la lluvia.
 
-Los renglones de arriba: `CutFillPanel.tsx` 1.409, `app/api/` 1.205,
+**Lo que esta rebanada agrega al patrón: una tabla puede ser dato y rótulo a
+la vez.** La 2b dejó escrita la regla —lo que se muestra se traduce, lo que se
+guarda o se compara, no— y la 2c la confirmó cuatro veces. Acá apareció el
+caso en que **el mismo string es las dos cosas**:
+
+- el nombre del mes se dibuja en el eje de dos gráficos *y* se guarda en la
+  serie mensual del proyecto *y* se compara con `includes` para pintar los
+  meses sin riesgo de helada;
+- la clase de aridez se muestra en el banner *y* elige, con un `switch` sobre
+  el string exacto, la banda de la figura 12 de AH-590 que da la lámina de
+  agua permanente de una represa.
+
+La salida no es elegir una de las dos: es **traducir lo más tarde posible**.
+La tabla devuelve castellano siempre y el que dibuja envuelve con `t()`. Las
+ocho tablas de Köppen, los doce meses, las seis clases de aridez y las cuatro
+oraciones de la deriva quedan declaradas como bloques en el guardia, así que
+cada oración de ellas tiene que estar en el catálogo igual; lo que no pasa por
+ahí es la traducción.
+
+Si se hiciera al revés —traducir en el origen— el `switch` de la represa
+caería en su rama por defecto, y el informe diría «falta la clase de aridez
+del predio», que sería mentira: no falta, está en otro idioma. La represa
+saldría dimensionada con la banda del medio de la tabla. Y
+`factorEvaporacionEspejo`, que pregunta `claseAridez === 'Húmedo'`, se
+volvería `false` **sin avisar nada**. Es el modo típico de falla de esta app:
+no se estrella, imprime otro número.
+
+**Una red nueva, que no es de literales sino de clases.** El guardia exige que
+cada criterio de Köppen esté en el catálogo, pero la prosa de una clase son
+dos o tres criterios unidos: si a uno le falta la traducción, el párrafo sale
+mitad portugués y mitad castellano **para esa clase sola**, y las otras treinta
+se ven bien. `tests/unit/clima/koppenIdioma.test.ts` recorre las 31 y pide que
+ninguna tenga un criterio en castellano. Diez tests, probados inyectando el
+defecto.
+
+**Una duplicación menos:** el bloque de calibración tenía los doce meses
+escritos otra vez a mano, al lado de `MESES` de `lib/clima.ts`. No mentiía
+todavía porque nadie las compara, pero traducir una y no la otra habría dado
+una grilla de carga en portugués con la tabla de arriba en castellano. Ahora
+las dos leen de `MESES`.
+
+**Lo que no se traduce, y no es un olvido:** los nombres de fuente y de método
+—«NASA POWER», «ERA5», «Gumbel sobre máximos anuales»— son citas, y una cita
+traducida deja de poder buscarse. Los rumbos de la rosa («NE», «SSO») se
+escriben igual en los dos idiomas, pero el motivo para no tocarlos es que
+`azimutDeRumbo` los vuelve a leer para orientar un quebra-vento. Y las
+oraciones que arma un motor con números adentro —`heladas.periodo_libre`,
+`correccion_altura.leyenda`, las advertencias de la calibración de la serie—
+viven en `lib/` y son de otra fase.
+
+Hecho hasta acá: **878 entradas de catálogo, 5.122 palabras de castellano**,
+sobre 23 archivos y 17 bloques de constantes.
+
+#### 2d-2 · Lo que falta de la fase 2
+
+**22.395 palabras en 129 archivos.** Es el trabajo que hace que prender la
+bandera tenga sentido, y el que necesita la decisión de traductor técnico
+contra máquina con revisión.
+
+Lo primero, por estar adentro de una pantalla que ya habla portugués:
+`BalanceHidricoBloque.tsx` (336) más `lib/balanceHidrico.ts` (1.181), que se
+dibuja en medio del panel de clima.
+
+Después, los renglones de arriba: `CutFillPanel.tsx` 1.409, `app/api/` 1.205,
 `ContextoPanel.tsx` 1.118, `CorteDeForrajeBloque.tsx` 932,
 `PastoreoPanel.tsx` 718, `ReservaPredioPanel.tsx` 686,
-`RepresaCriteriosBloque.tsx` 675. Y dos libs que no son paneles pero escriben
-texto que sale en pantalla: `lib/saludCalculo.ts` 2.342 —el texto de cada
-observación, cuyo marco ya habla portugués— y `lib/planilla.ts` 2.025.
+`RepresaCriteriosBloque.tsx` 675. Y las libs que escriben texto de pantalla y
+no entran en la cuenta de la cáscara: `lib/saludCalculo.ts` 2.342 —el texto de
+cada observación, cuyo marco ya habla portugués— y `lib/planilla.ts` 2.025.
 `InformeView.tsx` (1.647) y `app/guia/` (921) son fase 3.
 
 **Lo que no se traduce, y no es un olvido:** `/terminos`, `/privacidad` y
@@ -621,13 +703,13 @@ el portugués.
    idioma. Pasar 1,3 millones de caracteres de contenido con fuentes por una
    máquina y publicarlo sin revisión es, en este producto, el peor negocio
    posible.
-4. **La plata.** 218.000 palabras por idioma si se hiciera todo; **26.835 por
-   idioma** para tener la app usable —**80.505 para los tres**: ver la
-   corrección del §3, que corrige también los 70.600 y los 47.800 que dijo
-   este renglón antes—; ~179.000 para las tres fases traducibles completas en
-   un idioma. De esas 26.835 ya están hechas **3.630 en portugués** —691
-   entradas de catálogo: el camino de la cuenta, el marco del mapa y el panel
-   de capas—, y quedan **22.990**, que son los paneles de cada análisis.
+4. **La plata.** 218.000 palabras por idioma si se hiciera todo; **27.062 por
+   idioma** para tener la app usable —**81.186 para los tres**: ver la
+   corrección del §3, que corrige también los 70.600, los 47.800 y los 80.505
+   que dijo este renglón antes—; ~179.000 para las tres fases traducibles
+   completas en un idioma. De esas 27.062 ya están hechas **5.122 en
+   portugués** —878 entradas de catálogo: el camino de la cuenta, el marco del
+   mapa, el panel de capas y el clima—, y quedan **22.395**.
 5. **Si los ocho nombres de la Escala se traducen.** Hoy no: se escriben como
    nombre de carpeta del proyecto y salen en el DXF. El precio es una costura
    visible —el riel dice «3 · Água», la carpeta «3 · Agua»—. Ahora que las
