@@ -68,7 +68,7 @@ libremente; tocar sólo con intención explícita y validación:
 
 | Archivo | Qué es |
 |---|---|
-| `aguadas.ts` | Diseño de aguadas: escurrimiento + sitios óptimos de cosecha de agua. |
+| `aguadas.ts` | **Solo el tipo `ElementoAguada`**: la aguada que el usuario dibujó en el mapa. El motor que tenía —coeficiente anual de 0,25 sin fuente, «1 m de lluvia», «3 m² por m³» y un área de aporte que era la envolvente convexa de los puntos más altos— se borró: su único consumidor, `AguadasPanel`, había dejado de montarse, y cada una de esas cuentas ya existía citada en `cuenca.ts`, `cuencaHidro.ts`, `vaso.ts` y `keyline.ts`. |
 | `swales.ts` | Zanjas de infiltración (swales) a nivel, siguiendo la curva. |
 | `cortafuegos.ts` | Cortafuegos sobre líneas de cresta (divisorias). |
 | `represa.ts` | Simulación mensual de represa/embalse. |
