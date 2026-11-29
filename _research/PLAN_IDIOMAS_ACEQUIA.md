@@ -119,6 +119,49 @@ traducir una sola palabra.** El texto queda con `{lluviaMm}` y el número lo pon
 el código con el formateador del idioma. Esto es refactor con compuerta, no
 traducción, y va primero porque después se multiplica por tres.
 
+#### Corrección de la fase 1: los 788 no son una tarea, son tres
+
+La primera versión de este apartado contaba los 788 juntos y los ponía en un
+renglón de la fase 1. Al repartirlos por fase
+(`_research/i18n-medicion/repartir-magnitudes.py`) resulta que no son el mismo
+problema y no se arreglan igual:
+
+| dónde | literales | caracteres |
+|---|---|---|
+| fase 2 · cáscara (interfaz y páginas) | 24 | 1.888 |
+| fase 3 · motores, informe y guía | 249 | 24.233 |
+| fase 4 · contenido territorial | **515** | **310.110** |
+
+**El 92 % de los caracteres está en las fichas de ecorregión**, donde el número
+no tiene una constante al lado: *es* el dato. «1.418,4 mm» en la ficha del
+miombo seco es una precipitación medida, y sacarla a interpolación no es un
+refactor de prosa, es mover el dato al modelo de la ficha, 260 veces. Eso es
+trabajo de la fase 4 y hay que presupuestarlo ahí, no antes.
+
+Y de los 273 que quedan, **la mayoría son citas**: `Open-Meteo / ERA5
+(reanálisis, ~10 km)`, `ERA5-Land, capa de 28 a 100 cm`, `Mapa de 1 km (Beck et
+al., 1991–2020)`, `Copernicus GLO-30 (~30 m)`, `ke = 0,9 contra 0,2 de una
+campana` del HDS-5, `art. 34 de la Ley 24.240`. Son nombres de fuente,
+versiones de dataset, resoluciones y referencias legales, y por el §4.2 **no se
+traducen**: el arreglo no es interpolarlas, es que no entren nunca a la capa de
+traducción.
+
+Lo que sí es un problema de hoy —y no de traducción— es el subconjunto donde la
+magnitud está **dos veces en el mismo archivo**: una como constante y otra
+escrita a mano en un texto. Ahí la prosa ya puede estar mintiendo, igual que los
+precios que encontró la fase 0. Son 84
+(`_research/i18n-medicion/magnitud-duplicada.py`), y la fase 1 arregló los de la
+cáscara: el sobrealto por asentamiento, que el panel escribía «5 %» y «10 %» al
+lado de las constantes `ASENTAMIENTO_RODILLO_PCT` y
+`ASENTAMIENTO_SIN_RODILLO_PCT` que `represaDiseno.ts` ya interpolaba en sus
+propias notas; el agua útil asumida de riego, que estaba como `: 120` y como
+«120 mm/m» a setenta líneas; y el 0,25 de las aguadas, que estaba **seis veces**
+—cuatro literales en `aguadas.ts` y dos a mano en el panel— y que además eran
+**dos 0,25 distintos**: el coeficiente de escurrimiento y la fracción de
+elevación del keyline. Ese último tenía arriba un comentario que decía «aprox.
+1/3 desde abajo» sobre un `0.25`, que es un cuarto: el comentario ya estaba
+diciendo otra cosa que el código.
+
 ### 4.2 Los nombres comunes no se traducen: se buscan
 
 `especies.ts` tiene `nombre: 'Yuca / mandioca'` y
@@ -151,12 +194,23 @@ decimal en los tests. Hay dos caminos y conviene elegir a sabiendas:
 Va la capa paralela, con tests propios: completitud, y que la traducción no
 tenga dígitos donde el castellano tiene interpolación.
 
-### 4.4 Los 381 `'es-AR'`
+### 4.4 Los `'es-AR'` · **hecho en la fase 1**
 
-El formateo está clavado en 381 llamadas. Mientras eso siga así, la app puede
-estar perfectamente traducida y seguir escribiendo «1.418,4» a un lector
-estadounidense. Va un único `formatearNumero(valor, locale)` y un test que
-prohíbe el literal `'es-AR'` fuera de ese módulo.
+El formateo estaba clavado en 376 llamadas —el plan decía 381, contadas de otra
+manera— repartidas en 75 archivos de `apps/terreno`. Mientras eso siguiera así,
+la app podía estar perfectamente traducida y seguir escribiendo «1.418,4» a un
+lector estadounidense, que lo lee como uno coma cuatro: mil veces menos.
+
+Ahora la etiqueta sale de `etiquetaIntl(locale)` en `@arteytierra/i18n`, y
+`apps/terreno/tests/unit/estetica/idioma.test.ts` se pone rojo con dos redes: si
+alguien escribe una de las cuatro etiquetas en código, y si alguien le pasa un
+literal a `Intl` o a un `toLocale…`. La segunda es más ancha: agarra también un
+`'de-DE'` que no esté en la lista.
+
+Quedan los 92 `'es-AR'` de `apps/web`, 67 archivos, y la mayoría están en
+`/admin`, que es pantalla de staff y va a seguir en castellano. No entraron en
+la fase 1 porque el riesgo que describe el §4.1 es de la app, no del panel
+interno; el día que entren, el guardia ya está escrito y se copia.
 
 ---
 
@@ -212,16 +266,46 @@ Lo que no se hizo y sigue abierto:
   formación del 21 de septiembre al 30 de noviembre y el intensivo del 10 de
   octubre. Eso es contenido, no traducción, y es de Jonatan.
 
-### Fase 1 — los cimientos (nada visible, todo medible)
-
-1. `packages/i18n` compartido.
-2. `formatearNumero(valor, locale)` y los 381 `'es-AR'` adentro.
-3. **Sacar las magnitudes de la prosa**: 788 literales a interpolación.
-4. `locale` del perfil leído por la app, y el `lang` del `<html>` que lo
-   respete.
+### Fase 1 — los cimientos (nada visible, todo medible) · **hecha**
 
 Es la fase que hace que las otras sean posibles, y la única que si se saltea
-arruina el resto.
+arruina el resto. No cambia una sola pantalla: los 3.891 tests de acequia y los
+251 del sitio pasan sin tocar una aserción, y eso era el punto.
+
+1. **`packages/i18n` compartido.** `config.ts`, `localize.ts` y los cuatro
+   diccionarios salieron de `apps/web/lib/i18n` al paquete, con `numeros.ts`,
+   `fechas.ts`, `texto.ts` y `deteccion.ts` nuevos. Nada del paquete importa
+   `next/headers`: la detección es pura y recibe los valores ya leídos, así que
+   cada app pone su adaptador de tres líneas y los tests no necesitan simular
+   una request. `apps/web/lib/i18n/config.ts` queda como la puerta del sitio
+   —re-exporta el paquete y guarda lo que sólo el sitio sabe, `RUTAS_TRADUCIDAS`
+   y `LOCALES_CON_PAGINAS`—, así que los veintidós archivos que lo importan no
+   se tocaron.
+2. **`formatearNumero(valor, locale)` y los `'es-AR'` adentro.** 357 de los 376
+   sitios los reescribió un guión que camina la expresión para atrás desde el
+   punto —`Math.round(x * 10).toLocaleString(…)` entra entero, `a + b.toLocale…`
+   toma sólo `b`—; los 19 que quedaban no se podían hacer solos y se hicieron a
+   mano: dos con `?.` sobre un `number | null`, cinco fechas, dos
+   `toLocaleLowerCase`, la constante propia de `unidades.ts` y el `numeroAR` de
+   `geometria.ts`, que al dejar de formatear en es-AR dejó de poder llamarse
+   así. Ver §4.4.
+3. **Sacar las magnitudes de la prosa.** Acá el plan estaba mal planteado y la
+   corrección está en el §4.1: los 788 literales son tres problemas distintos
+   —515 son contenido territorial de la fase 4, la mayoría del resto son citas
+   que por el §4.2 no se traducen, y 84 son duplicaciones que ya pueden estar
+   mintiendo hoy—. La fase 1 arregló las duplicaciones de la cáscara y dejó los
+   dos guiones que vuelven a sacar el número.
+4. **El `locale` del perfil y el `lang` del `<html>`.** `app.profiles.locale`
+   viaja ahora en `SessionUser`, en la misma consulta que el nombre: ningún
+   viaje más a la base. El `lang` sale de `etiquetaIntl(await
+   idiomaDeRenderizado())`, y hoy da `es-AR` igual que antes **a propósito**:
+   `LOCALES_CON_INTERFAZ` dice que la interfaz existe en castellano y nada más,
+   así que declarar otro idioma sacaría castellano con el `lang` equivocado, que
+   es peor que no hacer nada. Mientras haya un solo idioma la función corta
+   antes de leer nada, y eso no es una optimización: `cookies()` y
+   `auth.getUser()` en el layout raíz saca de prerenderizado **todas** las
+   páginas. Verificado en el build: las quince rutas estáticas de acequia
+   siguen estáticas.
 
 ### Fase 2 — acequia en cuatro idiomas, con el contenido declarado
 
@@ -317,6 +401,10 @@ los números en vez de creerle a este documento:
 | `medir-magnitudes-en-prosa.py` | los 788 literales con un número adentro |
 | `repartir-por-fase-e-idioma.py` | el reparto de las fases 2, 3 y 4 |
 | `repartir-practicas-historicas.py` | `practicasHistoricas.ts` por territorio |
+| `repartir-magnitudes.py` | los 788 literales repartidos por fase (ver §4.1) |
+| `magnitud-duplicada.py` | las magnitudes que están dos veces en el mismo archivo |
+| `auditar-deriva-paginas.py` | la deriva de las páginas traducidas del sitio (fase 0) |
+| `auditar-diccionarios.py` | las claves que le faltan a cada diccionario |
 
 Los dos primeros toman la ruta de la app como argumento; los dos últimos la
 tienen adentro. Piden Python 3 y nada más:
