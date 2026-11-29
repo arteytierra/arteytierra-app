@@ -40,25 +40,36 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  *   topografía, el plano, las curvas de nivel con sus advertencias, la
  *   erosión, los overlays de diseño— más los dos bloques que comparten todos
  *   los paneles: la cautela y la salud del cálculo.
+ * - **El clima del terreno** —el escalón 1 de la Escala: la clase de Köppen
+ *   con su prosa y su deriva a futuro, el resumen anual, los extremos, los
+ *   gráficos mensuales, las heladas y la calibración de la lluvia— con las
+ *   tablas que lo alimentan: las 31 clases, los doce meses y las seis clases
+ *   de aridez.
  *
- * Son 691 entradas de catálogo, 3.630 palabras de castellano, sobre 22
- * archivos y 6 bloques de constantes declarados en
+ * Son 878 entradas de catálogo, 5.122 palabras de castellano, sobre 23
+ * archivos y 17 bloques de constantes declarados en
  * `tests/unit/estetica/textos.test.ts`.
  *
- * Sin traducir todavía: los paneles de cada análisis, el informe y la guía.
- * Medidos: **22.990 palabras en 130 archivos**, de una cáscara de 26.835.
+ * Sin traducir todavía: el resto de los paneles, el informe y la guía.
+ * Medidos: **22.395 palabras en 129 archivos**, de una cáscara de 27.062.
  *
  * Ese número se midió cuatro veces y cambió las cuatro —~8.600, 23.537,
  * 15.925 y 26.835—, dos veces para abajo y dos para arriba, y la historia
  * está en el §3 de `_research/PLAN_IDIOMAS_ACEQUIA.md` porque de ahí sale el
- * presupuesto. La última es la primera que cuenta la prosa larga de JSX, que
+ * presupuesto. La cuarta es la primera que cuenta la prosa larga de JSX, que
  * son justo las oraciones más caras: las notas de método y las citas de
- * fuente, que el formateador parte en varias líneas. Y sigue siendo un piso,
- * no un techo: no cuenta las oraciones con una interpolación en el medio ni
- * los rótulos de una palabra.
+ * fuente, que el formateador parte en varias líneas.
  *
- * Hasta que eso esté, prender la bandera daría un mapa con el marco y el
- * panel de capas en portugués y cada análisis en castellano.
+ * Y que era un piso quedó demostrado al traducir: la 2d-1 subió el total de
+ * 26.835 a 27.062 **sin agregar una sola pantalla**. Lo que hizo fue juntar
+ * fragmentos en oraciones enteras —«Afinada a » más un número más
+ * « mm/año» pasa a ser una oración con una marca—, y un fragmento no se
+ * cuenta como prosa aunque haya que traducirlo. El medidor cuenta lo que un
+ * traductor toca, y los fragmentos los ve de menos.
+ *
+ * Hasta que eso esté, prender la bandera daría un mapa con el marco, el
+ * panel de capas y el clima en portugués, y los otros análisis en
+ * castellano.
  *
  * Los textos legales —`/terminos`, `/privacidad`, `/arrepentimiento`— **no se
  * traducen y no es un olvido**: son el contrato bajo la ley argentina

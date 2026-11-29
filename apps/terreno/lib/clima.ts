@@ -29,7 +29,23 @@ export {
  */
 export const MJ_POR_KWH = 3.6;
 
-export const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'] as const;
+/**
+ * Los doce meses, abreviados.
+ *
+ * **No se traducen acá.** Este array es a la vez rótulo y dato: `mes` se
+ * guarda en el proyecto como parte de la serie mensual, y
+ * `heladas.meses_riesgo` / `meses_seguras` se comparan con `includes` sobre
+ * estos mismos strings. Traducirlos en el origen rompería la comparación y
+ * dejaría proyectos guardados con los meses en el idioma de quien los hizo.
+ *
+ * El panel los traduce al dibujarlos (`t(m.mes)`), que es lo más tarde
+ * posible. Es la regla de la fase 2b —lo que se muestra se traduce, lo que se
+ * guarda o se compara, no— cuando el mismo string es las dos cosas.
+ */
+export const MESES = [
+  'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+  'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic',
+] as const;
 export type MesIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
 
 export interface MesDato {
@@ -876,15 +892,39 @@ export function clasificarKoppen(lat: number, meses: MesDato[]): Koppen {
 
 // ─── Índice de aridez (UNEP) ──────────────────────────────────────────────────
 
+/**
+ * Las seis clases de aridez y su corte superior de P/ETP, según el PNUMA/UNEP
+ * (World Atlas of Desertification, 1992). Estaban escritas adentro de la
+ * cadena de `if` y ahora están acá, en un solo lugar, porque **la clase se
+ * usa como dato río abajo**.
+ *
+ * `represaDiseno.ts` elige con ella la banda de la figura 12 de AH-590 —la
+ * lámina de agua permanente que tiene que quedar en el vaso— con un `switch`
+ * sobre estos strings exactos, y `factorEvaporacionEspejo` pregunta
+ * `claseAridez === 'Húmedo' || === 'Subhúmedo'`.
+ *
+ * De ahí que **no se traduzcan en el origen.** Si esta función devolviera
+ * portugués, el `switch` caería en su rama por defecto y la represa saldría
+ * dimensionada con la banda del medio avisando «falta la clase de aridez del
+ * predio», que sería mentira: no falta, está en otro idioma. Y la pregunta
+ * del espejo de agua no avisa nada: se volvería `false` en silencio. El panel
+ * las traduce al mostrarlas, con `t()`.
+ */
+const CLASES_ARIDEZ = [
+  { hasta: 0.03,     clase: 'Hiperárido' },
+  { hasta: 0.2,      clase: 'Árido' },
+  { hasta: 0.5,      clase: 'Semiárido' },
+  { hasta: 0.65,     clase: 'Seco subhúmedo' },
+  { hasta: 1,        clase: 'Subhúmedo' },
+  { hasta: Infinity, clase: 'Húmedo' },
+] as const;
+
+/** Índice de aridez P/ETP y su clase. Ver `CLASES_ARIDEZ`. */
 export function clasificarAridez(precipAnual: number, etpAnual: number): IndiceAridez {
   const valor = etpAnual > 0 ? precipAnual / etpAnual : 0;
-  let clase: string;
-  if (valor < 0.03)      clase = 'Hiperárido';
-  else if (valor < 0.2)  clase = 'Árido';
-  else if (valor < 0.5)  clase = 'Semiárido';
-  else if (valor < 0.65) clase = 'Seco subhúmedo';
-  else if (valor < 1)    clase = 'Subhúmedo';
-  else                   clase = 'Húmedo';
+  // El último corte es `Infinity`, así que siempre hay una fila; el `??` está
+  // por `noUncheckedIndexedAccess` y no por duda.
+  const clase = CLASES_ARIDEZ.find(c => valor < c.hasta)?.clase ?? 'Húmedo';
   return { valor: Math.round(valor * 100) / 100, clase };
 }
 

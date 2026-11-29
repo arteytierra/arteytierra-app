@@ -997,4 +997,296 @@ export const pt: Catalogo = {
   'Seleccioná un dibujo en el mapa para rotar, escalar, desfasar y más.':
     'Selecione um desenho no mapa para rotacionar, escalar, deslocar e mais.',
   'Copiar / Matriz': 'Copiar / Matriz',
+
+  // ── 2d · El clima del terreno ──────────────────────────────────────────────
+  //
+  // El escalón 1 de la Escala de Permanencia. Lo técnico de acá no es
+  // adorno: «declividade» es el término del campo en portugués y
+  // «chuva de projeto» es como se llama la tormenta de diseño en la
+  // ingeniería brasileña. Los nombres de fuente y de método no aparecen en
+  // esta lista porque no se traducen: son citas.
+  'No se pudieron calcular los extremos.': 'Não foi possível calcular os extremos.',
+  'No se pudo obtener los datos climáticos.': 'Não foi possível obter os dados climáticos.',
+  'Trazá al menos 3 mojones para consultar el clima del centroide del terreno.':
+    'Marque ao menos 3 marcos para consultar o clima do centroide do terreno.',
+  'Clima del terreno': 'Clima do terreno',
+  'Cargando…': 'Carregando…',
+  'Actualizar': 'Atualizar',
+  'Cargar': 'Carregar',
+
+  // El banner de la clase climática.
+  'Clasificación climática': 'Classificação climática',
+  // La cita queda igual en los dos idiomas; está declarada en
+  // IGUALES_A_PROPOSITO.
+  'Mapa de 1 km (Beck et al., 1991–2020)': 'Mapa de 1 km (Beck et al., 1991–2020)',
+  'Calculado con las medias mensuales del predio':
+    'Calculado com as médias mensais da propriedade',
+  '· con las medias daría {codigo}: estás sobre un límite':
+    '· com as médias daria {codigo}: você está sobre um limite',
+  '· el mapa de 1 km dice {codigo}: estás sobre un límite y tu lluvia lo cruza':
+    '· o mapa de 1 km diz {codigo}: você está sobre um limite e a sua chuva o cruza',
+  'Sin proyección a futuro: {motivo}. La clase de arriba es la calculada; volvé a actualizar el clima en un rato.':
+    'Sem projeção para o futuro: {motivo}. A classe acima é a calculada; atualize o clima de novo mais tarde.',
+  'Aridez': 'Aridez',
+
+  // Cómo se mueve el clima entre los tres períodos.
+  'Cómo se mueve este clima': 'Como este clima se move',
+  'hoy': 'hoje',
+  'Lo que se mueve es {que}.': 'O que se move é {que}.',
+  'Un monte tarda treinta años en ser monte: la especie conviene elegirla para ese clima, no para el de hoy.':
+    'Uma mata leva trinta anos para ser mata: a espécie convém escolher para aquele clima, não para o de hoje.',
+  'El salto ya ocurrió: lo que anduvo históricamente acá puede no ser lo que ande ahora.':
+    'O salto já aconteceu: o que funcionou historicamente aqui pode não ser o que funciona agora.',
+  'La clase es la misma en los tres períodos: el tipo de clima del predio no cambia. Adentro de una clase igual se mueven los números —una clase abarca un rango ancho—, pero el régimen de fondo se mantiene.':
+    'A classe é a mesma nos três períodos: o tipo de clima da propriedade não muda. Dentro de uma mesma classe os números se movem —uma classe abrange uma faixa larga—, mas o regime de fundo se mantém.',
+  'Era {periodo}': 'Era {periodo}',
+  'Va a ser {periodo}': 'Vai ser {periodo}',
+  'Escenario intermedio (SSP2-4.5), el que se usa de referencia para planificar. Es una proyección, no un pronóstico.':
+    'Cenário intermediário (SSP2-4.5), o que se usa de referência para planejar. É uma projeção, não uma previsão.',
+
+  // El resumen anual.
+  'Precipitación': 'Precipitação',
+  'anual · afinando…': 'anual · refinando…',
+  'anual': 'anual',
+  'Temperatura': 'Temperatura',
+  'media anual': 'média anual',
+  'Humedad rel.': 'Umidade rel.',
+  'anual Hargreaves': 'anual Hargreaves',
+  'Radiación': 'Radiação',
+  'kWh/m²/día': 'kWh/m²/dia',
+  'Viento ppal.': 'Vento princ.',
+  '{ms} m/s medio': '{ms} m/s médio',
+  'dirección': 'direção',
+  'La rosa del viento está partida (concentración *{valor}* de 1): el viento no entra siempre por el mismo lado, así que «{rumbo}» es un promedio de direcciones distintas. Mirá la columna de dirección mes a mes, y para orientar una cortina usá la pestaña Cortinas, que lee el trimestre más frío.':
+    'A rosa dos ventos está partida (concentração *{valor}* de 1): o vento não entra sempre pelo mesmo lado, então «{rumbo}» é uma média de direções diferentes. Veja a coluna de direção mês a mês, e para orientar um quebra-vento use a aba Quebra-ventos, que lê o trimestre mais frio.',
+
+  // La corrección por altura y los indicadores agronómicos.
+  'Temperatura corregida por altura': 'Temperatura corrigida pela altitude',
+  'La lluvia no se corrige así: cambia con la altura pero no con un gradiente, y eso lo resuelve la calibración de abajo.':
+    'A chuva não se corrige assim: muda com a altitude, mas não por um gradiente, e isso se resolve na calibração abaixo.',
+  'base 10°C': 'base 10°C',
+  'Amplitud': 'Amplitude',
+  'térmica': 'térmica',
+  'Racha máx.': 'Rajada máx.',
+  'Con qué técnica de tierra o de paja se puede construir con este clima se ve en *{donde}*, que es donde se decide.':
+    'Com que técnica de terra ou de palha se pode construir neste clima aparece em *{donde}*, que é onde isso se decide.',
+  'ETP por Hargreaves y Köppen-Geiger (Peel et al. 2007) — orientativos.':
+    'ETP por Hargreaves e Köppen-Geiger (Peel et al. 2007) — orientativos.',
+  'Ver en Weather Spark': 'Ver no Weather Spark',
+
+  // Extremos y clima de riesgo.
+  'Extremos y clima de riesgo': 'Extremos e clima de risco',
+  'Serie diaria (ERA5, 1991–2025): tormenta de diseño, heladas con percentiles, rachas secas y variabilidad — para dimensionar represas, vertederos y swales con criterio.':
+    'Série diária (ERA5, 1991–2025): chuva de projeto, geadas com percentis, períodos secos e variabilidade — para dimensionar barragens, vertedouros e swales com critério.',
+  'Calculando 35 años…': 'Calculando 35 anos…',
+  'Calcular extremos y riesgo': 'Calcular extremos e risco',
+  'Extremos y riesgo': 'Extremos e risco',
+  '{n} años': '{n} anos',
+  '*Esta serie está escalada al dato local.* De {antes} a {despues} mm/año{con} (×{factor}{modo}). Lo escalado son las acumulaciones: el balance hídrico y los totales del año. *La tormenta de diseño de acá abajo no.*':
+    '*Esta série está escalada ao dado local.* De {antes} para {despues} mm/ano{con} (×{factor}{modo}). O que foi escalado são as acumulações: o balanço hídrico e os totais do ano. *A chuva de projeto logo abaixo, não.*',
+  ' con {fuente}': ' com {fuente}',
+  ', mes por mes': ', mês a mês',
+  'Por qué la tormenta queda sin calibrar.': 'Por que a chuva de projeto fica sem calibrar.',
+  'Tormenta de diseño (P24h)': 'Chuva de projeto (P24h)',
+  '· sin calibrar': '· sem calibrar',
+  'T {n} años': 'T {n} anos',
+  'Máx. registrada {mm} mm. Base para vertederos, alcantarillas y separación de swales.':
+    'Máx. registrada {mm} mm. Base para vertedouros, bueiros e espaçamento de swales.',
+
+  // Las heladas, en los dos bloques que las muestran.
+  'Heladas (tmin ≤ 0 °C)': 'Geadas (tmin ≤ 0 °C)',
+  'Última (fin invierno):': 'Última (fim do inverno):',
+  'Primera (otoño):': 'Primeira (outono):',
+  'Período libre de heladas:': 'Período livre de geadas:',
+  '{n} días': '{n} dias',
+  '{n} días de helada/año promedio.': '{n} dias de geada/ano em média.',
+  'El reanálisis (~10 km) suele subestimar heladas en valles y hondonadas — verificá con registros locales.':
+    'A reanálise (~10 km) costuma subestimar geadas em vales e baixadas — confira com registros locais.',
+  'Sin heladas registradas en el período (zona libre de heladas según ERA5).':
+    'Sem geadas registradas no período (zona livre de geadas segundo o ERA5).',
+  'Heladas (estimación)': 'Geadas (estimativa)',
+  'Riesgo estimado a partir de la temperatura mínima media mensual (azul intenso = mínima media ≤ 0 °C). Orientativo.':
+    'Risco estimado a partir da temperatura mínima média mensal (azul intenso = mínima média ≤ 0 °C). Orientativo.',
+
+  // Sequía, variabilidad y calor.
+  'Racha seca': 'Dias secos',
+  'máx {n}d': 'máx {n}d',
+  'Lluvia CV': 'Chuva CV',
+  'Calor': 'Calor',
+  '≥35°C/año': '≥35°C/ano',
+  'Tormenta: {metodo}. Precip. media de esta serie {precip} mm/año, ET0 {et0} mm/año. Orientativo — verificar con estaciones locales.':
+    'Chuva de projeto: {metodo}. Precip. média desta série {precip} mm/ano, ET0 {et0} mm/ano. Orientativo — conferir com estações locais.',
+
+  // Los gráficos mensuales.
+  'Precipitación vs ETP mensual': 'Precipitação vs ETP mensal',
+  'Precip.': 'Precip.',
+  'Viento predominante por mes': 'Vento predominante por mês',
+  'máx': 'máx',
+  'La flecha indica la dirección desde la que sopla el viento (procedencia). Intensidad de color ∝ velocidad media (m/s).':
+    'A flecha indica a direção de onde o vento sopra (procedência). Intensidade da cor ∝ velocidade média (m/s).',
+  'Lluvia menos demanda mensual (P − ETP)': 'Chuva menos demanda mensal (P − ETP)',
+  'Llueve más que la demanda': 'Chove mais do que a demanda',
+  'La demanda supera la lluvia': 'A demanda supera a chuva',
+  'Mes': 'Mês',
+  'Balance': 'Balanço',
+  'T med.': 'T méd.',
+  'HR': 'UR',
+
+  // Calibrar la lluvia.
+  'Calibrar precipitación': 'Calibrar precipitação',
+  'Buscando la lluvia de CHIRPS (~5 km) para este punto…':
+    'Buscando a chuva do CHIRPS (~5 km) para este ponto…',
+  'Afinada a {mm} mm/año': 'Refinada para {mm} mm/ano',
+  'Calibrada a {mm} mm/año': 'Calibrada para {mm} mm/ano',
+  '· la grilla de ~50 km daba {mm} mm': '· a grade de ~50 km dava {mm} mm',
+  'Fuente: {fuente}': 'Fonte: {fuente}',
+  'Dato satelital de ~5 km, mucho más fino que el de POWER. Si tenés el de una estación cercana, cargalo abajo y tiene prioridad.':
+    'Dado de satélite de ~5 km, muito mais fino que o do POWER. Se você tiver o de uma estação próxima, carregue abaixo e ele tem prioridade.',
+  'Volver al dato crudo (~50 km)': 'Voltar ao dado bruto (~50 km)',
+  'Quitar calibración': 'Remover calibração',
+  'Un dato medido en el campo siempre gana. Si tenés el de una estación cercana o tu propio pluviómetro, cargalo acá y reemplaza al satelital.':
+    'Um dado medido no campo sempre ganha. Se você tiver o de uma estação próxima ou do seu próprio pluviômetro, carregue aqui e ele substitui o de satélite.',
+  'El dato satelital es de grilla gruesa (~50 km) y suele *subestimar la lluvia* en terreno quebrado. Si conocés el valor de una estación cercana, cargalo y se re-escala la curva mensual.':
+    'O dado de satélite é de grade grossa (~50 km) e costuma *subestimar a chuva* em terreno acidentado. Se você souber o valor de uma estação próxima, carregue e a curva mensal é reescalada.',
+  'Pendiente media {pct} %: terreno quebrado, conviene calibrar.':
+    'Declividade média {pct} %: terreno acidentado, convém calibrar.',
+  'Lluvia anual conocida (mm)': 'Chuva anual conhecida (mm)',
+  'Aplicar': 'Aplicar',
+  'Fuente del dato (opcional)': 'Fonte do dado (opcional)',
+  // El ejemplo nombra al servicio meteorológico del país: en castellano el
+  // INTA, en portugués el INMET. Es un placeholder, no una cita.
+  'Estación INTA, vecino, pluviómetro propio…':
+    'Estação do INMET, vizinho, pluviômetro próprio…',
+  '− Ocultar': '− Ocultar',
+  '+ Cargar los 12 meses': '+ Carregar os 12 meses',
+  '(más preciso)': '(mais preciso)',
+  'Aplicar los 12 meses': 'Aplicar os 12 meses',
+  'Sólo cambia la lluvia. La ETP no se toca, y el balance, la aridez y el Köppen se recalculan.':
+    'Só muda a chuva. A ETP não se toca, e o balanço, a aridez e o Köppen são recalculados.',
+
+  // ── 2d · Las tablas que se traducen en el borde ────────────────────────────
+  //
+  // Las 31 clases de Köppen, los doce meses, las seis clases de aridez y las
+  // cuatro oraciones de la deriva. Viven en `lib/` porque además de rótulo
+  // son dato —el mes se guarda en el proyecto, la clase de aridez elige la
+  // banda de una tabla de diseño de represas— así que la traducción pasa en
+  // el borde: el panel envuelve con `t()` lo que muestra.
+
+  // Los cinco grupos y los 31 rótulos de clase.
+  'Tropical': 'Tropical',
+  'Selva tropical lluviosa': 'Floresta tropical chuvosa',
+  'Monzónico tropical': 'Tropical de monção',
+  'Sabana tropical (invierno seco)': 'Savana tropical (inverno seco)',
+  'Sabana tropical (verano seco)': 'Savana tropical (verão seco)',
+  'Árido': 'Árido',
+  'Desierto cálido': 'Deserto quente',
+  'Desierto frío': 'Deserto frio',
+  'Estepa cálida (semiárido cálido)': 'Estepe quente (semiárido quente)',
+  'Estepa fría (semiárido frío)': 'Estepe fria (semiárido frio)',
+  'Templado': 'Temperado',
+  'Mediterráneo de verano cálido': 'Mediterrâneo de verão quente',
+  'Mediterráneo de verano templado': 'Mediterrâneo de verão ameno',
+  'Mediterráneo de verano fresco': 'Mediterrâneo de verão fresco',
+  'Subtropical húmedo de invierno seco': 'Subtropical úmido de inverno seco',
+  'Subtropical de altura, invierno seco': 'Subtropical de altitude, inverno seco',
+  'Templado frío de invierno seco': 'Temperado frio de inverno seco',
+  'Subtropical húmedo sin estación seca': 'Subtropical úmido sem estação seca',
+  'Oceánico templado': 'Oceânico temperado',
+  'Oceánico subpolar': 'Oceânico subpolar',
+  'Continental': 'Continental',
+  'Continental, verano seco y cálido': 'Continental, verão seco e quente',
+  'Continental, verano seco y templado': 'Continental, verão seco e ameno',
+  'Continental, verano seco y fresco': 'Continental, verão seco e fresco',
+  'Continental, verano seco e invierno extremo': 'Continental, verão seco e inverno extremo',
+  'Continental, invierno seco y verano cálido': 'Continental, inverno seco e verão quente',
+  'Continental, invierno seco y verano templado': 'Continental, inverno seco e verão ameno',
+  'Continental, invierno seco y verano fresco': 'Continental, inverno seco e verão fresco',
+  'Continental, invierno seco y extremo': 'Continental, inverno seco e extremo',
+  'Continental húmedo, verano cálido': 'Continental úmido, verão quente',
+  'Continental húmedo, verano templado': 'Continental úmido, verão ameno',
+  'Subártico (taiga)': 'Subártico (taiga)',
+  'Subártico de invierno extremo': 'Subártico de inverno extremo',
+  'Polar': 'Polar',
+  'Tundra / altoandino': 'Tundra / altoandino',
+  'Hielo permanente': 'Gelo permanente',
+
+  // Una oración por letra del código, con el umbral que la define. Los
+  // números son la definición de la clase y no se tocan.
+  'Clima tropical: el mes más frío promedia 18 °C o más, así que no hay invierno térmico y ningún mes frena el crecimiento por frío.':
+    'Clima tropical: o mês mais frio tem média de 18 °C ou mais, então não há inverno térmico e nenhum mês freia o crescimento por frio.',
+  'Clima árido: lo que llueve en el año no alcanza para lo que ese calor evapora. El umbral con el que Köppen lo decide sube con la temperatura media y con la estación en que cae la lluvia, así que los mismos milímetros pueden ser sequía acá y suficiencia doscientos kilómetros más al sur.':
+    'Clima árido: o que chove no ano não dá conta do que aquele calor evapora. O limiar com que Köppen decide isso sobe com a temperatura média e com a estação em que a chuva cai, então os mesmos milímetros podem ser seca aqui e suficiência duzentos quilômetros mais ao sul.',
+  'Clima templado: el mes más frío promedia entre 0 y 18 °C. Hiela, pero el invierno no llega a congelar el suelo de manera sostenida.':
+    'Clima temperado: o mês mais frio tem média entre 0 e 18 °C. Geia, mas o inverno não chega a congelar o solo de forma sustentada.',
+  'Clima continental: el mes más frío promedia 0 °C o menos y el más cálido pasa de 10 °C. Invierno con el suelo congelado y verano de crecimiento, con la amplitud que eso supone.':
+    'Clima continental: o mês mais frio tem média de 0 °C ou menos e o mais quente passa de 10 °C. Inverno com o solo congelado e verão de crescimento, com a amplitude que isso implica.',
+  'Clima polar o de altura: ningún mes llega a 10 °C de media, que es el umbral por debajo del cual Köppen ya no reconoce bosque.':
+    'Clima polar ou de altitude: nenhum mês chega a 10 °C de média, que é o limiar abaixo do qual Köppen já não reconhece floresta.',
+  'Llueve todo el año: hasta el mes más seco pasa los 60 mm.':
+    'Chove todo o ano: até o mês mais seco passa dos 60 mm.',
+  'Monzónico: hay una estación seca corta —el mes más seco baja de 60 mm—, pero el total del año es tan alto que la compensa y el suelo no llega a secarse del todo.':
+    'De monção: há uma estação seca curta —o mês mais seco fica abaixo de 60 mm—, mas o total do ano é tão alto que a compensa e o solo não chega a secar por completo.',
+  'Con invierno seco: la estación seca cae en los meses frescos y la lluvia se junta en los cálidos.':
+    'Com inverno seco: a estação seca cai nos meses frescos e a chuva se junta nos quentes.',
+  'Con verano seco: la estación seca cae en los meses cálidos, que en el trópico es la combinación rara.':
+    'Com verão seco: a estação seca cai nos meses quentes, que no trópico é a combinação rara.',
+  'Desierto: la lluvia del año no llega ni a la mitad de ese umbral.':
+    'Deserto: a chuva do ano não chega nem à metade desse limiar.',
+  'Estepa: la lluvia queda entre la mitad y el total del umbral — seco, pero con una estación en que alcanza para el pasto.':
+    'Estepe: a chuva fica entre a metade e o total do limiar — seco, mas com uma estação em que dá para o pasto.',
+  'Cálido: la media anual es de 18 °C o más, así que a la falta de agua no se le suma el frío.':
+    'Quente: a média anual é de 18 °C ou mais, então à falta de água não se soma o frio.',
+  'Frío: la media anual no llega a 18 °C. El invierno puede ser duro y el problema del agua sigue estando igual.':
+    'Frio: a média anual não chega a 18 °C. O inverno pode ser duro e o problema da água continua o mesmo.',
+  'Verano seco: el mes más seco del verano baja de 40 mm y recibe menos de un tercio de lo que cae en el mes más lluvioso del invierno. Es el régimen mediterráneo: el agua llega cuando hace frío y falta cuando hace calor.':
+    'Verão seco: o mês mais seco do verão fica abaixo de 40 mm e recebe menos de um terço do que cai no mês mais chuvoso do inverno. É o regime mediterrâneo: a água chega quando faz frio e falta quando faz calor.',
+  'Invierno seco: el mes más seco del invierno recibe menos de la décima parte de lo que cae en el mes más lluvioso del verano. El agua del año llega junto con el calor.':
+    'Inverno seco: o mês mais seco do inverno recebe menos de um décimo do que cai no mês mais chuvoso do verão. A água do ano chega junto com o calor.',
+  'Sin estación seca: la lluvia se reparte entre las cuatro estaciones y ningún mes se descuelga del resto.':
+    'Sem estação seca: a chuva se distribui pelas quatro estações e nenhum mês se descola dos outros.',
+  'Verano caluroso: el mes más cálido supera los 22 °C de media.':
+    'Verão quente: o mês mais quente passa dos 22 °C de média.',
+  'Verano templado: ningún mes llega a 22 °C de media, pero hay cuatro o más por encima de 10 °C.':
+    'Verão ameno: nenhum mês chega a 22 °C de média, mas há quatro ou mais acima de 10 °C.',
+  'Verano corto: entre uno y tres meses superan los 10 °C de media.':
+    'Verão curto: entre um e três meses passam dos 10 °C de média.',
+  'Verano corto e invierno extremo: entre uno y tres meses pasan de 10 °C, y el mes más frío promedia menos de −38 °C.':
+    'Verão curto e inverno extremo: entre um e três meses passam dos 10 °C, e o mês mais frio tem média abaixo de −38 °C.',
+  'Tundra: el mes más cálido queda entre 0 y 10 °C. Hay estación de crecimiento, y es corta.':
+    'Tundra: o mês mais quente fica entre 0 e 10 °C. Há estação de crescimento, e é curta.',
+  'Hielo permanente: ningún mes llega a 0 °C de media.':
+    'Gelo permanente: nenhum mês chega a 0 °C de média.',
+
+  // Los doce meses. Seis de los doce se escriben distinto, y por eso la
+  // inicial del eje de los gráficos sale del nombre traducido y no del
+  // castellano.
+  'Ene': 'Jan',
+  'Feb': 'Fev',
+  'Mar': 'Mar',
+  'Abr': 'Abr',
+  'May': 'Mai',
+  'Jun': 'Jun',
+  'Jul': 'Jul',
+  'Ago': 'Ago',
+  'Sep': 'Set',
+  'Oct': 'Out',
+  'Nov': 'Nov',
+  'Dic': 'Dez',
+
+  // Las seis clases de aridez del PNUMA. «Árido» ya está arriba: es también
+  // uno de los cinco grupos de Köppen, y la misma clave sirve a los dos.
+  'Hiperárido': 'Hiperárido',
+  'Semiárido': 'Semiárido',
+  'Seco subhúmedo': 'Seco subúmido',
+  'Subhúmedo': 'Subúmido',
+  'Húmedo': 'Úmido',
+
+  // Qué se mueve cuando la clase cambia entre dos períodos.
+  'el tipo de clima: cambia el régimen de fondo, no un matiz':
+    'o tipo de clima: muda o regime de fundo, não um detalhe',
+  'la estación de las lluvias: el calendario de siembra se corre':
+    'a estação das chuvas: o calendário de plantio se desloca',
+  'el rigor térmico: cambia qué especies aguantan el verano o el invierno':
+    'o rigor térmico: muda quais espécies aguentam o verão ou o inverno',
+  'la clase, dentro del mismo grupo': 'a classe, dentro do mesmo grupo',
 };

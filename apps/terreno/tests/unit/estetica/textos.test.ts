@@ -72,6 +72,8 @@ const TRADUCIDOS = [
   'components/mapa/controles.tsx',
   // 2c · el panel de capas
   'components/mapa/PanelCapas.tsx',
+  // 2d · el escalón 1 de la Escala: el clima del terreno.
+  'components/ClimaPanel.tsx',
   'components/Cautela.tsx',
   'components/SaludCalculo.tsx',
 ];
@@ -107,6 +109,24 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/masterplan.ts',            nombre: 'TIPOS_ITEM' },
   { rel: 'components/SaludCalculo.tsx',  nombre: 'ESTILO' },
   { rel: 'components/SaludCalculo.tsx',  nombre: 'NOMBRE_FUENTE' },
+  // Las ocho tablas de Köppen. Son la fuente única de las 31 clases y las
+  // leen tres lugares, así que la traducción pasa en el borde —el panel
+  // envuelve con `t()` lo que muestra— y no en la tabla. Ver el docblock de
+  // `lib/koppenTexto.ts`.
+  { rel: 'lib/koppenTexto.ts',           nombre: 'CLASES' },
+  { rel: 'lib/koppenTexto.ts',           nombre: 'TERMICO' },
+  { rel: 'lib/koppenTexto.ts',           nombre: 'LLUVIA_TROPICAL' },
+  { rel: 'lib/koppenTexto.ts',           nombre: 'SEQUEDAD' },
+  { rel: 'lib/koppenTexto.ts',           nombre: 'ARIDO_TERMICO' },
+  { rel: 'lib/koppenTexto.ts',           nombre: 'ESTACION_SECA' },
+  { rel: 'lib/koppenTexto.ts',           nombre: 'VERANO' },
+  { rel: 'lib/koppenTexto.ts',           nombre: 'POLAR' },
+  // Los doce meses y las seis clases de aridez, por el mismo motivo: el mes
+  // se guarda en el proyecto y se compara con `includes`.
+  { rel: 'lib/clima.ts',                 nombre: 'MESES' },
+  { rel: 'lib/clima.ts',                 nombre: 'CLASES_ARIDEZ' },
+  // Las cuatro oraciones de qué se mueve entre dos clases.
+  { rel: 'lib/koppenBeck.ts',            nombre: 'queSeMueve' },
 ];
 
 /**
@@ -153,6 +173,12 @@ const IGUALES_A_PROPOSITO = new Set([
   'Modo ortogonal 90° (F8)',
   'Escala gráfica aproximada',
   'Paleta de comandos (Ctrl+K)',
+  // Una cita: el nombre del mapa, sus autores y el período. El marco —«Mapa
+  // de 1 km»— se escribe igual en los dos idiomas y lo de adentro no se
+  // traduce nunca, así que la entrada queda idéntica a su clave sin ser un
+  // olvido. Está en el catálogo igual: si alguna vez hay francés, el marco
+  // cambia.
+  'Mapa de 1 km (Beck et al., 1991–2020)',
 ]);
 
 /**

@@ -170,6 +170,10 @@ export interface DerivaKoppen {
  * repensar el agua; cambiar la segunda letra (f→s) es que la lluvia se corre de
  * estación y hay que repensar el calendario; cambiar la tercera (b→a) es que los
  * veranos se ponen calurosos y hay que repensar qué especies aguantan.
+ *
+ * Las cuatro oraciones son rótulos de pantalla: el panel de clima las mete en
+ * medio de una frase y las traduce ahi, con `t()`. Están declaradas como
+ * bloque en `tests/unit/estetica/textos.test.ts`.
  */
 function queSeMueve(a: string, b: string): string | null {
   if (a === b) return null;

@@ -32,10 +32,40 @@
  *   `lib/saludCalculo.ts` —el texto de cada observación— son 2.342 palabras y
  *   todavía no están: el marco del bloque habla portugués y las
  *   observaciones, en castellano.
+ * - **El clima del terreno** (fase 2d-1): el escalón 1 de la Escala entero
+ *   —la clase de Köppen con su prosa y su deriva a futuro, el resumen anual,
+ *   la corrección por altura, los extremos y el clima de riesgo, los gráficos
+ *   mensuales, las heladas y la calibración de la lluvia—, más las tablas que
+ *   lo alimentan: las 31 clases de Köppen y sus criterios
+ *   (`lib/koppenTexto.ts`), los doce meses y las seis clases de aridez
+ *   (`lib/clima.ts`) y las cuatro oraciones de la deriva
+ *   (`lib/koppenBeck.ts`). `BalanceHidricoBloque` queda adentro y en
+ *   castellano: son 336 palabras más 1.181 de `lib/balanceHidrico.ts`, y es
+ *   la rebanada que sigue.
  *
- * Lo que falta —los paneles de cada análisis, el informe y la guía: 22.990
- * palabras en 130 archivos— sale en castellano por el fallback de `t()`, sin
+ * Lo que falta —el resto de los paneles, el informe y la guía: 22.395
+ * palabras en 129 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse.
+ *
+ * ## Las tablas que son dato y rótulo a la vez
+ *
+ * La 2c dejó escrita la regla —lo que se muestra se traduce, lo que se guarda
+ * o se compara, no—. La 2d-1 encontró el caso en que **el mismo string es
+ * las dos cosas**: el nombre del mes se dibuja en un gráfico *y* se guarda en
+ * la serie del proyecto *y* se compara con `includes`; la clase de aridez se
+ * muestra en el banner *y* elige con un `switch` la banda de la tabla de
+ * profundidad útil de una represa.
+ *
+ * La salida no es elegir: es **traducir lo más tarde posible**. La tabla
+ * devuelve castellano siempre y el que dibuja envuelve con `t()`. Las tablas
+ * están declaradas como bloques en el guardia, así que cada oración de ellas
+ * tiene que estar en el catálogo igual; lo que no pasa es la traducción.
+ *
+ * Si se hiciera al revés, el `switch` de la represa caería en su rama por
+ * defecto y el informe diría «falta la clase de aridez del predio» —que
+ * sería mentira: no falta, está en otro idioma— y saldría dimensionada con
+ * la banda del medio. Y `factorEvaporacionEspejo`, que pregunta
+ * `=== 'Húmedo'`, se volvería `false` sin avisar nada.
  *
  * ## Lo que el guardia aprendió en la 2c
  *

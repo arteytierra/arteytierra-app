@@ -39,6 +39,26 @@
  *
  * Nada calcula sobre esto: es texto. Si se cambia una palabra no se mueve
  * ningún número.
+ *
+ * ## El idioma
+ *
+ * Las ocho tablas de abajo están declaradas como bloques en
+ * `tests/unit/estetica/textos.test.ts`, así que cada oración de acá tiene que
+ * estar en el catálogo de portugués. Pero **la traducción no pasa acá**: el
+ * que llama envuelve con `t()` lo que muestra —`t(k.titulo)`,
+ * `k.criterios.map(t)`—.
+ *
+ * El motivo es el de siempre, un paso más adentro: esta tabla es la fuente
+ * única de las 31 clases y la leen tres lugares —el panel de clima, el
+ * Köppen calculado de `lib/clima.ts` y el leído del mapa de
+ * `lib/koppenBeck.ts`—, y de ahí sale también lo que se guarda en el
+ * proyecto. Si la tabla devolviera portugués, un proyecto guardado en
+ * portugués y abierto en castellano mostraría la clase en portugués. Traducir
+ * en el borde cuesta un `map` y deja el dato en un solo idioma.
+ *
+ * `prosa` —los criterios ya unidos— **no sirve como clave**: es una oración
+ * compuesta y nunca va a estar escrita en ningún archivo. El que la muestra
+ * traduce `criterios` uno por uno y los une de nuevo.
  */
 
 /** Grupo y rótulo corto de cada clase. Las 31 que el clasificador puede
