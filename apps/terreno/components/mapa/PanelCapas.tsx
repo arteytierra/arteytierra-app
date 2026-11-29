@@ -27,12 +27,33 @@ import type { Sector } from '@/lib/sectores';
 import { TIPOS_SECTOR } from '@/lib/sectores';
 import type { CapasVisibles } from '../MapLeaflet';
 import type { Tab } from './riel';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 /**
  * El panel de capas de /mapa —el árbol tipo Photoshop— y las filas que lo
  * componen.
  *
  * Es el bloque más grande que salió de MapaTerrenoApp. No guarda nada: todo lo
  * que muestra y todo lo que hace le llega por props, así que se mudó tal cual.
+ *
+ * **El idioma llega por contexto** (`lib/contextoIdioma.tsx`), no por prop: el
+ * panel cuelga cuatro niveles abajo de `MapaTerrenoApp` y ninguna capa
+ * intermedia tiene nada que ver con idiomas. Cada componente de acá pide su
+ * propio `useTextos()`.
+ *
+ * **Lo que se muestra se traduce; lo que se guarda o se compara, no.** Acá la
+ * regla manda tres veces:
+ *
+ * - Los nombres de los elementos archivados (`z.nombre`, `a.nombre`, el nombre
+ *   de una carpeta) salen del proyecto guardado y se muestran tal cual.
+ * - `PLANTILLA_KEYLINE` crea carpetas que quedan escritas en el proyecto, así
+ *   que el aviso del botón nombra esas carpetas en castellano a propósito: dice
+ *   cómo van a llamarse de verdad.
+ * - `ORDEN_ANALISIS` compara contra `pin.capa`, que viene del proyecto: el
+ *   castellano es la clave y la traducción pasa donde se dibuja.
+ *
+ * El único nombre que se arma acá y no viene guardado es el rótulo por defecto
+ * de un dibujo sin nombre —«Línea 3»—: ese se traduce, porque se calcula al
+ * dibujar y nunca se persiste.
  */
 
 function SelectorPaleta<K extends string>({ paletas, valor, onElegir }: {
@@ -40,9 +61,10 @@ function SelectorPaleta<K extends string>({ paletas, valor, onElegir }: {
   valor:    K;
   onElegir: (k: K) => void;
 }) {
+  const t = useTextos();
   return (
     <div className="mx-3 mb-2 flex items-start gap-2">
-      <span className="text-[9px] text-ink-700/60 w-16 shrink-0 pt-0.5">Paleta:</span>
+      <span className="text-[9px] text-ink-700/60 w-16 shrink-0 pt-0.5">{t('Paleta:')}</span>
       <div className="flex-1 flex gap-1">
         {(Object.keys(paletas) as K[]).map(k => {
           const p = paletas[k];
@@ -51,13 +73,13 @@ function SelectorPaleta<K extends string>({ paletas, valor, onElegir }: {
             <button
               key={k}
               onClick={() => onElegir(k)}
-              title={p.nota}
+              title={t(p.nota)}
               aria-pressed={activa}
               className={`flex-1 min-w-0 rounded-sm overflow-hidden transition-opacity ${
                 activa ? 'ring-1 ring-moss-700' : 'opacity-55 hover:opacity-100'}`}
             >
               <span className="block h-2.5" style={{ background: gradienteCss(p.ramp) }} />
-              <span className="block px-0.5 text-[8px] leading-tight text-ink-700/70 truncate">{p.nombre}</span>
+              <span className="block px-0.5 text-[8px] leading-tight text-ink-700/70 truncate">{t(p.nombre)}</span>
             </button>
           );
         })}
@@ -187,6 +209,11 @@ export function PanelCapas({
   paletaShader, onPaletaShader,
   onResetTerrariumRango,
 }: PanelCapasProps) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
+  // El énfasis de este panel ya venía en `<strong>`; se lo pasa explícito para
+  // no cambiar el marcado al traducir.
+  const fuerte = (x: string) => <strong>{x}</strong>;
   const [exp, setExp] = useState({ topo: true, terreno: false, zonas: true, sectores: true, caminos: true, pines: true, hidrico: true, erosion: true, swales: true, cortinas: true, cortafuegos: true, silvopastura: true, sugerencias: true, analisis: true, aguadas: true, dibujos: true, arcSolar: true });
   const tog = (k: keyof typeof exp) => setExp(p => ({ ...p, [k]: !p[k] }));
 
@@ -197,7 +224,13 @@ export function PanelCapas({
   const pinesManuales   = pines.filter(p => p.origen !== 'analisis');
   const caminosManuales = caminos.filter(c => c.origen !== 'analisis');
 
-  // Sub-capas del Análisis del predio: categorías presentes entre las sugerencias.
+  // Sub-capas del Análisis del predio: categorías presentes entre las
+  // sugerencias.
+  //
+  // El castellano de este array **es la clave**: se compara contra `pin.capa` y
+  // `camino.capa`, que vienen del proyecto guardado. Traducirlo haría que las
+  // sugerencias de un proyecto viejo no entraran en ninguna categoría y la
+  // carpeta apareciera vacía. La traducción pasa donde se dibuja, con `t(cat)`.
   const ORDEN_ANALISIS = ['Viviendas', 'Represas', 'Caminos y accesos'];
   const EMOJI_ANALISIS: Record<string, string> = { Viviendas: '🏠', Represas: '💧', 'Caminos y accesos': '🚪' };
   const categoriasAnalisis = ORDEN_ANALISIS.filter(cat =>
@@ -226,17 +259,19 @@ export function PanelCapas({
   // Cada overlay de una sola llave puede "archivarse" en una carpeta: aparece
   // como acceso (con su ojo) dentro de la carpeta, sin sacar sus controles de
   // "Análisis del mapa". Se arrastra el grupo a la carpeta o se usa el desplegable.
+  // `key` y `flag` son la identidad; `label` es lo único que se lee, así que
+  // es lo único que se traduce.
   type OverlayLink = { key: string; flag: keyof CapasVisibles; label: string; icon: React.ReactNode; disponible: boolean };
   const OVERLAYS_LINKABLES: OverlayLink[] = [
-    { key: 'escorrentias', flag: 'escorrentias', label: 'Escorrentías',        icon: <Droplets className="w-3 h-3" style={{ color: '#1E88E5' }} />,     disponible: !!datosShader },
-    { key: 'erosion',      flag: 'erosion',      label: 'Erosión (RUSLE)',     icon: <TriangleAlert className="w-3 h-3" style={{ color: '#E65100' }} />, disponible: !!datosErosion },
-    { key: 'swales',       flag: 'swales',       label: 'Swales',              icon: <Waves className="w-3 h-3" style={{ color: '#26A69A' }} />,        disponible: haySwales },
-    { key: 'cortinas',     flag: 'cortinas',     label: 'Cortinas',            icon: <Fence className="w-3 h-3" style={{ color: '#33691E' }} />,        disponible: hayCortinas },
-    { key: 'cortafuegos',  flag: 'cortafuegos',  label: 'Cortafuegos',         icon: <Flame className="w-3 h-3" style={{ color: '#BF360C' }} />,        disponible: hayCortafuegos },
-    { key: 'silvopastura', flag: 'silvopastura', label: 'Silvopastura',        icon: <Trees className="w-3 h-3" style={{ color: '#558B2F' }} />,        disponible: haySilvopastura },
-    { key: 'sugerencias',  flag: 'sugerencias',  label: 'Master plan',         icon: <Sparkles className="w-3 h-3" style={{ color: '#8E24AA' }} />,     disponible: masterPlanHay },
-    { key: 'arcSolar',     flag: 'arcSolar',     label: 'Arco solar',          icon: <Sun className="w-3 h-3" style={{ color: '#F9A825' }} />,          disponible: !!datosArcoSolar },
-    { key: 'terreno',      flag: 'terreno',      label: 'Polígono del predio', icon: <Shapes className="w-3 h-3" style={{ color: '#D9A441' }} />,       disponible: true },
+    { key: 'escorrentias', flag: 'escorrentias', label: t('Escorrentías'),        icon: <Droplets className="w-3 h-3" style={{ color: '#1E88E5' }} />,     disponible: !!datosShader },
+    { key: 'erosion',      flag: 'erosion',      label: t('Erosión (RUSLE)'),     icon: <TriangleAlert className="w-3 h-3" style={{ color: '#E65100' }} />, disponible: !!datosErosion },
+    { key: 'swales',       flag: 'swales',       label: t('Swales'),              icon: <Waves className="w-3 h-3" style={{ color: '#26A69A' }} />,        disponible: haySwales },
+    { key: 'cortinas',     flag: 'cortinas',     label: t('Cortinas'),            icon: <Fence className="w-3 h-3" style={{ color: '#33691E' }} />,        disponible: hayCortinas },
+    { key: 'cortafuegos',  flag: 'cortafuegos',  label: t('Cortafuegos'),         icon: <Flame className="w-3 h-3" style={{ color: '#BF360C' }} />,        disponible: hayCortafuegos },
+    { key: 'silvopastura', flag: 'silvopastura', label: t('Silvopastura'),        icon: <Trees className="w-3 h-3" style={{ color: '#558B2F' }} />,        disponible: haySilvopastura },
+    { key: 'sugerencias',  flag: 'sugerencias',  label: t('Master plan'),         icon: <Sparkles className="w-3 h-3" style={{ color: '#8E24AA' }} />,     disponible: masterPlanHay },
+    { key: 'arcSolar',     flag: 'arcSolar',     label: t('Arco solar'),          icon: <Sun className="w-3 h-3" style={{ color: '#F9A825' }} />,          disponible: !!datosArcoSolar },
+    { key: 'terreno',      flag: 'terreno',      label: t('Polígono del predio'), icon: <Shapes className="w-3 h-3" style={{ color: '#D9A441' }} />,       disponible: true },
   ];
   const linkablesKeys = new Set(OVERLAYS_LINKABLES.map(o => o.key));
   const {
@@ -252,18 +287,18 @@ export function PanelCapas({
       <div className="flex items-center justify-between px-3 py-2 bg-ink-950 border-b border-ink-800 shrink-0">
         <div className="flex items-center gap-1.5">
           <Layers className="w-3 h-3 text-bone-300" />
-          <span className="text-[10px] font-bold text-bone-100 uppercase tracking-widest">Capas</span>
+          <span className="text-[10px] font-bold text-bone-100 uppercase tracking-widest">{t('Capas')}</span>
         </div>
         <div className="flex items-center gap-1">
           <button
             onClick={onEscala}
-            title="Escala de permanencia (bitácora de diseño)"
+            title={t('Escala de permanencia (bitácora de diseño)')}
             className={`flex items-center gap-1 px-1.5 py-1 rounded-md text-[10px] font-semibold transition-colors ${escalaAbierta ? 'bg-moss-700 text-bone-50' : 'text-bone-300 hover:text-bone-50 hover:bg-ink-800'}`}
           >
             <ClipboardList className="w-3 h-3" />
-            Escala
+            {t('Escala')}
           </button>
-          <button onClick={onCerrar} title="Cerrar capas" className="text-bone-400 hover:text-bone-100 transition-colors p-1">
+          <button onClick={onCerrar} title={t('Cerrar capas')} className="text-bone-400 hover:text-bone-100 transition-colors p-1">
             <X className="w-3 h-3" />
           </button>
         </div>
@@ -278,24 +313,24 @@ export function PanelCapas({
             las carpetas de trabajo. */}
         <div style={{ order: -1 }} className="px-3 pt-2 pb-1 flex items-center gap-1.5 border-b border-bone-100">
           <Mountain className="w-2.5 h-2.5 text-ink-700/40" />
-          <p className="text-[8px] font-bold uppercase tracking-widest text-ink-700/45 flex-1">Análisis del mapa</p>
+          <p className="text-[8px] font-bold uppercase tracking-widest text-ink-700/45 flex-1">{t('Análisis del mapa')}</p>
           <button
             onClick={onAislarAnalisis}
-            title={aislado === '__analisis__' ? 'Mostrar todo de nuevo' : 'Aislar: ver sólo el análisis (esconde tus carpetas)'}
+            title={aislado === '__analisis__' ? t('Mostrar todo de nuevo') : t('Aislar: ver sólo el análisis (esconde tus carpetas)')}
             className={`shrink-0 flex items-center gap-0.5 px-1 py-0.5 rounded text-[8px] font-semibold transition-colors ${aislado === '__analisis__' ? 'bg-moss-700 text-bone-50' : 'text-ink-700/40 hover:text-moss-700 hover:bg-bone-100'}`}
           >
             <Target className="w-2.5 h-2.5" />
-            {aislado === '__analisis__' ? 'Aislado' : 'Aislar'}
+            {aislado === '__analisis__' ? t('Aislado') : t('Aislar')}
           </button>
         </div>
         <p style={{ order: -1 }} className="px-3 pb-1 text-[8px] text-ink-700/35 italic leading-tight">
-          Arrastrá un análisis (escorrentías, erosión, swales…) a una de tus carpetas para archivarlo ahí.
+          {t('Arrastrá un análisis (escorrentías, erosión, swales…) a una de tus carpetas para archivarlo ahí.')}
         </p>
 
         {/* ── Topografía ── */}
         <div {...makeDrag('topo')}>
         <CapaGrupo
-          label="Topografía"
+          label={t('Topografía')}
           visible={capas.shaderElev || capas.shaderPend || capas.terrariumElev}
           onToggleVisible={() => onCapas({ ...capas, shaderElev: false, shaderPend: false, terrariumElev: false })}
           expanded={exp.topo} onExpand={() => tog('topo')}
@@ -304,7 +339,9 @@ export function PanelCapas({
           <CapaItem
             visible={capas.terrariumElev}
             onToggle={() => onCapas({ ...capas, terrariumElev: !capas.terrariumElev })}
-            label={`Hipsométrico global · altitud absoluta${capas.terrariumElev ? ` (${terrariumElevMin}–${terrariumElevMax} m)` : ''}`}
+            label={capas.terrariumElev
+              ? t('Hipsométrico global · altitud absoluta ({min}–{max} m)', { min: terrariumElevMin, max: terrariumElevMax })
+              : t('Hipsométrico global · altitud absoluta')}
             swatch={<span className="w-5 h-2.5 rounded-sm shrink-0" style={{ background: 'linear-gradient(90deg,#1565C0,#66BB6A,#FFEE58,#8D6E63)' }} />}
           />
           {capas.terrariumElev && (
@@ -313,10 +350,10 @@ export function PanelCapas({
                 onClick={onResetTerrariumRango}
                 className="text-[9px] text-moss-700 hover:underline"
               >
-                ↺ Recalcular rango desde vista actual
+                {t('↺ Recalcular rango desde vista actual')}
               </button>
               {terrariumElevMin === 0 && terrariumElevMax === 500 && (
-                <p className="text-[9px] text-ink-700/50 leading-tight">Sin topografía calculada, el rango es 0–500 m. Acercate al terreno y recalculá, o calculá la topografía primero.</p>
+                <p className="text-[9px] text-ink-700/50 leading-tight">{t('Sin topografía calculada, el rango es 0–500 m. Acercate al terreno y recalculá, o calculá la topografía primero.')}</p>
               )}
             </div>
           )}
@@ -327,13 +364,13 @@ export function PanelCapas({
                 onToggle={() => capas.shaderElev
                   ? onCapas({ ...capas, shaderElev: false })
                   : onCapas({ ...capas, shaderElev: true, shaderPend: false })}
-                label={`Elevación del predio (${Math.round(datosShader.elev_min)}–${Math.round(datosShader.elev_max)} m)`}
+                label={t('Elevación del predio ({min}–{max} m)', { min: Math.round(datosShader.elev_min), max: Math.round(datosShader.elev_max) })}
                 swatch={<span className="w-5 h-2.5 rounded-sm shrink-0" style={{ background: gradienteCss(PALETAS_ELEV[paletaShader.elev].ramp) }} />}
               />
               {capas.shaderElev && (
                 <>
                   <div className="mx-3 mb-1 flex items-center gap-2">
-                    <span className="text-[9px] text-ink-700/60 w-16 shrink-0">Intensidad:</span>
+                    <span className="text-[9px] text-ink-700/60 w-16 shrink-0">{t('Intensidad:')}</span>
                     <input type="range" min="0.1" max="1" step="0.05" {...bloquearDrag}
                       value={opacidadShader.elev}
                       onChange={e => onOpacidadShader({ ...opacidadShader, elev: parseFloat(e.target.value) })}
@@ -352,13 +389,13 @@ export function PanelCapas({
                 onToggle={() => capas.shaderPend
                   ? onCapas({ ...capas, shaderPend: false })
                   : onCapas({ ...capas, shaderPend: true, shaderElev: false })}
-                label={`Pendiente (0–${Math.round(datosShader.pend_max)} %)`}
+                label={t('Pendiente (0–{max} %)', { max: Math.round(datosShader.pend_max) })}
                 swatch={<span className="w-5 h-2.5 rounded-sm shrink-0" style={{ background: gradienteCss(PALETAS_PEND[paletaShader.pend].ramp) }} />}
               />
               {capas.shaderPend && (
                 <>
                   <div className="mx-3 mb-1 flex items-center gap-2">
-                    <span className="text-[9px] text-ink-700/60 w-16 shrink-0">Intensidad:</span>
+                    <span className="text-[9px] text-ink-700/60 w-16 shrink-0">{t('Intensidad:')}</span>
                     <input type="range" min="0.1" max="1" step="0.05" {...bloquearDrag}
                       value={opacidadShader.pend}
                       onChange={e => onOpacidadShader({ ...opacidadShader, pend: parseFloat(e.target.value) })}
@@ -377,19 +414,21 @@ export function PanelCapas({
                 onClick={onIrATopo}
                 className="mx-3 mb-2 mt-0.5 w-[calc(100%-24px)] flex items-center justify-center gap-1 py-1 bg-bone-100 hover:bg-bone-200 text-ink-700 rounded text-[9px] font-medium transition-colors"
               >
-                <Mountain className="w-2.5 h-2.5" />Recalcular en Topo →
+                <Mountain className="w-2.5 h-2.5" />{t('Recalcular en Topo →')}
               </button>
             </>
           ) : (
             <div className="px-3 pt-1 pb-2.5 space-y-1.5">
               <p className="text-[9px] text-ink-700/50 leading-tight">
-                El relieve (shader de altura, pendiente y curvas) se calcula desde la herramienta <span className="font-semibold text-moss-700">Topo</span>.
+                {tr('El relieve (shader de altura, pendiente y curvas) se calcula desde la herramienta *Topo*.',
+                  undefined,
+                  (x) => <span className="font-semibold text-moss-700">{x}</span>)}
               </p>
               <button
                 onClick={onIrATopo}
                 className="w-full flex items-center justify-center gap-1.5 py-1.5 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded-lg text-[10px] font-medium transition-colors"
               >
-                <Mountain className="w-2.5 h-2.5" />Ir a Topo
+                <Mountain className="w-2.5 h-2.5" />{t('Ir a Topo')}
               </button>
             </div>
           )}
@@ -399,7 +438,7 @@ export function PanelCapas({
         {/* ── Plano Profesional ── */}
         <div {...makeDrag('plano')}>
         <CapaGrupo
-          label="Plano Profesional"
+          label={t('Plano Profesional')}
           visible={capas.linderoLabels || capas.curvasNivel || capas.cotas || capas.medidas}
           onToggleVisible={() => onCapas({ ...capas, linderoLabels: false, curvasNivel: false, cotas: false, medidas: false })}
           expanded={exp.topo} onExpand={() => tog('topo')}
@@ -407,25 +446,25 @@ export function PanelCapas({
           <CapaItem
             visible={capas.linderoLabels}
             onToggle={() => onCapas({ ...capas, linderoLabels: !capas.linderoLabels })}
-            label="Etiquetas de lindero"
+            label={t('Etiquetas de lindero')}
             swatch={<span className="w-5 h-2 rounded-sm shrink-0 border border-moss-500 bg-white flex items-center justify-center text-[7px] font-bold text-moss-700">m</span>}
           />
           <CapaItem
             visible={capas.cotas}
             onToggle={() => onCapas({ ...capas, cotas: !capas.cotas })}
-            label="Cotas (dimensiones)"
+            label={t('Cotas (dimensiones)')}
             swatch={<span className="w-5 h-2 shrink-0 flex items-center justify-center text-[8px] font-bold text-ink-700">⊢⊣</span>}
           />
           <CapaItem
             visible={capas.cotasAuto}
             onToggle={() => onCapas({ ...capas, cotasAuto: !capas.cotasAuto })}
-            label="Cotas automáticas (linderos)"
+            label={t('Cotas automáticas (linderos)')}
             swatch={<span className="w-5 h-2 shrink-0 flex items-center justify-center text-[8px] font-bold" style={{ color: '#0277BD' }}>↦⊣</span>}
           />
           <CapaItem
             visible={capas.medidas}
             onToggle={() => onCapas({ ...capas, medidas: !capas.medidas })}
-            label="Medidas de figuras"
+            label={t('Medidas de figuras')}
             swatch={<span className="w-5 h-2 rounded-sm shrink-0 border border-bone-300 bg-white flex items-center justify-center text-[6px] font-bold text-ink-700">ha</span>}
           />
           {mojones.length >= 3 ? (
@@ -433,23 +472,27 @@ export function PanelCapas({
               <CapaItem
                 visible={capas.curvasNivel}
                 onToggle={() => onCapas({ ...capas, curvasNivel: !capas.curvasNivel })}
-                label={`Curvas de nivel${curvasLoading ? ' (calculando…)' : intervaloCurvas !== null && capas.curvasNivel ? ` (cada ${intervaloCurvas} m)` : ''}`}
+                label={curvasLoading
+                  ? t('Curvas de nivel (calculando…)')
+                  : intervaloCurvas !== null && capas.curvasNivel
+                  ? t('Curvas de nivel (cada {metros} m)', { metros: intervaloCurvas })
+                  : t('Curvas de nivel')}
                 swatch={<span className="w-5 h-2 shrink-0 border-t-2 border-dashed" style={{ borderColor: colorCurvas.normal }} />}
               />
               {capas.curvasNivel && (
                 <div className="mx-3 mb-2 space-y-1.5">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[9px] text-ink-700/60">Cada:</span>
+                    <span className="text-[9px] text-ink-700/60">{t('Cada:')}</span>
                     {[0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50].map(v => (
                       <button key={v}
                         onClick={() => setIntervaloContorno(v)}
                         className={`text-[9px] px-1.5 py-0.5 rounded font-mono font-semibold transition-colors ${intervaloContorno === v ? 'bg-moss-700 text-bone-50' : 'bg-bone-100 text-ink-700 hover:bg-bone-200'}`}
                       >{v < 1 ? `${v * 100}cm` : `${v}m`}</button>
                     ))}
-                    <button onClick={() => setIntervaloContorno(null)} className={`text-[9px] px-1.5 py-0.5 rounded font-semibold transition-colors ${intervaloContorno === null ? 'bg-moss-700 text-bone-50' : 'bg-bone-100 text-ink-700 hover:bg-bone-200'}`}>Auto</button>
+                    <button onClick={() => setIntervaloContorno(null)} className={`text-[9px] px-1.5 py-0.5 rounded font-semibold transition-colors ${intervaloContorno === null ? 'bg-moss-700 text-bone-50' : 'bg-bone-100 text-ink-700 hover:bg-bone-200'}`}>{t('Auto')}</button>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] text-ink-700/60 shrink-0">Otro:</span>
+                    <span className="text-[9px] text-ink-700/60 shrink-0">{t('Otro:')}</span>
                     <input
                       type="number" min="0.05" step="0.05"
                       value={intervaloContorno ?? ''}
@@ -469,7 +512,7 @@ export function PanelCapas({
                         aria-valuenow={Math.round(progresoCurvas * 100)}
                         aria-valuemin={0}
                         aria-valuemax={100}
-                        aria-label="Calculando las curvas de nivel"
+                        aria-label={t('Calculando las curvas de nivel')}
                       >
                         <div
                           className="h-full bg-moss-600 transition-[width] duration-150 ease-linear"
@@ -485,64 +528,72 @@ export function PanelCapas({
                     <p className="text-[9px] text-clay-700 leading-relaxed flex gap-1">
                       <TriangleAlert className="w-3 h-3 shrink-0 mt-px" />
                       <span>
-                        Ese intervalo pide <strong>{curvasMuchas} curvas</strong>. Se dibujan igual,
-                        pero el mapa puede tardar unos segundos y verse cargado.
+                        {tr('Ese intervalo pide *{cuantas} curvas*. Se dibujan igual, pero el mapa puede tardar unos segundos y verse cargado.',
+                          { cuantas: curvasMuchas }, fuerte)}
                       </span>
                     </p>
                   )}
                   {fuenteRelieveNombre && (
                     <p className="text-[9px] text-moss-900 leading-relaxed">
-                      Fuente: <strong>{fuenteRelieveNombre}</strong>
-                      {pasoRelieveM != null && <> (paso ≈ {fmtPaso(pasoRelieveM)})</>}.
-                      {' '}Confiable hasta {fmtPaso(pisoIntervalo)}.
+                      {pasoRelieveM != null
+                        ? tr('Fuente: *{fuente}* (paso ≈ {paso}).', { fuente: fuenteRelieveNombre, paso: fmtPaso(pasoRelieveM) }, fuerte)
+                        : tr('Fuente: *{fuente}*.', { fuente: fuenteRelieveNombre }, fuerte)}
+                      {' '}{t('Confiable hasta {piso}.', { piso: fmtPaso(pisoIntervalo) })}
                     </p>
                   )}
                   {intervaloCurvas !== null && intervaloCurvas < pisoIntervalo && (
                     <p className="text-[9px] text-clay-700 leading-relaxed flex gap-1">
                       <TriangleAlert className="w-3 h-3 shrink-0 mt-px" />
                       <span>
-                        Por debajo de {fmtPaso(pisoIntervalo)} estas curvas ya no describen el terreno
                         {!demPropio && fuenteRelieveNombre && pasoRelieveM != null
-                          ? `: el relieve es ${fuenteRelieveNombre}, muestreado cada ~${fmtPaso(pasoRelieveM)}, y a esta escala lo que se dibuja es la interpolación`
-                          : ''}.
-                        {' '}Sirve para intuir la forma, <strong>no para replantear</strong>.
-                        {demPropio ? null : <> Cargá un relevamiento propio desde <strong>Exportar → Modelo de elevación</strong>.</>}
+                          ? t('Por debajo de {piso} estas curvas ya no describen el terreno: el relieve es {fuente}, muestreado cada ~{paso}, y a esta escala lo que se dibuja es la interpolación.',
+                            { piso: fmtPaso(pisoIntervalo), fuente: fuenteRelieveNombre, paso: fmtPaso(pasoRelieveM) })
+                          : t('Por debajo de {piso} estas curvas ya no describen el terreno.', { piso: fmtPaso(pisoIntervalo) })}
+                        {' '}{tr('Sirve para intuir la forma, *no para replantear*.', undefined, fuerte)}
+                        {/* El camino del menú no se escribe a mano: se interpola
+                            de los mismos rótulos que dibuja la barra, así no
+                            puede quedar desfasado y en otro idioma dice lo que
+                            el menú dice de verdad. Acá decía «Exportar → Modelo
+                            de elevación», que es el menú de bajar un modelo y
+                            no el de cargarlo, y con un nombre que ya no
+                            existe. */}
+                        {demPropio ? null : <> {tr('Cargá un relevamiento propio desde *{menu} → {item}*.',
+                          { menu: t('Importar'), item: t('MDE propio (relieve)') }, fuerte)}</>}
                       </span>
                     </p>
                   )}
                   {corrimientoCurvas && (
                     <Cautela claim={corrimientoCurvas.corrimiento_m != null
-                      ? `Estas curvas pueden estar corridas hasta ${fmtPaso(corrimientoCurvas.corrimiento_m)} en horizontal.`
-                      : 'En terreno plano estas curvas no tienen una posición definida.'}>
+                      ? t('Estas curvas pueden estar corridas hasta {cuanto} en horizontal.', { cuanto: fmtPaso(corrimientoCurvas.corrimiento_m) })
+                      : t('En terreno plano estas curvas no tienen una posición definida.')}>
+                      {/* `lectura` la escribe `lib/planilla.ts` y todavía no está
+                          traducida: es otra rebanada. */}
                       {corrimientoCurvas.lectura}
-                      {' '}El intervalo dice cada cuántos metros de altura se dibuja una curva; esto dice cuánto
-                      puede estar corrida de lugar. Son dos cosas distintas, y bajar el intervalo no mejora esto.
+                      {' '}{t('El intervalo dice cada cuántos metros de altura se dibuja una curva; esto dice cuánto puede estar corrida de lugar. Son dos cosas distintas, y bajar el intervalo no mejora esto.')}
                       {/* De qué pendiente habla. Sin esta frase la pantalla mostraba
                           dos pendientes distintas del mismo predio sin decir que
                           miden cosas distintas: acá la media celda a celda, en
                           Topografía el desnivel entre las dos puntas. */}
                       {corrimientoCurvas.corrimiento_m != null && (
-                        <> La pendiente de esa cuenta es la media de las celdas del modelo, y es más
-                        grande que la «pendiente general» de Topografía: ésa mide el desnivel entre
-                        las dos puntas del predio, y las ondas del terreno se le cancelan.</>
+                        <> {t('La pendiente de esa cuenta es la media de las celdas del modelo, y es más grande que la «pendiente general» de Topografía: ésa mide el desnivel entre las dos puntas del predio, y las ondas del terreno se le cancelan.')}</>
                       )}
                     </Cautela>
                   )}
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] text-ink-700/60 w-14">Normal:</span>
+                    <span className="text-[9px] text-ink-700/60 w-14">{t('Normal:')}</span>
                     <input type="color" value={colorCurvas.normal} {...bloquearDrag}
                       onChange={e => onColorCurvas({ ...colorCurvas, normal: e.target.value })}
-                      className="w-6 h-5 rounded cursor-pointer border border-bone-200 p-0" title="Color curvas normales" />
-                    <span className="text-[9px] text-ink-700/60 w-14">Maestra:</span>
+                      className="w-6 h-5 rounded cursor-pointer border border-bone-200 p-0" title={t('Color curvas normales')} />
+                    <span className="text-[9px] text-ink-700/60 w-14">{t('Maestra:')}</span>
                     <input type="color" value={colorCurvas.maestra} {...bloquearDrag}
                       onChange={e => onColorCurvas({ ...colorCurvas, maestra: e.target.value })}
-                      className="w-6 h-5 rounded cursor-pointer border border-bone-200 p-0" title="Color curvas maestras (cada 5)" />
+                      className="w-6 h-5 rounded cursor-pointer border border-bone-200 p-0" title={t('Color curvas maestras (cada 5)')} />
                   </div>
                 </div>
               )}
             </>
           ) : (
-            <p className="px-3 pb-2 text-[9px] text-ink-700/40">Agregá al menos 3 mojones para ver curvas de nivel.</p>
+            <p className="px-3 pb-2 text-[9px] text-ink-700/40">{t('Agregá al menos 3 mojones para ver curvas de nivel.')}</p>
           )}
         </CapaGrupo>
         </div>{/* /plano */}
@@ -551,7 +602,7 @@ export function PanelCapas({
         <div {...makeDrag('hidrico')}>
         {datosShader && analisisHecho && (
           <CapaGrupo
-            label="Análisis Hídrico"
+            label={t('Análisis Hídrico')}
             visible={capas.escorrentias}
             onToggleVisible={() => onCapas({ ...capas, escorrentias: !capas.escorrentias })}
             expanded={exp.hidrico} onExpand={() => tog('hidrico')}
@@ -559,7 +610,7 @@ export function PanelCapas({
             <CapaItem
               visible={capas.escorrentias}
               onToggle={() => onCapas({ ...capas, escorrentias: !capas.escorrentias })}
-              label="Escorrentías de agua"
+              label={t('Escorrentías de agua')}
               swatch={<span className="w-5 h-2.5 rounded-sm shrink-0" style={{ background: 'linear-gradient(90deg,#64B5F6,#0D47A1)' }} />}
             />
           </CapaGrupo>
@@ -570,7 +621,7 @@ export function PanelCapas({
         <div {...makeDrag('erosion')}>
         {datosErosion && (
           <CapaGrupo
-            label="Riesgo de erosión"
+            label={t('Riesgo de erosión')}
             visible={capas.erosion}
             onToggleVisible={() => onCapas({ ...capas, erosion: !capas.erosion })}
             expanded={exp.erosion} onExpand={() => tog('erosion')}
@@ -588,9 +639,11 @@ export function PanelCapas({
                   <div key={cl.clase} className="flex items-baseline gap-2">
                     <span className="w-3 h-3 rounded-sm shrink-0 self-center" style={{ background: cl.color }} />
                     <span className="text-[10px] text-ink-700/70 flex-1 min-w-0">
-                      {cl.label}
+                      {t(cl.label)}
                       {p && <span className="block text-[9px] text-ink-700/45 tabular-nums leading-tight">
-                        {p.min_t_ha}–{p.max_t_ha} t/ha/año{p.veces_tolerancia >= 1 ? ` · ${p.veces_tolerancia}× la tolerancia` : ''}
+                        {p.veces_tolerancia >= 1
+                          ? t('{min}–{max} t/ha/año · {veces}× la tolerancia', { min: p.min_t_ha, max: p.max_t_ha, veces: p.veces_tolerancia })
+                          : t('{min}–{max} t/ha/año', { min: p.min_t_ha, max: p.max_t_ha })}
                       </span>}
                     </span>
                     <span className="text-[10px] text-ink-700/50 tabular-nums shrink-0">{r?.pct ?? 0}% · {r?.ha ?? 0} ha</span>
@@ -598,10 +651,13 @@ export function PanelCapas({
                 );
               })}
               <p className="text-[9px] text-ink-700/40 pt-1 leading-snug">
-                Pendiente × flujo acumulado (relativo al predio){datosErosion.usle_c !== null ? ' × factor C de cobertura' : ''}.
+                {datosErosion.usle_c !== null
+                  ? t('Pendiente × flujo acumulado (relativo al predio) × factor C de cobertura.')
+                  : t('Pendiente × flujo acumulado (relativo al predio).')}
+                {' '}
                 {perdidaErosion
-                  ? ` La pérdida sale de la USLE completa (R·K·LS·C) con la lluvia anual y tu suelo; tolerancia de referencia ${TOLERANCIA_T_HA} t/ha/año.`
-                  : ' Orientativo — señala dónde proteger el suelo con swales y cobertura.'}
+                  ? t('La pérdida sale de la USLE completa (R·K·LS·C) con la lluvia anual y tu suelo; tolerancia de referencia {tolerancia} t/ha/año.', { tolerancia: TOLERANCIA_T_HA })
+                  : t('Orientativo — señala dónde proteger el suelo con swales y cobertura.')}
               </p>
               {/* El detalle de qué entró y qué falta (incluida la nota de
                   cobertura) vive acá: es el mismo bloque que Swales, Cuenca y
@@ -616,14 +672,14 @@ export function PanelCapas({
         <div {...makeDrag('swales')}>
         {haySwales && (
           <CapaGrupo
-            label="Swales"
+            label={t('Swales')}
             visible={capas.swales}
             onToggleVisible={() => onCapas({ ...capas, swales: !capas.swales })}
             expanded={exp.swales} onExpand={() => tog('swales')}
           >
             <CapaItem visible={capas.swales}
               onToggle={() => onCapas({ ...capas, swales: !capas.swales })}
-              label="Zanjas de infiltración"
+              label={t('Zanjas de infiltración')}
               swatch={<span className="w-5 h-0 border-t-[3px] shrink-0" style={{ borderColor: '#00838F' }} />}
             />
           </CapaGrupo>
@@ -634,14 +690,14 @@ export function PanelCapas({
         <div {...makeDrag('cortinas')}>
         {hayCortinas && (
           <CapaGrupo
-            label="Cortinas rompevientos"
+            label={t('Cortinas rompevientos')}
             visible={capas.cortinas}
             onToggleVisible={() => onCapas({ ...capas, cortinas: !capas.cortinas })}
             expanded={exp.cortinas} onExpand={() => tog('cortinas')}
           >
             <CapaItem visible={capas.cortinas}
               onToggle={() => onCapas({ ...capas, cortinas: !capas.cortinas })}
-              label="Franja + zona protegida"
+              label={t('Franja + zona protegida')}
               swatch={<span className="w-4 h-3 rounded-sm shrink-0" style={{ background: '#2E7D32', opacity: 0.7 }} />}
             />
           </CapaGrupo>
@@ -652,14 +708,14 @@ export function PanelCapas({
         <div {...makeDrag('cortafuegos')}>
         {hayCortafuegos && (
           <CapaGrupo
-            label="Cortafuegos"
+            label={t('Cortafuegos')}
             visible={capas.cortafuegos}
             onToggleVisible={() => onCapas({ ...capas, cortafuegos: !capas.cortafuegos })}
             expanded={exp.cortafuegos} onExpand={() => tog('cortafuegos')}
           >
             <CapaItem visible={capas.cortafuegos}
               onToggle={() => onCapas({ ...capas, cortafuegos: !capas.cortafuegos })}
-              label="Fajas sobre crestas"
+              label={t('Fajas sobre crestas')}
               swatch={<span className="w-5 h-0 border-t-[5px] shrink-0" style={{ borderColor: '#E65100', opacity: 0.6 }} />}
             />
           </CapaGrupo>
@@ -670,14 +726,14 @@ export function PanelCapas({
         <div {...makeDrag('silvopastura')}>
         {haySilvopastura && (
           <CapaGrupo
-            label="Silvopastura"
+            label={t('Silvopastura')}
             visible={capas.silvopastura}
             onToggleVisible={() => onCapas({ ...capas, silvopastura: !capas.silvopastura })}
             expanded={exp.silvopastura} onExpand={() => tog('silvopastura')}
           >
             <CapaItem visible={capas.silvopastura}
               onToggle={() => onCapas({ ...capas, silvopastura: !capas.silvopastura })}
-              label="Hileras de árboles"
+              label={t('Hileras de árboles')}
               swatch={<span className="text-sm leading-none">🌳</span>}
             />
           </CapaGrupo>
@@ -688,7 +744,7 @@ export function PanelCapas({
         <div {...makeDrag('sugerencias')}>
         {masterPlanHay && (
           <CapaGrupo
-            label="Master plan"
+            label={t('Master plan')}
             visible={capas.sugerencias}
             onToggleVisible={() => onCapas({ ...capas, sugerencias: !capas.sugerencias })}
             expanded={exp.sugerencias} onExpand={() => tog('sugerencias')}
@@ -700,7 +756,7 @@ export function PanelCapas({
                 <CapaItem key={key}
                   visible={capas.sugerencias && !subCapasOcultas.has(key)}
                   onToggle={() => onToggleSubCapa(key)}
-                  label={def.label}
+                  label={t(def.label)}
                   swatch={<span className="text-sm leading-none">{def.emoji}</span>}
                 />
               );
@@ -709,7 +765,7 @@ export function PanelCapas({
               <CapaItem key="mp:__caminos"
                 visible={capas.sugerencias && !subCapasOcultas.has('mp:__caminos')}
                 onToggle={() => onToggleSubCapa('mp:__caminos')}
-                label="Caminos conectores"
+                label={t('Caminos conectores')}
                 swatch={<span className="w-5 h-0 border-t-2 border-dashed shrink-0" style={{ borderColor: '#6D4C41' }} />}
               />
             )}
@@ -721,7 +777,7 @@ export function PanelCapas({
         <div {...makeDrag('analisis')}>
         {hayAnalisisPredio && (
           <CapaGrupo
-            label="Análisis del predio"
+            label={t('Análisis del predio')}
             visible={capas.analisisPredio}
             onToggleVisible={() => onCapas({ ...capas, analisisPredio: !capas.analisisPredio })}
             expanded={exp.analisis} onExpand={() => tog('analisis')}
@@ -732,7 +788,7 @@ export function PanelCapas({
                 <CapaItem key={key}
                   visible={capas.analisisPredio && !subCapasOcultas.has(key)}
                   onToggle={() => onToggleSubCapa(key)}
-                  label={cat}
+                  label={t(cat)}
                   swatch={<span className="text-sm leading-none">{EMOJI_ANALISIS[cat] ?? '📍'}</span>}
                 />
               );
@@ -744,14 +800,14 @@ export function PanelCapas({
         {/* ── Terreno ── */}
         <div {...makeDrag('terreno')}>
         <CapaGrupo
-          label="Terreno"
+          label={t('Terreno')}
           visible={capas.terreno}
           onToggleVisible={() => onCapas({ ...capas, terreno: !capas.terreno })}
           expanded={exp.terreno} onExpand={() => tog('terreno')}
         >
           <div className="flex items-center gap-2 pl-7 pr-3 py-1 pb-2">
             <span className="w-5 h-3 rounded-sm shrink-0 border-2" style={{ borderColor: '#D9A441', background: 'rgba(58,90,64,0.15)' }} />
-            <span className="text-[10px] text-ink-700/60">Polígono del predio</span>
+            <span className="text-[10px] text-ink-700/60">{t('Polígono del predio')}</span>
           </div>
         </CapaGrupo>
         </div>{/* /terreno */}
@@ -763,21 +819,25 @@ export function PanelCapas({
         <div {...makeDrag('dibujos')}>
         <div className="px-3 pt-2 pb-1 flex items-center gap-1.5">
           <Layers className="w-2.5 h-2.5 text-ink-700/40" />
-          <p className="text-[8px] font-bold uppercase tracking-widest text-ink-700/45">Tus capas</p>
+          <p className="text-[8px] font-bold uppercase tracking-widest text-ink-700/45">{t('Tus capas')}</p>
         </div>
         {capasOrdenadas.map((capa, idx, arr) => {
           type Fila = { id: string; tipo: TipoElementoCapa; label: string; swatch: React.ReactNode; onRen: (n: string) => void; onDel: () => void; pt: { lat: number; lng: number } | null };
           const filas: Fila[] = [];
           // Dibujos
           dibujos.filter(d => folderEf(d.capaId, 'dibujo') === capa.id).forEach((d, i) => {
+            // Este rótulo SÍ se traduce, al revés que el resto de los nombres
+            // de la lista: no viene del proyecto, se calcula acá cada vez que
+            // se dibuja la fila, y es lo que se muestra mientras el dibujo no
+            // tiene nombre propio. Renombrar escribe lo que la persona tipea.
             const label = d.nombre || (
-              d.tipo === 'linea'    ? `Línea ${i + 1}` :
-              d.tipo === 'poligono' ? `Polígono ${i + 1}` :
-              d.tipo === 'circulo'  ? `Círculo ${i + 1}` :
-              d.tipo === 'curva'    ? `Curva ${i + 1}` :
-              d.tipo === 'cota'     ? `Cota ${i + 1}` :
+              d.tipo === 'linea'    ? t('Línea {n}', { n: i + 1 }) :
+              d.tipo === 'poligono' ? t('Polígono {n}', { n: i + 1 }) :
+              d.tipo === 'circulo'  ? t('Círculo {n}', { n: i + 1 }) :
+              d.tipo === 'curva'    ? t('Curva {n}', { n: i + 1 }) :
+              d.tipo === 'cota'     ? t('Cota {n}', { n: i + 1 }) :
               d.tipo === 'texto'    ? `"${d.texto.slice(0, 12)}"` :
-              `Dibujo ${i + 1}`);
+              t('Dibujo {n}', { n: i + 1 }));
             const swatch = d.tipo === 'linea' || d.tipo === 'curva' || d.tipo === 'cota'
               ? <span className="w-5 h-0 border-t-2 shrink-0" style={{ borderColor: d.color }} />
               : d.tipo === 'texto'
@@ -804,7 +864,7 @@ export function PanelCapas({
           cuencasGuardadas.filter(g => folderEf(g.capaId, 'cuenca') === capa.id).forEach(g => {
             filas.push({
               id: g.id, tipo: 'cuenca',
-              label: `${g.nombre} · ${g.cuenca.area_ha} ha`,
+              label: t('{nombre} · {area} ha', { nombre: g.nombre, area: g.cuenca.area_ha }),
               swatch: <span className="w-3 h-3 rounded-sm shrink-0 border" style={{ background: `${g.color}44`, borderColor: g.color }} />,
               onRen: n => onRenombrarCuenca(g.id, n),
               onDel: () => onEliminarCuenca(g.id),
@@ -849,7 +909,7 @@ export function PanelCapas({
                 {filas.map(fila => (
                   <div key={fila.id} {...dragFila(fila.tipo, fila.id)}
                     onDoubleClick={() => { if (fila.pt) onFlyTo(fila.pt.lat, fila.pt.lng); }}
-                    title="Doble clic: centrar en el mapa · arrastrar: mover de carpeta"
+                    title={t('Doble clic: centrar en el mapa · arrastrar: mover de carpeta')}
                     className="cursor-grab active:cursor-grabbing"
                   >
                     <CapaItem
@@ -863,7 +923,7 @@ export function PanelCapas({
                         <select
                           value={capa.id}
                           onChange={e => onMoverElemento(fila.tipo, fila.id, e.target.value)}
-                          title="Mover a otra carpeta"
+                          title={t('Mover a otra carpeta')}
                           className="shrink-0 text-[8px] bg-bone-50 border border-bone-200 rounded px-0.5 py-0 max-w-[56px] text-ink-700/70 focus:outline-none cursor-pointer"
                           onClick={e => e.stopPropagation()}
                           onMouseDown={e => e.stopPropagation()}
@@ -883,35 +943,35 @@ export function PanelCapas({
                     <button
                       onClick={() => o.disponible && toggleOverlayLink(o)}
                       disabled={!o.disponible}
-                      title={o.disponible ? (capas[o.flag] ? 'Ocultar' : 'Mostrar') : 'Calculá esta capa primero'}
+                      title={o.disponible ? (capas[o.flag] ? t('Ocultar') : t('Mostrar')) : t('Calculá esta capa primero')}
                       className={`shrink-0 transition-colors disabled:opacity-30 ${capas[o.flag] ? 'text-moss-700' : 'text-ink-700/25'}`}
                     >
                       {capas[o.flag] ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
                     </button>
                     <span className="shrink-0">{o.icon}</span>
                     <span className="flex-1 text-[10px] text-ink-800 truncate min-w-0">
-                      {o.label}<span className="text-ink-700/30"> · análisis</span>
+                      {o.label}<span className="text-ink-700/30"> {t('· análisis')}</span>
                     </span>
                     <select
                       value={capa.id}
                       onChange={e => e.target.value === '__analisis__' ? desvincularOverlay(o.key) : setOverlayFolder(prev => ({ ...prev, [o.key]: e.target.value }))}
-                      title="Mover a otra carpeta o devolver al análisis"
+                      title={t('Mover a otra carpeta o devolver al análisis')}
                       className="shrink-0 text-[8px] bg-bone-50 border border-bone-200 rounded px-0.5 py-0 max-w-[56px] text-ink-700/70 focus:outline-none cursor-pointer"
                       onClick={e => e.stopPropagation()}
                       onMouseDown={e => e.stopPropagation()}
                     >
-                      <option value="__analisis__">Análisis</option>
+                      <option value="__analisis__">{t('Análisis')}</option>
                       {capasOrdenadas.map(c => (
                         <option key={c.id} value={c.id}>{c.nombre}</option>
                       ))}
                     </select>
-                    <button onClick={() => desvincularOverlay(o.key)} title="Sacar de la carpeta (vuelve al análisis)" className="shrink-0 text-ink-700/20 hover:text-clay-500 transition-colors">
+                    <button onClick={() => desvincularOverlay(o.key)} title={t('Sacar de la carpeta (vuelve al análisis)')} className="shrink-0 text-ink-700/20 hover:text-clay-500 transition-colors">
                       <X className="w-2.5 h-2.5" />
                     </button>
                   </div>
                 ))}
                 {filas.length === 0 && overlaysDeCarpeta.length === 0 && (
-                  <p className="pl-7 pr-3 py-1 text-[9px] text-ink-700/30 italic">Carpeta vacía · soltá una capa o un análisis acá</p>
+                  <p className="pl-7 pr-3 py-1 text-[9px] text-ink-700/30 italic">{t('Carpeta vacía · soltá una capa o un análisis acá')}</p>
                 )}
               </CapaUsuarioGrupo>
             </div>
@@ -924,15 +984,19 @@ export function PanelCapas({
             onClick={onCrearCapa}
             className="w-full flex items-center justify-center gap-1 py-1 rounded text-[9px] text-moss-700 hover:bg-bone-100 transition-colors border border-dashed border-bone-200 font-semibold"
           >
-            + Nueva carpeta
+            {t('+ Nueva carpeta')}
           </button>
           {!escalaCompleta && (
             <button
               onClick={onCargarPlantillaKeyline}
-              title="Crea las 8 carpetas en orden de permanencia: Clima, Geografía, Agua, Accesos, Sistemas, Estructuras, Subdivisiones, Suelo"
+              // Los ocho nombres van en castellano adentro de la clave, y
+              // no es un olvido: son los nombres con los que las carpetas
+              // quedan escritas en el proyecto. El aviso dice cómo van a
+              // llamarse de verdad.
+              title={t('Crea las 8 carpetas en orden de permanencia: Clima, Geografía, Agua, Accesos, Sistemas, Estructuras, Subdivisiones, Suelo')}
               className="w-full flex items-center justify-center gap-1 py-1 rounded text-[9px] text-water-700 hover:bg-water-500/5 transition-colors border border-dashed border-water-500/30 font-semibold"
             >
-              + Restaurar carpetas de la Escala
+              {t('+ Restaurar carpetas de la Escala')}
             </button>
           )}
         </div>
@@ -942,7 +1006,7 @@ export function PanelCapas({
         <div {...makeDrag('arcSolar')}>
         {datosArcoSolar && (
           <CapaGrupo
-            label="Arco Solar"
+            label={t('Arco Solar')}
             visible={capas.arcSolar}
             onToggleVisible={() => onCapas({ ...capas, arcSolar: !capas.arcSolar })}
             expanded={exp.arcSolar} onExpand={() => tog('arcSolar')}
@@ -950,12 +1014,18 @@ export function PanelCapas({
             {datosArcoSolar.arcos.map(arco => (
               <div key={arco.fecha} className="flex items-center gap-2 pl-6 pr-3 py-1">
                 <span className="w-5 h-0 border-t-2 shrink-0" style={{ borderColor: arco.color }} />
-                <span className="text-[10px] text-ink-700/70 leading-tight">{arco.label}</span>
+                {/* El rótulo lo arma `lib/estaciones.ts` concatenando
+                    «Solsticio de» + la estación + la fecha, así que todavía no
+                    puede ser una clave: hay que partirlo en oraciones enteras
+                    primero, y lo dibujan también `vectorLayers` e `iconos`.
+                    La cañería queda puesta; el catálogo viene con esa
+                    rebanada. */}
+                <span className="text-[10px] text-ink-700/70 leading-tight">{t(arco.label)}</span>
               </div>
             ))}
             <div className="px-3 pb-2 pt-1">
               <p className="text-[9px] text-ink-700/40 leading-tight">
-                Radio: {datosArcoSolar.radio_m} m · Centro: {datosArcoSolar.centro.lat.toFixed(4)}°
+                {t('Radio: {radio} m · Centro: {lat}°', { radio: datosArcoSolar.radio_m, lat: datosArcoSolar.centro.lat.toFixed(4) })}
               </p>
             </div>
           </CapaGrupo>
@@ -973,13 +1043,14 @@ function CapaGrupo({ label, count, visible, onToggleVisible, expanded, onExpand,
   onToggleVisible: () => void; expanded: boolean; onExpand: () => void;
   children: React.ReactNode;
 }) {
+  const t = useTextos();
   return (
     <div className="border-b border-bone-100">
       <div className="flex items-center gap-1 px-2 py-1.5 hover:bg-bone-100 select-none">
         <button
           onClick={e => { e.stopPropagation(); onToggleVisible(); }}
           className={`shrink-0 transition-colors ${visible ? 'text-moss-700' : 'text-ink-700/45'}`}
-          title={visible ? 'Ocultar grupo' : 'Mostrar grupo'}
+          title={visible ? t('Ocultar grupo') : t('Mostrar grupo')}
         >
           {visible ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
         </button>
@@ -990,7 +1061,7 @@ function CapaGrupo({ label, count, visible, onToggleVisible, expanded, onExpand,
             <span className="text-[8px] bg-bone-200 text-ink-700/50 px-1 py-0.5 rounded-full shrink-0">{count}</span>
           )}
         </button>
-        <span title="Arrastrar para reordenar" className="shrink-0 cursor-grab"><GripVertical className="w-3 h-3 text-ink-700/35" /></span>
+        <span title={t('Arrastrar para reordenar')} className="shrink-0 cursor-grab"><GripVertical className="w-3 h-3 text-ink-700/35" /></span>
       </div>
       {expanded && <div>{children}</div>}
     </div>
@@ -1004,6 +1075,7 @@ function CapaItem({ visible, onToggle, label, swatch, onRenombrar, onEliminar, e
   extra?: React.ReactNode;
   extraSiempre?: React.ReactNode;
 }) {
+  const t = useTextos();
   const [editando, setEditando] = useState(false);
   const [nombre, setNombre] = useState(label);
   useEffect(() => setNombre(label), [label]);
@@ -1021,7 +1093,12 @@ function CapaItem({ visible, onToggle, label, swatch, onRenombrar, onEliminar, e
           onChange={e => setNombre(e.target.value)}
           onBlur={() => { setEditando(false); if (nombre !== label) onRenombrar?.(nombre); }}
           onKeyDown={e => {
-            if (e.key === 'Enter') { setEditando(false); onRenombrar?.(nombre); }
+            // El mismo resguardo que el `onBlur`, que no estaba: con Enter sin
+            // haber tocado nada, el rótulo que se ve se guardaba como nombre.
+            // Para un dibujo sin nombre eso convierte un rótulo calculado
+            // —«Línea 3»— en un nombre del proyecto, y en otro idioma el
+            // proyecto terminaba con los nombres mezclados.
+            if (e.key === 'Enter') { setEditando(false); if (nombre !== label) onRenombrar?.(nombre); }
             if (e.key === 'Escape') { setEditando(false); setNombre(label); }
           }}
           className="flex-1 text-[10px] bg-white border border-moss-300 rounded px-1 py-0.5 focus:outline-none min-w-0"
@@ -1030,7 +1107,7 @@ function CapaItem({ visible, onToggle, label, swatch, onRenombrar, onEliminar, e
         <span
           className={`flex-1 text-[10px] truncate leading-tight min-w-0 ${visible ? 'text-ink-800' : 'text-ink-700/60'}`}
           onDoubleClick={() => onRenombrar && setEditando(true)}
-          title={onRenombrar ? 'Doble clic para renombrar' : undefined}
+          title={onRenombrar ? t('Doble clic para renombrar') : undefined}
         >{label}</span>
       )}
       {extraSiempre && !editando && <span className="shrink-0">{extraSiempre}</span>}
@@ -1055,6 +1132,7 @@ function CapaUsuarioGrupo({ capa, count, visible, activa, esDefault, aislada, on
   onRenombrar: (nombre: string) => void; onEliminar: () => void;
   children: React.ReactNode;
 }) {
+  const t = useTextos();
   const [expanded, setExpanded] = useState(true);
   const [editando, setEditando] = useState(false);
   const [nombre, setNombre]     = useState(capa.nombre);
@@ -1066,13 +1144,13 @@ function CapaUsuarioGrupo({ capa, count, visible, activa, esDefault, aislada, on
         <button
           onClick={e => { e.stopPropagation(); onToggleVisible(); }}
           className={`shrink-0 transition-colors ${visible ? 'text-moss-700' : 'text-ink-700/20'}`}
-          title={visible ? 'Ocultar capa' : 'Mostrar capa'}
+          title={visible ? t('Ocultar capa') : t('Mostrar capa')}
         >
           {visible ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
         </button>
         <button
           onClick={e => { e.stopPropagation(); onActivar(); }}
-          title={activa ? 'Capa activa (los nuevos dibujos van acá)' : 'Hacer capa activa'}
+          title={activa ? t('Capa activa (los nuevos dibujos van acá)') : t('Hacer capa activa')}
           className="shrink-0 w-3 h-3 flex items-center justify-center"
         >
           <span className={`w-2 h-2 rounded-full transition-colors ${activa ? 'bg-sun-500 ring-1 ring-sun-600' : 'border border-bone-300 bg-white hover:border-sun-500'}`} />
@@ -1084,7 +1162,8 @@ function CapaUsuarioGrupo({ capa, count, visible, activa, esDefault, aislada, on
             onChange={e => setNombre(e.target.value)}
             onBlur={() => { setEditando(false); if (nombre !== capa.nombre) onRenombrar(nombre); }}
             onKeyDown={e => {
-              if (e.key === 'Enter') { setEditando(false); onRenombrar(nombre); }
+              // Igual que arriba: el resguardo del `onBlur` también acá.
+              if (e.key === 'Enter') { setEditando(false); if (nombre !== capa.nombre) onRenombrar(nombre); }
               if (e.key === 'Escape') { setEditando(false); setNombre(capa.nombre); }
             }}
             className="flex-1 text-[10px] bg-white border border-moss-300 rounded px-1 py-0.5 focus:outline-none min-w-0 font-semibold uppercase tracking-wider"
@@ -1095,7 +1174,7 @@ function CapaUsuarioGrupo({ capa, count, visible, activa, esDefault, aislada, on
             <span
               className="text-[10px] font-semibold text-ink-800 uppercase tracking-wider truncate"
               onDoubleClick={e => { e.stopPropagation(); setEditando(true); }}
-              title="Doble clic para renombrar"
+              title={t('Doble clic para renombrar')}
             >{capa.nombre}</span>
             {count > 0 && (
               <span className="text-[8px] bg-bone-200 text-ink-700/50 px-1 py-0.5 rounded-full shrink-0">{count}</span>
@@ -1105,24 +1184,24 @@ function CapaUsuarioGrupo({ capa, count, visible, activa, esDefault, aislada, on
         {!editando && (
           <>
             {/* Color de la capa */}
-            <label className="shrink-0 w-3.5 h-3.5 rounded-sm border border-bone-300 cursor-pointer relative overflow-hidden" title="Color de la capa (recolorea sus dibujos)" style={{ background: capa.color ?? 'repeating-linear-gradient(45deg,#ddd,#ddd 2px,#fff 2px,#fff 4px)' }}>
+            <label className="shrink-0 w-3.5 h-3.5 rounded-sm border border-bone-300 cursor-pointer relative overflow-hidden" title={t('Color de la capa (recolorea sus dibujos)')} style={{ background: capa.color ?? 'repeating-linear-gradient(45deg,#ddd,#ddd 2px,#fff 2px,#fff 4px)' }}>
               <input type="color" value={capa.color ?? '#3A5A40'} onChange={e => onColor(e.target.value)} onClick={e => e.stopPropagation()} className="absolute inset-0 opacity-0 cursor-pointer" />
             </label>
             {/* Aislar (solo): ver sólo esta carpeta */}
             <button
               onClick={e => { e.stopPropagation(); onAislar(); }}
-              title={aislada ? 'Mostrar todas las carpetas' : 'Aislar: ver sólo esta carpeta'}
+              title={aislada ? t('Mostrar todas las carpetas') : t('Aislar: ver sólo esta carpeta')}
               className={`shrink-0 transition-colors ${aislada ? 'text-moss-700' : 'text-ink-700/25 hover:text-moss-700'}`}
             >
               <Target className="w-2.5 h-2.5" />
             </button>
             {/* Reordenar */}
-            <button onClick={e => { e.stopPropagation(); onSubir(); }} disabled={!puedeSubir} title="Subir capa" className="shrink-0 text-ink-700/25 hover:text-ink-700 disabled:opacity-20 leading-none text-[9px]">▲</button>
-            <button onClick={e => { e.stopPropagation(); onBajar(); }} disabled={!puedeBajar} title="Bajar capa" className="shrink-0 text-ink-700/25 hover:text-ink-700 disabled:opacity-20 leading-none text-[9px]">▼</button>
+            <button onClick={e => { e.stopPropagation(); onSubir(); }} disabled={!puedeSubir} title={t('Subir capa')} className="shrink-0 text-ink-700/25 hover:text-ink-700 disabled:opacity-20 leading-none text-[9px]">▲</button>
+            <button onClick={e => { e.stopPropagation(); onBajar(); }} disabled={!puedeBajar} title={t('Bajar capa')} className="shrink-0 text-ink-700/25 hover:text-ink-700 disabled:opacity-20 leading-none text-[9px]">▼</button>
           </>
         )}
         {!esDefault && !editando && (
-          <button onClick={onEliminar} title="Eliminar capa (los dibujos pasan a la capa principal)"
+          <button onClick={onEliminar} title={t('Eliminar capa (los dibujos pasan a la capa principal)')}
             className="shrink-0 text-ink-700/15 hover:text-clay-500 transition-colors">
             <Trash2 className="w-2.5 h-2.5" />
           </button>

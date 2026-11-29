@@ -25,7 +25,7 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  *
  * ## Qué tan escrito está el portugués (fase 2, en curso)
  *
- * Traducido y con guardia, en dos rebanadas:
+ * Traducido y con guardia, en tres rebanadas:
  *
  * - **El camino de la cuenta** —ingreso, registro, recuperar contraseña,
  *   bienvenida, cuenta, completar datos, suscripción, canje, el cartel de
@@ -36,16 +36,29 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  *   de Archivo y Ajustes, el onboarding, los avisos que contesta la app y el
  *   candado de las features pagas—. Es todo lo que se ve de `/mapa` sin abrir
  *   ningún análisis.
+ * - **El panel de capas** —el árbol entero de capas y carpetas, la
+ *   topografía, el plano, las curvas de nivel con sus advertencias, la
+ *   erosión, los overlays de diseño— más los dos bloques que comparten todos
+ *   los paneles: la cautela y la salud del cálculo.
  *
- * Son 514 entradas de catálogo, 2.752 palabras de castellano, sobre 19
- * archivos declarados en `tests/unit/estetica/textos.test.ts`.
+ * Son 691 entradas de catálogo, 3.630 palabras de castellano, sobre 22
+ * archivos y 6 bloques de constantes declarados en
+ * `tests/unit/estetica/textos.test.ts`.
  *
  * Sin traducir todavía: los paneles de cada análisis, el informe y la guía.
- * Medidos: **12.761 palabras en 133 archivos** (y la cáscara entera son
- * 15.925, no las ~23.500 que decía el plan antes de que el medidor dejara de
- * contar genéricos de TypeScript como texto). El reparto está en
- * `_research/PLAN_IDIOMAS_ACEQUIA.md`. Hasta que eso esté, prender la bandera
- * daría un mapa con el marco en portugués y cada análisis en castellano.
+ * Medidos: **22.990 palabras en 130 archivos**, de una cáscara de 26.835.
+ *
+ * Ese número se midió cuatro veces y cambió las cuatro —~8.600, 23.537,
+ * 15.925 y 26.835—, dos veces para abajo y dos para arriba, y la historia
+ * está en el §3 de `_research/PLAN_IDIOMAS_ACEQUIA.md` porque de ahí sale el
+ * presupuesto. La última es la primera que cuenta la prosa larga de JSX, que
+ * son justo las oraciones más caras: las notas de método y las citas de
+ * fuente, que el formateador parte en varias líneas. Y sigue siendo un piso,
+ * no un techo: no cuenta las oraciones con una interpolación en el medio ni
+ * los rótulos de una palabra.
+ *
+ * Hasta que eso esté, prender la bandera daría un mapa con el marco y el
+ * panel de capas en portugués y cada análisis en castellano.
  *
  * Los textos legales —`/terminos`, `/privacidad`, `/arrepentimiento`— **no se
  * traducen y no es un olvido**: son el contrato bajo la ley argentina

@@ -368,6 +368,7 @@ export const pt: Catalogo = {
   'Calcular topografía': 'Calcular topografia',
   'elevación shader': 'elevacao relevo shader',
   'Capas': 'Camadas',
+  'Escala': 'Escala',
   'Plantilla: Escala de permanencia (Keyline)': 'Modelo: Escala de permanência (Keyline)',
   'yeomans capas': 'yeomans camadas',
   'Activar / desactivar SNAP': 'Ativar / desativar SNAP',
@@ -726,4 +727,274 @@ export const pt: Catalogo = {
     'Exporte para DXF/CAD por camadas para o seu escritório.',
   'Hasta 5 cuentas para tu equipo, cada una con sus proyectos.':
     'Até 5 contas para a sua equipe, cada uma com os seus projetos.',
+
+  // ── 2c · El panel de capas ────────────────────────────────────────────────
+  // «Capa» es camada y «carpeta» es pasta: el panel es un árbol tipo Photoshop
+  // y en portugués de Brasil ese vocabulario ya está fijado por el software de
+  // diseño. «Pendiente» es declividade, que es el término técnico y el que usa
+  // la bibliografía agronómica brasileña; «lindero» es divisa; «replanteo» es
+  // locação.
+  'Cerrar capas': 'Fechar camadas',
+  'Escala de permanencia (bitácora de diseño)':
+    'Escala de permanência (diário de projeto)',
+  'Tus capas': 'Suas camadas',
+  'Terreno': 'Terreno',
+  'Polígono del predio': 'Polígono da propriedade',
+
+  // El encabezado de análisis y el aislar
+  'Análisis del mapa': 'Análise do mapa',
+  'Aislar': 'Isolar',
+  'Aislado': 'Isolado',
+  'Aislar: ver sólo el análisis (esconde tus carpetas)':
+    'Isolar: ver só a análise (esconde as suas pastas)',
+  'Mostrar todo de nuevo': 'Mostrar tudo novamente',
+  'Aislar: ver sólo esta carpeta': 'Isolar: ver só esta pasta',
+  'Mostrar todas las carpetas': 'Mostrar todas as pastas',
+  'Arrastrá un análisis (escorrentías, erosión, swales…) a una de tus carpetas para archivarlo ahí.':
+    'Arraste uma análise (escoamentos, erosão, swales…) para uma das suas pastas para arquivá-la ali.',
+
+  // Topografía
+  'Hipsométrico global · altitud absoluta':
+    'Hipsométrico global · altitude absoluta',
+  'Hipsométrico global · altitud absoluta ({min}–{max} m)':
+    'Hipsométrico global · altitude absoluta ({min}–{max} m)',
+  '↺ Recalcular rango desde vista actual':
+    '↺ Recalcular faixa a partir da vista atual',
+  'Sin topografía calculada, el rango es 0–500 m. Acercate al terreno y recalculá, o calculá la topografía primero.':
+    'Sem topografia calculada, a faixa é 0–500 m. Aproxime-se do terreno e recalcule, ou calcule a topografia primeiro.',
+  'Elevación del predio ({min}–{max} m)':
+    'Elevação da propriedade ({min}–{max} m)',
+  'Pendiente (0–{max} %)': 'Declividade (0–{max} %)',
+  'Intensidad:': 'Intensidade:',
+  'Paleta:': 'Paleta:',
+  'Recalcular en Topo →': 'Recalcular em Topo →',
+  'Ir a Topo': 'Ir para Topo',
+  'El relieve (shader de altura, pendiente y curvas) se calcula desde la herramienta *Topo*.':
+    'O relevo (shader de altura, declividade e curvas) é calculado a partir da ferramenta *Topo*.',
+
+  // Las paletas del shader (`lib/shaders.ts`)
+  'Viridis': 'Viridis',
+  'Clásica': 'Clássica',
+  'Semáforo': 'Semáforo',
+  'Extrema': 'Extrema',
+  'Violeta abajo, verdes al medio, amarillos arriba y rojo en los picos.':
+    'Violeta embaixo, verdes no meio, amarelos em cima e vermelho nos picos.',
+  'Perceptualmente uniforme: se lee igual en escala de grises y con daltonismo.':
+    'Perceptualmente uniforme: lê-se igual em escala de cinza e com daltonismo.',
+  'La de los mapas de relieve: verde abajo, ocres al medio, marrón y cumbres claras.':
+    'A dos mapas de relevo: verde embaixo, ocres no meio, marrom e cumes claros.',
+  'Verde llano, amarillo laborable, rojo empinado.':
+    'Verde plano, amarelo cultivável, vermelho íngreme.',
+  'Sigue después del rojo: morado y negro para lo que ya no se trabaja.':
+    'Continua depois do vermelho: roxo e preto para o que já não se trabalha.',
+  'Crema a marrón oscuro, como los manuales; ordena también por brillo.':
+    'Creme a marrom escuro, como nos manuais; ordena também pelo brilho.',
+
+  // El plano y las curvas de nivel
+  'Plano Profesional': 'Prancha profissional',
+  'Etiquetas de lindero': 'Rótulos de divisa',
+  'Cotas (dimensiones)': 'Cotas (dimensões)',
+  'Cotas automáticas (linderos)': 'Cotas automáticas (divisas)',
+  'Medidas de figuras': 'Medidas das figuras',
+  'Curvas de nivel': 'Curvas de nível',
+  'Curvas de nivel (calculando…)': 'Curvas de nível (calculando…)',
+  'Curvas de nivel (cada {metros} m)': 'Curvas de nível (a cada {metros} m)',
+  'Cada:': 'A cada:',
+  'Auto': 'Auto',
+  'Otro:': 'Outro:',
+  'Normal:': 'Normal:',
+  'Maestra:': 'Mestra:',
+  'Color curvas normales': 'Cor das curvas normais',
+  'Color curvas maestras (cada 5)': 'Cor das curvas mestras (a cada 5)',
+  'Calculando las curvas de nivel': 'Calculando as curvas de nível',
+  'Agregá al menos 3 mojones para ver curvas de nivel.':
+    'Adicione pelo menos 3 marcos para ver curvas de nível.',
+  'Ese intervalo pide *{cuantas} curvas*. Se dibujan igual, pero el mapa puede tardar unos segundos y verse cargado.':
+    'Esse intervalo pede *{cuantas} curvas*. São desenhadas de todo jeito, mas o mapa pode demorar alguns segundos e ficar carregado.',
+  'Fuente: *{fuente}*.': 'Fonte: *{fuente}*.',
+  'Fuente: *{fuente}* (paso ≈ {paso}).': 'Fonte: *{fuente}* (passo ≈ {paso}).',
+  'Confiable hasta {piso}.': 'Confiável até {piso}.',
+  'Por debajo de {piso} estas curvas ya no describen el terreno.':
+    'Abaixo de {piso} estas curvas já não descrevem o terreno.',
+  'Por debajo de {piso} estas curvas ya no describen el terreno: el relieve es {fuente}, muestreado cada ~{paso}, y a esta escala lo que se dibuja es la interpolación.':
+    'Abaixo de {piso} estas curvas já não descrevem o terreno: o relevo é {fuente}, amostrado a cada ~{paso}, e nesta escala o que se desenha é a interpolação.',
+  'Sirve para intuir la forma, *no para replantear*.':
+    'Serve para intuir a forma, *não para locação*.',
+  'Cargá un relevamiento propio desde *{menu} → {item}*.':
+    'Carregue um levantamento próprio em *{menu} → {item}*.',
+  'Estas curvas pueden estar corridas hasta {cuanto} en horizontal.':
+    'Estas curvas podem estar deslocadas até {cuanto} na horizontal.',
+  'En terreno plano estas curvas no tienen una posición definida.':
+    'Em terreno plano estas curvas não têm uma posição definida.',
+  'El intervalo dice cada cuántos metros de altura se dibuja una curva; esto dice cuánto puede estar corrida de lugar. Son dos cosas distintas, y bajar el intervalo no mejora esto.':
+    'O intervalo diz a cada quantos metros de altura se desenha uma curva; isto diz quanto ela pode estar deslocada de lugar. São duas coisas diferentes, e diminuir o intervalo não melhora isto.',
+  'La pendiente de esa cuenta es la media de las celdas del modelo, y es más grande que la «pendiente general» de Topografía: ésa mide el desnivel entre las dos puntas del predio, y las ondas del terreno se le cancelan.':
+    'A declividade dessa conta é a média das células do modelo, e é maior que a «declividade geral» de Topografia: essa mede o desnível entre as duas pontas da propriedade, e as ondulações do terreno se cancelam.',
+
+  // Hídrico y erosión
+  'Análisis Hídrico': 'Análise hídrica',
+  'Escorrentías': 'Escoamentos',
+  'Escorrentías de agua': 'Escoamentos de água',
+  'Erosión (RUSLE)': 'Erosão (RUSLE)',
+  'Riesgo de erosión': 'Risco de erosão',
+  'Bajo': 'Baixo',
+  'Moderado': 'Moderado',
+  'Alto': 'Alto',
+  'Severo': 'Severo',
+  '{min}–{max} t/ha/año': '{min}–{max} t/ha/ano',
+  '{min}–{max} t/ha/año · {veces}× la tolerancia':
+    '{min}–{max} t/ha/ano · {veces}× a tolerância',
+  'Pendiente × flujo acumulado (relativo al predio).':
+    'Declividade × fluxo acumulado (relativo à propriedade).',
+  'Pendiente × flujo acumulado (relativo al predio) × factor C de cobertura.':
+    'Declividade × fluxo acumulado (relativo à propriedade) × fator C de cobertura.',
+  'La pérdida sale de la USLE completa (R·K·LS·C) con la lluvia anual y tu suelo; tolerancia de referencia {tolerancia} t/ha/año.':
+    'A perda sai da USLE completa (R·K·LS·C) com a chuva anual e o seu solo; tolerância de referência {tolerancia} t/ha/ano.',
+  'Orientativo — señala dónde proteger el suelo con swales y cobertura.':
+    'Orientativo — indica onde proteger o solo com swales e cobertura.',
+
+  // Los overlays de diseño
+  'Zanjas de infiltración': 'Valas de infiltração',
+  'Cortinas rompevientos': 'Quebra-ventos',
+  'Franja + zona protegida': 'Faixa + zona protegida',
+  'Fajas sobre crestas': 'Faixas nas cristas',
+  'Hileras de árboles': 'Fileiras de árvores',
+  'Caminos conectores': 'Caminhos conectores',
+  'Análisis del predio': 'Análise da propriedade',
+  'Arco solar': 'Arco solar',
+  'Arco Solar': 'Arco solar',
+  'Radio: {radio} m · Centro: {lat}°': 'Raio: {radio} m · Centro: {lat}°',
+
+  // Los elementos del master plan (`lib/masterplan.ts`)
+  'Casa / vivienda': 'Casa / moradia',
+  'Cabaña de alquiler': 'Cabana de aluguel',
+  'Galpón': 'Galpão',
+  'Garage / cochera': 'Garagem',
+  'Quincho / fogón': 'Quiosque / churrasqueira',
+  'SUM / salón': 'Salão de festas',
+  'Gallinero': 'Galinheiro',
+  'Colmenas / apiario': 'Colmeias / apiário',
+  'Invernadero / vivero': 'Estufa / viveiro',
+  'Compostera': 'Composteira',
+  'Corrales / manga': 'Currais / corredor de manejo',
+  'Acopio de agua': 'Reservatório de água',
+  'Otro elemento': 'Outro elemento',
+  'Huerta intensiva': 'Horta intensiva',
+  'Pastoreo / ganadería': 'Pastoreio / pecuária',
+  'Cultivo extensivo': 'Cultivo extensivo',
+  'Monte frutal': 'Pomar',
+
+  // Las filas de una carpeta
+  'Línea {n}': 'Linha {n}',
+  'Polígono {n}': 'Polígono {n}',
+  'Círculo {n}': 'Círculo {n}',
+  'Curva {n}': 'Curva {n}',
+  'Cota {n}': 'Cota {n}',
+  'Dibujo {n}': 'Desenho {n}',
+  '{nombre} · {area} ha': '{nombre} · {area} ha',
+  'Doble clic: centrar en el mapa · arrastrar: mover de carpeta':
+    'Clique duplo: centralizar no mapa · arrastar: mudar de pasta',
+  'Doble clic para renombrar': 'Clique duplo para renomear',
+  'Mover a otra carpeta': 'Mover para outra pasta',
+  'Mover a otra carpeta o devolver al análisis':
+    'Mover para outra pasta ou devolver à análise',
+  'Sacar de la carpeta (vuelve al análisis)':
+    'Tirar da pasta (volta para a análise)',
+  'Carpeta vacía · soltá una capa o un análisis acá':
+    'Pasta vazia · solte uma camada ou uma análise aqui',
+  'Mostrar': 'Mostrar',
+  'Ocultar': 'Ocultar',
+  'Calculá esta capa primero': 'Calcule esta camada primeiro',
+  '· análisis': '· análise',
+
+  // Las carpetas: crear, ordenar, borrar
+  '+ Nueva carpeta': '+ Nova pasta',
+  '+ Restaurar carpetas de la Escala': '+ Restaurar pastas da Escala',
+  // Los ocho nombres van en castellano adentro de la oración a propósito: son
+  // los nombres con los que las carpetas quedan escritas en el proyecto, así
+  // que el aviso dice cómo van a llamarse de verdad. Hay un test que lo exige.
+  'Crea las 8 carpetas en orden de permanencia: Clima, Geografía, Agua, Accesos, Sistemas, Estructuras, Subdivisiones, Suelo':
+    'Cria as 8 pastas em ordem de permanência: Clima, Geografía, Agua, Accesos, Sistemas, Estructuras, Subdivisiones, Suelo',
+  'Mostrar grupo': 'Mostrar grupo',
+  'Ocultar grupo': 'Ocultar grupo',
+  'Mostrar capa': 'Mostrar camada',
+  'Ocultar capa': 'Ocultar camada',
+  'Capa activa (los nuevos dibujos van acá)':
+    'Camada ativa (os desenhos novos vão aqui)',
+  'Hacer capa activa': 'Tornar camada ativa',
+  'Color de la capa (recolorea sus dibujos)':
+    'Cor da camada (recolore os seus desenhos)',
+  'Arrastrar para reordenar': 'Arrastar para reordenar',
+  'Subir capa': 'Subir camada',
+  'Bajar capa': 'Descer camada',
+  'Eliminar capa (los dibujos pasan a la capa principal)':
+    'Excluir camada (os desenhos passam para a camada principal)',
+
+  // ── 2c · La cautela y la salud del cálculo ────────────────────────────────
+  // El marco de los dos bloques que comparten todos los paneles. El texto de
+  // cada aviso lo escribe `lib/saludCalculo.ts` y es otra rebanada.
+  'por qué': 'por quê',
+  'cerrar': 'fechar',
+  'Salud del cálculo': 'Saúde do cálculo',
+  'Confianza alta': 'Confiança alta',
+  'Confianza media': 'Confiança média',
+  'Confianza baja': 'Confiança baixa',
+  'sin observaciones': 'sem observações',
+  '1 observación': '1 observação',
+  '{cuantas} observaciones': '{cuantas} observações',
+  'Relieve': 'Relevo',
+  '{fuente}: dato del predio': '{fuente}: dado da propriedade',
+  '{fuente}: sin cargar, se asumió un valor neutro':
+    '{fuente}: não carregado, assumiu-se um valor neutro',
+
+  // ── 2c · Lo que la 2b había declarado y no estaba ────────────────────
+  // Dieciocho oraciones de `MapaTerrenoApp` que la rebanada anterior dio por
+  // traducidas: avisos de exportación, los dos carteles de la barra de
+  // dibujo, el trazado por crestas, el onboarding y la leyenda del PNG. El
+  // test de cobertura no las veía porque sólo miraba las que ya pasaban por
+  // `t()`, y era lo mismo que preguntarle al catalogo si está de acuerdo
+  // consigo mismo.
+  'El camino necesita al menos 2 puntos (inicio y destino).':
+    'O caminho precisa de pelo menos 2 pontos (início e destino).',
+  'No se pudo trazar por crestas (relieve insuficiente o sin datos).':
+    'Não foi possível traçar pelas cristas (relevo insuficiente ou sem dados).',
+  ' · sin cruces de vertiente': ' · sem travessias de drenagem',
+  ' · 1 cruce de vertiente: {tipos} (marcado con pin)':
+    ' · 1 travessia de drenagem: {tipos} (marcada com pino)',
+  ' · {cuantos} cruces de vertiente: {tipos} (marcados con pin)':
+    ' · {cuantos} travessias de drenagem: {tipos} (marcadas com pino)',
+  'DXF descargado': 'DXF baixado',
+  'GeoJSON descargado': 'GeoJSON baixado',
+  'KML descargado': 'KML baixado',
+  'GPX descargado': 'GPX baixado',
+  'GeoTIFF de elevación descargado': 'GeoTIFF de elevação baixado',
+  'MDE descargado': 'MDT baixado',
+  'Todavía no usaste ninguna herramienta.':
+    'Você ainda não usou nenhuma ferramenta.',
+  'Terminá el trazo (Enter) o cancelalo (Esc) antes de repetir la herramienta.':
+    'Termine o traçado (Enter) ou cancele (Esc) antes de repetir a ferramenta.',
+  'Todo el predio': 'Toda a propriedade',
+  'Mapa del terreno': 'Mapa do terreno',
+  'Solsticio de verano (21 dic)': 'Solstício de verão (21 dez)',
+  'Equinoccios (21 mar / 23 sep)': 'Equinócios (21 mar / 23 set)',
+  'Solsticio de invierno (21 jun)': 'Solstício de inverno (21 jun)',
+  // Las seis del onboarding no van acá: ya estaban en el catálogo desde la
+  // 2b. Estaban traducidas y nadie las llamaba, que es la otra cara del
+  // mismo agujero: el test de huérfanas veía la clave escrita en el
+  // archivo y daba por hecho que alguien la usaba.
+  'Caminos y accesos': 'Caminhos e acessos',
+
+  // Nueve mas, que encontro la red nueva de la 2c: dos textos de carga, dos
+  // avisos del borrador, dos encabezados y los dos de la barra de dibujo.
+  'Cargando mapa…': 'Carregando o mapa…',
+  'Cargando el contexto del predio…': 'Carregando o contexto da propriedade…',
+  'Arrastrá para cambiar el ancho': 'Arraste para mudar a largura',
+  'Puntos de referencia': 'Pontos de referência',
+  'Cota del punto': 'Cota do ponto',
+  'Tenés trabajo sin guardar de una sesión anterior':
+    'Você tem trabalho não salvo de uma sessão anterior',
+  'Borrador sin guardar': 'Rascunho não salvo',
+  'Seleccioná un dibujo en el mapa para rotar, escalar, desfasar y más.':
+    'Selecione um desenho no mapa para rotacionar, escalar, deslocar e mais.',
+  'Copiar / Matriz': 'Copiar / Matriz',
 };

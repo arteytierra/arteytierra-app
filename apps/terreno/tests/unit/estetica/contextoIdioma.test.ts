@@ -1,6 +1,7 @@
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import type { Locale } from '@arteytierra/i18n';
 import { ProveedorIdioma, useTextos, useTextosRicos, rico } from '../../../lib/contextoIdioma';
 import { textos } from '../../../lib/textos';
 
@@ -41,11 +42,27 @@ function renderizar(nodo: ReactNode): string {
   return renderToStaticMarkup(nodo as Parameters<typeof renderToStaticMarkup>[0]);
 }
 
+/**
+ * Un árbol envuelto en el proveedor, con los hijos **en las props**.
+ *
+ * No es cosmética: los tipos de React piden que el objeto de props satisfaga
+ * el tipo del componente, y `ProveedorIdioma` declara `children` obligatorio.
+ * Pasarlos como tercer argumento de `createElement` funciona en tiempo de
+ * ejecución —por eso estos siete tests pasaban en verde— y no compila.
+ *
+ * Quedó escrito así en la rebanada anterior y la compuerta lo dijo: cuatro
+ * errores `TS2769`, uno por llamada, en el único archivo que la rebanada
+ * agregaba. Se dieron por limpios. Vale dejar la nota, porque es exactamente
+ * la clase de error que ningún test puede encontrar: el que sólo existe para
+ * el compilador.
+ */
+function conIdioma(locale: Locale, hijo: ReactNode): string {
+  return renderizar(createElement(ProveedorIdioma, { locale, children: hijo }));
+}
+
 describe('el idioma en el árbol cliente', () => {
   it('EL PROVEEDOR LLEGA AL FONDO DEL ÁRBOL', () => {
-    const html = renderizar(
-      createElement(ProveedorIdioma, { locale: 'pt' }, createElement(Hondo)),
-    );
+    const html = conIdioma('pt', createElement(Hondo));
     expect(html).toContain('Salvar na nuvem');
   });
 
@@ -57,23 +74,17 @@ describe('el idioma en el árbol cliente', () => {
   });
 
   it('EL CASTELLANO EXPLÍCITO NO TOCA NINGÚN CATÁLOGO', () => {
-    const html = renderizar(
-      createElement(ProveedorIdioma, { locale: 'es' }, createElement(Sonda)),
-    );
+    const html = conIdioma('es', createElement(Sonda));
     expect(html).toContain('Guardar en la nube');
   });
 
   it('UN IDIOMA SIN CATÁLOGO TAMPOCO ROMPE', () => {
-    const html = renderizar(
-      createElement(ProveedorIdioma, { locale: 'fr' }, createElement(Sonda)),
-    );
+    const html = conIdioma('fr', createElement(Sonda));
     expect(html).toContain('Guardar en la nube');
   });
 
   it('EL ÉNFASIS SALE EN NEGRITA Y TRADUCIDO', () => {
-    const html = renderizar(
-      createElement(ProveedorIdioma, { locale: 'pt' }, createElement(ConEnfasis)),
-    );
+    const html = conIdioma('pt', createElement(ConEnfasis));
     expect(html).toContain('<b>em escala real</b>');
     expect(html).toContain('<b>canteiros e maciços</b>');
     // La oración entera, no tres pedazos: eso es lo que la hace traducible.

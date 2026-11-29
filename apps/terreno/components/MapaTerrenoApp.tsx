@@ -46,7 +46,7 @@ import { SombrasPanel } from './SombrasPanel';
 import type { ObjetoSombra } from '@/lib/objetosSombra';
 import { calcularViewshed, type ResultadoViewshed } from '@/lib/viewshed';
 import { calcularMetricas } from '@/lib/geometria';
-import { ProveedorIdioma, rico } from '@/lib/contextoIdioma';
+import { ProveedorIdioma, rico, useTextos } from '@/lib/contextoIdioma';
 import type { Valores } from '@arteytierra/i18n/catalogo';
 import { textos } from '@/lib/textos';
 import * as turf from '@turf/turf';
@@ -158,16 +158,27 @@ import { FeatureLock } from './FeatureLock';
 import { can, featureDeTab, tabBloqueada, tabBloqueadaConArea, planMinimo, NOMBRE_PLAN, BENEFICIO_FEATURE, type Feature, type Plan } from '@/lib/entitlements';
 import { registrarCandado } from '@/lib/telemetria';
 
-const MapLeaflet = dynamic(() => import('./MapLeaflet'), {
-  ssr: false,
-  loading: () => (
+/**
+ * Los dos textos de carga son componentes y no JSX suelto, para poder pedir el
+ * idioma: un hook necesita un componente. Se dibujan adentro del árbol de
+ * `ProveedorIdioma` —reemplazan al componente diferido, que cuelga de ahí—,
+ * así que el contexto les llega.
+ */
+function CargandoMapa() {
+  const t = useTextos();
+  return (
     <div className="flex-1 flex items-center justify-center bg-moss-900/10">
       <div className="text-center space-y-2">
         <Map className="w-8 h-8 text-moss-700 mx-auto" />
-        <p className="text-sm text-moss-700">Cargando mapa…</p>
+        <p className="text-sm text-moss-700">{t('Cargando mapa…')}</p>
       </div>
     </div>
-  ),
+  );
+}
+
+const MapLeaflet = dynamic(() => import('./MapLeaflet'), {
+  ssr: false,
+  loading: CargandoMapa,
 });
 
 /*
@@ -179,9 +190,14 @@ const MapLeaflet = dynamic(() => import('./MapLeaflet'), {
  * Se carga al abrir la pestaña, que es también la primera vez que hace falta:
  * el panel ya se renderiza solo con `tab === 'contexto'`.
  */
+function CargandoContexto() {
+  const t = useTextos();
+  return <p className="text-sm text-ink-700/60">{t('Cargando el contexto del predio…')}</p>;
+}
+
 const ContextoPanel = dynamic(() => import('./ContextoPanel').then(m => m.ContextoPanel), {
   ssr: false,
-  loading: () => <p className="text-sm text-ink-700/60">Cargando el contexto del predio…</p>,
+  loading: CargandoContexto,
 });
 
 const Vista3D = dynamic(() => import('./Vista3D').then(m => m.Vista3D), { ssr: false });
@@ -1474,9 +1490,9 @@ export function MapaTerrenoApp({
   // con poca pendiente y evitando vertientes (las cruza en un punto: puente/alcantarilla).
   const handleOptimizarCamino = useCallback(async (camino: Camino): Promise<{ ok: boolean; msg: string }> => {
     const vs = camino.vertices;
-    if (vs.length < 2) return { ok: false, msg: 'El camino necesita al menos 2 puntos (inicio y destino).' };
+    if (vs.length < 2) return { ok: false, msg: t('El camino necesita al menos 2 puntos (inicio y destino).') };
     const res = await sugerirCaminoRelieve(vs[0]!, vs[vs.length - 1]!, undefined, mojones.length >= 3 ? mojones : undefined);
-    if (!res || res.vertices.length < 2) return { ok: false, msg: 'No se pudo trazar por crestas (relieve insuficiente o sin datos).' };
+    if (!res || res.vertices.length < 2) return { ok: false, msg: t('No se pudo trazar por crestas (relieve insuficiente o sin datos).') };
     setCaminos(prev => prev.map(c => c.id === camino.id
       ? { ...c, vertices: res.vertices, longitud_m: res.longitud_m, perfil: undefined }
       : c));
@@ -1488,9 +1504,14 @@ export function MapaTerrenoApp({
         notas: `Cruce de vertiente (${cr.tipo}) sobre el camino "${camino.nombre}"`,
       }))]);
     }
-    const cruceTxt = res.cruces.length
-      ? ` · ${res.cruces.length} cruce(s) de vertiente: ${res.cruces.map(c => c.tipo).join(', ')} (marcados con pin)`
-      : ' · sin cruces de vertiente';
+    // Tres oraciones enteras y no un texto armado a pedazos: el orden de
+    // «cruces» y «pin» no es el mismo en otro idioma, y un texto concatenado
+    // es invisible para el guardia de cobertura.
+    const cruceTxt = res.cruces.length === 0
+      ? t(' · sin cruces de vertiente')
+      : res.cruces.length === 1
+      ? t(' · 1 cruce de vertiente: {tipos} (marcado con pin)', { tipos: res.cruces.map(c => c.tipo).join(', ') })
+      : t(' · {cuantos} cruces de vertiente: {tipos} (marcados con pin)', { cuantos: res.cruces.length, tipos: res.cruces.map(c => c.tipo).join(', ') });
     return {
       ok: true,
       msg: `Trazado por crestas: ${res.longitud_m >= 1000 ? (res.longitud_m / 1000).toFixed(2) + ' km' : res.longitud_m + ' m'} · pend. media ${res.pendiente_media_pct}% (máx ${res.pendiente_max_pct}%) · ${Math.round(res.frac_cresta * 100)}% por cresta${cruceTxt}`,
@@ -1716,7 +1737,7 @@ export function MapaTerrenoApp({
     a.download = `${(proyectoActual?.nombre ?? 'terreno').replace(/[^\w-]/g, '_')}.dxf`;
     document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(url);
-    flashListo('DXF descargado');
+    flashListo(t('DXF descargado'));
   }, [dibujos, mojones, origenGeo, proyectoActual, metricas, zonas, sectores, caminos, flashListo, pedirPlan]);
 
   const handleImportarDXF = useCallback((file: File) => {
@@ -1750,9 +1771,9 @@ export function MapaTerrenoApp({
     }
   }, [mojones, proyectoActual, metadatos, flashListo]);
 
-  const handleExportGeoJSON = useCallback(() => { if (pedirPlan('export.gis')) return; exportarGeoJSON({ mojones, zonas, sectores, pines, caminos, nombre: proyectoActual?.nombre || 'terreno' }); setArchivoOpen(false); flashListo('GeoJSON descargado'); }, [mojones, zonas, sectores, pines, caminos, proyectoActual, flashListo, pedirPlan]);
-  const handleExportKML = useCallback(() => { if (pedirPlan('export.gis')) return; exportarKML(mojones, proyectoActual?.nombre || 'terreno'); setArchivoOpen(false); flashListo('KML descargado'); }, [mojones, proyectoActual, flashListo, pedirPlan]);
-  const handleExportGPX = useCallback(() => { if (pedirPlan('export.gis')) return; exportarGPX(mojones, proyectoActual?.nombre || 'terreno'); setArchivoOpen(false); flashListo('GPX descargado'); }, [mojones, proyectoActual, flashListo, pedirPlan]);
+  const handleExportGeoJSON = useCallback(() => { if (pedirPlan('export.gis')) return; exportarGeoJSON({ mojones, zonas, sectores, pines, caminos, nombre: proyectoActual?.nombre || 'terreno' }); setArchivoOpen(false); flashListo(t('GeoJSON descargado')); }, [mojones, zonas, sectores, pines, caminos, proyectoActual, flashListo, pedirPlan]);
+  const handleExportKML = useCallback(() => { if (pedirPlan('export.gis')) return; exportarKML(mojones, proyectoActual?.nombre || 'terreno'); setArchivoOpen(false); flashListo(t('KML descargado')); }, [mojones, proyectoActual, flashListo, pedirPlan]);
+  const handleExportGPX = useCallback(() => { if (pedirPlan('export.gis')) return; exportarGPX(mojones, proyectoActual?.nombre || 'terreno'); setArchivoOpen(false); flashListo(t('GPX descargado')); }, [mojones, proyectoActual, flashListo, pedirPlan]);
 
   // Exportar el modelo de elevación activo (DEM propio si está cargado; si no, el satelital).
   const handleExportGeoTIFF = useCallback(() => {
@@ -1760,14 +1781,14 @@ export function MapaTerrenoApp({
     setArchivoOpen(false);
     if (!grillaActiva) { setModal({ type: 'alert', message: t('Todavía no hay relieve. Marcá el terreno (o cargá un MDE propio) para generar el modelo de elevación.') }); return; }
     descargarGeoTIFF(grillaActiva, proyectoActual?.nombre || 'terreno');
-    flashListo('GeoTIFF de elevación descargado');
+    flashListo(t('GeoTIFF de elevación descargado'));
   }, [grillaActiva, proyectoActual, flashListo, pedirPlan]);
   const handleExportMDE = useCallback(() => {
     if (pedirPlan('export.gis')) return;
     setArchivoOpen(false);
     if (!grillaActiva) { setModal({ type: 'alert', message: t('Todavía no hay relieve. Marcá el terreno (o cargá un MDE propio) para generar el modelo de elevación.') }); return; }
     descargarMDE(grillaActiva, proyectoActual?.nombre || 'terreno');
-    flashListo('MDE descargado');
+    flashListo(t('MDE descargado'));
   }, [grillaActiva, proyectoActual, flashListo, pedirPlan]);
 
   // ─── Overlay de imagen (plano de referencia) ──────────────────────────────
@@ -1905,9 +1926,9 @@ export function MapaTerrenoApp({
         if (enControl) return;
         e.preventDefault();
         const herr = ultimaHerramienta.current;
-        if (!herr) { setAvisoDibujo('Todavía no usaste ninguna herramienta.'); return; }
+        if (!herr) { setAvisoDibujo(t('Todavía no usaste ninguna herramienta.')); return; }
         if (dibujoEnCurso && dibujoEnCurso.vertices.length > 0) {
-          setAvisoDibujo('Terminá el trazo (Enter) o cancelalo (Esc) antes de repetir la herramienta.');
+          setAvisoDibujo(t('Terminá el trazo (Enter) o cancelalo (Esc) antes de repetir la herramienta.'));
           return;
         }
         // Sin cartel de confirmación: la barra de estado ya pasa a decir qué
@@ -2179,7 +2200,7 @@ export function MapaTerrenoApp({
   // Se miden acá y no en el panel porque la grilla vive acá; el panel sólo
   // muestra lo que cada ladera pide y deja jugar dentro de ese margen.
   const areasSwales = useMemo<AreaSwales[]>(() => [
-    { id: 'predio', nombre: 'Todo el predio', vertices: null },
+    { id: 'predio', nombre: t('Todo el predio'), vertices: null },
     ...poligonosCutFill.map(p => ({ id: p.id, nombre: p.nombre, vertices: p.vertices })),
   ], [poligonosCutFill]);
 
@@ -2803,9 +2824,14 @@ export function MapaTerrenoApp({
       items.push({ color: colorCurvas.normal, dash: true, label: `Curvas de nivel${intervaloCurvasEfectivo ? ` (cada ${intervaloCurvasEfectivo} m)` : ''}` });
     // Arco solar
     if (capas.arcSolar) {
-      items.push({ color: '#FF5722', dash: true, label: 'Solsticio de verano (21 dic)' });
-      items.push({ color: '#43A047', dash: true, label: 'Equinoccios (21 mar / 23 sep)' });
-      items.push({ color: '#1E88E5', dash: true, label: 'Solsticio de invierno (21 jun)' });
+      // Estos tres rótulos repiten a mano los que arma `lib/estaciones.ts`
+      // según el hemisferio, así que en el norte la leyenda del PNG puede
+      // decir «verano» donde el arco es el de invierno. Es un defecto
+      // anterior y se arregla con la rebanada del arco solar; acá queda la
+      // traducción, que es lo que esta rebanada sí puede cerrar.
+      items.push({ color: '#FF5722', dash: true, label: t('Solsticio de verano (21 dic)') });
+      items.push({ color: '#43A047', dash: true, label: t('Equinoccios (21 mar / 23 sep)') });
+      items.push({ color: '#1E88E5', dash: true, label: t('Solsticio de invierno (21 jun)') });
     }
     const catVistas = new Set<string>();
     zonasFiltradas.forEach(z => {
@@ -2847,7 +2873,7 @@ export function MapaTerrenoApp({
     if (pedirPlan('export.imagen')) return;
     setPanelDerecho(null);
     setCapturaActiva(true);
-    if (!capturaTitulo) setCapturaTitulo(proyectoActual?.nombre ?? 'Mapa del terreno');
+    if (!capturaTitulo) setCapturaTitulo(proyectoActual?.nombre ?? t('Mapa del terreno'));
     setLeyendaEditada(leyendaItems.map((it, i) => ({ ...it, id: String(i) })));
   }, [capturaTitulo, proyectoActual, leyendaItems, pedirPlan]);
 
@@ -3096,7 +3122,7 @@ export function MapaTerrenoApp({
           {panelAbierto && (
             <div
               onMouseDown={iniciarResize('panel')}
-              title="Arrastrá para cambiar el ancho"
+              title={t('Arrastrá para cambiar el ancho')}
               className="absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize hover:bg-moss-500/40 z-30"
             />
           )}
@@ -3162,9 +3188,9 @@ export function MapaTerrenoApp({
                     <ol className="space-y-2">
                       {/* El tercer elemento se llamaba `t` y tapaba al traductor. */}
                       {([
-                        ['1', 'Marcá tu terreno', 'Dibujá los mojones en el mapa, cargá coordenadas o importá un archivo.'],
-                        ['2', 'Escuchá lo que dice', 'Subí la Escala de Permanencia desde el riel: 1 Clima, 2 Relieve, 3 Agua. El terreno te cuenta lo esencial antes de dibujar nada.'],
-                        ['3', 'Diseñá encima', 'Zonas y sistemas productivos (4 y 5). Al final, el Presupuesto y tu informe, listos para compartir.'],
+                        ['1', t('Marcá tu terreno'), t('Dibujá los mojones en el mapa, cargá coordenadas o importá un archivo.')],
+                        ['2', t('Escuchá lo que dice'), t('Subí la Escala de Permanencia desde el riel: 1 Clima, 2 Relieve, 3 Agua. El terreno te cuenta lo esencial antes de dibujar nada.')],
+                        ['3', t('Diseñá encima'), t('Zonas y sistemas productivos (4 y 5). Al final, el Presupuesto y tu informe, listos para compartir.')],
                       ] as Array<[string, string, string]>).map(([n, titulo, d]) => (
                         <li key={n} className="flex gap-2.5">
                           <span className="shrink-0 w-5 h-5 rounded-full bg-moss-100 text-moss-700 text-[10px] font-bold flex items-center justify-center mt-0.5">{n}</span>
@@ -3220,7 +3246,7 @@ export function MapaTerrenoApp({
               {/* Pines de referencia */}
               <div className="border-t border-bone-200 pt-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">Puntos de referencia</p>
+                  <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">{t('Puntos de referencia')}</p>
                   <span className="text-xs text-moss-700 bg-moss-100 px-2 py-0.5 rounded-full font-medium">{pines.length}</span>
                 </div>
                 <button
@@ -3432,7 +3458,7 @@ export function MapaTerrenoApp({
                           <p className="font-mono text-sm font-bold text-moss-700">{viewshed.visibles_pct}%</p>
                         </div>
                         <div className="rounded-xl border border-bone-200 bg-white p-2.5">
-                          <p className="text-[10px] text-ink-700/60 mb-0.5">Cota del punto</p>
+                          <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Cota del punto')}</p>
                           <p className="font-mono text-sm font-bold text-ink-900">{Math.round(viewshed.origen.elev)} m</p>
                         </div>
                       </div>
@@ -3779,11 +3805,11 @@ export function MapaTerrenoApp({
         {autosaveBanner && (autosaveMin ? (
           <button
             onClick={() => setAutosaveMin(false)}
-            title="Tenés trabajo sin guardar de una sesión anterior"
+            title={t('Tenés trabajo sin guardar de una sesión anterior')}
             className="absolute top-3 left-3 z-[1001] no-print flex items-center gap-1.5 pl-2.5 pr-3 py-1.5 rounded-full shadow-raised text-[11px] font-medium bg-white border border-bone-200 text-ink-700 hover:bg-bone-50 transition-colors"
           >
             <span className="w-2 h-2 rounded-full bg-moss-500" />
-            Borrador sin guardar
+            {t('Borrador sin guardar')}
           </button>
         ) : (
           <div className="absolute top-3 left-3 z-[1001] no-print flex items-center gap-2 px-4 py-2 rounded-full shadow-raised text-xs font-medium bg-white border border-bone-200 text-ink-800 whitespace-nowrap">
@@ -4010,7 +4036,7 @@ export function MapaTerrenoApp({
         >
           <div
             onMouseDown={iniciarResize('capas')}
-            title="Arrastrá para cambiar el ancho"
+            title={t('Arrastrá para cambiar el ancho')}
             className="absolute left-0 top-0 bottom-0 w-1.5 cursor-col-resize hover:bg-moss-500/40 z-30"
           />
           <PanelCapas

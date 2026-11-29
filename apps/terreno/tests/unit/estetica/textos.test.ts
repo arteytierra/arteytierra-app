@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { interpolar, marcasDe, partirEnfasis, traducir } from '@arteytierra/i18n/catalogo';
+import { PLANTILLA_KEYLINE } from '../../../lib/capasUsuario';
 import { textos } from '../../../lib/textos';
 import { pt } from '../../../lib/textos/pt';
 
@@ -69,6 +70,10 @@ const TRADUCIDOS = [
   'components/FeatureLock.tsx',
   'components/mapa/riel.tsx',
   'components/mapa/controles.tsx',
+  // 2c · el panel de capas
+  'components/mapa/PanelCapas.tsx',
+  'components/Cautela.tsx',
+  'components/SaludCalculo.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -96,6 +101,12 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'components/mapa/riel.tsx',     nombre: 'TAB_DEFS' },
   { rel: 'components/mapa/riel.tsx',     nombre: 'GRUPOS_RIEL' },
   { rel: 'components/DibujoToolbar.tsx', nombre: 'HERRAMIENTAS' },
+  { rel: 'lib/shaders.ts',               nombre: 'PALETAS_ELEV' },
+  { rel: 'lib/shaders.ts',               nombre: 'PALETAS_PEND' },
+  { rel: 'lib/erosion.ts',               nombre: 'CLASES_EROSION' },
+  { rel: 'lib/masterplan.ts',            nombre: 'TIPOS_ITEM' },
+  { rel: 'components/SaludCalculo.tsx',  nombre: 'ESTILO' },
+  { rel: 'components/SaludCalculo.tsx',  nombre: 'NOMBRE_FUENTE' },
 ];
 
 /**
@@ -121,6 +132,21 @@ function palabrasTraducibles(texto: string): number {
     .filter((p) => (p.match(/[a-zA-ZáéíóúñÁÉÍÓÚÑ]/g) ?? []).length >= 2).length;
 }
 
+/**
+ * Entradas donde un nombre de plan aparece sin ser el plan.
+ *
+ * El test de abajo exige que «Profesional» sobreviva a la traducción porque
+ * es uno de los cuatro planes del catálogo. «Plano Profesional» es el grupo
+ * de capas del plano —rótulos, cotas, curvas— y ahí «profesional» es un
+ * adjetivo: en portugués es «Prancha profissional» y tiene que poder serlo.
+ *
+ * Se declara una por una a propósito. «Personal» y «Profesional» son
+ * adjetivos corrientes además de nombres de plan, así que esta lista va a
+ * crecer; cada vez que crece hay que mirar si de verdad no es el plan, que es
+ * exactamente el trabajo que el test existe para forzar.
+ */
+const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
+
 const IGUALES_A_PROPOSITO = new Set([
   'Mínimo 8 caracteres',
   'Enter finaliza · Esc cancela',
@@ -128,6 +154,121 @@ const IGUALES_A_PROPOSITO = new Set([
   'Escala gráfica aproximada',
   'Paleta de comandos (Ctrl+K)',
 ]);
+
+/**
+ * Literales de una pantalla declarada que **no** pasan por `t()`, a propósito.
+ *
+ * Cada uno tiene un motivo y el motivo importa más que la lista. Si algo
+ * aparece acá sin estar en uno de estos cinco grupos, probablemente sea una
+ * oración olvidada y no una excepción.
+ */
+const SIN_TRADUCIR_A_PROPOSITO = new Set([
+  // 1 · `metadata.title` de cada página. Next lo evalúa al construir el
+  // módulo, antes de que exista una request, así que traducirlo pide
+  // `generateMetadata` y eso saca esas páginas del prerenderizado. Es una
+  // decisión pendiente, no un olvido.
+  'Crear cuenta',
+  'Nueva contraseña',
+  'Primeros pasos',
+  'Mi cuenta',
+  'Completar cuenta',
+
+  // 2 · El mensaje de otro sistema, usado como clave para reconocerlo.
+  'User already registered',
+
+  // 3 · Nombres propios: la marca, un medio de pago, dos formatos de
+  // archivo y un valor de atributo de SVG.
+  'Arte y Tierra',
+  'Mercado Pago',
+  'xMidYMid slice',
+  'DXF (AutoCAD)',
+  'KML (Google Earth)',
+
+  // 4 · Nombres que se guardan en el proyecto y salen en el DXF. La regla de
+  // la casa: lo que se muestra se traduce, lo que se guarda o se compara, no.
+  // «Espejo de agua» además se compara —numera el siguiente—.
+  'Espejo de agua',
+  'Cuenca (editable)',
+  'Keyline — guías',
+  'Línea clave (maestra)',
+  'Camellón — desagüe de parcela',
+  'Camellón — cauce empastado de salida',
+  'Alcantarilla / tubo',
+  'Terreno sin nombre',
+
+  // 5 · Constantes de módulo que se traducen donde se dibujan, igual que los
+  // bloques declarados arriba, pero que no son un bloque recortable: una es
+  // una sola oración (`SIN_VIENTO`), otra vive dentro de la función
+  // (`ORDEN_ANALISIS`) y la tercera es el valor por defecto de una prop.
+  'Falta la dirección del viento: calculá el clima (pestaña Clima) o elegí en el panel el rumbo del que entra.',
+  'Caminos y accesos',
+  'Salud del cálculo',
+]);
+
+/** El archivo sin comentarios, para no leer un ejemplo de un docblock. */
+function sinComentarios(fuente: string): string {
+  return fuente
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/(?<![:/])\/\/[^\n]*/g, ' ');
+}
+
+/**
+ * Si un literal parece una oración de pantalla y no un nombre de clase.
+ *
+ * Más exigente que `esProsa`: pide dos palabras con letras de verdad, porque
+ * esta red se aplica a **todos** los literales del archivo y los rótulos de
+ * una palabra entran por los diccionarios de datos y por los `id`.
+ */
+function pareceOracion(v: string): boolean {
+  if (!esProsa(v)) return false;
+  if (v === 'use client' || v === 'use server') return false;
+  if (v.startsWith('http') || v.includes('linear-gradient') || v.includes('[role=')) {
+    return false;
+  }
+  if (/(^|\s)(w|h|p[xytblr]?|m[xytblr]?|text|bg|border|rounded|gap|flex|opacity|translate|max|min|z|duration|transition|overflow|cursor|shrink|grid|absolute|relative|fixed|ring|accent|leading|tracking|space)-/.test(v)) {
+    return false;
+  }
+  // Un string de clases: todas las palabras en minúscula y sin acentos.
+  // `flex items-center justify-between` no lleva ningún guión que delate a
+  // las dos primeras, pero tampoco lleva una mayúscula ni una tilde, y una
+  // oración de pantalla de dos palabras o más siempre lleva una de las dos.
+  //
+  // El precio es que un `keywords: 'arrastrar mover'` sin traducir se
+  // escaparía de esta red. Es el precio más barato de los que había.
+  if (!/[A-ZÁÉÍÓÚÑ]/.test(v) && !/[áéíóúñ¿¡]/.test(v)) return false;
+  // Los datos de un `path` de SVG: `M17.64 9.2c0-.637…`.
+  if (/^[A-Za-z][\d.]/.test(v)) return false;
+  return palabrasTraducibles(v) >= 2;
+}
+
+/**
+ * La prosa escrita suelta entre etiquetas: `<p>Hola que tal</p>`.
+ *
+ * El rango no admite llaves, y eso es lo que hace que el patrón sirva: una
+ * oración traducida se escribe `{t('Hola que tal')}` y queda descartada sola.
+ * Lo que quede es texto castellano escrito a mano en el JSX.
+ *
+ * No es codicioso —se queda con el tramo más corto— y cruza saltos de línea,
+ * porque el formateador parte las oraciones largas en varias líneas. Un tramo
+ * con punto y coma, con un igual o con un paréntesis de JSX es código y no
+ * texto.
+ */
+function textoJsxDe(fuente: string): string[] {
+  const out: string[] = [];
+  for (const m of fuente.matchAll(/>([^<>{}]{4,}?)</gs)) {
+    const t = (m[1] ?? '').split(/\s+/).join(' ').trim();
+    if (!t) continue;
+    // Un pipe escapado va con UNA barra: con dos, el patrón queda con una
+    // alternativa vacía y entonces descarta todo. Pasaba.
+    if (/[;=]|&&|\|\||=>|^\)|\($/.test(t)) continue;
+    // Lo que queda de un genérico de TypeScript entre dos `<`: `, opts:
+    // Omit`, `Math.abs(u - metros80px)`. Un paréntesis o un arranque con
+    // coma o punto no es una oración de pantalla.
+    if (/[()]/.test(t) || /^[,.:;]/.test(t)) continue;
+    out.push(t);
+  }
+  return out;
+}
 
 function leer(rel: string): string {
   return fs.readFileSync(path.join(RAIZ, rel), 'utf8');
@@ -149,10 +290,20 @@ function desescapar(crudo: string): string {
     .replace(/\\"/g, '"');
 }
 
-/** Los primeros argumentos literales de cada `t('…')` del archivo. */
+/**
+ * Los primeros argumentos literales de cada `t('…')` y cada `tr('…')`.
+ *
+ * El `tr?` no es cosmética: sin él la cobertura de la rebanada anterior
+ * dejaba afuera **todas** las oraciones con énfasis, que son justo las que
+ * pasan por `tr()`. El patrón pedía `t(` y en `tr(` no coincide. Estaban
+ * traducidas, pero por disciplina y no porque el test lo exigiera: si
+ * alguien le hubiera cambiado una coma a una de esas seis oraciones, el
+ * test de huérfanas la habría acusado y el de cobertura no habría dicho
+ * nada.
+ */
 function clavesDe(fuente: string): string[] {
   const out: string[] = [];
-  const re = /\bt\(\s*(['"])((?:[^\\\n]|\\.)*?)\1/g;
+  const re = /\btr?\(\s*(['"])((?:[^\\\n]|\\.)*?)\1/g;
   for (const m of fuente.matchAll(re)) {
     const crudo = m[2];
     if (crudo) out.push(desescapar(crudo));
@@ -160,11 +311,19 @@ function clavesDe(fuente: string): string[] {
   return out;
 }
 
-/** Todos los literales de comilla simple de un archivo, sin filtrar. */
+/**
+ * Todos los literales de un archivo, sin filtrar, de las dos comillas.
+ *
+ * La doble no es un detalle: en JSX un atributo se escribe
+ * `title="Texto"` con comilla doble, así que mirar sólo la simple deja
+ * afuera justamente la forma en que se escribe un texto **sin** traducir
+ * —el traducido va `title={t('Texto')}`, entre llaves y con simple—.
+ */
 function literalesDe(fuente: string): string[] {
   const out: string[] = [];
-  for (const m of fuente.matchAll(/'((?:[^'\\\n]|\\.)*)'/g)) {
-    const v = m[1];
+  const re = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g;
+  for (const m of fuente.matchAll(re)) {
+    const v = m[1] ?? m[2];
     if (v) out.push(desescapar(v));
   }
   return out;
@@ -193,6 +352,10 @@ function esProsa(v: string): boolean {
   if (/(^|\s)(w|h|p[xytblr]?|m[xytblr]?|text|bg|border|rounded|gap|flex)-/.test(v)) {
     return false;
   }
+  // Un color tampoco. `#E76F51` tiene mayúsculas, así que pasaba por
+  // rótulo de una palabra; entra por los `color:` de los diccionarios de
+  // datos que esta rebanada declaró.
+  if (/^#[0-9a-fA-F]{3,8}$/.test(v)) return false;
   return /[A-ZÁÉÍÓÚÑ¿¡]/.test(v) || /\s/.test(v) || /[áéíóúñ]/.test(v);
 }
 
@@ -231,6 +394,35 @@ describe('los textos traducidos', () => {
   it('TODA ORACIÓN DE ESAS PANTALLAS TIENE PORTUGUÉS', () => {
     const faltan = [...clavesEnPantalla].filter((k) => !(k in pt));
     expect(faltan, `sin traducir:\n${faltan.join('\n')}`).toEqual([]);
+  });
+
+  it('NINGUNA ORACIÓN DE UNA PANTALLA DECLARADA SE QUEDÓ SIN t()', () => {
+    // La red que faltaba, y la que atrapa el olvido más fácil de todos.
+    //
+    // La cobertura de arriba pregunta si el catálogo tiene lo que `t()` le
+    // pide: una oración que nunca llegó a `t()` no aparece en ninguna de las
+    // dos direcciones, y la pantalla queda declarada traducida con prosa en
+    // castellano adentro. Pasó: `MapaTerrenoApp` entró en la lista con
+    // dieciocho oraciones sin traducir —los avisos de exportación, los dos
+    // carteles de la barra de dibujo, el onboarding— y los tests dijeron
+    // 100 % de cobertura.
+    const sueltas: string[] = [];
+    for (const rel of TRADUCIDOS) {
+      const fuente = sinComentarios(leer(rel));
+      const propias = new Set(clavesDe(fuente));
+      for (const { rel: r, nombre } of BLOQUES_INDIRECTOS) {
+        if (r === rel) for (const v of literalesDe(bloque(fuente, nombre))) propias.add(v);
+      }
+      // Las dos formas de escribir una oración: un literal y texto suelto
+      // en el JSX. La segunda es la que se escapa de todo lo demás,
+      // porque no es un literal y ningún extractor de claves la ve.
+      for (const v of [...literalesDe(fuente), ...textoJsxDe(fuente)]) {
+        if (pareceOracion(v) && !propias.has(v) && !SIN_TRADUCIR_A_PROPOSITO.has(v)) {
+          sueltas.push(`${rel}: ${v}`);
+        }
+      }
+    }
+    expect([...new Set(sueltas)], `sin pasar por t():\n${sueltas.join('\n')}`).toEqual([]);
   });
 
   it('TODO RÓTULO TRADUCIDO EN EL BORDE TIENE PORTUGUÉS', () => {
@@ -279,10 +471,33 @@ describe('los textos traducidos', () => {
     expect(iguales, `¿sin traducir?\n${iguales.join('\n')}`).toEqual([]);
   });
 
+  it('EL AVISO DE RESTAURAR PROMETE LOS NOMBRES QUE VAN A QUEDAR', () => {
+    // El aviso del botón «Restaurar carpetas de la Escala» enumera las ocho
+    // carpetas que el botón crea, y esas quedan escritas en el proyecto y
+    // salen en el DXF. Traducirlas ahi sería prometer una carpeta «Solo» que
+    // después se llama «Suelo». Es la regla de los planes un paso más
+    // adentro: no se protege un nombre de producto sino uno que además se
+    // compara.
+    //
+    // La red va sobre **esta** oración y no sobre todo el catálogo, porque
+    // los mismos ocho nombres son también los rótulos de los grupos del riel
+    // —`GRUPOS_RIEL`— y ahí sí se traducen: son pura pantalla. La
+    // consecuencia es visible y vale decirla: en portugués el riel dice
+    // «3 · Água» y la carpeta del proyecto sigue diciendo «3 · Agua».
+    // Unificarlas es una decisión de producto —hay proyectos guardados con
+    // esos nombres— y no un efecto de haber traducido un panel.
+    const aviso = Object.keys(pt).find((k) => k.startsWith('Crea las 8 carpetas'));
+    expect(aviso, 'el aviso del botón ya no está en el catálogo').toBeDefined();
+    for (const carpeta of PLANTILLA_KEYLINE) {
+      expect(pt[aviso!], carpeta).toContain(carpeta);
+    }
+  });
+
   it('LOS NOMBRES DE PLAN NO SE TRADUCEN: SON EL CATÁLOGO', () => {
     // `packages/config/src/acequia.ts` es la única fuente. Un «Semente» acá
     // sería un quinto plan que no existe.
     for (const [es, trad] of Object.entries(pt)) {
+      if (NO_SON_EL_PLAN.has(es)) continue;
       for (const plan of ['Semilla', 'Personal', 'Profesional', 'Estudio']) {
         if (es.includes(plan)) expect(trad, es).toContain(plan);
       }

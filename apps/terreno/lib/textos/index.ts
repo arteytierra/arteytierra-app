@@ -24,12 +24,37 @@
  *   barra superior, la de estado, la barra de dibujo, la paleta de Ctrl+K, los
  *   menús de Archivo y Ajustes, el onboarding, los avisos que contesta la app
  *   y el candado de las features pagas.
+ * - **El panel de capas** (fase 2c): el árbol de capas y carpetas entero, con
+ *   la topografía, el plano, las curvas de nivel y sus advertencias, la
+ *   erosión, los overlays de diseño y las filas de cada carpeta; más los dos
+ *   bloques que comparten todos los paneles: la cautela (`Cautela`) y la salud
+ *   del cálculo (`SaludCalculo`). Los avisos que escribe
+ *   `lib/saludCalculo.ts` —el texto de cada observación— son 2.342 palabras y
+ *   todavía no están: el marco del bloque habla portugués y las
+ *   observaciones, en castellano.
  *
- * Lo que falta —los paneles de cada análisis, el informe y la guía— sale en
- * castellano por el fallback de `t()`, sin romperse.
- * `tests/unit/estetica/textos.test.ts` exige cobertura del 100 % sobre los
- * archivos declarados: si alguien edita una oración de esas pantallas y no
- * toca el catálogo, el test se pone rojo.
+ * Lo que falta —los paneles de cada análisis, el informe y la guía: 22.990
+ * palabras en 130 archivos— sale en castellano por el fallback de `t()`, sin
+ * romperse.
+ *
+ * ## Lo que el guardia aprendió en la 2c
+ *
+ * `tests/unit/estetica/textos.test.ts` exigía cobertura del 100 % sobre los
+ * archivos declarados, y era menos de lo que parecía: preguntaba si el
+ * catálogo tiene lo que `t()` le pide, que es preguntarle al catálogo si está
+ * de acuerdo consigo mismo. Una oración que **nunca llegó a `t()`** no
+ * aparecía en ninguna de las dos direcciones.
+ *
+ * No era teórico: `MapaTerrenoApp.tsx` estaba declarado traducido con
+ * treinta y tres oraciones en castellano adentro —los avisos de cada
+ * exportación, los dos carteles de la barra de dibujo, el onboarding entero,
+ * los textos de carga, la leyenda del PNG— y los tests decían 100 %. Seis de
+ * ellas ya estaban traducidas en el catálogo y nadie las llamaba.
+ *
+ * Ahora hay una tercera red: ninguna oración de un archivo declarado puede
+ * quedarse sin pasar por `t()`, ni escrita como literal —de las dos
+ * comillas— ni suelta entre etiquetas JSX. Lo que no pasa por `t()` a
+ * propósito se declara una por una, con el motivo.
  *
  * ## Dos cosas que entran y no parecen texto
  *
