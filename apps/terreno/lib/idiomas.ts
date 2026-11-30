@@ -45,13 +45,20 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  *   gráficos mensuales, las heladas y la calibración de la lluvia— con las
  *   tablas que lo alimentan: las 31 clases, los doce meses y las seis clases
  *   de aridez.
+ * - **El balance hídrico del suelo** —el bloque que se dibuja adentro de ese
+ *   panel— y, con él, las veintiséis oraciones que escribe su motor. Es la
+ *   primera rebanada que traduce prosa de un motor, y de ahí sale la regla de
+ *   que **el motor no termina la oración**: devuelve la plantilla y los
+ *   valores, y la pantalla la cierra. Ver `lib/balanceHidrico.ts`.
  *
- * Son 878 entradas de catálogo, 5.122 palabras de castellano, sobre 23
- * archivos y 17 bloques de constantes declarados en
- * `tests/unit/estetica/textos.test.ts`.
+ * Son 975 entradas de catálogo, 6.955 palabras de castellano, sobre 24
+ * archivos y 27 bloques de constantes declarados en
+ * `tests/unit/estetica/textos.test.ts`. (Ese renglón decía 17 bloques y
+ * estaba mal: eran 24 antes de esta rebanada. El error se arrastraba desde
+ * la 2c, que dijo 6 donde había 13.)
  *
  * Sin traducir todavía: el resto de los paneles, el informe y la guía.
- * Medidos: **22.395 palabras en 129 archivos**, de una cáscara de 27.062.
+ * Medidos: **22.059 palabras en 128 archivos**, de una cáscara de 27.485.
  *
  * Ese número se midió cuatro veces y cambió las cuatro —~8.600, 23.537,
  * 15.925 y 26.835—, dos veces para abajo y dos para arriba, y la historia
@@ -60,16 +67,23 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  * son justo las oraciones más caras: las notas de método y las citas de
  * fuente, que el formateador parte en varias líneas.
  *
- * Y que era un piso quedó demostrado al traducir: la 2d-1 subió el total de
- * 26.835 a 27.062 **sin agregar una sola pantalla**. Lo que hizo fue juntar
- * fragmentos en oraciones enteras —«Afinada a » más un número más
- * « mm/año» pasa a ser una oración con una marca—, y un fragmento no se
- * cuenta como prosa aunque haya que traducirlo. El medidor cuenta lo que un
- * traductor toca, y los fragmentos los ve de menos.
+ * Y que era un piso quedó demostrado al traducir, dos veces: la 2d-1 subió el
+ * total de 26.835 a 27.062 y la 2d-2 lo subió a 27.485, **sin agregar una sola
+ * pantalla**. Lo que hacen es juntar fragmentos en oraciones enteras —«Afinada
+ * a » más un número más « mm/año» pasa a ser una oración con una marca—, y
+ * un fragmento no se cuenta como prosa aunque haya que traducirlo. El medidor
+ * cuenta lo que un traductor toca, y los fragmentos los ve de menos.
+ *
+ * El catálogo portugués pasó los **100 kB** en esta rebanada (105.477 bytes),
+ * y `lib/textos/index.ts` lo importa de forma estática: viaja en el bundle de
+ * toda pantalla traducida, esté la bandera prendida o no. Medido en el build:
+ * un chunk de cliente de **94 kB** con el portugués adentro, que hoy bajan
+ * todos. Partirlo por idioma con `import()` dejó de ser una idea para más
+ * adelante.
  *
  * Hasta que eso esté, prender la bandera daría un mapa con el marco, el
- * panel de capas y el clima en portugués, y los otros análisis en
- * castellano.
+ * panel de capas y el clima entero —balance hídrico incluido— en portugués, y
+ * los otros análisis en castellano.
  *
  * Los textos legales —`/terminos`, `/privacidad`, `/arrepentimiento`— **no se
  * traducen y no es un olvido**: son el contrato bajo la ley argentina

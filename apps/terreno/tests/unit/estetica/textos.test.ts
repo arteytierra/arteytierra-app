@@ -76,6 +76,8 @@ const TRADUCIDOS = [
   'components/ClimaPanel.tsx',
   'components/Cautela.tsx',
   'components/SaludCalculo.tsx',
+  // 2d-2 · el balance hídrico, que se dibuja adentro del panel de clima.
+  'components/BalanceHidricoBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -127,7 +129,28 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/clima.ts',                 nombre: 'CLASES_ARIDEZ' },
   // Las cuatro oraciones de qué se mueve entre dos clases.
   { rel: 'lib/koppenBeck.ts',            nombre: 'queSeMueve' },
+  // Lo que el motor del balance hídrico tiene para decir. `AVISOS` no es una
+  // tabla de rótulos como las de arriba: son **plantillas** con marcas
+  // `{asi}`, y el motor devuelve cuál usar y con qué valores en vez de
+  // escribir la oración. Para este guardia da igual —texto castellano que
+  // tiene que estar en el catálogo— y por eso entra acá y no hace falta una
+  // red aparte. Ver el docblock de `lib/balanceHidrico.ts`.
+  { rel: 'lib/balanceHidrico.ts',        nombre: 'AVISOS' },
+  { rel: 'lib/balanceHidrico.ts',        nombre: 'REGIMENES_HUMEDAD' },
+  { rel: 'lib/balanceHidrico.ts',        nombre: 'NIVELES_LLUVIA' },
 ];
+
+// `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y
+// vale saber por qué: son los doce meses enteros y en minúscula —«enero»,
+// «febrero»—, y `esProsa` descarta cualquier literal que sea una sola palabra
+// en minúscula sin acento, porque de otro modo entrarían todos los `id` y
+// todos los discriminantes del repo. `MESES` de `lib/clima.ts` pasa porque los
+// abreviados van con mayúscula.
+//
+// Es un límite de esta red, no una excepción: la red de esos doce está en
+// `tests/unit/clima/balanceIdioma.test.ts`, que los recorre uno por uno. La
+// regla general: **cuando el guardia no puede ver un rótulo, hay que
+// nombrarlo en un test.**
 
 /**
  * Entradas que en portugués se escriben igual que en castellano.
@@ -179,6 +202,10 @@ const IGUALES_A_PROPOSITO = new Set([
   // olvido. Está en el catálogo igual: si alguna vez hay francés, el marco
   // cambia.
   'Mapa de 1 km (Beck et al., 1991–2020)',
+  // Tres palabras que en portugués se escriben igual: la unidad, la
+  // preposición y «excedente». El de al lado sí cambia —el déficit hídrico
+  // en portugués se publica como «deficiência»— y por eso no está acá.
+  '{mm} mm de excedente',
 ]);
 
 /**
@@ -356,14 +383,28 @@ function literalesDe(fuente: string): string[] {
 }
 
 /**
- * Desde `nombre` hasta el `}` o el `]` que cierra en la primera columna.
+ * Desde la **declaración** de `nombre` hasta el `}` o el `]` que cierra en la
+ * primera columna.
  *
  * Alcanza porque los bloques declarados son de primer nivel y el formato del
  * repo cierra ahí; si alguno dejara de cumplirlo, el bloque saldría vacío y el
  * test de más arriba lo acusa.
+ *
+ * Lo de la declaración no es un detalle: esto buscaba la **primera mención**
+ * del nombre, y eso se equivocó dos veces. En la 2d-1 `clasificarAridez`
+ * recortó desde una llamada trescientas líneas antes de la declaración y el
+ * bloque salió vacío. En la 2d-2 las tres tablas del balance quedaron
+ * nombradas en el docblock del módulo —arriba de todo— y el recorte arrancó
+ * ahí, se llevó las ocho citas de fuente por delante y las exigió traducidas.
+ * Las dos veces el error fue el mismo: **escribir el nombre de una tabla en
+ * prosa, arriba, no debería cambiar lo que el test exige.** Si no hay
+ * declaración reconocible se vuelve al comportamiento viejo, que para un
+ * objeto con métodos sigue siendo lo que hay.
  */
 function bloque(fuente: string, nombre: string): string {
-  const i = fuente.indexOf(nombre);
+  const decl = new RegExp(`\\b(?:const|let|var|function|class|enum)\\s+${nombre}\\b`)
+    .exec(fuente);
+  const i = decl ? decl.index : fuente.indexOf(nombre);
   if (i < 0) return '';
   const j = fuente.slice(i).search(/\n[}\]]/);
   return j < 0 ? fuente.slice(i) : fuente.slice(i, i + j);
@@ -390,7 +431,11 @@ for (const rel of TRADUCIDOS) for (const k of clavesDe(leer(rel))) clavesEnPanta
 
 const clavesIndirectas = new Set<string>();
 for (const { rel, nombre } of BLOQUES_INDIRECTOS) {
-  for (const v of literalesDe(bloque(leer(rel), nombre))) {
+  // Sin comentarios: un literal escrito en un comentario no es un rótulo de
+  // pantalla y no tiene por qué estar traducido. Lo acusó el arreglo de
+  // `bloque()`, que al arrancar en la declaración llegó hasta un comentario
+  // de `riel.tsx` que nombra «Más…» y lo exigió en el catálogo.
+  for (const v of literalesDe(bloque(sinComentarios(leer(rel)), nombre))) {
     if (esProsa(v)) clavesIndirectas.add(v);
   }
 }

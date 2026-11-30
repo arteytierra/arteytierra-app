@@ -1289,4 +1289,186 @@ export const pt: Catalogo = {
   'el rigor térmico: cambia qué especies aguantan el verano o el invierno':
     'o rigor térmico: muda quais espécies aguentam o verão ou o inverno',
   'la clase, dentro del mismo grupo': 'a classe, dentro do mesmo grupo',
+  // ── 2d-2 · El balance hídrico del suelo ──────────────────────────────────
+  //
+  // La terminología es la del balance de Thornthwaite-Mather como se publica
+  // en portugués: DEF es «deficiência» y no «déficit», EXC es «excedente»,
+  // ARM es «armazenamento» y la capacidad de agua útil es «água disponível».
+  // Traducir «déficit» por «déficit» habría sido entendible y ajeno.
+  'Balance hídrico y variabilidad entre años': 'Balanço hídrico e variabilidade entre anos',
+  'Calculá primero los extremos (el botón de arriba): el balance se corre año por año sobre esa misma serie diaria, porque el balance del año promedio no es el promedio de los balances.':
+    'Calcule primeiro os extremos (o botão de cima): o balanço roda ano por ano sobre essa mesma série diária, porque o balanço do ano médio não é a média dos balanços.',
+  'Esta serie se descargó antes de que el balance existiera y no trae los datos por década. Volvé a calcular los extremos para que aparezca.':
+    'Esta série foi baixada antes de o balanço existir e não traz os dados por década. Calcule os extremos novamente para que apareça.',
+  'Balance hídrico del suelo': 'Balanço hídrico do solo',
+  '{anios} años': '{anios} anos',
+
+  // El aviso de que lo de abajo corre sobre otra lluvia.
+  'Esto corre sobre otra lluvia que el panel de arriba.': 'Isto roda sobre outra chuva que o painel de cima.',
+  'La climatología del predio da *{clim} mm/año* y la serie diaria de este balance, *{serie} mm/año*: *{dif} % de diferencia*. Son dos fuentes para el mismo punto. La aridez, la receptividad y la captación usan la primera; el período de crecimiento y las lluvias dependientes de acá, la segunda.':
+    'A climatologia da propriedade dá *{clim} mm/ano* e a série diária deste balanço, *{serie} mm/ano*: *{dif} % de diferença*. São duas fontes para o mesmo ponto. A aridez, a capacidade de suporte e a captação usam a primeira; o período de crescimento e as chuvas dependentes daqui, a segunda.',
+
+  // El año que no es el promedio.
+  'Déficit y excedente: el año promedio contra los años': 'Deficiência e excedente: o ano médio contra os anos',
+  'Déficit': 'Deficiência',
+  '{p10}–{p90} entre el año de cada diez': '{p10}–{p90} entre o ano de cada dez',
+  'El año promedio dice *{promedio}*': 'O ano médio diz *{promedio}*',
+  'esconde *{brecha} mm*': 'esconde *{brecha} mm*',
+  'Mismo clima y misma lluvia media: {serie} mm/año contra {promedio} del año promedio. Lo que cambia es que acá los años existen de a uno. El año arranca en {mes} y no en enero, para que la temporada seca entre entera en un año.':
+    'Mesmo clima e mesma chuva média: {serie} mm/ano contra {promedio} do ano médio. O que muda é que aqui os anos existem um por um. O ano começa em {mes} e não em janeiro, para que a estação seca entre inteira em um ano.',
+
+  // La forma del año, el gráfico y su leyenda.
+  'La forma del año promedio (mm por mes)': 'A forma do ano médio (mm por mês)',
+  '{mes}: ETR {etr} · déficit {deficit} · excedente {excedente} · reserva {reserva} mm':
+    '{mes}: ETR {etr} · deficiência {deficit} · excedente {excedente} · reserva {reserva} mm',
+  'Lo que se evaporó de verdad': 'O que realmente evaporou',
+  'Déficit (ETP − ETR)': 'Deficiência (ETP − ETR)',
+  'Excedente': 'Excedente',
+  'Reserva del suelo al cierre de cada mes, en mm:': 'Reserva do solo no fim de cada mês, em mm:',
+  'Convergió en 1 vuelta al año.': 'Convergiu em 1 volta ao ano.',
+  'Convergió en {ciclos} vueltas al año.': 'Convergiu em {ciclos} voltas ao ano.',
+
+  // El período de crecimiento.
+  'Cuándo se puede sembrar': 'Quando se pode semear',
+  '{dias} días': '{dias} dias',
+  'Sin período de crecimiento de secano: la lluvia nunca llega a la mitad de la demanda.':
+    'Sem período de crescimento de sequeiro: a chuva nunca chega à metade da demanda.',
+  // Las cuatro variantes del mismo contraste: singular y plural, más tarde y
+  // más temprano. Son cuatro oraciones enteras porque el plural y la
+  // dirección caen en lugares distintos según el idioma.
+  'El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea 1 década más tarde que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.':
+    'O critério de 1983 (chuva ≥ metade da ETP) começaria em {fecha}, ou seja 1 década mais tarde que o vigente. São dois critérios publicados da FAO sobre esta mesma série.',
+  'El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea 1 década más temprano que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.':
+    'O critério de 1983 (chuva ≥ metade da ETP) começaria em {fecha}, ou seja 1 década mais cedo que o vigente. São dois critérios publicados da FAO sobre esta mesma série.',
+  'El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea {cuantas} décadas más tarde que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.':
+    'O critério de 1983 (chuva ≥ metade da ETP) começaria em {fecha}, ou seja {cuantas} décadas mais tarde que o vigente. São dois critérios publicados da FAO sobre esta mesma série.',
+  'El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea {cuantas} décadas más temprano que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.':
+    'O critério de 1983 (chuva ≥ metade da ETP) começaria em {fecha}, ou seja {cuantas} décadas mais cedo que o vigente. São dois critérios publicados da FAO sobre esta mesma série.',
+  'Con el suelo de referencia de los mapas globales ({ref} mm) serían *{dias} días* y régimen {regimen}. La diferencia es el suelo de este predio, que el mapa no conoce.':
+    'Com o solo de referência dos mapas globais ({ref} mm) seriam *{dias} dias* e regime {regimen}. A diferença é o solo desta propriedade, que o mapa não conhece.',
+
+  // La lluvia con chance de ocurrencia.
+  'Con qué lluvia conviene dimensionar': 'Com que chuva convém dimensionar',
+  '{pct} % chance': '{pct} % de chance',
+  'El 80 % de chance es un número *chico*: es la lluvia que se iguala o supera en cuatro años de cada cinco. La media anual ({media} mm) se supera en menos de la mitad de los años, así que dimensionar con la media deja el proyecto corto la mitad del tiempo.':
+    'Os 80 % de chance são um número *pequeno*: é a chuva que se iguala ou supera em quatro anos de cada cinco. A média anual ({media} mm) é superada em menos da metade dos anos, portanto dimensionar com a média deixa o projeto curto na metade do tempo.',
+  'nueve años de cada diez — cultivo de alto valor, o lo que no puede fallar':
+    'nove anos de cada dez — cultivo de alto valor, ou o que não pode falhar',
+  'cuatro de cada cinco — el nivel habitual de diseño de riego':
+    'quatro de cada cinco — o nível habitual de projeto de irrigação',
+  'un año de cada dos — la mediana, que no es la media':
+    'um ano de cada dois — a mediana, que não é a média',
+  'un año de cada cinco — el año húmedo, para dimensionar desagües':
+    'um ano de cada cinco — o ano úmido, para dimensionar drenagens',
+
+  // Las dos reglas publicadas.
+  'Las dos reglas publicadas': 'As duas regras publicadas',
+  '{mm} mm de déficit': '{mm} mm de deficiência',
+  '{mm} mm de excedente': '{mm} mm de excedente',
+  'Difieren por un factor *{factor}*.': 'Diferem por um fator *{factor}*.',
+  'Acá las dos casi coinciden.': 'Aqui as duas quase coincidem.',
+
+  // El agua útil del suelo, que es el número que más mueve el resultado.
+  'Agua útil del suelo': 'Água disponível do solo',
+  'editado a mano': 'editado à mão',
+  'del panel de suelo, 0–100 cm': 'do painel de solo, 0–100 cm',
+  'valor por defecto del USGS ({mm} mm)': 'valor padrão do USGS ({mm} mm)',
+  '{origen}. Es el número que más mueve el resultado: con un suelo más profundo el déficit baja, el excedente baja y la temporada se estira.':
+    '{origen}. É o número que mais move o resultado: com um solo mais profundo a deficiência cai, o excedente cai e a estação se alonga.',
+  'Volver al {mm} mm del panel de suelo': 'Voltar aos {mm} mm do painel de solo',
+
+  // El «por qué estos números».
+  'Por qué estos números': 'Por que estes números',
+  'El suelo que se regala.': 'O solo que se dá de graça.',
+  'El balance se itera hasta que la reserva deja de moverse de un año al siguiente. Corrido una sola vez desde capacidad de campo —que es lo que sale de no iterar— inventaría *{fantasma} mm* de evapotranspiración por año y daría un déficit de {sinIterar} mm en vez de {conIterar}.':
+    'O balanço é iterado até que a reserva pare de se mover de um ano para o seguinte. Rodado uma única vez a partir da capacidade de campo —que é o que sai de não iterar— inventaria *{fantasma} mm* de evapotranspiração por ano e daria uma deficiência de {sinIterar} mm em vez de {conIterar}.',
+  'Las dos ETP de la app.': 'As duas ETP do app.',
+  'El panel de clima usa Hargreaves (FAO-56 ec. 52): *{hargreaves} mm/año*. Esta serie trae Penman-Monteith, que usa además viento, humedad y radiación: *{penman} mm/año*. Difieren *{dif} %*. El balance de acá usa la segunda.':
+    'O painel de clima usa Hargreaves (FAO-56 eq. 52): *{hargreaves} mm/ano*. Esta série traz Penman-Monteith, que usa além disso vento, umidade e radiação: *{penman} mm/ano*. Diferem *{dif} %*. O balanço daqui usa a segunda.',
+  'Acá el sesgo medido va para el otro lado que el anticipado.': 'Aqui o viés medido vai para o lado contrário ao previsto.',
+  'La columna «P − ETP» del gráfico de arriba no es esto.': 'A coluna «P − ETP» do gráfico de cima não é isto.',
+  'Es lluvia menos demanda, el primer paso del procedimiento. El déficit es ETP menos lo que el agua del suelo alcanzó a satisfacer, y el excedente es lo que pasó la capacidad del suelo. Un mes con P − ETP muy negativo sobre un suelo lleno puede no tener déficit.':
+    'É chuva menos demanda, o primeiro passo do procedimento. A deficiência é a ETP menos o que a água do solo conseguiu satisfazer, e o excedente é o que passou da capacidade do solo. Um mês com P − ETP muito negativo sobre um solo cheio pode não ter deficiência.',
+  'Fuentes': 'Fontes',
+
+  // ── 2d-2 · Lo que el motor del balance tiene para decir ──────────────────
+  //
+  // Son plantillas y no oraciones terminadas: el motor devuelve cuál usar y
+  // con qué valores, y la pantalla la cierra. Las marcas tienen que estar
+  // todas, porque lo que va en ellas es un número, una cita o el nombre de un
+  // mes, y sin la marca no sale.
+  'El almacenaje del suelo no se estabilizó en {ciclos} vueltas al año. El balance que se muestra es el de la última vuelta y puede arrastrar el arranque.':
+    'O armazenamento do solo não se estabilizou em {ciclos} voltas ao ano. O balanço mostrado é o da última volta e pode arrastar o início.',
+  'Capacidad de agua útil cero o desconocida: el suelo no guarda nada, así que cada mes vive de su propia lluvia. Es el caso más seco posible, no el del predio.':
+    'Capacidade de água disponível zero ou desconhecida: o solo não guarda nada, portanto cada mês vive da sua própria chuva. É o caso mais seco possível, não o da propriedade.',
+  'Acá las dos reglas dan casi lo mismo, y eso tiene explicación: el suelo se vacía de todos modos, así que toda el agua útil termina saliendo y el total anual no puede diferir. La regla sólo cambia en qué mes sale.':
+    'Aqui as duas regras dão quase o mesmo, e isso tem explicação: o solo se esvazia de todo modo, portanto toda a água disponível acaba saindo e o total anual não pode diferir. A regra só muda em que mês sai.',
+  'Acá las dos reglas se separan porque el suelo nunca se vacía: FAO-56 no descuenta nada mientras el agotamiento no pase {p} % del agua útil, y Thornthwaite descuenta desde el primer milímetro. Cuanto más profundo el suelo y más suave el déficit, más se abre la banda.':
+    'Aqui as duas regras se separam porque o solo nunca se esvazia: a FAO-56 não desconta nada enquanto o esgotamento não passar de {p} % da água disponível, e Thornthwaite desconta desde o primeiro milímetro. Quanto mais profundo o solo e mais suave a deficiência, mais se abre a banda.',
+  'Las dos reglas son publicadas y ninguna es «la correcta»: Thornthwaite-Mather (1957) con la exponencial desde el arranque, y FAO-56 (ec. 84) con la meseta hasta p·TAW. acequia muestra las dos porque el déficit es lo que decide si hace falta riego, y elegir una sin decirlo es elegir un punto de la banda a escondidas.':
+    'As duas regras são publicadas e nenhuma é «a correta»: Thornthwaite-Mather (1957) com a exponencial desde o início, e FAO-56 (eq. 84) com o patamar até p·TAW. O acequia mostra as duas porque a deficiência é o que decide se é preciso irrigar, e escolher uma sem dizer é escolher um ponto da banda às escondidas.',
+  'El balance del año promedio no es el promedio de los balances. El excedente sólo existe cuando el suelo se llena y el déficit sólo cuando se vacía, así que promediar la lluvia antes de correr el balance recorta las dos colas a la vez: esconde el déficit de los años secos y el excedente de los húmedos. Por eso acá se corre año por año, como pide FAO ({fuente}).':
+    'O balanço do ano médio não é a média dos balanços. O excedente só existe quando o solo se enche e a deficiência só quando se esvazia, portanto fazer a média da chuva antes de rodar o balanço corta as duas caudas ao mesmo tempo: esconde a deficiência dos anos secos e o excedente dos úmidos. Por isso aqui se roda ano por ano, como pede a FAO ({fuente}).',
+  'El año se corta en {mes} y no en enero: es el mes siguiente al que el suelo está más lleno, así que la temporada seca entra entera en un año y no partida en dos.':
+    'O ano se corta em {mes} e não em janeiro: é o mês seguinte ao que o solo está mais cheio, portanto a estação seca entra inteira em um ano e não partida em dois.',
+  'Son {anios} años. Con menos de veinte, los extremos de la banda (el año de cada diez) descansan en uno o dos años y se mueven mucho si se agrega uno más.':
+    'São {anios} anos. Com menos de vinte, os extremos da banda (o ano de cada dez) se apoiam em um ou dois anos e se movem muito se mais um for acrescentado.',
+  'Falta un año en el medio de la serie. La contabilidad del suelo se encadena de un año al siguiente, así que en ese empalme la reserva viene del año equivocado.':
+    'Falta um ano no meio da série. A contabilidade do solo se encadeia de um ano para o seguinte, portanto nessa emenda a reserva vem do ano errado.',
+  'Faltan {cuantos} años en el medio de la serie. La contabilidad del suelo se encadena de un año al siguiente, así que en esos empalmes la reserva viene del año equivocado.':
+    'Faltam {cuantos} anos no meio da série. A contabilidade do solo se encadeia de um ano para o seguinte, portanto nessas emendas a reserva vem do ano errado.',
+  'El largo sale con el criterio vigente de FAO ({gaez}): ETa ≥ 0,4 ETm con Kc = 1. El criterio de 1983 ({fao52}) pregunta otra cosa —P ≥ 0,5 ETP— y por eso puede dar otra fecha de arranque. Las dos salen de esta misma serie.':
+    'O comprimento sai com o critério vigente da FAO ({gaez}): ETa ≥ 0,4 ETm com Kc = 1. O critério de 1983 ({fao52}) pergunta outra coisa —P ≥ 0,5 ETP— e por isso pode dar outra data de início. Os dois saem desta mesma série.',
+  'El cálculo va en décadas de diez días, que es la resolución de FAO Soils Bulletin 52. GAEZ v4 trabaja en días, así que las fechas de acá tienen la incertidumbre de una década.':
+    'O cálculo vai em décadas de dez dias, que é a resolução do FAO Soils Bulletin 52. O GAEZ v4 trabalha em dias, portanto as datas daqui têm a incerteza de uma década.',
+  'Hay {cuantos} períodos de crecimiento separados y no uno. GAEZ v4 lo contempla —«may occur as two or more discontinuous growing periods»— y el total de días es la suma: no significa que se pueda hacer un cultivo de ese largo.':
+    'Há {cuantos} períodos de crescimento separados e não um. O GAEZ v4 contempla isso —«may occur as two or more discontinuous growing periods»— e o total de dias é a soma: não significa que se possa fazer um cultivo desse comprimento.',
+  'En {cuantas} décadas el agua alcanza y la temperatura no (media bajo {tmin} °C). Esas décadas no cuentan, y es por frío y no por sequía.':
+    'Em {cuantas} décadas a água alcança e a temperatura não (média abaixo de {tmin} °C). Essas décadas não contam, e é por frio e não por seca.',
+  'Sin capacidad de agua útil el período sale más corto de lo real: no hay reserva que estire la temporada.':
+    'Sem capacidade de água disponível o período sai mais curto do que o real: não há reserva que alongue a estação.',
+  'Con viento medio de {viento} m/s —arriba de los {umbral} m/s que marca FAO-56— la ecuación 52 tiende a quedarse corta.':
+    'Com vento médio de {viento} m/s —acima dos {umbral} m/s que a FAO-56 marca— a equação 52 tende a ficar curta.',
+  'Con humedad relativa media de {rh} % FAO-56 anticipa que la ecuación 52 se pase para arriba.':
+    'Com umidade relativa média de {rh} % a FAO-56 prevê que a equação 52 passe para cima.',
+  'El panel de clima calcula la ETP con Hargreaves (FAO-56 ec. 52), que sólo necesita temperaturas, y la serie diaria trae Penman-Monteith, que usa además viento, humedad y radiación. FAO-56 presenta la 52 como alternativa cuando faltan esos datos, no como equivalente, y pide verificarla contra Penman-Monteith en cada región nueva. Esto es esa verificación, para este punto.':
+    'O painel de clima calcula a ETP com Hargreaves (FAO-56 eq. 52), que só precisa de temperaturas, e a série diária traz Penman-Monteith, que usa além disso vento, umidade e radiação. A FAO-56 apresenta a 52 como alternativa quando faltam esses dados, não como equivalente, e pede que seja verificada contra Penman-Monteith em cada região nova. Isto é essa verificação, para este ponto.',
+  'Las dos ETP difieren {pct} %. El balance de esta pantalla usa la de la serie diaria, que es la que tiene las cuatro variables; el déficit del panel de clima sale de la otra, y por eso los dos números no van a coincidir.':
+    'As duas ETP diferem {pct} %. O balanço desta tela usa a da série diária, que é a que tem as quatro variáveis; a deficiência do painel de clima sai da outra, e por isso os dois números não vão coincidir.',
+  'El panel de clima trae la lluvia de una climatología mensual calibrada con pluviómetros, y este balance corre sobre la serie diaria del reanálisis. Son dos fuentes distintas para el mismo punto: que no coincidan es lo esperable; cuánto y para qué lado es el dato.':
+    'O painel de clima traz a chuva de uma climatologia mensal calibrada com pluviômetros, e este balanço roda sobre a série diária da reanálise. São duas fontes distintas para o mesmo ponto: que não coincidam é o esperado; quanto e para que lado é o dado.',
+  'El panel de clima trae la lluvia de una climatología mensual sin calibrar, y este balance corre sobre la serie diaria del reanálisis. Son dos fuentes distintas para el mismo punto: que no coincidan es lo esperable; cuánto y para qué lado es el dato.':
+    'O painel de clima traz a chuva de uma climatologia mensal sem calibrar, e este balanço roda sobre a série diária da reanálise. São duas fontes distintas para o mesmo ponto: que não coincidam é o esperado; quanto e para que lado é o dado.',
+  'Las dos lluvias difieren {pct} % ({climatologia} mm contra {serie} mm). No es un redondeo: la aridez, la receptividad, el escurrimiento y la captación se calculan con la primera, y el período de crecimiento y las lluvias dependientes de esta pantalla, con la segunda.':
+    'As duas chuvas diferem {pct} % ({climatologia} mm contra {serie} mm). Não é um arredondamento: a aridez, a capacidade de suporte, o escoamento e a captação são calculados com a primeira, e o período de crescimento e as chuvas dependentes desta tela, com a segunda.',
+  'Para el total anual pesa más la climatología: está anclada a pluviómetros, y el reanálisis no asimila observaciones de lluvia —su precipitación sale del pronóstico del modelo—. La serie diaria sigue siendo la que vale para lo que la climatología no tiene: la variabilidad entre años, las rachas secas y las tormentas de diseño.':
+    'Para o total anual pesa mais a climatologia: está ancorada em pluviômetros, e a reanálise não assimila observações de chuva —sua precipitação sai da previsão do modelo—. A série diária continua sendo a que vale para o que a climatologia não tem: a variabilidade entre anos, os dias secos e as chuvas de projeto.',
+  'Ninguna de las dos está anclada a pluviómetros acá, así que la diferencia no tiene un lado preferido. Cargá el total de una estación cercana y la app recalibra la climatología con ese número.':
+    'Nenhuma das duas está ancorada em pluviômetros aqui, portanto a diferença não tem um lado preferido. Carregue o total de uma estação próxima e o app recalibra a climatologia com esse número.',
+  'Mientras tanto, de qué lado conviene equivocarse depende de qué se esté dimensionando: para saber si el agua ALCANZA —reserva, receptividad, riego— la hipótesis prudente es la lluvia menor; para dimensionar lo que tiene que AGUANTAR el agua —vertedero, alcantarilla, desagües— es la mayor.':
+    'Enquanto isso, de que lado convém errar depende do que se esteja dimensionando: para saber se a água ALCANÇA —reserva, capacidade de suporte, irrigação— a hipótese prudente é a chuva menor; para dimensionar o que tem que AGUENTAR a água —vertedouro, bueiro, drenagens— é a maior.',
+  'El excedente es agua que el suelo ya no retiene, no agua que llegó a la napa ni al arroyo. El reparto entre escorrentía y percolación lo decide la infiltración y la pendiente, y lo calculan los motores de escorrentía de la app, con paso de tormenta y no mensual.':
+    'O excedente é água que o solo já não retém, não água que chegou ao lençol freático nem ao córrego. A repartição entre escoamento e percolação é decidida pela infiltração e pela declividade, e é calculada pelos motores de escoamento do app, com passo de tempestade e não mensal.',
+
+  // Los doce meses enteros y en minúscula, que son los que van adentro de una
+  // oración. Los abreviados —«Ene», «Feb»— están más arriba y son otra tabla:
+  // la de `lib/clima.ts`, que alimenta los gráficos del panel de clima.
+  'enero': 'janeiro',
+  'febrero': 'fevereiro',
+  'marzo': 'março',
+  'abril': 'abril',
+  'mayo': 'maio',
+  'junio': 'junho',
+  'julio': 'julho',
+  'agosto': 'agosto',
+  'septiembre': 'setembro',
+  'octubre': 'outubro',
+  'noviembre': 'novembro',
+  'diciembre': 'dezembro',
+
+  // Los regímenes de humedad de la tabla 3-5 de GAEZ v4 que no son también
+  // una clase de aridez del PNUMA. Los otros cuatro ya están arriba.
+  'Semiárido seco': 'Semiárido seco',
+  'Semiárido húmedo': 'Semiárido úmido',
+  'Perhúmedo': 'Perúmido',
 };

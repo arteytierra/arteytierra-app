@@ -3,11 +3,21 @@ import {
   balanceCiclico, costoDeNoIterar, compararReglas, mesInicioAnioHidrologico,
   balanceDeLosAnios, posicionHazen, lluviaConChance, lluviasDependientes,
   periodoDeCrecimiento, regimenDeHumedad, contrastarEtp, contrastarPrecip,
-  DIF_PRECIP_SIGNIFICATIVA_PCT, fechaDeDekada,
+  DIF_PRECIP_SIGNIFICATIVA_PCT, fechaDeDekada, partesDeDekada, textoDeAviso,
   AWC_POR_DEFECTO_MM, AWC_REFERENCIA_GAEZ_MM, FRAC_AGOTAMIENTO_FAO56, FRAC_AGOTAMIENTO_RANGO,
   FRAC_INICIO_FAO52, FRAC_LGP_GAEZ4, T_MIN_CRECIMIENTO_C, DEKADAS_ANIO, DIAS_DEKADA,
-  type AnioMensual, type SerieDekadal,
+  type AnioMensual, type Aviso, type SerieDekadal,
 } from '@/lib/balanceHidrico';
+
+/**
+ * El castellano de los avisos, que es lo que la pantalla imprimía antes de que
+ * el motor dejara de escribir oraciones.
+ *
+ * Los tests de acá abajo siguen preguntando por el **significado** y no por la
+ * forma: si alguna vez el castellano de una plantilla se mueve, lo acusa el
+ * test que lo busca, no un `toEqual` contra una estructura.
+ */
+const prosa = (xs: readonly Aviso[]) => xs.map(textoDeAviso).join(' ');
 
 // ─── El caso resuelto ────────────────────────────────────────────────────────
 //
@@ -163,7 +173,7 @@ describe('compararReglas — DOS REGLAS PUBLICADAS QUE NO COINCIDEN', () => {
     expect(c.thornthwaite.deficit_mm).toBeCloseTo(156.7, 0);
     expect(c.fao56.deficit_mm).toBeCloseTo(155.1, 0);
     expect(Math.abs(c.dif_deficit_mm) / c.thornthwaite.deficit_mm).toBeLessThan(0.02);
-    expect(c.porque).toContain('el suelo se vacía de todos modos');
+    expect(textoDeAviso(c.porque)).toContain('el suelo se vacía de todos modos');
   });
 
   it('LA SEPARACIÓN CRECE CON LA PROFUNDIDAD DEL SUELO, Y ESO ES EL MECANISMO', () => {
@@ -428,7 +438,7 @@ describe('periodoDeCrecimiento — los dos criterios publicados de FAO', () => {
     const r = periodoDeCrecimiento(d, 150)!;
     expect(r.dekadas_frias).toBe(9);
     expect(r.dias).toBeLessThan(365);
-    expect(r.advertencias.join(' ')).toContain('por frío y no por sequía');
+    expect(prosa(r.advertencias)).toContain('por frío y no por sequía');
     expect(T_MIN_CRECIMIENTO_C).toBe(5);
   });
 
@@ -439,7 +449,7 @@ describe('periodoDeCrecimiento — los dos criterios publicados de FAO', () => {
     const d = dekadal(precip, plano(50), plano(22));
     const r = periodoDeCrecimiento(d, 80)!;
     expect(r.tramos.length).toBe(2);
-    expect(r.advertencias.join(' ')).toContain('no significa que se pueda hacer un cultivo de ese largo');
+    expect(prosa(r.advertencias)).toContain('no significa que se pueda hacer un cultivo de ese largo');
   });
 
   it('un tramo que cruza el fin de año no se parte en dos', () => {
@@ -479,6 +489,16 @@ describe('periodoDeCrecimiento — los dos criterios publicados de FAO', () => {
     expect(fechaDeDekada(35)).toBe('21 diciembre');
   });
 
+  it('LAS PARTES DE LA FECHA ARMAN EXACTAMENTE LA FECHA EN CASTELLANO', () => {
+    // `fechaDeDekada` quedó como el castellano de `partesDeDekada`, y la
+    // pantalla arma la fecha con las dos piezas para poder traducir el mes.
+    // Si las dos se separan, la fecha traducida deja de decir lo mismo.
+    for (let i = 0; i < DEKADAS_ANIO; i++) {
+      const { dia, mes } = partesDeDekada(i);
+      expect(`${dia} ${mes}`, String(i)).toBe(fechaDeDekada(i));
+    }
+  });
+
   it('una serie que no tiene 36 décadas no se calcula a medias', () => {
     expect(periodoDeCrecimiento({ precip: plano(10), etp: plano(10), tmean: plano(10).slice(0, 35) }, 100)).toBeNull();
   });
@@ -505,7 +525,7 @@ describe('contrastarPrecip — las dos lluvias que la app tiene del mismo punto'
 
   it('CON LA CLIMATOLOGÍA CALIBRADA DICE CUÁL PESA MÁS PARA EL TOTAL, Y POR QUÉ', () => {
     const c = contrastarPrecip(595, 943, true)!;
-    const texto = c.advertencias.join(' ');
+    const texto = prosa(c.advertencias);
     // El argumento no es «CHIRPS es mejor» sino cómo está construido cada uno.
     expect(texto).toContain('anclada a pluviómetros');
     expect(texto).toContain('no asimila observaciones de lluvia');
@@ -516,13 +536,13 @@ describe('contrastarPrecip — las dos lluvias que la app tiene del mismo punto'
 
   it('SIN CALIBRAR NO ELIGE GANADOR: LAS DOS SON PRODUCTOS DE MODELO', () => {
     const c = contrastarPrecip(595, 943, false)!;
-    const texto = c.advertencias.join(' ');
+    const texto = prosa(c.advertencias);
     expect(texto).toContain('no tiene un lado preferido');
     expect(texto).not.toContain('pesa más la climatología');
   });
 
   it('DE QUÉ LADO CONVIENE EQUIVOCARSE DEPENDE DE QUÉ SE DIMENSIONE', () => {
-    const texto = contrastarPrecip(595, 943, true)!.advertencias.join(' ');
+    const texto = prosa(contrastarPrecip(595, 943, true)!.advertencias);
     expect(texto).toContain('ALCANZA');
     expect(texto).toContain('AGUANTAR');
   });
@@ -531,7 +551,7 @@ describe('contrastarPrecip — las dos lluvias que la app tiene del mismo punto'
     const c = contrastarPrecip(600, 660, true)!;   // 10 %, debajo del umbral
     expect(Math.abs(c.dif_pct)).toBeLessThan(DIF_PRECIP_SIGNIFICATIVA_PCT);
     expect(c.advertencias).toHaveLength(1);
-    expect(c.advertencias[0]).toContain('dos fuentes');
+    expect(textoDeAviso(c.advertencias[0]!)).toContain('dos fuentes');
   });
 
   it('EL UMBRAL SE MIDE EN VALOR ABSOLUTO: LA SERIE TAMBIÉN PUEDE QUEDARSE CORTA', () => {
@@ -553,24 +573,24 @@ describe('contrastarEtp — la verificación que FAO-56 pide de su propia ecuaci
     expect(c.dif_mm).toBe(200);
     expect(c.dif_pct).toBeCloseTo(20, 6);
     expect(c.cociente).toBeCloseTo(1.2, 6);
-    expect(c.advertencias.join(' ')).toContain('no como equivalente');
+    expect(prosa(c.advertencias)).toContain('no como equivalente');
   });
 
   it('CON VIENTO ARRIBA DE 3 m/s LA FUENTE ANTICIPA QUE HARGREAVES SE QUEDA CORTA', () => {
     const c = contrastarEtp(900, 1100, 4.5, 55)!;
-    expect(c.sesgo_esperado).toContain('corta');
+    expect(textoDeAviso(c.sesgo_esperado!)).toContain('corta');
     expect(c.coincide).toBe(true);   // midió menos, como anticipa la fuente
   });
 
   it('con humedad alta anticipa lo contrario, y el signo se verifica', () => {
     const c = contrastarEtp(1150, 1000, 1.5, 85)!;
-    expect(c.sesgo_esperado).toContain('para arriba');
+    expect(textoDeAviso(c.sesgo_esperado!)).toContain('para arriba');
     expect(c.coincide).toBe(true);
   });
 
   it('cuando el sesgo medido va al revés del anticipado, lo dice y no lo tapa', () => {
     const c = contrastarEtp(1200, 1000, 5, 50)!;
-    expect(c.sesgo_esperado).toContain('corta');
+    expect(textoDeAviso(c.sesgo_esperado!)).toContain('corta');
     expect(c.coincide).toBe(false);
   });
 
@@ -600,7 +620,7 @@ describe('guardas y constantes', () => {
     expect(b.etr_mm).toBeCloseTo(360, 6);        // 12 × 30
     expect(b.deficit_mm).toBeCloseTo(240, 6);    // 12 × 20
     expect(b.excedente_mm).toBeCloseTo(0, 6);
-    expect(b.advertencias.join(' ')).toContain('no guarda nada');
+    expect(prosa(b.advertencias)).toContain('no guarda nada');
   });
 
   it('capacidad cero con lluvia de sobra manda todo a excedente', () => {
@@ -613,7 +633,7 @@ describe('guardas y constantes', () => {
   it('un balance que no converge lo declara en vez de mostrarse como firme', () => {
     const b = balanceCiclico(PETROLINA_P, PETROLINA_ET0, PETROLINA_AWC, { ciclosMax: 1 })!;
     expect(b.convergio).toBe(false);
-    expect(b.advertencias.join(' ')).toContain('no se estabilizó');
+    expect(prosa(b.advertencias)).toContain('no se estabilizó');
   });
 
   it('el cierre del balance se publica y da cero en todos los climas probados', () => {

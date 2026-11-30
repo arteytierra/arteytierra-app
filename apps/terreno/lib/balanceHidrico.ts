@@ -169,7 +169,46 @@
  * que le entra al riego y a la elección de especies; el excedente es lo que le
  * entra a la recarga, a las represas y a los swales. Si se cambia una constante
  * de acá, se mueven los dos.
+ *
+ * ## El idioma: este motor no escribe oraciones
+ *
+ * Es el primer motor de la app que se miró con el problema de los idiomas
+ * encima, y lo que apareció vale para todos los demás. Un motor que devuelve
+ * `'Las dos lluvias difieren 59 % (595 mm contra 943 mm)'` **no se puede
+ * traducir**: la oración sale ya armada con los números adentro, así que no hay
+ * clave estable que buscar en el catálogo —cambia con cada predio—.
+ *
+ * Las dos salidas fáciles son peores. Pasarle un traductor al motor lo vuelve
+ * impuro y hace que el resultado dependa del idioma de la pantalla, que es
+ * exactamente lo que no puede pasar con un número que se guarda en un proyecto.
+ * Y partir la oración en pedazos —un trozo, el número, otro trozo— deja
+ * fragmentos, que no se traducen: en otro idioma la concordancia cae en otro
+ * lugar de la frase.
+ *
+ * La salida es que el motor **no termine la oración**. Devuelve `Aviso`: la
+ * plantilla en castellano —que es la clave del catálogo— más los valores, y el
+ * que dibuja la cierra. El castellano no se movió ni una letra: sale de
+ * interpolar la misma plantilla, que es lo que hace `t()` cuando no encuentra
+ * traducción, y hay un test que lo compara contra las oraciones que la pantalla
+ * imprimía antes.
+ *
+ * Dentro de un aviso hay tres clases de valor y sólo una se traduce: los
+ * **números** pasan tal cual; las **citas** —«FAO Soils Bulletin 52, §A.1.1»—
+ * no se traducen nunca, porque una cita traducida deja de poder buscarse; y los
+ * **rótulos** —el nombre de un mes— sí. De ahí que `datos` y `rotulos` sean dos
+ * campos y no uno.
+ *
+ * Las tablas de rótulos de este módulo —`MESES_CORTOS`, `REGIMENES_HUMEDAD`,
+ * `NIVELES_LLUVIA`— devuelven castellano siempre, por la regla de la 2d-1: lo
+ * que se muestra se traduce en el borde, lo que se guarda o se compara no se
+ * toca. `MESES_CORTOS` es el caso claro: `lib/etapas.ts` lo guarda como
+ * `nombre` de cada mes del calendario del plan, que termina en el informe.
+ *
+ * Las redes están en `tests/unit/clima/balanceIdioma.test.ts` y en el guardia
+ * de `tests/unit/estetica/textos.test.ts`.
  */
+
+import { interpolar } from '@arteytierra/i18n/catalogo';
 
 // ─── Fuentes, para que la pantalla las pueda citar sin repetirlas ─────────────
 
@@ -201,6 +240,91 @@ export const FUENTE_GAEZ4 =
 
 export const FUENTE_FAO25 =
   'FAO Irrigation and Drainage Paper 25, Dastane, «Effective rainfall in irrigated agriculture» (1974), cap. III';
+
+// ─── Lo que el motor tiene para decir ─────────────────────────────
+
+/**
+ * Algo que el motor tiene para decir, sin decirlo todavía.
+ *
+ * Un motor que escribe oraciones no se puede traducir. La oración sale ya
+ * armada con los números adentro —«Las dos lluvias difieren 59 %»—, y eso no
+ * es una clave: cambia con cada predio, así que no hay nada que buscar en el
+ * catálogo. El arreglo no es traducir en el motor, que lo volvería impuro y
+ * haría que un proyecto guardado en portugués se abra en portugués; es que el
+ * motor **no termine la oración**: devuelve la plantilla y los valores, y el
+ * que dibuja la cierra.
+ *
+ * `clave` es la plantilla en castellano —la entrada del catálogo—, `datos` lo
+ * que va en sus marcas y `rotulos` las marcas cuyo valor es texto de pantalla.
+ * La distinción no es ceremonia: en una misma oración hay **números**, que no
+ * se traducen; **citas**, que no se traducen nunca, porque una cita traducida
+ * deja de poder buscarse; y **rótulos**, que sí. Sólo los de `rotulos` pasan
+ * por el traductor.
+ */
+export interface Aviso {
+  /** El castellano con marcas `{asi}`. Es la clave del catálogo. */
+  clave:    string;
+  /** Números y citas: van tal cual. */
+  datos?:   Readonly<Record<string, string | number>>;
+  /** Texto de pantalla metido adentro de la oración: se traduce en el borde. */
+  rotulos?: Readonly<Record<string, string>>;
+}
+
+/**
+ * El aviso en castellano, que es lo que la pantalla imprimía antes.
+ *
+ * Existe por dos motivos y los dos importan. Uno: las pantallas que todavía no
+ * hablan más de un idioma —el informe, las entregas de papel— no tienen por
+ * qué enterarse de nada. Dos: es con lo que los tests comprueban que el
+ * castellano no se movió ni una letra al volverse plantilla.
+ */
+export function textoDeAviso(a: Aviso): string {
+  return interpolar(a.clave, { ...a.datos, ...a.rotulos });
+}
+
+/**
+ * Las plantillas, todas juntas y afuera del cálculo.
+ *
+ * Está declarada como bloque en `tests/unit/estetica/textos.test.ts`, así que
+ * cada oración de acá tiene que estar en el catálogo portugués o el test se
+ * pone rojo. Y cada una va en **una sola línea**: el extractor del guardia no
+ * cruza saltos de línea, así que una oración partida en tres se leería como
+ * tres claves distintas y ninguna existiría.
+ */
+const AVISOS = {
+  noConvergio: 'El almacenaje del suelo no se estabilizó en {ciclos} vueltas al año. El balance que se muestra es el de la última vuelta y puede arrastrar el arranque.',
+  sinCapacidad: 'Capacidad de agua útil cero o desconocida: el suelo no guarda nada, así que cada mes vive de su propia lluvia. Es el caso más seco posible, no el del predio.',
+
+  reglasCoinciden: 'Acá las dos reglas dan casi lo mismo, y eso tiene explicación: el suelo se vacía de todos modos, así que toda el agua útil termina saliendo y el total anual no puede diferir. La regla sólo cambia en qué mes sale.',
+  reglasSeSeparan: 'Acá las dos reglas se separan porque el suelo nunca se vacía: FAO-56 no descuenta nada mientras el agotamiento no pase {p} % del agua útil, y Thornthwaite descuenta desde el primer milímetro. Cuanto más profundo el suelo y más suave el déficit, más se abre la banda.',
+  ningunaReglaEsLaCorrecta: 'Las dos reglas son publicadas y ninguna es «la correcta»: Thornthwaite-Mather (1957) con la exponencial desde el arranque, y FAO-56 (ec. 84) con la meseta hasta p·TAW. acequia muestra las dos porque el déficit es lo que decide si hace falta riego, y elegir una sin decirlo es elegir un punto de la banda a escondidas.',
+
+  promedioNoEsElPromedio: 'El balance del año promedio no es el promedio de los balances. El excedente sólo existe cuando el suelo se llena y el déficit sólo cuando se vacía, así que promediar la lluvia antes de correr el balance recorta las dos colas a la vez: esconde el déficit de los años secos y el excedente de los húmedos. Por eso acá se corre año por año, como pide FAO ({fuente}).',
+  anioCortadoEn: 'El año se corta en {mes} y no en enero: es el mes siguiente al que el suelo está más lleno, así que la temporada seca entra entera en un año y no partida en dos.',
+  pocosAnios: 'Son {anios} años. Con menos de veinte, los extremos de la banda (el año de cada diez) descansan en uno o dos años y se mueven mucho si se agrega uno más.',
+  faltaUnAnio: 'Falta un año en el medio de la serie. La contabilidad del suelo se encadena de un año al siguiente, así que en ese empalme la reserva viene del año equivocado.',
+  faltanAnios: 'Faltan {cuantos} años en el medio de la serie. La contabilidad del suelo se encadena de un año al siguiente, así que en esos empalmes la reserva viene del año equivocado.',
+
+  criterioVigente: 'El largo sale con el criterio vigente de FAO ({gaez}): ETa ≥ 0,4 ETm con Kc = 1. El criterio de 1983 ({fao52}) pregunta otra cosa —P ≥ 0,5 ETP— y por eso puede dar otra fecha de arranque. Las dos salen de esta misma serie.',
+  resolucionDekadal: 'El cálculo va en décadas de diez días, que es la resolución de FAO Soils Bulletin 52. GAEZ v4 trabaja en días, así que las fechas de acá tienen la incertidumbre de una década.',
+  variosPeriodos: 'Hay {cuantos} períodos de crecimiento separados y no uno. GAEZ v4 lo contempla —«may occur as two or more discontinuous growing periods»— y el total de días es la suma: no significa que se pueda hacer un cultivo de ese largo.',
+  dekadasFrias: 'En {cuantas} décadas el agua alcanza y la temperatura no (media bajo {tmin} °C). Esas décadas no cuentan, y es por frío y no por sequía.',
+  sinCapacidadPeriodo: 'Sin capacidad de agua útil el período sale más corto de lo real: no hay reserva que estire la temporada.',
+
+  sesgoPorViento: 'Con viento medio de {viento} m/s —arriba de los {umbral} m/s que marca FAO-56— la ecuación 52 tiende a quedarse corta.',
+  sesgoPorHumedad: 'Con humedad relativa media de {rh} % FAO-56 anticipa que la ecuación 52 se pase para arriba.',
+  lasDosEtp: 'El panel de clima calcula la ETP con Hargreaves (FAO-56 ec. 52), que sólo necesita temperaturas, y la serie diaria trae Penman-Monteith, que usa además viento, humedad y radiación. FAO-56 presenta la 52 como alternativa cuando faltan esos datos, no como equivalente, y pide verificarla contra Penman-Monteith en cada región nueva. Esto es esa verificación, para este punto.',
+  etpDifieren: 'Las dos ETP difieren {pct} %. El balance de esta pantalla usa la de la serie diaria, que es la que tiene las cuatro variables; el déficit del panel de clima sale de la otra, y por eso los dos números no van a coincidir.',
+
+  dosLluviasCalibrada: 'El panel de clima trae la lluvia de una climatología mensual calibrada con pluviómetros, y este balance corre sobre la serie diaria del reanálisis. Son dos fuentes distintas para el mismo punto: que no coincidan es lo esperable; cuánto y para qué lado es el dato.',
+  dosLluviasSinCalibrar: 'El panel de clima trae la lluvia de una climatología mensual sin calibrar, y este balance corre sobre la serie diaria del reanálisis. Son dos fuentes distintas para el mismo punto: que no coincidan es lo esperable; cuánto y para qué lado es el dato.',
+  lluviasDifieren: 'Las dos lluvias difieren {pct} % ({climatologia} mm contra {serie} mm). No es un redondeo: la aridez, la receptividad, el escurrimiento y la captación se calculan con la primera, y el período de crecimiento y las lluvias dependientes de esta pantalla, con la segunda.',
+  pesaLaClimatologia: 'Para el total anual pesa más la climatología: está anclada a pluviómetros, y el reanálisis no asimila observaciones de lluvia —su precipitación sale del pronóstico del modelo—. La serie diaria sigue siendo la que vale para lo que la climatología no tiene: la variabilidad entre años, las rachas secas y las tormentas de diseño.',
+  ningunaAnclada: 'Ninguna de las dos está anclada a pluviómetros acá, así que la diferencia no tiene un lado preferido. Cargá el total de una estación cercana y la app recalibra la climatología con ese número.',
+  deQueLadoEquivocarse: 'Mientras tanto, de qué lado conviene equivocarse depende de qué se esté dimensionando: para saber si el agua ALCANZA —reserva, receptividad, riego— la hipótesis prudente es la lluvia menor; para dimensionar lo que tiene que AGUANTAR el agua —vertedero, alcantarilla, desagües— es la mayor.',
+
+  excedenteNoEsRecarga: 'El excedente es agua que el suelo ya no retiene, no agua que llegó a la napa ni al arroyo. El reparto entre escorrentía y percolación lo decide la infiltración y la pendiente, y lo calculan los motores de escorrentía de la app, con paso de tormenta y no mensual.',
+} as const;
 
 // ─── Constantes publicadas ───────────────────────────────────────────────────
 
@@ -237,6 +361,28 @@ export const DEKADAS_ANIO = 36;
 
 /** FAO-56: arriba de este viento, Hargreaves subestima. */
 export const VIENTO_SESGO_MS = 3;
+
+/**
+ * Los doce meses, en minúscula, que es como se escriben en una oración.
+ *
+ * **No se traducen acá**, y no es un olvido: son rótulo y dato a la vez. El
+ * nombre del mes sale en el gráfico y en el aviso de en qué mes arranca el
+ * año hidrológico, y además `lib/etapas.ts` lo guarda como `nombre` de cada
+ * mes del calendario del plan, que es lo que termina en el informe. La
+ * traducción pasa donde se dibuja. Es el mismo caso que `MESES` de
+ * `lib/clima.ts` —que son los abreviados— y está declarado como bloque en
+ * `tests/unit/estetica/textos.test.ts`.
+ *
+ * Y está declarado acá arriba, y no al lado de `fechaDeDekada`, porque el
+ * recortador de bloques del guardia busca el nombre y corta hasta el primer
+ * cierre en la columna uno: con la declaración abajo de su primer uso, el
+ * bloque salía siendo la cola de otra función. Ya pasó en la rebanada
+ * anterior con `clasificarAridez`.
+ */
+export const MESES_CORTOS = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+] as const;
 
 /** Días de cada mes en un año no bisiesto. El período de crecimiento sale en días. */
 const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
@@ -332,7 +478,7 @@ export interface BalanceCiclico {
    * número que no cierra es información para el que lee, no un bug para esconder.
    */
   cierre_mm:     number;
-  advertencias:  string[];
+  advertencias:  Aviso[];
 }
 
 export interface OpcionesBalance {
@@ -455,18 +601,12 @@ export function balanceCiclico(
   const precip_total = suma(meses.map(m => m.precip_mm));
   const etp_total    = suma(meses.map(m => m.etp_mm));
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   if (!convergio) {
-    advertencias.push(
-      `El almacenaje del suelo no se estabilizó en ${ciclosMax} vueltas al año. ` +
-      'El balance que se muestra es el de la última vuelta y puede arrastrar el arranque.',
-    );
+    advertencias.push({ clave: AVISOS.noConvergio, datos: { ciclos: ciclosMax } });
   }
   if (awc <= 0) {
-    advertencias.push(
-      'Capacidad de agua útil cero o desconocida: el suelo no guarda nada, así que ' +
-      'cada mes vive de su propia lluvia. Es el caso más seco posible, no el del predio.',
-    );
+    advertencias.push({ clave: AVISOS.sinCapacidad });
   }
 
   // En un ciclo convergido el almacenaje vuelve al mismo lugar, así que
@@ -528,8 +668,8 @@ export interface ComparacionDeReglas {
   factor_deficit:    number | null;
   /** El mes donde más se separan, y cuánto. */
   mes_mas_separado:  { mesIndex: number; dif_mm: number } | null;
-  porque:            string;
-  advertencias:      string[];
+  porque:            Aviso;
+  advertencias:      Aviso[];
 }
 
 /**
@@ -567,21 +707,11 @@ export function compararReglas(
   }
 
   const relativa = tm.deficit_mm > EPS ? Math.abs(dif_deficit_mm) / tm.deficit_mm : 0;
-  const porque = relativa < 0.05
-    ? 'Acá las dos reglas dan casi lo mismo, y eso tiene explicación: el suelo se vacía de todos ' +
-      'modos, así que toda el agua útil termina saliendo y el total anual no puede diferir. La ' +
-      'regla sólo cambia en qué mes sale.'
-    : 'Acá las dos reglas se separan porque el suelo nunca se vacía: FAO-56 no descuenta nada ' +
-      `mientras el agotamiento no pase ${Math.round(p * 100)} % del agua útil, y Thornthwaite ` +
-      'descuenta desde el primer milímetro. Cuanto más profundo el suelo y más suave el déficit, ' +
-      'más se abre la banda.';
+  const porque: Aviso = relativa < 0.05
+    ? { clave: AVISOS.reglasCoinciden }
+    : { clave: AVISOS.reglasSeSeparan, datos: { p: Math.round(p * 100) } };
 
-  const advertencias = [
-    'Las dos reglas son publicadas y ninguna es «la correcta»: Thornthwaite-Mather (1957) con la ' +
-    'exponencial desde el arranque, y FAO-56 (ec. 84) con la meseta hasta p·TAW. acequia muestra ' +
-    'las dos porque el déficit es lo que decide si hace falta riego, y elegir una sin decirlo es ' +
-    'elegir un punto de la banda a escondidas.',
-  ];
+  const advertencias: Aviso[] = [{ clave: AVISOS.ningunaReglaEsLaCorrecta }];
 
   return { thornthwaite: tm, fao56: fao, dif_deficit_mm, dif_excedente_mm, factor_deficit, mes_mas_separado, porque, advertencias };
 }
@@ -638,7 +768,7 @@ export interface BalanceDeLosAnios {
   cv_pct:           number;
   /** Años descartados al principio para que el arranque no contamine. */
   calentamiento:    number;
-  advertencias:     string[];
+  advertencias:     Aviso[];
 }
 
 /**
@@ -724,36 +854,31 @@ export function balanceDeLosAnios(
   const brecha_deficit_mm   = media(D) - promedio.deficit_mm;
   const brecha_excedente_mm = media(E) - promedio.excedente_mm;
 
-  const advertencias: string[] = [];
-  advertencias.push(
-    'El balance del año promedio no es el promedio de los balances. El excedente sólo existe ' +
-    'cuando el suelo se llena y el déficit sólo cuando se vacía, así que promediar la lluvia ' +
-    'antes de correr el balance recorta las dos colas a la vez: esconde el déficit de los años ' +
-    'secos y el excedente de los húmedos. Por eso acá se corre año por año, como pide FAO ' +
-    `(${FUENTE_FAO52}).`,
-  );
+  const advertencias: Aviso[] = [];
+  // La cita va como dato y no como parte de la oración: una cita traducida
+  // deja de poder buscarse, que es para lo único que sirve.
+  advertencias.push({ clave: AVISOS.promedioNoEsElPromedio, datos: { fuente: FUENTE_FAO52 } });
   if (mesInicio !== 0) {
-    advertencias.push(
-      `El año se corta en ${MESES_CORTOS[mesInicio]} y no en enero: es el mes siguiente al que el ` +
-      'suelo está más lleno, así que la temporada seca entra entera en un año y no partida en dos.',
-    );
+    // El nombre del mes sí es rótulo, y por eso va en `rotulos` y no en `datos`.
+    advertencias.push({
+      clave: AVISOS.anioCortadoEn,
+      rotulos: { mes: MESES_CORTOS[mesInicio] ?? '' },
+    });
   }
   if (P.length < 20) {
-    advertencias.push(
-      `Son ${P.length} años. Con menos de veinte, los extremos de la banda (el año de cada diez) ` +
-      'descansan en uno o dos años y se mueven mucho si se agrega uno más.',
-    );
+    advertencias.push({ clave: AVISOS.pocosAnios, datos: { anios: P.length } });
   }
   // La cadena supone años consecutivos: el almacenaje de diciembre es el de
   // enero siguiente. Si falta un año en el medio, la cadena pega dos años que no
   // se tocan y arrastra la reserva por un hueco que no existió.
   const faltantes = validos.filter((a, i) => i > 0 && a.anio !== (validos[i - 1]?.anio ?? 0) + 1).length;
   if (faltantes > 0) {
-    advertencias.push(
-      `Faltan ${faltantes} año${faltantes > 1 ? 's' : ''} en el medio de la serie. La contabilidad ` +
-      'del suelo se encadena de un año al siguiente, así que en esos empalmes la reserva viene del ' +
-      'año equivocado.',
-    );
+    // Dos oraciones y no una con un plural pegado: «Faltan 1 año» estaba mal
+    // escrito en castellano, y un plural armado con una concatenación no se
+    // puede traducir a un idioma que lo resuelva distinto.
+    advertencias.push(faltantes === 1
+      ? { clave: AVISOS.faltaUnAnio }
+      : { clave: AVISOS.faltanAnios, datos: { cuantos: faltantes } });
   }
 
   return {
@@ -766,9 +891,6 @@ export function balanceDeLosAnios(
     brecha_deficit_mm, brecha_excedente_mm, cv_pct, calentamiento, advertencias,
   };
 }
-
-export const MESES_CORTOS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-                             'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'] as const;
 
 // ─── Lluvia con chance de ocurrencia (FAO I&D 25) ────────────────────────────
 
@@ -821,17 +943,31 @@ export interface LluviaDependiente {
 }
 
 /**
- * Los tres niveles que la fuente nombra, con para qué sirve cada uno. FAO I&D 25
- * ata el nivel al valor del cultivo: nueve años de cada diez para una huerta,
- * cinco de cada diez para algo de bajo valor.
+ * Los niveles que la fuente nombra, con para qué sirve cada uno.
+ *
+ * Es una tabla con nombre y no un arreglo adentro de la función porque los
+ * cuatro `para` son rótulos de pantalla: se traducen donde se dibujan y el
+ * guardia los exige en el catálogo. Ver el bloque declarado en
+ * `tests/unit/estetica/textos.test.ts`.
+ */
+const NIVELES_LLUVIA = [
+  { chance_pct: 90, para: 'nueve años de cada diez — cultivo de alto valor, o lo que no puede fallar' },
+  { chance_pct: 80, para: 'cuatro de cada cinco — el nivel habitual de diseño de riego' },
+  { chance_pct: 50, para: 'un año de cada dos — la mediana, que no es la media' },
+  { chance_pct: 20, para: 'un año de cada cinco — el año húmedo, para dimensionar desagües' },
+] as const;
+
+/**
+ * Los niveles de `NIVELES_LLUVIA` con la lluvia de cada uno. FAO I&D 25 ata el
+ * nivel al valor del cultivo: nueve años de cada diez para una huerta, cinco de
+ * cada diez para algo de bajo valor.
  */
 export function lluviasDependientes(totales: readonly number[]): LluviaDependiente[] {
-  return [
-    { chance_pct: 90, mm: lluviaConChance(totales, 90), para: 'nueve años de cada diez — cultivo de alto valor, o lo que no puede fallar' },
-    { chance_pct: 80, mm: lluviaConChance(totales, 80), para: 'cuatro de cada cinco — el nivel habitual de diseño de riego' },
-    { chance_pct: 50, mm: lluviaConChance(totales, 50), para: 'un año de cada dos — la mediana, que no es la media' },
-    { chance_pct: 20, mm: lluviaConChance(totales, 20), para: 'un año de cada cinco — el año húmedo, para dimensionar desagües' },
-  ];
+  return NIVELES_LLUVIA.map(n => ({
+    chance_pct: n.chance_pct,
+    mm:         lluviaConChance(totales, n.chance_pct),
+    para:       n.para,
+  }));
 }
 
 // ─── El período de crecimiento ───────────────────────────────────────────────
@@ -863,18 +999,33 @@ export interface PeriodoCrecimiento {
   /** Décadas donde el agua alcanza pero la temperatura no. */
   dekadas_frias:     number;
   awc_mm:            number;
-  advertencias:      string[];
+  advertencias:      Aviso[];
 }
 
-/** Tabla 3-5 de GAEZ v4: régimen de humedad por largo del período de crecimiento. */
+/**
+ * Tabla 3-5 de GAEZ v4: régimen de humedad por largo del período de crecimiento.
+ *
+ * Los siete rótulos salen de la cadena de `if` y quedan en un solo lugar, por
+ * el mismo motivo que `CLASES_ARIDEZ` en `lib/clima.ts`: son texto de pantalla
+ * y el guardia tiene que poder exigirlos en el catálogo. La traducción pasa
+ * donde se dibuja, no acá.
+ */
+const REGIMENES_HUMEDAD = [
+  { hasta: 1,        regimen: 'Hiperárido' },
+  { hasta: 60,       regimen: 'Árido' },
+  { hasta: 120,      regimen: 'Semiárido seco' },
+  { hasta: 180,      regimen: 'Semiárido húmedo' },
+  { hasta: 270,      regimen: 'Subhúmedo' },
+  { hasta: 365,      regimen: 'Húmedo' },
+  { hasta: Infinity, regimen: 'Perhúmedo' },
+] as const;
+
+/** El régimen de humedad de la tabla 3-5 de GAEZ v4. Ver `REGIMENES_HUMEDAD`. */
 export function regimenDeHumedad(dias: number): string {
-  if (dias <= 0)   return 'Hiperárido';
-  if (dias < 60)   return 'Árido';
-  if (dias < 120)  return 'Semiárido seco';
-  if (dias < 180)  return 'Semiárido húmedo';
-  if (dias < 270)  return 'Subhúmedo';
-  if (dias < 365)  return 'Húmedo';
-  return 'Perhúmedo';
+  // El primer corte es 1 y no 0 porque la tabla arranca en «cero días»: con
+  // `dias <= 0` el régimen es hiperárido. El último es `Infinity`, así que
+  // siempre hay una fila y el `??` está por `noUncheckedIndexedAccess`.
+  return REGIMENES_HUMEDAD.find(r => dias < r.hasta)?.regimen ?? 'Perhúmedo';
 }
 
 /** Décadas cíclicas: la 35 es vecina de la 0. */
@@ -993,28 +1144,21 @@ export function periodoDeCrecimiento(
     dif_criterios_dekadas = bruto > 18 ? bruto - n : bruto < -18 ? bruto + n : bruto;
   }
 
-  const advertencias: string[] = [
-    `El largo sale con el criterio vigente de FAO (${FUENTE_GAEZ4}): ETa ≥ 0,4 ETm con Kc = 1. ` +
-    `El criterio de 1983 (${FUENTE_FAO52}) pregunta otra cosa —P ≥ 0,5 ETP— y por eso puede dar ` +
-    'otra fecha de arranque. Las dos salen de esta misma serie.',
-    'El cálculo va en décadas de diez días, que es la resolución de FAO Soils Bulletin 52. ' +
-    'GAEZ v4 trabaja en días, así que las fechas de acá tienen la incertidumbre de una década.',
+  const advertencias: Aviso[] = [
+    { clave: AVISOS.criterioVigente, datos: { gaez: FUENTE_GAEZ4, fao52: FUENTE_FAO52 } },
+    { clave: AVISOS.resolucionDekadal },
   ];
   if (tramos.length > 1) {
-    advertencias.push(
-      `Hay ${tramos.length} períodos de crecimiento separados y no uno. GAEZ v4 lo contempla ` +
-      '—«may occur as two or more discontinuous growing periods»— y el total de días es la suma: ' +
-      'no significa que se pueda hacer un cultivo de ese largo.',
-    );
+    advertencias.push({ clave: AVISOS.variosPeriodos, datos: { cuantos: tramos.length } });
   }
   if (dekadas_frias > 0) {
-    advertencias.push(
-      `En ${dekadas_frias} décadas el agua alcanza y la temperatura no (media bajo ` +
-      `${T_MIN_CRECIMIENTO_C} °C). Esas décadas no cuentan, y es por frío y no por sequía.`,
-    );
+    advertencias.push({
+      clave: AVISOS.dekadasFrias,
+      datos: { cuantas: dekadas_frias, tmin: T_MIN_CRECIMIENTO_C },
+    });
   }
   if (awc <= 0) {
-    advertencias.push('Sin capacidad de agua útil el período sale más corto de lo real: no hay reserva que estire la temporada.');
+    advertencias.push({ clave: AVISOS.sinCapacidadPeriodo });
   }
 
   return {
@@ -1023,11 +1167,23 @@ export function periodoDeCrecimiento(
   };
 }
 
-/** Qué fecha nominal arranca una década, en un año no bisiesto. */
-export function fechaDeDekada(i: number): string {
+/**
+ * El día y el mes con que arranca una década, en un año no bisiesto.
+ *
+ * Partido en dos porque la fecha es una oración compuesta: «21 diciembre» es
+ * un número y un rótulo, y el rótulo hay que traducirlo. La pantalla arma la
+ * fecha con las dos piezas; `fechaDeDekada` la arma en castellano, que es lo
+ * que necesitan los tests y lo que ya imprimía.
+ */
+export function partesDeDekada(i: number): { dia: number; mes: string } {
   const mes = Math.floor(i / 3), dentro = i % 3;
-  const dia = dentro === 0 ? 1 : dentro === 1 ? 11 : 21;
-  return `${dia} ${MESES_CORTOS[mes] ?? '?'}`;
+  return { dia: dentro === 0 ? 1 : dentro === 1 ? 11 : 21, mes: MESES_CORTOS[mes] ?? '?' };
+}
+
+/** Qué fecha nominal arranca una década, en castellano. */
+export function fechaDeDekada(i: number): string {
+  const { dia, mes } = partesDeDekada(i);
+  return `${dia} ${mes}`;
 }
 
 // ─── La verificación que FAO-56 pide ─────────────────────────────────────────
@@ -1042,10 +1198,10 @@ export interface ContrasteEtp {
   /** Hargreaves sobre Penman-Monteith. 1 sería coincidencia perfecta. */
   cociente:      number;
   /** El sesgo que FAO-56 anticipa para este punto, por viento o por humedad. */
-  sesgo_esperado: string | null;
+  sesgo_esperado: Aviso | null;
   /** El sesgo medido coincide con el que la fuente anticipa. */
   coincide:      boolean | null;
-  advertencias:  string[];
+  advertencias:  Aviso[];
 }
 
 /**
@@ -1072,30 +1228,25 @@ export function contrastarEtp(
   const dif_mm  = hargreaves_mm - penman_mm;
   const dif_pct = (dif_mm / penman_mm) * 100;
 
-  let sesgo_esperado: string | null = null;
+  let sesgo_esperado: Aviso | null = null;
   if (viento_ms !== null && viento_ms > VIENTO_SESGO_MS) {
-    sesgo_esperado = `Con viento medio de ${r1(viento_ms)} m/s —arriba de los ${VIENTO_SESGO_MS} m/s que marca FAO-56— ` +
-      'la ecuación 52 tiende a quedarse corta.';
+    sesgo_esperado = {
+      clave: AVISOS.sesgoPorViento,
+      datos: { viento: r1(viento_ms), umbral: VIENTO_SESGO_MS },
+    };
   } else if (rh_pct !== null && rh_pct >= 75) {
-    sesgo_esperado = `Con humedad relativa media de ${Math.round(rh_pct)} % FAO-56 anticipa que la ecuación 52 se pase para arriba.`;
+    sesgo_esperado = { clave: AVISOS.sesgoPorHumedad, datos: { rh: Math.round(rh_pct) } };
   }
 
   const coincide = sesgo_esperado === null ? null
     : viento_ms !== null && viento_ms > VIENTO_SESGO_MS ? dif_mm < 0 : dif_mm > 0;
 
-  const advertencias: string[] = [
-    'El panel de clima calcula la ETP con Hargreaves (FAO-56 ec. 52), que sólo necesita ' +
-    'temperaturas, y la serie diaria trae Penman-Monteith, que usa además viento, humedad y ' +
-    'radiación. FAO-56 presenta la 52 como alternativa cuando faltan esos datos, no como ' +
-    'equivalente, y pide verificarla contra Penman-Monteith en cada región nueva. Esto es esa ' +
-    'verificación, para este punto.',
-  ];
+  const advertencias: Aviso[] = [{ clave: AVISOS.lasDosEtp }];
   if (Math.abs(dif_pct) > 15) {
-    advertencias.push(
-      `Las dos ETP difieren ${Math.abs(Math.round(dif_pct))} %. El balance de esta pantalla usa la ` +
-      'de la serie diaria, que es la que tiene las cuatro variables; el déficit del panel de clima ' +
-      'sale de la otra, y por eso los dos números no van a coincidir.',
-    );
+    advertencias.push({
+      clave: AVISOS.etpDifieren,
+      datos: { pct: Math.abs(Math.round(dif_pct)) },
+    });
   }
 
   return { hargreaves_mm, penman_mm, dif_mm, dif_pct, cociente: hargreaves_mm / penman_mm, sesgo_esperado, coincide, advertencias };
@@ -1115,7 +1266,7 @@ export interface ContrastePrecip {
   cociente:        number;
   /** La climatología está anclada a pluviómetros (CHIRPS o una estación cargada). */
   calibrada:       boolean;
-  advertencias:    string[];
+  advertencias:    Aviso[];
 }
 
 /** Arriba de esto las dos lluvias dejan de ser «la misma con ruido». */
@@ -1167,37 +1318,26 @@ export function contrastarPrecip(
   const dif_mm  = serie_mm - climatologia_mm;
   const dif_pct = (dif_mm / climatologia_mm) * 100;
 
-  const advertencias: string[] = [
-    'El panel de clima trae la lluvia de una climatología mensual' +
-    (calibrada ? ' calibrada con pluviómetros' : ' sin calibrar') +
-    ', y este balance corre sobre la serie diaria del reanálisis. Son dos fuentes ' +
-    'distintas para el mismo punto: que no coincidan es lo esperable; cuánto y para ' +
-    'qué lado es el dato.',
+  // Dos oraciones enteras y no una con un fragmento pegado en el medio. El
+  // fragmento —«calibrada con pluviómetros» contra «sin calibrar»— no es una
+  // clave: en portugués la concordancia cae en otro lugar de la oración.
+  const advertencias: Aviso[] = [
+    { clave: calibrada ? AVISOS.dosLluviasCalibrada : AVISOS.dosLluviasSinCalibrar },
   ];
 
   if (Math.abs(dif_pct) > DIF_PRECIP_SIGNIFICATIVA_PCT) {
-    advertencias.push(
-      `Las dos lluvias difieren ${Math.abs(Math.round(dif_pct))} % (${Math.round(climatologia_mm)} mm ` +
-      `contra ${Math.round(serie_mm)} mm). No es un redondeo: la aridez, la receptividad, el ` +
-      'escurrimiento y la captación se calculan con la primera, y el período de crecimiento y ' +
-      'las lluvias dependientes de esta pantalla, con la segunda.',
-    );
-    advertencias.push(
-      calibrada
-        ? 'Para el total anual pesa más la climatología: está anclada a pluviómetros, y el ' +
-          'reanálisis no asimila observaciones de lluvia —su precipitación sale del pronóstico ' +
-          'del modelo—. La serie diaria sigue siendo la que vale para lo que la climatología no ' +
-          'tiene: la variabilidad entre años, las rachas secas y las tormentas de diseño.'
-        : 'Ninguna de las dos está anclada a pluviómetros acá, así que la diferencia no tiene un ' +
-          'lado preferido. Cargá el total de una estación cercana y la app recalibra la ' +
-          'climatología con ese número.',
-    );
-    advertencias.push(
-      'Mientras tanto, de qué lado conviene equivocarse depende de qué se esté dimensionando: ' +
-      'para saber si el agua ALCANZA —reserva, receptividad, riego— la hipótesis prudente es la ' +
-      'lluvia menor; para dimensionar lo que tiene que AGUANTAR el agua —vertedero, alcantarilla, ' +
-      'desagües— es la mayor.',
-    );
+    advertencias.push({
+      clave: AVISOS.lluviasDifieren,
+      datos: {
+        pct:          Math.abs(Math.round(dif_pct)),
+        climatologia: Math.round(climatologia_mm),
+        serie:        Math.round(serie_mm),
+      },
+    });
+    advertencias.push({
+      clave: calibrada ? AVISOS.pesaLaClimatologia : AVISOS.ningunaAnclada,
+    });
+    advertencias.push({ clave: AVISOS.deQueLadoEquivocarse });
   }
 
   return {
@@ -1221,7 +1361,4 @@ export function contrastarPrecip(
  * antes de llegar a la capacidad. Pasar este excedente a recarga sin repartirlo
  * sería exactamente el error que el modelo mensual habilita y nadie ve.
  */
-export const EXCEDENTE_NO_ES_RECARGA =
-  'El excedente es agua que el suelo ya no retiene, no agua que llegó a la napa ni al arroyo. ' +
-  'El reparto entre escorrentía y percolación lo decide la infiltración y la pendiente, y lo ' +
-  'calculan los motores de escorrentía de la app, con paso de tormenta y no mensual.';
+export const EXCEDENTE_NO_ES_RECARGA: Aviso = { clave: AVISOS.excedenteNoEsRecarga };

@@ -42,9 +42,14 @@
  *   (`lib/koppenBeck.ts`). `BalanceHidricoBloque` queda adentro y en
  *   castellano: son 336 palabras más 1.181 de `lib/balanceHidrico.ts`, y es
  *   la rebanada que sigue.
+ * - **El balance hídrico del suelo** (fase 2d-2): el bloque que se dibuja
+ *   adentro del panel de clima —el déficit y el excedente año por año, la
+ *   forma del año promedio, el período de crecimiento, la lluvia con chance
+ *   de ocurrencia, las dos reglas publicadas y el agua útil del suelo— y,
+ *   con él, **las veintiséis oraciones que escribe su motor**.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 22.395
- * palabras en 129 archivos— sale en castellano por el fallback de `t()`, sin
+ * Lo que falta —el resto de los paneles, el informe y la guía: 22.059
+ * palabras en 128 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse.
  *
  * ## Las tablas que son dato y rótulo a la vez
@@ -66,6 +71,27 @@
  * sería mentira: no falta, está en otro idioma— y saldría dimensionada con
  * la banda del medio. Y `factorEvaporacionEspejo`, que pregunta
  * `=== 'Húmedo'`, se volvería `false` sin avisar nada.
+ *
+ * ## Lo que escribe un motor
+ *
+ * La 2d-2 fue la primera rebanada que tuvo que traducir **prosa escrita por un
+ * motor**, y eso no se resuelve con `t()` solo. Un motor que devuelve
+ * `'Las dos lluvias difieren 59 %'` no tiene clave: la oración sale armada con
+ * el número adentro y cambia con cada predio.
+ *
+ * La regla que quedó: **el motor no termina la oración**. Devuelve un aviso
+ * —plantilla castellana más valores— y la pantalla lo cierra con
+ * `traducirAviso`. El castellano no se mueve: sale de interpolar la misma
+ * plantilla, que es lo que `t()` hace cuando no hay traducción.
+ *
+ * Y adentro de un aviso hay tres clases de valor: **números**, que pasan;
+ * **citas**, que no se traducen nunca porque una cita traducida deja de poder
+ * buscarse; y **rótulos**, que sí. Por eso `datos` y `rotulos` son dos campos.
+ * El modo de falla propio de esto es nuevo y no lo ve el guardia: si la
+ * plantilla dice `{ciclos}` y el motor no manda `ciclos`, la pantalla imprime
+ * `{ciclos}` tal cual. Lo mira
+ * `tests/unit/clima/balanceIdioma.test.ts`, que además exige que los avisos
+ * declarados y los alcanzables sean los mismos.
  *
  * ## Lo que el guardia aprendió en la 2c
  *
@@ -114,4 +140,37 @@ export const CATALOGOS: Partial<Record<Locale, Catalogo>> = { pt };
 /** La función `t` de una pantalla. Para castellano no toca ningún catálogo. */
 export function textos(locale: Locale = DEFAULT_LOCALE): Traductor {
   return traductor(locale, CATALOGOS);
+}
+
+/**
+ * Un aviso de un motor: la plantilla en castellano más sus valores.
+ *
+ * El tipo está escrito por su forma y no importado del motor a propósito:
+ * este módulo no tiene por qué conocer el balance hídrico, y el motor no
+ * tiene por qué conocer el catálogo. `Aviso` de `lib/balanceHidrico.ts`
+ * calza con esta forma, y el que venga después también.
+ */
+export interface AvisoTraducible {
+  clave:    string;
+  datos?:   Readonly<Record<string, string | number>>;
+  rotulos?: Readonly<Record<string, string>>;
+}
+
+/**
+ * Cierra un aviso en el idioma de `t`.
+ *
+ * La diferencia entre los dos campos es toda la gracia: `datos` son números y
+ * citas y pasan tal cual —una cita traducida deja de poder buscarse—, y
+ * `rotulos` son texto de pantalla metido adentro de la oración, así que
+ * vuelven a pasar por el traductor.
+ *
+ * Vive acá y no en el componente porque hay un test que lo mira: con una copia
+ * en la pantalla y otra en el test, un error en la de la pantalla no lo acusa
+ * nadie.
+ */
+export function traducirAviso(t: Traductor, a: AvisoTraducible): string {
+  const rotulos = Object.fromEntries(
+    Object.entries(a.rotulos ?? {}).map(([k, v]) => [k, t(v)]),
+  );
+  return t(a.clave, { ...a.datos, ...rotulos });
 }
