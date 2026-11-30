@@ -132,12 +132,13 @@ nunca. Un medidor no puede distinguir un rótulo del nombre de un pueblo, así
 que no se cuentan, y eso queda escrito al lado del código que no los cuenta.
 
 Que era un piso quedó **demostrado al traducir**, y no hubo que discutirlo: la
-2d-1 llevó el total de 26.835 a **27.062 sin agregar una sola pantalla**. Lo
-único que hizo fue juntar fragmentos en oraciones enteras —«Afinada a » más
-un número más « mm/año» pasa a ser una oración con una marca adentro—, y un
-fragmento no se cuenta como prosa aunque haya que traducirlo. Traducir un
-panel **sube** el corpus medido, porque recupera lo que el medidor no podía
-ver.
+2d-1 llevó el total de 26.835 a **27.062 sin agregar una sola pantalla**, y la
+2d-2 lo llevó a **27.485**. Lo único que hacen es juntar fragmentos en
+oraciones enteras —«Afinada a » más un número más « mm/año» pasa a ser una
+oración con una marca adentro—, y un fragmento no se cuenta como prosa aunque
+haya que traducirlo. Traducir un panel **sube** el corpus medido, porque
+recupera lo que el medidor no podía ver. La 2d-2 recuperó **423 palabras** de
+un bloque que medía 336: más de las que el medidor creía que había en total.
 
 **Y la cáscara no incluye `lib/`.** El medidor recorre `components/`, `app/` y
 `hooks/`, que es la definición de cáscara de este plan; los motores son el
@@ -626,23 +627,88 @@ viven en `lib/` y son de otra fase.
 Hecho hasta acá: **878 entradas de catálogo, 5.122 palabras de castellano**,
 sobre 23 archivos y 17 bloques de constantes.
 
-#### 2d-2 · Lo que falta de la fase 2
+#### 2d-2 · El balance hídrico del suelo · **hecho**
 
-**22.395 palabras en 129 archivos.** Es el trabajo que hace que prender la
+El bloque que se dibuja adentro del panel de clima: el déficit y el excedente
+año por año contra el año promedio, la forma del año, el período de
+crecimiento con los dos criterios de FAO, la lluvia con chance de ocurrencia,
+las dos reglas publicadas de agotamiento y el agua útil del suelo.
+
+**Lo que esta rebanada agrega al patrón: un motor no escribe oraciones.** Es
+la primera pantalla que dibuja prosa que escribe un motor, y eso no se
+resuelve con `t()`. Un motor que devuelve «Las dos lluvias difieren 59 % (595
+mm contra 943 mm)» **no se puede traducir**: la oración sale armada con los
+números adentro, así que no hay clave estable que buscar en el catálogo.
+
+Las dos salidas fáciles son peores. Pasarle un traductor al motor lo vuelve
+impuro y hace que el resultado dependa del idioma de la pantalla, que es
+justo lo que no puede pasar con algo que se guarda en un proyecto. Y partir la
+oración en pedazos deja fragmentos, que no se traducen: en otro idioma la
+concordancia cae en otro lugar de la frase.
+
+La salida es que **el motor no termine la oración**. `lib/balanceHidrico.ts`
+devuelve un `Aviso` —la plantilla en castellano, que es la clave, más los
+valores— y la pantalla la cierra con `traducirAviso`. **El castellano no se
+movió ni una letra**: sale de interpolar la misma plantilla, que es lo que
+`t()` hace cuando no encuentra traducción, y hay un test que lo compara contra
+las oraciones que la pantalla imprimía antes.
+
+**Y adentro de un aviso hay tres clases de valor.** Los **números** pasan tal
+cual. Las **citas** —«FAO Soils Bulletin 52, §A.1.1»— tampoco se traducen,
+nunca, porque una cita traducida deja de poder buscarse. Los **rótulos** —el
+nombre de un mes— sí. Por eso `datos` y `rotulos` son dos campos y no uno: es
+la distinción de la 2d-1 —dato contra rótulo— metida adentro de una sola
+oración.
+
+**Un modo de falla nuevo, que el guardia no ve.** Si la plantilla dice
+`{ciclos}` y el motor no manda `ciclos`, la pantalla imprime `{ciclos}` tal
+cual. El guardia compara las marcas del castellano con las del portugués, que
+es otra cosa: las dos pueden coincidir y faltar el dato igual.
+`tests/unit/clima/balanceIdioma.test.ts` lo mira, y además exige que los
+avisos **declarados** y los **alcanzables** sean exactamente los mismos: una
+plantilla declarada y nunca devuelta es prosa traducida que se paga y no se
+usa. Diez tests, las ocho redes probadas inyectando el defecto una por una.
+
+**Y un límite del guardia, que vale escribir.** Los doce meses enteros
+(«enero», «febrero») **no se pueden declarar** como bloque: son una palabra en
+minúscula y sin acento, y para el filtro de prosa del guardia eso es
+indistinguible de un `id`. Los abreviados de la 2d-1 («Ene», «Feb») pasaban
+porque van con mayúscula. La regla general: **cuando el guardia no puede ver
+un rótulo, hay que nombrarlo en un test.**
+
+**Dos cosas cambiaron en la pantalla, y las dos se declaran.** Tres párrafos
+mezclaban dos marcados distintos adentro de la misma oración —`<span
+className="font-mono">` en los números y `<b>` en el remate—, y una oración
+traducida tiene un solo énfasis: esos números ahora salen en negrita
+monoespaciada. No se perdió ninguno. Y «Faltan 1 año», que era un plural
+armado con una concatenación, pasó a ser «Falta un año»: dos oraciones
+enteras en vez de una con un pedazo pegado. **Ningún número impreso cambió.**
+
+El catálogo portugués quedó en **975 entradas, 6.955 palabras, 105 kB**, sobre
+24 archivos y 27 bloques de constantes.
+
+#### 2d-3 · Lo que falta de la fase 2
+
+**22.059 palabras en 128 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
-Lo primero, por estar adentro de una pantalla que ya habla portugués:
-`BalanceHidricoBloque.tsx` (336) más `lib/balanceHidrico.ts` (1.181), que se
-dibuja en medio del panel de clima.
-
-Después, los renglones de arriba: `CutFillPanel.tsx` 1.409, `app/api/` 1.205,
+Los renglones de arriba: `CutFillPanel.tsx` 1.409, `app/api/` 1.205,
 `ContextoPanel.tsx` 1.118, `CorteDeForrajeBloque.tsx` 932,
 `PastoreoPanel.tsx` 718, `ReservaPredioPanel.tsx` 686,
 `RepresaCriteriosBloque.tsx` 675. Y las libs que escriben texto de pantalla y
 no entran en la cuenta de la cáscara: `lib/saludCalculo.ts` 2.342 —el texto de
 cada observación, cuyo marco ya habla portugués— y `lib/planilla.ts` 2.025.
+Las dos son prosa de motor y ya tienen patrón: el `Aviso` de la 2d-2.
 `InformeView.tsx` (1.647) y `app/guia/` (921) son fase 3.
+
+**Y una deuda que dejó de ser teórica.** El catálogo portugués pasó los 100
+kB (105.477 bytes), y `lib/textos/index.ts` lo importa de forma **estática**:
+viaja en el bundle de toda pantalla traducida, esté la bandera prendida o no.
+Medido en el build de esta rebanada: un chunk de cliente de **94 kB** con el
+portugués adentro, que hoy bajan todos los que abren `/mapa`. Partirlo por idioma con `import()` era «para cuando pase los 100 kB» y ya
+pasó. No entra en una rebanada de traducción: cambia `textos()` de síncrona a
+asíncrona y eso se propaga a todos los `useTextos`.
 
 **Lo que no se traduce, y no es un olvido:** `/terminos`, `/privacidad` y
 `/arrepentimiento` son el contrato bajo la ley argentina (Ley 24.240,
@@ -703,13 +769,14 @@ el portugués.
    idioma. Pasar 1,3 millones de caracteres de contenido con fuentes por una
    máquina y publicarlo sin revisión es, en este producto, el peor negocio
    posible.
-4. **La plata.** 218.000 palabras por idioma si se hiciera todo; **27.062 por
-   idioma** para tener la app usable —**81.186 para los tres**: ver la
-   corrección del §3, que corrige también los 70.600, los 47.800 y los 80.505
-   que dijo este renglón antes—; ~179.000 para las tres fases traducibles
-   completas en un idioma. De esas 27.062 ya están hechas **5.122 en
-   portugués** —878 entradas de catálogo: el camino de la cuenta, el marco del
-   mapa, el panel de capas y el clima—, y quedan **22.395**.
+4. **La plata.** 218.000 palabras por idioma si se hiciera todo; **27.485 por
+   idioma** para tener la app usable —**82.455 para los tres**: ver la
+   corrección del §3, que corrige también los 70.600, los 47.800, los 80.505 y
+   los 81.186 que dijo este renglón antes—; ~179.000 para las tres fases
+   traducibles completas en un idioma. De esas 27.485 ya están hechas **6.955
+   en portugués** —975 entradas de catálogo: el camino de la cuenta, el marco
+   del mapa, el panel de capas, el clima y el balance hídrico—, y quedan
+   **22.059**.
 5. **Si los ocho nombres de la Escala se traducen.** Hoy no: se escriben como
    nombre de carpeta del proyecto y salen en el DXF. El precio es una costura
    visible —el riel dice «3 · Água», la carpeta «3 · Agua»—. Ahora que las
