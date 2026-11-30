@@ -197,7 +197,9 @@ describe('los avisos del motor del balance', () => {
     const corte = r.advertencias.find(a => a.rotulos && 'mes' in a.rotulos)!;
     expect(r.mesInicio, 'el año no arranca en enero').not.toBe(0);
     // El mes está en castellano en el aviso y en portugués en la pantalla.
-    const mes = corte.rotulos!.mes!;
+    // El rotulo puede ser uno o varios desde que el alero manda listas de
+    // meses; aca es uno, y el test lo fija.
+    const mes = corte.rotulos!.mes! as string;
     expect(MESES_CORTOS).toContain(mes);
     expect(enPt(corte)).toContain(pt(mes));
     expect(enPt(corte)).not.toContain(mes);

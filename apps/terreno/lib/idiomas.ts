@@ -50,40 +50,61 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  *   primera rebanada que traduce prosa de un motor, y de ahí sale la regla de
  *   que **el motor no termina la oración**: devuelve la plantilla y los
  *   valores, y la pantalla la cierra. Ver `lib/balanceHidrico.ts`.
+ * - **El sol** —el recurso solar del predio y el control solar de sus
+ *   aberturas— con las quince oraciones del motor del alero, los nombres de
+ *   la rosa de dieciséis puntas y las seis maneras de nombrar un solsticio.
+ *   Ver `lib/alero.ts` y `lib/estaciones.ts`.
  *
- * Son 975 entradas de catálogo, 6.955 palabras de castellano, sobre 24
- * archivos y 27 bloques de constantes declarados en
+ * Son 1.098 entradas de catálogo, 8.423 palabras de castellano, sobre 39
+ * archivos y 41 bloques de constantes declarados en
  * `tests/unit/estetica/textos.test.ts`. (Ese renglón decía 17 bloques y
- * estaba mal: eran 24 antes de esta rebanada. El error se arrastraba desde
- * la 2c, que dijo 6 donde había 13.)
+ * estaba mal: eran 24 antes de la 2d-2. El error se arrastraba desde la 2c,
+ * que dijo 6 donde había 13.)
  *
  * Sin traducir todavía: el resto de los paneles, el informe y la guía.
- * Medidos: **22.059 palabras en 128 archivos**, de una cáscara de 27.485.
+ * Medidos: **28.422 palabras en 126 archivos**, de una cáscara de 34.690.
  *
- * Ese número se midió cuatro veces y cambió las cuatro —~8.600, 23.537,
- * 15.925 y 26.835—, dos veces para abajo y dos para arriba, y la historia
- * está en el §3 de `_research/PLAN_IDIOMAS_ACEQUIA.md` porque de ahí sale el
- * presupuesto. La cuarta es la primera que cuenta la prosa larga de JSX, que
- * son justo las oraciones más caras: las notas de método y las citas de
- * fuente, que el formateador parte en varias líneas.
+ * Ese número se midió cinco veces y cambió las cinco —~8.600, 23.537, 15.925,
+ * 26.835 y 34.625—, y la historia está en el §3 de
+ * `_research/PLAN_IDIOMAS_ACEQUIA.md` porque de ahí sale el presupuesto.
  *
- * Y que era un piso quedó demostrado al traducir, dos veces: la 2d-1 subió el
- * total de 26.835 a 27.062 y la 2d-2 lo subió a 27.485, **sin agregar una sola
- * pantalla**. Lo que hacen es juntar fragmentos en oraciones enteras —«Afinada
- * a » más un número más « mm/año» pasa a ser una oración con una marca—, y
- * un fragmento no se cuenta como prosa aunque haya que traducirlo. El medidor
- * cuenta lo que un traductor toca, y los fragmentos los ve de menos.
+ * **La quinta corrección es la grande y la más vergonzosa: el 26 %.** El
+ * medidor extraía el texto JSX con `>([^<>{}]{4,}?)<`, y esa clase negada
+ * descarta el nodo entero si tiene una interpolación adentro. Estaba escrito
+ * como límite conocido, en la lista de «lo que sigue sin contarse a
+ * propósito», y ahí estuvo el error: no era una palabra suelta, eran **7.133
+ * palabras**. En un panel que dice «son {n} personas, el {p} % de las {m} que
+ * viven ahí» no hay *ninguna* oración sin marca, así que de
+ * `ContextoPanel.tsx` veía 1.118 palabras donde hay 2.499.
  *
- * El catálogo portugués pasó los **100 kB** en esta rebanada (105.477 bytes),
- * y `lib/textos/index.ts` lo importa de forma estática: viaja en el bundle de
+ * Y peor: **el error se curaba solo al traducir, y eso lo escondió dos
+ * veces.** Una oración partida en nodos JSX con un `{dato}` en el medio es
+ * invisible; la misma oración vuelta `t('… {dato} …')` es un literal, y los
+ * literales sí se contaban. Así que cada rebanada traducida «subía» el total
+ * —la 2d-1 de 26.835 a 27.062, la 2d-2 a 27.485— y eso se leyó como que
+ * traducir recuperaba prosa que el medidor no veía. La dirección era correcta
+ * y la explicación no: no subía el piso, se curaba la ceguera, y sólo en los
+ * archivos tocados. El control es limpio: con el patrón nuevo, los cuatro
+ * archivos ya traducidos miden +0, +0, +3 y +4, y los 128 que faltaban,
+ * +7.133.
+ *
+ * Lo que sí agrega palabras de verdad es partir un condicional en dos
+ * oraciones enteras —«Falta un año» y «Faltan {n} años» donde había una con
+ * un pedazo pegado—, y se mide: la 2d-3 llevó la cáscara de 34.625 a 34.690,
+ * sesenta y cinco palabras, que es el orden correcto para una rebanada.
+ *
+ * El catálogo portugués pasó los **125 kB** (125.619 bytes), y
+ * `lib/textos/index.ts` lo importa de forma estática: viaja en el bundle de
  * toda pantalla traducida, esté la bandera prendida o no. Medido en el build:
- * un chunk de cliente de **94 kB** con el portugués adentro, que hoy bajan
- * todos. Partirlo por idioma con `import()` dejó de ser una idea para más
+ * el chunk de cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112 kB**
+ * en la 2d-3 (111.623 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
+ * `/mapa`. Dieciocho kilobytes por rebanada, y faltan veintiocho mil
+ * palabras: partirlo por idioma con `import()` dejó de ser una idea para más
  * adelante.
  *
  * Hasta que eso esté, prender la bandera daría un mapa con el marco, el
- * panel de capas y el clima entero —balance hídrico incluido— en portugués, y
- * los otros análisis en castellano.
+ * panel de capas, el clima entero —balance hídrico incluido— y el sol en
+ * portugués, y los otros análisis en castellano.
  *
  * Los textos legales —`/terminos`, `/privacidad`, `/arrepentimiento`— **no se
  * traducen y no es un olvido**: son el contrato bajo la ley argentina

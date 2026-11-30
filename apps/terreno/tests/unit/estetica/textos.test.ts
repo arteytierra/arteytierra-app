@@ -78,6 +78,9 @@ const TRADUCIDOS = [
   'components/SaludCalculo.tsx',
   // 2d-2 · el balance hídrico, que se dibuja adentro del panel de clima.
   'components/BalanceHidricoBloque.tsx',
+  // 2d-3 · el sol: el recurso y el control solar de las aberturas.
+  'components/SolarPanel.tsx',
+  'components/AleroBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -138,6 +141,29 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/balanceHidrico.ts',        nombre: 'AVISOS' },
   { rel: 'lib/balanceHidrico.ts',        nombre: 'REGIMENES_HUMEDAD' },
   { rel: 'lib/balanceHidrico.ts',        nombre: 'NIVELES_LLUVIA' },
+  // 2d-3 · el sol. `AVISOS` de `alero.ts` son plantillas, como las del
+  // balance; el resto son tablas de rótulos.
+  { rel: 'lib/alero.ts',                 nombre: 'AVISOS' },
+  { rel: 'lib/alero.ts',                 nombre: 'NOMBRE_ORIENTACION' },
+  { rel: 'lib/solar.ts',                 nombre: 'POTENCIAL' },
+  { rel: 'lib/solar.ts',                 nombre: 'DESCRIPCION' },
+  { rel: 'lib/solar.ts',                 nombre: 'USOS' },
+  { rel: 'lib/solar.ts',                 nombre: 'HACIA_EL_ECUADOR' },
+  // Las seis oraciones del solsticio y los cuatro rótulos cortos. Hasta la
+  // 2d-3 se armaban con una concatenación, así que **la clave no existía
+  // hasta que el código corría**: el catálogo tenía las tres del hemisferio
+  // sur —las que alguien vio en pantalla— y el guardia no podía pedir las
+  // otras tres porque no había dónde leerlas. En Manaos y en Ciudad de
+  // México el rótulo del arco solar salía en castellano, con los tests en
+  // verde. Declaradas, esto no puede volver a pasar.
+  { rel: 'lib/estaciones.ts',            nombre: 'SOLSTICIOS' },
+  { rel: 'lib/estaciones.ts',            nombre: 'EQUINOCCIOS' },
+  { rel: 'lib/estaciones.ts',            nombre: 'EQUINOCCIO_CORTO' },
+  { rel: 'lib/estaciones.ts',            nombre: 'SOLSTICIOS_CORTO' },
+  { rel: 'lib/estaciones.ts',            nombre: 'ETIQUETAS_TRIMESTRE' },
+  { rel: 'lib/estaciones.ts',            nombre: 'NOMBRES_SUR' },
+  { rel: 'lib/estaciones.ts',            nombre: 'NOMBRES_NORTE' },
+  { rel: 'lib/estaciones.ts',            nombre: 'NOMBRES_TROPICO' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y
@@ -206,6 +232,29 @@ const IGUALES_A_PROPOSITO = new Set([
   // preposición y «excedente». El de al lado sí cambia —el déficit hídrico
   // en portugués se publica como «deficiência»— y por eso no está acá.
   '{mm} mm de excedente',
+  // 2d-3 · el sol. Cinco puntas de la rosa portuguesa se escriben igual que
+  // en castellano —las que no llevan «leste» ni «sul» adentro— y las otras
+  // once cambian, «Estenordeste» a «Lés-nordeste» la primera. Que coincidan
+  // es un accidente de las dos lenguas, no una falta de traducción.
+  'Norte',
+  'norte',
+  'Sudeste',
+  'Sudoeste',
+  'Oeste',
+  'Noroeste',
+  // «Primavera» y el trimestre de junio a agosto, por lo mismo.
+  'Primavera',
+  'Jun · Jul · Ago',
+  'Jun–Ago',
+  // Rótulos cortos y plantillas donde lo único castellano era la marca o una
+  // abreviatura que en portugués se escribe igual.
+  'Potencial solar: {nivel}',
+  'Horas de luz máx.',
+  'Horas de luz mín.',
+  'Hs luz',
+  '{mes}: {horas} h',
+  'corte {grados}°',
+  'decide {mes} {hora}',
 ]);
 
 /**

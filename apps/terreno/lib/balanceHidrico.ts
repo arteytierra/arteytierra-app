@@ -208,7 +208,7 @@
  * de `tests/unit/estetica/textos.test.ts`.
  */
 
-import { interpolar } from '@arteytierra/i18n/catalogo';
+import { type Aviso } from './aviso';
 
 // ─── Fuentes, para que la pantalla las pueda citar sin repetirlas ─────────────
 
@@ -261,26 +261,12 @@ export const FUENTE_FAO25 =
  * deja de poder buscarse; y **rótulos**, que sí. Sólo los de `rotulos` pasan
  * por el traductor.
  */
-export interface Aviso {
-  /** El castellano con marcas `{asi}`. Es la clave del catálogo. */
-  clave:    string;
-  /** Números y citas: van tal cual. */
-  datos?:   Readonly<Record<string, string | number>>;
-  /** Texto de pantalla metido adentro de la oración: se traduce en el borde. */
-  rotulos?: Readonly<Record<string, string>>;
-}
-
 /**
- * El aviso en castellano, que es lo que la pantalla imprimía antes.
- *
- * Existe por dos motivos y los dos importan. Uno: las pantallas que todavía no
- * hablan más de un idioma —el informe, las entregas de papel— no tienen por
- * qué enterarse de nada. Dos: es con lo que los tests comprueban que el
- * castellano no se movió ni una letra al volverse plantilla.
+ * El contrato vive en `lib/aviso.ts` desde que `alero.ts` lo estrenó también.
+ * Se re-exporta porque medio repo —la pantalla, los tests— lo importaba de
+ * acá, y porque este es el motor que lo necesitó primero.
  */
-export function textoDeAviso(a: Aviso): string {
-  return interpolar(a.clave, { ...a.datos, ...a.rotulos });
-}
+export { textoDeAviso, type Aviso } from './aviso';
 
 /**
  * Las plantillas, todas juntas y afuera del cálculo.

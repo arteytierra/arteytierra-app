@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso, type Aviso } from '@/lib/aviso';
 import {
   ADAPTATIVO_CONSTANTE_C,
   ADAPTATIVO_PENDIENTE,
   BANDA_80_C,
   INCLINACION_MIN_LLUVIA,
   ORIENTACIONES,
+  AVISOS_DECLARADOS,
   aleroDeUnaPared,
   aleroPorOrientacion,
   anchoAleta,
@@ -114,6 +116,12 @@ const BAR_TMEAN = [15.0, 14.6, 12.3, 8.7, 5.3, 2.9, 2.4, 3.6, 6.1, 9.3, 11.8, 13
 const BAR_TMAX = [22.6, 22.1, 19.3, 14.7, 10.2, 7.1, 6.8, 8.6, 11.8, 15.6, 18.7, 21.2];
 
 // ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * El castellano de una tanda de avisos, que es lo que la pantalla imprimía
+ * antes de que el motor devolviera plantillas. Ver `lib/aviso.ts`.
+ */
+const prosa = (xs: readonly Aviso[]) => xs.map(textoDeAviso).join(' ');
 
 describe('los dos ángulos de sombra (CBD-59)', () => {
   it('con el sol en el eje de la pared el VSA ES la elevación', () => {
@@ -283,7 +291,7 @@ describe('la pared al este y al oeste no se arregla con un alero', () => {
     const oeste = aleroDeUnaPared(-34.6, -58.5, 270, 1.5, { meses: p.indices, meridiano: -45 })!;
     expect(oeste.pf).toBeGreaterThan(1);
     expect(oeste.mas_profundo_que_alto).toBe(true);
-    expect(oeste.advertencias.some(a => a.includes('celosías'))).toBe(true);
+    expect(prosa(oeste.advertencias)).toContain('celosías');
   });
 
   it('la tabla trae las dieciséis orientaciones y ninguna se repite', () => {
@@ -311,7 +319,7 @@ describe('el período sobrecalentado sale del clima, no del solsticio', () => {
     const p = periodoSobrecalentado(BAR_TMEAN, BAR_TMAX)!;
     expect(p.indices).toHaveLength(0);
     expect(p.mes_pico).toBeNull();
-    expect(p.advertencias.some(a => a.includes('sol de invierno'))).toBe(true);
+    expect(prosa(p.advertencias)).toContain('sol de invierno');
   });
 
   it('el umbral es la banda del 80 % centrada en Tcomf, y se puede recalcular a mano', () => {
@@ -335,7 +343,7 @@ describe('el período sobrecalentado sale del clima, no del solsticio', () => {
   it('avisa cuando la media mensual se sale del rango calibrado', () => {
     const frio = BAR_TMEAN.map(t => t - 10);
     const p = periodoSobrecalentado(frio, BAR_TMAX)!;
-    expect(p.advertencias.some(a => a.includes('calibrado'))).toBe(true);
+    expect(prosa(p.advertencias)).toContain('calibrado');
   });
 
   it('una serie incompleta devuelve null en vez de un período inventado', () => {
@@ -391,7 +399,7 @@ describe('la simetría del alero contra la asimetría del clima', () => {
     expect(c.gemelo).toBe(gemeloSolar(c.mes));
     expect(c.gemelo_sobrecalentado).toBe(false);
     expect(c.dif_c).toBeGreaterThan(2);
-    expect(c.nota).toContain('el alero no puede distinguir');
+    expect(textoDeAviso(c.nota)).toContain('el alero no puede distinguir');
   });
 
   it('Y LA RAZÓN ES EXACTA: DOS DÍAS ESPEJADOS TIENEN EL MISMO SOL', () => {
@@ -412,7 +420,7 @@ describe('la simetría del alero contra la asimetría del clima', () => {
   it('el costo publica la FECHA del gemelo y no sólo el mes', () => {
     const c = costoDeLaSimetria(periodoSobrecalentado(BA_TMEAN, BA_TMAX)!)!;
     expect(c.gemelo_fecha).toMatch(/^\d{1,2} de [a-zé]+$/);
-    expect(c.nota).toContain(c.gemelo_fecha);
+    expect(textoDeAviso(c.nota)).toContain(c.gemelo_fecha);
   });
 
   it('donde los doce meses piden sombra el problema no existe, y se dice', () => {
@@ -507,7 +515,7 @@ describe('el instante crítico y el sol rasante', () => {
     expect(Math.abs(a.critico.hsa)).toBeGreaterThan(50);
     expect(a.decidido_al_mediodia).toBe(false);
     expect(hhmm(a.critico.hora_reloj)).toBe('16:00');
-    expect(a.advertencias.some(x => x.includes('no lo decide el mediodía'))).toBe(true);
+    expect(prosa(a.advertencias)).toContain('no lo decide el mediodía');
   });
 
   it('EN BOGOTÁ LA PARED DEL SUR PIDE MÁS ALERO QUE LA DEL NORTE', () => {
@@ -569,7 +577,7 @@ describe('qué hace el alero que ya está construido', () => {
     const pedido = aleroDeUnaPared(-34.6, -58.5, 0, 1.5, opc)!;
     const d = desempenoAlero(-34.6, -58.5, 0, 1.5, pedido.profundidad_m / 2, opc)!;
     expect(Math.abs(d.sombra_pesada_pct - d.sombra_media_pct)).toBeGreaterThan(1);
-    expect(d.nota).toContain('sol rasante');
+    expect(textoDeAviso(d.nota)).toContain('sol rasante');
   });
 });
 
@@ -614,7 +622,7 @@ describe('la inclinación del panel: lo que había no tenía fuente', () => {
     const beek = inclinacionPanel(50.92)!;
     expect(Math.abs(calgary.grados - beek.grados)).toBeLessThan(0.5);
     expect(Math.abs(45 - 34)).toBe(11);
-    expect(calgary.advertencias.some(a => a.includes('Calgary'))).toBe(true);
+    expect(prosa(calgary.advertencias)).toContain('Calgary');
   });
 
   it('en los trópicos el óptimo es casi plano y se levanta para que lo lave la lluvia', () => {
@@ -622,7 +630,7 @@ describe('la inclinación del panel: lo que había no tenía fuente', () => {
     expect(bogota.grados_crudos).toBeLessThan(INCLINACION_MIN_LLUVIA);
     expect(bogota.grados).toBe(INCLINACION_MIN_LLUVIA);
     expect(bogota.piso_de_lluvia).toBe(true);
-    expect(bogota.advertencias.some(a => a.includes('lluvia'))).toBe(true);
+    expect(prosa(bogota.advertencias)).toContain('lluvia');
     // PVWatts publica 5° para Bogotá: el óptimo crudo va en la misma dirección.
     expect(bogota.grados_crudos).toBeLessThan(15);
   });
@@ -671,7 +679,7 @@ describe('el control solar completo', () => {
 
   it('avisa del corrimiento del mediodía cuando pasa de media hora', () => {
     const c = controlSolar(-32.89, -68.85, BA_TMEAN, BA_TMAX, 1.5, { meridiano: -45 })!;
-    expect(c.advertencias.some(a => a.includes('mediodía solar'))).toBe(true);
+    expect(prosa(c.advertencias)).toContain('mediodía solar');
     expect(c.tabla.mediodia_reloj).toBe('13:35');
   });
 

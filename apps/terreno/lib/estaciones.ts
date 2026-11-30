@@ -37,9 +37,17 @@ export const ETIQUETAS_TRIMESTRE = [
   'Dic · Ene · Feb', 'Mar · Abr · May', 'Jun · Jul · Ago', 'Sep · Oct · Nov',
 ] as const;
 
-const NOMBRES_SUR     = ['Verano', 'Otoño', 'Invierno', 'Primavera'] as const;
-const NOMBRES_NORTE   = ['Invierno', 'Primavera', 'Verano', 'Otoño'] as const;
-const NOMBRES_TROPICO = ['Dic–Feb', 'Mar–May', 'Jun–Ago', 'Sep–Nov'] as const;
+// Las tres, en varias líneas y cerrando el `]` en la primera columna: así el
+// extractor del guardia de cobertura recorta cada tabla y no las tres juntas.
+const NOMBRES_SUR = [
+  'Verano', 'Otoño', 'Invierno', 'Primavera',
+] as const;
+const NOMBRES_NORTE = [
+  'Invierno', 'Primavera', 'Verano', 'Otoño',
+] as const;
+const NOMBRES_TROPICO = [
+  'Dic–Feb', 'Mar–May', 'Jun–Ago', 'Sep–Nov',
+] as const;
 
 /** Nombre de cada trimestre, en el orden de `MESES_POR_TRIMESTRE`. */
 export function nombresDeTemporada(lat: number | null | undefined): readonly string[] {
@@ -58,24 +66,85 @@ export function estacionDelMes(mesIdx: number, lat: number | null | undefined): 
 }
 
 /**
+ * Las seis maneras de nombrar un solsticio, una oración por línea.
+ *
+ * Antes se armaban con una concatenación —`Solsticio de ${corto.toLowerCase()}
+ * (${fecha})`— y eso hacía algo peor que quedar sin traducir: **la clave no
+ * existía hasta que el código corría**. El catálogo portugués tenía las tres
+ * del hemisferio sur, que son las que alguien vio en pantalla, y no las otras
+ * tres; el guardia no las podía pedir porque no había dónde leerlas, y los
+ * tests estaban en verde. Resultado: en Manaos y en Ciudad de México el
+ * rótulo del arco solar salía en castellano y nadie se iba a enterar.
+ *
+ * Declaradas, el guardia las ve y la red de alcanzabilidad exige que las seis
+ * estén y que las seis se usen. Es la regla de la 2d-2 —un motor no escribe
+ * oraciones, devuelve la plantilla— en su forma más simple: acá la plantilla
+ * no tiene ni una marca, así que es la oración entera.
+ */
+const SOLSTICIOS = {
+  veranoDic:   'Solsticio de verano (21 dic)',
+  inviernoDic: 'Solsticio de invierno (21 dic)',
+  veranoJun:   'Solsticio de verano (21 jun)',
+  inviernoJun: 'Solsticio de invierno (21 jun)',
+  tropicoDic:  'Solsticio de diciembre (21 dic)',
+  tropicoJun:  'Solsticio de junio (21 jun)',
+} as const;
+
+/**
+ * La tercera fecha del arco, que no es un solsticio y no depende del
+ * hemisferio: los dos equinoccios caen el mismo día en todo el planeta.
+ *
+ * Está acá y no en el panel porque estaba escrita **dos veces** —en
+ * `lib/arco_solar.ts`, que dibuja el arco, y en `SolarPanel.tsx`, que explica
+ * su leyenda— y porque el guardia de cobertura no puede exigir traducido un
+ * literal que vive adentro de un arreglo del componente: lo ve como texto
+ * suelto que no pasó por `t()`. Declarada, la pide igual que a las otras seis.
+ */
+export const EQUINOCCIOS = 'Equinoccios (21 mar / 23 sep)';
+
+/** Y su rótulo corto, el que va sobre el arco. */
+export const EQUINOCCIO_CORTO = 'Equinoccio';
+
+/** El rótulo corto: el que va sobre el arco, al lado del mediodía. */
+const SOLSTICIOS_CORTO = {
+  verano:    'Verano',
+  invierno:  'Invierno',
+  diciembre: 'Diciembre',
+  junio:     'Junio',
+} as const;
+
+/**
  * Cómo se llama cada solsticio. El del 21 de diciembre es de verano en el sur y
  * de invierno en el norte; el del 21 de junio, al revés. En el trópico son los
  * extremos del recorrido del sol y no estaciones, así que se nombran por su mes.
  *
  * Devuelve la etiqueta larga y la corta —la corta va sobre el mapa, al lado del
- * mediodía— para que las dos digan lo mismo.
+ * mediodía— para que las dos digan lo mismo. Las dos son castellano con marcas
+ * cero: se traducen en el borde, con `t()`, como cualquier rótulo.
  */
 export function nombreDelSolsticio(
   mes: 'diciembre' | 'junio',
   lat: number | null | undefined,
 ): { label: string; labelCorto: string } {
-  const fecha = mes === 'diciembre' ? '21 dic' : '21 jun';
+  const dic = mes === 'diciembre';
   const h = hemisferioDe(lat);
   if (h === 'tropico') {
-    const corto = mes === 'diciembre' ? 'Diciembre' : 'Junio';
-    return { label: `Solsticio de ${corto.toLowerCase()} (${fecha})`, labelCorto: corto };
+    return dic
+      ? { label: SOLSTICIOS.tropicoDic, labelCorto: SOLSTICIOS_CORTO.diciembre }
+      : { label: SOLSTICIOS.tropicoJun, labelCorto: SOLSTICIOS_CORTO.junio };
   }
-  const esVerano = (h === 'sur') === (mes === 'diciembre');
-  const corto = esVerano ? 'Verano' : 'Invierno';
-  return { label: `Solsticio de ${corto.toLowerCase()} (${fecha})`, labelCorto: corto };
+  if ((h === 'sur') === dic) {
+    return dic
+      ? { label: SOLSTICIOS.veranoDic, labelCorto: SOLSTICIOS_CORTO.verano }
+      : { label: SOLSTICIOS.veranoJun, labelCorto: SOLSTICIOS_CORTO.verano };
+  }
+  return dic
+    ? { label: SOLSTICIOS.inviernoDic, labelCorto: SOLSTICIOS_CORTO.invierno }
+    : { label: SOLSTICIOS.inviernoJun, labelCorto: SOLSTICIOS_CORTO.invierno };
 }
+
+/** Las seis oraciones, para que un test pueda exigirlas todas traducidas. */
+export const SOLSTICIOS_TODOS = Object.values(SOLSTICIOS);
+
+/** Los cuatro rótulos cortos, por el mismo motivo. */
+export const SOLSTICIOS_CORTOS_TODOS = Object.values(SOLSTICIOS_CORTO);

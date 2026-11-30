@@ -8,7 +8,9 @@
  * Azimut: atan2 desde norte, sentido horario (0=N, 90=E, 180=S, 270=O).
  */
 
-import { nombreDelSolsticio } from './estaciones';
+import {
+  EQUINOCCIOS, EQUINOCCIO_CORTO, nombreDelSolsticio,
+} from './estaciones';
 
 const DEG = Math.PI / 180;
 const RAD = 180 / Math.PI;
@@ -66,7 +68,7 @@ function fechasMeta(lat: number): Record<FechaArco, { doy: number; label: string
   const jun = nombreDelSolsticio('junio', lat);
   return {
     solsticio_verano:   { doy: 355, ...dic, color: '#FF5722' },
-    equinoccio:         { doy: 80,  label: 'Equinoccios (21 mar / 23 sep)', labelCorto: 'Equinoccio', color: '#43A047' },
+    equinoccio:         { doy: 80,  label: EQUINOCCIOS, labelCorto: EQUINOCCIO_CORTO, color: '#43A047' },
     solsticio_invierno: { doy: 172, ...jun, color: '#1E88E5' },
   };
 }

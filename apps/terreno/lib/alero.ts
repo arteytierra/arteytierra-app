@@ -125,6 +125,8 @@
  */
 
 import { declinacion, posicionSolar } from './arco_solar';
+import type { Aviso } from './aviso';
+import { AZIMUT_DE_RUMBO, RUMBOS } from './viento';
 
 const DEG = Math.PI / 180;
 const RAD = 180 / Math.PI;
@@ -211,31 +213,81 @@ const DOY_INICIO: readonly number[] = (() => {
 export const DOY_SOLSTICIOS: readonly [number, number] = [172, 355];
 
 /**
+ * El nombre largo de cada punta de la rosa, en el orden de `RUMBOS`.
+ *
+ * Es lo único de la rosa que se traduce, y por eso está declarado aparte: el
+ * rótulo corto —«NNO»— es **dato**, porque `azimutDeRumbo` lo vuelve a leer
+ * para orientar una cortina, y el largo —«Nornoroeste»— sólo se muestra. Si
+ * los dos vivieran en la misma tabla, el guardia de cobertura exigiría una
+ * traducción para las dieciseis siglas, y una sigla traducida es justamente lo
+ * que rompería el parseo.
+ */
+const NOMBRE_ORIENTACION = [
+  'Norte', 'Nornordeste', 'Noreste', 'Estenordeste',
+  'Este', 'Estesudeste', 'Sudeste', 'Sudsudeste',
+  'Sur', 'Sudsudoeste', 'Sudoeste', 'Oestesudoeste',
+  'Oeste', 'Oestenoroeste', 'Noroeste', 'Nornoroeste',
+] as const;
+
+/**
  * Las dieciséis orientaciones de la tabla publicada, con el azimut de la NORMAL
  * EXTERIOR de la pared: 0 = la pared mira al norte, 90 = al este.
+ *
+ * La sigla y el azimut salen de `RUMBOS` y no de una lista escrita acá. Eran
+ * idénticos —las mismas dieciseis puntas, el mismo orden, los mismos 22,5° de
+ * paso— y eran una **cuarta copia** de la rosa de los vientos: el docblock de
+ * `lib/viento.ts` cuenta que había tres y que se juntaron porque el mismo
+ * azimut salía rotulado «NE» en un panel y «ENE» en otro. Esta se había
+ * escapado de esa limpieza.
  */
-export const ORIENTACIONES: readonly { nombre: string; corto: string; az: number }[] = [
-  { nombre: 'Norte',           corto: 'N',   az: 0 },
-  { nombre: 'Nornordeste',     corto: 'NNE', az: 22.5 },
-  { nombre: 'Noreste',         corto: 'NE',  az: 45 },
-  { nombre: 'Estenordeste',    corto: 'ENE', az: 67.5 },
-  { nombre: 'Este',            corto: 'E',   az: 90 },
-  { nombre: 'Estesudeste',     corto: 'ESE', az: 112.5 },
-  { nombre: 'Sudeste',         corto: 'SE',  az: 135 },
-  { nombre: 'Sudsudeste',      corto: 'SSE', az: 157.5 },
-  { nombre: 'Sur',             corto: 'S',   az: 180 },
-  { nombre: 'Sudsudoeste',     corto: 'SSO', az: 202.5 },
-  { nombre: 'Sudoeste',        corto: 'SO',  az: 225 },
-  { nombre: 'Oestesudoeste',   corto: 'OSO', az: 247.5 },
-  { nombre: 'Oeste',           corto: 'O',   az: 270 },
-  { nombre: 'Oestenoroeste',   corto: 'ONO', az: 292.5 },
-  { nombre: 'Noroeste',        corto: 'NO',  az: 315 },
-  { nombre: 'Nornoroeste',     corto: 'NNO', az: 337.5 },
-];
+export const ORIENTACIONES: readonly { nombre: string; corto: string; az: number }[] =
+  NOMBRE_ORIENTACION.map((nombre, i) => ({
+    nombre,
+    corto: RUMBOS[i]!,
+    az: AZIMUT_DE_RUMBO[RUMBOS[i]!],
+  }));
 
 /** Lo que el alero NO resuelve, escrito para que salga en pantalla. */
 export const ALERO_NO_ES_AISLACION =
   'El alero decide cuánto sol directo entra por la abertura. No decide la temperatura adentro: eso lo deciden además la masa, la aislación y la ventilación, que este cálculo no mira.';
+
+/** Los dos lados del cielo, en minúscula porque van adentro de una oración. */
+const LADO = {
+  norte: 'norte',
+  sur:   'sur',
+} as const;
+
+/**
+ * Las quince oraciones que este motor tiene para decir, una por línea.
+ *
+ * Un motor no escribe oraciones: declara la plantilla y devuelve los valores.
+ * El contrato y el porqué están en `lib/aviso.ts`; acá sólo la tabla, que es
+ * lo que el guardia de cobertura puede recortar y exigir traducido.
+ *
+ * Una oración por línea porque el extractor del guardia no cruza saltos de
+ * línea, y los dos plurales enteros —no `{n} mes{es}`— porque un pedazo
+ * pegado no se traduce: en otro idioma la concordancia cae en otro lugar.
+ */
+const AVISOS = {
+  rangoUnMes: 'El modelo adaptativo está calibrado con medias mensuales exteriores de {min} a {max} °C, y un mes del predio queda afuera ({meses}). Ahí el umbral es una extrapolación.',
+  rangoVariosMeses: 'El modelo adaptativo está calibrado con medias mensuales exteriores de {min} a {max} °C, y {cuantos} meses del predio quedan afuera ({meses}). Ahí el umbral es una extrapolación.',
+  ningunMesPideSombra: 'Ningún mes supera el techo de confort: en este predio el alero no está para tapar calor sino para no tapar el sol de invierno, y el criterio de dimensionamiento es el opuesto.',
+  losDoceMesesPidenSombra: 'Los doce meses piden sombra, así que no hay un sol de invierno que convenga dejar entrar y el alero puede ser todo lo profundo que haga falta.',
+  noLoDecideElMediodia: 'El corte no lo decide el mediodía sino el sol de las {hora}, a {hsa}° del eje de la pared, que trae el {frente} % de la intensidad que tendría de frente. Un alero dimensionado con la altura del mediodía no cubre ese rato.',
+  masProfundoQueAlto: 'El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías u ojos de buey que mantienen el mismo ángulo de corte en varias piezas chicas, en vez de una sola pieza voladiza.',
+  simetriaDelSol: 'El sol repite el recorrido del medio de {mes} el {dia} de {mesGemelo}, así que el alero da la misma sombra los dos días. En {mes} la máxima media es de {tmaxMes} °C y en {gemelo} de {tmaxGemelo} °C: {dif} °C que el alero no puede distinguir.',
+  dosLadosTropico: 'El sol del mediodía queda {dias} días del año del lado del {ladoPolo}, así que la pared que mira al {ladoPolo} también recibe sol alto y también necesita alero.',
+  dosLadosTemplado: 'El sol del mediodía queda siempre del lado del {ladoEcuador}: la pared del {ladoPolo} nunca lo recibe al mediodía, pero sí de mañana y de tarde.',
+  desempeno: 'Pesando por la intensidad con que llega el sol, este alero bloquea el {pesado} % del sol directo del período. Sin pesar, la cuenta da {crudo} %: la diferencia es el sol rasante, que tapa fácil y calienta poco.',
+  pisoDeLluvia: 'El óptimo anual cae en {grados}°, casi plano. Se lleva a {piso}° porque un panel más acostado no se lava con la lluvia y el polvo cuesta más que los grados.',
+  estimacionPorLatitud: 'Es una estimación por latitud. Dos ciudades a la misma latitud pueden tener óptimos separados por once grados según la nubosidad: Calgary 45° y Beek 34°, los dos a 51° N. Para una instalación conviene correr el cálculo del sitio.',
+  latitudMuyAlta: 'Por encima de 65° de latitud el ajuste publicado tiene pocos puntos y el óptimo depende más del clima que de la geometría.',
+  mediodiaCorrido: 'El mediodía solar cae a las {hora} del reloj nominal del huso: {minutos} minutos de corrimiento. La ventana de 9 a 16 no está centrada en el sol, y eso mueve qué pared manda.',
+  meridianoNominal: 'El meridiano del huso se asume el nominal de la longitud. Varios países usan otro por ley —la Argentina entre ellos—, y en ese caso hay que pasarlo a mano.',
+} as const;
+
+/** Las quince, para que un test pueda exigirlas todas alcanzables. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
 
 // ── Hora solar ────────────────────────────────────────────────────────────────
 
@@ -383,7 +435,7 @@ export interface PeriodoSobrecalentado {
   mes_pico: number | null;
   criterio: string;
   fuente: string;
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -411,7 +463,7 @@ export function periodoSobrecalentado(
   if (tmean_c.length !== 12 || tmax_c.length !== 12) return null;
   if (!tmean_c.every(Number.isFinite) || !tmax_c.every(Number.isFinite)) return null;
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   const meses: MesSobrecalentado[] = [];
 
   for (let i = 0; i < 12; i++) {
@@ -431,21 +483,21 @@ export function periodoSobrecalentado(
 
   const fuera = meses.filter(m => m.tmean_c < ADAPTATIVO_RANGO_C[0] || m.tmean_c > ADAPTATIVO_RANGO_C[1]);
   if (fuera.length > 0) {
-    advertencias.push(
-      `El modelo adaptativo está calibrado con medias mensuales exteriores de ${ADAPTATIVO_RANGO_C[0]} a ${ADAPTATIVO_RANGO_C[1]} °C, y ${fuera.length === 1 ? 'un mes del predio queda' : `${fuera.length} meses del predio quedan`} afuera (${fuera.map(m => m.nombre).join(', ')}). Ahí el umbral es una extrapolación.`,
-    );
+    // Los nombres de los meses van como **lista de rótulos** y no unidos: una
+    // lista ya unida no es una entrada de catálogo. Ver `lib/aviso.ts`.
+    const datos = { min: ADAPTATIVO_RANGO_C[0], max: ADAPTATIVO_RANGO_C[1] };
+    const rotulos = { meses: fuera.map(m => m.nombre) };
+    advertencias.push(fuera.length === 1
+      ? { clave: AVISOS.rangoUnMes, datos, rotulos }
+      : { clave: AVISOS.rangoVariosMeses, datos: { ...datos, cuantos: fuera.length }, rotulos });
   }
 
   const indices = meses.filter(m => m.sobrecalentado).map(m => m.mes);
   if (indices.length === 0) {
-    advertencias.push(
-      'Ningún mes supera el techo de confort: en este predio el alero no está para tapar calor sino para no tapar el sol de invierno, y el criterio de dimensionamiento es el opuesto.',
-    );
+    advertencias.push({ clave: AVISOS.ningunMesPideSombra });
   }
   if (indices.length === 12) {
-    advertencias.push(
-      'Los doce meses piden sombra, así que no hay un sol de invierno que convenga dejar entrar y el alero puede ser todo lo profundo que haga falta.',
-    );
+    advertencias.push({ clave: AVISOS.losDoceMesesPidenSombra });
   }
 
   let mes_pico: number | null = null;
@@ -475,9 +527,23 @@ export function mesDeDoy(doy: number): number {
 
 /** `298` → `"25 de octubre"`. El mes solo esconde media estación. */
 export function fechaDeDoy(doy: number): string {
+  const { dia, mes } = partesDeFecha(doy);
+  return `${dia} de ${mes}`;
+}
+
+/**
+ * La misma fecha, partida en el número y el nombre del mes.
+ *
+ * Existe por el idioma: `fechaDeDoy` devuelve «14 de febrero» y eso, metido
+ * adentro de otra oración, no se traduce —el día es un dato y el mes un
+ * rótulo, y unidos son una cosa sola que el catálogo no puede tener—. Es la
+ * misma partición que `partesDeDekada` en `balanceHidrico.ts`, por el mismo
+ * motivo, y `fechaDeDoy` se arma con ella para que las dos digan lo mismo.
+ */
+export function partesDeFecha(doy: number): { dia: number; mes: string } {
   const d = ((Math.round(doy) - 1) % 365 + 365) % 365 + 1;
   const m = mesDeDoy(d);
-  return `${d - DOY_INICIO[m]! + 1} de ${MESES_NOMBRE[m]}`;
+  return { dia: d - DOY_INICIO[m]! + 1, mes: MESES_NOMBRE[m] ?? '?' };
 }
 
 /** Distancia circular, en días, entre dos días del año. */
@@ -530,7 +596,7 @@ export interface CostoDeLaSimetria {
   dif_c: number;
   /** El gemelo pide sombra también, y entonces no hay costo. */
   gemelo_sobrecalentado: boolean;
-  nota: string;
+  nota: Aviso;
 }
 
 /**
@@ -554,6 +620,7 @@ export function costoDeLaSimetria(p: PeriodoSobrecalentado): CostoDeLaSimetria |
     if (mg.sobrecalentado) continue;
     if (!mejor || dif > mejor.dif_c) {
       const fecha = fechaDeDoy(gemeloSolarDoy(i));
+      const parte = partesDeFecha(gemeloSolarDoy(i));
       mejor = {
         mes: i,
         mes_nombre: mi.nombre,
@@ -564,7 +631,16 @@ export function costoDeLaSimetria(p: PeriodoSobrecalentado): CostoDeLaSimetria |
         tmax_gemelo_c: mg.tmax_c,
         dif_c: dif,
         gemelo_sobrecalentado: false,
-        nota: `El sol repite el recorrido del medio de ${mi.nombre} el ${fecha}, así que el alero da la misma sombra los dos días. En ${mi.nombre} la máxima media es de ${mi.tmax_c.toFixed(1)} °C y en ${mg.nombre} de ${mg.tmax_c.toFixed(1)} °C: ${Math.abs(dif).toFixed(1)} °C que el alero no puede distinguir.`,
+        nota: {
+          clave: AVISOS.simetriaDelSol,
+          datos: {
+            dia:        parte.dia,
+            tmaxMes:    mi.tmax_c.toFixed(1),
+            tmaxGemelo: mg.tmax_c.toFixed(1),
+            dif:        Math.abs(dif).toFixed(1),
+          },
+          rotulos: { mes: mi.nombre, mesGemelo: parte.mes, gemelo: mg.nombre },
+        },
       };
     }
   }
@@ -582,7 +658,7 @@ export interface SolDeLosDosLados {
   dias_hacia_polo: number;
   /** Rumbo de la pared que mira al ecuador: 'norte' o 'sur'. */
   pared_ecuador: 'norte' | 'sur';
-  nota: string;
+  nota: Aviso;
 }
 
 /**
@@ -611,7 +687,8 @@ export function solDeLosDosLados(lat: number): SolDeLosDosLados | null {
     if (lat >= 0 ? d > lat : d < lat) haciaPolo++;
   }
   const tropico = Math.abs(lat) < OBLICUIDAD_C;
-  const pared_ecuador: 'norte' | 'sur' = lat < 0 ? 'norte' : 'sur';
+  const pared_ecuador: 'norte' | 'sur' = lat < 0 ? LADO.norte : LADO.sur;
+  const ladoPolo = pared_ecuador === LADO.norte ? LADO.sur : LADO.norte;
   const haciaEcuador = 365 - haciaPolo;
   return {
     tropico,
@@ -619,8 +696,8 @@ export function solDeLosDosLados(lat: number): SolDeLosDosLados | null {
     dias_hacia_polo: haciaPolo,
     pared_ecuador,
     nota: tropico
-      ? `El sol del mediodía queda ${haciaPolo} días del año del lado del ${pared_ecuador === 'norte' ? 'sur' : 'norte'}, así que la pared que mira al ${pared_ecuador === 'norte' ? 'sur' : 'norte'} también recibe sol alto y también necesita alero.`
-      : `El sol del mediodía queda siempre del lado del ${pared_ecuador}: la pared del ${pared_ecuador === 'norte' ? 'sur' : 'norte'} nunca lo recibe al mediodía, pero sí de mañana y de tarde.`,
+      ? { clave: AVISOS.dosLadosTropico, datos: { dias: haciaPolo }, rotulos: { ladoPolo } }
+      : { clave: AVISOS.dosLadosTemplado, rotulos: { ladoEcuador: pared_ecuador, ladoPolo } },
   };
 }
 
@@ -680,7 +757,7 @@ export interface AleroDePared {
    * mientras el azimut ya se fue lejos.
    */
   decidido_al_mediodia: boolean;
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -750,7 +827,7 @@ export function aleroDeUnaPared(
   if (!critico) return null;
 
   const pf = factorProyeccion(critico.vsa);
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   const alMediodia = Math.abs(critico.hsa) <= HSA_MEDIODIA;
   if (!alMediodia) {
@@ -759,14 +836,17 @@ export function aleroDeUnaPared(
     // de la elevación y por lo tanto es baja también con el sol alto y de
     // frente: no mide estar de costado, mide ser una pared vertical.
     const frente = Math.cos(critico.hsa * DEG);
-    advertencias.push(
-      `El corte no lo decide el mediodía sino el sol de las ${hhmm(critico.hora_reloj)}, a ${Math.abs(critico.hsa).toFixed(0)}° del eje de la pared, que trae el ${(frente * 100).toFixed(0)} % de la intensidad que tendría de frente. Un alero dimensionado con la altura del mediodía no cubre ese rato.`,
-    );
+    advertencias.push({
+      clave: AVISOS.noLoDecideElMediodia,
+      datos: {
+        hora:   hhmm(critico.hora_reloj),
+        hsa:    Math.abs(critico.hsa).toFixed(0),
+        frente: (frente * 100).toFixed(0),
+      },
+    });
   }
   if (pf > 1) {
-    advertencias.push(
-      'El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías u ojos de buey que mantienen el mismo ángulo de corte en varias piezas chicas, en vez de una sola pieza voladiza.',
-    );
+    advertencias.push({ clave: AVISOS.masProfundoQueAlto });
   }
 
   return {
@@ -872,7 +952,7 @@ export interface DesempenoAlero {
   sombra_pesada_pct: number;
   /** Instantes del período con sol sobre la pared y la abertura sin tapar del todo. */
   horas_con_sol: number;
-  nota: string;
+  nota: Aviso;
 }
 
 /**
@@ -938,7 +1018,10 @@ export function desempenoAlero(
     sombra_media_pct: pct,
     sombra_pesada_pct: pctPesado,
     horas_con_sol: (n * paso) / meses.length,
-    nota: `Pesando por la intensidad con que llega el sol, este alero bloquea el ${pctPesado.toFixed(0)} % del sol directo del período. Sin pesar, la cuenta da ${pct.toFixed(0)} %: la diferencia es el sol rasante, que tapa fácil y calienta poco.`,
+    nota: {
+      clave: AVISOS.desempeno,
+      datos: { pesado: pctPesado.toFixed(0), crudo: pct.toFixed(0) },
+    },
   };
 }
 
@@ -957,7 +1040,7 @@ export interface InclinacionPanel {
   /** Se aplicó el piso de 10° para que la lluvia lave el panel. */
   piso_de_lluvia: boolean;
   fuente: string;
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -987,18 +1070,17 @@ export function inclinacionPanel(lat: number): InclinacionPanel | null {
 
   const mag = Math.abs(crudo);
   const piso = mag < INCLINACION_MIN_LLUVIA;
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   if (piso) {
-    advertencias.push(
-      `El óptimo anual cae en ${mag.toFixed(1)}°, casi plano. Se lleva a ${INCLINACION_MIN_LLUVIA}° porque un panel más acostado no se lava con la lluvia y el polvo cuesta más que los grados.`,
-    );
+    advertencias.push({
+      clave: AVISOS.pisoDeLluvia,
+      datos: { grados: mag.toFixed(1), piso: INCLINACION_MIN_LLUVIA },
+    });
   }
-  advertencias.push(
-    'Es una estimación por latitud. Dos ciudades a la misma latitud pueden tener óptimos separados por once grados según la nubosidad: Calgary 45° y Beek 34°, los dos a 51° N. Para una instalación conviene correr el cálculo del sitio.',
-  );
+  advertencias.push({ clave: AVISOS.estimacionPorLatitud });
   if (Math.abs(lat) > 65) {
-    advertencias.push('Por encima de 65° de latitud el ajuste publicado tiene pocos puntos y el óptimo depende más del clima que de la geometría.');
+    advertencias.push({ clave: AVISOS.latitudMuyAlta });
   }
 
   return {
@@ -1006,7 +1088,7 @@ export function inclinacionPanel(lat: number): InclinacionPanel | null {
     grados_crudos: mag,
     grados_lineal: Math.abs(lineal),
     grados_regla_vieja: Math.abs(lat) + 12,
-    orientacion: norte ? 'sur' : 'norte',
+    orientacion: norte ? LADO.sur : LADO.norte,
     piso_de_lluvia: piso,
     fuente: FUENTE_JACOBSON,
     advertencias,
@@ -1034,7 +1116,7 @@ export interface ControlSolar {
    */
   costo_del_anio_entero: { pf_periodo: number; pf_anio: number; factor: number } | null;
   fuentes: string[];
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -1066,15 +1148,17 @@ export function controlSolar(
     ? aleroPorOrientacion(lat, lng, alto_m, { ...opciones, meses: undefined })
     : null;
 
-  const advertencias = [...periodo.advertencias];
+  const advertencias: Aviso[] = [...periodo.advertencias];
   if (Math.abs(tabla.desfase_min) >= 30) {
-    advertencias.push(
-      `El mediodía solar cae a las ${tabla.mediodia_reloj} del reloj nominal del huso: ${Math.abs(tabla.desfase_min).toFixed(0)} minutos de corrimiento. La ventana de 9 a 16 no está centrada en el sol, y eso mueve qué pared manda.`,
-    );
+    advertencias.push({
+      clave: AVISOS.mediodiaCorrido,
+      datos: {
+        hora:    tabla.mediodia_reloj,
+        minutos: Math.abs(tabla.desfase_min).toFixed(0),
+      },
+    });
   }
-  advertencias.push(
-    'El meridiano del huso se asume el nominal de la longitud. Varios países usan otro por ley —la Argentina entre ellos—, y en ese caso hay que pasarlo a mano.',
-  );
+  advertencias.push({ clave: AVISOS.meridianoNominal });
 
   const azEcuador = lat < 0 ? 0 : 180;
   const filaPeriodo = tabla.filas.find(f => f.az === azEcuador) ?? null;

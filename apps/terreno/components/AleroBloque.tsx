@@ -9,10 +9,33 @@
  *
  * Todo el cálculo vive en `lib/alero.ts`, con fuentes. Acá sólo se elige y se
  * escribe.
+ *
+ * ── El idioma ───────────────────────────────────────────────────────────────
+ *
+ * Las quince oraciones que el motor tiene para decir vienen como `Aviso` —la
+ * plantilla castellana más los valores— y se cierran acá con `traducirAviso`.
+ * El contrato y el porqué están en `lib/aviso.ts`.
+ *
+ * Tres cosas de esta pantalla no se traducen:
+ *
+ * 1. **Las siete fuentes** (`control.fuentes`). Son citas: una cita traducida
+ *    deja de poder buscarse, que es para lo único que está.
+ * 2. **Los rumbos cortos** de la tabla de dieciséis (`f.corto`, `o.corto`).
+ *    Son la rosa de los vientos, y en acequia la rosa es un dato: hay código
+ *    que la vuelve a leer. El nombre largo —«Nornoroeste»— sí se traduce,
+ *    porque ése sólo se muestra.
+ * 3. **Los grados, las horas y los porcentajes.** Números.
+ *
+ * Y una regla de la casa que acá aparece cuatro veces: **una oración traducida
+ * tiene un solo énfasis**. Donde el castellano mezclaba `<strong>` con
+ * `font-mono` adentro de la misma frase, ahora hay una sola marca `*así*` y el
+ * resaltado se dibuja igual para todo lo resaltado de esa oración.
  */
 
 import { useMemo, useState } from 'react';
 import { Sun, ChevronDown, ChevronUp, Ruler } from 'lucide-react';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { traducirAviso } from '@/lib/textos';
 import {
   ALERO_NO_ES_AISLACION,
   ORIENTACIONES,
@@ -22,6 +45,7 @@ import {
   hhmm,
   relojDeHoraSolar,
 } from '@/lib/alero';
+import type { Aviso } from '@/lib/aviso';
 import type { DatosClima } from '@/lib/clima';
 
 interface Props {
@@ -34,6 +58,10 @@ interface Props {
 const RUMBOS_BOTON = [0, 45, 90, 135, 180, 225, 270, 315];
 
 export function AleroBloque({ lat, lng, datosClima }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
+  const aviso = (a: Aviso) => traducirAviso(t, a);
+
   const [alto, setAlto] = useState(1.5);
   const [rumbo, setRumbo] = useState<number | null>(null);
   const [utc, setUtc] = useState<number | null>(null);
@@ -76,10 +104,9 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
   if (!datosClima) {
     return (
       <div className="rounded-xl border border-bone-200 bg-bone-50 p-3 space-y-1">
-        <p className="text-xs font-semibold text-ink-700">Aleros y control solar</p>
+        <p className="text-xs font-semibold text-ink-700">{t('Aleros y control solar')}</p>
         <p className="text-[11px] text-ink-700/70 leading-relaxed">
-          Calculá primero el clima del predio. El alero no se dimensiona con el solsticio sino con los
-          meses que realmente se calientan acá, y eso sale de la serie de temperaturas.
+          {t('Calculá primero el clima del predio. El alero no se dimensiona con el solsticio sino con los meses que realmente se calientan acá, y eso sale de la serie de temperaturas.')}
         </p>
       </div>
     );
@@ -88,23 +115,26 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
   if (!control || !pared) return null;
 
   const { periodo, simetria, dosLados, tabla, panel } = control;
-  const nombreRumbo = ORIENTACIONES.find(o => o.az === rumboEfectivo)?.nombre ?? `${rumboEfectivo}°`;
+  const nombreRumbo = ORIENTACIONES.find(o => o.az === rumboEfectivo)?.nombre ?? null;
+  // Si el rumbo no es una de las dieciséis puntas, el rótulo es el azimut, que
+  // es un número y no se traduce.
+  const rumboTexto = nombreRumbo ? t(nombreRumbo).toLowerCase() : `${rumboEfectivo}°`;
   const pfMax = Math.max(...tabla.filas.map(f => f.pf));
+  const pico = periodo.meses[periodo.mes_pico ?? 0]!;
 
   return (
     <div className="space-y-3">
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide flex items-center gap-1.5">
         <Sun className="w-3.5 h-3.5" />
-        Aleros y control solar
+        {t('Aleros y control solar')}
       </p>
 
       {/* ── Cuándo hay que dar sombra ───────────────────────────────────────── */}
       <div className="rounded-xl border border-sun-200 bg-sun-50 p-3 space-y-1.5">
-        <p className="text-[10px] text-clay-700/70 uppercase tracking-wide">Meses que piden sombra</p>
+        <p className="text-[10px] text-clay-700/70 uppercase tracking-wide">{t('Meses que piden sombra')}</p>
         {periodo.indices.length === 0 ? (
           <p className="text-xs text-clay-800 leading-relaxed">
-            Ninguno. Acá el alero no está para tapar calor sino para no tapar el sol de invierno, y el
-            criterio se da vuelta: conviene el alero más corto que igual proteja la lluvia.
+            {t('Ninguno. Acá el alero no está para tapar calor sino para no tapar el sol de invierno, y el criterio se da vuelta: conviene el alero más corto que igual proteja la lluvia.')}
           </p>
         ) : (
           <>
@@ -112,31 +142,30 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
               {periodo.meses.map(m => (
                 <span
                   key={m.mes}
-                  title={`máxima media ${m.tmax_c.toFixed(1)} °C · techo de confort ${m.limite_c.toFixed(1)} °C`}
+                  title={t('máxima media {tmax} °C · techo de confort {limite} °C',
+                           { tmax: m.tmax_c.toFixed(1), limite: m.limite_c.toFixed(1) })}
                   className={
                     m.sobrecalentado
                       ? 'px-1.5 py-0.5 rounded text-[10px] font-medium bg-clay-500 text-bone-50'
                       : 'px-1.5 py-0.5 rounded text-[10px] bg-bone-200 text-ink-700/50'
                   }
                 >
-                  {m.nombre.slice(0, 3)}
+                  {/* Se abrevia el nombre TRADUCIDO: cortar el castellano y
+                      traducir el pedazo no da nada. */}
+                  {t(m.nombre).slice(0, 3)}
                 </span>
               ))}
             </div>
             <p className="text-[10px] text-clay-700/80 leading-relaxed">
-              Un mes pide sombra cuando su máxima media pasa el techo de confort adaptativo, que sube
-              con el clima del lugar. En {periodo.meses[periodo.mes_pico ?? 0]!.nombre} el techo está en{' '}
-              {periodo.meses[periodo.mes_pico ?? 0]!.limite_c.toFixed(1)} °C y la máxima media en{' '}
-              {periodo.meses[periodo.mes_pico ?? 0]!.tmax_c.toFixed(1)} °C.
+              {t('Un mes pide sombra cuando su máxima media pasa el techo de confort adaptativo, que sube con el clima del lugar. En {mes} el techo está en {limite} °C y la máxima media en {tmax} °C.',
+                 { mes: t(pico.nombre), limite: pico.limite_c.toFixed(1), tmax: pico.tmax_c.toFixed(1) })}
             </p>
           </>
         )}
         {control.costo_del_anio_entero && control.costo_del_anio_entero.factor > 1.2 && (
           <p className="text-[10px] text-clay-800 leading-relaxed border-t border-sun-200 pt-1.5">
-            Dimensionar para los doce meses en vez de para estos pediría un alero{' '}
-            <strong>{control.costo_del_anio_entero.factor.toFixed(1)} veces más profundo</strong>, porque
-            el año entero incluye el sol rasante del invierno, que es justamente el que se quiere dejar
-            entrar.
+            {tr('Dimensionar para los doce meses en vez de para estos pediría un alero *{factor} veces más profundo*, porque el año entero incluye el sol rasante del invierno, que es justamente el que se quiere dejar entrar.',
+                { factor: control.costo_del_anio_entero.factor.toFixed(1) })}
           </p>
         )}
       </div>
@@ -156,6 +185,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
                     : 'px-2 py-1 rounded-lg text-[10px] bg-bone-100 text-ink-700 hover:bg-bone-200'
                 }
               >
+                {/* El rumbo corto es dato: la rosa de los vientos se parsea. */}
                 {o.corto}
               </button>
             );
@@ -164,20 +194,22 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
 
         <div className="flex items-end gap-3">
           <div>
-            <p className="text-[10px] text-ink-700/60">Alero para la pared al {nombreRumbo.toLowerCase()}</p>
+            <p className="text-[10px] text-ink-700/60">
+              {t('Alero para la pared al {rumbo}', { rumbo: rumboTexto })}
+            </p>
             <p className="font-mono text-2xl font-bold text-ink-900 leading-none">
               {(pared.profundidad_m * 100).toFixed(0)} <span className="text-base">cm</span>
             </p>
           </div>
           <div className="text-[10px] text-ink-700/60 leading-tight pb-1">
-            <p>corte {pared.vsa_corte.toFixed(0)}°</p>
-            <p>{pared.pf.toFixed(2)} × el alto</p>
+            <p>{t('corte {grados}°', { grados: pared.vsa_corte.toFixed(0) })}</p>
+            <p>{t('{pf} × el alto', { pf: pared.pf.toFixed(2) })}</p>
           </div>
         </div>
 
         <label className="flex items-center gap-2 text-[10px] text-ink-700/70">
           <Ruler className="w-3 h-3" />
-          Alto a sombrear, del borde del alero al piso de la abertura
+          {t('Alto a sombrear, del borde del alero al piso de la abertura')}
           <input
             type="number" step="0.1" min="0.3" max="6" value={alto}
             onChange={e => setAlto(Math.max(0.3, Math.min(6, Number(e.target.value) || 1.5)))}
@@ -187,25 +219,16 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
         </label>
 
         <p className="text-[10px] text-ink-700/70 leading-relaxed border-t border-bone-100 pt-1.5">
-          {pared.decidido_al_mediodia ? (
-            <>
-              Lo decide el sol del mediodía de {pared.critico.mes_nombre}, a{' '}
-              {pared.critico.elevacion.toFixed(0)}° sobre el horizonte. Es el único caso en el que la
-              latitud y la altura del mediodía alcanzan para dimensionar.
-            </>
-          ) : (
-            <>
-              Lo decide el sol de las {hhmm(pared.critico.hora_reloj)} de {pared.critico.mes_nombre}, a{' '}
-              {Math.abs(pared.critico.hsa).toFixed(0)}° del eje de la pared y{' '}
-              {pared.critico.elevacion.toFixed(0)}° sobre el horizonte. La altura del mediodía no ve ese
-              rato.
-            </>
-          )}
+          {pared.decidido_al_mediodia
+            ? t('Lo decide el sol del mediodía de {mes}, a {elev}° sobre el horizonte. Es el único caso en el que la latitud y la altura del mediodía alcanzan para dimensionar.',
+                { mes: t(pared.critico.mes_nombre), elev: pared.critico.elevacion.toFixed(0) })
+            : t('Lo decide el sol de las {hora} de {mes}, a {hsa}° del eje de la pared y {elev}° sobre el horizonte. La altura del mediodía no ve ese rato.',
+                { hora: hhmm(pared.critico.hora_reloj), mes: t(pared.critico.mes_nombre),
+                  hsa: Math.abs(pared.critico.hsa).toFixed(0), elev: pared.critico.elevacion.toFixed(0) })}
         </p>
         {pared.mas_profundo_que_alto && (
           <p className="text-[10px] text-clay-700 leading-relaxed">
-            El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con
-            celosías u ojos de buey, que mantienen el mismo ángulo de corte repartido en piezas chicas.
+            {t('El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías u ojos de buey, que mantienen el mismo ángulo de corte repartido en piezas chicas.')}
           </p>
         )}
       </div>
@@ -213,16 +236,18 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
       {/* ── Los dieciséis rumbos ────────────────────────────────────────────── */}
       <div className="rounded-xl border border-bone-200 bg-white overflow-hidden">
         <div className="px-3 py-2 border-b border-bone-200">
-          <p className="text-xs font-medium text-ink-700">Lo que pide cada rumbo de pared</p>
+          <p className="text-xs font-medium text-ink-700">{t('Lo que pide cada rumbo de pared')}</p>
           <p className="text-[10px] text-ink-700/60 leading-relaxed mt-0.5">
-            El peor rumbo pide <strong>{tabla.factor.toFixed(1)} veces</strong> más alero que el mejor en
-            este mismo predio: {tabla.peor.nombre.toLowerCase()} contra {tabla.mejor.nombre.toLowerCase()}.
-            La pared que mira al ecuador no es la que manda.
+            {tr('El peor rumbo pide *{factor} veces* más alero que el mejor en este mismo predio: {peor} contra {mejor}. La pared que mira al ecuador no es la que manda.',
+                { factor: tabla.factor.toFixed(1),
+                  peor:   t(tabla.peor.nombre).toLowerCase(),
+                  mejor:  t(tabla.mejor.nombre).toLowerCase() })}
           </p>
         </div>
         <div className="px-2 py-2 space-y-0.5">
           {tabla.filas.map(f => (
-            <div key={f.az} className="flex items-center gap-1.5" title={`decide ${f.mes_critico} ${f.hora_critica}`}>
+            <div key={f.az} className="flex items-center gap-1.5"
+                 title={t('decide {mes} {hora}', { mes: t(f.mes_critico), hora: f.hora_critica })}>
               <span
                 className={
                   f.az === rumboEfectivo
@@ -250,13 +275,11 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
       {simetria && (
         <div className="rounded-xl border border-water-200 bg-water-50 p-3 space-y-1">
           <p className="text-[10px] text-water-700 uppercase tracking-wide">
-            Lo que ningún alero fijo puede hacer
+            {t('Lo que ningún alero fijo puede hacer')}
           </p>
-          <p className="text-xs text-water-800 leading-relaxed">{simetria.nota}</p>
+          <p className="text-xs text-water-800 leading-relaxed">{aviso(simetria.nota)}</p>
           <p className="text-[10px] text-water-700/80 leading-relaxed">
-            No se arregla con más profundidad: la geometría del sol es simétrica alrededor del solsticio
-            y el clima no. Se arregla con una parte móvil, con una parra de hoja caduca, o aceptando el
-            costo a sabiendas.
+            {t('No se arregla con más profundidad: la geometría del sol es simétrica alrededor del solsticio y el clima no. Se arregla con una parte móvil, con una parra de hoja caduca, o aceptando el costo a sabiendas.')}
           </p>
         </div>
       )}
@@ -264,18 +287,18 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
       {/* ── Trópicos ────────────────────────────────────────────────────────── */}
       {dosLados.tropico && (
         <div className="rounded-xl border border-moss-200 bg-moss-50 p-3 space-y-1">
-          <p className="text-[10px] text-moss-700 uppercase tracking-wide">Las dos paredes, no una</p>
-          <p className="text-xs text-moss-800 leading-relaxed">{dosLados.nota}</p>
+          <p className="text-[10px] text-moss-700 uppercase tracking-wide">{t('Las dos paredes, no una')}</p>
+          <p className="text-xs text-moss-800 leading-relaxed">{aviso(dosLados.nota)}</p>
         </div>
       )}
 
       {/* ── El alero que ya está ────────────────────────────────────────────── */}
       <div className="rounded-xl border border-bone-200 bg-bone-50 p-3 space-y-1.5">
         <p className="text-[10px] text-ink-700/60 uppercase tracking-wide">
-          ¿Y el alero que ya tengo?
+          {t('¿Y el alero que ya tengo?')}
         </p>
         <label className="flex items-center gap-2 text-[11px] text-ink-700">
-          Profundidad medida
+          {t('Profundidad medida')}
           <input
             type="text" inputMode="decimal" placeholder="0,60" value={profundidad}
             onChange={e => setProfundidad(e.target.value)}
@@ -285,24 +308,24 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
         </label>
         {desempeno && (
           <p className="text-[11px] text-ink-700/80 leading-relaxed">
-            Tapa el <strong>{desempeno.sombra_pesada_pct.toFixed(0)} %</strong> del sol directo del
-            período sobre esa pared. {desempeno.nota}
+            {tr('Tapa el *{pct} %* del sol directo del período sobre esa pared.',
+                { pct: desempeno.sombra_pesada_pct.toFixed(0) })}
+            {' '}{aviso(desempeno.nota)}
           </p>
         )}
       </div>
 
       {/* ── Panel fotovoltaico ──────────────────────────────────────────────── */}
       <div className="rounded-xl border border-bone-200 bg-white p-3 space-y-1">
-        <p className="text-[10px] text-ink-700/60 uppercase tracking-wide">Inclinación de panel</p>
+        <p className="text-[10px] text-ink-700/60 uppercase tracking-wide">{t('Inclinación de panel')}</p>
         <p className="text-xs text-ink-700 leading-relaxed">
-          <span className="font-mono font-bold text-base text-ink-900">{panel.grados.toFixed(0)}°</span>{' '}
-          desde la horizontal, mirando al {panel.orientacion}, para el máximo anual.
+          {tr('*{grados}°* desde la horizontal, mirando al {lado}, para el máximo anual.',
+              { grados: panel.grados.toFixed(0), lado: t(panel.orientacion) },
+              x => <span className="font-mono font-bold text-base text-ink-900">{x}</span>)}
         </p>
         <p className="text-[10px] text-ink-700/60 leading-relaxed">
-          La app mostraba antes {panel.grados_regla_vieja.toFixed(0)}°, de una regla sin fuente que
-          optimiza el invierno y no el año. El valor de acá sale del ajuste publicado sobre PVWatts, y
-          sigue siendo una estimación por latitud: dos ciudades a la misma latitud pueden diferir once
-          grados según la nubosidad.
+          {t('La app mostraba antes {grados}°, de una regla sin fuente que optimiza el invierno y no el año. El valor de acá sale del ajuste publicado sobre PVWatts, y sigue siendo una estimación por latitud: dos ciudades a la misma latitud pueden diferir once grados según la nubosidad.',
+             { grados: panel.grados_regla_vieja.toFixed(0) })}
         </p>
       </div>
 
@@ -312,28 +335,25 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
         className="flex items-center gap-1 text-[10px] text-ink-700/60 hover:text-ink-700"
       >
         {porQue ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-        Por qué sale este número
+        {t('Por qué sale este número')}
       </button>
 
       {porQue && (
         <div className="rounded-xl border border-bone-200 bg-bone-50 p-3 space-y-2 text-[10px] text-ink-700/80 leading-relaxed">
           <p>
-            Lo que tapa un alero horizontal no es la altura del sol sino el <strong>ángulo de sombra
-            vertical</strong>: la altura proyectada sobre el plano perpendicular a la pared. Son dos
-            números distintos en cuanto la pared no mira exactamente al ecuador, y por eso la tabla de
-            arriba tiene dieciséis filas y no una.
+            {tr('Lo que tapa un alero horizontal no es la altura del sol sino el *ángulo de sombra vertical*: la altura proyectada sobre el plano perpendicular a la pared. Son dos números distintos en cuanto la pared no mira exactamente al ecuador, y por eso la tabla de arriba tiene dieciséis filas y no una.')}
           </p>
 
           <div className="border-t border-bone-200 pt-2 space-y-1">
-            <p className="font-medium text-ink-700">La hora es hora solar, no de reloj</p>
+            <p className="font-medium text-ink-700">{t('La hora es hora solar, no de reloj')}</p>
             <p>
-              El mediodía solar de este punto cae a las <strong>{tabla.mediodia_reloj}</strong> del reloj
-              de UTC{utcEfectivo >= 0 ? '+' : ''}{utcEfectivo}: {Math.abs(tabla.desfase_min).toFixed(0)}{' '}
-              minutos de corrimiento. La ventana de sombra va de 9 a 16 de reloj, así que no está
-              centrada en el sol, y eso cambia qué pared manda.
+              {tr('El mediodía solar de este punto cae a las *{hora}* del reloj de {huso}: {minutos} minutos de corrimiento. La ventana de sombra va de 9 a 16 de reloj, así que no está centrada en el sol, y eso cambia qué pared manda.',
+                  { hora:    tabla.mediodia_reloj,
+                    huso:    `UTC${utcEfectivo >= 0 ? '+' : ''}${utcEfectivo}`,
+                    minutos: Math.abs(tabla.desfase_min).toFixed(0) })}
             </p>
             <label className="flex items-center gap-2">
-              Huso horario del predio (UTC)
+              {t('Huso horario del predio (UTC)')}
               <input
                 type="number" step="1" min="-12" max="14" value={utcEfectivo}
                 onChange={e => setUtc(Math.max(-12, Math.min(14, Number(e.target.value) || 0)))}
@@ -341,29 +361,24 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
               />
             </label>
             <p>
-              Por defecto se usa el huso nominal de la longitud. Varios países usan otro por ley —la
-              Argentina entre ellos, con el huso de 45° O para un territorio que llega a 73° O—, y ahí el
-              mediodía solar puede caer pasadas las 13:30. Con hora solar el mediodía estaría a las{' '}
-              {hhmm(relojDeHoraSolar(12, lng, Math.round(lng / 15) * 15))} del huso nominal.
+              {t('Por defecto se usa el huso nominal de la longitud. Varios países usan otro por ley —la Argentina entre ellos, con el huso de 45° O para un territorio que llega a 73° O—, y ahí el mediodía solar puede caer pasadas las 13:30. Con hora solar el mediodía estaría a las {hora} del huso nominal.',
+                 { hora: hhmm(relojDeHoraSolar(12, lng, Math.round(lng / 15) * 15)) })}
             </p>
           </div>
 
           <div className="border-t border-bone-200 pt-2 space-y-1">
-            <p className="font-medium text-ink-700">Lo que este cálculo no mira</p>
-            <p>{ALERO_NO_ES_AISLACION}</p>
+            <p className="font-medium text-ink-700">{t('Lo que este cálculo no mira')}</p>
+            <p>{t(ALERO_NO_ES_AISLACION)}</p>
             <p>
-              Es sombra geométrica del sol directo: sin radiación difusa, sin reflejo del piso ni de una
-              pared vecina, y sin obstrucción del horizonte. Si hay monte alto al{' '}
-              {dosLados.pared_ecuador}, el alero puede sobrar y eso lo ve la cuenca visual, no esto.
-              También supone que el alero sobresale a los costados de la abertura: si no, el sol entra de
-              flanco.
+              {t('Es sombra geométrica del sol directo: sin radiación difusa, sin reflejo del piso ni de una pared vecina, y sin obstrucción del horizonte. Si hay monte alto al {lado}, el alero puede sobrar y eso lo ve la cuenca visual, no esto. También supone que el alero sobresale a los costados de la abertura: si no, el sol entra de flanco.',
+                 { lado: t(dosLados.pared_ecuador) })}
             </p>
           </div>
 
           {control.advertencias.length > 0 && (
             <div className="border-t border-bone-200 pt-2 space-y-1">
               {control.advertencias.map((a, i) => (
-                <p key={i}>· {a}</p>
+                <p key={i}>· {aviso(a)}</p>
               ))}
             </div>
           )}
@@ -371,13 +386,14 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
           {pared.advertencias.length > 0 && (
             <div className="border-t border-bone-200 pt-2 space-y-1">
               {pared.advertencias.map((a, i) => (
-                <p key={i}>· {a}</p>
+                <p key={i}>· {aviso(a)}</p>
               ))}
             </div>
           )}
 
           <div className="border-t border-bone-200 pt-2 space-y-1">
-            <p className="font-medium text-ink-700">Fuentes</p>
+            <p className="font-medium text-ink-700">{t('Fuentes')}</p>
+            {/* Sin `t()`: una cita traducida deja de poder buscarse. */}
             {control.fuentes.map((f, i) => (
               <p key={i}>· {f}</p>
             ))}

@@ -47,10 +47,19 @@
  *   forma del año promedio, el período de crecimiento, la lluvia con chance
  *   de ocurrencia, las dos reglas publicadas y el agua útil del suelo— y,
  *   con él, **las veintiséis oraciones que escribe su motor**.
+ * - **El sol** (fase 2d-3): el recurso solar del predio —el potencial, la
+ *   inclinación de panel, las horas de luz mes por mes, el arco solar— y el
+ *   control solar de las aberturas: en qué meses hay que dar sombra según la
+ *   serie del predio, cuánto alero pide cada uno de los dieciséis rumbos de
+ *   pared, qué hace el alero que ya está y el límite que ningún alero fijo
+ *   puede pasar. Con las **quince oraciones del motor del alero**, los
+ *   nombres largos de la rosa y las seis maneras de nombrar un solsticio.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 22.059
- * palabras en 128 archivos— sale en castellano por el fallback de `t()`, sin
- * romperse.
+ * Lo que falta —el resto de los paneles, el informe y la guía: 28.422
+ * palabras en 126 archivos— sale en castellano por el fallback de `t()`, sin
+ * romperse. (El número subió de 22.059 y no porque haya más texto: el
+ * medidor estaba ciego a toda oración JSX con una interpolación adentro, que
+ * eran 7.133 palabras. Ver el §3 del plan.)
  *
  * ## Las tablas que son dato y rótulo a la vez
  *
@@ -93,6 +102,32 @@
  * `tests/unit/clima/balanceIdioma.test.ts`, que además exige que los avisos
  * declarados y los alcanzables sean los mismos.
  *
+ * La 2d-3 fue el segundo motor —el del alero— y por eso el contrato se mudó
+ * a `lib/aviso.ts`: un tipo que dos módulos comparten importándolo uno del
+ * otro no es un contrato. Y trajo una cuarta forma de valor, porque un
+ * rótulo puede ser **uno o varios**: «dos meses del predio quedan afuera
+ * (enero, febrero)» lleva una lista adentro, y una lista ya unida no se
+ * traduce —«enero, febrero» no puede ser una entrada de catálogo: las
+ * combinaciones de doce meses son 4.096—. Así que el motor manda los rótulos
+ * sueltos y `traducirAviso` traduce cada uno y une él: unir es una decisión
+ * de idioma y se toma del lado del idioma.
+ *
+ * ## Una clave que nadie escribió
+ *
+ * El agujero que encontró la 2d-3, y es el peor de la serie porque no se ve.
+ * `nombreDelSolsticio` armaba su rótulo con una concatenación
+ * —`Solsticio de ${estacion} (${fecha})`—, así que **la clave no existía
+ * hasta que el código corría**, y existía en seis variantes según el
+ * hemisferio y el mes. El catálogo tenía las tres del hemisferio sur, que son
+ * las que alguien vio en pantalla; las otras tres salían en castellano en
+ * Manaos y en Ciudad de México, y el guardia no podía pedirlas porque no
+ * había dónde leerlas. Los tests estaban en verde.
+ *
+ * La regla, entonces, es más ancha que la del motor: **toda oración de
+ * pantalla tiene que estar escrita entera en algún lado**, aunque no tenga
+ * marcas y aunque sea de tres palabras. Si se arma al correr, no existe para
+ * nadie que la tenga que traducir.
+ *
  * ## Lo que el guardia aprendió en la 2c
  *
  * `tests/unit/estetica/textos.test.ts` exigía cobertura del 100 % sobre los
@@ -134,6 +169,7 @@
 import { traductor, type Catalogo, type Traductor } from '@arteytierra/i18n/catalogo';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import { pt } from './pt';
+import { UNION_DE_LISTA } from '../aviso';
 
 export const CATALOGOS: Partial<Record<Locale, Catalogo>> = { pt };
 
@@ -153,7 +189,7 @@ export function textos(locale: Locale = DEFAULT_LOCALE): Traductor {
 export interface AvisoTraducible {
   clave:    string;
   datos?:   Readonly<Record<string, string | number>>;
-  rotulos?: Readonly<Record<string, string>>;
+  rotulos?: Readonly<Record<string, string | readonly string[]>>;
 }
 
 /**
@@ -169,8 +205,13 @@ export interface AvisoTraducible {
  * nadie.
  */
 export function traducirAviso(t: Traductor, a: AvisoTraducible): string {
-  const rotulos = Object.fromEntries(
-    Object.entries(a.rotulos ?? {}).map(([k, v]) => [k, t(v)]),
-  );
+  const rotulos: Record<string, string> = {};
+  for (const [k, v] of Object.entries(a.rotulos ?? {})) {
+    // Una lista se traduce rótulo por rótulo y se une acá: unir es una
+    // decisión de idioma. Ver `lib/aviso.ts`.
+    rotulos[k] = Array.isArray(v)
+      ? v.map(x => t(x)).join(UNION_DE_LISTA)
+      : t(v as string);
+  }
   return t(a.clave, { ...a.datos, ...rotulos });
 }

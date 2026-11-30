@@ -1471,4 +1471,206 @@ export const pt: Catalogo = {
   'Semiárido seco': 'Semiárido seco',
   'Semiárido húmedo': 'Semiárido úmido',
   'Perhúmedo': 'Perúmido',
+
+  // ── 2d-3 · El sol: el recurso y el control solar de las aberturas ────────
+  //
+  // Terminología: el alero es «beiral»; la celosía, «brise» —el término que
+  // usa la arquitectura brasileña, del brise-soleil—; el ojo de buey,
+  // «óculo»; el huso horario, «fuso horário»; el corrimiento del mediodía
+  // solar, «defasagem». Y «estufa» por invernadero, que es como se dice en
+  // Brasil.
+  'Análisis solar': 'Análise solar',
+  'Agregá mojones al terreno para calcular el recurso solar.':
+    'Adicione marcos ao terreno para calcular o recurso solar.',
+  'Potencial solar: {nivel}': 'Potencial solar: {nivel}',
+  'Inclinación de panel estimada': 'Inclinação de painel estimada',
+  'desde la horizontal, para el año': 'desde a horizontal, para o ano',
+  'desde la horizontal, para el año · piso de 10° para que la lave la lluvia':
+    'desde a horizontal, para o ano · piso de 10° para que a chuva o lave',
+  'Orientación óptima': 'Orientação ótima',
+  'paneles, ventanas, invernáculos': 'painéis, janelas, estufas',
+  'Horas de luz máx.': 'Horas de luz máx.',
+  'Horas de luz mín.': 'Horas de luz mín.',
+  '{mes} (solsticio de verano)': '{mes} (solstício de verão)',
+  '{mes} (solsticio de invierno)': '{mes} (solstício de inverno)',
+  'Horas de luz diaria por mes': 'Horas de luz diária por mês',
+  '{mes}: {horas} h': '{mes}: {horas} h',
+  'Datos solares mensuales': 'Dados solares mensais',
+  'Hs luz': 'Hs luz',
+  'El. mediodia': 'El. meio-dia',
+  'Amanecer': 'Nascer do sol',
+  'Usos óptimos del recurso solar': 'Usos ótimos do recurso solar',
+  'Arco solar en el mapa': 'Arco solar no mapa',
+  'Trayectoria del sol para solsticios y equinoccios, proyectada sobre el terreno. Mostrá cuándo y dónde entra luz a cada punto del predio en distintas épocas del año.':
+    'Trajetória do sol para solstícios e equinócios, projetada sobre o terreno. Mostra quando e onde entra luz em cada ponto da propriedade em diferentes épocas do ano.',
+  'Visible en el mapa ✓': 'Visível no mapa ✓',
+  'Ver en el mapa': 'Ver no mapa',
+  'Cálculo astronómico puro basado en latitud ({lat}°). Radiación extraterrestre — no incluye nubosidad local.':
+    'Cálculo astronômico puro baseado na latitude ({lat}°). Radiação extraterrestre — não inclui nebulosidade local.',
+
+  // El potencial y lo que se puede hacer con él. `Alto` y `Bajo` ya están
+  // arriba, con las clases de aridez.
+  'Muy alto': 'Muito alto',
+  'Medio': 'Médio',
+  'Zona de altísimo recurso solar. Condiciones excelentes para tecnologías solares.':
+    'Zona de altíssimo recurso solar. Condições excelentes para tecnologias solares.',
+  'Buen recurso solar todo el año. Viable para paneles FV y calentadores solares.':
+    'Bom recurso solar todo o ano. Viável para painéis FV e aquecedores solares.',
+  'Recurso solar moderado. Inviernos con menor disponibilidad.':
+    'Recurso solar moderado. Invernos com menor disponibilidade.',
+  'Recurso solar limitado. Evaluar otras fuentes energéticas.':
+    'Recurso solar limitado. Avaliar outras fontes energéticas.',
+  'Secado solar de alimentos y semillas': 'Secagem solar de alimentos e sementes',
+  'Calentador solar de agua (termotanque)': 'Aquecedor solar de água (boiler)',
+  'Paneles fotovoltaicos para autoconsumo': 'Painéis fotovoltaicos para autoconsumo',
+  'Invernadero solar pasivo con orientación N': 'Estufa solar passiva com orientação N',
+  'Diseño de espacios con ventanas al norte': 'Projeto de espaços com janelas ao norte',
+  'Paneles FV con seguidor o ángulo optimizado': 'Painéis FV com rastreador ou ângulo otimizado',
+  'Cría de aves con aprovechamiento solar (pollos pastoriles)':
+    'Criação de aves com aproveitamento solar (frangos de pasto)',
+
+  // ── Las estaciones y los solsticios ──────────────────────────────────────
+  //
+  // Las seis oraciones del solsticio. Hasta la 2d-3 se armaban con una
+  // concatenación y sólo estaban las tres del hemisferio sur: las otras tres
+  // —las que ve alguien en Manaos o en Ciudad de México— no existían como
+  // clave hasta que el código corría, así que nadie las podía pedir. Ver el
+  // docblock de `lib/estaciones.ts`.
+  'Solsticio de invierno (21 dic)': 'Solstício de inverno (21 dez)',
+  'Solsticio de verano (21 jun)': 'Solstício de verão (21 jun)',
+  'Solsticio de diciembre (21 dic)': 'Solstício de dezembro (21 dez)',
+  'Solsticio de junio (21 jun)': 'Solstício de junho (21 jun)',
+  'Verano': 'Verão',
+  'Invierno': 'Inverno',
+  'Otoño': 'Outono',
+  'Primavera': 'Primavera',
+  'Equinoccio': 'Equinócio',
+  'Diciembre': 'Dezembro',
+  'Junio': 'Junho',
+  'Dic · Ene · Feb': 'Dez · Jan · Fev',
+  'Mar · Abr · May': 'Mar · Abr · Mai',
+  'Jun · Jul · Ago': 'Jun · Jul · Ago',
+  'Sep · Oct · Nov': 'Set · Out · Nov',
+  'Dic–Feb': 'Dez–Fev',
+  'Mar–May': 'Mar–Mai',
+  'Jun–Ago': 'Jun–Ago',
+  'Sep–Nov': 'Set–Nov',
+
+  // ── La rosa de los vientos, nombre largo ─────────────────────────────────
+  //
+  // Son los nombres de la rosa portuguesa, y confirman por qué la sigla es
+  // dato y no rótulo: ENE se llama «Lés-nordeste», cuya sigla sería LNE, y
+  // `azimutDeRumbo` parsea ENE. Si la sigla se tradujera, una cortina
+  // quedaría orientada al norte. Ver `lib/alero.ts`.
+  'Nornordeste': 'Nor-nordeste',
+  'Noreste': 'Nordeste',
+  'Estenordeste': 'Lés-nordeste',
+  'Este': 'Leste',
+  'Estesudeste': 'Lés-sudeste',
+  'Sudeste': 'Sudeste',
+  'Sudsudeste': 'Su-sudeste',
+  'Sudsudoeste': 'Su-sudoeste',
+  'Sudoeste': 'Sudoeste',
+  'Oestesudoeste': 'Oés-sudoeste',
+  'Oeste': 'Oeste',
+  'Oestenoroeste': 'Oés-noroeste',
+  'Noroeste': 'Noroeste',
+  'Nornoroeste': 'Nor-noroeste',
+
+  // ── El alero ─────────────────────────────────────────────────────────────
+  'Aleros y control solar': 'Beirais e controle solar',
+  'Calculá primero el clima del predio. El alero no se dimensiona con el solsticio sino con los meses que realmente se calientan acá, y eso sale de la serie de temperaturas.':
+    'Calcule primeiro o clima da propriedade. O beiral não se dimensiona com o solstício, e sim com os meses que de fato esquentam aqui, e isso sai da série de temperaturas.',
+  'Meses que piden sombra': 'Meses que pedem sombra',
+  'Ninguno. Acá el alero no está para tapar calor sino para no tapar el sol de invierno, y el criterio se da vuelta: conviene el alero más corto que igual proteja la lluvia.':
+    'Nenhum. Aqui o beiral não está para barrar calor, e sim para não barrar o sol de inverno, e o critério se inverte: convém o beiral mais curto que ainda proteja da chuva.',
+  'máxima media {tmax} °C · techo de confort {limite} °C':
+    'máxima média {tmax} °C · teto de conforto {limite} °C',
+  'Un mes pide sombra cuando su máxima media pasa el techo de confort adaptativo, que sube con el clima del lugar. En {mes} el techo está en {limite} °C y la máxima media en {tmax} °C.':
+    'Um mês pede sombra quando sua máxima média passa o teto de conforto adaptativo, que sobe com o clima do lugar. Em {mes} o teto está em {limite} °C e a máxima média em {tmax} °C.',
+  'Dimensionar para los doce meses en vez de para estos pediría un alero *{factor} veces más profundo*, porque el año entero incluye el sol rasante del invierno, que es justamente el que se quiere dejar entrar.':
+    'Dimensionar para os doze meses em vez de para estes pediria um beiral *{factor} vezes mais profundo*, porque o ano inteiro inclui o sol rasante do inverno, que é justamente o que se quer deixar entrar.',
+  'Alero para la pared al {rumbo}': 'Beiral para a parede ao {rumbo}',
+  'corte {grados}°': 'corte {grados}°',
+  '{pf} × el alto': '{pf} × a altura',
+  'Alto a sombrear, del borde del alero al piso de la abertura':
+    'Altura a sombrear, da borda do beiral ao piso da abertura',
+  'Lo decide el sol del mediodía de {mes}, a {elev}° sobre el horizonte. Es el único caso en el que la latitud y la altura del mediodía alcanzan para dimensionar.':
+    'Quem decide é o sol do meio-dia de {mes}, a {elev}° sobre o horizonte. É o único caso em que a latitude e a altura do meio-dia bastam para dimensionar.',
+  'Lo decide el sol de las {hora} de {mes}, a {hsa}° del eje de la pared y {elev}° sobre el horizonte. La altura del mediodía no ve ese rato.':
+    'Quem decide é o sol das {hora} de {mes}, a {hsa}° do eixo da parede e {elev}° sobre o horizonte. A altura do meio-dia não vê esse momento.',
+  'El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías u ojos de buey, que mantienen el mismo ángulo de corte repartido en piezas chicas.':
+    'O beiral sai mais profundo que a altura da abertura. A fonte resolve esses casos com brises ou óculos, que mantêm o mesmo ângulo de corte repartido em peças pequenas.',
+  'Lo que pide cada rumbo de pared': 'O que pede cada rumo de parede',
+  'El peor rumbo pide *{factor} veces* más alero que el mejor en este mismo predio: {peor} contra {mejor}. La pared que mira al ecuador no es la que manda.':
+    'O pior rumo pede *{factor} vezes* mais beiral que o melhor nesta mesma propriedade: {peor} contra {mejor}. A parede que olha para o equador não é a que manda.',
+  'decide {mes} {hora}': 'decide {mes} {hora}',
+  'Lo que ningún alero fijo puede hacer': 'O que nenhum beiral fixo pode fazer',
+  'No se arregla con más profundidad: la geometría del sol es simétrica alrededor del solsticio y el clima no. Se arregla con una parte móvil, con una parra de hoja caduca, o aceptando el costo a sabiendas.':
+    'Não se resolve com mais profundidade: a geometria do sol é simétrica em torno do solstício e o clima não. Resolve-se com uma parte móvel, com uma videira de folha caduca, ou aceitando o custo de olhos abertos.',
+  'Las dos paredes, no una': 'As duas paredes, não uma',
+  '¿Y el alero que ya tengo?': 'E o beiral que já tenho?',
+  'Profundidad medida': 'Profundidade medida',
+  'Tapa el *{pct} %* del sol directo del período sobre esa pared.':
+    'Barra *{pct} %* do sol direto do período sobre essa parede.',
+  'Inclinación de panel': 'Inclinação de painel',
+  '*{grados}°* desde la horizontal, mirando al {lado}, para el máximo anual.':
+    '*{grados}°* desde a horizontal, olhando para o {lado}, para o máximo anual.',
+  'La app mostraba antes {grados}°, de una regla sin fuente que optimiza el invierno y no el año. El valor de acá sale del ajuste publicado sobre PVWatts, y sigue siendo una estimación por latitud: dos ciudades a la misma latitud pueden diferir once grados según la nubosidad.':
+    'O app mostrava antes {grados}°, de uma regra sem fonte que otimiza o inverno e não o ano. O valor daqui sai do ajuste publicado sobre o PVWatts, e continua sendo uma estimativa por latitude: duas cidades na mesma latitude podem diferir onze graus conforme a nebulosidade.',
+  'Por qué sale este número': 'Por que sai este número',
+  'Lo que tapa un alero horizontal no es la altura del sol sino el *ángulo de sombra vertical*: la altura proyectada sobre el plano perpendicular a la pared. Son dos números distintos en cuanto la pared no mira exactamente al ecuador, y por eso la tabla de arriba tiene dieciséis filas y no una.':
+    'O que um beiral horizontal barra não é a altura do sol, e sim o *ângulo de sombra vertical*: a altura projetada sobre o plano perpendicular à parede. São dois números distintos tão logo a parede não olhe exatamente para o equador, e por isso a tabela de cima tem dezesseis linhas e não uma.',
+  'La hora es hora solar, no de reloj': 'A hora é hora solar, não de relógio',
+  'El mediodía solar de este punto cae a las *{hora}* del reloj de {huso}: {minutos} minutos de corrimiento. La ventana de sombra va de 9 a 16 de reloj, así que no está centrada en el sol, y eso cambia qué pared manda.':
+    'O meio-dia solar deste ponto cai às *{hora}* do relógio de {huso}: {minutos} minutos de defasagem. A janela de sombra vai das 9 às 16 de relógio, então não está centrada no sol, e isso muda qual parede manda.',
+  'Huso horario del predio (UTC)': 'Fuso horário da propriedade (UTC)',
+  'Por defecto se usa el huso nominal de la longitud. Varios países usan otro por ley —la Argentina entre ellos, con el huso de 45° O para un territorio que llega a 73° O—, y ahí el mediodía solar puede caer pasadas las 13:30. Con hora solar el mediodía estaría a las {hora} del huso nominal.':
+    'Por padrão se usa o fuso nominal da longitude. Vários países usam outro por lei —a Argentina entre eles, com o fuso de 45° O para um território que chega a 73° O—, e aí o meio-dia solar pode cair depois das 13:30. Com hora solar o meio-dia estaria às {hora} do fuso nominal.',
+  'Lo que este cálculo no mira': 'O que este cálculo não olha',
+  'Es sombra geométrica del sol directo: sin radiación difusa, sin reflejo del piso ni de una pared vecina, y sin obstrucción del horizonte. Si hay monte alto al {lado}, el alero puede sobrar y eso lo ve la cuenca visual, no esto. También supone que el alero sobresale a los costados de la abertura: si no, el sol entra de flanco.':
+    'É sombra geométrica do sol direto: sem radiação difusa, sem reflexo do piso nem de uma parede vizinha, e sem obstrução do horizonte. Se houver mata alta ao {lado}, o beiral pode sobrar, e isso quem vê é a bacia visual, não isto. Também supõe que o beiral se projeta para os lados da abertura: se não, o sol entra de flanco.',
+
+  // ── 2d-3 · Lo que el motor del alero tiene para decir ────────────────────
+  'El modelo adaptativo está calibrado con medias mensuales exteriores de {min} a {max} °C, y un mes del predio queda afuera ({meses}). Ahí el umbral es una extrapolación.':
+    'O modelo adaptativo está calibrado com médias mensais exteriores de {min} a {max} °C, e um mês da propriedade fica fora ({meses}). Ali o limiar é uma extrapolação.',
+  'El modelo adaptativo está calibrado con medias mensuales exteriores de {min} a {max} °C, y {cuantos} meses del predio quedan afuera ({meses}). Ahí el umbral es una extrapolación.':
+    'O modelo adaptativo está calibrado com médias mensais exteriores de {min} a {max} °C, e {cuantos} meses da propriedade ficam fora ({meses}). Ali o limiar é uma extrapolação.',
+  'Ningún mes supera el techo de confort: en este predio el alero no está para tapar calor sino para no tapar el sol de invierno, y el criterio de dimensionamiento es el opuesto.':
+    'Nenhum mês supera o teto de conforto: nesta propriedade o beiral não está para barrar calor, e sim para não barrar o sol de inverno, e o critério de dimensionamento é o oposto.',
+  'Los doce meses piden sombra, así que no hay un sol de invierno que convenga dejar entrar y el alero puede ser todo lo profundo que haga falta.':
+    'Os doze meses pedem sombra, então não há um sol de inverno que convenha deixar entrar e o beiral pode ser tão profundo quanto for preciso.',
+  'El corte no lo decide el mediodía sino el sol de las {hora}, a {hsa}° del eje de la pared, que trae el {frente} % de la intensidad que tendría de frente. Un alero dimensionado con la altura del mediodía no cubre ese rato.':
+    'O corte não é decidido pelo meio-dia, e sim pelo sol das {hora}, a {hsa}° do eixo da parede, que traz {frente} % da intensidade que teria de frente. Um beiral dimensionado com a altura do meio-dia não cobre esse momento.',
+  'El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías u ojos de buey que mantienen el mismo ángulo de corte en varias piezas chicas, en vez de una sola pieza voladiza.':
+    'O beiral sai mais profundo que a altura da abertura. A fonte resolve esses casos com brises ou óculos que mantêm o mesmo ângulo de corte em várias peças pequenas, em vez de uma única peça em balanço.',
+  'El sol repite el recorrido del medio de {mes} el {dia} de {mesGemelo}, así que el alero da la misma sombra los dos días. En {mes} la máxima media es de {tmaxMes} °C y en {gemelo} de {tmaxGemelo} °C: {dif} °C que el alero no puede distinguir.':
+    'O sol repete o percurso do meio de {mes} no dia {dia} de {mesGemelo}, então o beiral dá a mesma sombra nos dois dias. Em {mes} a máxima média é de {tmaxMes} °C e em {gemelo} de {tmaxGemelo} °C: {dif} °C que o beiral não consegue distinguir.',
+  'El sol del mediodía queda {dias} días del año del lado del {ladoPolo}, así que la pared que mira al {ladoPolo} también recibe sol alto y también necesita alero.':
+    'O sol do meio-dia fica {dias} dias do ano do lado do {ladoPolo}, então a parede que olha para o {ladoPolo} também recebe sol alto e também precisa de beiral.',
+  'El sol del mediodía queda siempre del lado del {ladoEcuador}: la pared del {ladoPolo} nunca lo recibe al mediodía, pero sí de mañana y de tarde.':
+    'O sol do meio-dia fica sempre do lado do {ladoEcuador}: a parede do {ladoPolo} nunca o recebe ao meio-dia, mas recebe de manhã e de tarde.',
+  'Pesando por la intensidad con que llega el sol, este alero bloquea el {pesado} % del sol directo del período. Sin pesar, la cuenta da {crudo} %: la diferencia es el sol rasante, que tapa fácil y calienta poco.':
+    'Ponderando pela intensidade com que o sol chega, este beiral bloqueia {pesado} % do sol direto do período. Sem ponderar, a conta dá {crudo} %: a diferença é o sol rasante, que se barra fácil e esquenta pouco.',
+  'El óptimo anual cae en {grados}°, casi plano. Se lleva a {piso}° porque un panel más acostado no se lava con la lluvia y el polvo cuesta más que los grados.':
+    'O ótimo anual cai em {grados}°, quase plano. Sobe-se a {piso}° porque um painel mais deitado não é lavado pela chuva, e a poeira custa mais que os graus.',
+  'Es una estimación por latitud. Dos ciudades a la misma latitud pueden tener óptimos separados por once grados según la nubosidad: Calgary 45° y Beek 34°, los dos a 51° N. Para una instalación conviene correr el cálculo del sitio.':
+    'É uma estimativa por latitude. Duas cidades na mesma latitude podem ter ótimos separados por onze graus conforme a nebulosidade: Calgary 45° e Beek 34°, as duas a 51° N. Para uma instalação, convém rodar o cálculo do sítio.',
+  'Por encima de 65° de latitud el ajuste publicado tiene pocos puntos y el óptimo depende más del clima que de la geometría.':
+    'Acima de 65° de latitude o ajuste publicado tem poucos pontos e o ótimo depende mais do clima que da geometria.',
+  'El mediodía solar cae a las {hora} del reloj nominal del huso: {minutos} minutos de corrimiento. La ventana de 9 a 16 no está centrada en el sol, y eso mueve qué pared manda.':
+    'O meio-dia solar cai às {hora} do relógio nominal do fuso: {minutos} minutos de defasagem. A janela das 9 às 16 não está centrada no sol, e isso muda qual parede manda.',
+  'El meridiano del huso se asume el nominal de la longitud. Varios países usan otro por ley —la Argentina entre ellos—, y en ese caso hay que pasarlo a mano.':
+    'Assume-se o meridiano nominal da longitude como o do fuso. Vários países usam outro por lei —a Argentina entre eles—, e nesse caso é preciso informá-lo à mão.',
+
+  // Los dos rumbos a los que puede mirar un panel o una pared, en las dos
+  // formas en que salen en pantalla: con mayúscula cuando son el rótulo de
+  // un campo y en minúscula cuando van adentro de una oración. Las dos
+  // minúsculas el guardia no las ve —una palabra sin acento en minúscula es
+  // indistinguible de un `id` para su filtro de prosa— y por eso están
+  // nombradas en `tests/unit/clima/aleroIdioma.test.ts`.
+  'Norte': 'Norte',
+  'Sur': 'Sul',
+  'norte': 'norte',
+  'sur': 'sul',
 };

@@ -1,0 +1,87 @@
+/**
+ * El aviso: lo que devuelve un motor que tiene algo que decir.
+ *
+ * ── Por qué existe ──────────────────────────────────────────────────────────
+ *
+ * Un motor no escribe oraciones. La regla salió de la 2d-2, con el balance
+ * hídrico del suelo, y el argumento vale para cualquiera: una función que
+ * devuelve «Las dos lluvias difieren 59 % (595 mm contra 943 mm)» **no se
+ * puede traducir**, porque la oración sale armada con los números adentro y no
+ * hay clave estable que buscar en el catálogo.
+ *
+ * Las dos salidas fáciles son peores. Pasarle un traductor al motor lo vuelve
+ * impuro y hace que su resultado dependa del idioma de la pantalla, que es
+ * justo lo que no puede pasar con algo que se guarda en un proyecto o que sale
+ * en un informe. Y partir la oración en pedazos deja fragmentos, que no se
+ * traducen: en otro idioma la concordancia cae en otro lugar de la frase.
+ *
+ * Así que el motor **no termina la oración**: declara sus plantillas en una
+ * tabla con nombre, una oración por línea, y devuelve la plantilla más los
+ * valores. La pantalla la cierra con `traducirAviso` de `lib/textos/index.ts`.
+ *
+ * ── Tres clases de valor, y sólo una se traduce ─────────────────────────────
+ *
+ * Los **números** pasan tal cual. Las **citas** —«FAO Soils Bulletin 52,
+ * §A.1.1»— tampoco se traducen, nunca, porque una cita traducida deja de poder
+ * buscarse, que es para lo único que está. Los **rótulos** —el nombre de un
+ * mes, el nombre de un rumbo— sí. De ahí que `datos` y `rotulos` sean dos
+ * campos y no uno.
+ *
+ * Y un rótulo puede ser **uno o varios**, por eso `rotulos` acepta un arreglo.
+ * Una oración como «dos meses del predio quedan afuera (enero, febrero)» trae
+ * una lista adentro, y una lista **ya unida** no se traduce: «enero, febrero»
+ * no es una entrada de catálogo ni puede serlo, porque las combinaciones son
+ * 2^12. Así que el motor manda los rótulos sueltos y el borde traduce cada uno
+ * y después une. Es el mismo argumento que el de no partir la oración: unir es
+ * una decisión de idioma, y se toma del lado del idioma.
+ *
+ * ── El modo de falla propio, que el guardia no ve ───────────────────────────
+ *
+ * Si la plantilla dice `{ciclos}` y el motor no manda `ciclos`, la pantalla
+ * imprime `{ciclos}` tal cual. El guardia de cobertura compara las marcas del
+ * castellano con las del portugués, que es otra cosa: las dos pueden coincidir
+ * y faltar el dato igual. Eso se mira con un test por motor, que recorre todas
+ * las ramas y exige que cada aviso devuelto tenga valor para cada marca —y que
+ * los avisos **declarados** y los **alcanzables** sean el mismo conjunto—.
+ *
+ * ── Por qué está acá y no en el motor que lo estrenó ────────────────────────
+ *
+ * Nació adentro de `balanceHidrico.ts`, que fue el primer motor en necesitarlo.
+ * `alero.ts` es el segundo, y un tipo que dos módulos comparten importándolo
+ * uno del otro no es un contrato: es una dependencia de más. El segundo uso es
+ * donde el patrón se vuelve contrato, así que vive acá. `balanceHidrico.ts` lo
+ * re-exporta para no romper a quien ya lo importaba de ahí.
+ */
+import { interpolar } from '@arteytierra/i18n/catalogo';
+
+export interface Aviso {
+  /** El castellano con marcas `{asi}`. Es la clave del catálogo. */
+  clave:    string;
+  /** Números y citas: van tal cual. */
+  datos?:   Readonly<Record<string, string | number>>;
+  /**
+   * Texto de pantalla metido adentro de la oración: se traduce en el borde.
+   * Un arreglo es una lista de rótulos, que el borde traduce uno por uno y
+   * une él: ver el encabezado.
+   */
+  rotulos?: Readonly<Record<string, string | readonly string[]>>;
+}
+
+/** Con qué se unen los rótulos de una lista. Acá y en el borde, el mismo. */
+export const UNION_DE_LISTA = ', ';
+
+/**
+ * El aviso en castellano, que es lo que la pantalla imprimía antes.
+ *
+ * Existe por dos motivos y los dos importan. Uno: las pantallas que todavía no
+ * hablan más de un idioma —el informe, las entregas de papel— no tienen por
+ * qué enterarse de nada. Dos: es con lo que los tests comprueban que el
+ * castellano no se movió ni una letra al volverse plantilla.
+ */
+export function textoDeAviso(a: Aviso): string {
+  const rotulos: Record<string, string> = {};
+  for (const [k, v] of Object.entries(a.rotulos ?? {})) {
+    rotulos[k] = Array.isArray(v) ? v.join(UNION_DE_LISTA) : (v as string);
+  }
+  return interpolar(a.clave, { ...a.datos, ...rotulos });
+}

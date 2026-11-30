@@ -140,7 +140,9 @@ export function calcularSolar(lat: number, lng: number, _clima?: DatosClima): Da
   const angulo_piso_lluvia = panel?.piso_de_lluvia ?? false;
 
   // En hemisferio sur, paneles apuntan al NORTE
-  const orientacion_optima = lat < 0 ? 'Norte' : 'Sur';
+  const orientacion_optima = lat < 0
+    ? HACIA_EL_ECUADOR.sur
+    : HACIA_EL_ECUADOR.norte;
 
   // Interpretación del potencial solar
   const ra_anual_prom = raValues.reduce((s, v) => s + v, 0) / 12;
@@ -161,34 +163,62 @@ export function calcularSolar(lat: number, lng: number, _clima?: DatosClima): Da
   };
 }
 
+/**
+ * Los rótulos y las oraciones de la interpretación, declarados.
+ *
+ * Estaban adentro de tres cadenas de ternarios y de dos `push`, que es el
+ * mismo problema de la 2d-1: el guardia de cobertura no puede recortar un
+ * bloque que no tiene nombre, así que no podía exigir estas oraciones
+ * traducidas. Castellano siempre: se traducen en el borde, con `t()`.
+ */
+const POTENCIAL = {
+  muyAlto: 'Muy alto',
+  alto:    'Alto',
+  medio:   'Medio',
+  bajo:    'Bajo',
+} as const;
+
+const DESCRIPCION = {
+  muyAlto: 'Zona de altísimo recurso solar. Condiciones excelentes para tecnologías solares.',
+  alto:    'Buen recurso solar todo el año. Viable para paneles FV y calentadores solares.',
+  medio:   'Recurso solar moderado. Inviernos con menor disponibilidad.',
+  bajo:    'Recurso solar limitado. Evaluar otras fuentes energéticas.',
+} as const;
+
+const USOS = {
+  secado:       'Secado solar de alimentos y semillas',
+  termotanque:  'Calentador solar de agua (termotanque)',
+  fvAutoconsumo: 'Paneles fotovoltaicos para autoconsumo',
+  invernadero:  'Invernadero solar pasivo con orientación N',
+  ventanas:     'Diseño de espacios con ventanas al norte',
+  fvSeguidor:   'Paneles FV con seguidor o ángulo optimizado',
+  aves:         'Cría de aves con aprovechamiento solar (pollos pastoriles)',
+} as const;
+
+/** Los dos rumbos a los que puede mirar un panel. Ver `orientacion_optima`. */
+const HACIA_EL_ECUADOR = {
+  sur:   'Norte',
+  norte: 'Sur',
+} as const;
+
 function interpretarSolar(ra_prom: number, lat: number): InterpSolar {
   // Ra promedio > 25 MJ/m²/día → zona muy soleada (ej. NOA, Córdoba)
-  const usos: string[] = [];
-  if (ra_prom > 22) {
-    usos.push('Secado solar de alimentos y semillas');
-    usos.push('Calentador solar de agua (termotanque)');
-    usos.push('Paneles fotovoltaicos para autoconsumo');
-    usos.push('Invernadero solar pasivo con orientación N');
-  } else {
-    usos.push('Calentador solar de agua (termotanque)');
-    usos.push('Diseño de espacios con ventanas al norte');
-    usos.push('Paneles FV con seguidor o ángulo optimizado');
-  }
-  if (Math.abs(lat) < 35) usos.push('Cría de aves con aprovechamiento solar (pollos pastoriles)');
+  const usos: string[] = ra_prom > 22
+    ? [USOS.secado, USOS.termotanque, USOS.fvAutoconsumo, USOS.invernadero]
+    : [USOS.termotanque, USOS.ventanas, USOS.fvSeguidor];
+  if (Math.abs(lat) < 35) usos.push(USOS.aves);
 
-  const potencial =
-    ra_prom > 28 ? 'Muy alto' :
-    ra_prom > 22 ? 'Alto'     :
-    ra_prom > 16 ? 'Medio'    : 'Bajo';
+  const banda = ra_prom > 28 ? 'muyAlto'
+    : ra_prom > 22 ? 'alto'
+    : ra_prom > 16 ? 'medio' : 'bajo';
 
   const color: InterpSolar['color'] =
     ra_prom > 22 ? 'verde' : ra_prom > 16 ? 'amarillo' : 'rojo';
 
-  const descripcion =
-    ra_prom > 28 ? 'Zona de altísimo recurso solar. Condiciones excelentes para tecnologías solares.' :
-    ra_prom > 22 ? 'Buen recurso solar todo el año. Viable para paneles FV y calentadores solares.' :
-    ra_prom > 16 ? 'Recurso solar moderado. Inviernos con menor disponibilidad.' :
-                   'Recurso solar limitado. Evaluar otras fuentes energéticas.';
-
-  return { potencial, descripcion, color, usos_optimos: usos };
+  return {
+    potencial:    POTENCIAL[banda],
+    descripcion:  DESCRIPCION[banda],
+    color,
+    usos_optimos: usos,
+  };
 }
