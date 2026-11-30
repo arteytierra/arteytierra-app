@@ -41,7 +41,32 @@ FUNC = re.compile(r'\b(de|la|el|que|los|las|un|una|con|por|para|del)\b')
 # Lo que distingue el codigo del texto no es el salto de linea: es el punto y
 # coma y el signo igual. Asi que el patron vuelve a cruzar lineas, pero NO
 # codicioso -se queda con el tramo mas corto- y lo filtra CODIGO.
-JSX = re.compile(r'>([^<>{}]{4,}?)<', re.S)
+#
+# Y la tercera vez fue la clase negada [^<>{}], que descartaba el nodo entero
+# si tenia una interpolacion adentro. Estaba escrito abajo como limite
+# conocido, en la lista de "lo que sigue sin contarse a proposito", y ahi
+# estuvo mal: no era una palabra suelta, eran 7.133 palabras, el 26 % de la
+# cascara. En un panel que dice "son {n} personas, el {p} % de las {m} que
+# viven ahi" NO hay ninguna oracion sin marca, asi que de ContextoPanel.tsx
+# veia 1.118 palabras donde hay 2.499.
+#
+# Peor: el error se curaba solo al traducir, y eso lo escondio dos veces. Una
+# oracion partida en nodos JSX con un {dato} en el medio es invisible; la
+# misma oracion vuelta t('... {dato} ...') es un literal, y los literales si
+# se cuentan. Asi que cada rebanada traducida "subia" el total -la 2d-1 de
+# 26.835 a 27.062, la 2d-2 a 27.485- y eso se leyo como que traducir
+# recuperaba prosa que el medidor no veia. La direccion era correcta y la
+# explicacion no: no subia el piso, se curaba la ceguera, y solo en los
+# archivos tocados. El control es que los cuatro archivos ya traducidos miden
+# +0, +0, +3 y +4 con el patron nuevo, y los 128 que faltan, +7.133.
+#
+# Ahora el nodo se acepta con grupos {...} de un nivel adentro -que es toda
+# interpolacion que no abre otro JSX- y cada grupo se reemplaza por un
+# espacio antes de contar. Lo que lleva JSX anidado adentro de la llave sigue
+# afuera, porque ahi el nodo de adentro se mide por su cuenta.
+JSX = re.compile(r'>((?:[^<>{}]|\{[^{}]*\})+)<', re.S)
+# Cada interpolacion, borrada antes de contar palabras: el dato no se traduce.
+MARCA = re.compile(r'\{[^{}]*\}')
 # Lo que delata al codigo ahora que el patron cruza lineas: un tramo
 # que abre o cierra un parentesis de JSX, o que trae un operador
 # logico. Sin esto entran 949 palabras de ') : (' y '0 && ('. El '?'
@@ -51,9 +76,6 @@ CODIGO = re.compile(r'[;=]|\)\s*$|^\s*\(|&&|\|\||=>|^\s*\)|\(\s*$')
 
 # Lo que sigue sin contarse, a proposito:
 #
-# - La prosa con una interpolacion en el medio -{dato}-, porque las llaves
-#   cortan el tramo. Es la misma razon por la que el guardia de cobertura
-#   pide que la oracion sea un literal entero.
 # - Las palabras sueltas capitalizadas: Bajo, Severo, Exportar. Contarlas
 #   seria peor: en esta app son 6.367 apariciones y la enorme mayoria son
 #   nombres propios -Kaqchikel, Mapuche, Valparaiso- que no se traducen. Un
@@ -114,7 +136,7 @@ for base, dirs, files in os.walk(RAIZ):
                 vistos += 1
                 pw += palabras(t)
         for m in JSX.finditer(s):
-            t = ' '.join(m.group(1).split())
+            t = ' '.join(MARCA.sub(' ', m.group(1)).split())
             if prosa(t) and not CODIGO.search(t):
                 vistos += 1
                 pw += palabras(t)
