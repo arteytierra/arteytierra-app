@@ -29,6 +29,33 @@ import { pt } from '../../../lib/textos/pt';
  * 4. **La degradación.** Lo que falta sale en castellano, nunca vacío y nunca
  *    con la clave cruda a la vista.
  *
+ * ## Lo que este guardia no podía ver, y la 2d-4 le enseñó
+ *
+ * Hasta la 2d-4 veía **una oración de dos palabras o más sin ningún valor
+ * adentro**, y nada más que eso. Hay cuatro maneras de caer afuera de esa
+ * definición y las cuatro estaban abiertas al mismo tiempo:
+ *
+ * 1. **Un valor adentro de un nodo JSX.** `textoJsxDe` pedía un tramo sin
+ *    llaves, así que descartaba el nodo entero en cuanto había un `{dato}` en
+ *    el medio. Esconbía «Trabajo sin guardar del {fecha}» en
+ *    `MapaTerrenoApp.tsx`, declarado traducido desde la 2b.
+ * 2. **Un valor adentro de un literal de plantilla.** `literalesDe` mira la
+ *    comilla simple y la doble; la invertida, no. Escondía el aviso del
+ *    trazado por crestas y el tooltip de la ETP mes por mes.
+ * 3. **Un valor por concatenación.** Lo encontró la 2d-3: el rótulo del
+ *    solsticio se armaba con un `${}` y la clave no existía hasta que el
+ *    código corría. Se arregló declarando las seis oraciones.
+ * 4. **Una sola palabra.** `pareceOracion` pedía dos, porque esa red se
+ *    aplica a *todos* los literales y los rótulos de una palabra entran por
+ *    los `id` y los diccionarios de datos. Pero para el **texto suelto del
+ *    JSX** una palabra alcanza, y ahí estaban ocho: «Orden», «Capa»,
+ *    «Dibujo», «Espejo», «Notas», «Redond.», «Rectangular» y los dos
+ *    botones de orden de capa.
+ *
+ * Las cuatro son la misma: **una oración con un valor adentro, o muy corta,
+ * se escapaba.** Lo que las junta no es el regex sino el criterio, que ahora
+ * está escrito arriba de cada red para que no haya que deducirlo.
+ *
  * ## Las dos direcciones, y por qué no son el mismo test
  *
  * La cobertura va del código al catálogo y sólo puede exigirse sobre lo que
@@ -81,6 +108,10 @@ const TRADUCIDOS = [
   // 2d-3 · el sol: el recurso y el control solar de las aberturas.
   'components/SolarPanel.tsx',
   'components/AleroBloque.tsx',
+  // 2d-4 · la leyenda del plano que se exporta. No es una pantalla sino una
+  // función pura, y entra en esta lista por lo mismo que las otras: escribe
+  // oraciones que una persona lee. Ver `lib/leyendaMapa.ts`.
+  'lib/leyendaMapa.ts',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -107,6 +138,12 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/entitlements.ts',          nombre: 'BENEFICIO_FEATURE' },
   { rel: 'components/mapa/riel.tsx',     nombre: 'TAB_DEFS' },
   { rel: 'components/mapa/riel.tsx',     nombre: 'GRUPOS_RIEL' },
+  // Las cuatro sub-pestañas del panel de represas, que es el más largo de la
+  // app. Nadie las había declarado, así que no estaban traducidas y nada lo
+  // pedía: un bloque indirecto que no está en esta lista es invisible por
+  // construcción, y por eso la lista es el contrato. Las encontró la red de
+  // una palabra de la 2d-4 —las cuatro son de una palabra—.
+  { rel: 'components/mapa/riel.tsx',     nombre: 'SUBS_REPRESA' },
   { rel: 'components/DibujoToolbar.tsx', nombre: 'HERRAMIENTAS' },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_ELEV' },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_PEND' },
@@ -269,6 +306,7 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   // módulo, antes de que exista una request, así que traducirlo pide
   // `generateMetadata` y eso saca esas páginas del prerenderizado. Es una
   // decisión pendiente, no un olvido.
+  'Ingresar',
   'Crear cuenta',
   'Nueva contraseña',
   'Primeros pasos',
@@ -305,7 +343,82 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   'Falta la dirección del viento: calculá el clima (pestaña Clima) o elegí en el panel el rumbo del que entra.',
   'Caminos y accesos',
   'Salud del cálculo',
+
+  // 6 · Siglas y nombres de formato, que la red de una palabra de la 2d-4
+  // empezó a ver. Ninguno es una palabra castellana: son el nombre de un
+  // formato de archivo, un cociente escrito como fórmula y los dos
+  // conmutadores de la barra de estado, que en un programa de CAD se llaman
+  // así en cualquier idioma —es la convención del oficio y no una
+  // traducción pendiente—.
+  'PNG',
+  'CAD',
+  'DXF',
+  'GeoTIFF',
+  'SNAP',
+  'ORTO',
+  'P/ETP',
+  'ETP',
 ]);
+
+// ## El límite de esta red, medido
+//
+// La red de una palabra corre sobre el texto suelto del JSX y **no** sobre los
+// literales. Es una decisión y no un descuido, y se midió antes de tomarla
+// —que es justo lo que no se hizo con el medidor de la cáscara, cuyo límite
+// estuvo declarado en un comentario dos fases sin que nadie lo midiera—.
+//
+// Con el mínimo en una palabra sobre los literales aparecen **unos quince
+// rótulos de pantalla más**: los cuatro `title` de las transformaciones
+// («Escalar», «Rotar», «Filas», «Columnas»), «Latitud» y «Longitud» de la
+// barra de estado, y —el más visible— las cuatro sub-pestañas del panel de
+// represas, que viven en `SUBS_REPRESA` de `riel.tsx`, un bloque que nadie
+// declaró como indirecto y que por eso no estaba ni traducido ni exigido.
+//
+// El precio son unas veinticinco declaraciones y tres filtros nuevos: las
+// rutas de módulo (`@/lib/…`, `./ClimaPanel`), los nombres de tecla de
+// `KeyboardEvent` («Enter», «Escape», «ArrowLeft») y los discriminantes en
+// camello (`arcSolar`, `matrizRect`). Vale la pena y no entra en esta
+// rebanada: queda medido acá en vez de quedar supuesto.
+
+/**
+ * Literales de plantilla de una pantalla declarada que **no** se traducen.
+ *
+ * Con cada `${…}` normalizado a `${}`, así que lo que hay que mirar al
+ * agregar uno acá es la prosa: si cambia, la declaración se rompe y hay que
+ * volver a decidir.
+ *
+ * Son, todos, **nombres que se guardan en el proyecto y salen en el DXF**, y
+ * uno de ellos se usa como dato para numerar el siguiente. Es la misma regla
+ * de la casa que el grupo 4 de arriba —lo que se muestra se traduce, lo que
+ * se guarda o se compara, no—, aplicada a los nombres que se arman con un
+ * número adentro. Las notas de un pin entran por lo mismo: son texto
+ * sembrado que después el usuario edita y que viaja guardado en el proyecto.
+ */
+const PLANTILLAS_SIN_TRADUCIR = new Set([
+  // Nombres de objeto del plano.
+  'Espejo de agua ${}',
+  'Represa ${} (ef. ${}:1)',
+  'Represa sugerida #${} (ef. ${}:1)',
+  'Keyline ${} m (principal)',
+  'Camellón — línea guía (${} %)',
+  'Cortina rompevientos (${}×${} m · ${} m protegidos)',
+  'Hilera silvopastoril ${} (${} árb.)',
+  'Acceso bebedero ${}',
+  'Cruce de vertiente (${}) sobre el camino "${}"',
+  'Cruce de vertiente (${}) — acceso bebedero ${}',
+  // Notas de pin: texto sembrado, editable y guardado. No son rótulos de
+  // pantalla sino el contenido inicial de un campo que el usuario edita y que
+  // viaja en el proyecto, así que valen lo mismo que un nombre de objeto.
+  'Muro sugerido — ${} m de ancho por ${} m de alto, ${} m³ de terraplén.',
+  'Embalsaría ${} sobre un espejo de ~${} ha.',
+  'Sitio sugerido — agua ${}, muro ${} m³',
+]);
+
+// Los rótulos de la leyenda del PNG —«Elevación del predio (120–340 m)»,
+// «Hipsométrico global», «Curvas de nivel (cada 5 m)»— **no** están acá y
+// estuvieron a punto de estarlo. Parecen nombres de capa y no lo son: la
+// leyenda se arma al entrar en modo captura, se puede editar ahí mismo y no
+// se guarda en el proyecto. Es papel, o sea pantalla. Se traducen.
 
 /** El archivo sin comentarios, para no leer un ejemplo de un docblock. */
 function sinComentarios(fuente: string): string {
@@ -317,11 +430,17 @@ function sinComentarios(fuente: string): string {
 /**
  * Si un literal parece una oración de pantalla y no un nombre de clase.
  *
- * Más exigente que `esProsa`: pide dos palabras con letras de verdad, porque
- * esta red se aplica a **todos** los literales del archivo y los rótulos de
- * una palabra entran por los diccionarios de datos y por los `id`.
+ * Más exigente que `esProsa`: pide `minimo` palabras con letras de verdad,
+ * porque sobre **todos** los literales del archivo los rótulos de una palabra
+ * entran por los diccionarios de datos y por los `id`. Dos es el default y es
+ * lo que corresponde a un literal suelto.
+ *
+ * El texto suelto del JSX pide **una**, y la diferencia no es un ajuste fino:
+ * un `<span>Orden</span>` no puede ser un `id` ni una clase ni un
+ * discriminante, porque está entre dos etiquetas. Ahí una palabra en
+ * mayúscula es un rótulo de pantalla y nada más. Con dos se escapaban ocho.
  */
-function pareceOracion(v: string): boolean {
+function pareceOracion(v: string, minimo = 2): boolean {
   if (!esProsa(v)) return false;
   if (v === 'use client' || v === 'use server') return false;
   if (v.startsWith('http') || v.includes('linear-gradient') || v.includes('[role=')) {
@@ -340,25 +459,44 @@ function pareceOracion(v: string): boolean {
   if (!/[A-ZÁÉÍÓÚÑ]/.test(v) && !/[áéíóúñ¿¡]/.test(v)) return false;
   // Los datos de un `path` de SVG: `M17.64 9.2c0-.637…`.
   if (/^[A-Za-z][\d.]/.test(v)) return false;
-  return palabrasTraducibles(v) >= 2;
+  return palabrasTraducibles(v) >= minimo;
 }
 
 /**
  * La prosa escrita suelta entre etiquetas: `<p>Hola que tal</p>`.
  *
- * El rango no admite llaves, y eso es lo que hace que el patrón sirva: una
- * oración traducida se escribe `{t('Hola que tal')}` y queda descartada sola.
- * Lo que quede es texto castellano escrito a mano en el JSX.
+ * El nodo se captura **entero, con las interpolaciones adentro**, y las marcas
+ * se borran antes de leerlo. Hasta la 2d-4 el rango no admitía llaves
+ * —`>([^<>{}]{4,}?)<`— con el argumento de que una oración traducida se
+ * escribe `{t('Hola')}` y queda descartada sola. Es cierto, y además
+ * descartaba el nodo entero en cuanto había un `{dato}` **en el medio de la
+ * prosa**, que es como está escrita la mitad de la app. Así seguía
+ * «Trabajo sin guardar del {fecha}», en castellano y en un archivo declarado
+ * traducido desde la 2b. Es el mismo error que tenía el medidor de la
+ * cáscara, que la 2d-3 arregló allá y no acá: el mismo criterio escrito en
+ * dos archivos se corrige una vez y sigue mal en el otro.
  *
- * No es codicioso —se queda con el tramo más corto— y cruza saltos de línea,
- * porque el formateador parte las oraciones largas en varias líneas. Un tramo
- * con punto y coma, con un igual o con un paréntesis de JSX es código y no
- * texto.
+ * Y la degradación es mejor que antes, no peor: que un nodo tenga prosa **y**
+ * una marca es por sí mismo una falla, porque la forma correcta
+ * —`{t('… {x} …', { x })}`— es un nodo de llaves y después de borrarlas no
+ * queda ninguna palabra. Así que no hay que comparar con nada: alcanza con
+ * que quede una palabra en pie.
+ *
+ * Cruza saltos de línea, porque el formateador parte las oraciones largas en
+ * varias líneas. Un tramo con punto y coma, con un igual o con un paréntesis
+ * de JSX es código y no texto.
  */
 function textoJsxDe(fuente: string): string[] {
   const out: string[] = [];
-  for (const m of fuente.matchAll(/>([^<>{}]{4,}?)</gs)) {
-    const t = (m[1] ?? '').split(/\s+/).join(' ').trim();
+  for (const m of fuente.matchAll(/>((?:[^<>{}]|\{[^{}]*\})+)</gs)) {
+    // Una llave que no cierra antes del `<` es el arranque de un condicional
+    // —`… del lugar.{bioma.ecorregion && <>…`—: se corta ahí, porque si no el
+    // filtro de `&&` de abajo descarta la oración entera que viene antes.
+    // Era el caso de la nota al pie del panel de contexto.
+    const crudo = (m[1] ?? '').replace(/\{[^{}]*$/, ' ');
+    // Cada interpolación, borrada antes de leer: el dato no se traduce, y lo
+    // que importa es si quedó prosa castellana alrededor.
+    const t = crudo.replace(/\{[^{}]*\}/g, ' ').split(/\s+/).join(' ').trim();
     if (!t) continue;
     // Un pipe escapado va con UNA barra: con dos, el patrón queda con una
     // alternativa vacía y entonces descarta todo. Pasaba.
@@ -370,6 +508,45 @@ function textoJsxDe(fuente: string): string[] {
     out.push(t);
   }
   return out;
+}
+
+/**
+ * Los literales de plantilla —los de comilla invertida— con su forma estable.
+ *
+ * `literalesDe` mira la comilla simple y la doble. La invertida es la tercera
+ * manera de escribir una oración con un valor adentro, y era la única que no
+ * mira nadie: ahí vivían el aviso del trazado por crestas y el tooltip de la
+ * ETP de cada mes, los dos en castellano en archivos declarados.
+ *
+ * Cada `${…}` se normaliza a `${}`, y eso es a propósito: la declaración de
+ * abajo tiene que romperse cuando alguien le cambia **la prosa** y no cuando
+ * le cambia la expresión de adentro. `Represa ${i + 1}` y `Represa ${n}` son
+ * el mismo rótulo.
+ */
+function plantillasDe(fuente: string): string[] {
+  const out: string[] = [];
+  for (const m of fuente.matchAll(/`((?:[^`\\]|\\.)*)`/gs)) {
+    const v = (m[1] ?? '')
+      .replace(/\$\{(?:[^{}]|\{[^{}]*\})*\}/g, '\u0000')
+      .split(/\s+/)
+      .join(' ')
+      .trim();
+    if (v) out.push(v.replace(/\u0000/g, '${}'));
+  }
+  return out;
+}
+
+/**
+ * Si un literal de plantilla es una oración de pantalla.
+ *
+ * Las plantillas son, en su enorme mayoría, cadenas de clases de Tailwind y
+ * URLs. El filtro es el de `pareceOracion` con las marcas ya normalizadas, y
+ * pide dos palabras: una sola palabra con un `${}` al lado es casi siempre un
+ * identificador compuesto.
+ */
+function pareceOracionDePlantilla(v: string): boolean {
+  if (v.includes('/')) return false;        // rutas y URLs
+  return pareceOracion(v.replace(/\$\{\}/g, '{x}'), 2);
 }
 
 function leer(rel: string): string {
@@ -533,12 +710,22 @@ describe('los textos traducidos', () => {
       for (const { rel: r, nombre } of BLOQUES_INDIRECTOS) {
         if (r === rel) for (const v of literalesDe(bloque(fuente, nombre))) propias.add(v);
       }
-      // Las dos formas de escribir una oración: un literal y texto suelto
-      // en el JSX. La segunda es la que se escapa de todo lo demás,
-      // porque no es un literal y ningún extractor de claves la ve.
-      for (const v of [...literalesDe(fuente), ...textoJsxDe(fuente)]) {
+      // Las tres formas de escribir una oración, con el mínimo de palabras
+      // que le corresponde a cada una. El texto suelto del JSX pide una
+      // sola: entre dos etiquetas no puede haber un `id` ni una clase.
+      for (const v of literalesDe(fuente)) {
         if (pareceOracion(v) && !propias.has(v) && !SIN_TRADUCIR_A_PROPOSITO.has(v)) {
           sueltas.push(`${rel}: ${v}`);
+        }
+      }
+      for (const v of textoJsxDe(fuente)) {
+        if (pareceOracion(v, 1) && !propias.has(v) && !SIN_TRADUCIR_A_PROPOSITO.has(v)) {
+          sueltas.push(`${rel}: ${v}`);
+        }
+      }
+      for (const v of plantillasDe(fuente)) {
+        if (pareceOracionDePlantilla(v) && !PLANTILLAS_SIN_TRADUCIR.has(v)) {
+          sueltas.push(`${rel}: \`${v}\``);
         }
       }
     }

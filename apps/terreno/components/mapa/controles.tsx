@@ -95,11 +95,11 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
             </div>
           </div>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">Notas</label>
+            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Notas')}</label>
             <textarea className={inputCls + ' resize-none'} rows={2} value={pin.notas} onChange={e => onUpdate({ notas: e.target.value })} />
           </div>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">Coordenadas</label>
+            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Coordenadas')}</label>
             <div className="flex gap-1">
               <input type="number" step="0.00001"
                 value={pin.lat}

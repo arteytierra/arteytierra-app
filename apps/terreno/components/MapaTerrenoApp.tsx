@@ -69,6 +69,7 @@ import { crearPin, type Pin } from '@/lib/pines';
 import { crearCamino, type Camino } from '@/lib/caminos';
 import { PerfilPanel } from './PerfilPanel';
 import { calcularArcoSolar, calcularRadioArco, type DatosArcoSolar } from '@/lib/arco_solar';
+import { construirLeyenda } from '@/lib/leyendaMapa';
 import { shaderDesdeDEM, gradienteCss, PALETAS_ELEV, PALETAS_PEND, type DatosShader } from '@/lib/shaders';
 import { calcularCurvasProgresivo, intervaloAutomatico, intervaloConfiablePara, intervaloConfiableRemoto, nivelesEstimados, NIVELES_MUCHOS, type CurvaNivel } from '@/lib/curvasNivel';
 import { incertidumbreDeCota } from '@/lib/modeloDeclarado';
@@ -1512,9 +1513,26 @@ export function MapaTerrenoApp({
       : res.cruces.length === 1
       ? t(' · 1 cruce de vertiente: {tipos} (marcado con pin)', { tipos: res.cruces.map(c => c.tipo).join(', ') })
       : t(' · {cuantos} cruces de vertiente: {tipos} (marcados con pin)', { cuantos: res.cruces.length, tipos: res.cruces.map(c => c.tipo).join(', ') });
+    // Y la oración que las cierra también va entera, por el mismo motivo.
+    // Estaba escrita como literal de plantilla —la comilla invertida— y así
+    // no la veía nadie: el guardia mira la comilla simple y la doble. Es la
+    // segunda de las cuatro maneras de escribir una oración con un valor
+    // adentro; la 2d-4 cerró las cuatro.
+    // El largo no pasa por el catálogo: «km» y «m» son símbolos del SI y se
+    // escriben igual en todos los idiomas. Una entrada `'{km} km'` sería una
+    // línea de catálogo que nadie va a traducir nunca.
+    const largo = res.longitud_m >= 1000
+      ? `${(res.longitud_m / 1000).toFixed(2)} km`
+      : `${res.longitud_m} m`;
     return {
       ok: true,
-      msg: `Trazado por crestas: ${res.longitud_m >= 1000 ? (res.longitud_m / 1000).toFixed(2) + ' km' : res.longitud_m + ' m'} · pend. media ${res.pendiente_media_pct}% (máx ${res.pendiente_max_pct}%) · ${Math.round(res.frac_cresta * 100)}% por cresta${cruceTxt}`,
+      msg: t('Trazado por crestas: {largo} · pend. media {media}% (máx {maxima}%) · {cresta}% por cresta{cruces}', {
+        largo,
+        media:  res.pendiente_media_pct,
+        maxima: res.pendiente_max_pct,
+        cresta: Math.round(res.frac_cresta * 100),
+        cruces: cruceTxt,
+      }),
     };
   }, [mojones]);
 
@@ -2807,62 +2825,36 @@ export function MapaTerrenoApp({
   }, [tab]);
 
   // ─── Leyenda para captura ─────────────────────────────────────────────────
-  const leyendaItems = useMemo(() => {
-    const items: Array<{ color?: string; dash?: boolean; icon?: string; label: string }> = [];
-    if (capas.terreno && mojones.length >= 3)
-      items.push({ color: '#D9A441', label: 'Predio' });
-    if (capas.terrariumElev)
-      items.push({ color: 'linear-gradient(90deg,#1565C0,#66BB6A,#FFEE58,#8D6E63)', label: `Hipsométrico global (${terrariumElevMin}–${terrariumElevMax} m)` });
-    if (capas.shaderElev && datosShader)
-      // Con el rango explícito: es una escala relativa a ESTE predio, así que sin
-      // los números el color no dice nada (y antes, además, compartía gradiente
-      // con el hipsométrico y en la leyenda quedaban indistinguibles).
-      items.push({ color: gradienteCss(PALETAS_ELEV[paletaShader.elev].ramp), label: `Elevación del predio (${Math.round(datosShader.elev_min)}–${Math.round(datosShader.elev_max)} m)` });
-    if (capas.shaderPend && datosShader)
-      items.push({ color: gradienteCss(PALETAS_PEND[paletaShader.pend].ramp), label: `Pendiente (0–${Math.round(datosShader.pend_max)} %)` });
-    if (capas.curvasNivel && curvasNivel.length > 0)
-      items.push({ color: colorCurvas.normal, dash: true, label: `Curvas de nivel${intervaloCurvasEfectivo ? ` (cada ${intervaloCurvasEfectivo} m)` : ''}` });
-    // Arco solar
-    if (capas.arcSolar) {
-      // Estos tres rótulos repiten a mano los que arma `lib/estaciones.ts`
-      // según el hemisferio, así que en el norte la leyenda del PNG puede
-      // decir «verano» donde el arco es el de invierno. Es un defecto
-      // anterior y se arregla con la rebanada del arco solar; acá queda la
-      // traducción, que es lo que esta rebanada sí puede cerrar.
-      items.push({ color: '#FF5722', dash: true, label: t('Solsticio de verano (21 dic)') });
-      items.push({ color: '#43A047', dash: true, label: t('Equinoccios (21 mar / 23 sep)') });
-      items.push({ color: '#1E88E5', dash: true, label: t('Solsticio de invierno (21 jun)') });
-    }
-    const catVistas = new Set<string>();
-    zonasFiltradas.forEach(z => {
-      const key = z.categoria;
-      if (!catVistas.has(key)) {
-        catVistas.add(key);
-        items.push({ color: z.color ?? CATEGORIAS_ZONA[z.categoria].color, label: CATEGORIAS_ZONA[z.categoria].label });
-      }
-    });
-    const tiposVistos = new Set<string>();
-    sectoresFiltrados.forEach(s => {
-      const key = s.tipo;
-      if (!tiposVistos.has(key)) {
-        tiposVistos.add(key);
-        items.push({ color: s.color ?? TIPOS_SECTOR[s.tipo].color, dash: true, label: TIPOS_SECTOR[s.tipo].label });
-      }
-    });
-    caminosFiltrados.forEach(c => items.push({ color: c.color, label: c.nombre }));
-    aguadasFiltradas.forEach(a => {
-      if (a.tipo === 'represa') items.push({ icon: '🏊', label: a.nombre });
-      else items.push({ color: a.tipo === 'swale' ? '#26A69A' : '#66BB6A', dash: true, label: a.nombre });
-    });
-    pinesFiltrados.forEach(p => items.push({ icon: p.icono, label: p.nombre }));
-    // Dibujos de usuario con nombre propio (los anónimos no ensucian la leyenda)
-    dibujosFiltrados.forEach(d => {
-      if (!d.nombre) return;
-      const esLinea = d.tipo === 'linea' || d.tipo === 'curva' || d.tipo === 'cota';
-      items.push({ color: d.color, dash: esLinea, label: d.nombre });
-    });
-    return items;
-  }, [capas, mojones.length, datosShader, paletaShader, zonasFiltradas, sectoresFiltrados, caminosFiltrados, aguadasFiltradas, pinesFiltrados, dibujosFiltrados, terrariumElevMin, terrariumElevMax, curvasNivel, colorCurvas, intervaloCurvasEfectivo]);
+  // El armado vive en `lib/leyendaMapa.ts`, que es una función pura: ahí se
+  // la puede interrogar con una latitud del hemisferio norte, que es
+  // exactamente lo que hacía falta para que los tres rótulos del arco solar
+  // no pudieran volver a decir «verano» en diciembre en Ámsterdam.
+  const leyendaItems = useMemo(() => construirLeyenda({
+    capas: {
+      terreno:       capas.terreno,
+      terrariumElev: capas.terrariumElev,
+      shaderElev:    capas.shaderElev,
+      shaderPend:    capas.shaderPend,
+      curvasNivel:   capas.curvasNivel,
+      arcSolar:      capas.arcSolar,
+    },
+    hayPredio: mojones.length >= 3,
+    terrarium: { min: terrariumElevMin, max: terrariumElevMax },
+    shader:    datosShader,
+    paleta:    paletaShader,
+    curvas:    {
+      hay:        curvasNivel.length > 0,
+      color:      colorCurvas.normal,
+      intervaloM: intervaloCurvasEfectivo,
+    },
+    latArco:  arcoSolarOffset?.lat ?? latCentro,
+    zonas:    zonasFiltradas,
+    sectores: sectoresFiltrados,
+    caminos:  caminosFiltrados,
+    aguadas:  aguadasFiltradas,
+    pines:    pinesFiltrados,
+    dibujos:  dibujosFiltrados,
+  }, t), [capas, mojones.length, datosShader, paletaShader, zonasFiltradas, sectoresFiltrados, caminosFiltrados, aguadasFiltradas, pinesFiltrados, dibujosFiltrados, terrariumElevMin, terrariumElevMax, curvasNivel, colorCurvas, intervaloCurvasEfectivo, arcoSolarOffset, latCentro, t]);
 
   // ─── Iniciar captura de PNG (reutilizado por menú Exportar y paleta) ──────────
   // El candado va acá y no en cada botón: es la única puerta al modo captura, y
@@ -3571,7 +3563,7 @@ export function MapaTerrenoApp({
                       subRepresa === s.id ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-700/55 hover:text-ink-700'
                     }`}
                   >
-                    {s.label}
+                    {t(s.label)}
                   </button>
                 ))}
               </div>
@@ -3814,13 +3806,15 @@ export function MapaTerrenoApp({
         ) : (
           <div className="absolute top-3 left-3 z-[1001] no-print flex items-center gap-2 px-4 py-2 rounded-full shadow-raised text-xs font-medium bg-white border border-bone-200 text-ink-800 whitespace-nowrap">
             <span className="text-moss-700">
-              Trabajo sin guardar del {formatearFechaHoraCorta(autosaveBanner.savedAt)}
+              {t('Trabajo sin guardar del {fecha}', {
+                fecha: formatearFechaHoraCorta(autosaveBanner.savedAt),
+              })}
             </span>
             <button
               onClick={handleRestaurarAutosave}
               className="px-2.5 py-1 rounded-md bg-moss-700 text-bone-50 hover:bg-moss-900 transition-colors text-[10px] font-semibold"
             >
-              Restaurar
+              {t('Restaurar')}
             </button>
             <button
               onClick={handleDescartarAutosave}

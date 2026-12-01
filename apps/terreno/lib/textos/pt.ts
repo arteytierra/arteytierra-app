@@ -1673,4 +1673,45 @@ export const pt: Catalogo = {
   'Sur': 'Sul',
   'norte': 'norte',
   'sur': 'sul',
+
+  // ── 2d-4 · Lo que el guardia no podía ver ───────────────────────────────
+  //
+  // Veintitrés oraciones y rótulos que estaban en castellano **en archivos
+  // declarados traducidos desde la 2b**, y que ninguna red podía acusar
+  // porque el guardia sólo veía una oración de dos palabras o más sin
+  // ningún valor adentro. Ver el encabezado de
+  // `tests/unit/estetica/textos.test.ts`.
+  'Trabajo sin guardar del {fecha}': 'Trabalho não salvo de {fecha}',
+  'Restaurar': 'Restaurar',
+  'Trazado por crestas: {largo} · pend. media {media}% (máx {maxima}%) · {cresta}% por cresta{cruces}':
+    'Traçado por cristas: {largo} · decliv. média {media}% (máx {maxima}%) · {cresta}% por crista{cruces}',
+  // La leyenda del PNG. «Pendiente (0–{max} %)», «Curvas de nivel» y
+  // «Elevación del predio» ya estaban arriba, traducidas para el panel de
+  // capas: la leyenda repetía las mismas oraciones en literales de
+  // plantilla, al lado de las claves que ya existían.
+  'Predio': 'Propriedade',
+  'Hipsométrico global ({min}–{max} m)': 'Hipsométrico global ({min}–{max} m)',
+  // El tooltip de cada barra del gráfico de ETP mensual. El mes ya pasaba por
+  // `t()` adentro de la plantilla; el marco que lo rodeaba, no.
+  'ETP {mes}: {mm} mm': 'ETP {mes}: {mm} mm',
+  // La barra de dibujo y los controles del mapa: rótulos de una palabra
+  // escritos sueltos entre dos etiquetas, que es el único lugar donde una
+  // palabra sola no puede ser un `id`.
+  'Orden': 'Ordem',
+  '← Atrás': '← Recuar',
+  'Adelante →': 'Avançar →',
+  'Capa': 'Camada',
+  'Dibujo': 'Desenho',
+  'Elemento': 'Elemento',
+  'Transformar': 'Transformar',
+  'Redond.': 'Arred.',
+  'Espejo': 'Espelho',
+  'Rectangular': 'Retangular',
+  'Notas': 'Notas',
+  'Coordenadas': 'Coordenadas',
+  // Las cuatro sub-pestañas del panel de represas (`SUBS_REPRESA`), que
+  // vivían en un bloque que nadie había declarado.
+  'Sugerencias': 'Sugestões',
+  'Embalse': 'Reservatório',
+  'Año': 'Ano',
 };

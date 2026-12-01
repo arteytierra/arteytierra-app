@@ -122,7 +122,7 @@ export function DibujoToolbar({
     <div className={`bg-white/97 backdrop-blur-sm rounded-xl shadow-raised border border-bone-200 p-2 space-y-2 min-w-[160px] ${inHeader ? 'fixed top-12 left-1/2 -translate-x-1/2 z-[1300] max-h-[calc(100vh-4rem)] overflow-y-auto overflow-x-hidden' : 'max-h-[calc(100vh-12rem)] overflow-y-auto overflow-x-hidden'}`}>
       <div className="flex items-center justify-between">
         <span className="text-[9px] font-bold text-ink-700 uppercase tracking-wide">
-          {editando ? 'Elemento' : 'Transformar'}
+          {editando ? t('Elemento') : t('Transformar')}
         </span>
         <button onClick={() => setPanelOpen(false)} className="text-ink-700/30 hover:text-ink-700 transition-colors">
           <X className="w-3 h-3" />
@@ -167,18 +167,18 @@ export function DibujoToolbar({
       {/* Orden de capas (adelante / atrás) */}
       {editando && (onMoverAdelante || onMoverAtras) && (
         <div className="border-t border-bone-200 pt-1.5">
-          <label className="block text-[8px] text-ink-700/50 uppercase mb-1">Orden</label>
+          <label className="block text-[8px] text-ink-700/50 uppercase mb-1">{t('Orden')}</label>
           <div className="flex items-center gap-1">
             {onMoverAtras && (
               <button onClick={onMoverAtras} title={t('Mover atrás')}
                 className="flex-1 text-[9px] py-0.5 rounded bg-bone-100 hover:bg-bone-200 text-ink-700 transition-colors">
-                ← Atrás
+                {t('← Atrás')}
               </button>
             )}
             {onMoverAdelante && (
               <button onClick={onMoverAdelante} title={t('Mover adelante')}
                 className="flex-1 text-[9px] py-0.5 rounded bg-bone-100 hover:bg-bone-200 text-ink-700 transition-colors">
-                Adelante →
+                {t('Adelante →')}
               </button>
             )}
           </div>
@@ -193,7 +193,7 @@ export function DibujoToolbar({
 
       {editando && capasUsuario && capasUsuario.length > 1 && onMoverACapa && (
         <div className="border-t border-bone-200 pt-1.5">
-          <label className="block text-[8px] text-ink-700/50 uppercase mb-0.5">Capa</label>
+          <label className="block text-[8px] text-ink-700/50 uppercase mb-0.5">{t('Capa')}</label>
           <select
             value={capaSeleccionado ?? 'default'}
             onChange={e => onMoverACapa(e.target.value)}
@@ -342,7 +342,7 @@ export function DibujoToolbar({
           className="flex items-center gap-1.5 px-3 h-7 rounded-lg bg-white/97 backdrop-blur-sm shadow-paper border border-bone-200 text-[10px] text-ink-700/70 hover:text-moss-700 transition-colors"
         >
           <ChevronDown className="w-3.5 h-3.5" />
-          Dibujo
+          {t('Dibujo')}
         </button>
       </div>
     );
@@ -471,7 +471,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
 
   return (
     <div className={`w-40 px-1 space-y-1 ${disabled ? 'opacity-60' : ''}`}>
-      <p className="text-[8px] text-ink-700/50 uppercase">Transformar</p>
+      <p className="text-[8px] text-ink-700/50 uppercase">{t('Transformar')}</p>
 
       <div className="flex items-center gap-1">
         <Scaling className="w-3 h-3 text-ink-700/50 shrink-0" />
@@ -501,7 +501,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
       </div>
 
       <div className="flex items-center gap-1">
-        <span className="text-[8px] text-ink-700/40 shrink-0 w-9">Redond.</span>
+        <span className="text-[8px] text-ink-700/40 shrink-0 w-9">{t('Redond.')}</span>
         <input className={inputCls} value={fil} onChange={e => setFil(e.target.value)} title={t('Radio de redondeo (m)')} />
         <span className="text-[8px] text-ink-700/40">m</span>
         <button className={btnCls} title={t('Redondear esquinas (fillet)')} onClick={() => { const r = num(fil); if (r > 0) onTransformar({ op: 'fillet', radio: r }); }}>
@@ -519,7 +519,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
       </div>
 
       <div className="flex items-center gap-1">
-        <span className="text-[8px] text-ink-700/40 mr-auto">Espejo</span>
+        <span className="text-[8px] text-ink-700/40 mr-auto">{t('Espejo')}</span>
         <button className="w-6 h-6 rounded flex items-center justify-center bg-bone-100 hover:bg-bone-200 text-ink-700 transition-colors"
           title={t('Espejo horizontal')} onClick={() => onTransformar({ op: 'espejo', eje: 'vertical' })}>
           <FlipHorizontal2 className="w-3.5 h-3.5" />
@@ -537,7 +537,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
 
       {matriz && (
         <div className="space-y-1 pl-1 border-l border-bone-200">
-          <p className="text-[8px] text-ink-700/40 uppercase">Rectangular</p>
+          <p className="text-[8px] text-ink-700/40 uppercase">{t('Rectangular')}</p>
           <div className="flex items-center gap-1">
             <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={filas} onChange={e => setFilas(e.target.value)} title="Filas" />
             <span className="text-[8px] text-ink-700/40">×</span>
@@ -548,7 +548,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
               <Check className="w-3 h-3" />
             </button>
           </div>
-          <p className="text-[8px] text-ink-700/40 uppercase">Polar</p>
+          <p className="text-[8px] text-ink-700/40 uppercase">{t('Polar')}</p>
           <div className="flex items-center gap-1">
             <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={pN} onChange={e => setPN(e.target.value)} title="Cantidad" />
             <input className="w-10 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={pAng} onChange={e => setPAng(e.target.value)} title={t('Ángulo total (°)')} />

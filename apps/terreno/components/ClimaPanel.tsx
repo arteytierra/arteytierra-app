@@ -718,7 +718,7 @@ function GraficoMensual({ meses }: { meses: MesDato[] }) {
               <div className="flex-1 flex flex-col justify-end" title={`${t(m.mes)}: ${m.precip_mm} mm`}>
                 <div className="bg-water-500 rounded-t-sm opacity-80" style={{ height: (m.precip_mm / maxVal) * H, minHeight: 1 }} />
               </div>
-              <div className="flex-1 flex flex-col justify-end" title={`ETP ${t(m.mes)}: ${m.etp_mm} mm`}>
+              <div className="flex-1 flex flex-col justify-end" title={t('ETP {mes}: {mm} mm', { mes: t(m.mes), mm: m.etp_mm })}>
                 <div className="bg-clay-500 rounded-t-sm opacity-80" style={{ height: (m.etp_mm / maxVal) * H, minHeight: 1 }} />
               </div>
             </div>
