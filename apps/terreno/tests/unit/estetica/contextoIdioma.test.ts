@@ -2,7 +2,7 @@ import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { Locale } from '@arteytierra/i18n';
-import { ProveedorIdioma, useTextos, useTextosRicos, rico } from '../../../lib/contextoIdioma';
+import { ProveedorIdioma, useLocale, useTextos, useTextosRicos, rico } from '../../../lib/contextoIdioma';
 import { textos } from '../../../lib/textos';
 
 /**
@@ -36,6 +36,17 @@ function Hondo(): ReactNode {
 function ConEnfasis(): ReactNode {
   const tr = useTextosRicos();
   return createElement('p', null, tr('Elegí un elemento y colocalo *a escala real* sobre el mapa. Los redondos y los vehículos se estampan con un clic (el sello queda activo para poner varios); los *canteros y masas* se dibujan a mano (clic en cada vértice, Enter para cerrar). Se ven también en la vista 3D.'));
+}
+
+/**
+ * Una que pregunta el idioma en vez de pedir una oración traducida.
+ *
+ * Es lo que hace `MarcaCastellano` del panel de contexto: la única razón
+ * legítima para querer el `locale` en un componente cliente es hablar **de**
+ * un texto que no se tradujo. Ver el docblock de `useLocale`.
+ */
+function SondaIdioma(): ReactNode {
+  return createElement('span', null, useLocale());
 }
 
 function renderizar(nodo: ReactNode): string {
@@ -104,6 +115,22 @@ describe('el idioma en el árbol cliente', () => {
     );
     expect(html).toContain('<button>topografia</button>');
     expect(html).toContain('grade densa');
+  });
+
+  it('EL IDIOMA TAMBIÉN VIAJA, NO SÓLO EL TRADUCTOR', () => {
+    // `useLocale()` cuelga de un contexto propio y no del traductor: son dos
+    // proveedores anidados en `ProveedorIdioma`. Si alguien los desanida, el
+    // traductor sigue funcionando y esto se pone rojo.
+    expect(conIdioma('pt', createElement(SondaIdioma))).toContain('>pt<');
+    expect(conIdioma('fr', createElement(SondaIdioma))).toContain('>fr<');
+  });
+
+  it('SIN PROVEEDOR EL IDIOMA ES EL DE LA CASA', () => {
+    // La marca «ES» del panel de contexto se dibuja cuando el idioma **no**
+    // es el de la casa. Si el default fuera otra cosa, un panel montado sin
+    // proveedor —un test, una pantalla nueva— avisaría de una traducción
+    // pendiente sobre un texto que la persona está leyendo en su idioma.
+    expect(renderizar(createElement(SondaIdioma))).toContain('>es<');
   });
 
   it('`rico` ES LO QUE USA QUIEN MONTA EL PROVEEDOR', () => {

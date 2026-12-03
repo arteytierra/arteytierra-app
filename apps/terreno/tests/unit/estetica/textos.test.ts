@@ -112,6 +112,10 @@ const TRADUCIDOS = [
   // función pura, y entra en esta lista por lo mismo que las otras: escribe
   // oraciones que una persona lee. Ver `lib/leyendaMapa.ts`.
   'lib/leyendaMapa.ts',
+  // 2d-4 · el contexto del predio. Es el único panel donde la cáscara y el
+  // contenido se tocan en la misma pantalla: acá se tradujo el marco y quedó
+  // marcado lo que sigue en castellano. Ver el encabezado del archivo.
+  'components/ContextoPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -169,6 +173,9 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/clima.ts',                 nombre: 'CLASES_ARIDEZ' },
   // Las cuatro oraciones de qué se mueve entre dos clases.
   { rel: 'lib/koppenBeck.ts',            nombre: 'queSeMueve' },
+  // Los tres rótulos de vigencia de una práctica documentada. Van en una
+  // tabla y no en el JSX porque la clave es el valor guardado de la ficha.
+  { rel: 'components/ContextoPanel.tsx', nombre: 'ROTULO_VIGENCIA' },
   // Lo que el motor del balance hídrico tiene para decir. `AVISOS` no es una
   // tabla de rótulos como las de arriba: son **plantillas** con marcas
   // `{asi}`, y el motor devuelve cuál usar y con qué valores en vez de
@@ -292,6 +299,19 @@ const IGUALES_A_PROPOSITO = new Set([
   '{mes}: {horas} h',
   'corte {grados}°',
   'decide {mes} {hora}',
+  // 2d-4 · el contexto del predio. Dos encabezados de sección que se
+  // escriben igual en los dos idiomas, cada uno por su razón.
+  //
+  // El argentino, porque las dos palabras que lo componen son idénticas en
+  // portugués y la tercera es la sigla del organismo, que es un nombre
+  // propio.
+  'Comunidades registradas · INAI',
+  // El brasileño, porque su castellano **ya estaba en portugués**: nombra el
+  // cuadro del IBGE con el título que el IBGE le puso. Está en el catálogo
+  // igual, y no declarado como nombre propio, porque es una oración de
+  // pantalla: el día que haya inglés hay que decidir qué dice ahí, y una
+  // entrada ausente no obliga a decidir nada.
+  'População indígena · Censo 2022 · Brasil',
 ]);
 
 /**
@@ -358,6 +378,9 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   'ORTO',
   'P/ETP',
   'ETP',
+  // La marca de sección sin traducir del panel de contexto. Es el código del
+  // idioma y no una palabra: traducirlo sería escribir «ES» en portugués.
+  'ES',
 ]);
 
 // ## El límite de esta red, medido

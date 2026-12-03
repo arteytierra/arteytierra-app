@@ -49,6 +49,27 @@ const CASTELLANO: Traductor = textos(DEFAULT_LOCALE);
 const Ctx = createContext<Traductor>(CASTELLANO);
 
 /**
+ * Y en qué idioma está hablando, que no es lo mismo que la función `t`.
+ *
+ * Casi ninguna pantalla lo necesita: para traducir alcanza con `t`, y
+ * preguntar el idioma para decidir qué decir es, nueve de cada diez veces, la
+ * señal de que la oración tenía que haber sido una clave del catálogo.
+ *
+ * La décima es real y apareció en la 2d-4. El panel de contexto muestra, en la
+ * misma pantalla, el marco que escribió acequia —que se traduce— y la ficha
+ * de la ecorregión, los saberes y los análogos, que son **contenido** y no se
+ * traducen en esta fase. Un lector de portugués abre «Ecosistema» y encuentra
+ * tres párrafos en castellano adentro de un panel en portugués: si la pantalla
+ * no dice nada, eso se lee como una falla. Para decirlo hay que saber que se
+ * está hablando otro idioma.
+ *
+ * El default es `DEFAULT_LOCALE`, igual que el del traductor, así que una
+ * pantalla fuera del proveedor no avisa nada —no hay nada que avisar: está
+ * hablando castellano—.
+ */
+const CtxLocale = createContext<Locale>(DEFAULT_LOCALE);
+
+/**
  * Pone el idioma a disposición de todo lo que cuelgue abajo.
  *
  * Lo monta `MapaTerrenoApp` con el locale que resolvió `/mapa/page.tsx` en el
@@ -56,7 +77,11 @@ const Ctx = createContext<Traductor>(CASTELLANO);
  */
 export function ProveedorIdioma({ locale, children }: { locale: Locale; children: ReactNode }) {
   const t = useMemo(() => textos(locale), [locale]);
-  return <Ctx.Provider value={t}>{children}</Ctx.Provider>;
+  return (
+    <CtxLocale.Provider value={locale}>
+      <Ctx.Provider value={t}>{children}</Ctx.Provider>
+    </CtxLocale.Provider>
+  );
 }
 
 /**
@@ -67,6 +92,17 @@ export function ProveedorIdioma({ locale, children }: { locale: Locale; children
  */
 export function useTextos(): Traductor {
   return useContext(Ctx);
+}
+
+/**
+ * En qué idioma está esta pantalla. Ver el comentario de `CtxLocale`.
+ *
+ * Antes de usarlo: si la respuesta va a ser «entonces muestro otra oración»,
+ * la oración va al catálogo y esto no hace falta. Sirve para hablar de un
+ * texto que **no** se tradujo, que es otra cosa.
+ */
+export function useLocale(): Locale {
+  return useContext(CtxLocale);
 }
 
 /** Una oración traducida, con `*lo resaltado*` dibujado como se le indique. */

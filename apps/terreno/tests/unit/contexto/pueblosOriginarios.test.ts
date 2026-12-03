@@ -269,8 +269,10 @@ describe('el panel de contexto', () => {
   it('muestra la sección y la resuelve con la ubicación, no con la ecorregión', () => {
     // La sección se llama «Pueblos originarios» y adentro tiene dos rótulos,
     // uno por fuente: desde que entró el censo, el título no puede prometer
-    // sólo comunidades registradas.
-    expect(panel).toContain('titulo="Pueblos originarios"');
+    // sólo comunidades registradas. Desde la 2d-4 pasa por `t()`, que es lo
+    // que hace que exista en portugués; lo que este test cuida —que el
+    // título sea ese y no «Comunidades registradas»— no cambió.
+    expect(panel).toContain("titulo={t('Pueblos originarios')}");
     expect(panel).toContain('Comunidades registradas · INAI');
     expect(panel).toContain('registroDelPunto(ubicacion)');
   });
@@ -299,7 +301,13 @@ describe('el panel de contexto', () => {
     // El texto que esta capa no puede contener. Si aparece, algo se resumió
     // mal: la ausencia en el registro es del trámite, no de la gente.
     expect(panel).not.toMatch(/no hay pueblos originarios/i);
-    expect(panel).toContain('sin comunidades <em>registradas</em>');
+    // La bastardilla de «registradas» viajaba como un `<em>` en el medio de
+    // la oración, que es exactamente lo que parte una oración en pedazos y la
+    // vuelve intraducible. Desde la 2d-4 viaja como `*registradas*` adentro
+    // de la clave y el borde decide con qué etiqueta pintarla. Se piden las
+    // dos mitades: el énfasis en la oración y el `<em>` que lo dibuja.
+    expect(panel).toContain('sin comunidades *registradas*');
+    expect(panel).toContain('texto => <em>{texto}</em>');
   });
 
   it('muestra la fecha de la foto y la licencia junto a los números', () => {

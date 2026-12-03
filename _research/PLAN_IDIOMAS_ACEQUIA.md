@@ -157,7 +157,14 @@ confundir con esto: **partir un condicional en dos oraciones enteras**.
 «Faltan 1 año» era una oración con un pedazo pegado y pasó a ser dos —«Falta
 un año» y «Faltan {n} años»—, y eso duplica las palabras comunes a las dos.
 Se mide: la 2d-3 llevó la cáscara de 34.625 a **34.690**, sesenta y cinco
-palabras, que es el orden correcto para una rebanada.
+palabras, que es el orden correcto para una rebanada. La 2d-4 la llevó a
+**35.146**, y son cuatrocientas cincuenta y seis: es la rebanada que más
+oraciones partió en dos, porque el panel de contexto escribe el singular y el
+plural de todo —«Una comunidad registrada, de un pueblo» y sus tres
+hermanas— y porque el bloque de los once países tiene tres formas de
+contestar según qué publique el organismo. Cada variante es una oración
+entera y cada oración entera cuesta palabras. Es el precio de la regla, no un
+descuido de la medición.
 
 **Lo que sigue sin contarse, y a propósito:** los rótulos de una sola palabra.
 Contar las palabras sueltas con mayúscula sumaría 6.367 apariciones más, y
@@ -174,7 +181,7 @@ renglón de ~51.000 palabras de la tabla de arriba y el contenido territorial
 el de ~158.000, los dos en `lib/`. Vale decirlo porque algunos motores
 **escriben texto que sale en un panel de la fase 2**: `lib/saludCalculo.ts`
 (2.342 palabras), `lib/planilla.ts` (2.025) y `lib/balanceHidrico.ts` (1.181)
-no están en las 34.690 y aun así son la costura visible de cada rebanada —el
+no están en las 35.146 y aun así son la costura visible de cada rebanada —el
 marco del bloque habla portugués y lo que el motor escribe adentro, no—. El
 `lib/` entero, con el mismo medidor, son 255.322 palabras en 176 archivos.
 
@@ -414,10 +421,12 @@ arruina el resto. No cambia una sola pantalla: los 3.891 tests de acequia y los
 
 ### Fase 2 — acequia en cuatro idiomas, con el contenido declarado
 
-**34.690 palabras por idioma**, no ~8.600 ni 23.537 ni 15.925 ni 26.835 ni
+**35.146 palabras por idioma**, no ~8.600 ni 23.537 ni 15.925 ni 26.835 ni
 27.485: el número se midió cinco veces y la quinta encontró 7.133 palabras que
-el medidor no podía ver; la historia está en la corrección del §3. Interfaz,
-páginas, login, registro, cuenta y los avisos del mapa.
+el medidor no podía ver; la historia está en la corrección del §3, que explica
+también por qué cada rebanada le suma unas pocas decenas —partir un
+condicional en dos oraciones enteras cuesta palabras, y es el precio de la
+regla—. Interfaz, páginas, login, registro, cuenta y los avisos del mapa.
 
 Al terminar esta fase **la app se puede vender en tres idiomas**: la interfaz
 está en el idioma del usuario, los números salen bien formateados, y el
@@ -781,15 +790,103 @@ El catálogo portugués quedó en **1.098 entradas, 8.423 palabras, 126 kB**,
 sobre 39 archivos y 41 bloques de constantes. Nueve defectos inyectados uno
 por uno, los nueve acusados.
 
-#### 2d-4 · Lo que falta de la fase 2
+#### 2d-4 · El contexto del predio · **hecho**
 
-**28.422 palabras en 126 archivos.** Es el trabajo que hace que prender la
+Qué lugar es éste, qué se hizo acá, quién vive acá y a qué se parece en el
+mundo: la ficha de la ecorregión, las prácticas fechadas, los **siete censos
+indígenas nacionales** con dato local —Argentina, Chile, Paraguay, Perú,
+Brasil, México, Guatemala—, los once países que entran sólo con la cifra
+nacional, los saberes territoriales, los análogos del mundo y el clima al que
+va el predio.
+
+**Primero hubo que arreglar al guardia, porque sólo veía una oración de dos o
+más palabras sin ningún valor adentro.** Cuatro maneras de quedar afuera de
+esa definición, las cuatro abiertas a la vez: un valor adentro de un nodo JSX
+(`textoJsxDe` tenía la misma clase negada que la 2d-3 le arregló al medidor y
+no acá: *el mismo criterio escrito en dos archivos se corrige en uno y queda
+mal en el otro*), un valor adentro de un literal de plantilla (nadie leía la
+comilla invertida), una oración por concatenación y **una sola palabra**
+—que entre dos etiquetas no puede ser un `id` ni una clase—. Lo que
+escondían, todo en archivos declarados traducidos desde la 2b: el aviso de
+trabajo sin guardar y su botón «Restaurar» —sus dos vecinos **sí** estaban
+traducidos, así que imprimía la mitad y la mitad—, el toast del trazado por
+crestas, ocho rótulos de una palabra de la barra de dibujo y la de estado,
+las cuatro sub-pestañas del panel de represas (un bloque que nadie había
+declarado), el tooltip de cada barra del gráfico de ETP y **la leyenda entera
+del plano que se exporta**.
+
+El repo ya tenía la respuesta escrita: `tests/unit/topografia/
+nombreDelRelieve.test.ts` usa el patrón correcto y su comentario lo explica.
+Resuelto bien una vez, mal dos, y nada los conectaba.
+
+**La deuda que la 2d-3 dejó sin pagar.** Las tres etiquetas del arco solar de
+la leyenda del PNG estaban escritas a mano —«Solsticio de verano (21 dic)»—
+con un comentario que decía que se arreglaba «con la rebanada del arco
+solar». Esa rebanada fue la 2d-3, que arregló el panel y no esto. Ahora salen
+de `nombreDelSolsticio` con la latitud **del arco** y no la del predio,
+porque el arco se arrastra: usar la otra dejaría al dibujo contradiciendo a
+su leyenda otra vez. Para poder probarlo, la leyenda se mudó a
+`lib/leyendaMapa.ts` como función pura —que además era lo que pedía el techo
+de líneas de `MapaTerrenoApp.tsx`: mover un bloque, no subir el número— con
+catorce tests propios.
+
+**Y después la pregunta de diseño que esta rebanada tenía que contestar: qué
+dice la pantalla cuando el marco habla portugués y lo de adentro no.** La
+respuesta empieza por no tratar como una sola cosa a tres que son distintas:
+
+1. **Nombres propios.** «Mapuche», «Qom», «Santiago del Estero», el
+   `eco_name` de RESOLVE, el nombre de cada organismo y de cada ley. No se
+   traducen en ninguna fase y **no llevan marca**: nadie espera leer
+   «Mapuche» en portugués, y marcarlo sería ruido.
+2. **Citas.** La pregunta que hizo cada censo, el universo con el que la
+   publicó, la licencia, y la frase textual que Statistics Canada exige en
+   cualquier producto derivado. **Tampoco son una deuda**: traducir la
+   pregunta que hizo un censo sería falsificar la fuente. Van entre comillas,
+   y las comillas **son** la marca.
+3. **Contenido pendiente.** La ficha de la ecorregión, las prácticas, los
+   saberes, los análogos y la prosa del clima futuro: prosa nuestra, que se
+   va a traducir, del renglón de ~158.000 palabras. **Ésta es la única que
+   lleva marca**, porque es la única donde el silencio se lee como una falla.
+
+La marca es un «ES» chico al lado del título de la sección, con la
+explicación en su `title`, más una oración en la nota al pie. Sólo aparece
+cuando el idioma no es el de la casa, y va **por sección y no por párrafo**
+porque en una columna de 300 px que scrollea seis marcas se leen como seis
+disculpas. Necesitó un `useLocale()` nuevo, cuyo docblock dice que nueve de
+cada diez veces pedir el idioma para decidir *qué decir* es un olor —la
+oración debería haber sido una clave—; la décima es ésta: hablar **de** un
+texto que no se tradujo.
+
+**Un `t` que tapaba al traductor.** El bloque de Guatemala declaraba
+`const t = …` para el territorio del que habla, y eso no da ningún error:
+queda un `t` que es un objeto y la oración de adentro deja de poder
+traducirse sin que nada se ponga rojo. Se llama `ambito`.
+
+**Y un límite que se midió en vez de suponerse** —la lección del medidor,
+cuyo límite estuvo declarado en un comentario dos fases sin que nadie lo
+midiera—. La red de una palabra corre sobre el texto JSX y **no** sobre los
+literales sueltos: con el mínimo en una palabra sobre los literales aparecen
+unos quince rótulos más, a cambio de ~25 declaraciones y tres filtros
+nuevos. Vale hacerlo y no entra acá; la medición quedó escrita en el archivo
+del guardia y no en una promesa.
+
+**Los números no se tocaron, y es un pendiente de la fase 1.**
+`formatearNumero` sin `locale` escribe con reglas de es-AR en 376 llamadas.
+Para el portugués no se nota —pt-BR separa igual que el castellano—; el día
+que haya inglés, cada cifra de este panel va a estar mal, y por mil.
+
+El catálogo portugués quedó en **1.290 entradas, ~9.200 palabras, 168 kB**,
+sobre 40 archivos y 42 bloques de constantes. Ocho defectos inyectados uno por
+uno, los ocho acusados.
+
+#### 2d-5 · Lo que falta de la fase 2
+
+**25.923 palabras en 101 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
-contra máquina con revisión. El número subió de 22.059 y no porque haya más
-texto: ver la quinta corrección del §3.
+contra máquina con revisión.
 
-Los renglones de arriba, ya con el medidor que ve: `ContextoPanel.tsx`
-**2.499**, `CutFillPanel.tsx` 1.534, `CorteDeForrajeBloque.tsx` 1.118,
+Los renglones de arriba, ya con el medidor que ve:
+`CutFillPanel.tsx` 1.534, `CorteDeForrajeBloque.tsx` 1.118,
 `PastoreoPanel.tsx` 980, `ReservaPredioPanel.tsx` 937, `ProduccionPanel.tsx`
 835, `RepresaCriteriosBloque.tsx` 782, `ZonificacionGuiadaBloque.tsx` 758,
 `BioconstruccionBloque.tsx` 705, `SwalesPanel.tsx` 701, `app/api/` 1.205. Y
@@ -799,23 +896,22 @@ marco ya habla portugués— y `lib/planilla.ts` 2.025. Las dos son prosa de
 motor y ya tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx`
 (2.902) y `app/guia/` (908) son fase 3.
 
-**`ContextoPanel.tsx` merece su propia rebanada**, y no por el tamaño: es
-donde la cáscara y el **contenido** se tocan en la misma pantalla. El marco se
-traduce, pero la ficha de ecorregión, los saberes y los siete censos
-indígenas son contenido —el renglón de ~158.000 palabras de la tabla del §3—
-y no se traducen en esta fase. Falta decidir qué dice la pantalla cuando el
-marco habla portugués y lo de adentro no: callarse se ve como una falla.
+**Y una deuda que dejó de ser teórica, y en la 2d-4 dejó de ser chica.** El
+catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3 y los
+**168 kB** en la 2d-4 (168.229 bytes: **+42 kB en una sola rebanada**, el
+salto más grande de la serie), y `lib/textos/index.ts` lo importa de forma
+**estática**: viaja en el bundle de toda pantalla traducida, esté la bandera
+prendida o no. El chunk de cliente que lo lleva pasó de **94 kB** en la 2d-2 a
+**112 kB** en la 2d-3 y a **152 kB** en la 2d-4 (152.083 bytes,
+`chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee
+en castellano**. Partirlo por idioma con `import()` era «para cuando pase los
+100 kB» y ya pasó tres veces.
 
-**Y una deuda que dejó de ser teórica.** El catálogo portugués pasó los 100 kB
-en la 2d-2 y los 125 en la 2d-3 (125.619 bytes), y `lib/textos/index.ts` lo
-importa de forma **estática**: viaja en el bundle de toda pantalla traducida,
-esté la bandera prendida o no. Medido en el build: el chunk de cliente que lo
-lleva pasó de **94 kB** a **112 kB** en una rebanada (`chunks/3252-*.js`), y lo
-baja todo el que abre `/mapa`. Dieciocho kilobytes por rebanada y faltan
-veintiocho mil palabras. Partirlo por idioma con `import()` era «para cuando
-pase los 100 kB» y ya pasó dos veces. No entra en una rebanada de traducción:
-cambia `textos()` de síncrona a asíncrona y eso se propaga a todos los
-`useTextos`.
+Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
+asincrónica», que era lo que frenaba la decisión: que un componente de
+servidor le pase al proveedor **el único catálogo que hace falta** como prop.
+Los bytes viajan en la carga RSC para quien lee en portugués y son cero para
+todos los demás, sin frontera de suspensión y sin desajuste de hidratación.
 
 **Lo que no se traduce, y no es un olvido:** `/terminos`, `/privacidad` y
 `/arrepentimiento` son el contrato bajo la ley argentina (Ley 24.240,
@@ -876,18 +972,18 @@ el portugués.
    idioma. Pasar 1,3 millones de caracteres de contenido con fuentes por una
    máquina y publicarlo sin revisión es, en este producto, el peor negocio
    posible.
-4. **La plata.** 218.000 palabras por idioma si se hiciera todo; **34.690 por
-   idioma** para tener la app usable —**104.070 para los tres**: ver la
+4. **La plata.** 218.000 palabras por idioma si se hiciera todo; **35.146 por
+   idioma** para tener la app usable —**105.438 para los tres**: ver la
    corrección del §3, que corrige también los 70.600, los 47.800, los 80.505,
    los 81.186 y los 82.455 que dijo este renglón antes—; ~179.000 para las
    tres fases traducibles completas en un idioma. El salto de 82.455 a 104.070
-   —**21.615 palabras para los tres idiomas**— no es trabajo nuevo: es trabajo
+   —**21.615 palabras para los tres idiomas**— no fue trabajo nuevo: era trabajo
    que siempre estuvo y que el medidor no veía, porque descartaba toda oración
    con un número adentro. Es el renglón que hay que mirar antes de pedir un
-   presupuesto a un traductor. De esas 34.690 ya están hechas **8.423 en
-   portugués** —1.098 entradas de catálogo: el camino de la cuenta, el marco
-   del mapa, el panel de capas, el clima, el balance hídrico y el sol—, y
-   quedan **28.422**.
+   presupuesto a un traductor. De esas 35.146 ya están hechas **~9.200 en
+   portugués** —1.290 entradas de catálogo: el camino de la cuenta, el marco
+   del mapa, el panel de capas, el clima, el balance hídrico, el sol y el
+   contexto del predio—, y quedan **25.923**.
 5. **Si los ocho nombres de la Escala se traducen.** Hoy no: se escriben como
    nombre de carpeta del proyecto y salen en el DXF. El precio es una costura
    visible —el riel dice «3 · Água», la carpeta «3 · Agua»—. Ahora que las

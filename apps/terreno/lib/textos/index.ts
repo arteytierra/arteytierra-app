@@ -54,12 +54,22 @@
  *   pared, qué hace el alero que ya está y el límite que ningún alero fijo
  *   puede pasar. Con las **quince oraciones del motor del alero**, los
  *   nombres largos de la rosa y las seis maneras de nombrar un solsticio.
+ * - **El contexto del predio** (fase 2d-4): qué lugar es éste, qué se hizo
+ *   acá, quién vive acá y a qué se parece en el mundo —los siete censos
+ *   indígenas nacionales con dato local, los once países que entran sólo con
+ *   la cifra nacional, los saberes territoriales, los análogos y el clima al
+ *   que va el predio—, más la **leyenda del plano que se exporta**
+ *   (`lib/leyendaMapa.ts`), que no es una pantalla sino una función pura y
+ *   escribe oraciones igual. **La ficha de la ecorregión queda en castellano
+ *   y con marca**: es contenido, no cáscara. Las tres clases de texto sin
+ *   traducir —nombres propios, citas y contenido pendiente— y por qué sólo
+ *   una lleva marca están en el encabezado de `components/ContextoPanel.tsx`.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 28.422
- * palabras en 126 archivos— sale en castellano por el fallback de `t()`, sin
- * romperse. (El número subió de 22.059 y no porque haya más texto: el
- * medidor estaba ciego a toda oración JSX con una interpolación adentro, que
- * eran 7.133 palabras. Ver el §3 del plan.)
+ * Lo que falta —el resto de los paneles, el informe y la guía: 25.923
+ * palabras en 101 archivos— sale en castellano por el fallback de `t()`, sin
+ * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
+ * más texto: el medidor estaba ciego a toda oración JSX con una
+ * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)
  *
  * ## Las tablas que son dato y rótulo a la vez
  *

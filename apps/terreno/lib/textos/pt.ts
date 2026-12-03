@@ -1714,4 +1714,308 @@ export const pt: Catalogo = {
   'Sugerencias': 'Sugestões',
   'Embalse': 'Reservatório',
   'Año': 'Ano',
+  // ── 2d-4 · El contexto del predio ───────────────────────────────────────
+  //
+  // Es el único panel donde la cáscara y el contenido se tocan en la misma
+  // pantalla. Lo que está acá abajo es la cáscara: los rótulos, las
+  // preguntas que contesta cada ficha y —la parte más larga— las siete
+  // tarjetas de censos nacionales, que son prosa nuestra sobre lo que cada
+  // fuente dice y lo que no.
+  //
+  // Lo que NO está acá y no es un olvido: los nombres propios (ningún pueblo,
+  // ninguna provincia, ningún organismo), las citas (la pregunta que hizo
+  // cada censo, su universo, cada licencia) y el contenido de las fichas de
+  // ecorregión, que va marcado con «ES» en pantalla. Ver el encabezado de
+  // `components/ContextoPanel.tsx`.
+
+  // Las tres salidas tempranas y el banner del bioma.
+  'Trazá al menos 3 mojones para identificar el ecosistema y los saberes de la región.':
+    'Trace ao menos 3 marcos para identificar o ecossistema e os saberes da região.',
+  'El contexto se deriva de la clasificación climática. Cargá primero los datos de clima.':
+    'O contexto se deriva da classificação climática. Carregue primeiro os dados de clima.',
+  'Ir a Clima': 'Ir para Clima',
+  'Ecosistema de base': 'Ecossistema de base',
+  'Identificando la ecorregión…': 'Identificando a ecorregião…',
+  'El ecosistema del predio sale de su ecorregión, no del clima. Un segundo.':
+    'O ecossistema da propriedade sai da sua ecorregião, não do clima. Um segundo.',
+  'Ecorregión {id} · {nombre}': 'Ecorregião {id} · {nombre}',
+
+  // Las cuatro fichas.
+  'Ecosistema': 'Ecossistema',
+  'Saberes': 'Saberes',
+  'Pueblos': 'Povos',
+  'Análogos': 'Análogos',
+
+  // La ficha de la ecorregión. Los títulos de sección se traducen; lo que
+  // cuelga de ellos es contenido y lleva la marca «ES».
+  'Ecosistema natural': 'Ecossistema natural',
+  'Vegetación': 'Vegetação',
+  'Fauna': 'Fauna',
+  'Suelos': 'Solos',
+  'Especies nativas clave': 'Espécies nativas chave',
+  'Prácticas documentadas en el territorio': 'Práticas documentadas no território',
+  'En uso': 'Em uso',
+  'En retroceso': 'Em retrocesso',
+  'Documentada': 'Documentada',
+  'Van fechadas y sin atribuir: lo que una excavación data es la obra, no quién la hizo, y a escala de ecorregión —que abarca muchos pueblos y ninguno la ocupa entera— ponerle un nombre sería inventarlo. Donde la fuente sí lo dice, está en el texto.':
+    'Vão datadas e sem atribuição: o que uma escavação data é a obra, não quem a fez, e na escala de uma ecorregião —que abrange muitos povos e nenhum a ocupa inteira— pôr um nome seria inventá-lo. Onde a fonte diz, está no texto.',
+  'Saberes ancestrales y tradicionales': 'Saberes ancestrais e tradicionais',
+  'Para profundizar': 'Para aprofundar',
+
+  // ── Pueblos originarios ─────────────────────────────────────────────────
+  'Pueblos originarios': 'Povos originários',
+
+  // Argentina: el registro del INAI.
+  'Comunidades registradas · INAI': 'Comunidades registradas · INAI',
+  'En {jurisdiccion} el registro del INAI no tiene comunidades inscriptas ni relevadas, y es la única jurisdicción del país en esa situación. Es un dato del registro, no del territorio: dice que ninguna comunidad hizo ahí el trámite. El censo, más abajo, cuenta la gente que igual está.':
+    'Em {jurisdiccion} o registro do INAI não tem comunidades inscritas nem levantadas, e é a única jurisdição do país nessa situação. É um dado do registro, não do território: diz que nenhuma comunidade fez ali o trâmite. O censo, mais abaixo, conta as pessoas que estão ali de todo modo.',
+  'Una comunidad registrada, de un pueblo:': 'Uma comunidade registrada, de um povo:',
+  'Una comunidad registrada, de estos pueblos:': 'Uma comunidade registrada, destes povos:',
+  '{cuantas} comunidades registradas, de un pueblo:': '{cuantas} comunidades registradas, de um povo:',
+  '{cuantas} comunidades registradas, de estos pueblos:': '{cuantas} comunidades registradas, destes povos:',
+  'El departamento que devolvió el geocodificador no coincide con ninguno del registro, así que la respuesta es provincial. Preferimos eso a elegir un departamento parecido.':
+    'O departamento que o geocodificador devolveu não coincide com nenhum do registro, então a resposta é provincial. Preferimos isso a escolher um departamento parecido.',
+  'En toda la provincia de {provincia}': 'Em toda a província de {provincia}',
+  '{comunidades} comunidades registradas, {conPersoneria} con personería jurídica inscripta, y estos pueblos:':
+    '{comunidades} comunidades registradas, {conPersoneria} com personalidade jurídica inscrita, e estes povos:',
+  'Relevamiento territorial (Ley 26.160)': 'Levantamento territorial (Lei 26.160)',
+  '{culminado} culminado · {enCurso} en curso · {sinRelevar} sin relevar':
+    '{culminado} concluído · {enCurso} em curso · {sinRelevar} sem levantamento',
+  ' · {sinDato} sin dato': ' · {sinDato} sem dado',
+  'Es una lista, no un mapa.': 'É uma lista, não um mapa.',
+  'No decimos dónde está cada comunidad. Los pueblos van escritos como los escribe el registro, con sus variantes, porque decidir cómo se llama un pueblo no es trabajo de una app. Y los números cuentan comunidades en las que el registro anota a ese pueblo, así que la columna puede sumar más que el total: hay comunidades anotadas con más de un pueblo.':
+    'Não dizemos onde fica cada comunidade. Os povos vão escritos como o registro os escreve, com suas variantes, porque decidir como se chama um povo não é trabalho de um aplicativo. E os números contam comunidades nas quais o registro anota aquele povo, então a coluna pode somar mais que o total: há comunidades anotadas com mais de um povo.',
+  'Un departamento que no figura no es un territorio sin pueblos originarios:':
+    'Um departamento que não aparece não é um território sem povos originários:',
+  'es un territorio sin comunidades *registradas*. El registro depende de que una comunidad haya iniciado y sostenido un trámite ante el Estado, así que su ausencia habla del trámite y no de la gente.':
+    'é um território sem comunidades *registradas*. O registro depende de que uma comunidade tenha iniciado e sustentado um trâmite junto ao Estado, então a sua ausência fala do trâmite e não das pessoas.',
+  'Foto del registro al {fecha} · {licencia}. El registro se mueve; esta tabla no.':
+    'Retrato do registro em {fecha} · {licencia}. O registro se move; esta tabela não.',
+
+  // Argentina: el Censo 2022.
+  'Personas que se reconocen indígenas · Censo 2022': 'Pessoas que se reconhecem indígenas · Censo 2022',
+  'Una persona se reconoce indígena o descendiente de pueblos originarios: el {porcentaje}% de las {poblacion} que viven ahí en viviendas particulares.':
+    'Uma pessoa se reconhece indígena ou descendente de povos originários: {porcentaje}% das {poblacion} que vivem ali em domicílios particulares.',
+  '{personas} personas se reconocen indígenas o descendientes de pueblos originarios: el {porcentaje}% de las {poblacion} que viven ahí en viviendas particulares.':
+    '{personas} pessoas se reconhecem indígenas ou descendentes de povos originários: {porcentaje}% das {poblacion} que vivem ali em domicílios particulares.',
+  'El departamento que devolvió el geocodificador no coincide con ninguno de los que publica el censo, así que la respuesta es provincial.':
+    'O departamento que o geocodificador devolveu não coincide com nenhum dos que o censo publica, então a resposta é provincial.',
+  'En toda la provincia son {personas} personas, el {porcentaje}% de la población en viviendas particulares. En todo el país el promedio es {pais}%.':
+    'Em toda a província são {personas} pessoas, {porcentaje}% da população em domicílios particulares. Em todo o país a média é {pais}%.',
+  'Pueblos declarados en {provincia}': 'Povos declarados em {provincia}',
+  'Y {pueblos} pueblos más, {personas} personas entre todos.': 'E mais {pueblos} povos, {personas} pessoas entre todos.',
+  'Otras {personas} personas —el {porcentaje}% de las que se reconocen indígenas en la provincia— no declararon a qué pueblo pertenecen. La lista de arriba es lo que contestó quien contestó, no un padrón.':
+    'Outras {personas} pessoas —{porcentaje}% das que se reconhecem indígenas na província— não declararam a que povo pertencem. A lista acima é o que respondeu quem respondeu, não um cadastro.',
+  'El censo cuenta personas donde viven, no territorio.': 'O censo conta pessoas onde vivem, não território.',
+  'Alguien que se reconoce parte de un pueblo del noroeste y vive en Rosario suma en Santa Fe, y eso no dice nada sobre la tierra de Santa Fe. Para saber si hay territorio en trámite al lado del predio, el dato es el del registro.':
+    'Alguém que se reconhece parte de um povo do noroeste e vive em Rosário soma em Santa Fe, e isso não diz nada sobre a terra de Santa Fe. Para saber se há território em trâmite ao lado da propriedade, o dado é o do registro.',
+  'Censo del 18 de mayo de 2022, resultados definitivos publicados en marzo de 2024. Cuadros 1, 8 y 10 de población indígena y cuadro 3 de estructura, por provincia.':
+    'Censo de 18 de maio de 2022, resultados definitivos publicados em março de 2024. Quadros 1, 8 e 10 de população indígena e quadro 3 de estrutura, por província.',
+
+  // Chile.
+  'Pertenencia a un pueblo indígena · Censo 2024 · Chile': 'Pertencimento a um povo indígena · Censo 2024 · Chile',
+  'Una persona es o se considera perteneciente a un pueblo indígena u originario: el {porcentaje}% de las {poblacion} censadas en la comuna.':
+    'Uma pessoa é ou se considera pertencente a um povo indígena ou originário: {porcentaje}% das {poblacion} recenseadas na comuna.',
+  '{personas} personas son o se consideran pertenecientes a un pueblo indígena u originario: el {porcentaje}% de las {poblacion} censadas en la comuna.':
+    '{personas} pessoas são ou se consideram pertencentes a um povo indígena ou originário: {porcentaje}% das {poblacion} recenseadas na comuna.',
+  'Provincia de {provincia} · {region}': 'Província de {provincia} · {region}',
+  '{personas} personas —el {porcentaje}% de las {poblacion} censadas en sus {comunas} comunas—. La comuna exacta no se pudo fijar con lo que devolvió el geocodificador, así que la respuesta es provincial.':
+    '{personas} pessoas —{porcentaje}% das {poblacion} recenseadas nas suas {comunas} comunas—. A comuna exata não pôde ser fixada com o que o geocodificador devolveu, então a resposta é provincial.',
+  'No se pudo fijar ni la comuna ni la provincia con lo que devolvió el geocodificador, así que la respuesta es regional.':
+    'Não foi possível fixar nem a comuna nem a província com o que o geocodificador devolveu, então a resposta é regional.',
+  'En toda la región {region} son {personas} personas, el {porcentaje}% de la población censada. En todo Chile el promedio es {pais}%.':
+    'Em toda a região {region} são {personas} pessoas, {porcentaje}% da população recenseada. Em todo o Chile a média é {pais}%.',
+  'Pueblos declarados en {region}': 'Povos declarados em {region}',
+  'Otras {personas} personas marcaron «otro pueblo», que el censo no abre. *La lista chilena es cerrada:* son las {pueblos} alternativas de la ley 19.253 y sus modificaciones, con Chango desde 2020 y Selk\'nam desde 2023. No se puede comparar con la lista argentina, que es abierta y la escribió quien respondía.':
+    'Outras {personas} pessoas marcaram «outro povo», que o censo não abre. *A lista chilena é fechada:* são as {pueblos} alternativas da lei 19.253 e suas modificações, com Chango desde 2020 e Selk\'nam desde 2023. Não se pode comparar com a lista argentina, que é aberta e foi escrita por quem respondia.',
+  'Y la otra fuente —el {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice si hay tierra indígena inscripta al lado del predio.':
+    'E a outra fonte —o {organismo}, que é o equivalente do registro argentino— não está aqui: {motivo}. Então esta seção não diz se há terra indígena inscrita ao lado da propriedade.',
+  'Censo levantado entre el 9 de marzo y el 31 de julio de 2024, tabla publicada el 30/06/2025 y actualizada el 04/12/2025 · {licencia}. El porcentaje se calcula sobre la población censada; el INE publica {pais}% para el país porque divide por las {respondieron} personas que respondieron la pregunta, y ese denominador no está publicado por comuna.':
+    'Censo levantado entre 9 de março e 31 de julho de 2024, tabela publicada em 30/06/2025 e atualizada em 04/12/2025 · {licencia}. A porcentagem é calculada sobre a população recenseada; o INE publica {pais}% para o país porque divide pelas {respondieron} pessoas que responderam à pergunta, e esse denominador não está publicado por comuna.',
+
+  // Paraguay.
+  'El operativo del IV Censo Indígena 2022 no relevó comunidades en {jurisdiccion}: salió a censar catorce de los diecisiete departamentos del país, más Asunción. *Eso dice adónde fue el operativo, no que no haya gente.* De hecho, las {porCarnet} personas que el Censo Nacional contó aparte, por declarar que tienen carnet indígena, no están abiertas por departamento en ningún cuadro.':
+    'A operação do IV Censo Indígena 2022 não levantou comunidades em {jurisdiccion}: saiu a recensear catorze dos dezessete departamentos do país, mais Assunção. *Isso diz para onde foi a operação, não que não haja gente.* De fato, as {porCarnet} pessoas que o Censo Nacional contou à parte, por declararem ter carteira indígena, não estão abertas por departamento em nenhum quadro.',
+  'Población indígena · IV Censo Indígena 2022 · Paraguay': 'População indígena · IV Censo Indígena 2022 · Paraguai',
+  'Distrito de {distrito} · {departamento}': 'Distrito de {distrito} · {departamento}',
+  '{personas} personas censadas en una comunidad.': '{personas} pessoas recenseadas em uma comunidade.',
+  '{personas} personas censadas en {localidades} comunidades, aldeas, barrios o núcleos de familias.':
+    '{personas} pessoas recenseadas em {localidades} comunidades, aldeias, bairros ou núcleos de famílias.',
+  'urbana': 'urbana',
+  'rural': 'rural',
+  'y personas que el censo cuenta como no indígenas': 'e pessoas que o censo conta como não indígenas',
+  'Y {localidades} más, con {personas} personas entre todas.': 'E mais {localidades}, com {personas} pessoas entre todas.',
+  'El distrito no se pudo fijar con lo que devolvió el geocodificador, así que la respuesta es departamental.':
+    'O distrito não pôde ser fixado com o que o geocodificador devolveu, então a resposta é departamental.',
+  'En todo {departamento}, el operativo censó {personas} personas indígenas en un distrito.':
+    'Em todo {departamento}, a operação recenseou {personas} pessoas indígenas em um distrito.',
+  'En todo {departamento}, el operativo censó {personas} personas indígenas en {distritos} distritos.':
+    'Em todo {departamento}, a operação recenseou {personas} pessoas indígenas em {distritos} distritos.',
+  'Otras {personas} personas viven en esas mismas comunidades y el censo las cuenta como no indígenas.':
+    'Outras {personas} pessoas vivem nessas mesmas comunidades e o censo as conta como não indígenas.',
+  '*Acá no va ningún porcentaje*, y no es un olvido: este censo es un operativo aparte del censo nacional, así que el único denominador disponible mediría otra cosa que el numerador.':
+    '*Aqui não vai nenhuma porcentagem*, e não é um esquecimento: este censo é uma operação separada do censo nacional, então o único denominador disponível mediria outra coisa que o numerador.',
+  'Pueblos censados en {departamento}': 'Povos recenseados em {departamento}',
+  'Y {pueblos} pueblos más, con {personas} personas entre todos.': 'E mais {pueblos} povos, com {personas} pessoas entre todos.',
+  'Los nombres con barra son un pueblo, no dos.': 'Os nomes com barra são um povo, não dois.',
+  'El INE conserva las dos formas porque el pueblo se cambió el nombre y quiere no perder la comparación con los censos anteriores: las comunidades de Casanillo y Pesempo\'o se autodenominaron Toba Enenlhet en este censo, y la Organización Pueblo Guaraní acordó en julio de 2022 llamarse Pueblo Guaraní en todas sus comunidades. El censo es por declaración.':
+    'O INE conserva as duas formas porque o povo mudou de nome e não quer perder a comparação com os censos anteriores: as comunidades de Casanillo e Pesempo\'o se autodenominaram Toba Enenlhet neste censo, e a Organización Pueblo Guaraní acordou em julho de 2022 chamar-se Pueblo Guaraní em todas as suas comunidades. O censo é por declaração.',
+  'Y la otra fuente —el {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice si hay personería, liderazgo reconocido ni tierra titulada al lado del predio.':
+    'E a outra fonte —o {organismo}, que é o equivalente do registro argentino— não está aqui: {motivo}. Então esta seção não diz se há personalidade jurídica, liderança reconhecida nem terra titulada ao lado da propriedade.',
+  'Relevado desde el 9 de noviembre de 2022, durante quince días · {licencia}. El total oficial del país es {total} personas —el {porcentaje}% de {poblacion}—: las {operativo} de estas tablas más {porCarnet} que el Censo Nacional captó aparte, por declarar que tienen carnet indígena, y que ningún cuadro abre por departamento. Los nombres van como los escribe el cuadro: los archivos que publica el INE no traen tildes, aunque su propia publicación escriba Nivaclé, Angaité, Guaraní y Tavyterã.':
+    'Levantado a partir de 9 de novembro de 2022, durante quinze dias · {licencia}. O total oficial do país é {total} pessoas —{porcentaje}% de {poblacion}—: as {operativo} destas tabelas mais {porCarnet} que o Censo Nacional captou à parte, por declararem ter carteira indígena, e que nenhum quadro abre por departamento. Os nomes vão como o quadro os escreve: os arquivos que o INE publica não trazem acentos, embora a sua própria publicação escreva Nivaclé, Angaité, Guaraní e Tavyterã.',
+
+  // Perú.
+  'Población indígena u originaria · Censo 2017 · Perú': 'População indígena ou originária · Censo 2017 · Peru',
+  '{personas} personas se declararon indígenas u originarias, sobre {censadas} censadas *de 12 y más años*: el {porcentaje}%.':
+    '{personas} pessoas se declararam indígenas ou originárias, sobre {censadas} recenseadas *de 12 anos ou mais*: {porcentaje}%.',
+  'De los Andes {andes} · de la Amazonía {amazonia}. El INEI las publica separadas y acá van igual: el total no es una fila de ningún cuadro, es esta suma.':
+    'Dos Andes {andes} · da Amazônia {amazonia}. O INEI as publica separadas e aqui vão assim mesmo: o total não é uma linha de nenhum quadro, é esta soma.',
+  'La edad del universo no es un detalle.': 'A idade do universo não é um detalhe.',
+  'La pregunta por la autoidentificación se le hizo sólo a las personas de 12 y más años, así que el porcentaje es sobre ellas. Dividir por la población total del departamento daría un número más chico que no mide lo mismo.':
+    'A pergunta pela autoidentificação foi feita só às pessoas de 12 anos ou mais, então a porcentagem é sobre elas. Dividir pela população total do departamento daria um número menor que não mede a mesma coisa.',
+  'Lengua materna de esa población': 'Língua materna dessa população',
+  'Castellano': 'Castelhano',
+  'La lengua materna no es el pueblo.': 'A língua materna não é o povo.',
+  'Es la que aprendió en la niñez, y en todo el país {castellano} de los {andes} indígenas de los Andes declaran castellano. Está acá porque el censo no publica un conteo comparable para cada uno de los 55 pueblos que reconoce el Ministerio de Cultura, y esto es lo más cerca que llega. Las barras —Awajún/Aguaruna, Shipibo/Konibo— son dos nombres de una lengua, no dos lenguas.':
+    'É a que aprendeu na infância, e em todo o país {castellano} dos {andes} indígenas dos Andes declaram castelhano. Está aqui porque o censo não publica uma contagem comparável para cada um dos 55 povos que o Ministério da Cultura reconhece, e isto é o mais perto que chega. As barras —Awajún/Aguaruna, Shipibo/Konibo— são dois nomes de uma língua, não duas línguas.',
+  'Esta respuesta es departamental y no baja.': 'Esta resposta é departamental e não desce mais.',
+  'Los anexos del INEI abren por edad, por sexo y por área urbana o rural, pero no por provincia ni por distrito. Y la otra fuente —la {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice qué comunidades hay al lado del predio ni si están tituladas.':
+    'Os anexos do INEI abrem por idade, por sexo e por área urbana ou rural, mas não por província nem por distrito. E a outra fonte —a {organismo}, que é o equivalente do registro argentino— não está aqui: {motivo}. Então esta seção não diz que comunidades há ao lado da propriedade nem se estão tituladas.',
+  'Momento censal del 22 de octubre de 2017 · {licencia}. En todo el país son {personas} personas —el {porcentaje}% de {censadas} censadas de 12 y más años—. Los números son los de la publicación final, que recodifica las respuestas: dan 5.179.774 quechuas donde los primeros perfiles difundidos daban 5.176.809.':
+    'Momento censal de 22 de outubro de 2017 · {licencia}. Em todo o país são {personas} pessoas —{porcentaje}% de {censadas} recenseadas de 12 anos ou mais—. Os números são os da publicação final, que recodifica as respostas: dão 5.179.774 quéchuas onde os primeiros perfis divulgados davam 5.176.809.',
+
+  // Brasil. La clave castellana del encabezado ya está en portugués: nombra
+  // el cuadro del IBGE con el título que el IBGE le puso, y por eso los dos
+  // lados coinciden. No es un descuido.
+  'População indígena · Censo 2022 · Brasil': 'População indígena · Censo 2022 · Brasil',
+  '{personas} personas indígenas sobre {poblacion} habitantes del municipio: el {porcentaje}%.':
+    '{personas} pessoas indígenas sobre {poblacion} habitantes do município: {porcentaje}%.',
+  'En todo {estado} son {personas} sobre {poblacion} —el {porcentaje}%—. El municipio brasileño incluye la ciudad y toda su zona rural, así que es la escala que le corresponde a un campo.':
+    'Em todo {estado} são {personas} sobre {poblacion} —{porcentaje}%—. O município brasileiro inclui a cidade e toda a sua zona rural, então é a escala que corresponde a uma propriedade rural.',
+  '{personas} personas indígenas sobre {poblacion} habitantes del estado: el {porcentaje}%.':
+    '{personas} pessoas indígenas sobre {poblacion} habitantes do estado: {porcentaje}%.',
+  'Esta respuesta es del estado entero, no del municipio.': 'Esta resposta é do estado inteiro, não do município.',
+  'El geocodificador devolvió «{localidad}», que no es ninguno de los {municipios} municipios de {estado} —suele pasar en zona rural, donde contesta con el nombre de un paraje—.':
+    'O geocodificador devolveu «{localidad}», que não é nenhum dos {municipios} municípios de {estado} —costuma acontecer em zona rural, onde responde com o nome de um lugarejo—.',
+  'El geocodificador no devolvió localidad para este punto.': 'O geocodificador não devolveu localidade para este ponto.',
+  'A escala de estado el número dice poco: Brasil es grande y la población indígena está muy concentrada.':
+    'Na escala do estado o número diz pouco: o Brasil é grande e a população indígena está muito concentrada.',
+  'El total son dos preguntas, no una.': 'O total são duas perguntas, não uma.',
+  'De los {total} del país, {corRaca} declararon «cor ou raça indígena» en la pregunta general y {seConsidera} no la declararon pero dijeron considerarse indígenas. Esa segunda pregunta sólo se hizo dentro de tierras y localidades indígenas, así que está concentrada donde hay tierras demarcadas y no se puede leer como si fuera comparable entre estados.':
+    'Dos {total} do país, {corRaca} declararam «cor ou raça indígena» na pergunta geral e {seConsidera} não a declararam mas disseram considerar-se indígenas. Essa segunda pergunta só foi feita dentro de terras e localidades indígenas, então está concentrada onde há terras demarcadas e não se pode ler como se fosse comparável entre estados.',
+  'Cero también es un dato.': 'Zero também é um dado.',
+  'El censo no contó ninguna persona indígena en este municipio, y son {sinIndigenas} de los {municipios} del país. No dice que nunca haya habido nadie: dice qué contó este censo, en 2022, con estas preguntas.':
+    'O censo não contou nenhuma pessoa indígena neste município, e são {sinIndigenas} dos {municipios} do país. Não diz que nunca houve ninguém: diz o que este censo contou, em 2022, com estas perguntas.',
+  'Municipios con más población indígena en {uf}': 'Municípios com mais população indígena em {uf}',
+  'Esto no dice dónde están las tierras indígenas.': 'Isto não diz onde estão as terras indígenas.',
+  'Las demarca y publica la {organismo}, y no está acá: {motivo}. Así que esta sección no dice si el predio linda con una tierra demarcada ni en qué etapa está.':
+    'Quem as demarca e publica é a {organismo}, e não está aqui: {motivo}. Então esta seção não diz se a propriedade faz limite com uma terra demarcada nem em que etapa está.',
+  '{licencia}. En todo el país son {personas} personas —el {porcentaje}% de {poblacion} habitantes—, en {municipios} municipios.':
+    '{licencia}. Em todo o país são {personas} pessoas —{porcentaje}% de {poblacion} habitantes—, em {municipios} municípios.',
+
+  // México.
+  'Hablantes de lengua indígena · Censo 2020 · México': 'Falantes de língua indígena · Censo 2020 · México',
+  '{personas} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad en el municipio: el {porcentaje}%.':
+    '{personas} pessoas de 3 anos ou mais falam uma língua indígena, sobre {tresYMas} dessa idade no município: {porcentaje}%.',
+  'De esas, {monolingues} no hablan español. Es el dato que decide en qué lengua se habla una reunión, y si hace falta traducción para que el proyecto se discuta de verdad.':
+    'Dessas, {monolingues} não falam espanhol. É o dado que decide em que língua se faz uma reunião, e se é necessária tradução para que o projeto seja discutido de verdade.',
+  'En todo {entidad} son {personas} sobre {tresYMas} —el {porcentaje}%—.':
+    'Em todo {entidad} são {personas} sobre {tresYMas} —{porcentaje}%—.',
+  '{personas} personas de 3 años y más hablan una lengua indígena en {entidad}, sobre {tresYMas} de esa edad: el {porcentaje}%.':
+    '{personas} pessoas de 3 anos ou mais falam uma língua indígena em {entidad}, sobre {tresYMas} dessa idade: {porcentaje}%.',
+  '*Hay {cuantos} municipios que se llaman «{nombre}» y no sabemos en cuál está el predio.* El censo escribe el nombre sin el distrito que los distingue, y entre esos {cuantos} la proporción de hablantes va del 4 % al 95 %: contestar uno al azar sería errarle por mucho. Así que esta respuesta es de la entidad entera.':
+    '*Há {cuantos} municípios que se chamam «{nombre}» e não sabemos em qual está a propriedade.* O censo escreve o nome sem o distrito que os distingue, e entre esses {cuantos} a proporção de falantes vai de 4 % a 95 %: responder um ao acaso seria errar por muito. Então esta resposta é da entidade inteira.',
+  '{personas} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad en la entidad: el {porcentaje}%.':
+    '{personas} pessoas de 3 anos ou mais falam uma língua indígena, sobre {tresYMas} dessa idade na entidade: {porcentaje}%.',
+  'Esta respuesta es de la entidad, no del municipio.': 'Esta resposta é da entidade, não do município.',
+  'El geocodificador devolvió «{localidad}», que no es ninguno de los {municipios} municipios de {entidad} —suele pasar en zona rural, donde contesta con el nombre de un paraje—.':
+    'O geocodificador devolveu «{localidad}», que não é nenhum dos {municipios} municípios de {entidad} —costuma acontecer em zona rural, onde responde com o nome de um lugarejo—.',
+  'El geocodificador no devolvió ni municipio ni localidad para este punto.':
+    'O geocodificador não devolveu nem município nem localidade para este ponto.',
+  'A escala de entidad el número dice poco: en Oaxaca hay municipios del 4 % y municipios del 99 %.':
+    'Na escala da entidade o número diz pouco: em Oaxaca há municípios de 4 % e municípios de 99 %.',
+  'Esto cuenta lengua, no identidad.': 'Isto conta língua, não identidade.',
+  'El cuestionario que se le hizo a toda la población pregunta si la persona habla una lengua indígena, y son {hablantes} en el país. La pregunta por considerarse indígena se hizo aparte, en el cuestionario ampliado —que es una muestra— y da alrededor de {aproximado}: cerca de tres veces más gente. Esa cifra no está acá porque {porQue}. Así que este número deja afuera a la mayoría de las personas indígenas de México, y no es un error del censo: es otra pregunta.':
+    'O questionário aplicado a toda a população pergunta se a pessoa fala uma língua indígena, e são {hablantes} no país. A pergunta por considerar-se indígena foi feita à parte, no questionário ampliado —que é uma amostra— e dá por volta de {aproximado}: cerca de três vezes mais gente. Essa cifra não está aqui porque {porQue}. Então este número deixa de fora a maioria das pessoas indígenas do México, e não é um erro do censo: é outra pergunta.',
+  'En 2020 nadie declaró hablar una lengua indígena en este municipio, y son {sinHablantes} de los {municipios} del país. No dice que no haya pueblos originarios: dice que nadie declaró hablar la lengua.':
+    'Em 2020 ninguém declarou falar uma língua indígena neste município, e são {sinHablantes} dos {municipios} do país. Não diz que não haja povos originários: diz que ninguém declarou falar a língua.',
+  'Otra pregunta, otra población.': 'Outra pergunta, outra população.',
+  '{personas} personas del municipio se consideran afromexicanas o afrodescendientes. No es población indígena y no se suma con la de arriba: son {pais} en todo el país y el censo las cuenta con su propia pregunta.':
+    '{personas} pessoas do município se consideram afro-mexicanas ou afrodescendentes. Não é população indígena e não se soma com a de cima: são {pais} em todo o país e o censo as conta com a sua própria pergunta.',
+  'Municipios con más hablantes en {entidad}': 'Municípios com mais falantes em {entidad}',
+  'Esto no dice qué pueblos son.': 'Isto não diz que povos são.',
+  'El censo no desagrega por pueblo, y la lista de los 71 pueblos la publica el {organismo}: no está acá porque {motivo}.':
+    'O censo não desagrega por povo, e a lista dos 71 povos é publicada pelo {organismo}: não está aqui porque {motivo}.',
+  '{atribucion}. {licencia}. En todo el país son {personas} personas —el {porcentaje}% de {tresYMas} de 3 años y más—, en {municipios} municipios. {transformacion}.':
+    '{atribucion}. {licencia}. Em todo o país são {personas} pessoas —{porcentaje}% de {tresYMas} de 3 anos ou mais—, em {municipios} municípios. {transformacion}.',
+
+  // Guatemala.
+  'Pueblo de pertenencia · Censo 2018 · Guatemala': 'Povo de pertencimento · Censo 2018 · Guatemala',
+  'Sobre {poblacion} personas censadas en el municipio: *{maya} del pueblo Maya* —el {porcentaje}%—, {xinka} Xinka y {garifuna} Garífuna.':
+    'Sobre {poblacion} pessoas recenseadas no município: *{maya} do povo Maya* —{porcentaje}%—, {xinka} Xinka e {garifuna} Garífuna.',
+  'Sobre {poblacion} personas censadas en el departamento: *{maya} del pueblo Maya* —el {porcentaje}%—, {xinka} Xinka y {garifuna} Garífuna.':
+    'Sobre {poblacion} pessoas recenseadas no departamento: *{maya} do povo Maya* —{porcentaje}%—, {xinka} Xinka e {garifuna} Garífuna.',
+  'El geocodificador devolvió «{localidad}», que no es ninguno de los {municipios} municipios de {departamento}. La cifra es la del departamento entero.':
+    'O geocodificador devolveu «{localidad}», que não é nenhum dos {municipios} municípios de {departamento}. A cifra é a do departamento inteiro.',
+  'No se pudo identificar el municipio, así que la cifra es la del departamento entero.':
+    'Não foi possível identificar o município, então a cifra é a do departamento inteiro.',
+  'Acá no hay un total «indígena», y no es un olvido.': 'Aqui não há um total «indígena», e não é um esquecimento.',
+  'El INE publica cada pueblo por su cuenta y no publica la suma. Sumarlos es fácil y por eso mismo no se hace: el resultado se vería igual de oficial que los otros tres números y no lo avala ningún cuadro del censo. Quien necesite el total lo suma sabiendo que lo está sumando.':
+    'O INE publica cada povo por conta própria e não publica a soma. Somá-los é fácil e por isso mesmo não se faz: o resultado pareceria tão oficial quanto os outros três números e nenhum quadro do censo o avaliza. Quem precisar do total o soma sabendo que está somando.',
+  'Comunidades lingüísticas mayas en {territorio}': 'Comunidades linguísticas maias em {territorio}',
+  'Estas 22 están adentro del pueblo Maya.': 'Estas 22 estão dentro do povo Maya.',
+  'No son pueblos que se agreguen: son la subdivisión del cuadro A6 dentro de los {maya} mayas de acá, y suman exactamente ese número. Sumarlas al pueblo Maya contaría dos veces a la misma gente.':
+    'Não são povos que se somem: são a subdivisão do quadro A6 dentro dos {maya} maias de aqui, e somam exatamente esse número. Somá-las ao povo Maya contaria duas vezes a mesma gente.',
+  'En 2018 nadie declaró pertenecer a un pueblo originario en este territorio. La pregunta se le hizo a toda la población censada, así que el cero es una respuesta del censo y no un dato que falte.':
+    'Em 2018 ninguém declarou pertencer a um povo originário neste território. A pergunta foi feita a toda a população recenseada, então o zero é uma resposta do censo e não um dado que falte.',
+  'Municipios con más población {pueblo} en {departamento}': 'Municípios com mais população {pueblo} em {departamento}',
+  'Esto es una jurisdicción, no un territorio.': 'Isto é uma jurisdição, não um território.',
+  'El censo baja hasta lugar poblado y trae el centroide de cada uno, y eso no se usa: un centroide censal no dibuja dónde vive un pueblo. Lo que se muestra es el municipio, que es una división administrativa y contesta cuánta gente de cada pueblo fue censada ahí.':
+    'O censo desce até lugar povoado e traz o centroide de cada um, e isso não se usa: um centroide censal não desenha onde vive um povo. O que se mostra é o município, que é uma divisão administrativa e responde quanta gente de cada povo foi recenseada ali.',
+  'Falta la otra fuente.': 'Falta a outra fonte.',
+  'No se encontró {organismo}: {motivo}. O sea que acá hay censo y no hay registro, y las dos cosas contestan preguntas distintas.':
+    'Não se encontrou {organismo}: {motivo}. Ou seja, aqui há censo e não há registro, e as duas coisas respondem perguntas diferentes.',
+  '{atribucion}. {licencia}. En todo el país son {maya} personas del pueblo Maya —el {pctMaya}%—, {xinka} Xinka —el {pctXinka}%— y {garifuna} Garífuna, sobre {poblacion} personas censadas en {municipios} municipios. La pregunta se le hizo a toda la población y las categorías del cuadro suman exactamente ese total: no hay «no declarado».':
+    '{atribucion}. {licencia}. Em todo o país são {maya} pessoas do povo Maya —{pctMaya}%—, {xinka} Xinka —{pctXinka}%— e {garifuna} Garífuna, sobre {poblacion} pessoas recenseadas em {municipios} municípios. A pergunta foi feita a toda a população e as categorias do quadro somam exatamente esse total: não há «não declarado».',
+
+  // Los once países que entran sólo con la cifra nacional.
+  '*{personas} personas* en todo el país.': '*{personas} pessoas* em todo o país.',
+  '*{personas} personas* en todo el país: el {porcentaje}% de {base} {baseDice}.':
+    '*{personas} pessoas* em todo o país: {porcentaje}% de {base} {baseDice}.',
+  '*{personas} personas* en todo el país, el {porcentaje}% según {organismo}.':
+    '*{personas} pessoas* em todo o país, {porcentaje}% segundo {organismo}.',
+  'El {porcentaje}% de las {base} {baseDice} contestó que sí. *{organismo} no publica un total de personas*, así que acá no hay uno: sacarlo del porcentaje sería una estimación nuestra.':
+    '{porcentaje}% de {base} {baseDice} respondeu que sim. *{organismo} não publica um total de pessoas*, então aqui não há um: tirá-lo da porcentagem seria uma estimativa nossa.',
+  '*{organismo} no publica un total de personas*, así que acá no hay uno.':
+    '*{organismo} não publica um total de pessoas*, então aqui não há um.',
+  'La pregunta fue «{pregunta}» · {universo}': 'A pergunta foi «{pregunta}» · {universo}',
+  'No hay dato del lugar del predio.': 'Não há dado do lugar da propriedade.',
+  'Es el número de todo el país y nada más: {porQue}.': 'É o número de todo o país e nada mais: {porQue}.',
+
+  // Saberes territoriales de la capa 2.
+  'Saber territorial documentado acá': 'Saber territorial documentado aqui',
+  'Portan: {quienes}': 'Portam: {quienes}',
+  'Territorio según': 'Território segundo',
+  'Aparece porque el predio cae dentro del territorio documentado, no por el país ni por la ecorregión. Es una descripción publicada, no una recomendación de manejo: lo que corresponda hacer se conversa con quienes portan el saber.':
+    'Aparece porque a propriedade cai dentro do território documentado, não pelo país nem pela ecorregião. É uma descrição publicada, não uma recomendação de manejo: o que couber fazer se conversa com quem porta o saber.',
+
+  // Análogos del mundo y el clima al que va el predio.
+  'Análogos en el mundo · {ficha}': 'Análogos no mundo · {ficha}',
+  'Regiones con clima parecido': 'Regiões com clima parecido',
+  'Técnicas y sistemas análogos': 'Técnicas e sistemas análogos',
+  'A dónde va este clima': 'Para onde vai este clima',
+  'La clase no cambia. Eso es una buena noticia y vale escribirla: el sistema que diseñes hoy sigue siendo el que le corresponde al lugar dentro de varias décadas.':
+    'A classe não muda. Isso é uma boa notícia e vale escrevê-la: o sistema que você desenhar hoje continua sendo o que corresponde ao lugar dentro de várias décadas.',
+  'Lo que se mueve es *{queCambia}*.': 'O que se move é *{queCambia}*.',
+  'Ese clima hoy existe en · {ficha}': 'Esse clima hoje existe em · {ficha}',
+  'Y ahí se cultiva así': 'E ali se cultiva assim',
+
+  // El pie, y la oración que explica la marca «ES».
+  'Contenido curado de divulgación, derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades y fuentes de tu zona, que siempre tienen el conocimiento más preciso del lugar.':
+    'Conteúdo curado de divulgação, derivado do clima e da localização. Orientativo — verifique os saberes locais com as comunidades e fontes da sua região, que sempre têm o conhecimento mais preciso do lugar.',
+  'Las secciones marcadas con «ES» siguen en castellano: la traducción de las fichas del territorio está en curso.':
+    'As seções marcadas com «ES» seguem em castelhano: a tradução das fichas do território está em curso.',
+  'Este contenido todavía está en castellano: la traducción de las fichas del territorio está en curso.':
+    'Este conteúdo ainda está em castelhano: a tradução das fichas do território está em curso.',
 };

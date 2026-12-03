@@ -91,20 +91,27 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  * Lo que sí agrega palabras de verdad es partir un condicional en dos
  * oraciones enteras —«Falta un año» y «Faltan {n} años» donde había una con
  * un pedazo pegado—, y se mide: la 2d-3 llevó la cáscara de 34.625 a 34.690,
- * sesenta y cinco palabras, que es el orden correcto para una rebanada.
+ * sesenta y cinco palabras, y la 2d-4 a 35.146, cuatrocientas cincuenta y
+ * seis. Es la rebanada que más oraciones partió: el panel de contexto
+ * escribe el singular y el plural de todo, y el bloque de los once países
+ * tiene tres formas de contestar según qué publique el organismo.
  *
- * El catálogo portugués pasó los **125 kB** (125.619 bytes), y
- * `lib/textos/index.ts` lo importa de forma estática: viaja en el bundle de
- * toda pantalla traducida, esté la bandera prendida o no. Medido en el build:
- * el chunk de cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112 kB**
- * en la 2d-3 (111.623 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
- * `/mapa`. Dieciocho kilobytes por rebanada, y faltan veintiocho mil
- * palabras: partirlo por idioma con `import()` dejó de ser una idea para más
- * adelante.
+ * El catálogo portugués pasó los **168 kB** (168.229 bytes: +42 kB en la
+ * 2d-4, el salto más grande de la serie), y `lib/textos/index.ts` lo importa
+ * de forma estática: viaja en el bundle de toda pantalla traducida, esté la
+ * bandera prendida o no. Medido en el build: el chunk de cliente que lo lleva
+ * pasó de **94 kB** en la 2d-2 a **112 kB** en la 2d-3 y a **152 kB** en la
+ * 2d-4 (152.083 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
+ * `/mapa`, en castellano también. Partirlo por
+ * idioma dejó de ser una idea para más adelante, y la 2d-4 encontró una
+ * forma más barata que hacer `textos()` asincrónica: que un componente de
+ * servidor le pase al proveedor el único catálogo que hace falta como prop.
  *
  * Hasta que eso esté, prender la bandera daría un mapa con el marco, el
- * panel de capas, el clima entero —balance hídrico incluido— y el sol en
- * portugués, y los otros análisis en castellano.
+ * panel de capas, el clima entero —balance hídrico incluido—, el sol y el
+ * contexto del predio en portugués —con las fichas de ecorregión marcadas
+ * «ES», que es contenido y no cáscara—, y los otros análisis en
+ * castellano.
  *
  * Los textos legales —`/terminos`, `/privacidad`, `/arrepentimiento`— **no se
  * traducen y no es un olvido**: son el contrato bajo la ley argentina
