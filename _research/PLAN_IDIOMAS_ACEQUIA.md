@@ -1131,11 +1131,39 @@ clases de silencio de la 2d-4.
 El catálogo portugués quedó en **2.036 entradas, ~18.200 palabras, 301 kB**,
 y el chunk de cliente que lo lleva en **276 kB**.
 
-#### 2d-14 · Lo que falta de la fase 2
+#### 2d-14 · Las zanjas de infiltración · **hecho**
 
-**18.726 palabras en 98 archivos.** La cuenta no bajó con la 2d-13 porque
-`TECNICAS` vive en una lib y el medidor cuenta la cáscara: la pantalla de
-bioconstrucción, en cambio, ya se lee entera en portugués. Es el trabajo que hace que prender la
+El panel de swales entero: la tormenta de diseño, el criterio de separación
+por ladera, la sección de cada zanja, el replanteo contra el mojón y las
+cuatro lecturas del tiempo de vaciado. Son **78 entradas** y **701 palabras**
+menos de cáscara —la rebanada que más bajó la cuenta desde la 2d-9—.
+
+**El vocabulario de obra:** la zanja es **vala** (*vala de infiltração* es el
+nombre de la obra en Brasil), la ladera **encosta**, la pendiente
+**declive**, el desnivel **desnível**, el mojón **marco** —el mismo que ya
+usaba el replanteo del muro—, el rebalse **transbordo**, el entibado
+**escoramento** y el esparcidor **espalhador**. El deslizador de la interfaz
+es **controle deslizante**.
+
+**Una entrada idéntica a su clave, declarada:** «CN ponderado por cobertura:
+{lista}». «Ponderado», «por» y «cobertura» se escriben igual en portugués
+y «CN» es la sigla del método del SCS, así que no queda nada que traducir.
+
+**Y una deuda acotada a propósito:** `lib/criterios.ts` (662 líneas, prosa
+interpolada, cuatro consumidores) escribe el criterio de separación, los
+ajustes y el motivo del rechazo. Es la quinta conversión al contrato `Aviso`
+y no entra en esta rebanada: el panel ya llama a `t()` sobre esos tres
+campos, así que hoy **degradan a castellano** en vez de salir con la clave
+cruda, y el día que el motor declare sus plantillas quedan traducidos sin
+tocar la pantalla. `CutFillPanel.tsx` y `EscurrimientoTabla.tsx` leen los
+mismos campos y se arreglan en el mismo movimiento.
+
+El catálogo portugués quedó en **2.114 entradas, ~19.000 palabras, 311 kB**,
+y el chunk de cliente que lo lleva en **285 kB**.
+
+#### 2d-15 · Lo que falta de la fase 2
+
+**18.025 palabras en 97 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1150,8 +1178,13 @@ segunda es la que respeta la regla de la casa (toda oración de pantalla
 escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
-Los renglones de arriba, ya con el medidor que ve: `SwalesPanel.tsx` 701,
-`app/api/` 1.205. Y
+Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
+`EmplazamientoBloque.tsx` 651, `RedServiciosPanel.tsx` 636,
+`SuelosPanel.tsx` 579, `CuencaPanel.tsx` 569, `EntregasDePapel.tsx` 537,
+`KeylinePanel.tsx` 466 y `CortinasPanel.tsx` 436. **`app/terminos` (724) y
+`app/privacidad` (592) no las traduzco yo:** son los textos legales que
+esperan la revisión de abogado, y una traducción de agente de un término de
+servicio es exactamente lo que esa revisión viene a evitar. Y
 las libs que escriben texto de pantalla y no entran en la cuenta de la
 cáscara: `lib/saludCalculo.ts` 2.342 —el texto de cada observación, cuyo
 marco ya habla portugués— y `lib/planilla.ts` 2.025. Las dos son prosa de
@@ -1162,15 +1195,16 @@ motor y ya tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx`
 catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 **168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
 de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
-2d-11, los 293 en la 2d-12 y los **301 kB** en la 2d-13 (300.750 bytes),
+2d-11, los 293 en la 2d-12, los 301 en la 2d-13 y los **311 kB** en la 2d-14
+(311.186 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
-2d-9, **247** en la 2d-11, **269** en la 2d-12 y **276 kB** en la 2d-13
-(275.533 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`,
-**también quien lee en castellano**. Partirlo por idioma con `import()` era
-«para cuando pase los 100 kB» y ya pasó diez veces.
+2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13 y
+**285 kB** en la 2d-14 (285.260 bytes, `chunks/3252-*.js`), y lo baja todo el
+que abre `/mapa`, **también quien lee en castellano**. Partirlo por idioma
+con `import()` era «para cuando pase los 100 kB» y ya pasó once veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

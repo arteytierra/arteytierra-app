@@ -118,6 +118,12 @@
  *   pilão» y no «taipa», que nombra otra técnica; y «Cob (adobe
  *   monolítico)» quedó idéntico a su clave a propósito.
  *
+ * - **Las zanjas de infiltración** (fase 2d-14): el panel de swales entero,
+ *   con la tormenta de diseño, el criterio de separación por ladera, la
+ *   sección, el replanteo y las cuatro lecturas del tiempo de vaciado. La
+ *   zanja es **vala**; el criterio en prosa de `lib/criterios.ts` todavía
+ *   degrada a castellano hasta que ese motor declare sus plantillas.
+ *
  * Lo que falta —el resto de los paneles, el informe y la guía: 18.726
  * palabras en 98 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera

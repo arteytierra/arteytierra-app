@@ -3338,4 +3338,123 @@ export const pt: Catalogo = {
     'As superfícies horizontais expostas —peitoris, nichos, contrafortes— com declive de 1:12 (8 %) para fora.',
   'El revoque de arcilla expuesto a lluvia se termina con lechada o revoque de cal, y el portland no se admite como capa de terminación encima.':
     'O reboco de argila exposto à chuva se acaba com nata de cal ou reboco de cal, e o portland não se admite como camada de acabamento em cima.',
+
+  // ─── 2d-14 · Las zanjas de infiltración ──────────────────────────────────
+  //
+  // El panel de swales entero: la tormenta de diseño, el criterio de
+  // separación por ladera, la sección de cada zanja, el replanteo y las
+  // cuatro lecturas del tiempo de vaciado (`INFIL`, que se evalúa al
+  // importar el componente y por eso se envuelve en el borde).
+  //
+  // La zanja es **vala** (vala de infiltração es el nombre de la obra en
+  // Brasil), la ladera **encosta**, el desnivel **desnível**, la pendiente
+  // **declive**, el mojón **marco** y el rebalse **transbordo**. El entibado
+  // es **escoramento** y el deslizador de la interfaz, **controle
+  // deslizante**.
+  'Primero calculá la topografía del predio para trazar los swales sobre las curvas de nivel.':
+    'Primeiro calcule a topografia da propriedade para traçar os swales sobre as curvas de nível.',
+  'Ir a Topografía': 'Ir para Topografia',
+  'Cargar Clima': 'Carregar Clima',
+  'Cargar Suelo': 'Carregar Solo',
+  'Tormenta de diseño': 'Tormenta de projeto',
+  'Recurrencia {T} años (T{T})': 'Recorrência {T} anos (T{T})',
+  'Cada cuánto se espera una lluvia así. T10 es el estándar para obras rurales de conservación.':
+    'A cada quanto tempo se espera uma chuva assim. T10 é o padrão para obras rurais de conservação.',
+  'Calculado del predio (referencia)': 'Calculado da propriedade (referência)',
+  'Calculado de tu predio': 'Calculado da sua propriedade',
+  'CN compuesto': 'CN composto',
+  'grupo {grupo} (asumido)': 'grupo {grupo} (assumido)',
+  'grupo {grupo}': 'grupo {grupo}',
+  'mm de lluvia': 'mm de chuva',
+  'T{T} en 24 h': 'T{T} em 24 h',
+  'coef. escorrentía': 'coef. de escoamento',
+  'escurren {mm} mm': 'escoam {mm} mm',
+  'CN ponderado por cobertura: {lista}': 'CN ponderado por cobertura: {lista}',
+  'Ajustar a mano': 'Ajustar à mão',
+  'Volver a los valores calculados': 'Voltar aos valores calculados',
+  'Dónde trazar': 'Onde traçar',
+  'Cada ladera pide su propia separación: cuanto más empinada, más rápido y más agua escurre, así que las zanjas van más juntas. Podés marcar varias parcelas y se trazan todas de una vez, cada una con su criterio.':
+    'Cada encosta pede sua própria separação: quanto mais inclinada, mais rápido e mais água escoa, então as valas vão mais juntas. Você pode marcar várias parcelas e se traçam todas de uma vez, cada uma com seu critério.',
+  'Profundidad máxima de zanja': 'Profundidade máxima de vala',
+  'Tope constructivo, igual para todas las parcelas. Más de 1 m pide entibado y se vuelve peligroso de mantener.':
+    'Teto construtivo, igual para todas as parcelas. Mais de 1 m pede escoramento e fica perigoso de manter.',
+  'Lluvia de diseño (evento)': 'Chuva de projeto (evento)',
+  'Automático sería {mm} mm (T{T} de tu clima).':
+    'Automático seria {mm} mm (T{T} do seu clima).',
+  'Coeficiente de escorrentía': 'Coeficiente de escoamento',
+  'Automático sería {coef} (SCS-CN {cn} sobre {mm} mm).':
+    'Automático seria {coef} (SCS-CN {cn} sobre {mm} mm).',
+  'Generar y dimensionar ({cuantas} parcelas)': 'Gerar e dimensionar ({cuantas} parcelas)',
+  'Generar y dimensionar swales': 'Gerar e dimensionar swales',
+  'Ninguna de las áreas tiene una pendiente que admita zanjas de infiltración. Mirá el motivo en cada una.':
+    'Nenhuma das áreas tem um declive que admita valas de infiltração. Veja o motivo em cada uma.',
+  'Marcá al menos un área para trazar.': 'Marque pelo menos uma área para traçar.',
+  '{nombre} — no corresponden swales acá': '{nombre} — não cabem swales aqui',
+  'Pendiente media medida: {pct}% · desnivel {m} m.':
+    'Declive médio medido: {pct}% · desnível {m} m.',
+  'pendiente media {pct}% · desnivel {m} m': 'declive médio {pct}% · desnível {m} m',
+  'Separación entre zanjas': 'Separação entre valas',
+  '{v} m de desnivel ≈ {d} m en el terreno': '{v} m de desnível ≈ {d} m no terreno',
+  'valor recomendado': 'valor recomendado',
+  'recomendado {m} m': 'recomendado {m} m',
+  'Volver a los {m} m que pide la tabla': 'Voltar aos {m} m que a tabela pede',
+  'Ocultar el criterio': 'Ocultar o critério',
+  'Por qué esta separación': 'Por que esta separação',
+  'El deslizador se mueve entre {min} y {max} m: es el margen que admite el criterio.':
+    'O controle deslizante se move entre {min} e {max} m: é a margem que o critério admite.',
+  'No se trazaron swales': 'Não se traçaram swales',
+  'swales': 'swales',
+  'm lineales': 'm lineares',
+  'm³ interceptados': 'm³ interceptados',
+  'm³ a excavar': 'm³ a escavar',
+  '{ha} ha de captación en un área.': '{ha} ha de captação em uma área.',
+  '{ha} ha de captación en {cuantas} áreas.': '{ha} ha de captação em {cuantas} áreas.',
+  'Lo que se excava es exactamente lo que la zanja almacena.':
+    'O que se escava é exatamente o que a vala armazena.',
+  'Colocar en el plano': 'Colocar na planta',
+  '· pendiente {pct}%': '· declive {pct}%',
+  '{n} swales · {largo} m lineales · separación {sep} m de desnivel ({franja} m de franja) · {vol} m³ interceptados':
+    '{n} swales · {largo} m lineares · separação {sep} m de desnível ({franja} m de faixa) · {vol} m³ interceptados',
+  'Swale en la cota {cota} m · {largo} m': 'Swale na cota {cota} m · {largo} m',
+  'Replanteo de la zanja': 'Locação da vala',
+  'Cota {cota} m · {largo} m': 'Cota {cota} m · {largo} m',
+  'La zanja va a nivel, así que toda la planilla se lee contra el mojón de referencia y no hace falta ninguna cota absoluta: la altura sobre el mojón es la profundidad, igual en todas las estaciones.':
+    'A vala vai em nível, então toda a planilha se lê contra o marco de referência e não faz falta nenhuma cota absoluta: a altura sobre o marco é a profundidade, igual em todas as estações.',
+  'Hay {n} zanjas en {nombre} y cada una lleva su planilla.':
+    'Há {n} valas em {nombre} e cada uma leva sua planilha.',
+  '{nombre}: sin trazado': '{nombre}: sem traçado',
+  'Tiene {m} m de desnivel. Con {sep} m de separación saldrían {niveles} swales, más de los {tope} que se pueden trazar de una vez. Dibujá parcelas más chicas y trazá por partes.':
+    'Tem {m} m de desnível. Com {sep} m de separação sairiam {niveles} swales, mais que os {tope} que se podem traçar de uma vez. Desenhe parcelas menores e trace por partes.',
+  'Tiene apenas {m} m de desnivel, menos que la separación de {sep} m.':
+    'Tem apenas {m} m de desnível, menos que a separação de {sep} m.',
+  'Las curvas a {sep} m no dejan ningún tramo largo adentro del área. Probá con un área más grande.':
+    'As curvas a {sep} m não deixam nenhum trecho longo dentro da área. Tente com uma área maior.',
+  'Sección de la zanja': 'Seção da vala',
+  '*{base} m* de fondo × *{prof} m* de profundidad, taludes 1:{talud} → boca de {boca} m.':
+    '*{base} m* de fundo × *{prof} m* de profundidade, taludes 1:{talud} → boca de {boca} m.',
+  'Sección {area} m² · {vol} m³ de movimiento de suelo.':
+    'Seção {area} m² · {vol} m³ de movimentação de solo.',
+  'Con el tope de profundidad elegido la zanja entra *{pct} %* del agua interceptada (haría falta una sección de {req} m²). El excedente rebalsa hacia el swale de abajo.':
+    'Com o teto de profundidade escolhido a vala comporta *{pct} %* da água interceptada (faria falta uma seção de {req} m²). O excedente transborda para o swale de baixo.',
+  'Bajá la separación de esta parcela a {m} m: entra en el rango del criterio y cada zanja recibe menos agua.':
+    'Baixe a separação desta parcela para {m} m: entra na faixa do critério e cada vala recebe menos água.',
+  'Achicar la separación no alcanza sin salirse del criterio (mínimo {min} m). Subí la profundidad máxima o aceptá el rebalse controlado hacia el swale de abajo.':
+    'Diminuir a separação não basta sem sair do critério (mínimo {min} m). Suba a profundidade máxima ou aceite o transbordo controlado para o swale de baixo.',
+  'Tiempo de vaciado': 'Tempo de esvaziamento',
+  '{h} h para infiltrar la zanja llena': '{h} h para infiltrar a vala cheia',
+  'Ksat del perfil {perfil} mm/h, de diseño {diseno} mm/h (factor de seguridad 2: en campo siempre infiltra menos que en la estimación).':
+    'Ksat do perfil {perfil} mm/h, de projeto {diseno} mm/h (fator de segurança 2: em campo sempre infiltra menos que na estimativa).',
+  'El agua se va por el fondo y por los taludes —éstos contados al 50 %—, así que el tiempo baja a medida que el pelo de agua desciende y la zanja se angosta.':
+    'A água vai pelo fundo e pelos taludes —estes contados a 50 %—, então o tempo cai à medida que o nível da água desce e a vala se estreita.',
+  'Zanjas de infiltración (swales)': 'Valas de infiltração (swales)',
+  'Zanjas a nivel que interceptan la escorrentía y la hacen infiltrar. La separación sale de la pendiente de cada ladera, la sección se dimensiona para el agua que capta y se verifica que el suelo alcance a vaciarla.':
+    'Valas em nível que interceptam o escoamento e o fazem infiltrar. A separação sai do declive de cada encosta, a seção se dimensiona para a água que capta e se verifica que o solo consiga esvaziá-la.',
+  'Se vacía muy rápido: el suelo infiltra tanto que la zanja casi no llega a llenarse. Funciona más como esparcidor que como almacenamiento.':
+    'Esvazia muito rápido: o solo infiltra tanto que a vala quase não chega a encher. Funciona mais como espalhador que como armazenamento.',
+  'Se vacía dentro de las 24 h. Es el rango de diseño buscado.':
+    'Esvazia dentro das 24 h. É a faixa de projeto buscada.',
+  'Entre 24 y 48 h. Aceptable, pero dos lluvias seguidas la encuentran llena. Considerá menos profundidad o más swales.':
+    'Entre 24 e 48 h. Aceitável, mas duas chuvas seguidas a encontram cheia. Considere menos profundidade ou mais swales.',
+  'Más de 48 h de agua estancada: mosquitos, anaerobiosis y muerte de la vegetación de la zanja. Este suelo no es apto para infiltrar así — replanteá con más swales chicos, o llevá el agua a una represa.':
+    'Mais de 48 h de água estagnada: mosquitos, anaerobiose e morte da vegetação da vala. Este solo não é apto para infiltrar assim — replaneje com mais swales pequenos, ou leve a água a uma barragem.',
 };

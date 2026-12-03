@@ -124,6 +124,7 @@ const TRADUCIDOS = [
   'components/RepresaCriteriosBloque.tsx',
   'components/ZonificacionGuiadaBloque.tsx',
   'components/BioconstruccionBloque.tsx',
+  'components/SwalesPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -216,6 +217,8 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // `tests/unit/clima/bioconstruccionIdioma.test.ts`.
   { rel: 'lib/bioconstruccion.ts',       nombre: 'AVISOS' },
   { rel: 'lib/bioconstruccion.ts',       nombre: 'TECNICAS' },
+  // 2d-14 · las cuatro lecturas del tiempo de vaciado de un swale.
+  { rel: 'components/SwalesPanel.tsx',   nombre: 'INFIL' },
   { rel: 'components/BioconstruccionBloque.tsx', nombre: 'CHIP_VEREDICTO' },
   { rel: 'components/BioconstruccionBloque.tsx', nombre: 'LAS_CINCO' },
   // Lo que el motor del balance hídrico tiene para decir. `AVISOS` no es una
@@ -422,6 +425,9 @@ const IGUALES_A_PROPOSITO = new Set([
   // nombre inglés con el que el IRC la publica y con el que se la conoce
   // también en Brasil, y «adobe monolítico» se escribe igual en portugués.
   'Cob (adobe monolítico)',
+  // El CN ponderado: «ponderado», «por» y «cobertura» se escriben
+  // igual en portugués, y «CN» es la sigla del método del SCS.
+  'CN ponderado por cobertura: {lista}',
   // Y tres plantillas donde no queda ninguna palabra castellana: la marca, el
   // separador y la unidad.
   '{para} · {m} m',

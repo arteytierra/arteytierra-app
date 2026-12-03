@@ -18,6 +18,7 @@ import type { FuenteRelieve } from '@/lib/grillaElevacion';
 import { SaludCalculo } from './SaludCalculo';
 import { AvisoSueloObra } from './AvisoSueloObra';
 import { PlanillaBloque } from './PlanillaBloque';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 type OpcionesGlobales = Omit<OpcionesSwales, 'intervaloV' | 'pendiente_pct'>;
 
@@ -79,6 +80,7 @@ export function SwalesPanel({
   onPeriodoRetorno, onGenerar, onColocar, onIrATopo, onIrAClima, onIrASuelo,
   inicial, onInputs,
 }: Props) {
+  const t = useTextos();
   const [profMax, setProfMax] = useState(inicial?.profMax ?? 0.8);
 
   // Qué áreas se trazan y con qué separación cada una. La separación arranca en
@@ -145,9 +147,9 @@ export function SwalesPanel({
       <div className="space-y-3">
         <Encabezado />
         <div className="rounded-lg border border-bone-200 bg-bone-50 p-3 text-[11px] text-ink-700/70">
-          Primero calculá la topografía del predio para trazar los swales sobre las curvas de nivel.
+          {t('Primero calculá la topografía del predio para trazar los swales sobre las curvas de nivel.')}
           <button onClick={onIrATopo} className="mt-2 flex items-center gap-1 text-teal-700 font-semibold hover:underline">
-            Ir a Topografía <ArrowRight className="w-3 h-3" />
+            {t('Ir a Topografía')} <ArrowRight className="w-3 h-3" />
           </button>
         </div>
       </div>
@@ -187,12 +189,12 @@ export function SwalesPanel({
         <div className="flex gap-1.5">
           {!hidro.confianza.fuentes.clima && (
             <button onClick={onIrAClima} className="flex-1 flex items-center justify-center gap-1 rounded-md border border-bone-300 text-[10px] font-semibold text-ink-700/80 py-1.5 hover:border-teal-600 hover:text-teal-700 transition-colors">
-              Cargar Clima <ArrowRight className="w-3 h-3" />
+              {t('Cargar Clima')} <ArrowRight className="w-3 h-3" />
             </button>
           )}
           {!hidro.confianza.fuentes.suelo && (
             <button onClick={onIrASuelo} className="flex-1 flex items-center justify-center gap-1 rounded-md border border-bone-300 text-[10px] font-semibold text-ink-700/80 py-1.5 hover:border-teal-600 hover:text-teal-700 transition-colors">
-              Cargar Suelo <ArrowRight className="w-3 h-3" />
+              {t('Cargar Suelo')} <ArrowRight className="w-3 h-3" />
             </button>
           )}
         </div>
@@ -203,18 +205,18 @@ export function SwalesPanel({
 
       {/* ── Tormenta de diseño ─────────────────────────────────────────────── */}
       <label className="block">
-        <span className="text-[10px] text-ink-700/60 block mb-0.5">Tormenta de diseño</span>
+        <span className="text-[10px] text-ink-700/60 block mb-0.5">{t('Tormenta de diseño')}</span>
         <select
           value={hidro.periodoRetorno}
           onChange={e => onPeriodoRetorno(+e.target.value)}
           className="w-full rounded-md border border-bone-300 bg-white px-2 py-1.5 text-[11px] text-ink-900"
         >
           {PERIODOS_RETORNO.map(T => (
-            <option key={T} value={T}>Recurrencia {T} años (T{T})</option>
+            <option key={T} value={T}>{t('Recurrencia {T} años (T{T})', { T })}</option>
           ))}
         </select>
         <span className="text-[9px] text-ink-700/45 leading-tight block mt-0.5">
-          Cada cuánto se espera una lluvia así. T10 es el estándar para obras rurales de conservación.
+          {t('Cada cuánto se espera una lluvia así. T10 es el estándar para obras rurales de conservación.')}
         </span>
       </label>
 
@@ -222,37 +224,43 @@ export function SwalesPanel({
       <div className="rounded-lg border border-bone-200 bg-bone-50/70 p-2.5 space-y-2">
         <p className="text-[10px] font-semibold text-ink-900 flex items-center gap-1.5">
           <Sparkles className="w-3 h-3 text-teal-700" />
-          {manual ? 'Calculado del predio (referencia)' : 'Calculado de tu predio'}
+          {manual ? t('Calculado del predio (referencia)') : t('Calculado de tu predio')}
         </p>
         <div className="grid grid-cols-3 gap-1.5 text-center">
-          <Auto n={hidro.cn.toFixed(0)} u="CN compuesto" nota={`grupo ${hidro.grupo}${hidro.grupoAsumido ? ' (asumido)' : ''}`} />
-          <Auto n={Math.round(hidro.precip_mm).toString()} u="mm de lluvia" nota={`T${hidro.periodoRetorno} en 24 h`} />
-          <Auto n={hidro.coef.toFixed(2)} u="coef. escorrentía" nota={`escurren ${hidro.escurrimiento_mm} mm`} />
+          <Auto n={hidro.cn.toFixed(0)} u={t('CN compuesto')}
+            nota={hidro.grupoAsumido
+              ? t('grupo {grupo} (asumido)', { grupo: hidro.grupo })
+              : t('grupo {grupo}', { grupo: hidro.grupo })} />
+          <Auto n={Math.round(hidro.precip_mm).toString()} u={t('mm de lluvia')}
+            nota={t('T{T} en 24 h', { T: hidro.periodoRetorno })} />
+          <Auto n={hidro.coef.toFixed(2)} u={t('coef. escorrentía')}
+            nota={t('escurren {mm} mm', { mm: hidro.escurrimiento_mm })} />
         </div>
         {hidro.composicion.length > 0 && (
           <p className="text-[9px] text-ink-700/55 leading-tight">
-            CN ponderado por cobertura: {hidro.composicion.slice(0, 3).map(c => `${c.nombre} ${c.pct}% (CN ${c.cn})`).join(' · ')}
-            {hidro.composicion.length > 3 && ' …'}
+            {t('CN ponderado por cobertura: {lista}', {
+              lista: hidro.composicion.slice(0, 3)
+                .map(c => `${t(c.nombre)} ${c.pct}% (CN ${c.cn})`).join(' · ')
+                + (hidro.composicion.length > 3 ? ' …' : ''),
+            })}
           </p>
         )}
         {!manual ? (
           <button onClick={activarManual} className="flex items-center gap-1 text-[10px] text-teal-700 font-semibold hover:underline">
-            <SlidersHorizontal className="w-3 h-3" /> Ajustar a mano
+            <SlidersHorizontal className="w-3 h-3" /> {t('Ajustar a mano')}
           </button>
         ) : (
           <button onClick={() => setManual(false)} className="flex items-center gap-1 text-[10px] text-teal-700 font-semibold hover:underline">
-            <Sparkles className="w-3 h-3" /> Volver a los valores calculados
+            <Sparkles className="w-3 h-3" /> {t('Volver a los valores calculados')}
           </button>
         )}
       </div>
 
       {/* ── Áreas, cada una con su pendiente y su separación ───────────────── */}
       <div className="space-y-2">
-        <p className="text-[11px] font-semibold text-ink-900">Dónde trazar</p>
+        <p className="text-[11px] font-semibold text-ink-900">{t('Dónde trazar')}</p>
         <p className="text-[9px] text-ink-700/55 leading-tight -mt-1">
-          Cada ladera pide su propia separación: cuanto más empinada, más rápido y más agua escurre, así
-          que las zanjas van más juntas. Podés marcar varias parcelas y se trazan todas de una vez, cada
-          una con su criterio.
+          {t('Cada ladera pide su propia separación: cuanto más empinada, más rápido y más agua escurre, así que las zanjas van más juntas. Podés marcar varias parcelas y se trazan todas de una vez, cada una con su criterio.')}
         </p>
         {analisis.map(a => (
           <AreaFila
@@ -267,18 +275,21 @@ export function SwalesPanel({
       </div>
 
       {/* ── Parámetro constructivo global ──────────────────────────────────── */}
-      <Campo label="Profundidad máxima de zanja" sufijo="m"
+      <Campo label={t('Profundidad máxima de zanja')} sufijo="m"
         value={profMax} min={0.3} max={1.2} step={0.1} onChange={setProfMax}
-        ayuda="Tope constructivo, igual para todas las parcelas. Más de 1 m pide entibado y se vuelve peligroso de mantener." />
+        ayuda={t('Tope constructivo, igual para todas las parcelas. Más de 1 m pide entibado y se vuelve peligroso de mantener.')} />
 
       {manual && (
         <div className="space-y-2">
-          <Campo label="Lluvia de diseño (evento)" sufijo="mm"
+          <Campo label={t('Lluvia de diseño (evento)')} sufijo="mm"
             value={precipMm} min={5} max={300} step={5} onChange={v => setPrecipMm(Math.round(v))}
-            ayuda={`Automático sería ${Math.round(hidro.precip_mm)} mm (T${hidro.periodoRetorno} de tu clima).`} />
-          <Campo label="Coeficiente de escorrentía" sufijo=""
+            ayuda={t('Automático sería {mm} mm (T{T} de tu clima).', {
+              mm: Math.round(hidro.precip_mm), T: hidro.periodoRetorno })} />
+          <Campo label={t('Coeficiente de escorrentía')} sufijo=""
             value={coef} min={0.05} max={0.95} step={0.05} onChange={setCoef}
-            ayuda={`Automático sería ${hidro.coef.toFixed(2)} (SCS-CN ${hidro.cn.toFixed(0)} sobre ${Math.round(hidro.precip_mm)} mm).`} />
+            ayuda={t('Automático sería {coef} (SCS-CN {cn} sobre {mm} mm).', {
+              coef: hidro.coef.toFixed(2), cn: hidro.cn.toFixed(0),
+              mm: Math.round(hidro.precip_mm) })} />
         </div>
       )}
 
@@ -289,15 +300,15 @@ export function SwalesPanel({
       >
         <Ruler className="w-3.5 h-3.5" />
         {activas.length > 1
-          ? `Generar y dimensionar (${activas.length} parcelas)`
-          : 'Generar y dimensionar swales'}
+          ? t('Generar y dimensionar ({cuantas} parcelas)', { cuantas: activas.length })
+          : t('Generar y dimensionar swales')}
       </button>
 
       {activas.length === 0 && (
         <p className="text-[10px] text-amber-800 leading-snug">
           {trazables.length === 0
-            ? 'Ninguna de las áreas tiene una pendiente que admita zanjas de infiltración. Mirá el motivo en cada una.'
-            : 'Marcá al menos un área para trazar.'}
+            ? t('Ninguna de las áreas tiene una pendiente que admita zanjas de infiltración. Mirá el motivo en cada una.')
+            : t('Marcá al menos un área para trazar.')}
         </p>
       )}
 
@@ -315,6 +326,8 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
   onAlternar: () => void;
   onValor: (v: number) => void;
 }) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const [verCriterio, setVerCriterio] = useState(false);
   const rec = a.recomendacion;
 
@@ -323,11 +336,12 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
       <div className="rounded-lg border border-amber-300 bg-amber-50 p-2.5 space-y-1">
         <p className="text-[11px] font-semibold text-ink-900 flex items-center gap-1.5">
           <TriangleAlert className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-          {a.nombre} — no corresponden swales acá
+          {t('{nombre} — no corresponden swales acá', { nombre: a.nombre })}
         </p>
-        <p className="text-[10px] text-amber-900 leading-snug">{rec.motivo}</p>
+        <p className="text-[10px] text-amber-900 leading-snug">{rec.motivo ? t(rec.motivo) : null}</p>
         <p className="text-[9px] text-ink-700/55">
-          Pendiente media medida: {a.pendiente_pct}% · desnivel {a.desnivel_m} m.
+          {t('Pendiente media medida: {pct}% · desnivel {m} m.',
+             { pct: a.pendiente_pct, m: a.desnivel_m })}
         </p>
       </div>
     );
@@ -343,7 +357,8 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
         <span className="flex-1">
           <span className="text-[11px] font-semibold text-ink-900 block leading-tight">{a.nombre}</span>
           <span className="text-[9px] text-ink-700/55">
-            pendiente media {a.pendiente_pct}% · desnivel {a.desnivel_m} m
+            {t('pendiente media {pct}% · desnivel {m} m',
+               { pct: a.pendiente_pct, m: a.desnivel_m })}
           </span>
         </span>
       </label>
@@ -352,9 +367,10 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
         <>
           <div>
             <span className="flex items-center justify-between text-[10px] text-ink-700/80">
-              <span>Separación entre zanjas</span>
+              <span>{t('Separación entre zanjas')}</span>
               <span className="tabular-nums font-semibold text-ink-900">
-                {valor} m de desnivel ≈ {distancia_m} m en el terreno
+                {t('{v} m de desnivel ≈ {d} m en el terreno',
+                   { v: valor, d: distancia_m })}
               </span>
             </span>
             <input
@@ -365,7 +381,9 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
             <span className="flex items-center justify-between text-[8px] text-ink-700/45 tabular-nums">
               <span>{rec.min} m</span>
               <span className={enSugerido ? 'text-teal-700 font-semibold' : ''}>
-                {enSugerido ? 'valor recomendado' : `recomendado ${rec.valor} m`}
+                {enSugerido
+                  ? t('valor recomendado')
+                  : t('recomendado {m} m', { m: rec.valor })}
               </span>
               <span>{rec.max} m</span>
             </span>
@@ -376,22 +394,24 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
               onClick={() => onValor(rec.valor)}
               className="w-full rounded border border-teal-600 text-teal-800 text-[10px] font-semibold py-1 hover:bg-teal-100 transition-colors"
             >
-              Volver a los {rec.valor} m que pide la tabla
+              {t('Volver a los {m} m que pide la tabla', { m: rec.valor })}
             </button>
           )}
 
           <button onClick={() => setVerCriterio(v => !v)} className="flex items-center gap-1 text-[9px] text-teal-700 font-semibold hover:underline">
-            <BookOpen className="w-3 h-3" /> {verCriterio ? 'Ocultar el criterio' : 'Por qué esta separación'}
+            <BookOpen className="w-3 h-3" />{' '}
+            {verCriterio ? t('Ocultar el criterio') : t('Por qué esta separación')}
           </button>
           {verCriterio && (
             <div className="rounded bg-white/80 p-2 space-y-1">
-              <p className="text-[9px] text-ink-700/75 leading-snug">{rec.criterio}</p>
-              {rec.ajustes.map((t, i) => (
-                <p key={i} className="text-[9px] text-ink-700/65 leading-snug">· {t}</p>
+              <p className="text-[9px] text-ink-700/75 leading-snug">{t(rec.criterio)}</p>
+              {rec.ajustes.map((ajuste, i) => (
+                <p key={i} className="text-[9px] text-ink-700/65 leading-snug">· {t(ajuste)}</p>
               ))}
               <p className="text-[8px] text-ink-700/45 leading-tight">
-                El deslizador se mueve entre {rec.min} y {rec.max} m: es el margen que admite el criterio.
-                Fuente: {rec.fuente}.
+                {t('El deslizador se mueve entre {min} y {max} m: es el margen que admite el criterio.',
+                   { min: rec.min, max: rec.max })}{' '}
+                {t('Fuente: {fuente}.', { fuente: rec.fuente })}
               </p>
             </div>
           )}
@@ -407,12 +427,13 @@ function Resultados({ multi, onColocar, fuenteRelieve, pasoFuenteRelieveM }: {
   multi: ResultadoSwalesMulti; onColocar: () => void; fuenteRelieve: FuenteRelieve | null;
   pasoFuenteRelieveM: number | null;
 }) {
+  const t = useTextos();
   const salieron = multi.bloques.filter(b => b.resultado);
   if (salieron.length === 0) {
     return (
       <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 space-y-2">
         <p className="text-[11px] text-ink-900 font-semibold flex items-center gap-1.5">
-          <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" /> No se trazaron swales
+          <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" /> {t('No se trazaron swales')}
         </p>
         {multi.bloques.map(b => <Fallo key={b.id} b={b} />)}
       </div>
@@ -422,14 +443,17 @@ function Resultados({ multi, onColocar, fuenteRelieve, pasoFuenteRelieveM }: {
   return (
     <div className="rounded-lg border border-teal-200 bg-teal-50/60 p-3 space-y-2">
       <div className="grid grid-cols-2 gap-2 text-center">
-        <Stat n={multi.total_swales} u="swales" />
-        <Stat n={multi.total_long_m} u="m lineales" />
-        <Stat n={multi.total_vol_m3} u="m³ interceptados" />
-        <Stat n={multi.total_excavacion_m3} u="m³ a excavar" />
+        <Stat n={multi.total_swales} u={t('swales')} />
+        <Stat n={multi.total_long_m} u={t('m lineales')} />
+        <Stat n={multi.total_vol_m3} u={t('m³ interceptados')} />
+        <Stat n={multi.total_excavacion_m3} u={t('m³ a excavar')} />
       </div>
       <p className="text-[10px] text-ink-700/60 leading-snug">
-        {multi.total_capt_ha} ha de captación en {salieron.length} {salieron.length === 1 ? 'área' : 'áreas'}.
-        Lo que se excava es exactamente lo que la zanja almacena.
+        {salieron.length === 1
+          ? t('{ha} ha de captación en un área.', { ha: multi.total_capt_ha })
+          : t('{ha} ha de captación en {cuantas} áreas.',
+              { ha: multi.total_capt_ha, cuantas: salieron.length })}{' '}
+        {t('Lo que se excava es exactamente lo que la zanja almacena.')}
       </p>
 
       {multi.bloques.map(b => b.resultado
@@ -440,7 +464,7 @@ function Resultados({ multi, onColocar, fuenteRelieve, pasoFuenteRelieveM }: {
         onClick={onColocar}
         className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-teal-700 text-teal-800 text-[12px] font-semibold py-1.5 hover:bg-teal-100 transition-colors"
       >
-        <Droplets className="w-3.5 h-3.5" /> Colocar en el plano
+        <Droplets className="w-3.5 h-3.5" /> {t('Colocar en el plano')}
       </button>
     </div>
   );
@@ -450,18 +474,21 @@ function BloqueDetalle({ b, solo, fuenteRelieve, pasoFuenteRelieveM }: {
   b: BloqueSwales; solo: boolean; fuenteRelieve: FuenteRelieve | null;
   pasoFuenteRelieveM: number | null;
 }) {
+  const t = useTextos();
   const r = b.resultado!;
   return (
     <div className="rounded-md bg-white/70 p-2.5 space-y-1.5">
       {!solo && (
         <p className="text-[10px] font-semibold text-ink-900">
-          {b.nombre} <span className="font-normal text-ink-700/55">· pendiente {b.pendiente_pct}%</span>
+          {b.nombre} <span className="font-normal text-ink-700/55">{t('· pendiente {pct}%', { pct: b.pendiente_pct })}</span>
         </p>
       )}
       <p className="text-[10px] text-ink-700/70 tabular-nums leading-snug">
-        {r.swales.length} swales · {formatearNumero(r.total_long_m)} m lineales ·
-        separación {r.intervaloV} m de desnivel ({r.ancho_franja_m} m de franja) ·
-        {' '}{formatearNumero(r.total_vol_m3)} m³ interceptados
+        {t('{n} swales · {largo} m lineales · separación {sep} m de desnivel ({franja} m de franja) · {vol} m³ interceptados', {
+          n: r.swales.length, largo: formatearNumero(r.total_long_m),
+          sep: r.intervaloV, franja: r.ancho_franja_m,
+          vol: formatearNumero(r.total_vol_m3),
+        })}
       </p>
       {r.seccion && <Seccion s={r.seccion} rec={b.recomendacion} />}
       {r.infiltracion && <Infiltracion i={r.infiltracion} />}
@@ -487,6 +514,7 @@ function BloqueDetalle({ b, solo, fuenteRelieve, pasoFuenteRelieveM }: {
 function ReplanteoSwales({ b, fuenteRelieve, pasoFuenteRelieveM }: {
   b: BloqueSwales; fuenteRelieve: FuenteRelieve | null; pasoFuenteRelieveM: number | null;
 }) {
+  const t = useTextos();
   const r = b.resultado!;
   const orden = useMemo(
     () => r.swales
@@ -508,19 +536,20 @@ function ReplanteoSwales({ b, fuenteRelieve, pasoFuenteRelieveM }: {
       seccion: r.seccion
         ? { base_m: r.seccion.base_m, talud_z: r.seccion.talud_z, ancho_sup_m: r.seccion.ancho_sup_m }
         : null,
-      rotulo: `Swale en la cota ${sw.cota.toFixed(2)} m · ${Math.round(sw.longitud_m)} m`,
+      rotulo: t('Swale en la cota {cota} m · {largo} m',
+                { cota: sw.cota.toFixed(2), largo: Math.round(sw.longitud_m) }),
       pendienteTerreno_pct: b.pendiente_pct,
       fuenteRelieve,
       pasoFuenteRelieveM,
     });
-  }, [sw, r.seccion, b.pendiente_pct, fuenteRelieve, pasoFuenteRelieveM]);
+  }, [t, sw, r.seccion, b.pendiente_pct, fuenteRelieve, pasoFuenteRelieveM]);
 
   if (!sw || !planilla) return null;
 
   return (
     <div className="border-t border-teal-700/15 pt-2 mt-1 space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[10px] font-semibold text-ink-900">Replanteo de la zanja</p>
+        <p className="text-[10px] font-semibold text-ink-900">{t('Replanteo de la zanja')}</p>
         {orden.length > 1 && (
           <select
             value={idx}
@@ -529,7 +558,8 @@ function ReplanteoSwales({ b, fuenteRelieve, pasoFuenteRelieveM }: {
           >
             {orden.map((o, k) => (
               <option key={o.i} value={k}>
-                Cota {o.s.cota.toFixed(2)} m · {Math.round(o.s.longitud_m)} m
+                {t('Cota {cota} m · {largo} m',
+                   { cota: o.s.cota.toFixed(2), largo: Math.round(o.s.longitud_m) })}
               </option>
             ))}
           </select>
@@ -537,9 +567,9 @@ function ReplanteoSwales({ b, fuenteRelieve, pasoFuenteRelieveM }: {
       </div>
       <PlanillaBloque planilla={planilla} nombreArchivo={`swale_${sw.cota.toFixed(2)}`}>
         <p className="text-[10px] text-ink-700/70 leading-relaxed">
-          La zanja va a nivel, así que toda la planilla se lee contra el mojón de referencia y no hace falta
-          ninguna cota absoluta: la altura sobre el mojón es la profundidad, igual en todas las estaciones.
-          {orden.length > 1 && ` Hay ${orden.length} zanjas en ${b.nombre.toLowerCase()} y cada una lleva su planilla.`}
+          {t('La zanja va a nivel, así que toda la planilla se lee contra el mojón de referencia y no hace falta ninguna cota absoluta: la altura sobre el mojón es la profundidad, igual en todas las estaciones.')}
+          {orden.length > 1 && <>{' '}{t('Hay {n} zanjas en {nombre} y cada una lleva su planilla.',
+            { n: orden.length, nombre: b.nombre.toLowerCase() })}</>}
         </p>
       </PlanillaBloque>
     </div>
@@ -547,25 +577,28 @@ function ReplanteoSwales({ b, fuenteRelieve, pasoFuenteRelieveM }: {
 }
 
 function Fallo({ b }: { b: BloqueSwales }) {
+  const t = useTextos();
   const d = b.diagnostico;
   if (!d) return null;
   return (
     <div className="rounded-md border border-amber-300 bg-amber-50 p-2 space-y-1">
-      <p className="text-[10px] font-semibold text-ink-900">{b.nombre}: sin trazado</p>
+      <p className="text-[10px] font-semibold text-ink-900">{t('{nombre}: sin trazado', { nombre: b.nombre })}</p>
       {d.motivo === 'demasiados_swales' && (
         <p className="text-[9px] text-ink-700/75 leading-snug">
-          Tiene {d.desnivel_m} m de desnivel. Con {b.intervaloV} m de separación saldrían {d.niveles} swales,
-          más de los {d.max_niveles} que se pueden trazar de una vez. Dibujá parcelas más chicas y trazá por partes.
+          {t('Tiene {m} m de desnivel. Con {sep} m de separación saldrían {niveles} swales, más de los {tope} que se pueden trazar de una vez. Dibujá parcelas más chicas y trazá por partes.', {
+            m: d.desnivel_m, sep: b.intervaloV, niveles: d.niveles, tope: d.max_niveles })}
         </p>
       )}
       {d.motivo === 'sin_relieve' && (
         <p className="text-[9px] text-ink-700/75 leading-snug">
-          Tiene apenas {d.desnivel_m} m de desnivel, menos que la separación de {b.intervaloV} m.
+          {t('Tiene apenas {m} m de desnivel, menos que la separación de {sep} m.',
+             { m: d.desnivel_m, sep: b.intervaloV })}
         </p>
       )}
       {d.motivo === 'sin_tramos' && (
         <p className="text-[9px] text-ink-700/75 leading-snug">
-          Las curvas a {b.intervaloV} m no dejan ningún tramo largo adentro del área. Probá con un área más grande.
+          {t('Las curvas a {sep} m no dejan ningún tramo largo adentro del área. Probá con un área más grande.',
+             { sep: b.intervaloV })}
         </p>
       )}
     </div>
@@ -575,29 +608,35 @@ function Fallo({ b }: { b: BloqueSwales }) {
 // ─── Sección dimensionada ────────────────────────────────────────────────────
 
 function Seccion({ s, rec }: { s: SeccionSwale; rec: Recomendacion }) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   return (
     <div className="space-y-1.5">
       <p className="text-[10px] font-semibold text-ink-900 flex items-center gap-1.5">
-        <Shovel className="w-3 h-3 text-teal-700" /> Sección de la zanja
+        <Shovel className="w-3 h-3 text-teal-700" /> {t('Sección de la zanja')}
       </p>
       <p className="text-[11px] text-ink-900 tabular-nums">
-        <strong>{s.base_m} m</strong> de fondo × <strong>{s.prof_m} m</strong> de profundidad,
-        taludes 1:{s.talud_z} → boca de {s.ancho_sup_m} m.
+        {tr('*{base} m* de fondo × *{prof} m* de profundidad, taludes 1:{talud} → boca de {boca} m.',
+            { base: s.base_m, prof: s.prof_m, talud: s.talud_z, boca: s.ancho_sup_m },
+            texto => <strong>{texto}</strong>)}
       </p>
       <p className="text-[9px] text-ink-700/60 leading-snug">
-        Sección {s.area_m2} m² · {formatearNumero(s.capacidad_m3)} m³ de movimiento de suelo.
+        {t('Sección {area} m² · {vol} m³ de movimiento de suelo.',
+           { area: s.area_m2, vol: formatearNumero(s.capacidad_m3) })}
       </p>
       {!s.suficiente && (
         <div className="rounded border border-amber-300 bg-amber-50 p-2 space-y-1">
           <p className="text-[10px] text-amber-900 leading-snug">
-            Con el tope de profundidad elegido la zanja entra <strong>{s.cobertura_pct} %</strong> del
-            agua interceptada (haría falta una sección de {s.area_req_m2} m²). El excedente rebalsa
-            hacia el swale de abajo.
+            {tr('Con el tope de profundidad elegido la zanja entra *{pct} %* del agua interceptada (haría falta una sección de {req} m²). El excedente rebalsa hacia el swale de abajo.',
+                { pct: s.cobertura_pct, req: s.area_req_m2 },
+                texto => <strong>{texto}</strong>)}
           </p>
           <p className="text-[9px] text-amber-900/85 leading-snug">
             {s.intervalo_sugerido !== null && s.intervalo_sugerido >= rec.min
-              ? `Bajá la separación de esta parcela a ${s.intervalo_sugerido} m: entra en el rango del criterio y cada zanja recibe menos agua.`
-              : `Achicar la separación no alcanza sin salirse del criterio (mínimo ${rec.min} m). Subí la profundidad máxima o aceptá el rebalse controlado hacia el swale de abajo.`}
+              ? t('Bajá la separación de esta parcela a {m} m: entra en el rango del criterio y cada zanja recibe menos agua.',
+                  { m: s.intervalo_sugerido })
+              : t('Achicar la separación no alcanza sin salirse del criterio (mínimo {min} m). Subí la profundidad máxima o aceptá el rebalse controlado hacia el swale de abajo.',
+                  { min: rec.min })}
           </p>
         </div>
       )}
@@ -615,21 +654,21 @@ const INFIL: Record<InfiltracionSwale['clase'], { txt: string; cls: string }> = 
 };
 
 function Infiltracion({ i }: { i: InfiltracionSwale }) {
+  const t = useTextos();
   const d = INFIL[i.clase];
   return (
     <div className="space-y-1 pt-1 border-t border-bone-200">
       <p className="text-[10px] font-semibold text-ink-900 flex items-center gap-1.5">
-        <Timer className="w-3 h-3 text-teal-700" /> Tiempo de vaciado
+        <Timer className="w-3 h-3 text-teal-700" /> {t('Tiempo de vaciado')}
       </p>
       <p className={`text-[11px] font-semibold tabular-nums ${d.cls}`}>
-        {i.horas_vaciado} h para infiltrar la zanja llena
+        {t('{h} h para infiltrar la zanja llena', { h: i.horas_vaciado })}
       </p>
-      <p className={`text-[9px] leading-snug ${d.cls}`}>{d.txt}</p>
+      <p className={`text-[9px] leading-snug ${d.cls}`}>{t(d.txt)}</p>
       <p className="text-[9px] text-ink-700/50 leading-tight">
-        Ksat del perfil {i.ksat_suelo_mm_h} mm/h, de diseño {i.ksat_diseno_mm_h} mm/h (factor de
-        seguridad 2: en campo siempre infiltra menos que en la estimación). El agua se va por
-        el fondo y por los taludes —éstos contados al 50 %—, así que el tiempo baja a medida
-        que el pelo de agua desciende y la zanja se angosta.
+        {t('Ksat del perfil {perfil} mm/h, de diseño {diseno} mm/h (factor de seguridad 2: en campo siempre infiltra menos que en la estimación).', {
+          perfil: i.ksat_suelo_mm_h, diseno: i.ksat_diseno_mm_h })}{' '}
+        {t('El agua se va por el fondo y por los taludes —éstos contados al 50 %—, así que el tiempo baja a medida que el pelo de agua desciende y la zanja se angosta.')}
       </p>
     </div>
   );
@@ -638,15 +677,14 @@ function Infiltracion({ i }: { i: InfiltracionSwale }) {
 // ─── Piezas ──────────────────────────────────────────────────────────────────
 
 function Encabezado() {
+  const t = useTextos();
   return (
     <div>
       <h3 className="text-[13px] font-bold text-ink-900 flex items-center gap-1.5">
-        <Ruler className="w-4 h-4 text-teal-700" /> Zanjas de infiltración (swales)
+        <Ruler className="w-4 h-4 text-teal-700" /> {t('Zanjas de infiltración (swales)')}
       </h3>
       <p className="text-[11px] text-ink-700/60 mt-0.5 leading-snug">
-        Zanjas a nivel que interceptan la escorrentía y la hacen infiltrar. La separación sale de la
-        pendiente de cada ladera, la sección se dimensiona para el agua que capta y se verifica que el
-        suelo alcance a vaciarla.
+        {t('Zanjas a nivel que interceptan la escorrentía y la hacen infiltrar. La separación sale de la pendiente de cada ladera, la sección se dimensiona para el agua que capta y se verifica que el suelo alcance a vaciarla.')}
       </p>
     </div>
   );
