@@ -1,7 +1,7 @@
 'use client';
 
 import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
-import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import { Fragment, useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { Loader2, Waves, Info, PenLine, CalendarClock, Droplets, Check, Archive } from 'lucide-react';
 import { obtenerGrillaDensa, grillaDesdeShader, type GrillaElevacion } from '@/lib/grillaElevacion';
 import { calcularEmbalse, rangoElevacionPoligono, dimensionarMuro, perfilDeEje, balanceTierra, type ResultadoEmbalse } from '@/lib/cutfill';
@@ -38,6 +38,8 @@ import type { DatosShader } from '@/lib/shaders';
 import type { DatosClima } from '@/lib/clima';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { traducirAviso } from '@/lib/textos';
+import { type Aviso } from '@/lib/aviso';
 
 
 export interface PoligonoCutFill { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }
@@ -1106,12 +1108,20 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                     </span>
                     <span>{recCorona.max} m</span>
                   </div>
-                  <p className="text-[9px] text-ink-700/55 leading-relaxed">{recCorona.criterio}</p>
-                  {recCorona.ajustes.map((ajuste, i) => (
-                    <p key={i} className="text-[9px] text-ink-700/45 leading-relaxed">· {ajuste}</p>
+                  {recCorona.criterio.map((parte: Aviso, i: number) => (
+                    <p key={i} className="text-[9px] text-ink-700/55 leading-relaxed">
+                      {traducirAviso(t, parte)}
+                    </p>
                   ))}
-                  {evalCorona.estado === 'fuera_de_rango' && (
-                    <p className="text-[9px] text-clay-700 leading-relaxed font-medium">{evalCorona.mensaje}</p>
+                  {recCorona.ajustes.map((ajuste: Aviso, i: number) => (
+                    <p key={i} className="text-[9px] text-ink-700/45 leading-relaxed">
+                      · {traducirAviso(t, ajuste)}
+                    </p>
+                  ))}
+                  {evalCorona.estado === 'fuera_de_rango' && evalCorona.mensaje && (
+                    <p className="text-[9px] text-clay-700 leading-relaxed font-medium">
+                      {traducirAviso(t, evalCorona.mensaje)}
+                    </p>
                   )}
                   <p className="text-[9px] text-ink-700/45 leading-relaxed">
                     Al mover la corona cambia el ancho de base: base = corona + alto × (talud int. + talud ext.).
@@ -1140,12 +1150,17 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
 
               <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
                 <Info className="w-3 h-3 shrink-0 mt-0.5 text-ink-700/40" />
-                {t('Taludes sugeridos {interno}:1 aguas arriba y {externo}:1 aguas abajo.', {
-                  interno: recTaludes.interno, externo: recTaludes.externo,
-                })}{' '}
-                {recTaludes.criterio}
-                {claseSuelo && <> {t('Material según el suelo del sitio: {nota}', { nota: claseSuelo.nota })}</>}
-                {!claseSuelo && <> {t('Sin dato de suelo cargado: se asume una mezcla areno-arcillosa. Cargá el suelo (pestaña Suelo) para afinarlo.')}</>}
+                <span>
+                  {t('Taludes sugeridos {interno}:1 aguas arriba y {externo}:1 aguas abajo.', {
+                    interno: recTaludes.interno, externo: recTaludes.externo,
+                  })}
+                  {recTaludes.criterio.map((parte: Aviso, i: number) => (
+                    <Fragment key={i}> {traducirAviso(t, parte)}</Fragment>
+                  ))}
+                  {claseSuelo
+                    ? <> {t('Material según el suelo del sitio:')} {traducirAviso(t, claseSuelo.nota)}</>
+                    : <> {t('Sin dato de suelo cargado: se asume una mezcla areno-arcillosa. Cargá el suelo (pestaña Suelo) para afinarlo.')}</>}
+                </span>
               </p>
 
               {!muroAuto && (

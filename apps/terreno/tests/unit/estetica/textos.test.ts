@@ -125,6 +125,10 @@ const TRADUCIDOS = [
   'components/ZonificacionGuiadaBloque.tsx',
   'components/BioconstruccionBloque.tsx',
   'components/SwalesPanel.tsx',
+  // 2d-15 · la segunda lectura del agua de ladera. Entra con el motor que
+  // la escribe: es el consumidor directo de las plantillas de
+  // `lib/criterios.ts`.
+  'components/EscurrimientoTabla.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -219,6 +223,18 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/bioconstruccion.ts',       nombre: 'TECNICAS' },
   // 2d-14 · las cuatro lecturas del tiempo de vaciado de un swale.
   { rel: 'components/SwalesPanel.tsx',   nombre: 'INFIL' },
+  // 2d-15 · los criterios de obra. `AVISOS` son plantillas, como las del
+  // balance, las del sol y las de la bioconstrucción: el motor devuelve cuál
+  // usar y con qué valores, y la pantalla la cierra con `traducirAviso`. Los
+  // agujeros que este guardia no puede ver --una marca sin valor, un aviso
+  // que nadie alcanza-- los mira
+  // `tests/unit/diseno/criteriosIdioma.test.ts`.
+  { rel: 'lib/criterios.ts',             nombre: 'AVISOS' },
+  // Las cuatro clases de suelo de la tabla 8.3. El `id` se guarda en el
+  // proyecto y el `nombre` es lo único que se muestra: la traducción pasa en
+  // el `<option>`. La `ayuda` no la imprime ninguna pantalla todavía, y se
+  // traduce igual porque está escrita para leerse.
+  { rel: 'lib/criterios.ts',             nombre: 'SUELOS_ESCURRIMIENTO' },
   { rel: 'components/BioconstruccionBloque.tsx', nombre: 'CHIP_VEREDICTO' },
   { rel: 'components/BioconstruccionBloque.tsx', nombre: 'LAS_CINCO' },
   // Lo que el motor del balance hídrico tiene para decir. `AVISOS` no es una

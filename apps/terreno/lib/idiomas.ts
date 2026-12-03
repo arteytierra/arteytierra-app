@@ -102,9 +102,9 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  * bandera prendida o no. Medido en el build: el chunk de cliente que lo lleva
  * pasó de **94 kB** en la 2d-2 a **112** en la 2d-3, **152** en la 2d-4,
  * **181** en la 2d-6, **210** en la 2d-8, **222** en la 2d-9, **247** en la
- * 2d-11, **269** en la 2d-12, **276** en la 2d-13 y **285 kB** en la 2d-14
- * (285.260 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, en
- * castellano también. Partirlo por idioma dejó de ser una idea para más adelante, y la
+ * 2d-11, **269** en la 2d-12, **276** en la 2d-13, **285** en la 2d-14 y
+ * **296 kB** en la 2d-15 (295.655 bytes, `chunks/3252-*.js`), y lo baja
+ * todo el que abre `/mapa`, en castellano también. Partirlo por idioma dejó de ser una idea para más adelante, y la
  * 2d-4 encontró una forma más barata que hacer `textos()` asíncrona: que un
  * componente de servidor le pase al proveedor el único catálogo que hace
  * falta como prop.

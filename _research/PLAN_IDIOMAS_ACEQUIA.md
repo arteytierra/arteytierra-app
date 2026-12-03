@@ -1161,9 +1161,60 @@ mismos campos y se arreglan en el mismo movimiento.
 El catálogo portugués quedó en **2.114 entradas, ~19.000 palabras, 311 kB**,
 y el chunk de cliente que lo lleva en **285 kB**.
 
-#### 2d-15 · Lo que falta de la fase 2
+#### 2d-15 · Los criterios de obra dejan de escribir oraciones · **hecho**
 
-**18.025 palabras en 97 archivos.** Es el trabajo que hace que prender la
+La quinta conversión al contrato `Aviso`, después del balance hídrico, el
+alero, la reserva y la bioconstrucción. `lib/criterios.ts` escribía en prosa
+interpolada el criterio de separación de zanjas, el rango de cada control, los
+motivos de la tabla 8.3, el ancho de corona y los taludes: **30 plantillas**
+declaradas una por línea en `const AVISOS`, y cuatro pantallas que las cierran
+en el borde —`SwalesPanel`, `CutFillPanel`, `EscurrimientoTabla` y lo que pase
+por `evaluar`—.
+
+**Una arruga nueva: el criterio puede ser más de una oración.** La separación
+vertical dice lo que dice la tabla *y* a cuánto desnivel equivale; el ancho de
+corona dice el mínimo publicado *y* hasta dónde se puede ensanchar. Antes se
+pegaban con un espacio, y una oración pegada a otra con un espacio es
+exactamente lo que no se traduce. Así que `criterio` pasó a ser
+`readonly Aviso[]` y **unir volvió a ser decisión del borde**, que es donde se
+toman las decisiones de idioma.
+
+**Y una deuda declarada en el tipo, en vez de escondida.**
+`lib/represaDiseno.ts` —1.237 líneas, 14 consumidores— todavía escribe sus
+notas enteras, y `anchoCorona` y `taludesSugeridos` las necesitan. En vez de
+dejarlas sueltas, se envuelven en una plantilla que es **la marca sola**
+—`notaDeFuente: '{nota}'`—, con su función `nota(texto)`. El guardia no tiene
+nada que pedir ahí, el tipo dice que es un aviso como los otros, y la oración
+sale en castellano en cualquier idioma. `criteriosIdioma.test.ts` **exige que
+se vea así**, para que nadie la confunda con una traducción que falta; el día
+que ese motor se convierta, la entrada y esa aserción se van juntas.
+
+**La pantalla que entró con el motor:** `EscurrimientoTabla.tsx`, la segunda
+lectura del agua de ladera, que es el consumidor directo de esas plantillas y
+no tenía **ni un `t()`**. Diez oraciones más las cuatro clases de suelo de la
+tabla 8.3 con su ayuda (`SUELOS_ESCURRIMIENTO`, que entra a
+`BLOQUES_INDIRECTOS` porque el `id` se guarda y el `nombre` es lo único que se
+ve). Y dentro de la comparación entre métodos había un ternario
+—`por encima` / `por debajo`— en el medio de la oración: dos pedazos que no se
+traducen. Ahora son **dos oraciones enteras** y el ternario quedó afuera.
+
+**El vocabulario:** el escurrimiento es **escoamento**, la lámina **lâmina**,
+el limo **silte** —de ahí *silto-argiloso*—, el polvoroso **pulverulento**, la
+serrapilheira es la hojarasca, los acostamentos son las banquinas y la faixa de
+rodagem es la huella. La corona sigue siendo **crista** y la revancha **borda
+livre**, como desde la 2d-10.
+
+**47 entradas** nuevas: 29 plantillas del motor, 10 oraciones del panel y 8 de
+la tabla de suelos. El catálogo quedó en **2.161 entradas, 322 kB**.
+
+Y una aclaración honesta sobre el medidor: la cuenta de cáscara bajó **122
+palabras**, no las que costó la rebanada. Es lo mismo que pasó con la 2d-13:
+`lib/criterios.ts` es una lib y el medidor cuenta la cáscara. Las 30 plantillas
+de un motor no figuran en ningún renglón, y son las que la pantalla imprime.
+
+#### 2d-16 · Lo que falta de la fase 2
+
+**17.903 palabras en 96 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1181,7 +1232,9 @@ entra en una rebanada de traducción.
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
 `EmplazamientoBloque.tsx` 651, `RedServiciosPanel.tsx` 636,
 `SuelosPanel.tsx` 579, `CuencaPanel.tsx` 569, `EntregasDePapel.tsx` 537,
-`KeylinePanel.tsx` 466 y `CortinasPanel.tsx` 436. **`app/terminos` (724) y
+`KeylinePanel.tsx` 466 y `CortinasPanel.tsx` 436. Y dos libs que escriben
+prosa de pantalla y que el medidor no ve: `lib/saludCalculo.ts` 2.342 y
+`lib/planilla.ts` 2.025, las dos con el contrato `Aviso` ya disponible. **`app/terminos` (724) y
 `app/privacidad` (592) no las traduzco yo:** son los textos legales que
 esperan la revisión de abogado, y una traducción de agente de un término de
 servicio es exactamente lo que esa revisión viene a evitar. Y
@@ -1195,16 +1248,17 @@ motor y ya tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx`
 catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 **168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
 de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
-2d-11, los 293 en la 2d-12, los 301 en la 2d-13 y los **311 kB** en la 2d-14
-(311.186 bytes),
+2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14 y los
+**322 kB** en la 2d-15 (322.365 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
 2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13 y
-**285 kB** en la 2d-14 (285.260 bytes, `chunks/3252-*.js`), y lo baja todo el
-que abre `/mapa`, **también quien lee en castellano**. Partirlo por idioma
-con `import()` era «para cuando pase los 100 kB» y ya pasó once veces.
+**285** en la 2d-14 y **296 kB** en la 2d-15 (295.655 bytes,
+`chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee en
+castellano**. Partirlo por idioma con `import()` era «para cuando pase los
+100 kB» y ya pasó doce veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

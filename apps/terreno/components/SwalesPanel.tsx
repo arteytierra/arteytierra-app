@@ -19,6 +19,8 @@ import { SaludCalculo } from './SaludCalculo';
 import { AvisoSueloObra } from './AvisoSueloObra';
 import { PlanillaBloque } from './PlanillaBloque';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { traducirAviso } from '@/lib/textos';
+import { type Aviso } from '@/lib/aviso';
 
 type OpcionesGlobales = Omit<OpcionesSwales, 'intervaloV' | 'pendiente_pct'>;
 
@@ -338,7 +340,9 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
           <TriangleAlert className="w-3.5 h-3.5 text-amber-600 shrink-0" />
           {t('{nombre} — no corresponden swales acá', { nombre: a.nombre })}
         </p>
-        <p className="text-[10px] text-amber-900 leading-snug">{rec.motivo ? t(rec.motivo) : null}</p>
+        <p className="text-[10px] text-amber-900 leading-snug">
+          {rec.motivo ? traducirAviso(t, rec.motivo) : null}
+        </p>
         <p className="text-[9px] text-ink-700/55">
           {t('Pendiente media medida: {pct}% · desnivel {m} m.',
              { pct: a.pendiente_pct, m: a.desnivel_m })}
@@ -404,9 +408,15 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
           </button>
           {verCriterio && (
             <div className="rounded bg-white/80 p-2 space-y-1">
-              <p className="text-[9px] text-ink-700/75 leading-snug">{t(rec.criterio)}</p>
-              {rec.ajustes.map((ajuste, i) => (
-                <p key={i} className="text-[9px] text-ink-700/65 leading-snug">· {t(ajuste)}</p>
+              {rec.criterio.map((parte: Aviso, i: number) => (
+                <p key={i} className="text-[9px] text-ink-700/75 leading-snug">
+                  {traducirAviso(t, parte)}
+                </p>
+              ))}
+              {rec.ajustes.map((ajuste: Aviso, i: number) => (
+                <p key={i} className="text-[9px] text-ink-700/65 leading-snug">
+                  · {traducirAviso(t, ajuste)}
+                </p>
               ))}
               <p className="text-[8px] text-ink-700/45 leading-tight">
                 {t('El deslizador se mueve entre {min} y {max} m: es el margen que admite el criterio.',

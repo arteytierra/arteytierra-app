@@ -121,8 +121,16 @@
  * - **Las zanjas de infiltración** (fase 2d-14): el panel de swales entero,
  *   con la tormenta de diseño, el criterio de separación por ladera, la
  *   sección, el replanteo y las cuatro lecturas del tiempo de vaciado. La
- *   zanja es **vala**; el criterio en prosa de `lib/criterios.ts` todavía
- *   degrada a castellano hasta que ese motor declare sus plantillas.
+ *   zanja es **vala**.
+ *
+ * - **Los criterios de obra** (fase 2d-15): las 30 plantillas de
+ *   `lib/criterios.ts` —la quinta conversión al contrato `Aviso`— y la
+ *   pantalla que las consume, `EscurrimientoTabla.tsx`. Un criterio puede ser
+ *   **más de una oración**, así que `criterio` es un arreglo y unir volvió a
+ *   ser decisión del borde. La nota que escribe `lib/represaDiseno.ts` pasa
+ *   envuelta en una plantilla que es la marca sola —`'{nota}'`— y sale en
+ *   castellano en cualquier idioma: es deuda declarada, no traducción que
+ *   falta.
  *
  * Lo que falta —el resto de los paneles, el informe y la guía: 18.726
  * palabras en 98 archivos— sale en castellano por el fallback de `t()`, sin

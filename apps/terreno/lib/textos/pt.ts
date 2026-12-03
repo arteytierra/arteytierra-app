@@ -2129,7 +2129,7 @@ export const pt: Catalogo = {
   'Talud externo · lado seco (H:1V)': 'Talude externo · lado seco (H:1V)',
   'Taludes sugeridos {interno}:1 aguas arriba y {externo}:1 aguas abajo.':
     'Taludes sugeridos {interno}:1 a montante e {externo}:1 a jusante.',
-  'Material según el suelo del sitio: {nota}': 'Material conforme o solo do local: {nota}',
+  'Material según el suelo del sitio:': 'Material conforme o solo do local:',
   'Sin dato de suelo cargado: se asume una mezcla areno-arcillosa. Cargá el suelo (pestaña Suelo) para afinarlo.':
     'Sem dado de solo carregado: assume-se uma mistura areno-argilosa. Carregue o solo (aba Solo) para refinar.',
   'Volver a la geometría que sugiere el criterio': 'Voltar à geometria que o critério sugere',
@@ -3457,4 +3457,100 @@ export const pt: Catalogo = {
     'Entre 24 e 48 h. Aceitável, mas duas chuvas seguidas a encontram cheia. Considere menos profundidade ou mais swales.',
   'Más de 48 h de agua estancada: mosquitos, anaerobiosis y muerte de la vegetación de la zanja. Este suelo no es apto para infiltrar así — replanteá con más swales chicos, o llevá el agua a una represa.':
     'Mais de 48 h de água estagnada: mosquitos, anaerobiose e morte da vegetação da vala. Este solo não é apto para infiltrar assim — replaneje com mais swales pequenos, ou leve a água a uma barragem.',
+  // ─── 2d-15 · Lo que dicen los criterios de obra ────────────────────
+  //
+  // Las plantillas de `lib/criterios.ts`: el rango de un control, la tabla de
+  // separación de zanjas, la tabla 8.3 de escurrimiento, el ancho de corona y
+  // los taludes. El vocabulario de obra es el mismo de la 2d-14 —la zanja es
+  // **vala**, la ladera **encosta**, la pendiente **declive**— más el de la
+  // represa, que ya estaba: la corona es **crista** y la confiabilidad
+  // **confiabilidade**.
+  '{valor} {unidad} queda por debajo del mínimo de {min} {unidad} que admite el criterio.':
+    '{valor} {unidad} fica abaixo do mínimo de {min} {unidad} que o critério admite.',
+  '{valor} {unidad} pasa el máximo de {max} {unidad} que admite el criterio.':
+    '{valor} {unidad} passa do máximo de {max} {unidad} que o critério admite.',
+  'Dentro del rango de trabajo ({min}–{max} {unidad}). El valor sugerido es {valor}.':
+    'Dentro da faixa de trabalho ({min}–{max} {unidad}). O valor sugerido é {valor}.',
+  'No hay pendiente calculada todavía: hace falta la topografía del predio.':
+    'Ainda não há declive calculado: falta a topografia da propriedade.',
+  'La pendiente es de {pct}%, menor al 2% que cubre la tabla. En terreno casi plano el agua no escurre en lámina y la zanja a nivel deja de funcionar como intercepción: conviene pensar en drenaje o en captación de techos, no en swales.':
+    'O declive é de {pct}%, menor que os 2% que a tabela cobre. Em terreno quase plano a água não escoa em lâmina e a vala em nível deixa de funcionar como interceptação: convém pensar em drenagem ou em captação de telhados, não em swales.',
+  'La pendiente es de {pct}%, mayor al 45% que cubre la tabla. En laderas así una zanja concentra agua sobre un talud inestable y puede provocar el deslizamiento que se quiere evitar: la tabla no lo cubre y nosotros tampoco lo recomendamos.':
+    'O declive é de {pct}%, maior que os 45% que a tabela cobre. Em encostas assim uma vala concentra água sobre um talude instável e pode provocar o deslizamento que se quer evitar: a tabela não cobre isso e nós tampouco o recomendamos.',
+  'Suelo de infiltración rápida: +15% sobre los {base} m de tabla, porque la zanja se vacía sola y puede tomar una franja más ancha.':
+    'Solo de infiltração rápida: +15% sobre os {base} m de tabela, porque a vala se esvazia sozinha e pode tomar uma faixa mais larga.',
+  'Suelo de infiltración lenta: −15% sobre los {base} m de tabla, porque escurre casi todo y hay que interceptarlo antes.':
+    'Solo de infiltração lenta: −15% sobre os {base} m de tabela, porque escoa quase tudo e é preciso interceptar antes.',
+  'Ladera con buena cobertura: +15%, porque el pasto y la hojarasca ya frenan e infiltran parte del agua.':
+    'Encosta com boa cobertura: +15%, porque o pasto e a serrapilheira já freiam e infiltram parte da água.',
+  'Ladera desnuda: −15%, porque sin cobertura escurre más agua y más rápido.':
+    'Encosta desnuda: −15%, porque sem cobertura escoa mais água e mais rápido.',
+  'Con {pct}% de pendiente la tabla pide {base} m entre zanjas: a mayor pendiente el agua escurre más rápido y en mayor cantidad, así que las zanjas van más juntas para alcanzar a guardarla.':
+    'Com {pct}% de declive a tabela pede {base} m entre valas: com mais declive a água escoa mais rápido e em maior quantidade, então as valas vão mais juntas para conseguir guardá-la.',
+  'Con esa pendiente, {h} m horizontales equivalen a {v} m de desnivel entre una zanja y la siguiente.':
+    'Com esse declive, {h} m horizontais equivalem a {v} m de desnível entre uma vala e a seguinte.',
+  'Falta la precipitación anual del sitio.':
+    'Falta a precipitação anual do local.',
+  'Con {mm} mm al año el sitio queda por debajo de los 250 mm que cubre la tabla. En esa franja el escurrimiento de ladera es prácticamente nulo y la captación se resuelve por otras vías (techos, superficies impermeabilizadas, atrapanieblas).':
+    'Com {mm} mm por ano o local fica abaixo dos 250 mm que a tabela cobre. Nessa faixa o escoamento de encosta é praticamente nulo e a captação se resolve por outras vias (telhados, superfícies impermeabilizadas, captadores de neblina).',
+  'La tabla no cubre esta combinación.':
+    'A tabela não cobre esta combinação.',
+  'Con {mm} mm de lluvia anual la tabla necesita también la evaporación anual para elegir la fila, y todavía no está calculada.':
+    'Com {mm} mm de chuva anual a tabela precisa também da evaporação anual para escolher a linha, e ela ainda não está calculada.',
+  'Con {mm} mm de lluvia y {evap} mm de evaporación anual no hay fila en la tabla. Las combinaciones cubiertas son acotadas: revisá si los dos valores corresponden al mismo sitio.':
+    'Com {mm} mm de chuva e {evap} mm de evaporação anual não há linha na tabela. As combinações cobertas são limitadas: revise se os dois valores correspondem ao mesmo local.',
+  'La tabla da escurrimiento nulo para esta combinación: en este clima y con este suelo no hay agua de ladera que juntar. Buscá la captación en techos o superficies duras.':
+    'A tabela dá escoamento nulo para esta combinação: neste clima e com este solo não há água de encosta para juntar. Busque a captação em telhados ou superfícies duras.',
+  'El rango de la tabla es ancho ({lo}% a {hi}%): la diferencia depende del estado de la superficie y de cómo se distribuyan las lluvias en el año. Dimensioná con el mínimo si de esta agua depende un consumo.':
+    'A faixa da tabela é larga ({lo}% a {hi}%): a diferença depende do estado da superfície e de como as chuvas se distribuem no ano. Dimensione com o mínimo se desta água depende um consumo.',
+  'Confiabilidad 9 de cada 10 años: criterio conservador, el que corresponde cuando de esa agua depende el consumo.':
+    'Confiabilidade 9 de cada 10 anos: critério conservador, o que corresponde quando dessa água depende o consumo.',
+  'Confiabilidad 8 de cada 10 años: criterio corriente. Dos años de cada diez se juntará menos que esto.':
+    'Confiabilidade 8 de cada 10 anos: critério corrente. Dois anos de cada dez se juntará menos que isto.',
+  'Textura arenosa ({arena}% de arena, {arcilla}% de arcilla).':
+    'Textura arenosa ({arena}% de areia, {arcilla}% de argila).',
+  'Textura intermedia ({arena}% de arena, {arcilla}% de arcilla).':
+    'Textura intermediária ({arena}% de areia, {arcilla}% de argila).',
+  'Suelo arcilloso ({arcilla}% de arcilla). La tabla distingue arcillas expansivas de las que no lo son, y eso no se deduce de la textura: quedó en la clase que más escurre, que es la conservadora. Si el suelo se agrieta al secarse, cambialo a «arcilloso elástico».':
+    'Solo argiloso ({arcilla}% de argila). A tabela distingue argilas expansivas das que não o são, e isso não se deduz da textura: ficou na classe que mais escoa, que é a conservadora. Se o solo rachar ao secar, mude para «argiloso elástico».',
+  'Falta la altura del muro: se calcula desde la profundidad del vaso más la revancha.':
+    'Falta a altura do barramento: ela se calcula a partir da profundidade do vaso mais a borda livre.',
+  'Coronamiento de {largo} m de largo: +{extra} m sobre el mínimo del manual, porque un muro largo tiene más frente expuesto al oleaje y más asentamiento diferencial. El ajuste es de acequia.':
+    'Crista de {largo} m de comprimento: +{extra} m sobre o mínimo do manual, porque um barramento longo tem mais frente exposta às ondas e mais recalque diferencial. O ajuste é do acequia.',
+  'Coronamiento transitable por vehículo: AH-590 pide al menos 16 pies ({m} m), que es la huella más las dos banquinas que evitan que el borde se desmorone.':
+    'Crista transitável por veículo: a AH-590 pede ao menos 16 pés ({m} m), que é a faixa de rodagem mais os dois acostamentos que evitam que a borda desmorone.',
+  'De ahí para arriba se puede ensanchar hasta unos {max} m; más que eso sólo agrega movimiento de suelo sin aportar seguridad.':
+    'Daquilo para cima pode-se alargar até uns {max} m; mais que isso só acrescenta movimento de terra sem trazer segurança.',
+  'Muro de {alto} m con material flojo: acequia tiende medio punto más que el mínimo del manual.':
+    'Barramento de {alto} m com material solto: o acequia abranda meio ponto mais que o mínimo do manual.',
+  // ─── 2d-15 · La segunda lectura del agua de ladera ─────────────────
+  //
+  // `EscurrimientoTabla.tsx` y las cuatro clases de suelo de la tabla 8.3. El
+  // escurrimiento es **escoamento**, la lámina **lâmina**, el limo **silte**
+  // —de ahí *silto-argiloso*— y el polvoroso **pulverulento**.
+  'Segundo método · tabla 8.3': 'Segundo método · tabela 8.3',
+  'Otra manera de estimar lo mismo: en vez de un coeficiente de escorrentía, la tabla entra por la lluvia, la evaporación y la clase de suelo, y devuelve un rango.':
+    'Outra maneira de estimar o mesmo: em vez de um coeficiente de escoamento, a tabela entra pela chuva, pela evaporação e pela classe de solo, e devolve uma faixa.',
+  'Confiabilidad': 'Confiabilidade',
+  '{c} de 10 años': '{c} de 10 anos',
+  'Escurrimiento anual de {queCapta}': 'Escoamento anual de {queCapta}',
+  'm³/año': 'm³/ano',
+  '{lo}–{hi}% de la lluvia · {mm} mm de lámina en el punto medio · {ha} ha':
+    '{lo}–{hi}% da chuva · {mm} mm de lâmina no ponto médio · {ha} ha',
+  'El {metodo} da {m3} m³ y cae dentro de este rango: los dos métodos se dan la razón.':
+    'O {metodo} dá {m3} m³ e cai dentro desta faixa: os dois métodos se dão razão.',
+  'El {metodo} da {m3} m³, por encima de lo que da la tabla. No quiere decir que uno esté mal: quiere decir que el número todavía no está firme y conviene mirar el campo antes de dimensionar la obra.':
+    'O {metodo} dá {m3} m³, acima do que a tabela dá. Não quer dizer que um esteja errado: quer dizer que o número ainda não está firme e convém olhar o campo antes de dimensionar a obra.',
+  'El {metodo} da {m3} m³, por debajo de lo que da la tabla. No quiere decir que uno esté mal: quiere decir que el número todavía no está firme y conviene mirar el campo antes de dimensionar la obra.':
+    'O {metodo} dá {m3} m³, abaixo do que a tabela dá. Não quer dizer que um esteja errado: quer dizer que o número ainda não está firme e convém olhar o campo antes de dimensionar a obra.',
+  'Arenoso superficial o limo-arcilloso': 'Arenoso superficial ou silto-argiloso',
+  'Infiltra bien: es el que menos escurre.': 'Infiltra bem: é o que menos escoa.',
+  'Areno-arcilloso': 'Areno-argiloso',
+  'Intermedio.': 'Intermediário.',
+  'Arcilloso elástico (expansivo)': 'Argiloso elástico (expansivo)',
+  'Arcilla que se agrieta al secarse y se hincha al mojarse.':
+    'Argila que racha ao secar e incha ao molhar.',
+  'Arcilloso inelástico (polvoroso)': 'Argiloso inelástico (pulverulento)',
+  'Arcilla que no se agrieta: sella la superficie y es la que más escurre.':
+    'Argila que não racha: sela a superfície e é a que mais escoa.',
 };

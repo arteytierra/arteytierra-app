@@ -7,6 +7,9 @@ import {
   escurrimientoAnual, claseSueloSugerida, SUELOS_ESCURRIMIENTO,
   type SueloEscurrimiento, type Confiabilidad,
 } from '@/lib/criterios';
+import { useTextos } from '@/lib/contextoIdioma';
+import { traducirAviso } from '@/lib/textos';
+import { type Aviso } from '@/lib/aviso';
 
 /**
  * Segundo método para estimar el agua que junta un área de captación de ladera.
@@ -34,7 +37,10 @@ interface Props {
   texturaSuelo?: { arcilla_pct: number; arena_pct: number } | null;
   /** El resultado del método principal, para poner los dos lado a lado. */
   comparar?: { label: string; m3: number } | null;
-  /** Qué se está captando, para que el texto hable del caso. */
+  /**
+   * Qué se está captando, para que el texto hable del caso. Es un rótulo:
+   * llega en castellano, escrito entero en el llamador, y se traduce acá.
+   */
   queCapta?: string;
 }
 
@@ -42,6 +48,7 @@ export function EscurrimientoTabla({
   precipAnualMm, evapAnualMm, areaHa, texturaSuelo = null, comparar = null,
   queCapta = 'la cuenca de aporte',
 }: Props) {
+  const t = useTextos();
   const [abierto, setAbierto] = useState(false);
   const [clase, setClase] = useState<SueloEscurrimiento>('areno_arcilloso');
   const [conf, setConf]   = useState<Confiabilidad>(8);
@@ -89,7 +96,9 @@ export function EscurrimientoTabla({
         className="w-full flex items-center gap-1.5 px-2.5 py-2 bg-bone-50 hover:bg-bone-100 transition-colors text-left"
       >
         <TableProperties className="w-3 h-3 text-moss-700 shrink-0" />
-        <span className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">Segundo método · tabla 8.3</span>
+        <span className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">
+          {t('Segundo método · tabla 8.3')}
+        </span>
         {!abierto && r.aplica && (
           <span className="ml-auto font-mono text-[10px] text-moss-700">
             {formatearNumero(m3Min)}–{formatearNumero(m3Max)} m³
@@ -101,23 +110,24 @@ export function EscurrimientoTabla({
       {abierto && (
         <div className="p-2.5 space-y-2">
           <p className="text-[10px] text-ink-700/65 leading-relaxed">
-            Otra manera de estimar lo mismo: en vez de un coeficiente de escorrentía, la tabla entra por la
-            lluvia, la evaporación y la clase de suelo, y devuelve un rango.
+            {t('Otra manera de estimar lo mismo: en vez de un coeficiente de escorrentía, la tabla entra por la lluvia, la evaporación y la clase de suelo, y devuelve un rango.')}
           </p>
 
           <div className="flex items-center justify-between gap-2 bg-bone-50 rounded-lg px-2 py-1.5">
-            <span className="text-[10px] text-ink-700/60 shrink-0">Suelo</span>
+            <span className="text-[10px] text-ink-700/60 shrink-0">{t('Suelo')}</span>
             <select
               value={clase}
               onChange={e => { elegidaAMano.current = true; setClase(e.target.value as SueloEscurrimiento); }}
               className="text-[10px] bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500 max-w-[62%]"
             >
-              {SUELOS_ESCURRIMIENTO.map(s => <option key={s.id} value={s.id}>{s.nombre}</option>)}
+              {SUELOS_ESCURRIMIENTO.map(s => (
+                <option key={s.id} value={s.id}>{t(s.nombre)}</option>
+              ))}
             </select>
           </div>
 
           <div className="flex items-center justify-between gap-2 bg-bone-50 rounded-lg px-2 py-1.5">
-            <span className="text-[10px] text-ink-700/60 shrink-0">Confiabilidad</span>
+            <span className="text-[10px] text-ink-700/60 shrink-0">{t('Confiabilidad')}</span>
             <div className="flex gap-1">
               {([8, 9] as const).map(c => (
                 <button
@@ -127,23 +137,30 @@ export function EscurrimientoTabla({
                     conf === c ? 'bg-moss-700 border-moss-700 text-bone-50' : 'bg-white border-bone-200 text-ink-700/70 hover:border-moss-500'
                   }`}
                 >
-                  {c} de 10 años
+                  {t('{c} de 10 años', { c })}
                 </button>
               ))}
             </div>
           </div>
 
           {!r.aplica ? (
-            <p className="text-[10px] text-clay-700 leading-relaxed bg-clay-100 rounded-lg px-2 py-1.5">{r.motivo}</p>
+            <p className="text-[10px] text-clay-700 leading-relaxed bg-clay-100 rounded-lg px-2 py-1.5">
+              {r.motivo ? traducirAviso(t, r.motivo) : null}
+            </p>
           ) : (
             <>
               <div className="rounded-xl border border-moss-200 bg-moss-50 p-2.5">
-                <p className="text-[9px] uppercase tracking-wide text-ink-700/50">Escurrimiento anual de {queCapta}</p>
+                <p className="text-[9px] uppercase tracking-wide text-ink-700/50">
+                  {t('Escurrimiento anual de {queCapta}', { queCapta: t(queCapta) })}
+                </p>
                 <p className="font-mono text-base font-bold text-moss-700 leading-tight">
-                  {formatearNumero(m3Min)} – {formatearNumero(m3Max)} <span className="text-xs font-sans font-normal text-ink-700/60">m³/año</span>
+                  {formatearNumero(m3Min)} – {formatearNumero(m3Max)} <span className="text-xs font-sans font-normal text-ink-700/60">{t('m³/año')}</span>
                 </p>
                 <p className="text-[9px] text-ink-700/55 mt-0.5">
-                  {r.pct_min}–{r.pct_max}% de la lluvia · {Math.round(r.lamina_mm)} mm de lámina en el punto medio · {formatearNumero(areaHa)} ha
+                  {t('{lo}–{hi}% de la lluvia · {mm} mm de lámina en el punto medio · {ha} ha', {
+                    lo: r.pct_min, hi: r.pct_max,
+                    mm: Math.round(r.lamina_mm), ha: formatearNumero(areaHa),
+                  })}
                 </p>
               </div>
 
@@ -152,15 +169,29 @@ export function EscurrimientoTabla({
                   dentro ? 'bg-moss-50 border-moss-200 text-ink-700/75' : 'bg-clay-100 border-clay-200 text-clay-700'
                 }`}>
                   {dentro
-                    ? <>El {comparar.label} da {formatearNumero(comparar.m3)} m³ y cae dentro de este rango: los dos métodos se dan la razón.</>
-                    : <>El {comparar.label} da {formatearNumero(comparar.m3)} m³, {comparar.m3 > m3Max ? 'por encima' : 'por debajo'} de lo que da la tabla. No quiere decir que uno esté mal: quiere decir que el número todavía no está firme y conviene mirar el campo antes de dimensionar la obra.</>}
+                    ? t('El {metodo} da {m3} m³ y cae dentro de este rango: los dos métodos se dan la razón.', {
+                        metodo: t(comparar.label), m3: formatearNumero(comparar.m3),
+                      })
+                    : comparar.m3 > m3Max
+                      ? t('El {metodo} da {m3} m³, por encima de lo que da la tabla. No quiere decir que uno esté mal: quiere decir que el número todavía no está firme y conviene mirar el campo antes de dimensionar la obra.', {
+                          metodo: t(comparar.label), m3: formatearNumero(comparar.m3),
+                        })
+                      : t('El {metodo} da {m3} m³, por debajo de lo que da la tabla. No quiere decir que uno esté mal: quiere decir que el número todavía no está firme y conviene mirar el campo antes de dimensionar la obra.', {
+                          metodo: t(comparar.label), m3: formatearNumero(comparar.m3),
+                        })}
                 </div>
               )}
 
               {sugerida && !elegidaAMano.current && (
-                <p className="text-[9px] text-ink-700/50 leading-relaxed">{sugerida.nota}</p>
+                <p className="text-[9px] text-ink-700/50 leading-relaxed">
+                  {traducirAviso(t, sugerida.nota)}
+                </p>
               )}
-              {r.nota && <p className="text-[9px] text-ink-700/50 leading-relaxed whitespace-pre-line">{r.nota}</p>}
+              {r.nota.map((parte: Aviso, i: number) => (
+                <p key={i} className="text-[9px] text-ink-700/50 leading-relaxed">
+                  {traducirAviso(t, parte)}
+                </p>
+              ))}
             </>
           )}
 

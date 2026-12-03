@@ -1,10 +1,23 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso, type Aviso } from '@/lib/aviso';
 import {
   TABLA_ZANJAS, distanciaDeTabla, separacionZanjas, separacionVerticalZanjas,
   escurrimientoAnual, claseSueloSugerida, claseInfiltracionDeKsat,
   anchoCorona, taludesSugeridos, evaluar, acotar,
   PENDIENTE_MIN_PCT, PENDIENTE_MAX_PCT,
 } from '@/lib/criterios';
+
+/**
+ * El castellano de un aviso, que es lo que estas aserciones mirábamos antes de
+ * que el motor dejara de terminar la oración. El texto no se movió ni una
+ * letra al volverse plantilla, y eso es justamente lo que estos `toMatch`
+ * siguen comprobando.
+ */
+const dice = (a: Aviso | null | undefined): string =>
+  a ? textoDeAviso(a) : '';
+
+/** Varias oraciones compuestas, unidas sólo para buscar adentro. */
+const diceTodo = (as: readonly Aviso[]): string => as.map(dice).join(' ');
 
 describe('tabla de separación de zanjas', () => {
   it('devuelve los valores de tabla en los puntos exactos', () => {
@@ -61,13 +74,13 @@ describe('separacionZanjas', () => {
   it('no recomienda nada por debajo del 2% y explica por qué', () => {
     const r = separacionZanjas({ pendiente_pct: 1 });
     expect(r.aplica).toBe(false);
-    expect(r.motivo).toMatch(/2%/);
+    expect(dice(r.motivo)).toMatch(/2%/);
   });
 
   it('no recomienda nada por encima del 45% y advierte del deslizamiento', () => {
     const r = separacionZanjas({ pendiente_pct: 55 });
     expect(r.aplica).toBe(false);
-    expect(r.motivo).toMatch(/desliza/i);
+    expect(dice(r.motivo)).toMatch(/desliza/i);
   });
 
   it('sin pendiente calculada no inventa un número', () => {
@@ -98,13 +111,13 @@ describe('evaluar', () => {
 
   it('reconoce el valor sugerido', () => {
     expect(evaluar(20, rec).estado).toBe('recomendado');
-    expect(evaluar(20, rec).mensaje).toBe('');
+    expect(evaluar(20, rec).mensaje).toBeNull();
   });
 
   it('acepta dentro del rango pero lo dice', () => {
     const e = evaluar(23, rec);
     expect(e.estado).toBe('en_rango');
-    expect(e.mensaje).not.toBe('');
+    expect(e.mensaje).not.toBeNull();
     expect(e.corregido).toBe(23);
   });
 
@@ -169,7 +182,7 @@ describe('escurrimiento anual (tabla 8.3)', () => {
       suelo: 'areno_arcilloso', confiabilidad: 8,
     });
     expect(r.aplica).toBe(false);
-    expect(r.motivo).toMatch(/evaporación/i);
+    expect(dice(r.motivo)).toMatch(/evaporación/i);
   });
 
   it('no extrapola por debajo de 250 mm', () => {
@@ -178,7 +191,7 @@ describe('escurrimiento anual (tabla 8.3)', () => {
       suelo: 'arcilloso_inelastico', confiabilidad: 8,
     });
     expect(r.aplica).toBe(false);
-    expect(r.motivo).toMatch(/250/);
+    expect(dice(r.motivo)).toMatch(/250/);
   });
 
   it('dice claramente cuando la tabla da escurrimiento nulo', () => {
@@ -189,7 +202,7 @@ describe('escurrimiento anual (tabla 8.3)', () => {
     expect(r.aplica).toBe(true);
     expect(r.pct).toBe(0);
     expect(r.m3_por_ha).toBe(0);
-    expect(r.nota).toMatch(/nulo/i);
+    expect(diceTodo(r.nota)).toMatch(/nulo/i);
   });
 });
 
@@ -204,7 +217,7 @@ describe('claseSueloSugerida', () => {
     const s = claseSueloSugerida(45, 20);
     expect(s.clase).toBe('arcilloso_inelastico');
     expect(s.certeza).toBe('baja');
-    expect(s.nota).toMatch(/expansiva/i);
+    expect(dice(s.nota)).toMatch(/expansiva/i);
   });
 });
 
@@ -247,7 +260,7 @@ describe('anchoCorona', () => {
     expect(r.min).toBeCloseTo(16 * 0.3048, 2);
     expect(r.min).toBeGreaterThan(3);
     expect(r.valor).toBeGreaterThanOrEqual(r.min);
-    expect(r.ajustes.join(' ')).toMatch(/banquinas/);
+    expect(diceTodo(r.ajustes)).toMatch(/banquinas/);
   });
 
   it('ningún ancho de corona queda por debajo del mínimo publicado', () => {

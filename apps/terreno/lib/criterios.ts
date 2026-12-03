@@ -32,7 +32,70 @@
  * por debajo del mínimo publicado, con el error creciendo con la altura.
  */
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { type Aviso } from './aviso';
 import { coronaMinima, taludesMinimos, FUENTE_AH590, PIE_M } from './represaDiseno';
+
+/**
+ * Lo que este archivo tiene para decir, una oración por línea.
+ *
+ * Un criterio no es un número: es un número **con el porqué escrito**, y el
+ * porqué sale a la pantalla. Hasta la 2d-14 esas oraciones se armaban acá con
+ * los números adentro —«Con 12,0 % de pendiente la tabla pide 18 m entre
+ * zanjas…»— y por eso no se podían traducir: no hay clave estable que buscar.
+ * Ahora el motor devuelve la plantilla y los valores, y la pantalla la cierra
+ * con `traducirAviso`. Ver `lib/aviso.ts`.
+ *
+ * El caso propio de este archivo es la **composición**: un criterio puede ser
+ * más de una oración —la de la tabla, más la equivalencia en desnivel— y
+ * antes se unían con un espacio. Unir es una decisión de idioma, así que
+ * `criterio` es un **arreglo de avisos** y el borde los une.
+ */
+const AVISOS = {
+  porDebajoDelMinimo: '{valor} {unidad} queda por debajo del mínimo de {min} {unidad} que admite el criterio.',
+  pasaElMaximo: '{valor} {unidad} pasa el máximo de {max} {unidad} que admite el criterio.',
+  dentroDelRango: 'Dentro del rango de trabajo ({min}–{max} {unidad}). El valor sugerido es {valor}.',
+  sinPendienteCalculada: 'No hay pendiente calculada todavía: hace falta la topografía del predio.',
+  pendienteBajoLaTabla: 'La pendiente es de {pct}%, menor al 2% que cubre la tabla. En terreno casi plano el agua no escurre en lámina y la zanja a nivel deja de funcionar como intercepción: conviene pensar en drenaje o en captación de techos, no en swales.',
+  pendienteSobreLaTabla: 'La pendiente es de {pct}%, mayor al 45% que cubre la tabla. En laderas así una zanja concentra agua sobre un talud inestable y puede provocar el deslizamiento que se quiere evitar: la tabla no lo cubre y nosotros tampoco lo recomendamos.',
+  infiltracionRapida: 'Suelo de infiltración rápida: +15% sobre los {base} m de tabla, porque la zanja se vacía sola y puede tomar una franja más ancha.',
+  infiltracionLenta: 'Suelo de infiltración lenta: −15% sobre los {base} m de tabla, porque escurre casi todo y hay que interceptarlo antes.',
+  coberturaBuena: 'Ladera con buena cobertura: +15%, porque el pasto y la hojarasca ya frenan e infiltran parte del agua.',
+  laderaDesnuda: 'Ladera desnuda: −15%, porque sin cobertura escurre más agua y más rápido.',
+  laTablaPide: 'Con {pct}% de pendiente la tabla pide {base} m entre zanjas: a mayor pendiente el agua escurre más rápido y en mayor cantidad, así que las zanjas van más juntas para alcanzar a guardarla.',
+  equivaleEnDesnivel: 'Con esa pendiente, {h} m horizontales equivalen a {v} m de desnivel entre una zanja y la siguiente.',
+  faltaPrecipitacion: 'Falta la precipitación anual del sitio.',
+  lluviaBajoLaTabla: 'Con {mm} mm al año el sitio queda por debajo de los 250 mm que cubre la tabla. En esa franja el escurrimiento de ladera es prácticamente nulo y la captación se resuelve por otras vías (techos, superficies impermeabilizadas, atrapanieblas).',
+  tablaNoCubreLaCombinacion: 'La tabla no cubre esta combinación.',
+  faltaEvaporacion: 'Con {mm} mm de lluvia anual la tabla necesita también la evaporación anual para elegir la fila, y todavía no está calculada.',
+  sinFilaParaEsosDosValores: 'Con {mm} mm de lluvia y {evap} mm de evaporación anual no hay fila en la tabla. Las combinaciones cubiertas son acotadas: revisá si los dos valores corresponden al mismo sitio.',
+  escurrimientoNulo: 'La tabla da escurrimiento nulo para esta combinación: en este clima y con este suelo no hay agua de ladera que juntar. Buscá la captación en techos o superficies duras.',
+  rangoAncho: 'El rango de la tabla es ancho ({lo}% a {hi}%): la diferencia depende del estado de la superficie y de cómo se distribuyan las lluvias en el año. Dimensioná con el mínimo si de esta agua depende un consumo.',
+  confiabilidadNueve: 'Confiabilidad 9 de cada 10 años: criterio conservador, el que corresponde cuando de esa agua depende el consumo.',
+  confiabilidadOcho: 'Confiabilidad 8 de cada 10 años: criterio corriente. Dos años de cada diez se juntará menos que esto.',
+  texturaArenosa: 'Textura arenosa ({arena}% de arena, {arcilla}% de arcilla).',
+  texturaIntermedia: 'Textura intermedia ({arena}% de arena, {arcilla}% de arcilla).',
+  sueloArcilloso: 'Suelo arcilloso ({arcilla}% de arcilla). La tabla distingue arcillas expansivas de las que no lo son, y eso no se deduce de la textura: quedó en la clase que más escurre, que es la conservadora. Si el suelo se agrieta al secarse, cambialo a «arcilloso elástico».',
+  faltaLaAlturaDelMuro: 'Falta la altura del muro: se calcula desde la profundidad del vaso más la revancha.',
+  coronamientoLargo: 'Coronamiento de {largo} m de largo: +{extra} m sobre el mínimo del manual, porque un muro largo tiene más frente expuesto al oleaje y más asentamiento diferencial. El ajuste es de acequia.',
+  coronamientoTransitable: 'Coronamiento transitable por vehículo: AH-590 pide al menos 16 pies ({m} m), que es la huella más las dos banquinas que evitan que el borde se desmorone.',
+  deAhiParaArriba: 'De ahí para arriba se puede ensanchar hasta unos {max} m; más que eso sólo agrega movimiento de suelo sin aportar seguridad.',
+  muroAltoConMaterialFlojo: 'Muro de {alto} m con material flojo: acequia tiende medio punto más que el mínimo del manual.',
+  /**
+   * La compuerta de salida, declarada: la oración la escribió otro motor que
+   * todavía no declara plantillas —`represaDiseno.ts`— y pasa tal cual, en
+   * castellano. La plantilla es la marca sola, así que no hay nada que
+   * traducir acá; el día que ese motor se convierta, esta entrada se va.
+   */
+  notaDeFuente: '{nota}',
+} as const;
+
+/** Las treinta, para que un test pueda exigirlas todas alcanzables. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
+
+/** Envuelve la oración de un motor que todavía no declara plantillas. */
+function nota(texto: string): Aviso {
+  return { clave: AVISOS.notaDeFuente, datos: { nota: texto } };
+}
 
 // ─── El contrato ──────────────────────────────────────────────────────────────
 
@@ -43,24 +106,24 @@ export interface Recomendacion {
   min:     number;
   max:     number;
   unidad:  string;
-  /** Por qué salió ese número, en una oración legible. */
-  criterio: string;
-  /** De dónde sale la tabla o la regla. Se imprime en el informe. */
+  /** Por qué salió ese número: una oración, o varias si se compone. */
+  criterio: readonly Aviso[];
+  /** De dónde sale la tabla o la regla. Es una cita: no se traduce. */
   fuente:   string;
   /** Qué movió el valor respecto de la tabla base (suelo, cobertura, etc.). */
-  ajustes:  string[];
+  ajustes:  readonly Aviso[];
   /** false cuando la tabla no cubre el caso: entonces no hay recomendación. */
   aplica:   boolean;
   /** Si `aplica` es false, por qué. */
-  motivo?:  string;
+  motivo?:  Aviso;
 }
 
 export type EstadoValor = 'recomendado' | 'en_rango' | 'fuera_de_rango';
 
 export interface Evaluacion {
   estado:  EstadoValor;
-  /** Texto para mostrar al lado del control. Vacío si el valor es el sugerido. */
-  mensaje: string;
+  /** Qué decir al lado del control. `null` si el valor es el sugerido. */
+  mensaje: Aviso | null;
   /** El valor corregido al rango — para el botón "usar el recomendado". */
   corregido: number;
 }
@@ -77,29 +140,35 @@ const CERCA = 0.02;   // 2%
  */
 export function evaluar(valor: number, rec: Recomendacion): Evaluacion {
   if (!rec.aplica) {
-    return { estado: 'en_rango', mensaje: rec.motivo ?? '', corregido: valor };
+    return { estado: 'en_rango', mensaje: rec.motivo ?? null, corregido: valor };
   }
   const cerca = Math.abs(valor - rec.valor) <= Math.abs(rec.valor) * CERCA;
-  if (cerca) return { estado: 'recomendado', mensaje: '', corregido: rec.valor };
+  if (cerca) return { estado: 'recomendado', mensaje: null, corregido: rec.valor };
 
+  // El criterio no se pega acá: la pantalla ya lo imprime al lado, y una
+  // oración pegada a otra con un espacio es justo lo que no se traduce.
   if (valor < rec.min) {
     return {
       estado: 'fuera_de_rango',
       corregido: rec.min,
-      mensaje: `${fmt(valor)} ${rec.unidad} queda por debajo del mínimo de ${fmt(rec.min)} ${rec.unidad} que admite el criterio. ${rec.criterio}`,
+      mensaje: { clave: AVISOS.porDebajoDelMinimo, datos: {
+        valor: fmt(valor), min: fmt(rec.min), unidad: rec.unidad } },
     };
   }
   if (valor > rec.max) {
     return {
       estado: 'fuera_de_rango',
       corregido: rec.max,
-      mensaje: `${fmt(valor)} ${rec.unidad} pasa el máximo de ${fmt(rec.max)} ${rec.unidad} que admite el criterio. ${rec.criterio}`,
+      mensaje: { clave: AVISOS.pasaElMaximo, datos: {
+        valor: fmt(valor), max: fmt(rec.max), unidad: rec.unidad } },
     };
   }
   return {
     estado: 'en_rango',
     corregido: valor,
-    mensaje: `Dentro del rango de trabajo (${fmt(rec.min)}–${fmt(rec.max)} ${rec.unidad}). El valor sugerido es ${fmt(rec.valor)}.`,
+    mensaje: { clave: AVISOS.dentroDelRango, datos: {
+      min: fmt(rec.min), max: fmt(rec.max), unidad: rec.unidad,
+      valor: fmt(rec.valor) } },
   };
 }
 
@@ -240,37 +309,42 @@ export function separacionZanjas(e: EntradaSeparacion): Recomendacion {
   const p = e.pendiente_pct;
 
   if (!(p > 0) || !Number.isFinite(p)) {
-    return sinRecomendacion('m', FUENTE, 'No hay pendiente calculada todavía: hace falta la topografía del predio.');
+    return sinRecomendacion('m', FUENTE, { clave: AVISOS.sinPendienteCalculada });
   }
   if (p < PENDIENTE_MIN_PCT) {
-    return sinRecomendacion('m', FUENTE,
-      `La pendiente es de ${p.toFixed(1)}%, menor al 2% que cubre la tabla. En terreno casi plano el agua no escurre en lámina y la zanja a nivel deja de funcionar como intercepción: conviene pensar en drenaje o en captación de techos, no en swales.`);
+    return sinRecomendacion('m', FUENTE, { clave: AVISOS.pendienteBajoLaTabla,
+      datos: { pct: p.toFixed(1) } });
   }
   if (p > PENDIENTE_MAX_PCT) {
-    return sinRecomendacion('m', FUENTE,
-      `La pendiente es de ${p.toFixed(1)}%, mayor al 45% que cubre la tabla. En laderas así una zanja concentra agua sobre un talud inestable y puede provocar el deslizamiento que se quiere evitar: la tabla no lo cubre y nosotros tampoco lo recomendamos.`);
+    return sinRecomendacion('m', FUENTE, { clave: AVISOS.pendienteSobreLaTabla,
+      datos: { pct: p.toFixed(1) } });
   }
 
   const base = distanciaDeTabla(p);
-  const ajustes: string[] = [];
+  const ajustes: Aviso[] = [];
   let valor = base;
 
   if (e.infiltracion) {
     const f = F_INFILTRACION[e.infiltracion];
     if (f !== 1) {
       valor *= f;
-      ajustes.push(e.infiltracion === 'rapida'
-        ? `Suelo de infiltración rápida: +15% sobre los ${base.toFixed(0)} m de tabla, porque la zanja se vacía sola y puede tomar una franja más ancha.`
-        : `Suelo de infiltración lenta: −15% sobre los ${base.toFixed(0)} m de tabla, porque escurre casi todo y hay que interceptarlo antes.`);
+      ajustes.push({
+        clave: e.infiltracion === 'rapida'
+          ? AVISOS.infiltracionRapida
+          : AVISOS.infiltracionLenta,
+        datos: { base: base.toFixed(0) },
+      });
     }
   }
   if (e.cobertura) {
     const f = F_COBERTURA[e.cobertura];
     if (f !== 1) {
       valor *= f;
-      ajustes.push(e.cobertura === 'buena'
-        ? 'Ladera con buena cobertura: +15%, porque el pasto y la hojarasca ya frenan e infiltran parte del agua.'
-        : 'Ladera desnuda: −15%, porque sin cobertura escurre más agua y más rápido.');
+      ajustes.push({
+        clave: e.cobertura === 'buena'
+          ? AVISOS.coberturaBuena
+          : AVISOS.laderaDesnuda,
+      });
     }
   }
 
@@ -281,7 +355,8 @@ export function separacionZanjas(e: EntradaSeparacion): Recomendacion {
     min: Math.round(valor * (1 - HOLGURA) * 2) / 2,
     max: Math.round(valor * (1 + HOLGURA) * 2) / 2,
     unidad: 'm',
-    criterio: `Con ${p.toFixed(1)}% de pendiente la tabla pide ${base.toFixed(0)} m entre zanjas: a mayor pendiente el agua escurre más rápido y en mayor cantidad, así que las zanjas van más juntas para alcanzar a guardarla.`,
+    criterio: [{ clave: AVISOS.laTablaPide, datos: {
+      pct: p.toFixed(1), base: base.toFixed(0) } }],
     fuente: FUENTE,
     ajustes,
     aplica: true,
@@ -308,12 +383,13 @@ export function separacionVerticalZanjas(e: EntradaSeparacion): Recomendacion {
     valor: v(h.valor),
     min:   v(h.min),
     max:   v(h.max),
-    criterio: `${h.criterio} Con esa pendiente, ${h.valor} m horizontales equivalen a ${v(h.valor)} m de desnivel entre una zanja y la siguiente.`,
+    criterio: [...h.criterio, { clave: AVISOS.equivaleEnDesnivel, datos: {
+      h: h.valor, v: v(h.valor) } }],
   };
 }
 
-function sinRecomendacion(unidad: string, fuente: string, motivo: string): Recomendacion {
-  return { valor: NaN, min: -Infinity, max: Infinity, unidad, criterio: '', fuente, ajustes: [], aplica: false, motivo };
+function sinRecomendacion(unidad: string, fuente: string, motivo: Aviso): Recomendacion {
+  return { valor: NaN, min: -Infinity, max: Infinity, unidad, criterio: [], fuente, ajustes: [], aplica: false, motivo };
 }
 
 // ─── Tabla 2 · Escurrimiento anual de áreas de captación ──────────────────────
@@ -409,7 +485,7 @@ export interface EntradaEscurrimiento {
 
 export interface ResultadoEscurrimiento {
   aplica:      boolean;
-  motivo?:     string;
+  motivo?:     Aviso;
   /** Porcentaje de la lluvia anual que escurre: mínimo, máximo y punto medio. */
   pct_min:     number;
   pct_max:     number;
@@ -418,8 +494,10 @@ export interface ResultadoEscurrimiento {
   lamina_mm:   number;
   /** Lo mismo en m³ por hectárea de área de captación. */
   m3_por_ha:   number;
+  /** La cita de la tabla: no se traduce. */
   fuente:      string;
-  nota:        string;
+  /** Una o varias oraciones. Unir es decisión de idioma y la toma el borde. */
+  nota:        readonly Aviso[];
 }
 
 const FUENTE_ESC = 'Tabla 8.3 "Escurrimientos de áreas de captación" — curso "Diseño de hidrología regenerativa"';
@@ -432,33 +510,38 @@ const FUENTE_ESC = 'Tabla 8.3 "Escurrimientos de áreas de captación" — curso
  * de un promedio le daría al resultado una precisión que no tiene.
  */
 export function escurrimientoAnual(e: EntradaEscurrimiento): ResultadoEscurrimiento {
-  const vacio = (motivo: string): ResultadoEscurrimiento => ({
+  const vacio = (motivo: Aviso): ResultadoEscurrimiento => ({
     aplica: false, motivo, pct_min: 0, pct_max: 0, pct: 0, lamina_mm: 0, m3_por_ha: 0,
-    fuente: FUENTE_ESC, nota: '',
+    fuente: FUENTE_ESC, nota: [],
   });
 
   const P = e.precip_anual_mm;
-  if (!(P > 0)) return vacio('Falta la precipitación anual del sitio.');
+  if (!(P > 0)) return vacio({ clave: AVISOS.faltaPrecipitacion });
   if (P < 250) {
-    return vacio(`Con ${Math.round(P)} mm al año el sitio queda por debajo de los 250 mm que cubre la tabla. En esa franja el escurrimiento de ladera es prácticamente nulo y la captación se resuelve por otras vías (techos, superficies impermeabilizadas, atrapanieblas).`);
+    return vacio({ clave: AVISOS.lluviaBajoLaTabla,
+      datos: { mm: Math.round(P) } });
   }
 
   // Las filas de más de 900 mm no discriminan por evaporación; las de menos, sí.
   const candidatas = TABLA_ESCURRIMIENTO.filter(f =>
     f.conf === e.confiabilidad && P >= f.p_min && P <= f.p_max);
 
-  if (candidatas.length === 0) return vacio('La tabla no cubre esta combinación.');
+  if (candidatas.length === 0) {
+    return vacio({ clave: AVISOS.tablaNoCubreLaCombinacion });
+  }
 
   let fila = candidatas[0]!;
   const necesitaEvap = candidatas.length > 1 || candidatas[0]!.e_min !== null;
   if (necesitaEvap) {
     const E = e.evap_anual_mm;
     if (E === null || !(E > 0)) {
-      return vacio(`Con ${Math.round(P)} mm de lluvia anual la tabla necesita también la evaporación anual para elegir la fila, y todavía no está calculada.`);
+      return vacio({ clave: AVISOS.faltaEvaporacion,
+        datos: { mm: Math.round(P) } });
     }
     const match = candidatas.find(f => f.e_min === null || (E >= f.e_min && E <= (f.e_max ?? Infinity)));
     if (!match) {
-      return vacio(`Con ${Math.round(P)} mm de lluvia y ${Math.round(E)} mm de evaporación anual no hay fila en la tabla. Las combinaciones cubiertas son acotadas: revisá si los dos valores corresponden al mismo sitio.`);
+      return vacio({ clave: AVISOS.sinFilaParaEsosDosValores,
+        datos: { mm: Math.round(P), evap: Math.round(E) } });
     }
     fila = match;
   }
@@ -466,15 +549,17 @@ export function escurrimientoAnual(e: EntradaEscurrimiento): ResultadoEscurrimie
   const [lo, hi] = fila.pct[e.suelo];
   const medio = (lo + hi) / 2;
 
-  const notas: string[] = [];
+  const notas: Aviso[] = [];
   if (lo === 0 && hi === 0) {
-    notas.push('La tabla da escurrimiento nulo para esta combinación: en este clima y con este suelo no hay agua de ladera que juntar. Buscá la captación en techos o superficies duras.');
+    notas.push({ clave: AVISOS.escurrimientoNulo });
   } else if (hi >= lo * 2 && lo > 0) {
-    notas.push(`El rango de la tabla es ancho (${lo}% a ${hi}%): la diferencia depende del estado de la superficie y de cómo se distribuyan las lluvias en el año. Dimensioná con el mínimo si de esta agua depende un consumo.`);
+    notas.push({ clave: AVISOS.rangoAncho, datos: { lo, hi } });
   }
-  notas.push(e.confiabilidad === 9
-    ? 'Confiabilidad 9 de cada 10 años: criterio conservador, el que corresponde cuando de esa agua depende el consumo.'
-    : 'Confiabilidad 8 de cada 10 años: criterio corriente. Dos años de cada diez se juntará menos que esto.');
+  notas.push({
+    clave: e.confiabilidad === 9
+      ? AVISOS.confiabilidadNueve
+      : AVISOS.confiabilidadOcho,
+  });
 
   const lamina = P * (medio / 100);
 
@@ -486,7 +571,7 @@ export function escurrimientoAnual(e: EntradaEscurrimiento): ResultadoEscurrimie
     lamina_mm: +lamina.toFixed(1),
     m3_por_ha: Math.round(lamina * 10),   // 1 mm sobre 1 ha = 10 m³
     fuente: FUENTE_ESC,
-    nota: notas.join(' '),
+    nota: notas,
   };
 }
 
@@ -502,19 +587,22 @@ export function escurrimientoAnual(e: EntradaEscurrimiento): ResultadoEscurrimie
 export function claseSueloSugerida(
   arcilla_pct: number,
   arena_pct: number,
-): { clase: SueloEscurrimiento; certeza: 'alta' | 'media' | 'baja'; nota: string } {
+): { clase: SueloEscurrimiento; certeza: 'alta' | 'media' | 'baja'; nota: Aviso } {
   if (arena_pct >= 50 && arcilla_pct < 20) {
     return { clase: 'arenoso_superficial', certeza: 'alta',
-      nota: `Textura arenosa (${Math.round(arena_pct)}% de arena, ${Math.round(arcilla_pct)}% de arcilla).` };
+      nota: { clave: AVISOS.texturaArenosa, datos: {
+        arena: Math.round(arena_pct), arcilla: Math.round(arcilla_pct) } } };
   }
   if (arcilla_pct < 27) {
     return { clase: 'areno_arcilloso', certeza: 'media',
-      nota: `Textura intermedia (${Math.round(arena_pct)}% de arena, ${Math.round(arcilla_pct)}% de arcilla).` };
+      nota: { clave: AVISOS.texturaIntermedia, datos: {
+        arena: Math.round(arena_pct), arcilla: Math.round(arcilla_pct) } } };
   }
   return {
     clase: 'arcilloso_inelastico',
     certeza: 'baja',
-    nota: `Suelo arcilloso (${Math.round(arcilla_pct)}% de arcilla). La tabla distingue arcillas expansivas de las que no lo son, y eso no se deduce de la textura: quedó en la clase que más escurre, que es la conservadora. Si el suelo se agrieta al secarse, cambialo a "arcilloso elástico".`,
+    nota: { clave: AVISOS.sueloArcilloso, datos: {
+      arcilla: Math.round(arcilla_pct) } },
   };
 }
 
@@ -569,12 +657,12 @@ export function anchoCorona(e: EntradaCorona): Recomendacion {
   const FUENTE = `${FUENTE_AH590} — mínimos del cuadro de «Top width and alignment». El techo del rango es criterio de acequia.`;
   const h = e.alto_m;
   if (!(h > 0)) {
-    return sinRecomendacion('m', FUENTE, 'Falta la altura del muro: se calcula desde la profundidad del vaso más la revancha.');
+    return sinRecomendacion('m', FUENTE, { clave: AVISOS.faltaLaAlturaDelMuro });
   }
 
   const publicado = coronaMinima(h, e.transitable ?? false);
   const fila = TABLA_CORONA.find(f => h <= f.alto_max_m) ?? TABLA_CORONA[TABLA_CORONA.length - 1]!;
-  const ajustes: string[] = [];
+  const ajustes: Aviso[] = [];
 
   // El mínimo y el valor sugerido son el mínimo publicado: AH-590 lo llama
   // «a conservative minimum top width», así que es lo que corresponde ofrecer
@@ -591,14 +679,16 @@ export function anchoCorona(e: EntradaCorona): Recomendacion {
     const extra = L >= 300 ? 1.0 : 0.5;
     valor += extra;
     max   += extra;
-    ajustes.push(`Coronamiento de ${Math.round(L)} m de largo: +${extra} m sobre el mínimo del manual, porque un muro largo tiene más frente expuesto al oleaje y más asentamiento diferencial. El ajuste es de acequia.`);
+    ajustes.push({ clave: AVISOS.coronamientoLargo, datos: {
+      largo: Math.round(L), extra } });
   }
 
   if (e.transitable) {
-    ajustes.push(`Coronamiento transitable por vehículo: AH-590 pide al menos 16 pies (${(16 * PIE_M).toFixed(2)} m), que es la huella más las dos banquinas que evitan que el borde se desmorone.`);
+    ajustes.push({ clave: AVISOS.coronamientoTransitable, datos: {
+      m: (16 * PIE_M).toFixed(2) } });
   }
   if (publicado.fueraDeTabla) {
-    ajustes.push(publicado.nota);
+    ajustes.push(nota(publicado.nota));
   }
 
   return {
@@ -606,7 +696,8 @@ export function anchoCorona(e: EntradaCorona): Recomendacion {
     min:   +min.toFixed(2),
     max:   +max.toFixed(2),
     unidad: 'm',
-    criterio: `${publicado.nota} De ahí para arriba se puede ensanchar hasta unos ${max.toFixed(1)} m; más que eso sólo agrega movimiento de suelo sin aportar seguridad.`,
+    criterio: [nota(publicado.nota), { clave: AVISOS.deAhiParaArriba, datos: {
+      max: max.toFixed(1) } }],
     fuente: FUENTE,
     ajustes,
     aplica: true,
@@ -637,7 +728,7 @@ export function anchoCorona(e: EntradaCorona): Recomendacion {
 export interface Taludes {
   interno: number;   // aguas arriba
   externo: number;   // aguas abajo
-  criterio: string;
+  criterio: readonly Aviso[];
   /** true cuando el material no tiene fila en el cuadro 16 de AH-590. */
   fueraDeTabla?: boolean;
 }
@@ -654,9 +745,11 @@ export function taludesSugeridos(suelo: SueloEscurrimiento | null, alto_m: numbe
   const interno = base.interno + extra;
   const externo = base.externo + extra;
 
-  const ajuste = extra > 0
-    ? ` Muro de ${alto_m.toFixed(1)} m con material flojo: acequia tiende medio punto más que el mínimo del manual.`
-    : '';
+  const criterio: Aviso[] = [nota(base.nota)];
+  if (extra > 0) {
+    criterio.push({ clave: AVISOS.muroAltoConMaterialFlojo, datos: {
+      alto: alto_m.toFixed(1) } });
+  }
 
-  return { interno, externo, criterio: base.nota + ajuste, fueraDeTabla: base.fueraDeTabla };
+  return { interno, externo, criterio, fueraDeTabla: base.fueraDeTabla };
 }
