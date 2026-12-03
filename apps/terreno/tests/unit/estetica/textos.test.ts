@@ -215,6 +215,7 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // minúscula, que este guardia no puede ver: los nombra
   // `tests/unit/clima/bioconstruccionIdioma.test.ts`.
   { rel: 'lib/bioconstruccion.ts',       nombre: 'AVISOS' },
+  { rel: 'lib/bioconstruccion.ts',       nombre: 'TECNICAS' },
   { rel: 'components/BioconstruccionBloque.tsx', nombre: 'CHIP_VEREDICTO' },
   { rel: 'components/BioconstruccionBloque.tsx', nombre: 'LAS_CINCO' },
   // Lo que el motor del balance hídrico tiene para decir. `AVISOS` no es una
@@ -417,6 +418,10 @@ const IGUALES_A_PROPOSITO = new Set([
   // La unidad y la medida, que coinciden.
   '1 medida',
   '{cuantas} medidas',
+  // El nombre de una técnica que las dos lenguas escriben igual: «cob» es el
+  // nombre inglés con el que el IRC la publica y con el que se la conoce
+  // también en Brasil, y «adobe monolítico» se escribe igual en portugués.
+  'Cob (adobe monolítico)',
   // Y tres plantillas donde no queda ninguna palabra castellana: la marca, el
   // separador y la unidad.
   '{para} · {m} m',

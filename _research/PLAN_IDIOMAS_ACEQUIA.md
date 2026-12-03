@@ -1104,9 +1104,38 @@ usos ya pasan por `t()`; falta el catálogo y la declaración. Sale en la
 El catálogo portugués quedó en **1.999 entradas, ~17.800 palabras, 293 kB**,
 y el chunk de cliente que lo lleva en **269 kB**.
 
-#### 2d-13 · Lo que falta de la fase 2
+#### 2d-13 · Las ocho técnicas publicadas · **hecho**
 
-**18.726 palabras en 98 archivos.** Es el trabajo que hace que prender la
+El nombre de cada técnica y los **29 límites** que el código le fija llueva
+o no: los 300 psi del adobe, las 18 pulgadas del tapial, los 5 perms que el
+cob necesita para transpirar, el 20 % de humedad del fardo al revocar. Son 37
+entradas nuevas y cierran la pantalla de bioconstrucción.
+
+**El vocabulario técnico fue la mitad del trabajo.** El tapial es **taipa de
+pilão** y no «taipa» a secas, porque esa palabra sola también nombra la
+*taipa de mão* —entramado de madera relleno de barro—, que es otra técnica y
+no está en esta tabla. El hormigón es **concreto**, la mampostería
+**alvenaria**, la malla **tela**, la tongada **camada**, el antepecho
+**peitoril** y la lechada de cal **nata de cal**.
+
+**Y una entrada idéntica a su clave que no es un olvido:** «Cob (adobe
+monolítico)». «Cob» es el nombre inglés con el que el IRC publica la
+técnica y con el que se la conoce también en Brasil, y «adobe monolítico» se
+escribe igual en portugués. Queda declarada en `IGUALES_A_PROPOSITO`, que es
+la forma de decir «esto se queda como está».
+
+Las citas del código en inglés —«may be left unprotected from the
+elements»— quedan en inglés y entre comillas: es la segunda de las tres
+clases de silencio de la 2d-4.
+
+El catálogo portugués quedó en **2.036 entradas, ~18.200 palabras, 301 kB**,
+y el chunk de cliente que lo lleva en **276 kB**.
+
+#### 2d-14 · Lo que falta de la fase 2
+
+**18.726 palabras en 98 archivos.** La cuenta no bajó con la 2d-13 porque
+`TECNICAS` vive en una lib y el medidor cuenta la cáscara: la pantalla de
+bioconstrucción, en cambio, ya se lee entera en portugués. Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1133,15 +1162,15 @@ motor y ya tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx`
 catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 **168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
 de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
-2d-11 y los **293 kB** en la 2d-12 (293.329 bytes),
+2d-11, los 293 en la 2d-12 y los **301 kB** en la 2d-13 (300.750 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
-2d-9, **247** en la 2d-11 y **269 kB** en la 2d-12 (268.908 bytes,
-`chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee
-en castellano**. Partirlo por idioma con `import()` era «para cuando pase los
-100 kB» y ya pasó nueve veces.
+2d-9, **247** en la 2d-11, **269** en la 2d-12 y **276 kB** en la 2d-13
+(275.533 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`,
+**también quien lee en castellano**. Partirlo por idioma con `import()` era
+«para cuando pase los 100 kB» y ya pasó diez veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

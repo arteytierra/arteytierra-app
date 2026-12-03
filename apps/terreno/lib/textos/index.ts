@@ -112,7 +112,11 @@
  *   pasar al contrato de `lib/aviso.ts`, con veintiséis plantillas, y dejó
  *   dos plurales que antes se armaban pegando *la palabra* —`mes${'es'}`— y
  *   siete rótulos de una palabra en minúscula que este guardia no puede ver.
- *   Falta su tabla `TECNICAS`, que sale en la 2d-13.
+ *
+ * - **Las ocho técnicas publicadas** (fase 2d-13): el nombre de cada una y
+ *   los 29 límites que el código le fija llueva o no. El tapial es «taipa de
+ *   pilão» y no «taipa», que nombra otra técnica; y «Cob (adobe
+ *   monolítico)» quedó idéntico a su clave a propósito.
  *
  * Lo que falta —el resto de los paneles, el informe y la guía: 18.726
  * palabras en 98 archivos— sale en castellano por el fallback de `t()`, sin

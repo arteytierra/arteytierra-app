@@ -3259,4 +3259,83 @@ export const pt: Catalogo = {
     'Nenhum destes códigos admite a técnica abaixo da cota de inundação de projeto, e o acequia não tem a mancha de inundação: o modelo de elevação não a traz.',
   'Estos códigos son de los Estados Unidos, que son los que publican estas técnicas con el método a la vista. La norma local manda, y la tierra cruda está prohibida lisa y llanamente en más de un código municipal: antes de proyectar, hay que preguntar.':
     'Estes códigos são dos Estados Unidos, que são os que publicam estas técnicas com o método à vista. A norma local manda, e a terra crua está proibida lisa e claramente em mais de um código municipal: antes de projetar, é preciso perguntar.',
+
+  // ─── 2d-13 · Las ocho técnicas y lo que el código les fija ───────────────
+  //
+  // El nombre de cada técnica y los límites que el código fija llueva o no.
+  // Es la tabla `TECNICAS` de `lib/bioconstruccion.ts`, que se evalúa al
+  // importar el archivo y por eso se envuelve en el borde.
+  //
+  // El tapial es **taipa de pilão** (el nombre completo: «taipa» sola también
+  // nombra la taipa de mão, que es otra técnica y no está en esta tabla). El
+  // hormigón es **concreto**, la mampostería **alvenaria**, la malla **tela**,
+  // la tongada **camada**, el antepecho **peitoril** y la lechada de cal
+  // **nata de cal**. Las citas del código en inglés quedan en inglés: una cita
+  // traducida deja de poder buscarse.
+  'Adobe sin estabilizar': 'Adobe não estabilizado',
+  'Hasta dos pisos. La altura de cada muro sale de la tabla 1, por espesor y por Sds.':
+    'Até dois pavimentos. A altura de cada parede sai da tabela 1, por espessura e por Sds.',
+  'Prohibido dentro de las primeras 4 pulgadas (10 cm) sobre el nivel del piso terminado: ahí va adobe estabilizado o mampostería impermeable.':
+    'Proibido dentro das primeiras 4 polegadas (10 cm) acima do nível do piso acabado: ali vai adobe estabilizado ou alvenaria impermeável.',
+  'Resistencia a compresión media mínima de 300 psi (2,07 MPa), con una muestra de cinco que puede bajar a 250.':
+    'Resistência à compressão média mínima de 300 psi (2,07 MPa), com uma amostra de cinco que pode baixar a 250.',
+  'El muro exterior sin estabilizar necesita revoque, y si el revoque es a base de portland hay que protegerlo con fieltro asfáltico y malla.':
+    'A parede exterior não estabilizada precisa de reboco, e se o reboco é à base de portland é preciso protegê-lo com feltro asfáltico e tela.',
+  'Adobe estabilizado': 'Adobe estabilizado',
+  'La prueba es concreta: un cubo seco de 4 pulgadas no puede ganar más del 2,5 % de su peso en siete días sobre una superficie porosa saturada.':
+    'A prova é concreta: um cubo seco de 4 polegadas não pode ganhar mais de 2,5 % do seu peso em sete dias sobre uma superfície porosa saturada.',
+  'Si pasa esa prueba, el muro exterior «requiere no additional protection»: no hace falta revoque cementicio ni ningún recubrimiento impermeable.':
+    'Se passa nessa prova, a parede exterior «requiere no additional protection»: não faz falta reboco cimentício nem nenhum revestimento impermeável.',
+  'Mismos límites de altura y de resistencia que el adobe sin estabilizar.':
+    'Mesmos limites de altura e de resistência que o adobe não estabilizado.',
+  'Adobe quemado': 'Adobe queimado',
+  'Es adobe curado en horno a baja temperatura. El código advierte que no suele quedar lo bastante denso para ser a prueba de heladas.':
+    'É adobe curado em forno a baixa temperatura. O código adverte que não costuma ficar denso o bastante para ser à prova de geadas.',
+  'Mismos límites de altura que el resto de la tierra.':
+    'Mesmos limites de altura que o resto da terra.',
+  'Bloque de tierra comprimida': 'Bloco de terra comprimida',
+  'Entra en la misma tabla 1 de altura que el adobe y el tapial.':
+    'Entra na mesma tabela 1 de altura que o adobe e a taipa de pilão.',
+  'El suelo no puede llevar piedra de más de 1½ pulgada ni más del 2 % de sales solubles.':
+    'O solo não pode levar pedra de mais de 1½ polegada nem mais de 2 % de sais solúveis.',
+  'Tapial sin estabilizar': 'Taipa de pilão não estabilizada',
+  'Muro exterior de 18 pulgadas (46 cm) como mínimo. La excepción son los muros de masa solar tipo trombe, que bajan a 10 pulgadas.':
+    'Parede exterior de 18 polegadas (46 cm) no mínimo. A exceção são as paredes de massa solar tipo trombe, que baixam a 10 polegadas.',
+  'Resistencia última mínima de 300 psi, estabilizado o no.':
+    'Resistência última mínima de 300 psi, estabilizada ou não.',
+  'Mientras se construye, hay que tapar el muro al final de cada jornada y antes de cualquier pronóstico de lluvia.':
+    'Enquanto se constrói, é preciso cobrir a parede no fim de cada jornada e antes de qualquer previsão de chuva.',
+  'La primera tongada arranca con tapial estabilizado u hormigón de 2.500 psi, 3½ pulgadas sobre el nivel del piso.':
+    'A primeira camada arranca com taipa de pilão estabilizada ou concreto de 2.500 psi, 3½ polegadas acima do nível do piso.',
+  'Tapial estabilizado': 'Taipa de pilão estabilizada',
+  'Los muros plenamente estabilizados «may be left unprotected from the elements»: ni se tapan en obra ni se revocan después.':
+    'As paredes plenamente estabilizadas «may be left unprotected from the elements»: nem se cobrem em obra nem se rebocam depois.',
+  'No se puede estabilizar con emulsión asfáltica.':
+    'Não se pode estabilizar com emulsão asfáltica.',
+  'Mismo espesor mínimo y misma resistencia que el tapial sin estabilizar.':
+    'Mesma espessura mínima e mesma resistência que a taipa de pilão não estabilizada.',
+  'Cob (adobe monolítico)': 'Cob (adobe monolítico)',
+  'Un solo piso y 20 pies (6,10 m) de altura de edificio como máximo.':
+    'Um só pavimento e 20 pés (6,10 m) de altura de edifício no máximo.',
+  'Categorías de diseño sísmico A, B y C solamente, salvo cálculo aprobado.':
+    'Categorias de projeto sísmico A, B e C somente, salvo cálculo aprovado.',
+  'Espesor de muro no menor a 10 pulgadas (25 cm) ni mayor a 24 pulgadas (61 cm) en los dos tercios superiores.':
+    'Espessura de parede não menor que 10 polegadas (25 cm) nem maior que 24 polegadas (61 cm) nos dois terços superiores.',
+  'El conjunto de materiales de terminación tiene que dar 5 perms o más, para que el muro transpire.':
+    'O conjunto de materiais de acabamento tem que dar 5 perms ou mais, para que a parede respire.',
+  'Los muros expuestos a lluvia tienen que terminarse o revestirse contra la erosión.':
+    'As paredes expostas à chuva têm que ser acabadas ou revestidas contra a erosão.',
+  'Fardo de paja': 'Fardo de palha',
+  'La humedad del fardo al revocar no puede pasar del 20 % de su peso, medida con higrómetro de sonda larga en al menos el 5 % y no menos de 10 fardos.':
+    'A umidade do fardo ao rebocar não pode passar de 20 % do seu peso, medida com higrômetro de sonda longa em pelo menos 5 % e não menos de 10 fardos.',
+  'Densidad seca mínima de 6,5 lb/pie³ (104 kg/m³).':
+    'Densidade seca mínima de 6,5 lb/pé³ (104 kg/m³).',
+  'Nada con menos de 3 perms sobre un muro de fardos: prohibidas las barreras de vapor clase I y II.':
+    'Nada com menos de 3 perms sobre uma parede de fardos: proibidas as barreiras de vapor classe I e II.',
+  'Los fardos tienen que estar a 20 cm (8 pulgadas) del suelo como mínimo.':
+    'Os fardos têm que estar a 20 cm (8 polegadas) do solo no mínimo.',
+  'Las superficies horizontales expuestas —antepechos, nichos, contrafuertes— con pendiente de 1:12 (8 %) para afuera.':
+    'As superfícies horizontais expostas —peitoris, nichos, contrafortes— com declive de 1:12 (8 %) para fora.',
+  'El revoque de arcilla expuesto a lluvia se termina con lechada o revoque de cal, y el portland no se admite como capa de terminación encima.':
+    'O reboco de argila exposto à chuva se acaba com nata de cal ou reboco de cal, e o portland não se admite como camada de acabamento em cima.',
 };
