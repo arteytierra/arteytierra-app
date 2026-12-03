@@ -100,17 +100,19 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  * 2d-4, el salto más grande de la serie), y `lib/textos/index.ts` lo importa
  * de forma estática: viaja en el bundle de toda pantalla traducida, esté la
  * bandera prendida o no. Medido en el build: el chunk de cliente que lo lleva
- * pasó de **94 kB** en la 2d-2 a **112 kB** en la 2d-3 y a **152 kB** en la
- * 2d-4 (152.083 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
- * `/mapa`, en castellano también. Partirlo por
- * idioma dejó de ser una idea para más adelante, y la 2d-4 encontró una
- * forma más barata que hacer `textos()` asincrónica: que un componente de
- * servidor le pase al proveedor el único catálogo que hace falta como prop.
+ * pasó de **94 kB** en la 2d-2 a **112** en la 2d-3, **152** en la 2d-4,
+ * **181** en la 2d-6 y **210 kB** en la 2d-8 (209.864 bytes,
+ * `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, en castellano
+ * también. Partirlo por idioma dejó de ser una idea para más adelante, y la
+ * 2d-4 encontró una forma más barata que hacer `textos()` asíncrona: que un
+ * componente de servidor le pase al proveedor el único catálogo que hace
+ * falta como prop.
  *
  * Hasta que eso esté, prender la bandera daría un mapa con el marco, el
- * panel de capas, el clima entero —balance hídrico incluido—, el sol y el
- * contexto del predio en portugués —con las fichas de ecorregión marcadas
- * «ES», que es contenido y no cáscara—, y los otros análisis en
+ * panel de capas, el clima entero —balance hídrico incluido—, el sol, el
+ * contexto del predio —con las fichas de ecorregión marcadas «ES», que es
+ * contenido y no cáscara—, el embalse, el corte de pasto, el pastoreo
+ * rotativo y la reserva de agua en portugués, y los otros análisis en
  * castellano.
  *
  * Los textos legales —`/terminos`, `/privacidad`, `/arrepentimiento`— **no se

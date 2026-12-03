@@ -119,6 +119,7 @@ const TRADUCIDOS = [
   'components/CutFillPanel.tsx',
   'components/CorteDeForrajeBloque.tsx',
   'components/PastoreoPanel.tsx',
+  'components/ReservaPredioPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -187,6 +188,12 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'components/CorteDeForrajeBloque.tsx', nombre: 'PESO' },
   { rel: 'components/CorteDeForrajeBloque.tsx', nombre: 'QUE_HABIA' },
   { rel: 'components/CorteDeForrajeBloque.tsx', nombre: 'INSUMOS' },
+  // 2d-7 · las nueve clases de fuente de agua del predio y los tres grupos
+  // del selector. El `tipo` se guarda en el proyecto, así que la clave del
+  // record es el dato y lo único que se muestra es `label` y `nota`: la
+  // traducción pasa en el panel, con `t(TIPOS_FUENTE[tipo].label)`.
+  { rel: 'lib/reservaPredio.ts',         nombre: 'TIPOS_FUENTE' },
+  { rel: 'components/ReservaPredioPanel.tsx', nombre: 'GRUPOS' },
   // Lo que el motor del balance hídrico tiene para decir. `AVISOS` no es una
   // tabla de rótulos como las de arriba: son **plantillas** con marcas
   // `{asi}`, y el motor devuelve cuál usar y con qué valores en vez de
@@ -327,6 +334,26 @@ const IGUALES_A_PROPOSITO = new Set([
   // «cota mínima» se escriben igual en portugués, y lo único que queda es el
   // separador. Está en el catálogo igual: el día que haya inglés, cambia.
   'Lado {n} · {largo} m · cota mínima {cota} m',
+  // 2d-7 · la reserva del predio. Siete, y cada una por su motivo.
+  //
+  // Dos clases de fuente que el portugués escribe igual: la ecocisterna
+  // porque es una palabra compuesta de dos que coinciden, y el tanque porque
+  // en Brasil también es un tanque. Las otras siete clases sí cambian, y la
+  // represa es la que cambia más --barragem--.
+  'Ecocisterna',
+  'Tanque',
+  // Tres encabezados de la tabla del vaciado. Dos son abreviaturas que se
+  // cortan en el mismo lugar en los dos idiomas --evaporação e infiltração--
+  // y la tercera es la misma palabra.
+  'Evap.',
+  'Infiltr.',
+  'Consumo',
+  // El trimestre, por lo mismo.
+  'Trimestre',
+  // Y una plantilla donde lo único que hay es la marca y la unidad: no queda
+  // ninguna palabra para traducir. Está en el catálogo igual, porque el día
+  // que haya inglés el litro por minuto se escribe distinto.
+  '{caudal} L/min',
 ]);
 
 /**

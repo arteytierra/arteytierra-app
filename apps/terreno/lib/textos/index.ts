@@ -77,8 +77,19 @@
  *   sitio despejado con Wight y Hanks y ese techo repartido en sesenta
  *   temporadas—, con las cinco preguntas del corte declaradas como bloques.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 23.271
- * palabras en 99 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **El pastoreo rotativo** (fase 2d-7): cuántas parcelas pide la pastura,
+ *   cuánto cuesta cada opción de alambre y de agua, el fusible del año seco y
+ *   las alturas de entrada y salida, que es lo único que se mide de verdad.
+ *
+ * - **La reserva de agua del predio** (fase 2d-8): si alcanza el agua y por
+ *   qué eso no se contesta dividiendo volumen por consumo —las nueve clases
+ *   de fuente con su nota, el veredicto de autonomía en sus cuatro formas, el
+ *   vaciado día por día y el balance por trimestre—. Dejó siete entradas
+ *   idénticas a su clave, todas declaradas: hay palabras que el portugués
+ *   escribe igual, y una entrada ausente no es lo mismo que una que coincide.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 21.806
+ * palabras en 102 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)

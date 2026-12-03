@@ -2454,4 +2454,192 @@ export const pt: Catalogo = {
   'Lo que falta y conviene saber:': 'O que falta e convém saber:',
   'la producción de forraje por hectárea es una escalera por lluvia sin fuente, y multiplica el balance de arriba. Está marcada como sugerencia editable por eso. El tope de ocupación interpolado entre los cuatro y los diez días es un puente de acequia entre dos párrafos de A3529: lo publicado son los extremos.':
     'a produção de forragem por hectare é uma escada por chuva sem fonte, e multiplica o balanço de cima. Está marcada como sugestão editável por isso. O limite de ocupação interpolado entre os quatro e os dez dias é uma ponte do acequia entre dois parágrafos do A3529: o publicado são os extremos.',
+
+  // ─── 2d-7 · La reserva de agua del predio ────────────────────────────────
+  //
+  // Las nueve clases de fuente, el veredicto de autonomía en sus cuatro
+  // formas, el vaciado día por día y el balance por trimestre. La palabra que
+  // más se repite es «caudal», que en Brasil se publica como **vazão**, y la
+  // represa es **barragem**: el tajamar no tiene palabra brasileña exacta y
+  // queda como **açude**, que es lo que allá se llama a un vaso chico de
+  // tierra.
+  'Represa': 'Barragem',
+  'Espejo al aire: evapora e infiltra todos los días, llueva o no. El volumen y el espejo salen del vaso que calcula la pestaña Represas.':
+    'Espelho ao ar livre: evapora e infiltra todos os dias, chova ou não. O volume e o espelho saem do vaso que a aba Barragens calcula.',
+  'Tajamar': 'Açude',
+  'Igual que una represa pero más somero, así que la relación espejo/volumen es peor y pierde proporcionalmente más.':
+    'Igual a uma barragem mas mais raso, então a relação espelho/volume é pior e perde proporcionalmente mais.',
+  'Aguada / bebedero': 'Aguada / bebedouro',
+  'Volumen chico y al aire. Casi nunca es reserva: es el punto de entrega. Si se cuenta como reserva, la autonomía sale optimista.':
+    'Volume pequeno e ao ar livre. Quase nunca é reserva: é o ponto de entrega. Se for contado como reserva, a autonomia sai otimista.',
+  'Cisterna tapada': 'Cisterna tampada',
+  'Ecocisterna': 'Ecocisterna',
+  'Tanque': 'Tanque',
+  'Tapada: no evapora. Por eso el mismo metro cúbico rinde más días acá que en una represa.':
+    'Tampada: não evapora. Por isso o mesmo metro cúbico rende mais dias aqui que numa barragem.',
+  // 'Ecocisterna' y 'Tanque' se escriben igual en portugués: están
+  // declarados como iguales a propósito en el guardia.
+  'Se cuenta como cerrada: la cubierta vegetal o el sustrato cortan la evaporación libre. Lo que acequia no sabe es cuánta agua retiene el propio sustrato y no devuelve.':
+    'Conta-se como fechada: a cobertura vegetal ou o substrato cortam a evaporação livre. O que o acequia não sabe é quanta água o próprio substrato retém e não devolve.',
+  'Cerrado. El volumen útil es el que queda sobre la salida, no el del tanque.':
+    'Fechado. O volume útil é o que fica acima da saída, não o do tanque.',
+  'Naciente': 'Nascente',
+  'Caudal, no volumen. Sólo cuenta en la crisis si se midió en la época seca.':
+    'Vazão, não volume. Só conta na crise se foi medida na época seca.',
+  'Vertiente': 'Mina de água',
+  'Caudal, no volumen. Es la fuente que más se sobreestima: la medición de primavera no vale para febrero.':
+    'Vazão, não volume. É a fonte que mais se sobrestima: a medição de primavera não vale para fevereiro.',
+  'Pozo': 'Poço',
+  'Caudal, no volumen. Acá se toma el caudal declarado; acequia no sabe si el acuífero lo sostiene bombeando todos los días.':
+    'Vazão, não volume. Aqui se toma a vazão declarada; o acequia não sabe se o aquífero a sustenta bombeando todos os dias.',
+  'Almacenaje al aire': 'Armazenamento ao ar livre',
+  'Almacenaje cerrado': 'Armazenamento fechado',
+  'Caudal': 'Vazão',
+
+  // El veredicto de autonomía, en sus cuatro formas. Están escritas enteras
+  // las cuatro porque la que decide es la comparación contra la racha seca:
+  // una sola oración con dos pedazos opcionales anidados no se puede
+  // traducir.
+  '¿Alcanza el agua?': 'A água é suficiente?',
+  'racha de {dias} días': 'estiagem de {dias} dias',
+  'La reserva aguanta los *{racha} días* de racha seca y bastante más.':
+    'A reserva aguenta os *{racha} dias* de estiagem e bastante mais.',
+  'La reserva aguanta los *{racha} días* de racha seca y da para *{dias} días*.':
+    'A reserva aguenta os *{racha} dias* de estiagem e dá para *{dias} dias*.',
+  'La reserva aguanta *1 día* y la racha seca de este predio es de *{racha}*.':
+    'A reserva aguenta *1 dia* e a estiagem desta propriedade é de *{racha}*.',
+  'La reserva aguanta *{dias} días* y la racha seca de este predio es de *{racha}*.':
+    'A reserva aguenta *{dias} dias* e a estiagem desta propriedade é de *{racha}*.',
+  'Faltan {dias} días de reserva. Eso se cubre con más volumen, con menos espejo por metro cúbico —un vaso más hondo pierde menos— o bajando la demanda del período seco.':
+    'Faltam {dias} dias de reserva. Isso se cobre com mais volume, com menos espelho por metro cúbico —um vaso mais fundo perde menos— ou baixando a demanda do período seco.',
+  'Al terminar la racha quedarían *{m3} m³* útiles.':
+    'Ao terminar a estiagem sobrariam *{m3} m³* úteis.',
+
+  // Las tres columnas del encabezado: lo que se consume, lo que se pierde y
+  // lo que entra firme.
+  'Se consume': 'Consome-se',
+  'm³ el día pico': 'm³ no dia de pico',
+  'Se pierde': 'Perde-se',
+  'm³ el primer día': 'm³ no primeiro dia',
+  'Entra firme': 'Entrada firme',
+  'm³ por día': 'm³ por dia',
+  'El espejo pierde más de lo que consume todo el predio. Acá la autonomía no se arregla gastando menos: se arregla tapando la reserva o haciéndola más honda.':
+    'O espelho perde mais do que consome toda a propriedade. Aqui a autonomia não se resolve gastando menos: resolve-se tampando a reserva ou fazendo-a mais funda.',
+
+  // Por qué la cuenta no es una división. Es la oración que justifica todo
+  // el panel.
+  'La autonomía no es el volumen dividido por el consumo.':
+    'A autonomia não é o volume dividido pelo consumo.',
+  'Dividir los *{util} m³* útiles por los *{demanda} m³* que se consumen por día daría *{ingenua} días*, y es optimista: deja afuera la evaporación del espejo y la infiltración del vaso, que son superficie por lámina y no dependen de cuánta agua haya debajo.':
+    'Dividir os *{util} m³* úteis pelos *{demanda} m³* que se consomem por dia daria *{ingenua} dias*, e é otimista: deixa de fora a evaporação do espelho e a infiltração do vaso, que são superfície por lâmina e não dependem de quanta água haja embaixo.',
+  'Con *{espejo} m²* de espejo al aire y la ETP de {mes}, el primer día se van *{perdida} m³* sin que nadie abra una canilla.':
+    'Com *{espejo} m²* de espelho ao ar livre e a ETP de {mes}, no primeiro dia vão-se *{perdida} m³* sem que ninguém abra uma torneira.',
+  'Con *{espejo} m²* de espejo al aire, el primer día se van *{perdida} m³* sin que nadie abra una canilla.':
+    'Com *{espejo} m²* de espelho ao ar livre, no primeiro dia vão-se *{perdida} m³* sem que ninguém abra uma torneira.',
+  'La pérdida baja a medida que el espejo se encoge, y por eso la cuenta va día por día.':
+    'A perda baixa à medida que o espelho encolhe, e por isso a conta vai dia por dia.',
+
+  // El orden de uso: la misma agua rinde distinto según qué se gaste primero.
+  'Gastar primero la reserva al aire da 1 día más, con la misma agua.':
+    'Gastar primeiro a reserva ao ar livre dá 1 dia mais, com a mesma água.',
+  'Gastar primero la reserva al aire da {dias} días más, con la misma agua.':
+    'Gastar primeiro a reserva ao ar livre dá {dias} dias mais, com a mesma água.',
+  'El litro que queda en una represa abierta se evapora en parte; el que queda en una cisterna, no. Así que el orden de uso cambia el resultado sin cambiar el agua: gastando primero el espejo aguanta *{abierto}* días y guardándolo para el final, *{cerrado}*. La cuenta de arriba usa el orden que rinde más, así que supone que el manejo se hace así.':
+    'O litro que fica numa barragem aberta evapora em parte; o que fica numa cisterna, não. Então a ordem de uso muda o resultado sem mudar a água: gastando primeiro o espelho aguenta *{abierto}* dias e guardando-o para o final, *{cerrado}*. A conta de cima usa a ordem que rende mais, então supõe que o manejo se faz assim.',
+
+  // La tabla del vaciado, día por día. 'Evap.', 'Infiltr.' y 'Consumo' se
+  // escriben igual en portugués y están declarados en el guardia.
+  'Ocultar el vaciado día por día': 'Ocultar o rebaixamento dia por dia',
+  'Ver el vaciado día por día': 'Ver o rebaixamento dia por dia',
+  'Día': 'Dia',
+  'Queda': 'Resta',
+  'Evap.': 'Evap.',
+  'Infiltr.': 'Infiltr.',
+  'Consumo': 'Consumo',
+
+  // Los tres vacíos del panel: sin fuentes, sin demanda y sin racha medida.
+  'Cargá abajo las fuentes de agua del predio —las represas que ya diseñaste, las cisternas, y las nacientes o pozos con su caudal— y acá aparece cuántos días aguantan la racha seca de este lugar.':
+    'Carregue abaixo as fontes de água da propriedade —as barragens que você já dimensionou, as cisternas, e as nascentes ou poços com sua vazão— e aqui aparece quantos dias aguentam a estiagem deste lugar.',
+  'No hay demanda declarada ni pérdidas, así que la autonomía no es un número grande: es una pregunta sin plantear. Cargá los consumos en Captación.':
+    'Não há demanda declarada nem perdas, então a autonomia não é um número grande: é uma pergunta não formulada. Carregue os consumos em Captação.',
+  'Falta la racha seca medida. Traé los extremos climáticos desde Clima.':
+    'Falta a estiagem medida. Traga os extremos climáticos desde Clima.',
+  '¿Contra qué racha seca se compara?': 'Contra qual estiagem se compara?',
+
+  // La demanda, que no se escribe acá: viene de Captación, de Producción y
+  // del riego.
+  'Lo que el predio consume': 'O que a propriedade consome',
+  '{total} L/día · pico {pico}': '{total} L/dia · pico {pico}',
+  'Todavía no hay ningún consumo declarado. Sale solo de tres lados: los consumos de *{captacion}*, el rodeo de *{produccion}* y la lámina de *{riego}*. Lo que cargues allá aparece acá sin volver a escribirlo.':
+    'Ainda não há nenhum consumo declarado. Sai sozinho de três lados: os consumos de *{captacion}*, o rebanho de *{produccion}* e a lâmina de *{riego}*. O que você carregar lá aparece aqui sem escrevê-lo de novo.',
+  '{litros} L/día': '{litros} L/dia',
+  'pico {litros} L/día en {mes}': 'pico {litros} L/dia em {mes}',
+  'pico {litros} L/día': 'pico {litros} L/dia',
+  'La red de servicios.': 'A rede de serviços.',
+  'El caudal de una traza es un caudal de diseño del caño y no un consumo: no se suma a lo de arriba.':
+    'A vazão de um traçado é uma vazão de projeto do encanamento e não um consumo: não se soma ao de cima.',
+
+  // Las represas dimensionadas que todavía no entraron al inventario.
+  'Hay 1 represa dimensionada que todavía no está en el inventario de abajo.':
+    'Há 1 barragem dimensionada que ainda não está no inventário de baixo.',
+  'Hay {cuantas} represas dimensionadas que todavía no están en el inventario de abajo.':
+    'Há {cuantas} barragens dimensionadas que ainda não estão no inventário de baixo.',
+  'Traer {cuales}': 'Trazer {cuales}',
+  'Entra el volumen y el espejo que calculó Represas. El *volumen muerto* hay que ponerlo a mano: es la lámina que no se puede usar y sale de la misma pestaña.':
+    'Entra o volume e o espelho que a aba Barragens calculou. O *volume morto* tem que ser colocado à mão: é a lâmina que não se pode usar e sai da mesma aba.',
+
+  // El inventario de fuentes. '{caudal} L/min' es sólo la unidad y la marca:
+  // se escribe igual y está declarado.
+  'Las fuentes del predio': 'As fontes da propriedade',
+  'Al aire': 'Ao ar livre',
+  'm³ útiles · {espejo} m² de espejo': 'm³ úteis · {espejo} m² de espelho',
+  'Tapado': 'Tampado',
+  'm³ útiles · no evapora': 'm³ úteis · não evapora',
+  'sin medir en la seca': 'sem medir na seca',
+  '{caudal} L/min': '{caudal} L/min',
+  '{m3} m³ útiles · {espejo} m² de espejo':
+    '{m3} m³ úteis · {espejo} m² de espelho',
+  '{m3} m³ útiles': '{m3} m³ úteis',
+  'Volumen muerto': 'Volume morto',
+  'Este caudal se midió *en la época seca*. Sin esto no entra en la cuenta de autonomía: lo que da en primavera no dice nada de febrero.':
+    'Esta vazão foi medida *na época seca*. Sem isso não entra na conta de autonomia: o que dá na primavera não diz nada de fevereiro.',
+  'Agregar': 'Adicionar',
+
+  // El balance por trimestre. 'Trimestre' se escribe igual.
+  'Ingresos y egresos, por trimestre': 'Entradas e saídas, por trimestre',
+  'Trimestre': 'Trimestre',
+  'Lluvia': 'Chuva',
+  'Caudal firme': 'Vazão firme',
+  'Egreso': 'Saída',
+  'Todo en m³. Un trimestre negativo no es un problema por sí mismo: es lo que la reserva tiene que cubrir, y es exactamente para eso que existe. El problema aparece cuando la suma del año no cierra, o cuando el déficit de un trimestre supera lo guardado.':
+    'Tudo em m³. Um trimestre negativo não é um problema em si: é o que a reserva tem que cobrir, e é exatamente para isso que existe. O problema aparece quando a soma do ano não fecha, ou quando o déficit de um trimestre supera o guardado.',
+  'Hay trimestres cuyo saldo positivo supera todo lo que el predio puede guardar ({util} m³). Un caudal que pasa no es agua almacenada: lo que no entra en la reserva sigue de largo, así que ese sobrante no se acumula para el trimestre siguiente. Para aprovecharlo hay que agrandar el almacenaje o usarlo cuando pasa.':
+    'Há trimestres cujo saldo positivo supera tudo o que a propriedade pode guardar ({util} m³). Uma vazão que passa não é água armazenada: o que não entra na reserva segue adiante, então esse excedente não se acumula para o trimestre seguinte. Para aproveitá-lo é preciso ampliar o armazenamento ou usá-lo quando passa.',
+  'La columna de caudal cuenta sólo lo medido en la seca. Declarado hay {declarado} m³/día y firme {firme}.':
+    'A coluna de vazão conta só o medido na seca. Declarado há {declarado} m³/dia e firme {firme}.',
+
+  // Lo que hay que saber antes de creerle al número.
+  'Lo que hay que saber antes de creerle': 'O que é preciso saber antes de acreditar',
+  'Traer el clima': 'Trazer o clima',
+  'Este panel no calcula nada nuevo.': 'Este painel não calcula nada novo.',
+  'La autonomía no es volumen sobre consumo.':
+    'A autonomia não é volume sobre consumo.',
+  'La evaporación y la infiltración son superficie por lámina: no les importa cuánta agua haya abajo. En una represa somera de verano pueden superar la demanda de todo el predio, y una cuenta que las ignora da un número grande y equivocado del lado peligroso.':
+    'A evaporação e a infiltração são superfície por lâmina: não lhes importa quanta água haja embaixo. Numa barragem rasa de verão podem superar a demanda de toda a propriedade, e uma conta que as ignora dá um número grande e errado do lado perigoso.',
+  'El volumen útil no es el volumen.': 'O volume útil não é o volume.',
+  'Esa lámina permanente no es reserva: es lo que tiene que seguir habiendo para que la represa no se arruine. La pestaña Represas calcula cuánta pide este clima.':
+    'Essa lâmina permanente não é reserva: é o que tem que continuar havendo para que a barragem não se arruíne. A aba Barragens calcula quanta este clima pede.',
+  'Una naciente no es firme hasta que se mide en la seca.':
+    'Uma nascente não é firme até que se meça na seca.',
+  'Es la fuente que más se sobreestima, y el error va del lado caro: se dimensiona la reserva contando con un caudal que en febrero no está. Medirla es barato —un balde de volumen conocido y un reloj— y hay que hacerlo dos veces en la parte seca del año.':
+    'É a fonte que mais se sobrestima, e o erro vai do lado caro: dimensiona-se a reserva contando com uma vazão que em fevereiro não está. Medi-la é barato —um balde de volume conhecido e um relógio— e é preciso fazê-lo duas vezes na parte seca do ano.',
+  'El período de diseño sale del dato.': 'O período de projeto sai do dado.',
+  'La ETP que se usa.': 'A ETP que se usa.',
+  'Lo que este panel no sabe.': 'O que este painel não sabe.',
+  'No modela la napa que puede alimentar un vaso ni la que puede vaciarlo, no sabe la calidad del agua —dos represas con el mismo volumen pueden no servir para lo mismo—, no considera la pérdida en la conducción entre la fuente y el punto de uso, y toma el espejo proporcional al llenado, que es la misma aproximación de la simulación anual de la represa.':
+    'Não modela o lençol que pode alimentar um vaso nem o que pode esvaziá-lo, não sabe a qualidade da água —duas barragens com o mesmo volume podem não servir para o mesmo—, não considera a perda na condução entre a fonte e o ponto de uso, e toma o espelho proporcional ao enchimento, que é a mesma aproximação da simulação anual da barragem.',
+  'Los consumos por categoría y la captación por superficie se delegan a *captacion.ts*, con sus propias fuentes publicadas.':
+    'Os consumos por categoria e a captação por superfície são delegados a *captacion.ts*, com suas próprias fontes publicadas.',
+  'Las fuentes cargadas acá se guardan con el proyecto. La autonomía se recalcula al abrirlo, porque depende del clima y de la captación: guardar el número sería guardar una conclusión vieja.':
+    'As fontes carregadas aqui são salvas com o projeto. A autonomia é recalculada ao abri-lo, porque depende do clima e da captação: salvar o número seria salvar uma conclusão velha.',
 };

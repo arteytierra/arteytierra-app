@@ -942,9 +942,55 @@ invisible—. Defecto inyectado, cazado, árbol restaurado.
 El catálogo portugués quedó en **1.515 entradas, ~12.000 palabras, 199 kB**, y
 el chunk de cliente que lo lleva en **181 kB**.
 
-#### 2d-7 · Lo que falta de la fase 2
+#### 2d-7 · El pastoreo rotativo · **hecho**
 
-**23.271 palabras en 99 archivos.** Es el trabajo que hace que prender la
+Cuántas parcelas pide la pastura, cuánto cuesta cada opción de alambre y de
+agua, el fusible del año seco y las alturas de entrada y salida, que es lo
+único que se mide de verdad. Son 61 entradas nuevas.
+
+**Tres `t` locales más** —dos acumuladores del calendario y el de un `map`—,
+que ya hacen nueve en cuatro rebanadas. Dejó de ser un accidente y pasó a ser
+un patrón: `t` es un nombre tomado en este repo.
+
+**Y un agujero de la red de una palabra.** Una firma de tipo como
+`(l: Layout) => Promise<{ ok: boolean }>` deja un `> Promise<` que el
+extractor de texto JSX lee igual que el texto suelto entre dos etiquetas, y
+desde que el mínimo es una palabra eso se acusaba. El filtro de `=>` que ya
+estaba no lo veía, porque la flecha queda a la **izquierda** del `>` y no
+adentro del texto: ahora se mira el carácter anterior, porque una flecha no
+cierra ninguna etiqueta.
+
+#### 2d-8 · La reserva de agua del predio · **hecho**
+
+La pregunta más cara del panel —«alcanza el agua?»— y la razón por la que no
+se contesta dividiendo: la evaporación y la infiltración son superficie por
+lámina y no les importa cuánta agua haya abajo, así que una división da un
+número grande y equivocado del lado peligroso. Son 109 entradas nuevas: las
+nueve clases de fuente con su nota, el veredicto de autonomía en sus cuatro
+formas, el vaciado día por día y el balance por trimestre.
+
+**Las dos tablas de módulo quedaron declaradas**, no traducidas en su lugar:
+`TIPOS_FUENTE` de `lib/reservaPredio.ts` —el `tipo` se guarda en el proyecto,
+así que la clave del record es el dato— y los tres `GRUPOS` del selector.
+
+**Siete entradas idénticas a su clave, y ninguna es un olvido.** La
+ecocisterna y el tanque se escriben igual en portugués; «Evap.» e
+«Infiltr.» se cortan en el mismo lugar en los dos idiomas; «consumo» y
+«trimestre» son la misma palabra; y `{caudal} L/min` no tiene ninguna palabra
+adentro. Están en el catálogo igual y declaradas en el guardia, porque el día
+que haya inglés las siete cambian.
+
+Lo que sí cambia, y mucho: la represa es **barragem**, el caudal es
+**vazão**, el tajamar no tiene palabra brasileña exacta y queda como
+**açude**, la vertiente como **mina de água** y el vaciado día por día como
+**rebaixamento**.
+
+El catálogo portugués quedó en **1.678 entradas, ~13.800 palabras, 229 kB**, y
+el chunk de cliente que lo lleva en **210 kB**.
+
+#### 2d-9 · Lo que falta de la fase 2
+
+**21.806 palabras en 102 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -960,9 +1006,9 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve:
-`PastoreoPanel.tsx` 980, `ReservaPredioPanel.tsx` 937, `ProduccionPanel.tsx`
-835, `RepresaCriteriosBloque.tsx` 782, `ZonificacionGuiadaBloque.tsx` 758,
-`BioconstruccionBloque.tsx` 705, `SwalesPanel.tsx` 701, `app/api/` 1.205. Y
+`ProduccionPanel.tsx` 835, `RepresaCriteriosBloque.tsx` 782,
+`ZonificacionGuiadaBloque.tsx` 758, `BioconstruccionBloque.tsx` 705,
+`SwalesPanel.tsx` 701, `app/api/` 1.205. Y
 las libs que escriben texto de pantalla y no entran en la cuenta de la
 cáscara: `lib/saludCalculo.ts` 2.342 —el texto de cada observación, cuyo
 marco ya habla portugués— y `lib/planilla.ts` 2.025. Las dos son prosa de
@@ -970,15 +1016,16 @@ motor y ya tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx`
 (2.902) y `app/guia/` (908) son fase 3.
 
 **Y una deuda que dejó de ser teórica, y en la 2d-4 dejó de ser chica.** El
-catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3 y los
-**168 kB** en la 2d-4 (168.229 bytes: **+42 kB en una sola rebanada**, el
-salto más grande de la serie), y `lib/textos/index.ts` lo importa de forma
-**estática**: viaja en el bundle de toda pantalla traducida, esté la bandera
-prendida o no. El chunk de cliente que lo lleva pasó de **94 kB** en la 2d-2 a
-**112 kB** en la 2d-3 y a **152 kB** en la 2d-4 (152.083 bytes,
-`chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee
-en castellano**. Partirlo por idioma con `import()` era «para cuando pase los
-100 kB» y ya pasó tres veces.
+catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
+**168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
+de la serie), los 199 en la 2d-6 y los **229 kB** en la 2d-8 (229.322 bytes),
+y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
+de toda pantalla traducida, esté la bandera prendida o no. El chunk de
+cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
+**152** en la 2d-4, **181** en la 2d-6 y **210 kB** en la 2d-8 (209.864
+bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también
+quien lee en castellano**. Partirlo por idioma con `import()` era «para
+cuando pase los 100 kB» y ya pasó cinco veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de
