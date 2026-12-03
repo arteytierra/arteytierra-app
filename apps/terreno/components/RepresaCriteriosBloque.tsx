@@ -33,6 +33,7 @@ import { MESES_NOMBRE } from '@/lib/represa';
 import type { ResultadoEmbalse, ResultadoMuro } from '@/lib/cutfill';
 import type { DatosClima } from '@/lib/clima';
 import type { RepresaGuardada } from '@/lib/represasGuardadas';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 const n1 = (v: number) => formatearHasta(v, 1);
 const n2 = (v: number) => formatearDecimales(v, 2);
@@ -80,6 +81,8 @@ export function RepresaCriteriosBloque({
   cargaVertedero, onCargaVertedero, compactadoEnCapas, onCompactado,
   infiltracion_mm_dia = null,
 }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const cota = useMemo(() => cotaCoronamiento({
     cotaVertedero_m:  nivel,
     cargaVertedero_m: cargaVertedero,
@@ -118,33 +121,34 @@ export function RepresaCriteriosBloque({
   return (
     <details className="bg-white rounded-xl border border-bone-200 overflow-hidden">
       <summary className="cursor-pointer select-none px-3 py-2 text-[10px] font-semibold text-ink-700 uppercase tracking-wide hover:bg-bone-50">
-        Criterios publicados del muro y del vaso
+        {t('Criterios publicados del muro y del vaso')}
       </summary>
 
       <div className="px-3 pb-3 space-y-3">
 
         {/* ── 1 · La cota del coronamiento ── */}
         <div className="space-y-1">
-          <p className="text-[10px] font-semibold text-ink-900">A qué cota se construye la corona</p>
+          <p className="text-[10px] font-semibold text-ink-900">{t('A qué cota se construye la corona')}</p>
           <p className="text-[9px] text-ink-700/55 leading-relaxed">
-            Entre el pelo de agua normal y la corona hay <b>tres</b> cosas apiladas, no una. AH-590
-            define la revancha como la distancia entre el pelo de agua <b>con el vertedero
-            descargando a su carga de diseño</b> y la corona <b>después de todo el asentamiento</b>.
-            acequia sumaba sólo la revancha.
+            {tr('Entre el pelo de agua normal y la corona hay *tres* cosas apiladas, no una. AH-590 define la revancha como la distancia entre el pelo de agua *con el vertedero descargando a su carga de diseño* y la corona *después de todo el asentamiento*. acequia sumaba sólo la revancha.', {}, texto => <b>{texto}</b>)}
           </p>
 
           <div className="border-t border-bone-100 pt-1">
-            <Fila rotulo="Cresta del vertedero" detalle="nivel normal" valor={`${n2(nivel)} m`} />
-            <Fila rotulo="+ carga de la crecida sobre el vertedero" valor={`${n2(cota.cargaVertedero_m)} m`} />
-            <Fila rotulo="= pelo de agua con la crecida pasando" valor={`${n2(cota.cotaCrecida_m)} m`} />
-            <Fila rotulo="+ revancha" detalle={`mínimo ${n2(cota.revanchaMinima_m)} m por el largo del vaso`} valor={`${n2(cota.revancha_m)} m`} />
-            <Fila rotulo="= corona, ya asentada" valor={`${n2(cota.cotaAsentada_m)} m`} fuerte />
-            <Fila rotulo={`+ sobrealto por asentamiento (${cota.asentamiento.pct} %)`} valor={`${n2(cota.sobrealto_m)} m`} />
-            <Fila rotulo="= corona como se construye" valor={`${n2(cota.cotaConstruida_m)} m`} fuerte />
+            <Fila rotulo={t('Cresta del vertedero')} detalle={t('nivel normal')} valor={`${n2(nivel)} m`} />
+            <Fila rotulo={t('+ carga de la crecida sobre el vertedero')} valor={`${n2(cota.cargaVertedero_m)} m`} />
+            <Fila rotulo={t('= pelo de agua con la crecida pasando')} valor={`${n2(cota.cotaCrecida_m)} m`} />
+            <Fila rotulo={t('+ revancha')} detalle={t('mínimo {m} m por el largo del vaso', {
+              m: n2(cota.revanchaMinima_m),
+            })} valor={`${n2(cota.revancha_m)} m`} />
+            <Fila rotulo={t('= corona, ya asentada')} valor={`${n2(cota.cotaAsentada_m)} m`} fuerte />
+            <Fila rotulo={t('+ sobrealto por asentamiento ({pct} %)', {
+              pct: cota.asentamiento.pct,
+            })} valor={`${n2(cota.sobrealto_m)} m`} />
+            <Fila rotulo={t('= corona como se construye')} valor={`${n2(cota.cotaConstruida_m)} m`} fuerte />
           </div>
 
           <label className="flex items-center justify-between gap-2 pt-1">
-            <span className="text-[10px] text-ink-700/70">Carga sobre el vertedero (m)</span>
+            <span className="text-[10px] text-ink-700/70">{t('Carga sobre el vertedero (m)')}</span>
             <input
               type="number" step={0.05} min={0} max={3}
               value={cargaVertedero}
@@ -153,64 +157,72 @@ export function RepresaCriteriosBloque({
             />
           </label>
           <p className="text-[9px] text-ink-700/45 leading-relaxed">
-            Es cuánto deja subir el agua el vertedero cuando pasa la crecida de diseño: una decisión
-            de obra, no un dato del predio. La pestaña <b>Cuenca</b> calcula el ancho de vertedero
-            que hace falta para esa carga y para el caudal de pico de la cuenca de aporte, así que
-            los dos números van juntos: más carga, vertedero más angosto y muro más alto.
+            {tr('Es cuánto deja subir el agua el vertedero cuando pasa la crecida de diseño: una decisión de obra, no un dato del predio. La pestaña *{cuenca}* calcula el ancho de vertedero que hace falta para esa carga y para el caudal de pico de la cuenca de aporte, así que los dos números van juntos: más carga, vertedero más angosto y muro más alto.', {
+              cuenca: t('Cuenca'),
+            }, texto => <b>{texto}</b>)}
           </p>
 
           <label className="flex items-center gap-1.5 pt-0.5">
             <input type="checkbox" checked={compactadoEnCapas} onChange={e => onCompactado(e.target.checked)} className="accent-moss-700" />
-            <span className="text-[10px] text-ink-700/70">Terraplén compactado en capas con rodillo</span>
+            <span className="text-[10px] text-ink-700/70">{t('Terraplén compactado en capas con rodillo')}</span>
           </label>
           <p className="text-[9px] text-ink-700/45 leading-relaxed">
             {compactadoEnCapas
-              ? `Con rodillo y control de humedad el sobrealto baja al ${ASENTAMIENTO_RODILLO_PCT} %.`
-              : `Sin rodillo el sobrealto es del ${ASENTAMIENTO_SIN_RODILLO_PCT} %, que es lo que el manual asume para casi toda represa de predio: «Most pond dams less than 20 feet high, however, are not rolled fill».`}
+              ? t('Con rodillo y control de humedad el sobrealto baja al {pct} %.', {
+                pct: ASENTAMIENTO_RODILLO_PCT,
+              })
+              : t('Sin rodillo el sobrealto es del {pct} %, que es lo que el manual asume para casi toda represa de predio: «Most pond dams less than 20 feet high, however, are not rolled fill».', {
+                pct: ASENTAMIENTO_SIN_RODILLO_PCT,
+              })}
           </p>
 
-          {cota.advertencias.map((a, i) => <Aviso key={i}>{a}</Aviso>)}
+          {cota.advertencias.map((a, i) => <Aviso key={i}>{t(a)}</Aviso>)}
           {rMin.fueraDeTabla || (
-            <p className="text-[9px] text-ink-700/45 leading-relaxed">{rMin.nota}</p>
+            <p className="text-[9px] text-ink-700/45 leading-relaxed">{t(rMin.nota)}</p>
           )}
         </div>
 
         {/* ── 2 · Profundidad útil ── */}
         <div className="space-y-1 border-t border-bone-100 pt-2">
-          <p className="text-[10px] font-semibold text-ink-900">Cuánta agua permanente pide este clima</p>
+          <p className="text-[10px] font-semibold text-ink-900">{t('Cuánta agua permanente pide este clima')}</p>
           <div className="grid grid-cols-2 gap-1.5">
-            <Fila rotulo="Pide" detalle={profUtil.banda} valor={`${n1(profUtil.minimo_m)} m`} fuerte />
-            <Fila rotulo="Tiene" detalle="profundidad máxima" valor={`${n1(res.prof_max_m)} m`} fuerte />
+            <Fila rotulo={t('Pide')} detalle={t(profUtil.banda)} valor={`${n1(profUtil.minimo_m)} m`} fuerte />
+            <Fila rotulo={t('Tiene')} detalle={t('profundidad máxima')} valor={`${n1(res.prof_max_m)} m`} fuerte />
           </div>
           <p className={`text-[9px] leading-relaxed ${alcanza ? 'text-moss-800' : 'text-clay-700'}`}>
             {alcanza
-              ? `El vaso llega a los ${n1(profUtil.minimo_m)} m que la tabla pide para un clima ${profUtil.banda.toLowerCase()}. No es la profundidad media: es que haya un sector hondo que no se seque.`
-              : `El vaso se queda en ${n1(res.prof_max_m)} m y la tabla pide ${n1(profUtil.minimo_m)} m de agua permanente para este clima. Un vaso más chato no es sólo menos agua: la lámina que queda se calienta, se evapora más rápido y se termina antes de la punta seca. Subir la cota o profundizar el sector del muro es lo que lo arregla.`}
+              ? t('El vaso llega a los {pide} m que la tabla pide para un clima {clima}. No es la profundidad media: es que haya un sector hondo que no se seque.', {
+                pide: n1(profUtil.minimo_m),
+                clima: t(profUtil.banda).toLowerCase(),
+              })
+              : t('El vaso se queda en {tiene} m y la tabla pide {pide} m de agua permanente para este clima. Un vaso más chato no es sólo menos agua: la lámina que queda se calienta, se evapora más rápido y se termina antes de la punta seca. Subir la cota o profundizar el sector del muro es lo que lo arregla.', {
+                tiene: n1(res.prof_max_m), pide: n1(profUtil.minimo_m),
+              })}
           </p>
-          <p className="text-[9px] text-ink-700/45 leading-relaxed">{profUtil.nota}</p>
-          {profUtil.advertencias.map((a, i) => <Aviso key={i}>{a}</Aviso>)}
+          <p className="text-[9px] text-ink-700/45 leading-relaxed">{t(profUtil.nota)}</p>
+          {profUtil.advertencias.map((a, i) => <Aviso key={i}>{t(a)}</Aviso>)}
         </div>
 
         {/* ── 3 · Evaporación del espejo ── */}
         <div className="space-y-1 border-t border-bone-100 pt-2">
-          <p className="text-[10px] font-semibold text-ink-900">La evaporación del espejo no es la ETP</p>
+          <p className="text-[10px] font-semibold text-ink-900">{t('La evaporación del espejo no es la ETP')}</p>
           <div className="grid grid-cols-2 gap-1.5">
-            <Fila rotulo="Profundidad media" valor={`${n1(res.prof_media_m)} m`} />
+            <Fila rotulo={t('Profundidad media')} valor={`${n1(res.prof_media_m)} m`} />
             <Fila
-              rotulo="Factor sobre la ETP"
+              rotulo={t('Factor sobre la ETP')}
               valor={espejo.regimen === 'profundo_templado'
                 ? `${n2(Math.min(...espejo.factor_mensual))}–${n2(Math.max(...espejo.factor_mensual))}`
                 : n2(espejo.factor_mensual[0]!)}
               fuerte
             />
           </div>
-          <p className="text-[9px] text-ink-700/55 leading-relaxed">{espejo.nota}</p>
+          <p className="text-[9px] text-ink-700/55 leading-relaxed">{t(espejo.nota)}</p>
 
           {espejo.regimen === 'profundo_templado' && (
             <div className="flex flex-wrap gap-x-2 gap-y-0.5 pt-0.5">
               {espejo.factor_mensual.map((f, m) => (
                 <span key={m} className="text-[9px] font-mono text-ink-700/55">
-                  {MESES_NOMBRE[m]} <b className={f > 1 ? 'text-clay-700' : 'text-moss-700'}>{n2(f)}</b>
+                  {t(MESES_NOMBRE[m] ?? '')} <b className={f > 1 ? 'text-clay-700' : 'text-moss-700'}>{n2(f)}</b>
                 </span>
               ))}
             </div>
@@ -219,54 +231,62 @@ export function RepresaCriteriosBloque({
           {evap && (
             <>
               <div className="grid grid-cols-2 gap-1.5 border-t border-bone-100 pt-1">
-                <Fila rotulo="Lámina evaporada al año" valor={`${n0(evap.lamina_mm)} mm`} />
-                <Fila rotulo="Sobre el espejo lleno" valor={`${n0(evap.m3)} m³`} />
+                <Fila rotulo={t('Lámina evaporada al año')} valor={`${n0(evap.lamina_mm)} mm`} />
+                <Fila rotulo={t('Sobre el espejo lleno')} valor={`${n0(evap.m3)} m³`} />
               </div>
               <p className={`text-[9px] leading-relaxed ${evap.frac > 0.5 ? 'text-clay-700' : 'text-ink-700/55'}`}>
-                Es el <b>{(evap.frac * 100).toFixed(0)} %</b> de lo embalsado, en un año, si el espejo
-                se mantuviera lleno. {evap.frac > 0.5
-                  ? 'Con una fracción así la evaporación deja de ser una corrección y pasa a ser el problema de diseño: el mismo volumen en un vaso más angosto y más hondo pierde bastante menos.'
-                  : 'La simulación anual lo reparte mes a mes y lo descuenta sobre el espejo que haya en cada momento, no sobre el lleno.'}
+                {tr('Es el *{pct} %* de lo embalsado, en un año, si el espejo se mantuviera lleno.', {
+                  pct: (evap.frac * 100).toFixed(0),
+                }, texto => <b>{texto}</b>)}{' '}
+                {evap.frac > 0.5
+                  ? t('Con una fracción así la evaporación deja de ser una corrección y pasa a ser el problema de diseño: el mismo volumen en un vaso más angosto y más hondo pierde bastante menos.')
+                  : t('La simulación anual lo reparte mes a mes y lo descuenta sobre el espejo que haya en cada momento, no sobre el lleno.')}
               </p>
             </>
           )}
           {!datosClima && (
             <p className="text-[9px] text-ink-700/45 leading-relaxed">
-              Sin clima cargado no hay ETP mensual: el factor se informa igual, pero la lámina
-              evaporada sale de la pestaña Clima.
+              {t('Sin clima cargado no hay ETP mensual: el factor se informa igual, pero la lámina evaporada sale de la pestaña Clima.')}
             </p>
           )}
-          {espejo.advertencias.map((a, i) => <Aviso key={i}>{a}</Aviso>)}
+          {espejo.advertencias.map((a, i) => <Aviso key={i}>{t(a)}</Aviso>)}
         </div>
 
         {/* ── El terraplén, con el sobrealto a la vista ── */}
         <div className="space-y-1 border-t border-bone-100 pt-2">
-          <p className="text-[10px] font-semibold text-ink-900">El terraplén que se construye</p>
-          <Fila rotulo="De proyecto" valor={`${n0(muro.volumenTierraDisenado_m3)} m³`} />
-          <Fila rotulo={`+ sobrealto por asentamiento (${muro.asentamiento_pct} %)`} valor={`${n0(muro.volumenTierra_m3 - muro.volumenTierraDisenado_m3)} m³`} />
-          <Fila rotulo="Total compactado en obra" valor={`${n0(muro.volumenTierra_m3)} m³`} fuerte />
+          <p className="text-[10px] font-semibold text-ink-900">{t('El terraplén que se construye')}</p>
+          <Fila rotulo={t('De proyecto')} valor={`${n0(muro.volumenTierraDisenado_m3)} m³`} />
+          <Fila rotulo={t('+ sobrealto por asentamiento ({pct} %)', {
+            pct: muro.asentamiento_pct,
+          })} valor={`${n0(muro.volumenTierra_m3 - muro.volumenTierraDisenado_m3)} m³`} />
+          <Fila rotulo={t('Total compactado en obra')} valor={`${n0(muro.volumenTierra_m3)} m³`} fuerte />
           <p className="text-[9px] text-ink-700/45 leading-relaxed">
-            El sobrealto no es lo mismo que el factor de contracción, que ya estaba: ése dice cuánta
-            tierra en banco hay que mover para dejar un metro cúbico compactado. Éste dice que el
-            muro terminado es más grande que el dibujado, porque la fundación cede. El ejemplo de
-            cómputo del manual cierra así: 7.029 yd³ + 10 % = 7.732 yd³.
+            {t('El sobrealto no es lo mismo que el factor de contracción, que ya estaba: ése dice cuánta tierra en banco hay que mover para dejar un metro cúbico compactado. Éste dice que el muro terminado es más grande que el dibujado, porque la fundación cede. El ejemplo de cómputo del manual cierra así: 7.029 yd³ + 10 % = 7.732 yd³.')}
           </p>
-          <Fila rotulo="Zanja de anclaje" detalle={`fondo ${n2(muro.zanja.anchoFondo_m)} m · boca ${n2(muro.zanja.anchoBoca_m)} m · ${muro.zanja.talud}:1`} valor={`${muro.zanja.capas} capas`} />
+          <Fila
+            rotulo={t('Zanja de anclaje')}
+            detalle={t('fondo {fondo} m · boca {boca} m · {talud}:1', {
+              fondo: n2(muro.zanja.anchoFondo_m),
+              boca: n2(muro.zanja.anchoBoca_m),
+              talud: muro.zanja.talud,
+            })}
+            valor={t('{capas} capas', { capas: muro.zanja.capas })}
+          />
           <p className="text-[9px] text-ink-700/45 leading-relaxed">
-            El fondo no baja de {n2(8 * PIE_M)} m —8 pies, ancho de hoja de topadora— porque más
-            angosto no se puede compactar, y una zanja sin compactar es un camino para el agua:
-            exactamente lo que vino a cortar. El relleno va en capas de 23 cm, que es lo que una
-            pasada de compactador densifica de verdad.
+            {t('El fondo no baja de {m} m —8 pies, ancho de hoja de topadora— porque más angosto no se puede compactar, y una zanja sin compactar es un camino para el agua: exactamente lo que vino a cortar. El relleno va en capas de 23 cm, que es lo que una pasada de compactador densifica de verdad.', {
+              m: n2(8 * PIE_M),
+            })}
           </p>
-          {muro.advertencias.map((a, i) => <Aviso key={i}>{a}</Aviso>)}
+          {muro.advertencias.map((a, i) => <Aviso key={i}>{t(a)}</Aviso>)}
         </div>
 
         <details className="text-[9px]">
-          <summary className="cursor-pointer select-none text-ink-700/45 hover:text-ink-700/70">de dónde salen estos números</summary>
+          <summary className="cursor-pointer select-none text-ink-700/45 hover:text-ink-700/70">{t('de dónde salen estos números')}</summary>
           <div className="pt-1 space-y-1 text-ink-700/55 leading-relaxed">
-            <p><b>Muro, revancha, asentamiento, zanja y profundidad útil:</b> {FUENTE_AH590}. Los mínimos de corona salen de «Top width and alignment», los taludes del cuadro 16, la revancha y el asentamiento de «Freeboard» y «Settlement allowance», la zanja de «Cutoffs» y la profundidad de agua de la figura 12.</p>
-            <p><b>Evaporación del espejo:</b> {FUENTE_FAO56}.</p>
-            <p>La correspondencia entre las bandas de humedad de la figura 12 y las clases de aridez que calcula acequia es nuestra: los nombres coinciden pero las dos clasificaciones no se definen igual, así que donde hay duda se toma el extremo profundo.</p>
+            <p><b>{t('Muro, revancha, asentamiento, zanja y profundidad útil:')}</b> {FUENTE_AH590}.{' '}
+              {t('Los mínimos de corona salen de «Top width and alignment», los taludes del cuadro 16, la revancha y el asentamiento de «Freeboard» y «Settlement allowance», la zanja de «Cutoffs» y la profundidad de agua de la figura 12.')}</p>
+            <p><b>{t('Evaporación del espejo:')}</b> {FUENTE_FAO56}.</p>
+            <p>{t('La correspondencia entre las bandas de humedad de la figura 12 y las clases de aridez que calcula acequia es nuestra: los nombres coinciden pero las dos clasificaciones no se definen igual, así que donde hay duda se toma el extremo profundo.')}</p>
           </div>
         </details>
       </div>
@@ -294,6 +314,8 @@ export interface PropsComparacion {
  * depende de si en el predio lo escaso es el agua o la plata.
  */
 export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra, onPrecio }: PropsComparacion) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const comp = useMemo(() => {
     if (!datosClima || guardadas.length < 2) return null;
     const candidatos: CandidatoCota[] = guardadas.map(g => ({
@@ -320,13 +342,10 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
   return (
     <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
       <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">
-        Comparar candidatos por cota
+        {t('Comparar candidatos por cota')}
       </p>
       <p className="text-[9px] text-ink-700/55 leading-relaxed">
-        El archivo los ordena por agua sobre tierra movida. Acá se agrega la otra mitad: cuánta de
-        esa agua se evapora en el año, que depende del <b>espejo</b> y no del volumen. Para el mismo
-        volumen conviene el vaso concentrado, porque la evaporación se cobra por metro cuadrado y el
-        almacenamiento se paga por metro cúbico.
+        {tr('El archivo los ordena por agua sobre tierra movida. Acá se agrega la otra mitad: cuánta de esa agua se evapora en el año, que depende del *espejo* y no del volumen. Para el mismo volumen conviene el vaso concentrado, porque la evaporación se cobra por metro cuadrado y el almacenamiento se paga por metro cúbico.', {}, texto => <b>{texto}</b>)}
       </p>
 
       <div className="space-y-1 border-t border-bone-100 pt-1.5">
@@ -343,7 +362,7 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
       </div>
 
       <label className="flex items-center justify-between gap-2 border-t border-bone-100 pt-1.5">
-        <span className="text-[10px] text-ink-700/70">Movimiento de suelo (por m³)</span>
+        <span className="text-[10px] text-ink-700/70">{t('Movimiento de suelo (por m³)')}</span>
         <input
           type="number" step={0.5} min={0}
           value={precio_m3_tierra}
@@ -354,14 +373,11 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
       <p className="text-[9px] text-ink-700/45 leading-relaxed flex gap-1">
         <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
         <span>
-          El precio es el del presupuesto y lo pone el usuario: cuánto cuesta mover un metro cúbico
-          depende de la máquina, la distancia y el país, y eso no hay fuente que lo publique. Lo que
-          sí es transferible es el número de al lado, <b>metros cúbicos de tierra por metro cúbico de
-          agua</b>, que compara dos emplazamientos sin pasar por la moneda.
+          {tr('El precio es el del presupuesto y lo pone el usuario: cuánto cuesta mover un metro cúbico depende de la máquina, la distancia y el país, y eso no hay fuente que lo publique. Lo que sí es transferible es el número de al lado, *metros cúbicos de tierra por metro cúbico de agua*, que compara dos emplazamientos sin pasar por la moneda.', {}, texto => <b>{texto}</b>)}
         </span>
       </p>
 
-      {comp.nota && <p className="text-[9px] text-ink-700/60 leading-relaxed">{comp.nota}</p>}
+      {comp.nota && <p className="text-[9px] text-ink-700/60 leading-relaxed">{t(comp.nota)}</p>}
     </div>
   );
 }

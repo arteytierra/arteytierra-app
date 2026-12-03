@@ -1018,9 +1018,52 @@ El décimo `t` local de la fase, que ya es un patrón y no un accidente.
 El catálogo portugués quedó en **1.756 entradas, ~14.900 palabras, 243 kB**, y
 el chunk de cliente que lo lleva en **222 kB**.
 
-#### 2d-10 · Lo que falta de la fase 2
+#### 2d-10 · Los criterios publicados de la represa · **hecho**
 
-**20.971 palabras en 101 archivos.** Es el trabajo que hace que prender la
+La cota a la que se construye la corona con sus cuatro términos separados, la
+profundidad de agua permanente que pide el clima y el factor de evaporación
+del espejo. Son 47 entradas nuevas.
+
+**Y una clave escrita dos veces con dos traducciones distintas**, que es el
+caso que el guardia de la 2d-6 fue puesto a cazar y la primera vez que caza
+uno de verdad: «Zanja de anclaje» estaba desde la 2d-5 como «Vala de
+ancoragem», que es la traducción literal del castellano y nombra otra cosa.
+En la ingeniería de presas brasileña el *cutoff* de AH-590 es la **trincheira
+de vedação**. Quedó la correcta, y la de la 2d-5 es un comentario que explica
+por qué no está ahí. Sin ese test, la primera de las dos desaparecía en
+silencio y nadie se enteraba de cuál quedó.
+
+#### 2d-11 · La zonificación guiada · **hecho**
+
+Lo que el relieve, el suelo y la lluvia tienen para decir de cada zona
+dibujada, y el presupuesto de viajes que su número de zona declara. Son 93
+entradas nuevas, la rebanada más larga desde la 2d-4.
+
+**Tres bloques indirectos, y uno es un caso nuevo:** `rumboEnPalabras` es una
+**función** de módulo, no una tabla. Entra por lo mismo que `rotuloEstado`
+—se evalúa al importar el archivo, mucho antes de que exista una request— y
+devuelve el castellano, que el uso envuelve con `t()`.
+
+**Seis entradas idénticas a su clave que son citas, no olvidos.** Las
+frecuencias de visita de Mollison se muestran textuales en inglés y entre
+comillas —«multiple times each day», «about once a day»—: una cita no se
+traduce en ningún idioma, y las comillas son la marca. Es la segunda de las
+tres clases de silencio que la 2d-4 dejó escritas, aplicada tal cual.
+
+**Y un pedazo de oración que no era un pedazo cualquiera: un exponente.** El
+`<sup>m</sup>` de λᵐ partía la oración al medio y dejaba un segundo tramo que
+empezaba con una coma —«, y λ es la dimensión medida…»—, que es intraducible
+por construcción. El exponente pasó a ser la letra modificadora Unicode
+U+1D50: se dibuja igual de volada y es un carácter de la oración, no una
+etiqueta. Es la salida general para un exponente o un subíndice en medio de
+una frase.
+
+El catálogo portugués quedó en **1.896 entradas, ~16.800 palabras, 270 kB**, y
+el chunk de cliente que lo lleva en **247 kB**.
+
+#### 2d-12 · Lo que falta de la fase 2
+
+**19.431 palabras en 99 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1036,7 +1079,6 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve:
-`RepresaCriteriosBloque.tsx` 782, `ZonificacionGuiadaBloque.tsx` 758,
 `BioconstruccionBloque.tsx` 705, `SwalesPanel.tsx` 701, `app/api/` 1.205. Y
 las libs que escriben texto de pantalla y no entran en la cuenta de la
 cáscara: `lib/saludCalculo.ts` 2.342 —el texto de cada observación, cuyo
@@ -1047,15 +1089,16 @@ motor y ya tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx`
 **Y una deuda que dejó de ser teórica, y en la 2d-4 dejó de ser chica.** El
 catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 **168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
-de la serie), los 199 en la 2d-6, los 229 en la 2d-8 y los **243 kB** en la 2d-9
-(243.331 bytes),
+de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9 y los
+**270 kB** en la 2d-11 (270.383 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
-**152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8 y **222 kB** en
-la 2d-9 (222.167 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
-`/mapa`, **también quien lee en castellano**. Partirlo por idioma con
-`import()` era «para cuando pase los 100 kB» y ya pasó seis veces.
+**152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
+2d-9 y **247 kB** en la 2d-11 (246.563 bytes, `chunks/3252-*.js`), y lo baja
+todo el que abre `/mapa`, **también quien lee en castellano**. Partirlo por
+idioma con `import()` era «para cuando pase los 100 kB» y ya pasó ocho
+veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

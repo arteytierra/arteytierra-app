@@ -94,8 +94,20 @@
  *   discutir—. Dejó nueve entradas idénticas a su clave, que es el récord:
  *   el vocabulario de la ganadería tiene mucho latín compartido.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 20.971
- * palabras en 101 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **Los criterios publicados de la represa** (fase 2d-10): la cota de la
+ *   corona con sus cuatro términos separados, la profundidad de agua
+ *   permanente que pide el clima y el factor de evaporación del espejo. Acá
+ *   el test de las claves repetidas cazó su primer caso real: «Zanja de
+ *   anclaje» estaba escrita dos veces y con dos traducciones distintas.
+ *
+ * - **La zonificación guiada** (fase 2d-11): lo que el relieve, el suelo y la
+ *   lluvia dicen de cada zona dibujada, y el presupuesto de viajes que su
+ *   número de zona declara. Dejó seis entradas idénticas a su clave que son
+ *   **citas** —las frecuencias de Mollison, textuales en inglés—, y un
+ *   bloque indirecto que es una **función** de módulo y no una tabla.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 19.431
+ * palabras en 99 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)

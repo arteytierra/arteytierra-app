@@ -121,6 +121,8 @@ const TRADUCIDOS = [
   'components/PastoreoPanel.tsx',
   'components/ReservaPredioPanel.tsx',
   'components/ProduccionPanel.tsx',
+  'components/RepresaCriteriosBloque.tsx',
+  'components/ZonificacionGuiadaBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -195,6 +197,17 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // traducción pasa en el panel, con `t(TIPOS_FUENTE[tipo].label)`.
   { rel: 'lib/reservaPredio.ts',         nombre: 'TIPOS_FUENTE' },
   { rel: 'components/ReservaPredioPanel.tsx', nombre: 'GRUPOS' },
+  // 2d-11 · la zonificación guiada. Tres bloques, y el primero es el caso
+  // nuevo: `rumboEnPalabras` es una **función** de módulo, no una tabla, y
+  // entra por lo mismo que `rotuloEstado` --se evalúa al importar el archivo
+  // y devuelve el castellano, que el uso envuelve con `t()`--.
+  { rel: 'components/ZonificacionGuiadaBloque.tsx', nombre: 'rumboEnPalabras' },
+  // Para qué sirve cada ancho de retiro ribereño. El `id` se guarda y el
+  // `para` es lo único que se muestra.
+  { rel: 'lib/emplazamiento.ts',         nombre: 'BUFFERS_CAUCE' },
+  // Las seis frecuencias de visita de Mollison, con su cita textual y su
+  // nota. Son la fuente única de «cada zona es una frecuencia, no un radio».
+  { rel: 'lib/zonificacionGuiada.ts',    nombre: 'FRECUENCIA_ZONA' },
   // Lo que el motor del balance hídrico tiene para decir. `AVISOS` no es una
   // tabla de rótulos como las de arriba: son **plantillas** con marcas
   // `{asi}`, y el motor devuelve cuál usar y con qué valores en vez de
@@ -375,6 +388,31 @@ const IGUALES_A_PROPOSITO = new Set([
   // Y una plantilla donde no queda ninguna palabra: la clase de cobertura
   // viaja ya traducida adentro de la marca.
   '{clase} {pct} %',
+  // 2d-10 · los criterios de la represa. Una sola: el título de la
+  // comparación de candidatos, donde las cuatro palabras —comparar,
+  // candidatos, por, cota— se escriben igual en las dos lenguas.
+  'Comparar candidatos por cota',
+  // 2d-11 · la zonificación guiada. Doce, y seis de ellas son **citas**: las
+  // frecuencias de visita de Mollison se muestran textuales en inglés, entre
+  // comillas, y una cita no se traduce en ningún idioma. Están en el
+  // catálogo igual porque vienen de una tabla declarada, y la entrada
+  // idéntica es la forma de decir «esto se queda como está».
+  'the house itself',
+  'multiple times each day',
+  'about once a day',
+  'several times a week',
+  'monthly or seasonally',
+  'not managed at all, but a place to observe and learn from nature',
+  // Una clase de retiro ribereño que las dos lenguas escriben igual.
+  'mamíferos grandes',
+  // La unidad y la medida, que coinciden.
+  '1 medida',
+  '{cuantas} medidas',
+  // Y tres plantillas donde no queda ninguna palabra castellana: la marca, el
+  // separador y la unidad.
+  '{para} · {m} m',
+  '{pct} % de {ha} ha',
+  '· {aviso}',
 ]);
 
 /**

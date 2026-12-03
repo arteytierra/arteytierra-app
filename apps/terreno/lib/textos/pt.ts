@@ -2105,7 +2105,10 @@ export const pt: Catalogo = {
   'Destape de la huella': 'Limpeza da área de apoio',
   'Suelo vegetal retirado bajo el muro. No va adentro del terraplén: se pudre y deja huecos. Se acopia.':
     'Solo vegetal retirado sob o barramento. Não vai dentro do aterro: apodrece e deixa vazios. Fica estocado.',
-  'Zanja de anclaje': 'Vala de ancoragem',
+  // 'Zanja de anclaje' se escribia aca con 'Vala de ancoragem', que
+  // es la traduccion literal del castellano y nombra otra cosa. La
+  // entrada unica vive en la 2d-10, con el termino que la ingenieria
+  // brasilena usa para el «cutoff» de AH-590.
   'Se excava bajo el eje hasta material firme, antes de empezar el muro.':
     'Escava-se sob o eixo até material firme, antes de começar o barramento.',
   'Relleno arcilloso de la zanja': 'Reenchimento argiloso da vala',
@@ -2794,4 +2797,279 @@ export const pt: Catalogo = {
   'Hasta dónde valen:': 'Até onde valem:',
   'Con collares GPS en seis campos encontraron que el ajuste por pendiente se sostiene —y que donde falla es por conservador— pero que el descuento por distancia *no se sostiene donde el agua es escasa*: con una sola aguada el ganado camina bastante más de la milla. Son guías para una carga inicial, no mediciones de este campo.':
     'Com coleiras GPS em seis campos encontraram que o ajuste por declive se sustenta —e que onde falha é por conservador— mas que o desconto por distância *não se sustenta onde a água é escassa*: com uma só aguada o gado caminha bastante mais do que a milha. São guias para uma lotação inicial, não medições deste campo.',
+
+  // ─── 2d-10 · Los criterios publicados de la represa ──────────────────────
+  //
+  // La cota de la corona con sus cuatro términos separados, la profundidad de
+  // agua permanente que pide el clima y el factor de evaporación del espejo.
+  // El vocabulario de obra brasileño: el muro es **barramento**, la corona
+  // **crista**, el vertedero **vertedouro**, la revancha **borda livre** —que
+  // es el «freeboard» de AH-590—, el asentamiento **recalque**, el terraplén
+  // **aterro** y la zanja de anclaje **trincheira de vedação**.
+  'Criterios publicados del muro y del vaso':
+    'Critérios publicados do barramento e do vaso',
+  'A qué cota se construye la corona':
+    'Em que cota se constrói a crista',
+  'Entre el pelo de agua normal y la corona hay *tres* cosas apiladas, no una. AH-590 define la revancha como la distancia entre el pelo de agua *con el vertedero descargando a su carga de diseño* y la corona *después de todo el asentamiento*. acequia sumaba sólo la revancha.':
+    'Entre o nível de água normal e a crista há *três* coisas empilhadas, não uma. O AH-590 define a borda livre como a distância entre o nível de água *com o vertedouro descarregando na sua carga de projeto* e a crista *depois de todo o recalque*. O acequia somava só a borda livre.',
+  'Cresta del vertedero': 'Crista do vertedouro',
+  'nivel normal': 'nível normal',
+  '+ carga de la crecida sobre el vertedero':
+    '+ carga da cheia sobre o vertedouro',
+  '= pelo de agua con la crecida pasando':
+    '= nível de água com a cheia passando',
+  '+ revancha': '+ borda livre',
+  'mínimo {m} m por el largo del vaso': 'mínimo {m} m pelo comprimento do vaso',
+  '= corona, ya asentada': '= crista, já recalcada',
+  '+ sobrealto por asentamiento ({pct} %)':
+    '+ sobrealtura por recalque ({pct} %)',
+  '= corona como se construye': '= crista como se constrói',
+  'Carga sobre el vertedero (m)': 'Carga sobre o vertedouro (m)',
+  'Es cuánto deja subir el agua el vertedero cuando pasa la crecida de diseño: una decisión de obra, no un dato del predio. La pestaña *{cuenca}* calcula el ancho de vertedero que hace falta para esa carga y para el caudal de pico de la cuenca de aporte, así que los dos números van juntos: más carga, vertedero más angosto y muro más alto.':
+    'É quanto o vertedouro deixa a água subir quando passa a cheia de projeto: uma decisão de obra, não um dado da propriedade. A aba *{cuenca}* calcula a largura de vertedouro que faz falta para essa carga e para a vazão de pico da bacia de contribuição, então os dois números vão juntos: mais carga, vertedouro mais estreito e barramento mais alto.',
+  'Terraplén compactado en capas con rodillo':
+    'Aterro compactado em camadas com rolo',
+  'Con rodillo y control de humedad el sobrealto baja al {pct} %.':
+    'Com rolo e controle de umidade a sobrealtura baixa para {pct} %.',
+  'Sin rodillo el sobrealto es del {pct} %, que es lo que el manual asume para casi toda represa de predio: «Most pond dams less than 20 feet high, however, are not rolled fill».':
+    'Sem rolo a sobrealtura é de {pct} %, que é o que o manual assume para quase toda barragem de propriedade: «Most pond dams less than 20 feet high, however, are not rolled fill».',
+
+  // La profundidad de agua permanente, que es lo que decide si el agua llega
+  // a fin de verano.
+  'Cuánta agua permanente pide este clima':
+    'Quanta água permanente este clima pede',
+  'Pide': 'Pede',
+  'Tiene': 'Tem',
+  'profundidad máxima': 'profundidade máxima',
+  'El vaso llega a los {pide} m que la tabla pide para un clima {clima}. No es la profundidad media: es que haya un sector hondo que no se seque.':
+    'O vaso chega aos {pide} m que a tabela pede para um clima {clima}. Não é a profundidade média: é que haja um setor fundo que não seque.',
+  'El vaso se queda en {tiene} m y la tabla pide {pide} m de agua permanente para este clima. Un vaso más chato no es sólo menos agua: la lámina que queda se calienta, se evapora más rápido y se termina antes de la punta seca. Subir la cota o profundizar el sector del muro es lo que lo arregla.':
+    'O vaso fica em {tiene} m e a tabela pede {pide} m de água permanente para este clima. Um vaso mais raso não é só menos água: a lâmina que resta se aquece, evapora mais rápido e termina antes da ponta seca. Subir a cota ou aprofundar o setor do barramento é o que resolve.',
+
+  // La evaporación del espejo, que no es la ETP: la fila de FAO-56 es distinta
+  // para un vaso somero y para un embalse hondo en clima templado.
+  'La evaporación del espejo no es la ETP':
+    'A evaporação do espelho não é a ETP',
+  'Profundidad media': 'Profundidade média',
+  'Factor sobre la ETP': 'Fator sobre a ETP',
+  'Lámina evaporada al año': 'Lâmina evaporada no ano',
+  'Sobre el espejo lleno': 'Sobre o espelho cheio',
+  'Es el *{pct} %* de lo embalsado, en un año, si el espejo se mantuviera lleno.':
+    'É *{pct} %* do represado, num ano, se o espelho se mantivesse cheio.',
+  'Con una fracción así la evaporación deja de ser una corrección y pasa a ser el problema de diseño: el mismo volumen en un vaso más angosto y más hondo pierde bastante menos.':
+    'Com uma fração assim a evaporação deixa de ser uma correção e passa a ser o problema de projeto: o mesmo volume num vaso mais estreito e mais fundo perde bastante menos.',
+  'La simulación anual lo reparte mes a mes y lo descuenta sobre el espejo que haya en cada momento, no sobre el lleno.':
+    'A simulação anual o reparte mês a mês e o desconta sobre o espelho que houver em cada momento, não sobre o cheio.',
+  'Sin clima cargado no hay ETP mensual: el factor se informa igual, pero la lámina evaporada sale de la pestaña Clima.':
+    'Sem clima carregado não há ETP mensal: o fator é informado de todo modo, mas a lâmina evaporada sai da aba Clima.',
+
+  // El terraplén y la zanja de anclaje.
+  'El terraplén que se construye': 'O aterro que se constrói',
+  'De proyecto': 'De projeto',
+  'Total compactado en obra': 'Total compactado em obra',
+  'El sobrealto no es lo mismo que el factor de contracción, que ya estaba: ése dice cuánta tierra en banco hay que mover para dejar un metro cúbico compactado. Éste dice que el muro terminado es más grande que el dibujado, porque la fundación cede. El ejemplo de cómputo del manual cierra así: 7.029 yd³ + 10 % = 7.732 yd³.':
+    'A sobrealtura não é o mesmo que o fator de empolamento, que já estava: aquele diz quanta terra em banco é preciso mover para deixar um metro cúbico compactado. Esta diz que o barramento terminado é maior que o desenhado, porque a fundação cede. O exemplo de cômputo do manual fecha assim: 7.029 yd³ + 10 % = 7.732 yd³.',
+  'Zanja de anclaje': 'Trincheira de vedação',
+  'fondo {fondo} m · boca {boca} m · {talud}:1':
+    'fundo {fondo} m · boca {boca} m · {talud}:1',
+  '{capas} capas': '{capas} camadas',
+  'El fondo no baja de {m} m —8 pies, ancho de hoja de topadora— porque más angosto no se puede compactar, y una zanja sin compactar es un camino para el agua: exactamente lo que vino a cortar. El relleno va en capas de 23 cm, que es lo que una pasada de compactador densifica de verdad.':
+    'O fundo não desce de {m} m —8 pés, largura de lâmina de trator— porque mais estreito não se pode compactar, e uma trincheira sem compactar é um caminho para a água: exatamente o que ela veio cortar. O reenchimento vai em camadas de 23 cm, que é o que uma passada de compactador densifica de verdade.',
+
+  // Las fuentes, con el rango de validez y lo que es nuestro.
+  'Muro, revancha, asentamiento, zanja y profundidad útil:':
+    'Barramento, borda livre, recalque, trincheira e profundidade útil:',
+  'Los mínimos de corona salen de «Top width and alignment», los taludes del cuadro 16, la revancha y el asentamiento de «Freeboard» y «Settlement allowance», la zanja de «Cutoffs» y la profundidad de agua de la figura 12.':
+    'Os mínimos de crista saem de «Top width and alignment», os taludes do quadro 16, a borda livre e o recalque de «Freeboard» e «Settlement allowance», a trincheira de «Cutoffs» e a profundidade de água da figura 12.',
+  'Evaporación del espejo:': 'Evaporação do espelho:',
+  'La correspondencia entre las bandas de humedad de la figura 12 y las clases de aridez que calcula acequia es nuestra: los nombres coinciden pero las dos clasificaciones no se definen igual, así que donde hay duda se toma el extremo profundo.':
+    'A correspondência entre as faixas de umidade da figura 12 e as classes de aridez que o acequia calcula é nossa: os nomes coincidem mas as duas classificações não se definem igual, então onde há dúvida se toma o extremo mais fundo.',
+
+  // Comparar candidatos por cota: la otra mitad de la decisión.
+  // Las dos lenguas escriben este titulo igual: declarado en el
+  // guardia, porque una entrada ausente no es lo mismo.
+  'Comparar candidatos por cota': 'Comparar candidatos por cota',
+  'El archivo los ordena por agua sobre tierra movida. Acá se agrega la otra mitad: cuánta de esa agua se evapora en el año, que depende del *espejo* y no del volumen. Para el mismo volumen conviene el vaso concentrado, porque la evaporación se cobra por metro cuadrado y el almacenamiento se paga por metro cúbico.':
+    'O arquivo os ordena por água sobre terra movida. Aqui se acrescenta a outra metade: quanta dessa água evapora no ano, que depende do *espelho* e não do volume. Para o mesmo volume convém o vaso concentrado, porque a evaporação se cobra por metro quadrado e o armazenamento se paga por metro cúbico.',
+  'Movimiento de suelo (por m³)': 'Movimentação de solo (por m³)',
+  'El precio es el del presupuesto y lo pone el usuario: cuánto cuesta mover un metro cúbico depende de la máquina, la distancia y el país, y eso no hay fuente que lo publique. Lo que sí es transferible es el número de al lado, *metros cúbicos de tierra por metro cúbico de agua*, que compara dos emplazamientos sin pasar por la moneda.':
+    'O preço é o do orçamento e quem o põe é o usuário: quanto custa mover um metro cúbico depende da máquina, da distância e do país, e disso não há fonte que publique. O que sim é transferível é o número ao lado, *metros cúbicos de terra por metro cúbico de água*, que compara dois locais sem passar pela moeda.',
+
+  // ─── 2d-11 · La zonificación guiada ──────────────────────────────────────
+  //
+  // Lo que el relieve, el suelo y la lluvia tienen para decir de cada zona
+  // dibujada, y lo que cuesta llegar a ella todos los años. La ladera es
+  // **encosta**, la pendiente **declive**, los mojones **marcos** y el retiro
+  // ribereño **faixa de recuo**.
+  //
+  // Las seis frecuencias de Mollison se citan **textuales en inglés**: son una
+  // cita, no cáscara, así que la entrada es idéntica a su clave y las comillas
+  // son la marca. Ver el encabezado de `ContextoPanel.tsx`, donde quedó
+  // escrita la regla de las tres clases de silencio.
+  'sin dirección resoluble': 'sem direção resolúvel',
+  'frenar el sedimento y la materia orgánica que corren por la superficie':
+    'frear o sedimento e a matéria orgânica que correm pela superfície',
+  'frenar también patógenos, agroquímicos y nutrientes':
+    'frear também patógenos, agroquímicos e nutrientes',
+  'invertebrados, especies acuáticas, reptiles, anfibios y aves de borde':
+    'invertebrados, espécies aquáticas, répteis, anfíbios e aves de borda',
+  'aves que necesitan hábitat interior y mamíferos chicos':
+    'aves que precisam de hábitat interior e mamíferos pequenos',
+  'mamíferos grandes': 'mamíferos grandes',
+  'the house itself': 'the house itself',
+  'Es el centro. No se viaja a la zona 0: se viaja desde ella.':
+    'É o centro. Não se viaja à zona 0: viaja-se desde ela.',
+  'multiple times each day': 'multiple times each day',
+  '«Multiple» se lee acá como 2 a 4 veces por día. La fuente no da el número.':
+    '«Multiple» se lê aqui como 2 a 4 vezes por dia. A fonte não dá o número.',
+  'about once a day': 'about once a day',
+  'Es el único caso donde la fuente da un número y no hay banda que inventar.':
+    'É o único caso em que a fonte dá um número e não há faixa a inventar.',
+  'several times a week': 'several times a week',
+  '«Several times a week» se lee acá como 2 a 4 por semana.':
+    '«Several times a week» se lê aqui como 2 a 4 por semana.',
+  'monthly or seasonally': 'monthly or seasonally',
+  '«Monthly or seasonally» se lee acá como 4 (estacional) a 12 (mensual) por año.':
+    '«Monthly or seasonally» se lê aqui como 4 (estacional) a 12 (mensal) por ano.',
+  'not managed at all, but a place to observe and learn from nature':
+    'not managed at all, but a place to observe and learn from nature',
+  'La fuente dice que no se maneja, así que no tiene presupuesto de viajes de trabajo.':
+    'A fonte diz que não se maneja, então não tem orçamento de viagens de trabalho.',
+
+  // El encabezado y el vacío.
+  'Lo que el terreno dice de estas zonas':
+    'O que o terreno diz destas zonas',
+  'Dibujá una zona y acá aparece lo que el relieve, el suelo y la lluvia tienen que decir sobre ella: su pendiente, su longitud de ladera, si cae dentro del retiro de un curso de agua, y —si es una zona de permacultura— cuántos kilómetros por año cuesta llegar.':
+    'Desenhe uma zona e aqui aparece o que o relevo, o solo e a chuva têm a dizer sobre ela: o seu declive, o seu comprimento de encosta, se cai dentro da faixa de recuo de um curso de água, e —se é uma zona de permacultura— quantos quilômetros por ano custa chegar.',
+  '1 medida · {excluidas} con exclusión': '1 medida · {excluidas} com exclusão',
+  '{cuantas} medidas · {excluidas} con exclusión':
+    '{cuantas} medidas · {excluidas} com exclusão',
+  '1 medida': '1 medida',
+  '{cuantas} medidas': '{cuantas} medidas',
+  'La zona que dibujaste': 'A zona que você desenhou',
+  'Las {cuantas} zonas que dibujaste': 'As {cuantas} zonas que você desenhou',
+  'no van donde están': 'não vão onde estão',
+  'van, pero cuestan algo': 'vão, mas custam algo',
+  'sin objeción': 'sem objeção',
+  '«Sin objeción» es lo que el relieve, el suelo y la lluvia tienen para decir, que no es todo: no se mira napa, servidumbres, catastro ni la norma local.':
+    '«Sem objeção» é o que o relevo, o solo e a chuva têm a dizer, que não é tudo: não se olha lençol, servidões, cadastro nem a norma local.',
+
+  // Los dos controles.
+  '¿Para qué es el retiro del curso de agua?':
+    'Para que serve a faixa de recuo do curso de água?',
+  '{para} · {m} m': '{para} · {m} m',
+  'Todavía no hay camino hecho hasta las zonas (la fuente multiplica la velocidad por 3/5)':
+    'Ainda não há caminho feito até as zonas (a fonte multiplica a velocidade por 3/5)',
+
+  // Zona por zona. Seis formas enteras del veredicto, porque el «y N más» y
+  // el plural de «cosa» eran pedazos pegados al final.
+  'Una por una': 'Uma por uma',
+  'No va ahí: {motivo} y {otras} más.': 'Não vai ali: {motivo} e {otras} mais.',
+  'No va ahí: {motivo}.': 'Não vai ali: {motivo}.',
+  'Va, pero pide {motivo} y {otras} cosas más.':
+    'Vai, mas pede {motivo} e {otras} coisas mais.',
+  'Va, pero pide {motivo} y 1 cosa más.':
+    'Vai, mas pede {motivo} e 1 coisa mais.',
+  'Va, pero pide {motivo}.': 'Vai, mas pede {motivo}.',
+  'Nada la objeta.': 'Nada a objeta.',
+  'Pendiente {pend} %, {ladera} m de ladera, {km_min}–{km_max} km de caminata al año.':
+    'Declive {pend} %, {ladera} m de encosta, {km_min}–{km_max} km de caminhada ao ano.',
+  'Pendiente {pend} %, {ladera} m de ladera.':
+    'Declive {pend} %, {ladera} m de encosta.',
+  'Pendiente mediana *{mediana} %* (máxima {maxima} %) · baja al *{rumbo}* · mide *{ladera} m* pendiente abajo y *{ancho} m* sobre la curva · {elev_min}–{elev_max} m':
+    'Declive mediano *{mediana} %* (máximo {maxima} %) · desce para *{rumbo}* · mede *{ladera} m* declive abaixo e *{ancho} m* sobre a curva · {elev_min}–{elev_max} m',
+  'No va ahí': 'Não vai ali',
+  '· *{titulo}:* {motivo}': '· *{titulo}:* {motivo}',
+  'Lo que cuesta ponerla ahí': 'O que custa colocá-la ali',
+  '· *{titulo}.* {detalle}': '· *{titulo}.* {detalle}',
+
+  // El presupuesto de viajes, en sus tres formas: llano, subiendo y bajando.
+  'El presupuesto de viajes que su número declara':
+    'O orçamento de viagens que o seu número declara',
+  'Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.':
+    'Uma zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viagens por ano. A {dist} m do centro, isso são *{km_min}–{km_max} km* e *{horas_min}–{horas_max} horas* ao ano.',
+  'Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro y subiendo {desnivel} m, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.':
+    'Uma zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viagens por ano. A {dist} m do centro e subindo {desnivel} m, isso são *{km_min}–{km_max} km* e *{horas_min}–{horas_max} horas* ao ano.',
+  'Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro y bajando {desnivel} m, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.':
+    'Uma zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viagens por ano. A {dist} m do centro e descendo {desnivel} m, isso são *{km_min}–{km_max} km* e *{horas_min}–{horas_max} horas* ao ano.',
+  'La ida tarda {min_ida} min a {kmh_ida} km/h y la vuelta {min_vuelta} min a {kmh_vuelta} km/h: el viaje redondo es simétrico porque el terreno es llano.':
+    'A ida leva {min_ida} min a {kmh_ida} km/h e a volta {min_vuelta} min a {kmh_vuelta} km/h: a viagem redonda é simétrica porque o terreno é plano.',
+  'La ida tarda {min_ida} min a {kmh_ida} km/h y la vuelta {min_vuelta} min a {kmh_vuelta} km/h: el viaje redondo no es el doble de la ida, se desvía un {desvio} %.':
+    'A ida leva {min_ida} min a {kmh_ida} km/h e a volta {min_vuelta} min a {kmh_vuelta} km/h: a viagem redonda não é o dobro da ida, desvia-se {desvio} %.',
+
+  // El giro de la zona y el recorte contra el perímetro.
+  'Tendida sobre la curva de nivel, esta misma superficie perdería *{veces} veces* menos suelo: el factor topográfico baja de {actual} a {girada}.':
+    'Deitada sobre a curva de nível, esta mesma superfície perderia *{veces} vezes* menos solo: o fator topográfico baixa de {actual} para {girada}.',
+  'Está bien orientada: girarla la pondría a perder *{veces} veces* más suelo.':
+    'Está bem orientada: girá-la a poria a perder *{veces} vezes* mais solo.',
+  'El {pct} % de esta zona cae afuera del perímetro: {afuera} m² de los {dibujados} dibujados.':
+    '{pct} % desta zona cai fora do perímetro: {afuera} m² dos {dibujados} desenhados.',
+  'Lo que el método no resuelve': 'O que o método não resolve',
+  '· {aviso}': '· {aviso}',
+  'Sin medir: {cuales}. No pisan ninguna celda de la grilla de relieve, probablemente porque están dibujadas fuera del recorte.':
+    'Sem medir: {cuales}. Não pisam nenhuma célula da grade de relevo, provavelmente porque estão desenhadas fora do recorte.',
+
+  // El centro, sin el cual el número de zona es una etiqueta.
+  'Falta el centro': 'Falta o centro',
+  'Las zonas de permacultura se miden desde la zona 0, que es la casa. Dibujala —o marcá el punto de la vivienda en el Master Plan— y acá aparece lo que cuesta llegar a cada zona todos los años. Sin centro, el número de zona es una etiqueta y nada más.':
+    'As zonas de permacultura se medem desde a zona 0, que é a casa. Desenhe-a —ou marque o ponto da moradia no Master Plan— e aqui aparece o que custa chegar a cada zona todos os anos. Sem centro, o número de zona é uma etiqueta e nada mais.',
+
+  // La auditoría del dibujo: tres superficies que no son la misma.
+  'El resumen por categoría de arriba suma superficies, y la suma no es la superficie.':
+    'O resumo por categoria de cima soma superfícies, e a soma não é a superfície.',
+  'Las zonas no se pisan ni caen afuera, así que los porcentajes por categoría están bien.':
+    'As zonas não se pisam nem caem fora, então as porcentagens por categoria estão certas.',
+  'Tres superficies que no son la misma': 'Três superfícies que não são a mesma',
+  'Suma': 'Soma',
+  'ha, una por una': 'ha, uma por uma',
+  'Unión': 'União',
+  'ha ocupadas': 'ha ocupados',
+  'En el predio': 'Na propriedade',
+  '{pct} % de {ha} ha': '{pct} % de {ha} ha',
+  'sin perímetro': 'sem perímetro',
+  'El resumen de arriba suma, y la suma no es la superficie':
+    'O resumo de cima soma, e a soma não é a superfície',
+  'Hay *{ha} ha* contadas dos veces porque 1 par de zonas se pisa, y los porcentajes por categoría se dividen por ese total inflado.':
+    'Há *{ha} ha* contados duas vezes porque 1 par de zonas se pisa, e as porcentagens por categoria se dividem por esse total inflado.',
+  'Hay *{ha} ha* contadas dos veces porque {pares} pares de zonas se pisan, y los porcentajes por categoría se dividen por ese total inflado.':
+    'Há *{ha} ha* contados duas vezes porque {pares} pares de zonas se pisam, e as porcentagens por categoria se dividem por esse total inflado.',
+  'Y *{ha} ha* de lo dibujado caen afuera del perímetro de los mojones.':
+    'E *{ha} ha* do desenhado caem fora do perímetro dos marcos.',
+  'Las tres coinciden: no hay zonas que se pisen ni nada dibujado afuera del predio, así que el resumen por categoría de arriba está bien calculado.':
+    'As três coincidem: não há zonas que se pisem nem nada desenhado fora da propriedade, então o resumo por categoria de cima está bem calculado.',
+  '· «{una}» y «{otra}» comparten {m2} m² ({pct} % de la más chica)':
+    '· «{una}» e «{otra}» compartilham {m2} m² ({pct} % da menor)',
+  '· y {otras} más': '· e {otras} mais',
+
+  // Por qué estos números: la zona es una frecuencia, la ida y vuelta no es
+  // simétrica, y λ es una propiedad de la zona.
+  // 'Por qué estos números' ya estaba desde la 2d-2: el mismo boton lo
+  // abren varios paneles, y la entrada vive una sola vez.
+  'La zona de Mollison es una frecuencia, no un radio.':
+    'A zona de Mollison é uma frequência, não um raio.',
+  'Y de ahí sale algo que los anillos dicen al revés: con las bandas de la fuente, una zona 1 a 150 m del centro camina más kilómetros por año que una zona 3 a 500 m. A igual distancia, el factor entre la zona 1 y la zona 4 va de *61 a 365 veces*.':
+    'E daí sai algo que os anéis dizem ao contrário: com as faixas da fonte, uma zona 1 a 150 m do centro caminha mais quilômetros por ano que uma zona 3 a 500 m. À mesma distância, o fator entre a zona 1 e a zona 4 vai de *61 a 365 vezes*.',
+  'Las frecuencias, textuales': 'As frequências, textuais',
+  '· Zona {zona}: «{textual}» → *{viajes_min}–{viajes_max}* viajes/año. {nota}':
+    '· Zona {zona}: «{textual}» → *{viajes_min}–{viajes_max}* viagens/ano. {nota}',
+  '· Zona 0: {nota}': '· Zona 0: {nota}',
+  '· Zona 5: {nota}': '· Zona 5: {nota}',
+  'La ida y vuelta no es el doble de la ida.':
+    'A ida e volta não é o dobro da ida.',
+  'La función de caminata publicada tiene su máximo en una *bajada del {pendiente} %* —{maxima} km/h exactos, no en el llano, donde da {llano}—, así que subir y bajar la misma ladera cuestan distinto. En una pendiente del 20 % son {subiendo} km/h contra {bajando}: un 42 % de diferencia en el mismo metro de terreno.':
+    'A função de caminhada publicada tem o seu máximo numa *descida de {pendiente} %* —{maxima} km/h exatos, não no plano, onde dá {llano}—, então subir e descer a mesma encosta custam diferente. Num declive de 20 % são {subiendo} km/h contra {bajando}: 42 % de diferença no mesmo metro de terreno.',
+  'La longitud de ladera es una propiedad de la zona, no del predio.':
+    'O comprimento de encosta é uma propriedade da zona, não da propriedade.',
+  'El factor topográfico de la USLE va con λᵐ, y λ es la dimensión medida *pendiente abajo*.':
+    'O fator topográfico da USLE vai com λᵐ, e λ é a dimensão medida *declive abaixo*.',
+  'Así que la misma hectárea de cultivo girada 90° cambia su pérdida de suelo por la raíz de la relación de lados: una franja de 200 × 50 m pierde el *doble* cruzada que tendida sobre la curva. El mapa de erosión de la app nunca lo supo, porque nunca miró la zona.':
+    'Então o mesmo hectare de cultivo girado 90° muda a sua perda de solo pela raiz da relação de lados: uma faixa de 200 × 50 m perde o *dobro* atravessada que deitada sobre a curva. O mapa de erosão do app nunca o soube, porque nunca olhou a zona.',
+  'Lo que este bloque no inventa.': 'O que este bloco não inventa.',
+  'No hay una pendiente máxima publicada para una huerta ni una superficie mínima publicada para un bosque de alimento. Esas cifras circulan sin fuente primaria y acá no están: las categorías sin chequeo lo dicen en su propia fila. Lo que sí hay es lo que los motores de la app ya saben, apuntado a cada polígono.':
+    'Não há um declive máximo publicado para uma horta nem uma superfície mínima publicada para uma floresta de alimento. Essas cifras circulam sem fonte primária e aqui não estão: as categorias sem checagem o dizem na sua própria linha. O que sim há é o que os motores do app já sabem, apontado a cada polígono.',
+  'Las operaciones de polígono se hacen en lat/lng y se tratan como planas: a escala de predio el error es despreciable frente al del propio dibujo a mano alzada. Y no mira napa, servidumbres, catastro, caminos existentes ni la norma local.':
+    'As operações de polígono são feitas em lat/lng e tratadas como planas: à escala de propriedade o erro é desprezível frente ao do próprio desenho à mão livre. E não olha lençol, servidões, cadastro, caminhos existentes nem a norma local.',
+  // 'Fuentes' ya estaba desde la 2d-2, por lo mismo.
+  '· La pérdida de suelo, el retiro ribereño y las exclusiones se delegan a *usle.ts* y *emplazamiento.ts*, con sus propias fuentes.':
+    '· A perda de solo, a faixa de recuo ribeirinha e as exclusões são delegadas a *usle.ts* e *emplazamiento.ts*, com suas próprias fontes.',
 };
