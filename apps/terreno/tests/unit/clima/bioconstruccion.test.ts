@@ -8,6 +8,7 @@
  * líneas de aridez, que se comparan con aritmética exacta y no con ejemplos.
  */
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '../../../lib/aviso';
 import {
   BASE_CDD_C,
   BASE_HDD_C,
@@ -127,7 +128,7 @@ describe('la zona climática del IECC', () => {
     const parejo = new Array(12).fill(70);
     const z = zonaIECC(serie(t, parejo), 45)!;
     expect(z.humedad).not.toBe('C');
-    expect(z.advertencias.some(a => a.includes('cuarta'))).toBe(true);
+    expect(z.advertencias.some(a => textoDeAviso(a).includes('cuarta'))).toBe(true);
   });
 
   it('y con verano seco de verdad sí es marina, con la estación fría del hemisferio que toca', () => {
@@ -157,25 +158,25 @@ describe('la zona climática del IECC', () => {
     const tFrio = [-2, -1, 2, 6, 11, 14, 15, 14, 11, 6, 1, -1];
     const inviernoLluvioso = [150, 120, 110, 60, 30, 10, 10, 10, 40, 100, 140, 150];
     const z = zonaIECC(serie(tFrio, inviernoLluvioso), 45)!;
-    expect(z.advertencias.some(a => a.includes('sólo lista 3C, 4C y 5C'))).toBe(true);
+    expect(z.advertencias.some(a => textoDeAviso(a).includes('sólo lista 3C, 4C y 5C'))).toBe(true);
     // Y una marina que sí está tabulada no dispara ese aviso.
     const templada = [8, 9, 11, 13, 16, 18, 19, 19, 17, 14, 11, 9];
     const zt = zonaIECC(serie(templada, inviernoLluvioso), 45)!;
     expect(zt.humedad).toBe('C');
     expect(ZONAS_MARINAS_TABULADAS).toContain(zt.zona);
-    expect(zt.advertencias.some(a => a.includes('sólo lista 3C, 4C y 5C'))).toBe(false);
+    expect(zt.advertencias.some(a => textoDeAviso(a).includes('sólo lista 3C, 4C y 5C'))).toBe(false);
   });
 
   it('publica el margen al límite, porque cerca del corte la zona es una conjetura', () => {
     // Apuntado para quedar a pocos grados-día del corte de 3.000.
     const z = zonaIECC(isoterma(BASE_HDD_C - 3000 / 365.25), -35)!;
     expect(z.margen_al_limite).toBeLessThan(50);
-    expect(z.advertencias.some(a => a.includes('conjetura'))).toBe(true);
+    expect(z.advertencias.some(a => textoDeAviso(a).includes('conjetura'))).toBe(true);
   });
 
   it('y avisa siempre de que las medias mensuales subestiman los grados-día', () => {
     const z = zonaIECC(isoterma(15), -34)!;
-    expect(z.advertencias.some(a => a.includes('subestima'))).toBe(true);
+    expect(z.advertencias.some(a => textoDeAviso(a).includes('subestima'))).toBe(true);
   });
 
   it('rechaza una serie incompleta en vez de clasificar con lo que haya', () => {
@@ -211,7 +212,7 @@ describe('las dos líneas de aridez: por qué Köppen no es la variable', () => 
     expect(c.arida_para_koppen).toBe(true);
     expect(c.seca_para_codigo).toBe(false);
     expect(c.discrepan).toBe(true);
-    expect(c.explicacion).toContain('Köppen llama árido');
+    expect(textoDeAviso(c.explicacion)).toContain('Köppen llama árido');
   });
 
   it('Y CON LLUVIA DE INVIERNO LA DISCREPANCIA CAMBIA DE SIGNO: EL CÓDIGO DICE SECO', () => {
@@ -223,7 +224,7 @@ describe('las dos líneas de aridez: por qué Köppen no es la variable', () => 
     expect(c.seca_para_codigo).toBe(true);
     expect(c.arida_para_koppen).toBe(false);
     expect(c.discrepan).toBe(true);
-    expect(c.explicacion).toContain('Köppen llama húmedo');
+    expect(textoDeAviso(c.explicacion)).toContain('Köppen llama húmedo');
   });
 
   it('detecta la estacionalidad con el criterio del 70 % y el hemisferio correcto', () => {
@@ -250,19 +251,19 @@ describe('los ciclos de hielo y deshielo', () => {
     const helado = hieloDeshielo(serie(new Array(12).fill(-10), new Array(12).fill(30)));
     expect(helado.hay_ciclo_diario).toBe(false);
     expect(helado.meses_congelados.length).toBe(12);
-    expect(helado.advertencias.some(a => a.includes('no cicla'))).toBe(true);
+    expect(helado.advertencias.some(a => textoDeAviso(a).includes('no cicla'))).toBe(true);
   });
 
   it('avisa cuando no hay ciclo por las medias pero las mínimas rondan los 3 °C', () => {
     const borde = hieloDeshielo(serie(new Array(12).fill(7), new Array(12).fill(30)));
     expect(borde.hay_ciclo_diario).toBe(false);
-    expect(borde.advertencias.some(a => a.includes('indicio'))).toBe(true);
+    expect(borde.advertencias.some(a => textoDeAviso(a).includes('indicio'))).toBe(true);
   });
 
   it('los días de helada de la serie son una COTA SUPERIOR de los ciclos, y lo dice', () => {
     const h = hieloDeshielo(serie(new Array(12).fill(-2), new Array(12).fill(30)), 120);
     expect(h.dias_cota_sup).toBe(120);
-    expect(h.advertencias.some(a => a.includes('cota superior'))).toBe(true);
+    expect(h.advertencias.some(a => textoDeAviso(a).includes('cota superior'))).toBe(true);
   });
 });
 
@@ -358,8 +359,8 @@ describe('el relevamiento de técnicas', () => {
     const r = evaluarBioconstruccion(climaTemplado)!;
     const cob = r.tecnicas.find(t => t.tecnica.id === 'cob')!;
     expect(cob.veredicto).toBe('no_evaluable');
-    expect(cob.decide).toContain('sísmic');
-    expect(cob.pendientes.some(p => p.includes('mapa nacional'))).toBe(true);
+    expect(textoDeAviso(cob.decide!)).toContain('sísmic');
+    expect(cob.pendientes.some(p => textoDeAviso(p).includes('mapa nacional'))).toBe(true);
   });
 
   it('EL ÚNICO GATE EXPLÍCITAMENTE CLIMÁTICO DE ESTOS CÓDIGOS ES EL HIELO-DESHIELO', () => {
@@ -376,7 +377,7 @@ describe('el relevamiento de técnicas', () => {
     const r = evaluarBioconstruccion(frio)!;
     const quemado = r.tecnicas.find(t => t.tecnica.id === 'adobe_quemado')!;
     expect(quemado.veredicto).toBe('desaconsejada');
-    expect(quemado.decide).toContain('freeze-thaw');
+    expect(textoDeAviso(quemado.decide!)).toContain('freeze-thaw');
     // Y en clima templado sin heladas no se desaconseja.
     const templado = evaluarBioconstruccion(climaTemplado)!;
     expect(templado.tecnicas.find(t => t.tecnica.id === 'adobe_quemado')!.veredicto)
@@ -395,8 +396,8 @@ describe('el relevamiento de técnicas', () => {
     const r = evaluarBioconstruccion(frio)!;
     const fardo = r.tecnicas.find(t => t.tecnica.id === 'fardo_de_paja')!;
     expect(fardo.veredicto).toBe('con_condiciones');
-    expect(fardo.condiciones.some(c => c.includes('clase III'))).toBe(true);
-    expect(fardo.condiciones.some(c => c.includes('única cláusula'))).toBe(true);
+    expect(fardo.condiciones.some(c => textoDeAviso(c).includes('clase III'))).toBe(true);
+    expect(fardo.condiciones.some(c => textoDeAviso(c).includes('única cláusula'))).toBe(true);
   });
 
   it('LA ESTABILIZACIÓN ES LO QUE LEVANTA LA EXIGENCIA DE RECUBRIMIENTO, Y ESO ES DE LA FUENTE', () => {
@@ -405,26 +406,26 @@ describe('el relevamiento de técnicas', () => {
     expect(r.lluvia!.clase).toBe('severo');
     const tapial = r.tecnicas.find(t => t.tecnica.id === 'tapial')!;
     const tapialEst = r.tecnicas.find(t => t.tecnica.id === 'tapial_estabilizado')!;
-    expect(tapial.condiciones.some(c => c.includes('revestir'))).toBe(true);
-    expect(tapialEst.condiciones.some(c => c.includes('no pide protección adicional'))).toBe(true);
+    expect(tapial.condiciones.some(c => textoDeAviso(c).includes('revestir'))).toBe(true);
+    expect(tapialEst.condiciones.some(c => textoDeAviso(c).includes('no pide protección adicional'))).toBe(true);
   });
 
   it('y manda al alero, que es la pieza que los códigos están pidiendo', () => {
     const r = evaluarBioconstruccion(climaTemplado)!;
     const adobe = r.tecnicas.find(t => t.tecnica.id === 'adobe')!;
-    expect(adobe.condiciones.some(c => c.includes('alero'))).toBe(true);
+    expect(adobe.condiciones.some(c => textoDeAviso(c).includes('alero'))).toBe(true);
   });
 
   it('todas las técnicas declaran el gate de inundación que acequia no tiene', () => {
     const r = evaluarBioconstruccion(climaTemplado)!;
     for (const t of r.tecnicas) {
-      expect(t.pendientes.some(p => p.includes('inundación'))).toBe(true);
+      expect(t.pendientes.some(p => textoDeAviso(p).includes('inundación'))).toBe(true);
     }
   });
 
   it('y el relevamiento entero recuerda que la norma local puede prohibirlo todo', () => {
     const r = evaluarBioconstruccion(climaTemplado)!;
-    expect(r.advertencias).toContain(LA_NORMA_LOCAL_PROHIBE);
+    expect(r.advertencias.map(a => a.clave)).toContain(LA_NORMA_LOCAL_PROHIBE);
   });
 
   it('cuando las dos líneas de aridez discrepan, lo dice con los dos números', () => {
@@ -443,7 +444,7 @@ describe('el relevamiento de técnicas', () => {
     expect(estacionalidadLluvia(monzon.meses, monzon.lat)).toBe('verano');
     expect(r.aridez.brecha_mm).toBe(140);
     if (r.aridez.discrepan) {
-      expect(r.advertencias.some(a => a.includes('se separan 140 mm'))).toBe(true);
+      expect(r.advertencias.some(a => textoDeAviso(a).includes('se separan 140 mm'))).toBe(true);
     }
   });
 

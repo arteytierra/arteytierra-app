@@ -137,6 +137,7 @@
  */
 
 import type { MesDato } from './clima';
+import { type Aviso } from './aviso';
 
 // ─── Fuentes citables ─────────────────────────────────────────────────────────
 
@@ -153,11 +154,55 @@ export const FUENTE_LACY =
 export const FUENTE_PEEL =
   'Peel, M.C., Finlayson, B.L. & McMahon, T.A. (2007), Hydrol. Earth Syst. Sci. 11, 1633-1644';
 
-export const LA_NORMA_LOCAL_PROHIBE =
-  'Estos códigos son de los Estados Unidos, que son los que publican estas ' +
-  'técnicas con el método a la vista. La norma local manda, y la tierra cruda ' +
-  'está prohibida lisa y llanamente en más de un código municipal: antes de ' +
-  'proyectar, hay que preguntar.';
+/**
+ * Las veintiséis oraciones que este motor tiene para decir, una por línea.
+ *
+ * Un motor no escribe oraciones: declara la plantilla y devuelve los valores.
+ * El contrato y el porqué están en `lib/aviso.ts`; acá sólo la tabla.
+ *
+ * Los plurales van **enteros**, no `{n} mes{es}`: un pedazo pegado no se
+ * traduce, porque en otro idioma la concordancia cae en otro lugar de la
+ * frase. Y las citas del código —«in climate zones with daily freeze-thaw
+ * cycles»— van adentro de la plantilla y entre comillas: una cita no se
+ * traduce en ningún idioma, y las comillas son la marca.
+ */
+const AVISOS = {
+  cercaDelCorte: 'El predio queda a {grados} grados-día del corte de zona, y los grados-día de acá salen de las medias mensuales, que los subestiman. Con esa cercanía la zona es una conjetura: dos zonas vecinas piden cosas distintas al fardo de paja.',
+  gradosDiaDeMedias: 'Los grados-día salen de las medias mensuales, que es lo que la app tiene. Ese método subestima los dos —un mes con media de 18 °C aporta cero y en la realidad tiene noches de 10 °C—, y subestima más donde la amplitud térmica es grande, que es donde se construye con tierra.',
+  marinaSinTabla: 'El clima de acá cumple las cuatro condiciones de clima marino pero la zona térmica es {zona}, y la tabla del código sólo lista 3C, 4C y 5C. Para «{codigo}» no hay prescripciones escritas: la combinación existe en el clima y no en el código.',
+  casiMarina: 'Este predio cumple las tres condiciones térmicas de una zona marina y no la cuarta, que es la de verano seco. La zona marina no es una cuestión de estar cerca del mar.',
+  koppenHumedoCodigoSeco: 'Köppen llama húmedo a este clima y el código de edificación lo llama seco: es la franja de la lluvia de invierno. El que decide la barrera de vapor y el revoque es el código.',
+  koppenAridoCodigoHumedo: 'Köppen llama árido a este clima y el código de edificación lo llama húmedo: es la franja de la lluvia de verano. Lo que la app muestra como clima de estepa, el código lo trata como zona húmeda.',
+  losDosSistemasCoinciden: 'Los dos sistemas coinciden en este punto.',
+  lasDosLineasSeSeparan: 'La línea del código está en {codigo} mm de lluvia anual y la de Köppen en {koppen}: se separan {brecha} mm, y este predio cae justo en medio.',
+  indicioDebil: 'Ningún mes tiene la mínima media bajo cero, pero hay meses con mínima media de 3 °C o menos: con medias mensuales eso igual significa mañanas de helada. El indicio es débil hacia este lado.',
+  unMesCongelado: 'En un mes la máxima media tampoco pasa de cero: ahí el muro queda congelado y no cicla, que es menos destructivo que alternar. Ese mes no cuenta como ciclo.',
+  variosMesesCongelados: 'En {cuantos} meses la máxima media tampoco pasa de cero: ahí el muro queda congelado y no cicla, que es menos destructivo que alternar. Esos meses no cuentan como ciclos.',
+  diasDeHeladaCotaSuperior: 'Los {dias} días de helada al año que publica la serie son una cota superior de los ciclos: un día de helada es un ciclo sólo si además deshiela.',
+  elIndiceUsaElVientoMedio: 'El índice usa el viento medio anual y no el viento que acompaña a la lluvia. Lacy lo plantea así a propósito: sirve para comparar lugares, no para calcular el agua que pega en una pared. Y es un producto, así que poca lluvia con mucho viento da lo mismo que mucha lluvia con aire quieto.',
+  categoriaSismicaMaxima: 'Categoría de diseño sísmico máxima {sdc}, que acequia no puede calcular.',
+  elCodigoLimitaLaCategoriaSismica: 'El código limita esta técnica a categoría de diseño sísmico {sdc}, y acequia no conoce la amenaza sísmica del punto: eso sale de un mapa nacional y lo tiene que verificar quien firme el proyecto.',
+  laAlturaSaleDeLaTabla1: 'La altura admisible del muro sale de la tabla 1 por espesor y por Sds, y el Sds es un dato sísmico que acequia no tiene.',
+  adobeQuemadoUnMes: 'El código desaconseja el adobe quemado al aire libre «in climate zones with daily freeze-thaw cycles», y acá hay un mes que cruza el cero en los dos sentidos: {meses}.',
+  adobeQuemadoVariosMeses: 'El código desaconseja el adobe quemado al aire libre «in climate zones with daily freeze-thaw cycles», y acá hay {cuantos} meses que cruzan el cero en los dos sentidos: {meses}.',
+  zonaClimatica: 'Zona climática {codigo}.',
+  barreraDeVaporPorZona: 'En zona {codigo} el código pide barrera de vapor equivalente a clase III del lado interior del muro exterior, y sellar las penetraciones también por dentro. Es la única cláusula de estos códigos que se activa por zona climática.',
+  laErosionDejaDeSerTramite: 'Con un índice de lluvia batiente de {dri} m²/s (exposición {clase}) la cláusula de protección contra la erosión deja de ser un trámite. La salida que los códigos nombran es revestir, estabilizar, o las dos.',
+  laEstabilizacionLevantaLaExigencia: 'La estabilización es precisamente la que levanta la exigencia de recubrimiento: con la prueba de absorción pasada, el código no pide protección adicional aunque la exposición sea alta.',
+  laPajaConEstaExposicion: 'Con esta exposición, el revoque de arcilla pide terminación de cal y las superficies horizontales su pendiente de 8 %: las dos cláusulas son del propio apéndice.',
+  elAleroEsLaPieza: 'Lo que los códigos piden acá es proteger el muro del agua, y el alero es la pieza que lo hace. acequia lo dimensiona en el panel Solar, con el rumbo de la pared.',
+  laCotaDeInundacion: 'Ninguno de estos códigos admite la técnica por debajo de la cota de inundación de diseño, y acequia no tiene la mancha de inundación: el modelo de elevación no la trae.',
+  laNormaLocalProhibe: 'Estos códigos son de los Estados Unidos, que son los que publican estas técnicas con el método a la vista. La norma local manda, y la tierra cruda está prohibida lisa y llanamente en más de un código municipal: antes de proyectar, hay que preguntar.',
+} as const;
+
+/** Las veintiséis, para que un test pueda exigirlas todas alcanzables. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
+
+/**
+ * La que el bloque imprime aparte, siempre y sin condición: sigue exportada
+ * con su nombre porque la pantalla y los tests la nombran así.
+ */
+export const LA_NORMA_LOCAL_PROHIBE = AVISOS.laNormaLocalProhibe;
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // 1 · LA ZONA CLIMÁTICA DEL IECC, QUE ES LA VARIABLE QUE LOS CÓDIGOS USAN
@@ -216,7 +261,7 @@ export interface ZonaIECC {
   margen_al_limite: number;
   /** Nombre del régimen, para decirlo en castellano. */
   regimen:   string;
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -257,7 +302,7 @@ export function zonaIECC(meses: MesDato[], lat: number): ZonaIECC | null {
   const mesesSobre10 = T.filter(t => t > 10).length;
 
   const { hdd18, cdd10 } = gradosDia(meses);
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   // ── Zona térmica, primero: la letra de humedad se apoya en ella ──
   let zona: number;
@@ -282,30 +327,17 @@ export function zonaIECC(meses: MesDato[], lat: number): ZonaIECC | null {
 
   const margen = margenAlLimite(zona, hdd18, cdd10);
   if (margen < 300) {
-    advertencias.push(
-      `El predio queda a ${Math.round(margen)} grados-día del corte de zona, y los grados-día ` +
-      'de acá salen de las medias mensuales, que los subestiman. Con esa cercanía la zona es ' +
-      'una conjetura: dos zonas vecinas piden cosas distintas al fardo de paja.',
-    );
+    advertencias.push({ clave: AVISOS.cercaDelCorte, datos: { grados: Math.round(margen) } });
   }
-  advertencias.push(
-    'Los grados-día salen de las medias mensuales, que es lo que la app tiene. Ese método ' +
-    'subestima los dos —un mes con media de 18 °C aporta cero y en la realidad tiene noches de ' +
-    '10 °C—, y subestima más donde la amplitud térmica es grande, que es donde se construye con ' +
-    'tierra.',
-  );
+  advertencias.push({ clave: AVISOS.gradosDiaDeMedias });
   if (humedad === 'C' && !ZONAS_MARINAS_TABULADAS.includes(zona)) {
-    advertencias.push(
-      `El clima de acá cumple las cuatro condiciones de clima marino pero la zona térmica es ` +
-      `${zona}, y la tabla del código sólo lista 3C, 4C y 5C. Para «${zona}C» no hay ` +
-      'prescripciones escritas: la combinación existe en el clima y no en el código.',
-    );
+    advertencias.push({
+      clave: AVISOS.marinaSinTabla,
+      datos: { zona, codigo: `${zona}C` },
+    });
   }
   if (Tcold > -3 && Thot < 22 && mesesSobre10 >= 4 && !marina) {
-    advertencias.push(
-      'Este predio cumple las tres condiciones térmicas de una zona marina y no la cuarta, que ' +
-      'es la de verano seco. La zona marina no es una cuestión de estar cerca del mar.',
-    );
+    advertencias.push({ clave: AVISOS.casiMarina });
   }
 
   return {
@@ -371,7 +403,8 @@ export interface ComparacionAridez {
   arida_para_koppen: boolean;
   /** Si los dos sistemas no coinciden en este punto. */
   discrepan:       boolean;
-  explicacion:     string;
+  /** Tres oraciones enteras, una por caso: el motor no termina ninguna. */
+  explicacion:     Aviso;
 }
 
 /**
@@ -412,15 +445,9 @@ export function comparacionAridez(
   const aridaKoppen = precip_anual_mm < koppen;
   const discrepan = secaCodigo !== aridaKoppen;
 
-  const explicacion = discrepan
-    ? (secaCodigo
-        ? 'Köppen llama húmedo a este clima y el código de edificación lo llama seco: es la ' +
-          'franja de la lluvia de invierno. El que decide la barrera de vapor y el revoque es ' +
-          'el código.'
-        : 'Köppen llama árido a este clima y el código de edificación lo llama húmedo: es la ' +
-          'franja de la lluvia de verano. Lo que la app muestra como clima de estepa, el código ' +
-          'lo trata como zona húmeda.')
-    : 'Los dos sistemas coinciden en este punto.';
+  const explicacion: Aviso = { clave: discrepan
+    ? (secaCodigo ? AVISOS.koppenHumedoCodigoSeco : AVISOS.koppenAridoCodigoHumedo)
+    : AVISOS.losDosSistemasCoinciden };
 
   return {
     linea_codigo_mm:   Math.round(codigo),
@@ -460,7 +487,7 @@ export interface HieloDeshielo {
   hay_ciclo_diario: boolean;
   /** Cota superior de días con ciclo al año, si vienen los días de helada. */
   dias_cota_sup:    number | null;
-  advertencias:     string[];
+  advertencias:     Aviso[];
 }
 
 /**
@@ -484,7 +511,7 @@ export function hieloDeshielo(
 ): HieloDeshielo {
   const con: string[] = [];
   const congelados: string[] = [];
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   for (const m of meses) {
     if (!Number.isFinite(m.tmin_c) || !Number.isFinite(m.tmax_c)) continue;
@@ -493,24 +520,21 @@ export function hieloDeshielo(
   }
 
   if (con.length === 0 && meses.some(m => Number.isFinite(m.tmin_c) && m.tmin_c <= 3)) {
-    advertencias.push(
-      'Ningún mes tiene la mínima media bajo cero, pero hay meses con mínima media de 3 °C o ' +
-      'menos: con medias mensuales eso igual significa mañanas de helada. El indicio es débil ' +
-      'hacia este lado.',
-    );
+    advertencias.push({ clave: AVISOS.indicioDebil });
   }
-  if (congelados.length > 0) {
-    advertencias.push(
-      `En ${congelados.length} mes${congelados.length === 1 ? '' : 'es'} la máxima media tampoco ` +
-      'pasa de cero: ahí el muro queda congelado y no cicla, que es menos destructivo que ' +
-      'alternar. Esos meses no cuentan como ciclos.',
-    );
+  if (congelados.length === 1) {
+    advertencias.push({ clave: AVISOS.unMesCongelado });
+  } else if (congelados.length > 1) {
+    advertencias.push({
+      clave: AVISOS.variosMesesCongelados,
+      datos: { cuantos: congelados.length },
+    });
   }
   if (dias_helada_anio != null && dias_helada_anio > 0) {
-    advertencias.push(
-      `Los ${Math.round(dias_helada_anio)} días de helada al año que publica la serie son una ` +
-      'cota superior de los ciclos: un día de helada es un ciclo sólo si además deshiela.',
-    );
+    advertencias.push({
+      clave: AVISOS.diasDeHeladaCotaSuperior,
+      datos: { dias: Math.round(dias_helada_anio) },
+    });
   }
 
   return {
@@ -534,7 +558,7 @@ export interface LluviaBatiente {
   /** El índice, en m²/s: lluvia anual en metros por viento medio en m/s. */
   dri_m2s: number;
   clase:   ClaseLluviaBatiente;
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -565,12 +589,7 @@ export function indiceLluviaBatiente(
   return {
     dri_m2s: Math.round(dri * 100) / 100,
     clase,
-    advertencias: [
-      'El índice usa el viento medio anual y no el viento que acompaña a la lluvia. Lacy lo ' +
-      'plantea así a propósito: sirve para comparar lugares, no para calcular el agua que pega ' +
-      'en una pared. Y es un producto, así que poca lluvia con mucho viento da lo mismo que ' +
-      'mucha lluvia con aire quieto.',
-    ],
+    advertencias: [{ clave: AVISOS.elIndiceUsaElVientoMedio }],
   };
 }
 
@@ -740,10 +759,10 @@ export interface EvaluacionTecnica {
   tecnica:    Tecnica;
   veredicto:  Veredicto;
   /** La cláusula que decidió, con su fuente. */
-  decide:     string | null;
-  condiciones: string[];
+  decide:     Aviso | null;
+  condiciones: Aviso[];
   /** Lo que un código exige y acequia no puede verificar. */
-  pendientes: string[];
+  pendientes: Aviso[];
 }
 
 export interface Bioconstruccion {
@@ -752,7 +771,7 @@ export interface Bioconstruccion {
   hielo:       HieloDeshielo;
   lluvia:      LluviaBatiente | null;
   tecnicas:    EvaluacionTecnica[];
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -783,101 +802,94 @@ export function evaluarBioconstruccion(entrada: {
   const lluviaFuerte = lluvia != null && (lluvia.clase === 'alto' || lluvia.clase === 'severo');
 
   const tecnicas: EvaluacionTecnica[] = TECNICAS.map(t => {
-    const condiciones: string[] = [];
-    const pendientes: string[] = [];
+    const condiciones: Aviso[] = [];
+    const pendientes: Aviso[] = [];
     let veredicto: Veredicto = 'apta';
-    let decide: string | null = null;
+    let decide: Aviso | null = null;
 
     // ── El gate que acequia no puede evaluar ──
     if (t.sdc_max) {
-      pendientes.push(
-        `El código limita esta técnica a categoría de diseño sísmico ${t.sdc_max}, y acequia no ` +
-        'conoce la amenaza sísmica del punto: eso sale de un mapa nacional y lo tiene que ' +
-        'verificar quien firme el proyecto.',
-      );
+      pendientes.push({
+        clave: AVISOS.elCodigoLimitaLaCategoriaSismica,
+        datos: { sdc: t.sdc_max },
+      });
       veredicto = 'no_evaluable';
-      decide = `Categoría de diseño sísmico máxima ${t.sdc_max}, que acequia no puede calcular.`;
+      decide = { clave: AVISOS.categoriaSismicaMaxima, datos: { sdc: t.sdc_max } };
     }
     if (t.familia === 'tierra') {
-      pendientes.push(
-        'La altura admisible del muro sale de la tabla 1 por espesor y por Sds, y el Sds es un ' +
-        'dato sísmico que acequia no tiene.',
-      );
+      pendientes.push({ clave: AVISOS.laAlturaSaleDeLaTabla1 });
     }
 
     // ── El gate explícitamente climático ──
+    // Los meses van como **rótulos sueltos** y no unidos: «Jun, Jul» no es una
+    // entrada de catálogo ni puede serlo, y unir es una decisión de idioma.
     if (t.id === 'adobe_quemado' && hielo.hay_ciclo_diario) {
       veredicto = 'desaconsejada';
-      decide =
-        `El código desaconseja el adobe quemado al aire libre «in climate zones with daily ` +
-        `freeze-thaw cycles», y acá hay ${hielo.meses_con_ciclo.length} mes` +
-        `${hielo.meses_con_ciclo.length === 1 ? '' : 'es'} que cruzan el cero en los dos ` +
-        `sentidos: ${hielo.meses_con_ciclo.join(', ')}.`;
+      const meses = hielo.meses_con_ciclo;
+      decide = meses.length === 1
+        ? { clave: AVISOS.adobeQuemadoUnMes, rotulos: { meses } }
+        : {
+            clave: AVISOS.adobeQuemadoVariosMeses,
+            datos: { cuantos: meses.length },
+            rotulos: { meses },
+          };
     }
 
     // ── La zona del IECC ──
     if (t.id === 'fardo_de_paja' && zonaPideBarrera) {
       if (veredicto === 'apta') veredicto = 'con_condiciones';
-      decide = decide ?? `Zona climática ${zona.codigo}.`;
-      condiciones.push(
-        `En zona ${zona.codigo} el código pide barrera de vapor equivalente a clase III del lado ` +
-        'interior del muro exterior, y sellar las penetraciones también por dentro. Es la única ' +
-        'cláusula de estos códigos que se activa por zona climática.',
-      );
+      decide = decide ?? { clave: AVISOS.zonaClimatica, datos: { codigo: zona.codigo } };
+      condiciones.push({
+        clave: AVISOS.barreraDeVaporPorZona,
+        datos: { codigo: zona.codigo },
+      });
     }
 
     // ── La lluvia batiente ──
     if (lluviaFuerte && (t.id === 'adobe' || t.id === 'tapial' || t.id === 'cob')) {
       if (veredicto === 'apta') veredicto = 'con_condiciones';
-      condiciones.push(
-        `Con un índice de lluvia batiente de ${lluvia!.dri_m2s} m²/s (exposición ` +
-        `${lluvia!.clase}) la cláusula de protección contra la erosión deja de ser un trámite. ` +
-        'La salida que los códigos nombran es revestir, estabilizar, o las dos.',
-      );
+      condiciones.push({
+        clave: AVISOS.laErosionDejaDeSerTramite,
+        datos:   { dri: lluvia!.dri_m2s },
+        rotulos: { clase: lluvia!.clase },
+      });
     }
     if (lluviaFuerte && (t.id === 'adobe_estabilizado' || t.id === 'tapial_estabilizado')) {
-      condiciones.push(
-        'La estabilización es precisamente la que levanta la exigencia de recubrimiento: con la ' +
-        'prueba de absorción pasada, el código no pide protección adicional aunque la exposición ' +
-        'sea alta.',
-      );
+      condiciones.push({ clave: AVISOS.laEstabilizacionLevantaLaExigencia });
     }
     if (t.familia === 'paja' && lluviaFuerte) {
+      condiciones.push({ clave: AVISOS.laPajaConEstaExposicion });
       if (veredicto === 'apta') veredicto = 'con_condiciones';
-      condiciones.push(
-        'Con esta exposición, el revoque de arcilla pide terminación de cal y las superficies ' +
-        'horizontales su pendiente de 8 %: las dos cláusulas son del propio apéndice.',
-      );
     }
 
     // ── El alero, que acequia ya sabe dimensionar ──
     if (lluviaFuerte || t.familia === 'tierra') {
-      condiciones.push(
-        'Lo que los códigos piden acá es proteger el muro del agua, y el alero es la pieza que ' +
-        'lo hace. acequia lo dimensiona en el panel Solar, con el rumbo de la pared.',
-      );
+      condiciones.push({ clave: AVISOS.elAleroEsLaPieza });
     }
 
-    pendientes.push(
-      'Ninguno de estos códigos admite la técnica por debajo de la cota de inundación de diseño, ' +
-      'y acequia no tiene la mancha de inundación: el modelo de elevación no la trae.',
-    );
+    pendientes.push({ clave: AVISOS.laCotaDeInundacion });
 
     return { tecnica: t, veredicto, decide, condiciones, pendientes };
   });
 
-  const advertencias: string[] = [
+  const advertencias: Aviso[] = [
     ...zona.advertencias,
     ...hielo.advertencias,
     ...(lluvia?.advertencias ?? []),
-    LA_NORMA_LOCAL_PROHIBE,
+    { clave: AVISOS.laNormaLocalProhibe },
   ];
+  // Dos oraciones enteras y no una pegada: la explicación ya es un aviso
+  // propio, y antes salía concatenada adelante de los números.
   if (aridez.discrepan) {
-    advertencias.push(
-      `${aridez.explicacion} La línea del código está en ${aridez.linea_codigo_mm} mm de lluvia ` +
-      `anual y la de Köppen en ${aridez.linea_koppen_mm}: se separan ${aridez.brecha_mm} mm, y ` +
-      'este predio cae justo en medio.',
-    );
+    advertencias.push(aridez.explicacion);
+    advertencias.push({
+      clave: AVISOS.lasDosLineasSeSeparan,
+      datos: {
+        codigo: aridez.linea_codigo_mm,
+        koppen: aridez.linea_koppen_mm,
+        brecha: aridez.brecha_mm,
+      },
+    });
   }
 
   return { zona, aridez, hielo, lluvia, tecnicas, advertencias };

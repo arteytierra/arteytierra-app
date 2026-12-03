@@ -123,6 +123,7 @@ const TRADUCIDOS = [
   'components/ProduccionPanel.tsx',
   'components/RepresaCriteriosBloque.tsx',
   'components/ZonificacionGuiadaBloque.tsx',
+  'components/BioconstruccionBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -208,6 +209,14 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // Las seis frecuencias de visita de Mollison, con su cita textual y su
   // nota. Son la fuente única de «cada zona es una frecuencia, no un radio».
   { rel: 'lib/zonificacionGuiada.ts',    nombre: 'FRECUENCIA_ZONA' },
+  // 2d-12 · la bioconstrucción. `AVISOS` son plantillas, como las del balance
+  // y las del sol; `CHIP_VEREDICTO` y `LAS_CINCO` son tablas de rótulos. Los
+  // regímenes de humedad y las clases de exposición son una palabra en
+  // minúscula, que este guardia no puede ver: los nombra
+  // `tests/unit/clima/bioconstruccionIdioma.test.ts`.
+  { rel: 'lib/bioconstruccion.ts',       nombre: 'AVISOS' },
+  { rel: 'components/BioconstruccionBloque.tsx', nombre: 'CHIP_VEREDICTO' },
+  { rel: 'components/BioconstruccionBloque.tsx', nombre: 'LAS_CINCO' },
   // Lo que el motor del balance hídrico tiene para decir. `AVISOS` no es una
   // tabla de rótulos como las de arriba: son **plantillas** con marcas
   // `{asi}`, y el motor devuelve cuál usar y con qué valores en vez de

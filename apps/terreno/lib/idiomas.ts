@@ -101,9 +101,9 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  * de forma estática: viaja en el bundle de toda pantalla traducida, esté la
  * bandera prendida o no. Medido en el build: el chunk de cliente que lo lleva
  * pasó de **94 kB** en la 2d-2 a **112** en la 2d-3, **152** en la 2d-4,
- * **181** en la 2d-6, **210** en la 2d-8, **222** en la 2d-9 y **247 kB** en
- * la 2d-11 (246.563 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
- * `/mapa`, en castellano también. Partirlo por idioma dejó de ser una idea para más adelante, y la
+ * **181** en la 2d-6, **210** en la 2d-8, **222** en la 2d-9, **247** en la
+ * 2d-11 y **269 kB** en la 2d-12 (268.908 bytes, `chunks/3252-*.js`), y lo
+ * baja todo el que abre `/mapa`, en castellano también. Partirlo por idioma dejó de ser una idea para más adelante, y la
  * 2d-4 encontró una forma más barata que hacer `textos()` asíncrona: que un
  * componente de servidor le pase al proveedor el único catálogo que hace
  * falta como prop.
@@ -113,8 +113,8 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  * contexto del predio —con las fichas de ecorregión marcadas «ES», que es
  * contenido y no cáscara—, el embalse, el corte de pasto, el pastoreo
  * rotativo, la reserva de agua, la producción agropecuaria, los criterios
- * publicados de la represa y la zonificación guiada en portugués, y los
- * otros análisis en castellano.
+ * publicados de la represa, la zonificación guiada y la bioconstrucción en
+ * portugués, y los otros análisis en castellano.
  *
  * Los textos legales —`/terminos`, `/privacidad`, `/arrepentimiento`— **no se
  * traducen y no es un olvido**: son el contrato bajo la ley argentina

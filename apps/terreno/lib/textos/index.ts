@@ -106,8 +106,16 @@
  *   **citas** —las frecuencias de Mollison, textuales en inglés—, y un
  *   bloque indirecto que es una **función** de módulo y no una tabla.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 19.431
- * palabras en 99 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **La bioconstrucción** (fase 2d-12): las ocho técnicas de tierra cruda y
+ *   paja, las cinco variables a las que los códigos atan sus cláusulas y la
+ *   altura de muro que compra cada espesor. Acá el motor fue el cuarto en
+ *   pasar al contrato de `lib/aviso.ts`, con veintiséis plantillas, y dejó
+ *   dos plurales que antes se armaban pegando *la palabra* —`mes${'es'}`— y
+ *   siete rótulos de una palabra en minúscula que este guardia no puede ver.
+ *   Falta su tabla `TECNICAS`, que sale en la 2d-13.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 18.726
+ * palabras en 98 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)

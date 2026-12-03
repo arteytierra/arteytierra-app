@@ -1061,9 +1061,52 @@ una frase.
 El catálogo portugués quedó en **1.896 entradas, ~16.800 palabras, 270 kB**, y
 el chunk de cliente que lo lleva en **247 kB**.
 
-#### 2d-12 · Lo que falta de la fase 2
+#### 2d-12 · La bioconstrucción, y un motor que escribía oraciones · **hecho**
 
-**19.431 palabras en 99 archivos.** Es el trabajo que hace que prender la
+Las ocho técnicas de tierra cruda y paja que los códigos publican con el
+método a la vista, las cinco variables a las que atan sus cláusulas —dos de
+ellas las que acequia no puede calcular— y la tabla 1 de 14.7.4 NMAC, que
+dice cuánta altura de muro compra cada espesor cuando el sismo aprieta. Son
+96 entradas nuevas.
+
+**La rebanada es la cuarta aplicación del contrato de `lib/aviso.ts`, y la
+más grande hasta ahora.** `lib/bioconstruccion.ts` devolvía oraciones
+armadas con los números adentro —«En 12 meses la máxima media tampoco pasa
+de cero…»—, así que no había clave que buscar en el catálogo. Ahora declara
+sus **veintiséis** plantillas en una tabla y devuelve plantilla más valores;
+el borde las cierra con `traducirAviso`. El castellano no se movió ni una
+letra: los 41 tests del motor pasan sin tocar una sola expectativa de texto,
+sólo envueltas en `textoDeAviso`.
+
+**Y dos plurales que eran un pedazo pegado.** `${n} mes${n === 1 ? '' : 'es'}`
+armaba *la palabra* con una concatenación, que es un grado peor que partir la
+oración: la clave no existía escrita en ningún lado y el guardia no podía
+pedirla. Son dos oraciones enteras, y el test de idioma exige que las dos
+sean alcanzables.
+
+**Los meses van como rótulos sueltos.** «Abr, May, Jun» no es una entrada de
+catálogo ni puede serlo —las combinaciones de doce meses son 4.096—, así que
+el motor manda la lista y el borde traduce mes por mes y une él. Es la misma
+regla que dejó el alero en la 2d-3.
+
+**Siete rótulos que el guardia no puede ver**, nombrados en
+`tests/unit/clima/bioconstruccionIdioma.test.ts`: los tres regímenes de
+humedad (`húmeda`, `seca`, `marina`) y las cuatro clases de exposición
+(`resguardado`, `moderado`, `alto`, `severo`). Son una palabra en minúscula,
+que para el filtro de prosa del guardia es indistinguible de un `id`, y van
+adentro de una oración.
+
+**Lo que queda de esta pantalla es una tabla sola:** `TECNICAS`, con el
+nombre de cada técnica y los 33 límites que el código fija llueva o no. Los
+usos ya pasan por `t()`; falta el catálogo y la declaración. Sale en la
+2d-13.
+
+El catálogo portugués quedó en **1.999 entradas, ~17.800 palabras, 293 kB**,
+y el chunk de cliente que lo lleva en **269 kB**.
+
+#### 2d-13 · Lo que falta de la fase 2
+
+**18.726 palabras en 98 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1078,8 +1121,8 @@ segunda es la que respeta la regla de la casa (toda oración de pantalla
 escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
-Los renglones de arriba, ya con el medidor que ve:
-`BioconstruccionBloque.tsx` 705, `SwalesPanel.tsx` 701, `app/api/` 1.205. Y
+Los renglones de arriba, ya con el medidor que ve: `SwalesPanel.tsx` 701,
+`app/api/` 1.205. Y
 las libs que escriben texto de pantalla y no entran en la cuenta de la
 cáscara: `lib/saludCalculo.ts` 2.342 —el texto de cada observación, cuyo
 marco ya habla portugués— y `lib/planilla.ts` 2.025. Las dos son prosa de
@@ -1089,16 +1132,16 @@ motor y ya tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx`
 **Y una deuda que dejó de ser teórica, y en la 2d-4 dejó de ser chica.** El
 catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 **168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
-de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9 y los
-**270 kB** en la 2d-11 (270.383 bytes),
+de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
+2d-11 y los **293 kB** en la 2d-12 (293.329 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
-2d-9 y **247 kB** en la 2d-11 (246.563 bytes, `chunks/3252-*.js`), y lo baja
-todo el que abre `/mapa`, **también quien lee en castellano**. Partirlo por
-idioma con `import()` era «para cuando pase los 100 kB» y ya pasó ocho
-veces.
+2d-9, **247** en la 2d-11 y **269 kB** en la 2d-12 (268.908 bytes,
+`chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee
+en castellano**. Partirlo por idioma con `import()` era «para cuando pase los
+100 kB» y ya pasó nueve veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

@@ -3072,4 +3072,191 @@ export const pt: Catalogo = {
   // 'Fuentes' ya estaba desde la 2d-2, por lo mismo.
   '· La pérdida de suelo, el retiro ribereño y las exclusiones se delegan a *usle.ts* y *emplazamiento.ts*, con sus propias fuentes.':
     '· A perda de solo, a faixa de recuo ribeirinha e as exclusões são delegadas a *usle.ts* e *emplazamiento.ts*, com suas próprias fontes.',
+
+  // ─── 2d-12 · La bioconstrucción: ocho técnicas y cinco variables ─────────
+  //
+  // El bloque que lee los códigos que de verdad regulan la tierra cruda y la
+  // paja, y el motor que dejó de escribir oraciones para mandar plantillas.
+  //
+  // El vocabulario de obra brasileño: el tapial es **taipa de pilão**, el
+  // revoque **reboco**, el muro de una casa **parede** (y no «barramento»,
+  // que es el de la represa), el alero **beiral**, la lluvia batiente
+  // **chuva dirigida**, el espesor **espessura** y los grados-día
+  // **graus-dia**. «Desaconsejada» es **não recomendada**: el portugués no
+  // tiene el verbo en una palabra.
+  'Bioconstrucción: tierra y paja': 'Bioconstrução: terra e palha',
+  'La serie de este punto no trae los doce meses completos, y la zona climática del código no se arma con lo que haya: los grados-día son una suma anual y faltarían meses enteros.':
+    'A série deste ponto não traz os doze meses completos, e a zona climática do código não se monta com o que houver: os graus-dia são uma soma anual e faltariam meses inteiros.',
+  'zona {codigo}': 'zona {codigo}',
+  'Con este clima, de las ocho técnicas publicadas:':
+    'Com este clima, das oito técnicas publicadas:',
+  'admitidas sin condición climática': 'admitidas sem condição climática',
+  'sólo con condiciones': 'só com condições',
+  'desaconsejadas acá': 'não recomendadas aqui',
+  'Y una queda sin evaluar: su cláusula se ata a una variable que acequia no calcula, no a este clima.':
+    'E uma fica sem avaliar: sua cláusula se amarra a uma variável que o acequia não calcula, não a este clima.',
+  'Y {cuantas} quedan sin evaluar: su cláusula se ata a una variable que acequia no calcula, no a este clima.':
+    'E {cuantas} ficam sem avaliar: sua cláusula se amarra a uma variável que o acequia não calcula, não a este clima.',
+  'Dos de las cinco variables que mandan acá no las calcula acequia.':
+    'Duas das cinco variáveis que mandam aqui o acequia não calcula.',
+  'Se leyeron los códigos que de verdad regulan estas técnicas y ninguno condiciona nada a una clase de Köppen —la de este predio es *{codigo}*—. Condicionan a estas cinco cosas:':
+    'Foram lidos os códigos que de verdade regulam estas técnicas e nenhum condiciona nada a uma classe de Köppen —a desta propriedade é *{codigo}*—. Condicionam a estas cinco coisas:',
+  'Se leyeron los códigos que de verdad regulan estas técnicas y ninguno condiciona nada a una clase de Köppen. Condicionan a estas cinco cosas:':
+    'Foram lidos os códigos que de verdade regulam estas técnicas e nenhum condiciona nada a uma classe de Köppen. Condicionam a estas cinco coisas:',
+  'Lo que decide:': 'O que decide:',
+  'Condiciones que se activan acá': 'Condições que se ativam aqui',
+  'Lo que el código fija, llueva o no': 'O que o código fixa, chova ou não',
+  'Lo que acequia no puede verificar': 'O que o acequia não pode verificar',
+  'De dónde sale esto: zona {codigo}, aridez, hielo y lluvia batiente.':
+    'De onde sai isto: zona {codigo}, aridez, gelo e chuva dirigida.',
+  'ver': 'ver',
+  'Las cuatro cosas de acá abajo no son el resultado: son las entradas con las que las tablas del código habilitan o condicionan cada técnica. La zona *{codigo}* sola no dice si se puede construir de tierra; dice en qué fila de la tabla hay que mirar.':
+    'As quatro coisas aqui embaixo não são o resultado: são as entradas com as quais as tabelas do código habilitam ou condicionam cada técnica. A zona *{codigo}* sozinha não diz se se pode construir de terra; diz em que linha da tabela se deve olhar.',
+
+  // Las cuatro entradas del veredicto: la zona, la aridez, el hielo y la
+  // lluvia batiente.
+  'Zona climática del código': 'Zona climática do código',
+  'Calefacción': 'Aquecimento',
+  'K·día, base 18,3 °C': 'K·dia, base 18,3 °C',
+  'Refrigeración': 'Refrigeração',
+  'K·día, base 10 °C': 'K·dia, base 10 °C',
+  'Al corte': 'Até o corte',
+  'K·día de margen': 'K·dia de margem',
+  'Régimen {regimen}. El número es puramente térmico y la letra se le agrega: la definición de seca dice literalmente «not marine», así que es un orden y no tres pruebas en paralelo.':
+    'Regime {regimen}. O número é puramente térmico e a letra se lhe acrescenta: a definição de seca diz literalmente «not marine», então é uma ordem e não três provas em paralelo.',
+  'Y acá sale *{codigo}*, que el clima admite y la tabla del código no lista.':
+    'E aqui sai *{codigo}*, que o clima admite e a tabela do código não lista.',
+  'Köppen y el código no trazan la misma línea de aridez':
+    'Köppen e o código não traçam a mesma linha de aridez',
+  'Línea del código': 'Linha do código',
+  'Línea de Köppen': 'Linha de Köppen',
+  'la misma línea, exactamente': 'a mesma linha, exatamente',
+  '{mm} mm de diferencia': '{mm} mm de diferença',
+  'Con {mm} mm al año y {grados} °C de media, las dos líneas caen así.':
+    'Com {mm} mm por ano e {grados} °C de média, as duas linhas caem assim.',
+  'Ciclos de hielo y deshielo': 'Ciclos de gelo e degelo',
+  '*{cuantos}* mes cruza el cero en los dos sentidos: *{meses}*. Es el único gate explícitamente climático de estos códigos, y el que desaconseja el adobe quemado al aire libre.':
+    '*{cuantos}* mês cruza o zero nos dois sentidos: *{meses}*. É o único gate explicitamente climático destes códigos, e o que não recomenda o adobe queimado ao ar livre.',
+  '*{cuantos}* meses cruzan el cero en los dos sentidos: *{meses}*. Es el único gate explícitamente climático de estos códigos, y el que desaconseja el adobe quemado al aire libre.':
+    '*{cuantos}* meses cruzam o zero nos dois sentidos: *{meses}*. É o único gate explicitamente climático destes códigos, e o que não recomenda o adobe queimado ao ar livre.',
+  'Ningún mes cruza el cero en los dos sentidos con las medias mensuales. Eso levanta el gate del adobe quemado, con la reserva de que las medias de un mes esconden los días: un mes de media 2 °C tiene noches bajo cero.':
+    'Nenhum mês cruza o zero nos dois sentidos com as médias mensais. Isso levanta o gate do adobe queimado, com a reserva de que as médias de um mês escondem os dias: um mês de média 2 °C tem noites abaixo de zero.',
+  'Y en *{meses}* la máxima media tampoco pasa de cero: ahí el muro queda congelado y no cicla, que es menos destructivo que alternar.':
+    'E em *{meses}* a máxima média também não passa de zero: ali a parede fica congelada e não cicla, o que é menos destrutivo que alternar.',
+  'La serie diaria da *{dias}* días de helada al año: es una cota superior de los ciclos, porque un día de helada es un ciclo sólo si además deshiela.':
+    'A série diária dá *{dias}* dias de geada no ano: é uma cota superior dos ciclos, porque um dia de geada é um ciclo só se além disso degelar.',
+  'Lluvia batiente (índice de Lacy)': 'Chuva dirigida (índice de Lacy)',
+  'exposición {clase}': 'exposição {clase}',
+  'Es un *producto* de lluvia por viento: {mm} mm con {viento} m/s. Poca lluvia con mucho viento da lo mismo que mucha lluvia con aire quieto, así que «acá llueve poco» no alcanza como argumento. Cortes en 3 · 7 · 11.':
+    'É um *produto* de chuva por vento: {mm} mm com {viento} m/s. Pouca chuva com muito vento dá o mesmo que muita chuva com ar parado, então «aqui chove pouco» não basta como argumento. Cortes em 3 · 7 · 11.',
+  'Esta serie no trae viento medio anual, y el índice es el producto de la lluvia por el viento: sin uno de los dos factores no hay índice. No se rellena con un viento típico.':
+    'Esta série não traz vento médio anual, e o índice é o produto da chuva pelo vento: sem um dos dois fatores não há índice. Não se preenche com um vento típico.',
+
+  // La tabla 1 de 14.7.4 NMAC: la altura de muro por espesor y por sismo.
+  'El espesor compra tolerancia sísmica': 'A espessura compra tolerância sísmica',
+  'Espesor': 'Espessura',
+  'Sds': 'Sds',
+  'Altura admisible': 'Altura admissível',
+  'Tabla 1 de 14.7.4 NMAC, para hasta dos pisos, vivienda uni o bifamiliar y sitio sísmico clase D1. No se extrapola: fuera de los seis espesores y los seis valores de Sds publicados devuelve vacío.':
+    'Tabela 1 de 14.7.4 NMAC, para até dois pavimentos, habitação uni ou bifamiliar e sítio sísmico classe D1. Não se extrapola: fora das seis espessuras e dos seis valores de Sds publicados devolve vazio.',
+  'Del Sds más bajo al más alto, un muro de {espesor}″ pierde *{pct} %* de altura admisible —o sea, nada: el muro grueso no es prolijidad, es lo que mantiene la altura cuando el sismo aprieta—.':
+    'Do Sds mais baixo ao mais alto, uma parede de {espesor}″ perde *{pct} %* de altura admissível —ou seja, nada: a parede grossa não é esmero, é o que mantém a altura quando o sismo aperta—.',
+  'Del Sds más bajo al más alto, un muro de {espesor}″ pierde *{pct} %* de altura admisible.':
+    'Do Sds mais baixo ao mais alto, uma parede de {espesor}″ perde *{pct} %* de altura admissível.',
+  'El Sds es un dato del mapa sísmico nacional y acequia no lo tiene: el selector sirve para leer la tabla, no para decir en qué fila cae este predio.':
+    'O Sds é um dado do mapa sísmico nacional e o acequia não o tem: o seletor serve para ler a tabela, não para dizer em que linha cai esta propriedade.',
+
+  // Por qué estos números.
+  '*Los cortes están en SI y son exactos.* Las zonas del IECC se publican en °F·día y acá se usan en K·día: son exactamente cinco novenos de los valores imperiales (5.400 °F·d = 3.000 K·d). No hay redondeo de por medio.':
+    '*Os cortes estão em SI e são exatos.* As zonas do IECC se publicam em °F·dia e aqui se usam em K·dia: são exatamente cinco nonos dos valores imperiais (5.400 °F·d = 3.000 K·d). Não há arredondamento de permeio.',
+  '*Las dos líneas de aridez, con aritmética y no con ejemplos.* El código define seca como P < 20·T + 140 mm. Köppen define árido como P < 20·T + 280 si llueve en verano, 20·T si llueve en invierno y 20·T + 140 si está repartida. Así que son *la misma línea* con lluvia repartida y se separan *exactamente 140 mm* cuando es estacional, con el signo dado por la estación en que llueve.':
+    '*As duas linhas de aridez, com aritmética e não com exemplos.* O código define seca como P < 20·T + 140 mm. Köppen define árido como P < 20·T + 280 se chove no verão, 20·T se chove no inverno e 20·T + 140 se está repartida. Então são *a mesma linha* com chuva repartida e se separam *exatamente 140 mm* quando é estacional, com o sinal dado pela estação em que chove.',
+  '*Las medias mensuales subestiman los grados-día,* y más donde la amplitud térmica es grande, que es justamente el desierto, que es justamente donde se construye con tierra. Por eso el bloque publica el margen al corte: cerca del límite, la zona es una conjetura.':
+    '*As médias mensais subestimam os graus-dia,* e mais onde a amplitude térmica é grande, que é justamente o deserto, que é justamente onde se constrói com terra. Por isso o bloco publica a margem até o corte: perto do limite, a zona é uma conjetura.',
+  '*Una zona que el clima admite y la tabla no lista.* La definición de clima marino son cuatro condiciones climáticas y no trae tope de zona.':
+    '*Uma zona que o clima admite e a tabela não lista.* A definição de clima marinho são quatro condições climáticas e não traz teto de zona.',
+  'Así que puede salir *{codigo}*: el código sólo tabula 3C, 4C y 5C, y para esta combinación no hay prescripciones escritas.':
+    'Então pode sair *{codigo}*: o código só tabula 3C, 4C e 5C, e para esta combinação não há prescrições escritas.',
+
+  // Los cuatro veredictos y las cinco variables, que son tablas de módulo.
+  'Admitida': 'Admitida',
+  'Con condiciones': 'Com condições',
+  'Desaconsejada': 'Não recomendada',
+  'No evaluable acá': 'Não avaliável aqui',
+  'Zona climática del IECC': 'Zona climática do IECC',
+  'sale de los grados-día de la serie mensual': 'sai dos graus-dia da série mensal',
+  'salen de las mínimas y máximas medias de cada mes':
+    'saem das mínimas e máximas médias de cada mês',
+  'Exposición a la lluvia batiente': 'Exposição à chuva dirigida',
+  'es lluvia anual por viento medio, y los dos están':
+    'é chuva anual por vento médio, e os dois estão',
+  'Categoría de diseño sísmico': 'Categoria de projeto sísmico',
+  'sale de un mapa nacional de amenaza sísmica que acequia no tiene':
+    'sai de um mapa nacional de ameaça sísmica que o acequia não tem',
+  'Zona inundable de diseño': 'Zona inundável de projeto',
+  'el modelo de elevación no trae la mancha de inundación':
+    'o modelo de elevação não traz a mancha de inundação',
+
+  // Los rótulos que el guardia no puede ver: una palabra en minúscula es
+  // indistinguible de un `id` para su filtro de prosa, y éstos van adentro de
+  // una oración. Los nombra `tests/unit/clima/bioconstruccionIdioma.test.ts`.
+  'húmeda': 'úmida',
+  'seca': 'seca',
+  'marina': 'marinha',
+  'resguardado': 'abrigado',
+  'moderado': 'moderado',
+  'alto': 'alto',
+  'severo': 'severo',
+
+  // Las veintiséis oraciones del motor, que ahora manda plantilla y valores.
+  'El predio queda a {grados} grados-día del corte de zona, y los grados-día de acá salen de las medias mensuales, que los subestiman. Con esa cercanía la zona es una conjetura: dos zonas vecinas piden cosas distintas al fardo de paja.':
+    'A propriedade fica a {grados} graus-dia do corte de zona, e os graus-dia daqui saem das médias mensais, que os subestimam. Com essa proximidade a zona é uma conjetura: duas zonas vizinhas pedem coisas diferentes ao fardo de palha.',
+  'Los grados-día salen de las medias mensuales, que es lo que la app tiene. Ese método subestima los dos —un mes con media de 18 °C aporta cero y en la realidad tiene noches de 10 °C—, y subestima más donde la amplitud térmica es grande, que es donde se construye con tierra.':
+    'Os graus-dia saem das médias mensais, que é o que o app tem. Esse método subestima os dois —um mês com média de 18 °C aporta zero e na realidade tem noites de 10 °C—, e subestima mais onde a amplitude térmica é grande, que é onde se constrói com terra.',
+  'El clima de acá cumple las cuatro condiciones de clima marino pero la zona térmica es {zona}, y la tabla del código sólo lista 3C, 4C y 5C. Para «{codigo}» no hay prescripciones escritas: la combinación existe en el clima y no en el código.':
+    'O clima daqui cumpre as quatro condições de clima marinho mas a zona térmica é {zona}, e a tabela do código só lista 3C, 4C e 5C. Para «{codigo}» não há prescrições escritas: a combinação existe no clima e não no código.',
+  'Este predio cumple las tres condiciones térmicas de una zona marina y no la cuarta, que es la de verano seco. La zona marina no es una cuestión de estar cerca del mar.':
+    'Esta propriedade cumpre as três condições térmicas de uma zona marinha e não a quarta, que é a de verão seco. A zona marinha não é uma questão de estar perto do mar.',
+  'Köppen llama húmedo a este clima y el código de edificación lo llama seco: es la franja de la lluvia de invierno. El que decide la barrera de vapor y el revoque es el código.':
+    'Köppen chama úmido a este clima e o código de edificação o chama seco: é a faixa da chuva de inverno. Quem decide a barreira de vapor e o reboco é o código.',
+  'Köppen llama árido a este clima y el código de edificación lo llama húmedo: es la franja de la lluvia de verano. Lo que la app muestra como clima de estepa, el código lo trata como zona húmeda.':
+    'Köppen chama árido a este clima e o código de edificação o chama úmido: é a faixa da chuva de verão. O que o app mostra como clima de estepe, o código trata como zona úmida.',
+  'Los dos sistemas coinciden en este punto.': 'Os dois sistemas coincidem neste ponto.',
+  'La línea del código está en {codigo} mm de lluvia anual y la de Köppen en {koppen}: se separan {brecha} mm, y este predio cae justo en medio.':
+    'A linha do código está em {codigo} mm de chuva anual e a de Köppen em {koppen}: separam-se {brecha} mm, e esta propriedade cai justo no meio.',
+  'Ningún mes tiene la mínima media bajo cero, pero hay meses con mínima media de 3 °C o menos: con medias mensuales eso igual significa mañanas de helada. El indicio es débil hacia este lado.':
+    'Nenhum mês tem a mínima média abaixo de zero, mas há meses com mínima média de 3 °C ou menos: com médias mensais isso igual significa manhãs de geada. O indício é débil para este lado.',
+  'En un mes la máxima media tampoco pasa de cero: ahí el muro queda congelado y no cicla, que es menos destructivo que alternar. Ese mes no cuenta como ciclo.':
+    'Em um mês a máxima média também não passa de zero: ali a parede fica congelada e não cicla, o que é menos destrutivo que alternar. Esse mês não conta como ciclo.',
+  'En {cuantos} meses la máxima media tampoco pasa de cero: ahí el muro queda congelado y no cicla, que es menos destructivo que alternar. Esos meses no cuentan como ciclos.':
+    'Em {cuantos} meses a máxima média também não passa de zero: ali a parede fica congelada e não cicla, o que é menos destrutivo que alternar. Esses meses não contam como ciclos.',
+  'Los {dias} días de helada al año que publica la serie son una cota superior de los ciclos: un día de helada es un ciclo sólo si además deshiela.':
+    'Os {dias} dias de geada no ano que a série publica são uma cota superior dos ciclos: um dia de geada é um ciclo só se além disso degelar.',
+  'El índice usa el viento medio anual y no el viento que acompaña a la lluvia. Lacy lo plantea así a propósito: sirve para comparar lugares, no para calcular el agua que pega en una pared. Y es un producto, así que poca lluvia con mucho viento da lo mismo que mucha lluvia con aire quieto.':
+    'O índice usa o vento médio anual e não o vento que acompanha a chuva. Lacy o propõe assim de propósito: serve para comparar lugares, não para calcular a água que bate numa parede. E é um produto, então pouca chuva com muito vento dá o mesmo que muita chuva com ar parado.',
+  'Categoría de diseño sísmico máxima {sdc}, que acequia no puede calcular.':
+    'Categoria de projeto sísmico máxima {sdc}, que o acequia não pode calcular.',
+  'El código limita esta técnica a categoría de diseño sísmico {sdc}, y acequia no conoce la amenaza sísmica del punto: eso sale de un mapa nacional y lo tiene que verificar quien firme el proyecto.':
+    'O código limita esta técnica a categoria de projeto sísmico {sdc}, e o acequia não conhece a ameaça sísmica do ponto: isso sai de um mapa nacional e quem assina o projeto tem que verificar.',
+  'La altura admisible del muro sale de la tabla 1 por espesor y por Sds, y el Sds es un dato sísmico que acequia no tiene.':
+    'A altura admissível da parede sai da tabela 1 por espessura e por Sds, e o Sds é um dado sísmico que o acequia não tem.',
+  'El código desaconseja el adobe quemado al aire libre «in climate zones with daily freeze-thaw cycles», y acá hay un mes que cruza el cero en los dos sentidos: {meses}.':
+    'O código não recomenda o adobe queimado ao ar livre «in climate zones with daily freeze-thaw cycles», e aqui há um mês que cruza o zero nos dois sentidos: {meses}.',
+  'El código desaconseja el adobe quemado al aire libre «in climate zones with daily freeze-thaw cycles», y acá hay {cuantos} meses que cruzan el cero en los dos sentidos: {meses}.':
+    'O código não recomenda o adobe queimado ao ar livre «in climate zones with daily freeze-thaw cycles», e aqui há {cuantos} meses que cruzam o zero nos dois sentidos: {meses}.',
+  'Zona climática {codigo}.': 'Zona climática {codigo}.',
+  'En zona {codigo} el código pide barrera de vapor equivalente a clase III del lado interior del muro exterior, y sellar las penetraciones también por dentro. Es la única cláusula de estos códigos que se activa por zona climática.':
+    'Na zona {codigo} o código pede barreira de vapor equivalente à classe III do lado interior da parede exterior, e selar as penetrações também por dentro. É a única cláusula destes códigos que se ativa por zona climática.',
+  'Con un índice de lluvia batiente de {dri} m²/s (exposición {clase}) la cláusula de protección contra la erosión deja de ser un trámite. La salida que los códigos nombran es revestir, estabilizar, o las dos.':
+    'Com um índice de chuva dirigida de {dri} m²/s (exposição {clase}) a cláusula de proteção contra a erosão deixa de ser um trâmite. A saída que os códigos nomeiam é revestir, estabilizar, ou as duas.',
+  'La estabilización es precisamente la que levanta la exigencia de recubrimiento: con la prueba de absorción pasada, el código no pide protección adicional aunque la exposición sea alta.':
+    'A estabilização é precisamente a que levanta a exigência de revestimento: com a prova de absorção passada, o código não pede proteção adicional mesmo que a exposição seja alta.',
+  'Con esta exposición, el revoque de arcilla pide terminación de cal y las superficies horizontales su pendiente de 8 %: las dos cláusulas son del propio apéndice.':
+    'Com esta exposição, o reboco de argila pede acabamento de cal e as superfícies horizontais seu declive de 8 %: as duas cláusulas são do próprio apêndice.',
+  'Lo que los códigos piden acá es proteger el muro del agua, y el alero es la pieza que lo hace. acequia lo dimensiona en el panel Solar, con el rumbo de la pared.':
+    'O que os códigos pedem aqui é proteger a parede da água, e o beiral é a peça que o faz. O acequia o dimensiona no painel Solar, com o rumo da parede.',
+  'Ninguno de estos códigos admite la técnica por debajo de la cota de inundación de diseño, y acequia no tiene la mancha de inundación: el modelo de elevación no la trae.':
+    'Nenhum destes códigos admite a técnica abaixo da cota de inundação de projeto, e o acequia não tem a mancha de inundação: o modelo de elevação não a traz.',
+  'Estos códigos son de los Estados Unidos, que son los que publican estas técnicas con el método a la vista. La norma local manda, y la tierra cruda está prohibida lisa y llanamente en más de un código municipal: antes de proyectar, hay que preguntar.':
+    'Estes códigos são dos Estados Unidos, que são os que publicam estas técnicas com o método à vista. A norma local manda, e a terra crua está proibida lisa e claramente em mais de um código municipal: antes de projetar, é preciso perguntar.',
 };
