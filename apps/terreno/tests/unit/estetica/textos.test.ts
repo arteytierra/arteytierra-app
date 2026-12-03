@@ -116,6 +116,7 @@ const TRADUCIDOS = [
   // contenido se tocan en la misma pantalla: acá se tradujo el marco y quedó
   // marcado lo que sigue en castellano. Ver el encabezado del archivo.
   'components/ContextoPanel.tsx',
+  'components/CutFillPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -312,6 +313,10 @@ const IGUALES_A_PROPOSITO = new Set([
   // pantalla: el día que haya inglés hay que decidir qué dice ahí, y una
   // entrada ausente no obliga a decidir nada.
   'População indígena · Censo 2022 · Brasil',
+  // 2d-5 · el embalse. El `title` del chip de cada lado: «Lado», «largo» y
+  // «cota mínima» se escriben igual en portugués, y lo único que queda es el
+  // separador. Está en el catálogo igual: el día que haya inglés, cambia.
+  'Lado {n} · {largo} m · cota mínima {cota} m',
 ]);
 
 /**
@@ -355,6 +360,15 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   'Camellón — cauce empastado de salida',
   'Alcantarilla / tubo',
   'Terreno sin nombre',
+  // El nombre del concepto con el que `CutFillPanel` busca su precio por
+  // defecto en `CONCEPTOS_SUGERIDOS`. Es una clave de búsqueda: traducirla
+  // haría que el precio por defecto deje de encontrarse y el panel arranque
+  // en el fallback, sin que nada avise.
+  'Movimiento de suelo (represa)',
+  // El título del manual del que sale la curva de consumo de agua del
+  // ganado. Es una cita: el nombre de una publicación no se traduce, porque
+  // quien la vaya a buscar la busca por ese nombre.
+  'Nutrient Requirements of Beef Cattle',
 
   // 5 · Constantes de módulo que se traducen donde se dibujan, igual que los
   // bloques declarados arriba, pero que no son un bloque recortable: una es

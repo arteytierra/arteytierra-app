@@ -65,8 +65,15 @@
  *   traducir —nombres propios, citas y contenido pendiente— y por qué sólo
  *   una lleva marca están en el encabezado de `components/ContextoPanel.tsx`.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 25.923
- * palabras en 101 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **El embalse** (fase 2d-5): cuánta agua guarda y cuánta tierra hay que
+ *   mover —los cuatro pasos, las seis partidas de obra del muro, el
+ *   replanteo, la cuenca de aporte desde el cierre, el balance anual y el
+ *   agua del rodeo que bebe de ahí—. Es el panel más largo de la app
+ *   después del informe, y el que dejó claro que en este repo `t` es un
+ *   nombre tomado: tenía tres variables locales que lo tapaban.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 24.389
+ * palabras en 100 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)

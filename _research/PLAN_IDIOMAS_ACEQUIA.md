@@ -879,14 +879,51 @@ El catálogo portugués quedó en **1.290 entradas, ~9.200 palabras, 168 kB**,
 sobre 40 archivos y 42 bloques de constantes. Ocho defectos inyectados uno por
 uno, los ocho acusados.
 
-#### 2d-5 · Lo que falta de la fase 2
+#### 2d-5 · El embalse · **hecho**
 
-**25.923 palabras en 101 archivos.** Es el trabajo que hace que prender la
+Cuánta agua guarda y cuánta tierra hay que mover: los cuatro pasos del
+embalse, las seis partidas de obra del muro, el replanteo con el que se pasa
+el plano al suelo, la cuenca de aporte desde el cierre, el balance anual y el
+agua del rodeo que bebe de ahí. Es el panel más largo de la app después del
+informe.
+
+**Tres `t` más que tapaban al traductor**, la misma forma que el de Guatemala
+de la 2d-4: dos acumuladores de `reduce` y el índice de un `map`. Ninguno da
+error —el `t` local es otra cosa y la oración de adentro deja de poder
+traducirse en silencio—, así que ya van cuatro en dos rebanadas y conviene
+leerlo como un patrón y no como un accidente: en este repo `t` es un nombre
+tomado.
+
+**Y tres sub-componentes del mismo archivo que escriben sus propias
+oraciones** —la sección del balance, el talud explicado y el agua del
+rodeo—: cada uno pide el traductor donde lo necesita. Los que reciben el
+rótulo por prop —`Stat`, `Partida`, `ParamRow`, `Paso`— no lo piden: el
+rótulo llega traducido y traducirlo dos veces no es inocuo, porque la segunda
+busca una clave que ya no existe.
+
+**Lo que se arregló y era una oración partida en pedazos**: el `title` del
+chip de cada lado (un literal de plantilla con otro anidado adentro), el aviso
+del perfil con huecos (dos pedazos opcionales pegados, cuatro combinaciones y
+ninguna escrita entera), el factor del espejo sobre la ETP, las dos caras del
+talud, el consumo por temperatura y el caudal de pico. Catorce oraciones
+reescritas enteras, y por eso la cáscara subió ochenta y tres palabras.
+
+**Lo que no se traduce, y no es un olvido:** «Movimiento de suelo (represa)»
+es la clave con la que el panel busca su precio en `CONCEPTOS_SUGERIDOS`
+—traducirla haría que el precio por defecto deje de encontrarse, sin que nada
+avise—, y el título del manual del NRC es una cita: quien lo vaya a buscar lo
+busca por ese nombre.
+
+El catálogo portugués quedó en **1.433 entradas, ~10.800 palabras, 185 kB**.
+
+#### 2d-6 · Lo que falta de la fase 2
+
+**24.389 palabras en 100 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
 Los renglones de arriba, ya con el medidor que ve:
-`CutFillPanel.tsx` 1.534, `CorteDeForrajeBloque.tsx` 1.118,
+`CorteDeForrajeBloque.tsx` 1.118,
 `PastoreoPanel.tsx` 980, `ReservaPredioPanel.tsx` 937, `ProduccionPanel.tsx`
 835, `RepresaCriteriosBloque.tsx` 782, `ZonificacionGuiadaBloque.tsx` 758,
 `BioconstruccionBloque.tsx` 705, `SwalesPanel.tsx` 701, `app/api/` 1.205. Y

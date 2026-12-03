@@ -2018,4 +2018,208 @@ export const pt: Catalogo = {
     'As seções marcadas com «ES» seguem em castelhano: a tradução das fichas do território está em curso.',
   'Este contenido todavía está en castellano: la traducción de las fichas del territorio está en curso.':
     'Este conteúdo ainda está em castelhano: a tradução das fichas do território está em curso.',
+  // ── 2d-5 · El embalse: cuánta agua guarda y cuánta tierra hay que mover ──
+  //
+  // El panel más largo de la app después del informe. Tiene cuatro pasos, seis
+  // partidas de obra, el replanteo del muro, la cuenca de aporte, el balance
+  // anual y el agua del rodeo que bebe de ahí.
+  //
+  // Lo que no está acá: «Movimiento de suelo (represa)», que es la clave con
+  // la que el panel busca su precio en `CONCEPTOS_SUGERIDOS`, y el título del
+  // manual del NRC, que es una cita. Los dos están declarados en el guardia.
+  'El lado elegido no cae sobre datos de elevación.':
+    'O lado escolhido não cai sobre dados de elevação.',
+  'La cuenca puede estar incompleta: la divisoria llega al límite del área analizada.':
+    'A bacia pode estar incompleta: o divisor de águas chega ao limite da área analisada.',
+  'No se pudo delinear la cuenca desde ese muro. Probá con otro lado.':
+    'Não foi possível delinear a bacia a partir desse barramento. Tente outro lado.',
+  'Error al calcular la cuenca. Reintentá.': 'Erro ao calcular a bacia. Tente de novo.',
+  'Elegí un polígono cerrado.': 'Escolha um polígono fechado.',
+  'Elegí de qué lado va el muro (paso 3).': 'Escolha de que lado vai o barramento (passo 3).',
+  'No se pudo obtener la elevación del terreno.': 'Não foi possível obter a elevação do terreno.',
+  'El polígono no contiene suficientes datos de elevación.':
+    'O polígono não contém dados de elevação suficientes.',
+  'Error al calcular el embalse.': 'Erro ao calcular o reservatório.',
+
+  // Los cuatro pasos.
+  'Calcular el embalse': 'Calcular o reservatório',
+  'Cuánta agua guarda y cuánta tierra hay que mover: integra la elevación bajo el pelo de agua y dimensiona el muro.':
+    'Quanta água guarda e quanta terra há que mover: integra a elevação sob a lâmina de água e dimensiona o barramento.',
+  'Poné el espejo de agua en el mapa': 'Coloque o espelho de água no mapa',
+  'Dibujar espejo de agua': 'Desenhar espelho de água',
+  'Los sitios sugeridos dejan un pin donde iría el muro: dibujá el espejo alrededor de ese pin, siguiendo las curvas de nivel.':
+    'Os locais sugeridos deixam um alfinete onde iria o barramento: desenhe o espelho em volta desse alfinete, seguindo as curvas de nível.',
+  'Elegí cuál es': 'Escolha qual é',
+  'Todavía no hay ningún polígono ni zona sobre el mapa. Cuando dibujes uno, aparece acá.':
+    'Ainda não há nenhum polígono nem zona sobre o mapa. Quando você desenhar um, aparece aqui.',
+  'Elegí el polígono de la represa…': 'Escolha o polígono da barragem…',
+  'Elegí de qué lado va el muro': 'Escolha de que lado vai o barramento',
+  'Primero elegí el polígono del espejo (paso 2).': 'Primeiro escolha o polígono do espelho (passo 2).',
+  'Lado {n} · {largo} m · cota mínima {cota} m': 'Lado {n} · {largo} m · cota mínima {cota} m',
+  'Lado {n} · {largo} m': 'Lado {n} · {largo} m',
+  'Lado {n}': 'Lado {n}',
+  'Lado {n}:': 'Lado {n}:',
+  'el que más agua deja': 'o que deixa mais água',
+  'el más bajo': 'o mais baixo',
+  'Es el lado que vas a cerrar: el cuello de botella entre las laderas. Pasá el mouse por encima para verlo en el mapa.':
+    'É o lado que você vai fechar: o gargalo entre as encostas. Passe o mouse por cima para vê-lo no mapa.',
+  'Las cotas aparecen después de calcular, o si ya pasaste por Topografía.':
+    'As cotas aparecem depois de calcular, ou se você já passou por Topografia.',
+  '*m³/m³* es la relación de almacenamiento: agua embalsada sobre tierra movida, con el muro en los mínimos publicados y el vaso que encuentra el terreno. Es el mismo número que más abajo figura como «eficiencia del sitio», calculado antes de elegir. Por debajo de {umbral} el cierre se porta como una presa de ladera, que es la posición menos eficiente del paisaje.':
+    '*m³/m³* é a relação de armazenamento: água represada sobre terra movida, com o barramento nos mínimos publicados e o vaso que o terreno oferece. É o mesmo número que mais abaixo aparece como «eficiência do local», calculado antes de escolher. Abaixo de {umbral} o fechamento se comporta como uma barragem de encosta, que é a posição menos eficiente da paisagem.',
+  'Por qué algunos lados no sirven': 'Por que alguns lados não servem',
+  'Primero elegí el polígono del espejo (paso 2)': 'Primeiro escolha o polígono do espelho (passo 2)',
+  'Primero elegí el lado del muro (paso 3)': 'Primeiro escolha o lado do barramento (passo 3)',
+  'Calculando…': 'Calculando…',
+  'Calcular embalse': 'Calcular reservatório',
+  'Falta el espejo (paso 1).': 'Falta o espelho (passo 1).',
+  'Falta elegir el polígono (paso 2).': 'Falta escolher o polígono (passo 2).',
+  'Falta elegir el lado del muro (paso 3).': 'Falta escolher o lado do barramento (passo 3).',
+
+  // Las represas guardadas.
+  'Abrir': 'Abrir',
+  'Borrar': 'Apagar',
+  'Ordenadas por agua embalsada sobre tierra movida: la primera es la que mejor paga el movimiento de suelo, que no siempre es la más grande. Abrir una repone sus parámetros y la vuelve a calcular.':
+    'Ordenadas por água represada sobre terra movida: a primeira é a que melhor paga o movimento de solo, que não é sempre a maior. Abrir uma repõe os seus parâmetros e a calcula de novo.',
+
+  // El resultado del embalse.
+  'Nivel de agua': 'Nível de água',
+  'Mostrar el agua en': 'Mostrar a água em',
+  'Volumen agua': 'Volume de água',
+  'Área inundada': 'Área inundada',
+  'Prof. máxima': 'Prof. máxima',
+  'Prof. media': 'Prof. média',
+  'Lado {lado}, vértice {vertice}': 'Lado {lado}, vértice {vertice}',
+
+  // El muro.
+  'Muro / terraplén': 'Barramento / aterro',
+  'Aguada / tajamar': 'Aguada / tanque',
+  'Represa de ladera': 'Barragem de encosta',
+  'Alto máx. / medio': 'Altura máx. / média',
+  'Base máx. / media': 'Base máx. / média',
+  'Áng. interno': 'Âng. interno',
+  'Áng. externo': 'Âng. externo',
+  'Sección máx. / media': 'Seção máx. / média',
+  'Vol. terraplén': 'Vol. aterro',
+  'Movimiento de suelo, por partida': 'Movimento de solo, por item',
+  'Destape de la huella': 'Limpeza da área de apoio',
+  'Suelo vegetal retirado bajo el muro. No va adentro del terraplén: se pudre y deja huecos. Se acopia.':
+    'Solo vegetal retirado sob o barramento. Não vai dentro do aterro: apodrece e deixa vazios. Fica estocado.',
+  'Zanja de anclaje': 'Vala de ancoragem',
+  'Se excava bajo el eje hasta material firme, antes de empezar el muro.':
+    'Escava-se sob o eixo até material firme, antes de começar o barramento.',
+  'Relleno arcilloso de la zanja': 'Reenchimento argiloso da vala',
+  'Arcilla compactada en capas, para que el agua no se vaya por debajo del muro.':
+    'Argila compactada em camadas, para que a água não passe por baixo do barramento.',
+  'Núcleo impermeable': 'Núcleo impermeável',
+  'La tierra más profunda y arcillosa del préstamo, al centro de la contención.':
+    'A terra mais profunda e argilosa da área de empréstimo, ao centro da contenção.',
+  'Espaldones': 'Espaldas',
+  'La tierra de profundidad media hace el cuerpo de los dos taludes.':
+    'A terra de profundidade média faz o corpo dos dois taludes.',
+  'Revestimiento del talud externo': 'Revestimento do talude externo',
+  'El suelo vegetal del destape, devuelto sobre la cara de aguas abajo para que agarre pasto.':
+    'O solo vegetal da limpeza, devolvido sobre a face de jusante para que pegue capim.',
+  'Ancho de corona': 'Largura da crista',
+  'Largo del muro (m)': 'Comprimento do barramento (m)',
+  'Talud interno · lado del agua (H:1V)': 'Talude interno · lado da água (H:1V)',
+  'Talud externo · lado seco (H:1V)': 'Talude externo · lado seco (H:1V)',
+  'Taludes sugeridos {interno}:1 aguas arriba y {externo}:1 aguas abajo.':
+    'Taludes sugeridos {interno}:1 a montante e {externo}:1 a jusante.',
+  'Material según el suelo del sitio: {nota}': 'Material conforme o solo do local: {nota}',
+  'Sin dato de suelo cargado: se asume una mezcla areno-arcillosa. Cargá el suelo (pestaña Suelo) para afinarlo.':
+    'Sem dado de solo carregado: assume-se uma mistura areno-argilosa. Carregue o solo (aba Solo) para refinar.',
+  'Volver a la geometría que sugiere el criterio': 'Voltar à geometria que o critério sugere',
+  '{relacion} m³ de agua por m³ de tierra movida es la eficiencia de una presa de ladera, que es la posición menos eficiente del paisaje. Vale la pena probar otro emplazamiento antes que afinar este muro.':
+    '{relacion} m³ de água por m³ de terra movida é a eficiência de uma barragem de encosta, que é a posição menos eficiente da paisagem. Vale a pena tentar outra locação antes de refinar este barramento.',
+  'Balance de tierra': 'Balanço de terra',
+  'Compactado en obra': 'Compactado em obra',
+  'A excavar (banco)': 'A escavar (banco)',
+  'Agua que gana el vaso': 'Água que o vaso ganha',
+  'Baja el fondo': 'Baixa o fundo',
+
+  // El replanteo: el papel con el que se pasa el plano al suelo.
+  'Replanteo del muro': 'Locação do barramento',
+  'Esto no es el plano en forma de tabla: es el papel con el que se pasa el plano al suelo. Trae dónde va cada estaca del eje del coronamiento, qué mojón de referencia la gobierna y cuánto relleno hay que levantar en cada una, medido desde ese mojón. Las estacas de talud no están: salen de la sección y de la altura de cada estación, no de la progresiva.':
+    'Isto não é a planta em forma de tabela: é o papel com o qual se passa a planta para o chão. Traz onde vai cada estaca do eixo da crista, que marco de referência a governa e quanto aterro há que levantar em cada uma, medido desde esse marco. As estacas de talude não estão: saem da seção e da altura de cada estação, não da progressiva.',
+  'El perfil del terreno bajo el eje tenía {huecos} de {muestras} muestras sin dato en el modelo de elevación, y alguna en un extremo del eje. Se rellenaron por interpolación para que el perfil siga alineado con el eje, pero donde el hueco toca un estribo la cota de ese estribo es supuesta.':
+    'O perfil do terreno sob o eixo tinha {huecos} de {muestras} amostras sem dado no modelo de elevação, e alguma num extremo do eixo. Foram preenchidas por interpolação para que o perfil siga alinhado com o eixo, mas onde o vazio toca um encontro a cota desse encontro é suposta.',
+  'El perfil del terreno bajo el eje tenía {huecos} de {muestras} muestras sin dato en el modelo de elevación. Se rellenaron por interpolación para que el perfil siga alineado con el eje.':
+    'O perfil do terreno sob o eixo tinha {huecos} de {muestras} amostras sem dado no modelo de elevação. Foram preenchidas por interpolação para que o perfil siga alinhado com o eixo.',
+
+  // La cuenca de aporte desde el muro.
+  'Cuenca de aporte': 'Bacia de contribuição',
+  'Muro: *lado {n}*': 'Barramento: *lado {n}*',
+  '(el más bajo)': '(o mais baixo)',
+  'Delineando cuenca…': 'Delineando a bacia…',
+  'Calcular cuenca desde el muro': 'Calcular a bacia a partir do barramento',
+  'Área de cuenca': 'Área da bacia',
+  'Recorrido flujo': 'Percurso do fluxo',
+
+  // Guardar, y la pestaña que todavía no tiene embalse.
+  'Guardada como «{nombre}»': 'Salva como «{nombre}»',
+  'Guardar esta represa': 'Salvar esta barragem',
+  'Todavía no hay embalse calculado. Andá a *{pestana}*, dibujá el espejo de agua y calculalo: con eso se llena esta pestaña.':
+    'Ainda não há reservatório calculado. Vá a *{pestana}*, desenhe o espelho de água e calcule: com isso esta aba se preenche.',
+  'Cálculo de embalse': 'Cálculo de reservatório',
+
+  // El balance anual del embalse.
+  'Cobertura de la cuenca': 'Cobertura da bacia',
+  'Como el predio (falta Cobertura)': 'Como a propriedade (falta Cobertura)',
+  'Como el predio (satélite)': 'Como a propriedade (satélite)',
+  'Cuenca aporte (ha)': 'Bacia de contribuição (ha)',
+  'Coef. escorrentía': 'Coef. de escoamento',
+  'Infiltr. (mm/día)': 'Infiltr. (mm/dia)',
+  'Hacienda que bebe de acá': 'Rebanho que bebe daqui',
+  'Es el mismo rodeo que usa Producción: lo que cambies acá se ve allá, y al revés.':
+    'É o mesmo rebanho que Produção usa: o que você mudar aqui se vê lá, e ao contrário.',
+  'Aguanta todo el año': 'Aguenta todo o ano',
+  'No cubre la demanda': 'Não cobre a demanda',
+  '{meses} mes(es) con déficit': '{meses} mês(es) com déficit',
+  'déficit': 'déficit',
+  'Aporte anual': 'Contribuição anual',
+  'Demanda anual': 'Demanda anual',
+  'Evaporación anual': 'Evaporação anual',
+  'Infiltración anual': 'Infiltração anual',
+  'Derrame anual': 'Vertimento anual',
+  'Demanda mensual': 'Demanda mensal',
+  'coeficiente de escorrentía': 'coeficiente de escoamento',
+  'varía entre *0,65* mientras el agua se calienta y *1,25* cuando devuelve el calor, porque un embalse hondo en clima templado guarda la radiación de una estación para la otra.':
+    'varia entre *0,65* enquanto a água se aquece e *1,25* quando devolve o calor, porque um reservatório fundo em clima temperado guarda a radiação de uma estação para a outra.',
+  'acá es *{factor}* todo el año.': 'aqui é *{factor}* todo o ano.',
+
+  // El talud explicado.
+  '¿Qué es un talud «H:1V»?': 'O que é um talude «H:1V»?',
+  'Metros horizontales por cada metro vertical.': 'Metros horizontais por cada metro vertical.',
+  'Interno · {talud}:1': 'Interno · {talud}:1',
+  'lado del agua': 'lado da água',
+  'ocupa {ancho} m de ancho con {alto} m de alto':
+    'ocupa {ancho} m de largura com {alto} m de altura',
+  'Externo · {talud}:1': 'Externo · {talud}:1',
+  'lado seco': 'lado seco',
+  'El interno va siempre más tendido. Está saturado, le pega el oleaje y la condición que lo hace deslizar es el *vaciado rápido*: cuando la represa baja de golpe, el agua que quedó adentro del terraplén empuja hacia afuera y ya no está la del vaso sosteniéndola. Parar ese talud para ahorrar tierra es donde se rompen los muros.':
+    'O interno vai sempre mais deitado. Está saturado, as ondas batem nele e a condição que o faz deslizar é o *rebaixamento rápido*: quando a barragem baixa de repente, a água que ficou dentro do aterro empurra para fora e já não está a do vaso a sustentá-la. Levantar esse talude para economizar terra é onde os barramentos se rompem.',
+
+  // El agua del rodeo que bebe de la represa.
+  'El agua de esta hacienda': 'A água deste rebanho',
+  'Mes de más calor ({mes})': 'Mês de mais calor ({mes})',
+  'Mes de menos': 'Mês de menos',
+  'El consumo sale de la *temperatura media de cada mes* y no de un litraje fijo por cabeza: entre el mes más fresco y el más caluroso hay *{diferencia}* de diferencia. A {grados} °C este rodeo toma {litros} L por día.':
+    'O consumo sai da *temperatura média de cada mês* e não de uma litragem fixa por cabeça: entre o mês mais fresco e o mais quente há *{diferencia}* de diferença. A {grados} °C este rebanho toma {litros} L por dia.',
+  'Sin clima cargado el consumo queda en el valor declarado de cada categoría, igual todo el año. Calculá el clima del predio y pasa a salir de la temperatura de cada mes.':
+    'Sem clima carregado o consumo fica no valor declarado de cada categoria, igual todo o ano. Calcule o clima da propriedade e passa a sair da temperatura de cada mês.',
+  'Llegan al agua': 'Chegam à água',
+  'todo junto': 'tudo junto',
+  'de a poco': 'aos poucos',
+  'Beben a la vez': 'Bebem ao mesmo tempo',
+  'Caudal de pico': 'Vazão de pico',
+  'Es el caudal que elige el diámetro del caño y el tamaño del bebedero, y *no es el consumo diario dividido 24*: así daría {cuanto}. «De a poco» vale cuando hay agua en cada potrero y ningún animal camina más de {umbral} m hasta ella; si el bebedero es uno solo y lejos, llegan juntos y se pelean el acceso.':
+    'É a vazão que escolhe o diâmetro do tubo e o tamanho do bebedouro, e *não é o consumo diário dividido por 24*: assim daria {cuanto}. «Aos poucos» vale quando há água em cada piquete e nenhum animal caminha mais de {umbral} m até ela; se o bebedouro é um só e longe, chegam juntos e disputam o acesso.',
+  '{veces} veces menos': '{veces} vezes menos',
+  'mucho menos': 'muito menos',
+  'El mes más caluroso pasa los 32 °C, que es donde termina la tabla: arriba de ahí el valor queda acotado y puede quedar corto.':
+    'O mês mais quente passa dos 32 °C, que é onde a tabela termina: acima disso o valor fica limitado e pode ficar curto.',
+  'de dónde salen estos números': 'de onde saem estes números',
+  'Consumo:': 'Consumo:',
+  'Caudal y bebedero:': 'Vazão e bebedouro:',
 };
