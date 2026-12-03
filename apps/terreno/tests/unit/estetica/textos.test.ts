@@ -118,6 +118,7 @@ const TRADUCIDOS = [
   'components/ContextoPanel.tsx',
   'components/CutFillPanel.tsx',
   'components/CorteDeForrajeBloque.tsx',
+  'components/PastoreoPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -535,6 +536,12 @@ function pareceOracion(v: string, minimo = 2): boolean {
 function textoJsxDe(fuente: string): string[] {
   const out: string[] = [];
   for (const m of fuente.matchAll(/>((?:[^<>{}]|\{[^{}]*\})+)</gs)) {
+    // Un `=>` no cierra ninguna etiqueta. Una firma como
+    // `(l: Layout) => Promise<{ ok: boolean }>` deja un `> Promise<` que se
+    // lee igual que el texto entre dos etiquetas, y desde que el mínimo es
+    // una palabra eso se acusa. El filtro de `=>` de más abajo no lo ve,
+    // porque la flecha queda a la izquierda del `>` y no adentro del texto.
+    if (m.index !== undefined && fuente[m.index - 1] === '=') continue;
     // Una llave que no cierra antes del `<` es el arranque de un condicional
     // —`… del lugar.{bioma.ecorregion && <>…`—: se corta ahí, porque si no el
     // filtro de `&&` de abajo descarta la oración entera que viene antes.

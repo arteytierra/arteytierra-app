@@ -34,6 +34,7 @@ import type { DatosSuelo } from '@/lib/suelos';
 import type { Mojon } from '@/lib/types';
 import { ElectrificadorBloque } from './ElectrificadorBloque';
 import { CorteDeForrajeBloque } from './CorteDeForrajeBloque';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface AreaSubdividible { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }
 
@@ -64,6 +65,8 @@ export function PastoreoPanel({
   parcelas = [], onCaminosAcceso, cobertura = null, inicial, onInputs,
   datosSuelo = null, onIrASuelo,
 }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   /**
    * La sugerencia de forraje, que acá siempre fue editable y nunca un dato.
    *
@@ -141,12 +144,12 @@ export function PastoreoPanel({
 
   // Las parcelas las dimensiona la temporada más lenta: el descanso más largo.
   const descansoLargo = useMemo(() => {
-    const porClima = calendario.length > 0 ? Math.max(...calendario.map(t => t.descanso_objetivo_d)) : 0;
+    const porClima = calendario.length > 0 ? Math.max(...calendario.map(c => c.descanso_objetivo_d)) : 0;
     return porClima > 0 ? porClima : Math.max(descansoObjetivo(tipo, false), descansoObjetivo(tipo, true));
   }, [calendario, tipo]);
 
   const descansoCorto = useMemo(() => {
-    const porClima = calendario.length > 0 ? Math.min(...calendario.map(t => t.descanso_objetivo_d)) : 0;
+    const porClima = calendario.length > 0 ? Math.min(...calendario.map(c => c.descanso_objetivo_d)) : 0;
     return porClima > 0 ? porClima : Math.min(descansoObjetivo(tipo, false), descansoObjetivo(tipo, true));
   }, [calendario, tipo]);
 
@@ -176,21 +179,21 @@ export function PastoreoPanel({
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-        Pastoreo rotativo
+        {t('Pastoreo rotativo')}
       </p>
 
       {/* ── Lo primero, porque es lo que dice la literatura ── */}
       <p className="text-[10px] text-ink-700/60 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2 border border-bone-200">
-        Antes de gastar en alambre: los estudios de pastizal de larga duración encontraron que
-        <b> acertarle a la carga rinde más que rotar</b>. La rotación resuelve otras cosas —el parejo
-        del pastoreo y la calidad de la dieta— pero si hay plata para una sola, va a ajustar la carga.
-        Eso se hace en <span className="text-moss-700">Producción → Ganadería</span>.
+        {tr('Antes de gastar en alambre: los estudios de pastizal de larga duración encontraron que *acertarle a la carga rinde más que rotar*. La rotación resuelve otras cosas —el parejo del pastoreo y la calidad de la dieta— pero si hay plata para una sola, va a ajustar la carga.',
+          undefined, texto => <b>{texto}</b>)}{' '}
+        {tr('Eso se hace en *{donde}*.', { donde: t('Producción → Ganadería') },
+          texto => <span className="text-moss-700">{texto}</span>)}
       </p>
 
       {/* ── Qué pastura es ── */}
       <div className="bg-white rounded-xl border border-bone-200 p-2.5 space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[10px] font-semibold text-ink-700">Qué pastura tenés</p>
+          <p className="text-[10px] font-semibold text-ink-700">{t('Qué pastura tenés')}</p>
           <div className="flex rounded-md overflow-hidden border border-bone-200">
             {([['templada', 'templada'], ['tropical', 'tropical'], ['leguminosa', 'leguminosa']] as const).map(([v, rotulo]) => (
               <button key={v} onClick={() => { autoLlenar.current = false; setTipo(v); }}
@@ -203,10 +206,8 @@ export function PastoreoPanel({
           </div>
         </div>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
-          Es la decisión que más mueve de esta pestaña, porque <b>las templadas y las tropicales
-          piden lo contrario</b>: la templada necesita más descanso con calor —se frena— y la
-          tropical menos, porque el calor es cuando crece. Un calendario copiado de un campo con
-          una y aplicado a la otra queda exactamente al revés.
+          {tr('Es la decisión que más mueve de esta pestaña, porque *las templadas y las tropicales piden lo contrario*: la templada necesita más descanso con calor —se frena— y la tropical menos, porque el calor es cuando crece. Un calendario copiado de un campo con una y aplicado a la otra queda exactamente al revés.',
+            undefined, texto => <b>{texto}</b>)}
         </p>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
           Vos tenés: {pastura(tipo).ejemplos}. Descanso de {pastura(tipo).fresco_d[0]}
@@ -217,10 +218,11 @@ export function PastoreoPanel({
         {diag && (
           <div className="border-t border-bone-100 pt-1.5 space-y-0.5">
             <p className="text-[9px] text-moss-700 leading-relaxed">
-              Por el clima de este punto, acequia sugiere <b>{diag.sugerencia}</b>:
-              de los {diag.meses_crecimiento} meses con lluvia suficiente para crecer,
-              {' '}{diag.meses_c4} llegan a los 22 °C a los que las gramíneas tropicales le ganan a
-              las templadas.
+              {tr('Por el clima de este punto, acequia sugiere *{pastura}*: de los {meses} meses con lluvia suficiente para crecer, {calurosos} llegan a los 22 °C a los que las gramíneas tropicales le ganan a las templadas.', {
+                pastura:   diag.sugerencia,
+                meses:     diag.meses_crecimiento,
+                calurosos: diag.meses_c4,
+              }, texto => <b>{texto}</b>)}
             </p>
             {diag.cautelas.map((c, i) => (
               <p key={i} className="text-[9px] text-clay-700/80 leading-relaxed flex gap-1">
@@ -233,14 +235,14 @@ export function PastoreoPanel({
 
       {/* Parámetros */}
       <div className="bg-white rounded-xl border border-bone-200 p-3 grid grid-cols-2 gap-2.5">
-        <Campo label="Superficie de pastoreo (ha)"><Num v={area} set={n => { autoLlenar.current = false; setArea(n); }} step={1} /></Campo>
+        <Campo label={t('Superficie de pastoreo (ha)')}><Num v={area} set={n => { autoLlenar.current = false; setArea(n); }} step={1} /></Campo>
         <Campo label="Animales"><Num v={animales} set={setAnimales} step={5} /></Campo>
-        <Campo label="Peso prom. (kg)"><Num v={peso} set={setPeso} step={20} /></Campo>
-        <Campo label="Consumo (% peso)"><Num v={consumo} set={setConsumo} step={0.1} /></Campo>
-        <Campo label="Forraje (kg MS/ha·año)"><Num v={forraje} set={n => { autoLlenar.current = false; setForraje(n); }} step={250} /></Campo>
-        <Campo label="Uso admisible (%)"><Num v={efic} set={n => { autoLlenar.current = false; setEfic(n); }} step={5} /></Campo>
-        <Campo label="Ocupación (días)"><Num v={ocup} set={setOcup} step={1} /></Campo>
-        <Campo label="Rodeos en la secuencia"><Num v={grupos} set={setGrupos} step={1} /></Campo>
+        <Campo label={t('Peso prom. (kg)')}><Num v={peso} set={setPeso} step={20} /></Campo>
+        <Campo label={t('Consumo (% peso)')}><Num v={consumo} set={setConsumo} step={0.1} /></Campo>
+        <Campo label={t('Forraje (kg MS/ha·año)')}><Num v={forraje} set={n => { autoLlenar.current = false; setForraje(n); }} step={250} /></Campo>
+        <Campo label={t('Uso admisible (%)')}><Num v={efic} set={n => { autoLlenar.current = false; setEfic(n); }} step={5} /></Campo>
+        <Campo label={t('Ocupación (días)')}><Num v={ocup} set={setOcup} step={1} /></Campo>
+        <Campo label={t('Rodeos en la secuencia')}><Num v={grupos} set={setGrupos} step={1} /></Campo>
       </div>
 
       {/* El forraje medido del propio campo, que es lo que reemplaza a la escalera */}
@@ -260,16 +262,17 @@ export function PastoreoPanel({
       )}
       {banda && (
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
-          El uso admisible del {eficSugerida} % sale de la banda «{banda.nombre.toLowerCase()}» de este
-          predio. La regla de cosechar la mitad vale, dice su propia fuente, sólo para pastizal húmedo
-          y de anuales.
+          {t('El uso admisible del {pct} % sale de la banda «{banda}» de este predio. La regla de cosechar la mitad vale, dice su propia fuente, sólo para pastizal húmedo y de anuales.', {
+            pct: eficSugerida, banda: banda.nombre.toLowerCase(),
+          })}
         </p>
       )}
       {!datosClima && (
         <p className="text-[10px] text-ink-700/55 flex gap-1.5">
           <TriangleAlert className="w-3.5 h-3.5 shrink-0 text-sun-500" />
-          Cargá el <button onClick={onIrAClima} className="underline text-moss-700">clima</button> para
-          que el descanso, el uso admisible y el tipo de pastura salgan de este punto. Mientras, editalos a mano.
+          {tr('Cargá el *clima* para que el descanso, el uso admisible y el tipo de pastura salgan de este punto. Mientras, editalos a mano.',
+            undefined,
+            texto => <button onClick={onIrAClima} className="underline text-moss-700">{texto}</button>)}
         </p>
       )}
 
@@ -277,40 +280,38 @@ export function PastoreoPanel({
         <>
           {/* Balance + carga */}
           <div className="grid grid-cols-2 gap-2">
-            <Stat label="Balance forrajero" value={`${res.balance_pct}%`} color={balColor}
+            <Stat label={t('Balance forrajero')} value={`${res.balance_pct}%`} color={balColor}
               sub={res.balance_pct >= 100 ? 'oferta cubre demanda' : 'sobrepastoreo'} />
-            <Stat label="Carga instantánea" value={`${res.carga_ins_ev_ha} EV/ha`} sub="en la parcela ocupada" />
+            <Stat label={t('Carga instantánea')} value={`${res.carga_ins_ev_ha} EV/ha`} sub="en la parcela ocupada" />
             <Stat label="Parcelas" value={String(res.n_potreros)} color="moss" sub={`descanso ${res.descanso_logrado_d} d`} />
-            <Stat label="Cada una" value={`${res.area_potrero_ha} ha`} sub={`${res.grilla.filas} × ${res.grilla.columnas}`} />
+            <Stat label={t('Cada una')} value={`${res.area_potrero_ha} ha`} sub={`${res.grilla.filas} × ${res.grilla.columnas}`} />
           </div>
 
           {/* ── El calendario ── */}
           {calendario.length > 0 && (
             <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-              <p className="text-xs font-medium text-ink-700">El año de esta pastura</p>
+              <p className="text-xs font-medium text-ink-700">{t('El año de esta pastura')}</p>
               <div className="grid grid-cols-4 gap-1.5 text-center">
-                {calendario.map(t => (
-                  <div key={t.nombre} className={`rounded-lg p-1.5 ${t.caluroso ? 'bg-sun-300/20' : 'bg-bone-50'}`}>
-                    <p className="text-[9px] text-ink-700/60">{t.nombre}</p>
-                    <p className="font-mono text-xs font-bold text-moss-700">{t.descanso_objetivo_d} d</p>
-                    <p className="text-[8px] text-ink-700/50">descanso</p>
-                    <p className={`text-[8px] mt-0.5 ${t.excede_rebrote ? 'text-clay-700 font-semibold' : 'text-ink-700/50'}`}>
-                      tope {t.tope_rebrote_d} d
+                {calendario.map(temporada => (
+                  <div key={temporada.nombre} className={`rounded-lg p-1.5 ${temporada.caluroso ? 'bg-sun-300/20' : 'bg-bone-50'}`}>
+                    {/* El nombre de la temporada sale de `lib/pastoreo.ts`. */}
+                    <p className="text-[9px] text-ink-700/60">{t(temporada.nombre)}</p>
+                    <p className="font-mono text-xs font-bold text-moss-700">{temporada.descanso_objetivo_d} d</p>
+                    <p className="text-[8px] text-ink-700/50">{t('descanso')}</p>
+                    <p className={`text-[8px] mt-0.5 ${temporada.excede_rebrote ? 'text-clay-700 font-semibold' : 'text-ink-700/50'}`}>
+                      {t('tope {dias} d', { dias: temporada.tope_rebrote_d })}
                     </p>
                   </div>
                 ))}
               </div>
               <p className="text-[9px] text-ink-700/55 leading-relaxed">
-                <b>Lo que nadie espera: el tope de días en la parcela es más corto cuando el pasto
-                crece más rápido.</b> En plena temporada de crecimiento la planta vuelve a tener hoja
-                a los cuatro días, y si el rodeo todavía está ahí se la come por segunda vez antes de
-                que haya rearmado nada. Eso —comerla corta y comerle el rebrote— es lo único que la
-                fuente llama forma segura de matar una pastura.
+                {tr('*Lo que nadie espera: el tope de días en la parcela es más corto cuando el pasto crece más rápido.* En plena temporada de crecimiento la planta vuelve a tener hoja a los cuatro días, y si el rodeo todavía está ahí se la come por segunda vez antes de que haya rearmado nada. Eso —comerla corta y comerle el rebrote— es lo único que la fuente llama forma segura de matar una pastura.',
+                  undefined, texto => <b>{texto}</b>)}
               </p>
               <p className="text-[9px] text-ink-700/50 leading-relaxed">
-                Las parcelas se dimensionan con el descanso más largo del año
-                ({descansoLargo} días), que es la temporada más lenta. Las temporadas en amarillo son
-                las que pasan los 22 °C.
+                {t('Las parcelas se dimensionan con el descanso más largo del año ({dias} días), que es la temporada más lenta. Las temporadas en amarillo son las que pasan los 22 °C.', {
+                  dias: descansoLargo,
+                })}
               </p>
             </div>
           )}
@@ -318,7 +319,7 @@ export function PastoreoPanel({
           {/* ── El menú ── */}
           {menu.length > 0 && (
             <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-              <p className="text-xs font-medium text-ink-700">El menú: todos cumplen, cuestan distinto</p>
+              <p className="text-xs font-medium text-ink-700">{t('El menú: todos cumplen, cuestan distinto')}</p>
               <div className="space-y-1">
                 {menu.map(m => (
                   <FilaManejo key={m.ocupacion_d} m={m} elegido={m.ocupacion_d === ocup}
@@ -326,10 +327,7 @@ export function PastoreoPanel({
                 ))}
               </div>
               <p className="text-[9px] text-ink-700/55 leading-relaxed">
-                No hay una opción correcta: todas dan el mismo descanso. Lo que cambia es cuánto
-                alambre, cuántos puntos de agua y cuántas veces al año hay que ir a abrir un portón.
-                Arriba del menú no hay nada: pasar el tope de rebrote no es una opción más agresiva,
-                es daño.
+                {t('No hay una opción correcta: todas dan el mismo descanso. Lo que cambia es cuánto alambre, cuántos puntos de agua y cuántas veces al año hay que ir a abrir un portón. Arriba del menú no hay nada: pasar el tope de rebrote no es una opción más agresiva, es daño.')}
               </p>
             </div>
           )}
@@ -337,14 +335,16 @@ export function PastoreoPanel({
           {/* ── Las etapas ── */}
           {etapas.length > 1 && (
             <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-              <p className="text-xs font-medium text-ink-700">No hace falta hacerlo todo de una</p>
+              <p className="text-xs font-medium text-ink-700">{t('No hace falta hacerlo todo de una')}</p>
               {etapas.map((e, i) => (
                 <div key={e.parcelas} className="flex items-start gap-2">
                   <span className="shrink-0 w-4 h-4 rounded-full bg-moss-700 text-bone-50 text-[8px] font-bold flex items-center justify-center mt-0.5">{i + 1}</span>
                   <div className="min-w-0">
                     <p className="text-[10px] text-ink-900">
-                      <b>{e.parcelas} parcelas</b> · descanso de {e.descanso_d} días ·
-                      {' '}{formatearNumero(e.alambre_m)} m de alambre
+                      {tr('*{parcelas} parcelas* · descanso de {dias} días · {alambre} m de alambre', {
+                        parcelas: e.parcelas, dias: e.descanso_d,
+                        alambre: formatearNumero(e.alambre_m),
+                      }, texto => <b>{texto}</b>)}
                     </p>
                     <p className="text-[9px] text-ink-700/55 leading-relaxed">{e.nota}</p>
                   </div>
@@ -356,29 +356,31 @@ export function PastoreoPanel({
           {/* ── El fusible del año seco ── */}
           {fusible && (
             <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-              <p className="text-xs font-medium text-ink-700">El fusible del año seco</p>
+              <p className="text-xs font-medium text-ink-700">{t('El fusible del año seco')}</p>
               {fusible.parcelas_sobrantes > 0 ? (
                 <p className="text-[10px] text-ink-700/70 leading-relaxed">
-                  En la temporada de crecimiento rápido la rotación sólo necesita
-                  {' '}<b>{fusible.parcelas_en_uso} de las {res.n_potreros} parcelas</b> para cubrir un
-                  descanso de {descansoCorto} días. Las otras {fusible.parcelas_sobrantes}
-                  {' '}—{formatearNumero(fusible.ha_sobrantes)} ha, un {fusible.pct_sobrante} %—
-                  no sobran: <b>ésas son el heno</b>, y vuelven a la rotación cuando el crecimiento
-                  cae. Es el mismo potrero cumpliendo dos funciones según la época.
+                  {tr('En la temporada de crecimiento rápido la rotación sólo necesita *{enUso} de las {total} parcelas* para cubrir un descanso de {dias} días. Las otras {sobrantes} —{ha} ha, un {pct} %— no sobran: *ésas son el heno*, y vuelven a la rotación cuando el crecimiento cae. Es el mismo potrero cumpliendo dos funciones según la época.', {
+                    enUso:     fusible.parcelas_en_uso,
+                    total:     res.n_potreros,
+                    dias:      descansoCorto,
+                    sobrantes: fusible.parcelas_sobrantes,
+                    ha:        formatearNumero(fusible.ha_sobrantes),
+                    pct:       fusible.pct_sobrante,
+                  }, texto => <b>{texto}</b>)}
                 </p>
               ) : (
                 <p className="text-[10px] text-clay-700 leading-relaxed">
-                  Con este manejo no sobra ninguna parcela ni en la temporada más rápida: no hay de
-                  dónde sacar heno ni con qué amortiguar un año seco. Es señal de carga ajustada.
+                  {t('Con este manejo no sobra ninguna parcela ni en la temporada más rápida: no hay de dónde sacar heno ni con qué amortiguar un año seco. Es señal de carga ajustada.')}
                 </p>
               )}
               <p className="text-[9px] text-ink-700/55 leading-relaxed">
-                La otra mitad del fusible no es superficie, es carga, y tiene números: el uso
-                conservador del forraje —{fusible.uso_conservador_pct} %— resigna del
-                {' '}{fusible.resigna_pct[0]} al {fusible.resigna_pct[1]} % de la ganancia en años
-                normales y devuelve del {fusible.gana_en_sequia_pct[0]} al
-                {' '}{fusible.gana_en_sequia_pct[1]} % más en una sequía severa. Se paga poco todos
-                los años y se cobra mucho el año que importa.
+                {t('La otra mitad del fusible no es superficie, es carga, y tiene números: el uso conservador del forraje —{uso} %— resigna del {resignaDesde} al {resignaHasta} % de la ganancia en años normales y devuelve del {ganaDesde} al {ganaHasta} % más en una sequía severa. Se paga poco todos los años y se cobra mucho el año que importa.', {
+                  uso:          fusible.uso_conservador_pct,
+                  resignaDesde: fusible.resigna_pct[0],
+                  resignaHasta: fusible.resigna_pct[1],
+                  ganaDesde:    fusible.gana_en_sequia_pct[0],
+                  ganaHasta:    fusible.gana_en_sequia_pct[1],
+                })}
               </p>
             </div>
           )}
@@ -386,12 +388,11 @@ export function PastoreoPanel({
           {/* ── Las alturas, que es lo único que se mide ── */}
           <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
             <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5">
-              <Ruler className="w-3 h-3" /> Con qué se mide de verdad
+              <Ruler className="w-3 h-3" /> {t('Con qué se mide de verdad')}
             </p>
             <p className="text-[10px] text-ink-700/70 leading-relaxed">
-              El descanso en días es una estimación; <b>la altura es una medición</b>. La fuente lo
-              pone en una frase: movelo según el pasto y no según el calendario. Entrá y salí con
-              estas alturas y el calendario se acomoda solo.
+              {tr('El descanso en días es una estimación; *la altura es una medición*. La fuente lo pone en una frase: movelo según el pasto y no según el calendario. Entrá y salí con estas alturas y el calendario se acomoda solo.',
+                undefined, texto => <b>{texto}</b>)}
             </p>
             <div className="space-y-0.5">
               {alturas.map(a => (
@@ -405,7 +406,7 @@ export function PastoreoPanel({
               ))}
             </div>
             <p className="text-[9px] text-ink-700/55 leading-relaxed">
-              La altura de salida es el fusible: comerla más abajo no ahorra superficie,
+              {t('La altura de salida es el fusible: comerla más abajo no ahorra superficie,')}
               <b> alarga el descanso</b>. En tu pastura dejá {remanente[0]}
               {remanente[1] !== remanente[0] ? ` a ${remanente[1]}` : ''} cm de hoja en pie.
             </p>
@@ -416,15 +417,12 @@ export function PastoreoPanel({
             <Stat label="Alambrado" value={`${formatearNumero(res.alambrado_m)} m`} sub="subdivisión" icon="fence" />
             <Stat label="Forma" value={`${res.grilla.relacion.toFixed(1)} : 1`}
               sub={res.grilla.relacion > RELACION_MAX ? 'pasa el tope' : 'largo / ancho'} icon="fence" />
-            <Stat label="Puntos de agua" value={String(res.bebederos)} sub={`radio ${AGUA_INTENSIVA_M} m`} icon="water" />
+            <Stat label={t('Puntos de agua')} value={String(res.bebederos)} sub={`radio ${AGUA_INTENSIVA_M} m`} icon="water" />
           </div>
           <p className="text-[9px] text-ink-700/50 leading-relaxed">
-            La grilla más cuadrada no es sólo prolija: gasta menos alambre y se pastorea más pareja.
-            Tanto que <b>dieciséis parcelas cuadradas pueden salir más baratas que doce en tiras</b> —un
-            cuadrado tiene menos perímetro que un rectángulo de la misma superficie—. El agua se cuenta
-            con un radio de {AGUA_INTENSIVA_M} m, que es el criterio del pastoreo manejado; los 1,6 km de
-            la pestaña Producción contestan otra pregunta —si la hectárea cuenta para la carga— y por eso
-            no se contradicen. Un bebedero en un cruce de alambres sirve a las cuatro parcelas que se tocan.
+            {tr('La grilla más cuadrada no es sólo prolija: gasta menos alambre y se pastorea más pareja. Tanto que *dieciséis parcelas cuadradas pueden salir más baratas que doce en tiras* —un cuadrado tiene menos perímetro que un rectángulo de la misma superficie—. El agua se cuenta con un radio de {radio} m, que es el criterio del pastoreo manejado; los 1,6 km de la pestaña Producción contestan otra pregunta —si la hectárea cuenta para la carga— y por eso no se contradicen. Un bebedero en un cruce de alambres sirve a las cuatro parcelas que se tocan.', {
+              radio: AGUA_INTENSIVA_M,
+            }, texto => <b>{texto}</b>)}
           </p>
 
           {/* El equipo que sostiene ese alambre: ver
@@ -436,12 +434,12 @@ export function PastoreoPanel({
             <div className="space-y-2">
               {parcelas.length > 0 && (
                 <label className="block">
-                  <span className="text-[10px] text-ink-700/60 block mb-0.5">Área a subdividir</span>
+                  <span className="text-[10px] text-ink-700/60 block mb-0.5">{t('Área a subdividir')}</span>
                   <select
                     value={areaSel}
                     onChange={e => setAreaSel(e.target.value)}
                     className="w-full text-[11px] rounded-lg border border-bone-200 px-2 py-1.5 bg-white cursor-pointer">
-                    <option value="predio">Todo el predio</option>
+                    <option value="predio">{t('Todo el predio')}</option>
                     {parcelas.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
                   </select>
                 </label>
@@ -459,7 +457,7 @@ export function PastoreoPanel({
                   }}
                   className="flex-1 flex items-center justify-center gap-1.5 text-[11px] font-medium bg-moss-700 text-bone-50 rounded-lg px-3 py-2 hover:bg-moss-800 transition-colors">
                   <Grid3x3 className="w-3.5 h-3.5" />
-                  {tieneDibujo ? 'Redibujar parcelas' : 'Dibujar parcelas en el mapa'}
+                  {tieneDibujo ? t('Redibujar parcelas') : t('Dibujar parcelas en el mapa')}
                 </button>
                 {tieneDibujo && (
                   <button
@@ -471,12 +469,11 @@ export function PastoreoPanel({
               </div>
 
               <p className="text-[9px] text-ink-700/50 leading-relaxed">
-                Divide {areaSel === 'predio' ? 'el predio' : 'la parcela elegida'} en {res.n_potreros}
-                {' '}parcelas de superficie parecida. <b>Y acá hay algo que el dibujo no puede hacer
-                todavía:</b> lo que conviene igualar no es la superficie sino la comida —la parcela de
-                bajo dulce tiene que llevar menos hectáreas que la de loma arenosa para dar lo mismo—.
-                Para repartir así hace falta producción de forraje por ambiente, que es el número que
-                a acequia le falta. El esquema es orientativo: corregí a ojo con lo que sabés de tu campo.
+                {areaSel === 'predio'
+                  ? t('Divide el predio en {parcelas} parcelas de superficie parecida.', { parcelas: res.n_potreros })
+                  : t('Divide la parcela elegida en {parcelas} parcelas de superficie parecida.', { parcelas: res.n_potreros })}{' '}
+                {tr('*Y acá hay algo que el dibujo no puede hacer todavía:* lo que conviene igualar no es la superficie sino la comida —la parcela de bajo dulce tiene que llevar menos hectáreas que la de loma arenosa para dar lo mismo—. Para repartir así hace falta producción de forraje por ambiente, que es el número que a acequia le falta. El esquema es orientativo: corregí a ojo con lo que sabés de tu campo.',
+                  undefined, texto => <b>{texto}</b>)}
               </p>
 
               {onCaminosAcceso && tieneDibujo && ultimoLayout && (
@@ -485,13 +482,13 @@ export function PastoreoPanel({
                     if (trazando) return;
                     setTrazando(true); setCaminosMsg(null);
                     try { setCaminosMsg(await onCaminosAcceso(ultimoLayout)); }
-                    catch { setCaminosMsg({ ok: false, msg: 'Error al trazar los caminos.' }); }
+                    catch { setCaminosMsg({ ok: false, msg: t('Error al trazar los caminos.') }); }
                     finally { setTrazando(false); }
                   }}
                   disabled={trazando}
                   className="w-full flex items-center justify-center gap-1.5 text-[11px] font-medium bg-orange-700 text-white rounded-lg px-3 py-2 hover:bg-orange-900 disabled:opacity-50 transition-colors">
                   {trazando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Route className="w-3.5 h-3.5" />}
-                  {trazando ? 'Trazando caminos…' : 'Trazar caminos de acceso (por lomas)'}
+                  {trazando ? t('Trazando caminos…') : t('Trazar caminos de acceso (por lomas)')}
                 </button>
               )}
               {caminosMsg && (
@@ -512,39 +509,34 @@ export function PastoreoPanel({
           </div>
 
           <details className="text-[9px]">
-            <summary className="cursor-pointer select-none text-ink-700/45 hover:text-ink-700/70">de dónde salen estos números</summary>
+            <summary className="cursor-pointer select-none text-ink-700/45 hover:text-ink-700/70">{t('de dónde salen estos números')}</summary>
             <div className="pt-1 space-y-1 text-ink-700/55 leading-relaxed">
               <p>
-                <b>Parcelas, descanso, tope de rebrote y alturas:</b> {FUENTE_A3529} De ahí sale la
+                <b>{t('Parcelas, descanso, tope de rebrote y alturas:')}</b> {FUENTE_A3529} De ahí sale la
                 cuenta —parcelas = descanso ÷ ocupación + rodeos en la secuencia—, los rangos de
                 descanso por tipo de pastura, los cuatro y diez días de rebrote, la tabla 7 de alturas
                 y la regla de igualar las parcelas por comida y no por superficie.
               </p>
               <p>
-                <b>El tope de {TOPE_CONDUCTA_D} días, la forma y el alambre:</b> {FUENTE_GERRISH} El
-                rodeo arma querencia a los tres días y la repite en las vueltas siguientes; la parcela
-                larga se come por el frente; el cuadrado gasta menos alambre.
+                <b>{t('El tope de {dias} días, la forma y el alambre:', { dias: TOPE_CONDUCTA_D })}</b> {FUENTE_GERRISH}{' '}
+                {t('El rodeo arma querencia a los tres días y la repite en las vueltas siguientes; la parcela larga se come por el frente; el cuadrado gasta menos alambre.')}
               </p>
               <p>
-                <b>El trazado y la distancia al agua:</b> {FUENTE_ILLINOIS} El agua a menos de 800 pies
-                y las parcelas lo más cuadradas posible, entre otros doce principios.
+                <b>{t('El trazado y la distancia al agua:')}</b> {FUENTE_ILLINOIS}{' '}
+                {t('El agua a menos de 800 pies y las parcelas lo más cuadradas posible, entre otros doce principios.')}
               </p>
               <p>
-                <b>Que la carga importa más que la rotación, y el fusible del año seco:</b>
+                <b>{t('Que la carga importa más que la rotación, y el fusible del año seco:')}</b>
                 {' '}{FUENTE_HOLECHEK_99}
               </p>
               <p>
-                <b>Qué pastura sugiere el clima:</b> {FUENTE_COLLATZ} Un mes favorece a las gramíneas
-                tropicales cuando su media llega a 22 °C y llueven 25 mm o más. El rango de validez
-                —y que la temperatura de cruce se mueve con el CO2 de la atmósfera— sale de
+                <b>{t('Qué pastura sugiere el clima:')}</b> {FUENTE_COLLATZ}{' '}
+                {t('Un mes favorece a las gramíneas tropicales cuando su media llega a 22 °C y llueven 25 mm o más. El rango de validez —y que la temperatura de cruce se mueve con el CO2 de la atmósfera— sale de')}
                 {' '}{FUENTE_FOX}
               </p>
               <p>
-                <b>Lo que falta y conviene saber:</b> la producción de forraje por hectárea es una
-                escalera por lluvia sin fuente, y multiplica el balance de arriba. Está marcada como
-                sugerencia editable por eso. El tope de ocupación interpolado entre los cuatro y los
-                diez días es un puente de acequia entre dos párrafos de A3529: lo publicado son los
-                extremos.
+                <b>{t('Lo que falta y conviene saber:')}</b>{' '}
+                {t('la producción de forraje por hectárea es una escalera por lluvia sin fuente, y multiplica el balance de arriba. Está marcada como sugerencia editable por eso. El tope de ocupación interpolado entre los cuatro y los diez días es un puente de acequia entre dos párrafos de A3529: lo publicado son los extremos.')}
               </p>
             </div>
           </details>
@@ -557,8 +549,9 @@ export function PastoreoPanel({
 // ─── Internos ─────────────────────────────────────────────────────────────────
 
 function FilaManejo({ m, elegido, onElegir }: { m: Manejo; elegido: boolean; onElegir: () => void }) {
+  const t = useTextos();
   const EXIGENCIA: Record<Manejo['exigencia'], string> = {
-    alta: 'todos los días', media: 'cada pocos días', baja: 'una vez por semana',
+    alta: t('todos los días'), media: t('cada pocos días'), baja: t('una vez por semana'),
   };
   return (
     <button onClick={onElegir}
@@ -567,7 +560,9 @@ function FilaManejo({ m, elegido, onElegir }: { m: Manejo; elegido: boolean; onE
       }`}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[10px] font-semibold text-ink-900">
-          {m.ocupacion_d} {m.ocupacion_d === 1 ? 'día' : 'días'} · {m.parcelas} parcelas
+          {m.ocupacion_d === 1
+            ? t('{dias} día · {parcelas} parcelas', { dias: m.ocupacion_d, parcelas: m.parcelas })
+            : t('{dias} días · {parcelas} parcelas', { dias: m.ocupacion_d, parcelas: m.parcelas })}
         </span>
         <span className="font-mono text-[9px] text-ink-700/60 shrink-0">
           {formatearNumero(m.ha_parcela)} ha · {formatearNumero(m.alambre_m)} m

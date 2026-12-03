@@ -41,6 +41,7 @@ import {
   type EscenarioRacha, type FuenteAgua, type ReservaSnapshot, type TipoFuente,
 } from '@/lib/reservaPredio';
 import { Cautela } from './Cautela';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   clima:     DatosClima | null;
@@ -67,6 +68,8 @@ const n0 = (x: number) => formatearNumero(Math.round(x));
 const n1 = (x: number) => formatearDecimales(Math.round(x * 10) / 10, 1);
 
 /** Los tipos agrupados, para que el selector no sea una lista de nueve. */
+// Los títulos se traducen donde se dibujan, igual que los nueve tipos: esta
+// tabla está declarada en el guardia como bloque indirecto.
 const GRUPOS: ReadonlyArray<{ titulo: string; tipos: readonly TipoFuente[] }> = [
   { titulo: 'Almacenaje al aire',  tipos: ['represa', 'tajamar', 'aguada'] },
   { titulo: 'Almacenaje cerrado',  tipos: ['cisterna', 'ecocisterna', 'tanque'] },
@@ -98,6 +101,8 @@ export function ReservaPredioPanel({
   clima, extremos, captacion, rodeo, riego, red, represas, aguadas,
   snapshotInicial, onSnapshot, onIrAClima, onIrACaptacion,
 }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const [fuentes, setFuentes] = useState<FuenteAgua[]>(() => snapshotInicial?.fuentes ?? []);
   const [escenario, setEscenario] = useState<EscenarioRacha>(() => snapshotInicial?.escenario ?? 'seco');
   const [abierta, setAbierta] = useState<string | null>(null);
@@ -160,10 +165,10 @@ export function ReservaPredioPanel({
         <div className="px-3 py-2 bg-water-800 flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <Droplets className="w-3.5 h-3.5 text-bone-200" />
-            <p className="text-[11px] font-bold text-bone-50 uppercase tracking-wide">¿Alcanza el agua?</p>
+            <p className="text-[11px] font-bold text-bone-50 uppercase tracking-wide">{t('¿Alcanza el agua?')}</p>
           </div>
           {racha && (
-            <p className="text-[9px] font-mono text-bone-300">racha de {racha.dias} días</p>
+            <p className="text-[9px] font-mono text-bone-300">{t('racha de {dias} días', { dias: racha.dias })}</p>
           )}
         </div>
 
@@ -175,19 +180,33 @@ export function ReservaPredioPanel({
                 : 'rounded-lg p-2.5 bg-clay-500/8 border border-clay-500/25'}>
                 <p className="text-[11px] font-semibold text-ink-700 leading-snug">
                   {v.aguanta
-                    ? <>La reserva aguanta los <b className="font-mono">{racha.dias} días</b> de racha seca{v.llegoAlTope ? ' y bastante más' : <> y da para <b className="font-mono">{v.dias} días</b></>}.</>
-                    : <>La reserva aguanta <b className="font-mono">{v.dias} {v.dias === 1 ? 'día' : 'días'}</b> y la racha seca de este predio es de <b className="font-mono">{racha.dias}</b>.</>}
+                    ? (v.llegoAlTope
+                      ? tr('La reserva aguanta los *{racha} días* de racha seca y bastante más.', {
+                        racha: racha.dias,
+                      }, texto => <b className="font-mono">{texto}</b>)
+                      : tr('La reserva aguanta los *{racha} días* de racha seca y da para *{dias} días*.', {
+                        racha: racha.dias, dias: v.dias,
+                      }, texto => <b className="font-mono">{texto}</b>))
+                    : (v.dias === 1
+                      ? tr('La reserva aguanta *1 día* y la racha seca de este predio es de *{racha}*.', {
+                        racha: racha.dias,
+                      }, texto => <b className="font-mono">{texto}</b>)
+                      : tr('La reserva aguanta *{dias} días* y la racha seca de este predio es de *{racha}*.', {
+                        dias: v.dias, racha: racha.dias,
+                      }, texto => <b className="font-mono">{texto}</b>))}
                 </p>
                 {!v.aguanta && (
                   <p className="text-[10px] text-clay-800 mt-0.5 leading-snug">
-                    Faltan {racha.dias - (v.dias ?? 0)} días de reserva. Eso se cubre con más volumen, con
-                    menos espejo por metro cúbico —un vaso más hondo pierde menos— o bajando la demanda del
-                    período seco.
+                    {t('Faltan {dias} días de reserva. Eso se cubre con más volumen, con menos espejo por metro cúbico —un vaso más hondo pierde menos— o bajando la demanda del período seco.', {
+                      dias: racha.dias - (v.dias ?? 0),
+                    })}
                   </p>
                 )}
                 {v.aguanta && v.queda_al_final_m3 != null && (
                   <p className="text-[10px] text-ink-700/65 mt-0.5 leading-snug">
-                    Al terminar la racha quedarían <b className="font-mono">{n1(v.queda_al_final_m3)} m³</b> útiles.
+                    {tr('Al terminar la racha quedarían *{m3} m³* útiles.', {
+                      m3: n1(v.queda_al_final_m3),
+                    }, texto => <b className="font-mono">{texto}</b>)}
                   </p>
                 )}
               </div>
@@ -196,19 +215,19 @@ export function ReservaPredioPanel({
               {v.perdida_dia1_m3 > 0 && (
                 <div className="mt-2 grid grid-cols-3 gap-2">
                   <div className="rounded-lg p-2 bg-bone-100 border border-bone-300">
-                    <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">Se consume</p>
+                    <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Se consume')}</p>
                     <p className="font-mono text-sm font-bold text-ink-700">{n1(r.demanda_m3_dia)}</p>
-                    <p className="text-[9px] text-ink-700/50">m³ el día pico</p>
+                    <p className="text-[9px] text-ink-700/50">{t('m³ el día pico')}</p>
                   </div>
                   <div className="rounded-lg p-2 bg-clay-500/8 border border-clay-500/20">
-                    <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">Se pierde</p>
+                    <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Se pierde')}</p>
                     <p className="font-mono text-sm font-bold text-clay-800">{n1(v.perdida_dia1_m3)}</p>
-                    <p className="text-[9px] text-ink-700/50">m³ el primer día</p>
+                    <p className="text-[9px] text-ink-700/50">{t('m³ el primer día')}</p>
                   </div>
                   <div className="rounded-lg p-2 bg-moss-500/8 border border-moss-500/20">
-                    <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">Entra firme</p>
+                    <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Entra firme')}</p>
                     <p className="font-mono text-sm font-bold text-moss-800">{n1(r.caudal_firme_m3_dia)}</p>
-                    <p className="text-[9px] text-ink-700/50">m³ por día</p>
+                    <p className="text-[9px] text-ink-700/50">{t('m³ por día')}</p>
                   </div>
                 </div>
               )}
@@ -217,31 +236,37 @@ export function ReservaPredioPanel({
                 <p className="text-[10px] text-clay-800 leading-snug mt-1.5 flex gap-1">
                   <TriangleAlert className="w-3 h-3 shrink-0 mt-px" />
                   <span>
-                    El espejo pierde más de lo que consume todo el predio. Acá la autonomía no se
-                    arregla gastando menos: se arregla tapando la reserva o haciéndola más honda.
+                    {t('El espejo pierde más de lo que consume todo el predio. Acá la autonomía no se arregla gastando menos: se arregla tapando la reserva o haciéndola más honda.')}
                   </span>
                 </p>
               )}
 
-              <Cautela claim="La autonomía no es el volumen dividido por el consumo.">
-                Dividir los <b className="font-mono">{n1(r.util_m3)} m³</b> útiles por los{' '}
-                <b className="font-mono">{n1(r.demanda_m3_dia)} m³</b> que se consumen por día daría{' '}
-                <b className="font-mono">{r.demanda_m3_dia > 0 ? n0(r.util_m3 / r.demanda_m3_dia) : '—'} días</b>,
-                y es optimista: deja afuera la evaporación del espejo y la infiltración del vaso, que
-                son superficie por lámina y no dependen de cuánta agua haya debajo. Con{' '}
-                <b className="font-mono">{n0(r.espejo_total_m2)} m²</b> de espejo al aire
-                {etp && <> y la ETP de {etp.mes}</>}, el primer día se van{' '}
-                <b className="font-mono">{n1(v.perdida_dia1_m3)} m³</b> sin que nadie abra una canilla. La
-                pérdida baja a medida que el espejo se encoge, y por eso la cuenta va día por día.
+              <Cautela claim={t('La autonomía no es el volumen dividido por el consumo.')}>
+                {tr('Dividir los *{util} m³* útiles por los *{demanda} m³* que se consumen por día daría *{ingenua} días*, y es optimista: deja afuera la evaporación del espejo y la infiltración del vaso, que son superficie por lámina y no dependen de cuánta agua haya debajo.', {
+                  util:    n1(r.util_m3),
+                  demanda: n1(r.demanda_m3_dia),
+                  ingenua: r.demanda_m3_dia > 0 ? n0(r.util_m3 / r.demanda_m3_dia) : '—',
+                }, texto => <b className="font-mono">{texto}</b>)}{' '}
+                {etp
+                  ? tr('Con *{espejo} m²* de espejo al aire y la ETP de {mes}, el primer día se van *{perdida} m³* sin que nadie abra una canilla.', {
+                    espejo: n0(r.espejo_total_m2), mes: etp.mes,
+                    perdida: n1(v.perdida_dia1_m3),
+                  }, texto => <b className="font-mono">{texto}</b>)
+                  : tr('Con *{espejo} m²* de espejo al aire, el primer día se van *{perdida} m³* sin que nadie abra una canilla.', {
+                    espejo: n0(r.espejo_total_m2), perdida: n1(v.perdida_dia1_m3),
+                  }, texto => <b className="font-mono">{texto}</b>)}{' '}
+                {t('La pérdida baja a medida que el espejo se encoge, y por eso la cuenta va día por día.')}
               </Cautela>
 
               {r.dias_por_el_orden != null && r.dias_por_el_orden !== 0 && (
-                <Cautela claim={`Gastar primero la reserva al aire da ${Math.abs(r.dias_por_el_orden)} ${Math.abs(r.dias_por_el_orden) === 1 ? 'día' : 'días'} más, con la misma agua.`}>
-                  El litro que queda en una represa abierta se evapora en parte; el que queda en una
-                  cisterna, no. Así que el orden de uso cambia el resultado sin cambiar el agua:
-                  gastando primero el espejo aguanta <b className="font-mono">{v.dias}</b> días y
-                  guardándolo para el final, <b className="font-mono">{r.gastandoCerrado.dias}</b>. La
-                  cuenta de arriba usa el orden que rinde más, así que supone que el manejo se hace así.
+                <Cautela claim={Math.abs(r.dias_por_el_orden) === 1
+                  ? t('Gastar primero la reserva al aire da 1 día más, con la misma agua.')
+                  : t('Gastar primero la reserva al aire da {dias} días más, con la misma agua.', {
+                    dias: Math.abs(r.dias_por_el_orden),
+                  })}>
+                  {tr('El litro que queda en una represa abierta se evapora en parte; el que queda en una cisterna, no. Así que el orden de uso cambia el resultado sin cambiar el agua: gastando primero el espejo aguanta *{abierto}* días y guardándolo para el final, *{cerrado}*. La cuenta de arriba usa el orden que rinde más, así que supone que el manejo se hace así.', {
+                    abierto: v.dias ?? '—', cerrado: r.gastandoCerrado.dias ?? '—',
+                  }, texto => <b className="font-mono">{texto}</b>)}
                 </Cautela>
               )}
 
@@ -251,18 +276,18 @@ export function ReservaPredioPanel({
                     onClick={() => setVerSerie(s => !s)}
                     className="text-[10px] text-water-600 hover:underline font-semibold"
                   >
-                    {verSerie ? 'Ocultar' : 'Ver'} el vaciado día por día
+                    {verSerie ? t('Ocultar el vaciado día por día') : t('Ver el vaciado día por día')}
                   </button>
                   {verSerie && (
                     <div className="overflow-x-auto mt-1 rounded-lg border border-bone-200">
                       <table className="w-full text-[9px]">
                         <thead className="bg-bone-100">
                           <tr className="text-ink-700/60 text-left">
-                            <th className="px-1.5 py-1 font-semibold">Día</th>
-                            <th className="px-1.5 py-1 font-semibold">Queda</th>
-                            <th className="px-1.5 py-1 font-semibold">Evap.</th>
-                            <th className="px-1.5 py-1 font-semibold">Infiltr.</th>
-                            <th className="px-1.5 py-1 font-semibold">Consumo</th>
+                            <th className="px-1.5 py-1 font-semibold">{t('Día')}</th>
+                            <th className="px-1.5 py-1 font-semibold">{t('Queda')}</th>
+                            <th className="px-1.5 py-1 font-semibold">{t('Evap.')}</th>
+                            <th className="px-1.5 py-1 font-semibold">{t('Infiltr.')}</th>
+                            <th className="px-1.5 py-1 font-semibold">{t('Consumo')}</th>
                           </tr>
                         </thead>
                         <tbody className="font-mono">
@@ -285,17 +310,17 @@ export function ReservaPredioPanel({
           ) : (
             <p className="text-[11px] text-ink-700/65 leading-snug">
               {fuentes.length === 0
-                ? 'Cargá abajo las fuentes de agua del predio —las represas que ya diseñaste, las cisternas, y las nacientes o pozos con su caudal— y acá aparece cuántos días aguantan la racha seca de este lugar.'
+                ? t('Cargá abajo las fuentes de agua del predio —las represas que ya diseñaste, las cisternas, y las nacientes o pozos con su caudal— y acá aparece cuántos días aguantan la racha seca de este lugar.')
                 : v.dias === null
-                  ? 'No hay demanda declarada ni pérdidas, así que la autonomía no es un número grande: es una pregunta sin plantear. Cargá los consumos en Captación.'
-                  : 'Falta la racha seca medida. Traé los extremos climáticos desde Clima.'}
+                  ? t('No hay demanda declarada ni pérdidas, así que la autonomía no es un número grande: es una pregunta sin plantear. Cargá los consumos en Captación.')
+                  : t('Falta la racha seca medida. Traé los extremos climáticos desde Clima.')}
             </p>
           )}
 
           {/* El período de diseño */}
           <div className="border-t border-bone-200 pt-2">
             <p className="text-[10px] font-semibold text-ink-700 mb-1">
-              ¿Contra qué racha seca se compara?
+              {t('¿Contra qué racha seca se compara?')}
             </p>
             <div className="flex flex-wrap gap-1">
               {(['tipico', 'seco', 'peor'] as const).map(k => {
@@ -330,18 +355,20 @@ export function ReservaPredioPanel({
           mejor quedan listados igual, con el motivo. */}
       <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
         <div className="px-3 py-2 bg-bone-100 border-b border-bone-200 flex items-center justify-between">
-          <p className="text-[11px] font-semibold text-ink-700">Lo que el predio consume</p>
+          <p className="text-[11px] font-semibold text-ink-700">{t('Lo que el predio consume')}</p>
           <p className="text-[9px] font-mono text-ink-700/55">
-            {n0(demanda.total_l_dia)} L/día · pico {n0(demanda.pico_l_dia)}
+            {t('{total} L/día · pico {pico}', {
+              total: n0(demanda.total_l_dia), pico: n0(demanda.pico_l_dia),
+            })}
           </p>
         </div>
 
         <div className="p-3 space-y-2">
           {demanda.aportes.length === 0 ? (
             <p className="text-[10px] text-ink-700/65 leading-snug">
-              Todavía no hay ningún consumo declarado. Sale solo de tres lados: los consumos de{' '}
-              <b>Captación</b>, el rodeo de <b>Producción</b> y la lámina de <b>Riego</b>. Lo que
-              cargues allá aparece acá sin volver a escribirlo.
+              {tr('Todavía no hay ningún consumo declarado. Sale solo de tres lados: los consumos de *{captacion}*, el rodeo de *{produccion}* y la lámina de *{riego}*. Lo que cargues allá aparece acá sin volver a escribirlo.', {
+                captacion: t('Captación'), produccion: t('Producción'), riego: t('Riego'),
+              }, texto => <b>{texto}</b>)}
             </p>
           ) : (
             <div className="space-y-1">
@@ -359,13 +386,17 @@ export function ReservaPredioPanel({
                     <span className={`font-mono text-[10px] shrink-0 ${ap.descartado
                       ? 'text-ink-700/35 line-through'
                       : 'text-ink-900'}`}>
-                      {n0(ap.l_dia)} L/día
+                      {t('{litros} L/día', { litros: n0(ap.l_dia) })}
                     </span>
                   </div>
                   <p className="text-[9px] text-ink-700/45">
                     {ROTULO_ORIGEN[ap.origen]}
                     {!ap.descartado && ap.pico_l_dia > ap.l_dia * 1.05 && (
-                      <> · pico {n0(ap.pico_l_dia)} L/día{ap.mes_pico !== null && <> en {mesAbr(ap.mes_pico)}</>}</>
+                      <> · {ap.mes_pico !== null
+                        ? t('pico {litros} L/día en {mes}', {
+                          litros: n0(ap.pico_l_dia), mes: mesAbr(ap.mes_pico) ?? '',
+                        })
+                        : t('pico {litros} L/día', { litros: n0(ap.pico_l_dia) })}</>
                     )}
                   </p>
                   {ap.descartado && (
@@ -376,10 +407,10 @@ export function ReservaPredioPanel({
             </div>
           )}
 
-          {demanda.advertencias.map((t, i) => (
+          {demanda.advertencias.map((aviso, i) => (
             <p key={i} className="text-[9px] text-ink-700/60 leading-snug flex gap-1">
               <Info className="w-3 h-3 shrink-0 mt-px text-ink-700/40" />
-              <span>{t}</span>
+              <span>{aviso}</span>
             </p>
           ))}
 
@@ -391,8 +422,8 @@ export function ReservaPredioPanel({
                 ? <TriangleAlert className="w-3 h-3 shrink-0 mt-px" />
                 : <Waves className="w-3 h-3 shrink-0 mt-px text-ink-700/40" />}
               <span>
-                <b>La red de servicios.</b> {contRed.lectura} El caudal de una traza es un caudal de
-                diseño del caño y no un consumo: no se suma a lo de arriba.
+                <b>{t('La red de servicios.')}</b> {contRed.lectura}{' '}
+                {t('El caudal de una traza es un caudal de diseño del caño y no un consumo: no se suma a lo de arriba.')}
               </span>
             </p>
           )}
@@ -401,28 +432,31 @@ export function ReservaPredioPanel({
           {delPredio.sugeridas.length > 0 && (
             <div className="rounded-lg border border-water-500/30 bg-water-500/5 px-2 py-1.5">
               <p className="text-[10px] text-ink-800 leading-snug">
-                Hay {delPredio.sugeridas.length}{' '}
-                {delPredio.sugeridas.length === 1 ? 'represa dimensionada' : 'represas dimensionadas'}{' '}
-                que todavía no {delPredio.sugeridas.length === 1 ? 'está' : 'están'} en el inventario
-                de abajo.
+                {delPredio.sugeridas.length === 1
+                  ? t('Hay 1 represa dimensionada que todavía no está en el inventario de abajo.')
+                  : t('Hay {cuantas} represas dimensionadas que todavía no están en el inventario de abajo.', {
+                    cuantas: delPredio.sugeridas.length,
+                  })}
               </p>
               <button
                 onClick={() => aplicar([...fuentes, ...delPredio.sugeridas.map(x => x.fuente)])}
                 className="mt-1 text-[10px] px-2 py-1 rounded-lg bg-water-700 hover:bg-water-800 text-bone-50 font-medium transition-colors flex items-center gap-1"
               >
                 <Plus className="w-3 h-3" />
-                Traer {delPredio.sugeridas.map(x => x.fuente.nombre).join(', ')}
+                {t('Traer {cuales}', {
+                  cuales: delPredio.sugeridas.map(x => x.fuente.nombre).join(', '),
+                })}
               </button>
               <p className="text-[9px] text-ink-700/50 leading-snug mt-1">
-                Entra el volumen y el espejo que calculó Represas. El <b>volumen muerto</b> hay que
-                ponerlo a mano: es la lámina que no se puede usar y sale de la misma pestaña.
+                {tr('Entra el volumen y el espejo que calculó Represas. El *volumen muerto* hay que ponerlo a mano: es la lámina que no se puede usar y sale de la misma pestaña.',
+                  undefined, texto => <b>{texto}</b>)}
               </p>
             </div>
           )}
-          {delPredio.advertencias.map((t, i) => (
+          {delPredio.advertencias.map((aviso, i) => (
             <p key={i} className="text-[9px] text-ink-700/60 leading-snug flex gap-1">
               <Info className="w-3 h-3 shrink-0 mt-px text-ink-700/40" />
-              <span>{t}</span>
+              <span>{aviso}</span>
             </p>
           ))}
         </div>
@@ -431,7 +465,7 @@ export function ReservaPredioPanel({
       {/* ── El inventario ── */}
       <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
         <div className="px-3 py-2 bg-bone-100 border-b border-bone-200 flex items-center justify-between">
-          <p className="text-[11px] font-semibold text-ink-700">Las fuentes del predio</p>
+          <p className="text-[11px] font-semibold text-ink-700">{t('Las fuentes del predio')}</p>
           <p className="text-[9px] font-mono text-ink-700/55">
             {n1(r.util_m3)} m³ útiles{r.muerto_m3 > 0 && <> · {n1(r.muerto_m3)} muertos</>}
           </p>
@@ -441,14 +475,16 @@ export function ReservaPredioPanel({
           {fuentes.length > 0 && (
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-lg p-2 bg-water-500/8 border border-water-500/20">
-                <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">Al aire</p>
+                <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Al aire')}</p>
                 <p className="font-mono text-sm font-bold text-water-800">{n1(r.util_abierto_m3)}</p>
-                <p className="text-[9px] text-ink-700/50">m³ útiles · {n0(r.espejo_total_m2)} m² de espejo</p>
+                <p className="text-[9px] text-ink-700/50">{t('m³ útiles · {espejo} m² de espejo', {
+                  espejo: n0(r.espejo_total_m2),
+                })}</p>
               </div>
               <div className="rounded-lg p-2 bg-moss-500/8 border border-moss-500/20">
-                <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">Tapado</p>
+                <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Tapado')}</p>
                 <p className="font-mono text-sm font-bold text-moss-800">{n1(r.util_cerrado_m3)}</p>
-                <p className="text-[9px] text-ink-700/50">m³ útiles · no evapora</p>
+                <p className="text-[9px] text-ink-700/50">{t('m³ útiles · no evapora')}</p>
               </div>
             </div>
           )}
@@ -469,10 +505,14 @@ export function ReservaPredioPanel({
                       <span className="min-w-0">
                         <span className="text-[10px] font-semibold text-ink-700 block truncate">{f.nombre}</span>
                         <span className="text-[9px] text-ink-700/55">
-                          {ficha.label} ·{' '}
+                          {t(ficha.label)} ·{' '}
                           {ficha.clase === 'caudal'
-                            ? <>{n1(f.caudal_l_min)} L/min{!f.medidoEnSeca && <span className="text-clay-800"> · sin medir en la seca</span>}</>
-                            : <>{n1(volumenUtil_m3(f))} m³ útiles{ficha.abierta && <> · {n0(f.espejo_m2)} m² de espejo</>}</>}
+                            ? <>{t('{caudal} L/min', { caudal: n1(f.caudal_l_min) })}{!f.medidoEnSeca && <span className="text-clay-800"> · {t('sin medir en la seca')}</span>}</>
+                            : <>{ficha.abierta
+                              ? t('{m3} m³ útiles · {espejo} m² de espejo', {
+                                m3: n1(volumenUtil_m3(f)), espejo: n0(f.espejo_m2),
+                              })
+                              : t('{m3} m³ útiles', { m3: n1(volumenUtil_m3(f)) })}</>}
                         </span>
                       </span>
                       <ChevronDown className={`w-3 h-3 text-ink-700/40 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -489,7 +529,7 @@ export function ReservaPredioPanel({
                   {open && (
                     <div className="px-2 pb-2 space-y-2">
                       <label className="flex flex-col gap-0.5">
-                        <span className="text-[9px] uppercase text-ink-700/55 tracking-wide">Nombre</span>
+                        <span className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Nombre')}</span>
                         <input
                           type="text" value={f.nombre}
                           onChange={e => cambiar({ nombre: e.target.value })}
@@ -501,7 +541,7 @@ export function ReservaPredioPanel({
                         <div className="grid grid-cols-2 gap-2">
                           <NumeroCampo label="Volumen" sufijo="m³" valor={f.volumen_m3}
                             onCambio={volumen_m3 => cambiar({ volumen_m3 })} />
-                          <NumeroCampo label="Volumen muerto" sufijo="m³" valor={f.volumenMuerto_m3}
+                          <NumeroCampo label={t('Volumen muerto')} sufijo="m³" valor={f.volumenMuerto_m3}
                             onCambio={volumenMuerto_m3 => cambiar({ volumenMuerto_m3 })} />
                           {ficha.abierta && (
                             <>
@@ -514,7 +554,7 @@ export function ReservaPredioPanel({
                         </div>
                       ) : (
                         <div className="space-y-1.5">
-                          <NumeroCampo label="Caudal" sufijo="L/min" valor={f.caudal_l_min}
+                          <NumeroCampo label={t('Caudal')} sufijo="L/min" valor={f.caudal_l_min}
                             onCambio={caudal_l_min => cambiar({ caudal_l_min })} paso={0.5} />
                           <label className="flex items-start gap-1.5 text-[10px] text-ink-700/80 leading-snug">
                             <input
@@ -523,14 +563,14 @@ export function ReservaPredioPanel({
                               className="w-3 h-3 accent-water-600 mt-0.5 shrink-0"
                             />
                             <span>
-                              Este caudal se midió <b>en la época seca</b>. Sin esto no entra en la cuenta
-                              de autonomía: lo que da en primavera no dice nada de febrero.
+                              {tr('Este caudal se midió *en la época seca*. Sin esto no entra en la cuenta de autonomía: lo que da en primavera no dice nada de febrero.',
+                                undefined, texto => <b>{texto}</b>)}
                             </span>
                           </label>
                         </div>
                       )}
 
-                      <p className="text-[9px] text-ink-700/55 leading-snug">{ficha.nota}</p>
+                      <p className="text-[9px] text-ink-700/55 leading-snug">{t(ficha.nota)}</p>
                     </div>
                   )}
                 </div>
@@ -539,19 +579,19 @@ export function ReservaPredioPanel({
           </div>
 
           <div>
-            <p className="text-[9px] uppercase tracking-wide text-ink-700/45 mb-1">Agregar</p>
+            <p className="text-[9px] uppercase tracking-wide text-ink-700/45 mb-1">{t('Agregar')}</p>
             {GRUPOS.map(g => (
               <div key={g.titulo} className="mb-1">
-                <p className="text-[9px] text-ink-700/40">{g.titulo}</p>
+                <p className="text-[9px] text-ink-700/40">{t(g.titulo)}</p>
                 <div className="flex flex-wrap gap-1 mt-0.5">
-                  {g.tipos.map(t => (
+                  {g.tipos.map(tipo => (
                     <button
-                      key={t}
-                      onClick={() => aplicar([...fuentes, nuevaFuenteDefault(t)])}
+                      key={tipo}
+                      onClick={() => aplicar([...fuentes, nuevaFuenteDefault(tipo)])}
                       className="text-[9px] px-1.5 py-0.5 rounded border font-medium bg-white text-ink-700/70 border-bone-300 hover:border-water-500 hover:text-water-800 transition-colors flex items-center gap-0.5"
                     >
                       <Plus className="w-2.5 h-2.5" />
-                      {TIPOS_FUENTE[t].label}
+                      {t(TIPOS_FUENTE[tipo].label)}
                     </button>
                   ))}
                 </div>
@@ -564,7 +604,7 @@ export function ReservaPredioPanel({
       {/* ── Los cuatro trimestres ── */}
       <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
         <div className="px-3 py-2 bg-bone-100 border-b border-bone-200">
-          <p className="text-[11px] font-semibold text-ink-700">Ingresos y egresos, por trimestre</p>
+          <p className="text-[11px] font-semibold text-ink-700">{t('Ingresos y egresos, por trimestre')}</p>
         </div>
         <div className="p-3">
           {r.trimestres.length > 0 ? (
@@ -573,25 +613,27 @@ export function ReservaPredioPanel({
                 <table className="w-full text-[10px]">
                   <thead className="bg-bone-100">
                     <tr className="text-ink-700/60 text-left">
-                      <th className="px-2 py-1 font-semibold">Trimestre</th>
-                      <th className="px-2 py-1 font-semibold text-right">Lluvia</th>
-                      <th className="px-2 py-1 font-semibold text-right">Caudal firme</th>
-                      <th className="px-2 py-1 font-semibold text-right">Egreso</th>
-                      <th className="px-2 py-1 font-semibold text-right">Balance</th>
+                      <th className="px-2 py-1 font-semibold">{t('Trimestre')}</th>
+                      <th className="px-2 py-1 font-semibold text-right">{t('Lluvia')}</th>
+                      <th className="px-2 py-1 font-semibold text-right">{t('Caudal firme')}</th>
+                      <th className="px-2 py-1 font-semibold text-right">{t('Egreso')}</th>
+                      <th className="px-2 py-1 font-semibold text-right">{t('Balance')}</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {r.trimestres.map(t => (
-                      <tr key={t.nombre} className="border-t border-bone-200">
+                    {r.trimestres.map(trimestre => (
+                      <tr key={trimestre.nombre} className="border-t border-bone-200">
                         <td className="px-2 py-1">
-                          <span className="font-semibold text-ink-700">{t.nombre}</span>
-                          <span className="text-ink-700/45"> {t.meses_label}</span>
+                          {/* El nombre del trimestre sale de `NOMBRES_SUR` y
+                              compañía, declaradas desde la 2d-3. */}
+                          <span className="font-semibold text-ink-700">{t(trimestre.nombre)}</span>
+                          <span className="text-ink-700/45"> {trimestre.meses_label}</span>
                         </td>
-                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(t.captado_m3)}</td>
-                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(t.caudales_firmes_m3)}</td>
-                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(t.egreso_m3)}</td>
-                        <td className={`px-2 py-1 text-right font-mono font-bold ${t.balance_m3 < 0 ? 'text-clay-800' : 'text-moss-800'}`}>
-                          {t.balance_m3 > 0 ? '+' : ''}{n1(t.balance_m3)}
+                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.captado_m3)}</td>
+                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.caudales_firmes_m3)}</td>
+                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.egreso_m3)}</td>
+                        <td className={`px-2 py-1 text-right font-mono font-bold ${trimestre.balance_m3 < 0 ? 'text-clay-800' : 'text-moss-800'}`}>
+                          {trimestre.balance_m3 > 0 ? '+' : ''}{n1(trimestre.balance_m3)}
                         </td>
                       </tr>
                     ))}
@@ -599,28 +641,26 @@ export function ReservaPredioPanel({
                 </table>
               </div>
               <p className="text-[9px] text-ink-700/50 mt-1 leading-snug">
-                Todo en m³. Un trimestre negativo no es un problema por sí mismo: es lo que la reserva
-                tiene que cubrir, y es exactamente para eso que existe. El problema aparece cuando la
-                suma del año no cierra, o cuando el déficit de un trimestre supera lo guardado.
+                {t('Todo en m³. Un trimestre negativo no es un problema por sí mismo: es lo que la reserva tiene que cubrir, y es exactamente para eso que existe. El problema aparece cuando la suma del año no cierra, o cuando el déficit de un trimestre supera lo guardado.')}
               </p>
               {/* Un saldo positivo grande es casi siempre un caudal, y un caudal
                   que pasa no es agua guardada: lo que no entra en la reserva se
                   va igual. Sin esta línea, una naciente de 4 L/min pintaba los
                   cuatro trimestres en verde con +500 m³ sobre un predio que
                   guarda 570 en total, y el verde se lee como «alcanza». */}
-              {r.trimestres.some(t => t.balance_m3 > r.util_m3 && r.util_m3 > 0) && (
+              {r.trimestres.some(q => q.balance_m3 > r.util_m3 && r.util_m3 > 0) && (
                 <p className="text-[9px] text-ink-700/55 mt-1 leading-snug">
-                  Hay trimestres cuyo saldo positivo supera todo lo que el predio puede guardar
-                  ({n1(r.util_m3)} m³). Un caudal que pasa no es agua almacenada: lo que no
-                  entra en la reserva sigue de largo, así que ese sobrante no se acumula para el
-                  trimestre siguiente. Para aprovecharlo hay que agrandar el almacenaje o usarlo
-                  cuando pasa.
+                  {t('Hay trimestres cuyo saldo positivo supera todo lo que el predio puede guardar ({util} m³). Un caudal que pasa no es agua almacenada: lo que no entra en la reserva sigue de largo, así que ese sobrante no se acumula para el trimestre siguiente. Para aprovecharlo hay que agrandar el almacenaje o usarlo cuando pasa.', {
+                    util: n1(r.util_m3),
+                  })}
                 </p>
               )}
               {r.caudal_declarado_m3_dia > r.caudal_firme_m3_dia && (
                 <p className="text-[9px] text-clay-800 mt-1 leading-snug">
-                  La columna de caudal cuenta sólo lo medido en la seca. Declarado hay{' '}
-                  {n1(r.caudal_declarado_m3_dia)} m³/día y firme {n1(r.caudal_firme_m3_dia)}.
+                  {t('La columna de caudal cuenta sólo lo medido en la seca. Declarado hay {declarado} m³/día y firme {firme}.', {
+                    declarado: n1(r.caudal_declarado_m3_dia),
+                    firme:     n1(r.caudal_firme_m3_dia),
+                  })}
                 </p>
               )}
             </>
@@ -642,7 +682,7 @@ export function ReservaPredioPanel({
         <div className="bg-clay-500/5 rounded-xl border border-clay-500/20 p-3">
           <div className="flex items-center gap-1.5 mb-1">
             <TriangleAlert className="w-3.5 h-3.5 text-clay-700" />
-            <p className="text-[11px] font-semibold text-ink-700">Lo que hay que saber antes de creerle</p>
+            <p className="text-[11px] font-semibold text-ink-700">{t('Lo que hay que saber antes de creerle')}</p>
           </div>
           <ul className="space-y-1">
             {r.advertencias.map((a, i) => (
@@ -651,7 +691,7 @@ export function ReservaPredioPanel({
           </ul>
           {!clima && onIrAClima && (
             <button onClick={onIrAClima} className="text-[10px] text-water-600 hover:underline font-semibold mt-1.5">
-              Traer el clima
+              {t('Traer el clima')}
             </button>
           )}
         </div>
@@ -663,53 +703,45 @@ export function ReservaPredioPanel({
         className="w-full flex items-center justify-center gap-1 pt-1 text-[10px] text-ink-700/60 hover:text-ink-700"
       >
         <Info className="w-3 h-3" />
-        Por qué estos números
+        {t('Por qué estos números')}
         <ChevronDown className={`w-3 h-3 transition-transform ${porQue ? 'rotate-180' : ''}`} />
       </button>
 
       {porQue && (
         <div className="space-y-2 text-[9px] text-ink-700/70 leading-relaxed border-t border-bone-200 pt-2">
           <p>
-            <b>Este panel no calcula nada nuevo.</b> La captación y el consumo salen de la pestaña
+            <b>{t('Este panel no calcula nada nuevo.')}</b> La captación y el consumo salen de la pestaña
             Captación con sus fuentes publicadas; la racha seca, de la serie diaria del predio; la ETP,
             del clima; y la evaporación del espejo, del coeficiente de FAO-56 que la pestaña Represas ya
             usaba. Lo único que estaba faltando era sumarlos.
           </p>
           <p>
-            <b>La autonomía no es volumen sobre consumo.</b> La evaporación y la infiltración son
-            superficie por lámina: no les importa cuánta agua haya abajo. En una represa somera de verano
-            pueden superar la demanda de todo el predio, y una cuenta que las ignora da un número grande
-            y equivocado del lado peligroso.
+            <b>{t('La autonomía no es volumen sobre consumo.')}</b>{' '}
+            {t('La evaporación y la infiltración son superficie por lámina: no les importa cuánta agua haya abajo. En una represa somera de verano pueden superar la demanda de todo el predio, y una cuenta que las ignora da un número grande y equivocado del lado peligroso.')}
           </p>
           <p>
-            <b>El volumen útil no es el volumen.</b> {FUENTE_AH590_RESERVA} Esa lámina permanente no es
-            reserva: es lo que tiene que seguir habiendo para que la represa no se arruine. La pestaña
-            Represas calcula cuánta pide este clima.
+            <b>{t('El volumen útil no es el volumen.')}</b> {FUENTE_AH590_RESERVA}{' '}
+            {t('Esa lámina permanente no es reserva: es lo que tiene que seguir habiendo para que la represa no se arruine. La pestaña Represas calcula cuánta pide este clima.')}
           </p>
           <p>
-            <b>Una naciente no es firme hasta que se mide en la seca.</b> Es la fuente que más se
-            sobreestima, y el error va del lado caro: se dimensiona la reserva contando con un caudal que
-            en febrero no está. Medirla es barato —un balde de volumen conocido y un reloj— y hay que
-            hacerlo dos veces en la parte seca del año.
+            <b>{t('Una naciente no es firme hasta que se mide en la seca.')}</b>{' '}
+            {t('Es la fuente que más se sobreestima, y el error va del lado caro: se dimensiona la reserva contando con un caudal que en febrero no está. Medirla es barato —un balde de volumen conocido y un reloj— y hay que hacerlo dos veces en la parte seca del año.')}
           </p>
           <p>
-            <b>El período de diseño sale del dato.</b> {FUENTE_RACHA}
+            <b>{t('El período de diseño sale del dato.')}</b> {FUENTE_RACHA}
           </p>
-          {etp && <p><b>La ETP que se usa.</b> {etp.lectura}</p>}
+          {etp && <p><b>{t('La ETP que se usa.')}</b> {etp.lectura}</p>}
           <p>
-            <b>Lo que este panel no sabe.</b> No modela la napa que puede alimentar un vaso ni la que
-            puede vaciarlo, no sabe la calidad del agua —dos represas con el mismo volumen pueden no
-            servir para lo mismo—, no considera la pérdida en la conducción entre la fuente y el punto de
-            uso, y toma el espejo proporcional al llenado, que es la misma aproximación de la simulación
-            anual de la represa.
+            <b>{t('Lo que este panel no sabe.')}</b>{' '}
+            {t('No modela la napa que puede alimentar un vaso ni la que puede vaciarlo, no sabe la calidad del agua —dos represas con el mismo volumen pueden no servir para lo mismo—, no considera la pérdida en la conducción entre la fuente y el punto de uso, y toma el espejo proporcional al llenado, que es la misma aproximación de la simulación anual de la represa.')}
           </p>
           <div className="pt-1 border-t border-bone-200 space-y-0.5">
-            <p className="font-semibold text-ink-700/80">Fuentes</p>
+            <p className="font-semibold text-ink-700/80">{t('Fuentes')}</p>
             <p className="text-ink-700/55">· {FUENTE_AH590_RESERVA}</p>
             <p className="text-ink-700/55">· {FUENTE_FAO56_ESPEJO}</p>
             <p className="text-ink-700/55">
-              · Los consumos por categoría y la captación por superficie se delegan a{' '}
-              <span className="font-mono">captacion.ts</span>, con sus propias fuentes publicadas.
+              · {tr('Los consumos por categoría y la captación por superficie se delegan a *captacion.ts*, con sus propias fuentes publicadas.',
+                undefined, texto => <span className="font-mono">{texto}</span>)}
             </p>
           </div>
         </div>
@@ -718,9 +750,7 @@ export function ReservaPredioPanel({
       <p className="text-[9px] text-ink-700/40 leading-snug flex items-start gap-1">
         <Waves className="w-3 h-3 shrink-0 mt-px" />
         <span>
-          Las fuentes cargadas acá se guardan con el proyecto. La autonomía se recalcula al abrirlo,
-          porque depende del clima y de la captación: guardar el número sería guardar una conclusión
-          vieja.
+          {t('Las fuentes cargadas acá se guardan con el proyecto. La autonomía se recalcula al abrirlo, porque depende del clima y de la captación: guardar el número sería guardar una conclusión vieja.')}
         </span>
       </p>
     </div>

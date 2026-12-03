@@ -2349,4 +2349,109 @@ export const pt: Catalogo = {
   'Los {cuantos} supuestos de la serie completa': 'Os {cuantos} pressupostos da série completa',
   'Los {cuantos} supuestos que el balance no pudo traer':
     'Os {cuantos} pressupostos que o balanço não pôde trazer',
+
+  // ── 2d-6 · El pastoreo rotativo ──────────────────────────────────────────
+  //
+  // Cuántas parcelas pide la pastura, cuánto cuesta cada opción de alambre y
+  // de agua, y el fusible del año seco. Los nombres de las temporadas del
+  // calendario salen de `NOMBRES_SUR`/`NOMBRES_NORTE`/`NOMBRES_TROPICO`, que
+  // están declarados desde la 2d-3.
+  'Pastoreo rotativo': 'Pastoreio rotativo',
+  'Antes de gastar en alambre: los estudios de pastizal de larga duración encontraron que *acertarle a la carga rinde más que rotar*. La rotación resuelve otras cosas —el parejo del pastoreo y la calidad de la dieta— pero si hay plata para una sola, va a ajustar la carga.':
+    'Antes de gastar em cerca: os estudos de campo nativo de longa duração encontraram que *acertar a lotação rende mais que rotacionar*. A rotação resolve outras coisas —a uniformidade do pastoreio e a qualidade da dieta— mas se há dinheiro para uma só, vai para ajustar a lotação.',
+  'Eso se hace en *{donde}*.': 'Isso se faz em *{donde}*.',
+  'Producción → Ganadería': 'Produção → Pecuária',
+  'Qué pastura tenés': 'Que pastagem você tem',
+  'Es la decisión que más mueve de esta pestaña, porque *las templadas y las tropicales piden lo contrario*: la templada necesita más descanso con calor —se frena— y la tropical menos, porque el calor es cuando crece. Un calendario copiado de un campo con una y aplicado a la otra queda exactamente al revés.':
+    'É a decisão que mais pesa nesta aba, porque *as temperadas e as tropicais pedem o contrário*: a temperada precisa de mais descanso no calor —ela freia— e a tropical de menos, porque o calor é quando cresce. Um calendário copiado de um campo com uma e aplicado à outra fica exatamente ao contrário.',
+  'Por el clima de este punto, acequia sugiere *{pastura}*: de los {meses} meses con lluvia suficiente para crecer, {calurosos} llegan a los 22 °C a los que las gramíneas tropicales le ganan a las templadas.':
+    'Pelo clima deste ponto, acequia sugere *{pastura}*: dos {meses} meses com chuva suficiente para crescer, {calurosos} chegam aos 22 °C em que as gramíneas tropicais ganham das temperadas.',
+
+  // El balance forrajero.
+  'Superficie de pastoreo (ha)': 'Superfície de pastoreio (ha)',
+  'Peso prom. (kg)': 'Peso méd. (kg)',
+  'Consumo (% peso)': 'Consumo (% peso)',
+  'Forraje (kg MS/ha·año)': 'Forragem (kg MS/ha·ano)',
+  'Uso admisible (%)': 'Uso admissível (%)',
+  'Ocupación (días)': 'Ocupação (dias)',
+  'Rodeos en la secuencia': 'Lotes na sequência',
+  'El uso admisible del {pct} % sale de la banda «{banda}» de este predio. La regla de cosechar la mitad vale, dice su propia fuente, sólo para pastizal húmedo y de anuales.':
+    'O uso admissível de {pct} % sai da faixa «{banda}» desta propriedade. A regra de colher a metade vale, diz a sua própria fonte, só para campo úmido e de anuais.',
+  'Cargá el *clima* para que el descanso, el uso admisible y el tipo de pastura salgan de este punto. Mientras, editalos a mano.':
+    'Carregue o *clima* para que o descanso, o uso admissível e o tipo de pastagem saiam deste ponto. Enquanto isso, edite-os à mão.',
+  'Balance forrajero': 'Balanço forrageiro',
+  'Carga instantánea': 'Lotação instantânea',
+  'Cada una': 'Cada uma',
+
+  // El año de la pastura.
+  'El año de esta pastura': 'O ano desta pastagem',
+  'descanso': 'descanso',
+  'tope {dias} d': 'limite {dias} d',
+  '*Lo que nadie espera: el tope de días en la parcela es más corto cuando el pasto crece más rápido.* En plena temporada de crecimiento la planta vuelve a tener hoja a los cuatro días, y si el rodeo todavía está ahí se la come por segunda vez antes de que haya rearmado nada. Eso —comerla corta y comerle el rebrote— es lo único que la fuente llama forma segura de matar una pastura.':
+    '*O que ninguém espera: o limite de dias no piquete é mais curto quando o capim cresce mais rápido.* Em plena estação de crescimento a planta volta a ter folha em quatro dias, e se o lote ainda está ali ela é comida uma segunda vez antes de ter refeito nada. Isso —comê-la rente e comer a sua rebrota— é a única coisa que a fonte chama de maneira segura de matar uma pastagem.',
+  'Las parcelas se dimensionan con el descanso más largo del año ({dias} días), que es la temporada más lenta. Las temporadas en amarillo son las que pasan los 22 °C.':
+    'Os piquetes são dimensionados com o descanso mais longo do ano ({dias} dias), que é a estação mais lenta. As estações em amarelo são as que passam dos 22 °C.',
+
+  // El menú de manejos.
+  'El menú: todos cumplen, cuestan distinto': 'O menu: todos cumprem, custam diferente',
+  'No hay una opción correcta: todas dan el mismo descanso. Lo que cambia es cuánto alambre, cuántos puntos de agua y cuántas veces al año hay que ir a abrir un portón. Arriba del menú no hay nada: pasar el tope de rebrote no es una opción más agresiva, es daño.':
+    'Não há uma opção correta: todas dão o mesmo descanso. O que muda é quanta cerca, quantos pontos de água e quantas vezes por ano há que ir abrir uma porteira. Acima do menu não há nada: passar o limite de rebrota não é uma opção mais agressiva, é dano.',
+  'No hace falta hacerlo todo de una': 'Não é preciso fazer tudo de uma vez',
+  '*{parcelas} parcelas* · descanso de {dias} días · {alambre} m de alambre':
+    '*{parcelas} piquetes* · descanso de {dias} dias · {alambre} m de cerca',
+  'todos los días': 'todos os dias',
+  'cada pocos días': 'a cada poucos dias',
+  'una vez por semana': 'uma vez por semana',
+  '{dias} día · {parcelas} parcelas': '{dias} dia · {parcelas} piquetes',
+  '{dias} días · {parcelas} parcelas': '{dias} dias · {parcelas} piquetes',
+
+  // El fusible del año seco.
+  'El fusible del año seco': 'O fusível do ano seco',
+  'En la temporada de crecimiento rápido la rotación sólo necesita *{enUso} de las {total} parcelas* para cubrir un descanso de {dias} días. Las otras {sobrantes} —{ha} ha, un {pct} %— no sobran: *ésas son el heno*, y vuelven a la rotación cuando el crecimiento cae. Es el mismo potrero cumpliendo dos funciones según la época.':
+    'Na estação de crescimento rápido a rotação só precisa de *{enUso} dos {total} piquetes* para cobrir um descanso de {dias} dias. Os outros {sobrantes} —{ha} ha, {pct} %— não sobram: *esses são o feno*, e voltam à rotação quando o crescimento cai. É o mesmo pasto cumprindo duas funções conforme a época.',
+  'Con este manejo no sobra ninguna parcela ni en la temporada más rápida: no hay de dónde sacar heno ni con qué amortiguar un año seco. Es señal de carga ajustada.':
+    'Com este manejo não sobra nenhum piquete nem na estação mais rápida: não há de onde tirar feno nem com que amortecer um ano seco. É sinal de lotação apertada.',
+  'La otra mitad del fusible no es superficie, es carga, y tiene números: el uso conservador del forraje —{uso} %— resigna del {resignaDesde} al {resignaHasta} % de la ganancia en años normales y devuelve del {ganaDesde} al {ganaHasta} % más en una sequía severa. Se paga poco todos los años y se cobra mucho el año que importa.':
+    'A outra metade do fusível não é superfície, é lotação, e tem números: o uso conservador da forragem —{uso} %— abre mão de {resignaDesde} a {resignaHasta} % do ganho em anos normais e devolve de {ganaDesde} a {ganaHasta} % mais numa seca severa. Paga-se pouco todos os anos e recebe-se muito no ano que importa.',
+
+  // Las alturas, que es lo único que se mide.
+  'Con qué se mide de verdad': 'Com o que se mede de verdade',
+  'El descanso en días es una estimación; *la altura es una medición*. La fuente lo pone en una frase: movelo según el pasto y no según el calendario. Entrá y salí con estas alturas y el calendario se acomoda solo.':
+    'O descanso em dias é uma estimativa; *a altura é uma medição*. A fonte põe isso numa frase: mova conforme o capim e não conforme o calendário. Entre e saia com estas alturas e o calendário se ajusta sozinho.',
+  'La altura de salida es el fusible: comerla más abajo no ahorra superficie,':
+    'A altura de saída é o fusível: comer mais rente não economiza superfície,',
+
+  // La grilla y el dibujo.
+  'Puntos de agua': 'Pontos de água',
+  'La grilla más cuadrada no es sólo prolija: gasta menos alambre y se pastorea más pareja. Tanto que *dieciséis parcelas cuadradas pueden salir más baratas que doce en tiras* —un cuadrado tiene menos perímetro que un rectángulo de la misma superficie—. El agua se cuenta con un radio de {radio} m, que es el criterio del pastoreo manejado; los 1,6 km de la pestaña Producción contestan otra pregunta —si la hectárea cuenta para la carga— y por eso no se contradicen. Un bebedero en un cruce de alambres sirve a las cuatro parcelas que se tocan.':
+    'A grade mais quadrada não é só caprichada: gasta menos cerca e se pastoreia mais uniforme. Tanto que *dezesseis piquetes quadrados podem sair mais baratos que doze em faixas* —um quadrado tem menos perímetro que um retângulo da mesma superfície—. A água se conta com um raio de {radio} m, que é o critério do pastoreio manejado; os 1,6 km da aba Produção respondem outra pergunta —se o hectare conta para a lotação— e por isso não se contradizem. Um bebedouro num cruzamento de cercas serve aos quatro piquetes que se tocam.',
+  'Área a subdividir': 'Área a subdividir',
+  'Redibujar parcelas': 'Redesenhar piquetes',
+  'Dibujar parcelas en el mapa': 'Desenhar piquetes no mapa',
+  'Divide el predio en {parcelas} parcelas de superficie parecida.':
+    'Divide a propriedade em {parcelas} piquetes de superfície parecida.',
+  'Divide la parcela elegida en {parcelas} parcelas de superficie parecida.':
+    'Divide o piquete escolhido em {parcelas} piquetes de superfície parecida.',
+  '*Y acá hay algo que el dibujo no puede hacer todavía:* lo que conviene igualar no es la superficie sino la comida —la parcela de bajo dulce tiene que llevar menos hectáreas que la de loma arenosa para dar lo mismo—. Para repartir así hace falta producción de forraje por ambiente, que es el número que a acequia le falta. El esquema es orientativo: corregí a ojo con lo que sabés de tu campo.':
+    '*E aqui há algo que o desenho ainda não pode fazer:* o que convém igualar não é a superfície e sim a comida —o piquete de baixada fértil tem que levar menos hectares que o de coxilha arenosa para dar o mesmo—. Para repartir assim é preciso produção de forragem por ambiente, que é o número que falta ao acequia. O esquema é orientativo: corrija a olho com o que você sabe do seu campo.',
+  'Error al trazar los caminos.': 'Erro ao traçar os caminhos.',
+  'Trazando caminos…': 'Traçando caminhos…',
+  'Trazar caminos de acceso (por lomas)': 'Traçar caminhos de acesso (pelas coxilhas)',
+
+  // Las fuentes del panel.
+  'Parcelas, descanso, tope de rebrote y alturas:': 'Piquetes, descanso, limite de rebrota e alturas:',
+  'El tope de {dias} días, la forma y el alambre:': 'O limite de {dias} dias, a forma e a cerca:',
+  'El rodeo arma querencia a los tres días y la repite en las vueltas siguientes; la parcela larga se come por el frente; el cuadrado gasta menos alambre.':
+    'O lote cria apego ao lugar em três dias e o repete nas voltas seguintes; o piquete comprido é comido pela frente; o quadrado gasta menos cerca.',
+  'El trazado y la distancia al agua:': 'O traçado e a distância até a água:',
+  'El agua a menos de 800 pies y las parcelas lo más cuadradas posible, entre otros doce principios.':
+    'A água a menos de 800 pés e os piquetes o mais quadrados possível, entre outros doze princípios.',
+  'Que la carga importa más que la rotación, y el fusible del año seco:':
+    'Que a lotação importa mais que a rotação, e o fusível do ano seco:',
+  'Qué pastura sugiere el clima:': 'Que pastagem o clima sugere:',
+  'Un mes favorece a las gramíneas tropicales cuando su media llega a 22 °C y llueven 25 mm o más. El rango de validez —y que la temperatura de cruce se mueve con el CO2 de la atmósfera— sale de':
+    'Um mês favorece as gramíneas tropicais quando a sua média chega a 22 °C e chovem 25 mm ou mais. O intervalo de validade —e que a temperatura de cruzamento se move com o CO2 da atmosfera— sai de',
+  'Lo que falta y conviene saber:': 'O que falta e convém saber:',
+  'la producción de forraje por hectárea es una escalera por lluvia sin fuente, y multiplica el balance de arriba. Está marcada como sugerencia editable por eso. El tope de ocupación interpolado entre los cuatro y los diez días es un puente de acequia entre dos párrafos de A3529: lo publicado son los extremos.':
+    'a produção de forragem por hectare é uma escada por chuva sem fonte, e multiplica o balanço de cima. Está marcada como sugestão editável por isso. O limite de ocupação interpolado entre os quatro e os dez dias é uma ponte do acequia entre dois parágrafos do A3529: o publicado são os extremos.',
 };
