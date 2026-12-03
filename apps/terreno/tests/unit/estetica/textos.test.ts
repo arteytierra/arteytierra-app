@@ -120,6 +120,7 @@ const TRADUCIDOS = [
   'components/CorteDeForrajeBloque.tsx',
   'components/PastoreoPanel.tsx',
   'components/ReservaPredioPanel.tsx',
+  'components/ProduccionPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -354,6 +355,26 @@ const IGUALES_A_PROPOSITO = new Set([
   // ninguna palabra para traducir. Está en el catálogo igual, porque el día
   // que haya inglés el litro por minuto se escribe distinto.
   '{caudal} L/min',
+  // 2d-9 · el rodeo y la produccion. Nueve, y es la rebanada que mas
+  // coincidencias dejó: el vocabulario de la ganadería tiene mucho latin
+  // compartido, y varios de estos rótulos son una abreviatura o una marca.
+  //
+  // Cuatro palabras que las dos lenguas escriben igual.
+  'Área:',
+  'Déficit anual',
+  'Equivalente',
+  'Módulos',
+  // La aguada se quedó como «aguada» también en portugués —el término
+  // brasileño convivía con «bebedouro», que ya se usa para la clase de
+  // fuente—, así que el plural y la plantilla del plural coinciden.
+  'Aguadas',
+  '{n} aguadas',
+  // Dos abreviaturas de magnitud que se cortan en el mismo lugar.
+  'ETc',
+  'Vol. m³',
+  // Y una plantilla donde no queda ninguna palabra: la clase de cobertura
+  // viaja ya traducida adentro de la marca.
+  '{clase} {pct} %',
 ]);
 
 /**

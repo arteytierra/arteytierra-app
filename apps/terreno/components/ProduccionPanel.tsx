@@ -26,6 +26,7 @@ import {
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
 import { RodeoEditor } from './mapa/RodeoEditor';
 import { SombraGanadoBloque } from './SombraGanadoBloque';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   datosClima:  DatosClima | null;
@@ -44,6 +45,8 @@ interface Props {
 }
 
 export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo, onRodeo, grilla, cobertura, onIrABalance }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const [tab,       setTab]       = useState<'balance' | 'ganaderia'>('balance');
   const [cultivoId, setCultivoId] = useState('huerta');
   const [areaCult,  setAreaCult]  = useState(areaHa > 0 ? Math.round(areaHa * 10) / 10 : 1);
@@ -145,10 +148,10 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
       <div className="text-center py-8 px-4 space-y-3">
         <Wheat className="w-8 h-8 text-moss-700/40 mx-auto" />
         <p className="text-xs text-ink-700/60 leading-relaxed">
-          Necesitás cargar los datos climáticos para el módulo de producción.
+          {t('Necesitás cargar los datos climáticos para el módulo de producción.')}
         </p>
         <button onClick={onIrAClima} className="mx-auto flex items-center gap-1.5 px-4 py-2 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded-lg text-xs font-medium transition-colors">
-          <Cloud className="w-3.5 h-3.5" />Ir a Clima
+          <Cloud className="w-3.5 h-3.5" />{t('Ir a Clima')}
         </button>
       </div>
     );
@@ -156,16 +159,16 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
 
   return (
     <div className="space-y-4">
-      <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">Producción agropecuaria</p>
+      <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">{t('Producción agropecuaria')}</p>
 
       {/* Sub-tabs */}
       <div className="flex gap-0.5 bg-bone-100 p-1 rounded-lg text-[10px]">
-        {([['balance', 'Balance hídrico'], ['ganaderia', 'Ganadería']] as const).map(([id, label]) => (
+        {([['balance', t('Balance hídrico')], ['ganaderia', t('Ganadería')]] as const).map(([id, rotulo]) => (
           <button
             key={id}
             onClick={() => setTab(id)}
             className={`flex-1 py-1 rounded font-semibold transition-colors ${tab === id ? 'bg-white text-moss-700 shadow-sm' : 'text-ink-700/60 hover:text-ink-700'}`}
-          >{label}</button>
+          >{rotulo}</button>
         ))}
       </div>
 
@@ -181,7 +184,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               {CULTIVOS_KC.map(c => <option key={c.id} value={c.id}>{c.nombre} (Kc {c.kc})</option>)}
             </select>
             <div className="flex items-center gap-1 border border-bone-200 rounded px-2 py-1">
-              <span className="text-[9px] text-ink-700/60">Área:</span>
+              <span className="text-[9px] text-ink-700/60">{t('Área:')}</span>
               <input
                 type="number" min="0.1" step="0.1"
                 value={areaCult}
@@ -194,18 +197,20 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
 
           {/* Resumen */}
           <div className="grid grid-cols-2 gap-2">
-            <Chip label="Déficit anual" value={`${balance.deficit_anual_mm} mm`} sub={`${balance.meses_deficit} meses con déficit`} color={balance.meses_deficit <= 3 ? 'verde' : balance.meses_deficit <= 6 ? 'amarillo' : 'rojo'} />
-            <Chip label="Reservorio necesario" value={`${balance.reservorio_m3} m³`} sub={`para ${areaCult} ha de ${cultivo.nombre}`} color={balance.reservorio_m3 > 0 ? 'amarillo' : 'verde'} />
+            <Chip label={t('Déficit anual')} value={`${balance.deficit_anual_mm} mm`} sub={t('{meses} meses con déficit', { meses: balance.meses_deficit })} color={balance.meses_deficit <= 3 ? 'verde' : balance.meses_deficit <= 6 ? 'amarillo' : 'rojo'} />
+            <Chip label={t('Reservorio necesario')} value={`${balance.reservorio_m3} m³`} sub={`para ${areaCult} ha de ${cultivo.nombre}`} color={balance.reservorio_m3 > 0 ? 'amarillo' : 'verde'} />
           </div>
 
           {/* Gráfico de barras mensual */}
           <div className="bg-white rounded-xl border border-bone-200 p-3">
-            <p className="text-[10px] font-medium text-ink-700 mb-2">Lluvia vs ETc mensual</p>
+            <p className="text-[10px] font-medium text-ink-700 mb-2">{t('Lluvia vs ETc mensual')}</p>
             <div className="flex items-end gap-0.5 h-20">
               {balance.meses.map((m, i) => {
                 const maxVal = Math.max(...balance.meses.map(x => Math.max(x.precip_mm, x.etc_mm)), 1);
                 return (
-                  <div key={i} className="flex-1 flex flex-col items-center gap-0.5" title={`${MESES[i]}: Lluvia ${m.precip_mm}mm ETc ${m.etc_mm}mm`}>
+                  <div key={i} className="flex-1 flex flex-col items-center gap-0.5" title={t('{mes}: Lluvia {lluvia} mm · ETc {etc} mm', {
+                    mes: t(MESES[i] ?? ''), lluvia: m.precip_mm, etc: m.etc_mm,
+                  })}>
                     <div className="w-full flex gap-px items-end" style={{ height: 60 }}>
                       <div className="flex-1 bg-water-400/60 rounded-t-sm" style={{ height: `${Math.round(m.precip_mm / maxVal * 56)}px` }} />
                       <div className={`flex-1 rounded-t-sm ${m.deficit_mm > 0 ? 'bg-clay-400/80' : 'bg-moss-400/60'}`} style={{ height: `${Math.round(m.etc_mm / maxVal * 56)}px` }} />
@@ -216,7 +221,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               })}
             </div>
             <div className="flex gap-3 mt-1 text-[9px] text-ink-700/60">
-              <span className="flex items-center gap-1"><span className="w-2 h-2 bg-water-400/60 rounded-sm inline-block"/>Lluvia</span>
+              <span className="flex items-center gap-1"><span className="w-2 h-2 bg-water-400/60 rounded-sm inline-block"/>{t('Lluvia')}</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 bg-moss-400/60 rounded-sm inline-block"/>ETc (sin déficit)</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 bg-clay-400/80 rounded-sm inline-block"/>ETc (déficit)</span>
             </div>
@@ -228,11 +233,11 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               <table className="w-full text-[9px] min-w-[300px]">
                 <thead>
                   <tr className="bg-bone-50 border-b border-bone-200">
-                    <th className="text-left px-2 py-1.5 text-ink-700/50 font-medium">Mes</th>
-                    <th className="text-right px-2 py-1.5 text-water-500 font-medium">Lluvia</th>
-                    <th className="text-right px-2 py-1.5 text-moss-600 font-medium">ETc</th>
-                    <th className="text-right px-2 py-1.5 text-clay-600 font-medium">Déficit</th>
-                    <th className="text-right px-2 py-1.5 text-ink-700/40 font-medium">Vol. m³</th>
+                    <th className="text-left px-2 py-1.5 text-ink-700/50 font-medium">{t('Mes')}</th>
+                    <th className="text-right px-2 py-1.5 text-water-500 font-medium">{t('Lluvia')}</th>
+                    <th className="text-right px-2 py-1.5 text-moss-600 font-medium">{t('ETc')}</th>
+                    <th className="text-right px-2 py-1.5 text-clay-600 font-medium">{t('Déficit')}</th>
+                    <th className="text-right px-2 py-1.5 text-ink-700/40 font-medium">{t('Vol. m³')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -258,19 +263,28 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-2">
             <Chip
-              label="Prod. forrajera"
+              label={t('Prod. forrajera')}
               value={`${formatearNumero(ganaderia.ef_kg_ha)} kg/ha`}
               sub={ganaderia.forraje.origen === 'cobertura_medida'
-                ? `kg MS/ha·año — piso de la banda medida, techo ${formatearNumero(ganaderia.forraje.max_kg_ha!)}`
-                : 'kg MS/ha·año — escalera por lluvia, sin fuente'}
+                ? t('kg MS/ha·año — piso de la banda medida, techo {techo}', {
+                  techo: formatearNumero(ganaderia.forraje.max_kg_ha!),
+                })
+                : t('kg MS/ha·año — escalera por lluvia, sin fuente')}
               color={ganaderia.forraje.origen === 'cobertura_medida' ? 'neutro' : 'amarillo'}
             />
-            <Chip label="Aguanta el pasto" value={`${formatearNumero(ganaderia.carga_ev)} EV`} sub={`${ganaderia.carga_ev_min}–${ganaderia.carga_ev_max} según la calidad del forraje`} color={ganaderia.carga_ev > 0 ? 'verde' : 'rojo'} />
-            <Chip label="Rodeo del predio" value={`${formatearNumero(evTotal(rodeo))} EV`} sub={`${cabezasTotal(rodeo)} cabezas · ${rodeo.origen === 'receptividad' ? 'de la receptividad' : 'cargado a mano'}`} color="neutro" />
-            <Chip label="Agua necesaria" value={`${formatearNumero(aguaHacienda_l_dia(rodeo, mesCaluroso?.t))} L/día`}
+            <Chip label={t('Aguanta el pasto')} value={`${formatearNumero(ganaderia.carga_ev)} EV`} sub={t('{min}–{max} según la calidad del forraje', {
+              min: ganaderia.carga_ev_min, max: ganaderia.carga_ev_max,
+            })} color={ganaderia.carga_ev > 0 ? 'verde' : 'rojo'} />
+            <Chip label={t('Rodeo del predio')} value={`${formatearNumero(evTotal(rodeo))} EV`} sub={`${cabezasTotal(rodeo)} cabezas · ${rodeo.origen === 'receptividad' ? 'de la receptividad' : 'cargado a mano'}`} color="neutro" />
+            <Chip label={t('Agua necesaria')} value={`${formatearNumero(aguaHacienda_l_dia(rodeo, mesCaluroso?.t))} L/día`}
               sub={mesCaluroso
-                ? `en ${MESES[mesCaluroso.mes]}, el mes de más calor · ${formatearHasta(perfil.agua_l_dia, 0)} L por cabeza`
-                : `${formatearHasta(perfil.agua_l_dia, 0)} L por cabeza en promedio`}
+                ? t('en {mes}, el mes de más calor · {litros} L por cabeza', {
+                  mes: t(MESES[mesCaluroso.mes] ?? ''),
+                  litros: formatearHasta(perfil.agua_l_dia, 0),
+                })
+                : t('{litros} L por cabeza en promedio', {
+                  litros: formatearHasta(perfil.agua_l_dia, 0),
+                })}
               color="neutro" />
           </div>
 
@@ -282,17 +296,14 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               requerimiento del animal está bien medido, lo que no se sabe es
               cuánta energía tiene el pasto de ESTE campo. */}
           <p className="text-[9px] text-ink-700/55 leading-relaxed bg-bone-100 rounded-lg px-2.5 py-1.5">
-            Un equivalente vaca pide <b>{EV_MCAL_EM_DIA} Mcal</b> de energía por día
-            (vaca de 400 kg criando un ternero hasta el destete; Cocimano, Lange y
-            Menvielle, 1975). Con un pastizal natural de {ganaderia.em_mcal_kg} Mcal/kg
-            eso son <b>{ganaderia.consumo_ev_kg_dia} kg de materia seca por día</b>. De lo
-            que crece se le asigna al animal el{' '}
-            <b>{Math.round(ganaderia.uso_admisible * 100)} %</b>, que es el uso admisible
-            publicado para un {ganaderia.banda_uso.toLowerCase()} de{' '}
-            {datosClima.precip_anual_mm} mm de lluvia: el resto
-            queda en pie para que la planta rebrote. Si tu pasto es mejor o más grosero, el
-            campo aguanta entre {ganaderia.carga_ev_min} y {ganaderia.carga_ev_max} EV: por
-            eso el número de arriba es una referencia y no un permiso.
+            {tr('Un equivalente vaca pide *{mcal} Mcal* de energía por día (vaca de 400 kg criando un ternero hasta el destete; Cocimano, Lange y Menvielle, 1975). Con un pastizal natural de {calidad} Mcal/kg eso son *{kilos} kg de materia seca por día*. De lo que crece se le asigna al animal el *{uso} %*, que es el uso admisible publicado para un {banda} de {lluvia} mm de lluvia: el resto queda en pie para que la planta rebrote. Si tu pasto es mejor o más grosero, el campo aguanta entre {min} y {max} EV: por eso el número de arriba es una referencia y no un permiso.', {
+              mcal: EV_MCAL_EM_DIA, calidad: ganaderia.em_mcal_kg,
+              kilos: ganaderia.consumo_ev_kg_dia,
+              uso: Math.round(ganaderia.uso_admisible * 100),
+              banda: t(ganaderia.banda_uso).toLowerCase(),
+              lluvia: datosClima.precip_anual_mm,
+              min: ganaderia.carga_ev_min, max: ganaderia.carga_ev_max,
+            }, texto => <b>{texto}</b>)}
           </p>
 
           {/* El contraste climático, desde el 17/10/2026.
@@ -311,10 +322,12 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               : 'bg-sun-300/20 border border-sun-300 text-clay-800'
           }`}>
             <b>{ganaderia.forraje.origen === 'cobertura_medida'
-              ? 'De dónde sale este número: cortes de pasto medidos.'
-              : 'De dónde sale este número: de una escalera sin fuente.'}</b>{' '}
-            {ganaderia.forraje.nota}
-            {ganaderia.forraje.fuente && <> Fuente: {ganaderia.forraje.fuente}.</>}
+              ? t('De dónde sale este número: cortes de pasto medidos.')
+              : t('De dónde sale este número: de una escalera sin fuente.')}</b>{' '}
+            {t(ganaderia.forraje.nota)}
+            {ganaderia.forraje.fuente && <> {t('Fuente: {fuente}.', {
+              fuente: ganaderia.forraje.fuente,
+            })}</>}
           </p>
 
           {ganaderia.contraste && (
@@ -323,16 +336,16 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               : ganaderia.contraste.veredicto === 'alto'    ? 'bg-sun-200 text-clay-800'
               :                                               'bg-bone-100 text-ink-700/55'}`}>
               <b>
-                {ganaderia.contraste.veredicto === 'imposible' ? 'El clima desmiente esta cifra. '
-                 : ganaderia.contraste.veredicto === 'alto'    ? 'Esta cifra queda arriba de lo que el clima explica. '
-                 :                                               'Contraste con el clima: '}
-              </b>
-              {ganaderia.contraste.frase}{' '}
+                {ganaderia.contraste.veredicto === 'imposible' ? t('El clima desmiente esta cifra.')
+                 : ganaderia.contraste.veredicto === 'alto'    ? t('Esta cifra queda arriba de lo que el clima explica.')
+                 :                                               t('Contraste con el clima:')}
+              </b>{' '}
+              {t(ganaderia.contraste.frase)}{' '}
               <span className="opacity-70">
-                Miami Model (Lieth, 1975) sobre {datosClima.precip_anual_mm} mm y{' '}
-                {formatearHasta(datosClima.tmean_anual_c, 1)} °C
-                de medias anuales. Es NPP total del ecosistema, no forraje: en un bosque la capa
-                herbácea medida es del 0,4 % al 10 % de ese número.
+                {t('Miami Model (Lieth, 1975) sobre {lluvia} mm y {temp} °C de medias anuales. Es NPP total del ecosistema, no forraje: en un bosque la capa herbácea medida es del 0,4 % al 10 % de ese número.', {
+                  lluvia: datosClima.precip_anual_mm,
+                  temp: formatearHasta(datosClima.tmean_anual_c, 1),
+                })}
               </span>
             </div>
           )}
@@ -342,7 +355,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               se carga con 40 vacas con cría, 12 vaquillonas y 2 toros, y cada
               categoría come distinto (`categorias.ts`, tabla de AACREA). */}
           <div className="bg-white rounded-xl border border-bone-200 p-2.5 space-y-2">
-            <p className="text-[10px] font-semibold text-ink-700">El rodeo del predio</p>
+            <p className="text-[10px] font-semibold text-ink-700">{t('El rodeo del predio')}</p>
             <RodeoEditor rodeo={rodeo} onRodeo={onRodeo} />
 
             {ganaderia.carga_animales > 0 && cabezasTotal(rodeo) !== ganaderia.carga_animales && (
@@ -359,20 +372,23 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
                 }}
                 className="w-full text-[10px] font-medium text-moss-700 border border-moss-300 rounded-lg py-1 hover:bg-moss-50 transition-colors"
               >
-                Llevarlo a las {ganaderia.carga_animales} cabezas que aguanta el pasto
+                {t('Llevarlo a las {cabezas} cabezas que aguanta el pasto', {
+                  cabezas: ganaderia.carga_animales,
+                })}
               </button>
             )}
             {evTotal(rodeo) > ganaderia.carga_ev && ganaderia.carga_ev > 0 && (
               <p className="text-[9px] text-clay-700 leading-relaxed">
-                El rodeo declarado pide {formatearHasta(evTotal(rodeo) - ganaderia.carga_ev, 1)} EV
-                más que la receptividad estimada. O el campo produce más forraje del que estima el
-                modelo, o hace falta suplementar.
+                {t('El rodeo declarado pide {ev} EV más que la receptividad estimada. O el campo produce más forraje del que estima el modelo, o hace falta suplementar.', {
+                  ev: formatearHasta(evTotal(rodeo) - ganaderia.carga_ev, 1),
+                })}
               </p>
             )}
             <p className="text-[9px] text-ink-700/50 leading-relaxed">
-              Este rodeo también dimensiona el agua de la represa: {formatearNumero(demandaMensual_m3(rodeo, mesCaluroso?.t))} m³ en el mes de más calor
-              entre bebida y riego. Una cabeza promedio de este rodeo pesa{' '}
-              {formatearHasta(evPorCabeza(rodeo), 2)} EV.
+              {t('Este rodeo también dimensiona el agua de la represa: {m3} m³ en el mes de más calor entre bebida y riego. Una cabeza promedio de este rodeo pesa {ev} EV.', {
+                m3: formatearNumero(demandaMensual_m3(rodeo, mesCaluroso?.t)),
+                ev: formatearHasta(evPorCabeza(rodeo), 2),
+              })}
             </p>
           </div>
 
@@ -398,17 +414,24 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
           <SombraGanadoBloque rodeo={rodeo} meses={datosClima.meses} lat={datosClima.lat} />
 
           <div className="grid grid-cols-1 gap-2">
-            <Chip label="Potreros Voisin" value={`${ganaderia.potreros_voisin} potreros`} sub={`~${ganaderia.area_potrero_ha} ha c/u · ${ganaderia.dias_ocupacion} días ocup.`} color="neutro" />
+            <Chip label={t('Potreros Voisin')} value={`${ganaderia.potreros_voisin} potreros`} sub={`~${ganaderia.area_potrero_ha} ha c/u · ${ganaderia.dias_ocupacion} días ocup.`} color="neutro" />
           </div>
 
           <div className="bg-bone-50 rounded-xl border border-bone-200 p-3 space-y-1.5">
-            <p className="text-[10px] font-semibold text-ink-700">Pastoreo rotativo Voisin</p>
+            <p className="text-[10px] font-semibold text-ink-700">{t('Pastoreo rotativo Voisin')}</p>
             <p className="text-[9px] text-ink-700/70 leading-relaxed">
-              Con {ganaderia.potreros_voisin} potreros de ~{ganaderia.area_potrero_ha} ha, el ganado rota cada {ganaderia.dias_ocupacion} días y el pasto descansa ~{ganaderia.potreros_voisin * ganaderia.dias_ocupacion - ganaderia.dias_ocupacion} días entre pastoreos.
+              {t('Con {potreros} potreros de ~{ha} ha, el ganado rota cada {ocupacion} días y el pasto descansa ~{descanso} días entre pastoreos.', {
+                potreros: ganaderia.potreros_voisin,
+                ha: ganaderia.area_potrero_ha,
+                ocupacion: ganaderia.dias_ocupacion,
+                descanso: ganaderia.potreros_voisin * ganaderia.dias_ocupacion - ganaderia.dias_ocupacion,
+              })}
             </p>
           </div>
 
-          <p className="text-[8px] text-ink-700/40 italic px-1">Basado en producción forrajera natural estimada por precipitación anual ({datosClima.precip_anual_mm} mm). No reemplaza análisis de suelo ni asesoramiento.</p>
+          <p className="text-[8px] text-ink-700/40 italic px-1">{t('Basado en producción forrajera natural estimada por precipitación anual ({lluvia} mm). No reemplaza análisis de suelo ni asesoramiento.', {
+            lluvia: datosClima.precip_anual_mm,
+          })}</p>
         </div>
       )}
 
@@ -426,13 +449,12 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
         className="w-full text-left rounded-xl border border-water-500/30 bg-water-500/5 px-3 py-2 hover:bg-water-500/10 transition-colors disabled:opacity-60 disabled:hover:bg-water-500/5"
       >
         <p className="text-[10px] font-semibold text-ink-700 flex items-center gap-1.5">
-          <Droplets className="w-3 h-3 text-water-700" /> ¿Alcanza el agua para todo esto?
+          <Droplets className="w-3 h-3 text-water-700" /> {t('¿Alcanza el agua para todo esto?')}
         </p>
         <p className="text-[9px] text-ink-700/60 leading-relaxed mt-0.5">
-          Lo que este rodeo toma por día ya viaja solo a <b>Agua · Balance de agua</b>, junto con
-          el riego, los consumos de Captación y las represas dimensionadas. Ahí se compara contra
-          la racha seca de este predio, que es la única pregunta que ninguna de estas pestañas
-          puede contestar sola.
+          {tr('Lo que este rodeo toma por día ya viaja solo a *{destino}*, junto con el riego, los consumos de Captación y las represas dimensionadas. Ahí se compara contra la racha seca de este predio, que es la única pregunta que ninguna de estas pestañas puede contestar sola.', {
+            destino: t('Agua · Balance de agua'),
+          }, texto => <b>{texto}</b>)}
         </p>
       </button>
     </div>
@@ -490,6 +512,8 @@ function SuperficieYModulos({
   usoPct:       number;
   bandaUso:     string;
 }) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const perdidoPct = superficie.ha_pastoreables > 0
     ? Math.round((1 - superficie.ha_equivalentes / superficie.ha_pastoreables) * 100)
     : 0;
@@ -497,55 +521,64 @@ function SuperficieYModulos({
   const maxPorAgua = caudal > 0 && litrosCabeza > 0 ? rodeoMaximoPorAgua(caudal, litrosCabeza) : null;
 
   const TRABA_TEXTO: Record<Modulacion['traba'], string> = {
-    agua:      'el caudal de la aguada: no alcanza a abrevar todo el rodeo junto en las dos horas que pide la norma',
-    distancia: 'la distancia al agua: una aguada sola no puede servir más superficie sin que el ganado deje de usar lo lejano',
-    rodeo:     'el tope de cabezas por rodeo que declaraste',
-    ninguna:   'ninguna, con los datos cargados',
+    agua:      t('el caudal de la aguada: no alcanza a abrevar todo el rodeo junto en las dos horas que pide la norma'),
+    distancia: t('la distancia al agua: una aguada sola no puede servir más superficie sin que el ganado deje de usar lo lejano'),
+    rodeo:     t('el tope de cabezas por rodeo que declaraste'),
+    ninguna:   t('ninguna, con los datos cargados'),
   };
 
   return (
     <div className="bg-white rounded-xl border border-bone-200 p-2.5 space-y-2">
-      <p className="text-[10px] font-semibold text-ink-700">La superficie que el ganado usa</p>
+      <p className="text-[10px] font-semibold text-ink-700">{t('La superficie que el ganado usa')}</p>
 
       <div className="grid grid-cols-3 gap-1.5 text-[10px]">
-        <Mini label="Del plano" valor={`${formatearNumero(superficie.ha_brutas)} ha`} />
-        <Mini label="De pastoreo" valor={`${formatearNumero(superficie.ha_pastoreables)} ha`} />
-        <Mini label="Equivalente" valor={`${formatearNumero(superficie.ha_equivalentes)} ha`} />
+        <Mini label={t('Del plano')} valor={`${formatearNumero(superficie.ha_brutas)} ha`} />
+        <Mini label={t('De pastoreo')} valor={`${formatearNumero(superficie.ha_pastoreables)} ha`} />
+        <Mini label={t('Equivalente')} valor={`${formatearNumero(superficie.ha_equivalentes)} ha`} />
       </div>
 
       {superficie.exclusiones.length > 0 && (
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
-          Sale del plano un {Math.round(superficie.exclusiones.reduce((s, e) => s + e.pct, 0))} %
-          que no es tierra de pastoreo:{' '}
-          {superficie.exclusiones.map(e => `${e.nombre.toLowerCase()} ${e.pct} %`).join(', ')}.
-          El suelo desnudo no se descuenta: sigue siendo campo, lo que pasa es que produce poco.
+          {t('Sale del plano un {pct} % que no es tierra de pastoreo: {cuales}. El suelo desnudo no se descuenta: sigue siendo campo, lo que pasa es que produce poco.', {
+            pct: Math.round(superficie.exclusiones.reduce((suma, e) => suma + e.pct, 0)),
+            cuales: superficie.exclusiones
+              .map(e => t('{clase} {pct} %', {
+                clase: t(e.nombre).toLowerCase(), pct: e.pct,
+              }))
+              .join(', '),
+          })}
         </p>
       )}
 
       {superficie.manda !== 'ninguno' && (
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
-          De lo que queda, el ganado usa el equivalente a un{' '}
-          <b>{Math.round(superficie.factor * 100)} %</b>: las hectáreas siguen ahí y siguen
-          produciendo pasto, pero el animal no las camina todas igual. Lo que más pesa es{' '}
-          <b>{superficie.manda === 'pendiente' ? 'la pendiente' : 'la distancia al agua'}</b>
-          {superficie.factor_pendiente !== null && superficie.factor_agua !== null && (
-            <> (pendiente {Math.round(superficie.factor_pendiente * 100)} %, agua{' '}
-            {Math.round(superficie.factor_agua * 100)} %)</>
-          )}
-          , y de los dos se toma el peor y <b>no el producto</b>: las dos reducciones
-          describen al mismo animal que no camina, así que multiplicarlas lo descontaría dos
-          veces. Son {perdidoPct} % menos de carga que calcular sobre el plano.
+          {/* Dos formas enteras, no una con un parentesis opcional pegado:
+              el parentesis lleva adentro los dos factores y en portugues no
+              cae en el mismo lugar de la oracion. */}
+          {superficie.factor_pendiente !== null && superficie.factor_agua !== null
+            ? tr('De lo que queda, el ganado usa el equivalente a un *{factor} %*: las hectáreas siguen ahí y siguen produciendo pasto, pero el animal no las camina todas igual. Lo que más pesa es *{manda}* (pendiente {pendiente} %, agua {agua} %), y de los dos se toma el peor y *no el producto*: las dos reducciones describen al mismo animal que no camina, así que multiplicarlas lo descontaría dos veces. Son {perdido} % menos de carga que calcular sobre el plano.', {
+              factor: Math.round(superficie.factor * 100),
+              manda: superficie.manda === 'pendiente' ? t('la pendiente') : t('la distancia al agua'),
+              pendiente: Math.round(superficie.factor_pendiente * 100),
+              agua: Math.round(superficie.factor_agua * 100),
+              perdido: perdidoPct,
+            }, texto => <b>{texto}</b>)
+            : tr('De lo que queda, el ganado usa el equivalente a un *{factor} %*: las hectáreas siguen ahí y siguen produciendo pasto, pero el animal no las camina todas igual. Lo que más pesa es *{manda}*, y de los dos se toma el peor y *no el producto*: las dos reducciones describen al mismo animal que no camina, así que multiplicarlas lo descontaría dos veces. Son {perdido} % menos de carga que calcular sobre el plano.', {
+              factor: Math.round(superficie.factor * 100),
+              manda: superficie.manda === 'pendiente' ? t('la pendiente') : t('la distancia al agua'),
+              perdido: perdidoPct,
+            }, texto => <b>{texto}</b>)}
         </p>
       )}
 
       {/* ── Lo que el productor declara ── */}
       <div className="border-t border-bone-100 pt-1.5 space-y-1.5">
         <div className="grid grid-cols-2 gap-1.5">
-          <Campo label="Aguadas" valor={aguadas} onValor={onAguadas} min={1} sufijo="" />
-          <Campo label="Caudal" valor={caudal} onValor={onCaudal} min={0} sufijo="L/min" />
+          <Campo label={t('Aguadas')} valor={aguadas} onValor={onAguadas} min={1} sufijo="" />
+          <Campo label={t('Caudal')} valor={caudal} onValor={onCaudal} min={0} sufijo="L/min" />
         </div>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] text-ink-700/60">El agua cae</span>
+          <span className="text-[10px] text-ink-700/60">{t('El agua cae')}</span>
           <div className="flex rounded-md overflow-hidden border border-bone-200">
             {([['centro', 'al medio'], ['borde', 'en un lado'], ['esquina', 'en una punta']] as const).map(([v, rotulo]) => (
               <button
@@ -560,76 +593,89 @@ function SuperficieYModulos({
             ))}
           </div>
         </div>
-        <Campo label="Tope de cabezas por rodeo (opcional)" valor={rodeoMax} onValor={onRodeoMax} min={0} sufijo="cab." />
+        <Campo label={t('Tope de cabezas por rodeo (opcional)')} valor={rodeoMax} onValor={onRodeoMax} min={0} sufijo="cab." />
       </div>
 
       {/* ── Los módulos ── */}
       <div className="border-t border-bone-100 pt-1.5 space-y-1">
         <div className="grid grid-cols-3 gap-1.5 text-[10px]">
-          <Mini label="Módulos" valor={`${modul.modulos}`} />
-          <Mini label="Cada uno" valor={`${formatearNumero(modul.ha_modulo)} ha`} />
-          <Mini label="Camina hasta" valor={`${formatearNumero(modul.distancia_maxima_m)} m`} />
+          <Mini label={t('Módulos')} valor={`${modul.modulos}`} />
+          <Mini label={t('Cada uno')} valor={`${formatearNumero(modul.ha_modulo)} ha`} />
+          <Mini label={t('Camina hasta')} valor={`${formatearNumero(modul.distancia_maxima_m)} m`} />
         </div>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
-          Es <b>el número más chico que cumple</b>, no el que queda lindo: cada subdivisión es
-          alambre, portón y recorrido. Lo que obliga a ese número es <b>{TRABA_TEXTO[modul.traba]}</b>.
+          {tr('Es *el número más chico que cumple*, no el que queda lindo: cada subdivisión es alambre, portón y recorrido. Lo que obliga a ese número es *{traba}*.', {
+            traba: TRABA_TEXTO[modul.traba],
+          }, texto => <b>{texto}</b>)}
+          {/* Tres formas enteras del reparto por restriccion, porque el tope
+              por rodeo es opcional y una oracion con un pedazo pegado al final
+              no se puede traducir. */}
           {modul.por_agua !== null && modul.por_distancia !== null && (
-            <> Por caudal pide {modul.por_agua}, por distancia {modul.por_distancia}
-            {modul.por_rodeo !== null ? <> y por tamaño de rodeo {modul.por_rodeo}</> : null}.</>
+            modul.por_rodeo !== null
+              ? <> {t('Por caudal pide {agua}, por distancia {distancia} y por tamaño de rodeo {rodeo}.', {
+                agua: modul.por_agua, distancia: modul.por_distancia,
+                rodeo: modul.por_rodeo,
+              })}</>
+              : <> {t('Por caudal pide {agua} y por distancia {distancia}.', {
+                agua: modul.por_agua, distancia: modul.por_distancia,
+              })}</>
           )}
         </p>
         {maxPorAgua !== null && maxPorAgua > 0 && (
           <p className="text-[9px] text-ink-700/50 leading-relaxed">
-            Una aguada de {caudal} L/min abreva <b>{maxPorAgua} cabezas</b> de{' '}
-            {Math.round(litrosCabeza)} L por día, porque el ganado va dos veces y cada tanda
-            tiene que entrar en dos horas. El tamaño del rodeo lo pone el agua, no el pasto.
+            {tr('Una aguada de {caudal} L/min abreva *{cabezas} cabezas* de {litros} L por día, porque el ganado va dos veces y cada tanda tiene que entrar en dos horas. El tamaño del rodeo lo pone el agua, no el pasto.', {
+              caudal, cabezas: maxPorAgua, litros: Math.round(litrosCabeza),
+            }, texto => <b>{texto}</b>)}
           </p>
         )}
         <p className="text-[9px] text-ink-700/50 leading-relaxed">
-          Con el agua {aguaEn === 'centro' ? 'al medio' : aguaEn === 'borde' ? 'en un lado' : 'en una punta'} del
-          potrero, un módulo de hasta <b>{formatearNumero(topeHa)} ha</b> no obliga a nadie a
-          caminar más de 1,6 km, que es donde la tabla empieza a descontar.
+          {tr('Con el agua {donde} del potrero, un módulo de hasta *{ha} ha* no obliga a nadie a caminar más de 1,6 km, que es donde la tabla empieza a descontar.', {
+            donde: aguaEn === 'centro' ? t('al medio') : aguaEn === 'borde' ? t('en un lado') : t('en una punta'),
+            ha: formatearNumero(topeHa),
+          }, texto => <b>{texto}</b>)}
           {aguaEn !== 'centro' && (
-            <> Al medio serían {formatearNumero(areaMaxima_ha(MILLA_M, 'centro'))} ha: mover el
-            bebedero es más barato que un alambrado.</>
+            <> {t('Al medio serían {ha} ha: mover el bebedero es más barato que un alambrado.', {
+              ha: formatearNumero(areaMaxima_ha(MILLA_M, 'centro')),
+            })}</>
           )}
         </p>
         {superficie.factor_agua !== null && superficie.factor_agua < 1 && (
           <p className="text-[9px] text-moss-700 leading-relaxed">
-            Hoy, con {aguadas === 1 ? 'una sola aguada' : `${aguadas} aguadas`}, la distancia te
-            saca {Math.round((1 - superficie.factor_agua) * 100)} % de la carga. Con{' '}
-            <b>{Math.max(1, Math.ceil(superficie.ha_pastoreables / topeHa))} aguadas</b> ese
-            descuento desaparece: no es un destino del campo, es una consecuencia de cuánta agua hay.
+            {tr('Hoy, con {cuantas}, la distancia te saca {pct} % de la carga. Con *{hacen_falta} aguadas* ese descuento desaparece: no es un destino del campo, es una consecuencia de cuánta agua hay.', {
+              cuantas: aguadas === 1
+                ? t('una sola aguada')
+                : t('{n} aguadas', { n: aguadas }),
+              pct: Math.round((1 - superficie.factor_agua) * 100),
+              hacen_falta: Math.max(1, Math.ceil(superficie.ha_pastoreables / topeHa)),
+            }, texto => <b>{texto}</b>)}
           </p>
         )}
       </div>
 
       {(superficie.cautelas.length > 0 || modul.avisos.length > 0) && (
         <div className="border-t border-bone-100 pt-1.5 space-y-0.5">
-          {[...modul.avisos, ...superficie.cautelas].map((t, i) => (
+          {[...modul.avisos, ...superficie.cautelas].map((aviso, i) => (
             <p key={i} className="text-[9px] text-clay-700/80 leading-relaxed flex gap-1">
-              <span className="shrink-0">·</span><span>{t}</span>
+              <span className="shrink-0">·</span><span>{aviso}</span>
             </p>
           ))}
         </div>
       )}
 
       <details className="text-[9px]">
-        <summary className="cursor-pointer select-none text-ink-700/45 hover:text-ink-700/70">de dónde salen estos números</summary>
+        <summary className="cursor-pointer select-none text-ink-700/45 hover:text-ink-700/70">{t('de dónde salen estos números')}</summary>
         <div className="pt-1 space-y-1 text-ink-700/55 leading-relaxed">
           <p>
-            <b>Uso admisible, pendiente y distancia al agua:</b> {FUENTE_HOLECHEK} Acá el uso es
-            del {usoPct} % porque el predio cae en la banda «{bandaUso.toLowerCase()}»; la regla de
-            dejar la mitad en pie, dice esa misma fuente, vale sólo para pastizales húmedos y de
-            anuales.
+            <b>{t('Uso admisible, pendiente y distancia al agua:')}</b> {FUENTE_HOLECHEK}{' '}
+            {t('Acá el uso es del {pct} % porque el predio cae en la banda «{banda}»; la regla de dejar la mitad en pie, dice esa misma fuente, vale sólo para pastizales húmedos y de anuales.', {
+              pct: usoPct, banda: t(bandaUso).toLowerCase(),
+            })}
           </p>
-          <p><b>Cómo se combinan los dos ajustes:</b> {FUENTE_B829} De ahí sale que se toma el peor y no el producto.</p>
+          <p><b>{t('Cómo se combinan los dos ajustes:')}</b> {FUENTE_B829}{' '}
+            {t('De ahí sale que se toma el peor y no el producto.')}</p>
           <p>
-            <b>Hasta dónde valen:</b> {FUENTE_GPS} Con collares GPS en seis campos encontraron que
-            el ajuste por pendiente se sostiene —y que donde falla es por conservador— pero que el
-            descuento por distancia <b>no se sostiene donde el agua es escasa</b>: con una sola
-            aguada el ganado camina bastante más de la milla. Son guías para una carga inicial, no
-            mediciones de este campo.
+            <b>{t('Hasta dónde valen:')}</b> {FUENTE_GPS}{' '}
+            {tr('Con collares GPS en seis campos encontraron que el ajuste por pendiente se sostiene —y que donde falla es por conservador— pero que el descuento por distancia *no se sostiene donde el agua es escasa*: con una sola aguada el ganado camina bastante más de la milla. Son guías para una carga inicial, no mediciones de este campo.', {}, texto => <b>{texto}</b>)}
           </p>
         </div>
       </details>

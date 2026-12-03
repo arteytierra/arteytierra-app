@@ -88,8 +88,14 @@
  *   idénticas a su clave, todas declaradas: hay palabras que el portugués
  *   escribe igual, y una entrada ausente no es lo mismo que una que coincide.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 21.806
- * palabras en 102 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **El rodeo y la producción** (fase 2d-9): el balance del cultivo, la
+ *   receptividad del campo y cuántos módulos de manejo pide el predio —con
+ *   la restricción que obliga a ese número, que es la única que vale la pena
+ *   discutir—. Dejó nueve entradas idénticas a su clave, que es el récord:
+ *   el vocabulario de la ganadería tiene mucho latín compartido.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 20.971
+ * palabras en 101 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)

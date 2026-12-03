@@ -988,9 +988,39 @@ Lo que sí cambia, y mucho: la represa es **barragem**, el caudal es
 El catálogo portugués quedó en **1.678 entradas, ~13.800 palabras, 229 kB**, y
 el chunk de cliente que lo lleva en **210 kB**.
 
-#### 2d-9 · Lo que falta de la fase 2
+#### 2d-9 · El rodeo y la producción · **hecho**
 
-**21.806 palabras en 102 archivos.** Es el trabajo que hace que prender la
+El balance del cultivo, la receptividad del campo y la etapa que decide
+cuántos módulos de manejo pide el predio. Son 78 entradas nuevas.
+
+**La oración más larga de la rebanada es la que justifica el número**: el
+equivalente vaca pide 15,9 Mcal por día y eso está bien medido —Cocimano,
+Lange y Menvielle, 1975—; lo que no se sabe es cuánta energía tiene el pasto
+de **este** campo. Estaba escrita en seis pedazos con cinco números
+intercalados, y así no se podía traducir: el orden de las partes no es el
+mismo en portugués.
+
+**Nueve entradas idénticas a su clave**, la rebanada que más coincidencias
+dejó: el vocabulario de la ganadería tiene mucho latín compartido y varios
+rótulos son una abreviatura. «Módulos», «Área:», «Déficit anual»,
+«Equivalente», «ETc», «Vol. m³», «Aguadas» y las dos plantillas donde no
+queda ninguna palabra.
+
+**Y un caso nuevo del borde: una tupla local, no una tabla de módulo.** Las
+dos sub-pestañas vivían en un `[[v, rótulo]] as const` **adentro** del
+componente, así que no hacía falta declararla como bloque indirecto ni
+envolver en el uso: se llama a `t()` en el literal mismo, porque la tupla se
+evalúa en cada render. El `v` de la izquierda sigue siendo el dato que elige
+la pestaña.
+
+El décimo `t` local de la fase, que ya es un patrón y no un accidente.
+
+El catálogo portugués quedó en **1.756 entradas, ~14.900 palabras, 243 kB**, y
+el chunk de cliente que lo lleva en **222 kB**.
+
+#### 2d-10 · Lo que falta de la fase 2
+
+**20.971 palabras en 101 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1006,9 +1036,8 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve:
-`ProduccionPanel.tsx` 835, `RepresaCriteriosBloque.tsx` 782,
-`ZonificacionGuiadaBloque.tsx` 758, `BioconstruccionBloque.tsx` 705,
-`SwalesPanel.tsx` 701, `app/api/` 1.205. Y
+`RepresaCriteriosBloque.tsx` 782, `ZonificacionGuiadaBloque.tsx` 758,
+`BioconstruccionBloque.tsx` 705, `SwalesPanel.tsx` 701, `app/api/` 1.205. Y
 las libs que escriben texto de pantalla y no entran en la cuenta de la
 cáscara: `lib/saludCalculo.ts` 2.342 —el texto de cada observación, cuyo
 marco ya habla portugués— y `lib/planilla.ts` 2.025. Las dos son prosa de
@@ -1018,14 +1047,15 @@ motor y ya tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx`
 **Y una deuda que dejó de ser teórica, y en la 2d-4 dejó de ser chica.** El
 catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 **168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
-de la serie), los 199 en la 2d-6 y los **229 kB** en la 2d-8 (229.322 bytes),
+de la serie), los 199 en la 2d-6, los 229 en la 2d-8 y los **243 kB** en la 2d-9
+(243.331 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
-**152** en la 2d-4, **181** en la 2d-6 y **210 kB** en la 2d-8 (209.864
-bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también
-quien lee en castellano**. Partirlo por idioma con `import()` era «para
-cuando pase los 100 kB» y ya pasó cinco veces.
+**152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8 y **222 kB** en
+la 2d-9 (222.167 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
+`/mapa`, **también quien lee en castellano**. Partirlo por idioma con
+`import()` era «para cuando pase los 100 kB» y ya pasó seis veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

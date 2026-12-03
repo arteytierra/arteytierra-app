@@ -2642,4 +2642,156 @@ export const pt: Catalogo = {
     'Os consumos por categoria e a captação por superfície são delegados a *captacion.ts*, com suas próprias fontes publicadas.',
   'Las fuentes cargadas acá se guardan con el proyecto. La autonomía se recalcula al abrirlo, porque depende del clima y de la captación: guardar el número sería guardar una conclusión vieja.':
     'As fontes carregadas aqui são salvas com o projeto. A autonomia é recalculada ao abri-lo, porque depende do clima e da captação: salvar o número seria salvar uma conclusão velha.',
+
+  // ─── 2d-9 · El rodeo y la producción ─────────────────────────────────────
+  //
+  // El balance del cultivo, la receptividad del campo y la etapa que decide
+  // cuántos módulos de manejo pide el predio. El rodeo es **rebanho**, el
+  // potrero **piquete**, el alambre **cerca**, la carga **lotação** y el
+  // pastizal natural **campo nativo**. «EV» se queda como está: es la unidad
+  // de Cocimano, Lange y Menvielle, y cambiarla por la «UA» brasileña sería
+  // cambiar el número sin cambiar la cuenta.
+  'Necesitás cargar los datos climáticos para el módulo de producción.':
+    'É preciso carregar os dados climáticos para o módulo de produção.',
+  'Producción agropecuaria': 'Produção agropecuária',
+  'Balance hídrico': 'Balanço hídrico',
+  'Ganadería': 'Pecuária',
+  // 'Área:', 'Déficit anual', 'ETc', 'Vol. m³', 'Equivalente', 'Aguadas',
+  // 'Módulos', '{clase} {pct} %' y '{n} aguadas' se escriben igual en
+  // portugués: están declarados como iguales a propósito en el guardia.
+  'Área:': 'Área:',
+  'Déficit anual': 'Déficit anual',
+  '{meses} meses con déficit': '{meses} meses com déficit',
+  'Reservorio necesario': 'Reservatório necessário',
+  'Lluvia vs ETc mensual': 'Chuva vs ETc mensal',
+  '{mes}: Lluvia {lluvia} mm · ETc {etc} mm':
+    '{mes}: Chuva {lluvia} mm · ETc {etc} mm',
+  'ETc': 'ETc',
+  'Vol. m³': 'Vol. m³',
+
+  // Los cuatro chips de la ganadería.
+  'Prod. forrajera': 'Prod. forrageira',
+  'kg MS/ha·año — piso de la banda medida, techo {techo}':
+    'kg MS/ha·ano — piso da faixa medida, teto {techo}',
+  'kg MS/ha·año — escalera por lluvia, sin fuente':
+    'kg MS/ha·ano — escada por chuva, sem fonte',
+  'Aguanta el pasto': 'O pasto aguenta',
+  '{min}–{max} según la calidad del forraje':
+    '{min}–{max} conforme a qualidade da forragem',
+  'Rodeo del predio': 'Rebanho da propriedade',
+  'Agua necesaria': 'Água necessária',
+  'en {mes}, el mes de más calor · {litros} L por cabeza':
+    'em {mes}, o mês mais quente · {litros} L por cabeça',
+  '{litros} L por cabeza en promedio': '{litros} L por cabeça em média',
+
+  // El requerimiento del animal, que es lo único bien medido de toda la
+  // cadena: lo que no se sabe es cuánta energía tiene el pasto de este campo.
+  'Un equivalente vaca pide *{mcal} Mcal* de energía por día (vaca de 400 kg criando un ternero hasta el destete; Cocimano, Lange y Menvielle, 1975). Con un pastizal natural de {calidad} Mcal/kg eso son *{kilos} kg de materia seca por día*. De lo que crece se le asigna al animal el *{uso} %*, que es el uso admisible publicado para un {banda} de {lluvia} mm de lluvia: el resto queda en pie para que la planta rebrote. Si tu pasto es mejor o más grosero, el campo aguanta entre {min} y {max} EV: por eso el número de arriba es una referencia y no un permiso.':
+    'Um equivalente vaca pede *{mcal} Mcal* de energia por dia (vaca de 400 kg criando um bezerro até o desmame; Cocimano, Lange e Menvielle, 1975). Com um campo nativo de {calidad} Mcal/kg isso são *{kilos} kg de matéria seca por dia*. Do que cresce atribui-se ao animal *{uso} %*, que é o uso admissível publicado para um {banda} de {lluvia} mm de chuva: o resto fica em pé para que a planta rebrote. Se o seu pasto é melhor ou mais grosseiro, o campo aguenta entre {min} e {max} EV: por isso o número de cima é uma referência e não uma permissão.',
+
+  // De dónde salió el kilo de forraje, y el contraste del Miami Model, que es
+  // un test de una sola dirección: puede desmentir, no confirmar.
+  'De dónde sale este número: cortes de pasto medidos.':
+    'De onde sai este número: cortes de pasto medidos.',
+  'De dónde sale este número: de una escalera sin fuente.':
+    'De onde sai este número: de uma escada sem fonte.',
+  'Fuente: {fuente}.': 'Fonte: {fuente}.',
+  'El clima desmiente esta cifra.': 'O clima desmente esta cifra.',
+  'Esta cifra queda arriba de lo que el clima explica.':
+    'Esta cifra fica acima do que o clima explica.',
+  'Contraste con el clima:': 'Contraste com o clima:',
+  'Miami Model (Lieth, 1975) sobre {lluvia} mm y {temp} °C de medias anuales. Es NPP total del ecosistema, no forraje: en un bosque la capa herbácea medida es del 0,4 % al 10 % de ese número.':
+    'Miami Model (Lieth, 1975) sobre {lluvia} mm e {temp} °C de médias anuais. É NPP total do ecossistema, não forragem: numa floresta a camada herbácea medida é de 0,4 % a 10 % desse número.',
+
+  // El rodeo, que es uno solo para toda la app.
+  'El rodeo del predio': 'O rebanho da propriedade',
+  'Llevarlo a las {cabezas} cabezas que aguanta el pasto':
+    'Levá-lo às {cabezas} cabeças que o pasto aguenta',
+  'El rodeo declarado pide {ev} EV más que la receptividad estimada. O el campo produce más forraje del que estima el modelo, o hace falta suplementar.':
+    'O rebanho declarado pede {ev} EV mais do que a receptividade estimada. Ou o campo produz mais forragem do que o modelo estima, ou é preciso suplementar.',
+  'Este rodeo también dimensiona el agua de la represa: {m3} m³ en el mes de más calor entre bebida y riego. Una cabeza promedio de este rodeo pesa {ev} EV.':
+    'Este rebanho também dimensiona a água da barragem: {m3} m³ no mês mais quente entre bebida e irrigação. Uma cabeça média deste rebanho pesa {ev} EV.',
+
+  // Los potreros de Voisin.
+  'Potreros Voisin': 'Piquetes Voisin',
+  'Pastoreo rotativo Voisin': 'Pastoreio rotativo Voisin',
+  'Con {potreros} potreros de ~{ha} ha, el ganado rota cada {ocupacion} días y el pasto descansa ~{descanso} días entre pastoreos.':
+    'Com {potreros} piquetes de ~{ha} ha, o gado roda a cada {ocupacion} dias e o pasto descansa ~{descanso} dias entre pastoreios.',
+  'Basado en producción forrajera natural estimada por precipitación anual ({lluvia} mm). No reemplaza análisis de suelo ni asesoramiento.':
+    'Baseado em produção de forragem natural estimada pela precipitação anual ({lluvia} mm). Não substitui análise de solo nem assessoria.',
+
+  // El puntero al balance de agua, que es la pregunta que ninguna de estas
+  // pestañas puede contestar sola.
+  '¿Alcanza el agua para todo esto?': 'A água é suficiente para tudo isso?',
+  'Lo que este rodeo toma por día ya viaja solo a *{destino}*, junto con el riego, los consumos de Captación y las represas dimensionadas. Ahí se compara contra la racha seca de este predio, que es la única pregunta que ninguna de estas pestañas puede contestar sola.':
+    'O que este rebanho toma por dia já viaja sozinho para *{destino}*, junto com a irrigação, os consumos de Captação e as barragens dimensionadas. Lá se compara contra a estiagem desta propriedade, que é a única pergunta que nenhuma destas abas pode responder sozinha.',
+  'Agua · Balance de agua': 'Água · Balanço de água',
+
+  // La traba: cuál es la restricción que obliga al número de módulos, que es
+  // la única que vale la pena discutir.
+  'el caudal de la aguada: no alcanza a abrevar todo el rodeo junto en las dos horas que pide la norma':
+    'a vazão da aguada: não dá para dar água a todo o rebanho junto nas duas horas que a norma pede',
+  'la distancia al agua: una aguada sola no puede servir más superficie sin que el ganado deje de usar lo lejano':
+    'a distância até a água: uma aguada sozinha não pode servir mais superfície sem que o gado deixe de usar o que está longe',
+  'el tope de cabezas por rodeo que declaraste':
+    'o limite de cabeças por rebanho que você declarou',
+  'ninguna, con los datos cargados': 'nenhuma, com os dados carregados',
+
+  // La superficie efectiva: las hectáreas del plano no son hectáreas de
+  // pastoreo, y los dos ajustes no se multiplican.
+  'La superficie que el ganado usa': 'A superfície que o gado usa',
+  'Del plano': 'Do plano',
+  'De pastoreo': 'De pastoreio',
+  'Equivalente': 'Equivalente',
+  'Sale del plano un {pct} % que no es tierra de pastoreo: {cuales}. El suelo desnudo no se descuenta: sigue siendo campo, lo que pasa es que produce poco.':
+    'Sai do plano {pct} % que não é terra de pastoreio: {cuales}. O solo nu não se desconta: continua sendo campo, o que acontece é que produz pouco.',
+  '{clase} {pct} %': '{clase} {pct} %',
+  'De lo que queda, el ganado usa el equivalente a un *{factor} %*: las hectáreas siguen ahí y siguen produciendo pasto, pero el animal no las camina todas igual. Lo que más pesa es *{manda}* (pendiente {pendiente} %, agua {agua} %), y de los dos se toma el peor y *no el producto*: las dos reducciones describen al mismo animal que no camina, así que multiplicarlas lo descontaría dos veces. Son {perdido} % menos de carga que calcular sobre el plano.':
+    'Do que resta, o gado usa o equivalente a *{factor} %*: os hectares continuam ali e continuam produzindo pasto, mas o animal não os caminha todos igual. O que mais pesa é *{manda}* (declive {pendiente} %, água {agua} %), e dos dois se toma o pior e *não o produto*: as duas reduções descrevem o mesmo animal que não caminha, então multiplicá-las o descontaria duas vezes. São {perdido} % menos de lotação do que calcular sobre o plano.',
+  'De lo que queda, el ganado usa el equivalente a un *{factor} %*: las hectáreas siguen ahí y siguen produciendo pasto, pero el animal no las camina todas igual. Lo que más pesa es *{manda}*, y de los dos se toma el peor y *no el producto*: las dos reducciones describen al mismo animal que no camina, así que multiplicarlas lo descontaría dos veces. Son {perdido} % menos de carga que calcular sobre el plano.':
+    'Do que resta, o gado usa o equivalente a *{factor} %*: os hectares continuam ali e continuam produzindo pasto, mas o animal não os caminha todos igual. O que mais pesa é *{manda}*, e dos dois se toma o pior e *não o produto*: as duas reduções descrevem o mesmo animal que não caminha, então multiplicá-las o descontaria duas vezes. São {perdido} % menos de lotação do que calcular sobre o plano.',
+  'la pendiente': 'o declive',
+  'la distancia al agua': 'a distância até a água',
+
+  // Lo que el productor declara y la app no puede saber.
+  'Aguadas': 'Aguadas',
+  'El agua cae': 'A água cai',
+  'Tope de cabezas por rodeo (opcional)':
+    'Limite de cabeças por rebanho (opcional)',
+
+  // Los módulos de manejo.
+  'Módulos': 'Módulos',
+  'Cada uno': 'Cada um',
+  'Camina hasta': 'Caminha até',
+  'Es *el número más chico que cumple*, no el que queda lindo: cada subdivisión es alambre, portón y recorrido. Lo que obliga a ese número es *{traba}*.':
+    'É *o número mais baixo que cumpre*, não o que fica bonito: cada subdivisão é cerca, porteira e percurso. O que obriga a esse número é *{traba}*.',
+  'Por caudal pide {agua}, por distancia {distancia} y por tamaño de rodeo {rodeo}.':
+    'Por vazão pede {agua}, por distância {distancia} e por tamanho de rebanho {rodeo}.',
+  'Por caudal pide {agua} y por distancia {distancia}.':
+    'Por vazão pede {agua} e por distância {distancia}.',
+  'Una aguada de {caudal} L/min abreva *{cabezas} cabezas* de {litros} L por día, porque el ganado va dos veces y cada tanda tiene que entrar en dos horas. El tamaño del rodeo lo pone el agua, no el pasto.':
+    'Uma aguada de {caudal} L/min dá água a *{cabezas} cabeças* de {litros} L por dia, porque o gado vai duas vezes e cada turma tem que entrar em duas horas. O tamanho do rebanho é posto pela água, não pelo pasto.',
+  'Con el agua {donde} del potrero, un módulo de hasta *{ha} ha* no obliga a nadie a caminar más de 1,6 km, que es donde la tabla empieza a descontar.':
+    'Com a água {donde} do piquete, um módulo de até *{ha} ha* não obriga ninguém a caminhar mais de 1,6 km, que é onde a tabela começa a descontar.',
+  'al medio': 'no meio',
+  'en un lado': 'num lado',
+  'en una punta': 'numa ponta',
+  'Al medio serían {ha} ha: mover el bebedero es más barato que un alambrado.':
+    'No meio seriam {ha} ha: mover o bebedouro é mais barato que uma cerca.',
+  'Hoy, con {cuantas}, la distancia te saca {pct} % de la carga. Con *{hacen_falta} aguadas* ese descuento desaparece: no es un destino del campo, es una consecuencia de cuánta agua hay.':
+    'Hoje, com {cuantas}, a distância tira {pct} % da lotação. Com *{hacen_falta} aguadas* esse desconto desaparece: não é um destino do campo, é uma consequência de quanta água há.',
+  'una sola aguada': 'uma só aguada',
+  '{n} aguadas': '{n} aguadas',
+
+  // Las tres fuentes del desplegable, con su rango de validez.
+  'Uso admisible, pendiente y distancia al agua:':
+    'Uso admissível, declive e distância até a água:',
+  'Acá el uso es del {pct} % porque el predio cae en la banda «{banda}»; la regla de dejar la mitad en pie, dice esa misma fuente, vale sólo para pastizales húmedos y de anuales.':
+    'Aqui o uso é de {pct} % porque a propriedade cai na faixa «{banda}»; a regra de deixar a metade em pé, diz essa mesma fonte, vale só para campos úmidos e de anuais.',
+  'Cómo se combinan los dos ajustes:': 'Como se combinam os dois ajustes:',
+  'De ahí sale que se toma el peor y no el producto.':
+    'Daí sai que se toma o pior e não o produto.',
+  'Hasta dónde valen:': 'Até onde valem:',
+  'Con collares GPS en seis campos encontraron que el ajuste por pendiente se sostiene —y que donde falla es por conservador— pero que el descuento por distancia *no se sostiene donde el agua es escasa*: con una sola aguada el ganado camina bastante más de la milla. Son guías para una carga inicial, no mediciones de este campo.':
+    'Com coleiras GPS em seis campos encontraram que o ajuste por declive se sustenta —e que onde falha é por conservador— mas que o desconto por distância *não se sustenta onde a água é escassa*: com uma só aguada o gado caminha bastante mais do que a milha. São guias para uma lotação inicial, não medições deste campo.',
 };
