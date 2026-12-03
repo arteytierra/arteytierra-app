@@ -49,6 +49,7 @@ import { aguaInicialPorCapaMm } from '@/lib/aguaDelPerfil';
 import { cnDePastizal } from '@/lib/escurrimientoForraje';
 import type { Insumos } from '@/lib/forrajeMedido';
 import type { DatosSuelo } from '@/lib/suelos';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 /**
  * Cuántos días antes del rebrote se trae la serie para calentar el perfil.
@@ -162,6 +163,8 @@ interface Props {
 }
 
 export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onIrASuelo }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const [modo, setModo] = useState<'kg_ha' | 'aro'>('aro');
   const [kgHa, setKgHa] = useState(2000);
   const [gramos, setGramos] = useState(60);
@@ -259,15 +262,11 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
         textura_del_pixel?: { clase: string } | null;
       };
       if (!r.ok || !j.dias) {
-        setErrorSerie(j.error ?? 'No se pudo traer la serie diaria de este punto.');
+        setErrorSerie(j.error ?? t('No se pudo traer la serie diaria de este punto.'));
         return;
       }
       if ((j.nulos ?? 0) > 0) {
-        setErrorSerie(
-          `La serie tiene ${j.nulos} días incompletos en esa ventana. El reanálisis llega con unos `
-          + 'días de atraso, así que si el corte es muy reciente hay que esperar; '
-          + 'rellenar esos días con cero convertiría un hueco en una seca.',
-        );
+        setErrorSerie(t('La serie tiene {nulos} días incompletos en esa ventana. El reanálisis llega con unos días de atraso, así que si el corte es muy reciente hay que esperar; rellenar esos días con cero convertiría un hueco en una seca.', { nulos: j.nulos ?? 0 }));
         return;
       }
 
@@ -283,7 +282,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
       setTexturaDelCorte(j.textura_del_pixel?.clase ?? null);
       const previos = ventanaDeBalance(j.dias, arranque, sumarDias(desde, -1), coefEo);
       if (temporada === null) {
-        setErrorSerie('La serie no cubre completa la temporada que declaraste.');
+        setErrorSerie(t('La serie no cubre completa la temporada que declaraste.'));
         return;
       }
 
@@ -310,7 +309,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
         dias: temporada.dias.length,
       });
     } catch {
-      setErrorSerie('Falló el pedido de la serie diaria. Reintentá en unos segundos.');
+      setErrorSerie(t('Falló el pedido de la serie diaria. Reintentá en unos segundos.'));
     } finally {
       setCargando(false);
     }
@@ -338,12 +337,12 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
       const r = await fetch(url);
       const j = await r.json() as RespuestaDeAnios & { error?: string };
       if (!r.ok || !j.anios) {
-        setErrorAnios(j.error ?? 'No se pudo traer la serie completa de este punto.');
+        setErrorAnios(j.error ?? t('No se pudo traer la serie completa de este punto.'));
         return;
       }
       setAnios(j);
     } catch {
-      setErrorAnios('Falló el pedido de la serie completa. Reintentá en unos segundos.');
+      setErrorAnios(t('Falló el pedido de la serie completa. Reintentá en unos segundos.'));
     } finally {
       setCargandoAnios(false);
     }
@@ -460,120 +459,120 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
     <details className="bg-white rounded-xl border border-bone-200 overflow-hidden">
       <summary className="px-3 py-2 text-[11px] font-medium text-ink-700 cursor-pointer select-none flex items-center gap-1.5 hover:bg-bone-50">
         <Scissors className="w-3 h-3 text-moss-700" />
-        ¿Cortaste pasto en el predio? El forraje puede salir de ahí
+        {t('¿Cortaste pasto en el predio? El forraje puede salir de ahí')}
       </summary>
 
       <div className="px-3 pb-3 space-y-3">
         <p className="text-[10px] text-ink-700/60 leading-relaxed">
-          Los {formatearNumero(forrajeActual)} kg MS/ha·año de arriba salen de una escalera
-          por lluvia anual <b>sin fuente</b>, y ese número multiplica la carga, el rodeo y el agua.
-          Un corte de pasto de este campo lo reemplaza por una medición, y además deja despejar el
-          techo del sitio con el balance hídrico diario de Wight y Hanks.
+          {tr('Los {kg} kg MS/ha·año de arriba salen de una escalera por lluvia anual *sin fuente*, y ese número multiplica la carga, el rodeo y el agua. Un corte de pasto de este campo lo reemplaza por una medición, y además deja despejar el techo del sitio con el balance hídrico diario de Wight y Hanks.', {
+            kg: formatearNumero(forrajeActual),
+          }, texto => <b>{texto}</b>)}
         </p>
 
         {!datosSuelo && (
           <p className="text-[10px] text-ink-700/55 flex gap-1.5">
             <TriangleAlert className="w-3.5 h-3.5 shrink-0 text-sun-500" />
-            Hace falta el <button onClick={onIrASuelo} className="underline text-moss-700">suelo</button>:
-            el balance necesita el agua útil del perfil, capa por capa.
+            {tr('Hace falta el *suelo*: el balance necesita el agua útil del perfil, capa por capa.',
+              undefined,
+              texto => <button onClick={onIrASuelo} className="underline text-moss-700">{texto}</button>)}
           </p>
         )}
         {datosSuelo && agua === null && (
           <p className="text-[10px] text-clay-700 flex gap-1.5">
             <TriangleAlert className="w-3.5 h-3.5 shrink-0" />
-            El perfil de este punto no llega a los 90 cm que el modelo reparte en tres capas, o
-            alguna capa quedó sin agua útil. No se puede correr el balance acá.
+            {t('El perfil de este punto no llega a los 90 cm que el modelo reparte en tres capas, o alguna capa quedó sin agua útil. No se puede correr el balance acá.')}
           </p>
         )}
 
         {/* ── Cuánto ── */}
         <div className="space-y-2">
           <div className="flex gap-1">
-            {([['aro', 'Pesé aros'], ['kg_ha', 'Tengo kg/ha']] as const).map(([v, t]) => (
+            {([['aro', t('Pesé aros')], ['kg_ha', t('Tengo kg/ha')]] as const).map(([v, rotulo]) => (
               <button key={v} onClick={() => setModo(v)}
                 className={`flex-1 text-[10px] rounded-lg border px-2 py-1 ${
                   modo === v ? 'bg-moss-50 border-moss-200 text-moss-700' : 'bg-bone-50 border-bone-200 text-ink-700/60'
-                }`}>{t}</button>
+                }`}>{rotulo}</button>
             ))}
           </div>
           {modo === 'aro' ? (
             <div className="grid grid-cols-2 gap-2">
-              <Campo label="Materia seca del aro (g)">
+              <Campo label={t('Materia seca del aro (g)')}>
                 <Num v={gramos} set={setGramos} step={5} />
               </Campo>
-              <Campo label="Superficie del aro (m²)">
+              <Campo label={t('Superficie del aro (m²)')}>
                 <Num v={areaAro} set={setAreaAro} step={0.05} />
               </Campo>
             </div>
           ) : (
-            <Campo label="Materia seca cosechada (kg/ha)">
+            <Campo label={t('Materia seca cosechada (kg/ha)')}>
               <Num v={kgHa} set={setKgHa} step={100} />
             </Campo>
           )}
           {modo === 'aro' && (
             <p className="text-[9px] text-ink-700/50">
-              Son {formatearHasta(rendimiento, 0)} kg MS/ha. Un
-              aro solo no alcanza: cortá varios y promedialos antes de cargar el número.
+              {t('Son {kg} kg MS/ha. Un aro solo no alcanza: cortá varios y promedialos antes de cargar el número.', {
+                kg: formatearHasta(rendimiento, 0),
+              })}
             </p>
           )}
         </div>
 
         {/* ── Qué corte fue ── */}
         <div className="grid grid-cols-2 gap-2">
-          <Campo label="¿Cuándo se cortó?">
+          <Campo label={t('¿Cuándo se cortó?')}>
             <Sel v={cuando} set={setCuando} ops={CUANDO} />
           </Campo>
-          <Campo label="Cortes del paño en la temporada">
+          <Campo label={t('Cortes del paño en la temporada')}>
             <Num v={cortes} set={n => { setCortes(n); if (n <= 1) { setEsSuma(false); setOrden(1); } }} step={1} />
           </Campo>
           {cortes > 1 && (
             <>
-              <Campo label="El número de arriba es…">
+              <Campo label={t('El número de arriba es…')}>
                 <select value={esSuma ? 'suma' : 'uno'} onChange={e => setEsSuma(e.target.value === 'suma')}
                   className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white">
-                  <option value="uno">Un corte solo</option>
-                  <option value="suma">La suma de la temporada</option>
+                  <option value="uno">{t('Un corte solo')}</option>
+                  <option value="suma">{t('La suma de la temporada')}</option>
                 </select>
               </Campo>
               {!esSuma && (
-                <Campo label="¿Qué corte de la temporada?">
+                <Campo label={t('¿Qué corte de la temporada?')}>
                   <Num v={orden} set={setOrden} step={1} />
                 </Campo>
               )}
             </>
           )}
-          <Campo label="¿Qué se levantó?">
+          <Campo label={t('¿Qué se levantó?')}>
             <Sel v={queSeCorto} set={setQueSeCorto} ops={QUE_SE_CORTO} />
           </Campo>
-          <Campo label="¿Cómo se pesó?">
+          <Campo label={t('¿Cómo se pesó?')}>
             <Sel v={peso} set={setPeso} ops={PESO} />
           </Campo>
-          <Campo label="Remanente en pie (cm)">
+          <Campo label={t('Remanente en pie (cm)')}>
             <Num v={remanente} set={setRemanente} step={1} />
           </Campo>
-          <Campo label="¿Qué había en el paño?">
+          <Campo label={t('¿Qué había en el paño?')}>
             <Sel v={queHabia} set={setQueHabia} ops={QUE_HABIA} />
           </Campo>
-          <Campo label="¿Recibió algo?">
+          <Campo label={t('¿Recibió algo?')}>
             <Sel v={insumos} set={setInsumos} ops={INSUMOS} />
           </Campo>
         </div>
 
         {/* ── Las dos fechas ── */}
         <div className="grid grid-cols-2 gap-2">
-          <Campo label="Arrancó a crecer">
+          <Campo label={t('Arrancó a crecer')}>
             <input type="date" value={desde} onChange={e => setDesde(e.target.value)}
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
           </Campo>
-          <Campo label="Día del corte">
+          <Campo label={t('Día del corte')}>
             <input type="date" value={hasta} onChange={e => setHasta(e.target.value)}
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
           </Campo>
         </div>
         <p className="text-[9px] text-ink-700/50 leading-relaxed">
-          Esas dos fechas son la temporada que el balance va a correr día por día. Además se traen
-          los {DIAS_CALENTAMIENTO} días anteriores para arrancar el perfil con la lluvia real que
-          hubo, en vez de suponer cuánta agua tenía.
+          {t('Esas dos fechas son la temporada que el balance va a correr día por día. Además se traen los {dias} días anteriores para arrancar el perfil con la lluvia real que hubo, en vez de suponer cuánta agua tenía.', {
+            dias: DIAS_CALENTAMIENTO,
+          })}
         </p>
 
         {/* ── Lo que la compuerta ya puede decir sin la serie ── */}
@@ -581,13 +580,13 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
           <div className="rounded-lg border border-clay-200 bg-clay-100/40 p-2.5 space-y-2">
             <p className="text-[10px] font-medium text-clay-700 flex items-center gap-1">
               <TriangleAlert className="w-3 h-3" />
-              Ese corte no es la magnitud que el modelo necesita
+              {t('Ese corte no es la magnitud que el modelo necesita')}
             </p>
             {compuerta.rechazos.map(r => (
               <div key={r.motivo} className="space-y-0.5">
                 <p className="text-[9px] text-clay-700 leading-relaxed">{r.por_que}</p>
                 <p className="text-[9px] text-ink-700/70 leading-relaxed">
-                  <b>Qué medir:</b> {r.que_medir}
+                  <b>{t('Qué medir:')}</b> {r.que_medir}
                 </p>
               </div>
             ))}
@@ -598,7 +597,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
           disabled={cargando || !compuerta.sirve || !datosSuelo || agua === null || !fechasListas}
           className="w-full text-xs rounded-lg bg-moss-700 text-bone-50 px-3 py-2 disabled:opacity-40 flex items-center justify-center gap-1.5">
           {cargando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Scissors className="w-3.5 h-3.5" />}
-          {cargando ? 'Corriendo el balance día por día…' : 'Correr el balance de esa temporada'}
+          {cargando ? t('Corriendo el balance día por día…') : t('Correr el balance de esa temporada')}
         </button>
 
         {errorSerie && (
@@ -611,28 +610,32 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
         {res && (
           <div className="space-y-2.5">
             <div className="grid grid-cols-2 gap-2">
-              <Dato label="El corte medido"
+              <Dato label={t('El corte medido')}
                 valor={`${formatearNumero(Math.round(rendimiento))} kg/ha`}
-                sub={`${res.dias} días, ${Math.round(res.lluvia_mm)} mm de lluvia`} />
-              <Dato label="Sed de la temporada" valor={res.indice !== null ? res.indice.toFixed(2) : '—'}
-                sub="T/Tp: 1,00 es agua sin limitar" />
+                sub={t('{dias} días, {lluvia} mm de lluvia', {
+                  dias: res.dias, lluvia: Math.round(res.lluvia_mm),
+                })} />
+              <Dato label={t('Sed de la temporada')} valor={res.indice !== null ? res.indice.toFixed(2) : '—'}
+                sub={t('T/Tp: 1,00 es agua sin limitar')} />
             </div>
 
             {banda && (
               <div className="rounded-lg border border-bone-200 bg-bone-50 p-2.5 space-y-1">
                 <p className="text-[10px] text-ink-700/60">El techo del sitio (Yp), según el agua que tuviera el perfil</p>
                 <p className="font-mono text-sm text-ink-900">
-                  {formatearNumero(Math.round(banda.perfil_lleno))} a{' '}
-                  {formatearNumero(Math.round(banda.perfil_seco))} kg MS/ha
+                  {t('{desde} a {hasta} kg MS/ha', {
+                    desde: formatearNumero(Math.round(banda.perfil_lleno)),
+                    hasta: formatearNumero(Math.round(banda.perfil_seco)),
+                  })}
                 </p>
                 <p className="text-[9px] text-ink-700/60 leading-relaxed">
                   La punta baja es la conservadora.
                   {anchoBanda !== null && anchoBanda > 1.3 && (
                     <>
-                      {' '}La banda salió <b>{anchoBanda.toFixed(1)} veces ancha</b> porque la
-                      temporada fue seca: ahí el perfil no se recarga y recuerda con qué empezó, así
-                      que ningún mes extra de historia la cierra. Lo que la cierra es medir el agua
-                      del suelo cuando arranca el rebrote.
+                      {' '}
+                      {tr('La banda salió *{ancho} veces ancha* porque la temporada fue seca: ahí el perfil no se recarga y recuerda con qué empezó, así que ningún mes extra de historia la cierra. Lo que la cierra es medir el agua del suelo cuando arranca el rebrote.', {
+                        ancho: anchoBanda.toFixed(1),
+                      }, texto => <b>{texto}</b>)}
                     </>
                   )}
                 </p>
@@ -642,32 +645,26 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
             <button onClick={() => onForraje(Math.round(rendimiento))}
               className="w-full text-[11px] rounded-lg border border-moss-200 bg-moss-50 text-moss-700 px-3 py-1.5 flex items-center justify-center gap-1.5">
               <ArrowDownToLine className="w-3 h-3" />
-              Usar los {formatearNumero(Math.round(rendimiento))} kg/ha del corte arriba
+              {t('Usar los {kg} kg/ha del corte arriba', {
+                kg: formatearNumero(Math.round(rendimiento)),
+              })}
             </button>
             <p className="text-[9px] text-ink-700/50 leading-relaxed">
-              Se ofrece el corte y no el techo: el Yp es lo que el campo daría con el agua sin
-              limitar, y cargarlo como forraje del año dimensionaría el rodeo para un año que puede
-              no llegar. Y un corte es una temporada: con la de otro año el número cambia.
+              {t('Se ofrece el corte y no el techo: el Yp es lo que el campo daría con el agua sin limitar, y cargarlo como forraje del año dimensionaría el rodeo para un año que puede no llegar. Y un corte es una temporada: con la de otro año el número cambia.')}
             </p>
             <p className="text-[9px] text-ink-700/50 leading-relaxed">
-              <b>El campo dice «por año» y esto es materia en pie</b>, que no es lo mismo: un pico
-              de materia en pie es el{' '}
-              {Math.round(EL_PICO_NO_ES_LA_PRODUCCION_ANUAL.fraccion.minima * 100)} a{' '}
-              {Math.round(EL_PICO_NO_ES_LA_PRODUCCION_ANUAL.fraccion.maxima * 100)} % de lo que el
-              pastizal produjo en la temporada, porque el resto murió o se cayó antes del corte.
-              <b> Igual no hay que multiplicarlo</b>: el uso admisible que viene después está
-              calibrado contra ensayos definidos por el forraje que dejan en pie, y corregir hacia
-              arriba sumaría a la carga el pasto que se descompuso antes de que llegara el animal.
+              {tr('*El campo dice «por año» y esto es materia en pie*, que no es lo mismo: un pico de materia en pie es el {minima} a {maxima} % de lo que el pastizal produjo en la temporada, porque el resto murió o se cayó antes del corte. *Igual no hay que multiplicarlo*: el uso admisible que viene después está calibrado contra ensayos definidos por el forraje que dejan en pie, y corregir hacia arriba sumaría a la carga el pasto que se descompuso antes de que llegara el animal.', {
+                minima: Math.round(EL_PICO_NO_ES_LA_PRODUCCION_ANUAL.fraccion.minima * 100),
+                maxima: Math.round(EL_PICO_NO_ES_LA_PRODUCCION_ANUAL.fraccion.maxima * 100),
+              }, texto => <b>{texto}</b>)}
             </p>
 
             {/* ── El tercer paso: el forraje año por año ── */}
             <div className="rounded-lg border border-bone-200 bg-white p-2.5 space-y-2">
               <p className="text-[10px] text-ink-700/70 leading-relaxed">
-                <b>Ese corte es de un año.</b> El techo del sitio repartido en las temporadas que de
-                verdad pasaron dice cuánto forraje hubo en cada una, y con eso se puede elegir para
-                qué año dimensionar el rodeo. En el sitio donde este modelo está validado, un año
-                bueno dio <b>{EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.ancho.toFixed(1)} veces</b>{' '}
-                el forraje de uno malo.
+                {tr('*Ese corte es de un año.* El techo del sitio repartido en las temporadas que de verdad pasaron dice cuánto forraje hubo en cada una, y con eso se puede elegir para qué año dimensionar el rodeo. En el sitio donde este modelo está validado, un año bueno dio *{ancho} veces* el forraje de uno malo.', {
+                  ancho: EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.ancho.toFixed(1),
+                }, texto => <b>{texto}</b>)}
               </p>
 
               {anios === null ? (
@@ -677,89 +674,84 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                     ? <Loader2 className="w-3 h-3 animate-spin" />
                     : <CalendarRange className="w-3 h-3" />}
                   {cargandoAnios
-                    ? 'Corriendo el balance de sesenta temporadas…'
-                    : 'Repartir el techo en los años que pasaron'}
+                    ? t('Corriendo el balance de sesenta temporadas…')
+                    : t('Repartir el techo en los años que pasaron')}
                 </button>
               ) : (
                 <>
                   {!mismaEo ? (
                     <p className="text-[10px] text-clay-700 leading-relaxed flex gap-1.5">
                       <TriangleAlert className="w-3.5 h-3.5 shrink-0" />
-                      El corte y la serie se corrieron con dos demandas atmosféricas distintas
-                      —una con la Eo de Jensen-Haise y la otra con la ETo de FAO-56— y los dos
-                      índices no son comparables: multiplicarlos daría kilos con un 16 % de error
-                      que no se ve. Volvé a pedir las dos cosas en un rato.
+                      {t('El corte y la serie se corrieron con dos demandas atmosféricas distintas —una con la Eo de Jensen-Haise y la otra con la ETo de FAO-56— y los dos índices no son comparables: multiplicarlos daría kilos con un 16 % de error que no se ve. Volvé a pedir las dos cosas en un rato.')}
                     </p>
                   ) : !mismoFactor ? (
                     <p className="text-[10px] text-clay-700 leading-relaxed flex gap-1.5">
                       <TriangleAlert className="w-3.5 h-3.5 shrink-0" />
-                      Una de las dos corridas restringió la extracción de las capas profundas por
-                      temperatura de suelo y la otra no, así que los dos índices no son
-                      comparables. Volvé a pedir las dos cosas en un rato.
+                      {t('Una de las dos corridas restringió la extracción de las capas profundas por temperatura de suelo y la otra no, así que los dos índices no son comparables. Volvé a pedir las dos cosas en un rato.')}
                     </p>
                   ) : !mismaAgua ? (
                     <p className="text-[10px] text-clay-700 leading-relaxed flex gap-1.5">
                       <TriangleAlert className="w-3.5 h-3.5 shrink-0" />
-                      Una de las dos corridas arrancó la temporada con el agua del perfil medida y
-                      la otra con la que deja el balance de invierno, y entre las dos los kilos del
-                      año seco cambian hasta un 39 %. Volvé a pedir las dos cosas en un rato.
+                      {t('Una de las dos corridas arrancó la temporada con el agua del perfil medida y la otra con la que deja el balance de invierno, y entre las dos los kilos del año seco cambian hasta un 39 %. Volvé a pedir las dos cosas en un rato.')}
                     </p>
                   ) : !mismaTextura ? (
                     <p className="text-[10px] text-clay-700 leading-relaxed flex gap-1.5">
                       <TriangleAlert className="w-3.5 h-3.5 shrink-0" />
-                      Las dos corridas identificaron una clase de textura distinta para el mismo
-                      píxel, así que pasaron la humedad del reanalísis a agua útil con dos suelos
-                      distintos: entre las dos clases más parecidas el agua del mismo día cambia
-                      hasta 22 mm sobre 150. Volvé a pedir las dos cosas en un rato.
+                      {t('Las dos corridas identificaron una clase de textura distinta para el mismo píxel, así que pasaron la humedad del reanalísis a agua útil con dos suelos distintos: entre las dos clases más parecidas el agua del mismo día cambia hasta 22 mm sobre 150. Volvé a pedir las dos cosas en un rato.')}
                     </p>
                   ) : !mismoEscurrimiento ? (
                     <p className="text-[10px] text-clay-700 leading-relaxed flex gap-1.5">
                       <TriangleAlert className="w-3.5 h-3.5 shrink-0" />
-                      Una de las dos corridas le restó el escurrimiento a la lluvia de cada día
-                      y la otra no. El escurrimiento baja el índice y sube el Yp que se despeja
-                      dividiendo por él, así que mezclarlos se paga dos veces. Volvé a pedir las
-                      dos cosas en un rato.
+                      {t('Una de las dos corridas le restó el escurrimiento a la lluvia de cada día y la otra no. El escurrimiento baja el índice y sube el Yp que se despeja dividiendo por él, así que mezclarlos se paga dos veces. Volvé a pedir las dos cosas en un rato.')}
                     </p>
                   ) : anios.distribucion === null || forrajes === null || forrajes.length === 0 ? (
                     <p className="text-[10px] text-clay-700 leading-relaxed flex gap-1.5">
                       <TriangleAlert className="w-3.5 h-3.5 shrink-0" />
-                      Ninguna temporada de la serie sirve: en este punto el perfil nunca se llena,
-                      así que el agua con la que arranca cada año no se puede saber y la
-                      distribución no existe. Lo que la daría es medir el agua del suelo.
+                      {t('Ninguna temporada de la serie sirve: en este punto el perfil nunca se llena, así que el agua con la que arranca cada año no se puede saber y la distribución no existe. Lo que la daría es medir el agua del suelo.')}
                     </p>
                   ) : (
                     <>
                       <p className="text-[10px] text-ink-700/70 leading-relaxed">
-                        {anios.distribucion.n} temporadas de {anios.serie.desde.slice(0, 4)} a{' '}
-                        {anios.serie.hasta.slice(0, 4)}
-                        {anios.anios_descartados > 0 && (
-                          <> ({anios.anios_descartados} quedaron afuera porque todavía arrastraban
-                          el agua con la que arrancó la cadena)</>
-                        )}
-                        . El techo que se reparte son{' '}
-                        <b>{formatearNumero(Math.round(ypParaRepartir!.yp))} kg/ha</b>, y sale
-                        de {ypParaRepartir!.de}
-                        {ypParaRepartir!.indice !== null && (
-                          <>: el balance continuo midió el agua que el perfil tenía cuando arrancó{' '}
-                          <b>tu</b> temporada, así que la banda se cierra en un punto</>
-                        )}.
+                        {anios.anios_descartados > 0
+                          ? t('{n} temporadas de {desde} a {hasta} ({afuera} quedaron afuera porque todavía arrastraban el agua con la que arrancó la cadena).', {
+                            n: anios.distribucion.n,
+                            desde: anios.serie.desde.slice(0, 4),
+                            hasta: anios.serie.hasta.slice(0, 4),
+                            afuera: anios.anios_descartados,
+                          })
+                          : t('{n} temporadas de {desde} a {hasta}.', {
+                            n: anios.distribucion.n,
+                            desde: anios.serie.desde.slice(0, 4),
+                            hasta: anios.serie.hasta.slice(0, 4),
+                          })}{' '}
+                        {ypParaRepartir!.indice !== null
+                          ? tr('El techo que se reparte son *{kg} kg/ha*, y sale de {de}: el balance continuo midió el agua que el perfil tenía cuando arrancó *tu* temporada, así que la banda se cierra en un punto.', {
+                            kg: formatearNumero(Math.round(ypParaRepartir!.yp)),
+                            de: ypParaRepartir!.de,
+                          }, texto => <b>{texto}</b>)
+                          : tr('El techo que se reparte son *{kg} kg/ha*, y sale de {de}.', {
+                            kg: formatearNumero(Math.round(ypParaRepartir!.yp)),
+                            de: ypParaRepartir!.de,
+                          }, texto => <b>{texto}</b>)}
                       </p>
 
                       <div className="space-y-1">
                         {([
-                          { q: 0.1, t: 'Un año malo (p10)', d: 'uno de cada diez años da esto o menos' },
-                          { q: 0.5, t: 'La mediana', d: 'la mitad de los años queda por debajo' },
-                          { q: 0.9, t: 'Un año bueno (p90)', d: 'sólo uno de cada diez lo supera' },
-                        ] as const).map(({ q, t, d }) => {
+                          { q: 0.1, rotulo: t('Un año malo (p10)'), glosa: t('uno de cada diez años da esto o menos') },
+                          { q: 0.5, rotulo: t('La mediana'),         glosa: t('la mitad de los años queda por debajo') },
+                          { q: 0.9, rotulo: t('Un año bueno (p90)'), glosa: t('sólo uno de cada diez lo supera') },
+                        ] as const).map(({ q, rotulo, glosa }) => {
                           const a = anioDelPercentil(forrajes, q);
                           if (a === null) return null;
                           return (
                             <button key={q} onClick={() => onForraje(Math.round(a.forraje_kg_ha))}
                               className="w-full text-left rounded-lg border border-bone-200 hover:border-moss-200 hover:bg-moss-50/40 px-2.5 py-1.5 flex items-baseline justify-between gap-2">
                               <span className="min-w-0">
-                                <span className="text-[10px] text-ink-700/70">{t}</span>
+                                <span className="text-[10px] text-ink-700/70">{rotulo}</span>
                                 <span className="block text-[9px] text-ink-700/50 leading-tight">
-                                  {d} — fue {a.anio}, índice {a.indice.toFixed(2)}
+                                  {t('{glosa} — fue {anio}, índice {indice}', {
+                                    glosa, anio: a.anio, indice: a.indice.toFixed(2),
+                                  })}
                                 </span>
                               </span>
                               <span className="font-mono text-xs font-bold text-ink-900 shrink-0">
@@ -771,13 +763,12 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                       </div>
 
                       <p className="text-[9px] text-ink-700/55 leading-relaxed">
-                        <b>Cuál de los tres cargar es una decisión tuya y no hay un percentil
-                        publicado para tomarla.</b> Lo que sí está publicado es que la carga
-                        calculada con el año promedio «{EL_PROMEDIO_SOBREESTOCA.cita}» —
-                        {EL_PROMEDIO_SOBREESTOCA.fuente}—, y acá medido: en el sitio de validación{' '}
-                        {EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.anios_bajo_el_promedio} de{' '}
-                        {EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.anios} temporadas quedaron por
-                        debajo del año promedio.
+                        {tr('*Cuál de los tres cargar es una decisión tuya y no hay un percentil publicado para tomarla.* Lo que sí está publicado es que la carga calculada con el año promedio «{cita}» —{fuente}—, y acá medido: en el sitio de validación {bajo} de {anios} temporadas quedaron por debajo del año promedio.', {
+                          cita:   EL_PROMEDIO_SOBREESTOCA.cita,
+                          fuente: EL_PROMEDIO_SOBREESTOCA.fuente,
+                          bajo:   EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.anios_bajo_el_promedio,
+                          anios:  EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.anios,
+                        }, texto => <b>{texto}</b>)}
                       </p>
                       <p className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
                         <span className="shrink-0">·</span><span>{AVISO_DEL_ANIO_SECO.aviso}</span>
@@ -789,7 +780,9 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                       {anios.advertencias.length > 0 && (
                         <details className="text-[9px]">
                           <summary className="text-ink-700/55 cursor-pointer select-none">
-                            Los {anios.advertencias.length} supuestos de la serie completa
+                            {t('Los {cuantos} supuestos de la serie completa', {
+                              cuantos: anios.advertencias.length,
+                            })}
                           </summary>
                           <div className="pt-1 space-y-1">
                             {anios.advertencias.map((a, i) => (
@@ -826,7 +819,9 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
             {res.advertencias.length > 0 && (
               <details className="text-[9px]">
                 <summary className="text-ink-700/55 cursor-pointer select-none">
-                  Los {res.advertencias.length} supuestos que el balance no pudo traer
+                  {t('Los {cuantos} supuestos que el balance no pudo traer', {
+                    cuantos: res.advertencias.length,
+                  })}
                 </summary>
                 <div className="pt-1 space-y-1">
                   {res.advertencias.map((a, i) => (
@@ -866,10 +861,14 @@ function Num({ v, set, step }: { v: number; set: (n: number) => void; step: numb
 function Sel<T extends string>({ v, set, ops }: {
   v: T; set: (x: T) => void; ops: Array<{ v: T; t: string }>;
 }) {
+  const t = useTextos();
   return (
     <select value={v} onChange={e => set(e.target.value as T)}
       className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white">
-      {ops.map(o => <option key={o.v} value={o.v}>{o.t}</option>)}
+      {/* El rótulo se traduce acá y no en la tabla: el `v` de cada opción se
+          guarda en el proyecto y se compara, y el `t` es lo único que se
+          muestra. Las cinco tablas están declaradas en el guardia. */}
+      {ops.map(o => <option key={o.v} value={o.v}>{t(o.t)}</option>)}
     </select>
   );
 }

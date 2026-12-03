@@ -916,14 +916,50 @@ busca por ese nombre.
 
 El catálogo portugués quedó en **1.433 entradas, ~10.800 palabras, 185 kB**.
 
-#### 2d-6 · Lo que falta de la fase 2
+#### 2d-6 · El corte de pasto · **hecho**
 
-**24.389 palabras en 100 archivos.** Es el trabajo que hace que prender la
+De dónde sale el kilo de forraje: el bloque que reemplaza una escalera por
+lluvia anual sin fuente por una medición del campo, despeja el techo del
+sitio con el balance de Wight y Hanks y reparte ese techo en las sesenta
+temporadas que de verdad pasaron. Con las cinco preguntas del corte —cuándo,
+qué se levantó, cómo se pesó, qué había, qué recibió— declaradas como cinco
+bloques indirectos: en cada opción el `v` se guarda en el proyecto y se
+compara, y el `t` es lo único que se muestra.
+
+**Dos `t` locales más** —el rótulo de un par y el de una tupla de tres—, que
+ya hacen seis en tres rebanadas.
+
+**Y un agujero del guardia que encontró `next build` y no `tsc`: una clave
+escrita dos veces.** Un objeto literal de TypeScript con dos propiedades del
+mismo nombre se queda con la última y la primera desaparece **en silencio**;
+`tsc --noEmit` con el tsconfig de la app lo deja pasar. Fue «Riego», que ya
+estaba desde la 2d-1 con la misma traducción de los dos lados, así que el
+efecto fue nulo y el aviso salió gratis. Lo que no era gratis es que nada lo
+buscara: ahora hay un test que lee el archivo **como texto**, porque en el
+objeto ya importado la repetición no existe —es justo lo que la hace
+invisible—. Defecto inyectado, cazado, árbol restaurado.
+
+El catálogo portugués quedó en **1.515 entradas, ~12.000 palabras, 199 kB**, y
+el chunk de cliente que lo lleva en **181 kB**.
+
+#### 2d-7 · Lo que falta de la fase 2
+
+**23.271 palabras en 99 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
+**`app/api/` (1.205 palabras) no es cáscara y necesita una decisión antes de
+tocarse.** Son los mensajes de error que las rutas devuelven en el JSON y que
+los paneles muestran tal cual (`j.error ?? t('…')`). Una ruta de servidor no
+sabe en qué idioma lee quien pregunta, así que hay dos caminos y no son
+equivalentes: que la ruta lea el idioma de la request —y entonces el
+catálogo viaja también al servidor—, o que devuelva un **código** y el panel
+elija la oración —y entonces cada mensaje nuevo pide tocar dos archivos—. La
+segunda es la que respeta la regla de la casa (toda oración de pantalla
+escrita entera en algún lado) y la que no manda bytes de más al servidor. No
+entra en una rebanada de traducción.
+
 Los renglones de arriba, ya con el medidor que ve:
-`CorteDeForrajeBloque.tsx` 1.118,
 `PastoreoPanel.tsx` 980, `ReservaPredioPanel.tsx` 937, `ProduccionPanel.tsx`
 835, `RepresaCriteriosBloque.tsx` 782, `ZonificacionGuiadaBloque.tsx` 758,
 `BioconstruccionBloque.tsx` 705, `SwalesPanel.tsx` 701, `app/api/` 1.205. Y

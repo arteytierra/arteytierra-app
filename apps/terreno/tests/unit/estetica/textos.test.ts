@@ -117,6 +117,7 @@ const TRADUCIDOS = [
   // marcado lo que sigue en castellano. Ver el encabezado del archivo.
   'components/ContextoPanel.tsx',
   'components/CutFillPanel.tsx',
+  'components/CorteDeForrajeBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -177,6 +178,14 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // Los tres rótulos de vigencia de una práctica documentada. Van en una
   // tabla y no en el JSX porque la clave es el valor guardado de la ficha.
   { rel: 'components/ContextoPanel.tsx', nombre: 'ROTULO_VIGENCIA' },
+  // 2d-5 · las cinco preguntas del corte de forraje. En cada opción el `v` se
+  // guarda en el proyecto y se compara, y el `t` es lo único que se muestra:
+  // por eso la traducción pasa en el `<option>` y no en la tabla.
+  { rel: 'components/CorteDeForrajeBloque.tsx', nombre: 'CUANDO' },
+  { rel: 'components/CorteDeForrajeBloque.tsx', nombre: 'QUE_SE_CORTO' },
+  { rel: 'components/CorteDeForrajeBloque.tsx', nombre: 'PESO' },
+  { rel: 'components/CorteDeForrajeBloque.tsx', nombre: 'QUE_HABIA' },
+  { rel: 'components/CorteDeForrajeBloque.tsx', nombre: 'INSUMOS' },
   // Lo que el motor del balance hídrico tiene para decir. `AVISOS` no es una
   // tabla de rótulos como las de arriba: son **plantillas** con marcas
   // `{asi}`, y el motor devuelve cuál usar y con qué valores en vez de
@@ -798,6 +807,23 @@ describe('los textos traducidos', () => {
       expect(enTrad, es).toBe(enEs);
       expect((trad.match(/\*/g) ?? []).length % 2, es).toBe(0);
     }
+  });
+
+  it('NINGUNA CLAVE ESTÁ ESCRITA DOS VECES', () => {
+    // Un objeto literal con dos propiedades del mismo nombre se queda con la
+    // última, y la primera desaparece **en silencio**. `tsc --noEmit` con el
+    // tsconfig de la app lo deja pasar; lo acusó `next build`, que corre con
+    // otra configuración, en la 2d-5 —«Riego» repetido, con la misma
+    // traducción de los dos lados, así que el efecto fue nulo y el aviso
+    // gratis—. Si alguna vez difieren, la pantalla cambia de texto y ningún
+    // test se pone rojo. Se lee el archivo como texto porque en el objeto ya
+    // importado la repetición no existe: es justo lo que la hace invisible.
+    const fuente = fs.readFileSync(path.join(RAIZ, 'lib/textos/pt.ts'), 'utf8');
+    const claves = [...fuente.matchAll(/^ {2}('(?:[^'\\]|\\.)*')\s*:/gm)]
+      .map((m) => m[1]!);
+    const repetidas = claves.filter((k, i) => claves.indexOf(k) !== i);
+    expect([...new Set(repetidas)], `escritas dos veces:\n${repetidas.join('\n')}`)
+      .toEqual([]);
   });
 
   it('NINGUNA TRADUCCIÓN ESTÁ VACÍA', () => {

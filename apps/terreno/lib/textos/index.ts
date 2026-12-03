@@ -72,8 +72,13 @@
  *   después del informe, y el que dejó claro que en este repo `t` es un
  *   nombre tomado: tenía tres variables locales que lo tapaban.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 24.389
- * palabras en 100 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **El corte de pasto** (fase 2d-6): de dónde sale el kilo de forraje —la
+ *   medición del campo que reemplaza una escalera sin fuente, el techo del
+ *   sitio despejado con Wight y Hanks y ese techo repartido en sesenta
+ *   temporadas—, con las cinco preguntas del corte declaradas como bloques.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 23.271
+ * palabras en 99 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)

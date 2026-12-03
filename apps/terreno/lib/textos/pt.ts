@@ -2222,4 +2222,131 @@ export const pt: Catalogo = {
   'de dónde salen estos números': 'de onde saem estes números',
   'Consumo:': 'Consumo:',
   'Caudal y bebedero:': 'Vazão e bebedouro:',
+
+  // ── 2d-5 · El corte de pasto: de dónde sale el kilo de forraje ───────────
+  //
+  // Reemplaza una escalera por lluvia anual sin fuente por una medición del
+  // campo, y despeja el techo del sitio con el balance de Wight y Hanks. Las
+  // cinco preguntas del corte van abajo: cada opción se guarda por su `v` y
+  // se muestra por su `t`.
+  'No se pudo traer la serie diaria de este punto.':
+    'Não foi possível trazer a série diária deste ponto.',
+  'La serie tiene {nulos} días incompletos en esa ventana. El reanálisis llega con unos días de atraso, así que si el corte es muy reciente hay que esperar; rellenar esos días con cero convertiría un hueco en una seca.':
+    'A série tem {nulos} dias incompletos nessa janela. A reanálise chega com alguns dias de atraso, então se o corte é muito recente há que esperar; preencher esses dias com zero transformaria um vazio numa seca.',
+  'La serie no cubre completa la temporada que declaraste.':
+    'A série não cobre inteira a temporada que você declarou.',
+  'Falló el pedido de la serie diaria. Reintentá en unos segundos.':
+    'O pedido da série diária falhou. Tente de novo em alguns segundos.',
+  'No se pudo traer la serie completa de este punto.':
+    'Não foi possível trazer a série completa deste ponto.',
+  'Falló el pedido de la serie completa. Reintentá en unos segundos.':
+    'O pedido da série completa falhou. Tente de novo em alguns segundos.',
+  '¿Cortaste pasto en el predio? El forraje puede salir de ahí':
+    'Você cortou capim na propriedade? A forragem pode sair daí',
+  'Los {kg} kg MS/ha·año de arriba salen de una escalera por lluvia anual *sin fuente*, y ese número multiplica la carga, el rodeo y el agua. Un corte de pasto de este campo lo reemplaza por una medición, y además deja despejar el techo del sitio con el balance hídrico diario de Wight y Hanks.':
+    'Os {kg} kg MS/ha·ano de cima saem de uma escada por chuva anual *sem fonte*, e esse número multiplica a lotação, o rebanho e a água. Um corte de capim deste campo o substitui por uma medição, e ainda permite isolar o teto do local com o balanço hídrico diário de Wight e Hanks.',
+  'Hace falta el *suelo*: el balance necesita el agua útil del perfil, capa por capa.':
+    'Falta o *solo*: o balanço precisa da água disponível do perfil, camada por camada.',
+  'El perfil de este punto no llega a los 90 cm que el modelo reparte en tres capas, o alguna capa quedó sin agua útil. No se puede correr el balance acá.':
+    'O perfil deste ponto não chega aos 90 cm que o modelo reparte em três camadas, ou alguma camada ficou sem água disponível. Não se pode rodar o balanço aqui.',
+
+  // Cuánto se cortó.
+  'Pesé aros': 'Pesei anéis',
+  'Tengo kg/ha': 'Tenho kg/ha',
+  'Materia seca del aro (g)': 'Matéria seca do anel (g)',
+  'Superficie del aro (m²)': 'Superfície do anel (m²)',
+  'Materia seca cosechada (kg/ha)': 'Matéria seca colhida (kg/ha)',
+  'Son {kg} kg MS/ha. Un aro solo no alcanza: cortá varios y promedialos antes de cargar el número.':
+    'São {kg} kg MS/ha. Um anel só não basta: corte vários e tire a média antes de carregar o número.',
+
+  // Las cinco preguntas del corte, y sus opciones.
+  '¿Cuándo se cortó?': 'Quando foi cortado?',
+  'En madurez de las gramíneas': 'Na maturação das gramíneas',
+  'Antes, todavía crecía': 'Antes, ainda crescia',
+  'Después, ya estaba seco': 'Depois, já estava seco',
+  'No sé': 'Não sei',
+  'Cortes del paño en la temporada': 'Cortes do pano na temporada',
+  'El número de arriba es…': 'O número de cima é…',
+  'Un corte solo': 'Um corte só',
+  'La suma de la temporada': 'A soma da temporada',
+  '¿Qué corte de la temporada?': 'Qual corte da temporada?',
+  '¿Qué se levantó?': 'O que foi levantado?',
+  'Todo lo herbáceo': 'Tudo o que é herbáceo',
+  'Sólo las forrajeras': 'Só as forrageiras',
+  'Incluye ramas de arbustos': 'Inclui ramos de arbustos',
+  '¿Cómo se pesó?': 'Como foi pesado?',
+  'Seco en estufa': 'Seco em estufa',
+  'Seco al aire': 'Seco ao ar',
+  'Verde, recién cortado': 'Verde, recém cortado',
+  'Remanente en pie (cm)': 'Resíduo em pé (cm)',
+  '¿Qué había en el paño?': 'O que havia no pano?',
+  'Pastizal natural': 'Campo nativo',
+  'Pastura sembrada': 'Pastagem semeada',
+  'Verdeo anual': 'Pastagem anual',
+  '¿Recibió algo?': 'Recebeu algo?',
+  'Nada: secano': 'Nada: sequeiro',
+  'Fertilizado': 'Fertilizado',
+  // «Riego» no va acá: ya está arriba, en el panel de producción. Una clave
+  // repetida se queda con la última y la primera desaparece en silencio.
+  'Riego y fertilizante': 'Irrigação e fertilizante',
+  'Arrancó a crecer': 'Começou a crescer',
+  'Día del corte': 'Dia do corte',
+  'Esas dos fechas son la temporada que el balance va a correr día por día. Además se traen los {dias} días anteriores para arrancar el perfil con la lluvia real que hubo, en vez de suponer cuánta agua tenía.':
+    'Essas duas datas são a temporada que o balanço vai rodar dia a dia. Além disso trazem-se os {dias} dias anteriores para começar o perfil com a chuva real que houve, em vez de supor quanta água tinha.',
+  'Ese corte no es la magnitud que el modelo necesita':
+    'Esse corte não é a magnitude de que o modelo precisa',
+  'Qué medir:': 'O que medir:',
+
+  // El resultado del balance.
+  'Corriendo el balance día por día…': 'Rodando o balanço dia a dia…',
+  'Correr el balance de esa temporada': 'Rodar o balanço dessa temporada',
+  'El corte medido': 'O corte medido',
+  '{dias} días, {lluvia} mm de lluvia': '{dias} dias, {lluvia} mm de chuva',
+  'Sed de la temporada': 'Sede da temporada',
+  'T/Tp: 1,00 es agua sin limitar': 'T/Tp: 1,00 é água sem limitação',
+  '{desde} a {hasta} kg MS/ha': '{desde} a {hasta} kg MS/ha',
+  'La banda salió *{ancho} veces ancha* porque la temporada fue seca: ahí el perfil no se recarga y recuerda con qué empezó, así que ningún mes extra de historia la cierra. Lo que la cierra es medir el agua del suelo cuando arranca el rebrote.':
+    'A faixa saiu *{ancho} vezes larga* porque a temporada foi seca: ali o perfil não se recarrega e lembra com o que começou, então nenhum mês extra de histórico a fecha. O que a fecha é medir a água do solo quando a rebrota começa.',
+  'Usar los {kg} kg/ha del corte arriba': 'Usar os {kg} kg/ha do corte acima',
+  'Se ofrece el corte y no el techo: el Yp es lo que el campo daría con el agua sin limitar, y cargarlo como forraje del año dimensionaría el rodeo para un año que puede no llegar. Y un corte es una temporada: con la de otro año el número cambia.':
+    'Oferece-se o corte e não o teto: o Yp é o que o campo daria com a água sem limitação, e carregá-lo como forragem do ano dimensionaria o rebanho para um ano que pode não chegar. E um corte é uma temporada: com a de outro ano o número muda.',
+  '*El campo dice «por año» y esto es materia en pie*, que no es lo mismo: un pico de materia en pie es el {minima} a {maxima} % de lo que el pastizal produjo en la temporada, porque el resto murió o se cayó antes del corte. *Igual no hay que multiplicarlo*: el uso admisible que viene después está calibrado contra ensayos definidos por el forraje que dejan en pie, y corregir hacia arriba sumaría a la carga el pasto que se descompuso antes de que llegara el animal.':
+    '*O campo diz «por ano» e isto é matéria em pé*, que não é a mesma coisa: um pico de matéria em pé é {minima} a {maxima} % do que o campo produziu na temporada, porque o resto morreu ou caiu antes do corte. *Mesmo assim não se deve multiplicá-lo*: o uso admissível que vem depois está calibrado contra ensaios definidos pela forragem que deixam em pé, e corrigir para cima somaria à lotação o capim que se decompôs antes de o animal chegar.',
+  '*Ese corte es de un año.* El techo del sitio repartido en las temporadas que de verdad pasaron dice cuánto forraje hubo en cada una, y con eso se puede elegir para qué año dimensionar el rodeo. En el sitio donde este modelo está validado, un año bueno dio *{ancho} veces* el forraje de uno malo.':
+    '*Esse corte é de um ano.* O teto do local repartido nas temporadas que de fato passaram diz quanta forragem houve em cada uma, e com isso se pode escolher para que ano dimensionar o rebanho. No local onde este modelo está validado, um ano bom deu *{ancho} vezes* a forragem de um ano ruim.',
+
+  // El forraje año por año.
+  'Corriendo el balance de sesenta temporadas…': 'Rodando o balanço de sessenta temporadas…',
+  'Repartir el techo en los años que pasaron': 'Repartir o teto nos anos que passaram',
+  'El corte y la serie se corrieron con dos demandas atmosféricas distintas —una con la Eo de Jensen-Haise y la otra con la ETo de FAO-56— y los dos índices no son comparables: multiplicarlos daría kilos con un 16 % de error que no se ve. Volvé a pedir las dos cosas en un rato.':
+    'O corte e a série foram rodados com duas demandas atmosféricas diferentes —uma com a Eo de Jensen-Haise e a outra com a ETo da FAO-56— e os dois índices não são comparáveis: multiplicá-los daria quilos com 16 % de erro que não se vê. Peça as duas coisas de novo mais tarde.',
+  'Una de las dos corridas restringió la extracción de las capas profundas por temperatura de suelo y la otra no, así que los dos índices no son comparables. Volvé a pedir las dos cosas en un rato.':
+    'Uma das duas rodadas restringiu a extração das camadas profundas por temperatura de solo e a outra não, então os dois índices não são comparáveis. Peça as duas coisas de novo mais tarde.',
+  'Una de las dos corridas arrancó la temporada con el agua del perfil medida y la otra con la que deja el balance de invierno, y entre las dos los kilos del año seco cambian hasta un 39 %. Volvé a pedir las dos cosas en un rato.':
+    'Uma das duas rodadas começou a temporada com a água do perfil medida e a outra com a que o balanço de inverno deixa, e entre as duas os quilos do ano seco mudam até 39 %. Peça as duas coisas de novo mais tarde.',
+  'Las dos corridas identificaron una clase de textura distinta para el mismo píxel, así que pasaron la humedad del reanalísis a agua útil con dos suelos distintos: entre las dos clases más parecidas el agua del mismo día cambia hasta 22 mm sobre 150. Volvé a pedir las dos cosas en un rato.':
+    'As duas rodadas identificaram uma classe de textura diferente para o mesmo pixel, então converteram a umidade da reanálise em água disponível com dois solos diferentes: entre as duas classes mais parecidas a água do mesmo dia muda até 22 mm sobre 150. Peça as duas coisas de novo mais tarde.',
+  'Una de las dos corridas le restó el escurrimiento a la lluvia de cada día y la otra no. El escurrimiento baja el índice y sube el Yp que se despeja dividiendo por él, así que mezclarlos se paga dos veces. Volvé a pedir las dos cosas en un rato.':
+    'Uma das duas rodadas subtraiu o escoamento da chuva de cada dia e a outra não. O escoamento baixa o índice e sobe o Yp que se isola dividindo por ele, então misturá-los se paga duas vezes. Peça as duas coisas de novo mais tarde.',
+  'Ninguna temporada de la serie sirve: en este punto el perfil nunca se llena, así que el agua con la que arranca cada año no se puede saber y la distribución no existe. Lo que la daría es medir el agua del suelo.':
+    'Nenhuma temporada da série serve: neste ponto o perfil nunca se enche, então a água com que cada ano começa não se pode saber e a distribuição não existe. O que a daria é medir a água do solo.',
+  '{n} temporadas de {desde} a {hasta} ({afuera} quedaron afuera porque todavía arrastraban el agua con la que arrancó la cadena).':
+    '{n} temporadas de {desde} a {hasta} ({afuera} ficaram de fora porque ainda arrastavam a água com que a cadeia começou).',
+  '{n} temporadas de {desde} a {hasta}.': '{n} temporadas de {desde} a {hasta}.',
+  'El techo que se reparte son *{kg} kg/ha*, y sale de {de}: el balance continuo midió el agua que el perfil tenía cuando arrancó *tu* temporada, así que la banda se cierra en un punto.':
+    'O teto que se reparte é *{kg} kg/ha*, e sai de {de}: o balanço contínuo mediu a água que o perfil tinha quando *a sua* temporada começou, então a faixa se fecha num ponto.',
+  'El techo que se reparte son *{kg} kg/ha*, y sale de {de}.':
+    'O teto que se reparte é *{kg} kg/ha*, e sai de {de}.',
+  'Un año malo (p10)': 'Um ano ruim (p10)',
+  'uno de cada diez años da esto o menos': 'um de cada dez anos dá isto ou menos',
+  'La mediana': 'A mediana',
+  'la mitad de los años queda por debajo': 'metade dos anos fica abaixo',
+  'Un año bueno (p90)': 'Um ano bom (p90)',
+  'sólo uno de cada diez lo supera': 'só um de cada dez o supera',
+  '{glosa} — fue {anio}, índice {indice}': '{glosa} — foi {anio}, índice {indice}',
+  '*Cuál de los tres cargar es una decisión tuya y no hay un percentil publicado para tomarla.* Lo que sí está publicado es que la carga calculada con el año promedio «{cita}» —{fuente}—, y acá medido: en el sitio de validación {bajo} de {anios} temporadas quedaron por debajo del año promedio.':
+    '*Qual dos três carregar é uma decisão sua e não há um percentil publicado para tomá-la.* O que sim está publicado é que a lotação calculada com o ano médio «{cita}» —{fuente}—, e aqui medido: no local de validação {bajo} de {anios} temporadas ficaram abaixo do ano médio.',
+  'Los {cuantos} supuestos de la serie completa': 'Os {cuantos} pressupostos da série completa',
+  'Los {cuantos} supuestos que el balance no pudo traer':
+    'Os {cuantos} pressupostos que o balanço não pôde trazer',
 };
