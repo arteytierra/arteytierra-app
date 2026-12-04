@@ -132,6 +132,8 @@ const TRADUCIDOS = [
   // 2d-16 · «dónde no va»: las exclusiones del emplazamiento.
   'components/EmplazamientoBloque.tsx',
   'components/RedServiciosPanel.tsx',
+  // 2d-18 · el análisis de suelo.
+  'components/SuelosPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -284,6 +286,39 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/estaciones.ts',            nombre: 'NOMBRES_SUR' },
   { rel: 'lib/estaciones.ts',            nombre: 'NOMBRES_NORTE' },
   { rel: 'lib/estaciones.ts',            nombre: 'NOMBRES_TROPICO' },
+  // 2d-18 · el análisis de suelo. Seis tablas de `lib/suelos.ts` que antes
+  // vivían sueltas adentro de las funciones que las usan —y la de los grupos
+  // hidrológicos estaba escrita **dos veces**, una por función—. Son
+  // oraciones completas sin ninguna marca: no hacen falta plantillas, basta
+  // con que vivan en el módulo para poder pedirlas.
+  { rel: 'lib/suelos.ts',                nombre: 'AGUA_UTIL_CLASES' },
+  { rel: 'lib/suelos.ts',                nombre: 'GRUPOS_HIDRO' },
+  { rel: 'lib/suelos.ts',                nombre: 'INTERP_PH' },
+  { rel: 'lib/suelos.ts',                nombre: 'INTERP_CARBONO' },
+  { rel: 'lib/suelos.ts',                nombre: 'TEXTURA_DESC' },
+  { rel: 'lib/suelos.ts',                nombre: 'INTERP_FERTILIDAD' },
+  { rel: 'lib/suelos.ts',                nombre: 'RECOMENDACIONES_SUELO' },
+  // Las doce clases del triángulo USDA. La **clave** es el id con el que
+  // `lib/usle.ts` indexa la erodabilidad K, así que el id no se toca: lo que
+  // se traduce es el nombre que se muestra, y se traduce en el borde.
+  { rel: 'lib/textura.ts',               nombre: 'NOMBRE_CLASE_USDA' },
+  { rel: 'lib/textura.ts',               nombre: 'SIN_CLASE_TEXTURA' },
+  // Los rótulos de los tres regímenes del «por qué» y las fuentes de la
+  // sección. El `detalle` y el `manejo` de cada régimen los sigue armando
+  // `biologiaDelSuelo` pegando párrafos con `+`: entran cuando ese motor
+  // adopte el contrato `Aviso`.
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'ROTULO_HUMEDAD' },
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'ROTULO_TERMICO' },
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'ROTULO_INTENSIDAD' },
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'REGIMEN_BIOLOGICO' },
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'FUENTES_POR_QUE' },
+  // La roca de abajo: el detalle del mapa, la advertencia que va siempre y la
+  // atribución de Macrostrat. `CONSECUENCIA` —las once familias de roca con
+  // lo que cada una le hereda al suelo— son treinta y tres párrafos pegados
+  // con `+`, y entran en la tajada que los junte.
+  { rel: 'lib/rocaMadre.ts',             nombre: 'ROCA_NO_ES_MATERIAL_PARENTAL' },
+  { rel: 'lib/rocaMadre.ts',             nombre: 'ROTULO_CONFIANZA' },
+  { rel: 'lib/rocaMadre.ts',             nombre: 'FUENTE_MACROSTRAT' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y
@@ -337,6 +372,13 @@ function palabrasTraducibles(texto: string): number {
 const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // 2d-18 · tres rótulos del análisis de suelo donde no queda
+  // ninguna palabra que cambie: la zona radicular y el perfil total se
+  // escriben igual en portugués, y «grupo hidrológico» también, con la
+  // sigla del método del SCS adentro.
+  '0–100 cm · zona radicular',
+  '0–200 cm · perfil total',
+  'Grupo hidrológico (SCS)',
   // 2d-17 · el estado sin perfil de la red de servicios. Las cuatro
   // palabras se escriben igual en portugués —perfil, insuficiente, para,
   // calcular—, así que la entrada queda idéntica a su clave sin ser un
@@ -553,6 +595,21 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   // rótulo interno. El día que la interfaz deje nombrar los grupos, el nombre
   // lo escribe quien diseña y deja de ser una constante del código.
   'Viviendas iguales',
+
+  // 7 · Referencias bibliográficas. El nombre de un trabajo publicado se
+  // escribe como lo publicó su autor: quien lo vaya a buscar lo busca así.
+  // Es la misma regla que «Nutrient Requirements of Beef Cattle» del grupo 4,
+  // un grupo más arriba, y la que hace falta para que `FUENTES_POR_QUE`
+  // pueda estar declarado: el `tema` de cada fuente se traduce y la `cita`
+  // no.
+  'Jenny, H. (1941). Factors of Soil Formation: A System of Quantitative Pedology. McGraw-Hill.',
+  'Jenny, H. & Leonard, C. D. (1934). Functional relationships between soil properties and rainfall. Soil Science 38:363-381.',
+  'UNEP, World Atlas of Desertification (1992), índice de aridez precipitación/evapotranspiración potencial.',
+  'Soil Survey Staff (2014). Keys to Soil Taxonomy, 12.ª ed., USDA-NRCS. Regímenes de temperatura del suelo.',
+  'Davidson, E. A. & Janssens, I. A. (2006). Temperature sensitivity of soil carbon decomposition and feedbacks to climate change. Nature 440:165-173.',
+  'Linn, D. M. & Doran, J. W. (1984). Effect of water-filled pore space on CO₂ and N₂O production in tilled and nontilled soils. Soil Science Society of America Journal 48:1267-1272.',
+  'Birch, H. F. (1958). The effect of soil drying on humus decomposition and nitrogen availability. Plant and Soil 10:9-31.',
+  'Jobbágy, E. G. & Jackson, R. B. (2000). The vertical distribution of soil organic carbon and its relation to climate and vegetation. Ecological Applications 10(2):423-436.',
 ]);
 
 // ## El límite de esta red, medido
@@ -862,8 +919,17 @@ for (const { rel, nombre } of BLOQUES_INDIRECTOS) {
   // pantalla y no tiene por qué estar traducido. Lo acusó el arreglo de
   // `bloque()`, que al arrancar en la declaración llegó hasta un comentario
   // de `riel.tsx` que nombra «Más…» y lo exigió en el catálogo.
+  //
+  // Y la lista de lo que no se traduce a propósito vale también acá. Hasta
+  // la 2d-18 sólo la miraba la red de las oraciones sueltas, y eso dejaba un
+  // bloque declarado sin forma de contener una cita: `FUENTES_POR_QUE` son
+  // ocho temas —que se traducen— al lado de las ocho referencias
+  // bibliográficas —que no, porque quien va a buscar el trabajo lo busca por
+  // el nombre con el que se publicó—. La alternativa era meter las ocho
+  // citas en el catálogo idénticas a su clave, y eso es mentirle al lector
+  // del catálogo y mandar bytes de más a toda pantalla traducida.
   for (const v of literalesDe(bloque(sinComentarios(leer(rel)), nombre))) {
-    if (esProsa(v)) clavesIndirectas.add(v);
+    if (esProsa(v) && !SIN_TRADUCIR_A_PROPOSITO.has(v)) clavesIndirectas.add(v);
   }
 }
 

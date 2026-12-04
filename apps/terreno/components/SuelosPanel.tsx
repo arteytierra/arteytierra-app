@@ -15,6 +15,7 @@ import {
   type RocaMadre,
 } from '@/lib/rocaMadre';
 import { centroide, type DatosClima } from '@/lib/clima';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { Cautela } from './Cautela';
 import type { Mojon } from '@/lib/types';
 
@@ -35,6 +36,8 @@ export function SuelosPanel({
   mojones, datos, onDatos, cargando, onCargando, error, onError, datosClima, onIrAClima,
 }: Props) {
 
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const centro = mojones.length > 0 ? centroide(mojones) : null;
   const porQue = porQueEsteSuelo(datos, datosClima);
 
@@ -46,16 +49,16 @@ export function SuelosPanel({
       const d = await obtenerSuelo(centro.lat, centro.lng);
       onDatos(d);
     } catch (e) {
-      onError(e instanceof Error ? e.message : 'Error al consultar SoilGrids');
+      onError(e instanceof Error ? e.message : t('Error al consultar SoilGrids'));
     } finally {
       onCargando(false);
     }
-  }, [centro, onDatos, onCargando, onError]);
+  }, [centro, onDatos, onCargando, onError, t]);
 
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-        Análisis de suelo
+        {t('Análisis de suelo')}
       </p>
 
       {/* ── Sin mojones ──────────────────────────────────────────────────────── */}
@@ -63,7 +66,7 @@ export function SuelosPanel({
         <div className="text-center py-8 px-4 space-y-2">
           <MapPin className="w-8 h-8 text-moss-700/40 mx-auto" />
           <p className="text-xs text-ink-700/60">
-            Agregá mojones al terreno para analizar su suelo.
+            {t('Agregá mojones al terreno para analizar su suelo.')}
           </p>
         </div>
       ) : (
@@ -71,7 +74,7 @@ export function SuelosPanel({
           {/* Encabezado del análisis */}
           <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
             <p className="text-xs text-ink-700/60">
-              Centroide del predio
+              {t('Centroide del predio')}
             </p>
             <p className="font-mono text-xs text-ink-900">
               {centro.lat.toFixed(5)}, {centro.lng.toFixed(5)}
@@ -83,9 +86,9 @@ export function SuelosPanel({
               y la fuente exacta la imprime el resultado más abajo.
             */}
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
-              Piso global: ISRIC SoilGrids v2.0, grilla de {PASO_SUELO_HABITUAL}; donde hay
-              relevamiento nacional de campo se usa ése. Valores orientativos — no reemplazan
-              análisis de laboratorio.
+              {t('Piso global: ISRIC SoilGrids v2.0, grilla de {paso}; donde hay relevamiento nacional de campo se usa ése. Valores orientativos — no reemplazan análisis de laboratorio.', {
+                paso: PASO_SUELO_HABITUAL,
+              })}
             </p>
             <button
               onClick={handleAnalizar}
@@ -93,7 +96,9 @@ export function SuelosPanel({
               className="w-full flex items-center justify-center gap-1.5 px-4 py-2 bg-moss-700 hover:bg-moss-900 disabled:opacity-50 text-bone-50 rounded-lg text-xs font-medium transition-colors"
             >
               <Layers className="w-3.5 h-3.5" />
-              {cargando ? 'Consultando SoilGrids…' : datos ? 'Actualizar datos' : 'Analizar suelo'}
+              {cargando
+                ? t('Consultando SoilGrids…')
+                : datos ? t('Actualizar datos') : t('Analizar suelo')}
             </button>
             {error && (
               <p className="text-xs text-clay-700 bg-clay-100 rounded-lg p-2">{error}</p>
@@ -105,36 +110,40 @@ export function SuelosPanel({
             <>
               {/* Propiedades principales */}
               <div className="grid grid-cols-2 gap-2">
-                <SueloStat label="pH" value={datos.ph.toFixed(1)} interp={datos.interp.ph} />
-                <SueloStat label="Carbono org." value={`${datos.carbono_org.toFixed(1)} g/kg`} interp={datos.interp.carbono} />
-                <SueloStat label="Fertilidad" value={datos.interp.fertilidad.clase} interp={datos.interp.fertilidad} />
-                <SueloStat label="Densidad ap." value={`${datos.densidad_ap.toFixed(2)} g/cm³`} interp={null} />
+                <SueloStat label={t('pH')} value={datos.ph.toFixed(1)} interp={datos.interp.ph} />
+                <SueloStat label={t('Carbono org.')} value={`${datos.carbono_org.toFixed(1)} g/kg`} interp={datos.interp.carbono} />
+                <SueloStat label={t('Fertilidad')} value={t(datos.interp.fertilidad.clase)} interp={datos.interp.fertilidad} />
+                <SueloStat label={t('Densidad ap.')} value={`${datos.densidad_ap.toFixed(2)} g/cm³`} interp={null} />
               </div>
 
               {/* Textura */}
               <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-                <p className="text-xs font-medium text-ink-700">Textura del suelo</p>
+                <p className="text-xs font-medium text-ink-700">{t('Textura del suelo')}</p>
                 <p className="font-mono text-base font-bold text-ink-900">
-                  {datos.clase_textura}
+                  {t(datos.clase_textura)}
                 </p>
                 <div className="space-y-1">
-                  <TexturaBar label="Arcilla" valor={datos.arcilla} color="bg-clay-500" />
-                  <TexturaBar label="Limo"    valor={datos.limo}    color="bg-sun-500" />
-                  <TexturaBar label="Arena"   valor={datos.arena}   color="bg-bone-400" />
+                  <TexturaBar label={t('Arcilla')} valor={datos.arcilla} color="bg-clay-500" />
+                  <TexturaBar label={t('Limo')}    valor={datos.limo}    color="bg-sun-500" />
+                  <TexturaBar label={t('Arena')}   valor={datos.arena}   color="bg-bone-400" />
                 </div>
                 <p className="text-[10px] text-ink-700/60 leading-relaxed">
-                  {datos.interp.textura.descripcion}
+                  {t(datos.interp.textura.descripcion)}
                 </p>
               </div>
 
               {/* Nitrógeno */}
               <div className="bg-white rounded-xl border border-bone-200 p-3">
-                <p className="text-xs font-medium text-ink-700 mb-1">Nitrógeno total</p>
+                <p className="text-xs font-medium text-ink-700 mb-1">{t('Nitrógeno total')}</p>
                 <p className="font-mono text-sm font-bold text-ink-900">
                   {datos.nitrogeno.toFixed(2)} g/kg
                 </p>
                 <p className="text-[10px] text-ink-700/50 mt-0.5">
-                  {datos.nitrogeno >= 1 ? 'Nivel adecuado' : datos.nitrogeno >= 0.5 ? 'Nivel medio — incorporar leguminosas' : 'Nivel bajo — enriquecer con N orgánico'}
+                  {datos.nitrogeno >= 1
+                    ? t('Nivel adecuado')
+                    : datos.nitrogeno >= 0.5
+                      ? t('Nivel medio — incorporar leguminosas')
+                      : t('Nivel bajo — enriquecer con N orgánico')}
                 </p>
               </div>
 
@@ -149,7 +158,7 @@ export function SuelosPanel({
               }`}>
                 <p className="text-xs font-semibold text-clay-700 flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                  {datos.organico.nivel === 'turba' ? 'Turba: no drenar' : 'Suelo orgánico'}
+                  {datos.organico.nivel === 'turba' ? t('Turba: no drenar') : t('Suelo orgánico')}
                 </p>
                 <p className="text-[11px] text-ink-900 leading-relaxed">{datos.organico.cautela}</p>
                 <p className="text-[10px] text-ink-700/70 leading-relaxed">{datos.organico.detalle}</p>
@@ -167,7 +176,7 @@ export function SuelosPanel({
               }`}>
                 <p className="text-xs font-semibold text-clay-700 flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                  {datos.expansivo.nivel === 'medido' ? 'Suelo expansivo' : 'Puede ser suelo expansivo'}
+                  {datos.expansivo.nivel === 'medido' ? t('Suelo expansivo') : t('Puede ser suelo expansivo')}
                 </p>
                 <p className="text-[11px] text-ink-900 leading-relaxed">{datos.expansivo.cautela}</p>
                 <p className="text-[10px] text-ink-700/70 leading-relaxed">{datos.expansivo.detalle}</p>
@@ -192,15 +201,14 @@ export function SuelosPanel({
                 : (
                   <div className="bg-bone-50 rounded-xl border border-bone-200 p-3 text-center space-y-2">
                     <p className="text-xs text-ink-700/70 leading-relaxed">
-                      Con el clima del predio esta pantalla puede explicar <strong>por qué</strong> el
-                      suelo es así: por qué tiene ese pH, esa textura y esa materia orgánica.
+                      {tr('Con el clima del predio esta pantalla puede explicar *por qué* el suelo es así: por qué tiene ese pH, esa textura y esa materia orgánica.')}
                     </p>
                     <button
                       onClick={onIrAClima}
                       className="mx-auto flex items-center gap-1.5 px-4 py-2 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded-lg text-xs font-medium transition-colors"
                     >
                       <Cloud className="w-3.5 h-3.5" />
-                      Ir a Clima
+                      {t('Ir a Clima')}
                     </button>
                   </div>
                 )}
@@ -210,26 +218,26 @@ export function SuelosPanel({
               <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5">
-                    <Droplets className="w-3.5 h-3.5 text-moss-700" /> Agua útil disponible
+                    <Droplets className="w-3.5 h-3.5 text-moss-700" /> {t('Agua útil disponible')}
                   </p>
                   <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                     datos.agua_util.color === 'verde' ? 'bg-moss-50 text-moss-700' :
                     datos.agua_util.color === 'amarillo' ? 'bg-sun-300/30 text-clay-700' : 'bg-clay-100 text-clay-700'
                   }`}>
-                    {datos.agua_util.clase}
+                    {t(datos.agua_util.clase)}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-bone-50 rounded-lg p-2">
-                    <p className="text-[9px] text-ink-700/60">0–100 cm · zona radicular</p>
+                    <p className="text-[9px] text-ink-700/60">{t('0–100 cm · zona radicular')}</p>
                     <p className="font-mono text-sm font-bold text-moss-700">{datos.agua_util.total_mm_100} mm</p>
                   </div>
                   <div className="bg-bone-50 rounded-lg p-2">
-                    <p className="text-[9px] text-ink-700/60">0–200 cm · perfil total</p>
+                    <p className="text-[9px] text-ink-700/60">{t('0–200 cm · perfil total')}</p>
                     <p className="font-mono text-sm font-bold text-ink-900">{datos.agua_util.total_mm_200} mm</p>
                   </div>
                 </div>
-                <p className="text-[10px] text-ink-700/60 leading-relaxed">{datos.agua_util.descripcion}</p>
+                <p className="text-[10px] text-ink-700/60 leading-relaxed">{t(datos.agua_util.descripcion)}</p>
               </div>
               )}
 
@@ -237,7 +245,7 @@ export function SuelosPanel({
               {datos.grupo_hidro && (
               <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-1.5">
                 <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5">
-                  <Waves className="w-3.5 h-3.5 text-moss-700" /> Grupo hidrológico (SCS)
+                  <Waves className="w-3.5 h-3.5 text-moss-700" /> {t('Grupo hidrológico (SCS)')}
                 </p>
                 <div className="flex items-center gap-3">
                   <span className={`text-3xl font-bold font-mono leading-none ${
@@ -248,30 +256,49 @@ export function SuelosPanel({
                     {datos.grupo_hidro.grupo}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs text-ink-800">Infiltración {datos.grupo_hidro.infiltracion.toLowerCase()}</p>
+                    <p className="text-xs text-ink-800">
+                      {t('Infiltración {clase}', {
+                        clase: t(datos.grupo_hidro.infiltracion).toLowerCase(),
+                      })}
+                    </p>
                     <p className="font-mono text-[10px] text-ink-700/60">
-                      Ksat mín {datos.grupo_hidro.ksat_min} mm/h · capa {datos.grupo_hidro.capa_limitante}
+                      {t('Ksat mín {ksat} mm/h · capa {capa}', {
+                        ksat: datos.grupo_hidro.ksat_min,
+                        capa: datos.grupo_hidro.capa_limitante,
+                      })}
                     </p>
                   </div>
                 </div>
-                <p className="text-[10px] text-ink-700/60 leading-relaxed">{datos.grupo_hidro.descripcion}</p>
+                <p className="text-[10px] text-ink-700/60 leading-relaxed">{t(datos.grupo_hidro.descripcion)}</p>
                 <p className="text-[10px] text-ink-700/50 bg-bone-50 rounded-lg p-1.5">
-                  CN referencia (pastura en buen estado): <span className="font-mono font-semibold text-ink-800">{datos.grupo_hidro.cn_pastura}</span> — base para cálculo de escorrentía y diseño hidrológico.
+                  {tr('CN referencia (pastura en buen estado): *{cn}* — base para cálculo de escorrentía y diseño hidrológico.', {
+                    cn: datos.grupo_hidro.cn_pastura,
+                  })}
                 </p>
               </div>
               )}
 
               {/* Recomendaciones */}
               <div className="bg-moss-50 rounded-xl border border-moss-200 p-3 space-y-1.5">
-                <p className="text-xs font-medium text-moss-900">Recomendaciones</p>
+                <p className="text-xs font-medium text-moss-900">{t('Recomendaciones')}</p>
                 {datos.interp.recomendaciones.map((r, i) => (
                   <p key={i} className="text-xs text-moss-700 flex gap-1.5">
                     <span className="shrink-0 mt-0.5">→</span>
-                    {r}
+                    {t(r)}
                   </p>
                 ))}
               </div>
 
+              {/*
+                La procedencia sale en castellano a propósito. `fuente` se
+                arma interpolando en `lib/suelos.ts` —el paso de la grilla y,
+                si lo hubo, el corrimiento al píxel vecino—, así que para
+                traducirla hay que convertirla al contrato `Aviso`; y
+                `scripts/datos-informe.ts` le pasa una expresión regular a
+                esta misma cadena para sacarle la resolución. Cambiar el tipo
+                rompe a ese consumidor: es una decisión aparte, no una
+                traducción que falta.
+              */}
               <p className="text-[9px] text-ink-700/40 italic">{datos.fuente}</p>
             </>
           )}
@@ -296,6 +323,7 @@ const coma = (n: number, dec = 2) => n.toFixed(dec).replace('.', ',');
  * la parte más informativa de toda la sección. Rojo diría "esto está mal".
  */
 function Lectura({ l }: { l: LecturaSuelo }) {
+  const t = useTextos();
   return (
     <div className="bg-bone-50 rounded-lg p-2.5 space-y-1.5">
       <p className="text-[11px] font-semibold text-ink-800 leading-snug">{l.titulo}</p>
@@ -303,27 +331,27 @@ function Lectura({ l }: { l: LecturaSuelo }) {
 
       <div className="grid grid-cols-2 gap-1.5 pt-0.5">
         <div className="bg-white rounded-md border border-bone-200 p-1.5">
-          <p className="text-[9px] text-ink-700/50 mb-0.5">Lo que haría este clima</p>
+          <p className="text-[9px] text-ink-700/50 mb-0.5">{t('Lo que haría este clima')}</p>
           <p className="text-[10px] text-ink-800 leading-snug">{l.esperado}</p>
         </div>
         <div className="bg-white rounded-md border border-bone-200 p-1.5">
-          <p className="text-[9px] text-ink-700/50 mb-0.5">Lo que mide el predio</p>
+          <p className="text-[9px] text-ink-700/50 mb-0.5">{t('Lo que mide el predio')}</p>
           <p className="text-[10px] text-ink-800 leading-snug">{l.medido}</p>
         </div>
       </div>
 
       {l.acuerdo === 'coincide' && (
         <p className="text-[10px] text-moss-700">
-          Coinciden: acá el clima alcanza para explicar el número.
+          {t('Coinciden: acá el clima alcanza para explicar el número.')}
         </p>
       )}
       {l.acuerdo === 'sin_prediccion' && (
         <p className="text-[10px] text-ink-700/55">
-          En este régimen el clima no permite predecir esta propiedad, así que no se predice.
+          {t('En este régimen el clima no permite predecir esta propiedad, así que no se predice.')}
         </p>
       )}
       {l.acuerdo === 'discrepa' && l.quienManda && (
-        <Cautela claim="No coinciden, y ahí está lo interesante.">
+        <Cautela claim={t('No coinciden, y ahí está lo interesante.')}>
           {l.quienManda}
         </Cautela>
       )}
@@ -341,13 +369,15 @@ function Lectura({ l }: { l: LecturaSuelo }) {
  * campo.
  */
 function RocaMadreCard({ r }: { r: RocaMadre }) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const conf = confianzaDelMapa(r.mapa.poligono_km2);
   const cons = r.familia ? CONSECUENCIA[r.familia] : null;
 
   return (
     <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2.5">
       <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5">
-        <Mountain className="w-3.5 h-3.5 text-clay-700" /> La roca de abajo
+        <Mountain className="w-3.5 h-3.5 text-clay-700" /> {t('La roca de abajo')}
       </p>
 
       <div>
@@ -358,8 +388,11 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
         <p className="text-[10px] text-ink-700/60 mt-0.5">
           {r.edad.periodo ? `${r.edad.periodo} · ` : ''}
           {r.edad.desde_ma != null && r.edad.hasta_ma != null
-            ? `entre ${Math.round(r.edad.desde_ma)} y ${Math.round(r.edad.hasta_ma)} millones de años`
-            : 'edad no declarada por el mapa'}
+            ? t('entre {desde} y {hasta} millones de años', {
+                desde: Math.round(r.edad.desde_ma),
+                hasta: Math.round(r.edad.hasta_ma),
+              })
+            : t('edad no declarada por el mapa')}
         </p>
       </div>
 
@@ -381,8 +414,7 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
         </div>
       ) : (
         <p className="text-[10px] text-ink-700/60 leading-relaxed bg-bone-50 rounded-lg p-2">
-          El mapa nombra la unidad pero no alcanza a decir de qué familia de roca es, así que
-          no se anuncia ninguna herencia. Queda el nombre, que sirve para buscarlo.
+          {t('El mapa nombra la unidad pero no alcanza a decir de qué familia de roca es, así que no se anuncia ninguna herencia. Queda el nombre, que sirve para buscarlo.')}
         </p>
       )}
 
@@ -391,31 +423,36 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
       <div className={`rounded-lg p-2 text-[10px] leading-relaxed ${
         conf === 'predio' ? 'bg-moss-50 text-moss-900' : 'bg-sun-300/20 text-ink-800'
       }`}>
-        {ROTULO_CONFIANZA[conf]}
+        {t(ROTULO_CONFIANZA[conf])}
         {r.mapa.poligono_km2 != null && (
-          <> En este mapa el polígono promedio cubre{' '}
-            <span className="font-mono">{formatearNumero(r.mapa.poligono_km2)} km²</span>,
-            {' '}unos {ladoEquivalenteKm(r.mapa.poligono_km2)} km de lado.
-          </>
+          <> {tr('En este mapa el polígono promedio cubre *{km2} km²*, unos {lado} km de lado.', {
+            km2:  formatearNumero(r.mapa.poligono_km2),
+            lado: ladoEquivalenteKm(r.mapa.poligono_km2),
+          })}</>
         )}
       </div>
 
-      <Cautela claim="Esto es la roca de base, no necesariamente el material del suelo.">
-        {ROCA_NO_ES_MATERIAL_PARENTAL}
+      <Cautela claim={t('Esto es la roca de base, no necesariamente el material del suelo.')}>
+        {t(ROCA_NO_ES_MATERIAL_PARENTAL)}
       </Cautela>
 
       {r.descripcion && (
         <details className="group">
           <summary className="list-none cursor-pointer text-[10px] text-water-500 marker:content-none [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">Ver la descripción del mapa original</span>
-            <span className="hidden group-open:inline">Cerrar la descripción</span>
+            <span className="group-open:hidden">{t('Ver la descripción del mapa original')}</span>
+            <span className="hidden group-open:inline">{t('Cerrar la descripción')}</span>
           </summary>
           <p className="text-[10px] text-ink-700/55 leading-relaxed mt-1">{r.descripcion}</p>
         </details>
       )}
 
       <p className="text-[9px] text-ink-700/40 leading-relaxed italic">
-        {r.mapa.nombre} · {r.mapa.cita} — vía {FUENTE_MACROSTRAT.label}, {FUENTE_MACROSTRAT.licencia}.
+        {t('{mapa} · {cita} — vía {fuente}, {licencia}.', {
+          mapa:     r.mapa.nombre,
+          cita:     r.mapa.cita,
+          fuente:   t(FUENTE_MACROSTRAT.label),
+          licencia: t(FUENTE_MACROSTRAT.licencia),
+        })}
       </p>
     </div>
   );
@@ -433,37 +470,46 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
  * delata sobre la vegetación que lo construyó.
  */
 function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const v = p.biologia.velocidad;
 
   return (
     <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-3">
       <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5">
-        <Sprout className="w-3.5 h-3.5 text-moss-700" /> Por qué este suelo es así
+        <Sprout className="w-3.5 h-3.5 text-moss-700" /> {t('Por qué este suelo es así')}
       </p>
 
       <p className="text-[10px] text-ink-700/70 leading-relaxed">
-        Un suelo es el resultado de cinco factores: clima, organismos, relieve, material
-        parental y tiempo (Jenny, 1941). De los cinco, acequia conoce bien uno —el clima—,
-        así que <strong>no explica: predice y compara</strong>. Dice qué suelo haría este
-        clima, muestra el que hay, y cuando no coinciden nombra a los sospechosos.
+        {tr('Un suelo es el resultado de cinco factores: clima, organismos, relieve, material parental y tiempo (Jenny, 1941). De los cinco, acequia conoce bien uno —el clima—, así que *no explica: predice y compara*. Dice qué suelo haría este clima, muestra el que hay, y cuando no coinciden nombra a los sospechosos.')}
       </p>
 
       {/* ── Los dos manubrios ───────────────────────────────────────────────── */}
       <div className="grid grid-cols-2 gap-2">
         <div className="bg-water-500/10 rounded-lg p-2">
-          <p className="text-[9px] text-ink-700/60">Agua · P/ETP</p>
+          <p className="text-[9px] text-ink-700/60">{t('Agua · P/ETP')}</p>
           <p className="font-mono text-sm font-bold text-water-500">{coma(p.aridez.valor)}</p>
-          <p className="text-[9px] text-ink-700/70 leading-snug mt-0.5">{ROTULO_HUMEDAD[p.humedad]}</p>
+          <p className="text-[9px] text-ink-700/70 leading-snug mt-0.5">{t(ROTULO_HUMEDAD[p.humedad])}</p>
         </div>
         <div className="bg-sun-300/20 rounded-lg p-2">
-          <p className="text-[9px] text-ink-700/60">Calor · media anual</p>
+          <p className="text-[9px] text-ink-700/60">{t('Calor · media anual')}</p>
           <p className="font-mono text-sm font-bold text-clay-700">{coma(p.tmedia_c, 1)} °C</p>
-          <p className="text-[9px] text-ink-700/70 leading-snug mt-0.5">{ROTULO_TERMICO[p.termico]}</p>
+          <p className="text-[9px] text-ink-700/70 leading-snug mt-0.5">{t(ROTULO_TERMICO[p.termico])}</p>
         </div>
       </div>
       <p className="text-[9px] text-ink-700/50 leading-relaxed">
-        {Math.round(p.precip_mm)} mm de lluvia contra {Math.round(p.etp_mm)} mm que el sol y el
-        aire pueden evaporar{p.koppen ? ` · Köppen ${p.koppen}` : ''} · {ROTULO_INTENSIDAD[p.intensidad].toLowerCase()}.
+        {p.koppen
+          ? t('{lluvia} mm de lluvia contra {etp} mm que el sol y el aire pueden evaporar · Köppen {koppen} · {intensidad}.', {
+              lluvia: Math.round(p.precip_mm),
+              etp: Math.round(p.etp_mm),
+              koppen: p.koppen,
+              intensidad: t(ROTULO_INTENSIDAD[p.intensidad]).toLowerCase(),
+            })
+          : t('{lluvia} mm de lluvia contra {etp} mm que el sol y el aire pueden evaporar · {intensidad}.', {
+              lluvia: Math.round(p.precip_mm),
+              etp: Math.round(p.etp_mm),
+              intensidad: t(ROTULO_INTENSIDAD[p.intensidad]).toLowerCase(),
+            })}
       </p>
 
       {/* ── Las lecturas contrastables ──────────────────────────────────────── */}
@@ -474,16 +520,13 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
       {p.bt && (
         <div className="bg-bone-50 rounded-lg p-2">
           <p className="text-[10px] text-ink-700/70 leading-relaxed">
-            <strong className="text-ink-800">La arcilla bajó.</strong> La capa {p.bt.capa} tiene{' '}
-            {coma(p.bt.razon, 1)} veces la arcilla de la superficie. Eso es el agua arrastrando
-            arcilla hacia abajo durante mucho tiempo, y donde se deposita arma una capa más pesada
-            que frena el agua y las raíces.
+            {tr('*La arcilla bajó.* La capa {capa} tiene {razon} veces la arcilla de la superficie. Eso es el agua arrastrando arcilla hacia abajo durante mucho tiempo, y donde se deposita arma una capa más pesada que frena el agua y las raíces.', {
+              capa: p.bt.capa,
+              razon: coma(p.bt.razon, 1),
+            })}
           </p>
-          <Cautela claim="Es una sospecha, no un diagnóstico.">
-            El criterio del horizonte argílico de la taxonomía del USDA pide un aumento de al
-            menos 1,2× y que ocurra dentro de 30 cm verticales, sobre horizontes descriptos a
-            campo. Acá se compara entre las seis profundidades fijas de la fuente, que ya vienen
-            suavizadas. Confirmarlo requiere abrir una calicata.
+          <Cautela claim={t('Es una sospecha, no un diagnóstico.')}>
+            {t('El criterio del horizonte argílico de la taxonomía del USDA pide un aumento de al menos 1,2× y que ocurra dentro de 30 cm verticales, sobre horizontes descriptos a campo. Acá se compara entre las seis profundidades fijas de la fuente, que ya vienen suavizadas. Confirmarlo requiere abrir una calicata.')}
           </Cautela>
         </div>
       )}
@@ -491,13 +534,16 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
       {/* ── La vida del suelo ───────────────────────────────────────────────── */}
       <div className="bg-moss-50 rounded-lg border border-moss-200 p-2.5 space-y-1.5">
         <p className="text-[11px] font-semibold text-moss-900 flex items-center gap-1.5">
-          <Bug className="w-3.5 h-3.5 shrink-0" /> La vida del suelo: {p.biologia.regimen.toLowerCase()}
+          <Bug className="w-3.5 h-3.5 shrink-0" />{' '}
+          {t('La vida del suelo: {regimen}', {
+            regimen: t(p.biologia.regimen).toLowerCase(),
+          })}
         </p>
         {v && (
           <p className="text-[10px] text-moss-700">
-            A esta temperatura la materia orgánica se descompone{' '}
-            <span className="font-mono font-semibold">{coma(v.min)}× a {coma(v.max)}×</span>{' '}
-            respecto de un sitio de 10 °C.
+            {tr('A esta temperatura la materia orgánica se descompone *{min}× a {max}×* respecto de un sitio de 10 °C.', {
+              min: coma(v.min), max: coma(v.max),
+            })}
           </p>
         )}
         <p className="text-[10px] text-ink-700/70 leading-relaxed">{p.biologia.detalle}</p>
@@ -505,10 +551,8 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
           <span className="shrink-0 mt-0.5">→</span>{p.biologia.manejo}
         </p>
         {v && (
-          <Cautela claim="La banda es ancha a propósito.">
-            La descomposición aproximadamente se duplica cada 10 °C, pero el factor exacto (Q10)
-            está entre 1,5 y 2,5 según el sustrato y el sitio, y además baja a temperaturas
-            altas. Un solo número acá sería precisión falsa: se informan los dos extremos.
+          <Cautela claim={t('La banda es ancha a propósito.')}>
+            {t('La descomposición aproximadamente se duplica cada 10 °C, pero el factor exacto (Q10) está entre 1,5 y 2,5 según el sustrato y el sitio, y además baja a temperaturas altas. Un solo número acá sería precisión falsa: se informan los dos extremos.')}
           </Cautela>
         )}
       </div>
@@ -518,30 +562,26 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
         <div className="bg-bone-50 rounded-lg p-2.5 space-y-1.5">
           <p className="text-[11px] font-semibold text-ink-800 flex items-center gap-1.5">
             <TreePine className="w-3.5 h-3.5 shrink-0 text-moss-700" />
-            Este suelo lo construyó {p.huella.parecido === 'bosque' ? 'el monte'
-              : p.huella.parecido === 'pastizal' ? 'el pasto'
-              : p.huella.parecido === 'matorral' ? 'un matorral de raíz profunda'
-              : 'algo que no es la vegetación de arriba'}
+            {p.huella.parecido === 'bosque'   ? t('Este suelo lo construyó el monte')
+              : p.huella.parecido === 'pastizal' ? t('Este suelo lo construyó el pasto')
+              : p.huella.parecido === 'matorral' ? t('Este suelo lo construyó un matorral de raíz profunda')
+              : t('Este suelo lo construyó algo que no es la vegetación de arriba')}
           </p>
           <div className="grid grid-cols-2 gap-1.5">
             <div className="bg-white rounded-md border border-bone-200 p-1.5">
-              <p className="text-[9px] text-ink-700/50">Carbono en los primeros 20 cm</p>
+              <p className="text-[9px] text-ink-700/50">{t('Carbono en los primeros 20 cm')}</p>
               <p className="font-mono text-sm font-bold text-ink-900">{p.huella.fraccion_0_20_pct} %</p>
-              <p className="text-[9px] text-ink-700/50">del primer metro</p>
+              <p className="text-[9px] text-ink-700/50">{t('del primer metro')}</p>
             </div>
             <div className="bg-white rounded-md border border-bone-200 p-1.5">
-              <p className="text-[9px] text-ink-700/50">Stock 0–100 cm</p>
+              <p className="text-[9px] text-ink-700/50">{t('Stock 0–100 cm')}</p>
               <p className="font-mono text-sm font-bold text-moss-700">{p.huella.stock_t_ha_100} t/ha</p>
-              <p className="text-[9px] text-ink-700/50">de carbono orgánico</p>
+              <p className="text-[9px] text-ink-700/50">{t('de carbono orgánico')}</p>
             </div>
           </div>
           <p className="text-[10px] text-ink-700/70 leading-relaxed">{p.huella.lectura}</p>
-          <Cautela claim="La referencia son 2.700 perfiles, no este predio.">
-            Jobbágy y Jackson (2000) midieron que del carbono del primer metro está en los
-            primeros 20 cm cerca del 50 % en bosques, el 42 % en pastizales y el 33 % en
-            matorrales. Acá se compara contra esos valores. La distribución dice quién puso el
-            carbono, no qué especie había: un suelo arado durante décadas puede haber perdido la
-            firma original.
+          <Cautela claim={t('La referencia son 2.700 perfiles, no este predio.')}>
+            {t('Jobbágy y Jackson (2000) midieron que del carbono del primer metro está en los primeros 20 cm cerca del 50 % en bosques, el 42 % en pastizales y el 33 % en matorrales. Acá se compara contra esos valores. La distribución dice quién puso el carbono, no qué especie había: un suelo arado durante décadas puede haber perdido la firma original.')}
           </Cautela>
         </div>
       )}
@@ -549,13 +589,13 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
       {/* ── De dónde sale cada afirmación ───────────────────────────────────── */}
       <details className="group">
         <summary className="list-none cursor-pointer text-[10px] text-water-500 marker:content-none [&::-webkit-details-marker]:hidden">
-          <span className="group-open:hidden">Ver las fuentes de esta sección</span>
-          <span className="hidden group-open:inline">Cerrar las fuentes</span>
+          <span className="group-open:hidden">{t('Ver las fuentes de esta sección')}</span>
+          <span className="hidden group-open:inline">{t('Cerrar las fuentes')}</span>
         </summary>
         <ul className="mt-1.5 space-y-1">
           {FUENTES_POR_QUE.map((f, i) => (
             <li key={i} className="text-[9px] text-ink-700/55 leading-relaxed">
-              <span className="text-ink-700/80">{f.tema}:</span> {f.cita}
+              <span className="text-ink-700/80">{t(f.tema)}:</span> {f.cita}
             </li>
           ))}
         </ul>
@@ -579,6 +619,7 @@ function SueloStat({
   const txtMap = {
     verde: 'text-moss-700', amarillo: 'text-clay-700', rojo: 'text-clay-700',
   };
+  const t     = useTextos();
   const cls   = interp ? colorMap[interp.color] : 'bg-white border-bone-200';
   const txtcl = interp ? txtMap[interp.color] : 'text-ink-900';
 
@@ -587,7 +628,7 @@ function SueloStat({
       <p className="text-[10px] text-ink-700/60 mb-0.5">{label}</p>
       <p className={`font-mono text-sm font-bold leading-tight ${txtcl}`}>{value}</p>
       {interp && (
-        <p className={`text-[9px] mt-0.5 ${txtcl} opacity-80`}>{interp.clase}</p>
+        <p className={`text-[9px] mt-0.5 ${txtcl} opacity-80`}>{t(interp.clase)}</p>
       )}
     </div>
   );
@@ -603,13 +644,14 @@ function colorTextura(c: CapaSuelo): string {
 }
 
 function PerfilSueloChart({ perfil }: { perfil: CapaSuelo[] }) {
+  const t = useTextos();
   const H = 232, top = 6;
   const cmToPx = (H - top * 2) / 200;
   const yTop = (cm: number) => top + cm * cmToPx;
 
   return (
     <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-      <p className="text-xs font-medium text-ink-700">Perfil del suelo · 0–200 cm</p>
+      <p className="text-xs font-medium text-ink-700">{t('Perfil del suelo · 0–200 cm')}</p>
       <div className="flex gap-3">
         {/* Columna a escala de profundidad */}
         <svg viewBox={`0 0 60 ${H}`} width={56} height={H} className="shrink-0">
@@ -635,14 +677,14 @@ function PerfilSueloChart({ perfil }: { perfil: CapaSuelo[] }) {
             <div key={i} className="flex items-center gap-1.5 text-[10px]">
               <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ background: colorTextura(c) }} />
               <span className="font-mono text-ink-700/70 w-[52px] shrink-0">{c.label}</span>
-              <span className="flex-1 truncate text-ink-800" title={c.clase_textura}>{c.clase_textura}</span>
+              <span className="flex-1 truncate text-ink-800" title={t(c.clase_textura)}>{t(c.clase_textura)}</span>
               <span className="font-mono text-moss-700 shrink-0 w-12 text-right">{c.awc_mm} mm</span>
             </div>
           ))}
         </div>
       </div>
       <p className="text-[9px] text-ink-700/50 leading-relaxed">
-        Franja izquierda a escala de profundidad (cm). Color por textura; mm = agua útil de cada capa.
+        {t('Franja izquierda a escala de profundidad (cm). Color por textura; mm = agua útil de cada capa.')}
       </p>
     </div>
   );

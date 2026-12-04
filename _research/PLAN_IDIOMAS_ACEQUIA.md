@@ -1292,9 +1292,74 @@ carnero: es el nombre de la máquina.
 El catálogo portugués quedó en **2.287 entradas, 344 kB** (343.777 bytes), y
 el chunk de cliente que lo lleva en **309 kB** (316.271 bytes).
 
-#### 2d-18 · Lo que falta de la fase 2
+#### 2d-18 · El análisis de suelo · **hecho**
 
-**16.616 palabras en 94 archivos.** Es el trabajo que hace que prender la
+El panel más apoyado en sus libs de toda la app: los números del suelo, la
+textura, el perfil de 0 a 200 cm, la roca de abajo y la sección «por qué este
+suelo es así». **163 entradas:** 74 de la pantalla y 89 de cinco libs.
+
+**Lo que esta rebanada descubrió:** una oración completa escrita *adentro de
+una función* es, para esta red, lo mismo que una oración que no existe. No le
+falta nada —no interpola, no se arma con `+`, está entera— y aun así el
+guardia no la puede pedir, porque `BLOQUES_INDIRECTOS` declara **nombres de
+módulo**. `lib/suelos.ts` tenía así las siete lecturas del pH, las cinco del
+carbono, las tres de la fertilidad, las tres de la textura, las tres del agua
+disponible, las siete recomendaciones y los cuatro grupos hidrológicos: todo
+en escaleras de ternarios adentro de `interpretarSuelo`, `resumirAguaUtil` y
+`grupoHidrologico`. Subirlas al módulo no es cosmética, es lo que las vuelve
+pedibles.
+
+**Y de paso arregló una duplicación de verdad.** La tabla de los cuatro grupos
+hidrológicos estaba escrita **dos veces** —una en `grupoHidrologico`, que
+deduce el grupo de la Ksat, y otra en `grupoHidroSsurgo`, que lo lee del
+relevamiento de campo—, con los mismos cuatro CN y las mismas cuatro
+oraciones. Una tabla duplicada se desincroniza: ahora es `GRUPOS_HIDRO`, una
+sola, y las dos funciones la comparten.
+
+**Las doce clases del triángulo textural no se traducen a ojo.** Son
+nomenclatura publicada, y en portugués la publican Embrapa Solos y el Manual
+Técnico de Pedología del IBGE: *areia*, *areia franca*, *franco-arenosa*,
+*franca*, *franco-siltosa*, *silte*, *franco-argilo-arenosa*,
+*franco-argilosa*, *franco-argilo-siltosa*, *argila arenosa*, *argila
+siltosa*, *argila*. Lo que se traduce es el nombre que se muestra; la **clave**
+de cada clase sigue siendo el `id` con el que `lib/usle.ts` indexa la
+erodabilidad K, y eso no se toca —traducirlo cambiaría un cálculo de
+erosión—.
+
+**Un cambio en el guardia, y chico:** la lista de lo que no se traduce a
+propósito ahora vale también **adentro de un bloque declarado**. Hasta acá
+sólo la miraba la red de las oraciones sueltas, y eso dejaba a
+`FUENTES_POR_QUE` sin forma de existir: son ocho temas —que se traducen— al
+lado de ocho referencias bibliográficas —que no, porque quien va a buscar el
+trabajo lo busca por el nombre con el que se publicó—. La alternativa era
+meter las ocho citas en el catálogo idénticas a su clave: mentirle al que lee
+el catálogo y mandar bytes de más a toda pantalla traducida.
+
+**El vocabulario:** el suelo es **solo**, la arcilla **argila**, el limo
+**silte** —como desde la 2d-15—, la arena **areia**, la capa **camada**, el
+agua útil **água disponível**, el anegamiento **encharcamento**, el material
+parental **material de origem**, la siembra directa **plantio direto**, el
+monte **mata** y la calicata **trincheira**. Dos términos que no son la
+palabra parecida: la meteorización se publica como **intemperismo**, y el
+encalado como **calagem**.
+
+**Lo que sigue en castellano, anotado en el código y no escondido:**
+`CONSECUENCIA` de `lib/rocaMadre.ts` —las once familias de roca con lo que
+cada una le hereda al suelo y lo que hay que mirar: treinta y tres párrafos
+pegados con `+`—; el `detalle` y el `manejo` de cada régimen biológico y las
+cuatro lecturas de `lib/sueloPorQue.ts`, que son el bloque de prosa más grande
+que queda; la cautela de `lib/sueloOrganico.ts` y de `lib/sueloExpansivo.ts`; y
+`DatosSuelo.fuente`, que se arma interpolando y que **`scripts/datos-informe.ts`
+lee con una expresión regular** para sacarle la resolución: convertirla al
+contrato `Aviso` cambia el tipo y rompe a ese consumidor, así que es una
+decisión aparte.
+
+El catálogo portugués quedó en **2.450 entradas, 355 kB** (363.537 bytes), y el
+chunk de cliente que lo lleva en **327 kB** (334.831 bytes).
+
+#### 2d-19 · Lo que falta de la fase 2
+
+**16.037 palabras en 93 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1310,9 +1375,9 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`SuelosPanel.tsx` 579, `CuencaPanel.tsx` 569, `EntregasDePapel.tsx` 537,
-`KeylinePanel.tsx` 466, `CortinasPanel.tsx` 436,
-`ValidacionPatronBloque.tsx` 435 y `SombraGanadoBloque.tsx` 368. Y dos libs que escriben
+`CuencaPanel.tsx` 569, `EntregasDePapel.tsx` 537, `KeylinePanel.tsx` 466,
+`CortinasPanel.tsx` 436, `ValidacionPatronBloque.tsx` 435,
+`SombraGanadoBloque.tsx` 368 y `ModeloDeclaradoAnexo.tsx` 355. Y dos libs que escriben
 prosa de pantalla y que el medidor no ve: `lib/saludCalculo.ts` 2.342 y
 `lib/planilla.ts` 2.025, las dos con el contrato `Aviso` ya disponible. **`app/terminos` (724) y
 `app/privacidad` (592) no las traduzco yo:** son los textos legales que
@@ -1329,16 +1394,17 @@ catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 **168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
 de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
 2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
-322 en la 2d-15 y los **344 kB** en la 2d-17 (343.777 bytes),
+322 en la 2d-15, los 344 en la 2d-17 y los **355 kB** en la 2d-18
+(363.537 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
 2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13,
-**285** en la 2d-14, **296** en la 2d-15 y **309 kB** en la 2d-17
-(316.271 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee en
+**285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17 y **327 kB** en
+la 2d-18 (334.831 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee en
 castellano**. Partirlo por idioma con `import()` era «para cuando pase los
-100 kB» y ya pasó trece veces.
+100 kB» y ya pasó catorce veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

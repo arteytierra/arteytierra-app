@@ -535,14 +535,7 @@ export function grupoHidroSsurgo(letra: string | null, perfil: CapaSuelo[]): Gru
   const g = (letra ?? '').trim().toUpperCase().split('/').pop();
   if (g !== 'A' && g !== 'B' && g !== 'C' && g !== 'D') return grupoHidrologico(perfil);
 
-  const DEF = {
-    A: { cn_pastura: 39, infiltracion: 'Muy alta',  descripcion: 'Suelos arenosos, drenaje libre. Escasa escorrentía, mucha infiltración.' },
-    B: { cn_pastura: 61, infiltracion: 'Moderada',  descripcion: 'Suelos franco-arenosos. Infiltración moderada, escorrentía baja-media.' },
-    C: { cn_pastura: 74, infiltracion: 'Lenta',     descripcion: 'Suelos franco-arcillosos. Infiltración lenta, escorrentía apreciable.' },
-    D: { cn_pastura: 80, infiltracion: 'Muy lenta', descripcion: 'Suelos arcillosos/expansivos. Poca infiltración, alta escorrentía y anegamiento.' },
-  } as const;
-
-  return { grupo: g, ...DEF[g], ksat_min: lim.ksat, capa_limitante: lim.label };
+  return { grupo: g, ...GRUPOS_HIDRO[g], ksat_min: lim.ksat, capa_limitante: lim.label };
 }
 
 // ─── Pedotransferencia Saxton & Rawls (2006) ──────────────────────────────────
@@ -589,15 +582,56 @@ function saxtonRawls(arenaPct: number, arcillaPct: number, omPct: number): {
 
 // ─── Resumen de agua útil del perfil ──────────────────────────────────────────
 
+/**
+ * Las tres lecturas de la reserva de agua útil del primer metro.
+ *
+ * Vive en el módulo y no adentro de la función porque son oraciones de
+ * pantalla: el guardia de textos las declara por nombre y así quedan exigidas
+ * en el catálogo. `SuelosPanel` las cierra con `t()` en el borde.
+ */
+const AGUA_UTIL_CLASES = {
+  baja: {
+    clase: 'Baja',
+    descripcion: 'Poca reserva de agua en el suelo. Riego frecuente y en dosis chicas; priorizar materia orgánica y mulching para aumentar retención.',
+    color: 'rojo',
+  },
+  moderada: {
+    clase: 'Moderada',
+    descripcion: 'Reserva de agua media. Permite intervalos de riego razonables; cobertura para reducir evaporación.',
+    color: 'amarillo',
+  },
+  alta: {
+    clase: 'Alta',
+    descripcion: 'Buena reserva de agua útil. Tolera períodos secos más largos entre riegos o lluvias.',
+    color: 'verde',
+  },
+} as const;
+
+/**
+ * Los cuatro grupos hidrológicos del SCS/NRCS, con el CN de referencia de
+ * pastura en buen estado y lo que cada uno significa.
+ *
+ * Estaba escrita dos veces —una adentro de `grupoHidrologico`, que deduce el
+ * grupo de la Ksat, y otra adentro de `grupoHidroSsurgo`, que lo lee del
+ * relevamiento de campo—, y una tabla duplicada se desincroniza. Ahora es una
+ * sola y además se puede declarar: las oraciones son de pantalla.
+ */
+const GRUPOS_HIDRO = {
+  A: { cn_pastura: 39, infiltracion: 'Muy alta',  descripcion: 'Suelos arenosos, drenaje libre. Escasa escorrentía, mucha infiltración.' },
+  B: { cn_pastura: 61, infiltracion: 'Moderada',  descripcion: 'Suelos franco-arenosos. Infiltración moderada, escorrentía baja-media.' },
+  C: { cn_pastura: 74, infiltracion: 'Lenta',     descripcion: 'Suelos franco-arcillosos. Infiltración lenta, escorrentía apreciable.' },
+  D: { cn_pastura: 80, infiltracion: 'Muy lenta', descripcion: 'Suelos arcillosos/expansivos. Poca infiltración, alta escorrentía y anegamiento.' },
+} as const;
+
 function resumirAguaUtil(perfil: CapaSuelo[]): AguaUtilPerfil {
   const por_capa = perfil.map(c => ({ label: c.label, awc_mm: c.awc_mm }));
   const total_mm_100 = Math.round(perfil.filter(c => c.prof_top < 100).reduce((s, c) => s + c.awc_mm, 0) * 10) / 10;
   const total_mm_200 = Math.round(perfil.reduce((s, c) => s + c.awc_mm, 0) * 10) / 10;
 
   const { clase, color, descripcion } =
-    total_mm_100 < 75  ? { clase: 'Baja',      color: 'rojo'     as const, descripcion: 'Poca reserva de agua en el suelo. Riego frecuente y en dosis chicas; priorizar materia orgánica y mulching para aumentar retención.' } :
-    total_mm_100 < 150 ? { clase: 'Moderada',  color: 'amarillo' as const, descripcion: 'Reserva de agua media. Permite intervalos de riego razonables; cobertura para reducir evaporación.' } :
-                         { clase: 'Alta',      color: 'verde'    as const, descripcion: 'Buena reserva de agua útil. Tolera períodos secos más largos entre riegos o lluvias.' };
+    total_mm_100 < 75  ? AGUA_UTIL_CLASES.baja :
+    total_mm_100 < 150 ? AGUA_UTIL_CLASES.moderada :
+                         AGUA_UTIL_CLASES.alta;
 
   return { total_mm_100, total_mm_200, por_capa, clase, color, descripcion };
 }
@@ -611,13 +645,13 @@ function grupoHidrologico(perfil: CapaSuelo[]): GrupoHidrologico {
   const lim = capas.reduce((min, c) => (c.ksat < min.ksat ? c : min), capas[0]!);
   const k = lim.ksat;
 
-  const def =
-    k > 144 ? { grupo: 'A' as const, cn_pastura: 39, infiltracion: 'Muy alta',  descripcion: 'Suelos arenosos, drenaje libre. Escasa escorrentía, mucha infiltración.' } :
-    k > 36  ? { grupo: 'B' as const, cn_pastura: 61, infiltracion: 'Moderada',  descripcion: 'Suelos franco-arenosos. Infiltración moderada, escorrentía baja-media.' } :
-    k > 3.6 ? { grupo: 'C' as const, cn_pastura: 74, infiltracion: 'Lenta',     descripcion: 'Suelos franco-arcillosos. Infiltración lenta, escorrentía apreciable.' } :
-              { grupo: 'D' as const, cn_pastura: 80, infiltracion: 'Muy lenta', descripcion: 'Suelos arcillosos/expansivos. Poca infiltración, alta escorrentía y anegamiento.' };
+  const grupo =
+    k > 144 ? 'A' as const :
+    k > 36  ? 'B' as const :
+    k > 3.6 ? 'C' as const :
+              'D' as const;
 
-  return { ...def, ksat_min: k, capa_limitante: lim.label };
+  return { grupo, ...GRUPOS_HIDRO[grupo], ksat_min: k, capa_limitante: lim.label };
 }
 
 // ─── Clasificación textural USDA ──────────────────────────────────────────────
@@ -642,6 +676,56 @@ function clasificarTextura(arc: number, are: number, li: number): string {
 
 // ─── Interpretación agronómica ────────────────────────────────────────────────
 
+/**
+ * Las siete lecturas del pH, con lo que hay que hacer en cada una.
+ *
+ * Los cortes son los de uso corriente en análisis de suelo y el texto es un
+ * rótulo de pantalla: vive en el módulo para poder declararse.
+ */
+const INTERP_PH = {
+  extremadamente_acido: { clase: 'Extremadamente ácido', descripcion: 'Toxicidad severa por Al y Mn. Requiere encalado urgente.',            color: 'rojo'     },
+  muy_acido:            { clase: 'Muy ácido',            descripcion: 'Posible toxicidad por Al. Encalar para subir a 6.0–6.5.',            color: 'rojo'     },
+  acido:                { clase: 'Ácido',                descripcion: 'Aceptable para muchos cultivos. Monitorear micronutrientes.',         color: 'amarillo' },
+  neutro:               { clase: 'Neutro',               descripcion: 'Óptimo para la gran mayoría de cultivos.',                           color: 'verde'    },
+  levemente_alcalino:   { clase: 'Levemente alcalino',   descripcion: 'Buen rango. Atención a disponibilidad de Zn, Fe y Mn.',              color: 'verde'    },
+  alcalino:             { clase: 'Alcalino',             descripcion: 'Puede limitar micronutrientes. Enmiendas con azufre o materia org.', color: 'amarillo' },
+  muy_alcalino:         { clase: 'Muy alcalino',         descripcion: 'Riesgo de sodicidad. Consultar especialista.',                       color: 'rojo'     },
+} as const;
+
+/** Las cinco lecturas del carbono orgánico. */
+const INTERP_CARBONO = {
+  muy_bajo: { clase: 'Muy bajo', descripcion: 'Suelo muy degradado. Prioridad: abonos verdes, compost, mulching.',      color: 'rojo'     },
+  bajo:     { clase: 'Bajo',     descripcion: 'Bajo MO. Incorporar compost, coberturas y evitar labranza excesiva.',     color: 'amarillo' },
+  medio:    { clase: 'Medio',    descripcion: 'Nivel aceptable. Mantener con coberturas y aporte orgánico anual.',      color: 'verde'    },
+  alto:     { clase: 'Alto',     descripcion: 'Buen nivel de MO. Indica suelo con actividad biológica activa.',         color: 'verde'    },
+  muy_alto: { clase: 'Muy alto', descripcion: 'Excelente. Suelo posiblemente con historial de siembra directa o monte.', color: 'verde'    },
+} as const;
+
+/** Lo que la textura le hace al agua, en tres casos. */
+const TEXTURA_DESC = {
+  arenosa:   'Alta permeabilidad, baja retención de agua y nutrientes. Riego frecuente necesario.',
+  arcillosa: 'Alta retención de agua. Riesgo de compactación y anegamiento. Drenar y esponjar.',
+  franca:    'Buena estructura. Equilibrio entre retención de agua, drenaje y aireación.',
+} as const;
+
+/** Las tres lecturas del índice compuesto de fertilidad. */
+const INTERP_FERTILIDAD = {
+  alta:  { clase: 'Alta',  descripcion: 'Condiciones favorables. Mantener prácticas actuales.',                               color: 'verde'    },
+  media: { clase: 'Media', descripcion: 'Potencial productivo con manejo orgánico y correcciones puntuales.',                 color: 'amarillo' },
+  baja:  { clase: 'Baja',  descripcion: 'Suelo degradado o con limitaciones. Trabajo de restauración ecosistémica necesario.', color: 'rojo'     },
+} as const;
+
+/** Las siete recomendaciones posibles, cada una con su disparador. */
+const RECOMENDACIONES_SUELO = {
+  encalar:     'Encalar con calcita o dolomita para subir pH a 6.0–6.5.',
+  azufre:      'Aplicar azufre elemental o materia orgánica ácida para bajar pH.',
+  compost:     'Incorporar compost maduro, abonos verdes y coberturas permanentes.',
+  retencion:   'Aumentar materia orgánica para mejorar retención de agua.',
+  subsolado:   'Subsolado o biofumigación para romper piso de arado. Evitar labranza en húmedo.',
+  leguminosas: 'Incorporar leguminosas fijadoras de N₂ (abono verde o consociación).',
+  mantener:    'Suelo en buen estado. Mantener coberturas y aporte orgánico anual.',
+} as const;
+
 function interpretarSuelo(
   ph:  number,
   co:  number,
@@ -653,27 +737,27 @@ function interpretarSuelo(
 
   // pH
   const phItem: InterpItem =
-    ph < 4.5 ? { clase: 'Extremadamente ácido',  descripcion: 'Toxicidad severa por Al y Mn. Requiere encalado urgente.',            color: 'rojo'     } :
-    ph < 5.5 ? { clase: 'Muy ácido',             descripcion: 'Posible toxicidad por Al. Encalar para subir a 6.0–6.5.',            color: 'rojo'     } :
-    ph < 6.0 ? { clase: 'Ácido',                 descripcion: 'Aceptable para muchos cultivos. Monitorear micronutrientes.',         color: 'amarillo' } :
-    ph <= 7.0 ? { clase: 'Neutro',               descripcion: 'Óptimo para la gran mayoría de cultivos.',                           color: 'verde'    } :
-    ph <= 7.5 ? { clase: 'Levemente alcalino',   descripcion: 'Buen rango. Atención a disponibilidad de Zn, Fe y Mn.',              color: 'verde'    } :
-    ph <= 8.5 ? { clase: 'Alcalino',             descripcion: 'Puede limitar micronutrientes. Enmiendas con azufre o materia org.', color: 'amarillo' } :
-                { clase: 'Muy alcalino',         descripcion: 'Riesgo de sodicidad. Consultar especialista.',                       color: 'rojo'     };
+    ph < 4.5  ? INTERP_PH.extremadamente_acido :
+    ph < 5.5  ? INTERP_PH.muy_acido :
+    ph < 6.0  ? INTERP_PH.acido :
+    ph <= 7.0 ? INTERP_PH.neutro :
+    ph <= 7.5 ? INTERP_PH.levemente_alcalino :
+    ph <= 8.5 ? INTERP_PH.alcalino :
+                INTERP_PH.muy_alcalino;
 
   // Carbono orgánico
   const carbonoItem: InterpItem =
-    co < 3  ? { clase: 'Muy bajo',  descripcion: 'Suelo muy degradado. Prioridad: abonos verdes, compost, mulching.',           color: 'rojo'     } :
-    co < 10 ? { clase: 'Bajo',      descripcion: 'Bajo MO. Incorporar compost, coberturas y evitar labranza excesiva.',          color: 'amarillo' } :
-    co < 20 ? { clase: 'Medio',     descripcion: 'Nivel aceptable. Mantener con coberturas y aporte orgánico anual.',            color: 'verde'    } :
-    co < 35 ? { clase: 'Alto',      descripcion: 'Buen nivel de MO. Indica suelo con actividad biológica activa.',              color: 'verde'    } :
-              { clase: 'Muy alto',  descripcion: 'Excelente. Suelo posiblemente con historial de siembra directa o monte.',      color: 'verde'    };
+    co < 3  ? INTERP_CARBONO.muy_bajo :
+    co < 10 ? INTERP_CARBONO.bajo :
+    co < 20 ? INTERP_CARBONO.medio :
+    co < 35 ? INTERP_CARBONO.alto :
+              INTERP_CARBONO.muy_alto;
 
   // Textura
   const textDesc =
-    are > 65 ? 'Alta permeabilidad, baja retención de agua y nutrientes. Riego frecuente necesario.' :
-    arc > 45 ? 'Alta retención de agua. Riesgo de compactación y anegamiento. Drenar y esponjar.' :
-               'Buena estructura. Equilibrio entre retención de agua, drenaje y aireación.';
+    are > 65 ? TEXTURA_DESC.arenosa :
+    arc > 45 ? TEXTURA_DESC.arcillosa :
+               TEXTURA_DESC.franca;
 
   // Fertilidad general (índice compuesto)
   const score =
@@ -683,19 +767,19 @@ function interpretarSuelo(
     (n  >= 0.8 ? 1 : 0);
 
   const fertilidadItem: InterpItem =
-    score >= 5 ? { clase: 'Alta',   descripcion: 'Condiciones favorables. Mantener prácticas actuales.',                               color: 'verde'    } :
-    score >= 3 ? { clase: 'Media',  descripcion: 'Potencial productivo con manejo orgánico y correcciones puntuales.',                 color: 'amarillo' } :
-                 { clase: 'Baja',   descripcion: 'Suelo degradado o con limitaciones. Trabajo de restauración ecosistémica necesario.', color: 'rojo'     };
+    score >= 5 ? INTERP_FERTILIDAD.alta :
+    score >= 3 ? INTERP_FERTILIDAD.media :
+                 INTERP_FERTILIDAD.baja;
 
   // Recomendaciones específicas
   const recs: string[] = [];
-  if (ph < 5.8)  recs.push('Encalar con calcita o dolomita para subir pH a 6.0–6.5.');
-  if (ph > 8.0)  recs.push('Aplicar azufre elemental o materia orgánica ácida para bajar pH.');
-  if (co < 10)   recs.push('Incorporar compost maduro, abonos verdes y coberturas permanentes.');
-  if (are > 65)  recs.push('Aumentar materia orgánica para mejorar retención de agua.');
-  if (arc > 45)  recs.push('Subsolado o biofumigación para romper piso de arado. Evitar labranza en húmedo.');
-  if (n < 0.5)   recs.push('Incorporar leguminosas fijadoras de N₂ (abono verde o consociación).');
-  if (recs.length === 0) recs.push('Suelo en buen estado. Mantener coberturas y aporte orgánico anual.');
+  if (ph < 5.8)  recs.push(RECOMENDACIONES_SUELO.encalar);
+  if (ph > 8.0)  recs.push(RECOMENDACIONES_SUELO.azufre);
+  if (co < 10)   recs.push(RECOMENDACIONES_SUELO.compost);
+  if (are > 65)  recs.push(RECOMENDACIONES_SUELO.retencion);
+  if (arc > 45)  recs.push(RECOMENDACIONES_SUELO.subsolado);
+  if (n < 0.5)   recs.push(RECOMENDACIONES_SUELO.leguminosas);
+  if (recs.length === 0) recs.push(RECOMENDACIONES_SUELO.mantener);
 
   return {
     ph: phItem,

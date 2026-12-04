@@ -147,8 +147,18 @@
  *   `lib/artefactos.ts` y `lib/hidraulica.ts` siguen escribiendo oraciones
  *   enteras y salen en castellano: les falta el contrato `Aviso`.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 16.616
- * palabras en 94 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **El análisis de suelo** (fase 2d-18): los números, la textura, el
+ *   perfil, la roca de abajo y el «por qué este suelo es así». Dejó escrito
+ *   el límite de esta red: una oración **entera** pero escrita adentro de una
+ *   función es, para el guardia, igual a una que no existe, porque
+ *   `BLOQUES_INDIRECTOS` declara nombres de módulo. Las siete tablas de
+ *   `lib/suelos.ts` vivían así —y la de los grupos hidrológicos estaba
+ *   escrita dos veces, una por función—. Los doce nombres del triángulo
+ *   textural son los que publica Embrapa; la clave de cada uno sigue siendo
+ *   el `id` con el que `lib/usle.ts` indexa la erodabilidad K.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 16.037
+ * palabras en 93 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)

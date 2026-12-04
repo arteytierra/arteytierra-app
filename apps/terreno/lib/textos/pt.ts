@@ -3739,4 +3739,248 @@ export const pt: Catalogo = {
   'Datos / teléfono': 'Dados / telefone',
   'Se traza y se mide el recorrido.': 'Traça-se e mede-se o percurso.',
   'Uso doméstico': 'Uso doméstico',
+
+  // ─── 2d-18 · El análisis de suelo ───────────────────
+  //
+  // Los números del suelo, la textura, el perfil, la roca de abajo y el
+  // «por qué este suelo es así». El suelo es **solo**, la arcilla
+  // **argila**, el limo **silte** —como desde la 2d-15—, la arena
+  // **areia**, la capa **camada**, el agua útil **água disponível**, la
+  // escorrentía **escoamento**, el anegamiento **encharcamento**, el
+  // material parental **material de origem**, la siembra directa
+  // **plantio direto**, el monte **mata** y la calicata **trincheira**.
+  // La meteorización se publica como **intemperismo**, y el encalado
+  // como **calagem**.
+  //
+  // Las doce clases del triángulo textural del USDA llevan los nombres
+  // con los que las publica Embrapa Solos y el Manual Técnico de
+  // Pedología del IBGE —areia franca, franco-siltosa,
+  // franco-argilo-arenosa—: es nomenclatura del oficio y no una
+  // traducción libre. La **clave** de cada una sigue siendo el id con el
+  // que `lib/usle.ts` indexa la erodabilidad K, que no se toca.
+  'Error al consultar SoilGrids': 'Erro ao consultar o SoilGrids',
+  'Análisis de suelo': 'Análise de solo',
+  'Agregá mojones al terreno para analizar su suelo.':
+    'Acrescente marcos ao terreno para analisar o seu solo.',
+  'Centroide del predio': 'Centroide da propriedade',
+  'Piso global: ISRIC SoilGrids v2.0, grilla de {paso}; donde hay relevamiento nacional de campo se usa ése. Valores orientativos — no reemplazan análisis de laboratorio.':
+    'Piso global: ISRIC SoilGrids v2.0, grade de {paso}; onde houver levantamento nacional de campo usa-se esse. Valores orientativos — não substituem análise de laboratório.',
+  'Consultando SoilGrids…': 'Consultando o SoilGrids…',
+  'Actualizar datos': 'Atualizar dados',
+  'Analizar suelo': 'Analisar o solo',
+  'pH': 'pH',
+  'Carbono org.': 'Carbono org.',
+  'Fertilidad': 'Fertilidade',
+  'Densidad ap.': 'Densidade ap.',
+  'Textura del suelo': 'Textura do solo',
+  'Arcilla': 'Argila',
+  'Limo': 'Silte',
+  'Arena': 'Areia',
+  'Nitrógeno total': 'Nitrogênio total',
+  'Nivel adecuado': 'Nível adequado',
+  'Nivel medio — incorporar leguminosas': 'Nível médio — incorporar leguminosas',
+  'Nivel bajo — enriquecer con N orgánico': 'Nível baixo — enriquecer com N orgânico',
+  'Turba: no drenar': 'Turfa: não drenar',
+  'Suelo orgánico': 'Solo orgânico',
+  'Suelo expansivo': 'Solo expansivo',
+  'Puede ser suelo expansivo': 'Pode ser solo expansivo',
+  'Con el clima del predio esta pantalla puede explicar *por qué* el suelo es así: por qué tiene ese pH, esa textura y esa materia orgánica.':
+    'Com o clima da propriedade esta tela pode explicar *por que* o solo é assim: por que tem esse pH, essa textura e essa matéria orgânica.',
+  'Agua útil disponible': 'Água disponível no solo',
+  '0–100 cm · zona radicular': '0–100 cm · zona radicular',
+  '0–200 cm · perfil total': '0–200 cm · perfil total',
+  'Grupo hidrológico (SCS)': 'Grupo hidrológico (SCS)',
+  'Infiltración {clase}': 'Infiltração {clase}',
+  'Ksat mín {ksat} mm/h · capa {capa}': 'Ksat mín {ksat} mm/h · camada {capa}',
+  'CN referencia (pastura en buen estado): *{cn}* — base para cálculo de escorrentía y diseño hidrológico.':
+    'CN de referência (pastagem em boas condições): *{cn}* — base para o cálculo de escoamento e o projeto hidrológico.',
+  'Recomendaciones': 'Recomendações',
+  'Lo que haría este clima': 'O que este clima faria',
+  'Lo que mide el predio': 'O que a propriedade mede',
+  'Coinciden: acá el clima alcanza para explicar el número.':
+    'Coincidem: aqui o clima basta para explicar o número.',
+  'En este régimen el clima no permite predecir esta propiedad, así que no se predice.':
+    'Neste regime o clima não permite prever esta propriedade, então não se prevê.',
+  'No coinciden, y ahí está lo interesante.': 'Não coincidem, e aí está o interessante.',
+  'La roca de abajo': 'A rocha de baixo',
+  'entre {desde} y {hasta} millones de años': 'entre {desde} e {hasta} milhões de anos',
+  'edad no declarada por el mapa': 'idade não declarada pelo mapa',
+  'El mapa nombra la unidad pero no alcanza a decir de qué familia de roca es, así que no se anuncia ninguna herencia. Queda el nombre, que sirve para buscarlo.':
+    'O mapa nomeia a unidade mas não chega a dizer de que família de rocha ela é, então não se anuncia nenhuma herança. Fica o nome, que serve para procurá-lo.',
+  'En este mapa el polígono promedio cubre *{km2} km²*, unos {lado} km de lado.':
+    'Neste mapa o polígono médio cobre *{km2} km²*, uns {lado} km de lado.',
+  'Esto es la roca de base, no necesariamente el material del suelo.':
+    'Esta é a rocha de base, não necessariamente o material do solo.',
+  'Ver la descripción del mapa original': 'Ver a descrição do mapa original',
+  'Cerrar la descripción': 'Fechar a descrição',
+  '{mapa} · {cita} — vía {fuente}, {licencia}.': '{mapa} · {cita} — via {fuente}, {licencia}.',
+  'Por qué este suelo es así': 'Por que este solo é assim',
+  'Un suelo es el resultado de cinco factores: clima, organismos, relieve, material parental y tiempo (Jenny, 1941). De los cinco, acequia conoce bien uno —el clima—, así que *no explica: predice y compara*. Dice qué suelo haría este clima, muestra el que hay, y cuando no coinciden nombra a los sospechosos.':
+    'Um solo é o resultado de cinco fatores: clima, organismos, relevo, material de origem e tempo (Jenny, 1941). Dos cinco, o acequia conhece bem um —o clima—, então *não explica: prevê e compara*. Diz que solo este clima faria, mostra o que há, e quando não coincidem nomeia os suspeitos.',
+  'Agua · P/ETP': 'Água · P/ETP',
+  'Calor · media anual': 'Calor · média anual',
+  '{lluvia} mm de lluvia contra {etp} mm que el sol y el aire pueden evaporar · Köppen {koppen} · {intensidad}.':
+    '{lluvia} mm de chuva contra {etp} mm que o sol e o ar podem evaporar · Köppen {koppen} · {intensidad}.',
+  '{lluvia} mm de lluvia contra {etp} mm que el sol y el aire pueden evaporar · {intensidad}.':
+    '{lluvia} mm de chuva contra {etp} mm que o sol e o ar podem evaporar · {intensidad}.',
+  '*La arcilla bajó.* La capa {capa} tiene {razon} veces la arcilla de la superficie. Eso es el agua arrastrando arcilla hacia abajo durante mucho tiempo, y donde se deposita arma una capa más pesada que frena el agua y las raíces.':
+    '*A argila desceu.* A camada {capa} tem {razon} vezes a argila da superfície. Isso é a água arrastando argila para baixo durante muito tempo, e onde ela se deposita forma uma camada mais pesada que freia a água e as raízes.',
+  'Es una sospecha, no un diagnóstico.': 'É uma suspeita, não um diagnóstico.',
+  'El criterio del horizonte argílico de la taxonomía del USDA pide un aumento de al menos 1,2× y que ocurra dentro de 30 cm verticales, sobre horizontes descriptos a campo. Acá se compara entre las seis profundidades fijas de la fuente, que ya vienen suavizadas. Confirmarlo requiere abrir una calicata.':
+    'O critério do horizonte argílico da taxonomia do USDA pede um aumento de ao menos 1,2× e que ocorra dentro de 30 cm verticais, sobre horizontes descritos a campo. Aqui se compara entre as seis profundidades fixas da fonte, que já vêm suavizadas. Confirmá-lo exige abrir uma trincheira.',
+  'La vida del suelo: {regimen}': 'A vida do solo: {regimen}',
+  'A esta temperatura la materia orgánica se descompone *{min}× a {max}×* respecto de un sitio de 10 °C.':
+    'A esta temperatura a matéria orgânica se decompõe *{min}× a {max}×* em relação a um sítio de 10 °C.',
+  'La banda es ancha a propósito.': 'A faixa é larga de propósito.',
+  'La descomposición aproximadamente se duplica cada 10 °C, pero el factor exacto (Q10) está entre 1,5 y 2,5 según el sustrato y el sitio, y además baja a temperaturas altas. Un solo número acá sería precisión falsa: se informan los dos extremos.':
+    'A decomposição aproximadamente dobra a cada 10 °C, mas o fator exato (Q10) está entre 1,5 e 2,5 segundo o substrato e o sítio, e além disso cai em temperaturas altas. Um único número aqui seria precisão falsa: informam-se os dois extremos.',
+  'Este suelo lo construyó el monte': 'Este solo foi construído pela mata',
+  'Este suelo lo construyó el pasto': 'Este solo foi construído pelo pasto',
+  'Este suelo lo construyó un matorral de raíz profunda':
+    'Este solo foi construído por uma vegetação arbustiva de raiz profunda',
+  'Este suelo lo construyó algo que no es la vegetación de arriba':
+    'Este solo foi construído por algo que não é a vegetação de cima',
+  'Carbono en los primeros 20 cm': 'Carbono nos primeiros 20 cm',
+  'del primer metro': 'do primeiro metro',
+  'Stock 0–100 cm': 'Estoque 0–100 cm',
+  'de carbono orgánico': 'de carbono orgânico',
+  'La referencia son 2.700 perfiles, no este predio.':
+    'A referência são 2.700 perfis, não esta propriedade.',
+  'Jobbágy y Jackson (2000) midieron que del carbono del primer metro está en los primeros 20 cm cerca del 50 % en bosques, el 42 % en pastizales y el 33 % en matorrales. Acá se compara contra esos valores. La distribución dice quién puso el carbono, no qué especie había: un suelo arado durante décadas puede haber perdido la firma original.':
+    'Jobbágy e Jackson (2000) mediram que do carbono do primeiro metro está nos primeiros 20 cm cerca de 50 % em florestas, 42 % em campos e 33 % em arbustais. Aqui se compara contra esses valores. A distribuição diz quem pôs o carbono, não que espécie havia: um solo arado durante décadas pode ter perdido a assinatura original.',
+  'Ver las fuentes de esta sección': 'Ver as fontes desta seção',
+  'Cerrar las fuentes': 'Fechar as fontes',
+  'Perfil del suelo · 0–200 cm': 'Perfil do solo · 0–200 cm',
+  'Franja izquierda a escala de profundidad (cm). Color por textura; mm = agua útil de cada capa.':
+    'Faixa da esquerda em escala de profundidade (cm). Cor por textura; mm = água disponível de cada camada.',
+  'Baja': 'Baixa',
+  'Poca reserva de agua en el suelo. Riego frecuente y en dosis chicas; priorizar materia orgánica y mulching para aumentar retención.':
+    'Pouca reserva de água no solo. Irrigação frequente e em doses pequenas; priorizar matéria orgânica e cobertura morta para aumentar a retenção.',
+  'Moderada': 'Moderada',
+  'Reserva de agua media. Permite intervalos de riego razonables; cobertura para reducir evaporación.':
+    'Reserva de água média. Permite intervalos de irrigação razoáveis; cobertura para reduzir a evaporação.',
+  'Alta': 'Alta',
+  'Buena reserva de agua útil. Tolera períodos secos más largos entre riegos o lluvias.':
+    'Boa reserva de água disponível. Tolera períodos secos mais longos entre irrigações ou chuvas.',
+  'Muy alta': 'Muito alta',
+  'Suelos arenosos, drenaje libre. Escasa escorrentía, mucha infiltración.':
+    'Solos arenosos, drenagem livre. Escoamento escasso, muita infiltração.',
+  'Suelos franco-arenosos. Infiltración moderada, escorrentía baja-media.':
+    'Solos franco-arenosos. Infiltração moderada, escoamento baixo-médio.',
+  'Lenta': 'Lenta',
+  'Suelos franco-arcillosos. Infiltración lenta, escorrentía apreciable.':
+    'Solos franco-argilosos. Infiltração lenta, escoamento apreciável.',
+  'Muy lenta': 'Muito lenta',
+  'Suelos arcillosos/expansivos. Poca infiltración, alta escorrentía y anegamiento.':
+    'Solos argilosos/expansivos. Pouca infiltração, escoamento alto e encharcamento.',
+  'Extremadamente ácido': 'Extremamente ácido',
+  'Toxicidad severa por Al y Mn. Requiere encalado urgente.':
+    'Toxicidade severa por Al e Mn. Requer calagem urgente.',
+  'Muy ácido': 'Muito ácido',
+  'Posible toxicidad por Al. Encalar para subir a 6.0–6.5.':
+    'Possível toxicidade por Al. Fazer calagem para subir a 6.0–6.5.',
+  'Ácido': 'Ácido',
+  'Aceptable para muchos cultivos. Monitorear micronutrientes.':
+    'Aceitável para muitas culturas. Monitorar os micronutrientes.',
+  'Neutro': 'Neutro',
+  'Óptimo para la gran mayoría de cultivos.': 'Ótimo para a grande maioria das culturas.',
+  'Levemente alcalino': 'Levemente alcalino',
+  'Buen rango. Atención a disponibilidad de Zn, Fe y Mn.':
+    'Boa faixa. Atenção à disponibilidade de Zn, Fe e Mn.',
+  'Alcalino': 'Alcalino',
+  'Puede limitar micronutrientes. Enmiendas con azufre o materia org.':
+    'Pode limitar os micronutrientes. Corretivos com enxofre ou matéria org.',
+  'Muy alcalino': 'Muito alcalino',
+  'Riesgo de sodicidad. Consultar especialista.':
+    'Risco de sodicidade. Consultar um especialista.',
+  'Muy bajo': 'Muito baixo',
+  'Suelo muy degradado. Prioridad: abonos verdes, compost, mulching.':
+    'Solo muito degradado. Prioridade: adubos verdes, composto, cobertura morta.',
+  'Bajo MO. Incorporar compost, coberturas y evitar labranza excesiva.':
+    'MO baixa. Incorporar composto, coberturas e evitar o preparo excessivo do solo.',
+  'Nivel aceptable. Mantener con coberturas y aporte orgánico anual.':
+    'Nível aceitável. Manter com coberturas e aporte orgânico anual.',
+  'Buen nivel de MO. Indica suelo con actividad biológica activa.':
+    'Bom nível de MO. Indica solo com atividade biológica ativa.',
+  'Excelente. Suelo posiblemente con historial de siembra directa o monte.':
+    'Excelente. Solo possivelmente com histórico de plantio direto ou mata.',
+  'Alta permeabilidad, baja retención de agua y nutrientes. Riego frecuente necesario.':
+    'Alta permeabilidade, baixa retenção de água e nutrientes. Irrigação frequente necessária.',
+  'Alta retención de agua. Riesgo de compactación y anegamiento. Drenar y esponjar.':
+    'Alta retenção de água. Risco de compactação e encharcamento. Drenar e descompactar.',
+  'Buena estructura. Equilibrio entre retención de agua, drenaje y aireación.':
+    'Boa estrutura. Equilíbrio entre retenção de água, drenagem e aeração.',
+  'Condiciones favorables. Mantener prácticas actuales.':
+    'Condições favoráveis. Manter as práticas atuais.',
+  'Media': 'Média',
+  'Potencial productivo con manejo orgánico y correcciones puntuales.':
+    'Potencial produtivo com manejo orgânico e correções pontuais.',
+  'Suelo degradado o con limitaciones. Trabajo de restauración ecosistémica necesario.':
+    'Solo degradado ou com limitações. Trabalho de restauração ecossistêmica necessário.',
+  'Encalar con calcita o dolomita para subir pH a 6.0–6.5.':
+    'Fazer calagem com calcita ou dolomita para subir o pH a 6.0–6.5.',
+  'Aplicar azufre elemental o materia orgánica ácida para bajar pH.':
+    'Aplicar enxofre elementar ou matéria orgânica ácida para baixar o pH.',
+  'Incorporar compost maduro, abonos verdes y coberturas permanentes.':
+    'Incorporar composto maduro, adubos verdes e coberturas permanentes.',
+  'Aumentar materia orgánica para mejorar retención de agua.':
+    'Aumentar a matéria orgânica para melhorar a retenção de água.',
+  'Subsolado o biofumigación para romper piso de arado. Evitar labranza en húmedo.':
+    'Subsolagem ou biofumigação para romper a camada compactada. Evitar o preparo do solo em condição úmida.',
+  'Incorporar leguminosas fijadoras de N₂ (abono verde o consociación).':
+    'Incorporar leguminosas fixadoras de N₂ (adubo verde ou consórcio).',
+  'Suelo en buen estado. Mantener coberturas y aporte orgánico anual.':
+    'Solo em bom estado. Manter coberturas e aporte orgânico anual.',
+  'Arenoso': 'Areia',
+  'Arenoso-franco': 'Areia franca',
+  'Franco-arenoso': 'Franco-arenosa',
+  'Franco': 'Franca',
+  'Franco-limoso': 'Franco-siltosa',
+  'Limoso': 'Silte',
+  'Franco-arcillo-arenoso': 'Franco-argilo-arenosa',
+  'Franco-arcilloso': 'Franco-argilosa',
+  'Franco-arcillo-limoso': 'Franco-argilo-siltosa',
+  'Arcillo-arenoso': 'Argila arenosa',
+  'Arcillo-limoso': 'Argila siltosa',
+  'Arcilloso': 'Argila',
+  'Sin dato': 'Sem dado',
+  'Sobra agua: el perfil se lava': 'Sobra água: o perfil se lava',
+  'Lluvia y evaporación empatadas': 'Chuva e evaporação empatadas',
+  'Falta agua: el perfil acumula': 'Falta água: o perfil acumula',
+  'Frío (media < 8 °C)': 'Frio (média < 8 °C)',
+  'Templado (8–15 °C)': 'Temperado (8–15 °C)',
+  'Cálido (15–22 °C)': 'Quente (15–22 °C)',
+  'Muy cálido (> 22 °C)': 'Muito quente (> 22 °C)',
+  'Meteorización débil': 'Intemperismo fraco',
+  'Meteorización moderada': 'Intemperismo moderado',
+  'Meteorización intensa': 'Intemperismo intenso',
+  'Lenta y acumuladora': 'Lenta e acumuladora',
+  'Rápida y voraz': 'Rápida e voraz',
+  'Estacional y equilibrada': 'Estacional e equilibrada',
+  'Activa la mayor parte del año': 'Ativa a maior parte do ano',
+  'El marco de los cinco factores': 'O marco dos cinco fatores',
+  'Lavado, carbonato y lluvia': 'Lavagem, carbonato e chuva',
+  'Clases de aridez P/ETP': 'Classes de aridez P/ETP',
+  'Cortes de régimen térmico': 'Cortes de regime térmico',
+  'Velocidad de descomposición con la temperatura':
+    'Velocidade de decomposição com a temperatura',
+  'Óptimo de humedad para la actividad microbiana':
+    'Ótimo de umidade para a atividade microbiana',
+  'La descarga de nutrientes al rehumedecer un suelo seco':
+    'A descarga de nutrientes ao reumedecer um solo seco',
+  'Distribución vertical del carbono según la vegetación':
+    'Distribuição vertical do carbono segundo a vegetação',
+  'Esto es la roca de base, y la roca de base no siempre es el material sobre el que se formó el suelo. En la mayor parte de la tierra agrícola del mundo el suelo se hizo sobre un depósito superficial —loess, aluvión, coluvio, till glaciario, ceniza volcánica— que los mapas de roca de base no muestran. La pampa es el ejemplo de manual: abajo hay sedimentos cenozoicos, y el suelo se formó sobre loess soplado por el viento, que es otra cosa. Leelo como una pista fuerte sobre lo que el suelo puede haber heredado, no como el material parental confirmado.':
+    'Esta é a rocha de base, e a rocha de base não é sempre o material sobre o qual o solo se formou. Na maior parte da terra agrícola do mundo o solo se fez sobre um depósito superficial —loess, alúvio, colúvio, till glacial, cinza vulcânica— que os mapas de rocha de base não mostram. A pampa é o exemplo de manual: embaixo há sedimentos cenozoicos, e o solo se formou sobre loess soprado pelo vento, que é outra coisa. Leia como uma pista forte sobre o que o solo pode ter herdado, não como o material de origem confirmado.',
+  'El detalle del mapa alcanza para hablar del predio.':
+    'O detalhe do mapa basta para falar da propriedade.',
+  'El mapa describe la comarca, no el predio: adentro de este polígono puede haber más de una roca.':
+    'O mapa descreve as redondezas, não a propriedade: dentro deste polígono pode haver mais de uma rocha.',
+  'El mapa describe una región entera. Tomalo como el encuadre geológico de la zona, no como la roca de este campo.':
+    'O mapa descreve uma região inteira. Tome como o enquadramento geológico da zona, não como a rocha deste campo.',
+  'Macrostrat — compilación de mapas geológicos': 'Macrostrat — compilação de mapas geológicos',
+  'Geología: Macrostrat (macrostrat.org), CC BY 4.0, y el mapa fuente citado en cada unidad':
+    'Geologia: Macrostrat (macrostrat.org), CC BY 4.0, e o mapa fonte citado em cada unidade',
+  'CC BY 4.0, declarada por la propia API en el campo `license` de cada respuesta':
+    'CC BY 4.0, declarada pela própria API no campo `license` de cada resposta',
 };

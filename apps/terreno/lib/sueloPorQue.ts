@@ -402,6 +402,22 @@ const AGUA_Y_AIRE =
   'que difunde en agua unas diez mil veces más lento que en aire. Un suelo saturado ' +
   'no descompone: acumula. Así se forma la turba.';
 
+/**
+ * Los cuatro rótulos del régimen biológico.
+ *
+ * Son nombres de pantalla —`SuelosPanel` los imprime en el encabezado de «la
+ * vida del suelo»— y por eso viven en una tabla del módulo, donde el guardia
+ * de textos los puede declarar por nombre. El `detalle` y el `manejo` de cada
+ * régimen siguen armados pegando párrafos con `+` adentro de la función: esos
+ * entran el día que este motor adopte el contrato `Aviso`.
+ */
+const REGIMEN_BIOLOGICO = {
+  frio:       'Lenta y acumuladora',
+  muy_calido: 'Rápida y voraz',
+  templado:   'Estacional y equilibrada',
+  resto:      'Activa la mayor parte del año',
+} as const;
+
 export function biologiaDelSuelo(termico: RegimenTermico, humedad: RegimenHumedad, tmediaC: number): Biologia {
   const velocidad = tmediaC >= 0 && tmediaC <= 30
     ? {
@@ -412,7 +428,7 @@ export function biologiaDelSuelo(termico: RegimenTermico, humedad: RegimenHumeda
 
   if (termico === 'frio') {
     return {
-      regimen: 'Lenta y acumuladora',
+      regimen: REGIMEN_BIOLOGICO.frio,
       detalle:
         'Con esta temperatura media la descomposición es el cuello de botella: la ' +
         'planta produce más de lo que la biología alcanza a consumir, y la diferencia se ' +
@@ -429,7 +445,7 @@ export function biologiaDelSuelo(termico: RegimenTermico, humedad: RegimenHumeda
 
   if (termico === 'muy_calido') {
     return {
-      regimen: 'Rápida y voraz',
+      regimen: REGIMEN_BIOLOGICO.muy_calido,
       detalle:
         'Acá la biología no es el límite de nada: con esta temperatura media, la materia ' +
         'orgánica que llega al suelo se mineraliza en meses. De ahí la paradoja de los ' +
@@ -453,7 +469,7 @@ export function biologiaDelSuelo(termico: RegimenTermico, humedad: RegimenHumeda
     : '';
 
   return {
-    regimen: termico === 'templado' ? 'Estacional y equilibrada' : 'Activa la mayor parte del año',
+    regimen: termico === 'templado' ? REGIMEN_BIOLOGICO.templado : REGIMEN_BIOLOGICO.resto,
     detalle:
       (termico === 'templado'
         ? 'La temperatura media deja la descomposición a medio camino: corre fuerte en la ' +

@@ -103,8 +103,8 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  * pasó de **94 kB** en la 2d-2 a **112** en la 2d-3, **152** en la 2d-4,
  * **181** en la 2d-6, **210** en la 2d-8, **222** en la 2d-9, **247** en la
  * 2d-11, **269** en la 2d-12, **276** en la 2d-13, **285** en la 2d-14,
- * **296** en la 2d-15 y **309 kB** en la 2d-17 (316.271 bytes,
- * `chunks/3252-*.js`), y lo baja
+ * **296** en la 2d-15, **309** en la 2d-17 y **327 kB** en la 2d-18
+ * (334.831 bytes, `chunks/3252-*.js`), y lo baja
  * todo el que abre `/mapa`, en castellano también. Partirlo por idioma dejó de ser una idea para más adelante, y la
  * 2d-4 encontró una forma más barata que hacer `textos()` asíncrona: que un
  * componente de servidor le pase al proveedor el único catálogo que hace
@@ -117,8 +117,9 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  * rotativo, la reserva de agua, la producción agropecuaria, los criterios
  * publicados de la represa, la zonificación guiada, la bioconstrucción, las
  * zanjas de infiltración, los criterios de obra, las exclusiones del
- * emplazamiento y la red de servicios —con su cálculo hidráulico— en
- * portugués, y los otros análisis en castellano.
+ * emplazamiento, la red de servicios —con su cálculo hidráulico— y el
+ * análisis de suelo —los números, la textura, el perfil y la roca de abajo—
+ * en portugués, y los otros análisis en castellano.
  *
  * Los textos legales —`/terminos`, `/privacidad`, `/arrepentimiento`— **no se
  * traducen y no es un olvido**: son el contrato bajo la ley argentina

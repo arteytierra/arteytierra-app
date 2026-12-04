@@ -369,6 +369,19 @@ export function confianzaDelMapa(km2: number | null): 'predio' | 'comarca' | 're
   return 'region';
 }
 
+/**
+ * La advertencia que acompaña siempre al dato, sin excepción.
+ *
+ * Es una constante y no un texto suelto en el JSX porque tiene que decir lo
+ * mismo en el panel y en el informe, que es el que se imprime y se discute sin
+ * nosotros.
+ */
+// Una oración pegada con `+` son varios literales para el guardia de textos y
+// una sola para la pantalla, así que va entera en una línea: es la misma regla
+// que el párrafo de la norma local en `lib/emplazamiento.ts`.
+export const ROCA_NO_ES_MATERIAL_PARENTAL =
+  'Esto es la roca de base, y la roca de base no siempre es el material sobre el que se formó el suelo. En la mayor parte de la tierra agrícola del mundo el suelo se hizo sobre un depósito superficial —loess, aluvión, coluvio, till glaciario, ceniza volcánica— que los mapas de roca de base no muestran. La pampa es el ejemplo de manual: abajo hay sedimentos cenozoicos, y el suelo se formó sobre loess soplado por el viento, que es otra cosa. Leelo como una pista fuerte sobre lo que el suelo puede haber heredado, no como el material parental confirmado.';
+
 export const ROTULO_CONFIANZA: Record<'predio' | 'comarca' | 'region', string> = {
   predio:  'El detalle del mapa alcanza para hablar del predio.',
   comarca: 'El mapa describe la comarca, no el predio: adentro de este polígono puede haber más de una roca.',
@@ -383,21 +396,6 @@ export const FUENTE_MACROSTRAT = {
   licenciaUrl: 'https://creativecommons.org/licenses/by/4.0/',
 } as const;
 
-/**
- * La advertencia que acompaña siempre al dato, sin excepción.
- *
- * Es una constante y no un texto suelto en el JSX porque tiene que decir lo
- * mismo en el panel y en el informe, que es el que se imprime y se discute sin
- * nosotros.
- */
-export const ROCA_NO_ES_MATERIAL_PARENTAL =
-  'Esto es la roca de base, y la roca de base no siempre es el material sobre el que se ' +
-  'formó el suelo. En la mayor parte de la tierra agrícola del mundo el suelo se hizo ' +
-  'sobre un depósito superficial —loess, aluvión, coluvio, till glaciario, ceniza ' +
-  'volcánica— que los mapas de roca de base no muestran. La pampa es el ejemplo de ' +
-  'manual: abajo hay sedimentos cenozoicos, y el suelo se formó sobre loess soplado por ' +
-  'el viento, que es otra cosa. Leelo como una pista fuerte sobre lo que el suelo puede ' +
-  'haber heredado, no como el material parental confirmado.';
 
 // ─── Cliente ──────────────────────────────────────────────────────────────────
 
