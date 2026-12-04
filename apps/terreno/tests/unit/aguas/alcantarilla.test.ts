@@ -21,6 +21,7 @@
  * haber escrito algo que devuelve un número.
  */
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '@/lib/aviso';
 import {
   cargaControlEntrada, cargaControlSalida, diametroAlcantarilla,
   tiranteCritico, tiranteNormal, cargaCritica_m, seccionCircular, boca,
@@ -153,7 +154,7 @@ describe('diametroAlcantarilla', () => {
   it('y dice que manda la entrada, como dice HY-8 para ese ejemplo', () => {
     const r = diametroAlcantarilla(caso);
     expect(r.elegido?.manda).toBe('entrada');
-    expect(r.avisos.join(' ')).toContain('Manda la boca');
+    expect(r.avisos.map(textoDeAviso).join(' ')).toContain('Manda la boca');
   });
 
   it('el diámetro anterior de la serie no alcanza: embalsaría más de lo admisible', () => {
@@ -178,19 +179,19 @@ describe('diametroAlcantarilla', () => {
   it('avisa cuando embalsa más de 1,5 diámetros, que es el techo habitual de las reparticiones', () => {
     const r = diametroAlcantarilla({ ...caso, carga_admisible_m: 10 });
     const apretado = r.opciones.find(o => o.hw_sobre_d > HW_SOBRE_D_HABITUAL[1])!;
-    expect(apretado.avisos.join(' ')).toContain('veces el diámetro');
+    expect(apretado.avisos.map(textoDeAviso).join(' ')).toContain('veces el diámetro');
   });
 
   it('si ningún diámetro de la serie entra, lo dice en vez de devolver el más grande', () => {
     const r = diametroAlcantarilla({ ...caso, caudal_m3s: 60, carga_admisible_m: 1 });
     expect(r.elegido).toBeNull();
-    expect(r.avisos.join(' ')).toContain('batería de dos caños');
+    expect(r.avisos.map(textoDeAviso).join(' ')).toContain('batería de dos caños');
   });
 
   it('sin caudal no inventa un caño', () => {
     const r = diametroAlcantarilla({ ...caso, caudal_m3s: 0 });
     expect(r.elegido).toBeNull();
-    expect(r.avisos.join(' ')).toContain('Sin caudal');
+    expect(r.avisos.map(textoDeAviso).join(' ')).toContain('Sin caudal');
   });
 });
 

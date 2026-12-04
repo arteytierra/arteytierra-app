@@ -4120,4 +4120,99 @@ export const pt: Catalogo = {
   'Volumen por SCS-CN (AMC II) · tc de Kirpich (1940) con el factor de ajuste por tipo de recorrido de FHWA HEC-22 · caudal pico por método racional sobre la ráfaga de duración tc, desagregada de la lámina de 24 h · vertedero de cresta ancha (C=1.7). Diseño preliminar — verificá con estudio hidrológico local.':
     'Volume por SCS-CN (AMC II) · tc de Kirpich (1940) com o fator de ajuste por tipo de percurso de FHWA HEC-22 · vazão de pico por método racional sobre a rajada de duração tc, desagregada da lâmina de 24 h · vertedouro de crista larga (C=1.7). Projeto preliminar — verifique com estudo hidrológico local.',
 
+  // ─── 2d-20 · La alcantarilla del cruce ──────────────────────────────────
+  //
+  // La alcantarilla es **bueiro** —como ya decía el catálogo desde la 2d-2—,
+  // el caño **tubo**, el hormigón **concreto**, la mampostería **alvenaria**,
+  // el terraplén **aterro**, la calzada **a pista**, la revancha **borda
+  // livre** —como en la represa— y el enrocado **enrocamento**.
+  //
+  // Los nombres de las ocho bocas son nomenclatura de obra y se traducen por
+  // el término que usa la ingeniería vial brasileña: el cabecero es la
+  // **cabeceira**, la campana del caño de hormigón es la **bolsa**, el canto
+  // a escuadra es **canto em esquadro**, el anillo biselado es **anel
+  // chanfrado** y el bisel, el **chanfro**. El `id` de cada boca y sus
+  // coeficientes K, M, c, Y y ke no se tocan: eso cambiaría un diámetro.
+  //
+  // Dos términos de hidráulica que no son la palabra parecida: el tirante es
+  // la **altura** del agua, y la sección llena es la **seção plena**.
+  'Si acá cruza un camino: ¿qué caño va?': 'Se aqui cruza uma estrada: que tubo vai?',
+  'Con el caudal pico de esta cuenca, el método estándar de alcantarillas devuelve el diámetro. Calcula las *dos* formas de ahogarse que tiene un caño —que la boca no deje entrar el agua, o que el caño no la pueda sacar— y manda la peor, porque es la razón por la que un caño que «da bien» por una cuenta rebalsa el camino.':
+    'Com a vazão de pico desta bacia, o método padrão de bueiros devolve o diâmetro. Calcula as *duas* formas de afogar que tem um tubo —que a boca não deixe entrar a água, ou que o tubo não a possa tirar— e manda a pior, porque é a razão pela qual um tubo que «dá bem» por uma conta transborda a estrada.',
+
+  // Los cuatro campos del cruce.
+  'Largo del caño (m)': 'Comprimento do tubo (m)',
+  'Pendiente (%)': 'Declive (%)',
+  'Agua admisible (m)': 'Água admissível (m)',
+  '«Agua admisible» es cuánto se puede dejar embalsar arriba del cruce antes de que moje la calzada: la altura del terraplén menos una revancha. El manual usa 0,61 m de revancha bajo el hombro del camino.':
+    '«Água admissível» é quanto se pode deixar represar acima do cruzamento antes de que molhe a pista: a altura do aterro menos uma borda livre. O manual usa 0,61 m de borda livre abaixo do ombro da estrada.',
+  'Boca del caño': 'Boca do tubo',
+
+  // Las ocho bocas de la tabla A.1 de HDS-5, con su nota de obra.
+  'Hormigón, canto a escuadra con cabecero': 'Concreto, canto em esquadro com cabeceira',
+  'El caño cortado al ras contra un cabecero de hormigón o mampostería. Es la boca más común y la menos eficiente de las tres de hormigón.':
+    'O tubo cortado rente contra uma cabeceira de concreto ou alvenaria. É a boca mais comum e a menos eficiente das três de concreto.',
+  'Hormigón, campana con cabecero': 'Concreto, bolsa com cabeceira',
+  'El caño entra con su campana hacia aguas arriba. Es la boca más eficiente que se consigue sin obra especial: admite más carga que la de canto a escuadra sin cambiar el diámetro.':
+    'O tubo entra com sua bolsa voltada para montante. É a boca mais eficiente que se consegue sem obra especial: admite mais carga que a de canto em esquadro sem mudar o diâmetro.',
+  'Hormigón, campana saliente sin cabecero': 'Concreto, bolsa saliente sem cabeceira',
+  'El caño asoma del terraplén sin cabecero. Se usa porque es lo más barato; paga con carga.':
+    'O tubo aparece do aterro sem cabeceira. Usa-se porque é o mais barato; paga com carga.',
+  'Metal corrugado, con cabecero': 'Metal corrugado, com cabeceira',
+  'Chapa corrugada contra un cabecero de hormigón o mampostería. Es la boca razonable de un caño de chapa: el mismo caño saliente pierde casi el doble.':
+    'Chapa corrugada contra uma cabeceira de concreto ou alvenaria. É a boca razoável de um tubo de chapa: o mesmo tubo saliente perde quase o dobro.',
+  'Metal corrugado, cortado al talud': 'Metal corrugado, cortado no talude',
+  'La boca cortada en diagonal siguiendo el talud del terraplén. Es la única donde la pendiente SUMA carga en vez de restarla.':
+    'A boca cortada em diagonal seguindo o talude do aterro. É a única onde o declive SOMA carga em vez de subtraí-la.',
+  'Metal corrugado, saliente sin cabecero': 'Metal corrugado, saliente sem cabeceira',
+  'El caño de chapa asomando del terraplén. Es la peor boca de la tabla: ke = 0,9 contra 0,2 de una campana.':
+    'O tubo de chapa aparecendo do aterro. É a pior boca da tabela: ke = 0,9 contra 0,2 de uma bolsa.',
+  'Anillo biselado a 45°': 'Anel chanfrado a 45°',
+  'Un anillo de hormigón biselado en la boca. Es obra extra, y a cambio tiene el mismo ke que una campana sobre un caño de chapa.':
+    'Um anel de concreto chanfrado na boca. É obra extra, e em troca tem o mesmo ke que uma bolsa sobre um tubo de chapa.',
+  'Anillo biselado a 33,7°': 'Anel chanfrado a 33,7°',
+  'El bisel más tendido. Es la boca más eficiente de la tabla A.1 para sección circular.':
+    'O chanfro mais deitado. É a boca mais eficiente da tabela A.1 para seção circular.',
+
+  // Los cuatro cuadros del resultado.
+  'Diámetro': 'Diâmetro',
+  '{pulgadas}″ · el menor de la serie que cumple': '{pulgadas}″ · o menor da série que cumpre',
+  'Agua arriba del cruce': 'Água acima do cruzamento',
+  '{veces} veces el diámetro — alto': '{veces} vezes o diâmetro — alto',
+  '{veces} veces el diámetro': '{veces} vezes o diâmetro',
+  'Manda': 'Manda',
+  'La boca': 'A boca',
+  'El caño': 'O tubo',
+  'entrada {entrada} m · salida {salida} m': 'entrada {entrada} m · saída {salida} m',
+  'Sale a': 'Sai a',
+  'al tirante normal, no a sección llena ({llena} m/s)':
+    'à altura normal, não a seção plena ({llena} m/s)',
+  'A {vel} m/s el agua sale con fuerza suficiente para cavar la salida. Ahí va enrocado, un cuenco disipador o un caño más rugoso — y el número que importa es éste, no el de sección llena, que da un tercio menos.':
+    'A {vel} m/s a água sai com força suficiente para cavar a saída. Ali vai enrocamento, uma bacia de dissipação ou um tubo mais rugoso — e o número que importa é este, não o de seção plena, que dá um terço menos.',
+  'Ningún diámetro de la serie entra con esa agua admisible.':
+    'Nenhum diâmetro da série entra com essa água admissível.',
+
+  // Los ocho avisos del motor, que son plantillas del contrato `Aviso`.
+  'Sin caudal de diseño no hay diámetro que calcular.':
+    'Sem vazão de projeto não há diâmetro que calcular.',
+  'Con pendiente cero el caño no desagota solo: el método supone una pendiente de escurrimiento y abajo de ~0,5 % conviene revisar el nivel de salida a mano.':
+    'Com declive zero o tubo não desagua sozinho: o método supõe um declive de escoamento e abaixo de ~0,5 % convém revisar o nível de saída à mão.',
+  'Queda en la zona de transición de las ecuaciones: acequia toma la rama más desfavorable.':
+    'Fica na zona de transição das equações: acequia toma o ramo mais desfavorável.',
+  'Embalsa {veces} veces el diámetro arriba del cruce; las reparticiones de caminos suelen no admitir más de {tope}.':
+    'Represa {veces} vezes o diâmetro acima do cruzamento; os órgãos rodoviários costumam não admitir mais de {tope}.',
+  'El control de salida se calculó con la aproximación de HDS-5, que vale hasta 0,75 del diámetro; abajo de eso haría falta cálculo de remanso.':
+    'O controle de saída foi calculado com a aproximação de HDS-5, que vale até 0,75 do diâmetro; abaixo disso faria falta cálculo de remanso.',
+  'Ningún diámetro de la serie entra en la carga admisible: el cruce pide batería de dos caños, un puente o levantar la calzada.':
+    'Nenhum diâmetro da série entra na carga admissível: o cruzamento pede bateria de dois tubos, uma ponte ou levantar a pista.',
+  'Manda la boca, no el caño: mejorar la entrada —una campana en vez de un canto a escuadra— rinde más que agrandar el diámetro.':
+    'Manda a boca, não o tubo: melhorar a entrada —uma bolsa em vez de um canto em esquadro— rende mais que aumentar o diâmetro.',
+  'Manda el caño: acá sí pagan el largo y la rugosidad, y agrandar el diámetro es lo que baja la carga.':
+    'Manda o tubo: aqui sim pagam o comprimento e a rugosidade, e aumentar o diâmetro é o que baixa a carga.',
+
+  // El pie de método. La cita entra como dato: el nombre del manual se busca
+  // como se publicó.
+  '{fuente}. Control de entrada por las ecuaciones del apéndice A con los coeficientes de la tabla A.1; control de salida por la ecuación 3.5 con los ke de la tabla C.2; n de Manning de la tabla B.1, en el extremo rugoso del rango. El manual avisa que el tope de agua embalsada —entre 1 y 1,5 diámetros— lo fija cada repartición de caminos; en un camino interno lo decide el dueño. Diseño preliminar.':
+    '{fuente}. Controle de entrada pelas equações do apêndice A com os coeficientes da tabela A.1; controle de saída pela equação 3.5 com os ke da tabela C.2; n de Manning da tabela B.1, no extremo rugoso da faixa. O manual avisa que o teto de água represada —entre 1 e 1,5 diâmetros— é fixado por cada órgão rodoviário; numa estrada interna quem decide é o dono. Projeto preliminar.',
+
 };

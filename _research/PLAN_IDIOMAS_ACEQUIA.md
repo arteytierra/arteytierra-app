@@ -1423,9 +1423,47 @@ tiene tajada propia.
 El catálogo portugués quedó en **2.526 entradas, 365 kB** (374.206 bytes), y el
 chunk de cliente que lo lleva en **335 kB** (343.546 bytes).
 
-#### 2d-20 · Lo que falta de la fase 2
+#### 2d-20 · La alcantarilla del cruce · **hecho**
 
-**15.468 palabras en 92 archivos.** Es el trabajo que hace que prender la
+El bloque que cuelga del caudal de pico de la cuenca y dice qué caño se
+compra. Entró inmediatamente después de la 2d-19 y por una razón: es hijo de
+`CuencaPanel`, así que al traducir el panel quedó un bloque en castellano
+adentro de una pestaña en portugués. **45 entradas:** 21 de la pantalla y 24
+de la lib.
+
+**Es la primera vez que una rebanada de traducción hace adoptar el contrato
+`Aviso` a un motor que no lo tenía.** `lib/alcantarilla.ts` devolvía ocho
+oraciones terminadas, una con los números ya adentro
+(«Embalsa 1,8 veces el diámetro arriba del cruce…»), y una oración así no
+tiene clave que buscar en el catálogo. Ahora las ocho viven en una tabla
+`AVISOS` del módulo y el motor devuelve `{ clave, datos }`; la pantalla las
+cierra con `traducirAviso`. Con eso vino lo que el contrato pide: un test por
+motor —`tests/unit/aguas/alcantarillaIdioma.test.ts`, siete pruebas— que
+barre las ocho bocas por siete casos y exige que cada aviso devuelto tenga
+valor para cada marca, que los declarados y los alcanzables sean el mismo
+conjunto, y que dos oraciones castellanas no se hayan movido ni un carácter.
+
+**Las ocho bocas de la tabla A.1 son nomenclatura de obra**, así que se
+traducen con el término de la ingeniería vial brasileña y no a ojo: el
+cabecero es la **cabeceira**, la campana del caño de hormigón es la
+**bolsa**, el canto a escuadra es **canto em esquadro**, el anillo biselado es
+un **anel chanfrado** y el bisel, el **chanfro**. El `id` de cada boca y sus
+coeficientes K, M, c, Y y ke no se tocan: eso cambiaría un diámetro de obra.
+Y la alcantarilla es **bueiro**, que el catálogo ya decía desde la 2d-2.
+
+**La cita del manual entra como dato, no como texto.** El pie de método pasa
+`FUENTE_HDS5` por una marca `{fuente}`: la oración se traduce entera y el
+nombre de la publicación queda igual, porque quien va a buscar HDS-5 lo busca
+así. Es la misma regla que las ocho referencias de la sección del «por qué
+este suelo es así», resuelta de la otra manera: ahí la cita era una entrada
+aparte y se declaró; acá va adentro de la oración y se interpola.
+
+El catálogo portugués quedó en **2.571 entradas, 375 kB** (383.605 bytes), y el
+chunk de cliente que lo lleva en **343 kB** (351.680 bytes).
+
+#### 2d-21 · Lo que falta de la fase 2
+
+**15.265 palabras en 91 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1441,9 +1479,20 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`EntregasDePapel.tsx` 537, `KeylinePanel.tsx` 466, `CortinasPanel.tsx` 436,
+`KeylinePanel.tsx` 466, `CortinasPanel.tsx` 436,
 `ValidacionPatronBloque.tsx` 435, `SombraGanadoBloque.tsx` 368,
-`ModeloDeclaradoAnexo.tsx` 355 y `CalendarioPanel.tsx` 334. **`app/terminos`
+`CalendarioPanel.tsx` 334 y `MangueraVentosasBloque.tsx` 306. La próxima es
+la pestaña de Keyline entera, porque `ValidacionPatronBloque` y
+`CamellonBloque` (231) son hijos de `KeylinePanel` y traducir el padre sin los
+hijos deja lo que dejó la 2d-19 con la alcantarilla: un bloque en castellano
+adentro de una pestaña en portugués.
+
+**Y dos que estaban mal clasificados.** `EntregasDePapel.tsx` (537) y
+`ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así
+que no son cáscara de `/mapa`: son fase 3 y entran con el informe. Traducir
+las tres hojas de papel ahora pondría tres secciones en portugués adentro de
+un informe en castellano, que es exactamente lo que la 2d-19 dejó declarado
+como lo que no se hace. **`app/terminos`
 (724) y `app/privacidad` (592) no las traduzco yo:** son los textos legales
 que esperan la revisión de abogado, y una traducción de agente de un término
 de servicio es exactamente lo que esa revisión viene a evitar. Y las libs que
@@ -1458,17 +1507,18 @@ catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 **168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
 de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
 2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
-322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18 y los **365 kB**
-en la 2d-19 (374.206 bytes),
+322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18, los 365 en la
+2d-19 y los **375 kB** en la 2d-20 (383.605 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
 2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13,
 **285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17, **327** en la
-2d-18 y **335 kB** en la 2d-19 (343.546 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee en
+2d-18, **335** en la 2d-19 y **343 kB** en la 2d-20 (351.680 bytes,
+`chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee en
 castellano**. Partirlo por idioma con `import()` era «para cuando pase los
-100 kB» y ya pasó quince veces.
+100 kB» y ya pasó dieciséis veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

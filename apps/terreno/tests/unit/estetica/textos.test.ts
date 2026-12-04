@@ -136,6 +136,8 @@ const TRADUCIDOS = [
   'components/SuelosPanel.tsx',
   // 2d-19 · la cuenca de aporte.
   'components/CuencaPanel.tsx',
+  // 2d-20 · la alcantarilla del cruce, que cuelga del caudal de pico.
+  'components/AlcantarillaBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -332,6 +334,13 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // La línea de una cuenca archivada. Era un template literal armado al
   // correr —o sea, inexistente para el catálogo— y ahora es una plantilla.
   { rel: 'lib/cuencasGuardadas.ts',      nombre: 'RESUMEN_CUENCA' },
+  // 2d-20 · la alcantarilla. `AVISOS` son plantillas del contrato `Aviso`, y
+  // las marcas sin valor y los avisos que ninguna rama alcanza los mira
+  // `tests/unit/aguas/alcantarillaIdioma.test.ts`. `BOCAS` son las ocho bocas
+  // de la tabla A.1 de HDS-5 con su nota de obra: el `id` y los coeficientes
+  // no se tocan, se traduce el nombre y la nota.
+  { rel: 'lib/alcantarilla.ts',          nombre: 'AVISOS' },
+  { rel: 'lib/alcantarilla.ts',          nombre: 'BOCAS' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y

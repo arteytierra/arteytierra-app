@@ -60,6 +60,11 @@
  * obra, así que cada constante tiene su tabla de origen anotada al lado.
  */
 
+import type { Aviso } from './aviso';
+
+// La cita no se traduce: quien va a buscar el manual lo busca por el nombre
+// con el que se publicó. Es la misma regla que las ocho referencias de la
+// sección del «por qué este suelo es así».
 export const FUENTE_HDS5 =
   'FHWA (2012) — Hydraulic Design of Highway Culverts, HDS-5, 3.ª ed., FHWA-HIF-12-026';
 
@@ -417,6 +422,32 @@ export function cargaControlSalida(p: {
 
 // ─── El dimensionado ──────────────────────────────────────────────────────────
 
+/**
+ * Las ocho cosas que este motor tiene que decir.
+ *
+ * Son plantillas y no oraciones terminadas por el contrato de `lib/aviso.ts`:
+ * «Embalsa 1,8 veces el diámetro» sale con el número adentro y entonces no
+ * hay clave que buscar en el catálogo. El motor devuelve la plantilla más los
+ * valores y la pantalla la cierra con `traducirAviso`.
+ *
+ * Lo que las protege de las dos fallas que el guardia de textos no ve —una
+ * marca sin valor, un aviso que ninguna rama alcanza— es
+ * `tests/unit/aguas/alcantarillaIdioma.test.ts`.
+ */
+const AVISOS = {
+  sinCaudal: 'Sin caudal de diseño no hay diámetro que calcular.',
+  pendienteCero: 'Con pendiente cero el caño no desagota solo: el método supone una pendiente de escurrimiento y abajo de ~0,5 % conviene revisar el nivel de salida a mano.',
+  zonaDeTransicion: 'Queda en la zona de transición de las ecuaciones: acequia toma la rama más desfavorable.',
+  embalsaDeMas: 'Embalsa {veces} veces el diámetro arriba del cruce; las reparticiones de caminos suelen no admitir más de {tope}.',
+  aproximacionDeSalida: 'El control de salida se calculó con la aproximación de HDS-5, que vale hasta 0,75 del diámetro; abajo de eso haría falta cálculo de remanso.',
+  ningunDiametro: 'Ningún diámetro de la serie entra en la carga admisible: el cruce pide batería de dos caños, un puente o levantar la calzada.',
+  mandaLaBoca: 'Manda la boca, no el caño: mejorar la entrada —una campana en vez de un canto a escuadra— rinde más que agrandar el diámetro.',
+  mandaElCano: 'Manda el caño: acá sí pagan el largo y la rugosidad, y agrandar el diámetro es lo que baja la carga.',
+} as const;
+
+/** Las ocho, para que un test pueda exigirlas todas alcanzables. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
+
 export interface OpcionAlcantarilla {
   diametro_mm:   number;
   /** La carga que gobierna: la mayor de las dos. */
@@ -430,7 +461,7 @@ export interface OpcionAlcantarilla {
   vel_salida_ms: number | null;
   /** `true` si la carga que produce entra en la admisible. */
   alcanza:       boolean;
-  avisos:        string[];
+  avisos:        Aviso[];
 }
 
 export interface ResultadoAlcantarilla {
@@ -439,7 +470,7 @@ export interface ResultadoAlcantarilla {
   opciones: OpcionAlcantarilla[];
   boca:     BocaAlcantarilla;
   n_usado:  number;
-  avisos:   string[];
+  avisos:   Aviso[];
 }
 
 /**
@@ -462,11 +493,11 @@ export function diametroAlcantarilla(p: {
   const b = boca(p.boca_id ?? 'hormigon_campana');
   const [, n_rugoso] = N_MANNING[b.material];
   const n_usado = n_rugoso;
-  const avisos: string[] = [];
+  const avisos: Aviso[] = [];
 
-  if (p.caudal_m3s <= 0) avisos.push('Sin caudal de diseño no hay diámetro que calcular.');
+  if (p.caudal_m3s <= 0) avisos.push({ clave: AVISOS.sinCaudal });
   if (p.pendiente_m_m <= 0) {
-    avisos.push('Con pendiente cero el caño no desagota solo: el método supone una pendiente de escurrimiento y abajo de ~0,5 % conviene revisar el nivel de salida a mano.');
+    avisos.push({ clave: AVISOS.pendienteCero });
   }
 
   const opciones: OpcionAlcantarilla[] = [];
@@ -484,16 +515,19 @@ export function diametroAlcantarilla(p: {
     const normal = tiranteNormal({ D_m, Q_m3s: p.caudal_m3s, n: n_usado, pendiente_m_m: p.pendiente_m_m });
     const vel_salida_ms = normal && normal.area_m2 > 0 ? p.caudal_m3s / normal.area_m2 : null;
 
-    const av: string[] = [];
+    const av: Aviso[] = [];
     if (entrada.intensidad > INTENSIDAD_NO_SUMERGIDA_MAX && entrada.intensidad < INTENSIDAD_SUMERGIDA_MIN) {
-      av.push('Queda en la zona de transición de las ecuaciones: acequia toma la rama más desfavorable.');
+      av.push({ clave: AVISOS.zonaDeTransicion });
     }
     const hwd = hw_m / D_m;
     if (hwd > HW_SOBRE_D_HABITUAL[1]) {
-      av.push(`Embalsa ${hwd.toFixed(1)} veces el diámetro arriba del cruce; las reparticiones de caminos suelen no admitir más de ${HW_SOBRE_D_HABITUAL[1]}.`);
+      av.push({
+        clave: AVISOS.embalsaDeMas,
+        datos: { veces: hwd.toFixed(1), tope: HW_SOBRE_D_HABITUAL[1] },
+      });
     }
     if (manda === 'salida' && hwd < 0.75) {
-      av.push('El control de salida se calculó con la aproximación de HDS-5, que vale hasta 0,75 del diámetro; abajo de eso haría falta cálculo de remanso.');
+      av.push({ clave: AVISOS.aproximacionDeSalida });
     }
 
     opciones.push({
@@ -504,13 +538,13 @@ export function diametroAlcantarilla(p: {
 
   const elegido = opciones.find(o => o.alcanza) ?? null;
   if (!elegido && opciones.length > 0) {
-    avisos.push('Ningún diámetro de la serie entra en la carga admisible: el cruce pide batería de dos caños, un puente o levantar la calzada.');
+    avisos.push({ clave: AVISOS.ningunDiametro });
   }
   if (elegido && elegido.manda === 'entrada') {
-    avisos.push('Manda la boca, no el caño: mejorar la entrada —una campana en vez de un canto a escuadra— rinde más que agrandar el diámetro.');
+    avisos.push({ clave: AVISOS.mandaLaBoca });
   }
   if (elegido && elegido.manda === 'salida') {
-    avisos.push('Manda el caño: acá sí pagan el largo y la rugosidad, y agrandar el diámetro es lo que baja la carga.');
+    avisos.push({ clave: AVISOS.mandaElCano });
   }
 
   return { elegido, opciones, boca: b, n_usado, avisos };

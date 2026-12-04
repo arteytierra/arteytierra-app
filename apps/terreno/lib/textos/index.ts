@@ -170,8 +170,17 @@
  *   que de verdad distingue una ruta de una oración, y eso destapó un rótulo
  *   que estaba en castellano desde la 2d-6.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 15.468
- * palabras en 92 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **La alcantarilla del cruce** (fase 2d-20): el bloque que cuelga del
+ *   caudal de pico. Es la primera vez que una rebanada de traducción hace
+ *   adoptar el contrato `Aviso` a un motor que no lo tenía: las ocho
+ *   oraciones de `lib/alcantarilla.ts` salían terminadas, y una con los
+ *   números adentro, así que no había clave que buscar. Ahora viven en una
+ *   tabla `AVISOS` y vuelven como plantilla más valores, con su test por
+ *   motor. Y la cita del manual entra por una marca `{fuente}`: la oración se
+ *   traduce entera y el nombre de la publicación queda igual.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 15.265
+ * palabras en 91 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)
