@@ -58,6 +58,7 @@ import {
   type PropositoBuffer,
 } from '@/lib/emplazamiento';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   grilla: GrillaElevacion | null;
@@ -68,6 +69,8 @@ const n0 = (v: number) => formatearNumero(Math.round(v));
 const n1 = (v: number) => formatearHasta(v, 1);
 
 export function EmplazamientoBloque({ grilla, acceso }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const [proposito, setProposito] = useState<PropositoBuffer>('sedimento');
   const [limite, setLimite] = useState(PENDIENTE_CAMINO_NORMAL_PCT);
   const [porQue, setPorQue] = useState(false);
@@ -85,12 +88,10 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
     return (
       <div className="bg-white rounded-xl border border-bone-200 px-3 py-2.5 space-y-1">
         <p className="text-[11px] font-medium text-ink-700 flex items-center gap-1.5">
-          <Ban className="w-3 h-3 text-clay-700" /> Dónde no va
+          <Ban className="w-3 h-3 text-clay-700" /> {t('Dónde no va')}
         </p>
         <p className="text-[10px] text-ink-700/70 leading-relaxed">
-          Hace falta el relieve fino del predio. Se baja solo al prender las curvas de nivel o al
-          calcular la topografía: la grilla del master plan son 10 × 10 celdas y con eso no se puede
-          medir un retiro de diez metros.
+          {t('Hace falta el relieve fino del predio. Se baja solo al prender las curvas de nivel o al calcular la topografía: la grilla del master plan son 10 × 10 celdas y con eso no se puede medir un retiro de diez metros.')}
         </p>
       </div>
     );
@@ -100,8 +101,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
     return (
       <div className="bg-white rounded-xl border border-bone-200 px-3 py-2.5">
         <p className="text-[10px] text-ink-700/70 leading-relaxed">
-          El relieve de este predio tiene menos de veinte nodos con dato: por debajo de eso la
-          acumulación no describe un terreno, describe el recorte.
+          {t('El relieve de este predio tiene menos de veinte nodos con dato: por debajo de eso la acumulación no describe un terreno, describe el recorte.')}
         </p>
       </div>
     );
@@ -115,40 +115,45 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
   return (
     <div className="bg-white rounded-xl border border-bone-200 px-3 py-2.5 space-y-2.5">
       <p className="text-[11px] font-medium text-ink-700 flex items-center gap-1.5">
-        <Ban className="w-3 h-3 text-clay-700" /> Dónde no va
+        <Ban className="w-3 h-3 text-clay-700" /> {t('Dónde no va')}
       </p>
 
       {/* ── Cuánto predio queda ── */}
       <div className="bg-sun-300/15 border border-sun-300/60 rounded-lg px-2.5 py-2 space-y-1">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[10px] text-ink-700/70">Superficie que admite construir</span>
+          <span className="text-[10px] text-ink-700/70">
+            {t('Superficie que admite construir')}
+          </span>
           <span className="font-mono text-sm font-bold text-ink-900">
-            {n1(resumen.superficie_libre_ha)} de {n1(resumen.superficie_total_ha)} ha
+            {t('{libre} de {total} ha', {
+              libre: n1(resumen.superficie_libre_ha),
+              total: n1(resumen.superficie_total_ha),
+            })}
           </span>
         </div>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
-          El {n0(pctLibre)} % del predio, medido sobre la grilla densa con un paso de{' '}
-          <b>{n1(resumen.paso_m)} m</b>. Son reglas de sí o no, no un puntaje.
+          {tr('El {pct} % del predio, medido sobre la grilla densa con un paso de *{paso} m*. Son reglas de sí o no, no un puntaje.', {
+            pct: n0(pctLibre), paso: n1(resumen.paso_m),
+          })}
         </p>
       </div>
 
       {resumen.paso_m > 15 && (
         <p className="text-[9px] text-clay-700 leading-relaxed bg-clay-700/5 border border-clay-700/20 rounded-lg px-2 py-1.5">
-          Este cálculo está corriendo sobre la grilla gruesa, con celdas de{' '}
-          <b>{n1(resumen.paso_m)} m</b>, y el retiro más chico que pide la norma mide{' '}
-          {n1(bufferCauce('sedimento').m)} m: no se puede medir un retiro de diez metros con una
-          regla de {n0(resumen.paso_m)}. Prendé las <b>curvas de nivel</b> en el mapa y la app baja
-          el relieve fino; el bloque se recalcula solo.
+          {tr('Este cálculo está corriendo sobre la grilla gruesa, con celdas de *{paso} m*, y el retiro más chico que pide la norma mide {minimo} m: no se puede medir un retiro de diez metros con una regla de {redondo}. Prendé las *curvas de nivel* en el mapa y la app baja el relieve fino; el bloque se recalcula solo.', {
+            paso: n1(resumen.paso_m), minimo: n1(bufferCauce('sedimento').m),
+            redondo: n0(resumen.paso_m),
+          })}
         </p>
       )}
 
       {/* ── Qué regla saca qué ── */}
       {resumen.por_regla.length > 0 ? (
         <div className="space-y-1">
-          <span className="text-[10px] text-ink-700/70">Qué saca cada regla</span>
+          <span className="text-[10px] text-ink-700/70">{t('Qué saca cada regla')}</span>
           {resumen.por_regla.map(r => (
             <div key={r.regla} className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-800 flex-1 truncate">{r.titulo}</span>
+              <span className="text-[10px] text-ink-800 flex-1 truncate">{t(r.titulo)}</span>
               <div className="h-1.5 w-20 bg-bone-200 rounded-full overflow-hidden">
                 <div className="h-full bg-clay-700/70 rounded-full"
                   style={{ width: `${Math.min(100, r.pct)}%` }} />
@@ -159,7 +164,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
         </div>
       ) : (
         <p className="text-[10px] text-ink-700/70 leading-relaxed">
-          Ninguna regla descarta nada en este predio.
+          {t('Ninguna regla descarta nada en este predio.')}
         </p>
       )}
 
@@ -168,11 +173,13 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
           separados: lo que se ve arriba cambia al tocarlos, y ése es todo el
           sentido de que estén. */}
       <div className="space-y-1.5 border-t border-bone-200 pt-2">
-        <span className="text-[10px] text-ink-700/70">Las dos reglas se pueden cambiar</span>
+        <span className="text-[10px] text-ink-700/70">
+          {t('Las dos reglas se pueden cambiar')}
+        </span>
 
         <label className="flex items-center gap-2">
           <span className="text-[10px] text-ink-700/80 flex items-center gap-1 w-24 shrink-0">
-            <Waves className="w-3 h-3 text-[#1565C0]" /> Retiro del cauce
+            <Waves className="w-3 h-3 text-[#1565C0]" /> {t('Retiro del cauce')}
           </span>
           <select
             value={proposito}
@@ -181,7 +188,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
           >
             {BUFFERS_CAUCE.map(b => (
               <option key={b.id} value={b.id}>
-                {n1(b.m)} m — {b.para}
+                {t('{m} m — {para}', { m: n1(b.m), para: t(b.para) })}
               </option>
             ))}
           </select>
@@ -189,7 +196,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
 
         <label className="flex items-center gap-2">
           <span className="text-[10px] text-ink-700/80 flex items-center gap-1 w-24 shrink-0">
-            <Route className="w-3 h-3 text-clay-700" /> Camino hasta
+            <Route className="w-3 h-3 text-clay-700" /> {t('Camino hasta')}
           </span>
           <div className="flex-1 flex gap-1">
             {[PENDIENTE_CAMINO_NORMAL_PCT, PENDIENTE_CAMINO_MAX_PCT].map(p => (
@@ -199,7 +206,9 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
                     ? 'bg-ink-950 text-bone-50 border-ink-950'
                     : 'bg-white text-ink-800 border-bone-200 hover:bg-bone-50'
                 }`}>
-                {p} % {p === PENDIENTE_CAMINO_NORMAL_PCT ? '(normal)' : '(tramos cortos)'}
+                {p === PENDIENTE_CAMINO_NORMAL_PCT
+                  ? t('{pct} % (normal)', { pct: p })
+                  : t('{pct} % (tramos cortos)', { pct: p })}
               </button>
             ))}
           </div>
@@ -207,7 +216,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
 
         {!acceso && (
           <p className="text-[9px] text-ink-700/55 leading-relaxed">
-            Marcá el <b>punto de acceso</b> al predio y la regla del camino se prende.
+            {tr('Marcá el *punto de acceso* al predio y la regla del camino se prende.')}
           </p>
         )}
       </div>
@@ -218,72 +227,54 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
           hay problema». */}
       {ctx.celdas_cauce === 0 && (
         <p className="text-[9px] text-clay-700 leading-relaxed bg-clay-700/5 border border-clay-700/20 rounded-lg px-2 py-1.5">
-          El criterio no encontró <b>ningún cauce</b> acá, así que no hay retiro aplicado. Con la
-          pendiente mediana del predio ({n1(ctx.pend_mediana_pct)} %) harían falta{' '}
-          <b>{n0(areaParaCauce(ctx.paso_m, Math.max(0.001, ctx.pend_mediana_pct / 100)) / 10_000)} ha</b>{' '}
-          de cuenca para que se abra uno. Si hay una zanja o un arroyo a la vista, hay que marcarlo a
-          mano: el umbral describe dónde el flujo concentra lo suficiente para incidir, no dónde hay
-          agua.
+          {tr('El criterio no encontró *ningún cauce* acá, así que no hay retiro aplicado. Con la pendiente mediana del predio ({pend} %) harían falta *{ha} ha* de cuenca para que se abra uno. Si hay una zanja o un arroyo a la vista, hay que marcarlo a mano: el umbral describe dónde el flujo concentra lo suficiente para incidir, no dónde hay agua.', {
+            pend: n1(ctx.pend_mediana_pct),
+            ha: n0(areaParaCauce(ctx.paso_m, Math.max(0.001, ctx.pend_mediana_pct / 100)) / 10_000),
+          })}
         </p>
       )}
 
       {/* ── Por qué ── */}
       <button onClick={() => setPorQue(v => !v)}
         className="text-[10px] text-clay-700 hover:text-clay-800 underline underline-offset-2">
-        {porQue ? 'Ocultar el por qué' : '¿Por qué estos números y no otros?'}
+        {porQue ? t('Ocultar el por qué') : t('¿Por qué estos números y no otros?')}
       </button>
 
       {porQue && (
         <div className="space-y-2 bg-bone-50 border border-bone-200 rounded-lg px-2.5 py-2">
           <p className="text-[9px] text-ink-700/70 leading-relaxed">
-            <b>Por qué hay un bloque de sí o no.</b> Un retiro de un curso de agua no es una
-            penalización: es una prohibición. El puntaje del master plan sumaba y restaba y nunca
-            descartaba nada, así que un lugar con buenos bonos se quedaba con la casa aunque
-            estuviera adentro del retiro.
+            {tr('*Por qué hay un bloque de sí o no.* Un retiro de un curso de agua no es una penalización: es una prohibición. El puntaje del master plan sumaba y restaba y nunca descartaba nada, así que un lugar con buenos bonos se quedaba con la casa aunque estuviera adentro del retiro.')}
           </p>
           <p className="text-[9px] text-ink-700/70 leading-relaxed">
-            <b>El retiro no es un número.</b> Entre el primer escalón y el último hay un factor{' '}
-            <b>{n1(factorEscaleraBuffer())}</b> sobre el mismo arroyo, según para qué se lo ponga:
-            frenar sedimento pide {n1(bufferCauce('sedimento').m)} m y dar hábitat a mamíferos
-            grandes pide {n1(bufferCauce('fauna_grande').m)} m. Y es <b>por orilla</b>: el corredor
-            completo mide el doble. Ahora mismo se está aplicando <b>{n1(ancho_buffer.m)} m</b>, que
-            es el de {ancho_buffer.para}.
+            {tr('*El retiro no es un número.* Entre el primer escalón y el último hay un factor *{factor}* sobre el mismo arroyo, según para qué se lo ponga: frenar sedimento pide {sedimento} m y dar hábitat a mamíferos grandes pide {fauna} m. Y es *por orilla*: el corredor completo mide el doble. Ahora mismo se está aplicando *{actual} m*, que es el de {para}.', {
+              factor:    n1(factorEscaleraBuffer()),
+              sedimento: n1(bufferCauce('sedimento').m),
+              fauna:     n1(bufferCauce('fauna_grande').m),
+              actual:    n1(ancho_buffer.m),
+              para:      t(ancho_buffer.para),
+            })}
           </p>
           <p className="text-[9px] text-ink-700/70 leading-relaxed">
-            <b>El camino, con el acceso marcado.</b> Un lugar «sin camino posible» no es uno al que
-            no se llega derecho: es uno al que no se llega <b>ni dando vueltas</b> dentro del predio.
-            Sobre un plano uniforme se puede subir en diagonal al 71 % de la pendiente del terreno, y
-            por eso un predio del 14 % es totalmente accesible con el límite del 10 %. Una casa a la
-            que no se puede llegar con un acoplado no está emplazada.
+            {tr('*El camino, con el acceso marcado.* Un lugar «sin camino posible» no es uno al que no se llega derecho: es uno al que no se llega *ni dando vueltas* dentro del predio. Sobre un plano uniforme se puede subir en diagonal al 71 % de la pendiente del terreno, y por eso un predio del 14 % es totalmente accesible con el límite del 10 %. Una casa a la que no se puede llegar con un acoplado no está emplazada.')}
           </p>
           <p className="text-[9px] text-ink-700/70 leading-relaxed">
-            <b>Dónde empieza un cauce.</b> No por un umbral fijo de acumulación —el que la app usaba
-            es relativo a la celda más cargada de la ventana, así que el mismo arroyo deja de ser
-            arroyo cuando se agranda el recorte— sino por el criterio publicado: el área de aporte por
-            unidad de curva de nivel, por la pendiente al cuadrado, pasando los 200 m. El área que
-            abre un cauce baja con el <b>cuadrado</b> de la pendiente.
+            {tr('*Dónde empieza un cauce.* No por un umbral fijo de acumulación —el que la app usaba es relativo a la celda más cargada de la ventana, así que el mismo arroyo deja de ser arroyo cuando se agranda el recorte— sino por el criterio publicado: el área de aporte por unidad de curva de nivel, por la pendiente al cuadrado, pasando los 200 m. El área que abre un cauce baja con el *cuadrado* de la pendiente.')}
           </p>
           <p className="text-[9px] text-ink-700/70 leading-relaxed">
-            <b>La posición en el paisaje.</b> La fuente pide evitar vaguadas y depresiones y preferir
-            laderas convexas. Dos laderas con <b>la misma pendiente</b> se comportan al revés según
-            sean cóncavas o convexas, y una tabla que sólo mira pendiente no puede ver eso. El umbral
-            de clase es la desviación típica del propio índice en este predio, no un número fijo.
+            {tr('*La posición en el paisaje.* La fuente pide evitar vaguadas y depresiones y preferir laderas convexas. Dos laderas con *la misma pendiente* se comportan al revés según sean cóncavas o convexas, y una tabla que sólo mira pendiente no puede ver eso. El umbral de clase es la desviación típica del propio índice en este predio, no un número fijo.')}
           </p>
           <p className="text-[9px] text-ink-700/70 leading-relaxed">
-            <b>Lo que este bloque no puede resolver.</b> El retiro necesita metros y la fuente global
-            de relieve da treinta: el borde de la banda tiene una incertidumbre de ±
-            {n1(resumen.incertidumbre_borde_m)} m, que con un modelo global es más que el propio
-            retiro mínimo. Y la pendiente de camino se juzga con el paso <b>efectivo</b>{' '}
-            ({n1(ctx.paso_efectivo_m)} m), porque el error publicado está en metros y muestrear más
-            fino la misma fuente la empeora en vez de mejorarla. Las dos reglas piden resoluciones
-            opuestas y el mismo modelo no puede dar las dos; donde hay DEM nacional el problema
-            desaparece.
+            {tr('*Lo que este bloque no puede resolver.* El retiro necesita metros y la fuente global de relieve da treinta: el borde de la banda tiene una incertidumbre de ±{borde} m, que con un modelo global es más que el propio retiro mínimo. Y la pendiente de camino se juzga con el paso *efectivo* ({efectivo} m), porque el error publicado está en metros y muestrear más fino la misma fuente la empeora en vez de mejorarla. Las dos reglas piden resoluciones opuestas y el mismo modelo no puede dar las dos; donde hay DEM nacional el problema desaparece.', {
+              borde:    n1(resumen.incertidumbre_borde_m),
+              efectivo: n1(ctx.paso_efectivo_m),
+            })}
           </p>
           <p className="text-[9px] text-ink-700/70 leading-relaxed">
-            <b>Lo que no mira.</b> Napa freática, mancha de inundación de un río, amenaza sísmica,
-            estabilidad de ladera, servidumbres, líneas de alta tensión y límites catastrales.
+            {tr('*Lo que no mira.* Napa freática, mancha de inundación de un río, amenaza sísmica, estabilidad de ladera, servidumbres, líneas de alta tensión y límites catastrales.')}
           </p>
-          <p className="text-[9px] text-clay-700 leading-relaxed">{LA_NORMA_LOCAL_MANDA}</p>
+          <p className="text-[9px] text-clay-700 leading-relaxed">
+            {t(LA_NORMA_LOCAL_MANDA)}
+          </p>
           <div className="space-y-0.5 pt-1 border-t border-bone-200">
             {[FUENTE_CPS391, FUENTE_CPS560, FUENTE_EPA_OWTS, FUENTE_MD92, FUENTE_COPDEM].map(f => (
               <p key={f} className="text-[8px] text-ink-700/45 leading-snug">{f}</p>

@@ -20,6 +20,7 @@ import {
   Plus, Minus, Calculator, Pencil, Sprout,
 } from 'lucide-react';
 import type { Camino, PerfilElevacion } from '@/lib/caminos';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import {
   analizarLinea, diametroMinimo, calcularBomba, MATERIALES, DIAMETROS, CAUDAL_UNIDADES,
   type ResultadoLinea, type RedAguaResumen, type RedAguaInputs,
@@ -48,10 +49,24 @@ interface Props {
   onInputs?:      (i: RedAguaInputs) => void;
 }
 
+/**
+ * Los tres grupos en los que se agrupan los artefactos de la lista. El valor
+ * viaja como prop hasta `ListaArtefactos`, que lo envuelve con `t()`: acá es
+ * una clave y no lo que se muestra. Vive en el módulo, y no suelto en el JSX,
+ * para que el guardia de textos lo pueda declarar por nombre.
+ */
+const GRUPOS_ARTEFACTOS = {
+  domestico:  'Uso doméstico',
+  produccion: 'Producción',
+  riego:      'Riego',
+} as const;
+
 export function RedServiciosPanel({
   caminos, onCargarPerfil, onIrACaminos, onMarcarServicio, riego, onIrARiego,
   onResumen, inicial, onInputs,
 }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const [servicio, setServicio]   = useState<TipoServicio>((inicial?.servicio as TipoServicio) ?? 'agua');
   const [caminoId, setCaminoId]   = useState<string>(inicial?.caminoId ?? '');
   const [cargando, setCargando]   = useState(false);
@@ -206,12 +221,12 @@ export function RedServiciosPanel({
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-        Red de servicios
+        {t('Red de servicios')}
       </p>
 
       {/* ── Qué servicio se está trazando ── */}
       <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-        <label className="text-[10px] text-ink-700/60">Servicio</label>
+        <label className="text-[10px] text-ink-700/60">{t('Servicio')}</label>
         <div className="flex flex-wrap gap-1.5">
           {SERVICIOS.map(s => (
             <button
@@ -222,46 +237,47 @@ export function RedServiciosPanel({
               }`}
             >
               <span className="w-2.5 h-2.5 rounded-full border border-white/40" style={{ background: s.color }} />
-              {s.nombre}
+              {t(s.nombre)}
             </button>
           ))}
         </div>
-        <p className="text-[10px] text-ink-700/55 leading-relaxed">{ficha.nota}</p>
+        <p className="text-[10px] text-ink-700/55 leading-relaxed">{t(ficha.nota)}</p>
       </div>
 
       {caminos.length === 0 ? (
         <div className="text-center py-8 px-4 space-y-2">
           <Droplet className="w-8 h-8 text-moss-700/40 mx-auto" />
           <p className="text-xs text-ink-700/60">
-            La red sigue una traza dibujada sobre el mapa. Dibujá el recorrido en la pestaña Caminos.
+            {t('La red sigue una traza dibujada sobre el mapa. Dibujá el recorrido en la pestaña Caminos.')}
           </p>
           <button onClick={onIrACaminos} className="text-xs text-moss-700 hover:text-moss-900 underline">
-            Ir a Caminos
+            {t('Ir a Caminos')}
           </button>
         </div>
       ) : (
         <>
           {/* Selección de traza */}
           <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-            <label className="text-[10px] text-ink-700/60">Traza de la red</label>
+            <label className="text-[10px] text-ink-700/60">{t('Traza de la red')}</label>
             <select
               value={caminoId}
               onChange={e => handleSeleccionar(e.target.value)}
               className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5 bg-white"
             >
-              <option value="">— Elegí una traza —</option>
+              <option value="">{t('— Elegí una traza —')}</option>
               {trazasPropias.length > 0 && (
-                <optgroup label={`Red de ${ficha.nombre.toLowerCase()}`}>
+                <optgroup label={t('Red de {servicio}', { servicio: t(ficha.nombre).toLowerCase() })}>
                   {trazasPropias.map(c => (
                     <option key={c.id} value={c.id}>{c.nombre} ({c.longitud_m ?? '?'} m)</option>
                   ))}
                 </optgroup>
               )}
               {trazasOtras.length > 0 && (
-                <optgroup label="Otras trazas del predio">
+                <optgroup label={t('Otras trazas del predio')}>
                   {trazasOtras.map(c => (
                     <option key={c.id} value={c.id}>
-                      {c.nombre} ({c.longitud_m ?? '?'} m){c.servicio ? ` · ${servicioPorId(c.servicio)?.nombre ?? c.servicio}` : ''}
+                      {c.nombre} ({c.longitud_m ?? '?'} m)
+                      {c.servicio ? ` · ${t(servicioPorId(c.servicio)?.nombre ?? c.servicio)}` : ''}
                     </option>
                   ))}
                 </optgroup>
@@ -269,7 +285,7 @@ export function RedServiciosPanel({
             </select>
             {cargando && (
               <p className="text-[10px] text-ink-700/60 flex items-center gap-1">
-                <Loader2 className="w-3 h-3 animate-spin" /> Cargando cotas del terreno…
+                <Loader2 className="w-3 h-3 animate-spin" /> {t('Cargando cotas del terreno…')}
               </p>
             )}
             {camino && camino.servicio !== servicio && onMarcarServicio && (
@@ -277,12 +293,14 @@ export function RedServiciosPanel({
                 onClick={() => onMarcarServicio(camino.id, servicio)}
                 className="w-full py-1.5 rounded-lg border border-bone-300 text-[10px] font-medium text-ink-700/75 hover:border-moss-500 hover:text-moss-700 transition-colors"
               >
-                Marcar esta traza como red de {ficha.nombre.toLowerCase()} (se dibuja en su color)
+                {t('Marcar esta traza como red de {servicio} (se dibuja en su color)', {
+                  servicio: t(ficha.nombre).toLowerCase(),
+                })}
               </button>
             )}
             {camino && !camino.perfil && !cargando && (
               <button onClick={() => handleSeleccionar(camino.id)} className="text-[10px] text-moss-700 underline">
-                Cargar cotas del DEM
+                {t('Cargar cotas del DEM')}
               </button>
             )}
             {camino?.perfil && ficha.calcula && (
@@ -291,19 +309,25 @@ export function RedServiciosPanel({
                 className="text-[10px] text-ink-700/70 hover:text-ink-900 flex items-center gap-1"
               >
                 <ArrowLeftRight className="w-3 h-3" />
-                Origen: {invertir ? 'fin → inicio' : 'inicio → fin'} (invertir)
+                {invertir
+                  ? t('Origen: fin → inicio (invertir)')
+                  : t('Origen: inicio → fin (invertir)')}
               </button>
             )}
           </div>
 
           {!ficha.calcula ? (
             <div className="bg-bone-50 border border-bone-200 rounded-xl p-3 space-y-1.5">
-              <p className="text-xs font-medium text-ink-900">Sólo trazado</p>
-              <p className="text-[11px] text-ink-700/65 leading-relaxed">{ficha.nota}</p>
+              <p className="text-xs font-medium text-ink-900">{t('Sólo trazado')}</p>
+              <p className="text-[11px] text-ink-700/65 leading-relaxed">{t(ficha.nota)}</p>
               {camino && (
                 <p className="text-[11px] text-ink-700/75">
-                  <span className="font-mono font-bold text-ink-900">{camino.longitud_m ?? '?'} m</span> de recorrido
-                  {camino.perfil ? ` · desnivel ${Math.round(camino.perfil.elev_max - camino.perfil.elev_min)} m` : ''}.
+                  {camino.perfil
+                    ? tr('*{largo} m* de recorrido · desnivel {desnivel} m.', {
+                        largo: camino.longitud_m ?? '?',
+                        desnivel: Math.round(camino.perfil.elev_max - camino.perfil.elev_min),
+                      })
+                    : tr('*{largo} m* de recorrido.', { largo: camino.longitud_m ?? '?' })}
                 </p>
               )}
             </div>
@@ -312,14 +336,16 @@ export function RedServiciosPanel({
               {/* ── Caudal: de los artefactos o a mano ── */}
               <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-ink-700/60 mr-auto">¿Cuánta agua pide la red?</span>
+                  <span className="text-[10px] text-ink-700/60 mr-auto">
+                    {t('¿Cuánta agua pide la red?')}
+                  </span>
                   <button onClick={() => setModoCaudal('artefactos')}
                     className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] border transition-colors ${modoCaudal === 'artefactos' ? 'border-moss-700 bg-moss-700 text-bone-50' : 'border-bone-300 text-ink-700/70'}`}>
-                    <Calculator className="w-2.5 h-2.5" /> Por artefactos
+                    <Calculator className="w-2.5 h-2.5" /> {t('Por artefactos')}
                   </button>
                   <button onClick={() => setModoCaudal('manual')}
                     className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] border transition-colors ${modoCaudal === 'manual' ? 'border-moss-700 bg-moss-700 text-bone-50' : 'border-bone-300 text-ink-700/70'}`}>
-                    <Pencil className="w-2.5 h-2.5" /> A mano
+                    <Pencil className="w-2.5 h-2.5" /> {t('A mano')}
                   </button>
                 </div>
 
@@ -330,19 +356,20 @@ export function RedServiciosPanel({
                         className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5" />
                       <select value={unidad} onChange={e => setUnidad(e.target.value)}
                         className="text-xs rounded-lg border border-bone-200 px-1 py-1.5 bg-white">
-                        {CAUDAL_UNIDADES.map(u => <option key={u.id} value={u.id}>{u.label}</option>)}
+                        {CAUDAL_UNIDADES.map(u => (
+                          <option key={u.id} value={u.id}>{t(u.label)}</option>
+                        ))}
                       </select>
                     </div>
                     <p className="text-[10px] text-ink-700/55 leading-relaxed">
-                      Este número es el que <strong>circula por el caño</strong>: el caudal de diseño, no lo que
-                      entrega la fuente. Si no sabés cuánto poner, armalo con los artefactos.
+                      {tr('Este número es el que *circula por el caño*: el caudal de diseño, no lo que entrega la fuente. Si no sabés cuánto poner, armalo con los artefactos.')}
                     </p>
                   </>
                 ) : (
                   <>
-                    <ListaArtefactos titulo="Uso doméstico" artefactos={ARTEFACTOS_DOMESTICOS} items={items} onCambiar={cambiarCantidad} />
-                    <ListaArtefactos titulo="Producción" artefactos={ARTEFACTOS_PRODUCCION} items={items} onCambiar={cambiarCantidad} />
-                    <ListaArtefactos titulo="Riego" artefactos={ARTEFACTOS_RIEGO} items={items} onCambiar={cambiarCantidad} />
+                    <ListaArtefactos titulo={GRUPOS_ARTEFACTOS.domestico} artefactos={ARTEFACTOS_DOMESTICOS} items={items} onCambiar={cambiarCantidad} />
+                    <ListaArtefactos titulo={GRUPOS_ARTEFACTOS.produccion} artefactos={ARTEFACTOS_PRODUCCION} items={items} onCambiar={cambiarCantidad} />
+                    <ListaArtefactos titulo={GRUPOS_ARTEFACTOS.riego} artefactos={ARTEFACTOS_RIEGO} items={items} onCambiar={cambiarCantidad} />
 
                     {riego && riego.caudal_ls > 0 && (
                       <label className="flex items-start gap-2 text-[11px] text-ink-700/75 bg-moss-50 border border-moss-200 rounded-lg px-2.5 py-2 cursor-pointer">
@@ -350,8 +377,9 @@ export function RedServiciosPanel({
                           className="mt-0.5 accent-moss-700" />
                         <span className="flex items-center gap-1 flex-wrap">
                           <Sprout className="w-3 h-3 text-moss-700" />
-                          Sumar el sector de riego ya calculado: <strong>{riego.nombre}</strong>,{' '}
-                          <span className="font-mono">{riego.caudal_ls} L/s</span> continuos.
+                          {tr('Sumar el sector de riego ya calculado: *{nombre}*, {ls} L/s continuos.', {
+                            nombre: riego.nombre, ls: riego.caudal_ls,
+                          })}
                         </span>
                       </label>
                     )}
@@ -365,7 +393,7 @@ export function RedServiciosPanel({
                       <div className="bg-bone-50 rounded-lg border border-bone-200 px-2.5 py-2 space-y-1.5">
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] text-ink-700/70 mr-auto">
-                            ¿A cuántas viviendas <b>iguales</b> sirve esta red?
+                            {tr('¿A cuántas viviendas *iguales* sirve esta red?')}
                           </span>
                           <input type="number" min={1} step={1} value={viviendas}
                             onChange={e => {
@@ -375,10 +403,7 @@ export function RedServiciosPanel({
                             className="w-16 text-[11px] font-mono text-right bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
                         </div>
                         <p className="text-[9px] text-ink-700/50 leading-relaxed">
-                          La lista de arriba es la de <b>una</b> vivienda. Si la red alimenta un loteo, cabañas o
-                          las casas del personal, acá va cuántas hay: diez casas no piden diez veces una, porque
-                          no tienen el pico a la misma hora. Es el mismo argumento que adentro de cada casa, un
-                          nivel más arriba.
+                          {tr('La lista de arriba es la de *una* vivienda. Si la red alimenta un loteo, cabañas o las casas del personal, acá va cuántas hay: diez casas no piden diez veces una, porque no tienen el pico a la misma hora. Es el mismo argumento que adentro de cada casa, un nivel más arriba.')}
                         </p>
                         {viviendas > 1 && conjunto && <BloqueConjunto conjunto={conjunto} />}
                       </div>
@@ -388,8 +413,8 @@ export function RedServiciosPanel({
 
                     {demanda.n_total === 0 && (
                       <p className="text-[10px] text-ink-700/50 italic">
-                        Sumá lo que va a colgar de esta red y la app calcula el caudal.
-                        {onIrARiego && ' Los sectores de riego se cargan en la pestaña Riego.'}
+                        {t('Sumá lo que va a colgar de esta red y la app calcula el caudal.')}
+                        {onIrARiego && ` ${t('Los sectores de riego se cargan en la pestaña Riego.')}`}
                       </p>
                     )}
                   </>
@@ -398,32 +423,46 @@ export function RedServiciosPanel({
 
               {/* Parámetros */}
               <div className="bg-white rounded-xl border border-bone-200 p-3 grid grid-cols-2 gap-2.5">
-                <Campo label="Material">
+                <Campo label={t('Material')}>
                   <select value={materialId} onChange={e => setMaterialId(e.target.value)}
                     className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5 bg-white">
-                    {MATERIALES.map(m => <option key={m.id} value={m.id}>{m.nombre} (C={m.C})</option>)}
+                    {MATERIALES.map(m => (
+                      <option key={m.id} value={m.id}>
+                        {t('{material} (C={c})', { material: m.nombre, c: m.C })}
+                      </option>
+                    ))}
                   </select>
                 </Campo>
-                <Campo label="Diámetro nominal">
+                <Campo label={t('Diámetro nominal')}>
                   <select value={dn} onChange={e => setDn(Number(e.target.value))}
                     className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5 bg-white">
-                    {DIAMETROS.map(d => <option key={d.dn} value={d.dn}>{d.etiqueta} · int {d.interior_mm}mm</option>)}
+                    {DIAMETROS.map(d => (
+                      <option key={d.dn} value={d.dn}>
+                        {t('{etiqueta} · int {mm} mm', { etiqueta: d.etiqueta, mm: d.interior_mm })}
+                      </option>
+                    ))}
                   </select>
                 </Campo>
-                <Campo label="Carga en origen (m)">
+                <Campo label={t('Carga en origen (m)')}>
                   <input type="number" value={cargaOrigen} onChange={e => setCargaOrigen(e.target.value)} min="0" step="1"
                     className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5" />
                 </Campo>
-                <Campo label="Pérdidas locales (%)">
+                <Campo label={t('Pérdidas locales (%)')}>
                   <input type="number" value={perdidasLocal} onChange={e => setPerdidasLocal(e.target.value)} min="0" step="5"
                     className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5" />
                 </Campo>
                 <div className="col-span-2">
-                  <Campo label="Presión mínima en el extremo (m.c.a.)">
+                  <Campo label={t('Presión mínima en el extremo (m.c.a.)')}>
                     {modoCaudal === 'artefactos' && demanda.presion_min_mca > 0 ? (
                       <p className="text-[11px] text-ink-700/75 bg-bone-50 border border-bone-200 rounded-lg px-2.5 py-1.5">
-                        <span className="font-mono font-bold text-ink-900">{demanda.presion_min_mca} m.c.a.</span>
-                        {demanda.presion_manda && <> — la pide {demanda.presion_manda.toLowerCase()}, que es lo más exigente de la lista.</>}
+                        <span className="font-mono font-bold text-ink-900">
+                          {t('{mca} m.c.a.', { mca: demanda.presion_min_mca })}
+                        </span>
+                        {demanda.presion_manda && (
+                          <> {t('— la pide {artefacto}, que es lo más exigente de la lista.', {
+                            artefacto: t(demanda.presion_manda).toLowerCase(),
+                          })}</>
+                        )}
                       </p>
                     ) : (
                       <input type="number" value={presionMinManual} onChange={e => setPresionMinManual(e.target.value)} min="0" step="1"
@@ -434,25 +473,30 @@ export function RedServiciosPanel({
               </div>
 
               {!camino?.perfil ? (
-                <p className="text-[10px] text-ink-700/50 italic">Elegí una traza y cargá sus cotas para calcular.</p>
+                <p className="text-[10px] text-ink-700/50 italic">
+                  {t('Elegí una traza y cargá sus cotas para calcular.')}
+                </p>
               ) : Q_m3s <= 0 ? (
                 <p className="text-[10px] text-ink-700/50 italic">
-                  {modoCaudal === 'artefactos' ? 'Agregá al menos un artefacto.' : 'Ingresá un caudal mayor a cero.'}
+                  {modoCaudal === 'artefactos'
+                    ? t('Agregá al menos un artefacto.')
+                    : t('Ingresá un caudal mayor a cero.')}
                 </p>
               ) : resultado ? (
                 <>
                   {/* Resultados */}
                   <div className="grid grid-cols-2 gap-2">
-                    <Stat label="Presión en extremo" value={`${resultado.presion_final_mca} m`}
+                    <Stat label={t('Presión en extremo')} value={`${resultado.presion_final_mca} m`}
                       color={resultado.presion_final_mca >= (parseFloat(presionMin) || 0) ? 'verde' : 'rojo'} />
-                    <Stat label="Presión mínima" value={`${resultado.presion_min_mca} m`}
+                    <Stat label={t('Presión mínima')} value={`${resultado.presion_min_mca} m`}
                       sub={`@ ${Math.round(resultado.estacion_min)} m`}
                       color={resultado.presion_min_mca >= (parseFloat(presionMin) || 0) ? 'verde' : 'rojo'} />
-                    <Stat label="Velocidad" value={`${resultado.velocidad_ms} m/s`}
+                    <Stat label={t('Velocidad')} value={`${resultado.velocidad_ms} m/s`}
                       color={resultado.velocidad_ms > 2 ? 'rojo' : resultado.velocidad_ms < 0.5 ? 'amarillo' : 'verde'} />
-                    <Stat label="Pérdida de carga" value={`${resultado.perdida_total_m} m`} />
-                    <Stat label="Estática máx." value={`${resultado.presion_estatica_max} m`} sub="para clase de caño" />
-                    <Stat label="Caño recomendado" value={`PN ${resultado.pn_recomendado}`} color="moss" />
+                    <Stat label={t('Pérdida de carga')} value={`${resultado.perdida_total_m} m`} />
+                    <Stat label={t('Estática máx.')} value={`${resultado.presion_estatica_max} m`}
+                      sub={t('para clase de caño')} />
+                    <Stat label={t('Caño recomendado')} value={`PN ${resultado.pn_recomendado}`} color="moss" />
                   </div>
 
                   {/* Línea piezométrica */}
@@ -472,17 +516,23 @@ export function RedServiciosPanel({
                   {/* Dimensionado inverso */}
                   <div className="bg-moss-50 rounded-xl border border-moss-200 p-3 space-y-1">
                     <p className="text-xs font-medium text-moss-900 flex items-center gap-1.5">
-                      <Ruler className="w-3.5 h-3.5" /> ¿Qué diámetro comprar?
+                      <Ruler className="w-3.5 h-3.5" /> {t('¿Qué diámetro comprar?')}
                     </p>
                     {sugerencia ? (
                       <p className="text-xs text-moss-700">
-                        Para {presionMin} m.c.a. en el extremo con {Math.round(Q_m3s * 1000 * 100) / 100} L/s, el mínimo comercial es{' '}
-                        <span className="font-mono font-bold">DN {sugerencia.diametro.etiqueta}</span>{' '}
-                        ({sugerencia.resultado.velocidad_ms} m/s, presión final {sugerencia.resultado.presion_final_mca} m).
+                        {tr('Para {presion} m.c.a. en el extremo con {caudal} L/s, el mínimo comercial es *DN {dn}* ({velocidad} m/s, presión final {final} m).', {
+                          presion: presionMin,
+                          caudal: Math.round(Q_m3s * 1000 * 100) / 100,
+                          dn: sugerencia.diametro.etiqueta,
+                          velocidad: sugerencia.resultado.velocidad_ms,
+                          final: sugerencia.resultado.presion_final_mca,
+                        })}
                       </p>
                     ) : (
                       <p className="text-xs text-clay-700">
-                        Ningún diámetro comercial alcanza {presionMin} m.c.a. sin superar 2 m/s. Necesitás más carga (tanque más alto o bombeo) o dividir el caudal.
+                        {t('Ningún diámetro comercial alcanza {presion} m.c.a. sin superar 2 m/s. Necesitás más carga (tanque más alto o bombeo) o dividir el caudal.', {
+                          presion: presionMin,
+                        })}
                       </p>
                     )}
                   </div>
@@ -491,16 +541,21 @@ export function RedServiciosPanel({
                   {bomba && (
                     <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
                       <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5">
-                        <Zap className="w-3.5 h-3.5 text-sun-500" /> Bombeo (si hiciera falta subir el agua)
+                        <Zap className="w-3.5 h-3.5 text-sun-500" />{' '}
+                        {t('Bombeo (si hiciera falta subir el agua)')}
                       </p>
                       <div className="grid grid-cols-2 gap-2">
-                        <Stat label="Altura dinámica (TDH)" value={`${bomba.altura_dinamica_m} m`} sub="subida + fricción + presión" />
-                        <Stat label="Potencia eléctrica" value={`${(bomba.potencia_elec_w / 1000).toFixed(2)} kW`} sub={`≈ ${bomba.potencia_hp} HP`} />
-                        <Stat label="Energía diaria" value={`${(bomba.energia_dia_wh / 1000).toFixed(1)} kWh`} sub="a 6 h/día" />
-                        <Stat label="Solar FV" value={`${bomba.paneles_wp} Wp`} sub="~5 h sol pico" />
+                        <Stat label={t('Altura dinámica (TDH)')} value={`${bomba.altura_dinamica_m} m`}
+                          sub={t('subida + fricción + presión')} />
+                        <Stat label={t('Potencia eléctrica')} value={`${(bomba.potencia_elec_w / 1000).toFixed(2)} kW`}
+                          sub={t('≈ {hp} HP', { hp: bomba.potencia_hp })} />
+                        <Stat label={t('Energía diaria')} value={`${(bomba.energia_dia_wh / 1000).toFixed(1)} kWh`}
+                          sub={t('a 6 h/día')} />
+                        <Stat label={t('Solar FV')} value={`${bomba.paneles_wp} Wp`}
+                          sub={t('~5 h sol pico')} />
                       </div>
                       <p className="text-[9px] text-ink-700/50">
-                        η bomba 60% × motor 90%. Referencia para bomba centrífuga / solar; para ariete o sifón el criterio cambia.
+                        {t('η bomba 60% × motor 90%. Referencia para bomba centrífuga / solar; para ariete o sifón el criterio cambia.')}
                       </p>
                     </div>
                   )}
@@ -516,11 +571,15 @@ export function RedServiciosPanel({
                   )}
 
                   <p className="text-[9px] text-ink-700/40 italic">
-                    Hazen-Williams (C={material.C}) · cotas del DEM · valores orientativos de diseño preliminar.
+                    {t('Hazen-Williams (C={c}) · cotas del DEM · valores orientativos de diseño preliminar.', {
+                      c: material.C,
+                    })}
                   </p>
                 </>
               ) : (
-                <p className="text-[10px] text-ink-700/50 italic">Perfil insuficiente para calcular.</p>
+                <p className="text-[10px] text-ink-700/50 italic">
+                  {t('Perfil insuficiente para calcular.')}
+                </p>
               )}
             </>
           )}
@@ -538,15 +597,21 @@ function ListaArtefactos({ titulo, artefactos, items, onCambiar }: {
   items: ItemArtefacto[];
   onCambiar: (id: string, delta: number) => void;
 }) {
-  const [abierto, setAbierto] = useState(titulo === 'Uso doméstico');
+  const t = useTextos();
+  // La comparación es contra el castellano a propósito: el título que llega es
+  // la clave, no lo que se muestra.
+  const [abierto, setAbierto] = useState(titulo === GRUPOS_ARTEFACTOS.domestico);
   const cuenta = artefactos.reduce((s, a) => s + (items.find(i => i.artefactoId === a.id)?.cantidad ?? 0), 0);
 
   return (
     <div className="border border-bone-200 rounded-lg overflow-hidden">
       <button onClick={() => setAbierto(v => !v)}
         className="w-full flex items-center justify-between px-2.5 py-1.5 bg-bone-50 text-[11px] font-medium text-ink-700">
-        <span>{titulo}</span>
-        <span className="text-[10px] text-ink-700/55">{cuenta > 0 ? `${cuenta} conectados` : 'ninguno'} {abierto ? '−' : '+'}</span>
+        <span>{t(titulo)}</span>
+        <span className="text-[10px] text-ink-700/55">
+          {cuenta > 0 ? t('{cuantos} conectados', { cuantos: cuenta }) : t('ninguno')}
+          {' '}{abierto ? '−' : '+'}
+        </span>
       </button>
       {abierto && (
         <div className="divide-y divide-bone-100">
@@ -555,10 +620,15 @@ function ListaArtefactos({ titulo, artefactos, items, onCambiar }: {
             return (
               <div key={a.id} className={`flex items-center gap-2 px-2.5 py-1.5 ${n > 0 ? 'bg-moss-50/50' : ''}`}>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] text-ink-900 leading-tight truncate">{a.nombre}</p>
+                  <p className="text-[11px] text-ink-900 leading-tight truncate">{t(a.nombre)}</p>
                   <p className="text-[9px] text-ink-700/50 font-mono">
-                    {a.caudal_ls < 0.1 ? `${Math.round(a.caudal_ls * 3600)} L/h` : `${a.caudal_ls} L/s`}
-                    {a.continuo ? ' · continuo' : ` · ${a.ug} UG`} · {a.presion_min_mca} m.c.a.
+                    {a.caudal_ls < 0.1
+                      ? t('{lh} L/h', { lh: Math.round(a.caudal_ls * 3600) })
+                      : t('{ls} L/s', { ls: a.caudal_ls })}
+                    {a.continuo
+                      ? t(' · continuo')
+                      : t(' · {ug} UG', { ug: a.ug })}
+                    {t(' · {mca} m.c.a.', { mca: a.presion_min_mca })}
                   </p>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
@@ -588,6 +658,8 @@ function ListaArtefactos({ titulo, artefactos, items, onCambiar }: {
  * vivienda, y —cuando el piso muerde— por qué no es el que da la fórmula.
  */
 function BloqueConjunto({ conjunto }: { conjunto: DemandaConjunto }) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const g = conjunto.grupos[0];
   if (!g) return null;
   const kv = g.kv;
@@ -597,39 +669,42 @@ function BloqueConjunto({ conjunto }: { conjunto: DemandaConjunto }) {
     <div className="space-y-1 border-t border-bone-200 pt-1.5">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-[10px] text-ink-700/70">
-          Coeficiente entre viviendas <span className="text-ink-700/45">(Kv)</span>
+          {t('Coeficiente entre viviendas')} <span className="text-ink-700/45">(Kv)</span>
         </span>
         <span className="font-mono text-[11px] font-bold text-ink-900">
           {n3(kv.kv)}
           <span className="ml-1 font-normal text-ink-700/45">
-            → {n3(kv.equivalentes)} viviendas equivalentes
+            {t('→ {cuantas} viviendas equivalentes', { cuantas: n3(kv.equivalentes) })}
           </span>
         </span>
       </div>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[10px] text-ink-700/70">Caudal de la red del conjunto</span>
+        <span className="text-[10px] text-ink-700/70">{t('Caudal de la red del conjunto')}</span>
         <span className="font-mono text-[11px] font-bold text-moss-800">
-          {n3(conjunto.diseno_ls)} L/s
+          {t('{ls} L/s', { ls: n3(conjunto.diseno_ls) })}
           <span className="ml-1 font-normal text-ink-700/45">
-            (sin descontar: {n3(conjunto.sinCoeficiente_ls)})
+            {t('(sin descontar: {ls})', { ls: n3(conjunto.sinCoeficiente_ls) })}
           </span>
         </span>
       </div>
       {kv.pisoAplicado && (
         <p className="text-[9px] text-clay-700/90 leading-relaxed">
-          La fórmula sola da {n3(kv.kvCrudo)} y el piso publicado es {KV_MINIMO}: se usa el piso. La fórmula
-          tiende a 0,10 cuando el conjunto crece, así que por abajo se escapa del rango en el que la
-          publicaron, y el error va para el lado del caño chico.
+          {t('La fórmula sola da {crudo} y el piso publicado es {piso}: se usa el piso. La fórmula tiende a 0,10 cuando el conjunto crece, así que por abajo se escapa del rango en el que la publicaron, y el error va para el lado del caño chico.', {
+            crudo: n3(kv.kvCrudo), piso: KV_MINIMO,
+          })}
         </p>
       )}
       <p className="text-[9px] text-ink-700/55 leading-relaxed">{kv.nota}</p>
+      {/* La nota y las advertencias las escribe `lib/artefactos.ts` en prosa
+          interpolada: son la deuda de esta rebanada y salen en castellano
+          hasta que ese motor declare sus plantillas. */}
       {kv.advertencias.map((a, i) => (
         <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed">{a}</p>
       ))}
       <p className="text-[9px] text-ink-700/40 leading-relaxed">
-        Kv = (19 + N) / (10·(N + 1)), acotado a {KV_MINIMO}. Se aplica <b>encima</b> de la simultaneidad de los
-        artefactos de cada vivienda, no en su lugar. Las viviendas tienen que ser del mismo tipo: ocho cabañas
-        más la casa principal son dos conjuntos y no uno de nueve. Fuente: {kv.fuente}.
+        {tr('Kv = (19 + N) / (10·(N + 1)), acotado a {piso}. Se aplica *encima* de la simultaneidad de los artefactos de cada vivienda, no en su lugar. Las viviendas tienen que ser del mismo tipo: ocho cabañas más la casa principal son dos conjuntos y no uno de nueve. Fuente: {fuente}.', {
+          piso: KV_MINIMO, fuente: kv.fuente,
+        })}
       </p>
     </div>
   );
@@ -641,6 +716,8 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
   disenoLs: number;
   conjunto?: DemandaConjunto | null;
 }) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const [porQue, setPorQue] = useState(false);
   if (demanda.n_total === 0 && riegoLs === 0) return null;
   const maximo = Math.round(((conjunto
@@ -651,63 +728,69 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
     <div className="bg-moss-50 border border-moss-200 rounded-lg p-2.5 space-y-1.5">
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <p className="text-[9px] text-moss-700/70">Todas las llaves abiertas</p>
-          <p className="font-mono text-sm font-bold text-ink-900">{maximo} L/s</p>
-          <p className="text-[9px] text-ink-700/50">{Math.round(maximo * 60 * 10) / 10} L/min</p>
+          <p className="text-[9px] text-moss-700/70">{t('Todas las llaves abiertas')}</p>
+          <p className="font-mono text-sm font-bold text-ink-900">
+            {t('{ls} L/s', { ls: maximo })}
+          </p>
+          <p className="text-[9px] text-ink-700/50">
+            {t('{lmin} L/min', { lmin: Math.round(maximo * 60 * 10) / 10 })}
+          </p>
         </div>
         <div>
-          <p className="text-[9px] text-moss-700/70">Caudal de diseño del caño</p>
-          <p className="font-mono text-sm font-bold text-moss-800">{disenoLs} L/s</p>
-          <p className="text-[9px] text-ink-700/50">{Math.round(disenoLs * 60 * 10) / 10} L/min</p>
+          <p className="text-[9px] text-moss-700/70">{t('Caudal de diseño del caño')}</p>
+          <p className="font-mono text-sm font-bold text-moss-800">
+            {t('{ls} L/s', { ls: disenoLs })}
+          </p>
+          <p className="text-[9px] text-ink-700/50">
+            {t('{lmin} L/min', { lmin: Math.round(disenoLs * 60 * 10) / 10 })}
+          </p>
         </div>
       </div>
       <p className="text-[10px] text-ink-700/65 leading-relaxed">
         {conjunto ? conjunto.nota : demanda.nota}
       </p>
       <button onClick={() => setPorQue(v => !v)} className="text-[10px] text-moss-700 underline">
-        {porQue ? 'ocultar' : 'por qué no se suma todo'}
+        {porQue ? t('ocultar') : t('por qué no se suma todo')}
       </button>
       {porQue && (
         <div className="text-[10px] text-ink-700/70 leading-relaxed space-y-1 pt-1 border-t border-moss-200">
           <p>
-            El caño no se dimensiona por la suma de todas las canillas: la probabilidad de que se abran
-            todas en el mismo segundo es ínfima, y ese caño sería caro, pesado y tan lento por dentro que
-            sedimenta. Se dimensiona por el caudal que sí tiene chance de darse.
+            {t('El caño no se dimensiona por la suma de todas las canillas: la probabilidad de que se abran todas en el mismo segundo es ínfima, y ese caño sería caro, pesado y tan lento por dentro que sedimenta. Se dimensiona por el caudal que sí tiene chance de darse.')}
           </p>
           <p>
-            <strong>Hunter</strong> (unidades de gasto): {demanda.ug_total} UG de {demanda.n_intermitentes} artefactos
-            intermitentes → <span className="font-mono">{demanda.hunter_ls} L/s</span>.
+            {tr('*Hunter* (unidades de gasto): {ug} UG de {cuantos} artefactos intermitentes → {ls} L/s.', {
+              ug: demanda.ug_total, cuantos: demanda.n_intermitentes,
+              ls: demanda.hunter_ls,
+            })}
           </p>
           <p>
-            <strong>K = 1/√(n−1)</strong> sobre los caudales instantáneos → <span className="font-mono">{demanda.raiz_ls} L/s</span>,
-            y <span className="font-mono">{demanda.raizMayorada_ls} L/s</span> con la mayoración de hora punta.
-            Se muestran para contrastar; el diseño toma el de Hunter. Los dos números están porque las dos
-            fuentes que publican esta fórmula no coinciden: una pide aumentar el resultado un{' '}
-            {Math.round((MAYORACION_HORA_PUNTA - 1) * 100)} % como factor de seguridad para las horas punta y la
-            otra publica la misma expresión sin mayoración ninguna.
+            {tr('*K = 1/√(n−1)* sobre los caudales instantáneos → {raiz} L/s, y {mayorada} L/s con la mayoración de hora punta. Se muestran para contrastar; el diseño toma el de Hunter. Los dos números están porque las dos fuentes que publican esta fórmula no coinciden: una pide aumentar el resultado un {pct} % como factor de seguridad para las horas punta y la otra publica la misma expresión sin mayoración ninguna.', {
+              raiz: demanda.raiz_ls, mayorada: demanda.raizMayorada_ls,
+              pct: Math.round((MAYORACION_HORA_PUNTA - 1) * 100),
+            })}
           </p>
           {conjunto && conjunto.grupos[0] && (
             <p>
-              <strong>Kv entre viviendas</strong>: {conjunto.viviendas_total} viviendas iguales valen{' '}
-              <span className="font-mono">{conjunto.grupos[0].kv.equivalentes}</span> a la hora de dimensionar.
-              Es una segunda simultaneidad, arriba de la de los artefactos: la de abajo dice que no se abren
-              todas las canillas de una casa, ésta dice que no todas las casas tienen el pico a la misma hora.
+              {tr('*Kv entre viviendas*: {cuantas} viviendas iguales valen {equivalentes} a la hora de dimensionar. Es una segunda simultaneidad, arriba de la de los artefactos: la de abajo dice que no se abren todas las canillas de una casa, ésta dice que no todas las casas tienen el pico a la misma hora.', {
+                cuantas: conjunto.viviendas_total,
+                equivalentes: conjunto.grupos[0].kv.equivalentes,
+              })}
             </p>
           )}
           {demanda.continuo_ls > 0 && (
             <p>
-              <strong>Consumo continuo</strong> (riego, llenado de tanque):{' '}
-              <span className="font-mono">{Math.round((demanda.continuo_ls + riegoLs) * 1000) / 1000} L/s</span>, se suma
-              entero — mientras corre, corre.
+              {tr('*Consumo continuo* (riego, llenado de tanque): {ls} L/s, se suma entero — mientras corre, corre.', {
+                ls: Math.round((demanda.continuo_ls + riegoLs) * 1000) / 1000,
+              })}
             </p>
           )}
           {demanda.advertencias.map((a, i) => (
             <p key={i} className="text-clay-700/90">{a}</p>
           ))}
           <p className="text-ink-700/50">
-            Fuente: Hunter, «Methods for Estimating Loads in Plumbing Systems», NBS BMS65 (1940), base de los
-            códigos de instalaciones sanitarias. El coeficiente de simultaneidad de artefactos es NF P 41-201;
-            el de entre viviendas, {simultaneidadConjunto(2).fuente}.
+            {t('Fuente: Hunter, «Methods for Estimating Loads in Plumbing Systems», NBS BMS65 (1940), base de los códigos de instalaciones sanitarias. El coeficiente de simultaneidad de artefactos es NF P 41-201; el de entre viviendas, {fuente}.', {
+              fuente: simultaneidadConjunto(2).fuente,
+            })}
           </p>
         </div>
       )}
@@ -744,6 +827,7 @@ function Stat({ label, value, sub, color }: {
 }
 
 function PiezometricaChart({ resultado }: { resultado: ResultadoLinea }) {
+  const t = useTextos();
   const W = 320, H = 150, PAD_L = 30, PAD_R = 8, PAD_T = 10, PAD_B = 20;
   const plotW = W - PAD_L - PAD_R, plotH = H - PAD_T - PAD_B;
   const est = resultado.estaciones;
@@ -764,7 +848,9 @@ function PiezometricaChart({ resultado }: { resultado: ResultadoLinea }) {
 
   return (
     <div className="bg-white rounded-xl border border-bone-200 p-2">
-      <p className="text-[10px] text-ink-700/60 px-1 pb-1">Línea piezométrica (azul) sobre el terreno (marrón)</p>
+      <p className="text-[10px] text-ink-700/60 px-1 pb-1">
+        {t('Línea piezométrica (azul) sobre el terreno (marrón)')}
+      </p>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full block" style={{ height: 150 }}>
         {[yMin, (yMin + yMax) / 2, yMax].map((v, i) => (
           <g key={i}>

@@ -3553,4 +3553,190 @@ export const pt: Catalogo = {
   'Arcilloso inelástico (polvoroso)': 'Argiloso inelástico (pulverulento)',
   'Arcilla que no se agrieta: sella la superficie y es la que más escurre.':
     'Argila que não racha: sela a superfície e é a que mais escoa.',
+  // ─── 2d-16 · Dónde no va ─────────────────────────────────────
+  //
+  // Las exclusiones del emplazamiento: cuánto predio admite construir, qué
+  // saca cada regla, los dos controles y los siete párrafos del «por qué». El
+  // retiro es **faixa de recuo** —como desde la 2d-11—, el cauce **curso de
+  // água**, la vaguada **talvegue**, la napa **lençol**, la servidumbre
+  // **servidão** y el acoplado **reboque**.
+  'Dónde no va': 'Onde não vai',
+  'Hace falta el relieve fino del predio. Se baja solo al prender las curvas de nivel o al calcular la topografía: la grilla del master plan son 10 × 10 celdas y con eso no se puede medir un retiro de diez metros.':
+    'Falta o relevo fino da propriedade. Ele é baixado ao ligar as curvas de nível ou ao calcular a topografia: a grade do master plan é de 10 × 10 células, e com isso não se pode medir um recuo de dez metros.',
+  'El relieve de este predio tiene menos de veinte nodos con dato: por debajo de eso la acumulación no describe un terreno, describe el recorte.':
+    'O relevo desta propriedade tem menos de vinte nós com dado: abaixo disso a acumulação não descreve um terreno, descreve o recorte.',
+  'Superficie que admite construir': 'Superfície que admite construir',
+  '{libre} de {total} ha': '{libre} de {total} ha',
+  'El {pct} % del predio, medido sobre la grilla densa con un paso de *{paso} m*. Son reglas de sí o no, no un puntaje.':
+    '{pct} % da propriedade, medido sobre a grade densa com um passo de *{paso} m*. São regras de sim ou não, não uma pontuação.',
+  'Este cálculo está corriendo sobre la grilla gruesa, con celdas de *{paso} m*, y el retiro más chico que pide la norma mide {minimo} m: no se puede medir un retiro de diez metros con una regla de {redondo}. Prendé las *curvas de nivel* en el mapa y la app baja el relieve fino; el bloque se recalcula solo.':
+    'Este cálculo está rodando sobre a grade grossa, com células de *{paso} m*, e o recuo mais curto que a norma pede mede {minimo} m: não se pode medir um recuo de dez metros com uma régua de {redondo}. Ligue as *curvas de nível* no mapa e o app baixa o relevo fino; o bloco se recalcula sozinho.',
+  'Qué saca cada regla': 'O que cada regra tira',
+  'Ninguna regla descarta nada en este predio.':
+    'Nenhuma regra descarta nada nesta propriedade.',
+  'Las dos reglas se pueden cambiar': 'As duas regras podem ser mudadas',
+  'Retiro del cauce': 'Recuo do curso de água',
+  '{m} m — {para}': '{m} m — {para}',
+  'Camino hasta': 'Caminho até',
+  '{pct} % (normal)': '{pct} % (normal)',
+  '{pct} % (tramos cortos)': '{pct} % (trechos curtos)',
+  'Marcá el *punto de acceso* al predio y la regla del camino se prende.':
+    'Marque o *ponto de acesso* à propriedade e a regra do caminho se liga.',
+  'El criterio no encontró *ningún cauce* acá, así que no hay retiro aplicado. Con la pendiente mediana del predio ({pend} %) harían falta *{ha} ha* de cuenca para que se abra uno. Si hay una zanja o un arroyo a la vista, hay que marcarlo a mano: el umbral describe dónde el flujo concentra lo suficiente para incidir, no dónde hay agua.':
+    'O critério não encontrou *nenhum curso de água* aqui, então não há recuo aplicado. Com o declive mediano da propriedade ({pend} %) seriam necessários *{ha} ha* de bacia para que um se abra. Se há uma vala ou um córrego à vista, é preciso marcá-lo à mão: o limiar descreve onde o fluxo concentra o suficiente para incidir, não onde há água.',
+  'Ocultar el por qué': 'Ocultar o porquê',
+  '¿Por qué estos números y no otros?': 'Por que estes números e não outros?',
+  '*Por qué hay un bloque de sí o no.* Un retiro de un curso de agua no es una penalización: es una prohibición. El puntaje del master plan sumaba y restaba y nunca descartaba nada, así que un lugar con buenos bonos se quedaba con la casa aunque estuviera adentro del retiro.':
+    '*Por que há um bloco de sim ou não.* Um recuo de um curso de água não é uma penalização: é uma proibição. A pontuação do master plan somava e subtraía e nunca descartava nada, então um lugar com bons bônus ficava com a casa mesmo estando dentro do recuo.',
+  '*El retiro no es un número.* Entre el primer escalón y el último hay un factor *{factor}* sobre el mismo arroyo, según para qué se lo ponga: frenar sedimento pide {sedimento} m y dar hábitat a mamíferos grandes pide {fauna} m. Y es *por orilla*: el corredor completo mide el doble. Ahora mismo se está aplicando *{actual} m*, que es el de {para}.':
+    '*O recuo não é um número.* Entre o primeiro degrau e o último há um fator *{factor}* sobre o mesmo córrego, conforme para que ele seja posto: frear sedimento pede {sedimento} m e dar hábitat a mamíferos grandes pede {fauna} m. E é *por margem*: o corredor completo mede o dobro. Agora mesmo está sendo aplicado *{actual} m*, que é o de {para}.',
+  '*El camino, con el acceso marcado.* Un lugar «sin camino posible» no es uno al que no se llega derecho: es uno al que no se llega *ni dando vueltas* dentro del predio. Sobre un plano uniforme se puede subir en diagonal al 71 % de la pendiente del terreno, y por eso un predio del 14 % es totalmente accesible con el límite del 10 %. Una casa a la que no se puede llegar con un acoplado no está emplazada.':
+    '*O caminho, com o acesso marcado.* Um lugar «sem caminho possível» não é um ao qual não se chega em linha reta: é um ao qual não se chega *nem dando voltas* dentro da propriedade. Sobre um plano uniforme pode-se subir em diagonal a 71 % do declive do terreno, e por isso uma propriedade de 14 % é totalmente acessível com o limite de 10 %. Uma casa à qual não se pode chegar com um reboque não está implantada.',
+  '*Dónde empieza un cauce.* No por un umbral fijo de acumulación —el que la app usaba es relativo a la celda más cargada de la ventana, así que el mismo arroyo deja de ser arroyo cuando se agranda el recorte— sino por el criterio publicado: el área de aporte por unidad de curva de nivel, por la pendiente al cuadrado, pasando los 200 m. El área que abre un cauce baja con el *cuadrado* de la pendiente.':
+    '*Onde começa um curso de água.* Não por um limiar fixo de acumulação —o que o app usava é relativo à célula mais carregada da janela, então o mesmo córrego deixa de ser córrego quando o recorte aumenta— e sim pelo critério publicado: a área de contribuição por unidade de curva de nível, pelo declive ao quadrado, passando dos 200 m. A área que abre um curso de água cai com o *quadrado* do declive.',
+  '*La posición en el paisaje.* La fuente pide evitar vaguadas y depresiones y preferir laderas convexas. Dos laderas con *la misma pendiente* se comportan al revés según sean cóncavas o convexas, y una tabla que sólo mira pendiente no puede ver eso. El umbral de clase es la desviación típica del propio índice en este predio, no un número fijo.':
+    '*A posição na paisagem.* A fonte pede evitar talvegues e depressões e preferir encostas convexas. Duas encostas com *o mesmo declive* se comportam ao contrário conforme sejam côncavas ou convexas, e uma tabela que só olha o declive não pode ver isso. O limiar de classe é o desvio padrão do próprio índice nesta propriedade, não um número fixo.',
+  '*Lo que este bloque no puede resolver.* El retiro necesita metros y la fuente global de relieve da treinta: el borde de la banda tiene una incertidumbre de ±{borde} m, que con un modelo global es más que el propio retiro mínimo. Y la pendiente de camino se juzga con el paso *efectivo* ({efectivo} m), porque el error publicado está en metros y muestrear más fino la misma fuente la empeora en vez de mejorarla. Las dos reglas piden resoluciones opuestas y el mismo modelo no puede dar las dos; donde hay DEM nacional el problema desaparece.':
+    '*O que este bloco não pode resolver.* O recuo precisa de metros e a fonte global de relevo dá trinta: a borda da faixa tem uma incerteza de ±{borde} m, que com um modelo global é mais que o próprio recuo mínimo. E o declive de caminho é julgado com o passo *efetivo* ({efectivo} m), porque o erro publicado está em metros e amostrar mais fino a mesma fonte a piora em vez de melhorá-la. As duas regras pedem resoluções opostas e o mesmo modelo não pode dar as duas; onde há DEM nacional o problema desaparece.',
+  '*Lo que no mira.* Napa freática, mancha de inundación de un río, amenaza sísmica, estabilidad de ladera, servidumbres, líneas de alta tensión y límites catastrales.':
+    '*O que não olha.* Lençol freático, mancha de inundação de um rio, ameaça sísmica, estabilidade de encosta, servidões, linhas de alta tensão e limites cadastrais.',
+  'El cauce': 'O curso de água',
+  'Retiro del curso de agua': 'Faixa de recuo do curso de água',
+  'Posición cóncava': 'Posição côncava',
+  'Sin camino posible': 'Sem caminho possível',
+  'La norma local manda: los retiros y los límites de camino de este bloque salen de normas técnicas de los Estados Unidos, que son las publicadas con el método a la vista. Donde haya código de edificación, retiro municipal o ley de bosques, esos números reemplazan a estos, que quedan como referencia de orden de magnitud.':
+    'A norma local manda: os recuos e os limites de caminho deste bloco saem de normas técnicas dos Estados Unidos, que são as publicadas com o método à vista. Onde houver código de edificação, recuo municipal ou lei de florestas, esses números substituem estes, que ficam como referência de ordem de grandeza.',
+
+  // ─── 2d-17 · La red de servicios ───────────────────
+  //
+  // Los seis servicios, la traza elegida, el caudal armado con los
+  // artefactos y el cálculo hidráulico. El caño es **tubo**, el caudal
+  // **vazão**, la traza **traçado**, el predio **propriedade**, la
+  // vivienda **moradia** y la canilla **torneira**. El ariete hidráulico
+  // se publica en portugués como **carneiro hidráulico**, que no tiene
+  // nada que ver con el carnero: es el nombre de la máquina.
+  'Servicio': 'Serviço',
+  'La red sigue una traza dibujada sobre el mapa. Dibujá el recorrido en la pestaña Caminos.':
+    'A rede segue um traçado desenhado sobre o mapa. Desenhe o percurso na aba Caminhos.',
+  'Ir a Caminos': 'Ir para Caminhos',
+  'Traza de la red': 'Traçado da rede',
+  '— Elegí una traza —': '— Escolha um traçado —',
+  'Red de {servicio}': 'Rede de {servicio}',
+  'Otras trazas del predio': 'Outros traçados da propriedade',
+  'Cargando cotas del terreno…': 'Carregando cotas do terreno…',
+  'Marcar esta traza como red de {servicio} (se dibuja en su color)':
+    'Marcar este traçado como rede de {servicio} (é desenhado na sua cor)',
+  'Cargar cotas del DEM': 'Carregar cotas do DEM',
+  'Origen: fin → inicio (invertir)': 'Origem: fim → início (inverter)',
+  'Origen: inicio → fin (invertir)': 'Origem: início → fim (inverter)',
+  'Sólo trazado': 'Somente traçado',
+  '*{largo} m* de recorrido · desnivel {desnivel} m.':
+    '*{largo} m* de percurso · desnível {desnivel} m.',
+  '*{largo} m* de recorrido.': '*{largo} m* de percurso.',
+  '¿Cuánta agua pide la red?': 'Quanta água a rede pede?',
+  'Por artefactos': 'Por aparelhos',
+  'A mano': 'À mão',
+  'Este número es el que *circula por el caño*: el caudal de diseño, no lo que entrega la fuente. Si no sabés cuánto poner, armalo con los artefactos.':
+    'Este número é o que *circula pelo tubo*: a vazão de projeto, não o que a fonte entrega. Se não sabe quanto colocar, monte-o com os aparelhos.',
+  'Sumar el sector de riego ya calculado: *{nombre}*, {ls} L/s continuos.':
+    'Somar o setor de irrigação já calculado: *{nombre}*, {ls} L/s contínuos.',
+  '¿A cuántas viviendas *iguales* sirve esta red?':
+    'A quantas moradias *iguais* esta rede serve?',
+  'La lista de arriba es la de *una* vivienda. Si la red alimenta un loteo, cabañas o las casas del personal, acá va cuántas hay: diez casas no piden diez veces una, porque no tienen el pico a la misma hora. Es el mismo argumento que adentro de cada casa, un nivel más arriba.':
+    'A lista de cima é a de *uma* moradia. Se a rede alimenta um loteamento, chalés ou as casas dos funcionários, aqui vai quantas são: dez casas não pedem dez vezes uma, porque não têm o pico na mesma hora. É o mesmo argumento de dentro de cada casa, um nível acima.',
+  'Sumá lo que va a colgar de esta red y la app calcula el caudal.':
+    'Some o que vai pendurar nesta rede e o app calcula a vazão.',
+  'Los sectores de riego se cargan en la pestaña Riego.':
+    'Os setores de irrigação são carregados na aba Irrigação.',
+  'Material': 'Material',
+  '{material} (C={c})': '{material} (C={c})',
+  'Diámetro nominal': 'Diâmetro nominal',
+  '{etiqueta} · int {mm} mm': '{etiqueta} · int {mm} mm',
+  'Carga en origen (m)': 'Carga na origem (m)',
+  'Pérdidas locales (%)': 'Perdas localizadas (%)',
+  'Presión mínima en el extremo (m.c.a.)': 'Pressão mínima na extremidade (m.c.a.)',
+  '{mca} m.c.a.': '{mca} m.c.a.',
+  '— la pide {artefacto}, que es lo más exigente de la lista.':
+    '— é pedida por {artefacto}, o mais exigente da lista.',
+  'Elegí una traza y cargá sus cotas para calcular.':
+    'Escolha um traçado e carregue suas cotas para calcular.',
+  'Agregá al menos un artefacto.': 'Acrescente ao menos um aparelho.',
+  'Ingresá un caudal mayor a cero.': 'Informe uma vazão maior que zero.',
+  'Presión en extremo': 'Pressão na extremidade',
+  'Presión mínima': 'Pressão mínima',
+  'Velocidad': 'Velocidade',
+  'Pérdida de carga': 'Perda de carga',
+  'Estática máx.': 'Estática máx.',
+  'para clase de caño': 'para a classe do tubo',
+  'Caño recomendado': 'Tubo recomendado',
+  '¿Qué diámetro comprar?': 'Que diâmetro comprar?',
+  'Para {presion} m.c.a. en el extremo con {caudal} L/s, el mínimo comercial es *DN {dn}* ({velocidad} m/s, presión final {final} m).':
+    'Para {presion} m.c.a. na extremidade com {caudal} L/s, o mínimo comercial é *DN {dn}* ({velocidad} m/s, pressão final {final} m).',
+  'Ningún diámetro comercial alcanza {presion} m.c.a. sin superar 2 m/s. Necesitás más carga (tanque más alto o bombeo) o dividir el caudal.':
+    'Nenhum diâmetro comercial alcança {presion} m.c.a. sem passar de 2 m/s. Você precisa de mais carga (caixa mais alta ou bombeamento) ou dividir a vazão.',
+  'Bombeo (si hiciera falta subir el agua)': 'Bombeamento (se fosse preciso subir a água)',
+  'Altura dinámica (TDH)': 'Altura dinâmica (TDH)',
+  'subida + fricción + presión': 'subida + atrito + pressão',
+  'Potencia eléctrica': 'Potência elétrica',
+  '≈ {hp} HP': '≈ {hp} HP',
+  'Energía diaria': 'Energia diária',
+  'a 6 h/día': 'a 6 h/dia',
+  'Solar FV': 'Solar FV',
+  '~5 h sol pico': '~5 h de sol pleno',
+  'η bomba 60% × motor 90%. Referencia para bomba centrífuga / solar; para ariete o sifón el criterio cambia.':
+    'η bomba 60% × motor 90%. Referência para bomba centrífuga / solar; para carneiro hidráulico ou sifão o critério muda.',
+  'Hazen-Williams (C={c}) · cotas del DEM · valores orientativos de diseño preliminar.':
+    'Hazen-Williams (C={c}) · cotas do DEM · valores orientativos de projeto preliminar.',
+  'Perfil insuficiente para calcular.': 'Perfil insuficiente para calcular.',
+  '{cuantos} conectados': '{cuantos} conectados',
+  'ninguno': 'nenhum',
+  '{lh} L/h': '{lh} L/h',
+  '{ls} L/s': '{ls} L/s',
+  ' · continuo': ' · contínuo',
+  ' · {ug} UG': ' · {ug} UG',
+  ' · {mca} m.c.a.': ' · {mca} m.c.a.',
+  'Coeficiente entre viviendas': 'Coeficiente entre moradias',
+  '→ {cuantas} viviendas equivalentes': '→ {cuantas} moradias equivalentes',
+  'Caudal de la red del conjunto': 'Vazão da rede do conjunto',
+  '(sin descontar: {ls})': '(sem descontar: {ls})',
+  'La fórmula sola da {crudo} y el piso publicado es {piso}: se usa el piso. La fórmula tiende a 0,10 cuando el conjunto crece, así que por abajo se escapa del rango en el que la publicaron, y el error va para el lado del caño chico.':
+    'A fórmula sozinha dá {crudo} e o piso publicado é {piso}: usa-se o piso. A fórmula tende a 0,10 quando o conjunto cresce, então por baixo ela escapa da faixa em que foi publicada, e o erro vai para o lado do tubo pequeno.',
+  'Kv = (19 + N) / (10·(N + 1)), acotado a {piso}. Se aplica *encima* de la simultaneidad de los artefactos de cada vivienda, no en su lugar. Las viviendas tienen que ser del mismo tipo: ocho cabañas más la casa principal son dos conjuntos y no uno de nueve. Fuente: {fuente}.':
+    'Kv = (19 + N) / (10·(N + 1)), limitado a {piso}. Aplica-se *acima* da simultaneidade dos aparelhos de cada moradia, não no lugar dela. As moradias têm que ser do mesmo tipo: oito chalés mais a casa principal são dois conjuntos e não um de nove. Fonte: {fuente}.',
+  'Todas las llaves abiertas': 'Todas as torneiras abertas',
+  '{lmin} L/min': '{lmin} L/min',
+  'Caudal de diseño del caño': 'Vazão de projeto do tubo',
+  'ocultar': 'ocultar',
+  'por qué no se suma todo': 'por que não se soma tudo',
+  'El caño no se dimensiona por la suma de todas las canillas: la probabilidad de que se abran todas en el mismo segundo es ínfima, y ese caño sería caro, pesado y tan lento por dentro que sedimenta. Se dimensiona por el caudal que sí tiene chance de darse.':
+    'O tubo não é dimensionado pela soma de todas as torneiras: a probabilidade de que todas se abram no mesmo segundo é ínfima, e esse tubo seria caro, pesado e tão lento por dentro que sedimenta. Dimensiona-se pela vazão que de fato tem chance de ocorrer.',
+  '*Hunter* (unidades de gasto): {ug} UG de {cuantos} artefactos intermitentes → {ls} L/s.':
+    '*Hunter* (unidades de consumo): {ug} UG de {cuantos} aparelhos intermitentes → {ls} L/s.',
+  '*K = 1/√(n−1)* sobre los caudales instantáneos → {raiz} L/s, y {mayorada} L/s con la mayoración de hora punta. Se muestran para contrastar; el diseño toma el de Hunter. Los dos números están porque las dos fuentes que publican esta fórmula no coinciden: una pide aumentar el resultado un {pct} % como factor de seguridad para las horas punta y la otra publica la misma expresión sin mayoración ninguna.':
+    '*K = 1/√(n−1)* sobre as vazões instantâneas → {raiz} L/s, e {mayorada} L/s com a majoração de hora de pico. São mostrados para contrastar; o projeto toma o de Hunter. Os dois números estão aí porque as duas fontes que publicam esta fórmula não coincidem: uma pede aumentar o resultado em {pct} % como fator de segurança para as horas de pico e a outra publica a mesma expressão sem majoração nenhuma.',
+  '*Kv entre viviendas*: {cuantas} viviendas iguales valen {equivalentes} a la hora de dimensionar. Es una segunda simultaneidad, arriba de la de los artefactos: la de abajo dice que no se abren todas las canillas de una casa, ésta dice que no todas las casas tienen el pico a la misma hora.':
+    '*Kv entre moradias*: {cuantas} moradias iguais valem {equivalentes} na hora de dimensionar. É uma segunda simultaneidade, acima da dos aparelhos: a de baixo diz que não se abrem todas as torneiras de uma casa, esta diz que não todas as casas têm o pico na mesma hora.',
+  '*Consumo continuo* (riego, llenado de tanque): {ls} L/s, se suma entero — mientras corre, corre.':
+    '*Consumo contínuo* (irrigação, enchimento de caixa): {ls} L/s, soma-se inteiro — enquanto corre, corre.',
+  'Fuente: Hunter, «Methods for Estimating Loads in Plumbing Systems», NBS BMS65 (1940), base de los códigos de instalaciones sanitarias. El coeficiente de simultaneidad de artefactos es NF P 41-201; el de entre viviendas, {fuente}.':
+    'Fonte: Hunter, «Methods for Estimating Loads in Plumbing Systems», NBS BMS65 (1940), base dos códigos de instalações hidrossanitárias. O coeficiente de simultaneidade de aparelhos é NF P 41-201; o de entre moradias, {fuente}.',
+  'Línea piezométrica (azul) sobre el terreno (marrón)':
+    'Linha piezométrica (azul) sobre o terreno (marrom)',
+  'Agua': 'Água',
+  'Se dimensiona: caudal de diseño, diámetro, presión y bombeo.':
+    'Dimensiona-se: vazão de projeto, diâmetro, pressão e bombeamento.',
+  'Igual que el agua, pero el consumo es continuo mientras dura el turno.':
+    'Igual à água, mas o consumo é contínuo enquanto dura o turno.',
+  'Gas': 'Gás',
+  'Se traza y se mide el recorrido. El dimensionado de gas se rige por otra norma y no lo calculamos.':
+    'Traça-se e mede-se o percurso. O dimensionamento de gás segue outra norma e não o calculamos.',
+  'Electricidad': 'Eletricidade',
+  'Se traza y se mide el recorrido, útil para presupuestar zanja y cable.':
+    'Traça-se e mede-se o percurso, útil para orçar vala e cabo.',
+  'Cloacas / efluentes': 'Esgoto / efluentes',
+  'Se traza y se mide. Escurre por gravedad: lo que manda es la pendiente del terreno, no la presión.':
+    'Traça-se e mede-se. Escoa por gravidade: o que manda é o declive do terreno, não a pressão.',
+  'Datos / teléfono': 'Dados / telefone',
+  'Se traza y se mide el recorrido.': 'Traça-se e mede-se o percurso.',
+  'Uso doméstico': 'Uso doméstico',
 };

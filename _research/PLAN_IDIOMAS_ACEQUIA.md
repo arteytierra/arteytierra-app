@@ -1212,9 +1212,89 @@ palabras**, no las que costó la rebanada. Es lo mismo que pasó con la 2d-13:
 `lib/criterios.ts` es una lib y el medidor cuenta la cáscara. Las 30 plantillas
 de un motor no figuran en ningún renglón, y son las que la pantalla imprime.
 
-#### 2d-16 · Lo que falta de la fase 2
+#### 2d-16 · Dónde no va · **hecho**
 
-**17.903 palabras en 96 archivos.** Es el trabajo que hace que prender la
+Las exclusiones del emplazamiento: cuánto predio admite construir, qué saca
+cada regla, los dos controles que pueden faltar y los siete párrafos del
+«por qué». **31 entradas.**
+
+El trabajo real no estuvo en la pantalla sino en `lib/emplazamiento.ts`, que
+guardaba los rótulos de las reglas en una tabla **suelta adentro de una
+función**: el guardia no puede declarar por nombre lo que no vive en el
+módulo. `TITULOS_EXCLUSION` subió a nivel de módulo y entró a
+`BLOQUES_INDIRECTOS`. Y el párrafo `LA_NORMA_LOCAL_MANDA` estaba **partido
+con `+` en cuatro líneas**, que para `bloque()` son cuatro literales y para
+la pantalla una oración: se unió en un literal solo. Es la misma regla de
+siempre vista desde el otro lado: una oración se escribe entera **en un
+lugar**, y pegarla con `+` cuenta como pegarla con un espacio.
+
+**El vocabulario:** el retiro es **faixa de recuo** —como desde la 2d-11—,
+el cauce **curso de água**, la vaguada **talvegue**, la napa **lençol**, la
+servidumbre **servidão** y el acoplado **reboque**.
+
+Hay una segunda tabla de títulos en ese archivo que **ninguna pantalla
+declarada lee todavía**, y por eso no entró: el día que la lea, entra con
+ella.
+
+#### 2d-17 · La red de servicios · **hecho**
+
+El panel más largo que quedó de la fase 2 —~790 líneas— y el último
+cálculo hidráulico que hablaba un solo idioma: los seis servicios, la traza
+elegida sobre el mapa, el caudal armado con los artefactos, Hazen-Williams,
+el diámetro comercial mínimo, el bombeo y las tres simultaneidades.
+**95 entradas:** 83 de la pantalla, 11 de `lib/servicios.ts` y una de los
+grupos de artefactos.
+
+**Cuatro subcomponentes, cuatro `useTextos()`.** `ListaArtefactos`,
+`BloqueConjunto`, `ResumenDemanda` y `PiezometricaChart` viven en el mismo
+archivo y cada uno pide el suyo: un hook no se pasa como prop. Es la regla
+que ya estaba escrita y que este panel ejerció cuatro veces de una.
+
+**Los tres grupos de la lista son una constante del módulo y no texto del
+JSX.** El título de cada grupo —«Uso doméstico», «Producción»,
+«Riego»— viaja como prop hasta `ListaArtefactos`, que lo envuelve con
+`t()` en el borde: ahí arriba es una **clave**, no lo que se muestra. Suelto
+en el JSX el guardia lo ve como prosa olvidada; en un `const
+GRUPOS_ARTEFACTOS` declarado por nombre lo ve como lo que es y lo **exige**
+en el catálogo. La diferencia no es cosmética: así el grupo de la lista se
+traduce, y antes no.
+
+**Y uno que no se traduce, con el motivo escrito.** `demandaConjunto` pide un
+nombre para el conjunto de viviendas porque está preparado para varios
+grupos distintos; hoy la interfaz arma uno solo y lo llama
+«Viviendas iguales». Ninguna pantalla lo imprime: es un rótulo interno y
+quedó en `SIN_TRADUCIR_A_PROPOSITO`. El día que la interfaz deje nombrar los
+grupos, el nombre lo escribe quien diseña y deja de ser una constante.
+
+**Una fuga de verdad, encontrada de paso:** en el `optgroup` de «Otras trazas
+del predio», el nombre del servicio de una traza ajena salía **crudo** del
+catálogo de servicios. Ahora pasa por `t()`.
+
+**Una idéntica declarada:** «Perfil insuficiente para calcular.» se escribe
+igual en los dos idiomas —las cuatro palabras coinciden— y tiene más de
+tres, así que el guardia la sospechaba. Está en `IGUALES_A_PROPOSITO` con el
+motivo al lado.
+
+**Lo que sigue en castellano, y está anotado en el código:**
+`lib/artefactos.ts` —los nombres de los artefactos, las notas de Hunter, de
+Kv y del conjunto, y las tres listas de advertencias— y `lib/hidraulica.ts`
+—`MATERIALES`, `DIAMETROS`, `CAUDAL_UNIDADES` y las advertencias del
+resultado—. Son dos motores que todavía escriben oraciones enteras y les
+falta el contrato `Aviso`: no es traducción que falta, es **conversión
+pendiente**, y el panel ya la pide por nombre.
+
+**El vocabulario:** el caño es **tubo**, el caudal **vazão**, la traza
+**traçado**, el predio **propriedade**, la vivienda **moradia**, la canilla
+**torneira** y la pestaña **aba**. El ariete hidráulico se publica en
+portugués como **carneiro hidráulico**, que no tiene nada que ver con el
+carnero: es el nombre de la máquina.
+
+El catálogo portugués quedó en **2.287 entradas, 344 kB** (343.777 bytes), y
+el chunk de cliente que lo lleva en **309 kB** (316.271 bytes).
+
+#### 2d-18 · Lo que falta de la fase 2
+
+**16.616 palabras en 94 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1230,9 +1310,9 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`EmplazamientoBloque.tsx` 651, `RedServiciosPanel.tsx` 636,
 `SuelosPanel.tsx` 579, `CuencaPanel.tsx` 569, `EntregasDePapel.tsx` 537,
-`KeylinePanel.tsx` 466 y `CortinasPanel.tsx` 436. Y dos libs que escriben
+`KeylinePanel.tsx` 466, `CortinasPanel.tsx` 436,
+`ValidacionPatronBloque.tsx` 435 y `SombraGanadoBloque.tsx` 368. Y dos libs que escriben
 prosa de pantalla y que el medidor no ve: `lib/saludCalculo.ts` 2.342 y
 `lib/planilla.ts` 2.025, las dos con el contrato `Aviso` ya disponible. **`app/terminos` (724) y
 `app/privacidad` (592) no las traduzco yo:** son los textos legales que
@@ -1248,17 +1328,17 @@ motor y ya tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx`
 catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 **168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
 de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
-2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14 y los
-**322 kB** en la 2d-15 (322.365 bytes),
+2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
+322 en la 2d-15 y los **344 kB** en la 2d-17 (343.777 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
-2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13 y
-**285** en la 2d-14 y **296 kB** en la 2d-15 (295.655 bytes,
-`chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee en
+2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13,
+**285** en la 2d-14, **296** en la 2d-15 y **309 kB** en la 2d-17
+(316.271 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee en
 castellano**. Partirlo por idioma con `import()` era «para cuando pase los
-100 kB» y ya pasó doce veces.
+100 kB» y ya pasó trece veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

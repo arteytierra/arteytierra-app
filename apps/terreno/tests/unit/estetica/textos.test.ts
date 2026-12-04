@@ -129,6 +129,9 @@ const TRADUCIDOS = [
   // la escribe: es el consumidor directo de las plantillas de
   // `lib/criterios.ts`.
   'components/EscurrimientoTabla.tsx',
+  // 2d-16 · «dónde no va»: las exclusiones del emplazamiento.
+  'components/EmplazamientoBloque.tsx',
+  'components/RedServiciosPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -211,6 +214,18 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // Para qué sirve cada ancho de retiro ribereño. El `id` se guarda y el
   // `para` es lo único que se muestra.
   { rel: 'lib/emplazamiento.ts',         nombre: 'BUFFERS_CAUCE' },
+  // 2d-16 · el nombre de cada regla de exclusión y la advertencia que este
+  // módulo tiene que decir siempre. La norma local estaba partida en cuatro
+  // literales con `+`, así que la oración no existía escrita en ningún lado:
+  // ahora es un literal solo, y por eso se puede pedir.
+  { rel: 'lib/emplazamiento.ts',         nombre: 'TITULOS_EXCLUSION' },
+  { rel: 'lib/emplazamiento.ts',         nombre: 'LA_NORMA_LOCAL_MANDA' },
+  // 2d-16 · las seis redes de servicio. El `id` se guarda y se dibuja con su
+  // color; el `nombre` y la `nota` son lo único que se lee.
+  { rel: 'lib/servicios.ts',             nombre: 'SERVICIOS' },
+  // 2d-16 · los tres grupos de la lista de artefactos. El título viaja como
+  // prop y lo envuelve `ListaArtefactos`.
+  { rel: 'components/RedServiciosPanel.tsx', nombre: 'GRUPOS_ARTEFACTOS' },
   // Las seis frecuencias de visita de Mollison, con su cita textual y su
   // nota. Son la fuente única de «cada zona es una frecuencia, no un radio».
   { rel: 'lib/zonificacionGuiada.ts',    nombre: 'FRECUENCIA_ZONA' },
@@ -322,6 +337,11 @@ function palabrasTraducibles(texto: string): number {
 const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // 2d-17 · el estado sin perfil de la red de servicios. Las cuatro
+  // palabras se escriben igual en portugués —perfil, insuficiente, para,
+  // calcular—, así que la entrada queda idéntica a su clave sin ser un
+  // olvido.
+  'Perfil insuficiente para calcular.',
   'Mínimo 8 caracteres',
   'Enter finaliza · Esc cancela',
   'Modo ortogonal 90° (F8)',
@@ -527,6 +547,12 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   // La marca de sección sin traducir del panel de contexto. Es el código del
   // idioma y no una palabra: traducirlo sería escribir «ES» en portugués.
   'ES',
+  // El nombre con el que `RedServiciosPanel` arma el único grupo de viviendas
+  // que hoy se puede cargar. `demandaConjunto` lo pide porque está preparado
+  // para varios grupos distintos, pero ninguna pantalla lo imprime: es un
+  // rótulo interno. El día que la interfaz deje nombrar los grupos, el nombre
+  // lo escribe quien diseña y deja de ser una constante del código.
+  'Viviendas iguales',
 ]);
 
 // ## El límite de esta red, medido

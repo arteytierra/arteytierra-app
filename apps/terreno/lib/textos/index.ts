@@ -132,8 +132,23 @@
  *   castellano en cualquier idioma: es deuda declarada, no traducción que
  *   falta.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 18.726
- * palabras en 98 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **Dónde no va** (fase 2d-16): las exclusiones del emplazamiento. La
+ *   tabla de rótulos de las reglas estaba suelta adentro de una función y
+ *   subió al módulo para poder declararse; el párrafo de la norma local
+ *   estaba partido con `+` en cuatro líneas y se unió en un literal solo.
+ *   Pegar una oración con `+` es lo mismo que pegarla con un espacio.
+ *
+ * - **La red de servicios** (fase 2d-17): los seis servicios, la traza, el
+ *   caudal por artefactos, Hazen-Williams, el diámetro comercial mínimo, el
+ *   bombeo y las tres simultaneidades. Cuatro subcomponentes con un
+ *   `useTextos()` cada uno —un hook no se pasa como prop—, y los títulos de
+ *   los tres grupos de artefactos en un `const GRUPOS_ARTEFACTOS` declarado
+ *   por nombre, porque viajan como prop y se envuelven en el borde.
+ *   `lib/artefactos.ts` y `lib/hidraulica.ts` siguen escribiendo oraciones
+ *   enteras y salen en castellano: les falta el contrato `Aviso`.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 16.616
+ * palabras en 94 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)

@@ -161,12 +161,17 @@ export const FUENTE_MD92 =
 export const FUENTE_COPDEM =
   'Copernicus DEM Product Handbook, GEO.2018-1988-2, v2.1, 2020';
 
-/** Lo que este módulo no puede saber y hay que decir siempre. */
+/**
+ * Lo que este módulo no puede saber y hay que decir siempre.
+ *
+ * Va en **un solo literal**, aunque la línea sea larga. Estaba partida en
+ * cuatro con `+`, y entonces la oración no estaba escrita entera en ningún
+ * lado: no había clave que buscar en el catálogo ni nada que el guardia
+ * pudiera pedir. Es el mismo agujero que encontró la 2d-3 con el nombre del
+ * solsticio.
+ */
 export const LA_NORMA_LOCAL_MANDA =
-  'La norma local manda: los retiros y los límites de camino de este bloque salen ' +
-  'de normas técnicas de los Estados Unidos, que son las publicadas con el método ' +
-  'a la vista. Donde haya código de edificación, retiro municipal o ley de bosques, ' +
-  'esos números reemplazan a estos, que quedan como referencia de orden de magnitud.';
+  'La norma local manda: los retiros y los límites de camino de este bloque salen de normas técnicas de los Estados Unidos, que son las publicadas con el método a la vista. Donde haya código de edificación, retiro municipal o ley de bosques, esos números reemplazan a estos, que quedan como referencia de orden de magnitud.';
 
 // ─── Unidades ─────────────────────────────────────────────────────────────────
 
@@ -1449,6 +1454,20 @@ export function indiceDePunto(g: GrillaElevacion, lat: number, lng: number): num
 
 export type ReglaExclusion = 'cauce' | 'buffer_cauce' | 'concava' | 'sin_camino';
 
+/**
+ * El nombre de cada regla de exclusión, para la barra de «qué saca cada
+ * regla». La clave es el discriminante, que se guarda; el valor es lo único
+ * que se muestra, y el panel lo envuelve con `t()`. Vive acá y no adentro de
+ * `resumenEmplazamiento` porque una tabla local a una función no se puede
+ * declarar por nombre ante el guardia de textos.
+ */
+export const TITULOS_EXCLUSION: Record<ReglaExclusion, string> = {
+  cauce:        'El cauce',
+  buffer_cauce: 'Retiro del curso de agua',
+  concava:      'Posición cóncava',
+  sin_camino:   'Sin camino posible',
+};
+
 export interface Exclusion {
   regla:  ReglaExclusion;
   titulo: string;
@@ -1741,17 +1760,10 @@ export function resumenEmplazamiento(ctx: ContextoEmplazamiento): ResumenEmplaza
     for (const r of ex) cuenta.set(r, (cuenta.get(r) ?? 0) + 1);
   }
 
-  const titulos: Record<ReglaExclusion, string> = {
-    cauce:        'El cauce',
-    buffer_cauce: 'Retiro del curso de agua',
-    concava:      'Posición cóncava',
-    sin_camino:   'Sin camino posible',
-  };
-
   const por_regla = Array.from(cuenta.entries())
     .map(([regla, k]) => ({
       regla,
-      titulo: titulos[regla],
+      titulo: TITULOS_EXCLUSION[regla],
       celdas: k,
       pct:    redondear((k / Math.max(1, conDato)) * 100, 1),
     }))
