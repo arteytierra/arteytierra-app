@@ -1615,6 +1615,56 @@ imposible.
 El catálogo portugués sigue en **2.683 entradas, 403 kB**: esta rebanada no
 agregó ninguna.
 
+#### 2d-23 · El camellón ancho con surco a pendiente · **hecho**
+
+El tercer hijo de la pestaña de Keyline, el que faltaba. **53 entradas:** las
+26 de la pantalla más las 27 plantillas de `lib/camellon.ts`, que la 2d-22
+dejó listas. Con esto la pestaña entera habla portugués y se termina el bloque
+en castellano adentro de un marco traducido.
+
+**La rebanada encontró un requisito del guardia que no estaba escrito: una
+oración, un literal, una línea.** `literalesDe` lee literal por literal, así
+que una plantilla armada con `+` no es una clave sino tres pedazos —y un
+pedazo no se traduce—. Peor: una clave concatenada puesta en el catálogo sale
+como huérfana, porque no está escrita como literal en ningún archivo. Las 14
+plantillas que la 2d-22 había escrito con concatenación se aplanaron a una
+línea cada una, que es la misma convención que ya tenían los tres motores de
+la 2d-21. Las otras cuatro tablas del contrato se aplanan cuando entre su
+rebanada: el guardia no las mira hasta que estén declaradas.
+
+**Dos cosas se reescribieron en vez de traducirse.** El nombre de cada salida
+era un ternario —«Desagüe de parcela» o «Cauce empastado de salida»— y
+ahora son dos claves enteras, porque en portugués el género del artículo
+cambia con el sustantivo: *o dreno* contra *o canal*. Y la oración de la
+sección tenía seis números interpolados a mano en el JSX; es una sola clave
+con seis marcas.
+
+**Vocabulario de obra, el que decide si el informe se entiende.** Camellón es
+**camalhão** y no «camelão»; surco es **sulco**; desagüe de parcela es
+**dreno da parcela**; cauce empastado es **canal gramado**, el término del
+NRCS brasileño, no «canal empastado»; el esfuerzo cortante es **tensão**;
+talud es **talude**; replanteo es **locação** y vertisol es **vertissolo**.
+Y una que no es vocabulario sino aritmética del campo: la «yunta» de bueyes
+es la **junta**, y la jornada de una junta se abrevia igual, «j», así que el
+rótulo de la planilla no cambió de ancho.
+
+**Las citas en inglés quedan en inglés.** Tres plantillas del camellón citan
+textual la fuente —«seldom occur on slopes greater than 8%», «with limited
+success», «no outside drainage is constructed to take the field water»— y
+traducirlas sería inventar una cita que nadie publicó. El test lo fija.
+
+Seis pruebas nuevas en `tests/unit/aguas/avisoCalculoIdioma.test.ts`, y una
+de ellas es la que más va a servir después: **`LOS OTROS CUATRO MOTORES
+TODAVÍA HABLAN CASTELLANO, A PROPÓSITO`** deja escrita la frontera de la
+rebanada. El contrato de la 2d-22 dejó listos los cinco motores; el portugués
+entra de a uno, y el día que a `saludCalculo`, `hidrologiaPredio`,
+`cauceEmpastado` o `sueloEnElPapel` le toque, ese test lo dice en vez de
+dejarlo pasar.
+
+El catálogo portugués quedó en **2.736 entradas, 416 kB** (426.366 bytes), y
+el chunk de cliente que lo lleva en **383 kB** (392.484 bytes). De la cáscara
+quedan **14.133 palabras en 88 archivos**.
+
 #### Lo que falta de la fase 2
 
 **14.364 palabras en 89 archivos.** Es el trabajo que hace que prender la
@@ -1638,14 +1688,13 @@ Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
 `app/arrepentimiento` 295, `CoberturaPanel.tsx` 257, `CamellonBloque.tsx` 231
 y `MasterPlanPanel.tsx` 207.
 
-**La próxima es `CamellonBloque`, y la deuda de contrato ya está pagada.** Es
-el tercer hijo de la pestaña de Keyline, así que mientras no entre queda un
-bloque en castellano adentro de una pestaña en portugués —lo mismo que la
-2d-20 vino a tapar con la alcantarilla—. La 2d-22 le dio a `AvisoCalculo` el
-mismo tratamiento que tenía `Aviso`, así que lo que falta ahora es sólo idioma:
-su cáscara de 231 palabras y las 27 oraciones declaradas de `lib/camellon.ts`.
-Después de esa viene `lib/saludCalculo.ts`: 83 plantillas, 2.342 palabras y el
-renglón de lib más grande que queda, con el marco ya en portugués.
+**La próxima es `lib/saludCalculo.ts`:** 83 plantillas, 2.342 palabras y el
+renglón de lib más grande que queda, con el marco ya en portugués desde la
+2d-13. Las plantillas están escritas desde la 2d-22 y hay que aplanarlas a un
+literal por línea antes de declararlas, como se hizo con el camellón en la
+2d-23. Con ella entran de arrastre los otros tres motores del contrato
+—`hidrologiaPredio` 33, `cauceEmpastado` 16, `sueloEnElPapel` 12—, que son
+las oraciones que imprime el mismo bloque de confianza del cálculo.
 
 **Y dos que estaban mal clasificados.** `EntregasDePapel.tsx` (537) y
 `ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así

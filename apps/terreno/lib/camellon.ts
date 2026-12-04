@@ -266,23 +266,9 @@ export const PENDIENTE_MIN_PARA_BANDA_COMPLETA_PCT =
  * existía en ningún archivo, así que el catálogo no podía tenerla nunca.
  */
 const NOTAS = {
-  vacia: 'Con {pend} % de pendiente el camellón publicado no se puede trazar. '
-    + 'El surco tiene que correr al {bandaMin} a {bandaMax} %, y el techo de '
-    + 'cualquier surco es la mitad de la pendiente del terreno: acá eso da '
-    + '{techo} %, por debajo del piso. Hacen falta {paraElPiso} % de pendiente '
-    + 'para que el piso sea alcanzable y {paraLaBanda} % para la banda entera. '
-    + 'Y es el caso frecuente del suelo que motiva el camellón: los vertisoles '
-    + 'se forman sobre pendientes suaves, en general de menos del 3 %, en '
-    + 'llanuras y pisos de valle. Un surco sin pendiente suficiente no drena: '
-    + 'encharca, que es exactamente la falla del sistema tradicional etiope.',
-  recortada: 'El surco se traza al {grado} % y no al {construido} % '
-    + 'construido por el ICRISAT: con {pend} % de pendiente de terreno el '
-    + 'techo del estándar —la mitad— deja la banda en {min} a {max} %. La '
-    + 'banda publicada es {bandaMin} a {bandaMax} %.',
-  entera: 'El surco se traza al {grado} %, que es el grado del trazado que el '
-    + 'ICRISAT construyó en 1975 y seguía en pie. La banda publicada es '
-    + '{bandaMin} a {bandaMax} % y acá entra completa: con {pend} % de '
-    + 'pendiente de terreno, el techo del estándar no la recorta.',
+  vacia: 'Con {pend} % de pendiente el camellón publicado no se puede trazar. El surco tiene que correr al {bandaMin} a {bandaMax} %, y el techo de cualquier surco es la mitad de la pendiente del terreno: acá eso da {techo} %, por debajo del piso. Hacen falta {paraElPiso} % de pendiente para que el piso sea alcanzable y {paraLaBanda} % para la banda entera. Y es el caso frecuente del suelo que motiva el camellón: los vertisoles se forman sobre pendientes suaves, en general de menos del 3 %, en llanuras y pisos de valle. Un surco sin pendiente suficiente no drena: encharca, que es exactamente la falla del sistema tradicional etiope.',
+  recortada: 'El surco se traza al {grado} % y no al {construido} % construido por el ICRISAT: con {pend} % de pendiente de terreno el techo del estándar —la mitad— deja la banda en {min} a {max} %. La banda publicada es {bandaMin} a {bandaMax} %.',
+  entera: 'El surco se traza al {grado} %, que es el grado del trazado que el ICRISAT construyó en 1975 y seguía en pie. La banda publicada es {bandaMin} a {bandaMax} % y acá entra completa: con {pend} % de pendiente de terreno, el techo del estándar no la recorta.',
 } as const;
 
 export interface BandaCamellon {
@@ -1014,72 +1000,32 @@ const AVISOS = {
   bandaRecortada: 'El grado del surco sale recortado por la pendiente',
 
   pendienteAlta: 'Más de {max} % de pendiente',
-  pendienteAltaDetalle: 'El camellón se desarrolló para suelos que «seldom '
-    + 'occur on slopes greater than {max}%», y acá la pendiente media es de '
-    + '{pct} %. No es que el surco no drene: drena de más, y el elemento que '
-    + 'gobierna pasa a ser el cauce empastado que recibe la descarga, que este '
-    + 'módulo ubica pero no dimensiona.',
+  pendienteAltaDetalle: 'El camellón se desarrolló para suelos que «seldom occur on slopes greater than {max}%», y acá la pendiente media es de {pct} %. No es que el surco no drene: drena de más, y el elemento que gobierna pasa a ser el cauce empastado que recibe la descarga, que este módulo ubica pero no dimensiona.',
 
   lluviaInsuficiente: 'Menos de {umbral} mm al año',
-  lluviaInsuficienteDetalle: 'El camellón es la obra de la zona de lluvia '
-    + 'asegurada, y el límite publicado está «approximately at {umbral} mm»: '
-    + 'acá llueven {mm} mm. Por debajo de ese límite el camellón se recomendó '
-    + '«with limited success», y la razón es la misma que midieron en el '
-    + 'altiplano etíope: la ventaja del surco aparece cuando hay exceso que '
-    + 'drenar, y en el año seco del ensayo no hubo diferencia contra el '
-    + 'laboreo tradicional «due to limited waterlogging». El surco cuesta '
-    + 'igual.',
+  lluviaInsuficienteDetalle: 'El camellón es la obra de la zona de lluvia asegurada, y el límite publicado está «approximately at {umbral} mm»: acá llueven {mm} mm. Por debajo de ese límite el camellón se recomendó «with limited success», y la razón es la misma que midieron en el altiplano etíope: la ventaja del surco aparece cuando hay exceso que drenar, y en el año seco del ensayo no hubo diferencia contra el laboreo tradicional «due to limited waterlogging». El surco cuesta igual.',
 
   sinSueloExpansivo: 'Este suelo no es el que motiva el camellón',
-  sinSueloExpansivoDetalle: 'El camellón ancho con surco a pendiente se '
-    + 'desarrolló para vertisoles, y el diagnóstico de suelo expansivo acá dio '
-    + 'negativo. La geometría se traza igual —es un drenaje superficial y '
-    + 'sirve en cualquier suelo de infiltración lenta—, pero los números '
-    + 'publicados que la sostienen son de vertisol.',
+  sinSueloExpansivoDetalle: 'El camellón ancho con surco a pendiente se desarrolló para vertisoles, y el diagnóstico de suelo expansivo acá dio negativo. La geometría se traza igual —es un drenaje superficial y sirve en cualquier suelo de infiltración lenta—, pero los números publicados que la sostienen son de vertisol.',
 
   sinGuia: 'No se pudo trazar la línea guía',
-  sinGuiaDetalle: 'El modelo de elevación no alcanzó para resolver una línea '
-    + 'al grado pedido dentro del área: o no hay dato, o el relieve es plano '
-    + 'en la escala del modelo.',
+  sinGuiaDetalle: 'El modelo de elevación no alcanzó para resolver una línea al grado pedido dentro del área: o no hay dato, o el relieve es plano en la escala del modelo.',
 
   guiaSinPendiente: 'Hay tramos más suaves que el grado pedido',
-  guiaSinPendienteDetalle: 'En {suaves} de los {pasos} pasos del trazado el '
-    + 'terreno es más suave que el {pedido} % que pide el surco, así que ahí '
-    + 'la línea baja por la máxima pendiente y no al grado: el grado medido de '
-    + 'la guía es {medido} %. No es un error del trazado, es el terreno, y el '
-    + 'surco en esos tramos va a drenar menos de lo que el diseño supone.',
+  guiaSinPendienteDetalle: 'En {suaves} de los {pasos} pasos del trazado el terreno es más suave que el {pedido} % que pide el surco, así que ahí la línea baja por la máxima pendiente y no al grado: el grado medido de la guía es {medido} %. No es un error del trazado, es el terreno, y el surco en esos tramos va a drenar menos de lo que el diseño supone.',
 
   salidasSinSeccion: 'El desagüe y el cauce están trazados, pero sin sección',
-  salidasFalta: 'Para decir cuánto miden falta {falta}. Por dónde van ya está '
-    + 'resuelto; el ancho y la profundidad salen del pico de la tormenta de '
-    + 'diseño y del esfuerzo que el suelo aguanta, y sin esos datos un ancho '
-    + 'sería inventado.',
-  salidasSinPico: 'El pico de la tormenta no alcanza para dimensionar una '
-    + 'sección en este trazo: o el recorrido no tiene pendiente, o el área de '
-    + 'aporte es despreciable.',
+  salidasFalta: 'Para decir cuánto miden falta {falta}. Por dónde van ya está resuelto; el ancho y la profundidad salen del pico de la tormenta de diseño y del esfuerzo que el suelo aguanta, y sin esos datos un ancho sería inventado.',
+  salidasSinPico: 'El pico de la tormenta no alcanza para dimensionar una sección en este trazo: o el recorrido no tiene pendiente, o el área de aporte es despreciable.',
 
-  cauceDimensionado: 'El cauce de salida pide {ancho} m de ancho y {profundo} '
-    + 'm de profundidad',
-  cauceDimensionadoDetalle: 'Es la sección mínima para el pico de {caudal} '
-    + 'm³/s de la tormenta de 10 años y 24 h, con el tapiz más pobre que se '
-    + 'espera decidiendo el ancho. Mueve del orden de {suelo} m³ de suelo por '
-    + 'cada metro de cauce. El detalle, los avisos de rango y las dos '
-    + 'condiciones de estabilidad salen con la sección.',
+  cauceDimensionado: 'El cauce de salida pide {ancho} m de ancho y {profundo} m de profundidad',
+  cauceDimensionadoDetalle: 'Es la sección mínima para el pico de {caudal} m³/s de la tormenta de 10 años y 24 h, con el tapiz más pobre que se espera decidiendo el ancho. Mueve del orden de {suelo} m³ de suelo por cada metro de cauce. El detalle, los avisos de rango y las dos condiciones de estabilidad salen con la sección.',
 
   sinSalida: 'El surco no termina en una salida',
-  sinSalidaDetalle: 'El desagüe trazado desde el final de los camellones no '
-    + 'llega a un cauce dentro del área. Es exactamente la falla documentada '
-    + 'del sistema tradicional: «no outside drainage is constructed to take '
-    + 'the field water», y entonces el agua se queda en el surco. El camellón '
-    + 'sin desagüe de parcela y cauce de salida no es una obra de drenaje: es '
-    + 'una pileta alargada.',
+  sinSalidaDetalle: 'El desagüe trazado desde el final de los camellones no llega a un cauce dentro del área. Es exactamente la falla documentada del sistema tradicional: «no outside drainage is constructed to take the field water», y entonces el agua se queda en el surco. El camellón sin desagüe de parcela y cauce de salida no es una obra de drenaje: es una pileta alargada.',
 
   gradoSeReplantea: 'El grado se replantea con nivel, no sale del modelo',
-  gradoSeReplanteaDetalle: 'Un surco al {grado} % baja {cm} cm cada {paso} m, '
-    + 'y ningún modelo de elevación de los que usa la app tiene esa exactitud '
-    + 'vertical. Esta geometría da la dirección, el trazado, el ancho de la '
-    + 'unidad y dónde va el desagüe; la cota de cada estaca se fija con nivel '
-    + 'en el campo. Es el mismo límite que la planilla de replanteo.',
+  gradoSeReplanteaDetalle: 'Un surco al {grado} % baja {cm} cm cada {paso} m, y ningún modelo de elevación de los que usa la app tiene esa exactitud vertical. Esta geometría da la dirección, el trazado, el ancho de la unidad y dónde va el desagüe; la cota de cada estaca se fija con nivel en el campo. Es el mismo límite que la planilla de replanteo.',
 } as const;
 
 /** Para el guardia de textos y para el test de idioma de este motor. */

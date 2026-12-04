@@ -7,10 +7,9 @@ import * as turf from '@turf/turf';
 import { recortarGrillaA, type GrillaElevacion } from '@/lib/grillaElevacion';
 import { pendienteMediaPct } from '@/lib/swales';
 import { areaPoligonoM2 } from '@/lib/dibujos';
-// En castellano a propósito: la cáscara de este bloque todavía no está
-// traducida, y un bloque con los avisos en portugués adentro de un marco en
-// castellano se lee peor que uno entero en castellano. Entra con su rebanada.
-import { avisoGuardado, textoDeAviso, textoDeParrafo } from '@/lib/aviso';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { traducirAviso, traducirParrafo } from '@/lib/textos';
+import { avisoGuardado } from '@/lib/aviso';
 import {
   trazarCamellon, resumenCamellon, PASO_BBF_M,
   type EntradaCamellon, type ResultadoCamellon, type CamellonResumen, type SalidaResumen,
@@ -73,36 +72,43 @@ function Dato({ rotulo, valor }: { rotulo: string; valor: string }) {
 }
 
 function SalidaBloque({ s }: { s: SalidaResumen }) {
-  const nombre = s.cual === 'desague' ? 'Desagüe de parcela' : 'Cauce empastado de salida';
+  const t = useTextos();
+  // Las dos salidas son dos nombres enteros y no un prefijo con el `cual`
+  // pegado: en portugués el género del artículo cambia con el sustantivo.
+  const nombre = s.cual === 'desague'
+    ? t('Desagüe de parcela')
+    : t('Cauce empastado de salida');
   return (
     <div className="border border-bone-200 rounded-lg p-2 space-y-1.5">
       <p className="text-[11px] font-semibold text-ink-900">{nombre}</p>
       <div className="grid grid-cols-3 gap-1.5 text-[10px]">
-        <Dato rotulo="Ancho" valor={`${coma(s.anchoTotal_m)} m`} />
-        <Dato rotulo="Profundidad" valor={`${coma(s.profundidadTotal_m)} m`} />
-        <Dato rotulo="Pico" valor={`${coma(s.caudal_m3s)} m³/s`} />
-        <Dato rotulo="Largo" valor={`${coma(s.largo_m)} m`} />
-        <Dato rotulo="Velocidad" valor={`${coma(s.velocidad_ms)} m/s`} />
-        <Dato rotulo="Excavación" valor={`${formatearNumero(s.excavacion_m3)} m³`} />
+        <Dato rotulo={t('Ancho')} valor={`${coma(s.anchoTotal_m)} m`} />
+        <Dato rotulo={t('Profundidad')} valor={`${coma(s.profundidadTotal_m)} m`} />
+        <Dato rotulo={t('Pico')} valor={`${coma(s.caudal_m3s)} m³/s`} />
+        <Dato rotulo={t('Largo')} valor={`${coma(s.largo_m)} m`} />
+        <Dato rotulo={t('Velocidad')} valor={`${coma(s.velocidad_ms)} m/s`} />
+        <Dato rotulo={t('Excavación')} valor={`${formatearNumero(s.excavacion_m3)} m³`} />
       </div>
       <p className="text-[9px] text-ink-700/55 leading-relaxed">
-        Para {coma(s.area_ha)} ha de aporte con CN {s.cn} y la tormenta de 10 años y 24 h
-        ({coma(s.lluvia_mm)} mm). Esfuerzo sobre el suelo {coma(s.esfuerzoEfectivo_pa)} Pa de{' '}
-        {coma(s.esfuerzoAdmisible_pa)} Pa admisibles. Talud de orilla {coma(s.taludOrilla)}:1.
+        {t('Para {area} ha de aporte con CN {cn} y la tormenta de 10 años y 24 h ({lluvia} mm). Esfuerzo sobre el suelo {efectivo} Pa de {admisible} Pa admisibles. Talud de orilla {talud}:1.', {
+          area: coma(s.area_ha), cn: s.cn, lluvia: coma(s.lluvia_mm),
+          efectivo: coma(s.esfuerzoEfectivo_pa),
+          admisible: coma(s.esfuerzoAdmisible_pa),
+          talud: coma(s.taludOrilla),
+        })}
       </p>
       {!s.sueloAguanta && (
         <p className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
           <TriangleAlert className="w-2.5 h-2.5 mt-[2px] shrink-0" />
           <span>
-            Ni el cauce más ancho que admite el método baja el esfuerzo del admisible: acá un cauce
-            empastado no alcanza y hace falta revestimiento o estructuras de caída.
+            {t('Ni el cauce más ancho que admite el método baja el esfuerzo del admisible: acá un cauce empastado no alcanza y hace falta revestimiento o estructuras de caída.')}
           </span>
         </p>
       )}
       {!s.pastoAguanta && (
         <p className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
           <TriangleAlert className="w-2.5 h-2.5 mt-[2px] shrink-0" />
-          <span>El esfuerzo pasa de lo que aguanta el pasto antes que de lo que aguanta el suelo.</span>
+          <span>{t('El esfuerzo pasa de lo que aguanta el pasto antes que de lo que aguanta el suelo.')}</span>
         </p>
       )}
     </div>
@@ -113,6 +119,8 @@ export function CamellonBloque({
   parcelas, parcelaId, obtenerGrilla, grupoHidro, lluvia10a24h_mm, textura,
   sueloExpansivo, flujoLaminar = null, onResumen, onAplicar,
 }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const [cargando, setCargando] = useState(false);
   const [error,    setError]    = useState<string | null>(null);
   const [res,      setRes]      = useState<ResultadoCamellon | null>(null);
@@ -131,13 +139,13 @@ export function CamellonBloque({
 
   const trazar = useCallback(async () => {
     const parcela = parcelas.find(p => p.id === parcelaId);
-    if (!parcela) { setError('Elegí la parcela arriba.'); return; }
+    if (!parcela) { setError(t('Elegí la parcela arriba.')); return; }
     setCargando(true); setError(null); setRes(null); setResumen(null); setAplicado(false);
     try {
       const g = await obtenerGrilla();
-      if (!g) { setError('No se pudo obtener la elevación del terreno.'); return; }
+      if (!g) { setError(t('No se pudo obtener la elevación del terreno.')); return; }
       const recorte = recortarGrillaA(g, parcela.vertices);
-      if (!recorte) { setError('La parcela es más chica que el paso del modelo de elevación.'); return; }
+      if (!recorte) { setError(t('La parcela es más chica que el paso del modelo de elevación.')); return; }
 
       // El `dentro` es el polígono real, no la ventana: el recorte devuelve el
       // rectángulo envolvente con las cotas intactas, así que sin esto el
@@ -161,22 +169,19 @@ export function CamellonBloque({
       const rr = resumenCamellon(entrada, r);
       setRes(r); setResumen(rr); onResumen?.(rr);
     } catch {
-      setError('Error al trazar el camellón.');
+      setError(t('Error al trazar el camellón.'));
     } finally {
       setCargando(false);
     }
-  }, [parcelas, parcelaId, obtenerGrilla, grupoHidro, lluvia10a24h_mm, textura, sueloExpansivo, onResumen]);
+  }, [t, parcelas, parcelaId, obtenerGrilla, grupoHidro, lluvia10a24h_mm, textura, sueloExpansivo, onResumen]);
 
   return (
     <div className="border-t border-bone-200 pt-4">
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-1">
-        Camellón ancho con surco a pendiente
+        {t('Camellón ancho con surco a pendiente')}
       </p>
       <p className="text-[10px] text-ink-700/55 mb-2 leading-relaxed">
-        La variante para <b>suelo expansivo</b>: camellones de un metro separados cada{' '}
-        {coma(PASO_BBF_M)} m, con el surco corriendo entre el 0,4 y el 0,8 % hasta un desagüe de
-        parcela y un cauce de salida. En un vertisol el problema no es retener agua, es sacarla sin
-        romper nada, y un surco al 0,2 % no drena: encharca.
+        {tr('La variante para *suelo expansivo*: camellones de un metro separados cada {paso} m, con el surco corriendo entre el 0,4 y el 0,8 % hasta un desagüe de parcela y un cauce de salida. En un vertisol el problema no es retener agua, es sacarla sin romper nada, y un surco al 0,2 % no drena: encharca.', { paso: coma(PASO_BBF_M) })}
       </p>
       {avisoLamina && <div className="mb-2"><AvisoSueloObra aviso={avisoLamina} /></div>}
       <button
@@ -185,28 +190,32 @@ export function CamellonBloque({
         className="w-full flex items-center justify-center gap-1.5 py-2 bg-moss-700 hover:bg-moss-900 disabled:opacity-40 text-bone-50 rounded-xl text-xs font-medium transition-colors"
       >
         {cargando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Rows3 className="w-3.5 h-3.5" />}
-        {cargando ? 'Trazando…' : 'Trazar el camellón y sus salidas'}
+        {cargando ? t('Trazando…') : t('Trazar el camellón y sus salidas')}
       </button>
-      {!parcelaId && <p className="text-[10px] text-ink-700/40 text-center mt-1">Elegí la parcela arriba.</p>}
+      {!parcelaId && (
+        <p className="text-[10px] text-ink-700/40 text-center mt-1">
+          {t('Elegí la parcela arriba.')}
+        </p>
+      )}
       {error && <p className="text-[10px] text-clay-600 mt-2 leading-tight">{error}</p>}
 
       {resumen && (
         <div className="mt-3 space-y-2 bg-white rounded-xl border border-bone-200 p-3">
           <div className="grid grid-cols-3 gap-1.5 text-[10px]">
-            <Dato rotulo="Grado del surco" valor={resumen.grado_pct != null ? `${coma(resumen.grado_pct)} %` : '—'} />
-            <Dato rotulo="Pend. terreno" valor={`${coma(resumen.pendienteTerreno_pct)} %`} />
-            <Dato rotulo="Superficie" valor={resumen.superficie_ha != null ? `${coma(resumen.superficie_ha)} ha` : '—'} />
-            <Dato rotulo="Unidad de drenaje" valor={resumen.anchoUnidad_m != null ? `${coma(resumen.anchoUnidad_m)} m` : '—'} />
-            <Dato rotulo="Surco" valor={resumen.surco_m != null ? `${formatearNumero(resumen.surco_m)} m` : '—'} />
+            <Dato rotulo={t('Grado del surco')} valor={resumen.grado_pct != null ? `${coma(resumen.grado_pct)} %` : '—'} />
+            <Dato rotulo={t('Pend. terreno')} valor={`${coma(resumen.pendienteTerreno_pct)} %`} />
+            <Dato rotulo={t('Superficie')} valor={resumen.superficie_ha != null ? `${coma(resumen.superficie_ha)} ha` : '—'} />
+            <Dato rotulo={t('Unidad de drenaje')} valor={resumen.anchoUnidad_m != null ? `${coma(resumen.anchoUnidad_m)} m` : '—'} />
+            <Dato rotulo={t('Surco')} valor={resumen.surco_m != null ? `${formatearNumero(resumen.surco_m)} m` : '—'} />
             <Dato
-              rotulo="Yunta"
+              rotulo={t('Yunta')}
               valor={resumen.jornadasYunta
                 ? `${coma(resumen.jornadasYunta.min)}–${coma(resumen.jornadasYunta.max)} j`
                 : '—'}
             />
           </div>
           <p className="text-[9px] text-ink-700/55 leading-relaxed border-t border-bone-200 pt-2">
-            {textoDeAviso(avisoGuardado(resumen.banda.nota))}
+            {traducirAviso(t, avisoGuardado(resumen.banda.nota))}
           </p>
 
           {resumen.salidaDesague && <SalidaBloque s={resumen.salidaDesague} />}
@@ -225,7 +234,7 @@ export function CamellonBloque({
                   ? <Check className="w-2.5 h-2.5 mt-[2px] shrink-0" />
                   : <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />}
               <span>
-                <b>{textoDeAviso(a.titulo)}.</b> {textoDeParrafo(a.detalle)}
+                <b>{traducirAviso(t, a.titulo)}.</b> {traducirParrafo(t, a.detalle)}
               </span>
             </p>
           ))}
@@ -238,13 +247,13 @@ export function CamellonBloque({
                 aplicado ? 'bg-moss-100 text-moss-700' : 'bg-ink-900 hover:bg-ink-700 text-bone-50'
               }`}
             >
-              {aplicado ? 'Trazo aplicado al plano ✓' : 'Aplicar la guía, el desagüe y el cauce al plano'}
+              {aplicado
+                ? t('Trazo aplicado al plano ✓')
+                : t('Aplicar la guía, el desagüe y el cauce al plano')}
             </button>
           )}
           <p className="text-[9px] text-ink-700/45 leading-relaxed">
-            Las tres líneas van como caminos a su propia capa para poder medirlas y exportarlas. Los
-            camellones en sí no se dibujan uno por uno: son las paralelas a la guía cada{' '}
-            {coma(resumen.paso_m)} m, y a campo las traza la máquina copiando la guía.
+            {t('Las tres líneas van como caminos a su propia capa para poder medirlas y exportarlas. Los camellones en sí no se dibujan uno por uno: son las paralelas a la guía cada {paso} m, y a campo las traza la máquina copiando la guía.', { paso: coma(resumen.paso_m) })}
           </p>
         </div>
       )}

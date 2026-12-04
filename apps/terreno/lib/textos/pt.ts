@@ -4434,4 +4434,104 @@ export const pt: Catalogo = {
   'Son el {pct} % del largo dibujado, y por eso el veredicto del conjunto puede no haberlas mostrado: ese veredicto promedia largos y el estándar limita cada surco.':
     'São {pct} % do comprimento desenhado, e por isso o veredito do conjunto pode não as ter mostrado: esse veredito faz média de comprimentos e o padrão normativo limita cada sulco.',
 
+  // ─── 2d-23 · El camellón ancho con surco a pendiente ──────────────────
+  //
+  // El tercer hijo de la pestaña de Keyline. Vocabulario de obra: camellón →
+  // camalhão, surco → sulco, desagüe → dreno, cauce empastado → canal
+  // gramado, esfuerzo → tensão, talud → talude, replanteo → locação. Las
+  // citas en inglés de las fuentes quedan en inglés: son textuales.
+  //
+  // Y una que no es vocabulario sino aritmética del campo: la «yunta» de
+  // bueyes es en portugués la «junta», y la jornada de trabajo de una junta
+  // se abrevia igual, «j», así que el rótulo no cambia de ancho.
+
+  // ── La cáscara del bloque ──
+  'Camellón ancho con surco a pendiente': 'Camalhão largo com sulco em declive',
+  'La variante para *suelo expansivo*: camellones de un metro separados cada {paso} m, con el surco corriendo entre el 0,4 y el 0,8 % hasta un desagüe de parcela y un cauce de salida. En un vertisol el problema no es retener agua, es sacarla sin romper nada, y un surco al 0,2 % no drena: encharca.':
+    'A variante para *solo expansivo*: camalhões de um metro separados a cada {paso} m, com o sulco correndo entre 0,4 e 0,8 % até um dreno de parcela e um canal de saída. Em um vertissolo o problema não é reter água, é tirá-la sem romper nada, e um sulco a 0,2 % não drena: encharca.',
+  'Trazando…': 'Traçando…',
+  'Trazar el camellón y sus salidas': 'Traçar o camalhão e suas saídas',
+  'Elegí la parcela arriba.': 'Escolha a parcela acima.',
+  'La parcela es más chica que el paso del modelo de elevación.':
+    'A parcela é menor que o passo do modelo de elevação.',
+  'Error al trazar el camellón.': 'Erro ao traçar o camalhão.',
+  'Grado del surco': 'Grau do sulco',
+  'Pend. terreno': 'Decl. terreno',
+  'Superficie': 'Superfície',
+  'Unidad de drenaje': 'Unidade de drenagem',
+  'Surco': 'Sulco',
+  'Yunta': 'Junta',
+  'Trazo aplicado al plano ✓': 'Traçado aplicado à planta ✓',
+  'Aplicar la guía, el desagüe y el cauce al plano':
+    'Aplicar a guia, o dreno e o canal à planta',
+  'Las tres líneas van como caminos a su propia capa para poder medirlas y exportarlas. Los camellones en sí no se dibujan uno por uno: son las paralelas a la guía cada {paso} m, y a campo las traza la máquina copiando la guía.':
+    'As três linhas vão como caminhos para sua própria camada, para poder medi-las e exportá-las. Os camalhões em si não se desenham um por um: são as paralelas à guia a cada {paso} m, e no campo a máquina as traça copiando a guia.',
+
+  // ── Las dos salidas y su sección ──
+  'Desagüe de parcela': 'Dreno da parcela',
+  'Cauce empastado de salida': 'Canal gramado de saída',
+  'Ancho': 'Largura',
+  'Profundidad': 'Profundidade',
+  'Pico': 'Pico',
+  'Largo': 'Comprimento',
+  'Excavación': 'Escavação',
+  'Para {area} ha de aporte con CN {cn} y la tormenta de 10 años y 24 h ({lluvia} mm). Esfuerzo sobre el suelo {efectivo} Pa de {admisible} Pa admisibles. Talud de orilla {talud}:1.':
+    'Para {area} ha de contribuição com CN {cn} e a tormenta de 10 anos e 24 h ({lluvia} mm). Tensão sobre o solo {efectivo} Pa de {admisible} Pa admissíveis. Talude de margem {talud}:1.',
+  'Ni el cauce más ancho que admite el método baja el esfuerzo del admisible: acá un cauce empastado no alcanza y hace falta revestimiento o estructuras de caída.':
+    'Nem o canal mais largo que o método admite baixa a tensão da admissível: aqui um canal gramado não basta e é preciso revestimento ou estruturas de queda.',
+  'El esfuerzo pasa de lo que aguanta el pasto antes que de lo que aguanta el suelo.':
+    'A tensão passa do que o pasto suporta antes do que o solo suporta.',
+
+  // ── El motor: la banda del surco ──
+  'Acá el camellón publicado no se puede trazar': 'Aqui o camalhão publicado não pode ser traçado',
+  'El grado del surco sale recortado por la pendiente': 'O grau do sulco sai recortado pela declividade',
+  'Con {pend} % de pendiente el camellón publicado no se puede trazar. El surco tiene que correr al {bandaMin} a {bandaMax} %, y el techo de cualquier surco es la mitad de la pendiente del terreno: acá eso da {techo} %, por debajo del piso. Hacen falta {paraElPiso} % de pendiente para que el piso sea alcanzable y {paraLaBanda} % para la banda entera. Y es el caso frecuente del suelo que motiva el camellón: los vertisoles se forman sobre pendientes suaves, en general de menos del 3 %, en llanuras y pisos de valle. Un surco sin pendiente suficiente no drena: encharca, que es exactamente la falla del sistema tradicional etiope.':
+    'Com {pend} % de declividade o camalhão publicado não pode ser traçado. O sulco tem que correr a {bandaMin} a {bandaMax} %, e o teto de qualquer sulco é a metade da declividade do terreno: aqui isso dá {techo} %, abaixo do piso. São necessários {paraElPiso} % de declividade para que o piso seja alcançável e {paraLaBanda} % para a faixa inteira. E é o caso frequente do solo que motiva o camalhão: os vertissolos se formam sobre declividades suaves, em geral de menos de 3 %, em planícies e fundos de vale. Um sulco sem declividade suficiente não drena: encharca, que é exatamente a falha do sistema tradicional etíope.',
+  'El surco se traza al {grado} % y no al {construido} % construido por el ICRISAT: con {pend} % de pendiente de terreno el techo del estándar —la mitad— deja la banda en {min} a {max} %. La banda publicada es {bandaMin} a {bandaMax} %.':
+    'O sulco se traça a {grado} % e não a {construido} % construído pelo ICRISAT: com {pend} % de declividade de terreno o teto do padrão normativo —a metade— deixa a faixa em {min} a {max} %. A faixa publicada é {bandaMin} a {bandaMax} %.',
+  'El surco se traza al {grado} %, que es el grado del trazado que el ICRISAT construyó en 1975 y seguía en pie. La banda publicada es {bandaMin} a {bandaMax} % y acá entra completa: con {pend} % de pendiente de terreno, el techo del estándar no la recorta.':
+    'O sulco se traça a {grado} %, que é o grau do traçado que o ICRISAT construiu em 1975 e continuava de pé. A faixa publicada é {bandaMin} a {bandaMax} % e aqui entra completa: com {pend} % de declividade de terreno, o teto do padrão normativo não a recorta.',
+
+  // ── El motor: cuándo el camellón no es la obra ──
+  'Más de {max} % de pendiente': 'Mais de {max} % de declividade',
+  'El camellón se desarrolló para suelos que «seldom occur on slopes greater than {max}%», y acá la pendiente media es de {pct} %. No es que el surco no drene: drena de más, y el elemento que gobierna pasa a ser el cauce empastado que recibe la descarga, que este módulo ubica pero no dimensiona.':
+    'O camalhão foi desenvolvido para solos que «seldom occur on slopes greater than {max}%», e aqui a declividade média é de {pct} %. Não é que o sulco não drene: drena demais, e o elemento que governa passa a ser o canal gramado que recebe a descarga, que este módulo localiza mas não dimensiona.',
+  'Menos de {umbral} mm al año': 'Menos de {umbral} mm por ano',
+  'El camellón es la obra de la zona de lluvia asegurada, y el límite publicado está «approximately at {umbral} mm»: acá llueven {mm} mm. Por debajo de ese límite el camellón se recomendó «with limited success», y la razón es la misma que midieron en el altiplano etíope: la ventaja del surco aparece cuando hay exceso que drenar, y en el año seco del ensayo no hubo diferencia contra el laboreo tradicional «due to limited waterlogging». El surco cuesta igual.':
+    'O camalhão é a obra da zona de chuva assegurada, e o limite publicado está «approximately at {umbral} mm»: aqui chovem {mm} mm. Abaixo desse limite o camalhão foi recomendado «with limited success», e a razão é a mesma que mediram no altiplano etíope: a vantagem do sulco aparece quando há excesso a drenar, e no ano seco do ensaio não houve diferença contra o cultivo tradicional «due to limited waterlogging». O sulco custa igual.',
+  'Este suelo no es el que motiva el camellón': 'Este solo não é o que motiva o camalhão',
+  'El camellón ancho con surco a pendiente se desarrolló para vertisoles, y el diagnóstico de suelo expansivo acá dio negativo. La geometría se traza igual —es un drenaje superficial y sirve en cualquier suelo de infiltración lenta—, pero los números publicados que la sostienen son de vertisol.':
+    'O camalhão largo com sulco em declive foi desenvolvido para vertissolos, e o diagnóstico de solo expansivo aqui deu negativo. A geometria se traça igual —é uma drenagem superficial e serve em qualquer solo de infiltração lenta—, mas os números publicados que a sustentam são de vertissolo.',
+
+  // ── El motor: el trazado y sus límites ──
+  'No se pudo trazar la línea guía': 'Não foi possível traçar a linha guia',
+  'El modelo de elevación no alcanzó para resolver una línea al grado pedido dentro del área: o no hay dato, o el relieve es plano en la escala del modelo.':
+    'O modelo de elevação não bastou para resolver uma linha no grau pedido dentro da área: ou não há dado, ou o relevo é plano na escala do modelo.',
+  'Hay tramos más suaves que el grado pedido': 'Há trechos mais suaves que o grau pedido',
+  'En {suaves} de los {pasos} pasos del trazado el terreno es más suave que el {pedido} % que pide el surco, así que ahí la línea baja por la máxima pendiente y no al grado: el grado medido de la guía es {medido} %. No es un error del trazado, es el terreno, y el surco en esos tramos va a drenar menos de lo que el diseño supone.':
+    'Em {suaves} dos {pasos} passos do traçado o terreno é mais suave que os {pedido} % que o sulco pede, de modo que ali a linha desce pela máxima declividade e não no grau: o grau medido da guia é {medido} %. Não é um erro do traçado, é o terreno, e o sulco nesses trechos vai drenar menos do que o projeto supõe.',
+  'El grado se replantea con nivel, no sale del modelo': 'O grau se loca com nível, não sai do modelo',
+  'Un surco al {grado} % baja {cm} cm cada {paso} m, y ningún modelo de elevación de los que usa la app tiene esa exactitud vertical. Esta geometría da la dirección, el trazado, el ancho de la unidad y dónde va el desagüe; la cota de cada estaca se fija con nivel en el campo. Es el mismo límite que la planilla de replanteo.':
+    'Um sulco a {grado} % desce {cm} cm a cada {paso} m, e nenhum modelo de elevação dos que o app usa tem essa exatidão vertical. Esta geometria dá a direção, o traçado, a largura da unidade e onde vai o dreno; a cota de cada estaca se fixa com nível no campo. É o mesmo limite que a planilha de locação.',
+
+  // ── El motor: las salidas ──
+  'El desagüe y el cauce están trazados, pero sin sección':
+    'O dreno e o canal estão traçados, mas sem seção',
+  'Para decir cuánto miden falta {falta}. Por dónde van ya está resuelto; el ancho y la profundidad salen del pico de la tormenta de diseño y del esfuerzo que el suelo aguanta, y sin esos datos un ancho sería inventado.':
+    'Para dizer quanto medem falta {falta}. Por onde vão já está resolvido; a largura e a profundidade saem do pico da chuva de projeto e da tensão que o solo suporta, e sem esses dados uma largura seria inventada.',
+  'la lámina de la tormenta de 10 años y 24 h': 'a lâmina da tormenta de 10 anos e 24 h',
+  'el grupo hidrológico del suelo, para el número de curva':
+    'o grupo hidrológico do solo, para o número da curva',
+  'la clase textural del suelo del cauce': 'a classe textural do solo do canal',
+  'El pico de la tormenta no alcanza para dimensionar una sección en este trazo: o el recorrido no tiene pendiente, o el área de aporte es despreciable.':
+    'O pico da tormenta não basta para dimensionar uma seção neste traçado: ou o percurso não tem declividade, ou a área de contribuição é desprezível.',
+  'El cauce de salida pide {ancho} m de ancho y {profundo} m de profundidad':
+    'O canal de saída pede {ancho} m de largura e {profundo} m de profundidade',
+  'Es la sección mínima para el pico de {caudal} m³/s de la tormenta de 10 años y 24 h, con el tapiz más pobre que se espera decidiendo el ancho. Mueve del orden de {suelo} m³ de suelo por cada metro de cauce. El detalle, los avisos de rango y las dos condiciones de estabilidad salen con la sección.':
+    'É a seção mínima para o pico de {caudal} m³/s da tormenta de 10 anos e 24 h, com o tapete mais pobre que se espera decidindo a largura. Move da ordem de {suelo} m³ de solo por cada metro de canal. O detalhe, os avisos de faixa de validade e as duas condições de estabilidade saem com a seção.',
+  'El surco no termina en una salida': 'O sulco não termina em uma saída',
+  'El desagüe trazado desde el final de los camellones no llega a un cauce dentro del área. Es exactamente la falla documentada del sistema tradicional: «no outside drainage is constructed to take the field water», y entonces el agua se queda en el surco. El camellón sin desagüe de parcela y cauce de salida no es una obra de drenaje: es una pileta alargada.':
+    'O dreno traçado desde o final dos camalhões não chega a um canal dentro da área. É exatamente a falha documentada do sistema tradicional: «no outside drainage is constructed to take the field water», e então a água fica no sulco. O camalhão sem dreno de parcela e canal de saída não é uma obra de drenagem: é uma piscina alongada.',
+
+
 };

@@ -22,6 +22,7 @@ import {
   trazarCamellon, type EntradaCamellon,
 } from '@/lib/camellon';
 import { textoDeAviso, UNION_DE_LISTA, type Aviso } from '@/lib/aviso';
+import { textos, traducirAviso, traducirParrafo } from '@/lib/textos';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
 import type { SueloExpansivo } from '@/lib/sueloExpansivo';
 import type { FlujoLaminar } from '@/lib/biomaTipos';
@@ -30,8 +31,8 @@ import type { FlujoLaminar } from '@/lib/biomaTipos';
  * El test de idioma del contrato `AvisoCalculo` (2d-22).
  *
  * Los cinco motores juntos y no uno por archivo, porque lo que se prueba es el
- * contrato y no cada motor: que las ciento treinta y seis oraciones de los
- * sesenta y ocho avisos salgan de una tabla declarada, que cada marca `{asi}`
+ * contrato y no cada motor: que las ciento setenta y una oraciones salgan de
+ * una tabla declarada, que cada marca `{asi}`
  * tenga quién la llene, y que la prosa que estos motores **no** escriben
  * —la cautela del suelo expansivo, el mecanismo de una ficha, la nota de la
  * banda del camellón— sea exactamente la que está declarada como prestada.
@@ -438,5 +439,84 @@ describe('las oraciones se cierran enteras', () => {
       + 'compactada, bentonita o membrana) o subí la infiltración a 8–15 mm/día '
       + 'para ver el caso realista.',
     );
+  });
+});
+
+const pt = textos('pt');
+const enPt = (a: Aviso) => traducirAviso(pt, a);
+
+describe('el camellón habla portugués', () => {
+  /** Los avisos del camellón, los de la grilla y los de la banda. */
+  const delCamellon = (): AvisoCalculo[] => [
+    ...avisosCamellon(
+      { ...CAMELLON, pendienteTerreno_pct: 9 },
+      bandaCamellon({ pendienteTerreno_pct: 9 }),
+    ),
+    ...avisosCamellon(
+      { ...CAMELLON, lluviaAnual_mm: 500, sueloExpansivo: false },
+      bandaCamellon({ pendienteTerreno_pct: 1 }),
+    ),
+    ...trazarCamellon(valle(3), CAMELLON).avisos,
+    ...trazarCamellon(plano(0), CAMELLON).avisos,
+    ...trazarCamellon(plano(0.3), CAMELLON).avisos,
+  ];
+
+  it('LAS VEINTISIETE PLANTILLAS DEL CAMELLÓN TIENEN PORTUGUÉS', () => {
+    const sinPt = AVISOS_CAMELLON.filter(c => enPt({ clave: c }) === c);
+    expect(sinPt, `sin traducir:\n${sinPt.join('\n')}`).toEqual([]);
+  });
+
+  it('UN AVISO SALE EN PORTUGUÉS CON SUS NÚMEROS ADENTRO', () => {
+    const a = avisosCamellon(
+      { ...CAMELLON, pendienteTerreno_pct: 9 },
+      bandaCamellon({ pendienteTerreno_pct: 9 }),
+    ).find(x => x.id === 'camellon_pendiente_alta')!;
+    expect(enPt(a.titulo)).toBe('Mais de 8 % de declividade');
+    expect(traducirParrafo(pt, a.detalle)).toContain('declividade média é de 9 %');
+    // La cita de la fuente no se traduce: es textual.
+    expect(traducirParrafo(pt, a.detalle)).toContain('«seldom occur on slopes');
+  });
+
+  it('NINGUNA ORACIÓN TRADUCIDA DEJA UNA MARCA A LA VISTA', () => {
+    for (const a of delCamellon()) {
+      expect(enPt(a.titulo), a.id).not.toMatch(/[{}]/);
+      expect(traducirParrafo(pt, a.detalle), a.id).not.toMatch(/[{}]/);
+    }
+  });
+
+  it('LA LISTA DE LO QUE FALTA SE UNE TRADUCIDA, RÓTULO POR RÓTULO', () => {
+    const r = trazarCamellon(valle(3), {
+      ...CAMELLON, lluvia10a24h_mm: null, textura: null, grupoHidro: null,
+    });
+    const a = r.avisos.find(x => x.id === 'camellon_salidas_sin_seccion')!;
+    const frase = traducirParrafo(pt, a.detalle);
+    expect(frase).toContain('a lâmina da tormenta');
+    expect(frase).toContain('o grupo hidrológico do solo');
+    expect(frase).toContain('a classe textural do solo do canal');
+    expect(frase).toContain(UNION_DE_LISTA);
+  });
+
+  it('LA NOTA DE LA BANDA TAMBIÉN, Y LA GUARDADA DEGRADA', () => {
+    const b = bandaCamellon({ pendienteTerreno_pct: 3 });
+    expect(enPt(b.nota)).toContain('O sulco se traça a 0,6 %');
+    // Un proyecto viejo trae la oración castellana ya cerrada. Sale como
+    // vino: mostrar lo que hay, no inventar una traducción de una cadena que
+    // no es clave de nada.
+    expect(enPt({ clave: 'Una nota guardada en castellano.' }))
+      .toBe('Una nota guardada en castellano.');
+  });
+
+  it('LOS OTROS CUATRO MOTORES TODAVÍA HABLAN CASTELLANO, A PROPÓSITO', () => {
+    // La frontera de esta rebanada, escrita. El contrato de la 2d-22 los
+    // dejó listos a los cinco; el portugués entra de a uno, y el día que a
+    // uno de estos le toque, este test lo dice en vez de dejarlo pasar.
+    for (const [nombre, declaradas] of [
+      ['hidrologiaPredio', AVISOS_HIDRO], ['saludCalculo', AVISOS_SALUD],
+      ['cauceEmpastado', AVISOS_CAUCE], ['sueloEnElPapel', AVISOS_PAPEL],
+    ] as const) {
+      const conPt = declaradas.filter(c => enPt({ clave: c }) !== c);
+      expect(conPt, `${nombre} ya tiene portugués:\n${conPt.join('\n')}`)
+        .toEqual([]);
+    }
   });
 });

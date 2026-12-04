@@ -142,6 +142,10 @@ const TRADUCIDOS = [
   // patrón surco por surco. Entran juntos porque el bloque es hijo del panel.
   'components/KeylinePanel.tsx',
   'components/ValidacionPatronBloque.tsx',
+  // 2d-23 · el camellón ancho con surco a pendiente, el tercer hijo de la
+  // pestaña. Entra después que sus hermanos porque sus avisos son
+  // `AvisoCalculo` y ese contrato se arregló en la 2d-22.
+  'components/CamellonBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -361,6 +365,16 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'components/KeylinePanel.tsx',            nombre: 'ERRORES' },
   { rel: 'components/ValidacionPatronBloque.tsx',  nombre: 'FILA' },
   { rel: 'components/ValidacionPatronBloque.tsx',  nombre: 'DESTINO' },
+  // 2d-23 · el camellón. `AVISOS` son las plantillas del contrato
+  // `AvisoCalculo`; `FALTA` son las tres cláusulas de lo que falta, que son
+  // rótulos de una lista y vuelven a pasar por el traductor desde el borde; y
+  // `NOTAS` son las tres redacciones de la nota de la banda, que no es un
+  // aviso sino el resultado de `bandaCamellon`. Las marcas sin valor y las
+  // ramas que nadie alcanza las mira
+  // `tests/unit/aguas/avisoCalculoIdioma.test.ts`.
+  { rel: 'lib/camellon.ts',              nombre: 'AVISOS' },
+  { rel: 'lib/camellon.ts',              nombre: 'FALTA' },
+  { rel: 'lib/camellon.ts',              nombre: 'NOTAS' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y
