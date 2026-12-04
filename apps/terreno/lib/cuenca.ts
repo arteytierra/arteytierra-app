@@ -351,11 +351,24 @@ export function tcKirpich(L_m: number, S_m_m: number): number {
  */
 export interface AjusteTc { factor: number; razon: string }
 
+/**
+ * Por qué ese factor, en una línea, para que el panel lo pueda mostrar.
+ *
+ * Viven en una tabla del módulo y no sueltas adentro de `ajusteKirpich`
+ * porque son oraciones de pantalla: el guardia de textos declara **nombres de
+ * módulo**, y una oración escrita adentro de una función es, para esa red, lo
+ * mismo que una oración que no existe. `CuencaPanel` las traduce en el borde.
+ */
+const RAZON_AJUSTE_TC = {
+  dura:  'el agua corre sobre superficie dura, más rápido que en el ensayo de Kirpich',
+  suelo: 'el agua corre desparramada sobre el suelo y no por un cauce formado',
+} as const;
+
 export function ajusteKirpich(coberturaId?: string | null): AjusteTc {
   if (coberturaId === 'urbano') {
-    return { factor: 0.4, razon: 'el agua corre sobre superficie dura, más rápido que en el ensayo de Kirpich' };
+    return { factor: 0.4, razon: RAZON_AJUSTE_TC.dura };
   }
-  return { factor: 2, razon: 'el agua corre desparramada sobre el suelo y no por un cauce formado' };
+  return { factor: 2, razon: RAZON_AJUSTE_TC.suelo };
 }
 
 /** Tiempo de concentración efectivo: Kirpich con el ajuste que pide el terreno. */

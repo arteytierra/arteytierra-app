@@ -134,6 +134,8 @@ const TRADUCIDOS = [
   'components/RedServiciosPanel.tsx',
   // 2d-18 · el análisis de suelo.
   'components/SuelosPanel.tsx',
+  // 2d-19 · la cuenca de aporte.
+  'components/CuencaPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -319,6 +321,17 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/rocaMadre.ts',             nombre: 'ROCA_NO_ES_MATERIAL_PARENTAL' },
   { rel: 'lib/rocaMadre.ts',             nombre: 'ROTULO_CONFIANZA' },
   { rel: 'lib/rocaMadre.ts',             nombre: 'FUENTE_MACROSTRAT' },
+  // 2d-19 · la cuenca de aporte. Las diez coberturas de la tabla 9-1 del
+  // NEH-630 con las que se elige el CN a mano, y las dos razones del factor
+  // de ajuste del tc, que vivían adentro de `ajusteKirpich`.
+  { rel: 'lib/cuenca.ts',                nombre: 'COBERTURAS' },
+  { rel: 'lib/cuenca.ts',                nombre: 'RAZON_AJUSTE_TC' },
+  // Las once clases de WorldCover: es lo que el panel lista en el CN
+  // ponderado por cobertura. También vivían adentro de una función.
+  { rel: 'lib/hidrologiaPredio.ts',      nombre: 'NOMBRE_WORLDCOVER' },
+  // La línea de una cuenca archivada. Era un template literal armado al
+  // correr —o sea, inexistente para el catálogo— y ahora es una plantilla.
+  { rel: 'lib/cuencasGuardadas.ts',      nombre: 'RESUMEN_CUENCA' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y
@@ -664,6 +677,13 @@ const PLANTILLAS_SIN_TRADUCIR = new Set([
   'Muro sugerido — ${} m de ancho por ${} m de alto, ${} m³ de terraplén.',
   'Embalsaría ${} sobre un espejo de ~${} ha.',
   'Sitio sugerido — agua ${}, muro ${} m³',
+  // Y una que no es un rótulo de pantalla aunque viva en un panel: el
+  // «0,5 L/s (6 artefactos × 10 viviendas)» de la red de servicios no se
+  // imprime en la pestaña, viaja en el resumen que lee el informe. El informe
+  // entero está en castellano todavía, así que traducirlo acá sería meter
+  // una línea en portugués en un papel en castellano. Entra cuando entre el
+  // informe, que es una tajada propia.
+  '${} L/s (${} artefactos${viviendas > 1 ?',
 ]);
 
 // Los rótulos de la leyenda del PNG —«Elevación del predio (120–340 m)»,
@@ -803,7 +823,12 @@ function plantillasDe(fuente: string): string[] {
  * identificador compuesto.
  */
 function pareceOracionDePlantilla(v: string): boolean {
-  if (v.includes('/')) return false;        // rutas y URLs
+  // Una ruta o una URL no tiene espacios y una oración sí: ese es el filtro,
+  // y no «tiene una barra», que era el de antes. La diferencia no es
+  // teórica —la barra aparece en «mm/h», en «L/s» y en «c/u»— y dejaba
+  // pasar prosa de verdad: lo acusó la 2d-19, con dos plantillas en pantallas
+  // ya declaradas traducidas.
+  if (!/\s/.test(v)) return false;
   return pareceOracion(v.replace(/\$\{\}/g, '{x}'), 2);
 }
 

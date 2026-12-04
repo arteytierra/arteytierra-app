@@ -1357,9 +1357,75 @@ decisión aparte.
 El catálogo portugués quedó en **2.450 entradas, 355 kB** (363.537 bytes), y el
 chunk de cliente que lo lleva en **327 kB** (334.831 bytes).
 
-#### 2d-19 · Lo que falta de la fase 2
+#### 2d-19 · La cuenca de aporte · **hecho**
 
-**16.037 palabras en 93 archivos.** Es el trabajo que hace que prender la
+La pestaña donde se marca el punto de salida y sale el número con el que se
+dimensiona un vertedero: el área, el recorrido, el CN compuesto, el volumen
+que escurre, el tiempo de concentración, el caudal de pico y el ancho de
+vertedero, más el archivo de cuencas y el explicador de la curva número.
+**76 entradas:** 53 de la pantalla y 23 de tres libs.
+
+**Lo que esta rebanada descubrió:** una oración armada con un template
+literal —`` `${x} ha · pico ${y} m³/s` ``— es, para el catálogo, tan
+inexistente como una escrita adentro de una función. `resumenCuenca` era
+exactamente eso: la línea que distingue a cada cuenca archivada, con tres
+palabras que cambian de idioma, armada al correr. Ahora la plantilla es una
+constante del módulo y la función recibe el traductor como parámetro
+**opcional**, con `interpolar` de default: sin traductor sale en castellano
+—que es lo que necesita su test— y el panel le pasa su `t`. Es el patrón para
+cualquier lib que escriba una línea y no quiera cargar con el catálogo.
+
+**Y de paso dejó la red del guardia mejor de lo que estaba.** La prueba que
+exige que ninguna plantilla de una pantalla declarada se quede sin `t()`
+descartaba toda plantilla que tuviera una **barra**, para no acusar rutas ni
+URLs. El filtro correcto no es la barra: es el espacio. Una ruta no tiene
+espacios y una oración sí, y la barra aparece en «mm/h», en «L/s» y en
+«c/u». Con el filtro fino aparecieron dos plantillas en pantallas que ya
+estaban declaradas traducidas:
+
+- `ProduccionPanel.tsx` imprimía `~{area} ha c/u · {dias} días ocup.` en
+  castellano **desde la 2d-6**. Era una fuga de verdad y se arregló.
+- `RedServiciosPanel.tsx` arma `0,5 L/s (6 artefactos × 10 viviendas)`, y esa
+  **no** es un rótulo de pantalla: no se imprime en la pestaña, viaja en el
+  resumen que lee el informe. El informe entero sigue en castellano, así que
+  traducirla ahora sería meter una línea en portugués en un papel en
+  castellano. Queda declarada, con el motivo escrito.
+
+**«3 · Agua» no se traduce, y es la misma regla de las carpetas.** La oración
+que dice dónde queda archivada la cuenca nombra la **carpeta del proyecto**,
+que se escribe en el archivo y sale en el DXF. El rótulo del riel sí se
+traduce y dice «3 · Água»; la carpeta sigue diciendo «3 · Agua», y la
+oración tiene que prometer la que va a quedar. Es lo mismo que el test del
+aviso de restaurar carpetas protege un paso más arriba.
+
+**Una pérdida chica, anotada:** el explicador del CN tenía una palabra en
+itálica («humedecer la superficie *antes* de que escurra una gota») al lado de
+tres en negrita, en la misma oración. El catálogo tiene **una** marca de
+énfasis, `*así*`, que `rico()` dibuja con `<b>`. Partir la oración en dos para
+salvar la itálica sería devolverla al estado del que la estamos sacando, así
+que la itálica pasa a ser negrita: se conserva el énfasis y cambia la
+tipografía de una palabra.
+
+**El vocabulario** ya venía fijado por las rebanadas del agua y se respetó: la
+cuenca es **bacia**, el vertedero **vertedouro**, la escorrentía
+**escoamento**, el caudal **vazão**, la divisoria **o divisor de águas** y
+aguas-arriba **a montante**. Dos que aparecen por primera vez: la ráfaga de
+diseño es una **rajada**, y la curva número se publica en Brasil como
+**Curva-Número (CN)**. Las diez coberturas de la tabla 9-1 del NEH-630 y las
+once clases de WorldCover se traducen por el nombre que se muestra; el `id` de
+cada una no se toca, porque es con el que la app indexa el CN.
+
+**Lo que sigue en castellano, anotado:** los `Aviso` de
+`lib/hidrologiaPredio.ts` —los que dicen que la cuenca excede la grilla
+cargada— y la prosa de `lib/saludCalculo.ts`, que es la pendiente grande y
+tiene tajada propia.
+
+El catálogo portugués quedó en **2.526 entradas, 365 kB** (374.206 bytes), y el
+chunk de cliente que lo lleva en **335 kB** (343.546 bytes).
+
+#### 2d-20 · Lo que falta de la fase 2
+
+**15.468 palabras en 92 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1375,36 +1441,34 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`CuencaPanel.tsx` 569, `EntregasDePapel.tsx` 537, `KeylinePanel.tsx` 466,
-`CortinasPanel.tsx` 436, `ValidacionPatronBloque.tsx` 435,
-`SombraGanadoBloque.tsx` 368 y `ModeloDeclaradoAnexo.tsx` 355. Y dos libs que escriben
-prosa de pantalla y que el medidor no ve: `lib/saludCalculo.ts` 2.342 y
-`lib/planilla.ts` 2.025, las dos con el contrato `Aviso` ya disponible. **`app/terminos` (724) y
-`app/privacidad` (592) no las traduzco yo:** son los textos legales que
-esperan la revisión de abogado, y una traducción de agente de un término de
-servicio es exactamente lo que esa revisión viene a evitar. Y
-las libs que escriben texto de pantalla y no entran en la cuenta de la
-cáscara: `lib/saludCalculo.ts` 2.342 —el texto de cada observación, cuyo
-marco ya habla portugués— y `lib/planilla.ts` 2.025. Las dos son prosa de
-motor y ya tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx`
-(2.902) y `app/guia/` (908) son fase 3.
+`EntregasDePapel.tsx` 537, `KeylinePanel.tsx` 466, `CortinasPanel.tsx` 436,
+`ValidacionPatronBloque.tsx` 435, `SombraGanadoBloque.tsx` 368,
+`ModeloDeclaradoAnexo.tsx` 355 y `CalendarioPanel.tsx` 334. **`app/terminos`
+(724) y `app/privacidad` (592) no las traduzco yo:** son los textos legales
+que esperan la revisión de abogado, y una traducción de agente de un término
+de servicio es exactamente lo que esa revisión viene a evitar. Y las libs que
+escriben texto de pantalla y no entran en la cuenta de la cáscara:
+`lib/saludCalculo.ts` 2.342 —el texto de cada observación, cuyo marco ya
+habla portugués— y `lib/planilla.ts` 2.025. Las dos son prosa de motor y ya
+tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx` (2.902) y
+`app/guia/` (908) son fase 3.
 
 **Y una deuda que dejó de ser teórica, y en la 2d-4 dejó de ser chica.** El
 catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 **168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
 de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
 2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
-322 en la 2d-15, los 344 en la 2d-17 y los **355 kB** en la 2d-18
-(363.537 bytes),
+322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18 y los **365 kB**
+en la 2d-19 (374.206 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
 2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13,
-**285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17 y **327 kB** en
-la 2d-18 (334.831 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee en
+**285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17, **327** en la
+2d-18 y **335 kB** en la 2d-19 (343.546 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee en
 castellano**. Partirlo por idioma con `import()` era «para cuando pase los
-100 kB» y ya pasó catorce veces.
+100 kB» y ya pasó quince veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

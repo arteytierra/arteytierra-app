@@ -3983,4 +3983,141 @@ export const pt: Catalogo = {
     'Geologia: Macrostrat (macrostrat.org), CC BY 4.0, e o mapa fonte citado em cada unidade',
   'CC BY 4.0, declarada por la propia API en el campo `license` de cada respuesta':
     'CC BY 4.0, declarada pela própria API no campo `license` de cada resposta',
+  // ─── 2d-19 · La cuenca de aporte ────────────────────────────────────────
+  //
+  // El vocabulario de la hidrología de cuenca, que es el que ya venía fijado
+  // en las rebanadas del agua: la cuenca es **bacia**, el vertedero
+  // **vertedouro**, la escorrentía **escoamento**, el caudal **vazão**, la
+  // divisoria **o divisor de águas** y aguas-arriba **a montante**. Dos que
+  // aparecen por primera vez acá: la ráfaga de diseño es una **rajada**, y la
+  // curva número se publica en Brasil como **Curva-Número (CN)**.
+  //
+  // **«3 · Agua» no se traduce adentro de la oración del archivo**, y es a
+  // propósito: ahí no es el rótulo del riel —que sí se traduce y dice
+  // «3 · Água»— sino el nombre de la carpeta que queda escrita en el proyecto
+  // y sale en el DXF. Prometer una carpeta «Água» que después se llama
+  // «Agua» es el mismo error que el aviso de restaurar carpetas tiene
+  // prohibido por un test aparte.
+  'Necesitás el relieve cargado. Andá a Topografía y generá la grilla de elevación.':
+    'Você precisa do relevo carregado. Vá a Topografia e gere a grade de elevação.',
+  'Calculando cuenca…': 'Calculando a bacia…',
+  'Hacé clic en el punto de salida…': 'Clique no ponto de saída…',
+  'Marcar otra salida': 'Marcar outra saída',
+  'Marcar punto de salida': 'Marcar o ponto de saída',
+  'Marcá dónde cierra la cuenca (donde iría la represa o el cruce de camino). El clic se ajusta al cauce más cercano y sube hasta la divisoria, aunque pase los límites del terreno.':
+    'Marque onde a bacia fecha (onde iria a barragem ou o cruzamento da estrada). O clique se ajusta ao canal mais próximo e sobe até o divisor de águas, mesmo que passe os limites do terreno.',
+  'Borrar cuenca': 'Apagar a bacia',
+
+  // La cuenca puesta a mano, desde un polígono dibujado.
+  'Dibujá un polígono con la herramienta de dibujo (o editá la calculada) y elegilo acá para usarlo como cuenca.':
+    'Desenhe um polígono com a ferramenta de desenho (ou edite a calculada) e escolha-o aqui para usá-lo como bacia.',
+  'Elegí un polígono dibujado…': 'Escolha um polígono desenhado…',
+  'Usar como cuenca de aporte': 'Usar como bacia de contribuição',
+  'Editar la cuenca calculada (pasa a polígono editable)':
+    'Editar a bacia calculada (passa a polígono editável)',
+
+  // El archivo de cuencas.
+  'Cuencas archivadas ({n})': 'Bacias arquivadas ({n})',
+  '{area} ha · pico {pico} m³/s · vertedero {vertedero} m':
+    '{area} ha · pico {pico} m³/s · vertedouro {vertedero} m',
+  '{mm} mm · CN según {cobertura} (grupo {grupo})':
+    '{mm} mm · CN segundo {cobertura} (grupo {grupo})',
+  ' · acotada al terreno': ' · limitada ao terreno',
+  'Se dibujan todas juntas en el mapa. El ojo, el nombre y la carpeta se manejan desde *Capas*.':
+    'Todas são desenhadas juntas no mapa. O olho, o nome e a pasta se manejam em *Camadas*.',
+
+  // La geometría de la cuenca y la extensión hasta la divisoria.
+  'Recorrido de flujo': 'Percurso do fluxo',
+  'Desnivel': 'Desnível',
+  'Pendiente media': 'Declive médio',
+  'Extender hasta la divisoria real': 'Estender até o divisor de águas real',
+  'Cuenca completa hasta la divisoria. Puede exceder el terreno.':
+    'Bacia completa até o divisor de águas. Pode exceder o terreno.',
+  'Acotada al terreno. Extendé si querés el aporte de toda la cuenca aguas-arriba.':
+    'Limitada ao terreno. Estenda se quiser a contribuição de toda a bacia a montante.',
+
+  // La tormenta y los desplegables que pisan el motor compartido.
+  'El vertedero se dimensiona con el evento raro: T50 o T100 si abajo hay gente o camino.':
+    'O vertedouro se dimensiona com o evento raro: T50 ou T100 se abaixo há gente ou estrada.',
+  'Cobertura del suelo': 'Cobertura do solo',
+  'Grupo hidrológico': 'Grupo hidrológico',
+  ' (suelo)': ' (solo)',
+  'Tormenta diseño (mm)': 'Tormenta de projeto (mm)',
+  'Carga s/ vertedero (m)': 'Carga s/ vertedouro (m)',
+  'Tormenta autocompletada con el T10 de Clima → Extremos ({mm} mm). Podés poner el T100 para el evento extremo.':
+    'Tormenta preenchida com o T10 de Clima → Extremos ({mm} mm). Você pode pôr o T100 para o evento extremo.',
+
+  // Las diez coberturas de la tabla 9-1 del NEH-630, con las que se elige el
+  // CN a mano. El `id` de cada una no se toca: es con el que la app indexa el
+  // CN y el coeficiente anual.
+  'Pastura / pastizal (buena)': 'Pastagem / campo (boa)',
+  'Pastura (regular)': 'Pastagem (regular)',
+  'Pastura sobrepastoreada': 'Pastagem sobrepastejada',
+  'Monte / bosque (bueno)': 'Mata / floresta (boa)',
+  'Monte / bosque (regular)': 'Mata / floresta (regular)',
+  'Matorral / arbustal': 'Matagal / arbustal',
+  'Cultivo en línea (bueno)': 'Cultivo em linha (bom)',
+  'Cultivo (pobre)': 'Cultivo (pobre)',
+  'Barbecho / suelo desnudo': 'Pousio / solo exposto',
+  'Superficie dura / camino': 'Superfície dura / estrada',
+
+  // Las once clases de WorldCover, que es lo que lista el CN ponderado.
+  'Bosque / arbolado': 'Mata / arvoredo',
+  'Arbustal': 'Arbustal',
+  'Pastizal': 'Campo',
+  'Cultivo': 'Cultivo',
+  'Construido': 'Construído',
+  'Suelo desnudo': 'Solo exposto',
+  'Nieve / hielo': 'Neve / gelo',
+  'Humedal': 'Área úmida',
+  'Manglar': 'Manguezal',
+  'Musgo / liquen': 'Musgo / líquen',
+
+  // Los resultados. Las dos escalas de tiempo van primero porque son el error
+  // de lectura más fácil de cometer.
+  'Dos escalas de tiempo distintas: el *volumen* es todo lo que escurre en el evento de 24 h; el *caudal pico* es el instante de máximo, dentro de la ráfaga corta.':
+    'Duas escalas de tempo distintas: o *volume* é tudo o que escoa no evento de 24 h; a *vazão de pico* é o instante de máximo, dentro da rajada curta.',
+  'Curva número (CN)': 'Curva-Número (CN)',
+  'Escurre': 'Escoa',
+  'de {mm} mm de lluvia · {pct} %': 'de {mm} mm de chuva · {pct} %',
+  'Volumen que escurre': 'Volume que escoa',
+  '{litros} · todo el evento de 24 h': '{litros} · todo o evento de 24 h',
+  'Tiempo de concentración': 'Tempo de concentração',
+  'del punto más lejano hasta la salida': 'do ponto mais distante até a saída',
+  'Kirpich {min} min ×{factor}: {razon}': 'Kirpich {min} min ×{factor}: {razon}',
+  'el agua corre sobre superficie dura, más rápido que en el ensayo de Kirpich':
+    'a água corre sobre superfície dura, mais rápido que no ensaio de Kirpich',
+  'el agua corre desparramada sobre el suelo y no por un cauce formado':
+    'a água corre espalhada sobre o solo e não por um canal formado',
+  'Ráfaga de diseño': 'Rajada de projeto',
+  '{int} mm/h · {lamina} mm — es la que hace el pico':
+    '{int} mm/h · {lamina} mm — é a que faz o pico',
+  'Caudal pico': 'Vazão de pico',
+  '{ls} L/s por hectárea': '{ls} L/s por hectare',
+  'Ancho de vertedero': 'Largura do vertedouro',
+  'para pasar el pico con {m} m de carga': 'para passar o pico com {m} m de carga',
+
+  // Qué significa el CN, que es EL número del que cuelgan los otros cinco.
+  '¿Qué significa CN {cn}?': 'O que significa CN {cn}?',
+  'La *curva número* es un índice de 30 a 98 que resume, en un solo valor, cuánta lluvia se va por arriba y cuánta entra en el suelo. Lo armó el Servicio de Conservación de Suelos de Estados Unidos cruzando el tipo de suelo con lo que hay plantado encima. *30* es monte sobre arena: se chupa casi todo. *98* es hormigón: no entra nada. No es un porcentaje y no se lee como tal.':
+    'A *curva-número* é um índice de 30 a 98 que resume, em um único valor, quanta chuva vai por cima e quanta entra no solo. Foi montada pelo Serviço de Conservação do Solo dos Estados Unidos cruzando o tipo de solo com o que está plantado em cima. *30* é mata sobre areia: absorve quase tudo. *98* é concreto: não entra nada. Não é uma porcentagem e não se lê como tal.',
+  'Del CN sale *S*, que sí está en milímetros y es la parte que se entiende: cuánta agua puede guardar este suelo antes de que empiece a correr. S = 25.400 / {cn} − 254 = *{s} mm*.':
+    'Do CN sai o *S*, que sim está em milímetros e é a parte que se entende: quanta água este solo pode guardar antes de começar a correr. S = 25.400 / {cn} − 254 = *{s} mm*.',
+  'De esos, los primeros *{ia} mm* —el 20 % de S— se van en mojar el pasto, llenar los charcos y humedecer la superficie *antes* de que escurra una gota. Por eso una llovizna no hace nada y esta tormenta de {precip} mm escurre {escurre} mm: no es que se pierda el {resto} % en el aire, es que el suelo se lo queda.':
+    'Desses, os primeiros *{ia} mm* —os 20 % de S— vão em molhar o pasto, encher as poças e umedecer a superfície *antes* de que escoe uma gota. Por isso um chuvisco não faz nada e esta tormenta de {precip} mm escoa {escurre} mm: não é que se perca {resto} % no ar, é que o solo fica com ela.',
+  'Un CN más alto no es «peor»: es un suelo más duro o una cobertura más rala. La manera de bajarlo es cobertura viva, materia orgánica y menos compactación — y eso baja el pico y el volumen a la vez.':
+    'Um CN mais alto não é «pior»: é um solo mais duro ou uma cobertura mais rala. A maneira de baixá-lo é cobertura viva, matéria orgânica e menos compactação — e isso baixa o pico e o volume ao mesmo tempo.',
+
+  // Archivar la cuenca, y el pie con el método.
+  'Archivada como «{nombre}»': 'Arquivada como «{nombre}»',
+  'Guardar esta cuenca como capa': 'Salvar esta bacia como camada',
+  'Queda en la carpeta *3 · Agua* con el contorno y toda la ficha: cobertura, grupo, tormenta y resultados.':
+    'Fica na pasta *3 · Agua* com o contorno e toda a ficha: cobertura, grupo, tormenta e resultados.',
+  // La fuga que destapó el filtro fino de las plantillas: el chip de los
+  // potreros de Producción estaba en castellano desde la 2d-6.
+  '~{area} ha c/u · {dias} días ocup.': '~{area} ha cada um · {dias} dias ocup.',
+
+  'Volumen por SCS-CN (AMC II) · tc de Kirpich (1940) con el factor de ajuste por tipo de recorrido de FHWA HEC-22 · caudal pico por método racional sobre la ráfaga de duración tc, desagregada de la lámina de 24 h · vertedero de cresta ancha (C=1.7). Diseño preliminar — verificá con estudio hidrológico local.':
+    'Volume por SCS-CN (AMC II) · tc de Kirpich (1940) com o fator de ajuste por tipo de percurso de FHWA HEC-22 · vazão de pico por método racional sobre a rajada de duração tc, desagregada da lâmina de 24 h · vertedouro de crista larga (C=1.7). Projeto preliminar — verifique com estudo hidrológico local.',
+
 };

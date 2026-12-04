@@ -157,8 +157,21 @@
  *   textural son los que publica Embrapa; la clave de cada uno sigue siendo
  *   el `id` con el que `lib/usle.ts` indexa la erodabilidad K.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 16.037
- * palabras en 93 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **La cuenca de aporte** (fase 2d-19): el área, el CN compuesto, el
+ *   volumen, el caudal de pico, el ancho de vertedero, el archivo de cuencas
+ *   y el explicador de la curva número. Dejó dos cosas escritas. Una: una
+ *   oración armada con un template literal es tan inexistente para el
+ *   catálogo como una escrita adentro de una función, y el patrón para
+ *   arreglarlo es la plantilla en una constante más el traductor como
+ *   parámetro opcional, con `interpolar` de default —así la lib no carga con
+ *   el catálogo y su test sigue leyendo castellano—. Dos: la red de las
+ *   plantillas descartaba todo lo que tuviera una barra, y la barra está en
+ *   «mm/h» y en «c/u»; ahora descarta lo que no tenga espacios, que es lo
+ *   que de verdad distingue una ruta de una oración, y eso destapó un rótulo
+ *   que estaba en castellano desde la 2d-6.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 15.468
+ * palabras en 92 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)

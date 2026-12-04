@@ -15,6 +15,7 @@
  * sólo hace falta durante la delineación, y multiplicarlo por N cuencas
  * engordaría el proyecto sin que nadie lo use.
  */
+import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
 import type { Cuenca, ResultadoCuenca, GrupoHidro } from './cuenca';
 
 export interface ParamsCuenca {
@@ -97,8 +98,26 @@ export function yaArchivada(
   ) ?? null;
 }
 
-/** Una línea con lo que distingue a esta cuenca de las otras, para listarla. */
-export function resumenCuenca(g: CuencaGuardada): string {
+/**
+ * La línea con lo que distingue a esta cuenca de las otras, para listarla.
+ *
+ * Es una plantilla y no un template literal armado al correr porque el panel
+ * la traduce: una oración que se arma con `${}` no existe para el catálogo, y
+ * esta tiene tres palabras que cambian de idioma —pico, vertedero y la unidad
+ * de superficie—.
+ */
+export const RESUMEN_CUENCA = '{area} ha · pico {pico} m³/s · vertedero {vertedero} m';
+
+/**
+ * El traductor es opcional a propósito: sin él la línea sale en castellano,
+ * que es lo que necesita cualquier consumidor que no tenga un `t` a mano —los
+ * tests, entre otros—. `interpolar` no toca ningún catálogo.
+ */
+export function resumenCuenca(g: CuencaGuardada, t: Traductor = interpolar): string {
   const { cuenca, resultado } = g;
-  return `${cuenca.area_ha} ha · pico ${resultado.caudal_pico_m3s} m³/s · vertedero ${resultado.vertedero_m} m`;
+  return t(RESUMEN_CUENCA, {
+    area:      cuenca.area_ha,
+    pico:      resultado.caudal_pico_m3s,
+    vertedero: resultado.vertedero_m,
+  });
 }

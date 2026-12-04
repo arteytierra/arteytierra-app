@@ -498,13 +498,21 @@ export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCa
   }
 }
 
+/**
+ * Las once clases de WorldCover con el nombre que se lee en pantalla.
+ *
+ * Estaban adentro de `nombreWC`, y ahí no existían para el guardia de textos,
+ * que declara nombres de módulo. `CuencaPanel` las imprime en la línea del CN
+ * ponderado por cobertura y las traduce en el borde.
+ */
+const NOMBRE_WORLDCOVER: Record<number, string> = {
+  10: 'Bosque / arbolado', 20: 'Arbustal', 30: 'Pastizal', 40: 'Cultivo',
+  50: 'Construido', 60: 'Suelo desnudo', 70: 'Nieve / hielo', 80: 'Agua',
+  90: 'Humedal', 95: 'Manglar', 100: 'Musgo / liquen',
+};
+
 function nombreWC(wc: number): string {
-  const n: Record<number, string> = {
-    10: 'Bosque / arbolado', 20: 'Arbustal', 30: 'Pastizal', 40: 'Cultivo',
-    50: 'Construido', 60: 'Suelo desnudo', 70: 'Nieve / hielo', 80: 'Agua',
-    90: 'Humedal', 95: 'Manglar', 100: 'Musgo / liquen',
-  };
-  return n[wc] ?? `Clase ${wc}`;
+  return NOMBRE_WORLDCOVER[wc] ?? `Clase ${wc}`;
 }
 
 /** Períodos de retorno ofrecidos en la UI (los que calcula `climaExtremos`). */
