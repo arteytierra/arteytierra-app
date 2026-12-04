@@ -1539,7 +1539,83 @@ pasar.
 El catálogo portugués quedó en **2.683 entradas, 403 kB** (412.776 bytes), y el
 chunk de cliente que lo lleva en **371 kB** (379.459 bytes).
 
-#### 2d-22 · Lo que falta de la fase 2
+#### 2d-22 · El contrato `AvisoCalculo` · **hecho**
+
+La rebanada que la 2d-21 dejó escrita como deuda: **ninguna entrada nueva del
+catálogo y 171 oraciones que antes no se podían traducir.** `AvisoCalculo`
+—`{ titulo, detalle }`— devolvía prosa castellana terminada, con los números
+adentro, desde cinco motores a la vez. Ahora los dos campos son `Aviso`, y por
+eso el camellón, el análisis de salud del cálculo, el cauce empastado y las
+tres hojas de papel pueden hablar otro idioma el día que el catálogo tenga esas
+oraciones. **Escribirlas es la rebanada siguiente, y una por motor:** esta no
+traduce nada.
+
+El reparto: `lib/hidrologiaPredio.ts` 33 plantillas, `lib/saludCalculo.ts` 83,
+`lib/cauceEmpastado.ts` 16, `lib/sueloEnElPapel.ts` 12 y `lib/camellon.ts` 27.
+
+**`detalle` tuvo que ser una lista, y la razón decide todo lo demás.** Un
+detalle no era una oración: era un párrafo armado pegando pedazos, y en cinco
+redacciones uno de esos pedazos traía **sus propios números**. Un `rotulos`
+vuelve a pasar por el traductor **sin datos**, así que un pedazo con números no
+puede ser un rótulo. De ahí sale la forma: `detalle: readonly Aviso[]`, cada
+elemento una oración **entera** con sujeto y punto final, y el borde las une.
+`lib/aviso.ts` ganó `UNION_DE_ORACIONES`, `textoDeParrafo` y
+`traducirParrafo`, hermanos exactos de los de lista.
+
+**Cuatro clases de pedazo pegado, cuatro soluciones, y están escritas en el
+código.** El opcional —la oración del método racional cuando también
+corresponde— es un elemento más de la lista. El alternativo —un ternario en
+el medio de la frase— son dos plantillas enteras, porque en otro idioma la
+bifurcación cae en otro lugar. El que viene de otro módulo —la cautela del
+suelo expansivo, el mecanismo de la ficha de paisaje— entra como un `Aviso`
+cuya clave es su propio castellano: una deuda declarada, que degrada a
+castellano y se traduce gratis el día que ese módulo adopte el contrato. Y el
+que trae números propios es una plantilla propia, una por redacción.
+
+**La única concesión: un paréntesis que no tiene nada que traducir adentro.**
+`' (850 mm)'` viaja en `datos` con el paréntesis ya puesto. La alternativa era
+duplicar la oración entera por una lluvia que está o no está.
+
+**Y una regla que el test encontró y vale para lo que venga: una clave armada
+no puede ser clave de catálogo.** `bandaCamellon().nota` interpolaba cinco
+números en la oración, así que declararla como prosa prestada era declarar una
+deuda **imposible de pagar**: esa cadena no existe en ningún archivo y el
+catálogo no podía tenerla nunca. Hubo que darle el tratamiento acá mismo, con
+sus tres redacciones. Y como `CamellonResumen` viaja adentro del proyecto y del
+informe, `banda.nota` es `Aviso | string` y el bloque lo coerciona con
+`avisoGuardado`: la tolerancia del dato viejo vive **sólo en el borde que
+imprime**, igual que en la 2d-21.
+
+**Ningún número impreso se movió, y hay una prueba que lo dice carácter por
+carácter.** `tests/unit/aguas/avisoCalculoIdioma.test.ts` (ocho pruebas) barre
+las ramas de los cinco motores y exige que lo declarado sea exactamente lo
+alcanzable, que ninguna oración salga con una marca `{sin_valor}` a la vista y
+que el párrafo se una con un espacio y nada más. Las 104 aserciones de los
+siete tests que fijaban el castellano no se relajaron: ahora miden la oración
+**cerrada**, así que una plantilla a la que le falte un dato sigue fallando por
+el número. De paso se endurecieron los `?.` en `sueloExpansivo.test.ts`, que
+pasaban sin mirar nada cuando el aviso no estaba.
+
+**Dos oraciones del cauce no se alcanzan desde el dimensionador, y está bien
+que no se alcancen.** `sueloAguanta` y `pastoAguanta` son exactamente las dos
+condiciones de la bisección que elige el ancho, así que una sección devuelta
+siempre aguanta: las dos advertencias son para una sección que llegue con el
+aguante en falso —una guardada de antes, o un cambio de los números
+admisibles—. El barrido se las pide a `avisosCauce` con la sección forzada, que
+es la única forma de verlas sin fingir una física. Lo mismo con la nota de la
+banda entera: cuando la banda entra completa no hay nada que advertir y ningún
+aviso la lleva, así que se la barre pidiéndosela a la banda.
+
+**Y una rama que hoy es imposible y se dejó en pie.** En el vaciado de la
+represa, el caso «ni rápido ni lento» pide una conductividad mayor a
+50,7 mm/h y menor a 0,32 mm/h al mismo tiempo. Está documentada en el barrido y
+no se borró, porque el día que esos dos números medidos cambien deja de ser
+imposible.
+
+El catálogo portugués sigue en **2.683 entradas, 403 kB**: esta rebanada no
+agregó ninguna.
+
+#### Lo que falta de la fase 2
 
 **14.364 palabras en 89 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
@@ -1562,18 +1638,14 @@ Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
 `app/arrepentimiento` 295, `CoberturaPanel.tsx` 257, `CamellonBloque.tsx` 231
 y `MasterPlanPanel.tsx` 207.
 
-**La próxima es `CamellonBloque`, y es la que paga una deuda de contrato antes
-que una de idioma.** Es el tercer hijo de la pestaña de Keyline, así que
-mientras no entre queda un bloque en castellano adentro de una pestaña en
-portugués —lo mismo que la 2d-20 vino a tapar con la alcantarilla—. La
-diferencia es que sus avisos no son `Aviso` sino `AvisoCalculo`
-—`{ titulo, detalle }`—, un tipo que comparte con `lib/saludCalculo.ts`
-(2.342 palabras), `lib/hidrologiaPredio.ts`, `lib/cauceEmpastado.ts`,
-`lib/sueloEnElPapel.ts` y `EntregasDePapel.tsx`, que es fase 3. Darle a ese
-tipo el mismo tratamiento que tuvo `Aviso` resuelve el camellón **y** el texto
-de cada observación de salud del cálculo, que es el renglon de lib más grande
-que queda. Es una rebanada propia y hay que escribirla como tal, no como cola
-de una traducción.
+**La próxima es `CamellonBloque`, y la deuda de contrato ya está pagada.** Es
+el tercer hijo de la pestaña de Keyline, así que mientras no entre queda un
+bloque en castellano adentro de una pestaña en portugués —lo mismo que la
+2d-20 vino a tapar con la alcantarilla—. La 2d-22 le dio a `AvisoCalculo` el
+mismo tratamiento que tenía `Aviso`, así que lo que falta ahora es sólo idioma:
+su cáscara de 231 palabras y las 27 oraciones declaradas de `lib/camellon.ts`.
+Después de esa viene `lib/saludCalculo.ts`: 83 plantillas, 2.342 palabras y el
+renglón de lib más grande que queda, con el marco ya en portugués.
 
 **Y dos que estaban mal clasificados.** `EntregasDePapel.tsx` (537) y
 `ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así

@@ -7,6 +7,10 @@ import * as turf from '@turf/turf';
 import { recortarGrillaA, type GrillaElevacion } from '@/lib/grillaElevacion';
 import { pendienteMediaPct } from '@/lib/swales';
 import { areaPoligonoM2 } from '@/lib/dibujos';
+// En castellano a propósito: la cáscara de este bloque todavía no está
+// traducida, y un bloque con los avisos en portugués adentro de un marco en
+// castellano se lee peor que uno entero en castellano. Entra con su rebanada.
+import { avisoGuardado, textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 import {
   trazarCamellon, resumenCamellon, PASO_BBF_M,
   type EntradaCamellon, type ResultadoCamellon, type CamellonResumen, type SalidaResumen,
@@ -202,7 +206,7 @@ export function CamellonBloque({
             />
           </div>
           <p className="text-[9px] text-ink-700/55 leading-relaxed border-t border-bone-200 pt-2">
-            {resumen.banda.nota}
+            {textoDeAviso(avisoGuardado(resumen.banda.nota))}
           </p>
 
           {resumen.salidaDesague && <SalidaBloque s={resumen.salidaDesague} />}
@@ -220,7 +224,9 @@ export function CamellonBloque({
                 : a.nivel === 'ok'
                   ? <Check className="w-2.5 h-2.5 mt-[2px] shrink-0" />
                   : <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />}
-              <span><b>{a.titulo}.</b> {a.detalle}</span>
+              <span>
+                <b>{textoDeAviso(a.titulo)}.</b> {textoDeParrafo(a.detalle)}
+              </span>
             </p>
           ))}
 

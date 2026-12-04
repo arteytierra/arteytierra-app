@@ -19,6 +19,7 @@ import {
   diagnosticarMuestreo, proporcionDeMesetas, UMBRAL_MESETAS,
 } from '@/lib/elevacion/muestreo';
 import { avisosDeContexto, type AvisoCalculo } from '@/lib/hidrologiaPredio';
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 
 const COLS = 40;
 const ROWS = 40;
@@ -99,7 +100,7 @@ describe('el aviso que llega a la pantalla', () => {
     expect(a!.nivel).toBe('alerta');
     // La causa se nombra: el usuario tiene que saber que es el servicio y no su
     // predio, porque lo único que puede hacer es volver a cargar la topografía.
-    expect(a!.detalle).toContain('una cota por nodo');
+    expect(textoDeParrafo(a!.detalle)).toContain('una cota por nodo');
   });
 
   it('con el relieve interpolado no dice nada', () => {

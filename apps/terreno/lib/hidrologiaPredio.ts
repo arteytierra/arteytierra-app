@@ -25,6 +25,7 @@
 import { COBERTURAS, coefEscorrentiaAnual, escurrimientoSCS, type GrupoHidro } from './cuenca';
 import type { FuenteRelieve } from './grillaElevacion';
 import { UMBRAL_MESETAS, type MuestreoDEM } from './elevacion/muestreo';
+import type { Aviso } from './aviso';
 
 // ─── Mapeo ESA WorldCover → coberturas SCS ────────────────────────────────────
 
@@ -106,11 +107,36 @@ export function resolucionDem(
 
 export type NivelAviso = 'ok' | 'aviso' | 'alerta';
 
+/**
+ * Una observacion sobre el calculo: que falto, que se asumio y cuanto hay que
+ * creerle al numero.
+ *
+ * **El titulo y el detalle son `Aviso`, no oraciones.** El motivo es el mismo
+ * que llevo a `lib/aviso.ts` y vale el doble aca, porque estas oraciones son
+ * las que mas numeros llevan adentro: «DEM de 30 m para una cuenca de 12,4 ha»
+ * no tiene clave que buscar en el catalogo si se arma con los numeros puestos.
+ * Cada motor declara sus plantillas en una tabla con nombre y devuelve la
+ * plantilla mas los valores; la pantalla cierra la oracion con
+ * `traducirAviso`.
+ *
+ * Y el **detalle es una lista**, no una oracion: estos parrafos se armaban
+ * pegando pedazos con `+`, y hay pedazos que traen sus propios numeros
+ * —`vaciadoEntreLosDos` en `saludCalculo.ts` tiene cinco redacciones— o que
+ * los escribe otro modulo —la cautela de `sueloExpansivo.ts`, el mecanismo de
+ * una ficha—. Un `rotulos` no sirve para eso: vuelve a pasar por el traductor
+ * sin datos. Asi que cada oracion es un `Aviso` y el borde las une.
+ *
+ * El `id` **no** es la clave del catalogo y no alcanza para eso: es la
+ * categoria del aviso, se repite a proposito entre herramientas
+ * —`sin_suelo` sale igual en la cuenca y en la represa— y hay ids que
+ * cubren dos redacciones distintas segun el nivel (`vaso_permeable`). Lo que
+ * identifica la oracion es la clave de su plantilla.
+ */
 export interface AvisoCalculo {
   id:      string;
   nivel:   NivelAviso;
-  titulo:  string;
-  detalle: string;
+  titulo:  Aviso;
+  detalle: readonly Aviso[];
 }
 
 /**
@@ -159,8 +185,15 @@ export interface ContextoHidro {
   pendiente_pct?:  number | null;
   /** el área analizada se sale de la grilla cargada (subestima la cuenca) */
   fueraDeGrilla?:  boolean;
-  /** qué se está midiendo, para redactar el aviso de DEM ("una cuenca de 30 ha") */
-  objeto?:         string;
+  /**
+   * Qué se está midiendo, para redactar el aviso de DEM («DEM de 30 m para
+   * una cuenca de 12,4 ha»).
+   *
+   * Era una cadena libre y cada herramienta escribía ahí su propio castellano,
+   * que es texto de pantalla que ningún archivo declaraba. Ahora es una de
+   * tres, y las tres viven en `OBJETO`.
+   */
+  objeto?:         ObjetoMedido;
   /** cómo llegó muestreado el relieve (ver `elevacion/muestreo.ts`) */
   relieve?:        RelieveMedido | null;
 }
@@ -238,6 +271,129 @@ export interface HidrologiaPredio {
   confianza:       Confianza;
 }
 
+// ─── Las oraciones ────────────────────────────────────────────────
+
+/**
+ * Lo que mide el aviso de DEM, y cómo se nombra adentro de la oración.
+ *
+ * Es una frase nominal entera con su artículo, no un pedazo: en portugués
+ * «una cuenca» es «uma bacia» y el artículo cambia de género con el
+ * sustantivo, así que partirlo dejaría al borde eligiendo artículos, que es
+ * exactamente lo que el contrato del aviso no quiere.
+ */
+export type ObjetoMedido = 'predio' | 'cuenca' | 'espejo';
+
+const OBJETO: Record<ObjetoMedido, string> = {
+  predio: 'un predio', cuenca: 'una cuenca', espejo: 'un espejo de agua',
+};
+
+/**
+ * Las oraciones de este motor, una por línea.
+ *
+ * `dem_escalonado` tiene dos detalles y no uno con prefijo variable: el
+ * comienzo cambia según cómo llegó el relieve —una cota por nodo, o una
+ * grilla pedida más fina que la fuente— y pegar un prefijo a un cuerpo común
+ * deja dos fragmentos, que no se traducen.
+ */
+const AVISOS = {
+  sinSuelo: 'Sin datos de suelo: asumí grupo hidrológico {grupo}',
+  sinSueloDetalle: 'El grupo define cuánta lluvia infiltra. Cargá Suelo para '
+    + 'que el CN y la infiltración salgan del perfil real del predio.',
+
+  sinCobertura: 'Sin datos de cobertura: asumí pastura en estado regular',
+  sinCoberturaDetalle: 'Cargá Cobertura para que el CN se componga con el '
+    + 'bosque, pastizal y cultivo reales del predio en lugar de un valor '
+    + 'único.',
+
+  coberturaParcial: '{pct} % del predio con cobertura sin equivalencia SCS',
+  coberturaParcialDetalle: 'Ese porcentaje quedó fuera del promedio ponderado. '
+    + 'El CN sale del resto del predio.',
+
+  coberturaNeutra: 'CN compuesto por cobertura satelital',
+  coberturaNeutraDetalle: 'WorldCover no distingue el estado de manejo, así '
+    + 'que pasturas y cultivos se toman en condición regular. Si tu manejo es '
+    + 'mejor que eso, el CN real es más bajo (menos escorrentía).',
+
+  sinClima: 'Sin tormenta de diseño: asumí {mm} mm',
+  sinClimaDetalle: 'Es un número inventado, no el de tu lugar. Cargá '
+    + 'Clima → Extremos para que la lluvia salga del ajuste de Gumbel sobre '
+    + '30+ años de tu ubicación.',
+
+  extrapolado: 'T{t} extrapolado desde {anios} años de serie',
+  extrapoladoDetalle: 'Estás pidiendo una recurrencia más larga que la serie '
+    + 'disponible. El valor sale de la cola de la distribución, no de un '
+    + 'evento observado. Para dimensionar, T{t} con {anios} años es una '
+    + 'extrapolación fuerte.',
+
+  serieCorta: 'Serie climática corta ({anios} años)',
+  serieCortaDetalle: 'Gumbel se banca series cortas pero pierde precisión en '
+    + 'las recurrencias altas. Tomá el número como orden de magnitud.',
+
+  sinCalibrar: 'La tormenta no está calibrada y el dato local llueve un '
+    + '{pct} % más',
+  sinCalibrarDetalle: 'El total anual de esta serie se escaló a un '
+    + 'pluviómetro, pero la tormenta de diseño sigue saliendo de la serie '
+    + 'cruda: el escalado lineal corrige la media y no la distribución, así '
+    + 'que multiplicar el cuantil de Gumbel por el mismo factor no tendría '
+    + 'respaldo. El efecto práctico es que esta lluvia de diseño queda del '
+    + 'lado corto. Mientras no haya una serie diaria de estación, subir un '
+    + 'escalón el período de retorno es la forma barata de cubrirlo.',
+
+  sinEscurrimiento: 'Con este CN y esta lluvia, el SCS da escurrimiento cero',
+  sinEscurrimientoDetalle: 'CN {cn} sobre {mm} mm: toda la lluvia se va en '
+    + 'abstracción inicial e infiltración. Es un resultado válido (suelo '
+    + 'permeable y bien cubierto) pero no sirve para dimensionar: subí el '
+    + 'período de retorno.',
+
+  completo: 'Suelo, cobertura y clima cargados',
+  completoDetalle: 'El CN, la tormenta y el coeficiente salen de datos del '
+    + 'predio, no de supuestos.',
+
+  escalonado: 'El relieve llegó escalonado: {pct} % de los nodos repite la '
+    + 'cota de su vecino',
+  escalonadoPorNodo: 'El servicio devolvió una cota por nodo en vez del '
+    + 'ráster: cada valor es el píxel más cercano, sin interpolar. Sobre esas '
+    + 'mesetas el modelo de flujo no encuentra por dónde baja el agua, así que '
+    + 'todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, '
+    + 'keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar '
+    + 'la topografía en unos minutos: el relieve se vuelve a pedir y, si el '
+    + 'servicio responde, llega interpolado.',
+  escalonadoRepetido: 'La grilla se pidió más fina que la fuente y los valores '
+    + 'llegaron repetidos en vez de interpolados. Sobre esas mesetas el modelo '
+    + 'de flujo no encuentra por dónde baja el agua, así que todo lo que '
+    + 'dependa de escorrentías —cuenca, represa, erosión, swales, keyline— '
+    + 'puede salir vacío o muy por debajo de lo real. Volvé a cargar la '
+    + 'topografía en unos minutos: el relieve se vuelve a pedir y, si el '
+    + 'servicio responde, llega interpolado.',
+
+  demGrueso: 'DEM de {res} m para {objeto} de {area} ha',
+  demGruesoDetalle: 'Entra en unas {celdas} celdas de lado: cada celda del '
+    + 'modelo cubre {ha} ha. El resultado es orientativo — para replantear, '
+    + 'cargá un DEM propio (dron o LiDAR) en Topografía.',
+
+  demJusto: 'DEM de {res} m: resolución justa para {area} ha',
+  demJustoDetalle: 'Alcanza para ver la forma del terreno y decidir, no para '
+    + 'cotas de obra.',
+
+  pendienteAlta: 'Pendiente media {pct} %: fuera del rango de swales',
+  pendienteAltaDetalle: 'Por encima de 15 % las zanjas a nivel se vuelven '
+    + 'inestables y el talud aguas abajo falla. En esa pendiente corresponden '
+    + 'terrazas, andenes o forestación, no swales.',
+
+  pendienteBaja: 'Pendiente media {pct} %: terreno casi llano',
+  pendienteBajaDetalle: 'Con tan poca pendiente el agua no se concentra: las '
+    + 'curvas de nivel se separan muchísimo y el trazado pierde sentido. '
+    + 'Revisá si el problema es de anegamiento (drenaje) y no de escorrentía.',
+
+  fueraDeGrilla: 'La cuenca de aporte excede la grilla cargada',
+  fueraDeGrillaDetalle: 'Parte del agua que llega viene de afuera del área '
+    + 'calculada, así que el volumen está SUBESTIMADO. Ampliá la topografía '
+    + 'más allá del límite del predio.',
+} as const;
+
+/** Para el guardia de textos y para el test de idioma de este motor. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
+
 // ─── Núcleo ───────────────────────────────────────────────────────────────────
 
 const CN_POR_ID = new Map(COBERTURAS.map(c => [c.id, c]));
@@ -269,8 +425,8 @@ export function hidrologiaPredio(entrada: EntradaHidro): HidrologiaPredio {
   if (!hayS) {
     avisos.push({
       id: 'sin_suelo', nivel: 'aviso',
-      titulo: `Sin datos de suelo: asumí grupo hidrológico ${GRUPO_POR_DEFECTO}`,
-      detalle: 'El grupo define cuánta lluvia infiltra. Cargá Suelo para que el CN y la infiltración salgan del perfil real del predio.',
+      titulo: { clave: AVISOS.sinSuelo, datos: { grupo: GRUPO_POR_DEFECTO } },
+      detalle: [{ clave: AVISOS.sinSueloDetalle }],
     });
   }
 
@@ -306,22 +462,22 @@ export function hidrologiaPredio(entrada: EntradaHidro): HidrologiaPredio {
     coefAnual = coefEscorrentiaAnual(grupo, COBERTURA_POR_DEFECTO);
     avisos.push({
       id: 'sin_cobertura', nivel: 'aviso',
-      titulo: 'Sin datos de cobertura: asumí pastura en estado regular',
-      detalle: 'Cargá Cobertura para que el CN se componga con el bosque, pastizal y cultivo reales del predio en lugar de un valor único.',
+      titulo: { clave: AVISOS.sinCobertura },
+      detalle: [{ clave: AVISOS.sinCoberturaDetalle }],
     });
   }
 
   if (pctSinMapa > 5) {
     avisos.push({
       id: 'cobertura_parcial', nivel: 'aviso',
-      titulo: `${Math.round(pctSinMapa)} % del predio con cobertura sin equivalencia SCS`,
-      detalle: 'Ese porcentaje quedó fuera del promedio ponderado. El CN sale del resto del predio.',
+      titulo: { clave: AVISOS.coberturaParcial, datos: { pct: Math.round(pctSinMapa) } },
+      detalle: [{ clave: AVISOS.coberturaParcialDetalle }],
     });
   } else if (hayC) {
     avisos.push({
       id: 'cobertura_neutra', nivel: 'ok',
-      titulo: 'CN compuesto por cobertura satelital',
-      detalle: 'WorldCover no distingue el estado de manejo, así que pasturas y cultivos se toman en condición regular. Si tu manejo es mejor que eso, el CN real es más bajo (menos escorrentía).',
+      titulo: { clave: AVISOS.coberturaNeutra },
+      detalle: [{ clave: AVISOS.coberturaNeutraDetalle }],
     });
   }
 
@@ -337,22 +493,22 @@ export function hidrologiaPredio(entrada: EntradaHidro): HidrologiaPredio {
   if (!hayCl) {
     avisos.push({
       id: 'sin_clima', nivel: 'alerta',
-      titulo: `Sin tormenta de diseño: asumí ${PRECIP_POR_DEFECTO} mm`,
-      detalle: 'Es un número inventado, no el de tu lugar. Cargá Clima → Extremos para que la lluvia salga del ajuste de Gumbel sobre 30+ años de tu ubicación.',
+      titulo: { clave: AVISOS.sinClima, datos: { mm: PRECIP_POR_DEFECTO } },
+      detalle: [{ clave: AVISOS.sinClimaDetalle }],
     });
   } else {
     const anios = entrada.tormenta?.anios ?? 0;
     if (anios > 0 && T > anios) {
       avisos.push({
         id: 'T_extrapolado', nivel: 'alerta',
-        titulo: `T${T} extrapolado desde ${anios} años de serie`,
-        detalle: `Estás pidiendo una recurrencia más larga que la serie disponible. El valor sale de la cola de la distribución, no de un evento observado. Para dimensionar, T${T} con ${anios} años es una extrapolación fuerte.`,
+        titulo: { clave: AVISOS.extrapolado, datos: { t: T, anios } },
+        detalle: [{ clave: AVISOS.extrapoladoDetalle, datos: { t: T, anios } }],
       });
     } else if (anios > 0 && anios < 20) {
       avisos.push({
         id: 'serie_corta', nivel: 'aviso',
-        titulo: `Serie climática corta (${anios} años)`,
-        detalle: 'Gumbel se banca series cortas pero pierde precisión en las recurrencias altas. Tomá el número como orden de magnitud.',
+        titulo: { clave: AVISOS.serieCorta, datos: { anios } },
+        detalle: [{ clave: AVISOS.serieCortaDetalle }],
       });
     }
   }
@@ -364,14 +520,8 @@ export function hidrologiaPredio(entrada: EntradaHidro): HidrologiaPredio {
   if (hayCl && typeof fc === 'number' && Number.isFinite(fc) && fc > 1.05) {
     avisos.push({
       id: 'tormenta_sin_calibrar', nivel: 'aviso',
-      titulo: `La tormenta no está calibrada y el dato local llueve un ${Math.round((fc - 1) * 100)} % más`,
-      detalle:
-        'El total anual de esta serie se escaló a un pluviómetro, pero la tormenta de ' +
-        'diseño sigue saliendo de la serie cruda: el escalado lineal corrige la media y ' +
-        'no la distribución, así que multiplicar el cuantil de Gumbel por el mismo factor ' +
-        'no tendría respaldo. El efecto práctico es que esta lluvia de diseño queda del ' +
-        'lado corto. Mientras no haya una serie diaria de estación, subir un escalón el ' +
-        'período de retorno es la forma barata de cubrirlo.',
+      titulo: { clave: AVISOS.sinCalibrar, datos: { pct: Math.round((fc - 1) * 100) } },
+      detalle: [{ clave: AVISOS.sinCalibrarDetalle }],
     });
   }
 
@@ -382,8 +532,8 @@ export function hidrologiaPredio(entrada: EntradaHidro): HidrologiaPredio {
   if (Q <= 0.05) {
     avisos.push({
       id: 'sin_escurrimiento', nivel: 'alerta',
-      titulo: 'Con este CN y esta lluvia, el SCS da escurrimiento cero',
-      detalle: `CN ${cn} sobre ${precip} mm: toda la lluvia se va en abstracción inicial e infiltración. Es un resultado válido (suelo permeable y bien cubierto) pero no sirve para dimensionar: subí el período de retorno.`,
+      titulo: { clave: AVISOS.sinEscurrimiento },
+      detalle: [{ clave: AVISOS.sinEscurrimientoDetalle, datos: { cn, mm: precip } }],
     });
   }
 
@@ -396,8 +546,8 @@ export function hidrologiaPredio(entrada: EntradaHidro): HidrologiaPredio {
   if (confianza.nivel === 'alta') {
     avisos.unshift({
       id: 'completo', nivel: 'ok',
-      titulo: 'Suelo, cobertura y clima cargados',
-      detalle: 'El CN, la tormenta y el coeficiente salen de datos del predio, no de supuestos.',
+      titulo: { clave: AVISOS.completo },
+      detalle: [{ clave: AVISOS.completoDetalle }],
     });
   }
 
@@ -422,7 +572,7 @@ export function hidrologiaPredio(entrada: EntradaHidro): HidrologiaPredio {
 export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCalculo[]): void {
   if (!ctx) return;
 
-  const obj  = ctx.objeto ?? 'un predio';
+  const obj  = OBJETO[ctx.objeto ?? 'predio'];
 
   // El relieve llegó sin interpolar. Va primero y va como alerta porque no
   // degrada el resultado: lo vacía. Sobre una meseta el D8 no encuentra vecino
@@ -440,15 +590,10 @@ export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCa
     const porNodo = ctx.relieve?.muestreo === 'por_nodo';
     avisos.push({
       id: 'dem_escalonado', nivel: 'alerta',
-      titulo: `El relieve llegó escalonado: ${Math.round(mes * 100)} % de los nodos repite la cota de su vecino`,
-      detalle:
-        (porNodo
-          ? 'El servicio devolvió una cota por nodo en vez del ráster: cada valor es el píxel más cercano, sin interpolar. '
-          : 'La grilla se pidió más fina que la fuente y los valores llegaron repetidos en vez de interpolados. ') +
-        'Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que ' +
-        'dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por ' +
-        'debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, ' +
-        'si el servicio responde, llega interpolado.',
+      titulo: { clave: AVISOS.escalonado, datos: { pct: Math.round(mes * 100) } },
+      detalle: [{
+        clave: porNodo ? AVISOS.escalonadoPorNodo : AVISOS.escalonadoRepetido,
+      }],
     });
   }
   const res  = resolucionDem(ctx.fuenteDem ?? undefined, ctx.pasoFuenteDemM);
@@ -460,14 +605,24 @@ export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCa
     if (celdas < 12) {
       avisos.push({
         id: 'dem_grueso', nivel: 'alerta',
-        titulo: `DEM de ${res} m para ${obj} de ${area.toFixed(1)} ha`,
-        detalle: `Entra en unas ${Math.round(celdas)} celdas de lado: cada celda del modelo cubre ${Math.round(res * res / 100) / 100} ha. El resultado es orientativo — para replantear, cargá un DEM propio (dron o LiDAR) en Topografía.`,
+        titulo: {
+          clave: AVISOS.demGrueso,
+          datos: { res, area: area.toFixed(1) },
+          rotulos: { objeto: obj },
+        },
+        detalle: [{
+          clave: AVISOS.demGruesoDetalle,
+          datos: {
+            celdas: Math.round(celdas),
+            ha: Math.round(res * res / 100) / 100,
+          },
+        }],
       });
     } else if (celdas < 30) {
       avisos.push({
         id: 'dem_justo', nivel: 'aviso',
-        titulo: `DEM de ${res} m: resolución justa para ${area.toFixed(1)} ha`,
-        detalle: 'Alcanza para ver la forma del terreno y decidir, no para cotas de obra.',
+        titulo: { clave: AVISOS.demJusto, datos: { res, area: area.toFixed(1) } },
+        detalle: [{ clave: AVISOS.demJustoDetalle }],
       });
     }
   }
@@ -477,14 +632,14 @@ export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCa
     if (p > 15) {
       avisos.push({
         id: 'pendiente_alta', nivel: 'alerta',
-        titulo: `Pendiente media ${p.toFixed(1)} %: fuera del rango de swales`,
-        detalle: 'Por encima de 15 % las zanjas a nivel se vuelven inestables y el talud aguas abajo falla. En esa pendiente corresponden terrazas, andenes o forestación, no swales.',
+        titulo: { clave: AVISOS.pendienteAlta, datos: { pct: p.toFixed(1) } },
+        detalle: [{ clave: AVISOS.pendienteAltaDetalle }],
       });
     } else if (p < 1) {
       avisos.push({
         id: 'pendiente_baja', nivel: 'aviso',
-        titulo: `Pendiente media ${p.toFixed(1)} %: terreno casi llano`,
-        detalle: 'Con tan poca pendiente el agua no se concentra: las curvas de nivel se separan muchísimo y el trazado pierde sentido. Revisá si el problema es de anegamiento (drenaje) y no de escorrentía.',
+        titulo: { clave: AVISOS.pendienteBaja, datos: { pct: p.toFixed(1) } },
+        detalle: [{ clave: AVISOS.pendienteBajaDetalle }],
       });
     }
   }
@@ -492,8 +647,8 @@ export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCa
   if (ctx.fueraDeGrilla) {
     avisos.push({
       id: 'fuera_grilla', nivel: 'alerta',
-      titulo: 'La cuenca de aporte excede la grilla cargada',
-      detalle: 'Parte del agua que llega viene de afuera del área calculada, así que el volumen está SUBESTIMADO. Ampliá la topografía más allá del límite del predio.',
+      titulo: { clave: AVISOS.fueraDeGrilla },
+      detalle: [{ clave: AVISOS.fueraDeGrillaDetalle }],
     });
   }
 }

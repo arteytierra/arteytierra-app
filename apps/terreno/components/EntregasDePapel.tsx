@@ -22,6 +22,12 @@ import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { ClipboardList, PackageCheck, CalendarRange, AlertTriangle } from 'lucide-react';
 
 import { planillaDeCierre, type Planilla } from '../lib/planilla';
+// Las tres hojas de papel son fase 3 y se imprimen en un solo idioma: el
+// aviso se cierra en castellano. El nombre va aliasado porque en este archivo
+// `Aviso` ya es el recuadro de advertencia.
+import {
+  textoDeAviso as textoDeTitulo, textoDeParrafo,
+} from '../lib/aviso';
 import { PlanillaBloque } from './PlanillaBloque';
 import {
   armarLista, separacionDePostes, BASE_TEXTO, ESTADO_TEXTO, ESTADO_QUE_SIGNIFICA,
@@ -100,7 +106,7 @@ function AvisoSuelo({ aviso }: { aviso: AvisoCalculo | null }) {
   if (!aviso) return null;
   return (
     <Aviso>
-      <strong>{aviso.titulo}.</strong> {aviso.detalle}
+      <strong>{textoDeTitulo(aviso.titulo)}.</strong> {textoDeParrafo(aviso.detalle)}
     </Aviso>
   );
 }

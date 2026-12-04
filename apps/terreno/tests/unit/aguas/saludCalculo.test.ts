@@ -6,6 +6,7 @@ import {
 import { BIOMAS_REGIONALES_AUSTRALASIA } from '@/lib/biomasRegionalesAustralasia';
 import type { FlujoLaminar } from '@/lib/biomaTipos';
 import { armarConfianza, type AvisoCalculo } from '@/lib/hidrologiaPredio';
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 
 const ids = (c: { avisos: AvisoCalculo[] }) => c.avisos.map(a => a.id);
 const nivelDe = (c: { avisos: AvisoCalculo[] }, id: string) => c.avisos.find(a => a.id === id)?.nivel;
@@ -24,7 +25,10 @@ const CUENCA_OK: EntradaCuencaSalud = {
 
 describe('armarConfianza', () => {
   it('una alerta manda a confianza baja, aunque esté todo cargado', () => {
-    const c = armarConfianza([{ id: 'x', nivel: 'alerta', titulo: 't', detalle: 'd' }], { relieve: true });
+    const c = armarConfianza(
+      [{ id: 'x', nivel: 'alerta', titulo: { clave: 't' }, detalle: [{ clave: 'd' }] }],
+      { relieve: true },
+    );
     expect(c.nivel).toBe('baja');
   });
 
@@ -35,7 +39,7 @@ describe('armarConfianza', () => {
 
   it('los avisos de nivel ok no bajan el nivel: son alcance del método', () => {
     const c = armarConfianza(
-      [{ id: 'metodo', nivel: 'ok', titulo: 't', detalle: 'd' }],
+      [{ id: 'metodo', nivel: 'ok', titulo: { clave: 't' }, detalle: [{ clave: 'd' }] }],
       { relieve: true, suelo: true, clima: true },
     );
     expect(c.nivel).toBe('alta');
@@ -52,7 +56,7 @@ describe('confianzaCuenca', () => {
   it('avisa que la cuenca acotada al terreno SUBESTIMA el aporte', () => {
     const c = confianzaCuenca({ ...CUENCA_OK, expandida: false });
     expect(nivelDe(c, 'cuenca_acotada')).toBe('alerta');
-    expect(c.avisos.find(a => a.id === 'cuenca_acotada')?.detalle).toContain('SUBESTIMADA');
+    expect(textoDeParrafo(c.avisos.find(a => a.id === 'cuenca_acotada')!.detalle)).toContain('SUBESTIMADA');
     expect(c.nivel).toBe('baja');
   });
 
@@ -73,14 +77,14 @@ describe('confianzaCuenca', () => {
     expect(ids(confianzaCuenca(CUENCA_OK))).not.toContain('kirpich_rango');
     const grande = confianzaCuenca({ ...CUENCA_OK, area_ha: 400 });
     expect(nivelDe(grande, 'kirpich_rango')).toBe('aviso');
-    expect(grande.avisos.find(a => a.id === 'kirpich_rango')?.detalle).toContain('SOBREESTIMA');
+    expect(textoDeParrafo(grande.avisos.find(a => a.id === 'kirpich_rango')!.detalle)).toContain('SOBREESTIMA');
   });
 
   it('contrasta el CN elegido con el que da la cobertura satelital', () => {
     expect(ids(confianzaCuenca({ ...CUENCA_OK, cnPredio: 80 }))).not.toContain('cn_vs_satelital');
     const lejos = confianzaCuenca({ ...CUENCA_OK, cn: 90, cnPredio: 74 });
     expect(nivelDe(lejos, 'cn_vs_satelital')).toBe('aviso');
-    expect(lejos.avisos.find(a => a.id === 'cn_vs_satelital')?.detalle).toContain('MÁS');
+    expect(textoDeParrafo(lejos.avisos.find(a => a.id === 'cn_vs_satelital')!.detalle)).toContain('MÁS');
   });
 
   it('avisa el escurrimiento cero, que da un vertedero de la nada', () => {
@@ -91,7 +95,7 @@ describe('confianzaCuenca', () => {
   it('juzga el DEM contra el tamaño de la cuenca, no del predio', () => {
     const c = confianzaCuenca({ ...CUENCA_OK, area_ha: 3, fuenteDem: 'glo30' });
     expect(nivelDe(c, 'dem_grueso')).toBe('alerta');
-    expect(c.avisos.find(a => a.id === 'dem_grueso')?.titulo).toContain('una cuenca');
+    expect(textoDeAviso(c.avisos.find(a => a.id === 'dem_grueso')!.titulo)).toContain('una cuenca');
   });
 
   it('no declara la cobertura como fuente: acá se elige a mano', () => {
@@ -109,21 +113,21 @@ describe('confianzaCuenca', () => {
     const c = confianzaCuenca({ ...CUENCA_OK, duracion_min: 24.5, intensidad_mm_h: 96 });
     const a = c.avisos.find(x => x.id === 'rafaga_desagregada')!;
     expect(a.nivel).toBe('ok');
-    expect(a.titulo).toContain('24.5 min');
-    expect(a.detalle).toContain('IDF');
+    expect(textoDeAviso(a.titulo)).toContain('24.5 min');
+    expect(textoDeParrafo(a.detalle)).toContain('IDF');
     expect(c.nivel).toBe('alta');
   });
 
   it('avisa cuando la ráfaga se recortó contra el piso de duración', () => {
     const corto = confianzaCuenca({ ...CUENCA_OK, duracion_min: 10, intensidad_mm_h: 150 });
-    expect(corto.avisos.find(x => x.id === 'rafaga_desagregada')?.detalle).toContain('se recortó');
+    expect(textoDeParrafo(corto.avisos.find(x => x.id === 'rafaga_desagregada')!.detalle)).toContain('se recortó');
   });
 
   it('arriba de 200 ha avisa que tampoco corresponde el método racional', () => {
     const media = confianzaCuenca({ ...CUENCA_OK, area_ha: 120 });
-    expect(media.avisos.find(a => a.id === 'kirpich_rango')?.detalle).not.toContain('racional');
+    expect(textoDeParrafo(media.avisos.find(a => a.id === 'kirpich_rango')!.detalle)).not.toContain('racional');
     const grande = confianzaCuenca({ ...CUENCA_OK, area_ha: 900 });
-    expect(grande.avisos.find(a => a.id === 'kirpich_rango')?.detalle).toContain('racional');
+    expect(textoDeParrafo(grande.avisos.find(a => a.id === 'kirpich_rango')!.detalle)).toContain('racional');
   });
 });
 
@@ -151,14 +155,14 @@ describe('confianzaRepresa', () => {
   it('sin suelo cargado declara la infiltración como supuesto', () => {
     const c = confianzaRepresa({ ...REPRESA_OK, grupo: null, infiltracion_mm_dia: 3 });
     expect(nivelDe(c, 'sin_suelo')).toBe('aviso');
-    expect(c.avisos.find(a => a.id === 'sin_suelo')?.titulo).toContain('3 mm/día');
+    expect(textoDeAviso(c.avisos.find(a => a.id === 'sin_suelo')!.titulo)).toContain('3 mm/día');
     expect(c.fuentes.suelo).toBe(false);
   });
 
   it('avisa el área de aporte tipeada a mano, que es de donde sale todo el llenado', () => {
     const c = confianzaRepresa({ ...REPRESA_OK, cuencaCalculada: false });
     expect(nivelDe(c, 'cuenca_a_mano')).toBe('aviso');
-    expect(c.avisos.find(a => a.id === 'cuenca_a_mano')?.titulo).toContain('30 ha');
+    expect(textoDeAviso(c.avisos.find(a => a.id === 'cuenca_a_mano')!.titulo)).toContain('30 ha');
   });
 
   it('deja claro que el balance corre sobre el año promedio, no sobre el seco', () => {
@@ -170,7 +174,7 @@ describe('confianzaRepresa', () => {
   it('mide el DEM contra el espejo de agua, que es lo que se está midiendo', () => {
     const c = confianzaRepresa({ ...REPRESA_OK, fuenteDem: 'glo30' });
     expect(nivelDe(c, 'dem_grueso')).toBe('alerta');
-    expect(c.avisos.find(a => a.id === 'dem_grueso')?.titulo).toContain('un espejo de agua');
+    expect(textoDeAviso(c.avisos.find(a => a.id === 'dem_grueso')!.titulo)).toContain('un espejo de agua');
   });
 
   it('sin clima no hay balance, y lo dice', () => {
@@ -206,22 +210,22 @@ describe('confianzaErosion', () => {
   it('arrastra la nota de cobertura y explica que C es magnitud, no dibujo', () => {
     const a = confianzaErosion(EROSION_OK).avisos.find(x => x.id === 'cobertura_magnitud')!;
     expect(a.nivel).toBe('ok');
-    expect(a.detalle).toContain('pastizal medio');
-    expect(a.detalle).toContain('celda por celda');
+    expect(textoDeParrafo(a.detalle)).toContain('pastizal medio');
+    expect(textoDeParrafo(a.detalle)).toContain('celda por celda');
   });
 
   it('avisa siempre que el mapa es relativo al propio predio', () => {
     const a = confianzaErosion(EROSION_OK).avisos.find(x => x.id === 'indice_relativo')!;
     expect(a.nivel).toBe('ok');
-    expect(a.detalle).toContain('normaliza');
+    expect(textoDeParrafo(a.detalle)).toContain('normaliza');
   });
 
   it('declara que falta la erodabilidad K, y usa la textura si la tiene', () => {
     const sin = confianzaErosion(EROSION_OK).avisos.find(x => x.id === 'sin_erodabilidad')!;
-    expect(sin.detalle).not.toContain('Tu suelo es');
+    expect(textoDeParrafo(sin.detalle)).not.toContain('Tu suelo es');
     const con = confianzaErosion({ ...EROSION_OK, textura: 'franco limoso' })
       .avisos.find(x => x.id === 'sin_erodabilidad')!;
-    expect(con.detalle).toContain('franco limoso');
+    expect(textoDeParrafo(con.detalle)).toContain('franco limoso');
     expect(con.nivel).toBe('ok');   // no se arregla cargando datos: no baja el nivel
   });
 
@@ -230,15 +234,15 @@ describe('confianzaErosion', () => {
     expect(ids(c)).not.toContain('sin_erodabilidad');
     expect(nivelDe(c, 'usle_completa')).toBe('ok');
     expect(nivelDe(c, 'sin_practicas')).toBe('ok');
-    expect(c.avisos.find(a => a.id === 'usle_completa')?.detalle).toContain('900 mm');
-    expect(c.avisos.find(a => a.id === 'usle_completa')?.detalle).toContain('Franco-limoso');
+    expect(textoDeParrafo(c.avisos.find(a => a.id === 'usle_completa')!.detalle)).toContain('900 mm');
+    expect(textoDeParrafo(c.avisos.find(a => a.id === 'usle_completa')!.detalle)).toContain('Franco-limoso');
     expect(c.nivel).toBe('alta');
   });
 
   it('sin magnitud invita a cargar lo que falta para cerrarla', () => {
     const c = confianzaErosion(EROSION_OK);
     expect(ids(c)).not.toContain('usle_completa');
-    expect(c.avisos.find(a => a.id === 'sin_erodabilidad')?.detalle).toContain('t/ha/año');
+    expect(textoDeParrafo(c.avisos.find(a => a.id === 'sin_erodabilidad')!.detalle)).toContain('t/ha/año');
   });
 
   it('un DEM grueso para el tamaño del predio sí baja la confianza', () => {
@@ -288,20 +292,20 @@ describe('avisoFlujoLaminar', () => {
 
   it('y el aviso trae el mecanismo, la cita, la fuente y el límite de su alcance', () => {
     const a = avisoFlujoLaminar({ flujoLaminar: PILBARA.flujoLaminar, obra: 'swales' })!;
-    expect(a.titulo).toMatch(/zanja de infiltración a nivel/);
-    expect(a.detalle).toMatch(/no es interceptar el escurrimiento/);
-    expect(a.detalle).toMatch(/Jurrawarinna/);
-    expect(a.detalle).toMatch(/water starvation/);
-    expect(a.detalle).toMatch(/Technical Bulletin 92/);
+    expect(textoDeAviso(a.titulo)).toMatch(/zanja de infiltración a nivel/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/no es interceptar el escurrimiento/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/Jurrawarinna/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/water starvation/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/Technical Bulletin 92/);
     // El límite del alcance, que es lo que lo vuelve un aviso y no un bloqueo.
-    expect(a.detalle).toMatch(/no para cualquier punto de la ecorregión/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/no para cualquier punto de la ecorregión/);
   });
 
   it('cada obra se nombra por su nombre: el aviso no dice «la obra»', () => {
     const f = PILBARA.flujoLaminar!;
-    expect(avisoFlujoLaminar({ flujoLaminar: f, obra: 'keyline' })!.titulo).toMatch(/líneas clave/);
-    expect(avisoFlujoLaminar({ flujoLaminar: f, obra: 'camellon' })!.titulo).toMatch(/camellón/);
-    expect(avisoFlujoLaminar({ flujoLaminar: f, obra: 'curvas' })!.titulo).toMatch(/curvas de nivel/);
+    expect(textoDeAviso(avisoFlujoLaminar({ flujoLaminar: f, obra: 'keyline' })!.titulo)).toMatch(/líneas clave/);
+    expect(textoDeAviso(avisoFlujoLaminar({ flujoLaminar: f, obra: 'camellon' })!.titulo)).toMatch(/camellón/);
+    expect(textoDeAviso(avisoFlujoLaminar({ flujoLaminar: f, obra: 'curvas' })!.titulo)).toMatch(/curvas de nivel/);
   });
 
   it('una ficha que declara el mecanismo para una sola obra no avisa sobre las otras', () => {
@@ -318,7 +322,7 @@ describe('avisoFlujoLaminar', () => {
       obras: ['swales'], enCambio: null,
     };
     const a = avisoFlujoLaminar({ flujoLaminar: sinAlternativa, obra: 'swales' })!;
-    expect(a.detalle).toMatch(/montículos/);
-    expect(a.detalle).not.toMatch(/undefined|null/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/montículos/);
+    expect(textoDeParrafo(a.detalle)).not.toMatch(/undefined|null/);
   });
 });

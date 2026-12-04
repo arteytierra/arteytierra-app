@@ -16,6 +16,7 @@ import {
 } from '@/lib/keylineGeometria';
 import { coefEscorrentiaAnual } from '@/lib/cuenca';
 import type { CapaSuelo } from '@/lib/suelos';
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 
 /**
  * Esta función decide si el informe avisa que el aporte anual de la represa está
@@ -355,13 +356,13 @@ describe('el aviso que sale a pantalla, que es para lo que existe el módulo', (
     const a = confianzaRepresa({ ...REPRESA, expansivo: exp }).avisos
       .find(x => x.id === 'suelo_expansivo')!;
     expect(a.nivel).toBe('alerta');
-    expect(a.titulo).toMatch(/sobreestimado/);
+    expect(textoDeAviso(a.titulo)).toMatch(/sobreestimado/);
     // Los números medidos tienen que viajar: un aviso sin cifras no se discute.
-    expect(a.detalle).toMatch(/7 a 11 %/);
-    expect(a.detalle).toMatch(/16 a 17 %/);
-    expect(a.detalle).toMatch(/32 %/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/7 a 11 %/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/16 a 17 %/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/32 %/);
     // Y lo que hay que hacer, que no es mirar un pozo de infiltración.
-    expect(a.detalle).toMatch(/escurrimiento medido de una temporada/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/escurrimiento medido de una temporada/);
   });
 
   it('con uno inferido es aviso y no alerta', () => {
@@ -369,7 +370,7 @@ describe('el aviso que sale a pantalla, que es para lo que existe el módulo', (
     const a = confianzaRepresa({ ...REPRESA, expansivo: exp }).avisos
       .find(x => x.id === 'suelo_expansivo')!;
     expect(a.nivel).toBe('aviso');
-    expect(a.titulo).toMatch(/Puede ser/);
+    expect(textoDeAviso(a.titulo)).toMatch(/Puede ser/);
   });
 
   it('en Cuenca el aviso manda la desconfianza al lugar que le toca', () => {
@@ -383,12 +384,12 @@ describe('el aviso que sale a pantalla, que es para lo que existe el módulo', (
       expandida: true, expansivo: exp,
     }).avisos.find(x => x.id === 'suelo_expansivo')!;
     expect(a.nivel).toBe('aviso');
-    expect(a.detalle).toMatch(/este caudal pico no cambia/);
-    expect(a.detalle).toMatch(/coeficiente ANUAL/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/este caudal pico no cambia/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/coeficiente ANUAL/);
     // Y la curva entera, porque un solo número de infiltración miente.
-    expect(a.detalle).toMatch(/76 mm\/h/);
-    expect(a.detalle).toMatch(/0,21/);
-    expect(a.detalle).toMatch(/360/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/76 mm\/h/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/0,21/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/360/);
   });
 });
 
@@ -434,8 +435,8 @@ describe('el aviso en las dos herramientas que empujan a retener', () => {
     expect(avisoKeylineExpansivo({ expansivo: MEDIDO })!.nivel).toBe('alerta');
     expect(avisoKeylineExpansivo({ expansivo: POSIBLE })!.nivel).toBe('aviso');
     // El inferido nunca afirma. Es el falso positivo de Pergamino.
-    expect(avisoSwalesExpansivo({ expansivo: POSIBLE })!.titulo).toMatch(/^Puede ser/);
-    expect(avisoKeylineExpansivo({ expansivo: POSIBLE })!.titulo).toMatch(/^Puede ser/);
+    expect(textoDeAviso(avisoSwalesExpansivo({ expansivo: POSIBLE })!.titulo)).toMatch(/^Puede ser/);
+    expect(textoDeAviso(avisoKeylineExpansivo({ expansivo: POSIBLE })!.titulo)).toMatch(/^Puede ser/);
   });
 
   it('el swale: pone el vaciado entre los dos valores medidos', () => {
@@ -444,43 +445,43 @@ describe('el aviso en las dos herramientas que empujan a retener', () => {
     // porque el vaciado es inversamente proporcional al Ksat para una misma
     // sección: el Ksat es el único factor fuera del corchete de la integral.
     const a = avisoSwalesExpansivo({ expansivo: MEDIDO, ksat_mm_h: 2 })!;
-    expect(a.detalle).toMatch(/2 mm\/h/);
-    expect(a.detalle).toMatch(/38 veces más rápido/);
-    expect(a.detalle).toMatch(/9,5 veces más lento/);
-    expect(a.detalle).toMatch(/factor 360/);
-    expect(a.detalle).toMatch(/no es ninguno de los dos/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/2 mm\/h/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/38 veces más rápido/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/9,5 veces más lento/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/factor 360/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/no es ninguno de los dos/);
   });
 
   it('el swale: sin Ksat no inventa la comparación, la pide', () => {
     const a = avisoSwalesExpansivo({ expansivo: MEDIDO })!;
-    expect(a.detalle).toMatch(/factor 360/);
-    expect(a.detalle).not.toMatch(/veces más rápido/);
-    expect(a.detalle).toMatch(/Cargá el suelo/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/factor 360/);
+    expect(textoDeParrafo(a.detalle)).not.toMatch(/veces más rápido/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/Cargá el suelo/);
   });
 
   it('el swale: dice qué obra se publica y cuál es el dato que decide', () => {
     const a = avisoSwalesExpansivo({ expansivo: MEDIDO, ksat_mm_h: 1 })!;
     // El camellón del ICRISAT, con su pendiente publicada y su propósito.
-    expect(a.detalle).toMatch(/camellón/);
-    expect(a.detalle).toMatch(/0,4 y 0,8 %/);
-    expect(a.detalle).toMatch(/cauces\s+empastados|cauces empastados/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/camellón/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/0,4 y 0,8 %/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/cauces\s+empastados|cauces empastados/);
     // El límite honesto del altiplano etíope: sin exceso no hay ventaja.
-    expect(a.detalle).toMatch(/año seco del ensayo no hubo diferencia/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/año seco del ensayo no hubo diferencia/);
     // Y los años secos de Patancheru, que es cuando no hay nada que juntar.
-    expect(a.detalle).toMatch(/menos de 500 mm/);
-    expect(a.detalle).toMatch(/escurrimiento medido de una temporada/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/menos de 500 mm/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/escurrimiento medido de una temporada/);
     // La cautela del diagnóstico viaja siempre: el aviso no es una certeza.
-    expect(a.detalle).toContain(MEDIDO.cautela);
+    expect(textoDeParrafo(a.detalle)).toContain(MEDIDO.cautela);
   });
 
   it('las líneas clave: la geometría no es el problema y lo dice', () => {
     const a = avisoKeylineExpansivo({ expansivo: MEDIDO })!;
-    expect(a.detalle).toMatch(/mueve el agua con una deriva/);
-    expect(a.detalle).toMatch(/geometría no es el problema/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/mueve el agua con una deriva/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/geometría no es el problema/);
     // El piso del estándar, contra la pendiente publicada para este suelo.
-    expect(a.detalle).toMatch(/0,2 %/);
-    expect(a.detalle).toMatch(/0,4 y 0,8 %/);
-    expect(a.detalle).toMatch(/dos a cuatro veces/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/0,2 %/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/0,4 y 0,8 %/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/dos a cuatro veces/);
   });
 
   it('las líneas clave: compara el techo de la banda contra el diseño', () => {
@@ -488,38 +489,38 @@ describe('el aviso en las dos herramientas que empujan a retener', () => {
     const chato = avisoKeylineExpansivo({
       expansivo: MEDIDO, banda: { min_pct: 0.2, max_pct: 0.25 },
     })!;
-    expect(chato.detalle).toMatch(/techo de la banda es 0,25 %/);
-    expect(chato.detalle).toMatch(/1,6 %/);
-    expect(chato.detalle).toMatch(/desagüe de parcela/);
+    expect(textoDeParrafo(chato.detalle)).toMatch(/techo de la banda es 0,25 %/);
+    expect(textoDeParrafo(chato.detalle)).toMatch(/1,6 %/);
+    expect(textoDeParrafo(chato.detalle)).toMatch(/desagüe de parcela/);
 
     // Terreno de 1,2 %: el techo es 0,60 % y entra en la mitad baja.
     const justo = avisoKeylineExpansivo({
       expansivo: MEDIDO, banda: { min_pct: 0.2, max_pct: 0.6 },
     })!;
-    expect(justo.detalle).toMatch(/mitad\s+baja de la banda publicada|mitad baja/);
-    expect(justo.detalle).toMatch(/sin margen/);
+    expect(textoDeParrafo(justo.detalle)).toMatch(/mitad\s+baja de la banda publicada|mitad baja/);
+    expect(textoDeParrafo(justo.detalle)).toMatch(/sin margen/);
 
     // Terreno de 6 %: el techo es 3 % y la banda publicada entra entera.
     const sobra = avisoKeylineExpansivo({
       expansivo: MEDIDO, banda: { min_pct: 0.2, max_pct: 3 },
     })!;
-    expect(sobra.detalle).toMatch(/entra entera/);
-    expect(sobra.detalle).toMatch(/no al piso de 0,2 %/);
+    expect(textoDeParrafo(sobra.detalle)).toMatch(/entra entera/);
+    expect(textoDeParrafo(sobra.detalle)).toMatch(/no al piso de 0,2 %/);
   });
 
   it('las líneas clave: sin patrón todavía, dice qué pendiente hace falta', () => {
     const a = avisoKeylineExpansivo({ expansivo: MEDIDO, banda: null })!;
-    expect(a.detalle).toMatch(/la mitad de la pendiente del terreno/);
-    expect(a.detalle).toMatch(/1,6 %/);
-    expect(a.detalle).toMatch(/Generá el patrón/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/la mitad de la pendiente del terreno/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/1,6 %/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/Generá el patrón/);
   });
 
   it('las líneas clave: el arado va con su límite declarado', () => {
     const a = avisoKeylineExpansivo({ expansivo: MEDIDO })!;
-    expect(a.detalle).toMatch(/arado de cincel/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/arado de cincel/);
     // Esto no es una medición y el aviso lo dice, que es la mitad del valor.
-    expect(a.detalle).toMatch(/no se\s+encontraron publicados|no se encontraron publicados/);
-    expect(a.detalle).toMatch(/ni descartar/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/no se\s+encontraron publicados|no se encontraron publicados/);
+    expect(textoDeParrafo(a.detalle)).toMatch(/ni descartar/);
   });
 
   it('los dos números publicados son los de la fuente, no estimados acá', () => {

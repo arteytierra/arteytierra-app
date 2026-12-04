@@ -121,9 +121,76 @@ export function movimientoVerticalMaxCm(
   return r1((lep_pct / 100) * espesor_cm);
 }
 
-/** `Suelo expansivo` o `Puede ser suelo expansivo`, según el nivel del dato. */
-const titular = (x: SueloExpansivo) =>
-  x.nivel === 'medido' ? 'Suelo expansivo' : 'Puede ser suelo expansivo';
+/**
+ * Las oraciones de este módulo, una por línea.
+ *
+ * Los títulos están escritos los seis, y no son tres con un prefijo armado
+ * aparte y pegado adelante según el nivel del dato: «Suelo expansivo» más dos
+ * puntos más el resto es un fragmento, y un fragmento no se traduce. En otro
+ * idioma la aposición puede pedir otro orden o otro signo. Por eso la función
+ * que armaba ese prefijo ya no está.
+ */
+const AVISOS = {
+  planillaMedido: 'Suelo expansivo: la cota de un mojón no es un número fijo',
+  planillaPosible: 'Puede ser suelo expansivo: la cota de un mojón no es un '
+    + 'número fijo',
+  planillaCota: 'Esta planilla dice cuánto subir o bajar desde un mojón, y en '
+    + 'un suelo que se hincha y se contrae esa cota se mueve con el agua.',
+  planillaConLep: 'La extensibilidad lineal medida acá es de {lep} %, que '
+    + 'sobre el primer metro son del orden de {cm} cm. Es una cota superior y '
+    + 'no un pronóstico —se mide sobre un terrón sin confinar y llevado a seco '
+    + 'de estufa, y se toma el máximo del perfil—, pero da el orden de '
+    + 'magnitud.',
+  planillaSinLep: 'Cuánto se mueve se mide con la extensibilidad lineal del '
+    + 'perfil, que acá no está medida: el diagnóstico salió de la actividad de '
+    + 'la arcilla.',
+  planillaDetalle: 'Replantear en seco y construir en húmedo no dan la misma '
+    + 'cota. Dos consecuencias para la hoja: anotar en qué estado estaba el '
+    + 'suelo el día que se llenó, y renivelar el mojón de referencia al '
+    + 'empezar cada tramo en vez de arrastrar la cota del primero. Y una para '
+    + 'la estaca: en seco la superficie está partida por grietas cada {min} a '
+    + '{max} cm y los prismas que quedan entre ellas están sueltos, así que '
+    + 'una estaca clavada junto a una grieta no marca nada.',
+
+  materialesMedido: 'Suelo expansivo: esta lista no cotiza la obra que este '
+    + 'suelo pide',
+  materialesPosible: 'Puede ser suelo expansivo: esta lista no cotiza la obra '
+    + 'que este suelo pide',
+  materialesDetalle: 'Dos cosas que la lista no sabe. La primera: el diseño '
+    + 'publicado para un suelo expansivo —camellón ancho con el surco a '
+    + 'pendiente, desagües de parcela y cauces empastados— no tiene acá ningún '
+    + 'renglón, porque lo que se cotiza es la obra que el proyecto dibujó. Si '
+    + 'esa obra cambia, la lista cambia entera, y el detalle está en «Análisis '
+    + 'de suelo». La segunda, antes de comprar para mover tierra: sobre '
+    + 'vertisoles de Etiopía central las obras físicas de conservación dieron '
+    + 'resultados «no muy significativos» para mucha mano de obra, y la '
+    + 'recomendación publicada fue correr el énfasis al manejo agronómico '
+    + '—materia orgánica, fajas de pasto, cultivo en callejones— antes que a '
+    + 'excavar. En este suelo conviene mirar dos veces el renglón de '
+    + 'movimiento de suelo y una vez más el de semilla de cobertura.',
+
+  etapasMedido: 'Suelo expansivo: acá los dos modos de equivocarse cuestan '
+    + 'caro',
+  etapasPosible: 'Puede ser suelo expansivo: acá los dos modos de equivocarse '
+    + 'cuestan caro',
+  etapasDetalle: 'En un suelo común, llegar con el suelo demasiado seco se '
+    + 'arregla mojando por aspersión. Acá no: el agua se mete por las grietas '
+    + 'y moja las capas hondas dejando la superficie seca, y para mojar de '
+    + 'verdad un perfil agrietado hace falta una cantidad grande de lluvia. Y '
+    + 'seco, este suelo es imposible de arar con tracción animal y puede ser '
+    + 'difícil hasta con maquinaria pesada. Del otro lado, mojado es plástico '
+    + 'y pegajoso, y la estructura de la superficie se destruye al pisarla: el '
+    + 'laboreo sólo es posible dentro de un rango de humedad angosto. Entonces '
+    + 'la ventana no es una banda ancha con los costados peores, es angosta de '
+    + 'los dos lados, y el mes bueno es el hombro de la temporada: en el '
+    + 'altiplano etíope se ara con las lluvias cortas del arranque, cuando la '
+    + 'trabajabilidad es razonable, y no en el centro de la seca ni en el de '
+    + 'la lluvia. Si el calendario de abajo deja un solo mes verde, en este '
+    + 'suelo ese mes es más corto de lo que parece.',
+} as const;
+
+/** Para el guardia de textos y para el test de idioma de este motor. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
 
 const nivelDe = (x: SueloExpansivo): AvisoCalculo['nivel'] =>
   x.nivel === 'medido' ? 'alerta' : 'aviso';
@@ -140,28 +207,26 @@ export function avisoPlanillaExpansivo(e: EntradaPapelSuelo): AvisoCalculo | nul
   const x = e.expansivo;
   if (!x) return null;
   const mov = movimientoVerticalMaxCm(x.lep_pct);
-  const medida = mov !== null
-    ? `La extensibilidad lineal medida acá es de ${coma(r1(x.lep_pct ?? 0))} %, que `
-      + `sobre el primer metro son del orden de ${coma(mov)} cm. Es una cota `
-      + 'superior y no un pronóstico —se mide sobre un terrón sin confinar y '
-      + 'llevado a seco de estufa, y se toma el máximo del perfil—, pero da el '
-      + 'orden de magnitud. '
-    : 'Cuánto se mueve se mide con la extensibilidad lineal del perfil, que acá '
-      + 'no está medida: el diagnóstico salió de la actividad de la arcilla. ';
+  const medido = x.nivel === 'medido';
   return {
     id: 'suelo_expansivo_planilla',
     nivel: nivelDe(x),
-    titulo: `${titular(x)}: la cota de un mojón no es un número fijo`,
-    detalle:
-      'Esta planilla dice cuánto subir o bajar desde un mojón, y en un suelo '
-      + 'que se hincha y se contrae esa cota se mueve con el agua. ' + medida
-      + 'Replantear en seco y construir en húmedo no dan la misma cota. Dos '
-      + 'consecuencias para la hoja: anotar en qué estado estaba el suelo el '
-      + 'día que se llenó, y renivelar el mojón de referencia al empezar cada '
-      + 'tramo en vez de arrastrar la cota del primero. Y una para la estaca: '
-      + `en seco la superficie está partida por grietas cada ${GRIETA_SEP_MIN_CM} `
-      + `a ${GRIETA_SEP_MAX_CM} cm y los prismas que quedan entre ellas están `
-      + 'sueltos, así que una estaca clavada junto a una grieta no marca nada.',
+    titulo: {
+      clave: medido ? AVISOS.planillaMedido : AVISOS.planillaPosible,
+    },
+    detalle: [
+      { clave: AVISOS.planillaCota },
+      mov !== null
+        ? {
+          clave: AVISOS.planillaConLep,
+          datos: { lep: coma(r1(x.lep_pct ?? 0)), cm: coma(mov) },
+        }
+        : { clave: AVISOS.planillaSinLep },
+      {
+        clave: AVISOS.planillaDetalle,
+        datos: { min: GRIETA_SEP_MIN_CM, max: GRIETA_SEP_MAX_CM },
+      },
+    ],
   };
 }
 
@@ -179,20 +244,12 @@ export function avisoMaterialesExpansivo(e: EntradaPapelSuelo): AvisoCalculo | n
   return {
     id: 'suelo_expansivo_materiales',
     nivel: nivelDe(x),
-    titulo: `${titular(x)}: esta lista no cotiza la obra que este suelo pide`,
-    detalle:
-      'Dos cosas que la lista no sabe. La primera: el diseño publicado para un '
-      + 'suelo expansivo —camellón ancho con el surco a pendiente, desagües de '
-      + 'parcela y cauces empastados— no tiene acá ningún renglón, porque lo '
-      + 'que se cotiza es la obra que el proyecto dibujó. Si esa obra cambia, '
-      + 'la lista cambia entera, y el detalle está en «Análisis de suelo». La '
-      + 'segunda, antes de comprar para mover tierra: sobre vertisoles de '
-      + 'Etiopía central las obras físicas de conservación dieron resultados '
-      + '«no muy significativos» para mucha mano de obra, y la recomendación '
-      + 'publicada fue correr el énfasis al manejo agronómico —materia '
-      + 'orgánica, fajas de pasto, cultivo en callejones— antes que a excavar. '
-      + 'En este suelo conviene mirar dos veces el renglón de movimiento de '
-      + 'suelo y una vez más el de semilla de cobertura.',
+    titulo: {
+      clave: x.nivel === 'medido'
+        ? AVISOS.materialesMedido
+        : AVISOS.materialesPosible,
+    },
+    detalle: [{ clave: AVISOS.materialesDetalle }],
   };
 }
 
@@ -211,21 +268,9 @@ export function avisoEtapasExpansivo(e: EntradaPapelSuelo): AvisoCalculo | null 
   return {
     id: 'suelo_expansivo_etapas',
     nivel: nivelDe(x),
-    titulo: `${titular(x)}: acá los dos modos de equivocarse cuestan caro`,
-    detalle:
-      'En un suelo común, llegar con el suelo demasiado seco se arregla '
-      + 'mojando por aspersión. Acá no: el agua se mete por las grietas y moja '
-      + 'las capas hondas dejando la superficie seca, y para mojar de verdad un '
-      + 'perfil agrietado hace falta una cantidad grande de lluvia. Y seco, '
-      + 'este suelo es imposible de arar con tracción animal y puede ser '
-      + 'difícil hasta con maquinaria pesada. Del otro lado, mojado es plástico '
-      + 'y pegajoso, y la estructura de la superficie se destruye al pisarla: '
-      + 'el laboreo sólo es posible dentro de un rango de humedad angosto. '
-      + 'Entonces la ventana no es una banda ancha con los costados peores, es '
-      + 'angosta de los dos lados, y el mes bueno es el hombro de la '
-      + 'temporada: en el altiplano etíope se ara con las lluvias cortas del '
-      + 'arranque, cuando la trabajabilidad es razonable, y no en el centro de '
-      + 'la seca ni en el de la lluvia. Si el calendario de abajo deja un solo '
-      + 'mes verde, en este suelo ese mes es más corto de lo que parece.',
+    titulo: {
+      clave: x.nivel === 'medido' ? AVISOS.etapasMedido : AVISOS.etapasPosible,
+    },
+    detalle: [{ clave: AVISOS.etapasDetalle }],
   };
 }

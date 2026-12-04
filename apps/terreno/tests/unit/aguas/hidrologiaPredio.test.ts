@@ -4,6 +4,7 @@ import {
   type EntradaHidro,
 } from '@/lib/hidrologiaPredio';
 import { escurrimientoSCS } from '@/lib/cuenca';
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 
 /** Serie de tormentas con forma realista (crece con T), 40 años de registro. */
 const TORMENTA = {
@@ -113,8 +114,8 @@ describe('hidrologiaPredio · tormenta y coeficiente', () => {
     });
     const aviso = h.confianza.avisos.find(a => a.id === 'tormenta_sin_calibrar');
     expect(aviso).toBeDefined();
-    expect(aviso!.titulo).toContain('30 %');
-    expect(aviso!.detalle).toContain('lado corto');
+    expect(textoDeAviso(aviso!.titulo)).toContain('30 %');
+    expect(textoDeParrafo(aviso!.detalle)).toContain('lado corto');
   });
 
   it('no avisa cuando la calibración fue para abajo: ahí la tormenta es prudente', () => {
@@ -165,7 +166,7 @@ describe('hidrologiaPredio · avisos de contexto', () => {
     const h = hidrologiaPredio({ ...COMPLETO, contexto: { fuenteDem: 'glo30', area_ha: 4 } });
     const a = h.confianza.avisos.find(x => x.id === 'dem_grueso');
     expect(a?.nivel).toBe('alerta');
-    expect(a?.titulo).toContain('30 m');
+    expect(textoDeAviso(a!.titulo)).toContain('30 m');
   });
 
   it('no molesta cuando el DEM alcanza sobradamente', () => {
@@ -184,7 +185,7 @@ describe('hidrologiaPredio · avisos de contexto', () => {
 
   it('avisa cuando la cuenca de aporte se sale de la grilla', () => {
     const h = hidrologiaPredio({ ...COMPLETO, contexto: { fueraDeGrilla: true } });
-    expect(h.confianza.avisos.find(a => a.id === 'fuera_grilla')?.detalle).toContain('SUBESTIMADO');
+    expect(textoDeParrafo(h.confianza.avisos.find(a => a.id === 'fuera_grilla')!.detalle)).toContain('SUBESTIMADO');
   });
 
   it('conoce la resolución de cada fuente de relieve', () => {

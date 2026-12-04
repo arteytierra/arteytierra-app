@@ -306,7 +306,7 @@
 import { traductor, type Catalogo, type Traductor } from '@arteytierra/i18n/catalogo';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import { pt } from './pt';
-import { UNION_DE_LISTA } from '../aviso';
+import { UNION_DE_LISTA, UNION_DE_ORACIONES } from '../aviso';
 
 export const CATALOGOS: Partial<Record<Locale, Catalogo>> = { pt };
 
@@ -341,6 +341,20 @@ export interface AvisoTraducible {
  * en la pantalla y otra en el test, un error en la de la pantalla no lo acusa
  * nadie.
  */
+/**
+ * Cierra un párrafo: varias oraciones enteras, cada una con su plantilla.
+ *
+ * Lo necesitó `AvisoCalculo` (2d-22), cuyo `detalle` no es una oración sino un
+ * párrafo que antes se armaba pegando pedazos con `+`. Cada elemento se
+ * traduce solo —tiene sujeto y punto final— y unir es lo único que queda
+ * del lado del idioma.
+ */
+export function traducirParrafo(
+  t: Traductor, as: readonly AvisoTraducible[],
+): string {
+  return as.map(a => traducirAviso(t, a)).join(UNION_DE_ORACIONES);
+}
+
 export function traducirAviso(t: Traductor, a: AvisoTraducible): string {
   const rotulos: Record<string, string> = {};
   for (const [k, v] of Object.entries(a.rotulos ?? {})) {

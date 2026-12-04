@@ -159,6 +159,7 @@ import {
 } from './cauceEmpastado';
 import type { GrupoHidro } from './cuenca';
 import type { AvisoCalculo } from './hidrologiaPredio';
+import type { Aviso } from './aviso';
 
 /** Metros por grado de latitud, igual que en `lib/keyline.ts`. */
 const R = 111_320;
@@ -255,6 +256,35 @@ export const PENDIENTE_MIN_PARA_BANDA_COMPLETA_PCT =
 
 // ─── La banda de grado del surco ─────────────────────────────────────────────
 
+/**
+ * Las tres redacciones de la nota de la banda, una por línea.
+ *
+ * Están acá y no en `AVISOS` porque la nota no es un aviso: es el resultado de
+ * `bandaCamellon`, viaja adentro del proyecto y la imprime el bloque por su
+ * cuenta. Pero es la misma clase de oración y por eso tiene el mismo
+ * tratamiento: sin esto, la clave se armaba con cinco números adentro y no
+ * existía en ningún archivo, así que el catálogo no podía tenerla nunca.
+ */
+const NOTAS = {
+  vacia: 'Con {pend} % de pendiente el camellón publicado no se puede trazar. '
+    + 'El surco tiene que correr al {bandaMin} a {bandaMax} %, y el techo de '
+    + 'cualquier surco es la mitad de la pendiente del terreno: acá eso da '
+    + '{techo} %, por debajo del piso. Hacen falta {paraElPiso} % de pendiente '
+    + 'para que el piso sea alcanzable y {paraLaBanda} % para la banda entera. '
+    + 'Y es el caso frecuente del suelo que motiva el camellón: los vertisoles '
+    + 'se forman sobre pendientes suaves, en general de menos del 3 %, en '
+    + 'llanuras y pisos de valle. Un surco sin pendiente suficiente no drena: '
+    + 'encharca, que es exactamente la falla del sistema tradicional etiope.',
+  recortada: 'El surco se traza al {grado} % y no al {construido} % '
+    + 'construido por el ICRISAT: con {pend} % de pendiente de terreno el '
+    + 'techo del estándar —la mitad— deja la banda en {min} a {max} %. La '
+    + 'banda publicada es {bandaMin} a {bandaMax} %.',
+  entera: 'El surco se traza al {grado} %, que es el grado del trazado que el '
+    + 'ICRISAT construyó en 1975 y seguía en pie. La banda publicada es '
+    + '{bandaMin} a {bandaMax} % y acá entra completa: con {pend} % de '
+    + 'pendiente de terreno, el techo del estándar no la recorta.',
+} as const;
+
 export interface BandaCamellon {
   /** Grado mínimo del surco (%). */
   min_pct: number;
@@ -269,7 +299,7 @@ export interface BandaCamellon {
   /** La banda del NRCS de la que sale el techo. */
   nrcs: BandaDeriva;
   fuentes: string[];
-  nota: string;
+  nota: Aviso;
 }
 
 /**
@@ -300,22 +330,38 @@ export function bandaCamellon(p: {
     : r2(Math.min(max_pct, Math.max(min_pct, GRADO_CONSTRUIDO_PCT)));
   const recortada = !vacia && grado_pct !== GRADO_CONSTRUIDO_PCT;
 
-  const banda = `${coma(BBF_SURCO_MIN_PCT)} a ${coma(BBF_SURCO_MAX_PCT)} %`;
-  const nota = vacia
-    ? `Con ${coma(r1(pend))} % de pendiente el camellón publicado no se puede trazar. El surco tiene que `
-      + `correr al ${banda}, y el techo de cualquier surco es la mitad de la pendiente del terreno: acá eso `
-      + `da ${coma(r2(nrcs.max_pct))} %, por debajo del piso. Hacen falta ${coma(PENDIENTE_MIN_PARA_GRADO_PCT)} % `
-      + `de pendiente para que el piso sea alcanzable y ${coma(PENDIENTE_MIN_PARA_BANDA_COMPLETA_PCT)} % para la `
-      + 'banda entera. Y es el caso frecuente del suelo que motiva el camellón: los vertisoles se forman sobre '
-      + 'pendientes suaves, en general de menos del 3 %, en llanuras y pisos de valle. Un surco sin pendiente '
-      + 'suficiente no drena: encharca, que es exactamente la falla del sistema tradicional etiope.'
+  // Los dos extremos de la banda publicada viajan en `datos` y no pegados en
+  // la oración: son los mismos dos números en las tres redacciones.
+  const publicada = {
+    bandaMin: coma(BBF_SURCO_MIN_PCT), bandaMax: coma(BBF_SURCO_MAX_PCT),
+  };
+  const nota: Aviso = vacia
+    ? {
+      clave: NOTAS.vacia,
+      datos: {
+        ...publicada,
+        pend: coma(r1(pend)),
+        techo: coma(r2(nrcs.max_pct)),
+        paraElPiso: coma(PENDIENTE_MIN_PARA_GRADO_PCT),
+        paraLaBanda: coma(PENDIENTE_MIN_PARA_BANDA_COMPLETA_PCT),
+      },
+    }
     : recortada
-      ? `El surco se traza al ${coma(grado_pct!)} % y no al ${coma(GRADO_CONSTRUIDO_PCT)} % construido por el `
-        + `ICRISAT: con ${coma(r1(pend))} % de pendiente de terreno el techo del estándar —la mitad— deja la banda `
-        + `en ${coma(min_pct)} a ${coma(r2(max_pct))} %. La banda publicada es ${banda}.`
-      : `El surco se traza al ${coma(grado_pct!)} %, que es el grado del trazado que el ICRISAT construyó en 1975 `
-        + `y seguía en pie. La banda publicada es ${banda} y acá entra completa: con ${coma(r1(pend))} % de `
-        + 'pendiente de terreno, el techo del estándar no la recorta.';
+      ? {
+        clave: NOTAS.recortada,
+        datos: {
+          ...publicada,
+          grado: coma(grado_pct!),
+          construido: coma(GRADO_CONSTRUIDO_PCT),
+          pend: coma(r1(pend)),
+          min: coma(min_pct),
+          max: coma(r2(max_pct)),
+        },
+      }
+      : {
+        clave: NOTAS.entera,
+        datos: { ...publicada, grado: coma(grado_pct!), pend: coma(r1(pend)) },
+      };
 
   return {
     min_pct: r2(min_pct), max_pct: r2(max_pct), vacia, grado_pct, recortada, nrcs,
@@ -950,6 +996,97 @@ export interface ResultadoCamellon {
  * pendiente, la lluvia y el suelo alcanzan para saber si el camellón es la obra
  * que corresponde, y esa pregunta se contesta antes de dibujar.
  */
+/**
+ * Lo que puede faltar para dimensionar una salida, cada cosa con su nombre.
+ *
+ * Son rótulos y viajan sueltos: la oración los pide como lista y unir una
+ * lista es una decisión de idioma, así que la une el borde. Ver `lib/aviso.ts`.
+ */
+const FALTA = {
+  lamina: 'la lámina de la tormenta de 10 años y 24 h',
+  grupo: 'el grupo hidrológico del suelo, para el número de curva',
+  textura: 'la clase textural del suelo del cauce',
+} as const;
+
+/** Las oraciones de los avisos de este motor, una por línea. */
+const AVISOS = {
+  bandaVacia: 'Acá el camellón publicado no se puede trazar',
+  bandaRecortada: 'El grado del surco sale recortado por la pendiente',
+
+  pendienteAlta: 'Más de {max} % de pendiente',
+  pendienteAltaDetalle: 'El camellón se desarrolló para suelos que «seldom '
+    + 'occur on slopes greater than {max}%», y acá la pendiente media es de '
+    + '{pct} %. No es que el surco no drene: drena de más, y el elemento que '
+    + 'gobierna pasa a ser el cauce empastado que recibe la descarga, que este '
+    + 'módulo ubica pero no dimensiona.',
+
+  lluviaInsuficiente: 'Menos de {umbral} mm al año',
+  lluviaInsuficienteDetalle: 'El camellón es la obra de la zona de lluvia '
+    + 'asegurada, y el límite publicado está «approximately at {umbral} mm»: '
+    + 'acá llueven {mm} mm. Por debajo de ese límite el camellón se recomendó '
+    + '«with limited success», y la razón es la misma que midieron en el '
+    + 'altiplano etíope: la ventaja del surco aparece cuando hay exceso que '
+    + 'drenar, y en el año seco del ensayo no hubo diferencia contra el '
+    + 'laboreo tradicional «due to limited waterlogging». El surco cuesta '
+    + 'igual.',
+
+  sinSueloExpansivo: 'Este suelo no es el que motiva el camellón',
+  sinSueloExpansivoDetalle: 'El camellón ancho con surco a pendiente se '
+    + 'desarrolló para vertisoles, y el diagnóstico de suelo expansivo acá dio '
+    + 'negativo. La geometría se traza igual —es un drenaje superficial y '
+    + 'sirve en cualquier suelo de infiltración lenta—, pero los números '
+    + 'publicados que la sostienen son de vertisol.',
+
+  sinGuia: 'No se pudo trazar la línea guía',
+  sinGuiaDetalle: 'El modelo de elevación no alcanzó para resolver una línea '
+    + 'al grado pedido dentro del área: o no hay dato, o el relieve es plano '
+    + 'en la escala del modelo.',
+
+  guiaSinPendiente: 'Hay tramos más suaves que el grado pedido',
+  guiaSinPendienteDetalle: 'En {suaves} de los {pasos} pasos del trazado el '
+    + 'terreno es más suave que el {pedido} % que pide el surco, así que ahí '
+    + 'la línea baja por la máxima pendiente y no al grado: el grado medido de '
+    + 'la guía es {medido} %. No es un error del trazado, es el terreno, y el '
+    + 'surco en esos tramos va a drenar menos de lo que el diseño supone.',
+
+  salidasSinSeccion: 'El desagüe y el cauce están trazados, pero sin sección',
+  salidasFalta: 'Para decir cuánto miden falta {falta}. Por dónde van ya está '
+    + 'resuelto; el ancho y la profundidad salen del pico de la tormenta de '
+    + 'diseño y del esfuerzo que el suelo aguanta, y sin esos datos un ancho '
+    + 'sería inventado.',
+  salidasSinPico: 'El pico de la tormenta no alcanza para dimensionar una '
+    + 'sección en este trazo: o el recorrido no tiene pendiente, o el área de '
+    + 'aporte es despreciable.',
+
+  cauceDimensionado: 'El cauce de salida pide {ancho} m de ancho y {profundo} '
+    + 'm de profundidad',
+  cauceDimensionadoDetalle: 'Es la sección mínima para el pico de {caudal} '
+    + 'm³/s de la tormenta de 10 años y 24 h, con el tapiz más pobre que se '
+    + 'espera decidiendo el ancho. Mueve del orden de {suelo} m³ de suelo por '
+    + 'cada metro de cauce. El detalle, los avisos de rango y las dos '
+    + 'condiciones de estabilidad salen con la sección.',
+
+  sinSalida: 'El surco no termina en una salida',
+  sinSalidaDetalle: 'El desagüe trazado desde el final de los camellones no '
+    + 'llega a un cauce dentro del área. Es exactamente la falla documentada '
+    + 'del sistema tradicional: «no outside drainage is constructed to take '
+    + 'the field water», y entonces el agua se queda en el surco. El camellón '
+    + 'sin desagüe de parcela y cauce de salida no es una obra de drenaje: es '
+    + 'una pileta alargada.',
+
+  gradoSeReplantea: 'El grado se replantea con nivel, no sale del modelo',
+  gradoSeReplanteaDetalle: 'Un surco al {grado} % baja {cm} cm cada {paso} m, '
+    + 'y ningún modelo de elevación de los que usa la app tiene esa exactitud '
+    + 'vertical. Esta geometría da la dirección, el trazado, el ancho de la '
+    + 'unidad y dónde va el desagüe; la cota de cada estaca se fija con nivel '
+    + 'en el campo. Es el mismo límite que la planilla de replanteo.',
+} as const;
+
+/** Para el guardia de textos y para el test de idioma de este motor. */
+export const AVISOS_DECLARADOS: readonly string[] = [
+  ...Object.values(AVISOS), ...Object.values(FALTA), ...Object.values(NOTAS),
+];
+
 export function avisosCamellon(e: EntradaCamellon, banda: BandaCamellon): AvisoCalculo[] {
   const avisos: AvisoCalculo[] = [];
   const pend = Number.isFinite(e.pendienteTerreno_pct) ? e.pendienteTerreno_pct : 0;
@@ -957,25 +1094,28 @@ export function avisosCamellon(e: EntradaCamellon, banda: BandaCamellon): AvisoC
   if (banda.vacia) {
     avisos.push({
       id: 'camellon_banda_vacia', nivel: 'alerta',
-      titulo: 'Acá el camellón publicado no se puede trazar',
-      detalle: banda.nota,
+      titulo: { clave: AVISOS.bandaVacia },
+      detalle: [banda.nota],
     });
   } else if (banda.recortada) {
     avisos.push({
       id: 'camellon_banda_recortada', nivel: 'aviso',
-      titulo: 'El grado del surco sale recortado por la pendiente',
-      detalle: banda.nota,
+      titulo: { clave: AVISOS.bandaRecortada },
+      detalle: [banda.nota],
     });
   }
 
   if (pend > PENDIENTE_VERTISOL_MAX_PCT) {
     avisos.push({
       id: 'camellon_pendiente_alta', nivel: 'aviso',
-      titulo: `Más de ${PENDIENTE_VERTISOL_MAX_PCT} % de pendiente`,
-      detalle: `El camellón se desarrolló para suelos que «seldom occur on slopes greater than `
-        + `${PENDIENTE_VERTISOL_MAX_PCT}%», y acá la pendiente media es de ${coma(r1(pend))} %. No es que el surco `
-        + 'no drene: drena de más, y el elemento que gobierna pasa a ser el cauce empastado que recibe la '
-        + 'descarga, que este módulo ubica pero no dimensiona.',
+      titulo: {
+        clave: AVISOS.pendienteAlta,
+        datos: { max: PENDIENTE_VERTISOL_MAX_PCT },
+      },
+      detalle: [{
+        clave: AVISOS.pendienteAltaDetalle,
+        datos: { max: PENDIENTE_VERTISOL_MAX_PCT, pct: coma(r1(pend)) },
+      }],
     });
   }
 
@@ -983,22 +1123,25 @@ export function avisosCamellon(e: EntradaCamellon, banda: BandaCamellon): AvisoC
       && e.lluviaAnual_mm < LLUVIA_ASEGURADA_MM) {
     avisos.push({
       id: 'camellon_lluvia_insuficiente', nivel: 'aviso',
-      titulo: `Menos de ${LLUVIA_ASEGURADA_MM} mm al año`,
-      detalle: `El camellón es la obra de la zona de lluvia asegurada, y el límite publicado está «approximately `
-        + `at ${LLUVIA_ASEGURADA_MM} mm»: acá llueven ${Math.round(e.lluviaAnual_mm)} mm. Por debajo de ese límite `
-        + 'el camellón se recomendó «with limited success», y la razón es la misma que midieron en el altiplano '
-        + 'etíope: la ventaja del surco aparece cuando hay exceso que drenar, y en el año seco del ensayo no hubo '
-        + 'diferencia contra el laboreo tradicional «due to limited waterlogging». El surco cuesta igual.',
+      titulo: {
+        clave: AVISOS.lluviaInsuficiente,
+        datos: { umbral: LLUVIA_ASEGURADA_MM },
+      },
+      detalle: [{
+        clave: AVISOS.lluviaInsuficienteDetalle,
+        datos: {
+          umbral: LLUVIA_ASEGURADA_MM,
+          mm: Math.round(e.lluviaAnual_mm),
+        },
+      }],
     });
   }
 
   if (e.sueloExpansivo === false) {
     avisos.push({
       id: 'camellon_sin_suelo_expansivo', nivel: 'aviso',
-      titulo: 'Este suelo no es el que motiva el camellón',
-      detalle: 'El camellón ancho con surco a pendiente se desarrolló para vertisoles, y el diagnóstico de suelo '
-        + 'expansivo acá dio negativo. La geometría se traza igual —es un drenaje superficial y sirve en cualquier '
-        + 'suelo de infiltración lenta—, pero los números publicados que la sostienen son de vertisol.',
+      titulo: { clave: AVISOS.sinSueloExpansivo },
+      detalle: [{ clave: AVISOS.sinSueloExpansivoDetalle }],
     });
   }
 
@@ -1083,9 +1226,8 @@ export function trazarCamellon(
   if (!guia) {
     avisos.push({
       id: 'camellon_sin_guia', nivel: 'alerta',
-      titulo: 'No se pudo trazar la línea guía',
-      detalle: 'El modelo de elevación no alcanzó para resolver una línea al grado pedido dentro del área: '
-        + 'o no hay dato, o el relieve es plano en la escala del modelo.',
+      titulo: { clave: AVISOS.sinGuia },
+      detalle: [{ clave: AVISOS.sinGuiaDetalle }],
     });
     return { ...vacio, avisos };
   }
@@ -1105,12 +1247,16 @@ export function trazarCamellon(
   if (guia.pasosSinPendiente > 0) {
     avisos.push({
       id: 'camellon_guia_sin_pendiente', nivel: 'aviso',
-      titulo: 'Hay tramos más suaves que el grado pedido',
-      detalle: `En ${guia.pasosSinPendiente} de los ${guia.pasos} pasos del trazado el terreno es más suave que `
-        + `el ${coma(guia.grado_pedido_pct)} % que pide el surco, así que ahí la línea baja por la máxima `
-        + `pendiente y no al grado: el grado medido de la guía es ${coma(guia.grado_medido_pct)} %. No es un `
-        + 'error del trazado, es el terreno, y el surco en esos tramos va a drenar menos de lo que el diseño '
-        + 'supone.',
+      titulo: { clave: AVISOS.guiaSinPendiente },
+      detalle: [{
+        clave: AVISOS.guiaSinPendienteDetalle,
+        datos: {
+          suaves: guia.pasosSinPendiente,
+          pasos: guia.pasos,
+          pedido: coma(guia.grado_pedido_pct),
+          medido: coma(guia.grado_medido_pct),
+        },
+      }],
     });
   }
 
@@ -1154,19 +1300,17 @@ export function trazarCamellon(
 
   if (salidaDesague == null && salidaCauce == null) {
     const falta: string[] = [];
-    if (e.lluvia10a24h_mm == null) falta.push('la lámina de la tormenta de 10 años y 24 h');
-    if (cn == null) falta.push('el grupo hidrológico del suelo, para el número de curva');
-    if (erod == null) falta.push('la clase textural del suelo del cauce');
+    if (e.lluvia10a24h_mm == null) falta.push(FALTA.lamina);
+    if (cn == null) falta.push(FALTA.grupo);
+    if (erod == null) falta.push(FALTA.textura);
     avisos.push({
       id: 'camellon_salidas_sin_seccion',
       nivel: 'aviso',
-      titulo: 'El desagüe y el cauce están trazados, pero sin sección',
-      detalle: falta.length > 0
-        ? `Para decir cuánto miden falta ${falta.join(', ')}. Por dónde van ya está resuelto; `
-          + 'el ancho y la profundidad salen del pico de la tormenta de diseño y del esfuerzo '
-          + 'que el suelo aguanta, y sin esos datos un ancho sería inventado.'
-        : 'El pico de la tormenta no alcanza para dimensionar una sección en este trazo: '
-          + 'o el recorrido no tiene pendiente, o el área de aporte es despreciable.',
+      titulo: { clave: AVISOS.salidasSinSeccion },
+      detalle: [falta.length > 0
+        // La lista va suelta y la une el borde: unir es del lado del idioma.
+        ? { clave: AVISOS.salidasFalta, rotulos: { falta } }
+        : { clave: AVISOS.salidasSinPico }],
     });
   }
 
@@ -1175,13 +1319,20 @@ export function trazarCamellon(
     avisos.push({
       id: 'camellon_cauce_dimensionado',
       nivel: 'ok',
-      titulo: `El cauce de salida pide ${coma(sc.anchoTotal_m)} m de ancho`
-        + ` y ${coma(sc.profundidadTotal_m)} m de profundidad`,
-      detalle: `Es la sección mínima para el pico de ${coma(salidaCauce.caudal.caudal_m3s)} m³/s de la `
-        + `tormenta de 10 años y 24 h, con el tapiz más pobre que se espera decidiendo el ancho. `
-        + `Mueve del orden de ${coma(sc.areaExcavacion_m2)} m³ de suelo por cada metro de cauce. `
-        + 'El detalle, los avisos de rango y las dos condiciones de estabilidad salen con la '
-        + 'sección.',
+      titulo: {
+        clave: AVISOS.cauceDimensionado,
+        datos: {
+          ancho: coma(sc.anchoTotal_m),
+          profundo: coma(sc.profundidadTotal_m),
+        },
+      },
+      detalle: [{
+        clave: AVISOS.cauceDimensionadoDetalle,
+        datos: {
+          caudal: coma(salidaCauce.caudal.caudal_m3s),
+          suelo: coma(sc.areaExcavacion_m2),
+        },
+      }],
     });
     // Los avisos de la sección viajan con ella y los muestra quien la dibuja;
     // acá sólo se eleva el que cambia la decisión de hacer la obra.
@@ -1193,24 +1344,24 @@ export function trazarCamellon(
   if (desague == null || (cauce != null && desague.acumulacion < cauce.acumulacion * 0.1)) {
     avisos.push({
       id: 'camellon_sin_salida', nivel: 'alerta',
-      titulo: 'El surco no termina en una salida',
-      detalle: 'El desagüe trazado desde el final de los camellones no llega a un cauce dentro del área. Es '
-        + 'exactamente la falla documentada del sistema tradicional: «no outside drainage is constructed to take '
-        + 'the field water», y entonces el agua se queda en el surco. El camellón sin desagüe de parcela y cauce '
-        + 'de salida no es una obra de drenaje: es una pileta alargada.',
+      titulo: { clave: AVISOS.sinSalida },
+      detalle: [{ clave: AVISOS.sinSalidaDetalle }],
     });
   }
 
   avisos.push({
     id: 'camellon_grado_se_replantea', nivel: 'aviso',
-    titulo: 'El grado se replantea con nivel, no sale del modelo',
-    // Identidad de unidades: un grado en % por metros da directamente
-    // centímetros, porque el 1 % de 1 m es 1 cm.
-    detalle: `Un surco al ${coma(guia.grado_pedido_pct)} % baja `
-      + `${coma(r1(guia.grado_pedido_pct * PASO_BBF_M))} cm cada ${coma(PASO_BBF_M)} m, y ningún `
-      + 'modelo de elevación de los que usa la app tiene esa exactitud vertical. Esta geometría da la dirección, '
-      + 'el trazado, el ancho de la unidad y dónde va el desagüe; la cota de cada estaca se fija con nivel en el '
-      + 'campo. Es el mismo límite que la planilla de replanteo.',
+    titulo: { clave: AVISOS.gradoSeReplantea },
+    detalle: [{
+      clave: AVISOS.gradoSeReplanteaDetalle,
+      // Identidad de unidades: un grado en % por metros da directamente
+      // centímetros, porque el 1 % de 1 m es 1 cm.
+      datos: {
+        grado: coma(guia.grado_pedido_pct),
+        cm: coma(r1(guia.grado_pedido_pct * PASO_BBF_M)),
+        paso: coma(PASO_BBF_M),
+      },
+    }],
   });
 
   return {
@@ -1282,7 +1433,7 @@ export interface CamellonResumen {
   paso_m:             number;
   /** Grado al que se traza el surco (%), o `null` si la banda salió vacía. */
   grado_pct:          number | null;
-  banda:              { min_pct: number; max_pct: number; vacia: boolean; nota: string };
+  banda:              { min_pct: number; max_pct: number; vacia: boolean; nota: Aviso | string };
   guia:               { largo_m: number; grado_medido_pct: number; corte: CorteGuia } | null;
   anchoUnidad_m:      number | null;
   camellones:         number | null;

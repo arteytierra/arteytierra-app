@@ -71,6 +71,19 @@ export interface Aviso {
 export const UNION_DE_LISTA = ', ';
 
 /**
+ * Con qué se unen las oraciones de un párrafo. Acá y en el borde, el mismo.
+ *
+ * Un párrafo de varias oraciones no es lo mismo que una oración partida, y la
+ * diferencia es la que hace que esto no contradiga el encabezado: cada
+ * elemento es una oración **entera**, con sujeto y punto final, así que se
+ * puede traducir sola. Lo pidió `AvisoCalculo` en la 2d-22, donde un detalle
+ * se armaba pegando cuatro pedazos —uno con sus propios números, dos de
+ * otros módulos— y ninguno podía ser un rótulo, porque un rótulo vuelve a
+ * pasar por el traductor **sin datos**.
+ */
+export const UNION_DE_ORACIONES = ' ';
+
+/**
  * El aviso en castellano, que es lo que la pantalla imprimía antes.
  *
  * Existe por dos motivos y los dos importan. Uno: las pantallas que todavía no
@@ -105,6 +118,11 @@ export function avisosGuardados(
 ): Aviso[] {
   if (x == null) return [];
   return (Array.isArray(x) ? x : [x as Aviso | string]).map(avisoGuardado);
+}
+
+/** El párrafo en castellano, para las pantallas que todavía hablan uno solo. */
+export function textoDeParrafo(as: readonly Aviso[]): string {
+  return as.map(textoDeAviso).join(UNION_DE_ORACIONES);
 }
 
 export function textoDeAviso(a: Aviso): string {

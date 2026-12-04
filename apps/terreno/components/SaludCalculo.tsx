@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ShieldCheck, TriangleAlert, OctagonAlert, ChevronDown } from 'lucide-react';
 import type { Confianza, FuenteDato, NivelAviso } from '@/lib/hidrologiaPredio';
 import { useTextos } from '@/lib/contextoIdioma';
+import { traducirAviso, traducirParrafo } from '@/lib/textos';
 
 /**
  * Salud del cálculo (H2).
@@ -24,10 +25,12 @@ import { useTextos } from '@/lib/contextoIdioma';
  *
  * **Lo que traduce y lo que no.** El marco es de acá y está en el catálogo: el
  * nivel de confianza, los casilleros de fuente, el recuento de observaciones.
- * El texto de cada aviso —`a.titulo`, `a.detalle`— lo escribe
- * `lib/saludCalculo.ts`, que son 2.342 palabras y una rebanada propia: hasta
- * entonces el bloque se lee con el título traducido y los avisos en
- * castellano.
+ * El texto de cada aviso lo escribe `lib/saludCalculo.ts`, y desde la 2d-22 no
+ * llega como una oración terminada sino como `Aviso`: un título y un párrafo
+ * de plantillas con sus valores, que se cierran acá con `traducirAviso` y
+ * `traducirParrafo`. Así que este bloque ya no decide nada sobre el idioma de
+ * los avisos: los imprime en el que haya. Que salgan en portugués depende de
+ * que el catálogo tenga esas oraciones, que es la rebanada siguiente.
  */
 
 interface EstiloNivel {
@@ -98,8 +101,8 @@ export function SaludCalculo({ confianza, titulo = 'Salud del cálculo' }: {
                 <li key={a.id} className="flex gap-1.5">
                   <I className={`w-3 h-3 shrink-0 mt-[2px] ${color}`} />
                   <div className="min-w-0">
-                    <p className="text-[10px] font-semibold text-ink-900 leading-snug">{a.titulo}</p>
-                    <p className="text-[9px] text-ink-700/65 leading-snug mt-0.5">{a.detalle}</p>
+                    <p className="text-[10px] font-semibold text-ink-900 leading-snug">{traducirAviso(t, a.titulo)}</p>
+                    <p className="text-[9px] text-ink-700/65 leading-snug mt-0.5">{traducirParrafo(t, a.detalle)}</p>
                   </div>
                 </li>
               );

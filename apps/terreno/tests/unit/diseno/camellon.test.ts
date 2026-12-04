@@ -10,6 +10,7 @@ import {
 } from '@/lib/camellon';
 import type { EntradaCamellon } from '@/lib/camellon';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
+import { textoDeAviso } from '@/lib/aviso';
 
 /**
  * Un plano inclinado exacto: la cota depende sólo de la latitud, así que el
@@ -98,7 +99,7 @@ describe('bandaCamellon', () => {
     const b = bandaCamellon({ pendienteTerreno_pct: 0.7, grupoHidro: 'D' });
     expect(b.vacia).toBe(true);
     expect(b.grado_pct).toBeNull();
-    expect(b.nota).toContain('no se puede trazar');
+    expect(textoDeAviso(b.nota)).toContain('no se puede trazar');
   });
 
   it('el umbral es exactamente el piso publicado sobre la fraccion del estandar', () => {

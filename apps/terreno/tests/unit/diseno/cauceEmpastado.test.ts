@@ -15,6 +15,7 @@ import {
 } from '@/lib/cauceEmpastado';
 import { CLASES_USDA } from '@/lib/textura';
 import { PIE_M } from '@/lib/represaDiseno';
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 
 const pie = (m: number) => m / PIE_M;
 
@@ -593,7 +594,7 @@ describe('cauce empastado · los avisos', () => {
     const aviso = chato?.avisos.find(a => a.id === 'cauce_pendiente_fuera_de_rango');
     expect(aviso).toBeTruthy();
     expect(aviso!.nivel).toBe('aviso');
-    expect(aviso!.detalle).toContain('camellón');
+    expect(textoDeParrafo(aviso!.detalle)).toContain('camellón');
   });
 
   it('avisa cuando la orilla queda más empinada de lo que se puede cortar', () => {
@@ -608,8 +609,14 @@ describe('cauce empastado · los avisos', () => {
     for (const a of dimensionarCauce({ ...BASE, pendiente_pct: 14 })!.avisos) {
       expect(a.id).toMatch(/^cauce_/);
       expect(['ok', 'aviso', 'alerta']).toContain(a.nivel);
-      expect(a.titulo.length).toBeGreaterThan(10);
-      expect(a.detalle.length).toBeGreaterThan(40);
+      // Desde la 2d-22 el título y el detalle son plantillas con sus valores,
+      // así que lo que se mide es la oración cerrada y no la cadena cruda: una
+      // plantilla sin su dato pasaría igual el largo y saldría con la marca a
+      // la vista.
+      expect(textoDeAviso(a.titulo).length).toBeGreaterThan(10);
+      expect(textoDeParrafo(a.detalle).length).toBeGreaterThan(40);
+      expect(textoDeAviso(a.titulo)).not.toMatch(/[{}]/);
+      expect(textoDeParrafo(a.detalle)).not.toMatch(/[{}]/);
     }
   });
 });

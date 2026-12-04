@@ -5,6 +5,7 @@ import {
   GRIETA_SEP_MIN_CM, GRIETA_SEP_MAX_CM,
 } from '@/lib/sueloEnElPapel';
 import type { SueloExpansivo } from '@/lib/sueloExpansivo';
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 
 /**
  * Sólo se leen `nivel` y `lep_pct`: el resto del diagnóstico lo imprime la
@@ -41,8 +42,8 @@ describe('el suelo en las tres entregas de papel', () => {
       const p = fn({ expansivo: expansivo('posible') });
       expect(m?.nivel).toBe('alerta');
       expect(p?.nivel).toBe('aviso');
-      expect(m?.titulo).toMatch(/^Suelo expansivo: /);
-      expect(p?.titulo).toMatch(/^Puede ser suelo expansivo: /);
+      expect(textoDeAviso(m!.titulo)).toMatch(/^Suelo expansivo: /);
+      expect(textoDeAviso(p!.titulo)).toMatch(/^Puede ser suelo expansivo: /);
     });
 
     it('los tres ids son distintos y estables', () => {
@@ -80,54 +81,54 @@ describe('el suelo en las tres entregas de papel', () => {
   describe('la planilla', () => {
     it('da el orden de magnitud y lo declara cota superior', () => {
       const a = avisoPlanillaExpansivo({ expansivo: expansivo('medido') })!;
-      expect(a.titulo).toContain('la cota de un mojón no es un número fijo');
-      expect(a.detalle).toContain('extensibilidad lineal medida acá es de 9,3 %');
-      expect(a.detalle).toContain('del orden de 9,3 cm');
-      expect(a.detalle).toContain('cota superior y no un pronóstico');
+      expect(textoDeAviso(a.titulo)).toContain('la cota de un mojón no es un número fijo');
+      expect(textoDeParrafo(a.detalle)).toContain('extensibilidad lineal medida acá es de 9,3 %');
+      expect(textoDeParrafo(a.detalle)).toContain('del orden de 9,3 cm');
+      expect(textoDeParrafo(a.detalle)).toContain('cota superior y no un pronóstico');
     });
 
     it('sin LEP lo dice en vez de callarse', () => {
       const a = avisoPlanillaExpansivo({ expansivo: expansivo('posible', null) })!;
-      expect(a.detalle).toContain('no está medida');
-      expect(a.detalle).not.toContain('del orden de');
+      expect(textoDeParrafo(a.detalle)).toContain('no está medida');
+      expect(textoDeParrafo(a.detalle)).not.toContain('del orden de');
     });
 
     it('manda renivelar el mojón y avisa de la grieta', () => {
       const a = avisoPlanillaExpansivo({ expansivo: expansivo('medido') })!;
-      expect(a.detalle).toContain('renivelar el mojón de referencia al empezar cada tramo');
-      expect(a.detalle).toContain(`grietas cada ${GRIETA_SEP_MIN_CM} a ${GRIETA_SEP_MAX_CM} cm`);
+      expect(textoDeParrafo(a.detalle)).toContain('renivelar el mojón de referencia al empezar cada tramo');
+      expect(textoDeParrafo(a.detalle)).toContain(`grietas cada ${GRIETA_SEP_MIN_CM} a ${GRIETA_SEP_MAX_CM} cm`);
     });
   });
 
   describe('la lista de materiales', () => {
     it('declara que no cotiza el camellón ni sus cauces', () => {
       const a = avisoMaterialesExpansivo({ expansivo: expansivo('medido') })!;
-      expect(a.detalle).toContain('desagües de parcela y cauces empastados');
-      expect(a.detalle).toContain('no tiene acá ningún renglón');
-      expect(a.detalle).toContain('«Análisis de suelo»');
+      expect(textoDeParrafo(a.detalle)).toContain('desagües de parcela y cauces empastados');
+      expect(textoDeParrafo(a.detalle)).toContain('no tiene acá ningún renglón');
+      expect(textoDeParrafo(a.detalle)).toContain('«Análisis de suelo»');
     });
 
     it('trae la recomendación publicada que va contra excavar', () => {
       const a = avisoMaterialesExpansivo({ expansivo: expansivo('medido') })!;
-      expect(a.detalle).toContain('«no muy significativos»');
-      expect(a.detalle).toContain('manejo agronómico');
+      expect(textoDeParrafo(a.detalle)).toContain('«no muy significativos»');
+      expect(textoDeParrafo(a.detalle)).toContain('manejo agronómico');
     });
   });
 
   describe('el plan por etapas', () => {
     it('desarma la mitad falsa de la asimetría en vez de repetirla', () => {
       const a = avisoEtapasExpansivo({ expansivo: expansivo('medido') })!;
-      expect(a.detalle).toMatch(/mojando por aspersión\. Acá no:/);
-      expect(a.detalle).toContain('el agua se mete por las grietas');
-      expect(a.detalle).toContain('dejando la superficie seca');
+      expect(textoDeParrafo(a.detalle)).toMatch(/mojando por aspersión\. Acá no:/);
+      expect(textoDeParrafo(a.detalle)).toContain('el agua se mete por las grietas');
+      expect(textoDeParrafo(a.detalle)).toContain('dejando la superficie seca');
     });
 
     it('dice que la ventana es angosta de los dos lados', () => {
       const a = avisoEtapasExpansivo({ expansivo: expansivo('medido') })!;
-      expect(a.detalle).toContain('rango de humedad angosto');
-      expect(a.detalle).toContain('angosta de los dos lados');
-      expect(a.detalle).toContain('el mes bueno es el hombro de la temporada');
-      expect(a.detalle).not.toContain('banda de meses buenos');
+      expect(textoDeParrafo(a.detalle)).toContain('rango de humedad angosto');
+      expect(textoDeParrafo(a.detalle)).toContain('angosta de los dos lados');
+      expect(textoDeParrafo(a.detalle)).toContain('el mes bueno es el hombro de la temporada');
+      expect(textoDeParrafo(a.detalle)).not.toContain('banda de meses buenos');
     });
   });
 });
