@@ -28,6 +28,10 @@ import {
 import { bandaDeriva, resumirPatron, type TramoPatron } from '@/lib/keylineGeometria';
 import { generarPatronCultivo } from '@/lib/keyline';
 import { grillaMetrica, puntoMetrico } from '../topografia/_grilla';
+import { textoDeAviso, type Aviso } from '@/lib/aviso';
+
+/** La prosa del motor son plantillas: acá se la lee en castellano. */
+const dicen = (as: readonly Aviso[]) => as.map(textoDeAviso).join(' ');
 
 /** Un plano de pendiente `s` que baja hacia el rumbo `θ` (grados desde el este). */
 function plano(s: number, theta_deg: number) {
@@ -241,7 +245,7 @@ describe('el veredicto fila por fila', () => {
     expect(v.peor).toBe(2);
     expect(v.filasFuera).toBe(1);
     expect(v.fuentes[0]).toBe(FUENTE_TARBOTON);
-    expect(leerValidacion(v)).toContain('junta el agua adentro del surco');
+    expect(dicen(leerValidacion(v))).toContain('juntan el agua adentro del surco');
   });
 
   it('SIN UNA SOLA FILA MEDIBLE NO INVENTA UN VEREDICTO: DEVUELVE NULL', () => {
@@ -255,7 +259,7 @@ describe('el veredicto fila por fila', () => {
     const banda = bandaDeriva({ pendienteTerreno_pct: 10, grupoHidro: null });
     const v = validarPatron({ lineas: [surcoRecto(g, 150, 0, 300)], banda }, g, { resolucion_m: 2, paso_m: 10 })!;
     expect(v.filas[0]!.veredicto).toBe('no_medible');
-    expect(v.filas[0]!.motivo).toContain('no del terreno');
+    expect(textoDeAviso(v.filas[0]!.motivo)).toContain('no del terreno');
     expect(v.largoParaElPiso_m).toBeNull();   // sin grupo C/D no hay piso publicado
   });
 
@@ -265,7 +269,7 @@ describe('el veredicto fila por fila', () => {
     expect(banda.min_pct).toBe(0.2);
     const v = validarPatron({ lineas: [surcoRecto(g, 150, 0, 300)], banda }, g, { resolucion_m: 2, paso_m: 10 })!;
     expect(v.largoParaElPiso_m).toBe(1000);
-    expect(v.advertencias.join(' ')).toContain('1000 m de surco');
+    expect(dicen(v.advertencias)).toContain('1000 m de surco');
   });
 
   it('LA TRAZA DESDE LA SALIDA VA Y MIRA DÓNDE TERMINA EL AGUA, EN VEZ DE SUPONERLO', () => {
@@ -321,13 +325,13 @@ describe('generarPatronCultivo validado', () => {
     expect(fila.desnivel_m).toBeLessThan(patron.validacion!.resolucion_m);
     expect(fila.veredicto).toBe('no_medible');
     expect(patron.validacion!.conteo.no_medible).toBe(patron.lineas.length);
-    expect(patron.validacion!.advertencias.join(' ')).toContain('por debajo de lo que este modelo distingue');
+    expect(dicen(patron.validacion!.advertencias)).toContain('por debajo de lo que este modelo distingue');
   });
 
   it('y el piso de 0,2 % en suelo C pide un kilómetro de surco que esta parcela no tiene', () => {
     expect(patron.banda.min_pct).toBe(0.2);
     expect(patron.validacion!.largoParaElPiso_m).toBe(1000);
-    expect(patron.validacion!.advertencias.join(' ')).toContain('1000 m de surco');
+    expect(dicen(patron.validacion!.advertencias)).toContain('1000 m de surco');
   });
 
   it('EN ESTE VALLE D8 SE DESVÍA 10° DE PROMEDIO Y ROZA SU MÁXIMO TEÓRICO', () => {

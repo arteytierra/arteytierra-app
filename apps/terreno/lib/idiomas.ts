@@ -104,8 +104,9 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  * **181** en la 2d-6, **210** en la 2d-8, **222** en la 2d-9, **247** en la
  * 2d-11, **269** en la 2d-12, **276** en la 2d-13, **285** en la 2d-14,
  * **296** en la 2d-15, **309** en la 2d-17, **327** en la 2d-18, **335** en
- * la 2d-19 y **343 kB** en la 2d-20 (351.680 bytes, `chunks/3252-*.js`), y lo baja
- * todo el que abre `/mapa`, en castellano también. Partirlo por idioma dejó de ser una idea para más adelante, y la
+ * la 2d-19, **343** en la 2d-20 y **371 kB** en la 2d-21 (379.459 bytes,
+ * `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, en castellano
+ * también. Partirlo por idioma dejó de ser una idea para más adelante, y la
  * 2d-4 encontró una forma más barata que hacer `textos()` asíncrona: que un
  * componente de servidor le pase al proveedor el único catálogo que hace
  * falta como prop.
@@ -118,9 +119,12 @@ import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
  * publicados de la represa, la zonificación guiada, la bioconstrucción, las
  * zanjas de infiltración, los criterios de obra, las exclusiones del
  * emplazamiento, la red de servicios —con su cálculo hidráulico— y el
- * análisis de suelo —los números, la textura, el perfil y la roca de abajo—
- * y la cuenca de aporte —con el CN, el caudal de pico, el vertedero y la
- * alcantarilla del cruce— en portugués, y los otros análisis en castellano.
+ * análisis de suelo —los números, la textura, el perfil y la roca de abajo—,
+ * la cuenca de aporte —con el CN, el caudal de pico, el vertedero y la
+ * alcantarilla del cruce— y la pestaña de Keyline —el keypoint, el patrón de
+ * surcos y la validación surco por surco, menos el bloque del camellón, que
+ * espera que `AvisoCalculo` tenga el tratamiento que tuvo `Aviso`— en
+ * portugués, y los otros análisis en castellano.
  *
  * Los textos legales —`/terminos`, `/privacidad`, `/arrepentimiento`— **no se
  * traducen y no es un olvido**: son el contrato bajo la ley argentina

@@ -32,6 +32,7 @@ import { calcularAptitud, agruparAptitud, COLORES_APTITUD } from '../lib/aptitud
 import { calcularSwales, diagnosticarSwales } from '../lib/swales';
 import { separacionVerticalZanjas } from '../lib/criterios';
 import { analizarKeyline } from '../lib/keyline';
+import { textoDeAviso } from '../lib/aviso';
 import { buscarSitiosRepresa } from '../lib/cuencaHidro';
 import * as turf from '@turf/turf';
 // El predio y sus constantes viven en un solo lugar: los comparte con
@@ -165,7 +166,7 @@ async function main() {
   // keypoint y las guías salen del relieve y de nada más.
   const kl = analizarKeyline(grilla);
   console.log(kl
-    ? `keyline    keypoint en ${kl.keypoint.lat.toFixed(5)}, ${kl.keypoint.lng.toFixed(5)} · ${kl.guias.length} guías · ${kl.nota.slice(0, 70)}`
+    ? `keyline    keypoint en ${kl.keypoint.lat.toFixed(5)}, ${kl.keypoint.lng.toFixed(5)} · ${kl.guias.length} guías · ${textoDeAviso(kl.nota).slice(0, 70)}`
     : 'keyline    el relieve no define un keypoint acá');
 
   // Retención. `buscarSitiosRepresa` recorre los cauces, prueba muros a varias

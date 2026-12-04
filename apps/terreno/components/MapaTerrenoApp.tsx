@@ -129,6 +129,7 @@ import { EscenariosPanel, type EscenarioMeta } from './EscenariosPanel';
 import { BLOQUES, GRUPOS_BLOQUE, type BloqueDef } from '@/lib/bloques';
 import { ELEMENTOS, GRUPOS_ELEMENTO, type ElementoPreset } from '@/lib/elementos';
 import type { ResultadoKeyline } from '@/lib/keyline';
+import { textoDeAviso } from '@/lib/aviso';
 import { Modal, type ModalState } from './Modal';
 import { estaDibujando, agregarVertice, quitarUltimoVertice, tieneVertices, etiquetaModo, NOMBRE_HERRAMIENTA, type ModoMapa, type HerramientaDibujo } from '@/lib/mapa/modoMapa';
 import { cerrarDibujo, motivoNoCierra, faltanVertices, tipoBaseDe, cierraSola, rectanguloDesdeEsquinas, VERTICES_MINIMOS } from '@/lib/mapa/cerrarDibujo';
@@ -2127,7 +2128,7 @@ export function MapaTerrenoApp({
         capaId: CAPA_KEYLINE,
       })),
     ]);
-    setPines(prev => [...prev, { id: crypto.randomUUID(), lat: res.keypoint.lat, lng: res.keypoint.lng, nombre: `Keypoint ${res.keypoint.elevation.toFixed(0)} m`, color: '#5E35B1', icono: '📍', notas: res.nota }]);
+    setPines(prev => [...prev, { id: crypto.randomUUID(), lat: res.keypoint.lat, lng: res.keypoint.lng, nombre: `Keypoint ${res.keypoint.elevation.toFixed(0)} m`, color: '#5E35B1', icono: '📍', notas: textoDeAviso(res.nota) }]);
   }, []);
 
   /** Salida para el caso puntual en que una guía sí vaya a ser un camino. */

@@ -1461,9 +1461,87 @@ aparte y se declaró; acá va adentro de la oración y se interpola.
 El catálogo portugués quedó en **2.571 entradas, 375 kB** (383.605 bytes), y el
 chunk de cliente que lo lleva en **343 kB** (351.680 bytes).
 
-#### 2d-21 · Lo que falta de la fase 2
+#### 2d-21 · La pestaña de Keyline · **hecho**
 
-**15.265 palabras en 91 archivos.** Es el trabajo que hace que prender la
+El keypoint, el patrón de surcos y la validación surco por surco: el panel
+(`KeylinePanel`) y el bloque que valida el patrón (`ValidacionPatronBloque`),
+que es su hijo. **112 entradas:** las de las dos pantallas más las 37
+plantillas de los tres motores.
+
+**Es la rebanada que más prosa de motor movió: tres módulos a la vez.**
+`lib/keylineGeometria.ts` (14 oraciones), `lib/keyline.ts` (3) y
+`lib/validacionPatron.ts` (20) devolvían criterios ya escritos, con los
+números adentro y, en dos casos, con un ternario en el medio de la oración.
+Las 37 viven ahora en una tabla `AVISOS` por módulo y vuelven como
+`{ clave, datos }`; la pantalla las cierra con `traducirAviso`. Dos cosas no
+se pudieron resolver interpolando y hubo que **reescribir la oración**: el
+encharcamiento decía «baja hacia un punto» o «baja hacia 3 puntos» con un
+ternario adentro, y son dos plantillas; y la lectura de la validación era una
+lista de cláusulas pegadas con `partes.join(', ')`, que no existe en ningún
+archivo y por lo tanto no tiene clave que buscar —ahora son cuatro oraciones
+enteras, cada una con su sujeto, porque en otro idioma la concordancia cae en
+otro lugar de la frase.
+
+**Y apareció algo que ninguna rebanada anterior había tenido: un resultado que
+se guarda.** `ResultadoPatron` viaja adentro de `panel_inputs` del proyecto,
+así que los proyectos hechos antes de hoy tienen **prosa castellana terminada**
+donde el tipo nuevo declara una plantilla. No se tocó el contrato —los motores
+siguen devolviendo `Aviso` y nada más— ni se recalculó el patrón de nadie:
+`lib/aviso.ts` ganó `avisoGuardado`/`avisosGuardados`, que toleran el string
+viejo, y la coerción vive **sólo en el borde**, en el panel que imprime. Es la
+misma regla que el resto: mostrar lo que hay, no rellenar.
+
+**Tres trampas de traducción, las tres de vocabulario de método.** La
+«vertiente» de Yeomans —el valle por el que el agua baja concentrada— es en
+portugués **o vale**, no «vertente», que significa ladera: traducirla literal
+habría dado vuelta el método entero, porque el patrón saca el agua *del* eje
+del valle y la reparte *en* la ladera. La «fila» de surcos es **fileira**, no
+«fila», que es una cola de gente. Y el «estándar» del NRCS es **padrão
+normativo**. El resto del vocabulario de obra: surco → sulco, directriz →
+diretriz, laboreo en contorno → cultivo em contorno, ladera → encosta, lomo →
+crista, replanteo → locação, mojones → marcos.
+
+`tests/unit/diseno/keylineIdioma.test.ts` (ocho pruebas) cierra el ciclo, y
+dejó escrita una cosa que vale para las próximas: **las seis oraciones del
+veredicto por fila no se alcanzan con un relieve sintético cualquiera.** Sobre
+la cuña del test de geometría las seis caen en «no medible», porque un surco de
+90 m sobre un modelo que resuelve 2 m de desnivel no dice si sube o baja —que
+es exactamente lo que el módulo vino a avisar en vez de imprimir un número que
+el dato no sostiene—. Para alcanzarlas hay que declararle al motor un modelo
+fino (`resolucion_m`, que existe para el relieve medido con dron) y darle a
+cada veredicto el relieve que lo produce: una rampa al 0,4 %, otra al 0,1 %, un
+valle con una olla y otro con dos. Con eso la lista de excepciones del test
+quedó **vacía**: las 37 plantillas salen de una rama que el test corre de
+verdad.
+
+**Lo que queda declarado como deuda, y no es de esta rebanada.**
+`CamellonBloque.tsx` (231) es el tercer hijo de la pestaña y no entró acá por
+un motivo de contrato: sus avisos no son `Aviso` sino `AvisoCalculo`
+—`{ titulo, detalle }`—, que comparten `lib/saludCalculo.ts`,
+`lib/hidrologiaPredio.ts`, `lib/cauceEmpastado.ts`, `lib/sueloEnElPapel.ts` y
+`EntregasDePapel.tsx`. Cambiar ese tipo es una rebanada propia y cruza la
+fase 3; meterla de cola acá habría convertido una traducción en una
+refactorización de cinco módulos. Mientras tanto el camellón queda en
+castellano adentro de una pestaña en portugués —el agujero que la 2d-20 vino a
+tapar—, con la diferencia de que la bandera sigue apagada y no hay pantalla
+servida donde se vea. Y `headland().nota` de `lib/keylineGeometria.ts` sigue
+siendo prosa: ninguna pantalla la imprime, así que el guardia no la exige.
+
+**Una inconsistencia que este trabajo destapó y no tocó.** En la misma oración
+de la banda de deriva convive un «0,2 %» escrito a mano con un «0.2 %» que
+sale de `toFixed`, porque el piso y el techo se interpolan sin pasar por el
+formateador con locale. Es la deuda de fase 1 —376 llamadas a `formatearNumero`
+sin `locale`— y cambiarla mueve un número impreso, así que espera a Jonatan:
+no hay staging. El test de idioma fija la oración **tal como se imprime**, con
+el punto, para que el día que se arregle el test lo diga en vez de dejarlo
+pasar.
+
+El catálogo portugués quedó en **2.683 entradas, 403 kB** (412.776 bytes), y el
+chunk de cliente que lo lleva en **371 kB** (379.459 bytes).
+
+#### 2d-22 · Lo que falta de la fase 2
+
+**14.364 palabras en 89 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1479,13 +1557,23 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`KeylinePanel.tsx` 466, `CortinasPanel.tsx` 436,
-`ValidacionPatronBloque.tsx` 435, `SombraGanadoBloque.tsx` 368,
-`CalendarioPanel.tsx` 334 y `MangueraVentosasBloque.tsx` 306. La próxima es
-la pestaña de Keyline entera, porque `ValidacionPatronBloque` y
-`CamellonBloque` (231) son hijos de `KeylinePanel` y traducir el padre sin los
-hijos deja lo que dejó la 2d-19 con la alcantarilla: un bloque en castellano
-adentro de una pestaña en portugués.
+`CortinasPanel.tsx` 436, `SombraGanadoBloque.tsx` 368,
+`CalendarioPanel.tsx` 334, `MangueraVentosasBloque.tsx` 306,
+`app/arrepentimiento` 295, `CoberturaPanel.tsx` 257, `CamellonBloque.tsx` 231
+y `MasterPlanPanel.tsx` 207.
+
+**La próxima es `CamellonBloque`, y es la que paga una deuda de contrato antes
+que una de idioma.** Es el tercer hijo de la pestaña de Keyline, así que
+mientras no entre queda un bloque en castellano adentro de una pestaña en
+portugués —lo mismo que la 2d-20 vino a tapar con la alcantarilla—. La
+diferencia es que sus avisos no son `Aviso` sino `AvisoCalculo`
+—`{ titulo, detalle }`—, un tipo que comparte con `lib/saludCalculo.ts`
+(2.342 palabras), `lib/hidrologiaPredio.ts`, `lib/cauceEmpastado.ts`,
+`lib/sueloEnElPapel.ts` y `EntregasDePapel.tsx`, que es fase 3. Darle a ese
+tipo el mismo tratamiento que tuvo `Aviso` resuelve el camellón **y** el texto
+de cada observación de salud del cálculo, que es el renglon de lib más grande
+que queda. Es una rebanada propia y hay que escribirla como tal, no como cola
+de una traducción.
 
 **Y dos que estaban mal clasificados.** `EntregasDePapel.tsx` (537) y
 `ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así
@@ -1508,17 +1596,17 @@ catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
 2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
 322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18, los 365 en la
-2d-19 y los **375 kB** en la 2d-20 (383.605 bytes),
+2d-19, los 375 en la 2d-20 y los **403 kB** en la 2d-21 (412.776 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
 2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13,
 **285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17, **327** en la
-2d-18, **335** en la 2d-19 y **343 kB** en la 2d-20 (351.680 bytes,
-`chunks/3252-*.js`), y lo baja todo el que abre `/mapa`, **también quien lee en
-castellano**. Partirlo por idioma con `import()` era «para cuando pase los
-100 kB» y ya pasó dieciséis veces.
+2d-18, **335** en la 2d-19, **343** en la 2d-20 y **371 kB** en la 2d-21
+(379.459 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`,
+**también quien lee en castellano**. Partirlo por idioma con `import()` era
+«para cuando pase los 100 kB» y ya pasó diecisiete veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

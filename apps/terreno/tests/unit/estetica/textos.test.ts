@@ -138,6 +138,10 @@ const TRADUCIDOS = [
   'components/CuencaPanel.tsx',
   // 2d-20 · la alcantarilla del cruce, que cuelga del caudal de pico.
   'components/AlcantarillaBloque.tsx',
+  // 2d-21 · la pestaña de Keyline, entera: el panel y el bloque que valida el
+  // patrón surco por surco. Entran juntos porque el bloque es hijo del panel.
+  'components/KeylinePanel.tsx',
+  'components/ValidacionPatronBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -341,6 +345,22 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // no se tocan, se traduce el nombre y la nota.
   { rel: 'lib/alcantarilla.ts',          nombre: 'AVISOS' },
   { rel: 'lib/alcantarilla.ts',          nombre: 'BOCAS' },
+  // 2d-21 · la pestaña de Keyline. Tres motores que escribían oraciones
+  // terminadas y ahora devuelven plantillas del contrato `Aviso`: los criterios
+  // de la geometría, el patrón dibujado y la validación surco por surco. Las
+  // marcas sin valor y los avisos que ninguna rama alcanza los mira
+  // `tests/unit/diseno/keylineIdioma.test.ts`.
+  { rel: 'lib/keylineGeometria.ts',      nombre: 'AVISOS' },
+  { rel: 'lib/keyline.ts',               nombre: 'AVISOS' },
+  { rel: 'lib/validacionPatron.ts',      nombre: 'AVISOS' },
+  // Y las cuatro tablas de la pantalla. Viven en el componente porque llevan
+  // la clase de Tailwind al lado del rótulo —el compilador sólo ve strings
+  // literales— y se traducen donde se imprimen, no donde se declaran: el
+  // traductor es un hook y una tabla del módulo no puede llamarlo.
+  { rel: 'components/KeylinePanel.tsx',            nombre: 'VEREDICTO' },
+  { rel: 'components/KeylinePanel.tsx',            nombre: 'ERRORES' },
+  { rel: 'components/ValidacionPatronBloque.tsx',  nombre: 'FILA' },
+  { rel: 'components/ValidacionPatronBloque.tsx',  nombre: 'DESTINO' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y

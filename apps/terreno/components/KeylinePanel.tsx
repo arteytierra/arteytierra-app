@@ -20,6 +20,9 @@ import type { FlujoLaminar } from '@/lib/biomaTipos';
 import type { SueloExpansivo } from '@/lib/sueloExpansivo';
 import type { ClaseUSDA } from '@/lib/textura';
 import type { CamellonResumen, ResultadoCamellon } from '@/lib/camellon';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { traducirAviso } from '@/lib/textos';
+import { avisoGuardado, avisosGuardados } from '@/lib/aviso';
 
 /**
  * Detectar el keypoint descarga relieve y tarda: se guarda el resultado, no
@@ -49,17 +52,51 @@ export interface KeylineInputs {
   implemento?: number;
   radio?:      number;
   lado?:       'arriba' | 'abajo' | 'ambos';
+  /**
+   * El patrón dibujado, tal como quedó guardado.
+   *
+   * Un patrón guardado antes del 03/12/2026 trae la nota, la lectura, la nota
+   * de la banda y los motivos de aptitud como **oraciones ya terminadas en
+   * castellano**, porque ese día el motor las escribía así. Por eso la
+   * pantalla las lee con `avisosGuardados`, que imprime tal cual lo que no es
+   * una plantilla: traducir un texto que ya se guardó no se puede, y
+   * recalcularlo solo tampoco corresponde —las líneas del plano son del
+   * usuario—.
+   */
   patron:      ResultadoPatron | null;
   patronAplic: boolean;
 }
 
-/** Rótulo y color de cada veredicto del patrón. */
+/**
+ * Rótulo y color de cada veredicto del patrón.
+ *
+ * El rótulo se traduce donde se imprime y no acá: la tabla es un dato del
+ * módulo y el traductor es un hook, que sólo existe adentro del componente.
+ */
 const VEREDICTO: Record<VeredictoPatron, { rotulo: string; clase: string }> = {
   keyline:  { rotulo: 'patrón Keyline',   clase: 'bg-moss-100 text-moss-800' },
   contorno: { rotulo: 'sólo en contorno', clase: 'bg-sun-200 text-clay-800' },
   reversa:  { rotulo: 'deriva invertida', clase: 'bg-clay-100 text-clay-800' },
   excede:   { rotulo: 'deriva excedida',  clase: 'bg-clay-100 text-clay-800' },
 };
+
+/**
+ * Los seis errores de esta pantalla.
+ *
+ * Viven en una tabla del módulo porque el estado guarda la **plantilla** y la
+ * traducción pasa al imprimir: así un cambio de idioma con el error en
+ * pantalla lo cambia también, y el guardia de textos puede exigirlos —una
+ * oración escrita adentro de un `useCallback` no se puede leer desde afuera—.
+ */
+const ERRORES = {
+  sinMojones: 'Necesitás al menos 3 mojones.',
+  sinElevacion: 'No se pudo obtener la elevación del terreno.',
+  sinValle: 'No se detectó un valle claro para trazar keyline (terreno muy plano o uniforme).',
+  alAnalizar: 'Error al analizar la topografía.',
+  sinParcela: 'Elegí una parcela.',
+  sinPatron: 'No se pudo calcular el patrón (parcela muy chica o sin datos de elevación).',
+  alCalcular: 'Error al calcular el patrón.',
+} as const;
 
 interface Props {
   mojones:      Mojon[];
@@ -109,6 +146,8 @@ interface Props {
 }
 
 export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null, lluvia10a24h_mm = null, expansivo = null, textura = null, flujoLaminar = null, onAplicarGuias, onAplicarComoCaminos, onAplicarPatron, onCamellon, onAplicarCamellon, inicial, onInputs }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
   const [cargando, setCargando] = useState(false);
   const [error,    setError]    = useState<string | null>(null);
   const [res,      setRes]      = useState<ResultadoKeyline | null>(inicial?.res ?? null);
@@ -174,16 +213,16 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
   }, [grilla, mojones, datosShader]);
 
   const analizar = useCallback(async () => {
-    if (mojones.length < 3) { setError('Necesitás al menos 3 mojones.'); return; }
+    if (mojones.length < 3) { setError(ERRORES.sinMojones); return; }
     setCargando(true); setError(null); setRes(null); setAplicado(false);
     try {
       const g = await obtenerGrilla();
-      if (!g) { setError('No se pudo obtener la elevación del terreno.'); return; }
+      if (!g) { setError(ERRORES.sinElevacion); return; }
       const r = analizarKeyline(g);
-      if (!r) { setError('No se detectó un valle claro para trazar keyline (terreno muy plano o uniforme).'); return; }
+      if (!r) { setError(ERRORES.sinValle); return; }
       setRes(r);
     } catch {
-      setError('Error al analizar la topografía.');
+      setError(ERRORES.alAnalizar);
     } finally {
       setCargando(false);
     }
@@ -191,11 +230,11 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
 
   const calcularPatron = useCallback(async () => {
     const parcela = parcelas.find(p => p.id === parcelaId);
-    if (!parcela) { setErrorPat('Elegí una parcela.'); return; }
+    if (!parcela) { setErrorPat(ERRORES.sinParcela); return; }
     setCargandoPat(true); setErrorPat(null); setPatron(null); setPatronAplic(false);
     try {
       const g = await obtenerGrilla();
-      if (!g) { setErrorPat('No se pudo obtener la elevación del terreno.'); return; }
+      if (!g) { setErrorPat(ERRORES.sinElevacion); return; }
       const p = generarPatronCultivo(g, parcela.vertices, {
         espaciado_m: espaciado,
         toleranciaDirectriz_m: tolerancia ?? undefined,
@@ -205,10 +244,10 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
         lluvia10a24h_mm,
         lado,
       });
-      if (!p) { setErrorPat('No se pudo calcular el patrón (parcela muy chica o sin datos de elevación).'); return; }
+      if (!p) { setErrorPat(ERRORES.sinPatron); return; }
       setPatron(p);
     } catch {
-      setErrorPat('Error al calcular el patrón.');
+      setErrorPat(ERRORES.alCalcular);
     } finally {
       setCargandoPat(false);
     }
@@ -254,45 +293,46 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
 
       {/* ── Keyline real desde topografía ── */}
       <div>
-        <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">Keyline desde topografía</p>
+        <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">{t('Keyline desde topografía')}</p>
         <button
           onClick={analizar}
           disabled={cargando || mojones.length < 3}
           className="w-full flex items-center justify-center gap-1.5 py-2 bg-moss-700 hover:bg-moss-900 disabled:opacity-40 text-bone-50 rounded-xl text-xs font-medium transition-colors"
         >
           {cargando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Waypoints className="w-3.5 h-3.5" />}
-          {cargando ? 'Analizando relieve…' : 'Detectar keypoint y keylines'}
+          {cargando ? t('Analizando relieve…') : t('Detectar keypoint y keylines')}
         </button>
-        {mojones.length < 3 && <p className="text-[10px] text-ink-700/40 text-center mt-1">Necesitás al menos 3 mojones.</p>}
-        {error && <p className="text-[10px] text-clay-600 mt-2 leading-tight">{error}</p>}
+        {mojones.length < 3 && <p className="text-[10px] text-ink-700/40 text-center mt-1">{t(ERRORES.sinMojones)}</p>}
+        {error && <p className="text-[10px] text-clay-600 mt-2 leading-tight">{t(error)}</p>}
 
         {res && (
           <div className="mt-3 space-y-2 bg-white rounded-xl border border-bone-200 p-3">
             <p className="text-xs font-semibold text-ink-900 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-moss-700" /> Keypoint ~{res.keypoint.elevation.toFixed(0)} m
+              <MapPin className="w-3.5 h-3.5 text-moss-700" /> {t('Keypoint ~{cota} m', { cota: res.keypoint.elevation.toFixed(0) })}
             </p>
             <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">Pend. arriba</span><br /><span className="font-mono font-bold text-ink-900">{res.pendienteArriba_pct}%</span></div>
-              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">Pend. abajo</span><br /><span className="font-mono font-bold text-ink-900">{res.pendienteAbajo_pct}%</span></div>
+              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. arriba')}</span><br /><span className="font-mono font-bold text-ink-900">{res.pendienteArriba_pct}%</span></div>
+              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. abajo')}</span><br /><span className="font-mono font-bold text-ink-900">{res.pendienteAbajo_pct}%</span></div>
             </div>
-            <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1"><Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />{res.nota}</p>
+            <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1"><Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />{traducirAviso(t, avisoGuardado(res.nota))}</p>
             <button
               onClick={() => { onAplicarGuias(res); setAplicado(true); }}
               disabled={aplicado}
               className={`w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${aplicado ? 'bg-moss-100 text-moss-700' : 'bg-ink-900 hover:bg-ink-700 text-bone-50'}`}
             >
-              {aplicado ? 'Guías aplicadas al plano ✓' : `Aplicar ${res.guias.length} guías + keypoint al plano`}
+              {aplicado
+                ? t('Guías aplicadas al plano ✓')
+                : t('Aplicar {cuantas} guías + keypoint al plano', { cuantas: res.guias.length })}
             </button>
             <p className="text-[9px] text-ink-700/45 leading-relaxed">
-              Las guías van a su propia capa («Keyline — guías»), no a la lista de caminos: son líneas de
-              referencia para arar y orientar cultivos, no trazas para transitar. El keypoint sí queda como pin.
+              {t('Las guías van a su propia capa («Keyline — guías»), no a la lista de caminos: son líneas de referencia para arar y orientar cultivos, no trazas para transitar. El keypoint sí queda como pin.')}
             </p>
             {aplicado && onAplicarComoCaminos && (
               <button
                 onClick={() => onAplicarComoCaminos(res)}
                 className="w-full py-1 rounded-lg border border-bone-300 text-[10px] font-medium text-ink-700/70 hover:border-moss-500 hover:text-moss-700 transition-colors"
               >
-                Además, colocarlas como caminos (si alguna se va a transitar)
+                {t('Además, colocarlas como caminos (si alguna se va a transitar)')}
               </button>
             )}
           </div>
@@ -301,23 +341,21 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
 
       {/* ── Patrón de cultivo por parcela ── */}
       <div className="border-t border-bone-200 pt-4">
-        <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-1">Patrón de cultivo por parcela</p>
+        <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-1">{t('Patrón de cultivo por parcela')}</p>
         <p className="text-[10px] text-ink-700/55 mb-2 leading-relaxed">
-          Líneas paralelas a una <b>directriz simplificada</b> —no a la curva de nivel cruda, que es lo que la fuente
-          dice que no se haga—. Al correrse de la curva, el surco desarrolla una pendiente propia, y eso no es el error
-          del método: es el método. Esa deriva es la que saca el agua del eje del valle y la reparte en el lomo.
+          {tr('Líneas paralelas a una *directriz simplificada* —no a la curva de nivel cruda, que es lo que la fuente dice que no se haga—. Al correrse de la curva, el surco desarrolla una pendiente propia, y eso no es el error del método: es el método. Esa deriva es la que saca el agua del eje del valle y la reparte en el lomo.')}
         </p>
         {parcelas.length === 0 ? (
-          <p className="text-[11px] text-ink-700/50 bg-bone-100 rounded-lg px-3 py-2">Dibujá un polígono o zona (la parcela) para calcular su patrón.</p>
+          <p className="text-[11px] text-ink-700/50 bg-bone-100 rounded-lg px-3 py-2">{t('Dibujá un polígono o zona (la parcela) para calcular su patrón.')}</p>
         ) : (
           <div className="space-y-2">
             <select value={parcelaId} onChange={e => setParcelaId(e.target.value)}
               className="w-full text-xs bg-white border border-bone-200 rounded-lg px-2 py-1.5 text-ink-900 focus:outline-none focus:border-moss-500">
-              <option value="">Elegí la parcela…</option>
+              <option value="">{t('Elegí la parcela…')}</option>
               {parcelas.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
             </select>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-700/60 shrink-0">Espaciado</span>
+              <span className="text-[10px] text-ink-700/60 shrink-0">{t('Espaciado')}</span>
               <input type="number" min={2} step={1} value={espaciado}
                 onChange={e => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v >= 2) setEspaciado(v); }}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
@@ -325,73 +363,62 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
               <button onClick={calcularPatron} disabled={cargandoPat || !parcelaId}
                 className="ml-auto flex items-center gap-1.5 px-3 py-1.5 bg-moss-700 hover:bg-moss-900 disabled:opacity-40 text-bone-50 rounded-lg text-xs font-medium transition-colors">
                 {cargandoPat ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Grid3x3 className="w-3.5 h-3.5" />}
-                {cargandoPat ? '…' : 'Calcular'}
+                {cargandoPat ? '…' : t('Calcular')}
               </button>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">Directriz</span>
+              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Directriz')}</span>
               <input type="number" min={0} step={1} value={tolerancia ?? ''} placeholder={String(Math.max(2, Math.round(espaciado * 0.75)))}
                 onChange={e => { const v = parseFloat(e.target.value); setTolerancia(Number.isFinite(v) && v >= 0 ? v : null); }}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
-              <span className="text-[10px] text-ink-700/40">m de tolerancia</span>
-              <span className="ml-auto text-[9px] text-ink-700/40">0 = la curva cruda</span>
+              <span className="text-[10px] text-ink-700/40">{t('m de tolerancia')}</span>
+              <span className="ml-auto text-[9px] text-ink-700/40">{t('0 = la curva cruda')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">Implemento</span>
+              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Implemento')}</span>
               <input type="number" min={1} step={0.5} value={implemento}
                 onChange={e => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v > 0) setImplemento(v); }}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
-              <span className="text-[10px] text-ink-700/40">m de ancho</span>
-              <span className="ml-auto text-[9px] text-ink-700/40">de ahí sale la maniobra</span>
+              <span className="text-[10px] text-ink-700/40">{t('m de ancho')}</span>
+              <span className="ml-auto text-[9px] text-ink-700/40">{t('de ahí sale la maniobra')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">Pareo</span>
+              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Pareo')}</span>
               <div className="flex-1 flex gap-1 bg-bone-100 rounded-lg p-0.5">
                 {([['ambos', 'los dos lados'], ['arriba', 'hacia arriba'], ['abajo', 'hacia abajo']] as const).map(([v, rot]) => (
                   <button key={v} onClick={() => setLado(v)}
                     className={`flex-1 text-[9px] font-medium py-1 rounded-md transition-colors ${lado === v ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-700/55 hover:text-ink-700'}`}>
-                    {rot}
+                    {t(rot)}
                   </button>
                 ))}
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">Redondeo</span>
+              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Redondeo')}</span>
               <input type="number" min={0} step={0.5} value={radio ?? ''} placeholder={String(implemento)}
                 onChange={e => { const v = parseFloat(e.target.value); setRadio(Number.isFinite(v) && v >= 0 ? v : null); }}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
-              <span className="text-[10px] text-ink-700/40">m de radio en los vértices</span>
+              <span className="text-[10px] text-ink-700/40">{t('m de radio en los vértices')}</span>
             </div>
             <p className="text-[9px] text-ink-700/45 leading-relaxed">
-              Primero se simplifica la directriz a las formas principales del terreno y después se redondea: son dos
-              pasos distintos y en ese orden. Suavizar sin simplificar deja los cincuenta vértices de la curva y el
-              offset arrastra cada ondulación; y el redondeo tiene que ser <b>un radio acotado</b> y no un corte de
-              esquina proporcional al tramo, porque sobre una directriz de tres vértices eso se come media arma y da
-              vuelta la deriva. El radio por defecto es el ancho del implemento, que es más o menos lo que la máquina
-              puede girar.
+              {tr('Primero se simplifica la directriz a las formas principales del terreno y después se redondea: son dos pasos distintos y en ese orden. Suavizar sin simplificar deja los cincuenta vértices de la curva y el offset arrastra cada ondulación; y el redondeo tiene que ser *un radio acotado* y no un corte de esquina proporcional al tramo, porque sobre una directriz de tres vértices eso se come media arma y da vuelta la deriva. El radio por defecto es el ancho del implemento, que es más o menos lo que la máquina puede girar.')}
             </p>
             <p className="text-[9px] text-ink-700/45 leading-relaxed">
-              Del lado del pareo las fuentes no coinciden: Yeomans pide parear hacia arriba en los lomos y hacia abajo
-              en las vertientes por debajo de la keyline, porque de cada lado la deriva sale con el signo contrario;
-              Pavlov dice que con una directriz bien elegida se cubren los dos a la vez. El default son los dos y abajo
-              figura qué fracción terminó derivando para el lado que corresponde.
+              {t('Del lado del pareo las fuentes no coinciden: Yeomans pide parear hacia arriba en los lomos y hacia abajo en las vertientes por debajo de la keyline, porque de cada lado la deriva sale con el signo contrario; Pavlov dice que con una directriz bien elegida se cubren los dos a la vez. El default son los dos y abajo figura qué fracción terminó derivando para el lado que corresponde.')}
             </p>
-            {errorPat && <p className="text-[10px] text-clay-600 leading-tight">{errorPat}</p>}
+            {errorPat && <p className="text-[10px] text-clay-600 leading-tight">{t(errorPat)}</p>}
 
             {patron && !patronAlDia && (
               <div className="space-y-2 bg-white rounded-xl border border-clay-200 p-3">
                 <p className="text-[10px] text-clay-700/90 leading-relaxed flex gap-1">
                   <TriangleAlert className="w-3 h-3 shrink-0 mt-0.5" />
                   <span>
-                    Este patrón se generó con los criterios anteriores: el offset salía de la curva de nivel cruda y la
-                    calidad se puntuaba por la pendiente residual, o sea premiando lo contrario de lo que el método
-                    busca. <b>Las líneas que ya están en el plano no se tocaron</b> —son tuyas— pero el veredicto no se
-                    puede mostrar porque nunca se midió así. Volvé a calcular para medirlo contra la fuente.
+                    {tr('Este patrón se generó con los criterios anteriores: el offset salía de la curva de nivel cruda y la calidad se puntuaba por la pendiente residual, o sea premiando lo contrario de lo que el método busca. *Las líneas que ya están en el plano no se tocaron* —son tuyas— pero el veredicto no se puede mostrar porque nunca se midió así. Volvé a calcular para medirlo contra la fuente.')}
                   </span>
                 </p>
                 <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">Líneas</span><br /><span className="font-mono font-bold text-ink-900">{patron.lineas.length}</span></div>
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">Orient.</span><br /><span className="font-mono font-bold text-ink-900">{patron.orientacion_deg}°</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Líneas')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.lineas.length}</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Orient.')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.orientacion_deg}°</span></div>
                 </div>
               </div>
             )}
@@ -399,20 +426,24 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
             {patron && patronAlDia && (
               <div className="space-y-2 bg-white rounded-xl border border-bone-200 p-3">
                 <div className="grid grid-cols-3 gap-1.5 text-[10px]">
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">Líneas</span><br /><span className="font-mono font-bold text-ink-900">{patron.lineas.length}</span></div>
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">Deriva media</span><br /><span className="font-mono font-bold text-ink-900">{patron.resumen.deriva_media_pct}%</span></div>
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">Maniobra</span><br /><span className="font-mono font-bold text-ink-900">{patron.headland_m} m</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Líneas')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.lineas.length}</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Deriva media')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.resumen.deriva_media_pct}%</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Maniobra')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.headland_m} m</span></div>
                 </div>
                 <div className="flex items-center gap-2 text-[10px] flex-wrap">
                   <span className={`px-2 py-0.5 rounded-full font-semibold ${VEREDICTO[patron.resumen.veredicto].clase}`}>
-                    {VEREDICTO[patron.resumen.veredicto].rotulo}
+                    {t(VEREDICTO[patron.resumen.veredicto].rotulo)}
                   </span>
                   <span className="text-ink-700/45">
-                    {Math.round(patron.resumen.fraccionHaciaLadera * 100)}% hacia la ladera · pend. {patron.pendiente_media_pct}% · directriz de {patron.verticesDirectriz} vértices
+                    {t('{ladera}% hacia la ladera · pend. {pendiente}% · directriz de {vertices} vértices', {
+                      ladera: Math.round(patron.resumen.fraccionHaciaLadera * 100),
+                      pendiente: patron.pendiente_media_pct,
+                      vertices: patron.verticesDirectriz,
+                    })}
                   </span>
                 </div>
-                <p className="text-[10px] text-ink-700/70 leading-relaxed">{patron.lectura}</p>
-                <p className="text-[9px] text-ink-700/55 leading-relaxed border-t border-bone-200 pt-2">{patron.banda.nota}</p>
+                <p className="text-[10px] text-ink-700/70 leading-relaxed">{traducirAviso(t, avisoGuardado(patron.lectura))}</p>
+                <p className="text-[9px] text-ink-700/55 leading-relaxed border-t border-bone-200 pt-2">{traducirAviso(t, avisoGuardado(patron.banda.nota))}</p>
 
                 {/* Etapa I — el patrón validado contra el terreno, surco por surco.
                     Va DESPUÉS del veredicto del conjunto a propósito: lo primero
@@ -429,23 +460,26 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
                   <p className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
                     <TriangleAlert className="w-2.5 h-2.5 mt-[2px] shrink-0" />
                     <span>
-                      {patron.verticesCerrados.length} vértice(s) de la directriz piden hasta{' '}
-                      {Math.max(...patron.verticesCerrados.map(v => v.giro_deg)).toFixed(0)}° de giro, más de los 50–55°
-                      que puede la mayoría de los tractores. A campo esos vértices no se trazan: hay que redondearlos o
-                      correr la directriz.
+                      {t('{cuantos} vértice(s) de la directriz piden hasta {giro}° de giro, más de los 50–55° que puede la mayoría de los tractores. A campo esos vértices no se trazan: hay que redondearlos o correr la directriz.', {
+                        cuantos: patron.verticesCerrados.length,
+                        giro: Math.max(...patron.verticesCerrados.map(v => v.giro_deg)).toFixed(0),
+                      })}
                     </span>
                   </p>
                 )}
-                {patron.aptitud.motivos.map((m, i) => (
+                {avisosGuardados(patron.aptitud.motivos).map((m, i) => (
                   <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
                     <TriangleAlert className="w-2.5 h-2.5 mt-[2px] shrink-0" />
-                    <span>{m}</span>
+                    <span>{traducirAviso(t, m)}</span>
                   </p>
                 ))}
-                <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1"><Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />{patron.nota}</p>
+                <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1">
+                  <Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />
+                  <span>{avisosGuardados(patron.nota).map(n => traducirAviso(t, n)).join(' ')}</span>
+                </p>
                 <button onClick={() => { onAplicarPatron(patron); setPatronAplic(true); }} disabled={patronAplic}
                   className={`w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${patronAplic ? 'bg-moss-100 text-moss-700' : 'bg-ink-900 hover:bg-ink-700 text-bone-50'}`}>
-                  {patronAplic ? 'Patrón aplicado al plano ✓' : 'Aplicar patrón al plano'}
+                  {patronAplic ? t('Patrón aplicado al plano ✓') : t('Aplicar patrón al plano')}
                 </button>
 
                 {/* ── El replanteo de la directriz ──
@@ -455,13 +489,13 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
                 {planillaDirectriz && (
                   <div className="border-t border-bone-200 pt-2 space-y-2">
                     <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">
-                      Replanteo de la directriz
+                      {t('Replanteo de la directriz')}
                     </p>
                     <PlanillaBloque planilla={planillaDirectriz} nombreArchivo="directriz_keyline">
                       <p className="text-[10px] text-ink-700/70 leading-relaxed">
-                        La directriz es la única línea que se mide: las otras {patron.lineas.length - 1} salen de
-                        ella por paralelismo con el ancho del implemento. Conviene marcarla con algo que sobreviva
-                        a la labor, porque se vuelve a usar cada temporada.
+                        {t('La directriz es la única línea que se mide: las otras {cuantas} salen de ella por paralelismo con el ancho del implemento. Conviene marcarla con algo que sobreviva a la labor, porque se vuelve a usar cada temporada.', {
+                          cuantas: patron.lineas.length - 1,
+                        })}
                       </p>
                     </PlanillaBloque>
                   </div>

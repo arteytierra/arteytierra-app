@@ -26,6 +26,25 @@ import {
 } from './keylineGeometria';
 import { validarPatron, type ValidacionPatron } from './validacionPatron';
 import type { GrupoHidro } from './cuenca';
+import type { Aviso } from './aviso';
+
+/**
+ * Las tres oraciones de este módulo, como plantillas del contrato `Aviso`.
+ *
+ * La del keypoint es una sola entrada aunque sean cuatro oraciones: se leen
+ * juntas y la última —«el patrón NO se dibuja desde acá»— no significa nada
+ * sola. Las del patrón son dos entradas porque la segunda **aparece o no**
+ * según haya vértices que el tractor no pueda trazar, y una oración que a
+ * veces se pega al final de otra no es una oración: es un pedazo.
+ */
+const AVISOS = {
+  keypoint: 'Keypoint a {cota} m: la pendiente del valle pasa de ~{arriba}% (arriba) a ~{abajo}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo. SRTM orientativo.',
+  patron: '{lineas} líneas a {espaciado} m, paralelas a una directriz de {vertices} vértices (simplificada con {tolerancia} m de tolerancia y redondeada con {radio} m de radio), con {maniobra} m de maniobra libres en el borde. La deriva media del surco es {deriva} %. SRTM orientativo.',
+  verticesCerrados: '{cuantos} vértice(s) de la directriz piden un giro mayor al que la mayoría de los tractores puede hacer: redondealos o corré la directriz. Por cada 10° que se abre un vértice, la pendiente de los rayos cambia unos {grados}°.',
+} as const;
+
+/** Las tres, para que un test pueda exigirlas todas alcanzables. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
 
 export interface PuntoKL { lat: number; lng: number; elevation: number }
 export interface GuiaKeyline { cota: number; principal: boolean; puntos: Array<{ lat: number; lng: number }> }
@@ -36,7 +55,7 @@ export interface ResultadoKeyline {
   guias:     GuiaKeyline[];
   pendienteArriba_pct: number;
   pendienteAbajo_pct:  number;
-  nota:      string;
+  nota:      Aviso;
 }
 
 /**
@@ -68,7 +87,7 @@ export interface ResultadoPatron {
   /** Qué está haciendo el patrón con el agua. */
   resumen:      ResumenPatron;
   /** Una línea de lectura del veredicto, con el porqué. */
-  lectura:      string;
+  lectura:      Aviso;
   /** Si el patrón corresponde en este terreno, y con qué reservas. */
   aptitud:      AptitudKeyline;
   /**
@@ -79,7 +98,11 @@ export interface ResultadoPatron {
    * quiere decir que se intentó y no se pudo medir ninguna fila.
    */
   validacion?:  ValidacionPatron | null;
-  nota:         string;
+  /**
+   * Lo que hay que saber del patrón dibujado. Son varias porque la del giro
+   * del tractor aparece sólo si hay vértices que no se pueden trazar.
+   */
+  nota:         Aviso[];
   fuentes:      string[];
 }
 
@@ -248,10 +271,14 @@ export function analizarKeyline(g: GrillaElevacion): ResultadoKeyline | null {
     guias,
     pendienteArriba_pct: Math.round(pArr * 10) / 10,
     pendienteAbajo_pct:  Math.round(pAb * 10) / 10,
-    nota: `Keypoint a ${keypoint.elevation.toFixed(0)} m: la pendiente del valle pasa de ~${pArr.toFixed(0)}% (arriba) `
-      + `a ~${pAb.toFixed(0)}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que `
-      + 'un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de '
-      + 'cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo. SRTM orientativo.',
+    nota: {
+      clave: AVISOS.keypoint,
+      datos: {
+        cota: keypoint.elevation.toFixed(0),
+        arriba: pArr.toFixed(0),
+        abajo: pAb.toFixed(0),
+      },
+    },
   };
 }
 
@@ -706,11 +733,27 @@ export function generarPatronCultivo(
   const a0 = masterXY[0]!, a1 = masterXY[masterXY.length - 1]!;
   const orientacion = ((Math.atan2(a1.y - a0.y, a1.x - a0.x) * 180 / Math.PI) % 180 + 180) % 180;
 
-  const notaCerrados = cerrados.length > 0
-    ? ` ${cerrados.length} vértice(s) de la directriz piden un giro mayor al que la mayoría de los tractores puede `
-      + `hacer: redondealos o corré la directriz. Por cada 10° que se abre un vértice, la pendiente de los rayos `
-      + `cambia unos ${(10 * DERIVA_POR_ANGULO_PAVLOV).toFixed(0)}°.`
-    : '';
+  const nota: Aviso[] = [{
+    clave: AVISOS.patron,
+    datos: {
+      lineas: lineas.length,
+      espaciado: espaciadoM,
+      vertices: simplificada.length,
+      tolerancia: tol.toFixed(0),
+      radio: radio.toFixed(1),
+      maniobra: headland_m.toFixed(0),
+      deriva: resumen.deriva_media_pct.toFixed(2),
+    },
+  }];
+  if (cerrados.length > 0) {
+    nota.push({
+      clave: AVISOS.verticesCerrados,
+      datos: {
+        cuantos: cerrados.length,
+        grados: (10 * DERIVA_POR_ANGULO_PAVLOV).toFixed(0),
+      },
+    });
+  }
 
   return {
     version: 2,
@@ -727,12 +770,7 @@ export function generarPatronCultivo(
     lectura,
     aptitud,
     validacion,
-    nota: `${lineas.length} líneas a ${espaciadoM} m, paralelas a una directriz de ${simplificada.length} vértices `
-      + `(simplificada con ${tol.toFixed(0)} m de tolerancia y redondeada con ${radio.toFixed(1)} m de radio), con `
-      + `${headland_m.toFixed(0)} m de maniobra libres en el borde. La deriva media del surco es `
-      + `${resumen.deriva_media_pct.toFixed(2)} %.`
-      + notaCerrados
-      + ' SRTM orientativo.',
+    nota,
     fuentes: [FUENTE_YEOMANS, FUENTE_PAVLOV, FUENTE_NRCS330],
   };
 }

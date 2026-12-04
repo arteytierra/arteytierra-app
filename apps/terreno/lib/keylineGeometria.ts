@@ -102,6 +102,7 @@
  */
 import { PIE_M, PULGADA_M } from './represaDiseno';
 import type { GrupoHidro } from './cuenca';
+import type { Aviso } from './aviso';
 
 export const FUENTE_YEOMANS =
   'Yeomans — «Water for Every Farm: Yeomans Keyline Plan» (método de P.A. Yeomans, 1954)';
@@ -111,6 +112,45 @@ export const FUENTE_NRCS330 =
   'USDA NRCS — Conservation Practice Standard 330 «Contour Farming», NHCP, octubre 2017';
 export const FUENTE_NRCS386 =
   'USDA NRCS — Conservation Practice Standard 386 «Field Border», NHCP, enero 2024';
+
+/**
+ * Las trece oraciones que este módulo tiene que decir.
+ *
+ * Viven acá y no adentro de la función que las devuelve por el contrato de
+ * `lib/aviso.ts`: una oración armada al correr —«Con 1,2 % de pendiente el
+ * surco no puede drenar…»— no tiene clave que buscar en el catálogo, y una
+ * escrita adentro de un cuerpo de función no se puede exigir desde el guardia
+ * de textos, que lee bloques del módulo. El motor devuelve `{ clave, datos }`
+ * y la pantalla la cierra con `traducirAviso`.
+ *
+ * La cita en inglés de `laderaLarga` es del estándar y queda en inglés en
+ * cualquier idioma: es lo que hay que poder buscar en el NHCP.
+ */
+const AVISOS = {
+  // ── La banda en la que la pendiente del surco puede moverse.
+  bandaVacia: 'Con {pend} % de pendiente el surco no puede drenar al 0,2 % que pide el suelo sin pasarse del grado máximo (la mitad de la pendiente del terreno). En terreno así de plano el laboreo en contorno no es la herramienta: el estándar lo da por efectivo entre 2 y 10 % de pendiente.',
+  bandaConPiso: 'El surco tiene que correr entre {min} % y {max} %: el piso es el drenaje que pide un suelo de infiltración lenta, y el techo es la mitad de la pendiente del terreno.',
+  bandaSinPiso: 'El surco puede correr hasta {max} %, la mitad de la pendiente del terreno con tope de 4 %. Sin suelo de infiltración lenta no hay piso de drenaje, pero sí lo hay de función: a cero no mueve agua.',
+
+  // ── Si el patrón corresponde en este terreno, y con qué reservas.
+  otroPatron: '{pct} % de pendiente son {deg}°, arriba de los 20° en los que puede convenir otro patrón: surcos a 90° de las curvas, para que la máquina gire en lo plano de arriba y de abajo.',
+  pendienteAlta: 'Arriba del 10 % de pendiente el laboreo en contorno es menos efectivo para frenar la erosión; acá hay {pct} %.',
+  pendienteBaja: 'Debajo del 2 % de pendiente la práctica pierde sentido —no hay escurrimiento que redirigir— y el surco apenas puede drenar; acá hay {pct} %.',
+  laderaLarga: 'La ladera mide {largo} m. Arriba de los 122 m (400 pies) «the volume and velocity of overland flow exceeds the capacity of the contour ridges to contain them»: hace falta cortar la ladera con otra práctica, no estirar el patrón.',
+  laderaCorta: 'La ladera mide {largo} m, debajo de los 30 m (100 pies) del rango de mayor efectividad. No invalida el patrón: lo vuelve poco relevante.',
+  tormentaGrande: 'La tormenta de 10 años y 24 h deja {mm} mm, por encima de los 165 mm (6,5 pulgadas) arriba de los cuales el estándar da la práctica por menos efectiva. El patrón sigue sirviendo para repartir el agua de las lluvias comunes, pero no es el que va a contener la grande.',
+
+  // ── Qué está haciendo el patrón con el agua. El contorno son dos oraciones
+  //    y no una con un ternario adentro: una oración partida no se traduce.
+  excede: 'El {pct} del patrón corre con más del {techo} % de pendiente a lo largo del surco. Pasado ese grado el surco deja de repartir agua y se convierte en un canal que erosiona: hay que arrancar una directriz nueva más arriba o más abajo en vez de estirar esta.',
+  reversa: 'Sólo el {pct} del patrón lleva el agua hacia la ladera: el resto la lleva hacia la vertiente, que es lo contrario de lo que el método busca. Dos cosas lo producen y las dos tienen remedio publicado. Si es el lado del pareo, la directriz se parea hacia arriba en los lomos y hacia abajo en las vertientes por debajo de la keyline. Si el patrón da la vuelta por el vértice de la directriz —el fondo de la vertiente—, ahí el método no manda seguir de largo: la vertiente se trabaja en dos mitades, con el eje del valle como línea divisoria.',
+  contornoConPiso: 'Esto es laboreo en contorno, no patrón Keyline: el {pct} del largo corre con menos de {piso} %, así que el surco no mueve el agua de lugar. Sirve para frenar la erosión; no reparte agua de la vertiente a la ladera.',
+  contornoSinPiso: 'Esto es laboreo en contorno, no patrón Keyline: el {pct} del largo corre sin pendiente apreciable, así que el surco no mueve el agua de lugar. Sirve para frenar la erosión; no reparte agua de la vertiente a la ladera.',
+  keyline: 'El {ladera} del patrón lleva el agua hacia la ladera y el {banda} corre con una pendiente dentro de la banda publicada ({min}–{max} %). Es lo que el método pide: sacar el agua del eje del valle y repartirla en el lomo.',
+} as const;
+
+/** Las trece, para que un test pueda exigirlas todas alcanzables. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
 
 // ─── La banda de deriva admisible del surco ──────────────────────────────────
 
@@ -141,7 +181,7 @@ export interface BandaDeriva {
    */
   bandaVacia: boolean;
   fuente: string;
-  nota: string;
+  nota: Aviso;
 }
 
 /**
@@ -164,15 +204,11 @@ export function bandaDeriva(p: {
   const min_pct = pideDrenaje ? DERIVA_MIN_DRENAJE_PCT : 0;
   const bandaVacia = min_pct > max_pct;
 
-  const nota = bandaVacia
-    ? `Con ${pend.toFixed(1)} % de pendiente el surco no puede drenar al 0,2 % que pide el suelo sin pasarse `
-      + `del grado máximo (la mitad de la pendiente del terreno). En terreno así de plano el laboreo en contorno `
-      + 'no es la herramienta: el estándar lo da por efectivo entre 2 y 10 % de pendiente.'
+  const nota: Aviso = bandaVacia
+    ? { clave: AVISOS.bandaVacia, datos: { pend: pend.toFixed(1) } }
     : pideDrenaje
-      ? `El surco tiene que correr entre ${min_pct.toFixed(1)} % y ${max_pct.toFixed(2)} %: el piso es el drenaje `
-        + 'que pide un suelo de infiltración lenta, y el techo es la mitad de la pendiente del terreno.'
-      : `El surco puede correr hasta ${max_pct.toFixed(2)} %, la mitad de la pendiente del terreno con tope de 4 %. `
-        + 'Sin suelo de infiltración lenta no hay piso de drenaje, pero sí lo hay de función: a cero no mueve agua.';
+      ? { clave: AVISOS.bandaConPiso, datos: { min: min_pct.toFixed(1), max: max_pct.toFixed(2) } }
+      : { clave: AVISOS.bandaSinPiso, datos: { max: max_pct.toFixed(2) } };
 
   return { min_pct, max_pct, pideDrenaje, bandaVacia, fuente: FUENTE_NRCS330, nota };
 }
@@ -197,7 +233,7 @@ export type GradoAptitud = 'apto' | 'con_reservas' | 'otro_patron';
 
 export interface AptitudKeyline {
   grado: GradoAptitud;
-  motivos: string[];
+  motivos: Aviso[];
   fuente: string;
 }
 
@@ -216,56 +252,44 @@ export function aptitudKeyline(p: {
   largoLadera_m?: number | null;
   lluvia10a24h_mm?: number | null;
 }): AptitudKeyline {
-  const motivos: string[] = [];
+  const motivos: Aviso[] = [];
   let grado: GradoAptitud = 'apto';
 
   const deg = pctAGrados(p.pendiente_pct);
   if (deg > PENDIENTE_OTRO_PATRON_DEG) {
     grado = 'otro_patron';
-    motivos.push(
-      `${p.pendiente_pct.toFixed(0)} % de pendiente son ${deg.toFixed(0)}°, arriba de los 20° en los que `
-      + 'puede convenir otro patrón: surcos a 90° de las curvas, para que la máquina gire en lo plano de arriba '
-      + 'y de abajo.',
-    );
+    motivos.push({
+      clave: AVISOS.otroPatron,
+      datos: { pct: p.pendiente_pct.toFixed(0), deg: deg.toFixed(0) },
+    });
   } else if (p.pendiente_pct > PENDIENTE_EFECTIVA_MAX_PCT) {
     grado = 'con_reservas';
-    motivos.push(
-      `Arriba del 10 % de pendiente el laboreo en contorno es menos efectivo para frenar la erosión; acá hay `
-      + `${p.pendiente_pct.toFixed(0)} %.`,
-    );
+    motivos.push({
+      clave: AVISOS.pendienteAlta,
+      datos: { pct: p.pendiente_pct.toFixed(0) },
+    });
   } else if (p.pendiente_pct < PENDIENTE_EFECTIVA_MIN_PCT) {
     grado = 'con_reservas';
-    motivos.push(
-      `Debajo del 2 % de pendiente la práctica pierde sentido —no hay escurrimiento que redirigir— y el surco `
-      + `apenas puede drenar; acá hay ${p.pendiente_pct.toFixed(1)} %.`,
-    );
+    motivos.push({
+      clave: AVISOS.pendienteBaja,
+      datos: { pct: p.pendiente_pct.toFixed(1) },
+    });
   }
 
   const largo = p.largoLadera_m;
   if (largo != null && Number.isFinite(largo) && largo > 0) {
     if (largo > LARGO_LADERA_MAX_M) {
       if (grado === 'apto') grado = 'con_reservas';
-      motivos.push(
-        `La ladera mide ${Math.round(largo)} m. Arriba de los 122 m (400 pies) «the volume and velocity of `
-        + 'overland flow exceeds the capacity of the contour ridges to contain them»: hace falta cortar la '
-        + 'ladera con otra práctica, no estirar el patrón.',
-      );
+      motivos.push({ clave: AVISOS.laderaLarga, datos: { largo: Math.round(largo) } });
     } else if (largo < LARGO_LADERA_MIN_M) {
-      motivos.push(
-        `La ladera mide ${Math.round(largo)} m, debajo de los 30 m (100 pies) del rango de mayor efectividad. `
-        + 'No invalida el patrón: lo vuelve poco relevante.',
-      );
+      motivos.push({ clave: AVISOS.laderaCorta, datos: { largo: Math.round(largo) } });
     }
   }
 
   const lluvia = p.lluvia10a24h_mm;
   if (lluvia != null && Number.isFinite(lluvia) && lluvia >= LLUVIA_10A_24H_LIMITE_MM) {
     if (grado === 'apto') grado = 'con_reservas';
-    motivos.push(
-      `La tormenta de 10 años y 24 h deja ${Math.round(lluvia)} mm, por encima de los 165 mm (6,5 pulgadas) `
-      + 'arriba de los cuales el estándar da la práctica por menos efectiva. El patrón sigue sirviendo para '
-      + 'repartir el agua de las lluvias comunes, pero no es el que va a contener la grande.',
-    );
+    motivos.push({ clave: AVISOS.tormentaGrande, datos: { mm: Math.round(lluvia) } });
   }
 
   return { grado, motivos, fuente: FUENTE_NRCS330 };
@@ -583,29 +607,40 @@ export function resumirPatron(tramos: readonly TramoPatron[], banda: BandaDeriva
   };
 }
 
-/** Una línea de lectura del veredicto, con el porqué y no sólo el rótulo. */
-export function leerVeredicto(r: ResumenPatron, banda: BandaDeriva): string {
+/**
+ * Una línea de lectura del veredicto, con el porqué y no sólo el rótulo.
+ *
+ * El caso del contorno son dos plantillas y no una con un ternario adentro. El
+ * ternario —«menos de 0,2 %» o «sin pendiente apreciable»— partía la oración
+ * en pedazos, y un pedazo no se traduce: en otro idioma la concordancia cae en
+ * otro lugar de la frase.
+ */
+export function leerVeredicto(r: ResumenPatron, banda: BandaDeriva): Aviso {
   const pct = (f: number) => `${Math.round(f * 100)} %`;
   switch (r.veredicto) {
     case 'excede':
-      return `El ${pct(r.fraccionExcedida)} del patrón corre con más del ${banda.max_pct.toFixed(2)} % de pendiente `
-        + 'a lo largo del surco. Pasado ese grado el surco deja de repartir agua y se convierte en un canal que '
-        + 'erosiona: hay que arrancar una directriz nueva más arriba o más abajo en vez de estirar esta.';
+      return {
+        clave: AVISOS.excede,
+        datos: { pct: pct(r.fraccionExcedida), techo: banda.max_pct.toFixed(2) },
+      };
     case 'reversa':
-      return `Sólo el ${pct(r.fraccionHaciaLadera)} del patrón lleva el agua hacia la ladera: el resto la lleva `
-        + 'hacia la vertiente, que es lo contrario de lo que el método busca. Dos cosas lo producen y las dos '
-        + 'tienen remedio publicado. Si es el lado del pareo, la directriz se parea hacia arriba en los lomos y '
-        + 'hacia abajo en las vertientes por debajo de la keyline. Si el patrón da la vuelta por el vértice de la '
-        + 'directriz —el fondo de la vertiente—, ahí el método no manda seguir de largo: la vertiente se trabaja '
-        + 'en dos mitades, con el eje del valle como línea divisoria.';
+      return { clave: AVISOS.reversa, datos: { pct: pct(r.fraccionHaciaLadera) } };
     case 'contorno':
-      return `Esto es laboreo en contorno, no patrón Keyline: el ${pct(1 - r.fraccionEnBanda)} del largo corre con `
-        + `menos de ${banda.min_pct > 0 ? `${banda.min_pct.toFixed(1)} %` : 'pendiente apreciable'}, así que el `
-        + 'surco no mueve el agua de lugar. Sirve para frenar la erosión; no reparte agua de la vertiente a la '
-        + 'ladera.';
+      return banda.min_pct > 0
+        ? {
+          clave: AVISOS.contornoConPiso,
+          datos: { pct: pct(1 - r.fraccionEnBanda), piso: banda.min_pct.toFixed(1) },
+        }
+        : { clave: AVISOS.contornoSinPiso, datos: { pct: pct(1 - r.fraccionEnBanda) } };
     case 'keyline':
-      return `El ${pct(r.fraccionHaciaLadera)} del patrón lleva el agua hacia la ladera y el ${pct(r.fraccionEnBanda)} `
-        + `corre con una pendiente dentro de la banda publicada (${banda.min_pct.toFixed(1)}–${banda.max_pct.toFixed(2)} %). `
-        + 'Es lo que el método pide: sacar el agua del eje del valle y repartirla en el lomo.';
+      return {
+        clave: AVISOS.keyline,
+        datos: {
+          ladera: pct(r.fraccionHaciaLadera),
+          banda: pct(r.fraccionEnBanda),
+          min: banda.min_pct.toFixed(1),
+          max: banda.max_pct.toFixed(2),
+        },
+      };
   }
 }

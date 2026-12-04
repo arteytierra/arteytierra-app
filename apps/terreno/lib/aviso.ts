@@ -78,6 +78,35 @@ export const UNION_DE_LISTA = ', ';
  * qué enterarse de nada. Dos: es con lo que los tests comprueban que el
  * castellano no se movió ni una letra al volverse plantilla.
  */
+/**
+ * Un aviso que puede venir de un proyecto guardado antes de que su motor
+ * adoptara este contrato.
+ *
+ * El caso no es teórico y aparece recién cuando el motor que se convierte
+ * guarda su resultado. `ResultadoPatron` viaja en `panel_inputs` del proyecto
+ * —con su nota, su lectura, la nota de la banda y los motivos de aptitud— y
+ * un patrón guardado antes trae esas oraciones **ya terminadas en
+ * castellano**: no hay clave que buscar, porque la oración se armó con los
+ * números adentro el día que se calculó.
+ *
+ * Lo que corresponde con ese texto es imprimirlo tal cual, que es lo que pasa
+ * al envolverlo en una clave que el catálogo no tiene. No se traduce ni se
+ * recalcula solo: las líneas que están en el plano son del usuario y el
+ * veredicto que las acompaña se midió ese día. La pantalla ofrece recalcular,
+ * y recién ahí el motor devuelve plantillas.
+ */
+export function avisoGuardado(x: Aviso | string): Aviso {
+  return typeof x === 'string' ? { clave: x } : x;
+}
+
+/** Lo mismo para un campo que puede ser uno, varios o ninguno. */
+export function avisosGuardados(
+  x: Aviso | string | ReadonlyArray<Aviso | string> | null | undefined,
+): Aviso[] {
+  if (x == null) return [];
+  return (Array.isArray(x) ? x : [x as Aviso | string]).map(avisoGuardado);
+}
+
 export function textoDeAviso(a: Aviso): string {
   const rotulos: Record<string, string> = {};
   for (const [k, v] of Object.entries(a.rotulos ?? {})) {

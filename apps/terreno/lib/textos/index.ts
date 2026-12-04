@@ -179,8 +179,21 @@
  *   motor. Y la cita del manual entra por una marca `{fuente}`: la oración se
  *   traduce entera y el nombre de la publicación queda igual.
  *
- * Lo que falta —el resto de los paneles, el informe y la guía: 15.265
- * palabras en 91 archivos— sale en castellano por el fallback de `t()`, sin
+ * - **La pestaña de Keyline** (fase 2d-21): el keypoint, el patrón de surcos y
+ *   la validación surco por surco. Movió la prosa de **tres** motores a la vez
+ *   —37 oraciones entre `lib/keylineGeometria.ts`, `lib/keyline.ts` y
+ *   `lib/validacionPatron.ts`— y dejó dos cosas escritas. Una: cuando una
+ *   oración tiene un ternario adentro o se arma con `join(', ')`, no hay clave
+ *   que buscar; la salida no es interpolar mejor sino **reescribirla** como
+ *   oraciones enteras, cada una con su sujeto, porque en otro idioma la
+ *   concordancia cae en otro lugar de la frase. Dos: `ResultadoPatron` se
+ *   **guarda** en el proyecto, así que los proyectos viejos traen prosa
+ *   castellana terminada donde el tipo nuevo declara una plantilla; eso se
+ *   tolera con `avisoGuardado`/`avisosGuardados` de `lib/aviso.ts`, y la
+ *   coerción vive sólo en el borde que imprime, no en el contrato del motor.
+ *
+ * Lo que falta —el resto de los paneles, el informe y la guía: 14.364
+ * palabras en 89 archivos— sale en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
  * interpolación adentro, que eran 7.133 palabras. Ver el §3 del plan.)

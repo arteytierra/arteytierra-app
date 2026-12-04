@@ -4215,4 +4215,223 @@ export const pt: Catalogo = {
   '{fuente}. Control de entrada por las ecuaciones del apéndice A con los coeficientes de la tabla A.1; control de salida por la ecuación 3.5 con los ke de la tabla C.2; n de Manning de la tabla B.1, en el extremo rugoso del rango. El manual avisa que el tope de agua embalsada —entre 1 y 1,5 diámetros— lo fija cada repartición de caminos; en un camino interno lo decide el dueño. Diseño preliminar.':
     '{fuente}. Controle de entrada pelas equações do apêndice A com os coeficientes da tabela A.1; controle de saída pela equação 3.5 com os ke da tabela C.2; n de Manning da tabela B.1, no extremo rugoso da faixa. O manual avisa que o teto de água represada —entre 1 e 1,5 diâmetros— é fixado por cada órgão rodoviário; numa estrada interna quem decide é o dono. Projeto preliminar.',
 
+  // ─── 2d-21 · La pestaña de Keyline ──────────────────────────────────────
+  //
+  // El vocabulario de la geometría, que es casi todo falso amigo. El surco es
+  // el **sulco**, la directriz la **diretriz**, el laboreo en contorno el
+  // **cultivo em contorno**, el grado del surco el **grau**, la banda la
+  // **faixa**, la franja de maniobra la **manobra** y el replanteo la
+  // **locação** —como ya decía el catálogo para el muro y la zanja—.
+  //
+  // Y tres que había que mirar dos veces. La ladera es la **encosta** y el
+  // lomo la **crista**, las dos como ya estaban. Pero la **vertiente** de
+  // Yeomans —el fondo del valle, donde el agua se concentra— NO es la
+  // «vertente» portuguesa, que quiere decir justamente la ladera: acá es
+  // **o vale**, y su eje el **eixo do vale**. Traducirla parecido habría dado
+  // vuelta el método.
+  //
+  // La fila del patrón es la **fileira**, que es como se llama una línea de
+  // cultivo en portugués; «fila» ahí sería una cola de gente. Y la cita en
+  // inglés del estándar queda en inglés: es lo que hay que poder buscar.
+
+  // ── La pantalla: el keypoint ──
+  'Keyline desde topografía': 'Keyline a partir da topografia',
+  'Analizando relieve…': 'Analisando o relevo…',
+  'Detectar keypoint y keylines': 'Detectar o keypoint e as keylines',
+  'Keypoint ~{cota} m': 'Keypoint ~{cota} m',
+  'Pend. arriba': 'Decliv. acima',
+  'Pend. abajo': 'Decliv. abaixo',
+  'Guías aplicadas al plano ✓': 'Guias aplicadas à planta ✓',
+  'Aplicar {cuantas} guías + keypoint al plano': 'Aplicar {cuantas} guias + keypoint à planta',
+  'Las guías van a su propia capa («Keyline — guías»), no a la lista de caminos: son líneas de referencia para arar y orientar cultivos, no trazas para transitar. El keypoint sí queda como pin.':
+    'As guias vão para sua própria camada («Keyline — guias»), não para a lista de caminhos: são linhas de referência para arar e orientar cultivos, não traçados para transitar. O keypoint sim fica como alfinete.',
+  'Además, colocarlas como caminos (si alguna se va a transitar)':
+    'Além disso, colocá-las como caminhos (se alguma vai ser transitada)',
+
+  // ── La pantalla: el patrón de cultivo ──
+  'Patrón de cultivo por parcela': 'Padrão de cultivo por parcela',
+  'Líneas paralelas a una *directriz simplificada* —no a la curva de nivel cruda, que es lo que la fuente dice que no se haga—. Al correrse de la curva, el surco desarrolla una pendiente propia, y eso no es el error del método: es el método. Esa deriva es la que saca el agua del eje del valle y la reparte en el lomo.':
+    'Linhas paralelas a uma *diretriz simplificada* —não à curva de nível crua, que é o que a fonte diz que não se faça—. Ao se afastar da curva, o sulco desenvolve um declive próprio, e isso não é o erro do método: é o método. Essa deriva é a que tira a água do eixo do vale e a reparte na crista.',
+  'Dibujá un polígono o zona (la parcela) para calcular su patrón.':
+    'Desenhe um polígono ou zona (a parcela) para calcular seu padrão.',
+  'Elegí la parcela…': 'Escolha a parcela…',
+  'Espaciado': 'Espaçamento',
+  'Calcular': 'Calcular',
+  'Directriz': 'Diretriz',
+  'm de tolerancia': 'm de tolerância',
+  '0 = la curva cruda': '0 = a curva crua',
+  'Implemento': 'Implemento',
+  'm de ancho': 'm de largura',
+  'de ahí sale la maniobra': 'daí sai a manobra',
+  'Pareo': 'Pareamento',
+  'los dos lados': 'os dois lados',
+  'hacia arriba': 'para cima',
+  'hacia abajo': 'para baixo',
+  'Redondeo': 'Arredondamento',
+  'm de radio en los vértices': 'm de raio nos vértices',
+  'Primero se simplifica la directriz a las formas principales del terreno y después se redondea: son dos pasos distintos y en ese orden. Suavizar sin simplificar deja los cincuenta vértices de la curva y el offset arrastra cada ondulación; y el redondeo tiene que ser *un radio acotado* y no un corte de esquina proporcional al tramo, porque sobre una directriz de tres vértices eso se come media arma y da vuelta la deriva. El radio por defecto es el ancho del implemento, que es más o menos lo que la máquina puede girar.':
+    'Primeiro a diretriz se simplifica às formas principais do terreno e depois se arredonda: são dois passos distintos e nessa ordem. Suavizar sem simplificar deixa os cinquenta vértices da curva e o offset arrasta cada ondulação; e o arredondamento tem que ser *um raio limitado* e não um corte de esquina proporcional ao trecho, porque sobre uma diretriz de três vértices isso come metade do desenho e inverte a deriva. O raio padrão é a largura do implemento, que é mais ou menos o que a máquina consegue girar.',
+  'Del lado del pareo las fuentes no coinciden: Yeomans pide parear hacia arriba en los lomos y hacia abajo en las vertientes por debajo de la keyline, porque de cada lado la deriva sale con el signo contrario; Pavlov dice que con una directriz bien elegida se cubren los dos a la vez. El default son los dos y abajo figura qué fracción terminó derivando para el lado que corresponde.':
+    'Sobre o lado do pareamento as fontes não coincidem: Yeomans pede parear para cima nas cristas e para baixo nos vales abaixo da keyline, porque de cada lado a deriva sai com o sinal contrário; Pavlov diz que com uma diretriz bem escolhida se cobrem os dois ao mesmo tempo. O padrão são os dois e abaixo aparece que fração acabou derivando para o lado que corresponde.',
+  'Este patrón se generó con los criterios anteriores: el offset salía de la curva de nivel cruda y la calidad se puntuaba por la pendiente residual, o sea premiando lo contrario de lo que el método busca. *Las líneas que ya están en el plano no se tocaron* —son tuyas— pero el veredicto no se puede mostrar porque nunca se midió así. Volvé a calcular para medirlo contra la fuente.':
+    'Este padrão foi gerado com os critérios anteriores: o offset saía da curva de nível crua e a qualidade era pontuada pelo declive residual, ou seja premiando o contrário do que o método busca. *As linhas que já estão na planta não foram tocadas* —são suas— mas o veredito não pode ser mostrado porque nunca foi medido assim. Calcule de novo para medi-lo contra a fonte.',
+  'Líneas': 'Linhas',
+  'Orient.': 'Orient.',
+  'Deriva media': 'Deriva média',
+  'Maniobra': 'Manobra',
+  '{ladera}% hacia la ladera · pend. {pendiente}% · directriz de {vertices} vértices':
+    '{ladera}% para a encosta · decliv. {pendiente}% · diretriz de {vertices} vértices',
+  '{cuantos} vértice(s) de la directriz piden hasta {giro}° de giro, más de los 50–55° que puede la mayoría de los tractores. A campo esos vértices no se trazan: hay que redondearlos o correr la directriz.':
+    '{cuantos} vértice(s) da diretriz pedem até {giro}° de giro, mais que os 50–55° que a maioria dos tratores consegue. No campo esses vértices não se traçam: há que arredondá-los ou deslocar a diretriz.',
+  'Patrón aplicado al plano ✓': 'Padrão aplicado à planta ✓',
+  'Aplicar patrón al plano': 'Aplicar o padrão à planta',
+  'Replanteo de la directriz': 'Locação da diretriz',
+  'La directriz es la única línea que se mide: las otras {cuantas} salen de ella por paralelismo con el ancho del implemento. Conviene marcarla con algo que sobreviva a la labor, porque se vuelve a usar cada temporada.':
+    'A diretriz é a única linha que se mede: as outras {cuantas} saem dela por paralelismo com a largura do implemento. Convém marcá-la com algo que sobreviva ao preparo do solo, porque se usa de novo cada temporada.',
+
+  // ── Los cuatro veredictos del conjunto, que son la píldora de color ──
+  'patrón Keyline': 'padrão Keyline',
+  'sólo en contorno': 'só em contorno',
+  'deriva invertida': 'deriva invertida',
+  'deriva excedida': 'deriva excedida',
+
+  // ── Los seis errores de la pantalla ──
+  'Necesitás al menos 3 mojones.': 'Você precisa de pelo menos 3 marcos.',
+  'No se detectó un valle claro para trazar keyline (terreno muy plano o uniforme).':
+    'Não foi detectado um vale claro para traçar a keyline (terreno muito plano ou uniforme).',
+  'Error al analizar la topografía.': 'Erro ao analisar a topografia.',
+  'Elegí una parcela.': 'Escolha uma parcela.',
+  'No se pudo calcular el patrón (parcela muy chica o sin datos de elevación).':
+    'Não foi possível calcular o padrão (parcela muito pequena ou sem dados de elevação).',
+  'Error al calcular el patrón.': 'Erro ao calcular o padrão.',
+
+  // ── El bloque que valida el patrón, fila por fila ──
+  'No se pudo medir ninguna fila contra el terreno: sin eso acequia no inventa un veredicto por surco.':
+    'Não foi possível medir nenhuma fileira contra o terreno: sem isso o acequia não inventa um veredito por sulco.',
+  'Lo que el terreno dice, fila por fila': 'O que o terreno diz, fileira por fileira',
+  'Arriba está lo que el patrón *dice* que hace, promediado sobre todas las líneas. Acá se fue a *verificar* surco por surco: por dónde baja cada uno, dónde entrega el agua y adónde va esa agua después, con la dirección resuelta por facetas triangulares —que no redondea a ocho rumbos—.':
+    'Acima está o que o padrão *diz* que faz, com média sobre todas as linhas. Aqui se foi *verificar* sulco por sulco: por onde desce cada um, onde entrega a água e para onde vai essa água depois, com a direção resolvida por facetas triangulares —que não arredonda para oito rumos—.',
+  'El veredicto de arriba dice que el patrón está bien y *{fuera} fila(s) no lo están*. No es una contradicción: ese veredicto suma largos y éste cuenta surcos.':
+    'O veredito de cima diz que o padrão está bem e *{fuera} fileira(s) não estão*. Não é uma contradição: esse veredito soma comprimentos e este conta sulcos.',
+  'Tramos': 'Trechos',
+  'Mínimo medible': 'Mínimo mensurável',
+  '{cuantos} punto(s) bajo(s) adentro del surco. El más hondo pide {agua} m de agua para rebalsar.':
+    '{cuantos} ponto(s) baixo(s) dentro do sulco. O mais fundo pede {agua} m de água para transbordar.',
+  'Banda {min}–{max} % · el modelo resuelve {resolucion} m de desnivel':
+    'Faixa {min}–{max} % · o modelo resolve {resolucion} m de desnível',
+  ' · el piso necesita {largo} m de surco': ' · o piso precisa de {largo} m de sulco',
+  ' · D8 se desvía {desvio}° de media acá': ' · D8 se desvia {desvio}° em média aqui',
+  'Por qué se mide así': 'Por que se mede assim',
+  '*Por facetas triangulares y no por ocho rumbos.* El «hacia qué lado» del veredicto de arriba sale de una acumulación de flujo que manda toda el agua de cada celda a uno de sus ocho vecinos, separados por {separacion}°: una ladera que mira al {error}° se resuelve como si mirara al 0 o al 45. El método de las ocho facetas arma planos exactos por tres puntos y devuelve un ángulo continuo.':
+    '*Por facetas triangulares e não por oito rumos.* O «para que lado» do veredito de cima sai de uma acumulação de fluxo que manda toda a água de cada célula para um dos seus oito vizinhos, separados por {separacion}°: uma encosta que olha para {error}° se resolve como se olhasse para 0 ou para 45. O método das oito facetas monta planos exatos por três pontos e devolve um ângulo contínuo.',
+  '*Fila por fila y no un promedio.* El estándar limita el grado de cada surco, uno por uno. Un surco entero fuera de grado pesa 1/N del largo del patrón, así que con 40 líneas diez pueden estar enteras fuera y el conjunto sigue leyéndose bien.':
+    '*Fileira por fileira e não uma média.* O padrão normativo limita o grau de cada sulco, um por um. Um sulco inteiro fora de grau pesa 1/N do comprimento do padrão, então com 40 linhas dez podem estar inteiras fora e o conjunto continua se lendo bem.',
+  '*Un surco puede tener toda su deriva en la banda y no desaguar.* Si baja hacia un punto de su propio recorrido, el agua se junta ahí. Por eso se mira el perfil entero y no el valor absoluto de cada tramo.':
+    '*Um sulco pode ter toda a sua deriva dentro da faixa e não desaguar.* Se desce para um ponto do seu próprio percurso, a água se junta ali. Por isso se olha o perfil inteiro e não o valor absoluto de cada trecho.',
+  '*Y hay un piso que no es del método, es del dato.* Con {resolucion} m de resolución vertical, una deriva chica no se distingue de cero hasta que el surco es largo. Cuando no se distingue, acequia no imprime el número: dice que no lo puede medir.':
+    '*E há um piso que não é do método, é do dado.* Com {resolucion} m de resolução vertical, uma deriva pequena não se distingue de zero até que o sulco seja longo. Quando não se distingue, o acequia não imprime o número: diz que não consegue medi-lo.',
+
+  // ── Los seis veredictos de cada fila, en la píldora y en el detalle ──
+  'no se puede medir': 'não se pode medir',
+  'sin dato': 'sem dado',
+  'debajo del piso': 'abaixo do piso',
+  'pasa el techo': 'passa o teto',
+  'va a la vertiente': 'vai para o vale',
+
+  // ── Adónde va el agua que sale del surco ──
+  'El agua que sale por acá baja {largo} m y se mete en el eje de un valle ({caida} m de caída).':
+    'A água que sai por aqui desce {largo} m e entra no eixo de um vale ({caida} m de queda).',
+  'El agua que sale por acá recorre {largo} m y se va del terreno relevado.':
+    'A água que sai por aqui percorre {largo} m e sai do terreno levantado.',
+  'El agua que sale por acá se queda sin pendiente a los {largo} m: un llano o un hoyo del modelo.':
+    'A água que sai por aqui fica sem declive aos {largo} m: um plano ou um buraco do modelo.',
+  'El agua que sale por acá sigue bajando más allá de los {largo} m que se miraron.':
+    'A água que sai por aqui continua descendo além dos {largo} m que foram olhados.',
+
+  // ── El motor: la banda de deriva del surco ──
+  'Con {pend} % de pendiente el surco no puede drenar al 0,2 % que pide el suelo sin pasarse del grado máximo (la mitad de la pendiente del terreno). En terreno así de plano el laboreo en contorno no es la herramienta: el estándar lo da por efectivo entre 2 y 10 % de pendiente.':
+    'Com {pend} % de declive o sulco não consegue drenar aos 0,2 % que o solo pede sem passar do grau máximo (a metade do declive do terreno). Em terreno assim tão plano o cultivo em contorno não é a ferramenta: o padrão normativo o dá por efetivo entre 2 e 10 % de declive.',
+  'El surco tiene que correr entre {min} % y {max} %: el piso es el drenaje que pide un suelo de infiltración lenta, y el techo es la mitad de la pendiente del terreno.':
+    'O sulco tem que correr entre {min} % e {max} %: o piso é a drenagem que um solo de infiltração lenta pede, e o teto é a metade do declive do terreno.',
+  'El surco puede correr hasta {max} %, la mitad de la pendiente del terreno con tope de 4 %. Sin suelo de infiltración lenta no hay piso de drenaje, pero sí lo hay de función: a cero no mueve agua.':
+    'O sulco pode correr até {max} %, a metade do declive do terreno com teto de 4 %. Sem solo de infiltração lenta não há piso de drenagem, mas há um de função: a zero não move água.',
+
+  // ── El motor: si el patrón corresponde acá ──
+  '{pct} % de pendiente son {deg}°, arriba de los 20° en los que puede convenir otro patrón: surcos a 90° de las curvas, para que la máquina gire en lo plano de arriba y de abajo.':
+    '{pct} % de declive são {deg}°, acima dos 20° em que pode convir outro padrão: sulcos a 90° das curvas, para que a máquina gire no plano de cima e de baixo.',
+  'Arriba del 10 % de pendiente el laboreo en contorno es menos efectivo para frenar la erosión; acá hay {pct} %.':
+    'Acima de 10 % de declive o cultivo em contorno é menos efetivo para frear a erosão; aqui há {pct} %.',
+  'Debajo del 2 % de pendiente la práctica pierde sentido —no hay escurrimiento que redirigir— y el surco apenas puede drenar; acá hay {pct} %.':
+    'Abaixo de 2 % de declive a prática perde sentido —não há escoamento para redirecionar— e o sulco mal consegue drenar; aqui há {pct} %.',
+  'La ladera mide {largo} m. Arriba de los 122 m (400 pies) «the volume and velocity of overland flow exceeds the capacity of the contour ridges to contain them»: hace falta cortar la ladera con otra práctica, no estirar el patrón.':
+    'A encosta mede {largo} m. Acima dos 122 m (400 pés) «the volume and velocity of overland flow exceeds the capacity of the contour ridges to contain them»: é preciso cortar a encosta com outra prática, não esticar o padrão.',
+  'La ladera mide {largo} m, debajo de los 30 m (100 pies) del rango de mayor efectividad. No invalida el patrón: lo vuelve poco relevante.':
+    'A encosta mede {largo} m, abaixo dos 30 m (100 pés) da faixa de maior efetividade. Não invalida o padrão: torna-o pouco relevante.',
+  'La tormenta de 10 años y 24 h deja {mm} mm, por encima de los 165 mm (6,5 pulgadas) arriba de los cuales el estándar da la práctica por menos efectiva. El patrón sigue sirviendo para repartir el agua de las lluvias comunes, pero no es el que va a contener la grande.':
+    'A tormenta de 10 anos e 24 h deixa {mm} mm, acima dos 165 mm (6,5 polegadas) a partir dos quais o padrão normativo dá a prática por menos efetiva. O padrão continua servindo para repartir a água das chuvas comuns, mas não é o que vai conter a grande.',
+
+  // ── El motor: qué está haciendo el patrón con el agua ──
+  'El {pct} del patrón corre con más del {techo} % de pendiente a lo largo del surco. Pasado ese grado el surco deja de repartir agua y se convierte en un canal que erosiona: hay que arrancar una directriz nueva más arriba o más abajo en vez de estirar esta.':
+    'O {pct} do padrão corre com mais de {techo} % de declive ao longo do sulco. Passado esse grau o sulco deixa de repartir água e se torna um canal que erode: há que começar uma diretriz nova mais acima ou mais abaixo em vez de esticar esta.',
+  'Sólo el {pct} del patrón lleva el agua hacia la ladera: el resto la lleva hacia la vertiente, que es lo contrario de lo que el método busca. Dos cosas lo producen y las dos tienen remedio publicado. Si es el lado del pareo, la directriz se parea hacia arriba en los lomos y hacia abajo en las vertientes por debajo de la keyline. Si el patrón da la vuelta por el vértice de la directriz —el fondo de la vertiente—, ahí el método no manda seguir de largo: la vertiente se trabaja en dos mitades, con el eje del valle como línea divisoria.':
+    'Só o {pct} do padrão leva a água para a encosta: o resto a leva para o vale, que é o contrário do que o método busca. Duas coisas o produzem e as duas têm remédio publicado. Se é o lado do pareamento, a diretriz se pareia para cima nas cristas e para baixo nos vales abaixo da keyline. Se o padrão dá a volta pelo vértice da diretriz —o fundo do vale—, ali o método não manda seguir em frente: o vale se trabalha em duas metades, com o eixo do vale como linha divisória.',
+  'Esto es laboreo en contorno, no patrón Keyline: el {pct} del largo corre con menos de {piso} %, así que el surco no mueve el agua de lugar. Sirve para frenar la erosión; no reparte agua de la vertiente a la ladera.':
+    'Isto é cultivo em contorno, não padrão Keyline: o {pct} do comprimento corre com menos de {piso} %, então o sulco não move a água de lugar. Serve para frear a erosão; não reparte água do vale para a encosta.',
+  'Esto es laboreo en contorno, no patrón Keyline: el {pct} del largo corre sin pendiente apreciable, así que el surco no mueve el agua de lugar. Sirve para frenar la erosión; no reparte agua de la vertiente a la ladera.':
+    'Isto é cultivo em contorno, não padrão Keyline: o {pct} do comprimento corre sem declive apreciável, então o sulco não move a água de lugar. Serve para frear a erosão; não reparte água do vale para a encosta.',
+  'El {ladera} del patrón lleva el agua hacia la ladera y el {banda} corre con una pendiente dentro de la banda publicada ({min}–{max} %). Es lo que el método pide: sacar el agua del eje del valle y repartirla en el lomo.':
+    'O {ladera} do padrão leva a água para a encosta e o {banda} corre com um declive dentro da faixa publicada ({min}–{max} %). É o que o método pede: tirar a água do eixo do vale e repartí-la na crista.',
+
+  // ── El motor: el keypoint y el patrón dibujado ──
+  'Keypoint a {cota} m: la pendiente del valle pasa de ~{arriba}% (arriba) a ~{abajo}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo. SRTM orientativo.':
+    'Keypoint a {cota} m: o declive do vale passa de ~{arriba}% (acima) a ~{abajo}% (abaixo). Para o que este ponto serve é para localizar água: é a cota mais alta em que um barramento represa neste vale, e a curva que passa por ele marca o espelho de água dessa barragem. O padrão de cultivo NÃO se desenha a partir daqui: sai de uma diretriz simplificada, mais abaixo. SRTM orientativo.',
+  '{lineas} líneas a {espaciado} m, paralelas a una directriz de {vertices} vértices (simplificada con {tolerancia} m de tolerancia y redondeada con {radio} m de radio), con {maniobra} m de maniobra libres en el borde. La deriva media del surco es {deriva} %. SRTM orientativo.':
+    '{lineas} linhas a {espaciado} m, paralelas a uma diretriz de {vertices} vértices (simplificada com {tolerancia} m de tolerância e arredondada com {radio} m de raio), com {maniobra} m de manobra livres na borda. A deriva média do sulco é {deriva} %. SRTM orientativo.',
+  '{cuantos} vértice(s) de la directriz piden un giro mayor al que la mayoría de los tractores puede hacer: redondealos o corré la directriz. Por cada 10° que se abre un vértice, la pendiente de los rayos cambia unos {grados}°.':
+    '{cuantos} vértice(s) da diretriz pedem um giro maior do que a maioria dos tratores consegue fazer: arredonde-os ou desloque a diretriz. Por cada 10° que um vértice se abre, o declive dos raios muda uns {grados}°.',
+
+  // ── El motor: el veredicto de cada fila ──
+  'El surco baja hacia un punto de su propio recorrido y el agua se queda ahí: hay que llenar {prominencia} m para que rebalse. La deriva puede estar dentro de la banda en todos sus tramos y no desaguar igual, que es lo que el estándar pide cuando dice «positive row drainage».':
+    'O sulco desce para um ponto do seu próprio percurso e a água fica ali: há que encher {prominencia} m para que transborde. A deriva pode estar dentro da faixa em todos os seus trechos e não desaguar mesmo assim, que é o que o padrão normativo pede quando diz «positive row drainage».',
+  'El surco baja hacia {puntos} puntos de su propio recorrido y el agua se queda ahí: hay que llenar {prominencia} m para que rebalse. La deriva puede estar dentro de la banda en todos sus tramos y no desaguar igual, que es lo que el estándar pide cuando dice «positive row drainage».':
+    'O sulco desce para {puntos} pontos do seu próprio percurso e a água fica ali: há que encher {prominencia} m para que transborde. A deriva pode estar dentro da faixa em todos os seus trechos e não desaguar mesmo assim, que é o que o padrão normativo pede quando diz «positive row drainage».',
+  'Una rama corre con {deriva} % contra el techo de {techo} %. Pasado ese grado el surco deja de repartir agua y la concentra.':
+    'Um ramo corre com {deriva} % contra o teto de {techo} %. Passado esse grau o sulco deixa de repartir água e a concentra.',
+  'El surco varía {desnivel} m en {largo} m y este modelo resuelve {resolucion} m, así que a esa escala no se distingue si sube, baja o corre a nivel: harían falta {minima} % de deriva para despegarse del dato. El número sale de la cuenta pero no del terreno; eso lo dice un nivel a campo.':
+    'O sulco varia {desnivel} m em {largo} m e este modelo resolve {resolucion} m, então nessa escala não se distingue se sobe, desce ou corre em nível: seriam necessários {minima} % de deriva para se descolar do dado. O número sai da conta mas não do terreno; isso quem diz é um nível no campo.',
+  'Corre con {deriva} %, por debajo del piso de {piso} % que el estándar pide donde el encharcamiento preocupa.':
+    'Corre com {deriva} %, abaixo do piso de {piso} % que o padrão normativo pede onde o encharcamento preocupa.',
+  'El agua que sale de este surco llega al eje de un valle {largo} m más abajo. Es el camino que el método quiere cortar: en vez de repartirse en el lomo, se suma a la que ya corre concentrada.':
+    'A água que sai deste sulco chega ao eixo de um vale {largo} m mais abaixo. É o caminho que o método quer cortar: em vez de se repartir na crista, se soma à que já corre concentrada.',
+  'Drena con {deriva} %, dentro de la banda, y entrega el agua afuera del eje.':
+    'Drena com {deriva} %, dentro da faixa, e entrega a água fora do eixo.',
+
+  // ── El motor: lo que hay que saber de la medición entera ──
+  'El veredicto del patrón suma largos: la fracción excedida es largo excedido sobre largo total. Un surco entero fuera de grado pesa 1/N del patrón, así que con 40 líneas diez pueden estar enteras fuera y el conjunto sigue leyéndose bien. El estándar no limita un promedio: limita cada surco.':
+    'O veredito do padrão soma comprimentos: a fração excedida é comprimento excedido sobre comprimento total. Um sulco inteiro fora de grau pesa 1/N do padrão, então com 40 linhas dez podem estar inteiras fora e o conjunto continua se lendo bem. O padrão normativo não limita uma média: limita cada sulco.',
+  'El piso publicado de {piso} % sobre un modelo que resuelve {resolucion} m de desnivel necesita {largo} m de surco para distinguirse de cero, y {cortas} de {filas} filas son más cortas que eso. En esas filas acequia no puede decir si el surco drena o encharca: lo dice un nivel a campo.':
+    'O piso publicado de {piso} % sobre um modelo que resolve {resolucion} m de desnível precisa de {largo} m de sulco para se distinguir de zero, e {cortas} de {filas} fileiras são mais curtas que isso. Nessas fileiras o acequia não pode dizer se o sulco drena ou encharca: quem diz é um nível no campo.',
+  '{cuantas} de {filas} filas tienen una deriva por debajo de lo que este modelo distingue. No se les imprime el número, que es distinto de decir que corren a nivel.':
+    '{cuantas} de {filas} fileiras têm uma deriva abaixo do que este modelo distingue. Não se imprime o número delas, que é diferente de dizer que correm em nível.',
+  'Se validaron las primeras {validadas} filas de {total} por costo de cálculo.':
+    'Foram validadas as primeiras {validadas} fileiras de {total} por custo de cálculo.',
+  'La dirección del agua se resuelve por facetas triangulares, que no redondea a ocho rumbos; el eje del valle, en cambio, sigue saliendo de la acumulación D8, que sí redondea. Y todo esto es el modelo de elevación: un surco se replantea con nivel, no con un satélite.':
+    'A direção da água se resolve por facetas triangulares, que não arredonda para oito rumos; o eixo do vale, por outro lado, continua saindo da acumulação D8, que sim arredonda. E tudo isto é o modelo de elevação: um sulco se loca com nível, não com um satélite.',
+
+  // ── El motor: la lectura de la validación ──
+  'Las {filas} filas que se pudieron medir drenan y entregan el agua afuera del eje.':
+    'As {filas} fileiras que se pudieram medir drenam e entregam a água fora do eixo.',
+  'Las {filas} filas que se pudieron medir drenan y entregan el agua afuera del eje, aunque en {dudosas} de ellas la deriva queda por debajo de lo que el modelo distingue.':
+    'As {filas} fileiras que se pudieram medir drenam e entregam a água fora do eixo, embora em {dudosas} delas a deriva fique abaixo do que o modelo distingue.',
+  '{fuera} de {filas} filas no hacen lo que el patrón dice.':
+    '{fuera} de {filas} fileiras não fazem o que o padrão diz.',
+  '{n} fila(s) juntan el agua adentro del surco y no desaguan.':
+    '{n} fileira(s) juntam a água dentro do sulco e não desaguam.',
+  '{n} fila(s) entregan el agua al eje de un valle.':
+    '{n} fileira(s) entregam a água ao eixo de um vale.',
+  '{n} fila(s) pasan el techo de grado.': '{n} fileira(s) passam o teto de grau.',
+  '{n} fila(s) corren por debajo del piso.': '{n} fileira(s) correm abaixo do piso.',
+  'Son el {pct} % del largo dibujado, y por eso el veredicto del conjunto puede no haberlas mostrado: ese veredicto promedia largos y el estándar limita cada surco.':
+    'São {pct} % do comprimento desenhado, e por isso o veredito do conjunto pode não as ter mostrado: esse veredito faz média de comprimentos e o padrão normativo limita cada sulco.',
+
 };

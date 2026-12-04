@@ -24,6 +24,11 @@ import {
   type TramoPatron,
 } from '@/lib/keylineGeometria';
 import { generarPatronCultivo, derivaDelTramo } from '@/lib/keyline';
+import { textoDeAviso, type Aviso } from '@/lib/aviso';
+
+/** La prosa del motor son plantillas: acá se la lee en castellano. */
+const dice = (a: Aviso) => textoDeAviso(a);
+const dicen = (as: readonly Aviso[]) => as.map(textoDeAviso).join(' ');
 import { grillaMetrica, puntoMetrico } from '../topografia/_grilla';
 
 const PIE_M = 0.3048;
@@ -114,7 +119,7 @@ describe('bandaDeriva', () => {
     const b = bandaDeriva({ pendienteTerreno_pct: 0.3, grupoHidro: 'D' });
     expect(b.bandaVacia).toBe(true);
     expect(b.min_pct).toBeGreaterThan(b.max_pct);
-    expect(b.nota).toMatch(/entre 2 y 10/);
+    expect(dice(b.nota)).toMatch(/entre 2 y 10/);
   });
 });
 
@@ -131,7 +136,7 @@ describe('aptitudKeyline', () => {
   it('arriba del 10 % es menos efectivo y se avisa', () => {
     const a = aptitudKeyline({ pendiente_pct: 12 });
     expect(a.grado).toBe('con_reservas');
-    expect(a.motivos.join(' ')).toMatch(/10 %/);
+    expect(dicen(a.motivos)).toMatch(/10 %/);
   });
 
   it('arriba de 20° manda otro patrón: surcos a 90° de las curvas', () => {
@@ -141,33 +146,33 @@ describe('aptitudKeyline', () => {
     expect(justoAbajo.grado).toBe('con_reservas');
     const justoArriba = aptitudKeyline({ pendiente_pct: 37 });
     expect(justoArriba.grado).toBe('otro_patron');
-    expect(justoArriba.motivos.join(' ')).toMatch(/90°/);
+    expect(dicen(justoArriba.motivos)).toMatch(/90°/);
   });
 
   it('debajo del 2 % la práctica pierde sentido', () => {
     const a = aptitudKeyline({ pendiente_pct: 1 });
     expect(a.grado).toBe('con_reservas');
-    expect(a.motivos.join(' ')).toMatch(/2 %/);
+    expect(dicen(a.motivos)).toMatch(/2 %/);
   });
 
   it('una ladera de más de 400 pies desborda la capacidad de los surcos', () => {
     const a = aptitudKeyline({ pendiente_pct: 5, largoLadera_m: 150 });
     expect(a.grado).toBe('con_reservas');
-    expect(a.motivos.join(' ')).toMatch(/122 m/);
+    expect(dicen(a.motivos)).toMatch(/122 m/);
   });
 
   it('una ladera de menos de 100 pies no invalida el patrón: lo vuelve poco relevante', () => {
     const a = aptitudKeyline({ pendiente_pct: 5, largoLadera_m: 20 });
     expect(a.grado).toBe('apto');
     expect(a.motivos).toHaveLength(1);
-    expect(a.motivos[0]).toMatch(/poco relevante/);
+    expect(dice(a.motivos[0]!)).toMatch(/poco relevante/);
   });
 
   it('con una tormenta de 10 años por encima de 165 mm pierde efectividad', () => {
     expect(aptitudKeyline({ pendiente_pct: 5, lluvia10a24h_mm: 160 }).grado).toBe('apto');
     const a = aptitudKeyline({ pendiente_pct: 5, lluvia10a24h_mm: 180 });
     expect(a.grado).toBe('con_reservas');
-    expect(a.motivos.join(' ')).toMatch(/165 mm/);
+    expect(dicen(a.motivos)).toMatch(/165 mm/);
   });
 });
 
@@ -306,7 +311,7 @@ describe('resumirPatron', () => {
     expect(r.fraccionHaciaLadera).toBe(1);
     expect(r.fraccionEnBanda).toBe(1);
     expect(r.deriva_media_pct).toBeCloseTo(1.5, 2);
-    expect(leerVeredicto(r, banda)).toMatch(/hacia la ladera/);
+    expect(dice(leerVeredicto(r, banda))).toMatch(/hacia la ladera/);
   });
 
   it('CORRER A NIVEL NO ES PATRÓN KEYLINE: es laboreo en contorno', () => {
@@ -316,14 +321,14 @@ describe('resumirPatron', () => {
     const r = resumirPatron(tramos(10, 0.02, true), banda);
     expect(r.veredicto).toBe('contorno');
     expect(r.fraccionEnBanda).toBe(0);
-    expect(leerVeredicto(r, banda)).toMatch(/no mueve el agua de lugar/);
+    expect(dice(leerVeredicto(r, banda))).toMatch(/no mueve el agua de lugar/);
   });
 
   it('si el agua va hacia la vertiente, el patrón está invertido', () => {
     const r = resumirPatron(tramos(10, 1.5, false), banda);
     expect(r.veredicto).toBe('reversa');
     expect(r.fraccionHaciaLadera).toBe(0);
-    expect(leerVeredicto(r, banda)).toMatch(/lo contrario/);
+    expect(dice(leerVeredicto(r, banda))).toMatch(/lo contrario/);
   });
 
   it('si la deriva se pasa del techo, eso manda sobre cualquier otra cosa', () => {
@@ -332,7 +337,7 @@ describe('resumirPatron', () => {
     const r = resumirPatron([...tramos(5, 6, false), ...tramos(5, 1.5, false)], banda);
     expect(r.veredicto).toBe('excede');
     expect(r.fraccionExcedida).toBe(0.5);
-    expect(leerVeredicto(r, banda)).toMatch(/directriz nueva/);
+    expect(dice(leerVeredicto(r, banda))).toMatch(/directriz nueva/);
   });
 
   it('un excedido chico no cambia el veredicto: la obra tolera un retoque', () => {
@@ -566,7 +571,7 @@ describe('generarPatronCultivo — las dos reglas opuestas, cada una en su forma
     expect(p.version).toBe(2);
     expect(p.verticesDirectriz).toBeGreaterThanOrEqual(2);
     expect(p.verticesDirectriz).toBeLessThan(15);
-    expect(p.lectura.length).toBeGreaterThan(40);
+    expect(dice(p.lectura).length).toBeGreaterThan(40);
     expect(p.fuentes.join(' ')).toMatch(/Yeomans/);
     expect(p.fuentes.join(' ')).toMatch(/Pavlov/);
     expect(p.fuentes.join(' ')).toMatch(/330/);

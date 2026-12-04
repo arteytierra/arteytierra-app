@@ -86,6 +86,60 @@ import { elevacionEn } from './cutfill';
 import { pasoEfectivoM, type GrillaElevacion } from './grillaElevacion';
 import { intervaloConfiableRemoto } from './curvasNivel';
 import type { BandaDeriva } from './keylineGeometria';
+import type { Aviso } from './aviso';
+
+/**
+ * Las veinte oraciones de este módulo, como plantillas del contrato
+ * `lib/aviso.ts`.
+ *
+ * Dos decisiones que no son de estilo. Una: el veredicto de encharcamiento son
+ * **dos** plantillas, porque la oración decía «baja hacia un punto» o «baja
+ * hacia 3 puntos» con un ternario adentro, y un ternario adentro de una
+ * oración la parte en pedazos que no se traducen. Dos: la lectura de la
+ * validación devuelve **varias oraciones enteras** en vez de una sola armada
+ * con `partes.join(', ')`: una lista de cláusulas pegadas con comas al correr
+ * no existe en ningún archivo, así que no hay clave que buscar en el
+ * catálogo, y las cláusulas sueltas tampoco se traducen porque en otro idioma
+ * la concordancia cae en otro lugar de la frase.
+ */
+const AVISOS = {
+  // ── El veredicto de cada fila.
+  encharcaUnPunto: 'El surco baja hacia un punto de su propio recorrido y el agua se queda ahí: hay que llenar {prominencia} m para que rebalse. La deriva puede estar dentro de la banda en todos sus tramos y no desaguar igual, que es lo que el estándar pide cuando dice «positive row drainage».',
+  encharcaVariosPuntos: 'El surco baja hacia {puntos} puntos de su propio recorrido y el agua se queda ahí: hay que llenar {prominencia} m para que rebalse. La deriva puede estar dentro de la banda en todos sus tramos y no desaguar igual, que es lo que el estándar pide cuando dice «positive row drainage».',
+  excede: 'Una rama corre con {deriva} % contra el techo de {techo} %. Pasado ese grado el surco deja de repartir agua y la concentra.',
+  noMedible: 'El surco varía {desnivel} m en {largo} m y este modelo resuelve {resolucion} m, así que a esa escala no se distingue si sube, baja o corre a nivel: harían falta {minima} % de deriva para despegarse del dato. El número sale de la cuenta pero no del terreno; eso lo dice un nivel a campo.',
+  sinDrenaje: 'Corre con {deriva} %, por debajo del piso de {piso} % que el estándar pide donde el encharcamiento preocupa.',
+  aLaVertiente: 'El agua que sale de este surco llega al eje de un valle {largo} m más abajo. Es el camino que el método quiere cortar: en vez de repartirse en el lomo, se suma a la que ya corre concentrada.',
+  drena: 'Drena con {deriva} %, dentro de la banda, y entrega el agua afuera del eje.',
+
+  // ── Lo que hay que saber de la medición entera.
+  elPromedioEscondeLaFila: 'El veredicto del patrón suma largos: la fracción excedida es largo excedido sobre largo total. Un surco entero fuera de grado pesa 1/N del patrón, así que con 40 líneas diez pueden estar enteras fuera y el conjunto sigue leyéndose bien. El estándar no limita un promedio: limita cada surco.',
+  filasCortasParaElPiso: 'El piso publicado de {piso} % sobre un modelo que resuelve {resolucion} m de desnivel necesita {largo} m de surco para distinguirse de cero, y {cortas} de {filas} filas son más cortas que eso. En esas filas acequia no puede decir si el surco drena o encharca: lo dice un nivel a campo.',
+  derivaPorDebajoDelDato: '{cuantas} de {filas} filas tienen una deriva por debajo de lo que este modelo distingue. No se les imprime el número, que es distinto de decir que corren a nivel.',
+  soloLasPrimeras: 'Se validaron las primeras {validadas} filas de {total} por costo de cálculo.',
+  comoSeResuelveLaDireccion: 'La dirección del agua se resuelve por facetas triangulares, que no redondea a ocho rumbos; el eje del valle, en cambio, sigue saliendo de la acumulación D8, que sí redondea. Y todo esto es el modelo de elevación: un surco se replantea con nivel, no con un satélite.',
+
+  // ── La lectura de la validación. Las cuatro del medio son oraciones
+  //    enteras, cada una con su propio sujeto, y no cláusulas que se unen.
+  todasDrenan: 'Las {filas} filas que se pudieron medir drenan y entregan el agua afuera del eje.',
+  todasDrenanConDudas: 'Las {filas} filas que se pudieron medir drenan y entregan el agua afuera del eje, aunque en {dudosas} de ellas la deriva queda por debajo de lo que el modelo distingue.',
+  cuantasNoHacenLoQueDice: '{fuera} de {filas} filas no hacen lo que el patrón dice.',
+  juntanElAgua: '{n} fila(s) juntan el agua adentro del surco y no desaguan.',
+  vanAlEjeDelValle: '{n} fila(s) entregan el agua al eje de un valle.',
+  pasanElTecho: '{n} fila(s) pasan el techo de grado.',
+  correnBajoElPiso: '{n} fila(s) corren por debajo del piso.',
+  yCuantoDelLargoSon: 'Son el {pct} % del largo dibujado, y por eso el veredicto del conjunto puede no haberlas mostrado: ese veredicto promedia largos y el estándar limita cada surco.',
+} as const;
+
+/**
+ * Las veinte, para que un test pueda exigirlas todas alcanzables.
+ *
+ * Diecinueve las devuelve una rama del motor. La vigésima
+ * —`elPromedioEscondeLaFila`— no la devuelve ninguna: sale por la constante
+ * exportada, que la pantalla imprime adentro de su propio aviso. El test la
+ * alcanza por ahí.
+ */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
 
 export const FUENTE_TARBOTON =
   'Tarboton, D. G. (1997), «A new method for the determination of flow directions and upslope areas in grid '
@@ -637,7 +691,7 @@ export interface FilaValidada {
   sumideros: Array<{ lat: number; lng: number; prominencia_m: number }>;
   destinos: DestinoDeSalida[];
   veredicto: VeredictoFila;
-  motivo: string;
+  motivo: Aviso;
 }
 
 export interface SesgoD8 {
@@ -660,7 +714,7 @@ export interface ValidacionPatron {
   /** Largo de surco que haría falta para que el piso de la banda se distinga. */
   largoParaElPiso_m: number | null;
   sesgoD8: SesgoD8 | null;
-  advertencias: string[];
+  advertencias: Aviso[];
   fuentes: string[];
 }
 
@@ -690,52 +744,63 @@ function veredictoDeFila(
   p: PerfilSurco,
   banda: BandaDeriva,
   destinos: DestinoDeSalida[],
-): { veredicto: VeredictoFila; motivo: string } {
+): { veredicto: VeredictoFila; motivo: Aviso } {
   const sumideros = p.salidas.filter(s => s.tipo === 'sumidero');
   if (sumideros.length > 0) {
     const peor = sumideros.reduce((m, s) => (s.prominencia_m > m.prominencia_m ? s : m), sumideros[0]!);
+    const prominencia = peor.prominencia_m.toFixed(2);
     return {
       veredicto: 'encharca',
-      motivo: `El surco baja hacia ${sumideros.length === 1 ? 'un punto' : `${sumideros.length} puntos`} de su propio `
-        + `recorrido y el agua se queda ahí: hay que llenar ${peor.prominencia_m.toFixed(2)} m para que rebalse. `
-        + 'La deriva puede estar dentro de la banda en todos sus tramos y no desaguar igual, que es lo que el '
-        + 'estándar pide cuando dice «positive row drainage».',
+      motivo: sumideros.length === 1
+        ? { clave: AVISOS.encharcaUnPunto, datos: { prominencia } }
+        : {
+          clave: AVISOS.encharcaVariosPuntos,
+          datos: { puntos: sumideros.length, prominencia },
+        },
     };
   }
   if (p.deriva_max_pct > banda.max_pct) {
     return {
       veredicto: 'excede',
-      motivo: `Una rama corre con ${p.deriva_max_pct.toFixed(2)} % contra el techo de ${banda.max_pct.toFixed(2)} %. `
-        + 'Pasado ese grado el surco deja de repartir agua y la concentra.',
+      motivo: {
+        clave: AVISOS.excede,
+        datos: { deriva: p.deriva_max_pct.toFixed(2), techo: banda.max_pct.toFixed(2) },
+      },
     };
   }
   if (!p.medible) {
     return {
       veredicto: 'no_medible',
-      motivo: `El surco varía ${p.desnivel_m.toFixed(2)} m en ${p.largo_m.toFixed(0)} m y este modelo resuelve `
-        + `${p.resolucion_m.toFixed(1)} m, así que a esa escala no se distingue si sube, baja o corre a nivel: `
-        + `harían falta ${p.resolucion_pct.toFixed(2)} % de deriva para despegarse del dato. El número sale de la `
-        + 'cuenta pero no del terreno; eso lo dice un nivel a campo.',
+      motivo: {
+        clave: AVISOS.noMedible,
+        datos: {
+          desnivel: p.desnivel_m.toFixed(2),
+          largo: p.largo_m.toFixed(0),
+          resolucion: p.resolucion_m.toFixed(1),
+          minima: p.resolucion_pct.toFixed(2),
+        },
+      },
     };
   }
   if (banda.min_pct > 0 && p.deriva_max_pct < banda.min_pct) {
     return {
       veredicto: 'sin_drenaje',
-      motivo: `Corre con ${p.deriva_max_pct.toFixed(2)} %, por debajo del piso de ${banda.min_pct.toFixed(1)} % que `
-        + 'el estándar pide donde el encharcamiento preocupa.',
+      motivo: {
+        clave: AVISOS.sinDrenaje,
+        datos: { deriva: p.deriva_max_pct.toFixed(2), piso: banda.min_pct.toFixed(1) },
+      },
     };
   }
   const alValle = destinos.find(d => d.final === 'eje_de_valle');
   if (alValle) {
     return {
       veredicto: 'a_la_vertiente',
-      motivo: `El agua que sale de este surco llega al eje de un valle ${alValle.largo_m} m más abajo. Es el camino `
-        + 'que el método quiere cortar: en vez de repartirse en el lomo, se suma a la que ya corre concentrada.',
+      motivo: { clave: AVISOS.aLaVertiente, datos: { largo: alValle.largo_m } },
     };
   }
   return {
     veredicto: 'drena',
-    motivo: `Drena con ${p.deriva_max_pct.toFixed(2)} %, dentro de la banda, y entrega el agua afuera del eje.`,
+    motivo: { clave: AVISOS.drena, datos: { deriva: p.deriva_max_pct.toFixed(2) } },
   };
 }
 
@@ -743,10 +808,7 @@ function veredictoDeFila(
  * Lo que el promedio escondía, en una frase que se puede verificar con la
  * cuenta: una fila entera fuera de grado pesa 1/N del largo del patrón.
  */
-export const EL_PROMEDIO_ESCONDE_LA_FILA =
-  'El veredicto del patrón suma largos: la fracción excedida es largo excedido sobre largo total. Un surco entero '
-  + 'fuera de grado pesa 1/N del patrón, así que con 40 líneas diez pueden estar enteras fuera y el conjunto sigue '
-  + 'leyéndose bien. El estándar no limita un promedio: limita cada surco.';
+export const EL_PROMEDIO_ESCONDE_LA_FILA: string = AVISOS.elPromedioEscondeLaFila;
 
 /**
  * Valida el patrón dibujado contra el terreno, surco por surco.
@@ -802,34 +864,37 @@ export function validarPatron(
   const fuera = filas.filter(f => !sanas.has(f.veredicto));
   const largoTotal = filas.reduce((s, f) => s + f.largo_m, 0) || 1;
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   const pisoPct = patron.banda.min_pct;
   const largoParaElPiso = pisoPct > 0 ? Math.round(resolucion / (pisoPct / 100)) : null;
   if (largoParaElPiso !== null) {
     const cortas = filas.filter(f => f.largo_m < largoParaElPiso).length;
     if (cortas > 0) {
-      advertencias.push(
-        `El piso publicado de ${pisoPct.toFixed(1)} % sobre un modelo que resuelve ${resolucion.toFixed(1)} m de `
-        + `desnivel necesita ${largoParaElPiso} m de surco para distinguirse de cero, y ${cortas} de `
-        + `${filas.length} filas son más cortas que eso. En esas filas acequia no puede decir si el surco drena o `
-        + 'encharca: lo dice un nivel a campo.',
-      );
+      advertencias.push({
+        clave: AVISOS.filasCortasParaElPiso,
+        datos: {
+          piso: pisoPct.toFixed(1),
+          resolucion: resolucion.toFixed(1),
+          largo: largoParaElPiso,
+          cortas,
+          filas: filas.length,
+        },
+      });
     }
   }
   if (conteo.no_medible > 0) {
-    advertencias.push(
-      `${conteo.no_medible} de ${filas.length} filas tienen una deriva por debajo de lo que este modelo distingue. `
-      + 'No se les imprime el número, que es distinto de decir que corren a nivel.',
-    );
+    advertencias.push({
+      clave: AVISOS.derivaPorDebajoDelDato,
+      datos: { cuantas: conteo.no_medible, filas: filas.length },
+    });
   }
   if (patron.lineas.length > maxFilas) {
-    advertencias.push(`Se validaron las primeras ${maxFilas} filas de ${patron.lineas.length} por costo de cálculo.`);
+    advertencias.push({
+      clave: AVISOS.soloLasPrimeras,
+      datos: { validadas: maxFilas, total: patron.lineas.length },
+    });
   }
-  advertencias.push(
-    'La dirección del agua se resuelve por facetas triangulares, que no redondea a ocho rumbos; el eje del valle, '
-    + 'en cambio, sigue saliendo de la acumulación D8, que sí redondea. Y todo esto es el modelo de elevación: un '
-    + 'surco se replantea con nivel, no con un satélite.',
-  );
+  advertencias.push({ clave: AVISOS.comoSeResuelveLaDireccion });
 
   return {
     filas,
@@ -879,20 +944,35 @@ export function medirSesgoD8(g: GrillaElevacion, muestra = 1500): SesgoD8 | null
   };
 }
 
-/** Una línea de lectura de la validación, con el porqué y no sólo los números. */
-export function leerValidacion(v: ValidacionPatron): string {
-  const n = v.filas.length;
+/**
+ * La lectura de la validación, con el porqué y no sólo los números.
+ *
+ * Devuelve **oraciones enteras** y no una sola armada al correr. La de antes
+ * pegaba las cláusulas con `partes.join(', ')`, así que la oración que salía
+ * en pantalla no existía en ningún archivo: no había clave que buscar en el
+ * catálogo. Y partirla no alcanzaba: un pedazo como «3 pasa el techo de
+ * grado» tampoco se traduce, porque en otro idioma la concordancia cae en
+ * otro lugar de la frase. Ahora cada una es una oración con su sujeto.
+ */
+export function leerValidacion(v: ValidacionPatron): Aviso[] {
+  const filas = v.filas.length;
   if (v.filasFuera === 0) {
-    const nm = v.conteo.no_medible;
-    return `Las ${n} filas que se pudieron medir drenan y entregan el agua afuera del eje`
-      + (nm > 0 ? `, aunque en ${nm} de ellas la deriva queda por debajo de lo que el modelo distingue.` : '.');
+    const dudosas = v.conteo.no_medible;
+    return [dudosas > 0
+      ? { clave: AVISOS.todasDrenanConDudas, datos: { filas, dudosas } }
+      : { clave: AVISOS.todasDrenan, datos: { filas } }];
   }
-  const partes: string[] = [];
-  if (v.conteo.encharca > 0) partes.push(`${v.conteo.encharca} junta el agua adentro del surco`);
-  if (v.conteo.a_la_vertiente > 0) partes.push(`${v.conteo.a_la_vertiente} la entrega al eje de un valle`);
-  if (v.conteo.excede > 0) partes.push(`${v.conteo.excede} pasa el techo de grado`);
-  if (v.conteo.sin_drenaje > 0) partes.push(`${v.conteo.sin_drenaje} corre por debajo del piso`);
-  return `${v.filasFuera} de ${n} filas no hacen lo que el patrón dice: ${partes.join(', ')}. `
-    + `Son el ${Math.round(v.fraccionDelLargoFuera * 100)} % del largo dibujado, y por eso el veredicto del `
-    + 'conjunto puede no haberlas mostrado: ese veredicto promedia largos y el estándar limita cada surco.';
+  const out: Aviso[] = [
+    { clave: AVISOS.cuantasNoHacenLoQueDice, datos: { fuera: v.filasFuera, filas } },
+  ];
+  const sumar = (clave: string, n: number) => { if (n > 0) out.push({ clave, datos: { n } }); };
+  sumar(AVISOS.juntanElAgua, v.conteo.encharca);
+  sumar(AVISOS.vanAlEjeDelValle, v.conteo.a_la_vertiente);
+  sumar(AVISOS.pasanElTecho, v.conteo.excede);
+  sumar(AVISOS.correnBajoElPiso, v.conteo.sin_drenaje);
+  out.push({
+    clave: AVISOS.yCuantoDelLargoSon,
+    datos: { pct: Math.round(v.fraccionDelLargoFuera * 100) },
+  });
+  return out;
 }
