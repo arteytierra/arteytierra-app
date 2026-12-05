@@ -505,18 +505,96 @@ describe('el camellón habla portugués', () => {
     expect(enPt({ clave: 'Una nota guardada en castellano.' }))
       .toBe('Una nota guardada en castellano.');
   });
+});
 
-  it('LOS OTROS CUATRO MOTORES TODAVÍA HABLAN CASTELLANO, A PROPÓSITO', () => {
-    // La frontera de esta rebanada, escrita. El contrato de la 2d-22 los
-    // dejó listos a los cinco; el portugués entra de a uno, y el día que a
-    // uno de estos le toque, este test lo dice en vez de dejarlo pasar.
-    for (const [nombre, declaradas] of [
-      ['hidrologiaPredio', AVISOS_HIDRO], ['saludCalculo', AVISOS_SALUD],
-      ['cauceEmpastado', AVISOS_CAUCE], ['sueloEnElPapel', AVISOS_PAPEL],
+/**
+ * Las oraciones del contrato que en portugués se escriben igual.
+ *
+ * Una sola, y no es un olvido: en «DEM de {res} m para {objeto} de {area} ha»
+ * las cuatro palabras —de, m, para, ha— se escriben igual en los dos
+ * idiomas, y lo único que tiene palabras —qué se está midiendo— viaja ya
+ * traducido adentro de la marca. Está en el catálogo igual, porque el día que
+ * haya inglés el marco cambia entero.
+ */
+const IGUAL_EN_LOS_DOS = new Set([
+  'DEM de {res} m para {objeto} de {area} ha',
+]);
+
+describe('los cuatro motores del bloque de confianza hablan portugués', () => {
+  it('LAS CIENTO SETENTA Y UNA ORACIONES DEL CONTRATO TIENEN PORTUGUÉS', () => {
+    const sinPt = [...DECLARADAS]
+      .filter(c => enPt({ clave: c }) === c && !IGUAL_EN_LOS_DOS.has(c));
+    expect(sinPt, `sin traducir:\n${sinPt.join('\n')}`).toEqual([]);
+  });
+
+  it('LOS CINCO MOTORES JUNTOS NO DEJAN NINGUNA MARCA A LA VISTA', () => {
+    // El mismo barrido que el del castellano, leído en portugués: una
+    // traducción que se come una marca —o que la escribe `{assim}`— imprime
+    // la llave en la pantalla, y el guardia de textos no puede verlo.
+    const { avisos } = todas();
+    const rotas = avisos
+      .map(a => traducirAviso(pt, a))
+      .filter(t => /[{}]/.test(t));
+    expect(rotas, `marcas sin valor:\n${rotas.join('\n')}`).toEqual([]);
+  });
+
+  it('UN AVISO DE CADA MOTOR SALE EN PORTUGUÉS CON SUS NÚMEROS ADENTRO', () => {
+    // hidrología del predio: un DEM de 30 m sobre 10 ha.
+    const xs: AvisoCalculo[] = [];
+    avisosDeContexto({ fuenteDem: 'glo30', area_ha: 10, objeto: 'cuenca' }, xs);
+    const dem = xs.find(a => a.id === 'dem_grueso')!;
+    expect(enPt(dem.titulo)).toContain('DEM de 30 m para uma bacia');
+    // Con el punto decimal y no la coma: el número sale de `datos` sin pasar
+    // por `formatearNumero`, que es el pendiente de la fase 1 y no algo que
+    // esta rebanada invente. Queda escrito acá para que el día que se arregle
+    // el test lo diga.
+    expect(traducirParrafo(pt, dem.detalle))
+      .toContain('células de lado: cada célula do modelo cobre 0.09 ha');
+
+    // salud del cálculo: el vaso arenoso, la misma oración que el test del
+    // castellano fija carácter por carácter.
+    const vaso = confianzaRepresa({ ...REPRESA, grupo: 'A' })
+      .avisos.find(a => a.id === 'vaso_permeable')!;
+    expect(enPt(vaso.titulo)).toBe('Solo grupo A (arenoso): o vaso perde água');
+    expect(traducirParrafo(pt, vaso.detalle)).toContain('Com 3 mm/dia');
+
+    // cauce empastado: la tormenta de diseño.
+    const seccion = dimensionarCauce(CAUCE)!;
+    const tormenta = seccion.avisos.find(a => a.id === 'cauce_tormenta_de_diseno')!;
+    expect(enPt(tormenta.titulo))
+      .toBe('Dimensionado contra a tormenta de 10 anos e 24 h');
+
+    // el suelo en el papel: la planilla de replanteo.
+    const planilla = avisoPlanillaExpansivo({ expansivo: expansivo('medido') })!;
+    expect(enPt(planilla.titulo))
+      .toBe('Solo expansivo: a cota de um marco não é um número fixo');
+    expect(traducirParrafo(pt, planilla.detalle))
+      .toContain('fendas a cada 20 a 30 cm');
+  });
+
+  it('LO QUE SE MIDE CON EL DEM VIAJA TRADUCIDO ADENTRO DE LA MARCA', () => {
+    // Las tres son de dos o tres palabras en minúscula, que `esProsa` no
+    // puede ver: si no estuvieran nombradas acá, el renglón portugués
+    // imprimiría «para un predio» y los tests quedarían en verde.
+    for (const [objeto, enPortugues] of [
+      ['predio', 'uma propriedade'], ['cuenca', 'uma bacia'],
+      ['espejo', 'um espelho de água'],
     ] as const) {
-      const conPt = declaradas.filter(c => enPt({ clave: c }) !== c);
-      expect(conPt, `${nombre} ya tiene portugués:\n${conPt.join('\n')}`)
-        .toEqual([]);
+      const xs: AvisoCalculo[] = [];
+      avisosDeContexto({ fuenteDem: 'glo30', area_ha: 10, objeto }, xs);
+      expect(enPt(xs.find(a => a.id === 'dem_grueso')!.titulo), objeto)
+        .toContain(enPortugues);
     }
+  });
+
+  it('LA CITA QUE EL CASTELLANO YA TRAE VERTIDA VIAJA TRADUCIDA', () => {
+    // Regla de la casa: una cita textual en inglés se queda en inglés en
+    // todos los idiomas. Esta no lo es: Escobedo 1988 publicó «not very
+    // significant» y el castellano ya la trae vertida, así que dejarla en
+    // castellano adentro del portugués sería citar una traducción ajena
+    // como si fuera el original.
+    const a = avisoMaterialesExpansivo({ expansivo: expansivo('medido') })!;
+    expect(traducirParrafo(pt, a.detalle))
+      .toContain('«não muito significativos»');
   });
 });

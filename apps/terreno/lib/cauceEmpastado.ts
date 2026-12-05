@@ -881,72 +881,28 @@ export function dimensionarCauce(e: EntradaCauce): SeccionCauce | null {
 /** Las oraciones de los avisos de este motor, una por línea. */
 const AVISOS = {
   fueraDeTabla: 'El caudal queda afuera de las tablas publicadas',
-  fueraDeTablaDetalle: 'Las tablas de diseño del capítulo cubren de {min} a '
-    + '{max} m³/s y acá el pico es de {pico} m³/s. Las ecuaciones no tienen '
-    + 'ese corte y la sección está calculada con ellas, pero afuera de ese '
-    + 'rango no hay una tabla impresa contra la cual contrastar el resultado. '
-    + 'Para un cauce de parcela el caudal suele caer por abajo, que es el lado '
-    + 'bueno: la sección sale chica y la gobierna el ancho mínimo de la '
-    + 'máquina que la va a mantener, no la hidráulica.',
+  fueraDeTablaDetalle: 'Las tablas de diseño del capítulo cubren de {min} a {max} m³/s y acá el pico es de {pico} m³/s. Las ecuaciones no tienen ese corte y la sección está calculada con ellas, pero afuera de ese rango no hay una tabla impresa contra la cual contrastar el resultado. Para un cauce de parcela el caudal suele caer por abajo, que es el lado bueno: la sección sale chica y la gobierna el ancho mínimo de la máquina que la va a mantener, no la hidráulica.',
 
-  pendienteFueraDeRango: 'La pendiente del cauce ({pct} %) está afuera del '
-    + 'rango publicado',
-  pendienteFueraDeRangoDetalle: 'Las tablas del capítulo van del {min} al '
-    + '{max} %. Arriba del {max} % un cauce empastado deja de ser la obra que '
-    + 'corresponde: el capítulo contempla tapiz de piedra, hormigón o bloques '
-    + 'perforados, y eso es otro cálculo. Abajo del {min} % el problema es el '
-    + 'inverso y es el mismo del surco del camellón: el agua no se va, se '
-    + 'queda.',
+  pendienteFueraDeRango: 'La pendiente del cauce ({pct} %) está afuera del rango publicado',
+  pendienteFueraDeRangoDetalle: 'Las tablas del capítulo van del {min} al {max} %. Arriba del {max} % un cauce empastado deja de ser la obra que corresponde: el capítulo contempla tapiz de piedra, hormigón o bloques perforados, y eso es otro cálculo. Abajo del {min} % el problema es el inverso y es el mismo del surco del camellón: el agua no se va, se queda.',
 
   sueloNoAguanta: 'Ni ensanchando el cauce el suelo aguanta el esfuerzo',
-  sueloNoAguantaDetalle: 'El esfuerzo efectivo que llega al suelo con el tapiz '
-    + 'pobre sigue arriba del admisible ({efectivo} contra {admisible} Pa). '
-    + 'Ensanchar no alcanza: hay que bajar la pendiente del cauce con saltos, '
-    + 'mejorar el tapiz —el factor de cobertura entra en la ecuación— o '
-    + 'cambiar de tapiz a piedra u hormigón, que es otro cálculo. Un cauce así '
-    + 'se abre en cárcava justo por donde se concentró todo el escurrimiento '
-    + 'del lote.',
+  sueloNoAguantaDetalle: 'El esfuerzo efectivo que llega al suelo con el tapiz pobre sigue arriba del admisible ({efectivo} contra {admisible} Pa). Ensanchar no alcanza: hay que bajar la pendiente del cauce con saltos, mejorar el tapiz —el factor de cobertura entra en la ecuación— o cambiar de tapiz a piedra u hormigón, que es otro cálculo. Un cauce así se abre en cárcava justo por donde se concentró todo el escurrimiento del lote.',
 
   pastoNoAguanta: 'El esfuerzo arranca el pasto antes de mover el suelo',
-  pastoNoAguantaDetalle: 'El esfuerzo total del agua ({total} Pa) pasa el que '
-    + 'la vegetación aguanta ({admisible} Pa). Es el caso que el capítulo '
-    + 'llama poco frecuente —en la mayoría de los suelos el grano se mueve '
-    + 'antes de que el pasto se dañe— y pasa en suelos muy resistentes. La '
-    + 'consecuencia es la misma: una vez que el tapiz se abre en un punto, se '
-    + 'deshilacha rápido.',
+  pastoNoAguantaDetalle: 'El esfuerzo total del agua ({total} Pa) pasa el que la vegetación aguanta ({admisible} Pa). Es el caso que el capítulo llama poco frecuente —en la mayoría de los suelos el grano se mueve antes de que el pasto se dañe— y pasa en suelos muy resistentes. La consecuencia es la misma: una vez que el tapiz se abre en un punto, se deshilacha rápido.',
 
   taludEmpinado: 'El talud en la orilla queda en {talud}:1',
-  taludEmpinadoDetalle: 'El capítulo pide revisar el diseño cuando la orilla '
-    + 'queda más empinada que {revisar}:1, y no por hidráulica: por el corte '
-    + 'del pasto. Un cauce que no se puede cortar con la máquina que hay no '
-    + 'mantiene el tapiz, y sin tapiz el cálculo de estabilidad no vale. '
-    + 'Conviene ensanchar y achatar la sección.',
+  taludEmpinadoDetalle: 'El capítulo pide revisar el diseño cuando la orilla queda más empinada que {revisar}:1, y no por hidráulica: por el corte del pasto. Un cauce que no se puede cortar con la máquina que hay no mantiene el tapiz, y sin tapiz el cálculo de estabilidad no vale. Conviene ensanchar y achatar la sección.',
 
-  sinResguardo: 'La sección es la mínima hidráulica: no trae resguardo ni '
-    + 'espacio para sedimento',
-  sinResguardoDetalle: 'El capítulo lo dice así: las dimensiones calculadas '
-    + 'son las mínimas para pasar el caudal y «no incluyen un factor por la '
-    + 'profundidad extra que ocupa la sedimentación o el resguardo». Donde la '
-    + 'norma local pida resguardo, se suma. Y hay una razón de obra para '
-    + 'sumarlo igual: la profundidad tiene que alcanzar para que el surco del '
-    + 'camellón descargue sin ahogarse en la boca.',
+  sinResguardo: 'La sección es la mínima hidráulica: no trae resguardo ni espacio para sedimento',
+  sinResguardoDetalle: 'El capítulo lo dice así: las dimensiones calculadas son las mínimas para pasar el caudal y «no incluyen un factor por la profundidad extra que ocupa la sedimentación o el resguardo». Donde la norma local pida resguardo, se suma. Y hay una razón de obra para sumarlo igual: la profundidad tiene que alcanzar para que el surco del camellón descargue sin ahogarse en la boca.',
 
-  tormentaDeDiseno: 'Dimensionado contra la tormenta de {anios} años y '
-    + '{horas} h',
-  tormentaDeDisenoDetalle: 'Es el criterio del capítulo: el cauce se '
-    + 'construye para el pico de «al menos» una tormenta de {anios} años de '
-    + 'recurrencia y {horas} h de duración. El «al menos» es del capítulo: '
-    + 'varios estándares estatales piden 25 años para algunos usos, y donde '
-    + 'haya norma local manda la local.',
+  tormentaDeDiseno: 'Dimensionado contra la tormenta de {anios} años y {horas} h',
+  tormentaDeDisenoDetalle: 'Es el criterio del capítulo: el cauce se construye para el pico de «al menos» una tormenta de {anios} años de recurrencia y {horas} h de duración. El «al menos» es del capítulo: varios estándares estatales piden 25 años para algunos usos, y donde haya norma local manda la local.',
 
-  sueloPorTextura: 'El esfuerzo admisible del suelo sale de la textura, no del '
-    + 'ensayo',
-  sueloPorTexturaDetalle: 'Está tomado de la tabla 7–1, que reparte los suelos '
-    + 'en cuatro categorías por clase textural. El capítulo ofrece una vía más '
-    + 'fina —índice de plasticidad y relación de vacíos, con dos figuras y una '
-    + 'corrección— que acequia no puede recorrer porque no tiene el índice de '
-    + 'plasticidad del perfil. Si hay un ensayo de laboratorio del suelo del '
-    + 'cauce, ese número manda sobre este.',
+  sueloPorTextura: 'El esfuerzo admisible del suelo sale de la textura, no del ensayo',
+  sueloPorTexturaDetalle: 'Está tomado de la tabla 7–1, que reparte los suelos en cuatro categorías por clase textural. El capítulo ofrece una vía más fina —índice de plasticidad y relación de vacíos, con dos figuras y una corrección— que acequia no puede recorrer porque no tiene el índice de plasticidad del perfil. Si hay un ensayo de laboratorio del suelo del cauce, ese número manda sobre este.',
 } as const;
 
 /** Para el guardia de textos y para el test de idioma de este motor. */

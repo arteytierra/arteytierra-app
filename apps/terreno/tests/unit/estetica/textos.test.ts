@@ -375,6 +375,23 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/camellon.ts',              nombre: 'AVISOS' },
   { rel: 'lib/camellon.ts',              nombre: 'FALTA' },
   { rel: 'lib/camellon.ts',              nombre: 'NOTAS' },
+  // 2d-24 · los cuatro motores que imprime el bloque de confianza del
+  // cálculo: la salud de cada análisis, la hidrología del predio, el cauce
+  // empastado y lo que el suelo expansivo le hace a las entregas de papel.
+  // Las cuatro son plantillas del contrato `AvisoCalculo` desde la 2d-22, y
+  // las marcas sin valor y las ramas que nadie alcanza las mira
+  // `tests/unit/aguas/avisoCalculoIdioma.test.ts`.
+  { rel: 'lib/saludCalculo.ts',          nombre: 'AVISOS' },
+  { rel: 'lib/hidrologiaPredio.ts',      nombre: 'AVISOS' },
+  { rel: 'lib/cauceEmpastado.ts',        nombre: 'AVISOS' },
+  { rel: 'lib/sueloEnElPapel.ts',        nombre: 'AVISOS' },
+  // Y las tres cosas que se pueden medir con un DEM —un predio, una
+  // cuenca, un espejo de agua—. No son un aviso: llenan la marca
+  // `{objeto}` de `demGrueso` y viajan en `rotulos`, así que se traducen
+  // en el borde. Las tres son de dos o tres palabras en minúscula y
+  // `esProsa` no las puede ver: las nombra una por una
+  // `tests/unit/aguas/avisoCalculoIdioma.test.ts`.
+  { rel: 'lib/hidrologiaPredio.ts',      nombre: 'OBJETO' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y
@@ -567,6 +584,11 @@ const IGUALES_A_PROPOSITO = new Set([
   '{para} · {m} m',
   '{pct} % de {ha} ha',
   '· {aviso}',
+  // 2d-24 · el renglón del DEM grueso: «de», «m», «para» y «ha» se escriben
+  // igual en portugués y lo único con palabras —qué se está midiendo— viaja
+  // traducido adentro de `{objeto}`. Está en el catálogo igual: el día que
+  // haya inglés, el marco cambia entero.
+  'DEM de {res} m para {objeto} de {area} ha',
 ]);
 
 /**

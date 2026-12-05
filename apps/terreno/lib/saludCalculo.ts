@@ -72,286 +72,122 @@ import type { Aviso } from './aviso';
 const AVISOS = {
   // ── Cuenca de aporte ──
   cuencaAcotada: 'La cuenca está acotada al terreno',
-  cuencaAcotadaDetalle: 'Se cortó en el límite del predio, así que el área de '
-    + 'aporte —y con ella el volumen y el caudal pico— está SUBESTIMADA. Usá '
-    + '"Extender hasta la divisoria real" para que suba hasta el filo, aunque '
-    + 'se salga del lote.',
+  cuencaAcotadaDetalle: 'Se cortó en el límite del predio, así que el área de aporte —y con ella el volumen y el caudal pico— está SUBESTIMADA. Usá "Extender hasta la divisoria real" para que suba hasta el filo, aunque se salga del lote.',
 
   grupoAMano: 'Grupo hidrológico elegido a mano',
-  grupoAManoDetalle: 'El grupo define cuánta lluvia infiltra antes de '
-    + 'escurrir: entre A y D, el mismo aguacero puede escurrir el triple. '
-    + 'Analizá el suelo (pestaña Suelo) para que salga del perfil real.',
+  grupoAManoDetalle: 'El grupo define cuánta lluvia infiltra antes de escurrir: entre A y D, el mismo aguacero puede escurrir el triple. Analizá el suelo (pestaña Suelo) para que salga del perfil real.',
 
   tormentaAMano: 'Tormenta de diseño puesta a mano ({mm} mm)',
-  tormentaAManoDetalle: 'Es un número tuyo, no el de tu lugar. Cargá '
-    + 'Clima → Extremos y la lluvia sale del ajuste de Gumbel sobre la serie '
-    + 'de tu ubicación: el vertedero se dimensiona con eso.',
+  tormentaAManoDetalle: 'Es un número tuyo, no el de tu lugar. Cargá Clima → Extremos y la lluvia sale del ajuste de Gumbel sobre la serie de tu ubicación: el vertedero se dimensiona con eso.',
 
   escurrimientoCero: 'Con este CN y esta lluvia el SCS da escurrimiento cero',
-  escurrimientoCeroDetalle: 'CN {cn} sobre {mm} mm: toda la lluvia se va en '
-    + 'abstracción inicial e infiltración. Es un resultado válido, pero no '
-    + 'sirve para dimensionar nada: subí la tormenta de diseño al T50 o T100.',
+  escurrimientoCeroDetalle: 'CN {cn} sobre {mm} mm: toda la lluvia se va en abstracción inicial e infiltración. Es un resultado válido, pero no sirve para dimensionar nada: subí la tormenta de diseño al T50 o T100.',
 
   kirpichRango: 'Cuenca de {area} ha: fuera del rango de Kirpich',
-  kirpichRangoDetalle: 'La fórmula del tiempo de concentración se calibró en '
-    + 'cuencas de hasta ~{max} ha. Más grande que eso, subestima el tc y por '
-    + 'lo tanto SOBREESTIMA el caudal pico: queda del lado seguro para el '
-    + 'vertedero, pero no es el caudal real.',
-  kirpichRangoRacional: 'Arriba de ~{max} ha el método racional tampoco '
-    + 'corresponde: en cuencas así hace falta un hidrograma con tránsito, no '
-    + 'un pico de fórmula.',
+  kirpichRangoDetalle: 'La fórmula del tiempo de concentración se calibró en cuencas de hasta ~{max} ha. Más grande que eso, subestima el tc y por lo tanto SOBREESTIMA el caudal pico: queda del lado seguro para el vertedero, pero no es el caudal real.',
+  kirpichRangoRacional: 'Arriba de ~{max} ha el método racional tampoco corresponde: en cuencas así hace falta un hidrograma con tránsito, no un pico de fórmula.',
 
-  kirpichPendiente: 'Pendiente media {pct} %: fuera del {min}–{max} % de '
-    + 'Kirpich',
-  kirpichLlano: 'En terreno tan llano el agua no se encauza: se extiende en '
-    + 'lámina y tarda bastante más de lo que dice la fórmula. El tiempo de '
-    + 'concentración queda CORTO y el caudal pico, alto. Sirve para '
-    + 'dimensionar del lado seguro; no lo tomes como el caudal que va a pasar.',
-  kirpichEmpinado: 'En pendientes así de fuertes la fórmula extrapola hacia '
-    + 'arriba. Con una obra que no perdone, verificá el tiempo de '
-    + 'concentración con el método de velocidades del NRCS (NEH-630, cap. 15).',
+  kirpichPendiente: 'Pendiente media {pct} %: fuera del {min}–{max} % de Kirpich',
+  kirpichLlano: 'En terreno tan llano el agua no se encauza: se extiende en lámina y tarda bastante más de lo que dice la fórmula. El tiempo de concentración queda CORTO y el caudal pico, alto. Sirve para dimensionar del lado seguro; no lo tomes como el caudal que va a pasar.',
+  kirpichEmpinado: 'En pendientes así de fuertes la fórmula extrapola hacia arriba. Con una obra que no perdone, verificá el tiempo de concentración con el método de velocidades del NRCS (NEH-630, cap. 15).',
 
-  kirpichAjuste: 'Tiempo de concentración ajustado ×{factor}: {sin} → {con} '
-    + 'min',
-  kirpichAjusteDetalle: 'Kirpich se calibró en cuencas con cauce definido, y '
-    + 'el agua desparramada sobre el suelo tarda alrededor del doble. El '
-    + 'factor es el publicado (FHWA HEC-22; Rossmiller 1980), no un ajuste '
-    + 'nuestro. Si el recorrido de tu cuenca va por una cuneta, una zanja o un '
-    + 'arroyito ya formado, el factor no corresponde y el tc real está más '
-    + 'cerca del valor sin ajustar.',
+  kirpichAjuste: 'Tiempo de concentración ajustado ×{factor}: {sin} → {con} min',
+  kirpichAjusteDetalle: 'Kirpich se calibró en cuencas con cauce definido, y el agua desparramada sobre el suelo tarda alrededor del doble. El factor es el publicado (FHWA HEC-22; Rossmiller 1980), no un ajuste nuestro. Si el recorrido de tu cuenca va por una cuneta, una zanja o un arroyito ya formado, el factor no corresponde y el tc real está más cerca del valor sin ajustar.',
 
   cnAMano: 'CN {cn} elegido a mano · la cobertura satelital da {cnPredio}',
-  cnAManoMas: 'La cobertura que elegiste escurre MÁS que la que ve el satélite '
-    + 'sobre el predio. Si la cuenca cae mayormente adentro del lote, revisá '
-    + 'la cobertura; si viene de campos vecinos con otro uso, está bien que '
-    + 'difieran.',
-  cnAManoMenos: 'La cobertura que elegiste escurre MENOS que la que ve el '
-    + 'satélite sobre el predio. Si la cuenca cae mayormente adentro del lote, '
-    + 'revisá la cobertura; si viene de campos vecinos con otro uso, está bien '
-    + 'que difieran.',
+  cnAManoMas: 'La cobertura que elegiste escurre MÁS que la que ve el satélite sobre el predio. Si la cuenca cae mayormente adentro del lote, revisá la cobertura; si viene de campos vecinos con otro uso, está bien que difieran.',
+  cnAManoMenos: 'La cobertura que elegiste escurre MENOS que la que ve el satélite sobre el predio. Si la cuenca cae mayormente adentro del lote, revisá la cobertura; si viene de campos vecinos con otro uso, está bien que difieran.',
 
   rafaga: 'El pico sale de una ráfaga de {dur} min a {intensidad} mm/h',
-  rafagaDetalle: 'El volumen es de todo el evento de 24 h; el caudal pico, no: '
-    + 'lo produce la ráfaga corta que coincide con el tiempo de concentración. '
-    + 'Como el clima sólo da la lámina diaria, esa ráfaga se desagrega con la '
-    + 'ley potencia P(d) = P(24h)·(d/24)^0.30, que es la aproximación empírica '
-    + 'clásica. Si conseguís curvas IDF de una estación cercana, mandan ellas.',
-  rafagaRecortada: 'Acá el tc dio menos de {dur} min y se recortó ahí: abajo '
-    + 'de eso la ley se dispara y daría una intensidad irreal.',
+  rafagaDetalle: 'El volumen es de todo el evento de 24 h; el caudal pico, no: lo produce la ráfaga corta que coincide con el tiempo de concentración. Como el clima sólo da la lámina diaria, esa ráfaga se desagrega con la ley potencia P(d) = P(24h)·(d/24)^0.30, que es la aproximación empírica clásica. Si conseguís curvas IDF de una estación cercana, mandan ellas.',
+  rafagaRecortada: 'Acá el tc dio menos de {dur} min y se recortó ahí: abajo de eso la ley se dispara y daría una intensidad irreal.',
 
-  expansivoCuencaMedido: 'Suelo expansivo: este perfil tiene dos '
-    + 'infiltraciones, no una',
-  expansivoCuencaPosible: 'Puede ser suelo expansivo: serían dos '
-    + 'infiltraciones, no una',
-  expansivoCuencaDetalle: 'Las grietas de contracción controlan la '
-    + 'infiltración mientras están abiertas, incluso rellenas de material de '
-    + 'la superficie (WRB 2022). Medido en el vertisol del ICRISAT: 76 mm/h en '
-    + 'la primera media hora, 34 en la segunda, 4 en la segunda hora y '
-    + '0,21 ± 0,1 después de 144 h. Un factor 360 entre el suelo agrietado y '
-    + 'el sellado, y el CN describe uno de los dos estados. Para la tormenta '
-    + 'de diseño el estado sellado es el que corresponde —un T10 o un T50 cae '
-    + 'con el perfil ya húmedo y las grietas cerradas—, así que este caudal '
-    + 'pico no cambia. Lo que sí queda sobreestimado es el coeficiente ANUAL '
-    + 'que usa la represa: miralo en esa pestaña.',
+  expansivoCuencaMedido: 'Suelo expansivo: este perfil tiene dos infiltraciones, no una',
+  expansivoCuencaPosible: 'Puede ser suelo expansivo: serían dos infiltraciones, no una',
+  expansivoCuencaDetalle: 'Las grietas de contracción controlan la infiltración mientras están abiertas, incluso rellenas de material de la superficie (WRB 2022). Medido en el vertisol del ICRISAT: 76 mm/h en la primera media hora, 34 en la segunda, 4 en la segunda hora y 0,21 ± 0,1 después de 144 h. Un factor 360 entre el suelo agrietado y el sellado, y el CN describe uno de los dos estados. Para la tormenta de diseño el estado sellado es el que corresponde —un T10 o un T50 cae con el perfil ya húmedo y las grietas cerradas—, así que este caudal pico no cambia. Lo que sí queda sobreestimado es el coeficiente ANUAL que usa la represa: miralo en esa pestaña.',
 
   amcII: 'CN en humedad antecedente media (AMC II)',
-  amcIIDetalle: 'El método asume el suelo en estado medio al empezar a llover. '
-    + 'Si el aguacero cae sobre suelo ya saturado —dos días de lluvia '
-    + 'seguidos— el escurrimiento real puede ser cerca del doble. Para obras '
-    + 'que no perdonan, dimensioná con la tormenta de mayor recurrencia.',
+  amcIIDetalle: 'El método asume el suelo en estado medio al empezar a llover. Si el aguacero cae sobre suelo ya saturado —dos días de lluvia seguidos— el escurrimiento real puede ser cerca del doble. Para obras que no perdonan, dimensioná con la tormenta de mayor recurrencia.',
 
   // ── Represa ──
   sinClimaRepresa: 'Sin clima cargado no hay balance',
-  sinClimaRepresaDetalle: 'La simulación necesita la lluvia y la '
-    + 'evapotranspiración mes a mes. Cargá la pestaña Clima.',
+  sinClimaRepresaDetalle: 'La simulación necesita la lluvia y la evapotranspiración mes a mes. Cargá la pestaña Clima.',
 
   infiltracionAsumida: 'Infiltración del vaso asumida en {mm} mm/día',
-  infiltracionAsumidaDetalle: 'Es el valor típico de un vaso en suelo medio. '
-    + 'Analizá el suelo (pestaña Suelo) y sabrás si el terreno retiene o si '
-    + 'hay que impermeabilizar: entre un vaso arcilloso y uno arenoso, la '
-    + 'pérdida cambia de 1 a 10.',
+  infiltracionAsumidaDetalle: 'Es el valor típico de un vaso en suelo medio. Analizá el suelo (pestaña Suelo) y sabrás si el terreno retiene o si hay que impermeabilizar: entre un vaso arcilloso y uno arenoso, la pérdida cambia de 1 a 10.',
 
   vasoArenoso: 'Suelo grupo A (arenoso): el vaso pierde agua',
-  vasoArenosoDetalle: 'Con {mm} mm/día el modelo está siendo optimista para un '
-    + 'suelo así — es de los que se vacían solos. Contá con impermeabilizar '
-    + '(arcilla compactada, bentonita o membrana) o subí la infiltración a '
-    + '8–15 mm/día para ver el caso realista.',
+  vasoArenosoDetalle: 'Con {mm} mm/día el modelo está siendo optimista para un suelo así — es de los que se vacían solos. Contá con impermeabilizar (arcilla compactada, bentonita o membrana) o subí la infiltración a 8–15 mm/día para ver el caso realista.',
 
   vasoMedio: 'Suelo grupo B: vaso medianamente permeable',
-  vasoMedioDetalle: '{mm} mm/día es razonable, pero es el parámetro más '
-    + 'incierto de toda la simulación. Si la represa es clave, hacé un pozo de '
-    + 'infiltración en el sitio antes de excavar.',
+  vasoMedioDetalle: '{mm} mm/día es razonable, pero es el parámetro más incierto de toda la simulación. Si la represa es clave, hacé un pozo de infiltración en el sitio antes de excavar.',
 
   vasoEstanco: 'Suelo grupo {grupo}: buen vaso',
-  vasoEstancoDetalle: 'Los suelos pesados retienen: la infiltración cargada '
-    + 'probablemente esté del lado conservador. Lo mismo que hace bueno al '
-    + 'vaso hace mala la infiltración de la cuenca — por eso también escurre '
-    + 'más y la llena antes.',
+  vasoEstancoDetalle: 'Los suelos pesados retienen: la infiltración cargada probablemente esté del lado conservador. Lo mismo que hace bueno al vaso hace mala la infiltración de la cuenca — por eso también escurre más y la llena antes.',
 
   cuencaAMano: 'Área de aporte puesta a mano ({ha} ha)',
-  cuencaAManoDetalle: 'Todo el llenado sale de ese número: si está al doble, '
-    + 'la represa "aguanta" en la pantalla y se seca en el campo. Marcá la '
-    + 'cuenca en la pestaña Cuenca o desde el muro para que la calcule el '
-    + 'relieve.',
+  cuencaAManoDetalle: 'Todo el llenado sale de ese número: si está al doble, la represa "aguanta" en la pantalla y se seca en el campo. Marcá la cuenca en la pestaña Cuenca o desde el muro para que la calcule el relieve.',
 
   anioPromedio: 'El balance corre sobre el año promedio',
-  anioPromedioDetalle: 'Son las normales mensuales, no una serie de años. Un '
-    + 'año seco real cae bastante por debajo de esta curva: si la '
-    + 'confiabilidad da justa en el año medio, en el año seco no alcanza. '
-    + 'Miralo como el mejor caso razonable.',
+  anioPromedioDetalle: 'Son las normales mensuales, no una serie de años. Un año seco real cae bastante por debajo de esta curva: si la confiabilidad da justa en el año medio, en el año seco no alcanza. Miralo como el mejor caso razonable.',
 
   expansivoRepresaMedido: 'Suelo expansivo: el aporte anual está sobreestimado',
-  expansivoRepresaPosible: 'Puede ser suelo expansivo, y entonces el aporte '
-    + 'anual está sobreestimado',
-  expansivoRepresaDetalle: 'No cambia el vaso —un suelo así retiene—: cambia '
-    + 'el agua que llega. Lo que hay que hacer es bajar el coeficiente a mano '
-    + 'hacia el extremo inferior y ver si la represa sigue aguantando; si no '
-    + 'aguanta, el dato que decide no es un pozo de infiltración sino el '
-    + 'escurrimiento medido de una temporada en el mismo predio.',
+  expansivoRepresaPosible: 'Puede ser suelo expansivo, y entonces el aporte anual está sobreestimado',
+  expansivoRepresaDetalle: 'No cambia el vaso —un suelo así retiene—: cambia el agua que llega. Lo que hay que hacer es bajar el coeficiente a mano hacia el extremo inferior y ver si la represa sigue aguantando; si no aguanta, el dato que decide no es un pozo de infiltración sino el escurrimiento medido de una temporada en el mismo predio.',
 
   coefAnual: 'Acá el coeficiente de escorrentía es ANUAL',
-  coefAnualDetalle: 'Es la fracción de la lluvia del año que llega al vaso, y '
-    + 'es bastante menor que el coeficiente de un aguacero (el que usan Swales '
-    + 'y Cuenca). No los mezcles: con el de evento, la represa se llenaría en '
-    + 'la pantalla tres veces de más.',
+  coefAnualDetalle: 'Es la fracción de la lluvia del año que llega al vaso, y es bastante menor que el coeficiente de un aguacero (el que usan Swales y Cuenca). No los mezcles: con el de evento, la represa se llenaría en la pantalla tres veces de más.',
 
   // ── Erosión ──
   sinCoberturaErosion: 'Sin cobertura: el mapa es puro relieve',
-  sinCoberturaErosionDetalle: 'Con pendiente y flujo solos, un monte cerrado y '
-    + 'un barbecho en la misma ladera se pintan igual. Cargá Cobertura y entra '
-    + 'el factor C de la USLE, que es el que más mueve la erosión real.',
+  sinCoberturaErosionDetalle: 'Con pendiente y flujo solos, un monte cerrado y un barbecho en la misma ladera se pintan igual. Cargá Cobertura y entra el factor C de la USLE, que es el que más mueve la erosión real.',
 
   coberturaMagnitud: 'La cobertura entra como magnitud, no como dibujo',
-  coberturaMagnitudDetalle: 'WorldCover llega como porcentajes del predio, no '
-    + 'celda por celda, así que C corre los umbrales de severidad para todo el '
-    + 'lote — no puede señalar cuál rincón está pelado.',
+  coberturaMagnitudDetalle: 'WorldCover llega como porcentajes del predio, no celda por celda, así que C corre los umbrales de severidad para todo el lote — no puede señalar cuál rincón está pelado.',
 
   indiceRelativo: 'El mapa es relativo a ESTE predio',
-  indiceRelativoDetalle: 'El índice se normaliza contra el propio terreno, así '
-    + 'que siempre va a haber celdas en rojo aunque el lote entero sea suave '
-    + '(y al revés). Sirve para decidir dónde proteger primero adentro del '
-    + 'predio, no para comparar un campo con otro.',
+  indiceRelativoDetalle: 'El índice se normaliza contra el propio terreno, así que siempre va a haber celdas en rojo aunque el lote entero sea suave (y al revés). Sirve para decidir dónde proteger primero adentro del predio, no para comparar un campo con otro.',
 
   usleBanda: 'La pérdida en t/ha/año es una banda, no un número',
-  usleFactores: 'A = R·K·LS·C·P. La erosividad R sale de una regresión global '
-    + 'sobre la lluvia anual{lluvia}, K de la tabla de valores típicos por '
-    + 'textura corregida por materia orgánica, y LS de la pendiente media y la '
-    + 'longitud de ladera de cada clase sobre el DEM.',
-  usleFactoresTextura: 'A = R·K·LS·C·P. La erosividad R sale de una regresión '
-    + 'global sobre la lluvia anual{lluvia}, K de la tabla de valores típicos '
-    + 'por textura ({textura}) corregida por materia orgánica, y LS de la '
-    + 'pendiente media y la longitud de ladera de cada clase sobre el DEM.',
-  usleBandaDetalle: 'Por eso se muestra una banda de ×÷2: sirve para saber si '
-    + 'estás arriba o abajo de la tolerancia, no para llevar al papel.',
+  usleFactores: 'A = R·K·LS·C·P. La erosividad R sale de una regresión global sobre la lluvia anual{lluvia}, K de la tabla de valores típicos por textura corregida por materia orgánica, y LS de la pendiente media y la longitud de ladera de cada clase sobre el DEM.',
+  usleFactoresTextura: 'A = R·K·LS·C·P. La erosividad R sale de una regresión global sobre la lluvia anual{lluvia}, K de la tabla de valores típicos por textura ({textura}) corregida por materia orgánica, y LS de la pendiente media y la longitud de ladera de cada clase sobre el DEM.',
+  usleBandaDetalle: 'Por eso se muestra una banda de ×÷2: sirve para saber si estás arriba o abajo de la tolerancia, no para llevar al papel.',
 
   sinPracticas: 'Se asume P = 1: sin prácticas de conservación',
-  sinPracticasDetalle: 'La app no sabe si hay terrazas, siembra en contorno o '
-    + 'fajas. Si las hay, la pérdida real es menor —hasta la mitad con '
-    + 'contorno en pendientes medias—. Se asume que no, porque suponer que sí '
-    + 'subestimaría, que es el error caro.',
+  sinPracticasDetalle: 'La app no sabe si hay terrazas, siembra en contorno o fajas. Si las hay, la pérdida real es menor —hasta la mitad con contorno en pendientes medias—. Se asume que no, porque suponer que sí subestimaría, que es el error caro.',
 
   sinErodabilidad: 'Índice de relieve y cobertura, no USLE completa',
-  sinErodabilidadTextura: 'Falta la erodabilidad del suelo (K) y las prácticas '
-    + 'de conservación (P). Tu suelo es {textura}: los limosos se van con '
-    + 'mucha menos energía que los arcillosos, así que la misma ladera puede '
-    + 'erosionar bastante más o menos que lo que muestra el mapa. Cargá Clima '
-    + 'y se completa la USLE con la pérdida en t/ha/año.',
-  sinErodabilidadDetalle: 'Falta la erodabilidad del suelo (K) y las prácticas '
-    + 'de conservación (P). Un suelo limoso se va con mucha menos energía que '
-    + 'uno arcilloso sobre la misma pendiente. Con Clima y Suelo cargados, la '
-    + 'app cierra la USLE y estima la pérdida en t/ha/año.',
+  sinErodabilidadTextura: 'Falta la erodabilidad del suelo (K) y las prácticas de conservación (P). Tu suelo es {textura}: los limosos se van con mucha menos energía que los arcillosos, así que la misma ladera puede erosionar bastante más o menos que lo que muestra el mapa. Cargá Clima y se completa la USLE con la pérdida en t/ha/año.',
+  sinErodabilidadDetalle: 'Falta la erodabilidad del suelo (K) y las prácticas de conservación (P). Un suelo limoso se va con mucha menos energía que uno arcilloso sobre la misma pendiente. Con Clima y Suelo cargados, la app cierra la USLE y estima la pérdida en t/ha/año.',
 
   // ── La obra sobre suelo expansivo ──
-  vaciadoDosKsat: 'El tiempo de vaciado de la zanja sale de un solo Ksat y '
-    + 'este suelo tiene dos: medido en el mismo vertisol, {agrietado} mm/h en '
-    + 'la primera media hora contra {sellado} mm/h después de 144 horas, un '
-    + 'factor 360 entre el suelo agrietado y el sellado.',
-  vaciadoSinSuelo: 'Cargá el suelo y el panel puede poner el vaciado entre los '
-    + 'dos extremos.',
-  vaciadoRapido: 'El perfil de acá declara {ksat} mm/h, así que la misma zanja '
-    + 'se vaciaría unas {rapido} veces más rápido con el suelo recién '
-    + 'agrietado. El número que muestra el panel no es ninguno de los dos.',
-  vaciadoLento: 'El perfil de acá declara {ksat} mm/h, así que la misma zanja '
-    + 'se vaciaría unas {lento} veces más lento con el perfil húmedo y las '
-    + 'grietas cerradas. El número que muestra el panel no es ninguno de los '
-    + 'dos.',
-  vaciadoLosDos: 'El perfil de acá declara {ksat} mm/h, así que la misma zanja '
-    + 'se vaciaría unas {rapido} veces más rápido con el suelo recién '
-    + 'agrietado y unas {lento} veces más lento con el perfil húmedo y las '
-    + 'grietas cerradas. El número que muestra el panel no es ninguno de los '
-    + 'dos.',
+  vaciadoDosKsat: 'El tiempo de vaciado de la zanja sale de un solo Ksat y este suelo tiene dos: medido en el mismo vertisol, {agrietado} mm/h en la primera media hora contra {sellado} mm/h después de 144 horas, un factor 360 entre el suelo agrietado y el sellado.',
+  vaciadoSinSuelo: 'Cargá el suelo y el panel puede poner el vaciado entre los dos extremos.',
+  vaciadoRapido: 'El perfil de acá declara {ksat} mm/h, así que la misma zanja se vaciaría unas {rapido} veces más rápido con el suelo recién agrietado. El número que muestra el panel no es ninguno de los dos.',
+  vaciadoLento: 'El perfil de acá declara {ksat} mm/h, así que la misma zanja se vaciaría unas {lento} veces más lento con el perfil húmedo y las grietas cerradas. El número que muestra el panel no es ninguno de los dos.',
+  vaciadoLosDos: 'El perfil de acá declara {ksat} mm/h, así que la misma zanja se vaciaría unas {rapido} veces más rápido con el suelo recién agrietado y unas {lento} veces más lento con el perfil húmedo y las grietas cerradas. El número que muestra el panel no es ninguno de los dos.',
 
-  bandaPublicada: 'El diseño publicado para este suelo no es una zanja a '
-    + 'nivel: es un camellón ancho con el surco a pendiente, entre {min} y '
-    + '{max} %, que termina en desagües de parcela y cauces empastados. El '
-    + 'surco está ahí para sacar el exceso y evitar el encharcamiento, y el '
-    + 'lomo del camellón es el que conserva humedad. En el altiplano etíope el '
-    + 'mismo camellón sólo rindió más donde la lluvia era alta: en el año seco '
-    + 'del ensayo no hubo diferencia, justamente porque no hubo exceso que '
-    + 'drenar.',
+  bandaPublicada: 'El diseño publicado para este suelo no es una zanja a nivel: es un camellón ancho con el surco a pendiente, entre {min} y {max} %, que termina en desagües de parcela y cauces empastados. El surco está ahí para sacar el exceso y evitar el encharcamiento, y el lomo del camellón es el que conserva humedad. En el altiplano etíope el mismo camellón sólo rindió más donde la lluvia era alta: en el año seco del ensayo no hubo diferencia, justamente porque no hubo exceso que drenar.',
 
-  swalesExpansivoMedido: 'Suelo expansivo: la zanja a nivel no es la obra que '
-    + 'se publica para este suelo',
-  swalesExpansivoPosible: 'Puede ser suelo expansivo, y entonces la zanja a '
-    + 'nivel no es la obra',
-  swalesExpansivoDetalle: 'Lo que corresponde no es borrar la zanja sino '
-    + 'decidirla por el clima y por el destino del agua. Si el limitante es la '
-    + 'seca hay poco que juntar: en los años de menos de 500 mm el '
-    + 'escurrimiento medido no llegó al 2 %. Si la lluvia se concentra, el '
-    + 'riesgo es el contrario —agua parada sobre un perfil que ya está '
-    + 'lleno—, y ahí el surco va con pendiente y termina en un cauce '
-    + 'empastado, no cerrado a nivel. El dato que decide no es un ensayo de '
-    + 'infiltración puntual, que daría cualquiera de los dos valores según el '
-    + 'día, sino el escurrimiento medido de una temporada en el mismo predio.',
+  swalesExpansivoMedido: 'Suelo expansivo: la zanja a nivel no es la obra que se publica para este suelo',
+  swalesExpansivoPosible: 'Puede ser suelo expansivo, y entonces la zanja a nivel no es la obra',
+  swalesExpansivoDetalle: 'Lo que corresponde no es borrar la zanja sino decidirla por el clima y por el destino del agua. Si el limitante es la seca hay poco que juntar: en los años de menos de 500 mm el escurrimiento medido no llegó al 2 %. Si la lluvia se concentra, el riesgo es el contrario —agua parada sobre un perfil que ya está lleno—, y ahí el surco va con pendiente y termina en un cauce empastado, no cerrado a nivel. El dato que decide no es un ensayo de infiltración puntual, que daría cualquiera de los dos valores según el día, sino el escurrimiento medido de una temporada en el mismo predio.',
 
-  keylineExpansivoMedido: 'Suelo expansivo: el surco necesita más pendiente '
-    + 'que el piso del estándar',
-  keylineExpansivoPosible: 'Puede ser suelo expansivo, y entonces el surco '
-    + 'necesita más pendiente',
-  keylineNoEsLaGeometria: 'El patrón de líneas clave mueve el agua con una '
-    + 'deriva, así que la geometría no es el problema acá: es la misma idea '
-    + 'que el surco del camellón. El problema sería leerlo como obra de '
-    + 'retención.',
-  keylineBandaContraPiso: 'Esa banda de {min} a {max} % es de dos a cuatro '
-    + 'veces el piso de {piso} % que la app ya le aplica a cualquier suelo de '
-    + 'infiltración lenta.',
-  keylineSinPatron: 'El techo de la deriva es la mitad de la pendiente del '
-    + 'terreno, así que para que la banda llegue al {max} % del diseño '
-    + 'publicado hace falta un {necesaria} % de pendiente. Generá el patrón y '
-    + 'el panel compara la banda de acá contra esa.',
-  keylineDebajoDelPiso: 'Acá el techo de la banda es {techo} % y no llega ni '
-    + 'al piso de {min} % de ese diseño: con esta pendiente de terreno el '
-    + 'surco no puede drenar como el diseño pide, porque el techo es la mitad '
-    + 'de la pendiente y harían falta {necesaria} % para llegar al extremo '
-    + 'superior. En un terreno así de plano la herramienta no es el patrón de '
-    + 'cultivo sino el desagüe de parcela.',
-  keylineMitadBaja: 'Acá el techo de la banda es {techo} %, así que entra en '
-    + 'la mitad baja de la banda publicada: el surco puede drenar, pero sin '
-    + 'margen. Llevalo al techo y no al piso.',
-  keylineBandaEntera: 'Acá el techo de la banda es {techo} %, así que la banda '
-    + 'publicada entra entera: apuntá al {min} a {max} % y no al piso de '
-    + '{piso} % del estándar.',
-  keylineGrietasPorElArado: 'Y lo que el arado de cincel busca —abrir el '
-    + 'perfil en profundidad— acá lo hace la contracción sola en cada estación '
-    + 'seca: son grietas de 0,5 cm o más que abren y cierran con el agua y '
-    + 'que, dice WRB, controlan la infiltración y la percolación incluso '
-    + 'rellenas de material de la superficie. Eso es una consecuencia de la '
-    + 'definición y no una medición: ensayos de arado Yeomans sobre vertisol '
-    + 'no se encontraron publicados, así que el beneficio de pasarlo no se '
-    + 'puede dar por hecho ni descartar.',
+  keylineExpansivoMedido: 'Suelo expansivo: el surco necesita más pendiente que el piso del estándar',
+  keylineExpansivoPosible: 'Puede ser suelo expansivo, y entonces el surco necesita más pendiente',
+  keylineNoEsLaGeometria: 'El patrón de líneas clave mueve el agua con una deriva, así que la geometría no es el problema acá: es la misma idea que el surco del camellón. El problema sería leerlo como obra de retención.',
+  keylineBandaContraPiso: 'Esa banda de {min} a {max} % es de dos a cuatro veces el piso de {piso} % que la app ya le aplica a cualquier suelo de infiltración lenta.',
+  keylineSinPatron: 'El techo de la deriva es la mitad de la pendiente del terreno, así que para que la banda llegue al {max} % del diseño publicado hace falta un {necesaria} % de pendiente. Generá el patrón y el panel compara la banda de acá contra esa.',
+  keylineDebajoDelPiso: 'Acá el techo de la banda es {techo} % y no llega ni al piso de {min} % de ese diseño: con esta pendiente de terreno el surco no puede drenar como el diseño pide, porque el techo es la mitad de la pendiente y harían falta {necesaria} % para llegar al extremo superior. En un terreno así de plano la herramienta no es el patrón de cultivo sino el desagüe de parcela.',
+  keylineMitadBaja: 'Acá el techo de la banda es {techo} %, así que entra en la mitad baja de la banda publicada: el surco puede drenar, pero sin margen. Llevalo al techo y no al piso.',
+  keylineBandaEntera: 'Acá el techo de la banda es {techo} %, así que la banda publicada entra entera: apuntá al {min} a {max} % y no al piso de {piso} % del estándar.',
+  keylineGrietasPorElArado: 'Y lo que el arado de cincel busca —abrir el perfil en profundidad— acá lo hace la contracción sola en cada estación seca: son grietas de 0,5 cm o más que abren y cierran con el agua y que, dice WRB, controlan la infiltración y la percolación incluso rellenas de material de la superficie. Eso es una consecuencia de la definición y no una medición: ensayos de arado Yeomans sobre vertisol no se encontraron publicados, así que el beneficio de pasarlo no se puede dar por hecho ni descartar.',
 
   // ── El paisaje donde interceptar la lámina es el error ──
   flujoLaminar: 'Acá {obra} puede ser exactamente el error',
-  flujoLaminarIntro: 'En este paisaje el objetivo correcto no es interceptar '
-    + 'el escurrimiento: es no interrumpirlo.',
-  flujoLaminarFuente: 'Lo dice el relevamiento oficial de la región, no '
-    + 'acequia: {fuente}',
-  flujoLaminarCierre: 'La geometría que la app calcula está bien calculada; lo '
-    + 'que está en discusión es si la obra corresponde. Y esto vale para el '
-    + 'paisaje que el relevamiento describe —una planicie de lámina con '
-    + 'vegetación en bandas—, no para cualquier punto de la ecorregión: si '
-    + 'estás en una quebrada o en un pie de sierra del mismo polígono, el '
-    + 'mecanismo es otro.',
+  flujoLaminarIntro: 'En este paisaje el objetivo correcto no es interceptar el escurrimiento: es no interrumpirlo.',
+  flujoLaminarFuente: 'Lo dice el relevamiento oficial de la región, no acequia: {fuente}',
+  flujoLaminarCierre: 'La geometría que la app calcula está bien calculada; lo que está en discusión es si la obra corresponde. Y esto vale para el paisaje que el relevamiento describe —una planicie de lámina con vegetación en bandas—, no para cualquier punto de la ecorregión: si estás en una quebrada o en un pie de sierra del mismo polígono, el mecanismo es otro.',
 } as const;
 
 /** Para el guardia de textos y para el test de idioma de este motor. */

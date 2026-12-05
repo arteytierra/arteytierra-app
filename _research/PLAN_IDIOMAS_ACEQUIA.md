@@ -1665,9 +1665,85 @@ El catálogo portugués quedó en **2.736 entradas, 416 kB** (426.366 bytes), y
 el chunk de cliente que lo lleva en **383 kB** (392.484 bytes). De la cáscara
 quedan **14.133 palabras en 88 archivos**.
 
+#### 2d-24 · Los cuatro motores del bloque de confianza · **hecho**
+
+Las **147 entradas** que faltaban del contrato `AvisoCalculo`: las 83
+plantillas de `lib/saludCalculo.ts` —el renglón de lib más grande que
+quedaba— más las 33 de `lib/hidrologiaPredio.ts`, las 16 de
+`lib/cauceEmpastado.ts` y las 12 de `lib/sueloEnElPapel.ts`, que son las
+oraciones que imprime el mismo bloque de confianza del cálculo. Con esta
+rebanada **los cinco motores del contrato hablan portugués**: las 171
+oraciones están en el catálogo y el test las cuenta.
+
+Primero se aplanaron las cuatro tablas a un literal por línea —la convención
+que la 2d-23 encontró y escribió—: 59 entradas en `saludCalculo`, 19 en
+`hidrologiaPredio`, 12 en `cauceEmpastado` y 11 en `sueloEnElPapel`. Recién
+después se declararon en `BLOQUES_INDIRECTOS`, porque el guardia no mira un
+bloque que no esté declarado y una plantilla armada con `+` no es una clave.
+
+**Y el guardia encontró un agujero que no era de idioma: la marca
+`{objeto}`.** El renglón del DEM grueso dice «DEM de {res} m para {objeto} de
+{area} ha», y `{objeto}` lo llena la tabla `OBJETO` de `hidrologiaPredio`
+—«un predio», «una cuenca», «un espejo de agua»—, que nadie había
+declarado. Las tres son de dos o tres palabras en minúscula, así que `esProsa`
+no las puede ver: el renglón portugués habría impreso «para un predio» con
+todos los tests en verde. Declaradas, traducidas, y nombradas una por una en
+un test, que es la regla de la casa para lo que el guardia no alcanza.
+
+**Un marco que no tiene ninguna palabra que cambiar.** «DEM de {res} m para
+{objeto} de {area} ha» queda idéntico en portugués —de, m, para y ha se
+escriben igual, y lo único con palabras viaja traducido adentro de la marca—,
+así que entra en `IGUALES_A_PROPOSITO` y en `IGUAL_EN_LOS_DOS` del test del
+contrato, con el motivo escrito. Está en el catálogo igual: el día que haya
+inglés, el marco cambia entero.
+
+**Una cita viaja traducida, y hay un test que dice por qué.** La regla de la
+casa es que una cita textual en inglés se queda en inglés en todos los
+idiomas, y las tres del camellón lo hacen. La de Escobedo 1988 en la lista de
+materiales no es ese caso: el original publicado es «not very significant» y
+el castellano ya la trae vertida como «no muy significativos», así que
+dejarla en castellano adentro del portugués sería citar una traducción ajena
+como si fuera el original. Va traducida y el test lo fija.
+
+**Vocabulario de obra que se fija acá,** y decide si el informe se entiende:
+el esfuerzo cortante es **tensão**, el tapiz de pasto **tapete**, la cárcava
+**voçoroca**, el resguardo **borda livre**, el talud de la orilla **talude da
+margem**, la grieta de contracción **fenda**, el mojón **marco**, replantear
+**locar**, el barbecho **pousio**, las prácticas de conservación **práticas
+conservacionistas**, la erodabilidad **erodibilidade**, el suelo limoso
+**siltoso** y la pestaña **aba**. El DEM se queda **DEM** —así estaba desde
+la 2d-16— y la pendiente sigue el corte de la 2d-21: **declividade** cuando es
+la del terreno o la del cauce, **em declive** cuando es el surco trazado a
+grado.
+
+Cinco pruebas nuevas en `tests/unit/aguas/avisoCalculoIdioma.test.ts`, y la
+primera es la frontera que la 2d-23 había dejado escrita —«los otros cuatro
+motores todavía hablan castellano, a propósito»— dada vuelta: ahora el test
+pide las 171. Las otras cuatro barren el contrato entero leído en portugués —una
+traducción que se come una marca imprime la llave en la pantalla y el guardia
+de textos no puede verlo—, piden un aviso de cada uno de los cuatro motores
+con sus números adentro, y dejan anotado que el «0.09 ha» del DEM sale con
+punto y no con coma porque `datos` no pasa por `formatearNumero`: es el
+pendiente de la fase 1, no algo que esta rebanada invente.
+
+**Lo que queda del borde.** `SaludCalculo.tsx` y `CamellonBloque.tsx` cierran
+estas oraciones con `traducirAviso`, así que lo de la pantalla ya sale en
+portugués. Quedan dos lugares que las cierran en castellano y está bien que
+lo hagan: `EntregasDePapel.tsx` es fase 3 —entra con el informe, no antes— y
+el `textoDeAviso` de `MapaTerrenoApp` guarda la nota del keypoint **en el
+proyecto**, que es dato y no rótulo.
+
+La cáscara no se movió: sigue en **14.133 palabras en 88 archivos**, porque
+esta rebanada fue entera de `lib/`. El catálogo portugués quedó en **2.883
+entradas, 467 kB** (478.264 bytes) y el chunk de cliente que lo lleva en
+**434 kB** (444.445 bytes): **+51 kB en una sola rebanada**, el segundo salto
+más grande de la serie después de la 2d-4, y la razón es que estas 144
+oraciones son párrafos de explicación y no rótulos. La deuda de partir el
+catálogo con `import()` ya no es cómoda de postergar.
+
 #### Lo que falta de la fase 2
 
-**14.364 palabras en 89 archivos.** Es el trabajo que hace que prender la
+**14.133 palabras en 88 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1685,16 +1761,16 @@ entra en una rebanada de traducción.
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
 `CortinasPanel.tsx` 436, `SombraGanadoBloque.tsx` 368,
 `CalendarioPanel.tsx` 334, `MangueraVentosasBloque.tsx` 306,
-`app/arrepentimiento` 295, `CoberturaPanel.tsx` 257, `CamellonBloque.tsx` 231
-y `MasterPlanPanel.tsx` 207.
+`app/arrepentimiento` 295, `CoberturaPanel.tsx` 257, `MasterPlanPanel.tsx` 207
+y `ElectrificadorBloque.tsx` 201.
 
-**La próxima es `lib/saludCalculo.ts`:** 83 plantillas, 2.342 palabras y el
-renglón de lib más grande que queda, con el marco ya en portugués desde la
-2d-13. Las plantillas están escritas desde la 2d-22 y hay que aplanarlas a un
-literal por línea antes de declararlas, como se hizo con el camellón en la
-2d-23. Con ella entran de arrastre los otros tres motores del contrato
-—`hidrologiaPredio` 33, `cauceEmpastado` 16, `sueloEnElPapel` 12—, que son
-las oraciones que imprime el mismo bloque de confianza del cálculo.
+**La próxima es `CortinasPanel.tsx`:** 436 palabras, el renglón de cáscara
+más grande que queda sin la decisión de `app/api/` adelante. Hay que mirar
+antes si `lib/cortinas.ts` escribe oraciones propias —el factor de protección
+y el largo mínimo viven ahí— y, si las escribe, entran con la misma
+rebanada: la pantalla y su motor juntos, que es lo que vienen haciendo bien
+las últimas cuatro. Los rumbos de la rosa de viento ya hablan portugués desde
+la 2d-3.
 
 **Y dos que estaban mal clasificados.** `EntregasDePapel.tsx` (537) y
 `ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así
@@ -1706,9 +1782,8 @@ como lo que no se hace. **`app/terminos`
 que esperan la revisión de abogado, y una traducción de agente de un término
 de servicio es exactamente lo que esa revisión viene a evitar. Y las libs que
 escriben texto de pantalla y no entran en la cuenta de la cáscara:
-`lib/saludCalculo.ts` 2.342 —el texto de cada observación, cuyo marco ya
-habla portugués— y `lib/planilla.ts` 2.025. Las dos son prosa de motor y ya
-tienen patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx` (2.902) y
+`lib/planilla.ts` 2.025 —`lib/saludCalculo.ts` entró en la 2d-24 con sus
+2.342—. Es prosa de motor y ya tiene patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx` (2.902) y
 `app/guia/` (908) son fase 3.
 
 **Y una deuda que dejó de ser teórica, y en la 2d-4 dejó de ser chica.** El
@@ -1717,15 +1792,17 @@ catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
 2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
 322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18, los 365 en la
-2d-19, los 375 en la 2d-20 y los **403 kB** en la 2d-21 (412.776 bytes),
+2d-19, los 375 en la 2d-20, los 403 en la 2d-21, los 416 en la 2d-23 y los
+**467 kB** en la 2d-24 (478.264 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
 2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13,
 **285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17, **327** en la
-2d-18, **335** en la 2d-19, **343** en la 2d-20 y **371 kB** en la 2d-21
-(379.459 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`,
+2d-18, **335** en la 2d-19, **343** en la 2d-20, **371** en la 2d-21,
+**383** en la 2d-23 y **434 kB** en la 2d-24 (444.445 bytes,
+`chunks/3252-*.js`), y lo baja todo el que abre `/mapa`,
 **también quien lee en castellano**. Partirlo por idioma con `import()` era
 «para cuando pase los 100 kB» y ya pasó diecisiete veces.
 

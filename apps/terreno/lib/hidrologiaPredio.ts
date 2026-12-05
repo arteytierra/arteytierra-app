@@ -297,98 +297,53 @@ const OBJETO: Record<ObjetoMedido, string> = {
  */
 const AVISOS = {
   sinSuelo: 'Sin datos de suelo: asumí grupo hidrológico {grupo}',
-  sinSueloDetalle: 'El grupo define cuánta lluvia infiltra. Cargá Suelo para '
-    + 'que el CN y la infiltración salgan del perfil real del predio.',
+  sinSueloDetalle: 'El grupo define cuánta lluvia infiltra. Cargá Suelo para que el CN y la infiltración salgan del perfil real del predio.',
 
   sinCobertura: 'Sin datos de cobertura: asumí pastura en estado regular',
-  sinCoberturaDetalle: 'Cargá Cobertura para que el CN se componga con el '
-    + 'bosque, pastizal y cultivo reales del predio en lugar de un valor '
-    + 'único.',
+  sinCoberturaDetalle: 'Cargá Cobertura para que el CN se componga con el bosque, pastizal y cultivo reales del predio en lugar de un valor único.',
 
   coberturaParcial: '{pct} % del predio con cobertura sin equivalencia SCS',
-  coberturaParcialDetalle: 'Ese porcentaje quedó fuera del promedio ponderado. '
-    + 'El CN sale del resto del predio.',
+  coberturaParcialDetalle: 'Ese porcentaje quedó fuera del promedio ponderado. El CN sale del resto del predio.',
 
   coberturaNeutra: 'CN compuesto por cobertura satelital',
-  coberturaNeutraDetalle: 'WorldCover no distingue el estado de manejo, así '
-    + 'que pasturas y cultivos se toman en condición regular. Si tu manejo es '
-    + 'mejor que eso, el CN real es más bajo (menos escorrentía).',
+  coberturaNeutraDetalle: 'WorldCover no distingue el estado de manejo, así que pasturas y cultivos se toman en condición regular. Si tu manejo es mejor que eso, el CN real es más bajo (menos escorrentía).',
 
   sinClima: 'Sin tormenta de diseño: asumí {mm} mm',
-  sinClimaDetalle: 'Es un número inventado, no el de tu lugar. Cargá '
-    + 'Clima → Extremos para que la lluvia salga del ajuste de Gumbel sobre '
-    + '30+ años de tu ubicación.',
+  sinClimaDetalle: 'Es un número inventado, no el de tu lugar. Cargá Clima → Extremos para que la lluvia salga del ajuste de Gumbel sobre 30+ años de tu ubicación.',
 
   extrapolado: 'T{t} extrapolado desde {anios} años de serie',
-  extrapoladoDetalle: 'Estás pidiendo una recurrencia más larga que la serie '
-    + 'disponible. El valor sale de la cola de la distribución, no de un '
-    + 'evento observado. Para dimensionar, T{t} con {anios} años es una '
-    + 'extrapolación fuerte.',
+  extrapoladoDetalle: 'Estás pidiendo una recurrencia más larga que la serie disponible. El valor sale de la cola de la distribución, no de un evento observado. Para dimensionar, T{t} con {anios} años es una extrapolación fuerte.',
 
   serieCorta: 'Serie climática corta ({anios} años)',
-  serieCortaDetalle: 'Gumbel se banca series cortas pero pierde precisión en '
-    + 'las recurrencias altas. Tomá el número como orden de magnitud.',
+  serieCortaDetalle: 'Gumbel se banca series cortas pero pierde precisión en las recurrencias altas. Tomá el número como orden de magnitud.',
 
-  sinCalibrar: 'La tormenta no está calibrada y el dato local llueve un '
-    + '{pct} % más',
-  sinCalibrarDetalle: 'El total anual de esta serie se escaló a un '
-    + 'pluviómetro, pero la tormenta de diseño sigue saliendo de la serie '
-    + 'cruda: el escalado lineal corrige la media y no la distribución, así '
-    + 'que multiplicar el cuantil de Gumbel por el mismo factor no tendría '
-    + 'respaldo. El efecto práctico es que esta lluvia de diseño queda del '
-    + 'lado corto. Mientras no haya una serie diaria de estación, subir un '
-    + 'escalón el período de retorno es la forma barata de cubrirlo.',
+  sinCalibrar: 'La tormenta no está calibrada y el dato local llueve un {pct} % más',
+  sinCalibrarDetalle: 'El total anual de esta serie se escaló a un pluviómetro, pero la tormenta de diseño sigue saliendo de la serie cruda: el escalado lineal corrige la media y no la distribución, así que multiplicar el cuantil de Gumbel por el mismo factor no tendría respaldo. El efecto práctico es que esta lluvia de diseño queda del lado corto. Mientras no haya una serie diaria de estación, subir un escalón el período de retorno es la forma barata de cubrirlo.',
 
   sinEscurrimiento: 'Con este CN y esta lluvia, el SCS da escurrimiento cero',
-  sinEscurrimientoDetalle: 'CN {cn} sobre {mm} mm: toda la lluvia se va en '
-    + 'abstracción inicial e infiltración. Es un resultado válido (suelo '
-    + 'permeable y bien cubierto) pero no sirve para dimensionar: subí el '
-    + 'período de retorno.',
+  sinEscurrimientoDetalle: 'CN {cn} sobre {mm} mm: toda la lluvia se va en abstracción inicial e infiltración. Es un resultado válido (suelo permeable y bien cubierto) pero no sirve para dimensionar: subí el período de retorno.',
 
   completo: 'Suelo, cobertura y clima cargados',
-  completoDetalle: 'El CN, la tormenta y el coeficiente salen de datos del '
-    + 'predio, no de supuestos.',
+  completoDetalle: 'El CN, la tormenta y el coeficiente salen de datos del predio, no de supuestos.',
 
-  escalonado: 'El relieve llegó escalonado: {pct} % de los nodos repite la '
-    + 'cota de su vecino',
-  escalonadoPorNodo: 'El servicio devolvió una cota por nodo en vez del '
-    + 'ráster: cada valor es el píxel más cercano, sin interpolar. Sobre esas '
-    + 'mesetas el modelo de flujo no encuentra por dónde baja el agua, así que '
-    + 'todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, '
-    + 'keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar '
-    + 'la topografía en unos minutos: el relieve se vuelve a pedir y, si el '
-    + 'servicio responde, llega interpolado.',
-  escalonadoRepetido: 'La grilla se pidió más fina que la fuente y los valores '
-    + 'llegaron repetidos en vez de interpolados. Sobre esas mesetas el modelo '
-    + 'de flujo no encuentra por dónde baja el agua, así que todo lo que '
-    + 'dependa de escorrentías —cuenca, represa, erosión, swales, keyline— '
-    + 'puede salir vacío o muy por debajo de lo real. Volvé a cargar la '
-    + 'topografía en unos minutos: el relieve se vuelve a pedir y, si el '
-    + 'servicio responde, llega interpolado.',
+  escalonado: 'El relieve llegó escalonado: {pct} % de los nodos repite la cota de su vecino',
+  escalonadoPorNodo: 'El servicio devolvió una cota por nodo en vez del ráster: cada valor es el píxel más cercano, sin interpolar. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.',
+  escalonadoRepetido: 'La grilla se pidió más fina que la fuente y los valores llegaron repetidos en vez de interpolados. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.',
 
   demGrueso: 'DEM de {res} m para {objeto} de {area} ha',
-  demGruesoDetalle: 'Entra en unas {celdas} celdas de lado: cada celda del '
-    + 'modelo cubre {ha} ha. El resultado es orientativo — para replantear, '
-    + 'cargá un DEM propio (dron o LiDAR) en Topografía.',
+  demGruesoDetalle: 'Entra en unas {celdas} celdas de lado: cada celda del modelo cubre {ha} ha. El resultado es orientativo — para replantear, cargá un DEM propio (dron o LiDAR) en Topografía.',
 
   demJusto: 'DEM de {res} m: resolución justa para {area} ha',
-  demJustoDetalle: 'Alcanza para ver la forma del terreno y decidir, no para '
-    + 'cotas de obra.',
+  demJustoDetalle: 'Alcanza para ver la forma del terreno y decidir, no para cotas de obra.',
 
   pendienteAlta: 'Pendiente media {pct} %: fuera del rango de swales',
-  pendienteAltaDetalle: 'Por encima de 15 % las zanjas a nivel se vuelven '
-    + 'inestables y el talud aguas abajo falla. En esa pendiente corresponden '
-    + 'terrazas, andenes o forestación, no swales.',
+  pendienteAltaDetalle: 'Por encima de 15 % las zanjas a nivel se vuelven inestables y el talud aguas abajo falla. En esa pendiente corresponden terrazas, andenes o forestación, no swales.',
 
   pendienteBaja: 'Pendiente media {pct} %: terreno casi llano',
-  pendienteBajaDetalle: 'Con tan poca pendiente el agua no se concentra: las '
-    + 'curvas de nivel se separan muchísimo y el trazado pierde sentido. '
-    + 'Revisá si el problema es de anegamiento (drenaje) y no de escorrentía.',
+  pendienteBajaDetalle: 'Con tan poca pendiente el agua no se concentra: las curvas de nivel se separan muchísimo y el trazado pierde sentido. Revisá si el problema es de anegamiento (drenaje) y no de escorrentía.',
 
   fueraDeGrilla: 'La cuenca de aporte excede la grilla cargada',
-  fueraDeGrillaDetalle: 'Parte del agua que llega viene de afuera del área '
-    + 'calculada, así que el volumen está SUBESTIMADO. Ampliá la topografía '
-    + 'más allá del límite del predio.',
+  fueraDeGrillaDetalle: 'Parte del agua que llega viene de afuera del área calculada, así que el volumen está SUBESTIMADO. Ampliá la topografía más allá del límite del predio.',
 } as const;
 
 /** Para el guardia de textos y para el test de idioma de este motor. */
