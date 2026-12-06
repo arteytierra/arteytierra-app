@@ -149,6 +149,10 @@ const TRADUCIDOS = [
   // 2d-25 · la cortina rompevientos. Entra con su motor, que escribe los
   // tres estratos: la pantalla y la tabla juntas, como las cuatro anteriores.
   'components/CortinasPanel.tsx',
+  // 2d-26 · la sombra para el ganado. Entra con su motor, que desde esta
+  // rebanada habla por plantillas: las citas de fuente salen tal cual y el
+  // nombre de la categoría del rodeo viaja como rótulo.
+  'components/SombraGanadoBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -403,6 +407,27 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // no es un olvido: es dato que `azimutDeRumbo` vuelve a leer. Las dos cosas
   // las mira `tests/unit/diseno/cortinasIdioma.test.ts`.
   { rel: 'lib/cortinas.ts',              nombre: 'ESTRATOS_CORTINA' },
+  // 2d-26 · la sombra para el ganado. `AVISOS` son plantillas, como las del
+  // balance, el sol, la bioconstrucción y los criterios de obra: en este motor
+  // son casi todo el resultado, porque la mitad de lo que averiguó es que un
+  // número **no** existe publicado —no hay radio de uso de la sombra, no hay
+  // fila de oveja, no hay una tabla de superficie sino tres que no coinciden— y
+  // eso no se dice con una cifra.
+  //
+  // `MAPA_CATEGORIA` entra por sus notas, que son el juicio de por qué una
+  // categoría del rodeo se lee en tal fila publicada; viajan adentro de un
+  // aviso como rótulo. Los `id` de fila no entran: se guardan.
+  //
+  // `UMBRAL_NOMBRE` es el nombre de la categoría de umbral, que la pantalla
+  // imprime y un aviso lleva adentro. Lo que **no** entra acá son las seis
+  // citas `FUENTE_*`: una cita se busca por el nombre con el que se publicó.
+  // Los dos rótulos de orientación —«norte-sur», «este-oeste»— tampoco pueden
+  // entrar, porque minúscula con guión y sin acento es indistinguible de un
+  // `id` para este guardia: los nombra
+  // `tests/unit/diseno/sombraGanadoIdioma.test.ts`.
+  { rel: 'lib/sombraGanado.ts',          nombre: 'AVISOS' },
+  { rel: 'lib/sombraGanado.ts',          nombre: 'MAPA_CATEGORIA' },
+  { rel: 'lib/sombraGanado.ts',          nombre: 'UMBRAL_NOMBRE' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y

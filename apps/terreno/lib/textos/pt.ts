@@ -4921,4 +4921,176 @@ export const pt: Catalogo = {
   'Cierra el pie, por donde el aire se cuela y acelera. Es el estrato que falta cuando el caducifolio pierde la hoja.':
     'Fecha o pé, por onde o ar se infiltra e acelera. É o estrato que falta quando o caducifólio perde a folha.',
 
+  // ─── 2d-26 · La sombra para el ganado: la pantalla y su motor ─────────────
+  //
+  // El motor es el que más oraciones trae de todos los que entraron hasta acá,
+  // y no por largo: porque la mitad de lo que averiguó es que un número **no**
+  // existe publicado —no hay radio de uso de la sombra, no hay fila de oveja,
+  // no hay una tabla de superficie sino tres que no coinciden— y eso no se dice
+  // con una cifra.
+  //
+  // Vocabulario de ganadería que se fija acá, y es el de Brasil y no el de
+  // Portugal: «bovino de carne» es **bovino de corte**, «vaca de tambo» es
+  // **vaca leiteira**, «vaquillona» es **novilha**, «novillo» **novilho**,
+  // «ternero» **bezerro**, «toro» **touro**, «ave de corral» **ave de
+  // capoeira**. El rodeo sigue siendo **rebanho** y el potrero **piquete**,
+  // como desde la 2d-9. «Pasto» es **capim**, «estiércol» **esterco**,
+  // «pisoteo» **pisoteio** y «sobrepastoreo» **sobrepastejo**. El «alambrado»
+  // es **a cerca**, el «arroyo» **o córrego** y su ribera **a margem**.
+  //
+  // Y dos palabras que en castellano son la misma y en portugués no: el
+  // «techo» de una estructura es **telhado** y el «techo» de un rango es
+  // **teto**. La oración «el techo de la tabla es el piso del óptimo» lleva las
+  // dos ideas y ninguna es un tejado.
+  'Sombra para el ganado': 'Sombra para o gado',
+  'Ninguna de las categorías cargadas tiene superficie de sombra publicada en las tres tablas leídas, así que acá no hay número.':
+    'Nenhuma das categorias carregadas tem superfície de sombra publicada nas três tabelas lidas, então aqui não há número.',
+  'Sombra que pide el rodeo': 'Sombra que o rebanho pede',
+  '({cabezas} cabezas)': '({cabezas} cabeças)',
+  'La banda es de la fuente que las otras dos citan y la única que explica de dónde sale su tabla. Las otras dos publican *{arizona} m²* y *{nrcs} m²* para el mismo rodeo, y las dos se presentan como mínimo.':
+    'A faixa é da fonte que as outras duas citam e a única que explica de onde sai a sua tabela. As outras duas publicam *{arizona} m²* e *{nrcs} m²* para o mesmo rebanho, e as duas se apresentam como mínimo.',
+  'Y lo que la misma publicación llama *óptimo* —{min}–{max} pies² por cabeza para vaca adulta a campo— son *{m2Min}–{m2Max} m²* para las {cabezas} adultas. El número más alto de la banda de arriba es el más bajo de este óptimo: no es un techo, es donde el óptimo empieza.':
+    'E o que a mesma publicação chama de *ótimo* —{min}–{max} pés² por cabeça para vaca adulta a pasto— são *{m2Min}–{m2Max} m²* para as {cabezas} adultas. O número mais alto da faixa de cima é o mais baixo deste ótimo: não é um teto, é onde o ótimo começa.',
+  'Si se le da sombra al {pct} % del rodeo y no a todo —que es lo que la fuente pide como mínimo para animales de alta producción— son {min}–{max} m².':
+    'Se der sombra a {pct} % do rebanho e não a todo ele —que é o que a fonte pede como mínimo para animais de alta produção— são {min}–{max} m².',
+  'Meses que la piden': 'Meses que a pedem',
+  '(umbral {umbral}, {categoria})': '(limiar {umbral}, {categoria})',
+  '{piden} de {total}': '{piden} de {total}',
+  '{mes}: índice {thi} · máxima {tmax} °C · humedad a esa hora {rh} %':
+    '{mes}: índice {thi} · máxima {tmax} °C · umidade nessa hora {rh} %',
+  'El peor es {mes}, con índice {thi} —{margen} puntos arriba del umbral— con {tmax} °C de máxima media y {rh} % de humedad *a esa hora*.':
+    'O pior é {mes}, com índice {thi} —{margen} pontos acima do limiar— com {tmax} °C de máxima média e {rh} % de umidade *nessa hora*.',
+  'Con la humedad media del día ({rhMedia} %) el índice daría {thi}: ésa es la cuenta que sobreestima, porque la humedad baja justo cuando sube la temperatura.':
+    'Com a umidade média do dia ({rhMedia} %) o índice daria {thi}: essa é a conta que superestima, porque a umidade cai justamente quando a temperatura sobe.',
+  'Para decir en qué meses hace falta hay que cargar el clima del predio.':
+    'Para dizer em que meses é necessária, é preciso carregar o clima da propriedade.',
+  'Con qué se hace esa sombra': 'Com o que se faz essa sombra',
+  'Sombras de {ancho} × {largo} pies': 'Sombras de {ancho} × {largo} pés',
+  'de {m2} m²': 'de {m2} m²',
+  'O de {ancho} × {largo} pies': 'Ou de {ancho} × {largo} pés',
+  'Los dos topes son publicados y miden cosas distintas: uno es lo que resiste el marco de caño y el otro lo que una persona puede mover entre potreros.':
+    'Os dois limites são publicados e medem coisas distintas: um é o que a armação de tubo resiste e o outro o que uma pessoa consegue mover entre piquetes.',
+  'La tela tiene que cortar al menos el {pct} % de la luz; bien hecha, la sombra portátil baja la carga térmica del animal entre {min} y {max} %.':
+    'A tela tem de cortar pelo menos {pct} % da luz; bem feita, a sombra portátil baixa a carga térmica do animal entre {min} e {max} %.',
+  'O *{min}–{max} árboles* de copa madura de {copa} m ({area} m² cada uno)':
+    'Ou *{min}–{max} árvores* de copa madura de {copa} m ({area} m² cada uma)',
+  'Dónde cae la sombra en {mes}': 'Onde cai a sombra em {mes}',
+  'altura del techo': 'altura do telhado',
+  'Al mediodía solar el sol está a {elevacion}° y la sombra queda *{corrimiento}* corrida.':
+    'Ao meio-dia solar o sol está a {elevacion}° e a sombra fica *{corrimiento}* deslocada.',
+  'Tres horas después el sol está a {elevacion}° y la sombra está a *{corrimiento}*, hacia el este.':
+    'Três horas depois o sol está a {elevacion}° e a sombra está a *{corrimiento}*, para o leste.',
+  'La máxima de temperatura del aire llega después del mediodía, así que la sombra que el animal usa es la segunda: si el techo es angosto, a esa hora no está debajo de la estructura.':
+    'A máxima de temperatura do ar chega depois do meio-dia, então a sombra que o animal usa é a segunda: se o telhado é estreito, nessa hora ela não está debaixo da estrutura.',
+  'La altura mínima libre que publica la fuente para esta hacienda es {m} m, y no es por la cabeza del animal: es para que el aire corra.':
+    'A altura mínima livre que a fonte publica para este rebanho é {m} m, e não é pela cabeça do animal: é para o ar correr.',
+  'Dónde va': 'Onde vai',
+  'qué hay que mirar con cuidado acá': 'o que olhar com cuidado aqui',
+  'Fuentes: {citas}': 'Fontes: {citas}',
+
+  // Las plantillas del motor, que son casi todo lo que este análisis dice.
+  'Ninguna de las tres tablas leídas publica una superficie de sombra para ovinos. Las fuentes coinciden en que la oveja y la cabra toleran el calor mejor que el bovino, pero eso no es un número: acá no se inventa uno y los ovinos se cuentan aparte.':
+    'Nenhuma das três tabelas lidas publica uma superfície de sombra para ovinos. As fontes concordam que a ovelha e a cabra toleram o calor melhor que o bovino, mas isso não é um número: aqui não se inventa um e os ovinos são contados em separado.',
+  '«{categoria}» no tiene fila en ninguna de las tres tablas, así que no entra en la superficie y se cuenta aparte.':
+    '«{categoria}» não tem linha em nenhuma das três tabelas, então não entra na superfície e é contada em separado.',
+  'La norma de la NRCS no tiene fila para «{categoria}»; en su columna se usó el techo de AEN-99.':
+    'A norma da NRCS não tem linha para «{categoria}»; na sua coluna usou-se o teto da AEN-99.',
+  'La tabla de Arizona no tiene fila para «{categoria}»; en su columna se usó el piso de AEN-99.':
+    'A tabela do Arizona não tem linha para «{categoria}»; na sua coluna usou-se o piso da AEN-99.',
+  '{categoria}: {nota}': '{categoria}: {nota}',
+  'Ojo con leer el número más alto como un techo: la tabla de diseño es, según su propia fuente, el {pct} % del óptimo, y ese {pct} % cierra en el extremo de abajo del óptimo ({optimo} × 0,75 = {piso} pies²) y no en el de arriba, donde daría {esperado} pies² y la tabla dice {techo}. El techo de la tabla es el piso del óptimo.':
+    'Cuidado ao ler o número mais alto como um teto: a tabela de projeto é, segundo a sua própria fonte, {pct} % do ótimo, e esses {pct} % fecham no extremo de baixo do ótimo ({optimo} × 0,75 = {piso} pés²) e não no de cima, onde daria {esperado} pés² e a tabela diz {techo}. O teto da tabela é o piso do ótimo.',
+  'Las otras dos tablas no coinciden entre sí: {bajo} m² contra {alto} m² (un factor {factor}), y las dos se presentan como mínimo.':
+    'As outras duas tabelas não coincidem entre si: {bajo} m² contra {alto} m² (um fator {factor}), e as duas se apresentam como mínimo.',
+  'La superficie no es sólo para que entren: si el ganado se apiña bajo una sombra chica se corta el movimiento de aire, que es la mitad del enfriamiento. Por eso el número es por cabeza y no por rodeo.':
+    'A superfície não é só para caberem: se o gado se aglomera sob uma sombra pequena, corta-se o movimento do ar, que é metade do resfriamento. Por isso o número é por cabeça e não por rebanho.',
+  'Los dos topes de unidad portátil que publican las fuentes difieren {veces} veces: {anchoManejo} × {largoManejo} pies por manejo (lo que se puede mover) y {anchoMarco} × {largoMarco} pies por estructura (lo que resiste el marco).':
+    'Os dois limites de unidade portátil que as fontes publicam diferem {veces} vezes: {anchoManejo} × {largoManejo} pés por manejo (o que se consegue mover) e {anchoMarco} × {largoMarco} pés por estrutura (o que a armação resiste).',
+  'La tela tiene que cortar al menos el {pct} % de la luz, y la estructura portátil se mueve de lugar cada tanto: si se queda, abajo no hay más pasto y hay barro.':
+    'A tela tem de cortar pelo menos {pct} % da luz, e a estrutura portátil se muda de lugar de vez em quando: se fica, embaixo não há mais capim e há lama.',
+  'El ganado prefiere la sombra de árbol a la construida, y ahí está la trampa: si los árboles no alcanzan para el rodeo, el ganado se amontona abajo, compacta, deja las raíces a la vista y los árboles se mueren. Poner de menos no da menos sombra: da menos árboles.':
+    'O gado prefere a sombra de árvore à construída, e aí está a armadilha: se as árvores não bastam para o rebanho, o gado se amontoa embaixo, compacta o solo, deixa as raízes à vista e as árvores morrem. Pôr de menos não dá menos sombra: dá menos árvores.',
+  'La cuenta vale para copa madura. Un monte recién plantado no da esta sombra por años, y mientras tanto hace falta otra.':
+    'A conta vale para copa madura. Um bosque recém-plantado não dá esta sombra por anos, e nesse meio-tempo é preciso outra.',
+  'El punto de rocío del mes es mayor que la máxima media, que no puede ser: la humedad quedó topeada en 100 % y el índice es el peor caso.':
+    'O ponto de orvalho do mês é maior que a máxima média, o que não pode ser: a umidade ficou limitada em 100 % e o índice é o pior caso.',
+  'Este mes no trae punto de rocío, así que se usó la humedad relativa media de las 24 horas. A la hora de más calor la humedad real es menor, así que el índice sale alto: el error va para el lado de pedir más sombra.':
+    'Este mês não traz ponto de orvalho, então usou-se a umidade relativa média das 24 horas. Na hora de mais calor a umidade real é menor, então o índice sai alto: o erro vai para o lado de pedir mais sombra.',
+  'Sólo {n} de los 12 meses traen humedad; los otros quedaron sin índice.':
+    'Apenas {n} dos 12 meses trazem umidade; os outros ficaram sem índice.',
+  'Hay meses calculados con la humedad media de las 24 horas en vez de la de la hora de calor: ésos salen altos.':
+    'Há meses calculados com a umidade média das 24 horas em vez da umidade da hora de calor: esses saem altos.',
+  'Ningún mes pasa el umbral de {umbral} para {categoria}. Eso no significa que la sombra no sirva: el índice es un promedio de días medios, y un día de ola de calor pasa el umbral igual. La sombra además corre al ganado del arroyo y reparte el pastoreo, que es razón suficiente.':
+    'Nenhum mês passa do limiar de {umbral} para {categoria}. Isso não significa que a sombra não sirva: o índice é uma média de dias médios, e um dia de onda de calor passa do limiar de todo jeito. A sombra ainda tira o gado do córrego e distribui o pastejo, o que já é razão suficiente.',
+  'Los doce meses pasan el umbral. Acá la sombra no es un refugio de verano: es parte de la infraestructura del campo.':
+    'Os doze meses passam do limiar. Aqui a sombra não é um refúgio de verão: é parte da infraestrutura do campo.',
+  'El umbral está calibrado sobre razas británicas y continentales. Un rodeo cebú o cruza índica tolera más, y ninguna de las fuentes leídas publica un umbral corregido por raza.':
+    'O limiar está calibrado sobre raças britânicas e continentais. Um rebanho zebu ou cruzado zebuíno tolera mais, e nenhuma das fontes lidas publica um limiar corrigido por raça.',
+  'Esto sale de las medias mensuales del predio. Los días de ola de calor —que son los que matan animales— no están acá: están en los extremos de la serie diaria.':
+    'Isto sai das médias mensais da propriedade. Os dias de onda de calor —que são os que matam animais— não estão aqui: estão nos extremos da série diária.',
+  'Hay novillos en engorde, y la fuente les da el umbral más bajo de las categorías de carne: manda el más sensible y no el promedio.':
+    'Há novilhos em engorda, e a fonte lhes dá o limiar mais baixo das categorias de corte: manda o mais sensível e não a média.',
+  'Rodeo de carne. Si hubiera vacas de tambo en producción el umbral bajaría a {umbralTambo}, pero acequia todavía no tiene esa categoría.':
+    'Rebanho de corte. Se houvesse vacas leiteiras em lactação o limiar baixaria para {umbralTambo}, mas o acequia ainda não tem essa categoria.',
+  'La sombra de un techo plano tiene el área del techo sea cual sea la altura del sol: lo que cambia es dónde cae. Por eso la tabla publicada está en superficie de techo y no depende de la latitud.':
+    'A sombra de um telhado plano tem a área do telhado qualquer que seja a altura do sol: o que muda é onde ela cai. Por isso a tabela publicada está em superfície de telhado e não depende da latitude.',
+  'Al mediodía solar la sombra está casi debajo de la estructura. La máxima de temperatura del aire llega después, con el sol más bajo, y ahí la sombra ya está corrida hacia el este: si el techo es angosto, a esa hora el animal tiene que salirse de abajo para estar a la sombra.':
+    'Ao meio-dia solar a sombra está quase debaixo da estrutura. A máxima de temperatura do ar chega depois, com o sol mais baixo, e aí a sombra já está deslocada para o leste: se o telhado é estreito, nessa hora o animal tem de sair de baixo dele para estar na sombra.',
+  'Eje largo {aCampo} a campo, para que la faja sombreada barra y el suelo de abajo se seque; {encierre} sólo si los animales quedan confinados debajo.':
+    'Eixo maior {aCampo} a pasto, para que a faixa sombreada varra e o solo de baixo seque; {encierre} só se os animais ficarem confinados embaixo.',
+  'Este mes el sol no pasa el horizonte al mediodía en esta latitud: no hay sombra que calcular.':
+    'Neste mês o sol não passa do horizonte ao meio-dia nesta latitude: não há sombra a calcular.',
+  'La sombra no va al lado del agua ni del bloque de sal, y eso es textual en las dos normas: la proximidad al agua y a los minerales se planifica «para crear el patrón de pastoreo que se busca». Juntar las tres cosas concentra el pisoteo, el estiércol y el sobrepastoreo en un solo lugar.':
+    'A sombra não vai ao lado da água nem do bloco de sal, e isso é textual nas duas normas: a proximidade da água e dos minerais se planeja «para criar o padrão de pastejo que se busca». Juntar as três coisas concentra o pisoteio, o esterco e o sobrepastejo num só lugar.',
+  'Va, al contrario, a correr al rodeo de la costa del arroyo: con calor el ganado se mete al agua y a la ribera, y ahí es donde el campo pierde suelo y el agua se ensucia. Una sombra lejos del arroyo es una obra de calidad de agua.':
+    'Vai, ao contrário, para tirar o rebanho da beira do córrego: com calor o gado entra na água e na margem, e é ali que o campo perde solo e a água suja. Uma sombra longe do córrego é uma obra de qualidade de água.',
+  'A {superficial} m o más de cualquier agua superficial, {pozoArriba} m de un pozo que esté aguas arriba y {pozoAbajo} m de uno aguas abajo.':
+    'A {superficial} m ou mais de qualquer água superficial, {pozoArriba} m de um poço que esteja a montante e {pozoAbajo} m de um que esteja a jusante.',
+  'A {m} m o más de cualquier construcción que corte el aire. El alambrado no cuenta como obstrucción, salvo que impida llegar a la sombra.':
+    'A {m} m ou mais de qualquer construção que corte o ar. A cerca não conta como obstrução, a não ser que impeça chegar à sombra.',
+  'Sitio bien drenado; si no lo hay, que la sombra sea portátil. Y moverla cada tanto, porque abajo se termina el pasto.':
+    'Local bem drenado; se não houver, que a sombra seja portátil. E movê-la de vez em quando, porque embaixo o capim acaba.',
+  'Repartida por el potrero en vez de junta: un solo grupo de árboles en el medio de un potrero grande junta todo el estiércol y toda la compactación en un punto.':
+    'Distribuída pelo piquete em vez de junta: um só grupo de árvores no meio de um piquete grande junta todo o esterco e toda a compactação num ponto.',
+  'Ninguna de las fuentes leídas publica a qué distancia tiene que estar la sombra para que el rodeo la use. Lo que publican es a qué distancia tiene que estar el AGUA —más de {m} m y el pastoreo deja de ser parejo— y la regla de no pegar la sombra al agua. acequia no convierte eso en un radio de sombra: diría un número que nadie publicó.':
+    'Nenhuma das fontes lidas publica a que distância a sombra tem de estar para que o rebanho a use. O que publicam é a que distância a ÁGUA tem de estar —mais de {m} m e o pastejo deixa de ser uniforme— e a regra de não encostar a sombra na água. O acequia não converte isso num raio de sombra: diria um número que ninguém publicou.',
+  'Con los árboles hay un orden que la fuente marca y es fácil invertir: plantarlos del lado oeste del potrero, que es de donde viene el sol de la tarde.':
+    'Com as árvores há uma ordem que a fonte marca e é fácil inverter: plantá-las do lado oeste do piquete, que é de onde vem o sol da tarde.',
+
+  // Las notas de por qué cada categoría del rodeo se lee en tal fila publicada.
+  // Son el juicio del mapeo, y viajan adentro de un aviso como rótulo.
+  'La vaca lactando produce más calor metabólico y es más sensible —AEN-99 lo dice— pero la tabla no tiene una fila aparte: el número es el de la vaca adulta.':
+    'A vaca em lactação produz mais calor metabólico e é mais sensível —a AEN-99 o diz— mas a tabela não tem uma linha separada: o número é o da vaca adulta.',
+  'A 250 kg queda entre las dos filas de recría (181 y 363 kg); se lee la de arriba, que es la que no desprovee.':
+    'Com 250 kg fica entre as duas linhas de recria (181 e 363 kg); lê-se a de cima, que é a que não deixa faltar.',
+  'A 200 kg está apenas arriba de los 181 kg de la fila; es la que corresponde.':
+    'Com 200 kg está logo acima dos 181 kg da linha; é a que corresponde.',
+  'A 250 kg queda entre las dos filas de recría; se lee la de arriba.':
+    'Com 250 kg fica entre as duas linhas de recria; lê-se a de cima.',
+  'A 430 kg pasa los 363 kg de la fila de novillo, así que se lee la del animal adulto.':
+    'Com 430 kg passa dos 363 kg da linha do novilho, então lê-se a do animal adulto.',
+  'La tabla se termina en la vaca adulta y el toro pesa 700 kg. AEN-99 avisa que el animal más pesado es MÁS sensible al calor por la grasa de cobertura, así que este número es un piso y no el requerimiento.':
+    'A tabela termina na vaca adulta e o touro pesa 700 kg. A AEN-99 avisa que o animal mais pesado é MAIS sensível ao calor por causa da gordura de cobertura, então este número é um piso e não a exigência.',
+  'La tabla no distingue edad en el equino.': 'A tabela não distingue idade no equino.',
+  'La tabla no distingue edad en el equino; para un potrillo de 150 kg el número queda holgado.':
+    'A tabela não distingue idade no equino; para um potro de 150 kg o número fica folgado.',
+  'Arizona es la única de las tres que nombra a la cabra, y la agrupa con el cerdo en 10 pies². Virginia da 20 para el cerdo adulto: entre las dos hay un factor 2 para la misma fila.':
+    'O Arizona é o único dos três que nomeia a cabra, e a agrupa com o suíno em 10 pés². A Virgínia dá 20 para o suíno adulto: entre os dois há um fator 2 para a mesma linha.',
+  'Virginia publica 20 pies² para el cerdo adulto y Arizona 10 para «cerdo o cabra»: un factor 2 en la misma fila, y las dos se presentan como mínimo.':
+    'A Virgínia publica 20 pés² para o suíno adulto e o Arizona 10 para «suíno ou cabra»: um fator 2 na mesma linha, e as duas se apresentam como mínimo.',
+
+  // Las cinco categorías de umbral del aviso del Climate Hub. En Brasil el
+  // bovino de carne es «de corte» y la vaca de tambo es «leiteira».
+  'Bovino de carne': 'Bovino de corte',
+  'Bovino de carne en terminación': 'Bovino de corte em terminação',
+  'Vaca de tambo en producción': 'Vaca leiteira em lactação',
+  'Vaquillona de tambo, hasta 1 año': 'Novilha leiteira, até 1 ano',
+  'Vaquillona de tambo, de 1 a 2 años': 'Novilha leiteira, de 1 a 2 anos',
+
+  // Los dos rótulos de orientación que el guardia no puede ver: minúscula con
+  // guión y sin acento es, para su filtro de prosa, indistinguible de un `id`.
+  // Los nombra `tests/unit/diseno/sombraGanadoIdioma.test.ts`.
+  'norte-sur': 'norte-sul',
+  'este-oeste': 'leste-oeste',
+
 };

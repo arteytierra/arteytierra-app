@@ -10,11 +10,27 @@
  * es la parte donde la regla publicada va al revés de la intuición.
  *
  * Todo el cálculo está en `lib/sombraGanado.ts`.
+ *
+ * ## Lo que no se traduce acá, y por qué
+ *
+ * Las **citas de fuente** salen tal cual: `FUENTE_AEN99` y las otras cinco son
+ * el nombre con el que la publicación se busca, y una cita traducida deja de
+ * poder buscarse. Viajan como dato y no como rótulo, que es la diferencia que
+ * el contrato de `lib/aviso.ts` hace con dos campos en vez de uno.
+ *
+ * El **nombre de la categoría** del rodeo —«Toro», «Vaca con cría al pie»— sí
+ * es rótulo y viaja como tal, pero todavía sale en castellano: `lib/categorias.ts`
+ * no está traducido y es una rebanada propia, con el panel del rodeo. El día que
+ * entre, estas oraciones empiezan a hablar portugués solas y acá no hay que
+ * tocar nada. Lo mira `tests/unit/diseno/sombraGanadoIdioma.test.ts`.
  */
 
 import { formatearHasta } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Sun, TriangleAlert, Trees, MapPin } from 'lucide-react';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { traducirAviso } from '@/lib/textos';
+import type { Aviso } from '@/lib/aviso';
 import {
   sombraDelRodeo, estructurasPortatiles, arbolesEquivalentes,
   mesesQuePidenSombra, umbralDelRodeo, sombraEnElPiso, ubicacionDeLaSombra,
@@ -34,6 +50,11 @@ export interface Props {
 }
 
 export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
+  const t  = useTextos();
+  const tr = useTextosRicos();
+  /** Los avisos del motor vienen como plantilla más valores; acá se cierran. */
+  const aviso = (a: Aviso) => traducirAviso(t, a);
+
   const [copa, setCopa]     = useState(8);
   const [altura, setAltura] = useState(3);
   const [porQue, setPorQue] = useState(false);
@@ -55,16 +76,18 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
 
   if (sombra.cabezasConFila === 0 && sombra.cabezasSinFila === 0) return null;
 
+  const porQueNoHayFila = sombra.advertencias[0];
+
   return (
     <div className="bg-white rounded-xl border border-bone-200 p-2.5 space-y-2">
       <p className="text-[10px] font-semibold text-ink-700 flex items-center gap-1.5">
-        <Sun className="w-3 h-3 text-sun-400" /> Sombra para el ganado
+        <Sun className="w-3 h-3 text-sun-400" /> {t('Sombra para el ganado')}
       </p>
 
       {sombra.cabezasConFila === 0 ? (
         <p className="text-[9px] text-clay-700 leading-relaxed">
-          Ninguna de las categorías cargadas tiene superficie de sombra publicada en las tres tablas
-          leídas, así que acá no hay número. {sombra.advertencias[0]}
+          {t('Ninguna de las categorías cargadas tiene superficie de sombra publicada en las tres tablas leídas, así que acá no hay número.')}
+          {porQueNoHayFila && <> {aviso(porQueNoHayFila)}</>}
         </p>
       ) : (
         <>
@@ -72,30 +95,38 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
           <div className="bg-sun-300/15 border border-sun-300/60 rounded-lg px-2.5 py-2 space-y-1">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-[10px] text-ink-700/70">
-                Sombra que pide el rodeo <span className="text-ink-700/45">({sombra.cabezasConFila} cabezas)</span>
+                {t('Sombra que pide el rodeo')}{' '}
+                <span className="text-ink-700/45">
+                  {t('({cabezas} cabezas)', { cabezas: sombra.cabezasConFila })}
+                </span>
               </span>
               <span className="font-mono text-sm font-bold text-ink-900">
                 {n1(sombra.aen99_m2[0])}–{n1(sombra.aen99_m2[1])} m²
               </span>
             </div>
             <p className="text-[9px] text-ink-700/55 leading-relaxed">
-              La banda es de la fuente que las otras dos citan y la única que explica de dónde sale su
-              tabla. Las otras dos publican <b>{n1(sombra.arizona_m2)} m²</b> y{' '}
-              <b>{n1(sombra.nrcs_m2)} m²</b> para el mismo rodeo, y las dos se presentan como mínimo.
+              {tr('La banda es de la fuente que las otras dos citan y la única que explica de dónde sale su tabla. Las otras dos publican *{arizona} m²* y *{nrcs} m²* para el mismo rodeo, y las dos se presentan como mínimo.', {
+                arizona: n1(sombra.arizona_m2),
+                nrcs:    n1(sombra.nrcs_m2),
+              })}
             </p>
             {sombra.optimo_m2 && (
               <p className="text-[9px] text-ink-700/55 leading-relaxed">
-                Y lo que la misma publicación llama <b>óptimo</b> —{OPTIMO_VACA_FT2[0]}–{OPTIMO_VACA_FT2[1]} pies²
-                por cabeza para vaca adulta a campo— son{' '}
-                <b>{n1(sombra.optimo_m2[0])}–{n1(sombra.optimo_m2[1])} m²</b> para las{' '}
-                {sombra.cabezasConOptimo} adultas. El número más alto de la banda de arriba es el más
-                bajo de este óptimo: no es un techo, es donde el óptimo empieza.
+                {tr('Y lo que la misma publicación llama *óptimo* —{min}–{max} pies² por cabeza para vaca adulta a campo— son *{m2Min}–{m2Max} m²* para las {cabezas} adultas. El número más alto de la banda de arriba es el más bajo de este óptimo: no es un techo, es donde el óptimo empieza.', {
+                  min:     OPTIMO_VACA_FT2[0],
+                  max:     OPTIMO_VACA_FT2[1],
+                  m2Min:   n1(sombra.optimo_m2[0]),
+                  m2Max:   n1(sombra.optimo_m2[1]),
+                  cabezas: sombra.cabezasConOptimo,
+                })}
               </p>
             )}
             <p className="text-[9px] text-ink-700/45 leading-relaxed">
-              Si se le da sombra al {Math.round(FRAC_RODEO * 100)} % del rodeo y no a todo —que es lo que la
-              fuente pide como mínimo para animales de alta producción— son{' '}
-              {n1(sombra.parcial_m2[0])}–{n1(sombra.parcial_m2[1])} m².
+              {t('Si se le da sombra al {pct} % del rodeo y no a todo —que es lo que la fuente pide como mínimo para animales de alta producción— son {min}–{max} m².', {
+                pct: Math.round(FRAC_RODEO * 100),
+                min: n1(sombra.parcial_m2[0]),
+                max: n1(sombra.parcial_m2[1]),
+              })}
             </p>
           </div>
 
@@ -104,10 +135,16 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
             <div className="space-y-1">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-[10px] text-ink-700/70">
-                  Meses que la piden <span className="text-ink-700/45">(umbral {clima.umbral}, {UMBRAL_NOMBRE[clima.tipo].toLowerCase()})</span>
+                  {t('Meses que la piden')}{' '}
+                  <span className="text-ink-700/45">
+                    {t('(umbral {umbral}, {categoria})', {
+                      umbral:    clima.umbral,
+                      categoria: t(UMBRAL_NOMBRE[clima.tipo]),
+                    })}
+                  </span>
                 </span>
                 <span className="font-mono text-[11px] font-bold text-ink-900">
-                  {clima.piden.length} de {clima.meses.length}
+                  {t('{piden} de {total}', { piden: clima.piden.length, total: clima.meses.length })}
                 </span>
               </div>
               <div className="grid grid-cols-12 gap-px">
@@ -115,9 +152,14 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                   const pide = m.thi > clima.umbral;
                   return (
                     <div key={m.mesIndex}
-                      title={`${m.mes}: índice ${n1(m.thi)} · máxima ${n1(m.tmax_c)} °C · humedad a esa hora ${m.rh_pico_pct} %`}
+                      title={t('{mes}: índice {thi} · máxima {tmax} °C · humedad a esa hora {rh} %', {
+                        mes:  t(m.mes),
+                        thi:  n1(m.thi),
+                        tmax: n1(m.tmax_c),
+                        rh:   m.rh_pico_pct,
+                      })}
                       className={`text-center py-0.5 rounded-sm ${pide ? 'bg-clay-200' : 'bg-bone-100'}`}>
-                      <p className="text-[8px] text-ink-700/60 leading-none">{m.mes[0]}</p>
+                      <p className="text-[8px] text-ink-700/60 leading-none">{t(m.mes)[0]}</p>
                       <p className={`text-[9px] font-mono leading-tight ${pide ? 'font-bold text-clay-800' : 'text-ink-700/45'}`}>
                         {Math.round(m.thi)}
                       </p>
@@ -127,13 +169,18 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
               </div>
               {clima.pico && (
                 <p className="text-[9px] text-ink-700/55 leading-relaxed">
-                  El peor es {clima.pico.mes}, con índice {n1(clima.pico.thi)} —{n1(clima.margen_pico ?? 0)} puntos
-                  arriba del umbral— con {n1(clima.pico.tmax_c)} °C de máxima media y{' '}
-                  {clima.pico.rh_pico_pct} % de humedad <b>a esa hora</b>.
+                  {tr('El peor es {mes}, con índice {thi} —{margen} puntos arriba del umbral— con {tmax} °C de máxima media y {rh} % de humedad *a esa hora*.', {
+                    mes:    t(clima.pico.mes),
+                    thi:    n1(clima.pico.thi),
+                    margen: n1(clima.margen_pico ?? 0),
+                    tmax:   n1(clima.pico.tmax_c),
+                    rh:     clima.pico.rh_pico_pct,
+                  })}
                   {clima.pico.thi_humedad_media !== null && (
-                    <> Con la humedad media del día ({clima.pico.rh_media_pct} %) el índice daría{' '}
-                      {n1(clima.pico.thi_humedad_media)}: ésa es la cuenta que sobreestima, porque la humedad
-                      baja justo cuando sube la temperatura.</>
+                    <> {t('Con la humedad media del día ({rhMedia} %) el índice daría {thi}: ésa es la cuenta que sobreestima, porque la humedad baja justo cuando sube la temperatura.', {
+                      rhMedia: clima.pico.rh_media_pct ?? 0,
+                      thi:     n1(clima.pico.thi_humedad_media),
+                    })}</>
                   )}
                 </p>
               )}
@@ -141,43 +188,60 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
           )}
           {!clima && (
             <p className="text-[9px] text-ink-700/50 leading-relaxed">
-              Para decir en qué meses hace falta hay que cargar el clima del predio.
+              {t('Para decir en qué meses hace falta hay que cargar el clima del predio.')}
             </p>
           )}
 
           {/* ── Con qué se hace ── */}
           <div className="bg-bone-50 rounded-lg border border-bone-200 px-2.5 py-2 space-y-1.5">
-            <p className="text-[10px] font-semibold text-ink-700/80">Con qué se hace esa sombra</p>
+            <p className="text-[10px] font-semibold text-ink-700/80">{t('Con qué se hace esa sombra')}</p>
             <div className="grid grid-cols-2 gap-1.5 text-[9px]">
               <div>
-                <p className="text-ink-700/55">Sombras de {PORTATIL_AEN99_PIE[0]} × {PORTATIL_AEN99_PIE[1]} pies</p>
+                <p className="text-ink-700/55">
+                  {t('Sombras de {ancho} × {largo} pies', {
+                    ancho: PORTATIL_AEN99_PIE[0], largo: PORTATIL_AEN99_PIE[1],
+                  })}
+                </p>
                 <p className="font-mono text-[11px] font-bold text-ink-900">
                   {estruct.n_aen99[0]}–{estruct.n_aen99[1]}
-                  <span className="ml-1 font-normal text-ink-700/45">de {n1(estruct.unidad_aen99_m2)} m²</span>
+                  <span className="ml-1 font-normal text-ink-700/45">
+                    {t('de {m2} m²', { m2: n1(estruct.unidad_aen99_m2) })}
+                  </span>
                 </p>
               </div>
               <div>
-                <p className="text-ink-700/55">O de {PORTATIL_NRCS_PIE[0]} × {PORTATIL_NRCS_PIE[1]} pies</p>
+                <p className="text-ink-700/55">
+                  {t('O de {ancho} × {largo} pies', {
+                    ancho: PORTATIL_NRCS_PIE[0], largo: PORTATIL_NRCS_PIE[1],
+                  })}
+                </p>
                 <p className="font-mono text-[11px] font-bold text-ink-900">
                   {estruct.n_nrcs[0]}–{estruct.n_nrcs[1]}
-                  <span className="ml-1 font-normal text-ink-700/45">de {n1(estruct.unidad_nrcs_m2)} m²</span>
+                  <span className="ml-1 font-normal text-ink-700/45">
+                    {t('de {m2} m²', { m2: n1(estruct.unidad_nrcs_m2) })}
+                  </span>
                 </p>
               </div>
             </div>
             <p className="text-[9px] text-ink-700/45 leading-relaxed">
-              Los dos topes son publicados y miden cosas distintas: uno es lo que resiste el marco de
-              caño y el otro lo que una persona puede mover entre potreros. La tela tiene que cortar al
-              menos el {CORTE_LUZ_MIN_PCT} % de la luz; bien hecha, la sombra portátil baja la carga térmica
-              del animal entre {BAJA_CARGA_TERMICA_PCT[0]} y {BAJA_CARGA_TERMICA_PCT[1]} %.
+              {t('Los dos topes son publicados y miden cosas distintas: uno es lo que resiste el marco de caño y el otro lo que una persona puede mover entre potreros.')}{' '}
+              {t('La tela tiene que cortar al menos el {pct} % de la luz; bien hecha, la sombra portátil baja la carga térmica del animal entre {min} y {max} %.', {
+                pct: CORTE_LUZ_MIN_PCT,
+                min: BAJA_CARGA_TERMICA_PCT[0],
+                max: BAJA_CARGA_TERMICA_PCT[1],
+              })}
             </p>
 
             {arboles && (
               <div className="flex items-center gap-2 pt-1 border-t border-bone-200">
                 <Trees className="w-3 h-3 text-moss-600 shrink-0" />
-                <span className="text-[9px] text-ink-700/70 mr-auto">
-                  O <b>{arboles.n[0]}–{arboles.n[1]} árboles</b> de copa madura de{' '}
-                  <span className="font-mono">{n0(arboles.copa_m)}</span> m
-                  <span className="text-ink-700/45"> ({n1(arboles.area_copa_m2)} m² cada uno)</span>
+                <span className="text-[9px] text-ink-700/70 mr-auto tabular-nums">
+                  {tr('O *{min}–{max} árboles* de copa madura de {copa} m ({area} m² cada uno)', {
+                    min:  arboles.n[0],
+                    max:  arboles.n[1],
+                    copa: n0(arboles.copa_m),
+                    area: n1(arboles.area_copa_m2),
+                  })}
                 </span>
                 <input type="number" min={1} max={40} step={1} value={copa}
                   onChange={e => {
@@ -187,8 +251,8 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                   className="w-12 text-[10px] font-mono text-right bg-white border border-bone-200 rounded px-1 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
               </div>
             )}
-            {arboles && (
-              <p className="text-[9px] text-clay-700/90 leading-relaxed">{arboles.advertencias[0]}</p>
+            {arboles?.advertencias[0] && (
+              <p className="text-[9px] text-clay-700/90 leading-relaxed">{aviso(arboles.advertencias[0])}</p>
             )}
           </div>
 
@@ -197,9 +261,9 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
             <div className="bg-bone-50 rounded-lg border border-bone-200 px-2.5 py-2 space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-semibold text-ink-700/80 mr-auto">
-                  Dónde cae la sombra en {piso.mes}
+                  {t('Dónde cae la sombra en {mes}', { mes: t(piso.mes) })}
                 </span>
-                <span className="text-[9px] text-ink-700/55">altura del techo</span>
+                <span className="text-[9px] text-ink-700/55">{t('altura del techo')}</span>
                 <input type="number" min={1} max={12} step={0.1} value={altura}
                   onChange={e => {
                     const v = parseFloat(e.target.value);
@@ -209,17 +273,21 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 <span className="text-[9px] text-ink-700/55">m</span>
               </div>
               <p className="text-[9px] text-ink-700/70 leading-relaxed">
-                Al mediodía solar el sol está a {n0(piso.elevacion_mediodia)}° y la sombra queda{' '}
-                <b>{piso.corrimiento_mediodia_m === null ? '—' : `${n1(piso.corrimiento_mediodia_m)} m`}</b> corrida.
-                Tres horas después el sol está a {n0(piso.elevacion_tarde)}° y la sombra está a{' '}
-                <b>{piso.corrimiento_tarde_m === null ? '—' : `${n1(piso.corrimiento_tarde_m)} m`}</b>, hacia el
-                este. La máxima de temperatura del aire llega después del mediodía, así que la sombra que el
-                animal usa es la segunda: si el techo es angosto, a esa hora no está debajo de la estructura.
+                {tr('Al mediodía solar el sol está a {elevacion}° y la sombra queda *{corrimiento}* corrida.', {
+                  elevacion:   n0(piso.elevacion_mediodia),
+                  corrimiento: piso.corrimiento_mediodia_m === null ? '—' : `${n1(piso.corrimiento_mediodia_m)} m`,
+                })}{' '}
+                {tr('Tres horas después el sol está a {elevacion}° y la sombra está a *{corrimiento}*, hacia el este.', {
+                  elevacion:   n0(piso.elevacion_tarde),
+                  corrimiento: piso.corrimiento_tarde_m === null ? '—' : `${n1(piso.corrimiento_tarde_m)} m`,
+                })}{' '}
+                {t('La máxima de temperatura del aire llega después del mediodía, así que la sombra que el animal usa es la segunda: si el techo es angosto, a esa hora no está debajo de la estructura.')}
               </p>
               {sombra.alturaMin_m !== null && (
                 <p className="text-[9px] text-ink-700/45 leading-relaxed">
-                  La altura mínima libre que publica la fuente para esta hacienda es{' '}
-                  {n1(sombra.alturaMin_m)} m, y no es por la cabeza del animal: es para que el aire corra.
+                  {t('La altura mínima libre que publica la fuente para esta hacienda es {m} m, y no es por la cabeza del animal: es para que el aire corra.', {
+                    m: n1(sombra.alturaMin_m),
+                  })}
                 </p>
               )}
             </div>
@@ -228,34 +296,38 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
           {/* ── Dónde va ── */}
           <div className="bg-bone-50 rounded-lg border border-bone-200 px-2.5 py-2 space-y-1">
             <p className="text-[10px] font-semibold text-ink-700/80 flex items-center gap-1.5">
-              <MapPin className="w-3 h-3 text-water-600" /> Dónde va
+              <MapPin className="w-3 h-3 text-water-600" /> {t('Dónde va')}
             </p>
             {ubic.reglas.map((r, i) => (
-              <p key={i} className="text-[9px] text-ink-700/70 leading-relaxed">· {r}</p>
+              <p key={i} className="text-[9px] text-ink-700/70 leading-relaxed">· {aviso(r)}</p>
             ))}
             {ubic.advertencias.map((a, i) => (
-              <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed">{a}</p>
+              <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed">{aviso(a)}</p>
             ))}
           </div>
 
           {/* ── Las cautelas y las fuentes ── */}
           <button onClick={() => setPorQue(v => !v)} className="text-[10px] text-moss-700 underline">
-            {porQue ? 'ocultar' : 'qué hay que mirar con cuidado acá'}
+            {porQue ? t('ocultar') : t('qué hay que mirar con cuidado acá')}
           </button>
           {porQue && (
             <div className="text-[9px] text-ink-700/70 leading-relaxed space-y-1 pt-1 border-t border-bone-200">
               {sombra.advertencias.map((a, i) => (
                 <p key={i} className="flex gap-1.5">
-                  <TriangleAlert className="w-3 h-3 text-clay-600 shrink-0 mt-px" /><span>{a}</span>
+                  <TriangleAlert className="w-3 h-3 text-clay-600 shrink-0 mt-px" /><span>{aviso(a)}</span>
                 </p>
               ))}
               {clima?.advertencias.map((a, i) => (
                 <p key={`c${i}`} className="flex gap-1.5">
-                  <TriangleAlert className="w-3 h-3 text-clay-600 shrink-0 mt-px" /><span>{a}</span>
+                  <TriangleAlert className="w-3 h-3 text-clay-600 shrink-0 mt-px" /><span>{aviso(a)}</span>
                 </p>
               ))}
               <p className="text-ink-700/45 pt-1">
-                Fuentes: {[...sombra.fuentes, ...(clima?.fuentes ?? [])].join(' · ')}
+                {/* Las citas van como dato y no como rótulo: una cita traducida
+                    deja de poder buscarse, que es para lo único que está. */}
+                {t('Fuentes: {citas}', {
+                  citas: [...sombra.fuentes, ...(clima?.fuentes ?? [])].join(' · '),
+                })}
               </p>
             </div>
           )}

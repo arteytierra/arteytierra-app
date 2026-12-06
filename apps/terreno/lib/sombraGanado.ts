@@ -112,6 +112,7 @@
  */
 
 import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
+import { textoDeAviso, type Aviso } from './aviso';
 import type { MesDato } from './clima';
 import { MESES } from './clima';
 import { posicionSol, diaDelAnio } from './sombras';
@@ -150,6 +151,76 @@ export const FUENTE_NRC_1971 =
   'NRC (1971), índice temperatura-humedad en su forma de bulbo seco y humedad relativa, según Harithalekshmi y Kumar, «Intercomparison of seven Temperature-Humidity Index (THI) equations», MAUSAM';
 export const FUENTE_FAO56 =
   'Allen, Pereira, Raes y Smith (1998), «Crop evapotranspiration», FAO Irrigation and Drainage Paper 56, ecuaciones 10, 11 y 14';
+
+/**
+ * Las oraciones que este motor tiene para decir, una por línea.
+ *
+ * Un motor no escribe oraciones: declara plantillas y devuelve cuál usar con
+ * qué valores, y la pantalla la cierra con `traducirAviso`. El contrato está
+ * en `lib/aviso.ts`.
+ *
+ * Acá eso pesa más que en otros motores, porque estas oraciones **son** el
+ * resultado. La mitad de lo que este módulo averiguó es que un número no
+ * existe publicado —no hay radio de uso de la sombra, no hay fila de oveja, no
+ * hay una sola tabla de superficie sino tres que no coinciden— y eso no se
+ * dice con una cifra: se dice con una oración. Un motor que devuelve números
+ * traducidos y cautelas en castellano cuenta la mitad de lo que sabe.
+ *
+ * Las seis citas de fuente (`FUENTE_*`) **no** entran acá y no es un olvido:
+ * una cita se busca por el nombre con el que se publicó, y traducirla es
+ * romperla. Lo mismo vale para el `id` de cada fila, que se guarda.
+ */
+const AVISOS = {
+  // ── La superficie que pide el rodeo ──
+  sinFilaOvinos: 'Ninguna de las tres tablas leídas publica una superficie de sombra para ovinos. Las fuentes coinciden en que la oveja y la cabra toleran el calor mejor que el bovino, pero eso no es un número: acá no se inventa uno y los ovinos se cuentan aparte.',
+  sinFila: '«{categoria}» no tiene fila en ninguna de las tres tablas, así que no entra en la superficie y se cuenta aparte.',
+  sinFilaNrcs: 'La norma de la NRCS no tiene fila para «{categoria}»; en su columna se usó el techo de AEN-99.',
+  sinFilaArizona: 'La tabla de Arizona no tiene fila para «{categoria}»; en su columna se usó el piso de AEN-99.',
+  // El rótulo de la categoría y la nota de por qué cae en esa fila. Es la
+  // única plantilla de este motor que no tiene palabras propias: los dos
+  // pedazos son texto de pantalla y se traducen cada uno por su lado.
+  notaDeCategoria: '{categoria}: {nota}',
+  techoNoEsTecho: 'Ojo con leer el número más alto como un techo: la tabla de diseño es, según su propia fuente, el {pct} % del óptimo, y ese {pct} % cierra en el extremo de abajo del óptimo ({optimo} × 0,75 = {piso} pies²) y no en el de arriba, donde daría {esperado} pies² y la tabla dice {techo}. El techo de la tabla es el piso del óptimo.',
+  dosTablasNoCoinciden: 'Las otras dos tablas no coinciden entre sí: {bajo} m² contra {alto} m² (un factor {factor}), y las dos se presentan como mínimo.',
+  noEsSoloQueEntren: 'La superficie no es sólo para que entren: si el ganado se apiña bajo una sombra chica se corta el movimiento de aire, que es la mitad del enfriamiento. Por eso el número es por cabeza y no por rodeo.',
+
+  // ── Con qué se hace esa sombra ──
+  topesDifieren: 'Los dos topes de unidad portátil que publican las fuentes difieren {veces} veces: {anchoManejo} × {largoManejo} pies por manejo (lo que se puede mover) y {anchoMarco} × {largoMarco} pies por estructura (lo que resiste el marco).',
+  telaYBarro: 'La tela tiene que cortar al menos el {pct} % de la luz, y la estructura portátil se mueve de lugar cada tanto: si se queda, abajo no hay más pasto y hay barro.',
+  arbolesDeMenos: 'El ganado prefiere la sombra de árbol a la construida, y ahí está la trampa: si los árboles no alcanzan para el rodeo, el ganado se amontona abajo, compacta, deja las raíces a la vista y los árboles se mueren. Poner de menos no da menos sombra: da menos árboles.',
+  copaMadura: 'La cuenta vale para copa madura. Un monte recién plantado no da esta sombra por años, y mientras tanto hace falta otra.',
+
+  // ── En qué meses hace falta ──
+  rocioMayorQueMaxima: 'El punto de rocío del mes es mayor que la máxima media, que no puede ser: la humedad quedó topeada en 100 % y el índice es el peor caso.',
+  sinRocio: 'Este mes no trae punto de rocío, así que se usó la humedad relativa media de las 24 horas. A la hora de más calor la humedad real es menor, así que el índice sale alto: el error va para el lado de pedir más sombra.',
+  mesesSinHumedad: 'Sólo {n} de los 12 meses traen humedad; los otros quedaron sin índice.',
+  hayHumedadMedia: 'Hay meses calculados con la humedad media de las 24 horas en vez de la de la hora de calor: ésos salen altos.',
+  ningunMesPasa: 'Ningún mes pasa el umbral de {umbral} para {categoria}. Eso no significa que la sombra no sirva: el índice es un promedio de días medios, y un día de ola de calor pasa el umbral igual. La sombra además corre al ganado del arroyo y reparte el pastoreo, que es razón suficiente.',
+  todosLosMesesPasan: 'Los doce meses pasan el umbral. Acá la sombra no es un refugio de verano: es parte de la infraestructura del campo.',
+  umbralPorRaza: 'El umbral está calibrado sobre razas británicas y continentales. Un rodeo cebú o cruza índica tolera más, y ninguna de las fuentes leídas publica un umbral corregido por raza.',
+  mediasNoOlas: 'Esto sale de las medias mensuales del predio. Los días de ola de calor —que son los que matan animales— no están acá: están en los extremos de la serie diaria.',
+  mandaElEngorde: 'Hay novillos en engorde, y la fuente les da el umbral más bajo de las categorías de carne: manda el más sensible y no el promedio.',
+  rodeoDeCarne: 'Rodeo de carne. Si hubiera vacas de tambo en producción el umbral bajaría a {umbralTambo}, pero acequia todavía no tiene esa categoría.',
+
+  // ── Dónde cae la sombra ──
+  areaDelTecho: 'La sombra de un techo plano tiene el área del techo sea cual sea la altura del sol: lo que cambia es dónde cae. Por eso la tabla publicada está en superficie de techo y no depende de la latitud.',
+  corridaALaTarde: 'Al mediodía solar la sombra está casi debajo de la estructura. La máxima de temperatura del aire llega después, con el sol más bajo, y ahí la sombra ya está corrida hacia el este: si el techo es angosto, a esa hora el animal tiene que salirse de abajo para estar a la sombra.',
+  ejeLargo: 'Eje largo {aCampo} a campo, para que la faja sombreada barra y el suelo de abajo se seque; {encierre} sólo si los animales quedan confinados debajo.',
+  solBajoElHorizonte: 'Este mes el sol no pasa el horizonte al mediodía en esta latitud: no hay sombra que calcular.',
+
+  // ── Dónde va, y dónde no ──
+  noAlLadoDelAgua: 'La sombra no va al lado del agua ni del bloque de sal, y eso es textual en las dos normas: la proximidad al agua y a los minerales se planifica «para crear el patrón de pastoreo que se busca». Juntar las tres cosas concentra el pisoteo, el estiércol y el sobrepastoreo en un solo lugar.',
+  correrElRodeoDelArroyo: 'Va, al contrario, a correr al rodeo de la costa del arroyo: con calor el ganado se mete al agua y a la ribera, y ahí es donde el campo pierde suelo y el agua se ensucia. Una sombra lejos del arroyo es una obra de calidad de agua.',
+  retiros: 'A {superficial} m o más de cualquier agua superficial, {pozoArriba} m de un pozo que esté aguas arriba y {pozoAbajo} m de uno aguas abajo.',
+  retiroDelAire: 'A {m} m o más de cualquier construcción que corte el aire. El alambrado no cuenta como obstrucción, salvo que impida llegar a la sombra.',
+  sitioDrenado: 'Sitio bien drenado; si no lo hay, que la sombra sea portátil. Y moverla cada tanto, porque abajo se termina el pasto.',
+  repartida: 'Repartida por el potrero en vez de junta: un solo grupo de árboles en el medio de un potrero grande junta todo el estiércol y toda la compactación en un punto.',
+  sinRadioDeUso: 'Ninguna de las fuentes leídas publica a qué distancia tiene que estar la sombra para que el rodeo la use. Lo que publican es a qué distancia tiene que estar el AGUA —más de {m} m y el pastoreo deja de ser parejo— y la regla de no pegar la sombra al agua. acequia no convierte eso en un radio de sombra: diría un número que nadie publicó.',
+  arbolesAlOeste: 'Con los árboles hay un orden que la fuente marca y es fácil invertir: plantarlos del lado oeste del potrero, que es de donde viene el sol de la tarde.',
+} as const;
+
+/** Para el guardia de textos y para el test de idioma de este motor. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
 
 /** Las filas de las tablas publicadas. Un `id` propio, porque las tres difieren. */
 export type FilaId =
@@ -282,8 +353,7 @@ const MAPA_CATEGORIA: Record<string, { fila: FilaId | null; nota?: string }> = {
 };
 
 /** Por qué una categoría no tiene fila. Es un resultado, no un agujero. */
-export const SIN_FILA_OVINOS =
-  'Ninguna de las tres tablas leídas publica una superficie de sombra para ovinos. Las fuentes coinciden en que la oveja y la cabra toleran el calor mejor que el bovino, pero eso no es un número: acá no se inventa uno y los ovinos se cuentan aparte.';
+export const SIN_FILA_OVINOS = AVISOS.sinFilaOvinos;
 
 export interface FilaDeCategoria {
   filaId: FilaId | null;
@@ -353,7 +423,7 @@ export interface SombraRodeo {
   parcial_m2: readonly [number, number];
   /** Altura mínima libre del techo que pide la categoría más exigente, en m. */
   alturaMin_m: number | null;
-  advertencias: string[];
+  advertencias: Aviso[];
   fuentes: string[];
 }
 
@@ -370,7 +440,12 @@ export function sombraDelRodeo(rodeo: Rodeo): SombraRodeo {
   let aMin = 0, aMax = 0, nrcs = 0, az = 0;
   let optMin = 0, optMax = 0, conOptimo = 0;
   let conFila = 0, sinFila = 0, alturaMax_pie: number | null = null;
-  const avisos = new Set<string>();
+  // Los avisos se juntan por su texto castellano y no por su clave: dos lotes
+  // de la misma categoría dirían la misma oración con los mismos valores, y
+  // dos categorías distintas comparten clave con valores distintos. Juntar por
+  // clave perdería la segunda; juntar por objeto no juntaría nada.
+  const avisos = new Map<string, Aviso>();
+  const avisar = (a: Aviso) => { avisos.set(textoDeAviso(a), a); };
 
   for (const lote of rodeo.lotes) {
     const cat = categoriaDe(lote);
@@ -384,8 +459,8 @@ export function sombraDelRodeo(rodeo: Rodeo): SombraRodeo {
         loteId: lote.id, categoria: cat, cabezas: n, filaId: null,
         aen99_m2: null, nrcs_m2: null, arizona_m2: null, nota: f.nota,
       });
-      if (cat.especie === 'ovino') avisos.add(SIN_FILA_OVINOS);
-      else avisos.add(`«${cat.nombre}» no tiene fila en ninguna de las tres tablas, así que no entra en la superficie y se cuenta aparte.`);
+      if (cat.especie === 'ovino') avisar({ clave: AVISOS.sinFilaOvinos });
+      else avisar({ clave: AVISOS.sinFila, rotulos: { categoria: cat.nombre } });
       continue;
     }
 
@@ -397,8 +472,8 @@ export function sombraDelRodeo(rodeo: Rodeo): SombraRodeo {
     const lAz   = f.arizona ? f.arizona.ft2[0] * PIE2_M2 * n : lMin;
     nrcs += lNrcs; az += lAz;
 
-    if (!f.nrcs) avisos.add(`La norma de la NRCS no tiene fila para «${cat.nombre}»; en su columna se usó el techo de AEN-99.`);
-    if (!f.arizona) avisos.add(`La tabla de Arizona no tiene fila para «${cat.nombre}»; en su columna se usó el piso de AEN-99.`);
+    if (!f.nrcs) avisar({ clave: AVISOS.sinFilaNrcs, rotulos: { categoria: cat.nombre } });
+    if (!f.arizona) avisar({ clave: AVISOS.sinFilaArizona, rotulos: { categoria: cat.nombre } });
 
     // El óptimo publicado es de la vaca madura a campo y de ninguna otra fila.
     if (f.filaId === 'vaca_carne') {
@@ -409,7 +484,9 @@ export function sombraDelRodeo(rodeo: Rodeo): SombraRodeo {
 
     const h = f.arizona?.alturaMin_pie ?? f.nrcs?.alturaMin_pie ?? null;
     if (h !== null && (alturaMax_pie === null || h > alturaMax_pie)) alturaMax_pie = h;
-    if (f.nota) avisos.add(`${cat.nombre}: ${f.nota}`);
+    if (f.nota) {
+      avisar({ clave: AVISOS.notaDeCategoria, rotulos: { categoria: cat.nombre, nota: f.nota } });
+    }
 
     lotes.push({
       loteId: lote.id, categoria: cat, cabezas: n, filaId: f.filaId,
@@ -421,22 +498,29 @@ export function sombraDelRodeo(rodeo: Rodeo): SombraRodeo {
   if (conFila > 0) {
     const coh = coherenciaDelOptimo();
     if (!coh.techo_cierra) {
-      avisos.add(
-        `Ojo con leer el número más alto como un techo: la tabla de diseño es, según su propia fuente, el ${Math.round(FRAC_PRACTICA * 100)} % del óptimo, ` +
-        `y ese ${Math.round(FRAC_PRACTICA * 100)} % cierra en el extremo de abajo del óptimo (${OPTIMO_VACA_FT2[0]} × 0,75 = ${coh.piso_cierra ? SOMBRA_AEN99.find(f => f.id === 'vaca_carne')!.ft2[0] : '—'} pies²) y no en el de arriba, ` +
-        `donde daría ${formatearNumero(coh.techo_esperado_ft2)} pies² y la tabla dice ${coh.techo_practico_ft2}. El techo de la tabla es el piso del óptimo.`,
-      );
+      avisar({
+        clave: AVISOS.techoNoEsTecho,
+        datos: {
+          pct:      Math.round(FRAC_PRACTICA * 100),
+          optimo:   OPTIMO_VACA_FT2[0],
+          piso:     coh.piso_cierra ? SOMBRA_AEN99.find(f => f.id === 'vaca_carne')!.ft2[0] : '—',
+          esperado: formatearNumero(coh.techo_esperado_ft2),
+          techo:    coh.techo_practico_ft2,
+        },
+      });
     }
     if (Math.abs(nrcs - az) > 0.5) {
       const alto = Math.max(nrcs, az), bajo = Math.min(nrcs, az);
-      avisos.add(
-        `Las otras dos tablas no coinciden entre sí: ${formatearNumero(r1(bajo))} m² contra ${formatearNumero(r1(alto))} m² ` +
-        `(un factor ${formatearHasta(alto / Math.max(bajo, 0.001), 2)}), y las dos se presentan como mínimo.`,
-      );
+      avisar({
+        clave: AVISOS.dosTablasNoCoinciden,
+        datos: {
+          bajo:   formatearNumero(r1(bajo)),
+          alto:   formatearNumero(r1(alto)),
+          factor: formatearHasta(alto / Math.max(bajo, 0.001), 2),
+        },
+      });
     }
-    avisos.add(
-      'La superficie no es sólo para que entren: si el ganado se apiña bajo una sombra chica se corta el movimiento de aire, que es la mitad del enfriamiento. Por eso el número es por cabeza y no por rodeo.',
-    );
+    avisar({ clave: AVISOS.noEsSoloQueEntren });
   }
 
   return {
@@ -450,7 +534,7 @@ export function sombraDelRodeo(rodeo: Rodeo): SombraRodeo {
     cabezasConOptimo: conOptimo,
     parcial_m2: [aMin * FRAC_RODEO, aMax * FRAC_RODEO],
     alturaMin_m: alturaMax_pie === null ? null : r1(alturaMax_pie * PIE_M),
-    advertencias: [...avisos],
+    advertencias: [...avisos.values()],
     fuentes: [FUENTE_AEN99, FUENTE_NRCS_717, FUENTE_UA_AZ],
   };
 }
@@ -473,7 +557,7 @@ export interface Estructuras {
   /** Unidad máxima de la NRCS (25 × 42 pies) y cuántas. */
   unidad_nrcs_m2: number;
   n_nrcs: readonly [number, number];
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -495,10 +579,17 @@ export function estructurasPortatiles(area_m2: readonly [number, number]): Estru
     unidad_nrcs_m2: r1(uN),
     n_nrcs: [cuenta(area_m2[0], uN), cuenta(area_m2[1], uN)],
     advertencias: [
-      `Los dos topes de unidad portátil que publican las fuentes difieren ${formatearHasta(uN / uA, 2)} veces: ` +
-      `${PORTATIL_AEN99_PIE[0]} × ${PORTATIL_AEN99_PIE[1]} pies por manejo (lo que se puede mover) y ` +
-      `${PORTATIL_NRCS_PIE[0]} × ${PORTATIL_NRCS_PIE[1]} pies por estructura (lo que resiste el marco).`,
-      `La tela tiene que cortar al menos el ${CORTE_LUZ_MIN_PCT} % de la luz, y la estructura portátil se mueve de lugar cada tanto: si se queda, abajo no hay más pasto y hay barro.`,
+      {
+        clave: AVISOS.topesDifieren,
+        datos: {
+          veces:        formatearHasta(uN / uA, 2),
+          anchoManejo:  PORTATIL_AEN99_PIE[0],
+          largoManejo:  PORTATIL_AEN99_PIE[1],
+          anchoMarco:   PORTATIL_NRCS_PIE[0],
+          largoMarco:   PORTATIL_NRCS_PIE[1],
+        },
+      },
+      { clave: AVISOS.telaYBarro, datos: { pct: CORTE_LUZ_MIN_PCT } },
     ],
   };
 }
@@ -507,7 +598,7 @@ export interface ArbolesSombra {
   copa_m: number;
   area_copa_m2: number;
   n: readonly [number, number];
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -532,8 +623,8 @@ export function arbolesEquivalentes(area_m2: readonly [number, number], copa_m: 
     area_copa_m2: r1(a),
     n: [cuenta(area_m2[0]), cuenta(area_m2[1])],
     advertencias: [
-      'El ganado prefiere la sombra de árbol a la construida, y ahí está la trampa: si los árboles no alcanzan para el rodeo, el ganado se amontona abajo, compacta, deja las raíces a la vista y los árboles se mueren. Poner de menos no da menos sombra: da menos árboles.',
-      'La cuenta vale para copa madura. Un monte recién plantado no da esta sombra por años, y mientras tanto hace falta otra.',
+      { clave: AVISOS.arbolesDeMenos },
+      { clave: AVISOS.copaMadura },
     ],
   };
 }
@@ -634,7 +725,7 @@ export interface ThiMes {
   rh_media_pct: number | null;
   /** De dónde salió la humedad: `rocio` es la buena. */
   origenHumedad: 'rocio' | 'media';
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -642,7 +733,7 @@ export interface ThiMes {
  * índice, y un índice con una humedad inventada es peor que no tenerlo.
  */
 export function thiDelMes(m: MesDato, mesIndex: number): ThiMes | null {
-  const avisos: string[] = [];
+  const avisos: Aviso[] = [];
   let rhPico: number;
   let origen: 'rocio' | 'media';
 
@@ -650,12 +741,12 @@ export function thiDelMes(m: MesDato, mesIndex: number): ThiMes | null {
     rhPico = humedadRelativaEn(m.tmax_c, m.rocio_c);
     origen = 'rocio';
     if (m.rocio_c > m.tmax_c) {
-      avisos.push('El punto de rocío del mes es mayor que la máxima media, que no puede ser: la humedad quedó topeada en 100 % y el índice es el peor caso.');
+      avisos.push({ clave: AVISOS.rocioMayorQueMaxima });
     }
   } else if (m.rh_pct !== undefined) {
     rhPico = m.rh_pct;
     origen = 'media';
-    avisos.push('Este mes no trae punto de rocío, así que se usó la humedad relativa media de las 24 horas. A la hora de más calor la humedad real es menor, así que el índice sale alto: el error va para el lado de pedir más sombra.');
+    avisos.push({ clave: AVISOS.sinRocio });
   } else {
     return null;
   }
@@ -689,7 +780,7 @@ export interface MesesConSombra {
   pico: ThiMes | null;
   /** Cuánto pasa el pico del umbral, en puntos de índice. */
   margen_pico: number | null;
-  advertencias: string[];
+  advertencias: Aviso[];
   fuentes: string[];
 }
 
@@ -722,20 +813,29 @@ export function mesesQuePidenSombra(
   let pico = calc[0]!;
   for (const t of calc) if (t.thi > pico.thi) pico = t;
 
-  const avisos: string[] = [];
+  const avisos: Aviso[] = [];
   if (calc.length < 12) {
-    avisos.push(`Sólo ${calc.length} de los 12 meses traen humedad; los otros quedaron sin índice.`);
+    avisos.push({ clave: AVISOS.mesesSinHumedad, datos: { n: calc.length } });
   }
   if (calc.some(t => t.origenHumedad === 'media')) {
-    avisos.push('Hay meses calculados con la humedad media de las 24 horas en vez de la de la hora de calor: ésos salen altos.');
+    avisos.push({ clave: AVISOS.hayHumedadMedia });
   }
   if (piden.length === 0) {
-    avisos.push(`Ningún mes pasa el umbral de ${umbral} para ${UMBRAL_NOMBRE[tipo].toLowerCase()}. Eso no significa que la sombra no sirva: el índice es un promedio de días medios, y un día de ola de calor pasa el umbral igual. La sombra además corre al ganado del arroyo y reparte el pastoreo, que es razón suficiente.`);
+    // El nombre de la categoría entra como rótulo y **sin** pasarlo a
+    // minúscula. Bajar la mayúscula de un rótulo es una decisión de idioma
+    // tomada en el motor: en alemán el sustantivo va en mayúscula siempre, y
+    // sobre todo el rótulo en minúscula es **otra** clave que el catálogo no
+    // tiene. Lo que sale es el nombre como lo publica la fuente.
+    avisos.push({
+      clave: AVISOS.ningunMesPasa,
+      datos: { umbral },
+      rotulos: { categoria: UMBRAL_NOMBRE[tipo] },
+    });
   } else if (piden.length === 12) {
-    avisos.push('Los doce meses pasan el umbral. Acá la sombra no es un refugio de verano: es parte de la infraestructura del campo.');
+    avisos.push({ clave: AVISOS.todosLosMesesPasan });
   }
-  avisos.push('El umbral está calibrado sobre razas británicas y continentales. Un rodeo cebú o cruza índica tolera más, y ninguna de las fuentes leídas publica un umbral corregido por raza.');
-  avisos.push('Esto sale de las medias mensuales del predio. Los días de ola de calor —que son los que matan animales— no están acá: están en los extremos de la serie diaria.');
+  avisos.push({ clave: AVISOS.umbralPorRaza });
+  avisos.push({ clave: AVISOS.mediasNoOlas });
 
   return {
     tipo, umbral, meses: calc, piden, pico,
@@ -750,7 +850,7 @@ export function mesesQuePidenSombra(
  * promedio. Mientras acequia no tenga categorías de tambo, todo bovino que
  * pastorea se lee como bovino de carne y el novillo en engorde baja el umbral.
  */
-export function umbralDelRodeo(rodeo: Rodeo): { tipo: TipoUmbral; porque: string } | null {
+export function umbralDelRodeo(rodeo: Rodeo): { tipo: TipoUmbral; porque: Aviso } | null {
   let hayBovino = false, hayEngorde = false;
   for (const l of rodeo.lotes) {
     if (l.cabezas <= 0) continue;
@@ -761,8 +861,10 @@ export function umbralDelRodeo(rodeo: Rodeo): { tipo: TipoUmbral; porque: string
   }
   if (!hayBovino) return null;
   return hayEngorde
-    ? { tipo: 'bovino_carne_engorde', porque: 'Hay novillos en engorde, y la fuente les da el umbral más bajo de las categorías de carne: manda el más sensible y no el promedio.' }
-    : { tipo: 'bovino_carne', porque: 'Rodeo de carne. Si hubiera vacas de tambo en producción el umbral bajaría a 70, pero acequia todavía no tiene esa categoría.' };
+    ? { tipo: 'bovino_carne_engorde', porque: { clave: AVISOS.mandaElEngorde } }
+    // El 70 sale de la tabla y no se vuelve a escribir a mano: es el umbral
+    // publicado de la vaca de tambo en producción.
+    : { tipo: 'bovino_carne', porque: { clave: AVISOS.rodeoDeCarne, datos: { umbralTambo: UMBRALES_THI.bovino_leche } } };
 }
 
 // ─── Dónde cae la sombra ──────────────────────────────────────────────────────
@@ -792,7 +894,7 @@ export interface SombraEnElPiso {
   elevacion_tarde: number;
   corrimiento_tarde_m: number | null;
   altura_m: number;
-  notas: string[];
+  notas: Aviso[];
 }
 
 /**
@@ -817,12 +919,15 @@ export function sombraEnElPiso(lat_deg: number, mesIndex: number, altura_m: numb
   const tarde    = posicionSol(lat_deg, doy, 15);
   const corr = (elev: number) => (elev <= 1 ? null : r1(altura_m / Math.tan(elev * DEG)));
 
-  const notas = [
-    'La sombra de un techo plano tiene el área del techo sea cual sea la altura del sol: lo que cambia es dónde cae. Por eso la tabla publicada está en superficie de techo y no depende de la latitud.',
-    'Al mediodía solar la sombra está casi debajo de la estructura. La máxima de temperatura del aire llega después, con el sol más bajo, y ahí la sombra ya está corrida hacia el este: si el techo es angosto, a esa hora el animal tiene que salirse de abajo para estar a la sombra.',
-    `Eje largo ${ORIENTACION_A_CAMPO} a campo, para que la faja sombreada barra y el suelo de abajo se seque; ${ORIENTACION_ENCIERRE} sólo si los animales quedan confinados debajo.`,
+  const notas: Aviso[] = [
+    { clave: AVISOS.areaDelTecho },
+    { clave: AVISOS.corridaALaTarde },
+    {
+      clave: AVISOS.ejeLargo,
+      rotulos: { aCampo: ORIENTACION_A_CAMPO, encierre: ORIENTACION_ENCIERRE },
+    },
   ];
-  if (mediodia.elevacion <= 0) notas.push('Este mes el sol no pasa el horizonte al mediodía en esta latitud: no hay sombra que calcular.');
+  if (mediodia.elevacion <= 0) notas.push({ clave: AVISOS.solBajoElHorizonte });
 
   return {
     mesIndex,
@@ -860,8 +965,8 @@ export interface UbicacionSombra {
   retiros_m: Record<keyof typeof RETIROS, number>;
   distancia_agua_m: number;
   /** La respuesta honesta a «¿a qué distancia?». */
-  reglas: string[];
-  advertencias: string[];
+  reglas: Aviso[];
+  advertencias: Aviso[];
   fuentes: string[];
 }
 
@@ -885,17 +990,23 @@ export function ubicacionDeLaSombra(): UbicacionSombra {
     },
     distancia_agua_m: aM(DISTANCIA_AGUA_PIE),
     reglas: [
-      `La sombra no va al lado del agua ni del bloque de sal, y eso es textual en las dos normas: la proximidad al agua y a los minerales se planifica «para crear el patrón de pastoreo que se busca». Juntar las tres cosas concentra el pisoteo, el estiércol y el sobrepastoreo en un solo lugar.`,
-      `Va, al contrario, a correr al rodeo de la costa del arroyo: con calor el ganado se mete al agua y a la ribera, y ahí es donde el campo pierde suelo y el agua se ensucia. Una sombra lejos del arroyo es una obra de calidad de agua.`,
-      `A ${aM(RETIROS.aguaSuperficial)} m o más de cualquier agua superficial, ${aM(RETIROS.pozoAguasArriba)} m de un pozo que esté aguas arriba y ${aM(RETIROS.pozoAguasAbajo)} m de uno aguas abajo.`,
-      `A ${aM(RETIROS.obstruccionAire)} m o más de cualquier construcción que corte el aire. El alambrado no cuenta como obstrucción, salvo que impida llegar a la sombra.`,
-      `Sitio bien drenado; si no lo hay, que la sombra sea portátil. Y moverla cada tanto, porque abajo se termina el pasto.`,
-      `Repartida por el potrero en vez de junta: un solo grupo de árboles en el medio de un potrero grande junta todo el estiércol y toda la compactación en un punto.`,
+      { clave: AVISOS.noAlLadoDelAgua },
+      { clave: AVISOS.correrElRodeoDelArroyo },
+      {
+        clave: AVISOS.retiros,
+        datos: {
+          superficial: aM(RETIROS.aguaSuperficial),
+          pozoArriba:  aM(RETIROS.pozoAguasArriba),
+          pozoAbajo:   aM(RETIROS.pozoAguasAbajo),
+        },
+      },
+      { clave: AVISOS.retiroDelAire, datos: { m: aM(RETIROS.obstruccionAire) } },
+      { clave: AVISOS.sitioDrenado },
+      { clave: AVISOS.repartida },
     ],
     advertencias: [
-      'Ninguna de las fuentes leídas publica a qué distancia tiene que estar la sombra para que el rodeo la use. Lo que publican es a qué distancia tiene que estar el AGUA —más de ' +
-      `${aM(DISTANCIA_AGUA_PIE)} m y el pastoreo deja de ser parejo— y la regla de no pegar la sombra al agua. acequia no convierte eso en un radio de sombra: diría un número que nadie publicó.`,
-      'Con los árboles hay un orden que la fuente marca y es fácil invertir: plantarlos del lado oeste del potrero, que es de donde viene el sol de la tarde.',
+      { clave: AVISOS.sinRadioDeUso, datos: { m: aM(DISTANCIA_AGUA_PIE) } },
+      { clave: AVISOS.arbolesAlOeste },
     ],
     fuentes: [FUENTE_AEN99, FUENTE_NRCS_717],
   };

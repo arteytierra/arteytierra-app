@@ -1814,9 +1814,111 @@ el renglón que entró—. El catálogo portugués quedó en **2.928 entradas,
 475 kB** (486.804 bytes) y el chunk de cliente que lo lleva en **441 kB**
 (451.227 bytes).
 
+#### 2d-26 · La sombra para el ganado · **hecho**
+
+La pantalla y su motor, como las últimas seis, pero con una diferencia de
+tamaño: acá el motor **no escribía tablas, escribía oraciones armadas con los
+números adentro**, repartidas en seis funciones y pegadas con `+` y con
+plantillas de JavaScript. `lib/sombraGanado.ts` son 902 líneas y tenía
+veintidós avisos, seis reglas de ubicación, cuatro notas de geometría y dos
+explicaciones de umbral, ninguna traducible: una función que devuelve «Las
+otras dos tablas no coinciden entre sí: 111,5 m² contra 111,5 m²» no tiene
+clave que buscar en el catálogo.
+
+Así que el motor pasó al contrato de `lib/aviso.ts` —**34 plantillas**, una
+oración por línea, 15 con marcas— y la pantalla las cierra con
+`traducirAviso`. Es el séptimo motor que entra por esa puerta y el que mejor
+muestra para qué está: **la mitad de lo que este módulo averiguó es que un
+número no existe publicado** —no hay radio de uso de la sombra, no hay fila de
+oveja, no hay una tabla de superficie sino tres que no coinciden— y eso no se
+dice con una cifra, se dice con una oración. Un motor que devuelve números
+traducidos y cautelas en castellano cuenta la mitad de lo que sabe.
+
+Con el panel, **81 entradas nuevas**: las 32 oraciones de la pantalla
+—368 palabras de cáscara—, las 34 plantillas del motor, las 11 notas de
+`MAPA_CATEGORIA` —el juicio de por qué una categoría del rodeo se lee en tal
+fila publicada—, los 5 nombres de categoría de umbral y los 2 rótulos de
+orientación.
+
+**Lo que esta rebanada encontró y no es de traducción: el panel le dice a
+quien tiene caballos que ninguna fuente publica sombra para ellos, y dos de
+las tres tablas de este mismo archivo publican 60 y 50 pies².** El reparto por
+categoría arranca con `if (!f.filaId || !f.aen99) → sin fila`, y la tabla de
+AEN-99 —la fuente de diseño, la que las otras dos citan— tiene cuatro filas:
+ternero, novillo, vaca de carne y vaca de tambo. El equino y el cerdo o cabra
+existen en la de Virginia (60 y 20) y en la de Arizona (50 y 10), pero no en
+AEN-99, así que un lote de equinos o de caprinos cae en la rama de «sin fila
+publicada» y sale la oración ««Equino adulto» no tiene fila en ninguna de las
+tres tablas». Es falsa, y es del tipo que este repositorio más teme: no se
+estrella, imprime.
+
+No se arregla en una rebanada de idioma por dos razones. La primera es la
+regla: arreglarlo **cambia un número impreso** —la superficie del rodeo pasa
+a incluir los equinos y los caprinos— y eso se confirma con Jonatan. La
+segunda es que no hay una sola manera: si AEN-99 no tiene la fila, hay que
+decidir qué fuente manda la banda de diseño para esa categoría, y la respuesta
+honesta probablemente sea una banda con las dos lecturas que sí existen (50 y
+60 para el equino) y no un valor. Queda anotado, con el aviso defensivo que ya
+existe para ese caso —`sinFilaNrcs` y `sinFilaArizona`, las dos únicas
+plantillas del motor que hoy no se alcanzan— esperando la fila que falta.
+
+**Un rótulo al que el motor le bajaba la mayúscula.** El renglón de los meses
+decía `UMBRAL_NOMBRE[tipo].toLowerCase()`, y eso es una decisión de idioma
+tomada adentro de un motor puro: el rótulo en minúscula es **otra** clave, que
+el catálogo no tiene, y en alemán el sustantivo va en mayúscula siempre. Ahora
+el nombre sale como la fuente lo publica, en la oración y en el paréntesis del
+panel. Cambia dos letras del castellano impreso —«(umbral 75, bovino de
+carne)» pasa a «(umbral 75, Bovino de carne)»— y ninguna cifra.
+
+**Y dos rótulos que el guardia no puede ver, por el motivo inverso al de
+siempre.** «norte-sur» y «este-oeste» son minúscula, con guión y sin acento:
+para su filtro de prosa son indistinguibles de un `id`, así que no pueden
+entrar en un bloque declarado —el guardia exige que un bloque declarado tenga
+prosa— y nadie los pediría en el catálogo. Sin entrada, el renglón de la
+orientación diría «Eixo maior norte-sur». Van nombrados en el test, igual que
+los tres rótulos de la cortina y los doce meses del balance.
+
+**Vocabulario de ganadería, y es el de Brasil.** «Bovino de carne» es **bovino
+de corte** y la vaca de tambo es **vaca leiteira**; la vaquillona es
+**novilha**, el novillo **novilho**, el ternero **bezerro**, el toro **touro**
+y el ave de corral **ave de capoeira**. El rodeo sigue siendo **rebanho** y el
+potrero **piquete**, como desde la 2d-9; el pasto es **capim**, el estiércol
+**esterco**, el pisoteo **pisoteio** y el sobrepastoreo **sobrepastejo**. El
+alambrado es **a cerca**, el arroyo **o córrego** y su ribera **a margem**. Y
+dos palabras que en castellano son la misma: el «techo» de una estructura es
+**telhado** y el «techo» de un rango es **teto** —la oración «el techo de la
+tabla es el piso del óptimo» lleva las dos ideas y ninguna es un tejado—.
+
+Seis pruebas nuevas en `tests/unit/diseno/sombraGanadoIdioma.test.ts`: los dos
+rótulos de orientación con el renglón que los lleva adentro, **ninguna marca
+sin valor en ningún aviso alcanzable** —la red va por todas las ramas: un mes
+sin punto de rocío, un rocío mayor que la máxima, un año que no pasa el umbral
+y otro que lo pasa los doce meses, una latitud donde el sol no sale—, que todo
+aviso alcanzable esté declarado y tenga portugués, que las dos plantillas que
+no se alcanzan son las defensivas, el renglón del umbral entero con la
+mayúscula puesta, y el nombre de la categoría del rodeo viajando como rótulo.
+Los 56 tests del motor siguen verdes sin tocarles una expectativa: lo único que
+cambió es que leen el texto cerrado con `textoDeAviso` en vez del `string`
+crudo.
+
+**Lo que queda pendiente y no es de esta rebanada.** `lib/categorias.ts` —los
+18 nombres de categoría del rodeo, los 5 de especie y sus 15 notas— no está
+traducido, así que el nombre de la categoría viaja como rótulo y sale en
+castellano adentro de una oración portuguesa: «Toro: A tabela termina na vaca
+adulta…». Es una rebanada propia y va con el panel del rodeo, que tampoco
+está. El día que entre, estas oraciones empiezan a hablar portugués solas y
+acá no hay que tocar nada; lo nombra el test para que se vea.
+
+La cáscara bajó a **13.329 palabras en 86 archivos** —368 menos, exactamente
+el renglón que entró—. El catálogo portugués quedó en **3.009 entradas,
+497 kB** (509.004 bytes) y el chunk de cliente que lo lleva en **461 kB**
+(471.934 bytes): **+20 kB en una sola rebanada**, el tercer salto más grande de
+la serie, y es la consecuencia aritmética de que este motor hable por párrafos
+y no por rótulos.
+
 #### Lo que falta de la fase 2
 
-**13.697 palabras en 87 archivos.** Es el trabajo que hace que prender la
+**13.329 palabras en 86 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1832,20 +1934,20 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`SombraGanadoBloque.tsx` 368, `CalendarioPanel.tsx` 334,
-`MangueraVentosasBloque.tsx` 306, `app/arrepentimiento` 295,
-`CoberturaPanel.tsx` 257, `MasterPlanPanel.tsx` 207,
-`ElectrificadorBloque.tsx` 201 y `EntornoPanel.tsx` 192.
+`CalendarioPanel.tsx` 334, `MangueraVentosasBloque.tsx` 306,
+`app/arrepentimiento` 295, `CoberturaPanel.tsx` 257, `MasterPlanPanel.tsx` 207,
+`ElectrificadorBloque.tsx` 201, `EntornoPanel.tsx` 192 y
+`SombrasPanel.tsx` 180.
 
-**La próxima es `SombraGanadoBloque.tsx`:** 368 palabras, el renglón de
-cáscara más grande que queda sin la decisión de `app/api/` adelante. Y entra
-con su motor, como las últimas cinco: `lib/sombraGanado.ts` son 902 líneas y
-escribe oraciones propias en varias tablas —`UMBRAL_NOMBRE`, las notas de
-`MAPA_CATEGORIA`, `SIN_FILA_OVINOS`, `RETIROS`— además de las seis citas de
-fuente (`FUENTE_AEN99`, `FUENTE_NRCS_717`, `FUENTE_UA_AZ`, `FUENTE_SERCH`,
-`FUENTE_NRC_1971`, `FUENTE_FAO56`), que **no** se traducen: una cita se busca
-por el nombre con el que se publicó. Hay que mirar antes si el panel usa el
-contrato `Aviso` o escribe la prosa a mano.
+**La próxima es `CalendarioPanel.tsx`:** 334 palabras, el renglón de cáscara
+más grande que queda sin una decisión o la fase 3 adelante —arriba de él
+quedan `InformeView.tsx` 2.902 y `EntregasDePapel.tsx` 537, que son de la fase
+3; `app/api/` 1.205, que espera la decisión del idioma del servidor;
+`app/guia` 908; `app/terminos` 724 y `app/privacidad` 592, que son del
+abogado; y `app/arrepentimiento` 295, que es la Ley 24.240—. Hay que mirar
+antes si el calendario escribe sus oraciones a mano o si ya tiene un motor con
+tablas, y si las tiene, si las notas del calendario de plan —el criterio de
+humedad para labranza, §10.5— entran con él.
 
 **Y dos que estaban mal clasificados.** `EntregasDePapel.tsx` (537) y
 `ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así
@@ -1868,7 +1970,8 @@ de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 27
 2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
 322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18, los 365 en la
 2d-19, los 375 en la 2d-20, los 403 en la 2d-21, los 416 en la 2d-23, los
-467 en la 2d-24 y los **475 kB** en la 2d-25 (486.804 bytes),
+467 en la 2d-24, los 475 en la 2d-25 y los **497 kB** en la 2d-26
+(509.004 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
@@ -1876,10 +1979,11 @@ cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13,
 **285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17, **327** en la
 2d-18, **335** en la 2d-19, **343** en la 2d-20, **371** en la 2d-21,
-**383** en la 2d-23, **434** en la 2d-24 y **441 kB** en la 2d-25
-(451.227 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`,
+**383** en la 2d-23, **434** en la 2d-24, **441** en la 2d-25 y **461 kB**
+en la 2d-26 (471.934 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
+`/mapa`,
 **también quien lee en castellano**. Partirlo por idioma con `import()` era
-«para cuando pase los 100 kB» y ya pasó dieciocho veces.
+«para cuando pase los 100 kB» y ya pasó diecinueve veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

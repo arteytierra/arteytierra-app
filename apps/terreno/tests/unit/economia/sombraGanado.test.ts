@@ -15,6 +15,19 @@ import {
 import type { Rodeo } from '@/lib/rodeo';
 import type { MesDato } from '@/lib/clima';
 import { MESES } from '@/lib/clima';
+import { textoDeAviso, type Aviso } from '@/lib/aviso';
+
+/**
+ * Lo que los avisos de este motor **dicen** en castellano.
+ *
+ * Desde la 2d-26 el motor no termina la oración: devuelve la plantilla y
+ * los valores, y el castellano sale de cerrarla. Los tests de abajo siguen
+ * mirando el texto cerrado y no la clave, a propósito: lo que no se puede
+ * mover es la oración que sale en pantalla, y una comparación de claves la
+ * pasa igual una plantilla con una marca sin valor. Las marcas sin valor las
+ * mira `tests/unit/diseno/sombraGanadoIdioma.test.ts`.
+ */
+const dicen = (as: readonly Aviso[]) => as.map(textoDeAviso);
 
 // ─── Ayudas ───────────────────────────────────────────────────────────────────
 
@@ -209,7 +222,7 @@ describe('sombraGanado · el caso resuelto de AEN-99', () => {
   it('las otras dos fuentes caen justo en los extremos de la banda de Kentucky', () => {
     expect(r.arizona_m2).toBeCloseTo(r.aen99_m2[0], 6);
     expect(r.nrcs_m2).toBeCloseTo(r.aen99_m2[1], 6);
-    expect(r.advertencias.some(a => a.includes('no coinciden entre sí'))).toBe(true);
+    expect(dicen(r.advertencias).some(a => a.includes('no coinciden entre sí'))).toBe(true);
   });
 
   it('el óptimo publicado pide casi el doble que la tabla práctica', () => {
@@ -230,11 +243,11 @@ describe('sombraGanado · el caso resuelto de AEN-99', () => {
   });
 
   it('avisa que el techo de la tabla no es un techo', () => {
-    expect(r.advertencias.some(a => a.includes('el piso del óptimo'))).toBe(true);
+    expect(dicen(r.advertencias).some(a => a.includes('el piso del óptimo'))).toBe(true);
   });
 
   it('avisa que el número es por cabeza por el aire y no por que entren', () => {
-    expect(r.advertencias.some(a => a.includes('movimiento de aire'))).toBe(true);
+    expect(dicen(r.advertencias).some(a => a.includes('movimiento de aire'))).toBe(true);
   });
 });
 
@@ -251,7 +264,7 @@ describe('sombraGanado · el rodeo completo', () => {
     expect(r.cabezasSinFila).toBe(50);
     // La superficie es la de las 30 vacas: las ovejas no suman ni restan.
     expect(FT2(r.aen99_m2[1])).toBeCloseTo(1200, 6);
-    expect(r.advertencias).toContain(SIN_FILA_OVINOS);
+    expect(dicen(r.advertencias)).toContain(SIN_FILA_OVINOS);
     expect(r.lotes.find(l => l.loteId === 'b')!.aen99_m2).toBeNull();
   });
 
@@ -270,7 +283,7 @@ describe('sombraGanado · el rodeo completo', () => {
     expect(r.cabezasConFila).toBe(54);
     // El óptimo sólo corre para los adultos, que es la única fila que lo tiene.
     expect(r.cabezasConOptimo).toBe(42);
-    expect(r.advertencias.some(a => a.includes('Toro'))).toBe(true);
+    expect(dicen(r.advertencias).some(a => a.includes('Toro'))).toBe(true);
   });
 
   it('un rodeo vacío no pide sombra ni inventa advertencias', () => {
@@ -291,8 +304,8 @@ describe('sombraGanado · con qué se hace la sombra', () => {
     const e = estructurasPortatiles([83.612736, 111.483648]);
     expect(e.n_aen99).toEqual([5, 6]);
     expect(e.n_nrcs).toEqual([1, 2]);
-    expect(e.advertencias.some(a => a.includes('5,25'))).toBe(true);
-    expect(e.advertencias.some(a => a.includes(String(CORTE_LUZ_MIN_PCT)))).toBe(true);
+    expect(dicen(e.advertencias).some(a => a.includes('5,25'))).toBe(true);
+    expect(dicen(e.advertencias).some(a => a.includes(String(CORTE_LUZ_MIN_PCT)))).toBe(true);
   });
 
   it('un árbol de copa 10 m da 78,5 m² de sombra', () => {
@@ -305,8 +318,8 @@ describe('sombraGanado · con qué se hace la sombra', () => {
 
   it('avisa que poner de menos no da menos sombra: mata los árboles', () => {
     const a = arbolesEquivalentes([100, 100], 8)!;
-    expect(a.advertencias.some(x => x.includes('se mueren'))).toBe(true);
-    expect(a.advertencias.some(x => x.includes('copa madura'))).toBe(true);
+    expect(dicen(a.advertencias).some(x => x.includes('se mueren'))).toBe(true);
+    expect(dicen(a.advertencias).some(x => x.includes('copa madura'))).toBe(true);
   });
 
   it('una copa de cero o negativa no devuelve un número', () => {
@@ -388,7 +401,7 @@ describe('sombraGanado · la humedad de la hora de calor', () => {
     expect(t.origenHumedad).toBe('media');
     expect(t.thi).toBeCloseTo(83.0, 1);
     expect(t.thi_humedad_media).toBeNull();
-    expect(t.advertencias.some(a => a.includes('24 horas'))).toBe(true);
+    expect(dicen(t.advertencias).some(a => a.includes('24 horas'))).toBe(true);
   });
 
   it('sin humedad de ninguna clase no hay índice', () => {
@@ -398,7 +411,7 @@ describe('sombraGanado · la humedad de la hora de calor', () => {
   it('un rocío arriba de la máxima topea la humedad y lo avisa', () => {
     const t = thiDelMes(mes(0, 20, { rocio_c: 25 }), 0)!;
     expect(t.rh_pico_pct).toBe(100);
-    expect(t.advertencias.some(a => a.includes('no puede ser'))).toBe(true);
+    expect(dicen(t.advertencias).some(a => a.includes('no puede ser'))).toBe(true);
   });
 });
 
@@ -428,22 +441,22 @@ describe('sombraGanado · qué meses piden sombra', () => {
     // alerta/peligro/emergencia aparecen con cortes distintos en cada
     // publicación, así que acá no hay ninguna.
     expect(typeof r.margen_pico).toBe('number');
-    expect(r.advertencias.some(a => a.includes('ola de calor'))).toBe(true);
-    expect(r.advertencias.some(a => a.includes('cebú'))).toBe(true);
+    expect(dicen(r.advertencias).some(a => a.includes('ola de calor'))).toBe(true);
+    expect(dicen(r.advertencias).some(a => a.includes('cebú'))).toBe(true);
   });
 
   it('cuando ningún mes pasa el umbral dice que la sombra igual sirve', () => {
     const frio = anio.map((m, i) => mes(i, 15, { rh_pct: 70, rocio_c: 5 }));
     const r = mesesQuePidenSombra(frio, 'bovino_carne')!;
     expect(r.piden).toHaveLength(0);
-    expect(r.advertencias.some(a => a.includes('reparte el pastoreo'))).toBe(true);
+    expect(dicen(r.advertencias).some(a => a.includes('reparte el pastoreo'))).toBe(true);
   });
 
   it('cuando pasan los doce, lo nombra como infraestructura', () => {
     const tropico = anio.map((m, i) => mes(i, 33, { rh_pct: 80, rocio_c: 24 }));
     const r = mesesQuePidenSombra(tropico, 'bovino_carne')!;
     expect(r.piden).toHaveLength(12);
-    expect(r.advertencias.some(a => a.includes('infraestructura'))).toBe(true);
+    expect(dicen(r.advertencias).some(a => a.includes('infraestructura'))).toBe(true);
   });
 
   it('sin meses no devuelve nada', () => {
@@ -460,7 +473,7 @@ describe('sombraGanado · qué meses piden sombra', () => {
       riego_m3_mes: 0, origen: 'manual',
     })!;
     expect(conEngorde.tipo).toBe('bovino_carne_engorde');
-    expect(conEngorde.porque).toContain('más sensible');
+    expect(textoDeAviso(conEngorde.porque)).toContain('más sensible');
     // Sin bovinos no hay umbral publicado que aplicar.
     expect(umbralDelRodeo(unLote('ovino_oveja', 100))).toBeNull();
   });
@@ -484,7 +497,7 @@ describe('sombraGanado · dónde cae la sombra', () => {
     expect(enero.corrimiento_mediodia_m).toBeCloseTo(0.5, 1);
     expect(enero.corrimiento_tarde_m).toBeCloseTo(2.7, 1);
     expect(enero.corrimiento_tarde_m!).toBeGreaterThan(enero.corrimiento_mediodia_m! * 4);
-    expect(enero.notas.some(n => n.includes('área del techo'))).toBe(true);
+    expect(dicen(enero.notas).some(n => n.includes('área del techo'))).toBe(true);
   });
 
   it('el espejo del norte da la misma geometría con los meses dados vuelta', () => {
@@ -497,7 +510,7 @@ describe('sombraGanado · dónde cae la sombra', () => {
     const s = sombraEnElPiso(-30, 0, 3)!;
     expect(ORIENTACION_A_CAMPO).toBe('norte-sur');
     expect(ORIENTACION_ENCIERRE).toBe('este-oeste');
-    expect(s.notas.some(n => n.includes(ORIENTACION_A_CAMPO) && n.includes('seque'))).toBe(true);
+    expect(dicen(s.notas).some(n => n.includes(ORIENTACION_A_CAMPO) && n.includes('seque'))).toBe(true);
   });
 
   it('rechaza mes fuera de rango y altura no positiva', () => {
@@ -521,17 +534,17 @@ describe('sombraGanado · dónde va la sombra', () => {
   });
 
   it('NO HAY RADIO DE USO DE LA SOMBRA PUBLICADO, Y ESO SE DICE', () => {
-    expect(u.advertencias.some(a => a.includes('a qué distancia tiene que estar la sombra'))).toBe(true);
-    expect(u.advertencias.some(a => a.includes('nadie publicó'))).toBe(true);
+    expect(dicen(u.advertencias).some(a => a.includes('a qué distancia tiene que estar la sombra'))).toBe(true);
+    expect(dicen(u.advertencias).some(a => a.includes('nadie publicó'))).toBe(true);
   });
 
   it('la regla publicada va al revés de la intuición: lejos del agua, no al lado', () => {
-    expect(u.reglas.some(r => r.includes('no va al lado del agua'))).toBe(true);
-    expect(u.reglas.some(r => r.includes('patrón de pastoreo'))).toBe(true);
-    expect(u.reglas.some(r => r.includes('arroyo'))).toBe(true);
+    expect(dicen(u.reglas).some(r => r.includes('no va al lado del agua'))).toBe(true);
+    expect(dicen(u.reglas).some(r => r.includes('patrón de pastoreo'))).toBe(true);
+    expect(dicen(u.reglas).some(r => r.includes('arroyo'))).toBe(true);
   });
 
   it('los árboles van del lado oeste, que es de donde viene el sol de la tarde', () => {
-    expect(u.advertencias.some(a => a.includes('oeste'))).toBe(true);
+    expect(dicen(u.advertencias).some(a => a.includes('oeste'))).toBe(true);
   });
 });
