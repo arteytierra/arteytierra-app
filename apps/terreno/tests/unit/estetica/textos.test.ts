@@ -146,6 +146,9 @@ const TRADUCIDOS = [
   // pestaña. Entra después que sus hermanos porque sus avisos son
   // `AvisoCalculo` y ese contrato se arregló en la 2d-22.
   'components/CamellonBloque.tsx',
+  // 2d-25 · la cortina rompevientos. Entra con su motor, que escribe los
+  // tres estratos: la pantalla y la tabla juntas, como las cuatro anteriores.
+  'components/CortinasPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -392,6 +395,14 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // `esProsa` no las puede ver: las nombra una por una
   // `tests/unit/aguas/avisoCalculoIdioma.test.ts`.
   { rel: 'lib/hidrologiaPredio.ts',      nombre: 'OBJETO' },
+  // 2d-25 · la estructura de una cortina rompevientos: tres estratos con su
+  // rango de altura y lo que cada uno hace en la barrera. No son un aviso ni
+  // un rótulo de menú: son el contenido de una lista que el panel imprime, y
+  // se traducen en el borde porque la tabla es de módulo y no puede llamar al
+  // traductor. La sigla del rumbo de la rosa, en cambio, **no** entra acá y
+  // no es un olvido: es dato que `azimutDeRumbo` vuelve a leer. Las dos cosas
+  // las mira `tests/unit/diseno/cortinasIdioma.test.ts`.
+  { rel: 'lib/cortinas.ts',              nombre: 'ESTRATOS_CORTINA' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y

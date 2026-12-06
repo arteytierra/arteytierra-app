@@ -1741,9 +1741,82 @@ más grande de la serie después de la 2d-4, y la razón es que estas 144
 oraciones son párrafos de explicación y no rótulos. La deuda de partir el
 catálogo con `import()` ya no es cómoda de postergar.
 
+#### 2d-25 · La cortina rompevientos · **hecho**
+
+El panel y su motor juntos, que es lo que vienen haciendo bien las últimas
+cinco: las **38 oraciones** de `components/CortinasPanel.tsx` —436 palabras,
+el renglón de cáscara más grande que quedaba sin la decisión de `app/api/`
+adelante; 36 son nuevas, porque «Cortinas rompevientos» y «Colocar en el
+plano» ya estaban— y las **9 de `ESTRATOS_CORTINA`**, la tabla de `lib/cortinas.ts`
+que dice de qué alturas está hecha una cortina multiestrato y qué hace cada
+una en la barrera. No hubo nada que aplanar: la tabla ya estaba escrita con
+un literal por línea.
+
+**Lo que esta rebanada encontró no es una traducción que falta: es una que
+habría roto el cálculo.** El `<select>` del panel ofrece las dieciséis puntas
+de la rosa —«N», «NNE», «NNO»— y lo que el usuario elige vuelve a entrar al
+motor por `azimutDeRumbo`, que lo lee como **dato**. Una entrada «'O': 'W'»
+en el catálogo —que es lo que haría cualquiera que viera esas siglas en una
+pantalla y las tomara por rótulos— dejaría el selector ofreciendo rumbos que
+el motor no reconoce, y la cortina simplemente no se dibujaría. La decisión
+ya estaba tomada y escrita en `NOMBRE_ORIENTACION` de `lib/alero.ts` —de la
+rosa se traduce el nombre largo, nunca la sigla—, pero nada la vigilaba: ahora
+hay un test que recorre las dieciséis y comprueba que `azimutDeRumbo` sigue
+leyendo lo mismo en portugués.
+
+**Y un rótulo que viajaba adentro de una marca.** El renglón del viento medido
+dice «promedio del trimestre más frío ({meses})», y esos meses son los
+abreviados de `MESES` de `lib/clima.ts`, que el catálogo traduce desde la
+2d-1. El panel los pegaba con `join(', ')` sin pasarlos por `t()`, así que la
+línea portuguesa iba a decir «média do trimestre mais frio (Dic, Ene, Feb)».
+Es el mismo agujero que el `{objeto}` de la 2d-24, una capa más afuera: lo que
+llena una marca es pantalla también.
+
+**Tres rótulos que el guardia no puede ver.** «m de cortina», «m protegidos» y
+«ha resguardadas» son minúscula sin acento, y para su filtro de prosa eso es
+indistinguible de un `id`. Pasan por `t()` y están en el catálogo, así que la
+cobertura los cuenta; lo que no hay es red para el día que alguien escriba un
+cuarto sin `t()`. Van nombrados uno por uno, igual que los doce meses del
+balance y los tres objetos del DEM.
+
+**Vocabulario de obra que se fija acá.** La cortina rompevientos es
+**quebra-vento** —ya estaba desde la 2b, en los avisos del mapa—, el ancho de
+una franja de plantación es **largura** y el largo **comprimento**, las
+hileras son **fileiras**, el reparo que da la barrera es **abrigo** —y de ahí
+«ha abrigadas» y «hectares abrigados»—, los remolinos de una barrera cerrada
+son **turbilhões**, el dosel medio es **dossel médio** y el vivero
+**viveiro**. Y «aguas arriba» entra por primera vez al catálogo con el
+sentido del viento y no del agua: es **a barlavento**, no «a montante», que es
+lo que usan los taludes de la represa y la boca de la alcantarilla. Entra por
+el par que la pantalla ya tenía escrito del otro lado, «a sotavento».
+
+**Un arreglo de castellano que vale decir.** La nota de «Sugerir» armaba la
+oración con un ternario en el medio —«aguas arriba de {tu casa (zona 0) | el
+centro del predio}»— y sin casa marcada eso imprímia **«aguas arriba de el
+centro del predio»**. Partirla en dos oraciones enteras, que es lo que la
+regla del literal por línea pide de todos modos, lo corrige de paso: ahora
+dice «del centro del predio» y el pronombre concuerda.
+
+Seis pruebas nuevas en `tests/unit/diseno/cortinasIdioma.test.ts`: las tres
+unidades, los tres estratos —con su rango de altura, que sale igual en los dos
+idiomas porque no tiene ninguna palabra que cambiar—, las dieciséis siglas de
+la rosa, los doce meses, el renglón de la protección con las dos constantes
+adentro, y el del viento medido entero, carácter por carácter.
+
+**Lo que queda pendiente y no es de esta rebanada.** «Colocar en el plano» ya
+estaba en el catálogo como «Colocar na planta», y los avisos del mapa dicen
+«na prancha» para el mismo plano. Son dos palabras para la misma cosa y la
+clave del botón la comparten varios paneles, así que unificarlas es una
+rebanada propia y no un efecto de haber traducido este panel.
+
+La cáscara bajó a **13.697 palabras en 87 archivos** —436 menos, exactamente
+el renglón que entró—. El catálogo portugués quedó en **2.928 entradas,
+475 kB** (486.804 bytes) y el chunk de cliente que lo lleva en **441 kB**
+(451.227 bytes).
+
 #### Lo que falta de la fase 2
 
-**14.133 palabras en 88 archivos.** Es el trabajo que hace que prender la
+**13.697 palabras en 87 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1759,18 +1832,20 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`CortinasPanel.tsx` 436, `SombraGanadoBloque.tsx` 368,
-`CalendarioPanel.tsx` 334, `MangueraVentosasBloque.tsx` 306,
-`app/arrepentimiento` 295, `CoberturaPanel.tsx` 257, `MasterPlanPanel.tsx` 207
-y `ElectrificadorBloque.tsx` 201.
+`SombraGanadoBloque.tsx` 368, `CalendarioPanel.tsx` 334,
+`MangueraVentosasBloque.tsx` 306, `app/arrepentimiento` 295,
+`CoberturaPanel.tsx` 257, `MasterPlanPanel.tsx` 207,
+`ElectrificadorBloque.tsx` 201 y `EntornoPanel.tsx` 192.
 
-**La próxima es `CortinasPanel.tsx`:** 436 palabras, el renglón de cáscara
-más grande que queda sin la decisión de `app/api/` adelante. Hay que mirar
-antes si `lib/cortinas.ts` escribe oraciones propias —el factor de protección
-y el largo mínimo viven ahí— y, si las escribe, entran con la misma
-rebanada: la pantalla y su motor juntos, que es lo que vienen haciendo bien
-las últimas cuatro. Los rumbos de la rosa de viento ya hablan portugués desde
-la 2d-3.
+**La próxima es `SombraGanadoBloque.tsx`:** 368 palabras, el renglón de
+cáscara más grande que queda sin la decisión de `app/api/` adelante. Y entra
+con su motor, como las últimas cinco: `lib/sombraGanado.ts` son 902 líneas y
+escribe oraciones propias en varias tablas —`UMBRAL_NOMBRE`, las notas de
+`MAPA_CATEGORIA`, `SIN_FILA_OVINOS`, `RETIROS`— además de las seis citas de
+fuente (`FUENTE_AEN99`, `FUENTE_NRCS_717`, `FUENTE_UA_AZ`, `FUENTE_SERCH`,
+`FUENTE_NRC_1971`, `FUENTE_FAO56`), que **no** se traducen: una cita se busca
+por el nombre con el que se publicó. Hay que mirar antes si el panel usa el
+contrato `Aviso` o escribe la prosa a mano.
 
 **Y dos que estaban mal clasificados.** `EntregasDePapel.tsx` (537) y
 `ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así
@@ -1792,8 +1867,8 @@ catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
 de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
 2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
 322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18, los 365 en la
-2d-19, los 375 en la 2d-20, los 403 en la 2d-21, los 416 en la 2d-23 y los
-**467 kB** en la 2d-24 (478.264 bytes),
+2d-19, los 375 en la 2d-20, los 403 en la 2d-21, los 416 en la 2d-23, los
+467 en la 2d-24 y los **475 kB** en la 2d-25 (486.804 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
@@ -1801,10 +1876,10 @@ cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13,
 **285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17, **327** en la
 2d-18, **335** en la 2d-19, **343** en la 2d-20, **371** en la 2d-21,
-**383** en la 2d-23 y **434 kB** en la 2d-24 (444.445 bytes,
-`chunks/3252-*.js`), y lo baja todo el que abre `/mapa`,
+**383** en la 2d-23, **434** en la 2d-24 y **441 kB** en la 2d-25
+(451.227 bytes, `chunks/3252-*.js`), y lo baja todo el que abre `/mapa`,
 **también quien lee en castellano**. Partirlo por idioma con `import()` era
-«para cuando pase los 100 kB» y ya pasó diecisiete veces.
+«para cuando pase los 100 kB» y ya pasó dieciocho veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

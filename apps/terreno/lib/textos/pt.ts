@@ -4825,4 +4825,100 @@ export const pt: Catalogo = {
   'una cuenca': 'uma bacia',
   'un espejo de agua': 'um espelho de água',
 
+  // ─── 2d-25 · La cortina rompevientos: la pantalla y su motor ──────────
+  //
+  // Vocabulario de la rebanada. «Cortina rompevientos» es **quebra-vento**,
+  // que ya estaba en el catálogo desde la 2b por los avisos del mapa; el
+  // ancho de una franja de plantación es **largura** y no «ancho»; el largo
+  // es **comprimento**; las hileras son **fileiras**; el reparo que da la
+  // barrera es **abrigo** —y de ahí «ha abrigadas» y «hectares abrigados»—;
+  // los remolinos de una barrera cerrada son **turbilhões**; y el vivero es
+  // **viveiro**.
+  //
+  // Y una decisión que vale anotar: «aguas arriba» acá es contra el viento,
+  // no contra el agua, así que va **a barlavento** y no «a montante», que es
+  // lo que usan los taludes de la represa y la boca de la alcantarilla. Es la
+  // primera vez que la palabra entra al catálogo, y entra por el par que la
+  // pantalla ya tenía escrito del otro lado: «a sotavento».
+  'Franja multiestrato de árboles y arbustos (varias alturas) que frena el viento de forma porosa. Diseñá su *ancho* y *altura* y el sistema calcula los metros de protección a sotavento.':
+    'Faixa multiestrato de árvores e arbustos (várias alturas) que freia o vento de forma porosa. Desenhe sua *largura* e *altura* e o sistema calcula os metros de proteção a sotavento.',
+  'Cargá el terreno (al menos 3 mojones) para diseñar cortinas.':
+    'Carregue o terreno (ao menos 3 marcos) para desenhar quebra-ventos.',
+  'Ancho de la franja': 'Largura da faixa',
+  'Cuántos metros de ancho ocupa la plantación (varias hileras).':
+    'Quantos metros de largura ocupa o plantio (várias fileiras).',
+  'Altura a la madurez (estrato más alto)': 'Altura na maturidade (estrato mais alto)',
+  'Define el alcance del reparo: la protección llega a ~{factor}× la altura.':
+    'Define o alcance do abrigo: a proteção chega a ~{factor}× a altura.',
+  'Protección estimada a sotavento: *{alcance} m* (≈{factor}× la altura). Y para que el aire no dé la vuelta por las puntas, la cortina tendría que medir al menos *{largo} m* de largo.':
+    'Proteção estimada a sotavento: *{alcance} m* (≈{factor}× a altura). E para que o ar não dê a volta pelas pontas, o quebra-vento teria que medir ao menos *{largo} m* de comprimento.',
+  'Hacé clic en el mapa para marcar el *eje* de la cortina. *Enter* finaliza · *Esc* cancela.':
+    'Clique no mapa para marcar o *eixo* do quebra-vento. *Enter* finaliza · *Esc* cancela.',
+  'Cancelar dibujo': 'Cancelar desenho',
+  'Sugerir': 'Sugerir',
+  'Dibujar': 'Desenhar',
+  '«Sugerir» ubica la cortina aguas arriba de tu casa (zona 0) para protegerla del viento.':
+    '«Sugerir» põe o quebra-vento a barlavento da sua casa (zona 0) para protegê-la do vento.',
+  '«Sugerir» ubica la cortina aguas arriba del centro del predio para protegerlo del viento; marcá la zona 0 en Master Plan para apuntar a la casa.':
+    '«Sugerir» põe o quebra-vento a barlavento do centro da propriedade para protegê-lo do vento; marque a zona 0 no Master Plan para apontar à casa.',
+  // Las tres unidades del resultado. Son minúscula sin acento, así que el
+  // guardia de textos no las puede ver: las nombra una por una
+  // `tests/unit/diseno/cortinasIdioma.test.ts`.
+  'm de cortina': 'm de quebra-vento',
+  'm protegidos': 'm protegidos',
+  'ha resguardadas': 'ha abrigadas',
+  'Franja de {ancho} m · altura {alto} m · reparo del viento que entra del {rumbo} ({az}°).':
+    'Faixa de {ancho} m · altura {alto} m · abrigo do vento que entra do {rumbo} ({az}°).',
+  'Ubicación sugerida — ajustala o redibujala.':
+    'Localização sugerida — ajuste-a ou redesenhe-a.',
+  'Le faltan *{falta} m* de largo para llegar a {veces} veces su altura. Por debajo de eso el aire da la vuelta por las puntas, así que las *hectáreas resguardadas de arriba están sobreestimadas*.':
+    'Faltam *{falta} m* de comprimento para chegar a {veces} vezes sua altura. Abaixo disso o ar dá a volta pelas pontas, então os *hectares abrigados acima estão superestimados*.',
+  'Los tres estratos, y para qué sirve cada uno':
+    'Os três estratos, e para que serve cada um',
+  'Flora nativa de este ecosistema': 'Flora nativa deste ecossistema',
+  'Sale de la ficha del ecosistema del predio (pestaña Contexto), que no dice la altura de cada una: cuál va en cada estrato lo decide el vivero, no la app.':
+    'Sai da ficha do ecossistema da propriedade (aba Contexto), que não diz a altura de cada uma: qual vai em cada estrato quem decide é o viveiro, não o app.',
+  'Las especies no se sugieren: la ficha del ecosistema de este predio todavía no trae flora nativa, y una lista de otra región no es una lista de nativas.':
+    'As espécies não são sugeridas: a ficha do ecossistema desta propriedade ainda não traz flora nativa, e uma lista de outra região não é uma lista de nativas.',
+  'Orientativo — no elige el vivero real ni valida densidades. La protección es una estimación (≈{factor}× la altura, dentro de la banda de 10 a 30 que publica la literatura).':
+    'Orientativo — não escolhe o viveiro real nem valida densidades. A proteção é uma estimativa (≈{factor}× a altura, dentro da faixa de 10 a 30 que a literatura publica).',
+  // De dónde entra el viento, y de dónde salió esa respuesta. Los meses de
+  // `{meses}` son los abreviados de `MESES` de `lib/clima.ts`, que están más
+  // arriba en este archivo, y el panel los pasa por `t()` uno por uno: sin
+  // eso el renglón portugués decía «mais frio (Dic, Ene, Feb)».
+  'Contra qué viento se orienta': 'Contra que vento se orienta',
+  'Medido: el viento entra del *{rumbo}* ({az}°), promedio del trimestre más frío ({meses}).':
+    'Medido: o vento entra do *{rumbo}* ({az}°), média do trimestre mais frio ({meses}).',
+  'Medido: el viento entra del *{rumbo}* ({az}°), promedio del año, porque los meses fríos no traen dirección.':
+    'Medido: o vento entra do *{rumbo}* ({az}°), média do ano, porque os meses frios não trazem direção.',
+  'La rosa de esos meses está partida (concentración {r} de 1): entra por más de un lado, y una sola cortina no alcanza.':
+    'A rosa desses meses está partida (concentração {r} de 1): entra por mais de um lado, e um só quebra-vento não basta.',
+  'Concentración {r} de 1.': 'Concentração {r} de 1.',
+  'No hay viento medido todavía. *Calculá el clima* o elegí abajo el rumbo del que entra. Sin una de las dos cosas la cortina no se dibuja: el default por hemisferio que había acá erraba por más de 130° en dos de los tres predios que la app tiene medidos.':
+    'Ainda não há vento medido. *Calcule o clima* ou escolha abaixo o rumo do qual entra. Sem uma das duas coisas o quebra-vento não se desenha: o padrão por hemisfério que havia aqui errava por mais de 130° em duas das três propriedades que o app tem medidas.',
+  'Corregilo si conocés el predio': 'Corrija se você conhece a propriedade',
+  'Rumbo del que entra el viento': 'Rumo do qual entra o vento',
+  'Usar el medido ({rumbo})': 'Usar o medido ({rumbo})',
+  'Elegí un rumbo…': 'Escolha um rumo…',
+  'Se usa el {elegido}, que elegiste vos, y no el {medido} que mide la serie.':
+    'Usa-se o {elegido}, que você escolheu, e não o {medido} que a série mede.',
+  'Falta esto para poder sugerir o dibujar.':
+    'Falta isto para poder sugerir ou desenhar.',
+  // Los tres estratos de `ESTRATOS_CORTINA`. La altura de cada uno es un
+  // rango de números con la unidad y sale igual en los dos idiomas: está en
+  // el catálogo igual, porque el día que haya inglés «m» se queda pero el
+  // rótulo del estrato cambia entero.
+  'Emergente (alto)': 'Emergente (alto)',
+  '12–20 m': '12–20 m',
+  'Fija la altura H de la barrera, que es lo que decide hasta dónde llega el reparo.':
+    'Fixa a altura H da barreira, que é o que decide até onde chega o abrigo.',
+  'Dosel medio': 'Dossel médio',
+  '6–12 m': '6–12 m',
+  'Da la porosidad del cuerpo: una barrera cerrada genera remolinos y protege menos que una porosa.':
+    'Dá a porosidade do corpo: uma barreira fechada gera turbilhões e protege menos que uma porosa.',
+  'Arbustivo / borde': 'Arbustivo / borda',
+  '1–4 m': '1–4 m',
+  'Cierra el pie, por donde el aire se cuela y acelera. Es el estrato que falta cuando el caducifolio pierde la hoja.':
+    'Fecha o pé, por onde o ar se infiltra e acelera. É o estrato que falta quando o caducifólio perde a folha.',
+
 };
