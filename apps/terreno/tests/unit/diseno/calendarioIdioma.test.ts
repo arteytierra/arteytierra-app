@@ -34,10 +34,12 @@ import type { SinCultivos } from '../../../lib/biomaTipos';
  *    motor no manda `pide`, la pantalla imprime `{pide}` tal cual, en los dos
  *    idiomas y con toda la cobertura en verde. Entre los cuatro motores hay
  *    veinticinco plantillas y diecisiete llevan valores.
- * 4. **El nombre y la nota de cada especie, que todavía salen en castellano.**
- *    Viajan como rótulos, que es lo que corresponde, pero las 109 entradas de
- *    `ESPECIES` son una rebanada propia. Se nombra acá para que el día que
- *    entre se vea que esto empieza a hablar portugués sin tocar nada.
+ * 4. **El nombre y la nota de cada especie**, que viajan como rótulos. La
+ *    2d-27 las dejó afuera a propósito y clavó acá que salían en castellano;
+ *    la 2d-28 las puso en el catálogo y la expectativa se dio vuelta sin que
+ *    esta pantalla cambiara una línea, que era justo lo que se quería ver. Las
+ *    218 entradas y sus trampas de vocabulario las mira ahora
+ *    `tests/unit/diseno/especiesIdioma.test.ts`.
  * 5. **Dos trampas de vocabulario que ningún test de cobertura puede ver**,
  *    porque la entrada existe y está llena: en portugués de Brasil `batata` es
  *    la papa y la batata es `batata-doce`, así que una traducción literal
@@ -195,14 +197,18 @@ describe('el calendario agroclimático habla portugués', () => {
     expect(linea).not.toContain('otro');
   });
 
-  it('EL NOMBRE Y LA NOTA DE LA ESPECIE TODAVÍA SALEN EN CASTELLANO', () => {
-    // Viajan como rótulos, que es lo que corresponde, pero `ESPECIES` es una
-    // rebanada propia: 109 entradas de nombre y nota de planta. Cuando entre,
-    // esta expectativa se da vuelta sola y hay que actualizarla acá.
+  it('EL NOMBRE Y LA NOTA DE LA ESPECIE SALEN EN PORTUGUÉS', () => {
+    // Acá estaba escrito, en la 2d-27, que esto salía en castellano y que
+    // cuando `ESPECIES` entrara la expectativa se iba a dar vuelta sola. Entró
+    // en la 2d-28 y se dio vuelta: esta pantalla no cambió una línea para
+    // eso, porque ya envolvía los dos campos con `t()`.
     const cafe = ESPECIES_POR_ID['cafe']!;
-    expect(pt(cafe.nombre)).toBe('Café arábigo');
-    expect(pt(cafe.nota)).toBe(cafe.nota);
-    // El veredicto que las acompaña, en cambio, ya habla portugués.
+    expect(pt(cafe.nombre)).toBe('Café arábica');
+    expect(pt(cafe.nota)).toMatch(/^Quer sombra/);
+    expect(pt(cafe.nota)).not.toBe(cafe.nota);
+    // El binomio latino sigue saliendo tal cual, que es lo que corresponde.
+    expect(pt(cafe.cientifico)).toBe('Coffea arabica');
+    // Y el veredicto que las acompaña, que ya hablaba portugués.
     expect(diceEl(evaluarEspecie(cafe, TROPICAL).razon))
       .toMatch(/^Passa o inverno/);
   });

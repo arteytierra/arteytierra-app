@@ -5295,4 +5295,386 @@ export const pt: Catalogo = {
   'Fuente: {fuente}. Temperaturas promedio históricas — orientativas.':
     'Fonte: {fuente}. Temperaturas médias históricas — orientativas.',
 
+  // ─── 2d-28 · Las 109 especies del catálogo productivo ──────────────────
+  //
+  // El nombre de planta y la nota de para qué sirve en el sistema. El binomio
+  // latino no entra: es latín, y es con lo que se busca la especie en
+  // cualquier idioma. Tampoco las clases Köppen, que son siglas. Las dos cosas
+  // las saltea `salvo` en `tests/unit/estetica/textos.test.ts`.
+  //
+  // Es vocabulario de huerta, de vivero y de monte brasileño, y es donde más
+  // se separa del castellano: cada una de estas trampas sale mal en un
+  // diccionario automático y bien en la boca de cualquiera que cultive acá.
+  //
+  // · La **papa** es `batata` y la **batata** es `batata-doce`. Ya estaba
+  //   clavado en la 2d-27 y vuelve acá con las dos especies enteras.
+  // · El **ñame** y el **taro** se dan vuelta por región: en el nordeste
+  //   `inhame` es la Dioscorea y en el sudeste es la Colocasia, que ahí se
+  //   llama `taro` o `inhame-coco`. No hay una palabra que signifique lo mismo
+  //   en todo Brasil, así que cada entrada lleva las dos y el binomio al lado
+  //   desempata. Es el mismo criterio que la papa, con el agravante de que
+  //   acá **ninguna** de las dos opciones es la correcta en todas partes.
+  // · El **algarrobo europeo** es `alfarrobeira` y el **algarrobo criollo** es
+  //   `algaroba`: una letra de diferencia, dos géneros distintos
+  //   --*Ceratonia* y *Prosopis*--.
+  // · El **azafrán** es `açafrão-verdadeiro` y no `açafrão`, que en Brasil es
+  //   la cúrcuma. La diferencia de precio entre los dos es de tres órdenes de
+  //   magnitud.
+  // · El **nopal** es `palma forrageira`, que es el nombre con el que se lo
+  //   maneja en el nordeste; `nopal` no se entiende.
+  // · La **canavalia** es `feijão-de-porco`, el **mijo perla** es `milheto`,
+  //   el **sésamo** es `gergelim`, el **garbanzo** es `grão-de-bico`, la
+  //   **veza** es `ervilhaca`, el **arándano** es `mirtilo`, el **raigrás**
+  //   es `azevém`, el **arce** es `bordo`, el **aliso** es `amieiro`, la
+  //   **arracacha** es `mandioquinha-salsa` y el **alcornoque** es `sobreiro`.
+  // · La **dehesa** es el `montado`, que es el mismo sistema con nombre
+  //   portugués, y el **renoval** valdiviano es la `capoeira`.
+  //
+  // Trece quedan **igual que su clave**, y no es un copiar y pegar. Ocho se
+  // escriben igual en los dos idiomas: `Arroz`, `Sorgo`, `Açaí`, `Sisal`,
+  // `Moringa`, `Quinoa`, `Lúpulo` y `Soja`. Cinco son el nombre propio de una
+  // planta que Brasil no cultiva y que la literatura en portugués nombra así:
+  // `Mistol`, `Chañar`, `Tamarugo`, `Maguey / agave` y `Lulo / naranjilla`.
+  // Las nombra una por una `tests/unit/diseno/especiesIdioma.test.ts`, así que
+  // la lista no puede crecer sin que alguien lo decida.
+  //
+  // `Soja`, `Olivo`, `Papa`, `Girasol` y `Alfalfa` no aparecen más abajo y no
+  // faltan: ya estaban en el catálogo, puestas por la lista de cultivos con
+  // Kc de la 2d-27. Una clave es una sola entrada, venga de donde venga.
+
+  // Trópico húmedo (A)
+  'Café arábigo': 'Café arábica',
+  'Quiere sombra: a pleno sol produce más años pero se agota antes.':
+    'Quer sombra: a pleno sol produz mais, mas se esgota antes.',
+  'Cacao': 'Cacau',
+  'Sotobosque por naturaleza; no tolera sol directo ni estación seca larga.':
+    'Sub-bosque por natureza; não tolera sol direto nem estação seca longa.',
+  'Plátano (sombra temporaria)': 'Bananeira (sombra temporária)',
+  'Da sombra y cosecha desde el primer año mientras el dosel definitivo crece.':
+    'Dá sombra e colheita desde o primeiro ano enquanto o dossel definitivo cresce.',
+  'Plátano / banano': 'Banana-da-terra / banana',
+  'Exige agua pareja todo el año; el viento le rompe la hoja.':
+    'Exige água regular todo o ano; o vento rasga a folha.',
+  'Guaba / pacay': 'Ingá-cipó / ingá-de-metro',
+  'Sombra permanente que además fija nitrógeno y se poda para mulch.':
+    'Sombra permanente que além disso fixa nitrogênio e se poda para cobertura morta.',
+  'Yuca / mandioca': 'Mandioca / macaxeira',
+  'Aguanta suelos pobres y sequía; se cosecha cuando hace falta, no en fecha.':
+    'Aguenta solos pobres e seca; colhe-se quando é preciso, não em data fixa.',
+  'Maíz de ciclo corto': 'Milho de ciclo curto',
+  'Primer piso de la milpa: da el soporte a la trepadora.':
+    'Primeiro andar da milpa: dá o suporte para a trepadeira.',
+  'Poroto trepador': 'Feijão-de-vara',
+  'Trepa el maíz y le devuelve nitrógeno; la milpa es un sistema, no dos cultivos.':
+    'Trepa no milho e lhe devolve nitrogênio; a milpa é um sistema, não dois cultivos.',
+  'Zapallo de guía': 'Abóbora rasteira',
+  'Tapa el suelo entre las matas: menos maleza y menos evaporación.':
+    'Tapa o solo entre as touceiras: menos mato e menos evaporação.',
+  'Canavalia': 'Feijão-de-porco',
+  'Leguminosa de verano para incorporar antes de floración.':
+    'Leguminosa de verão para incorporar antes da floração.',
+  'Caña de azúcar': 'Cana-de-açúcar',
+  'Rebrota de soca varios años; el problema no es plantarla sino que la cosecha quemada deja el suelo desnudo.':
+    'Rebrota de soca vários anos; o problema não é plantá-la, é que a colheita queimada deixa o solo nu.',
+  'Arroz': 'Arroz',
+  'De secano en tierra alta o inundado: el consumo de agua lo decide el sistema, no la planta.':
+    'De sequeiro em terra alta ou inundado: o consumo de água é decidido pelo sistema, não pela planta.',
+  'Maracuyá': 'Maracujá',
+  'Trepadora de vida corta: da tres o cuatro años y se replanta; sin espaldera no hay cosecha.':
+    'Trepadeira de vida curta: dá três ou quatro anos e se replanta; sem espaldeira não há colheita.',
+  'Vainilla': 'Baunilha',
+  'Trepa un tutor vivo y se poliniza a mano: es cultivo de sotobosque, no de parcela abierta.':
+    'Trepa num tutor vivo e é polinizada à mão: é cultivo de sub-bosque, não de parcela aberta.',
+  'Nogal cafetero / laurel': 'Freijó / louro-pardo',
+  'Sombra del cafetal que además se cosecha como madera; se regenera sola de semilla.':
+    'Sombra do cafezal que além disso se colhe como madeira; regenera sozinha de semente.',
+  'Pasto elefante': 'Capim-elefante',
+  'Corte y acarreo: mucha biomasa por hectárea para forraje o mulch, a cambio de exigir fertilidad.':
+    'Corte e transporte: muita biomassa por hectare para forragem ou cobertura morta, em troca de exigir fertilidade.',
+  'Crotalaria': 'Crotalária',
+  'Abono verde de verano que además baja la población de nematodos del suelo.':
+    'Adubo verde de verão que além disso baixa a população de nematoides do solo.',
+  'Açaí': 'Açaí',
+  'Palma de várzea: aguanta el pie inundado meses, que es justo lo que mata a casi todo lo demás.':
+    'Palmeira de várzea: aguenta o pé alagado meses, que é justo o que mata quase todo o resto.',
+  'Pupunha / chontaduro': 'Pupunha',
+  'Fruto y palmito del mismo pie, que rebrota: se cosecha sin voltear la planta.':
+    'Fruto e palmito do mesmo pé, que rebrota: colhe-se sem derrubar a planta.',
+  'Castaña de Brasil': 'Castanha-do-pará',
+  'No se planta en cuadros: da en pie de bosque, con la abeja grande y el dosel alrededor.':
+    'Não se planta em quadras: dá em pé de mata, com a abelha grande e o dossel em volta.',
+  'Cocotero': 'Coqueiro',
+  'Banca arena y salpicadura salina: primera línea de costa donde no entra otra cosa.':
+    'Suporta areia e respingo salino: primeira linha de costa onde não entra outra coisa.',
+  'Ñame': 'Inhame / cará',
+  'Tubérculo trepador: pide tutor y después guarda meses sin necesidad de frío.':
+    'Tubérculo trepador: pede tutor e depois guarda meses sem precisar de frio.',
+  'Taro / malanga': 'Taro / inhame-coco',
+  'Se cultiva en pileta inundada: es el cultivo del suelo que la huerta descarta por mojado.':
+    'Cultiva-se em leito alagado: é o cultivo do solo que a horta descarta por ser molhado.',
+  'Árbol del pan': 'Fruta-pão',
+  'Un árbol adulto da el almidón de una familia: despensa que no se vuelve a sembrar.':
+    'Uma árvore adulta dá o amido de uma família: despensa que não se semeia de novo.',
+
+  // Trópico y subtrópico con estación seca (Aw, Cw, BSh)
+  'Maguey / agave': 'Maguey / agave',
+  'Borde vivo del metepantle: corta el viento, frena la erosión y da aguamiel.':
+    'Borda viva do metepantle: corta o vento, freia a erosão e dá aguamiel.',
+  'Nopal': 'Palma forrageira / figo-da-índia',
+  'Verdura, fruta y forraje de reserva en el año seco.':
+    'Verdura, fruta e forragem de reserva no ano seco.',
+  'Sorgo': 'Sorgo',
+  'Donde el maíz se corta por seca, el sorgo todavía cierra ciclo.':
+    'Onde o milho é cortado pela seca, o sorgo ainda fecha ciclo.',
+  'Mijo perla': 'Milheto',
+  'El cereal de las lluvias cortas: ciclo breve y raíz profunda.':
+    'O cereal das chuvas curtas: ciclo breve e raiz profunda.',
+  'Madre de cacao': 'Gliricídia',
+  'Se planta de estaca, rebrota a la poda y el corte va al suelo como abono.':
+    'Planta-se de estaca, rebrota na poda e o corte vai ao solo como adubo.',
+  'Palta / aguacate': 'Abacate',
+  'Raíz superficial que se ahoga: el drenaje decide más que la lluvia.':
+    'Raiz superficial que se afoga: a drenagem decide mais que a chuva.',
+  'Amaranto / kiwicha': 'Amaranto',
+  'Grano de la milpa de altura: cierra ciclo con poca agua y la hoja se come tierna.':
+    'Grão da milpa de altitude: fecha ciclo com pouca água e a folha se come tenra.',
+  'Chía': 'Chia',
+  'Florece por día corto: sembrada fuera de fecha crece mucho y no grana.':
+    'Floresce por dia curto: semeada fora de época cresce muito e não forma grão.',
+  'Chile / ají de secado': 'Pimenta para secagem',
+  'Se seca al sol después de cosechar: pide el final del ciclo sin lluvia.':
+    'Seca ao sol depois de colhida: pede o fim do ciclo sem chuva.',
+  'Guandul / gandul': 'Feijão-guandu / andu',
+  'Arbusto leguminoso que da grano y sombra baja; la raíz rompe el piso duro.':
+    'Arbusto leguminoso que dá grão e sombra baixa; a raiz rompe a camada compactada.',
+  'Mezquite': 'Mesquite',
+  'El algarrobo del altiplano: sombra, vaina de forraje y nitrógeno donde no llueve.':
+    'A algaroba do altiplano: sombra, vagem de forragem e nitrogênio onde não chove.',
+  'Mistol': 'Mistol',
+  'Fruta de secano del monte chaqueño; se aprovecha en arrope y en harina.':
+    'Fruta de sequeiro do mato chaquenho; aproveita-se em melado e em farinha.',
+  'Chañar': 'Chañar',
+  'Rebrota de raíz y arma cortina espinosa; el fruto llega en pleno verano seco.':
+    'Rebrota de raiz e forma cortina espinhosa; o fruto chega em pleno verão seco.',
+  'Vetiver': 'Capim-vetiver',
+  'Barrera viva en curva de nivel: raíz vertical de metros que no compite de costado.':
+    'Barreira viva em curva de nível: raiz vertical de metros que não compete de lado.',
+  'Umbú': 'Umbu / imbuzeiro',
+  'Guarda agua en tubérculos de raíz: da fruta en el año seco en que no da nada más.':
+    'Guarda água em tubérculos de raiz: dá fruta no ano seco em que nada mais dá.',
+  'Sisal': 'Sisal',
+  'Fibra sin riego: se corta hoja por hoja durante años antes de que la planta se vaya en flor.':
+    'Fibra sem irrigação: corta-se folha por folha durante anos antes de a planta ir para a flor.',
+  'Caupí / poroto de vaca': 'Feijão-caupi / feijão-de-corda',
+  'Poroto de secano corto: cierra el ciclo con la lluvia que queda y deja nitrógeno.':
+    'Feijão de sequeiro curto: fecha o ciclo com a chuva que resta e deixa nitrogênio.',
+  'Maní': 'Amendoim',
+  'Fructifica bajo tierra: quiere suelo suelto, no el que se compacta con la máquina.':
+    'Frutifica debaixo da terra: quer solo solto, não o que se compacta com a máquina.',
+  'Lablab / poroto chaucha': 'Feijão-lablab',
+  'Fija nitrógeno, tapa el suelo y da grano y forraje; una vez prendido aguanta la seca.':
+    'Fixa nitrogênio, tapa o solo e dá grão e forragem; uma vez pegado aguenta a seca.',
+  'Poroto bambara': 'Feijão-bambara',
+  'Fructifica bajo tierra en suelo arenoso y pobre: da cosecha donde el maní ya no.':
+    'Frutifica debaixo da terra em solo arenoso e pobre: dá colheita onde o amendoim já não dá.',
+  'Batata / camote': 'Batata-doce',
+  'Tapa el suelo mientras engorda raíz y se replanta de guía, sin semilla.':
+    'Tapa o solo enquanto engrossa a raiz e se replanta de rama, sem semente.',
+  'Sésamo / ajonjolí': 'Gergelim',
+  'Aceite de cola de temporada: aguanta el calor seco que ya voltea al maíz.':
+    'Óleo do fim da temporada: aguenta o calor seco que já derruba o milho.',
+  'Fija nitrógeno, pero sola se lleva el suelo: vale como rotación, no como sistema.':
+    'Fixa nitrogênio, mas sozinha leva o solo embora: vale como rotação, não como sistema.',
+  'Algodón': 'Algodão',
+  'Ciclo largo de calor; sin manejo de plaga se come todo el margen del año.':
+    'Ciclo longo de calor; sem manejo de praga come toda a margem do ano.',
+  'Moringa': 'Moringa',
+  'Hoja comestible todo el año y rebrote rápido: se maneja podada, como forraje, no como árbol.':
+    'Folha comestível todo o ano e rebrote rápido: maneja-se podada, como forragem, não como árvore.',
+  'Acacia de goma arábiga': 'Acácia-da-goma-arábica',
+  'Da goma en plena estación seca y fija nitrógeno donde la lluvia no llega a 400 mm.':
+    'Dá goma em plena estação seca e fixa nitrogênio onde a chuva não chega a 400 mm.',
+
+  // Andes tropicales de altura (Cwb, Cfb de montaña, ET)
+  'Lulo / naranjilla': 'Lulo / naranjilla',
+  'Quiere media sombra y humedad pareja: a pleno sol se le quema la hoja.':
+    'Quer meia sombra e umidade regular: a pleno sol a folha queima.',
+  'Mora de Castilla': 'Amora-de-castela',
+  'Se conduce en espaldera y se poda cada año; sin poda se cierra y deja de producir.':
+    'Conduz-se em espaldeira e se poda todo ano; sem poda fecha e para de produzir.',
+  'Uchuva / aguaymanto': 'Physalis / camapu',
+  'Perenne que conviene manejar como bienal: rinde dos años y después decae.':
+    'Perene que convém manejar como bienal: rende dois anos e depois decai.',
+  'Tomate de árbol': 'Tomate-de-árvore / tamarilho',
+  'Raíz superficial y copa pesada: sin cortina de viento se tumba cargado.':
+    'Raiz superficial e copa pesada: sem quebra-vento tomba carregada.',
+  'Arracacha': 'Mandioquinha-salsa / batata-baroa',
+  'Ciclo de diez a doce meses: ocupa la parcela el año entero.':
+    'Ciclo de dez a doze meses: ocupa a parcela o ano inteiro.',
+  'Oca': 'Oca-do-peru',
+  'Tuberiza por día corto, después de la papa: alarga la cosecha del año andino.':
+    'Tuberiza por dia curto, depois da batata: alonga a colheita do ano andino.',
+  'Ulluco / papa lisa': 'Ulluco',
+  'Aguanta la helada mejor que la papa, pero se guarda bastante menos tiempo.':
+    'Aguenta a geada melhor que a batata, mas se guarda bem menos tempo.',
+  'Tarwi / chocho': 'Tremoço-andino / tarwi',
+  'Fija nitrógeno en altura y además da grano; el amargor se saca lavando, no cocinando.':
+    'Fixa nitrogênio em altitude e além disso dá grão; o amargor sai lavando, não cozinhando.',
+
+  // Mediterráneo (Cs)
+  'Necesita frío de invierno para florecer y aguanta la seca de verano.':
+    'Precisa de frio de inverno para florescer e aguenta a seca de verão.',
+  'Vid': 'Videira',
+  'La calidad sale del déficit controlado, no del riego pleno.':
+    'A qualidade sai do déficit controlado, não da irrigação plena.',
+  'Almendro': 'Amendoeira',
+  'Florece temprano: la helada tardía es el riesgo real, no el frío.':
+    'Floresce cedo: a geada tardia é o risco real, não o frio.',
+  'Higuera': 'Figueira',
+  'Se conforma con poco y da sombra de copa baja al ganado.':
+    'Contenta-se com pouco e dá sombra de copa baixa ao gado.',
+  'Algarrobo europeo': 'Alfarrobeira',
+  'Cortina de secano y vaina de forraje para el verano sin pasto.':
+    'Cortina de sequeiro e vagem de forragem para o verão sem pasto.',
+  'Veza': 'Ervilhaca',
+  'Cobertura de invierno bajo frutales: se siega antes del verano seco.':
+    'Cobertura de inverno sob fruteiras: ceifa-se antes do verão seco.',
+  'Alcornoque': 'Sobreiro',
+  'Se saca corcho cada nueve años: la renta no es anual y el árbol queda en pie.':
+    'Tira-se cortiça a cada nove anos: a renda não é anual e a árvore fica em pé.',
+  'Encina': 'Azinheira',
+  'Dosel de la dehesa: bellota para el cerdo y sombra que le baja el golpe de agosto al pasto.':
+    'Dossel do montado: bolota para o porco e sombra que baixa o golpe de agosto no pasto.',
+  'Lavanda': 'Lavanda / alfazema',
+  'Renta de secano en suelo pobre y calcáreo, donde el cereal ya no paga la labor.':
+    'Renda de sequeiro em solo pobre e calcário, onde o cereal já não paga a lavoura.',
+  'Garbanzo': 'Grão-de-bico',
+  'Legumbre de invierno: vive de la humedad guardada en el perfil, no de la lluvia del ciclo.':
+    'Legume de inverno: vive da umidade guardada no perfil, não da chuva do ciclo.',
+  'Lenteja': 'Lentilha',
+  'La más sobria de las legumbres de secano: se cosecha antes del primer golpe de calor.':
+    'A mais sóbria das leguminosas de sequeiro: colhe-se antes do primeiro golpe de calor.',
+  'Pistacho': 'Pistache',
+  'Verano largo y seco con invierno frío; la humedad en floración le arruina el año entero.':
+    'Verão longo e seco com inverno frio; a umidade na floração arruína o ano inteiro.',
+  'Damasco / albaricoque': 'Damasco',
+  'Florece temprano: en valle con helada tardía se pierde la cosecha, no el árbol.':
+    'Floresce cedo: em vale com geada tardia se perde a colheita, não a árvore.',
+  'Azafrán': 'Açafrão-verdadeiro',
+  'Florece en otoño y se junta a mano flor por flor: renta altísima por hectárea, y jornal también.':
+    'Floresce no outono e se junta à mão flor por flor: renda altíssima por hectare, e diária também.',
+
+  // Templado húmedo y oceánico (Cf)
+  'Manzano': 'Macieira',
+  'Pide horas de frío: en invierno tibio no cuaja aunque el verano sobre.':
+    'Pede horas de frio: em inverno morno não frutifica mesmo que o verão sobre.',
+  'Nogal': 'Nogueira',
+  'Dosel de dehesa y madera; su hoja inhibe a la vecina de abajo.':
+    'Dossel de montado e madeira; sua folha inibe a vizinha de baixo.',
+  'Avellano': 'Aveleira',
+  'Estrato medio de setos productivos; rebrota de cepa para leña.':
+    'Estrato médio de cercas-vivas produtivas; rebrota de touça para lenha.',
+  'Trigo de invierno': 'Trigo de inverno',
+  'Se siembra en otoño y usa el agua del invierno; escapa a la seca de verano.':
+    'Semeia-se no outono e usa a água do inverno; escapa da seca de verão.',
+  'La helada le quema la planta; el tubérculo aguanta si el suelo no congela.':
+    'A geada queima a planta; o tubérculo aguenta se o solo não congela.',
+  'Trébol blanco': 'Trevo-branco',
+  'Tapiz permanente entre frutales: fija nitrógeno y aguanta el pisoteo.':
+    'Tapete permanente entre fruteiras: fixa nitrogênio e aguenta o pisoteio.',
+  'Sauce mimbre': 'Vimeiro',
+  'Cortina de bajo húmedo; se corta cada año y la vara se usa.':
+    'Cortina de baixada úmida; corta-se todo ano e a vara se usa.',
+  'Yerba mate': 'Erva-mate',
+  'Nació de sotobosque: bajo dosel rinde menos por planta y el yerbal dura décadas más.':
+    'Nasceu de sub-bosque: sob dossel rende menos por planta e o erval dura décadas mais.',
+  'Naranjo': 'Laranjeira',
+  'La helada arruina la fruta antes de matar el árbol: el bajo frío es el peor lugar del predio.':
+    'A geada arruína a fruta antes de matar a árvore: a baixada fria é o pior lugar da propriedade.',
+  'Durazno': 'Pessegueiro',
+  'Pide menos frío que el manzano, pero florece antes y por eso se hiela más seguido.':
+    'Pede menos frio que a macieira, mas floresce antes e por isso leva geada mais vezes.',
+  'Cerezo': 'Cerejeira',
+  'La lluvia sobre la fruta madura la parte: el riesgo es la primavera húmeda, no el invierno.':
+    'A chuva sobre a fruta madura a racha: o risco é a primavera úmida, não o inverno.',
+  'Avellano chileno': 'Aveleira-chilena',
+  'Estrato medio del bosque valdiviano: crece a la sombra del renoval y fructifica en otoño.':
+    'Estrato médio da mata valdiviana: cresce à sombra da capoeira e frutifica no outono.',
+  'Avena': 'Aveia',
+  'Cobertura de invierno que se pastorea o se rola: tapa el suelo hasta la siembra de verano.':
+    'Cobertura de inverno que se pastoreia ou se rola: tapa o solo até a semeadura de verão.',
+  'Raíz pivotante que busca agua profunda: entra donde el maíz ya no cierra el ciclo.':
+    'Raiz pivotante que busca água profunda: entra onde o milho já não fecha o ciclo.',
+  'Castaño': 'Castanheiro',
+  'Pan de monte: quiere suelo ácido y profundo, y no perdona ni la cal ni el pie encharcado.':
+    'Pão do monte: quer solo ácido e profundo, e não perdoa nem a cal nem o pé encharcado.',
+  'Colza': 'Canola / colza',
+  'Cabeza de rotación de invierno: corta el ciclo de enfermedad que arrastra el cereal.':
+    'Cabeça de rotação de inverno: corta o ciclo de doença que o cereal arrasta.',
+  'Remolacha azucarera': 'Beterraba açucareira',
+  'Raíz de suelo profundo y sin piedra; si se entra a cosechar con lluvia queda compactado.':
+    'Raiz de solo profundo e sem pedra; se entrar para colher com chuva, fica compactado.',
+  'Lúpulo': 'Lúpulo',
+  'Trepa seis metros cada temporada sobre estructura fija: la inversión es el emparrado.':
+    'Trepa seis metros por safra sobre estrutura fixa: o investimento é a latada.',
+  'Lino': 'Linho',
+  'Fibra o aceite según variedad; el textil se arranca de raíz, no se siega.':
+    'Fibra ou óleo conforme a variedade; o têxtil se arranca pela raiz, não se ceifa.',
+  'Raigrás perenne': 'Azevém perene',
+  'Pastura de rotación corta: responde al pisoteo y al nitrógeno como pocas, y pide los dos.':
+    'Pastagem de rotação curta: responde ao pisoteio e ao nitrogênio como poucas, e pede os dois.',
+  'Pecán': 'Nogueira-pecã',
+  'Verano largo y caliente con agua: más al norte cuaja igual, pero no llega a llenar la nuez.':
+    'Verão longo e quente com água: mais ao norte frutifica igual, mas não chega a encher a noz.',
+  'Arce azucarero': 'Bordo-açucareiro',
+  'La savia sube cuando la noche hiela y el día deshiela: sin esa alternancia no hay zafra.':
+    'A seiva sobe quando a noite geia e o dia desgela: sem essa alternância não há safra.',
+
+  // Continental y frío (D, ET)
+  'Centeno': 'Centeio',
+  'El cereal del suelo pobre y el invierno duro; también cobertura de otoño.':
+    'O cereal do solo pobre e do inverno duro; também cobertura de outono.',
+  'Cebada': 'Cevada',
+  'Ciclo más corto que el trigo: entra donde el verano es breve.':
+    'Ciclo mais curto que o trigo: entra onde o verão é breve.',
+  'Quinoa': 'Quinoa',
+  'De altura y de salobre: aguanta lo que casi ningún grano aguanta.':
+    'De altitude e de salobre: aguenta o que quase nenhum grão aguenta.',
+  'Arándano': 'Mirtilo',
+  'Quiere suelo ácido y mucho frío invernal; no se adapta al pH alto.':
+    'Quer solo ácido e muito frio de inverno; não se adapta a pH alto.',
+  'Aliso': 'Amieiro',
+  'Fija nitrógeno y sostiene la barranca del arroyo con la raíz.':
+    'Fixa nitrogênio e sustenta a barranca do córrego com a raiz.',
+  'Alforfón / trigo sarraceno': 'Trigo-sarraceno / trigo-mourisco',
+  'Setenta días en suelo pobre y ácido: tapa el hueco que deja un cultivo perdido.':
+    'Setenta dias em solo pobre e ácido: tapa o buraco que deixa um cultivo perdido.',
+  'Espino amarillo': 'Espinheiro-amarelo',
+  'Fija nitrógeno y sujeta duna o talud salino donde ningún frutal se queda parado.':
+    'Fixa nitrogênio e segura duna ou talude salino onde nenhuma fruteira fica de pé.',
+  'Arroz salvaje / manoomin': 'Arroz-selvagem / manoomin',
+  'Crece en lago poco hondo de agua limpia y se cosecha desde canoa: no es cultivo de tierra.':
+    'Cresce em lago raso de água limpa e se colhe de canoa: não é cultivo de terra.',
+
+  // Árido y semiárido (B)
+  'Palmera datilera': 'Tamareira',
+  'Dosel del oasis: los pies en el agua, la cabeza en el fuego del sol.':
+    'Dossel do oásis: os pés na água, a cabeça no fogo do sol.',
+  'Granado': 'Romãzeira',
+  'Segundo estrato del oasis, bajo la palmera y sobre la huerta.':
+    'Segundo estrato do oásis, sob a palmeira e sobre a horta.',
+  'Raíz profunda y forraje de corte; en árido sólo cierra con riego.':
+    'Raiz profunda e forragem de corte; em árido só fecha com irrigação.',
+  'Algarrobo criollo': 'Algaroba / algarobeira',
+  'Sombra, vaina, madera y nitrógeno en el monte seco.':
+    'Sombra, vagem, madeira e nitrogênio no mato seco.',
+  'Cebolla': 'Cebola',
+  'Bulbifica por largo del día: la variedad tiene que ser de la latitud.':
+    'Bulbifica por comprimento do dia: a variedade tem que ser da latitude.',
+  'Tamarugo': 'Tamarugo',
+  'Vive de la napa salina, no de la lluvia: se planta donde hay agua abajo, no donde llueve.':
+    'Vive do lençol salino, não da chuva: planta-se onde há água embaixo, não onde chove.',
+  'Trébol de Alejandría (berseem)': 'Trevo-de-alexandria (berseem)',
+  'Trébol de invierno bajo riego: cuatro cortes de forraje y nitrógeno antes del cultivo de verano.':
+    'Trevo de inverno sob irrigação: quatro cortes de forragem e nitrogênio antes do cultivo de verão.',
 };

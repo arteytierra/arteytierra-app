@@ -22,6 +22,17 @@
  *
  * Los números son de rango agronómico publicado y sirven para ordenar y
  * descartar, no para programar una siembra: eso se hace con el criterio local.
+ *
+ * ## Qué de esta tabla es idioma y qué es dato (2d-28)
+ *
+ * El `nombre` y la `nota` son **rótulos**: viajan al catálogo y la pantalla los
+ * cierra con `t()`. El `cientifico` y el `koppen` son **dato** y no se traducen
+ * nunca —un binomio es latín y una clase Köppen es una sigla—. La distinción
+ * está declarada, no deducida: `tests/unit/estetica/textos.test.ts` exige los
+ * dos primeros y saltea los dos segundos con `salvo`.
+ *
+ * Y una tercera cosa que es idioma y no se ve: **el orden alfabético**. Ver
+ * `ordenVisible` y el `ordenar` de `bloqueEcorregion`.
  */
 import type { Aviso } from './aviso';
 import type { SinCultivos } from './biomaTipos';
@@ -121,7 +132,10 @@ export const ORDEN_ROL: RolEspecie[] = [
 
 export interface Especie {
   id: string;
+  /** El nombre común. Es un rótulo: se traduce. */
   nombre: string;
+  /** El binomio. No se traduce nunca: es latín, y es con lo que se busca la
+   *  especie en cualquier idioma. */
   cientifico: string;
   rol: RolEspecie;
   /** Perenne = el ciclo no se reinicia todos los años; lo que decide es el
@@ -153,7 +167,15 @@ export interface Especie {
   /** Grupos o clases Köppen donde el cultivo está documentado. Un grupo suelto
    *  ('A', 'C') vale para todas sus clases. */
   koppen: string[];
-  /** Para qué sirve en el sistema, en una línea. */
+  /**
+   * Para qué sirve en el sistema, en una línea.
+   *
+   * Una oración entera, con sujeto y punto, y sin ninguna marca: por eso es un
+   * rótulo del catálogo y no una plantilla. Es también el límite de lo que
+   * entra acá: si alguna vez hace falta decir dos cosas distintas según el
+   * clima, eso es un `Aviso` y va en `AVISOS`, no en una nota con un ternario
+   * adentro.
+   */
   nota: string;
 }
 
@@ -1095,6 +1117,33 @@ export const TOPE_TAMBIEN_POR_CLIMA = 12;
  * preguntarle porque nadie cultiva. Si la ficha declara `sinCultivos`, el aviso
  * lo dice con las palabras de la ficha. Ver `SinCultivos`.
  */
+/**
+ * El orden con el que se **dibuja** una lista de especies: primero las que
+ * cierran en este clima, después alfabético por el nombre ya traducido.
+ *
+ * Vive acá y no en la pantalla porque es la otra mitad del `ordenar` de
+ * `bloqueEcorregion`, y las dos mitades se leen juntas: el motor devuelve un
+ * orden estable e igual en todos los idiomas —por `id`— y esto lo vuelve
+ * alfabético en el idioma que se esté hablando. «Durazno» y «Pessegueiro» no
+ * caen ni cerca en la lista, así que ordenar por la clave castellana deja una
+ * lista portuguesa desordenada, con toda la cobertura en verde.
+ *
+ * `nombre` es el traductor y entra como parámetro para que esta lib no cargue
+ * con el catálogo: es el mismo patrón que `interpolar` en las plantillas. El
+ * default es la identidad, así que sin traductor ordena el castellano.
+ *
+ * `locale` es criterio de cotejo y no de idioma: la ñ y la ç no caen en el
+ * mismo lugar en castellano y en portugués.
+ */
+export function ordenVisible(
+  nombre: (clave: string) => string = (c) => c,
+  locale = 'es',
+): (a: EvaluacionEspecie, b: EvaluacionEspecie) => number {
+  return (a, b) =>
+    Number(b.viable) - Number(a.viable) ||
+    nombre(a.especie.nombre).localeCompare(nombre(b.especie.nombre), locale);
+}
+
 export function bloqueEcorregion(
   meses: MesDato[],
   koppenCodigo: string,
@@ -1106,9 +1155,25 @@ export function bloqueEcorregion(
   if (lista.length === 0) return null;
 
   const rango = (e: EvaluacionEspecie) => ORDEN_ROL.indexOf(e.especie.rol);
+  // El tercer criterio es el `id` y no el nombre, y el cambio es de la 2d-28.
+  //
+  // Un orden alfabético calculado sobre el castellano es el orden equivocado
+  // en cualquier otro idioma: «Durazno» y «Pessegueiro» no caen ni cerca, y
+  // una lista que dice estar ordenada y no lo está se lee como un error de la
+  // app. Pero un motor puro no puede traducir --no tiene el catálogo ni sabe
+  // en qué idioma se va a leer--, así que acá se devuelve el orden que un
+  // motor sí puede garantizar: **estable y el mismo en todos los idiomas**. El
+  // alfabético lo hace la pantalla sobre el nombre ya traducido, que es la
+  // misma regla que la inicial del mes de la 2d-27.
+  //
+  // Y tiene una consecuencia buena en `tambienPorClima`, que se corta en
+  // `TOPE_TAMBIEN_POR_CLIMA`: el corte cae sobre un orden que no depende del
+  // idioma, así que la lista muestra **las mismas especies** en castellano y
+  // en portugués. Con el orden por nombre, cambiar de idioma podía cambiar
+  // qué entraba en el tope.
   const ordenar = (xs: EvaluacionEspecie[]) => xs.sort((a, b) =>
     Number(b.viable) - Number(a.viable) || rango(a) - rango(b) ||
-    a.especie.nombre.localeCompare(b.especie.nombre, 'es'));
+    a.especie.id.localeCompare(b.especie.id));
 
   const evaluadas = ordenar(lista.map(e => evaluarEspecie(e, meses)));
 

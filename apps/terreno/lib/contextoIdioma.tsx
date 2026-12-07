@@ -100,6 +100,12 @@ export function useTextos(): Traductor {
  * Antes de usarlo: si la respuesta va a ser «entonces muestro otra oración»,
  * la oración va al catálogo y esto no hace falta. Sirve para hablar de un
  * texto que **no** se tradujo, que es otra cosa.
+ *
+ * Y para un tercer caso, que la 2d-28 agregó: cuando el idioma entra como
+ * **criterio de cotejo**. Ordenar alfabéticamente una lista de nombres
+ * traducidos pide el locale en el `localeCompare`, porque la ñ y la ç no caen
+ * en el mismo lugar en castellano y en portugués. No elige otra oración ni
+ * habla de una sin traducir: ordena. Ver `CalendarioPanel`.
  */
 export function useLocale(): Locale {
   return useContext(CtxLocale);

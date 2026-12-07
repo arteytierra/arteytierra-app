@@ -178,7 +178,32 @@ const TRADUCIDOS = [
  * suele haber literales que no son texto de pantalla: en `lib/entitlements.ts`
  * están los nombres de plan, que no se traducen nunca.
  */
-const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
+const BLOQUES_INDIRECTOS: Array<{
+  rel: string;
+  nombre: string;
+  /**
+   * Campos de la tabla cuyo valor es **dato y no texto de pantalla**, y que
+   * por eso se sacan antes de mirar los literales.
+   *
+   * Lo trajo la 2d-28, con las 109 especies. Cada entrada lleva su binomio
+   * latino —`Coffea arabica`— y la lista de clases Köppen donde está
+   * documentada —`['Af', 'Am', 'Aw']`—. Las dos cosas tienen mayúscula, así
+   * que para `esProsa` son prosa; ninguna se traduce, porque el binomio es
+   * latín y el código Köppen es una sigla.
+   *
+   * La alternativa era nombrar los 109 binomios y las 31 clases en
+   * `SIN_TRADUCIR_A_PROPOSITO`, y eso falla del lado peligroso: agregar una
+   * especie rompe el test pidiendo que se traduzca su binomio, y la salida
+   * más corta para quien lo vea es ponerlo en el catálogo. Declarar el campo
+   * falla del lado bueno: el binomio nuevo no se pide nunca y el `nombre` y
+   * la `nota` nuevos sí.
+   *
+   * No se puede reconocer un binomio por su forma —dos palabras, la primera
+   * con mayúscula— y vale saber por qué: «Cultivo principal» tiene la misma
+   * forma, y una regla así se tragaría rótulos de verdad sin que nada avise.
+   */
+  salvo?: readonly string[];
+}> = [
   { rel: 'lib/suscripcionEstado.ts',     nombre: 'rotuloEstado' },
   { rel: 'lib/mapa/modoMapa.ts',         nombre: 'NOMBRE_HERRAMIENTA' },
   { rel: 'lib/mapa/modoMapa.ts',         nombre: 'etiquetaModo' },
@@ -439,11 +464,6 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   // rótulos cuya clave es el dato —el `id` de la familia, la banda de frío, el
   // rol de la especie— y por eso la traducción pasa donde se dibuja.
   //
-  // `ESPECIES` **no** está declarado y no es un olvido: son 109 entradas con
-  // nombre y nota de planta, una rebanada propia. Hasta que entre, el bloque
-  // «en esta ecorregión» tiene nombres de especie en castellano adentro de
-  // oraciones portuguesas, y eso lo nombra
-  // `tests/unit/diseno/calendarioIdioma.test.ts`.
   { rel: 'lib/calendario.ts',            nombre: 'AVISOS' },
   { rel: 'lib/calendario.ts',            nombre: 'FAMILIAS' },
   { rel: 'lib/calendario.ts',            nombre: 'CULTIVOS_KC' },
@@ -452,6 +472,14 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/fotoperiodo.ts',           nombre: 'AVISOS' },
   { rel: 'lib/especies.ts',              nombre: 'AVISOS' },
   { rel: 'lib/especies.ts',              nombre: 'LABEL_ROL' },
+  // 2d-28 · las 109 especies del catálogo, con su nombre y su nota. Es el
+  // bloque más grande de esta lista —218 rótulos— y el primero que necesita
+  // `salvo`: el binomio latino y las clases Köppen de cada entrada son dato.
+  // Lo que el guardia no puede ver de acá —el orden alfabético, que se calcula
+  // sobre el nombre ya traducido, y las trampas de vocabulario brasileñas— lo
+  // mira `tests/unit/diseno/especiesIdioma.test.ts`.
+  { rel: 'lib/especies.ts',              nombre: 'ESPECIES',
+    salvo: ['cientifico', 'koppen'] },
   { rel: 'components/CalendarioPanel.tsx', nombre: 'APTITUD_NOMBRE' },
   { rel: 'components/CalendarioPanel.tsx', nombre: 'LEYENDA' },
 ];
@@ -1056,6 +1084,27 @@ function bloque(fuente: string, nombre: string): string {
   return j < 0 ? fuente.slice(i) : fuente.slice(i, i + j);
 }
 
+/**
+ * El bloque sin el valor de los campos declarados en `salvo`.
+ *
+ * Saca tanto un literal —`cientifico: 'Coffea arabica'`— como un arreglo
+ * —`koppen: ['Af', 'Am']`—, que son las dos formas en que un campo de dato
+ * aparece en una tabla de este repo. Deja el nombre del campo escrito, así el
+ * recorte se ve en un `console.log` si alguna vez hace falta mirarlo.
+ */
+function sinCampos(fuente: string, campos: readonly string[]): string {
+  let out = fuente;
+  for (const campo of campos) {
+    const re = new RegExp(
+      `\\b${campo}\\s*:\\s*(?:\\[[^\\]]*\\]|'(?:[^'\\\\\\n]|\\\\.)*'`
+      + `|"(?:[^"\\\\\\n]|\\\\.)*")`,
+      'g',
+    );
+    out = out.replace(re, `${campo}: (dato)`);
+  }
+  return out;
+}
+
 /** Si un literal es texto de pantalla y no el id de un discriminante. */
 function esProsa(v: string): boolean {
   if (v.length < 2) return false;
@@ -1076,7 +1125,7 @@ const clavesEnPantalla = new Set<string>();
 for (const rel of TRADUCIDOS) for (const k of clavesDe(leer(rel))) clavesEnPantalla.add(k);
 
 const clavesIndirectas = new Set<string>();
-for (const { rel, nombre } of BLOQUES_INDIRECTOS) {
+for (const { rel, nombre, salvo } of BLOQUES_INDIRECTOS) {
   // Sin comentarios: un literal escrito en un comentario no es un rótulo de
   // pantalla y no tiene por qué estar traducido. Lo acusó el arreglo de
   // `bloque()`, que al arrancar en la declaración llegó hasta un comentario
@@ -1090,7 +1139,8 @@ for (const { rel, nombre } of BLOQUES_INDIRECTOS) {
   // el nombre con el que se publicó—. La alternativa era meter las ocho
   // citas en el catálogo idénticas a su clave, y eso es mentirle al lector
   // del catálogo y mandar bytes de más a toda pantalla traducida.
-  for (const v of literalesDe(bloque(sinComentarios(leer(rel)), nombre))) {
+  const crudo = bloque(sinComentarios(leer(rel)), nombre);
+  for (const v of literalesDe(salvo ? sinCampos(crudo, salvo) : crudo)) {
     if (esProsa(v) && !SIN_TRADUCIR_A_PROPOSITO.has(v)) clavesIndirectas.add(v);
   }
 }

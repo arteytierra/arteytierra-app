@@ -1984,6 +1984,127 @@ el renglón que entró—. El catálogo portugués quedó en **3.132 entradas,
 (485.389 bytes): +13 kB, la mitad del salto de la 2d-26, porque acá el
 vocabulario nuevo son nombres de planta cortos y no párrafos.
 
+#### 2d-28 · Las 109 especies del catálogo productivo · **hecho**
+
+Lo que la 2d-27 dejó afuera a propósito, con la pregunta escrita de si las 109
+notas entraban como rótulos del catálogo o si esperaban la fase 4 con el resto
+de la prosa de ficha. **Entran como rótulos**, y el criterio es el que ya
+estaba en el contrato de `lib/aviso.ts`: una `nota` es una oración entera, con
+sujeto y punto y sin ninguna marca —«Quiere sombra: a pleno sol produce más
+años pero se agota antes.»—, y eso es un rótulo. La prosa de ficha de la fase
+4 es otra cosa: son párrafos pegados con `+` que todavía no existen escritos
+enteros en ningún lado. Quedó escrito en el campo, así que la próxima nota que
+alguien quiera escribir con un ternario adentro se va a encontrar con el
+límite antes de escribirla.
+
+**218 claves, de las cuales 213 nuevas.** Las otras cinco ya estaban
+—`Soja`, `Olivo`, `Papa`, `Girasol` y `Alfalfa`, puestas por la lista de
+cultivos con Kc de la 2d-27—, porque una clave es una sola entrada venga de
+donde venga, y las cinco traducciones que ya tenían son las correctas también
+para la ficha de especie.
+
+**El guardia aprendió a saltear un campo, y era eso o romperlo.** Cada entrada
+lleva su binomio latino y su lista de clases Köppen —`Coffea arabica`,
+`['Af', 'Am', 'Aw']`—. Las dos cosas tienen mayúscula, así que para `esProsa`
+son prosa, y ninguna se traduce. La alternativa era nombrar los 109 binomios y
+las 31 clases en `SIN_TRADUCIR_A_PROPOSITO`, y eso **falla del lado
+peligroso**: agregar una especie rompe el test pidiendo que se traduzca su
+binomio, y la salida más corta para quien lo vea es ponerlo en el catálogo.
+Declarar el campo —`salvo: ['cientifico', 'koppen']`— falla del lado bueno: el
+binomio nuevo no se pide nunca y el `nombre` y la `nota` nuevos sí. Y queda
+dicho por qué **no** se puede reconocer un binomio por su forma: «Cultivo
+principal» tiene la misma —dos palabras, la primera con mayúscula— y una regla
+así se tragaría rótulos de verdad sin que nada avise.
+
+**El pozo de esta rebanada: el orden alfabético.** `bloqueEcorregion` ordenaba
+la lista con `a.especie.nombre.localeCompare(b.especie.nombre, 'es')`. Es la
+misma falla que la inicial del mes de la 2d-27 —**el orden se calcula sobre el
+nombre ya traducido, no sobre la clave**— y no se nota mirando la pantalla: la
+lista sale completa, en portugués, con todas las palabras bien, y desordenada.
+«Durazno» va antes que «Manzano» y «Macieira» va antes que «Pessegueiro», o
+sea al revés.
+
+Pero un motor puro no puede traducir, así que la salida no fue meterle el
+idioma al motor: **el motor devuelve el orden que puede garantizar** —estable e
+igual en todos los idiomas, por `id`— y el alfabético lo hace la pantalla con
+`ordenVisible`, que vive en la lib al lado del `ordenar` del motor y recibe el
+traductor como parámetro, igual que `interpolar` en las plantillas. Tiene un
+efecto bueno que no estaba buscado: `tambienPorClima` se corta en un tope, y
+ahora el corte cae sobre un orden que no depende del idioma, así que la lista
+muestra **las mismas especies** en castellano y en portugués. Con el orden por
+nombre, cambiar de idioma podía cambiar qué entraba en el tope.
+
+De paso quedó nombrado el tercer uso legítimo de `useLocale()`, que su propio
+docblock no contemplaba: el idioma como **criterio de cotejo**. No elige otra
+oración ni habla de un texto sin traducir; ordena.
+
+**El vocabulario, que es la otra mitad del trabajo.** No es traducción: es el
+nombre con el que la planta se pide en un vivero de Brasil, y cada una de estas
+sale mal en un diccionario automático.
+
+- La **papa** es `batata` y la **batata** es `batata-doce`. Ya estaba clavado en
+  la 2d-27 y vuelve con las dos especies enteras.
+- El **ñame** y el **taro** se dan vuelta por región, y es la peor del lote
+  porque **ninguna de las dos opciones es correcta en todo Brasil**: en el
+  nordeste `inhame` es la *Dioscorea* y en el sudeste es la *Colocasia*, que ahí
+  se llama `taro` o `inhame-coco`. Cada entrada lleva las dos palabras y el
+  binomio al lado desempata, que es exactamente para lo que la ficha lo
+  imprime.
+- El **algarrobo europeo** es `alfarrobeira` y el **criollo** es `algaroba`: una
+  letra de diferencia y dos géneros distintos, *Ceratonia* y *Prosopis*.
+- El **azafrán** es `açafrão-verdadeiro`, porque `açafrão` a secas en Brasil es
+  la cúrcuma. Entre los dos hay tres órdenes de magnitud de precio.
+- El **nopal** es `palma forrageira`, que es el nombre con el que se maneja en
+  el nordeste; `nopal` no se entiende.
+- Y las de oficio: la **canavalia** es `feijão-de-porco`, el **mijo perla**
+  `milheto`, el **sésamo** `gergelim`, el **garbanzo** `grão-de-bico`, la
+  **veza** `ervilhaca`, el **arándano** `mirtilo`, el **raigrás** `azevém`, el
+  **arce** `bordo`, el **aliso** `amieiro`, la **arracacha**
+  `mandioquinha-salsa`, el **alcornoque** `sobreiro` y la **encina**
+  `azinheira`. La **dehesa** es el `montado` —el mismo sistema con nombre
+  portugués— y el **renoval** valdiviano es la `capoeira`.
+
+Trece entradas quedan **igual que su clave** y están nombradas una por una, para
+que la lista no pueda crecer sin que alguien lo decida: ocho palabras que son la
+misma en los dos idiomas —`Arroz`, `Sorgo`, `Açaí`, `Sisal`, `Moringa`,
+`Quinoa`, `Lúpulo`, `Soja`— y cinco nombres propios de plantas que Brasil no
+cultiva —`Mistol`, `Chañar`, `Tamarugo`, `Maguey / agave`,
+`Lulo / naranjilla`—.
+
+**Doce pruebas nuevas en `tests/unit/diseno/especiesIdioma.test.ts`**: que las
+109 tengan nombre y nota en el catálogo, que sólo trece se escriban igual que
+su clave, que el binomio y las clases Köppen **no** estén en el catálogo —el
+salteo no tiene que poder convertirse en una traducción puesta a mano—, que el
+orden alfabético salga del nombre traducido, que las viables sigan primero en
+los dos idiomas, y las seis trampas de vocabulario.
+
+**Y lo que no cambió, que es la prueba de que el contrato de la 2d-27 era el
+correcto.** `CalendarioPanel` no tocó una línea para que los nombres y las
+notas empiecen a hablar portugués: ya los envolvía con `t()`. El clavo que la
+2d-27 dejó escrito —«esto todavía sale en castellano, y cuando entre la
+expectativa se da vuelta sola»— se dio vuelta sola. Lo único que la pantalla
+cambió fue el orden.
+
+**Dos cosas que no toqué porque cambian texto impreso en castellano, y eso lo
+decide Jonatan.**
+
+1. La nota del **pecán** dice «más al norte cuaja igual, pero no llega a llenar
+   la nuez». Es cierta en el hemisferio norte, de donde sale el cultivo, y al
+   revés en la Argentina: más al norte es más cálido. Es la misma clase de
+   problema que el «Sol de verano» de `TIPOS_SECTOR`. La traduje fiel, así que
+   ahora la afirmación ciega al hemisferio está en dos idiomas.
+2. La nota del **café** dice «a pleno sol produce más años pero se agota
+   antes», que se contradice: lo que quiere decir es que produce más y se
+   agota antes. La traduje por el sentido —«produz mais, mas se esgota
+   antes»— y el castellano quedó como estaba.
+
+Las cuentas. La cáscara **no se movió**: sigue en 12.995 palabras en 85
+archivos, porque `lib/especies.ts` es una lib y no cuenta en el medidor de
+pantallas, y `CalendarioPanel` ya estaba traducido. El catálogo portugués pasó
+a **3.345 entradas, 537 kB** (549.853 bytes) y el chunk de cliente que lo lleva
+a **495 kB** (506.871 bytes): +25 kB de catálogo, el salto más grande desde la
+2d-24, y es lógico —son 109 oraciones de oficio, no rótulos de menú—.
+
 #### Lo que falta de la fase 2
 
 **12.995 palabras en 85 archivos.** Es el trabajo que hace que prender la
@@ -2007,17 +2128,9 @@ Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
 `ElectrificadorBloque.tsx` 201, `EntornoPanel.tsx` 192,
 `SombrasPanel.tsx` 180 y `AptitudPanel.tsx` 177.
 
-**La próxima es `lib/especies.ts`:** las **109 entradas de `ESPECIES`**, que
-la 2d-27 dejó afuera a propósito —205 palabras de nombre y 1.555 de nota—.
-No es cáscara, es vocabulario de una lib, y por eso no figura en las 12.995;
-pero es lo que hace que el bloque «En esta ecorregión» mezcle los dos
-idiomas hoy, así que va antes que cualquier renglón de pantalla. Las 109
-notas son prosa de ficha —«Pasa el invierno en estado vegetativo…»— y hay
-que decidir si entran como rótulos del catálogo o si la ficha completa espera
-la fase 4, que es donde está el resto de la prosa de ficha.
-
-Después de eso, el renglón de cáscara más grande que queda sin una decisión
-o la fase 3 adelante es `MangueraVentosasBloque.tsx` (306) —arriba de él
+**La próxima es `MangueraVentosasBloque.tsx`:** 306 palabras, el renglón de
+cáscara más grande que queda sin una decisión o la fase 3 adelante —arriba de
+él
 quedan `InformeView.tsx` 2.902 y `EntregasDePapel.tsx` 537, que son de la fase
 3; `app/api/` 1.205, que espera la decisión del idioma del servidor;
 `app/guia` 908; `app/terminos` 724 y `app/privacidad` 592, que son del
@@ -2044,8 +2157,8 @@ de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 27
 2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
 322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18, los 365 en la
 2d-19, los 375 en la 2d-20, los 403 en la 2d-21, los 416 en la 2d-23, los
-467 en la 2d-24, los 475 en la 2d-25, los 497 en la 2d-26 y los **512 kB**
-en la 2d-27 (524.441 bytes),
+467 en la 2d-24, los 475 en la 2d-25, los 497 en la 2d-26, los 512 en la
+2d-27 y los **537 kB** en la 2d-28 (549.853 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
@@ -2054,11 +2167,11 @@ cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17, **327** en la
 2d-18, **335** en la 2d-19, **343** en la 2d-20, **371** en la 2d-21,
 **383** en la 2d-23, **434** en la 2d-24, **441** en la 2d-25, **461** en la
-2d-26 y **474 kB** en la 2d-27 (485.389 bytes, `chunks/3252-*.js`), y lo baja
-todo el que abre
+2d-26, **474** en la 2d-27 y **495 kB** en la 2d-28 (506.871 bytes,
+`chunks/3252-*.js`), y lo baja todo el que abre
 `/mapa`,
 **también quien lee en castellano**. Partirlo por idioma con `import()` era
-«para cuando pase los 100 kB» y ya pasó veinte veces.
+«para cuando pase los 100 kB» y ya pasó veintiuna veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

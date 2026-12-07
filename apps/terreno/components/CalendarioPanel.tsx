@@ -14,11 +14,10 @@
  * que el de las citas de fuente del contrato de `lib/aviso.ts`.
  *
  * El **nombre y la nota de cada especie** —«Café arábigo», «Quiere sombra: a
- * pleno sol produce más años pero se agota antes.»— son rótulos y viajan como
- * tales, pero todavía salen en castellano: las 109 entradas de `ESPECIES` en
- * `lib/especies.ts` son una rebanada propia. El día que entren, estas tarjetas
- * empiezan a hablar portugués solas y acá no hay que tocar nada. Lo mira
- * `tests/unit/diseno/calendarioIdioma.test.ts`.
+ * pleno sol produce más años pero se agota antes.»— viajan como rótulos y
+ * desde la 2d-28 están en el catálogo: las 218 entradas de las 109 especies.
+ * Esta pantalla no cambió para eso —ya las envolvía con `t()`—, y sí cambió
+ * para ordenarlas: ver `porNombre`.
  *
  * Lo mismo con el **detalle de la ficha del ecosistema**, que viaja adentro del
  * aviso de la caída al catálogo climático: la prosa de las fichas es la fase 4.
@@ -41,8 +40,10 @@ import {
 } from '@/lib/calendario';
 import type { DatosClima } from '@/lib/clima';
 import { MESES } from '@/lib/clima';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
-import { LABEL_ROL, type EvaluacionEspecie, type RolEspecie } from '@/lib/especies';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import {
+  LABEL_ROL, ordenVisible, type EvaluacionEspecie, type RolEspecie,
+} from '@/lib/especies';
 import { traducirAviso, traducirParrafo } from '@/lib/textos';
 import { useFichaBioma } from '@/lib/useFichaBioma';
 
@@ -93,6 +94,19 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
   const parrafo = (as: readonly Aviso[]) => traducirParrafo(t, as);
   /** El nombre del mes, que es un rótulo de `lib/clima.ts`. */
   const mes = (i: number) => t(MESES[i] ?? '');
+
+  /**
+   * El orden con el que se dibuja la lista de especies. El comparador vive en
+   * `lib/especies.ts`, al lado del `ordenar` del motor, porque las dos mitades
+   * se leen juntas; acá sólo se le pasa el traductor y el idioma.
+   *
+   * El `locale` entra como criterio de cotejo, que es el tercer uso legítimo
+   * de `useLocale()`: no elige otra oración ni habla de un texto sin traducir,
+   * ordena --y la ñ y la ç no caen en el mismo lugar en los dos idiomas--.
+   */
+  const locale = useLocale();
+  const porNombre = (xs: readonly EvaluacionEspecie[]) =>
+    [...xs].sort(ordenVisible(t, locale));
 
   const [gdBase,    setGdBase]    = useState(inicial?.gdBase ?? 10);
   const [cultivoId, setCultivoId] = useState(inicial?.cultivoId ?? 'huerta');
@@ -432,7 +446,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                   {t(LABEL_ROL[g.rol as RolEspecie])}
                 </p>
                 <div className="space-y-1.5">
-                  {g.especies.map(e => <Cultivo key={e.especie.id} e={e} />)}
+                  {porNombre(g.especies).map(e => <Cultivo key={e.especie.id} e={e} />)}
                 </div>
               </div>
             ))}
@@ -453,7 +467,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                   {t('Estas no figuran en la ficha de la ecorregión y el clima del predio las banca. Son una pista, no una recomendación: preguntá en la zona antes de plantar cualquiera de éstas.')}
                 </p>
                 <div className="space-y-1.5">
-                  {cal.ecorregion.tambienPorClima.map(e => <Cultivo key={e.especie.id} e={e} />)}
+                  {porNombre(cal.ecorregion.tambienPorClima).map(e => <Cultivo key={e.especie.id} e={e} />)}
                 </div>
               </div>
             )}
