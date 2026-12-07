@@ -57,6 +57,22 @@ export const LABEL_BANDA_FRIO: Record<BandaFrio, string> = {
   alto:  'Frío alto',
 };
 
+/**
+ * Qué se puede plantar con cada banda de frío, en una línea.
+ *
+ * Vive en una tabla con nombre y no adentro de la función por el motivo de la
+ * 2d-27: una oración que se elige con un ternario adentro de un `return` no
+ * está escrita en ningún lado donde se la pueda pedir traducida. Son cuatro,
+ * ninguna lleva un valor adentro, y por eso son **rótulos y no plantillas**: la
+ * pantalla las cierra con `t()` y no con `traducirAviso`.
+ */
+export const LECTURA_FRIO: Record<BandaFrio, string> = {
+  nulo:  'Acá el frutal de hoja caduca no cuaja. La fruta viene de perennes de clima cálido, no de manzano ni de cerezo.',
+  bajo:  'Alcanza para higuera, granado y vid, y para las variedades de bajo requerimiento de durazno y almendro. Manzano y cerezo de variedad común no van a cuajar parejo.',
+  medio: 'Entra casi todo el carozo y el pecán. Manzano, cerezo y avellano piden variedades elegidas por requerimiento, no cualquiera.',
+  alto:  'Frío de sobra para todo el caduco, incluido manzano, cerezo, avellano y pistacho. Acá el límite lo pone la helada tardía sobre la flor, no el frío del invierno.',
+};
+
 export interface HorasFrio {
   /** Horas de frío estimadas de cada mes, en orden de enero a diciembre. */
   por_mes: number[];
@@ -95,11 +111,8 @@ export function calcularHorasFrio(meses: MesDato[]): HorasFrio | null {
     total < 400 ? 'bajo'  :
     total < 800 ? 'medio' : 'alto';
 
-  const lectura =
-    banda === 'nulo'  ? 'Acá el frutal de hoja caduca no cuaja. La fruta viene de perennes de clima cálido, no de manzano ni de cerezo.'
-    : banda === 'bajo'  ? 'Alcanza para higuera, granado y vid, y para las variedades de bajo requerimiento de durazno y almendro. Manzano y cerezo de variedad común no van a cuajar parejo.'
-    : banda === 'medio' ? 'Entra casi todo el carozo y el pecán. Manzano, cerezo y avellano piden variedades elegidas por requerimiento, no cualquiera.'
-    : 'Frío de sobra para todo el caduco, incluido manzano, cerezo, avellano y pistacho. Acá el límite lo pone la helada tardía sobre la flor, no el frío del invierno.';
-
-  return { por_mes, total, ventana: { inicio, fin: (inicio + 5) % 12 }, banda, lectura };
+  return {
+    por_mes, total, ventana: { inicio, fin: (inicio + 5) % 12 }, banda,
+    lectura: LECTURA_FRIO[banda],
+  };
 }

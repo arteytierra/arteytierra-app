@@ -17,6 +17,7 @@
  * nombra la ficha.
  */
 import { describe, it, expect } from 'vitest';
+import { textoDeParrafo } from '@/lib/aviso';
 import { BIOMAS_REGIONALES } from '@/lib/biomasRegionales';
 import { BIOMAS_GLOBALES } from '@/lib/biomasGlobales';
 import { SIN_CULTIVOS } from '@/lib/sinCultivos';
@@ -163,9 +164,9 @@ describe('la razón llega hasta donde se imprime', () => {
     const f = fichaPorId('manglares_mexico')!;
     const b = bloqueEcorregion(meses, 'Aw', f.cultivos, f.sinCultivos)!;
     expect(b.origen).toBe('koppen_no_corresponde');
-    expect(b.aviso).toMatch(/el uso agrícola no es la pregunta/);
-    expect(b.aviso).toMatch(/intermareal/);
-    expect(b.aviso).not.toMatch(/todavía/);
+    expect(textoDeParrafo(b.aviso)).toMatch(/el uso agrícola no es la pregunta/);
+    expect(textoDeParrafo(b.aviso)).toMatch(/intermareal/);
+    expect(textoDeParrafo(b.aviso)).not.toMatch(/todavía/);
     // Y sigue ofreciendo la lista climática: el borde del polígono no es el
     // borde del sistema productivo, y el predio puede estar en el albardón.
     expect(b.evaluadas.length).toBeGreaterThan(0);
@@ -175,8 +176,8 @@ describe('la razón llega hasta donde se imprime', () => {
     const f = fichaPorId('pilbara_matorral')!;
     const b = bloqueEcorregion(meses, 'BWh', f.cultivos, f.sinCultivos)!;
     expect(b.origen).toBe('koppen_otro_uso');
-    expect(b.aviso).toMatch(/pastoril extensivo/);
-    expect(b.aviso).toMatch(/44 estaciones ganaderas/);
+    expect(textoDeParrafo(b.aviso)).toMatch(/pastoril extensivo/);
+    expect(textoDeParrafo(b.aviso)).toMatch(/44 estaciones ganaderas/);
   });
 
   it('el balance hídrico avisa que esos diez cultivos no son de acá', () => {
@@ -184,15 +185,15 @@ describe('la razón llega hasta donde se imprime', () => {
     const r = cultivosDeFicha(f.cultivos, f.sinCultivos);
     expect(r.lista).toBe(CULTIVOS_KC);
     expect(r.origen).toBe('generica');
-    expect(r.aviso).toMatch(/no son los de tu ecorregión/);
-    expect(r.aviso).toMatch(/arena móvil/);
+    expect(textoDeParrafo(r.aviso)).toMatch(/no son los de tu ecorregión/);
+    expect(textoDeParrafo(r.aviso)).toMatch(/arena móvil/);
   });
 
   it('y donde la ficha sí tiene lista no aparece ningún cartel', () => {
     const f = fichaPorId('pinar_sumatra')!;
     const r = cultivosDeFicha(f.cultivos, f.sinCultivos);
     expect(r.origen).toBe('ficha');
-    expect(r.aviso).toBeNull();
+    expect(r.aviso).toEqual([]);
     expect(r.lista.some(c => c.id === 'soja')).toBe(false);
   });
 

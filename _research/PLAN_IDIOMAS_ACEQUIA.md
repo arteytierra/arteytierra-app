@@ -1916,9 +1916,77 @@ el renglón que entró—. El catálogo portugués quedó en **3.009 entradas,
 la serie, y es la consecuencia aritmética de que este motor hable por párrafos
 y no por rótulos.
 
+#### 2d-27 · El calendario agroclimático · **hecho**
+
+La pregunta que dejó abierta la rebanada anterior era si el calendario
+escribía sus oraciones a mano o si ya tenía un motor con tablas. La respuesta
+es que **no tiene uno: tiene cuatro**. `CalendarioPanel.tsx` es la pantalla de
+`lib/calendario.ts` (la lista de cultivos y su Kc), `lib/horasFrio.ts` (la
+banda de frío invernal y su lectura), `lib/fotoperiodo.ts` (los meses de luz
+corta) y `lib/especies.ts` (la ficha de especies de la ecorregión). Los cuatro
+escribían oraciones con los números adentro, así que los cuatro pasaron al
+contrato de `lib/aviso.ts`: **25 plantillas, 17 con marcas**, una oración por
+línea, y la pantalla las cierra con `traducirAviso` y `traducirParrafo`. Son
+el octavo, el noveno y el décimo motor que entran por esa puerta
+—`horasFrio.ts` no declara avisos: declara una tabla de cuatro lecturas, que
+es un rótulo largo y no un aviso—.
+
+**La trampa del mes, que es la misma de la rebanada anterior con otra cara.**
+La 2d-26 dejó escrito que bajarle la mayúscula a un rótulo traducido es una
+decisión de idioma y no va en el motor. Acá `fotoperiodo.ts` tenía su
+**propia copia en minúscula de los doce meses** (`['ene','feb',…]`) para
+armar la lista de meses de luz corta: la misma falla, pero por duplicación en
+vez de por `toLowerCase()`. Se borró y usa `MESES`. Cambia dos letras del
+castellano impreso —«ene» pasa a «Ene»— y **ninguna cifra**.
+
+Y una variante que no estaba pensada: la pantalla imprime **la inicial del
+mes** abajo de cada columna del mapa de calor. La inicial de «Enero» es E y
+la de «Janeiro» es J, así que tomarla antes de traducir deja la letra del
+castellano en la pantalla portuguesa. `t(MESES[i])[0]`, no `MESES[i][0]`. Lo
+clava un test propio, porque es invisible: la cobertura queda verde igual.
+
+**El singular y el plural son del catálogo, no del motor.** Donde había
+`${n} ${n === 1 ? 'mes' : 'meses'}` ahora hay dos plantillas, y lo mismo en la
+pantalla con «1 mes con déficit» contra «{n} meses con déficit». Una
+condición en medio de una oración es una oración que no está escrita entera
+en ningún lado, y en portugués el quiebre no cae necesariamente en el mismo
+lugar. De paso arregla «1 meses con superávit», que salía así en
+castellano.
+
+**El vocabulario de la huerta brasileña tiene dos falsos amigos que salían
+mal.** `batata` en portugués es la **papa**, así que la batata del castellano
+es `batata-doce`; y el `plátano` de freír es `banana-da-terra`, mientras que
+`plátano` a secas es el árbol de vereda. Las dos están clavadas en un test,
+porque un diccionario automático las erra en los dos sentidos.
+
+Ocho pruebas nuevas en `tests/unit/diseno/calendarioIdioma.test.ts`: la lista
+de meses adentro de la oración, la inicial del mes, **ninguna marca sin valor
+en ningún aviso alcanzable** —las 25 plantillas se alcanzan a mano, incluida
+la del frío justo, que sale de un cálculo: seis meses de invierno con 6,5 °C
+de mínima acumulan 750 horas y el cerezo pide 900, que es el 83 %—, que toda
+plantilla declarada tenga portugués, la palabra que el guardia no puede ver
+porque es minúscula y sin espacios (`'otro'`), las tablas de rótulos de los
+cuatro motores completas, y las dos trampas de vocabulario.
+
+**Lo que queda pendiente y es la rebanada siguiente.** Las **109 entradas de
+`ESPECIES`** —205 palabras de nombre y 1.555 de nota— no entraron: son un
+catálogo de vocabulario botánico, no maquinaria de oraciones, y mezclarlas con
+esto habría hecho una rebanada de dos trabajos distintos. Hasta que entren, el
+bloque «En esta ecorregión» imprime nombres y notas de planta en castellano
+adentro de oraciones portuguesas, y un test lo clava para que se vea. Los
+nombres científicos no entran nunca: son latín. Y las notas del calendario de
+plan —el criterio de humedad para labranza, §10.5— **no vinieron con esto**:
+viven en `lib/planilla.ts` y en el masterplan, que siguen pendientes.
+
+La cáscara bajó a **12.995 palabras en 85 archivos** —334 menos, exactamente
+el renglón que entró—. El catálogo portugués quedó en **3.132 entradas,
+512 kB** (524.441 bytes) y el chunk de cliente que lo lleva en **474 kB**
+(485.389 bytes): +13 kB, la mitad del salto de la 2d-26, porque acá el
+vocabulario nuevo son nombres de planta cortos y no párrafos.
+
 #### Lo que falta de la fase 2
 
-**13.329 palabras en 86 archivos.** Es el trabajo que hace que prender la
+**12.995 palabras en 85 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -1934,20 +2002,26 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`CalendarioPanel.tsx` 334, `MangueraVentosasBloque.tsx` 306,
-`app/arrepentimiento` 295, `CoberturaPanel.tsx` 257, `MasterPlanPanel.tsx` 207,
-`ElectrificadorBloque.tsx` 201, `EntornoPanel.tsx` 192 y
-`SombrasPanel.tsx` 180.
+`MangueraVentosasBloque.tsx` 306, `app/arrepentimiento` 295,
+`CoberturaPanel.tsx` 257, `MasterPlanPanel.tsx` 207,
+`ElectrificadorBloque.tsx` 201, `EntornoPanel.tsx` 192,
+`SombrasPanel.tsx` 180 y `AptitudPanel.tsx` 177.
 
-**La próxima es `CalendarioPanel.tsx`:** 334 palabras, el renglón de cáscara
-más grande que queda sin una decisión o la fase 3 adelante —arriba de él
+**La próxima es `lib/especies.ts`:** las **109 entradas de `ESPECIES`**, que
+la 2d-27 dejó afuera a propósito —205 palabras de nombre y 1.555 de nota—.
+No es cáscara, es vocabulario de una lib, y por eso no figura en las 12.995;
+pero es lo que hace que el bloque «En esta ecorregión» mezcle los dos
+idiomas hoy, así que va antes que cualquier renglón de pantalla. Las 109
+notas son prosa de ficha —«Pasa el invierno en estado vegetativo…»— y hay
+que decidir si entran como rótulos del catálogo o si la ficha completa espera
+la fase 4, que es donde está el resto de la prosa de ficha.
+
+Después de eso, el renglón de cáscara más grande que queda sin una decisión
+o la fase 3 adelante es `MangueraVentosasBloque.tsx` (306) —arriba de él
 quedan `InformeView.tsx` 2.902 y `EntregasDePapel.tsx` 537, que son de la fase
 3; `app/api/` 1.205, que espera la decisión del idioma del servidor;
 `app/guia` 908; `app/terminos` 724 y `app/privacidad` 592, que son del
-abogado; y `app/arrepentimiento` 295, que es la Ley 24.240—. Hay que mirar
-antes si el calendario escribe sus oraciones a mano o si ya tiene un motor con
-tablas, y si las tiene, si las notas del calendario de plan —el criterio de
-humedad para labranza, §10.5— entran con él.
+abogado; y `app/arrepentimiento` 295, que es la Ley 24.240—.
 
 **Y dos que estaban mal clasificados.** `EntregasDePapel.tsx` (537) y
 `ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así
@@ -1970,8 +2044,8 @@ de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 27
 2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
 322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18, los 365 en la
 2d-19, los 375 en la 2d-20, los 403 en la 2d-21, los 416 en la 2d-23, los
-467 en la 2d-24, los 475 en la 2d-25 y los **497 kB** en la 2d-26
-(509.004 bytes),
+467 en la 2d-24, los 475 en la 2d-25, los 497 en la 2d-26 y los **512 kB**
+en la 2d-27 (524.441 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
@@ -1979,11 +2053,12 @@ cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13,
 **285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17, **327** en la
 2d-18, **335** en la 2d-19, **343** en la 2d-20, **371** en la 2d-21,
-**383** en la 2d-23, **434** en la 2d-24, **441** en la 2d-25 y **461 kB**
-en la 2d-26 (471.934 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
+**383** en la 2d-23, **434** en la 2d-24, **441** en la 2d-25, **461** en la
+2d-26 y **474 kB** en la 2d-27 (485.389 bytes, `chunks/3252-*.js`), y lo baja
+todo el que abre
 `/mapa`,
 **también quien lee en castellano**. Partirlo por idioma con `import()` era
-«para cuando pase los 100 kB» y ya pasó diecinueve veces.
+«para cuando pase los 100 kB» y ya pasó veinte veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

@@ -153,6 +153,12 @@ const TRADUCIDOS = [
   // rebanada habla por plantillas: las citas de fuente salen tal cual y el
   // nombre de la categoría del rodeo viaja como rótulo.
   'components/SombraGanadoBloque.tsx',
+  // 2d-27 · el calendario agroclimático, con los cuatro motores que escriben
+  // sus oraciones: el calendario, las horas de frío, el fotoperiodo y la
+  // evaluación de cada especie. Lo que queda en castellano adentro son las 109
+  // entradas de `ESPECIES` —nombre y nota—, que son una rebanada propia, y lo
+  // nombra `tests/unit/diseno/calendarioIdioma.test.ts`.
+  'components/CalendarioPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -428,6 +434,26 @@ const BLOQUES_INDIRECTOS: Array<{ rel: string; nombre: string }> = [
   { rel: 'lib/sombraGanado.ts',          nombre: 'AVISOS' },
   { rel: 'lib/sombraGanado.ts',          nombre: 'MAPA_CATEGORIA' },
   { rel: 'lib/sombraGanado.ts',          nombre: 'UMBRAL_NOMBRE' },
+  // 2d-27 · el calendario agroclimático. Los `AVISOS` de los tres motores son
+  // plantillas, como los del balance y los del alero; el resto son tablas de
+  // rótulos cuya clave es el dato —el `id` de la familia, la banda de frío, el
+  // rol de la especie— y por eso la traducción pasa donde se dibuja.
+  //
+  // `ESPECIES` **no** está declarado y no es un olvido: son 109 entradas con
+  // nombre y nota de planta, una rebanada propia. Hasta que entre, el bloque
+  // «en esta ecorregión» tiene nombres de especie en castellano adentro de
+  // oraciones portuguesas, y eso lo nombra
+  // `tests/unit/diseno/calendarioIdioma.test.ts`.
+  { rel: 'lib/calendario.ts',            nombre: 'AVISOS' },
+  { rel: 'lib/calendario.ts',            nombre: 'FAMILIAS' },
+  { rel: 'lib/calendario.ts',            nombre: 'CULTIVOS_KC' },
+  { rel: 'lib/horasFrio.ts',             nombre: 'LABEL_BANDA_FRIO' },
+  { rel: 'lib/horasFrio.ts',             nombre: 'LECTURA_FRIO' },
+  { rel: 'lib/fotoperiodo.ts',           nombre: 'AVISOS' },
+  { rel: 'lib/especies.ts',              nombre: 'AVISOS' },
+  { rel: 'lib/especies.ts',              nombre: 'LABEL_ROL' },
+  { rel: 'components/CalendarioPanel.tsx', nombre: 'APTITUD_NOMBRE' },
+  { rel: 'components/CalendarioPanel.tsx', nombre: 'LEYENDA' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y
@@ -700,6 +726,16 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   'ORTO',
   'P/ETP',
   'ETP',
+  // 2d-27 · las abreviaturas de las dos tablas del calendario. Son símbolos de
+  // columna, no palabras: «Tmin» es Tmin en los cuatro idiomas, y «Precip» y
+  // «Bal.» son la misma abreviatura en portugués. Al lado de ellas, «Mes»,
+  // «Lluvia» y «Balance» sí se traducen, porque sí son palabras.
+  'Tmin',
+  'Tmed',
+  'Tmax',
+  'Precip',
+  'Bal.',
+  'ETc',
   // La marca de sección sin traducir del panel de contexto. Es el código del
   // idioma y no una palabra: traducirlo sería escribir «ES» en portugués.
   'ES',

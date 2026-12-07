@@ -21,6 +21,8 @@
  *
  * Sin APIs: sale de la latitud y del día del año.
  */
+import type { Aviso } from './aviso';
+import { MESES } from './clima';
 
 /** Debajo de esto el crecimiento vegetativo se detiene. */
 export const LUZ_MINIMA_H = 10;
@@ -64,11 +66,29 @@ export interface Fotoperiodo {
   max: number;
   /** Si la luz llega a limitar algo en este lugar. */
   limita: boolean;
-  lectura: string;
+  /** Plantilla más valores: la pantalla la cierra. Ver `AVISOS`. */
+  lectura: Aviso;
 }
 
-const MES_CORTO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun',
-                   'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] as const;
+/**
+ * Lo que el fotoperiodo tiene que decir, una oración por línea.
+ *
+ * Las tres salían armadas adentro de un ternario, con el mínimo de horas y la
+ * lista de meses pegados con plantillas de JavaScript: así no hay clave que
+ * buscar en el catálogo. Ahora el motor devuelve cuál y con qué valores, y la
+ * pantalla la cierra con `traducirAviso`. Ver `lib/aviso.ts`.
+ *
+ * Los meses viajan como **lista de rótulos** y no unidos: unir es una decisión
+ * de idioma y se toma del lado del idioma. Ver el encabezado de `lib/aviso.ts`.
+ */
+const AVISOS = {
+  noLimita:  'El día nunca baja de {min} h: acá la luz no manda, mandan la temperatura y el agua.',
+  medioAnio: 'Cinco meses o más por debajo de las 10 h de luz ({meses}). Es medio año en que lo sembrado se conserva pero no engorda: la huerta de invierno se planta en otoño, con la planta ya hecha.',
+  algunos:   'Luz corta en {meses}: menos de 10 h de día. La temperatura de esos meses puede engañar —da para sembrar y la planta no crece—, así que la ventana real arranca cuando vuelve la luz.',
+} as const;
+
+/** Las tres, para que el test del idioma compruebe que ninguna queda suelta. */
+export const AVISOS_FOTOPERIODO: readonly string[] = Object.values(AVISOS);
 
 export function calcularFotoperiodo(lat: number): Fotoperiodo {
   const por_mes = DIA_MEDIO_MES.map(d => Math.round(horasLuz(lat, d) * 10) / 10);
@@ -80,12 +100,18 @@ export function calcularFotoperiodo(lat: number): Fotoperiodo {
   const max = Math.max(...por_mes);
   const limita = meses_cortos.length > 0;
 
-  const nombres = meses_cortos.map(i => MES_CORTO[i]).join(', ');
-  const lectura = !limita
-    ? `El día nunca baja de ${min.toFixed(1)} h: acá la luz no manda, mandan la temperatura y el agua.`
+  // Los nombres de mes salen de `MESES`, que es la fuente única y ya está
+  // traducida. Hasta la 2d-27 este archivo tenía su propia copia en minúscula
+  // —`['ene', 'feb', …]`—, y eso es la misma falla que la 2d-26 encontró en el
+  // `toLowerCase()` de la sombra: **el rótulo en minúscula es otra clave**, que
+  // el catálogo no tiene y que en alemán no existe. Cambia dos letras del
+  // castellano impreso —«ene» pasa a «Ene»— y ninguna cifra.
+  const nombres = meses_cortos.map(i => MESES[i] ?? '').filter(Boolean);
+  const lectura: Aviso = !limita
+    ? { clave: AVISOS.noLimita, datos: { min: min.toFixed(1) } }
     : meses_cortos.length >= 5
-      ? `Cinco meses o más por debajo de las 10 h de luz (${nombres}). Es medio año en que lo sembrado se conserva pero no engorda: la huerta de invierno se planta en otoño, con la planta ya hecha.`
-      : `Luz corta en ${nombres}: menos de 10 h de día. La temperatura de esos meses puede engañar —da para sembrar y la planta no crece—, así que la ventana real arranca cuando vuelve la luz.`;
+      ? { clave: AVISOS.medioAnio, rotulos: { meses: nombres } }
+      : { clave: AVISOS.algunos,   rotulos: { meses: nombres } };
 
   return { por_mes, meses_cortos, min, max, limita, lectura };
 }

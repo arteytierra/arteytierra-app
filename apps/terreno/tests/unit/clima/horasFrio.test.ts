@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeParrafo } from '@/lib/aviso';
 import { calcularHorasFrio, UMBRAL_FRIO_C } from '@/lib/horasFrio';
 import { cultivosDeFicha, CULTIVOS_KC, FAMILIAS } from '@/lib/calendario';
 import { ESPECIES_POR_ID, evaluarEspecie } from '@/lib/especies';
@@ -94,8 +95,8 @@ describe('el frío decide sobre el frutal caduco', () => {
     const ev = evaluarEspecie(manzano, subtropical);
 
     expect(ev.viable).toBe(false);
-    expect(ev.razon).toMatch(/tibio/);
-    expect(ev.razon).toMatch(/horas de frío/);
+    expect(textoDeParrafo(ev.razon)).toMatch(/tibio/);
+    expect(textoDeParrafo(ev.razon)).toMatch(/horas de frío/);
   });
 
   it('el mismo manzano sí va donde el invierno enfría', () => {
@@ -127,8 +128,8 @@ describe('el balance hídrico sigue a la ecorregión', () => {
       expect(r.lista).toBe(CULTIVOS_KC);
       expect(r.origen).toBe('generica');
       // Lo que faltaba hasta el 22/11/2026: la caída era silenciosa.
-      expect(r.aviso).toMatch(/no son los de tu ecorregión/);
-      expect(r.aviso).toMatch(/todavía no tiene su lista de cultivos curada/);
+      expect(textoDeParrafo(r.aviso)).toMatch(/no son los de tu ecorregión/);
+      expect(textoDeParrafo(r.aviso)).toMatch(/todavía no tiene su lista de cultivos curada/);
     }
   });
 
@@ -139,7 +140,7 @@ describe('el balance hídrico sigue a la ecorregión', () => {
     // Y ya no ofrece soja en un cafetal.
     expect(r.lista.some(c => c.id === 'soja')).toBe(false);
     expect(r.origen).toBe('ficha');
-    expect(r.aviso).toBeNull();
+    expect(r.aviso).toEqual([]);
   });
 
   it('un id que no existe en el catálogo no rompe la lista', () => {
@@ -165,9 +166,9 @@ describe('el balance hídrico sigue a la ecorregión', () => {
     });
     expect(r.lista).toBe(CULTIVOS_KC);
     expect(r.origen).toBe('generica');
-    expect(r.aviso).toMatch(/el uso agrícola no es la pregunta/);
-    expect(r.aviso).toMatch(/planicie de marea/);
-    expect(r.aviso).not.toMatch(/todavía/);
+    expect(textoDeParrafo(r.aviso)).toMatch(/el uso agrícola no es la pregunta/);
+    expect(textoDeParrafo(r.aviso)).toMatch(/planicie de marea/);
+    expect(textoDeParrafo(r.aviso)).not.toMatch(/todavía/);
   });
 
   it('y la que tiene otro uso documentado lo nombra en vez de hablar de cultivos', () => {
@@ -176,16 +177,16 @@ describe('el balance hídrico sigue a la ecorregión', () => {
       detalle: 'El 58 % de lo relevado son 44 estaciones ganaderas.',
       uso: 'pastoril extensivo',
     });
-    expect(r.aviso).toMatch(/pastoril extensivo/);
-    expect(r.aviso).toMatch(/no la agricultura de cultivos/);
-    expect(r.aviso).not.toMatch(/todavía/);
+    expect(textoDeParrafo(r.aviso)).toMatch(/pastoril extensivo/);
+    expect(textoDeParrafo(r.aviso)).toMatch(/no la agricultura de cultivos/);
+    expect(textoDeParrafo(r.aviso)).not.toMatch(/todavía/);
   });
 
   it('el motivo sin_curar sí mantiene el aviso original: ahí falta y nada más', () => {
     const r = cultivosDeFicha(undefined, {
       motivo: 'sin_curar', detalle: 'Hay agricultura plena y falta la lista.', uso: null,
     });
-    expect(r.aviso).toMatch(/todavía no tiene su lista de cultivos curada/);
+    expect(textoDeParrafo(r.aviso)).toMatch(/todavía no tiene su lista de cultivos curada/);
   });
 });
 

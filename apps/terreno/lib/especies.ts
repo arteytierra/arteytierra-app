@@ -23,12 +23,72 @@
  * Los números son de rango agronómico publicado y sirven para ordenar y
  * descartar, no para programar una siembra: eso se hace con el criterio local.
  */
+import type { Aviso } from './aviso';
 import type { SinCultivos } from './biomaTipos';
 import type { MesDato } from './clima';
 import { MESES } from './clima';
 import { calcularHorasFrio } from './horasFrio';
 
 const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
+
+/**
+ * Lo que este módulo tiene que decir, una oración por línea.
+ *
+ * Hasta la 2d-27 el veredicto de cada especie salía armado adentro de los
+ * `return` —«El invierno es demasiado duro: 2 °C de mínima media contra 4 °C que
+ * tolera.»—, con los números pegados con plantillas de JavaScript. Una oración
+ * así no se puede traducir: no hay clave estable que buscar en el catálogo.
+ * Ahora el motor devuelve **qué plantilla y con qué valores**, y la pantalla la
+ * cierra con `traducirAviso`. Ver `lib/aviso.ts`.
+ *
+ * Dos cosas que la conversión hizo explícitas y antes estaban escondidas:
+ *
+ * 1. **El singular y el plural son del idioma.** El paréntesis de la ventana
+ *    decía `${n} ${n === 1 ? 'mes' : 'meses'}`, o sea una decisión de idioma
+ *    tomada adentro de un motor puro. Son dos plantillas, y qué forma le toca a
+ *    cada número lo decide cada idioma en su catálogo.
+ * 2. **El veredicto del anual son dos oraciones, no una partida.** «Se siembra
+ *    de Oct en adelante (3 meses de ventana).» y «Cierra el ciclo en unos 4
+ *    meses con la lluvia sola.» son enteras cada una, con sujeto y punto, así
+ *    que se pueden traducir solas: por eso `razon` es un arreglo que el borde
+ *    une con `UNION_DE_ORACIONES`, y no una concatenación.
+ */
+const AVISOS = {
+  faltanDatos:    'Faltan datos de clima para evaluarla.',
+  inviernoDuro:   'El invierno es demasiado duro: {min} °C de mínima media contra {letal} °C que tolera.',
+  sinCalor:       'Sobrevive el invierno pero no junta calor para producir: {gdd} grados-día al año contra {pide} que pide.',
+  inviernoTibio:  'El invierno es demasiado tibio para que despierte: {horas} horas de frío contra {pide} que pide la variedad común. Vive, pero no cuaja.',
+  frioJusto:      'Justo en el límite de frío: {horas} horas contra {pide} de la variedad común. Va, pero eligiendo variedad de bajo requerimiento.',
+  perenneRiego:   'Pasa el invierno y junta el calor. Faltan unos {mm} mm al año que hay que reponer con riego o cosecha de agua.',
+  perenneLluvia:  'Pasa el invierno, junta el calor y la lluvia alcanza sin riego.',
+  niUnMes:        'No hay ningún mes en que la planta sobreviva a la mínima.',
+  ventanaCorta:   'La ventana sin frío no le alcanza: junta {gdd} grados-día y su ciclo pide {pide}.',
+  todoElAnio:     'Se puede sembrar en cualquier mes del año.',
+  desdeUnMes:     'Se siembra de {mes} en adelante (1 mes de ventana).',
+  desdeVarios:    'Se siembra de {mes} en adelante ({n} meses de ventana).',
+  cierraConRiego: 'Cierra el ciclo en unos {meses} meses y pide unos {mm} mm de riego.',
+  cierraSinRiego: 'Cierra el ciclo en unos {meses} meses con la lluvia sola.',
+  // El aviso de la caída al catálogo climático. `{uso}` y `{detalle}` los
+  // escribe la ficha del ecosistema: viajan como rótulos, que es lo que
+  // corresponde, y todavía salen en castellano porque la prosa de las fichas
+  // es la fase 4.
+  sinCurar:       'La ecorregión todavía no tiene su lista de cultivos curada: estas especies salen del catálogo por clase climática, que es más grueso. Verificá con quien cultive en tu zona.',
+  otroUso:        'En esta ecorregión el sistema productivo documentado es {uso}, no la agricultura de cultivos.',
+  noCorresponde:  'En esta ecorregión el uso agrícola no es la pregunta, y por eso la ficha no lleva lista de cultivos.',
+  colaDelClima:   '{detalle} Lo que sigue sale del catálogo por clase climática —el clima solo— y se muestra porque el borde de un polígono no es el borde de un sistema productivo: si tu predio está en el sector que sí se trabaja, acá tenés de dónde arrancar.',
+} as const;
+
+/** Las dieciocho, para que el test del idioma recorra todas las ramas. */
+export const AVISOS_ESPECIES: readonly string[] = Object.values(AVISOS);
+
+/**
+ * Lo que se imprime cuando la ficha declara otro uso y no lo nombra.
+ *
+ * Es una palabra en minúscula, así que para el filtro de prosa del guardia de
+ * `tests/unit/estetica/textos.test.ts` es indistinguible de un `id` y nadie la
+ * pediría en el catálogo. La nombra el test del idioma de esta rebanada.
+ */
+export const USO_SIN_NOMBRE = 'otro';
 
 /**
  * Qué función cumple la especie dentro del sistema, no qué es botánicamente.
@@ -848,8 +908,11 @@ export interface EvaluacionEspecie {
   duracion_meses: number;
   /** Agua de riego que haría falta sobre la lluvia, en mm del ciclo. */
   riego_mm: number;
-  /** Por qué sí o por qué no, en una línea. Es lo que se muestra. */
-  razon: string;
+  /**
+   * Por qué sí o por qué no. Son plantillas más valores y la pantalla las
+   * cierra: una o dos oraciones enteras, nunca una partida. Ver `AVISOS`.
+   */
+  razon: Aviso[];
 }
 
 /**
@@ -864,7 +927,7 @@ export interface EvaluacionEspecie {
 export function evaluarEspecie(esp: Especie, meses: MesDato[]): EvaluacionEspecie {
   if (meses.length < 12) {
     return { especie: esp, siembra: [], viable: false, duracion_meses: 0, riego_mm: 0,
-      razon: 'Faltan datos de clima para evaluarla.' };
+      razon: [{ clave: AVISOS.faltanDatos }] };
   }
 
   const deficitMes = (m: MesDato) => Math.max(0, m.etp_mm * esp.kc - m.precip_mm);
@@ -877,11 +940,13 @@ export function evaluarEspecie(esp: Especie, meses: MesDato[]): EvaluacionEspeci
 
     if (masFrio.tmin_c < esp.tmin_letal_c) {
       return { especie: esp, siembra: [], viable: false, duracion_meses: 0, riego_mm: deficit,
-        razon: `El invierno es demasiado duro: ${masFrio.tmin_c.toFixed(0)} °C de mínima media contra ${esp.tmin_letal_c} °C que tolera.` };
+        razon: [{ clave: AVISOS.inviernoDuro, datos: {
+          min: masFrio.tmin_c.toFixed(0), letal: esp.tmin_letal_c } }] };
     }
     if (esp.gdd_ciclo > 0 && gddAnual < esp.gdd_ciclo) {
       return { especie: esp, siembra: [], viable: false, duracion_meses: 0, riego_mm: deficit,
-        razon: `Sobrevive el invierno pero no junta calor para producir: ${Math.round(gddAnual)} grados-día al año contra ${esp.gdd_ciclo} que pide.` };
+        razon: [{ clave: AVISOS.sinCalor, datos: {
+          gdd: Math.round(gddAnual), pide: esp.gdd_ciclo } }] };
     }
 
     // La tercera forma de fallar, y la que faltaba: el caduco que pasa el
@@ -894,17 +959,19 @@ export function evaluarEspecie(esp: Especie, meses: MesDato[]): EvaluacionEspeci
         const holgado = frio.total >= esp.horas_frio * 0.8;
         if (!holgado) {
           return { especie: esp, siembra: [], viable: false, duracion_meses: 0, riego_mm: deficit,
-            razon: `El invierno es demasiado tibio para que despierte: ${frio.total} horas de frío contra ${esp.horas_frio} que pide la variedad común. Vive, pero no cuaja.` };
+            razon: [{ clave: AVISOS.inviernoTibio, datos: {
+              horas: frio.total, pide: esp.horas_frio } }] };
         }
         return { especie: esp, siembra: [], viable: true, duracion_meses: 0, riego_mm: deficit,
-          razon: `Justo en el límite de frío: ${frio.total} horas contra ${esp.horas_frio} de la variedad común. Va, pero eligiendo variedad de bajo requerimiento.` };
+          razon: [{ clave: AVISOS.frioJusto, datos: {
+            horas: frio.total, pide: esp.horas_frio } }] };
       }
     }
 
     return { especie: esp, siembra: [], viable: true, duracion_meses: 0, riego_mm: deficit,
-      razon: deficit > 0
-        ? `Pasa el invierno y junta el calor. Faltan unos ${deficit} mm al año que hay que reponer con riego o cosecha de agua.`
-        : 'Pasa el invierno, junta el calor y la lluvia alcanza sin riego.' };
+      razon: [deficit > 0
+        ? { clave: AVISOS.perenneRiego, datos: { mm: deficit } }
+        : { clave: AVISOS.perenneLluvia }] };
   }
 
   // ── Anuales: buscar de qué meses se puede arrancar y cerrar ──────────────
@@ -932,20 +999,26 @@ export function evaluarEspecie(esp: Especie, meses: MesDato[]): EvaluacionEspeci
     const gddLibre = meses.reduce((a, m, i) =>
       m.tmin_c < esp.tmin_letal_c ? a : a + Math.max(0, m.tmean_c - esp.tbase_c) * (DIAS_MES[i] ?? 30), 0);
     return { especie: esp, siembra: [], viable: false, duracion_meses: 0, riego_mm: 0,
-      razon: gddLibre === 0
-        ? 'No hay ningún mes en que la planta sobreviva a la mínima.'
-        : `La ventana sin frío no le alcanza: junta ${Math.round(gddLibre)} grados-día y su ciclo pide ${esp.gdd_ciclo}.` };
+      razon: [gddLibre === 0
+        ? { clave: AVISOS.niUnMes }
+        : { clave: AVISOS.ventanaCorta, datos: {
+            gdd: Math.round(gddLibre), pide: esp.gdd_ciclo } }] };
   }
 
   const nombres = siembra.map(i => MESES[i] ?? '').filter(Boolean);
-  const ventana = nombres.length >= 11
-    ? 'Se puede sembrar en cualquier mes del año.'
-    : `Se siembra de ${nombres[0]} en adelante (${nombres.length} ${nombres.length === 1 ? 'mes' : 'meses'} de ventana).`;
+  const ventana: Aviso = nombres.length >= 11
+    ? { clave: AVISOS.todoElAnio }
+    : nombres.length === 1
+      ? { clave: AVISOS.desdeUnMes, rotulos: { mes: nombres[0] ?? '' } }
+      : { clave: AVISOS.desdeVarios,
+          rotulos: { mes: nombres[0] ?? '' }, datos: { n: nombres.length } };
 
   return {
     especie: esp, siembra, viable: true,
     duracion_meses: mejorDuracion, riego_mm: mejorRiego,
-    razon: `${ventana} Cierra el ciclo en unos ${mejorDuracion} meses${mejorRiego > 0 ? ` y pide unos ${mejorRiego} mm de riego` : ' con la lluvia sola'}.`,
+    razon: [ventana, mejorRiego > 0
+      ? { clave: AVISOS.cierraConRiego, datos: { meses: mejorDuracion, mm: mejorRiego } }
+      : { clave: AVISOS.cierraSinRiego, datos: { meses: mejorDuracion } }],
   };
 }
 
@@ -968,7 +1041,8 @@ export interface BloqueEcorregion {
   /** Agrupadas por rol, ya ordenadas, para armar el diseño de un vistazo. */
   porRol: Array<{ rol: RolEspecie; especies: EvaluacionEspecie[] }>;
   viables: number;
-  aviso: string | null;
+  /** Plantillas más valores; vacío cuando mandó la ficha. Ver `AVISOS`. */
+  aviso: Aviso[];
   /**
    * Especies que la ficha **no** nombra y que el clima del predio sí banca.
    *
@@ -1060,14 +1134,17 @@ export function bloqueEcorregion(
   // El aviso de la caída al clima, que es distinto según por qué se cayó. El
   // texto de `sin_curar` es el original y sigue siendo el correcto para ese
   // caso: ahí sí hay a quién preguntarle.
-  const avisoDeLaCaida = (): string => {
+  const avisoDeLaCaida = (): Aviso[] => {
     if (!sinCultivos || sinCultivos.motivo === 'sin_curar') {
-      return 'La ecorregión todavía no tiene su lista de cultivos curada: estas especies salen del catálogo por clase climática, que es más grueso. Verificá con quien cultive en tu zona.';
+      return [{ clave: AVISOS.sinCurar }];
     }
-    const cabeza = sinCultivos.motivo === 'otro_uso'
-      ? `En esta ecorregión el sistema productivo documentado es ${sinCultivos.uso ?? 'otro'}, no la agricultura de cultivos.`
-      : 'En esta ecorregión el uso agrícola no es la pregunta, y por eso la ficha no lleva lista de cultivos.';
-    return `${cabeza} ${sinCultivos.detalle} Lo que sigue sale del catálogo por clase climática —el clima solo— y se muestra porque el borde de un polígono no es el borde de un sistema productivo: si tu predio está en el sector que sí se trabaja, acá tenés de dónde arrancar.`;
+    const cabeza: Aviso = sinCultivos.motivo === 'otro_uso'
+      ? { clave: AVISOS.otroUso,
+          rotulos: { uso: sinCultivos.uso ?? USO_SIN_NOMBRE } }
+      : { clave: AVISOS.noCorresponde };
+    return [cabeza, {
+      clave: AVISOS.colaDelClima, rotulos: { detalle: sinCultivos.detalle },
+    }];
   };
 
   const origen: BloqueEcorregion['origen'] = deFicha.length
@@ -1079,6 +1156,6 @@ export function bloqueEcorregion(
   return {
     origen,
     evaluadas, porRol, viables, tambienPorClima,
-    aviso: deFicha.length ? null : avisoDeLaCaida(),
+    aviso: deFicha.length ? [] : avisoDeLaCaida(),
   };
 }

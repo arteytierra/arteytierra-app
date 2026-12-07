@@ -5093,4 +5093,206 @@ export const pt: Catalogo = {
   'norte-sur': 'norte-sul',
   'este-oeste': 'leste-oeste',
 
+  // ─── 2d-27 · El calendario agroclimático: la pantalla y sus cuatro motores ──
+  //
+  // Vocabulario de huerta y de vivero de Brasil, que es donde más se separa
+  // del castellano rioplatense: la papa es `batata` y la batata es
+  // `batata-doce`, así que traducir «batata» por «batata» cambiaría el
+  // cultivo; el poroto es `feijão`, el zapallo `abóbora`, la frutilla
+  // `morango`, el arándano `mirtilo`, la piña `abacaxi`, la papaya `mamão`,
+  // el mijo `milheto` y el caupí `feijão-caupi`. El plátano de freír es
+  // `banana-da-terra` y no `plátano`, que en portugués es un árbol de vereda.
+  //
+  // Y el árbol frutal lleva su nombre propio: el manzano es `macieira`, el
+  // cerezo `cerejeira`, el durazno `pessegueiro`, la higuera `figueira`, el
+  // granado `romãzeira`, la vid `videira`, el avellano `aveleira`, el
+  // pistacho `pistacheira` y el pecán `nogueira-pecã`. «Cuajar» es
+  // `frutificar`.
+
+  // Las trece familias vegetales y sus ejemplos.
+  'Hortalizas de hoja': 'Hortaliças de folha',
+  'lechuga, espinaca, acelga, rúcula': 'alface, espinafre, acelga, rúcula',
+  'Crucíferas': 'Crucíferas',
+  'brócoli, repollo, coliflor, kale': 'brócolis, repolho, couve-flor, couve',
+  'Solanáceas': 'Solanáceas',
+  'tomate, pimiento, berenjena': 'tomate, pimentão, berinjela',
+  'Cucurbitáceas': 'Cucurbitáceas',
+  'zapallo, pepino, sandía, melón': 'abóbora, pepino, melancia, melão',
+  'Leguminosas': 'Leguminosas',
+  'poroto, arveja, haba, soja': 'feijão, ervilha, fava, soja',
+  'Raíces y tubérculos': 'Raízes e tubérculos',
+  'zanahoria, remolacha, ajo, papa': 'cenoura, beterraba, alho, batata',
+  'Aromáticas y medicinales': 'Aromáticas e medicinais',
+  'albahaca, perejil, cilantro, orégano': 'manjericão, salsa, coentro, orégano',
+  'Cereales / gramíneas': 'Cereais / gramíneas',
+  'maíz, trigo, avena, sorgo': 'milho, trigo, aveia, sorgo',
+  'Frutales menores': 'Frutíferas menores',
+  'frutilla, frambuesa, arándano, higo': 'morango, framboesa, mirtilo, figo',
+  'Raíces tropicales': 'Raízes tropicais',
+  'mandioca, batata, taro, ñame': 'mandioca, batata-doce, taro, inhame',
+  'Musáceas': 'Musáceas',
+  'banano, plátano': 'banana, banana-da-terra',
+  'Frutales tropicales': 'Frutíferas tropicais',
+  'papaya, piña, mango, maracuyá': 'mamão, abacaxi, manga, maracujá',
+  'Granos de clima cálido': 'Grãos de clima quente',
+  'arroz, sorgo, mijo, caupí': 'arroz, sorgo, milheto, feijão-caupi',
+
+  // Los diez cultivos de la lista genérica, con su Kc.
+  'Huerta mixta': 'Horta mista',
+  'Tomate': 'Tomate',
+  'Maíz': 'Milho',
+  'Alfalfa': 'Alfafa',
+  'Papa': 'Batata',
+  'Zapallo/Cucurb.': 'Abóbora/Cucurb.',
+  'Soja': 'Soja',
+  'Pasturas': 'Pastagens',
+  'Olivo': 'Oliveira',
+  'Girasol': 'Girassol',
+
+  // Las cuatro bandas de frío invernal y qué se planta con cada una.
+  'Sin frío invernal útil': 'Sem frio invernal útil',
+  'Frío bajo': 'Frio baixo',
+  'Frío medio': 'Frio médio',
+  'Frío alto': 'Frio alto',
+  'Acá el frutal de hoja caduca no cuaja. La fruta viene de perennes de clima cálido, no de manzano ni de cerezo.':
+    'Aqui a frutífera de folha caduca não frutifica. A fruta vem de perenes de clima quente, não de macieira nem de cerejeira.',
+  'Alcanza para higuera, granado y vid, y para las variedades de bajo requerimiento de durazno y almendro. Manzano y cerezo de variedad común no van a cuajar parejo.':
+    'Dá para figueira, romãzeira e videira, e para as variedades de baixa exigência de pessegueiro e amendoeira. Macieira e cerejeira de variedade comum não vão frutificar parelho.',
+  'Entra casi todo el carozo y el pecán. Manzano, cerezo y avellano piden variedades elegidas por requerimiento, no cualquiera.':
+    'Entra quase toda a fruta de caroço e a nogueira-pecã. Macieira, cerejeira e aveleira pedem variedades escolhidas por exigência de frio, não qualquer uma.',
+  'Frío de sobra para todo el caduco, incluido manzano, cerezo, avellano y pistacho. Acá el límite lo pone la helada tardía sobre la flor, no el frío del invierno.':
+    'Frio de sobra para toda a caduca, inclusive macieira, cerejeira, aveleira e pistacheira. Aqui o limite é a geada tardia sobre a flor, não o frio do inverno.',
+
+  // Las tres lecturas del fotoperiodo. La lista de meses entra como rótulos
+  // sueltos y se une del lado del idioma: ver `lib/aviso.ts`.
+  'El día nunca baja de {min} h: acá la luz no manda, mandan la temperatura y el agua.':
+    'O dia nunca cai abaixo de {min} h: aqui a luz não manda, mandam a temperatura e a água.',
+  'Cinco meses o más por debajo de las 10 h de luz ({meses}). Es medio año en que lo sembrado se conserva pero no engorda: la huerta de invierno se planta en otoño, con la planta ya hecha.':
+    'Cinco meses ou mais abaixo das 10 h de luz ({meses}). É meio ano em que o que está semeado se conserva mas não engorda: a horta de inverno se planta no outono, com a planta já feita.',
+  'Luz corta en {meses}: menos de 10 h de día. La temperatura de esos meses puede engañar —da para sembrar y la planta no crece—, así que la ventana real arranca cuando vuelve la luz.':
+    'Luz curta em {meses}: menos de 10 h de dia. A temperatura desses meses pode enganar —dá para semear e a planta não cresce—, então a janela real começa quando a luz volta.',
+
+  // El veredicto de cada especie contra el clima del predio. Las dos últimas
+  // formas se unen en un párrafo de dos oraciones enteras.
+  'Faltan datos de clima para evaluarla.': 'Faltam dados de clima para avaliá-la.',
+  'El invierno es demasiado duro: {min} °C de mínima media contra {letal} °C que tolera.':
+    'O inverno é duro demais: {min} °C de mínima média contra {letal} °C que tolera.',
+  'Sobrevive el invierno pero no junta calor para producir: {gdd} grados-día al año contra {pide} que pide.':
+    'Sobrevive ao inverno mas não junta calor para produzir: {gdd} graus-dia ao ano contra {pide} que pede.',
+  'El invierno es demasiado tibio para que despierte: {horas} horas de frío contra {pide} que pide la variedad común. Vive, pero no cuaja.':
+    'O inverno é morno demais para que ela desperte: {horas} horas de frio contra {pide} que pede a variedade comum. Vive, mas não frutifica.',
+  'Justo en el límite de frío: {horas} horas contra {pide} de la variedad común. Va, pero eligiendo variedad de bajo requerimiento.':
+    'Justo no limite de frio: {horas} horas contra {pide} da variedade comum. Vai, mas escolhendo variedade de baixa exigência.',
+  'Pasa el invierno y junta el calor. Faltan unos {mm} mm al año que hay que reponer con riego o cosecha de agua.':
+    'Passa o inverno e junta o calor. Faltam uns {mm} mm ao ano que é preciso repor com irrigação ou colheita de água.',
+  'Pasa el invierno, junta el calor y la lluvia alcanza sin riego.':
+    'Passa o inverno, junta o calor e a chuva basta sem irrigação.',
+  'No hay ningún mes en que la planta sobreviva a la mínima.':
+    'Não há nenhum mês em que a planta sobreviva à mínima.',
+  'La ventana sin frío no le alcanza: junta {gdd} grados-día y su ciclo pide {pide}.':
+    'A janela sem frio não basta: junta {gdd} graus-dia e seu ciclo pede {pide}.',
+  'Se puede sembrar en cualquier mes del año.': 'Pode-se semear em qualquer mês do ano.',
+  'Se siembra de {mes} en adelante (1 mes de ventana).':
+    'Semeia-se de {mes} em diante (1 mês de janela).',
+  'Se siembra de {mes} en adelante ({n} meses de ventana).':
+    'Semeia-se de {mes} em diante ({n} meses de janela).',
+  'Cierra el ciclo en unos {meses} meses y pide unos {mm} mm de riego.':
+    'Fecha o ciclo em uns {meses} meses e pede uns {mm} mm de irrigação.',
+  'Cierra el ciclo en unos {meses} meses con la lluvia sola.':
+    'Fecha o ciclo em uns {meses} meses com a chuva sozinha.',
+
+  // La caída al catálogo por clase climática, con sus tres motivos. `{uso}` y
+  // `{detalle}` los escribe la ficha del ecosistema y todavía salen en
+  // castellano: la prosa de las fichas es la fase 4.
+  'La ecorregión todavía no tiene su lista de cultivos curada: estas especies salen del catálogo por clase climática, que es más grueso. Verificá con quien cultive en tu zona.':
+    'A ecorregião ainda não tem sua lista de cultivos curada: estas espécies saem do catálogo por classe climática, que é mais grosso. Confira com quem cultiva na sua região.',
+  'En esta ecorregión el sistema productivo documentado es {uso}, no la agricultura de cultivos.':
+    'Nesta ecorregião o sistema produtivo documentado é {uso}, não a agricultura de cultivos.',
+  'En esta ecorregión el uso agrícola no es la pregunta, y por eso la ficha no lleva lista de cultivos.':
+    'Nesta ecorregião o uso agrícola não é a pergunta, e por isso a ficha não traz lista de cultivos.',
+  '{detalle} Lo que sigue sale del catálogo por clase climática —el clima solo— y se muestra porque el borde de un polígono no es el borde de un sistema productivo: si tu predio está en el sector que sí se trabaja, acá tenés de dónde arrancar.':
+    '{detalle} O que segue sai do catálogo por classe climática —o clima sozinho— e aparece porque a borda de um polígono não é a borda de um sistema produtivo: se a sua propriedade está no setor que de fato se trabalha, aqui você tem de onde começar.',
+  'Estos diez cultivos no son los de tu ecorregión: son la lista genérica de acequia —soja, girasol, olivo, alfalfa y otros del Cono Sur— y el Kc con que se calcula el balance es el de esa lista.':
+    'Estes dez cultivos não são os da sua ecorregião: são a lista genérica da acequia —soja, girassol, oliveira, alfafa e outros do Cone Sul— e o Kc com que se calcula o balanço é o dessa lista.',
+  'La ecorregión todavía no tiene su lista de cultivos curada.':
+    'A ecorregião ainda não tem sua lista de cultivos curada.',
+  'En esta ecorregión el sistema productivo documentado es {uso}, no la agricultura de cultivos. {detalle}':
+    'Nesta ecorregião o sistema produtivo documentado é {uso}, não a agricultura de cultivos. {detalle}',
+  'En esta ecorregión el uso agrícola no es la pregunta. {detalle}':
+    'Nesta ecorregião o uso agrícola não é a pergunta. {detalle}',
+
+  // Lo que la ficha dice cuando declara otro uso y no lo nombra. Es una
+  // palabra en minúscula, así que el guardia no puede verla: la nombra
+  // `tests/unit/diseno/calendarioIdioma.test.ts`.
+  'otro': 'outro',
+
+  // Los seis roles de una especie dentro del sistema.
+  'Cultivo principal': 'Cultivo principal',
+  'Sombra': 'Sombra',
+  'Asociado': 'Associado',
+  'Cobertura de suelo': 'Cobertura de solo',
+  'Cerco vivo / cortina': 'Cerca viva / cortina',
+  'Abono verde': 'Adubo verde',
+
+  // La tabla de ventanas de siembra y la leyenda de la franja mensual.
+  'Óptimo': 'Ótimo',
+  'Posible': 'Possível',
+  'No apto': 'Não apto',
+  'Helada': 'Geada',
+  'Lluv.': 'Chuva',
+  'Seco': 'Seco',
+  'Día corto': 'Dia curto',
+
+  // La pantalla.
+  'Identificando la ecorregión: de ahí sale la lista de cultivos del lugar.':
+    'Identificando a ecorregião: é de lá que sai a lista de cultivos do lugar.',
+  'Necesitás cargar los datos climáticos para ver el calendario.':
+    'Você precisa carregar os dados climáticos para ver o calendário.',
+  'Calendario agroclimático': 'Calendário agroclimático',
+  'Sin heladas': 'Sem geadas',
+  '{n} meses': '{n} meses',
+  'heladas todo el año': 'geadas todo o ano',
+  'Meses secos': 'Meses secos',
+  '1 mes con superávit': '1 mês com superávit',
+  '{n} meses con superávit': '{n} meses com superávit',
+  'Mes más cálido': 'Mês mais quente',
+  '{temp}°C media': '{temp}°C média',
+  'Mes más frío': 'Mês mais frio',
+  'Frío invernal': 'Frio invernal',
+  'Horas entre 0 y 7,2 °C acumuladas de {desde} a {hasta}, estimadas desde las medias mensuales. Es el modelo en el que están publicados los requerimientos del frutal caduco, y sirve para comparar y descartar — no reemplaza una medición con registro horario en el predio.':
+    'Horas entre 0 e 7,2 °C acumuladas de {desde} a {hasta}, estimadas a partir das médias mensais. É o modelo em que estão publicadas as exigências da frutífera caduca, e serve para comparar e descartar — não substitui uma medição com registro horário na propriedade.',
+  'Condiciones mensuales': 'Condições mensais',
+  'T: {min}–{max}°C (media {media}°C)': 'T: {min}–{max}°C (média {media}°C)',
+  'Precip: {mm}mm | Balance: {bal}mm': 'Precip: {mm}mm | Balanço: {bal}mm',
+  'Luz: {h} h de día': 'Luz: {h} h de dia',
+  'Ventanas de siembra': 'Janelas de semeadura',
+  'Familia': 'Família',
+  '{familia} en {mes}: {veredicto}': '{familia} em {mes}: {veredicto}',
+  'No se lista 1 familia más: en este clima no tiene ningún mes posible.':
+    'Não se lista 1 família a mais: neste clima ela não tem nenhum mês possível.',
+  'No se listan {n} familias más: en este clima no tienen ningún mes posible.':
+    'Não se listam {n} famílias a mais: neste clima elas não têm nenhum mês possível.',
+  'Los meses de día corto ya están descontados de la tabla: la temperatura sola los daba por buenos.':
+    'Os meses de dia curto já estão descontados da tabela: a temperatura sozinha os dava por bons.',
+  'En esta ecorregión': 'Nesta ecorregião',
+  '{viables} de {total} cierran acá': '{viables} de {total} fecham aqui',
+  'Cada especie se cruza con los doce meses del predio en el orden en que decide cualquiera que planifica: primero si sobrevive a la mínima, después si junta el calor que su ciclo pide, y recién al final cuánta agua falta. Un cultivo que no sobrevive no se salva con riego, así que el agua no decide.':
+    'Cada espécie é cruzada com os doze meses da propriedade na ordem em que decide qualquer um que planeja: primeiro se sobrevive à mínima, depois se junta o calor que seu ciclo pede, e só no fim quanta água falta. Um cultivo que não sobrevive não se salva com irrigação, então a água não decide.',
+  'El clima también permite': 'O clima também permite',
+  'Estas no figuran en la ficha de la ecorregión y el clima del predio las banca. Son una pista, no una recomendación: preguntá en la zona antes de plantar cualquiera de éstas.':
+    'Estas não figuram na ficha da ecorregião e o clima da propriedade as banca. São uma pista, não uma recomendação: pergunte na região antes de plantar qualquer uma delas.',
+  'Grados-día de crecimiento': 'Graus-dia de crescimento',
+  'Base:': 'Base:',
+  'GDD anual: *{gdd}* °C·día': 'GDD anual: *{gdd}* °C·dia',
+  'Balance hídrico por cultivo': 'Balanço hídrico por cultivo',
+  'De dónde salen estos cultivos.': 'De onde saem estes cultivos.',
+  'ETc = ETP × Kc {kc} — *Sin déficit hídrico*': 'ETc = ETP × Kc {kc} — *Sem déficit hídrico*',
+  'ETc = ETP × Kc {kc} — *1 mes con déficit*': 'ETc = ETP × Kc {kc} — *1 mês com déficit*',
+  'ETc = ETP × Kc {kc} — *{n} meses con déficit*': 'ETc = ETP × Kc {kc} — *{n} meses com déficit*',
+  'Kc promedio FAO-56 simplificado. No reemplaza diseño agronómico específico.':
+    'Kc médio FAO-56 simplificado. Não substitui projeto agronômico específico.',
+  'Detalle mensual': 'Detalhe mensal',
+  'Fuente: {fuente}. Temperaturas promedio históricas — orientativas.':
+    'Fonte: {fuente}. Temperaturas médias históricas — orientativas.',
+
 };

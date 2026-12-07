@@ -8,6 +8,7 @@
  * lista nunca quede vacía cuando el clima alcanza para decir algo.
  */
 import { describe, it, expect } from 'vitest';
+import { textoDeParrafo } from '@/lib/aviso';
 import {
   ESPECIES, ESPECIES_POR_ID, ORDEN_ROL, LABEL_ROL,
   especiesDeKoppen, resolverEspecies, evaluarEspecie, bloqueEcorregion,
@@ -75,7 +76,7 @@ describe('evaluarEspecie', () => {
     const cacao = ESPECIES_POR_ID['cacao']!;
     const r = evaluarEspecie(cacao, FRIO);
     expect(r.viable).toBe(false);
-    expect(r.razon).toContain('invierno');
+    expect(textoDeParrafo(r.razon)).toContain('invierno');
   });
 
   it('el mismo perenne sí pasa en el trópico', () => {
@@ -88,7 +89,7 @@ describe('evaluarEspecie', () => {
     const r = evaluarEspecie(ESPECIES_POR_ID['olivo']!, SEMIARIDO);
     expect(r.viable).toBe(true);
     expect(r.riego_mm).toBeGreaterThan(0);
-    expect(r.razon).toContain('riego');
+    expect(textoDeParrafo(r.razon)).toContain('riego');
   });
 
   it('un anual devuelve la ventana de siembra y la duración del ciclo', () => {
@@ -103,13 +104,13 @@ describe('evaluarEspecie', () => {
     // La yuca pide 3400 GDD sobre base 13: en el templado no cierra.
     const r = evaluarEspecie(ESPECIES_POR_ID['yuca']!, TEMPLADO);
     expect(r.viable).toBe(false);
-    expect(r.razon).toMatch(/grados-día|sobreviva/);
+    expect(textoDeParrafo(r.razon)).toMatch(/grados-día|sobreviva/);
   });
 
   it('sin doce meses de datos no inventa un veredicto', () => {
     const r = evaluarEspecie(ESPECIES_POR_ID['cafe']!, TROPICAL.slice(0, 5));
     expect(r.viable).toBe(false);
-    expect(r.razon).toContain('Faltan datos');
+    expect(textoDeParrafo(r.razon)).toContain('Faltan datos');
   });
 });
 
@@ -118,14 +119,14 @@ describe('bloqueEcorregion', () => {
     const b = bloqueEcorregion(TROPICAL, 'Af');
     expect(b).not.toBeNull();
     expect(b!.origen).toBe('koppen');
-    expect(b!.aviso).toContain('curada');
+    expect(textoDeParrafo(b!.aviso)).toContain('curada');
     expect(b!.evaluadas.length).toBeGreaterThan(0);
   });
 
   it('con lista de la ficha la respeta y no avisa nada', () => {
     const b = bloqueEcorregion(TROPICAL, 'Af', ['cafe', 'platano_sombra', 'inga']);
     expect(b!.origen).toBe('ficha');
-    expect(b!.aviso).toBeNull();
+    expect(b!.aviso).toEqual([]);
     expect(b!.evaluadas.map(e => e.especie.id).sort())
       .toEqual(['cafe', 'inga', 'platano_sombra']);
   });

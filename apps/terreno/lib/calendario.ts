@@ -3,10 +3,13 @@
  * Calculado 100% desde datos de NASA POWER (DatosClima).
  * Sin APIs adicionales — completamente offline una vez cargado el clima.
  */
+import type { Aviso } from './aviso';
 import type { DatosClima, MesDato } from './clima';
 import { MESES } from './clima';
 import type { BiomaFicha, SinCultivos } from './biomaTipos';
-import { bloqueEcorregion, resolverEspecies, type BloqueEcorregion } from './especies';
+import {
+  USO_SIN_NOMBRE, bloqueEcorregion, resolverEspecies, type BloqueEcorregion,
+} from './especies';
 import { calcularHorasFrio, type HorasFrio } from './horasFrio';
 
 export {
@@ -24,6 +27,31 @@ export {
 } from './horasFrio';
 
 const DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
+
+/**
+ * Lo que el calendario tiene que decir cuando la lista de cultivos no es la de
+ * la ecorregión. Una oración por línea, y el motor devuelve cuáles y con qué
+ * valores: ver `lib/aviso.ts`.
+ *
+ * El aviso es un **párrafo de dos oraciones enteras** y no una oración partida:
+ * primero por qué se cayó a la genérica, que depende de lo que declare la
+ * ficha, y después qué es la genérica, que es siempre lo mismo. Las dos se
+ * pueden traducir solas, que es la condición para unirlas con
+ * `UNION_DE_ORACIONES`.
+ *
+ * `{uso}` y `{detalle}` los escribe la ficha del ecosistema y viajan como
+ * rótulos, que es lo que corresponde; todavía salen en castellano porque la
+ * prosa de las fichas es la fase 4.
+ */
+const AVISOS = {
+  generica:      'Estos diez cultivos no son los de tu ecorregión: son la lista genérica de acequia —soja, girasol, olivo, alfalfa y otros del Cono Sur— y el Kc con que se calcula el balance es el de esa lista.',
+  sinCurar:      'La ecorregión todavía no tiene su lista de cultivos curada.',
+  otroUso:       'En esta ecorregión el sistema productivo documentado es {uso}, no la agricultura de cultivos. {detalle}',
+  noCorresponde: 'En esta ecorregión el uso agrícola no es la pregunta. {detalle}',
+} as const;
+
+/** Las cuatro, para que el test del idioma recorra todas las ramas. */
+export const AVISOS_CALENDARIO: readonly string[] = Object.values(AVISOS);
 
 // ─── Grados-día de crecimiento (GDD) ─────────────────────────────────────────
 
@@ -90,8 +118,11 @@ export interface CultivosDelPredio {
    * diez del Cono Sur, y entonces el aviso no es null.
    */
   origen: 'ficha' | 'generica';
-  /** Qué hay que leer antes de creerle al balance. Null cuando manda la ficha. */
-  aviso: string | null;
+  /**
+   * Qué hay que leer antes de creerle al balance, en plantillas. Vacío cuando
+   * manda la ficha: ahí no hay nada que advertir.
+   */
+  aviso: Aviso[];
 }
 
 /**
@@ -122,18 +153,22 @@ export function cultivosDeFicha(
         .map(e => ({ id: e.id, nombre: e.nombre, kc: e.kc }))
         .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')),
       origen: 'ficha',
-      aviso: null,
+      aviso: [],
     };
   }
 
-  const generica = 'Estos diez cultivos no son los de tu ecorregión: son la lista genérica de acequia —soja, girasol, olivo, alfalfa y otros del Cono Sur— y el Kc con que se calcula el balance es el de esa lista.';
-  const porque = !sinCultivos || sinCultivos.motivo === 'sin_curar'
-    ? 'La ecorregión todavía no tiene su lista de cultivos curada.'
+  const porque: Aviso = !sinCultivos || sinCultivos.motivo === 'sin_curar'
+    ? { clave: AVISOS.sinCurar }
     : sinCultivos.motivo === 'otro_uso'
-      ? `En esta ecorregión el sistema productivo documentado es ${sinCultivos.uso ?? 'otro'}, no la agricultura de cultivos. ${sinCultivos.detalle}`
-      : `En esta ecorregión el uso agrícola no es la pregunta. ${sinCultivos.detalle}`;
+      ? { clave: AVISOS.otroUso, rotulos: {
+          uso: sinCultivos.uso ?? USO_SIN_NOMBRE, detalle: sinCultivos.detalle } }
+      : { clave: AVISOS.noCorresponde, rotulos: { detalle: sinCultivos.detalle } };
 
-  return { lista: CULTIVOS_KC, origen: 'generica', aviso: `${porque} ${generica}` };
+  return {
+    lista: CULTIVOS_KC,
+    origen: 'generica',
+    aviso: [porque, { clave: AVISOS.generica }],
+  };
 }
 
 export function calcularBalanceCultivo(meses: MesDato[], kc: number): BalanceCultivoMes[] {

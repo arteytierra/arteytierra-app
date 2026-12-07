@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '@/lib/aviso';
 import {
   calcularFotoperiodo, horasLuz, limitarPorLuz,
   LUZ_MINIMA_H, LUZ_NULA_H, aptitudMes, FAMILIAS,
@@ -64,7 +65,7 @@ describe('la luz sólo manda donde el día se acorta', () => {
     const f = calcularFotoperiodo(56.5);
     expect(f.limita).toBe(true);
     expect(f.meses_cortos.length).toBeGreaterThanOrEqual(3);
-    expect(f.lectura).toMatch(/luz/i);
+    expect(textoDeAviso(f.lectura)).toMatch(/luz/i);
   });
 
   it('el umbral es el de Perséfone y el piso está más abajo', () => {
