@@ -41,8 +41,19 @@
  * midió: usa el más desfavorable de los dos medidos y lo dice. Tampoco describe
  * una manguera floja: la medición es sobre manguera en presión de trabajo, que
  * es la que toma su sección.
+ *
+ * ── QUÉ DE ESTE MÓDULO ES IDIOMA (2d-29) ──────────────────────────────────
+ * Las oraciones viven en `AVISOS`, una por línea y con sus marcas `{asi}`: el
+ * motor devuelve la plantilla más los valores y la pantalla la cierra con
+ * `traducirAviso`. La `nota` del coeficiente es un `Aviso` por lo mismo que los
+ * avisos —trae el diámetro adentro de la oración—. Ver `lib/aviso.ts`.
+ *
+ * Lo que no se traduce: las dos `FUENTE_*`, porque una cita traducida deja de
+ * poder buscarse, y el `pulgadas` de cada diámetro, que es la medida con la que
+ * la manguera se pide en la ferretería y se escribe igual en todos lados.
  */
 
+import type { Aviso } from './aviso';
 import {
   perdidaHazenWilliams, velocidad,
   VEL_MAX_NRCS_MS, FRACCION_PRESION_TRABAJO_NRCS, CARGA_MAX_SIN_CLASE_MCA,
@@ -76,6 +87,27 @@ export const PIE_M = 0.3048;
 //     pressure rated, the maximum allowable pressure shall be 25 feet of head».
 //     Es el caso de casi toda manguera de ferretería.
 
+// ─── Las oraciones ────────────────────────────────────────────────────────────
+
+const AVISOS = {
+  // ── La nota del coeficiente: de dónde salió el C que se usó ──
+  interpolado: 'Interpolado entre los dos diámetros medidos en el ensayo.',
+  porDebajo: 'El ensayo midió 76 y 102 mm; {d} mm queda por debajo. Se usa C = {c}, el más desfavorable de los dos medidos, en lugar de extrapolar.',
+  porEncima: 'El ensayo midió 76 y 102 mm; {d} mm queda por encima. Se usa C = {c} para no acreditarle a la manguera una lisura que no se midió.',
+
+  // ── Los dos límites de la norma que la tirada puede pasar ──
+  velocidadSobreElTecho: 'La velocidad es de {v} m/s y la norma de cañerías de riego pone el techo en {tope} m/s (5 pies/s) cuando la línea termina en una canilla, que es el caso de toda manguera. No es por fricción: es por el golpe al cerrar.',
+  sinLargoEquivalente: 'Sin largo equivalente por acoples: la cuenta es sólo fricción del tubo. La norma pide incluir las pérdidas locales de acoples, codos y canillas.',
+  presionNominal: 'Si la manguera no trae presión nominal impresa —el caso habitual—, la norma la limita a {carga} m.c.a. de carga de trabajo; y cuando sí la trae, sólo se puede usar el {pct} % de esa nominal como margen contra el golpe de ariete.',
+
+  // ── El dimensionado ──
+  ningunDiametro: 'Ningún diámetro de la serie llega con esa carga y esa longitud: hay que acortar la tirada, subir la toma o poner una bomba.',
+  conCatalogoAlcanzaba: 'Con el coeficiente de catálogo (C = {c}) habría alcanzado la de {pulgadas}. Con el medido en manguera no alcanza: es el error que hace comprar una manguera chica.',
+} as const;
+
+/** Para el guardia de textos y para el test de idioma de este motor. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
+
 // ─── El coeficiente medido ────────────────────────────────────────────────────
 
 export interface MedicionC { diametro_mm: number; C: number; }
@@ -93,8 +125,10 @@ export interface CoeficienteManguera {
   C:          number;
   /** `true` si el diámetro pedido está entre los dos medidos. */
   en_rango:   boolean;
+  /** La cita del ensayo. No se traduce nunca. */
   fuente:     string;
-  nota:       string;
+  /** De dónde salió este C, en una oración. Trae el diámetro adentro. */
+  nota:       Aviso;
 }
 
 /**
@@ -114,16 +148,19 @@ export function coeficienteManguera(diametro_interior_mm: number): CoeficienteMa
       C: chico.C + t * (grande.C - chico.C),
       en_rango: true,
       fuente: FUENTE_TAJRISHY,
-      nota: 'Interpolado entre los dos diámetros medidos en el ensayo.',
+      nota: { clave: AVISOS.interpolado },
     };
   }
   return {
     C: chico.C,
     en_rango: false,
     fuente: FUENTE_TAJRISHY,
-    nota: diametro_interior_mm < chico.diametro_mm
-      ? `El ensayo midió 76 y 102 mm; ${Math.round(diametro_interior_mm)} mm queda por debajo. Se usa C = ${chico.C}, el más desfavorable de los dos medidos, en lugar de extrapolar.`
-      : `El ensayo midió 76 y 102 mm; ${Math.round(diametro_interior_mm)} mm queda por encima. Se usa C = ${chico.C} para no acreditarle a la manguera una lisura que no se midió.`,
+    nota: {
+      clave: diametro_interior_mm < chico.diametro_mm
+        ? AVISOS.porDebajo
+        : AVISOS.porEncima,
+      datos: { d: Math.round(diametro_interior_mm), c: chico.C },
+    },
   };
 }
 
@@ -154,7 +191,7 @@ export interface PerdidaManguera {
   velocidad_ms:     number;
   /** Largo usado en la cuenta, con los acoples ya sumados como largo equivalente. */
   largo_efectivo_m: number;
-  avisos:           string[];
+  avisos:           Aviso[];
 }
 
 /**
@@ -191,13 +228,16 @@ export function perdidaManguera(p: {
   const perdida_catalogo_m = perdidaHazenWilliams(caudal_m3s, C_CATALOGO_PLASTICO, D_m, largo_efectivo_m);
   const vel = velocidad(caudal_m3s, D_m);
 
-  const avisos: string[] = [];
+  const avisos: Aviso[] = [];
   if (!coeficiente.en_rango) avisos.push(coeficiente.nota);
   if (vel > VEL_MAX_NRCS_MS) {
-    avisos.push(`La velocidad es de ${vel.toFixed(2)} m/s y la norma de cañerías de riego pone el techo en ${VEL_MAX_NRCS_MS.toFixed(2)} m/s (5 pies/s) cuando la línea termina en una canilla, que es el caso de toda manguera. No es por fricción: es por el golpe al cerrar.`);
+    avisos.push({
+      clave: AVISOS.velocidadSobreElTecho,
+      datos: { v: vel.toFixed(2), tope: VEL_MAX_NRCS_MS.toFixed(2) },
+    });
   }
   if (equivalente === 0) {
-    avisos.push('Sin largo equivalente por acoples: la cuenta es sólo fricción del tubo. La norma pide incluir las pérdidas locales de acoples, codos y canillas.');
+    avisos.push({ clave: AVISOS.sinLargoEquivalente });
   }
   return {
     perdida_m, perdida_catalogo_m,
@@ -219,7 +259,7 @@ export interface OpcionManguera {
 export interface ResultadoManguera {
   elegida:  OpcionManguera | null;
   opciones: OpcionManguera[];
-  avisos:   string[];
+  avisos:   Aviso[];
 }
 
 /**
@@ -254,10 +294,10 @@ export function dimensionarManguera(p: {
   }
 
   const elegida = opciones.find(o => o.alcanza) ?? null;
-  const avisos: string[] = [];
+  const avisos: Aviso[] = [];
 
   if (!elegida && opciones.length > 0) {
-    avisos.push('Ningún diámetro de la serie llega con esa carga y esa longitud: hay que acortar la tirada, subir la toma o poner una bomba.');
+    avisos.push({ clave: AVISOS.ningunDiametro });
   }
   if (elegida) {
     const conCatalogo = opciones.find(o =>
@@ -265,11 +305,23 @@ export function dimensionarManguera(p: {
       p.carga_disponible_m - o.perdida.perdida_catalogo_m - desnivel >= minPunta &&
       o.perdida.velocidad_ms <= VEL_MAX_NRCS_MS);
     if (conCatalogo) {
-      avisos.push(`Con el coeficiente de catálogo (C = ${C_CATALOGO_PLASTICO}) habría alcanzado la de ${conCatalogo.diametro.pulgadas}. Con el medido en manguera no alcanza: es el error que hace comprar una manguera chica.`);
+      avisos.push({
+        clave: AVISOS.conCatalogoAlcanzaba,
+        datos: {
+          c: C_CATALOGO_PLASTICO,
+          pulgadas: conCatalogo.diametro.pulgadas,
+        },
+      });
     }
     avisos.push(...elegida.perdida.avisos);
   }
-  avisos.push(`Si la manguera no trae presión nominal impresa —el caso habitual—, la norma la limita a ${CARGA_MAX_SIN_CLASE_MCA.toFixed(1)} m.c.a. de carga de trabajo; y cuando sí la trae, sólo se puede usar el ${Math.round(FRACCION_PRESION_TRABAJO_NRCS * 100)} % de esa nominal como margen contra el golpe de ariete.`);
+  avisos.push({
+    clave: AVISOS.presionNominal,
+    datos: {
+      carga: CARGA_MAX_SIN_CLASE_MCA.toFixed(1),
+      pct: Math.round(FRACCION_PRESION_TRABAJO_NRCS * 100),
+    },
+  });
 
   return { elegida, opciones, avisos };
 }

@@ -56,8 +56,21 @@
  * terreno, y marcar quince ventosas falsas es peor que no marcar ninguna: nadie
  * cree una lista de quince. Está declarado como criterio propio, es un parámetro,
  * y con un DEM de dron se baja.
+ *
+ * ── QUÉ DE ESTE MÓDULO ES IDIOMA (2d-29) ──────────────────────────────────
+ * Nada, y eso es el punto. Las oraciones viven en `AVISOS`, una por línea y
+ * con sus marcas `{asi}`; el motor devuelve la plantilla más los valores y la
+ * pantalla la cierra con `traducirAviso`. El `detalle` de cada ventosa es un
+ * `Aviso` por el mismo motivo que los avisos: trae la prominencia o los grados
+ * adentro de la oración, así que armado no tiene clave que buscar. Ver
+ * `lib/aviso.ts`.
+ *
+ * El `tipo` —CAV, AVR, VR— no se traduce nunca: son las siglas con las que se
+ * compra la válvula, en cualquier idioma. El `motivo` es un identificador y su
+ * rótulo lo pone la pantalla.
  */
 
+import type { Aviso } from './aviso';
 import type { PuntoPerfilElevacion } from './caminos';
 
 export const FUENTE_NRCS_430 =
@@ -90,6 +103,28 @@ export const DELTA_ESCAPE_MCA = Math.round(2 * 0.70307 * 100) / 100;
 /** Y para el rompevacío: «limit the vacuum pressure differential to 5 psi». */
 export const DELTA_VACIO_MCA = Math.round(5 * 0.70307 * 100) / 100;
 
+// ─── Las oraciones ────────────────────────────────────────────────────────────
+
+const AVISOS = {
+  // ── Lo que no se pudo analizar ──
+  perfilCorto: 'El perfil no tiene suficientes puntos para analizar.',
+
+  // ── El detalle de cada ventosa: qué hay que hacer ahí ──
+  detallePuntoAlto: 'Punto alto de {prominencia} m de prominencia. Acá se junta el aire mientras la línea trabaja: va una purga continua.',
+  detalleQuiebre: 'La traza quiebra {grados}° hacia abajo. No es una loma, pero la norma pide ventosa de doble efecto igual: en el llenado el aire se queda acá.',
+  detalleEntrada: 'Entrada de la línea: ventosa de doble efecto para el llenado y para que no se aplaste al vaciarse.',
+  detalleExtremo: 'Extremo de la línea. Si termina en una salida abierta —un bebedero sin válvula— ya ventea y no hace falta.',
+  detalleTramoLargo: 'Tramo largo sin punto alto: la norma pide una ventosa cada {tope} m (2.500 pies) aunque el terreno sea parejo.',
+
+  // ── Los avisos del conjunto ──
+  salidaVentea: 'En el punto alto de {d} m ya hay una salida: la norma no pide ventosa ahí, porque la salida ventea.',
+  lineaLarga: 'La línea mide {largo} m. La norma avisa que en cañerías de más de {tope} m puede hacer falta ventear de más para poder llenarla.',
+  sinPuntoAlto: 'No hay ningún punto alto de más de {prom} m de prominencia en esta traza. Con un DEM de 30 m eso puede ser el terreno o puede ser el dato: si la traza se va a enterrar, conviene bajar el umbral o relevar el perfil con GPS.',
+} as const;
+
+/** Para el guardia de textos y para el test de idioma de este motor. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
+
 // ─── El resultado ─────────────────────────────────────────────────────────────
 
 export type TipoVentosa = 'CAV' | 'AVR' | 'VR';
@@ -106,8 +141,13 @@ export interface PuntoVentosa {
   elevacion_m: number;
   tipo:        TipoVentosa;
   motivo:      MotivoVentosa;
-  /** Qué hay que hacer ahí, en una línea. */
-  detalle:     string;
+  /**
+   * Qué hay que hacer ahí, en una línea.
+   *
+   * Es un `Aviso` y no una cadena: la oración trae la prominencia o los grados
+   * adentro, así que armada no se puede traducir.
+   */
+  detalle:     Aviso;
   /** Prominencia del punto alto (m), cuando el motivo es `punto_alto`. */
   prominencia_m?: number;
   /** Grados que quiebra hacia abajo, cuando el motivo es `quiebre_descendente`. */
@@ -121,7 +161,7 @@ export interface ResultadoVentosas {
   /** Desnivel entre las dos puntas (m); positivo si la línea sube. */
   desnivel_m:    number;
   orificio_cav_mm: readonly [number, number];
-  avisos:        string[];
+  avisos:        Aviso[];
 }
 
 // ─── La detección ─────────────────────────────────────────────────────────────
@@ -186,7 +226,7 @@ export function ventosasEnPerfil(p: {
   tolerancia_salida_m?: number;
 }): ResultadoVentosas {
   const perfil = p.perfil;
-  const avisos: string[] = [];
+  const avisos: Aviso[] = [];
   const puntos: PuntoVentosa[] = [];
   const tol = p.tolerancia_salida_m ?? 20;
   const salidas = p.salidas_m ?? [];
@@ -195,7 +235,7 @@ export function ventosasEnPerfil(p: {
   if (perfil.length < 2) {
     return {
       puntos, largo_m: 0, desnivel_m: 0, orificio_cav_mm: ORIFICIO_CAV_MM,
-      avisos: ['El perfil no tiene suficientes puntos para analizar.'],
+      avisos: [{ clave: AVISOS.perfilCorto }],
     };
   }
 
@@ -210,13 +250,19 @@ export function ventosasEnPerfil(p: {
   for (const { i, prominencia_m } of puntosAltos(perfil, prom_min)) {
     const pt = perfil[i]!;
     if (haySalidaCerca(pt.distancia_m)) {
-      avisos.push(`En el punto alto de ${Math.round(pt.distancia_m)} m ya hay una salida: la norma no pide ventosa ahí, porque la salida ventea.`);
+      avisos.push({
+        clave: AVISOS.salidaVentea,
+        datos: { d: Math.round(pt.distancia_m) },
+      });
       continue;
     }
     puntos.push({
       distancia_m: pt.distancia_m, elevacion_m: pt.elevation,
       tipo: 'CAV', motivo: 'punto_alto', prominencia_m,
-      detalle: `Punto alto de ${prominencia_m.toFixed(1)} m de prominencia. Acá se junta el aire mientras la línea trabaja: va una purga continua.`,
+      detalle: {
+        clave: AVISOS.detallePuntoAlto,
+        datos: { prominencia: prominencia_m.toFixed(1) },
+      },
     });
   }
 
@@ -232,7 +278,10 @@ export function ventosasEnPerfil(p: {
     puntos.push({
       distancia_m: pt.distancia_m, elevacion_m: pt.elevation,
       tipo: 'AVR', motivo: 'quiebre_descendente', quiebre_grados: quiebre,
-      detalle: `La traza quiebra ${quiebre.toFixed(0)}° hacia abajo. No es una loma, pero la norma pide ventosa de doble efecto igual: en el llenado el aire se queda acá.`,
+      detalle: {
+        clave: AVISOS.detalleQuiebre,
+        datos: { grados: quiebre.toFixed(0) },
+      },
     });
   }
 
@@ -240,12 +289,12 @@ export function ventosasEnPerfil(p: {
   puntos.push({
     distancia_m: primero.distancia_m, elevacion_m: primero.elevation,
     tipo: 'AVR', motivo: 'entrada',
-    detalle: 'Entrada de la línea: ventosa de doble efecto para el llenado y para que no se aplaste al vaciarse.',
+    detalle: { clave: AVISOS.detalleEntrada },
   });
   puntos.push({
     distancia_m: ultimo.distancia_m, elevacion_m: ultimo.elevation,
     tipo: 'AVR', motivo: 'extremo',
-    detalle: 'Extremo de la línea. Si termina en una salida abierta —un bebedero sin válvula— ya ventea y no hace falta.',
+    detalle: { clave: AVISOS.detalleExtremo },
   });
 
   puntos.sort((a, b) => a.distancia_m - b.distancia_m);
@@ -264,17 +313,26 @@ export function ventosasEnPerfil(p: {
         distancia_m: d,
         elevacion_m: interpolarCota(perfil, d),
         tipo: 'AVR', motivo: 'tramo_largo',
-        detalle: `Tramo largo sin punto alto: la norma pide una ventosa cada ${Math.round(ESPACIADO_MAX_M)} m (2.500 pies) aunque el terreno sea parejo.`,
+        detalle: {
+          clave: AVISOS.detalleTramoLargo,
+          datos: { tope: Math.round(ESPACIADO_MAX_M) },
+        },
       });
       hueco = sig.distancia_m - d;
     }
   }
 
   if (largo_m > ESPACIADO_MAX_M) {
-    avisos.push(`La línea mide ${Math.round(largo_m)} m. La norma avisa que en cañerías de más de ${Math.round(ESPACIADO_MAX_M)} m puede hacer falta ventear de más para poder llenarla.`);
+    avisos.push({
+      clave: AVISOS.lineaLarga,
+      datos: { largo: Math.round(largo_m), tope: Math.round(ESPACIADO_MAX_M) },
+    });
   }
   if (conTramos.filter(q => q.motivo === 'punto_alto').length === 0 && largo_m > 0) {
-    avisos.push(`No hay ningún punto alto de más de ${prom_min.toFixed(1)} m de prominencia en esta traza. Con un DEM de 30 m eso puede ser el terreno o puede ser el dato: si la traza se va a enterrar, conviene bajar el umbral o relevar el perfil con GPS.`);
+    avisos.push({
+      clave: AVISOS.sinPuntoAlto,
+      datos: { prom: prom_min.toFixed(1) },
+    });
   }
 
   return { puntos: conTramos, largo_m, desnivel_m, orificio_cav_mm: ORIFICIO_CAV_MM, avisos };

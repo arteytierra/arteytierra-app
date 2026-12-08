@@ -2105,9 +2105,97 @@ a **3.345 entradas, 537 kB** (549.853 bytes) y el chunk de cliente que lo lleva
 a **495 kB** (506.871 bytes): +25 kB de catálogo, el salto más grande desde la
 2d-24, y es lógico —son 109 oraciones de oficio, no rótulos de menú—.
 
+#### 2d-29 · La manguera móvil y las trampas de aire · **hecho**
+
+Los dos hijos de la red de servicios que faltaban, y la rebanada entró con
+**los dos motores adentro**: `lib/manguera.ts` y `lib/ventosas.ts` escribían
+oraciones terminadas, así que traducir sólo la pantalla habría dejado la mitad
+de cada bloque en castellano. 306 palabras de cáscara y 39 entradas nuevas.
+
+**Lo que esta rebanada agrega al contrato del `Aviso`: una oración por fila.**
+Hasta acá un motor devolvía avisos del conjunto —cero, uno o varios al final
+del cálculo—. El motor de ventosas devuelve además un `detalle` **por
+ventosa**: una oración por renglón de la tabla, con la prominencia o los
+grados de quiebre adentro («Punto alto de 12,0 m de prominencia…»). Es la
+misma clase de texto y entra por el mismo contrato, y vale decir por qué no
+alcanzaba con dejarlo como cadena: el `detalle` es lo único de la tabla que
+explica **qué hay que hacer ahí**, y armado con el número adentro no tiene
+clave que buscar.
+
+El modo de falla propio también es nuevo, y es el que la cobertura no ve: la
+plantilla puede estar traducida, el número puede estar bien, y el renglón
+decir «Ponto alto de {prominencia} m» igual, porque el dato viaja aparte. Por
+eso el test de idioma de esta rebanada clava el renglón **entero** en
+portugués, con el número puesto.
+
+**El renglón de la tabla no se pega en el JSX.** El renglón es el rótulo del
+motivo —«Punto alto», que es un identificador del motor con tabla aparte— más
+el detalle, separados por un guión. Los dos pedazos se traducen cada uno por
+su lado, así que unirlos es una decisión de idioma y no una de maquetado: va
+por la plantilla `*{motivo}* — {detalle}`, que no tiene ninguna palabra propia
+y está en el catálogo igual. Es el mismo caso que `{categoria}: {nota}` de la
+2d-26, y la regla ya está escrita en `lib/aviso.ts`: un párrafo de oraciones
+enteras se puede unir en el borde; una oración partida, no.
+
+**El vocabulario fue plomería de campo, que es donde un diccionario falla
+distinto que en botánica.** En las especies el error era regional —el ñame y
+el taro se dan vuelta por región de Brasil—; acá el error es de oficio, y la
+palabra plausible existe y significa otra cosa:
+
+- La **tapada** del caño enterrado —el suelo que queda encima— es
+  `recobrimento`. «Tapada» existe en portugués y no es eso. Es la peor del
+  lote porque con ella se pide la zanja.
+- La **canilla** es `torneira`. Un diccionario que vaya por el sonido da
+  «canela», que es la pierna.
+- Los **acoples** son `conexões` y los **codos** son `joelhos`; la
+  **fricción** es `atrito`, no «fricção».
+- La **cañería** es `tubulação` y el **caño** suelto es `cano`. Las dos en la
+  misma rebanada, porque no son la misma cosa: la línea enterrada y el tubo
+  que se compra.
+- El **caudal** es `vazão`, el **bebedero** es `bebedouro` y la **trampa de
+  aire** es un `bolsão de ar`.
+
+Y una que el diccionario acierta y conviene dejar escrito: **`ventosa` se dice
+igual**. En la hidráulica brasileña la válvula de aire es la `válvula
+ventosa`, así que la palabra se queda. Las siglas **CAV** y **AVR** tampoco se
+tocan —son con las que se compra la válvula— y `m.c.a.` se abrevia igual en
+los dos idiomas.
+
+**Una fuente única que apareció de paso.** La pantalla decía «pasar de 150 a
+135»: el 150 salía de `C_CATALOGO_PLASTICO` y el **135 estaba escrito a
+mano**, al lado de la tabla `C_MEDIDO` que lo publica. No cambia ningún número
+impreso —`C_MEDIDO[0].C` es 135— y saca una copia a mano de un valor medido.
+
+**Lo que quedó declarado como dato y no como idioma.** El `pulgadas` de cada
+diámetro («1½"») es la medida con la que la manguera se pide en la ferretería;
+el `tipo` de cada ventosa son las siglas; y las dos citas de fuente viajan
+adentro de una marca, sin traducir. Las tres cosas están dichas en el docblock
+de la pantalla, que es donde alguien va a buscar por qué no están traducidas.
+
+**Trece pruebas nuevas** en `tests/unit/aguas/mangueraVentosasIdioma.test.ts`:
+que ninguna marca de un aviso devuelto se quede sin valor, que los avisos
+declarados y los alcanzables sean el mismo conjunto (8 de la manguera y 9 de
+las ventosas), que los dos detalles salgan en portugués **con su número**, los
+cinco rótulos de motivo —«Entrada» es el único que se escribe igual—, el
+renglón armado por plantilla, el plural de la lista en dos oraciones enteras,
+la cita de la norma palabra por palabra, la tapada que es recobrimiento, las
+cinco palabras de oficio y dos oraciones castellanas carácter por carácter.
+
+Y una trampa del test que vale anotar, porque costó encontrarla: el perfil que
+prueba el quiebre hacia abajo **no puede tener loma**. Si el punto del medio
+es más alto que el anterior es un punto alto, el criterio del punto alto corre
+primero y el del quiebre se saltea para no duplicar la ventosa; con un perfil
+así la plantilla del quiebre no se alcanza nunca y el test pasa sin probarla.
+El perfil correcto baja 0,6° y después baja 20°.
+
+Las cuentas. La cáscara baja a **12.689 palabras en 84 archivos** (−306, el
+archivo entero). El catálogo portugués pasó a **3.384 entradas, 548 kB**
+(560.675 bytes) y el chunk de cliente que lo lleva a **505 kB** (516.700
+bytes): +11 kB.
+
 #### Lo que falta de la fase 2
 
-**12.995 palabras en 85 archivos.** Es el trabajo que hace que prender la
+**12.689 palabras en 84 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -2123,14 +2211,13 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`MangueraVentosasBloque.tsx` 306, `app/arrepentimiento` 295,
-`CoberturaPanel.tsx` 257, `MasterPlanPanel.tsx` 207,
-`ElectrificadorBloque.tsx` 201, `EntornoPanel.tsx` 192,
-`SombrasPanel.tsx` 180 y `AptitudPanel.tsx` 177.
+`app/arrepentimiento` 295, `CoberturaPanel.tsx` 257,
+`MasterPlanPanel.tsx` 207, `ElectrificadorBloque.tsx` 201,
+`EntornoPanel.tsx` 192, `ProyectosPanel.tsx` y `SombrasPanel.tsx` 180 cada
+uno, `AptitudPanel.tsx` 177 y `TopografiaPanel.tsx` 175.
 
-**La próxima es `MangueraVentosasBloque.tsx`:** 306 palabras, el renglón de
-cáscara más grande que queda sin una decisión o la fase 3 adelante —arriba de
-él
+**La próxima es `CoberturaPanel.tsx`:** 257 palabras, el renglón de cáscara
+más grande que queda sin una decisión o la fase 3 adelante —arriba de él
 quedan `InformeView.tsx` 2.902 y `EntregasDePapel.tsx` 537, que son de la fase
 3; `app/api/` 1.205, que espera la decisión del idioma del servidor;
 `app/guia` 908; `app/terminos` 724 y `app/privacidad` 592, que son del
@@ -2158,7 +2245,7 @@ de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 27
 322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18, los 365 en la
 2d-19, los 375 en la 2d-20, los 403 en la 2d-21, los 416 en la 2d-23, los
 467 en la 2d-24, los 475 en la 2d-25, los 497 en la 2d-26, los 512 en la
-2d-27 y los **537 kB** en la 2d-28 (549.853 bytes),
+2d-27, los 537 en la 2d-28 y los **548 kB** en la 2d-29 (560.675 bytes),
 y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
 de toda pantalla traducida, esté la bandera prendida o no. El chunk de
 cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
@@ -2167,11 +2254,11 @@ cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
 **285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17, **327** en la
 2d-18, **335** en la 2d-19, **343** en la 2d-20, **371** en la 2d-21,
 **383** en la 2d-23, **434** en la 2d-24, **441** en la 2d-25, **461** en la
-2d-26, **474** en la 2d-27 y **495 kB** en la 2d-28 (506.871 bytes,
-`chunks/3252-*.js`), y lo baja todo el que abre
+2d-26, **474** en la 2d-27, **495** en la 2d-28 y **505 kB** en la 2d-29
+(516.700 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
 `/mapa`,
 **también quien lee en castellano**. Partirlo por idioma con `import()` era
-«para cuando pase los 100 kB» y ya pasó veintiuna veces.
+«para cuando pase los 100 kB» y ya pasó veintidós veces.
 
 Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
 asincrónica», que era lo que frenaba la decisión: que un componente de

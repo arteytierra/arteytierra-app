@@ -195,7 +195,7 @@
  * La lista de arriba se corta en la 2d-21 a propósito: de ahí en adelante el
  * registro por rebanada vive en `_research/PLAN_IDIOMAS_ACEQUIA.md`, que es
  * donde se lleva la cuenta, y repetirlo acá garantiza que las dos versiones
- * se desincronicen. Al cierre de la 2d-28 faltan **12.995 palabras en 85
+ * se desincronicen. Al cierre de la 2d-29 faltan **12.689 palabras en 84
  * archivos**, que salen en castellano por el fallback de `t()`, sin
  * romperse. (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una

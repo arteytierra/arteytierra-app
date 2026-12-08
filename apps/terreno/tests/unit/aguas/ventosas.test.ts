@@ -13,6 +13,10 @@
  * quince no la cree nadie y entonces no se pone ninguna.
  */
 import { describe, it, expect } from 'vitest';
+// Desde la 2d-29 el motor devuelve plantillas, no oraciones: el castellano
+// sale de interpolar la misma plantilla con los mismos valores, que es lo que
+// hacen estas dos funciones. Ver `lib/aviso.ts`.
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 import {
   ventosasEnPerfil, puntosAltos, interpolarCota,
   ESPACIADO_MAX_M, QUIEBRE_DESCENDENTE_GRADOS, PROMINENCIA_MIN_M,
@@ -101,7 +105,7 @@ describe('ventosasEnPerfil', () => {
     const perfil = perfilDe([[0, 100], [200, 112], [400, 99]]);
     const r = ventosasEnPerfil({ perfil, salidas_m: [205] });
     expect(r.puntos.filter(q => q.motivo === 'punto_alto')).toHaveLength(0);
-    expect(r.avisos.join(' ')).toContain('la salida ventea');
+    expect(textoDeParrafo(r.avisos)).toContain('la salida ventea');
   });
 
   it('marca el quiebre hacia abajo de más de 10° aunque no haya loma', () => {
@@ -160,7 +164,7 @@ describe('ventosasEnPerfil', () => {
 
   it('avisa cuando no encontró ningún punto alto, porque puede ser el dato y no el terreno', () => {
     const r = ventosasEnPerfil({ perfil: plano(900) });
-    expect(r.avisos.join(' ')).toContain('relevar el perfil con GPS');
+    expect(textoDeParrafo(r.avisos)).toContain('relevar el perfil con GPS');
   });
 
   it('informa el largo y el desnivel entre puntas', () => {
@@ -172,13 +176,13 @@ describe('ventosasEnPerfil', () => {
   it('con un perfil de un solo punto no inventa nada', () => {
     const r = ventosasEnPerfil({ perfil: perfilDe([[0, 100]]) });
     expect(r.puntos).toHaveLength(0);
-    expect(r.avisos.join(' ')).toContain('suficientes puntos');
+    expect(textoDeParrafo(r.avisos)).toContain('suficientes puntos');
   });
 
   it('cada ventosa trae un detalle que dice qué hacer ahí', () => {
     const r = ventosasEnPerfil({ perfil: perfilDe([[0, 100], [300, 118], [600, 101], [1800, 99]]) });
     for (const q of r.puntos) {
-      expect(q.detalle.length).toBeGreaterThan(30);
+      expect(textoDeAviso(q.detalle).length).toBeGreaterThan(30);
       expect(['CAV', 'AVR', 'VR']).toContain(q.tipo);
     }
   });

@@ -9,6 +9,8 @@
  * pérdida.
  */
 import { describe, it, expect } from 'vitest';
+// Desde la 2d-29 el motor devuelve plantillas, no oraciones. Ver `lib/aviso.ts`.
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 import {
   coeficienteManguera, perdidaManguera, dimensionarManguera,
   C_MEDIDO, C_CATALOGO_PLASTICO, DIAMETROS_MANGUERA,
@@ -37,7 +39,7 @@ describe('el coeficiente medido', () => {
     const r = coeficienteManguera(25);
     expect(r.C).toBe(135);
     expect(r.en_rango).toBe(false);
-    expect(r.nota).toContain('76 y 102 mm');
+    expect(textoDeAviso(r.nota)).toContain('76 y 102 mm');
   });
 
   it('por encima del rango tampoco le acredita más lisura', () => {
@@ -87,13 +89,13 @@ describe('perdidaManguera', () => {
 
   it('si no se declaran pérdidas locales lo dice, porque la norma pide incluirlas', () => {
     const r = perdidaManguera({ caudal_m3s: Q, diametro_interior_mm: 51, largo_m: 100 })!;
-    expect(r.avisos.join(' ')).toContain('pérdidas locales');
+    expect(textoDeParrafo(r.avisos)).toContain('pérdidas locales');
   });
 
   it('avisa cuando se pasa del techo de velocidad de la norma, y dice por qué', () => {
     const r = perdidaManguera({ caudal_m3s: 0.01, diametro_interior_mm: 25, largo_m: 50 })!;
     expect(r.velocidad_ms).toBeGreaterThan(VEL_MAX_NRCS_MS);
-    expect(r.avisos.join(' ')).toContain('golpe al cerrar');
+    expect(textoDeParrafo(r.avisos)).toContain('golpe al cerrar');
   });
 
   it('sin caudal o sin largo no devuelve nada', () => {
@@ -135,7 +137,7 @@ describe('dimensionarManguera', () => {
     let encontrado = false;
     for (const largo of [120, 150, 180, 200, 240, 300]) {
       const r = dimensionarManguera({ ...caso, largo_m: largo });
-      if (r.avisos.join(' ').includes('habría alcanzado la de')) encontrado = true;
+      if (textoDeParrafo(r.avisos).includes('habría alcanzado la de')) encontrado = true;
     }
     expect(encontrado).toBe(true);
   });
@@ -156,13 +158,13 @@ describe('dimensionarManguera', () => {
   it('si no llega con ningún diámetro, lo dice en vez de devolver el más grande', () => {
     const r = dimensionarManguera({ ...caso, largo_m: 5000, carga_disponible_m: 3 });
     expect(r.elegida).toBeNull();
-    expect(r.avisos.join(' ')).toContain('acortar la tirada');
+    expect(textoDeParrafo(r.avisos)).toContain('acortar la tirada');
   });
 
   it('siempre recuerda el límite de presión de la manguera sin clase', () => {
     const r = dimensionarManguera(caso);
-    expect(r.avisos.join(' ')).toContain('presión nominal impresa');
-    expect(r.avisos.join(' ')).toContain('72 %');
+    expect(textoDeParrafo(r.avisos)).toContain('presión nominal impresa');
+    expect(textoDeParrafo(r.avisos)).toContain('72 %');
   });
 
   it('la serie de diámetros va de media a cuatro pulgadas y está ordenada', () => {

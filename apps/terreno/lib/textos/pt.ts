@@ -5677,4 +5677,95 @@ export const pt: Catalogo = {
   'Trébol de Alejandría (berseem)': 'Trevo-de-alexandria (berseem)',
   'Trébol de invierno bajo riego: cuatro cortes de forraje y nitrógeno antes del cultivo de verano.':
     'Trevo de inverno sob irrigação: quatro cortes de forragem e nitrogênio antes do cultivo de verão.',
+
+  // ─── 2d-29 · La manguera móvil y las trampas de aire ─────────────────
+  //
+  // Los dos hijos de la red de servicios y sus dos motores. El vocabulario es
+  // de plomería de campo, que es donde un diccionario se equivoca:
+  //
+  //   · la cañería es `tubulação` y el caño suelto es `cano`;
+  //   · la canilla es `torneira`, no `canela`;
+  //   · los acoples son `conexões` y los codos son `joelhos`;
+  //   · el bebedero es `bebedouro`;
+  //   · el caudal es `vazão` y la fricción es `atrito`;
+  //   · la tapada —el suelo que queda arriba del caño enterrado— es
+  //     `recobrimento`, que es el término de obra; `tapada` no existe;
+  //   · y la trampa de aire es un `bolsão de ar`.
+  //
+  // `ventosa` se escribe igual y es la palabra correcta: en la hidráulica
+  // brasileña la válvula de aire es la `válvula ventosa`. Las siglas CAV y AVR
+  // tampoco se tocan, y `m.c.a.` se abrevia igual en los dos idiomas.
+
+  // la pantalla: la manguera móvil
+  'Si el tramo final es manguera móvil': 'Se o trecho final for mangueira móvel',
+  'Una manguera no es un caño nuevo de catálogo. El único ensayo publicado que la midió da un coeficiente de rugosidad más desfavorable que el del caño, y la diferencia no es menor: la fórmula va a la potencia 1,852, así que pasar de {catalogo} a {medido} es un *21 % más de pérdida* sobre la misma manguera. Y el error está del lado peligroso: el número de catálogo hace parecer suficiente una manguera que no alcanza.':
+    'Uma mangueira não é um cano novo de catálogo. O único ensaio publicado que a mediu dá um coeficiente de rugosidade mais desfavorável que o do cano, e a diferença não é pequena: a fórmula vai à potência 1,852, então passar de {catalogo} para {medido} é *21 % mais de perda* sobre a mesma mangueira. E o erro está do lado perigoso: o número de catálogo faz parecer suficiente uma mangueira que não chega.',
+  'Largo de la manguera (m)': 'Comprimento da mangueira (m)',
+  '{mm} mm interior': '{mm} mm interno',
+  'Pierde': 'Perde',
+  'con el caño de catálogo daría {m} m': 'com o cano de catálogo daria {m} m',
+  'Queda en la punta': 'Fica na ponta',
+  'a {v} m/s · techo {tope}': 'a {v} m/s · teto {tope}',
+  'Con esa carga y ese largo no llega ningún diámetro de la serie.':
+    'Com essa carga e esse comprimento nenhum diâmetro da série chega.',
+  '{tajrishy}. El ensayo midió 76 y 102 mm: para una manguera más fina acequia usa el más desfavorable de los dos en vez de extrapolar un valor que nadie midió. Los límites de velocidad y de presión de trabajo son de {nrcs}.':
+    '{tajrishy}. O ensaio mediu 76 e 102 mm: para uma mangueira mais fina o acequia usa o mais desfavorável dos dois em vez de extrapolar um valor que ninguém mediu. Os limites de velocidade e de pressão de trabalho são de {nrcs}.',
+
+  // la pantalla: las trampas de aire
+  'Trampas de aire: 1 ventosa sobre esta traza': 'Bolsões de ar: 1 ventosa neste traçado',
+  'Trampas de aire: {n} ventosas sobre esta traza': 'Bolsões de ar: {n} ventosas neste traçado',
+  'Una cañería que sube y baja junta aire en los puntos altos, y una burbuja atrapada estrangula la sección: la línea pierde caudal sin que se rompa nada y sin que haya nada que ver. Es la falla más difícil de encontrar de una red rural, porque el síntoma es «llega menos que antes» y la causa está enterrada en una loma. La norma da tres criterios geométricos y acequia los aplica sobre este perfil.':
+    'Uma tubulação que sobe e desce acumula ar nos pontos altos, e uma bolha presa estrangula a seção: a linha perde vazão sem que nada se rompa e sem que haja nada para ver. É a falha mais difícil de encontrar de uma rede rural, porque o sintoma é «chega menos que antes» e a causa está enterrada numa elevação. A norma dá três critérios geométricos e o acequia os aplica sobre este perfil.',
+  'Prominencia mínima para contar como punto alto (m)':
+    'Proeminência mínima para contar como ponto alto (m)',
+  'Este umbral es de acequia, no de la norma: la norma dice «todos los puntos altos» porque quien la escribió tenía un plano, no un modelo de elevación con ruido. Con un DEM de 30 m, bajarlo mucho marca ventosas que no existen; con un DEM de dron se puede bajar.':
+    'Este limiar é do acequia, não da norma: a norma diz «todos os pontos altos» porque quem a escreveu tinha uma planta, não um modelo de elevação com ruído. Com um DEM de 30 m, baixá-lo muito marca ventosas que não existem; com um DEM de drone pode-se baixar.',
+  '*{motivo}* — {detalle}': '*{motivo}* — {detalle}',
+  '{nrcs}: ventosa en todos los puntos altos; una cada {espaciado} m (2.500 pies) en tramos parejos; y de doble efecto en los quiebres hacia abajo de más de {grados}°. El orificio de purga continua va de {orificioMin} a {orificioMax} mm. *CAV* purga aire con la línea en presión, *AVR* lo saca al llenar y lo deja entrar al vaciar. Si en un punto alto ya hay un bebedero o un hidrante, la salida ventea y la norma no pide ventosa. El perfil es el del terreno: la cañería se supone enterrada a tapada constante.':
+    '{nrcs}: ventosa em todos os pontos altos; uma a cada {espaciado} m (2.500 pés) em trechos uniformes; e de duplo efeito nas quebras para baixo de mais de {grados}°. O orifício de purga contínua vai de {orificioMin} a {orificioMax} mm. *CAV* purga ar com a linha em pressão, *AVR* o tira ao encher e o deixa entrar ao esvaziar. Se num ponto alto já há um bebedouro ou um hidrante, a saída ventila e a norma não pede ventosa. O perfil é o do terreno: supõe-se a tubulação enterrada com recobrimento constante.',
+
+  // los cinco rótulos del motivo
+  'Punto alto': 'Ponto alto',
+  'Quiebre hacia abajo': 'Quebra para baixo',
+  'Tramo largo': 'Trecho longo',
+  'Entrada': 'Entrada',
+  'Extremo': 'Extremidade',
+
+  // el motor de la manguera
+  'Interpolado entre los dos diámetros medidos en el ensayo.':
+    'Interpolado entre os dois diâmetros medidos no ensaio.',
+  'El ensayo midió 76 y 102 mm; {d} mm queda por debajo. Se usa C = {c}, el más desfavorable de los dos medidos, en lugar de extrapolar.':
+    'O ensaio mediu 76 e 102 mm; {d} mm fica abaixo. Usa-se C = {c}, o mais desfavorável dos dois medidos, em vez de extrapolar.',
+  'El ensayo midió 76 y 102 mm; {d} mm queda por encima. Se usa C = {c} para no acreditarle a la manguera una lisura que no se midió.':
+    'O ensaio mediu 76 e 102 mm; {d} mm fica acima. Usa-se C = {c} para não creditar à mangueira uma lisura que não foi medida.',
+  'La velocidad es de {v} m/s y la norma de cañerías de riego pone el techo en {tope} m/s (5 pies/s) cuando la línea termina en una canilla, que es el caso de toda manguera. No es por fricción: es por el golpe al cerrar.':
+    'A velocidade é de {v} m/s e a norma de tubulações de irrigação põe o teto em {tope} m/s (5 pés/s) quando a linha termina numa torneira, que é o caso de toda mangueira. Não é por atrito: é pelo golpe ao fechar.',
+  'Sin largo equivalente por acoples: la cuenta es sólo fricción del tubo. La norma pide incluir las pérdidas locales de acoples, codos y canillas.':
+    'Sem comprimento equivalente por conexões: a conta é só atrito do tubo. A norma pede incluir as perdas locais de conexões, joelhos e torneiras.',
+  'Si la manguera no trae presión nominal impresa —el caso habitual—, la norma la limita a {carga} m.c.a. de carga de trabajo; y cuando sí la trae, sólo se puede usar el {pct} % de esa nominal como margen contra el golpe de ariete.':
+    'Se a mangueira não vem com pressão nominal impressa —o caso habitual—, a norma a limita a {carga} m.c.a. de carga de trabalho; e quando vem, só se pode usar {pct} % dessa nominal como margem contra o golpe de aríete.',
+  'Ningún diámetro de la serie llega con esa carga y esa longitud: hay que acortar la tirada, subir la toma o poner una bomba.':
+    'Nenhum diâmetro da série chega com essa carga e esse comprimento: é preciso encurtar o trecho, elevar a tomada ou colocar uma bomba.',
+  'Con el coeficiente de catálogo (C = {c}) habría alcanzado la de {pulgadas}. Con el medido en manguera no alcanza: es el error que hace comprar una manguera chica.':
+    'Com o coeficiente de catálogo (C = {c}) teria bastado a de {pulgadas}. Com o medido em mangueira não basta: é o erro que faz comprar uma mangueira pequena.',
+
+  // el motor de las ventosas
+  'El perfil no tiene suficientes puntos para analizar.':
+    'O perfil não tem pontos suficientes para analisar.',
+  'Punto alto de {prominencia} m de prominencia. Acá se junta el aire mientras la línea trabaja: va una purga continua.':
+    'Ponto alto de {prominencia} m de proeminência. Aqui o ar se acumula enquanto a linha trabalha: vai uma purga contínua.',
+  'La traza quiebra {grados}° hacia abajo. No es una loma, pero la norma pide ventosa de doble efecto igual: en el llenado el aire se queda acá.':
+    'O traçado quebra {grados}° para baixo. Não é uma elevação, mas a norma pede ventosa de duplo efeito de todo jeito: no enchimento o ar fica aqui.',
+  'Entrada de la línea: ventosa de doble efecto para el llenado y para que no se aplaste al vaciarse.':
+    'Entrada da linha: ventosa de duplo efeito para o enchimento e para que não colapse ao esvaziar.',
+  'Extremo de la línea. Si termina en una salida abierta —un bebedero sin válvula— ya ventea y no hace falta.':
+    'Extremidade da linha. Se termina numa saída aberta —um bebedouro sem válvula— já ventila e não faz falta.',
+  'Tramo largo sin punto alto: la norma pide una ventosa cada {tope} m (2.500 pies) aunque el terreno sea parejo.':
+    'Trecho longo sem ponto alto: a norma pede uma ventosa a cada {tope} m (2.500 pés) mesmo que o terreno seja plano.',
+  'En el punto alto de {d} m ya hay una salida: la norma no pide ventosa ahí, porque la salida ventea.':
+    'No ponto alto de {d} m já há uma saída: a norma não pede ventosa ali, porque a saída ventila.',
+  'La línea mide {largo} m. La norma avisa que en cañerías de más de {tope} m puede hacer falta ventear de más para poder llenarla.':
+    'A linha mede {largo} m. A norma avisa que em tubulações de mais de {tope} m pode ser necessário ventilar mais para conseguir enchê-la.',
+  'No hay ningún punto alto de más de {prom} m de prominencia en esta traza. Con un DEM de 30 m eso puede ser el terreno o puede ser el dato: si la traza se va a enterrar, conviene bajar el umbral o relevar el perfil con GPS.':
+    'Não há nenhum ponto alto de mais de {prom} m de proeminência neste traçado. Com um DEM de 30 m isso pode ser o terreno ou pode ser o dado: se o traçado vai ser enterrado, convém baixar o limiar ou levantar o perfil com GPS.',
 };

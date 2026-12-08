@@ -159,6 +159,11 @@ const TRADUCIDOS = [
   // entradas de `ESPECIES` —nombre y nota—, que son una rebanada propia, y lo
   // nombra `tests/unit/diseno/calendarioIdioma.test.ts`.
   'components/CalendarioPanel.tsx',
+  // 2d-29 · la manguera móvil y las trampas de aire, los dos hijos de la red
+  // de servicios. Entra con sus dos motores: los dos escribían oraciones
+  // terminadas —el detalle de cada ventosa traía la prominencia adentro— y
+  // ahora devuelven plantillas del contrato `Aviso`.
+  'components/MangueraVentosasBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -480,6 +485,15 @@ const BLOQUES_INDIRECTOS: Array<{
   // mira `tests/unit/diseno/especiesIdioma.test.ts`.
   { rel: 'lib/especies.ts',              nombre: 'ESPECIES',
     salvo: ['cientifico', 'koppen'] },
+  // 2d-29 · la manguera móvil y las trampas de aire. Los dos `AVISOS` son
+  // plantillas del contrato `Aviso`, como los de la alcantarilla y los tres
+  // de Keyline. Las marcas sin valor y los avisos que ninguna rama alcanza
+  // los mira `tests/unit/aguas/mangueraVentosasIdioma.test.ts`.
+  { rel: 'lib/manguera.ts',              nombre: 'AVISOS' },
+  { rel: 'lib/ventosas.ts',              nombre: 'AVISOS' },
+  // Los cinco rótulos del motivo de cada ventosa. El motor devuelve un
+  // identificador —`punto_alto`— y el rótulo se traduce donde se imprime.
+  { rel: 'components/MangueraVentosasBloque.tsx', nombre: 'ROTULO_MOTIVO' },
   { rel: 'components/CalendarioPanel.tsx', nombre: 'APTITUD_NOMBRE' },
   { rel: 'components/CalendarioPanel.tsx', nombre: 'LEYENDA' },
 ];
