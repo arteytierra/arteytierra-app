@@ -14,6 +14,18 @@
  * plan de idiomas no se traducen nunca. Si una cita entrara al catálogo, lo
  * que saldría sería un «Lei 24.240» que no existe.
  *
+ * ## El nombre de la marca no lleva artículo
+ *
+ * En castellano la marca aparece siempre pelada —«lo que acequia no
+ * calcula», nunca «lo que la acequia no calcula»—: es un nombre propio
+ * escrito en minúscula. En portugués, donde una marca sí suele llevar uno
+ * —«o Instagram», «a Apple»—, el catálogo se lo fue poniendo sin
+ * decidirlo: veintinueve «o acequia» y seis «a acequia», que son dos
+ * afirmaciones distintas sobre el género de la misma marca. Queda pelada,
+ * como en la fuente: el género de una marca en otro idioma es una decisión
+ * de marca y no de traducción, y no ponerlo dice exactamente lo que dice el
+ * castellano. Lo sostiene el test «LA MARCA NO LLEVA ARTÍCULO» del guardia.
+ *
  * ## Cobertura
  *
  * Hoy están traducidos:

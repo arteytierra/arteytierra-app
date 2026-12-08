@@ -1326,6 +1326,44 @@ describe('los textos traducidos', () => {
       if (es.includes('Ley 24.240')) expect(trad, es).toContain('Ley 24.240');
     }
   });
+
+  it('LA MARCA NO LLEVA ARTÍCULO: NI «O» NI «A»', () => {
+    // En castellano la marca aparece siempre pelada —«lo que acequia no
+    // calcula», nunca «lo que la acequia no calcula»—: es un nombre propio
+    // escrito en minúscula, y no hay un solo «la acequia» en toda la app. El
+    // portugués le fue poniendo uno sin decidirlo, y no siempre el mismo:
+    // veintinueve «o acequia» y seis «a acequia», repartidos entre rebanadas
+    // que no se ven entre sí. Son dos afirmaciones distintas sobre el género
+    // de la marca, y ninguna la tomó nadie: el género de una marca en otro
+    // idioma es una decisión de marca, no de traducción. Sin artículo el
+    // portugués dice exactamente lo que dice la fuente y no hay nada que
+    // mantener sincronizado.
+    //
+    // La red va sobre el valor y no sobre la clave: en castellano «a acequia
+    // le falta» es el dativo y es correcto, y el portugués usa «a» para lo
+    // mismo —por eso esa oración se dice sin «faltar», para que la red pueda
+    // distinguir el artículo de la preposición—.
+    const ARTICULOS = new Set([
+      'o', 'a', 'ao', 'à', 'do', 'da', 'no', 'na', 'pelo', 'pela',
+    ]);
+    const pelar = (p: string) =>
+      p
+        .replace(/^[^0-9A-Za-zÀ-ÿ]+/, '')
+        .replace(/[^0-9A-Za-zÀ-ÿ]+$/, '')
+        .toLowerCase();
+    const conArticulo: string[] = [];
+    for (const [es, trad] of Object.entries(pt)) {
+      const palabras = trad.split(/\s+/).map(pelar);
+      for (let i = 1; i < palabras.length; i += 1) {
+        const previa = palabras[i - 1] ?? '';
+        if (palabras[i] === 'acequia' && ARTICULOS.has(previa)) {
+          conArticulo.push(`«${previa} acequia» · ${es.slice(0, 60)}`);
+        }
+      }
+    }
+    expect(conArticulo, `la marca con artículo:\n${conArticulo.join('\n')}`)
+      .toEqual([]);
+  });
 });
 
 describe('la degradación de t()', () => {

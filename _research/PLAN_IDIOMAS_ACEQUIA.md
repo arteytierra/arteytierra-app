@@ -324,6 +324,40 @@ Quedan los 92 `'es-AR'` de `apps/web`, 67 archivos, y la mayoría están en
 la fase 1 porque el riesgo que describe el §4.1 es de la app, no del panel
 interno; el día que entren, el guardia ya está escrito y se copia.
 
+### 4.5 La marca no lleva artículo · **hecho (08/12/2026)**
+
+En castellano la marca aparece siempre pelada —«lo que acequia no calcula»,
+«el ajuste es de acequia», «un puente de acequia»— y no hay un solo
+«la acequia» en toda la app: es un nombre propio escrito en minúscula, y eso
+es deliberado, porque *la acequia* en castellano es la zanja de riego.
+
+El portugués se lo fue poniendo sin que nadie lo decidiera. Al cierre de la
+2d-29 el catálogo tenía **veintinueve «o acequia» y seis «a acequia»**, y una
+sola entrada pelada —la de la alcantarilla, 2d-20—. Las dos formas aparecían
+en rebanadas que no se ven entre sí, y cada una afirma algo distinto sobre el
+género de la marca. El modo de falla no es de traducción: es que la pantalla
+le adjudica a la marca una propiedad que la marca no declaró.
+
+**Queda pelada, como en la fuente.** Elegir un género para la marca en
+portugués es una decisión de marca —la tomaría también la landing y el
+material de prensa, en otro repositorio— y no ponerlo dice exactamente lo que
+dice el castellano. Es además la única de las tres opciones que no hay que
+mantener sincronizada: el masculino habría que repetirlo en cada rebanada
+nueva, y la red no puede adivinar cuál es el bueno.
+
+Que no vuelva lo sostiene el test «LA MARCA NO LLEVA ARTÍCULO» del guardia
+(`tests/unit/estetica/textos.test.ts`), que recorre los valores del catálogo
+palabra por palabra y nombra al infractor. Va sobre el **valor** y no sobre la
+clave por una razón de gramática: en castellano «a acequia le falta» es el
+dativo y es correcto, y el portugués usa «a» para lo mismo, así que esa
+oración se dice sin «faltar» —«é o número que acequia não tem»— para que la
+red pueda distinguir el artículo de la preposición.
+
+Queda una inconsistencia de marca que es de Jonatan y no se tocó: la clave
+`'Ingresá para continuar con Acequia'` escribe la marca **con mayúscula**, y
+es la única de la app que lo hace. Cambiarla cambia texto impreso en
+castellano.
+
 ---
 
 ## 5. El diseño: el patrón que el repo ya probó

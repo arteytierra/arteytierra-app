@@ -62,7 +62,7 @@ export const pt: Catalogo = {
 
   // ── Registro ─────────────────────────────────────────────────────────────
   'Creá tu cuenta': 'Crie sua conta',
-  'Ingresá para continuar con Acequia': 'Entre para continuar com a acequia',
+  'Ingresá para continuar con Acequia': 'Entre para continuar com acequia',
   'La prueba comercial ofrece {dias} días de acceso completo al plan Personal con un medio de pago autorizado. Si cancelás antes del primer cobro, continuás en Semilla con acceso limitado. Profesional y Estudio se cobran desde el primer día.':
     'O teste comercial oferece {dias} dias de acesso completo ao plano Personal com um meio de pagamento autorizado. Se você cancelar antes da primeira cobrança, continua no Semilla com acesso limitado. Profesional e Estudio são cobrados desde o primeiro dia.',
   'Crear la cuenta es gratis. Empezás en Semilla, con un proyecto y sin ningún cobro asociado; los planes pagos se contratan después, desde tu cuenta.':
@@ -168,7 +168,7 @@ export const pt: Catalogo = {
   // ── Selector de idioma ───────────────────────────────────────────────────
   'Idioma': 'Idioma',
   'La interfaz de acequia. El contenido territorial —las fichas de ecorregión, el informe y la guía— todavía sale en castellano.':
-    'A interface da acequia. O conteúdo territorial —as fichas de ecorregião, o relatório e o guia— ainda sai em espanhol.',
+    'A interface de acequia. O conteúdo territorial —as fichas de ecorregião, o relatório e o guia— ainda sai em espanhol.',
   'Guardar idioma': 'Salvar idioma',
   'Listo. La interfaz queda en este idioma en todos tus navegadores.':
     'Pronto. A interface fica neste idioma em todos os seus navegadores.',
@@ -716,7 +716,7 @@ export const pt: Catalogo = {
   'Descargá el informe completo en PDF para imprimirlo o mandarlo.':
     'Baixe o relatório completo em PDF para imprimir ou enviar.',
   'Descargá el informe sin la marca de agua de acequia.':
-    'Baixe o relatório sem a marca d\'água da acequia.',
+    'Baixe o relatório sem a marca d\'água de acequia.',
   'El informe con tu propia marca, logo y matrícula.':
     'O relatório com a sua marca, logo e registro profissional.',
   'Exportá el plano en PNG, con rótulo, leyenda, norte y escala.':
@@ -1406,7 +1406,7 @@ export const pt: Catalogo = {
   'Acá las dos reglas se separan porque el suelo nunca se vacía: FAO-56 no descuenta nada mientras el agotamiento no pase {p} % del agua útil, y Thornthwaite descuenta desde el primer milímetro. Cuanto más profundo el suelo y más suave el déficit, más se abre la banda.':
     'Aqui as duas regras se separam porque o solo nunca se esvazia: a FAO-56 não desconta nada enquanto o esgotamento não passar de {p} % da água disponível, e Thornthwaite desconta desde o primeiro milímetro. Quanto mais profundo o solo e mais suave a deficiência, mais se abre a banda.',
   'Las dos reglas son publicadas y ninguna es «la correcta»: Thornthwaite-Mather (1957) con la exponencial desde el arranque, y FAO-56 (ec. 84) con la meseta hasta p·TAW. acequia muestra las dos porque el déficit es lo que decide si hace falta riego, y elegir una sin decirlo es elegir un punto de la banda a escondidas.':
-    'As duas regras são publicadas e nenhuma é «a correta»: Thornthwaite-Mather (1957) com a exponencial desde o início, e FAO-56 (eq. 84) com o patamar até p·TAW. O acequia mostra as duas porque a deficiência é o que decide se é preciso irrigar, e escolher uma sem dizer é escolher um ponto da banda às escondidas.',
+    'As duas regras são publicadas e nenhuma é «a correta»: Thornthwaite-Mather (1957) com a exponencial desde o início, e FAO-56 (eq. 84) com o patamar até p·TAW. acequia mostra as duas porque a deficiência é o que decide se é preciso irrigar, e escolher uma sem dizer é escolher um ponto da banda às escondidas.',
   'El balance del año promedio no es el promedio de los balances. El excedente sólo existe cuando el suelo se llena y el déficit sólo cuando se vacía, así que promediar la lluvia antes de correr el balance recorta las dos colas a la vez: esconde el déficit de los años secos y el excedente de los húmedos. Por eso acá se corre año por año, como pide FAO ({fuente}).':
     'O balanço do ano médio não é a média dos balanços. O excedente só existe quando o solo se enche e a deficiência só quando se esvazia, portanto fazer a média da chuva antes de rodar o balanço corta as duas caudas ao mesmo tempo: esconde a deficiência dos anos secos e o excedente dos úmidos. Por isso aqui se roda ano por ano, como pede a FAO ({fuente}).',
   'El año se corta en {mes} y no en enero: es el mes siguiente al que el suelo está más lleno, así que la temporada seca entra entera en un año y no partida en dos.':
@@ -2436,7 +2436,7 @@ export const pt: Catalogo = {
   'Divide la parcela elegida en {parcelas} parcelas de superficie parecida.':
     'Divide o piquete escolhido em {parcelas} piquetes de superfície parecida.',
   '*Y acá hay algo que el dibujo no puede hacer todavía:* lo que conviene igualar no es la superficie sino la comida —la parcela de bajo dulce tiene que llevar menos hectáreas que la de loma arenosa para dar lo mismo—. Para repartir así hace falta producción de forraje por ambiente, que es el número que a acequia le falta. El esquema es orientativo: corregí a ojo con lo que sabés de tu campo.':
-    '*E aqui há algo que o desenho ainda não pode fazer:* o que convém igualar não é a superfície e sim a comida —o piquete de baixada fértil tem que levar menos hectares que o de coxilha arenosa para dar o mesmo—. Para repartir assim é preciso produção de forragem por ambiente, que é o número que falta ao acequia. O esquema é orientativo: corrija a olho com o que você sabe do seu campo.',
+    '*E aqui há algo que o desenho ainda não pode fazer:* o que convém igualar não é a superfície e sim a comida —o piquete de baixada fértil tem que levar menos hectares que o de coxilha arenosa para dar o mesmo—. Para repartir assim é preciso produção de forragem por ambiente, que é o número que acequia não tem. O esquema é orientativo: corrija a olho com o que você sabe do seu campo.',
   'Error al trazar los caminos.': 'Erro ao traçar os caminhos.',
   'Trazando caminos…': 'Traçando caminhos…',
   'Trazar caminos de acceso (por lomas)': 'Traçar caminhos de acesso (pelas coxilhas)',
@@ -2456,7 +2456,7 @@ export const pt: Catalogo = {
     'Um mês favorece as gramíneas tropicais quando a sua média chega a 22 °C e chovem 25 mm ou mais. O intervalo de validade —e que a temperatura de cruzamento se move com o CO2 da atmosfera— sai de',
   'Lo que falta y conviene saber:': 'O que falta e convém saber:',
   'la producción de forraje por hectárea es una escalera por lluvia sin fuente, y multiplica el balance de arriba. Está marcada como sugerencia editable por eso. El tope de ocupación interpolado entre los cuatro y los diez días es un puente de acequia entre dos párrafos de A3529: lo publicado son los extremos.':
-    'a produção de forragem por hectare é uma escada por chuva sem fonte, e multiplica o balanço de cima. Está marcada como sugestão editável por isso. O limite de ocupação interpolado entre os quatro e os dez dias é uma ponte do acequia entre dois parágrafos do A3529: o publicado são os extremos.',
+    'a produção de forragem por hectare é uma escada por chuva sem fonte, e multiplica o balanço de cima. Está marcada como sugestão editável por isso. O limite de ocupação interpolado entre os quatro e os dez dias é uma ponte de acequia entre dois parágrafos do A3529: o publicado são os extremos.',
 
   // ─── 2d-7 · La reserva de agua del predio ────────────────────────────────
   //
@@ -2483,7 +2483,7 @@ export const pt: Catalogo = {
   // 'Ecocisterna' y 'Tanque' se escriben igual en portugués: están
   // declarados como iguales a propósito en el guardia.
   'Se cuenta como cerrada: la cubierta vegetal o el sustrato cortan la evaporación libre. Lo que acequia no sabe es cuánta agua retiene el propio sustrato y no devuelve.':
-    'Conta-se como fechada: a cobertura vegetal ou o substrato cortam a evaporação livre. O que o acequia não sabe é quanta água o próprio substrato retém e não devolve.',
+    'Conta-se como fechada: a cobertura vegetal ou o substrato cortam a evaporação livre. O que acequia não sabe é quanta água o próprio substrato retém e não devolve.',
   'Cerrado. El volumen útil es el que queda sobre la salida, no el del tanque.':
     'Fechado. O volume útil é o que fica acima da saída, não o do tanque.',
   'Naciente': 'Nascente',
@@ -2494,7 +2494,7 @@ export const pt: Catalogo = {
     'Vazão, não volume. É a fonte que mais se sobrestima: a medição de primavera não vale para fevereiro.',
   'Pozo': 'Poço',
   'Caudal, no volumen. Acá se toma el caudal declarado; acequia no sabe si el acuífero lo sostiene bombeando todos los días.':
-    'Vazão, não volume. Aqui se toma a vazão declarada; o acequia não sabe se o aquífero a sustenta bombeando todos os dias.',
+    'Vazão, não volume. Aqui se toma a vazão declarada; acequia não sabe se o aquífero a sustenta bombeando todos os dias.',
   'Almacenaje al aire': 'Armazenamento ao ar livre',
   'Almacenaje cerrado': 'Armazenamento fechado',
   'Caudal': 'Vazão',
@@ -2811,7 +2811,7 @@ export const pt: Catalogo = {
   'A qué cota se construye la corona':
     'Em que cota se constrói a crista',
   'Entre el pelo de agua normal y la corona hay *tres* cosas apiladas, no una. AH-590 define la revancha como la distancia entre el pelo de agua *con el vertedero descargando a su carga de diseño* y la corona *después de todo el asentamiento*. acequia sumaba sólo la revancha.':
-    'Entre o nível de água normal e a crista há *três* coisas empilhadas, não uma. O AH-590 define a borda livre como a distância entre o nível de água *com o vertedouro descarregando na sua carga de projeto* e a crista *depois de todo o recalque*. O acequia somava só a borda livre.',
+    'Entre o nível de água normal e a crista há *três* coisas empilhadas, não uma. O AH-590 define a borda livre como a distância entre o nível de água *com o vertedouro descarregando na sua carga de projeto* e a crista *depois de todo o recalque*. acequia somava só a borda livre.',
   'Cresta del vertedero': 'Crista do vertedouro',
   'nivel normal': 'nível normal',
   '+ carga de la crecida sobre el vertedero':
@@ -2883,7 +2883,7 @@ export const pt: Catalogo = {
     'Os mínimos de crista saem de «Top width and alignment», os taludes do quadro 16, a borda livre e o recalque de «Freeboard» e «Settlement allowance», a trincheira de «Cutoffs» e a profundidade de água da figura 12.',
   'Evaporación del espejo:': 'Evaporação do espelho:',
   'La correspondencia entre las bandas de humedad de la figura 12 y las clases de aridez que calcula acequia es nuestra: los nombres coinciden pero las dos clasificaciones no se definen igual, así que donde hay duda se toma el extremo profundo.':
-    'A correspondência entre as faixas de umidade da figura 12 e as classes de aridez que o acequia calcula é nossa: os nomes coincidem mas as duas classificações não se definem igual, então onde há dúvida se toma o extremo mais fundo.',
+    'A correspondência entre as faixas de umidade da figura 12 e as classes de aridez que acequia calcula é nossa: os nomes coincidem mas as duas classificações não se definem igual, então onde há dúvida se toma o extremo mais fundo.',
 
   // Comparar candidatos por cota: la otra mitad de la decisión.
   // Las dos lenguas escriben este titulo igual: declarado en el
@@ -3094,11 +3094,11 @@ export const pt: Catalogo = {
   'sólo con condiciones': 'só com condições',
   'desaconsejadas acá': 'não recomendadas aqui',
   'Y una queda sin evaluar: su cláusula se ata a una variable que acequia no calcula, no a este clima.':
-    'E uma fica sem avaliar: sua cláusula se amarra a uma variável que o acequia não calcula, não a este clima.',
+    'E uma fica sem avaliar: sua cláusula se amarra a uma variável que acequia não calcula, não a este clima.',
   'Y {cuantas} quedan sin evaluar: su cláusula se ata a una variable que acequia no calcula, no a este clima.':
-    'E {cuantas} ficam sem avaliar: sua cláusula se amarra a uma variável que o acequia não calcula, não a este clima.',
+    'E {cuantas} ficam sem avaliar: sua cláusula se amarra a uma variável que acequia não calcula, não a este clima.',
   'Dos de las cinco variables que mandan acá no las calcula acequia.':
-    'Duas das cinco variáveis que mandam aqui o acequia não calcula.',
+    'Duas das cinco variáveis que mandam aqui, acequia não calcula.',
   'Se leyeron los códigos que de verdad regulan estas técnicas y ninguno condiciona nada a una clase de Köppen —la de este predio es *{codigo}*—. Condicionan a estas cinco cosas:':
     'Foram lidos os códigos que de verdade regulam estas técnicas e nenhum condiciona nada a uma classe de Köppen —a desta propriedade é *{codigo}*—. Condicionam a estas cinco coisas:',
   'Se leyeron los códigos que de verdad regulan estas técnicas y ninguno condiciona nada a una clase de Köppen. Condicionan a estas cinco cosas:':
@@ -3106,7 +3106,7 @@ export const pt: Catalogo = {
   'Lo que decide:': 'O que decide:',
   'Condiciones que se activan acá': 'Condições que se ativam aqui',
   'Lo que el código fija, llueva o no': 'O que o código fixa, chova ou não',
-  'Lo que acequia no puede verificar': 'O que o acequia não pode verificar',
+  'Lo que acequia no puede verificar': 'O que acequia não pode verificar',
   'De dónde sale esto: zona {codigo}, aridez, hielo y lluvia batiente.':
     'De onde sai isto: zona {codigo}, aridez, gelo e chuva dirigida.',
   'ver': 'ver',
@@ -3164,7 +3164,7 @@ export const pt: Catalogo = {
   'Del Sds más bajo al más alto, un muro de {espesor}″ pierde *{pct} %* de altura admisible.':
     'Do Sds mais baixo ao mais alto, uma parede de {espesor}″ perde *{pct} %* de altura admissível.',
   'El Sds es un dato del mapa sísmico nacional y acequia no lo tiene: el selector sirve para leer la tabla, no para decir en qué fila cae este predio.':
-    'O Sds é um dado do mapa sísmico nacional e o acequia não o tem: o seletor serve para ler a tabela, não para dizer em que linha cai esta propriedade.',
+    'O Sds é um dado do mapa sísmico nacional e acequia não o tem: o seletor serve para ler a tabela, não para dizer em que linha cai esta propriedade.',
 
   // Por qué estos números.
   '*Los cortes están en SI y son exactos.* Las zonas del IECC se publican en °F·día y acá se usan en K·día: son exactamente cinco novenos de los valores imperiales (5.400 °F·d = 3.000 K·d). No hay redondeo de por medio.':
@@ -3192,7 +3192,7 @@ export const pt: Catalogo = {
     'é chuva anual por vento médio, e os dois estão',
   'Categoría de diseño sísmico': 'Categoria de projeto sísmico',
   'sale de un mapa nacional de amenaza sísmica que acequia no tiene':
-    'sai de um mapa nacional de ameaça sísmica que o acequia não tem',
+    'sai de um mapa nacional de ameaça sísmica que acequia não tem',
   'Zona inundable de diseño': 'Zona inundável de projeto',
   'el modelo de elevación no trae la mancha de inundación':
     'o modelo de elevação não traz a mancha de inundação',
@@ -3235,11 +3235,11 @@ export const pt: Catalogo = {
   'El índice usa el viento medio anual y no el viento que acompaña a la lluvia. Lacy lo plantea así a propósito: sirve para comparar lugares, no para calcular el agua que pega en una pared. Y es un producto, así que poca lluvia con mucho viento da lo mismo que mucha lluvia con aire quieto.':
     'O índice usa o vento médio anual e não o vento que acompanha a chuva. Lacy o propõe assim de propósito: serve para comparar lugares, não para calcular a água que bate numa parede. E é um produto, então pouca chuva com muito vento dá o mesmo que muita chuva com ar parado.',
   'Categoría de diseño sísmico máxima {sdc}, que acequia no puede calcular.':
-    'Categoria de projeto sísmico máxima {sdc}, que o acequia não pode calcular.',
+    'Categoria de projeto sísmico máxima {sdc}, que acequia não pode calcular.',
   'El código limita esta técnica a categoría de diseño sísmico {sdc}, y acequia no conoce la amenaza sísmica del punto: eso sale de un mapa nacional y lo tiene que verificar quien firme el proyecto.':
-    'O código limita esta técnica a categoria de projeto sísmico {sdc}, e o acequia não conhece a ameaça sísmica do ponto: isso sai de um mapa nacional e quem assina o projeto tem que verificar.',
+    'O código limita esta técnica a categoria de projeto sísmico {sdc}, e acequia não conhece a ameaça sísmica do ponto: isso sai de um mapa nacional e quem assina o projeto tem que verificar.',
   'La altura admisible del muro sale de la tabla 1 por espesor y por Sds, y el Sds es un dato sísmico que acequia no tiene.':
-    'A altura admissível da parede sai da tabela 1 por espessura e por Sds, e o Sds é um dado sísmico que o acequia não tem.',
+    'A altura admissível da parede sai da tabela 1 por espessura e por Sds, e o Sds é um dado sísmico que acequia não tem.',
   'El código desaconseja el adobe quemado al aire libre «in climate zones with daily freeze-thaw cycles», y acá hay un mes que cruza el cero en los dos sentidos: {meses}.':
     'O código não recomenda o adobe queimado ao ar livre «in climate zones with daily freeze-thaw cycles», e aqui há um mês que cruza o zero nos dois sentidos: {meses}.',
   'El código desaconseja el adobe quemado al aire libre «in climate zones with daily freeze-thaw cycles», y acá hay {cuantos} meses que cruzan el cero en los dos sentidos: {meses}.':
@@ -3254,9 +3254,9 @@ export const pt: Catalogo = {
   'Con esta exposición, el revoque de arcilla pide terminación de cal y las superficies horizontales su pendiente de 8 %: las dos cláusulas son del propio apéndice.':
     'Com esta exposição, o reboco de argila pede acabamento de cal e as superfícies horizontais seu declive de 8 %: as duas cláusulas são do próprio apêndice.',
   'Lo que los códigos piden acá es proteger el muro del agua, y el alero es la pieza que lo hace. acequia lo dimensiona en el panel Solar, con el rumbo de la pared.':
-    'O que os códigos pedem aqui é proteger a parede da água, e o beiral é a peça que o faz. O acequia o dimensiona no painel Solar, com o rumo da parede.',
+    'O que os códigos pedem aqui é proteger a parede da água, e o beiral é a peça que o faz. acequia o dimensiona no painel Solar, com o rumo da parede.',
   'Ninguno de estos códigos admite la técnica por debajo de la cota de inundación de diseño, y acequia no tiene la mancha de inundación: el modelo de elevación no la trae.':
-    'Nenhum destes códigos admite a técnica abaixo da cota de inundação de projeto, e o acequia não tem a mancha de inundação: o modelo de elevação não a traz.',
+    'Nenhum destes códigos admite a técnica abaixo da cota de inundação de projeto, e acequia não tem a mancha de inundação: o modelo de elevação não a traz.',
   'Estos códigos son de los Estados Unidos, que son los que publican estas técnicas con el método a la vista. La norma local manda, y la tierra cruda está prohibida lisa y llanamente en más de un código municipal: antes de proyectar, hay que preguntar.':
     'Estes códigos são dos Estados Unidos, que são os que publicam estas técnicas com o método à vista. A norma local manda, e a terra crua está proibida lisa e claramente em mais de um código municipal: antes de projetar, é preciso perguntar.',
 
@@ -3516,13 +3516,13 @@ export const pt: Catalogo = {
   'Falta la altura del muro: se calcula desde la profundidad del vaso más la revancha.':
     'Falta a altura do barramento: ela se calcula a partir da profundidade do vaso mais a borda livre.',
   'Coronamiento de {largo} m de largo: +{extra} m sobre el mínimo del manual, porque un muro largo tiene más frente expuesto al oleaje y más asentamiento diferencial. El ajuste es de acequia.':
-    'Crista de {largo} m de comprimento: +{extra} m sobre o mínimo do manual, porque um barramento longo tem mais frente exposta às ondas e mais recalque diferencial. O ajuste é do acequia.',
+    'Crista de {largo} m de comprimento: +{extra} m sobre o mínimo do manual, porque um barramento longo tem mais frente exposta às ondas e mais recalque diferencial. O ajuste é de acequia.',
   'Coronamiento transitable por vehículo: AH-590 pide al menos 16 pies ({m} m), que es la huella más las dos banquinas que evitan que el borde se desmorone.':
     'Crista transitável por veículo: a AH-590 pede ao menos 16 pés ({m} m), que é a faixa de rodagem mais os dois acostamentos que evitam que a borda desmorone.',
   'De ahí para arriba se puede ensanchar hasta unos {max} m; más que eso sólo agrega movimiento de suelo sin aportar seguridad.':
     'Daquilo para cima pode-se alargar até uns {max} m; mais que isso só acrescenta movimento de terra sem trazer segurança.',
   'Muro de {alto} m con material flojo: acequia tiende medio punto más que el mínimo del manual.':
-    'Barramento de {alto} m com material solto: o acequia abranda meio ponto mais que o mínimo do manual.',
+    'Barramento de {alto} m com material solto: acequia abranda meio ponto mais que o mínimo do manual.',
   // ─── 2d-15 · La segunda lectura del agua de ladera ─────────────────
   //
   // `EscurrimientoTabla.tsx` y las cuatro clases de suelo de la tabla 8.3. El
@@ -3816,7 +3816,7 @@ export const pt: Catalogo = {
   '{mapa} · {cita} — vía {fuente}, {licencia}.': '{mapa} · {cita} — via {fuente}, {licencia}.',
   'Por qué este suelo es así': 'Por que este solo é assim',
   'Un suelo es el resultado de cinco factores: clima, organismos, relieve, material parental y tiempo (Jenny, 1941). De los cinco, acequia conoce bien uno —el clima—, así que *no explica: predice y compara*. Dice qué suelo haría este clima, muestra el que hay, y cuando no coinciden nombra a los sospechosos.':
-    'Um solo é o resultado de cinco fatores: clima, organismos, relevo, material de origem e tempo (Jenny, 1941). Dos cinco, o acequia conhece bem um —o clima—, então *não explica: prevê e compara*. Diz que solo este clima faria, mostra o que há, e quando não coincidem nomeia os suspeitos.',
+    'Um solo é o resultado de cinco fatores: clima, organismos, relevo, material de origem e tempo (Jenny, 1941). Dos cinco, acequia conhece bem um —o clima—, então *não explica: prevê e compara*. Diz que solo este clima faria, mostra o que há, e quando não coincidem nomeia os suspeitos.',
   'Agua · P/ETP': 'Água · P/ETP',
   'Calor · media anual': 'Calor · média anual',
   '{lluvia} mm de lluvia contra {etp} mm que el sol y el aire pueden evaporar · Köppen {koppen} · {intensidad}.':
@@ -4307,7 +4307,7 @@ export const pt: Catalogo = {
 
   // ── El bloque que valida el patrón, fila por fila ──
   'No se pudo medir ninguna fila contra el terreno: sin eso acequia no inventa un veredicto por surco.':
-    'Não foi possível medir nenhuma fileira contra o terreno: sem isso o acequia não inventa um veredito por sulco.',
+    'Não foi possível medir nenhuma fileira contra o terreno: sem isso acequia não inventa um veredito por sulco.',
   'Lo que el terreno dice, fila por fila': 'O que o terreno diz, fileira por fileira',
   'Arriba está lo que el patrón *dice* que hace, promediado sobre todas las líneas. Acá se fue a *verificar* surco por surco: por dónde baja cada uno, dónde entrega el agua y adónde va esa agua después, con la dirección resuelta por facetas triangulares —que no redondea a ocho rumbos—.':
     'Acima está o que o padrão *diz* que faz, com média sobre todas as linhas. Aqui se foi *verificar* sulco por sulco: por onde desce cada um, onde entrega a água e para onde vai essa água depois, com a direção resolvida por facetas triangulares —que não arredonda para oito rumos—.',
@@ -4329,7 +4329,7 @@ export const pt: Catalogo = {
   '*Un surco puede tener toda su deriva en la banda y no desaguar.* Si baja hacia un punto de su propio recorrido, el agua se junta ahí. Por eso se mira el perfil entero y no el valor absoluto de cada tramo.':
     '*Um sulco pode ter toda a sua deriva dentro da faixa e não desaguar.* Se desce para um ponto do seu próprio percurso, a água se junta ali. Por isso se olha o perfil inteiro e não o valor absoluto de cada trecho.',
   '*Y hay un piso que no es del método, es del dato.* Con {resolucion} m de resolución vertical, una deriva chica no se distingue de cero hasta que el surco es largo. Cuando no se distingue, acequia no imprime el número: dice que no lo puede medir.':
-    '*E há um piso que não é do método, é do dado.* Com {resolucion} m de resolução vertical, uma deriva pequena não se distingue de zero até que o sulco seja longo. Quando não se distingue, o acequia não imprime o número: diz que não consegue medi-lo.',
+    '*E há um piso que não é do método, é do dado.* Com {resolucion} m de resolução vertical, uma deriva pequena não se distingue de zero até que o sulco seja longo. Quando não se distingue, acequia não imprime o número: diz que não consegue medi-lo.',
 
   // ── Los seis veredictos de cada fila, en la píldora y en el detalle ──
   'no se puede medir': 'não se pode medir',
@@ -4410,7 +4410,7 @@ export const pt: Catalogo = {
   'El veredicto del patrón suma largos: la fracción excedida es largo excedido sobre largo total. Un surco entero fuera de grado pesa 1/N del patrón, así que con 40 líneas diez pueden estar enteras fuera y el conjunto sigue leyéndose bien. El estándar no limita un promedio: limita cada surco.':
     'O veredito do padrão soma comprimentos: a fração excedida é comprimento excedido sobre comprimento total. Um sulco inteiro fora de grau pesa 1/N do padrão, então com 40 linhas dez podem estar inteiras fora e o conjunto continua se lendo bem. O padrão normativo não limita uma média: limita cada sulco.',
   'El piso publicado de {piso} % sobre un modelo que resuelve {resolucion} m de desnivel necesita {largo} m de surco para distinguirse de cero, y {cortas} de {filas} filas son más cortas que eso. En esas filas acequia no puede decir si el surco drena o encharca: lo dice un nivel a campo.':
-    'O piso publicado de {piso} % sobre um modelo que resolve {resolucion} m de desnível precisa de {largo} m de sulco para se distinguir de zero, e {cortas} de {filas} fileiras são mais curtas que isso. Nessas fileiras o acequia não pode dizer se o sulco drena ou encharca: quem diz é um nível no campo.',
+    'O piso publicado de {piso} % sobre um modelo que resolve {resolucion} m de desnível precisa de {largo} m de sulco para se distinguir de zero, e {cortas} de {filas} fileiras são mais curtas que isso. Nessas fileiras acequia não pode dizer se o sulco drena ou encharca: quem diz é um nível no campo.',
   '{cuantas} de {filas} filas tienen una deriva por debajo de lo que este modelo distingue. No se les imprime el número, que es distinto de decir que corren a nivel.':
     '{cuantas} de {filas} fileiras têm uma deriva abaixo do que este modelo distingue. Não se imprime o número delas, que é diferente de dizer que correm em nível.',
   'Se validaron las primeras {validadas} filas de {total} por costo de cálculo.':
@@ -4604,7 +4604,7 @@ export const pt: Catalogo = {
   'El esfuerzo admisible del suelo sale de la textura, no del ensayo':
     'A tensão admissível do solo sai da textura, não do ensaio',
   'Está tomado de la tabla 7–1, que reparte los suelos en cuatro categorías por clase textural. El capítulo ofrece una vía más fina —índice de plasticidad y relación de vacíos, con dos figuras y una corrección— que acequia no puede recorrer porque no tiene el índice de plasticidad del perfil. Si hay un ensayo de laboratorio del suelo del cauce, ese número manda sobre este.':
-    'Está tomado da tabela 7–1, que reparte os solos em quatro categorias por classe textural. O capítulo oferece um caminho mais fino —índice de plasticidade e índice de vazios, com duas figuras e uma correção— que a acequia não pode percorrer porque não tem o índice de plasticidade do perfil. Se houver um ensaio de laboratório do solo do canal, esse número manda sobre este.',
+    'Está tomado da tabela 7–1, que reparte os solos em quatro categorias por classe textural. O capítulo oferece um caminho mais fino —índice de plasticidade e índice de vazios, com duas figuras e uma correção— que acequia não pode percorrer porque não tem o índice de plasticidade do perfil. Se houver um ensaio de laboratório do solo do canal, esse número manda sobre este.',
   // La hidrología del predio: lo que se asumió y dónde no alcanza.
   'Sin datos de suelo: asumí grupo hidrológico {grupo}':
     'Sem dados de solo: assumi grupo hidrológico {grupo}',
@@ -4817,7 +4817,7 @@ export const pt: Catalogo = {
   'En este paisaje el objetivo correcto no es interceptar el escurrimiento: es no interrumpirlo.':
     'Nesta paisagem o objetivo correto não é interceptar o escoamento: é não interrompê-lo.',
   'Lo dice el relevamiento oficial de la región, no acequia: {fuente}':
-    'Quem diz isso é o levantamento oficial da região, não a acequia: {fuente}',
+    'Quem diz isso é o levantamento oficial da região, não acequia: {fuente}',
   'La geometría que la app calcula está bien calculada; lo que está en discusión es si la obra corresponde. Y esto vale para el paisaje que el relevamiento describe —una planicie de lámina con vegetación en bandas—, no para cualquier punto de la ecorregión: si estás en una quebrada o en un pie de sierra del mismo polígono, el mecanismo es otro.':
     'A geometria que o app calcula está bem calculada; o que está em discussão é se a obra cabe. E isso vale para a paisagem que o levantamento descreve —uma planície de lâmina com vegetação em faixas—, não para qualquer ponto da ecorregião: se você está em uma grota ou em um pé de serra do mesmo polígono, o mecanismo é outro.',
   // Lo que se está midiendo con el DEM, que llena la marca `{objeto}`.
@@ -5031,7 +5031,7 @@ export const pt: Catalogo = {
   'Hay novillos en engorde, y la fuente les da el umbral más bajo de las categorías de carne: manda el más sensible y no el promedio.':
     'Há novilhos em engorda, e a fonte lhes dá o limiar mais baixo das categorias de corte: manda o mais sensível e não a média.',
   'Rodeo de carne. Si hubiera vacas de tambo en producción el umbral bajaría a {umbralTambo}, pero acequia todavía no tiene esa categoría.':
-    'Rebanho de corte. Se houvesse vacas leiteiras em lactação o limiar baixaria para {umbralTambo}, mas o acequia ainda não tem essa categoria.',
+    'Rebanho de corte. Se houvesse vacas leiteiras em lactação o limiar baixaria para {umbralTambo}, mas acequia ainda não tem essa categoria.',
   'La sombra de un techo plano tiene el área del techo sea cual sea la altura del sol: lo que cambia es dónde cae. Por eso la tabla publicada está en superficie de techo y no depende de la latitud.':
     'A sombra de um telhado plano tem a área do telhado qualquer que seja a altura do sol: o que muda é onde ela cai. Por isso a tabela publicada está em superfície de telhado e não depende da latitude.',
   'Al mediodía solar la sombra está casi debajo de la estructura. La máxima de temperatura del aire llega después, con el sol más bajo, y ahí la sombra ya está corrida hacia el este: si el techo es angosto, a esa hora el animal tiene que salirse de abajo para estar a la sombra.':
@@ -5053,7 +5053,7 @@ export const pt: Catalogo = {
   'Repartida por el potrero en vez de junta: un solo grupo de árboles en el medio de un potrero grande junta todo el estiércol y toda la compactación en un punto.':
     'Distribuída pelo piquete em vez de junta: um só grupo de árvores no meio de um piquete grande junta todo o esterco e toda a compactação num ponto.',
   'Ninguna de las fuentes leídas publica a qué distancia tiene que estar la sombra para que el rodeo la use. Lo que publican es a qué distancia tiene que estar el AGUA —más de {m} m y el pastoreo deja de ser parejo— y la regla de no pegar la sombra al agua. acequia no convierte eso en un radio de sombra: diría un número que nadie publicó.':
-    'Nenhuma das fontes lidas publica a que distância a sombra tem de estar para que o rebanho a use. O que publicam é a que distância a ÁGUA tem de estar —mais de {m} m e o pastejo deixa de ser uniforme— e a regra de não encostar a sombra na água. O acequia não converte isso num raio de sombra: diria um número que ninguém publicou.',
+    'Nenhuma das fontes lidas publica a que distância a sombra tem de estar para que o rebanho a use. O que publicam é a que distância a ÁGUA tem de estar —mais de {m} m e o pastejo deixa de ser uniforme— e a regra de não encostar a sombra na água. acequia não converte isso num raio de sombra: diria um número que ninguém publicou.',
   'Con los árboles hay un orden que la fuente marca y es fácil invertir: plantarlos del lado oeste del potrero, que es de donde viene el sol de la tarde.':
     'Com as árvores há uma ordem que a fonte marca e é fácil inverter: plantá-las do lado oeste do piquete, que é de onde vem o sol da tarde.',
 
@@ -5213,7 +5213,7 @@ export const pt: Catalogo = {
   '{detalle} Lo que sigue sale del catálogo por clase climática —el clima solo— y se muestra porque el borde de un polígono no es el borde de un sistema productivo: si tu predio está en el sector que sí se trabaja, acá tenés de dónde arrancar.':
     '{detalle} O que segue sai do catálogo por classe climática —o clima sozinho— e aparece porque a borda de um polígono não é a borda de um sistema produtivo: se a sua propriedade está no setor que de fato se trabalha, aqui você tem de onde começar.',
   'Estos diez cultivos no son los de tu ecorregión: son la lista genérica de acequia —soja, girasol, olivo, alfalfa y otros del Cono Sur— y el Kc con que se calcula el balance es el de esa lista.':
-    'Estes dez cultivos não são os da sua ecorregião: são a lista genérica da acequia —soja, girassol, oliveira, alfafa e outros do Cone Sul— e o Kc com que se calcula o balanço é o dessa lista.',
+    'Estes dez cultivos não são os da sua ecorregião: são a lista genérica de acequia —soja, girassol, oliveira, alfafa e outros do Cone Sul— e o Kc com que se calcula o balanço é o dessa lista.',
   'La ecorregión todavía no tiene su lista de cultivos curada.':
     'A ecorregião ainda não tem sua lista de cultivos curada.',
   'En esta ecorregión el sistema productivo documentado es {uso}, no la agricultura de cultivos. {detalle}':
@@ -5709,17 +5709,17 @@ export const pt: Catalogo = {
   'Con esa carga y ese largo no llega ningún diámetro de la serie.':
     'Com essa carga e esse comprimento nenhum diâmetro da série chega.',
   '{tajrishy}. El ensayo midió 76 y 102 mm: para una manguera más fina acequia usa el más desfavorable de los dos en vez de extrapolar un valor que nadie midió. Los límites de velocidad y de presión de trabajo son de {nrcs}.':
-    '{tajrishy}. O ensaio mediu 76 e 102 mm: para uma mangueira mais fina o acequia usa o mais desfavorável dos dois em vez de extrapolar um valor que ninguém mediu. Os limites de velocidade e de pressão de trabalho são de {nrcs}.',
+    '{tajrishy}. O ensaio mediu 76 e 102 mm: para uma mangueira mais fina acequia usa o mais desfavorável dos dois em vez de extrapolar um valor que ninguém mediu. Os limites de velocidade e de pressão de trabalho são de {nrcs}.',
 
   // la pantalla: las trampas de aire
   'Trampas de aire: 1 ventosa sobre esta traza': 'Bolsões de ar: 1 ventosa neste traçado',
   'Trampas de aire: {n} ventosas sobre esta traza': 'Bolsões de ar: {n} ventosas neste traçado',
   'Una cañería que sube y baja junta aire en los puntos altos, y una burbuja atrapada estrangula la sección: la línea pierde caudal sin que se rompa nada y sin que haya nada que ver. Es la falla más difícil de encontrar de una red rural, porque el síntoma es «llega menos que antes» y la causa está enterrada en una loma. La norma da tres criterios geométricos y acequia los aplica sobre este perfil.':
-    'Uma tubulação que sobe e desce acumula ar nos pontos altos, e uma bolha presa estrangula a seção: a linha perde vazão sem que nada se rompa e sem que haja nada para ver. É a falha mais difícil de encontrar de uma rede rural, porque o sintoma é «chega menos que antes» e a causa está enterrada numa elevação. A norma dá três critérios geométricos e o acequia os aplica sobre este perfil.',
+    'Uma tubulação que sobe e desce acumula ar nos pontos altos, e uma bolha presa estrangula a seção: a linha perde vazão sem que nada se rompa e sem que haja nada para ver. É a falha mais difícil de encontrar de uma rede rural, porque o sintoma é «chega menos que antes» e a causa está enterrada numa elevação. A norma dá três critérios geométricos e acequia os aplica sobre este perfil.',
   'Prominencia mínima para contar como punto alto (m)':
     'Proeminência mínima para contar como ponto alto (m)',
   'Este umbral es de acequia, no de la norma: la norma dice «todos los puntos altos» porque quien la escribió tenía un plano, no un modelo de elevación con ruido. Con un DEM de 30 m, bajarlo mucho marca ventosas que no existen; con un DEM de dron se puede bajar.':
-    'Este limiar é do acequia, não da norma: a norma diz «todos os pontos altos» porque quem a escreveu tinha uma planta, não um modelo de elevação com ruído. Com um DEM de 30 m, baixá-lo muito marca ventosas que não existem; com um DEM de drone pode-se baixar.',
+    'Este limiar é de acequia, não da norma: a norma diz «todos os pontos altos» porque quem a escreveu tinha uma planta, não um modelo de elevação com ruído. Com um DEM de 30 m, baixá-lo muito marca ventosas que não existem; com um DEM de drone pode-se baixar.',
   '*{motivo}* — {detalle}': '*{motivo}* — {detalle}',
   '{nrcs}: ventosa en todos los puntos altos; una cada {espaciado} m (2.500 pies) en tramos parejos; y de doble efecto en los quiebres hacia abajo de más de {grados}°. El orificio de purga continua va de {orificioMin} a {orificioMax} mm. *CAV* purga aire con la línea en presión, *AVR* lo saca al llenar y lo deja entrar al vaciar. Si en un punto alto ya hay un bebedero o un hidrante, la salida ventea y la norma no pide ventosa. El perfil es el del terreno: la cañería se supone enterrada a tapada constante.':
     '{nrcs}: ventosa em todos os pontos altos; uma a cada {espaciado} m (2.500 pés) em trechos uniformes; e de duplo efeito nas quebras para baixo de mais de {grados}°. O orifício de purga contínua vai de {orificioMin} a {orificioMax} mm. *CAV* purga ar com a linha em pressão, *AVR* o tira ao encher e o deixa entrar ao esvaziar. Se num ponto alto já há um bebedouro ou um hidrante, a saída ventila e a norma não pede ventosa. O perfil é o do terreno: supõe-se a tubulação enterrada com recobrimento constante.',
