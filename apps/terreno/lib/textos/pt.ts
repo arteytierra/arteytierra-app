@@ -4066,10 +4066,8 @@ export const pt: Catalogo = {
   'Arbustal': 'Arbustal',
   'Pastizal': 'Campo',
   'Cultivo': 'Cultivo',
-  'Construido': 'Construído',
   'Suelo desnudo': 'Solo exposto',
   'Nieve / hielo': 'Neve / gelo',
-  'Humedal': 'Área úmida',
   'Manglar': 'Manguezal',
   'Musgo / liquen': 'Musgo / líquen',
 

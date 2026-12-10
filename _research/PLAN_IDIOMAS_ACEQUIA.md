@@ -406,7 +406,8 @@ indexan. Faltaban tres —«Construido / urbano», «Suelo desnudo / ralo» y
 `lib/hidrologiaPredio.ts` tiene **su propia tabla de las mismas once clases**
 con tres nombres más cortos. El catálogo paga catorce entradas para once
 clases. Unificarlas cambia lo que imprime el panel de la cuenca, así que es
-una decisión propia y no un arreglo de esta rebanada; queda anotada.
+una decisión propia y no un arreglo de esta rebanada; queda anotada. **Se
+cerró el mismo día, en el 4.8.**
 
 **Lo que sigue en castellano acá, y por qué.** `datos.fuente` es la atribución
 de ESA WorldCover y del Planetary Computer: viaja como cita y se imprime tal
@@ -496,6 +497,40 @@ la tabla queda nombrada para cuando se pague.
 Las cuentas. La cáscara **no se mueve**: sigue en 12.432 palabras en 83
 archivos. El catálogo portugués pasa a **3.427 entradas, 557 kB** (570.346
 bytes): +14 entradas y +4 kB.
+
+### 4.8 Una sola tabla de clases de cobertura · **hecho (10/12/2026)**
+
+La deuda que el 4.6 dejó anotada. `lib/hidrologiaPredio.ts` tenía su propia
+copia a mano de las once clases de ESA WorldCover, con tres nombres más
+cortos, y `lib/cobertura.ts` tenía la tabla de la clasificación con el color y
+el grupo. El catálogo pagaba catorce entradas por once clases, y cada idioma
+nuevo iba a pagar lo mismo.
+
+Pero el precio no era sólo el catálogo, y eso recién se vio al medirlo: **la
+misma clase salía escrita de dos maneras en la misma app**, según por dónde
+hubiera pasado el dato. La línea del CN ponderado decía «Construido» y la de
+lo que no es tierra de pastoreo —que indexa `CLASES_WC`— decía «Construido /
+urbano». Es el caso de la skill `fuente-unica-de-verdad`: un dato con dos
+definiciones a mano se desincronizó en tres de once filas y nadie lo decidió.
+
+`nombreWC` ahora lee de `CLASES_WC` y la copia se borró. No hubo que mover la
+tabla a un módulo propio porque no hay circularidad: `cobertura.ts` y su cadena
+—`forrajeMedido`, `types`, `aviso`— no tocan `hidrologiaPredio`.
+
+**Cambia texto impreso en castellano, y es el único de las dos rebanadas de
+hoy.** Los tres consumidores —`CuencaPanel`, `SwalesPanel` y la nota de
+`CutFillPanel`— pasan a decir «Construido / urbano», «Suelo desnudo / ralo» y
+«Humedal herbáceo» donde decían el nombre corto. Los tres son `<p>` de 9 px con
+`leading-tight` y sin `truncate`, así que el renglón se envuelve y no se corta:
+en un predio con tres clases largas la línea del CN ocupa un renglón más.
+
+Del catálogo se fueron dos claves huérfanas, `'Construido'` y `'Humedal'`.
+`'Suelo desnudo'` se quedó, y vale decir por qué: es también el rótulo de la
+métrica de `CoberturaPanel`, así que se verificó una por una con `git grep`
+antes de borrar. Se comprobó que la red las ve: con `'Construido'` repuesta,
+«NINGUNA ENTRADA DEL CATÁLOGO QUEDÓ HUÉRFANA» se pone roja y la nombra.
+
+El catálogo queda en **3.425 entradas, 557 kB** (570.286 bytes).
 
 ---
 

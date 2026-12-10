@@ -26,6 +26,7 @@ import { COBERTURAS, coefEscorrentiaAnual, escurrimientoSCS, type GrupoHidro } f
 import type { FuenteRelieve } from './grillaElevacion';
 import { UMBRAL_MESETAS, type MuestreoDEM } from './elevacion/muestreo';
 import type { Aviso } from './aviso';
+import { CLASES_WC } from './cobertura';
 
 // ─── Mapeo ESA WorldCover → coberturas SCS ────────────────────────────────────
 
@@ -609,20 +610,22 @@ export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCa
 }
 
 /**
- * Las once clases de WorldCover con el nombre que se lee en pantalla.
+ * El nombre de pantalla de una clase de WorldCover.
  *
- * Estaban adentro de `nombreWC`, y ahí no existían para el guardia de textos,
- * que declara nombres de módulo. `CuencaPanel` las imprime en la línea del CN
- * ponderado por cobertura y las traduce en el borde.
+ * Sale de `CLASES_WC`, que es **la** tabla de la clasificación. Hasta la 2d-31
+ * este módulo tenía su propia copia a mano de las once clases, con tres
+ * nombres más cortos —«Construido», «Suelo desnudo», «Humedal»—, y así la
+ * misma clase salía escrita de dos maneras según por dónde hubiera pasado el
+ * dato: la línea del CN ponderado decía «Construido» y la de lo que no es
+ * tierra de pastoreo «Construido / urbano», para la misma clase y en la misma
+ * app. El catálogo de idiomas pagaba catorce entradas por once clases, y cada
+ * idioma nuevo pagaba lo mismo.
+ *
+ * Los tres consumidores —`CuencaPanel`, `SwalesPanel` y la nota de
+ * `CutFillPanel`— lo traducen en el borde con `t()`.
  */
-const NOMBRE_WORLDCOVER: Record<number, string> = {
-  10: 'Bosque / arbolado', 20: 'Arbustal', 30: 'Pastizal', 40: 'Cultivo',
-  50: 'Construido', 60: 'Suelo desnudo', 70: 'Nieve / hielo', 80: 'Agua',
-  90: 'Humedal', 95: 'Manglar', 100: 'Musgo / liquen',
-};
-
 function nombreWC(wc: number): string {
-  return NOMBRE_WORLDCOVER[wc] ?? `Clase ${wc}`;
+  return CLASES_WC[wc]?.nombre ?? `Clase ${wc}`;
 }
 
 /** Períodos de retorno ofrecidos en la UI (los que calcula `climaExtremos`). */

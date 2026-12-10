@@ -387,9 +387,6 @@ const BLOQUES_INDIRECTOS: Array<{
   // de ajuste del tc, que vivían adentro de `ajusteKirpich`.
   { rel: 'lib/cuenca.ts',                nombre: 'COBERTURAS' },
   { rel: 'lib/cuenca.ts',                nombre: 'RAZON_AJUSTE_TC' },
-  // Las once clases de WorldCover: es lo que el panel lista en el CN
-  // ponderado por cobertura. También vivían adentro de una función.
-  { rel: 'lib/hidrologiaPredio.ts',      nombre: 'NOMBRE_WORLDCOVER' },
   // La línea de una cuenca archivada. Era un template literal armado al
   // correr —o sea, inexistente para el catálogo— y ahora es una plantilla.
   { rel: 'lib/cuencasGuardadas.ts',      nombre: 'RESUMEN_CUENCA' },
@@ -516,11 +513,10 @@ const BLOQUES_INDIRECTOS: Array<{
   // hace falta declararlos con `salvo`: un `#006400` y un `vegetacion` no son
   // prosa para este guardia.
   //
-  // Son las mismas once que `NOMBRE_WORLDCOVER` de `lib/hidrologiaPredio.ts`,
-  // con tres nombres distintos —ahí son «Construido», «Suelo desnudo» y
-  // «Humedal»—, y por eso el catálogo paga catorce entradas para once clases.
-  // Unificarlas cambia lo que imprime el panel de la cuenca y es una decisión
-  // propia, no un arreglo de esta rebanada.
+  // Son **la** tabla de las once clases desde la 2d-31: `lib/hidrologiaPredio`
+  // tenía su propia copia con tres nombres más cortos y ahora lee de acá, así
+  // que el catálogo paga once entradas para once clases y la misma clase se
+  // escribe igual en los cuatro paneles que la nombran.
   { rel: 'lib/cobertura.ts',             nombre: 'AVISOS' },
   { rel: 'lib/cobertura.ts',             nombre: 'CLASES_WC' },
 ];
