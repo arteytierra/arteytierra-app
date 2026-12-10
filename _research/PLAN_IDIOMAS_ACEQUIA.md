@@ -358,6 +358,79 @@ Queda una inconsistencia de marca que es de Jonatan y no se tocó: la clave
 es la única de la app que lo hace. Cambiarla cambia texto impreso en
 castellano.
 
+### 4.6 La cobertura del suelo · **hecha (10/12/2026)**
+
+La rebanada 2d-30: `CoberturaPanel.tsx` con su motor, `lib/cobertura.ts`.
+
+**Lo que esta rebanada encontró, y que no estaba en ninguna de las anteriores:
+prosa guardada en la base.** `DatosCobertura` viaja entero adentro de
+`panel_inputs` del proyecto, y ahí viajaban también `cn_hint` —la nota de
+escorrentía— y `interpretacion` —las hasta cinco líneas de lectura de la
+composición—, armadas con los números adentro el día del análisis. Dos
+problemas en el mismo campo: una oración con el número adentro **no tiene
+clave** que buscar en el catálogo, y una oración **guardada** queda en el
+idioma del día en que se guardó.
+
+El contrato `Aviso` resuelve el primero y ya tenía una respuesta para el
+segundo: `avisoGuardado`, que envuelve la oración vieja en una clave que el
+catálogo no tiene y la imprime tal cual. Es la respuesta correcta para
+`ResultadoPatron`, donde el veredicto acompaña a unas líneas que el usuario
+dibujó y se midió ese día. **Acá no**, y la diferencia vale escribirla: esta
+prosa no es el registro de nada, es una función de los porcentajes, y los
+porcentajes **sí** se guardan. Así que se dejan de guardar y se derivan de
+`items` al mostrarlas, que es exactamente lo que `forrajePorCobertura` hizo el
+17/10/2026 por el otro motivo. El resultado es mejor que una migración: un
+proyecto analizado en 2026 y abierto en portugués lee la lectura en
+portugués, sin tocar una fila de la base.
+
+**La regla, para la rebanada que venga:** antes de convertir un motor, mirar
+si su resultado se guarda. Si lo que se guarda es el registro de una decisión
+o de una medición de ese día, va `avisoGuardado`; si es una función de datos
+que también se guardan, **no se guarda más y se deriva**. Los otros tres
+campos de `DatosCobertura` que son prosa —`dominante` y los `nombre` de
+`top`— sí se quedan, porque el informe los lee y el informe es la fase 3.
+
+**Una oración cambió de redacción.** La de las clases sin medición decía
+«40 % del predio es cultivo y no hay ninguna medición de campo para esas
+clases», con los nombres de clase en minúscula y unidos con «y». Las dos
+cosas pasaban adentro del motor y las dos son decisiones de idioma: bajarle la
+mayúscula a un rótulo traducido es **otra clave** (es lo que la 2d-26 sacó del
+motor de la sombra) y la «y» no es la conjunción de todos los idiomas. El
+contrato ya sabe traducir una lista rótulo por rótulo y unirla él, así que la
+oración se dice con la lista entre paréntesis y la lista viaja en `rotulos`.
+
+**Las once clases de ESA WorldCover entran al catálogo por su nombre**, con la
+clave en el `valor` numérico, que es lo que se guarda y lo que tres módulos
+indexan. Faltaban tres —«Construido / urbano», «Suelo desnudo / ralo» y
+«Humedal herbáceo»— y las otras ocho ya estaban, porque
+`lib/hidrologiaPredio.ts` tiene **su propia tabla de las mismas once clases**
+con tres nombres más cortos. El catálogo paga catorce entradas para once
+clases. Unificarlas cambia lo que imprime el panel de la cuenca, así que es
+una decisión propia y no un arreglo de esta rebanada; queda anotada.
+
+**Lo que sigue en castellano acá, y por qué.** `datos.fuente` es la atribución
+de ESA WorldCover y del Planetary Computer: viaja como cita y se imprime tal
+cual, la misma deuda declarada de `DatosSuelo.fuente`. Y el `e.message` de un
+fetch fallado —los dos `throw` del motor y lo que contesta
+`app/api/cobertura`—, que es la deuda del idioma del servidor: la pantalla
+traduce el reemplazo de cuando lo que vino no es un `Error`, que es lo mismo
+que hacen el clima y el suelo desde la 2d y la 2d-18.
+
+La red propia es `tests/unit/diseno/coberturaIdioma.test.ts`: las marcas sin
+valor por todas las ramas alcanzables, que los avisos declarados y los
+alcanzables sean el mismo conjunto, que el nombre de la clase viaje como
+rótulo y no como dato —si alguien lo mueve, la cobertura sigue en verde y la
+pantalla portuguesa imprime «Cobertura dominante: Bosque / arbolado»—, que
+una lista de clases se traduzca una por una, y que el castellano no se haya
+movido una letra al volverse plantilla. Se comprobó que falla: con el rótulo
+pasado a dato se pone rojo, y con una plantilla sin su valor nombra la marca
+que falta.
+
+Las cuentas. La cáscara baja a **12.432 palabras en 83 archivos** (−257, el
+archivo entero). El catálogo portugués pasa a **3.413 entradas, 553 kB**
+(566.661 bytes) y el chunk de cliente que lo lleva a **510 kB** (521.996
+bytes): +29 entradas, +6 kB de catálogo y +5 kB de chunk.
+
 ---
 
 ## 5. El diseño: el patrón que el repo ya probó
@@ -2229,7 +2302,7 @@ bytes): +11 kB.
 
 #### Lo que falta de la fase 2
 
-**12.689 palabras en 84 archivos.** Es el trabajo que hace que prender la
+**12.432 palabras en 83 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión.
 
@@ -2245,17 +2318,18 @@ escrita entera en algún lado) y la que no manda bytes de más al servidor. No
 entra en una rebanada de traducción.
 
 Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`app/arrepentimiento` 295, `CoberturaPanel.tsx` 257,
-`MasterPlanPanel.tsx` 207, `ElectrificadorBloque.tsx` 201,
-`EntornoPanel.tsx` 192, `ProyectosPanel.tsx` y `SombrasPanel.tsx` 180 cada
-uno, `AptitudPanel.tsx` 177 y `TopografiaPanel.tsx` 175.
+`app/arrepentimiento` 295, `MasterPlanPanel.tsx` 207,
+`ElectrificadorBloque.tsx` 201, `EntornoPanel.tsx` 192, `ProyectosPanel.tsx` y
+`SombrasPanel.tsx` 180 cada uno, `AptitudPanel.tsx` 177 y
+`TopografiaPanel.tsx` 175.
 
-**La próxima es `CoberturaPanel.tsx`:** 257 palabras, el renglón de cáscara
+**La próxima es `MasterPlanPanel.tsx`:** 207 palabras, el renglón de cáscara
 más grande que queda sin una decisión o la fase 3 adelante —arriba de él
 quedan `InformeView.tsx` 2.902 y `EntregasDePapel.tsx` 537, que son de la fase
 3; `app/api/` 1.205, que espera la decisión del idioma del servidor;
 `app/guia` 908; `app/terminos` 724 y `app/privacidad` 592, que son del
-abogado; y `app/arrepentimiento` 295, que es la Ley 24.240—.
+abogado; y `app/arrepentimiento` 295, que es la Ley 24.240—. Lleva adentro
+`TIPOS_ITEM` de `lib/masterplan.ts`, que ya está declarado en el guardia.
 
 **Y dos que estaban mal clasificados.** `EntregasDePapel.tsx` (537) y
 `ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así

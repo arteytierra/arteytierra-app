@@ -5768,4 +5768,65 @@ export const pt: Catalogo = {
     'A linha mede {largo} m. A norma avisa que em tubulações de mais de {tope} m pode ser necessário ventilar mais para conseguir enchê-la.',
   'No hay ningún punto alto de más de {prom} m de prominencia en esta traza. Con un DEM de 30 m eso puede ser el terreno o puede ser el dato: si la traza se va a enterrar, conviene bajar el umbral o relevar el perfil con GPS.':
     'Não há nenhum ponto alto de mais de {prom} m de proeminência neste traçado. Com um DEM de 30 m isso pode ser o terreno ou pode ser o dado: se o traçado vai ser enterrado, convém baixar o limiar ou levantar o perfil com GPS.',
+
+  // ── 2d-30 · la cobertura del suelo ────────────────────────────────────────
+  // El marco del panel, las tres clases de WorldCover que todavía no estaban
+  // y las plantillas del motor, que desde esta rebanada no escribe oraciones.
+
+  'Cobertura del suelo (satelital)': 'Cobertura do solo (satelital)',
+  'Marcá los mojones del predio para analizar su cobertura vegetal.':
+    'Marque os marcos do terreno para analisar sua cobertura vegetal.',
+  'Marcá al menos 3 mojones para delimitar el predio.':
+    'Marque pelo menos 3 marcos para delimitar o terreno.',
+  'No se pudo obtener la cobertura.': 'Não foi possível obter a cobertura.',
+  'Analizando cobertura…': 'Analisando cobertura…',
+  'Volver a analizar': 'Analisar de novo',
+  'Analizar cobertura del predio': 'Analisar a cobertura do terreno',
+  'Arbolado': 'Arvoredo',
+
+  // Las tres clases de WorldCover que la tabla del CN no nombra igual: ahí
+  // son «Construido», «Suelo desnudo» y «Humedal», y acá llevan el nombre
+  // largo de la clasificación.
+  'Construido / urbano': 'Construído / urbano',
+  'Suelo desnudo / ralo': 'Solo exposto / ralo',
+  'Humedal herbáceo': 'Área úmida herbácea',
+
+  // La banda de forraje medido de las clases del predio.
+  'Forraje medido en clases de cobertura como las de este predio: *{min} a {max} kg MS/ha·año*.':
+    'Forragem medida em classes de cobertura como as deste terreno: *{min} a {max} kg MS/ha·ano*.',
+  'Es una banda y no un número: sale de {sitios} sitios medidos en el mundo, y se calculó sobre el {pct} % del predio.':
+    'É uma faixa e não um número: sai de {sitios} locais medidos no mundo, e foi calculada sobre {pct} % do terreno.',
+  'Pastoreo muestra otro número y no mide lo mismo que este.':
+    'Pastoreio mostra outro número e não mede o mesmo que este.',
+  'Esta banda sale de mediciones de campo en sitios cuya cobertura satelital es como la de acá: doce sitios, cuatro continentes. El de Pastoreo sale de la lluvia anual y no mira qué crece encima. Cuando difieren mucho es porque el predio tiene monte o suelo desnudo, y el de la lluvia no lo sabe.':
+    'Esta faixa sai de medições de campo em locais cuja cobertura de satélite é como a daqui: doze locais, quatro continentes. O de Pastoreio sai da chuva anual e não olha o que cresce em cima. Quando diferem muito é porque o terreno tem mata ou solo exposto, e o da chuva não sabe disso.',
+  'Lo que la banda no puede estrechar es justo lo que más mueve el número: cuánta luz llega al piso. Medido contra su propio rodal, la capa herbácea de un bosque va del 0,4 % bajo conífera cerrada al 92 % en una pradera con leñosas dispersas —un factor 236— y la clase de cobertura no distingue entre esos dos. Por eso hay una banda ancha en vez de un número cómodo.':
+    'O que a faixa não pode estreitar é justamente o que mais move o número: quanta luz chega ao chão. Medida contra o seu próprio povoamento, a camada herbácea de uma mata vai de 0,4 % sob conífera fechada a 92 % num campo com lenhosas dispersas —um fator 236— e a classe de cobertura não distingue esses dois. Por isso há uma faixa larga em vez de um número cómodo.',
+  'Hay una medición que lo muestra adentro de un solo bosque: en Colorado, las parcelas bajo dosel de pino y las aberturas del mismo rodal, cosechadas el mismo día, dan 39 y 658 kg MS/ha·año. El clima de las dos es idéntico.':
+    'Há uma medição que mostra isso dentro de uma só mata: no Colorado, as parcelas sob dossel de pinheiro e as clareiras do mesmo povoamento, colhidas no mesmo dia, dão 39 e 658 kg MS/ha·ano. O clima das duas é idêntico.',
+
+  // Las plantillas del motor: la nota de escorrentía, la lectura de la
+  // composición y las tres advertencias de la banda.
+  'Alta proporción de suelo desnudo/impermeable: esperá más escorrentía (CN alto).':
+    'Alta proporção de solo exposto/impermeável: espere mais escoamento (CN alto).',
+  'Buena cobertura arbórea: menor escorrentía y más infiltración (CN bajo).':
+    'Boa cobertura arbórea: menor escoamento e mais infiltração (CN baixo).',
+  'Cobertura mixta: escorrentía moderada.': 'Cobertura mista: escoamento moderado.',
+  'Cobertura dominante: {clase} ({pct} %).': 'Cobertura dominante: {clase} ({pct} %).',
+  '{pct} % de bosque/arbolado — valor para biodiversidad, sombra y captura de carbono.':
+    '{pct} % de mata/arvoredo — valor para biodiversidade, sombra e captura de carbono.',
+  '{pct} % de suelo desnudo/ralo: prioridad de restauración con cobertura vegetal.':
+    '{pct} % de solo exposto/ralo: prioridade de restauração com cobertura vegetal.',
+  '{pct} % construido/urbano dentro del polígono — revisá que el límite del predio sea correcto.':
+    '{pct} % construído/urbano dentro do polígono — confira se o limite do terreno está correto.',
+  '{pct} % de cultivo: base para planificar rotaciones y riego por sector.':
+    '{pct} % de cultivo: base para planejar rotações e irrigação por setor.',
+  'Predio mayormente natural. Usá el % de pastizal/arbusto para calibrar la carga de pastoreo.':
+    'Terreno predominantemente natural. Use o % de campo/arbusto para calibrar a lotação.',
+  '{pct} % del predio tiene clases sin ninguna medición de campo ({clases}): queda afuera de la banda.':
+    '{pct} % do terreno tem classes sem nenhuma medição de campo ({clases}): fica fora da faixa.',
+  'La banda se calculó sobre el {pct} % del predio, así que dice poco del resto.':
+    'A faixa foi calculada sobre {pct} % do terreno, então diz pouco do resto.',
+  'La clase de cobertura sola no define el forraje: entre los sitios medidos de estas clases hay un factor {factor}. Lo que estrecha la banda es la lluvia, y el dosel cuando hay monte.':
+    'A classe de cobertura sozinha não define a forragem: entre os locais medidos dessas classes há um fator {factor}. O que estreita a faixa é a chuva, e o dossel quando há mata.',
 };

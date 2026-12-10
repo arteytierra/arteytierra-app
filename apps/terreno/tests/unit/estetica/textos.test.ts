@@ -164,6 +164,14 @@ const TRADUCIDOS = [
   // terminadas —el detalle de cada ventosa traía la prominencia adentro— y
   // ahora devuelven plantillas del contrato `Aviso`.
   'components/MangueraVentosasBloque.tsx',
+  // 2d-30 · la cobertura del suelo, con su motor. Entra con dos cosas que
+  // antes se guardaban escritas: la lectura de la composición y la nota de
+  // escorrentía viajaban como prosa adentro de `DatosCobertura`, así que un
+  // proyecto analizado en castellano las iba a seguir mostrando en castellano.
+  // Ahora se derivan de `items` al mostrarlas y son plantillas del contrato
+  // `Aviso`. Lo que el guardia no puede ver de esta rebanada lo mira
+  // `tests/unit/diseno/coberturaIdioma.test.ts`.
+  'components/CoberturaPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -496,6 +504,25 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'components/MangueraVentosasBloque.tsx', nombre: 'ROTULO_MOTIVO' },
   { rel: 'components/CalendarioPanel.tsx', nombre: 'APTITUD_NOMBRE' },
   { rel: 'components/CalendarioPanel.tsx', nombre: 'LEYENDA' },
+  // 2d-30 · la cobertura del suelo. `AVISOS` son plantillas del contrato
+  // `Aviso`, como las de la alcantarilla y las tres de Keyline; las marcas sin
+  // valor y los avisos que ninguna rama alcanza los mira
+  // `tests/unit/diseno/coberturaIdioma.test.ts`.
+  //
+  // `CLASES_WC` son las once clases de ESA WorldCover con el nombre de la
+  // clasificación: la **clave** es el `valor` numérico, que se guarda en el
+  // proyecto y con el que tres módulos indexan, así que lo que se traduce es
+  // el nombre y se traduce en el borde. El `color` y el `grupo` son dato y no
+  // hace falta declararlos con `salvo`: un `#006400` y un `vegetacion` no son
+  // prosa para este guardia.
+  //
+  // Son las mismas once que `NOMBRE_WORLDCOVER` de `lib/hidrologiaPredio.ts`,
+  // con tres nombres distintos —ahí son «Construido», «Suelo desnudo» y
+  // «Humedal»—, y por eso el catálogo paga catorce entradas para once clases.
+  // Unificarlas cambia lo que imprime el panel de la cuenca y es una decisión
+  // propia, no un arreglo de esta rebanada.
+  { rel: 'lib/cobertura.ts',             nombre: 'AVISOS' },
+  { rel: 'lib/cobertura.ts',             nombre: 'CLASES_WC' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y

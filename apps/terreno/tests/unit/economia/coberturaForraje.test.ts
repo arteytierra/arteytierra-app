@@ -17,6 +17,7 @@
  *    pero cuyo cociente sí vale.
  */
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '@/lib/aviso';
 import {
   bandaDeClase, forrajePorCobertura, CLASES_PASTOREABLES, CLASES_WC,
   type ItemCobertura,
@@ -186,7 +187,8 @@ describe('la banda del predio', () => {
     expect(f?.pct_con_fuente).toBe(50);
     // Multiplicar la banda por las hectáreas del predio sobreestimaría al doble,
     // y el 50 % está en la salida justamente para que no se haga.
-    expect(f?.advertencias.join(' ')).not.toContain('queda afuera de la banda');
+    expect(f?.advertencias.map(textoDeAviso).join(' '))
+      .not.toContain('queda afuera de la banda');
   });
 
   it('el cultivo queda afuera y se nombra', () => {
@@ -195,7 +197,8 @@ describe('la banda del predio', () => {
     expect(f?.pct_con_fuente).toBe(60);
     expect(f?.pct_sin_fuente).toBe(40);
     expect(f?.clases_sin_fuente).toEqual(['Cultivo']);
-    expect(f?.advertencias.some(a => a.includes('40 %') && a.includes('cultivo'))).toBe(true);
+    expect(f?.advertencias.map(textoDeAviso)
+      .some(a => a.includes('40 %') && a.includes('Cultivo'))).toBe(true);
   });
 
   it('un predio todo manglar devuelve null: antes devolvía 0', () => {
@@ -214,15 +217,18 @@ describe('la banda del predio', () => {
     expect(f?.kg_ms_ha_anio_min).toBe(350);
     expect(f?.kg_ms_ha_anio_max).toBe(10630);
     expect(f?.pct_con_fuente).toBe(0.5);
-    expect(f?.advertencias.some(a => a.includes('0.5 %') || a.includes('0,5 %'))).toBe(true);
+    expect(f?.advertencias.map(textoDeAviso)
+      .some(a => a.includes('0.5 %') || a.includes('0,5 %'))).toBe(true);
   });
 
   it('avisa que la clase sola no define el forraje cuando la banda es ancha', () => {
     const ancho = forrajePorCobertura(predio([30, 100]));
-    expect(ancho?.advertencias.some(a => a.includes('factor 30'))).toBe(true);
+    expect(ancho?.advertencias.map(textoDeAviso)
+      .some(a => a.includes('factor 30'))).toBe(true);
     const angosto = forrajePorCobertura(predio([20, 100]));
     // Lesbos sola da 300-5.800, que también es ancho: 19 veces.
-    expect(angosto?.advertencias.some(a => a.includes('factor 19'))).toBe(true);
+    expect(angosto?.advertencias.map(textoDeAviso)
+      .some(a => a.includes('factor 19'))).toBe(true);
   });
 });
 

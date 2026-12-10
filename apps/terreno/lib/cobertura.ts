@@ -8,7 +8,12 @@
  * `forrajePorCobertura` no se guarda con el resto: se calcula al mostrarlo,
  * desde `items`. Así un proyecto guardado antes del 17/10/2026 también recibe la
  * banda medida en vez del número inventado que tenía adentro.
+ *
+ * `interpretarCobertura` y `notaDeEscorrentia` tampoco, desde la 2d-30, y por el
+ * segundo motivo: una oración guardada el día del análisis queda en el idioma de
+ * ese día. Las tres salen de `items`, que sí se guarda.
  */
+import type { Aviso } from './aviso';
 import { FORRAJE_MEDIDO } from './forrajeMedido';
 import type { Mojon } from './types';
 
@@ -34,6 +39,38 @@ export const CLASES_WC: Record<number, ClaseCobertura> = {
   100: { valor: 100, nombre: 'Musgo / liquen',      color: '#fae6a0', grupo: 'vegetacion' },
 };
 
+/**
+ * Lo que este motor tiene para decir, una oración por línea.
+ *
+ * Hasta la 2d-30 las armaba con los números adentro —`` `${arbolado_pct} % de
+ * bosque/arbolado — valor para…` ``— y así **no se pueden traducir**: no hay
+ * clave estable que buscar en el catálogo. Ahora el motor devuelve la
+ * plantilla más los valores y la pantalla la cierra con `traducirAviso`. Ver
+ * el contrato en `lib/aviso.ts`.
+ *
+ * La lista de clases sin medición viaja en `rotulos` y no pegada: el contrato
+ * traduce cada nombre y los une él, porque unir es una decisión de idioma.
+ * Esa oración cambió de redacción por eso —antes decía
+ * «… es pastizal y cultivo y no hay…», con los nombres en minúscula y unidos
+ * con «y»— y las dos cosas quedaban del lado del motor: bajarle la mayúscula a
+ * un rótulo traducido es una decisión de idioma (2d-26) y la «y» no es la
+ * conjunción de todos los idiomas.
+ */
+export const AVISOS = {
+  CN_IMPERMEABLE: 'Alta proporción de suelo desnudo/impermeable: esperá más escorrentía (CN alto).',
+  CN_ARBOLADO:    'Buena cobertura arbórea: menor escorrentía y más infiltración (CN bajo).',
+  CN_MIXTO:       'Cobertura mixta: escorrentía moderada.',
+  DOMINANTE:      'Cobertura dominante: {clase} ({pct} %).',
+  ARBOLADO:       '{pct} % de bosque/arbolado — valor para biodiversidad, sombra y captura de carbono.',
+  DESNUDO:        '{pct} % de suelo desnudo/ralo: prioridad de restauración con cobertura vegetal.',
+  CONSTRUIDO:     '{pct} % construido/urbano dentro del polígono — revisá que el límite del predio sea correcto.',
+  CULTIVO:        '{pct} % de cultivo: base para planificar rotaciones y riego por sector.',
+  NATURAL:        'Predio mayormente natural. Usá el % de pastizal/arbusto para calibrar la carga de pastoreo.',
+  SIN_MEDICION:   '{pct} % del predio tiene clases sin ninguna medición de campo ({clases}): queda afuera de la banda.',
+  POCO_PREDIO:    'La banda se calculó sobre el {pct} % del predio, así que dice poco del resto.',
+  FACTOR_ABIERTO: 'La clase de cobertura sola no define el forraje: entre los sitios medidos de estas clases hay un factor {factor}. Lo que estrecha la banda es la lluvia, y el dosel cuando hay monte.',
+} as const;
+
 export interface ItemCobertura {
   clase: ClaseCobertura;
   pct:   number;   // % del predio
@@ -47,10 +84,63 @@ export interface DatosCobertura {
   artificial_pct: number;
   suelo_pct:    number;            // suelo desnudo
   dominante:    string;            // clase dominante
-  cn_hint:      string;            // nota sobre escorrentía/CN
-  interpretacion: string[];
   anio:         number;
   fuente:       string;
+}
+
+/**
+ * El porcentaje del predio que cumple un predicado de clase.
+ *
+ * Vivía adentro de `obtenerCobertura` como cierre, y la 2d-30 lo sacó al
+ * módulo porque ahora lo necesitan también las dos lecturas que se derivan al
+ * mostrarlas: una sola definición para que el porcentaje guardado y el
+ * recalculado no puedan separarse.
+ */
+function pctDe(
+  items: readonly ItemCobertura[],
+  pred: (c: ClaseCobertura) => boolean,
+): number {
+  return Math.round(items.filter(it => pred(it.clase)).reduce((s, it) => s + it.pct, 0) * 10) / 10;
+}
+
+/**
+ * La nota de escorrentía, derivada de `items` y no leída del proyecto.
+ *
+ * **No se guarda, y eso es la corrección.** Hasta la 2d-30 viajaba escrita
+ * adentro de `DatosCobertura`, así que un proyecto analizado en castellano
+ * guardaba la oración en castellano y la seguía mostrando en castellano para
+ * siempre. Los porcentajes sí se guardan, y de ellos sale la oración: un
+ * proyecto de 2026 abierto en portugués la lee en portugués, sin migración.
+ * Es el mismo movimiento que `forrajePorCobertura` hizo el 17/10/2026 por el
+ * otro motivo —el número viejo adentro— y ahora hay dos.
+ */
+export function notaDeEscorrentia(items: readonly ItemCobertura[]): Aviso {
+  const artificial = pctDe(items, c => c.grupo === 'artificial');
+  const suelo      = pctDe(items, c => c.valor === 60);
+  const arbolado   = pctDe(items, c => c.valor === 10);
+  if (artificial + suelo > 30) return { clave: AVISOS.CN_IMPERMEABLE };
+  if (arbolado > 40)           return { clave: AVISOS.CN_ARBOLADO };
+  return { clave: AVISOS.CN_MIXTO };
+}
+
+/** La lectura de la composición, por el mismo motivo que la nota de arriba. */
+export function interpretarCobertura(items: readonly ItemCobertura[]): Aviso[] {
+  const arbolado   = pctDe(items, c => c.valor === 10);
+  const cultivo    = pctDe(items, c => c.valor === 40);
+  const suelo      = pctDe(items, c => c.valor === 60);
+  const artificial = pctDe(items, c => c.grupo === 'artificial');
+  const primera    = items[0];
+  const out: Aviso[] = [{
+    clave:   AVISOS.DOMINANTE,
+    datos:   { pct: primera?.pct ?? 0 },
+    rotulos: { clase: primera?.clase.nombre ?? '—' },
+  }];
+  if (arbolado >= 10)   out.push({ clave: AVISOS.ARBOLADO,   datos: { pct: arbolado } });
+  if (suelo >= 15)      out.push({ clave: AVISOS.DESNUDO,    datos: { pct: suelo } });
+  if (artificial >= 10) out.push({ clave: AVISOS.CONSTRUIDO, datos: { pct: artificial } });
+  if (cultivo >= 20)    out.push({ clave: AVISOS.CULTIVO,    datos: { pct: cultivo } });
+  if (out.length === 1) out.push({ clave: AVISOS.NATURAL });
+  return out;
 }
 
 interface RespCobertura {
@@ -117,7 +207,7 @@ export interface ForrajeDeCobertura {
   clases_sin_fuente: string[];
   /** Cuántos sitios medidos hay detrás de la banda. */
   sitios: number;
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -252,20 +342,26 @@ export function forrajePorCobertura(items: readonly ItemCobertura[]): ForrajeDeC
   const redondearPct = (x: number) => Math.round(x * 10) / 10;
   const min = Math.round(acumMin / pctConFuente);
   const max = Math.round(acumMax / pctConFuente);
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   if (pctSinFuente > 0) {
-    advertencias.push(
-      `${redondearPct(pctSinFuente)} % del predio es ${clasesSinFuente.join(' y ').toLowerCase()} y no hay ninguna medición de campo para esas clases: queda afuera de la banda.`,
-    );
+    advertencias.push({
+      clave:   AVISOS.SIN_MEDICION,
+      datos:   { pct: redondearPct(pctSinFuente) },
+      rotulos: { clases: clasesSinFuente },
+    });
   }
   if (pctConFuente < 20) {
-    advertencias.push(`La banda se calculó sobre el ${redondearPct(pctConFuente)} % del predio, así que dice poco del resto.`);
+    advertencias.push({
+      clave: AVISOS.POCO_PREDIO,
+      datos: { pct: redondearPct(pctConFuente) },
+    });
   }
   if (min > 0 && max / min >= 5) {
-    advertencias.push(
-      `La clase de cobertura sola no define el forraje: entre los sitios medidos de estas clases hay un factor ${Math.round(max / min)}. Lo que estrecha la banda es la lluvia, y el dosel cuando hay monte.`,
-    );
+    advertencias.push({
+      clave: AVISOS.FACTOR_ABIERTO,
+      datos: { factor: Math.round(max / min) },
+    });
   }
 
   return {
@@ -303,34 +399,15 @@ export async function obtenerCobertura(mojones: Mojon[]): Promise<DatosCobertura
     .filter(it => it.pct > 0)
     .sort((a, b) => b.pct - a.pct);
 
-  const pctDe = (pred: (c: ClaseCobertura) => boolean) =>
-    Math.round(items.filter(it => pred(it.clase)).reduce((s, it) => s + it.pct, 0) * 10) / 10;
-
-  const veg_pct        = pctDe(c => c.grupo === 'vegetacion');
-  const arbolado_pct   = pctDe(c => c.valor === 10);
-  const cultivo_pct    = pctDe(c => c.valor === 40);
-  const agua_pct       = pctDe(c => c.grupo === 'agua');
-  const artificial_pct = pctDe(c => c.grupo === 'artificial');
-  const suelo_pct      = pctDe(c => c.valor === 60);
+  const veg_pct        = pctDe(items, c => c.grupo === 'vegetacion');
+  const arbolado_pct   = pctDe(items, c => c.valor === 10);
+  const agua_pct       = pctDe(items, c => c.grupo === 'agua');
+  const artificial_pct = pctDe(items, c => c.grupo === 'artificial');
+  const suelo_pct      = pctDe(items, c => c.valor === 60);
   const dominante      = items[0]?.clase.nombre ?? '—';
-
-  // Nota de escorrentía/CN según impermeabilización y suelo desnudo.
-  const cn_hint =
-    artificial_pct + suelo_pct > 30 ? 'Alta proporción de suelo desnudo/impermeable: esperá más escorrentía (CN alto).'
-    : arbolado_pct > 40 ? 'Buena cobertura arbórea: menor escorrentía y más infiltración (CN bajo).'
-    : 'Cobertura mixta: escorrentía moderada.';
-
-  const interpretacion: string[] = [];
-  interpretacion.push(`Cobertura dominante: ${dominante} (${items[0]?.pct ?? 0} %).`);
-  if (arbolado_pct >= 10) interpretacion.push(`${arbolado_pct} % de bosque/arbolado — valor para biodiversidad, sombra y captura de carbono.`);
-  if (suelo_pct >= 15) interpretacion.push(`${suelo_pct} % de suelo desnudo/ralo: prioridad de restauración con cobertura vegetal.`);
-  if (artificial_pct >= 10) interpretacion.push(`${artificial_pct} % construido/urbano dentro del polígono — revisá que el límite del predio sea correcto.`);
-  if (cultivo_pct >= 20) interpretacion.push(`${cultivo_pct} % de cultivo: base para planificar rotaciones y riego por sector.`);
-  if (interpretacion.length === 1) interpretacion.push('Predio mayormente natural. Usá el % de pastizal/arbusto para calibrar la carga de pastoreo.');
 
   return {
     items, veg_pct, arbolado_pct, agua_pct, artificial_pct, suelo_pct, dominante,
-    cn_hint, interpretacion,
     anio: json.year ?? 2021,
     fuente: 'ESA WorldCover 10 m (2021) vía Microsoft Planetary Computer — orientativo',
   };
