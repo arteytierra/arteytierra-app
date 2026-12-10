@@ -60,6 +60,18 @@ interface Props {
   onInputs?:  (i: PastoreoInputs) => void;
 }
 
+/**
+ * «7» o «7-10»: el rango de días dicho en un solo pedazo.
+ *
+ * Se arma en la pantalla y no en el motor porque no tiene ninguna palabra:
+ * son dos números y un guión, y un guión entre dos números se escribe igual
+ * en los cuatro idiomas. Como clave de catálogo sería una entrada idéntica a
+ * su traducción en todos, que es el caso que la 2d-30 dejó nombrado.
+ */
+function rangoDeDias(r: readonly [number, number]): string {
+  return r[0] === r[1] ? String(r[0]) : `${r[0]}-${r[1]}`;
+}
+
 export function PastoreoPanel({
   areaHa, datosClima, mojones = [], tieneDibujo = false, onDibujar, onIrAClima,
   parcelas = [], onCaminosAcceso, cobertura = null, inicial, onInputs,
@@ -210,10 +222,11 @@ export function PastoreoPanel({
             undefined, texto => <b>{texto}</b>)}
         </p>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
-          Vos tenés: {pastura(tipo).ejemplos}. Descanso de {pastura(tipo).fresco_d[0]}
-          {pastura(tipo).fresco_d[1] !== pastura(tipo).fresco_d[0] ? `-${pastura(tipo).fresco_d[1]}` : ''} días
-          con tiempo fresco y {pastura(tipo).caluroso_d[0]}
-          {pastura(tipo).caluroso_d[1] !== pastura(tipo).caluroso_d[0] ? `-${pastura(tipo).caluroso_d[1]}` : ''} con calor.
+          {t('Vos tenés: {ejemplos}. Descanso de {fresco} días con tiempo fresco y {caluroso} con calor.', {
+            ejemplos: pastura(tipo).ejemplos,
+            fresco:   rangoDeDias(pastura(tipo).fresco_d),
+            caluroso: rangoDeDias(pastura(tipo).caluroso_d),
+          })}
         </p>
         {diag && (
           <div className="border-t border-bone-100 pt-1.5 space-y-0.5">
@@ -255,9 +268,14 @@ export function PastoreoPanel({
 
       {noPast.exclusiones.length > 0 && (
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
-          Del plano salen {Math.round(noPast.fraccion * 100)} % que no es tierra de pastoreo
-          ({noPast.exclusiones.map(e => `${e.nombre.toLowerCase()} ${e.pct} %`).join(', ')}), así que
-          la superficie arranca en {formatearNumero(haPastoreables)} ha y no en {formatearNumero(areaHa)}.
+          {t('Del plano salen {pct} % que no es tierra de pastoreo ({cuales}), así que la superficie arranca en {ha} ha y no en {total}.', {
+            pct:    Math.round(noPast.fraccion * 100),
+            cuales: noPast.exclusiones
+              .map(e => t('{clase} {pct} %', { clase: t(e.nombre).toLowerCase(), pct: e.pct }))
+              .join(', '),
+            ha:    formatearNumero(haPastoreables),
+            total: formatearNumero(areaHa),
+          })}
         </p>
       )}
       {banda && (

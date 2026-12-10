@@ -621,7 +621,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
 
             {banda && (
               <div className="rounded-lg border border-bone-200 bg-bone-50 p-2.5 space-y-1">
-                <p className="text-[10px] text-ink-700/60">El techo del sitio (Yp), según el agua que tuviera el perfil</p>
+                <p className="text-[10px] text-ink-700/60">{t('El techo del sitio (Yp), según el agua que tuviera el perfil')}</p>
                 <p className="font-mono text-sm text-ink-900">
                   {t('{desde} a {hasta} kg MS/ha', {
                     desde: formatearNumero(Math.round(banda.perfil_lleno)),

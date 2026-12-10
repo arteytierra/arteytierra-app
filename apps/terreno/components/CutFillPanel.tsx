@@ -135,9 +135,11 @@ interface Props {
 }
 
 export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo, seccion = 'embalse', datosClima = null, cuencaHa = null, grupoHidro = null, expansivo = null, muestreoRelieve = null, texturaSuelo = null, inicial = null, onInputs, guardadas = [], onGuardar, onAbrir, onEliminar, rodeo, onRodeo, onResumenRepresa, onCuencaCalculada, onMuroLinea, onPuntoDerrame, onSalidaVertedero, coefAnualPredio = null, composicionPredio = [] }: Props) {
-  const relieve = useTextoRelieve();
   const t  = useTextos();
   const tr = useTextosRicos();
+  // El nombre de la fuente es un dato —«swissALTI3D (~2 m)»— pero el
+  // reemplazo de cuando no se sabe cuál es, es una oración de pantalla.
+  const relieve = useTextoRelieve(t('el modelo de elevación'));
   const [selId,    setSelId]    = useState<string>(inicial?.poligonoId ?? '');
   const [cargando, setCargando] = useState(false);
   const [error,    setError]    = useState<string | null>(null);
@@ -978,7 +980,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
 
           <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1">
             <Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />
-            Volumen embalsado integrando la elevación de {relieve} bajo el nivel de agua (orientativo). El movimiento de tierra y la eficiencia del sitio están más abajo, según el tipo de obra.
+            {t('Volumen embalsado integrando la elevación de {relieve} bajo el nivel de agua (orientativo). El movimiento de tierra y la eficiencia del sitio están más abajo, según el tipo de obra.', { relieve })}
           </p>
 
           {/* ── El vaso real, al lado del dibujado (paso 2 del plan del vaso) ── */}
@@ -1207,7 +1209,11 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
               )}
               {balance && (
                 <p className="text-[9px] text-ink-700/50 leading-relaxed">
-                  {formatearNumero(balance.volumenAgua_m3)} m³ de agua ÷ {formatearNumero(balance.banco_m3)} m³ de tierra movida (en banco, con factor de contracción {muro.factorContraccion}).
+                  {t('{agua} m³ de agua ÷ {tierra} m³ de tierra movida (en banco, con factor de contracción {factor}).', {
+                    agua:   formatearNumero(balance.volumenAgua_m3),
+                    tierra: formatearNumero(balance.banco_m3),
+                    factor: muro.factorContraccion,
+                  })}
                 </p>
               )}
 
@@ -1231,7 +1237,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
               )}
               <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
                 <Info className="w-3 h-3 shrink-0 mt-0.5 text-moss-700/50" />
-                m³ de agua embalsada ÷ m³ del muro (terraplén). Cuanto más agua se embalsa con menos muro —un buen cuello de botella entre laderas— mayor la eficiencia y mejor el sitio elegido.
+                {t('m³ de agua embalsada ÷ m³ del muro (terraplén). Cuanto más agua se embalsa con menos muro —un buen cuello de botella entre laderas— mayor la eficiencia y mejor el sitio elegido.')}
               </p>
             </div>
           )}
@@ -1270,7 +1276,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
           <div className="border-t border-bone-200 pt-2.5 mt-1 space-y-2">
             <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">{t('Cuenca de aporte')}</p>
             {muroIdx === null ? (
-              <p className="text-[10px] text-ink-700/55 leading-relaxed">Elegí el lado del muro (paso 3) para delinear su cuenca de aporte.</p>
+              <p className="text-[10px] text-ink-700/55 leading-relaxed">{t('Elegí el lado del muro (paso 3) para delinear su cuenca de aporte.')}</p>
             ) : (
               <>
                 <div className="flex items-center justify-between gap-2">
@@ -1515,7 +1521,7 @@ function RepresaSimSection({
 
       {!datosClima ? (
         <p className="text-[10px] text-ink-700/55 bg-bone-50 rounded-lg px-2 py-1.5">
-          Cargá el clima (pestaña Clima) para simular el balance mensual de agua.
+          {t('Cargá el clima (pestaña Clima) para simular el balance mensual de agua.')}
         </p>
       ) : (
         <>
@@ -1539,8 +1545,10 @@ function RepresaSimSection({
           </div>
           {cobertura === COBERTURA_PREDIO && composicionPredio.length > 0 && (
             <p className="text-[9px] text-ink-700/55 leading-tight px-2 -mt-1">
-              Ponderado por lo que ve el satélite: {composicionPredio.slice(0, 3).map(c => `${c.nombre} ${c.pct}%`).join(' · ')}
-              {composicionPredio.length > 3 && ' …'}. Es el mismo criterio con el que se dimensionan swales y cuenca.
+              {t('Ponderado por lo que ve el satélite: {clases}{mas}. Es el mismo criterio con el que se dimensionan swales y cuenca.', {
+                clases: composicionPredio.slice(0, 3).map(c => `${t(c.nombre)} ${c.pct}%`).join(' · '),
+                mas:    composicionPredio.length > 3 ? ' …' : '',
+              })}
             </p>
           )}
 

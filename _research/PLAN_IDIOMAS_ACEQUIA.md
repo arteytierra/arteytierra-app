@@ -431,6 +431,72 @@ archivo entero). El catálogo portugués pasa a **3.413 entradas, 553 kB**
 (566.661 bytes) y el chunk de cliente que lo lleva a **510 kB** (521.996
 bytes): +29 entradas, +6 kB de catálogo y +5 kB de chunk.
 
+### 4.7 El agujero del paréntesis · **tapado (10/12/2026)**
+
+La rebanada 2d-31 no agrega una pantalla: arregla el guardia. Y de paso dice
+algo incómodo sobre todas las anteriores.
+
+`textoJsxDe`, la red que busca prosa escrita suelta entre etiquetas, descartaba
+**cualquier nodo con un paréntesis adentro**. El filtro tenía su razón: lo que
+queda de un genérico de TypeScript entre dos `<` se lee igual que texto
+—`Math.abs(u - metros80px)`, `, opts: Omit`— y había que sacarlo. El precio
+era que una oración de pantalla con un paréntesis era invisible.
+
+Y había un segundo agujero, más ancho, en el rango que captura: admitía una
+interpolación `\{[^{}]*\}` **sin llaves adentro**, y una con un literal de
+plantilla las tiene —`` {xs.map(x => `${x.a} ${x.b}`)} ``—. Ahí el rango no
+podía cruzar la interpolación, partía la oración en pedazos, y los pedazos se
+caían por el filtro de `=>`.
+
+**Por los dos juntos se escapaban doce oraciones**, todas en archivos que
+`TRADUCIDOS` declara traducidos: seis de `CutFillPanel`, dos de
+`PastoreoPanel`, dos de `ReservaPredioPanel`, una de `RepresaCriteriosBloque` y
+una de `CorteDeForrajeBloque`. Una de ellas —el párrafo de lo que sale del
+plano, en `PastoreoPanel`— es **casi gemela de una que sí está traducida** en
+`ProduccionPanel`: la oración quedó atrás en una edición y el guardia no pudo
+verla.
+
+Lo que esto dice del presupuesto: **la cáscara que falta no cambia** —esas
+doce oraciones vivían en archivos que la cuenta ya daba por hechos—, y eso es
+justamente el problema. Un archivo «declarado traducido» valía lo que la red
+podía ver de él. De acá sale una regla que vale para la fase 3: **cuando se
+afloja un filtro del guardia hay que volver a correrlo sobre todo lo
+declarado**, no sobre la rebanada del día.
+
+**El criterio nuevo.** Lo que distingue prosa de resto de genérico no es el
+signo: es el castellano. Dos palabras función distintas —`de`, `la`, `que`,
+`con`, `para`— y es una oración; `Math.abs(u - metros80px)` no tiene ninguna.
+Las palabras van **sin acento** a propósito: el `\b` de JavaScript es ASCII, así
+que `\bmás\b` no engancha nunca y ponerla sería engañarse.
+
+**Tres decisiones de la traducción que vale anotar.**
+
+El reemplazo de `useTextoRelieve` es texto de pantalla. El hook devuelve el
+nombre de la fuente —«swissALTI3D (~2 m)», que es un dato— pero cuando
+todavía no se sabe cuál es devuelve «el modelo de elevación», que es una
+oración. Como el hook ya acepta ese reemplazo por parámetro, se traduce en el
+borde: `useTextoRelieve(t('el modelo de elevación'))`. El hook no se toca, y
+los otros cinco paneles que lo usan entran con su rebanada.
+
+El botón adentro de la oración se resuelve con el énfasis de `tr`. En
+`ReservaPredioPanel` la oración tenía un botón «Captación» en el medio, armado
+con tres pedazos de JSX. El mecanismo que el repo ya tiene para un tramo con
+su propio envoltorio es `*asi*`, y el envoltorio puede ser un botón igual que
+un `<b>`: la oración queda entera en una clave y el tramo enfatizado recibe el
+`onClick`.
+
+Y lo que viaja como dato, declarado: los `ejemplos` de la tabla `DESCANSOS` de
+`lib/manejos.ts` —«pasto ovillo, cebadilla, festuca alta…»—. Son nombres
+comunes de forrajeras y traducirlos al portugués de Brasil es una decisión de
+contenido con fuente, no una rebanada de cáscara: «cebadilla» no es una palabra
+que se adivine. Por ahora la oración está en portugués con la lista en
+castellano adentro, que es la misma deuda declarada de `DatosSuelo.fuente`, y
+la tabla queda nombrada para cuando se pague.
+
+Las cuentas. La cáscara **no se mueve**: sigue en 12.432 palabras en 83
+archivos. El catálogo portugués pasa a **3.427 entradas, 557 kB** (570.346
+bytes): +14 entradas y +4 kB.
+
 ---
 
 ## 5. El diseño: el patrón que el repo ya probó

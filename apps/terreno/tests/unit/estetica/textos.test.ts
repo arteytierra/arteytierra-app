@@ -941,6 +941,23 @@ function pareceOracion(v: string, minimo = 2): boolean {
 }
 
 /**
+ * Las palabras función del castellano que aparecen en cualquier oración.
+ *
+ * Es el criterio con el que `textoJsxDe` decide si un tramo con paréntesis es
+ * prosa o resto de código. Se cuentan **distintas** —un `de` repetido no
+ * suma dos— y van sin acento a propósito: el `\b` de JavaScript es ASCII, así
+ * que `\bmás\b` no engancha nunca y poner la palabra sería engañarse. Con
+ * las que quedan alcanza: ninguna oración de pantalla de este repo tiene
+ * menos de dos.
+ */
+const PALABRAS_FUNCION =
+  /\b(?:de|del|la|el|los|las|un|una|que|con|por|para|en|al|lo|se|su|sus|y|o|si|no|es|son|como|cada|entre|sobre|hasta|desde|sin)\b/gi;
+
+function palabrasDeFuncion(t: string): number {
+  return new Set(t.toLowerCase().match(PALABRAS_FUNCION) ?? []).size;
+}
+
+/**
  * La prosa escrita suelta entre etiquetas: `<p>Hola que tal</p>`.
  *
  * El nodo se captura **entero, con las interpolaciones adentro**, y las marcas
@@ -961,12 +978,36 @@ function pareceOracion(v: string, minimo = 2): boolean {
  * que quede una palabra en pie.
  *
  * Cruza saltos de línea, porque el formateador parte las oraciones largas en
- * varias líneas. Un tramo con punto y coma, con un igual o con un paréntesis
- * de JSX es código y no texto.
+ * varias líneas. Un tramo con punto y coma o con un igual es código y no
+ * texto.
+ *
+ * ## El tercer error: el paréntesis
+ *
+ * Hasta la 2d-31 un paréntesis **adentro** del texto también descartaba el
+ * nodo, por lo que queda de un genérico entre dos `<`: `, opts: Omit`,
+ * `Math.abs(u - metros80px)`. El precio era que **una oración de pantalla con
+ * un paréntesis era invisible**, y había siete en archivos que `TRADUCIDOS`
+ * declara traducidos: cinco de `CutFillPanel`, una de `CorteDeForrajeBloque` y
+ * una de `PastoreoPanel`.
+ *
+ * Lo que distingue prosa de resto de genérico no es el signo: es el
+ * castellano. Dos palabras función distintas —`de`, `la`, `que`, `con`,
+ * `para`— y es una oración; `Math.abs(u - metros80px)` no tiene ninguna.
+ *
+ * ## El cuarto: las llaves anidadas
+ *
+ * El rango admitía una interpolación `\{[^{}]*\}` sin llaves adentro, y una
+ * con un literal de plantilla las tiene: `` {xs.map(x => `${x.a} ${x.b}`)} ``.
+ * Ahí el rango no podía cruzar la interpolación, partía la oración en pedazos
+ * y los pedazos se caían por el filtro de `=>`. Así se escapaba el párrafo de
+ * `PastoreoPanel`, que es además **casi gemelo de uno que sí está
+ * traducido** en `ProduccionPanel`: la oración quedó atrás en una edición y
+ * el guardia no podía verla. Un nivel de anidación alcanza, y va en los dos
+ * lugares: en el rango que captura y en el borrado que lo limpia.
  */
 function textoJsxDe(fuente: string): string[] {
   const out: string[] = [];
-  for (const m of fuente.matchAll(/>((?:[^<>{}]|\{[^{}]*\})+)</gs)) {
+  for (const m of fuente.matchAll(/>((?:[^<>{}]|\{(?:[^{}]|\{[^{}]*\})*\})+)</gs)) {
     // Un `=>` no cierra ninguna etiqueta. Una firma como
     // `(l: Layout) => Promise<{ ok: boolean }>` deja un `> Promise<` que se
     // lee igual que el texto entre dos etiquetas, y desde que el mínimo es
@@ -977,18 +1018,23 @@ function textoJsxDe(fuente: string): string[] {
     // —`… del lugar.{bioma.ecorregion && <>…`—: se corta ahí, porque si no el
     // filtro de `&&` de abajo descarta la oración entera que viene antes.
     // Era el caso de la nota al pie del panel de contexto.
-    const crudo = (m[1] ?? '').replace(/\{[^{}]*$/, ' ');
+    const crudo = (m[1] ?? '').replace(/\{(?:[^{}]|\{[^{}]*\})*$/, ' ');
     // Cada interpolación, borrada antes de leer: el dato no se traduce, y lo
     // que importa es si quedó prosa castellana alrededor.
-    const t = crudo.replace(/\{[^{}]*\}/g, ' ').split(/\s+/).join(' ').trim();
+    const t = crudo
+      .replace(/\{(?:[^{}]|\{[^{}]*\})*\}/g, ' ')
+      .split(/\s+/)
+      .join(' ')
+      .trim();
     if (!t) continue;
     // Un pipe escapado va con UNA barra: con dos, el patrón queda con una
     // alternativa vacía y entonces descarta todo. Pasaba.
     if (/[;=]|&&|\|\||=>|^\)|\($/.test(t)) continue;
-    // Lo que queda de un genérico de TypeScript entre dos `<`: `, opts:
-    // Omit`, `Math.abs(u - metros80px)`. Un paréntesis o un arranque con
-    // coma o punto no es una oración de pantalla.
-    if (/[()]/.test(t) || /^[,.:;]/.test(t)) continue;
+    // Un arranque con coma o con punto es lo que queda de un genérico de
+    // TypeScript entre dos `<`: `, opts: Omit`.
+    if (/^[,.:;]/.test(t)) continue;
+    // Y si tiene un paréntesis, que lo diga el castellano y no el signo.
+    if (/[()]/.test(t) && palabrasDeFuncion(t) < 2) continue;
     out.push(t);
   }
   return out;

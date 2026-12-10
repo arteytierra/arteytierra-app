@@ -5829,4 +5829,43 @@ export const pt: Catalogo = {
     'A faixa foi calculada sobre {pct} % do terreno, então diz pouco do resto.',
   'La clase de cobertura sola no define el forraje: entre los sitios medidos de estas clases hay un factor {factor}. Lo que estrecha la banda es la lluvia, y el dosel cuando hay monte.':
     'A classe de cobertura sozinha não define a forragem: entre os locais medidos dessas classes há um fator {factor}. O que estreita a faixa é a chuva, e o dossel quando há mata.',
+  // ── 2d-31 · lo que se escapaba por el agujero del paréntesis ──
+  //
+  // Doce oraciones en cinco archivos que `TRADUCIDOS` ya declaraba. No son una
+  // rebanada nueva: son el renglon que el guardia no podía ver.
+  //
+  // El vocabulario de obra de tierra: el terraplén es `aterro`, el banco
+  // —la tierra sin esponjar, medida en el corte— es `banco` igual, y el
+  // factor de contracción es `fator de contração`. El muro de una represa de
+  // tierra es `barragem` cuando se habla de la obra y `macico` cuando se habla
+  // del cuerpo; acá las dos oraciones hablan del volumen del cuerpo, así que
+  // va `macico`. El vaso que embalsa es `reservatório` y lo embalsado,
+  // `represado`.
+  'el modelo de elevación': 'o modelo de elevação',
+  'Volumen embalsado integrando la elevación de {relieve} bajo el nivel de agua (orientativo). El movimiento de tierra y la eficiencia del sitio están más abajo, según el tipo de obra.':
+    'Volume represado integrando a elevação de {relieve} abaixo do nível de água (orientativo). A movimentação de terra e a eficiência do local estão mais abaixo, conforme o tipo de obra.',
+  '{agua} m³ de agua ÷ {tierra} m³ de tierra movida (en banco, con factor de contracción {factor}).':
+    '{agua} m³ de água ÷ {tierra} m³ de terra movimentada (em banco, com fator de contração {factor}).',
+  'm³ de agua embalsada ÷ m³ del muro (terraplén). Cuanto más agua se embalsa con menos muro —un buen cuello de botella entre laderas— mayor la eficiencia y mejor el sitio elegido.':
+    'm³ de água represada ÷ m³ do maciço (aterro). Quanto mais água se represa com menos maciço —um bom estrangulamento entre encostas— maior a eficiência e melhor o local escolhido.',
+  'Elegí el lado del muro (paso 3) para delinear su cuenca de aporte.':
+    'Escolha o lado da barragem (passo 3) para delinear sua bacia de contribuição.',
+  'Cargá el clima (pestaña Clima) para simular el balance mensual de agua.':
+    'Carregue o clima (aba Clima) para simular o balanço mensal de água.',
+  'Ponderado por lo que ve el satélite: {clases}{mas}. Es el mismo criterio con el que se dimensionan swales y cuenca.':
+    'Ponderado pelo que o satélite vê: {clases}{mas}. É o mesmo critério com que se dimensionam swales e bacia.',
+  // El rango de dias y los ejemplos de especies viajan como dato: el rango no
+  // tiene palabras y los ejemplos son la tabla `DESCANSOS` de `lib/manejos.ts`,
+  // que todavia no esta declarada. Queda anotado en el plan.
+  'Vos tenés: {ejemplos}. Descanso de {fresco} días con tiempo fresco y {caluroso} con calor.':
+    'Você tem: {ejemplos}. Descanso de {fresco} dias com tempo fresco e {caluroso} com calor.',
+  'Del plano salen {pct} % que no es tierra de pastoreo ({cuales}), así que la superficie arranca en {ha} ha y no en {total}.':
+    'Saem da planta {pct} % que não é terra de pastoreio ({cuales}), então a superfície começa em {ha} ha e não em {total}.',
+  '{m3} m³ útiles · {muertos} muertos': '{m3} m³ úteis · {muertos} mortos',
+  'Los trimestres salen de las superficies y los consumos de *Captación*, que es la pestaña que los tiene. Sin eso acá sólo está la reserva, y falta la mitad de la pregunta.':
+    'Os trimestres saem das superfícies e dos consumos de *Captação*, que é a aba que os tem. Sem isso aqui só está a reserva, e falta a metade da pergunta.',
+  '{m3} m³/año · {pct} %': '{m3} m³/ano · {pct} %',
+  ' · {v} m³ tierra/m³ agua': ' · {v} m³ terra/m³ água',
+  'El techo del sitio (Yp), según el agua que tuviera el perfil':
+    'O teto do local (Yp), conforme a água que o perfil tivesse',
 };

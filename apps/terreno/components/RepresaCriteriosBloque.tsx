@@ -353,8 +353,11 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
           <div key={c.etiqueta} className="flex items-baseline justify-between gap-2">
             <span className="text-[10px] text-ink-900 truncate">{c.etiqueta}</span>
             <span className="shrink-0 font-mono text-[9px] text-ink-700/70">
-              {n0(c.evaporacion_anual_m3)} m³/año · {(c.perdida_anual_frac * 100).toFixed(0)} %
-              {c.tierra_por_agua !== null && ` · ${n2(c.tierra_por_agua)} m³ tierra/m³ agua`}
+              {t('{m3} m³/año · {pct} %', {
+                m3:  n0(c.evaporacion_anual_m3),
+                pct: (c.perdida_anual_frac * 100).toFixed(0),
+              })}
+              {c.tierra_por_agua !== null && t(' · {v} m³ tierra/m³ agua', { v: n2(c.tierra_por_agua) })}
               {c.costo_por_m3_agua !== null && ` · ${n2(c.costo_por_m3_agua)}/m³`}
             </span>
           </div>

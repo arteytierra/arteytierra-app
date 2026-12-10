@@ -467,7 +467,9 @@ export function ReservaPredioPanel({
         <div className="px-3 py-2 bg-bone-100 border-b border-bone-200 flex items-center justify-between">
           <p className="text-[11px] font-semibold text-ink-700">{t('Las fuentes del predio')}</p>
           <p className="text-[9px] font-mono text-ink-700/55">
-            {n1(r.util_m3)} m³ útiles{r.muerto_m3 > 0 && <> · {n1(r.muerto_m3)} muertos</>}
+            {r.muerto_m3 > 0
+              ? t('{m3} m³ útiles · {muertos} muertos', { m3: n1(r.util_m3), muertos: n1(r.muerto_m3) })
+              : t('{m3} m³ útiles', { m3: n1(r.util_m3) })}
           </p>
         </div>
 
@@ -666,12 +668,11 @@ export function ReservaPredioPanel({
             </>
           ) : (
             <p className="text-[11px] text-ink-700/65 leading-snug">
-              Los trimestres salen de las superficies y los consumos de{' '}
-              {onIrACaptacion
-                ? <button onClick={onIrACaptacion} className="text-water-600 hover:underline font-semibold">Captación</button>
-                : <b>Captación</b>}
-              , que es la pestaña que los tiene. Sin eso acá sólo está la reserva, y falta la mitad de
-              la pregunta.
+              {tr('Los trimestres salen de las superficies y los consumos de *Captación*, que es la pestaña que los tiene. Sin eso acá sólo está la reserva, y falta la mitad de la pregunta.',
+                undefined,
+                x => onIrACaptacion
+                  ? <button onClick={onIrACaptacion} className="text-water-600 hover:underline font-semibold">{x}</button>
+                  : <b>{x}</b>)}
             </p>
           )}
         </div>
