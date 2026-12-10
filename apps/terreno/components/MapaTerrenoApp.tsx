@@ -48,7 +48,7 @@ import { calcularViewshed, type ResultadoViewshed } from '@/lib/viewshed';
 import { calcularMetricas } from '@/lib/geometria';
 import { ProveedorIdioma, rico, useTextos } from '@/lib/contextoIdioma';
 import type { Valores } from '@arteytierra/i18n/catalogo';
-import { textos } from '@/lib/textos';
+import { textos, traducirAviso } from '@/lib/textos';
 import * as turf from '@turf/turf';
 import { getSupabaseBrowserClient } from '@/lib/db/browser';
 import { guardarInformeBorrador } from '@/lib/informe';
@@ -129,7 +129,7 @@ import { EscenariosPanel, type EscenarioMeta } from './EscenariosPanel';
 import { BLOQUES, GRUPOS_BLOQUE, type BloqueDef } from '@/lib/bloques';
 import { ELEMENTOS, GRUPOS_ELEMENTO, type ElementoPreset } from '@/lib/elementos';
 import type { ResultadoKeyline } from '@/lib/keyline';
-import { textoDeAviso } from '@/lib/aviso';
+import { avisoGuardado, textoDeAviso } from '@/lib/aviso';
 import { Modal, type ModalState } from './Modal';
 import { estaDibujando, agregarVertice, quitarUltimoVertice, tieneVertices, etiquetaModo, NOMBRE_HERRAMIENTA, type ModoMapa, type HerramientaDibujo } from '@/lib/mapa/modoMapa';
 import { cerrarDibujo, motivoNoCierra, faltanVertices, tipoBaseDe, cierraSola, rectanguloDesdeEsquinas, VERTICES_MINIMOS } from '@/lib/mapa/cerrarDibujo';
@@ -557,9 +557,18 @@ export function MapaTerrenoApp({
   );
   // Vistas filtradas por sub-capa (cada tipo de elemento del master plan y sus
   // conectores se prenden/apagan por separado desde el panel de Capas).
+  //
+  // El rótulo del mapa se cierra acá y no en `MapLeaflet`, que no habla ningún
+  // idioma: el nombre del elemento es una plantilla del motor (ver `AVISOS` de
+  // `lib/masterplan.ts`) y cerrarla pide un traductor. Así el cartel del plano
+  // y la fila del panel dicen lo mismo.
   const masterPlanVisible = useMemo(
-    () => (masterPlan ? masterPlan.filter(el => !subCapasOcultas.has('mp:' + el.tipo)) : null),
-    [masterPlan, subCapasOcultas],
+    () => (masterPlan
+      ? masterPlan
+          .filter(el => !subCapasOcultas.has('mp:' + el.tipo))
+          .map(el => ({ ...el, rotulo: traducirAviso(t, avisoGuardado(el.nombre)) }))
+      : null),
+    [masterPlan, subCapasOcultas, t],
   );
   const mpCaminosVisible = useMemo(
     () => (subCapasOcultas.has('mp:__caminos') ? [] : mpCaminos),
@@ -2591,9 +2600,12 @@ export function MapaTerrenoApp({
 
   const handleConvertirZonaMP = useCallback((el: ElementoMasterPlan) => {
     const zona = crearZona(TIPOS_ITEM[el.tipo].categoriaZona, el.vertices);
-    setZonas(prev => [...prev, { ...zona, nombre: el.nombre }]);
+    // El nombre de la zona se escribe en el idioma del día: desde acá es un
+    // nombre del usuario, que se guarda y se edita, y no una oración de
+    // pantalla que se vuelva a traducir cada vez.
+    setZonas(prev => [...prev, { ...zona, nombre: traducirAviso(t, avisoGuardado(el.nombre)) }]);
     setMasterPlan(prev => prev ? prev.filter(e => e.id !== el.id) : prev);
-  }, []);
+  }, [t]);
 
   const handleDescartarElementoMP = useCallback((id: string) => {
     setMasterPlan(prev => prev ? prev.filter(e => e.id !== id) : prev);

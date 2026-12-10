@@ -8,6 +8,7 @@
  */
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import * as turf from '@turf/turf';
+import type { Aviso } from './aviso';
 import type { DatosShader, CeldaShader } from './shaders';
 import type { DatosEscorrentia } from './escorrentias';
 import type { CategoriaZona } from './zonificacion';
@@ -102,11 +103,104 @@ const RECEPTIVIDAD_DEFAULT = 0.7;   // EV/ha — pastizal natural semiárido; aj
 const LAMINA_RIEGO_M3_HA   = 1500;  // m³/ha·año de riego complementario
 const PROFUNDIDAD_RESERVORIO_M = 2.5;
 
+// ─── Lo que este motor tiene que decir ───────────────────────────────────────
+
+/**
+ * Las plantillas del master plan: el dimensionado de cada ítem, el nombre de
+ * cada elemento ubicado y los motivos por los que esa celda ganó.
+ *
+ * El contrato está en `lib/aviso.ts`: el motor no termina la oración, declara
+ * la plantilla en castellano —que es la clave del catálogo— y devuelve los
+ * valores. La pantalla la cierra con `traducirAviso`.
+ *
+ * ## Por qué acá hacía falta, y por qué no se puede derivar al mostrar
+ *
+ * Hasta la 2d-33 este motor escribía oraciones terminadas —«20 cab. bovino ≈
+ * 20,0 EV ÷ 0,7 EV/ha = 28,6 ha», «junto a casa / vivienda»— y el resultado
+ * **se guarda**: `master_plan` viaja en los metadatos del proyecto. Un plan
+ * generado en castellano iba a seguir diciéndolo en castellano para siempre,
+ * que es la misma falla que la 2d-30 encontró en `DatosCobertura`.
+ *
+ * Allá la salida fue dejar de guardar la oración y derivarla al mostrarla.
+ * Acá no se puede: la ubicación de cada elemento es el resultado de una
+ * corrida de ese día sobre esa topografía y con ese programa, y volver a
+ * correrla movería las sugerencias de lugar. Así que el plan guardado se lee
+ * con `avisosGuardados`, que imprime tal cual lo que ya venía escrito, y lo
+ * que se genera de ahora en más son plantillas.
+ *
+ * ## Las dos mayúsculas que cambiaron
+ *
+ * `{especie}` y `{que}` entran en la oración con su mayúscula; antes entraban
+ * en minúscula, porque el motor les hacía `.toLowerCase()`. Bajarle la
+ * mayúscula a un rótulo traducido es una decisión de idioma y no va en el
+ * motor (2d-26), y el rótulo en minúscula es **otra** clave: tenerla pediría
+ * una segunda copia a mano de los diecisiete rótulos de `TIPOS_ITEM`, que es
+ * la falla por duplicación. La salida es la que tomó la 2d-30 con las clases
+ * sin medición: decir la oración de manera que la mayúscula corresponda. Y
+ * acá corresponde mejor que antes, porque lo que la oración nombra es el
+ * elemento tal como está escrito en la lista del programa —«Casa /
+ * vivienda»—, no la palabra común.
+ */
+export const AVISOS = {
+  // ── El dimensionado de un ítem del programa. «EV» se queda como está en
+  //    todos los idiomas: es la unidad de Cocimano, Lange y Menvielle, y
+  //    cambiarla por la «UA» brasileña sería cambiar el número sin cambiar
+  //    la cuenta.
+  pastoreo:      '{cabezas} cab. {especie} ≈ {ev} EV ÷ {recept} EV/ha = {ha} ha',
+  haDeclaradas:  '{ha} ha declaradas',
+  reservorio:    'riego de {ha} ha ≈ {m3} m³ → espejo {espejo} ha (prof. {prof} m)',
+  huella:        '{n} × {m2} m² (huella + entorno)',
+
+  // ── El nombre del elemento ubicado. Los tres no tienen ninguna palabra
+  //    propia: el rótulo del tipo viaja adentro de `{que}` y el resto es un
+  //    número y un paréntesis. Están en el catálogo igual que su clave y
+  //    declarados como tales en el guardia, porque el día que haya inglés el
+  //    paréntesis y la hectárea pueden cambiar de lugar.
+  nombre:        '{que}',
+  nombreNumerado: '{que} {n}',
+  nombreConArea: '{que} ({ha} ha)',
+
+  // ── Lo que el terreno tiene a favor o en contra, celda por celda.
+  casiPlano:         'terreno casi plano',
+  pendienteSuave:    'pendiente suave',
+  pendienteAlta:     'pendiente alta',
+  fueraDeDrenajes:   'fuera de drenajes',
+  zonaDeEscorrentia: 'zona de escorrentía',
+  laderaAlSol:       'ladera al {lado}, al sol',
+  laderaSombria:     'ladera sombría',
+  cercaDelAcceso:    'cerca del acceso',
+  elevadaProtegida:  'posición elevada protegida',
+  posicionBaja:      'posición baja (humedad)',
+  conVistas:         'con vistas',
+  aguaCercana:       'agua cercana sin riesgo',
+  reparoDelViento:   'reparo del viento',
+  altaCaptacion:     'alta captación de flujos',
+  captacionMedia:    'captación media',
+  pocaAcumulacion:   'poca acumulación',
+  planoParaExcavar:  'plano para excavar',
+  puntoBajoNatural:  'punto bajo natural',
+  aptoPastizal:      'apto pastizal',
+  planoMaquinaria:   'plano, apto maquinaria',
+  pendienteLeve:     'pendiente leve',
+  pendienteExcesiva: 'pendiente excesiva para cultivo',
+  mediaLadera:       'a media ladera, sin heladas de fondo',
+
+  // ── Y lo que tiene a favor o en contra el conjunto: dónde queda respecto
+  //    de la casa y junto a qué.
+  distanciaAdecuada: 'a la distancia adecuada de la casa',
+  lejosDeSuZona:     'lejos de su zona ideal respecto de la casa',
+  juntoA:            'junto a {que}',
+  demasiadoCerca:    'demasiado cerca de la casa',
+
+  // ── Cuando el área pedida no entró en el predio.
+  entroParcial:      '⚠ solo entró el {pct}% de la superficie requerida',
+} as const;
+
 // ─── Dimensionado ─────────────────────────────────────────────────────────────
 
 export interface Dimensionado {
   area_m2: number;
-  detalle: string;
+  detalle: Aviso;
 }
 
 export function dimensionarItem(item: ItemPrograma): Dimensionado {
@@ -120,13 +214,17 @@ export function dimensionarItem(item: ItemPrograma): Dimensionado {
     const ha      = ev / Math.max(recept, 0.05);
     return {
       area_m2: ha * 10_000,
-      detalle: `${cabezas} cab. ${EQUIV_EV[especie].label.toLowerCase()} ≈ ${ev.toFixed(1)} EV ÷ ${recept} EV/ha = ${ha.toFixed(1)} ha`,
+      detalle: {
+        clave:   AVISOS.pastoreo,
+        datos:   { cabezas, ev: ev.toFixed(1), recept, ha: ha.toFixed(1) },
+        rotulos: { especie: EQUIV_EV[especie].label },
+      },
     };
   }
 
   if (item.tipo === 'cultivo' || item.tipo === 'frutales') {
     const ha = item.hectareas ?? 1;
-    return { area_m2: ha * 10_000, detalle: `${ha} ha declaradas` };
+    return { area_m2: ha * 10_000, detalle: { clave: AVISOS.haDeclaradas, datos: { ha } } };
   }
 
   if (item.tipo === 'reservorio') {
@@ -135,19 +233,30 @@ export function dimensionarItem(item: ItemPrograma): Dimensionado {
     const espejo  = volumen / PROFUNDIDAD_RESERVORIO_M;
     return {
       area_m2: espejo,
-      detalle: `riego de ${haRiego} ha ≈ ${formatearNumero(volumen)} m³ → espejo ${(espejo / 10_000).toFixed(2)} ha (prof. ${PROFUNDIDAD_RESERVORIO_M} m)`,
+      detalle: {
+        clave: AVISOS.reservorio,
+        datos: {
+          ha:     haRiego,
+          m3:     formatearNumero(volumen),
+          espejo: (espejo / 10_000).toFixed(2),
+          prof:   PROFUNDIDAD_RESERVORIO_M,
+        },
+      },
     };
   }
 
   if (item.tipo === 'huerta' && item.hectareas) {
-    return { area_m2: item.hectareas * 10_000, detalle: `${item.hectareas} ha declaradas` };
+    return {
+      area_m2: item.hectareas * 10_000,
+      detalle: { clave: AVISOS.haDeclaradas, datos: { ha: item.hectareas } },
+    };
   }
 
   const unidad = def.areaUnitariaM2 ?? 500;
   const n = Math.max(1, item.cantidad);
   return {
     area_m2: unidad * n,
-    detalle: `${n} × ${unidad} m² (huella + entorno)`,
+    detalle: { clave: AVISOS.huella, datos: { n, m2: unidad } },
   };
 }
 
@@ -157,11 +266,36 @@ export interface ElementoMasterPlan {
   id:       string;
   itemId:   string;
   tipo:     TipoItemPrograma;
-  nombre:   string;
+  /**
+   * El nombre y los motivos de un plan guardado **antes del 10/12/2026** son
+   * oraciones ya terminadas en castellano, porque ese día el motor las
+   * escribía así. La pantalla los lee con `avisoGuardado`/`avisosGuardados`,
+   * que imprimen tal cual lo que no es una plantilla. Ver el docblock de
+   * `AVISOS`.
+   */
+  nombre:   Aviso;
   vertices: Array<{ lat: number; lng: number }>;
   area_m2:  number;
   score:    number;
-  motivos:  string[];
+  motivos:  Aviso[];
+}
+
+/**
+ * El nombre de una unidad puntual: el rótulo del tipo, numerado si hay varias.
+ *
+ * El nombre del elemento personalizado lo escribió el usuario, así que viaja
+ * como **dato** y no como rótulo: un rótulo vuelve a pasar por el traductor, y
+ * quien le puso «Casa» a su galpón no quiere que la app le cambie la palabra.
+ */
+function nombreDeElemento(
+  item: ItemPrograma, def: DefItemPrograma, idx: number, total: number,
+): Aviso {
+  const propio = item.tipo === 'personalizado' && item.nombre ? item.nombre : null;
+  const clave  = total > 1 ? AVISOS.nombreNumerado : AVISOS.nombre;
+  const n: Record<string, number> = total > 1 ? { n: idx + 1 } : {};
+  return propio
+    ? { clave, datos: { ...n, que: propio } }
+    : { clave, datos: n, rotulos: { que: def.label } };
 }
 
 // ─── Scoring por perfil ───────────────────────────────────────────────────────
@@ -198,53 +332,53 @@ interface Colocado { tipo: TipoItemPrograma; lat: number; lng: number }
  * Devuelve puntos crudos (~0..35) + motivos. La coherencia del conjunto (dónde
  * respecto de la casa, junto a qué) la aportan la banda y la afinidad aparte.
  */
-function terrenoScore(perfil: PerfilAptitud, ctx: ContextoCelda): { s: number; motivos: string[] } {
+function terrenoScore(perfil: PerfilAptitud, ctx: ContextoCelda): { s: number; motivos: Aviso[] } {
   const { c, acumRel, elevRel, exposicionSol, distEntradaRel } = ctx;
   const pend = c.pendiente_pct;
   let s = 0;
-  const m: string[] = [];
+  const m: Aviso[] = [];
 
   const plano = (hi: number) => {
-    if      (pend < 3)  { s += hi;        m.push('terreno casi plano'); }
-    else if (pend < 7)  { s += hi * 0.7;  m.push('pendiente suave'); }
+    if      (pend < 3)  { s += hi;        m.push({ clave: AVISOS.casiPlano }); }
+    else if (pend < 7)  { s += hi * 0.7;  m.push({ clave: AVISOS.pendienteSuave }); }
     else if (pend < 12) { s += hi * 0.4; }
     else if (pend < 18) { s += hi * 0.1; }
-    else                { s -= hi * 0.4;  m.push('pendiente alta'); }
+    else                { s -= hi * 0.4;  m.push({ clave: AVISOS.pendienteAlta }); }
   };
   const seco = (hi: number) => {
-    if      (acumRel < 0.07) { s += hi;       m.push('fuera de drenajes'); }
+    if      (acumRel < 0.07) { s += hi;       m.push({ clave: AVISOS.fueraDeDrenajes }); }
     else if (acumRel < 0.22) { s += hi * 0.4; }
-    else                     { s -= hi * 0.8; m.push('zona de escorrentía'); }
+    else                     { s -= hi * 0.8; m.push({ clave: AVISOS.zonaDeEscorrentia }); }
   };
   const alSol = (hi: number) => {
-    if      (exposicionSol >  2) { s += hi;       m.push(`ladera al ${ctx.ladoSol}, al sol`); }
+    if      (exposicionSol >  2) { s += hi;       m.push({ clave: AVISOS.laderaAlSol, rotulos: { lado: ctx.ladoSol } }); }
     else if (exposicionSol >  0) { s += hi * 0.5; }
-    else if (exposicionSol < -2) { s -= hi * 0.4; m.push('ladera sombría'); }
+    else if (exposicionSol < -2) { s -= hi * 0.4; m.push({ clave: AVISOS.laderaSombria }); }
   };
   const cercaAcceso = (hi: number) => {
-    if      (distEntradaRel < 0.25) { s += hi;       m.push('cerca del acceso'); }
+    if      (distEntradaRel < 0.25) { s += hi;       m.push({ clave: AVISOS.cercaDelAcceso }); }
     else if (distEntradaRel < 0.50) { s += hi * 0.5; }
   };
 
   switch (perfil) {
     case 'vivienda':
       plano(14); seco(8); alSol(8);
-      if (elevRel >= 0.35 && elevRel <= 0.82) { s += 6; m.push('posición elevada protegida'); }
-      else if (elevRel < 0.18) { s -= 3; m.push('posición baja (humedad)'); }
+      if (elevRel >= 0.35 && elevRel <= 0.82) { s += 6; m.push({ clave: AVISOS.elevadaProtegida }); }
+      else if (elevRel < 0.18) { s -= 3; m.push({ clave: AVISOS.posicionBaja }); }
       break;
     case 'servicio':
       plano(13); seco(6); cercaAcceso(10);
       break;
     case 'social':
       plano(11); seco(6); alSol(6);
-      if (elevRel >= 0.40 && elevRel <= 0.85) { s += 6; m.push('con vistas'); }
+      if (elevRel >= 0.40 && elevRel <= 0.85) { s += 6; m.push({ clave: AVISOS.conVistas }); }
       break;
     case 'granja':
       plano(11); seco(10); alSol(6);
       break;
     case 'huerta':
       plano(12); alSol(10); seco(6);
-      if (acumRel > 0.04 && acumRel < 0.20) { s += 6; m.push('agua cercana sin riesgo'); }
+      if (acumRel > 0.04 && acumRel < 0.20) { s += 6; m.push({ clave: AVISOS.aguaCercana }); }
       break;
     case 'corral':
       plano(12); seco(10); cercaAcceso(8);
@@ -252,33 +386,33 @@ function terrenoScore(perfil: PerfilAptitud, ctx: ContextoCelda): { s: number; m
     case 'apiario':
       alSol(10); seco(6);
       if (pend < 15) s += 5;
-      if (elevRel > 0.20 && elevRel < 0.70) { s += 5; m.push('reparo del viento'); }
+      if (elevRel > 0.20 && elevRel < 0.70) { s += 5; m.push({ clave: AVISOS.reparoDelViento }); }
       break;
     case 'agua':
-      if      (acumRel > 0.45) { s += 22; m.push('alta captación de flujos'); }
-      else if (acumRel > 0.25) { s += 14; m.push('captación media'); }
+      if      (acumRel > 0.45) { s += 22; m.push({ clave: AVISOS.altaCaptacion }); }
+      else if (acumRel > 0.25) { s += 14; m.push({ clave: AVISOS.captacionMedia }); }
       else if (acumRel > 0.10) { s += 6; }
-      else                     { s -= 8;  m.push('poca acumulación'); }
-      if      (pend < 8)  { s += 10; m.push('plano para excavar'); }
+      else                     { s -= 8;  m.push({ clave: AVISOS.pocaAcumulacion }); }
+      if      (pend < 8)  { s += 10; m.push({ clave: AVISOS.planoParaExcavar }); }
       else if (pend < 15) { s += 5; }
       else                { s -= 8; }
-      if (elevRel < 0.35) { s += 8; m.push('punto bajo natural'); }
+      if (elevRel < 0.35) { s += 8; m.push({ clave: AVISOS.puntoBajoNatural }); }
       break;
     case 'pastoreo':
       if (pend < 12) s += 20; else if (pend < 20) s += 12; else s += 4;
-      seco(6); m.push('apto pastizal');
+      seco(6); m.push({ clave: AVISOS.aptoPastizal });
       break;
     case 'cultivo':
-      if      (pend < 3)  { s += 25; m.push('plano, apto maquinaria'); }
-      else if (pend < 6)  { s += 16; m.push('pendiente leve'); }
+      if      (pend < 3)  { s += 25; m.push({ clave: AVISOS.planoMaquinaria }); }
+      else if (pend < 6)  { s += 16; m.push({ clave: AVISOS.pendienteLeve }); }
       else if (pend < 10) { s += 5; }
-      else                { s -= 16; m.push('pendiente excesiva para cultivo'); }
+      else                { s -= 16; m.push({ clave: AVISOS.pendienteExcesiva }); }
       seco(8);
       break;
     case 'frutal':
       if (pend < 12) s += 14; else s += 4;
       alSol(10); seco(6);
-      if (elevRel >= 0.30 && elevRel <= 0.75) { s += 6; m.push('a media ladera, sin heladas de fondo'); }
+      if (elevRel >= 0.30 && elevRel <= 0.75) { s += 6; m.push({ clave: AVISOS.mediaLadera }); }
       break;
     case 'generico':
       plano(12); seco(8); cercaAcceso(6);
@@ -291,7 +425,7 @@ function terrenoScore(perfil: PerfilAptitud, ctx: ContextoCelda): { s: number; m
 function afinidadScore(
   afines: TipoItemPrograma[], lat: number, lng: number,
   colocados: Colocado[], rangoM: number, kx: number, ky: number,
-): { s: number; motivos: string[] } {
+): { s: number; motivos: Aviso[] } {
   if (afines.length === 0 || colocados.length === 0) return { s: 0, motivos: [] };
   let mejorD = Infinity;
   let mejorTipo: TipoItemPrograma | null = null;
@@ -302,7 +436,9 @@ function afinidadScore(
   }
   if (!mejorTipo || !isFinite(mejorD)) return { s: 0, motivos: [] };
   const prox = 1 - Math.min(1, mejorD / rangoM);
-  const motivos = prox > 0.55 ? [`junto a ${TIPOS_ITEM[mejorTipo].label.toLowerCase()}`] : [];
+  const motivos: Aviso[] = prox > 0.55
+    ? [{ clave: AVISOS.juntoA, rotulos: { que: TIPOS_ITEM[mejorTipo].label } }]
+    : [];
   return { s: 25 * prox, motivos };
 }
 
@@ -314,17 +450,17 @@ function afinidadScore(
 function puntuarCelda(
   def: DefItemPrograma, ctx: ContextoCelda, hayZona0: boolean,
   colocados: Colocado[], rangoM: number, sepMinM: number, kx: number, ky: number,
-): { score: number; motivos: string[] } {
+): { score: number; motivos: Aviso[] } {
   const t = terrenoScore(def.perfil, ctx);
   let raw = t.s;
-  const motivos = [...t.motivos];
+  const motivos: Aviso[] = [...t.motivos];
 
   if (hayZona0) {
     const ventana = def.esArea ? 0.42 : 0.26;
     const match = 1 - Math.min(1, Math.abs(ctx.distZona0Rel - def.banda) / ventana);
     raw += BANDA_PESO[def.perfil] * match;
-    if      (match > 0.70) motivos.push('a la distancia adecuada de la casa');
-    else if (match < 0.30) motivos.push('lejos de su zona ideal respecto de la casa');
+    if      (match > 0.70) motivos.push({ clave: AVISOS.distanciaAdecuada });
+    else if (match < 0.30) motivos.push({ clave: AVISOS.lejosDeSuZona });
   }
 
   const af = afinidadScore(def.afines, ctx.lat, ctx.lng, colocados, rangoM, kx, ky);
@@ -336,7 +472,7 @@ function puntuarCelda(
     for (const p of colocados) {
       if (p.tipo !== 'casa' && p.tipo !== 'cabana' && p.tipo !== 'quincho' && p.tipo !== 'sum') continue;
       const d = Math.hypot((ctx.lng - p.lng) * kx, (ctx.lat - p.lat) * ky);
-      if (d < 60) { raw -= 18; motivos.push('demasiado cerca de la casa'); break; }
+      if (d < 60) { raw -= 18; motivos.push({ clave: AVISOS.demasiadoCerca }); break; }
     }
   }
 
@@ -541,7 +677,7 @@ export function calcularMasterPlan(
     const forzarZona0 = hayZona0 && item.tipo === 'casa' && idx === 0
       && !usadas.has(`${anclaZ.row},${anclaZ.col}`);
 
-    let mejor: { c: CeldaShader; score: number; motivos: string[] } | null = null;
+    let mejor: { c: CeldaShader; score: number; motivos: Aviso[] } | null = null;
     if (forzarZona0) {
       const p = puntuarCelda(def, contextos.get(`${anclaZ.row},${anclaZ.col}`)!, hayZona0, colocados, rangoM, sepMinM, kx, ky);
       mejor = { c: anclaZ, score: p.score, motivos: p.motivos };
@@ -567,7 +703,7 @@ export function calcularMasterPlan(
         id:      crypto.randomUUID(),
         itemId:  item.id,
         tipo:    item.tipo,
-        nombre:  `${item.tipo === 'personalizado' && item.nombre ? item.nombre : def.label}${total > 1 ? ` ${idx + 1}` : ''}`,
+        nombre:  nombreDeElemento(item, def, idx, total),
         vertices: cuadrado(latC, lngC, areaUnidad),
         area_m2: Math.round(areaUnidad),
         score:   mejor.score,
@@ -587,7 +723,7 @@ export function calcularMasterPlan(
       const otros = colocados.filter(x => x !== pc.coloc);
       const ctxActual = contextos.get(pc.cellKey)!;
       const actual = puntuarCelda(pc.def, ctxActual, hayZona0, otros, rangoM, sepMinM, kx, ky);
-      let mejor: { c: CeldaShader; score: number; motivos: string[] } = { c: ctxActual.c, score: actual.score, motivos: actual.motivos };
+      let mejor: { c: CeldaShader; score: number; motivos: Aviso[] } = { c: ctxActual.c, score: actual.score, motivos: actual.motivos };
       for (const c of celdas) {
         const key = `${c.row},${c.col}`;
         if (key !== pc.cellKey && usadas.has(key)) continue;   // libre o su propia celda
@@ -627,7 +763,7 @@ export function calcularMasterPlan(
     const dim = dimensionarItem(item);
     const celdasNecesarias = Math.max(1, Math.ceil(dim.area_m2 / cellAreaM2));
 
-    let semilla: { c: CeldaShader; score: number; motivos: string[] } | null = null;
+    let semilla: { c: CeldaShader; score: number; motivos: Aviso[] } | null = null;
     for (const c of celdas) {
       const key = `${c.row},${c.col}`;
       if (usadas.has(key)) continue;
@@ -669,9 +805,9 @@ export function calcularMasterPlan(
 
     const areaReal = region.length * cellAreaM2;
     const cobertura = areaReal / dim.area_m2;
-    const motivos = [...semilla.motivos, dim.detalle];
+    const motivos: Aviso[] = [...semilla.motivos, dim.detalle];
     if (cobertura < 0.95) {
-      motivos.push(`⚠ solo entró el ${Math.round(cobertura * 100)}% de la superficie requerida`);
+      motivos.push({ clave: AVISOS.entroParcial, datos: { pct: Math.round(cobertura * 100) } });
     }
 
     // Centroide de la región (para que áreas posteriores vean esta como afín)
@@ -683,7 +819,11 @@ export function calcularMasterPlan(
       id:      crypto.randomUUID(),
       itemId:  item.id,
       tipo:    item.tipo,
-      nombre:  `${def.label} (${(areaReal / 10_000).toFixed(1)} ha)`,
+      nombre:  {
+        clave:   AVISOS.nombreConArea,
+        datos:   { ha: (areaReal / 10_000).toFixed(1) },
+        rotulos: { que: def.label },
+      },
       vertices,
       area_m2: Math.round(areaReal),
       score:   semilla.score,

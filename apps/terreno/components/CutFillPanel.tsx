@@ -905,7 +905,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                   </p>
                   {!existe && (
                     <p className="text-[9px] text-clay-700/80 leading-tight">
-                      El espejo de agua ya no está en el mapa: la ficha queda, pero no se puede volver a abrir.
+                      {t('El espejo de agua ya no está en el mapa: la ficha queda, pero no se puede volver a abrir.')}
                     </p>
                   )}
                 </div>
@@ -1057,18 +1057,18 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
               {muro.perfilUsado ? (
                 <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
                   <Info className="w-3 h-3 shrink-0 mt-0.5 text-moss-700/50" />
-                  El muro se calcula punto por punto sobre el perfil del terreno bajo el eje elegido, no como un prisma de altura constante: por eso hay un máximo y un promedio. El volumen del terraplén es la integral de la sección a lo largo del eje.
+                  {t('El muro se calcula punto por punto sobre el perfil del terreno bajo el eje elegido, no como un prisma de altura constante: por eso hay un máximo y un promedio. El volumen del terraplén es la integral de la sección a lo largo del eje.')}
                 </p>
               ) : (
                 <p className="text-[9px] text-clay-700/80 leading-relaxed flex gap-1">
                   <Info className="w-3 h-3 shrink-0 mt-0.5" />
-                  Sin perfil del terreno bajo el eje: el muro se estima como un prisma de altura constante, que sobredimensiona el terraplén. Elegí el lado del polígono que hace de muro para afinar el cálculo.
+                  {t('Sin perfil del terreno bajo el eje: el muro se estima como un prisma de altura constante, que sobredimensiona el terraplén. Elegí el lado del polígono que hace de muro para afinar el cálculo.')}
                 </p>
               )}
 
               {muro.sinMuro && (
                 <p className="text-[9px] text-moss-700 leading-relaxed font-medium">
-                  Con este nivel de agua el terreno del eje ya está por encima: la obra es una excavación, no un muro. Todo el suelo que saques se convierte en capacidad.
+                  {t('Con este nivel de agua el terreno del eje ya está por encima: la obra es una excavación, no un muro. Todo el suelo que saques se convierte en capacidad.')}
                 </p>
               )}
 
@@ -1331,7 +1331,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
               </button>
               {!yaEsta && (
                 <p className="text-[9px] text-ink-700/45 leading-relaxed text-center">
-                  Queda en la lista con sus parámetros y sus números. Después podés mover el nivel o probar otro espejo sin perder ésta.
+                  {t('Queda en la lista con sus parámetros y sus números. Después podés mover el nivel o probar otro espejo sin perder ésta.')}
                 </p>
               )}
             </div>
@@ -1515,8 +1515,8 @@ function RepresaSimSection({
     <div className={seccion === 'embalse' ? 'hidden' : 'space-y-2'}>
       <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide flex items-center gap-1">
         {seccion === 'simulacion'
-          ? <><CalendarClock className="w-3 h-3" /> Simulación anual del embalse</>
-          : <><Info className="w-3 h-3" /> De dónde salen estos números</>}
+          ? <><CalendarClock className="w-3 h-3" /> {t('Simulación anual del embalse')}</>
+          : <><Info className="w-3 h-3" /> {t('De dónde salen estos números')}</>}
       </p>
 
       {!datosClima ? (

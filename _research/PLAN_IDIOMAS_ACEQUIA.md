@@ -498,6 +498,9 @@ Las cuentas. La cáscara **no se mueve**: sigue en 12.432 palabras en 83
 archivos. El catálogo portugués pasa a **3.427 entradas, 557 kB** (570.346
 bytes): +14 entradas y +4 kB.
 
+Y el arreglo de este rango abrió un agujero nuevo el mismo día. Está en el
+§4.10, con las siete oraciones que escondió.
+
 ### 4.8 Una sola tabla de clases de cobertura · **hecho (10/12/2026)**
 
 La deuda que el 4.6 dejó anotada. `lib/hidrologiaPredio.ts` tenía su propia
@@ -531,6 +534,118 @@ antes de borrar. Se comprobó que la red las ve: con `'Construido'` repuesta,
 «NINGUNA ENTRADA DEL CATÁLOGO QUEDÓ HUÉRFANA» se pone roja y la nombra.
 
 El catálogo queda en **3.425 entradas, 557 kB** (570.286 bytes).
+
+### 4.9 El master plan · **hecho (10/12/2026)**
+
+La rebanada 2d-33: el panel de sugerencias del master plan y su motor. Lo que
+tiene de propio es que **el resultado del motor se guarda**. `master_plan`
+viaja en los metadatos del proyecto con el nombre de cada elemento ubicado y
+los motivos por los que esa celda ganó, así que un plan generado en castellano
+iba a seguir diciéndolo en castellano para siempre. Es la misma falla que el
+4.6 encontró en `DatosCobertura`, y acá la salida **no puede ser la misma**:
+allá la oración se dejó de guardar y se deriva al mostrarla, y acá derivar
+quiere decir volver a correr el motor, que movería las sugerencias de lugar.
+La ubicación de cada elemento es el resultado de una corrida de ese día sobre
+esa topografía y con ese programa; no es una función de datos que también se
+guarden. Así que el plan viejo se lee con `avisosGuardados` —que imprime tal
+cual lo que no es una plantilla— y lo que se genera de ahora en más son las
+treinta y cinco plantillas de `AVISOS`.
+
+La regla que queda escrita, que es la que faltaba al lado del contrato de
+`lib/aviso.ts`: **antes de convertir un motor hay que mirar si su resultado se
+guarda, y si se guarda hay que decidir cuál de las dos cosas es.** Si es el
+registro de una decisión o de una medición de ese día, va `avisoGuardado`. Si
+es una función de datos que también se guardan, no se guarda más y se deriva.
+El master plan es el primer caso y la cobertura era el segundo.
+
+**Dos mayúsculas cambian en el castellano impreso**, y es todo lo que cambia:
+el dimensionado del pastoreo dice «20 cab. Bovino ≈ …» donde decía «bovino», y
+el motivo de vecindad «junto a Casa / vivienda» donde decía «casa / vivienda».
+Las dos salían de un `.toLowerCase()` adentro del motor, y bajarle la
+mayúscula a un rótulo traducido es una decisión de idioma que no va ahí
+(4.6/2d-26). La alternativa era tener el rótulo en minúscula como **otra**
+clave, y eso pide una segunda copia a mano de los diecisiete rótulos de
+`TIPOS_ITEM`: la falla por duplicación otra vez. Es la salida que ya tomó el
+4.6 con las clases sin medición —decir la oración de manera que la mayúscula
+corresponda— y acá corresponde mejor que antes, porque lo que la oración
+nombra es el elemento tal como está escrito en la lista del programa, no la
+palabra común.
+
+Tres cosas más que aparecieron:
+
+- **El nombre que escribió el usuario viaja como dato y no como rótulo.** Un
+  rótulo vuelve a pasar por el traductor, así que quien le puso «Galpón» a su
+  elemento personalizado lo vería convertido en «Galpão». El test lo prueba con
+  ese nombre exacto, que está en el catálogo.
+- **El cartel del mapa se cierra en `MapaTerrenoApp` y no en `MapLeaflet`**,
+  que no habla ningún idioma: el nombre es una plantilla y cerrarla pide un
+  traductor. Si no, el plano diría una cosa y el panel otra en la misma
+  pantalla. Va como un campo `rotulo` al lado del elemento.
+- **La zona que sale de «Crear zona» se nombra en el idioma del día.** Desde
+  ese clic el nombre es un dato del usuario —se guarda y se edita—, no una
+  oración de pantalla que haya que volver a traducir.
+
+La red propia es `tests/unit/diseno/masterplanIdioma.test.ts`, y corre sobre un
+plan de verdad: una grilla sintética de 14×14 con una ladera, un valle y un
+programa con un ítem de cada forma de dimensionar. Mira las marcas sin valor,
+que todo aviso alcanzable esté declarado, que toda plantilla declarada esté
+nombrada en el motor, qué viaja como rótulo y qué como dato, que el castellano
+del dimensionado no se haya movido, y que un plan guardado antes se imprima tal
+cual. Se comprobó que falla: con el nombre propio del usuario pasado a rótulo
+se pone roja.
+
+Los veintitrés motivos del terreno no se pueden alcanzar todos con una grilla
+—cada uno pide su combinación de pendiente, acumulación y exposición—, así que
+ahí la exigencia es la que se puede sostener barata: que cada plantilla esté
+nombrada en el código. Queda dicho porque es más débil que la del 4.6.
+
+### 4.10 El quinto agujero del guardia · **tapado (10/12/2026)**
+
+Lo abrió el 4.7 y lo encontró el medidor de la cáscara, al recibir el mismo
+arreglo.
+
+La 2d-31 amplió el rango de `textoJsxDe` para que una interpolación con un
+literal de plantilla adentro no partiera la oración, y de paso **le dejó pasar
+el `<` y el `>`**. Con eso una interpolación que *abre otro JSX*
+—`{cond && <p>Texto</p>}`— también entra en el rango: un nodo de afuera se la
+come entera y el borrado de marcas se lleva el texto de adentro.
+
+El agujero se abrió del lado peligroso, que es el que no se nota. **Siete
+oraciones de `CutFillPanel.tsx` quedaron invisibles ese día**, en un archivo
+declarado traducido desde la 2d-4, y dos de ellas son las notas de cómo se
+calcula el muro —lo más caro que dice ese panel—. Ya están traducidas, en esta
+misma rebanada.
+
+El arreglo es admitir la anidación **sin ángulos adentro**: un literal de
+plantilla pasa y un JSX anidado vuelve a cortar el rango, que es lo que
+corresponde porque el nodo de adentro se mide por su cuenta. Medido en el
+medidor, que es donde se puede medir: con ángulos pierde 889 palabras de prosa
+de verdad y gana 514; sin ángulos pierde 75 y gana 454.
+
+Y la lección se repite por tercera vez, así que vale escribirla como regla:
+**el mismo criterio escrito en dos archivos se corrige una vez y sigue mal en
+el otro.** La 2d-3 arregló el rango en el medidor y no en el guardia; la 2d-31
+lo arregló en el guardia y no en el medidor; y el arreglo de la 2d-31 estaba
+mal en los dos. El criterio del texto suelto del JSX vive hoy en
+`tests/unit/estetica/textos.test.ts` y en `_research/i18n-medicion/medir-cascara.py`,
+y el día que haya un tercero hay que unificarlos.
+
+Las cuentas, y hay que leerlas con cuidado porque **el instrumento cambió en
+esta rebanada**:
+
+- La cáscara que falta es **11.970 palabras en 101 archivos**. No es comparable
+  con las 12.432 en 83 de ayer, y las dos razones están nombradas: ahora la
+  resta se cuenta **por archivo** y no por grupo —un grupo de `app/` junta
+  varias páginas y puede tener una traducida y otra no, así que restar grupos
+  enteros miente para los dos lados—, y el rango arreglado ve +197 palabras que
+  antes se tragaba. Con el instrumento quieto, la rebanada saca 207: el panel
+  entero.
+- `medir-cascara.py` ahora imprime esa resta él mismo, leyendo la lista
+  `TRADUCIDOS` del guardia. Hasta hoy el número se sacaba a mano en cada
+  rebanada, que es como se perdió la definición.
+- El catálogo portugués pasa a **3.507 entradas, 567 kB** (580.158 bytes) y el
+  chunk de cliente que lo lleva a **520 kB** (532.142 bytes): +82 entradas y
+  +10 kB de fuente, +8 kB de los que viajan al navegador.
 
 ---
 
@@ -2403,9 +2518,11 @@ bytes): +11 kB.
 
 #### Lo que falta de la fase 2
 
-**12.432 palabras en 83 archivos.** Es el trabajo que hace que prender la
+**11.970 palabras en 101 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
-contra máquina con revisión.
+contra máquina con revisión. El número lo imprime `medir-cascara.py`, que
+resta la lista `TRADUCIDOS` del guardia archivo por archivo; en el §4.10 está
+por qué no es comparable con el de las rebanadas anteriores.
 
 **`app/api/` (1.205 palabras) no es cáscara y necesita una decisión antes de
 tocarse.** Son los mensajes de error que las rutas devuelven en el JSON y que
@@ -2587,7 +2704,7 @@ los números en vez de creerle a este documento:
 | `repartir-practicas-historicas.py` | `practicasHistoricas.ts` por territorio |
 | `repartir-magnitudes.py` | los 788 literales repartidos por fase (ver §4.1) |
 | `magnitud-duplicada.py` | las magnitudes que están dos veces en el mismo archivo |
-| `medir-cascara.py` | cuánta prosa castellana hay en la cáscara, por archivo (ver la corrección del §3) |
+| `medir-cascara.py` | cuánta prosa castellana hay en la cáscara, por archivo, y cuánta FALTA restando lo declarado (ver la corrección del §3 y el §4.10) |
 | `auditar-deriva-paginas.py` | la deriva de las páginas traducidas del sitio (fase 0) |
 | `auditar-diccionarios.py` | las claves que le faltan a cada diccionario |
 

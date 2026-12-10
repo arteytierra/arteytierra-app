@@ -223,7 +223,10 @@ interface Props {
   overlay?:           OverlayImagen | null;
   onOverlayEsquina?:  (esquina: 'sw' | 'ne' | 'centro', lat: number, lng: number) => void;
   // ── Master Plan ──
-  masterPlan?:        ElementoMasterPlan[] | null;
+  //
+  // Con el rótulo ya cerrado en el idioma de la pantalla: el nombre del
+  // elemento es una plantilla del motor y este componente no tiene traductor.
+  masterPlan?:        Array<ElementoMasterPlan & { rotulo: string }> | null;
   masterPlanCaminos?: Array<{ vertices: Array<{ lat: number; lng: number }> }>;
   // ── Perfil de elevación: punto sincronizado con el cursor del panel de perfil ──
   perfilPunto?:       { lat: number; lng: number } | null;
@@ -817,7 +820,7 @@ function MapLeaflet({
           const icon = L.divIcon({
             html: `<div style="display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;">
               <div style="font-size:16px;line-height:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.5));">${def.emoji}</div>
-              <span style="background:rgba(255,255,255,0.9);color:#1B3A2D;font-size:8px;font-weight:700;font-family:sans-serif;padding:0 3px;border-radius:2px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.2);">${el.nombre} · ${formatearArea(el.area_m2)}</span>
+              <span style="background:rgba(255,255,255,0.9);color:#1B3A2D;font-size:8px;font-weight:700;font-family:sans-serif;padding:0 3px;border-radius:2px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.2);">${el.rotulo} · ${formatearArea(el.area_m2)}</span>
             </div>`,
             className: '', iconSize: undefined, iconAnchor: [8, 10],
           });

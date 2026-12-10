@@ -5866,4 +5866,148 @@ export const pt: Catalogo = {
   ' · {v} m³ tierra/m³ agua': ' · {v} m³ terra/m³ água',
   'El techo del sitio (Yp), según el agua que tuviera el perfil':
     'O teto do local (Yp), conforme a água que o perfil tivesse',
+
+  // ─── 2d-33 · El master plan ──────────────────────────────────────────────
+  //
+  // El panel y su motor. El vocabulario: la ladera es `encosta`, la pendiente
+  // `declive`, el escurrimiento `escoamento`, la tranquera `porteira`, el
+  // potrero `piquete` y el espejo de agua `espelho`. «Posicionar» y no
+  // «ubicar»: en portugués de Brasil `ubicar` no existe. La huella de una
+  // construcción es su `implantação` —`pegada` es la del pie y la del
+  // carbono—, y las geadas de fundo de vale se dicen igual que acá.
+  //
+  // «Master plan» se queda como está: es el nombre con el que la pestaña y la
+  // capa ya se llaman, en los dos idiomas.
+  'Sugerencias Master Plan': 'Sugestões Master Plan',
+  'Marcá tu *zona 0* (casa / edificio principal) y el *punto de acceso* al terreno, declará el programa del predio con su superficie y el motor ubica las *viviendas y demás elementos* dentro del predio —en relación a la casa (zonas de permacultura)— y traza los *caminos* desde el acceso. Son sugerencias: creá zona, modificá o descartá.':
+    'Marque sua *zona 0* (casa / edifício principal) e o *ponto de acesso* ao terreno, declare o programa da propriedade com sua superfície e o motor posiciona as *moradias e demais elementos* dentro da propriedade —em relação à casa (zonas de permacultura)— e traça os *caminhos* desde o acesso. São sugestões: crie zona, modifique ou descarte.',
+  'Primero calculá la *topografía* del predio: el motor la usa para ubicar todo.':
+    'Primeiro calcule a *topografia* da propriedade: o motor a usa para posicionar tudo.',
+  'Herramientas relacionadas': 'Ferramentas relacionadas',
+  'sol · viento · fuego': 'sol · vento · fogo',
+  'captación · riego': 'captação · irrigação',
+  'Potreros': 'Piquetes',
+  'pastoreo rotativo': 'pastoreio rotativo',
+  'El master plan ubica los elementos; estas herramientas complementan el diseño con sus propios análisis.':
+    'O master plan posiciona os elementos; estas ferramentas complementam o desenho com suas próprias análises.',
+
+  // Las dos referencias que el plan necesita antes de poder correr.
+  'Zona 0 — casa / edificio principal': 'Zona 0 — casa / edifício principal',
+  'Quitar zona 0': 'Remover zona 0',
+  'Marcá el punto central de tu casa: el motor ubica todo lo demás en relación a esta referencia (zonas de permacultura).':
+    'Marque o ponto central da sua casa: o motor posiciona todo o resto em relação a esta referência (zonas de permacultura).',
+  'Reubicar zona 0': 'Reposicionar zona 0',
+  'Marcar zona 0 en el mapa': 'Marcar zona 0 no mapa',
+  'Punto de acceso al terreno': 'Ponto de acesso ao terreno',
+  'Quitar acceso': 'Remover acesso',
+  'Marcá por dónde se entra al predio (tranquera / portón): los caminos del plan arrancan desde ahí.':
+    'Marque por onde se entra na propriedade (porteira / portão): os caminhos do plano começam dali.',
+  'Reubicar acceso': 'Reposicionar acesso',
+  'Marcar acceso en el mapa': 'Marcar acesso no mapa',
+
+  // Los campos de cada ítem del programa. 'EV/ha' no está porque no tiene
+  // ninguna palabra adentro: está declarado en el guardia.
+  'Cantidad': 'Quantidade',
+  '¿Qué es?': 'O que é?',
+  'Cabezas': 'Cabeças',
+  'Especie': 'Espécie',
+  'Hectáreas': 'Hectares',
+  'Ha a regar': 'Ha a irrigar',
+
+  // El total, que son tres oraciones y no una partida: cada una es una
+  // cláusula con su separador, como el renglón de la validación del patrón.
+  'Superficie requerida: *{ha} ha*': 'Superfície necessária: *{ha} ha*',
+  ' · Predio: *{ha} ha*': ' · Propriedade: *{ha} ha*',
+  ' — ⚠ el programa no entra completo en el predio':
+    ' — ⚠ o programa não cabe inteiro na propriedade',
+
+  // Las tres maneras de pedir lo que falta, enteras: el artículo y la
+  // conjunción son lo primero que cambia de idioma a idioma.
+  'Marcá la *zona 0* y el *punto de acceso* arriba para poder generar el master plan.':
+    'Marque a *zona 0* e o *ponto de acesso* acima para poder gerar o master plan.',
+  'Marcá la *zona 0* arriba para poder generar el master plan.':
+    'Marque a *zona 0* acima para poder gerar o master plan.',
+  'Marcá el *punto de acceso* arriba para poder generar el master plan.':
+    'Marque o *ponto de acesso* acima para poder gerar o master plan.',
+  'Regenerar master plan': 'Gerar master plan novamente',
+  'Generar master plan': 'Gerar master plan',
+  'Ubicaciones sugeridas': 'Localizações sugeridas',
+  'Línea punteada en el mapa = sugerencia. «Crear zona» la convierte en zona editable.':
+    'Linha pontilhada no mapa = sugestão. «Criar zona» a converte em zona editável.',
+  '✓ Crear zona': '✓ Criar zona',
+
+  // ── El dimensionado de cada ítem y el nombre del elemento ubicado. Cinco
+  //    de las siete plantillas se escriben igual en portugués y están
+  //    declaradas como iguales a propósito en el guardia.
+  '{cabezas} cab. {especie} ≈ {ev} EV ÷ {recept} EV/ha = {ha} ha':
+    '{cabezas} cab. {especie} ≈ {ev} EV ÷ {recept} EV/ha = {ha} ha',
+  '{ha} ha declaradas': '{ha} ha declaradas',
+  'riego de {ha} ha ≈ {m3} m³ → espejo {espejo} ha (prof. {prof} m)':
+    'irrigação de {ha} ha ≈ {m3} m³ → espelho {espejo} ha (prof. {prof} m)',
+  '{n} × {m2} m² (huella + entorno)': '{n} × {m2} m² (implantação + entorno)',
+  '{que}': '{que}',
+  '{que} {n}': '{que} {n}',
+  '{que} ({ha} ha)': '{que} ({ha} ha)',
+
+  // ── Por qué esa celda ganó: lo que el terreno tiene a favor o en contra.
+  'terreno casi plano': 'terreno quase plano',
+  'pendiente suave': 'declive suave',
+  'pendiente alta': 'declive alto',
+  'fuera de drenajes': 'fora das drenagens',
+  'zona de escorrentía': 'zona de escoamento',
+  'ladera al {lado}, al sol': 'encosta ao {lado}, ao sol',
+  'ladera sombría': 'encosta sombreada',
+  'cerca del acceso': 'perto do acesso',
+  'posición elevada protegida': 'posição elevada protegida',
+  'posición baja (humedad)': 'posição baixa (umidade)',
+  'con vistas': 'com vista',
+  'agua cercana sin riesgo': 'água próxima sem risco',
+  'reparo del viento': 'abrigo do vento',
+  'alta captación de flujos': 'alta captação de fluxos',
+  'captación media': 'captação média',
+  'poca acumulación': 'pouca acumulação',
+  'plano para excavar': 'plano para escavar',
+  'punto bajo natural': 'ponto baixo natural',
+  'apto pastizal': 'apto para pastagem',
+  'plano, apto maquinaria': 'plano, apto para máquinas',
+  'pendiente leve': 'declive leve',
+  'pendiente excesiva para cultivo': 'declive excessivo para cultivo',
+  'a media ladera, sin heladas de fondo': 'a meia encosta, sem geadas de fundo',
+
+  // ── Y lo que tiene a favor o en contra el conjunto. «Junto a» existe en
+  //    portugués, pero con un nombre propio adentro lo corriente es «ao lado
+  //    de», que además deja la entrada distinta de su clave.
+  'a la distancia adecuada de la casa': 'à distância adequada da casa',
+  'lejos de su zona ideal respecto de la casa': 'longe de sua zona ideal em relação à casa',
+  'junto a {que}': 'ao lado de {que}',
+  'demasiado cerca de la casa': 'muito perto da casa',
+  '⚠ solo entró el {pct}% de la superficie requerida':
+    '⚠ só entrou {pct}% da superfície necessária',
+
+  // Las cuatro especies de ganado, que el portugués escribe igual: están
+  // declaradas como iguales a propósito en el guardia.
+  'Bovino': 'Bovino',
+  'Ovino': 'Ovino',
+  'Caprino': 'Caprino',
+  'Equino': 'Equino',
+
+  // ─── 2d-33 · Las siete que escondía el rango del guardia ─────────────────
+  //
+  // `CutFillPanel.tsx` está declarado traducido desde la 2d-4, y estas siete
+  // oraciones nunca pasaron por `t()`: el nodo que las contiene empieza con
+  // una interpolación que abre otro JSX, y desde la 2d-31 el rango se la
+  // comía entera. Dos de ellas son las notas de cómo se calcula el muro, que
+  // es de lo más caro que dice este panel.
+  'El espejo de agua ya no está en el mapa: la ficha queda, pero no se puede volver a abrir.':
+    'O espelho de água já não está no mapa: a ficha fica, mas não se pode abrir de novo.',
+  'El muro se calcula punto por punto sobre el perfil del terreno bajo el eje elegido, no como un prisma de altura constante: por eso hay un máximo y un promedio. El volumen del terraplén es la integral de la sección a lo largo del eje.':
+    'O maciço é calculado ponto a ponto sobre o perfil do terreno sob o eixo escolhido, e não como um prisma de altura constante: por isso há um máximo e uma média. O volume do aterro é a integral da seção ao longo do eixo.',
+  'Sin perfil del terreno bajo el eje: el muro se estima como un prisma de altura constante, que sobredimensiona el terraplén. Elegí el lado del polígono que hace de muro para afinar el cálculo.':
+    'Sem perfil do terreno sob o eixo: o maciço é estimado como um prisma de altura constante, o que superdimensiona o aterro. Escolha o lado do polígono que faz de barragem para afinar o cálculo.',
+  'Con este nivel de agua el terreno del eje ya está por encima: la obra es una excavación, no un muro. Todo el suelo que saques se convierte en capacidad.':
+    'Com este nível de água o terreno do eixo já está acima: a obra é uma escavação, não um maciço. Todo o solo que você tirar se converte em capacidade.',
+  'Queda en la lista con sus parámetros y sus números. Después podés mover el nivel o probar otro espejo sin perder ésta.':
+    'Fica na lista com seus parâmetros e seus números. Depois você pode mover o nível ou testar outro espelho sem perder esta.',
+  'Simulación anual del embalse': 'Simulação anual do reservatório',
+  'De dónde salen estos números': 'De onde saem estes números',
 };

@@ -172,6 +172,15 @@ const TRADUCIDOS = [
   // `Aviso`. Lo que el guardia no puede ver de esta rebanada lo mira
   // `tests/unit/diseno/coberturaIdioma.test.ts`.
   'components/CoberturaPanel.tsx',
+  // 2d-33 · el master plan. Entra con su motor, y lo que trajo nuevo es que el
+  // resultado del motor **se guarda**: `master_plan` viaja en los metadatos
+  // del proyecto con el nombre de cada elemento y los motivos por los que esa
+  // celda ganó. Acá, al revés que en la cobertura, no se puede derivar al
+  // mostrar —volver a correr el motor movería las sugerencias de lugar—, así
+  // que el plan viejo se lee con `avisosGuardados` y el nuevo son plantillas.
+  // Lo que el guardia no ve de esta rebanada lo mira
+  // `tests/unit/diseno/masterplanIdioma.test.ts`.
+  'components/MasterPlanPanel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -234,6 +243,13 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_PEND' },
   { rel: 'lib/erosion.ts',               nombre: 'CLASES_EROSION' },
   { rel: 'lib/masterplan.ts',            nombre: 'TIPOS_ITEM' },
+  // 2d-33 · las plantillas del master plan y las cuatro especies de ganado.
+  // `AVISOS` son plantillas, como las del balance y las del sol; `EQUIV_EV`
+  // es una tabla de rótulos con su factor, y el rótulo es lo único que se
+  // muestra —en el `<option>` del selector de especie y adentro del
+  // dimensionado del pastoreo, donde viaja como rótulo del aviso—.
+  { rel: 'lib/masterplan.ts',            nombre: 'AVISOS' },
+  { rel: 'lib/masterplan.ts',            nombre: 'EQUIV_EV' },
   { rel: 'components/SaludCalculo.tsx',  nombre: 'ESTILO' },
   { rel: 'components/SaludCalculo.tsx',  nombre: 'NOMBRE_FUENTE' },
   // Las ocho tablas de Köppen. Son la fuente única de las 31 clases y las
@@ -711,6 +727,29 @@ const IGUALES_A_PROPOSITO = new Set([
   '{para} · {m} m',
   '{pct} % de {ha} ha',
   '· {aviso}',
+  // 2d-33 · el master plan. Nueve, y ninguna es un olvido.
+  //
+  // Las cuatro especies de ganado se escriben igual en portugués: son latín
+  // compartido —bovino, ovino, caprino, equino— y lo que cambia en Brasil es
+  // la unidad de carga, no el nombre del animal. Están en el catálogo igual
+  // porque el día que haya inglés las cuatro cambian.
+  'Bovino',
+  'Ovino',
+  'Caprino',
+  'Equino',
+  // Los tres nombres de un elemento ubicado, donde no queda ninguna palabra
+  // propia: el rótulo del tipo viaja traducido adentro de `{que}` y el resto
+  // es un número y un paréntesis.
+  '{que}',
+  '{que} {n}',
+  '{que} ({ha} ha)',
+  // El dimensionado del pastoreo: «cab.» se abrevia igual en los dos idiomas
+  // y «EV» no se traduce en ninguno —es la unidad de Cocimano, Lange y
+  // Menvielle, y la «UA» brasileña es otra cosa—, así que lo único castellano
+  // que había era el nombre de la especie, que ahora viaja como rótulo.
+  '{cabezas} cab. {especie} ≈ {ev} EV ÷ {recept} EV/ha = {ha} ha',
+  // Y la superficie declarada, donde «ha» y «declaradas» se escriben igual.
+  '{ha} ha declaradas',
   // 2d-24 · el renglón del DEM grueso: «de», «m», «para» y «ha» se escriben
   // igual en portugués y lo único con palabras —qué se está midiendo— viaja
   // traducido adentro de `{objeto}`. Está en el catálogo igual: el día que
@@ -791,6 +830,10 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   'ORTO',
   'P/ETP',
   'ETP',
+  // El equivalente vaca por hectárea, rótulo del campo de receptividad del
+  // master plan. «EV» es la unidad de Cocimano, Lange y Menvielle y «ha» es
+  // universal: no hay ninguna palabra adentro.
+  'EV/ha',
   // 2d-27 · las abreviaturas de las dos tablas del calendario. Son símbolos de
   // columna, no palabras: «Tmin» es Tmin en los cuatro idiomas, y «Precip» y
   // «Bal.» son la misma abreviatura en portugués. Al lado de ellas, «Mes»,
@@ -1000,10 +1043,26 @@ function palabrasDeFuncion(t: string): number {
  * traducido** en `ProduccionPanel`: la oración quedó atrás en una edición y
  * el guardia no podía verla. Un nivel de anidación alcanza, y va en los dos
  * lugares: en el rango que captura y en el borrado que lo limpia.
+ *
+ * ## El quinto, que lo trajo el cuarto: la llave que abre otro JSX
+ *
+ * Al admitir llaves anidadas, la 2d-31 les dejó pasar el `<` y el `>`. Con
+ * eso una interpolación que **abre otro JSX** —`{cond && <p>Texto</p>}`—
+ * también entra en el rango, así que un nodo de afuera se la come entera y el
+ * borrado de marcas se lleva el texto de adentro. El agujero se abrió del
+ * lado peligroso, que es el que no se nota: siete oraciones de
+ * `CutFillPanel.tsx` —archivo declarado traducido desde la 2d-4— quedaron
+ * invisibles ese día, y entre ellas las dos notas de cómo se calcula el muro.
+ *
+ * Así que la anidación se admite **sin ángulos adentro**: un literal de
+ * plantilla pasa y un JSX anidado vuelve a cortar el rango, que es lo que
+ * corresponde, porque el nodo de adentro se mide por su cuenta. Lo encontró
+ * el medidor de la cáscara al recibir el mismo arreglo, y es la tercera vez
+ * que este criterio escrito en dos archivos se corrige en uno solo.
  */
 function textoJsxDe(fuente: string): string[] {
   const out: string[] = [];
-  for (const m of fuente.matchAll(/>((?:[^<>{}]|\{(?:[^{}]|\{[^{}]*\})*\})+)</gs)) {
+  for (const m of fuente.matchAll(/>((?:[^<>{}]|\{(?:[^<>{}]|\{[^<>{}]*\})*\})+)</gs)) {
     // Un `=>` no cierra ninguna etiqueta. Una firma como
     // `(l: Layout) => Promise<{ ok: boolean }>` deja un `> Promise<` que se
     // lee igual que el texto entre dos etiquetas, y desde que el mínimo es
@@ -1014,11 +1073,11 @@ function textoJsxDe(fuente: string): string[] {
     // —`… del lugar.{bioma.ecorregion && <>…`—: se corta ahí, porque si no el
     // filtro de `&&` de abajo descarta la oración entera que viene antes.
     // Era el caso de la nota al pie del panel de contexto.
-    const crudo = (m[1] ?? '').replace(/\{(?:[^{}]|\{[^{}]*\})*$/, ' ');
+    const crudo = (m[1] ?? '').replace(/\{(?:[^<>{}]|\{[^<>{}]*\})*$/, ' ');
     // Cada interpolación, borrada antes de leer: el dato no se traduce, y lo
     // que importa es si quedó prosa castellana alrededor.
     const t = crudo
-      .replace(/\{(?:[^{}]|\{[^{}]*\})*\}/g, ' ')
+      .replace(/\{(?:[^<>{}]|\{[^<>{}]*\})*\}/g, ' ')
       .split(/\s+/)
       .join(' ')
       .trim();

@@ -12,6 +12,23 @@ import sys
 import collections
 
 RAIZ = sys.argv[1] if len(sys.argv) > 1 else 'C:/Arte y Tierra/0. Claude/apps/terreno'
+
+# La lista de pantallas declaradas traducidas, leida del guardia: es la unica
+# fuente de eso y copiarla aca seria la falla por duplicacion. Lo que FALTA es
+# el total menos esos archivos, y se cuenta por archivo y no por grupo: un
+# grupo de `app/` junta varias paginas y puede tener una traducida y otra no
+# -`app/cuenta` tiene las dos-, asi que restar grupos enteros miente para los
+# dos lados.
+GUARDIA = os.path.join(RAIZ, 'tests/unit/estetica/textos.test.ts')
+
+
+def declarados():
+    try:
+        s = io.open(GUARDIA, encoding='utf-8').read()
+    except IOError:
+        return None
+    i = s.index('const TRADUCIDOS = [')
+    return set(re.findall(r"^\s*'([^']+)',", s[i:s.index('\n];', i)], re.M))
 BLOQUE = re.compile(r'/\*.*?\*/', re.S)
 LINEA = re.compile(r'(?<![:/])//[^\n]*')
 LIT = re.compile(
@@ -60,13 +77,29 @@ FUNC = re.compile(r'\b(de|la|el|que|los|las|un|una|con|por|para|del)\b')
 # archivos tocados. El control es que los cuatro archivos ya traducidos miden
 # +0, +0, +3 y +4 con el patron nuevo, y los 128 que faltan, +7.133.
 #
-# Ahora el nodo se acepta con grupos {...} de un nivel adentro -que es toda
-# interpolacion que no abre otro JSX- y cada grupo se reemplaza por un
-# espacio antes de contar. Lo que lleva JSX anidado adentro de la llave sigue
-# afuera, porque ahi el nodo de adentro se mide por su cuenta.
-JSX = re.compile(r'>((?:[^<>{}]|\{[^{}]*\})+)<', re.S)
+# Ahora el nodo se acepta con grupos {...} adentro -que es toda interpolacion
+# que no abre otro JSX- y cada grupo se reemplaza por un espacio antes de
+# contar. Lo que lleva JSX anidado adentro de la llave sigue afuera, porque
+# ahi el nodo de adentro se mide por su cuenta.
+#
+# Y la cuarta vez fue la anidacion de esas llaves, que admitia un nivel solo:
+# `\{[^{}]*\}`. Una interpolacion con un literal de plantilla adentro
+# -{xs.map(x => `${x.a} ${x.b}`)}- lleva llaves propias, asi que el rango no
+# podia cruzarla, partia la oracion en pedazos y los pedazos se caian por el
+# filtro de CODIGO. Es EL MISMO error que la 2d-31 encontro en el guardia, y
+# esta es la segunda vez que el mismo criterio escrito en dos archivos se
+# corrige en uno y sigue mal en el otro -la primera fue al reves, la 2d-3 lo
+# arreglo aca y no alla-.
+#
+# La anidacion va SIN angulos adentro, y eso importa: con el `<` permitido,
+# una interpolacion que abre otro JSX -{cond && <p>Texto</p>}- entra en el
+# rango, un nodo de afuera se la come entera y el borrado de marcas se lleva
+# el texto de adentro. Medido: con angulos el medidor pierde 889 palabras de
+# prosa de verdad y gana 514; sin angulos pierde 75 y gana 454. Y en el
+# guardia el mismo agujero escondia siete oraciones de CutFillPanel.tsx.
+JSX = re.compile(r'>((?:[^<>{}]|\{(?:[^<>{}]|\{[^<>{}]*\})*\})+)<', re.S)
 # Cada interpolacion, borrada antes de contar palabras: el dato no se traduce.
-MARCA = re.compile(r'\{[^{}]*\}')
+MARCA = re.compile(r'\{(?:[^<>{}]|\{[^<>{}]*\})*\}')
 # Lo que delata al codigo ahora que el patron cruza lineas: un tramo
 # que abre o cierra un parentesis de JSX, o que trae un operador
 # logico. Sin esto entran 949 palabras de ') : (' y '0 && ('. El '?'
@@ -106,6 +139,7 @@ def grupo(rel):
 
 pal = collections.Counter()
 lit = collections.Counter()
+por_archivo = {}
 total_pal = 0
 total_lit = 0
 for base, dirs, files in os.walk(RAIZ):
@@ -146,8 +180,14 @@ for base, dirs, files in os.walk(RAIZ):
             pal[g] += pw
             total_lit += vistos
             total_pal += pw
+            por_archivo[rel] = pw
 
 print('TOTAL: %d literales, %d palabras' % (total_lit, total_pal))
+hechos = declarados()
+if hechos is not None:
+    falta = {r: n for r, n in por_archivo.items() if r not in hechos}
+    print('FALTA: %d palabras en %d archivos (lo demas esta declarado)'
+          % (sum(falta.values()), len(falta)))
 print('')
 print('%-52s %7s %8s' % ('donde', 'lits', 'palabras'))
 acum = 0
