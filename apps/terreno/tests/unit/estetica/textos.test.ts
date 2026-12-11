@@ -181,6 +181,8 @@ const TRADUCIDOS = [
   // Lo que el guardia no ve de esta rebanada lo mira
   // `tests/unit/diseno/masterplanIdioma.test.ts`.
   'components/MasterPlanPanel.tsx',
+  'components/InformeView.tsx',
+  'app/informe/borrador/InformeBorrador.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -395,6 +397,20 @@ const BLOQUES_INDIRECTOS: Array<{
   // atribución de Macrostrat. `CONSECUENCIA` —las once familias de roca con
   // lo que cada una le hereda al suelo— son treinta y tres párrafos pegados
   // con `+`, y entran en la tajada que los junte.
+  // Los títulos de los catorce capítulos del informe, para el índice y para
+  // el encabezado de cada sección. Están arriba del componente y no adentro
+  // porque un bloque declarado tiene que ser un nombre de módulo: una tabla
+  // escrita dentro de una función es, para acá, igual a una que no existe
+  // (la lección de la 2d-18).
+  { rel: 'components/InformeView.tsx',   nombre: 'TITULOS' },
+  // 2d-34 · los «aspectos a considerar» del resumen ejecutivo. `ASPECTOS` son
+  // plantillas del contrato `Aviso`, como las del balance y las del sol: el
+  // motor declara la oración y la pantalla la cierra con `traducirParrafo`.
+  { rel: 'lib/aspectosInforme.ts',       nombre: 'ASPECTOS' },
+  // Las ocho clases de actividad del contexto del predio. El `titulo`, el
+  // `cantidadTexto` y el `ubicacionTexto` de esa misma lib siguen armando
+  // oraciones terminadas con `+`: entran con el panel del entorno.
+  { rel: 'lib/contextoActual.ts',        nombre: 'ROTULO_CLASE' },
   { rel: 'lib/rocaMadre.ts',             nombre: 'ROCA_NO_ES_MATERIAL_PARENTAL' },
   { rel: 'lib/rocaMadre.ts',             nombre: 'ROTULO_CONFIANZA' },
   { rel: 'lib/rocaMadre.ts',             nombre: 'FUENTE_MACROSTRAT' },
@@ -651,6 +667,23 @@ const IGUALES_A_PROPOSITO = new Set([
   // pantalla: el día que haya inglés hay que decidir qué dice ahí, y una
   // entrada ausente no obliga a decidir nada.
   'População indígena · Censo 2022 · Brasil',
+  // Y el del informe, que es el mismo cuadro del IBGE nombrado igual: el
+  // informe lo escribe con el período y el país entre paréntesis en vez de
+  // con separadores, porque ahí es un encabezado de sección y no un chip.
+  'População indígena (Censo 2022, Brasil)',
+  // 2d-34 · seis renglones del informe donde no queda ninguna palabra que
+  // cambie. «Mapa de 1 km» y «período» se escriben igual, y lo que los rodea
+  // es la cita de Beck et al. y dos años; «período de retorno», «tipos de uso
+  // registrados» y «aporte anual estimado» son idénticos en portugués; y las
+  // dos últimas son nombres propios de fuentes con una palabra que coincide
+  // —«orientativo», «entorno»—. Están en el catálogo igual: el día que haya
+  // inglés, cambian.
+  'Mapa de 1 km — Beck et al. (2023), período 1991–2020',
+  'Período de retorno',
+  'tipos de uso registrados',
+  'Aporte anual estimado',
+  'Clima NASA POWER — orientativo.',
+  'GBIF; entorno OpenStreetMap.',
   // 2d-5 · el embalse. El `title` del chip de cada lado: «Lado», «largo» y
   // «cota mínima» se escriben igual en portugués, y lo único que queda es el
   // separador. Está en el catálogo igual: el día que haya inglés, cambia.
@@ -778,6 +811,14 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
 
   // 2 · El mensaje de otro sistema, usado como clave para reconocerlo.
   'User already registered',
+
+  // 2b · Nombres propios de fuentes y una unidad, del anexo del informe. No
+  // hay nada que traducir en ninguno: «Esri World Imagery» es el nombre de
+  // un servicio y `Ksat` es un símbolo con su unidad.
+  'Esri World Imagery.',
+  'NASA POWER / Open-Meteo',
+  'Ksat mm/h',
+  'Arte y Tierra · arteytierra.org',
 
   // 3 · Nombres propios: la marca, un medio de pago, dos formatos de
   // archivo y un valor de atributo de SVG.
@@ -924,11 +965,18 @@ const PLANTILLAS_SIN_TRADUCIR = new Set([
   'Sitio sugerido — agua ${}, muro ${} m³',
   // Y una que no es un rótulo de pantalla aunque viva en un panel: el
   // «0,5 L/s (6 artefactos × 10 viviendas)» de la red de servicios no se
-  // imprime en la pestaña, viaja en el resumen que lee el informe. El informe
-  // entero está en castellano todavía, así que traducirlo acá sería meter
-  // una línea en portugués en un papel en castellano. Entra cuando entre el
-  // informe, que es una tajada propia.
+  // imprime en la pestaña, viaja en el resumen que lee el informe. Hasta la
+  // 2d-34 el argumento era que el informe estaba todo en castellano y meter
+  // una línea portuguesa sería peor; ahora el informe habla portugués y esta
+  // línea es lo que queda en castellano adentro. Es la deuda de
+  // `lib/hidraulica.ts`, que arma el caudal con un ternario adentro del
+  // literal y entra con la tajada de la red de agua.
   '${} L/s (${} artefactos${viviendas > 1 ?',
+  // Nombre propio de la fuente más el año de la capa: no hay palabra que
+  // traducir. La oración que la acompaña en el cuerpo del informe sí se
+  // traduce.
+  'ESA WorldCover ${}',
+  'ESA WorldCover 10 m (${}).',
 ]);
 
 // Los rótulos de la leyenda del PNG —«Elevación del predio (120–340 m)»,
@@ -963,6 +1011,13 @@ function pareceOracion(v: string, minimo = 2): boolean {
   if (v.startsWith('http') || v.includes('linear-gradient') || v.includes('[role=')) {
     return false;
   }
+  // Una hoja de estilos escrita adentro de un `<style>`: `@media print { … }`.
+  // No es texto de pantalla y no hay nada que decidir sobre ella, así que no
+  // entra por una lista de excepciones —donde habría que pegar trescientos
+  // caracteres de CSS y volver a pegarlos cada vez que cambie una regla— sino
+  // por acá, junto con el `linear-gradient` y los datos de un `path`. El
+  // informe trae dos de estas y las entregas de papel traen más.
+  if (/@media|@page|!important/.test(v)) return false;
   if (/(^|\s)(w|h|p[xytblr]?|m[xytblr]?|text|bg|border|rounded|gap|flex|opacity|translate|max|min|z|duration|transition|overflow|cursor|shrink|grid|absolute|relative|fixed|ring|accent|leading|tracking|space)-/.test(v)) {
     return false;
   }

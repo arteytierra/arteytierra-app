@@ -280,6 +280,14 @@
  * marcas y aunque sea de tres palabras. Si se arma al correr, no existe para
  * nadie que la tenga que traducir.
  *
+ * Y **en un solo literal**. La 2d-34 lo encontró del otro lado: las
+ * plantillas de `aspectosInforme.ts` estaban escritas enteras, pero cortadas
+ * con `+` para que la línea no pasara de los ochenta caracteres. El guardia
+ * lee los literales de uno en uno, así que una oración partida en cuatro le
+ * llega como cuatro claves —«El diseño publicado para este suelo es el
+ * camellón ancho con el surco a », y así— y ninguna de las cuatro es
+ * traducible. La línea larga gana.
+ *
  * ## Lo que el guardia aprendió en la 2c
  *
  * `tests/unit/estetica/textos.test.ts` exigía cobertura del 100 % sobre los
@@ -298,6 +306,19 @@
  * quedarse sin pasar por `t()`, ni escrita como literal —de las dos
  * comillas— ni suelta entre etiquetas JSX. Lo que no pasa por `t()` a
  * propósito se declara una por una, con el motivo.
+ *
+ * ## Una red que se queda ciega cuando la pantalla se traduce
+ *
+ * Hay tests que no son del catálogo y leen la pantalla igual: el de
+ * `nombreDelRelieve` barre los componentes buscando a alguien que afirme a
+ * mano de qué modelo de elevación salen las cotas. Leía el texto suelto del
+ * JSX y los props que son rótulos, que era donde estaba el texto… hasta que
+ * la pantalla se traduce. En la 2d-34 el anexo del informe entró al catálogo
+ * y dejó de ser texto suelto: la red siguió en verde mirando un archivo
+ * donde ya no veía nada, y lo acusó de casualidad su propio control de
+ * excepciones ociosas. **Toda red que lea la pantalla tiene que leer
+ * también lo que pasa por `t()`**; si no, traducir un archivo es la forma
+ * más silenciosa de sacarlo de la vigilancia.
  *
  * ## Dos cosas que entran y no parecen texto
  *

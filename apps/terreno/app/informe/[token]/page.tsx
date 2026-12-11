@@ -1,6 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import { notFound } from 'next/navigation';
 import { InformeView } from '@/components/InformeView';
+import { ScriptIdioma } from '@/components/ScriptIdioma';
+import { idiomaDeRenderizado } from '@/lib/i18n';
 import type { InformeData } from '@/lib/informe';
 import {
   aplicarCalibracionPrecip, aplicarCorreccionAltura,
@@ -115,5 +117,16 @@ export default async function InformeTokenPage({ params }: PageProps) {
     sinDescarga: !can(planDueno, 'informe.descarga'),
   };
 
-  return <InformeView datos={informeData} compartido />;
+  // El idioma se resuelve acá porque es la última capa de servidor. Y para
+  // quien abre el link no hay perfil, así que la cadena cae en la cookie y en
+  // el `Accept-Language` del navegador: el informe compartido se lee en el
+  // idioma del lector, que es lo que corresponde —el dueño no es el lector—.
+  const locale = await idiomaDeRenderizado();
+
+  return (
+    <>
+      <ScriptIdioma locale={locale} />
+      <InformeView datos={informeData} locale={locale} compartido />
+    </>
+  );
 }

@@ -87,8 +87,9 @@ export const UNION_DE_ORACIONES = ' ';
  * El aviso en castellano, que es lo que la pantalla imprimía antes.
  *
  * Existe por dos motivos y los dos importan. Uno: las pantallas que todavía no
- * hablan más de un idioma —el informe, las entregas de papel— no tienen por
- * qué enterarse de nada. Dos: es con lo que los tests comprueban que el
+ * hablan más de un idioma no tienen por qué enterarse de nada —hoy son las
+ * entregas de papel y el anexo del modelo declarado; el informe dejó de
+ * serlo en la 2d-34—. Dos: es con lo que los tests comprueban que el
  * castellano no se movió ni una letra al volverse plantilla.
  */
 /**

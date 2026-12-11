@@ -649,6 +649,105 @@ esta rebanada**:
 
 ---
 
+### 4.11 El informe · **hecho (11/12/2026)**
+
+La rebanada 2d-34 es la más grande de la serie: `components/InformeView.tsx`
+son 2.991 palabras, cinco veces el segundo renglón, y es la **única pantalla
+de la app que se comparte con alguien de afuera**. De ahí salen cinco
+decisiones que no son de traducción.
+
+**El informe compartido habla el idioma del lector, no el del dueño.**
+`/informe/[token]` es público: lo abre un cliente, un contratista, un técnico
+del municipio. El orden de resolución es el de siempre menos el perfil
+—cookie, `Accept-Language`, castellano—, porque quien lee no tiene perfil en
+acequia. Lo que **sigue siendo del dueño** es el plan: la marca de agua y el
+permiso de descarga los decide la suscripción de quien generó el informe, y
+eso no se toca. Dos atributos de la misma página, dos dueños distintos.
+
+**El contenido del territorio se queda en castellano, y se dice una vez al
+pie.** La ficha de la ecorregión, las prácticas fechadas, los saberes, los
+análogos y el «lo que no dice» de la cifra nacional son contenido —están
+escritos a mano, con fuente y fecha— y no entran al catálogo. En un panel eso
+se marca con un distintivo «ES»; en un informe impreso, no: un badge en una
+hoja que alguien va a imprimir y llevar a una reunión es ruido. Va **una
+oración al pie del capítulo**, y sólo cuando el informe no está en
+castellano.
+
+**Quitarle una palabra a un rótulo traducido es la misma falla que bajarle la
+mayúscula.** El recuadro del suelo decía
+`ROTULO_INTENSIDAD[x].replace('Meteorización ', '')` para no repetir la
+palabra que el rótulo de arriba ya dice. En castellano queda «moderada»; en
+portugués, `Meteorização moderada` no contiene la cadena que se busca, así
+que el `.replace()` no hace nada y el recuadro imprime el rótulo entero
+adentro de un rótulo. La forma corta es **otra tabla** —`INTENSIDAD_SOLA`, en
+`lib/sueloPorQue.ts`—, y un test fija que las dos digan lo mismo
+(`ROTULO_INTENSIDAD[k] === 'Meteorización ' + INTENSIDAD_SOLA[k]`), que es la
+única forma de que no se desincronicen.
+
+**Una oración tiene que estar escrita entera y en un solo literal.** La regla
+de la 2d-3 decía «entera en algún lado»; faltaba la segunda mitad. Las
+plantillas de `aspectosInforme.ts` estaban enteras pero cortadas con `+` para
+que la línea no pasara de los ochenta caracteres, y el guardia lee los
+literales de uno en uno: una oración partida en cuatro le llega como cuatro
+claves que el catálogo no tiene, y ninguna de las cuatro es traducible. La
+línea larga gana.
+
+**Y una red que se queda ciega justo cuando el archivo se traduce.** El test
+de `nombreDelRelieve` barre los componentes buscando a alguien que afirme a
+mano de qué modelo de elevación salen las cotas. Leía el texto suelto del JSX
+y los props que son rótulos… que es donde estaba el texto **hasta que la
+pantalla entra al catálogo**. El anexo del informe dejó de ser texto suelto y
+la red siguió en verde mirando un archivo donde ya no veía nada; lo acusó de
+casualidad su propio control de excepciones ociosas, que exige que cada
+excepción siga teniendo algo que justificarla. Ahora el detector lee también
+lo que pasa por `t()`. **Traducir un archivo es la forma más silenciosa de
+sacarlo de la vigilancia**, y hay que revisar toda red que lea la pantalla.
+
+Lo demás de la rebanada, en corto:
+
+- La clase de aridez viaja como **rótulo** y abre la oración, así que el
+  resumen ejecutivo pasa de «Clima semiárido: priorizar captación…» a
+  «Semiárido: priorizar captación…». **Es el único cambio de castellano
+  impreso de la rebanada** y hay que confirmarlo con Jonatan.
+- `lib/aspectosInforme.ts` pasó al contrato `Aviso`: 17 plantillas en
+  `ASPECTOS`, declaradas en `BLOQUES_INDIRECTOS` como las de los otros
+  motores, y `aspectosAConsiderar` devuelve `Aviso[][]` —cada elemento es un
+  renglón, y cada renglón un párrafo de oraciones enteras—. Se fueron
+  `BANDA`/`BANDA_ENTRE`, que eran fragmentos pre-pegados con la palabra
+  «entre» adentro.
+- El borrador (`/informe/borrador`) se partió en un componente de servidor
+  que resuelve el idioma y un cliente (`InformeBorrador.tsx`) con el
+  `useEffect` de siempre; sus tres oraciones de vacío se traducen.
+- El guardia aprendió a no pedir traducción de una hoja de estilos: un
+  literal con `@media`, `@page` o `!important` no es texto de pantalla, y la
+  alternativa era una entrada de 300 caracteres en la lista de excepciones.
+- Nueve títulos de capítulo (`TITULOS`) y las ocho clases de actividad de
+  `lib/contextoActual.ts` (`ROTULO_CLASE`) entraron como bloques indirectos.
+- Deudas declaradas en el código, que son prosa de motor y entran con su
+  motor: `lib/suelos.ts` (las cautelas de turba y suelo expansivo),
+  `lib/sueloPorQue.ts`, `lib/rocaMadre.ts`, `lib/categorias.ts`,
+  `lib/redAgua.ts`, `lib/hidraulica.ts`, `lib/riego.ts`, `lib/carbono.ts`,
+  `lib/zonificacion.ts`, `lib/clima.ts` y `lib/contextoActual.ts`.
+
+Las cuentas:
+
+- La cáscara que falta baja a **8.963 palabras en 99 archivos**, desde las
+  11.970 en 101. La rebanada saca 3.007 palabras, el 25 % de lo que quedaba.
+- El catálogo portugués pasa a **3.928 entradas, 623 kB** (637.632 bytes) y el
+  chunk de cliente que lo lleva a **573 kB** (586.655 bytes): +421 entradas y
+  +56 kB de fuente, +53 kB de los que viajan al navegador. Es el salto más
+  grande desde la 2d-4, y hace la deuda del `import()` por idioma más caro de
+  seguir postergando.
+- **La próxima es `app/guia/page.tsx`** (923 palabras), que es cáscara de
+  verdad: arriba sólo quedan los textos legales —que son del abogado— y
+  `app/api/`, que espera la decisión del idioma del servidor. Después,
+  `EntregasDePapel.tsx` (515) y `ModeloDeclaradoAnexo.tsx` (355), que **ya
+  dejaron de ser fase 3**: ahora el informe habla portugués y esas tres hojas
+  son las únicas secciones que saldrían en castellano adentro de él, que es
+  justo al revés de lo que la 2d-19 quería evitar.
+
+---
+
 ## 5. El diseño: el patrón que el repo ya probó
 
 No hay que inventarlo. `apps/web/lib/courses/traducciones.ts` ya lo tiene, y su
@@ -2518,11 +2617,11 @@ bytes): +11 kB.
 
 #### Lo que falta de la fase 2
 
-**11.970 palabras en 101 archivos.** Es el trabajo que hace que prender la
+**8.963 palabras en 99 archivos.** Es el trabajo que hace que prender la
 bandera tenga sentido, y el que necesita la decisión de traductor técnico
 contra máquina con revisión. El número lo imprime `medir-cascara.py`, que
 resta la lista `TRADUCIDOS` del guardia archivo por archivo; en el §4.10 está
-por qué no es comparable con el de las rebanadas anteriores.
+por qué no es comparable con el de las rebanadas anteriores a la 2d-31.
 
 **`app/api/` (1.205 palabras) no es cáscara y necesita una decisión antes de
 tocarse.** Son los mensajes de error que las rutas devuelven en el JSON y que
@@ -2541,27 +2640,28 @@ Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
 `SombrasPanel.tsx` 180 cada uno, `AptitudPanel.tsx` 177 y
 `TopografiaPanel.tsx` 175.
 
-**La próxima es `MasterPlanPanel.tsx`:** 207 palabras, el renglón de cáscara
-más grande que queda sin una decisión o la fase 3 adelante —arriba de él
-quedan `InformeView.tsx` 2.902 y `EntregasDePapel.tsx` 537, que son de la fase
-3; `app/api/` 1.205, que espera la decisión del idioma del servidor;
-`app/guia` 908; `app/terminos` 724 y `app/privacidad` 592, que son del
-abogado; y `app/arrepentimiento` 295, que es la Ley 24.240—. Lleva adentro
-`TIPOS_ITEM` de `lib/masterplan.ts`, que ya está declarado en el guardia.
+**La próxima es `app/guia/page.tsx`:** 923 palabras, el renglón de cáscara
+más grande que queda sin una decisión adelante —arriba de él sólo quedan
+`app/terminos` 724, `app/privacidad` 592 y `app/arrepentimiento` 295, que son
+del abogado, y `app/api/` 1.208, que espera la decisión del idioma del
+servidor—. Después, `EntregasDePapel.tsx` 515 y `ModeloDeclaradoAnexo.tsx`
+355, que entran con el informe ya traducido.
 
-**Y dos que estaban mal clasificados.** `EntregasDePapel.tsx` (537) y
+**Y dos que cambiaron de lado con la 2d-34.** `EntregasDePapel.tsx` (515) y
 `ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así
-que no son cáscara de `/mapa`: son fase 3 y entran con el informe. Traducir
-las tres hojas de papel ahora pondría tres secciones en portugués adentro de
-un informe en castellano, que es exactamente lo que la 2d-19 dejó declarado
-como lo que no se hace. **`app/terminos`
+que no son cáscara de `/mapa`. Hasta la 2d-33 esperaban al informe, porque
+traducirlas antes habría puesto tres secciones en portugués adentro de un
+informe en castellano —lo que la 2d-19 dejó declarado como lo que no se
+hace—. Ahora el informe habla portugués y la asimetría es la de enfrente:
+son las únicas tres hojas que saldrían en castellano adentro de un informe
+traducido, así que pasan a ser lo que sigue. **`app/terminos`
 (724) y `app/privacidad` (592) no las traduzco yo:** son los textos legales
 que esperan la revisión de abogado, y una traducción de agente de un término
 de servicio es exactamente lo que esa revisión viene a evitar. Y las libs que
 escriben texto de pantalla y no entran en la cuenta de la cáscara:
 `lib/planilla.ts` 2.025 —`lib/saludCalculo.ts` entró en la 2d-24 con sus
-2.342—. Es prosa de motor y ya tiene patrón: el `Aviso` de `lib/aviso.ts`. `InformeView.tsx` (2.902) y
-`app/guia/` (908) son fase 3.
+2.342—. Es prosa de motor y ya tiene patrón: el `Aviso` de `lib/aviso.ts`.
+`InformeView.tsx` salió de esta lista en la 2d-34.
 
 **Y una deuda que dejó de ser teórica, y en la 2d-4 dejó de ser chica.** El
 catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los

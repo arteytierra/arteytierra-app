@@ -6010,4 +6010,689 @@ export const pt: Catalogo = {
     'Fica na lista com seus parâmetros e seus números. Depois você pode mover o nível ou testar outro espelho sem perder esta.',
   'Simulación anual del embalse': 'Simulação anual do reservatório',
   'De dónde salen estos números': 'De onde saem estes números',
+
+  // ─── 2d-34 · El informe · la barra, el índice, el terreno y el clima ─────
+  //
+  // Las dos rutas del informe —el borrador y el link compartido— no montaban
+  // `ProveedorIdioma`, así que `useTextos()` devolvía castellano en silencio.
+  // Ahora lo monta `InformeView` y el informe compartido se lee en el idioma
+  // de **quien abre el link**: no hay perfil, así que la cadena cae en la
+  // cookie y en el `Accept-Language`. El plan que decide la marca de agua y
+  // la descarga sigue siendo el del dueño: son dos preguntas distintas.
+  'Bajar el informe es del plan Personal.': 'Baixar o relatório é do plano Personal.',
+  'Descargar PDF': 'Baixar PDF',
+  'Este informe no se puede descargar.': 'Este relatório não pode ser baixado.',
+  'El análisis se mira en pantalla y se comparte por link. Bajarlo en PDF forma parte del plan Personal de acequia.':
+    'A análise se vê na tela e se compartilha por link. Baixá-la em PDF faz parte do plano Personal de acequia.',
+  'Contenido': 'Conteúdo',
+
+  // Los catorce títulos de capítulo, que son el índice y el encabezado.
+  'Extremos y riesgo climático': 'Extremos e risco climático',
+  'Contexto ecológico y cultural': 'Contexto ecológico e cultural',
+  'Contexto vivo (biodiversidad)': 'Contexto vivo (biodiversidade)',
+  'Captación de agua de lluvia': 'Captação de água de chuva',
+  'Red de agua por tubería': 'Rede de água por tubulação',
+  'Represa / reservorio': 'Barragem / reservatório',
+  'Riego por sector': 'Irrigação por setor',
+  'Presupuesto y retorno': 'Orçamento e retorno',
+  'Zonificación predial': 'Zoneamento da propriedade',
+
+  // 1 · Datos del terreno.
+  'Datos del terreno': 'Dados do terreno',
+  'Sin mojones registrados.': 'Sem marcos registrados.',
+  'Área': 'Área',
+  'Perímetro': 'Perímetro',
+  'vértices': 'vértices',
+  'Latitud': 'Latitude',
+  'Longitud': 'Longitude',
+  'Linderos': 'Divisas',
+  'Tramo': 'Trecho',
+  'Azimut': 'Azimute',
+  'Rumbo cuadrantal': 'Rumo quadrantal',
+
+  // 2 · Clima.
+  'Mapa de 1 km — Beck et al. (2023), período 1991–2020':
+    'Mapa de 1 km — Beck et al. (2023), período 1991–2020',
+  '· con las medias daría {codigo}: el predio está sobre un límite':
+    '· com as médias daria {codigo}: a propriedade está sobre um limite',
+  'Aridez (P/ETP)': 'Aridez (P/ETP)',
+  '{periodo} (hoy)': '{periodo} (hoje)',
+  'Las especies de ciclo largo conviene elegirlas para ese clima y no para el actual.':
+    'As espécies de ciclo longo convém escolher para esse clima e não para o atual.',
+  'El salto ya ocurrió: lo que anduvo históricamente en este lugar puede no ser lo que ande hoy.':
+    'O salto já aconteceu: o que funcionou historicamente neste lugar pode não ser o que funciona hoje.',
+  'Beck et al. (2023), mismo mapa de 1 km leído en tres períodos. El futuro es el escenario intermedio SSP2-4.5: es una proyección climática, no un pronóstico.':
+    'Beck et al. (2023), o mesmo mapa de 1 km lido em três períodos. O futuro é o cenário intermediário SSP2-4.5: é uma projeção climática, não uma previsão.',
+  'ETP Hargreaves': 'ETP Hargreaves',
+  'GDD (base 10)': 'GDD (base 10)',
+  'grados-día anuales': 'graus-dia anuais',
+  'Viento': 'Vento',
+  '{v} m/s medio': '{v} m/s médio',
+  'Amplitud térmica': 'Amplitude térmica',
+  'media diaria': 'média diária',
+  'Heladas:': 'Geadas:',
+  'Meses con riesgo: {meses}.': 'Meses com risco: {meses}.',
+
+  // 3 · Extremos y riesgo climático.
+  'Tormenta T10': 'Tempestade T10',
+  '24 h · retorno 10 años': '24 h · retorno 10 anos',
+  'Tormenta T100': 'Tempestade T100',
+  '24 h · retorno 100 años': '24 h · retorno 100 anos',
+  'Racha seca máx.': 'Estiagem máx.',
+  'sin lluvia (histórica)': 'sem chuva (histórica)',
+  'Días ≥ 35 °C': 'Dias ≥ 35 °C',
+  'Período de retorno': 'Período de retorno',
+  'Lluvia máx. 24 h (mm)': 'Chuva máx. 24 h (mm)',
+  'T{n} (1 en {n} años)': 'T{n} (1 em {n} anos)',
+  '*Heladas:* ~{dias} días/año (tmín ≤ {umbral} °C).':
+    '*Geadas:* ~{dias} dias/ano (tmín ≤ {umbral} °C).',
+  'Última típica: {fecha}.': 'Última típica: {fecha}.',
+  'Primera típica: {fecha}.': 'Primeira típica: {fecha}.',
+  'Período libre de heladas: ~{dias} días.': 'Período livre de geadas: ~{dias} dias.',
+  '*Heladas:* sin heladas significativas en el registro.':
+    '*Geadas:* sem geadas significativas no registro.',
+  '*Precipitación interanual de esta serie:* media {media} mm (mín {min} · máx {max} · variabilidad CV {cv} %).':
+    '*Precipitação interanual desta série:* média {media} mm (mín {min} · máx {max} · variabilidade CV {cv} %).',
+  '*Las dos lluvias de este informe no coinciden.*':
+    '*As duas chuvas deste relatório não coincidem.*',
+  'El capítulo de clima da *{climatologia} mm/año* y esta serie, *{serie} mm/año*: {dif} % de diferencia.':
+    'O capítulo de clima dá *{climatologia} mm/ano* e esta série, *{serie} mm/ano*: {dif} % de diferença.',
+  'Son dos fuentes para el mismo punto, y cada mitad del análisis usa una: la aridez, la receptividad, el escurrimiento y la captación salen de la primera; la variabilidad entre años, las rachas secas y las tormentas de diseño, de la segunda.':
+    'São duas fontes para o mesmo ponto, e cada metade da análise usa uma: a aridez, a capacidade de suporte, o escoamento e a captação saem da primeira; a variabilidade entre anos, as estiagens e as tempestades de projeto, da segunda.',
+  'Para el total anual pesa más la del capítulo de clima, que está anclada a pluviómetros; el reanálisis no asimila observaciones de lluvia.':
+    'Para o total anual pesa mais a do capítulo de clima, que está ancorada em pluviômetros; a reanálise não assimila observações de chuva.',
+  'Ninguna de las dos está anclada a pluviómetros acá, así que la diferencia no tiene un lado preferido.':
+    'Nenhuma das duas está ancorada em pluviômetros aqui, então a diferença não tem um lado preferido.',
+  'Lo decide el registro de una estación cercana. Mientras no esté, de qué lado conviene equivocarse depende de qué se dimensione: para saber si el agua alcanza, la lluvia menor; para dimensionar lo que tiene que aguantarla, la mayor.':
+    'Quem decide é o registro de uma estação próxima. Enquanto não houver, para que lado convém errar depende do que se dimensiona: para saber se a água é suficiente, a chuva menor; para dimensionar o que tem de aguentá-la, a maior.',
+  '*Esta serie está escalada al dato local.*': '*Esta série está escalada ao dado local.*',
+  'De {antes} a {despues} mm/año con {fuente}, que es lo que hace que este capítulo y el de clima hablen de la misma lluvia.':
+    'De {antes} para {despues} mm/ano com {fuente}, que é o que faz este capítulo e o de clima falarem da mesma chuva.',
+  'De {antes} a {despues} mm/año, que es lo que hace que este capítulo y el de clima hablen de la misma lluvia.':
+    'De {antes} para {despues} mm/ano, que é o que faz este capítulo e o de clima falarem da mesma chuva.',
+  'Se escalaron las acumulaciones —el balance hídrico y los totales del año— *y no la tormenta de diseño*, que sigue saliendo de la serie cruda: el escalado lineal corrige la media y no la distribución, así que multiplicar el cuantil de Gumbel por el mismo factor no tendría respaldo.':
+    'Foram escaladas as acumulações —o balanço hídrico e os totais do ano— *e não a tempestade de projeto*, que continua saindo da série bruta: o escalonamento linear corrige a média e não a distribuição, então multiplicar o quantil de Gumbel pelo mesmo fator não teria respaldo.',
+  'Como el dato local llueve más que el reanálisis, esa tormenta queda del lado corto: para vertederos y alcantarillas conviene subir un escalón el período de retorno.':
+    'Como no dado local chove mais que na reanálise, essa tempestade fica do lado curto: para vertedores e bueiros convém subir um degrau no período de retorno.',
+  'Fuente: {fuente} ({periodo}, {anios} años).': 'Fonte: {fuente} ({periodo}, {anios} anos).',
+  'Tormenta de diseño por {metodo}.': 'Tempestade de projeto por {metodo}.',
+  'ERA5 (~10 km) puede subestimar heladas en valles — orientativo.':
+    'ERA5 (~10 km) pode subestimar geadas em vales — orientativo.',
+
+  // ─── 2d-34 · El informe · contexto ecológico y cultural ──────────────────
+  //
+  // El capítulo más largo del informe: la ficha del bioma, las prácticas, los
+  // siete censos nacionales y los saberes. La **ficha misma** —el resumen del
+  // ecosistema, la vegetación, la fauna, los suelos, las especies, el detalle
+  // de cada práctica y de cada saber— es contenido y sigue en castellano, con
+  // una nota al pie que lo dice; acá está la cáscara que la enmarca.
+  'Aspecto': 'Aspecto',
+  'Descripción': 'Descrição',
+  'Especies clave': 'Espécies-chave',
+  'Fechadas y sin atribución de autoría: el registro data la obra, no quién la hizo.':
+    'Datadas e sem atribuição de autoria: o registro data a obra, não quem a fez.',
+
+  // Registro de comunidades del INAI (Argentina).
+  'Pueblos originarios con comunidades registradas':
+    'Povos originários com comunidades registradas',
+  'En {departamento}, {provincia}: una comunidad registrada, de {pueblos}.':
+    'Em {departamento}, {provincia}: uma comunidade registrada, do povo {pueblos}.',
+  'En {departamento}, {provincia}: {comunidades} comunidades registradas, de {pueblos}.':
+    'Em {departamento}, {provincia}: {comunidades} comunidades registradas, dos povos {pueblos}.',
+  'En toda la provincia de {provincia}: {comunidades} comunidades registradas de {pueblos} pueblos, con el relevamiento territorial de la Ley 26.160 culminado en {culminado} y sin iniciar en {sinRelevar}.':
+    'Em toda a província de {provincia}: {comunidades} comunidades registradas de {pueblos} povos, com o levantamento territorial da Ley 26.160 concluído em {culminado} e sem iniciar em {sinRelevar}.',
+  'Pueblos: {pueblos}.': 'Povos: {pueblos}.',
+  'Fuente: {fuente} · {licencia}.': 'Fonte: {fuente} · {licencia}.',
+  'Foto del registro al {fecha}.': 'Foto do registro em {fecha}.',
+  'Que un departamento no figure no significa que no haya pueblos originarios: significa que no hay comunidades registradas, y el registro depende de un trámite ante el Estado.':
+    'Um departamento não figurar não significa que não haja povos originários: significa que não há comunidades registradas, e o registro depende de um trâmite perante o Estado.',
+
+  // Censo 2022 (Argentina).
+  'Personas que se reconocen indígenas (Censo 2022)':
+    'Pessoas que se reconhecem indígenas (Censo 2022)',
+  'En {departamento}, {provincia}: {personas} personas se reconocen indígenas o descendientes de pueblos originarios, el {porcentaje}% de la población en viviendas particulares.':
+    'Em {departamento}, {provincia}: {personas} pessoas se reconhecem indígenas ou descendentes de povos originários, {porcentaje}% da população em domicílios particulares.',
+  'En toda la provincia de {provincia}: {personas} personas, el {porcentaje}% de la población en viviendas particulares, contra {pais}% en todo el país.':
+    'Em toda a província de {provincia}: {personas} pessoas, {porcentaje}% da população em domicílios particulares, contra {pais}% no país todo.',
+  'Pueblos con más población declarada: {lista}, y {resto} pueblos más.':
+    'Povos com mais população declarada: {lista}, e outros {resto} povos.',
+  'Pueblos con más población declarada: {lista}.':
+    'Povos com mais população declarada: {lista}.',
+  'Otras {personas} personas no declararon a qué pueblo pertenecen.':
+    'Outras {personas} pessoas não declararam a que povo pertencem.',
+  'El censo cuenta autorreconocimiento donde la persona vive, no territorio: no dice de quién es la tierra ni quién estuvo antes.':
+    'O censo conta autorreconhecimento onde a pessoa vive, não território: não diz de quem é a terra nem quem estava antes.',
+
+  // Censo 2024 (Chile).
+  'Pertenencia a un pueblo indígena u originario (Censo 2024, Chile)':
+    'Pertencimento a um povo indígena ou originário (Censo 2024, Chile)',
+  'En la comuna de {comuna}, {region}: {personas} personas son o se consideran pertenecientes a un pueblo indígena u originario, el {porcentaje}% de las {poblacion} censadas ahí.':
+    'Na comuna de {comuna}, {region}: {personas} pessoas são ou se consideram pertencentes a um povo indígena ou originário, {porcentaje}% das {poblacion} censadas ali.',
+  'En la provincia de {provincia}, {region}: {personas} personas, el {porcentaje}% de la población censada en sus {comunas} comunas.':
+    'Na província de {provincia}, {region}: {personas} pessoas, {porcentaje}% da população censada em suas {comunas} comunas.',
+  'La comuna exacta no se pudo determinar.': 'A comuna exata não pôde ser determinada.',
+  'En toda la región {region}: {personas} personas, el {porcentaje}% de la población censada, contra {pais}% en todo Chile.':
+    'Em toda a região {region}: {personas} pessoas, {porcentaje}% da população censada, contra {pais}% no Chile todo.',
+  'Otras {personas} personas marcaron «otro pueblo»: la lista del censo chileno es cerrada, son las {alternativas} alternativas reconocidas por la ley 19.253 y sus modificaciones.':
+    'Outras {personas} pessoas marcaram «outro povo»: a lista do censo chileno é fechada, são as {alternativas} alternativas reconhecidas pela ley 19.253 e suas alterações.',
+  'El porcentaje se calcula sobre la población censada; el INE publica {porcentajeIne}% para el país porque divide por quienes respondieron la pregunta, y ese denominador no está publicado por comuna.':
+    'A porcentagem é calculada sobre a população censada; o INE publica {porcentajeIne}% para o país porque divide por quem respondeu a pergunta, e esse denominador não está publicado por comuna.',
+  'La segunda fuente —el {organismo}— no está incluida: {motivo}.':
+    'A segunda fonte —o {organismo}— não está incluída: {motivo}.',
+
+  // IV Censo Indígena 2022 (Paraguay).
+  'Población indígena (IV Censo Indígena 2022, Paraguay)':
+    'População indígena (IV Censo Indígena 2022, Paraguai)',
+  'El operativo del IV Censo Indígena 2022 no relevó comunidades en {jurisdiccion}: salió a censar catorce de los diecisiete departamentos del país, más Asunción.':
+    'A operação do IV Censo Indígena 2022 não levantou comunidades em {jurisdiccion}: saiu a censar quatorze dos dezessete departamentos do país, mais Assunção.',
+  'Eso dice adónde fue el operativo, no que no haya gente.':
+    'Isso diz para onde foi a operação, não que não haja gente.',
+  'Las {porCarnet} personas que el Censo Nacional contó aparte, por declarar que tienen carnet indígena, no están abiertas por departamento en ningún cuadro.':
+    'As {porCarnet} pessoas que o Censo Nacional contou à parte, por declararem ter carteira indígena, não estão abertas por departamento em nenhum quadro.',
+  'En el distrito de {distrito}, {departamento}: {personas} personas censadas en una comunidad, aldea, barrio o núcleo de familias.':
+    'No distrito de {distrito}, {departamento}: {personas} pessoas censadas em uma comunidade, aldeia, bairro ou núcleo de famílias.',
+  'En el distrito de {distrito}, {departamento}: {personas} personas censadas en {localidades} comunidades, aldeas, barrios o núcleos de familias.':
+    'No distrito de {distrito}, {departamento}: {personas} pessoas censadas em {localidades} comunidades, aldeias, bairros ou núcleos de famílias.',
+  '{nombre} ({censadas} personas: {pueblos})': '{nombre} ({censadas} pessoas: {pueblos})',
+  '{lista}; y {resto} más, con {personas} personas entre todas.':
+    '{lista}; e outras {resto}, com {personas} pessoas entre todas.',
+  'El distrito exacto no se pudo determinar, así que la respuesta es departamental.':
+    'O distrito exato não pôde ser determinado, então a resposta é departamental.',
+  'En todo {departamento}: {personas} personas indígenas en {distritos} distritos.':
+    'Em todo {departamento}: {personas} pessoas indígenas em {distritos} distritos.',
+  'Pueblos con más población censada: {lista}, y {resto} pueblos más.':
+    'Povos com mais população censada: {lista}, e outros {resto} povos.',
+  'Pueblos con más población censada: {lista}.':
+    'Povos com mais população censada: {lista}.',
+  'Los nombres con barra son un pueblo y no dos: el INE conserva las dos formas porque el pueblo se cambió el nombre y no quiere perder la comparación con los censos anteriores.':
+    'Os nomes com barra são um povo e não dois: o INE conserva as duas formas porque o povo mudou de nome e não quer perder a comparação com os censos anteriores.',
+  'Relevado desde el 9 de noviembre de 2022, durante quince días.':
+    'Levantado a partir de 9 de novembro de 2022, durante quinze dias.',
+  'No se publica porcentaje por departamento a propósito: este censo es un operativo aparte del censo nacional, así que el único denominador disponible mediría otra cosa que el numerador.':
+    'Não se publica porcentagem por departamento de propósito: este censo é uma operação à parte do censo nacional, então o único denominador disponível mediria outra coisa que o numerador.',
+  'El total oficial del país es {total} personas —el {porcentajePais}% de {poblacionPais}—, que suma {operativo} del operativo indígena y {porCarnet} captadas por el Censo Nacional por tenencia de carnet, que ningún cuadro abre por departamento.':
+    'O total oficial do país é {total} pessoas —{porcentajePais}% de {poblacionPais}—, que soma {operativo} da operação indígena e {porCarnet} captadas pelo Censo Nacional por posse de carteira, que nenhum quadro abre por departamento.',
+
+  // Censo 2017 (Perú).
+  'Población indígena u originaria (Censo 2017, Perú)':
+    'População indígena ou originária (Censo 2017, Peru)',
+  'En {departamento}: {personas} personas se declararon indígenas u originarias, el {porcentaje}% de las {censadas} censadas de 12 y más años, contra {pais}% en todo el Perú.':
+    'Em {departamento}: {personas} pessoas se declararam indígenas ou originárias, {porcentaje}% das {censadas} censadas de 12 anos ou mais, contra {pais}% no Peru todo.',
+  'De los Andes {andes} y de la Amazonía {amazonia}; el INEI las publica separadas y el total es esa suma.':
+    'Dos Andes {andes} e da Amazônia {amazonia}; o INEI as publica separadas e o total é essa soma.',
+  'Lengua materna de esa población: {lista}, y castellano {castellano}.':
+    'Língua materna dessa população: {lista}, e espanhol {castellano}.',
+  'Lengua materna de esa población: {lista}.': 'Língua materna dessa população: {lista}.',
+  'La lengua materna no es el pueblo: es la que se aprendió en la niñez.':
+    'A língua materna não é o povo: é a que se aprendeu na infância.',
+  'Momento censal del 22 de octubre de 2017.': 'Momento censal de 22 de outubro de 2017.',
+  'El universo son las personas de 12 y más años, que es a quienes se les hizo la pregunta: en todo el país {indigena} de {censadas}.':
+    'O universo são as pessoas de 12 anos ou mais, que é a quem se fez a pergunta: no país todo {indigena} de {censadas}.',
+  'La respuesta es departamental porque los anexos del INEI no bajan a provincia ni a distrito, y el censo no publica un conteo comparable para cada uno de los 55 pueblos que reconoce el Ministerio de Cultura.':
+    'A resposta é departamental porque os anexos do INEI não descem a província nem a distrito, e o censo não publica uma contagem comparável para cada um dos 55 povos que o Ministerio de Cultura reconhece.',
+  'La segunda fuente —la {organismo}— no está incluida: {motivo}.':
+    'A segunda fonte —a {organismo}— não está incluída: {motivo}.',
+
+  // Censo 2022 (Brasil). El encabezado ya está en portugués y por eso está
+  // declarado en `IGUALES_A_PROPOSITO` del guardia.
+  'En {municipio} ({sigla}): {personas} personas indígenas sobre {poblacion} habitantes, el {porcentaje}%.':
+    'Em {municipio} ({sigla}): {personas} pessoas indígenas sobre {poblacion} habitantes, {porcentaje}%.',
+  'En todo {estado} son {personas} sobre {poblacion} —el {porcentaje}%—, contra {pais}% en todo Brasil.':
+    'Em todo o {estado} são {personas} sobre {poblacion} —{porcentaje}%—, contra {pais}% no Brasil todo.',
+  'El municipio brasileño incluye la ciudad y toda su zona rural, así que es la escala que le corresponde a un campo.':
+    'O município brasileiro inclui a cidade e toda a sua zona rural, então é a escala que corresponde a uma propriedade rural.',
+  'En {estado} ({sigla}): {personas} personas indígenas sobre {poblacion} habitantes, el {porcentaje}%, contra {pais}% en todo Brasil.':
+    'Em {estado} ({sigla}): {personas} pessoas indígenas sobre {poblacion} habitantes, {porcentaje}%, contra {pais}% no Brasil todo.',
+  '*Este dato es del estado entero y no del municipio*: el geocodificador devolvió «{buscado}», que no es ninguno de los {municipios} municipios de {estado}.':
+    '*Este dado é do estado inteiro e não do município*: o geocodificador devolveu «{buscado}», que não é nenhum dos {municipios} municípios de {estado}.',
+  '*Este dato es del estado entero y no del municipio*: no se pudo determinar la localidad del punto.':
+    '*Este dado é do estado inteiro e não do município*: não foi possível determinar a localidade do ponto.',
+  'A escala de estado el número dice poco, porque la población indígena de Brasil está muy concentrada.':
+    'Na escala de estado o número diz pouco, porque a população indígena do Brasil é muito concentrada.',
+  'En todo el país son {personas} personas sobre {poblacion} habitantes, en {municipios} municipios —{sinIndigenas} de ellos sin ninguna persona indígena censada—.':
+    'No país todo são {personas} pessoas sobre {poblacion} habitantes, em {municipios} municípios —{sinIndigenas} deles sem nenhuma pessoa indígena censada—.',
+  'El total combina dos preguntas: {corRaca} declararon «cor ou raça indígena» y {seConsidera} no la declararon pero dijeron considerarse indígenas, pregunta que sólo se hizo dentro de tierras y localidades indígenas.':
+    'O total combina duas perguntas: {corRaca} declararam «cor ou raça indígena» e {seConsidera} não a declararam mas disseram considerar-se indígenas, pergunta que só foi feita dentro de terras e localidades indígenas.',
+  'Las tierras indígenas no están incluidas: las publica la {organismo} y {motivo}.':
+    'As terras indígenas não estão incluídas: quem as publica é a {organismo} e {motivo}.',
+
+  // Censo 2020 (México).
+  'Hablantes de lengua indígena (Censo 2020, México)':
+    'Falantes de língua indígena (Censo 2020, México)',
+  'En {municipio} ({entidad}): {hablantes} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad en el municipio, el {porcentaje}%, y de ésas {monolingues} no hablan español.':
+    'Em {municipio} ({entidad}): {hablantes} pessoas de 3 anos ou mais falam uma língua indígena, sobre {tresYMas} dessa idade no município, {porcentaje}%, e dessas {monolingues} não falam espanhol.',
+  'En {municipio} ({entidad}): {hablantes} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad en el municipio, el {porcentaje}%.':
+    'Em {municipio} ({entidad}): {hablantes} pessoas de 3 anos ou mais falam uma língua indígena, sobre {tresYMas} dessa idade no município, {porcentaje}%.',
+  'En todo {entidad} son {hablantes} —el {porcentaje}%—, contra {pais}% en todo México.':
+    'Em todo {entidad} são {hablantes} —{porcentaje}%—, contra {pais}% no México todo.',
+  'En {entidad}: {hablantes} personas de 3 años y más hablan una lengua indígena, el {porcentaje}%, contra {pais}% en todo México.':
+    'Em {entidad}: {hablantes} pessoas de 3 anos ou mais falam uma língua indígena, {porcentaje}%, contra {pais}% no México todo.',
+  '*Este dato es de la entidad entera y no del municipio*: hay {cuantos} municipios llamados «{nombre}» —el censo escribe el nombre sin el distrito que los distingue— y entre ellos la proporción de hablantes va del 4 % al 95 %, así que elegir uno sería arriesgar un número muy equivocado.':
+    '*Este dado é da entidade inteira e não do município*: há {cuantos} municípios chamados «{nombre}» —o censo escreve o nome sem o distrito que os distingue— e entre eles a proporção de falantes vai de 4 % a 95 %, então escolher um seria arriscar um número muito errado.',
+  'En {entidad}: {hablantes} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad, el {porcentaje}%, contra {pais}% en todo México.':
+    'Em {entidad}: {hablantes} pessoas de 3 anos ou mais falam uma língua indígena, sobre {tresYMas} dessa idade, {porcentaje}%, contra {pais}% no México todo.',
+  '*Este dato es de la entidad entera y no del municipio*: el geocodificador devolvió «{buscado}», que no es ninguno de los {municipios} municipios de {entidad}.':
+    '*Este dado é da entidade inteira e não do município*: o geocodificador devolveu «{buscado}», que não é nenhum dos {municipios} municípios de {entidad}.',
+  '*Este dato es de la entidad entera y no del municipio*: no se pudo determinar el municipio del punto.':
+    '*Este dado é da entidade inteira e não do município*: não foi possível determinar o município do ponto.',
+  '*Esto cuenta lengua, no identidad, y la diferencia es grande.*':
+    '*Isto conta língua, não identidade, e a diferença é grande.*',
+  'El censo le preguntó a toda la población si habla una lengua indígena: {hablantes} personas en el país.':
+    'O censo perguntou a toda a população se fala uma língua indígena: {hablantes} pessoas no país.',
+  'La pregunta por considerarse indígena se hizo en el cuestionario ampliado, que es una muestra, y da alrededor de {aproximado}, cerca de tres veces más.':
+    'A pergunta sobre considerar-se indígena foi feita no questionário ampliado, que é uma amostra, e dá cerca de {aproximado}, quase três vezes mais.',
+  'Esa cifra no se puede repartir por municipio porque el INEGI la publica redondeada, así que el número de arriba deja afuera a la mayoría de las personas indígenas de México.':
+    'Essa cifra não pode ser repartida por município porque o INEGI a publica arredondada, então o número de cima deixa de fora a maioria das pessoas indígenas do México.',
+  '{atribucion} · {licencia}.': '{atribucion} · {licencia}.',
+  'En todo el país son {hablantes} personas sobre {tresYMas} de 3 años y más, en {municipios} municipios —{sinHablantes} de ellos sin ningún hablante—.':
+    'No país todo são {hablantes} pessoas sobre {tresYMas} de 3 anos ou mais, em {municipios} municípios —{sinHablantes} deles sem nenhum falante—.',
+  'Aparte, y sin sumarse, {afro} personas del país se consideran afromexicanas.':
+    'À parte, e sem somar-se, {afro} pessoas do país se consideram afro-mexicanas.',
+  'El censo no desagrega por pueblo: la lista de los 71 pueblos la publica el {organismo} y {motivo}.':
+    'O censo não desagrega por povo: a lista dos 71 povos é publicada pelo {organismo} e {motivo}.',
+
+  // Censo 2018 (Guatemala).
+  'Pueblo de pertenencia (Censo 2018, Guatemala)':
+    'Povo de pertencimento (Censo 2018, Guatemala)',
+  'En {donde}, sobre {poblacion} personas censadas: {maya} del pueblo Maya —el {porcentaje}%, contra {pais}% en todo el país—, {xinka} Xinka y {garifuna} Garífuna.':
+    'Em {donde}, sobre {poblacion} pessoas censadas: {maya} do povo Maya —{porcentaje}%, contra {pais}% no país todo—, {xinka} Xinka e {garifuna} Garífuna.',
+  '*Este dato es del departamento entero y no del municipio*: el geocodificador devolvió «{buscado}», que no es ninguno de los {municipios} municipios de {departamento}.':
+    '*Este dado é do departamento inteiro e não do município*: o geocodificador devolveu «{buscado}», que não é nenhum dos {municipios} municípios de {departamento}.',
+  '*Este dato es del departamento entero y no del municipio*: no se pudo determinar el municipio del punto.':
+    '*Este dado é do departamento inteiro e não do município*: não foi possível determinar o município do ponto.',
+  '*Los tres no se suman acá, y no es un olvido.*':
+    '*Os três não se somam aqui, e não é um esquecimento.*',
+  'El INE publica cada pueblo por su cuenta y no publica un total «indígena»; sumarlos daría un número que se vería igual de oficial que los otros y que ningún cuadro del censo avala.':
+    'O INE publica cada povo por conta própria e não publica um total «indígena»; somá-los daria um número que pareceria tão oficial quanto os outros e que nenhum quadro do censo avaliza.',
+  'Dentro del pueblo Maya, las comunidades lingüísticas más numerosas de {donde} son {lista}.':
+    'Dentro do povo Maya, as comunidades linguísticas mais numerosas de {donde} são {lista}.',
+  'Son una subdivisión de esos {maya} mayas y suman exactamente ese número: no se agregan.':
+    'São uma subdivisão desses {maya} mayas e somam exatamente esse número: não se agregam.',
+  'Los municipios con más población {pueblo} de {departamento} son {lista}.':
+    'Os municípios com mais população {pueblo} de {departamento} são {lista}.',
+  'La pregunta por pueblo de pertenencia se le hizo a toda la población censada —{poblacion} personas en {municipios} municipios— y las categorías del cuadro suman exactamente ese total: no hay «no declarado», así que el porcentaje es directo.':
+    'A pergunta sobre povo de pertencimento foi feita a toda a população censada —{poblacion} pessoas em {municipios} municípios— e as categorias do quadro somam exatamente esse total: não há «não declarado», então a porcentagem é direta.',
+  'El censo baja hasta lugar poblado y trae el centroide de cada uno; eso no se usa, porque un centroide censal no dibuja dónde vive un pueblo.':
+    'O censo desce até lugar povoado e traz o centroide de cada um; isso não se usa, porque um centroide censal não desenha onde vive um povo.',
+  'No se encontró {organismo}: {motivo}.': 'Não se encontrou {organismo}: {motivo}.',
+
+  // Los países que sólo publican una cifra nacional.
+  // El encabezado brasileño ya está en portugués: nombra el cuadro del
+  // IBGE con el título que el IBGE le puso. Está en el catálogo igual, y
+  // declarado en `IGUALES_A_PROPOSITO` del guardia, porque es una oración
+  // de pantalla: el día que haya inglés hay que decidir qué dice ahí.
+  'População indígena (Censo 2022, Brasil)': 'População indígena (Censo 2022, Brasil)',
+  'Pueblos originarios en {pais} ({operativo})': 'Povos originários em {pais} ({operativo})',
+  'En todo {pais} son {personas} personas, en respuesta a «{pregunta}».':
+    'Em todo {pais} são {personas} pessoas, em resposta a «{pregunta}».',
+  'En todo {pais} son {personas} personas, el {porcentaje}% de {base} {baseDice}, en respuesta a «{pregunta}».':
+    'Em todo {pais} são {personas} pessoas, {porcentaje}% de {base} {baseDice}, em resposta a «{pregunta}».',
+  'En todo {pais} son {personas} personas, el {porcentaje}% segun {organismo}, en respuesta a «{pregunta}».':
+    'Em todo {pais} são {personas} pessoas, {porcentaje}% segundo {organismo}, em resposta a «{pregunta}».',
+  '{organismo} no publica un total de personas y acá no se calcula uno.':
+    '{organismo} não publica um total de pessoas e aqui não se calcula nenhum.',
+  'En todo {pais}, el {porcentaje}% de las {base} {baseDice} contestó que sí a «{pregunta}».':
+    'Em todo {pais}, {porcentaje}% das {base} {baseDice} respondeu que sim a «{pregunta}».',
+  '*Este número es de todo el país y no del lugar del predio*: {porQue}.':
+    '*Este número é do país todo e não do lugar da propriedade*: {porQue}.',
+  'Fuente: {fuente} · {organismo} ({sigla}).': 'Fonte: {fuente} · {organismo} ({sigla}).',
+  'Desglose que publica la fuente: {desglose}.': 'Abertura que a fonte publica: {desglose}.',
+
+  // Saberes y análogos.
+  'Saber territorial documentado en este predio':
+    'Saber territorial documentado nesta propriedade',
+  'Portan: {portadores}': 'Portam: {portadores}',
+  'Cautela: {cautela}': 'Cautela: {cautela}',
+  'Territorio según {fuente} ({licencia}).': 'Território segundo {fuente} ({licencia}).',
+  'Aparece por caer dentro del territorio documentado, no por el país ni por la ecorregión.':
+    'Aparece por cair dentro do território documentado, não pelo país nem pela ecorregião.',
+  'Es una descripción publicada, no una recomendación de manejo.':
+    'É uma descrição publicada, não uma recomendação de manejo.',
+  'Análogos en el mundo · {titulo} ({clase})': 'Análogos no mundo · {titulo} ({clase})',
+  '*Regiones similares:* {regiones}.': '*Regiões similares:* {regiones}.',
+  'Contenido de divulgación derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades de la zona.':
+    'Conteúdo de divulgação derivado do clima e da localização. Orientativo — verifique os saberes locais com as comunidades da região.',
+  'La ficha del territorio —el ecosistema, las prácticas, los saberes y los análogos— está en castellano: su traducción está en curso.':
+    'A ficha do território —o ecossistema, as práticas, os saberes e os análogos— está em espanhol: sua tradução está em andamento.',
+
+  // ─── 2d-34 · El informe · contexto vivo, topografía, captación y suelo ───
+  'Contexto vivo (biodiversidad y entorno)': 'Contexto vivo (biodiversidade e entorno)',
+  'Registros GBIF': 'Registros GBIF',
+  'en {km} km': 'em {km} km',
+  'registros': 'registros',
+  'Flora': 'Flora',
+  'Amenazadas': 'Ameaçadas',
+  'registros IUCN': 'registros IUCN',
+  'Ubicación: {ubicacion}.': 'Localização: {ubicacion}.',
+  'Especie más observada': 'Espécie mais observada',
+  'Registros': 'Registros',
+  'Áreas protegidas cercanas: {areas}.': 'Áreas protegidas próximas: {areas}.',
+  'Contexto actual: actividad industrial, agroindustria e infraestructura en {km} km, y qué se cultiva en {kmCultivo} km':
+    'Contexto atual: atividade industrial, agroindústria e infraestrutura em {km} km, e o que se cultiva em {kmCultivo} km',
+  'Actividad': 'Atividade',
+  'Cuántos': 'Quantos',
+  'Distancia y rumbo': 'Distância e rumo',
+  'Distancia al borde del rasgo mapeado y rumbo hacia su centro; en ductos y líneas de alta tensión, al punto más cercano de la traza.':
+    'Distância até a borda da feição mapeada e rumo até o seu centro; em dutos e linhas de alta tensão, até o ponto mais próximo do traçado.',
+  'La infraestructura eléctrica y los ductos se buscan en un radio de {km} km y no en el del resto: no contaminan, restringen, y una restricción lejos no restringe.':
+    'A infraestrutura elétrica e os dutos são buscados num raio de {km} km e não no do resto: não contaminam, restringem, e uma restrição longe não restringe.',
+  'Los cultivos se buscan en un radio menor, de {km} km, y sólo figuran los campos que declaran qué se siembra en ellos, que son una minoría: es un radio de vecindad y no un modelo de deriva de agroquímicos.':
+    'As lavouras são buscadas num raio menor, de {km} km, e só figuram as áreas que declaram o que se semeia nelas, que são uma minoria: é um raio de vizinhança e não um modelo de deriva de agrotóxicos.',
+  'Se nombra la actividad y no a quien la realiza.':
+    'Nomeia-se a atividade e não quem a realiza.',
+  'Las cantidades son un piso: hay más de los que entran en una consulta.':
+    'As quantidades são um piso: há mais do que cabe numa consulta.',
+  'No hay actividad industrial, agroindustria ni infraestructura de paso mapeada en OpenStreetMap dentro del radio, ni campos que declaren qué se siembra en ellos.':
+    'Não há atividade industrial, agroindústria nem infraestrutura de passagem mapeada no OpenStreetMap dentro do raio, nem áreas que declarem o que se semeia nelas.',
+  'La cobertura del mapa es despareja y se releva a mano: que no figure no significa que no exista.':
+    'A cobertura do mapa é desigual e é levantada à mão: não figurar não significa que não exista.',
+  'GBIF (biodiversidad) + OpenStreetMap — datos abiertos de ciencia ciudadana, orientativos.':
+    'GBIF (biodiversidade) + OpenStreetMap — dados abertos de ciência cidadã, orientativos.',
+
+  // Las ocho clases de actividad del contexto del predio.
+  'Minería': 'Mineração',
+  'Petróleo y gas': 'Petróleo e gás',
+  'Generación de energía': 'Geração de energia',
+  'Residuos y efluentes': 'Resíduos e efluentes',
+  'Industria': 'Indústria',
+  'Agroindustria': 'Agroindústria',
+  'Qué se cultiva alrededor': 'O que se cultiva em volta',
+  'Ductos y líneas': 'Dutos e linhas',
+
+  // Topografía.
+  'Elev. mínima': 'Elev. mínima',
+  'Elev. máxima': 'Elev. máxima',
+  'máx − mín': 'máx − mín',
+  'Pendiente general': 'Declividade geral',
+  '{grados}° · de la punta más alta a la más baja':
+    '{grados}° · da ponta mais alta à mais baixa',
+  'Elev. media': 'Elev. média',
+  'de las celdas del predio': 'das células da propriedade',
+  'de los puntos muestreados': 'dos pontos amostrados',
+  'Escurrimiento': 'Escoamento',
+  'escurrimiento': 'escoamento',
+  'fluye hacia el {rumbo}': 'flui para o {rumbo}',
+  'Medido sobre {celdas} celdas del modelo de elevación que caen adentro del perímetro —el mismo relieve con el que se trazan las curvas de nivel—.':
+    'Medido sobre {celdas} células do modelo de elevação que caem dentro do perímetro —o mesmo relevo com que se traçam as curvas de nível—.',
+  '*Medido sobre una muestra* de {puntos} puntos —los mojones, el centro y una grilla interior—, y no sobre el relieve completo: un pico o una vaguada que caiga entre dos puntos no entra en estas cifras, y la pendiente general se calcula entre los dos extremos de esa muestra.':
+    '*Medido sobre uma amostra* de {puntos} pontos —os marcos, o centro e uma grade interna—, e não sobre o relevo completo: um pico ou uma grota que caia entre dois pontos não entra nestes números, e a declividade geral é calculada entre os dois extremos dessa amostra.',
+  'Mojón': 'Marco',
+  'Elevación (m s.n.m.)': 'Elevação (m s.n.m.)',
+  'Resolución {resolucion}.': 'Resolução {resolucion}.',
+  'Datos de 2000 — orientativos. No apto para diseño de obras sin relevamiento GPS.':
+    'Dados de 2000 — orientativos. Não serve para projeto de obras sem levantamento GPS.',
+
+  // Captación de agua de lluvia.
+  'Consumo total': 'Consumo total',
+  'Categorías': 'Categorias',
+  'tipos de uso registrados': 'tipos de uso registrados',
+  'Consumo por categoría': 'Consumo por categoria',
+  'Categoría': 'Categoria',
+  'Anual (m³)': 'Anual (m³)',
+  'Superficies de captación': 'Superfícies de captação',
+  'Tipo': 'Tipo',
+  'Coef.': 'Coef.',
+  'Captación anual': 'Captação anual',
+  'Consumo anual': 'Consumo anual',
+  'estimado': 'estimado',
+  'Balance anual': 'Balanço anual',
+  '1 mes con déficit': '1 mês com déficit',
+  'Tanque recomendado': 'Cisterna recomendada',
+  'Lo que falta en el año': 'O que falta no ano',
+  'no es un tanque': 'não é uma cisterna',
+  'El año no cierra: entra menos agua de la que sale, así que la curva de masa con la que se dimensiona una cisterna nunca vuelve a llenarse y lo de arriba no es un tanque sino el faltante del año.':
+    'O ano não fecha: entra menos água do que sai, então a curva de massa com que se dimensiona uma cisterna nunca volta a enchê-la e o de cima não é uma cisterna, é o que falta no ano.',
+  'Con {captacion} m³ de captación anual, un depósito más grande que eso no se llena nunca.':
+    'Com {captacion} m³ de captação anual, um reservatório maior que isso nunca enche.',
+  'Para que cierre con el consumo declarado harían falta unos *{techo} m²* de superficie captante con los mismos coeficientes; si no, hay que bajar el consumo o traer agua de otra fuente.':
+    'Para fechar com o consumo declarado seriam necessários cerca de *{techo} m²* de superfície de captação com os mesmos coeficientes; se não, é preciso baixar o consumo ou trazer água de outra fonte.',
+  'Balance estacional': 'Balanço sazonal',
+  'Temporada': 'Temporada',
+  'Meses': 'Meses',
+  'Captación (m³)': 'Captação (m³)',
+  'Consumo (m³)': 'Consumo (m³)',
+  'Balance (m³)': 'Balanço (m³)',
+
+  // Análisis de suelo.
+  'pH (0–5 cm)': 'pH (0–5 cm)',
+  'C. orgánico': 'C. orgânico',
+  'Textura': 'Textura',
+  '{arcilla}% arc · {arena}% are': '{arcilla}% arg · {arena}% are',
+  'estimada': 'estimada',
+  'Propiedad': 'Propriedade',
+  'Valor': 'Valor',
+  'Detalle': 'Detalhe',
+  'C. orgánico (SOC)': 'C. orgânico (SOC)',
+  '% vol. 0–5 cm': '% vol. 0–5 cm',
+  'Dens. aparente': 'Dens. aparente',
+  'Agua útil 0–100 cm': 'Água disponível 0–100 cm',
+  'Agua útil 0–200 cm': 'Água disponível 0–200 cm',
+  'perfil total': 'perfil total',
+  'Infiltr. {clase}': 'Infiltr. {clase}',
+  'CN referencia': 'CN referência',
+  'pastura buena': 'pastagem boa',
+  'Agua útil': 'Água disponível',
+  'Unidad geológica': 'Unidade geológica',
+  'período no declarado': 'período não declarado',
+  'Edad': 'Idade',
+  's/d': 's/d',
+  'millones de años': 'milhões de anos',
+  'Detalle del mapa': 'Detalhe do mapa',
+  'lado del polígono medio': 'lado do polígono médio',
+  'Litologías declaradas: {litologias}.': 'Litologias declaradas: {litologias}.',
+  'En este mapa el polígono promedio cubre {km2} km².':
+    'Neste mapa o polígono médio cobre {km2} km².',
+  '{nombre} · {cita} — vía {fuente}, {licencia}.':
+    '{nombre} · {cita} — via {fuente}, {licencia}.',
+  'Un suelo es el resultado de cinco factores: clima, organismos, relieve, material parental y tiempo (Jenny, 1941).':
+    'Um solo é o resultado de cinco fatores: clima, organismos, relevo, material de origem e tempo (Jenny, 1941).',
+  'De los cinco, este informe conoce bien uno —el clima del punto, medido mes por mes—, así que lo que sigue no explica: predice qué suelo haría este clima y lo compara con el medido.':
+    'Dos cinco, este relatório conhece bem um —o clima do ponto, medido mês a mês—, então o que vem a seguir não explica: prevê que solo este clima faria e o compara com o medido.',
+  'Donde no coinciden, manda el material parental, la edad de la superficie o la posición en la ladera, y eso se dice en vez de inventar una causa.':
+    'Onde não coincidem, quem manda é o material de origem, a idade da superfície ou a posição na encosta, e isso se diz em vez de inventar uma causa.',
+  'Balance P/ETP': 'Balanço P/ETP',
+  'Media anual': 'Média anual',
+  'Meteorización': 'Meteorização',
+  'del clima del punto': 'do clima do ponto',
+  '*Este clima haría:* {esperado} *El predio mide:* {medido}':
+    '*Este clima faria:* {esperado} *A propriedade mede:* {medido}',
+  'No coinciden, y ahí está lo interesante: {quienManda}':
+    'Não coincidem, e aí está o interessante: {quienManda}',
+  '*La arcilla bajó.*': '*A argila desceu.*',
+  'La capa {capa} tiene {razon} veces la arcilla de la superficie: agua arrastrando arcilla hacia abajo durante mucho tiempo, que donde se deposita arma una capa más pesada y frena el agua y las raíces.':
+    'A camada {capa} tem {razon} vezes a argila da superfície: água arrastando argila para baixo durante muito tempo, que onde se deposita forma uma camada mais pesada e freia a água e as raízes.',
+  'Es una sospecha y no un diagnóstico — el criterio del horizonte argílico (USDA) pide 1,2× dentro de 30 cm verticales, sobre horizontes descriptos a campo, y acá se compara entre profundidades fijas y suavizadas.':
+    'É uma suspeita e não um diagnóstico — o critério do horizonte argílico (USDA) pede 1,2× dentro de 30 cm verticais, sobre horizontes descritos em campo, e aqui se compara entre profundidades fixas e suavizadas.',
+  'La banda es ancha a propósito: el factor Q10 está entre 1,5 y 2,5 según el sustrato y el sitio, y un solo número sería precisión falsa.':
+    'A faixa é larga de propósito: o fator Q10 está entre 1,5 e 2,5 conforme o substrato e o sítio, e um número só seria precisão falsa.',
+  'El {fraccion} % del carbono del primer metro está en los primeros 20 cm, sobre un stock de {stock} t/ha.':
+    '{fraccion} % do carbono do primeiro metro está nos primeiros 20 cm, sobre um estoque de {stock} t/ha.',
+  'La referencia son 2.700 perfiles y no este predio: Jobbágy y Jackson (2000) midieron cerca del 50 % en bosques, 42 % en pastizales y 33 % en matorrales.':
+    'A referência são 2.700 perfis e não esta propriedade: Jobbágy e Jackson (2000) mediram cerca de 50 % em florestas, 42 % em campos e 33 % em matagais.',
+  'La distribución dice quién puso el carbono, no qué especie había; un suelo arado durante décadas puede haber perdido la firma original.':
+    'A distribuição diz quem pôs o carbono, não que espécie havia; um solo arado durante décadas pode ter perdido a assinatura original.',
+  'Fuentes de esta sección: {citas}': 'Fontes desta seção: {citas}',
+  'SoilGrids (ISRIC) · agua útil, Ksat y grupo hidrológico por pedotransferencia Saxton-Rawls (2006)':
+    'SoilGrids (ISRIC) · água disponível, Ksat e grupo hidrológico por pedotransferência Saxton-Rawls (2006)',
+  'No reemplaza un análisis de laboratorio.': 'Não substitui uma análise de laboratório.',
+
+  // ─── 2d-34 · El informe · obra, anexos, portada y resumen ejecutivo ──────
+  // Cobertura del suelo.
+  'Dominante': 'Dominante',
+  'cobertura vegetal': 'cobertura vegetal',
+  'bosque/arbolado': 'floresta/arvoredo',
+  'ralo/expuesto': 'ralo/exposto',
+  'Clase de cobertura': 'Classe de cobertura',
+  '% del predio': '% da propriedade',
+  'ESA WorldCover 10 m ({anio}) vía Microsoft Planetary Computer — clasificación satelital, orientativo.':
+    'ESA WorldCover 10 m ({anio}) via Microsoft Planetary Computer — classificação por satélite, orientativo.',
+
+  // Red de agua por tubería.
+  'dinámica residual': 'dinâmica residual',
+  'punto más exigido': 'ponto mais exigido',
+  'en la tubería': 'na tubulação',
+  'Clase de caño': 'Classe do cano',
+  'recomendada': 'recomendada',
+  'Parámetro': 'Parâmetro',
+  'Traza (camino)': 'Traçado (caminho)',
+  'Caudal de diseño': 'Vazão de projeto',
+  'Bombeo requerido': 'Bombeamento necessário',
+  'Pérdida de carga por Hazen-Williams · cotas de {fuente}.':
+    'Perda de carga por Hazen-Williams · cotas de {fuente}.',
+  'Diseño preliminar.': 'Projeto preliminar.',
+
+  // Represa / reservorio.
+  'Represa / reservorio — balance anual': 'Barragem / reservatório — balanço anual',
+  'aguanta el año': 'aguenta o ano',
+  'con déficit': 'com déficit',
+  'Capacidad': 'Capacidade',
+  'Demanda': 'Demanda',
+  'promedio por mes': 'média por mês',
+  'Aporte anual estimado': 'Aporte anual estimado',
+  'Volumen mínimo (mes crítico)': 'Volume mínimo (mês crítico)',
+  'Demanda del mes de más calor ({mes})': 'Demanda do mês mais quente ({mes})',
+  'Balance mensual SCS + evaporación (ETP) + infiltración − demanda, convergido a ciclo estable.':
+    'Balanço mensal SCS + evaporação (ETP) + infiltração − demanda, convergido a ciclo estável.',
+  'Clima NASA POWER — orientativo.': 'Clima NASA POWER — orientativo.',
+
+  // Riego por sector.
+  'Necesidad pico': 'Necessidade de pico',
+  'neto · {mes}': 'líquida · {mes}',
+  'Caudal continuo': 'Vazão contínua',
+  'nodo de consumo (red)': 'nó de consumo (rede)',
+  'Volumen anual': 'Volume anual',
+  'bruto de riego': 'bruto de irrigação',
+  'Turno de riego': 'Turno de rega',
+  'lámina {mm} mm': 'lâmina {mm} mm',
+  'Sistema de riego': 'Sistema de irrigação',
+  'Superficie del sector': 'Área do setor',
+  'Mes de mayor demanda': 'Mês de maior demanda',
+  'Lámina neta por turno': 'Lâmina líquida por turno',
+  'FAO-56 · ETc = ETo·Kc, precipitación efectiva y lámina según agua útil del suelo.':
+    'FAO-56 · ETc = ETo·Kc, precipitação efetiva e lâmina conforme a água disponível do solo.',
+  'El caudal continuo dimensiona el consumo en la red de agua — orientativo.':
+    'A vazão contínua dimensiona o consumo na rede de água — orientativo.',
+
+  // Zonificación.
+  'Zona': 'Zona',
+  'Área (ha)': 'Área (ha)',
+  'Área (m²)': 'Área (m²)',
+  'Resumen por categoría': 'Resumo por categoria',
+  '% del total': '% do total',
+
+  // Carbono.
+  'Stock en suelo': 'Estoque no solo',
+  'CO₂e (0–30 cm)': 'CO₂e (0–30 cm)',
+  'Captura potencial': 'Captura potencial',
+  'En 10 años': 'Em 10 anos',
+  '*Prácticas consideradas:* {practicas}.': '*Práticas consideradas:* {practicas}.',
+  'Estimación orientativa con coeficientes medios de literatura; para créditos de carbono se requiere muestreo y metodología certificada.':
+    'Estimativa orientativa com coeficientes médios de literatura; para créditos de carbono é necessária amostragem e metodologia certificada.',
+
+  // Presupuesto y retorno.
+  'Concepto': 'Conceito',
+  'Precio': 'Preço',
+  'Subtotal': 'Subtotal',
+  'Inversión total': 'Investimento total',
+  'obras': 'obras',
+  'Margen anual': 'Margem anual',
+  'ingreso − costo': 'receita − custo',
+  'Recuperación': 'Recuperação',
+  'repago de la inversión': 'retorno do investimento',
+  'Precios orientativos; validar con proveedores de la zona.':
+    'Preços orientativos; validar com fornecedores da região.',
+
+  // Anexo A: cada renglón es «rótulo: fuente», unido por una plantilla sin
+  // palabras propias.
+  'Anexo — fuentes y metodología': 'Anexo — fontes e metodologia',
+  '*{categoria}:* {nota}': '*{categoria}:* {nota}',
+  'Imagen satelital': 'Imagem de satélite',
+  'modelo de elevación Copernicus GLO-30 (~30 m) — © DLR/Airbus (COPERNICUS · UE · ESA).':
+    'modelo de elevação Copernicus GLO-30 (~30 m) — © DLR/Airbus (COPERNICUS · UE · ESA).',
+  'La app elige el mejor modelo disponible del lugar: servicios nacionales donde existen, Copernicus GLO-30 en el resto y SRTM de respaldo.':
+    'O app escolhe o melhor modelo disponível do lugar: serviços nacionais onde existem, Copernicus GLO-30 no resto e SRTM de reserva.',
+  'Extremos': 'Extremos',
+  'SoilGrids (ISRIC); agua útil por pedotransferencia Saxton-Rawls (2006).':
+    'SoilGrids (ISRIC); água disponível por pedotransferência Saxton-Rawls (2006).',
+  'Geología': 'Geologia',
+  'Biodiversidad': 'Biodiversidade',
+  'GBIF; entorno OpenStreetMap.': 'GBIF; entorno OpenStreetMap.',
+  'coeficientes medios de literatura (orientativo).':
+    'coeficientes médios de literatura (orientativo).',
+  'Los valores son orientativos y no reemplazan un relevamiento topográfico, edafológico o climático profesional.':
+    'Os valores são orientativos e não substituem um levantamento topográfico, pedológico ou climático profissional.',
+  'Verificar en campo antes de ejecutar obras.': 'Verificar em campo antes de executar obras.',
+  'Informe generado con la herramienta acequia.': 'Relatório gerado com a ferramenta acequia.',
+  'Los datos son orientativos y no reemplazan un relevamiento topográfico o climático profesional.':
+    'Os dados são orientativos e não substituem um levantamento topográfico ou climático profissional.',
+
+  // Portada.
+  'Plano del predio': 'Planta da propriedade',
+  '1 mojón': '1 marco',
+  '{mojones} mojones': '{mojones} marcos',
+  'Elaborado por': 'Elaborado por',
+  'Con tecnología de acequia · un desarrollo de Arte y Tierra.':
+    'Com tecnologia de acequia · um desenvolvimento de Arte y Tierra.',
+  'Análisis orientativo a partir de imágenes satelitales y modelos públicos.':
+    'Análise orientativa a partir de imagens de satélite e modelos públicos.',
+
+  // Resumen ejecutivo.
+  'Síntesis': 'Síntese',
+  'Resumen ejecutivo': 'Resumo executivo',
+  'del predio': 'da propriedade',
+  'índice {valor}': 'índice {valor}',
+  'orientación s/d': 'orientação s/d',
+  'grupo hidro. {grupo}': 'grupo hidro. {grupo}',
+  'veg. {pct} %': 'veg. {pct} %',
+  'Aspectos a considerar': 'Aspectos a considerar',
+
+  // Los avisos de `lib/aspectosInforme.ts`. El motor declara las plantillas y
+  // la pantalla las cierra: ver `lib/aviso.ts`. La clase de aridez viaja como
+  // rótulo y abre la oración con su mayúscula.
+  'Suelo expansivo: la obra de agua acá no va a nivel.':
+    'Solo expansivo: a obra de água aqui não vai em nível.',
+  'Puede ser suelo expansivo: la obra de agua acá no va a nivel.':
+    'Pode ser solo expansivo: a obra de água aqui não vai em nível.',
+  'El diseño publicado para este suelo es el camellón ancho con el surco a pendiente, entre {min} y {max} %, que termina en desagües de parcela y cauces empastados; el surco saca el exceso y evita el encharcamiento, y el lomo del camellón es el que conserva humedad.':
+    'O desenho publicado para este solo é o camalhão largo com o sulco em declive, entre {min} e {max} %, que termina em drenos de parcela e canais engramados; o sulco tira o excesso e evita o encharcamento, e o lombo do camalhão é o que conserva umidade.',
+  'Una zanja a nivel hace lo contrario.': 'Uma vala em nível faz o contrário.',
+  'El detalle, en «Análisis de suelo».': 'O detalhe, em «Análise de solo».',
+  '{clase}: la reserva de agua sigue siendo lo primero, pero sobre este suelo se guarda en represa o tanque y no en obras a nivel.':
+    '{clase}: a reserva de água continua sendo a primeira coisa, mas sobre este solo se guarda em barragem ou reservatório e não em obras em nível.',
+  'El patrón de líneas clave sirve igual, con la deriva en pendiente para mover el agua, no para retenerla.':
+    'O padrão de linhas-chave serve do mesmo jeito, com o desvio em declive para mover a água, não para retê-la.',
+  '{clase}: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).':
+    '{clase}: priorizar captação, armazenamento e retenção de água (represas, keyline, cobertura).',
+  'Riesgo de heladas ({meses}): elegir especies y fechas de siembra acordes.':
+    'Risco de geadas ({meses}): escolher espécies e datas de semeadura compatíveis.',
+  'Pendiente general pronunciada ({pct} %): riesgo de erosión; considerar terrazas, keyline o cobertura permanente.':
+    'Declividade geral acentuada ({pct} %): risco de erosão; considerar terraços, keyline ou cobertura permanente.',
+  'Pendiente general pronunciada ({pct} %): riesgo de erosión; el trazado va con pendiente —el surco publicado corre entre {min} y {max} %— y la cobertura permanente es lo que más rinde.':
+    'Declividade geral acentuada ({pct} %): risco de erosão; o traçado vai em declive —o sulco publicado corre entre {min} e {max} %— e a cobertura permanente é o que mais rende.',
+  'Pendiente general moderada ({pct} %): manejar el escurrimiento con trazados a nivel.':
+    'Declividade geral moderada ({pct} %): manejar o escoamento com traçados em nível.',
+  'Pendiente general moderada ({pct} %): manejar el escurrimiento con trazados a pendiente suave, del orden de {min} a {max} %, y no a nivel.':
+    'Declividade geral moderada ({pct} %): manejar o escoamento com traçados em declive suave, da ordem de {min} a {max} %, e não em nível.',
+  'Baja capacidad de agua útil ({mm} mm): suelos de poca retención; aportar materia orgánica.':
+    'Baixa capacidade de água disponível ({mm} mm): solos de pouca retenção; aportar matéria orgânica.',
+  'Grupo hidrológico {grupo}: baja infiltración y mayor escurrimiento; dimensionar drenajes y reservorios en consecuencia.':
+    'Grupo hidrológico {grupo}: baixa infiltração e maior escoamento; dimensionar drenagens e reservatórios de acordo.',
+  'Grupo hidrológico {grupo}: la tabla le pone baja infiltración todo el año, y este suelo infiltra mucho más recién agrietado y mucho menos sellado.':
+    'Grupo hidrológico {grupo}: a tabela lhe atribui baixa infiltração todo o ano, e este solo infiltra muito mais recém-rachado e muito menos selado.',
+  'El escurrimiento anual que sale de ahí queda del lado optimista; dimensionar el reservorio con ese margen.':
+    'O escoamento anual que sai daí fica do lado otimista; dimensionar o reservatório com essa margem.',
+  'Racha seca histórica de {dias} días: prever reserva de agua para el período crítico.':
+    'Estiagem histórica de {dias} dias: prever reserva de água para o período crítico.',
+  'Suelo descubierto en {pct} % del predio: oportunidad de aumentar la cobertura vegetal.':
+    'Solo descoberto em {pct} % da propriedade: oportunidade de aumentar a cobertura vegetal.',
+
+  // Las tres formas cortas de nombrar la meteorización, para el recuadro del
+  // informe, cuyo rótulo ya dice «Meteorización». Ver `lib/sueloPorQue.ts`.
+  'débil': 'fraca',
+  'moderada': 'moderada',
+  'intensa': 'intensa',
+
+  // El vacío del borrador del informe.
+  'No hay datos de informe disponibles.': 'Não há dados de relatório disponíveis.',
+  'Abrí este informe desde acequia.': 'Abra este relatório a partir de acequia.',
 };

@@ -16,7 +16,7 @@ import { ATRIBUCION_RESOLVE } from '@/lib/ecorregiones';
 import { useEcorregion } from '@/lib/useEcorregion';
 import { useSaberes } from '@/lib/useSaberes';
 import {
-  porQueEsteSuelo, ROTULO_HUMEDAD, ROTULO_TERMICO, ROTULO_INTENSIDAD, FUENTES_POR_QUE,
+  porQueEsteSuelo, ROTULO_HUMEDAD, ROTULO_TERMICO, INTENSIDAD_SOLA, FUENTES_POR_QUE,
 } from '@/lib/sueloPorQue';
 import {
   CONSECUENCIA, confianzaDelMapa, ladoEquivalenteKm,
@@ -47,15 +47,83 @@ import { CENSO_PE_PAIS } from '@/lib/censoIndigena2017Pe';
 import { CENSO_BR_PAIS } from '@/lib/censoIndigena2022Br';
 import { CENSO_MX_PAIS, AUTOADSCRIPCION_MX } from '@/lib/censoIndigena2020Mx';
 import { CENSO_GT_PAIS } from '@/lib/censoIndigena2018Gt';
+import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
+import { ProveedorIdioma, useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { traducirParrafo } from '@/lib/textos';
 import { ModeloDeclaradoAnexo } from './ModeloDeclaradoAnexo';
 import { PlanillaDeReplanteo, ListaDeMaterialesSeccion, PlanDeEtapas } from './EntregasDePapel';
+
+/**
+ * El título de cada capítulo, para el índice y para el encabezado.
+ *
+ * Está arriba del componente y no adentro porque el guardia de la traducción
+ * declara **nombres de módulo**: una tabla escrita dentro de una función es,
+ * para él, igual a una que no existe (la lección de la 2d-18). Se traduce en
+ * el borde, donde se dibuja.
+ */
+const TITULOS: Record<string, string> = {
+  clima: 'Clima', extremos: 'Extremos y riesgo climático', contexto: 'Contexto ecológico y cultural',
+  entorno: 'Contexto vivo (biodiversidad)', topo: 'Topografía', captacion: 'Captación de agua de lluvia',
+  suelo: 'Suelo', cobertura: 'Cobertura del suelo', carbono: 'Carbono', redAgua: 'Red de agua por tubería',
+  represa: 'Represa / reservorio', riego: 'Riego por sector', economia: 'Presupuesto y retorno',
+  zonas: 'Zonificación predial',
+};
 
 interface Props {
   datos: InformeData;
   compartido?: boolean; // true → oculta el botón "Volver al mapa"
+  /**
+   * El idioma, resuelto en el servidor y bajado por prop. Es la última capa de
+   * servidor la que lo sabe: acá abajo empieza el árbol cliente, que no puede
+   * consultar el perfil. Ver `lib/i18n.ts`.
+   */
+  locale?: Locale;
 }
 
-export function InformeView({ datos, compartido = false }: Props) {
+/**
+ * El informe, con su propio proveedor de idioma.
+ *
+ * El proveedor se monta acá y no en cada página por dos razones. Una: las dos
+ * rutas del informe —el borrador y el link compartido— lo necesitan igual.
+ * Dos, y es la que importa: sin proveedor `useTextos()` devuelve castellano
+ * **en silencio**, porque su valor por omisión es `DEFAULT_LOCALE`. No falla
+ * ni avisa, sólo no traduce, y eso es exactamente lo que pasaba en estas dos
+ * rutas antes de la 2d-34: `ProveedorIdioma` lo montaba únicamente
+ * `MapaTerrenoApp`.
+ *
+ * Y el informe compartido habla el idioma de **quien lo abre**, no el del
+ * dueño del proyecto. No hay que hacer nada para que sea así —la cadena de
+ * `idiomaDeRenderizado()` es perfil, cookie, `Accept-Language`— pero conviene
+ * decirlo, porque el plan que decide la marca de agua y la descarga sí es el
+ * del dueño. Son dos preguntas distintas: lo que se puede hacer con el informe
+ * lo pagó el dueño; en qué idioma se lee es de quien lee.
+ */
+export function InformeView({ datos, compartido = false, locale = DEFAULT_LOCALE }: Props) {
+  return (
+    <ProveedorIdioma locale={locale}>
+      <InformeCuerpo datos={datos} compartido={compartido} />
+    </ProveedorIdioma>
+  );
+}
+
+function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: boolean }) {
+  const t = useTextos();
+  const tr = useTextosRicos();
+  // El único uso de `useLocale()` del informe, y es el legítimo: la nota al pie
+  // de «Contexto» habla *de* la ficha del territorio, que no se traduce en esta
+  // fase, y en castellano no hay nada que avisar.
+  const enOtroIdioma = useLocale() !== DEFAULT_LOCALE;
+
+  /**
+   * Un renglón del anexo: «rótulo: fuente», con el rótulo en negrita.
+   *
+   * La plantilla no tiene palabras propias —las dos mitades llegan ya
+   * resueltas—, que es la regla de la 2d-26: dos pedazos traducidos no se
+   * pegan en el JSX, se pegan con una plantilla.
+   */
+  const fuente = (categoria: string, nota: string) =>
+    tr('*{categoria}:* {nota}', { categoria, nota },
+      (txt) => <span className="font-medium">{txt}</span>);
   const metricas = datos.metricas ?? calcularMetricas(datos.mojones);
 
   // La ecorregión es un hook: va acá arriba, no dentro de la sección Contexto.
@@ -135,15 +203,9 @@ export function InformeView({ datos, compartido = false }: Props) {
     if (presente[k]) sec[k] = ++_c;
   });
 
-  // Índice de secciones (título + número), para la tabla de contenidos.
-  const TITULOS: Record<string, string> = {
-    clima: 'Clima', extremos: 'Extremos y riesgo climático', contexto: 'Contexto ecológico y cultural',
-    entorno: 'Contexto vivo (biodiversidad)', topo: 'Topografía', captacion: 'Captación de agua de lluvia',
-    suelo: 'Suelo', cobertura: 'Cobertura del suelo', carbono: 'Carbono', redAgua: 'Red de agua por tubería',
-    represa: 'Represa / reservorio', riego: 'Riego por sector', economia: 'Presupuesto y retorno',
-    zonas: 'Zonificación predial',
-  };
-  const indice = Object.entries(sec).sort((a, b) => a[1] - b[1]).map(([k, n]) => ({ n, titulo: TITULOS[k] ?? k }));
+  const indice = Object.entries(sec)
+    .sort((a, b) => a[1] - b[1])
+    .map(([k, n]) => ({ n, titulo: TITULOS[k] ? t(TITULOS[k]) : k }));
 
   const fechaLarga = (() => {
     try {
@@ -185,7 +247,7 @@ export function InformeView({ datos, compartido = false }: Props) {
             className="flex items-center gap-1.5 text-xs text-ink-700/60 hover:text-ink-700 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Volver al mapa
+            {t('Volver al mapa')}
           </a>
         )}
         <div className="flex-1" />
@@ -193,8 +255,8 @@ export function InformeView({ datos, compartido = false }: Props) {
           <p className="flex items-center gap-1.5 text-xs text-ink-700/55">
             <Lock className="w-3.5 h-3.5 shrink-0" />
             <span>
-              Bajar el informe es del plan Personal.{' '}
-              {!compartido && <a href="/suscribir?plan=personal&periodo=anual" className="text-moss-700 hover:text-moss-900 underline">Ver planes</a>}
+              {t('Bajar el informe es del plan Personal.')}{' '}
+              {!compartido && <a href="/suscribir?plan=personal&periodo=anual" className="text-moss-700 hover:text-moss-900 underline">{t('Ver planes')}</a>}
             </span>
           </p>
         ) : (
@@ -203,7 +265,7 @@ export function InformeView({ datos, compartido = false }: Props) {
             className="flex items-center gap-1.5 px-4 py-2 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded-lg text-sm font-medium transition-colors"
           >
             <FileDown className="w-4 h-4" />
-            Descargar PDF
+            {t('Descargar PDF')}
           </button>
         )}
       </div>
@@ -213,10 +275,9 @@ export function InformeView({ datos, compartido = false }: Props) {
       {datos.sinDescarga && (
         <div id="informe-sin-descarga" className="fixed inset-0 items-center justify-center p-16 text-center">
           <div className="space-y-3">
-            <p className="text-lg font-semibold text-ink-900">Este informe no se puede descargar.</p>
+            <p className="text-lg font-semibold text-ink-900">{t('Este informe no se puede descargar.')}</p>
             <p className="text-sm text-ink-700/70 max-w-sm mx-auto leading-relaxed">
-              El análisis se mira en pantalla y se comparte por link. Bajarlo en PDF
-              forma parte del plan Personal de acequia.
+              {t('El análisis se mira en pantalla y se comparte por link. Bajarlo en PDF forma parte del plan Personal de acequia.')}
             </p>
             <p className="text-xs text-ink-700/50">{ACEQUIA_APP_HOST}</p>
           </div>
@@ -234,11 +295,11 @@ export function InformeView({ datos, compartido = false }: Props) {
         {/* Índice */}
         {indice.length > 0 && (
           <div className="space-y-2">
-            <p className="eyebrow">Contenido</p>
+            <p className="eyebrow">{t('Contenido')}</p>
             <ul className="text-sm text-ink-800">
               <li className="flex items-baseline gap-2 py-0.5">
                 <span className="font-mono text-ink-700/50 w-5">1</span>
-                <span>Datos del terreno</span>
+                <span>{t('Datos del terreno')}</span>
               </li>
               {indice.map(({ n, titulo }) => (
                 <li key={n} className="flex items-baseline gap-2 py-0.5">
@@ -272,21 +333,21 @@ export function InformeView({ datos, compartido = false }: Props) {
         </header>
 
         {/* ── 1. Datos del terreno ── */}
-        <Section numero="1" titulo="Datos del terreno">
+        <Section numero="1" titulo={t('Datos del terreno')}>
           {datos.mojones.length === 0 ? (
-            <p className="text-sm text-ink-700/50">Sin mojones registrados.</p>
+            <p className="text-sm text-ink-700/50">{t('Sin mojones registrados.')}</p>
           ) : (
             <>
               {metricas && (
                 <div className="grid grid-cols-3 gap-4 mb-4">
-                  <StatBlock label="Área" value={formatearHa(metricas.area_ha)} sub={`${formatearNumero(Math.round(metricas.area_m2))} m²`} />
-                  <StatBlock label="Perímetro" value={formatearDistancia(metricas.perimetro_m)} sub={formatearMetros(metricas.perimetro_m)} />
-                  <StatBlock label="Mojones" value={`${datos.mojones.length}`} sub="vértices" />
+                  <StatBlock label={t('Área')} value={formatearHa(metricas.area_ha)} sub={`${formatearNumero(Math.round(metricas.area_m2))} m²`} />
+                  <StatBlock label={t('Perímetro')} value={formatearDistancia(metricas.perimetro_m)} sub={formatearMetros(metricas.perimetro_m)} />
+                  <StatBlock label={t('Mojones')} value={`${datos.mojones.length}`} sub={t('vértices')} />
                 </div>
               )}
 
               <Table
-                head={['#', 'Latitud', 'Longitud']}
+                head={['#', t('Latitud'), t('Longitud')]}
                 rows={datos.mojones.map(m => [
                   `M${m.numero}`,
                   m.lat.toFixed(6),
@@ -296,13 +357,13 @@ export function InformeView({ datos, compartido = false }: Props) {
 
               {metricas && metricas.linderos.length > 0 && (
                 <div className="mt-4">
-                  <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">Linderos</p>
+                  <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">{t('Linderos')}</p>
                   {/* Azimut y rumbo son datos de replanteo (`catastro.rumbos`);
                       sin ese plan el informe lista sólo tramo y longitud. */}
                   <Table
                     head={datos.sinRumbos
-                      ? ['Tramo', 'Longitud']
-                      : ['Tramo', 'Longitud', 'Azimut', 'Rumbo cuadrantal']}
+                      ? [t('Tramo'), t('Longitud')]
+                      : [t('Tramo'), t('Longitud'), t('Azimut'), t('Rumbo cuadrantal')]}
                     rows={metricas.linderos.map(l => datos.sinRumbos
                       ? [`M${l.desde} → M${l.hasta}`, formatearMetros(l.longitud)]
                       : [
@@ -320,25 +381,26 @@ export function InformeView({ datos, compartido = false }: Props) {
 
         {/* ── 2. Clima ── */}
         {datos.clima && (
-          <Section numero={sec.clima!} titulo="Clima">
+          <Section numero={sec.clima!} titulo={t('Clima')}>
             {datos.clima.koppen && (
               <div className="mb-4 rounded-lg border border-moss-200 bg-moss-50 p-3 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs text-ink-700/60 uppercase tracking-wide">Clasificación climática</p>
+                  <p className="text-xs text-ink-700/60 uppercase tracking-wide">{t('Clasificación climática')}</p>
                   <p className="font-mono font-bold text-lg text-moss-900">{datos.clima.koppen.codigo}
-                    <span className="text-sm font-normal text-ink-700 ml-2">{datos.clima.koppen.descripcion}</span></p>
+                    <span className="text-sm font-normal text-ink-700 ml-2">{t(datos.clima.koppen.descripcion)}</span></p>
                   <p className="text-[10px] text-ink-700/60 mt-0.5">
                     {datos.clima.koppen_fuente === 'mapa'
-                      ? 'Mapa de 1 km — Beck et al. (2023), período 1991–2020'
-                      : 'Calculado con las medias mensuales del predio'}
-                    {datos.clima.koppen_calculado &&
-                      ` · con las medias daría ${datos.clima.koppen_calculado.codigo}: el predio está sobre un límite`}
+                      ? t('Mapa de 1 km — Beck et al. (2023), período 1991–2020')
+                      : t('Calculado con las medias mensuales del predio')}
+                    {datos.clima.koppen_calculado && ' ' +
+                      t('· con las medias daría {codigo}: el predio está sobre un límite',
+                        { codigo: datos.clima.koppen_calculado.codigo })}
                   </p>
                 </div>
                 {datos.clima.aridez && (
                   <div className="text-right">
-                    <p className="text-xs text-ink-700/60 uppercase tracking-wide">Aridez (P/ETP)</p>
-                    <p className="font-mono font-bold text-sm text-ink-950">{datos.clima.aridez.clase} · {datos.clima.aridez.valor}</p>
+                    <p className="text-xs text-ink-700/60 uppercase tracking-wide">{t('Aridez (P/ETP)')}</p>
+                    <p className="font-mono font-bold text-sm text-ink-950">{t(datos.clima.aridez.clase)} · {datos.clima.aridez.valor}</p>
                   </div>
                 )}
               </div>
@@ -347,9 +409,11 @@ export function InformeView({ datos, compartido = false }: Props) {
                 pesa más que en el panel: el lector no tiene a quién
                 preguntarle qué es un «Cwa». Ver lib/koppenTexto.ts. */}
             {datos.clima.koppen && (() => {
-              const t = textoKoppen(datos.clima.koppen.codigo);
-              return t && (
-                <p className="mb-4 text-xs text-ink-700/80 leading-relaxed">{t.prosa}</p>
+              const kop = textoKoppen(datos.clima.koppen.codigo);
+              return kop && (
+                <p className="mb-4 text-xs text-ink-700/80 leading-relaxed">
+                  {kop.criterios.map((c) => t(c)).join(' ')}
+                </p>
               );
             })()}
             {/* Deriva climática. En el informe pesa más que en el panel: quien lo
@@ -358,7 +422,7 @@ export function InformeView({ datos, compartido = false }: Props) {
             {datos.clima.koppen && datos.clima.koppen_deriva
               && (datos.clima.koppen_deriva.yaCambio || datos.clima.koppen_deriva.vaACambiar) && (
               <div className="mb-4 rounded-lg border border-bone-200 bg-bone-50 p-3">
-                <p className="text-xs text-ink-700/60 uppercase tracking-wide mb-1.5">Cómo se mueve este clima</p>
+                <p className="text-xs text-ink-700/60 uppercase tracking-wide mb-1.5">{t('Cómo se mueve este clima')}</p>
                 <p className="font-mono text-sm text-ink-950">
                   {datos.clima.koppen_deriva.pasado?.codigo ?? '—'}
                   <span className="text-ink-700/40 mx-1.5">→</span>
@@ -367,49 +431,51 @@ export function InformeView({ datos, compartido = false }: Props) {
                   {datos.clima.koppen_deriva.futuro?.codigo ?? '—'}
                 </p>
                 <p className="text-[10px] text-ink-700/60 mt-0.5">
-                  {datos.clima.koppen_deriva.etiquetas.pasado} · {datos.clima.koppen_deriva.etiquetas.presente} (hoy) · {datos.clima.koppen_deriva.etiquetas.futuro}
+                  {datos.clima.koppen_deriva.etiquetas.pasado} ·{' '}
+                  {t('{periodo} (hoy)', { periodo: datos.clima.koppen_deriva.etiquetas.presente })} ·{' '}
+                  {datos.clima.koppen_deriva.etiquetas.futuro}
                 </p>
                 {datos.clima.koppen_deriva.queCambia && (
                   <p className="text-xs text-ink-700 mt-1.5 leading-relaxed">
-                    Lo que se mueve es {datos.clima.koppen_deriva.queCambia}.
+                    {t('Lo que se mueve es {que}.', { que: t(datos.clima.koppen_deriva.queCambia) })}{' '}
                     {datos.clima.koppen_deriva.vaACambiar
-                      ? ' Las especies de ciclo largo conviene elegirlas para ese clima y no para el actual.'
-                      : ' El salto ya ocurrió: lo que anduvo históricamente en este lugar puede no ser lo que ande hoy.'}
+                      ? t('Las especies de ciclo largo conviene elegirlas para ese clima y no para el actual.')
+                      : t('El salto ya ocurrió: lo que anduvo históricamente en este lugar puede no ser lo que ande hoy.')}
                   </p>
                 )}
                 {/* Y qué clima es ése, dicho igual que el de hoy. */}
                 {datos.clima.koppen_deriva.futuro
                   && datos.clima.koppen_deriva.futuro.codigo !== datos.clima.koppen.codigo
                   && (() => {
-                    const t = textoKoppen(datos.clima.koppen_deriva.futuro.codigo);
-                    return t && (
+                    const kop = textoKoppen(datos.clima.koppen_deriva.futuro.codigo);
+                    return kop && (
                       <p className="text-xs text-ink-700/80 mt-1.5 leading-relaxed">
-                        <span className="font-semibold">{t.codigo}, {t.titulo}:</span> {t.prosa}
+                        <span className="font-semibold">{kop.codigo}, {t(kop.titulo)}:</span>{' '}
+                        {kop.criterios.map((c) => t(c)).join(' ')}
                       </p>
                     );
                   })()}
                 <p className="text-[10px] text-ink-700/50 mt-1 leading-relaxed">
-                  Beck et al. (2023), mismo mapa de 1 km leído en tres períodos. El futuro es el
-                  escenario intermedio SSP2-4.5: es una proyección climática, no un pronóstico.
+                  {t('Beck et al. (2023), mismo mapa de 1 km leído en tres períodos. El futuro es el escenario intermedio SSP2-4.5: es una proyección climática, no un pronóstico.')}
                 </p>
               </div>
             )}
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label="Precipitación" value={`${datos.clima.precip_anual_mm} mm`} sub="anual" />
-              <StatBlock label="Temperatura" value={`${datos.clima.tmean_anual_c}°C`} sub="media anual" />
-              <StatBlock label="ETP Hargreaves" value={`${datos.clima.etp_anual_mm} mm`} sub="anual" />
+              <StatBlock label={t('Precipitación')} value={`${datos.clima.precip_anual_mm} mm`} sub={t('anual')} />
+              <StatBlock label={t('Temperatura')} value={`${datos.clima.tmean_anual_c}°C`} sub={t('media anual')} />
+              <StatBlock label={t('ETP Hargreaves')} value={`${datos.clima.etp_anual_mm} mm`} sub={t('anual')} />
               {datos.clima.rh_anual_pct !== undefined
-                ? <StatBlock label="Humedad rel." value={`${datos.clima.rh_anual_pct}%`} sub="media anual" />
-                : <StatBlock label="Viento ppal." value={datos.clima.viento_dir_ppal} sub="dirección" />}
-              {datos.clima.rad_anual_kwh !== undefined && <StatBlock label="Radiación" value={`${datos.clima.rad_anual_kwh}`} sub="kWh/m²/día" />}
-              {datos.clima.gdd_anual !== undefined && <StatBlock label="GDD (base 10)" value={`${datos.clima.gdd_anual}`} sub="grados-día anuales" />}
-              {datos.clima.viento_medio_ms !== undefined && <StatBlock label="Viento" value={`${datos.clima.viento_dir_ppal}`} sub={`${datos.clima.viento_medio_ms} m/s medio`} />}
-              {datos.clima.amplitud_anual_c !== undefined && <StatBlock label="Amplitud térmica" value={`${datos.clima.amplitud_anual_c}°C`} sub="media diaria" />}
+                ? <StatBlock label={t('Humedad rel.')} value={`${datos.clima.rh_anual_pct}%`} sub={t('media anual')} />
+                : <StatBlock label={t('Viento ppal.')} value={datos.clima.viento_dir_ppal} sub={t('dirección')} />}
+              {datos.clima.rad_anual_kwh !== undefined && <StatBlock label={t('Radiación')} value={`${datos.clima.rad_anual_kwh}`} sub="kWh/m²/día" />}
+              {datos.clima.gdd_anual !== undefined && <StatBlock label={t('GDD (base 10)')} value={`${datos.clima.gdd_anual}`} sub={t('grados-día anuales')} />}
+              {datos.clima.viento_medio_ms !== undefined && <StatBlock label={t('Viento')} value={`${datos.clima.viento_dir_ppal}`} sub={t('{v} m/s medio', { v: datos.clima.viento_medio_ms })} />}
+              {datos.clima.amplitud_anual_c !== undefined && <StatBlock label={t('Amplitud térmica')} value={`${datos.clima.amplitud_anual_c}°C`} sub={t('media diaria')} />}
             </div>
             <Table
-              head={['Mes', 'Precip.', 'ETP', 'P − ETP', 'T med.', 'HR', 'Viento']}
+              head={[t('Mes'), t('Precip.'), 'ETP', 'P − ETP', t('T med.'), 'HR', t('Viento')]}
               rows={datos.clima.meses.map(m => [
-                m.mes,
+                t(m.mes),
                 String(m.precip_mm),
                 String(m.etp_mm),
                 `${m.balance_mm > 0 ? '+' : ''}${m.balance_mm}`,
@@ -421,12 +487,18 @@ export function InformeView({ datos, compartido = false }: Props) {
             />
             {datos.clima.heladas && (
               <p className="text-xs text-ink-700/70 mt-2">
-                <span className="font-semibold">Heladas:</span> {datos.clima.heladas.periodo_libre}
-                {datos.clima.heladas.meses_riesgo.length > 0 && ` Meses con riesgo: ${datos.clima.heladas.meses_riesgo.join(', ')}.`}
+                {/* `periodo_libre` es una oración que arma `lib/clima.ts` con los
+                    meses adentro y sale en castellano: la misma deuda declarada
+                    que en `ClimaPanel`, y le toca a esa lib. */}
+                <span className="font-semibold">{t('Heladas:')}</span> {datos.clima.heladas.periodo_libre}
+                {datos.clima.heladas.meses_riesgo.length > 0 && ' '
+                  + t('Meses con riesgo: {meses}.',
+                      { meses: datos.clima.heladas.meses_riesgo.map(m => t(m)).join(', ') })}
               </p>
             )}
             <p className="text-xs text-ink-700/50 mt-2 italic">
-              Fuente: {datos.clima.fuente}. ETP por Hargreaves y Köppen-Geiger (Peel et al. 2007) — orientativos.
+              {t('Fuente: {fuente}.', { fuente: datos.clima.fuente })}{' '}
+              {t('ETP por Hargreaves y Köppen-Geiger (Peel et al. 2007) — orientativos.')}
             </p>
           </Section>
         )}
@@ -436,34 +508,44 @@ export function InformeView({ datos, compartido = false }: Props) {
           const ex = datos.extremos;
           const mmT = (n: number) => ex.tormenta.recurrencias.find(r => r.periodo_retorno === n)?.mm;
           return (
-            <Section numero={sec.extremos!} titulo="Extremos y riesgo climático">
+            <Section numero={sec.extremos!} titulo={t('Extremos y riesgo climático')}>
               <div className="grid grid-cols-4 gap-3 mb-4">
-                <StatBlock label="Tormenta T10" value={mmT(10) != null ? `${mmT(10)} mm` : '—'} sub="24 h · retorno 10 años" />
-                <StatBlock label="Tormenta T100" value={mmT(100) != null ? `${mmT(100)} mm` : '—'} sub="24 h · retorno 100 años" />
-                <StatBlock label="Racha seca máx." value={`${ex.sequia.racha_max_dias} d`} sub="sin lluvia (histórica)" />
-                <StatBlock label="Días ≥ 35 °C" value={`${ex.calor.dias_ge_35}`} sub="media anual" />
+                <StatBlock label={t('Tormenta T10')} value={mmT(10) != null ? `${mmT(10)} mm` : '—'} sub={t('24 h · retorno 10 años')} />
+                <StatBlock label={t('Tormenta T100')} value={mmT(100) != null ? `${mmT(100)} mm` : '—'} sub={t('24 h · retorno 100 años')} />
+                <StatBlock label={t('Racha seca máx.')} value={`${ex.sequia.racha_max_dias} d`} sub={t('sin lluvia (histórica)')} />
+                <StatBlock label={t('Días ≥ 35 °C')} value={`${ex.calor.dias_ge_35}`} sub={t('media anual')} />
               </div>
 
               <Table
-                head={['Período de retorno', 'Lluvia máx. 24 h (mm)']}
-                rows={ex.tormenta.recurrencias.map(r => [`T${r.periodo_retorno} (1 en ${r.periodo_retorno} años)`, String(r.mm)])}
+                head={[t('Período de retorno'), t('Lluvia máx. 24 h (mm)')]}
+                rows={ex.tormenta.recurrencias.map(r => [
+                  t('T{n} (1 en {n} años)', { n: r.periodo_retorno }),
+                  String(r.mm),
+                ])}
                 colAlign={['left', 'right']}
               />
 
               {ex.heladas.hay_heladas ? (
                 <p className="text-sm text-ink-700/80 mt-3">
-                  <span className="font-semibold">Heladas:</span> ~{ex.heladas.dias_helada_anio} días/año (tmín ≤ {ex.heladas.umbral_c} °C).
-                  {ex.heladas.ultima_helada && ` Última típica: ${ex.heladas.ultima_helada.p50}.`}
-                  {ex.heladas.primera_helada && ` Primera típica: ${ex.heladas.primera_helada.p50}.`}
-                  {ex.heladas.periodo_libre_dias && ` Período libre de heladas: ~${ex.heladas.periodo_libre_dias.p50} días.`}
+                  {tr('*Heladas:* ~{dias} días/año (tmín ≤ {umbral} °C).', {
+                    dias: ex.heladas.dias_helada_anio, umbral: ex.heladas.umbral_c,
+                  })}
+                  {ex.heladas.ultima_helada && ' '
+                    + t('Última típica: {fecha}.', { fecha: ex.heladas.ultima_helada.p50 })}
+                  {ex.heladas.primera_helada && ' '
+                    + t('Primera típica: {fecha}.', { fecha: ex.heladas.primera_helada.p50 })}
+                  {ex.heladas.periodo_libre_dias && ' '
+                    + t('Período libre de heladas: ~{dias} días.', { dias: ex.heladas.periodo_libre_dias.p50 })}
                 </p>
               ) : (
-                <p className="text-sm text-ink-700/80 mt-3"><span className="font-semibold">Heladas:</span> sin heladas significativas en el registro.</p>
+                <p className="text-sm text-ink-700/80 mt-3">{tr('*Heladas:* sin heladas significativas en el registro.')}</p>
               )}
 
               <p className="text-sm text-ink-700/80 mt-1">
-                <span className="font-semibold">Precipitación interanual de esta serie:</span> media {ex.precip_anual.media_mm} mm
-                (mín {ex.precip_anual.min_mm} · máx {ex.precip_anual.max_mm} · variabilidad CV {ex.precip_anual.cv_pct} %).
+                {tr('*Precipitación interanual de esta serie:* media {media} mm (mín {min} · máx {max} · variabilidad CV {cv} %).', {
+                  media: ex.precip_anual.media_mm, min: ex.precip_anual.min_mm,
+                  max: ex.precip_anual.max_mm, cv: ex.precip_anual.cv_pct,
+                })}
               </p>
 
               {/* Las dos lluvias del informe, dichas donde aparece la segunda.
@@ -478,21 +560,17 @@ export function InformeView({ datos, compartido = false }: Props) {
                 return (
                   <div className="mt-2 rounded-lg border border-ink-700/15 bg-bone-50 p-2.5">
                     <p className="text-xs text-ink-700/80 leading-relaxed">
-                      <span className="font-semibold">Las dos lluvias de este informe no coinciden.</span>{' '}
-                      El capítulo de clima da <b>{Math.round(cp.climatologia_mm)} mm/año</b> y esta serie,{' '}
-                      <b>{Math.round(cp.serie_mm)} mm/año</b>: {Math.abs(Math.round(cp.dif_pct))} % de
-                      diferencia. Son dos fuentes para el mismo punto, y cada mitad del análisis usa
-                      una: la aridez, la receptividad, el escurrimiento y la captación salen de la
-                      primera; la variabilidad entre años, las rachas secas y las tormentas de diseño,
-                      de la segunda.
+                      {tr('*Las dos lluvias de este informe no coinciden.*')}{' '}
+                      {tr('El capítulo de clima da *{climatologia} mm/año* y esta serie, *{serie} mm/año*: {dif} % de diferencia.', {
+                        climatologia: Math.round(cp.climatologia_mm),
+                        serie: Math.round(cp.serie_mm),
+                        dif: Math.abs(Math.round(cp.dif_pct)),
+                      })}{' '}
+                      {t('Son dos fuentes para el mismo punto, y cada mitad del análisis usa una: la aridez, la receptividad, el escurrimiento y la captación salen de la primera; la variabilidad entre años, las rachas secas y las tormentas de diseño, de la segunda.')}{' '}
                       {cp.calibrada
-                        ? <> Para el total anual pesa más la del capítulo de clima, que está anclada a
-                          pluviómetros; el reanálisis no asimila observaciones de lluvia.</>
-                        : <> Ninguna de las dos está anclada a pluviómetros acá, así que la diferencia
-                          no tiene un lado preferido.</>}{' '}
-                      Lo decide el registro de una estación cercana. Mientras no esté, de qué lado
-                      conviene equivocarse depende de qué se dimensione: para saber si el agua alcanza,
-                      la lluvia menor; para dimensionar lo que tiene que aguantarla, la mayor.
+                        ? t('Para el total anual pesa más la del capítulo de clima, que está anclada a pluviómetros; el reanálisis no asimila observaciones de lluvia.')
+                        : t('Ninguna de las dos está anclada a pluviómetros acá, así que la diferencia no tiene un lado preferido.')}{' '}
+                      {t('Lo decide el registro de una estación cercana. Mientras no esté, de qué lado conviene equivocarse depende de qué se dimensione: para saber si el agua alcanza, la lluvia menor; para dimensionar lo que tiene que aguantarla, la mayor.')}
                     </p>
                   </div>
                 );
@@ -505,26 +583,31 @@ export function InformeView({ datos, compartido = false }: Props) {
               {ex.calibracion_serie && (
                 <div className="mt-2 rounded-lg border border-moss-200 bg-moss-50 p-2.5">
                   <p className="text-xs text-ink-700/80 leading-relaxed">
-                    <span className="font-semibold">Esta serie está escalada al dato local.</span>{' '}
-                    De {ex.calibracion_serie.antes_mm} a {ex.calibracion_serie.despues_mm} mm/año
-                    {ex.calibracion_serie.fuente ? ` con ${ex.calibracion_serie.fuente}` : ''}, que es
-                    lo que hace que este capítulo y el de clima hablen de la misma lluvia. Se
-                    escalaron las acumulaciones —el balance hídrico y los totales del año—{' '}
-                    <b>y no la tormenta de diseño</b>, que sigue saliendo de la serie cruda: el
-                    escalado lineal corrige la media y no la distribución, así que multiplicar el
-                    cuantil de Gumbel por el mismo factor no tendría respaldo.
+                    {tr('*Esta serie está escalada al dato local.*')}{' '}
+                    {ex.calibracion_serie.fuente
+                      ? t('De {antes} a {despues} mm/año con {fuente}, que es lo que hace que este capítulo y el de clima hablen de la misma lluvia.', {
+                          antes: ex.calibracion_serie.antes_mm,
+                          despues: ex.calibracion_serie.despues_mm,
+                          fuente: ex.calibracion_serie.fuente,
+                        })
+                      : t('De {antes} a {despues} mm/año, que es lo que hace que este capítulo y el de clima hablen de la misma lluvia.', {
+                          antes: ex.calibracion_serie.antes_mm,
+                          despues: ex.calibracion_serie.despues_mm,
+                        })}{' '}
+                    {tr('Se escalaron las acumulaciones —el balance hídrico y los totales del año— *y no la tormenta de diseño*, que sigue saliendo de la serie cruda: el escalado lineal corrige la media y no la distribución, así que multiplicar el cuantil de Gumbel por el mismo factor no tendría respaldo.')}
                     {ex.calibracion_serie.factor_anual > 1
-                      ? <> Como el dato local llueve más que el reanálisis, esa tormenta queda del
-                        lado corto: para vertederos y alcantarillas conviene subir un escalón el
-                        período de retorno.</>
+                      ? <>{' '}{t('Como el dato local llueve más que el reanálisis, esa tormenta queda del lado corto: para vertederos y alcantarillas conviene subir un escalón el período de retorno.')}</>
                       : null}
                   </p>
                 </div>
               )}
 
               <p className="text-xs text-ink-700/50 mt-2 italic">
-                Fuente: {ex.fuente} ({ex.periodo}, {ex.anios} años). Tormenta de diseño por {ex.tormenta.metodo}.
-                ERA5 (~10 km) puede subestimar heladas en valles — orientativo.
+                {t('Fuente: {fuente} ({periodo}, {anios} años).', {
+                  fuente: ex.fuente, periodo: ex.periodo, anios: ex.anios,
+                })}{' '}
+                {t('Tormenta de diseño por {metodo}.', { metodo: ex.tormenta.metodo })}{' '}
+                {t('ERA5 (~10 km) puede subestimar heladas en valles — orientativo.')}
               </p>
             </Section>
           );
@@ -537,24 +620,29 @@ export function InformeView({ datos, compartido = false }: Props) {
           const bioma = res.ficha;
           const analogos = analogosDeKoppen(datos.clima.koppen);
           return (
-            <Section numero={sec.contexto!} titulo="Contexto ecológico y cultural">
+            <Section numero={sec.contexto!} titulo={t('Contexto ecológico y cultural')}>
               <div className="mb-3">
                 <p className="font-semibold text-base text-ink-950">{res.emoji} {res.titulo}</p>
                 {bioma && <p className="text-sm text-ink-700/80 mt-0.5">{bioma.resumen}</p>}
                 {res.ecorregion && (
                   <p className="text-xs text-ink-700/60 mt-1">
-                    Ecorregión {res.ecorregion.eco_id} · {res.ecorregion.eco_name}
+                    {t('Ecorregión {id} · {nombre}', {
+                      id: res.ecorregion.eco_id, nombre: res.ecorregion.eco_name,
+                    })}
                   </p>
                 )}
                 {res.aviso && <p className="text-sm text-ink-700/70 mt-2">{res.aviso}</p>}
               </div>
+              {/* La columna de la derecha es la ficha de la ecorregión:
+                  contenido, no cáscara, y sale en castellano en cualquier
+                  idioma. Lo dice la nota al pie de la sección. */}
               {bioma && <Table
-                head={['Aspecto', 'Descripción']}
+                head={[t('Aspecto'), t('Descripción')]}
                 rows={[
-                  ['Vegetación', bioma.vegetacion],
-                  ['Fauna', bioma.fauna],
-                  ['Suelos', bioma.suelos],
-                  ...(bioma.especies.length ? [['Especies clave', bioma.especies.join(', ')]] : []),
+                  [t('Vegetación'), bioma.vegetacion],
+                  [t('Fauna'), bioma.fauna],
+                  [t('Suelos'), bioma.suelos],
+                  ...(bioma.especies.length ? [[t('Especies clave'), bioma.especies.join(', ')]] : []),
                 ]}
                 colAlign={['left', 'left']}
               />}
@@ -563,18 +651,20 @@ export function InformeView({ datos, compartido = false }: Props) {
                   El informe se lee en voz alta delante de gente, así que el período y
                   la fuente viajan con cada una. Ver lib/practicasHistoricas.ts. */}
               {bioma?.practicas?.length ? <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Prácticas documentadas en el territorio</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Prácticas documentadas en el territorio')}</p>
               <div className="space-y-2">
                 {bioma.practicas.map((pr, i) => (
                   <div key={i} className="text-sm">
                     <span className="font-semibold text-moss-700">{pr.practica}</span>
                     <span className="text-ink-700/60"> · {pr.periodo}</span>
                     <p className="text-ink-700/80">{pr.detalle}</p>
-                    <p className="text-[10px] text-ink-700/50 mt-0.5">Fuente: {pr.fuentes.map(f => f.label).join(" · ")}</p>
+                    <p className="text-[10px] text-ink-700/50 mt-0.5">
+                      {t('Fuente: {fuente}', { fuente: pr.fuentes.map(f => f.label).join(' · ') })}
+                    </p>
                   </div>
                 ))}
               </div>
-              <p className="text-[10px] text-ink-700/50 mt-1.5">Fechadas y sin atribución de autoría: el registro data la obra, no quién la hizo.</p>
+              <p className="text-[10px] text-ink-700/50 mt-1.5">{t('Fechadas y sin atribución de autoría: el registro data la obra, no quién la hizo.')}</p>
               </> : null}
               {/* Pueblos originarios con comunidades registradas. Va acá, pegado a
                   las prácticas, pero no sale de la ficha del bioma: sale del
@@ -586,32 +676,43 @@ export function InformeView({ datos, compartido = false }: Props) {
                   el registro no dice viaja siempre con los números. Ver
                   lib/pueblosOriginarios.ts. */}
               {registroPueblos.estado === 'con_registro' && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Pueblos originarios con comunidades registradas</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Pueblos originarios con comunidades registradas')}</p>
               {registroPueblos.departamento && (
                 <p className="text-sm text-ink-700/80">
-                  En {registroPueblos.departamento.departamento}, {registroPueblos.provincia.provincia}:{' '}
                   {registroPueblos.departamento.comunidades === 1
-                    ? 'una comunidad registrada'
-                    : `${registroPueblos.departamento.comunidades} comunidades registradas`}
-                  {', de '}
-                  {registroPueblos.departamento.pueblos.map(p => p.pueblo).join(', ')}.
+                    ? t('En {departamento}, {provincia}: una comunidad registrada, de {pueblos}.', {
+                        departamento: registroPueblos.departamento.departamento,
+                        provincia: registroPueblos.provincia.provincia,
+                        pueblos: registroPueblos.departamento.pueblos.map(p => p.pueblo).join(', '),
+                      })
+                    : t('En {departamento}, {provincia}: {comunidades} comunidades registradas, de {pueblos}.', {
+                        departamento: registroPueblos.departamento.departamento,
+                        provincia: registroPueblos.provincia.provincia,
+                        comunidades: registroPueblos.departamento.comunidades,
+                        pueblos: registroPueblos.departamento.pueblos.map(p => p.pueblo).join(', '),
+                      })}
                 </p>
               )}
               <p className="text-sm text-ink-700/80 mt-1">
-                En toda la provincia de {registroPueblos.provincia.provincia}:{' '}
-                {registroPueblos.provincia.comunidades} comunidades registradas de{' '}
-                {registroPueblos.provincia.pueblos.length} pueblos, con el relevamiento territorial
-                de la Ley 26.160 culminado en {registroPueblos.provincia.relevamiento.culminado} y
-                sin iniciar en {registroPueblos.provincia.relevamiento.sin_relevar}.
+                {t('En toda la provincia de {provincia}: {comunidades} comunidades registradas de {pueblos} pueblos, con el relevamiento territorial de la Ley 26.160 culminado en {culminado} y sin iniciar en {sinRelevar}.', {
+                  provincia: registroPueblos.provincia.provincia,
+                  comunidades: registroPueblos.provincia.comunidades,
+                  pueblos: registroPueblos.provincia.pueblos.length,
+                  culminado: registroPueblos.provincia.relevamiento.culminado,
+                  sinRelevar: registroPueblos.provincia.relevamiento.sin_relevar,
+                })}
               </p>
               <p className="text-sm text-ink-700/80 mt-1">
-                Pueblos: {registroPueblos.provincia.pueblos.map(p => p.pueblo).join(', ')}.
+                {t('Pueblos: {pueblos}.', {
+                  pueblos: registroPueblos.provincia.pueblos.map(p => p.pueblo).join(', '),
+                })}
               </p>
               <p className="text-[10px] text-ink-700/50 mt-1.5">
-                Fuente: {FUENTE_REGISTRO_AR.label} · {FUENTE_REGISTRO_AR.licencia}. Foto del
-                registro al {FECHA_REGISTRO_AR}. Que un departamento no figure no significa que no
-                haya pueblos originarios: significa que no hay comunidades registradas, y el
-                registro depende de un trámite ante el Estado.
+                {t('Fuente: {fuente} · {licencia}.', {
+                  fuente: FUENTE_REGISTRO_AR.label, licencia: FUENTE_REGISTRO_AR.licencia,
+                })}{' '}
+                {t('Foto del registro al {fecha}.', { fecha: FECHA_REGISTRO_AR })}{' '}
+                {t('Que un departamento no figure no significa que no haya pueblos originarios: significa que no hay comunidades registradas, y el registro depende de un trámite ante el Estado.')}
               </p>
               </>}
 
@@ -620,35 +721,42 @@ export function InformeView({ datos, compartido = false }: Props) {
                   juntas: en la Ciudad de Buenos Aires el registro no tiene
                   ninguna comunidad y el censo cuenta 74.724 personas. */}
               {censoPueblos.estado === 'con_censo' && censoLista && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Personas que se reconocen indígenas (Censo 2022)</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Personas que se reconocen indígenas (Censo 2022)')}</p>
               {censoPueblos.departamento && (
                 <p className="text-sm text-ink-700/80">
-                  En {censoPueblos.departamento.departamento}, {censoPueblos.provincia.provincia}:{' '}
-                  {formatearNumero(censoPueblos.departamento.indigena)} personas se reconocen
-                  indígenas o descendientes de pueblos originarios, el{' '}
-                  {porcentaje(censoPueblos.departamento.indigena, censoPueblos.departamento.poblacion)}% de
-                  la población en viviendas particulares.
+                  {t('En {departamento}, {provincia}: {personas} personas se reconocen indígenas o descendientes de pueblos originarios, el {porcentaje}% de la población en viviendas particulares.', {
+                    departamento: censoPueblos.departamento.departamento,
+                    provincia: censoPueblos.provincia.provincia,
+                    personas: formatearNumero(censoPueblos.departamento.indigena),
+                    porcentaje: porcentaje(censoPueblos.departamento.indigena, censoPueblos.departamento.poblacion),
+                  })}
                 </p>
               )}
               <p className="text-sm text-ink-700/80 mt-1">
-                En toda la provincia de {censoPueblos.provincia.provincia}:{' '}
-                {formatearNumero(censoPueblos.provincia.indigena)} personas, el{' '}
-                {porcentaje(censoPueblos.provincia.indigena, censoPueblos.provincia.poblacion)}% de
-                la población en viviendas particulares, contra{' '}
-                {porcentaje(CENSO_PAIS.indigena, CENSO_PAIS.poblacion)}% en todo el país.
+                {t('En toda la provincia de {provincia}: {personas} personas, el {porcentaje}% de la población en viviendas particulares, contra {pais}% en todo el país.', {
+                  provincia: censoPueblos.provincia.provincia,
+                  personas: formatearNumero(censoPueblos.provincia.indigena),
+                  porcentaje: porcentaje(censoPueblos.provincia.indigena, censoPueblos.provincia.poblacion),
+                  pais: porcentaje(CENSO_PAIS.indigena, CENSO_PAIS.poblacion),
+                })}
               </p>
               <p className="text-sm text-ink-700/80 mt-1">
-                Pueblos con más población declarada:{' '}
-                {censoLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', ')}
-                {censoLista.resto.pueblos > 0 && `, y ${censoLista.resto.pueblos} pueblos más`}.{' '}
-                {censoPueblos.provincia.sinInformacion > 0 && (
-                  <>Otras {formatearNumero(censoPueblos.provincia.sinInformacion)} personas no
-                  declararon a qué pueblo pertenecen.</>
-                )}
+                {censoLista.resto.pueblos > 0
+                  ? t('Pueblos con más población declarada: {lista}, y {resto} pueblos más.', {
+                      lista: censoLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', '),
+                      resto: censoLista.resto.pueblos,
+                    })
+                  : t('Pueblos con más población declarada: {lista}.', {
+                      lista: censoLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', '),
+                    })}{' '}
+                {censoPueblos.provincia.sinInformacion > 0
+                  && t('Otras {personas} personas no declararon a qué pueblo pertenecen.', {
+                    personas: formatearNumero(censoPueblos.provincia.sinInformacion),
+                  })}
               </p>
               <p className="text-[10px] text-ink-700/50 mt-1.5">
-                Fuente: {FUENTE_CENSO_2022.label}. El censo cuenta autorreconocimiento donde la
-                persona vive, no territorio: no dice de quién es la tierra ni quién estuvo antes.
+                {t('Fuente: {fuente}.', { fuente: FUENTE_CENSO_2022.label })}{' '}
+                {t('El censo cuenta autorreconocimiento donde la persona vive, no territorio: no dice de quién es la tierra ni quién estuvo antes.')}
               </p>
               </>}
 
@@ -656,46 +764,58 @@ export function InformeView({ datos, compartido = false }: Props) {
                   registro de CONADI no está, y por qué. Callarlo dejaría creer
                   que el censo es todo lo que hay. */}
               {censoCl.estado === 'con_censo' && censoClLista && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Pertenencia a un pueblo indígena u originario (Censo 2024, Chile)</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Pertenencia a un pueblo indígena u originario (Censo 2024, Chile)')}</p>
               {censoCl.comuna ? (
                 <p className="text-sm text-ink-700/80">
-                  En la comuna de {censoCl.comuna.comuna}, {censoCl.region.region}:{' '}
-                  {formatearNumero(censoCl.comuna.indigena)} personas son o se consideran
-                  pertenecientes a un pueblo indígena u originario, el{' '}
-                  {porcentaje(censoCl.comuna.indigena, censoCl.comuna.poblacion)}% de
-                  las {formatearNumero(censoCl.comuna.poblacion)} censadas ahí.
+                  {t('En la comuna de {comuna}, {region}: {personas} personas son o se consideran pertenecientes a un pueblo indígena u originario, el {porcentaje}% de las {poblacion} censadas ahí.', {
+                    comuna: censoCl.comuna.comuna,
+                    region: censoCl.region.region,
+                    personas: formatearNumero(censoCl.comuna.indigena),
+                    porcentaje: porcentaje(censoCl.comuna.indigena, censoCl.comuna.poblacion),
+                    poblacion: formatearNumero(censoCl.comuna.poblacion),
+                  })}
                 </p>
               ) : censoCl.provincia && (
                 <p className="text-sm text-ink-700/80">
-                  En la provincia de {censoCl.provincia.provincia}, {censoCl.region.region}:{' '}
-                  {formatearNumero(censoCl.provincia.indigena)} personas, el{' '}
-                  {porcentaje(censoCl.provincia.indigena, censoCl.provincia.poblacion)}% de la
-                  población censada en sus {censoCl.provincia.comunas} comunas. La comuna exacta no
-                  se pudo determinar.
+                  {t('En la provincia de {provincia}, {region}: {personas} personas, el {porcentaje}% de la población censada en sus {comunas} comunas.', {
+                    provincia: censoCl.provincia.provincia,
+                    region: censoCl.region.region,
+                    personas: formatearNumero(censoCl.provincia.indigena),
+                    porcentaje: porcentaje(censoCl.provincia.indigena, censoCl.provincia.poblacion),
+                    comunas: censoCl.provincia.comunas,
+                  })}{' '}
+                  {t('La comuna exacta no se pudo determinar.')}
                 </p>
               )}
               <p className="text-sm text-ink-700/80 mt-1">
-                En toda la región {censoCl.region.region}:{' '}
-                {formatearNumero(censoCl.region.indigena)} personas, el{' '}
-                {porcentaje(censoCl.region.indigena, censoCl.region.poblacion)}% de la población
-                censada, contra {PORCENTAJE_PAIS_CL}% en todo Chile.
+                {t('En toda la región {region}: {personas} personas, el {porcentaje}% de la población censada, contra {pais}% en todo Chile.', {
+                  region: censoCl.region.region,
+                  personas: formatearNumero(censoCl.region.indigena),
+                  porcentaje: porcentaje(censoCl.region.indigena, censoCl.region.poblacion),
+                  pais: PORCENTAJE_PAIS_CL,
+                })}
               </p>
               <p className="text-sm text-ink-700/80 mt-1">
-                Pueblos con más población declarada:{' '}
-                {censoClLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', ')}.{' '}
-                {censoCl.region.otroPueblo > 0 && (
-                  <>Otras {formatearNumero(censoCl.region.otroPueblo)} personas marcaron «otro
-                  pueblo»: la lista del censo chileno es cerrada, son las {CENSO_CL_PAIS.pueblos}{' '}
-                  alternativas reconocidas por la ley 19.253 y sus modificaciones.</>
-                )}
+                {t('Pueblos con más población declarada: {lista}.', {
+                  lista: censoClLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', '),
+                })}{' '}
+                {censoCl.region.otroPueblo > 0
+                  && t('Otras {personas} personas marcaron «otro pueblo»: la lista del censo chileno es cerrada, son las {alternativas} alternativas reconocidas por la ley 19.253 y sus modificaciones.', {
+                    personas: formatearNumero(censoCl.region.otroPueblo),
+                    alternativas: CENSO_CL_PAIS.pueblos,
+                  })}
               </p>
               <p className="text-[10px] text-ink-700/50 mt-1.5">
-                Fuente: {FUENTE_CENSO_2024_CL.label} · {FUENTE_CENSO_2024_CL.licencia}. El
-                porcentaje se calcula sobre la población censada; el INE publica{' '}
-                {CENSO_CL_PAIS.porcentajeIne}% para el país porque divide por quienes respondieron
-                la pregunta, y ese denominador no está publicado por comuna. El censo cuenta
-                personas donde viven, no territorio. La segunda fuente —el{' '}
-                {REGISTRO_CL_FALTANTE.organismo}— no está incluida: {REGISTRO_CL_FALTANTE.motivo}.
+                {t('Fuente: {fuente} · {licencia}.', {
+                  fuente: FUENTE_CENSO_2024_CL.label, licencia: FUENTE_CENSO_2024_CL.licencia,
+                })}{' '}
+                {t('El porcentaje se calcula sobre la población censada; el INE publica {porcentajeIne}% para el país porque divide por quienes respondieron la pregunta, y ese denominador no está publicado por comuna.', {
+                  porcentajeIne: CENSO_CL_PAIS.porcentajeIne,
+                })}{' '}
+                {t('El censo cuenta personas donde viven, no territorio.')}{' '}
+                {t('La segunda fuente —el {organismo}— no está incluida: {motivo}.', {
+                  organismo: REGISTRO_CL_FALTANTE.organismo, motivo: REGISTRO_CL_FALTANTE.motivo,
+                })}
               </p>
               </>}
 
@@ -703,71 +823,102 @@ export function InformeView({ datos, compartido = false }: Props) {
                   un operativo aparte del nacional: el informe dice las personas
                   y no inventa un porcentaje que mezclaría dos relevamientos. */}
               {censoPy.estado === 'sin_comunidades' && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Población indígena (IV Censo Indígena 2022, Paraguay)</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Población indígena (IV Censo Indígena 2022, Paraguay)')}</p>
               <p className="text-sm text-ink-700/80">
-                El operativo del IV Censo Indígena 2022 no relevó comunidades
-                en {censoPy.departamento}: salió a censar catorce de los diecisiete departamentos
-                del país, más Asunción. Eso dice adónde fue el operativo, no que no haya gente. Las{' '}
-                {formatearNumero(CENSO_PY_PAIS.porCarnet)} personas que el Censo Nacional
-                contó aparte, por declarar que tienen carnet indígena, no están abiertas por
-                departamento en ningún cuadro.
+                {t('El operativo del IV Censo Indígena 2022 no relevó comunidades en {jurisdiccion}: salió a censar catorce de los diecisiete departamentos del país, más Asunción.', {
+                  jurisdiccion: censoPy.departamento,
+                })}{' '}
+                {t('Eso dice adónde fue el operativo, no que no haya gente.')}{' '}
+                {t('Las {porCarnet} personas que el Censo Nacional contó aparte, por declarar que tienen carnet indígena, no están abiertas por departamento en ningún cuadro.', {
+                  porCarnet: formatearNumero(CENSO_PY_PAIS.porCarnet),
+                })}
               </p>
               </>}
 
               {censoPy.estado === 'con_censo' && censoPyLista && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Población indígena (IV Censo Indígena 2022, Paraguay)</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Población indígena (IV Censo Indígena 2022, Paraguay)')}</p>
               {censoPy.distrito && censoPyLocalidades ? (
                 <>
                   <p className="text-sm text-ink-700/80">
-                    En el distrito de {censoPy.distrito.distrito}, {censoPy.departamento.departamento}:{' '}
-                    {formatearNumero(censoPy.distrito.censadas)} personas censadas
-                    en {censoPy.distrito.localidades.length === 1
-                      ? 'una comunidad, aldea, barrio o núcleo de familias'
-                      : `${censoPy.distrito.localidades.length} comunidades, aldeas, barrios o núcleos de familias`}.
+                    {censoPy.distrito.localidades.length === 1
+                      ? t('En el distrito de {distrito}, {departamento}: {personas} personas censadas en una comunidad, aldea, barrio o núcleo de familias.', {
+                          distrito: censoPy.distrito.distrito,
+                          departamento: censoPy.departamento.departamento,
+                          personas: formatearNumero(censoPy.distrito.censadas),
+                        })
+                      : t('En el distrito de {distrito}, {departamento}: {personas} personas censadas en {localidades} comunidades, aldeas, barrios o núcleos de familias.', {
+                          distrito: censoPy.distrito.distrito,
+                          departamento: censoPy.departamento.departamento,
+                          personas: formatearNumero(censoPy.distrito.censadas),
+                          localidades: censoPy.distrito.localidades.length,
+                        })}
                   </p>
-                  <p className="text-sm text-ink-700/80 mt-1">
-                    {censoPyLocalidades.visibles.map(l => {
+                  {(() => {
+                    const lista = censoPyLocalidades.visibles.map(l => {
                       const { pueblos } = pueblosDeLocalidadPy(l);
-                      return `${l.nombre} (${formatearNumero(l.censadas)} personas: ${pueblos.join(', ')})`;
-                    }).join('; ')}
-                    {censoPyLocalidades.resto.localidades > 0
-                      && `; y ${censoPyLocalidades.resto.localidades} más, con ${formatearNumero(censoPyLocalidades.resto.personas)} personas entre todas`}.
-                  </p>
+                      return t('{nombre} ({censadas} personas: {pueblos})', {
+                        nombre: l.nombre,
+                        censadas: formatearNumero(l.censadas),
+                        pueblos: pueblos.join(', '),
+                      });
+                    }).join('; ');
+                    return (
+                      <p className="text-sm text-ink-700/80 mt-1">
+                        {censoPyLocalidades.resto.localidades > 0
+                          ? t('{lista}; y {resto} más, con {personas} personas entre todas.', {
+                              lista,
+                              resto: censoPyLocalidades.resto.localidades,
+                              personas: formatearNumero(censoPyLocalidades.resto.personas),
+                            })
+                          : `${lista}.`}
+                      </p>
+                    );
+                  })()}
                 </>
               ) : (
                 <p className="text-sm text-ink-700/80">
-                  El distrito exacto no se pudo determinar, así que la respuesta es departamental.
+                  {t('El distrito exacto no se pudo determinar, así que la respuesta es departamental.')}
                 </p>
               )}
               <p className="text-sm text-ink-700/80 mt-1">
-                En todo {censoPy.departamento.departamento}:{' '}
-                {formatearNumero(censoPy.departamento.indigena)} personas indígenas
-                en {censoPy.departamento.distritos.length} distritos.
-                {censoPy.departamento.noIndigena > 0 && (
-                  <> Otras {formatearNumero(censoPy.departamento.noIndigena)} personas viven
-                  en esas mismas comunidades y el censo las cuenta como no indígenas.</>
-                )}
+                {t('En todo {departamento}: {personas} personas indígenas en {distritos} distritos.', {
+                  departamento: censoPy.departamento.departamento,
+                  personas: formatearNumero(censoPy.departamento.indigena),
+                  distritos: censoPy.departamento.distritos.length,
+                })}
+                {censoPy.departamento.noIndigena > 0 && ' '
+                  + t('Otras {personas} personas viven en esas mismas comunidades y el censo las cuenta como no indígenas.', {
+                    personas: formatearNumero(censoPy.departamento.noIndigena),
+                  })}
               </p>
               <p className="text-sm text-ink-700/80 mt-1">
-                Pueblos con más población censada:{' '}
-                {censoPyLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', ')}
-                {censoPyLista.resto.pueblos > 0 && `, y ${censoPyLista.resto.pueblos} pueblos más`}. Los
-                nombres con barra son un pueblo y no dos: el INE conserva las dos formas porque el
-                pueblo se cambió el nombre y no quiere perder la comparación con los censos
-                anteriores.
+                {censoPyLista.resto.pueblos > 0
+                  ? t('Pueblos con más población censada: {lista}, y {resto} pueblos más.', {
+                      lista: censoPyLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', '),
+                      resto: censoPyLista.resto.pueblos,
+                    })
+                  : t('Pueblos con más población censada: {lista}.', {
+                      lista: censoPyLista.visibles.map(p => `${p.pueblo} (${formatearNumero(p.personas)})`).join(', '),
+                    })}{' '}
+                {t('Los nombres con barra son un pueblo y no dos: el INE conserva las dos formas porque el pueblo se cambió el nombre y no quiere perder la comparación con los censos anteriores.')}
               </p>
               <p className="text-[10px] text-ink-700/50 mt-1.5">
-                Fuente: {FUENTE_CENSO_2022_PY.label} · {FUENTE_CENSO_2022_PY.licencia}. Relevado
-                desde el 9 de noviembre de 2022, durante quince días. No se publica porcentaje por
-                departamento a propósito: este censo es un operativo aparte del censo nacional, así
-                que el único denominador disponible mediría otra cosa que el numerador. El total
-                oficial del país es {formatearNumero(CENSO_PY_PAIS.total)} personas
-                —el {PORCENTAJE_PAIS_PY}% de {formatearNumero(CENSO_PY_PAIS.poblacionPais)}—,
-                que suma {formatearNumero(CENSO_PY_PAIS.operativo)} del operativo indígena
-                y {formatearNumero(CENSO_PY_PAIS.porCarnet)} captadas por el Censo Nacional
-                por tenencia de carnet, que ningún cuadro abre por departamento. El censo cuenta
-                personas donde viven, no territorio. La segunda fuente —el{' '}
-                {REGISTRO_PY_FALTANTE.organismo}— no está incluida: {REGISTRO_PY_FALTANTE.motivo}.
+                {t('Fuente: {fuente} · {licencia}.', {
+                  fuente: FUENTE_CENSO_2022_PY.label, licencia: FUENTE_CENSO_2022_PY.licencia,
+                })}{' '}
+                {t('Relevado desde el 9 de noviembre de 2022, durante quince días.')}{' '}
+                {t('No se publica porcentaje por departamento a propósito: este censo es un operativo aparte del censo nacional, así que el único denominador disponible mediría otra cosa que el numerador.')}{' '}
+                {t('El total oficial del país es {total} personas —el {porcentajePais}% de {poblacionPais}—, que suma {operativo} del operativo indígena y {porCarnet} captadas por el Censo Nacional por tenencia de carnet, que ningún cuadro abre por departamento.', {
+                  total: formatearNumero(CENSO_PY_PAIS.total),
+                  porcentajePais: PORCENTAJE_PAIS_PY,
+                  poblacionPais: formatearNumero(CENSO_PY_PAIS.poblacionPais),
+                  operativo: formatearNumero(CENSO_PY_PAIS.operativo),
+                  porCarnet: formatearNumero(CENSO_PY_PAIS.porCarnet),
+                })}{' '}
+                {t('El censo cuenta personas donde viven, no territorio.')}{' '}
+                {t('La segunda fuente —el {organismo}— no está incluida: {motivo}.', {
+                  organismo: REGISTRO_PY_FALTANTE.organismo, motivo: REGISTRO_PY_FALTANTE.motivo,
+                })}
               </p>
               </>}
 
@@ -775,37 +926,46 @@ export function InformeView({ datos, compartido = false }: Props) {
                   baja del departamento. El informe lo dice en vez de sugerir
                   una precisión que no tiene. */}
               {censoPe.estado === 'con_censo' && lenguasPe && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Población indígena u originaria (Censo 2017, Perú)</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Población indígena u originaria (Censo 2017, Perú)')}</p>
               <p className="text-sm text-ink-700/80">
-                En {censoPe.departamento.departamento}:{' '}
-                {formatearNumero(censoPe.departamento.indigena)} personas se declararon
-                indígenas u originarias, el{' '}
-                {porcentaje(censoPe.departamento.indigena, censoPe.departamento.censada12)}% de
-                las {formatearNumero(censoPe.departamento.censada12)} censadas de 12 y más
-                años, contra {PORCENTAJE_PAIS_PE}% en todo el Perú. De los Andes{' '}
-                {formatearNumero(censoPe.departamento.andes)} y de la Amazonía{' '}
-                {formatearNumero(censoPe.departamento.amazonia)}; el INEI las publica
-                separadas y el total es esa suma.
+                {t('En {departamento}: {personas} personas se declararon indígenas u originarias, el {porcentaje}% de las {censadas} censadas de 12 y más años, contra {pais}% en todo el Perú.', {
+                  departamento: censoPe.departamento.departamento,
+                  personas: formatearNumero(censoPe.departamento.indigena),
+                  porcentaje: porcentaje(censoPe.departamento.indigena, censoPe.departamento.censada12),
+                  censadas: formatearNumero(censoPe.departamento.censada12),
+                  pais: PORCENTAJE_PAIS_PE,
+                })}{' '}
+                {t('De los Andes {andes} y de la Amazonía {amazonia}; el INEI las publica separadas y el total es esa suma.', {
+                  andes: formatearNumero(censoPe.departamento.andes),
+                  amazonia: formatearNumero(censoPe.departamento.amazonia),
+                })}
               </p>
               {lenguasPe.originarias.length > 0 && (
                 <p className="text-sm text-ink-700/80 mt-1">
-                  Lengua materna de esa población:{' '}
-                  {lenguasPe.originarias.map(l => `${l.lengua} (${formatearNumero(l.personas)})`).join(', ')}
                   {lenguasPe.castellano > 0
-                    && `, y castellano ${formatearNumero(lenguasPe.castellano)}`}. La lengua
-                  materna no es el pueblo: es la que se aprendió en la niñez.
+                    ? t('Lengua materna de esa población: {lista}, y castellano {castellano}.', {
+                        lista: lenguasPe.originarias.map(l => `${l.lengua} (${formatearNumero(l.personas)})`).join(', '),
+                        castellano: formatearNumero(lenguasPe.castellano),
+                      })
+                    : t('Lengua materna de esa población: {lista}.', {
+                        lista: lenguasPe.originarias.map(l => `${l.lengua} (${formatearNumero(l.personas)})`).join(', '),
+                      })}{' '}
+                  {t('La lengua materna no es el pueblo: es la que se aprendió en la niñez.')}
                 </p>
               )}
               <p className="text-[10px] text-ink-700/50 mt-1.5">
-                Fuente: {FUENTE_CENSO_2017_PE.label} · {FUENTE_CENSO_2017_PE.licencia}. Momento
-                censal del 22 de octubre de 2017. El universo son las personas de 12 y más años,
-                que es a quienes se les hizo la pregunta: en todo el país{' '}
-                {formatearNumero(CENSO_PE_PAIS.indigena)} de{' '}
-                {formatearNumero(CENSO_PE_PAIS.censada12)}. La respuesta es departamental
-                porque los anexos del INEI no bajan a provincia ni a distrito, y el censo no
-                publica un conteo comparable para cada uno de los 55 pueblos que reconoce el
-                Ministerio de Cultura. La segunda fuente —la {REGISTRO_PE_FALTANTE.organismo}— no
-                está incluida: {REGISTRO_PE_FALTANTE.motivo}.
+                {t('Fuente: {fuente} · {licencia}.', {
+                  fuente: FUENTE_CENSO_2017_PE.label, licencia: FUENTE_CENSO_2017_PE.licencia,
+                })}{' '}
+                {t('Momento censal del 22 de octubre de 2017.')}{' '}
+                {t('El universo son las personas de 12 y más años, que es a quienes se les hizo la pregunta: en todo el país {indigena} de {censadas}.', {
+                  indigena: formatearNumero(CENSO_PE_PAIS.indigena),
+                  censadas: formatearNumero(CENSO_PE_PAIS.censada12),
+                })}{' '}
+                {t('La respuesta es departamental porque los anexos del INEI no bajan a provincia ni a distrito, y el censo no publica un conteo comparable para cada uno de los 55 pueblos que reconoce el Ministerio de Cultura.')}{' '}
+                {t('La segunda fuente —la {organismo}— no está incluida: {motivo}.', {
+                  organismo: REGISTRO_PE_FALTANTE.organismo, motivo: REGISTRO_PE_FALTANTE.motivo,
+                })}
               </p>
               </>}
 
@@ -815,48 +975,63 @@ export function InformeView({ datos, compartido = false }: Props) {
                   Un informe que promete precision que no tiene es peor que uno
                   que admite la que tiene. */}
               {(censoBr.estado === 'con_censo' || censoBr.estado === 'con_estado') && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">População indígena (Censo 2022, Brasil)</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('População indígena (Censo 2022, Brasil)')}</p>
               {censoBr.estado === 'con_censo' ? (
                 <p className="text-sm text-ink-700/80">
-                  En {censoBr.municipio.municipio} ({censoBr.uf.sigla}):{' '}
-                  {formatearNumero(censoBr.municipio.indigena)} personas indígenas sobre{' '}
-                  {formatearNumero(censoBr.municipio.poblacion)} habitantes, el{' '}
-                  {porcentaje(censoBr.municipio.indigena, censoBr.municipio.poblacion)}%. En todo{' '}
-                  {censoBr.uf.estado} son {formatearNumero(censoBr.uf.indigena)} sobre{' '}
-                  {formatearNumero(censoBr.uf.poblacion)} —el{' '}
-                  {porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion)}%—, contra{' '}
-                  {PORCENTAJE_PAIS_BR}% en todo Brasil. El municipio brasileño incluye la ciudad y
-                  toda su zona rural, así que es la escala que le corresponde a un campo.
+                  {t('En {municipio} ({sigla}): {personas} personas indígenas sobre {poblacion} habitantes, el {porcentaje}%.', {
+                    municipio: censoBr.municipio.municipio,
+                    sigla: censoBr.uf.sigla,
+                    personas: formatearNumero(censoBr.municipio.indigena),
+                    poblacion: formatearNumero(censoBr.municipio.poblacion),
+                    porcentaje: porcentaje(censoBr.municipio.indigena, censoBr.municipio.poblacion),
+                  })}{' '}
+                  {t('En todo {estado} son {personas} sobre {poblacion} —el {porcentaje}%—, contra {pais}% en todo Brasil.', {
+                    estado: censoBr.uf.estado,
+                    personas: formatearNumero(censoBr.uf.indigena),
+                    poblacion: formatearNumero(censoBr.uf.poblacion),
+                    porcentaje: porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion),
+                    pais: PORCENTAJE_PAIS_BR,
+                  })}{' '}
+                  {t('El municipio brasileño incluye la ciudad y toda su zona rural, así que es la escala que le corresponde a un campo.')}
                 </p>
               ) : (
                 <p className="text-sm text-ink-700/80">
-                  En {censoBr.uf.estado} ({censoBr.uf.sigla}):{' '}
-                  {formatearNumero(censoBr.uf.indigena)} personas indígenas sobre{' '}
-                  {formatearNumero(censoBr.uf.poblacion)} habitantes, el{' '}
-                  {porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion)}%, contra{' '}
-                  {PORCENTAJE_PAIS_BR}% en todo Brasil. <strong>Este dato es del estado entero y
-                  no del municipio</strong>
+                  {t('En {estado} ({sigla}): {personas} personas indígenas sobre {poblacion} habitantes, el {porcentaje}%, contra {pais}% en todo Brasil.', {
+                    estado: censoBr.uf.estado,
+                    sigla: censoBr.uf.sigla,
+                    personas: formatearNumero(censoBr.uf.indigena),
+                    poblacion: formatearNumero(censoBr.uf.poblacion),
+                    porcentaje: porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion),
+                    pais: PORCENTAJE_PAIS_BR,
+                  })}{' '}
                   {censoBr.municipioBuscado
-                    ? <>: el geocodificador devolvió «{censoBr.municipioBuscado}», que no es
-                        ninguno de los {censoBr.uf.municipios.length} municipios de{' '}
-                        {censoBr.uf.estado}</>
-                    : <>: no se pudo determinar la localidad del punto</>}
-                  . A escala de estado el número dice poco, porque la población indígena de Brasil
-                  está muy concentrada.
+                    ? tr('*Este dato es del estado entero y no del municipio*: el geocodificador devolvió «{buscado}», que no es ninguno de los {municipios} municipios de {estado}.', {
+                        buscado: censoBr.municipioBuscado,
+                        municipios: censoBr.uf.municipios.length,
+                        estado: censoBr.uf.estado,
+                      }, (txt) => <strong>{txt}</strong>)
+                    : tr('*Este dato es del estado entero y no del municipio*: no se pudo determinar la localidad del punto.',
+                        undefined, (txt) => <strong>{txt}</strong>)}{' '}
+                  {t('A escala de estado el número dice poco, porque la población indígena de Brasil está muy concentrada.')}
                 </p>
               )}
               <p className="text-[10px] text-ink-700/50 mt-1.5">
-                Fuente: {FUENTE_CENSO_2022_BR.label} · {FUENTE_CENSO_2022_BR.licencia}. En todo el
-                país son {formatearNumero(CENSO_BR_PAIS.indigena)} personas sobre{' '}
-                {formatearNumero(CENSO_BR_PAIS.poblacion)} habitantes, en{' '}
-                {formatearNumero(CENSO_BR_PAIS.municipios)} municipios —
-                {formatearNumero(CENSO_BR_PAIS.municipiosSinIndigenas)} de ellos sin ninguna
-                persona indígena censada—. El total combina dos preguntas:{' '}
-                {formatearNumero(CENSO_BR_PAIS.corRaca)} declararon «cor ou raça indígena» y{' '}
-                {formatearNumero(CENSO_BR_PAIS.seConsidera)} no la declararon pero dijeron
-                considerarse indígenas, pregunta que sólo se hizo dentro de tierras y localidades
-                indígenas. Las tierras indígenas no están incluidas: las publica la{' '}
-                {REGISTRO_BR_FALTANTE.organismo} y {REGISTRO_BR_FALTANTE.motivo}.
+                {t('Fuente: {fuente} · {licencia}.', {
+                  fuente: FUENTE_CENSO_2022_BR.label, licencia: FUENTE_CENSO_2022_BR.licencia,
+                })}{' '}
+                {t('En todo el país son {personas} personas sobre {poblacion} habitantes, en {municipios} municipios —{sinIndigenas} de ellos sin ninguna persona indígena censada—.', {
+                  personas: formatearNumero(CENSO_BR_PAIS.indigena),
+                  poblacion: formatearNumero(CENSO_BR_PAIS.poblacion),
+                  municipios: formatearNumero(CENSO_BR_PAIS.municipios),
+                  sinIndigenas: formatearNumero(CENSO_BR_PAIS.municipiosSinIndigenas),
+                })}{' '}
+                {t('El total combina dos preguntas: {corRaca} declararon «cor ou raça indígena» y {seConsidera} no la declararon pero dijeron considerarse indígenas, pregunta que sólo se hizo dentro de tierras y localidades indígenas.', {
+                  corRaca: formatearNumero(CENSO_BR_PAIS.corRaca),
+                  seConsidera: formatearNumero(CENSO_BR_PAIS.seConsidera),
+                })}{' '}
+                {t('Las tierras indígenas no están incluidas: las publica la {organismo} y {motivo}.', {
+                  organismo: REGISTRO_BR_FALTANTE.organismo, motivo: REGISTRO_BR_FALTANTE.motivo,
+                })}
               </p>
               </>}
 
@@ -868,72 +1043,92 @@ export function InformeView({ datos, compartido = false }: Props) {
                   esta subestimando por tres a quien tiene enfrente. */}
               {(censoMx.estado === 'con_censo' || censoMx.estado === 'con_entidad'
                 || censoMx.estado === 'municipio_ambiguo') && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Hablantes de lengua indígena (Censo 2020, México)</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Hablantes de lengua indígena (Censo 2020, México)')}</p>
               {censoMx.estado === 'con_censo' ? (
                 <p className="text-sm text-ink-700/80">
-                  En {censoMx.municipio.municipio} ({censoMx.entidad.entidad}):{' '}
-                  {formatearNumero(censoMx.municipio.hablantes)} personas de 3 años y más
-                  hablan una lengua indígena, sobre{' '}
-                  {formatearNumero(censoMx.municipio.tresYMas)} de esa edad en el municipio,
-                  el {porcentaje(censoMx.municipio.hablantes, censoMx.municipio.tresYMas)}%
                   {censoMx.municipio.monolingues > 0
-                    ? <>, y de ésas{' '}
-                        {formatearNumero(censoMx.municipio.monolingues)} no hablan español</>
-                    : null}
-                  . En todo {censoMx.entidad.entidad} son{' '}
-                  {formatearNumero(censoMx.entidad.hablantes)} —el{' '}
-                  {porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas)}%—, contra{' '}
-                  {PORCENTAJE_PAIS_MX}% en todo México.
+                    ? t('En {municipio} ({entidad}): {hablantes} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad en el municipio, el {porcentaje}%, y de ésas {monolingues} no hablan español.', {
+                        municipio: censoMx.municipio.municipio,
+                        entidad: censoMx.entidad.entidad,
+                        hablantes: formatearNumero(censoMx.municipio.hablantes),
+                        tresYMas: formatearNumero(censoMx.municipio.tresYMas),
+                        porcentaje: porcentaje(censoMx.municipio.hablantes, censoMx.municipio.tresYMas),
+                        monolingues: formatearNumero(censoMx.municipio.monolingues),
+                      })
+                    : t('En {municipio} ({entidad}): {hablantes} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad en el municipio, el {porcentaje}%.', {
+                        municipio: censoMx.municipio.municipio,
+                        entidad: censoMx.entidad.entidad,
+                        hablantes: formatearNumero(censoMx.municipio.hablantes),
+                        tresYMas: formatearNumero(censoMx.municipio.tresYMas),
+                        porcentaje: porcentaje(censoMx.municipio.hablantes, censoMx.municipio.tresYMas),
+                      })}{' '}
+                  {t('En todo {entidad} son {hablantes} —el {porcentaje}%—, contra {pais}% en todo México.', {
+                    entidad: censoMx.entidad.entidad,
+                    hablantes: formatearNumero(censoMx.entidad.hablantes),
+                    porcentaje: porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas),
+                    pais: PORCENTAJE_PAIS_MX,
+                  })}
                 </p>
               ) : censoMx.estado === 'municipio_ambiguo' ? (
                 <p className="text-sm text-ink-700/80">
-                  En {censoMx.entidad.entidad}:{' '}
-                  {formatearNumero(censoMx.entidad.hablantes)} personas de 3 años y más
-                  hablan una lengua indígena, el{' '}
-                  {porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas)}%, contra{' '}
-                  {PORCENTAJE_PAIS_MX}% en todo México. <strong>Este dato es de la entidad entera y
-                  no del municipio</strong>: hay {censoMx.cuantos} municipios llamados
-                  «{censoMx.nombre}» —el censo escribe el nombre sin el distrito que los
-                  distingue— y entre ellos la proporción de hablantes va del 4 % al 95 %, así que
-                  elegir uno sería arriesgar un número muy equivocado.
+                  {t('En {entidad}: {hablantes} personas de 3 años y más hablan una lengua indígena, el {porcentaje}%, contra {pais}% en todo México.', {
+                    entidad: censoMx.entidad.entidad,
+                    hablantes: formatearNumero(censoMx.entidad.hablantes),
+                    porcentaje: porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas),
+                    pais: PORCENTAJE_PAIS_MX,
+                  })}{' '}
+                  {tr('*Este dato es de la entidad entera y no del municipio*: hay {cuantos} municipios llamados «{nombre}» —el censo escribe el nombre sin el distrito que los distingue— y entre ellos la proporción de hablantes va del 4 % al 95 %, así que elegir uno sería arriesgar un número muy equivocado.', {
+                    cuantos: censoMx.cuantos, nombre: censoMx.nombre,
+                  }, (txt) => <strong>{txt}</strong>)}
                 </p>
               ) : (
                 <p className="text-sm text-ink-700/80">
-                  En {censoMx.entidad.entidad}:{' '}
-                  {formatearNumero(censoMx.entidad.hablantes)} personas de 3 años y más
-                  hablan una lengua indígena, sobre{' '}
-                  {formatearNumero(censoMx.entidad.tresYMas)} de esa edad, el{' '}
-                  {porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas)}%, contra{' '}
-                  {PORCENTAJE_PAIS_MX}% en todo México. <strong>Este dato es de la entidad entera y
-                  no del municipio</strong>
+                  {t('En {entidad}: {hablantes} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad, el {porcentaje}%, contra {pais}% en todo México.', {
+                    entidad: censoMx.entidad.entidad,
+                    hablantes: formatearNumero(censoMx.entidad.hablantes),
+                    tresYMas: formatearNumero(censoMx.entidad.tresYMas),
+                    porcentaje: porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas),
+                    pais: PORCENTAJE_PAIS_MX,
+                  })}{' '}
                   {censoMx.municipioBuscado
-                    ? <>: el geocodificador devolvió «{censoMx.municipioBuscado}», que no es
-                        ninguno de los {censoMx.entidad.municipios.length} municipios de{' '}
-                        {censoMx.entidad.entidad}</>
-                    : <>: no se pudo determinar el municipio del punto</>}
-                  . A escala de entidad el número dice poco: en Oaxaca hay municipios del 4 % y
-                  municipios del 99 %.
+                    ? tr('*Este dato es de la entidad entera y no del municipio*: el geocodificador devolvió «{buscado}», que no es ninguno de los {municipios} municipios de {entidad}.', {
+                        buscado: censoMx.municipioBuscado,
+                        municipios: censoMx.entidad.municipios.length,
+                        entidad: censoMx.entidad.entidad,
+                      }, (txt) => <strong>{txt}</strong>)
+                    : tr('*Este dato es de la entidad entera y no del municipio*: no se pudo determinar el municipio del punto.',
+                        undefined, (txt) => <strong>{txt}</strong>)}{' '}
+                  {t('A escala de entidad el número dice poco: en Oaxaca hay municipios del 4 % y municipios del 99 %.')}
                 </p>
               )}
               <p className="text-sm text-ink-700/80 mt-1.5">
-                <strong>Esto cuenta lengua, no identidad, y la diferencia es grande.</strong> El
-                censo le preguntó a toda la población si habla una lengua indígena:{' '}
-                {formatearNumero(CENSO_MX_PAIS.hablantes)} personas en el país. La pregunta
-                por considerarse indígena se hizo en el cuestionario ampliado, que es una muestra, y
-                da alrededor de {AUTOADSCRIPCION_MX.aproximado}, cerca de tres veces más. Esa cifra
-                no se puede repartir por municipio porque el INEGI la publica redondeada, así que el
-                número de arriba deja afuera a la mayoría de las personas indígenas de México.
+                {tr('*Esto cuenta lengua, no identidad, y la diferencia es grande.*',
+                    undefined, (txt) => <strong>{txt}</strong>)}{' '}
+                {t('El censo le preguntó a toda la población si habla una lengua indígena: {hablantes} personas en el país.', {
+                  hablantes: formatearNumero(CENSO_MX_PAIS.hablantes),
+                })}{' '}
+                {t('La pregunta por considerarse indígena se hizo en el cuestionario ampliado, que es una muestra, y da alrededor de {aproximado}, cerca de tres veces más.', {
+                  aproximado: AUTOADSCRIPCION_MX.aproximado,
+                })}{' '}
+                {t('Esa cifra no se puede repartir por municipio porque el INEGI la publica redondeada, así que el número de arriba deja afuera a la mayoría de las personas indígenas de México.')}
               </p>
               <p className="text-[10px] text-ink-700/50 mt-1.5">
-                {FUENTE_CENSO_2020_MX.atribucion} · {FUENTE_CENSO_2020_MX.licencia}. En todo el país
-                son {formatearNumero(CENSO_MX_PAIS.hablantes)} personas sobre{' '}
-                {formatearNumero(CENSO_MX_PAIS.tresYMas)} de 3 años y más, en{' '}
-                {formatearNumero(CENSO_MX_PAIS.municipios)} municipios —
-                {CENSO_MX_PAIS.municipiosSinHablantes} de ellos sin ningún hablante—.{' '}
-                {FUENTE_CENSO_2020_MX.transformacion}. Aparte, y sin sumarse,{' '}
-                {formatearNumero(CENSO_MX_PAIS.afro)} personas del país se consideran
-                afromexicanas. El censo no desagrega por pueblo: la lista de los 71 pueblos la
-                publica el {REGISTRO_MX_FALTANTE.organismo} y {REGISTRO_MX_FALTANTE.motivo}.
+                {t('{atribucion} · {licencia}.', {
+                  atribucion: FUENTE_CENSO_2020_MX.atribucion, licencia: FUENTE_CENSO_2020_MX.licencia,
+                })}{' '}
+                {t('En todo el país son {hablantes} personas sobre {tresYMas} de 3 años y más, en {municipios} municipios —{sinHablantes} de ellos sin ningún hablante—.', {
+                  hablantes: formatearNumero(CENSO_MX_PAIS.hablantes),
+                  tresYMas: formatearNumero(CENSO_MX_PAIS.tresYMas),
+                  municipios: formatearNumero(CENSO_MX_PAIS.municipios),
+                  sinHablantes: CENSO_MX_PAIS.municipiosSinHablantes,
+                })}{' '}
+                {FUENTE_CENSO_2020_MX.transformacion}.{' '}
+                {t('Aparte, y sin sumarse, {afro} personas del país se consideran afromexicanas.', {
+                  afro: formatearNumero(CENSO_MX_PAIS.afro),
+                })}{' '}
+                {t('El censo no desagrega por pueblo: la lista de los 71 pueblos la publica el {organismo} y {motivo}.', {
+                  organismo: REGISTRO_MX_FALTANTE.organismo, motivo: REGISTRO_MX_FALTANTE.motivo,
+                })}
               </p>
               </>}
 
@@ -943,41 +1138,51 @@ export function InformeView({ datos, compartido = false }: Props) {
                   nosotros, asi que la frase va pegada al numero y no al pie. */}
               {(censoGt.estado === 'con_censo' || censoGt.estado === 'con_departamento') && (() => {
                 const depto = censoGt.departamento;
-                const t = censoGt.estado === 'con_censo' ? censoGt.municipio : depto;
+                const jur = censoGt.estado === 'con_censo' ? censoGt.municipio : depto;
                 const donde = censoGt.estado === 'con_censo'
                   ? `${censoGt.municipio.municipio} (${depto.departamento})`
                   : depto.departamento;
                 const mayor = puebloMayorGt(depto);
-                const top = comunidadesDestacadasGt(t.comunidades, 4);
+                const top = comunidadesDestacadasGt(jur.comunidades, 4);
                 return <>
                 <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">
-                  Pueblo de pertenencia (Censo 2018, Guatemala)
+                  {t('Pueblo de pertenencia (Censo 2018, Guatemala)')}
                 </p>
                 <p className="text-sm text-ink-700/80">
-                  En {donde}, sobre {formatearNumero(t.poblacion)} personas censadas:{' '}
-                  {formatearNumero(t.maya)} del pueblo Maya —el{' '}
-                  {porcentaje(t.maya, t.poblacion)}%, contra {PORCENTAJES_PAIS_GT.maya}% en todo
-                  el país—, {formatearNumero(t.xinka)} Xinka y{' '}
-                  {formatearNumero(t.garifuna)} Garífuna.
+                  {t('En {donde}, sobre {poblacion} personas censadas: {maya} del pueblo Maya —el {porcentaje}%, contra {pais}% en todo el país—, {xinka} Xinka y {garifuna} Garífuna.', {
+                    donde,
+                    poblacion: formatearNumero(jur.poblacion),
+                    maya: formatearNumero(jur.maya),
+                    porcentaje: porcentaje(jur.maya, jur.poblacion),
+                    pais: PORCENTAJES_PAIS_GT.maya,
+                    xinka: formatearNumero(jur.xinka),
+                    garifuna: formatearNumero(jur.garifuna),
+                  })}
                   {censoGt.estado === 'con_departamento' && <>
-                    {' '}<strong>Este dato es del departamento entero y no del municipio</strong>
+                    {' '}
                     {censoGt.municipioBuscado
-                      ? <>: el geocodificador devolvió «{censoGt.municipioBuscado}», que no es
-                          ninguno de los {depto.municipios.length} municipios de{' '}
-                          {depto.departamento}</>
-                      : <>: no se pudo determinar el municipio del punto</>}.
+                      ? tr('*Este dato es del departamento entero y no del municipio*: el geocodificador devolvió «{buscado}», que no es ninguno de los {municipios} municipios de {departamento}.', {
+                          buscado: censoGt.municipioBuscado,
+                          municipios: depto.municipios.length,
+                          departamento: depto.departamento,
+                        }, (txt) => <strong>{txt}</strong>)
+                      : tr('*Este dato es del departamento entero y no del municipio*: no se pudo determinar el municipio del punto.',
+                          undefined, (txt) => <strong>{txt}</strong>)}
                   </>}
                 </p>
                 <p className="text-sm text-ink-700/80 mt-1.5">
-                  <strong>Los tres no se suman acá, y no es un olvido.</strong> El INE publica cada
-                  pueblo por su cuenta y no publica un total «indígena»; sumarlos daría un número
-                  que se vería igual de oficial que los otros y que ningún cuadro del censo avala.
+                  {tr('*Los tres no se suman acá, y no es un olvido.*',
+                      undefined, (txt) => <strong>{txt}</strong>)}{' '}
+                  {t('El INE publica cada pueblo por su cuenta y no publica un total «indígena»; sumarlos daría un número que se vería igual de oficial que los otros y que ningún cuadro del censo avala.')}
                   {top.length > 0 && <>
-                    {' '}Dentro del pueblo Maya, las comunidades lingüísticas más numerosas de{' '}
-                    {censoGt.estado === 'con_censo' ? censoGt.municipio.municipio : depto.departamento}{' '}
-                    son {top.map(([n, p]) => `${n} (${formatearNumero(p)})`).join(', ')}.
-                    Son una subdivisión de esos {formatearNumero(t.maya)} mayas y suman
-                    exactamente ese número: no se agregan.
+                    {' '}
+                    {t('Dentro del pueblo Maya, las comunidades lingüísticas más numerosas de {donde} son {lista}.', {
+                      donde: censoGt.estado === 'con_censo' ? censoGt.municipio.municipio : depto.departamento,
+                      lista: top.map(([n, pers]) => `${n} (${formatearNumero(pers)})`).join(', '),
+                    })}{' '}
+                    {t('Son una subdivisión de esos {maya} mayas y suman exactamente ese número: no se agregan.', {
+                      maya: formatearNumero(jur.maya),
+                    })}
                   </>}
                 </p>
                 {censoGt.estado === 'con_censo' && (() => {
@@ -985,21 +1190,26 @@ export function InformeView({ datos, compartido = false }: Props) {
                     .filter(m => m.codigo !== censoGt.municipio.codigo);
                   return otros.length > 0 ? (
                     <p className="text-sm text-ink-700/80 mt-1.5">
-                      Los municipios con más población {ROTULO_PUEBLO_GT[mayor]} de{' '}
-                      {depto.departamento} son{' '}
-                      {otros.map(m => `${m.municipio} (${formatearNumero(m[mayor])})`).join(', ')}.
+                      {t('Los municipios con más población {pueblo} de {departamento} son {lista}.', {
+                        pueblo: ROTULO_PUEBLO_GT[mayor],
+                        departamento: depto.departamento,
+                        lista: otros.map(m => `${m.municipio} (${formatearNumero(m[mayor])})`).join(', '),
+                      })}
                     </p>
                   ) : null;
                 })()}
                 <p className="text-[10px] text-ink-700/50 mt-1.5">
-                  {FUENTE_CENSO_2018_GT.atribucion} · {FUENTE_CENSO_2018_GT.licencia}. La pregunta
-                  por pueblo de pertenencia se le hizo a toda la población censada
-                  —{formatearNumero(CENSO_GT_PAIS.poblacion)} personas en{' '}
-                  {CENSO_GT_PAIS.municipios} municipios— y las categorías del cuadro suman
-                  exactamente ese total: no hay «no declarado», así que el porcentaje es directo.
-                  El censo baja hasta lugar poblado y trae el centroide de cada uno; eso no se usa,
-                  porque un centroide censal no dibuja dónde vive un pueblo. No se encontró{' '}
-                  {REGISTRO_GT_FALTANTE.organismo}: {REGISTRO_GT_FALTANTE.motivo}.
+                  {t('{atribucion} · {licencia}.', {
+                    atribucion: FUENTE_CENSO_2018_GT.atribucion, licencia: FUENTE_CENSO_2018_GT.licencia,
+                  })}{' '}
+                  {t('La pregunta por pueblo de pertenencia se le hizo a toda la población censada —{poblacion} personas en {municipios} municipios— y las categorías del cuadro suman exactamente ese total: no hay «no declarado», así que el porcentaje es directo.', {
+                    poblacion: formatearNumero(CENSO_GT_PAIS.poblacion),
+                    municipios: CENSO_GT_PAIS.municipios,
+                  })}{' '}
+                  {t('El censo baja hasta lugar poblado y trae el centroide de cada uno; eso no se usa, porque un centroide censal no dibuja dónde vive un pueblo.')}{' '}
+                  {t('No se encontró {organismo}: {motivo}.', {
+                    organismo: REGISTRO_GT_FALTANTE.organismo, motivo: REGISTRO_GT_FALTANTE.motivo,
+                  })}
                 </p>
                 </>;
               })()}
@@ -1011,44 +1221,90 @@ export function InformeView({ datos, compartido = false }: Props) {
                   que el numero y no en una nota al pie. */}
               {paisNac && <>
               <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">
-                Pueblos originarios en {paisNac.pais} ({paisNac.operativo})
+                {t('Pueblos originarios en {pais} ({operativo})', {
+                  pais: paisNac.pais, operativo: paisNac.operativo,
+                })}
               </p>
               <p className="text-sm text-ink-700/80">
-                {paisNac.total !== null ? <>
-                  En todo {paisNac.pais} son {formatearNumero(paisNac.total)} personas
-                  {(() => {
-                    const pct = porcentajeNacional(paisNac);
-                    if (!pct) return '';
-                    return paisNac.base !== null
-                      ? `, el ${pct}% de ${formatearNumero(paisNac.base)} ${paisNac.baseDice}`
-                      : `, el ${pct}% segun ${paisNac.organismoSigla}`;
-                  })()}
-                  , en respuesta a «{paisNac.pregunta}».
-                </> : <>
-                  En todo {paisNac.pais}, el {paisNac.porcentajePublicado}% de las{' '}
-                  {paisNac.base === null ? null : formatearNumero(paisNac.base)} {paisNac.baseDice} contestó que sí a
-                  «{paisNac.pregunta}». {paisNac.organismoSigla} no publica un total de personas y
-                  acá no se calcula uno.
-                </>}{' '}
-                <strong>Este número es de todo el país y no del lugar del predio</strong>:{' '}
-                {paisNac.porQueNoHayDatoLocal}.
+                {paisNac.total !== null ? (() => {
+                  const pct = porcentajeNacional(paisNac);
+                  // Las tres formas de la misma oración: con la base publicada,
+                  // con el porcentaje del organismo y sin porcentaje. Cada una
+                  // es una oración entera, que es lo que la hace traducible.
+                  if (!pct) {
+                    return t('En todo {pais} son {personas} personas, en respuesta a «{pregunta}».', {
+                      pais: paisNac.pais,
+                      personas: formatearNumero(paisNac.total),
+                      pregunta: paisNac.pregunta,
+                    });
+                  }
+                  return paisNac.base !== null && paisNac.baseDice !== null
+                    ? t('En todo {pais} son {personas} personas, el {porcentaje}% de {base} {baseDice}, en respuesta a «{pregunta}».', {
+                        pais: paisNac.pais,
+                        personas: formatearNumero(paisNac.total),
+                        porcentaje: pct,
+                        base: formatearNumero(paisNac.base),
+                        baseDice: paisNac.baseDice,
+                        pregunta: paisNac.pregunta,
+                      })
+                    : t('En todo {pais} son {personas} personas, el {porcentaje}% segun {organismo}, en respuesta a «{pregunta}».', {
+                        pais: paisNac.pais,
+                        personas: formatearNumero(paisNac.total),
+                        porcentaje: pct,
+                        organismo: paisNac.organismoSigla,
+                        pregunta: paisNac.pregunta,
+                      });
+                })() : (() => {
+                  // La invariante del módulo: cuando no hay total, hay
+                  // porcentaje publicado, base y universo —hoy es un solo
+                  // país, Uruguay—. Si alguna vez entra uno que la rompa, acá
+                  // sale lo único cierto en vez de una oración con un hueco,
+                  // que es lo mismo que decide el panel.
+                  const { porcentajePublicado: pct, base, baseDice } = paisNac;
+                  if (pct === null || base === null || baseDice === null) {
+                    return t('{organismo} no publica un total de personas y acá no se calcula uno.', {
+                      organismo: paisNac.organismoSigla,
+                    });
+                  }
+                  return <>
+                    {t('En todo {pais}, el {porcentaje}% de las {base} {baseDice} contestó que sí a «{pregunta}».', {
+                      pais: paisNac.pais,
+                      porcentaje: pct,
+                      base: formatearNumero(base),
+                      baseDice,
+                      pregunta: paisNac.pregunta,
+                    })}{' '}
+                    {t('{organismo} no publica un total de personas y acá no se calcula uno.', {
+                      organismo: paisNac.organismoSigla,
+                    })}
+                  </>;
+                })()}{' '}
+                {tr('*Este número es de todo el país y no del lugar del predio*: {porQue}.', {
+                  porQue: paisNac.porQueNoHayDatoLocal,
+                }, (txt) => <strong>{txt}</strong>)}
               </p>
               <ul className="mt-1.5 space-y-0.5">
-                {paisNac.loQueNoDice.map((t, i) => (
-                  <li key={i} className="text-[10px] text-ink-700/55 leading-relaxed">· {t}</li>
+                {paisNac.loQueNoDice.map((linea, i) => (
+                  <li key={i} className="text-[10px] text-ink-700/55 leading-relaxed">· {linea}</li>
                 ))}
               </ul>
               <p className="text-[10px] text-ink-700/50 mt-1.5">
-                Fuente: {paisNac.fuente.label} · {paisNac.organismo} ({paisNac.organismoSigla}).{' '}
+                {t('Fuente: {fuente} · {organismo} ({sigla}).', {
+                  fuente: paisNac.fuente.label,
+                  organismo: paisNac.organismo,
+                  sigla: paisNac.organismoSigla,
+                })}{' '}
                 {paisNac.licencia}.
-                {paisNac.desglose.length > 0 && <> Desglose que publica la fuente:{' '}
-                  {paisNac.desglose.map(d => `${d.etiqueta} ${formatearNumero(d.personas)}`).join(' · ')}.</>}
+                {paisNac.desglose.length > 0 && ' '
+                  + t('Desglose que publica la fuente: {desglose}.', {
+                    desglose: paisNac.desglose.map(d => `${d.etiqueta} ${formatearNumero(d.personas)}`).join(' · '),
+                  })}
                 {paisNac.atribucionExigida && <> {paisNac.atribucionExigida}</>}
               </p>
               </>}
 
               {bioma && bioma.saberes.length > 0 && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Saberes ancestrales y tradicionales</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Saberes ancestrales y tradicionales')}</p>
               <div className="space-y-2">
                 {bioma.saberes.map((s, i) => (
                   <div key={i} className="text-sm">
@@ -1062,43 +1318,58 @@ export function InformeView({ datos, compartido = false }: Props) {
                   polígono con licencia en el que el predio cae adentro. Por eso van
                   después y con su propio encabezado: no son lo mismo. */}
               {saberesTerritorio.length > 0 && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Saber territorial documentado en este predio</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Saber territorial documentado en este predio')}</p>
               <div className="space-y-3">
                 {saberesTerritorio.map(({ saber, geometria }) => (
                   <div key={saber.id} className="text-sm">
                     <p className="font-semibold text-ink-950">{saber.nombre}</p>
-                    <p className="text-xs text-ink-700/60">Portan: {saber.portadores}</p>
+                    <p className="text-xs text-ink-700/60">{t('Portan: {portadores}', { portadores: saber.portadores })}</p>
                     <p className="text-ink-700/80 mt-1">{saber.sintesisPublica}</p>
                     {saber.cautelas.map((c, i) => (
-                      <p key={i} className="text-xs text-clay-700 mt-1">Cautela: {c}</p>
+                      <p key={i} className="text-xs text-clay-700 mt-1">{t('Cautela: {cautela}', { cautela: c })}</p>
                     ))}
                     <p className="text-xs text-ink-700/55 mt-1">
-                      Fuentes: {saber.fuentes.map(f => f.label).join(' · ')}. Territorio según {geometria.fuente} ({geometria.licencia}).
+                      {t('Fuentes: {citas}', { citas: saber.fuentes.map(f => f.label).join(' · ') })}.{' '}
+                      {t('Territorio según {fuente} ({licencia}).', {
+                        fuente: geometria.fuente, licencia: geometria.licencia,
+                      })}
                     </p>
                   </div>
                 ))}
               </div>
               <p className="text-xs text-ink-700/55 mt-2">
-                Aparece por caer dentro del territorio documentado, no por el país ni por la
-                ecorregión. Es una descripción publicada, no una recomendación de manejo.
+                {t('Aparece por caer dentro del territorio documentado, no por el país ni por la ecorregión.')}{' '}
+                {t('Es una descripción publicada, no una recomendación de manejo.')}
               </p>
               </>}
               {analogos && <>
-              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Análogos en el mundo · {analogos.titulo} ({analogos.clase})</p>
-              <p className="text-sm text-ink-700/80"><span className="font-semibold">Regiones similares:</span> {analogos.regiones.join(', ')}.</p>
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">
+                {t('Análogos en el mundo · {titulo} ({clase})', {
+                  titulo: analogos.titulo, clase: analogos.clase,
+                })}
+              </p>
+              <p className="text-sm text-ink-700/80">
+                {tr('*Regiones similares:* {regiones}.', { regiones: analogos.regiones.join(', ') })}
+              </p>
               <ul className="mt-1 space-y-0.5">
-                {analogos.tecnicas.map((t, i) => (
-                  <li key={i} className="text-sm text-ink-700/80 flex gap-1.5"><span className="text-moss-700 shrink-0">→</span>{t}</li>
+                {analogos.tecnicas.map((tec, i) => (
+                  <li key={i} className="text-sm text-ink-700/80 flex gap-1.5"><span className="text-moss-700 shrink-0">→</span>{tec}</li>
                 ))}
               </ul>
               {analogos.aviso && <p className="text-xs text-ink-700/60 mt-1">{analogos.aviso}</p>}
               <p className="text-xs text-ink-700/60 mt-1">
-                Fuentes: {analogos.fuentes.map(f => f.label).join(' · ')}.
+                {t('Fuentes: {citas}', { citas: analogos.fuentes.map(f => f.label).join(' · ') })}.
               </p>
               </>}
               <p className="text-xs text-ink-700/50 mt-3 italic">
-                Contenido de divulgación derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades de la zona.
+                {t('Contenido de divulgación derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades de la zona.')}
                 {res.ecorregion && ` ${ATRIBUCION_RESOLVE}`}
+                {/* La ficha del territorio es contenido y no cáscara: se dice
+                    acá, en una oración, y no con una marca al lado de cada
+                    párrafo como en el panel. Un informe se imprime: un sello
+                    «ES» repetido veinte veces es ruido, y una nota al pie es
+                    exactamente lo que un documento sabe hacer. */}
+                {enOtroIdioma && ' ' + t('La ficha del territorio —el ecosistema, las prácticas, los saberes y los análogos— está en castellano: su traducción está en curso.')}
               </p>
             </Section>
           );
@@ -1106,87 +1377,98 @@ export function InformeView({ datos, compartido = false }: Props) {
 
         {/* ── Contexto vivo (biodiversidad y entorno) ── */}
         {datos.entorno && (
-          <Section numero={sec.entorno!} titulo="Contexto vivo (biodiversidad y entorno)">
+          <Section numero={sec.entorno!} titulo={t('Contexto vivo (biodiversidad y entorno)')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label="Registros GBIF" value={formatearNumero(datos.entorno.total_bio)} sub={`en ${datos.entorno.radio_km} km`} />
-              <StatBlock label="Fauna" value={formatearNumero(datos.entorno.fauna)} sub="registros" />
-              <StatBlock label="Flora" value={formatearNumero(datos.entorno.flora)} sub="registros" />
-              <StatBlock label="Amenazadas" value={String(datos.entorno.amenazadas)} sub="registros IUCN" />
+              <StatBlock label={t('Registros GBIF')} value={formatearNumero(datos.entorno.total_bio)} sub={t('en {km} km', { km: datos.entorno.radio_km })} />
+              <StatBlock label={t('Fauna')} value={formatearNumero(datos.entorno.fauna)} sub={t('registros')} />
+              <StatBlock label={t('Flora')} value={formatearNumero(datos.entorno.flora)} sub={t('registros')} />
+              <StatBlock label={t('Amenazadas')} value={String(datos.entorno.amenazadas)} sub={t('registros IUCN')} />
             </div>
             {datos.entorno.ubicacion && (
-              <p className="text-sm text-ink-700/80 mb-3">Ubicación: {datos.entorno.ubicacion}.</p>
+              <p className="text-sm text-ink-700/80 mb-3">
+                {t('Ubicación: {ubicacion}.', { ubicacion: datos.entorno.ubicacion })}
+              </p>
             )}
             {datos.entorno.especies_top.length > 0 && (
               <Table
-                head={['Especie más observada', 'Registros']}
+                head={[t('Especie más observada'), t('Registros')]}
                 rows={datos.entorno.especies_top.map(e => [e.nombre, formatearNumero(e.obs)])}
                 colAlign={['left', 'right']}
               />
             )}
             {datos.entorno.areas_protegidas.length > 0 && (
-              <p className="text-xs text-ink-700/70 mt-2">Áreas protegidas cercanas: {datos.entorno.areas_protegidas.slice(0, 4).join(', ')}.</p>
+              <p className="text-xs text-ink-700/70 mt-2">
+                {t('Áreas protegidas cercanas: {areas}.', {
+                  areas: datos.entorno.areas_protegidas.slice(0, 4).join(', '),
+                })}
+              </p>
             )}
 
             {/* Contexto actual: la actividad, nunca quién la realiza. Ver lib/contextoActual.ts. */}
             {datos.entorno.contexto_actual?.consultado && (
               <div className="mt-4">
                 <p className="text-sm font-medium text-ink-900 mb-2">
-                  Contexto actual: actividad industrial, agroindustria e infraestructura
-                  en {datos.entorno.contexto_actual.radio_km} km, y qué se cultiva en {RADIO_CULTIVO_KM} km
+                  {t('Contexto actual: actividad industrial, agroindustria e infraestructura en {km} km, y qué se cultiva en {kmCultivo} km', {
+                    km: datos.entorno.contexto_actual.radio_km, kmCultivo: RADIO_CULTIVO_KM,
+                  })}
                 </p>
                 {datos.entorno.contexto_actual.presencias.length > 0 ? (
                   <>
                     <Table
-                      head={['Actividad', 'Cuántos', 'Distancia y rumbo']}
+                      head={[t('Actividad'), t('Cuántos'), t('Distancia y rumbo')]}
                       rows={datos.entorno.contexto_actual.presencias.map(p => [
-                        `${ROTULO_CLASE[p.clase]} — ${titulo(p)}`,
+                        `${t(ROTULO_CLASE[p.clase])} — ${titulo(p)}`,
+                        // `titulo`, `cantidadTexto` y `ubicacionTexto` escriben
+                        // oraciones terminadas en `lib/contextoActual.ts` y salen
+                        // en castellano: esa lib es de `EntornoPanel`.
                         cantidadTexto(p),
                         ubicacionTexto(p),
                       ])}
                       colAlign={['left', 'right', 'right']}
                     />
                     <p className="text-xs text-ink-700/70 mt-2">
-                      Distancia al borde del rasgo mapeado y rumbo hacia su centro; en ductos y
-                      líneas de alta tensión, al punto más cercano de la traza.
-                      La infraestructura eléctrica y los ductos se buscan en un radio de{' '}
-                      {RADIO_INFRAESTRUCTURA_KM} km y no en el del resto: no contaminan, restringen,
-                      y una restricción lejos no restringe.
-                      Los cultivos se buscan en un radio menor, de {RADIO_CULTIVO_KM} km, y sólo
-                      figuran los campos que declaran qué se siembra en ellos, que son una minoría:
-                      es un radio de vecindad y no un modelo de deriva de agroquímicos.
-                      Se nombra la actividad y no a quien la realiza.
-                      {datos.entorno.contexto_actual.truncado && ' Las cantidades son un piso: hay más de los que entran en una consulta.'}
+                      {t('Distancia al borde del rasgo mapeado y rumbo hacia su centro; en ductos y líneas de alta tensión, al punto más cercano de la traza.')}{' '}
+                      {t('La infraestructura eléctrica y los ductos se buscan en un radio de {km} km y no en el del resto: no contaminan, restringen, y una restricción lejos no restringe.', {
+                        km: RADIO_INFRAESTRUCTURA_KM,
+                      })}{' '}
+                      {t('Los cultivos se buscan en un radio menor, de {km} km, y sólo figuran los campos que declaran qué se siembra en ellos, que son una minoría: es un radio de vecindad y no un modelo de deriva de agroquímicos.', {
+                        km: RADIO_CULTIVO_KM,
+                      })}{' '}
+                      {t('Se nombra la actividad y no a quien la realiza.')}
+                      {datos.entorno.contexto_actual.truncado && ' '
+                        + t('Las cantidades son un piso: hay más de los que entran en una consulta.')}
                     </p>
                   </>
                 ) : (
                   <p className="text-xs text-ink-700/70">
-                    No hay actividad industrial, agroindustria ni infraestructura de paso mapeada en OpenStreetMap dentro del radio,
-                    ni campos que declaren qué se siembra en ellos. La cobertura
-                    del mapa es despareja y se releva a mano: que no figure no significa que no exista.
+                    {t('No hay actividad industrial, agroindustria ni infraestructura de paso mapeada en OpenStreetMap dentro del radio, ni campos que declaren qué se siembra en ellos.')}{' '}
+                    {t('La cobertura del mapa es despareja y se releva a mano: que no figure no significa que no exista.')}
                   </p>
                 )}
               </div>
             )}
 
             <p className="text-xs text-ink-700/50 mt-2 italic">
-              GBIF (biodiversidad) + OpenStreetMap — datos abiertos de ciencia ciudadana, orientativos.
+              {t('GBIF (biodiversidad) + OpenStreetMap — datos abiertos de ciencia ciudadana, orientativos.')}
             </p>
           </Section>
         )}
 
         {/* ── 3. Topografía ── */}
         {datos.topo && (
-          <Section numero={sec.topo!} titulo="Topografía">
+          <Section numero={sec.topo!} titulo={t('Topografía')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label="Elev. mínima" value={`${datos.topo.elev_min.toFixed(0)} m`} sub="s.n.m." />
-              <StatBlock label="Elev. máxima" value={`${datos.topo.elev_max.toFixed(0)} m`} sub="s.n.m." />
-              <StatBlock label="Desnivel" value={`${datos.topo.desnivel.toFixed(1)} m`} sub="máx − mín" />
-              <StatBlock label="Pendiente general" value={`${datos.topo.pendiente_pct.toFixed(1)}%`} sub={`${datos.topo.pendiente_grados.toFixed(1)}° · de la punta más alta a la más baja`} />
+              <StatBlock label={t('Elev. mínima')} value={`${datos.topo.elev_min.toFixed(0)} m`} sub="s.n.m." />
+              <StatBlock label={t('Elev. máxima')} value={`${datos.topo.elev_max.toFixed(0)} m`} sub="s.n.m." />
+              <StatBlock label={t('Desnivel')} value={`${datos.topo.desnivel.toFixed(1)} m`} sub={t('máx − mín')} />
+              <StatBlock label={t('Pendiente general')} value={`${datos.topo.pendiente_pct.toFixed(1)}%`}
+                         sub={t('{grados}° · de la punta más alta a la más baja', { grados: datos.topo.pendiente_grados.toFixed(1) })} />
             </div>
             <div className="grid grid-cols-2 gap-3 mb-4">
-              <StatBlock label="Elev. media" value={`${datos.topo.elev_media.toFixed(0)} m`}
-                         sub={datos.topo.base === 'grilla_densa' ? 'de las celdas del predio' : 'de los puntos muestreados'} />
-              <StatBlock label="Escurrimiento" value={datos.topo.orientacion} sub={`fluye hacia el ${datos.topo.orientacion}`} />
+              <StatBlock label={t('Elev. media')} value={`${datos.topo.elev_media.toFixed(0)} m`}
+                         sub={datos.topo.base === 'grilla_densa' ? t('de las celdas del predio') : t('de los puntos muestreados')} />
+              <StatBlock label={t('Escurrimiento')} value={datos.topo.orientacion}
+                         sub={t('fluye hacia el {rumbo}', { rumbo: datos.topo.orientacion })} />
             </div>
             {/* De qué está hablando la tabla de arriba. Un informe que dice
                 «Elev. máxima 391 m» sin decir que salió de diecisiete puntos es
@@ -1195,26 +1477,26 @@ export function InformeView({ datos, compartido = false }: Props) {
                 a 30,8 %. */}
             {datos.topo.base === 'grilla_densa' ? (
               <p className="text-xs text-ink-700/60 mb-4">
-                Medido sobre {formatearNumero(datos.topo.celdas_densas ?? 0)} celdas del
-                modelo de elevación que caen adentro del perímetro —el mismo relieve con el que se
-                trazan las curvas de nivel—.
+                {t('Medido sobre {celdas} celdas del modelo de elevación que caen adentro del perímetro —el mismo relieve con el que se trazan las curvas de nivel—.', {
+                  celdas: formatearNumero(datos.topo.celdas_densas ?? 0),
+                })}
               </p>
             ) : (
               <p className="text-xs text-ink-700/60 mb-4">
-                <strong>Medido sobre una muestra</strong> de {datos.topo.muestra_n ?? '—'} puntos
-                —los mojones, el centro y una grilla interior—, y no sobre el relieve completo: un
-                pico o una vaguada que caiga entre dos puntos no entra en estas cifras, y la
-                pendiente general se calcula entre los dos extremos de esa muestra.
+                {tr('*Medido sobre una muestra* de {puntos} puntos —los mojones, el centro y una grilla interior—, y no sobre el relieve completo: un pico o una vaguada que caiga entre dos puntos no entra en estas cifras, y la pendiente general se calcula entre los dos extremos de esa muestra.', {
+                  puntos: datos.topo.muestra_n ?? '—',
+                }, (txt) => <strong>{txt}</strong>)}
               </p>
             )}
             <Table
-              head={['Mojón', 'Elevación (m s.n.m.)']}
+              head={[t('Mojón'), t('Elevación (m s.n.m.)')]}
               rows={datos.topo.puntos.map(p => [p.etiqueta ?? '', `${p.elevation.toFixed(0)} m`])}
               colAlign={['left', 'right']}
             />
             <p className="text-xs text-ink-700/50 mt-2 italic">
-              Fuente: {datos.topo.fuente}. Resolución {datos.topo.resolucion}.
-              Datos de 2000 — orientativos. No apto para diseño de obras sin relevamiento GPS.
+              {t('Fuente: {fuente}.', { fuente: datos.topo.fuente })}{' '}
+              {t('Resolución {resolucion}.', { resolucion: datos.topo.resolucion })}{' '}
+              {t('Datos de 2000 — orientativos. No apto para diseño de obras sin relevamiento GPS.')}
             </p>
           </Section>
         )}
@@ -1223,26 +1505,27 @@ export function InformeView({ datos, compartido = false }: Props) {
         {datos.captacion?.resultado && (
           <Section
             numero={sec.captacion!}
-            titulo="Captación de agua de lluvia"
+            titulo={t('Captación de agua de lluvia')}
           >
             {/* Consumo total */}
             <div className="grid grid-cols-2 gap-3 mb-4">
               <StatBlock
-                label="Consumo total"
+                label={t('Consumo total')}
                 value={`${datos.captacion.resultado.consumo_total_litros_dia.toFixed(0)} L/día`}
                 sub={`${datos.captacion.resultado.consumo_anual_m3.toFixed(1)} m³/año`}
               />
               <StatBlock
-                label="Categorías"
+                label={t('Categorías')}
                 value={`${datos.captacion.consumoCategorias.length}`}
-                sub="tipos de uso registrados"
+                sub={t('tipos de uso registrados')}
               />
             </div>
 
-            {/* Categorías de consumo */}
-            <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">Consumo por categoría</p>
+            {/* Categorías de consumo. El nombre de cada una sale de
+                `lib/categorias.ts`, que todavía no está traducido. */}
+            <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">{t('Consumo por categoría')}</p>
             <Table
-              head={['Categoría', 'Cantidad', 'L/día', 'Anual (m³)']}
+              head={[t('Categoría'), t('Cantidad'), 'L/día', t('Anual (m³)')]}
               rows={datos.captacion.consumoCategorias.map(c => [
                 c.nombre,
                 `${c.cantidad} ${c.tipo === 'domestico' ? 'p' : c.tipo === 'huerta' || c.tipo === 'cultivo_extensivo' ? (c.tipo === 'huerta' ? 'm²' : 'ha') : 'anim.'}`,
@@ -1253,9 +1536,9 @@ export function InformeView({ datos, compartido = false }: Props) {
             />
 
             {/* Superficies */}
-            <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Superficies de captación</p>
+            <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Superficies de captación')}</p>
             <Table
-              head={['Nombre', 'Tipo', 'Área (m²)', 'Coef.', 'Anual (m³)']}
+              head={[t('Nombre'), t('Tipo'), 'Área (m²)', t('Coef.'), t('Anual (m³)')]}
               rows={datos.captacion.resultado.captacion_por_superficie.map(s => {
                 const sup = datos.captacion!.superficies.find(x => x.id === s.id);
                 return [
@@ -1271,54 +1554,56 @@ export function InformeView({ datos, compartido = false }: Props) {
 
             {/* Resultados anuales */}
             <div className="grid grid-cols-4 gap-3 mt-4 mb-4">
-              <StatBlock label="Captación anual" value={`${datos.captacion.resultado.captacion_anual_m3.toFixed(1)} m³`} sub={`${formatearNumero(datos.captacion.resultado.captacion_anual_litros)} L`} />
-              <StatBlock label="Consumo anual" value={`${datos.captacion.resultado.consumo_anual_m3.toFixed(1)} m³`} sub="estimado" />
-              <StatBlock label="Balance anual" value={`${datos.captacion.resultado.balance_anual_m3 > 0 ? '+' : ''}${datos.captacion.resultado.balance_anual_m3.toFixed(1)} m³`} sub={`${datos.captacion.resultado.meses_deficit} ${datos.captacion.resultado.meses_deficit === 1 ? 'mes' : 'meses'} con déficit`} />
+              <StatBlock label={t('Captación anual')} value={`${datos.captacion.resultado.captacion_anual_m3.toFixed(1)} m³`} sub={`${formatearNumero(datos.captacion.resultado.captacion_anual_litros)} L`} />
+              <StatBlock label={t('Consumo anual')} value={`${datos.captacion.resultado.consumo_anual_m3.toFixed(1)} m³`} sub={t('estimado')} />
+              <StatBlock label={t('Balance anual')} value={`${datos.captacion.resultado.balance_anual_m3 > 0 ? '+' : ''}${datos.captacion.resultado.balance_anual_m3.toFixed(1)} m³`}
+                         sub={datos.captacion.resultado.meses_deficit === 1
+                           ? t('1 mes con déficit')
+                           : t('{meses} meses con déficit', { meses: datos.captacion.resultado.meses_deficit })} />
               {/* Con el año cerrado esto es un tanque. Sin cerrar es el faltante
                   del año, y sale con otro rótulo: un proyecto guardado antes del
                   09/10/2026 no trae `tanque_cierra`, así que se deduce del balance. */}
               {(datos.captacion.resultado.tanque_cierra ?? datos.captacion.resultado.balance_anual_m3 >= 0)
-                ? <StatBlock label="Tanque recomendado" value={`${datos.captacion.resultado.tanque_recomendado_m3.toFixed(1)} m³`} sub={`${formatearNumero(Math.round(datos.captacion.resultado.tanque_recomendado_m3 * 1000))} L`} />
-                : <StatBlock label="Lo que falta en el año" value={`${datos.captacion.resultado.tanque_recomendado_m3.toFixed(1)} m³`} sub="no es un tanque" />}
+                ? <StatBlock label={t('Tanque recomendado')} value={`${datos.captacion.resultado.tanque_recomendado_m3.toFixed(1)} m³`} sub={`${formatearNumero(Math.round(datos.captacion.resultado.tanque_recomendado_m3 * 1000))} L`} />
+                : <StatBlock label={t('Lo que falta en el año')} value={`${datos.captacion.resultado.tanque_recomendado_m3.toFixed(1)} m³`} sub={t('no es un tanque')} />}
             </div>
 
             {!(datos.captacion.resultado.tanque_cierra ?? datos.captacion.resultado.balance_anual_m3 >= 0) && (
               <p className="text-xs text-ink-700/70 leading-relaxed mb-4">
-                El año no cierra: entra menos agua de la que sale, así que la curva
-                de masa con la que se dimensiona una cisterna nunca vuelve a
-                llenarse y lo de arriba no es un tanque sino el faltante del año.
-                Con {datos.captacion.resultado.captacion_anual_m3.toFixed(1)} m³ de
-                captación anual, un depósito más grande que eso no se llena nunca.
-                {datos.captacion.resultado.techo_necesario_m2 != null && <> Para que
-                cierre con el consumo declarado harían falta unos{' '}
-                <b>{formatearNumero(datos.captacion.resultado.techo_necesario_m2)} m²</b>{' '}
-                de superficie captante con los mismos coeficientes; si no, hay que
-                bajar el consumo o traer agua de otra fuente.</>}
+                {t('El año no cierra: entra menos agua de la que sale, así que la curva de masa con la que se dimensiona una cisterna nunca vuelve a llenarse y lo de arriba no es un tanque sino el faltante del año.')}{' '}
+                {t('Con {captacion} m³ de captación anual, un depósito más grande que eso no se llena nunca.', {
+                  captacion: datos.captacion.resultado.captacion_anual_m3.toFixed(1),
+                })}
+                {datos.captacion.resultado.techo_necesario_m2 != null && <>{' '}
+                  {tr('Para que cierre con el consumo declarado harían falta unos *{techo} m²* de superficie captante con los mismos coeficientes; si no, hay que bajar el consumo o traer agua de otra fuente.', {
+                    techo: formatearNumero(datos.captacion.resultado.techo_necesario_m2),
+                  })}
+                </>}
               </p>
             )}
 
             {/* Balance estacional */}
-            <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">Balance estacional</p>
+            <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">{t('Balance estacional')}</p>
             <Table
-              head={['Temporada', 'Meses', 'Captación (m³)', 'Consumo (m³)', 'Balance (m³)']}
-              rows={datos.captacion.resultado.balance_trimestral.map(t => [
-                t.nombre,
-                t.meses_label,
-                t.captacion_m3.toFixed(1),
-                t.consumo_m3.toFixed(1),
-                `${t.balance_m3 > 0 ? '+' : ''}${t.balance_m3.toFixed(1)}`,
+              head={[t('Temporada'), t('Meses'), t('Captación (m³)'), t('Consumo (m³)'), t('Balance (m³)')]}
+              rows={datos.captacion.resultado.balance_trimestral.map(tri => [
+                t(tri.nombre),
+                tri.meses_label,
+                tri.captacion_m3.toFixed(1),
+                tri.consumo_m3.toFixed(1),
+                `${tri.balance_m3 > 0 ? '+' : ''}${tri.balance_m3.toFixed(1)}`,
               ])}
               colAlign={['left', 'left', 'right', 'right', 'right']}
             />
 
             {/* Tabla mensual */}
-            <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">Detalle mensual</p>
+            <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Detalle mensual')}</p>
             <Table
-              head={['Mes', 'Captación (m³)', 'Consumo (m³)', 'Balance (m³)']}
+              head={[t('Mes'), t('Captación (m³)'), t('Consumo (m³)'), t('Balance (m³)')]}
               rows={MESES.map((mes, i) => {
                 const b = datos.captacion!.resultado!.balance_mensual_m3[i] ?? 0;
                 return [
-                  mes,
+                  t(mes),
                   (datos.captacion!.resultado!.captacion_mensual_m3[i] ?? 0).toFixed(1),
                   (datos.captacion!.resultado!.consumo_mensual_m3[i] ?? 0).toFixed(1),
                   `${b > 0 ? '+' : ''}${b.toFixed(1)}`,
@@ -1333,7 +1618,7 @@ export function InformeView({ datos, compartido = false }: Props) {
         {datos.suelo && (
           <Section
             numero={sec.suelo!}
-            titulo="Análisis de suelo"
+            titulo={t('Análisis de suelo')}
           >
             {/* El aviso de turba va antes de cualquier número: el informe se
                 imprime y se discute sin nosotros al lado, y "no drenar" no puede
@@ -1341,7 +1626,7 @@ export function InformeView({ datos, compartido = false }: Props) {
             {datos.suelo.organico && (
               <div className="mb-4 border-l-4 border-clay-700 bg-clay-100 px-3 py-2">
                 <p className="text-[11px] font-semibold text-clay-700 uppercase tracking-wide">
-                  {datos.suelo.organico.nivel === 'turba' ? 'Turba: no drenar' : 'Suelo orgánico'}
+                  {datos.suelo.organico.nivel === 'turba' ? t('Turba: no drenar') : t('Suelo orgánico')}
                 </p>
                 <p className="text-xs text-ink-900 leading-relaxed mt-0.5">{datos.suelo.organico.cautela}</p>
                 <p className="text-[10px] text-ink-700/70 leading-relaxed mt-1">{datos.suelo.organico.detalle}</p>
@@ -1353,7 +1638,7 @@ export function InformeView({ datos, compartido = false }: Props) {
             {datos.suelo.expansivo && (
               <div className="mb-4 border-l-4 border-clay-700 bg-clay-100 px-3 py-2">
                 <p className="text-[11px] font-semibold text-clay-700 uppercase tracking-wide">
-                  {datos.suelo.expansivo.nivel === 'medido' ? 'Suelo expansivo' : 'Puede ser suelo expansivo'}
+                  {datos.suelo.expansivo.nivel === 'medido' ? t('Suelo expansivo') : t('Puede ser suelo expansivo')}
                 </p>
                 <p className="text-xs text-ink-900 leading-relaxed mt-0.5">{datos.suelo.expansivo.cautela}</p>
                 <p className="text-[10px] text-ink-700/70 leading-relaxed mt-1">{datos.suelo.expansivo.detalle}</p>
@@ -1361,21 +1646,21 @@ export function InformeView({ datos, compartido = false }: Props) {
               </div>
             )}
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label="pH (0–5 cm)" value={String(datos.suelo.ph)} sub={datos.suelo.interp.ph.clase} />
-              <StatBlock label="C. orgánico" value={`${datos.suelo.carbono_org} g/kg`} sub={datos.suelo.interp.carbono.clase} />
-              <StatBlock label="Textura" value={datos.suelo.interp.textura.clase} sub={`${datos.suelo.arcilla}% arc · ${datos.suelo.arena}% are`} />
-              <StatBlock label="Fertilidad" value={datos.suelo.interp.fertilidad.clase} sub="estimada" />
+              <StatBlock label={t('pH (0–5 cm)')} value={String(datos.suelo.ph)} sub={t(datos.suelo.interp.ph.clase)} />
+              <StatBlock label={t('C. orgánico')} value={`${datos.suelo.carbono_org} g/kg`} sub={t(datos.suelo.interp.carbono.clase)} />
+              <StatBlock label={t('Textura')} value={t(datos.suelo.interp.textura.clase)} sub={t('{arcilla}% arc · {arena}% are', { arcilla: datos.suelo.arcilla, arena: datos.suelo.arena })} />
+              <StatBlock label={t('Fertilidad')} value={t(datos.suelo.interp.fertilidad.clase)} sub={t('estimada')} />
             </div>
             <Table
-              head={['Propiedad', 'Valor', 'Detalle']}
+              head={[t('Propiedad'), t('Valor'), t('Detalle')]}
               rows={[
-                ['pH (0–5 cm)',       String(datos.suelo.ph),                         datos.suelo.interp.ph.descripcion],
-                ['C. orgánico (SOC)', `${datos.suelo.carbono_org} g/kg`,              datos.suelo.interp.carbono.descripcion],
-                ['Arcilla',          `${datos.suelo.arcilla}%`,                       '% vol. 0–5 cm'],
-                ['Limo',             `${datos.suelo.limo}%`,                          '% vol. 0–5 cm'],
-                ['Arena',            `${datos.suelo.arena}%`,                         '% vol. 0–5 cm'],
-                ['Dens. aparente',   `${datos.suelo.densidad_ap} kg/dm³`,             '0–5 cm'],
-                ['Nitrógeno total',  `${datos.suelo.nitrogeno} g/kg`,                 '0–5 cm'],
+                [t('pH (0–5 cm)'),       String(datos.suelo.ph),                      t(datos.suelo.interp.ph.descripcion)],
+                [t('C. orgánico (SOC)'), `${datos.suelo.carbono_org} g/kg`,           t(datos.suelo.interp.carbono.descripcion)],
+                [t('Arcilla'),          `${datos.suelo.arcilla}%`,                    t('% vol. 0–5 cm')],
+                [t('Limo'),             `${datos.suelo.limo}%`,                       t('% vol. 0–5 cm')],
+                [t('Arena'),            `${datos.suelo.arena}%`,                      t('% vol. 0–5 cm')],
+                [t('Dens. aparente'),   `${datos.suelo.densidad_ap} kg/dm³`,          '0–5 cm'],
+                [t('Nitrógeno total'),  `${datos.suelo.nitrogeno} g/kg`,              '0–5 cm'],
               ]}
               colAlign={['left', 'right', 'left']}
             />
@@ -1384,17 +1669,18 @@ export function InformeView({ datos, compartido = false }: Props) {
             {datos.suelo.agua_util && datos.suelo.grupo_hidro && (
               <>
                 <div className="grid grid-cols-4 gap-3 mt-4 mb-3">
-                  <StatBlock label="Agua útil 0–100 cm" value={`${datos.suelo.agua_util.total_mm_100} mm`} sub={datos.suelo.agua_util.clase} />
-                  <StatBlock label="Agua útil 0–200 cm" value={`${datos.suelo.agua_util.total_mm_200} mm`} sub="perfil total" />
-                  <StatBlock label="Grupo hidrológico" value={datos.suelo.grupo_hidro.grupo} sub={`Infiltr. ${datos.suelo.grupo_hidro.infiltracion.toLowerCase()}`} />
-                  <StatBlock label="CN referencia" value={String(datos.suelo.grupo_hidro.cn_pastura)} sub="pastura buena" />
+                  <StatBlock label={t('Agua útil 0–100 cm')} value={`${datos.suelo.agua_util.total_mm_100} mm`} sub={t(datos.suelo.agua_util.clase)} />
+                  <StatBlock label={t('Agua útil 0–200 cm')} value={`${datos.suelo.agua_util.total_mm_200} mm`} sub={t('perfil total')} />
+                  <StatBlock label={t('Grupo hidrológico')} value={datos.suelo.grupo_hidro.grupo}
+                             sub={t('Infiltr. {clase}', { clase: t(datos.suelo.grupo_hidro.infiltracion).toLowerCase() })} />
+                  <StatBlock label={t('CN referencia')} value={String(datos.suelo.grupo_hidro.cn_pastura)} sub={t('pastura buena')} />
                 </div>
                 {datos.suelo.perfil && datos.suelo.perfil.length > 0 && (
                   <Table
-                    head={['Profundidad', 'Textura', 'Arc/Are %', 'Agua útil', 'Ksat mm/h']}
+                    head={[t('Profundidad'), t('Textura'), 'Arc/Are %', t('Agua útil'), 'Ksat mm/h']}
                     rows={datos.suelo.perfil.map(c => [
                       c.label,
-                      c.clase_textura,
+                      t(c.clase_textura),
                       `${c.arcilla}/${c.arena}`,
                       `${c.awc_mm} mm`,
                       String(c.ksat),
@@ -1410,31 +1696,33 @@ export function InformeView({ datos, compartido = false }: Props) {
                 explicación. */}
             {datos.suelo.roca && (
               <div className="mt-3 space-y-2">
-                <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">La roca de abajo</p>
+                <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">{t('La roca de abajo')}</p>
                 <div className="grid grid-cols-3 gap-2">
                   <StatBlock
-                    label="Unidad geológica"
+                    label={t('Unidad geológica')}
                     value={datos.suelo.roca.unidad}
-                    sub={datos.suelo.roca.edad.periodo ?? 'período no declarado'}
+                    sub={datos.suelo.roca.edad.periodo ?? t('período no declarado')}
                   />
                   <StatBlock
-                    label="Edad"
+                    label={t('Edad')}
                     value={datos.suelo.roca.edad.desde_ma != null && datos.suelo.roca.edad.hasta_ma != null
                       ? `${Math.round(datos.suelo.roca.edad.desde_ma)}–${Math.round(datos.suelo.roca.edad.hasta_ma)} Ma`
-                      : 's/d'}
-                    sub="millones de años"
+                      : t('s/d')}
+                    sub={t('millones de años')}
                   />
                   <StatBlock
-                    label="Detalle del mapa"
+                    label={t('Detalle del mapa')}
                     value={datos.suelo.roca.mapa.poligono_km2 != null
                       ? `~${ladoEquivalenteKm(datos.suelo.roca.mapa.poligono_km2)} km`
-                      : 's/d'}
-                    sub="lado del polígono medio"
+                      : t('s/d')}
+                    sub={t('lado del polígono medio')}
                   />
                 </div>
                 {datos.suelo.roca.litologias.length > 0 && (
                   <p className="text-xs text-ink-700/70">
-                    Litologías declaradas: {datos.suelo.roca.litologias.join(', ')}.
+                    {t('Litologías declaradas: {litologias}.', {
+                      litologias: datos.suelo.roca.litologias.join(', '),
+                    })}
                   </p>
                 )}
                 {datos.suelo.roca.familia && (
@@ -1451,16 +1739,22 @@ export function InformeView({ datos, compartido = false }: Props) {
                   </>
                 )}
                 <p className="text-xs text-ink-700/70 leading-relaxed">
-                  {ROTULO_CONFIANZA[confianzaDelMapa(datos.suelo.roca.mapa.poligono_km2)]}
-                  {datos.suelo.roca.mapa.poligono_km2 != null &&
-                    ` En este mapa el polígono promedio cubre ${formatearNumero(datos.suelo.roca.mapa.poligono_km2)} km².`}
+                  {t(ROTULO_CONFIANZA[confianzaDelMapa(datos.suelo.roca.mapa.poligono_km2)])}
+                  {datos.suelo.roca.mapa.poligono_km2 != null && ' '
+                    + t('En este mapa el polígono promedio cubre {km2} km².', {
+                      km2: formatearNumero(datos.suelo.roca.mapa.poligono_km2),
+                    })}
                 </p>
                 <p className="text-xs text-ink-700/70 leading-relaxed">
-                  {ROCA_NO_ES_MATERIAL_PARENTAL}
+                  {t(ROCA_NO_ES_MATERIAL_PARENTAL)}
                 </p>
                 <p className="text-[10px] text-ink-700/50 leading-relaxed italic">
-                  {datos.suelo.roca.mapa.nombre} · {datos.suelo.roca.mapa.cita} — vía{' '}
-                  {FUENTE_MACROSTRAT.label}, {FUENTE_MACROSTRAT.licencia}.
+                  {t('{nombre} · {cita} — vía {fuente}, {licencia}.', {
+                    nombre: datos.suelo.roca.mapa.nombre,
+                    cita: datos.suelo.roca.mapa.cita,
+                    fuente: FUENTE_MACROSTRAT.label,
+                    licencia: FUENTE_MACROSTRAT.licencia,
+                  })}
                 </p>
               </div>
             )}
@@ -1471,38 +1765,50 @@ export function InformeView({ datos, compartido = false }: Props) {
             {porQue && (
               <div className="mt-3 space-y-2">
                 <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-                  Por qué este suelo es así
+                  {t('Por qué este suelo es así')}
                 </p>
                 <p className="text-xs text-ink-700/80 leading-relaxed">
-                  Un suelo es el resultado de cinco factores: clima, organismos, relieve, material
-                  parental y tiempo (Jenny, 1941). De los cinco, este informe conoce bien uno —el
-                  clima del punto, medido mes por mes—, así que lo que sigue no explica: predice
-                  qué suelo haría este clima y lo compara con el medido. Donde no coinciden, manda
-                  el material parental, la edad de la superficie o la posición en la ladera, y eso
-                  se dice en vez de inventar una causa.
+                  {t('Un suelo es el resultado de cinco factores: clima, organismos, relieve, material parental y tiempo (Jenny, 1941).')}{' '}
+                  {t('De los cinco, este informe conoce bien uno —el clima del punto, medido mes por mes—, así que lo que sigue no explica: predice qué suelo haría este clima y lo compara con el medido.')}{' '}
+                  {t('Donde no coinciden, manda el material parental, la edad de la superficie o la posición en la ladera, y eso se dice en vez de inventar una causa.')}
                 </p>
                 <div className="grid grid-cols-3 gap-2">
-                  <StatBlock label="Balance P/ETP" value={porQue.aridez.valor.toFixed(2).replace('.', ',')} sub={ROTULO_HUMEDAD[porQue.humedad]} />
-                  <StatBlock label="Media anual" value={`${porQue.tmedia_c.toFixed(1).replace('.', ',')} °C`} sub={ROTULO_TERMICO[porQue.termico]} />
-                  <StatBlock label="Meteorización" value={ROTULO_INTENSIDAD[porQue.intensidad].replace('Meteorización ', '')} sub={porQue.koppen ? `Köppen ${porQue.koppen}` : 'del clima del punto'} />
+                  <StatBlock label={t('Balance P/ETP')} value={porQue.aridez.valor.toFixed(2).replace('.', ',')} sub={t(ROTULO_HUMEDAD[porQue.humedad])} />
+                  <StatBlock label={t('Media anual')} value={`${porQue.tmedia_c.toFixed(1).replace('.', ',')} °C`} sub={t(ROTULO_TERMICO[porQue.termico])} />
+                  {/* El rótulo de al lado ya dice «Meteorización», así que acá va
+                      el adjetivo solo. Sacarle una palabra al rótulo traducido
+                      —`replace('Meteorización ', '')`, que es lo que había— es
+                      la misma falla que bajarle la mayúscula: en portugués no
+                      encuentra qué recortar y queda la frase entera. La tabla
+                      corta vive en la lib, declarada, y un test la ata a la
+                      larga para que no se puedan desincronizar. */}
+                  <StatBlock label={t('Meteorización')} value={t(INTENSIDAD_SOLA[porQue.intensidad])}
+                             sub={porQue.koppen ? `Köppen ${porQue.koppen}` : t('del clima del punto')} />
                 </div>
 
                 {porQue.lecturas.map((l, i) => (
                   <div key={i} className="border-l-2 border-bone-200 pl-2.5">
+                    {/* El título, el porqué, lo esperado, lo medido y quién
+                        manda los escribe `lib/sueloPorQue.ts` con los números
+                        adentro y salen en castellano: la misma deuda declarada
+                        que en `SuelosPanel`, y le toca a esa lib. */}
                     <p className="text-xs font-semibold text-ink-800">{l.titulo}</p>
                     <p className="text-xs text-ink-700/80 leading-relaxed mt-0.5">{l.porque}</p>
                     <p className="text-xs text-ink-700/70 leading-relaxed mt-1">
-                      <span className="font-medium text-ink-700">Este clima haría:</span> {l.esperado}{' '}
-                      <span className="font-medium text-ink-700">El predio mide:</span> {l.medido}
+                      {tr('*Este clima haría:* {esperado} *El predio mide:* {medido}', {
+                        esperado: l.esperado, medido: l.medido,
+                      }, (txt) => <span className="font-medium text-ink-700">{txt}</span>)}
                     </p>
                     {l.acuerdo === 'discrepa' && l.quienManda && (
                       <p className="text-xs text-clay-700 leading-relaxed mt-1">
-                        No coinciden, y ahí está lo interesante: {l.quienManda}
+                        {t('No coinciden, y ahí está lo interesante: {quienManda}', {
+                          quienManda: l.quienManda,
+                        })}
                       </p>
                     )}
                     {l.acuerdo === 'sin_prediccion' && (
                       <p className="text-xs text-ink-700/60 mt-1">
-                        En este régimen el clima no permite predecir esta propiedad, así que no se predice.
+                        {t('En este régimen el clima no permite predecir esta propiedad, así que no se predice.')}
                       </p>
                     )}
                   </div>
@@ -1510,27 +1816,33 @@ export function InformeView({ datos, compartido = false }: Props) {
 
                 {porQue.bt && (
                   <p className="text-xs text-ink-700/80 leading-relaxed">
-                    <span className="font-semibold text-ink-800">La arcilla bajó.</span> La capa{' '}
-                    {porQue.bt.capa} tiene {porQue.bt.razon.toFixed(1).replace('.', ',')} veces la
-                    arcilla de la superficie: agua arrastrando arcilla hacia abajo durante mucho
-                    tiempo, que donde se deposita arma una capa más pesada y frena el agua y las
-                    raíces. Es una sospecha y no un diagnóstico — el criterio del horizonte
-                    argílico (USDA) pide 1,2× dentro de 30 cm verticales, sobre horizontes
-                    descriptos a campo, y acá se compara entre profundidades fijas y suavizadas.
+                    {tr('*La arcilla bajó.*', undefined,
+                        (txt) => <span className="font-semibold text-ink-800">{txt}</span>)}{' '}
+                    {t('La capa {capa} tiene {razon} veces la arcilla de la superficie: agua arrastrando arcilla hacia abajo durante mucho tiempo, que donde se deposita arma una capa más pesada y frena el agua y las raíces.', {
+                      capa: porQue.bt.capa,
+                      razon: porQue.bt.razon.toFixed(1).replace('.', ','),
+                    })}{' '}
+                    {t('Es una sospecha y no un diagnóstico — el criterio del horizonte argílico (USDA) pide 1,2× dentro de 30 cm verticales, sobre horizontes descriptos a campo, y acá se compara entre profundidades fijas y suavizadas.')}
                   </p>
                 )}
 
                 <div className="border-l-2 border-moss-200 pl-2.5">
                   <p className="text-xs font-semibold text-ink-800">
-                    La vida del suelo: {porQue.biologia.regimen.toLowerCase()}
+                    {t('La vida del suelo: {regimen}', {
+                      regimen: t(porQue.biologia.regimen).toLowerCase(),
+                    })}
                   </p>
                   {porQue.biologia.velocidad && (
                     <p className="text-xs text-ink-700/80 mt-0.5">
-                      A esta temperatura la materia orgánica se descompone{' '}
-                      {porQue.biologia.velocidad.min.toFixed(2).replace('.', ',')}× a{' '}
-                      {porQue.biologia.velocidad.max.toFixed(2).replace('.', ',')}× respecto de un
-                      sitio de 10 °C. La banda es ancha a propósito: el factor Q10 está entre 1,5 y
-                      2,5 según el sustrato y el sitio, y un solo número sería precisión falsa.
+                      {/* La oración es la del panel y por eso lleva la marca de
+                          énfasis adentro; acá no se resalta nada, así que el
+                          envoltorio no dibuja. Reusar la clave es lo que evita
+                          dos copias de la misma oración. */}
+                      {tr('A esta temperatura la materia orgánica se descompone *{min}× a {max}×* respecto de un sitio de 10 °C.', {
+                        min: porQue.biologia.velocidad.min.toFixed(2).replace('.', ','),
+                        max: porQue.biologia.velocidad.max.toFixed(2).replace('.', ','),
+                      }, (txt) => <>{txt}</>)}{' '}
+                      {t('La banda es ancha a propósito: el factor Q10 está entre 1,5 y 2,5 según el sustrato y el sitio, y un solo número sería precisión falsa.')}
                     </p>
                   )}
                   <p className="text-xs text-ink-700/80 leading-relaxed mt-1">{porQue.biologia.detalle}</p>
@@ -1540,37 +1852,39 @@ export function InformeView({ datos, compartido = false }: Props) {
                 {porQue.huella && (
                   <div className="border-l-2 border-moss-200 pl-2.5">
                     <p className="text-xs font-semibold text-ink-800">
-                      Este suelo lo construyó {porQue.huella.parecido === 'bosque' ? 'el monte'
-                        : porQue.huella.parecido === 'pastizal' ? 'el pasto'
-                        : porQue.huella.parecido === 'matorral' ? 'un matorral de raíz profunda'
-                        : 'algo que no es la vegetación de arriba'}
+                      {porQue.huella.parecido === 'bosque' ? t('Este suelo lo construyó el monte')
+                        : porQue.huella.parecido === 'pastizal' ? t('Este suelo lo construyó el pasto')
+                        : porQue.huella.parecido === 'matorral' ? t('Este suelo lo construyó un matorral de raíz profunda')
+                        : t('Este suelo lo construyó algo que no es la vegetación de arriba')}
                     </p>
                     <p className="text-xs text-ink-700/80 leading-relaxed mt-0.5">
-                      El {porQue.huella.fraccion_0_20_pct} % del carbono del primer metro está en los
-                      primeros 20 cm, sobre un stock de {porQue.huella.stock_t_ha_100} t/ha.{' '}
+                      {t('El {fraccion} % del carbono del primer metro está en los primeros 20 cm, sobre un stock de {stock} t/ha.', {
+                        fraccion: porQue.huella.fraccion_0_20_pct,
+                        stock: porQue.huella.stock_t_ha_100,
+                      })}{' '}
                       {porQue.huella.lectura}
                     </p>
                     <p className="text-xs text-ink-700/60 leading-relaxed mt-1">
-                      La referencia son 2.700 perfiles y no este predio: Jobbágy y Jackson (2000)
-                      midieron cerca del 50 % en bosques, 42 % en pastizales y 33 % en matorrales.
-                      La distribución dice quién puso el carbono, no qué especie había; un suelo
-                      arado durante décadas puede haber perdido la firma original.
+                      {t('La referencia son 2.700 perfiles y no este predio: Jobbágy y Jackson (2000) midieron cerca del 50 % en bosques, 42 % en pastizales y 33 % en matorrales.')}{' '}
+                      {t('La distribución dice quién puso el carbono, no qué especie había; un suelo arado durante décadas puede haber perdido la firma original.')}
                     </p>
                   </div>
                 )}
 
                 <p className="text-[10px] text-ink-700/50 leading-relaxed">
-                  Fuentes de esta sección: {FUENTES_POR_QUE.map(f => f.cita).join(' · ')}
+                  {t('Fuentes de esta sección: {citas}', {
+                    citas: FUENTES_POR_QUE.map(f => f.cita).join(' · '),
+                  })}
                 </p>
               </div>
             )}
 
             {datos.suelo.interp.recomendaciones.length > 0 && (
               <div className="mt-3 space-y-1">
-                <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">Recomendaciones</p>
+                <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">{t('Recomendaciones')}</p>
                 {datos.suelo.interp.recomendaciones.map((r: string, i: number) => (
                   <p key={i} className="text-xs text-ink-700/80 flex gap-1.5">
-                    <span className="text-moss-700 shrink-0">→</span>{r}
+                    <span className="text-moss-700 shrink-0">→</span>{t(r)}
                   </p>
                 ))}
               </div>
@@ -1583,8 +1897,11 @@ export function InformeView({ datos, compartido = false }: Props) {
               `fuente` existiera no la trae, y ahí vale el texto de entonces.
             */}
             <p className="text-xs text-ink-700/50 mt-2 italic">
-              Fuente: {datos.suelo.fuente ?? 'SoilGrids (ISRIC) · agua útil, Ksat y grupo hidrológico '
-                + 'por pedotransferencia Saxton-Rawls (2006)'}. No reemplaza un análisis de laboratorio.
+              {t('Fuente: {fuente}.', {
+                fuente: datos.suelo.fuente
+                  ?? t('SoilGrids (ISRIC) · agua útil, Ksat y grupo hidrológico por pedotransferencia Saxton-Rawls (2006)'),
+              })}{' '}
+              {t('No reemplaza un análisis de laboratorio.')}
             </p>
           </Section>
         )}
@@ -1592,103 +1909,119 @@ export function InformeView({ datos, compartido = false }: Props) {
         {/* ── Red de agua por tubería ── */}
         {/* ── Cobertura del suelo ── */}
         {datos.cobertura && (
-          <Section numero={sec.cobertura!} titulo="Cobertura del suelo (satelital)">
+          <Section numero={sec.cobertura!} titulo={t('Cobertura del suelo (satelital)')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label="Dominante" value={datos.cobertura.dominante} sub={`ESA WorldCover ${datos.cobertura.anio}`} />
-              <StatBlock label="Vegetación" value={`${datos.cobertura.veg_pct}%`} sub="cobertura vegetal" />
-              <StatBlock label="Arbolado" value={`${datos.cobertura.arbolado_pct}%`} sub="bosque/arbolado" />
-              <StatBlock label="Suelo desnudo" value={`${datos.cobertura.suelo_pct}%`} sub="ralo/expuesto" />
+              <StatBlock label={t('Dominante')} value={t(datos.cobertura.dominante)} sub={`ESA WorldCover ${datos.cobertura.anio}`} />
+              <StatBlock label={t('Vegetación')} value={`${datos.cobertura.veg_pct}%`} sub={t('cobertura vegetal')} />
+              <StatBlock label={t('Arbolado')} value={`${datos.cobertura.arbolado_pct}%`} sub={t('bosque/arbolado')} />
+              <StatBlock label={t('Suelo desnudo')} value={`${datos.cobertura.suelo_pct}%`} sub={t('ralo/expuesto')} />
             </div>
             <Table
-              head={['Clase de cobertura', '% del predio']}
-              rows={datos.cobertura.top.map(t => [t.nombre, `${t.pct} %`])}
+              head={[t('Clase de cobertura'), t('% del predio')]}
+              rows={datos.cobertura.top.map(cl => [t(cl.nombre), `${cl.pct} %`])}
               colAlign={['left', 'right']}
             />
             <p className="text-xs text-ink-700/50 mt-2 italic">
-              ESA WorldCover 10 m ({datos.cobertura.anio}) vía Microsoft Planetary Computer — clasificación satelital, orientativo.
+              {t('ESA WorldCover 10 m ({anio}) vía Microsoft Planetary Computer — clasificación satelital, orientativo.', {
+                anio: datos.cobertura.anio,
+              })}
             </p>
           </Section>
         )}
 
         {datos.redAgua && (
-          <Section numero={sec.redAgua!} titulo="Red de agua por tubería">
+          <Section numero={sec.redAgua!} titulo={t('Red de agua por tubería')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label="Presión en extremo" value={`${datos.redAgua.presion_final_mca} m.c.a.`} sub="dinámica residual" />
-              <StatBlock label="Presión mínima" value={`${datos.redAgua.presion_min_mca} m.c.a.`} sub="punto más exigido" />
-              <StatBlock label="Velocidad" value={`${datos.redAgua.velocidad_ms} m/s`} sub="en la tubería" />
-              <StatBlock label="Clase de caño" value={`PN ${datos.redAgua.pn_recomendado}`} sub="recomendada" />
+              <StatBlock label={t('Presión en extremo')} value={`${datos.redAgua.presion_final_mca} m.c.a.`} sub={t('dinámica residual')} />
+              <StatBlock label={t('Presión mínima')} value={`${datos.redAgua.presion_min_mca} m.c.a.`} sub={t('punto más exigido')} />
+              <StatBlock label={t('Velocidad')} value={`${datos.redAgua.velocidad_ms} m/s`} sub={t('en la tubería')} />
+              <StatBlock label={t('Clase de caño')} value={`PN ${datos.redAgua.pn_recomendado}`} sub={t('recomendada')} />
             </div>
+            {/* El nombre del camino, el material y el caudal los escribe
+                `lib/redAgua.ts` y salen en castellano: deuda declarada de esa
+                lib, igual que en el panel. */}
             <Table
-              head={['Parámetro', 'Valor']}
+              head={[t('Parámetro'), t('Valor')]}
               rows={[
-                ['Traza (camino)', datos.redAgua.camino],
-                ['Material', datos.redAgua.material],
-                ['Diámetro nominal', `DN ${datos.redAgua.diametro}`],
-                ['Caudal de diseño', datos.redAgua.caudal],
-                ['Longitud', `${datos.redAgua.longitud_m} m`],
-                ...(datos.redAgua.bomba_kw != null ? [['Bombeo requerido', `${datos.redAgua.bomba_kw} kW`]] : []),
+                [t('Traza (camino)'), datos.redAgua.camino],
+                [t('Material'), datos.redAgua.material],
+                [t('Diámetro nominal'), `DN ${datos.redAgua.diametro}`],
+                [t('Caudal de diseño'), datos.redAgua.caudal],
+                [t('Longitud'), `${datos.redAgua.longitud_m} m`],
+                ...(datos.redAgua.bomba_kw != null ? [[t('Bombeo requerido'), `${datos.redAgua.bomba_kw} kW`]] : []),
               ]}
               colAlign={['left', 'right']}
             />
             <p className="text-xs text-ink-700/50 mt-2 italic">
-              Pérdida de carga por Hazen-Williams · cotas de {datos.topo?.fuente ?? 'el modelo de elevación'}. Diseño preliminar.
+              {t('Pérdida de carga por Hazen-Williams · cotas de {fuente}.', {
+                fuente: datos.topo?.fuente ?? t('el modelo de elevación'),
+              })}{' '}
+              {t('Diseño preliminar.')}
             </p>
           </Section>
         )}
 
         {/* ── Simulación de represa ── */}
         {datos.represa && (
-          <Section numero={sec.represa!} titulo="Represa / reservorio — balance anual">
+          <Section numero={sec.represa!} titulo={t('Represa / reservorio — balance anual')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label="Confiabilidad" value={`${datos.represa.confiabilidad_pct}%`} sub={datos.represa.aguanta ? 'aguanta el año' : 'con déficit'} />
-              <StatBlock label="Capacidad" value={volumenM3(datos.represa.capacidad_m3)} sub={volumenEnLitros(datos.represa.capacidad_m3)} />
-              <StatBlock label="Cuenca de aporte" value={`${datos.represa.cuenca_ha} ha`} sub="escurrimiento" />
-              <StatBlock label="Demanda" value={`${datos.represa.demanda_m3_mes} m³`} sub="promedio por mes" />
+              <StatBlock label={t('Confiabilidad')} value={`${datos.represa.confiabilidad_pct}%`} sub={datos.represa.aguanta ? t('aguanta el año') : t('con déficit')} />
+              <StatBlock label={t('Capacidad')} value={volumenM3(datos.represa.capacidad_m3)} sub={volumenEnLitros(datos.represa.capacidad_m3)} />
+              <StatBlock label={t('Cuenca de aporte')} value={`${datos.represa.cuenca_ha} ha`} sub={t('escurrimiento')} />
+              <StatBlock label={t('Demanda')} value={`${datos.represa.demanda_m3_mes} m³`} sub={t('promedio por mes')} />
             </div>
             <Table
-              head={['Parámetro', 'Valor']}
+              head={[t('Parámetro'), t('Valor')]}
               rows={[
-                ['Aporte anual estimado', `${formatearNumero(datos.represa.aporte_anual_m3)} m³`],
-                ['Volumen mínimo (mes crítico)', `${formatearNumero(datos.represa.volumen_min_m3)} m³`],
-                ['Demanda anual', `${formatearNumero(datos.represa.demanda_m3_mes * 12)} m³`],
+                [t('Aporte anual estimado'), `${formatearNumero(datos.represa.aporte_anual_m3)} m³`],
+                [t('Volumen mínimo (mes crítico)'), `${formatearNumero(datos.represa.volumen_min_m3)} m³`],
+                [t('Demanda anual'), `${formatearNumero(datos.represa.demanda_m3_mes * 12)} m³`],
                 // El consumo del rodeo sale de la temperatura de cada mes, así que
                 // el mes de más calor pide bastante más que el promedio. Mostrar
                 // sólo el promedio escondía justo el mes que dimensiona la obra.
                 ...(datos.represa.demanda_m3_mes_max !== undefined && datos.represa.mes_demanda_max !== undefined
-                  ? [[`Demanda del mes de más calor (${MESES[datos.represa.mes_demanda_max] ?? ''})`,
+                  ? [[t('Demanda del mes de más calor ({mes})', {
+                        mes: t(MESES[datos.represa.mes_demanda_max] ?? ''),
+                      }),
                       `${formatearNumero(datos.represa.demanda_m3_mes_max)} m³`]] as Array<[string, string]>
                   : []),
               ]}
               colAlign={['left', 'right']}
             />
             <p className="text-xs text-ink-700/50 mt-2 italic">
-              Balance mensual SCS + evaporación (ETP) + infiltración − demanda, convergido a ciclo estable. Clima NASA POWER — orientativo.
+              {t('Balance mensual SCS + evaporación (ETP) + infiltración − demanda, convergido a ciclo estable.')}{' '}
+              {t('Clima NASA POWER — orientativo.')}
             </p>
           </Section>
         )}
 
         {/* ── Riego por sector ── */}
         {datos.riego && (
-          <Section numero={sec.riego!} titulo="Riego por sector">
+          <Section numero={sec.riego!} titulo={t('Riego por sector')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label="Necesidad pico" value={`${datos.riego.neto_pico_mm_dia} mm/d`} sub={`neto · ${datos.riego.mes_pico}`} />
-              <StatBlock label="Caudal continuo" value={`${datos.riego.caudal_continuo_ls} L/s`} sub="nodo de consumo (red)" />
-              <StatBlock label="Volumen anual" value={`${formatearNumero(datos.riego.volumen_anual_m3)} m³`} sub="bruto de riego" />
-              <StatBlock label="Turno de riego" value={`c/${datos.riego.intervalo_dias} d`} sub={`lámina ${datos.riego.lamina_neta_mm} mm`} />
+              <StatBlock label={t('Necesidad pico')} value={`${datos.riego.neto_pico_mm_dia} mm/d`}
+                         sub={t('neto · {mes}', { mes: t(datos.riego.mes_pico) })} />
+              <StatBlock label={t('Caudal continuo')} value={`${datos.riego.caudal_continuo_ls} L/s`} sub={t('nodo de consumo (red)')} />
+              <StatBlock label={t('Volumen anual')} value={`${formatearNumero(datos.riego.volumen_anual_m3)} m³`} sub={t('bruto de riego')} />
+              <StatBlock label={t('Turno de riego')} value={`c/${datos.riego.intervalo_dias} d`}
+                         sub={t('lámina {mm} mm', { mm: datos.riego.lamina_neta_mm })} />
             </div>
+            {/* El cultivo y el sistema de riego los nombra `lib/riego.ts` y
+                salen en castellano: deuda declarada de esa lib. */}
             <Table
-              head={['Parámetro', 'Valor']}
+              head={[t('Parámetro'), t('Valor')]}
               rows={[
-                ['Cultivo', datos.riego.cultivo],
-                ['Sistema de riego', datos.riego.sistema],
-                ['Superficie del sector', `${datos.riego.area_ha} ha`],
-                ['Mes de mayor demanda', datos.riego.mes_pico],
-                ['Lámina neta por turno', `${datos.riego.lamina_neta_mm} mm`],
+                [t('Cultivo'), datos.riego.cultivo],
+                [t('Sistema de riego'), datos.riego.sistema],
+                [t('Superficie del sector'), `${datos.riego.area_ha} ha`],
+                [t('Mes de mayor demanda'), t(datos.riego.mes_pico)],
+                [t('Lámina neta por turno'), `${datos.riego.lamina_neta_mm} mm`],
               ]}
               colAlign={['left', 'right']}
             />
             <p className="text-xs text-ink-700/50 mt-2 italic">
-              FAO-56 · ETc = ETo·Kc, precipitación efectiva y lámina según agua útil del suelo. El caudal continuo dimensiona el consumo en la red de agua — orientativo.
+              {t('FAO-56 · ETc = ETo·Kc, precipitación efectiva y lámina según agua útil del suelo.')}{' '}
+              {t('El caudal continuo dimensiona el consumo en la red de agua — orientativo.')}
             </p>
           </Section>
         )}
@@ -1697,10 +2030,13 @@ export function InformeView({ datos, compartido = false }: Props) {
         {datos.zonas && datos.zonas.length > 0 && (
           <Section
             numero={sec.zonas!}
-            titulo="Zonificación predial"
+            titulo={t('Zonificación predial')}
           >
+            {/* El nombre y las notas de cada zona los escribió el usuario, así
+                que viajan tal cual. La categoría sale de `lib/zonificacion.ts`,
+                todavía sin traducir: deuda declarada de esa lib. */}
             <Table
-              head={['Zona', 'Categoría', 'Área (ha)', 'Área (m²)', 'Notas']}
+              head={[t('Zona'), t('Categoría'), t('Área (ha)'), t('Área (m²)'), t('Notas')]}
               rows={datos.zonas.map(z => [
                 z.nombre,
                 CATEGORIAS_ZONA[z.categoria].label,
@@ -1718,9 +2054,9 @@ export function InformeView({ datos, compartido = false }: Props) {
               });
               return (
                 <div className="mt-3">
-                  <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">Resumen por categoría</p>
+                  <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">{t('Resumen por categoría')}</p>
                   <Table
-                    head={['Categoría', 'Área (ha)', '% del total']}
+                    head={[t('Categoría'), t('Área (ha)'), t('% del total')]}
                     rows={Object.entries(porCategoria).map(([cat, area]) => [
                       CATEGORIAS_ZONA[cat as keyof typeof CATEGORIAS_ZONA]?.label ?? cat,
                       numeroConDecimales(area / 10000, 2),
@@ -1736,28 +2072,33 @@ export function InformeView({ datos, compartido = false }: Props) {
 
         {/* ── Carbono ── */}
         {datos.carbono && (
-          <Section numero={sec.carbono!} titulo="Carbono">
+          <Section numero={sec.carbono!} titulo={t('Carbono')}>
             <div className="grid grid-cols-3 gap-4 mb-3">
               {datos.carbono.stock_suelo_tCO2e != null && (
-                <StatBlock label="Stock en suelo" value={`${formatearNumero(Math.round(datos.carbono.stock_suelo_tCO2e))} t`} sub="CO₂e (0–30 cm)" />
+                <StatBlock label={t('Stock en suelo')} value={`${formatearNumero(Math.round(datos.carbono.stock_suelo_tCO2e))} t`} sub={t('CO₂e (0–30 cm)')} />
               )}
-              <StatBlock label="Captura potencial" value={`${datos.carbono.captura_anual_tCO2e.toFixed(1)} t/año`} sub="CO₂e" />
-              <StatBlock label="En 10 años" value={`${formatearNumero(Math.round(datos.carbono.captura_10anios_tCO2e))} t`} sub="CO₂e" />
+              <StatBlock label={t('Captura potencial')} value={`${datos.carbono.captura_anual_tCO2e.toFixed(1)} t/año`} sub="CO₂e" />
+              <StatBlock label={t('En 10 años')} value={`${formatearNumero(Math.round(datos.carbono.captura_10anios_tCO2e))} t`} sub="CO₂e" />
             </div>
             {datos.carbono.practicas.length > 0 && (
               <p className="text-sm text-ink-700/80">
-                <span className="font-semibold">Prácticas consideradas:</span> {datos.carbono.practicas.join(', ')}.
+                {/* El nombre de cada práctica sale de `lib/carbono.ts`, todavía
+                    sin traducir: deuda declarada de esa lib. */}
+                {tr('*Prácticas consideradas:* {practicas}.', {
+                  practicas: datos.carbono.practicas.join(', '),
+                }, (txt) => <span className="font-semibold">{txt}</span>)}
               </p>
             )}
-            <p className="text-xs text-ink-700/50 mt-2">Estimación orientativa con coeficientes medios de literatura; para créditos de carbono se requiere muestreo y metodología certificada.</p>
+            <p className="text-xs text-ink-700/50 mt-2">{t('Estimación orientativa con coeficientes medios de literatura; para créditos de carbono se requiere muestreo y metodología certificada.')}</p>
           </Section>
         )}
 
         {/* ── Presupuesto y retorno ── */}
         {datos.economia && (
-          <Section numero={sec.economia!} titulo="Presupuesto y retorno">
+          <Section numero={sec.economia!} titulo={t('Presupuesto y retorno')}>
+            {/* El concepto y la unidad de cada rubro los escribió el usuario. */}
             <Table
-              head={['Concepto', 'Cantidad', 'Precio', 'Subtotal']}
+              head={[t('Concepto'), t('Cantidad'), t('Precio'), t('Subtotal')]}
               rows={datos.economia.rubros.map(r => [
                 r.concepto || '—',
                 `${formatearNumero(r.cantidad)} ${r.unidad}`,
@@ -1767,15 +2108,15 @@ export function InformeView({ datos, compartido = false }: Props) {
               colAlign={['left', 'right', 'right', 'right']}
             />
             <div className="grid grid-cols-3 gap-4 mt-4">
-              <StatBlock label="Inversión total" value={formatearMoneda(datos.economia.total, datos.economia.moneda)} sub="obras" />
+              <StatBlock label={t('Inversión total')} value={formatearMoneda(datos.economia.total, datos.economia.moneda)} sub={t('obras')} />
               {datos.economia.margenAnual > 0 && (
-                <StatBlock label="Margen anual" value={formatearMoneda(datos.economia.margenAnual, datos.economia.moneda)} sub="ingreso − costo" />
+                <StatBlock label={t('Margen anual')} value={formatearMoneda(datos.economia.margenAnual, datos.economia.moneda)} sub={t('ingreso − costo')} />
               )}
               {datos.economia.payback_anios != null && (
-                <StatBlock label="Recuperación" value={`${datos.economia.payback_anios.toFixed(1)} años`} sub="repago de la inversión" />
+                <StatBlock label={t('Recuperación')} value={t('{anios} años', { anios: datos.economia.payback_anios.toFixed(1) })} sub={t('repago de la inversión')} />
               )}
             </div>
-            <p className="text-xs text-ink-700/50 mt-2">Precios orientativos; validar con proveedores de la zona.</p>
+            <p className="text-xs text-ink-700/50 mt-2">{t('Precios orientativos; validar con proveedores de la zona.')}</p>
           </Section>
         )}
 
@@ -1819,21 +2160,29 @@ export function InformeView({ datos, compartido = false }: Props) {
         />
 
         {/* ── Anexo: fuentes y metodología ── */}
-        <Section numero="A" titulo="Anexo — fuentes y metodología">
+        <Section numero="A" titulo={t('Anexo — fuentes y metodología')}>
+          {/* Cada renglón es «rótulo: fuente», y los dos pedazos no se pegan en
+              el JSX: la plantilla «{categoria}: {nota}» de la 2d-26 es la que
+              los une, con el rótulo en negrita por la marca de énfasis. */}
           <ul className="text-xs text-ink-700/70 space-y-1 leading-relaxed list-disc pl-4">
-            <li><span className="font-medium">Imagen satelital:</span> Esri World Imagery.</li>
-            <li><span className="font-medium">Topografía:</span> {datos.topo ? `${datos.topo.fuente} (${datos.topo.resolucion})` : 'modelo de elevación Copernicus GLO-30 (~30 m) — © DLR/Airbus (COPERNICUS · UE · ESA)'}. La app elige el mejor modelo disponible del lugar: servicios nacionales donde existen, Copernicus GLO-30 en el resto y SRTM de respaldo.</li>
-            {datos.clima && <li><span className="font-medium">Clima:</span> {datos.clima.fuente ?? 'NASA POWER / Open-Meteo'}.</li>}
-            {datos.extremos && <li><span className="font-medium">Extremos:</span> {datos.extremos.fuente} ({datos.extremos.periodo}).</li>}
-            {datos.suelo && <li><span className="font-medium">Suelo:</span> SoilGrids (ISRIC); agua útil por pedotransferencia Saxton-Rawls (2006).</li>}
-            {datos.suelo?.roca && <li><span className="font-medium">Geología:</span> {FUENTE_MACROSTRAT.atribucion}. {datos.suelo.roca.mapa.cita}</li>}
-            {datos.cobertura && <li><span className="font-medium">Cobertura:</span> ESA WorldCover 10 m ({datos.cobertura.anio}).</li>}
-            {datos.entorno && <li><span className="font-medium">Biodiversidad:</span> GBIF; entorno OpenStreetMap.</li>}
-            {datos.carbono && <li><span className="font-medium">Carbono:</span> coeficientes medios de literatura (orientativo).</li>}
+            <li>{fuente(t('Imagen satelital'), 'Esri World Imagery.')}</li>
+            <li>
+              {fuente(t('Topografía'), datos.topo
+                ? `${datos.topo.fuente} (${datos.topo.resolucion}).`
+                : t('modelo de elevación Copernicus GLO-30 (~30 m) — © DLR/Airbus (COPERNICUS · UE · ESA).'))}{' '}
+              {t('La app elige el mejor modelo disponible del lugar: servicios nacionales donde existen, Copernicus GLO-30 en el resto y SRTM de respaldo.')}
+            </li>
+            {datos.clima && <li>{fuente(t('Clima'), `${datos.clima.fuente ?? 'NASA POWER / Open-Meteo'}.`)}</li>}
+            {datos.extremos && <li>{fuente(t('Extremos'), `${datos.extremos.fuente} (${datos.extremos.periodo}).`)}</li>}
+            {datos.suelo && <li>{fuente(t('Suelo'), t('SoilGrids (ISRIC); agua útil por pedotransferencia Saxton-Rawls (2006).'))}</li>}
+            {datos.suelo?.roca && <li>{fuente(t('Geología'), `${FUENTE_MACROSTRAT.atribucion}. ${datos.suelo.roca.mapa.cita}`)}</li>}
+            {datos.cobertura && <li>{fuente(t('Cobertura'), `ESA WorldCover 10 m (${datos.cobertura.anio}).`)}</li>}
+            {datos.entorno && <li>{fuente(t('Biodiversidad'), t('GBIF; entorno OpenStreetMap.'))}</li>}
+            {datos.carbono && <li>{fuente(t('Carbono'), t('coeficientes medios de literatura (orientativo).'))}</li>}
           </ul>
           <p className="text-xs text-ink-700/50 mt-3 leading-relaxed">
-            Los valores son orientativos y no reemplazan un relevamiento topográfico, edafológico o climático profesional.
-            Verificar en campo antes de ejecutar obras.
+            {t('Los valores son orientativos y no reemplazan un relevamiento topográfico, edafológico o climático profesional.')}{' '}
+            {t('Verificar en campo antes de ejecutar obras.')}
           </p>
         </Section>
 
@@ -1853,9 +2202,8 @@ export function InformeView({ datos, compartido = false }: Props) {
             <div>
               <p className="font-semibold text-ink-700 mb-1">Arte y Tierra · arteytierra.org</p>
               <p>
-                Informe generado con la herramienta acequia.
-                Los datos son orientativos y no reemplazan un relevamiento topográfico
-                o climático profesional.
+                {t('Informe generado con la herramienta acequia.')}{' '}
+                {t('Los datos son orientativos y no reemplazan un relevamiento topográfico o climático profesional.')}
               </p>
             </div>
             <p className="shrink-0">{fechaLarga}</p>
@@ -1870,6 +2218,7 @@ export function InformeView({ datos, compartido = false }: Props) {
 
 /** Página de portada: marca, nombre del predio, ubicación, plano y datos clave. */
 function Portada({ datos, metricas, fechaLarga }: { datos: InformeData; metricas: MetricasPoligono | null; fechaLarga: string }) {
+  const t = useTextos();
   const c = datos.mojones.length >= 3 ? centroide(datos.mojones) : null;
   const ubic = datos.entorno?.ubicacion ?? (c ? `${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}` : null);
   return (
@@ -1888,16 +2237,17 @@ function Portada({ datos, metricas, fechaLarga }: { datos: InformeData; metricas
       {datos.mapaDataUrl && (
         <img
           src={datos.mapaDataUrl}
-          alt="Plano del predio"
+          alt={t('Plano del predio')}
           className="mt-8 w-full rounded-xl border border-bone-200 shadow object-cover"
           style={{ maxHeight: '46vh' }}
         />
       )}
 
       <div className="mt-8 grid grid-cols-3 gap-4">
-        {metricas && <StatBlock label="Superficie" value={`${metricas.area_ha.toFixed(2)} ha`} sub={`${formatearNumero(Math.round(metricas.area_m2))} m²`} />}
-        {metricas && <StatBlock label="Perímetro" value={formatearDistancia(metricas.perimetro_m)} sub={`${datos.mojones.length} mojones`} />}
-        {datos.clima?.koppen && <StatBlock label="Clima" value={datos.clima.koppen.codigo} sub={datos.clima.koppen.descripcion} />}
+        {metricas && <StatBlock label={t('Superficie')} value={`${metricas.area_ha.toFixed(2)} ha`} sub={`${formatearNumero(Math.round(metricas.area_m2))} m²`} />}
+        {metricas && <StatBlock label={t('Perímetro')} value={formatearDistancia(metricas.perimetro_m)}
+                                sub={datos.mojones.length === 1 ? t('1 mojón') : t('{mojones} mojones', { mojones: datos.mojones.length })} />}
+        {datos.clima?.koppen && <StatBlock label={t('Clima')} value={datos.clima.koppen.codigo} sub={t(datos.clima.koppen.descripcion)} />}
       </div>
 
       <div className="flex-1" />
@@ -1908,7 +2258,7 @@ function Portada({ datos, metricas, fechaLarga }: { datos: InformeData; metricas
             <img src={datos.profesional.logoDataUrl} alt="" className="h-12 w-12 object-contain shrink-0" />
           )}
           <div>
-            <p className="text-[10px] uppercase tracking-wide text-ink-700/40">Elaborado por</p>
+            <p className="text-[10px] uppercase tracking-wide text-ink-700/40">{t('Elaborado por')}</p>
             {datos.profesional ? (
               <>
                 <p className="text-sm font-semibold text-ink-950 mt-0.5">{datos.profesional.nombre}</p>
@@ -1926,7 +2276,9 @@ function Portada({ datos, metricas, fechaLarga }: { datos: InformeData; metricas
           </div>
         </div>
         <p className="text-[10px] text-ink-700/40 text-right max-w-[45%]">
-          {datos.profesional ? 'Con tecnología de acequia · un desarrollo de Arte y Tierra. ' : ''}Análisis orientativo a partir de imágenes satelitales y modelos públicos. Verificar en campo antes de ejecutar obras.
+          {datos.profesional && <>{t('Con tecnología de acequia · un desarrollo de Arte y Tierra.')}{' '}</>}
+          {t('Análisis orientativo a partir de imágenes satelitales y modelos públicos.')}{' '}
+          {t('Verificar en campo antes de ejecutar obras.')}
         </p>
       </div>
     </div>
@@ -1935,42 +2287,50 @@ function Portada({ datos, metricas, fechaLarga }: { datos: InformeData; metricas
 
 /** Segunda página: indicadores clave del predio + aspectos a considerar. */
 function ResumenEjecutivo({ datos, metricas }: { datos: InformeData; metricas: MetricasPoligono | null }) {
+  const t = useTextos();
   const ind: Array<{ label: string; value: string; sub: string; tono?: Tono }> = [];
-  if (metricas) ind.push({ label: 'Superficie', value: `${metricas.area_ha.toFixed(2)} ha`, sub: 'del predio' });
+  if (metricas) ind.push({ label: t('Superficie'), value: `${metricas.area_ha.toFixed(2)} ha`, sub: t('del predio') });
   if (datos.clima) {
-    ind.push({ label: 'Precipitación', value: `${Math.round(datos.clima.precip_anual_mm)} mm`, sub: 'media anual' });
+    ind.push({ label: t('Precipitación'), value: `${Math.round(datos.clima.precip_anual_mm)} mm`, sub: t('media anual') });
     if (datos.clima.aridez) {
+      // El tono lo decide la clase **sin traducir**, que es la clave: la
+      // palabra que se compara es siempre la castellana, pase lo que pase con
+      // el idioma de la pantalla.
       const seco = /árid|arid|semi/.test(datos.clima.aridez.clase.toLowerCase());
-      ind.push({ label: 'Aridez', value: datos.clima.aridez.clase, sub: `índice ${datos.clima.aridez.valor.toFixed(2)}`, tono: seco ? 'warn' : 'ok' });
+      ind.push({ label: t('Aridez'), value: t(datos.clima.aridez.clase), sub: t('índice {valor}', { valor: datos.clima.aridez.valor.toFixed(2) }), tono: seco ? 'warn' : 'ok' });
     }
   }
   if (datos.topo) {
     const p = datos.topo.pendiente_pct;
     // «General»: desnivel entre las dos puntas sobre su distancia. Ver el
     // comentario de `pendiente_pct` en `lib/topografia.ts`.
-    ind.push({ label: 'Pendiente general', value: `${p.toFixed(1)} %`, sub: datos.topo.orientacion ?? 'orientación s/d', tono: p > 15 ? 'alert' : p > 8 ? 'warn' : 'ok' });
+    // La orientación es una sigla de la rosa (N, NNE, SO…) y es dato: viaja
+    // tal cual. Lo que se traduce es el aviso de que falta.
+    ind.push({ label: t('Pendiente general'), value: `${p.toFixed(1)} %`, sub: datos.topo.orientacion ?? t('orientación s/d'), tono: p > 15 ? 'alert' : p > 8 ? 'warn' : 'ok' });
   }
   if (datos.suelo) {
     const aw = datos.suelo.agua_util.total_mm_100;
-    ind.push({ label: 'Agua útil', value: `${Math.round(aw)} mm`, sub: datos.suelo.agua_util.clase, tono: aw < 100 ? 'warn' : 'ok' });
+    ind.push({ label: t('Agua útil'), value: `${Math.round(aw)} mm`, sub: t(datos.suelo.agua_util.clase), tono: aw < 100 ? 'warn' : 'ok' });
     const g = datos.suelo.grupo_hidro.grupo;
-    ind.push({ label: 'Suelo', value: datos.suelo.interp.textura.clase, sub: `grupo hidro. ${g}`, tono: g === 'D' ? 'alert' : g === 'C' ? 'warn' : 'ok' });
+    ind.push({ label: t('Suelo'), value: t(datos.suelo.interp.textura.clase), sub: t('grupo hidro. {grupo}', { grupo: g }), tono: g === 'D' ? 'alert' : g === 'C' ? 'warn' : 'ok' });
   }
-  if (datos.cobertura) ind.push({ label: 'Cobertura', value: datos.cobertura.dominante, sub: `veg. ${Math.round(datos.cobertura.veg_pct)} %` });
+  if (datos.cobertura) ind.push({ label: t('Cobertura'), value: t(datos.cobertura.dominante), sub: t('veg. {pct} %', { pct: Math.round(datos.cobertura.veg_pct) }) });
 
   // Aspectos a considerar. Las frases salen de `lib/aspectosInforme.ts` y no
   // de acá porque recomiendan una obra, y sobre un suelo expansivo dos de
   // ellas decían lo contrario de lo que publica la bibliografía: eso necesita
   // una fuente citada y un test, que en un componente no vivían.
-  const notas = aspectosAConsiderar(datos);
+  // Cada renglón es un párrafo de oraciones enteras: el motor declara las
+  // plantillas y la pantalla las cierra. Ver `lib/aviso.ts`.
+  const notas = aspectosAConsiderar(datos).map(p => traducirParrafo(t, p));
 
   if (!ind.length) return null;
 
   return (
     <div className="page-break-before space-y-5">
       <div>
-        <p className="eyebrow">Síntesis</p>
-        <h2 className="font-display text-2xl text-ink-950 mt-1">Resumen ejecutivo</h2>
+        <p className="eyebrow">{t('Síntesis')}</p>
+        <h2 className="font-display text-2xl text-ink-950 mt-1">{t('Resumen ejecutivo')}</h2>
       </div>
 
       <div className="grid grid-cols-3 gap-3">
@@ -1979,7 +2339,7 @@ function ResumenEjecutivo({ datos, metricas }: { datos: InformeData; metricas: M
 
       {notas.length > 0 && (
         <div className="rounded-lg border border-moss-200 bg-moss-50 p-4">
-          <p className="text-xs font-semibold text-moss-900 uppercase tracking-wide mb-2">Aspectos a considerar</p>
+          <p className="text-xs font-semibold text-moss-900 uppercase tracking-wide mb-2">{t('Aspectos a considerar')}</p>
           <ul className="space-y-1.5">
             {notas.map((n, i) => (
               <li key={i} className="text-sm text-ink-800 flex gap-2">

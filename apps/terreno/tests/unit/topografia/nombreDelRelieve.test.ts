@@ -69,7 +69,17 @@ function textosVisibles(fuente: string): string[] {
     /(?:label|title|placeholder|texto|nota|attribution)=(?:"([^"]+)"|'([^']+)'|\{`([^`]+)`\})/g,
   )].map(m => limpiar(m[1] ?? m[2] ?? m[3] ?? ''));
 
-  return [...sueltos, ...rotulos].filter(Boolean);
+  // 3. Lo que pasa por el traductor. Desde que la app habla más de un idioma
+  //    una oración de pantalla no se escribe suelta entre etiquetas: se
+  //    escribe `t('…')`, y un detector que sólo mira el JSX suelto se queda
+  //    ciego justo donde está el texto. Lo acusó el informe en la 2d-34: el
+  //    anexo que describe la cadena de respaldo dejó de ser texto suelto el
+  //    día que entró al catálogo, y con él se habría ido la única razón por
+  //    la que esta red mira ese archivo.
+  const traducidos = [...src.matchAll(/\btr?\(\s*'((?:[^'\\]|\\.)+)'/g)]
+    .map(m => limpiar(m[1]!));
+
+  return [...sueltos, ...rotulos, ...traducidos].filter(Boolean);
 }
 
 describe('nadie afirma a mano de qué modelo de elevación salen las cotas', () => {

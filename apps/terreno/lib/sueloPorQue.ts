@@ -691,6 +691,28 @@ export const ROTULO_INTENSIDAD: Record<IntensidadMeteorizacion, string> = {
 };
 
 /**
+ * Lo mismo, sin el sustantivo, para cuando el rótulo de al lado ya lo dice.
+ *
+ * Lo pidió el informe en la 2d-34: ahí el recuadro se llama «Meteorización» y
+ * el valor es el adjetivo solo, y la manera de conseguirlo era
+ * `ROTULO_INTENSIDAD[x].replace('Meteorización ', '')`. Recortarle una palabra
+ * a un rótulo **ya traducido** es la misma falla que bajarle la mayúscula: en
+ * portugués no hay qué recortar —dice «Meteorização intensa»— y el recuadro
+ * queda repitiendo el sustantivo.
+ *
+ * Son tres palabras y no una segunda copia del criterio: qué intensidad
+ * corresponde lo sigue decidiendo `intensidadDe`, acá sólo está la manera de
+ * nombrarla corta. Que las dos tablas no se separen lo fija el test
+ * «LAS DOS FORMAS DE NOMBRAR LA METEORIZACION DICEN LO MISMO» de
+ * `tests/unit/diseno/informeIdioma.test.ts`.
+ */
+export const INTENSIDAD_SOLA: Record<IntensidadMeteorizacion, string> = {
+  debil:    'débil',
+  moderada: 'moderada',
+  intensa:  'intensa',
+};
+
+/**
  * De dónde sale cada afirmación de este módulo.
  *
  * Va en pantalla: una explicación sin fuente es una opinión, y este módulo

@@ -4,8 +4,18 @@ import {
   PENDIENTE_PRONUNCIADA_PCT, RACHA_SECA_LARGA_DIAS, SUELO_DESCUBIERTO_PCT,
   type EntradaAspectos,
 } from '@/lib/aspectosInforme';
+import { textoDeParrafo } from '@/lib/aviso';
 import { BBF_SURCO_MIN_PCT, BBF_SURCO_MAX_PCT } from '@/lib/saludCalculo';
 import type { SueloExpansivo } from '@/lib/sueloExpansivo';
+
+/**
+ * El castellano que imprime el informe, que es lo que este test fija.
+ *
+ * Desde la 2d-34 el motor devuelve plantillas y no oraciones: cada renglón es
+ * un párrafo de oraciones enteras, y `textoDeParrafo` es lo que la pantalla
+ * hacía antes. Ver `lib/aviso.ts`.
+ */
+const es = (d: EntradaAspectos) => aspectosAConsiderar(d).map(textoDeParrafo);
 
 /**
  * Sólo se lee `nivel`: el resto del diagnóstico lo imprime la sección de
@@ -42,16 +52,18 @@ function decan(exp: SueloExpansivo | null, pendiente_pct = 10): EntradaAspectos 
 describe('aspectosAConsiderar', () => {
   describe('sin suelo expansivo nada cambia', () => {
     it('devuelve las frases heredadas, palabra por palabra', () => {
-      const n = aspectosAConsiderar(decan(null));
-      expect(n).toEqual([
-        'Clima semiárido: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).',
+      // La única que se movió desde que esto habla más de un idioma: la clase
+      // de aridez abre la oración con su mayúscula, porque bajársela es una
+      // decisión de idioma y el motor no la toma. Ver el encabezado del lib.
+      expect(es(decan(null))).toEqual([
+        'Semiárido: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).',
         'Pendiente general moderada (10 %): manejar el escurrimiento con trazados a nivel.',
         'Grupo hidrológico D: baja infiltración y mayor escurrimiento; dimensionar drenajes y reservorios en consecuencia.',
       ]);
     });
 
     it('y las de pendiente pronunciada, heladas, agua útil, racha y cobertura', () => {
-      const n = aspectosAConsiderar({
+      const n = es({
         clima: { aridez: { valor: 0.9, clase: 'Húmedo' }, heladas: { meses_riesgo: ['jun', 'jul'], meses_seguras: [], periodo_libre: '' } },
         topo: { pendiente_pct: 22 },
         suelo: {
@@ -85,7 +97,7 @@ describe('aspectosAConsiderar', () => {
 
   describe('con suelo expansivo el resumen deja de recomendar obras a nivel', () => {
     it('la obra va primero y nombra el camellón publicado', () => {
-      const n = aspectosAConsiderar(decan(expansivo('medido')));
+      const n = es(decan(expansivo('medido')));
       expect(n[0]).toMatch(/^Suelo expansivo: la obra de agua acá no va a nivel\./);
       expect(n[0]).toContain('camellón ancho con el surco a pendiente, entre 0,4 y 0,8 %');
       expect(n[0]).toContain('Una zanja a nivel hace lo contrario.');
@@ -93,7 +105,7 @@ describe('aspectosAConsiderar', () => {
     });
 
     it('ninguna frase manda trazar a nivel ni retener con keyline', () => {
-      const n = aspectosAConsiderar(decan(expansivo('medido'))).join(' | ');
+      const n = es(decan(expansivo('medido'))).join(' | ');
       expect(n).not.toContain('con trazados a nivel.');
       expect(n).not.toContain('retención de agua (represas, keyline, cobertura)');
       expect(n).toContain('con trazados a pendiente suave, del orden de 0,4 a 0,8 %, y no a nivel.');
@@ -101,20 +113,20 @@ describe('aspectosAConsiderar', () => {
     });
 
     it('en pendiente pronunciada tampoco propone terrazas y keyline sueltos', () => {
-      const n = aspectosAConsiderar(decan(expansivo('medido'), 22)).join(' | ');
+      const n = es(decan(expansivo('medido'), 22)).join(' | ');
       expect(n).not.toContain('considerar terrazas, keyline o cobertura permanente.');
       expect(n).toContain('el surco publicado corre entre 0,4 y 0,8 %');
     });
 
     it('el grupo hidrológico deja de prometer baja infiltración todo el año', () => {
-      const n = aspectosAConsiderar(decan(expansivo('medido'))).join(' | ');
+      const n = es(decan(expansivo('medido'))).join(' | ');
       expect(n).not.toContain('Grupo hidrológico D: baja infiltración y mayor escurrimiento');
       expect(n).toMatch(/Grupo hidrológico D: la tabla le pone baja infiltración todo el año/);
       expect(n).toContain('del lado optimista');
     });
 
     it('cuando el dato es inferido lo dice en el título de la frase', () => {
-      const n = aspectosAConsiderar(decan(expansivo('posible')));
+      const n = es(decan(expansivo('posible')));
       expect(n[0]).toMatch(/^Puede ser suelo expansivo: /);
       // y el resto del aviso es el mismo: la obra no cambia por la confianza
       expect(n[0]).toContain('camellón ancho con el surco a pendiente, entre 0,4 y 0,8 %');
@@ -122,13 +134,12 @@ describe('aspectosAConsiderar', () => {
 
     it('la pendiente del surco sale de saludCalculo y no de una copia', () => {
       const banda = `entre ${String(BBF_SURCO_MIN_PCT).replace('.', ',')} y ${String(BBF_SURCO_MAX_PCT).replace('.', ',')} %`;
-      expect(aspectosAConsiderar(decan(expansivo('medido')))[0]).toContain(banda);
+      expect(es(decan(expansivo('medido')))[0]).toContain(banda);
     });
 
     it('sin datos de suelo el consejo vuelve a ser el general', () => {
-      const n = aspectosAConsiderar({ clima: { aridez: { valor: 0.35, clase: 'Semiárido' } } });
-      expect(n).toEqual([
-        'Clima semiárido: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).',
+      expect(es({ clima: { aridez: { valor: 0.35, clase: 'Semiárido' } } })).toEqual([
+        'Semiárido: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).',
       ]);
     });
   });
