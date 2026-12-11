@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { submitVoluntariadoApplicationAction } from '@/lib/voluntariado/actions';
 import { CONVOCATORIA_VOLUNTARIADO as C } from '@/lib/courses/data';
 import {
+  DIAS_DEL_PERIODO,
   MOTIVO_CUPO_LLENO,
-  diasEntre,
   nacimientoMaximo,
   recibePostulaciones,
 } from '@/lib/voluntariado/reglas';
@@ -14,14 +14,26 @@ import {
 type Status = 'idle' | 'sending' | 'ok' | 'error';
 
 /**
- * Postulación al voluntariado. No es una inscripción: son cinco lugares y se
- * eligen, así que el formulario pide lo que hace falta para leer una lista y
- * decidir, no sólo para agendar a alguien.
+ * Postulación al voluntariado. No es una inscripción: es un solo lugar y se
+ * elige, así que el formulario pide lo que hace falta para leer una lista y
+ * decidir, y además lo que hace falta para recibir a alguien que va a vivir
+ * siete semanas en el predio.
  *
  * Las validaciones de acá son comodidad —avisar antes de mandar—, no seguridad:
  * las mismas corren en la acción de servidor, que es la que no se puede saltear.
  * Los límites salen de `CONVOCATORIA_VOLUNTARIADO`, el mismo objeto que usa la
- * ficha, así que el calendario nativo ya no deja elegir una fecha de afuera.
+ * ficha.
+ *
+ * **No hay fechas para elegir.** El período completo es excluyente, así que no
+ * hay nada que decidir: en lugar de un calendario que acepta una llegada que la
+ * regla rechaza, va una confirmación de que puede estar entero.
+ *
+ * Las dos preguntas de salud y el contacto de emergencia son opcionales a
+ * propósito, con el para qué escrito al lado. Son datos sensibles: pedirlos
+ * como requisito sería condicionar la admisión a una enfermedad, y en Argentina
+ * nadie está obligado a declararlos (Ley 25.326, art. 7). Lo que sí es
+ * obligatorio es el contacto de emergencia, que es de otra persona y existe
+ * justamente para no tener que adivinar a quién llamar.
  *
  * Con el cupo cubierto el formulario no se dibuja: en su lugar va el panel que
  * lo dice y ofrece la Inmersión Viva, que es la otra puerta de la ecoescuela. Un
@@ -32,6 +44,8 @@ type Status = 'idle' | 'sending' | 'ok' | 'error';
 const campo =
   'border border-bone-200 bg-white px-4 py-3 font-sans text-sm text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:border-clay-700';
 const etiqueta = 'font-sans text-sm font-semibold text-ink-800';
+const ayuda = 'font-sans text-xs text-ink-700/60';
+const opcional = <span className="font-normal text-ink-700/60">(opcional)</span>;
 
 export function VoluntariadoApplyForm() {
   const [status, setStatus] = useState<Status>('idle');
@@ -40,30 +54,27 @@ export function VoluntariadoApplyForm() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
+    setStatus('sending');
 
     const fd = new FormData(e.currentTarget);
-    const fechaLlegada = String(fd.get('fechaLlegada') ?? '');
-    const fechaSalida = String(fd.get('fechaSalida') ?? '');
+    const texto = (clave: string) => String(fd.get(clave) ?? '');
 
-    if (fechaLlegada && fechaSalida && diasEntre(fechaLlegada, fechaSalida) < C.diasMinimos) {
-      setError(`La estadía mínima es de ${C.diasMinimos} días.`);
-      return;
-    }
-
-    setStatus('sending');
     try {
       await submitVoluntariadoApplicationAction({
-        nombre: String(fd.get('nombre') ?? ''),
-        email: String(fd.get('email') ?? ''),
-        whatsapp: String(fd.get('whatsapp') ?? ''),
-        ciudad: String(fd.get('ciudad') ?? ''),
-        fechaNacimiento: String(fd.get('fechaNacimiento') ?? ''),
-        fechaLlegada,
-        fechaSalida,
-        motivacion: String(fd.get('motivacion') ?? ''),
-        experiencia: String(fd.get('experiencia') ?? ''),
-        restricciones: String(fd.get('restricciones') ?? ''),
-        equipo: fd.get('equipo') === 'on',
+        nombre: texto('nombre'),
+        documento: texto('documento'),
+        email: texto('email'),
+        telefono: texto('telefono'),
+        residencia: texto('residencia'),
+        fechaNacimiento: texto('fechaNacimiento'),
+        emergenciaNombre: texto('emergenciaNombre'),
+        emergenciaTelefono: texto('emergenciaTelefono'),
+        motivacion: texto('motivacion'),
+        experiencia: texto('experiencia'),
+        alimentacion: texto('alimentacion'),
+        medicacion: texto('medicacion'),
+        enfermedad: texto('enfermedad'),
+        periodoCompleto: fd.get('periodoCompleto') === 'on',
       });
       setStatus('ok');
     } catch (err) {
@@ -82,7 +93,7 @@ export function VoluntariadoApplyForm() {
         </p>
         <p className="mt-4 font-sans text-bone-200 text-base leading-relaxed">
           Si querés venir igual, la <strong className="text-bone-50">Inmersión Viva</strong> recibe
-          todos los lunes del año fuera del {C.rango}.
+          todos los lunes del año.
         </p>
         <Link
           href="/cursos/inmersion-viva"
@@ -99,7 +110,7 @@ export function VoluntariadoApplyForm() {
       <div className="p-10 bg-ink-800 border border-ink-700 text-center">
         <h3 className="font-display text-2xl text-bone-50 mb-3">¡Recibimos tu postulación!</h3>
         <p className="font-sans text-bone-200 text-base leading-relaxed">
-          La leemos con calma. Son {C.cupos} lugares, así que no respondemos al instante: si tu
+          La leemos con calma. Es un solo lugar, así que no respondemos al instante: si tu
           postulación entra, te escribimos para coordinar una entrevista por videollamada.
         </p>
       </div>
@@ -121,60 +132,79 @@ export function VoluntariadoApplyForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="vol-whatsapp" className={etiqueta}>WhatsApp *</label>
-          <input id="vol-whatsapp" name="whatsapp" type="tel" required placeholder="+54 9 ..." className={campo} />
+          <label htmlFor="vol-telefono" className={etiqueta}>Teléfono o celular propio *</label>
+          <input id="vol-telefono" name="telefono" type="tel" required placeholder="+54 9 ..." className={campo} />
+          <p className={ayuda}>Si tiene WhatsApp, mejor: coordinamos por ahí.</p>
         </div>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="vol-ciudad" className={etiqueta}>Ciudad y país *</label>
-          <input id="vol-ciudad" name="ciudad" type="text" required placeholder="Córdoba, Argentina" className={campo} />
+          <label htmlFor="vol-residencia" className={etiqueta}>Lugar de residencia *</label>
+          <input id="vol-residencia" name="residencia" type="text" required placeholder="Córdoba, Argentina" className={campo} />
+          <p className={ayuda}>Ciudad y país donde vivís ahora.</p>
         </div>
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="vol-nacimiento" className={etiqueta}>Fecha de nacimiento *</label>
-        <input
-          id="vol-nacimiento"
-          name="fechaNacimiento"
-          type="date"
-          required
-          max={nacimientoMaximo()}
-          className={`${campo} sm:max-w-xs`}
-        />
-        <p className="font-sans text-xs text-ink-700/60">La convocatoria es para mayores de {C.edadMinima}.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="vol-llegada" className={etiqueta}>Fecha de llegada *</label>
+          <label htmlFor="vol-documento" className={etiqueta}>DNI, cédula o pasaporte *</label>
           <input
-            id="vol-llegada"
-            name="fechaLlegada"
-            type="date"
+            id="vol-documento"
+            name="documento"
+            type="text"
             required
-            min={C.fechas.desde}
-            max={C.fechas.hasta}
-            defaultValue={C.fechas.desde}
+            inputMode="text"
+            autoComplete="off"
+            placeholder="Número de documento"
             className={campo}
           />
+          <p className={ayuda}>Lo pide el registro de huéspedes. Traelo con vos el día que llegues.</p>
         </div>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="vol-salida" className={etiqueta}>Fecha de salida *</label>
+          <label htmlFor="vol-nacimiento" className={etiqueta}>Fecha de nacimiento *</label>
           <input
-            id="vol-salida"
-            name="fechaSalida"
+            id="vol-nacimiento"
+            name="fechaNacimiento"
             type="date"
             required
-            min={C.fechas.desde}
-            max={C.fechas.hasta}
-            defaultValue={C.fechas.hasta}
+            max={nacimientoMaximo()}
             className={campo}
           />
+          <p className={ayuda}>La convocatoria es para mayores de {C.edadMinima}.</p>
         </div>
       </div>
-      <p className="font-sans text-xs text-ink-700/60 -mt-3">
-        La convocatoria va del {C.rango}. Estadía mínima: {C.diasMinimos} días. Los {C.cupos} lugares
-        se asignan primero a quienes cubren el período completo — que es lo que viene cargado.
-      </p>
+
+      <fieldset className="border-t border-bone-200 pt-5 flex flex-col gap-5">
+        <legend className="sr-only">Contacto en caso de emergencia</legend>
+        <p className="font-sans text-sm text-ink-800">
+          <strong>Contacto en caso de emergencia.</strong>{' '}
+          <span className="text-ink-700/70">
+            A quién llamamos si te pasa algo acá. Tiene que ser otra persona, no vos.
+          </span>
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="vol-emergencia-nombre" className={etiqueta}>Nombre y vínculo *</label>
+            <input
+              id="vol-emergencia-nombre"
+              name="emergenciaNombre"
+              type="text"
+              required
+              placeholder="María Pérez, mi mamá"
+              className={campo}
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="vol-emergencia-tel" className={etiqueta}>Su teléfono *</label>
+            <input
+              id="vol-emergencia-tel"
+              name="emergenciaTelefono"
+              type="tel"
+              required
+              placeholder="+54 9 ..."
+              className={campo}
+            />
+          </div>
+        </div>
+      </fieldset>
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="vol-motivacion" className={etiqueta}>¿Por qué querés venir? *</label>
@@ -184,44 +214,85 @@ export function VoluntariadoApplyForm() {
           rows={4}
           required
           minLength={30}
-          placeholder="Qué te trae, qué esperás llevarte, qué estás buscando aprender..."
+          placeholder="Qué te trae, qué esperás llevarte, qué estás buscando..."
           className={`${campo} resize-none`}
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="vol-experiencia" className={etiqueta}>
-          Experiencia previa en obra <span className="font-normal text-ink-700/60">(opcional)</span>
+          Experiencia previa en hostelería, limpieza o atención {opcional}
         </label>
         <textarea
           id="vol-experiencia"
           name="experiencia"
           rows={3}
-          placeholder="No es requisito y no descarta a nadie: nos sirve para armar los equipos de trabajo. Si nunca tocaste el barro, escribilo tal cual."
+          placeholder="No es requisito y no descarta a nadie. Si nunca trabajaste en esto, escribilo tal cual."
           className={`${campo} resize-none`}
         />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="vol-restricciones" className={etiqueta}>
-          Restricciones alimentarias o de salud <span className="font-normal text-ink-700/60">(opcional)</span>
-        </label>
-        <textarea
-          id="vol-restricciones"
-          name="restricciones"
-          rows={2}
-          placeholder="Cocinamos vegetariano. Si hay algo que no podés comer, o algo de salud que debamos saber, contanos acá."
-          className={`${campo} resize-none`}
-        />
-      </div>
+      <fieldset className="border-t border-bone-200 pt-5 flex flex-col gap-5">
+        <legend className="sr-only">Salud y alimentación</legend>
+        <p className="font-sans text-sm text-ink-800">
+          <strong>Salud.</strong>{' '}
+          <span className="text-ink-700/70">
+            Esto no decide tu postulación: lo lee el equipo que te recibe, para saber cómo actuar si
+            pasa algo. Contestá lo que quieras contar.
+          </span>
+        </p>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="vol-medicacion" className={etiqueta}>
+            ¿Tomás alguna medicación de forma regular? {opcional}
+          </label>
+          <input
+            id="vol-medicacion"
+            name="medicacion"
+            type="text"
+            placeholder="Cuál y cada cuánto"
+            className={campo}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="vol-enfermedad" className={etiqueta}>
+            ¿Padecés alguna enfermedad? {opcional}
+          </label>
+          <input
+            id="vol-enfermedad"
+            name="enfermedad"
+            type="text"
+            placeholder="Asma, diabetes, alergias, lo que sea útil que sepamos"
+            className={campo}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="vol-alimentacion" className={etiqueta}>
+            Restricciones alimentarias {opcional}
+          </label>
+          <input
+            id="vol-alimentacion"
+            name="alimentacion"
+            type="text"
+            placeholder="Celiaquía, intolerancias, lo que no podés comer"
+            className={campo}
+          />
+          <p className={ayuda}>Las comidas no están incluidas: cocinás vos, con la cocina a disposición.</p>
+        </div>
+      </fieldset>
 
-      <label htmlFor="vol-equipo" className="flex gap-3 items-start cursor-pointer">
-        <input id="vol-equipo" name="equipo" type="checkbox" required className="mt-1 w-4 h-4 flex-shrink-0 accent-clay-700" />
+      <label htmlFor="vol-periodo" className="flex gap-3 items-start cursor-pointer border-t border-bone-200 pt-5">
+        <input
+          id="vol-periodo"
+          name="periodoCompleto"
+          type="checkbox"
+          required
+          className="mt-1 w-4 h-4 flex-shrink-0 accent-clay-700"
+        />
         <span className="font-sans text-sm text-ink-800 leading-relaxed">
-          Confirmo que llevo <strong>carpa, aislante térmico y bolsa de dormir</strong>. *
+          Confirmo que puedo estar <strong>el período completo</strong>, del {C.rango}. *
           <span className="block text-ink-700/60 text-xs mt-1">
-            Se duerme en la zona de camping y no prestamos equipo. El aislante no es opcional: en
-            noviembre el suelo de sierra enfría de noche.
+            Son {DIAS_DEL_PERIODO} días seguidos y es excluyente: es un solo lugar y cubre las
+            semanas de más movimiento del año.
           </span>
         </span>
       </label>

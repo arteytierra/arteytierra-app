@@ -588,6 +588,11 @@ export function CourseDetailPage({ course, formulario }: { course: CourseData; f
               ocultarCupos={course.ocultarCupos}
               opcionesLabel={course.opcionesLabel}
               pedirFechas={course.pedirFechasEstadia}
+              /* Documento, nacimiento, contacto de emergencia y salud: sólo a
+                 quien va a estar en el predio. `isPresencial` ya es presencial
+                 + inmersión, así que un curso online nuevo queda afuera por lo
+                 que es y no porque alguien se acuerde. */
+              datosParticipante={isPresencial}
             />
           )}
 

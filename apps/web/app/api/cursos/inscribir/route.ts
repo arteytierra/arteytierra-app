@@ -37,20 +37,74 @@ export async function POST(req: Request) {
   const fechaLlegada = data.get('fechaLlegada')?.toString().trim() ?? '';
   const fechaSalida  = data.get('fechaSalida')?.toString().trim()  ?? '';
 
+  // Los datos de quien va a estar en el predio. Sólo los piden los cursos
+  // presenciales y las estadías: el formulario manda `datosParticipante` para
+  // decirlo, y de ahí sale si son obligatorios. Ver `CourseEnrollForm`.
+  const pidioParticipante = data.get('datosParticipante')?.toString() === '1';
+  const documento = data.get('documento')?.toString().trim() ?? '';
+  const fechaNacimiento = data.get('fechaNacimiento')?.toString().trim() ?? '';
+  const emergenciaNombre = data.get('emergenciaNombre')?.toString().trim() ?? '';
+  const emergenciaTelefono = data.get('emergenciaTelefono')?.toString().trim() ?? '';
+  const medicacion = data.get('medicacion')?.toString().trim() ?? '';
+  const enfermedad = data.get('enfermedad')?.toString().trim() ?? '';
+
   if (!nombre || !email) {
     return NextResponse.json({ error: 'missing_fields' }, { status: 400 });
+  }
+  if (pidioParticipante) {
+    const faltaAlguno =
+      documento.replace(/[\s.-]/g, '').length < 6 ||
+      !fechaNacimiento ||
+      !emergenciaNombre ||
+      !emergenciaTelefono ||
+      !whatsapp ||
+      !ciudad;
+    if (faltaAlguno) {
+      return NextResponse.json({ error: 'missing_fields' }, { status: 400 });
+    }
+    // Un contacto de emergencia con el propio número no sirve para nada, y es
+    // un error de copiar y pegar: nada lo delata después.
+    const soloDigitos = (tel: string) => tel.replace(/\D/g, '');
+    if (soloDigitos(emergenciaTelefono) === soloDigitos(whatsapp)) {
+      return NextResponse.json({ error: 'emergencia_igual' }, { status: 400 });
+    }
   }
 
   const rows: [string, string][] = [
     ['Nombre', nombre],
     ['Email', email],
-    ['WhatsApp', whatsapp || '—'],
-    ['Ciudad', ciudad || '—'],
+    ['Teléfono', whatsapp || '—'],
+    ['Residencia', ciudad || '—'],
   ];
   if (opcion) rows.push(['Opción', opcion]);
   if (fechaLlegada) rows.push(['Llegada', fechaLlegada]);
   if (fechaSalida) rows.push(['Salida', fechaSalida]);
   rows.push(['Mensaje', mensaje || '—']);
+
+  /**
+   * Lo que se lee para recibir a la persona y **no se copia al CRM**.
+   *
+   * `app.contacts` es la lista de contactos del sitio —la misma que alimenta el
+   * panel de /admin/crm— y no es lugar para un número de documento ni para una
+   * enfermedad: en Argentina los datos de salud son datos sensibles (Ley
+   * 25.326, art. 2), y la copia que no existe es la que no se filtra. Van en
+   * este mail, que es donde hacen falta.
+   */
+  const rowsSensibles: [string, string][] = pidioParticipante
+    ? [
+        ['DNI / cédula / pasaporte', documento],
+        ['Nacimiento', fechaNacimiento],
+        ['Contacto de emergencia', `${emergenciaNombre} · ${emergenciaTelefono}`],
+        ['Medicación regular', medicacion || 'No contesta'],
+        ['Enfermedades', enfermedad || 'No contesta'],
+      ]
+    : [];
+
+  const fila = ([label, val]: [string, string]) => `
+        <tr>
+          <td style="padding:10px 0;border-bottom:1px solid #E8DCC8;font-size:12px;font-weight:700;color:#7A6F65;width:140px;vertical-align:top;">${esc(label)}</td>
+          <td style="padding:10px 0;border-bottom:1px solid #E8DCC8;font-size:13px;color:#2D2416;">${esc(val)}</td>
+        </tr>`;
 
   const html = `
 <!DOCTYPE html>
@@ -64,12 +118,14 @@ export async function POST(req: Request) {
       <h2 style="margin:0 0 4px;font-size:20px;color:#2D2416;">Nueva inscripción</h2>
       <p style="margin:0 0 24px;font-size:13px;color:#7A6F65;">${esc(curso)}</p>
       <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #E8DCC8;">
-        ${rows.map(([label, val]) => `
-        <tr>
-          <td style="padding:10px 0;border-bottom:1px solid #E8DCC8;font-size:12px;font-weight:700;color:#7A6F65;width:90px;vertical-align:top;">${esc(label)}</td>
-          <td style="padding:10px 0;border-bottom:1px solid #E8DCC8;font-size:13px;color:#2D2416;">${esc(val)}</td>
-        </tr>`).join('')}
+        ${rows.map(fila).join('')}
       </table>
+      ${rowsSensibles.length ? `
+      <p style="margin:28px 0 0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7A6F65;">Para recibirla</p>
+      <p style="margin:4px 0 12px;font-size:12px;color:#7A6F65;font-style:italic;">Estos datos están sólo en este mail: no se guardan en el CRM.</p>
+      <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #E8DCC8;">
+        ${rowsSensibles.map(fila).join('')}
+      </table>` : ''}
     </td></tr>
   </table>
 </body>

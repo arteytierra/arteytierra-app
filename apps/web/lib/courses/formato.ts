@@ -39,29 +39,42 @@ export function diaDeLaSemana(iso: string, locale: Locale): string {
 /**
  * El rango de fechas en una línea: "5 al 8 de diciembre 2026", "December 5–8,
  * 2026", "5 au 8 décembre 2026". Si empieza y termina el mismo día, va una sola.
+ *
+ * **Un rango que cruza el año lleva los dos años.** Hasta el 11/12/2026 el año
+ * salía siempre del primer día, así que el voluntariado del 16 de diciembre de
+ * 2026 al 31 de enero de 2027 se anunciaba como «al 31 de enero 2026»: una
+ * fecha que ya pasó, en la ficha donde alguien decide si puede venir. No era un
+ * rango imposible de escribir, era uno que todavía no había existido.
  */
 export function rangoFechas(f: CourseFechas, locale: Locale): string {
   const mes = parte(f.desde, locale, { month: 'long' });
   const anio = parte(f.desde, locale, { year: 'numeric' });
+  const anioHasta = parte(f.hasta, locale, { year: 'numeric' });
   const d1 = parte(f.desde, locale, { day: 'numeric' });
   const d2 = parte(f.hasta, locale, { day: 'numeric' });
   const mesHasta = parte(f.hasta, locale, { month: 'long' });
 
   const unSoloDia = f.desde === f.hasta;
-  const cambiaDeMes = mes !== mesHasta;
+  const cambiaDeAnio = anio !== anioHasta;
+  // Dos meses con el mismo nombre en años distintos —enero a enero— siguen
+  // siendo dos tramos que hay que nombrar enteros.
+  const cambiaDeMes = mes !== mesHasta || cambiaDeAnio;
 
   if (locale === 'en') {
     if (unSoloDia) return `${mes} ${d1}, ${anio}`;
+    if (cambiaDeAnio) return `${mes} ${d1}, ${anio} – ${mesHasta} ${d2}, ${anioHasta}`;
     if (cambiaDeMes) return `${mes} ${d1} – ${mesHasta} ${d2}, ${anio}`;
     return `${mes} ${d1}–${d2}, ${anio}`;
   }
   if (locale === 'fr') {
     if (unSoloDia) return `${d1} ${mes} ${anio}`;
+    if (cambiaDeAnio) return `${d1} ${mes} ${anio} au ${d2} ${mesHasta} ${anioHasta}`;
     if (cambiaDeMes) return `${d1} ${mes} au ${d2} ${mesHasta} ${anio}`;
     return `${d1} au ${d2} ${mes} ${anio}`;
   }
   // es / pt
   if (unSoloDia) return `${d1} de ${mes} ${anio}`;
+  if (cambiaDeAnio) return `${d1} de ${mes} ${anio} al ${d2} de ${mesHasta} ${anioHasta}`;
   if (cambiaDeMes) return `${d1} de ${mes} al ${d2} de ${mesHasta} ${anio}`;
   return `${d1} al ${d2} de ${mes} ${anio}`;
 }

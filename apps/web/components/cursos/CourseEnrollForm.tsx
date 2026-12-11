@@ -21,6 +21,19 @@ interface Props {
   opcionesLabel?: string;
   /** Muestra los campos de fecha de llegada / salida estimada (estadías de duración variable). */
   pedirFechas?: boolean;
+  /**
+   * Pide los datos de quien va a estar en el predio: documento, nacimiento,
+   * residencia, teléfono propio, contacto de emergencia y las dos preguntas de
+   * salud.
+   *
+   * Va prendido en los cursos presenciales y en las estadías, y apagado en los
+   * online. No es una preferencia: a quien cursa por Zoom no hay a quién
+   * llamarle si se descompone, y pedirle el documento y una enfermedad para
+   * mandarle un link es juntar datos sensibles sin tener para qué. `kind` lo
+   * decide en `CourseDetailPage`, así que un curso nuevo lo hereda de lo que
+   * es y no de que alguien se acuerde.
+   */
+  datosParticipante?: boolean;
 }
 
 /** "$120.000 ARS" → 120000. Devuelve null si no hay dígitos. */
@@ -33,7 +46,7 @@ function formatArs(n: number): string {
   return `$${Math.round(n).toLocaleString('es-AR')} ARS`;
 }
 
-export function CourseEnrollForm({ curso, whatsapp, mercadopago, opciones, senaPercent, ocultarCupos, opcionesLabel, pedirFechas }: Props) {
+export function CourseEnrollForm({ curso, whatsapp, mercadopago, opciones, senaPercent, ocultarCupos, opcionesLabel, pedirFechas, datosParticipante }: Props) {
   const [status, setStatus] = useState<Status>('idle');
   const [datos, setDatos] = useState<{ email: string; name: string }>({ email: '', name: '' });
 
@@ -98,6 +111,12 @@ export function CourseEnrollForm({ curso, whatsapp, mercadopago, opciones, senaP
       <form onSubmit={handleSubmit} className="bg-bone-100 p-8 flex flex-col gap-5">
         <input type="hidden" name="_subject" value={`Nueva inscripción · ${curso}`} />
         <input type="hidden" name="curso" value={curso} />
+        {/* Le dice al endpoint que este formulario pidió los datos del
+            participante, así exige los obligatorios del bloque en vez de
+            adivinar por cuáles llegaron. No es una defensa —un POST armado a
+            mano puede no mandarla— y no hace falta que lo sea: lo único que se
+            pierde es el dato, y el curso se confirma por WhatsApp igual. */}
+        {datosParticipante && <input type="hidden" name="datosParticipante" value="1" />}
 
         {opcionesValidas && (
           <div className="flex flex-col gap-1.5">
@@ -148,16 +167,80 @@ export function CourseEnrollForm({ curso, whatsapp, mercadopago, opciones, senaP
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="whatsapp" className="font-sans text-sm font-semibold text-ink-800">WhatsApp</label>
-            <input id="whatsapp" name="whatsapp" type="tel" placeholder="+54 9 ..."
+            <label htmlFor="whatsapp" className="font-sans text-sm font-semibold text-ink-800">
+              {datosParticipante ? 'Teléfono o celular propio *' : 'WhatsApp'}
+            </label>
+            <input id="whatsapp" name="whatsapp" type="tel" required={datosParticipante} placeholder="+54 9 ..."
               className="border border-bone-200 bg-white px-4 py-3 font-sans text-sm text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:border-clay-700" />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="ciudad" className="font-sans text-sm font-semibold text-ink-800">Ciudad y país</label>
-            <input id="ciudad" name="ciudad" type="text" placeholder="Córdoba, Argentina"
+            <label htmlFor="ciudad" className="font-sans text-sm font-semibold text-ink-800">
+              {datosParticipante ? 'Lugar de residencia *' : 'Ciudad y país'}
+            </label>
+            <input id="ciudad" name="ciudad" type="text" required={datosParticipante} placeholder="Córdoba, Argentina"
               className="border border-bone-200 bg-white px-4 py-3 font-sans text-sm text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:border-clay-700" />
           </div>
         </div>
+
+        {datosParticipante && (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="documento" className="font-sans text-sm font-semibold text-ink-800">DNI, cédula o pasaporte *</label>
+                <input id="documento" name="documento" type="text" required autoComplete="off" placeholder="Número de documento"
+                  className="border border-bone-200 bg-white px-4 py-3 font-sans text-sm text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:border-clay-700" />
+                <p className="font-sans text-xs text-ink-700/60">Lo pide el registro del lugar. Traelo con vos.</p>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="fechaNacimiento" className="font-sans text-sm font-semibold text-ink-800">Fecha de nacimiento *</label>
+                <input id="fechaNacimiento" name="fechaNacimiento" type="date" required
+                  className="border border-bone-200 bg-white px-4 py-3 font-sans text-sm text-ink-900 focus:outline-none focus:border-clay-700" />
+              </div>
+            </div>
+
+            <fieldset className="border-t border-bone-200 pt-5 flex flex-col gap-5">
+              <legend className="sr-only">Contacto en caso de emergencia</legend>
+              <p className="font-sans text-sm text-ink-800">
+                <strong>Contacto en caso de emergencia.</strong>{' '}
+                <span className="text-ink-700/70">A quién llamamos si te pasa algo durante el curso. Tiene que ser otra persona, no vos.</span>
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="emergenciaNombre" className="font-sans text-sm font-semibold text-ink-800">Nombre y vínculo *</label>
+                  <input id="emergenciaNombre" name="emergenciaNombre" type="text" required placeholder="María Pérez, mi mamá"
+                    className="border border-bone-200 bg-white px-4 py-3 font-sans text-sm text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:border-clay-700" />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="emergenciaTelefono" className="font-sans text-sm font-semibold text-ink-800">Su teléfono *</label>
+                  <input id="emergenciaTelefono" name="emergenciaTelefono" type="tel" required placeholder="+54 9 ..."
+                    className="border border-bone-200 bg-white px-4 py-3 font-sans text-sm text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:border-clay-700" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset className="border-t border-bone-200 pt-5 flex flex-col gap-5">
+              <legend className="sr-only">Salud</legend>
+              <p className="font-sans text-sm text-ink-800">
+                <strong>Salud.</strong>{' '}
+                <span className="text-ink-700/70">Esto no decide tu lugar en el curso: lo lee el equipo que te recibe, para saber cómo actuar si pasa algo. Contestá lo que quieras contar.</span>
+              </p>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="medicacion" className="font-sans text-sm font-semibold text-ink-800">
+                  ¿Tomás alguna medicación de forma regular? <span className="font-normal text-ink-700/60">(opcional)</span>
+                </label>
+                <input id="medicacion" name="medicacion" type="text" placeholder="Cuál y cada cuánto"
+                  className="border border-bone-200 bg-white px-4 py-3 font-sans text-sm text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:border-clay-700" />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label htmlFor="enfermedad" className="font-sans text-sm font-semibold text-ink-800">
+                  ¿Padecés alguna enfermedad? <span className="font-normal text-ink-700/60">(opcional)</span>
+                </label>
+                <input id="enfermedad" name="enfermedad" type="text" placeholder="Asma, diabetes, alergias, lo que sea útil que sepamos"
+                  className="border border-bone-200 bg-white px-4 py-3 font-sans text-sm text-ink-900 placeholder:text-ink-700/40 focus:outline-none focus:border-clay-700" />
+              </div>
+            </fieldset>
+          </>
+        )}
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="mensaje" className="font-sans text-sm font-semibold text-ink-800">Mensaje (opcional)</label>

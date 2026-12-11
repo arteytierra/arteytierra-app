@@ -14,9 +14,15 @@ import { CONVOCATORIA_VOLUNTARIADO as C } from '@/lib/courses/data';
  * Acá se escribe una vez y la usan los dos.
  *
  * Todas las fechas se manejan en UTC a propósito, igual que en
- * `lib/courses/formato.ts`: `'2026-11-15'` parseado en hora de Argentina cae el
- * 14, y con eso el primer día de la convocatoria queda fuera de su propia
+ * `lib/courses/formato.ts`: `'2026-12-16'` parseado en hora de Argentina cae el
+ * 15, y con eso el primer día de la convocatoria queda fuera de su propia
  * ventana.
+ *
+ * Lo que **no** está acá son las dos preguntas de salud. No son reglas: nada
+ * se valida con ellas y nada se rechaza por lo que contesten. Son un dato que
+ * el equipo necesita el día que alguien se descompone, y se piden como
+ * opcionales. Meterlas en `primerProblema` sería convertir una enfermedad en
+ * un requisito de admisión.
  */
 
 /** Milisegundos UTC de una fecha `YYYY-MM-DD`. */
@@ -28,6 +34,9 @@ export function dia(iso: string): number {
 export function diasEntre(desde: string, hasta: string): number {
   return Math.round((dia(hasta) - dia(desde)) / (1000 * 60 * 60 * 24));
 }
+
+/** Cuánto dura la convocatoria, contando el primer y el último día. */
+export const DIAS_DEL_PERIODO = diasEntre(C.fechas.desde, C.fechas.hasta) + 1;
 
 /**
  * Años cumplidos **al empezar la convocatoria**, no al momento de postularse.
@@ -59,9 +68,9 @@ export function nacimientoMaximo(): string {
  * ¿La convocatoria sigue recibiendo postulaciones?
  *
  * Es una pregunta aparte de `primerProblema` a propósito. Las reglas de quién
- * califica no cambiaron —la edad, la ventana, la estadía mínima siguen valiendo
- * tal cual para la próxima convocatoria—; lo que está cerrado es la puerta. Si
- * el cupo lleno se metiera adentro de la validación, el día que se abra de nuevo
+ * califica no cambian cuando el lugar se cubre —la edad, el período completo,
+ * el documento siguen valiendo tal cual—; lo que se cierra es la puerta. Si el
+ * cupo lleno se metiera adentro de la validación, el día que se abra de nuevo
  * habría que desarmarla en vez de bajar una bandera, y los tests de las reglas
  * empezarían a fallar por algo que no tiene nada que ver con ellas.
  */
@@ -75,46 +84,66 @@ export function recibePostulaciones(): boolean {
  * Lo dicen los dos lados: el panel que reemplaza al formulario y la acción de
  * servidor, que es la que no se puede saltear.
  */
-export const MOTIVO_CUPO_LLENO = `Los ${C.cupos} lugares de esta convocatoria ya están cubiertos.`;
+export const MOTIVO_CUPO_LLENO =
+  C.cupos === 1
+    ? 'El lugar de esta convocatoria ya está cubierto.'
+    : `Los ${C.cupos} lugares de esta convocatoria ya están cubiertos.`;
 
 export interface DatosPostulacion {
   nombre: string;
+  /** DNI, cédula o pasaporte. Documento, no identidad: no se valida el formato. */
+  documento: string;
   email: string;
-  whatsapp: string;
-  ciudad: string;
+  /** Teléfono o celular propio. */
+  telefono: string;
+  /** Lugar de residencia: ciudad y país. */
+  residencia: string;
   fechaNacimiento: string;
-  fechaLlegada: string;
-  fechaSalida: string;
+  emergenciaNombre: string;
+  emergenciaTelefono: string;
   motivacion: string;
-  equipo: boolean;
+  /** Que puede estar el período completo, que es excluyente. */
+  periodoCompleto: boolean;
 }
 
-/** El primer problema que encuentra, o `null` si la postulación sirve. */
+/**
+ * El primer problema que encuentra, o `null` si la postulación sirve.
+ *
+ * El documento no se valida por formato a propósito: un DNI argentino tiene
+ * ocho dígitos, una cédula uruguaya siete con verificador y un pasaporte
+ * mezcla letras. Cualquier expresión regular que los cubra a los tres acepta
+ * casi todo, y una que no, deja afuera a alguien real. Se pide que esté y que
+ * tenga largo de documento; que sea el suyo lo confirma el pasaporte cuando
+ * llega.
+ */
 export function primerProblema(d: DatosPostulacion): string | null {
   if (!d.nombre || d.nombre.trim().length < 2) return 'Falta el nombre completo';
   if (!d.email.match(/.+@.+\..+/)) return 'Email inválido';
-  if (!d.whatsapp.trim()) return 'Falta un WhatsApp de contacto';
-  if (!d.ciudad.trim()) return 'Falta ciudad y país';
+  if (!d.telefono.trim()) return 'Falta un teléfono o celular propio';
+  if (!d.residencia.trim()) return 'Falta el lugar de residencia';
+  if (d.documento.replace(/[\s.-]/g, '').length < 6) {
+    return 'Falta el número de DNI, cédula o pasaporte';
+  }
   if (!d.fechaNacimiento) return 'Falta la fecha de nacimiento';
   if (edadAlEmpezar(d.fechaNacimiento) < C.edadMinima) {
     return `La convocatoria es para mayores de ${C.edadMinima} años. Escribinos por WhatsApp y lo vemos.`;
   }
-  if (!d.fechaLlegada || !d.fechaSalida) return 'Faltan las fechas de llegada y salida';
-  if (dia(d.fechaSalida) <= dia(d.fechaLlegada)) return 'La salida tiene que ser posterior a la llegada';
-  if (dia(d.fechaLlegada) < dia(C.fechas.desde) || dia(d.fechaSalida) > dia(C.fechas.hasta)) {
-    return `Las fechas tienen que caer dentro de la convocatoria: ${C.rango}.`;
+  if (!d.emergenciaNombre.trim() || !d.emergenciaTelefono.trim()) {
+    return 'Falta el nombre y el teléfono de un contacto en caso de emergencia';
   }
-  if (diasEntre(d.fechaLlegada, d.fechaSalida) < C.diasMinimos) {
-    return `La estadía mínima es de ${C.diasMinimos} días.`;
+  // Un contacto de emergencia con tu propio número no sirve para nada, y es un
+  // error de copiar y pegar, no de mala fe: se avisa en vez de aceptarlo.
+  if (soloDigitos(d.emergenciaTelefono) === soloDigitos(d.telefono)) {
+    return 'El teléfono de emergencia tiene que ser de otra persona, no el tuyo';
   }
   if (d.motivacion.trim().length < 30) return 'Contanos un poco más sobre por qué querés venir';
-  if (!d.equipo) {
-    return 'Hay que confirmar que traés carpa, aislante térmico y bolsa de dormir: no los prestamos.';
+  if (!d.periodoCompleto) {
+    return `Hay que poder estar el período completo: ${C.rango}. Es excluyente.`;
   }
   return null;
 }
 
-/** Si la estadía cubre la convocatoria entera. Esas tienen prioridad en el cupo. */
-export function cubrePeriodoCompleto(fechaLlegada: string, fechaSalida: string): boolean {
-  return dia(fechaLlegada) === dia(C.fechas.desde) && dia(fechaSalida) === dia(C.fechas.hasta);
+/** Un teléfono sin espacios, guiones ni paréntesis, para poder compararlo. */
+function soloDigitos(tel: string): string {
+  return tel.replace(/\D/g, '');
 }

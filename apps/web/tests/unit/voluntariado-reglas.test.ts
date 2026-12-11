@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CONVOCATORIA_VOLUNTARIADO as C } from '@/lib/courses/data';
+import { rangoFechas } from '@/lib/courses/formato';
 import {
-  cubrePeriodoCompleto,
+  DIAS_DEL_PERIODO,
   diasEntre,
   edadAlEmpezar,
   nacimientoMaximo,
@@ -11,24 +12,26 @@ import {
 } from '@/lib/voluntariado/reglas';
 
 /**
- * La postulación al voluntariado no falla estrellándose: falla dejando entrar
- * una fecha imposible o rechazando a alguien que sí califica, y de eso nadie se
- * entera hasta que esa persona escribe preguntando por qué.
+ * La postulación al voluntariado no falla estrellándose: falla rechazando a
+ * alguien que sí califica, o anunciando una ventana equivocada, y de eso nadie
+ * se entera hasta que esa persona escribe preguntando por qué.
  *
- * Los dos lugares donde eso pasa son la cuenta de años —que se corre un día si
- * se mezcla hora local con UTC— y los bordes de la ventana.
+ * Los lugares donde eso pasa son la cuenta de años —que se corre un día si se
+ * mezcla hora local con UTC—, el contacto de emergencia, y el rango de fechas,
+ * que esta convocatoria cruza de año.
  */
 
 const BASE: DatosPostulacion = {
   nombre: 'Ana Pérez',
+  documento: '35.123.456',
   email: 'ana@ejemplo.com',
-  whatsapp: '+54 9 351 000 0000',
-  ciudad: 'Córdoba, Argentina',
+  telefono: '+54 9 351 000 0000',
+  residencia: 'Córdoba, Argentina',
   fechaNacimiento: '1995-03-10',
-  fechaLlegada: C.fechas.desde,
-  fechaSalida: C.fechas.hasta,
-  motivacion: 'Quiero aprender a construir con tierra y poner el cuerpo en una obra de verdad.',
-  equipo: true,
+  emergenciaNombre: 'María Pérez, mi mamá',
+  emergenciaTelefono: '+54 9 351 111 1111',
+  motivacion: 'Quiero pasar el verano en las sierras y sostener un lugar que recibe gente.',
+  periodoCompleto: true,
 };
 
 describe('edad al empezar la convocatoria', () => {
@@ -53,61 +56,63 @@ describe('edad al empezar la convocatoria', () => {
     d.setUTCDate(d.getUTCDate() + 1);
     expect(edadAlEmpezar(d.toISOString().slice(0, 10))).toBeLessThan(C.edadMinima);
   });
+
+  it('el tope del calendario es la última fecha que la validación acepta', () => {
+    // Si estos dos se separan, el navegador deja elegir una fecha que el
+    // servidor después rechaza, y la persona no entiende qué hizo mal.
+    expect(primerProblema({ ...BASE, fechaNacimiento: nacimientoMaximo() })).toBeNull();
+  });
 });
 
-describe('la ventana de la convocatoria', () => {
-  it('acepta el período completo', () => {
+describe('el período completo es excluyente', () => {
+  it('acepta la postulación que lo confirma', () => {
     expect(primerProblema(BASE)).toBeNull();
-    expect(cubrePeriodoCompleto(C.fechas.desde, C.fechas.hasta)).toBe(true);
   });
 
-  it('rechaza una llegada anterior al primer día', () => {
-    const antes = new Date(`${C.fechas.desde}T00:00:00Z`);
-    antes.setUTCDate(antes.getUTCDate() - 1);
-    const problema = primerProblema({ ...BASE, fechaLlegada: antes.toISOString().slice(0, 10) });
-    expect(problema).toMatch(/dentro de la convocatoria/);
+  it('rechaza la que no', () => {
+    expect(primerProblema({ ...BASE, periodoCompleto: false })).toMatch(/período completo/);
   });
 
-  it('rechaza una salida posterior al último día', () => {
-    const despues = new Date(`${C.fechas.hasta}T00:00:00Z`);
-    despues.setUTCDate(despues.getUTCDate() + 1);
-    const problema = primerProblema({ ...BASE, fechaSalida: despues.toISOString().slice(0, 10) });
-    expect(problema).toMatch(/dentro de la convocatoria/);
-  });
-
-  it('acepta el primer y el último día exactos, que son los bordes', () => {
-    expect(primerProblema({ ...BASE, fechaLlegada: C.fechas.desde })).toBeNull();
-    expect(primerProblema({ ...BASE, fechaSalida: C.fechas.hasta })).toBeNull();
+  it('cuenta los días contando el primero y el último', () => {
+    expect(DIAS_DEL_PERIODO).toBe(diasEntre(C.fechas.desde, C.fechas.hasta) + 1);
+    // Del 16/12/2026 al 31/01/2027: 16 días de diciembre más 31 de enero.
+    expect(DIAS_DEL_PERIODO).toBe(47);
   });
 });
 
-describe('estadía mínima', () => {
-  it('acepta exactamente el mínimo', () => {
-    const salida = new Date(`${C.fechas.desde}T00:00:00Z`);
-    salida.setUTCDate(salida.getUTCDate() + C.diasMinimos);
-    const iso = salida.toISOString().slice(0, 10);
-    expect(diasEntre(C.fechas.desde, iso)).toBe(C.diasMinimos);
-    expect(primerProblema({ ...BASE, fechaSalida: iso })).toBeNull();
+describe('el contacto de emergencia', () => {
+  it('es obligatorio, nombre y teléfono', () => {
+    expect(primerProblema({ ...BASE, emergenciaNombre: '' })).toMatch(/emergencia/);
+    expect(primerProblema({ ...BASE, emergenciaTelefono: '' })).toMatch(/emergencia/);
   });
 
-  it('rechaza un día menos que el mínimo', () => {
-    const salida = new Date(`${C.fechas.desde}T00:00:00Z`);
-    salida.setUTCDate(salida.getUTCDate() + C.diasMinimos - 1);
-    const problema = primerProblema({ ...BASE, fechaSalida: salida.toISOString().slice(0, 10) });
-    expect(problema).toMatch(/mínima/);
+  it('no puede ser el teléfono de quien se postula', () => {
+    // El error de copiar y pegar: un contacto de emergencia con tu propio
+    // número deja al equipo sin nadie a quien llamar, y nada lo delata después.
+    expect(primerProblema({ ...BASE, emergenciaTelefono: BASE.telefono })).toMatch(/otra persona/);
   });
 
-  it('rechaza una salida anterior a la llegada', () => {
-    const problema = primerProblema({ ...BASE, fechaLlegada: C.fechas.hasta, fechaSalida: C.fechas.desde });
-    expect(problema).toMatch(/posterior a la llegada/);
+  it('lo compara por dígitos, no por cómo está escrito', () => {
+    expect(primerProblema({ ...BASE, emergenciaTelefono: '+54 (9) 351-000.0000' })).toMatch(
+      /otra persona/,
+    );
+  });
+});
+
+describe('el documento', () => {
+  it('acepta un DNI con puntos, una cédula y un pasaporte', () => {
+    for (const documento of ['35.123.456', '1.234.567-8', 'AAE123456', '35123456']) {
+      expect(primerProblema({ ...BASE, documento })).toBeNull();
+    }
+  });
+
+  it('rechaza un documento que no puede ser uno', () => {
+    expect(primerProblema({ ...BASE, documento: '' })).toMatch(/DNI/);
+    expect(primerProblema({ ...BASE, documento: '123' })).toMatch(/DNI/);
   });
 });
 
 describe('lo que no se puede omitir', () => {
-  it('exige confirmar el equipo de acampe', () => {
-    expect(primerProblema({ ...BASE, equipo: false })).toMatch(/carpa, aislante térmico y bolsa de dormir/);
-  });
-
   it('pide una motivación que diga algo', () => {
     expect(primerProblema({ ...BASE, motivacion: 'quiero ir' })).toMatch(/por qué querés venir/);
   });
@@ -115,13 +120,20 @@ describe('lo que no se puede omitir', () => {
   it('rechaza un email inválido', () => {
     expect(primerProblema({ ...BASE, email: 'ana-arroba-ejemplo' })).toMatch(/Email/);
   });
+
+  it('pide teléfono propio y lugar de residencia', () => {
+    expect(primerProblema({ ...BASE, telefono: '' })).toMatch(/teléfono/);
+    expect(primerProblema({ ...BASE, residencia: '' })).toMatch(/residencia/);
+  });
 });
 
-describe('el tope del calendario coincide con la validación', () => {
-  // Si estos dos se separan, el navegador deja elegir una fecha que el servidor
-  // después rechaza, y la persona no entiende qué hizo mal.
-  it('nacimientoMaximo() es la última fecha que la validación acepta', () => {
-    expect(primerProblema({ ...BASE, fechaNacimiento: nacimientoMaximo() })).toBeNull();
+describe('la salud no es un requisito de admisión', () => {
+  it('las preguntas de salud no están en las reglas', () => {
+    // Esto es lo que el test cuida: `DatosPostulacion` no las tiene, así que no
+    // hay forma de que una enfermedad o una medicación rechacen una postulación.
+    // Si alguna vez entraran acá, este test deja de compilar.
+    expect(Object.keys(BASE)).not.toContain('medicacion');
+    expect(Object.keys(BASE)).not.toContain('enfermedad');
   });
 });
 
@@ -131,11 +143,40 @@ describe('la puerta y las reglas son dos cosas distintas', () => {
   });
 
   it('las reglas siguen validando igual, con la puerta abierta o cerrada', () => {
-    // Esto es lo que el test cuida de verdad. El cupo lleno es una bandera que
-    // se baja; si alguna vez se metiera adentro de `primerProblema`, una
-    // postulación impecable empezaría a dar «cupo lleno» en vez de `null` y el
-    // día que la convocatoria se reabra nadie se acordaría de desarmarlo.
+    // El cupo lleno es una bandera que se baja; si alguna vez se metiera adentro
+    // de `primerProblema`, una postulación impecable empezaría a dar «cupo
+    // lleno» en vez de `null` y el día que la convocatoria se reabra nadie se
+    // acordaría de desarmarlo.
     expect(primerProblema(BASE)).toBeNull();
-    expect(primerProblema({ ...BASE, equipo: false })).toMatch(/carpa/);
+    expect(primerProblema({ ...BASE, periodoCompleto: false })).toMatch(/excluyente/);
+  });
+});
+
+describe('el rango de fechas cruza el año', () => {
+  // La convocatoria arranca en diciembre de 2026 y termina en enero de 2027.
+  // Hasta el 11/12/2026 `rangoFechas` sacaba el año del primer día nada más, y
+  // la ficha anunciaba «al 31 de enero 2026»: una fecha que ya pasó.
+  it('nombra los dos años en castellano', () => {
+    expect(C.rango).toBe('16 de diciembre 2026 al 31 de enero 2027');
+  });
+
+  // El portugués comparte la rama del castellano y dice «al», que no es
+  // portugués. Es anterior a esto y no se arregla acá: ninguna ficha de curso
+  // se publica todavía en portugués.
+  it('también en inglés y francés', () => {
+    expect(rangoFechas(C.fechas, 'en')).toBe('December 16, 2026 – January 31, 2027');
+    expect(rangoFechas(C.fechas, 'fr')).toBe('16 décembre 2026 au 31 janvier 2027');
+  });
+
+  it('un rango dentro del mismo año no repite el año', () => {
+    expect(rangoFechas({ desde: '2026-12-05', hasta: '2026-12-08' }, 'es')).toBe(
+      '5 al 8 de diciembre 2026',
+    );
+  });
+
+  it('enero a enero de años distintos nombra los dos meses', () => {
+    expect(rangoFechas({ desde: '2026-01-10', hasta: '2027-01-05' }, 'es')).toBe(
+      '10 de enero 2026 al 5 de enero 2027',
+    );
   });
 });

@@ -354,6 +354,10 @@ export default function CultivoGirgolesPage() {
             curso="Taller Cultivo de Gírgolas · FUNGO × Tay Pichín"
             whatsapp="https://wa.me/5493549431594?text=Hola%2C%20quiero%20inscribirme%20al%20Taller%20de%20Cultivo%20de%20G%C3%ADrgolas"
             mercadopago="https://link.mercadopago.com.ar/arteytierra"
+            /* Taller presencial en el predio: van los datos del participante.
+               Esta página no pasa por `CourseDetailPage`, así que acá se dice
+               a mano lo que allá sale de `kind`. */
+            datosParticipante
           />
         </div>
       </section>

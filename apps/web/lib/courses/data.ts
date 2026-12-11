@@ -196,22 +196,29 @@ const BIOARQ_TEORIA_PRACTICA = { teoria: 30, practica: 70 } as const;
 const BIOARQ_NOCHES = '3 noches (sábado, domingo y lunes)';
 const BIOARQ_BASE = ['Materiales', 'Certificado de participación', 'Desayuno, almuerzo y merienda'] as const;
 
-/* ── Voluntariado · ventana de noviembre–diciembre ────
- * La ventana y el cupo viven acá arriba porque los necesitan dos fichas: la
- * del voluntariado y la de Inmersión Viva, que queda pausada mientras corre.
- * Escritos una sola vez, no se puede pausar una y anunciar la otra con fechas
- * distintas, que es exactamente como alguien se presenta un lunes equivocado.
+/* ── Voluntariado · ventana de verano ─────────────────
+ * La ventana y el cupo viven acá arriba porque los lee todo lo demás: la
+ * ficha, el formulario de postulación y la acción de servidor que lo valida.
+ * Escritos una sola vez, la página no puede invitar a unas fechas que el
+ * formulario rechaza.
+ *
+ * Esta convocatoria es otra cosa que la de noviembre: no es obra, es
+ * **hostelería**. La anterior fue del 15/11 al 09/12/2026, con cinco personas
+ * en bioconstrucción y camping; ésta es una sola persona, en habitación
+ * compartida, con las tareas que sostienen un lugar que recibe huéspedes.
  */
 const VOLUNTARIADO_FECHAS: CourseFechas = {
-  desde: '2026-11-15',
-  hasta: '2026-12-09',
+  desde: '2026-12-16',
+  hasta: '2027-01-31',
 };
 const VOLUNTARIADO_RANGO = rangoFechas(VOLUNTARIADO_FECHAS, 'es');
-const VOLUNTARIADO_CUPOS = 5;
-/** Cierre de postulaciones: diez días antes de la entrada, para alcanzar a entrevistar. */
-const VOLUNTARIADO_CIERRE = '5 de noviembre';
+const VOLUNTARIADO_CUPOS = 1;
+/** Las horas de intercambio por día. */
+const VOLUNTARIADO_HORAS = 5;
+/** Los días de intercambio. Descansa martes y miércoles, que son los flojos del hostel. */
+const VOLUNTARIADO_DIAS = 'de jueves a lunes';
 /**
- * Los cinco lugares se cubrieron el 29/10/2026, antes del cierre.
+ * Si el lugar ya está cubierto.
  *
  * Acá se decide una sola vez, y de acá lo leen los tres lados que tienen que
  * decir lo mismo: los textos de la ficha, el panel que reemplaza al formulario
@@ -219,10 +226,10 @@ const VOLUNTARIADO_CIERRE = '5 de noviembre';
  * página podría seguir invitando a postularse mientras el servidor rechaza —y
  * quien se postula se enteraría recién al apretar el botón—.
  *
- * Tipada `boolean` a propósito: con `as const` el `true` se vuelve literal y
- * el código de la convocatoria abierta queda inalcanzable para TypeScript.
+ * Tipada `boolean` a propósito: con `as const` el `false` se vuelve literal y
+ * el código del cupo lleno queda inalcanzable para TypeScript.
  */
-const VOLUNTARIADO_CUPO_LLENO: boolean = true;
+const VOLUNTARIADO_CUPO_LLENO: boolean = false;
 
 /**
  * Las reglas de la convocatoria, para el formulario de postulación.
@@ -236,11 +243,17 @@ export const CONVOCATORIA_VOLUNTARIADO = {
   fechas: VOLUNTARIADO_FECHAS,
   rango: VOLUNTARIADO_RANGO,
   cupos: VOLUNTARIADO_CUPOS,
-  cierre: VOLUNTARIADO_CIERRE,
-  /** Si los lugares ya están cubiertos. Cierra la postulación en los dos lados. */
+  /** Si el lugar ya está cubierto. Cierra la postulación en los dos lados. */
   cupoLleno: VOLUNTARIADO_CUPO_LLENO,
-  /** Estadía mínima, en días. La ficha dice «2 semanas». */
-  diasMinimos: 14,
+  horas: VOLUNTARIADO_HORAS,
+  dias: VOLUNTARIADO_DIAS,
+  /**
+   * El período completo es excluyente, así que no hay estadía mínima que
+   * elegir: o se cubren las dos fechas o no se entra. Por eso el formulario no
+   * pide fecha de llegada ni de salida —no hay nada que elegir— y pide en su
+   * lugar que se confirme el período entero.
+   */
+  periodoCompletoExcluyente: true,
   edadMinima: 18,
 } as const;
 
@@ -761,7 +774,7 @@ export const COURSES: Record<string, CourseData> = {
       { label: 'Duración', val: 'Mínimo 2 semanas · recomendamos 3 meses para practicar en todas las áreas' },
       { label: '¿Dónde?', val: 'Ecoescuela Tay Pichín · San Marcos Sierras, Córdoba' },
       { label: 'Práctica diaria', val: '4–6 hs en obra, huerta y sistemas productivos' },
-      { label: 'Ingreso', val: `Todos los lunes · todo el año, salvo del ${VOLUNTARIADO_RANGO}` },
+      { label: 'Ingreso', val: 'Todos los lunes · todo el año' },
     ],
     modulos: [
       { num: '🏗', title: 'Bioconstrucción', items: ['Técnicas con tierra cruda', 'Uso y lectura de materiales locales', 'Criterios constructivos en obra real', 'Revoques y terminaciones naturales'] },
@@ -819,14 +832,14 @@ export const COURSES: Record<string, CourseData> = {
       { id: 'camping', label: 'En zona de camping', precio: '$80.000', precioPor: 'semana', includes: ['Alimentación completa', 'Lugar de camping en Tay Pichín', 'Participación en todas las actividades'] },
       { id: 'habitacion', label: 'En habitación compartida', precio: '$120.000', precioPor: 'semana', includes: ['Alimentación completa', 'Habitación compartida en Tay Pichín', 'Participación en todas las actividades'], highlighted: true },
     ],
-    opcionesNota: `Podés extenderte a un mes, a tres meses o más según disponibilidad — consultanos por WhatsApp. Del ${VOLUNTARIADO_RANGO} la Inmersión Viva está pausada: en esa ventana la única entrada era la convocatoria de voluntariado, y sus ${VOLUNTARIADO_CUPOS} cupos ya están cubiertos.`,
+    opcionesNota: 'Podés extenderte a un mes, a tres meses o más según disponibilidad — consultanos por WhatsApp.',
     formCurso: 'Inmersión Viva · Tay Pichín',
     whatsapp: 'https://wa.me/5493549431594?text=Hola%2C%20quiero%20info%20de%20la%20Inmersi%C3%B3n%20Viva',
     opcionesLabel: 'Modalidad de participación',
     pedirFechasEstadia: true,
     ocultarCupos: true,
     becaOficio: true,
-    crossLink: { href: '/cursos/voluntariado', label: 'Nov–dic: voluntariado (cupo completo) →' },
+    crossLink: { href: '/cursos/voluntariado', label: `Verano: voluntariado en el ecohostel · ${VOLUNTARIADO_CUPOS} cupo →` },
   },
 
   /*
@@ -840,88 +853,80 @@ export const COURSES: Record<string, CourseData> = {
   'voluntariado': {
     slug: 'voluntariado',
     kind: 'inmersion',
-    badge: 'Cupo completo · postulaciones cerradas',
-    name: 'Voluntariado de Bioconstrucción',
-    subtitle: 'Cuatro semanas de obra real en Tay Pichín, sin costo de participación. Cinco personas, dos áreas y un curso de bioarquitectura que se sostiene entre todos.',
-    heroImg: '/img/cursos/bioarquitectura/3.jpg',
-    galeria: ['/img/cursos/bioarquitectura/7.jpg', '/img/taypichin/carousel/7.jpg', '/img/cursos/bioarquitectura/11.jpg', '/img/taypichin/carousel/9.jpg'],
-    tag: `${VOLUNTARIADO_RANGO} · Cupo completo`,
+    badge: 'Un solo cupo · período completo',
+    name: 'Voluntariado en el Ecohostel',
+    subtitle: 'Siete semanas sosteniendo el lugar que recibe a todo el mundo: habitaciones, espacios comunes y la puerta. Un solo cupo, del 16 de diciembre al 31 de enero.',
+    heroImg: '/img/taypichin/carousel/5.jpg',
+    galeria: ['/img/taypichin/carousel/7.jpg', '/img/taypichin/1.jpg', '/img/taypichin/carousel/8.jpg', '/img/taypichin/carousel/9.jpg'],
+    tag: `${VOLUNTARIADO_RANGO} · Un solo cupo`,
     fechas: VOLUNTARIADO_FECHAS,
     intro: [
-      `Del ${VOLUNTARIADO_RANGO} hay una obra que avanzar en Tay Pichín y el intensivo de Bioarquitectura que sostener. Para eso abrimos ${VOLUNTARIADO_CUPOS} lugares de voluntariado sin costo de participación: vos ponés el tiempo y las manos, nosotros la comida, el lugar donde dormir y el oficio de quienes construyen todos los días.`,
-      'Se trabaja de lunes a viernes, siete horas repartidas entre la mañana y la tarde, con la siesta y los fines de semana libres. No hace falta experiencia previa ni haber tocado el barro antes: hace falta ganas de aprender con el cuerpo y de sostener un espacio entre varios.',
-      `Los ${VOLUNTARIADO_CUPOS} lugares de esta convocatoria ya están cubiertos y cerramos las postulaciones. Dejamos la ficha publicada para que se vea de qué se trata, porque la convocatoria se vuelve a abrir. Si querés venir igual, la Inmersión Viva recibe todos los lunes del año fuera de esta ventana.`,
+      `Del ${VOLUNTARIADO_RANGO} es temporada alta en Tay Pichín y el ecohostel trabaja todos los días. Para esa ventana abrimos un solo lugar de voluntariado con prioridad en hostelería: vos ponés ${VOLUNTARIADO_HORAS} horas por día, ${VOLUNTARIADO_DIAS}, y a cambio tenés tu lugar para dormir en habitación compartida.`,
+      'Las tareas son las que sostienen un lugar que recibe gente: limpieza y orden de las habitaciones y los espacios comunes, recibir a quienes llegan y tareas básicas de pintura. No es obra ni es un curso: es el oficio de que un lugar esté impecable cuando alguien abre la puerta de su cuarto.',
+      'Martes y miércoles son libres, enteros. Es un solo cupo y es excluyente para quien pueda estar el período completo: una persona que llega a mitad de enero deja el hostel sin cubrir las semanas de más movimiento del año.',
     ],
     datos: [
-      { label: 'Cuándo', val: VOLUNTARIADO_RANGO },
+      { label: 'Cuándo', val: `${VOLUNTARIADO_RANGO} · período completo, excluyente` },
       { label: '¿Dónde?', val: 'Ecoescuela Tay Pichín · San Marcos Sierras, Córdoba' },
-      { label: 'Intercambio', val: '7 hs por día, de lunes a viernes · siesta y fines de semana libres' },
-      { label: 'Cupos', val: `${VOLUNTARIADO_CUPOS} personas · completo` },
-      { label: 'Estadía mínima', val: '2 semanas · prioridad para quien cubra el período completo' },
-      { label: 'Costo', val: 'Sin costo de participación · tres comidas vegetarianas por día' },
-      { label: 'Postulación', val: 'Cerrada · los lugares están cubiertos' },
+      { label: 'Intercambio', val: `${VOLUNTARIADO_HORAS} hs por día · 5 días por semana, ${VOLUNTARIADO_DIAS}` },
+      { label: 'Descanso', val: 'Martes y miércoles libres' },
+      { label: 'A cambio', val: 'Alojamiento en habitación compartida' },
+      { label: 'Cupo', val: `${VOLUNTARIADO_CUPOS} persona` },
+      { label: 'Comidas', val: 'No están incluidas · cocina y comedor de uso común' },
     ],
     paraQuien: [
-      'Querés aprender bioconstrucción haciéndola en una obra real, no en un taller de muestra',
-      'Podés sostener siete horas de intercambio físico al aire libre',
-      'Tenés ganas de aprender de bioconstrucción y del mantenimiento de un espacio vivo',
-      'Te interesa ver cómo se arma una formación desde adentro, no desde la silla',
-      'Venís con tu carpa, aislante térmico, bolsa de dormir y ropa de trabajo',
+      'Podés estar el período completo, del 16 de diciembre al 31 de enero, sin cortes',
+      'Te sale natural dejar un espacio limpio y en orden, y te das cuenta solo de lo que falta',
+      'Te sentís cómodo recibiendo gente que llega cansada de viajar',
+      'No te asusta una brocha: pintar una pared, una puerta, un marco',
+      'Buscás una base en las sierras para el verano y querés sostenerla con tu trabajo',
     ],
     vasASalir: [
-      'Preparar una mezcla de barro, probarla en el terreno y corregirla hasta que sirva',
-      'Levantar y revocar con tierra cruda sobre una construcción que queda en pie',
-      'Reconocer qué tipo de revoque usar en cada momento y en cada lugar',
-      'Usar y cuidar las herramientas de obra',
-      'Generar ciclos simbióticos en el diseño de un territorio',
-      'Sostener la logística de una formación: materiales, espacios y tiempos',
+      'Sostener la limpieza y el orden de un lugar que recibe huéspedes todos los días',
+      'Recibir a quien llega: la llave, el lugar, lo que hay que saber del predio y del pueblo',
+      'Preparar y pintar superficies con terminaciones simples',
+      'Organizar tu tiempo en turnos de cinco horas sin que se te vaya el día',
+      'Conocer San Marcos Sierras desde adentro y no de paso',
     ],
     modulos: [
-      { num: '🏗', title: 'Bioconstrucción', items: ['Técnicas con tierra cruda sobre obra abierta', 'Preparación de barro, mezclas y pruebas de campo', 'Revoques y terminaciones naturales', 'Uso y cuidado de la herramienta'] },
-      { num: '🧰', title: 'Mantenimiento del espacio', items: ['Reparaciones y puesta a punto de lo construido', 'Acopio, orden y cuidado de materiales', 'Agua, leña y los sistemas que sostienen la ecoescuela', 'Preparación de los espacios que reciben a los grupos'] },
-      {
-        num: '🎓',
-        title: 'Curso de Bioarquitectura · equipo logístico',
-        nota: `Del ${rangoFechas(BIOARQ_FECHAS, 'es')} se dicta el intensivo de Bioarquitectura, Construcción y Territorio y entrás como estudiante. El intercambio es ese: cursás, y a cambio sostenés la logística junto al equipo —materiales, cocina, armado y orden de los espacios—.`,
-        items: ['Participación completa en el intensivo, sin costo', 'Trabajo con el equipo que arma y sostiene la formación', 'Ver desde adentro cómo se prepara una clase en obra', 'Contacto directo con quienes vienen a formarse'],
-      },
+      { num: '🧹', title: 'Habitaciones y espacios comunes', items: ['Limpieza y puesta a punto de las habitaciones', 'Ropa de cama y preparación para quien llega', 'Orden y mantenimiento de los espacios compartidos', 'Cocina y comedor en condiciones de uso'] },
+      { num: '🔑', title: 'Recepción de huéspedes', items: ['Recibir a quien llega y mostrarle el lugar', 'Lo que hay que saber del predio, del agua y del pueblo', 'Coordinación de entradas y salidas con el equipo', 'Atención de lo que surge durante la estadía'] },
+      { num: '🎨', title: 'Pintura y mantenimiento básico', items: ['Preparación de superficies', 'Pintura de paredes, puertas y marcos', 'Arreglos chicos de lo que se va gastando', 'Cuidado y orden de la herramienta'] },
     ],
-    programaNota: `Las dos áreas no son un cronograma cerrado: se trabaja en lo que la obra necesita esa semana. La estadía mínima es de dos semanas, pero los ${VOLUNTARIADO_CUPOS} lugares se asignan primero a quienes puedan cubrir el período entero — entre otras cosas porque la participación en el curso de diciembre sólo alcanza a quien esté acá esos días.`,
+    programaNota: `Las tres áreas no son un cronograma cerrado: en temporada alta se trabaja en lo que el lugar necesita ese día. Son ${VOLUNTARIADO_HORAS} horas diarias, ${VOLUNTARIADO_DIAS}, y martes y miércoles quedan libres enteros.`,
     practico: {
       eyebrow: 'Antes de postularte',
       antes: 'Lo que conviene',
       enfasis: 'saber de antemano.',
       bloques: [
         {
-          icon: '🌅',
+          icon: '🔆',
           title: 'Un día acá',
           items: [
-            'Desayuno temprano y arranque en obra',
-            'Primer tramo de la mañana, el más largo',
-            'Almuerzo y break',
-            'Segundo tramo a media tarde, con el sol más bajo',
-            'Sábados y domingos libres para conocer la zona',
+            'Cinco horas de intercambio, repartidas según el movimiento del día',
+            'Las entradas y salidas de huéspedes marcan el ritmo',
+            'El resto del día es tuyo',
+            'Martes y miércoles, libres enteros',
           ],
         },
         {
           icon: '🎒',
-          title: 'Qué traer sí o sí',
+          title: 'Qué traer',
           items: [
-            'Carpa, aislante térmico y bolsa de dormir',
-            'Ropa de trabajo que puedas ensuciar de barro',
-            'Calzado cerrado y resistente',
+            'Ropa de trabajo que puedas manchar de pintura',
+            'Calzado cerrado y cómodo',
             'Gorro, protector solar y botella de agua',
-            'Linterna o frontal',
+            'Tus cosas de higiene personal',
           ],
         },
         {
-          icon: '🚿',
+          icon: '🛏',
           title: 'Qué hay en el lugar',
           items: [
+            'Lugar para dormir en habitación compartida',
             'Baños y duchas con agua caliente',
             'Cocina y comedor de uso común',
             'Señal de celular e internet',
-            'En la zona de camping no hay electricidad',
           ],
         },
         { icon: '🚌', title: 'Cómo llegar', items: [...COMO_LLEGAR] },
@@ -929,8 +934,8 @@ export const COURSES: Record<string, CourseData> = {
           icon: '✋',
           title: 'Lo que no está incluido',
           items: [
+            'Las comidas: cocinás vos, con la cocina a disposición',
             'El traslado hasta San Marcos Sierras',
-            'El equipo personal de acampe',
             'Cobertura médica o seguro de viaje',
             'Gastos personales y salidas',
           ],
@@ -940,35 +945,34 @@ export const COURSES: Record<string, CourseData> = {
     facilitadores: [JONATAN],
     aporte: {
       eyebrow: 'Qué incluye',
-      antes: 'Sin costo de',
-      enfasis: 'participación.',
-      nota: 'No se paga nada por estar, por comer ni por el curso de diciembre. Lo que ponés es el tiempo; el traslado hasta San Marcos Sierras y tu equipo de acampe corren por tu cuenta.',
+      antes: 'Tu lugar para',
+      enfasis: 'dormir.',
+      nota: 'El intercambio es por el alojamiento en habitación compartida y nada más: las comidas corren por tu cuenta y tenés la cocina a disposición para prepararlas. No se paga por estar y no se cobra por el trabajo.',
     },
     opciones: [
       {
-        id: 'camping',
-        label: 'Hospedaje en zona de camping',
+        id: 'habitacion',
+        label: 'Alojamiento en habitación compartida',
         precio: 'Sin costo',
         includes: [
-          'Tres comidas vegetarianas por día',
-          'Lugar en la zona de camping de Tay Pichín',
+          'Cama en habitación compartida de Tay Pichín',
           'Baños y duchas con agua caliente',
-          `Curso de Bioarquitectura del ${rangoFechas(BIOARQ_FECHAS, 'es')}`,
-          'Acompañamiento de los instructores en obra',
+          'Cocina y comedor de uso común',
+          'Martes y miércoles libres',
         ],
       },
     ],
-    opcionesNota: `Los ${VOLUNTARIADO_CUPOS} lugares ya están asignados. Para esta ventana no quedan vacantes; la Inmersión Viva sigue recibiendo todos los lunes del año fuera del ${VOLUNTARIADO_RANGO}.`,
+    opcionesNota: `Es un solo lugar y se elige. La postulación se lee, y si entra, seguimos con una entrevista por videollamada antes de confirmar nada.`,
     inscripcion: {
-      eyebrow: 'Postulación cerrada',
-      antes: 'El cupo está',
-      enfasis: 'completo.',
-      nota: `Los ${VOLUNTARIADO_CUPOS} lugares del ${VOLUNTARIADO_RANGO} ya están asignados. La próxima convocatoria se anuncia por acá y por Instagram.`,
+      eyebrow: 'Postulación abierta',
+      antes: 'Un solo',
+      enfasis: 'cupo.',
+      nota: `Las postulaciones están abiertas hasta que el lugar se cubra. Es excluyente poder estar ${VOLUNTARIADO_RANGO} completo.`,
     },
     // `opcionesLabel` y `pedirFechasEstadia` no van: los lee el formulario
     // genérico, y acá lo reemplaza el de postulación, que pide sus propias cosas.
-    formCurso: 'Voluntariado de Bioconstrucción · Tay Pichín',
-    whatsapp: 'https://wa.me/5493549431594?text=Hola%2C%20quiero%20postularme%20al%20voluntariado%20de%20bioconstrucci%C3%B3n',
+    formCurso: 'Voluntariado en el Ecohostel · Tay Pichín',
+    whatsapp: 'https://wa.me/5493549431594?text=Hola%2C%20quiero%20postularme%20al%20voluntariado%20del%20ecohostel',
     crossLink: { href: '/cursos/inmersion-viva', label: 'Sumate a la Inmersión Viva →' },
   },
 };
