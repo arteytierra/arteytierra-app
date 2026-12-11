@@ -38,10 +38,19 @@
  * pueda medir es más barato que convivir con eso desde ahora. El disparador
  * concreto: cuando `lib/textos/pt.ts` pase los 100 kB.
  */
-import { createContext, useContext, useMemo, Fragment, type ReactNode } from 'react';
+import { createContext, useContext, useMemo } from 'react';
+import type { ReactNode } from 'react';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
-import { partirEnfasis, type Traductor, type Valores } from '@arteytierra/i18n/catalogo';
+import type { Traductor } from '@arteytierra/i18n/catalogo';
 import { textos } from '@/lib/textos';
+import { rico, type TraductorRico } from '@/lib/enfasis';
+
+/**
+ * `rico` y su tipo viven en `lib/enfasis.tsx` desde la 2d-35, porque los
+ * necesita también una página de servidor y este archivo es de cliente. Se
+ * reexportan desde acá: era de acá de donde los importaba todo el mapa.
+ */
+export { rico, type TraductorRico };
 
 /** El traductor de castellano: interpola las marcas y no toca ningún catálogo. */
 const CASTELLANO: Traductor = textos(DEFAULT_LOCALE);
@@ -111,14 +120,6 @@ export function useLocale(): Locale {
   return useContext(CtxLocale);
 }
 
-/** Una oración traducida, con `*lo resaltado*` dibujado como se le indique. */
-export type TraductorRico = (
-  es: string,
-  valores?: Valores,
-  /** Cómo se dibuja lo resaltado. Por defecto, `<b>`. */
-  fuerte?: (texto: string) => ReactNode,
-) => ReactNode;
-
 /**
  * Como `useTextos()`, pero para las oraciones que resaltan algo adentro.
  *
@@ -151,29 +152,4 @@ export function useTextosRicos(): TraductorRico {
     () => (es, valores, fuerte) => rico(t, es, valores, fuerte),
     [t],
   );
-}
-
-/**
- * Lo mismo que `useTextosRicos()`, pero con el traductor a la vista.
- *
- * **Lo necesita quien monta el proveedor.** Un componente no puede leer el
- * contexto que él mismo provee: arriba de él no hay ninguno, así que el hook
- * le devolvería castellano siempre, en silencio y sin que nada se ponga rojo.
- * `MapaTerrenoApp` está en ese caso: tiene el `locale` como prop —es de ahí de
- * donde sale el de todos los demás—, arma su `t` con `textos(locale)` y llama
- * a esta función. Los paneles que cuelgan abajo usan el hook.
- */
-export function rico(
-  t: Traductor,
-  es: string,
-  valores?: Valores,
-  fuerte?: (texto: string) => ReactNode,
-): ReactNode {
-  const tramos = partirEnfasis(t(es, valores));
-  if (tramos.length === 1) return tramos[0]?.texto ?? '';
-  return tramos.map((tr, i) => (
-    <Fragment key={i}>
-      {tr.fuerte ? (fuerte ? fuerte(tr.texto) : <b>{tr.texto}</b>) : tr.texto}
-    </Fragment>
-  ));
 }

@@ -27,12 +27,18 @@ import { getCurrentUser } from '@/lib/auth/session';
  *
  * **Esto no se llama desde el layout raíz, y es deliberado.** `cookies()`,
  * `headers()` y `auth.getUser()` en el layout sacan de prerenderizado
- * **todas** las páginas de acequia, incluidas `/terminos`, `/privacidad` y
- * `/guia`, que hoy son estáticas. El `lang` del documento lo termina de
- * resolver `components/ScriptIdioma.tsx` en el navegador; esta función la
- * llaman las páginas que **ya eran dinámicas** porque consultan la sesión
- * —ingreso, cuenta, suscripción, el mapa—, así que traducirlas no cuesta
- * ningún renderizado que no se estuviera haciendo igual.
+ * **todas** las páginas de acequia, incluidas `/terminos` y `/privacidad`,
+ * que hoy son estáticas. El `lang` del documento lo termina de resolver
+ * `components/ScriptIdioma.tsx` en el navegador; esta función la llaman las
+ * páginas que **ya eran dinámicas** porque consultan la sesión —ingreso,
+ * cuenta, suscripción, el mapa—, así que traducirlas no cuesta ningún
+ * renderizado que no se estuviera haciendo igual.
+ *
+ * Las dos excepciones son `/auth/nueva-password` y, desde la 2d-35, `/guia`:
+ * son estáticas, se tradujeron igual y pasan a dinámicas el día que la
+ * bandera se prenda. Mientras esté apagada el atajo de abajo las deja
+ * prerenderizadas, así que el costo es futuro y está anotado en el docblock
+ * de cada una.
  *
  * El atajo de la primera línea sigue valiendo para cuando la bandera está
  * apagada: si no hay más de un idioma habilitado no hay nada que averiguar.

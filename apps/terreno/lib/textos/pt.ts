@@ -6695,4 +6695,673 @@ export const pt: Catalogo = {
   // El vacío del borrador del informe.
   'No hay datos de informe disponibles.': 'Não há dados de relatório disponíveis.',
   'Abrí este informe desde acequia.': 'Abra este relatório a partir de acequia.',
+  // ─── La guía de uso (2d-35) ──────────────────────────────────────────────
+  //
+  // El manual entero: la cáscara que escribe `app/guia/page.tsx` y, abajo,
+  // las doce tablas de contenido de `lib/guia.ts`. Es la primera página
+  // **estática** que se traduce, y la única que alguien puede leer antes de
+  // tener cuenta.
+  //
+  // Los nombres de plan —`Semilla`, `Personal`, `Profesional`, `Estudio`— van
+  // verbatim adentro de las oraciones que los nombran: son el catálogo de
+  // `packages/config/src/acequia.ts` y una sola fuente.
+  // El título de la pestaña y la descripción del enlace compartido.
+  'Guía de uso': 'Guia de uso',
+  'Cómo se lee un predio con acequia: para quién es, en qué orden trabajar, qué hace cada herramienta, de dónde sale cada dato y qué no hace la app.':
+    'Como se lê uma propriedade com acequia: para quem é, em que ordem trabalhar, o que cada ferramenta faz, de onde sai cada dado e o que o app não faz.',
+  'Manual de uso': 'Manual de uso',
+  'Cómo leer un predio.': 'Como ler uma propriedade.',
+  'acequia no es una lista de botones sueltos: es una cadena.':
+    'acequia não é uma lista de botões soltos: é uma corrente.',
+  'Los mojones dibujan el predio, el *clima* y el *relieve* son las dos raíces, y de ellas se desprende casi todo lo demás.':
+    'Os marcos desenham a propriedade, o *clima* e o *relevo* são as duas raízes, e delas decorre quase todo o resto.',
+  'Si entendés esas dos raíces, entendés la app entera.':
+    'Se você entende essas duas raízes, entende o app inteiro.',
+  'Antes de empezar, escribí tu pregunta.':
+    'Antes de começar, escreva a sua pergunta.',
+  'Por dónde captar agua, dónde ubicar la casa, cuántos animales entran, qué sector observar de cerca. Una lectura territorial sin pregunta devuelve muchos números y ninguna decisión.':
+    'Por onde captar água, onde situar a casa, quantos animais cabem, que setor observar de perto. Uma leitura territorial sem pergunta devolve muitos números e nenhuma decisão.',
+  'Primeros pasos': 'Primeiros passos',
+  'Secciones de la guía': 'Seções do guia',
+  // Los diez atajos de la barra de secciones, que son títulos cortos de lo
+  // que viene más abajo y no repiten el título largo de cada sección.
+  'Para quién es': 'Para quem é',
+  'Las herramientas': 'As ferramentas',
+  'Cómo se lee un número': 'Como se lê um número',
+  'Lo que no hace': 'O que não faz',
+  'El informe': 'O relatório',
+  'Los planes': 'Os planos',
+  'De dónde sale el relieve': 'De onde sai o relevo',
+  'Si algo no aparece': 'Se algo não aparece',
+  'Glosario': 'Glossário',
+  // 01 · Para quién es
+  'Para quién es esto': 'Para quem é isto',
+  'La misma lectura sirve a gente que llega con preguntas muy distintas. Estos son los recorridos más frecuentes, cada uno con lo que conviene mirar primero y con lo que esa persona en particular va a esperar y acequia no hace.':
+    'A mesma leitura serve a pessoas que chegam com perguntas muito diferentes. Estes são os percursos mais frequentes, cada um com o que convém olhar primeiro e com o que essa pessoa em particular vai esperar e acequia não faz.',
+  'Recorrido': 'Percurso',
+  'Ojo': 'Atenção',
+  // 02 · El orden de trabajo. «Riel» es «barra lateral», como en el
+  // onboarding del mapa.
+  'El orden de trabajo': 'A ordem de trabalho',
+  'El riel de herramientas de /mapa está ordenado según la Escala de Permanencia de P. A. Yeomans: de lo que no se puede cambiar a lo que cambia todos los años. No hace falta hacer todo, pero sí en este orden — cada peldaño deja habilitado el siguiente.':
+    'A barra lateral de ferramentas de /mapa está ordenada segundo a Escala de Permanência de P. A. Yeomans: do que não se pode mudar ao que muda todos os anos. Não é preciso fazer tudo, mas sim nesta ordem — cada degrau deixa o seguinte habilitado.',
+  'Por qué acá': 'Por que aqui',
+  'La lección práctica.': 'A lição prática.',
+  'Si abrís un panel de diseño y aparece vacío o te manda a calcular otra cosa, casi siempre falta una de las dos raíces.':
+    'Se você abre um painel de desenho e ele aparece vazio ou manda calcular outra coisa, quase sempre falta uma das duas raízes.',
+  'Corré *Clima* y *Topografía* y el resto se enciende solo.':
+    'Rode *Clima* e *Topografia* e o resto se acende sozinho.',
+  // 03 · Las herramientas
+  'Las herramientas, una por una': 'As ferramentas, uma por uma',
+  'Qué hace cada una, qué necesita tener calculado antes y qué deja disponible para las demás. Están agrupadas igual que en el riel del mapa.':
+    'O que cada uma faz, o que precisa ter calculado antes e o que deixa disponível para as demais. Estão agrupadas igual à barra lateral do mapa.',
+  'Necesita': 'Precisa',
+  'Produce': 'Produz',
+  'nada — es el punto de partida': 'nada — é o ponto de partida',
+  // 04 · Cómo se lee un número
+  'Cómo se lee un número de acequia': 'Como se lê um número de acequia',
+  'Esta app no falla estrellándose: fallaría imprimiendo un número plausible y equivocado, que alguien usaría para excavar. Por eso cada resultado viene con la información necesaria para saber cuánto pesa. Estas seis reglas valen para todos los paneles.':
+    'Este app não falha quebrando: falharia imprimindo um número plausível e errado, que alguém usaria para escavar. Por isso cada resultado vem com a informação necessária para saber quanto pesa. Estas seis regras valem para todos os painéis.',
+  // 05 · Lo que no hace
+  'Lo que acequia no hace': 'O que acequia não faz',
+  'Dicho en una lista y no escondido en la letra chica, porque es lo que evita que alguien tome una decisión cara con la herramienta equivocada.':
+    'Dito em uma lista e não escondido nas letras miúdas, porque é o que evita que alguém tome uma decisão cara com a ferramenta errada.',
+  // 06 · El informe, con las seis secciones que imprime.
+  'El informe: donde todo se junta': 'O relatório: onde tudo se junta',
+  'El producto final. Cada análisis que corriste aporta su sección; lo que no corriste, simplemente no aparece. Por eso conviene recorrer las dos raíces antes de generarlo.':
+    'O produto final. Cada análise que você rodou contribui com a sua seção; o que não rodou, simplesmente não aparece. Por isso convém percorrer as duas raízes antes de gerá-lo.',
+  'Portada': 'Capa',
+  'Nombre del predio, ubicación, superficie, perímetro, clima Köppen y el plano. Con tu logo y tus datos si tu plan lo incluye.':
+    'Nome da propriedade, localização, superfície, perímetro, clima Köppen e a prancha. Com o seu logo e os seus dados, se o seu plano incluir.',
+  'Los indicadores clave y los aspectos a considerar, según los umbrales de cada análisis.':
+    'Os indicadores-chave e os aspectos a considerar, segundo os limiares de cada análise.',
+  'Una sección por análisis': 'Uma seção por análise',
+  'Clima, suelo, agua, relieve, contexto… en orden, cada uno con la fuente del dato registrada.':
+    'Clima, solo, água, relevo, contexto… em ordem, cada um com a fonte do dado registrada.',
+  'Economía y carbono': 'Economia e carbono',
+  'El presupuesto con su retorno, y el carbono con su equivalencia.':
+    'O orçamento com o seu retorno, e o carbono com a sua equivalência.',
+  'Anexo': 'Anexo',
+  'Fuentes, métodos, licencias y notas. Acá queda registrado, por ejemplo, si calibraste la lluvia con una estación propia.':
+    'Fontes, métodos, licenças e notas. Aqui fica registrado, por exemplo, se você calibrou a chuva com uma estação própria.',
+  'Exportaciones': 'Exportações',
+  'Además del informe: imagen del plano, DXF para CAD, GeoJSON, KML y GPX.':
+    'Além do relatório: imagem da prancha, DXF para CAD, GeoJSON, KML e GPX.',
+  'Regla de oro': 'Regra de ouro',
+  'El informe refleja exactamente lo que calculaste. Y en el informe nada queda plegado: todas las cautelas se imprimen enteras, porque el papel se lee sin hacer clic.':
+    'O relatório reflete exatamente o que você calculou. E no relatório nada fica dobrado: todas as cautelas se imprimem inteiras, porque o papel se lê sem clicar.',
+  // 07 · Las capturas
+  'Así se ve': 'Assim fica',
+  'Capturas sobre un predio de prueba. Hacé clic para verlas en grande.':
+    'Capturas sobre uma propriedade de teste. Clique para vê-las em tamanho grande.',
+  // 08 · Los planes. El nombre de cada plan no se traduce y entra como dato
+  // en `{plan}`; los tres que la bajada nombra en prosa van verbatim.
+  'El plan {plan} empieza con {dias} días de acceso completo; si cancelás antes del primer cobro, la cuenta sigue en Semilla. Profesional y Estudio se cobran desde el primer día, y se puede pasar a ellos durante la prueba o después. Esta tabla se arma leyendo el mismo catálogo que aplica los permisos, así que no puede decir un precio que no sea el que se cobra.':
+    'O plano {plan} começa com {dias} dias de acesso completo; se você cancelar antes da primeira cobrança, a conta segue em Semilla. Profesional e Estudio são cobrados desde o primeiro dia, e é possível passar a eles durante o teste ou depois. Esta tabela se monta lendo o mesmo catálogo que aplica as permissões, então não pode dizer um preço que não seja o que se cobra.',
+  'gratis': 'grátis',
+  'US$ {mes}/mes · US$ {anual}/año': 'US$ {mes}/mês · US$ {anual}/ano',
+  '1 proyecto activo': '1 projeto ativo',
+  '{n} proyectos activos': '{n} projetos ativos',
+  '{n} cuentas': '{n} contas',
+  'el relieve, hasta {ha} ha': 'o relevo, até {ha} ha',
+  'Incluye': 'Inclui',
+  'Suma al plan anterior': 'Soma ao plano anterior',
+  '{proyectos} proyectos activos en vez de {antes}':
+    '{proyectos} projetos ativos em vez de {antes}',
+  '{cuentas} cuentas en vez de {antes}': '{cuentas} contas em vez de {antes}',
+  'El alta de este plan pasa por una persona: escribinos y lo damos de alta.':
+    'A ativação deste plano passa por uma pessoa: escreva para nós e nós ativamos.',
+  // 09 · De dónde sale el relieve. El nombre de cada fuente y su línea de
+  // atribución no entran: por el §4.2 se reproducen como se publicaron.
+  'Todo lo topográfico —curvas, escorrentías, cuencas, aptitud, keyline, master plan— sale de un modelo de elevación. Por defecto se usa el global; donde hay un servicio nacional de mayor resolución con licencia clara, la app lo elige sola. La fuente activa se muestra en el mapa y en el informe.':
+    'Tudo o que é topográfico —curvas, escoamentos, bacias, aptidão, keyline, master plan— sai de um modelo de elevação. Por padrão se usa o global; onde há um serviço nacional de maior resolução com licença clara, o app o escolhe sozinho. A fonte ativa aparece no mapa e no relatório.',
+  'el paso del archivo que subas': 'o passo do arquivo que você subir',
+  '~{fino} a {grueso} m de paso': '~{fino} a {grueso} m de passo',
+  '~{paso} m de paso': '~{paso} m de passo',
+  'El paso que figura arriba es el conservador: el que se puede prometer en cualquier punto de la cobertura, no el del folleto. Donde aparecen dos números es porque esa fuente publica las dos resoluciones del mismo lugar y la app pide la fina cuando el predio es lo bastante chico como para que la grilla la resuelva; cuál se usó lo dice el panel de topografía.':
+    'O passo que figura acima é o conservador: o que se pode prometer em qualquer ponto da cobertura, não o do folheto. Onde aparecem dois números é porque essa fonte publica as duas resoluções do mesmo lugar e o app pede a fina quando a propriedade é pequena o suficiente para que a grade a resolva; qual foi usada é o painel de topografia que diz.',
+  'Y el paso *efectivo* de tu predio puede ser mayor, porque también depende de cuántos nodos se muestrean sobre esa superficie.':
+    'E o passo *efetivo* da sua propriedade pode ser maior, porque também depende de quantos nós são amostrados sobre essa superfície.',
+  'Ese es el número que decide hasta qué intervalo de curvas tiene sentido dibujar.':
+    'Esse é o número que decide até que intervalo de curvas faz sentido desenhar.',
+  '¿Tu país no está en la lista?': 'Seu país não está na lista?',
+  'Bajá el modelo oficial y subilo con *Importar GeoTIFF* desde la barra de dibujo: tu propio modelo tiene prioridad sobre todos los demás.':
+    'Baixe o modelo oficial e suba-o com *Importar GeoTIFF* na barra de desenho: o seu próprio modelo tem prioridade sobre todos os demais.',
+  // 10 · Si algo no aparece
+  'Casi todas las veces que la app parece rota, en realidad está avisando el límite del dato. Estos son los casos frecuentes.':
+    'Quase todas as vezes que o app parece quebrado, na verdade ele está avisando o limite do dado. Estes são os casos frequentes.',
+  'Qué hacer': 'O que fazer',
+  // 11 · El glosario, y el pie de la página.
+  'Las palabras que la app usa sin explicar cada vez. Están acá porque la misma pantalla la lee alguien que diseña en permacultura y alguien que dimensiona una cañería, y no comparten vocabulario.':
+    'As palavras que o app usa sem explicar a cada vez. Estão aqui porque a mesma tela é lida por quem projeta em permacultura e por quem dimensiona uma tubulação, e os dois não compartilham vocabulário.',
+  'Aplicarlo en el mapa': 'Aplicar no mapa',
+  'Preguntar por una fuente': 'Perguntar por uma fonte',
+  'Dentro del mapa, Ctrl+K abre el buscador de herramientas y atajos.':
+    'Dentro do mapa, Ctrl+K abre o buscador de ferramentas e atalhos.',
+  // ── `lib/guia.ts` · 01 · los diez perfiles de lector ─────────────────────
+  //
+  // Cada uno tiene título, con qué pregunta llega, el recorrido que le
+  // conviene y lo que va a esperar y acequia no hace. Los nombres de
+  // herramienta que los recorridos encadenan son los rótulos del riel, así
+  // que se escriben como los dice el catálogo de arriba —«Marcos», «Solo»,
+  // «Bacia»— o el mismo nombre diría dos cosas distintas en la misma app.
+  'Tenés un campo y no sabés bien qué tenés':
+    'Você tem um campo e não sabe bem o que tem',
+  'Lo compraste, lo heredaste o lo venís usando hace años, pero nunca lo miraste entero: dónde junta agua, qué suelo hay, por qué el pasto crece distinto de un lado y del otro.':
+    'Você comprou, herdou ou vem usando há anos, mas nunca o olhou inteiro: onde junta água, que solo há, por que o pasto cresce diferente de um lado e do outro.',
+  'Mojones → Clima → Contexto → Topografía → Suelo. Con eso, en una tarde, tenés una lectura del lugar. Después Análisis y Aptitud te dicen dónde conviene cada cosa.':
+    'Marcos → Clima → Contexto → Topografia → Solo. Com isso, em uma tarde, você tem uma leitura do lugar. Depois Análise e Aptidão dizem onde convém cada coisa.',
+  'Los mojones los cargás vos y la app los toma como ciertos. Esto no define tus límites ni reemplaza un plano de mensura.':
+    'Os marcos são você que carrega e o app os toma como certos. Isto não define os seus limites nem substitui um levantamento topográfico registrado.',
+  'Estás por comprar y querés saber antes de firmar':
+    'Você está por comprar e quer saber antes de assinar',
+  '¿Tiene agua? ¿La pendiente deja construir? ¿Qué hay alrededor que no se ve desde el camino: una línea de alta tensión, un feedlot, un ducto?':
+    'Tem água? A declividade deixa construir? O que há em volta que não se vê da estrada: uma linha de alta tensão, um confinamento, um duto?',
+  'Clima → Cuenca → Topografía → Aptitud → Entorno. Casi todo se puede mirar antes de pisar el campo, y sirve para descartar rápido.':
+    'Clima → Bacia → Topografia → Aptidão → Entorno. Quase tudo se pode olhar antes de pisar no campo, e serve para descartar rápido.',
+  'Es una preselección, no una tasación ni un informe de dominio. Y en el entorno, un vacío significa «no está mapeado», no «no hay».':
+    'É uma pré-seleção, não uma avaliação de valor nem uma certidão de matrícula. E no entorno, um vazio significa «não está mapeado», não «não há».',
+  'Trabajás el campo': 'Você trabalha o campo',
+  'Querés más pasto, mejor distribución del agua y menos pérdidas. La pregunta no es qué hay: es cuánto aguanta y cómo se ordena.':
+    'Você quer mais pasto, melhor distribuição da água e menos perdas. A pergunta não é o que há: é quanto aguenta e como se organiza.',
+  'Clima → Calendario → Producción (ganadería) → Pastoreo → Represas y aguadas → Red de servicios.':
+    'Clima → Calendário → Produção (pecuária) → Pastoreio → Barragens e aguadas → Rede de serviços.',
+  'La receptividad se estima desde la lluvia y la superficie, no desde tu potrero. Es un punto de partida para ajustar con lo que ves, no un número para comprar hacienda.':
+    'A capacidade de suporte se estima a partir da chuva e da superfície, não do seu piquete. É um ponto de partida para ajustar com o que você vê, não um número para comprar gado.',
+  'Diseñás sistemas regenerativos': 'Você projeta sistemas regenerativos',
+  'Ya tenés el método; lo que falta es el sitio en números: dónde está el keypoint, cuánto cae, cuánto escurre, qué zona aguanta qué.':
+    'Você já tem o método; o que falta é o sítio em números: onde está o keypoint, quanto cai, quanto escoa, que zona aguenta o quê.',
+  'El riel de /mapa está ordenado según la Escala de Permanencia de Yeomans: bajás peldaño por peldaño y el diseño sale en orden. Master Plan, Zonas, Sectores, Keyline y Swales cierran el trabajo.':
+    'A barra lateral de /mapa está ordenada segundo a Escala de Permanência de Yeomans: você desce degrau por degrau e o projeto sai em ordem. Master Plan, Zonas, Setores, Keyline e Swales fecham o trabalho.',
+  'El Master Plan propone, no decide: ubica según zonas, aptitud y afinidades entre usos. El criterio de sitio —lo que sólo se sabe caminando— lo ponés vos.':
+    'O Master Plan propõe, não decide: situa segundo zonas, aptidão e afinidades entre usos. O critério de sítio —o que só se sabe caminhando— é você que põe.',
+  'Sos arquitecta o arquitecto': 'Você é arquiteta ou arquiteto',
+  'Implantación: dónde va la casa, con qué orientación, por dónde entra, cómo llega el agua y qué se ve desde ahí.':
+    'Implantação: onde vai a casa, com que orientação, por onde se entra, como chega a água e o que se vê de lá.',
+  'Topografía → Solar → Sombras → Visibilidad → Aptitud → Caminos → Red de servicios. El informe sale con tu logo y tus datos.':
+    'Topografia → Solar → Sombras → Visibilidade → Aptidão → Caminhos → Rede de serviços. O relatório sai com o seu logo e os seus dados.',
+  'Las cotas vienen de un modelo de elevación, no de un relevamiento. Para proyecto ejecutivo necesitás medición propia — y si la tenés, la importás como GeoTIFF y la app la usa con prioridad sobre todo lo demás.':
+    'As cotas vêm de um modelo de elevação, não de um levantamento. Para projeto executivo você precisa de medição própria — e se tiver, importa como GeoTIFF e o app a usa com prioridade sobre todo o resto.',
+  'Sos ingeniera o ingeniero agrónomo':
+    'Você é engenheira ou engenheiro agrônomo',
+  'Balance hídrico, lámina y turno de riego, receptividad, carbono del suelo. Números para dimensionar, con el método a la vista.':
+    'Balanço hídrico, lâmina e turno de irrigação, capacidade de suporte, carbono do solo. Números para dimensionar, com o método à vista.',
+  'Clima → Suelo → Riego → Producción → Carbono → Cuenca. Cada panel dice con qué método calculó y en qué rango vale.':
+    'Clima → Solo → Irrigação → Produção → Carbono → Bacia. Cada painel diz com que método calculou e em que faixa vale.',
+  'El suelo es una estimación satelital de {paso}: sirve para dimensionar, no reemplaza el análisis de laboratorio. Cuando tengas el tuyo, el panel te dice si coincide con lo que el clima predice — y cuando no coincide, a quién culpar.':
+    'O solo é uma estimativa de satélite de {paso}: serve para dimensionar, não substitui a análise de laboratório. Quando você tiver a sua, o painel diz se coincide com o que o clima prevê — e quando não coincide, de quem suspeitar.',
+  'Desarrollás o loteás': 'Você incorpora ou loteia',
+  'Cuánto del predio es aprovechable, por dónde van los caminos y los servicios, qué cuesta la infraestructura y en cuánto se recupera.':
+    'Quanto da propriedade é aproveitável, por onde vão os caminhos e os serviços, quanto custa a infraestrutura e em quanto tempo se recupera.',
+  'Topografía → Aptitud → Cuenca → Caminos → Red de servicios → Economía. La capa de riesgo de erosión marca temprano lo que después cuesta caro.':
+    'Topografia → Aptidão → Bacia → Caminhos → Rede de serviços → Economia. A camada de risco de erosão marca cedo o que depois custa caro.',
+  'Aptitud no es factibilidad. No conoce el código de ordenamiento de tu municipio, ni retiros, ni servidumbres, ni el estudio de impacto ambiental que te van a pedir.':
+    'Aptidão não é viabilidade. Não conhece o plano diretor do seu município, nem recuos, nem servidões, nem o estudo de impacto ambiental que vão pedir.',
+  'Sos topógrafo o agrimensora': 'Você é topógrafo ou agrimensora',
+  'Ya tenés el relevamiento. Lo que buscás es qué hacer con él: análisis, planos y entregables sobre tu propia medición.':
+    'Você já tem o levantamento. O que busca é o que fazer com ele: análises, pranchas e entregáveis sobre a sua própria medição.',
+  'Mojones por coordenadas (decimal, GMS o UTM), rumbos y replanteo, importación de KML/KMZ/CSV, importación de tu DEM en GeoTIFF, y exportación a DXF, GeoJSON, KML y GPX.':
+    'Marcos por coordenadas (decimal, GMS ou UTM), azimutes e locação, importação de KML/KMZ/CSV, importação do seu DEM em GeoTIFF, e exportação para DXF, GeoJSON, KML e GPX.',
+  'acequia no hace mensura. No determina límites, no tiene validez catastral y toma como ciertas las coordenadas que le cargás. El valor está del otro lado: el análisis que se apoya sobre tu medición.':
+    'acequia não faz levantamento topográfico oficial. Não determina limites, não tem validade cadastral e toma como certas as coordenadas que você carrega. O valor está do outro lado: a análise que se apoia na sua medição.',
+  'Trabajás con comunidades, cooperativas u organizaciones':
+    'Você trabalha com comunidades, cooperativas ou organizações',
+  'Necesitás una lectura del territorio que además diga de quién es el conocimiento que aparece y de dónde salió cada dato.':
+    'Você precisa de uma leitura do território que além disso diga de quem é o conhecimento que aparece e de onde saiu cada dado.',
+  'Contexto reúne la ecorregión, las prácticas fechadas del territorio, los saberes con licencia clara y, donde el censo del país lo publica, la presencia de pueblos originarios con su denominador explícito.':
+    'Contexto reúne a ecorregião, as práticas datadas do território, os saberes com licença clara e, onde o censo do país publica, a presença de povos originários com o seu denominador explícito.',
+  'Hay ecorregiones donde la sección de saberes aparece vacía, y es una decisión: preferimos decir que no encontramos algo con atribución clara antes que llenar el hueco con algo que no podemos citar.':
+    'Há ecorregiões onde a seção de saberes aparece vazia, e é uma decisão: preferimos dizer que não encontramos algo com atribuição clara a preencher o vazio com algo que não podemos citar.',
+  'Enseñás o estudiás': 'Você ensina ou estuda',
+  'Querés mostrar cómo se lee un sitio, con el dato y el método a la vista en vez de un resultado que aparece solo.':
+    'Você quer mostrar como se lê um sítio, com o dado e o método à vista em vez de um resultado que aparece sozinho.',
+  'Cualquier recorrido sirve, porque en cada panel se ve el número, su fuente, su escala y su límite. El informe imprime el método y las cautelas completas.':
+    'Qualquer percurso serve, porque em cada painel se vê o número, a sua fonte, a sua escala e o seu limite. O relatório imprime o método e as cautelas completas.',
+  'Las licencias de los datos son abiertas pero no son todas iguales. Si vas a publicar, respetá la atribución que la app declara en el anexo del informe.':
+    'As licenças dos dados são abertas, mas não são todas iguais. Se você for publicar, respeite a atribuição que o app declara no anexo do relatório.',
+  // ── `lib/guia.ts` · 02 · los siete peldaños de la Escala ─────────────────
+  //
+  // Los títulos ya están arriba: son los mismos rótulos que el riel. Acá van
+  // el qué se decide en cada uno y el por qué va ahí y no antes.
+  'Dónde está y hasta dónde llega. Los mojones cierran el polígono y de ahí salen superficie, perímetro y centroide.':
+    'Onde está e até onde vai. Os marcos fecham o polígono e daí saem superfície, perímetro e centroide.',
+  'Sin polígono no hay nada que analizar: todas las consultas de datos se hacen sobre este contorno.':
+    'Sem polígono não há nada a analisar: todas as consultas de dados são feitas sobre este contorno.',
+  'Cuánto llueve, cuánto pide la atmósfera, cuándo hiela, qué ecosistema es éste y qué hay alrededor.':
+    'Quanto chove, quanto pede a atmosfera, quando geia, que ecossistema é este e o que há em volta.',
+  'El clima es lo único que no se puede cambiar. Define qué vegetación es posible, y la vegetación termina de definir el suelo.':
+    'O clima é a única coisa que não se pode mudar. Define que vegetação é possível, e a vegetação acaba de definir o solo.',
+  'La forma del terreno —pendientes, curvas, por dónde corre el agua— y lo que hay abajo: el perfil del suelo y la roca madre.':
+    'A forma do terreno —declividades, curvas, por onde corre a água— e o que há embaixo: o perfil do solo e a rocha de base.',
+  'La forma casi no se cambia, y cuando se cambia cuesta movimiento de suelo. Todo lo que viene después se apoya acá.':
+    'A forma quase não se muda, e quando se muda custa movimento de terra. Tudo o que vem depois se apoia aqui.',
+  'De dónde viene, adónde va y dónde se guarda: cuenca de aporte, represas, aguadas, keyline, swales, red y riego.':
+    'De onde vem, para onde vai e onde se guarda: bacia de contribuição, barragens, aguadas, keyline, swales, rede e irrigação.',
+  'El agua es el tercer peldaño porque depende del relieve y del clima, y porque define los caminos: en un diseño bien hecho, el camino y la línea de agua son casi la misma traza.':
+    'A água é o terceiro degrau porque depende do relevo e do clima, e porque define os caminhos: em um projeto bem feito, o caminho e a linha de água são quase o mesmo traçado.',
+  'Dónde va cada cosa. Zonas de permacultura, sectores de energía que entran al predio, y los elementos construidos ubicados a escala.':
+    'Onde vai cada coisa. Zonas de permacultura, setores de energia que entram na propriedade, e os elementos construídos situados em escala.',
+  'Recién acá tiene sentido ubicar: una casa mal puesta se puede mover en el plano, pero no se puede mover el valle al que mira.':
+    'Só aqui faz sentido situar: uma casa mal posta se pode mover na prancha, mas não se pode mover o vale para o qual ela olha.',
+  'Lo que el predio produce y cómo se maneja: pastoreo rotativo, cultivos, silvopastura, cortinas, cortafuegos, carbono.':
+    'O que a propriedade produz e como se maneja: pastoreio rotativo, cultivos, sistema silvipastoril, quebra-ventos, aceiros, carbono.',
+  'Es lo más fácil de cambiar y lo que más cambia. Va último a propósito: decidir el cultivo antes que el agua es el orden inverso al que funciona.':
+    'É o mais fácil de mudar e o que mais muda. Vai por último de propósito: decidir o cultivo antes da água é a ordem inversa da que funciona.',
+  'Entrega': 'Entrega',
+  'El informe, el presupuesto con retorno, las exportaciones y el proyecto guardado en la nube.':
+    'O relatório, o orçamento com retorno, as exportações e o projeto salvo na nuvem.',
+  'El informe refleja exactamente lo que calculaste: lo que no corriste, no aparece.':
+    'O relatório reflete exatamente o que você calculou: o que não rodou, não aparece.',
+  // ── `lib/guia.ts` · 03 · las treinta y cinco herramientas ────────────────
+  //
+  // Para cada una: qué hace, qué necesita calculado antes y qué deja
+  // disponible. Los nombres de clase de cobertura que la prosa nombra en
+  // minúscula —mata, campo, cultivo— son los de `CLASES_WC` y no palabras
+  // sueltas; el vocabulario de plomería y de pastoreo es el que ya fijaron
+  // la 2d-32 y la 2d-25.
+  //
+  // Lo que `necesita` cada herramienta es el nombre de otra en minúscula, y
+  // la minúscula es otra clave: «Marcos» es el rótulo del riel y «marcos» es
+  // esto.
+  'mojones': 'marcos',
+  'caminos': 'caminhos',
+  'topografía': 'topografia',
+  'Los vértices del terreno. Los cargás por coordenadas (decimal, grados-minutos-segundos o UTM), haciendo clic en el mapa, o importando un KML, KMZ o CSV. También calcula rumbos y distancias para replanteo.':
+    'Os vértices do terreno. Você os carrega por coordenadas (decimal, graus-minutos-segundos ou UTM), clicando no mapa, ou importando um KML, KMZ ou CSV. Também calcula azimutes e distâncias para locação.',
+  'el predio: superficie, perímetro, centroide':
+    'a propriedade: superfície, perímetro, centroide',
+  'El clima del lugar a partir de series satelitales, con la lluvia afinada por fuentes de mayor detalle donde existen. Calcula temperaturas, lluvia mensual, evapotranspiración potencial (cuánta agua «pide» la atmósfera), el balance hídrico mes a mes, la clasificación de Köppen —leída del mapa, y con la deriva entre períodos— y el índice de aridez.':
+    'O clima do lugar a partir de séries de satélite, com a chuva refinada por fontes de maior detalhe onde existem. Calcula temperaturas, chuva mensal, evapotranspiração potencial (quanta água a atmosfera «pede»), o balanço hídrico mês a mês, a classificação de Köppen —lida do mapa, e com a deriva entre períodos— e o índice de aridez.',
+  'lluvia · ETP · balance · Köppen · aridez':
+    'chuva · ETP · balanço · Köppen · aridez',
+  'La línea de base viva y el vecindario. Trae las especies registradas en la zona con su estado de conservación, las referencias del entorno —localidades, rutas, cursos de agua— y el contexto actual: qué industria, qué ductos y qué líneas eléctricas hay alrededor, a cuántos kilómetros y en qué rumbo, sin nombrar a nadie.':
+    'A linha de base viva e a vizinhança. Traz as espécies registradas na região com o seu estado de conservação, as referências do entorno —localidades, rodovias, cursos de água— e o contexto atual: que indústria, que dutos e que linhas elétricas há em volta, a quantos quilômetros e em que azimute, sem nomear ninguém.',
+  'biodiversidad registrada · entorno · contexto actual':
+    'biodiversidade registrada · entorno · contexto atual',
+  'Qué ecosistema es éste. Clasifica el punto en su ecorregión y su bioma, describe la vegetación de base, y suma lo que se sabe del territorio: prácticas fechadas, saberes con licencia clara, y la presencia de pueblos originarios donde el censo del país la publica. También muestra a dónde va este clima y qué se cultiva en los lugares que ya tienen el clima que acá se viene.':
+    'Que ecossistema é este. Classifica o ponto na sua ecorregião e no seu bioma, descreve a vegetação de base, e soma o que se sabe do território: práticas datadas, saberes com licença clara, e a presença de povos originários onde o censo do país a publica. Também mostra para onde vai este clima e o que se cultiva nos lugares que já têm o clima que aqui está por vir.',
+  'ecorregión · bioma · análogos climáticos':
+    'ecorregião · bioma · análogos climáticos',
+  'Las ventanas del año: meses fríos y cálidos, época seca y húmeda, riesgo de helada. Ajustado al hemisferio que corresponde.':
+    'As janelas do ano: meses frios e quentes, época seca e úmida, risco de geada. Ajustado ao hemisfério que corresponde.',
+  'ventanas estacionales': 'janelas estacionais',
+  'El arco del sol sobre el terreno y las horas de sol a lo largo del año, con los rumbos reales de salida y puesta en cada estación.':
+    'O arco do sol sobre o terreno e as horas de sol ao longo do ano, com os azimutes reais de nascer e pôr em cada estação.',
+  'arco solar · horas de sol': 'arco solar · horas de sol',
+  'El relieve, muestreado de un modelo de elevación. De acá salen la pendiente media, el desnivel, las curvas de nivel y las líneas de escurrimiento. Podés importar tu propio relevamiento en GeoTIFF y tiene prioridad sobre cualquier otra fuente.':
+    'O relevo, amostrado de um modelo de elevação. Daqui saem a declividade média, o desnível, as curvas de nível e as linhas de escoamento. Você pode importar o seu próprio levantamento em GeoTIFF e ele tem prioridade sobre qualquer outra fonte.',
+  'pendiente · curvas · escorrentía · relieve 3D':
+    'declividade · curvas · escoamento · relevo 3D',
+  'Corre el relieve completo y propone los mejores sitios de represa, ordenados por eficiencia —cuánta agua junta por metro cúbico de tierra movida—, y enciende el análisis hídrico de escorrentías. Acá también se ve el riesgo de erosión, cruzando pendiente con flujo acumulado.':
+    'Roda o relevo completo e propõe os melhores sítios de barragem, ordenados por eficiência —quanta água junta por metro cúbico de terra movida—, e acende a análise hídrica de escoamentos. Aqui também se vê o risco de erosão, cruzando declividade com fluxo acumulado.',
+  'sitios de represa · escorrentías · riesgo de erosión':
+    'sítios de barragem · escoamentos · risco de erosão',
+  'El perfil del suelo por profundidad: pH, textura, carbono orgánico, densidad aparente y nitrógeno. Además explica por qué el suelo es así —predice qué suelo haría este clima y lo compara con el medido— y dice qué roca hay abajo y qué le hereda.':
+    'O perfil do solo por profundidade: pH, textura, carbono orgânico, densidade aparente e nitrogênio. Além disso explica por que o solo é assim —prevê que solo este clima faria e o compara com o medido— e diz que rocha há embaixo e o que ela lhe herda.',
+  'mojones (y clima, para la lectura del porqué)':
+    'marcos (e clima, para a leitura do porquê)',
+  'perfil · agua útil · roca madre':
+    'perfil · água disponível · rocha de base',
+  'Qué cubre el suelo hoy según el mapa satelital de cobertura: bosque, pastizal, cultivo, agua, construido. Es la línea de base de la que partís.':
+    'O que cobre o solo hoje segundo o mapa de cobertura por satélite: mata, campo, cultivo, água, construído. É a linha de base da qual você parte.',
+  'cobertura actual': 'cobertura atual',
+  'Cruza la pendiente con las líneas de escurrimiento —corregida por la ficha del ecosistema— para decir dónde conviene cada uso: dónde construir, dónde cultivar, dónde forestar, qué dejar como reserva. Las zonas se pueden volcar directo al diseño.':
+    'Cruza a declividade com as linhas de escoamento —corrigida pela ficha do ecossistema— para dizer onde convém cada uso: onde construir, onde cultivar, onde florestar, o que deixar como reserva. As zonas podem ir direto para o projeto.',
+  'zonas de aptitud → Zonas': 'zonas de aptidão → Zonas',
+  'Elegís un punto de cierre y delimita toda la superficie que drena hacia ahí. Después estima, para la tormenta de diseño que definas, cuánta agua escurre y con qué caudal pico, por el método de la Curva Número, que combina suelo y cobertura.':
+    'Você escolhe um ponto de fechamento e ele delimita toda a superfície que drena para lá. Depois estima, para a tormenta de projeto que você definir, quanta água escoa e com que vazão de pico, pelo método da Curva-Número, que combina solo e cobertura.',
+  'topografía (mejora con suelo y cobertura)':
+    'topografia (melhora com solo e cobertura)',
+  'área · tiempo de concentración · volumen · caudal pico':
+    'área · tempo de concentração · volume · vazão de pico',
+  'Ubica el agua sobre el relieve: sitios de represa por eficiencia, dimensionado del embalse de ladera con su balance de excavación y relleno, el muro, la simulación del año mes a mes, y las aguadas y bebederos con su radio de cobertura.':
+    'Situa a água sobre o relevo: sítios de barragem por eficiência, dimensionamento do reservatório de encosta com o seu balanço de escavação e aterro, o maciço, a simulação do ano mês a mês, e as aguadas e bebedouros com o seu raio de cobertura.',
+  'topografía · clima': 'topografia · clima',
+  'represas · aguadas · balance anual': 'barragens · aguadas · balanço anual',
+  'El trazado de caminos internos, con su perfil de elevación. Además de organizar la circulación, son el esqueleto por donde después corre la red de servicios.':
+    'O traçado de caminhos internos, com o seu perfil de elevação. Além de organizar a circulação, são o esqueleto por onde depois corre a rede de serviços.',
+  'se dibuja a mano (o lo propone el Master Plan)':
+    'desenha-se à mão (ou o Master Plan o propõe)',
+  'trazas → Red de servicios': 'traçados → Rede de serviços',
+  'El patrón de líneas clave de Yeomans trazado sobre el relieve: guías para arar y mover el agua de los valles hacia las lomas, distribuyéndola pareja en la ladera.':
+    'O padrão de linhas-chave de Yeomans traçado sobre o relevo: guias para arar e mover a água dos vales para as elevações, distribuindo-a de modo uniforme na encosta.',
+  'guías keyline + keypoint': 'guias keyline + keypoint',
+  'Zanjas de infiltración a nivel sobre las curvas, para frenar e infiltrar el agua de lluvia en la ladera. Calcula el largo, la franja de captación, la separación recomendada según la pendiente y el volumen que retiene.':
+    'Valas de infiltração em nível sobre as curvas, para frear e infiltrar a água de chuva na encosta. Calcula o comprimento, a faixa de captação, o espaçamento recomendado segundo a declividade e o volume que retém.',
+  'líneas de swale · volumen infiltrado':
+    'linhas de swale · volume infiltrado',
+  'La red de servicios del predio siguiendo la traza de los caminos: agua, riego, gas, electricidad, cloacas o datos. Para agua y riego dimensiona de verdad —caudal a partir de los artefactos conectados, diámetro mínimo, pérdida de carga y bomba—; para gas y electricidad sólo mide el recorrido, porque son otra física y otras normas.':
+    'A rede de serviços da propriedade seguindo o traçado dos caminhos: água, irrigação, gás, eletricidade, esgoto ou dados. Para água e irrigação dimensiona de verdade —vazão a partir dos aparelhos conectados, diâmetro mínimo, perda de carga e bomba—; para gás e eletricidade só mede o percurso, porque são outra física e outras normas.',
+  'trazas · diámetros · bombeo': 'traçados · diâmetros · bombeamento',
+  'Dimensiona el sistema completo. Cruza cuánta agua pide el cultivo con cuánta retiene el suelo y, según el método que elijas y su eficiencia, calcula lámina neta y bruta, cada cuántos días regar, qué caudal hace falta y cuántas horas de riego por día en el mes pico.':
+    'Dimensiona o sistema completo. Cruza quanta água o cultivo pede com quanta o solo retém e, segundo o método que você escolher e a sua eficiência, calcula lâmina líquida e bruta, a cada quantos dias irrigar, que vazão é necessária e quantas horas de irrigação por dia no mês de pico.',
+  'clima (mejora mucho con suelo)': 'clima (melhora muito com solo)',
+  'lámina · turno · caudal · volumen anual':
+    'lâmina · turno · vazão · volume anual',
+  'Cuánta agua de lluvia podés cosechar de techos y superficies duras, mes a mes. La base para dimensionar tanques y cisternas.':
+    'Quanta água de chuva você pode colher de telhados e superfícies duras, mês a mês. A base para dimensionar caixas e cisternas.',
+  'agua cosechable por mes': 'água aproveitável por mês',
+  'La pregunta que las demás herramientas de agua contestan por partes: ¿alcanza? Cargás todo lo que guarda agua en el predio —las represas que diseñaste, las cisternas, los tanques— y todo lo que la entrega —nacientes, vertientes, pozos, con su caudal—, y lo cruza contra el consumo de Captación: ingresos y egresos por trimestre, y cuántos días aguanta la reserva en la racha seca medida de este predio. Descuenta la evaporación del espejo y la infiltración del vaso, que en una represa somera de verano pueden superar el consumo de todo el predio.':
+    'A pergunta que as demais ferramentas de água respondem por partes: dá conta? Você carrega tudo o que guarda água na propriedade —as barragens que projetou, as cisternas, as caixas— e tudo o que a entrega —nascentes, minas, poços, com a sua vazão—, e ele cruza isso contra o consumo de Captação: entradas e saídas por trimestre, e quantos dias a reserva aguenta na estiagem medida desta propriedade. Desconta a evaporação do espelho e a infiltração do fundo, que em uma barragem rasa de verão podem superar o consumo de toda a propriedade.',
+  'clima con extremos · Captación': 'clima com extremos · Captação',
+  'balance trimestral · días de autonomía':
+    'balanço trimestral · dias de autonomia',
+  'Marcás la zona 0 —la casa o el edificio principal— y el acceso, declarás el programa del predio con sus superficies, y el motor ubica cada elemento dentro del terreno según las zonas de permacultura, la aptitud y las afinidades entre usos, y traza los caminos que conectan todo desde el acceso.':
+    'Você marca a zona 0 —a casa ou o edifício principal— e o acesso, declara o programa da propriedade com as suas superfícies, e o motor situa cada elemento dentro do terreno segundo as zonas de permacultura, a aptidão e as afinidades entre usos, e traça os caminhos que conectam tudo a partir do acesso.',
+  'topografía · zona 0 · acceso': 'topografia · zona 0 · acesso',
+  'ubicaciones + caminos sugeridos': 'localizações + caminhos sugeridos',
+  'La zonificación de permacultura, de la zona 0 a la 5, según la frecuencia con que vas a ir a cada lugar. Puede recibir directamente las zonas calculadas por Aptitud.':
+    'O zoneamento de permacultura, da zona 0 à 5, segundo a frequência com que você vai a cada lugar. Pode receber diretamente as zonas calculadas por Aptidão.',
+  'Aptitud (o se dibuja a mano)': 'Aptidão (ou desenha-se à mão)',
+  'zonas de manejo': 'zonas de manejo',
+  'Las energías que entran al predio de afuera —sol, vientos dominantes, riesgo de fuego, ruido— dibujadas según el clima y el relieve, con los rumbos correctos para el hemisferio.':
+    'As energias que entram na propriedade de fora —sol, ventos dominantes, risco de fogo, ruído— desenhadas segundo o clima e o relevo, com os azimutes corretos para o hemisfério.',
+  'clima · topografía': 'clima · topografia',
+  'sectores de energía': 'setores de energia',
+  'Elementos a escala real sobre el mapa: árboles con su copa, vehículos, canteros y masas de vegetación. Los redondos se estampan con un clic; los canteros y las masas se dibujan vértice por vértice. Se ven también en la vista 3D.':
+    'Elementos em escala real sobre o mapa: árvores com a sua copa, veículos, canteiros e maciços de vegetação. Os redondos se estampam com um clique; os canteiros e os maciços se desenham vértice por vértice. Aparecem também na vista 3D.',
+  'elementos dibujados a escala': 'elementos desenhados em escala',
+  'Símbolos de infraestructura colocados como pines editables: tanques, molinos, tranqueras, galpones, postes. Sirven para registrar lo que ya existe antes de proyectar lo que falta.':
+    'Símbolos de infraestrutura colocados como pinos editáveis: caixas, moinhos, porteiras, galpões, postes. Servem para registrar o que já existe antes de projetar o que falta.',
+  'puntos de referencia': 'pontos de referência',
+  'Cómo caen las sombras del relieve —y de lo que tenga altura en el plano— a distintas horas y estaciones. Muestra qué sectores quedan sombreados y cuáles reciben sol pleno.':
+    'Como caem as sombras do relevo —e do que tiver altura na prancha— em diferentes horas e estações. Mostra que setores ficam sombreados e quais recebem sol pleno.',
+  'mapa de sombras': 'mapa de sombras',
+  'Desde un punto que elegís, qué partes del terreno se ven y cuáles quedan tapadas por el relieve. Sirve tanto para buscar vista como para buscar privacidad.':
+    'A partir de um ponto que você escolhe, que partes do terreno se veem e quais ficam tapadas pelo relevo. Serve tanto para buscar vista como para buscar privacidade.',
+  'cuenca visual': 'bacia visual',
+  'Convierte la receptividad en un plan concreto: en cuántos potreros dividir, cuántos días ocupar cada uno, cuánto alambre y cuántos bebederos hacen falta. Es el pastoreo rotativo puesto en números, con su calendario de rotación.':
+    'Converte a capacidade de suporte em um plano concreto: em quantos piquetes dividir, quantos dias ocupar cada um, quanto arame e quantos bebedouros são necessários. É o pastoreio rotativo posto em números, com o seu calendário de rotação.',
+  'clima · superficie': 'clima · superfície',
+  'balance forrajero · rotación · materiales':
+    'balanço forrageiro · rotação · materiais',
+  'El potencial productivo según el clima, en dos módulos. En cultivo, compara mes a mes la lluvia contra lo que el cultivo necesita y muestra el déficit a reponer con riego. En ganadería, estima cuánto forraje crece y cuántos animales sostiene el campo.':
+    'O potencial produtivo segundo o clima, em dois módulos. Em cultivo, compara mês a mês a chuva contra o que o cultivo precisa e mostra o déficit a repor com irrigação. Em pecuária, estima quanta forragem cresce e quantos animais o campo sustenta.',
+  'déficit de riego · receptividad':
+    'déficit de irrigação · capacidade de suporte',
+  'Hileras de árboles a nivel sobre las curvas, con pasto entre ellas: sombra para el ganado, forraje y retención de agua y suelo sin resignar superficie de pastoreo. Elegís la separación entre hileras y entre árboles.':
+    'Fileiras de árvores em nível sobre as curvas, com pasto entre elas: sombra para o gado, forragem e retenção de água e solo sem abrir mão de superfície de pastoreio. Você escolhe o espaçamento entre fileiras e entre árvores.',
+  'hileras · cantidad de árboles': 'fileiras · quantidade de árvores',
+  'Una franja multiestrato de árboles y arbustos que frena el viento de forma porosa. La dibujás o la sugiere el sistema aguas arriba de la casa, para protegerla del viento frío; elegís ancho y altura y te dice los metros protegidos a sotavento y las especies por estrato.':
+    'Uma faixa multiestrato de árvores e arbustos que freia o vento de forma porosa. Você a desenha ou o sistema a sugere a montante da casa, para protegê-la do vento frio; você escolhe largura e altura e ele diz os metros protegidos a sotavento e as espécies por estrato.',
+  'mojones (clima para el rumbo del viento)':
+    'marcos (clima para o azimute do vento)',
+  'franja · zona protegida': 'faixa · zona protegida',
+  'Detecta las líneas de cresta del predio y propone fajas cortafuego sobre ellas: cortan la ladera arriba, son de fácil acceso y el fuego pierde impulso al llegar al filo. Elegís el ancho de la faja despejada.':
+    'Detecta as linhas de crista da propriedade e propõe faixas de aceiro sobre elas: cortam a encosta no alto, são de fácil acesso e o fogo perde impulso ao chegar ao topo. Você escolhe a largura da faixa limpa.',
+  'fajas sobre crestas': 'faixas sobre cristas',
+  'El carbono que el suelo tiene hoy —a partir del carbono orgánico y la densidad aparente, medidos por capa— y cuánto más podría capturar con prácticas regenerativas. Lo traduce a CO₂ equivalente.':
+    'O carbono que o solo tem hoje —a partir do carbono orgânico e da densidade aparente, medidos por camada— e quanto mais poderia capturar com práticas regenerativas. Traduz isso para CO₂ equivalente.',
+  'suelo · cobertura · superficie': 'solo · cobertura · superfície',
+  'stock y captura de carbono': 'estoque e captura de carbono',
+  'El presupuesto y el retorno: junta las cantidades de lo que diseñaste —red, reservorio, riego, alambrado— y les pone números, con márgenes y período de recupero.':
+    'O orçamento e o retorno: junta as quantidades do que você projetou —rede, reservatório, irrigação, cercas— e lhes põe números, com margens e período de retorno do investimento.',
+  'el diseño (de ahí saca las cantidades)':
+    'o projeto (daí tira as quantidades)',
+  'presupuesto · retorno': 'orçamento · retorno',
+  'Guardar y recuperar el trabajo en la nube. Cada proyecto guarda todo: mojones, análisis calculados, dibujos y calibraciones. Desde acá también se comparte el informe.':
+    'Salvar e recuperar o trabalho na nuvem. Cada projeto salva tudo: marcos, análises calculadas, desenhos e calibrações. A partir daqui também se compartilha o relatório.',
+  'una cuenta': 'uma conta',
+  'guardar · abrir · compartir': 'salvar · abrir · compartilhar',
+  // ── `lib/guia.ts` · 04 · las seis reglas para leer un número ─────────────
+  'La fuente viaja con el dato': 'A fonte viaja com o dado',
+  'Al lado de cada resultado está de dónde salió y con qué método se calculó. No es letra chica: es lo que te permite decidir cuánto confiar. El informe lo imprime entero en el anexo.':
+    'Ao lado de cada resultado está de onde ele saiu e com que método foi calculado. Não são letras miúdas: é o que permite a você decidir quanto confiar. O relatório o imprime inteiro no anexo.',
+  'Un número puede ser correcto y no ser de tu predio':
+    'Um número pode estar correto e não ser da sua propriedade',
+  'Todo dato remoto tiene un tamaño de celda. Si el mapa que contesta promedia sobre cien kilómetros, el número está bien como encuadre regional y está mal como descripción de tu campo. Por eso, donde se puede, la app dice de qué tamaño es la celda que contestó: «~6 km de lado» y «~126 km de lado» no se leen igual.':
+    'Todo dado remoto tem um tamanho de célula. Se o mapa que responde faz a média sobre cem quilômetros, o número está certo como enquadramento regional e está errado como descrição do seu campo. Por isso, onde é possível, o app diz de que tamanho é a célula que respondeu: «~6 km de lado» e «~126 km de lado» não se leem igual.',
+  'Si no hay dato, la sección no aparece':
+    'Se não há dado, a seção não aparece',
+  'Un hueco no se rellena con el promedio de la región. Cuando algo no está, o no aparece, o aparece dicho: «acá no hay dato», que es distinto de «acá hay cero».':
+    'Um vazio não se preenche com a média da região. Quando algo não está, ou não aparece, ou aparece dito: «aqui não há dado», que é diferente de «aqui há zero».',
+  'Cuando la ciencia da un rango, se muestra el rango':
+    'Quando a ciência dá uma faixa, mostra-se a faixa',
+  'Hay procesos que la literatura mide con un intervalo, no con un valor. En esos casos acequia informa los dos extremos. Un solo número sería más cómodo de leer y menos cierto.':
+    'Há processos que a literatura mede com um intervalo, não com um valor. Nesses casos acequia informa os dois extremos. Um único número seria mais cômodo de ler e menos verdadeiro.',
+  'Lo que discrepa es lo más informativo':
+    'O que discrepa é o mais informativo',
+  'Cuando lo medido no coincide con lo que el sitio predice, eso no se pinta de rojo ni se esconde. Suele ser la parte más útil de la lectura: quiere decir que hay algo mandando además del clima, y la app nombra a los sospechosos.':
+    'Quando o medido não coincide com o que o sítio prevê, isso não se pinta de vermelho nem se esconde. Costuma ser a parte mais útil da leitura: quer dizer que há algo mandando além do clima, e o app nomeia os suspeitos.',
+  'Las cautelas se pueden desplegar en pantalla y se imprimen enteras':
+    'As cautelas podem ser abertas na tela e se imprimem inteiras',
+  'En el mapa, cada advertencia va en una línea con un «por qué» que se abre. En el informe no hay nada plegado: todo lo que la app tiene para advertir se imprime completo, porque el papel se lee sin hacer clic.':
+    'No mapa, cada advertência vai em uma linha com um «por quê» que se abre. No relatório não há nada dobrado: tudo o que o app tem para advertir se imprime completo, porque o papel se lê sem clicar.',
+  // ── `lib/guia.ts` · 05 · los siete límites ───────────────────────────────
+  //
+  // «Mensura» no tiene una palabra sola en Brasil: es el levantamento
+  // topográfico registrado, y lo que la oración promete es justamente que
+  // acequia no lo hace.
+  'No hace mensura ni define límites de propiedad. No tiene validez catastral ni registral.':
+    'Não faz levantamento topográfico oficial nem define limites de propriedade. Não tem validade cadastral nem registral.',
+  'No tasa. No dice cuánto vale un campo ni cuánto valdría después de la intervención.':
+    'Não avalia. Não diz quanto vale um campo nem quanto valeria depois da intervenção.',
+  'No reemplaza el cálculo hidráulico de una obra. Una represa se predimensiona acá y se calcula con un profesional antes de mover tierra.':
+    'Não substitui o cálculo hidráulico de uma obra. Uma barragem se pré-dimensiona aqui e se calcula com um profissional antes de mover terra.',
+  'No reemplaza la calicata ni el análisis de laboratorio. La estimación de suelo sirve para dimensionar y para saber qué ir a buscar.':
+    'Não substitui a trincheira nem a análise de laboratório. A estimativa de solo serve para dimensionar e para saber o que ir buscar.',
+  'No conoce la normativa local: ordenamiento territorial, retiros, servidumbres, habilitaciones ni estudios de impacto ambiental.':
+    'Não conhece a normativa local: plano diretor, recuos, servidões, licenças nem estudos de impacto ambiental.',
+  'No pronostica. Trabaja con series históricas y con lo que esas series dicen del clima que viene, que no es lo mismo que decir qué va a pasar el año próximo.':
+    'Não faz previsão do tempo. Trabalha com séries históricas e com o que essas séries dizem do clima que vem, que não é o mesmo que dizer o que vai acontecer no ano que vem.',
+  'No reemplaza caminar el campo. Es la lectura previa que hace que caminarlo rinda.':
+    'Não substitui caminhar o campo. É a leitura prévia que faz com que caminhá-lo renda.',
+  // ── `lib/guia.ts` · 06 · los seis síntomas ───────────────────────────────
+  'Abro un panel de diseño y está vacío, o me manda a calcular otra cosa':
+    'Abro um painel de desenho e está vazio, ou me manda calcular outra coisa',
+  'Casi siempre falta una de las dos raíces: el clima o el relieve. La mitad de la app se apoya en ellas.':
+    'Quase sempre falta uma das duas raízes: o clima ou o relevo. Metade do app se apoia nelas.',
+  'Calculá Clima y Topografía y el resto se enciende solo.':
+    'Rode Clima e Topografia e o resto se acende sozinho.',
+  'No aparece ninguna curva de nivel': 'Não aparece nenhuma curva de nível',
+  'El modelo de elevación tiene un paso, y por debajo de esa distancia lo que se dibujaría es interpolación, no relieve. En un predio chico y plano puede no haber una sola curva que dibujar con el intervalo pedido.':
+    'O modelo de elevação tem um passo, e abaixo dessa distância o que se desenharia é interpolação, não relevo. Em uma propriedade pequena e plana pode não haver uma única curva para desenhar com o intervalo pedido.',
+  'Probá un intervalo mayor. La app avisa hasta dónde llega el dato en vez de dibujar una curva inventada.':
+    'Tente um intervalo maior. O app avisa até onde chega o dado em vez de desenhar uma curva inventada.',
+  'La topografía se corta y me pide plan':
+    'A topografia se corta e me pede plano',
+  'La muestra gratis de relieve está acotada por tamaño de predio, no por función.':
+    'A amostra grátis de relevo é limitada por tamanho de propriedade, não por função.',
+  'Un predio de verdad pide un plan pago; el detalle está en la sección de planes.':
+    'Uma propriedade de verdade pede um plano pago; o detalhe está na seção de planos.',
+  'El clima no coincide con mi estación meteorológica':
+    'O clima não coincide com a minha estação meteorológica',
+  'Son cosas distintas. Una estación mide un punto; la grilla satelital promedia una celda de varios kilómetros. Y la temperatura viene referida a la altura media de esa celda: en zona de montaña, la celda puede estar varios cientos de metros más abajo o más arriba que tu predio, y ahí la diferencia se vuelve grande.':
+    'São coisas diferentes. Uma estação mede um ponto; a grade de satélite faz a média de uma célula de vários quilômetros. E a temperatura vem referida à altitude média dessa célula: em zona de montanha, a célula pode estar várias centenas de metros abaixo ou acima da sua propriedade, e aí a diferença fica grande.',
+  'Si tenés serie propia, calibrá la lluvia con tu estación: queda registrado en el anexo del informe.':
+    'Se você tem série própria, calibre a chuva com a sua estação: fica registrado no anexo do relatório.',
+  'El suelo no coincide con mi análisis de laboratorio':
+    'O solo não coincide com a minha análise de laboratório',
+  'La estimación satelital promedia una celda de {paso} de lado y no conoce tu lote en particular.':
+    'A estimativa de satélite faz a média de uma célula de {paso} de lado e não conhece o seu lote em particular.',
+  'Creele al laboratorio. Usá el panel para lo que sirve: entender por qué el suelo salió así, y qué esperarías si el clima mandara solo.':
+    'Acredite no laboratório. Use o painel para o que ele serve: entender por que o solo saiu assim, e o que você esperaria se o clima mandasse sozinho.',
+  'El entorno no muestra nada alrededor': 'O entorno não mostra nada em volta',
+  'La app lee mapas colaborativos abiertos, y la cobertura varía muchísimo según la región.':
+    'O app lê mapas colaborativos abertos, e a cobertura varia muitíssimo segundo a região.',
+  'Leé el vacío como «no está mapeado», nunca como «no hay».':
+    'Leia o vazio como «não está mapeado», nunca como «não há».',
+  // ── `lib/guia.ts` · 07 · el glosario, veintiocho términos ────────────────
+  //
+  // Acá se ve de un saque el vocabulario que esta fase fue fijando: la
+  // receptividad es capacidade de suporte, el material parental es material
+  // de origem, la lámina neta es lâmina líquida y el período de recupero es
+  // el retorno do investimento. «Köppen», «Swale» y «Cut & fill» se escriben
+  // igual en los dos idiomas, y están declarados en el guardia para que eso
+  // sea una decisión y no un olvido.
+  'ETP — evapotranspiración potencial': 'ETP — evapotranspiração potencial',
+  'Cuánta agua se evaporaría del suelo y de las plantas si nunca faltara. Es la demanda de la atmósfera, en milímetros.':
+    'Quanta água se evaporaria do solo e das plantas se nunca faltasse. É a demanda da atmosfera, em milímetros.',
+  'ETc y Kc': 'ETc e Kc',
+  'La ETP ajustada a un cultivo concreto. El Kc es el coeficiente de ese cultivo en cada etapa: un maíz en pleno crecimiento pide más que un olivo.':
+    'A ETP ajustada a um cultivo concreto. O Kc é o coeficiente desse cultivo em cada etapa: um milho em pleno crescimento pede mais que uma oliveira.',
+  'Lluvia menos ETP, mes a mes. Positivo significa que sobra agua y se lava el suelo; negativo, que falta y las sales suben.':
+    'Chuva menos ETP, mês a mês. Positivo significa que sobra água e o solo é lavado; negativo, que falta e os sais sobem.',
+  'Índice de aridez': 'Índice de aridez',
+  'Lluvia anual dividida por la ETP anual. Es el número que separa un clima húmedo de uno semiárido o árido.':
+    'Chuva anual dividida pela ETP anual. É o número que separa um clima úmido de um semiárido ou árido.',
+  'Köppen': 'Köppen',
+  'La clasificación climática más usada del mundo. Tres letras que resumen temperatura, estacionalidad de la lluvia y verano.':
+    'A classificação climática mais usada do mundo. Três letras que resumem temperatura, estacionalidade da chuva e verão.',
+  'DEM — modelo digital de elevación': 'DEM — modelo digital de elevação',
+  'Una grilla de alturas. Todo lo topográfico sale de ahí: curvas, escorrentías, cuencas, sombras.':
+    'Uma grade de altitudes. Tudo o que é topográfico sai daí: curvas, escoamentos, bacias, sombras.',
+  'Paso o resolución': 'Passo ou resolução',
+  // El glosario dice «Escorrentía» y los paneles dicen «Escurrimiento»: son
+  // dos palabras del castellano para lo mismo y en portugués las dos son
+  // «escoamento». Las dos entradas existen porque las dos claves existen.
+  'Escorrentía': 'Escoamento',
+  'La distancia entre dos puntos vecinos del modelo. Un DEM de 30 m no puede ver un terraplén de 3 m.':
+    'A distância entre dois pontos vizinhos do modelo. Um DEM de 30 m não pode ver um aterro de 3 m.',
+  'El agua que no infiltra y corre por la superficie. Las líneas de escorrentía marcan por dónde va.':
+    'A água que não infiltra e corre pela superfície. As linhas de escoamento marcam por onde ela vai.',
+  'Toda la superficie que drena hacia un punto. Es lo que define cuánta agua le llega a una represa.':
+    'Toda a superfície que drena para um ponto. É o que define quanta água chega a uma barragem.',
+  'Cuánto tarda el agua del punto más lejano de la cuenca en llegar al cierre. Define el pico de la crecida.':
+    'Quanto tempo a água do ponto mais distante da bacia leva para chegar ao fechamento. Define o pico da cheia.',
+  'Curva Número (CN)': 'Curva-Número (CN)',
+  'Método que combina tipo de suelo y cobertura para estimar cuánto de una lluvia escurre y cuánto infiltra.':
+    'Método que combina tipo de solo e cobertura para estimar quanto de uma chuva escoa e quanto infiltra.',
+  'La lluvia contra la que dimensionás la obra, elegida por período de retorno: «la que se repite una vez cada diez años».':
+    'A chuva contra a qual você dimensiona a obra, escolhida por período de retorno: «a que se repete uma vez a cada dez anos».',
+  'El máximo instantáneo de esa crecida. Es lo que define el vertedero, no el volumen total.':
+    'O máximo instantâneo dessa cheia. É o que define o vertedouro, não o volume total.',
+  'Keyline y keypoint': 'Keyline e keypoint',
+  'El keypoint es el punto donde el valle cambia de cóncavo a convexo. Las líneas clave arrancan ahí y llevan agua del valle hacia las lomas.':
+    'O keypoint é o ponto onde o vale muda de côncavo para convexo. As linhas-chave arrancam de lá e levam água do vale para as elevações.',
+  'Swale': 'Swale',
+  'Zanja a nivel con camellón, hecha para frenar el agua e infiltrarla en la ladera en vez de dejarla correr.':
+    'Vala em nível com camalhão, feita para frear a água e infiltrá-la na encosta em vez de deixá-la correr.',
+  'Zonas 0 a 5': 'Zonas 0 a 5',
+  'Ordenamiento por frecuencia de visita: la 0 es la casa, la 5 es el monte al que casi no vas. Ahorra caminatas y define qué se pone dónde.':
+    'Ordenamento por frequência de visita: a 0 é a casa, a 5 é a mata onde você quase não vai. Economiza caminhadas e define o que se põe onde.',
+  'Sector': 'Setor',
+  'Una energía que entra al predio desde afuera y no se controla: sol, viento, fuego, ruido, inundación. Se diseña para recibirla o para desviarla.':
+    'Uma energia que entra na propriedade de fora e não se controla: sol, vento, fogo, ruído, inundação. Projeta-se para recebê-la ou para desviá-la.',
+  'Escala de Permanencia': 'Escala de Permanência',
+  'El orden de Yeomans, de lo más difícil de cambiar a lo más fácil: clima, forma del terreno, agua, caminos, árboles, estructuras, subdivisión, suelo. Es el orden del riel de /mapa.':
+    'A ordem de Yeomans, do mais difícil de mudar ao mais fácil: clima, forma do terreno, água, caminhos, árvores, estruturas, subdivisão, solo. É a ordem da barra lateral de /mapa.',
+  'Receptividad': 'Capacidade de suporte',
+  'Cuántos animales sostiene un campo sin degradarse. Depende de cuánto forraje crece, que depende sobre todo de la lluvia.':
+    'Quantos animais um campo sustenta sem se degradar. Depende de quanta forragem cresce, que depende sobretudo da chuva.',
+  'Materia seca': 'Matéria seca',
+  'El forraje descontando el agua. Es la unidad en que se mide lo que realmente come un animal.':
+    'A forragem descontando a água. É a unidade em que se mede o que o animal realmente come.',
+  'Carbono orgánico vs. materia orgánica':
+    'Carbono orgânico vs. matéria orgânica',
+  'No son lo mismo y confundirlos multiplica por dos. La materia orgánica es aproximadamente el doble del carbono orgánico.':
+    'Não são a mesma coisa e confundi-los multiplica por dois. A matéria orgânica é aproximadamente o dobro do carbono orgânico.',
+  'Densidad aparente': 'Densidade aparente',
+  'Cuánto pesa un volumen de suelo con sus poros incluidos. Sin ella no se puede pasar de concentración a stock.':
+    'Quanto pesa um volume de solo com os seus poros incluídos. Sem ela não se pode passar de concentração para estoque.',
+  'El agua que el suelo retiene y la planta puede sacar. Depende de la textura, y define cada cuántos días hay que regar.':
+    'A água que o solo retém e a planta pode tirar. Depende da textura, e define a cada quantos dias é preciso irrigar.',
+  'Lámina neta y bruta': 'Lâmina líquida e bruta',
+  'Los milímetros que tiene que llegar a la raíz (neta) y los que hay que aplicar contando las pérdidas del sistema (bruta).':
+    'Os milímetros que têm de chegar à raiz (líquida) e os que é preciso aplicar contando as perdas do sistema (bruta).',
+  'Material parental': 'Material de origem',
+  'El material sobre el que se formó el suelo. No siempre es la roca de abajo: en buena parte de la tierra agrícola es un depósito de viento, de río o de ladera.':
+    'O material sobre o qual o solo se formou. Não é sempre a rocha de baixo: em boa parte da terra agrícola é um depósito de vento, de rio ou de encosta.',
+  'Ecorregión': 'Ecorregião',
+  'Una unidad de vegetación y fauna con historia propia. Es más fina que el bioma y es la que define qué especies tienen sentido acá.':
+    'Uma unidade de vegetação e fauna com história própria. É mais fina que o bioma e é a que define que espécies fazem sentido aqui.',
+  'Cut & fill': 'Cut & fill',
+  'El balance entre lo que se excava y lo que se rellena. Una obra equilibrada no necesita traer ni sacar tierra.':
+    'O balanço entre o que se escava e o que se aterra. Uma obra equilibrada não precisa trazer nem levar terra.',
+  'Período de recupero': 'Período de retorno do investimento',
+  'En cuánto tiempo la inversión se paga con lo que genera o con lo que deja de costar.':
+    'Em quanto tempo o investimento se paga com o que gera ou com o que deixa de custar.',
+  // ── `lib/guia.ts` · 08 · los treinta y cuatro permisos de los planes ─────
+  //
+  // Es la segunda tabla de permisos de la app, y es a propósito: la de
+  // `lib/entitlements.ts` le habla a quien se topó con un candado y ésta a
+  // quien está comparando planes. Las dos se traducen, y ninguna nombra un
+  // plan: el nombre lo pone el catálogo.
+  'Rumbos y replanteo de mojones': 'Azimutes e locação de marcos',
+  'Relieve, curvas de nivel y vista 3D': 'Relevo, curvas de nível e vista 3D',
+  'El mismo relieve, en un predio de cualquier tamaño':
+    'O mesmo relevo, em uma propriedade de qualquer tamanho',
+  'Clima del sitio y calendario': 'Clima do sítio e calendário',
+  'Ecorregión, saberes del territorio y análogos climáticos':
+    'Ecorregião, saberes do território e análogos climáticos',
+  'Biodiversidad registrada y contexto del entorno':
+    'Biodiversidade registrada e contexto do entorno',
+  'Perfil de suelo, roca madre y por qué el suelo es así':
+    'Perfil de solo, rocha de base e por que o solo é assim',
+  'Cobertura actual del terreno': 'Cobertura atual do terreno',
+  'Análisis hídrico de escorrentías': 'Análise hídrica de escoamentos',
+  'Arco solar y horas de sol': 'Arco solar e horas de sol',
+  'Sombras del relieve por hora y estación':
+    'Sombras do relevo por hora e estação',
+  'Cuenca visual desde un punto': 'Bacia visual a partir de um ponto',
+  'Potencial de cultivo y de ganadería': 'Potencial de cultivo e de pecuária',
+  'Aptitud de uso del terreno': 'Aptidão de uso do terreno',
+  'Carbono del suelo y captura potencial':
+    'Carbono do solo e captura potencial',
+  'Zonas de permacultura': 'Zonas de permacultura',
+  'Sectores de energía (sol, viento, fuego)':
+    'Setores de energia (sol, vento, fogo)',
+  'Represas, aguadas y bebederos': 'Barragens, aguadas e bebedouros',
+  'Trazado de caminos': 'Traçado de caminhos',
+  'Red de servicios y dimensionado hidráulico':
+    'Rede de serviços e dimensionamento hidráulico',
+  'Cuenca de aporte y tormenta de diseño':
+    'Bacia de contribuição e tormenta de projeto',
+  'Pastoreo rotativo y calendario': 'Pastoreio rotativo e calendário',
+  'Dimensionado del riego': 'Dimensionamento da irrigação',
+  'Patrón keyline': 'Padrão keyline',
+  'Master Plan y sugerencias automáticas':
+    'Master Plan e sugestões automáticas',
+  'Bajar el informe en PDF': 'Baixar o relatório em PDF',
+  'Informe sin marca de agua': 'Relatório sem marca de água',
+  'Informe con tu logo y tus datos':
+    'Relatório com o seu logo e os seus dados',
+  'Exportar el plano en PNG, con rótulo y leyenda':
+    'Exportar a prancha em PNG, com carimbo e legenda',
+  'Exportar a GeoJSON, KML y GPX': 'Exportar para GeoJSON, KML e GPX',
+  'Exportar a DXF para CAD': 'Exportar para DXF para CAD',
+  'Varias cuentas sobre el mismo estudio':
+    'Várias contas sobre o mesmo escritório',
+  // ── `lib/guia.ts` · 09 · dónde aplica cada fuente de relieve ─────────────
+  //
+  // Sólo el territorio. El nombre de cada fuente y su línea de atribución
+  // viven en `lib/grillaElevacion.ts` y no entran al catálogo: son nombres de
+  // producto y la atribución que la licencia exige.
+  'Todo el planeta, por defecto': 'Todo o planeta, por padrão',
+  'Estados Unidos, incluidos Alaska y Hawái':
+    'Estados Unidos, incluindo Alasca e Havaí',
+  'Francia metropolitana': 'França metropolitana',
+  'España peninsular y Baleares': 'Espanha peninsular e Baleares',
+  'Canadá, donde hubo vuelo LiDAR': 'Canadá, onde houve voo LiDAR',
+  'Todo el territorio de Países Bajos': 'Todo o território dos Países Baixos',
+  'Todo el territorio de Suiza': 'Todo o território da Suíça',
+  'Donde vos lo importes — tiene prioridad sobre todos los demás':
+    'Onde você o importar — tem prioridade sobre todos os demais',
+  // Los seis países con modelo oficial para importar. El nombre del producto
+  // —`IGN — MDE-Ar, 5 m`— está declarado como dato en el guardia; el país y
+  // la instrucción de descarga, no.
+  'Argentina': 'Argentina',
+  'Brasil': 'Brasil',
+  'México': 'México',
+  'Chile': 'Chile',
+  'Italia': 'Itália',
+  'Portugal': 'Portugal',
+  'ign.gob.ar, descarga por hojas': 'ign.gob.ar, download por folhas',
+  // ── `lib/guia.ts` · 10 · el texto alternativo de las ocho capturas ───────
+  //
+  // Se traduce porque es lo que lee un lector de pantalla, y porque es lo
+  // único que queda cuando la imagen no carga.
+  'Panel de clima con lluvia y balance hídrico':
+    'Painel de clima com chuva e balanço hídrico',
+  'Topografía con curvas de nivel': 'Topografia com curvas de nível',
+  'Vista 3D del relieve con el diseño encima':
+    'Vista 3D do relevo com o projeto em cima',
+  'Sectores de energía: sol, viento y fuego':
+    'Setores de energia: sol, vento e fogo',
+  'Represa de ladera y aguadas': 'Barragem de encosta e aguadas',
+  'Caminos con su perfil de elevación':
+    'Caminhos com o seu perfil de elevação',
+  'Red de agua con el dimensionado de la tubería':
+    'Rede de água com o dimensionamento da tubulação',
+  'Una página del informe generado': 'Uma página do relatório gerado',
 };

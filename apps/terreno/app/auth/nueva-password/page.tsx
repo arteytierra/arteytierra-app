@@ -15,10 +15,16 @@ export const metadata = { title: 'Nueva contraseña' };
  * antes de leer la cookie y Next puede prerenderizarla igual.
  *
  * **Lo que cambia el día que se prenda el portugués:** esta página pasa a
- * dinámica, y es la única del lote. Se acepta: acá se llega con un token de
- * un correo, una vez por persona, así que no hay nada que el CDN estuviera
- * ahorrando. Las tres públicas de verdad —`/terminos`, `/privacidad` y
- * `/guia`— no se traducen y se quedan estáticas.
+ * dinámica. Se acepta: acá se llega con un token de un correo, una vez por
+ * persona, así que no hay nada que el CDN estuviera ahorrando.
+ *
+ * Desde la 2d-35 no es la única: `/guia` se tradujo y pasa a dinámica el
+ * mismo día, y ésa sí es una página muy visitada. El precio y la salida
+ * —servirla en dos rutas con `generateStaticParams`— están escritos en el
+ * docblock de `app/guia/page.tsx`. Las dos legales, `/terminos` y
+ * `/privacidad`, siguen en castellano y estáticas, y eso no es una deuda de
+ * implementación: es una decisión de Jonatan sobre en qué idioma obliga un
+ * contrato.
  */
 export default async function NewPasswordPage() {
   const locale = await idiomaDeRenderizado();

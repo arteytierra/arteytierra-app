@@ -19,7 +19,7 @@ import { join } from 'node:path';
 import {
   PASO_SUELO_M, PASO_SUELO_HABITUAL, pasoSueloTexto,
 } from '@/lib/sueloFuentes';
-import { PERFILES, SINTOMAS } from '@/lib/guia';
+import { PERFILES, SINTOMAS, DATOS_GUIA } from '@/lib/guia';
 
 const RAIZ = join(__dirname, '..', '..', '..');
 
@@ -94,8 +94,25 @@ describe('la guía dice el paso que la app usa de verdad', () => {
     ...SINTOMAS.map(s => s.porque),
   ].join('\n');
 
-  it('menciona el paso real al menos una vez', () => {
-    expect(textos).toContain(PASO_SUELO_HABITUAL);
+  /**
+   * Desde la 2d-35 la oración no lleva el número: lleva la marca `{paso}` y
+   * la pantalla la cierra con `t(…, DATOS_GUIA)`.
+   *
+   * Esta red buscaba `'~1 km'` en el texto y se habría puesto verde con la
+   * marca vacía, que es el mismo agujero que la 2d-34 encontró en la red de
+   * `nombreDelRelieve`: **toda red que lea la pantalla tiene que leer también
+   * lo que pasa por `t()`**. Así que ahora mira las dos mitades por separado
+   * —la oración tiene marca, y lo que la llena es el paso de verdad—, que es
+   * más fuerte que lo de antes: antes alcanzaba con que el número apareciera
+   * en cualquier parte del párrafo.
+   */
+  it('la oración lleva la marca del paso y no el número pegado', () => {
+    expect(textos).toContain('{paso}');
+    expect(textos).not.toContain(PASO_SUELO_HABITUAL);
+  });
+
+  it('lo que llena la marca es el paso del camino principal', () => {
+    expect(DATOS_GUIA.paso).toBe(PASO_SUELO_HABITUAL);
   });
 
   it('no quedó ningún «250 m» suelto', () => {

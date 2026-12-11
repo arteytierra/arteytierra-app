@@ -183,6 +183,11 @@ const TRADUCIDOS = [
   'components/MasterPlanPanel.tsx',
   'components/InformeView.tsx',
   'app/informe/borrador/InformeBorrador.tsx',
+  // 2d-35 · la guía de uso, que es **la primera página estática** del lote:
+  // no consulta la sesión y sale `○ (Static)` en el build. Casi todo su
+  // texto no está acá sino en `lib/guia.ts`, declarado abajo tabla por
+  // tabla, porque la página es el borde y el contenido es dato.
+  'app/guia/page.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -551,6 +556,48 @@ const BLOQUES_INDIRECTOS: Array<{
   // escribe igual en los cuatro paneles que la nombran.
   { rel: 'lib/cobertura.ts',             nombre: 'AVISOS' },
   { rel: 'lib/cobertura.ts',             nombre: 'CLASES_WC' },
+  // 2d-35 · las doce tablas del manual de uso. Es el bloque indirecto más
+  // grande de la app: 4.678 palabras contra las 923 de la página que las
+  // dibuja, que es exactamente por qué traducir sólo la página habría dejado
+  // un marco portugués alrededor de un manual castellano.
+  //
+  // No es un motor: es contenido editorial que se evalúa al importar el
+  // módulo, y por eso vale el mismo contrato que el riel y las plantillas de
+  // los avisos —el castellano es la clave y la página cierra con `t()`—.
+  //
+  // `salvo` en dos lugares. En `DEM_PARA_IMPORTAR` el campo `fuente` es el
+  // nombre del producto de cada instituto —`IGN — MDE-Ar, 5 m`,
+  // `INPE — TOPODATA, 30 m`—, que por el §4.2 no se traduce nunca; el `pais`
+  // y el `donde` sí. En `CAPTURAS` el `archivo` es el nombre del `.webp` y lo
+  // que se lee es el `alt`, que es lo que escucha un lector de pantalla.
+  //
+  // `ROTULO_HERRAMIENTA` no agrega ni una entrada al catálogo: son los
+  // treinta y cinco rótulos del riel, que ya estaban desde la 2b. Está
+  // declarado igual, y eso es el punto: si mañana la guía le cambia el
+  // nombre a una herramienta, el guardia pide la traducción del nombre
+  // nuevo en vez de dejar que la guía y el mapa digan dos cosas.
+  { rel: 'lib/guia.ts',                  nombre: 'PERFILES' },
+  { rel: 'lib/guia.ts',                  nombre: 'PELDANOS' },
+  { rel: 'lib/guia.ts',                  nombre: 'ROTULO_HERRAMIENTA' },
+  { rel: 'lib/guia.ts',                  nombre: 'HERRAMIENTAS' },
+  { rel: 'lib/guia.ts',                  nombre: 'REGLAS_DE_LECTURA' },
+  { rel: 'lib/guia.ts',                  nombre: 'LIMITES' },
+  { rel: 'lib/guia.ts',                  nombre: 'SINTOMAS' },
+  { rel: 'lib/guia.ts',                  nombre: 'GLOSARIO' },
+  { rel: 'lib/guia.ts',                  nombre: 'ROTULO_FEATURE' },
+  { rel: 'lib/guia.ts',                  nombre: 'TERRITORIO_DEM' },
+  { rel: 'lib/guia.ts',                  nombre: 'DEM_PARA_IMPORTAR',
+    salvo: ['fuente'] },
+  { rel: 'lib/guia.ts',                  nombre: 'CAPTURAS',
+    salvo: ['archivo'] },
+  // Y las dos tablas que son de la página y no del contenido: los diez
+  // atajos de la barra de secciones y las seis secciones que imprime el
+  // informe. La segunda estaba escrita como un arreglo anónimo adentro del
+  // JSX y se sacó arriba para poder declararla: una tabla de rótulos metida
+  // en un `.map()` es, para este guardia, doce literales sueltos que nadie
+  // declaró —y así los acusó—.
+  { rel: 'app/guia/page.tsx',            nombre: 'SECCIONES' },
+  { rel: 'app/guia/page.tsx',            nombre: 'SECCIONES_DEL_INFORME' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y
@@ -604,6 +651,17 @@ function palabrasTraducibles(texto: string): number {
 const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // 2d-35 · seis del manual de uso. Las cuatro primeras son listas de lo que
+  // una herramienta produce o de lo que un plan incluye, y están hechas de
+  // palabras que el portugués escribe igual —arco, solar, horas, mapa,
+  // sombras, zonas, manejo, permacultura, índice, aridez, manual, uso—; lo
+  // único que cambiaría es la preposición, y «de» es «de».
+  'Manual de uso',
+  'Zonas de permacultura',
+  'arco solar · horas de sol',
+  'mapa de sombras',
+  'zonas de manejo',
+  'Índice de aridez',
   // 2d-18 · tres rótulos del análisis de suelo donde no queda
   // ninguna palabra que cambie: la zona radicular y el perfil total se
   // escriben igual en portugués, y «grupo hidrológico» también, con la
@@ -1114,6 +1172,23 @@ function palabrasDeFuncion(t: string): number {
  * corresponde, porque el nodo de adentro se mide por su cuenta. Lo encontró
  * el medidor de la cáscara al recibir el mismo arreglo, y es la tercera vez
  * que este criterio escrito en dos archivos se corrige en uno solo.
+ *
+ * ## El sexto: el cuerpo de una función entre dos genéricos
+ *
+ * Éste falló del lado bueno, y conviene decirlo porque es el único: acusó una
+ * oración que no existe en vez de callarse una que sí. La 2d-35 agregó
+ * `generateMetadata(): Promise<Metadata>` a `/guia`, y con eso un `>` que no
+ * cierra ninguna etiqueta quedó arriba de un `const SECCIONES: Array<…>`. El
+ * rango los unió, el borrado de llaves se llevó el cuerpo entero de la
+ * función y lo que quedó —`const SECCIONES: Array`— no tiene punto y coma, ni
+ * igual, ni paréntesis, así que pasó todos los filtros.
+ *
+ * Lo que lo distingue de un nodo de verdad es la llave: una interpolación de
+ * JSX no lleva un punto y coma adentro —`{x ? 'a' : 'b'}`, `{t('…')}`— y el
+ * cuerpo de una función siempre lo lleva. Así que una llave con `;` corta el
+ * nodo. Es un filtro que **tapa** algo, al revés que los cinco de arriba, y
+ * por eso se verificó antes de ponerlo: sobre las cincuenta y cinco pantallas
+ * declaradas, lo único que deja de ver es exactamente este falso positivo.
  */
 function textoJsxDe(fuente: string): string[] {
   const out: string[] = [];
@@ -1129,6 +1204,11 @@ function textoJsxDe(fuente: string): string[] {
     // filtro de `&&` de abajo descarta la oración entera que viene antes.
     // Era el caso de la nota al pie del panel de contexto.
     const crudo = (m[1] ?? '').replace(/\{(?:[^<>{}]|\{[^<>{}]*\})*$/, ' ');
+    // Una llave con un punto y coma adentro no es una interpolación: es el
+    // cuerpo de una función, y lo que vino después no es un nodo de texto.
+    // Ver el sexto apartado del docblock.
+    if ([...crudo.matchAll(/\{(?:[^<>{}]|\{[^<>{}]*\})*\}/g)]
+      .some((l) => l[0].includes(';'))) continue;
     // Cada interpolación, borrada antes de leer: el dato no se traduce, y lo
     // que importa es si quedó prosa castellana alrededor.
     const t = crudo

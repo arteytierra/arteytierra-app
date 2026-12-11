@@ -20,6 +20,22 @@
  * El orden de las secciones es deliberado: primero para quién es, después el
  * orden de trabajo, después las herramientas, y recién al final los planes. La
  * guía enseña a leer el territorio; la lista de precios es una consecuencia.
+ *
+ * ## El castellano de acá es la clave del catálogo
+ *
+ * Desde la 2d-35 la guía habla portugués, y no lo hace este archivo: son
+ * tablas que se evalúan al importar el módulo, mucho antes de que exista una
+ * request y de que se sepa en qué idioma hay que hablar. Entonces el
+ * castellano escrito acá es **la clave** y la traducción pasa donde se dibuja
+ * —`t(p.ojo)`, `t(h.que)`—, igual que en el riel de `/mapa` y en las
+ * plantillas de los motores.
+ *
+ * Lo que eso pide de quien edite este archivo: la oración va **entera y en un
+ * solo literal**, y cambiarle una coma al castellano deja la entrada
+ * portuguesa huérfana. Las dos cosas las vigila
+ * `tests/unit/estetica/textos.test.ts`, que lee cada una de estas tablas por
+ * su nombre; una tabla nueva que nadie declare ahí es invisible para el
+ * guardia, así que agregarla es parte de agregarla.
  */
 import type { Tab } from '@/components/mapa/riel';
 import type { FuenteRelieve } from './grillaElevacion';
@@ -98,7 +114,7 @@ export const PERFILES: PerfilLector[] = [
       'Balance hídrico, lámina y turno de riego, receptividad, carbono del suelo. Números para dimensionar, con el método a la vista.',
     recorrido:
       'Clima → Suelo → Riego → Producción → Carbono → Cuenca. Cada panel dice con qué método calculó y en qué rango vale.',
-    ojo: `El suelo es una estimación satelital de ${PASO_SUELO_HABITUAL}: sirve para dimensionar, no reemplaza el análisis de laboratorio. Cuando tengas el tuyo, el panel te dice si coincide con lo que el clima predice — y cuando no coincide, a quién culpar.`,
+    ojo: 'El suelo es una estimación satelital de {paso}: sirve para dimensionar, no reemplaza el análisis de laboratorio. Cuando tengas el tuyo, el panel te dice si coincide con lo que el clima predice — y cuando no coincide, a quién culpar.',
   },
   {
     id: 'desarrollador',
@@ -594,7 +610,7 @@ export const SINTOMAS: Sintoma[] = [
   },
   {
     sintoma: 'El suelo no coincide con mi análisis de laboratorio',
-    porque: `La estimación satelital promedia una celda de ${PASO_SUELO_HABITUAL} de lado y no conoce tu lote en particular.`,
+    porque: 'La estimación satelital promedia una celda de {paso} de lado y no conoce tu lote en particular.',
     hacer:
       'Creele al laboratorio. Usá el panel para lo que sirve: entender por qué el suelo salió así, y qué esperarías si el clima mandara solo.',
   },
@@ -722,7 +738,32 @@ export const DEM_PARA_IMPORTAR: Array<{ pais: string; fuente: string; donde: str
   { pais: 'Portugal',  fuente: 'DGT — MDT, 0,5 a 2 m por zonas', donde: 'dgterritorio.gov.pt' },
 ];
 
-/* ─── 10 · Capturas ───────────────────────────────────────────────────────── */
+/* ─── 10 · Los datos que interpolan las oraciones ─────────────────────────── */
+
+/**
+ * Lo que se mete en las marcas `{asi}` de este módulo.
+ *
+ * Son dos oraciones —el «ojo» del perfil agrónomo y el síntoma del suelo que
+ * no coincide con el laboratorio— y las dos nombran el mismo número: el paso
+ * de la estimación satelital de suelo. Hasta la 2d-35 lo interpolaban con una
+ * plantilla de JavaScript, y eso las volvía intraducibles: lo que quedaba
+ * escrito en el archivo era `${PASO_SUELO_HABITUAL}` y lo que llegaba a la
+ * pantalla era `~1 km` ya pegado adentro de la frase, así que ninguna de las
+ * dos formas era una clave del catálogo.
+ *
+ * Ahora la oración lleva la marca y el dato viaja aparte, que es el mismo
+ * contrato que usan los motores (ver `lib/aviso.ts`). Va como **dato** y no
+ * como rótulo porque `~1 km` se escribe igual en los dos idiomas: es una
+ * unidad, no una palabra.
+ *
+ * La página se lo pasa a todas las oraciones de la guía sin preguntar cuál lo
+ * necesita. Un valor que sobra no se imprime en ningún lado, y preguntar
+ * archivo por archivo cuál de las trescientas oraciones lleva marca es
+ * exactamente la clase de lista que se olvida de actualizar.
+ */
+export const DATOS_GUIA = { paso: PASO_SUELO_HABITUAL } as const;
+
+/* ─── 11 · Capturas ───────────────────────────────────────────────────────── */
 
 /** Las capturas viven en `public/img/guia/`. Ver el README de esa carpeta. */
 export const CAPTURAS: Array<{ archivo: string; alt: string }> = [

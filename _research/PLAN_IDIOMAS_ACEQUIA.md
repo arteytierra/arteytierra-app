@@ -748,6 +748,106 @@ Las cuentas:
 
 ---
 
+### 4.12 La guía de uso · **hecho (11/12/2026)**
+
+El medidor la tenía primera con 923 palabras, y el medidor mide la cáscara.
+`lib/guia.ts` tiene **4.678 más** en 492 literales, así que la rebanada de
+verdad eran **5.601 palabras** y traducir sólo la página habría dejado un
+marco portugués alrededor de un manual entero en castellano. Es la primera
+vez que el renglón del medidor es la quinta parte del trabajo, y la razón es
+estructural: el medidor no lee `lib/`, porque `lib/` era «motores» cuando se
+escribió.
+
+**Lo primero que hubo que mover: `rico` salió de `contextoIdioma.tsx`.**
+`/guia` es un componente de servidor, y un servidor que importa de un módulo
+`'use client'` no recibe la función: recibe una referencia de cliente y se
+rompe al llamarla. Copiarla era repetir la falla que este repo ya cometió
+tres veces —el mismo criterio escrito en dos archivos se corrige una vez y
+sigue mal en el otro—, así que `rico` y `TraductorRico` viven ahora en
+`lib/enfasis.tsx`, que no declara directiva, y `contextoIdioma` los
+re-exporta porque era de ahí de donde los importaba todo el mapa.
+
+**La página se llama `tr` a propósito.** El guardia busca las claves con
+`\btr?\(`, de modo que una oración escrita dentro de `rico(t, '…')` queda
+fuera de su cobertura. El primer borrador la llamaba así y las cuatro
+oraciones con énfasis quedaban invisibles. **El nombre del ayudante es parte
+del contrato del guardia**, y eso está ahora escrito en el código.
+
+**`generateMetadata`, la primera de la app, la pidió el guardia.** Las otras
+siete páginas traducidas tienen un `metadata` estático en castellano y pasan
+porque su título es una palabra —«Ingresar», «Mi cuenta»— y la red que busca
+oraciones sueltas arranca en dos. Acá el título tiene tres y la descripción
+es un párrafo, así que quedaron acusadas, y con razón: esa descripción es el
+texto que aparece cuando alguien pega el enlace de la guía en un chat, que es
+el uso que esta página tiene. El resto de la app sigue con el `<title>` en
+castellano y eso sigue siendo una deuda del lote.
+
+**El sexto agujero de `textoJsxDe`, y el único que falló del lado bueno.**
+`Promise<Metadata>` dejó un `>` que no cierra ninguna etiqueta arriba de un
+`const SECCIONES: Array<…>`; el rango los unió, el borrado de llaves se llevó
+el cuerpo entero de la función y lo que quedó —`const SECCIONES: Array`— pasó
+todos los filtros y se acusó como prosa sin traducir. Lo distingue la llave:
+una interpolación de JSX no lleva punto y coma adentro y el cuerpo de una
+función siempre lo lleva. Es el primer filtro que **tapa** algo, así que se
+verificó antes de ponerlo —replicando la función en los dos estados sobre las
+55 pantallas declaradas— y lo único que deja de ver es ese falso positivo.
+
+**Y una red que se quedó mirando una oración que ya no existe.** La
+`{paso}` del suelo —«una celda de ~1 km de lado»— era hasta hoy un literal
+de plantilla con `${PASO_SUELO_HABITUAL}` adentro, es decir, intraducible.
+Pasó a marca, y con eso `tests/unit/suelo/pasoSuelo.test.ts`, que buscaba
+`'~1 km'` en el texto de la guía, se habría puesto verde con la marca vacía.
+Es el mismo agujero que la 2d-34 encontró en la red del relieve. Ahora mira
+las dos mitades: que la oración lleve marca y que lo que la llena sea el paso
+del camino principal, que es más fuerte que antes.
+
+Lo demás de la rebanada, en corto:
+
+- Las doce tablas de `lib/guia.ts` entraron como bloques indirectos, con
+  `salvo: ['fuente']` en los DEM para importar —el nombre del producto de
+  cada instituto no se traduce, §4.2— y `salvo: ['archivo']` en las capturas,
+  donde lo que se lee es el `alt`.
+- `ROTULO_HERRAMIENTA` no agregó **ni una** entrada al catálogo: son los 35
+  rótulos del riel, que ya estaban desde la 2b. Está declarado igual, y eso
+  es el punto: si mañana la guía le cambia el nombre a una herramienta, el
+  guardia pide la traducción del nombre nuevo en vez de dejar que la guía y
+  el mapa digan dos cosas distintas.
+- `precioDe()`: la plantilla de precios imprimía «US$ null/año» para el plan
+  gratis sin que nada se pusiera rojo, porque TypeScript no estrecha el
+  segundo campo cuando el ternario pregunta por el primero. Ahora los dos se
+  prueban. No era idioma, era un número plausible y equivocado.
+- `SECCIONES_DEL_INFORME` se sacó de adentro del JSX: una tabla de rótulos
+  metida en un `.map()` es, para el guardia, doce literales que nadie declaró.
+- `tests/unit/diseno/guiaIdioma.test.ts` mira lo que el guardia no puede: va
+  por las tablas **importadas**, campo por campo, y le pide catálogo a cada
+  valor, porque un literal todo en minúscula y sin acentos —`'mojones'`,
+  `'caminos'`— no es prosa para su heurística. Y comprueba que la página no
+  imprima ningún campo crudo, que es la forma de que una tabla declarada y
+  con catálogo completo igual salga en castellano.
+
+Las cuentas:
+
+- La cáscara que falta baja a **8.040 palabras en 98 archivos**, desde las
+  8.963 en 99.
+- El catálogo portugués pasa a **4.295 entradas, 695 kB** (711.213 bytes) y
+  el chunk de cliente que lo lleva a **640 kB** (656.071 bytes): +367
+  entradas, +72 kB de fuente, +67 kB en el navegador.
+- **Pero `/guia` no paga ninguno de esos bytes.** Sale `○ (Static)` con 107
+  kB de primera carga, igual que antes: es un componente de servidor puro, la
+  traducción ocurre al construir y al navegador sólo le llega HTML. Es la
+  primera pantalla traducida que no manda el catálogo a nadie. El día que se
+  prenda `ENABLE_LOCALES=pt` pasa a dinámica y ahí sí cuesta un renderizado
+  por visita; la salida —`/guia` y `/pt/guia` con `generateStaticParams`— es
+  una decisión de URL y no se toma adentro de una rebanada de traducción.
+- **La próxima es `EntregasDePapel.tsx`** (515) con `ModeloDeclaradoAnexo.tsx`
+  (355): son las dos hojas que todavía saldrían en castellano adentro de un
+  informe en portugués. Arriba de ellas quedan sólo las tres legales (1.611
+  palabras entre `/terminos`, `/privacidad` y `/arrepentimiento`), que son
+  decisión de Jonatan, y `app/api/` (1.208), que espera la decisión del
+  idioma del servidor.
+
+---
+
 ## 5. El diseño: el patrón que el repo ya probó
 
 No hay que inventarlo. `apps/web/lib/courses/traducciones.ts` ya lo tiene, y su
@@ -905,8 +1005,10 @@ Verificado en el build: **las trece rutas estáticas siguen estáticas**,
 `/auth/nueva-password` incluida, porque con la bandera apagada el atajo de
 `idiomaDeRenderizado()` sigue cortando. Esa es la única que pasaría a dinámica
 el día que se prenda el portugués, y se acepta: se llega con un token de un
-correo. `/terminos`, `/privacidad` y `/guia` no se traducen y se quedan
-estáticas.
+correo. `/terminos` y `/privacidad` no se traducen y se quedan estáticas.
+
+(Desde la 2d-35 son dos: `/guia` se tradujo, sigue saliendo `○ (Static)` con
+la bandera apagada y pasa a dinámica el mismo día. Ver la §4.12.)
 
 **Estar escrito no es estar prendido.** `LOCALES_CON_INTERFAZ` pasa a
 `['es', 'pt']` y dice que el portugués está *escrito*; `ENABLE_LOCALES` dice
@@ -2640,12 +2742,16 @@ Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
 `SombrasPanel.tsx` 180 cada uno, `AptitudPanel.tsx` 177 y
 `TopografiaPanel.tsx` 175.
 
-**La próxima es `app/guia/page.tsx`:** 923 palabras, el renglón de cáscara
-más grande que queda sin una decisión adelante —arriba de él sólo quedan
+**Hecha la guía (2d-35), la próxima es `EntregasDePapel.tsx`** 515, con
+`ModeloDeclaradoAnexo.tsx` 355: las dos hojas que todavía saldrían en
+castellano adentro de un informe en portugués. Arriba de ellas quedan sólo
 `app/terminos` 724, `app/privacidad` 592 y `app/arrepentimiento` 295, que son
 del abogado, y `app/api/` 1.208, que espera la decisión del idioma del
-servidor—. Después, `EntregasDePapel.tsx` 515 y `ModeloDeclaradoAnexo.tsx`
-355, que entran con el informe ya traducido.
+servidor.
+
+La guía salió del renglón del medidor y resultó cinco veces más grande que lo
+que el medidor veía: 923 palabras de cáscara y 4.678 en `lib/guia.ts`, que el
+medidor no lee. Ver la §4.12.
 
 **Y dos que cambiaron de lado con la 2d-34.** `EntregasDePapel.tsx` (515) y
 `ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así
