@@ -21,10 +21,9 @@ export const metadata = { title: 'Nueva contraseña' };
  * Desde la 2d-35 no es la única: `/guia` se tradujo y pasa a dinámica el
  * mismo día, y ésa sí es una página muy visitada. El precio y la salida
  * —servirla en dos rutas con `generateStaticParams`— están escritos en el
- * docblock de `app/guia/page.tsx`. Las dos legales, `/terminos` y
- * `/privacidad`, siguen en castellano y estáticas, y eso no es una deuda de
- * implementación: es una decisión de Jonatan sobre en qué idioma obliga un
- * contrato.
+ * docblock de `app/guia/page.tsx`. Y desde la 2d-36 son cinco: las tres
+ * legales se tradujeron el día que Jonatan decidió en qué idioma obliga un
+ * contrato, que era lo que faltaba y no la implementación.
  */
 export default async function NewPasswordPage() {
   const locale = await idiomaDeRenderizado();

@@ -55,15 +55,22 @@
  * se escribía «Clima ${clase.toLowerCase()}: …», y bajarle la mayúscula a un
  * rótulo que se va a traducir es una decisión de idioma tomada en el motor: el
  * rótulo en minúscula es otra clave del catálogo, y en portugués puede no ser
- * la que corresponde. Así que la clase abre la oración con su mayúscula
- * —«Semiárido: priorizar captación…»— y el motor no le toca una letra. Es la
- * única frase cuyo castellano se movió, y está en el test.
+ * la que corresponde.
+ *
+ * La 2d-34 salió de eso dejando que la clase abriera la oración con su
+ * mayúscula —«Semiárido: priorizar captación…»—, y el 12/12/2026 Jonatan
+ * eligió el castellano de antes: la oración vuelve a decir «Clima semiárido:
+ * …». Lo que no vuelve es el `toLowerCase()`. La forma en minúscula está
+ * **escrita** en `CLASE_ARIDEZ_EN_ORACION`, al lado de las clases, y de ahí
+ * sale el rótulo: una tabla de seis líneas que el catálogo puede traducir,
+ * en vez de una clave fabricada al correr que no existe en ningún archivo.
  */
 import type { DatosClima }       from './clima';
 import type { DatosTopografia }  from './topografia';
 import type { DatosSuelo }       from './suelos';
 import type { Extremos }         from './climaExtremos';
 import type { CoberturaResumen } from './cobertura';
+import { CLASE_ARIDEZ_EN_ORACION } from './clima';
 import { BBF_SURCO_MIN_PCT, BBF_SURCO_MAX_PCT } from './saludCalculo';
 import type { Aviso } from './aviso';
 
@@ -118,11 +125,11 @@ export const ASPECTOS = {
     'El detalle, en «Análisis de suelo».',
 
   SECO_SOBRE_EXPANSIVO:
-    '{clase}: la reserva de agua sigue siendo lo primero, pero sobre este suelo se guarda en represa o tanque y no en obras a nivel.',
+    'Clima {clase}: la reserva de agua sigue siendo lo primero, pero sobre este suelo se guarda en represa o tanque y no en obras a nivel.',
   SECO_SOBRE_EXPANSIVO_PATRON:
     'El patrón de líneas clave sirve igual, con la deriva en pendiente para mover el agua, no para retenerla.',
   SECO:
-    '{clase}: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).',
+    'Clima {clase}: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).',
 
   HELADAS:
     'Riesgo de heladas ({meses}): elegir especies y fechas de siembra acordes.',
@@ -185,7 +192,11 @@ export function aspectosAConsiderar(d: EntradaAspectos): Aviso[][] {
 
   const ar = d.clima?.aridez?.clase?.toLowerCase() ?? '';
   if (d.clima?.aridez && (ar.includes('árid') || ar.includes('arid') || ar.includes('semi'))) {
-    const clase = d.clima.aridez.clase;
+    // El rótulo es la forma de la clase que abre una oración, no la clase
+    // misma. El `??` está por `noUncheckedIndexedAccess`: una clase que no
+    // esté en la tabla sale con su mayúscula, que es visible y se arregla.
+    const bruta = d.clima.aridez.clase;
+    const clase = CLASE_ARIDEZ_EN_ORACION[bruta] ?? bruta;
     notas.push(exp
       ? [
           { clave: ASPECTOS.SECO_SOBRE_EXPANSIVO, rotulos: { clase } },

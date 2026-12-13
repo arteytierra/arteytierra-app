@@ -4,9 +4,11 @@ import {
   ASPECTOS, AVISOS_DECLARADOS, aspectosAConsiderar,
   type EntradaAspectos,
 } from '../../../lib/aspectosInforme';
+import { CLASES_ARIDEZ, CLASE_ARIDEZ_EN_ORACION } from '../../../lib/clima';
 import { INTENSIDAD_SOLA, ROTULO_INTENSIDAD } from '../../../lib/sueloPorQue';
 import type { SueloExpansivo } from '../../../lib/sueloExpansivo';
 import { textos, traducirAviso } from '../../../lib/textos';
+import { pt as CATALOGO } from '../../../lib/textos/pt';
 
 /**
  * Que el resumen ejecutivo del informe se lea entero en portugués.
@@ -28,6 +30,9 @@ import { textos, traducirAviso } from '../../../lib/textos';
  *    palabra a un rótulo ya traducido es la misma falla que bajarle la
  *    mayúscula: en portugués no hay qué recortar. Son dos tablas sobre lo
  *    mismo, así que acá se atan.
+ * 4. **Las dos formas de nombrar la aridez**, por la misma razón y desde el
+ *    12/12/2026: la oración volvió a decir «Clima semiárido: …» y la
+ *    minúscula salió de `toLowerCase()` a una tabla escrita.
  */
 
 const pt = textos('pt');
@@ -124,18 +129,39 @@ describe('el resumen ejecutivo del informe habla portugués', () => {
       .map(p => p.map(dice).join(' '))
       .find(l => l.includes('keyline'));
     expect(linea).toBe(
-      'Semiárido: priorizar captação, armazenamento e retenção de água'
+      'Clima semiárido: priorizar captação, armazenamento e retenção de água'
       + ' (represas, keyline, cobertura).',
     );
     // Y la clase viaja como rótulo y no pegada a la oración. Las tres clases
     // que llegan a esta rama —hiperárido, árido y semiárido— se escriben
     // igual en portugués, así que el texto no puede probarlo: lo prueba la
-    // forma del aviso. La clave lleva la marca y el valor es la clase tal
-    // como la publica `CLASES_ARIDEZ`, con su mayúscula.
+    // forma del aviso. La clave lleva la marca y el valor es la clase como la
+    // escribe `CLASE_ARIDEZ_EN_ORACION`, que es la que el catálogo tiene.
     const aviso = aspectosAConsiderar(predio(null, 2, 'B', 160))
       .flat().find(a => a.clave === ASPECTOS.SECO)!;
     expect(aviso.clave).toContain('{clase}');
-    expect(aviso.rotulos).toEqual({ clase: 'Semiárido' });
+    expect(aviso.rotulos).toEqual({ clase: 'semiárido' });
+  });
+
+  it('LAS DOS FORMAS DE NOMBRAR LA ARIDEZ DICEN LO MISMO', () => {
+    // La tabla de rótulos no puede quedarse corta ni adelantarse: las clases
+    // son las de `CLASES_ARIDEZ` y ninguna más.
+    const clases = CLASES_ARIDEZ.map(c => c.clase);
+    expect(Object.keys(CLASE_ARIDEZ_EN_ORACION).sort()).toEqual([...clases].sort());
+    for (const c of clases) {
+      // En castellano, la clase en minúscula. Que esté escrita y no calculada
+      // es lo que la hace traducible; que diga lo mismo, lo fija esta línea.
+      expect(CLASE_ARIDEZ_EN_ORACION[c], c).toBe(c.toLowerCase());
+      // Y las seis están en el catálogo. «Hiperárido», «árido» y «semiárido»
+      // se escriben igual en portugués, así que la cobertura no se puede
+      // probar comparando lo traducido con lo escrito: se le pregunta al
+      // catálogo si tiene la entrada.
+      expect(CATALOGO[CLASE_ARIDEZ_EN_ORACION[c]!], c).toBeTruthy();
+    }
+    // Las tres que sí cambian de forma.
+    expect(pt(CLASE_ARIDEZ_EN_ORACION['Seco subhúmedo']!)).toBe('seco subúmido');
+    expect(pt(CLASE_ARIDEZ_EN_ORACION['Subhúmedo']!)).toBe('subúmido');
+    expect(pt(CLASE_ARIDEZ_EN_ORACION['Húmedo']!)).toBe('úmido');
   });
 
   it('LOS MESES DE HELADA SE TRADUCEN UNO POR UNO', () => {

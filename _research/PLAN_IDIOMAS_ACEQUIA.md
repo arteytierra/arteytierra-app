@@ -844,7 +844,137 @@ Las cuentas:
   informe en portugués. Arriba de ellas quedan sólo las tres legales (1.611
   palabras entre `/terminos`, `/privacidad` y `/arrepentimiento`), que son
   decisión de Jonatan, y `app/api/` (1.208), que espera la decisión del
-  idioma del servidor.
+  idioma del servidor. (Las tres legales las decidió al día siguiente y ya
+  están hechas: ver la §4.13.)
+
+---
+
+### 4.13 Las tres páginas legales · **hecho (12/12/2026)**
+
+`/terminos` (724 palabras), `/privacidad` (592) y `/arrepentimiento` (295).
+Estuvieron fuera de la lista de traducidas desde la 2d-1 y **no por falta de
+implementación**: eran una decisión sobre en qué idioma obliga un contrato, y
+este plan decía que las traduciría un abogado y no un catálogo. Jonatan la
+tomó el 12/12/2026 —se traducen— y con ella la que la traducción sola no
+contesta.
+
+**Cuál de las dos versiones rige.** Una traducción de cortesía de un texto
+que obliga crea una segunda versión que nadie redactó, y ante una ambigüedad
+en un contrato de consumo la lectura que vale es la que favorece al
+consumidor: es decir, la de enfrente. La salida habitual es decirlo en la
+propia página, y eso no es traducir nada: es **texto legal nuevo**, así que no
+lo escribe el agente. Lo eligió él de tres opciones, y las tres páginas
+terminan con la misma línea, en los dos idiomas:
+
+> Las traducciones de esta página son de referencia: la versión en castellano
+> es la que rige.
+
+Está fijada por un test, porque una línea que nadie reclama se borra sola en
+la próxima edición y con ella se pierde la decisión.
+
+#### Lo que no se traduce, y es la regla vieja aplicada a un lugar nuevo
+
+El §4.2 dice que los nombres propios se buscan, no se traducen, y
+`lib/aviso.ts` dice lo mismo de las citas: una cita traducida deja de poder
+buscarse, que es para lo único que está. **Una norma es una cita.** Así que
+`Ley 24.240`, `Ley 11.723`, `Ley 25.326` y la `Resolución 424/2020` se nombran
+como se llaman, y lo mismo el `INPI`, el `COPREC` y la `Agencia de Acceso a la
+Información Pública`. La oración que las cita sí se traduce: «os arts. 34 e
+seguintes da Ley 24.240».
+
+Eso ya estaba escrito en la cabecera de `pt.ts` desde la 2d-1 —para la única
+oración que entonces nombraba la ley—, y un criterio escrito en un comentario
+no es un criterio: el día que alguien «arregle» la traducción a «Lei 24.240»
+nada se pondría rojo. Ahora se pone, con el test «EL NOMBRE DE LAS NORMAS NO
+SE TRADUCE», que recorre **el catálogo entero** y no sólo estas páginas.
+
+#### Lo que faltaba en `rico`: dos cosas distintas en la misma oración
+
+Hasta acá, todo lo resaltado adentro de una oración se dibujaba igual —una
+negrita, una bastardilla, un botón— y un solo envoltorio alcanzaba. Un
+contrato rompe ese supuesto tres veces:
+
+- «Para ejercerlo alcanza con escribir a *info@…* desde el correo de tu
+  cuenta, o usar el *botón de arrepentimiento*» — **dos enlaces a destinos
+  distintos** en la misma oración.
+- «Escribinos a *info@…* y respondemos dentro de los plazos legales: *diez
+  (10) días corridos* para el acceso y *cinco (5) días hábiles* para la
+  rectificación» — un enlace y dos negritas.
+- «Para *cancelar la renovación* … lo más rápido es hacerlo vos en *tu
+  cuenta*» — una negrita y un enlace.
+
+Las dos salidas conocidas no sirven y están escritas desde la 2d-2: partir la
+oración la vuelve intraducible, y mandar markup desde el catálogo es inyectar
+HTML desde un archivo de datos. Así que `fuerte` recibe ahora también **el
+orden del énfasis** y decide con eso. Es compatible hacia atrás: quien resalta
+una sola cosa ignora el segundo parámetro, y las 215 negritas de los paneles
+no se enteraron.
+
+**El riesgo propio que eso abre, nombrado:** si una traducción invierte el
+orden de dos énfasis, el enlace queda puesto sobre el texto equivocado, y el
+guardia no lo ve —compara *cuántos* énfasis tiene cada lado, no cuál es cuál—.
+Por eso las tres oraciones tienen su propio test, que fija qué es cada énfasis
+en cada idioma. Es la misma clase de red que el `{paso}` de la 2d-35: el
+guardia cuenta, el test de la rebanada dice qué.
+
+#### Tres cosas más que el guardia no podía ver
+
+1. **La fecha de actualización.** Pasa por el traductor —en portugués el mes
+   se llama de otra manera— pero la clave es una constante del módulo y no un
+   literal adentro de `t()`, así que `clavesDe` no la alcanza. Es la clase de
+   hueco que degrada bien y no se nota nunca: una página portuguesa diciendo
+   «18 de noviembre de 2026». El test la lee del archivo con una expresión
+   regular, así que el día que la fecha cambie va a pedir la nueva.
+2. **El correo escrito a mano.** `/terminos` y `/privacidad` lo tenían
+   literal —`info@arteytierra.org`, tres veces entre las dos— al lado de
+   `PROVEEDOR.email`, que es el mismo dato de `lib/titular.ts`. No es un
+   problema de idioma y apareció traduciendo: una oración con el correo
+   adentro obliga a mirar de dónde sale. Ahora sale de un solo lugar en los
+   cuatro, y hay un test.
+3. **`IdentificacionProveedor`.** Son seis rótulos —«Razón social:»,
+   «Domicilio:»— y el idioma le llega por prop, como a `PasswordUpdateForm`.
+   Sin eso, las tres páginas habrían salido en portugués con la ficha del
+   proveedor en castellano adentro, que es justo la asimetría que la 2d-19
+   dejó declarada como lo que no se hace.
+
+#### El botón que todavía no habla portugués
+
+La política dice «Si usás «Mi ubicación», el navegador te pide permiso…», y
+ese botón está en `MojonForm.tsx`, que **no está traducido**. Escribir el
+nombre castellano pegado adentro de la oración portuguesa queda bien hoy y mal
+para siempre; traducirlo a mano deja la política nombrando un botón que no
+existe. Va por el traductor, con su propia clave, la misma que va a usar
+`MojonForm.tsx` el día que se traduzca: hasta ese día el botón dice «Mi
+ubicación» y la política «Minha localização», y después quedan iguales **sin
+que nadie toque esta oración**.
+
+#### Y de paso: la clase de aridez volvió a «Clima semiárido»
+
+La 2d-34 sacó el `toLowerCase()` del motor —bajarle la mayúscula a un rótulo
+que se va a traducir es una decisión de idioma tomada donde no va— y el
+castellano impreso quedó «Semiárido: priorizar captación…». Jonatan prefiere
+el de antes. La oración vuelve a decir «Clima semiárido: …» y **lo que no
+vuelve es el `toLowerCase()`**: la forma en minúscula está escrita en
+`CLASE_ARIDEZ_EN_ORACION`, al lado de las seis clases, con un test que las
+ata y seis entradas en el catálogo. Es la tabla hermana de `INTENSIDAD_SOLA`
+—la forma corta de la meteorización— y el mismo argumento: una clave fabricada
+al correr no existe en ningún archivo y nadie la puede traducir.
+
+#### Las cuentas
+
+- La cáscara que falta baja a **6.423 palabras en 94 archivos**, desde las
+  8.040 en 98.
+- El catálogo portugués pasa a **4.405 entradas, 721 kB** (738.431 bytes):
+  +110 entradas, +26 kB.
+- **Las tres páginas no pagan ninguno de esos bytes.** Salen `○ (Static)` con
+  104 kB de primera carga, exactamente lo mismo que antes: son componentes de
+  servidor puros, como `/guia`. Ya son cuatro las páginas traducidas que no le
+  mandan el catálogo a nadie, y las cuatro pasan a dinámicas el día que se
+  prenda `ENABLE_LOCALES=pt`.
+- **La próxima sigue siendo `EntregasDePapel.tsx`** (515) con
+  `ModeloDeclaradoAnexo.tsx` (355): las dos hojas que todavía saldrían en
+  castellano adentro de un informe en portugués. Arriba de ellas no queda nada
+  más que `app/api/` (1.208), que espera la decisión del idioma del servidor.
 
 ---
 
@@ -1005,10 +1135,11 @@ Verificado en el build: **las trece rutas estáticas siguen estáticas**,
 `/auth/nueva-password` incluida, porque con la bandera apagada el atajo de
 `idiomaDeRenderizado()` sigue cortando. Esa es la única que pasaría a dinámica
 el día que se prenda el portugués, y se acepta: se llega con un token de un
-correo. `/terminos` y `/privacidad` no se traducen y se quedan estáticas.
+correo.
 
-(Desde la 2d-35 son dos: `/guia` se tradujo, sigue saliendo `○ (Static)` con
-la bandera apagada y pasa a dinámica el mismo día. Ver la §4.12.)
+(Desde la 2d-35 son dos, y desde la 2d-36 son cinco: `/guia` y las tres
+legales se tradujeron, siguen saliendo `○ (Static)` con la bandera apagada y
+pasan a dinámicas el mismo día. Ver la §4.12 y la §4.13.)
 
 **Estar escrito no es estar prendido.** `LOCALES_CON_INTERFAZ` pasa a
 `['es', 'pt']` y dice que el portugués está *escrito*; `ENABLE_LOCALES` dice
@@ -2742,12 +2873,11 @@ Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
 `SombrasPanel.tsx` 180 cada uno, `AptitudPanel.tsx` 177 y
 `TopografiaPanel.tsx` 175.
 
-**Hecha la guía (2d-35), la próxima es `EntregasDePapel.tsx`** 515, con
-`ModeloDeclaradoAnexo.tsx` 355: las dos hojas que todavía saldrían en
-castellano adentro de un informe en portugués. Arriba de ellas quedan sólo
-`app/terminos` 724, `app/privacidad` 592 y `app/arrepentimiento` 295, que son
-del abogado, y `app/api/` 1.208, que espera la decisión del idioma del
-servidor.
+**Hechas la guía (2d-35) y las tres legales (2d-36), la próxima es
+`EntregasDePapel.tsx`** 515, con `ModeloDeclaradoAnexo.tsx` 355: las dos hojas
+que todavía saldrían en castellano adentro de un informe en portugués. Arriba
+de ellas no queda nada más que `app/api/` 1.208, que espera la decisión del
+idioma del servidor.
 
 La guía salió del renglón del medidor y resultó cinco veces más grande que lo
 que el medidor veía: 923 palabras de cáscara y 4.678 en `lib/guia.ts`, que el
@@ -2760,10 +2890,11 @@ traducirlas antes habría puesto tres secciones en portugués adentro de un
 informe en castellano —lo que la 2d-19 dejó declarado como lo que no se
 hace—. Ahora el informe habla portugués y la asimetría es la de enfrente:
 son las únicas tres hojas que saldrían en castellano adentro de un informe
-traducido, así que pasan a ser lo que sigue. **`app/terminos`
-(724) y `app/privacidad` (592) no las traduzco yo:** son los textos legales
-que esperan la revisión de abogado, y una traducción de agente de un término
-de servicio es exactamente lo que esa revisión viene a evitar. Y las libs que
+traducido, así que pasan a ser lo que sigue. (**`app/terminos`,
+`app/privacidad` y `app/arrepentimiento` estuvieron en esta lista como «no las
+traduzco yo»** hasta el 12/12/2026, esperando la revisión de abogado. Jonatan
+mandó traducirlas y eligió que rija el castellano, que es la parte que un
+catálogo no podía decidir: ver la §4.13.) Y las libs que
 escriben texto de pantalla y no entran en la cuenta de la cáscara:
 `lib/planilla.ts` 2.025 —`lib/saludCalculo.ts` entró en la 2d-24 con sus
 2.342—. Es prosa de motor y ya tiene patrón: el `Aviso` de `lib/aviso.ts`.
@@ -2798,13 +2929,15 @@ servidor le pase al proveedor **el único catálogo que hace falta** como prop.
 Los bytes viajan en la carga RSC para quien lee en portugués y son cero para
 todos los demás, sin frontera de suspensión y sin desajuste de hidratación.
 
-**Lo que no se traduce, y no es un olvido:** `/terminos`, `/privacidad` y
-`/arrepentimiento` son el contrato bajo la ley argentina (Ley 24.240,
-Res. 424/2020). Una traducción de cortesía de un texto que obliga crea una
-segunda versión que nadie redactó y que podría decir otra cosa. Si alguna vez
-se traducen, las traduce un abogado, no un catálogo. Y los `metadata.title` de
-cada página —el texto de la pestaña del navegador— siguen en castellano:
-traducirlos pide `generateMetadata`, y es otra rebanada.
+**Lo que no se traducía, y dejó de ser así el 12/12/2026:** `/terminos`,
+`/privacidad` y `/arrepentimiento` son el contrato bajo la ley argentina (Ley
+24.240, Res. 424/2020), y una traducción de cortesía de un texto que obliga
+crea una segunda versión que nadie redactó y que podría decir otra cosa. Eso
+no se resolvió traduciéndolas: se resolvió **diciendo cuál rige**, que es una
+decisión de Jonatan y no de un catálogo. Ver la §4.13. Y los `metadata.title`
+de cada página —el texto de la pestaña del navegador— siguen en castellano
+salvo en las cuatro que ya tienen `generateMetadata` —`/guia` y las tres
+legales—: traducir el resto es otra rebanada.
 
 ### Fase 3 — el informe, los motores y la guía
 

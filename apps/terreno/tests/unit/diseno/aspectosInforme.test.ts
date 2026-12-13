@@ -52,11 +52,12 @@ function decan(exp: SueloExpansivo | null, pendiente_pct = 10): EntradaAspectos 
 describe('aspectosAConsiderar', () => {
   describe('sin suelo expansivo nada cambia', () => {
     it('devuelve las frases heredadas, palabra por palabra', () => {
-      // La única que se movió desde que esto habla más de un idioma: la clase
-      // de aridez abre la oración con su mayúscula, porque bajársela es una
-      // decisión de idioma y el motor no la toma. Ver el encabezado del lib.
+      // La frase del clima dice «Clima semiárido: …», como decía antes de
+      // que esto hablara más de un idioma. Lo que no volvió es el
+      // `toLowerCase()`: la minúscula sale de `CLASE_ARIDEZ_EN_ORACION`, una
+      // tabla escrita que el catálogo traduce. Ver el encabezado del lib.
       expect(es(decan(null))).toEqual([
-        'Semiárido: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).',
+        'Clima semiárido: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).',
         'Pendiente general moderada (10 %): manejar el escurrimiento con trazados a nivel.',
         'Grupo hidrológico D: baja infiltración y mayor escurrimiento; dimensionar drenajes y reservorios en consecuencia.',
       ]);
@@ -139,7 +140,7 @@ describe('aspectosAConsiderar', () => {
 
     it('sin datos de suelo el consejo vuelve a ser el general', () => {
       expect(es({ clima: { aridez: { valor: 0.35, clase: 'Semiárido' } } })).toEqual([
-        'Semiárido: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).',
+        'Clima semiárido: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).',
       ]);
     });
   });

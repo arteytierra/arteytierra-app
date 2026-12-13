@@ -25,6 +25,29 @@
  * El porqué del contrato —una oración entera con el énfasis marcado adentro,
  * en vez de tres literales o de `dangerouslySetInnerHTML`— está en
  * `partirEnfasis`, en `packages/i18n/src/catalogo.ts`.
+ *
+ * ## Por qué `fuerte` recibe además el número de énfasis
+ *
+ * Lo pidieron las páginas legales (2d-36). Hasta ahí, todo lo resaltado
+ * adentro de una oración se dibujaba igual —una negrita, una bastardilla, un
+ * botón— y un solo envoltorio alcanzaba. En un contrato no: «Para ejercerlo
+ * alcanza con escribir a *info@…* desde el correo de tu cuenta, o usar el
+ * *botón de arrepentimiento*» son **dos enlaces a destinos distintos en la
+ * misma oración**, y «Para *cancelar la renovación* … hacelo en *tu cuenta*»
+ * son una negrita y un enlace.
+ *
+ * Las dos salidas conocidas no sirven: partir la oración la vuelve
+ * intraducible, y mandar markup desde el catálogo es inyectar HTML desde un
+ * archivo de datos. Así que el envoltorio recibe el **orden** del énfasis y
+ * decide con eso.
+ *
+ * El riesgo que eso abre es propio y hay que nombrarlo: si una traducción
+ * **invierte el orden** de dos énfasis, el enlace queda puesto sobre el texto
+ * equivocado, y ninguna red lo vería —el guardia compara *cuántos* énfasis
+ * tiene cada lado, no cuál es cuál—. Por eso las oraciones que usan el número
+ * tienen su propio test, que fija qué es cada énfasis en cada idioma: «EL
+ * ORDEN DE LOS ÉNFASIS NO CAMBIA EN PORTUGUÉS», en
+ * `tests/unit/diseno/legalIdioma.test.ts`.
  */
 import { Fragment, type ReactNode } from 'react';
 import { partirEnfasis, type Traductor, type Valores } from '@arteytierra/i18n/catalogo';
@@ -33,8 +56,12 @@ import { partirEnfasis, type Traductor, type Valores } from '@arteytierra/i18n/c
 export type TraductorRico = (
   es: string,
   valores?: Valores,
-  /** Cómo se dibuja lo resaltado. Por defecto, `<b>`. */
-  fuerte?: (texto: string) => ReactNode,
+  /**
+   * Cómo se dibuja lo resaltado, y cuántos vinieron antes. Por defecto, `<b>`.
+   * El segundo parámetro es para la oración que resalta dos cosas distintas;
+   * quien resalta una sola lo ignora.
+   */
+  fuerte?: (texto: string, i: number) => ReactNode,
 ) => ReactNode;
 
 /**
@@ -54,13 +81,20 @@ export function rico(
   t: Traductor,
   es: string,
   valores?: Valores,
-  fuerte?: (texto: string) => ReactNode,
+  fuerte?: (texto: string, i: number) => ReactNode,
 ): ReactNode {
   const tramos = partirEnfasis(t(es, valores));
   if (tramos.length === 1) return tramos[0]?.texto ?? '';
+  // El número que recibe el envoltorio cuenta énfasis, no tramos: el texto
+  // que va entre medio no suma, o el número cambiaría según con qué empiece
+  // la oración.
+  let enfasis = 0;
+  const orden = tramos.map((tr) => (tr.fuerte ? enfasis++ : -1));
   return tramos.map((tr, i) => (
     <Fragment key={i}>
-      {tr.fuerte ? (fuerte ? fuerte(tr.texto) : <b>{tr.texto}</b>) : tr.texto}
+      {tr.fuerte
+        ? (fuerte ? fuerte(tr.texto, orden[i] ?? 0) : <b>{tr.texto}</b>)
+        : tr.texto}
     </Fragment>
   ));
 }

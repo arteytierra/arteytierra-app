@@ -910,7 +910,7 @@ export function clasificarKoppen(lat: number, meses: MesDato[]): Koppen {
  * del espejo de agua no avisa nada: se volvería `false` en silencio. El panel
  * las traduce al mostrarlas, con `t()`.
  */
-const CLASES_ARIDEZ = [
+export const CLASES_ARIDEZ = [
   { hasta: 0.03,     clase: 'Hiperárido' },
   { hasta: 0.2,      clase: 'Árido' },
   { hasta: 0.5,      clase: 'Semiárido' },
@@ -918,6 +918,32 @@ const CLASES_ARIDEZ = [
   { hasta: 1,        clase: 'Subhúmedo' },
   { hasta: Infinity, clase: 'Húmedo' },
 ] as const;
+
+/**
+ * La misma clase, escrita para abrir una oración: «Clima semiárido: priorizar
+ * captación…», que es como la imprime el resumen ejecutivo del informe.
+ *
+ * Es la tabla hermana de `CLASES_ARIDEZ`, con el mismo argumento que
+ * `INTENSIDAD_SOLA` en `sueloPorQue.ts`: la clase de arriba es **dato** —con
+ * ella `represaDiseno.ts` elige la banda de la figura 12— y la de acá es
+ * **rótulo**. Conseguir la segunda con `clase.toLowerCase()` adentro del
+ * motor es lo que la 2d-34 sacó de `aspectosInforme.ts`: bajarle la mayúscula
+ * a un rótulo que se va a traducir es una decisión de idioma, y el resultado
+ * es otra clave del catálogo que nadie escribió. Escritas, se traducen.
+ *
+ * En castellano cada una es su clase en minúscula, y eso lo fija el test
+ * «LAS DOS FORMAS DE NOMBRAR LA ARIDEZ DICEN LO MISMO» de
+ * `tests/unit/diseno/informeIdioma.test.ts`. En otro idioma puede no serlo:
+ * hay lenguas que no bajan la mayúscula de un adjetivo de clima.
+ */
+export const CLASE_ARIDEZ_EN_ORACION: Readonly<Record<string, string>> = {
+  'Hiperárido':     'hiperárido',
+  'Árido':          'árido',
+  'Semiárido':      'semiárido',
+  'Seco subhúmedo': 'seco subhúmedo',
+  'Subhúmedo':      'subhúmedo',
+  'Húmedo':         'húmedo',
+};
 
 /** Índice de aridez P/ETP y su clase. Ver `CLASES_ARIDEZ`. */
 export function clasificarAridez(precipAnual: number, etpAnual: number): IndiceAridez {

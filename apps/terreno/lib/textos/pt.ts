@@ -1281,6 +1281,18 @@ export const pt: Catalogo = {
   'Subhúmedo': 'Subúmido',
   'Húmedo': 'Úmido',
 
+  // Las mismas seis, como abren una oración: «Clima semiárido: …». La tabla
+  // está en `clima.ts`, al lado de las clases. En portugués el adjetivo de
+  // clima también va en minúscula, así que las seis son la clase en
+  // minúscula; que lo sean no es lo que las hace existir, sino que estén
+  // escritas en vez de fabricadas con `toLowerCase()`.
+  'hiperárido':     'hiperárido',
+  'árido':          'árido',
+  'semiárido':      'semiárido',
+  'seco subhúmedo': 'seco subúmido',
+  'subhúmedo':      'subúmido',
+  'húmedo':         'úmido',
+
   // Qué se mueve cuando la clase cambia entre dos períodos.
   'el tipo de clima: cambia el régimen de fondo, no un matiz':
     'o tipo de clima: muda o regime de fundo, não um detalhe',
@@ -6657,12 +6669,12 @@ export const pt: Catalogo = {
     'O desenho publicado para este solo é o camalhão largo com o sulco em declive, entre {min} e {max} %, que termina em drenos de parcela e canais engramados; o sulco tira o excesso e evita o encharcamento, e o lombo do camalhão é o que conserva umidade.',
   'Una zanja a nivel hace lo contrario.': 'Uma vala em nível faz o contrário.',
   'El detalle, en «Análisis de suelo».': 'O detalhe, em «Análise de solo».',
-  '{clase}: la reserva de agua sigue siendo lo primero, pero sobre este suelo se guarda en represa o tanque y no en obras a nivel.':
-    '{clase}: a reserva de água continua sendo a primeira coisa, mas sobre este solo se guarda em barragem ou reservatório e não em obras em nível.',
+  'Clima {clase}: la reserva de agua sigue siendo lo primero, pero sobre este suelo se guarda en represa o tanque y no en obras a nivel.':
+    'Clima {clase}: a reserva de água continua sendo a primeira coisa, mas sobre este solo se guarda em barragem ou reservatório e não em obras em nível.',
   'El patrón de líneas clave sirve igual, con la deriva en pendiente para mover el agua, no para retenerla.':
     'O padrão de linhas-chave serve do mesmo jeito, com o desvio em declive para mover a água, não para retê-la.',
-  '{clase}: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).':
-    '{clase}: priorizar captação, armazenamento e retenção de água (represas, keyline, cobertura).',
+  'Clima {clase}: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).':
+    'Clima {clase}: priorizar captação, armazenamento e retenção de água (represas, keyline, cobertura).',
   'Riesgo de heladas ({meses}): elegir especies y fechas de siembra acordes.':
     'Risco de geadas ({meses}): escolher espécies e datas de semeadura compatíveis.',
   'Pendiente general pronunciada ({pct} %): riesgo de erosión; considerar terrazas, keyline o cobertura permanente.':
@@ -7364,4 +7376,212 @@ export const pt: Catalogo = {
   'Red de agua con el dimensionado de la tubería':
     'Rede de água com o dimensionamento da tubulação',
   'Una página del informe generado': 'Uma página do relatório gerado',
+
+  // ── Las tres páginas legales (2d-36) ─────────────────────────────────────
+  //
+  // `/terminos`, `/privacidad` y `/arrepentimiento`. El nombre de las normas
+  // —`Ley 24.240`, `Ley 11.723`, `Ley 25.326`, `Resolución 424/2020`— y el de
+  // los organismos —`INPI`, `COPREC`, `Agencia de Acceso a la Información
+  // Pública`, `Servicio de Conciliación Previa en las Relaciones de Consumo`—
+  // se dejan como se llaman: una norma con el nombre traducido deja de poder
+  // buscarse, que es para lo que sirve nombrarla. La oración que las cita sí
+  // se traduce. El criterio completo está en `app/terminos/page.tsx`.
+  //
+  // Y rige el castellano, que es lo que dice la última línea de las tres
+  // páginas: la traducción es para leer, no es un segundo contrato.
+
+  // ── `/terminos` ──────────────────────────────────────────────────────────
+  'N.º {a} y N.º {b}': 'n.º {a} e n.º {b}',
+  'Última actualización: {fecha}': 'Última atualização: {fecha}',
+  // La fecha es una oración corta, no un dato: el mes es una palabra. Cuando
+  // cambie, el test de huérfanas va a pedir la nueva.
+  '18 de noviembre de 2026': '18 de novembro de 2026',
+  '1. Quién presta el Servicio, y aceptación': '1. Quem presta o Serviço, e aceitação',
+  '*acequia* (el «Servicio») es prestado por:': '*acequia* (o «Serviço») é prestado por:',
+  '«{nombre}» es el nombre comercial con el que se conoce al estudio; quien contrata con vos y responde por el Servicio es la sociedad identificada arriba.':
+    '«{nombre}» é o nome comercial pelo qual o escritório é conhecido; quem contrata com você e responde pelo Serviço é a sociedade identificada acima.',
+  '«{nombre}» es el nombre comercial con el que se conoce al estudio; quien contrata con vos y responde por el Servicio es la persona identificada arriba.':
+    '«{nombre}» é o nome comercial pelo qual o escritório é conhecido; quem contrata com você e responde pelo Serviço é a pessoa identificada acima.',
+  'Cuando estos Términos dicen «nosotros», se refieren a ella.':
+    'Quando estes Termos dizem «nós», referem-se a ela.',
+  'Al crear una cuenta o usar el Servicio aceptás estos Términos de Servicio. Si no estás de acuerdo, no uses el Servicio.':
+    'Ao criar uma conta ou usar o Serviço você aceita estes Termos de Serviço. Se você não concorda, não use o Serviço.',
+  '2. El Servicio': '2. O Serviço',
+  'El Servicio es una herramienta web de análisis catastral y de terreno que permite trazar mojones, medir superficie y perímetro, calcular rumbos y generar análisis de diseño. Se ofrece en distintos planes, gratuitos y pagos, según se detalla en la página de planes. Podemos modificar, suspender o discontinuar funciones en cualquier momento.':
+    'O Serviço é uma ferramenta web de análise cadastral e de terreno que permite traçar marcos, medir superfície e perímetro, calcular azimutes e gerar análises de projeto. É oferecido em planos diferentes, gratuitos e pagos, conforme o detalhado na página de planos. Podemos modificar, suspender ou descontinuar funções a qualquer momento.',
+  '3. Propiedad intelectual': '3. Propriedade intelectual',
+  'El Servicio, su código, diseño, interfaz, algoritmos, cálculos y bases de conocimiento propias son obra de *{titular}*, su único titular, y están protegidos por la Ley 11.723 de Propiedad Intelectual.':
+    'O Serviço, o seu código, design, interface, algoritmos, cálculos e bases de conhecimento próprias são obra de *{titular}*, seu único titular, e estão protegidos pela Ley 11.723 de Propiedad Intelectual.',
+  '*«acequia»* es una marca registrada ante el Instituto Nacional de la Propiedad Industrial (INPI) bajo los registros {registros}, clase {clase}, de la que es titular la misma persona.':
+    '*«acequia»* é uma marca registrada junto ao Instituto Nacional de la Propiedad Industrial (INPI) sob os registros {registros}, classe {clase}, de que é titular a mesma pessoa.',
+  'El Servicio se explota comercialmente bajo licencia exclusiva de su titular.':
+    'O Serviço é explorado comercialmente sob licença exclusiva do seu titular.',
+  'No se te transfiere ningún derecho de propiedad: sólo recibís una licencia limitada de uso según estos Términos. Los datos y contenidos que cargás vos no están comprendidos acá: son tuyos, y de eso se ocupa el punto 6.':
+    'Nenhum direito de propriedade é transferido para você: você recebe apenas uma licença limitada de uso conforme estes Termos. Os dados e conteúdos que você carrega não estão incluídos aqui: são seus, e disso trata o ponto 6.',
+  '4. Licencia de uso': '4. Licença de uso',
+  'Te otorgamos una licencia personal, limitada, no exclusiva, intransferible y revocable para usar el Servicio con fines propios, conforme al plan que tengas activo. Esta licencia no incluye ningún derecho a copiar, distribuir, sublicenciar ni explotar comercialmente el Servicio.':
+    'Concedemos a você uma licença pessoal, limitada, não exclusiva, intransferível e revogável para usar o Serviço com fins próprios, conforme o plano que você tiver ativo. Esta licença não inclui nenhum direito de copiar, distribuir, sublicenciar nem explorar comercialmente o Serviço.',
+  '5. Usos prohibidos': '5. Usos proibidos',
+  'No está permitido, ni por vos ni por terceros que actúen en tu nombre:':
+    'Não é permitido, nem por você nem por terceiros que ajam em seu nome:',
+  'Realizar ingeniería inversa, descompilar, desensamblar o intentar obtener el código fuente, la lógica o los algoritmos del Servicio.':
+    'Fazer engenharia reversa, descompilar, desmontar ou tentar obter o código-fonte, a lógica ou os algoritmos do Serviço.',
+  'Copiar, reproducir, replicar, modificar o crear obras derivadas del Servicio, su interfaz, su diseño o cualquiera de sus componentes.':
+    'Copiar, reproduzir, replicar, modificar ou criar obras derivadas do Serviço, da sua interface, do seu design ou de qualquer um dos seus componentes.',
+  'Extraer datos de forma automatizada (scraping, crawling, bots, scripts) o acceder al Servicio por medios distintos a la interfaz provista.':
+    'Extrair dados de forma automatizada (scraping, crawling, bots, scripts) ou acessar o Serviço por meios diferentes da interface fornecida.',
+  'Revender, alquilar, sublicenciar, redistribuir o explotar comercialmente el Servicio o su contenido sin autorización escrita.':
+    'Revender, alugar, sublicenciar, redistribuir ou explorar comercialmente o Serviço ou o seu conteúdo sem autorização por escrito.',
+  'Eludir, desactivar o interferir con medidas de seguridad, límites de plan, marcas de agua o controles de acceso.':
+    'Burlar, desativar ou interferir em medidas de segurança, limites de plano, marcas d\'água ou controles de acesso.',
+  'Usar el Servicio para desarrollar un producto o servicio competidor.':
+    'Usar o Serviço para desenvolver um produto ou serviço concorrente.',
+  'Sobrecargar la infraestructura o intentar acceder a cuentas o datos de otros usuarios.':
+    'Sobrecarregar a infraestrutura ou tentar acessar contas ou dados de outros usuários.',
+  '6. Cuentas y responsabilidad': '6. Contas e responsabilidade',
+  'Sos responsable de la información que cargás, de mantener la confidencialidad de tus credenciales y de toda la actividad de tu cuenta. Los datos y análisis que generás son tuyos; nos autorizás a procesarlos para prestarte el Servicio.':
+    'Você é responsável pelas informações que carrega, por manter a confidencialidade das suas credenciais e por toda a atividade da sua conta. Os dados e análises que você gera são seus; você nos autoriza a processá-los para prestar o Serviço.',
+  '7. Planes y pagos': '7. Planos e pagamentos',
+  'Los planes pagos se facturan de forma recurrente (mensual o anual) según el plan elegido, a través de los medios de pago habilitados (Mercado Pago para Argentina, PayPal para el resto del mundo). Podés cancelar la renovación en cualquier momento; el acceso continúa hasta el fin del período ya abonado. Los precios pueden actualizarse con aviso previo.':
+    'Os planos pagos são cobrados de forma recorrente (mensal ou anual) conforme o plano escolhido, pelos meios de pagamento habilitados (Mercado Pago para a Argentina, PayPal para o resto do mundo). Você pode cancelar a renovação a qualquer momento; o acesso continua até o fim do período já pago. Os preços podem ser atualizados com aviso prévio.',
+  // En Brasil el derecho del art. 49 del CDC se llama «direito de
+  // arrependimento», que es además el nombre del botón que pide la
+  // Resolución 424/2020 acá. Las dos oraciones usan la misma palabra.
+  'Derecho de revocación.': 'Direito de arrependimento.',
+  'Si contratás como consumidor, tenés derecho a revocar la contratación dentro de los *diez (10) días corridos* contados desde la contratación, sin expresar motivo y sin costo alguno (arts. 34 y siguientes de la Ley 24.240).':
+    'Se você contrata como consumidor, tem direito a revogar a contratação dentro de *dez (10) dias corridos* contados desde a contratação, sem precisar justificar e sem nenhum custo (arts. 34 e seguintes da Ley 24.240).',
+  'Para ejercerlo alcanza con escribir a *{correo}* desde el correo de tu cuenta, o usar el *botón de arrepentimiento*: devolvemos el importe por el mismo medio de pago.':
+    'Para exercer esse direito basta escrever para *{correo}* desde o e-mail da sua conta, ou usar o *botão de arrependimento*: devolvemos o valor pelo mesmo meio de pagamento.',
+  'La baja de la suscripción se puede pedir por la misma vía, sin trámite adicional ni necesidad de justificar.':
+    'O cancelamento da assinatura pode ser pedido pela mesma via, sem trâmite adicional nem necessidade de justificar.',
+  '8. Sin garantías y limitación de responsabilidad':
+    '8. Sem garantias e limitação de responsabilidade',
+  'El Servicio se provee «tal cual», sin garantías de exactitud. Los análisis, mediciones y cálculos son orientativos y no reemplazan un relevamiento profesional, una mensura oficial ni asesoramiento técnico o legal. En la máxima medida que permita la ley aplicable, no responderemos por decisiones tomadas en base a la información del Servicio ni por daños indirectos derivados de su uso.':
+    'O Serviço é fornecido «como está», sem garantias de exatidão. As análises, medições e cálculos são orientativos e não substituem um levantamento profissional, um levantamento topográfico oficial nem assessoria técnica ou jurídica. Na máxima medida que a lei aplicável permita, não responderemos por decisões tomadas com base nas informações do Serviço nem por danos indiretos decorrentes do seu uso.',
+  'Nada de este punto limita los derechos que te reconoce la Ley 24.240 de Defensa del Consumidor si contratás como consumidor: las cláusulas que desnaturalicen las obligaciones o limiten la responsabilidad por daños son inválidas, y acá se tienen por no escritas en lo que a vos respecta.':
+    'Nada deste ponto limita os direitos que a Ley 24.240 de Defensa del Consumidor reconhece a você se contratar como consumidor: as cláusulas que desnaturalizem as obrigações ou limitem a responsabilidade por danos são inválidas, e aqui se têm por não escritas no que diz respeito a você.',
+  '9. Cambios': '9. Mudanças',
+  'Podemos actualizar estos Términos. Si el cambio es significativo, lo avisaremos por la plataforma o por correo. El uso continuado del Servicio implica la aceptación de la versión vigente.':
+    'Podemos atualizar estes Termos. Se a mudança for significativa, vamos avisar pela plataforma ou por e-mail. O uso continuado do Serviço implica a aceitação da versão vigente.',
+  '10. Ley aplicable y jurisdicción': '10. Lei aplicável e foro',
+  'Estos Términos se rigen por las leyes de la República Argentina. Si contratás como consumidor, es competente el tribunal que corresponda a tu domicilio, y podés recurrir además al Servicio de Conciliación Previa en las Relaciones de Consumo (COPREC) y a la autoridad de defensa del consumidor de tu jurisdicción. En los demás casos, las partes se someten a los tribunales ordinarios de la Provincia de Córdoba.':
+    'Estes Termos são regidos pelas leis da República Argentina. Se você contrata como consumidor, é competente o tribunal correspondente ao seu domicílio, e você pode recorrer também ao Servicio de Conciliación Previa en las Relaciones de Consumo (COPREC) e à autoridade de defesa do consumidor da sua jurisdição. Nos demais casos, as partes se submetem aos tribunais ordinários da Província de Córdoba.',
+  '11. Contacto': '11. Contato',
+  'Por cualquier consulta sobre estos Términos, escribinos a *{correo}*.':
+    'Para qualquer dúvida sobre estes Termos, escreva para *{correo}*.',
+  'Las traducciones de esta página son de referencia: la versión en castellano es la que rige.':
+    'As traduções desta página são de referência: a versão em espanhol é a que vale.',
+
+  // ── `/privacidad` ────────────────────────────────────────────────────────
+  '1. Quién es responsable, y alcance': '1. Quem é o responsável, e alcance',
+  'El *responsable del tratamiento* de tus datos, en los términos de la Ley 25.326 de Protección de los Datos Personales, es:':
+    'O *responsável pelo tratamento* dos seus dados, nos termos da Ley 25.326 de Protección de los Datos Personales, é:',
+  'Esta política explica qué datos trata *acequia* (el «Servicio»), la herramienta de diseño ecosistémico del territorio.':
+    'Esta política explica que dados são tratados por *acequia* (o «Serviço»), a ferramenta de desenho ecossistêmico do território.',
+  'Complementa la *política general de Arte y Tierra*, que cubre el sitio, la tienda y los canales de atención.':
+    'Complementa a *política geral de Arte y Tierra*, que cobre o site, a loja e os canais de atendimento.',
+  'Ante cualquier diferencia sobre el Servicio, manda esta.':
+    'Em caso de qualquer diferença sobre o Serviço, vale esta.',
+  '2. Qué datos guardamos': '2. Que dados guardamos',
+  '*Cuenta:* tu correo electrónico y tu nombre. Si entrás con Google, recibimos esos mismos datos de tu perfil; nunca tu contraseña.':
+    '*Conta:* o seu e-mail e o seu nome. Se você entra com o Google, recebemos esses mesmos dados do seu perfil; nunca a sua senha.',
+  '*Tus proyectos:* las coordenadas de los mojones que marcás y todo lo que dibujás encima (zonas, sectores, caminos, pines, capas), junto con los resultados de los análisis que corrés sobre ese predio. Son tuyos: los guardamos para que puedas volver a abrirlos.':
+    '*Os seus projetos:* as coordenadas dos marcos que você marca e tudo o que desenha em cima (zonas, setores, caminhos, pinos, camadas), junto com os resultados das análises que roda sobre essa propriedade. São seus: guardamos para que você possa voltar a abri-los.',
+  '*Plan y pagos:* qué plan tenés, desde cuándo y por qué medio. Los datos de tu tarjeta los procesan Mercado Pago o PayPal —*nosotros no los vemos ni los almacenamos*.':
+    '*Plano e pagamentos:* qual plano você tem, desde quando e por qual meio. Os dados do seu cartão são processados por Mercado Pago ou PayPal —*nós não os vemos nem os armazenamos*.',
+  '*Uso del Servicio:* registros técnicos y eventos mínimos —por ejemplo, que intentaste abrir una función que tu plan no incluye— para entender qué mejorar.':
+    '*Uso do Serviço:* registros técnicos e eventos mínimos —por exemplo, que você tentou abrir uma função que o seu plano não inclui— para entender o que melhorar.',
+  '3. La ubicación de tu terreno': '3. A localização do seu terreno',
+  'Las coordenadas de un predio son un dato sensible: pueden identificar dónde vivís o trabajás. Por eso:':
+    'As coordenadas de uma propriedade são um dado sensível: podem identificar onde você mora ou trabalha. Por isso:',
+  'Tus proyectos son *privados por defecto*. Nadie más que vos los ve.':
+    'Os seus projetos são *privados por padrão*. Ninguém além de você os vê.',
+  'Sólo se vuelven accesibles si vos generás un *enlace de informe compartido*. Ese enlace lleva un identificador aleatorio y no adivinable, y podés dejar de publicarlo cuando quieras.':
+    'Só ficam acessíveis se você gerar um *link de relatório compartilhado*. Esse link leva um identificador aleatório e não adivinhável, e você pode parar de publicá-lo quando quiser.',
+  '*No vendemos ni cedemos* las coordenadas de tu predio a terceros, ni las usamos para publicidad.':
+    '*Não vendemos nem cedemos* as coordenadas da sua propriedade a terceiros, nem as usamos para publicidade.',
+  'Si usás «{boton}», el navegador te pide permiso y la posición se usa sólo para centrar el mapa en ese momento.':
+    'Se você usa «{boton}», o navegador pede permissão e a posição é usada só para centralizar o mapa naquele momento.',
+  // El nombre del botón pasa por el traductor con su propia clave, la misma
+  // que va a usar `MojonForm.tsx` cuando se traduzca: hasta ese día el botón
+  // dice «Mi ubicación» y la política dice «Minha localização», y el día que
+  // se traduzca quedan iguales sin que nadie toque esta oración. Nombrarlo
+  // con el castellano pegado adentro de la frase sería lo contrario: queda
+  // bien hoy y mal para siempre.
+  'Mi ubicación': 'Minha localização',
+  '4. Servicios externos de datos': '4. Serviços externos de dados',
+  'Para analizar tu predio, el Servicio consulta fuentes públicas de datos abiertos (clima, relieve, suelo, cobertura, biodiversidad, mapas base). Esas consultas se hacen *desde nuestros servidores*, no desde tu navegador, y viajan sólo las coordenadas del área a analizar: nunca tu nombre, tu correo ni el nombre de tu proyecto. Los resultados se guardan en una caché propia para no repetir pedidos.':
+    'Para analisar a sua propriedade, o Serviço consulta fontes públicas de dados abertos (clima, relevo, solo, cobertura, biodiversidade, mapas base). Essas consultas são feitas *dos nossos servidores*, não do seu navegador, e viajam só as coordenadas da área a analisar: nunca o seu nome, o seu e-mail nem o nome do seu projeto. Os resultados são guardados em um cache próprio para não repetir pedidos.',
+  '5. Con quién los compartimos': '5. Com quem os compartilhamos',
+  'Con nadie, salvo los proveedores necesarios para que el Servicio funcione: Supabase (base de datos y autenticación), Vercel (alojamiento) y las plataformas de pago mencionadas. Cada uno trata los datos por nuestra cuenta y bajo sus propias obligaciones de seguridad. También podríamos compartirlos si nos lo exige una autoridad competente.':
+    'Com ninguém, salvo os fornecedores necessários para que o Serviço funcione: Supabase (banco de dados e autenticação), Vercel (hospedagem) e as plataformas de pagamento mencionadas. Cada um trata os dados por nossa conta e sob as suas próprias obrigações de segurança. Também poderíamos compartilhá-los se uma autoridade competente nos exigir.',
+  '6. Cuánto los conservamos': '6. Por quanto tempo os conservamos',
+  'Mientras tengas la cuenta activa. Si la cerrás, borramos tus proyectos y tus datos personales, salvo los registros contables de pagos que la ley nos obliga a conservar.':
+    'Enquanto você tiver a conta ativa. Se você a encerrar, apagamos os seus projetos e os seus dados pessoais, salvo os registros contábeis de pagamentos que a lei nos obriga a conservar.',
+  '7. Tus derechos': '7. Os seus direitos',
+  'Podés pedirnos acceder, rectificar, actualizar o eliminar tus datos, y llevarte tus proyectos (el Servicio ya exporta a GeoJSON, KML, GPX y DXF según tu plan).':
+    'Você pode nos pedir para acessar, retificar, atualizar ou excluir os seus dados, e levar os seus projetos (o Serviço já exporta para GeoJSON, KML, GPX e DXF conforme o seu plano).',
+  'Escribinos a *{correo}* y respondemos dentro de los plazos legales: *diez (10) días corridos* para el acceso y *cinco (5) días hábiles* para la rectificación o supresión.':
+    'Escreva para *{correo}* e respondemos dentro dos prazos legais: *dez (10) dias corridos* para o acesso e *cinco (5) dias úteis* para a retificação ou supressão.',
+  'Si considerás que no cumplimos, podés reclamar ante la *Agencia de Acceso a la Información Pública*, que es el órgano de control de la Ley 25.326.':
+    'Se você considerar que não cumprimos, pode reclamar junto à *Agencia de Acceso a la Información Pública*, que é o órgão de controle da Ley 25.326.',
+  '8. Menores de edad': '8. Menores de idade',
+  'El Servicio no está dirigido a menores de 16 años y no recopilamos sus datos a sabiendas. Si detectás que ocurrió, avisanos y los eliminamos.':
+    'O Serviço não é dirigido a menores de 16 anos e não coletamos os seus dados conscientemente. Se você perceber que isso aconteceu, avise e os excluímos.',
+  'Si cambiamos esta política, actualizamos la fecha de arriba y, cuando el cambio sea relevante, te avisamos por correo o dentro de la aplicación.':
+    'Se mudarmos esta política, atualizamos a data de cima e, quando a mudança for relevante, avisamos por e-mail ou dentro do aplicativo.',
+  '10. Contacto': '10. Contato',
+  'Por cualquier consulta sobre tus datos, escribinos a *{correo}*.':
+    'Para qualquer dúvida sobre os seus dados, escreva para *{correo}*.',
+
+  // ── `/arrepentimiento` ───────────────────────────────────────────────────
+  'Revocá la contratación de acequia dentro de los diez días corridos, sin expresar motivo y sin costo.':
+    'Revogue a contratação de acequia dentro de dez dias corridos, sem precisar justificar e sem custo.',
+  // El asunto y el cuerpo del correo que el botón redacta. Es texto que el
+  // usuario manda, no texto que lee, y se traduce igual: quien escribe en
+  // portugués espera que el borrador salga en portugués.
+  'Botón de arrepentimiento — revocación de la contratación':
+    'Botão de arrependimento — revogação da contratação',
+  'Quiero revocar la contratación de acequia dentro del plazo de diez (10) días corridos previsto en el art. 34 de la Ley 24.240.':
+    'Quero revogar a contratação de acequia dentro do prazo de dez (10) dias corridos previsto no art. 34 da Ley 24.240.',
+  'Correo de mi cuenta:': 'E-mail da minha conta:',
+  'Plan contratado:': 'Plano contratado:',
+  'Fecha de contratación:': 'Data da contratação:',
+  'Pido la baja de la suscripción y la devolución del importe abonado por el mismo medio de pago.':
+    'Peço o cancelamento da assinatura e a devolução do valor pago pelo mesmo meio de pagamento.',
+  'Art. 34 de la Ley 24.240 · Resolución 424/2020':
+    'Art. 34 da Ley 24.240 · Resolución 424/2020',
+  'Si contrataste un plan pago de *acequia* como consumidor, podés *revocar la contratación dentro de los diez (10) días corridos* contados desde que la hiciste, *sin expresar motivo y sin costo alguno*.':
+    'Se você contratou um plano pago de *acequia* como consumidor, pode *revogar a contratação dentro de dez (10) dias corridos* contados desde que a fez, *sem precisar justificar e sem nenhum custo*.',
+  'Te devolvemos el importe por el mismo medio de pago con el que pagaste.':
+    'Devolvemos o valor pelo mesmo meio de pagamento com que você pagou.',
+  'Pasados esos diez días también podés dar de baja la suscripción cuando quieras: no hay permanencia. En ese caso no hay devolución del período ya abonado, el acceso sigue hasta que termine y después tu cuenta vuelve al plan Semilla, con tus proyectos intactos.':
+    'Passados esses dez dias você também pode cancelar a assinatura quando quiser: não há fidelidade. Nesse caso não há devolução do período já pago, o acesso segue até terminar e depois a sua conta volta ao plano Semilla, com os seus projetos intactos.',
+  'Cómo lo hacés': 'Como fazer',
+  'Quiero arrepentirme': 'Quero me arrepender',
+  'El botón te abre un correo ya redactado a *{correo}*.':
+    'O botão abre um e-mail já redigido para *{correo}*.',
+  'Mandalo desde la casilla de tu cuenta y listo: no hace falta llamar, ni justificar, ni completar ningún otro trámite. Si preferís, escribinos vos mismo a esa dirección diciendo que te arrepentís; alcanza con eso.':
+    'Mande do e-mail da sua conta e pronto: não é preciso ligar, nem justificar, nem preencher nenhum outro trâmite. Se preferir, escreva você mesmo para esse endereço dizendo que se arrependeu; basta isso.',
+  'Para *cancelar la renovación* sin pedir devolución, lo más rápido es hacerlo vos en *tu cuenta*, en un clic.':
+    'Para *cancelar a renovação* sem pedir devolução, o mais rápido é fazer você mesmo na *sua conta*, em um clique.',
+  'Qué pasa después': 'O que acontece depois',
+  'Te confirmamos la recepción del pedido por correo.':
+    'Confirmamos o recebimento do pedido por e-mail.',
+  'Damos de baja la suscripción y pedimos la devolución a Mercado Pago o a PayPal, según cómo hayas pagado. El plazo de acreditación lo pone esa plataforma, no nosotros.':
+    'Cancelamos a assinatura e pedimos a devolução ao Mercado Pago ou ao PayPal, conforme como você pagou. O prazo de crédito é definido por essa plataforma, não por nós.',
+  'Tu cuenta vuelve al plan Semilla y tus proyectos siguen ahí. Si además querés que borremos tus datos, decínoslo en el mismo correo.':
+    'A sua conta volta ao plano Semilla e os seus projetos seguem ali. Se além disso você quiser que apaguemos os seus dados, diga no mesmo e-mail.',
+  'Quién recibe el pedido': 'Quem recebe o pedido',
+
+  // ── `components/IdentificacionProveedor.tsx` ─────────────────────────────
+  //
+  // «CUIT» es el nombre del identificador fiscal argentino: no se traduce,
+  // igual que las normas.
+  'Razón social:': 'Razão social:',
+  'Titular:': 'Titular:',
+  'Nombre comercial:': 'Nome comercial:',
+  'CUIT:': 'CUIT:',
+  'Domicilio:': 'Endereço:',
+  'Correo electrónico:': 'E-mail:',
 };

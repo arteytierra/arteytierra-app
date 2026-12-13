@@ -188,6 +188,17 @@ const TRADUCIDOS = [
   // texto no está acá sino en `lib/guia.ts`, declarado abajo tabla por
   // tabla, porque la página es el borde y el contenido es dato.
   'app/guia/page.tsx',
+  // 2d-36 · las tres páginas legales. Estuvieron fuera de la lista hasta el
+  // 12/12/2026 y no por falta de implementación: era una decisión sobre en
+  // qué idioma obliga un contrato, y la tomó Jonatan. Las tres dicen al pie,
+  // en los dos idiomas, que rige el castellano.
+  'app/terminos/page.tsx',
+  'app/privacidad/page.tsx',
+  'app/arrepentimiento/page.tsx',
+  // Los rótulos de quién presta el Servicio. Lo usan las tres de arriba, y
+  // los datos —razón social, domicilio, correo— salen de `lib/titular.ts` y
+  // no se traducen.
+  'components/IdentificacionProveedor.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -877,6 +888,9 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   'NASA POWER / Open-Meteo',
   'Ksat mm/h',
   'Arte y Tierra · arteytierra.org',
+  // El mismo pie, en las tres páginas legales, donde al lado hay un
+  // enlace y el separador queda del lado del texto.
+  'Arte y Tierra · arteytierra.org ·',
 
   // 3 · Nombres propios: la marca, un medio de pago, dos formatos de
   // archivo y un valor de atributo de SVG.

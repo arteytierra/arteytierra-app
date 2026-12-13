@@ -207,13 +207,13 @@
  * La lista de arriba se corta en la 2d-21 a propósito: de ahí en adelante el
  * registro por rebanada vive en `_research/PLAN_IDIOMAS_ACEQUIA.md`, que es
  * donde se lleva la cuenta, y repetirlo acá garantiza que las dos versiones
- * se desincronicen. Al cierre de la 2d-35 faltan **8.040 palabras en 98
+ * se desincronicen. Al cierre de la 2d-36 faltan **6.423 palabras en 94
  * archivos**, que salen en castellano por el fallback de `t()`, sin
- * romperse. Lo que queda arriba de la lista son las tres páginas legales
- * —`/terminos`, `/privacidad`, `/arrepentimiento`, 1.611 palabras—, que no
- * son cáscara sino una decisión de Jonatan, los dos anexos de papel del
- * informe y los tres proxies de `app/api`, donde falta decidir si el idioma
- * del error es el del lector o el de quien mira los registros.
+ * romperse. Lo que queda arriba de la lista son los dos anexos de papel del
+ * informe —`EntregasDePapel.tsx` 515 y `ModeloDeclaradoAnexo.tsx` 355, las
+ * únicas hojas que todavía saldrían en castellano adentro de un informe
+ * traducido— y los tres proxies de `app/api` (1.208), donde falta decidir si
+ * el idioma del error es el del lector o el de quien mira los registros.
  *
  * (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
