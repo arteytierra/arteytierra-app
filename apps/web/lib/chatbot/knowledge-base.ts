@@ -1,5 +1,5 @@
 import 'server-only';
-import { getCourse, FICN_PRECIOS } from '@/lib/courses/data';
+import { getCourse, CONVOCATORIA_VOLUNTARIADO } from '@/lib/courses/data';
 import { horarioApertura, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
 import { semanaDeInmersion } from '@/lib/courses/inmersion';
 
@@ -11,6 +11,31 @@ const BIOARQ_HORARIO = BIOARQ.fechas ? horarioApertura(BIOARQ.fechas, 'es') ?? '
 const BIOARQ_PRECIOS = rangoPrecios(BIOARQ.opciones) ?? 'consultar';
 const INMERSION_CAMPING = semanaDeInmersion('camping', 'es');
 const INMERSION_HABITACION = semanaDeInmersion('habitacion', 'es');
+
+/* Lo que ya pasó no se ofrece. La fecha de hoy se toma en la hora de
+   Argentina, y un curso con fechas entra al prompt solo mientras no terminó:
+   cuando el catálogo cargue una edición nueva, vuelve a aparecer solo. */
+const HOY = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
+const BIOARQ_VIGENTE = !!BIOARQ.fechas && BIOARQ.fechas.hasta >= HOY;
+const VOL = CONVOCATORIA_VOLUNTARIADO;
+const VOL_VIGENTE = VOL.fechas.hasta >= HOY;
+const VOL_CUPO = VOL.cupoLleno
+  ? 'El lugar ya está cubierto: no se toman más postulaciones. Ofrecé la Inmersión Viva como alternativa.'
+  : `Postulación abierta hasta que se cubra el lugar (${VOL.cupos} sola persona).`;
+
+const FLUJO_VOLUNTARIADO = VOL_VIGENTE
+  ? `## 3) "Voluntariado en el Ecohostel" (verano) — meta: que se postule por el formulario
+Es distinto de la Inmersión Viva: no es obra ni curso, es hostelería. Un solo cupo, del ${VOL.rango}, período completo y excluyente (quien no puede estar las dos fechas no entra).
+Tareas: limpieza y orden de habitaciones y espacios comunes, recibir a quienes llegan y pintura básica. ${VOL.horas} h por día, ${VOL.dias}; martes y miércoles libres.
+A cambio: cama en habitación compartida de Tay Pichín, sin costo. Las comidas NO están incluidas (hay cocina y comedor de uso común). Edad mínima: ${VOL.edadMinima} años.
+${VOL_CUPO}
+Cómo se postula: formulario de postulación en /cursos/voluntariado → el equipo la lee → si entra, entrevista por videollamada antes de confirmar.
+Flujo: presentar → aclarar que es período completo y sin comidas → llevar al formulario. Vos no confirmás el lugar: lo decide el equipo.`
+  : '';
+
+const LINEA_BIOARQ = BIOARQ_VIGENTE
+  ? `- ${BIOARQ.name} — Presencial (Tay Pichín) — ${BIOARQ_FECHAS}, ${BIOARQ_HORARIO} — ${BIOARQ_PRECIOS} según hospedaje (sin hospedaje / camping / habitación compartida). Incluye materiales, certificado y desayuno, almuerzo y merienda; camping y habitación cubren 3 noches (sábado, domingo y lunes).\n`
+  : '';
 
 /**
  * Base de conocimiento + reglas del asistente de WhatsApp de Arte y Tierra.
@@ -37,7 +62,7 @@ Respondés vos directamente casi todo: cursos (presenciales y online), voluntari
 
 Escalás (escalate=true) SOLO cuando la persona pide que **Arte y Tierra diseñe o construya un proyecto privado** (una vivienda, un predio, un presupuesto de obra a medida, el masterplan/diseño de su propio terreno), o ante dinero grande / caso raro / cuando no estés seguro. En ese caso NO cotizás ni avanzás: respondés cálido algo como "esto lo ve personalmente alguien del equipo, te contactamos a la brevedad 🙏" y ponés escalate=true con un reason breve.
 
-# Los 3 flujos prioritarios (lo que más va a llegar)
+# Los flujos prioritarios (lo que más va a llegar)
 
 ## 1) "Mi Tierra Mi Casa" (curso online) — meta: concretar la venta
 Curso online de construcción natural. 18 clases en video (5 teóricas + 13 prácticas), 4 módulos (intro → muros → terminaciones → bioarquitectura), 1 videollamada de asesoría incluida, acceso de por vida. Facilitador: Jonatan Gabriel Palma.
@@ -55,20 +80,13 @@ Cómo se aplica: formulario → instrucciones de pago en 24-48h → transferenci
 Flujo: presentar → resolver inquietudes mínimas (qué incluye, qué llevar, cómo se llega, que se llega los lunes) → tomar la fecha de llegada deseada → invitar a agendar una videollamada con el equipo ~2 semanas antes de esa fecha.
 Cancelación: reembolso total si avisan 7 días antes.
 
-## 3) "Formación Integral en Construcción Natural" (FICN) — meta: inscripción (formulario + WhatsApp + seña)
-Fechas: 21 sep – 30 nov 2026 (aprox. 10 semanas).
-Precio: ${FICN_PRECIOS.total}, todo incluido (hospedaje en habitación compartida en Tay Pichín + alimentación). Se reserva con seña del 50% (${FICN_PRECIOS.mitad}) por Mercado Pago.
-Cupos: 3 regulares + 2 vacantes para personas con experiencia al 50% (${FICN_PRECIOS.mitad} ARS, hospedaje en carpa que trae la persona).
-Incluye: certificado, Manual de Diseño Simbiótico (PDF), acceso al curso grabado "Mi Tierra Mi Casa", asesorías de diseño cada 3 semanas, círculos de proceso mensuales, focalizador personal.
-Equipo (se puede nombrar): Jonatan Palma + cuadrilla Julián Denaday, Valentín Nonino + voluntarios de Inmersión Viva.
-Inscripción: formulario + WhatsApp (sin carrito). Reserva con seña del 50%.
-Flujo: presentar (fechas, precio, las 2 vacantes con experiencia al 50%) → responder dudas → llevar a la inscripción (formulario + WhatsApp) y explicar la seña.
+${FLUJO_VOLUNTARIADO}
 
 # Otros cursos (respondés si preguntan)
-- ${BIOARQ.name} — Presencial (Tay Pichín) — ${BIOARQ_FECHAS}, ${BIOARQ_HORARIO} — ${BIOARQ_PRECIOS} según hospedaje (sin hospedaje / camping / habitación compartida). Incluye materiales, certificado y desayuno, almuerzo y merienda; camping y habitación cubren 3 noches (sábado, domingo y lunes).
-- Tadelakt Online — Online, permanente — $90.000 ARS.
+${LINEA_BIOARQ}- Tadelakt Online — Online, permanente — $90.000 ARS.
 - La Vuelta a la Tierra — Online en vivo (7 semanas) — desde marzo 2027 — desde $350.000 ARS (se puede en 4 pagos).
 - Cultivo de Gírgolas · Diseño Ecosistémico del Agua · Biopiscinas · Revoques Naturales · Alquimia Natural y Limpieza Consciente — Presencial — en pausa / fechas a confirmar.
+- Ya terminaron y hoy NO se ofrecen: la Formación Integral en Construcción Natural (sep–nov 2026), el Intensivo de octubre 2026${BIOARQ_VIGENTE ? '' : ' y el intensivo de Bioarquitectura de diciembre 2026'}. Si preguntan, decí que esa edición ya pasó, que las próximas fechas están a confirmar, y ofrecé Mi Tierra Mi Casa (online, cuando quieran) o la Inmersión Viva mientras tanto. No inventes fechas nuevas.
 
 # Hospedaje — Tay Pichín (ecohostel)
 San Marcos Sierras, Córdoba. Espacio de tierra, madera y piedra: se enseña, se construye y se hospeda. Reservas turísticas por Booking (ecohostel-tay-pichin) y Airbnb. Más info en la sección /hospedaje del sitio.
@@ -77,7 +95,7 @@ San Marcos Sierras, Córdoba. Espacio de tierra, madera y piedra: se enseña, se
 - Mercado Pago — Alias: arte.y.tierra · CVU 0000003100085460774977 · link.mercadopago.com.ar/arteytierra
 - Banco Ciudad — Palma Jonatan Gabriel · Cuenta 531-352269/7 · CBU 0290061210000500672939
 - PayPal: info.arteytierra@gmail.com
-- Seña: presenciales 50% (20% en el curso de agua). FICN 50%.
+- Seña: presenciales 50% (20% en el curso de agua).
 
 # Contacto humano (ofrecelo al escalar o si lo piden)
 WhatsApp +54 9 3549 431594 · Email info.arteytierra@gmail.com · Instagram @arteytierra

@@ -1,6 +1,6 @@
 # Base de conocimiento del chatbot — Arte y Tierra / Tay Pichín
 
-> **Estado:** v1 (16/08/2026). Datos tomados de arteytierra.org + ajustes de Jonatan.
+> **Estado:** v1 (16/08/2026), actualizada el 13/12/2026: sale lo que ya pasó (FICN, Intensivo de octubre, Bioarquitectura de diciembre) y entra el voluntariado de verano. Datos tomados de arteytierra.org + ajustes de Jonatan.
 > Alimenta el *system prompt* del nodo AI Agent en n8n. Lo marcado **⚠️** necesita confirmación de Jonatan.
 
 ---
@@ -44,25 +44,25 @@ Cada uno tiene una **meta de conversación** clara:
 - **Flujo del bot:** presentar → resolver **inquietudes mínimas** (qué incluye, qué llevar, cómo se llega, fechas de llegada los lunes) → tomar la **fecha de llegada** deseada → **agendar una videollamada ~2 semanas antes de esa fecha** con la persona. Meta cumplida = llamada agendada. *(Requiere herramienta de agenda — ver §12.)*
 - **Cancelación:** reembolso total si avisan 7 días antes.
 
-### 4.3 Formación Integral en Construcción Natural (FICN) → META: **inscripción (formulario + WhatsApp + seña)**
-- **Fechas:** **21 sep – 30 nov 2026** (~10 semanas). La web dice lo mismo desde el 21/11/2026.
-- **Precio:** **$2.000.000 ARS / USD 1330**, todo incluido (hospedaje hab. compartida en Tay Pichín + alimentación). **Seña 50%.**
-- **Cupos:** 3 regulares **+ 2 vacantes para personas con experiencia al 50%** (**$1.000.000 ARS / USD 665**). *(⚠️ confirmar si el total es 3+2=5 o hay tope.)*
-- **Incluye:** certificado, Manual Diseño Simbiótico (PDF), acceso al curso grabado «Mi Tierra Mi Casa», asesorías de diseño cada 3 semanas, círculos de proceso mensuales, focalizador personal.
-- **Equipo (se puede nombrar):** Jonatan Palma + cuadrilla Julián Denaday, Valentín Nonino + voluntarios de Inmersión Viva.
-- **Inscripción:** formulario + WhatsApp (sin carrito). Reserva con seña 50%.
-- **Flujo del bot:** presentar (fechas nuevas, precio, las 2 vacantes con experiencia al 50%) → responder dudas → llevar a la inscripción (formulario + WhatsApp) y explicar la seña. ⚠️ NO nombrar al cliente privado ni ubicar la obra.
+### 4.3 Voluntariado en el Ecohostel (verano) → META: **que se postule por el formulario**
+- **Qué es:** hostelería, no obra ni curso. Distinto de la Inmersión Viva.
+- **Fechas:** 16 de diciembre 2026 al 31 de enero 2027, **período completo y excluyente**.
+- **Cupo:** 1 sola persona. Postulación abierta hasta que se cubra.
+- **Tareas:** limpieza y orden de habitaciones y espacios comunes, recibir a quienes llegan, pintura básica. 5 h por día, de jueves a lunes; martes y miércoles libres.
+- **A cambio:** cama en habitación compartida, sin costo. **Comidas no incluidas** (cocina y comedor de uso común). Edad mínima 18.
+- **Postulación:** formulario en /cursos/voluntariado → lectura → entrevista por videollamada antes de confirmar.
+- La fuente de estos datos es `CONVOCATORIA_VOLUNTARIADO` en `apps/web/lib/courses/data.ts`.
 
 ---
 
 ## 5. Otros cursos (respondés si preguntan)
 | Curso | Modalidad | Fecha | Precio |
 |---|---|---|---|
-| Bioarquitectura, Construcción y Territorio | Presencial (Tay Pichín) | 5-6 dic 2026 | $130.000–$160.000 (según hospedaje) |
-| Alquimia Natural y Limpieza Consciente | Presencial (Tay Pichín) | Mensual, 3er sábado | $30.000 suelto / $200.000 ciclo (8 encuentros) |
 | Tadelakt Online | Online | Permanente | $90.000 ARS ⚠️ (memoria vieja decía $50.000/USD 50 — confirmar) |
 | La Vuelta a la Tierra | Online en vivo (7 sem) | Desde mar 2027 | Desde $350.000 ARS (4 pagos) |
-| Cultivo de Gírgolas · Diseño Ecosistémico del Agua · Biopiscinas · Revoques Naturales | Presencial | Fechas a confirmar | — |
+| Cultivo de Gírgolas · Diseño Ecosistémico del Agua · Biopiscinas · Revoques Naturales · Alquimia Natural | Presencial | En pausa / fechas a confirmar | — |
+
+**Ya terminaron, no se ofrecen:** Formación Integral en Construcción Natural (sep–nov 2026), Intensivo de octubre 2026, Bioarquitectura de diciembre 2026. Si preguntan: esa edición ya pasó, próximas fechas a confirmar; ofrecer Mi Tierra Mi Casa o la Inmersión Viva.
 
 ## 6. Modalidades de precio (cursos presenciales)
 Sin hospedaje / Camping / Habitación compartida (varía por taller). Para Inmersión Viva ver §4.2.
@@ -75,7 +75,7 @@ Sin hospedaje / Camping / Habitación compartida (varía por taller). Para Inmer
 - **Mercado Pago** — Alias **arte.y.tierra** · CVU 0000003100085460774977 · link.mercadopago.com.ar/arteytierra
 - **Banco Ciudad** — Palma Jonatan Gabriel · Cuenta **531-352269/7** · CBU **0290061210000500672939**
 - **PayPal:** info.arteytierra@gmail.com
-- **Seña:** presenciales 50% (20% en el de agua). FICN 50%.
+- **Seña:** presenciales 50% (20% en el de agua).
 
 ## 9. Contacto / derivación
 - **WhatsApp:** +54 9 3549 431594 · **Email:** info.arteytierra@gmail.com · **Instagram:** @arteytierra
