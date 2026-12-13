@@ -973,8 +973,83 @@ al correr no existe en ningún archivo y nadie la puede traducir.
   prenda `ENABLE_LOCALES=pt`.
 - **La próxima sigue siendo `EntregasDePapel.tsx`** (515) con
   `ModeloDeclaradoAnexo.tsx` (355): las dos hojas que todavía saldrían en
-  castellano adentro de un informe en portugués. Arriba de ellas no queda nada
-  más que `app/api/` (1.208), que espera la decisión del idioma del servidor.
+  castellano adentro de un informe en portugués. El anexo se hizo el 12/12
+  (§4.14), así que queda `EntregasDePapel.tsx` con sus tres motores. Arriba de
+  ella no queda nada más que `app/api/` (1.208), que espera la decisión del
+  idioma del servidor.
+
+---
+
+### 4.14 El anexo del modelo declarado · **hecho (12/12/2026)**
+
+El anexo B del informe: la hoja que dice cuánto puede valer cada número, con la
+superficie del predio y el desnivel declarados con su intervalo al 95 %, el
+pedido de relevamiento ordenado por cuánto baja ese intervalo, y la explicación
+de por qué los números vienen con un ±. Era una de las dos pantallas que
+seguían imprimiéndose en castellano adentro de una hoja que desde la 2d-34
+habla portugués; la otra son las tres entregas de papel.
+
+Cáscara: 24 literales, 355 palabras. Prosa del motor que esa cáscara imprime y
+que el medidor no ve: 479 palabras en `lib/modeloDeclarado.ts`. Resultado:
+79 entradas nuevas de catálogo (4.405 → 4.484, 721 → 737 kB; el chunk que lo
+lleva, 665 → 680 kB) y la cáscara que falta baja de 6.423 a 6.068 palabras en
+93 archivos.
+
+**El recorte del guardia no entra en el cuerpo de una función.** Es lo único
+nuevo de esta rebanada y vale para todas las que vengan. `BLOQUES_INDIRECTOS`
+declara el bloque de una constante con nombre y el recorte va desde la
+declaración hasta el `}` que cierra en la primera columna; con
+`export function declararDesnivel(params: {`, ese `}` es el que cierra el tipo
+de los parámetros, así que el bloque sale con la firma y nada más. El nombre de
+la magnitud, el rótulo de cada entrada y qué hay que ir a medir con qué estaban
+escritos adentro de las tres funciones `declarar*`: **texto de pantalla que
+ninguna red vigilaba**. Ahora son tres tablas —`MAGNITUD`, `ROTULO_ENTRADA`,
+`MEDICION`— y el guardia las ve. La regla, entonces: una oración de pantalla
+escrita dentro de una función es invisible para el guardia, y si no se puede
+sacar afuera hay que declararla de otra manera.
+
+**El `.toLowerCase()` de un rótulo traducido, otra vez.** La tabla del
+relevamiento dice «la posición de cada mojón · para superficie del predio», y
+esa minúscula salía de un `.toLowerCase()` sobre el nombre de la magnitud. Es
+la falla de la clase de aridez de la 2d-34 y la de la forma corta de la
+meteorización de la 2d-33, por tercera vez: la cadena que sale no existe en
+ningún archivo y nadie la puede traducir. Se arregla igual —`MAGNITUD_EN_ORACION`,
+al lado del nombre, con un test que las ata— y además el test exige que la
+forma portuguesa también arranque en minúscula, que es para lo que existe.
+
+**La unidad va en `datos`, no en `rotulos`.** «m²» es un símbolo del SI, no una
+palabra: un rótulo vuelve a pasar por el traductor y «m³» no es ni puede ser
+una entrada de catálogo. La diferencia no es teórica, porque `leerDeclaracion`
+manda las dos cosas en el mismo objeto.
+
+**El nombre de un modelo de elevación es un nombre de producto.** Nueve de las
+diez etiquetas de `ETIQUETA_RELIEVE` —«Copernicus GLO-30», «swissALTI3D», «IGN
+España MDT»— se nombran como se llaman, igual que la `Ley 24.240` de las
+páginas legales; la décima, «DEM propio», es prosa y en portugués es «MDE
+próprio». La tabla estaba sin declarar desde la 2d-1 y por eso nadie pedía su
+portugués: el anexo fue la primera pantalla traducida que la imprime. Las tres
+que llegan a tres palabras quedaron en `IGUALES_A_PROPOSITO`.
+
+**El vocabulario del GUM no se traduce con un diccionario.** El VIM del INMETRO
+fija `incerteza-padrão` para la incertidumbre típica y `fator de abrangência`
+para el factor de cobertura, que son los términos con los que un laboratorio de
+calibración lee esta hoja. «Incerteza típica» y «fator de cobertura» se
+entienden y no son los términos. Están clavados en el test.
+
+**Lo que el motor no debía traducir.** Las tres citas —el GUM, el manual de
+Copernicus, el paper de SRTM— quedan igual en los dos idiomas, y la `nota` de
+cada exactitud publicada —la trazabilidad de por qué se eligió ese número, que
+cita en inglés la especificación de la misión— se declaró como dato con `salvo`
+y no se traduce: no sale impresa en ninguna pantalla.
+
+**Y una falla que encontró la suite.** `lib/planilla.ts` pegaba el motivo de la
+exactitud con una oración propia dentro de un `${}`, y cuando el motivo pasó a
+ser un aviso la planilla imprimió `[object Object]`. Lo atajó un test que ya
+existía. Como esa planilla todavía habla un solo idioma, el arreglo es
+`textoDeAviso(inc.motivo)` —su castellano, letra por letra— y las dos mitades
+se van a pegar con una plantilla cuando le toque su rebanada. Anotado también:
+esa misma planilla filtra sus advertencias por prefijo castellano
+(`.startsWith('Sin rasante de diseño')`), que se rompe al traducirla.
 
 ---
 

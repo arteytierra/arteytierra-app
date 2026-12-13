@@ -7584,4 +7584,149 @@ export const pt: Catalogo = {
   'CUIT:': 'CUIT:',
   'Domicilio:': 'Endereço:',
   'Correo electrónico:': 'E-mail:',
+
+  // ── 2d-37 · el anexo del modelo declarado ─────────────────────────────────
+  //
+  // El vocabulario del GUM en portugués no se improvisa: el VIM del INMETRO
+  // fija «incerteza-padrão» para la incertidumbre típica y «fator de
+  // abrangência» para el factor de cobertura, y así van. Lo demás sigue el
+  // catálogo: marco por mojón, propriedade por predio, vertedouro, espelho
+  // de água, célula.
+  //
+  // Lo que NO se traduce y por eso no está acá: el nombre de los modelos de
+  // elevación —«Copernicus GLO-30», «swissALTI3D»— que son nombres de
+  // producto, y las tres citas del motor —el GUM, el manual de Copernicus, el
+  // paper de SRTM—, por la misma razón que las leyes de las páginas legales.
+  // La única etiqueta de relieve que es prosa, «DEM propio», sí está.
+
+  // La cáscara del anexo
+  'Anexo — el modelo declarado': 'Anexo — o modelo declarado',
+  'El anexo anterior dice de dónde salió cada dato. Este dice cuánto puede valer cada número. Los dos de abajo están arriba de todo el resto del informe: la superficie, de la que cuelgan la receptividad, el agua y el presupuesto, y el desnivel, del que cuelgan la pendiente, las curvas de nivel, los swales y la represa. Todo lo que se multiplica por ellos hereda su intervalo.':
+    'O anexo anterior diz de onde saiu cada dado. Este diz quanto pode valer cada número. Os dois abaixo estão acima de todo o resto do laudo: a superfície, da qual dependem a capacidade de suporte, a água e o orçamento, e o desnível, do qual dependem a declividade, as curvas de nível, os swales e a barragem. Tudo o que se multiplica por eles herda o seu intervalo.',
+  'Lo que se asumió': 'O que se assumiu',
+  'Modelo de elevación:': 'Modelo de elevação:',
+  '{modelo}, celdas de {paso} m.': '{modelo}, células de {paso} m.',
+  'Exactitud vertical publicada: {absoluta} m absoluta y {relativa} m punto a punto, las dos al 90 % ({base}). Convertidas a incertidumbre típica: {uAbsoluta} m y {uRelativa} m.':
+    'Exatidão vertical publicada: {absoluta} m absoluta e {relativa} m ponto a ponto, as duas a 90 % ({base}). Convertidas em incerteza-padrão: {uAbsoluta} m e {uRelativa} m.',
+  'Corrimiento de cada mojón:': 'Deslocamento de cada marco:',
+  '{metros} m. *Es un supuesto y no un dato publicado*: no existe una exactitud publicada para un clic sobre una imagen satelital. Va escrito para que se pueda corregir — con la mensura del lote son centímetros.':
+    '{metros} m. *É uma suposição e não um dado publicado*: não existe exatidão publicada para um clique sobre uma imagem de satélite. Fica escrito para que se possa corrigir — com o levantamento topográfico oficial do lote são centímetros.',
+  'Factor de cobertura:': 'Fator de abrangência:',
+  'k = {k}, que da un intervalo de ≈95 % de confianza.':
+    'k = {k}, que dá um intervalo de ≈95 % de confiança.',
+  'Lo que hay que ir a medir, y en qué orden': 'O que é preciso ir medir, e em que ordem',
+  'El orden no es una preferencia: sale de la cuenta. Para cada medición se vuelve a propagar todo el modelo con la incertidumbre que quedaría después de medirla, y lo que se informa es cuánto baja el intervalo. Medir algo que pone el 2 % de la varianza es un viaje al campo que no cambia el resultado, y por eso no está en esta lista.':
+    'A ordem não é uma preferência: sai da conta. Para cada medição, todo o modelo é propagado de novo com a incerteza que restaria depois de medi-la, e o que se informa é quanto o intervalo diminui. Medir algo que responde por 2 % da variância é uma viagem ao campo que não muda o resultado, e por isso não está nesta lista.',
+  'Qué medir': 'O que medir',
+  'Con qué': 'Com o quê',
+  'Baja el intervalo': 'Reduz o intervalo',
+  'para {magnitud}': 'para {magnitud}',
+  'Con eso medido, el cálculo siguiente no es el mismo cálculo con más decimales: es otro cálculo. Es lo que convierte esta entrega en un ciclo.':
+    'Com isso medido, o cálculo seguinte não é o mesmo cálculo com mais decimais: é outro cálculo. É o que transforma esta entrega em um ciclo.',
+  'Por qué los números vienen con un ±': 'Por que os números vêm com um ±',
+  'Porque hay un estándar internacional que dice cómo se declara un resultado medido, y es el mismo que usa un laboratorio de calibración. De ahí sale todo: una cota publicada como «±a» se convierte en incertidumbre típica dividiendo por √3; un intervalo publicado al 90 % se divide por 1,64; las incertidumbres de las entradas se combinan por la ley de propagación, que compone las derivadas del modelo y no los números sueltos; el resultado se expande por k para dar un intervalo de confianza; y la incertidumbre se imprime con dos cifras significativas y el valor se redondea al mismo lugar.':
+    'Porque existe uma norma internacional que diz como se declara um resultado medido, e é a mesma que um laboratório de calibração usa. Dela sai tudo: um limite publicado como «±a» se converte em incerteza-padrão dividindo por √3; um intervalo publicado a 90 % se divide por 1,64; as incertezas das entradas se combinam pela lei de propagação, que compõe as derivadas do modelo e não os números soltos; o resultado é expandido por k para dar um intervalo de confiança; e a incerteza é impressa com dois algarismos significativos e o valor é arredondado na mesma casa.',
+  'Ese último punto es el que más cambia lo que se ve en pantalla. Escribir «1.247,38 m³» cuando la incertidumbre es de 600 m³ no es más preciso: es menos honesto, porque las cifras de la derecha son ruido con aspecto de dato. Y cuando el intervalo termina siendo más ancho que el propio valor, el número sirve para saber el orden de magnitud y para decidir qué medir, no para dimensionar una obra.':
+    'Esse último ponto é o que mais muda o que aparece na tela. Escrever «1.247,38 m³» quando a incerteza é de 600 m³ não é mais preciso: é menos honesto, porque os algarismos da direita são ruído com cara de dado. E quando o intervalo termina mais largo que o próprio valor, o número serve para saber a ordem de grandeza e para decidir o que medir, não para dimensionar uma obra.',
+  'El modelo:': 'O modelo:',
+  'Aporta': 'Contribui',
+  'De dónde sale': 'De onde sai',
+  '· tipo {tipo}': '· tipo {tipo}',
+
+  // Las magnitudes, y su forma adentro de una oración
+  'Superficie del predio': 'Superfície da propriedade',
+  'superficie del predio': 'superfície da propriedade',
+  'Desnivel entre los dos puntos': 'Desnível entre os dois pontos',
+  'desnivel entre los dos puntos': 'desnível entre os dois pontos',
+  'Volumen del vaso': 'Volume do vaso',
+  'volumen del vaso': 'volume do vaso',
+
+  // Los rótulos de cada entrada
+  'Cota del punto alto': 'Cota do ponto alto',
+  'Cota del punto bajo': 'Cota do ponto baixo',
+  'Sesgo del modelo contra el nivel del mar': 'Viés do modelo em relação ao nível do mar',
+  'Cota del agua (vertedero)': 'Cota da água (vertedouro)',
+  'Cota media del fondo': 'Cota média do fundo',
+  'Corrimiento de cada mojón': 'Deslocamento de cada marco',
+
+  // Qué ir a medir, con qué y cuánto cuesta
+  'el desnivel entre los dos puntos, en el terreno': 'o desnível entre os dois pontos, no terreno',
+  'nivel de manguera, nivel óptico con mira o nivel láser con receptor':
+    'nível de mangueira, nível óptico com mira ou nível laser com receptor',
+  'una mañana con un ayudante para un predio chico': 'uma manhã com um ajudante para uma propriedade pequena',
+  'la cota del vertedero y tres o cuatro cotas del fondo del vaso, referidas entre sí':
+    'a cota do vertedouro e três ou quatro cotas do fundo do vaso, referidas entre si',
+  'nivel óptico con mira desde el eje del muro, o nivel de manguera si el vaso es chico':
+    'nível óptico com mira a partir do eixo do macico, ou nível de mangueira se o vaso for pequeno',
+  'medio día con un ayudante': 'meio dia com um ajudante',
+  'la posición de cada mojón': 'a posição de cada marco',
+  'GPS diferencial o RTK, o la plancha catastral si el lote está mensurado':
+    'GPS diferencial ou RTK, ou a planta cadastral se o lote tiver levantamento topográfico oficial',
+  'una jornada, o un trámite si ya existe la mensura':
+    'uma jornada, ou um trâmite se o levantamento topográfico oficial já existir',
+
+  // Las plantillas del motor
+  'El intervalo al {nivel} % es más ancho que el propio valor, así que este número no alcanza para dimensionar nada: sirve para saber el orden de magnitud y para decidir qué medir.':
+    'O intervalo a {nivel} % é mais largo que o próprio valor, então este número não basta para dimensionar nada: serve para saber a ordem de grandeza e para decidir o que medir.',
+  'Tratar las entradas como independientes daría una incertidumbre {razon} veces más chica, y sería la cuenta equivocada: varias de ellas heredan el mismo error del mismo origen y ese error no se cancela al sumarse.':
+    'Tratar as entradas como independentes daria uma incerteza {razon} vezes menor, e seria a conta errada: várias delas herdam o mesmo erro da mesma origem e esse erro não se cancela ao somar.',
+  'Los dos puntos están a {distancia} m y el modelo tiene celdas de {paso} m: entre ellos no hay dos mediciones, hay una interpolada dos veces. El desnivel que sale de ahí no es un dato del terreno.':
+    'Os dois pontos estão a {distancia} m e o modelo tem células de {paso} m: entre eles não há duas medições, há uma interpolada duas vezes. O desnível que sai daí não é um dado do terreno.',
+  'El sesgo del modelo contra el nivel del mar —{sesgo} m de incertidumbre típica— se cancela entero en una resta, así que no entra. Si entrara, este desnivel saldría con {conSesgo} m en vez de {sinSesgo} m.':
+    'O viés do modelo em relação ao nível do mar —{sesgo} m de incerteza-padrão— se cancela por inteiro em uma subtração, então não entra. Se entrasse, este desnível sairia com {conSesgo} m em vez de {sinSesgo} m.',
+  'La cota del agua es UNA celda y aparece en los {celdas} términos de la suma, así que su error no se promedia: se multiplica por {celdas}. Por eso la incertidumbre del volumen es, en la práctica, la superficie del espejo ({espejo} m²) por la incertidumbre punto a punto del modelo ({u} m), y no baja afinando la grilla.':
+    'A cota da água é UMA célula e aparece nos {celdas} termos da soma, então seu erro não se promedia: multiplica-se por {celdas}. Por isso a incerteza do volume é, na prática, a superfície do espelho ({espejo} m²) pela incerteza ponto a ponto do modelo ({u} m), e não diminui refinando a grade.',
+  'Darle a cada celda su propia cota de agua independiente —la cuenta que sale sin pensarla— daría una incertidumbre {razon} veces más chica, y sería la cuenta equivocada.':
+    'Dar a cada célula sua própria cota de água independente —a conta que sai sem pensar— daria uma incerteza {razon} vezes menor, e seria a conta errada.',
+  'Con celdas de {paso} m, un vaso de {espejo} m² entra en {celdas} celdas del modelo original: todo lo que se ve adentro es interpolación.':
+    'Com células de {paso} m, um vaso de {espejo} m² cabe em {celdas} células do modelo original: tudo o que se vê dentro é interpolação.',
+  'Cada mojón pesa según la distancia entre sus DOS vecinos, que es lo que dice la derivada: un mojón en un tramo recto casi no mueve la superficie y uno en una punta la mueve mucho.':
+    'Cada marco pesa conforme a distância entre seus DOIS vizinhos, que é o que diz a derivada: um marco em um trecho reto quase não move a superfície e um numa ponta move muito.',
+  'No hay una exactitud publicada para «un clic sobre una imagen satelital»: el corrimiento de cada mojón lo declara quien dibuja, y de ahí sale todo lo demás.':
+    'Não há exatidão publicada para «um clique sobre uma imagem de satélite»: o deslocamento de cada marco é declarado por quem desenha, e dele sai todo o resto.',
+  'No se leyó la exactitud vertical publicada de {modelo}. acequia tiene su propio criterio de intervalo de curva confiable ({intervalo} m para este modelo), pero eso dice cada cuánto tiene sentido dibujar una curva, no cuánto puede estar errada una cota: usarlo acá sería inventar una exactitud.':
+    'Não se leu a exatidão vertical publicada de {modelo}. acequia tem seu próprio critério de intervalo de curva confiável ({intervalo} m para este modelo), mas isso diz a cada quanto faz sentido desenhar uma curva, não quanto uma cota pode estar errada: usá-lo aqui seria inventar uma exatidão.',
+  '{modelo} publica una exactitud vertical relativa de {relativa} m al 90 %, pero sin decir sobre qué distancia vale. El error entre dos celdas vecinas no es el mismo que entre dos celdas a 100 km, así que ese número no se puede propagar a un desnivel ni a un volumen.':
+    '{modelo} publica uma exatidão vertical relativa de {relativa} m a 90 %, mas sem dizer sobre que distância vale. O erro entre duas células vizinhas não é o mesmo que entre duas células a 100 km, então esse número não pode ser propagado a um desnível nem a um volume.',
+  '{magnitud}: {valor} ± {u} {unidad} (k = {k}, ≈{confianza} % de confianza).':
+    '{magnitud}: {valor} ± {u} {unidad} (k = {k}, ≈{confianza} % de confiança).',
+  '{magnitud}: {valor} ± {u} {unidad} (k = {k}, ≈{confianza} % de confianza — un {relativa} %).':
+    '{magnitud}: {valor} ± {u} {unidad} (k = {k}, ≈{confianza} % de confiança — {relativa} %).',
+  '(z_alta + b) − (z_baja + b), las dos cotas del mismo modelo de elevación y su sesgo común b':
+    '(z_alta + b) − (z_baja + b), as duas cotas do mesmo modelo de elevação e seu viés comum b',
+  'V = A_celda · Σ (z_agua − z_i), con {celdas} celdas de {area} m²':
+    'V = A_célula · Σ (z_água − z_i), com {celdas} células de {area} m²',
+  'fórmula del cordón de zapato sobre {mojones} mojones; la ec. (10) del GUM aplicada a sus derivadas da u(A) = σ·√(Σ|Pᵢ₊₁ − Pᵢ₋₁|²/4), y acá ese factor vale {factor} m':
+    'fórmula do cadarço de sapato sobre {mojones} marcos; a eq. (10) do GUM aplicada às suas derivadas dá u(A) = σ·√(Σ|Pᵢ₊₁ − Pᵢ₋₁|²/4), e aqui esse fator vale {factor} m',
+  'error lineal punto a punto al 90 % de {modelo}, dividido por 1,64 (GUM 4.3.4)':
+    'erro linear ponto a ponto a 90 % de {modelo}, dividido por 1,64 (GUM 4.3.4)',
+  'ídem, del mismo modelo y la misma zona': 'idem, do mesmo modelo e da mesma zona',
+  'error punto a punto al 90 % de {modelo} ÷ 1,64. Entra una vez por celda inundada, así que pesa {celdas} veces.':
+    'erro ponto a ponto a 90 % de {modelo} ÷ 1,64. Entra uma vez por célula inundada, então pesa {celdas} vezes.',
+  'ídem, pero promediada sobre {celdas} celdas independientes, así que baja en √{celdas} = {raiz}':
+    'idem, mas promediada sobre {celdas} células independentes, então diminui em √{celdas} = {raiz}',
+  'parte sistemática de la exactitud absoluta publicada. Entra en las dos cotas con el mismo signo, así que la resta lo cancela: su aporte es exactamente cero.':
+    'parte sistemática da exatidão absoluta publicada. Entra nas duas cotas com o mesmo sinal, então a subtração a cancela: sua contribuição é exatamente zero.',
+  'el vaso es una diferencia de cotas del mismo modelo, así que el sesgo se cancela: aporta cero.':
+    'o vaso é uma diferença de cotas do mesmo modelo, então o viés se cancela: contribui zero.',
+  'lo declara quien dibujó el predio: no hay exactitud publicada para un clic sobre una imagen satelital':
+    'declara-o quem desenhou a propriedade: não há exatidão publicada para um clique sobre uma imagem de satélite',
+
+  // La base de la exactitud relativa, y la única etiqueta de relieve que es prosa
+  'punto a punto dentro de un área de 1° × 1°': 'ponto a ponto dentro de uma área de 1° × 1°',
+  'DEM propio': 'MDE próprio',
+  // Los otros nueve son nombres de producto y se escriben igual. Están porque
+  // el contrato del guardia pide portugués para todo rótulo que pase por el
+  // borde, y porque la única manera de que «DEM propio» no se escape es que
+  // la tabla entera esté declarada.
+  'Copernicus GLO-30': 'Copernicus GLO-30',
+  'SRTM 30 m': 'SRTM 30 m',
+  'Terrarium (SRTM/GMTED)': 'Terrarium (SRTM/GMTED)',
+  'USGS 3DEP': 'USGS 3DEP',
+  'IGN RGE ALTI': 'IGN RGE ALTI',
+  'IGN España MDT': 'IGN España MDT',
+  'HRDEM Canadá': 'HRDEM Canadá',
+  'AHN Países Bajos': 'AHN Países Bajos',
+  'swissALTI3D': 'swissALTI3D',
+
 };

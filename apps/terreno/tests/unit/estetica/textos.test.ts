@@ -199,6 +199,12 @@ const TRADUCIDOS = [
   // los datos —razón social, domicilio, correo— salen de `lib/titular.ts` y
   // no se traducen.
   'components/IdentificacionProveedor.tsx',
+  // 2d-37 · el anexo B del informe. Era una de las dos pantallas que seguían
+  // en castellano adentro de una hoja portuguesa desde que el informe cambió
+  // de idioma en la 2d-34; la otra son las tres entregas de papel. Lo que
+  // había que mover no era esta pantalla sino `lib/modeloDeclarado.ts`, que
+  // armaba sus oraciones con los números adentro.
+  'components/ModeloDeclaradoAnexo.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -258,6 +264,38 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'components/mapa/riel.tsx',     nombre: 'SUBS_REPRESA' },
   { rel: 'components/DibujoToolbar.tsx', nombre: 'HERRAMIENTAS' },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_ELEV' },
+  // ── 2d-37 · el modelo declarado ────────────────────────────────────────────
+  //
+  // Las plantillas del motor y los rótulos de sus entradas. Van como bloque
+  // indirecto y no como pantalla porque el motor es puro: declara la oración
+  // con sus marcas y el anexo la cierra con `traducirAviso`.
+  { rel: 'lib/modeloDeclarado.ts',       nombre: 'PLANTILLAS_MODELO' },
+  // Las tres magnitudes declaran adentro de la función el nombre de la
+  // magnitud, el rótulo de cada entrada y qué hay que ir a medir con qué. Es
+  // texto de pantalla escrito en el motor, igual que `rotuloEstado`.
+  // El nombre de cada magnitud, el rótulo de cada entrada y qué hay que ir a
+  // medir con qué. Estaban escritos adentro de las tres funciones `declarar*`
+  // y de ahí los sacó esta rebanada: el recorte del guardia es el bloque de
+  // una constante con nombre y no entra en el cuerpo de una función, así que
+  // una oración ahí adentro no la vigila nada.
+  { rel: 'lib/modeloDeclarado.ts',       nombre: 'MAGNITUD' },
+  { rel: 'lib/modeloDeclarado.ts',       nombre: 'ROTULO_ENTRADA' },
+  { rel: 'lib/modeloDeclarado.ts',       nombre: 'MEDICION' },
+  // De la exactitud publicada sólo `base_declarada` es prosa —«punto a punto
+  // dentro de un área de 1° × 1°»—. `fuente` es la cita del manual del
+  // proveedor y una cita no se traduce nunca; `nota` es la trazabilidad de por
+  // qué se eligió ese número, que no sale impresa en ninguna pantalla y cita
+  // en inglés la especificación de la misión.
+  { rel: 'lib/modeloDeclarado.ts', nombre: 'EXACTITUD_DEM',
+    salvo: ['fuente', 'nota'] },
+  // El nombre del modelo de elevación. Nueve de los diez son nombres de
+  // producto y en portugués se escriben igual; el décimo, «DEM propio», es
+  // prosa. Estaba sin declarar desde la 2d-1 y por eso nadie pedía su
+  // portugués: el anexo fue la primera pantalla traducida que lo imprime.
+  { rel: 'lib/grillaElevacion.ts',       nombre: 'ETIQUETA_RELIEVE' },
+  // La forma de cada magnitud adentro de una oración. Bajarle la mayúscula a
+  // un rótulo traducido es una decisión de idioma: la minúscula está escrita.
+  { rel: 'components/ModeloDeclaradoAnexo.tsx', nombre: 'MAGNITUD_EN_ORACION' },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_PEND' },
   { rel: 'lib/erosion.ts',               nombre: 'CLASES_EROSION' },
   { rel: 'lib/masterplan.ts',            nombre: 'TIPOS_ITEM' },
@@ -662,6 +700,15 @@ function palabrasTraducibles(texto: string): number {
 const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // 2d-37 · tres nombres de producto de la tabla de modelos de elevación. Un
+  // organismo cartográfico se nombra como se llama —`IGN`, `AHN`— y el nombre
+  // de su producto también, igual que una ley o una norma: traducir «IGN
+  // España MDT» a «IGN Espanha MDT» nombraría algo que no existe. Las otras
+  // siete entradas de la tabla no están acá porque no llegan a tres palabras
+  // y el test ni las mira; la única que es prosa, «DEM propio», se traduce.
+  'IGN RGE ALTI',
+  'IGN España MDT',
+  'AHN Países Bajos',
   // 2d-35 · seis del manual de uso. Las cuatro primeras son listas de lo que
   // una herramienta produce o de lo que un plan incluye, y están hechas de
   // palabras que el portugués escribe igual —arco, solar, horas, mapa,

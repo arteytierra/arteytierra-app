@@ -105,6 +105,7 @@
  * (métrico) y cap. 5 «Preparation of Engineering Plans»; AH-590 (NRCS, 1997);
  * CPS 378 «Pond»; Construction Specification «Earthfill».
  */
+import { textoDeAviso } from './aviso';
 import { distanciaMetros } from './dibujos';
 import { PIE_M }           from './represaDiseno';
 import { incertidumbreDeCota, redondearGUM } from './modeloDeclarado';
@@ -535,7 +536,11 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
     gobierna: razon != null && razon > 1 ? 'el dato' : 'la norma',
     decimales,
     motivo: disponible == null
-      ? `${inc.motivo ?? 'No hay exactitud vertical publicada para esta fuente de relieve.'} Sin ese número no se puede comparar el dato con la precisión que pide la norma, así que las cotas de terreno van como referencia de gabinete y se llenan en el campo.`
+      // `motivo` es un aviso desde la 2d-37 y esta planilla todavía habla
+      // un solo idioma: `textoDeAviso` da su castellano, que es lo que
+      // imprimía antes, letra por letra. Cuando le toque la rebanada, las
+      // dos mitades se pegan con una plantilla y no con un `${}`.
+      ? `${inc.motivo ? textoDeAviso(inc.motivo) : 'No hay exactitud vertical publicada para esta fuente de relieve.'} Sin ese número no se puede comparar el dato con la precisión que pide la norma, así que las cotas de terreno van como referencia de gabinete y se llenan en el campo.`
       : razon != null && razon > 1
         ? `La norma de campo pide anotar esta cota al ${(pedida * 100).toFixed(1)} cm y el modelo de elevación la trae con ${(disponible * 100).toFixed(0)} cm de incertidumbre punto a punto: ${razon.toFixed(0)} veces más gruesa. Las progresivas, los mojones y la rasante de diseño son geometría y valen; la columna de cota de terreno se llena con el nivel.`
         : `El modelo de elevación trae la cota con ${(disponible * 100).toFixed(1)} cm de incertidumbre punto a punto, por debajo de los ${(pedida * 100).toFixed(1)} cm que pide la norma: acá manda la norma y la cota se imprime con su precisión.`,

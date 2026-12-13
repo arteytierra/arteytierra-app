@@ -63,9 +63,137 @@ import {
   ETIQUETA_RELIEVE, PASO_RELIEVE,
   type FuenteRelieve,
 } from './grillaElevacion';
+import type { Aviso } from './aviso';
 import type { Mojon } from './types';
 
 // ─── Las fuentes ──────────────────────────────────────────────────────────────
+
+/**
+ * Las oraciones de este motor, una por línea.
+ *
+ * Hasta la 2d-36 este archivo armaba sus avisos con los números adentro
+ * —«Los dos puntos están a 12,3 m y el modelo tiene celdas de 30 m: …»— y el
+ * anexo los imprimía tal cual. Con el informe hablando portugués desde la
+ * 2d-34, el anexo era una de las dos pantallas que seguían en castellano
+ * adentro de una hoja portuguesa; la otra son las tres entregas de papel.
+ *
+ * El contrato es el de `lib/aviso.ts`: el motor declara la plantilla y manda
+ * los valores, la pantalla la cierra con `traducirAviso`. Lo que importa acá y
+ * se repite en cada caso: **los números van en `datos` y las citas también**,
+ * porque una cita traducida deja de poder buscarse; el único `rotulos` de este
+ * motor es el nombre del modelo de elevación, que es una oración de pantalla
+ * —«el modelo de elevación», cuando no se sabe la fuente— y no un dato.
+ */
+export const PLANTILLAS_MODELO = {
+  intervalo_mas_ancho:
+    'El intervalo al {nivel} % es más ancho que el propio valor, así que este número no alcanza para dimensionar nada: sirve para saber el orden de magnitud y para decidir qué medir.',
+  correlacion_ignorada:
+    'Tratar las entradas como independientes daría una incertidumbre {razon} veces más chica, y sería la cuenta equivocada: varias de ellas heredan el mismo error del mismo origen y ese error no se cancela al sumarse.',
+  puntos_dentro_de_una_celda:
+    'Los dos puntos están a {distancia} m y el modelo tiene celdas de {paso} m: entre ellos no hay dos mediciones, hay una interpolada dos veces. El desnivel que sale de ahí no es un dato del terreno.',
+  sesgo_se_cancela:
+    'El sesgo del modelo contra el nivel del mar —{sesgo} m de incertidumbre típica— se cancela entero en una resta, así que no entra. Si entrara, este desnivel saldría con {conSesgo} m en vez de {sinSesgo} m.',
+  cota_del_agua_pesa_por_celda:
+    'La cota del agua es UNA celda y aparece en los {celdas} términos de la suma, así que su error no se promedia: se multiplica por {celdas}. Por eso la incertidumbre del volumen es, en la práctica, la superficie del espejo ({espejo} m²) por la incertidumbre punto a punto del modelo ({u} m), y no baja afinando la grilla.',
+  cota_por_celda_independiente:
+    'Darle a cada celda su propia cota de agua independiente —la cuenta que sale sin pensarla— daría una incertidumbre {razon} veces más chica, y sería la cuenta equivocada.',
+  vaso_en_pocas_celdas:
+    'Con celdas de {paso} m, un vaso de {espejo} m² entra en {celdas} celdas del modelo original: todo lo que se ve adentro es interpolación.',
+  mojon_pesa_por_sus_vecinos:
+    'Cada mojón pesa según la distancia entre sus DOS vecinos, que es lo que dice la derivada: un mojón en un tramo recto casi no mueve la superficie y uno en una punta la mueve mucho.',
+  sin_exactitud_del_clic:
+    'No hay una exactitud publicada para «un clic sobre una imagen satelital»: el corrimiento de cada mojón lo declara quien dibuja, y de ahí sale todo lo demás.',
+  sin_exactitud_publicada:
+    'No se leyó la exactitud vertical publicada de {modelo}. acequia tiene su propio criterio de intervalo de curva confiable ({intervalo} m para este modelo), pero eso dice cada cuánto tiene sentido dibujar una curva, no cuánto puede estar errada una cota: usarlo acá sería inventar una exactitud.',
+  sin_base_declarada:
+    '{modelo} publica una exactitud vertical relativa de {relativa} m al 90 %, pero sin decir sobre qué distancia vale. El error entre dos celdas vecinas no es el mismo que entre dos celdas a 100 km, así que ese número no se puede propagar a un desnivel ni a un volumen.',
+  declaracion:
+    '{magnitud}: {valor} ± {u} {unidad} (k = {k}, ≈{confianza} % de confianza).',
+  declaracion_con_relativa:
+    '{magnitud}: {valor} ± {u} {unidad} (k = {k}, ≈{confianza} % de confianza — un {relativa} %).',
+  modelo_del_desnivel:
+    '(z_alta + b) − (z_baja + b), las dos cotas del mismo modelo de elevación y su sesgo común b',
+  modelo_del_vaso:
+    'V = A_celda · Σ (z_agua − z_i), con {celdas} celdas de {area} m²',
+  modelo_de_la_superficie:
+    'fórmula del cordón de zapato sobre {mojones} mojones; la ec. (10) del GUM aplicada a sus derivadas da u(A) = σ·√(Σ|Pᵢ₊₁ − Pᵢ₋₁|²/4), y acá ese factor vale {factor} m',
+  origen_cota_punto_a_punto:
+    'error lineal punto a punto al 90 % de {modelo}, dividido por 1,64 (GUM 4.3.4)',
+  origen_misma_zona:
+    'ídem, del mismo modelo y la misma zona',
+  origen_cota_del_agua:
+    'error punto a punto al 90 % de {modelo} ÷ 1,64. Entra una vez por celda inundada, así que pesa {celdas} veces.',
+  origen_fondo_promediado:
+    'ídem, pero promediada sobre {celdas} celdas independientes, así que baja en √{celdas} = {raiz}',
+  origen_sesgo_en_una_resta:
+    'parte sistemática de la exactitud absoluta publicada. Entra en las dos cotas con el mismo signo, así que la resta lo cancela: su aporte es exactamente cero.',
+  origen_sesgo_en_el_vaso:
+    'el vaso es una diferencia de cotas del mismo modelo, así que el sesgo se cancela: aporta cero.',
+  origen_del_clic:
+    'lo declara quien dibujó el predio: no hay exactitud publicada para un clic sobre una imagen satelital',
+} as const;
+
+/** Para el guardia de textos y para el test de idioma de este motor. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(PLANTILLAS_MODELO);
+
+/**
+ * El nombre de cada magnitud que este módulo sabe declarar.
+ *
+ * Están acá y no adentro de cada función por una razón que no es de estilo: el
+ * guardia de idiomas recorta el **bloque** de una constante con nombre y no
+ * puede entrar en el cuerpo de una función, así que una oración escrita ahí
+ * adentro es texto de pantalla que ninguna red vigila. Lo mismo vale para los
+ * rótulos y para qué hay que ir a medir, abajo.
+ *
+ * Son las llaves de `MAGNITUD_EN_ORACION`, en el anexo, que tiene la forma en
+ * minúscula de cada una para cuando el nombre va adentro de una oración.
+ */
+export const MAGNITUD = {
+  desnivel:   'Desnivel entre los dos puntos',
+  vaso:       'Volumen del vaso',
+  superficie: 'Superficie del predio',
+} as const;
+
+/** El rótulo de cada entrada, como sale en la tabla del anexo. */
+export const ROTULO_ENTRADA = {
+  cota_alta:   'Cota del punto alto',
+  cota_baja:   'Cota del punto bajo',
+  sesgo:       'Sesgo del modelo contra el nivel del mar',
+  cota_agua:   'Cota del agua (vertedero)',
+  cota_fondo:  'Cota media del fondo',
+  corrimiento: 'Corrimiento de cada mojón',
+} as const;
+
+/**
+ * Qué hay que ir a medir, con qué, y cuánto cuesta.
+ *
+ * `u_esperada` es la incertidumbre típica que quedaría **después** de medirlo,
+ * y de ahí sale el orden del pedido de relevamiento: 0,02 m es un nivel de
+ * manguera bien corrido, 0,03 m un nivel óptico con mira en un vaso chico y
+ * 0,3 m un GPS diferencial sobre un mojón. No son promesas de laboratorio: es
+ * lo que se consigue en el campo, y por eso el anexo dice con qué se mide al
+ * lado de cuánto baja el intervalo.
+ */
+export const MEDICION: Readonly<Record<string, Medicion>> = {
+  desnivel_con_nivel: {
+    que:  'el desnivel entre los dos puntos, en el terreno',
+    como: 'nivel de manguera, nivel óptico con mira o nivel láser con receptor',
+    u_esperada: 0.02,
+    esfuerzo: 'una mañana con un ayudante para un predio chico',
+  },
+  vaso_con_nivel: {
+    que:  'la cota del vertedero y tres o cuatro cotas del fondo del vaso, referidas entre sí',
+    como: 'nivel óptico con mira desde el eje del muro, o nivel de manguera si el vaso es chico',
+    u_esperada: 0.03,
+    esfuerzo: 'medio día con un ayudante',
+  },
+  mojones_con_gps: {
+    que:  'la posición de cada mojón',
+    como: 'GPS diferencial o RTK, o la plancha catastral si el lote está mensurado',
+    u_esperada: 0.3,
+    esfuerzo: 'una jornada, o un trámite si ya existe la mensura',
+  },
+};
 
 export const FUENTE_GUM =
   'JCGM 100:2008, «Evaluation of measurement data — Guide to the expression of uncertainty in measurement» (GUM 1995 con correcciones menores), BIPM/JCGM, 2008.';
@@ -187,7 +315,12 @@ export interface Entrada {
   u:       number;
   tipo:    TipoEvaluacion;
   /** la frase que explica de dónde salió `u`; va impresa en el informe */
-  origen:  string;
+  /**
+   * De dónde sale la incertidumbre de esta entrada. Aviso y no cadena porque
+   * la mitad de los casos nombra el modelo de elevación o la cantidad de
+   * celdas.
+   */
+  origen:  Aviso;
   /** fuente publicada del dato o de su incertidumbre, si la hay */
   fuente?: string;
   medicion?: Medicion;
@@ -411,8 +544,12 @@ export interface ModeloDeclarado {
   /** qué se está midiendo, en una línea */
   magnitud:  string;
   unidad:    string;
-  /** el modelo: la fórmula con nombre y fuente, no el código */
-  modelo:    string;
+  /**
+   * El modelo: la fórmula con nombre y fuente, no el código. Es un aviso porque
+   * dos de las tres magnitudes lo arman con sus propios números —cuántas celdas
+   * tiene el vaso, cuántos mojones tiene el predio—.
+   */
+  modelo:    Aviso;
   fuente:    string;
   entradas:  readonly Entrada[];
   propagacion: Propagacion;
@@ -427,7 +564,7 @@ export interface ModeloDeclarado {
   /** qué ir a medir, ordenado por cuánto baja la incertidumbre */
   relevamiento: RenglonRelevamiento[];
   /** avisos sobre el propio modelo, no sobre los datos */
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -443,12 +580,12 @@ export interface ModeloDeclarado {
 export function declarar(params: {
   magnitud: string;
   unidad:   string;
-  modelo:   string;
+  modelo:   Aviso;
   fuente:   string;
   f:        (v: Readonly<Record<string, number>>) => number;
   entradas: readonly Entrada[];
   k?:       number;
-  advertencias?: string[];
+  advertencias?: Aviso[];
 }): ModeloDeclarado | null {
   const { magnitud, unidad, modelo, fuente, f, entradas } = params;
   const k = params.k ?? K_95;
@@ -510,9 +647,10 @@ export function declarar(params: {
   // El aviso que importa: cuando el intervalo se come el valor, el número no
   // sirve para dimensionar. No es un error de cálculo: es el dato que no llega.
   if (propagacion.valor !== 0 && U >= Math.abs(propagacion.valor)) {
-    advertencias.push(
-      `El intervalo al ${k === K_99 ? 99 : 95} % es más ancho que el propio valor, así que este número no alcanza para dimensionar nada: sirve para saber el orden de magnitud y para decidir qué medir.`,
-    );
+    advertencias.push({
+      clave: PLANTILLAS_MODELO.intervalo_mas_ancho,
+      datos: { nivel: k === K_99 ? 99 : 95 },
+    });
   }
 
   // Y el que delata una correlación ignorada (GUM 5.2.5: «Correlations between
@@ -520,9 +658,10 @@ export function declarar(params: {
   if (propagacion.uc_independiente > 0) {
     const razon = propagacion.uc / propagacion.uc_independiente;
     if (razon > 1.2) {
-      advertencias.push(
-        `Tratar las entradas como independientes daría una incertidumbre ${razon.toFixed(1)} veces más chica, y sería la cuenta equivocada: varias de ellas heredan el mismo error del mismo origen y ese error no se cancela al sumarse.`,
-      );
+      advertencias.push({
+        clave: PLANTILLAS_MODELO.correlacion_ignorada,
+        datos: { razon: razon.toFixed(1) },
+      });
     }
   }
 
@@ -534,11 +673,33 @@ export function declarar(params: {
   };
 }
 
-/** El modelo declarado en una línea, para encabezar el bloque. */
-export function leerDeclaracion(d: ModeloDeclarado): string {
+/**
+ * El modelo declarado en una línea, para encabezar el bloque.
+ *
+ * Son dos plantillas y no una con un pedazo opcional: la relativa no existe
+ * cuando el valor es cero, y una oración a la que le falta un tramo en el medio
+ * no se puede traducir —en otro idioma la concordancia cae en otro lugar—. Es
+ * el mismo motivo por el que el aviso del suelo expansivo tiene una plantilla
+ * por variante.
+ *
+ * `magnitud` y `unidad` van en `rotulos` porque son nombres de pantalla
+ * —«Superficie del predio», «m²»— y el resto son números.
+ */
+export function leerDeclaracion(d: ModeloDeclarado): Aviso {
   const r = d.redondeo;
-  const pct = d.relativa != null ? ` — un ${(d.relativa * 100).toFixed(0)} %` : '';
-  return `${d.magnitud}: ${r.valorTexto} ± ${r.uTexto} ${d.unidad} (k = ${d.k}, ≈${d.k === K_99 ? 99 : 95} % de confianza${pct}).`;
+  const confianza = d.k === K_99 ? 99 : 95;
+  // La unidad va en `datos` y no en `rotulos`: «m²» es un símbolo del SI, no
+  // una palabra. Un rótulo vuelve a pasar por el traductor y «m³» no es una
+  // entrada de catálogo ni puede serlo.
+  const datos = { valor: r.valorTexto, u: r.uTexto, unidad: d.unidad, k: d.k, confianza };
+  const rotulos = { magnitud: d.magnitud };
+  return d.relativa != null
+    ? {
+        clave: PLANTILLAS_MODELO.declaracion_con_relativa,
+        datos: { ...datos, relativa: (d.relativa * 100).toFixed(0) },
+        rotulos,
+      }
+    : { clave: PLANTILLAS_MODELO.declaracion, datos, rotulos };
 }
 
 // ─── La exactitud de los modelos de elevación ─────────────────────────────────
@@ -633,7 +794,7 @@ export interface IncertidumbreCota {
   /** la parte sistemática, compartida por todas las celdas de la zona, m */
   u_sesgo: number | null;
   /** por qué no se puede declarar, cuando no se puede */
-  motivo: string | null;
+  motivo: Aviso | null;
   etiqueta: string;
   paso_m: number;
   exactitud: ExactitudDem | null;
@@ -674,14 +835,22 @@ export function incertidumbreDeCota(
   if (!exactitud) {
     return {
       u_absoluta: null, u_relativa: null, u_sesgo: null, etiqueta, paso_m, exactitud: null,
-      motivo: `No se leyó la exactitud vertical publicada de ${etiqueta}. acequia tiene su propio criterio de intervalo de curva confiable (${intervaloConfiableRemoto(paso_m)} m para este modelo), pero eso dice cada cuánto tiene sentido dibujar una curva, no cuánto puede estar errada una cota: usarlo acá sería inventar una exactitud.`,
+      motivo: {
+        clave: PLANTILLAS_MODELO.sin_exactitud_publicada,
+        datos: { intervalo: intervaloConfiableRemoto(paso_m) },
+        rotulos: { modelo: etiqueta },
+      },
     };
   }
   if (exactitud.base_declarada == null) {
     return {
       u_absoluta: uDeIntervalo(exactitud.le90_abs_m, 90),
       u_relativa: null, u_sesgo: null, etiqueta, paso_m, exactitud,
-      motivo: `${etiqueta} publica una exactitud vertical relativa de ${exactitud.le90_rel_m} m al 90 %, pero sin decir sobre qué distancia vale. El error entre dos celdas vecinas no es el mismo que entre dos celdas a 100 km, así que ese número no se puede propagar a un desnivel ni a un volumen.`,
+      motivo: {
+        clave: PLANTILLAS_MODELO.sin_base_declarada,
+        datos: { relativa: exactitud.le90_rel_m },
+        rotulos: { modelo: etiqueta },
+      },
     };
   }
 
@@ -727,40 +896,44 @@ export function declararDesnivel(params: {
   const inc = incertidumbreDeCota(params.fuente, params.pendiente_pct);
   if (inc.u_relativa == null || inc.u_sesgo == null) return null;
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   if (params.distancia_m < inc.paso_m) {
-    advertencias.push(
-      `Los dos puntos están a ${params.distancia_m.toFixed(1)} m y el modelo tiene celdas de ${inc.paso_m} m: entre ellos no hay dos mediciones, hay una interpolada dos veces. El desnivel que sale de ahí no es un dato del terreno.`,
-    );
+    advertencias.push({
+      clave: PLANTILLAS_MODELO.puntos_dentro_de_una_celda,
+      datos: { distancia: params.distancia_m.toFixed(1), paso: inc.paso_m },
+    });
   }
-  advertencias.push(
-    `El sesgo del modelo contra el nivel del mar —${inc.u_sesgo.toFixed(2)} m de incertidumbre típica— se cancela entero en una resta, así que no entra. Si entrara, este desnivel saldría con ${(Math.sqrt(2) * (inc.u_absoluta ?? 0)).toFixed(2)} m en vez de ${(Math.sqrt(2) * inc.u_relativa).toFixed(2)} m.`,
-  );
+  advertencias.push({
+    clave: PLANTILLAS_MODELO.sesgo_se_cancela,
+    datos: {
+      sesgo:    inc.u_sesgo.toFixed(2),
+      conSesgo: (Math.sqrt(2) * (inc.u_absoluta ?? 0)).toFixed(2),
+      sinSesgo: (Math.sqrt(2) * inc.u_relativa).toFixed(2),
+    },
+  });
 
   const u = inc.u_relativa;
-  const medicion: Medicion = {
-    que:  'el desnivel entre los dos puntos, en el terreno',
-    como: 'nivel de manguera, nivel óptico con mira o nivel láser con receptor',
-    u_esperada: 0.02,
-    esfuerzo: 'una mañana con un ayudante para un predio chico',
-  };
+  const medicion = MEDICION.desnivel_con_nivel!;
 
   return declarar({
-    magnitud: 'Desnivel entre los dos puntos',
+    magnitud: MAGNITUD.desnivel,
     unidad: 'm',
-    modelo: '(z_alta + b) − (z_baja + b), las dos cotas del mismo modelo de elevación y su sesgo común b',
+    modelo: { clave: PLANTILLAS_MODELO.modelo_del_desnivel },
     fuente: inc.exactitud?.fuente ?? FUENTE_GUM,
     f: v => ((v.z_alta ?? 0) + (v.sesgo ?? 0)) - ((v.z_baja ?? 0) + (v.sesgo ?? 0)),
     entradas: [
-      { id: 'z_alta', rotulo: 'Cota del punto alto', valor: params.cota_alta_m, unidad: 'm', u, tipo: 'B',
-        origen: `error lineal punto a punto al 90 % de ${inc.etiqueta}, dividido por 1,64 (GUM 4.3.4)`,
+      { id: 'z_alta', rotulo: ROTULO_ENTRADA.cota_alta, valor: params.cota_alta_m, unidad: 'm', u, tipo: 'B',
+        origen: {
+          clave: PLANTILLAS_MODELO.origen_cota_punto_a_punto,
+          rotulos: { modelo: inc.etiqueta },
+        },
         fuente: inc.exactitud?.fuente, medicion },
-      { id: 'z_baja', rotulo: 'Cota del punto bajo', valor: params.cota_baja_m, unidad: 'm', u, tipo: 'B',
-        origen: `ídem, del mismo modelo y la misma zona`,
+      { id: 'z_baja', rotulo: ROTULO_ENTRADA.cota_baja, valor: params.cota_baja_m, unidad: 'm', u, tipo: 'B',
+        origen: { clave: PLANTILLAS_MODELO.origen_misma_zona },
         fuente: inc.exactitud?.fuente, medicion },
-      { id: 'sesgo', rotulo: 'Sesgo del modelo contra el nivel del mar', valor: 0, unidad: 'm',
+      { id: 'sesgo', rotulo: ROTULO_ENTRADA.sesgo, valor: 0, unidad: 'm',
         u: inc.u_sesgo, tipo: 'B',
-        origen: 'parte sistemática de la exactitud absoluta publicada. Entra en las dos cotas con el mismo signo, así que la resta lo cancela: su aporte es exactamente cero.',
+        origen: { clave: PLANTILLAS_MODELO.origen_sesgo_en_una_resta },
         fuente: inc.exactitud?.fuente },
     ],
     advertencias,
@@ -815,44 +988,64 @@ export function declararVolumenDeVaso(params: {
   const n = cotas_fondo_m.length;
   const zMedia = cotas_fondo_m.reduce((a, b) => a + b, 0) / n;
 
-  const medicionNivel: Medicion = {
-    que:  'la cota del vertedero y tres o cuatro cotas del fondo del vaso, referidas entre sí',
-    como: 'nivel óptico con mira desde el eje del muro, o nivel de manguera si el vaso es chico',
-    u_esperada: 0.03,
-    esfuerzo: 'medio día con un ayudante',
-  };
+  const medicionNivel = MEDICION.vaso_con_nivel!;
 
   const area_espejo = n * area_celda_m2;
-  const advertencias = [
-    `La cota del agua es UNA celda y aparece en los ${n} términos de la suma, así que su error no se promedia: se multiplica por ${n}. Por eso la incertidumbre del volumen es, en la práctica, la superficie del espejo (${formatearNumero(Math.round(area_espejo))} m²) por la incertidumbre punto a punto del modelo (${u.toFixed(2)} m), y no baja afinando la grilla.`,
-    `Darle a cada celda su propia cota de agua independiente —la cuenta que sale sin pensarla— daría una incertidumbre ${Math.sqrt((n + 1) / 2).toFixed(1)} veces más chica, y sería la cuenta equivocada.`,
+  const advertencias: Aviso[] = [
+    {
+      clave: PLANTILLAS_MODELO.cota_del_agua_pesa_por_celda,
+      datos: {
+        celdas: n,
+        espejo: formatearNumero(Math.round(area_espejo)),
+        u: u.toFixed(2),
+      },
+    },
+    {
+      clave: PLANTILLAS_MODELO.cota_por_celda_independiente,
+      datos: { razon: Math.sqrt((n + 1) / 2).toFixed(1) },
+    },
   ];
   if (inc.paso_m >= 30) {
-    advertencias.push(
-      `Con celdas de ${inc.paso_m} m, un vaso de ${formatearNumero(Math.round(area_espejo))} m² entra en ${(area_espejo / (inc.paso_m * inc.paso_m)).toFixed(1)} celdas del modelo original: todo lo que se ve adentro es interpolación.`,
-    );
+    advertencias.push({
+      clave: PLANTILLAS_MODELO.vaso_en_pocas_celdas,
+      datos: {
+        paso:   inc.paso_m,
+        espejo: formatearNumero(Math.round(area_espejo)),
+        celdas: (area_espejo / (inc.paso_m * inc.paso_m)).toFixed(1),
+      },
+    });
   }
 
   return declarar({
-    magnitud: 'Volumen del vaso',
+    magnitud: MAGNITUD.vaso,
     unidad: 'm³',
-    modelo: `V = A_celda · Σ (z_agua − z_i), con ${n} celdas de ${area_celda_m2.toFixed(0)} m²`,
+    modelo: {
+      clave: PLANTILLAS_MODELO.modelo_del_vaso,
+      datos: { celdas: n, area: area_celda_m2.toFixed(0) },
+    },
     fuente: inc.exactitud?.fuente ?? FUENTE_GUM,
     f: v => area_celda_m2 * n * (
       ((v.z_agua ?? 0) + (v.sesgo ?? 0)) - ((v.z_fondo ?? 0) + (v.sesgo ?? 0))
     ),
     entradas: [
-      { id: 'z_agua', rotulo: 'Cota del agua (vertedero)', valor: cota_agua_m, unidad: 'm',
+      { id: 'z_agua', rotulo: ROTULO_ENTRADA.cota_agua, valor: cota_agua_m, unidad: 'm',
         u, tipo: 'B',
-        origen: `error punto a punto al 90 % de ${inc.etiqueta} ÷ 1,64. Entra una vez por celda inundada, así que pesa ${n} veces.`,
+        origen: {
+          clave: PLANTILLAS_MODELO.origen_cota_del_agua,
+          datos: { celdas: n },
+          rotulos: { modelo: inc.etiqueta },
+        },
         fuente: inc.exactitud?.fuente, medicion: medicionNivel },
-      { id: 'z_fondo', rotulo: 'Cota media del fondo', valor: zMedia, unidad: 'm',
+      { id: 'z_fondo', rotulo: ROTULO_ENTRADA.cota_fondo, valor: zMedia, unidad: 'm',
         u: u / Math.sqrt(n), tipo: 'B',
-        origen: `ídem, pero promediada sobre ${n} celdas independientes, así que baja en √${n} = ${Math.sqrt(n).toFixed(1)}`,
+        origen: {
+          clave: PLANTILLAS_MODELO.origen_fondo_promediado,
+          datos: { celdas: n, raiz: Math.sqrt(n).toFixed(1) },
+        },
         fuente: inc.exactitud?.fuente, medicion: medicionNivel },
-      { id: 'sesgo', rotulo: 'Sesgo del modelo contra el nivel del mar', valor: 0, unidad: 'm',
+      { id: 'sesgo', rotulo: ROTULO_ENTRADA.sesgo, valor: 0, unidad: 'm',
         u: inc.u_sesgo, tipo: 'B',
-        origen: 'el vaso es una diferencia de cotas del mismo modelo, así que el sesgo se cancela: aporta cero.',
+        origen: { clave: PLANTILLAS_MODELO.origen_sesgo_en_el_vaso },
         fuente: inc.exactitud?.fuente },
     ],
     advertencias,
@@ -898,9 +1091,12 @@ export function declararSuperficie(params: {
   const peso = pesoDeVertices(xs, ys);   // √(Σ|Pᵢ₊₁ − Pᵢ₋₁|² / 4), en m
 
   return declarar({
-    magnitud: 'Superficie del predio',
+    magnitud: MAGNITUD.superficie,
     unidad: 'm²',
-    modelo: `fórmula del cordón de zapato sobre ${n} mojones; la ec. (10) del GUM aplicada a sus derivadas da u(A) = σ·√(Σ|Pᵢ₊₁ − Pᵢ₋₁|²/4), y acá ese factor vale ${peso.toFixed(0)} m`,
+    modelo: {
+      clave: PLANTILLAS_MODELO.modelo_de_la_superficie,
+      datos: { mojones: n, factor: peso.toFixed(0) },
+    },
     fuente: FUENTE_GUM,
     // El modelo se expresa en una sola entrada: el corrimiento equivalente del
     // contorno, de valor nominal cero, cuya incertidumbre típica es σ. El
@@ -909,19 +1105,14 @@ export function declararSuperficie(params: {
     // justamente lo que vale la pena leer.
     f: v => m.area_m2 + peso * (v.corrimiento ?? 0),
     entradas: [
-      { id: 'corrimiento', rotulo: 'Corrimiento de cada mojón', valor: 0, unidad: 'm',
+      { id: 'corrimiento', rotulo: ROTULO_ENTRADA.corrimiento, valor: 0, unidad: 'm',
         u: sigma_vertice_m, tipo: 'B',
-        origen: 'lo declara quien dibujó el predio: no hay exactitud publicada para un clic sobre una imagen satelital',
-        medicion: {
-          que:  'la posición de cada mojón',
-          como: 'GPS diferencial o RTK, o la plancha catastral si el lote está mensurado',
-          u_esperada: 0.3,
-          esfuerzo: 'una jornada, o un trámite si ya existe la mensura',
-        } },
+        origen: { clave: PLANTILLAS_MODELO.origen_del_clic },
+        medicion: MEDICION.mojones_con_gps },
     ],
     advertencias: [
-      `Cada mojón pesa según la distancia entre sus DOS vecinos, que es lo que dice la derivada: un mojón en un tramo recto casi no mueve la superficie y uno en una punta la mueve mucho.`,
-      'No hay una exactitud publicada para «un clic sobre una imagen satelital»: el corrimiento de cada mojón lo declara quien dibuja, y de ahí sale todo lo demás.',
+      { clave: PLANTILLAS_MODELO.mojon_pesa_por_sus_vecinos },
+      { clave: PLANTILLAS_MODELO.sin_exactitud_del_clic },
     ],
   });
 }
