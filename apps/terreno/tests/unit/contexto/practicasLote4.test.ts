@@ -273,9 +273,10 @@ describe('las fuentes y los totales del lote', () => {
     const fichas = Object.keys(PRACTICAS_POR_FICHA);
     const total = fichas.reduce((n, id) => n + practicasDeFicha(id).length, 0);
     // El 13/12/2026 el cierre de Indomalaya sumó doce entradas sobre doce
-    // fichas que estaban en cero: 472 sobre 240.
-    expect(fichas).toHaveLength(240);
-    expect(total).toBe(472);
+    // fichas que estaban en cero: 472 sobre 240. El último
+    // intento sumó el ratán jakun en `pantanos_turba_malaca`: 473 sobre 241.
+    expect(fichas).toHaveLength(241);
+    expect(total).toBe(473);
   });
 
   it('ninguna fuente cuelga de un repositorio que sólo aloja', () => {

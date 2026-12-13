@@ -5,8 +5,8 @@ import { fichaPorId } from '@/lib/contexto';
 
 /*
  * El cierre de Indomalaya, del 13/12/2026. Quince fichas estaban sin ninguna
- * práctica; entraron doce entradas, una por ficha, y quedan tres en cero con
- * el motivo dicho.
+ * práctica; entraron doce entradas, una por ficha, después una más en el
+ * último intento, y quedan dos en cero con el motivo dicho.
  *
  * Cada coordenada se pasó por el polígono RESOLVE 2017 antes de escribir. Dos
  * de las doce traían la coordenada publicada en la propia fuente (las chacras
@@ -90,15 +90,29 @@ describe('lo que no se puede perder al reescribir', () => {
   });
 });
 
-describe('las tres que siguen en cero', () => {
-  it('chao_phraya_deciduo, pantanos_turba_malaca y pinar_sumatra no tienen entrada', () => {
-    // 225: el candidato de Kaeng Krachan no tiene coordenada de aldea. 264: la
-    // pesca de Sedili Kecil es costera, no de turba, y la coordenada era de un
-    // blog. 305: las aldeas gayo y de Kerinci que se ubicaron dan 278 o 279.
-    expect(fichaDeEcorregion(225)).toBe('chao_phraya_deciduo');
+describe('la que entró en el último intento', () => {
+  it('el ratán jakun está en la turbera de Malaca, por el bosque y no por la aldea', () => {
+    // Kampung Simpai, en el borde, da 265; el interior del bosque pantanoso del
+    // sudeste de Pahang da 264. La práctica se hace adentro del bosque.
     expect(fichaDeEcorregion(264)).toBe('pantanos_turba_malaca');
+    const p = practicasDeFicha('pantanos_turba_malaca');
+    expect(p).toHaveLength(1);
+    expect(p[0]!.tipo).toBe('recoleccion');
+    expect(p[0]!.detalle).toMatch(/por turnos/);
+    expect(p[0]!.detalle).toMatch(/una vez al año/);
+    expect(p[0]!.detalle).not.toMatch(/Sedili/);
+    expect(p[0]!.fuentes[0]!.url).toMatch(/jtfs\.frim\.gov\.my/);
+  });
+});
+
+describe('las dos que siguen en cero', () => {
+  it('chao_phraya_deciduo y pinar_sumatra no tienen entrada', () => {
+    // 225: el candidato de Kaeng Krachan no tiene coordenada de aldea, y las
+    // aldeas karen de Laiwo dan 237. 305: las aldeas gayo y de Kerinci que se
+    // ubicaron dan 278 o 279.
+    expect(fichaDeEcorregion(225)).toBe('chao_phraya_deciduo');
     expect(fichaDeEcorregion(305)).toBe('pinar_sumatra');
-    for (const id of ['chao_phraya_deciduo', 'pantanos_turba_malaca', 'pinar_sumatra']) {
+    for (const id of ['chao_phraya_deciduo', 'pinar_sumatra']) {
       expect(PRACTICAS_POR_FICHA[id], id).toBeUndefined();
     }
   });

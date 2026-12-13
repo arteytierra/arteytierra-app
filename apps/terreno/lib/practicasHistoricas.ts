@@ -39,7 +39,7 @@ import type { PracticaHistorica } from './biomaTipos';
  *
  * ESTADO, al 13/12/2026
  *
- * 472 entradas sobre 240 fichas. Indomalaya baja a 3 fichas sin ninguna
+ * 473 entradas sobre 241 fichas. Indomalaya baja a 2 fichas sin ninguna
  * práctica, de 42.
  *
  * El cierre de Indomalaya fue a buscar las quince fichas que seguían en cero y
@@ -57,13 +57,17 @@ import type { PracticaHistorica } from './biomaTipos';
  * - **Dos fuentes son periodísticas** —Down To Earth para el fuego soliga y
  *   Mongabay India para la roza kurumba— porque no apareció un trabajo abierto
  *   con el mismo nivel de detalle. Las dos nombran lugar, mes y mecanismo.
- * - **Quedan tres en cero, con motivo.** `chao_phraya_deciduo` (225): el
- *   candidato de Kaeng Krachan no tiene coordenada de aldea. `pantanos_turba_malaca`
- *   (264): la pesca de Sedili Kecil (Goto, Senri Ethnological Studies 42) es
- *   costera y no de turba, y la coordenada era de un blog de viajes; rechazada.
+ * - **Quedan dos en cero, con motivo.** `chao_phraya_deciduo` (225): el
+ *   candidato de Kaeng Krachan no tiene coordenada de aldea, y las aldeas karen
+ *   de Laiwo (Steinmetz y Mather 1996, Thung Yai) dan 237, no 225.
  *   `pinar_sumatra` (305): las aldeas gayo y de Kerinci que se pudieron ubicar
  *   dan 278 o 279; la resina de Pondok Balik de 1906-1939 y el arroz de Tangse
- *   quedan como candidatos sin coordenada.
+ *   quedan como candidatos sin coordenada; la resina de pino de Gayo Lues
+ *   que apareció en el último intento es un estudio de ingresos, no una
+ *   práctica.
+ * - **Una entró en el último intento.** `pantanos_turba_malaca` (264): el
+ *   ratán por turnos de los jakun de Pekan (JTFS 2019). La pesca de Sedili
+ *   Kecil sigue rechazada: costera, con coordenada de un blog.
  *
  * ESTADO anterior, al 11/11/2026
  *
@@ -6305,6 +6309,27 @@ export const PRACTICAS_POR_FICHA: Record<string, PracticaHistorica[]> = {
         'El capítulo registra que en Rantau Baru, sobre el río Kampar, el comité de derecho consuetudinario —adat— remata cada año ciertos pesqueros de la aldea. La misma regla deja a las pescadoras, sobre todo a las viudas, pescar en todos los pesqueros, y una norma no escrita prohíbe los métodos y artes que dañan el ambiente. Se pesca con trampas, redes de enmalle, espineles cortos, caña, redes de levante y atarrayas, y las capturas cambian con la estación. Para quien diseña sobre un río compartido, el acceso se puede repartir por lugar y por año, y la misma regla que asigna puede reservar un derecho para quien no puede pujar.',
       fuentes: [
         { label: 'Springer, Local Governance of Peatland Restoration in Riau (2023, acceso abierto) — Fisheries of the Rantau Baru and Kampar Rivers, Sumatra, Indonesia', url: 'https://link.springer.com/chapter/10.1007/978-981-99-0902-5_5' },
+      ],
+    },
+  ],
+
+  // ── Pantanos de turba de la península de Malaca (264) ─────────────────────
+  // La fuente no da coordenadas. Sus aldeas jakun (RPS Runchang, Kampung
+  // Sekukuh, Kampung Simpai) están en el borde del bosque: Kampung Simpai según
+  // GeoNames, 3,2272/103,2167, da 265. La práctica no ocurre en la aldea sino
+  // adentro del South-East Pahang Peat Swamp Forest, que la fuente nombra; su
+  // interior, 3,05/103,35, da 264. Se carga en la ficha del bosque donde se
+  // corta el ratán, no en la de las casas.
+  pantanos_turba_malaca: [
+    {
+      practica: 'El ratán por turnos y el tuba una vez al año de los jakun de Pekan',
+      periodo: 'Costumbre registrada con aldeas jakun del distrito de Pekan, Pahang, en un proyecto de 2005 publicado en 2019',
+      tipo: 'recoleccion',
+      vigencia: 'en_uso',
+      detalle:
+        'El artículo registra que los jakun que viven al borde del bosque pantanoso de turba del sudeste de Pahang cortan el ratán en distintos lugares por turnos, y dejan en cada mancha bastantes tallos enteros para que rebroten antes de seguir. La misma costumbre regulaba la pesca con tuba, un veneno vegetal: se usaba una vez al año y sólo en los arroyos chicos, para no dejar sin peces a las aldeas de aguas abajo. Las quejas que recoge son contra los venenos químicos de gente de afuera, que mataron peces por semanas, y contra la tala de los árboles grandes que sostienen al ratán. Para quien diseña sobre una turbera con vecinos, la cosecha se reparte en el espacio y en el año, y el límite se pone pensando en quien está río abajo.',
+      fuentes: [
+        { label: 'Journal of Tropical Forest Science 31(3), FRIM (2019) — Kamal-Solhaimi y Lim, Forest Reserve as an Inclusive or Exclusive Space? Engaging Orang Asli as Stakeholder in Protected Area Management', url: 'https://jtfs.frim.gov.my/jtfs/article/download/196/133/280' },
       ],
     },
   ],
