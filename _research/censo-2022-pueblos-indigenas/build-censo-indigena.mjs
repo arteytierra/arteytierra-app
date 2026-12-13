@@ -203,6 +203,27 @@ const tituloDe = hoja => hoja.flat().find(c => c && c.startsWith('Cuadro')) ?? '
 const esIndice = hoja => hoja.flat().some(c => c === 'Índice de cuadros');
 
 /**
+ * El nombre del departamento dentro del título del cuadro.
+ *
+ * El punto que lo cierra no es el primero que aparece: seis divisiones del país
+ * llevan una inicial adentro del nombre —«partido José C. Paz», «departamento
+ * Dr. Manuel Belgrano»— y un `[^.]+` las cortaba ahí. Así quedaron montadas
+ * durante tres meses «José C», «Leandro N» —dos veces, en Buenos Aires y en
+ * Misiones—, «Mayor Luis J», «General Ángel V» y, la peor, «Dr» a secas: el
+ * departamento capital de Jujuy, con 21.417 personas que se reconocen
+ * indígenas. El número salía bien y el nombre impreso era un pedazo.
+ *
+ * Entonces el punto que termina el nombre es el que **no** viene detrás de una
+ * inicial: ni de una letra sola, ni de una abreviatura de tratamiento o de
+ * grado. Lo que no se toca queda igual —«Chical Co» de La Pampa no lleva
+ * punto, «Presidente Roque Sáenz Peña» no se abrevia y «comuna 7» sigue siendo
+ * un número—, y hay un test que lo fija en
+ * `tests/unit/contexto/pueblosNombres.test.ts`.
+ */
+const NOMBRE_EN_EL_TITULO =
+  /,\s*(?:[Dd]epartamento|[Pp]artido|[Cc]omuna)\s+(.+?)(?<!\s\p{Lu})(?<!\s(?:Dr|Gral|Grl|Cnel|Cmte|Alte|Tte|Ing|Gob|Pte|Pdte|Pres))\.(?=\s|$)/u;
+
+/**
  * De «Cuadro 1.17.7. Provincia de Salta, departamento General Güemes. …» saca
  * el índice del departamento (7) y su nombre. Una hoja sin índice —«Cuadro
  * 1.17.»— es el total provincial y devuelve `indice: null`.
@@ -215,7 +236,7 @@ function encabezado(titulo, nProvincia) {
   const m = new RegExp(`^Cuadro \\d+\\.${nProvincia}(?:\\.(\\d+))?\\.\\s*(.*)$`).exec(titulo);
   if (!m) return null;
   const resto = m[2];
-  const mn = /,\s*(?:departamento|partido|comuna)\s+([^.]+)\./i.exec(resto);
+  const mn = NOMBRE_EN_EL_TITULO.exec(resto);
   const esComuna = /,\s*comuna\s+/i.test(resto);
   return {
     indice: m[1] ? Number(m[1]) : null,
@@ -458,9 +479,18 @@ fs.writeFileSync(SALIDA, `import type { CensoProvincia } from './pueblosOriginar
  * Dos cosas que hay que decir cada vez que se muestran estos números:
  *
  * 1. El censo cuenta **autorreconocimiento donde la persona vive**, no
- *    territorio. Alguien que se reconoce kolla y vive en Rosario suma en Santa
- *    Fe. Por eso esta capa no dice de quién es la tierra ni quién estuvo antes:
- *    dice cuánta gente se reconoce indígena hoy, ahí.
+ *    territorio. Alguien que se reconoce parte de un pueblo del noroeste y
+ *    vive en Rosario suma en Santa Fe. Por eso esta capa no dice de quién es la
+ *    tierra ni quién estuvo antes: dice cuánta gente se reconoce indígena hoy,
+ *    ahí.
+ *
+ *    El ejemplo va sin nombrar un pueblo a propósito. Los rótulos del censo
+ *    —«Kolla», «Qom/Toba», «Diaguita»— se muestran tal cual los publica el
+ *    INDEC, porque son lo que la gente contestó y cambiarlos sería falsear la
+ *    fuente. Pero usar uno de esos nombres como ejemplo genérico, en minúscula
+ *    y en nuestra propia prosa, es otra cosa: fuera de la tabla, «kolla» en
+ *    minúscula circula como término despectivo para la gente del altiplano.
+ *    En el dato, el nombre de la fuente; en el texto nuestro, ninguno.
  *
  * 2. ${sinInfoPais.toLocaleString('es-AR')} personas —el ${(sinInfoPais / pais.indigena * 100).toFixed(0)}% de las que se reconocen indígenas— no
  *    declararon a qué pueblo pertenecen. La lista de pueblos no es un padrón:

@@ -750,7 +750,7 @@ export const REGISTRO_AR: RegistroProvincia[] = [
     ],
     departamentos: [
       {
-        departamento: "Coronel Felipe Varela",
+        departamento: "General Felipe Varela",
         comunidades: 1,
         pueblos: [{ pueblo: "Diaguita", comunidades: 1 }],
       },

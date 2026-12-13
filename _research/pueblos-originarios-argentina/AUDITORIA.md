@@ -186,6 +186,27 @@ Relevamiento territorial de la Ley 26.160, en todo el país: **989 culminados**,
 tercio largo de las comunidades registradas todavía no tiene su territorio
 medido, casi veinte años después de la ley.
 
+## El nombre del departamento, revisado el 12/12/2026
+
+Se cruzaron los 229 departamentos del registro contra los 527 del censo, uno
+por uno y con `casarNombre`, que es la función que usa la app. **228 casan. Uno
+no:** el registro escribe «Coronel Felipe Varela» y la división riojana se llama
+**«General Felipe Varela»** —así la publica el INDEC en el cuadro 1.13—.
+
+No es una variante de denominación como las de la lista de arriba, y por eso no
+se trata igual. El nombre de una división administrativa es **la única llave**
+que tiene esta capa: el predio se ubica por geocodificador, que contesta el
+nombre oficial, y con «Coronel» adentro la búsqueda no encontraba nada. El
+panel entonces no decía «no sé»: decía que en ese departamento **no hay
+comunidades registradas**, con la única comunidad diaguita de La Rioja adentro.
+Eso es peor que no contestar, porque suena a dato.
+
+El script lo corrige en `DIVISION_OFICIAL`, con una sola entrada y la fuente del
+nombre al lado, y `tests/unit/contexto/pueblosNombres.test.ts` recorre los 229
+para que siga siendo una sola. La regla de no unificar denominaciones **sigue
+intacta**: lo que esa regla protege es el nombre de un pueblo, que lo decide el
+pueblo y no este script. Una división se llama como dice la ley que la creó.
+
 ## Lo que sigue
 
 - El **Censo 2022 del INDEC** por pueblo y provincia, como segunda fuente y con

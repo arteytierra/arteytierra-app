@@ -106,10 +106,41 @@ const ESTADOS = {
   'Sin relevar': 'sin_relevar',
 };
 
+/**
+ * Departamentos que el registro escribe con un nombre que no es el de la
+ * división, y que por eso no se pueden encontrar.
+ *
+ * Esto **no es** la excepción a la regla de arriba: lo que esa regla protege es
+ * el nombre de un pueblo, que lo decide el pueblo y no este script. Una
+ * división administrativa es otra cosa —se llama como dice la ley que la creó,
+ * y en este repo el nombre está en la tabla del INDEC, al lado— y el nombre es
+ * además la única llave que tiene la app para encontrarla: el predio se ubica
+ * por geocodificador, que contesta el nombre oficial.
+ *
+ * Por eso una diferencia acá no se lee como una variante sino que **se come la
+ * respuesta**: `casarNombre` no encuentra el departamento y el panel contesta
+ * que no hay comunidades registradas en él, que es exactamente el número
+ * plausible y equivocado del que habla `apps/terreno/lib/README.md`. Es peor
+ * que no contestar, porque suena a dato.
+ *
+ * Hoy hay una sola. Las otras 228 casan, y el test
+ * `tests/unit/contexto/pueblosNombres.test.ts` las recorre a las 229 para que
+ * siga siendo una sola.
+ */
+const DIVISION_OFICIAL = {
+  // La Rioja. Felipe Varela murió como general y el departamento se llama
+  // «General Felipe Varela» —así lo escribe el INDEC en
+  // `censoIndigena2022Ar.ts`, de donde sale la otra mitad de esta sección—.
+  // El registro del INAI le pone «Coronel», y con eso su única comunidad
+  // diaguita quedaba invisible para un predio de Villa Unión.
+  'Coronel Felipe Varela': 'General Felipe Varela',
+};
+
 const provincias = new Map();
 for (const r of regs) {
   const prov = (r.comunidad_provincia || '').trim();
-  const depto = (r.comunidad_departamento || '').trim();
+  const crudo = (r.comunidad_departamento || '').trim();
+  const depto = DIVISION_OFICIAL[crudo] ?? crudo;
   if (!prov || !depto) throw new Error('fila sin provincia o departamento: ' + r.comunidad_id);
 
   if (!provincias.has(prov)) {
