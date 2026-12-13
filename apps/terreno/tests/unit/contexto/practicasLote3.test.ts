@@ -68,7 +68,9 @@ describe('las mudanzas del tercer lote', () => {
     // de Luzón y sigue en cero. La ficha propuesta era `luzon_montano`.
     expect(fichaDeEcorregion(241)).toBe('luzon_bajo');
     expect(fichaDeEcorregion(240)).toBe('luzon_montano');
-    expect(PRACTICAS_POR_FICHA['luzon_montano']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('luzon_montano')).toHaveLength(1);
     // Cinco cuando se montó este lote; seis desde el lote 4, que le sumó el
     // kaingin de Daraitan —también propuesto en `luzon_montano` y también 241—.
     expect(practicasDeFicha('luzon_bajo')).toHaveLength(6);
@@ -118,8 +120,12 @@ describe('las cuatro que no entraron, y por qué', () => {
     // prácticas pide un hecho fechado, no una recomendación.
     expect(fichaDeEcorregion(280)).toBe('pantanos_turba_sumatra');
     expect(fichaDeEcorregion(277)).toBe('pantanos_sumatra');
-    expect(PRACTICAS_POR_FICHA['pantanos_turba_sumatra']).toBeUndefined();
-    expect(PRACTICAS_POR_FICHA['pantanos_sumatra']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('pantanos_turba_sumatra')).toHaveLength(1);
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('pantanos_sumatra')).toHaveLength(1);
   });
 
   it('el phad cae en el matorral espinoso, que ya tiene ficha, y entró con otra fuente', () => {
@@ -131,7 +137,9 @@ describe('las cuatro que no entraron, y por qué', () => {
     // cuenta 36 bandharas.
     expect(fichaDeEcorregion(315)).toBe('matorral_espinoso_decan');
     expect(fichaDeEcorregion(290)).toBe('decan_central_hardwickia');
-    expect(PRACTICAS_POR_FICHA['decan_central_hardwickia']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('decan_central_hardwickia')).toHaveLength(1);
     const phad = practicasDeFicha('matorral_espinoso_decan')[0]!;
     expect(phad.practica).toMatch(/phad/i);
     expect(phad.fuentes.every((f) => !/eacpm\.gov\.in/.test(f.url))).toBe(true);
@@ -146,12 +154,19 @@ describe('las cuatro que no entraron, y por qué', () => {
     expect(practicasDeFicha('java_bali_montano').some((p) => /Kintamani|arábica/i.test(p.practica))).toBe(false);
   });
 
-  it('el arroz de los Ati y Suludnon espera una URL donde se lean los resultados', () => {
+  it('el arroz de los Ati y Suludnon esperó una URL donde se lean los resultados', () => {
     // Calinog, Lambunao e Iloilo dan 231, así que la ficha propuesta era la
-    // correcta. Pero el repositorio de UPLB corta el resumen antes de los
+    // correcta. Pero el repositorio de UPLB cortaba el resumen antes de los
     // hallazgos y la copia abierta de JESAM está detrás de una verificación
     // anti-bot que no se levanta. Sin fuente legible no hay entrada.
-    expect(PRACTICAS_POR_FICHA['negros_panay']).toBeUndefined();
+    //
+    // Entró el 13/12/2026: el resumen del repositorio ya nombra los hallazgos
+    // —entre ellos los cambios de calendario, desde 2003— y el detalle mes por
+    // mes sale de la tabla 2 del PDF, leída por una copia guardada. La entrada
+    // cita las dos URL y ninguna es un repositorio que sólo aloja.
+    const suludnon = practicasDeFicha('negros_panay');
+    expect(suludnon).toHaveLength(1);
+    expect(suludnon[0]!.fuentes.some((f) => f.url.includes('ukdr.uplb.edu.ph'))).toBe(true);
   });
 });
 

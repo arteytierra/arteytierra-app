@@ -37,7 +37,35 @@ import type { PracticaHistorica } from './biomaTipos';
  * práctica: no prueba que la fuente diga lo que decimos —eso no lo puede probar
  * un test— pero deja cada afirmación a un clic de ser desmentida.
  *
- * ESTADO, al 11/11/2026
+ * ESTADO, al 13/12/2026
+ *
+ * 472 entradas sobre 240 fichas. Indomalaya baja a 3 fichas sin ninguna
+ * práctica, de 42.
+ *
+ * El cierre de Indomalaya fue a buscar las quince fichas que seguían en cero y
+ * volvió con doce entradas, una por ficha. Dos ya estaban verificadas desde el
+ * lote 4 y esperaban texto: el arroz de recesión del Tonlé Sap (286, con las
+ * coordenadas que publica la tesis) y el sonor de Perigi (280, también con
+ * coordenada publicada). Las otras diez se ubicaron por nomencladores —GeoNames,
+ * PhilAtlas, Who's On First, los mojones de un reglamento indonesio— y cada
+ * comentario de ficha dice de cuál salió la coordenada y qué es inferencia.
+ *
+ * - **Los suludnon de Lambunao entran al cuarto intento.** El resumen del
+ *   repositorio de la UPLB ya nombra los hallazgos, y el detalle mes por mes
+ *   sale de la tabla 2 del PDF de la revista, que sigue con verificación
+ *   anti-bot para navegadores. Se citan las dos URL.
+ * - **Dos fuentes son periodísticas** —Down To Earth para el fuego soliga y
+ *   Mongabay India para la roza kurumba— porque no apareció un trabajo abierto
+ *   con el mismo nivel de detalle. Las dos nombran lugar, mes y mecanismo.
+ * - **Quedan tres en cero, con motivo.** `chao_phraya_deciduo` (225): el
+ *   candidato de Kaeng Krachan no tiene coordenada de aldea. `pantanos_turba_malaca`
+ *   (264): la pesca de Sedili Kecil (Goto, Senri Ethnological Studies 42) es
+ *   costera y no de turba, y la coordenada era de un blog de viajes; rechazada.
+ *   `pinar_sumatra` (305): las aldeas gayo y de Kerinci que se pudieron ubicar
+ *   dan 278 o 279; la resina de Pondok Balik de 1906-1939 y el arroz de Tangse
+ *   quedan como candidatos sin coordenada.
+ *
+ * ESTADO anterior, al 11/11/2026
  *
  * 460 entradas sobre 227 fichas, de un catálogo de 259. Indomalaya baja a 11
  * fichas sin ninguna práctica, de 38.
@@ -6060,6 +6088,223 @@ export const PRACTICAS_POR_FICHA: Record<string, PracticaHistorica[]> = {
         'El phad bandhara es un azud de derivación: no embalsa el río, lo desvía. El agua sale del cauce, se conduce por un sistema de canales a través de los campos y vuelve a soltarse al río aguas abajo. Lo que lo distingue de una represa es eso último, que el agua está de paso y no almacenada, y lo que lo distingue de un pozo es que el recurso es compartido y el reparto entre parcelas es una decisión del conjunto. La agencia de aguas subterráneas del estado lo presenta como aquello por lo que el distrito de Dhule es conocido, cuenta 36 en el distrito y dice que muchos están en buen estado y funcionando. Para leer qué resuelve, los números del mismo distrito: la lluvia media anual que esa agencia publica son 512 mm, tres de los cuatro tahsils están declarados propensos a sequía, y el nivel del agua subterránea sobre basalto baja de 2 a 5 m en la temporada de lluvia a 8 a 12 m en verano. En ese cuadro, un sistema que toma agua del río cuando corre y la reparte por turnos entre bloques de parcelas es la diferencia entre una cosecha y ninguna. La misma fuente marca el límite de la práctica sin decirlo: la mayor parte del distrito no está bajo riego y el cultivo depende del monzón, así que el phad define un área de mando y no una condición general de la región.',
       fuentes: [
         { label: 'GSDA Maharashtra — ficha hidrogeológica del distrito de Dhule (phad bandharas, geología y niveles de agua)', url: 'https://gsda.maharashtra.gov.in/en-dhule-district/' },
+      ],
+    },
+  ],
+  // ══ Cierre de Indomalaya, 13/12/2026 ═════════════════════════════════════
+  // Doce fichas que estaban en cero. Cada coordenada se pasó por el polígono
+  // RESOLVE 2017 antes de escribir la entrada; donde la coordenada no es la que
+  // publica la fuente, el comentario de la ficha dice de dónde sale. Ninguna
+  // URL entró sin abrirse.
+
+  // ── Tonlé Sap, llanura con turba (286) ────────────────────────────────────
+  // Las doce chacras de la tesis tienen coordenada publicada (apéndice E):
+  // 12°39'–12°41' N / 104°46'57"–104°47'45" E. Cuatro probadas, las cuatro 286.
+  pantanos_tonle_sap_mekong_turba: [
+    {
+      practica: 'Arroz de recesión: sembrar sobre el agua que deja la crecida',
+      periodo: 'En uso en las chacras de Krong Stueng Saen relevadas en las estaciones secas de 2018 y 2019; la tesis fecha el corrimiento de la siembra de octubre (2001-2010) a noviembre-diciembre (2011-2019)',
+      tipo: 'cultivo',
+      vigencia: 'en_uso',
+      detalle:
+        'La tesis describe un arroz que no espera al canal: se siembra al voleo, a mano, a medida que la crecida del Tonlé Sap se retira, y la planta arranca con el agua que la llanura retuvo. Las chacras más lejos del río siembran antes, porque ahí el agua baja primero. En las doce chacras de Kampong Thom que estudió, la siembra caía sobre todo en octubre entre 2001 y 2010 y se corrió a noviembre y diciembre entre 2011 y 2019, mientras la correlación entre crecida y fecha de siembra bajaba de 0,81 a 0,49; la misma tesis registra represas aguas arriba que se multiplican desde 2010 y una conectividad de la llanura reducida un 31 %. Para quien diseña en una llanura que se inunda, el calendario lo pone el agua que se va y no la que llega, y si la crecida cambia aguas arriba, el calendario cambia con ella.',
+      fuentes: [
+        { label: 'Universidad de Washington, tesis de maestría de M. P. Marcaida III (2020) — Rice Production in Tonle Sap Floodplains in Response to Anthropogenic Changes in Hydrology, Climate, and Agronomic Practices', url: 'https://digital.lib.washington.edu/bitstreams/bd67d9e6-9d59-485d-959b-93a2718c389f/download' },
+      ],
+    },
+  ],
+
+  // ── Turberas de Sumatra (280) ──────────────────────────────────────────────
+  // Perigi, Pangkalan Lampam: 3°06,212' S / 105°03,751' E, publicada en el
+  // artículo. Da 280. Ojo con el mismo artículo: las 3,7 t/ha son de su ensayo
+  // con siembra en hileras (legowo), no del sonor, y no se le atribuyen.
+  pantanos_turba_sumatra: [
+    {
+      practica: 'Sonor: arroz al voleo sobre la turba quemada en la seca larga',
+      periodo: 'Práctica de larga data en Perigi (Ogan Komering Ilir), descripta con trabajo de campo de diciembre de 2019 a abril de 2020',
+      tipo: 'cultivo',
+      vigencia: 'en_uso',
+      detalle:
+        'El artículo describe el sonor como el arroz de los años de seca larga, cuando la turba está tan seca que se puede quemar: se quema la vegetación sin arar, se siembra al voleo sobre la ceniza y no se vuelve a entrar al lote hasta la cosecha, en febrero o marzo. Es una cosecha al año y rinde entre 1 y 2 t/ha. Los productores eligen quemar porque es más barato y porque ven en la ceniza un aporte de nutrientes; el mismo trabajo registra que la quema degrada la turba. Para quien diseña sobre turba, el sonor muestra la trampa completa: la ventana de siembra se abre justo cuando el suelo está más expuesto al fuego, y lo que se ahorra en trabajo se paga en un suelo que no vuelve.',
+      fuentes: [
+        { label: 'BIOVALENTIA 8(1), copia de CIFOR-ICRAF — Increasing rice productivity in degraded peatlands using improved planting methods and rice varieties', url: 'https://cifor-icraf.org/publications/pdf_files/articles/ABaral2206.pdf' },
+      ],
+    },
+  ],
+
+  // ── Negros y Panay (231) ───────────────────────────────────────────────────
+  // El artículo no publica coordenada. Jayobo (Lambunao) por PhilAtlas,
+  // 11,1049/122,4161: da 231. El PDF completo de la revista tiene verificación
+  // anti-bot para navegadores; la ficha del repositorio de la UPLB abre siempre.
+  negros_panay: [
+    {
+      practica: 'Correr el calendario de siembra con el clima, en las chacras suludnon de Lambunao',
+      periodo: 'Cambios que los agricultores ubican desde 2003; relevado en Jayobo y publicado en 2019',
+      tipo: 'cultivo',
+      vigencia: 'en_uso',
+      detalle:
+        'El estudio documenta que los agricultores suludnon de Jayobo respondieron al cambio de las lluvias moviendo fechas antes que cambiando de cultivo: el arroz de secano pasó de sembrarse en marzo-abril a julio, el café de julio-agosto a agosto, la batata y la mandioca de agosto a septiembre, y las hortalizas y el maní de mayo-junio a junio. Además plantan raíces en noviembre como reserva ante El Niño y sostienen variedades propias de arroz de secano. La banana y el café entraron como cultivos de renta después de que el bunchy top arruinó el abacá, y los tifones más fuertes desde 2008 y los deslizamientos de 2007 a 2013 se llevaron matas de banana. Para quien diseña, el registro dice que la primera herramienta de adaptación es el calendario, y que una reserva de raíces sembrada antes de la seca rinde más que cualquier respuesta después.',
+      fuentes: [
+        { label: 'Journal of Environmental Science and Management 22(1), repositorio de la UPLB — The indigenous practices and climate change responses of Ati and Suludnon farmers in Iloilo, Philippines', url: 'https://www.ukdr.uplb.edu.ph/journal-articles/5533' },
+        { label: 'JESAM, UPLB — texto completo del mismo artículo (tabla 2, cambios en el calendario de siembra)', url: 'https://ovcre.uplb.edu.ph/journals-uplb/index.php/JESAM/article/download/91/71' },
+      ],
+    },
+  ],
+
+  // ── Ghats del sur, bosque caducifolio (270) ────────────────────────────────
+  // La nota nombra Edavani, en el panchayat de Pudur; GeoNames lo tiene como
+  // «Yedavani» en 11,1722/76,565 y 11,1442/76,5831, los dos 270. Que Yedavani
+  // sea Edavani es una inferencia por nombre y panchayat. Mukkali, al lado, da
+  // 271: el borde está cerca.
+  ghats_sur_deciduo: [
+    {
+      practica: 'Panjakkad y karrikkad: seis años de cultivo mezclado en el mismo claro de monte',
+      periodo: 'Práctica kurumba de Attappadi, en retroceso frente al arroz y el trigo; revivida desde el programa Millet Village de 2017; reportaje de 2023',
+      tipo: 'cultivo',
+      vigencia: 'en_retroceso',
+      detalle:
+        'Mongabay India registra en Edavani una roza kurumba que no se muda cada año: se cultiva una rotación de alimentos en el mismo parche de monte durante seis años y recién después se pasa a otro, mientras el monte vuelve. El mijo africano, el mijo menor, las lentejas y los porotos se siembran juntos, y los propios agricultores dicen que es para mantener fértil el suelo. Nadie siembra antes de que el mannookkaran, el ritualista del cultivo, invoque a los ancestros, y la primera cosecha de ragi es suya, en septiembre; después siguen los demás. Para quien diseña, el dato útil es la mezcla de cereal con legumbre en el mismo hoyo de tierra y un ciclo largo en un solo lugar, que es una manera de pedirle seis años a un suelo en vez de uno.',
+      fuentes: [
+        { label: 'Mongabay India, Max Martin (2023) — Adivasis of Kerala\'s Attappadi hills revive millet cultivation to preserve a fading tradition', url: 'https://india.mongabay.com/2023/12/adivasis-of-keralas-attappadi-hills-revive-millet-cultivation-to-preserve-a-fading-tradition/amp/' },
+      ],
+    },
+  ],
+
+  // ── Decán central, Hardwickia (290) ────────────────────────────────────────
+  // Mendha (Dhanora, Gadchiroli) por GeoNames, 20,2433/80,2792: da 290, igual
+  // que otros tres puntos con ese nombre en el distrito.
+  decan_central_hardwickia: [
+    {
+      practica: 'El bosque de Mendha Lekha, gobernado por la asamblea de la aldea',
+      periodo: 'Protección iniciada en 1987; descripto en 2001, actualizado con una visita de octubre de 2004 y publicado por Kalpavriksh en 2009',
+      tipo: 'recoleccion',
+      vigencia: 'en_uso',
+      detalle:
+        'El caso que publica Kalpavriksh describe una aldea de Gadchiroli donde la gram sabha, la asamblea de todos los vecinos, decide por consenso cómo se usa el bosque. Las reglas son concretas: el uso doméstico se cubre sin pagar tasas ni coimas, la única explotación comercial admitida es la de productos no madereros, nadie de afuera —tampoco el Estado— usa el bosque sin permiso de la asamblea, se patrulla, no se prenden fuegos, cada carro de leña necesita permiso y se junta sólo leña seca, y tras estudiar el efecto de la recolección se prohibió talar frutales. Entre fines de los ochenta y principios de los noventa la aldea frenó la extracción industrial de bambú y teca. Para quien diseña el manejo de un monte compartido, cada regla dice cuánto, cuándo y quién, y algunas salieron de medir el propio uso antes de prohibirlo.',
+      fuentes: [
+        { label: 'Kalpavriksh, Directory on Community Conserved Areas (2009) — Mendha Lekha Village', url: 'https://kalpavriksh.org/mendha-lekha-village/' },
+      ],
+    },
+  ],
+
+  // ── Decán norte, sal (297) ─────────────────────────────────────────────────
+  // Bijepur (Bargarh) por GeoNames, 21,1892/83,4606: da 297.
+  decan_norte_sal: [
+    {
+      practica: 'Katas: embalses de tres lados que riegan por gravedad',
+      periodo: 'El Rani Sagar de Bijepur, de 1821, es el ejemplo fechado; la fuente, de 1997, describe la mayoría de los katas como abandonados',
+      tipo: 'agua',
+      vigencia: 'historica',
+      detalle:
+        'El kata que describe la nota es un terraplén de tres lados con el cuarto abierto a la escorrentía: no se excava, se levanta, y por eso el agua sale a los campos por gravedad. El Rani Sagar de Bijepur, en el viejo Sambalpur, lo hizo levantar en 1821 el zamindar gond Damodar Gadotiya, con un terraplén de un kilómetro y una cuenca de 200 ha. Lo sostenían las reglas: las fijaba la gram sabha y las hacía cumplir el gountia; el ganado no podía usar el camino del kata en el monzón; un consejo de agua soltaba el agua en proporción, primero al arroz de 90 días y después al de 110 y al de 130; cada tres o cuatro años se reparaba, el limo —karpa— se sacaba en verano como abono, y si el terraplén se rompía el gountia llamaba a toda la aldea a arreglarlo esa noche. Para quien diseña un reservorio, el orden de riego por ciclo de cultivo reparte la escasez sin pelea y el limo que colmata es abono si alguien tiene la obligación de sacarlo; la fuente dice que hoy el Rani Sagar está colmatado y con la cuenca reducida a menos de la mitad.',
+      fuentes: [
+        { label: 'India Environment Portal, Centre for Science and Environment (1997) — Legacy of an empire', url: 'https://indiaenvironmentportal.org.in/articles/legacy-of-an-empire' },
+      ],
+    },
+  ],
+
+  // ── Decán sur, bosques de los elefantes (298) ──────────────────────────────
+  // La nota no da coordenada de Butani Podu ni de Bangle Podu. Tres puntos de la
+  // meseta de BR Hills (11,9992/77,1389; 11,9833/77,1406; 11,9764/77,1317) dan
+  // 298 los tres; los podus exactos no se pudieron ubicar.
+  decan_sur_elefantes: [
+    {
+      practica: 'Theregubinki: el fuego bajo de los soligas en el pasto de elefante',
+      periodo: 'Práctica soliga de las colinas de Biligiri Rangaswami, prohibida por el gobierno en 1976; reportaje de 2011',
+      tipo: 'fuego',
+      vigencia: 'historica',
+      detalle:
+        'Down To Earth recoge el relato de los soligas de Butani Podu y Bangle Podu: el fuego se prendía en febrero, cuando las cañas altas del pasto de elefante ya están secas pero las raíces siguen verdes. Es una quema de hojarasca que no pasa de un metro de alto y no se queda más de cinco minutos en un lugar, y se hacía antes del bittenegaali, el viento que esparce las semillas de marzo a fines de mayo. El gobierno la prohibió en 1976; la nota cuenta que la policía detuvo a 35 referentes soligas por un incendio, y que en Honnearegadde, después de una quema chica y controlada en un claro, aparecieron 17 plántulas nuevas mientras al lado sólo creció lantana. Para quien maneja pastizal con fuego, la regla está en la fecha: quemar cuando el combustible está seco y la planta viva, y antes del viento que lo volvería incendio.',
+      fuentes: [
+        { label: 'Down To Earth, Aparna Pallavi (2011) — Let the wind chase fire', url: 'https://www.downtoearth.org.in/environment/let-the-wind-chase-fire-33722' },
+      ],
+    },
+  ],
+
+  // ── Sri Lanka montano (275) ────────────────────────────────────────────────
+  // El informe ubica la división Saman Eliya junto a la finca Labukele, como la
+  // escribe él (p. 12). Coordenada de la finca, por un sitio turístico,
+  // 6,9667/80,7167: da 275. La vigencia es la del relevamiento de 1994; no se
+  // encontró una fuente más nueva para ese lugar.
+  sri_lanka_montano: [
+    {
+      practica: 'Cercos vivos de vetiver y la tierra que vuelve a la chacra',
+      periodo: 'Relevado en Saman Eliya (Kothmale) con trabajo de campo de junio a diciembre de 1994; publicado por HARTI en 2002',
+      tipo: 'suelo',
+      vigencia: 'en_uso',
+      detalle:
+        'El informe de HARTI registra que en Saman Eliya, entre 1.000 y 1.500 m y con pendientes de 40 a 60 %, casi todos los agricultores plantan vetiver —savendara— en los bordes de las parcelas, y que la tierra que el cerco retiene se vuelve a subir al lote. La medida contra la erosión más difundida eran los drenajes, y unos pocos habían levantado muros de piedra que la frenan casi del todo, aunque en esas parcelas el problema pasaba a ser el lavado del suelo. El mismo informe cita una estimación de unas 100 t por hectárea y por año perdidas bajo papa. Para quien diseña en ladera, el cerco vivo funciona como trampa de sedimento que se cosecha: la tierra atrapada vuelve a su lugar en vez de quedar como escalón muerto al pie de la parcela.',
+      fuentes: [
+        { label: 'HARTI, Research Study No. 108 (2002) — Some Issues Related to Sustainability of Farming Systems in the Central Highland Region of Sri Lanka', url: 'https://dl-harti.nsf.gov.lk/bitstreams/c14f2f16-a526-4444-9ec5-ac8644612b1f/download' },
+      ],
+    },
+  ],
+
+  // ── Tonlé Sap, bosque inundado (285) ───────────────────────────────────────
+  // Kompong Phluk por Who's On First, 13,21218/103,97429: da 285. Las citas son
+  // de las pp. 45-46 de la tesis (tabla 7 y el texto que la sigue).
+  pantanos_tonle_sap: [
+    {
+      practica: 'Dejar volver el bosque inundado alrededor de las casas, en Kompong Phluk',
+      periodo: 'Desde fines de la década de 1940; la comunidad pidió ampliar el bosque protegido en 1994; tesis de 2005',
+      tipo: 'recoleccion',
+      vigencia: 'en_uso',
+      detalle:
+        'La tesis registra que en Kompong Phluk, una comuna de 434 hogares sobre el lago Tonlé Sap, a fines de los cuarenta se dejó de cultivar cerca de las casas, con apoyo del gobierno, para que el bosque inundado se regenerara, y que el motivo fue proteger las viviendas de las tormentas y el viento. En los sesenta el cultivo de poroto mung avanzó y se desmontó algo de bosque cerca de las aldeas; en 1994 la comunidad pidió ayuda para ampliar el área protegida. La vigilancia es informal: los vecinos frenan a quien viene de afuera a cortar. El bosque cercano es denso comparado con el de otras comunidades, anota la tesis, y también anota el avance continuo de agricultores de tierras altas sobre el bosque inundado. Para quien diseña en un borde de agua, el bosque es la cortina de viento de la casa, y se sostiene con un acuerdo de no cultivar una franja más que con una obra.',
+      fuentes: [
+        { label: 'University of Manitoba, tesis doctoral de Melissa Marschke (2005) — Livelihood in Context: Learning with Cambodian Fishers', url: 'https://mspace.lib.umanitoba.ca/bitstreams/d668294a-9819-41c9-a3ea-2648842b805d/download' },
+      ],
+    },
+  ],
+
+  // ── Luzón montano (240) ────────────────────────────────────────────────────
+  // Maguisguis (15,2268/120,2726), Nacolcol (15,2635/120,2465) y Burgos
+  // (15,2040/120,2189), por PhilAtlas: dan 240 los tres. Las chacras de la
+  // Cordillera (Benguet, Mountain Province) dan 303, no esta ficha.
+  luzon_montano: [
+    {
+      practica: 'El gasak de los aetas de Mid-Baytan: roza a mano en la cima del cerro',
+      periodo: 'Relevado con entrevistas en 2016 en Maguisguis, Nacolcol y Burgos (Botolan); publicado en 2018',
+      tipo: 'cultivo',
+      vigencia: 'en_uso',
+      detalle:
+        'El trabajo registra que el 87 % de las familias aetas de esas tres aldeas tiene un gasak, una roza de entre una y 97,5 ha en lomas o planos de la cima del cerro. Se desmonta a mano, con bolo y azada, desde enero; en el lote de ñame se desmonta en diciembre y los restos se queman en marzo. El arroz de secano va en las partes de pendiente más pareja y las raíces y hortalizas entre arbustos o bajo los árboles; los hombres abren los hoyos con una caña aguzada y las mujeres echan de cinco a diez semillas en cada uno. Con las ramas y troncos muertos del desmonte se hace carbón de enero a marzo, y no se usan agroquímicos, dice el trabajo, por lo que cuestan. Para quien diseña en ladera, el gasak ordena el lote por relieve —cereal donde el terreno es parejo, raíces bajo cobertura— y le saca dos usos a lo que corta.',
+      fuentes: [
+        { label: 'KnE Social Sciences 3(6), IRCHE 2017 — Livelihood Resources, Practices and Values of Aetas in Mid-Baytan: Implications to Education and Community Development', url: 'https://core.ac.uk/download/417404734.pdf' },
+      ],
+    },
+  ],
+
+  // ── Turberas de Borneo (221) ───────────────────────────────────────────────
+  // Desa Bangkau por los mojones de límite que publica el reglamento del
+  // Ministerio del Interior de Indonesia (2018), p. ej. −2,63685/115,17875: da
+  // 221.
+  pantanos_turba_borneo: [
+    {
+      practica: 'Los estanques-pozo de Danau Bangkau: refugio para el pez cuando baja el pantano',
+      periodo: 'Práctica heredada de generación en generación; descripta en 2012',
+      tipo: 'recoleccion',
+      vigencia: 'en_uso',
+      detalle:
+        'El artículo describe en el pantano de Danau Bangkau, en Kalimantan del Sur, estanques —kolam sumur, estanque pozo— que sirven de parada a los peces cuando el agua del pantano baja. No se siembran alevines ni se alimenta: el pez entra solo y come lo que encuentra, y por eso no hay gasto en abono ni en remedios. Se cosecha una vez por año, siguiendo el ritmo de la migración de los peces, y es una actividad heredada. Aparte, toda la comunidad hace el Aruh Danau, una jornada colectiva para limpiar y dragar el lago y mantener estable su profundidad. Para quien diseña en un humedal que sube y baja, el estanque no tiene que criar peces: alcanza con que esté donde el pez busca agua en la bajante, con la cosecha atada al calendario del pantano.',
+      fuentes: [
+        { label: 'EnviroScienteae 8, Universitas Lambung Mangkurat (2012) — Potensi Sumberdaya Perikanan dan Pengelolaannya untuk Mendukung Kehidupan Sosial Ekonomi Masyarakat di Rawa Danau Bangkau', url: 'https://ppjp.ulm.ac.id/journal/index.php/es/article/download/2072/1817' },
+      ],
+    },
+  ],
+
+  // ── Pantanos de Sumatra (277) ──────────────────────────────────────────────
+  // Rantau Baru (Pangkalan Kerinci, Pelalawan), 0,2880/101,8020: da 277.
+  pantanos_sumatra: [
+    {
+      practica: 'El remate anual de los pesqueros de Rantau Baru, con lugar para las viudas',
+      periodo: 'Regla del comité adat de la aldea, vigente durante el trabajo de campo de enero de 2020 a octubre de 2021',
+      tipo: 'recoleccion',
+      vigencia: 'en_uso',
+      detalle:
+        'El capítulo registra que en Rantau Baru, sobre el río Kampar, el comité de derecho consuetudinario —adat— remata cada año ciertos pesqueros de la aldea. La misma regla deja a las pescadoras, sobre todo a las viudas, pescar en todos los pesqueros, y una norma no escrita prohíbe los métodos y artes que dañan el ambiente. Se pesca con trampas, redes de enmalle, espineles cortos, caña, redes de levante y atarrayas, y las capturas cambian con la estación. Para quien diseña sobre un río compartido, el acceso se puede repartir por lugar y por año, y la misma regla que asigna puede reservar un derecho para quien no puede pujar.',
+      fuentes: [
+        { label: 'Springer, Local Governance of Peatland Restoration in Riau (2023, acceso abierto) — Fisheries of the Rantau Baru and Kampar Rivers, Sumatra, Indonesia', url: 'https://link.springer.com/chapter/10.1007/978-981-99-0902-5_5' },
       ],
     },
   ],

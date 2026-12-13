@@ -45,7 +45,9 @@ describe('los polígonos de la repesca', () => {
     expect(fichaDeEcorregion(271)).toBe('ghats_sur_montano');
     expect(fichaDeEcorregion(270)).toBe('ghats_sur_deciduo');
     expect(practicasDeFicha('ghats_sur_montano')).toHaveLength(2);
-    expect(PRACTICAS_POR_FICHA['ghats_sur_deciduo']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('ghats_sur_deciduo')).toHaveLength(1);
   });
 
   it('el pinar de Kerinci es el filo oeste del valle, y las laderas del volcán no', () => {
@@ -124,8 +126,10 @@ describe('las fuentes y los totales de la repesca', () => {
     // matorral interior. El total de entradas no se mueve.
     const fichas = Object.keys(PRACTICAS_POR_FICHA);
     const total = fichas.reduce((n, id) => n + practicasDeFicha(id).length, 0);
-    expect(fichas).toHaveLength(228);
-    expect(total).toBe(460);
+    // El 13/12/2026 el cierre de Indomalaya sumó doce entradas sobre doce
+    // fichas que estaban en cero: 472 sobre 240.
+    expect(fichas).toHaveLength(240);
+    expect(total).toBe(472);
     // Y la ficha de contexto ve lo mismo que el catálogo, que es lo que se imprime.
     for (const id of IDS) {
       expect(fichaPorId(id)?.practicas, id).toHaveLength(practicasDeFicha(id).length);
@@ -139,9 +143,9 @@ describe('las fuentes y los totales de la repesca', () => {
       'pantanos_sumatra', 'pantanos_tonle_sap', 'pinar_sumatra', 'sri_lanka_montano',
     ];
     expect(ids).toHaveLength(11);
-    for (const id of ids) {
-      expect(PRACTICAS_POR_FICHA[id], id).toBeUndefined();
-    }
+    // El 13/12/2026 el cierre de Indomalaya abrió nueve de estas once. Siguen en
+    // cero las dos que no tienen ni coordenada ni fuente que aguante.
+    expect(ids.filter((id) => !PRACTICAS_POR_FICHA[id])).toEqual(['chao_phraya_deciduo', 'pinar_sumatra']);
   });
 
   it('el devrai lleva dos fuentes porque la del editor está cerrada por el camino', () => {
