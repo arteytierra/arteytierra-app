@@ -130,12 +130,11 @@ describe('las terrazas de Ifugao, que están en dos ecorregiones', () => {
 
   it('NO están en luzon_montano, que es la Sierra Madre y Zambales', () => {
     // El ECO_ID 240 existe y tiene ficha, pero no contiene ni un conjunto
-    // inscrito: RESOLVE lo confirma en Palanan y en el monte Tapulao. Esta ficha
-    // sigue sin prácticas y el pendiente es relevar la Sierra Madre, no mudar
-    // Ifugao.
+    // inscrito: RESOLVE lo confirma en Palanan y en el monte Tapulao. El
+    // pendiente era relevar la Sierra Madre y Zambales, no mudar Ifugao: el
+    // 13/12/2026 la ficha abrió con el gasak aeta de Botolan, en Zambales.
     expect(fichaDeEcorregion(240)).toBe('luzon_montano');
-    expect(practicasDeFicha('luzon_montano')).toEqual([]);
-    expect(PRACTICAS_POR_FICHA['luzon_montano']).toBeUndefined();
+    expect(practicasDeFicha('luzon_montano').some((p) => /Ifugao|Hungduan|Mayoyao/.test(p.detalle))).toBe(false);
   });
 
   it('la altura va escrita, porque contradice el resumen de luzon_bajo', () => {
@@ -212,7 +211,9 @@ describe('la capa llega a la ficha', () => {
     }
   });
 
-  it('y a luzon_montano no le estrena un campo vacío', () => {
-    expect(fichaPorId('luzon_montano')?.practicas).toBeUndefined();
+  it('y a una ficha sin prácticas no le estrena un campo vacío', () => {
+    // Era luzon_montano hasta el 13/12/2026, cuando le entró el gasak aeta.
+    // `pinar_sumatra` sigue sin ninguna.
+    expect(fichaPorId('pinar_sumatra')?.practicas).toBeUndefined();
   });
 });

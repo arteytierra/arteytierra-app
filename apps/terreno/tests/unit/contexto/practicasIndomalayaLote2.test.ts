@@ -42,7 +42,9 @@ describe('las mudanzas del lote: el ECO_ID manda sobre el nombre', () => {
     expect(kandy).toBeTruthy();
     expect(kandy.detalle).toMatch(/400 y 650 m/);
     expect(kandy.detalle).not.toMatch(/1\.050/);
-    expect(PRACTICAS_POR_FICHA['sri_lanka_montano']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('sri_lanka_montano')).toHaveLength(1);
   });
 
   it('el proyecto entre Chai Nat y Sing Buri es planicie inundable, no bosque deciduo', () => {
@@ -199,7 +201,9 @@ describe('las fuentes de este lote', () => {
     // Camboya), el pastoreo Toda (la URL era el índice de la revista, no el
     // trabajo) y el arroz de Wayanad (NOPR no servía). Sólo el Tonle Sap sigue sin
     // entrada.
-    expect(PRACTICAS_POR_FICHA['pantanos_tonle_sap']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('pantanos_tonle_sap')).toHaveLength(1);
     // Las dos de los Ghats del norte entraron el 11/11/2026 con la repesca, y
     // ninguna con la fuente que este lote había intentado: el devrai de Kolavade
     // reemplaza al soppinabetta en el 254, y el riego de Paud al pastoreo Toda en
