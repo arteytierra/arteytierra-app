@@ -53,6 +53,16 @@ Cada uno tiene una **meta de conversación** clara:
 - **Postulación:** formulario en /cursos/voluntariado → lectura → entrevista por videollamada antes de confirmar.
 - La fuente de estos datos es `CONVOCATORIA_VOLUNTARIADO` en `apps/web/lib/courses/data.ts`.
 
+### 4.4 Formación Integral en Construcción Natural (FICN) → **edición 2026 TERMINADA: no ofrecer**
+- La edición sep–nov 2026 ya pasó. Si preguntan: próximas fechas a confirmar, no inventar. Los datos de abajo quedan como referencia de la última edición.
+- **Fechas:** **21 sep – 30 nov 2026** (~10 semanas). La web dice lo mismo desde el 21/11/2026.
+- **Precio:** **$2.000.000 ARS / USD 1330**, todo incluido (hospedaje hab. compartida en Tay Pichín + alimentación). **Seña 50%.**
+- **Cupos:** 3 regulares **+ 2 vacantes para personas con experiencia al 50%** (**$1.000.000 ARS / USD 665**). *(⚠️ confirmar si el total es 3+2=5 o hay tope.)*
+- **Incluye:** certificado, Manual Diseño Simbiótico (PDF), acceso al curso grabado «Mi Tierra Mi Casa», asesorías de diseño cada 3 semanas, círculos de proceso mensuales, focalizador personal.
+- **Equipo (se puede nombrar):** Jonatan Palma + cuadrilla Julián Denaday, Valentín Nonino + voluntarios de Inmersión Viva.
+- **Inscripción:** formulario + WhatsApp (sin carrito). Reserva con seña 50%.
+- **Flujo del bot:** presentar (fechas nuevas, precio, las 2 vacantes con experiencia al 50%) → responder dudas → llevar a la inscripción (formulario + WhatsApp) y explicar la seña. ⚠️ NO nombrar al cliente privado ni ubicar la obra.
+
 ---
 
 ## 5. Otros cursos (respondés si preguntan)
