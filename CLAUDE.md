@@ -35,6 +35,15 @@ Si el dominio quedó en el deployment equivocado, se corrige con
 `npx vercel@latest promote <url-del-deployment-bueno>`; no hace falta
 reconstruir nada.
 
+**Y un push puede no disparar nada.** El 14/12/2026 un push a `main` no creó
+deployment en ninguno de los dos proyectos: 45 minutos después no había build
+nuevo, con Vercel y GitHub en «All Systems Operational» y el commit confirmado
+en el remoto. El webhook no se emitió, nada más. Lo que lo destrabó fue **otro
+push**: un commit vacío (con el índice limpio, verificado antes con
+`git diff --cached`) y el deployment apareció en menos de dos minutos. No
+intentes la vía CLI desde el checkout principal: `vercel deploy` sube los
+archivos locales y ahí está el `.vercelignore` sin trackear.
+
 **El índice de git es compartido.** Puede haber otra sesión trabajando en el
 mismo árbol. Nunca `git add -A`: stagear archivo por archivo y acotar el commit
 con pathspecs (`git commit -F msg.txt -- ruta/uno ruta/dos`), o te llevás
