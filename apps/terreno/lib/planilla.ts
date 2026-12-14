@@ -105,7 +105,12 @@
  * (métrico) y cap. 5 «Preparation of Engineering Plans»; AH-590 (NRCS, 1997);
  * CPS 378 «Pond»; Construction Specification «Earthfill».
  */
-import { textoDeAviso } from './aviso';
+import type { Aviso } from './aviso';
+// El CSV es la única función de este archivo que recibe un traductor, y es
+// por lo mismo que `ordenVisible`: no calcula nada, arma una hoja para que
+// alguien la lea. El motor sigue siendo puro; el borde le pasa el idioma.
+import { traducirAviso, traducirParrafo } from './textos';
+import type { Traductor } from '@arteytierra/i18n/catalogo';
 import { distanciaMetros } from './dibujos';
 import { PIE_M }           from './represaDiseno';
 import { incertidumbreDeCota, redondearGUM } from './modeloDeclarado';
@@ -241,6 +246,152 @@ export function corteOrelleno(varilla_m: number, lecturaEnEstacion_m: number): n
   return varilla_m - lecturaEnEstacion_m;
 }
 
+// ─── 3.5 · Las oraciones de la planilla ─────────────────────────
+
+/**
+ * Las oraciones que las cuatro planillas escriben, con sus marcas.
+ *
+ * Un motor no termina la oración: declara la plantilla y la pantalla la cierra
+ * con `traducirAviso`. Ver `lib/aviso.ts`. Hasta la 2d-38 este archivo las
+ * escribía armadas, con los números adentro, y el único renderizador que las
+ * imprime —`PlanillaBloque`— lo usan tres paneles que ya estaban declarados
+ * traducidos: la planilla salía en castellano adentro de una pantalla
+ * portuguesa y nada lo acusaba, porque el guardia mira el JSX de la pantalla
+ * y no lo que el motor le pasa.
+ *
+ * Las citas de las especificaciones van adentro de la oración, en inglés y
+ * entre comillas, y así quedan: una cita traducida deja de poder buscarse, que
+ * es para lo único que está.
+ */
+export const PLANTILLAS_PLANILLA = {
+  // ── Las notas de campo, que son las mismas para cualquier obra ──
+  nota_izquierda_derecha: 'Izquierda y derecha se leen caminando en el sentido en que CRECE la progresiva, no mirando aguas abajo: es la convención explícita de TR-62 para secciones, estacas de talud y notas, y es distinta de la que se usa para las márgenes de un arroyo.',
+  nota_varilla_de_rasante: 'Para sacar el corte o el relleno no hace falta convertir ninguna lectura a cota. Se cala el nivel donde convenga, se lee la mira sobre el mojón de referencia, y la varilla de rasante de cada estación es esa lectura menos la columna «altura sobre el mojón». Después, varilla menos lectura en la estación: si da positivo es corte, si da negativo es relleno (TR-62).',
+  nota_cota_terminada: 'Toda estaca de construcción se marca con la cota terminada: «All construction stakes should be set and marked to show finish elevation» (TR-62).',
+  nota_antes_de_la_maquina: 'El replanteo va antes de que entre la máquina, no en paralelo: «Each job must be adequately and clearly staked before construction is started» (AH-590).',
+  nota_notas_apretadas: 'Las anotaciones apretadas producen errores. TR-62 lo dice así: «Crowded notes are difficult to read and can cause errors». Si la planilla no alcanza, se sigue en otra hoja con el número de página.',
+  nota_humedad_del_relleno: 'La humedad del relleno se controla con la mano y no hace falta laboratorio: la especificación de terraplén dice que, bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Si está muy seco se moja por aspersión; si está muy mojado se espera a que seque. Las dos salidas no son simétricas, y eso decide el calendario de la obra (ver `etapas.ts`).',
+
+  // ── El armado genérico ──
+  intervalo_recortado: 'Se pidieron estacas cada {pedido} m y la planilla las puso cada {puesto} m: AH-590 fija el intervalo en 100 pies o menos, y es un máximo, no una sugerencia.',
+  sin_exactitud_que_implica: 'Sin ese número no se puede comparar el dato con la precisión que pide la norma, así que las cotas de terreno van como referencia de gabinete y se llenan en el campo.',
+  manda_el_dato: 'La norma de campo pide anotar esta cota al {pedida} cm y el modelo de elevación la trae con {disponible} cm de incertidumbre punto a punto: {razon} veces más gruesa. Las progresivas, los mojones y la rasante de diseño son geometría y valen; la columna de cota de terreno se llena con el nivel.',
+  manda_la_norma: 'El modelo de elevación trae la cota con {disponible} cm de incertidumbre punto a punto, por debajo de los {pedida} cm que pide la norma: acá manda la norma y la cota se imprime con su precisión.',
+  no_es_un_relevamiento: 'Esta planilla NO es un relevamiento: es la lista de dónde ir a medir. La cota de terreno que trae el modelo de elevación es {razon} veces más gruesa que la precisión con la que la norma pide anotarla.',
+  mojon_en_progresiva: '{mojon} en {progresiva}',
+  fin_del_eje: 'Fin del eje',
+  quiebre_del_terreno: 'Quiebre del terreno: {desvio} cm respecto de la recta entre estaciones',
+  sin_rasante_de_diseno: 'Sin rasante de diseño la planilla sale con las progresivas y los mojones y sin corte ni relleno: es la planilla del relevamiento, no la del replanteo.',
+  sin_cotas_de_terreno: 'El eje llegó sin cotas de terreno, así que la columna va vacía para llenar en el campo.',
+
+  // ── El cierre perimetral ──
+  practica_cierre: 'Cierre perimetral',
+  esquina_arriostrada: 'Mojón {n} — conjunto de esquina arriostrado',
+  cierre_postes_maximo: 'Los postes van cada {sep} m como MÁXIMO, no exactamente: la especificación de alambrados dice «spacing may need to be narrower depending on terrain and pressure from livestock». En un quiebre de pendiente el poste va en el quiebre.',
+  cierre_claro_partido: 'La separación de postes de este cierre ({sep} m) supera el tope de replanteo de 30,48 m, así que cada claro se partió en {estaciones} estaciones de {intervalo} m: el poste va cada {estaciones} renglones y las intermedias son para controlar la línea. Un poste sostiene el alambre y una estaca controla la traza: son dos topes publicados que miden cosas distintas.',
+  cierre_esquinas_arriostradas: 'Cada mojón del polígono es un conjunto de esquina arriostrado y no un poste de línea: la especificación define las esquinas como «braces located where there are changes in fence direction due to slope and alignment changes», y aclara que si un arriostramiento falla se pierde la tensión de todo el hilo.',
+
+  // ── El corrimiento horizontal de una traza de nivel ──
+  corrimiento_sin_pendiente: 'Sin pendiente del terreno no se puede decir cuánto se corre una traza de nivel, y no porque falte el dato: sobre un plano horizontal una curva de nivel no tiene posición definida. Es el caso en el que el plano no sirve para ubicar nada a una cota y lo que ubica es el nivel.',
+  corrimiento_lectura: 'Con {u} cm de incertidumbre vertical punto a punto y una pendiente del {pendiente} %, una curva de nivel leída de este modelo puede estar hasta {corrimiento} m corrida ladera arriba o ladera abajo respecto de donde la imprime el plano. No es un error del dibujo: es la pendiente convirtiendo el error vertical del modelo en error horizontal. El plano dice por dónde pasa la curva; el nivel dice dónde.',
+
+  // ── El muro de la represa ──
+  practica_muro: 'Muro de represa — eje del coronamiento',
+  vertedero_en_el_arranque: 'Eje del vertedero principal — estribo {estribo} · arranque del eje del muro',
+  vertedero_en_el_fin: 'Eje del vertedero principal — estribo {estribo} · fin del eje del muro',
+  relleno_por_estacion: 'columna Δ menos la lectura de mira en esa estación, las dos respecto del mismo mojón',
+  relleno_por_estacion_con_sobrealto: 'columna Δ menos la lectura de mira en esa estación, las dos respecto del mismo mojón; el Δ ya trae el sobrealto por asentamiento de {sobrealto} m',
+  sin_cota_de_coronamiento: 'sin cota de coronamiento no se puede imprimir',
+  corona_proyecto_contra_construida: '{diseno} m de proyecto · se construye a {construida} m',
+  taludes_arriba_y_abajo: '{interno}:1 aguas arriba · {externo}:1 aguas abajo',
+  cresta_sin_mojon: 'cota {cota} m — falta la cota del mojón M1 para darla relativa',
+  zanja_de_anclaje: '{prof} m de profundidad por {fondo} m de fondo',
+  preparacion_del_sitio: 'se retiran pasto, piedras y suelo vegetal de toda la huella del terraplén, y el suelo vegetal se acopia en el sitio para devolverlo después sobre el talud externo (AH-590)',
+  nota_corona_construida: 'La corona se replantea a la cota CONSTRUIDA, que es más alta que la de proyecto: el terraplén asienta. TR-62 lo pone en la primera línea de lo que se entrega —«design height plus allowance for settlement»— y AH-590 aplica el mismo sobrealto al cómputo del volumen.',
+  nota_solo_el_coronamiento: 'Esta planilla trae el eje del coronamiento y nada más. Las estacas de talud —el pie del terraplén de cada lado— salen de la sección y no de la progresiva: TR-62 las enumera aparte («slope (toe of slope or edge of cut) and offset reference stakes»), y su posición depende del talud y de la altura de esa estación.',
+  nota_progresiva_del_vertedero: 'La progresiva del eje del vertedero va marcada en el terreno antes de mover tierra: CPS 378 pide «show stations of intersections of principal and auxiliary spillway centerlines» y «establish stationing ground control» en el mismo renglón.',
+  muro_sin_cota_de_corona: 'Sin cota de coronamiento no hay altura de relleno por estación, que es el primer renglón de lo que la norma pide entregar. Elegí el lado del muro y el nivel de agua para que el cálculo la devuelva.',
+  muro_largo_distinto: 'El muro se dimensionó con {dimensionado} m de coronamiento y el eje dibujado mide {dibujado} m. Esta planilla replantea el eje dibujado, que es el que existe en el terreno: si el largo de proyecto es el otro, el volumen y el replanteo están hablando de dos muros distintos.',
+  muro_sin_perfil: 'Sin perfil del terreno bajo el eje la planilla sale con las progresivas y los mojones, y la altura de relleno queda sin número: la altura de cada estación es la corona menos el terreno, y el terreno falta.',
+
+  // ── El swale ──
+  practica_swale: 'Swale en la cota {cota} m',
+  practica_swale_con_largo: 'Swale en la cota {cota} m · {largo} m',
+  fondo_a_nivel: '−{prof} m, igual en toda la traza (zanja a nivel)',
+  pendiente_admitida_cero: '0 %. El redondeo de la anotación ya puede meter {estructura} % entre estacas; con la precisión de movimiento de suelo serían {tierra} %.',
+  nota_zanja_a_nivel: 'La zanja va A NIVEL en toda su traza, y eso es lo que se controla: la altura sobre el mojón es la misma en todas las estaciones. Si una estación da distinto, lo que está corrido es la traza, no la profundidad.',
+  nota_nivel_de_manguera: 'El nivel de manguera alcanza y es lo que conviene: toda la planilla se lee contra el mojón de referencia, así que no hace falta ninguna cota absoluta ni ningún instrumento calado.',
+  nota_cruces_se_anotan: 'Si la traza cruza un camino, una alcantarilla, un alambrado o una zanja existente, esa progresiva se mide y se anota aunque no caiga en una estación: «Stations should always be measured and recorded at all important points along the profile line» (EFH cap. 1).',
+  swale_sin_profundidad: 'Sin profundidad de proyecto la planilla sale con las progresivas y los mojones y sin cota de fondo: dimensioná la sección para que la zanja tenga rasante.',
+  swale_cotas_de_la_curva: 'Las cotas de esta planilla son la cota de la curva de nivel sobre la que se trazó el swale ({cota} m), no una medición: por construcción el eje entero está a una sola cota. Los quiebres del terreno no pueden aparecer acá, los va a encontrar el que camine la traza con el nivel.',
+  swale_la_traza_dice_por_donde: 'Para esta zanja: la traza dice por dónde va, y el nivel dice dónde.',
+  swale_la_ubica_el_nivel: 'Para esta zanja: la ubica el nivel, no el plano.',
+
+  // ── La directriz del patrón keyline ──
+  practica_directriz: 'Directriz del patrón keyline',
+  lineas_paralelas_a_la_directriz: '{esp} m, paralelas a esta directriz',
+  deriva_a_lo_largo: '{deriva} % a lo largo de la línea',
+  giro_con_vertices_cerrados: '{giro}° · {cerrados} vértice(s) de la directriz lo pasan y hay que redondearlos en el terreno',
+  giro_sin_vertices_cerrados: '{giro}° · ningún vértice de la directriz lo pasa',
+  directriz_sin_rasante: 'Esta planilla no lleva cota de diseño y no le falta nada: un surco del patrón sigue el terreno con la deriva que el método busca, así que no hay rasante que replantear. Lo que se replantea es la traza, y de la directriz salen todas las demás líneas por paralelismo.',
+  directriz_vertices_cerrados: '{cerrados} vértice(s) de la directriz piden un giro mayor a {giro}°, que es más de lo que la mayoría de los tractores puede trazar. En el terreno hay que redondearlos, y redondear un vértice cambia la pendiente de las líneas que salen de él: conviene revisar el patrón antes de marcar la directriz, no después.',
+  nota_solo_la_directriz: 'La directriz es la única línea que se replantea. Las demás salen de ella por paralelismo con el ancho del implemento, y por eso un error en la directriz se copia en todo el lote: vale la pena medirla dos veces.',
+  nota_marcas_que_sobreviven: 'Las progresivas de esta planilla se marcan con algo que sobreviva a la labor —estaca, mojón a ras de suelo o par de referencias fuera del lote—, porque la directriz se vuelve a usar cada temporada.',
+} as const;
+
+/**
+ * Los rótulos de la lista de entrega.
+ *
+ * No son oraciones: son nombres de dos o tres palabras, sin ningún dato
+ * adentro, y por eso van como rótulos y se traducen en el borde con `t()`.
+ * El **valor** de cada renglón sí es un aviso, porque lleva el número.
+ */
+export const ROTULO_ENTREGA = {
+  altura_de_relleno:  'Altura de relleno en cada estación',
+  corona_de_proyecto: 'Corona de proyecto contra corona construida',
+  ancho_de_corona:    'Ancho de coronamiento',
+  taludes:            'Taludes (H:1V)',
+  cresta_vs_mojon:    'Cresta del vertedero respecto del mojón M1',
+  cresta_del_vertedero: 'Cresta del vertedero',
+  zanja_de_anclaje:   'Zanja de anclaje, bajo todo el eje',
+  preparacion:        'Preparación del sitio',
+  fondo_de_la_zanja:  'Fondo de la zanja respecto del mojón',
+  ancho_de_fondo:     'Ancho de fondo',
+  talud_de_paredes:   'Talud de las paredes (H:1V)',
+  ancho_de_boca:      'Ancho de boca',
+  pendiente_admitida: 'Pendiente admitida a lo largo de la zanja',
+  separacion_lineas:  'Separación entre líneas',
+  franja_de_maniobra: 'Franja de maniobra libre en el borde',
+  orientacion:        'Orientación general de la directriz',
+  deriva_media:       'Deriva media del surco',
+  giro_maximo:        'Giro máximo en un vértice',
+} as const;
+
+/**
+ * Un valor de la lista de entrega que es puro número con su unidad.
+ *
+ * No lleva plantilla propia porque no hay nada que traducir: «3.00 m» es un
+ * número y un símbolo del SI. La marca sola alcanza como plantilla, y así el
+ * valor no entra al catálogo como si fuera una oración —que es la misma regla
+ * de la 2d-37: la unidad va en `datos`, nunca en una clave—.
+ */
+const medida = (valor: string): Aviso => ({ clave: '{valor}', datos: { valor } });
+
+/**
+ * Una oración de este motor: la plantilla y sus valores.
+ *
+ * Todo lo que la planilla imprime pasa por acá, y eso es lo que hace que el
+ * test de idioma pueda recorrer las ramas y exigir que cada marca tenga valor.
+ */
+function decir(
+  clave: string, datos?: Readonly<Record<string, string | number>>,
+): Aviso {
+  return datos ? { clave, datos } : { clave };
+}
+
+/** Para el guardia de textos y para el test de idioma de este motor. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(PLANTILLAS_PLANILLA);
+
 // ─── 4 · Tipos de la planilla ─────────────────────────────────────────────────
 
 /**
@@ -288,7 +439,8 @@ export type Lado = 'izq' | 'der' | 'eje';
 export interface MojonReferencia {
   id:           string;
   progresiva_m: number;
-  rotulo:       string;
+  /** «M3 en 2+00»: la palabra del medio es de idioma y por eso es un aviso. */
+  rotulo:       Aviso;
   /** Cota del terreno en el mojón, si el modelo de elevación la dio. */
   cota_m:       number | null;
 }
@@ -299,7 +451,7 @@ export interface RenglonPlanilla {
   rotulo:       string;
   tipo:         TipoDeRenglon;
   /** Qué hay en esa progresiva, cuando no es una estación más. */
-  nota:         string | null;
+  nota:         Aviso | null;
   lat:          number;
   lng:          number;
   /** Cota del terreno según el modelo de elevación. Orientativa: ver `precision`. */
@@ -325,7 +477,16 @@ export interface PrecisionDeclarada {
   gobierna:     'el dato' | 'la norma';
   /** Decimales con los que tiene sentido imprimir una cota de terreno. */
   decimales:    number;
-  motivo:       string;
+  /**
+   * Por qué manda uno u otro, como párrafo.
+   *
+   * Son dos oraciones enteras cuando no hay exactitud publicada —la del
+   * modelo declarado y la de esta planilla— y una sola en los otros dos
+   * casos. Van como párrafo y no pegadas con un `${}` porque la segunda
+   * mitad tiene palabras propias: dos pedazos traducidos no se pegan con una
+   * interpolación, se unen con `UNION_DE_ORACIONES`.
+   */
+  motivo:       readonly Aviso[];
 }
 
 /**
@@ -339,12 +500,13 @@ export interface PrecisionDeclarada {
  * Sin eso la planilla dice dónde ir pero no qué construir.
  */
 export interface ItemDeEntrega {
+  /** Un rótulo de `ROTULO_ENTREGA`: se traduce en el borde con `t()`. */
   que:   string;
-  valor: string;
+  valor: Aviso;
 }
 
 export interface Planilla {
-  practica:   string;
+  practica:   Aviso;
   proposito:  Proposito;
   propositoTexto: string;
   fecha:      string;
@@ -360,9 +522,11 @@ export interface Planilla {
   /** Lo que se entrega además de la tabla. Vacío cuando la obra no lo define. */
   entrega:    ItemDeEntrega[];
   /** Instrucciones de campo, todas con fuente. */
-  notas:      string[];
+  notas:      Aviso[];
+  /** Las citas de las especificaciones. No se traducen: ver `lib/aviso.ts`. */
   fuentes:    string[];
-  advertencias: string[];
+  /** Cada advertencia es un párrafo de oraciones enteras. */
+  advertencias: Aviso[][];
 }
 
 // ─── 5 · Geometría del eje ────────────────────────────────────────────────────
@@ -450,7 +614,7 @@ function quiebresSignificativos(
 
 export interface EntradaPlanilla {
   /** Qué se replantea. TR-62 lo pide en el encabezado: «Practice or construction item». */
-  practica:   string;
+  practica:   Aviso;
   proposito?: Proposito;
   eje:        readonly PuntoEje[];
   /** Intervalo entre estacas. Si supera el máximo publicado se recorta y se avisa. */
@@ -458,7 +622,7 @@ export interface EntradaPlanilla {
   diseno?:    DisenoDeRasante | null;
   obra?:      ClaseDeObra;
   /** Cruces conocidos con otros elementos del predio, en progresiva. */
-  cruces?:    ReadonlyArray<{ progresiva_m: number; que: string }>;
+  cruces?:    ReadonlyArray<{ progresiva_m: number; que: Aviso }>;
   /** Para declarar la precisión disponible contra la que pide la norma. */
   fuenteRelieve?: FuenteRelieve | null;
   /**
@@ -478,19 +642,15 @@ export interface EntradaPlanilla {
  * que las especificaciones escriben para el que está parado en el terreno, y sin
  * ellas la tabla de progresivas no se puede usar.
  */
-function notasDeCampo(obra: ClaseDeObra): string[] {
+function notasDeCampo(obra: ClaseDeObra): Aviso[] {
   const notas = [
-    'Izquierda y derecha se leen caminando en el sentido en que CRECE la progresiva, no mirando aguas abajo: es la convención explícita de TR-62 para secciones, estacas de talud y notas, y es distinta de la que se usa para las márgenes de un arroyo.',
-    'Para sacar el corte o el relleno no hace falta convertir ninguna lectura a cota. Se cala el nivel donde convenga, se lee la mira sobre el mojón de referencia, y la varilla de rasante de cada estación es esa lectura menos la columna «altura sobre el mojón». Después, varilla menos lectura en la estación: si da positivo es corte, si da negativo es relleno (TR-62).',
-    'Toda estaca de construcción se marca con la cota terminada: «All construction stakes should be set and marked to show finish elevation» (TR-62).',
-    'El replanteo va antes de que entre la máquina, no en paralelo: «Each job must be adequately and clearly staked before construction is started» (AH-590).',
-    'Las anotaciones apretadas producen errores. TR-62 lo dice así: «Crowded notes are difficult to read and can cause errors». Si la planilla no alcanza, se sigue en otra hoja con el número de página.',
+    decir(PLANTILLAS_PLANILLA.nota_izquierda_derecha),
+    decir(PLANTILLAS_PLANILLA.nota_varilla_de_rasante),
+    decir(PLANTILLAS_PLANILLA.nota_cota_terminada),
+    decir(PLANTILLAS_PLANILLA.nota_antes_de_la_maquina),
+    decir(PLANTILLAS_PLANILLA.nota_notas_apretadas),
   ];
-  if (obra === 'tierra') {
-    notas.push(
-      'La humedad del relleno se controla con la mano y no hace falta laboratorio: la especificación de terraplén dice que, bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Si está muy seco se moja por aspersión; si está muy mojado se espera a que seque. Las dos salidas no son simétricas, y eso decide el calendario de la obra (ver `etapas.ts`).',
-    );
-  }
+  if (obra === 'tierra') notas.push(decir(PLANTILLAS_PLANILLA.nota_humedad_del_relleno));
   return notas;
 }
 
@@ -513,12 +673,12 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
 
   const obra      = e.obra ?? 'tierra';
   const proposito = e.proposito ?? 'replanteo';
-  const advertencias: string[] = [];
+  const advertencias: Aviso[][] = [];
 
   if (intervaloPedido != null && intervaloPedido > INTERVALO_ESTACA_MAX_M) {
-    advertencias.push(
-      `Se pidieron estacas cada ${intervaloPedido.toFixed(0)} m y la planilla las puso cada ${intervalo.toFixed(2)} m: AH-590 fija el intervalo en 100 pies o menos, y es un máximo, no una sugerencia.`,
-    );
+    advertencias.push([decir(PLANTILLAS_PLANILLA.intervalo_recortado, {
+      pedido: intervaloPedido.toFixed(0), puesto: intervalo.toFixed(2),
+    })]);
   }
 
   // ── Precisión: la que pide la norma contra la que trae el dato ──
@@ -535,20 +695,31 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
     razon,
     gobierna: razon != null && razon > 1 ? 'el dato' : 'la norma',
     decimales,
+    // Cuando no hay exactitud publicada el motivo son DOS oraciones: la del
+    // modelo declarado, que dice por qué no la hay, y la de esta planilla,
+    // que dice qué implica. Van como párrafo y no pegadas con un `${}`: la
+    // segunda mitad tiene palabras propias, así que no puede ser un rótulo.
     motivo: disponible == null
-      // `motivo` es un aviso desde la 2d-37 y esta planilla todavía habla
-      // un solo idioma: `textoDeAviso` da su castellano, que es lo que
-      // imprimía antes, letra por letra. Cuando le toque la rebanada, las
-      // dos mitades se pegan con una plantilla y no con un `${}`.
-      ? `${inc.motivo ? textoDeAviso(inc.motivo) : 'No hay exactitud vertical publicada para esta fuente de relieve.'} Sin ese número no se puede comparar el dato con la precisión que pide la norma, así que las cotas de terreno van como referencia de gabinete y se llenan en el campo.`
+      // El primer renglón lo pone `incertidumbreDeCota`, que hoy siempre
+      // devuelve uno cuando no hay exactitud relativa. Va con un spread y no
+      // con un `??` y una oración de repuesto: la de repuesto no la
+      // alcanzaba ninguna rama, y una plantilla que nadie alcanza es una
+      // oración que nadie va a corregir.
+      ? [...(inc.motivo ? [inc.motivo] : []),
+         decir(PLANTILLAS_PLANILLA.sin_exactitud_que_implica)]
       : razon != null && razon > 1
-        ? `La norma de campo pide anotar esta cota al ${(pedida * 100).toFixed(1)} cm y el modelo de elevación la trae con ${(disponible * 100).toFixed(0)} cm de incertidumbre punto a punto: ${razon.toFixed(0)} veces más gruesa. Las progresivas, los mojones y la rasante de diseño son geometría y valen; la columna de cota de terreno se llena con el nivel.`
-        : `El modelo de elevación trae la cota con ${(disponible * 100).toFixed(1)} cm de incertidumbre punto a punto, por debajo de los ${(pedida * 100).toFixed(1)} cm que pide la norma: acá manda la norma y la cota se imprime con su precisión.`,
+        ? [decir(PLANTILLAS_PLANILLA.manda_el_dato, {
+            pedida:     (pedida * 100).toFixed(1),
+            disponible: (disponible * 100).toFixed(0),
+            razon:      razon.toFixed(0),
+          })]
+        : [decir(PLANTILLAS_PLANILLA.manda_la_norma, {
+            disponible: (disponible * 100).toFixed(1),
+            pedida:     (pedida * 100).toFixed(1),
+          })],
   };
   if (razon != null && razon > 1) {
-    advertencias.push(
-      `Esta planilla NO es un relevamiento: es la lista de dónde ir a medir. La cota de terreno que trae el modelo de elevación es ${razon.toFixed(0)} veces más gruesa que la precisión con la que la norma pide anotarla.`,
-    );
+    advertencias.push([decir(PLANTILLAS_PLANILLA.no_es_un_relevamiento, { razon: razon.toFixed(0) })]);
   }
 
   // ── Estaciones ──
@@ -563,7 +734,9 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
     mojones.push({
       id: `M${n}`,
       progresiva_m: Math.min(s, med.largo_m),
-      rotulo: `M${n} en ${progresivaTexto(Math.min(s, med.largo_m))}`,
+      rotulo: decir(PLANTILLAS_PLANILLA.mojon_en_progresiva, {
+        mojon: `M${n}`, progresiva: progresivaTexto(Math.min(s, med.largo_m)),
+      }),
       cota_m: p.cota_m,
     });
   }
@@ -578,11 +751,11 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
     e.diseno ? e.diseno.cota_inicial_m + (e.diseno.pendiente_pct / 100) * s : null;
 
   // ── Renglones: estaciones, quiebres, vértices singulares y cruces ──
-  type Crudo = { s: number; tipo: TipoDeRenglon; nota: string | null };
+  type Crudo = { s: number; tipo: TipoDeRenglon; nota: Aviso | null };
   const crudos: Crudo[] = estaciones.map((s, i) => ({
     s,
     tipo: i === estaciones.length - 1 ? 'fin' : 'estacion',
-    nota: i === estaciones.length - 1 ? 'Fin del eje' : null,
+    nota: i === estaciones.length - 1 ? decir(PLANTILLAS_PLANILLA.fin_del_eje) : null,
   }));
 
   const umbral = pedida;
@@ -590,7 +763,9 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
     crudos.push({
       s: q.progresiva_m,
       tipo: 'quiebre',
-      nota: `Quiebre del terreno: ${q.desvio_m > 0 ? '+' : ''}${(q.desvio_m * 100).toFixed(0)} cm respecto de la recta entre estaciones`,
+      nota: decir(PLANTILLAS_PLANILLA.quiebre_del_terreno, {
+        desvio: `${q.desvio_m > 0 ? '+' : ''}${(q.desvio_m * 100).toFixed(0)}`,
+      }),
     });
   }
   for (const c of e.cruces ?? []) {
@@ -633,12 +808,10 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
     });
 
   if (!e.diseno) {
-    advertencias.push(
-      'Sin rasante de diseño la planilla sale con las progresivas y los mojones y sin corte ni relleno: es la planilla del relevamiento, no la del replanteo.',
-    );
+    advertencias.push([decir(PLANTILLAS_PLANILLA.sin_rasante_de_diseno)]);
   }
   if (renglones.every(r => r.cota_terreno_m == null)) {
-    advertencias.push('El eje llegó sin cotas de terreno, así que la columna va vacía para llenar en el campo.');
+    advertencias.push([decir(PLANTILLAS_PLANILLA.sin_cotas_de_terreno)]);
   }
 
   return {
@@ -659,6 +832,19 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
     fuentes: [FUENTE_TR62, FUENTE_EFH1, FUENTE_AH590_REPLANTEO, FUENTE_CPS378, FUENTE_CS_TERRAPLEN],
     advertencias,
   };
+}
+
+/**
+ * Saca la advertencia de «sin rasante de diseño».
+ *
+ * Las tres obras que sí tienen rasante —o que no la necesitan— la descartan,
+ * y hasta la 2d-38 lo hacían comparando el principio de la oración en
+ * castellano: un filtro por prefijo que en portugués no encuentra nada y deja
+ * la advertencia puesta. Ahora se compara la **clave**, que es lo que no
+ * cambia con el idioma.
+ */
+function sinLaDelRelevamiento(avisos: Aviso[][]): Aviso[][] {
+  return avisos.filter(p => p[0]?.clave !== PLANTILLAS_PLANILLA.sin_rasante_de_diseno);
 }
 
 // ─── 7 · El cierre perimetral, que es la planilla que todo predio tiene ───────
@@ -711,11 +897,11 @@ export function planillaDeCierre(params: {
   const med = medirEje(eje);
   const cruces = med.progresivas.slice(0, -1).map((s, i) => ({
     progresiva_m: s,
-    que: i === 0 ? 'Mojón 1 — conjunto de esquina arriostrado' : `Mojón ${i + 1} — conjunto de esquina arriostrado`,
+    que: decir(PLANTILLAS_PLANILLA.esquina_arriostrada, { n: i + 1 }),
   }));
 
   const planilla = armarPlanilla({
-    practica: 'Cierre perimetral',
+    practica: decir(PLANTILLAS_PLANILLA.practica_cierre),
     proposito: 'replanteo',
     eje,
     intervalo_m: intervalo,
@@ -728,13 +914,17 @@ export function planillaDeCierre(params: {
   });
   if (!planilla) return null;
 
-  planilla.advertencias = planilla.advertencias.filter(a => !a.startsWith('Sin rasante de diseño'));
+  planilla.advertencias = sinLaDelRelevamiento(planilla.advertencias);
   planilla.notas = [
-    `Los postes van cada ${separacionPostes_m.toFixed(2)} m como MÁXIMO, no exactamente: la especificación de alambrados dice «spacing may need to be narrower depending on terrain and pressure from livestock». En un quiebre de pendiente el poste va en el quiebre.`,
+    decir(PLANTILLAS_PLANILLA.cierre_postes_maximo, { sep: separacionPostes_m.toFixed(2) }),
     ...(estacionesPorClaro > 1
-      ? [`La separación de postes de este cierre (${separacionPostes_m.toFixed(2)} m) supera el tope de replanteo de 30,48 m, así que cada claro se partió en ${estacionesPorClaro} estaciones de ${intervalo.toFixed(2)} m: el poste va cada ${estacionesPorClaro} renglones y las intermedias son para controlar la línea. Un poste sostiene el alambre y una estaca controla la traza: son dos topes publicados que miden cosas distintas.`]
+      ? [decir(PLANTILLAS_PLANILLA.cierre_claro_partido, {
+          sep: separacionPostes_m.toFixed(2),
+          estaciones: estacionesPorClaro,
+          intervalo: intervalo.toFixed(2),
+        })]
       : []),
-    'Cada mojón del polígono es un conjunto de esquina arriostrado y no un poste de línea: la especificación define las esquinas como «braces located where there are changes in fence direction due to slope and alignment changes», y aclara que si un arriostramiento falla se pierde la tensión de todo el hilo.',
+    decir(PLANTILLAS_PLANILLA.cierre_esquinas_arriostradas),
     ...planilla.notas,
   ];
   return planilla;
@@ -794,7 +984,7 @@ export interface CorrimientoDeTraza {
   pendiente_pct: number;
   /** Corrimiento horizontal posible de la traza (m). `null` en terreno plano. */
   corrimiento_m: number | null;
-  lectura:       string;
+  lectura:       Aviso;
 }
 
 export function corrimientoDeTraza(
@@ -806,25 +996,21 @@ export function corrimientoDeTraza(
   if (p == null || p <= 0) {
     return {
       u_vertical_m, pendiente_pct: 0, corrimiento_m: null,
-      lectura:
-        'Sin pendiente del terreno no se puede decir cuánto se corre una traza de nivel, y no porque falte el '
-        + 'dato: sobre un plano horizontal una curva de nivel no tiene posición definida. Es el caso en el que '
-        + 'el plano no sirve para ubicar nada a una cota y lo que ubica es el nivel.',
+      lectura: decir(PLANTILLAS_PLANILLA.corrimiento_sin_pendiente),
     };
   }
   const corr = u_vertical_m / (p / 100);
   return {
     u_vertical_m, pendiente_pct: p,
     corrimiento_m: Math.round(corr * 10) / 10,
-    lectura:
-      `Con ${(u_vertical_m * 100).toFixed(0)} cm de incertidumbre vertical punto a punto y una pendiente del `
-      + `${p.toFixed(1)} %, una curva de nivel leída de este modelo puede estar hasta `
+    lectura: decir(PLANTILLAS_PLANILLA.corrimiento_lectura, {
+      u: (u_vertical_m * 100).toFixed(0),
+      pendiente: p.toFixed(1),
       // Un decimal siempre, que es el mismo redondeo de `corrimiento_m`. Con dos
       // reglas distintas el mapa imprimía «hasta 17,7 m» en el título y «hasta
       // 18 m» dos renglones abajo, con el mismo número adentro.
-      + `${(Math.round(corr * 10) / 10).toFixed(1)} m corrida ladera arriba o ladera abajo respecto de donde la imprime el `
-      + 'plano. No es un error del dibujo: es la pendiente convirtiendo el error vertical del modelo en error '
-      + 'horizontal. El plano dice por dónde pasa la curva; el nivel dice dónde.',
+      corrimiento: (Math.round(corr * 10) / 10).toFixed(1),
+    }),
   };
 }
 
@@ -933,18 +1119,22 @@ export function planillaDeMuro(e: EntradaPlanillaMuro): Planilla | null {
       : null;
 
   const largo = medirEje(eje).largo_m;
-  const cruces: Array<{ progresiva_m: number; que: string }> = [];
+  const cruces: Array<{ progresiva_m: number; que: Aviso }> = [];
   if (e.estriboVertedero === 'a' || e.estriboVertedero === 'b') {
     const enElFin = e.estriboVertedero === 'b';
     cruces.push({
       progresiva_m: enElFin ? largo : 0,
-      que: `Eje del vertedero principal — estribo ${e.estriboVertedero.toUpperCase()}`
-        + (enElFin ? ' · fin del eje del muro' : ' · arranque del eje del muro'),
+      // Dos plantillas y no una con un rótulo adentro: «arranque del eje del
+      // muro» no es el nombre de nada, es el final de la oración.
+      que: decir(
+        enElFin ? PLANTILLAS_PLANILLA.vertedero_en_el_fin : PLANTILLAS_PLANILLA.vertedero_en_el_arranque,
+        { estribo: e.estriboVertedero.toUpperCase() },
+      ),
     });
   }
 
   const planilla = armarPlanilla({
-    practica: 'Muro de represa — eje del coronamiento',
+    practica: decir(PLANTILLAS_PLANILLA.practica_muro),
     proposito: 'replanteo',
     eje,
     obra: 'tierra',
@@ -965,89 +1155,82 @@ export function planillaDeMuro(e: EntradaPlanillaMuro): Planilla | null {
 
   const entrega: ItemDeEntrega[] = [];
   entrega.push({
-    que: 'Altura de relleno en cada estación',
-    valor: cotaCorona != null
-      // Es la columna Δ MENOS la lectura de mira, y vale la pena escribirlo así:
-      // Δ es la corona respecto del mojón —geometría, la trae la planilla— y la
-      // lectura es el terreno respecto del mismo mojón, que se mide. Las dos
-      // están referidas al mismo punto, y por eso la cota del mojón se cancela.
-      ? 'columna Δ menos la lectura de mira en esa estación, las dos respecto del mismo mojón'
-        + (e.sobrealto_m != null && e.sobrealto_m > 0
-          ? `; el Δ ya trae el sobrealto por asentamiento de ${num(e.sobrealto_m)} m`
-          : '')
-      : 'sin cota de coronamiento no se puede imprimir',
+    que: ROTULO_ENTREGA.altura_de_relleno,
+    // Es la columna Δ MENOS la lectura de mira, y vale la pena escribirlo así:
+    // Δ es la corona respecto del mojón —geometría, la trae la planilla— y la
+    // lectura es el terreno respecto del mismo mojón, que se mide. Las dos
+    // están referidas al mismo punto, y por eso la cota del mojón se cancela.
+    valor: cotaCorona == null
+      ? decir(PLANTILLAS_PLANILLA.sin_cota_de_coronamiento)
+      : e.sobrealto_m != null && e.sobrealto_m > 0
+        ? decir(PLANTILLAS_PLANILLA.relleno_por_estacion_con_sobrealto,
+                { sobrealto: num(e.sobrealto_m) ?? '' })
+        : decir(PLANTILLAS_PLANILLA.relleno_por_estacion),
   });
   if (e.cotaCoronaDiseno_m != null && cotaCorona != null) {
     entrega.push({
-      que: 'Corona de proyecto contra corona construida',
-      valor: `${num(e.cotaCoronaDiseno_m)} m de proyecto · se construye a ${num(cotaCorona)} m`,
+      que: ROTULO_ENTREGA.corona_de_proyecto,
+      valor: decir(PLANTILLAS_PLANILLA.corona_proyecto_contra_construida, {
+        diseno: num(e.cotaCoronaDiseno_m) ?? '', construida: num(cotaCorona) ?? '',
+      }),
     });
   }
   if (e.anchoCorona_m != null) {
-    entrega.push({ que: 'Ancho de coronamiento', valor: `${num(e.anchoCorona_m)} m` });
+    entrega.push({ que: ROTULO_ENTREGA.ancho_de_corona, valor: medida(`${num(e.anchoCorona_m)} m`) });
   }
   if (e.taludInterno != null && e.taludExterno != null) {
     entrega.push({
-      que: 'Taludes (H:1V)',
-      valor: `${num(e.taludInterno, 1)}:1 aguas arriba · ${num(e.taludExterno, 1)}:1 aguas abajo`,
+      que: ROTULO_ENTREGA.taludes,
+      valor: decir(PLANTILLAS_PLANILLA.taludes_arriba_y_abajo, {
+        interno: num(e.taludInterno, 1) ?? '', externo: num(e.taludExterno, 1) ?? '',
+      }),
     });
   }
   if (e.cotaVertedero_m != null && m1?.cota_m != null) {
     entrega.push({
-      que: 'Cresta del vertedero respecto del mojón M1',
-      valor: `${(e.cotaVertedero_m - m1.cota_m) >= 0 ? '+' : ''}${num(e.cotaVertedero_m - m1.cota_m)} m`,
+      que: ROTULO_ENTREGA.cresta_vs_mojon,
+      valor: medida(
+        `${(e.cotaVertedero_m - m1.cota_m) >= 0 ? '+' : ''}${num(e.cotaVertedero_m - m1.cota_m)} m`,
+      ),
     });
   } else if (e.cotaVertedero_m != null) {
     entrega.push({
-      que: 'Cresta del vertedero',
-      valor: `cota ${num(e.cotaVertedero_m)} m — falta la cota del mojón M1 para darla relativa`,
+      que: ROTULO_ENTREGA.cresta_del_vertedero,
+      valor: decir(PLANTILLAS_PLANILLA.cresta_sin_mojon, { cota: num(e.cotaVertedero_m) ?? '' }),
     });
   }
   if (e.zanja) {
     entrega.push({
-      que: 'Zanja de anclaje, bajo todo el eje',
-      valor: `${num(e.zanja.prof_m)} m de profundidad por ${num(e.zanja.anchoFondo_m)} m de fondo`,
+      que: ROTULO_ENTREGA.zanja_de_anclaje,
+      valor: decir(PLANTILLAS_PLANILLA.zanja_de_anclaje, {
+        prof: num(e.zanja.prof_m) ?? '', fondo: num(e.zanja.anchoFondo_m) ?? '',
+      }),
     });
   }
   entrega.push({
-    que: 'Preparación del sitio',
-    valor: 'se retiran pasto, piedras y suelo vegetal de toda la huella del terraplén, y el suelo vegetal '
-      + 'se acopia en el sitio para devolverlo después sobre el talud externo (AH-590)',
+    que: ROTULO_ENTREGA.preparacion,
+    valor: decir(PLANTILLAS_PLANILLA.preparacion_del_sitio),
   });
   planilla.entrega = entrega;
 
   // ── Avisos propios del muro ──
   if (cotaCorona == null) {
-    planilla.advertencias.unshift(
-      'Sin cota de coronamiento no hay altura de relleno por estación, que es el primer renglón de lo que la '
-      + 'norma pide entregar. Elegí el lado del muro y el nivel de agua para que el cálculo la devuelva.',
-    );
+    planilla.advertencias.unshift([decir(PLANTILLAS_PLANILLA.muro_sin_cota_de_corona)]);
   }
   const dim = e.longitudDimensionada_m;
   if (dim != null && Number.isFinite(dim) && dim > 0 && Math.abs(dim - largo) > Math.max(1, largo * 0.02)) {
-    planilla.advertencias.push(
-      `El muro se dimensionó con ${dim.toFixed(0)} m de coronamiento y el eje dibujado mide ${largo.toFixed(0)} m. `
-      + 'Esta planilla replantea el eje dibujado, que es el que existe en el terreno: si el largo de proyecto es '
-      + 'el otro, el volumen y el replanteo están hablando de dos muros distintos.',
-    );
+    planilla.advertencias.push([decir(PLANTILLAS_PLANILLA.muro_largo_distinto, {
+      dimensionado: dim.toFixed(0), dibujado: largo.toFixed(0),
+    })]);
   }
   if (!e.perfil_m || e.perfil_m.length < 3) {
-    planilla.advertencias.push(
-      'Sin perfil del terreno bajo el eje la planilla sale con las progresivas y los mojones, y la altura de '
-      + 'relleno queda sin número: la altura de cada estación es la corona menos el terreno, y el terreno falta.',
-    );
+    planilla.advertencias.push([decir(PLANTILLAS_PLANILLA.muro_sin_perfil)]);
   }
 
   planilla.notas = [
-    'La corona se replantea a la cota CONSTRUIDA, que es más alta que la de proyecto: el terraplén asienta. '
-      + 'TR-62 lo pone en la primera línea de lo que se entrega —«design height plus allowance for settlement»— '
-      + 'y AH-590 aplica el mismo sobrealto al cómputo del volumen.',
-    'Esta planilla trae el eje del coronamiento y nada más. Las estacas de talud —el pie del terraplén de cada '
-      + 'lado— salen de la sección y no de la progresiva: TR-62 las enumera aparte («slope (toe of slope or edge '
-      + 'of cut) and offset reference stakes»), y su posición depende del talud y de la altura de esa estación.',
-    'La progresiva del eje del vertedero va marcada en el terreno antes de mover tierra: CPS 378 pide «show '
-      + 'stations of intersections of principal and auxiliary spillway centerlines» y «establish stationing '
-      + 'ground control» en el mismo renglón.',
+    decir(PLANTILLAS_PLANILLA.nota_corona_construida),
+    decir(PLANTILLAS_PLANILLA.nota_solo_el_coronamiento),
+    decir(PLANTILLAS_PLANILLA.nota_progresiva_del_vertedero),
     ...planilla.notas,
   ];
   return planilla;
@@ -1099,14 +1282,21 @@ export interface EntradaPlanillaSwale {
   prof_m?: number | null;
   /** Sección de proyecto, para la lista de entrega. */
   seccion?: { base_m: number; talud_z: number; ancho_sup_m: number } | null;
-  /** Cómo se lo nombra en el plano. */
-  rotulo?: string;
+  /**
+   * Largo de la traza (m), si la pantalla lo tiene medido.
+   *
+   * Va al nombre de la planilla, que es con lo que se la distingue de las
+   * otras zanjas del mismo predio. Lo pasa la pantalla y no lo recalcula el
+   * motor a propósito: el trazado lo mide sobre su propia proyección y los
+   * dos números pueden diferir en un metro.
+   */
+  longitud_m?: number | null;
   /** Pendiente media del área. Decide el corrimiento horizontal de la traza. */
   pendienteTerreno_pct?: number | null;
   fuenteRelieve?: FuenteRelieve | null;
   /** Paso del ráster leído (m), si la fuente publica más de uno (swissALTI3D). */
   pasoFuenteRelieveM?: number | null;
-  cruces?: ReadonlyArray<{ progresiva_m: number; que: string }>;
+  cruces?: ReadonlyArray<{ progresiva_m: number; que: Aviso }>;
   fecha?: string;
 }
 
@@ -1139,7 +1329,10 @@ export function planillaDeSwale(e: EntradaPlanillaSwale): PlanillaDeSwale | null
   const prof = e.prof_m != null && Number.isFinite(e.prof_m) && e.prof_m > 0 ? e.prof_m : null;
 
   const planilla = armarPlanilla({
-    practica: e.rotulo ?? `Swale en la cota ${cota.toFixed(2)} m`,
+    practica: e.longitud_m != null
+      ? decir(PLANTILLAS_PLANILLA.practica_swale_con_largo,
+              { cota: cota.toFixed(2), largo: Math.round(e.longitud_m) })
+      : decir(PLANTILLAS_PLANILLA.practica_swale, { cota: cota.toFixed(2) }),
     proposito: 'replanteo',
     eje,
     // Ver el comentario de arriba: la precisión fina no es una reclasificación
@@ -1161,56 +1354,51 @@ export function planillaDeSwale(e: EntradaPlanillaSwale): PlanillaDeSwale | null
   const entrega: ItemDeEntrega[] = [];
   if (prof != null) {
     entrega.push({
-      que: 'Fondo de la zanja respecto del mojón',
-      valor: `−${prof.toFixed(2)} m, igual en toda la traza (zanja a nivel)`,
+      que: ROTULO_ENTREGA.fondo_de_la_zanja,
+      valor: decir(PLANTILLAS_PLANILLA.fondo_a_nivel, { prof: prof.toFixed(2) }),
     });
   }
   if (e.seccion) {
-    entrega.push({ que: 'Ancho de fondo', valor: `${e.seccion.base_m.toFixed(2)} m` });
-    entrega.push({ que: 'Talud de las paredes (H:1V)', valor: `${e.seccion.talud_z.toFixed(1)}:1` });
-    entrega.push({ que: 'Ancho de boca', valor: `${e.seccion.ancho_sup_m.toFixed(2)} m` });
+    entrega.push({ que: ROTULO_ENTREGA.ancho_de_fondo, valor: medida(`${e.seccion.base_m.toFixed(2)} m`) });
+    entrega.push({ que: ROTULO_ENTREGA.talud_de_paredes, valor: medida(`${e.seccion.talud_z.toFixed(1)}:1`) });
+    entrega.push({ que: ROTULO_ENTREGA.ancho_de_boca, valor: medida(`${e.seccion.ancho_sup_m.toFixed(2)} m`) });
   }
   entrega.push({
-    que: 'Pendiente admitida a lo largo de la zanja',
-    valor: `0 %. El redondeo de la anotación ya puede meter ${DERIVA_POR_REDONDEO_ESTRUCTURA_PCT.toFixed(2)} % `
-      + `entre estacas; con la precisión de movimiento de suelo serían ${DERIVA_POR_REDONDEO_TIERRA_PCT.toFixed(2)} %.`,
+    que: ROTULO_ENTREGA.pendiente_admitida,
+    valor: decir(PLANTILLAS_PLANILLA.pendiente_admitida_cero, {
+      estructura: DERIVA_POR_REDONDEO_ESTRUCTURA_PCT.toFixed(2),
+      tierra:     DERIVA_POR_REDONDEO_TIERRA_PCT.toFixed(2),
+    }),
   });
   planilla.entrega = entrega;
 
   // La planilla del swale no es «el relevamiento»: la rasante existe y es el
   // fondo de la zanja. Lo que no existe es un relevamiento del terreno.
-  planilla.advertencias = planilla.advertencias.filter(a => !a.startsWith('Sin rasante de diseño'));
+  planilla.advertencias = sinLaDelRelevamiento(planilla.advertencias);
   if (prof == null) {
-    planilla.advertencias.unshift(
-      'Sin profundidad de proyecto la planilla sale con las progresivas y los mojones y sin cota de fondo: '
-      + 'dimensioná la sección para que la zanja tenga rasante.',
-    );
+    planilla.advertencias.unshift([decir(PLANTILLAS_PLANILLA.swale_sin_profundidad)]);
   }
-  planilla.advertencias.unshift(
-    `Las cotas de esta planilla son la cota de la curva de nivel sobre la que se trazó el swale `
-    + `(${cota.toFixed(2)} m), no una medición: por construcción el eje entero está a una sola cota. Los quiebres `
-    + 'del terreno no pueden aparecer acá, los va a encontrar el que camine la traza con el nivel.',
-  );
+  planilla.advertencias.unshift([
+    decir(PLANTILLAS_PLANILLA.swale_cotas_de_la_curva, { cota: cota.toFixed(2) }),
+  ]);
   if (corrimiento) {
     // La lectura es la de la curva, que es de donde sale el número. La frase de
     // la obra la agrega la obra: lo que el corrimiento significa para una zanja
-    // de infiltración no es lo que significa para una curva del plano.
-    planilla.advertencias.push(
-      corrimiento.lectura
-      + (corrimiento.corrimiento_m != null
-        ? ' Para esta zanja: la traza dice por dónde va, y el nivel dice dónde.'
-        : ' Para esta zanja: la ubica el nivel, no el plano.'),
-    );
+    // de infiltración no es lo que significa para una curva del plano. Son dos
+    // oraciones enteras y por eso la advertencia es un párrafo de dos avisos:
+    // pegarlas con un `+` deja la segunda sin clave que traducir.
+    planilla.advertencias.push([
+      corrimiento.lectura,
+      decir(corrimiento.corrimiento_m != null
+        ? PLANTILLAS_PLANILLA.swale_la_traza_dice_por_donde
+        : PLANTILLAS_PLANILLA.swale_la_ubica_el_nivel),
+    ]);
   }
 
   planilla.notas = [
-    'La zanja va A NIVEL en toda su traza, y eso es lo que se controla: la altura sobre el mojón es la misma en '
-      + 'todas las estaciones. Si una estación da distinto, lo que está corrido es la traza, no la profundidad.',
-    'El nivel de manguera alcanza y es lo que conviene: toda la planilla se lee contra el mojón de referencia, '
-      + 'así que no hace falta ninguna cota absoluta ni ningún instrumento calado.',
-    'Si la traza cruza un camino, una alcantarilla, un alambrado o una zanja existente, esa progresiva se mide y '
-      + 'se anota aunque no caiga en una estación: «Stations should always be measured and recorded at all '
-      + 'important points along the profile line» (EFH cap. 1).',
+    decir(PLANTILLAS_PLANILLA.nota_zanja_a_nivel),
+    decir(PLANTILLAS_PLANILLA.nota_nivel_de_manguera),
+    decir(PLANTILLAS_PLANILLA.nota_cruces_se_anotan),
     ...planilla.notas,
   ];
 
@@ -1234,7 +1422,7 @@ export interface EntradaPlanillaDirectriz {
   fuenteRelieve?: FuenteRelieve | null;
   /** Paso del ráster leído (m), si la fuente publica más de uno (swissALTI3D). */
   pasoFuenteRelieveM?: number | null;
-  cruces?: ReadonlyArray<{ progresiva_m: number; que: string }>;
+  cruces?: ReadonlyArray<{ progresiva_m: number; que: Aviso }>;
   fecha?: string;
 }
 
@@ -1260,7 +1448,7 @@ export function planillaDeDirectriz(e: EntradaPlanillaDirectriz): Planilla | nul
   }));
 
   const planilla = armarPlanilla({
-    practica: 'Directriz del patrón keyline',
+    practica: decir(PLANTILLAS_PLANILLA.practica_directriz),
     proposito: 'replanteo',
     eje,
     obra: 'tierra',
@@ -1275,60 +1463,79 @@ export function planillaDeDirectriz(e: EntradaPlanillaDirectriz): Planilla | nul
   const entrega: ItemDeEntrega[] = [];
   if (e.espaciado_m != null) {
     entrega.push({
-      que: 'Separación entre líneas',
-      valor: `${e.espaciado_m.toFixed(1)} m, paralelas a esta directriz`,
+      que: ROTULO_ENTREGA.separacion_lineas,
+      valor: decir(PLANTILLAS_PLANILLA.lineas_paralelas_a_la_directriz, { esp: e.espaciado_m.toFixed(1) }),
     });
   }
   if (e.headland_m != null) {
-    entrega.push({
-      que: 'Franja de maniobra libre en el borde',
-      valor: `${e.headland_m.toFixed(1)} m`,
-    });
+    entrega.push({ que: ROTULO_ENTREGA.franja_de_maniobra, valor: medida(`${e.headland_m.toFixed(1)} m`) });
   }
   if (e.orientacion_deg != null) {
-    entrega.push({ que: 'Orientación general de la directriz', valor: `${Math.round(e.orientacion_deg)}°` });
+    entrega.push({ que: ROTULO_ENTREGA.orientacion, valor: medida(`${Math.round(e.orientacion_deg)}°`) });
   }
   if (e.deriva_media_pct != null) {
     entrega.push({
-      que: 'Deriva media del surco',
-      valor: `${e.deriva_media_pct.toFixed(2)} % a lo largo de la línea`,
+      que: ROTULO_ENTREGA.deriva_media,
+      valor: decir(PLANTILLAS_PLANILLA.deriva_a_lo_largo, { deriva: e.deriva_media_pct.toFixed(2) }),
     });
   }
   entrega.push({
-    que: 'Giro máximo en un vértice',
-    valor: `${GIRO_MAX_TRACTOR_DEG}°`
-      + (e.verticesCerrados != null && e.verticesCerrados > 0
-        ? ` · ${e.verticesCerrados} vértice(s) de la directriz lo pasan y hay que redondearlos en el terreno`
-        : ' · ningún vértice de la directriz lo pasa'),
+    que: ROTULO_ENTREGA.giro_maximo,
+    valor: e.verticesCerrados != null && e.verticesCerrados > 0
+      ? decir(PLANTILLAS_PLANILLA.giro_con_vertices_cerrados,
+              { giro: GIRO_MAX_TRACTOR_DEG, cerrados: e.verticesCerrados })
+      : decir(PLANTILLAS_PLANILLA.giro_sin_vertices_cerrados, { giro: GIRO_MAX_TRACTOR_DEG }),
   });
   planilla.entrega = entrega;
 
-  planilla.advertencias = planilla.advertencias.filter(a => !a.startsWith('Sin rasante de diseño'));
-  planilla.advertencias.unshift(
-    'Esta planilla no lleva cota de diseño y no le falta nada: un surco del patrón sigue el terreno con la deriva '
-    + 'que el método busca, así que no hay rasante que replantear. Lo que se replantea es la traza, y de la '
-    + 'directriz salen todas las demás líneas por paralelismo.',
-  );
+  planilla.advertencias = sinLaDelRelevamiento(planilla.advertencias);
+  planilla.advertencias.unshift([decir(PLANTILLAS_PLANILLA.directriz_sin_rasante)]);
   if (e.verticesCerrados != null && e.verticesCerrados > 0) {
-    planilla.advertencias.push(
-      `${e.verticesCerrados} vértice(s) de la directriz piden un giro mayor a ${GIRO_MAX_TRACTOR_DEG}°, que es `
-      + 'más de lo que la mayoría de los tractores puede trazar. En el terreno hay que redondearlos, y redondear '
-      + 'un vértice cambia la pendiente de las líneas que salen de él: conviene revisar el patrón antes de '
-      + 'marcar la directriz, no después.',
-    );
+    planilla.advertencias.push([decir(PLANTILLAS_PLANILLA.directriz_vertices_cerrados, {
+      cerrados: e.verticesCerrados, giro: GIRO_MAX_TRACTOR_DEG,
+    })]);
   }
 
   planilla.notas = [
-    'La directriz es la única línea que se replantea. Las demás salen de ella por paralelismo con el ancho del '
-      + 'implemento, y por eso un error en la directriz se copia en todo el lote: vale la pena medirla dos veces.',
-    'Las progresivas de esta planilla se marcan con algo que sobreviva a la labor —estaca, mojón a ras de suelo o '
-      + 'par de referencias fuera del lote—, porque la directriz se vuelve a usar cada temporada.',
+    decir(PLANTILLAS_PLANILLA.nota_solo_la_directriz),
+    decir(PLANTILLAS_PLANILLA.nota_marcas_que_sobreviven),
     ...planilla.notas,
   ];
   return planilla;
 }
 
 // ─── 10 · La planilla en papel y en planilla de cálculo ──────────────────────
+
+/**
+ * Los rótulos del CSV.
+ *
+ * El archivo que se baja es una hoja que alguien lee, así que sus cabeceras son
+ * texto de pantalla: estaban escritas adentro de la función, donde el recorte
+ * del guardia no entra. Acá las ve.
+ */
+export const ROTULO_CSV = {
+  practica:    'Práctica',
+  proposito:   'Propósito',
+  fecha:       'Fecha',
+  responsable: 'Responsable',
+  largo:       'Largo del eje (m)',
+  intervalo:   'Intervalo entre estacas (m)',
+  pedida:      'Precisión que pide la norma (m)',
+  disponible:  'Incertidumbre del modelo de elevación (m)',
+  progresiva:   'Progresiva',
+  progresiva_m: 'Progresiva (m)',
+  que_hay:      'Qué hay',
+  mojon:        'Mojón',
+  altura_sobre_mojon: 'Altura sobre el mojón (m)',
+  cota_gabinete:      'Cota de gabinete (m)',
+  lectura_de_mira:    'Lectura de mira (m)',
+  corte_relleno:      'Corte (+) / relleno (-) (m)',
+  latitud:      'Latitud',
+  longitud:     'Longitud',
+  como_se_llena: 'Cómo se llena',
+  avisos:        'Avisos',
+  fuentes:       'Fuentes',
+} as const;
 
 /**
  * La planilla como CSV.
@@ -1342,47 +1549,49 @@ export function planillaDeDirectriz(e: EntradaPlanillaDirectriz): Planilla | nul
  * Separador coma y punto decimal, igual que el resto de las exportaciones de la
  * app, para que el archivo abra igual en cualquier planilla de cálculo.
  */
-export function planillaCSV(p: Planilla): string {
-  const q = (s: string) => `"${s.replace(/"/g, '""')}"`;
+export function planillaCSV(p: Planilla, t: Traductor): string {
+  const q = (x: string) => `"${x.replace(/"/g, '""')}"`;
   const n = (v: number | null | undefined, d: number) =>
     v == null || !Number.isFinite(v) ? '' : v.toFixed(d);
   const dec = p.precision.decimales;
+  const frase = (a: Aviso) => traducirAviso(t, a);
 
   const L: string[] = [];
-  L.push(q('Práctica') + ',' + q(p.practica));
-  L.push(q('Propósito') + ',' + q(p.propositoTexto));
-  L.push(q('Fecha') + ',' + q(p.fecha));
-  L.push(q('Responsable') + ',' + q(p.responsable ?? ''));
-  L.push(q('Largo del eje (m)') + ',' + n(p.largo_m, 2));
-  L.push(q('Intervalo entre estacas (m)') + ',' + n(p.intervalo_m, 2));
-  L.push(q('Precisión que pide la norma (m)') + ',' + n(p.precision.pedida_m, 4));
-  L.push(q('Incertidumbre del modelo de elevación (m)') + ',' + n(p.precision.disponible_m, 2));
-  for (const it of p.entrega) L.push(q(it.que) + ',' + q(it.valor));
+  L.push(q(t(ROTULO_CSV.practica))    + ',' + q(frase(p.practica)));
+  L.push(q(t(ROTULO_CSV.proposito))   + ',' + q(t(p.propositoTexto)));
+  L.push(q(t(ROTULO_CSV.fecha))       + ',' + q(p.fecha));
+  L.push(q(t(ROTULO_CSV.responsable)) + ',' + q(p.responsable ?? ''));
+  L.push(q(t(ROTULO_CSV.largo))       + ',' + n(p.largo_m, 2));
+  L.push(q(t(ROTULO_CSV.intervalo))   + ',' + n(p.intervalo_m, 2));
+  L.push(q(t(ROTULO_CSV.pedida))      + ',' + n(p.precision.pedida_m, 4));
+  L.push(q(t(ROTULO_CSV.disponible))  + ',' + n(p.precision.disponible_m, 2));
+  for (const it of p.entrega) L.push(q(t(it.que)) + ',' + q(frase(it.valor)));
   L.push('');
 
   L.push([
-    'Progresiva', 'Progresiva (m)', 'Qué hay', 'Mojón', 'Altura sobre el mojón (m)',
-    'Cota de gabinete (m)', 'Lectura de mira (m)', 'Corte (+) / relleno (-) (m)',
-    'Latitud', 'Longitud',
-  ].map(q).join(','));
+    ROTULO_CSV.progresiva, ROTULO_CSV.progresiva_m, ROTULO_CSV.que_hay,
+    ROTULO_CSV.mojon, ROTULO_CSV.altura_sobre_mojon, ROTULO_CSV.cota_gabinete,
+    ROTULO_CSV.lectura_de_mira, ROTULO_CSV.corte_relleno,
+    ROTULO_CSV.latitud, ROTULO_CSV.longitud,
+  ].map(x => q(t(x))).join(','));
   for (const r of p.renglones) {
     L.push([
-      q(r.rotulo), n(r.progresiva_m, 2), q(r.nota ?? ''), q(r.mojon ?? ''),
+      q(r.rotulo), n(r.progresiva_m, 2), q(r.nota ? frase(r.nota) : ''), q(r.mojon ?? ''),
       n(r.altura_sobre_mojon_m, 3), n(r.cota_terreno_m, dec), '', '',
       r.lat.toFixed(6), r.lng.toFixed(6),
     ].join(','));
   }
 
   L.push('');
-  L.push(q('Cómo se llena'));
-  for (const nota of p.notas) L.push(q(nota));
+  L.push(q(t(ROTULO_CSV.como_se_llena)));
+  for (const nota of p.notas) L.push(q(frase(nota)));
   if (p.advertencias.length > 0) {
     L.push('');
-    L.push(q('Avisos'));
-    for (const a of p.advertencias) L.push(q(a));
+    L.push(q(t(ROTULO_CSV.avisos)));
+    for (const a of p.advertencias) L.push(q(traducirParrafo(t, a)));
   }
   L.push('');
-  L.push(q('Fuentes'));
+  L.push(q(t(ROTULO_CSV.fuentes)));
   for (const f of p.fuentes) L.push(q(f));
   return L.join('\n');
 }

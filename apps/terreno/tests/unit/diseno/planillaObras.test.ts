@@ -17,6 +17,8 @@ import {
   PRECISION_TIERRA_M, PRECISION_ESTRUCTURA_M, INTERVALO_ESTACA_MAX_M,
   DERIVA_POR_REDONDEO_TIERRA_PCT, DERIVA_POR_REDONDEO_ESTRUCTURA_PCT,
 } from '../../../lib/planilla';
+import { textoDeAviso, textoDeParrafo, type Aviso } from '../../../lib/aviso';
+import { textos } from '../../../lib/textos';
 import { DERIVA_MIN_DRENAJE_PCT } from '../../../lib/keylineGeometria';
 import { incertidumbreDeCota } from '../../../lib/modeloDeclarado';
 import { perfilDeEje } from '../../../lib/cutfill';
@@ -24,6 +26,15 @@ import type { GrillaElevacion } from '../../../lib/grillaElevacion';
 
 /** Metros por grado, con el radio que usa `distanciaMetros`. */
 const M_POR_GRADO = (6371000 * Math.PI) / 180;
+
+/**
+ * Lo que una advertencia dice, en castellano.
+ *
+ * Desde la 2d-38 cada advertencia es un párrafo de avisos y no una oración
+ * armada: el texto se arma acá para poder seguir leyendo el test contra el
+ * manual, y de paso comprueba que el castellano no se movió.
+ */
+const dice = (p: readonly Aviso[]) => textoDeParrafo(p);
 
 /** Punto a `s` metros al este del origen, sobre el ecuador. */
 const alEste = (s: number) => ({ lat: 0, lng: s / M_POR_GRADO });
@@ -55,7 +66,7 @@ describe('el corrimiento horizontal de una traza de nivel', () => {
     // Un corrimiento «muy grande» sería una respuesta falsa: el límite no existe.
     const c = corrimientoDeTraza(U_GLO30, 0)!;
     expect(c.corrimiento_m).toBeNull();
-    expect(c.lectura).toMatch(/no tiene posición definida/);
+    expect(textoDeAviso(c.lectura)).toMatch(/no tiene posición definida/);
     expect(corrimientoDeTraza(U_GLO30, null)!.corrimiento_m).toBeNull();
     expect(corrimientoDeTraza(0, 5)).toBeNull();
   });
@@ -77,9 +88,9 @@ describe('el corrimiento horizontal de una traza de nivel', () => {
     // misma lectura la imprime la capa de curvas de nivel del plano. Si vuelve a
     // nombrar la obra, deja de servir ahí.
     const c = corrimientoDeTraza(U_GLO30, 5)!;
-    expect(c.lectura).not.toMatch(/zanja|swale/i);
-    expect(c.lectura).toMatch(/curva de nivel/);
-    expect(corrimientoDeTraza(U_GLO30, 0)!.lectura).not.toMatch(/zanja|swale/i);
+    expect(textoDeAviso(c.lectura)).not.toMatch(/zanja|swale/i);
+    expect(textoDeAviso(c.lectura)).toMatch(/curva de nivel/);
+    expect(textoDeAviso(corrimientoDeTraza(U_GLO30, 0)!.lectura)).not.toMatch(/zanja|swale/i);
   });
 });
 
@@ -114,8 +125,8 @@ describe('la planilla del muro de la represa', () => {
     const p = planillaDeMuro(base)!;
     expect(p.renglones.every(r => r.cota_diseno_m === 105.5)).toBe(true);
     const entrega = p.entrega.find(i => /proyecto contra/i.test(i.que))!;
-    expect(entrega.valor).toMatch(/105\.00 m de proyecto/);
-    expect(entrega.valor).toMatch(/105\.50 m/);
+    expect(textoDeAviso(entrega.valor)).toMatch(/105\.00 m de proyecto/);
+    expect(textoDeAviso(entrega.valor)).toMatch(/105\.50 m/);
   });
 
   it('Y LA COLUMNA Δ ES LA CORONA RESPECTO DEL MOJÓN, QUE ES LO QUE SE LLEVA AL CAMPO', () => {
@@ -128,8 +139,8 @@ describe('la planilla del muro de la represa', () => {
     // La altura de relleno de cada estación NO es Δ: es Δ menos la lectura de
     // mira, y la entrega lo dice así en vez de confundir las dos cosas.
     const alt = p.entrega.find(i => /altura de relleno/i.test(i.que))!;
-    expect(alt.valor).toMatch(/menos la lectura de mira/);
-    expect(alt.valor).toMatch(/0\.50 m/);          // el sobrealto, ya incluido
+    expect(textoDeAviso(alt.valor)).toMatch(/menos la lectura de mira/);
+    expect(textoDeAviso(alt.valor)).toMatch(/0\.50 m/);          // el sobrealto, ya incluido
   });
 
   it('EL EJE DEL VERTEDERO ES UN RENGLÓN PROPIO, QUE ES LO QUE PIDE LA NORMA DE PRÁCTICA', () => {
@@ -138,7 +149,7 @@ describe('la planilla del muro de la represa', () => {
     const p = planillaDeMuro({ ...base, estriboVertedero: 'b' })!;
     const ultimo = p.renglones[p.renglones.length - 1]!;
     expect(ultimo.tipo).toBe('cruce');
-    expect(ultimo.nota).toMatch(/vertedero/i);
+    expect(textoDeAviso(ultimo.nota!)).toMatch(/vertedero/i);
     // Y en el estribo A cae en la progresiva 0.
     const pa = planillaDeMuro({ ...base, estriboVertedero: 'a' })!;
     expect(pa.renglones[0]!.tipo).toBe('cruce');
@@ -150,22 +161,22 @@ describe('la planilla del muro de la represa', () => {
     // same hub». 104 − 108 = −4 m respecto de M1.
     const p = planillaDeMuro(base)!;
     const v = p.entrega.find(i => /vertedero/i.test(i.que))!;
-    expect(v.valor).toMatch(/-4\.00 m/);
+    expect(textoDeAviso(v.valor)).toMatch(/-4\.00 m/);
   });
 
   it('SI EL MURO SE DIMENSIONÓ CON OTRO LARGO QUE EL EJE DIBUJADO, LO DICE', () => {
     // No elige uno: avisa que el volumen y el replanteo están hablando de dos
     // muros distintos, que es exactamente lo que pasa.
     const p = planillaDeMuro({ ...base, longitudDimensionada_m: 500 })!;
-    expect(p.advertencias.some(a => /dos muros distintos/.test(a))).toBe(true);
+    expect(p.advertencias.some(a => /dos muros distintos/.test(dice(a)))).toBe(true);
     // Con el largo del eje no avisa nada.
     const ok = planillaDeMuro({ ...base, longitudDimensionada_m: 120 })!;
-    expect(ok.advertencias.some(a => /dos muros distintos/.test(a))).toBe(false);
+    expect(ok.advertencias.some(a => /dos muros distintos/.test(dice(a)))).toBe(false);
   });
 
   it('y sin cota de corona pone primero que falta la altura de relleno', () => {
     const p = planillaDeMuro({ ...base, cotaCoronaConstruida_m: null })!;
-    expect(p.advertencias[0]).toMatch(/altura de relleno/);
+    expect(dice(p.advertencias[0]!)).toMatch(/altura de relleno/);
     expect(p.renglones.every(r => r.cota_diseno_m === null)).toBe(true);
   });
 
@@ -274,23 +285,23 @@ describe('la planilla del swale', () => {
   it('IMPRIME CUÁNTO PUEDE ESTAR CORRIDA LA TRAZA, QUE ES EL ERROR QUE IMPORTA EN UN SWALE', () => {
     const p = planillaDeSwale(base)!;
     expect(p.corrimiento!.corrimiento_m).toBeCloseTo(24.4, 1);
-    expect(p.advertencias.some(a => /corrida ladera arriba/.test(a))).toBe(true);
+    expect(p.advertencias.some(a => /corrida ladera arriba/.test(dice(a)))).toBe(true);
     // Y la frase de la obra la agrega la obra: la lectura genérica no la trae.
-    expect(p.advertencias.some(a => /Para esta zanja/.test(a))).toBe(true);
+    expect(p.advertencias.some(a => /Para esta zanja/.test(dice(a)))).toBe(true);
   });
 
   it('y avisa que las cotas son la de la curva y no una medición', () => {
     const p = planillaDeSwale(base)!;
-    expect(p.advertencias[0]).toMatch(/no una medición/);
+    expect(dice(p.advertencias[0]!)).toMatch(/no una medición/);
     // No arrastra el aviso de «sin rasante de diseño»: la rasante existe y es el
     // fondo de la zanja.
-    expect(p.advertencias.some(a => /^Sin rasante de diseño/.test(a))).toBe(false);
+    expect(p.advertencias.some(a => /^Sin rasante de diseño/.test(dice(a)))).toBe(false);
   });
 
   it('sin profundidad de proyecto no inventa un fondo', () => {
     const p = planillaDeSwale({ ...base, prof_m: null })!;
     expect(p.renglones.every(r => r.altura_sobre_mojon_m === null)).toBe(true);
-    expect(p.advertencias.some(a => /dimensioná la sección/i.test(a))).toBe(true);
+    expect(p.advertencias.some(a => /dimensioná la sección/i.test(dice(a)))).toBe(true);
   });
 });
 
@@ -312,24 +323,24 @@ describe('la planilla de la directriz keyline', () => {
     // diseño que replantear, y lo que se replantea es la traza.
     const p = planillaDeDirectriz(base)!;
     expect(p.renglones.every(r => r.cota_diseno_m === null)).toBe(true);
-    expect(p.advertencias[0]).toMatch(/no le falta nada/);
-    expect(p.advertencias.some(a => /^Sin rasante de diseño/.test(a))).toBe(false);
+    expect(dice(p.advertencias[0]!)).toMatch(/no le falta nada/);
+    expect(p.advertencias.some(a => /^Sin rasante de diseño/.test(dice(a)))).toBe(false);
   });
 
   it('EL GIRO MÁXIMO DEL TRACTOR VA EN LA ENTREGA, CON CUÁNTOS VÉRTICES LO PASAN', () => {
     const p = planillaDeDirectriz(base)!;
     const giro = p.entrega.find(i => /giro/i.test(i.que))!;
-    expect(giro.valor).toMatch(/50°/);
-    expect(giro.valor).toMatch(/2 vértice/);
-    expect(p.advertencias.some(a => /redondearlos/.test(a))).toBe(true);
+    expect(textoDeAviso(giro.valor)).toMatch(/50°/);
+    expect(textoDeAviso(giro.valor)).toMatch(/2 vértice/);
+    expect(p.advertencias.some(a => /redondearlos/.test(dice(a)))).toBe(true);
     // Sin vértices cerrados no mete un aviso que no corresponde.
     const limpio = planillaDeDirectriz({ ...base, verticesCerrados: 0 })!;
-    expect(limpio.advertencias.some(a => /redondearlos/.test(a))).toBe(false);
+    expect(limpio.advertencias.some(a => /redondearlos/.test(dice(a)))).toBe(false);
   });
 
   it('dice que la directriz es la única línea que se mide, porque el error se copia', () => {
     const p = planillaDeDirectriz(base)!;
-    expect(p.notas[0]).toMatch(/se copia en todo el lote/);
+    expect(textoDeAviso(p.notas[0]!)).toMatch(/se copia en todo el lote/);
   });
 
   it('con menos de dos puntos no devuelve una planilla de un renglón', () => {
@@ -343,7 +354,7 @@ describe('la planilla en CSV', () => {
     puntos: trazaRecta(100, 5), cota_m: 320, prof_m: 0.8,
     pendienteTerreno_pct: 5, fuenteRelieve: 'glo30',
   })!;
-  const csv = planillaCSV(p);
+  const csv = planillaCSV(p, textos());
   const lineas = csv.split('\n');
 
   /**

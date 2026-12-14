@@ -7585,6 +7585,221 @@ export const pt: Catalogo = {
   'Domicilio:': 'Endereço:',
   'Correo electrónico:': 'E-mail:',
 
+  // ─── 2d-38a · la planilla de replanteo ─────────────────────────
+  //
+  // El papel que va al lado del plano, para las cuatro obras que acequia
+  // replantea. El vocabulario de la locación de obra en Brasil no es el del
+  // castellano y conviene dejarlo anotado: replantear es **locar**, la rasante
+  // es el **greide**, el relleno es **aterro**, el mojón de referencia es el
+  // **marco**, el coronamiento de un muro es el **coroamento**, el estribo es
+  // la **ombreira**, el asentamiento es el **recalque**, la zanja de anclaje es
+  // la **trincheira de vedação** y el poste de un alambrado es el **mourão**.
+  // «Progresiva» se traduce **progressiva** y no «estaca», que en portugués
+  // —igual que en castellano— ya es la estaca que se clava.
+  //
+  // Las citas de TR-62, AH-590, CPS 378 y el EFH van en inglés, tal cual: una
+  // cita traducida deja de poder buscarse.
+
+  // El renderizador de la planilla
+  '{largo} m de eje · estacas cada {paso} m · {cuantas} estaciones':
+    '{largo} m de eixo · estacas a cada {paso} m · {cuantas} estações',
+  'Qué manda: el dato o la norma': 'Quem manda: o dado ou a norma',
+  'Pide la norma': 'A norma pede',
+  'Trae el dato': 'O dado traz',
+  'Razón': 'Razão',
+  'Lo que se entrega con la planilla': 'O que se entrega junto com a planilha',
+  'Mojones de referencia ({cuantos})': 'Marcos de referência ({cuantos})',
+  'Se clavan a ras de suelo antes de empezar y toda la planilla se lee contra ellos. Por eso no hace falta ninguna cota absoluta: una altura sobre un mojón es una resta, y en una resta el error común del modelo de elevación se cancela entero.':
+    'São cravados rentes ao solo antes de começar e toda a planilha é lida contra eles. Por isso não faz falta nenhuma cota absoluta: uma altura sobre um marco é uma subtração, e numa subtração o erro comum do modelo de elevação se cancela inteiro.',
+  'Se muestran las primeras {cuantas} estaciones —hasta la progresiva {hasta}— y quedan {faltan} más. El CSV las trae todas; en el terreno se replantea por tramos, reponiendo el mojón de referencia.':
+    'Aparecem as primeiras {cuantas} estações —até a progressiva {hasta}— e faltam outras {faltan}. O CSV traz todas; no terreno a locação é feita por trechos, repondo o marco de referência.',
+  // Tres abreviaturas de cabecera que en portugués se escriben igual.
+  'Progr.': 'Progr.',
+  'Cota gab.': 'Cota gab.',
+  'Mira': 'Mira',
+  'Qué hay': 'O que há',
+  'Δ mojón': 'Δ marco',
+  'Corte/rell.': 'Corte/aterro',
+  'Las dos últimas columnas van vacías a propósito: se llenan en el campo con el nivel. La cota de gabinete es la del modelo de elevación y está para ubicarse, no para replantear.':
+    'As duas últimas colunas vão vazias de propósito: são preenchidas no campo com o nível. A cota de gabinete é a do modelo de elevação e serve para se situar, não para locar.',
+  'La columna Δ es la cota de diseño menos la del mojón, y es la que se usa para sacar la varilla de rasante.':
+    'A coluna Δ é a cota de projeto menos a do marco, e é com ela que se tira a régua de greide.',
+  'Cómo se llena, según la norma': 'Como se preenche, segundo a norma',
+
+  // Las notas de campo
+  'Izquierda y derecha se leen caminando en el sentido en que CRECE la progresiva, no mirando aguas abajo: es la convención explícita de TR-62 para secciones, estacas de talud y notas, y es distinta de la que se usa para las márgenes de un arroyo.':
+    'Esquerda e direita se leem caminhando no sentido em que a progressiva CRESCE, não olhando para jusante: é a convenção explícita da TR-62 para seções, estacas de talude e anotações, e é diferente da que se usa para as margens de um córrego.',
+  'Para sacar el corte o el relleno no hace falta convertir ninguna lectura a cota. Se cala el nivel donde convenga, se lee la mira sobre el mojón de referencia, y la varilla de rasante de cada estación es esa lectura menos la columna «altura sobre el mojón». Después, varilla menos lectura en la estación: si da positivo es corte, si da negativo es relleno (TR-62).':
+    'Para tirar o corte ou o aterro não é preciso converter nenhuma leitura em cota. Instala-se o nível onde convier, lê-se a mira sobre o marco de referência, e a régua de greide de cada estação é essa leitura menos a coluna «altura sobre o marco». Depois, régua menos leitura na estação: se der positivo é corte, se der negativo é aterro (TR-62).',
+  'Toda estaca de construcción se marca con la cota terminada: «All construction stakes should be set and marked to show finish elevation» (TR-62).':
+    'Toda estaca de construção é marcada com a cota acabada: «All construction stakes should be set and marked to show finish elevation» (TR-62).',
+  'El replanteo va antes de que entre la máquina, no en paralelo: «Each job must be adequately and clearly staked before construction is started» (AH-590).':
+    'A locação vem antes de a máquina entrar, não em paralelo: «Each job must be adequately and clearly staked before construction is started» (AH-590).',
+  'Las anotaciones apretadas producen errores. TR-62 lo dice así: «Crowded notes are difficult to read and can cause errors». Si la planilla no alcanza, se sigue en otra hoja con el número de página.':
+    'Anotações apertadas produzem erros. A TR-62 diz assim: «Crowded notes are difficult to read and can cause errors». Se a planilha não bastar, segue-se em outra folha com o número da página.',
+  'La humedad del relleno se controla con la mano y no hace falta laboratorio: la especificación de terraplén dice que, bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Si está muy seco se moja por aspersión; si está muy mojado se espera a que seque. Las dos salidas no son simétricas, y eso decide el calendario de la obra (ver `etapas.ts`).':
+    'A umidade do aterro se controla com a mão e não precisa de laboratório: a especificação de aterro diz que, bem amassado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Se estiver muito seco, molha-se por aspersão; se estiver muito molhado, espera-se secar. As duas saídas não são simétricas, e é isso que decide o calendário da obra (ver `etapas.ts`).',
+
+  // El armado genérico
+  'Se pidieron estacas cada {pedido} m y la planilla las puso cada {puesto} m: AH-590 fija el intervalo en 100 pies o menos, y es un máximo, no una sugerencia.':
+    'Foram pedidas estacas a cada {pedido} m e a planilha as colocou a cada {puesto} m: a AH-590 fixa o intervalo em 100 pés ou menos, e é um máximo, não uma sugestão.',
+  'Sin ese número no se puede comparar el dato con la precisión que pide la norma, así que las cotas de terreno van como referencia de gabinete y se llenan en el campo.':
+    'Sem esse número não dá para comparar o dado com a precisão que a norma pede, então as cotas de terreno vão como referência de gabinete e são preenchidas no campo.',
+  'La norma de campo pide anotar esta cota al {pedida} cm y el modelo de elevación la trae con {disponible} cm de incertidumbre punto a punto: {razon} veces más gruesa. Las progresivas, los mojones y la rasante de diseño son geometría y valen; la columna de cota de terreno se llena con el nivel.':
+    'A norma de campo pede anotar esta cota em {pedida} cm e o modelo de elevação a traz com {disponible} cm de incerteza ponto a ponto: {razon} vezes mais grosseira. As progressivas, os marcos e o greide de projeto são geometria e valem; a coluna de cota de terreno é preenchida com o nível.',
+  'El modelo de elevación trae la cota con {disponible} cm de incertidumbre punto a punto, por debajo de los {pedida} cm que pide la norma: acá manda la norma y la cota se imprime con su precisión.':
+    'O modelo de elevação traz a cota com {disponible} cm de incerteza ponto a ponto, abaixo dos {pedida} cm que a norma pede: aqui quem manda é a norma e a cota sai impressa com a precisão dela.',
+  'Esta planilla NO es un relevamiento: es la lista de dónde ir a medir. La cota de terreno que trae el modelo de elevación es {razon} veces más gruesa que la precisión con la que la norma pide anotarla.':
+    'Esta planilha NÃO é um levantamento: é a lista de onde ir medir. A cota de terreno que o modelo de elevação traz é {razon} vezes mais grosseira que a precisão com que a norma pede anotá-la.',
+  '{mojon} en {progresiva}': '{mojon} na {progresiva}',
+  'Fin del eje': 'Fim do eixo',
+  'Quiebre del terreno: {desvio} cm respecto de la recta entre estaciones':
+    'Quebra do terreno: {desvio} cm em relação à reta entre estações',
+  'Sin rasante de diseño la planilla sale con las progresivas y los mojones y sin corte ni relleno: es la planilla del relevamiento, no la del replanteo.':
+    'Sem greide de projeto a planilha sai com as progressivas e os marcos e sem corte nem aterro: é a planilha do levantamento, não a da locação.',
+  'El eje llegó sin cotas de terreno, así que la columna va vacía para llenar en el campo.':
+    'O eixo chegou sem cotas de terreno, então a coluna vai vazia para preencher no campo.',
+
+  // El cierre perimetral
+  'Cierre perimetral': 'Cerca perimetral',
+  'Mojón {n} — conjunto de esquina arriostrado':
+    'Marco {n} — conjunto de canto escorado',
+  'Los postes van cada {sep} m como MÁXIMO, no exactamente: la especificación de alambrados dice «spacing may need to be narrower depending on terrain and pressure from livestock». En un quiebre de pendiente el poste va en el quiebre.':
+    'Os mourões vão a cada {sep} m no MÁXIMO, não exatamente: a especificação de cercas diz «spacing may need to be narrower depending on terrain and pressure from livestock». Numa quebra de declive o mourão vai na quebra.',
+  'La separación de postes de este cierre ({sep} m) supera el tope de replanteo de 30,48 m, así que cada claro se partió en {estaciones} estaciones de {intervalo} m: el poste va cada {estaciones} renglones y las intermedias son para controlar la línea. Un poste sostiene el alambre y una estaca controla la traza: son dos topes publicados que miden cosas distintas.':
+    'O espaçamento de mourões desta cerca ({sep} m) passa do limite de locação de 30,48 m, então cada vão foi dividido em {estaciones} estações de {intervalo} m: o mourão vai a cada {estaciones} linhas e as intermediárias servem para controlar o alinhamento. Um mourão sustenta o arame e uma estaca controla o traçado: são dois limites publicados que medem coisas diferentes.',
+  'Cada mojón del polígono es un conjunto de esquina arriostrado y no un poste de línea: la especificación define las esquinas como «braces located where there are changes in fence direction due to slope and alignment changes», y aclara que si un arriostramiento falla se pierde la tensión de todo el hilo.':
+    'Cada marco do polígono é um conjunto de canto escorado e não um mourão de linha: a especificação define os cantos como «braces located where there are changes in fence direction due to slope and alignment changes», e esclarece que se uma escora falha perde-se a tensão do fio inteiro.',
+
+  // El corrimiento de una traza de nivel
+  'Sin pendiente del terreno no se puede decir cuánto se corre una traza de nivel, y no porque falte el dato: sobre un plano horizontal una curva de nivel no tiene posición definida. Es el caso en el que el plano no sirve para ubicar nada a una cota y lo que ubica es el nivel.':
+    'Sem declive do terreno não dá para dizer quanto um traçado de nível se desloca, e não por falta de dado: sobre um plano horizontal uma curva de nível não tem posição definida. É o caso em que a planta não serve para situar nada numa cota e quem situa é o nível.',
+  'Con {u} cm de incertidumbre vertical punto a punto y una pendiente del {pendiente} %, una curva de nivel leída de este modelo puede estar hasta {corrimiento} m corrida ladera arriba o ladera abajo respecto de donde la imprime el plano. No es un error del dibujo: es la pendiente convirtiendo el error vertical del modelo en error horizontal. El plano dice por dónde pasa la curva; el nivel dice dónde.':
+    'Com {u} cm de incerteza vertical ponto a ponto e um declive de {pendiente} %, uma curva de nível lida deste modelo pode estar até {corrimiento} m deslocada encosta acima ou encosta abaixo em relação a onde a planta a imprime. Não é um erro do desenho: é o declive convertendo o erro vertical do modelo em erro horizontal. A planta diz por onde a curva passa; o nível diz onde.',
+
+  // El muro de la represa
+  'Muro de represa — eje del coronamiento':
+    'Barragem — eixo do coroamento',
+  'Eje del vertedero principal — estribo {estribo} · arranque del eje del muro':
+    'Eixo do vertedouro principal — ombreira {estribo} · início do eixo da barragem',
+  'Eje del vertedero principal — estribo {estribo} · fin del eje del muro':
+    'Eixo do vertedouro principal — ombreira {estribo} · fim do eixo da barragem',
+  'columna Δ menos la lectura de mira en esa estación, las dos respecto del mismo mojón':
+    'coluna Δ menos a leitura de mira nessa estação, as duas em relação ao mesmo marco',
+  'columna Δ menos la lectura de mira en esa estación, las dos respecto del mismo mojón; el Δ ya trae el sobrealto por asentamiento de {sobrealto} m':
+    'coluna Δ menos a leitura de mira nessa estação, as duas em relação ao mesmo marco; o Δ já traz a sobre-elevação por recalque de {sobrealto} m',
+  'sin cota de coronamiento no se puede imprimir':
+    'sem cota de coroamento não dá para imprimir',
+  '{diseno} m de proyecto · se construye a {construida} m':
+    '{diseno} m de projeto · constrói-se a {construida} m',
+  '{interno}:1 aguas arriba · {externo}:1 aguas abajo':
+    '{interno}:1 a montante · {externo}:1 a jusante',
+  'cota {cota} m — falta la cota del mojón M1 para darla relativa':
+    'cota {cota} m — falta a cota do marco M1 para dá-la relativa',
+  '{prof} m de profundidad por {fondo} m de fondo':
+    '{prof} m de profundidade por {fondo} m de fundo',
+  'se retiran pasto, piedras y suelo vegetal de toda la huella del terraplén, y el suelo vegetal se acopia en el sitio para devolverlo después sobre el talud externo (AH-590)':
+    'retiram-se capim, pedras e solo vegetal de toda a área de apoio do aterro, e o solo vegetal fica estocado no local para devolvê-lo depois sobre o talude externo (AH-590)',
+  'La corona se replantea a la cota CONSTRUIDA, que es más alta que la de proyecto: el terraplén asienta. TR-62 lo pone en la primera línea de lo que se entrega —«design height plus allowance for settlement»— y AH-590 aplica el mismo sobrealto al cómputo del volumen.':
+    'O coroamento é locado na cota CONSTRUÍDA, que é mais alta que a de projeto: o aterro recalca. A TR-62 põe isso na primeira linha do que se entrega —«design height plus allowance for settlement»— e a AH-590 aplica a mesma sobre-elevação ao cômputo do volume.',
+  'Esta planilla trae el eje del coronamiento y nada más. Las estacas de talud —el pie del terraplén de cada lado— salen de la sección y no de la progresiva: TR-62 las enumera aparte («slope (toe of slope or edge of cut) and offset reference stakes»), y su posición depende del talud y de la altura de esa estación.':
+    'Esta planilha traz o eixo do coroamento e mais nada. As estacas de talude —o pé do aterro de cada lado— saem da seção e não da progressiva: a TR-62 as enumera à parte («slope (toe of slope or edge of cut) and offset reference stakes»), e sua posição depende do talude e da altura daquela estação.',
+  'La progresiva del eje del vertedero va marcada en el terreno antes de mover tierra: CPS 378 pide «show stations of intersections of principal and auxiliary spillway centerlines» y «establish stationing ground control» en el mismo renglón.':
+    'A progressiva do eixo do vertedouro fica marcada no terreno antes de mover terra: a CPS 378 pede «show stations of intersections of principal and auxiliary spillway centerlines» e «establish stationing ground control» na mesma linha.',
+  'Sin cota de coronamiento no hay altura de relleno por estación, que es el primer renglón de lo que la norma pide entregar. Elegí el lado del muro y el nivel de agua para que el cálculo la devuelva.':
+    'Sem cota de coroamento não há altura de aterro por estação, que é a primeira linha do que a norma pede entregar. Escolha o lado da barragem e o nível de água para que o cálculo a devolva.',
+  'El muro se dimensionó con {dimensionado} m de coronamiento y el eje dibujado mide {dibujado} m. Esta planilla replantea el eje dibujado, que es el que existe en el terreno: si el largo de proyecto es el otro, el volumen y el replanteo están hablando de dos muros distintos.':
+    'A barragem foi dimensionada com {dimensionado} m de coroamento e o eixo desenhado mede {dibujado} m. Esta planilha loca o eixo desenhado, que é o que existe no terreno: se o comprimento de projeto for o outro, o volume e a locação estão falando de duas barragens diferentes.',
+  'Sin perfil del terreno bajo el eje la planilla sale con las progresivas y los mojones, y la altura de relleno queda sin número: la altura de cada estación es la corona menos el terreno, y el terreno falta.':
+    'Sem perfil do terreno sob o eixo a planilha sai com as progressivas e os marcos, e a altura de aterro fica sem número: a altura de cada estação é o coroamento menos o terreno, e o terreno falta.',
+
+  // El swale
+  'Swale en la cota {cota} m': 'Swale na cota {cota} m',
+  '−{prof} m, igual en toda la traza (zanja a nivel)':
+    '−{prof} m, igual em todo o traçado (vala em nível)',
+  '0 %. El redondeo de la anotación ya puede meter {estructura} % entre estacas; con la precisión de movimiento de suelo serían {tierra} %.':
+    '0 %. O arredondamento da anotação já pode meter {estructura} % entre estacas; com a precisão de movimento de terra seriam {tierra} %.',
+  'La zanja va A NIVEL en toda su traza, y eso es lo que se controla: la altura sobre el mojón es la misma en todas las estaciones. Si una estación da distinto, lo que está corrido es la traza, no la profundidad.':
+    'A vala vai EM NÍVEL em todo o seu traçado, e é isso que se controla: a altura sobre o marco é a mesma em todas as estações. Se uma estação der diferente, o que está deslocado é o traçado, não a profundidade.',
+  'El nivel de manguera alcanza y es lo que conviene: toda la planilla se lee contra el mojón de referencia, así que no hace falta ninguna cota absoluta ni ningún instrumento calado.':
+    'O nível de mangueira basta e é o que convém: toda a planilha é lida contra o marco de referência, então não faz falta nenhuma cota absoluta nem nenhum instrumento estacionado.',
+  'Si la traza cruza un camino, una alcantarilla, un alambrado o una zanja existente, esa progresiva se mide y se anota aunque no caiga en una estación: «Stations should always be measured and recorded at all important points along the profile line» (EFH cap. 1).':
+    'Se o traçado cruza uma estrada, um bueiro, uma cerca ou uma vala existente, essa progressiva é medida e anotada mesmo que não caia numa estação: «Stations should always be measured and recorded at all important points along the profile line» (EFH cap. 1).',
+  'Sin profundidad de proyecto la planilla sale con las progresivas y los mojones y sin cota de fondo: dimensioná la sección para que la zanja tenga rasante.':
+    'Sem profundidade de projeto a planilha sai com as progressivas e os marcos e sem cota de fundo: dimensione a seção para que a vala tenha greide.',
+  'Las cotas de esta planilla son la cota de la curva de nivel sobre la que se trazó el swale ({cota} m), no una medición: por construcción el eje entero está a una sola cota. Los quiebres del terreno no pueden aparecer acá, los va a encontrar el que camine la traza con el nivel.':
+    'As cotas desta planilha são a cota da curva de nível sobre a qual o swale foi traçado ({cota} m), não uma medição: por construção o eixo inteiro está numa cota só. As quebras do terreno não podem aparecer aqui, vai encontrá-las quem caminhar o traçado com o nível.',
+  'Para esta zanja: la traza dice por dónde va, y el nivel dice dónde.':
+    'Para esta vala: o traçado diz por onde ela vai, e o nível diz onde.',
+  'Para esta zanja: la ubica el nivel, no el plano.':
+    'Para esta vala: quem a situa é o nível, não a planta.',
+
+  // La directriz del patrón keyline
+  'Directriz del patrón keyline': 'Diretriz do padrão keyline',
+  '{esp} m, paralelas a esta directriz': '{esp} m, paralelas a esta diretriz',
+  '{deriva} % a lo largo de la línea': '{deriva} % ao longo da linha',
+  '{giro}° · {cerrados} vértice(s) de la directriz lo pasan y hay que redondearlos en el terreno':
+    '{giro}° · {cerrados} vértice(s) da diretriz passam disso e precisam ser arredondados no terreno',
+  '{giro}° · ningún vértice de la directriz lo pasa':
+    '{giro}° · nenhum vértice da diretriz passa disso',
+  'Esta planilla no lleva cota de diseño y no le falta nada: un surco del patrón sigue el terreno con la deriva que el método busca, así que no hay rasante que replantear. Lo que se replantea es la traza, y de la directriz salen todas las demás líneas por paralelismo.':
+    'Esta planilha não leva cota de projeto e não lhe falta nada: um sulco do padrão segue o terreno com a deriva que o método busca, então não há greide a locar. O que se loca é o traçado, e da diretriz saem todas as demais linhas por paralelismo.',
+  '{cerrados} vértice(s) de la directriz piden un giro mayor a {giro}°, que es más de lo que la mayoría de los tractores puede trazar. En el terreno hay que redondearlos, y redondear un vértice cambia la pendiente de las líneas que salen de él: conviene revisar el patrón antes de marcar la directriz, no después.':
+    '{cerrados} vértice(s) da diretriz pedem uma curva maior que {giro}°, que é mais do que a maioria dos tratores consegue traçar. No terreno é preciso arredondá-los, e arredondar um vértice muda o declive das linhas que saem dele: convém revisar o padrão antes de marcar a diretriz, não depois.',
+  'La directriz es la única línea que se replantea. Las demás salen de ella por paralelismo con el ancho del implemento, y por eso un error en la directriz se copia en todo el lote: vale la pena medirla dos veces.':
+    'A diretriz é a única linha que se loca. As demais saem dela por paralelismo com a largura do implemento, e por isso um erro na diretriz se copia no talhão inteiro: vale a pena medi-la duas vezes.',
+  'Las progresivas de esta planilla se marcan con algo que sobreviva a la labor —estaca, mojón a ras de suelo o par de referencias fuera del lote—, porque la directriz se vuelve a usar cada temporada.':
+    'As progressivas desta planilha se marcam com algo que sobreviva ao preparo do solo —estaca, marco rente ao solo ou par de referências fora do talhão—, porque a diretriz volta a ser usada a cada safra.',
+
+  // Los rótulos de la lista de entrega
+  'Altura de relleno en cada estación': 'Altura de aterro em cada estação',
+  'Corona de proyecto contra corona construida':
+    'Coroamento de projeto contra coroamento construído',
+  'Ancho de coronamiento': 'Largura do coroamento',
+  'Taludes (H:1V)': 'Taludes (H:1V)',
+  'Cresta del vertedero respecto del mojón M1':
+    'Crista do vertedouro em relação ao marco M1',
+  'Zanja de anclaje, bajo todo el eje':
+    'Trincheira de vedação, sob todo o eixo',
+  'Preparación del sitio': 'Preparação do local',
+  'Fondo de la zanja respecto del mojón':
+    'Fundo da vala em relação ao marco',
+  'Ancho de fondo': 'Largura de fundo',
+  'Talud de las paredes (H:1V)': 'Talude das paredes (H:1V)',
+  'Ancho de boca': 'Largura de boca',
+  'Pendiente admitida a lo largo de la zanja':
+    'Declive admitido ao longo da vala',
+  'Separación entre líneas': 'Espaçamento entre linhas',
+  'Franja de maniobra libre en el borde':
+    'Faixa de manobra livre na borda',
+  'Orientación general de la directriz': 'Orientação geral da diretriz',
+  'Deriva media del surco': 'Deriva média do sulco',
+  'Giro máximo en un vértice': 'Curva máxima num vértice',
+
+  // El propósito del relevamiento, que TR-62 exige en el encabezado
+  'Relevamiento de diseño': 'Levantamento de projeto',
+  'Replanteo de construcción': 'Locação de construção',
+  'Verificación de obra construida': 'Verificação de obra construída',
+
+  // Las cabeceras del CSV que se baja
+  'Práctica': 'Prática',
+  'Propósito': 'Propósito',
+  'Fecha': 'Data',
+  'Responsable': 'Responsável',
+  'Largo del eje (m)': 'Comprimento do eixo (m)',
+  'Intervalo entre estacas (m)': 'Intervalo entre estacas (m)',
+  'Precisión que pide la norma (m)': 'Precisão que a norma pede (m)',
+  'Incertidumbre del modelo de elevación (m)':
+    'Incerteza do modelo de elevação (m)',
+  'Progresiva': 'Progressiva',
+  'Progresiva (m)': 'Progressiva (m)',
+  'Altura sobre el mojón (m)': 'Altura sobre o marco (m)',
+  'Cota de gabinete (m)': 'Cota de gabinete (m)',
+  'Lectura de mira (m)': 'Leitura de mira (m)',
+  'Corte (+) / relleno (-) (m)': 'Corte (+) / aterro (-) (m)',
+  'Cómo se llena': 'Como se preenche',
+  'Avisos': 'Avisos',
+
   // ── 2d-37 · el anexo del modelo declarado ─────────────────────────────────
   //
   // El vocabulario del GUM en portugués no se improvisa: el VIM del INMETRO

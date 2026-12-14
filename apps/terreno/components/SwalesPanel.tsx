@@ -546,13 +546,16 @@ function ReplanteoSwales({ b, fuenteRelieve, pasoFuenteRelieveM }: {
       seccion: r.seccion
         ? { base_m: r.seccion.base_m, talud_z: r.seccion.talud_z, ancho_sup_m: r.seccion.ancho_sup_m }
         : null,
-      rotulo: t('Swale en la cota {cota} m · {largo} m',
-                { cota: sw.cota.toFixed(2), largo: Math.round(sw.longitud_m) }),
+      // El nombre de la planilla lo arma el motor: desde la 2d-38 es una
+      // plantilla suya y no una oración cerrada acá, porque el título y el
+      // nombre del CSV tienen que salir del mismo aviso. Lo único que el
+      // panel aporta es el largo, que lo mide el trazado.
+      longitud_m: sw.longitud_m,
       pendienteTerreno_pct: b.pendiente_pct,
       fuenteRelieve,
       pasoFuenteRelieveM,
     });
-  }, [t, sw, r.seccion, b.pendiente_pct, fuenteRelieve, pasoFuenteRelieveM]);
+  }, [sw, r.seccion, b.pendiente_pct, fuenteRelieve, pasoFuenteRelieveM]);
 
   if (!sw || !planilla) return null;
 

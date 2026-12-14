@@ -14,6 +14,23 @@ import {
   PRECISION_TIERRA_M, PRECISION_ESTRUCTURA_M,
   type PuntoEje,
 } from '../../../lib/planilla';
+import { textoDeAviso, textoDeParrafo, type Aviso } from '../../../lib/aviso';
+
+/**
+ * El nombre de la práctica, como aviso.
+ *
+ * Desde la 2d-38 la práctica y la nota de un cruce son plantillas y no
+ * strings: el que los escribe es el panel, no el motor, y por eso tienen que
+ * poder traducirse. Acá alcanza con la clave pelada.
+ */
+const como = (nombre: string): Aviso => ({ clave: nombre });
+
+/** Todas las advertencias en castellano, para leerlas de un saque. */
+const avisos = (ps: readonly (readonly Aviso[])[]) =>
+  ps.map(textoDeParrafo).join(' ');
+
+/** Todas las notas de campo en castellano. */
+const notasDe = (ns: readonly Aviso[]) => ns.map(textoDeAviso).join(' ');
 
 /** Metros por grado de longitud en el ecuador, con el radio de `distanciaMetros`. */
 const M_POR_GRADO = (6371000 * Math.PI) / 180;
@@ -85,15 +102,15 @@ describe('el intervalo de estaca', () => {
   });
 
   it('Y SI LE PIDEN 50 m LO RECORTA Y LO DICE, PORQUE ES UN MÁXIMO Y NO UNA SUGERENCIA', () => {
-    const p = armarPlanilla({ practica: 'Muro', eje: ejeRecto(300), intervalo_m: 50 });
+    const p = armarPlanilla({ practica: como('Muro'), eje: ejeRecto(300), intervalo_m: 50 });
     expect(p).not.toBeNull();
     expect(p!.intervalo_m).toBeCloseTo(30.48, 2);
     expect(p!.intervaloPedido_m).toBe(50);
-    expect(p!.advertencias.join(' ')).toMatch(/100 pies/);
+    expect(avisos(p!.advertencias)).toMatch(/100 pies/);
   });
 
   it('pero un intervalo más corto se respeta', () => {
-    const p = armarPlanilla({ practica: 'Zanja', eje: ejeRecto(300), intervalo_m: 10 });
+    const p = armarPlanilla({ practica: como('Zanja'), eje: ejeRecto(300), intervalo_m: 10 });
     expect(p!.intervalo_m).toBe(10);
     expect(p!.intervaloPedido_m).toBeNull();
   });
@@ -102,7 +119,7 @@ describe('el intervalo de estaca', () => {
 describe('los mojones de referencia', () => {
   it('VAN CADA 150 m O MENOS, QUE ES EL NÚMERO DEL EFH', () => {
     expect(MOJON_CADA_M).toBe(150);
-    const p = armarPlanilla({ practica: 'Canal', eje: ejeRecto(460) })!;
+    const p = armarPlanilla({ practica: como('Canal'), eje: ejeRecto(460) })!;
     for (let i = 1; i < p.mojones.length; i++) {
       const salto = p.mojones[i]!.progresiva_m - p.mojones[i - 1]!.progresiva_m;
       expect(salto).toBeLessThanOrEqual(MOJON_CADA_M + 1e-6);
@@ -111,7 +128,7 @@ describe('los mojones de referencia', () => {
   });
 
   it('y cada renglón sabe qué mojón lo gobierna', () => {
-    const p = armarPlanilla({ practica: 'Canal', eje: ejeRecto(400) })!;
+    const p = armarPlanilla({ practica: como('Canal'), eje: ejeRecto(400) })!;
     const ultimo = p.renglones[p.renglones.length - 1]!;
     expect(ultimo.mojon).toBe('M3');     // el de la progresiva 300
     expect(p.renglones[0]!.mojon).toBe('M1');
@@ -130,18 +147,18 @@ describe('la precisión: la que pide la norma contra la que trae el dato', () =>
     // GLO-30 publica 2 m al 90 % punto a punto en pendiente suave: 1,22 m de
     // incertidumbre típica contra los 3,05 cm que pide la norma.
     const p = armarPlanilla({
-      practica: 'Muro', eje: ejeRecto(300), diseno: { cota_inicial_m: 100, pendiente_pct: 0 },
+      practica: como('Muro'), eje: ejeRecto(300), diseno: { cota_inicial_m: 100, pendiente_pct: 0 },
       fuenteRelieve: 'glo30', pendienteTerreno_pct: 5,
     })!;
     expect(p.precision.disponible_m).toBeCloseTo(2 / 1.64, 4);
     expect(p.precision.razon).toBeCloseTo(40, 0);
     expect(p.precision.gobierna).toBe('el dato');
-    expect(p.advertencias.join(' ')).toMatch(/NO es un relevamiento/);
+    expect(avisos(p.advertencias)).toMatch(/NO es un relevamiento/);
   });
 
   it('y entonces la cota de terreno se imprime con los decimales que el dato tiene, no con los que uno quiera', () => {
     const p = armarPlanilla({
-      practica: 'Muro', eje: ejeRecto(100, 2, () => 127.3829),
+      practica: como('Muro'), eje: ejeRecto(100, 2, () => 127.3829),
       fuenteRelieve: 'glo30', pendienteTerreno_pct: 5,
     })!;
     // 1,22 m de incertidumbre con dos cifras significativas: un decimal.
@@ -150,11 +167,11 @@ describe('la precisión: la que pide la norma contra la que trae el dato', () =>
   });
 
   it('DONDE NO HAY EXACTITUD PUBLICADA NO INVENTA UNA RAZÓN, Y LO EXPLICA', () => {
-    const p = armarPlanilla({ practica: 'Muro', eje: ejeRecto(100), fuenteRelieve: 'srtm30' })!;
+    const p = armarPlanilla({ practica: como('Muro'), eje: ejeRecto(100), fuenteRelieve: 'srtm30' })!;
     expect(p.precision.disponible_m).toBeNull();
     expect(p.precision.razon).toBeNull();
     expect(p.precision.gobierna).toBe('la norma');
-    expect(p.precision.motivo).toMatch(/sobre qué distancia|no se leyó/i);
+    expect(textoDeParrafo(p.precision.motivo)).toMatch(/sobre qué distancia|no se leyó/i);
   });
 });
 
@@ -167,11 +184,11 @@ describe('los quiebres de terreno', () => {
       { lat: 0, lng: 15 / M_POR_GRADO,  cota_m: 101 },
       { lat: 0, lng: 60 / M_POR_GRADO,  cota_m: 100 },
     ];
-    const p = armarPlanilla({ practica: 'Swale', eje, intervalo_m: 30 })!;
+    const p = armarPlanilla({ practica: como('Swale'), eje, intervalo_m: 30 })!;
     const q = p.renglones.filter(r => r.tipo === 'quiebre');
     expect(q).toHaveLength(1);
     expect(q[0]!.progresiva_m).toBeCloseTo(15, 3);
-    expect(q[0]!.nota).toMatch(/Quiebre/);
+    expect(textoDeAviso(q[0]!.nota!)).toMatch(/Quiebre/);
   });
 
   it('Y UNO DE UN CENTÍMETRO NO, PORQUE NO CAMBIA NINGÚN NÚMERO QUE SE VAYA A ESCRIBIR', () => {
@@ -180,7 +197,7 @@ describe('los quiebres de terreno', () => {
       { lat: 0, lng: 15 / M_POR_GRADO,  cota_m: 100.01 },
       { lat: 0, lng: 60 / M_POR_GRADO,  cota_m: 100 },
     ];
-    const p = armarPlanilla({ practica: 'Swale', eje, intervalo_m: 30 })!;
+    const p = armarPlanilla({ practica: como('Swale'), eje, intervalo_m: 30 })!;
     expect(p.renglones.filter(r => r.tipo === 'quiebre')).toHaveLength(0);
   });
 
@@ -188,7 +205,7 @@ describe('los quiebres de terreno', () => {
     // Es el corolario incómodo: el umbral son 3 cm y el error del dato 1,22 m.
     // La planilla lista las estaciones; los quiebres los encuentra el nivel.
     const p = armarPlanilla({
-      practica: 'Swale', eje: ejeRecto(300), fuenteRelieve: 'glo30', pendienteTerreno_pct: 5,
+      practica: como('Swale'), eje: ejeRecto(300), fuenteRelieve: 'glo30', pendienteTerreno_pct: 5,
     })!;
     expect(p.precision.disponible_m! > PRECISION_TIERRA_M).toBe(true);
   });
@@ -197,7 +214,7 @@ describe('los quiebres de terreno', () => {
 describe('el cuerpo de la planilla', () => {
   it('con rasante de diseño trae corte, relleno y la altura sobre el mojón', () => {
     const p = armarPlanilla({
-      practica: 'Zanja de desagüe',
+      practica: como('Zanja de desagüe'),
       eje: ejeRecto(200, 3, () => 100),
       intervalo_m: 20,
       diseno: { cota_inicial_m: 99.5, pendiente_pct: -0.5 },
@@ -211,25 +228,25 @@ describe('el cuerpo de la planilla', () => {
   });
 
   it('SIN RASANTE DE DISEÑO SALE SIN CORTE NI RELLENO, Y DICE QUE ES LA OTRA PLANILLA', () => {
-    const p = armarPlanilla({ practica: 'Perfil del eje', eje: ejeRecto(100), proposito: 'diseno' })!;
+    const p = armarPlanilla({ practica: como('Perfil del eje'), eje: ejeRecto(100), proposito: 'diseno' })!;
     expect(p.renglones.every(r => r.relleno_m === null)).toBe(true);
-    expect(p.advertencias.join(' ')).toMatch(/Sin rasante de diseño/);
+    expect(avisos(p.advertencias)).toMatch(/Sin rasante de diseño/);
     expect(p.propositoTexto).toMatch(/diseño/i);
   });
 
   it('un cruce con otro elemento gana sobre la estación que caiga en la misma progresiva', () => {
     const p = armarPlanilla({
-      practica: 'Camino', eje: ejeRecto(90), intervalo_m: 30,
-      cruces: [{ progresiva_m: 30, que: 'Cruza la traza de agua' }],
+      practica: como('Camino'), eje: ejeRecto(90), intervalo_m: 30,
+      cruces: [{ progresiva_m: 30, que: como('Cruza la traza de agua') }],
     })!;
     const r = p.renglones.find(x => Math.abs(x.progresiva_m - 30) < 1e-6)!;
     expect(r.tipo).toBe('cruce');
-    expect(r.nota).toBe('Cruza la traza de agua');
+    expect(textoDeAviso(r.nota!)).toBe('Cruza la traza de agua');
   });
 
   it('TRAE LAS INSTRUCCIONES DE CAMPO, INCLUIDA LA PRUEBA DE LA MANO PARA LA HUMEDAD', () => {
-    const p = armarPlanilla({ practica: 'Terraplén', eje: ejeRecto(100), obra: 'tierra' })!;
-    const notas = p.notas.join(' ');
+    const p = armarPlanilla({ practica: como('Terraplén'), eje: ejeRecto(100), obra: 'tierra' })!;
+    const notas = notasDe(p.notas);
     expect(notas).toMatch(/crece la progresiva/i);          // izquierda y derecha
     expect(notas).toMatch(/varilla de rasante/i);
     expect(notas).toMatch(/pelota|ball|amasado/i);          // la prueba de la mano
@@ -237,15 +254,15 @@ describe('el cuerpo de la planilla', () => {
   });
 
   it('y una obra de estructura no lleva la nota de humedad, porque no es su problema', () => {
-    const p = armarPlanilla({ practica: 'Alcantarilla', eje: ejeRecto(30), obra: 'estructura' })!;
-    expect(p.notas.join(' ')).not.toMatch(/amasado/i);
+    const p = armarPlanilla({ practica: como('Alcantarilla'), eje: ejeRecto(30), obra: 'estructura' })!;
+    expect(notasDe(p.notas)).not.toMatch(/amasado/i);
     expect(p.precision.pedida_m).toBe(PRECISION_ESTRUCTURA_M);
   });
 
   it('devuelve null cuando la entrada no da para una planilla usable', () => {
-    expect(armarPlanilla({ practica: 'X', eje: [{ lat: 0, lng: 0 }] })).toBeNull();
-    expect(armarPlanilla({ practica: 'X', eje: [{ lat: 0, lng: 0 }, { lat: 0, lng: 0 }] })).toBeNull();
-    expect(armarPlanilla({ practica: 'X', eje: ejeRecto(100), intervalo_m: 0 })).toBeNull();
+    expect(armarPlanilla({ practica: como('X'), eje: [{ lat: 0, lng: 0 }] })).toBeNull();
+    expect(armarPlanilla({ practica: como('X'), eje: [{ lat: 0, lng: 0 }, { lat: 0, lng: 0 }] })).toBeNull();
+    expect(armarPlanilla({ practica: como('X'), eje: ejeRecto(100), intervalo_m: 0 })).toBeNull();
   });
 });
 
@@ -265,7 +282,7 @@ describe('la planilla del cierre perimetral', () => {
     const p = planillaDeCierre({ mojones: cuadrado(200), separacionPostes_m: 6.096 })!;
     const esquinas = p.renglones.filter(r => r.tipo === 'cruce');
     expect(esquinas).toHaveLength(4);
-    expect(esquinas[0]!.nota).toMatch(/conjunto de esquina/i);
+    expect(textoDeAviso(esquinas[0]!.nota!)).toMatch(/conjunto de esquina/i);
   });
 
   it('cierra el polígono: el último renglón vuelve al primer mojón', () => {
@@ -279,13 +296,13 @@ describe('la planilla del cierre perimetral', () => {
     // cada poste sobre una estación.
     const p = planillaDeCierre({ mojones: cuadrado(400), separacionPostes_m: 150 * 0.3048 })!;
     expect(p.intervalo_m).toBeCloseTo((150 * 0.3048) / 2, 2);
-    expect(p.notas.join(' ')).toMatch(/supera el tope de replanteo/i);
+    expect(notasDe(p.notas)).toMatch(/supera el tope de replanteo/i);
   });
 
   it('y con postes dentro del tope no parte nada ni molesta con la nota', () => {
     const p = planillaDeCierre({ mojones: cuadrado(400), separacionPostes_m: 6.096 })!;
     expect(p.intervalo_m).toBeCloseTo(6.1, 1);
-    expect(p.notas.join(' ')).not.toMatch(/supera el tope de replanteo/i);
+    expect(notasDe(p.notas)).not.toMatch(/supera el tope de replanteo/i);
   });
 
   it('no sale sin separación de postes, porque la separación es el dato de la planilla', () => {

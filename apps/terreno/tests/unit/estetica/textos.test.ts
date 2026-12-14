@@ -205,6 +205,13 @@ const TRADUCIDOS = [
   // había que mover no era esta pantalla sino `lib/modeloDeclarado.ts`, que
   // armaba sus oraciones con los números adentro.
   'components/ModeloDeclaradoAnexo.tsx',
+  // 2d-38 · el renderizador de las cuatro planillas de replanteo. Entra tarde y
+  // no por olvido: tres de las pantallas que lo usan —`CutFillPanel`,
+  // `SwalesPanel` y `KeylinePanel`— estaban declaradas desde la 2d-4 y la
+  // 2d-21, y la tabla salía en castellano adentro de las tres. **Una pantalla
+  // que delega su tabla en un componente que nadie declaró queda vigilada por
+  // la mitad.**
+  'components/PlanillaBloque.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -296,6 +303,18 @@ const BLOQUES_INDIRECTOS: Array<{
   // La forma de cada magnitud adentro de una oración. Bajarle la mayúscula a
   // un rótulo traducido es una decisión de idioma: la minúscula está escrita.
   { rel: 'components/ModeloDeclaradoAnexo.tsx', nombre: 'MAGNITUD_EN_ORACION' },
+  // ── 2d-38 · la planilla de replanteo ───────────────────────────────
+  //
+  // Las plantillas de las cuatro planillas, los rótulos de la lista de entrega
+  // y los del CSV. El CSV entra por lo mismo que los otros dos: el archivo que
+  // se baja es una hoja que alguien lee, y sus cabeceras estaban escritas
+  // adentro de `planillaCSV`, donde el recorte del guardia no entra.
+  { rel: 'lib/planilla.ts',              nombre: 'PLANTILLAS_PLANILLA' },
+  { rel: 'lib/planilla.ts',              nombre: 'ROTULO_ENTREGA' },
+  { rel: 'lib/planilla.ts',              nombre: 'ROTULO_CSV' },
+  // Para qué es el relevamiento. TR-62 lo exige en el encabezado y la planilla
+  // lo imprime: es un rótulo y se traduce en el borde, como `rotuloEstado`.
+  { rel: 'lib/planilla.ts',              nombre: 'PROPOSITO_TEXTO' },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_PEND' },
   { rel: 'lib/erosion.ts',               nombre: 'CLASES_EROSION' },
   { rel: 'lib/masterplan.ts',            nombre: 'TIPOS_ITEM' },
@@ -700,6 +719,12 @@ function palabrasTraducibles(texto: string): number {
 const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // 2d-38a · dos cabeceras del CSV de la planilla. En portugués no cambia
+  // ninguna palabra: intervalo, entre, estacas, cota, de, gabinete y el
+  // símbolo del metro se escriben igual. «Taludes (H:1V)» y «Avisos» son lo
+  // mismo y no llegan a tres palabras, así que el test ni las mira.
+  'Intervalo entre estacas (m)',
+  'Cota de gabinete (m)',
   // 2d-37 · tres nombres de producto de la tabla de modelos de elevación. Un
   // organismo cartográfico se nombra como se llama —`IGN`, `AHN`— y el nombre
   // de su producto también, igual que una ley o una norma: traducir «IGN
@@ -946,6 +971,7 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   'xMidYMid slice',
   'DXF (AutoCAD)',
   'KML (Google Earth)',
+  'CSV',
 
   // 4 · Nombres que se guardan en el proyecto y salen en el DXF. La regla de
   // la casa: lo que se muestra se traduce, lo que se guarda o se compara, no.
