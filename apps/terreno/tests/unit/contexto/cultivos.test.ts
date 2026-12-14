@@ -167,6 +167,19 @@ describe('cobertura del catálogo de cultivos', () => {
     // razón del modificador forestal de cada ficha, en prosa y con fuente. El
     // día que alguien consiga esos campos, esto se saca de acá.
     'pantanos_turba_borneo', 'pantanos_turba_malaca',
+    // Las 18 de Indochina del 14/12/2026, y acá el motivo es el más simple de
+    // todos: ese lote escribió la descripción del territorio y no la
+    // estadística de superficie sembrada del polígono, que es otro
+    // relevamiento. Dieciséis están declaradas con motivo `sin_curar` en
+    // lib/sinCultivos.ts —son, literalmente, el pendiente— y las dos de manglar
+    // con el `no_corresponde` que comparten los otros ocho manglares.
+    'cardamomo_camboya', 'chin_arakan_montano', 'kayah_karen_montano',
+    'luang_prabang_montano', 'myanmar_costero', 'annamitas_norte',
+    'indochina_norte_subtropical', 'khorat_norte_deciduo',
+    'tailandia_laos_deciduo', 'triangulo_norte_subtropical',
+    'vietnam_norte_bajo', 'annamitas_sur_montano', 'tenasserim_tailandia_sur',
+    'indochina_central_seco', 'indochina_sureste_siempreverde_seco',
+    'vietnam_sur_seco', 'manglares_indochina', 'manglares_costa_myanmar',
   ]);
 
   it('toda ficha regional declara cultivos salvo las excluidas a propósito', () => {

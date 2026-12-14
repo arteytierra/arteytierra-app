@@ -76,7 +76,7 @@ describe('la ficha del Decán central', () => {
     // el 06 y el 12/11/2026 con las cuatro turberas, que son de bioma 1 pero
     // tampoco salen de la regla.
     expect(ficha().id).toBe(DECAN);
-    expect(Object.keys(BIOMAS_REGIONALES_INDOMALAYA)).toHaveLength(42);
+    expect(Object.keys(BIOMAS_REGIONALES_INDOMALAYA)).toHaveLength(60);
     for (const id of [DECAN, NORTE, SUR]) {
       expect(BIOMAS_REGIONALES_INDOMALAYA[id], id).toBeDefined();
     }

@@ -131,3 +131,52 @@ frase ahora dice que la excepción es el cono volcánico, no la isla.
   capa aparte o alerta puntual. No hecho.
 - **`saberes: []` en las 32**, como en todo el catálogo regional: sin geometría
   con procedencia, licencia y acuerdo, no se atribuye una práctica a un pueblo.
+
+## Addenda — el bloque de Indochina (14/12/2026): 18 fichas que no corrigen nada
+
+Este relevamiento se recortó al revés que los demás: buscó las ecorregiones
+donde el bioma global decía un número equivocado. Eso dejó Indomalaya con 44 de
+106 ecorregiones con ficha, y el resto cayendo al texto del bioma, que a escala
+de bioma no puede decir que el macizo del Kontum es granito y las mesetas de Dac
+Lac basalto.
+
+El 14/12/2026 entraron las 18 de Indochina continental para cubrir ese vacío:
+223 Cardamom, 226 Chin-Arakan, 237 Kayah-Karen, 239 Luang Prabang, 250 costa de
+Myanmar, 255 Annamitas del norte, 256 norte de Indochina, 257 norte de Khorat,
+258 Tailandia-Laos, 259 Triángulo Norte, 260 Vietnam norte, 272 Annamitas del
+sur, 284 Tenasserim, 291 Indochina central seco, 299 Indochina sureste
+siempreverde seco, 300 Vietnam sur seco, 319 manglares de Indochina y 321
+manglares de la costa de Myanmar. Indomalaya queda en 62 de 106, y el catálogo
+regional entero en 462 de 846.
+
+Tres cosas de este lote que importan más que las fichas:
+
+1. **Ninguna propone modificador de aptitud, y es una decisión.** La regla del
+   −25 necesita la fracción de suelo con limitante severa adentro del polígono,
+   y para estos 18 no se extrajo ni HWSD v2 ni SoilGrids. Un delta sin esa
+   fracción sería inventarla. La abstención no es silencio: cada ficha dice en
+   `suelos` qué sustrato tiene según la fuente y que el reparto no se relevó, que
+   es lo que la convierte en una indicación de dónde ir a medir. Están
+   declaradas en `DE_COBERTURA`, en `aptitudIndomalaya.test.ts`, que es una
+   tercera categoría al lado de las dos que ya había.
+
+2. **La candidata a corregir ya está identificada: 272.** La ficha de WWF dice
+   que los basaltos meteorizados de Dac Lac, Pleiku y los Bolovens producen
+   suelos muy fértiles con buen potencial agrícola, que es exactamente lo
+   contrario del argumento con el que el bioma húmedo penaliza la huerta. Pero el
+   mismo polígono tiene el macizo granítico del Kontum, donde el bioma tiene
+   razón, y sin el reparto de las dos mitades el número no se mueve. Un test fija
+   que el −25 sigue en pie y que la contradicción está escrita.
+
+3. **El código de WWF no se deduce del ECO_ID.** El desfase entre el ECO_ID de
+   RESOLVE y el `IM0xxx` de la ficha cambia a lo largo de la lista, así que los
+   18 se verificaron página por página contra el título y el `SCIENTIFIC CODE`.
+   Los manglares no están en la serie `IM01xx`/`IM02xx` sino en `IM14xx`: 319 es
+   `IM1402` y 321 es `IM1404`.
+
+Y lo que este lote **no** trajo: la lista de cultivos. Escribió la descripción
+del territorio y no la estadística de superficie sembrada, que es otro
+relevamiento. Las 16 de tierra firme quedan declaradas con motivo `sin_curar` en
+`lib/sinCultivos.ts` —que es el inventario de ese pendiente, y la cuenta sólo
+sube si alguien lo declara a mano— y las dos de manglar con el `no_corresponde`
+que comparten los otros ocho manglares del catálogo.

@@ -86,16 +86,49 @@ const FUERA_DE_LA_REGLA = [
   'pantanos_turba_borneo', 'pantanos_turba_malaca',
 ];
 
+/**
+ * La tercera categoría, y es distinta de las dos de arriba: las 18 de Indochina
+ * del 14/12/2026 **no entraron por la regla ni la rompieron a propósito**. No
+ * entraron por ella.
+ *
+ * Indomalaya tenía 44 de 106 ecorregiones con ficha y el resto caía al texto del
+ * bioma global, que a escala de bioma no puede decir que el macizo del Kontum es
+ * granito y las mesetas de Dac Lac basalto. Este lote cubrió ese vacío: escribió
+ * la descripción del territorio y **ninguna de las 18 propone modificador**,
+ * porque la regla del −25 necesita la fracción de suelo con limitante severa
+ * adentro del polígono y para estos 18 no se extrajo ni HWSD v2 ni SoilGrids.
+ *
+ * Por qué no van en `SIN_MODIFICADOR`, que también son abstenciones: esas diez
+ * se abstuvieron **habiendo mirado** las dos bases, porque discrepaban por más
+ * de 5 puntos, y el comentario de ese test —«eso no se arregla eligiendo una»—
+ * no describe el caso de acá. Estas 18 se abstienen porque nadie miró todavía.
+ * Son dos pendientes distintos y mezclarlos haría que completar uno pareciera
+ * completar el otro.
+ *
+ * El día que se extraiga el reparto de alguna, la ficha sale de esta lista y
+ * entra en la cuenta de la regla, con su delta y su razón. La candidata más
+ * clara es `annamitas_sur_montano`: ver su campo `suelos`.
+ */
+const DE_COBERTURA = [
+  'cardamomo_camboya', 'chin_arakan_montano', 'kayah_karen_montano',
+  'luang_prabang_montano', 'myanmar_costero', 'annamitas_norte',
+  'indochina_norte_subtropical', 'khorat_norte_deciduo',
+  'tailandia_laos_deciduo', 'triangulo_norte_subtropical',
+  'vietnam_norte_bajo', 'annamitas_sur_montano', 'tenasserim_tailandia_sur',
+  'indochina_central_seco', 'indochina_sureste_siempreverde_seco',
+  'vietnam_sur_seco', 'manglares_indochina', 'manglares_costa_myanmar',
+];
+
 /** Las fichas que sí salieron de la regla: el cohorte sobre el que valen los
  *  invariantes de abajo. */
 const DE_LA_REGLA = () =>
   Object.entries(BIOMAS_REGIONALES_INDOMALAYA)
-    .filter(([id]) => !FUERA_DE_LA_REGLA.includes(id));
+    .filter(([id]) => !FUERA_DE_LA_REGLA.includes(id) && !DE_COBERTURA.includes(id));
 
 describe('el lote entero', () => {
-  it('son 42 fichas, 32 de la regla y 22 de ésas corrigen el número', () => {
+  it('son 60 fichas, 32 de la regla y 22 de ésas corrigen el número', () => {
     const ids = Object.keys(BIOMAS_REGIONALES_INDOMALAYA);
-    expect(ids).toHaveLength(42);
+    expect(ids).toHaveLength(60);
 
     const deLaRegla = DE_LA_REGLA().map(([id]) => id);
     expect(deLaRegla).toHaveLength(32);
@@ -110,6 +143,31 @@ describe('el lote entero', () => {
       expect(BIOMAS_REGIONALES_INDOMALAYA[id], id).toBeDefined();
       expect(BIOMAS_REGIONALES_INDOMALAYA[id]!.aptitud?.length, id).toBeGreaterThan(0);
     }
+  });
+
+  it('las 18 de cobertura existen, se abstienen, y dicen en qué sustrato', () => {
+    // Si alguien les pone un delta sin extraer el reparto de suelo, este test lo
+    // frena. Y la segunda mitad es la que importa: abstenerse no es callarse.
+    // Cada una tiene que decir en `suelos` qué sustrato tiene y que el reparto
+    // no se relevó, porque es lo único que convierte la abstención en una
+    // indicación de dónde ir a medir.
+    expect(DE_COBERTURA).toHaveLength(18);
+    for (const id of DE_COBERTURA) {
+      const f = BIOMAS_REGIONALES_INDOMALAYA[id];
+      expect(f, id).toBeDefined();
+      expect(f!.aptitud, id).toBeUndefined();
+      expect(f!.suelos.length, id).toBeGreaterThan(200);
+    }
+
+    // Y la que más lo necesita, nombrada: la ficha de WWF dice que los basaltos
+    // meteorizados de estas mesetas dan suelos muy fértiles, que es lo contrario
+    // de lo que el bioma húmedo afirma para penalizar la huerta. El número no se
+    // mueve porque el mismo polígono tiene el granito del Kontum, y eso tiene
+    // que estar escrito y no sólo sabido.
+    const annamitas = BIOMAS_REGIONALES_INDOMALAYA['annamitas_sur_montano']!;
+    expect(annamitas.suelos).toMatch(/Kontum/);
+    expect(annamitas.suelos).toMatch(/basalto/i);
+    expect(delta(efectiva('annamitas_sur_montano', HUMEDO), 'huerta')).toBe(-25);
   });
 
   it('las que se abstienen son exactamente las declaradas, y no traen aptitud', () => {

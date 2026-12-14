@@ -1,7 +1,7 @@
 /**
  * Por qué estas ecorregiones no llevan lista de cultivos.
  *
- * Son las 26 fichas regionales que no declaran `cultivos`, y hasta el
+ * Son las 44 fichas regionales que no declaran `cultivos`, y hasta el
  * 22/11/2026 la ausencia tenía una sola lectura en todo el programa: «todavía
  * no está curada». De ahí salían dos afirmaciones falsas en lugares distintos.
  * El bloque «en esta ecorregión» ofrecía el catálogo por clase Köppen con el
@@ -31,17 +31,23 @@
  * entradas con motivo `sin_curar` son, literalmente, lo que falta curar, y se
  * leen de un vistazo en vez de salir de una consulta al catálogo entero.
  *
- * Nacieron tres y **hoy no queda ninguna**, el mismo día. Dos eran el Decán
- * —norte y sur— y la tercera Galápagos, y las tres se curaron con estadística
+ * Nacieron tres el 22/11/2026 y las tres se curaron el mismo día. Dos eran el
+ * Decán —norte y sur— y la tercera Galápagos, y se curaron con estadística
  * oficial de superficie sembrada: los planes de contingencia agrícola de
  * distrito del ICAR-CRIDA para la India y el boletín zonal del MAG-SIPA para
  * Ecuador. De dónde salió cada número, y cuáles cultivos quedaron afuera porque
  * `lib/especies.ts` todavía no los tiene —el ragi y el urad entre ellos—, está
  * en `_research/CULTIVOS_SIN_CURAR.md`.
  *
- * Que el motivo quede sin usar no quiere decir que sobre: una ecorregión nueva
- * sin lista entra por ahí, y el test está escrito para que esa cuenta pueda
- * bajar sola y no pueda subir sin que alguien lo decida.
+ * **Hoy hay dieciséis esperando**, y entraron todas juntas el 14/12/2026 con el
+ * bloque de cobertura de Indochina. Ahí está el otro uso del motivo, el que el
+ * test siempre anticipó: una ecorregión nueva sin lista entra por acá, la cuenta
+ * sube, y subir obliga a declararlo a mano en vez de dejar que pase de largo.
+ * Ese lote escribió la descripción del territorio —vegetación, fauna, suelos,
+ * especies nativas— y no la estadística de superficie sembrada, que es otro
+ * relevamiento y no se hizo. Las dos de manglar del mismo lote no están acá con
+ * `sin_curar` sino con el `no_corresponde` que comparten los otros ocho
+ * manglares, porque en una planicie de marea la lista no falta: no corresponde.
  *
  * ## Cómo se escribe una entrada
  *
@@ -76,13 +82,26 @@ const MANGLAR: SinCultivos = {
   uso: null,
 };
 
+/** Repetido en las dieciséis de Indochina del 14/12/2026, que comparten
+ *  exactamente el argumento: la ficha describe el territorio y la estadística de
+ *  superficie sembrada del polígono no se relevó. El detalle no nombra el lugar
+ *  porque no hay nada del lugar que decir todavía: lo que hay que decir es que
+ *  la lista que se está ofreciendo es la gruesa y de dónde sale. */
+const INDOCHINA_POR_CURAR: SinCultivos = {
+  motivo: 'sin_curar',
+  detalle: 'Esta ecorregión entró con el bloque de cobertura de Indochina, que escribió la descripción del territorio y no la lista de cultivos: no se relevó estadística de superficie sembrada para este polígono. La lista que se ofrece mientras tanto sale del catálogo por clase climática, que es más gruesa y no distingue una ecorregión de su vecina, así que conviene contrastarla con lo que se siembre en la zona.',
+  uso: null,
+};
+
 export const SIN_CULTIVOS: Record<string, SinCultivos> = {
-  // ─── Manglares (8) ──────────────────────────────────────────────────────────
+  // ─── Manglares (10) ─────────────────────────────────────────────────────────
   manglares_antillanos: MANGLAR,
   manglares_centroamericanos: MANGLAR,
   manglares_mexico: MANGLAR,
   manglares_amazon_orinoco_caribe_sur: MANGLAR,
   manglares_atlantico_sur_brasil: MANGLAR,
+  manglares_indochina: MANGLAR,
+  manglares_costa_myanmar: MANGLAR,
   manglares_pacifico_suramericano: MANGLAR,
   golfo_persico_mangle: {
     motivo: 'no_corresponde',
@@ -197,12 +216,29 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
     uso: 'pastoril extensivo',
   },
 
-  // ─── Falta la lista, y nada más (0) ───────────────────────────────────────
-  // Acá estaban `decan_norte_sal`, `decan_sur_elefantes` y
-  // `galapagos_matorral_xerico`, que eran el pendiente de verdad: había
+  // ─── Falta la lista, y nada más (16) ──────────────────────────────────────
+  // Las dieciséis de Indochina del 14/12/2026. Curar una la saca de acá y le
+  // pone `cultivos` en el catálogo; el test de arriba cuenta las que quedan.
+  cardamomo_camboya: INDOCHINA_POR_CURAR,
+  chin_arakan_montano: INDOCHINA_POR_CURAR,
+  kayah_karen_montano: INDOCHINA_POR_CURAR,
+  luang_prabang_montano: INDOCHINA_POR_CURAR,
+  myanmar_costero: INDOCHINA_POR_CURAR,
+  annamitas_norte: INDOCHINA_POR_CURAR,
+  indochina_norte_subtropical: INDOCHINA_POR_CURAR,
+  khorat_norte_deciduo: INDOCHINA_POR_CURAR,
+  tailandia_laos_deciduo: INDOCHINA_POR_CURAR,
+  triangulo_norte_subtropical: INDOCHINA_POR_CURAR,
+  vietnam_norte_bajo: INDOCHINA_POR_CURAR,
+  annamitas_sur_montano: INDOCHINA_POR_CURAR,
+  tenasserim_tailandia_sur: INDOCHINA_POR_CURAR,
+  indochina_central_seco: INDOCHINA_POR_CURAR,
+  indochina_sureste_siempreverde_seco: INDOCHINA_POR_CURAR,
+  vietnam_sur_seco: INDOCHINA_POR_CURAR,
+  // Acá estuvieron antes `decan_norte_sal`, `decan_sur_elefantes` y
+  // `galapagos_matorral_xerico`, que eran otro tipo de pendiente: había
   // agricultura documentada y la ficha no decía cuál. Las tres tienen su lista
-  // desde el 22/11/2026 y por eso salieron de acá. La sección queda, vacía,
-  // porque es donde entra la próxima.
+  // desde el 22/11/2026 y por eso salieron de acá.
 };
 
 /**

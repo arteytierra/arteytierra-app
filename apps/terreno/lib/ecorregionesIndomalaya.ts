@@ -1,7 +1,7 @@
 /**
  * ECO_ID de RESOLVE de Indomalaya: el sur de Asia, Indochina y la Sonda.
  *
- * Son 43 ECO_ID y 42 fichas —`java_bali_montano` cubre 229 y 288—, y no salieron
+ * Son 61 ECO_ID y 60 fichas —`java_bali_montano` cubre 229 y 288—, y no salieron
  * de enumerar una envolvente como los lotes de la UE o el norte de África. Este
  * lote se recortó al revés: se buscaron las ecorregiones donde el bioma global
  * `resolve_bosque_tropical_humedo` estaba **diciendo un número equivocado**.
@@ -156,10 +156,41 @@
  * El veredicto está en
  * `_research/_encargos/RESPUESTAS_FICHAS_FASE_4_LOTES_09_10.md`.
  *
- * Lo que este lote **no** cubre: el resto de Indomalaya (península malaya,
- * Borneo de tierra firme, Nueva Guinea, el Himalaya, Indochina seca) sigue
- * cayendo al bioma global. No es un olvido: son las que corregían un número,
- * no las de una región cerrada.
+ * ## Y el 14/12/2026 entraron 18 que no corrigen ningún número
+ *
+ * El bloque de Indochina continental: las montañas Cardamom (223), las sierras
+ * Chin y el Arakan Yoma (226), Kayah-Karen (237), Luang Prabang (239), la costa
+ * de Myanmar (250), los Annamitas del norte (255) y del sur (272), los bosques
+ * subtropicales del norte de Indochina (256) y del Triángulo Norte (259), el
+ * norte de Khorat (257), el norte de Tailandia y Laos (258), las tierras bajas
+ * del norte (260) y del sur (300) de Vietnam, Tenasserim (284), los bosques
+ * secos del centro (291) y los siempreverdes secos del sureste (299) de
+ * Indochina, y los dos manglares, el de Indochina (319) y el de la costa de
+ * Myanmar (321).
+ *
+ * Estas 18 **no entraron por la regla del número**: entraron porque Indomalaya
+ * tenía 44 de 106 ecorregiones con ficha y el resto caía al texto del bioma
+ * global, que a escala de bioma no puede decir que el Kontum es granito y Dac
+ * Lac basalto. Ninguna propone modificador de aptitud, y el porqué está en el
+ * encabezado de `biomasRegionalesIndomalaya.ts`: sin el reparto de suelo del
+ * polígono, el delta se inventaría.
+ *
+ * Dos cosas prácticas de este lote, por si hace falta volver a leer las fuentes:
+ *
+ * 1. **El código de WWF no se deduce del ECO_ID.** El desfase entre el ECO_ID de
+ *    RESOLVE y el `IM0xxx` de la ficha de WWF cambia a lo largo de la lista, así
+ *    que los 18 se verificaron página por página contra el título y el
+ *    `SCIENTIFIC CODE`. Los manglares no están en la serie `IM01xx`/`IM02xx`
+ *    sino en `IM14xx`: 319 es `IM1402` y 321 es `IM1404`.
+ * 2. **Esas páginas se autodeclaran desactualizadas** —«no longer being updated
+ *    … for historical reference only»—. Se citan igual porque describen los
+ *    mismos polígonos que la app consulta, y las superficies van en millas
+ *    cuadradas porque así las publica la fuente, con la conversión al lado.
+ *
+ * Lo que sigue **sin** cubrir: el resto de Indomalaya (península malaya, Borneo
+ * de tierra firme, Nueva Guinea, el Himalaya, el pinar del noreste de la India)
+ * cae al bioma global. 304 y 307 quedaron afuera a propósito de este bloque: son
+ * del lado indio e himalayo, no de Indochina.
  *
  * Los nombres del comentario son los de RESOLVE (`ECO_ID`/`ECO_NAME`).
  */
@@ -220,6 +251,26 @@ export const ECO_ID_INDOMALAYA: Record<number, string> = {
 
   // La península malaya: entra sólo la turbera, que es la que corrige el número
   264: 'pantanos_turba_malaca',      // Peninsular Malaysian peat swamp forests
+
+  // Indochina continental — el bloque del 14/12/2026, que entró por cobertura
+  223: 'cardamomo_camboya',             // Cardamom Mountains rain forests
+  226: 'chin_arakan_montano',           // Chin Hills-Arakan Yoma montane forests
+  237: 'kayah_karen_montano',           // Kayah-Karen montane rain forests
+  239: 'luang_prabang_montano',         // Luang Prabang montane rain forests
+  250: 'myanmar_costero',               // Myanmar coastal rain forests
+  255: 'annamitas_norte',               // Northern Annamites rain forests
+  256: 'indochina_norte_subtropical',   // Northern Indochina subtropical forests
+  257: 'khorat_norte_deciduo',          // Northern Khorat Plateau moist deciduous forests
+  258: 'tailandia_laos_deciduo',        // Northern Thailand-Laos moist deciduous forests
+  259: 'triangulo_norte_subtropical',   // Northern Triangle subtropical forests
+  260: 'vietnam_norte_bajo',            // Northern Vietnam lowland rain forests
+  272: 'annamitas_sur_montano',         // Southern Annamites montane rain forests
+  284: 'tenasserim_tailandia_sur',      // Tenasserim-South Thailand semi-evergreen rain forests
+  291: 'indochina_central_seco',        // Central Indochina dry forests — bioma 2
+  299: 'indochina_sureste_siempreverde_seco', // Southeast Indochina dry evergreen forests — bioma 2
+  300: 'vietnam_sur_seco',              // Southern Vietnam lowland dry forests — bioma 2
+  319: 'manglares_indochina',           // Indochina mangroves — bioma 14, IM1402
+  321: 'manglares_costa_myanmar',       // Myanmar Coast mangroves — bioma 14, IM1404
 
   // Filipinas
   241: 'luzon_bajo',                 // Luzon rain forests

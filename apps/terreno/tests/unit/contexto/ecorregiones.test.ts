@@ -89,13 +89,13 @@ describe('catálogos de fichas', () => {
   it('toda ficha regional trae especies, salvo una y con motivo', () => {
     // 22 escritas a mano + 57 americanas + 10 canadienses + 8 europeas
     // + 28 de la UE y sus asociados + 28 de Medio Oriente + 14 del norte de
-    // África mediterráneo + 40 de Indomalaya + 2 de Australasia
+    // África mediterráneo + 58 de Indomalaya + 2 de Australasia
     // + 47 sudamericanas + 2 del África tropical y austral.
     //
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(260);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(278);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -148,9 +148,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 333 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 353 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(335);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(353);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -381,19 +381,43 @@ describe('lista blanca de ecorregiones', () => {
       [286, 'pantanos_tonle_sap_mekong_turba'],
       [221, 'pantanos_turba_borneo'],
       [264, 'pantanos_turba_malaca'],
+      // Indochina continental, 14/12/2026. El código de WWF no se deduce del
+      // ECO_ID —el desfase cambia a lo largo de la lista— y los 18 se
+      // verificaron página por página; los dos manglares están en la serie
+      // IM14xx y no en la IM01xx.
+      [223, 'cardamomo_camboya'],
+      [226, 'chin_arakan_montano'],
+      [237, 'kayah_karen_montano'],
+      [239, 'luang_prabang_montano'],
+      [250, 'myanmar_costero'],
+      [255, 'annamitas_norte'],
+      [256, 'indochina_norte_subtropical'],
+      [257, 'khorat_norte_deciduo'],
+      [258, 'tailandia_laos_deciduo'],
+      [259, 'triangulo_norte_subtropical'],
+      [260, 'vietnam_norte_bajo'],
+      [272, 'annamitas_sur_montano'],
+      [284, 'tenasserim_tailandia_sur'],
+      [291, 'indochina_central_seco'],
+      [299, 'indochina_sureste_siempreverde_seco'],
+      [300, 'vietnam_sur_seco'],
+      [319, 'manglares_indochina'],
+      [321, 'manglares_costa_myanmar'],
     ];
-    expect(im).toHaveLength(43);
+    expect(im).toHaveLength(61);
     for (const [eco, ficha] of im) expect(fichaDeEcorregion(eco), String(eco)).toBe(ficha);
   });
 
   it('el resto de Indomalaya sigue cayendo al bioma global, y es a propósito', () => {
     // El lote cubrió las 32 que corregían un número, más las tres del Decán
-    // después, y no una región cerrada.
-    // Estos tres son ECO_ID reales del rango indomalayo que quedaron sin
-    // curar; no se ponen sus nombres porque no se verificaron contra el
-    // FeatureServer. Si algún día se cierra Indomalaya dejan de ser null y
-    // hay que venir a sacarlos de acá.
-    for (const eco of [226, 259, 272]) {
+    // después y las 18 de Indochina del 14/12/2026, y no una región cerrada.
+    // Acá estaban 226, 259 y 272, que entraron con ese bloque y dejaron de ser
+    // null. Los dos que quedan son ECO_ID reales del rango indomalayo que
+    // siguen sin curar, y quedaron afuera del bloque de Indochina a propósito:
+    // son del lado indio e himalayo. No se ponen sus nombres porque no se
+    // verificaron contra el FeatureServer. Si algún día se cierra Indomalaya
+    // dejan de ser null y hay que venir a sacarlos de acá.
+    for (const eco of [304, 307]) {
       expect(fichaDeEcorregion(eco), String(eco)).toBeNull();
     }
   });

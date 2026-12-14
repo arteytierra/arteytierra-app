@@ -78,16 +78,37 @@ describe('toda ficha sin cultivos declara por qué', () => {
    * romper nada, y agregar una ecorregión nueva sin lista la sube y rompe.
    *
    * Nacieron tres el 22/11/2026 —Decán norte, Decán sur y Galápagos— y se
-   * curaron el mismo día con estadística oficial de superficie sembrada. Que
-   * esto sea `[]` no significa que el motivo sobre: significa que no hay
-   * ninguna esperando.
+   * curaron el mismo día con estadística oficial de superficie sembrada.
+   *
+   * Las dieciséis de ahora entraron juntas el 14/12/2026 con el bloque de
+   * cobertura de Indochina, y están escritas una por una a propósito: la cuenta
+   * sube sólo si alguien viene acá y lo declara. Curar una es sacarla de esta
+   * lista y ponerle `cultivos` en el catálogo, y entonces la de abajo —la que
+   * exige que las curadas tengan lista y no declaración— empieza a cuidarla.
    */
-  it('ya no queda ninguna esperando la lista', () => {
+  it('las que esperan la lista son exactamente las dieciséis declaradas', () => {
     const porCurar = Object.entries(SIN_CULTIVOS)
       .filter(([, d]) => d.motivo === 'sin_curar')
       .map(([id]) => id)
       .sort();
-    expect(porCurar).toEqual([]);
+    expect(porCurar).toEqual([
+      'annamitas_norte',
+      'annamitas_sur_montano',
+      'cardamomo_camboya',
+      'chin_arakan_montano',
+      'indochina_central_seco',
+      'indochina_norte_subtropical',
+      'indochina_sureste_siempreverde_seco',
+      'kayah_karen_montano',
+      'khorat_norte_deciduo',
+      'luang_prabang_montano',
+      'myanmar_costero',
+      'tailandia_laos_deciduo',
+      'tenasserim_tailandia_sur',
+      'triangulo_norte_subtropical',
+      'vietnam_norte_bajo',
+      'vietnam_sur_seco',
+    ]);
   });
 
   /**
@@ -127,8 +148,8 @@ describe('toda ficha sin cultivos declara por qué', () => {
       (a, d) => { a[d.motivo] = (a[d.motivo] ?? 0) + 1; return a; }, {});
     expect(cuenta['no_corresponde']).toBeGreaterThanOrEqual(20);
     expect(cuenta['otro_uso']).toBe(2);          // Pilbara y mulga
-    expect(cuenta['sin_curar']).toBeUndefined(); // se curaron las tres
-    expect(Object.keys(cuenta).sort()).toEqual(['no_corresponde', 'otro_uso']);
+    expect(cuenta['sin_curar']).toBe(16);        // las de Indochina
+    expect(Object.keys(cuenta).sort()).toEqual(['no_corresponde', 'otro_uso', 'sin_curar']);
   });
 
   /**

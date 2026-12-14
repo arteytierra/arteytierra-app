@@ -1,5 +1,5 @@
 /**
- * Fichas regionales de Indomalaya: 42 fichas para 43 ECO_ID.
+ * Fichas regionales de Indomalaya: 60 fichas para 61 ECO_ID.
  *
  * El alcance y el porqué del recorte están en `ecorregionesIndomalaya.ts`. Acá
  * va lo que hay que saber para tocar los números.
@@ -76,6 +76,40 @@
  *    catechu y Acacia arabica en la llanura del Decán— y la advertencia de que
  *    parte de estos matorrales son series de reemplazo de las series más
  *    húmedas, o sea que encontrar matorral no prueba que el sitio no dé más.
+ *
+ * ## Y las 18 del 14/12/2026 no corrigen ningún número: son cobertura
+ *
+ * El bloque de Indochina continental —18 ecorregiones, de las montañas Cardamom
+ * al delta del Irrawaddy— entró por un motivo distinto de todos los anteriores:
+ * **no corrige un número, cubre un vacío**. Indomalaya tenía 44 de 106
+ * ecorregiones con ficha y el resto caía al texto del bioma global, que a escala
+ * de bioma no puede decir que el Kontum es granito y Dac Lac basalto.
+ *
+ * Por eso **ninguna de las 18 propone modificador de aptitud**, y eso también es
+ * una decisión y no un olvido: la regla del −25 necesita la fracción de suelo
+ * con limitante severa adentro del polígono, y para estos 18 polígonos no se
+ * extrajo ni HWSD v2 ni SoilGrids. Proponer un delta sin esa fracción sería
+ * inventarla. Cada ficha lo dice en su propio campo `suelos`, con lo que la
+ * fuente sí afirma del sustrato —karst calizo, arenisca mesozoica, basalto
+ * meteorizado, arena roja sobre granito, aluvión de delta— y con dónde hay que
+ * ir a mirar en el predio. Están declaradas en `DE_COBERTURA`, en
+ * `tests/unit/contexto/aptitudIndomalaya.test.ts`, que es una tercera categoría
+ * al lado de las dos que ya había: ni salieron de la regla ni la rompieron a
+ * propósito, no entraron por ella.
+ *
+ * La candidata más clara a corregirse el día que se extraiga el reparto es
+ * `annamitas_sur_montano` (272): la ficha de WWF dice de los basaltos
+ * meteorizados de Dac Lac, Pleiku y los Bolovens que producen suelos muy
+ * fértiles con buen potencial agrícola, que es exactamente lo contrario de lo
+ * que el bioma húmedo afirma para penalizar la huerta. Pero el mismo polígono
+ * tiene el macizo granítico del Kontum, donde el bioma tiene razón, y sin saber
+ * cuánto pesa cada mitad el número no se mueve.
+ *
+ * Las dos de manglar —319 Indochina y 321 costa de Myanmar— van además sin
+ * `cultivos` por el motivo `no_corresponde` que comparten los otros ocho
+ * manglares del catálogo, y las otras 16 con `sin_curar`: la cobertura escribió
+ * la descripción del territorio, no la estadística de superficie sembrada. Ver
+ * `lib/sinCultivos.ts`, que es el inventario de ese pendiente.
  *
  * ## La regla que produjo los otros modificadores es nuestra, no de HWSD
  *
@@ -1451,5 +1485,374 @@ export const BIOMAS_REGIONALES_INDOMALAYA: Record<string, BiomaFicha> = {
       { uso: 'reserva', delta: 15, razon: 'Se confirma el número del bioma, y acá el argumento es de superficie y no de costra biológica. Once áreas protegidas apenas cubren el 1 % de la ecorregión, y la propia evaluación dice que todavía quedan manchones dispersos del hábitat original que pueden y deberían conservarse. Lo que depende de esos manchones tiene nombre: la única población conocida de la corredora de Jerdon, la avutarda india, el florican menor y la cícada endémica Cycas beddomei. Y la primera acción recomendada está dirigida a la tierra de afuera de las reservas: evitar más conversión y degradación de los manchones que quedan, incluido el control de las invasoras. Si una parte del predio es matorral o bosque seco en pie, dejarla y controlar Prosopis es exactamente lo que la evaluación pide, y es también lo que evita que el pastoreo se corra a la reserva de al lado.' },
     ],
     fuentes: [ONE_EARTH_315, GSDA_DHULE, DIVCOM_NASHIK, FAO_FORMACIONES, SOILGRIDS, HENGL, RESOLVE],
+  },
+  // ─────────────────────────────────────────────────────────────────────────
+  // Indochina continental — las 18 del 14/12/2026, que entraron por cobertura
+  // ─────────────────────────────────────────────────────────────────────────
+  // Ninguna de estas propone modificador de aptitud: ver el encabezado y
+  // `DE_COBERTURA` en `tests/unit/contexto/aptitudIndomalaya.test.ts`.
+
+  // KH/TH · ECO_ID 223 · bioma 1 · confianza media
+  cardamomo_camboya: {
+    id: 'cardamomo_camboya',
+    nombre: 'Selvas de las montañas Cardamom',
+    emoji: '🌿',
+    color: '#2F6B4F',
+    resumen: 'Selvas siempreverdes húmedas sobre las montañas Cardamom —Kravanh— y la cordillera del Elefante —Dom Rei— en el suroeste de Camboya, con un tramo en el sureste de Tailandia y la isla de Phu Quoc: 17.100 millas cuadradas, unos 44.300 km², y uno de los pocos bloques de Indochina que WWF todavía clasifica como relativamente estable e intacto. La cordillera sube del nivel del mar a más de 1.500 m y corta el monzón: las laderas del suroeste reciben de 3.000 a 4.000 mm con una estación seca corta, el valle Esmeralda cerca de Bokor pasa de 5.000 mm y Kirirom, más adentro de la misma cordillera, apenas 2.000. Es también de las menos exploradas: aislamiento, humedad estable y relieve quebrado son los ingredientes de la especiación, así que es de esperar que todavía aparezcan especies nuevas.',
+    vegetacion: 'Una de las dominantes del dosel es Hopea pierrei, un árbol chico de distribución acotada fuera de esta zona. En la franja costera el dosel alto siempreverde era de dipterocarpáceas —Shorea hypochra, Anisoptera costata, Dipterocarpus costatus, Hopea odorata— con Parkia streptocarpa, Heritiera javanica, Swintonia pierrei y Syzygium cinereum, y ese bosque hoy casi desapareció. En las depresiones mal drenadas de la cordillera del Elefante hay una selva enana que no pasa los 12 m, dominada por las coníferas Dacrydium elatum y Podocarpus neriifolius. Arriba de los 700 m manda la selva montana, con dosel cerrado de hasta 30 m, Fagáceas dominantes —Lithocarpus cambodiensis, Castanopsis cambodiana—, Lauráceas y Mirtáceas, sotobosque de palmas y helechos arborescentes y orquídeas epífitas donde entra la niebla. Y sobre la meseta de arenisca del sur hay otro bosque enano, de 5 a 10 m, sobre suelos ácidos y esqueléticos.',
+    fauna: 'Más de 100 especies de mamíferos, sin endemismos conocidos, pero con los regímenes de disturbio natural y la dinámica depredador-presa todavía funcionando, que es lo que vuelve única a esta ecorregión en Indochina: tigre (Panthera tigris), elefante asiático (Elephas maximus), pantera nebulosa (Pardofelis nebulosa), cuón (Cuon alpinus), gaur (Bos gaurus), banteng (Bos javanicus), gibón de cresta (Hylobates pileatus) y serau (Capricornis sumatraensis). La población de elefantes de la Cardamom y la cordillera del Elefante está considerada la más importante de Camboya y de las mayores de Indochina, aunque hace falta censarla para confirmarlo.',
+    suelos: 'Las dos cordilleras son de arenisca mesozoica con manchones de caliza y de roca volcánica; los basaltos más jóvenes son los que dan las gemas de la región —rubíes, zafiros y circones— y el sector noreste son crestas de granito que llegan a 1.813 m en el Phnom Aural, el punto más alto de Camboya. La advertencia de diseño está escrita en la vegetación antes que en el perfil: sobre la meseta de arenisca del sur de la cordillera del Elefante el bosque es enano, de 5 a 10 m, y la propia ficha de WWF lo atribuye a suelos ácidos y esqueléticos. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no mueve el modificador de huerta del bioma: entre el pie de la escarpa y la meseta de arenisca hay dos suelos distintos y lo que corresponde es medir el perfil en el predio.',
+    saberes: [],
+    especies: [
+      'Hopea pierrei',
+      'Dipterocarpus costatus',
+      'Dacrydium elatum',
+      'Lithocarpus cambodiensis',
+      'Castanopsis cambodiana',
+    ],
+    fuentes: [wwf('im0106', 'Cardamom Mountains rain forests'), RESOLVE],
+  },
+
+  // MM/IN · ECO_ID 226 · bioma 1 · confianza media
+  chin_arakan_montano: {
+    id: 'chin_arakan_montano',
+    nombre: 'Selvas montanas de las sierras Chin y el Arakan Yoma',
+    emoji: '⛰️',
+    color: '#4A6B52',
+    resumen: 'Selvas montanas del oeste de Myanmar, con un tramo en el este de la India: 11.500 millas cuadradas, unos 29.800 km², y estado relativamente estable. La cumbre del Natma Taung —monte Victoria, en el noroeste de Myanmar— es un enclave austral de flora templada paleártica a latitud tropical y un refugio, con muchos endemismos arriba de 1.800 m. El área protegida de Natma Taung son 300 km², alrededor del 1 % de la ecorregión. La presión principal es el taunggya, la agricultura de roza y quema de ladera.',
+    vegetacion: 'Abajo, bosque con Bauhinia y Lagerstroemia; entre 1.000 y 2.100 m, Quercus y Castanopsis; arriba, rododendros y comunidades de hierbas alpinas que cubren superficies grandes. En las laderas del Natma Taung hay lirios como Lilium wallichianum y endemismos de altura —Rhododendron burmanicum, R. cuffeanum, Agapetes unwinii, Viola unwinii, Roscoea australis—, y ahí sobrevive Tetracentron sinense, incluida en CITES. El sur de la ecorregión está poco estudiado botánicamente; la sierra de Rongklang es el único sitio conocido de Myanmar para Trichodesma khasianum y Pyrus khasiana.',
+    fauna: 'Gibón hoolock (Hylobates hoolock), tigre (Panthera tigris), pantera nebulosa (Pardofelis nebulosa), leopardo (Panthera pardus), oso malayo (Ursus malayanus) y el thamin o ciervo de Eld. La ecorregión se superpone con una unidad de conservación del tigre de nivel I y con el área de aves endémicas del Himalaya oriental.',
+    suelos: 'La ficha de WWF no describe el perfil de suelo de la ecorregión, y el reparto de clases adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma. Lo que sí está documentado es la presión, y es de manejo: el taunggya deja la ladera larga sin cobertura permanente después del desmonte, que en un relieve que va de 1.000 a más de 3.000 m es el mecanismo de pérdida de suelo que hay que mirar primero.',
+    saberes: [],
+    especies: [
+      'Tetracentron sinense',
+      'Rhododendron burmanicum',
+      'Agapetes unwinii',
+      'Lilium wallichianum',
+      'Castanopsis spp.',
+    ],
+    fuentes: [wwf('im0109', 'Chin Hills-Arakan Yoma montane forests'), RESOLVE],
+  },
+
+  // MM/TH · ECO_ID 237 · bioma 1 · confianza media
+  kayah_karen_montano: {
+    id: 'kayah_karen_montano',
+    nombre: 'Selvas montanas de Kayah-Karen',
+    emoji: '🦇',
+    color: '#3F7A4F',
+    resumen: 'La divisoria montañosa entre el este de Myanmar y el oeste de Tailandia: 46.100 millas cuadradas, unos 119.400 km², y estado relativamente estable. Llueven de 1.500 a 2.000 mm. Buena parte del relieve son sierras de caliza paleozoica con formas kársticas, y la teca aparece acá como especie de clímax y no como plantación. Junto con la cordillera de Tenasserim forma uno de los mejores paisajes que quedan en Indochina para el elefante asiático.',
+    vegetacion: 'Bosque de teca (Tectona grandis) de clímax en las laderas, con bosque siempreverde húmedo en las quebradas y bosque deciduo por sequía sobre la caliza, donde la roca drena rápido y la estación seca se siente más. Los suelos derivados de granito retienen más agua que los de caliza, y esa diferencia se lee en el tipo de bosque antes que en el perfil.',
+    fauna: 'Unas 168 especies de mamíferos. Acá vive el murciélago moscardón (Craseonycteris thonglongyai), el mamífero más chico del mundo, ligado a las cuevas de caliza de esta misma formación.',
+    suelos: 'Sierras de caliza paleozoica con relieve kárstico y sectores de granito. La ficha de WWF registra dos cosas que deciden dónde se pone una huerta: los suelos derivados de granito retienen más agua que los de caliza —donde el bosque se vuelve deciduo por sequía edáfica— y los fondos de valle son angostos pero fértiles. El reparto de clases de suelo adentro del polígono no se relevó, así que esta ficha no mueve el modificador del bioma; lo que agrega es dónde mirar, que es el fondo de valle y no la ladera kárstica.',
+    saberes: [],
+    especies: [
+      'Teca (Tectona grandis)',
+      'Dipterocarpus spp.',
+      'Shorea spp.',
+      'Lagerstroemia spp.',
+    ],
+    fuentes: [wwf('im0119', 'Kayah-Karen montane rain forests'), RESOLVE],
+  },
+
+  // LA/TH/VN · ECO_ID 239 · bioma 1 · confianza media
+  luang_prabang_montano: {
+    id: 'luang_prabang_montano',
+    nombre: 'Selvas montanas de Luang Prabang',
+    emoji: '🌲',
+    color: '#55774A',
+    resumen: 'Las montañas de más de 800 m del norte de Laos, con tramos en Tailandia y Vietnam: 27.700 millas cuadradas, unos 71.700 km², y estado vulnerable. Llueven de 2.000 a 3.000 mm, pero con una estación seca larga. Doce áreas protegidas suman 9.300 km², alrededor del 13 % de la ecorregión.',
+    vegetacion: 'Selva siempreverde con Castanopsis hystrix entre las dominantes, y sobre los suelos delgados y graníticos un clímax edáfico de pino de Khasi (Pinus kesiya) que se sostiene en el suelo esquelético de esquisto arcilloso o arenisca y en el fuego recurrente, no en el clima.',
+    fauna: 'Sin mamíferos ni aves endémicos, aunque eso puede deberse a lo inaccesible de la región y a la falta de relevamientos. Están el langur de François (Semnopithecus francoisi), el langur plateado (S. cristatus), el douc (Pygathrix nemaeus), el tigre (Panthera tigris), el elefante asiático (Elephas maximus), el cuón (Cuon alpinus), el oso negro del Himalaya (Ursus thibetanus), el oso malayo (Ursus malayanus), la pantera nebulosa (Pardofelis nebulosa), el leopardo (Panthera pardus), el thamin (Cervus eldii) y el gaur (Bos gaurus). Más de 540 especies de aves llegan hasta acá, entre ellas el pavo real cuelliverde (Pavo muticus).',
+    suelos: 'Los suelos son delgados y graníticos, y donde el perfil es esquelético —esquisto arcilloso o arenisca— el bosque pasa a pinar, que es el modo en que el suelo se hace ver en esta ecorregión. El reparto de clases adentro del polígono no se relevó, así que esta ficha no propone modificador y hereda el del bioma. Con 2.000 a 3.000 mm y una estación seca larga sobre perfiles delgados, la variable a medir en el predio es la profundidad útil: es lo que separa el sitio que atraviesa la seca del que no.',
+    saberes: [],
+    especies: [
+      'Pino de Khasi (Pinus kesiya)',
+      'Castanopsis hystrix',
+      'Lithocarpus spp.',
+      'Schima wallichii',
+    ],
+    fuentes: [wwf('im0121', 'Luang Prabang montane rain forests'), RESOLVE],
+  },
+
+  // MM/BD · ECO_ID 250 · bioma 1 · confianza media
+  myanmar_costero: {
+    id: 'myanmar_costero',
+    nombre: 'Selvas costeras de Myanmar',
+    emoji: '🌴',
+    color: '#2E7D5B',
+    resumen: 'La franja de selva húmeda de la costa oeste de Myanmar, que entra en Bangladesh: 25.700 millas cuadradas, unos 66.600 km², y estado vulnerable. Tiene poco endemismo y mucha riqueza, y el motivo es su posición: es el corredor entre las subregiones sundaica, indochina e india, con un gradiente de hábitats que va del manglar a la montaña. Cinco áreas protegidas propuestas cubrirían cerca del 4 %.',
+    vegetacion: 'Selva húmeda dominada por dipterocarpáceas, en un gradiente continuo desde el manglar de la costa hasta el bosque de ladera de las sierras del Arakan.',
+    fauna: 'Tigre (Panthera tigris), elefante asiático (Elephas maximus), tapir malayo (Tapirus indicus), cuón (Cuon alpinus), oso malayo (Ursus malayanus), pantera nebulosa (Pardofelis nebulosa), leopardo (Panthera pardus), gato dorado asiático (Felis temmincki) y gaur (Bos gaurus). Hay un mamífero casi endémico, el murciélago Eudiscopus denticulus, y uno endémico, el pipistrelo Pipistrellus lophurus, y más de 350 especies de aves. El rinoceronte de Sumatra formaba parte de este ecosistema y se extinguió acá: el último se capturó en 1984 en el Arakan Yoma.',
+    suelos: 'La ficha de WWF no describe el perfil de suelo de la ecorregión y el reparto de clases adentro del polígono no se relevó, así que esta ficha no propone modificador de aptitud y hereda el del bioma. Lo que define el sitio acá es el gradiente: el mismo polígono va del manglar costero —planicie de marea, salina y anóxica— al bosque de ladera de las sierras, y son dos problemas de diseño distintos que no se resuelven con el mismo número.',
+    saberes: [],
+    especies: [
+      'Dipterocarpus spp.',
+      'Hopea odorata',
+      'Shorea spp.',
+      'Artocarpus spp.',
+    ],
+    fuentes: [wwf('im0132', 'Myanmar coastal rain forests'), RESOLVE],
+  },
+
+  // VN/LA · ECO_ID 255 · bioma 1 · confianza media
+  annamitas_norte: {
+    id: 'annamitas_norte',
+    nombre: 'Selvas de los Annamitas del norte',
+    emoji: '🦌',
+    color: '#39614A',
+    resumen: 'La cordillera Annamita del centro de Laos y Vietnam: 18.200 millas cuadradas, unos 47.100 km², y estado relativamente estable. Llueven de 1.500 a 2.500 mm sobre un relieve en buena parte de karst calizo, y es ese karst de difícil acceso el que explica que queden bloques grandes de hábitat. Es la ecorregión que todavía está mostrando lo que tiene: cada relevamiento nuevo devuelve especies nuevas de mamíferos, aves, peces, reptiles, mariposas y plantas.',
+    vegetacion: 'Selva siempreverde húmeda, con la conífera Fokienia hodginsii entre las especies notables del dosel alto. En los sitios menos húmedos, sobre suelos delgados y ácidos, el bosque cambia de fisonomía.',
+    fauna: 'De los 134 mamíferos conocidos, cuatro son endémicos y tres casi endémicos, y más de la mitad de esa lista son especies descriptas hace poco: el saola (Pseudoryx nghetinhensis), el muntjac gigante (Megamuntiacus vuquangensis) y el muntjac de Truong Son (Muntiacus truongsonensis) están entre ellas. También están el douc (Pygathrix nemaeus), el gibón de mejillas amarillas (Hylobates gabriellae), el langur de François (Semnopithecus francoisi) y el tigre (Panthera tigris).',
+    suelos: 'Karst calizo en buena parte del relieve, que es lo que manda en el agua: la caliza drena por conducto y no por perfil, así que la lluvia alta no garantiza humedad en la zona de raíces. La ficha de WWF registra que los sitios menos húmedos tienen suelos delgados y ácidos. El reparto de clases adentro del polígono no se relevó, así que esta ficha no propone modificador y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Fokienia hodginsii',
+      'Castanopsis spp.',
+      'Lithocarpus spp.',
+      'Dipterocarpus spp.',
+    ],
+    fuentes: [wwf('im0136', 'Northern Annamites rain forests'), RESOLVE],
+  },
+
+  // CN/LA/MM/TH/VN · ECO_ID 256 · bioma 1 · confianza media
+  indochina_norte_subtropical: {
+    id: 'indochina_norte_subtropical',
+    nombre: 'Bosques subtropicales del norte de Indochina',
+    emoji: '🏔️',
+    color: '#4E7249',
+    resumen: 'La ecorregión más grande de este bloque: 168.700 millas cuadradas, unos 436.900 km², repartidos entre el sur de China, Laos, Myanmar, Tailandia y Vietnam, con estado vulnerable. Llueven de 1.200 a 2.500 mm. Es la franja subtropical donde la flora de Indochina se encuentra con la del sur de China, y de ahí sale parte de su rareza botánica.',
+    vegetacion: 'Bosque subtropical con Schima, Michelia y Quercus entre las dominantes. La familia Rhoipteleaceae, monotípica, es endémica de esta franja.',
+    fauna: 'Más de 183 especies de mamíferos, cuatro endémicas y cinco casi endémicas. Entre las amenazadas, el mono chato de Tonkín (Rhinopithecus avunculus), en peligro crítico, y el tigre (Panthera tigris); también el elefante asiático (Elephas maximus), el gaur (Bos gaurus), el serau meridional (Capricornis sumatraensis), el banteng (Bos javanicus), el panda rojo (Ailurus fulgens), el loris pigmeo (Nycticebus pygmaeus), tres especies de macaco (Macaca nemestrina, M. assamensis y M. arctoides), el cuón (Cuon alpinus), el oso negro asiático (Ursus thibetanus) y la pantera nebulosa (Pardofelis nebulosa).',
+    suelos: 'La ficha de WWF no describe el perfil de suelo, y con 436.900 km² repartidos en cinco países cualquier número único sería falso de todos modos: el polígono cruza mesetas de caliza, sierras de arenisca y valles aluviales. El reparto de clases adentro del polígono no se relevó, así que esta ficha no propone modificador de aptitud y hereda el del bioma. Es de las que más conviene resolver en el punto y no en la ficha.',
+    saberes: [],
+    especies: [
+      'Rhoiptelea chiliantha',
+      'Schima wallichii',
+      'Michelia spp.',
+      'Quercus spp.',
+    ],
+    fuentes: [wwf('im0137', 'Northern Indochina subtropical forests'), RESOLVE],
+  },
+
+  // TH/LA · ECO_ID 257 · bioma 1 · confianza media
+  khorat_norte_deciduo: {
+    id: 'khorat_norte_deciduo',
+    nombre: 'Bosques húmedos deciduos del norte de Khorat',
+    emoji: '🍂',
+    color: '#8A7A3C',
+    resumen: 'El borde norte de la meseta de Khorat, sobre el Mekong, entre el noreste de Tailandia y Laos: 6.500 millas cuadradas, unos 16.800 km², y estado crítico o en peligro. En Nong Khai llueven 1.629 mm. Cinco áreas protegidas suman 1.965 km², alrededor del 12 % de la ecorregión. Hay un detalle del Mekong que vale para cualquier diseño en la orilla: la comunidad de aves de bosque de la margen laosiana y la de la tailandesa no son la misma.',
+    vegetacion: 'Bosque húmedo deciduo con Lagerstroemia, Afzelia y Xylia entre las dominantes, en mosaico con bosque siempreverde seco. Esa distinción no es decorativa: en el bosque siempreverde seco hay mucha más diversidad de mamíferos que en el deciduo, porque casi ningún mamífero arborícola come fruto ni follaje de dipterocarpácea, con la excepción de Shorea platyclados.',
+    fauna: 'Gibón de cresta (Hylobates pileatus) y elefante asiático (Elephas maximus) entre las especies en peligro, y cuón (Cuon alpinus), oso negro del Himalaya (Ursus thibetanus), oso malayo (Ursus malayanus), pantera nebulosa (Pardofelis nebulosa) y leopardo (Panthera pardus) entre las amenazadas. El tigre (Panthera tigris), el gaur (Bos gaurus) y el banteng (Bos javanicus) probablemente ya desaparecieron del lado tailandés. El carpintero de collar rojo (Picus rabieri), endémico de Indochina, se encontró en Sangthong, en Laos, y no tan al sur en la margen tailandesa.',
+    suelos: 'La ficha de WWF no describe el perfil de suelo de la ecorregión y el reparto de clases adentro del polígono no se relevó, así que esta ficha no propone modificador de aptitud y hereda el del bioma. Lo que está documentado es la escala del problema: es una de las ecorregiones más chicas del bloque, en estado crítico, con el 12 % protegido, así que la pregunta en el predio es menos de fertilidad que de qué queda en pie alrededor.',
+    saberes: [],
+    especies: [
+      'Lagerstroemia spp.',
+      'Afzelia xylocarpa',
+      'Xylia xylocarpa',
+      'Shorea platyclados',
+    ],
+    fuentes: [wwf('im0138', 'Northern Khorat Plateau moist deciduous forests'), RESOLVE],
+  },
+
+  // TH/LA · ECO_ID 258 · bioma 1 · confianza media
+  tailandia_laos_deciduo: {
+    id: 'tailandia_laos_deciduo',
+    nombre: 'Bosques húmedos deciduos del norte de Tailandia y Laos',
+    emoji: '🪵',
+    color: '#9A8441',
+    resumen: 'Los valles y lomadas del norte de Tailandia y el borde laosiano: 16.300 millas cuadradas, unos 42.200 km², y estado vulnerable. Llueven de 1.000 a 1.200 mm, el mínimo del bloque húmedo. Es bosque de teca de verdad: en el parque Mae Yom la teca es el 27,2 % de los individuos censados.',
+    vegetacion: 'Bosque húmedo deciduo dominado por teca (Tectona grandis), con las demás caducifolias de valle acompañándola. Lo que define la fisonomía es la estación seca marcada sobre una lluvia anual baja para un bosque húmedo.',
+    fauna: 'La mayoría de los mamíferos grandes se extinguió acá entre los años sesenta y setenta, y lo que queda son poblaciones chicas en unos pocos sitios: al menos cinco banteng (Bos javanicus) en el parque Sri Satchanalai y unos pocos gaur (Bos gaurus) en Thung Saleng Luang, más algunos elefantes. Del tigre casi no hay información y es concebible que ya esté extirpado. El río Ping sostenía comunidades ribereñas de aves ligadas a rápidos, bancos de arena e islas —milano brahmán, avefría fluvial, charrán de río—, y el que posiblemente era el mayor tramo de rápidos de la región quedó bajo el embalse de la represa Bhumibol a principios de los sesenta. El pavo real cuelliverde (Pavo muticus) sobrevive en poblaciones chicas, la mayor en el borde norte del parque Mae Yom.',
+    suelos: 'La ficha de WWF no describe el perfil de suelo y el reparto de clases adentro del polígono no se relevó, así que esta ficha no propone modificador de aptitud y hereda el del bioma. El dato que sí decide un diseño está en el agua y no en el suelo: con 1.000 a 1.200 mm y estación seca marcada, y con el antecedente de un embalse que borró el tramo de rápidos más grande de la región, el río de acá no es una fuente que se pueda dar por dada.',
+    saberes: [],
+    especies: [
+      'Teca (Tectona grandis)',
+      'Lagerstroemia spp.',
+      'Dipterocarpus tuberculatus',
+      'Shorea obtusa',
+    ],
+    fuentes: [wwf('im0139', 'Northern Thailand-Laos moist deciduous forests'), RESOLVE],
+  },
+
+  // MM · ECO_ID 259 · bioma 1 · confianza media
+  triangulo_norte_subtropical: {
+    id: 'triangulo_norte_subtropical',
+    nombre: 'Bosques subtropicales del Triángulo Norte',
+    emoji: '🗻',
+    color: '#3C6B57',
+    resumen: 'El extremo norte de Myanmar, en Kachin: 20.800 millas cuadradas, unos 53.900 km², y estado relativamente estable. Está casi todo arriba de 1.500 m, con picos de más de 3.000, y es de las zonas peor relevadas del continente: uno de sus mamíferos endémicos, Muntiacus putaoensis, se descubrió en 1997 durante la última expedición científica a la región.',
+    vegetacion: 'Magnoliáceas y Lauráceas en las cotas bajas y Fagáceas arriba, en el gradiente subtropical a templado que la altura impone.',
+    fauna: 'Casi 140 especies de mamíferos, seis endémicas y tres casi endémicas, varias de ellas topos y musarañas de montaña (Talpa grandis, Scaptonyx fusicauda, Chimarrogale styani). Entre las amenazadas están el tigre (Panthera tigris), el panda rojo (Ailurus fulgens), el elefante asiático (Elephas maximus), el takín (Budorcas taxicolor), el serau meridional (Naemorhedus sumatraensis), tres macacos (Macaca nemestrina, M. assamensis y M. arctoides), el langur capuchino (Semnopithecus pileatus) y el gibón hoolock.',
+    suelos: 'La ficha de WWF no describe el perfil de suelo y el reparto de clases adentro del polígono no se relevó, así que esta ficha no propone modificador de aptitud y hereda el del bioma. A esta altura y con este relieve, lo que condiciona el diseño antes que la fertilidad es la pendiente y la temperatura: el polígono está casi todo arriba de 1.500 m.',
+    saberes: [],
+    especies: [
+      'Magnolia spp.',
+      'Lithocarpus spp.',
+      'Castanopsis spp.',
+      'Rhododendron spp.',
+    ],
+    fuentes: [wwf('im0140', 'Northern Triangle subtropical forests'), RESOLVE],
+  },
+
+  // VN · ECO_ID 260 · bioma 1 · confianza media
+  vietnam_norte_bajo: {
+    id: 'vietnam_norte_bajo',
+    nombre: 'Selvas bajas del norte de Vietnam',
+    emoji: '🌾',
+    color: '#6B8E4E',
+    resumen: 'Las tierras bajas del norte de Vietnam: 8.700 millas cuadradas, unos 22.500 km², y estado crítico o en peligro. Queda menos del 10 % de la vegetación nativa, y buena parte de lo que sobrevive está en Cuc Phuong y Pu Mat. Llueven de 1.800 a 3.000 mm.',
+    vegetacion: 'Lo que queda del dosel es de Hopea, Castanopsis hystrix y Madhuca pasquieri, en manchones sobre un paisaje que hoy es agrícola.',
+    fauna: 'La mayor parte de la biodiversidad se perdió con el hábitat, pero todavía están la civeta de Owston (Hemigalus owstoni), el gibón de mejillas blancas (Hylobates leucogenys), el douc de patas rojas (Pygathrix nemaeus) y el langur de François (Semnopithecus francoisi), más un murciélago endémico (Paracoelops megalotis). Hay más de 300 especies de aves, con la perdiz de Annam (Arborophila merlini) y el faisán de Edwards entre las endémicas y casi endémicas.',
+    suelos: 'La ficha de WWF no describe el perfil de suelo y el reparto de clases adentro del polígono no se relevó, así que esta ficha no propone modificador de aptitud y hereda el del bioma. Acá la advertencia es otra y es de interpretación: con menos del 10 % de vegetación nativa en pie, lo que se encuentra en el predio es un suelo con siglos de uso agrícola encima, y la referencia del bosque original no está disponible para compararlo.',
+    saberes: [],
+    especies: [
+      'Madhuca pasquieri',
+      'Castanopsis hystrix',
+      'Hopea spp.',
+      'Lithocarpus spp.',
+    ],
+    fuentes: [wwf('im0141', 'Northern Vietnam lowland rain forests'), RESOLVE],
+  },
+
+  // VN/LA/KH · ECO_ID 272 · bioma 1 · confianza media
+  annamitas_sur_montano: {
+    id: 'annamitas_sur_montano',
+    nombre: 'Selvas montanas de los Annamitas del sur',
+    emoji: '☕',
+    color: '#4F7A3F',
+    resumen: 'El tramo sur de la cordillera Annamita, entre Vietnam, Laos y Camboya: 18.000 millas cuadradas, unos 46.600 km², y estado vulnerable. Llueven de 1.500 a 2.500 mm. El relieve son dos cosas distintas: el macizo granítico del Kontum y las mesetas de basalto de Dac Lac, Pleiku y los Bolovens.',
+    vegetacion: 'Selva montana siempreverde, con coníferas en las cotas altas y bosque de Fagáceas y Lauráceas en el gradiente medio.',
+    fauna: 'De las 122 especies de mamíferos conocidas, dos son endémicas y tres casi endémicas, entre ellas el gibón de mejillas amarillas (Hylobates gabriellae) y el douc (Pygathrix nemaeus). Están también el tigre, el elefante asiático, el gaur, el banteng, el ciervo de Eld, el serau, la pantera nebulosa, el loris pigmeo (Nycticebus pygmaeus), el macaco cola de cerdo (Macaca nemestrina), el cuón, el oso malayo y la nutria lisa (Lutrogale perspicillata). Hay más de 410 especies de aves, cinco endémicas y cinco casi endémicas. Los bloques grandes de hábitat entraron en una unidad de conservación del tigre de nivel I, pero la caza para el comercio de fauna dejó al tigre y a sus presas muy reducidos.',
+    suelos: 'Es la ficha del bloque donde el suelo más contradice al bioma, y por eso vale decirlo con cuidado. El polígono tiene dos sustratos que no se parecen: el macizo del Kontum es granítico, y las mesetas de Dac Lac, Pleiku y los Bolovens son basálticas. De esos basaltos meteorizados la ficha de WWF dice que producen suelos muy fértiles, con buen potencial agrícola. Eso contradice de frente el argumento con el que el bioma húmedo penaliza la huerta —que en los suelos lixiviados que dominan el bioma la fertilidad está en la biomasa viva y no en el suelo—, pero lo contradice sólo en la parte basáltica: sobre el granito del Kontum el argumento del bioma se sostiene. Cuánto pesa cada mitad adentro del polígono no se relevó, ni en HWSD v2 ni en SoilGrids, así que esta ficha no mueve el número y deja anotado dónde mirar. Es la candidata más clara del bloque a una corrección el día que se extraiga el reparto.',
+    saberes: [],
+    especies: [
+      'Fokienia hodginsii',
+      'Pinus dalatensis',
+      'Lithocarpus spp.',
+      'Castanopsis spp.',
+    ],
+    fuentes: [wwf('im0152', 'Southern Annamites montane rain forests'), RESOLVE],
+  },
+
+  // MM/TH/MY · ECO_ID 284 · bioma 1 · confianza media
+  tenasserim_tailandia_sur: {
+    id: 'tenasserim_tailandia_sur',
+    nombre: 'Selvas semiperennifolias de Tenasserim y el sur de Tailandia',
+    emoji: '🦜',
+    color: '#2F7A52',
+    resumen: 'La península, de Myanmar al norte de Malasia: 37.600 millas cuadradas, unos 97.400 km², y estado relativamente estable. Acá pasa el límite florístico de Kangar-Pattani, donde la flora sundaica reemplaza a la indochina, así que la ecorregión tiene características de las islas del archipiélago malayo y de las montañas de China y la India a la vez. Tiene una de las faunas de vertebrados más íntegras de Indochina y uno de los conjuntos de mamíferos más ricos de Asia.',
+    vegetacion: 'Selva semiperennifolia dominada por dipterocarpáceas, con el karst de Ao Phangnga aportando paredones y cuevas de caliza que el bosque de tierra firme no tiene.',
+    fauna: 'El hábitat de lomada y montaña, relativamente íntegro y continuo, alcanza para sostener poblaciones viables de tigre (Panthera tigris) y elefante asiático (Elephas maximus), y junto con las montañas de Kayah-Karen forma uno de los mejores paisajes de Indochina para el elefante. El muntjac de Fea (Muntiacus feae) es endémico, y acá está la única población de tapir malayo (Tapirus indicus) de esta parte del continente. La pita de Gurney (Pitta gurneyi) es la otra especie emblema.',
+    suelos: 'La ficha de WWF no describe el perfil de suelo de la ecorregión y el reparto de clases adentro del polígono no se relevó, así que esta ficha no propone modificador de aptitud y hereda el del bioma. Lo que sí hay es un aviso de interpretación: sobre el karst de caliza el suelo es somero y discontinuo aunque el bosque de al lado sea alto, y en la península los dos sustratos se alternan a pocos kilómetros.',
+    saberes: [],
+    especies: [
+      'Dipterocarpus spp.',
+      'Shorea spp.',
+      'Hopea odorata',
+      'Parashorea stellata',
+    ],
+    fuentes: [wwf('im0163', 'Tenasserim-South Thailand semi-evergreen rain forests'), RESOLVE],
+  },
+
+  // TH/KH/LA/VN · ECO_ID 291 · bioma 2 · confianza media
+  indochina_central_seco: {
+    id: 'indochina_central_seco',
+    nombre: 'Bosques secos del centro de Indochina',
+    emoji: '🐃',
+    color: '#A08844',
+    resumen: 'El bosque seco deciduo del centro de Indochina, entre Tailandia, Camboya, Laos y Vietnam: 123.600 millas cuadradas, unos 320.100 km², y estado vulnerable. Llueven de 1.000 a 1.500 mm con cinco a siete meses de sequía, que es lo que define todo lo demás.',
+    vegetacion: 'Bosque deciduo de dipterocarpáceas, con Shorea siamensis, Shorea obtusa, Dipterocarpus obtusifolius y Dipterocarpus tuberculatus como dominantes, dosel abierto y pastos abajo. Es el tipo de bosque que el fuego de estación seca mantiene.',
+    fauna: 'Las 167 especies de mamíferos incluyen un conjunto notable de vertebrados grandes amenazados: el kouprey (Bos sauveli) y el ciervo de Eld, en peligro crítico; el tigre, el elefante asiático, el gaur, el banteng, el búfalo de agua salvaje y el serau, en peligro; y el gibón de cresta, dos langures (Semnopithecus cristatus y S. phayrei), el cuón, el oso malayo, la pantera nebulosa y el leopardo. Hay dos murciélagos endémicos (Myotis altarium y Pipistrellus pulveratus). Los bloques grandes de hábitat que quedan se superponen con seis unidades de conservación del tigre de nivel I.',
+    suelos: 'La ficha de WWF no describe el perfil de suelo y el reparto de clases adentro del polígono no se relevó, así que esta ficha no propone modificador de aptitud y hereda el del bioma seco. Lo que manda acá está escrito en el clima: cinco a siete meses de sequía sobre 1.000 a 1.500 mm anuales, con un dosel abierto que deja entrar el sol y un régimen de fuego de estación seca. En ese contexto la pregunta del predio no es de fertilidad sino de reserva de agua y de cortafuegos.',
+    saberes: [],
+    especies: [
+      'Shorea siamensis',
+      'Shorea obtusa',
+      'Dipterocarpus obtusifolius',
+      'Dipterocarpus tuberculatus',
+    ],
+    fuentes: [wwf('im0202', 'Central Indochina dry forests'), RESOLVE],
+  },
+
+  // VN/KH/LA/TH · ECO_ID 299 · bioma 2 · confianza media
+  indochina_sureste_siempreverde_seco: {
+    id: 'indochina_sureste_siempreverde_seco',
+    nombre: 'Bosques siempreverdes secos del sureste de Indochina',
+    emoji: '🐅',
+    color: '#7D8B45',
+    resumen: 'El bosque siempreverde seco del sureste de Indochina, repartido entre Vietnam, Camboya, Laos y Tailandia: 48.000 millas cuadradas, unos 124.300 km², y estado crítico o en peligro. Llueven de 1.200 a 2.000 mm con tres a seis meses secos. Es globalmente sobresaliente por riqueza de especies, sobre todo por su conjunto de vertebrados grandes y los procesos ecológicos que los sostienen.',
+    vegetacion: 'Bosque semiperennifolio y siempreverde seco. Lo que decide dónde se da no es la roca: según la propia ficha, el material parental es indistinto y lo que manda es la humedad que el perfil puede almacenar.',
+    fauna: 'Las 160 especies de mamíferos incluyen tigre, elefante asiático, douc (Pygathrix nemaeus), gibón de mejillas rojas (Hylobates gabriellae), gibón de cresta (Hylobates pileatus), cuón, oso malayo, pantera nebulosa, leopardo, gaur, banteng, rinoceronte de Java, ciervo de Eld y serau meridional (Naemorhedus sumatraensis). La tupaya de cola lisa (Dendrogale murina) es endémica, y el douc y el múrido Maxomys moi son casi endémicos.',
+    suelos: 'Lo que la ficha de WWF dice del suelo acá no es una clase sino una función: estos bosques se dan sobre perfiles profundos con buena capacidad de almacenar humedad, y el material parental es indistinto. Es justo el dato que acequia usa en el balance hídrico y a la vez el que no se puede dar por hecho en un predio: la profundidad y el agua útil se miden. El reparto de clases de suelo del polígono no se relevó, así que esta ficha no propone modificador de aptitud y hereda el del bioma seco.',
+    saberes: [],
+    especies: [
+      'Dipterocarpus alatus',
+      'Hopea odorata',
+      'Shorea guiso',
+      'Lagerstroemia calyculata',
+    ],
+    fuentes: [wwf('im0210', 'Southeastern Indochina dry evergreen forests'), RESOLVE],
+  },
+
+  // VN · ECO_ID 300 · bioma 2 · confianza media
+  vietnam_sur_seco: {
+    id: 'vietnam_sur_seco',
+    nombre: 'Bosques secos bajos del sur de Vietnam',
+    emoji: '🏜️',
+    color: '#B08A4E',
+    resumen: 'La franja seca del sur de Vietnam, a sotavento de los Annamitas: 13.500 millas cuadradas, unos 35.000 km², y estado crítico o en peligro. Es el bosque seco más degradado fuera de la India: queda menos del 10 % de bosque y el 2 % está protegido. La sombra de lluvia deja menos de 1.500 mm, y en el cabo Padaran menos de 800, el registro más seco de Vietnam.',
+    vegetacion: 'Bosque seco bajo sobre dunas de arena roja estabilizadas y sobre granito, con dos dipterocarpáceas endémicas: Hopea cordata y Shorea falcata. Donde la duna no está estabilizada no hay bosque.',
+    fauna: 'Quedan varios mamíferos grandes de valor de conservación: el douc (Pygathrix nemaeus), el gibón de mejillas rojas (Hylobates gabriellae) y el gibón de cresta (Hylobates pileatus), en peligro, y posiblemente el tigre (Panthera tigris). La ecorregión se superpone con el área de aves endémicas de las tierras bajas del sur de Vietnam y tiene dos aves casi endémicas, el espolonero de Germain (Polyplectron germaini) y el timalí Macronous kelleyi.',
+    suelos: 'Acá el suelo sí está descripto, y es arena: dunas de arena roja estabilizadas apoyadas sobre granito, con sectores de duna sin estabilizar. Una arena cuarzosa sobre granito no tiene ni reserva de nutrientes ni capacidad de retener agua, y con menos de 1.500 mm —menos de 800 en el cabo Padaran— el límite es doble. El reparto de clases de suelo del polígono no se relevó, así que esta ficha no propone modificador de aptitud y hereda el del bioma seco, cuyo argumento es el agua y es el correcto. Lo que agrega el lugar es la advertencia de la duna: fijarla es obra, no producción, y el bosque que queda en pie es lo que la mantiene quieta.',
+    saberes: [],
+    especies: [
+      'Hopea cordata',
+      'Shorea falcata',
+      'Dipterocarpus spp.',
+      'Shorea roxburghii',
+    ],
+    fuentes: [wwf('im0211', 'Southern Vietnam lowland dry forests'), RESOLVE],
+  },
+
+  // VN/KH/TH · ECO_ID 319 · bioma 14 · confianza media
+  manglares_indochina: {
+    id: 'manglares_indochina',
+    nombre: 'Manglares de Indochina',
+    emoji: '🌊',
+    color: '#2F6B6B',
+    resumen: 'Los manglares de la costa de Tailandia, Camboya y Vietnam: 10.400 millas cuadradas, unos 26.900 km², y estado crítico o en peligro. Están entre los manglares más diversos y extensos del mundo: tienen cerca del 60 % de las especies de mangle conocidas del sur y el sudeste de Asia, y son hábitat de algunas de las aves acuáticas más raras del planeta. El bloque más grande, en el delta del Mekong, perdió buena parte de su superficie por los defoliantes de la guerra de Vietnam entre 1962 y 1972, y se está recuperando con reforestación. En Camboya casi no hay manglar extenso, y el motivo es físico: costa rocosa y sin grandes estuarios ni deltas.',
+    vegetacion: 'El manglar está zonado y la zonación es la que ordena cualquier intervención. En la costa abierta la pionera es Avicennia alba; detrás, a medida que baja la exposición y la sumersión, se instalan Rhizophora apiculata y Bruguiera parviflora, que a los cinco o seis años se establecen y a los veinte reemplazan a Avicennia; en la tierra más alta, con agua salobre en vez de agua de mar, dominan Avicennia officinalis, Sonneratia caseolaris, la palma nipa (Nypa fruticans) y Phoenix paludosa. Las comunidades más diversas son las que la marea alta inunda pero que por lo demás reciben agua dulce.',
+    fauna: 'No hay mamíferos endémicos, pero el manglar lo usan el tigre (Panthera tigris), el tapir (Tapirus indicus) y el siamang (Hylobates syndactylus). Las aves acuáticas son lo notable: marabú menor (Leptoptilos javanicus), cigüeña de Storm (Ciconia stormi), pato de alas blancas (Cairina scutulata) y pelícano picotado (Pelecanus philippensis), varias de ellas en peligro. Entre los reptiles, el varano acuático (Varanus salvator), el falso gavial (Tomistoma schlegeli) y el cocodrilo de estuario (Crocodylus porosus). El delta del Mekong sostiene una pesquería valiosa, sobre todo de camarón.',
+    suelos: 'Gleysoles salinos: el manglar se desarrolla donde la marea inunda y drena todos los días con agua salada o salobre, así que el perfil es anóxico y la salinidad la fija la marea y no la lluvia. La diversidad del manglar es más alta donde al agua de mar se le suma un aporte de agua dulce, que es el mismo factor que cualquier obra de drenaje o de relleno corta primero. La ecorregión está amenazada en casi todos los sitios donde aparece.',
+    saberes: [],
+    especies: [
+      'Mangle rojo (Rhizophora apiculata)',
+      'Avicennia alba',
+      'Bruguiera parviflora',
+      'Palma nipa (Nypa fruticans)',
+      'Phoenix paludosa',
+    ],
+    fuentes: [wwf('im1402', 'Indochina mangroves'), RESOLVE],
+  },
+
+  // MM · ECO_ID 321 · bioma 14 · confianza media
+  manglares_costa_myanmar: {
+    id: 'manglares_costa_myanmar',
+    nombre: 'Manglares de la costa de Myanmar',
+    emoji: '🛶',
+    color: '#35616B',
+    resumen: 'Los manglares del delta del Irrawaddy y la costa de Myanmar: 8.200 millas cuadradas, unos 21.200 km², y estado crítico o en peligro. Son de los sistemas de manglar más degradados o destruidos del Indopacífico, por tala, agricultura, acuicultura y obras. La tasa de sedimentación del Irrawaddy es la quinta más alta del mundo, y eso no es un rasgo del delta sino una consecuencia de la deforestación del centro de Myanmar: lo que el río trae es el suelo que se fue de la cuenca.',
+    vegetacion: 'La flora de mangle se reparte en tres regiones. La de Rakhine es sobre todo Rhizophora mucronata, R. candelaria, Sonneratia spp., Kandelia rheedii, Bruguiera spp., Xylocarpus granatum, X. moluccensis, Nypa fruticans y Phoenix paludosa. La del Irrawaddy suma Heritiera fomes, Sonneratia apetala, S. griffithii, Ceriops roxburghiana, Avicennia officinalis y Excoecaria agallocha. La de Taninthayi es más pobre: Rhizophora spp., Sonneratia caseolaris, Ceriops tagal, Xylocarpus granatum, Avicennia officinalis y Bruguiera spp.',
+    fauna: 'Quedan elefantes salvajes (Elephas maximus) en poblaciones chicas, del orden de 150 animales, y Rakhine es una de las últimas regiones donde el elefante asiático todavía anda suelto: en el verano seco bajan de la montaña al manglar a tomar agua salada. El tigre, que hace cuarenta años era abundante en todo el país, quedó reducido a lo sumo a unos 150 individuos en Myanmar y no se sabe cuántos usan el manglar, si es que alguno. En cambio son abundantes en las reservas las presas: sambar (Cervus unicolor), ciervo porcino (Cervus porcinus), ciervo ratón (Tragulus javanicus), muntjac (Muntiacus muntjak), tapir (Tapirus indicus) y jabalí (Sus scrofa). Las aves son ricas en migratorias y en acuáticas residentes, del anhinga oriental (Anhinga melanogaster) al archibebe moteado (Tringa guttifer).',
+    suelos: 'El delta está compuesto en su mayor parte por aluvión, con un área grande ocupada por rocas volcánicas, y en las islas de Twante, Myaungmya y Bassein hay lomas lateríticas que quedaron por encima del agua. Esa es la geografía que importa para el diseño: en el delta la tierra firme son las lomas lateríticas y los albardones, y el resto es planicie de marea. La boca del Irrawaddy estuvo unos 270 km tierra adentro, cerca de Prome, hace 300.000 años, así que todo el delta es material transportado y en movimiento.',
+    saberes: [],
+    especies: [
+      'Heritiera fomes',
+      'Rhizophora mucronata',
+      'Sonneratia apetala',
+      'Xylocarpus granatum',
+      'Excoecaria agallocha',
+    ],
+    fuentes: [wwf('im1404', 'Myanmar Coast mangroves'), RESOLVE],
   },
 };
