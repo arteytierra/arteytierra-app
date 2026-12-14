@@ -212,6 +212,12 @@ const TRADUCIDOS = [
   // que delega su tabla en un componente que nadie declaró queda vigilada por
   // la mitad.**
   'components/PlanillaBloque.tsx',
+  // 2d-38 · las tres entregas de papel del informe: la planilla, la lista de
+  // materiales y el plan por etapas. Eran la última pantalla del informe sin
+  // traducir, y desde la 2d-34 —cuando el informe pasó a resolver el idioma del
+  // lector— eran la única hoja que salía en castellano adentro de un informe en
+  // portugués.
+  'components/EntregasDePapel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -315,6 +321,34 @@ const BLOQUES_INDIRECTOS: Array<{
   // Para qué es el relevamiento. TR-62 lo exige en el encabezado y la planilla
   // lo imprime: es un rótulo y se traduce en el borde, como `rotuloEstado`.
   { rel: 'lib/planilla.ts',              nombre: 'PROPOSITO_TEXTO' },
+
+  // ── 2d-38b · la lista de materiales y el plan por etapas ────────────
+  //
+  // Las otras dos entregas de papel. Las tres tablas de rótulos de materiales
+  // —estado, qué significa cada estado y dónde se mide la cantidad— estaban
+  // sin declarar desde que existen: las imprimía `EntregasDePapel.tsx`, que
+  // tampoco estaba declarado, así que nadie pedía su portugués.
+  { rel: 'lib/materiales.ts',            nombre: 'PLANTILLAS_MATERIALES' },
+  { rel: 'lib/materiales.ts',            nombre: 'RUBRO' },
+  { rel: 'lib/materiales.ts',            nombre: 'SALIDA_TEXTO' },
+  { rel: 'lib/materiales.ts',            nombre: 'FORMA_TEXTO' },
+  { rel: 'lib/materiales.ts',            nombre: 'ESTADO_TEXTO' },
+  { rel: 'lib/materiales.ts',            nombre: 'ESTADO_QUE_SIGNIFICA' },
+  { rel: 'lib/materiales.ts',            nombre: 'BASE_TEXTO' },
+  { rel: 'lib/materiales.ts',            nombre: 'CALIDAD_POSTE' },
+  { rel: 'lib/materiales.ts',            nombre: 'CALIDAD_ALAMBRE' },
+  // Las ocho preguntas del cap. 5 del EFH: la pregunta y cómo la contesta
+  // acequia son prosa; `quien` es un dato.
+  { rel: 'lib/materiales.ts',            nombre: 'CHECKLIST_EFH5', salvo: ['quien'] },
+  { rel: 'lib/etapas.ts',                nombre: 'PLANTILLAS_ETAPAS' },
+  { rel: 'lib/etapas.ts',                nombre: 'FACTOR_PERMANENCIA' },
+  { rel: 'lib/etapas.ts',                nombre: 'FACTOR_EN_ORACION' },
+  { rel: 'lib/etapas.ts',                nombre: 'CLASE_TEXTO' },
+  // El nombre de cada obra del proyecto, que el plan imprime en su lista. Está
+  // escrito adentro de la función y no en una tabla, así que entra acá por el
+  // nombre de la función: `rasgos`, `clase` y los ids son datos.
+  { rel: 'lib/etapas.ts',                nombre: 'obrasDelProyecto',
+    salvo: ['id', 'clase', 'rasgos', 'requiere'] },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_PEND' },
   { rel: 'lib/erosion.ts',               nombre: 'CLASES_EROSION' },
   { rel: 'lib/masterplan.ts',            nombre: 'TIPOS_ITEM' },
@@ -719,6 +753,9 @@ function palabrasTraducibles(texto: string): number {
 const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // 2d-38d · el título de la tercera entrega de papel. «Master plan» ya es un
+  // préstamo del inglés en los dos idiomas y «por etapas» se escribe igual.
+  'Master plan por etapas',
   // 2d-38a · dos cabeceras del CSV de la planilla. En portugués no cambia
   // ninguna palabra: intervalo, entre, estacas, cota, de, gabinete y el
   // símbolo del metro se escriben igual. «Taludes (H:1V)» y «Avisos» son lo

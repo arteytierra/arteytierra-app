@@ -7800,6 +7800,381 @@ export const pt: Catalogo = {
   'Cómo se llena': 'Como se preenche',
   'Avisos': 'Avisos',
 
+  // ─── 2d-38b · la lista de materiales ─────────────────────────
+  //
+  // La segunda hoja de papel. El vocabulario del alambrado y del movimiento de
+  // tierra en Brasil: el poste es el **mourão**, la varilla es el **balancim**,
+  // el claro es el **vão**, el alambre de púa es el **arame farpado**, el
+  // terraplén es el **aterro**, el destape es la **decapagem**, el préstamo es
+  // el **empréstimo**, la zanja de anclaje es la **trincheira de vedação**, la
+  // escollera es el **enrocamento** y el camellón es el **camalhão**. Una
+  // jornada de yunta es una **diária de junta de bois**.
+  //
+  // Las normas y las citas van como se publicaron: ASTM A 116, AH-590 y los
+  // párrafos en inglés de la especificación se nombran como se llaman.
+
+  // El margen publicado
+  'Lo que tiene que HABER disponible en el préstamo, no lo que queda en la obra: contracción por compactación más el material que al abrirlo resulta inservible más el desperdicio.':
+    'O que TEM QUE HAVER disponível no empréstimo, não o que fica na obra: contração por compactação mais o material que ao ser aberto se revela imprestável mais a perda.',
+  'Contracción del banco al compactarse.': 'Contração do material de corte ao ser compactado.',
+
+  // La separación de postes
+  'La tabla no da la columna pedida para este cierre (dice N/A), así que se usa la otra: {pies} pies.':
+    'A tabela não traz a coluna pedida para esta cerca (diz N/A), então usa-se a outra: {pies} pés.',
+  '{pies} pies es el máximo con dos o más varillas por claro; sin varillas la tabla baja a {otros} pies.':
+    '{pies} pés é o máximo com dois ou mais balancins por vão; sem balancins a tabela cai para {otros} pés.',
+  '{pies} pies es el máximo con dos o más varillas por claro; sin varillas la tabla baja a N/A.':
+    '{pies} pés é o máximo com dois ou mais balancins por vão; sem balancins a tabela cai para N/A.',
+  '{pies} pies es el máximo sin varillas; con dos o más varillas por claro la tabla sube a {otros} pies.':
+    '{pies} pés é o máximo sem balancins; com dois ou mais balancins por vão a tabela sobe para {otros} pés.',
+  '{pies} pies es el máximo sin varillas; con dos o más varillas por claro la tabla sube a N/A.':
+    '{pies} pés é o máximo sem balancins; com dois ou mais balancins por vão a tabela sobe para N/A.',
+
+  // El cierre
+  'Postes de línea (cada {sep} m como máximo)': 'Mourões de linha (a cada {sep} m no máximo)',
+  '{largo} m de cierre / {sep} m de separación máxima publicada = {claros} claros (y el cierre vuelve sobre sí mismo, así que son tantos postes como claros), menos las {esquinas} esquinas, que llevan conjunto arriostrado.':
+    '{largo} m de cerca / {sep} m de espaçamento máximo publicado = {claros} vãos (e a cerca volta sobre si mesma, então são tantos mourões quantos vãos), menos os {esquinas} cantos, que levam conjunto escorado.',
+  '{largo} m de cierre / {sep} m de separación máxima publicada = {claros} claros, más el poste de la punta, menos las {esquinas} esquinas, que llevan conjunto arriostrado.':
+    '{largo} m de cerca / {sep} m de espaçamento máximo publicado = {claros} vãos, mais o mourão da ponta, menos os {esquinas} cantos, que levam conjunto escorado.',
+  'Varillas (dos por claro)': 'Balancins (dois por vão)',
+  'Largo igual a la altura del cierre más 50 mm ({largo} m), colgadas libres del suelo para que el cierre ceda cuando el animal lo toca.':
+    'Comprimento igual à altura da cerca mais 50 mm ({largo} m), pendurados livres do solo para que a cerca ceda quando o animal encosta nela.',
+  '{claros} claros × {porClaro} varillas: la columna larga de la tabla exige «2 o más varillas» por claro.':
+    '{claros} vãos × {porClaro} balancins: a coluna longa da tabela exige «2 o más varillas» por vão.',
+  'Conjuntos de esquina arriostrados': 'Conjuntos de canto escorados',
+  'Postes del conjunto enterrados un mínimo de {enterrado} m (3 pies) salvo que se claven. En arriostre H, travesaño horizontal de 100 mm (4 pulgadas) de diámetro y 1,83 m (6 pies) de largo dentro de cada vertical.':
+    'Mourões do conjunto enterrados no mínimo {enterrado} m (3 pés), salvo se forem cravados. Em escora em H, travessa horizontal de 100 mm (4 polegadas) de diâmetro e 1,83 m (6 pés) de comprimento dentro de cada vertical.',
+  'Un conjunto por cambio de dirección del cierre: la fuente define las esquinas como los arriostres «located where there are changes in fence direction due to slope and alignment changes».':
+    'Um conjunto por mudança de direção da cerca: a fonte define os cantos como as escoras «located where there are changes in fence direction due to slope and alignment changes».',
+  'Es el renglón que más pesa en un alambrado y el que el presupuesto no tenía. La fuente avisa por qué importa: si un arriostre falla se pierde la tensión del hilo y falla el cierre entero.':
+    'É a linha que mais pesa numa cerca e a que o orçamento não tinha. A fonte avisa por que importa: se uma escora falha, perde-se a tensão do fio e falha a cerca inteira.',
+  'Alambre ({hilos} hilos)': 'Arame ({hilos} fios)',
+  'Alambre': 'Arame',
+  '{largo} m de cierre × {hilos} hilos. Un cierre de {hilos} hilos lleva {hilos} veces su largo en alambre, que es la cuenta que un renglón de «metros de alambrado» esconde.':
+    '{largo} m de cerca × {hilos} fios. Uma cerca de {hilos} fios leva {hilos} vezes o seu comprimento em arame, que é a conta que uma linha de «metros de cerca» esconde.',
+  'Falta la cantidad de hilos.': 'Falta a quantidade de fios.',
+  'La cantidad mínima de hilos está publicada por tipo de cierre en la misma tabla y acequia no la supone. Poné el número de hilos y el renglón sale: son metros de cierre por cantidad de hilos.':
+    'A quantidade mínima de fios está publicada por tipo de cerca na mesma tabela e acequia não a supõe. Informe o número de fios e a linha sai: são metros de cerca vezes a quantidade de fios.',
+
+  // El movimiento de suelo
+  'Terraplén compactado (núcleo, espaldones y relleno de la zanja)':
+    'Aterro compactado (núcleo, espaldões e preenchimento da trincheira)',
+  'Colocado en capas delgadas con control de humedad. La humedad se controla con la mano: bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Muy seco se moja por aspersión; muy mojado se espera.':
+    'Lançado em camadas finas com controle de umidade. A umidade se controla com a mão: bem amassado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Muito seco, molha-se por aspersão; muito molhado, espera-se.',
+  'Sección media del terraplén por el largo del eje, de `cutfill.ts` (`balanceTierra`). NO es el volumen embalsado.':
+    'Seção média do aterro vezes o comprimento do eixo, de `cutfill.ts` (`balanceTierra`). NÃO é o volume represado.',
+  'Excavación de préstamo medida en banco': 'Escavação de empréstimo medida no corte',
+  '{compactado} m³ compactados × {factor} de factor de contracción del proyecto.':
+    '{compactado} m³ compactados × {factor} de fator de contração do projeto.',
+  'Material que tiene que HABER disponible en el préstamo':
+    'Material que TEM QUE HAVER disponível no empréstimo',
+  '{compactado} m³ compactados × {factor} del mínimo publicado. El ejemplo resuelto de la fuente va de 8.099 a 12.148 yd³ ({desde} a {hasta} m³).':
+    '{compactado} m³ compactados × {factor} do mínimo publicado. O exemplo resolvido da fonte vai de 8.099 a 12.148 yd³ ({desde} a {hasta} m³).',
+  'El proyecto prevé {previsto} m³ disponibles y el mínimo publicado son {minimo} m³: faltan {faltante} m³ de material a la vista. No es un error del factor de contracción —ese mide la contracción y está bien—: son dos cosas distintas, y la que decide si la obra se queda sin tierra es esta.':
+    'O projeto prevê {previsto} m³ disponíveis e o mínimo publicado são {minimo} m³: faltam {faltante} m³ de material à vista. Não é um erro do fator de contração —esse mede a contração e está certo—: são duas coisas diferentes, e a que decide se a obra fica sem terra é esta.',
+  'Destape de suelo vegetal, acopiado para devolver':
+    'Decapagem do solo vegetal, estocado para devolver',
+  'Se acopia y se devuelve: AH-590 dice «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». No es material de descarte y no va al terraplén.':
+    'Estoca-se e devolve-se: a AH-590 diz «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». Não é material de descarte e não vai para o aterro.',
+  'Huella del muro por el espesor de destape, de `cutfill.ts`.':
+    'Área de apoio da barragem vezes a espessura de decapagem, de `cutfill.ts`.',
+  'Terraplén de la represa': 'Aterro da barragem',
+  'Sin calcular.': 'Sem calcular.',
+  'Falta el dimensionamiento del muro, así que el volumen de tierra no se puede dar. La capacidad embalsada ({capacidad} m³) NO sirve para esto: es el agua, y la tierra de un muro no guarda ninguna relación fija con ella. Volvé a la pestaña Represa, elegí el lado del muro y la cota, y el renglón sale con los tres volúmenes.':
+    'Falta o dimensionamento da barragem, então o volume de terra não pode ser dado. A capacidade represada ({capacidad} m³) NÃO serve para isso: é a água, e a terra de uma barragem não guarda nenhuma relação fixa com ela. Volte à aba Barragem, escolha o lado da barragem e a cota, e a linha sai com os três volumes.',
+
+  // La red de agua
+  'Cañería {material} {diametro}': 'Tubulação {material} {diametro}',
+  'Clase de presión PN {pn} como mínimo. Sale de la presión estática máxima de la traza con el margen de la norma, que admite trabajar al 72 % de la presión nominal.':
+    'Classe de pressão PN {pn} no mínimo. Sai da pressão estática máxima do traçado com a margem da norma, que admite trabalhar a 72 % da pressão nominal.',
+  'Largo de la traza y clase calculada en la pestaña Red de servicios (`hidraulica.ts`).':
+    'Comprimento do traçado e classe calculada na aba Rede de serviços (`hidraulica.ts`).',
+  'Bomba': 'Bomba',
+  '{kw} kW eléctricos para el caudal y la carga de la traza.':
+    '{kw} kW elétricos para a vazão e a altura manométrica do traçado.',
+  'Potencia calculada en la pestaña Red de servicios.':
+    'Potência calculada na aba Rede de serviços.',
+
+  // El implemento que traza el paso
+  'Carro de ruedas del ICRISAT, ancho de trabajo {ancho} cm. Es el implemento con el que se midió el rendimiento de la yunta.':
+    'Carro de rodas do ICRISAT, largura de trabalho {ancho} cm. É o implemento com o qual se mediu o rendimento da junta de bois.',
+  'Broadbed maker de la ILCA: dos mareshas con las puntas separadas {ancho} cm, montadas sobre el arado tradicional.':
+    'Broadbed maker da ILCA: duas mareshas com as pontas separadas {ancho} cm, montadas sobre o arado tradicional.',
+  'Trazado a mano, como el camellón de Inewari: surcos cada 0,8 a 1 m. No lleva implemento de tracción, lleva jornales.':
+    'Traçado à mão, como o camalhão de Inewari: sulcos a cada 0,8 a 1 m. Não leva implemento de tração, leva diárias.',
+
+  // El camellón
+  'Surco al {grado} % entre camellones de {paso} m': 'Sulco a {grado} % entre camalhões de {paso} m',
+  'Surco trazado al {grado} % de pendiente, dentro de la banda publicada de {min} a {max} %. El grado se replantea con nivel: ningún modelo de elevación tiene la exactitud vertical que pide un surco de ese grado. El camellón dura {vidaMin} a {vidaMax} años antes de rehacerse.':
+    'Sulco traçado a {grado} % de declive, dentro da faixa publicada de {min} a {max} %. O declive se loca com nível: nenhum modelo de elevação tem a exatidão vertical que um sulco desse declive pede. O camalhão dura {vidaMin} a {vidaMax} anos antes de ser refeito.',
+  'Un surco cada {paso} m son {porHa} m de surco por hectárea, por {superficie} ha (metrosDeSurcoPorHa).':
+    'Um sulco a cada {paso} m são {porHa} m de sulco por hectare, vezes {superficie} ha (metrosDeSurcoPorHa).',
+  'Cantidades del camellón.': 'Quantidades do camalhão.',
+  'Surco entre camellones': 'Sulco entre camalhões',
+  'Con {pendiente} % de pendiente de terreno la banda de grado del surco sale vacía, así que no hay surco que trazar: el camellón publicado no se puede hacer acá. El motivo completo está en los avisos del camellón.':
+    'Com {pendiente} % de declive de terreno a faixa de declive do sulco sai vazia, então não há sulco a traçar: o camalhão publicado não pode ser feito aqui. O motivo completo está nos avisos do camalhão.',
+  'Falta la superficie del área que se va a trabajar, así que los metros de surco no se pueden dar. Es una identidad geométrica —un surco cada paso sobre la superficie—, no una estimación: con el área, el renglón sale exacto.':
+    'Falta a área que vai ser trabalhada, então os metros de sulco não podem ser dados. É uma identidade geométrica —um sulco a cada passo sobre a área—, não uma estimativa: com a área, a linha sai exata.',
+  'Armado del camellón con yunta (jornadas de {horas} h)':
+    'Levantamento do camalhão com junta de bois (diárias de {horas} h)',
+  'El rango publicado es de {haMin} a {haMax} ha por jornada de {horas} h de una yunta, o sea {jornadasMin} a {jornadasMax} jornadas para esta superficie. El renglón toma el techo. El rango es ancho en la fuente misma —depende de las pasadas, del estado del suelo y de los bueyes—, y darlo como un solo número sería inventarle precisión.':
+    'A faixa publicada é de {haMin} a {haMax} ha por diária de {horas} h de uma junta de bois, ou seja {jornadasMin} a {jornadasMax} diárias para esta área. A linha toma o teto. A faixa é larga na própria fonte —depende das passadas, do estado do solo e dos bois—, e dá-la como um número só seria inventar precisão.',
+  'Ningún implemento publicado traza un paso de {paso} m: los publicados son {bbf} m (carro de ruedas), {bbm} m (broadbed maker) y {manualMin} a {manualMax} m a mano. El rendimiento de la yunta se midió con el primero, así que para otro paso esta cantidad es una referencia.':
+    'Nenhum implemento publicado traça um passo de {paso} m: os publicados são {bbf} m (carro de rodas), {bbm} m (broadbed maker) e {manualMin} a {manualMax} m à mão. O rendimento da junta de bois foi medido com o primeiro, então para outro passo esta quantidade é uma referência.',
+  'Excavación del {salida}': 'Escavação do {salida}',
+  'Sección {forma} de {ancho} m de ancho superior y {profundidad} m de profundidad, con talud de orilla {talud}:1. Es la sección MÍNIMA: más angosta, el esfuerzo sobre el suelo pasa del admisible.':
+    'Seção {forma} de {ancho} m de largura superior e {profundidad} m de profundidade, com talude de margem {talud}:1. É a seção MÍNIMA: mais estreita, a tensão sobre o solo passa da admissível.',
+  'Sección por el largo del trazo ({largo} m al {pendiente} %), dimensionada para el pico de {caudal} m³/s de la tormenta de 10 años y 24 h sobre {area} ha de aporte (CN {cn}).':
+    'Seção vezes o comprimento do traçado ({largo} m a {pendiente} %), dimensionada para o pico de {caudal} m³/s da chuva de 10 anos e 24 h sobre {area} ha de contribuição (CN {cn}).',
+  'A esta pendiente el suelo no aguanta el esfuerzo ni con el cauce más ancho que el método admite ({efectivo} Pa contra {admisible} Pa admisibles). La sección está, pero un cauce empastado no es la obra: hace falta revestimiento o estructuras de caída.':
+    'Neste declive o solo não aguenta a tensão nem com o canal mais largo que o método admite ({efectivo} Pa contra {admisible} Pa admissíveis). A seção está aí, mas um canal gramado não é a obra: é preciso revestimento ou estruturas de queda.',
+  'El esfuerzo pasa de lo que aguanta el pasto, no de lo que aguanta el suelo: el tapiz se levanta antes de que el suelo se desprenda. Hace falta un tapiz mejor que el supuesto o un revestimiento.':
+    'A tensão passa do que a grama aguenta, não do que o solo aguenta: a cobertura vegetal se levanta antes de o solo se desprender. É preciso uma cobertura melhor que a suposta ou um revestimento.',
+  'Empastado del desagüe y del cauce de salida':
+    'Engramamento do dreno e do canal de saída',
+  'Empastado del {salida}': 'Engramamento do {salida}',
+  '{cobertura}. El ancho se calculó con el tapiz MÁS POBRE que se espera (clase {clasePobre}: {retardanciaPobre}) y la profundidad con el más denso (clase {claseDensa}: {retardanciaDensa}). El mantenimiento del tapiz es parte del cálculo y no del cuidado: con pasto más corto que esa clase el agua corre más rápido y el esfuerzo que llega al suelo sube con el cuadrado de la rugosidad que se pierde.':
+    '{cobertura}. A largura foi calculada com a cobertura MAIS POBRE que se espera (classe {clasePobre}: {retardanciaPobre}) e a profundidade com a mais densa (classe {claseDensa}: {retardanciaDensa}). A manutenção da cobertura é parte do cálculo e não do zelo: com grama mais baixa que essa classe a água corre mais rápido e a tensão que chega ao solo sobe com o quadrado da rugosidade que se perde.',
+  'Ancho superior por el largo de cada trazo. Es la superficie que tiene que estar empastada ANTES de que el cauce reciba la primera tormenta: un cauce recién excavado y sin tapiz no tiene la rugosidad con la que se calculó.':
+    'Largura superior vezes o comprimento de cada traçado. É a área que tem que estar engramada ANTES de o canal receber a primeira chuva: um canal recém-escavado e sem cobertura não tem a rugosidade com que foi calculado.',
+
+  // Las advertencias de la lista entera
+  'La combinación de especie y tipo de cierre no está en la tabla publicada, así que la lista no trae postes: una separación de referencia sería inventar el renglón más numeroso del alambrado.':
+    'A combinação de espécie e tipo de cerca não está na tabela publicada, então a lista não traz mourões: um espaçamento de referência seria inventar a linha mais numerosa da cerca.',
+  'El camellón entra en la lista con el surco y la yunta, pero sin las dos salidas: el desagüe de parcela y el cauce de salida están trazados y no dimensionados. Un sistema de camellones sin salida no es una obra de drenaje, así que esos dos renglones no son opcionales. Lo que falta para calcularlos está en los avisos del camellón.':
+    'O camalhão entra na lista com o sulco e a junta de bois, mas sem as duas saídas: o dreno de parcela e o canal de saída estão traçados e não dimensionados. Um sistema de camalhões sem saída não é uma obra de drenagem, então essas duas linhas não são opcionais. O que falta para calculá-las está nos avisos do camalhão.',
+  'El volumen de tierra de la represa no está: hace falta el dimensionamiento del muro. La capacidad embalsada no lo reemplaza.':
+    'O volume de terra da barragem não está: falta o dimensionamento da barragem. A capacidade represada não o substitui.',
+  '1 renglón va sin calidad declarada. El cap. 5 del EFH pide «the listing of the required quality of the manufactured materials»: ese renglón tiene cantidad pero no todavía especificación.':
+    '1 linha vai sem qualidade declarada. O cap. 5 do EFH pede «the listing of the required quality of the manufactured materials»: essa linha tem quantidade mas ainda não tem especificação.',
+  '{cuantos} renglones van sin calidad declarada. El cap. 5 del EFH pide «the listing of the required quality of the manufactured materials»: esos renglones tienen cantidad pero no todavía especificación.':
+    '{cuantos} linhas vão sem qualidade declarada. O cap. 5 do EFH pede «the listing of the required quality of the manufactured materials»: essas linhas têm quantidade mas ainda não têm especificação.',
+
+  // Los rubros, los estados y las bases de medición
+  'Cierres': 'Cercas',
+  'Movimiento de suelo': 'Movimento de terra',
+  'Camellón': 'Camalhão',
+  'desagüe de parcela': 'dreno de parcela',
+  'cauce empastado de salida': 'canal gramado de saída',
+  'cauce de salida': 'canal de saída',
+  // «Parabólica» se escribe igual en los dos idiomas y entra igual al catálogo:
+  // una entrada que falta no se nota, y una que sobra no molesta.
+  'parabólica': 'parabólica',
+  'Necesario': 'Necessário',
+  'Repuesto': 'Já está',
+  'Pedido': 'Encomendado',
+  'Hace falta y todavía no está.': 'Faz falta e ainda não está.',
+  'Ya está en el predio.': 'Já está na propriedade.',
+  'Encargado, en camino.': 'Encomendado, a caminho.',
+  'compactado en obra': 'compactado na obra',
+  'banco excavado': 'escavado no corte',
+  'disponible en el préstamo': 'disponível no empréstimo',
+  'superficie tratada': 'superfície tratada',
+  'largo trazado en obra': 'comprimento locado na obra',
+  'por unidad': 'por unidade',
+  'jornadas': 'diárias',
+
+  // La calidad publicada de cada poste y del alambre
+  'Perfil T o U de acero, largo mínimo 1,83 m (6 pies), enterrado 0,61 m (24 pulgadas). En suelo pedregoso la fuente admite 1,68 m enterrado 0,46 m.':
+    'Perfil T ou U de aço, comprimento mínimo 1,83 m (6 pés), enterrado 0,61 m (24 polegadas). Em solo pedregoso a fonte admite 1,68 m enterrado 0,46 m.',
+  'Madera tratada a presión, diámetro mínimo de cabeza 64 mm (2½ pulgadas), largo mínimo 1,83 m, enterrada o clavada 0,61 m.':
+    'Madeira tratada sob pressão, diâmetro mínimo de topo 64 mm (2½ polegadas), comprimento mínimo 1,83 m, enterrada ou cravada 0,61 m.',
+  'Madera naturalmente durable sin tratar, diámetro mínimo de cabeza 76 mm (3 pulgadas), largo mínimo 1,83 m, enterrada o clavada 0,61 m.':
+    'Madeira naturalmente durável sem tratamento, diâmetro mínimo de topo 76 mm (3 polegadas), comprimento mínimo 1,83 m, enterrada ou cravada 0,61 m.',
+  'Caño de acero, diámetro exterior mínimo 60 mm (2⅜ pulgadas), enterrado 0,61 m.':
+    'Cano de aço, diâmetro externo mínimo 60 mm (2⅜ polegadas), enterrado 0,61 m.',
+  'Alambre galvanizado nuevo, según ASTM A 116 (tejido) o ASTM A 121 (púa). El galvanizado tiene que ser Clase I o Clase III: la fuente aclara que los grados «regular», «commercial» y «utility» no alcanzan para la vida útil esperada.':
+    'Arame galvanizado novo, conforme ASTM A 116 (tela) ou ASTM A 121 (farpado). A galvanização tem que ser Classe I ou Classe III: a fonte esclarece que os graus «regular», «commercial» e «utility» não bastam para a vida útil esperada.',
+
+  // Las ocho preguntas del cap. 5 del EFH
+  '¿Se puede ubicar el predio desde el plano?': 'Dá para localizar a propriedade a partir da planta?',
+  'El informe trae las coordenadas de cada mojón y el plano con la imagen satelital de fondo.':
+    'O relatório traz as coordenadas de cada marco e a planta com a imagem de satélite ao fundo.',
+  '¿Está claramente marcado el sitio de la obra?': 'O local da obra está claramente marcado?',
+  'El plano marca lo que se dibujó en el mapa. Lo que se diseñó en una pestaña y no se dibujó, no aparece.':
+    'A planta marca o que foi desenhado no mapa. O que foi projetado numa aba e não foi desenhado não aparece.',
+  '¿Se pueden reponer las líneas del relevamiento y replantear la obra como fue diseñada?':
+    'Dá para repor as linhas do levantamento e locar a obra como foi projetada?',
+  'Es para lo que existe la planilla de replanteo: progresivas, mojones de referencia cada 150 m y la altura de cada estación sobre su mojón. Las cotas de terreno las tiene que poner un nivel, porque el modelo de elevación es más grueso que la precisión que pide la norma.':
+    'É para isso que existe a planilha de locação: progressivas, marcos de referência a cada 150 m e a altura de cada estação sobre o seu marco. As cotas de terreno quem tem que pôr é um nível, porque o modelo de elevação é mais grosseiro que a precisão que a norma pede.',
+  '¿Están todas las dimensiones y detalles de construcción?':
+    'Estão todas as dimensões e detalhes de construção?',
+  'Las secciones y los mínimos del muro, del vertedero y de las zanjas están calculados. Los detalles de armadura, juntas y piezas prefabricadas, no.':
+    'As seções e os mínimos da barragem, do vertedouro e das valas estão calculados. Os detalhes de armadura, juntas e peças pré-moldadas, não.',
+  '¿Están completas las especificaciones de material y construcción para todas las partes de la obra?':
+    'As especificações de material e construção estão completas para todas as partes da obra?',
+  'La lista declara la calidad publicada donde acequia la conoce, y marca los renglones que van sin calidad declarada. Esos son los que hay que completar antes de comprar.':
+    'A lista declara a qualidade publicada onde acequia a conhece, e marca as linhas que vão sem qualidade declarada. Essas são as que é preciso completar antes de comprar.',
+  '¿Están las cantidades de material?': 'As quantidades de material estão aí?',
+  'Es esta lista, con la base de medición de cada renglón.':
+    'É esta lista, com a base de medição de cada linha.',
+  '¿Está completa la carátula, con la fecha y quién diseñó, dibujó y aprobó la obra?':
+    'A legenda está completa, com a data e quem projetou, desenhou e aprovou a obra?',
+  'No hay forma de que lo firme un programa. Y la fuente agrega que la revisión la tiene que hacer alguien distinto del que hizo el diseño.':
+    'Não há como um programa assinar isso. E a fonte acrescenta que a revisão tem que ser feita por alguém diferente de quem fez o projeto.',
+  '¿Está hecho el presupuesto?': 'O orçamento está feito?',
+  'La pestaña Presupuesto arma el costo sobre estas mismas cantidades; los precios son del lugar y los pone el usuario.':
+    'A aba Orçamento monta o custo sobre estas mesmas quantidades; os preços são do lugar e quem os põe é o usuário.',
+
+  // ─── 2d-38c · el master plan por etapas ───────────────────────
+  //
+  // La tercera hoja de papel: en qué orden y en qué meses. Acá el vocabulario
+  // es el del manejo: el potrero es el **piquete**, el bebedero el
+  // **bebedouro**, la banquina el **acostamento**, la alcantarilla el
+  // **bueiro**, la cortina rompevientos el **quebra-vento** y el laboreo el
+  // **preparo do solo**. La ventana de movimiento de suelo es una ventana de
+  // **movimento de terra**, y un mes bloqueado es un mes **bloqueado**.
+  //
+  // La conjunción con la que se encadenan los factores de la escala también es
+  // una palabra: la une el borde y por eso está acá abajo como cualquier otro
+  // texto de pantalla. Lo que no es una palabra —el punto y coma, la flecha—
+  // vuelve tal cual del traductor y no entra al catálogo.
+  ' y ': ' e ',
+
+  // Los tres estados del mes, para mover tierra
+  'El suelo pasó capacidad de campo y largó {excedente} mm: el relleno llega más mojado que la humedad óptima, y a eso la especificación le contesta esperar, no corregir.':
+    'O solo passou da capacidade de campo e largou {excedente} mm: o aterro chega mais molhado que a umidade ótima, e a isso a especificação responde esperar, não corrigir.',
+  'El mes cierra con {almacenaje} mm almacenados, abajo de los {piso} mm de agua fácilmente aprovechable: lo que queda no sale solo. Se puede trabajar, pero hay que mojar por aspersión, y eso es un renglón de la lista de materiales.':
+    'O mês fecha com {almacenaje} mm armazenados, abaixo dos {piso} mm de água facilmente aproveitável: o que resta não sai sozinho. Dá para trabalhar, mas é preciso molhar por aspersão, e isso é uma linha da lista de materiais.',
+  'El suelo cierra con {almacenaje} mm almacenados, sin excedente y arriba de los {piso} mm del piso: entre los dos extremos.':
+    'O solo fecha com {almacenaje} mm armazenados, sem excedente e acima dos {piso} mm do piso: entre os dois extremos.',
+
+  // Los dos estados del mes, para sembrar
+  'Llueven {precip} mm contra {umbral} mm de umbral (media de la ETP): el período de crecimiento está abierto.':
+    'Chovem {precip} mm contra {umbral} mm de limiar (metade da ETP): o período de crescimento está aberto.',
+  'Llueven {precip} mm y el umbral son {umbral} mm: se puede sembrar con riego de implantación, que es lo que la fuente pide cuando la obra termina con el suelo seco.':
+    'Chovem {precip} mm e o limiar é {umbral} mm: dá para semear com irrigação de implantação, que é o que a fonte pede quando a obra termina com o solo seco.',
+
+  // La lectura de las ventanas
+  'Los doce meses cierran con excedente: no hay ventana de movimiento de suelo en el año promedio. El relleno se compacta con material traído o acondicionado, y eso cambia el presupuesto, no el calendario.':
+    'Os doze meses fecham com excedente: não há janela de movimento de terra no ano médio. O aterro se compacta com material trazido ou condicionado, e isso muda o orçamento, não o calendário.',
+  'Sin meses entre los dos extremos. Los posibles son {meses} y todos piden mojar el relleno.':
+    'Nenhum mês entre os dois extremos. Os possíveis são {meses} e todos pedem molhar o aterro.',
+  'La ventana son {meses}.': 'A janela é {meses}.',
+  'Se suma {meses}, con agua.': 'Soma-se {meses}, com água.',
+  'Se suman {meses}, con agua.': 'Somam-se {meses}, com água.',
+  'Bloqueados: {meses}.': 'Bloqueados: {meses}.',
+  'Ningún mes del año promedio alcanza el umbral de arranque del período de crecimiento: toda siembra va con riego de implantación.':
+    'Nenhum mês do ano médio alcança o limiar de início do período de crescimento: toda semeadura vai com irrigação de implantação.',
+  'Se siembra en {meses}.': 'Semeia-se em {meses}.',
+  'El resto del año, con riego de implantación.': 'No resto do ano, com irrigação de implantação.',
+
+  // Las precedencias publicadas
+  'El replanteo va antes de que entre la máquina: «Each job must be adequately and clearly staked before construction is started».':
+    'A locação vem antes de a máquina entrar: «Each job must be adequately and clearly staked before construction is started».',
+  'La cama de siembra se prepara «as soon after construction as practicable»: la siembra sigue al movimiento de suelo, no espera la temporada que viene.':
+    'A cama de semeadura se prepara «as soon after construction as practicable»: a semeadura segue o movimento de terra, não espera a próxima safra.',
+
+  // La ventana compuesta
+  'Las dos ventanas no se tocan: en este clima no hay mes en que se pueda compactar la tierra y además prenda la cobertura enseguida. No es un error del cronograma, es el clima, y la norma ya trae la salida: mulch, cultivo niñera, piedra o desviar el escurrimiento hasta que la cobertura esté establecida. Eso entra en la lista de materiales.':
+    'As duas janelas não se tocam: neste clima não há mês em que dê para compactar a terra e além disso a cobertura pegue em seguida. Não é um erro do cronograma, é o clima, e a norma já traz a saída: mulch, cultura de proteção, pedra ou desviar o escoamento até que a cobertura esteja estabelecida. Isso entra na lista de materiais.',
+  'La obra se puede cerrar en cualquiera de sus meses de movimiento de suelo ({meses}): la cobertura prende enseguida.':
+    'A obra pode ser fechada em qualquer um dos seus meses de movimento de terra ({meses}): a cobertura pega em seguida.',
+  'De los meses en que se puede mover tierra, la obra se puede CERRAR en {meses}: son los que dejan la cobertura prendiendo sin riego. En los otros hay que proteger el cauce hasta la próxima lluvia.':
+    'Dos meses em que dá para mover terra, a obra pode ser FECHADA em {meses}: são os que deixam a cobertura pegando sem irrigação. Nos outros é preciso proteger o leito até a próxima chuva.',
+
+  // El porqué de cada etapa y sus advertencias
+  'Arranca con {grupos}: no dependen de nada y son lo más permanente de la lista.':
+    'Começa com {grupos}: não dependem de nada e são o mais permanente da lista.',
+  'Entran cuando lo de la etapa {anterior} está hecho. Orden interno por la escala de permanencia: {grupos}.':
+    'Entram quando o da etapa {anterior} estiver feito. Ordem interna pela escala de permanência: {grupos}.',
+  'Esta obra incluye su propia cobertura o protección y no está terminada sin ella: {obras}. Por eso la ventana que manda acá no es la de mover tierra: es la compuesta.':
+    'Esta obra inclui a sua própria cobertura ou proteção e não está terminada sem ela: {obras}. Por isso a janela que manda aqui não é a de mover terra: é a composta.',
+  'Estas obras incluyen su propia cobertura o protección y no están terminadas sin ella: {obras}. Por eso la ventana que manda acá no es la de mover tierra: es la compuesta.':
+    'Estas obras incluem a sua própria cobertura ou proteção e não estão terminadas sem ela: {obras}. Por isso a janela que manda aqui não é a de mover terra: é a composta.',
+  'Mientras esta etapa dura, la superficie queda desnuda y escurre distinto de como va a escurrir la obra terminada. La fuente pide medidas temporarias de control de erosión y sedimentación durante la construcción; acequia no les pone número porque el escurrimiento de una superficie en obra se calcula con otra tabla.':
+    'Enquanto esta etapa durar, a superfície fica nua e escoa diferente de como a obra terminada vai escoar. A fonte pede medidas temporárias de controle de erosão e sedimentação durante a construção; acequia não lhes põe número porque o escoamento de uma superfície em obra se calcula com outra tabela.',
+  'Hay 1 mes bloqueado en el año promedio. Un mes bloqueado no se compensa trabajando más: se espera, y si la etapa no entra en la ventana, se parte.':
+    'Há 1 mês bloqueado no ano médio. Um mês bloqueado não se compensa trabalhando mais: espera-se, e se a etapa não couber na janela, divide-se.',
+  'Hay {cuantos} meses bloqueados en el año promedio. Un mes bloqueado no se compensa trabajando más: se espera, y si la etapa no entra en la ventana, se parte.':
+    'Há {cuantos} meses bloqueados no ano médio. Um mês bloqueado não se compensa trabalhando mais: espera-se, e se a etapa não couber na janela, divide-se.',
+  'Sin balance hídrico del predio no hay ventana: falta correr el panel de clima y el de suelo.':
+    'Sem balanço hídrico da propriedade não há janela: falta rodar o painel de clima e o de solo.',
+  '{cuantas} obras quedaron fuera del orden porque sus dependencias forman un ciclo: {obras}. Hay que cortar una dependencia a mano; elegirla al azar daría un cronograma imprimible e inejecutable.':
+    '{cuantas} obras ficaram fora da ordem porque as suas dependências formam um ciclo: {obras}. É preciso cortar uma dependência à mão; escolhê-la ao acaso daria um cronograma imprimível e inexecutável.',
+  'Sin balance hídrico el plan trae el orden y no los meses: el orden sale de las precedencias publicadas, los meses salen del clima del predio.':
+    'Sem balanço hídrico o plano traz a ordem e não os meses: a ordem sai das precedências publicadas, os meses saem do clima da propriedade.',
+
+  // La escala de permanencia y las clases de trabajo
+  'Geografía': 'Geografia',
+  'Accesos': 'Acessos',
+  'Sistemas': 'Sistemas',
+  'Estructuras': 'Estruturas',
+  'Subdivisiones': 'Subdivisões',
+  'geografía': 'geografia',
+  'Siembra y cobertura': 'Semeadura e cobertura',
+  'Montaje en seco': 'Montagem a seco',
+
+  // Las obras que un proyecto de acequia tiene
+  'Replanteo de las obras de tierra': 'Locação das obras de terra',
+  'Represa: destape, zanja de anclaje, terraplén, vertedero y su protección (cierre, cubierta del talud, escollera)':
+    'Barragem: decapagem, trincheira de vedação, aterro, vertedouro e sua proteção (cerca, cobertura do talude, enrocamento)',
+  'Swales: excavación, camellón y empaste del cauce':
+    'Swales: escavação, camalhão e engramamento do leito',
+  'Patrón keyline: trazado y laboreo': 'Padrão keyline: traçado e preparo do solo',
+  'Caminos y alcantarillas': 'Estradas e bueiros',
+  'Cobertura vegetal de taludes, cauces y banquinas':
+    'Cobertura vegetal de taludes, leitos e acostamentos',
+  'Cortinas y montes de abrigo': 'Quebra-ventos e bosques de abrigo',
+  'Estructuras: vivienda, galpón y servicios': 'Estruturas: moradia, galpão e serviços',
+  'Subdivisión en potreros y bebederos': 'Subdivisão em piquetes e bebedouros',
+
+  // ─── 2d-38d · la cáscara de las tres entregas de papel ────────────
+  //
+  // Los títulos, los rótulos de cada campo y los párrafos que explican qué es
+  // cada hoja. Las tres salen del mismo archivo y de los tres motores de
+  // arriba: acá no se arma ninguna oración con números adentro.
+
+  'Planilla de replanteo': 'Planilha de locação',
+  'Esta hoja va al lado del plano, no dentro del informe. Replantear es el acto de pasar el plano al suelo: lo que la planilla hace es decir dónde va cada estaca, qué mojón de referencia la gobierna y cuánto hay que subir o bajar desde ese mojón. El replanteo que trae el informe es el del *cierre perimetral*, que es el único que se puede armar con los mojones del predio y además es el primero que se hace en el campo. Los del muro de la represa, de cada swale y de la directriz keyline salen de las pestañas que tienen esa geometría, con la misma tabla.':
+    'Esta folha vai ao lado da planta, não dentro do relatório. Locar é o ato de passar a planta para o solo: o que a planilha faz é dizer onde vai cada estaca, que marco de referência a governa e quanto é preciso subir ou descer a partir desse marco. A locação que o relatório traz é a da *cerca perimetral*, que é a única que dá para montar com os marcos da propriedade e além disso é a primeira que se faz no campo. As da barragem, de cada swale e da diretriz keyline saem das abas que têm essa geometria, com a mesma tabela.',
+  'Lo que se asumió': 'O que se assumiu',
+  '*Cierre de púa para bovinos sin varillas*, que da postes cada {sep} m. Es un supuesto: {motivo} Un cierre de caprinos o uno eléctrico cambian la cantidad de postes y por lo tanto las progresivas de esta planilla.':
+    '*Cerca de arame farpado para bovinos sem balancins*, que dá mourões a cada {sep} m. É uma suposição: {motivo} Uma cerca de caprinos ou uma elétrica mudam a quantidade de mourões e portanto as progressivas desta planilha.',
+  'Las estacas van cada *{intervalo} m* y los mojones de referencia cada *150 m o menos*: los dos son máximos publicados.':
+    'As estacas vão a cada *{intervalo} m* e os marcos de referência a cada *150 m ou menos*: os dois são máximos publicados.',
+  'Relieve: *{exactitud}*.': 'Relevo: *{exactitud}*.',
+  '± {u} m punto a punto': '± {u} m ponto a ponto',
+  'sin exactitud publicada': 'sem exatidão publicada',
+  'Un cierre de {largo} m lleva {estaciones} estaciones, que son más páginas de las que se llevan a un alambrado. El informe imprime las primeras {tope} y el resto se replantea por tramos, reponiendo el mojón de referencia: la planilla de un tramo se lee igual que la del primero.':
+    'Uma cerca de {largo} m leva {estaciones} estações, que são mais páginas do que se leva para uma cerca. O relatório imprime as primeiras {tope} e o resto se loca por trechos, repondo o marco de referência: a planilha de um trecho se lê igual à do primeiro.',
+
+  'Lista de materiales': 'Lista de materiais',
+  'No es el presupuesto. El presupuesto pone precios; esto pone *cantidad, dónde se mide esa cantidad y qué calidad tiene que cumplir el material*, que son las tres cosas con las que se compra. Un renglón que dice «cañería 480 m» es una longitud; lo que lo vuelve una lista de materiales es la clase de presión que ese caño tiene que aguantar.':
+    'Não é o orçamento. O orçamento põe preços; isto põe *quantidade, onde essa quantidade se mede e que qualidade o material tem que cumprir*, que são as três coisas com que se compra. Uma linha que diz «tubulação 480 m» é um comprimento; o que a torna uma lista de materiais é a classe de pressão que esse cano tem que aguentar.',
+  'Se mide: *{base}*': 'Mede-se: *{base}*',
+  'Margen: *× {factor}*': 'Margem: *× {factor}*',
+  'Estado:': 'Situação:',
+  'De dónde sale: {de}': 'De onde sai: {de}',
+  '*Calidad requerida:* {calidad}': '*Qualidade exigida:* {calidad}',
+  '*Sin calidad declarada.* La norma pide especificar la calidad del material manufacturado; este renglón tiene cantidad y todavía no tiene especificación.':
+    '*Sem qualidade declarada.* A norma pede especificar a qualidade do material manufaturado; esta linha tem quantidade e ainda não tem especificação.',
+  'Las ocho preguntas con las que se revisa un juego de planos':
+    'As oito perguntas com que se revisa um jogo de plantas',
+  'No son de acequia: son la lista con la que la norma dice que hay que revisar un plano antes de entregarlo. Va acá, con los puntos que un programa no puede contestar marcados como lo que son.':
+    'Não são de acequia: são a lista com que a norma diz que é preciso revisar uma planta antes de entregá-la. Vai aqui, com os pontos que um programa não pode responder marcados como o que são.',
+  'a medias': 'em parte',
+  'una persona': 'uma pessoa',
+
+  'Master plan por etapas': 'Master plan por etapas',
+  'El informe dice *dónde*. Esto dice *cuándo*, que es la pregunta del lunes. El orden no es una opinión: sale de la escala de permanencia —de lo más permanente a lo más cambiable— y de las precedencias que las normas publican, cada una con su fuente. Los meses salen del balance de agua del suelo del predio.':
+    'O relatório diz *onde*. Isto diz *quando*, que é a pergunta da segunda-feira. A ordem não é uma opinião: sai da escala de permanência —do mais permanente ao mais mutável— e das precedências que as normas publicam, cada uma com a sua fonte. Os meses saem do balanço de água do solo da propriedade.',
+  'Los dos modos de equivocarse con el mes no cuestan lo mismo':
+    'Os dois modos de errar o mês não custam o mesmo',
+  'Si el suelo está *demasiado seco*, la norma dice mojarlo por aspersión: es una partida de la lista de materiales y un camión. Si está *demasiado mojado*, la norma dice esperar: es un mes perdido, y si el que sigue también está mojado, son dos. Por eso el calendario no es una banda de meses buenos con los costados peor: es un conjunto de meses bloqueados, que no se discuten, y un resto en el que algunos piden agua.':
+    'Se o solo estiver *seco demais*, a norma manda molhá-lo por aspersão: é uma linha da lista de materiais e um caminhão. Se estiver *molhado demais*, a norma manda esperar: é um mês perdido, e se o seguinte também estiver molhado, são dois. Por isso o calendário não é uma faixa de meses bons com as pontas piores: é um conjunto de meses bloqueados, que não se discutem, e um resto em que alguns pedem água.',
+  'Etapa {n}': 'Etapa {n}',
+  'se puede': 'dá para',
+  'hay que mojar': 'tem que molhar',
+  'bloqueado: se espera': 'bloqueado: espera-se',
+  'En qué meses se puede CERRAR la obra': 'Em que meses dá para FECHAR a obra',
+  '{obras} no está terminada sin su cobertura o su protección, así que hace falta un mes en que se pueda mover la tierra *y* que la cobertura prenda enseguida. No son los mismos meses.':
+    '{obras} não está terminada sem a sua cobertura ou a sua proteção, então faz falta um mês em que dê para mover a terra *e* que a cobertura pegue em seguida. Não são os mesmos meses.',
+  '{obras} no están terminadas sin su cobertura o su protección, así que hace falta un mes en que se pueda mover la tierra *y* que la cobertura prenda enseguida. No son los mismos meses.':
+    '{obras} não estão terminadas sem a sua cobertura ou a sua proteção, então faz falta um mês em que dê para mover a terra *e* que a cobertura pegue em seguida. Não são os mesmos meses.',
+  'Ninguno': 'Nenhum',
+  'Por qué este orden y no otro': 'Por que esta ordem e não outra',
+
   // ── 2d-37 · el anexo del modelo declarado ─────────────────────────────────
   //
   // El vocabulario del GUM en portugués no se improvisa: el VIM del INMETRO
@@ -7818,7 +8193,6 @@ export const pt: Catalogo = {
   'Anexo — el modelo declarado': 'Anexo — o modelo declarado',
   'El anexo anterior dice de dónde salió cada dato. Este dice cuánto puede valer cada número. Los dos de abajo están arriba de todo el resto del informe: la superficie, de la que cuelgan la receptividad, el agua y el presupuesto, y el desnivel, del que cuelgan la pendiente, las curvas de nivel, los swales y la represa. Todo lo que se multiplica por ellos hereda su intervalo.':
     'O anexo anterior diz de onde saiu cada dado. Este diz quanto pode valer cada número. Os dois abaixo estão acima de todo o resto do laudo: a superfície, da qual dependem a capacidade de suporte, a água e o orçamento, e o desnível, do qual dependem a declividade, as curvas de nível, os swales e a barragem. Tudo o que se multiplica por eles herda o seu intervalo.',
-  'Lo que se asumió': 'O que se assumiu',
   'Modelo de elevación:': 'Modelo de elevação:',
   '{modelo}, celdas de {paso} m.': '{modelo}, células de {paso} m.',
   'Exactitud vertical publicada: {absoluta} m absoluta y {relativa} m punto a punto, las dos al 90 % ({base}). Convertidas a incertidumbre típica: {uAbsoluta} m y {uRelativa} m.':

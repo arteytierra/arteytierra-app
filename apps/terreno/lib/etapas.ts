@@ -122,6 +122,7 @@ import {
   FRAC_AGOTAMIENTO_FAO56, FRAC_INICIO_FAO52, FUENTE_FAO52, FUENTE_FAO56, MESES_CORTOS,
   type BalanceCiclico,
 } from './balanceHidrico';
+import { UNION_Y, type Aviso } from './aviso';
 
 // ─── 0 · Fuentes ──────────────────────────────────────────────────────────────
 
@@ -133,6 +134,111 @@ export const FUENTE_CPS412 =
   'USDA NRCS, Conservation Practice Standard «Grassed Waterway» (Code 412), criterios de establecimiento de la vegetación.';
 export const FUENTE_PERMANENCIA =
   'P. A. Yeomans, la escala de permanencia del plan Keyline: ocho factores de lo más permanente a lo más cambiable.';
+
+// ─── 0 bis · Las oraciones del calendario ─────────────────────────────────────
+
+/**
+ * Lo que este motor tiene para decir, una oración por línea.
+ *
+ * El motor no las termina: devuelve la plantilla y los valores, y la pantalla
+ * las cierra con `traducirAviso`. Ver `lib/aviso.ts`.
+ *
+ * Dos cosas propias de este motor. Una: casi todas traen una **lista de meses**
+ * adentro, y un mes es un rótulo que se traduce —«Ene» no es «Jan»—, así que
+ * viaja en `rotulos` y la une el borde. Dos: el singular y el plural son dos
+ * plantillas y no una con un pedazo opcional, porque en otro idioma la
+ * concordancia cae en otro lugar de la frase.
+ */
+export const PLANTILLAS_ETAPAS = {
+  // Los tres estados del mes, para mover tierra
+  mes_bloqueado:
+    'El suelo pasó capacidad de campo y largó {excedente} mm: el relleno llega más mojado que la humedad óptima, y a eso la especificación le contesta esperar, no corregir.',
+  mes_pide_agua:
+    'El mes cierra con {almacenaje} mm almacenados, abajo de los {piso} mm de agua fácilmente aprovechable: lo que queda no sale solo. Se puede trabajar, pero hay que mojar por aspersión, y eso es un renglón de la lista de materiales.',
+  mes_bueno:
+    'El suelo cierra con {almacenaje} mm almacenados, sin excedente y arriba de los {piso} mm del piso: entre los dos extremos.',
+  // Los dos estados del mes, para sembrar
+  mes_siembra_abierta:
+    'Llueven {precip} mm contra {umbral} mm de umbral (media de la ETP): el período de crecimiento está abierto.',
+  mes_siembra_con_riego:
+    'Llueven {precip} mm y el umbral son {umbral} mm: se puede sembrar con riego de implantación, que es lo que la fuente pide cuando la obra termina con el suelo seco.',
+  // La lectura de la ventana de movimiento de suelo
+  tierra_sin_ventana:
+    'Los doce meses cierran con excedente: no hay ventana de movimiento de suelo en el año promedio. El relleno se compacta con material traído o acondicionado, y eso cambia el presupuesto, no el calendario.',
+  tierra_solo_con_agua:
+    'Sin meses entre los dos extremos. Los posibles son {meses} y todos piden mojar el relleno.',
+  tierra_la_ventana_son: 'La ventana son {meses}.',
+  tierra_se_suma_uno: 'Se suma {meses}, con agua.',
+  tierra_se_suman_varios: 'Se suman {meses}, con agua.',
+  tierra_bloqueados: 'Bloqueados: {meses}.',
+  // La lectura de la ventana de siembra
+  siembra_sin_ventana:
+    'Ningún mes del año promedio alcanza el umbral de arranque del período de crecimiento: toda siembra va con riego de implantación.',
+  siembra_se_siembra_en: 'Se siembra en {meses}.',
+  siembra_el_resto_con_riego: 'El resto del año, con riego de implantación.',
+  // Las precedencias publicadas
+  precedencia_replanteo:
+    'El replanteo va antes de que entre la máquina: «Each job must be adequately and clearly staked before construction is started».',
+  precedencia_cama_de_siembra:
+    'La cama de siembra se prepara «as soon after construction as practicable»: la siembra sigue al movimiento de suelo, no espera la temporada que viene.',
+  // La ventana compuesta
+  compuesta_no_se_tocan:
+    'Las dos ventanas no se tocan: en este clima no hay mes en que se pueda compactar la tierra y además prenda la cobertura enseguida. No es un error del cronograma, es el clima, y la norma ya trae la salida: mulch, cultivo niñera, piedra o desviar el escurrimiento hasta que la cobertura esté establecida. Eso entra en la lista de materiales.',
+  compuesta_cualquiera:
+    'La obra se puede cerrar en cualquiera de sus meses de movimiento de suelo ({meses}): la cobertura prende enseguida.',
+  compuesta_solo_algunos:
+    'De los meses en que se puede mover tierra, la obra se puede CERRAR en {meses}: son los que dejan la cobertura prendiendo sin riego. En los otros hay que proteger el cauce hasta la próxima lluvia.',
+  // El porqué de cada etapa
+  etapa_arranca_con:
+    'Arranca con {grupos}: no dependen de nada y son lo más permanente de la lista.',
+  etapa_entran_cuando:
+    'Entran cuando lo de la etapa {anterior} está hecho. Orden interno por la escala de permanencia: {grupos}.',
+  // Las advertencias de una etapa
+  cobertura_una_obra:
+    'Esta obra incluye su propia cobertura o protección y no está terminada sin ella: {obras}. Por eso la ventana que manda acá no es la de mover tierra: es la compuesta.',
+  cobertura_varias_obras:
+    'Estas obras incluyen su propia cobertura o protección y no están terminadas sin ella: {obras}. Por eso la ventana que manda acá no es la de mover tierra: es la compuesta.',
+  superficie_desnuda:
+    'Mientras esta etapa dura, la superficie queda desnuda y escurre distinto de como va a escurrir la obra terminada. La fuente pide medidas temporarias de control de erosión y sedimentación durante la construcción; acequia no les pone número porque el escurrimiento de una superficie en obra se calcula con otra tabla.',
+  un_mes_bloqueado:
+    'Hay 1 mes bloqueado en el año promedio. Un mes bloqueado no se compensa trabajando más: se espera, y si la etapa no entra en la ventana, se parte.',
+  varios_meses_bloqueados:
+    'Hay {cuantos} meses bloqueados en el año promedio. Un mes bloqueado no se compensa trabajando más: se espera, y si la etapa no entra en la ventana, se parte.',
+  sin_balance_no_hay_ventana:
+    'Sin balance hídrico del predio no hay ventana: falta correr el panel de clima y el de suelo.',
+  // Las advertencias del plan.
+  //
+  // No hay plantilla para «1 obra»: el mínimo de un ciclo son dos. Una obra
+  // que se requiere a sí misma no entra —`deps` descarta el `r === o.id`— y
+  // una que requiere algo que no está en la lista tampoco, así que la rama del
+  // singular no la alcanza ningún proyecto. Una plantilla que nadie alcanza es
+  // una oración que nadie va a corregir, y la de repuesto de la planilla ya
+  // había sido eso.
+  varias_obras_en_ciclo:
+    '{cuantas} obras quedaron fuera del orden porque sus dependencias forman un ciclo: {obras}. Hay que cortar una dependencia a mano; elegirla al azar daría un cronograma imprimible e inejecutable.',
+  sin_balance_el_orden_si:
+    'Sin balance hídrico el plan trae el orden y no los meses: el orden sale de las precedencias publicadas, los meses salen del clima del predio.',
+} as const;
+
+/** Lo que declara este motor, para el test que compara con lo alcanzable. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(PLANTILLAS_ETAPAS);
+
+/** Con qué se une una lista de obras adentro de una oración. No es una palabra. */
+export const UNION_DE_OBRAS = '; ';
+
+/** Con qué se encadenan los factores de permanencia de una etapa posterior. */
+export const UNION_DE_ESCALA = ' \u2192 ';
+
+const decir = (
+  clave: string,
+  datos?: Readonly<Record<string, string | number>>,
+  rotulos?: Readonly<Record<string, string | readonly string[]>>,
+  union?: string,
+): Aviso => ({ clave, ...(datos ? { datos } : {}), ...(rotulos ? { rotulos } : {}),
+               ...(union ? { union } : {}) });
+
+const conMeses = (clave: string, ix: readonly number[]): Aviso =>
+  decir(clave, undefined, { meses: ix.map(i => MESES_CORTOS[i] ?? String(i + 1)) });
 
 // ─── 1 · La escala de permanencia ─────────────────────────────────────────────
 
@@ -150,6 +256,26 @@ export const FACTOR_PERMANENCIA: Record<Permanencia, string> = {
   8: 'Suelo',
 };
 
+/**
+ * Los mismos ocho factores, en minúscula, para cuando van adentro de una
+ * oración: «Arranca con clima y agua».
+ *
+ * Es una tabla y no un `.toLowerCase()` porque bajarle la mayúscula a un rótulo
+ * traducido es una decisión de idioma: fabrica una clave que no existe en
+ * ningún archivo y que nadie puede traducir. Es la misma falla de la clase de
+ * aridez y la de la magnitud declarada. Un test las ata de a pares.
+ */
+export const FACTOR_EN_ORACION: Record<Permanencia, string> = {
+  1: 'clima',
+  2: 'geografía',
+  3: 'agua',
+  4: 'accesos',
+  5: 'sistemas',
+  6: 'estructuras',
+  7: 'subdivisiones',
+  8: 'suelo',
+};
+
 // ─── 2 · La ventana climática ─────────────────────────────────────────────────
 
 /** En qué estado está el suelo para trabajarlo, mes a mes. */
@@ -158,9 +284,10 @@ export type EstadoDelMes = 'bloqueado' | 'pide_agua' | 'bueno' | 'sin_dato';
 export interface MesDeVentana {
   /** 0 = enero. */
   mesIndex: number;
+  /** Clave del rótulo del mes: la pantalla lo traduce. */
   nombre:   string;
   estado:   EstadoDelMes;
-  porque:   string;
+  porque:   Aviso;
 }
 
 export interface Ventana {
@@ -169,8 +296,8 @@ export interface Ventana {
   buenos:   number[];
   pidenAgua: number[];
   bloqueados: number[];
-  /** Qué hacer con la ventana, en una línea. */
-  lectura:  string;
+  /** Qué hacer con la ventana: un párrafo de oraciones enteras. */
+  lectura:  readonly Aviso[];
   fuentes:  string[];
 }
 
@@ -211,7 +338,9 @@ export function ventanaDeMovimientoDeSuelo(balance: BalanceCiclico | null | unde
         mesIndex: m.mesIndex,
         nombre: MESES_CORTOS[m.mesIndex] ?? String(m.mesIndex + 1),
         estado: 'bloqueado' as const,
-        porque: `El suelo pasó capacidad de campo y largó ${Math.round(m.excedente_mm)} mm: el relleno llega más mojado que la humedad óptima, y a eso la especificación le contesta esperar, no corregir.`,
+        porque: decir(PLANTILLAS_ETAPAS.mes_bloqueado, {
+          excedente: Math.round(m.excedente_mm),
+        }),
       };
     }
     if (m.almacenaje_mm < piso) {
@@ -219,14 +348,18 @@ export function ventanaDeMovimientoDeSuelo(balance: BalanceCiclico | null | unde
         mesIndex: m.mesIndex,
         nombre: MESES_CORTOS[m.mesIndex] ?? String(m.mesIndex + 1),
         estado: 'pide_agua' as const,
-        porque: `El mes cierra con ${Math.round(m.almacenaje_mm)} mm almacenados, abajo de los ${Math.round(piso)} mm de agua fácilmente aprovechable: lo que queda no sale solo. Se puede trabajar, pero hay que mojar por aspersión, y eso es un renglón de la lista de materiales.`,
+        porque: decir(PLANTILLAS_ETAPAS.mes_pide_agua, {
+          almacenaje: Math.round(m.almacenaje_mm), piso: Math.round(piso),
+        }),
       };
     }
     return {
       mesIndex: m.mesIndex,
       nombre: MESES_CORTOS[m.mesIndex] ?? String(m.mesIndex + 1),
       estado: 'bueno' as const,
-      porque: `El suelo cierra con ${Math.round(m.almacenaje_mm)} mm almacenados, sin excedente y arriba de los ${Math.round(piso)} mm del piso: entre los dos extremos.`,
+      porque: decir(PLANTILLAS_ETAPAS.mes_bueno, {
+        almacenaje: Math.round(m.almacenaje_mm), piso: Math.round(piso),
+      }),
     };
   });
 
@@ -234,13 +367,24 @@ export function ventanaDeMovimientoDeSuelo(balance: BalanceCiclico | null | unde
   const pidenAgua  = meses.filter(m => m.estado === 'pide_agua').map(m => m.mesIndex);
   const bloqueados = meses.filter(m => m.estado === 'bloqueado').map(m => m.mesIndex);
 
-  const nombres = (ix: number[]) => ix.map(i => MESES_CORTOS[i] ?? String(i + 1)).join(', ');
-  const lectura =
+  // Un párrafo de oraciones enteras y no una oración armada con pedazos: cada
+  // una se traduce sola y el borde las une. Ver `UNION_DE_ORACIONES`.
+  const lectura: Aviso[] =
     bloqueados.length === 12
-      ? 'Los doce meses cierran con excedente: no hay ventana de movimiento de suelo en el año promedio. El relleno se compacta con material traído o acondicionado, y eso cambia el presupuesto, no el calendario.'
+      ? [decir(PLANTILLAS_ETAPAS.tierra_sin_ventana)]
       : buenos.length === 0
-        ? `Sin meses entre los dos extremos. Los posibles son ${nombres(pidenAgua)} y todos piden mojar el relleno.`
-        : `La ventana son ${nombres(buenos)}.${pidenAgua.length ? ` ${pidenAgua.length === 1 ? 'Se suma' : 'Se suman'} ${nombres(pidenAgua)}, con agua.` : ''}${bloqueados.length ? ` Bloqueados: ${nombres(bloqueados)}.` : ''}`;
+        ? [conMeses(PLANTILLAS_ETAPAS.tierra_solo_con_agua, pidenAgua)]
+        : [
+            conMeses(PLANTILLAS_ETAPAS.tierra_la_ventana_son, buenos),
+            ...(pidenAgua.length
+              ? [conMeses(pidenAgua.length === 1
+                  ? PLANTILLAS_ETAPAS.tierra_se_suma_uno
+                  : PLANTILLAS_ETAPAS.tierra_se_suman_varios, pidenAgua)]
+              : []),
+            ...(bloqueados.length
+              ? [conMeses(PLANTILLAS_ETAPAS.tierra_bloqueados, bloqueados)]
+              : []),
+          ];
 
   return {
     clase: 'movimiento_de_suelo',
@@ -267,25 +411,33 @@ export function ventanaDeSiembra(balance: BalanceCiclico | null | undefined): Ve
         mesIndex: m.mesIndex,
         nombre: MESES_CORTOS[m.mesIndex] ?? String(m.mesIndex + 1),
         estado: 'bueno' as const,
-        porque: `Llueven ${Math.round(m.precip_mm)} mm contra ${Math.round(umbral)} mm de umbral (media de la ETP): el período de crecimiento está abierto.`,
+        porque: decir(PLANTILLAS_ETAPAS.mes_siembra_abierta, {
+          precip: Math.round(m.precip_mm), umbral: Math.round(umbral),
+        }),
       };
     }
     return {
       mesIndex: m.mesIndex,
       nombre: MESES_CORTOS[m.mesIndex] ?? String(m.mesIndex + 1),
       estado: 'pide_agua' as const,
-      porque: `Llueven ${Math.round(m.precip_mm)} mm y el umbral son ${Math.round(umbral)} mm: se puede sembrar con riego de implantación, que es lo que la fuente pide cuando la obra termina con el suelo seco.`,
+      porque: decir(PLANTILLAS_ETAPAS.mes_siembra_con_riego, {
+        precip: Math.round(m.precip_mm), umbral: Math.round(umbral),
+      }),
     };
   });
   const buenos    = meses.filter(m => m.estado === 'bueno').map(m => m.mesIndex);
   const pidenAgua = meses.filter(m => m.estado === 'pide_agua').map(m => m.mesIndex);
-  const nombres = (ix: number[]) => ix.map(i => MESES_CORTOS[i] ?? String(i + 1)).join(', ');
   return {
     clase: 'siembra',
     meses, buenos, pidenAgua, bloqueados: [],
     lectura: buenos.length === 0
-      ? 'Ningún mes del año promedio alcanza el umbral de arranque del período de crecimiento: toda siembra va con riego de implantación.'
-      : `Se siembra en ${nombres(buenos)}.${pidenAgua.length ? ' El resto del año, con riego de implantación.' : ''}`,
+      ? [decir(PLANTILLAS_ETAPAS.siembra_sin_ventana)]
+      : [
+          conMeses(PLANTILLAS_ETAPAS.siembra_se_siembra_en, buenos),
+          ...(pidenAgua.length
+            ? [decir(PLANTILLAS_ETAPAS.siembra_el_resto_con_riego)]
+            : []),
+        ],
     fuentes: [FUENTE_FAO52, FUENTE_AH590_ETAPAS],
   };
 }
@@ -326,7 +478,7 @@ export function noTerminaConLaTierra(o: Obra): boolean {
 export interface Precedencia {
   antes:  string;
   despues: string;
-  porque: string;
+  porque: Aviso;
   fuente: string;
 }
 
@@ -349,7 +501,7 @@ export function precedenciasPublicadas(obras: readonly Obra[]): Precedencia[] {
     if (r.id === t.id) continue;
     out.push({
       antes: r.id, despues: t.id,
-      porque: 'El replanteo va antes de que entre la máquina: «Each job must be adequately and clearly staked before construction is started».',
+      porque: decir(PLANTILLAS_ETAPAS.precedencia_replanteo),
       fuente: FUENTE_AH590_ETAPAS,
     });
   }
@@ -363,7 +515,7 @@ export function precedenciasPublicadas(obras: readonly Obra[]): Precedencia[] {
     if (t.id === c.id) continue;
     out.push({
       antes: t.id, despues: c.id,
-      porque: 'La cama de siembra se prepara «as soon after construction as practicable»: la siembra sigue al movimiento de suelo, no espera la temporada que viene.',
+      porque: decir(PLANTILLAS_ETAPAS.precedencia_cama_de_siembra),
       fuente: FUENTE_AH590_ETAPAS,
     });
   }
@@ -381,7 +533,7 @@ export interface VentanaCompuesta {
    * mes o el siguiente sirve para que la cobertura prenda sin riego.
    */
   cierran: number[];
-  lectura: string;
+  lectura: readonly Aviso[];
   fuentes: string[];
 }
 
@@ -404,12 +556,11 @@ export function ventanaCompuesta(balance: BalanceCiclico | null | undefined): Ve
     if (siembraBuena.has(m.mesIndex) || siembraBuena.has((m.mesIndex + 1) % 12)) cierran.push(m.mesIndex);
   }
 
-  const nombres = (ix: readonly number[]) => ix.map(i => MESES_CORTOS[i] ?? String(i + 1)).join(', ');
-  const lectura = cierran.length === 0
-    ? 'Las dos ventanas no se tocan: en este clima no hay mes en que se pueda compactar la tierra y además prenda la cobertura enseguida. No es un error del cronograma, es el clima, y la norma ya trae la salida: mulch, cultivo niñera, piedra o desviar el escurrimiento hasta que la cobertura esté establecida. Eso entra en la lista de materiales.'
+  const lectura: Aviso[] = cierran.length === 0
+    ? [decir(PLANTILLAS_ETAPAS.compuesta_no_se_tocan)]
     : cierran.length === t.meses.filter(m => m.estado !== 'bloqueado').length
-      ? `La obra se puede cerrar en cualquiera de sus meses de movimiento de suelo (${nombres(cierran)}): la cobertura prende enseguida.`
-      : `De los meses en que se puede mover tierra, la obra se puede CERRAR en ${nombres(cierran)}: son los que dejan la cobertura prendiendo sin riego. En los otros hay que proteger el cauce hasta la próxima lluvia.`;
+      ? [conMeses(PLANTILLAS_ETAPAS.compuesta_cualquiera, cierran)]
+      : [conMeses(PLANTILLAS_ETAPAS.compuesta_solo_algunos, cierran)];
 
   return { tierra: t, siembra: s, cierran, lectura, fuentes: [FUENTE_CPS412, FUENTE_AH590_ETAPAS, FUENTE_CS_HUMEDAD, FUENTE_FAO52] };
 }
@@ -430,8 +581,8 @@ export interface Etapa {
   /** Obras de la etapa que incluyen su cobertura, con nombre. */
   conCobertura: string[];
   /** Por qué estas obras y no otras en esta etapa. */
-  porque:  string;
-  advertencias: string[];
+  porque:  Aviso;
+  advertencias: Aviso[];
 }
 
 export interface PlanPorEtapas {
@@ -440,7 +591,7 @@ export interface PlanPorEtapas {
   /** Obras que no se pudieron ordenar porque sus dependencias forman un ciclo. */
   enCiclo: Obra[];
   fuentes: string[];
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -496,7 +647,10 @@ export function ordenarEtapas(
     const listas = pendientes.filter(o => [...deps.get(o.id)!].every(d => hechas.has(d)));
     if (listas.length === 0) break;   // ciclo
 
-    listas.sort((a, b) => a.permanencia - b.permanencia || a.nombre.localeCompare(b.nombre, 'es'));
+    // El desempate va por `id` y no por el nombre: el nombre es un rótulo que
+    // se traduce, y ordenar por él haría que el cronograma saliera en otro
+    // orden en otro idioma. Un motor puro devuelve un orden estable.
+    listas.sort((a, b) => a.permanencia - b.permanencia || a.id.localeCompare(b.id, 'en'));
 
     const clase = listas.reduce<ClaseDeTrabajo>(
       (peor, o) => (RANGO[o.clase] > RANGO[peor] ? o.clase : peor), 'seca');
@@ -505,32 +659,39 @@ export function ordenarEtapas(
                   : null;
 
     const conCobertura = listas.filter(noTerminaConLaTierra);
-    const advertencias: string[] = [];
+    const advertencias: Aviso[] = [];
 
     if (conCobertura.length > 0) {
-      advertencias.push(
-        `${conCobertura.length === 1 ? 'Esta obra incluye' : 'Estas obras incluyen'} su propia cobertura o protección y no está${conCobertura.length === 1 ? '' : 'n'} terminada${conCobertura.length === 1 ? '' : 's'} sin ella: ${conCobertura.map(o => o.nombre).join('; ')}. Por eso la ventana que manda acá no es la de mover tierra: es la compuesta.`,
-      );
+      advertencias.push(decir(
+        conCobertura.length === 1
+          ? PLANTILLAS_ETAPAS.cobertura_una_obra
+          : PLANTILLAS_ETAPAS.cobertura_varias_obras,
+        undefined,
+        { obras: conCobertura.map(o => o.nombre) },
+        UNION_DE_OBRAS,
+      ));
       if (compuesta && compuesta.cierran.length === 0) {
-        advertencias.push(compuesta.lectura);
+        advertencias.push(...compuesta.lectura);
       }
     }
 
     if (clase === 'movimiento_de_suelo') {
-      advertencias.push(
-        'Mientras esta etapa dura, la superficie queda desnuda y escurre distinto de como va a escurrir la obra terminada. La fuente pide medidas temporarias de control de erosión y sedimentación durante la construcción; acequia no les pone número porque el escurrimiento de una superficie en obra se calcula con otra tabla.',
-      );
+      advertencias.push(decir(PLANTILLAS_ETAPAS.superficie_desnuda));
       if (ventana && ventana.bloqueados.length > 0) {
-        advertencias.push(
-          `Hay ${ventana.bloqueados.length} ${ventana.bloqueados.length === 1 ? 'mes' : 'meses'} bloqueados en el año promedio. Un mes bloqueado no se compensa trabajando más: se espera, y si la etapa no entra en la ventana, se parte.`,
-        );
+        advertencias.push(ventana.bloqueados.length === 1
+          ? decir(PLANTILLAS_ETAPAS.un_mes_bloqueado)
+          : decir(PLANTILLAS_ETAPAS.varios_meses_bloqueados, {
+              cuantos: ventana.bloqueados.length,
+            }));
       }
       if (!ventana) {
-        advertencias.push('Sin balance hídrico del predio no hay ventana: falta correr el panel de clima y el de suelo.');
+        advertencias.push(decir(PLANTILLAS_ETAPAS.sin_balance_no_hay_ventana));
       }
     }
 
-    const grupos = [...new Set(listas.map(o => FACTOR_PERMANENCIA[o.permanencia]))];
+    // Los factores de la escala van en minúscula porque entran adentro de una
+    // oración, y la forma en minúscula es otra entrada de catálogo.
+    const grupos = [...new Set(listas.map(o => FACTOR_EN_ORACION[o.permanencia]))];
     etapas.push({
       numero,
       obras: listas,
@@ -539,8 +700,10 @@ export function ordenarEtapas(
       compuesta: conCobertura.length > 0 ? compuesta : null,
       conCobertura: conCobertura.map(o => o.nombre),
       porque: numero === 1
-        ? `Arranca con ${grupos.join(' y ').toLowerCase()}: no dependen de nada y son lo más permanente de la lista.`
-        : `Entran cuando lo de la etapa ${numero - 1} está hecho. Orden interno por la escala de permanencia: ${grupos.join(' → ').toLowerCase()}.`,
+        ? decir(PLANTILLAS_ETAPAS.etapa_arranca_con, undefined,
+                { grupos }, UNION_Y)
+        : decir(PLANTILLAS_ETAPAS.etapa_entran_cuando, { anterior: numero - 1 },
+                { grupos }, UNION_DE_ESCALA),
       advertencias,
     });
 
@@ -549,14 +712,14 @@ export function ordenarEtapas(
     numero++;
   }
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   if (pendientes.length > 0) {
-    advertencias.push(
-      `${pendientes.length} ${pendientes.length === 1 ? 'obra quedó' : 'obras quedaron'} fuera del orden porque sus dependencias forman un ciclo: ${pendientes.map(o => o.nombre).join(', ')}. Hay que cortar una dependencia a mano; elegirla al azar daría un cronograma imprimible e inejecutable.`,
-    );
+    advertencias.push(decir(PLANTILLAS_ETAPAS.varias_obras_en_ciclo,
+                            { cuantas: pendientes.length },
+                            { obras: pendientes.map(o => o.nombre) }));
   }
   if (!balance) {
-    advertencias.push('Sin balance hídrico el plan trae el orden y no los meses: el orden sale de las precedencias publicadas, los meses salen del clima del predio.');
+    advertencias.push(decir(PLANTILLAS_ETAPAS.sin_balance_el_orden_si));
   }
 
   return {

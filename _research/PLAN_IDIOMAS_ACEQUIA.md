@@ -1051,6 +1051,110 @@ se van a pegar con una plantilla cuando le toque su rebanada. Anotado también:
 esa misma planilla filtra sus advertencias por prefijo castellano
 (`.startsWith('Sin rasante de diseño')`), que se rompe al traducirla.
 
+### 4.15 Las tres entregas de papel · **hecho (13/12/2026)**
+
+Las tres hojas que salen al lado del plano y no adentro del informe: la
+**planilla de replanteo** (dónde va cada estaca, qué mojón la gobierna y cuánto
+subir o bajar), la **lista de materiales** (cantidad, base de medición y calidad
+exigida, que son las tres cosas con las que se compra) y el **master plan por
+etapas** (en qué orden y en qué meses). Eran la última pantalla del informe en
+castellano: desde la 2d-34 el informe resuelve el idioma del lector, así que
+desde esa fecha una de sus hojas salía en castellano adentro de una hoja
+portuguesa.
+
+Fueron dos commits: la planilla primero —con su renderizador, el CSV y el
+motor— y la lista de materiales, el plan por etapas y la cáscara de las tres
+después. Catálogo: 303 entradas nuevas (4.484 → 4.787, 737 → 806 kB; el chunk
+que lo lleva, 680 → 748 kB) y la cáscara que falta baja de 6.068 a **5.394
+palabras en 91 archivos**. Ya no queda ninguna hoja del informe en castellano.
+
+El vocabulario es el de la obra en Brasil y no el de un diccionario: replantear
+es **locar** y la planilla es una **planilha de locação**, el mojón es el
+**marco**, la rasante el **greide**, el estribo del vertedero la **ombreira**,
+el poste el **mourão**, la varilla el **balancim**, el claro el **vão**, el
+terraplén el **aterro**, el destape la **decapagem**, el préstamo el
+**empréstimo**, la zanja de anclaje la **trincheira de vedação**, la escollera
+el **enrocamento**, el potrero el **piquete**, el bebedero el **bebedouro**, la
+alcantarilla el **bueiro** y la banquina el **acostamento**. Una jornada de
+yunta es una **diária de junta de bois**.
+
+**Una pantalla que delega su tabla en un componente que nadie declaró queda
+vigilada por la mitad.** `CutFillPanel`, `SwalesPanel` y `KeylinePanel` estaban
+declaradas desde la 2d-4 y la 2d-21, y las tres imprimían su tabla a través de
+`PlanillaBloque.tsx`, que no estaba en la lista: la tabla salía en castellano
+adentro de tres pantallas que el guardia daba por traducidas. La regla: cuando
+una pantalla declarada delega el dibujo en otro componente, ese componente entra
+a la lista en el mismo movimiento.
+
+**Un filtro por prefijo castellano es una falla de idioma.** La planilla
+descartaba sus avisos con `.startsWith('Sin rasante de diseño')`, que no
+encuentra nada en portugués; ahora compara la **clave**, que es la misma en
+todos los idiomas. Lo mismo vale para cualquier `includes` sobre texto de
+pantalla.
+
+**El CSV que se baja es una hoja que alguien lee.** `planillaCSV(p, t)` recibe
+el traductor en el borde, igual que la pantalla: el motor sigue puro y el
+archivo sale en el idioma en que se lo pidió.
+
+**Una plantilla que ninguna rama alcanza es texto muerto.** Dos esta vez.
+`sin_exactitud_publicada`, la oración de repuesto del motivo de la planilla, no
+la alcanzaba ninguna rama porque `incertidumbreDeCota` siempre devuelve un
+motivo; y `una_obra_en_ciclo`, la advertencia del plan por etapas, no la puede
+alcanzar ningún proyecto porque **el mínimo de un ciclo son dos obras**: `deps`
+descarta el auto-requisito (`r !== o.id`) y las dependencias que no están en la
+lista. Las dos se borraron y el porqué quedó en un test. Una oración que nadie
+alcanza es una oración que nadie va a corregir.
+
+**Ninguna fuente publicada llega a la precisión que pide la norma.** De los diez
+modelos de elevación que la app declara, sólo glo30 publica su exactitud contra
+una base, y es 1,22 m contra los 3 cm que el TR-62 pide para una cota de
+replanteo: cuarenta veces. Así que `manda_la_norma` queda declarada en
+`TODAVIA_NO_ALCANZABLE`, con un test que fija el motivo en vez de borrarla: el
+día que haya una fuente que lo alcance, la oración ya está escrita.
+
+**El dedup por objeto se rompe al pasar a avisos.** Las precedencias se
+desduplicaban con `new Map(plan.precedencias.map(p => [p.porque, p]))`, que
+juntaba por el texto; con avisos, dos oraciones iguales son dos objetos
+distintos y la hoja imprimía la misma dos veces. La clave del `Map` pasó a ser
+`p.porque.clave`.
+
+**El `.toLowerCase()` de un rótulo traducido, por cuarta vez.** «Arranca con
+clima y agua» bajaba la mayúscula de `FACTOR_PERMANENCIA`. Es la falla de la
+clase de aridez de la 2d-34, la de la meteorización de la 2d-33 y la de la
+magnitud declarada de la 2d-14. Se arregla igual: `FACTOR_EN_ORACION`, al lado,
+con un test que las ata de a pares y que exige que la forma portuguesa también
+arranque en minúscula.
+
+**Y la conjunción es una palabra.** Esa misma oración une la lista con « y »,
+que en portugués es « e ». La une el borde, así que el separador viaja en el
+aviso (`union`, escrito en castellano) y pasa por el traductor como cualquier
+otro texto de pantalla. Lo que no es una palabra —el `'; '` de la lista de
+obras, el `' → '` de la escala— vuelve tal cual, que es lo correcto.
+
+**Ordenar por un nombre traducido mueve el orden en otro idioma.** El orden
+interno de cada etapa se desempataba por el nombre de la obra, que es un
+rótulo: en portugués «Barragem» y «Estradas» caen en otro lugar del alfabeto
+que «Represa» y «Caminos», así que el cronograma salía en otro orden. Desempata
+por `id`, y un test fija el orden del proyecto completo. Es la misma regla de la
+2d-30, al revés: ahí la pantalla tenía que reordenar con el traductor puesto
+porque el orden alfabético **es** del idioma; acá el orden de ejecución de una
+obra no lo es.
+
+**Media docena de oraciones estaban cortadas con `+`.** En `materiales.ts`, para
+no pasar los 79 caracteres: al guardia le llegaban como claves intraducibles
+—«El rango publicado es de », «ha por jornada de »—. Una oración va entera y en
+un solo literal aunque la línea quede larga; el test lo comprueba ahora por el
+único rasgo que lo distingue sin ambigüedad.
+
+**El singular y el plural son dos plantillas.** El JSX cosía `no está{…}n
+terminada{…}s` con ternarios adentro de la oración. Son dos oraciones enteras,
+cada una con su clave, y en portugués no concuerdan igual.
+
+**Un ternario adentro de `tr()` esconde la oración.** El guardia busca las
+claves con `\btr?\(` seguido del literal: `tr(cond ? 'una' : 'otra', {...})`
+le deja las dos afuera de la vista. El ternario va **afuera** de la llamada.
+Es el mismo agujero que el del nombre del ayudante de la 2d-35.
+
 ---
 
 ## 5. El diseño: el patrón que el repo ya probó

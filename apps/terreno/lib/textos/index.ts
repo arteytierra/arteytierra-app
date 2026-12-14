@@ -207,13 +207,14 @@
  * La lista de arriba se corta en la 2d-21 a propósito: de ahí en adelante el
  * registro por rebanada vive en `_research/PLAN_IDIOMAS_ACEQUIA.md`, que es
  * donde se lleva la cuenta, y repetirlo acá garantiza que las dos versiones
- * se desincronicen. Al cierre de la 2d-36 faltan **6.423 palabras en 94
+ * se desincronicen. Al cierre de la 2d-38 faltan **5.394 palabras en 91
  * archivos**, que salen en castellano por el fallback de `t()`, sin
- * romperse. Lo que queda arriba de la lista son los dos anexos de papel del
- * informe —`EntregasDePapel.tsx` 515 y `ModeloDeclaradoAnexo.tsx` 355, las
- * únicas hojas que todavía saldrían en castellano adentro de un informe
- * traducido— y los tres proxies de `app/api` (1.208), donde falta decidir si
- * el idioma del error es el del lector o el de quien mira los registros.
+ * romperse. Ya no queda ninguna hoja del informe en castellano: las tres
+ * entregas de papel fueron las últimas. Lo que queda arriba de la lista son
+ * los tres proxies de `app/api` (1.208), donde falta decidir si el idioma del
+ * error es el del lector o el de quien mira los registros, y
+ * `lib/categorias.ts`, cuyo nombre de categoría sale en castellano adentro de
+ * oraciones portuguesas.
  *
  * (El número subió una vez de 22.059 a 28.422 y no porque hubiera
  * más texto: el medidor estaba ciego a toda oración JSX con una
@@ -369,6 +370,8 @@ export interface AvisoTraducible {
   clave:    string;
   datos?:   Readonly<Record<string, string | number>>;
   rotulos?: Readonly<Record<string, string | readonly string[]>>;
+  /** Con qué se une la lista de rótulos, en castellano. Ver `lib/aviso.ts`. */
+  union?:   string;
 }
 
 /**
@@ -403,7 +406,10 @@ export function traducirAviso(t: Traductor, a: AvisoTraducible): string {
     // Una lista se traduce rótulo por rótulo y se une acá: unir es una
     // decisión de idioma. Ver `lib/aviso.ts`.
     rotulos[k] = Array.isArray(v)
-      ? v.map(x => t(x)).join(UNION_DE_LISTA)
+      // La unión también pasa por el traductor: «y» es una palabra y en
+      // portugués es «e». Un separador que no lo es —`', '`, `'; '`— no está
+      // en el catálogo y vuelve tal cual.
+      ? v.map(x => t(x)).join(t(a.union ?? UNION_DE_LISTA))
       : t(v as string);
   }
   return t(a.clave, { ...a.datos, ...rotulos });

@@ -125,6 +125,7 @@ import {
   VIDA_CAMELLON_ANIOS_MAX, metrosDeSurcoPorHa,
 } from './camellon';
 import { FUENTE_EFH7, RETARDANCIA_TEXTO } from './cauceEmpastado';
+import type { Aviso } from './aviso';
 
 // ─── 0 · Fuentes ──────────────────────────────────────────────────────────────
 
@@ -136,6 +137,176 @@ export const FUENTE_AH590_CANTIDADES =
   'USDA NRCS, Agriculture Handbook 590, «Ponds — Planning, Design, Construction» (1997), «Estimating volume» y «Drawings and specifications», p. 51-52.';
 export const FUENTE_382 =
   'USDA NRCS Texas, «Fence» (Code 382), Especificación, octubre de 2015, Tabla 1 «Criteria for selection and installation of fences» y secciones II a IV.';
+
+// ─── 0 bis · Las oraciones de la lista ────────────────────────────────────────
+
+/**
+ * Lo que este motor tiene para decir, una oración por línea.
+ *
+ * El motor no las termina: devuelve la plantilla y los valores, y la pantalla
+ * las cierra con `traducirAviso`. Ver `lib/aviso.ts`.
+ *
+ * Dos cosas que la conversión dejó a la vista y valen por sí solas. Una:
+ * **media docena de estas oraciones estaban cortadas con `+`** para no pasar
+ * los 79 caracteres, y al guardia de cobertura le llegaban como tres o cuatro
+ * claves intraducibles —«El rango publicado es de », «ha por jornada de »—.
+ * Una oración va entera y en un solo literal, y ahora lo está. Dos: el
+ * singular y el plural son dos plantillas y no una con pedazos opcionales,
+ * porque en otro idioma la concordancia cae en otro lugar de la frase.
+ */
+export const PLANTILLAS_MATERIALES = {
+  // El margen publicado
+  margen_disponible:
+    'Lo que tiene que HABER disponible en el préstamo, no lo que queda en la obra: contracción por compactación más el material que al abrirlo resulta inservible más el desperdicio.',
+  margen_contraccion: 'Contracción del banco al compactarse.',
+  // La separación de postes
+  postes_otra_columna:
+    'La tabla no da la columna pedida para este cierre (dice N/A), así que se usa la otra: {pies} pies.',
+  postes_con_varillas:
+    '{pies} pies es el máximo con dos o más varillas por claro; sin varillas la tabla baja a {otros} pies.',
+  postes_con_varillas_sin_otra:
+    '{pies} pies es el máximo con dos o más varillas por claro; sin varillas la tabla baja a N/A.',
+  postes_sin_varillas:
+    '{pies} pies es el máximo sin varillas; con dos o más varillas por claro la tabla sube a {otros} pies.',
+  postes_sin_varillas_sin_otra:
+    '{pies} pies es el máximo sin varillas; con dos o más varillas por claro la tabla sube a N/A.',
+  // El cierre
+  concepto_postes_de_linea: 'Postes de línea (cada {sep} m como máximo)',
+  postes_de_donde_cerrado:
+    '{largo} m de cierre / {sep} m de separación máxima publicada = {claros} claros (y el cierre vuelve sobre sí mismo, así que son tantos postes como claros), menos las {esquinas} esquinas, que llevan conjunto arriostrado.',
+  postes_de_donde_abierto:
+    '{largo} m de cierre / {sep} m de separación máxima publicada = {claros} claros, más el poste de la punta, menos las {esquinas} esquinas, que llevan conjunto arriostrado.',
+  concepto_varillas: 'Varillas (dos por claro)',
+  calidad_varillas:
+    'Largo igual a la altura del cierre más 50 mm ({largo} m), colgadas libres del suelo para que el cierre ceda cuando el animal lo toca.',
+  varillas_de_donde:
+    '{claros} claros × {porClaro} varillas: la columna larga de la tabla exige «2 o más varillas» por claro.',
+  concepto_esquinas: 'Conjuntos de esquina arriostrados',
+  calidad_esquinas:
+    'Postes del conjunto enterrados un mínimo de {enterrado} m (3 pies) salvo que se claven. En arriostre H, travesaño horizontal de 100 mm (4 pulgadas) de diámetro y 1,83 m (6 pies) de largo dentro de cada vertical.',
+  esquinas_de_donde:
+    'Un conjunto por cambio de dirección del cierre: la fuente define las esquinas como los arriostres «located where there are changes in fence direction due to slope and alignment changes».',
+  esquinas_advertencia:
+    'Es el renglón que más pesa en un alambrado y el que el presupuesto no tenía. La fuente avisa por qué importa: si un arriostre falla se pierde la tensión del hilo y falla el cierre entero.',
+  concepto_alambre_con_hilos: 'Alambre ({hilos} hilos)',
+  concepto_alambre: 'Alambre',
+  alambre_de_donde:
+    '{largo} m de cierre × {hilos} hilos. Un cierre de {hilos} hilos lleva {hilos} veces su largo en alambre, que es la cuenta que un renglón de «metros de alambrado» esconde.',
+  falta_la_cantidad_de_hilos: 'Falta la cantidad de hilos.',
+  alambre_sin_hilos:
+    'La cantidad mínima de hilos está publicada por tipo de cierre en la misma tabla y acequia no la supone. Poné el número de hilos y el renglón sale: son metros de cierre por cantidad de hilos.',
+  // El movimiento de suelo
+  concepto_terraplen: 'Terraplén compactado (núcleo, espaldones y relleno de la zanja)',
+  calidad_terraplen:
+    'Colocado en capas delgadas con control de humedad. La humedad se controla con la mano: bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Muy seco se moja por aspersión; muy mojado se espera.',
+  terraplen_de_donde:
+    'Sección media del terraplén por el largo del eje, de `cutfill.ts` (`balanceTierra`). NO es el volumen embalsado.',
+  concepto_banco: 'Excavación de préstamo medida en banco',
+  banco_de_donde:
+    '{compactado} m³ compactados × {factor} de factor de contracción del proyecto.',
+  concepto_disponible: 'Material que tiene que HABER disponible en el préstamo',
+  disponible_de_donde:
+    '{compactado} m³ compactados × {factor} del mínimo publicado. El ejemplo resuelto de la fuente va de 8.099 a 12.148 yd³ ({desde} a {hasta} m³).',
+  falta_material_a_la_vista:
+    'El proyecto prevé {previsto} m³ disponibles y el mínimo publicado son {minimo} m³: faltan {faltante} m³ de material a la vista. No es un error del factor de contracción —ese mide la contracción y está bien—: son dos cosas distintas, y la que decide si la obra se queda sin tierra es esta.',
+  concepto_destape: 'Destape de suelo vegetal, acopiado para devolver',
+  calidad_destape:
+    'Se acopia y se devuelve: AH-590 dice «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». No es material de descarte y no va al terraplén.',
+  destape_de_donde: 'Huella del muro por el espesor de destape, de `cutfill.ts`.',
+  concepto_terraplen_sin_muro: 'Terraplén de la represa',
+  sin_calcular: 'Sin calcular.',
+  tierra_sin_muro:
+    'Falta el dimensionamiento del muro, así que el volumen de tierra no se puede dar. La capacidad embalsada ({capacidad} m³) NO sirve para esto: es el agua, y la tierra de un muro no guarda ninguna relación fija con ella. Volvé a la pestaña Represa, elegí el lado del muro y la cota, y el renglón sale con los tres volúmenes.',
+  // La red de agua
+  concepto_caneria: 'Cañería {material} {diametro}',
+  calidad_caneria:
+    'Clase de presión PN {pn} como mínimo. Sale de la presión estática máxima de la traza con el margen de la norma, que admite trabajar al 72 % de la presión nominal.',
+  caneria_de_donde:
+    'Largo de la traza y clase calculada en la pestaña Red de servicios (`hidraulica.ts`).',
+  concepto_bomba: 'Bomba',
+  calidad_bomba: '{kw} kW eléctricos para el caudal y la carga de la traza.',
+  bomba_de_donde: 'Potencia calculada en la pestaña Red de servicios.',
+  // El implemento que traza el paso
+  implemento_carro_icrisat:
+    'Carro de ruedas del ICRISAT, ancho de trabajo {ancho} cm. Es el implemento con el que se midió el rendimiento de la yunta.',
+  implemento_broadbed_ilca:
+    'Broadbed maker de la ILCA: dos mareshas con las puntas separadas {ancho} cm, montadas sobre el arado tradicional.',
+  implemento_a_mano:
+    'Trazado a mano, como el camellón de Inewari: surcos cada 0,8 a 1 m. No lleva implemento de tracción, lleva jornales.',
+  // El camellón
+  concepto_surco: 'Surco al {grado} % entre camellones de {paso} m',
+  calidad_surco:
+    'Surco trazado al {grado} % de pendiente, dentro de la banda publicada de {min} a {max} %. El grado se replantea con nivel: ningún modelo de elevación tiene la exactitud vertical que pide un surco de ese grado. El camellón dura {vidaMin} a {vidaMax} años antes de rehacerse.',
+  surco_de_donde:
+    'Un surco cada {paso} m son {porHa} m de surco por hectárea, por {superficie} ha (metrosDeSurcoPorHa).',
+  cantidades_del_camellon: 'Cantidades del camellón.',
+  concepto_surco_sin_grado: 'Surco entre camellones',
+  surco_banda_vacia:
+    'Con {pendiente} % de pendiente de terreno la banda de grado del surco sale vacía, así que no hay surco que trazar: el camellón publicado no se puede hacer acá. El motivo completo está en los avisos del camellón.',
+  surco_sin_superficie:
+    'Falta la superficie del área que se va a trabajar, así que los metros de surco no se pueden dar. Es una identidad geométrica —un surco cada paso sobre la superficie—, no una estimación: con el área, el renglón sale exacto.',
+  concepto_yunta: 'Armado del camellón con yunta (jornadas de {horas} h)',
+  yunta_de_donde:
+    'El rango publicado es de {haMin} a {haMax} ha por jornada de {horas} h de una yunta, o sea {jornadasMin} a {jornadasMax} jornadas para esta superficie. El renglón toma el techo. El rango es ancho en la fuente misma —depende de las pasadas, del estado del suelo y de los bueyes—, y darlo como un solo número sería inventarle precisión.',
+  yunta_sin_implemento:
+    'Ningún implemento publicado traza un paso de {paso} m: los publicados son {bbf} m (carro de ruedas), {bbm} m (broadbed maker) y {manualMin} a {manualMax} m a mano. El rendimiento de la yunta se midió con el primero, así que para otro paso esta cantidad es una referencia.',
+  concepto_excavacion_salida: 'Excavación del {salida}',
+  calidad_salida:
+    'Sección {forma} de {ancho} m de ancho superior y {profundidad} m de profundidad, con talud de orilla {talud}:1. Es la sección MÍNIMA: más angosta, el esfuerzo sobre el suelo pasa del admisible.',
+  salida_de_donde:
+    'Sección por el largo del trazo ({largo} m al {pendiente} %), dimensionada para el pico de {caudal} m³/s de la tormenta de 10 años y 24 h sobre {area} ha de aporte (CN {cn}).',
+  salida_suelo_no_aguanta:
+    'A esta pendiente el suelo no aguanta el esfuerzo ni con el cauce más ancho que el método admite ({efectivo} Pa contra {admisible} Pa admisibles). La sección está, pero un cauce empastado no es la obra: hace falta revestimiento o estructuras de caída.',
+  salida_pasto_no_aguanta:
+    'El esfuerzo pasa de lo que aguanta el pasto, no de lo que aguanta el suelo: el tapiz se levanta antes de que el suelo se desprenda. Hace falta un tapiz mejor que el supuesto o un revestimiento.',
+  concepto_empastado_dos: 'Empastado del desagüe y del cauce de salida',
+  concepto_empastado_una: 'Empastado del {salida}',
+  calidad_tapiz:
+    '{cobertura}. El ancho se calculó con el tapiz MÁS POBRE que se espera (clase {clasePobre}: {retardanciaPobre}) y la profundidad con el más denso (clase {claseDensa}: {retardanciaDensa}). El mantenimiento del tapiz es parte del cálculo y no del cuidado: con pasto más corto que esa clase el agua corre más rápido y el esfuerzo que llega al suelo sube con el cuadrado de la rugosidad que se pierde.',
+  empastado_de_donde:
+    'Ancho superior por el largo de cada trazo. Es la superficie que tiene que estar empastada ANTES de que el cauce reciba la primera tormenta: un cauce recién excavado y sin tapiz no tiene la rugosidad con la que se calculó.',
+  // Las advertencias de la lista entera
+  cierre_fuera_de_tabla:
+    'La combinación de especie y tipo de cierre no está en la tabla publicada, así que la lista no trae postes: una separación de referencia sería inventar el renglón más numeroso del alambrado.',
+  camellon_sin_salidas:
+    'El camellón entra en la lista con el surco y la yunta, pero sin las dos salidas: el desagüe de parcela y el cauce de salida están trazados y no dimensionados. Un sistema de camellones sin salida no es una obra de drenaje, así que esos dos renglones no son opcionales. Lo que falta para calcularlos está en los avisos del camellón.',
+  represa_sin_muro:
+    'El volumen de tierra de la represa no está: hace falta el dimensionamiento del muro. La capacidad embalsada no lo reemplaza.',
+  un_renglon_sin_calidad:
+    '1 renglón va sin calidad declarada. El cap. 5 del EFH pide «the listing of the required quality of the manufactured materials»: ese renglón tiene cantidad pero no todavía especificación.',
+  varios_renglones_sin_calidad:
+    '{cuantos} renglones van sin calidad declarada. El cap. 5 del EFH pide «the listing of the required quality of the manufactured materials»: esos renglones tienen cantidad pero no todavía especificación.',
+} as const;
+
+/** Lo que declara este motor, para el test que compara con lo alcanzable. */
+export const AVISOS_DECLARADOS: readonly string[] = Object.values(PLANTILLAS_MATERIALES);
+
+/** Los rubros con los que se agrupa la lista. Son rótulos de pantalla. */
+export const RUBRO = {
+  cierres:   'Cierres',
+  tierra:    'Movimiento de suelo',
+  agua:      'Agua',
+  camellon:  'Camellón',
+} as const;
+
+/** Los dos nombres de salida de un sistema de camellones. */
+export const SALIDA_TEXTO = {
+  desague: 'desagüe de parcela',
+  cauce:   'cauce empastado de salida',
+  cauce_corto: 'cauce de salida',
+} as const;
+
+/** La forma de la sección de una salida. */
+export const FORMA_TEXTO = {
+  parabolica:  'parabólica',
+  trapezoidal: 'trapezoidal',
+} as const;
+
+const decir = (
+  clave: string,
+  datos?: Readonly<Record<string, string | number>>,
+  rotulos?: Readonly<Record<string, string | readonly string[]>>,
+): Aviso => ({ clave, ...(datos ? { datos } : {}), ...(rotulos ? { rotulos } : {}) });
 
 // ─── 1 · Estado, base de medición y margen ────────────────────────────────────
 
@@ -188,7 +359,7 @@ export const BASE_TEXTO: Record<BaseDeMedicion, string> = {
 
 export interface Margen {
   factor: number;
-  motivo: string;
+  motivo: Aviso;
   fuente: string;
 }
 
@@ -200,25 +371,30 @@ export const FACTOR_DISPONIBLE_AH590 = 1.5;
 
 export const MARGEN_DISPONIBLE: Margen = {
   factor: FACTOR_DISPONIBLE_AH590,
-  motivo: 'Lo que tiene que HABER disponible en el préstamo, no lo que queda en la obra: contracción por compactación más el material que al abrirlo resulta inservible más el desperdicio.',
+  motivo: decir(PLANTILLAS_MATERIALES.margen_disponible),
   fuente: FUENTE_AH590_CANTIDADES,
 };
 
 export interface RenglonMaterial {
   id:        string;
+  /** Clave del rótulo del rubro: la pantalla lo traduce. Ver `RUBRO`. */
   rubro:     string;
-  concepto:  string;
+  concepto:  Aviso;
   cantidad:  number;
+  /**
+   * La unidad, como clave de rótulo. Casi todas son símbolos del SI y vuelven
+   * tal cual del traductor; «jornadas» es una palabra y se traduce.
+   */
   unidad:    string;
   base:      BaseDeMedicion;
   /** La calidad publicada que ese material tiene que cumplir. `null` = no declarada. */
-  calidad:   string | null;
+  calidad:   Aviso | null;
   /** De qué cálculo de acequia sale la cantidad. */
-  deDonde:   string;
+  deDonde:   Aviso;
   fuente:    string | null;
   margen:    Margen | null;
   estado:    EstadoRenglon;
-  advertencia?: string;
+  advertencia?: Aviso;
 }
 
 // ─── 2 · Alambrados: la tabla publicada ───────────────────────────────────────
@@ -288,7 +464,7 @@ export interface SeparacionDePostes {
   varillasPorClaro: number;
   fila:      FilaCierre;
   /** Por qué este número y no otro. */
-  porque:    string;
+  porque:    Aviso;
 }
 
 /**
@@ -313,16 +489,29 @@ export function separacionDePostes(
       maximo_m: otra,
       varillasPorClaro: conVarillas ? 0 : VARILLAS_POR_CLARO,
       fila,
-      porque: `La tabla no da la columna pedida para este cierre (dice N/A), así que se usa la otra: ${(otra / PIE_M).toFixed(0)} pies.`,
+      porque: decir(PLANTILLAS_MATERIALES.postes_otra_columna, { pies: (otra / PIE_M).toFixed(0) }),
     };
   }
   return {
     maximo_m: max,
     varillasPorClaro: conVarillas ? VARILLAS_POR_CLARO : 0,
     fila,
-    porque: conVarillas
-      ? `${(max / PIE_M).toFixed(0)} pies es el máximo con dos o más varillas por claro; sin varillas la tabla baja a ${fila.sinVarillas_m != null ? (fila.sinVarillas_m / PIE_M).toFixed(0) + ' pies' : 'N/A'}.`
-      : `${(max / PIE_M).toFixed(0)} pies es el máximo sin varillas; con dos o más varillas por claro la tabla sube a ${fila.conVarillas_m != null ? (fila.conVarillas_m / PIE_M).toFixed(0) + ' pies' : 'N/A'}.`,
+    // El «N/A» de la tabla es otra plantilla y no un valor: una oración a la
+    // que le falta un tramo en el medio cambia de concordancia en el otro
+    // idioma, y «pies» es una palabra que se traduce.
+    porque: (() => {
+      const pies = (max / PIE_M).toFixed(0);
+      const otra = conVarillas ? fila.sinVarillas_m : fila.conVarillas_m;
+      if (otra == null) {
+        return decir(conVarillas
+          ? PLANTILLAS_MATERIALES.postes_con_varillas_sin_otra
+          : PLANTILLAS_MATERIALES.postes_sin_varillas_sin_otra, { pies });
+      }
+      return decir(conVarillas
+        ? PLANTILLAS_MATERIALES.postes_con_varillas
+        : PLANTILLAS_MATERIALES.postes_sin_varillas,
+        { pies, otros: (otra / PIE_M).toFixed(0) });
+    })(),
   };
 }
 
@@ -355,14 +544,14 @@ export interface EntradaCierre {
   cerrado?: boolean;
 }
 
-const CALIDAD_POSTE: Record<NonNullable<EntradaCierre['material']>, string> = {
+export const CALIDAD_POSTE: Record<NonNullable<EntradaCierre['material']>, string> = {
   acero_t:           'Perfil T o U de acero, largo mínimo 1,83 m (6 pies), enterrado 0,61 m (24 pulgadas). En suelo pedregoso la fuente admite 1,68 m enterrado 0,46 m.',
   madera_tratada:    'Madera tratada a presión, diámetro mínimo de cabeza 64 mm (2½ pulgadas), largo mínimo 1,83 m, enterrada o clavada 0,61 m.',
   madera_sin_tratar: 'Madera naturalmente durable sin tratar, diámetro mínimo de cabeza 76 mm (3 pulgadas), largo mínimo 1,83 m, enterrada o clavada 0,61 m.',
   cano_acero:        'Caño de acero, diámetro exterior mínimo 60 mm (2⅜ pulgadas), enterrado 0,61 m.',
 };
 
-const CALIDAD_ALAMBRE =
+export const CALIDAD_ALAMBRE =
   'Alambre galvanizado nuevo, según ASTM A 116 (tejido) o ASTM A 121 (púa). El galvanizado tiene que ser Clase I o Clase III: la fuente aclara que los grados «regular», «commercial» y «utility» no alcanzan para la vida útil esperada.';
 
 /**
@@ -388,13 +577,16 @@ export function renglonesDeCierre(e: EntradaCierre): RenglonMaterial[] {
 
   out.push({
     id: nuevoId('pl'),
-    rubro: 'Cierres',
-    concepto: `Postes de línea (cada ${sep.maximo_m.toFixed(2)} m como máximo)`,
+    rubro: RUBRO.cierres,
+    concepto: decir(PLANTILLAS_MATERIALES.concepto_postes_de_linea, { sep: sep.maximo_m.toFixed(2) }),
     cantidad: postes,
     unidad: 'u',
     base: 'unidad',
-    calidad: CALIDAD_POSTE[e.material ?? 'madera_tratada'],
-    deDonde: `${Math.round(e.largo_m)} m de cierre / ${sep.maximo_m.toFixed(2)} m de separación máxima publicada = ${claros} claros${e.cerrado ? ' (y el cierre vuelve sobre sí mismo, así que son tantos postes como claros)' : ', más el poste de la punta'}, menos las ${esquinas} esquinas, que llevan conjunto arriostrado.`,
+    calidad: decir(CALIDAD_POSTE[e.material ?? 'madera_tratada']),
+    deDonde: decir(
+      e.cerrado ? PLANTILLAS_MATERIALES.postes_de_donde_cerrado : PLANTILLAS_MATERIALES.postes_de_donde_abierto,
+      { largo: Math.round(e.largo_m), sep: sep.maximo_m.toFixed(2), claros, esquinas },
+    ),
     fuente: FUENTE_382,
     margen: null,
     estado: 'necesario',
@@ -404,13 +596,17 @@ export function renglonesDeCierre(e: EntradaCierre): RenglonMaterial[] {
   if (sep.varillasPorClaro > 0) {
     out.push({
       id: nuevoId('va'),
-      rubro: 'Cierres',
-      concepto: 'Varillas (dos por claro)',
+      rubro: RUBRO.cierres,
+      concepto: decir(PLANTILLAS_MATERIALES.concepto_varillas),
       cantidad: claros * sep.varillasPorClaro,
       unidad: 'u',
       base: 'unidad',
-      calidad: `Largo igual a la altura del cierre más 50 mm (${(sep.fila.altoHiloSuperior_m + SOBRANTE_VARILLA_M).toFixed(2)} m), colgadas libres del suelo para que el cierre ceda cuando el animal lo toca.`,
-      deDonde: `${claros} claros × ${sep.varillasPorClaro} varillas: la columna larga de la tabla exige «2 o más varillas» por claro.`,
+      calidad: decir(PLANTILLAS_MATERIALES.calidad_varillas, {
+        largo: (sep.fila.altoHiloSuperior_m + SOBRANTE_VARILLA_M).toFixed(2),
+      }),
+      deDonde: decir(PLANTILLAS_MATERIALES.varillas_de_donde, {
+        claros, porClaro: sep.varillasPorClaro,
+      }),
       fuente: FUENTE_382,
       margen: null,
       estado: 'necesario',
@@ -420,30 +616,34 @@ export function renglonesDeCierre(e: EntradaCierre): RenglonMaterial[] {
   if (esquinas > 0) {
     out.push({
       id: nuevoId('ce'),
-      rubro: 'Cierres',
-      concepto: 'Conjuntos de esquina arriostrados',
+      rubro: RUBRO.cierres,
+      concepto: decir(PLANTILLAS_MATERIALES.concepto_esquinas),
       cantidad: esquinas,
       unidad: 'u',
       base: 'unidad',
-      calidad: `Postes del conjunto enterrados un mínimo de ${ENTERRADO_ARRIOSTRE_M.toFixed(2)} m (3 pies) salvo que se claven. En arriostre H, travesaño horizontal de 100 mm (4 pulgadas) de diámetro y 1,83 m (6 pies) de largo dentro de cada vertical.`,
-      deDonde: `Un conjunto por cambio de dirección del cierre: la fuente define las esquinas como los arriostres «located where there are changes in fence direction due to slope and alignment changes».`,
+      calidad: decir(PLANTILLAS_MATERIALES.calidad_esquinas, {
+        enterrado: ENTERRADO_ARRIOSTRE_M.toFixed(2),
+      }),
+      deDonde: decir(PLANTILLAS_MATERIALES.esquinas_de_donde),
       fuente: FUENTE_382,
       margen: null,
       estado: 'necesario',
-      advertencia: 'Es el renglón que más pesa en un alambrado y el que el presupuesto no tenía. La fuente avisa por qué importa: si un arriostre falla se pierde la tensión del hilo y falla el cierre entero.',
+      advertencia: decir(PLANTILLAS_MATERIALES.esquinas_advertencia),
     });
   }
 
   if (e.hilos != null && e.hilos > 0) {
     out.push({
       id: nuevoId('al'),
-      rubro: 'Cierres',
-      concepto: `Alambre (${e.hilos} hilos)`,
+      rubro: RUBRO.cierres,
+      concepto: decir(PLANTILLAS_MATERIALES.concepto_alambre_con_hilos, { hilos: e.hilos }),
       cantidad: Math.round(e.largo_m * e.hilos),
       unidad: 'm',
       base: 'suministrado',
-      calidad: CALIDAD_ALAMBRE,
-      deDonde: `${Math.round(e.largo_m)} m de cierre × ${e.hilos} hilos. Un cierre de ${e.hilos} hilos lleva ${e.hilos} veces su largo en alambre, que es la cuenta que un renglón de «metros de alambrado» esconde.`,
+      calidad: decir(CALIDAD_ALAMBRE),
+      deDonde: decir(PLANTILLAS_MATERIALES.alambre_de_donde, {
+        largo: Math.round(e.largo_m), hilos: e.hilos,
+      }),
       fuente: FUENTE_382,
       margen: null,
       estado: 'necesario',
@@ -451,17 +651,17 @@ export function renglonesDeCierre(e: EntradaCierre): RenglonMaterial[] {
   } else {
     out.push({
       id: nuevoId('al'),
-      rubro: 'Cierres',
-      concepto: 'Alambre',
+      rubro: RUBRO.cierres,
+      concepto: decir(PLANTILLAS_MATERIALES.concepto_alambre),
       cantidad: 0,
       unidad: 'm',
       base: 'suministrado',
-      calidad: CALIDAD_ALAMBRE,
-      deDonde: 'Falta la cantidad de hilos.',
+      calidad: decir(CALIDAD_ALAMBRE),
+      deDonde: decir(PLANTILLAS_MATERIALES.falta_la_cantidad_de_hilos),
       fuente: FUENTE_382,
       margen: null,
       estado: 'necesario',
-      advertencia: 'La cantidad mínima de hilos está publicada por tipo de cierre en la misma tabla y acequia no la supone. Poné el número de hilos y el renglón sale: son metros de cierre por cantidad de hilos.',
+      advertencia: decir(PLANTILLAS_MATERIALES.alambre_sin_hilos),
     });
   }
 
@@ -518,13 +718,13 @@ export function renglonesDeMuro(muro: ResultadoMuro, balance: BalanceTierra): Re
 
   out.push({
     id: nuevoId('mt'),
-    rubro: 'Movimiento de suelo',
-    concepto: 'Terraplén compactado (núcleo, espaldones y relleno de la zanja)',
+    rubro: RUBRO.tierra,
+    concepto: decir(PLANTILLAS_MATERIALES.concepto_terraplen),
     cantidad: t.compactado_m3,
     unidad: 'm³',
     base: 'compactado_en_obra',
-    calidad: 'Colocado en capas delgadas con control de humedad. La humedad se controla con la mano: bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Muy seco se moja por aspersión; muy mojado se espera.',
-    deDonde: 'Sección media del terraplén por el largo del eje, de `cutfill.ts` (`balanceTierra`). NO es el volumen embalsado.',
+    calidad: decir(PLANTILLAS_MATERIALES.calidad_terraplen),
+    deDonde: decir(PLANTILLAS_MATERIALES.terraplen_de_donde),
     fuente: FUENTE_AH590_CANTIDADES,
     margen: null,
     estado: 'necesario',
@@ -532,45 +732,59 @@ export function renglonesDeMuro(muro: ResultadoMuro, balance: BalanceTierra): Re
 
   out.push({
     id: nuevoId('mb'),
-    rubro: 'Movimiento de suelo',
-    concepto: 'Excavación de préstamo medida en banco',
+    rubro: RUBRO.tierra,
+    concepto: decir(PLANTILLAS_MATERIALES.concepto_banco),
     cantidad: t.banco_m3,
     unidad: 'm³',
     base: 'banco_excavado',
     calidad: null,
-    deDonde: `${t.compactado_m3} m³ compactados × ${muro.factorContraccion.toFixed(2)} de factor de contracción del proyecto.`,
+    deDonde: decir(PLANTILLAS_MATERIALES.banco_de_donde, {
+      compactado: t.compactado_m3, factor: muro.factorContraccion.toFixed(2),
+    }),
     fuente: FUENTE_AH590_CANTIDADES,
-    margen: { factor: muro.factorContraccion, motivo: 'Contracción del banco al compactarse.', fuente: 'Factor del proyecto (`cutfill.ts`).' },
+    margen: {
+      factor: muro.factorContraccion,
+      motivo: decir(PLANTILLAS_MATERIALES.margen_contraccion),
+      fuente: 'Factor del proyecto (`cutfill.ts`).',
+    },
     estado: 'necesario',
   });
 
   out.push({
     id: nuevoId('md'),
-    rubro: 'Movimiento de suelo',
-    concepto: 'Material que tiene que HABER disponible en el préstamo',
+    rubro: RUBRO.tierra,
+    concepto: decir(PLANTILLAS_MATERIALES.concepto_disponible),
     cantidad: t.disponibleMinimo_m3,
     unidad: 'm³',
     base: 'disponible_en_prestamo',
     calidad: null,
-    deDonde: `${t.compactado_m3} m³ compactados × ${FACTOR_DISPONIBLE_AH590} del mínimo publicado. El ejemplo resuelto de la fuente va de 8.099 a 12.148 yd³ (${formatearNumero(Math.round(8099 * YARDA3_M3))} a ${formatearNumero(Math.round(12148 * YARDA3_M3))} m³).`,
+    deDonde: decir(PLANTILLAS_MATERIALES.disponible_de_donde, {
+      compactado: t.compactado_m3, factor: FACTOR_DISPONIBLE_AH590,
+      desde: formatearNumero(Math.round(8099 * YARDA3_M3)),
+      hasta: formatearNumero(Math.round(12148 * YARDA3_M3)),
+    }),
     fuente: FUENTE_AH590_CANTIDADES,
     margen: MARGEN_DISPONIBLE,
     estado: 'necesario',
     ...(t.corto
-      ? { advertencia: `El proyecto prevé ${formatearNumero(t.previsto_m3)} m³ disponibles y el mínimo publicado son ${formatearNumero(t.disponibleMinimo_m3)} m³: faltan ${formatearNumero(t.faltante_m3)} m³ de material a la vista. No es un error del factor de contracción —ese mide la contracción y está bien—: son dos cosas distintas, y la que decide si la obra se queda sin tierra es esta.` }
+      ? { advertencia: decir(PLANTILLAS_MATERIALES.falta_material_a_la_vista, {
+            previsto: formatearNumero(t.previsto_m3),
+            minimo:   formatearNumero(t.disponibleMinimo_m3),
+            faltante: formatearNumero(t.faltante_m3),
+          }) }
       : {}),
   });
 
   if (pt.destape_m3 > 0) {
     out.push({
       id: nuevoId('mz'),
-      rubro: 'Movimiento de suelo',
-      concepto: 'Destape de suelo vegetal, acopiado para devolver',
+      rubro: RUBRO.tierra,
+      concepto: decir(PLANTILLAS_MATERIALES.concepto_destape),
       cantidad: Math.round(pt.destape_m3),
       unidad: 'm³',
       base: 'banco_excavado',
-      calidad: 'Se acopia y se devuelve: AH-590 dice «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». No es material de descarte y no va al terraplén.',
-      deDonde: 'Huella del muro por el espesor de destape, de `cutfill.ts`.',
+      calidad: decir(PLANTILLAS_MATERIALES.calidad_destape),
+      deDonde: decir(PLANTILLAS_MATERIALES.destape_de_donde),
       fuente: FUENTE_AH590_CANTIDADES,
       margen: null,
       estado: 'necesario',
@@ -592,17 +806,19 @@ export function renglonesDeMuro(muro: ResultadoMuro, balance: BalanceTierra): Re
 export function renglonDeTierraSinMuro(capacidad_m3: number): RenglonMaterial {
   return {
     id: nuevoId('ms'),
-    rubro: 'Movimiento de suelo',
-    concepto: 'Terraplén de la represa',
+    rubro: RUBRO.tierra,
+    concepto: decir(PLANTILLAS_MATERIALES.concepto_terraplen_sin_muro),
     cantidad: 0,
     unidad: 'm³',
     base: 'compactado_en_obra',
     calidad: null,
-    deDonde: 'Sin calcular.',
+    deDonde: decir(PLANTILLAS_MATERIALES.sin_calcular),
     fuente: FUENTE_AH590_CANTIDADES,
     margen: null,
     estado: 'necesario',
-    advertencia: `Falta el dimensionamiento del muro, así que el volumen de tierra no se puede dar. La capacidad embalsada (${formatearNumero(Math.round(capacidad_m3))} m³) NO sirve para esto: es el agua, y la tierra de un muro no guarda ninguna relación fija con ella. Volvé a la pestaña Represa, elegí el lado del muro y la cota, y el renglón sale con los tres volúmenes.`,
+    advertencia: decir(PLANTILLAS_MATERIALES.tierra_sin_muro, {
+      capacidad: formatearNumero(Math.round(capacidad_m3)),
+    }),
   };
 }
 
@@ -619,13 +835,15 @@ export function renglonDeTierraSinMuro(capacidad_m3: number): RenglonMaterial {
 export function renglonesDeRed(red: RedAguaResumen): RenglonMaterial[] {
   const out: RenglonMaterial[] = [{
     id: nuevoId('rc'),
-    rubro: 'Agua',
-    concepto: `Cañería ${red.material} ${red.diametro}`,
+    rubro: RUBRO.agua,
+    concepto: decir(PLANTILLAS_MATERIALES.concepto_caneria, {
+      material: red.material, diametro: red.diametro,
+    }),
     cantidad: Math.round(red.longitud_m),
     unidad: 'm',
     base: 'suministrado',
-    calidad: `Clase de presión PN ${red.pn_recomendado} como mínimo. Sale de la presión estática máxima de la traza con el margen de la norma, que admite trabajar al 72 % de la presión nominal.`,
-    deDonde: 'Largo de la traza y clase calculada en la pestaña Red de servicios (`hidraulica.ts`).',
+    calidad: decir(PLANTILLAS_MATERIALES.calidad_caneria, { pn: red.pn_recomendado }),
+    deDonde: decir(PLANTILLAS_MATERIALES.caneria_de_donde),
     fuente: FUENTE_EFH5_MATERIALES,
     margen: null,
     estado: 'necesario',
@@ -633,13 +851,13 @@ export function renglonesDeRed(red: RedAguaResumen): RenglonMaterial[] {
   if (red.bomba_kw) {
     out.push({
       id: nuevoId('rb'),
-      rubro: 'Agua',
-      concepto: 'Bomba',
+      rubro: RUBRO.agua,
+      concepto: decir(PLANTILLAS_MATERIALES.concepto_bomba),
       cantidad: 1,
       unidad: 'u',
       base: 'unidad',
-      calidad: `${red.bomba_kw.toFixed(2)} kW eléctricos para el caudal y la carga de la traza.`,
-      deDonde: 'Potencia calculada en la pestaña Red de servicios.',
+      calidad: decir(PLANTILLAS_MATERIALES.calidad_bomba, { kw: red.bomba_kw.toFixed(2) }),
+      deDonde: decir(PLANTILLAS_MATERIALES.bomba_de_donde),
       fuente: null,
       margen: null,
       estado: 'necesario',
@@ -659,31 +877,37 @@ export function renglonesDeRed(red: RedAguaResumen): RenglonMaterial[] {
  * declarada**, que es lo que corresponde cuando la fuente no dice con qué se
  * hace.
  */
-export function implementoDelPaso(paso_m: number): string | null {
+export function implementoDelPaso(paso_m: number): Aviso | null {
   const cerca = (a: number, b: number) => Math.abs(a - b) < 0.05;
   if (cerca(paso_m, PASO_BBF_M)) {
-    return `Carro de ruedas del ICRISAT, ancho de trabajo ${Math.round(PASO_BBF_M * 100)} cm. `
-      + 'Es el implemento con el que se midió el rendimiento de la yunta.';
+    return decir(PLANTILLAS_MATERIALES.implemento_carro_icrisat, {
+      ancho: Math.round(PASO_BBF_M * 100),
+    });
   }
   if (cerca(paso_m, PASO_BBM_ILCA_M)) {
-    return 'Broadbed maker de la ILCA: dos mareshas con las puntas separadas '
-      + `${Math.round(PASO_BBM_ILCA_M * 100)} cm, montadas sobre el arado tradicional.`;
+    return decir(PLANTILLAS_MATERIALES.implemento_broadbed_ilca, {
+      ancho: Math.round(PASO_BBM_ILCA_M * 100),
+    });
   }
   if (paso_m >= PASO_MANUAL_MIN_M - 0.05 && paso_m <= PASO_MANUAL_MAX_M + 0.05) {
-    return 'Trazado a mano, como el camellón de Inewari: surcos cada 0,8 a 1 m. '
-      + 'No lleva implemento de tracción, lleva jornales.';
+    return decir(PLANTILLAS_MATERIALES.implemento_a_mano);
   }
   return null;
 }
 
 /** La calidad del tapiz con el que se diseñó una sección, escrita para comprar semilla. */
-function calidadDelTapiz(s: SalidaResumen): string {
-  return `${s.cobertura}. El ancho se calculó con el tapiz MÁS POBRE que se espera `
-    + `(clase ${s.claseEstabilidad}: ${RETARDANCIA_TEXTO[s.claseEstabilidad]}) y la profundidad con el `
-    + `más denso (clase ${s.claseCapacidad}: ${RETARDANCIA_TEXTO[s.claseCapacidad]}). `
-    + 'El mantenimiento del tapiz es parte del cálculo y no del cuidado: con pasto más corto que esa '
-    + 'clase el agua corre más rápido y el esfuerzo que llega al suelo sube con el cuadrado de la '
-    + 'rugosidad que se pierde.';
+function calidadDelTapiz(s: SalidaResumen): Aviso {
+  // La cobertura y las dos clases de retardancia son rótulos de otro motor: se
+  // traducen cuando llegue su rebanada, y hasta entonces vuelven tal cual.
+  return decir(
+    PLANTILLAS_MATERIALES.calidad_tapiz,
+    { clasePobre: s.claseEstabilidad, claseDensa: s.claseCapacidad },
+    {
+      cobertura: s.cobertura,
+      retardanciaPobre: RETARDANCIA_TEXTO[s.claseEstabilidad],
+      retardanciaDensa: RETARDANCIA_TEXTO[s.claseCapacidad],
+    },
+  );
 }
 
 /**
@@ -711,19 +935,20 @@ export function renglonesDeCamellon(c: CamellonResumen): RenglonMaterial[] {
   if (c.surco_m != null && c.surco_m > 0 && grado != null) {
     out.push({
       id: nuevoId('cs'),
-      rubro: 'Camellón',
-      concepto: `Surco al ${grado} % entre camellones de ${num(c.paso_m)} m`,
+      rubro: RUBRO.camellon,
+      concepto: decir(PLANTILLAS_MATERIALES.concepto_surco, { grado, paso: num(c.paso_m) }),
       cantidad: c.surco_m,
       unidad: 'm',
       base: 'largo_trazado',
-      calidad: `Surco trazado al ${grado} % de pendiente, dentro de la banda publicada de `
-        + `${num(c.banda.min_pct)} a ${num(c.banda.max_pct)} %. El grado se replantea con nivel: `
-        + 'ningún modelo de elevación tiene la exactitud vertical que pide un surco de ese grado. '
-        + `El camellón dura ${VIDA_CAMELLON_ANIOS_MIN} a ${VIDA_CAMELLON_ANIOS_MAX} años antes de rehacerse.`,
+      calidad: decir(PLANTILLAS_MATERIALES.calidad_surco, {
+        grado, min: num(c.banda.min_pct), max: num(c.banda.max_pct),
+        vidaMin: VIDA_CAMELLON_ANIOS_MIN, vidaMax: VIDA_CAMELLON_ANIOS_MAX,
+      }),
       deDonde: porHa != null
-        ? `Un surco cada ${num(c.paso_m)} m son ${porHa} m de surco por hectárea, por `
-          + `${num(c.superficie_ha ?? 0)} ha (metrosDeSurcoPorHa).`
-        : 'Cantidades del camellón.',
+        ? decir(PLANTILLAS_MATERIALES.surco_de_donde, {
+            paso: num(c.paso_m), porHa, superficie: num(c.superficie_ha ?? 0),
+          })
+        : decir(PLANTILLAS_MATERIALES.cantidades_del_camellon),
       fuente: FUENTE_ICRISAT_1982,
       margen: null,
       estado: 'necesario',
@@ -731,23 +956,21 @@ export function renglonesDeCamellon(c: CamellonResumen): RenglonMaterial[] {
   } else {
     out.push({
       id: nuevoId('cs'),
-      rubro: 'Camellón',
-      concepto: 'Surco entre camellones',
+      rubro: RUBRO.camellon,
+      concepto: decir(PLANTILLAS_MATERIALES.concepto_surco_sin_grado),
       cantidad: 0,
       unidad: 'm',
       base: 'largo_trazado',
       calidad: null,
-      deDonde: 'Sin calcular.',
+      deDonde: decir(PLANTILLAS_MATERIALES.sin_calcular),
       fuente: FUENTE_ICRISAT_1982,
       margen: null,
       estado: 'necesario',
       advertencia: c.banda.vacia
-        ? `Con ${num(c.pendienteTerreno_pct)} % de pendiente de terreno la banda de grado del surco sale `
-          + 'vacía, así que no hay surco que trazar: el camellón publicado no se puede hacer acá. El '
-          + 'motivo completo está en los avisos del camellón.'
-        : 'Falta la superficie del área que se va a trabajar, así que los metros de surco no se pueden '
-          + 'dar. Es una identidad geométrica —un surco cada paso sobre la superficie—, no una '
-          + 'estimación: con el área, el renglón sale exacto.',
+        ? decir(PLANTILLAS_MATERIALES.surco_banda_vacia, {
+            pendiente: num(c.pendienteTerreno_pct),
+          })
+        : decir(PLANTILLAS_MATERIALES.surco_sin_superficie),
     });
   }
 
@@ -756,25 +979,25 @@ export function renglonesDeCamellon(c: CamellonResumen): RenglonMaterial[] {
     const impl = implementoDelPaso(c.paso_m);
     out.push({
       id: nuevoId('cy'),
-      rubro: 'Camellón',
-      concepto: `Armado del camellón con yunta (jornadas de ${JORNADA_YUNTA_H} h)`,
+      rubro: RUBRO.camellon,
+      concepto: decir(PLANTILLAS_MATERIALES.concepto_yunta, { horas: JORNADA_YUNTA_H }),
       cantidad: Math.ceil(c.jornadasYunta.max),
       unidad: 'jornadas',
       base: 'unidad',
       calidad: impl,
-      deDonde: `El rango publicado es de ${num(JORNADA_YUNTA_HA_MIN)} a ${num(JORNADA_YUNTA_HA_MAX)} ha `
-        + `por jornada de ${JORNADA_YUNTA_H} h de una yunta, o sea ${num(c.jornadasYunta.min)} a `
-        + `${num(c.jornadasYunta.max)} jornadas para esta superficie. El renglón toma el techo. El rango `
-        + 'es ancho en la fuente misma —depende de las pasadas, del estado del suelo y de los bueyes—, '
-        + 'y darlo como un solo número sería inventarle precisión.',
+      deDonde: decir(PLANTILLAS_MATERIALES.yunta_de_donde, {
+        haMin: num(JORNADA_YUNTA_HA_MIN), haMax: num(JORNADA_YUNTA_HA_MAX),
+        horas: JORNADA_YUNTA_H,
+        jornadasMin: num(c.jornadasYunta.min), jornadasMax: num(c.jornadasYunta.max),
+      }),
       fuente: FUENTE_MARESHA,
       margen: null,
       estado: 'necesario',
       advertencia: impl == null
-        ? `Ningún implemento publicado traza un paso de ${num(c.paso_m)} m: los publicados son `
-          + `${num(PASO_BBF_M)} m (carro de ruedas), ${num(PASO_BBM_ILCA_M)} m (broadbed maker) y `
-          + `${num(PASO_MANUAL_MIN_M)} a ${num(PASO_MANUAL_MAX_M)} m a mano. El rendimiento de la yunta `
-          + 'se midió con el primero, así que para otro paso esta cantidad es una referencia.'
+        ? decir(PLANTILLAS_MATERIALES.yunta_sin_implemento, {
+            paso: num(c.paso_m), bbf: num(PASO_BBF_M), bbm: num(PASO_BBM_ILCA_M),
+            manualMin: num(PASO_MANUAL_MIN_M), manualMax: num(PASO_MANUAL_MAX_M),
+          })
         : undefined,
     });
   }
@@ -785,33 +1008,39 @@ export function renglonesDeCamellon(c: CamellonResumen): RenglonMaterial[] {
   if (c.salidaCauce)   salidas.push(c.salidaCauce);
 
   for (const s of salidas) {
-    const nombre = s.cual === 'desague' ? 'desagüe de parcela' : 'cauce empastado de salida';
+    const nombre = s.cual === 'desague' ? SALIDA_TEXTO.desague : SALIDA_TEXTO.cauce;
     out.push({
       id: nuevoId('cx'),
-      rubro: 'Camellón',
-      concepto: `Excavación del ${nombre}`,
+      rubro: RUBRO.camellon,
+      concepto: decir(PLANTILLAS_MATERIALES.concepto_excavacion_salida, undefined, { salida: nombre }),
       cantidad: s.excavacion_m3,
       unidad: 'm³',
       base: 'banco_excavado',
-      calidad: `Sección ${s.forma === 'parabolica' ? 'parabólica' : 'trapezoidal'} de `
-        + `${num(s.anchoTotal_m)} m de ancho superior y ${num(s.profundidadTotal_m)} m de profundidad, `
-        + `con talud de orilla ${num(s.taludOrilla)}:1. Es la sección MÍNIMA: más angosta, el esfuerzo `
-        + 'sobre el suelo pasa del admisible.',
-      deDonde: `Sección por el largo del trazo (${num(s.largo_m)} m al ${num(s.pendiente_pct)} %), `
-        + `dimensionada para el pico de ${num(s.caudal_m3s)} m³/s de la tormenta de 10 años y 24 h sobre `
-        + `${num(s.area_ha)} ha de aporte (CN ${s.cn}).`,
+      calidad: decir(
+        PLANTILLAS_MATERIALES.calidad_salida,
+        {
+          ancho: num(s.anchoTotal_m), profundidad: num(s.profundidadTotal_m),
+          talud: num(s.taludOrilla),
+        },
+        {
+          forma: s.forma === 'parabolica'
+            ? FORMA_TEXTO.parabolica : FORMA_TEXTO.trapezoidal,
+        },
+      ),
+      deDonde: decir(PLANTILLAS_MATERIALES.salida_de_donde, {
+        largo: num(s.largo_m), pendiente: num(s.pendiente_pct),
+        caudal: num(s.caudal_m3s), area: num(s.area_ha), cn: s.cn,
+      }),
       fuente: FUENTE_EFH7,
       margen: null,
       estado: 'necesario',
       advertencia: !s.sueloAguanta
-        ? 'A esta pendiente el suelo no aguanta el esfuerzo ni con el cauce más ancho que el método '
-          + `admite (${num(s.esfuerzoEfectivo_pa)} Pa contra ${num(s.esfuerzoAdmisible_pa)} Pa `
-          + 'admisibles). La sección está, pero un cauce empastado no es la obra: hace falta '
-          + 'revestimiento o estructuras de caída.'
+        ? decir(PLANTILLAS_MATERIALES.salida_suelo_no_aguanta, {
+            efectivo: num(s.esfuerzoEfectivo_pa),
+            admisible: num(s.esfuerzoAdmisible_pa),
+          })
         : !s.pastoAguanta
-          ? 'El esfuerzo pasa de lo que aguanta el pasto, no de lo que aguanta el suelo: el tapiz se '
-            + 'levanta antes de que el suelo se desprenda. Hace falta un tapiz mejor que el supuesto o '
-            + 'un revestimiento.'
+          ? decir(PLANTILLAS_MATERIALES.salida_pasto_no_aguanta)
           : undefined,
     });
   }
@@ -821,17 +1050,18 @@ export function renglonesDeCamellon(c: CamellonResumen): RenglonMaterial[] {
   if (empastado > 0 && primera) {
     out.push({
       id: nuevoId('cp'),
-      rubro: 'Camellón',
+      rubro: RUBRO.camellon,
       concepto: salidas.length === 2
-        ? 'Empastado del desagüe y del cauce de salida'
-        : `Empastado del ${primera.cual === 'desague' ? 'desagüe de parcela' : 'cauce de salida'}`,
+        ? decir(PLANTILLAS_MATERIALES.concepto_empastado_dos)
+        : decir(PLANTILLAS_MATERIALES.concepto_empastado_una, undefined, {
+            salida: primera.cual === 'desague'
+              ? SALIDA_TEXTO.desague : SALIDA_TEXTO.cauce_corto,
+          }),
       cantidad: empastado,
       unidad: 'm²',
       base: 'superficie',
       calidad: calidadDelTapiz(primera),
-      deDonde: 'Ancho superior por el largo de cada trazo. Es la superficie que tiene que estar '
-        + 'empastada ANTES de que el cauce reciba la primera tormenta: un cauce recién excavado y sin '
-        + 'tapiz no tiene la rugosidad con la que se calculó.',
+      deDonde: decir(PLANTILLAS_MATERIALES.empastado_de_donde),
       fuente: FUENTE_EFH7,
       margen: null,
       estado: 'necesario',
@@ -899,7 +1129,7 @@ export interface ListaDeMateriales {
   sinCalidad: number;
   checklist:  readonly ItemChecklist[];
   fuentes:    string[];
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 export interface EntradaLista {
@@ -918,7 +1148,7 @@ export interface EntradaLista {
 
 export function armarLista(e: EntradaLista): ListaDeMateriales {
   const renglones: RenglonMaterial[] = [];
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   if (e.metricas && e.cierre) {
     const rs = renglonesDeCierre({
@@ -928,9 +1158,7 @@ export function armarLista(e: EntradaLista): ListaDeMateriales {
       cerrado:  true,
     });
     if (rs.length === 0) {
-      advertencias.push(
-        'La combinación de especie y tipo de cierre no está en la tabla publicada, así que la lista no trae postes: una separación de referencia sería inventar el renglón más numeroso del alambrado.',
-      );
+      advertencias.push(decir(PLANTILLAS_MATERIALES.cierre_fuera_de_tabla));
     }
     renglones.push(...rs);
   }
@@ -940,12 +1168,7 @@ export function armarLista(e: EntradaLista): ListaDeMateriales {
   if (e.camellon) {
     renglones.push(...renglonesDeCamellon(e.camellon));
     if (e.camellon.salidaDesague == null && e.camellon.salidaCauce == null) {
-      advertencias.push(
-        'El camellón entra en la lista con el surco y la yunta, pero sin las dos salidas: el desagüe de '
-        + 'parcela y el cauce de salida están trazados y no dimensionados. Un sistema de camellones sin '
-        + 'salida no es una obra de drenaje, así que esos dos renglones no son opcionales. Lo que falta '
-        + 'para calcularlos está en los avisos del camellón.',
-      );
+      advertencias.push(decir(PLANTILLAS_MATERIALES.camellon_sin_salidas));
     }
   }
 
@@ -953,9 +1176,7 @@ export function armarLista(e: EntradaLista): ListaDeMateriales {
     renglones.push(...renglonesDeMuro(e.muro.muro, e.muro.balance));
   } else if (e.capacidadRepresa_m3 != null && e.capacidadRepresa_m3 > 0) {
     renglones.push(renglonDeTierraSinMuro(e.capacidadRepresa_m3));
-    advertencias.push(
-      'El volumen de tierra de la represa no está: hace falta el dimensionamiento del muro. La capacidad embalsada no lo reemplaza.',
-    );
+    advertencias.push(decir(PLANTILLAS_MATERIALES.represa_sin_muro));
   }
 
   const mapa = new Map<string, RenglonMaterial[]>();
@@ -967,9 +1188,9 @@ export function armarLista(e: EntradaLista): ListaDeMateriales {
 
   const sinCalidad = renglones.filter(r => r.calidad == null).length;
   if (sinCalidad > 0) {
-    advertencias.push(
-      `${sinCalidad} ${sinCalidad === 1 ? 'renglón va' : 'renglones van'} sin calidad declarada. El cap. 5 del EFH pide «the listing of the required quality of the manufactured materials»: ${sinCalidad === 1 ? 'ese renglón' : 'esos renglones'} ${sinCalidad === 1 ? 'tiene' : 'tienen'} cantidad pero no todavía especificación.`,
-    );
+    advertencias.push(sinCalidad === 1
+      ? decir(PLANTILLAS_MATERIALES.un_renglon_sin_calidad)
+      : decir(PLANTILLAS_MATERIALES.varios_renglones_sin_calidad, { cuantos: sinCalidad }));
   }
 
   return {
