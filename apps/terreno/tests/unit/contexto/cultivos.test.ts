@@ -170,16 +170,39 @@ describe('cobertura del catálogo de cultivos', () => {
     // Las 18 de Indochina del 14/12/2026, y acá el motivo es el más simple de
     // todos: ese lote escribió la descripción del territorio y no la
     // estadística de superficie sembrada del polígono, que es otro
-    // relevamiento. Dieciséis están declaradas con motivo `sin_curar` en
+    // relevamiento. Quince están declaradas con motivo `sin_curar` en
     // lib/sinCultivos.ts —son, literalmente, el pendiente— y las dos de manglar
-    // con el `no_corresponde` que comparten los otros ocho manglares.
+    // con el `no_corresponde` que comparten los otros manglares. La que falta,
+    // el sureste siempreverde seco, salió de acá el 15/12/2026 con el anuario
+    // de Binh Phuoc.
     'cardamomo_camboya', 'chin_arakan_montano', 'kayah_karen_montano',
     'luang_prabang_montano', 'myanmar_costero', 'annamitas_norte',
     'indochina_norte_subtropical', 'khorat_norte_deciduo',
     'tailandia_laos_deciduo', 'triangulo_norte_subtropical',
     'vietnam_norte_bajo', 'annamitas_sur_montano', 'tenasserim_tailandia_sur',
-    'indochina_central_seco', 'indochina_sureste_siempreverde_seco',
+    'indochina_central_seco',
     'vietnam_sur_seco', 'manglares_indochina', 'manglares_costa_myanmar',
+    // Las 44 del 15/12/2026 que cierran Indomalaya, por el mismo motivo:
+    // cuarenta `sin_curar`, dos manglares, el Rann de Kutch y las islas del mar
+    // de China con `no_corresponde`.
+    'andaman_selvas', 'nicobar_selvas', 'decan_este_humedo',
+    'costa_malabar_humedo', 'maldivas_laquedivas_chagos',
+    'odisha_semisiempreverde', 'chota_nagpur_seco',
+    'decan_este_siempreverde_seco', 'kathiawar_gir_seco', 'narmada_seco',
+    'manglares_godavari_krishna', 'rann_kutch', 'aravalli_matorral_espinoso',
+    'desierto_valle_indo', 'desierto_thar',
+    'himalaya_subtropical_latifoliado', 'meghalaya_subtropical',
+    'mizoram_manipur_kachin', 'himalaya_pinar_subtropical',
+    'pinar_noreste_india_myanmar', 'himalaya_este_latifoliado',
+    'triangulo_norte_templado', 'himalaya_oeste_latifoliado',
+    'himalaya_este_subalpino', 'himalaya_oeste_subalpino', 'terai_duar',
+    'jiangnan_siempreverde', 'hainan_monzonico',
+    'sur_china_vietnam_subtropical', 'taiwan_subtropical',
+    'taiwan_sur_monzonico', 'nansei_islas', 'mar_china_islas',
+    'malasia_peninsular_montano', 'malasia_peninsular_selvas',
+    'borneo_tierras_bajas', 'borneo_montano', 'sundaland_kerangas',
+    'kinabalu_alpino', 'mentawai_selvas', 'christmas_cocos',
+    'manglares_plataforma_sonda', 'palawan_selvas', 'sulu_selvas',
   ]);
 
   it('toda ficha regional declara cultivos salvo las excluidas a propósito', () => {

@@ -74,9 +74,10 @@ describe('la ficha del Decán central', () => {
     // pasó: el 05/11/2026 entraron tres más que tampoco salen de la regla, y una
     // de ellas —el Irrawaddy seco— es de este mismo bioma 2. Y volvió a pasar
     // el 06 y el 12/11/2026 con las cuatro turberas, que son de bioma 1 pero
-    // tampoco salen de la regla.
+    // tampoco salen de la regla. Y el 14 y el 15/12/2026 entraron 62 de
+    // cobertura, siete de ellas secas de bioma 2, que van en DE_COBERTURA.
     expect(ficha().id).toBe(DECAN);
-    expect(Object.keys(BIOMAS_REGIONALES_INDOMALAYA)).toHaveLength(60);
+    expect(Object.keys(BIOMAS_REGIONALES_INDOMALAYA)).toHaveLength(104);
     for (const id of [DECAN, NORTE, SUR]) {
       expect(BIOMAS_REGIONALES_INDOMALAYA[id], id).toBeDefined();
     }

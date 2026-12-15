@@ -105,9 +105,14 @@ const FUERA_DE_LA_REGLA = [
  * Son dos pendientes distintos y mezclarlos haría que completar uno pareciera
  * completar el otro.
  *
+ * El 15/12/2026 entraron 44 más por el mismo motivo y con la misma abstención:
+ * con ellas, las 105 ECO_ID de Indomalaya tienen ficha. Son 62 de cobertura.
+ *
  * El día que se extraiga el reparto de alguna, la ficha sale de esta lista y
- * entra en la cuenta de la regla, con su delta y su razón. La candidata más
- * clara es `annamitas_sur_montano`: ver su campo `suelos`.
+ * entra en la cuenta de la regla, con su delta y su razón. Las candidatas más
+ * claras son `annamitas_sur_montano`, donde la fuente sugiere que el bioma
+ * castiga de más, y `sundaland_kerangas`, donde sugiere que castiga de menos:
+ * ver el campo `suelos` de cada una.
  */
 const DE_COBERTURA = [
   'cardamomo_camboya', 'chin_arakan_montano', 'kayah_karen_montano',
@@ -117,6 +122,24 @@ const DE_COBERTURA = [
   'vietnam_norte_bajo', 'annamitas_sur_montano', 'tenasserim_tailandia_sur',
   'indochina_central_seco', 'indochina_sureste_siempreverde_seco',
   'vietnam_sur_seco', 'manglares_indochina', 'manglares_costa_myanmar',
+  // Las 44 del 15/12/2026, que completan Indomalaya con la misma abstención.
+  'andaman_selvas', 'nicobar_selvas', 'decan_este_humedo',
+  'costa_malabar_humedo', 'maldivas_laquedivas_chagos',
+  'odisha_semisiempreverde', 'chota_nagpur_seco',
+  'decan_este_siempreverde_seco', 'kathiawar_gir_seco', 'narmada_seco',
+  'manglares_godavari_krishna', 'rann_kutch', 'aravalli_matorral_espinoso',
+  'desierto_valle_indo', 'desierto_thar', 'himalaya_subtropical_latifoliado',
+  'meghalaya_subtropical', 'mizoram_manipur_kachin',
+  'himalaya_pinar_subtropical', 'pinar_noreste_india_myanmar',
+  'himalaya_este_latifoliado', 'triangulo_norte_templado',
+  'himalaya_oeste_latifoliado', 'himalaya_este_subalpino',
+  'himalaya_oeste_subalpino', 'terai_duar', 'jiangnan_siempreverde',
+  'hainan_monzonico', 'sur_china_vietnam_subtropical', 'taiwan_subtropical',
+  'taiwan_sur_monzonico', 'nansei_islas', 'mar_china_islas',
+  'malasia_peninsular_montano', 'malasia_peninsular_selvas',
+  'borneo_tierras_bajas', 'borneo_montano', 'sundaland_kerangas',
+  'kinabalu_alpino', 'mentawai_selvas', 'christmas_cocos',
+  'manglares_plataforma_sonda', 'palawan_selvas', 'sulu_selvas',
 ];
 
 /** Las fichas que sí salieron de la regla: el cohorte sobre el que valen los
@@ -126,9 +149,9 @@ const DE_LA_REGLA = () =>
     .filter(([id]) => !FUERA_DE_LA_REGLA.includes(id) && !DE_COBERTURA.includes(id));
 
 describe('el lote entero', () => {
-  it('son 60 fichas, 32 de la regla y 22 de ésas corrigen el número', () => {
+  it('son 104 fichas, 32 de la regla y 22 de ésas corrigen el número', () => {
     const ids = Object.keys(BIOMAS_REGIONALES_INDOMALAYA);
-    expect(ids).toHaveLength(60);
+    expect(ids).toHaveLength(104);
 
     const deLaRegla = DE_LA_REGLA().map(([id]) => id);
     expect(deLaRegla).toHaveLength(32);
@@ -145,13 +168,13 @@ describe('el lote entero', () => {
     }
   });
 
-  it('las 18 de cobertura existen, se abstienen, y dicen en qué sustrato', () => {
+  it('las 62 de cobertura existen, se abstienen, y dicen en qué sustrato', () => {
     // Si alguien les pone un delta sin extraer el reparto de suelo, este test lo
     // frena. Y la segunda mitad es la que importa: abstenerse no es callarse.
     // Cada una tiene que decir en `suelos` qué sustrato tiene y que el reparto
     // no se relevó, porque es lo único que convierte la abstención en una
     // indicación de dónde ir a medir.
-    expect(DE_COBERTURA).toHaveLength(18);
+    expect(DE_COBERTURA).toHaveLength(62);
     for (const id of DE_COBERTURA) {
       const f = BIOMAS_REGIONALES_INDOMALAYA[id];
       expect(f, id).toBeDefined();

@@ -1,7 +1,7 @@
 /**
  * ECO_ID de RESOLVE de Indomalaya: el sur de Asia, Indochina y la Sonda.
  *
- * Son 61 ECO_ID y 60 fichas —`java_bali_montano` cubre 229 y 288—, y no salieron
+ * Son 105 ECO_ID y 104 fichas —`java_bali_montano` cubre 229 y 288—. Las primeras no salieron
  * de enumerar una envolvente como los lotes de la UE o el norte de África. Este
  * lote se recortó al revés: se buscaron las ecorregiones donde el bioma global
  * `resolve_bosque_tropical_humedo` estaba **diciendo un número equivocado**.
@@ -187,10 +187,22 @@
  *    mismos polígonos que la app consulta, y las superficies van en millas
  *    cuadradas porque así las publica la fuente, con la conversión al lado.
  *
- * Lo que sigue **sin** cubrir: el resto de Indomalaya (península malaya, Borneo
- * de tierra firme, Nueva Guinea, el Himalaya, el pinar del noreste de la India)
- * cae al bioma global. 304 y 307 quedaron afuera a propósito de este bloque: son
- * del lado indio e himalayo, no de Indochina.
+ * ## Y el 15/12/2026 entraron las 44 que faltaban
+ *
+ * Con la misma regla de cobertura y sin modificadores: el Himalaya de punta a
+ * punta (233, 302, 306 a 311), el noreste de la India y su pinar (244, 249,
+ * 304), el Decán que faltaba y la costa de Malabar (228, 242, 261, 292, 293,
+ * 295, 296), el noroeste seco (312, 314, 317, 318), Taiwán y el sur de China
+ * (232, 236, 268, 269, 283), las Nansei (251), la península malaya (263, 265),
+ * Borneo de tierra firme y el kerangas (219, 220, 281, 313), las islas (218,
+ * 227, 243, 245, 252, 262, 267, 276) y dos manglares (316, 322). Ahora toda
+ * Indomalaya tiene ficha; la 106 del reino, el 320, ya estaba en Medio Oriente.
+ *
+ * Los códigos de WWF se volvieron a verificar uno por uno: hay saltos de serie
+ * que no se deducen —Hainan es `IM0169` y las Nansei `IM0170`, Taiwán va en
+ * `IM0171`/`IM0172`, y el matorral del Aravalli que RESOLVE llama «west thorn
+ * scrub» es el `IM1303` que WWF llamaba «Northwestern thorn scrub»—. El 322 no
+ * tiene página de WWF encontrable y cita One Earth.
  *
  * Los nombres del comentario son los de RESOLVE (`ECO_ID`/`ECO_NAME`).
  */
@@ -280,4 +292,60 @@ export const ECO_ID_INDOMALAYA: Record<number, string> = {
   231: 'negros_panay',               // Greater Negros-Panay rain forests
   246: 'mindanao_montano',           // Mindanao montane rain forests
   247: 'mindanao_visayas_oriental',  // Mindanao-Eastern Visayas rain forests
+
+  // India y Nepal — el Decán, la costa y las islas del golfo de Bengala
+  218: 'andaman_selvas',                   // Andaman Islands rain forests
+  252: 'nicobar_selvas',                   // Nicobar Islands rain forests
+  228: 'decan_este_humedo',                // East Deccan moist deciduous forests
+  242: 'costa_malabar_humedo',             // Malabar Coast moist forests
+  243: 'maldivas_laquedivas_chagos',       // Maldives-Lakshadweep-Chagos Archipelago tropical moist forests
+  261: 'odisha_semisiempreverde',          // Orissa semi-evergreen forests
+  292: 'chota_nagpur_seco',                // Chhota-Nagpur dry deciduous forests — bioma 2
+  293: 'decan_este_siempreverde_seco',     // East Deccan dry-evergreen forests — bioma 2
+  295: 'kathiawar_gir_seco',               // Khathiar-Gir dry deciduous forests — bioma 2
+  296: 'narmada_seco',                     // Narmada Valley dry deciduous forests — bioma 2
+  316: 'manglares_godavari_krishna',       // Godavari-Krishna mangroves — bioma 13 en RESOLVE, IM1401
+
+  // El noroeste seco: India y Pakistán
+  312: 'rann_kutch',                       // Rann of Kutch seasonal salt marsh — bioma 9
+  314: 'aravalli_matorral_espinoso',       // Aravalli west thorn scrub forests — bioma 13, IM1303
+  317: 'desierto_valle_indo',              // Indus Valley desert — bioma 13
+  318: 'desierto_thar',                    // Thar desert — bioma 13
+
+  // El Himalaya y el noreste de la India
+  233: 'himalaya_subtropical_latifoliado', // Himalayan subtropical broadleaf forests
+  244: 'meghalaya_subtropical',            // Meghalaya subtropical forests
+  249: 'mizoram_manipur_kachin',           // Mizoram-Manipur-Kachin rain forests
+  302: 'himalaya_pinar_subtropical',       // Himalayan subtropical pine forests — bioma 3
+  304: 'pinar_noreste_india_myanmar',      // Northeast India-Myanmar pine forests — bioma 3
+  306: 'himalaya_este_latifoliado',        // Eastern Himalayan broadleaf forests — bioma 4
+  307: 'triangulo_norte_templado',         // Northern Triangle temperate forests — bioma 4
+  308: 'himalaya_oeste_latifoliado',       // Western Himalayan broadleaf forests — bioma 4
+  309: 'himalaya_este_subalpino',          // Eastern Himalayan subalpine conifer forests — bioma 5
+  310: 'himalaya_oeste_subalpino',         // Western Himalayan subalpine conifer forests — bioma 5
+  311: 'terai_duar',                       // Terai-Duar savanna and grasslands — bioma 7
+
+  // China, Taiwán y las islas del Japón
+  236: 'jiangnan_siempreverde',            // Jian Nan subtropical evergreen forests
+  232: 'hainan_monzonico',                 // Hainan Island monsoon rain forests
+  268: 'sur_china_vietnam_subtropical',    // South China-Vietnam subtropical evergreen forests
+  283: 'taiwan_subtropical',               // Taiwan subtropical evergreen forests
+  269: 'taiwan_sur_monzonico',             // South Taiwan monsoon rain forests
+  251: 'nansei_islas',                     // Nansei Islands subtropical evergreen forests
+  267: 'mar_china_islas',                  // South China Sea Islands
+
+  // La Sonda: península malaya, Borneo, Sumatra y las islas
+  263: 'malasia_peninsular_montano',       // Peninsular Malaysian montane rain forests
+  265: 'malasia_peninsular_selvas',        // Peninsular Malaysian rain forests
+  219: 'borneo_tierras_bajas',             // Borneo lowland rain forests
+  220: 'borneo_montano',                   // Borneo montane rain forests
+  281: 'sundaland_kerangas',               // Sundaland heath forests
+  313: 'kinabalu_alpino',                  // Kinabalu montane alpine meadows — bioma 10
+  245: 'mentawai_selvas',                  // Mentawai Islands rain forests
+  227: 'christmas_cocos',                  // Christmas and Cocos Islands tropical forests
+  322: 'manglares_plataforma_sonda',       // Sunda Shelf mangroves — bioma 14, sin ficha de WWF
+
+  // Filipinas, las que faltaban
+  262: 'palawan_selvas',                   // Palawan rain forests
+  276: 'sulu_selvas',                      // Sulu Archipelago rain forests
 };

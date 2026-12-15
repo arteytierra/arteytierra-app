@@ -80,32 +80,75 @@ describe('toda ficha sin cultivos declara por qué', () => {
    * Nacieron tres el 22/11/2026 —Decán norte, Decán sur y Galápagos— y se
    * curaron el mismo día con estadística oficial de superficie sembrada.
    *
-   * Las dieciséis de ahora entraron juntas el 14/12/2026 con el bloque de
-   * cobertura de Indochina, y están escritas una por una a propósito: la cuenta
-   * sube sólo si alguien viene acá y lo declara. Curar una es sacarla de esta
-   * lista y ponerle `cultivos` en el catálogo, y entonces la de abajo —la que
-   * exige que las curadas tengan lista y no declaración— empieza a cuidarla.
+   * Dieciséis entraron juntas el 14/12/2026 con el bloque de cobertura de
+   * Indochina, y una de ellas —el sureste siempreverde seco— se curó el
+   * 15/12/2026 con el anuario de Binh Phuoc. Ese mismo día entraron las 44 que
+   * cerraban Indomalaya, también por cobertura: cuarenta quedaron acá y cuatro
+   * con `no_corresponde` (dos manglares, el Rann de Kutch y las islas del mar de
+   * China). Están escritas una por una a propósito: la cuenta sube sólo si
+   * alguien viene acá y lo declara. Curar una es sacarla de esta lista y
+   * ponerle `cultivos` en el catálogo, y entonces la de abajo —la que exige que
+   * las curadas tengan lista y no declaración— empieza a cuidarla.
    */
-  it('las que esperan la lista son exactamente las dieciséis declaradas', () => {
+  it('las que esperan la lista son exactamente las cincuenta y cinco declaradas', () => {
     const porCurar = Object.entries(SIN_CULTIVOS)
       .filter(([, d]) => d.motivo === 'sin_curar')
       .map(([id]) => id)
       .sort();
     expect(porCurar).toEqual([
+      'andaman_selvas',
       'annamitas_norte',
       'annamitas_sur_montano',
+      'aravalli_matorral_espinoso',
+      'borneo_montano',
+      'borneo_tierras_bajas',
       'cardamomo_camboya',
       'chin_arakan_montano',
+      'chota_nagpur_seco',
+      'christmas_cocos',
+      'costa_malabar_humedo',
+      'decan_este_humedo',
+      'decan_este_siempreverde_seco',
+      'desierto_thar',
+      'desierto_valle_indo',
+      'hainan_monzonico',
+      'himalaya_este_latifoliado',
+      'himalaya_este_subalpino',
+      'himalaya_oeste_latifoliado',
+      'himalaya_oeste_subalpino',
+      'himalaya_pinar_subtropical',
+      'himalaya_subtropical_latifoliado',
       'indochina_central_seco',
       'indochina_norte_subtropical',
-      'indochina_sureste_siempreverde_seco',
+      'jiangnan_siempreverde',
+      'kathiawar_gir_seco',
       'kayah_karen_montano',
       'khorat_norte_deciduo',
+      'kinabalu_alpino',
       'luang_prabang_montano',
+      'malasia_peninsular_montano',
+      'malasia_peninsular_selvas',
+      'maldivas_laquedivas_chagos',
+      'meghalaya_subtropical',
+      'mentawai_selvas',
+      'mizoram_manipur_kachin',
       'myanmar_costero',
+      'nansei_islas',
+      'narmada_seco',
+      'nicobar_selvas',
+      'odisha_semisiempreverde',
+      'palawan_selvas',
+      'pinar_noreste_india_myanmar',
+      'sulu_selvas',
+      'sundaland_kerangas',
+      'sur_china_vietnam_subtropical',
       'tailandia_laos_deciduo',
+      'taiwan_subtropical',
+      'taiwan_sur_monzonico',
       'tenasserim_tailandia_sur',
+      'terai_duar',
       'triangulo_norte_subtropical',
+      'triangulo_norte_templado',
       'vietnam_norte_bajo',
       'vietnam_sur_seco',
     ]);
@@ -117,11 +160,12 @@ describe('toda ficha sin cultivos declara por qué', () => {
    * regenera el catálogo y se lleva puesta la lista, la ficha volvería a caer
    * en el aviso genérico sin que nadie lo note. Acá lo nota.
    */
-  it('las tres que se curaron tienen lista, no declaración', () => {
+  it('las cuatro que se curaron tienen lista, no declaración', () => {
     const curadas: ReadonlyArray<readonly [string, string]> = [
       ['decan_norte_sal', 'arroz'],
       ['decan_sur_elefantes', 'maiz_tropical'],
       ['galapagos_matorral_xerico', 'cafe'],
+      ['indochina_sureste_siempreverde_seco', 'cafe'],
     ];
     for (const [id, cultivo] of curadas) {
       const f = fichaPorId(id)!;
@@ -148,7 +192,7 @@ describe('toda ficha sin cultivos declara por qué', () => {
       (a, d) => { a[d.motivo] = (a[d.motivo] ?? 0) + 1; return a; }, {});
     expect(cuenta['no_corresponde']).toBeGreaterThanOrEqual(20);
     expect(cuenta['otro_uso']).toBe(2);          // Pilbara y mulga
-    expect(cuenta['sin_curar']).toBe(16);        // las de Indochina
+    expect(cuenta['sin_curar']).toBe(55);        // las de cobertura de Indomalaya
     expect(Object.keys(cuenta).sort()).toEqual(['no_corresponde', 'otro_uso', 'sin_curar']);
   });
 
