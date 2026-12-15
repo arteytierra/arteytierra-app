@@ -1,7 +1,7 @@
 /**
  * Por qué estas ecorregiones no llevan lista de cultivos.
  *
- * Son las 44 fichas regionales que no declaran `cultivos`, y hasta el
+ * Son las 87 fichas regionales que no declaran `cultivos`, y hasta el
  * 22/11/2026 la ausencia tenía una sola lectura en todo el programa: «todavía
  * no está curada». De ahí salían dos afirmaciones falsas en lugares distintos.
  * El bloque «en esta ecorregión» ofrecía el catálogo por clase Köppen con el
@@ -39,15 +39,21 @@
  * `lib/especies.ts` todavía no los tiene —el ragi y el urad entre ellos—, está
  * en `_research/CULTIVOS_SIN_CURAR.md`.
  *
- * **Hoy hay dieciséis esperando**, y entraron todas juntas el 14/12/2026 con el
- * bloque de cobertura de Indochina. Ahí está el otro uso del motivo, el que el
- * test siempre anticipó: una ecorregión nueva sin lista entra por acá, la cuenta
- * sube, y subir obliga a declararlo a mano en vez de dejar que pase de largo.
- * Ese lote escribió la descripción del territorio —vegetación, fauna, suelos,
- * especies nativas— y no la estadística de superficie sembrada, que es otro
- * relevamiento y no se hizo. Las dos de manglar del mismo lote no están acá con
- * `sin_curar` sino con el `no_corresponde` que comparten los otros ocho
- * manglares, porque en una planicie de marea la lista no falta: no corresponde.
+ * **Hoy hay cincuenta y cinco esperando**, todas de Indomalaya y de los dos
+ * bloques de cobertura que la completaron. Quince entraron el 14/12/2026 con
+ * Indochina —eran dieciséis, y `indochina_sureste_siempreverde_seco` se curó el
+ * 15/12/2026— y cuarenta el 15/12/2026 con el resto del reino. Ahí está el otro
+ * uso del motivo, el que el test siempre anticipó: una ecorregión nueva sin
+ * lista entra por acá, la cuenta sube, y subir obliga a declararlo a mano en vez
+ * de dejar que pase de largo. Esos bloques escribieron la descripción del
+ * territorio —vegetación, fauna, suelos, especies nativas— y no la estadística
+ * de superficie sembrada, que es otro relevamiento. Para las de Indochina se
+ * intentó y la fuente no alcanzó: qué se probó y qué falta está en
+ * `_research/CULTIVOS_SIN_CURAR.md`. Los cuatro manglares de esos bloques no
+ * están con `sin_curar` sino con el `no_corresponde` que comparten los otros
+ * ocho, porque en una planicie de marea la lista no falta: no corresponde. Y
+ * tampoco el Rann de Kutch ni las islas de coral del mar de China Meridional,
+ * por la misma razón con otro sustrato.
  *
  * ## Cómo se escribe una entrada
  *
@@ -75,26 +81,27 @@
 
 import type { SinCultivos } from './biomaTipos';
 
-/** Repetido en los ocho manglares, que comparten exactamente el argumento. */
+/** Repetido en los doce manglares, que comparten exactamente el argumento. */
 const MANGLAR: SinCultivos = {
   motivo: 'no_corresponde',
   detalle: 'Es planicie intermareal: lodo salino y anóxico que la marea inunda y drena todos los días. Lo que la ficha registra no es que rinda poco, es que la obra agrícola mata el bosque: abrir drenajes, rellenar, compactar o cortar el flujo de mareas causa acidificación, subsidencia y mortalidad, con los árboles en pie. Lo que se produce acá es pesca y marisco, y depende de que el manglar siga funcionando.',
   uso: null,
 };
 
-/** Repetido en las dieciséis de Indochina del 14/12/2026, que comparten
- *  exactamente el argumento: la ficha describe el territorio y la estadística de
- *  superficie sembrada del polígono no se relevó. El detalle no nombra el lugar
- *  porque no hay nada del lugar que decir todavía: lo que hay que decir es que
- *  la lista que se está ofreciendo es la gruesa y de dónde sale. */
-const INDOCHINA_POR_CURAR: SinCultivos = {
+/** Repetido en las cincuenta y cinco de los bloques de cobertura de
+ *  Indomalaya, del 14 y el 15/12/2026, que comparten exactamente el argumento:
+ *  la ficha describe el territorio y la estadística de superficie sembrada del
+ *  polígono no se relevó. El detalle no nombra el lugar porque no hay nada del
+ *  lugar que decir todavía: lo que hay que decir es que la lista que se está
+ *  ofreciendo es la gruesa y de dónde sale. */
+const COBERTURA_POR_CURAR: SinCultivos = {
   motivo: 'sin_curar',
-  detalle: 'Esta ecorregión entró con el bloque de cobertura de Indochina, que escribió la descripción del territorio y no la lista de cultivos: no se relevó estadística de superficie sembrada para este polígono. La lista que se ofrece mientras tanto sale del catálogo por clase climática, que es más gruesa y no distingue una ecorregión de su vecina, así que conviene contrastarla con lo que se siembre en la zona.',
+  detalle: 'Esta ecorregión entró con un bloque de cobertura de Indomalaya, que escribió la descripción del territorio y no la lista de cultivos: no se relevó estadística de superficie sembrada para este polígono. La lista que se ofrece mientras tanto sale del catálogo por clase climática, que es más gruesa y no distingue una ecorregión de su vecina, así que conviene contrastarla con lo que se siembre en la zona.',
   uso: null,
 };
 
 export const SIN_CULTIVOS: Record<string, SinCultivos> = {
-  // ─── Manglares (10) ─────────────────────────────────────────────────────────
+  // ─── Manglares (12) ─────────────────────────────────────────────────────────
   manglares_antillanos: MANGLAR,
   manglares_centroamericanos: MANGLAR,
   manglares_mexico: MANGLAR,
@@ -102,6 +109,8 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
   manglares_atlantico_sur_brasil: MANGLAR,
   manglares_indochina: MANGLAR,
   manglares_costa_myanmar: MANGLAR,
+  manglares_godavari_krishna: MANGLAR,
+  manglares_plataforma_sonda: MANGLAR,
   manglares_pacifico_suramericano: MANGLAR,
   golfo_persico_mangle: {
     motivo: 'no_corresponde',
@@ -136,7 +145,7 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
     uso: null,
   },
 
-  // ─── Desierto hiperárido y costra salina (4) ────────────────────────────────
+  // ─── Desierto hiperárido y costra salina (5) ────────────────────────────────
   nefud_rub_al_khali: {
     motivo: 'no_corresponde',
     detalle: 'No es un desierto con poca agua: es arena móvil sin freática accesible ni asentamiento permanente, y el arenal continuo más grande del mundo. Lo que hay se hace en el corredor interdunar y de paso, no en un predio. Sobre duna viva no se planta: se fija, y eso es obra y no producción.',
@@ -155,6 +164,12 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
   chotts_sebkhas: {
     motivo: 'no_corresponde',
     detalle: 'Son las depresiones cerradas donde termina todo el drenaje de la región, y con él la sal. La costra del chott no es pastizal inundable: es sal, lo que crece son halófitas que el ganado apenas toca, y el pisoteo del borde húmedo rompe la costra y activa la deflación. Con freática salina somera el árbol se cierra por sodio antes que por sequía.',
+    uso: null,
+  },
+
+  rann_kutch: {
+    motivo: 'no_corresponde',
+    detalle: 'Es barro salino que el monzón inunda de julio a septiembre con medio metro de agua y que después se seca con una de las evaporaciones más altas de la región, dejando la sal arriba. Lo único sin sal son los bet, islotes de arena de 2 a 3 m sobre la crecida. Los usos que registra la fuente son la extracción de sal, el pastoreo y el carbón, no el cultivo.',
     uso: null,
   },
 
@@ -187,7 +202,7 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
     uso: null,
   },
 
-  // ─── Islas oceánicas protegidas o sin suelo (3) ─────────────────────────────
+  // ─── Islas oceánicas protegidas o sin suelo (4) ─────────────────────────────
   revillagigedo_ecosistemas_insulares: {
     motivo: 'no_corresponde',
     detalle: 'El archipiélago está deshabitado y protegido, y es el corazón terrestre de la reserva marina más grande de México: su valor depende de que las islas sigan sin uso. No hay agua dulce permanente, el suelo volcánico es somero, y cada insumo que llega a la isla es una vía de entrada de especies invasoras — el ganado introducido ya fue el daño principal, con las ovejas de Socorro erradicadas después de décadas de erosión.',
@@ -204,6 +219,12 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
     uso: null,
   },
 
+  mar_china_islas: {
+    motivo: 'no_corresponde',
+    detalle: 'Islotes de coral y bancos de arena de menos de 5 m de altura: la isla más grande de las Spratly tiene menos de medio kilómetro cuadrado. La fuente dice de Pratas que es toda arena, sin suelo, y que muchas islitas no tienen vegetación porque no tienen suelo. Su valor está en las tortugas y las aves marinas que anidan ahí.',
+    uso: null,
+  },
+
   // ─── Pastoril, no agrícola (2) ──────────────────────────────────────────────
   pilbara_matorral: {
     motivo: 'otro_uso',
@@ -216,25 +237,68 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
     uso: 'pastoril extensivo',
   },
 
-  // ─── Falta la lista, y nada más (16) ──────────────────────────────────────
-  // Las dieciséis de Indochina del 14/12/2026. Curar una la saca de acá y le
-  // pone `cultivos` en el catálogo; el test de arriba cuenta las que quedan.
-  cardamomo_camboya: INDOCHINA_POR_CURAR,
-  chin_arakan_montano: INDOCHINA_POR_CURAR,
-  kayah_karen_montano: INDOCHINA_POR_CURAR,
-  luang_prabang_montano: INDOCHINA_POR_CURAR,
-  myanmar_costero: INDOCHINA_POR_CURAR,
-  annamitas_norte: INDOCHINA_POR_CURAR,
-  indochina_norte_subtropical: INDOCHINA_POR_CURAR,
-  khorat_norte_deciduo: INDOCHINA_POR_CURAR,
-  tailandia_laos_deciduo: INDOCHINA_POR_CURAR,
-  triangulo_norte_subtropical: INDOCHINA_POR_CURAR,
-  vietnam_norte_bajo: INDOCHINA_POR_CURAR,
-  annamitas_sur_montano: INDOCHINA_POR_CURAR,
-  tenasserim_tailandia_sur: INDOCHINA_POR_CURAR,
-  indochina_central_seco: INDOCHINA_POR_CURAR,
-  indochina_sureste_siempreverde_seco: INDOCHINA_POR_CURAR,
-  vietnam_sur_seco: INDOCHINA_POR_CURAR,
+  // ─── Falta la lista, y nada más (55) ──────────────────────────────────────
+  // Quince de Indochina del 14/12/2026. Curar una la saca de acá y le pone
+  // `cultivos` en el catálogo; el test de arriba cuenta las que quedan.
+  cardamomo_camboya: COBERTURA_POR_CURAR,
+  chin_arakan_montano: COBERTURA_POR_CURAR,
+  kayah_karen_montano: COBERTURA_POR_CURAR,
+  luang_prabang_montano: COBERTURA_POR_CURAR,
+  myanmar_costero: COBERTURA_POR_CURAR,
+  annamitas_norte: COBERTURA_POR_CURAR,
+  indochina_norte_subtropical: COBERTURA_POR_CURAR,
+  khorat_norte_deciduo: COBERTURA_POR_CURAR,
+  tailandia_laos_deciduo: COBERTURA_POR_CURAR,
+  triangulo_norte_subtropical: COBERTURA_POR_CURAR,
+  vietnam_norte_bajo: COBERTURA_POR_CURAR,
+  annamitas_sur_montano: COBERTURA_POR_CURAR,
+  tenasserim_tailandia_sur: COBERTURA_POR_CURAR,
+  indochina_central_seco: COBERTURA_POR_CURAR,
+  vietnam_sur_seco: COBERTURA_POR_CURAR,
+  // Cuarenta del 15/12/2026, el resto de Indomalaya.
+  andaman_selvas: COBERTURA_POR_CURAR,
+  nicobar_selvas: COBERTURA_POR_CURAR,
+  decan_este_humedo: COBERTURA_POR_CURAR,
+  costa_malabar_humedo: COBERTURA_POR_CURAR,
+  maldivas_laquedivas_chagos: COBERTURA_POR_CURAR,
+  odisha_semisiempreverde: COBERTURA_POR_CURAR,
+  chota_nagpur_seco: COBERTURA_POR_CURAR,
+  decan_este_siempreverde_seco: COBERTURA_POR_CURAR,
+  kathiawar_gir_seco: COBERTURA_POR_CURAR,
+  narmada_seco: COBERTURA_POR_CURAR,
+  aravalli_matorral_espinoso: COBERTURA_POR_CURAR,
+  desierto_valle_indo: COBERTURA_POR_CURAR,
+  desierto_thar: COBERTURA_POR_CURAR,
+  himalaya_subtropical_latifoliado: COBERTURA_POR_CURAR,
+  meghalaya_subtropical: COBERTURA_POR_CURAR,
+  mizoram_manipur_kachin: COBERTURA_POR_CURAR,
+  himalaya_pinar_subtropical: COBERTURA_POR_CURAR,
+  pinar_noreste_india_myanmar: COBERTURA_POR_CURAR,
+  himalaya_este_latifoliado: COBERTURA_POR_CURAR,
+  triangulo_norte_templado: COBERTURA_POR_CURAR,
+  himalaya_oeste_latifoliado: COBERTURA_POR_CURAR,
+  himalaya_este_subalpino: COBERTURA_POR_CURAR,
+  himalaya_oeste_subalpino: COBERTURA_POR_CURAR,
+  terai_duar: COBERTURA_POR_CURAR,
+  jiangnan_siempreverde: COBERTURA_POR_CURAR,
+  hainan_monzonico: COBERTURA_POR_CURAR,
+  sur_china_vietnam_subtropical: COBERTURA_POR_CURAR,
+  taiwan_subtropical: COBERTURA_POR_CURAR,
+  taiwan_sur_monzonico: COBERTURA_POR_CURAR,
+  nansei_islas: COBERTURA_POR_CURAR,
+  malasia_peninsular_montano: COBERTURA_POR_CURAR,
+  malasia_peninsular_selvas: COBERTURA_POR_CURAR,
+  borneo_tierras_bajas: COBERTURA_POR_CURAR,
+  borneo_montano: COBERTURA_POR_CURAR,
+  sundaland_kerangas: COBERTURA_POR_CURAR,
+  kinabalu_alpino: COBERTURA_POR_CURAR,
+  mentawai_selvas: COBERTURA_POR_CURAR,
+  christmas_cocos: COBERTURA_POR_CURAR,
+  palawan_selvas: COBERTURA_POR_CURAR,
+  sulu_selvas: COBERTURA_POR_CURAR,
+  // Acá estuvo también `indochina_sureste_siempreverde_seco`, hasta el
+  // 15/12/2026: se curó con el anuario de Binh Phuoc, y la lista dice de qué
+  // parte del polígono es.
   // Acá estuvieron antes `decan_norte_sal`, `decan_sur_elefantes` y
   // `galapagos_matorral_xerico`, que eran otro tipo de pendiente: había
   // agricultura documentada y la ficha no decía cuál. Las tres tienen su lista

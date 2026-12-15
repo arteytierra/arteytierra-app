@@ -204,3 +204,53 @@ Las dos fichas afirmaban que el vertisol negro «no se hereda» acá. El zonal
 medido dice 32,5 % de Vertisols en el 297 y 42,4 % en el 298. La afirmación
 no se sostiene, y el detalle está en
 `_research/fuentes-suelo-clima/global/soilgrids-zonal-por-poligono.md`.
+
+## 15/12/2026: las 16 de Indochina, una curada y quince que siguen
+
+### 299 — `indochina_sureste_siempreverde_seco`
+
+Sale del anuario estadístico 2020 de la provincia de Binh Phuoc, capítulo 9
+(agricultura), que trae la superficie sembrada por cultivo. Binh Phuoc está
+adentro del polígono, del lado vietnamita. Lo que entra al catálogo, en
+hectáreas:
+
+| Cultivo | ha |
+|---|---|
+| café (`cafe`) | 14.616 |
+| arroz (`arroz`) | 11.276 |
+| yuca (`yuca`) | 5.920 |
+| maíz (`maiz_tropical`) | 3.198 |
+| batata (`batata`) | 482 |
+
+Lo que más ocupa no entra porque no tiene id en `lib/especies.ts`: caucho
+(246.659 ha), cajú (139.868), pimienta (15.890) y durián (2.827). Y la lista es
+de **una sola provincia**: el lado camboyano, laosiano y tailandés del polígono no
+se relevó. La ficha lo dice en un comentario junto a `cultivos`.
+
+### Las otras quince, y qué se probó
+
+Siguen con `sin_curar` porque no apareció una tabla de superficie sembrada por
+cultivo que caiga adentro de cada polígono y se pueda leer entera:
+
+- **Tailandia.** El anuario estadístico nacional trae sólo arroz por provincia.
+  Hace falta la tabla de cultivos por provincia de la Oficina de Economía
+  Agrícola (OAE), que no se pudo abrir.
+- **Myanmar.** La tabla 3.03 del anuario de la Organización Central de
+  Estadística tiene superficie por cultivo, pero el documento se corta antes de
+  llegar a ella al leerlo desde acá.
+- **Vietnam.** Los capítulos de agricultura de los anuarios provinciales pasan
+  del límite de lectura salvo el de Binh Phuoc. De Quang Ngai se leyó una parte:
+  arroz 74.307 ha, maíz 10.032, coco 2.117 y banana 1.502. No alcanza para cerrar
+  una lista, así que no se cargó.
+- **Camboya y Laos.** No se encontró estadística provincial de superficie por
+  cultivo que abra.
+
+La forma de cerrarlas es la misma que con el Decán: buscar el mismo documento en
+otro host, o la tabla de la OAE para el lado tailandés, que cubre varias de las
+quince de una vez.
+
+### Las 40 del cierre de Indomalaya
+
+Entraron el mismo día con `sin_curar` por el motivo de siempre: el lote escribió
+la descripción del territorio y no la estadística de cultivos. No se buscaron
+listas para ninguna todavía.

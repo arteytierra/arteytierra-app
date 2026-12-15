@@ -180,3 +180,29 @@ relevamiento. Las 16 de tierra firme quedan declaradas con motivo `sin_curar` en
 `lib/sinCultivos.ts` —que es el inventario de ese pendiente, y la cuenta sólo
 sube si alguien lo declara a mano— y las dos de manglar con el `no_corresponde`
 que comparten los otros ocho manglares del catálogo.
+
+## 15/12/2026: entran las 44 que faltaban y el reino queda cubierto
+
+Con este lote las 105 ECO_ID de Indomalaya tienen ficha (la 106, el 320, es de
+Medio Oriente y vive en otro mapa), y el catálogo regional pasa a 506 de 846.
+Entran el Himalaya entero, el Decán que faltaba, el noroeste seco de la India y
+Pakistán, Taiwán, el sur de China, la península malaya, Borneo de tierra firme y
+las islas chicas. Cada ficha sale de su página de WWF, verificada contra el
+`SCIENTIFIC CODE`; la única que no tiene página encontrable, el 322 (manglares de
+la plataforma de la Sonda), sale de One Earth.
+
+Valen las dos decisiones del lote de Indochina: ninguna propone modificador de
+aptitud, porque tampoco acá se extrajo el reparto de suelo del polígono, y todas
+están en `DE_COBERTURA`. Tres cosas para quien vuelva a tocarlas:
+
+1. **El kerangas (281) es la candidata a un modificador negativo.** Es la única
+   donde la fuente dice que el suelo es peor que el del bioma: arena blanca de
+   pH menor a 4, sin arcilla, cuya capa de turba se pierde con el desmonte.
+2. **La lluvia del desierto del valle del Indo (317) no se usa.** WWF da 640 a
+   760 mm, que no cuadra con un desierto ni con su propia descripción.
+3. **El 316, manglar del Godavari y el Krishna, es bioma 13 en RESOLVE**, no 14.
+
+Cuatro de las 44 van sin `cultivos` por `no_corresponde` (los dos manglares, el
+Rann de Kutch y las islas de coral del mar de China Meridional) y las otras 40
+con `sin_curar`. El mismo día una de las 16 de Indochina salió de ese pendiente:
+el detalle está en `_research/CULTIVOS_SIN_CURAR.md`.

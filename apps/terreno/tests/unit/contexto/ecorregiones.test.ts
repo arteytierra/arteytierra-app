@@ -6,6 +6,7 @@ import {
 } from '@/lib/ecorregiones';
 import { resolverBioma, determinarBioma, fichaPorId, BIOMAS } from '@/lib/contexto';
 import { BIOMAS_REGIONALES, BIOMAS_REGIONALES_CURADAS } from '@/lib/biomasRegionales';
+import { ECO_ID_INDOMALAYA } from '@/lib/ecorregionesIndomalaya';
 import { BIOMAS_REGIONALES_AMERICA } from '@/lib/biomasRegionalesAmerica';
 import { BIOMAS_REGIONALES_CANADA } from '@/lib/biomasRegionalesCanada';
 import { BIOMAS_REGIONALES_EUROPA } from '@/lib/biomasRegionalesEuropa';
@@ -89,13 +90,16 @@ describe('catálogos de fichas', () => {
   it('toda ficha regional trae especies, salvo una y con motivo', () => {
     // 22 escritas a mano + 57 americanas + 10 canadienses + 8 europeas
     // + 28 de la UE y sus asociados + 28 de Medio Oriente + 14 del norte de
-    // África mediterráneo + 58 de Indomalaya + 2 de Australasia
+    // África mediterráneo + 102 de Indomalaya + 2 de Australasia
     // + 47 sudamericanas + 2 del África tropical y austral.
+    //
+    // Las de Indomalaya eran 58 hasta el 15/12/2026, cuando entraron las 44
+    // que faltaban para cubrir el reino entero.
     //
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(278);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(322);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -148,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 353 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 397 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(353);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(397);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -403,23 +407,67 @@ describe('lista blanca de ecorregiones', () => {
       [300, 'vietnam_sur_seco'],
       [319, 'manglares_indochina'],
       [321, 'manglares_costa_myanmar'],
+      // Las 44 del 15/12/2026, que cierran Indomalaya.
+      [218, 'andaman_selvas'],
+      [252, 'nicobar_selvas'],
+      [228, 'decan_este_humedo'],
+      [242, 'costa_malabar_humedo'],
+      [243, 'maldivas_laquedivas_chagos'],
+      [261, 'odisha_semisiempreverde'],
+      [292, 'chota_nagpur_seco'],
+      [293, 'decan_este_siempreverde_seco'],
+      [295, 'kathiawar_gir_seco'],
+      [296, 'narmada_seco'],
+      [316, 'manglares_godavari_krishna'],
+      [312, 'rann_kutch'],
+      [314, 'aravalli_matorral_espinoso'],
+      [317, 'desierto_valle_indo'],
+      [318, 'desierto_thar'],
+      [233, 'himalaya_subtropical_latifoliado'],
+      [244, 'meghalaya_subtropical'],
+      [249, 'mizoram_manipur_kachin'],
+      [302, 'himalaya_pinar_subtropical'],
+      [304, 'pinar_noreste_india_myanmar'],
+      [306, 'himalaya_este_latifoliado'],
+      [307, 'triangulo_norte_templado'],
+      [308, 'himalaya_oeste_latifoliado'],
+      [309, 'himalaya_este_subalpino'],
+      [310, 'himalaya_oeste_subalpino'],
+      [311, 'terai_duar'],
+      [236, 'jiangnan_siempreverde'],
+      [232, 'hainan_monzonico'],
+      [268, 'sur_china_vietnam_subtropical'],
+      [283, 'taiwan_subtropical'],
+      [269, 'taiwan_sur_monzonico'],
+      [251, 'nansei_islas'],
+      [267, 'mar_china_islas'],
+      [263, 'malasia_peninsular_montano'],
+      [265, 'malasia_peninsular_selvas'],
+      [219, 'borneo_tierras_bajas'],
+      [220, 'borneo_montano'],
+      [281, 'sundaland_kerangas'],
+      [313, 'kinabalu_alpino'],
+      [245, 'mentawai_selvas'],
+      [227, 'christmas_cocos'],
+      [322, 'manglares_plataforma_sonda'],
+      [262, 'palawan_selvas'],
+      [276, 'sulu_selvas'],
     ];
-    expect(im).toHaveLength(61);
+    expect(im).toHaveLength(105);
     for (const [eco, ficha] of im) expect(fichaDeEcorregion(eco), String(eco)).toBe(ficha);
   });
 
-  it('el resto de Indomalaya sigue cayendo al bioma global, y es a propósito', () => {
-    // El lote cubrió las 32 que corregían un número, más las tres del Decán
-    // después y las 18 de Indochina del 14/12/2026, y no una región cerrada.
-    // Acá estaban 226, 259 y 272, que entraron con ese bloque y dejaron de ser
-    // null. Los dos que quedan son ECO_ID reales del rango indomalayo que
-    // siguen sin curar, y quedaron afuera del bloque de Indochina a propósito:
-    // son del lado indio e himalayo. No se ponen sus nombres porque no se
-    // verificaron contra el FeatureServer. Si algún día se cierra Indomalaya
-    // dejan de ser null y hay que venir a sacarlos de acá.
+  it('ya no queda Indomalaya cayendo al bioma global', () => {
+    // Acá estaban 304 y 307, los dos últimos ECO_ID indomalayos sin ficha
+    // cuando entró el bloque de Indochina. Entraron el 15/12/2026 con las otras
+    // 42 que faltaban. Lo que este test cuida ahora es lo contrario: que ningún
+    // ECO_ID del reino vuelva a quedar sin ficha. Los 105 se toman del propio
+    // polígono de RESOLVE (REALM «Indomalayan», sin el 320, que es de Medio
+    // Oriente y tiene su ficha en otro mapa).
     for (const eco of [304, 307]) {
-      expect(fichaDeEcorregion(eco), String(eco)).toBeNull();
+      expect(fichaDeEcorregion(eco), String(eco)).not.toBeNull();
     }
+    expect(Object.keys(ECO_ID_INDOMALAYA)).toHaveLength(105);
   });
 
   it('Rusia, el Sahel y el Cuerno de África siguen afuera, y es a propósito', () => {

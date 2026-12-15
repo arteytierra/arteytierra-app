@@ -1,5 +1,5 @@
 /**
- * Fichas regionales de Indomalaya: 60 fichas para 61 ECO_ID.
+ * Fichas regionales de Indomalaya: 104 fichas para 105 ECO_ID.
  *
  * El alcance y el porqué del recorte están en `ecorregionesIndomalaya.ts`. Acá
  * va lo que hay que saber para tocar los números.
@@ -110,6 +110,37 @@
  * manglares del catálogo, y las otras 16 con `sin_curar`: la cobertura escribió
  * la descripción del territorio, no la estadística de superficie sembrada. Ver
  * `lib/sinCultivos.ts`, que es el inventario de ese pendiente.
+ *
+ * ## Y las 44 del 15/12/2026 cierran el reino, con la misma regla
+ *
+ * Con éstas, las 105 ECO_ID de Indomalaya tienen ficha —la 106, el 320, es de
+ * Medio Oriente y vive en otro archivo—. Son el Himalaya entero, el Decán que
+ * faltaba, el noroeste seco de la India y Pakistán, Taiwán, el sur de China, la
+ * península malaya, Borneo de tierra firme y las islas chicas. Valen las mismas
+ * dos decisiones que para las 18 de Indochina: **ninguna propone modificador**,
+ * porque tampoco acá se extrajo el reparto de suelo del polígono, y todas están
+ * en `DE_COBERTURA`. Lo que cambia es la amplitud de biomas: entran el 3 y el 4,
+ * el 5, el 7, el 9 y el 10, que en Indomalaya no tenían ninguna ficha.
+ *
+ * Tres cosas para quien vuelva a tocarlas:
+ *
+ * 1. **El kerangas (281) es la única donde la fuente afirma que el suelo es
+ *    peor que el del bioma**: arena blanca de pH menor a 4, sin arcilla, cuya
+ *    capa de turba se pierde con el desmonte. Es la candidata a un modificador
+ *    negativo el día que se mida la fracción.
+ * 2. **El dato de lluvia del desierto del valle del Indo (317) no se usa.** La
+ *    página de WWF da 640 a 760 mm, que no cuadra con un desierto ni con su
+ *    propia descripción, y la ficha lo dice en vez de copiarlo.
+ * 3. **El 322, manglar de la plataforma de la Sonda, no tiene página de WWF**
+ *    que se haya podido encontrar; su fuente es One Earth. Y el 316, el manglar
+ *    del Godavari y el Krishna, RESOLVE lo clasifica bioma 13 y no 14.
+ *
+ * Cuatro de las 44 van sin `cultivos` por `no_corresponde`: los dos manglares,
+ * el Rann de Kutch, que es barro salino que se inunda, y las islas de coral del
+ * mar de China Meridional, que según la fuente no tienen suelo. Las otras 40,
+ * con `sin_curar`. Ver `lib/sinCultivos.ts`. El mismo día una de las 16 de
+ * Indochina salió de ese pendiente: `indochina_sureste_siempreverde_seco` (299)
+ * tiene lista, sacada del anuario de una sola provincia, y la ficha dice cuál.
  *
  * ## La regla que produjo los otros modificadores es nuestra, no de HWSD
  *
@@ -236,6 +267,8 @@ const ONE_EARTH_315 = { label: 'One Earth — ecorregión 315 «Deccan Thorn Scr
 
 const ONE_EARTH_221 = { label: 'One Earth — ecorregión 221 «Borneo Peat Swamp Forests»', url: 'https://www.oneearth.org/ecoregions/borneo-peat-swamp-forests/' };
 const ONE_EARTH_264 = { label: 'One Earth — ecorregión 264 «Peninsular Malaysian Peat Swamp Forests»', url: 'https://www.oneearth.org/ecoregions/peninsular-malaysian-peat-swamp-forests/' };
+const ONE_EARTH_251 = { label: 'One Earth — ecorregión 251 «Nansei Islands Subtropical Evergreen Forests»', url: 'https://www.oneearth.org/ecoregions/nansei-islands-subtropical-evergreen-forests' };
+const ONE_EARTH_322 = { label: 'One Earth — ecorregión 322 «Sunda Shelf Mangroves»', url: 'https://oneearth.org/ecoregions/sunda-shelf-mangroves' };
 
 /** El espesor de la turba del Kapuas, medido en los dos extremos del gradiente
  *  y los dos adentro del polígono 221: la cúpula al sur de Putussibau y el
@@ -303,6 +336,13 @@ const UICN_SUNDARBANS = { label: 'Hussain y Acharya (eds.) — Mangroves of the 
  *  historia del riego desde el siglo XI. */
 const FAO_MYANMAR_AGUA = { label: 'FAO 2012 — Irrigation in Southern and Eastern Asia in figures, AQUASTAT Water Report 37, capítulo de Myanmar', url: 'https://www.fao.org/fileadmin/user_upload/faowater/docs/WR_37_web.pdf' };
 const FAO_MYANMAR_SUELOS = { label: 'FAO — Improving plant nutrient management for better farmer livelihoods (tabla nacional de tipos de suelo de Myanmar y cultivos adecuados)', url: 'https://www.fao.org/4/ag120e/ag120e15.htm' };
+/** Anuario estadístico de la provincia de Binh Phuoc, capítulo agrícola, con
+ *  superficie sembrada de 2020 (preliminar) en hectáreas. La provincia cae
+ *  entera adentro del ECO_ID 299, y es la única de las dieciséis de Indochina
+ *  para la que se consiguió la tabla completa de cultivos. Trae también caucho
+ *  (246.659 ha), cajú (139.868), pimienta (15.890) y durián (2.827), que son lo
+ *  que más ocupa y no están en `lib/especies.ts`. */
+const NGTK_BINH_PHUOC = { label: 'Oficina de Estadística de Binh Phuoc — Anuario estadístico 2020, capítulo 9: agricultura (superficie sembrada por cultivo)', url: 'https://new.dongnai.gov.vn/uploads/binhphuoc/ctk/2021_08/ngtk/9.nong-nghiep.pdf' };
 
 /** Agencia de aguas subterráneas de Maharashtra, ficha del distrito de Dhule,
  *  que está adentro del polígono 315: de acá salen el reparto de basalto, los
@@ -1791,7 +1831,13 @@ export const BIOMAS_REGIONALES_INDOMALAYA: Record<string, BiomaFicha> = {
       'Shorea guiso',
       'Lagerstroemia calyculata',
     ],
-    fuentes: [wwf('im0210', 'Southeastern Indochina dry evergreen forests'), RESOLVE],
+    // Lista de una sola provincia del lado vietnamita, Binh Phuoc, que cae entera
+    // adentro del polígono; en orden de superficie sembrada 2020: café 14.616 ha,
+    // arroz 11.276, yuca 5.920, maíz 3.198 y batata 482. Lo que más ocupa ahí
+    // —caucho, cajú, pimienta— no está en el catálogo y por eso no figura.
+    // Camboya, Laos y Tailandia no se relevaron.
+    cultivos: ['cafe', 'arroz', 'yuca', 'maiz_tropical', 'batata'],
+    fuentes: [wwf('im0210', 'Southeastern Indochina dry evergreen forests'), NGTK_BINH_PHUOC, RESOLVE],
   },
 
   // VN · ECO_ID 300 · bioma 2 · confianza media
@@ -1854,5 +1900,936 @@ export const BIOMAS_REGIONALES_INDOMALAYA: Record<string, BiomaFicha> = {
       'Excoecaria agallocha',
     ],
     fuentes: [wwf('im1404', 'Myanmar Coast mangroves'), RESOLVE],
+  },
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // El resto de Indomalaya — las 44 del 15/12/2026, también por cobertura
+  // ─────────────────────────────────────────────────────────────────────────
+  // Con éstas, las 105 ECO_ID de Indomalaya tienen ficha. Ninguna propone
+  // modificador de aptitud, por la misma razón que las 18 de Indochina: ver el
+  // encabezado y `DE_COBERTURA` en `tests/unit/contexto/aptitudIndomalaya.test.ts`.
+
+  // IN/MM · ECO_ID 218 · bioma 1 · confianza media
+  andaman_selvas: {
+    id: 'andaman_selvas',
+    nombre: 'Selvas de las islas Andamán',
+    emoji: '🏝️',
+    color: '#2E6B5A',
+    resumen: 'Selvas de las 204 islas Andamán, en el golfo de Bengala: casi todas de la India, con unas pocas islas chicas del norte —Table, Great Coco y Little Coco— que son de Myanmar. Son 2.200 millas cuadradas, unos 5.700 km², en estado vulnerable. Clima cálido y tropical, de 22 a 30 °C, con 3.000 a 3.800 mm al año que traen dos monzones: el del suroeste de mayo a septiembre y el del noreste de octubre a diciembre. El punto más alto es el Saddle Peak, con 720 m. La presión principal es la inmigración desde el continente, que trae tala, avance agrícola y caza.',
+    vegetacion: 'Cuatro formaciones: costera, manglar, siempreverde y caducifolia del interior. El manglar ocupa cerca del 15 % de la superficie de tierra, con Rizoforáceas de 6 a 24 m. La siempreverde llega a 40 a 60 m, con Dipterocarpus griffithii, D. turbinatus, Sideroxylon longipetiolatum, Hopea odorata, Endospermum malaccense y Planchonia andamanica. La caducifolia —sobre todo en las islas North, Middle y Baratang y parte de South Andaman— llega a 40 a 50 m, con Terminalia procera, T. bialata, T. manii, Canarium euphyllum, Parishia insignis, Diploknema butyracea, Albizia lebbek, Tetrameles nudiflora y Pterocymbium tinctorium.',
+    fauna: 'Cinco mamíferos endémicos, los cinco amenazados: las musarañas Crocidura hispida, C. andamanensis y C. jenkinsi, el murciélago Rhinolophus cognatus y la rata Rattus stoicus. Ocho aves endémicas estrictas, entre ellas el águila culebrera de Andamán (Spilornis elgini), el rascón de Andamán (Rallina canningi), el carpintero de Andamán (Dryocopus hodgei) y el cálao de Narcondam (Aceros narcondami), que vive sólo en esa isla. 45 reptiles, 13 endémicos, y 12 anfibios, 7 endémicos. El chital (Axis axis), el caracol gigante africano (Achatina fulica) y el elefante asiático (Elephas maximus) son introducidos.',
+    suelos: 'Las islas son el arco que va del Arakan Yoma a las Mentawai, levantado por la subducción de la placa indoaustraliana. En las partes altas hay serpentina y gabro; abajo, sedimentos del Eoceno —arenisca, lutita y limolita— con intrusiones ultrabásicas. La ficha de WWF dice que el bosque siempreverde crece sobre franco arcilloso con poco humus, encima de areniscas micáceas, y eso es lo que hay que esperar en el predio: un suelo que se sostiene por la cubierta y no por su reserva. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma; sobre serpentina, además, el níquel y el magnesio altos son una limitante aparte que conviene medir.',
+    saberes: [],
+    especies: [
+      'Dipterocarpus griffithii',
+      'Planchonia andamanica',
+      'Terminalia procera',
+      'Pterocymbium tinctorium',
+      'Tetrameles nudiflora',
+    ],
+    fuentes: [wwf('im0101', 'Andaman Islands rain forests'), RESOLVE],
+  },
+
+  // ID/MY/BN · ECO_ID 219 · bioma 1 · confianza media
+  borneo_tierras_bajas: {
+    id: 'borneo_tierras_bajas',
+    nombre: 'Selvas de tierras bajas de Borneo',
+    emoji: '🌳',
+    color: '#1F5C3A',
+    resumen: 'Las selvas de dipterocarpáceas de las tierras bajas de Borneo —Kalimantan, Sabah, Sarawak y Brunéi— por debajo de la cota de 1.000 m, que es donde WWF corta para separar la ecorregión montana: 165.100 millas cuadradas, unos 427.600 km², en estado vulnerable. Clima tropical húmedo sin estación seca: más de 200 mm todos los meses y una temperatura que casi no varía más de 10 °C. En los últimos diez años de la ficha la selva se convirtió a palma aceitera o se taló a un ritmo sin precedentes, y en los incendios de 1997-1998 ardieron más de 23.750 km² sólo en Kalimantan. Las reservas cubren casi el 12 % de la región.',
+    vegetacion: 'Selva tropical de tierras bajas con dosel de 24 a 36 m y emergentes de hasta 65 m. Las dipterocarpáceas mandan: Dipterocarpus, Dryobalanops y Shorea son emergentes, y Hopea y Vatica forman el dosel principal. Está el ulin o madera de hierro de Borneo (Eusideroxylon zwageri), el durián de monte (Durio testudinarum) y Rafflesia arnoldii, la flor más grande del mundo, de hasta un metro. En las colinas de Labi hay dos palmas endémicas, Livistona exigua y Pinanga yassinii, sobre podzoles y arenas amarillas.',
+    fauna: 'Orangután de Borneo (Pongo pygmaeus), gibón de Borneo (Hylobates muelleri), mono narigudo (Nasalis larvatus), pantera nebulosa (Neofelis nebulosa), oso malayo (Helarctos malayanus), nutria civeta (Cynogale bennettii), elefante asiático (Elephas maximus), rinoceronte de Sumatra (Dicerorhinus sumatrensis), banteng (Bos javanicus), sambar (Cervus unicolor), pangolín (Manis javanica) y el zorro volador grande (Pteropus vampyrus). Dos aves endémicas, el tordo de ceja negra (Malacocincla perspicillata) y el shama de corona blanca (Copsychus stricklandii), y cálaos como Rhinoplax vigil y Buceros rhinoceros. El lagarto sin orejas (Lanthonotus borneensis) es de acá.',
+    suelos: 'La ficha de WWF da la geología —calizas, rocas volcánicas, complejos de esquisto y gneis y rocas sedimentarias— y los suelos: sobre todo ultisoles e inceptisoles, que describe como viejos e infértiles. Hay calizas extensas, como la península de Sangkulirang y las colinas calcáreas de Sarawak, y en Labi podzoles y arenas amarillas. Es el mismo argumento por el que el bioma húmedo penaliza la huerta: la fertilidad está en la biomasa y no en el suelo, y se va con el desmonte. La turba no es de esta ecorregión, es de la de bosques de turbera, pero los bordes de los polígonos se tocan. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Eusideroxylon zwageri',
+      'Durio testudinarum',
+      'Dryobalanops spp.',
+      'Shorea spp.',
+      'Livistona exigua',
+    ],
+    fuentes: [wwf('im0102', 'Borneo lowland rain forests'), RESOLVE],
+  },
+
+  // MY/ID/BN · ECO_ID 220 · bioma 1 · confianza media
+  borneo_montano: {
+    id: 'borneo_montano',
+    nombre: 'Selvas montanas de Borneo',
+    emoji: '⛰️',
+    color: '#3E6E58',
+    resumen: 'La parte central de Borneo por encima de la cota de 1.000 m, en Malasia, Indonesia y Brunéi: 44.600 millas cuadradas, unos 115.500 km², y una de las pocas que WWF clasifica como relativamente estable e intacta, con cerca del 8 % desmontado o convertido. Llueve más que en las tierras bajas y parte del bosque recibe además agua de las nubes; la temperatura baja unos 5 °C cada 1.000 m. Las áreas protegidas cubren cerca del 25 %, con Kayan Mentarang como la más grande. Más de 250 especies de aves.',
+    vegetacion: 'La selva montana baja arranca hacia los 1.000 a 1.200 m; arriba de 1.500 m pasa a un cinturón de ericáceas y a pradera alpina en las cumbres más altas. El dosel es de 10 a 20 m, con árboles delgados de hoja chica y casi sin contrafuertes. Familias: Araucariáceas, Fagáceas —Quercus, Lithocarpus, Castanopsis—, Lauráceas, Mirtáceas, Podocarpáceas, Teáceas, Ericáceas con rododendros vireya y Clethráceas. Plantas jarro (Nepenthes) y Monophyllea. La ficha no da binomiales de plantas, sólo géneros. Hay además bosque montano sobre caliza, como el del Gunung Api.',
+    fauna: 'Orangután (Pongo pygmaeus) y rinoceronte de Sumatra (Dicerorhinus sumatrensis). Mamíferos endémicos o casi: la civeta de Hose (Diplogale hosei) y las ardillas Callosciurus baluensis, C. orestes y Sundasciurus brookei. Veintitrés aves endémicas o casi, dos estrictas de esta ecorregión —el pico ancho de Hose (Calyptomena hosii) y la oropéndola negra (Oriolus hosii)—, más el águila culebrera de Kinabalu (Spilornis kinabaluensis), el pico ancho de Whitehead (Calyptomena whiteheadi) y Chlamydochaera jefferyi.',
+    suelos: 'Rocas volcánicas viejas y melange —fragmentos de roca en matriz de arcilla— de origen continental, con inceptisoles y ultisoles que, dice la ficha de WWF, se vuelven más ácidos y pobres en nutrientes a medida que sube la altura. Eso es lo que hay que esperar en el predio: el gradiente va en contra, y la pendiente se suma. Hay también caliza montana. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Lithocarpus spp.',
+      'Castanopsis spp.',
+      'Quercus spp.',
+      'Nepenthes spp.',
+      'Rhododendron sect. Vireya',
+    ],
+    fuentes: [wwf('im0103', 'Borneo montane rain forests'), RESOLVE],
+  },
+
+  // AU (CX/CC) · ECO_ID 227 · bioma 1 · confianza media
+  christmas_cocos: {
+    id: 'christmas_cocos',
+    nombre: 'Bosques tropicales de las islas Christmas y Cocos',
+    emoji: '🦀',
+    color: '#3A7A5E',
+    resumen: 'Dos grupos de islas del océano Índico al suroeste de Java: Christmas, a 360 km al sur de Yakarta, con 137 km², y Cocos o Keeling, a 1.000 km al suroeste de Java occidental, atolones de coral; en total 50 millas cuadradas, unos 130 km², en estado crítico. En Christmas llueven más de 2.000 mm, sobre todo con el monzón del noroeste de diciembre a abril; en Cocos, más de 2.100 mm, de enero a septiembre, que es también la temporada de ciclones. El parque nacional cubre el 63 % de Christmas. La amenaza principal ahí es la minería de fosfato; en North Keeling, la caza furtiva de aves marinas.',
+    vegetacion: 'En Christmas, selva de dosel de 30 a 40 m con emergentes de 50: Planchonella nitida, Syzygium nervosum, Tristiropsis acutangula, Inocarpus fagifer y Hernandia ovigera, con la palma endémica Arenga listeri y el pandano endémico Pandanus elatus abajo. En North Keeling, bosque de Pisonia grandis de hasta 25 m en lo reparado; en lo expuesto, bosque de playa con cocotero (Cocos nucifera), Calophyllum inophyllum, Cordia subcordata y una subespecie endémica de Pandanus tectorius, y matorral de Scaevola taccada e Hibiscus tiliaceus.',
+    fauna: 'Lo más llamativo del bosque son los cangrejos rojos de Christmas (Gecarcoidea natalis), unos cien millones. Endémicos de Christmas: el halcón búho (Ninox natalis), uno de los búhos más raros del mundo, la fragata de Christmas (Fregata andrewsi), el piquero de Abbott (Papasula abbotti), en peligro, y la paloma imperial (Ducula whartoni). La rata endémica Rattus macleari se extinguió hacia 1900 por hibridación con la rata negra introducida. El cangrejo de los cocoteros (Birgus latro) está en los dos grupos.',
+    suelos: 'Christmas es la cumbre de un volcán que sube 5.000 m desde el fondo del mar, tapada por una costra gruesa de caliza coralina porosa y suelo rico en fosfato; el basalto aflora en pocos puntos, y ahí es donde se junta el agua. La meseta interior está a 250-300 m. Cocos es coral de medio a un kilómetro de espesor sobre un monte submarino volcánico, con suelos de coral, guano y piedra pómez traída por el mar, y el punto más alto es una duna de 9 m. Que el fosfato sea justamente lo que se mina dice dónde está la tensión. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Planchonella nitida',
+      'Arenga listeri',
+      'Pandanus elatus',
+      'Pisonia grandis',
+      'Inocarpus fagifer',
+    ],
+    fuentes: [wwf('im0110', 'Christmas and Cocos Islands tropical forests'), RESOLVE],
+  },
+
+  // IN · ECO_ID 228 · bioma 1 · confianza media
+  decan_este_humedo: {
+    id: 'decan_este_humedo',
+    nombre: 'Bosques húmedos caducifolios del Decán oriental',
+    emoji: '🍂',
+    color: '#5C7A3A',
+    resumen: 'Las colinas bajas del norte de los Ghats orientales en Andhra Pradesh y el este de la cordillera de Satpura en Madhya Pradesh, con tramos en Bihar y Odisha: 131.700 millas cuadradas, unos 341.100 km², en estado crítico. WWF la publica con el nombre viejo de «Eastern Highlands»; RESOLVE la llama del Decán oriental y es el mismo polígono. Llueven unos 1.000 mm con el monzón del golfo de Bengala, cuatro veces lo de las zonas secas del oeste, y las colinas pasan los 1.300 m. Cerca de tres cuartos del bosque natural se desmontó; quedan unos 84.000 km² intactos, un cuarto del área, en bloques de más de 5.000 km². Hay 31 áreas protegidas, con Kanha y Simlipal entre las grandes.',
+    vegetacion: 'Gaussen y colaboradores (1969) describieron cuatro series: Shorea-Terminalia-Adina, Shorea-Syzygium operculatum-Toona, Shorea-Buchanania-Cleistanthus y Terminalia-Anogeissus-Cleistanthus. Dominan el sal (Shorea robusta), el jambolán (Syzygium cumini), el bambú macho (Dendrocalamus strictus), Terminalia tomentosa, Anogeissus latifolia, Pterocarpus marsupium, el mahua (Madhuca indica) y Lagerstroemia parviflora, con Phoenix acaulis y Themeda quadrivalvis abajo. Hay elementos del Himalaya y de los Ghats occidentales —Gnetum ula, Calamus rotang—, y dos endémicas, Leucas mukerjiana y Phlebophyllum jeyporensis.',
+    fauna: 'Tigre (Panthera tigris), lobo (Canis lupus), gaur (Bos gaurus), oso bezudo (Melursus ursinus), cuón (Cuon alpinus), antílope de cuatro cuernos (Tetracerus quadricornis), antílope negro (Antilope cervicapra) y chinkara (Gazella bennettii). El búfalo de agua salvaje (Bubalus arnee) quizás sobreviva en Bastar; el elefante asiático se extinguió acá. 313 aves, entre ellas el bengalí verde (Amandava formosa) y el pigargo de Pallas (Haliaeetus leucoryphus). El único mamífero endémico es el murciélago Hipposideros durgadasi; la ecorregión no es rica en endemismos.',
+    suelos: 'De origen gondwánico y edad cretácica, los bosques crecen sobre sustratos lateríticos y de roca cristalina a lo largo de las colinas, y la ficha de WWF no dice más del suelo. Laterita quiere decir un horizonte endurecido de hierro y aluminio que, una vez expuesto y seco, no se ablanda, así que conviene ubicarlo en el perfil antes de diseñar. La presión documentada es de manejo y es fuerte: canteras, minas de carbón, desmonte para agricultura, represas y la roza podu en el norte de Andhra Pradesh. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Shorea robusta',
+      'Madhuca indica',
+      'Pterocarpus marsupium',
+      'Dendrocalamus strictus',
+      'Syzygium cumini',
+    ],
+    fuentes: [wwf('im0111', 'Eastern Highlands moist deciduous forests'), RESOLVE],
+  },
+
+  // CN · ECO_ID 232 · bioma 1 · confianza media
+  hainan_monzonico: {
+    id: 'hainan_monzonico',
+    nombre: 'Selvas monzónicas de la isla de Hainan',
+    emoji: '🌴',
+    color: '#4B7A3E',
+    resumen: 'La isla de Hainan, en el mar de la China Meridional, frente a la península de Leizhou: 6.000 millas cuadradas, unos 15.500 km², en estado crítico. Clima tropical monzónico: unos 2.000 mm en la costa este y cerca de 1.000 en la oeste, lluvia de verano con aire ecuatorial y un invierno claro, fresco y seco en el que las masas de aire del continente pueden bajar la temperatura de los 3 °C. Pegan tifones. La cubierta de bosque bajó de cerca del 25 % en 1949 al 7,2 % en 1981, y caucho, palma aceitera y café ocupan buena parte de la isla. Las reservas son muchas y chicas, degradadas y sin conexión entre sí.',
+    vegetacion: 'En las montañas en domo del interior, entre 500 y 1.000 m, el bosque monzónico es caducifolio por sequía: los árboles pierden la hoja antes del monzón y el sotobosque es de pastos, con Kleinhovia hospita, Spondias pinnata y Tilia hainanensis, y una sabana de Albizia procera en lo más seco. En las laderas sombreadas, siempreverdes como Diospyros potingensis y Meyna hainanensis. De 1.000 a 1.600 m, bosque montano de Castanopsis, Lithocarpus, Lauráceas y Schima, y arriba bosque de niebla. Hay coníferas amenazadas: Dacrydium pierrei, Cephalotaxus hainanensis, Keteleeria evelyniana, Pinus fenzeliana y P. latteri.',
+    fauna: 'El gimnuro de Hainan (Neohylomys hainanensis), endémico y en peligro, la ardilla voladora de Hainan (Hylopetes electilis), endémica, la subespecie de ciervo de Eld de la isla (Cervus eldi hainanus), el gibón negro (Hylobates concolor), el oso negro asiático (Ursus thibetanus) y el topo de Hainan (Talpa insularis). Aves endémicas: el mosquitero de Hainan (Phylloscopus hainanus) y la perdiz de Hainan (Arborophila ardens), en peligro por la caza. Hay unas 46 subespecies de aves endémicas de la isla.',
+    suelos: 'La ficha de WWF da poco del sustrato: Hainan es isla sólo desde el Cuaternario y su interior son montañas en domo. Lo que sí dice importa para el predio. Las laderas sombreadas tienen suelos más retentivos y por eso ahí hay siempreverdes; y el fuego, frecuente y discutido entre natural y humano, se lleva los nutrientes de la superficie e impide que se forme una capa de humus, lo que mantiene al bosque caducifolio. Es decir que la quema repetida, también la de la roza, degrada justo la capa que sostiene la fertilidad. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Dacrydium pierrei',
+      'Spondias pinnata',
+      'Kleinhovia hospita',
+      'Tilia hainanensis',
+      'Keteleeria evelyniana',
+    ],
+    fuentes: [wwf('im0169', 'Hainan Island monsoon rain forests'), RESOLVE],
+  },
+
+  // IN/NP/BT · ECO_ID 233 · bioma 1 · confianza media
+  himalaya_subtropical_latifoliado: {
+    id: 'himalaya_subtropical_latifoliado',
+    nombre: 'Bosques subtropicales latifoliados del Himalaya',
+    emoji: '🏔️',
+    color: '#4E7350',
+    resumen: 'Una franja angosta de este a oeste sobre los Siwalik, la cordillera exterior del Himalaya, que se ensancha en las colinas medias del centro de Nepal y sigue por Darjeeling hasta Bután y por Uttar Pradesh: 14.700 millas cuadradas, unos 38.100 km², en estado crítico. Está entre 500 y 1.000 m. La lluvia puede llegar a 2.000 mm y baja de este a oeste, porque el monzón del golfo de Bengala descarga sobre todo en el Himalaya oriental. Más del 70 % del bosque natural se desmontó o degradó. Las áreas protegidas suman 2.710 km², cerca del 7 %, con Chitwan, Bardia, Parsa y Manas.',
+    vegetacion: 'Muchos tipos de bosque en poco ancho: matorral de Dodonaea, bosque seco siempreverde de olivo silvestre (Olea cuspidata), bosques secos y húmedos mixtos caducifolios, sal seco de los Siwalik, selva de colina húmeda y bosque semisiempreverde y siempreverde del norte. Llegan a 30 m y a 50 en los mejores sitios. Sal (Shorea robusta), Terminalia tomentosa, Anogeissus latifolia, Mallotus philippinensis, Bauhinia variegata, Schima wallichii, Castanopsis indica, Terminalia bellerica, Engelhardtia spicata y el aliso de Nepal (Alnus nepalensis), con Cycas pectinata, el helecho arborescente Cyathea spinulosa, Rauvolfia serpentina y la palmera Phoenix sylvestris.',
+    fauna: '97 mamíferos, con un endémico compartido con el Himalaya oriental: el langur dorado (Trachypithecus geei). Tigre (Panthera tigris), elefante asiático (Elephas maximus), nutria lisa (Lutrogale perspicillata), pantera nebulosa (Pardofelis nebulosa), gaur (Bos gaurus) y serau (Capricornis sumatraensis). Más de 340 aves, entre ellas la perdiz de pecho castaño (Arborophila mandellii), el pato de alas blancas (Asarcornis scutulata), amenazado, y cinco especies de cálaos.',
+    suelos: 'Los Siwalik son aluvión depositado por los ríos que bajan de una cordillera joven, levantada por el choque de la placa india con Eurasia hace unos 50 millones de años. La ficha de WWF marca dos suelos y la diferencia es la que hay que mirar en el predio: en los valles, suelos aluviales ricos, que es justamente donde se concentra el cultivo; en los bosques de colina por encima de 1.000 m, suelos someros y propensos a la erosión. Las presiones son de manejo: leña, pastoreo intensivo que se come el sotobosque y los renuevos, y la quema anual de los pastores. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Shorea robusta',
+      'Schima wallichii',
+      'Alnus nepalensis',
+      'Engelhardtia spicata',
+      'Olea cuspidata',
+    ],
+    fuentes: [wwf('im0115', 'Himalayan subtropical broadleaf forests'), RESOLVE],
+  },
+
+  // CN · ECO_ID 236 · bioma 1 · confianza media
+  jiangnan_siempreverde: {
+    id: 'jiangnan_siempreverde',
+    nombre: 'Bosques siempreverdes subtropicales de Jiangnan',
+    emoji: '🍃',
+    color: '#3F7048',
+    resumen: 'El país de colinas al sur de la cuenca baja del Yangtsé y al norte de las planicies costeras tropicales del sureste de China, de la costa hasta las mesetas de Guizhou y Yunnan, con el suroeste de Guangxi: 256.200 millas cuadradas, unos 663.500 km², en estado crítico. Los ríos drenan al norte, al Yangtsé, o al sur, al río de las Perlas. Clima templado con lluvia de monzón: el verano es la estación lluviosa, la primavera es calurosa y la influencia de la China central trae más lluvia de invierno que en el suroeste. Pegan tifones a fines del verano y en otoño. La ficha de WWF no da montos de lluvia ni nombra áreas protegidas.',
+    vegetacion: 'Bosque siempreverde latifoliado de Castanopsis, Quercus, Cyclobalanopsis, Schima, Fagus, Phoebe, Persea y Cinnamomum. Sobre caliza, por debajo de 1.000 m, otra comunidad adaptada a la sequía estacional: Cyclobalanopsis glauca, Cinnamomum calcarea, el olmo chino (Ulmus parvifolia), Bridelia fordii, Celtis, Cornus fordii y Sapium rotundifolium. En el suroeste de Guangxi entran dipterocarpáceas, con la endémica Parashorea chinensis y Hopea chinensis. Hay también Camellia chrysantha, la conífera relicta Cathaya argyrophylla, el tulipanero chino (Liriodendron chinense), el pino de Masson (Pinus massoniana) y el abeto chino (Cunninghamia lanceolata).',
+    fauna: 'El langur de cabeza blanca (Trachypithecus leucocephalus) y el langur de François (Trachypithecus francoisi), monos de la caliza; el serau (Capricornis sumatraensis) y el pangolín chino (Manis pentadactyla). Aves: el tragopán de Cabot (Tragopan caboti), la cigüeña negra (Ciconia nigra) y la oropéndola carmesí (Oriolus traillii). La salamandra gigante china (Andrias davidianus) y, en la costa, la tortuga verde (Chelonia mydas).',
+    suelos: 'La geología es un mosaico que la ficha de WWF describe bien: granito intruido en mesetas extensas de caliza paleozoica, con lutita y arenisca intercaladas. La sierra granítica de Nanling llega a 500-1.500 m, y la caliza forma karst de agujas y cerros en pan de azúcar. Lo que importa en el predio es la diferencia que la propia ficha marca: los suelos de silicato —sobre granito y arenisca— retienen mejor el agua que la caliza porosa, y por eso crecen plantas distintas en cada roca. En karst el agua se va para abajo y el suelo es delgado y discontinuo. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Cyclobalanopsis glauca',
+      'Camellia chrysantha',
+      'Parashorea chinensis',
+      'Liriodendron chinense',
+      'Cunninghamia lanceolata',
+    ],
+    fuentes: [wwf('im0118', 'Jian Nan subtropical evergreen forests'), RESOLVE],
+  },
+
+  // IN · ECO_ID 242 · bioma 1 · confianza media
+  costa_malabar_humedo: {
+    id: 'costa_malabar_humedo',
+    nombre: 'Bosques húmedos de la costa de Malabar',
+    emoji: '🥥',
+    color: '#4E7A44',
+    resumen: 'Una franja sobre la costa de Malabar, en Kerala, Karnataka y Maharashtra, entre el océano Índico y la cota de 250 m de los Ghats occidentales: 13.700 millas cuadradas, unos 35.500 km², en estado crítico. Llueven más de 2.500 mm con el monzón del suroeste. Es de las más transformadas de la India: el bosque se convirtió a teca, cocotero, areca, arroz, caucho y palo de rosa, y lo que queda está entre asentamientos, fuego para agricultura y pastoreo y represas. Las áreas protegidas son apenas 300 km² en tres áreas chicas, menos del 1 %.',
+    vegetacion: 'Era selva tropical siempreverde y hoy es semisiempreverde o semicaducifolia. Las plantaciones de teca (Tectona grandis) son comunes y la ficha de WWF las toma como señal de sucesión secundaria o de plantación. Especies características: Tetrameles nudiflora, el palo de rosa indio (Dalbergia latifolia), Terminalia bellerica y mangos silvestres (Mangifera).',
+    fauna: 'El tigre, el elefante asiático, el cuón, el oso bezudo y el gaur vivieron en estos bosques o están amenazados. El único endémico estricto es la rata Rattus ranjiniae. Casi endémicos: la musaraña Suncus dayi, el langur de los Nilgiri (Semnopithecus johnii), la civeta de Malabar (Viverra civettina), la civeta de las palmeras de Jerdon (Paradoxurus jerdoni) y la ardilla voladora Petinomys fuscocapillus, además del loris esbelto (Loris tardigradus), la ardilla gigante gris (Ratufa macroura) y el cálao gris de Malabar (Ocyceros griseus).',
+    suelos: 'La ficha de WWF da sólo la geología gruesa —el origen gondwánico de la placa del Decán y el levantamiento que formó los Ghats occidentales— y no describe sustrato ni suelos. Lo que sí documenta es la presión de manejo, que en esta franja es lo que hay que mirar: pastoreo y pisoteo, sobreexplotación de los árboles forrajeros y fuego para habilitar tierra. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Tetrameles nudiflora',
+      'Dalbergia latifolia',
+      'Terminalia bellerica',
+      'Tectona grandis',
+      'Mangifera spp.',
+    ],
+    fuentes: [wwf('im0124', 'Malabar Coast moist forests'), RESOLVE],
+  },
+
+  // MV/IN/IO · ECO_ID 243 · bioma 1 · confianza media
+  maldivas_laquedivas_chagos: {
+    id: 'maldivas_laquedivas_chagos',
+    nombre: 'Bosques húmedos de Maldivas, Laquedivas y Chagos',
+    emoji: '🏝️',
+    color: '#5A8A6A',
+    resumen: 'Atolones del océano Índico: Laquedivas, territorio de la India; Maldivas, país; y Chagos, del Territorio Británico del Océano Índico, reclamado por Seychelles. Son 100 millas cuadradas, unos 260 km², en estado crítico, y las islas más altas no pasan los 5 m sobre el mar. Llueven unos 1.600 mm en las Laquedivas y más de 3.800 en el sur de Maldivas, con estación seca de diciembre a marzo bajo el monzón del noreste y lluvias de abril a octubre con el del suroeste. Las amenazas son turismo, minería de coral, contaminación, agotamiento del agua dulce y el ascenso del mar. Sólo algunas islas de Chagos son reserva estricta.',
+    vegetacion: 'La cobertura natural era selva tropical, y queda muy poco sin tocar. El manglar nativo Bruguiera parviflora sobrevive en Minicoy. Lo demás es vegetación de playa y de isla baja —Scaevola, Argusia, Ficus, Morinda, Terminalia, Casuarina y ciperáceas— y cultivos: cocotero (Cocos nucifera), mango (Mangifera indica) y zapote (Pouteria sapota).',
+    fauna: 'Dos murciélagos frugívoros, Pteropus giganteus ariel y Pteropus hypomelanus maris, descritos como endémicos y sacrificados porque se los considera plaga de los cultivos. La garcita de Maldivas (Ardeola grayii phillipsi), subespecie endémica, y dos mariposas endémicas, Hypolimnas bolina euphorioides y Junonia villida chagoensis. Aves marinas como el charrán blanco (Gygis alba), la fragata chica (Fregata ariel) y el piquero de patas rojas (Sula sula). Es sitio importante de anidación de la tortuga verde (Chelonia mydas), en peligro.',
+    suelos: 'Todo el archipiélago son atolones bajos, estructuras coralinas e islas de arena, sin roca antigua. El coral expuesto se erosiona a una arena blanca que la ficha de WWF describe como somera, alcalina, pobre en nutrientes y de baja retención de agua, y el agua dulce está a 1-3 m de profundidad como lente sobre el agua de mar. Eso es lo que define el manejo: bombear de más o fertilizar de más estropea la lente, y la ficha nombra las dos cosas como amenaza. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Bruguiera parviflora',
+      'Cocos nucifera',
+      'Scaevola spp.',
+      'Morinda spp.',
+      'Terminalia spp.',
+    ],
+    fuentes: [wwf('im0125', 'Maldives-Lakshadweep-Chagos Archipelago tropical moist forests'), RESOLVE],
+  },
+
+  // IN · ECO_ID 244 · bioma 1 · confianza media
+  meghalaya_subtropical: {
+    id: 'meghalaya_subtropical',
+    nombre: 'Bosques subtropicales de Meghalaya',
+    emoji: '🌧️',
+    color: '#356B4C',
+    resumen: 'Las colinas de Meghalaya y parte de Assam, en el noreste de la India: 16.100 millas cuadradas, unos 41.700 km², en estado vulnerable. Partes de la ecorregión reciben más de 11 m de lluvia al año, entre las más lluviosas del mundo; el bosque semisiempreverde llega hasta 1.200 m con 1.500 a 2.000 mm, el caducifolio aparece donde llueve menos de 1.500, y las colinas pasan los 1.800 m. Las amenazas son el desmonte, sobre todo por agricultura itinerante, la caza de tigre y elefante, y la minería de carbón y caliza sobre las rutas de migración de los elefantes. Siete áreas protegidas suman 154 km², menos del 1 %.',
+    vegetacion: 'Siempreverde y semisiempreverde con Bischofia javanica, el árbol de hierro de Ceilán (Mesua ferrea), Castanopsis indica, Dillenia indica y Lithocarpus fenestratus. En lo caducifolio, sal (Shorea robusta), teca (Tectona grandis) y Terminalia myriocarpa. En la meseta de Shillong, pino khasi (Pinus kesiya). El bambú Dendrocalamus hamiltonii es común en el bosque maduro, y la planta jarro Nepenthes khasiana es endémica de las colinas Khasi.',
+    fauna: 'Más de 110 mamíferos, ninguno endémico: tigre (Panthera tigris), pantera nebulosa (Pardofelis nebulosa), elefante asiático (Elephas maximus), cuón (Cuon alpinus), oso malayo (Helarctos malayanus), oso bezudo (Melursus ursinus) y gibón hoolock (Hoolock hoolock). Más de 450 aves, con cinco casi endémicas: la codorniz de Manipur (Perdicula manipurensis), el turdino de pantano (Pellorneum palustre), el charlatán de Austen (Garrulax austeni), Spelaeornis longicaudatus y Sphenocichla humei.',
+    suelos: 'Las colinas fueron geológicamente parte de la meseta del Decán y tienen origen gondwánico. La ficha de WWF lo dice en una frase que alcanza: el sustrato dominante es un acrisol pobre en nutrientes. Con 11 m de lluvia en los sectores más húmedos, eso es lavado puro: la base que queda está en la materia orgánica, y la roza con barbecho corto la agota. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma, que va en la misma dirección que lo que la fuente dice del acrisol.',
+    saberes: [],
+    especies: [
+      'Mesua ferrea',
+      'Dillenia indica',
+      'Pinus kesiya',
+      'Dendrocalamus hamiltonii',
+      'Nepenthes khasiana',
+    ],
+    fuentes: [wwf('im0126', 'Meghalaya subtropical forests'), RESOLVE],
+  },
+
+  // ID · ECO_ID 245 · bioma 1 · confianza media
+  mentawai_selvas: {
+    id: 'mentawai_selvas',
+    nombre: 'Selvas de las islas Mentawai',
+    emoji: '🐒',
+    color: '#2A6644',
+    resumen: 'Las islas Mentawai y la isla Enggano, frente a la costa oeste del centro de Sumatra, en Indonesia: 2.500 millas cuadradas, unos 6.500 km², en estado crítico. Clima tropical húmedo con unos 4.500 mm al año. Las Mentawai se separaron de Sumatra por las islas Batu hace más de medio millón de años, y ese aislamiento es la razón de que 17 de sus 44 mamíferos, el 39 %, sean endémicos. Las amenazas: colonos de Sumatra que alteraron el manejo tradicional, desmonte para cultivos comerciales y tala. Tres áreas protegidas cubren 1.090 km², el 18 %.',
+    vegetacion: 'Selva tropical de tierras bajas con árboles grandes de contrafuerte, dosel de 24 a 36 m y emergentes de más de 45: Dipterocarpus, Parashorea, Shorea, Dryobalanops, Koompassia, Sindora y Dialium. Poca vegetación de suelo y estrato herbáceo raro. La ficha de WWF no da binomiales de plantas, sólo géneros.',
+    fauna: 'Cuatro primates endémicos, los cuatro amenazados por la tala: el gibón de Kloss (Hylobates klossii), el macaco de Pagai (Macaca pagensis), el langur de Mentawai (Presbytis potenziani) y el mono de nariz chata (Simias concolor). Otros endémicos: la civeta Paradoxurus lignicolor, las ardillas Callosciurus melanogaster y Lariscus obscurus y la ardilla voladora Hylopetes sipora. En Enggano, el autillo de Enggano (Otus enganensis) y el anteojitos Zosterops salvadorii; el autillo de Mentawai (Otus mentawi) es de las Mentawai.',
+    suelos: 'La ficha de WWF cuenta la historia geológica —el empuje que levantó los montes Barisan de Sumatra y abrió un canal profundo al oeste, y la separación de las Mentawai por las islas Batu— y no describe sustrato ni suelos. Con 4.500 mm al año y selva sin estación seca, lo que corresponde es el argumento del bioma húmedo: la fertilidad está en la biomasa y el suelo desnudo se lava. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Dipterocarpus spp.',
+      'Shorea spp.',
+      'Koompassia spp.',
+      'Dryobalanops spp.',
+      'Sindora spp.',
+    ],
+    fuentes: [wwf('im0127', 'Mentawai Islands rain forests'), RESOLVE],
+  },
+
+  // MM/IN/BD · ECO_ID 249 · bioma 1 · confianza media
+  mizoram_manipur_kachin: {
+    id: 'mizoram_manipur_kachin',
+    nombre: 'Selvas de Mizoram, Manipur y Kachin',
+    emoji: '🎋',
+    color: '#3B6E46',
+    resumen: 'Selvas submontanas semisiempreverdes que van por el Arakan Yoma y las sierras Chin, las colinas de Chittagong en Bangladés, las colinas Mizo y Naga sobre la frontera entre Myanmar y la India, y el norte de Myanmar: 52.400 millas cuadradas, unos 135.700 km², en estado vulnerable. El borde de arriba sigue la cota de 1.000 m. Algunas zonas reciben más de 2.000 mm con el monzón del golfo de Bengala. La agricultura itinerante es la causa principal del desmonte, con tala ilegal, corte de leña y forraje, quema, sobrepastoreo y la demanda de fauna de los mercados chinos. Quince áreas protegidas cubren unos 3.700 km², el 3 %.',
+    vegetacion: 'Dipterocarpáceas —Dipterocarpus alatus, D. turbinatus, D. griffithii, Parashorea stellata, Hopea odorata, Shorea burmanica, Anisoptera scaphula— con Swintonia floribunda, Xylia xylocarpa, la gmelina (Gmelina arborea), Bombax ceiba, Albizia procera y Castanopsis. Abajo, bambúes: Cephalostachyum pergracile, Gigantochloa nigrociliata, Dendrocalamus hamiltonii y el muli (Melocanna baccifera), con Lagerstroemia speciosa.',
+    fauna: 'Panda rojo (Ailurus fulgens), elefante asiático (Elephas maximus), pantera nebulosa (Pardofelis nebulosa), gaur (Bos gaurus), goral (Naemorhedus goral), civeta grande de la India (Viverra zibetha), macaco de Assam (Macaca assamensis), langur de capucha (Trachypithecus pileatus), gibón hoolock (Hoolock hoolock), nutria lisa (Lutrogale perspicillata), tigre (Panthera tigris) y ciervo de Eld (Rucervus eldii). 580 aves, seis casi endémicas, entre ellas la codorniz de Manipur (Perdicula manipurensis) y el charlatán de Austen (Garrulax austeni).',
+    suelos: 'La cordillera se formó hace 40 a 50 millones de años, cuando el continente laurásico se plegó contra la placa del Decán que venía del sur, y la ficha de WWF no describe suelos ni sustrato. Lo que sí documenta es el mecanismo de pérdida, que es de manejo: la agricultura itinerante con quema y el sobrepastoreo dejan la ladera sin cubierta en un relieve quebrado y con más de 2.000 mm de lluvia. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Dipterocarpus turbinatus',
+      'Hopea odorata',
+      'Xylia xylocarpa',
+      'Gmelina arborea',
+      'Melocanna baccifera',
+    ],
+    fuentes: [wwf('im0131', 'Mizoram-Manipur-Kachin rain forests'), RESOLVE],
+  },
+
+  // IN · ECO_ID 252 · bioma 1 · confianza media
+  nicobar_selvas: {
+    id: 'nicobar_selvas',
+    nombre: 'Selvas de las islas Nicobar',
+    emoji: '🦜',
+    color: '#2F7055',
+    resumen: 'Veintidós islas del golfo de Bengala, de la India, a 150 km de las Andamán y 189 de Sumatra: 700 millas cuadradas, unos 1.800 km², en estado crítico. De 3.000 a 3.800 mm al año con temperaturas de 22 a 30 °C, bajo el monzón del suroeste de mayo a septiembre y el del noreste de octubre a diciembre; el punto más alto es el monte Thullier, con 670 m. La amenaza mayor es la conversión de hábitat: turismo, un puerto franco propuesto en Gran Nicobar, más presencia militar, caminos y cultivos comerciales de caucho y anacardo. Las áreas protegidas cubren cerca del 30 %.',
+    vegetacion: 'Pastizales de Imperata cylindrica, Saccharum spontaneum, Heteropogon contortus y Chrysopogon aciculatus. Bosque siempreverde con Calophyllum soulattri, Sideroxylon longipetiolatum, Garcinia xanthochymus, Pisonia excelsa, el mango silvestre Mangifera sylvatica, Artocarpus, Symplocos y la palma endémica Bentinckia nicobarica. Bosque caducifolio con Terminalia procera y T. bialata.',
+    fauna: '25 mamíferos nativos, cuatro endémicos estrictos: la musaraña Crocidura nicobarica, la tupaya de Nicobar (Tupaia nicobarica), el zorro volador Pteropus faunulus y la rata Rattus palmarum, además del macaco cangrejero de Nicobar (Macaca fascicularis umbrosus). 82 aves terrestres, nueve endémicas, entre ellas el águila culebrera de Nicobar (Spilornis minimus), el gavilán de Nicobar (Accipiter butleri), el megápodo de Nicobar (Megapodius nicobariensis) y la cotorra de Nicobar (Psittacula caniceps). 43 reptiles, 11 endémicos.',
+    suelos: 'Igual que en las Andamán: en las partes altas, serpentina y gabro; abajo, sedimentos del Eoceno —arenisca, lutita y limolita— con intrusiones ultrabásicas. La ficha de WWF agrega una diferencia: Gran Nicobar tiene sustratos terciarios más jóvenes, con suelos más parecidos a los de partes de Sumatra que a los de las otras islas. Sobre serpentina, el níquel y el magnesio altos son una limitante propia que conviene medir antes de plantar. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Calophyllum soulattri',
+      'Garcinia xanthochymus',
+      'Bentinckia nicobarica',
+      'Mangifera sylvatica',
+      'Terminalia procera',
+    ],
+    fuentes: [wwf('im0133', 'Nicobar Islands rain forests'), RESOLVE],
+  },
+
+  // IN · ECO_ID 261 · bioma 1 · confianza media
+  odisha_semisiempreverde: {
+    id: 'odisha_semisiempreverde',
+    nombre: 'Bosques semisiempreverdes de Odisha',
+    emoji: '🌺',
+    color: '#4A7646',
+    resumen: 'Colinas bajas del noreste del estado de Odisha, en la India, expuestas al monzón del suroeste que entra por el golfo de Bengala y por eso más húmedas que el resto de la península del Decán: 8.600 millas cuadradas, unos 22.300 km², en estado crítico. La ficha de WWF no da montos de lluvia ni alturas. Más del 95 % del hábitat se desmontó, por cultivo, asentamientos y pastoreo de ganado. Tres áreas protegidas cubren 1.102 km², el 5 %.',
+    vegetacion: 'Estrato alto de Artocarpus lakoocha, el champak (Magnolia champaca), Celtis tetrandra, Bridelia tomentosa, Dillenia pentagyna, el asoka (Saraca asoca) y mango (Mangifera indica). Segundo estrato de Aphanamixis polystachya, el árbol de hierro (Mesua ferrea), Phoebe lanceolata, Macaranga peltata y Litsea nitida. En las colinas lateríticas, otra comunidad: Xylia xylocarpa, Pterocarpus marsupium, Anogeissus latifolia, Terminalia tomentosa y Terminalia bellirica.',
+    fauna: 'Tigre (Panthera tigris), elefante asiático (Elephas maximus), gaur (Bos gaurus), cuón (Cuon alpinus), oso bezudo (Melursus ursinus) y antílope de cuatro cuernos (Tetracerus quadricornis). Aves: el sisón bengalí chico (Sypheotides indicus), amenazado, el anhinga oriental (Anhinga melanogaster), flamencos y el pigargo de vientre blanco (Haliaeetus leucogaster). La ficha de WWF dice que ningún mamífero ni ave es endémico de la ecorregión.',
+    suelos: 'De linaje gondwánico antiguo. En las colinas, la ficha de WWF da suelos lateríticos, que describe como el producto residual de la descomposición de la roca, y ahí cambia la vegetación: Xylia, Pterocarpus y Anogeissus en vez del bosque semisiempreverde. Eso es lo que hay que mirar en el predio, porque la laterita expuesta y seca se endurece y no se recupera. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Artocarpus lakoocha',
+      'Mesua ferrea',
+      'Dillenia pentagyna',
+      'Saraca asoca',
+      'Xylia xylocarpa',
+    ],
+    fuentes: [wwf('im0142', 'Orissa semi-evergreen forests'), RESOLVE],
+  },
+
+  // PH · ECO_ID 262 · bioma 1 · confianza media
+  palawan_selvas: {
+    id: 'palawan_selvas',
+    nombre: 'Selvas de Palawan',
+    emoji: '🦚',
+    color: '#2E6A4A',
+    resumen: 'Palawan, Balabac, la isla Ursula y el grupo Calamian, en Filipinas: 5.500 millas cuadradas, unos 14.200 km², en estado crítico. Clima tropical húmedo con estaciones que cambian dentro de la isla: el noroeste tiene seca de noviembre a mayo y lluvias de junio a octubre; el resto, una seca corta de uno a tres meses; la mitad este está en sombra de lluvia y se seca de norte a sur. El punto más alto es el monte Mantalingajan, con 2.085 m. Toda Palawan es reserva de cuenca de fauna y flora; en 1988 quedaban 7.410 km² de bosque, el 54 %, y la ficha registra que hacia 2000 la tala grande se había frenado.',
+    vegetacion: 'Selva siempreverde de dipterocarpáceas en las tierras bajas, con Dipterocarpus gracilis y D. grandiflorus; bosque semicaducifolio con Pterocymbium tinctorium, Pterospermum diversifolium y Garuga floribunda; bosque montano de 800 a 1.500 m con el almáciga (Agathis philippinensis), Dacrydium pectinatum, Podocarpus polystachyus y Cycas wadei. Sobre caliza, Euphorbia trigona y Aglaia argentea; sobre ultramáficas, Scaevola micrantha y Brackenridgea palustris; en la playa, Calophyllum inophyllum y Pometia pinnata.',
+    fauna: '25 mamíferos terrestres, 11 endémicos de Palawan, y casi todos los géneros, el 96 %, también están en Borneo: el ciervo de Calamian (Axis calamianensis), la rata de Palawan (Palawanomys furvus), la ardilla Sundasciurus juvencus, la tupaya de Palawan (Tupaia palawanensis) y el ciervo ratón de Balabac (Tragulus nigricans), que vive sólo en esa isla. Veinte aves endémicas o casi, entre ellas el pavo real de Palawan (Polyplectron napoleonis) y el lorito de cola de raqueta (Prioniturus platenae). En Busuanga queda una de las pocas poblaciones del cocodrilo filipino (Crocodylus mindorensis).',
+    suelos: 'La geología cambia a lo largo de la isla y la ficha de WWF la da por tramos: metamórficas al norte del monte St. Paul, volcánicas cerca de Cleopatra\'s Needle, karst en el monte St. Paul y los acantilados de El Nido, ultramáficas mezcladas con volcánicas y caliza terciaria en el tercio sur, y areniscas y lutitas terciarias en la costa suroeste. De suelo dice una sola cosa: son delgados en las laderas empinadas de la mitad este. Sobre ultramáficas, el níquel y el magnesio son una limitante propia, y la propia vegetación lo marca. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Dipterocarpus grandiflorus',
+      'Agathis philippinensis',
+      'Pterocymbium tinctorium',
+      'Cycas wadei',
+      'Calophyllum inophyllum',
+    ],
+    fuentes: [wwf('im0143', 'Palawan rain forests'), RESOLVE],
+  },
+
+  // MY/TH · ECO_ID 263 · bioma 1 · confianza media
+  malasia_peninsular_montano: {
+    id: 'malasia_peninsular_montano',
+    nombre: 'Selvas montanas de Malasia peninsular',
+    emoji: '⛰️',
+    color: '#3D6C55',
+    resumen: 'Los bosques montanos húmedos de la Malasia peninsular y el extremo sur de Tailandia, por encima de unos 1.000 m: 6.600 millas cuadradas, unos 17.100 km², en estado relativamente estable e intacto. Llueve todo el año sin estaciones marcadas; el monzón del noreste suma lluvia al este de octubre a marzo y el del suroeste, más fuerte, al oeste de abril a agosto. La cordillera Principal llega a unos 2.180 m cerca de Cameron Highlands y el Gunung Tahan a 2.187. Las amenazas: tala en las laderas bajas, complejos turísticos y un camino planeado sobre la cordillera. Cuatro áreas protegidas cubren 5.120 km², el 30 %.',
+    vegetacion: 'Donde termina el dominio de las dipterocarpáceas, en lo montano bajo, mandan los robles —Quercus y Lithocarpus— y los castaños —Castanopsis—, con Agathis, Dacrydium, Baeckea, Leptospermum, Podocarpus y Styphelia. Los rododendros son característicos de lo montano alto. El dosel es de 10 a 20 m, con muchas epífitas: orquídeas, helechos y musgos. La ficha de WWF da sólo géneros.',
+    fauna: 'Tigre (Panthera tigris), elefante asiático (Elephas maximus), gaur (Bos gaurus), tapir malayo (Tapirus indicus), rinoceronte de Sumatra (Dicerorhinus sumatrensis), siamang (Symphalangus syndactylus), oso malayo (Helarctos malayanus) y pantera nebulosa (Neofelis nebulosa). Más de 250 aves. El único mamífero endémico es la rata Maxomys inas; entre las aves casi endémicas, el argos crestado (Rheinardia ocellata) y el faisán pavo real de montaña (Polyplectron inopinatum).',
+    suelos: 'La ficha de WWF no describe la geología; de suelo da un solo dato, que los rododendros crecen sobre suelos ácidos y de turba en lo montano alto. Es lo que hay que esperar con la altura: más acidez, más materia orgánica sin descomponer y menos base. Cameron Highlands, que la ficha nombra como reserva desafectada en 1962, es el ejemplo de lo que pasa cuando esa ladera se abre. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Lithocarpus spp.',
+      'Castanopsis spp.',
+      'Agathis spp.',
+      'Dacrydium spp.',
+      'Leptospermum spp.',
+    ],
+    fuentes: [wwf('im0144', 'Peninsular Malaysian montane rain forests'), RESOLVE],
+  },
+
+  // MY/TH/ID · ECO_ID 265 · bioma 1 · confianza media
+  malasia_peninsular_selvas: {
+    id: 'malasia_peninsular_selvas',
+    nombre: 'Selvas de Malasia peninsular',
+    emoji: '🌳',
+    color: '#24603D',
+    resumen: 'Las selvas húmedas de tierras bajas de la Malasia peninsular y el extremo sur de Tailandia, con las islas Anambas de Indonesia: 48.500 millas cuadradas, unos 125.600 km², en estado vulnerable. Llueve mucho todo el año sin estaciones claras, con el monzón del noreste de octubre a marzo y el del suroeste de abril a agosto; lo que está por encima de 1.000 m es otra ecorregión. Las dos causas de la pérdida son el hábitat y la caza: conversión a arrozales, caucho, palma aceitera y huertos frutales, con la tala como paso previo, represas, riego, canteras en la caliza y expansión urbana. Las áreas protegidas suman 3.875 km², el 3 %.',
+    vegetacion: 'Dominan las dipterocarpáceas —Anisoptera, Dipterocarpus, Dryobalanops, Hopea y Shorea—, en una flora de unas 6.000 especies de árboles, con dosel de 24 a 36 m y emergentes de más de 45. El árbol más alto es el tualang (Koompassia excelsa), de hasta 76 m. En la ribera, Dipterocarpus oblongifolius, la higuera de racimo (Ficus racemosa) y Syzygium grande. Los cerros de caliza tienen más de 1.200 plantas vasculares, al menos 129 endémicas de ese hábitat.',
+    fauna: 'Tigre (Panthera tigris), tapir malayo (Tapirus indicus), rinoceronte de Sumatra (Dicerorhinus sumatrensis), elefante asiático (Elephas maximus), gaur (Bos gaurus), oso malayo (Helarctos malayanus) y pantera nebulosa (Neofelis nebulosa). Faisanes: Lophura erythrophthalma, Lophura ignita, el faisán pavo real malayo (Polyplectron malacense), el argos (Argusianus argus) y el argos crestado (Rheinardia ocellata). La ficha no nombra endémicos animales.',
+    suelos: 'La ficha de WWF no da información de suelos; sólo marca los cerros de caliza kárstica como lo más rico en flora, y como el lugar donde canteras y caminos están haciendo el daño. Sin estación seca y con selva de dipterocarpáceas, vale el argumento del bioma húmedo: la fertilidad está en la biomasa y el suelo desnudo se lava. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Koompassia excelsa',
+      'Dipterocarpus oblongifolius',
+      'Ficus racemosa',
+      'Shorea spp.',
+      'Dryobalanops spp.',
+    ],
+    fuentes: [wwf('im0146', 'Peninsular Malaysian rain forests'), RESOLVE],
+  },
+
+  // JP · ECO_ID 251 · bioma 1 · confianza media
+  nansei_islas: {
+    id: 'nansei_islas',
+    nombre: 'Bosques siempreverdes subtropicales de las islas Nansei',
+    emoji: '🐈',
+    color: '#357257',
+    resumen: 'Más de cien islas en una cadena de unos 1.050 km entre Kyushu y Taiwán, en Japón, con Yakushima y Tanegashima: 1.600 millas cuadradas, unos 4.100 km², en estado crítico según WWF. Clima subtropical al norte y monzónico tropical al sur, con 2.000 a 3.500 mm al año, unos 18 °C en invierno y 28 en verano, y tifones frecuentes en agosto y septiembre. El punto más alto, 1.935 m, está en Yakushima. Es el límite norte de los manglares y el límite sur de los bosques templados cálidos. One Earth da más del 45 % del bosque en pie y el 23 % protegido; la pérdida viene del desmonte, la infraestructura y la caza.',
+    vegetacion: 'Bosque siempreverde de hoja ancha que cambia de norte a sur. Al norte, Castanopsis cuspidata, Quercus salicina, Quercus acuta y Lithocarpus edulis, con coníferas en altura: el sugi (Cryptomeria japonica), Tsuga sieboldii y Abies firma. En las islas del medio, Castanopsis sieboldii, Schima wallichii y Cinnamomum doederleinii. Al sur, Distylium racemosum, Osmanthus marginatus y Camellia lutchuensis. Endémicas citadas: Quercus miyagii, Adinandra yaeyamensis y Eurya sakishimensis.',
+    fauna: 'Isla por isla, mucho endemismo. Mamíferos: el gato de Iriomote (Prionailurus bengalensis iriomotensis), la especie bandera, con unos cien individuos y en baja, y el zorro volador de las Ryukyu (Pteropus dasymallus). Aves: la becada de Amami (Scolopax mira), el rascón de Okinawa (Hypotaenidia okinawae) y el petirrojo de las Ryukyu (Larvivora komadori). Cerca de la mitad de los anfibios son endémicos. La paloma torcaz de las Ryukyu (Columba jouyi) se extinguió: el último registro es de 1936, por desmonte y caza.',
+    suelos: 'Dos sustratos según la latitud: las islas del norte son volcánicas, de roca ígnea; las del sur, caliza kárstica del Mesozoico y Cenozoico. El relieve es quebrado y empinado, y ninguna de las dos fuentes describe los suelos. En caliza el agua se infiltra rápido y el suelo suele ser poco profundo; sobre roca volcánica cambia el cuadro, así que lo primero es saber en qué isla se está. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Castanopsis sieboldii',
+      'Quercus miyagii',
+      'Distylium racemosum',
+      'Schima wallichii',
+      'Cinnamomum doederleinii',
+    ],
+    fuentes: [wwf('im0170', 'Nansei Islands subtropical evergreen forests'), ONE_EARTH_251, RESOLVE],
+  },
+
+  // CN/VN/PH/TW/MY · ECO_ID 267 · bioma 1 · confianza baja
+  mar_china_islas: {
+    id: 'mar_china_islas',
+    nombre: 'Islas del mar de China Meridional',
+    emoji: '🐢',
+    color: '#5B8E86',
+    resumen: 'Tres archipiélagos de coral en el mar de China Meridional —Pratas, Paracelso y Spratly—, casi todo rocas, arrecifes y bancos de arena, a veces bajo el agua: 50 millas cuadradas, unos 130 km², en estado crítico. La isla más grande de las Spratly, Taiping, tiene menos de medio kilómetro cuadrado y menos de 5 m de altura. Paracelso es subtropical marino, con 1.132,5 mm al año; las Spratly, tropicales, con 27 °C de media y 1.800 a 2.200 mm. Ninguna cifra de protección: hay un solo área propuesta, del lado vietnamita.',
+    vegetacion: 'Bosque siempreverde de isla coralina, matorral y pastos costeros, de especies pantropicales; muchas islitas no tienen vegetación porque no tienen suelo. En Paracelso se registraron 340 especies de 89 familias, 312 de ellas angiospermas. La ficha de WWF no nombra especies nativas; sí cuenta lo plantado por la gente: ananá, papaya, banana y coco.',
+    fauna: 'Lo que importa acá son las tortugas y las aves marinas. Desovan la tortuga verde (Chelonia mydas) y la carey (Eretmochelys imbricata). Anidan la pardela listada (Calonectris leucomelas), el piquero pardo (Sula leucogaster), el piquero patirrojo (Sula sula), el charrán piquigualdo (Thalasseus bergii) y la gaviotita blanca (Gygis alba). No se citan endémicos.',
+    suelos: 'Sin suelo, en sentido estricto. La ficha de WWF dice de Pratas que toda la isla es arena, sin suelo, y del conjunto que muchas islitas no tienen vegetación porque tienen poco o nada de suelo. El sustrato es coral y arena calcárea; la región tiene actividad volcánica que puede levantar islotes nuevos. Lo poco orgánico que hay viene del guano de las colonias de aves, que también se explotó. Sobre esto no hay modificador de aptitud que proponer: el reparto de clases no se relevó —ni HWSD v2 ni SoilGrids—, y la ficha hereda el del bioma sólo por forma.',
+    saberes: [],
+    especies: [
+      'Cocos nucifera',
+      'Chelonia mydas',
+      'Eretmochelys imbricata',
+      'Sula sula',
+      'Gygis alba',
+    ],
+    fuentes: [wwf('im0148', 'South China Sea Islands'), RESOLVE],
+  },
+
+  // TW · ECO_ID 269 · bioma 1 · confianza media
+  taiwan_sur_monzonico: {
+    id: 'taiwan_sur_monzonico',
+    nombre: 'Selvas monzónicas del sur de Taiwán',
+    emoji: '🐒',
+    color: '#2F6E50',
+    resumen: 'La punta sur de Taiwán, dentro del trópico de Cáncer, con tierras bajas costeras y algunas montañas del interior: 1.000 millas cuadradas, unos 2.600 km², en estado crítico. Lo que la separa del resto de la isla es la fuerza del monzón, que vuelve la montaña del sur más variable en temperatura y lluvia que la selva baja. Las amenazas que da WWF: agricultura, minería, caminos y la contaminación térmica de una central nuclear cercana al parque Kenting. Dos áreas grandes: el parque nacional Kenting, de 326 km², y la reserva de Tawu Shan, de 470.',
+    vegetacion: 'Selva baja con Myristica cagayanensis, Pterospermum niveum y Artocarpus lanceolatus. En la montaña, bosque siempreverde con la higuera Ficus microcarpa, Cryptocarya chinensis y Schefflera octophylla, y bosque caducifolio con el algodonero rojo (Bombax ceiba) y Albizia procera. Coníferas de distribución chica: Amentotaxus formosana y Keteleeria formosana. En la costa, manglar de Rhizophora mucronata, Kandelia obovata y Bruguiera.',
+    fauna: 'El ciervo sika de Formosa (Cervus nippon taiouanus), el macaco de Formosa (Macaca cyclopis), el sambar (Rusa unicolor), el oso negro de Formosa (Ursus thibetanus formosanus) y el faisán de Swinhoe (Lophura swinhoei). La pantera nebulosa (Neofelis nebulosa) y la nutria (Lutra lutra) tal vez ya no estén en Tawu Shan. En la costa pasan aves migratorias raras: el martinete japonés (Gorsachius goisagi), el archibebe moteado (Tringa guttifer) y el correlimos cuchareta (Calidris pygmaea).',
+    suelos: 'La ficha de WWF no tiene información de suelos y de la roca dice sólo que Taiwán son montañas empinadas de granito. Con monzón fuerte, temporada de tifones y pendiente, lo primero en un predio es la erosión: la costa llana ya está ocupada por agricultura y el bosque que queda en pie es, en buena parte, plantación de especies que no son de acá. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Cryptocarya chinensis',
+      'Ficus microcarpa',
+      'Bombax ceiba',
+      'Keteleeria formosana',
+      'Kandelia obovata',
+    ],
+    fuentes: [wwf('im0171', 'South Taiwan monsoon rain forests'), RESOLVE],
+  },
+
+  // PH · ECO_ID 276 · bioma 1 · confianza media
+  sulu_selvas: {
+    id: 'sulu_selvas',
+    nombre: 'Selvas del archipiélago de Sulu',
+    emoji: '🦜',
+    color: '#2C6B47',
+    resumen: 'Jolo, Tawitawi y las islas chicas de alrededor, desde Sibutu hasta Basilan sin incluirla, en el sur de Filipinas: 900 millas cuadradas, unos 2.300 km², en estado crítico. Clima tropical húmedo, con cortas secas en enero y mayo en Tawitawi. Islas bajas: el pico Bongao llega a 300 m y el Sibangkok, en la sierra central de Tawitawi, a 532. La pérdida de hábitat es la amenaza principal, con caza, tala chica, obra costera y la inestabilidad política; hubo planes de palma aceitera. Un área protegida, el monte Dajo, de 40 km².',
+    vegetacion: 'Originalmente, cuatro tipos: bosque de playa con Barringtonia, Caesalpinia y Terminalia; selva baja de dipterocarpáceas con Anisoptera, Dipterocarpus, Hopea y Shorea; matorral; y manglar con Rhizophora, Ceriops, Bruguiera, Sonneratia, Avicennia y la palma nipa (Nypa fruticans). La ficha de WWF da sólo géneros.',
+    fauna: 'El único mamífero endémico es la rata de Tawitawi (Rattus tawitawiensis), vulnerable; de origen sundaico, el loris perezoso (Nycticebus coucang) y el jabalí barbudo (Sus barbatus). Diez aves endémicas o casi, tres en peligro crítico y de distribución limitada a la ecorregión: la paloma apuñalada de Sulu (Gallicolumba menagei), el vinago de Tawitawi (Phapitreron cinereiceps) y el cálao de Sulu (Anthracoceros montani). También la cacatúa filipina (Cacatua haematuropygia). El cocodrilo filipino (Crocodylus mindorensis) ya no está en Jolo.',
+    suelos: 'De sustrato, la ficha de WWF da una línea: islas bajas y coralinas, de caliza. De suelos no dice nada. Sobre caliza coralina el agua se va rápido y el suelo suele ser delgado y con pH alto, así que conviene revisar profundidad y retención antes que nada. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Shorea spp.',
+      'Dipterocarpus spp.',
+      'Barringtonia spp.',
+      'Nypa fruticans',
+      'Anthracoceros montani',
+    ],
+    fuentes: [wwf('im0156', 'Sulu Archipelago rain forests'), RESOLVE],
+  },
+
+  // TW · ECO_ID 283 · bioma 1 · confianza media
+  taiwan_subtropical: {
+    id: 'taiwan_subtropical',
+    nombre: 'Bosques siempreverdes subtropicales de Taiwán',
+    emoji: '🏔️',
+    color: '#386E52',
+    resumen: 'Casi toda la isla de Taiwán, menos la punta sur: la ficha de WWF da 12.900 millas cuadradas, unos 33.400 km², en estado vulnerable. Clima monzónico tropical, con 22 °C de media y unos 10 de variación entre estaciones; la lluvia va de unos 1.500 mm en la llanura del oeste a 6.000 en las laderas del este, con tifones fuertes. Montañas de casi 4.000 m, el Yushan, con nieve en invierno por encima de 3.000. La llanura costera del oeste está densamente poblada y cultivada. Parques nombrados: Yushan, 1.055 km²; Shei-Pa, 769; Taroko, 920.',
+    vegetacion: 'Escalonada con la altura. Abajo, bosque monzónico siempreverde de hoja ancha con Castanopsis hystrix y Cryptocarya chinensis, y pinar subtropical de Pinus massoniana; más arriba, Quercus glauca. En lo templado alto y lo subalpino, Alnus cremastogyne, arces y Tsuga chinensis; arriba de todo, coníferas de Tsuga, Picea y Abies. Otras especies que nombra: el alcanforero (Cinnamomum camphora), Keteleeria fortunei, los cipreses Chamaecyparis obtusa y C. formosensis, y el helecho arborescente Cyathea spinulosa.',
+    fauna: '48 mamíferos, 7 endémicos, entre ellos el goral de Formosa (Naemorhedus swinhoei) y el macaco de Formosa (Macaca cyclopis); también el muntjac de Reeves (Muntiacus reevesi micrurus) y el oso negro de Formosa (Ursus thibetanus formosanus). 338 aves, 10 endémicas: el faisán mikado (Syrmaticus mikado) y el de Swinhoe (Lophura swinhoei), cazados como ornamento y comida. El salmón de Formosa (Oncorhynchus masou formosanus) quedó encerrado en arroyos de montaña.',
+    suelos: 'La ficha de WWF no tiene información de suelos; de la roca dice que Taiwán son montañas empinadas de granito. Con 4.000 m de desnivel, la aptitud depende primero de la altura y la pendiente, y con lluvias de hasta 6.000 mm y tifones, de la erosión. El bosque en pie, un 52 % de la isla, es en buena parte plantación de especies que no son de acá. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Castanopsis hystrix',
+      'Cinnamomum camphora',
+      'Chamaecyparis formosensis',
+      'Quercus glauca',
+      'Pinus massoniana',
+    ],
+    fuentes: [wwf('im0172', 'Taiwan subtropical evergreen forests'), RESOLVE],
+  },
+
+  // IN · ECO_ID 292 · bioma 2 · confianza media
+  chota_nagpur_seco: {
+    id: 'chota_nagpur_seco',
+    nombre: 'Bosques secos caducifolios de Chota Nagpur',
+    emoji: '🐘',
+    color: '#8A7A3E',
+    resumen: 'La meseta de Chota Nagpur, en el este de la India, que la ficha de WWF ubica en Bihar, Madhya Pradesh y Bengala Occidental, con los límites de estados de entonces: 47.300 millas cuadradas, unos 122.500 km², en estado crítico. Llueve menos que en las ecorregiones vecinas, y por eso el bosque es más seco. Más de la mitad del bosque natural se desmontó; el pastoreo cambió mucho la vegetación, y las minas de hierro y de carbón a cielo abierto cortan los pasos de elefantes y tigres. Trece áreas protegidas suman 6.720 km², el 6 %.',
+    vegetacion: 'Domina el sal (Shorea robusta), con Anogeissus latifolia, Terminalia alata, Lagerstroemia parviflora, Pterocarpus marsupium, el bael (Aegle marmelos) y Symplocos racemosa. En el matorral, bambú, Holarrhena y Dodonaea; en altura, la palmera Phoenix loureiroi y Pterospermum acerifolium; en manchones húmedos, el jambolán (Syzygium cumini) y Manilkara hexandra. Árboles de uso: el tendu (Diospyros melanoxylon), el mahua (Madhuca longifolia), el palash (Butea monosperma) y el kusum (Schleichera oleosa).',
+    fauna: '77 mamíferos y casi 280 aves, ningún endémico. Tigre (Panthera tigris), elefante asiático (Elephas maximus), cuón (Cuon alpinus), oso bezudo (Melursus ursinus), antílope de cuatro cuernos (Tetracerus quadricornis), antílope negro (Antilope cervicapra) y chinkara (Gazella bennettii). Aves de interés: el sisón bengalí chico (Sypheotides indicus), el cálao gris indio (Ocyceros birostris) y el cálao cariblanco (Anthracoceros albirostris).',
+    suelos: 'De linaje gondwánico: la meseta es parte de la placa del Decán, separada del continente del sur en el Cretácico. La ficha de WWF no da información de suelos ni de altura. Con lluvia menor que la de los vecinos y bosque caducifolio seco, el agua es lo que marca la aptitud, y la minería abierta es una presión propia de esta meseta. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Shorea robusta',
+      'Madhuca longifolia',
+      'Butea monosperma',
+      'Diospyros melanoxylon',
+      'Aegle marmelos',
+    ],
+    fuentes: [wwf('im0203', 'Chhota-Nagpur dry deciduous forests'), RESOLVE],
+  },
+
+  // IN · ECO_ID 293 · bioma 2 · confianza media
+  decan_este_siempreverde_seco: {
+    id: 'decan_este_siempreverde_seco',
+    nombre: 'Bosques siempreverdes secos del Decán oriental',
+    emoji: '🌵',
+    color: '#8C8043',
+    resumen: 'Una franja angosta sobre la costa sur de Andhra Pradesh y Tamil Nadu, en la India: 9.800 millas cuadradas, unos 25.400 km², en estado crítico. Llueven unos 800 mm al año, casi todo en el monzón corto del noreste, de octubre a diciembre; en la seca larga las máximas llegan a 44 °C. Más del 95 % está desmontado, con pastoreo fuerte y cultivo itinerante (podu) comiendo lo que queda del sal. El Prosopis plantado en reforestaciones se volvió invasor. Dos áreas protegidas, Vettangudi y Nelapattu, suman menos de 200 km², menos del 1 %.',
+    vegetacion: 'Bosque bajo siempreverde, de hasta 10 m, con Manilkara hexandra, el bakul (Mimusops elengi), el ébano de Ceilán (Diospyros ebenum), la nuez vómica (Strychnos nux-vomica), Drypetes sepiaria y Flacourtia indica. Las emergentes caducifolias originales eran Albizia amara y Chloroxylon. Degradado, queda matorral de Ziziphus glaberrima, Dichrostachys cinerea, Catunaregam spinosa y el karanda (Carissa spinarum). Sin bambúes; quedan restos de sal (Shorea robusta).',
+    fauna: '66 mamíferos y 230 aves, ningún endémico. Cuón (Cuon alpinus), oso bezudo (Melursus ursinus), leopardo (Panthera pardus), gato de la jungla (Felis chaus), antílope negro (Antilope cervicapra), chinkara (Gazella bennettii), el ciervo ratón indio (Moschiola meminna) y la ardilla gigante gris (Ratufa macroura). El ave más amenazada es la corredora de Jerdon (Rhinoptilus bitorquatus), cuyo hábitat ocupa el Prosopis; también el pelícano oriental (Pelecanus philippensis) y el sisón bengalí chico (Sypheotides indicus).',
+    suelos: 'De linaje gondwánico; la ficha de WWF no da información de suelos. Con 800 mm concentrados en tres meses y una seca de nueve que llega a 44 °C, el factor que manda es el agua: hay que cosechar la del monzón del noreste, y el pastoreo y el desmonte dejaron el suelo expuesto. El Prosopis, que se plantó para reforestar, ahora compite con lo nativo. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Manilkara hexandra',
+      'Mimusops elengi',
+      'Albizia amara',
+      'Strychnos nux-vomica',
+      'Flacourtia indica',
+    ],
+    fuentes: [wwf('im0204', 'East Deccan dry-evergreen forests'), RESOLVE],
+  },
+
+  // IN · ECO_ID 295 · bioma 2 · confianza media
+  kathiawar_gir_seco: {
+    id: 'kathiawar_gir_seco',
+    nombre: 'Bosques secos caducifolios de Kathiawar y Gir',
+    emoji: '🦁',
+    color: '#9A8240',
+    resumen: 'Gujarat, Rajasthan y Madhya Pradesh, en el noroeste de la India: 103.100 millas cuadradas, unos 267.000 km², en estado crítico. Llueven unos 550 a 700 mm al año; es árido más de ocho meses y las temperaturas pasan seguido los 40 °C. Incluye la sierra Aravalli, de las más viejas del mundo, del Precámbrico, que llega a 1.721 m en el monte Abu. Lo más grave es el pastoreo, la quema y el corte de leña, con minería grande de mármol y minerales. Veintiuna áreas protegidas suman algo más de 8.900 km², el 3 %.',
+    vegetacion: 'Teca (Tectona grandis) donde es menos seco; en lo más seco, Anogeissus pendula con el catechu (Senegalia catechu). También el incienso indio (Boswellia serrata), el bael (Aegle marmelos), Euphorbia caducifolia, el guggul (Commiphora wightii), la palmera datilera silvestre (Phoenix sylvestris) y, en la ribera, Ficus racemosa. Endémicas citadas: Dicliptera abuensis y Strobilanthes halbergii.',
+    fauna: 'Unos 80 mamíferos: el león asiático (Panthera leo), cuya única población está en el parque nacional Gir, el leopardo (Panthera pardus), el lobo (Canis lupus), la hiena rayada (Hyaena hyaena), el antílope de cuatro cuernos (Tetracerus quadricornis), el antílope negro (Antilope cervicapra) y la chinkara (Gazella bennettii). Casi 300 aves, entre ellas el carbonero nuquiblanco (Machlolophus nuchalis), casi endémico, la avutarda india (Ardeotis nigriceps) y el sisón bengalí chico (Sypheotides indicus).',
+    suelos: 'Roca muy vieja: crestas de cuarcita y lomas de gneis de la Aravalli, del Precámbrico. La ficha de WWF no habla de suelos. Con 550 a 700 mm y más de ocho meses secos, esto es secano duro: el agua y la cobertura del suelo frente al pastoreo y la quema son lo primero. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Tectona grandis',
+      'Anogeissus pendula',
+      'Senegalia catechu',
+      'Boswellia serrata',
+      'Commiphora wightii',
+    ],
+    fuentes: [wwf('im0206', 'Khathiar-Gir dry deciduous forests'), RESOLVE],
+  },
+
+  // MM · ECO_ID 307 · bioma 4 · confianza baja
+  triangulo_norte_templado: {
+    id: 'triangulo_norte_templado',
+    nombre: 'Bosques templados del Triángulo Norte',
+    emoji: '🌲',
+    color: '#3E6B4E',
+    resumen: 'El extremo norte de Myanmar, en el Himalaya oriental, donde nacen el Chindwin, el Mali Hka y el N\'mai Hka, que se juntan en el Irrawaddy: 4.100 millas cuadradas, unos 10.600 km², relativamente estable e intacto, aunque sin ninguna protección formal. La humedad la trae el monzón del suroeste desde el golfo de Bengala; la ficha no da montos. El bosque templado va de 1.830 a 2.700 m y los picos pasan los 3.000. Los datos biológicos de WWF son viejos, de exploraciones de 1921 a 1952. La amenaza: cultivo itinerante y de amapola que sube a laderas más empinadas.',
+    vegetacion: 'En lo templado bajo, el aliso de Nepal (Alnus nepalensis), Betula cylindrostachya, Castanopsis, Schima, Michelia y Exbucklandia populnea. Más arriba dominan los rododendros: Rhododendron decorum, R. magnificum, R. bullatum, R. crinitum y R. neriiflorum. Sobre 2.100 m, bosque mixto de Quercus, Magnolia, Acer, Prunus e Ilex con coníferas: Picea brachytyla, Tsuga dumosa, Larix griffithii y Taiwania cryptomerioides.',
+    fauna: '91 mamíferos y 365 aves. Endémicos de la ecorregión: el muntjac de Gongshan (Muntiacus gongshanensis) y el colicorto ventrirrufo (Brachypteryx hyperythra). Amenazados: tigre (Panthera tigris), panda rojo (Ailurus fulgens), oso negro asiático (Ursus thibetanus) y cuón (Cuon alpinus). Aves prioritarias: el tragopán de Blyth (Tragopan blythii) y el lofóforo de Sclater (Lophophorus sclateri).',
+    suelos: 'Montañas jóvenes y poco meteorizadas, levantadas hace más de 40 millones de años por el choque de la placa del Decán con Laurasia. La ficha de WWF no tiene información de suelos y advierte que el desmonte para cultivo itinerante en laderas empinadas va a traer erosión severa: en este relieve, la pendiente decide antes que el suelo. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Alnus nepalensis',
+      'Rhododendron decorum',
+      'Tsuga dumosa',
+      'Taiwania cryptomerioides',
+      'Exbucklandia populnea',
+    ],
+    fuentes: [wwf('im0402', 'Northern Triangle temperate forests'), RESOLVE],
+  },
+
+  // NP/BT/IN · ECO_ID 309 · bioma 5 · confianza media
+  himalaya_este_subalpino: {
+    id: 'himalaya_este_subalpino',
+    nombre: 'Bosques subalpinos de coníferas del Himalaya oriental',
+    emoji: '🏔️',
+    color: '#2E5848',
+    resumen: 'El cinturón de coníferas al este del río Kali Gandaki, en Nepal, que sigue por Bután hasta Arunachal Pradesh, en la India: 10.600 millas cuadradas, unos 27.500 km², vulnerable. Va de 3.000 a 4.000 m; el límite del bosque baja de unos 4.500 m en el este a 3.600 en el oeste. Por estar más cerca del monzón del golfo de Bengala, llueve más que en el Himalaya occidental. Amenazas: leña para la gente, los trekkings y las expediciones, quema de enebrales para pastoreo, y caza de ciervo almizclero y oso. Catorce áreas protegidas suman 6.160 km², un 22 %.',
+    vegetacion: 'Dominan el abeto del Himalaya (Abies spectabilis), el alerce Larix griffithii, Tsuga dumosa y los enebros Juniperus recurva y J. indica. Debajo, varios rododendros, el abedul del Himalaya (Betula utilis) y tejo. En los valles interiores más secos, el pino azul (Pinus wallichiana).',
+    fauna: '89 mamíferos: endémico estricto el ratón Apodemus gurkha; casi endémicas las ardillas voladoras Petaurista magnificus y P. nobilis. Amenazados: el panda rojo (Ailurus fulgens), el takín (Budorcas taxicolor), el serow (Capricornis sumatraensis) y el ciervo almizclero (Moschus chrysogaster). Más de 200 aves, seis endémicas, como el faisán perdiz de Szechenyi (Tetraophasis szechenyii) y la cotorra de Derby (Psittacula derbiana).',
+    suelos: 'El Himalaya nació del choque de la placa del Decán con Eurasia; la ficha de WWF no da información de suelos. Entre 3.000 y 4.000 m, el frío y la estación corta limitan más que el suelo, y el bosque, una vez cortado, se regenera muy despacio. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Abies spectabilis',
+      'Larix griffithii',
+      'Tsuga dumosa',
+      'Juniperus recurva',
+      'Betula utilis',
+    ],
+    fuentes: [wwf('im0501', 'Eastern Himalayan subalpine conifer forests'), RESOLVE],
+  },
+
+  // IN/NP/PK · ECO_ID 310 · bioma 5 · confianza media
+  himalaya_oeste_subalpino: {
+    id: 'himalaya_oeste_subalpino',
+    nombre: 'Bosques subalpinos de coníferas del Himalaya occidental',
+    emoji: '🌨️',
+    color: '#3A5E50',
+    resumen: 'Las coníferas subalpinas al oeste del río Kali Gandaki, del centro de Nepal al norte de la India y el este de Pakistán: 15.300 millas cuadradas, unos 39.600 km², vulnerable. Va de 3.000 a 3.500 m; el límite del bosque baja de 4.000 m en el este a unos 3.300 en el oeste. El monzón se descarga antes, en el Himalaya oriental, así que este extremo es más seco. Más del 70 % del hábitat natural está desmontado o degradado: laderas abiertas para cultivo, aunque el aterrazado redujo la erosión, leña y recolección de morillas para exportar. Once áreas protegidas suman 2.400 km², un 6 %.',
+    vegetacion: 'El abeto del Himalaya (Abies spectabilis), puro o mezclado, con el roble Quercus semecarpifolia, el abedul del Himalaya (Betula utilis) y Rhododendron campanulatum. También Abies pindrow, el pino azul (Pinus wallichiana), el pino chilgoza (Pinus gerardiana), Picea smithiana, Cupressus torulosa, el deodar (Cedrus deodara), Daphne bholua y bambúes de altura.',
+    fauna: '58 mamíferos, con el oso pardo (Ursus arctos); amenazados el serow (Capricornis sumatraensis), el tahr del Himalaya (Hemitragus jemlahicus) y el markhor (Capra falconeri); casi endémico el topillo Hyperacrius wynnei. 285 aves, nueve endémicas de la ecorregión: la codorniz del Himalaya (Ophrysia superciliosa), el tragopán occidental (Tragopan melanocephalus), el trepador de Cachemira (Sitta cashmirensis) y el camachuelo anaranjado (Pyrrhula aurantiaca).',
+    suelos: 'Montaña joven, del choque de la placa del Decán con Eurasia hace más de 50 millones de años; la ficha de WWF no da información de suelos. Lo que sí dice importa para un predio: las laderas empinadas desmontadas se erosionan, el aterrazado lo frenó, y el bosque de altura se regenera muy despacio. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Abies spectabilis',
+      'Quercus semecarpifolia',
+      'Cedrus deodara',
+      'Pinus gerardiana',
+      'Betula utilis',
+    ],
+    fuentes: [wwf('im0502', 'Western Himalayan subalpine conifer forests'), RESOLVE],
+  },
+
+  // IN · ECO_ID 296 · bioma 2 · confianza media
+  narmada_seco: {
+    id: 'narmada_seco',
+    nombre: 'Bosques secos caducifolios del valle del Narmada',
+    emoji: '🐅',
+    color: '#8E7C3C',
+    resumen: 'Madhya Pradesh y Maharashtra, en el centro de la India, con sierras de más de 1.300 m que marcan el borde norte de la península: 65.600 millas cuadradas, unos 169.900 km², en estado crítico. Siete u ocho meses secos, que corta el monzón del suroeste con 1.200 a 1.500 mm al año. Casi dos tercios del bosque natural ya se desmontaron; las represas sobre el Narmada van a inundar hábitat y desplazar a comunidades tribales y locales. Diecisiete áreas protegidas suman 7.600 km², casi el 5 %.',
+    vegetacion: 'Domina la teca (Tectona grandis), con el tendu (Diospyros melanoxylon), Anogeissus latifolia, Lagerstroemia parviflora, Terminalia tomentosa, Lannea coromandelica, Hardwickia binata y el incienso indio (Boswellia serrata). En la ribera, el arjun (Terminalia arjuna), el jambolán (Syzygium cumini), Syzygium heyneanum, Salix tetrasperma, Homonoia riparia y el sauzgatillo chino (Vitex negundo).',
+    fauna: '76 mamíferos y 276 aves, ningún endémico. Tigre (Panthera tigris), gaur (Bos gaurus), cuón (Cuon alpinus), oso bezudo (Melursus ursinus), antílope de cuatro cuernos (Tetracerus quadricornis) y antílope negro (Antilope cervicapra). Aves amenazadas: el sisón bengalí chico (Sypheotides indicus) y la avutarda india (Ardeotis nigriceps).',
+    suelos: 'De linaje gondwánico; la ficha de WWF no da información de suelos. Con 1.200 a 1.500 mm en cuatro o cinco meses y una seca de siete u ocho, el manejo pasa por guardar el agua del monzón en el suelo y en la cuenca. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Tectona grandis',
+      'Hardwickia binata',
+      'Terminalia arjuna',
+      'Lannea coromandelica',
+      'Diospyros melanoxylon',
+    ],
+    fuentes: [wwf('im0207', 'Narmada Valley dry deciduous forests'), RESOLVE],
+  },
+
+  // IN/NP/PK · ECO_ID 308 · bioma 4 · confianza media
+  himalaya_oeste_latifoliado: {
+    id: 'himalaya_oeste_latifoliado',
+    nombre: 'Bosques latifoliados del Himalaya occidental',
+    emoji: '🌰',
+    color: '#4A6B44',
+    resumen: 'La franja de bosque latifoliado entre 1.500 y 2.600 m al oeste de la garganta del Kali Gandaki, en Nepal, que sigue por Uttarakhand e Himachal Pradesh hasta Jammu y Cachemira, con pedazos en Pakistán: 21.600 millas cuadradas, unos 55.900 km², en estado crítico. La humedad la trae el monzón del suroeste, que al oeste llega más débil; la ficha no da montos. Casi dos tercios están desmontados o degradados; el pastoreo y el fuego frenan la regeneración, y los caminos, el sobrepastoreo y la leña traen erosión. Veinte áreas protegidas suman 2.770 km², un 5 %.',
+    vegetacion: 'Bosque siempreverde de robles —Quercus semecarpifolia, Q. dilatata, Q. lamellosa y el ban (Quercus leucotrichophora)— con lauráceas como Machilus odoratissima y Litsea umbrosa. En lo más seco, encinar mezclado con abetos, píceas, cedros y pinos. En la ribera, bosque caducifolio con el castaño de Indias del Himalaya (Aesculus indica), el nogal (Juglans regia) y alisos (Alnus nepalensis, Alnus nitida).',
+    fauna: '76 mamíferos: el oso negro asiático (Ursus thibetanus), el leopardo (Panthera pardus), el tahr del Himalaya (Hemitragus jemlahicus) y el serow (Capricornis sumatraensis); endémico el murciélago Myotis longipes. Unas 315 aves, diez casi endémicas, como el tragopán occidental (Tragopan melanocephalus), el faisán cheer (Catreus wallichii) y el mito cariblanco (Aegithalos leucogenys). La codorniz del Himalaya (Ophrysia superciliosa) se da por extinta.',
+    suelos: 'Montaña joven, del choque de la placa del Decán con Eurasia hace unos 50 millones de años; la ficha de WWF no da información de suelos. Lo que sí dice es que la erosión viene de caminos, sobrepastoreo y leña: en ladera, mantener la cobertura y frenar el agua importa más que la clase de suelo. El nogal, que crece silvestre en la ribera, es parte del paisaje. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Quercus leucotrichophora',
+      'Quercus semecarpifolia',
+      'Juglans regia',
+      'Aesculus indica',
+      'Alnus nitida',
+    ],
+    fuentes: [wwf('im0403', 'Western Himalayan broadleaf forests'), RESOLVE],
+  },
+
+  // NP/IN/BT · ECO_ID 311 · bioma 7 · confianza media
+  terai_duar: {
+    id: 'terai_duar',
+    nombre: 'Sabanas y pastizales del Terai y los Duars',
+    emoji: '🦏',
+    color: '#9C9A4C',
+    resumen: 'Una faja de unos 25 km de ancho al pie del Himalaya, en el sur de Nepal, con un pedazo en Bután y las puntas en Uttar Pradesh y Bihar, en la India: 13.400 millas cuadradas, unos 34.700 km², en estado crítico. Tierra baja con crecidas de monzón todos los años y máximas de 40 °C al final de la seca; la ficha no da montos de lluvia. La mayor parte de los pastizales se convirtió en agricultura y casi todo el Terai del sur está cultivado; también pesan la tala, la leña, el riego, el sobrepastoreo y la quema. Diez áreas protegidas suman 4.592 km².',
+    vegetacion: 'Pastizales altos de inundación, de los más altos del mundo: Saccharum spontaneum, Saccharum bengalense, Phragmites karka, la caña común (Arundo donax), el cogón (Imperata cylindrica), Chrysopogon aciculatus y Cymbopogon. En los bordes, bosque de sal (Shorea robusta) con Terminalia tomentosa, el kamala (Mallotus philippensis), el algodonero rojo (Bombax ceiba) y el champak (Magnolia champaca); más arriba, el pino chir (Pinus roxburghii).',
+    fauna: 'El rinoceronte indio (Rhinoceros unicornis), el tigre (Panthera tigris), el elefante, el gaur, el nilgó y cinco ciervos; endémico estricto el jabalí pigmeo (Porcula salvania) y casi endémica la liebre híspida (Caprolagus hispidus). Aves de pastizal: el sisón bengalí (Houbaropsis bengalensis), el sisón bengalí chico (Sypheotides indicus), la grulla sarus (Antigone antigone) y el carricero bengalí (Graminicola bengalensis). En los ríos, el gavial y el cocodrilo de los pantanos.',
+    suelos: 'Llanura aluvial: según la ficha de WWF, las crecidas del monzón le dejan limo todos los años. Arriba, contra el pie de monte, está el bhabar, seco, de suelo de grava bajado de las sierras, que deja pasar el agua. Son dos tierras distintas en pocos kilómetros: la aluvial es fértil y por eso se cultivó casi toda; quedaría intacto apenas un 2 % de los pastizales aluviales del Ganges. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Saccharum spontaneum',
+      'Imperata cylindrica',
+      'Shorea robusta',
+      'Bombax ceiba',
+      'Mallotus philippensis',
+    ],
+    fuentes: [wwf('im0701', 'Terai-Duar savanna and grasslands'), RESOLVE],
+  },
+
+  // IN/PK · ECO_ID 312 · bioma 9 · confianza media
+  rann_kutch: {
+    id: 'rann_kutch',
+    nombre: 'Marisma salina estacional del Rann de Kutch',
+    emoji: '🫏',
+    color: '#C2B48A',
+    resumen: 'El Rann de Kutch, en Gujarat (India) y el desierto de Sind (Pakistán), sobre el trópico de Cáncer: 10.800 millas cuadradas, unos 28.000 km², relativamente estable e intacto. Fue mar Arábigo hasta que un levantamiento lo cortó, y el limo lo volvió una inmensa llanura de barro salino. En el monzón, de julio a septiembre, se inunda con unos 0,5 m de agua; el verano promedia 44 °C con picos de 50, y en invierno se acerca a la helada. Se extrae sal a escala comercial. Tres áreas protegidas cubren más de tres cuartos.',
+    vegetacion: 'Pastos y matorral espinoso seco: Apluda aristata, Cenchrus, Pennisetum, Cymbopogon, Eragrostis y Elionurus. Hay pocos árboles grandes, casi todos en los bet, islotes de arena sin sal que quedan 2 a 3 m sobre la crecida, y ahí se expande el Prosopis juliflora, que no es de acá. En el Rann chico, matorral de Salvadora y de Euphorbia.',
+    fauna: 'Unos 50 mamíferos; el único endémico estricto es el asno salvaje asiático (Equus hemionus khur), amenazado. También la chinkara (Gazella bennettii), el nilgó (Boselaphus tragocamelus), el lobo (Canis lupus), el antílope negro (Antilope cervicapra), la hiena rayada (Hyaena hyaena) y el caracal (Caracal caracal). Más de 200 aves: el sisón bengalí chico (Sypheotides indicus), la hubara (Chlamydotis macqueenii), la grulla damisela (Grus virgo) y las dos especies de flamenco.',
+    suelos: 'Barro salino. La ficha de WWF dice que el limo formó una inmensa llanura de barro salino, que se inunda unos meses y después se seca con una de las evaporaciones más altas de la región, dejando sal en la superficie. Los únicos lugares sin sal son los bet, de arena, apenas por encima del agua. No es suelo de cultivo; los usos que nombra la ficha son la sal, el pastoreo y el carbón. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Salvadora persica',
+      'Apluda aristata',
+      'Equus hemionus',
+      'Antilope cervicapra',
+      'Phoeniconaias minor',
+    ],
+    fuentes: [wwf('im0901', 'Rann of Kutch seasonal salt marsh'), RESOLVE],
+  },
+
+  // IN/NP/PK/BT · ECO_ID 302 · bioma 3 · confianza media
+  himalaya_pinar_subtropical: {
+    id: 'himalaya_pinar_subtropical',
+    nombre: 'Pinares subtropicales del Himalaya',
+    emoji: '🌲',
+    color: '#5E7344',
+    resumen: 'Una franja larga y cortada desde Pakistán, por Jammu y Cachemira, Himachal Pradesh y Uttarakhand, hasta Nepal y Bután, partida por el valle del Kali Gandaki: 29.400 millas cuadradas, unos 76.100 km², vulnerable. En el centro y el este de Nepal ocupa las laderas al sur entre 1.000 y 2.000 m. La lluvia viene del monzón del suroeste y baja hacia el oeste. Más de la mitad del hábitat está desmontado o degradado: sobrepastoreo, leña y forraje, cultivo itinerante, canteras y erosión. Veintiséis áreas protegidas suman 3.112 km², un 4 %.',
+    vegetacion: 'Domina el pino chir (Pinus roxburghii). Con fuego frecuente, el pinar casi no tiene sotobosque: en las laderas quemadas crecen pastos como Arundinella setosa, el cogón (Imperata cylindrica), Themeda anathera y Cymbopogon distans, con arbustos de Berberis y Rubus. Asociados dispersos: el sal (Shorea robusta), Anogeissus latifolia y Cordia vestita. La ficha registra que el pino chir avanza sobre robledales degradados.',
+    fauna: 'Unos 120 mamíferos, pocos herbívoros y por eso pocos carnívoros: el goral (Naemorhedus goral), el muntjac (Muntiacus muntjak) y la marta de cuello amarillo (Martes flavigula). 480 aves, once compartidas con las ecorregiones vecinas y ninguna endémica estricta, entre ellas la perdiz arbórea de Mandelli (Arborophila mandellii), el faisán cheer (Catreus wallichii) y el tragopán occidental (Tragopan melanocephalus).',
+    suelos: 'Montaña joven, del choque de la placa del Decán con Eurasia hace unos 50 millones de años; la ficha de WWF no da información de suelos. Lo que pesa acá es el fuego y la pendiente: el pinar quemado queda sin sotobosque, y con pastoreo y leña la ladera se erosiona. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Pinus roxburghii',
+      'Shorea robusta',
+      'Anogeissus latifolia',
+      'Imperata cylindrica',
+      'Berberis spp.',
+    ],
+    fuentes: [wwf('im0301', 'Himalayan subtropical pine forests'), RESOLVE],
+  },
+
+  // IN/MM · ECO_ID 304 · bioma 3 · confianza baja
+  pinar_noreste_india_myanmar: {
+    id: 'pinar_noreste_india_myanmar',
+    nombre: 'Pinares del noreste de la India y Myanmar',
+    emoji: '🌲',
+    color: '#4F6B47',
+    resumen: 'Los pinares de altura sobre el arco birmano, que corre de norte a sur por las sierras de Patkai, Lushai, Naga, Manipur y Chin, con el borde suroeste en el Arakan Yoma: 3.700 millas cuadradas, unos 9.600 km², en estado crítico. Va de 1.500 a 2.500 m; la ficha de WWF no da lluvias. La amenaza principal es el cultivo itinerante, que desnuda las laderas, sube la erosión y llena de sedimento los ríos. Hay una sola área protegida que la toca, Fakim, de 4 km².',
+    vegetacion: 'Abajo domina el pino de Merkus (Pinus merkusii), a veces con dipterocarpáceas; más arriba, el pino de Khasi (Pinus kesiya) y el pino azul (Pinus wallichiana), con Tsuga, Picea, arces y robles. En el sotobosque, rododendros, Ilex, Prunus y bambúes de altura.',
+    fauna: 'El sambar (Rusa unicolor), el muntjac (Muntiacus muntjak), el jabalí (Sus scrofa), el oso negro asiático (Ursus thibetanus) y el serow (Capricornis sumatraensis). La ficha dice que no hay mamíferos endémicos; casi endémicas son dos charlatanas, Garrulax virgatus y Garrulax austeni.',
+    suelos: 'La ficha de WWF da de geología una línea, pizarras negras y suelos de tipo gley, y nada más sobre suelos. Con laderas de 1.500 a 2.500 m abiertas por cultivo itinerante, el riesgo que nombra es la erosión y el sedimento en los ríos: el manejo de la ladera va antes que cualquier otra cosa. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Pinus kesiya',
+      'Pinus merkusii',
+      'Pinus wallichiana',
+      'Tsuga spp.',
+      'Rhododendron spp.',
+    ],
+    fuentes: [wwf('im0303', 'Northeast India-Myanmar pine forests'), RESOLVE],
+  },
+
+  // NP/BT/IN · ECO_ID 306 · bioma 4 · confianza media
+  himalaya_este_latifoliado: {
+    id: 'himalaya_este_latifoliado',
+    nombre: 'Bosques latifoliados del Himalaya oriental',
+    emoji: '🐼',
+    color: '#3F6A49',
+    resumen: 'Una banda de bosque templado de hoja ancha desde la garganta del Kali Gandaki, en el centro de Nepal, por Bután hasta Arunachal Pradesh y Nagaland, en la India, más o menos entre 2.000 y 3.000 m: 32.100 millas cuadradas, unos 83.100 km², relativamente estable e intacta. El monzón trae unos 2.000 mm de mayo a septiembre, más al este que al oeste. La amenaza principal es el desmonte para agricultura, plantaciones y asentamientos, con pastoreo y corte de leña y follaje. Quince áreas protegidas suman unos 5.800 km², el 7 %.',
+    vegetacion: 'Robledal de Quercus lamellosa con Lithocarpus pachyphyllus, el rododendro arbóreo (Rhododendron arboreum) y Magnolia doltsopa. En el bosque caducifolio, Acer campbellii, el nogal (Juglans regia), el aliso de Nepal (Alnus nepalensis) y el abedul del Himalaya (Betula utilis). En los bosques húmedos del este de Nepal, Magnolia campbellii, Osmanthus suavis y el avellano Corylus ferox.',
+    fauna: 'Endémicos: la ardilla voladora de Namdapha (Biswamoyopterus biswasi), estricta, el langur dorado (Trachypithecus geei), la ardilla voladora Petaurista magnificus y la rata Niviventer brahma; y el ave Spelaeornis caudatus. Amenazados: tigre (Panthera tigris), panda rojo (Ailurus fulgens), takín (Budorcas taxicolor) y serow (Capricornis sumatraensis); en aves, el cálao de Nepal (Aceros nipalensis), la garza ventriblanca (Ardea insignis) y el tragopán de Blyth (Tragopan blythii).',
+    suelos: 'La ficha de WWF no tiene información de suelos; de la geología dice que los Siwaliks, la sierra exterior, son depósitos aluviales bajados del norte. Con 2.000 mm concentrados en cinco meses y laderas entre 2.000 y 3.000 m, lo que decide es la pendiente y la cobertura. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Quercus lamellosa',
+      'Rhododendron arboreum',
+      'Magnolia campbellii',
+      'Acer campbellii',
+      'Alnus nepalensis',
+    ],
+    fuentes: [wwf('im0401', 'Eastern Himalayan broadleaf forests'), RESOLVE],
+  },
+
+  // CN/VN · ECO_ID 268 · bioma 1 · confianza baja
+  sur_china_vietnam_subtropical: {
+    id: 'sur_china_vietnam_subtropical',
+    nombre: 'Bosques siempreverdes subtropicales del sur de China y Vietnam',
+    emoji: '🐒',
+    color: '#336B4C',
+    resumen: 'El norte de Vietnam al noreste del río Rojo y el sureste de China: 86.600 millas cuadradas, unos 224.300 km², en estado crítico. La ficha de WWF analiza sólo la parte vietnamita. Llueven unos 1.800 mm en la cuenca del río Rojo y hasta 2.850 cerca de la frontera china, con inviernos frescos y veranos cálidos y húmedos. El relieve es moderado; el pico más alto del lado vietnamita, el Tsi Con Ling, tiene 2.531 m. Queda muy poco hábitat natural, por desmonte histórico, cultivo itinerante y tala, y la caza para el comercio de fauna pesa mucho. Del lado vietnamita, 16 áreas protegidas suman 1.450 km².',
+    vegetacion: 'Selva baja sobre caliza de 15 a 20 m de alto, que llega a 30 o 35 m en los mejores sitios, dominada por lauráceas, fagáceas y meliáceas. La ficha de WWF no nombra especies, y por eso las de abajo van por género.',
+    fauna: 'Casi endémicos: el langur de François (Trachypithecus francoisi), el rinopiteco de Tonkín (Rhinopithecus avunculus), una de las especies de primate más amenazadas, la civeta nutria de Lowe (Cynogale lowei) y la ardilla Dremomys gularis.',
+    suelos: 'Paisaje kárstico extenso, de calizas levantadas y meteorizadas, con relieve empinado; la ficha de WWF no tiene información de suelos. En karst el suelo suele quedar en bolsones entre la roca y el agua se va por abajo: en un predio hay que buscar dónde se acumula tierra y no contar con agua de superficie. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Castanopsis spp.',
+      'Lithocarpus spp.',
+      'Cinnamomum spp.',
+      'Trachypithecus francoisi',
+      'Rhinopithecus avunculus',
+    ],
+    fuentes: [wwf('im0149', 'South China-Vietnam subtropical evergreen forests'), RESOLVE],
+  },
+
+  // ID/MY/BN · ECO_ID 281 · bioma 1 · confianza media
+  sundaland_kerangas: {
+    id: 'sundaland_kerangas',
+    nombre: 'Bosques de brezal de Sundaland (kerangas)',
+    emoji: '🫙',
+    color: '#5C7A4E',
+    resumen: 'El kerangas, el bosque de arena blanca de Borneo, repartido en playas levantadas, mesetas de arenisca y filos, más las islas Belitung y Bangka: 29.600 millas cuadradas, unos 76.700 km², vulnerable. Clima tropical húmedo. Más de la mitad está desmontado; la tala y el fuego lo vuelven sabana abierta, el padang. El incendio de 1982-1983 quemó 33.000 km², casi todo en Kalimantan Oriental, y el fuego volvió en 1997-1998. Siete áreas protegidas suman 4.440 km², el 6 %.',
+    vegetacion: 'Dipterocarpáceas propias del sitio —Shorea albida, S. pachyphylla, S. scabrida, Hopea— con Gonystylus y coníferas de Agathis, Podocarpus y Dacrydium elatum. La casuarina Casuarina nobilis fija nitrógeno. Abundan las carnívoras, porque el suelo no da nutrientes: la planta jarro Nepenthes bicalcarata, rocíos de sol (Drosera) y utricularias; y las plantas hormiguero Myrmecodia e Hydnophytum.',
+    fauna: 'El orangután de Borneo (Pongo pygmaeus) lo usa menos que otros bosques. Endémicos o casi: el langur de Hose (Presbytis hosei) y el anteojitos pigmeo (Oculocincta squamifrons). No hay tortugas, y ranas, lagartijas y serpientes son menos que en el resto de Borneo.',
+    suelos: 'Arena blanca. La ficha de WWF da suelos bien drenados y ácidos, con pH menor a 4, poca arcilla y pobres en nutrientes, que vienen de playas viejas de arenisca erosionadas. Arriba suele haber una capa de turba o humus, y es lo único que sostiene el bosque: cuando se saca la vegetación se pierde y el suelo se degrada muy rápido a arena lavada. Por eso se aprende de este bosque más que de ningún otro que no hay que desmontarlo. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador numérico y hereda el del bioma, aunque la fuente dice que es de lo menos apto del bioma.',
+    saberes: [],
+    especies: [
+      'Shorea albida',
+      'Casuarina nobilis',
+      'Dacrydium elatum',
+      'Nepenthes bicalcarata',
+      'Agathis spp.',
+    ],
+    fuentes: [wwf('im0161', 'Sundaland heath forests'), RESOLVE],
+  },
+
+  // MY · ECO_ID 313 · bioma 10 · confianza media
+  kinabalu_alpino: {
+    id: 'kinabalu_alpino',
+    nombre: 'Praderas alpinas y montanas del Kinabalu',
+    emoji: '🗻',
+    color: '#6F7E6A',
+    resumen: 'El monte Kinabalu, la sierra Crocker y las tierras altas de alrededor, en Sabah (Malasia, Borneo): 1.700 millas cuadradas, unos 4.400 km², relativamente estable e intacto. El Kinabalu, de 13.455 pies, unos 4.100 m, es el pico más alto entre el Himalaya y Nueva Guinea; clima tropical húmedo. Un tercio está desmontado o degradado, casi todo para agricultura, y fuera del parque las laderas se abren sobre todo para hortalizas. Dos parques, Kinabalu (590 km²) y Crocker Range (850 km²), suman 1.440 km², el 33 %.',
+    vegetacion: 'Unas 4.500 especies, más de 750 orquídeas. En lo montano, de 1.000 a unos 2.600 m, Podocarpus, Agathis, Phyllocladus, Shorea monticola y Rafflesia tengku-adlinii; en la banda ultrabásica, Dacrydium gibbsiae, de hasta 10 m. Plantas jarro: la más común es Nepenthes lowii, y hay endémicas como N. rajah, N. villosa, N. edwardsiana y N. burbidgeae. Arriba de 3.200 m, Leptospermum recurvum, Coprosma hookeri, Rhododendron buxifolium y Ranunculus lowii.',
+    fauna: '114 mamíferos, cuatro endémicos, como la musaraña Suncus ater, el tejón turón Melogale everetti y la rata del Kinabalu (Rattus baluensis); también la comadreja de patas desnudas (Mustela nudipes), la nutria de uñas cortas (Aonyx cinereus), el tarsero (Cephalopachus bancanus) y el binturong (Arctictis binturong). Más de 180 aves; el endémico es el arañero Arachnothera everetti, y casi endémicos el águila culebrera del Kinabalu (Spilornis kinabaluensis) y el trogón de Whitehead (Harpactes whiteheadi).',
+    suelos: 'Tres pisos de roca. El Kinabalu es un plutón de adamelita, un granito, levantado hace unos 15 millones de años; la sierra Crocker son restos de sedimentos marinos. Entre 2.600 y 3.200 m hay una banda de rocas ultrabásicas que da otra vegetación, y arriba de 3.200 m, dice la ficha de WWF, el suelo desaparece pronto y queda el granito. Sobre ultrabásicas, el níquel y el magnesio limitan lo que crece. Lo cultivable son las laderas bajas, donde ya se hacen hortalizas. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Dacrydium gibbsiae',
+      'Leptospermum recurvum',
+      'Nepenthes rajah',
+      'Rhododendron buxifolium',
+      'Phyllocladus spp.',
+    ],
+    fuentes: [wwf('im1001', 'Kinabalu montane alpine meadows'), RESOLVE],
+  },
+
+  // IN/PK · ECO_ID 314 · bioma 13 · confianza media
+  aravalli_matorral_espinoso: {
+    id: 'aravalli_matorral_espinoso',
+    nombre: 'Matorral espinoso del oeste del Aravalli',
+    emoji: '🌾',
+    color: '#B09A5C',
+    resumen: 'A ambos lados de la frontera entre la India y Pakistán: Gujarat, Rajasthan, Haryana, Punjab y la parte baja de Jammu y Cachemira, del lado indio. WWF la llamaba matorral espinoso del noroeste: 188.500 millas cuadradas, unos 488.200 km², en estado crítico. Llueven menos de 750 mm al año, el calor pasa los 45 °C y el invierno baja de cero. Más del 90 % del hábitat natural está convertido. Pesan el pastoreo intensivo, la leña, las quemas para pastura y las canteras de mármol del Aravalli. Sesenta áreas protegidas suman unos 11.000 km², poco más del 2 %.',
+    vegetacion: 'Matorral espinoso bajo y abierto: dominan la goma arábiga (Senegalia senegal) y Vachellia leucophloea, con el khejri (Prosopis cineraria), Capparis zeylanica, Salvadora y matorral de Euphorbia en lo más seco. También el azufaifo silvestre (Ziziphus nummularia), Anogeissus pendula y Tamarix cerca de la costa. En los tramos rocosos de suelo pobre crece una comunidad de Cassia y palash (Butea monosperma).',
+    fauna: 'Unos noventa mamíferos: el leopardo (Panthera pardus), el caracal (Caracal caracal), la chinkara (Gazella bennettii), el antílope de cuatro cuernos (Tetracerus quadricornis) y el antílope negro (Antilope cervicapra). Endémicos estrictos: los murciélagos Triaenops persicus y Rhinopoma muscatellum. Más de 400 aves, con la prinia de Burnes (Prinia burnesii), endémica, y la avutarda india (Ardeotis nigriceps) y el sisón bengalí chico (Sypheotides indicus), amenazados.',
+    suelos: 'Tierras bajas aluviales y planas que suben a cerros bajos. La ficha de WWF da dos datos de suelo: hay manchones muy salinos que suelen quedar pelados, y los tramos rocosos tienen suelo pobre. Con menos de 750 mm y calor extremo, el agua y la sal son las dos cosas a medir en un predio antes de decidir qué sembrar. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Senegalia senegal',
+      'Prosopis cineraria',
+      'Vachellia leucophloea',
+      'Ziziphus nummularia',
+      'Salvadora persica',
+    ],
+    fuentes: [wwf('im1303', 'Northwestern thorn scrub forests'), RESOLVE],
+  },
+
+  // IN · ECO_ID 316 · bioma 13 (así lo clasifica RESOLVE) · confianza media
+  manglares_godavari_krishna: {
+    id: 'manglares_godavari_krishna',
+    nombre: 'Manglares del Godavari y el Krishna',
+    emoji: '🦩',
+    color: '#3A6670',
+    resumen: 'Parches angostos y dispersos sobre la costa este de la India, con los bloques grandes en los estuarios del Godavari y el Krishna: 2.700 millas cuadradas, unos 7.000 km², en estado crítico, al que WWF lo subió desde en peligro por las amenazas que siguen. Se desmonta para camaroneras y agricultura, el agua dulce se desvía para riego y la escorrentía agrícola contamina; también pesan las plantaciones, la ciudad y los puertos. Tres áreas protegidas, casi todas degradadas, suman 930 km², un 14 %.',
+    vegetacion: 'Mangle negro (Avicennia marina y A. officinalis), Rhizophora, Bruguiera, Ceriops, Aegiceras corniculatum, Lumnitzera racemosa, Excoecaria agallocha, Sonneratia apetala y Xylocarpus mekongensis, con Derris trifoliata, Dalbergia spinosa y el acanto de mar (Acanthus ilicifolius). En el salitral, Suaeda, Salicornia brachiata, Arthrocnemum indicum y la verdolaga de playa (Sesuvium portulacastrum).',
+    fauna: 'Cocodrilos y varanos; aves acuáticas como el pelícano oriental (Pelecanus philippensis), espátulas, flamencos y la cigüeña pintada (Mycteria leucocephala); y el sisón bengalí chico (Sypheotides indicus) en los bordes. Abajo, cangrejos violinistas, ermitaños y saltarines del barro.',
+    suelos: 'La ficha de WWF no tiene información de clima ni de suelos. Es planicie intermareal de estuario: barro salino que la marea inunda y drena, con salitrales de Salicornia y Suaeda hacia tierra. Lo que la ficha registra es que desmontarlo para camaroneras o cultivo, o quitarle el agua dulce, lo destruye. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Avicennia marina',
+      'Sonneratia apetala',
+      'Excoecaria agallocha',
+      'Xylocarpus mekongensis',
+      'Aegiceras corniculatum',
+    ],
+    fuentes: [wwf('im1401', 'Godavari-Krishna mangroves'), RESOLVE],
+  },
+
+  // PK · ECO_ID 317 · bioma 13 · confianza baja
+  desierto_valle_indo: {
+    id: 'desierto_valle_indo',
+    nombre: 'Desierto del valle del Indo',
+    emoji: '🐏',
+    color: '#C4A86E',
+    resumen: 'El valle del Indo en Pakistán, entre el pie de la sierra de Sulaimán al oeste y el río Chenab al este: 7.500 millas cuadradas, unos 19.400 km², vulnerable. Calor de más de 45 °C en verano y casi helada en invierno. La ficha de WWF da para lluvia 640 a 760 mm al año, un número que no cuadra con un desierto ni con su propia descripción del clima, así que esta ficha no lo usa. Según WWF el clima no sirve para asentarse, cultivar ni pastorear, y por eso las amenazas directas pesan menos. Una sola área protegida, Thal, de 13.290 km², casi el 70 %.',
+    vegetacion: 'Matorral espinoso de desierto con manchones aislados de Prosopis, el jal (Salvadora oleoides) y Capparis. En los matorrales espinosos más altos, acacias, tamariscos, el siris (Albizia lebbeck) y la morera blanca (Morus alba).',
+    fauna: '32 mamíferos y 190 aves, ningún endémico. Especies foco: el lobo (Canis lupus), la hiena rayada (Hyaena hyaena), el caracal (Caracal caracal), el leopardo (Panthera pardus) y el urial del Punjab (Ovis vignei punjabiensis).',
+    suelos: 'La ficha de WWF no tiene información de suelos ni de geología, y su dato de lluvia no es confiable. Lo que se sabe de cierto por la fuente es el calor extremo y que es desierto de matorral espinoso; sin datos de agua y de suelo, esta ficha no se anima a más. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Salvadora oleoides',
+      'Prosopis cineraria',
+      'Capparis decidua',
+      'Albizia lebbeck',
+      'Tamarix aphylla',
+    ],
+    fuentes: [wwf('im1302', 'Indus Valley desert'), RESOLVE],
+  },
+
+  // IN/PK · ECO_ID 318 · bioma 13 · confianza media
+  desierto_thar: {
+    id: 'desierto_thar',
+    nombre: 'Desierto de Thar',
+    emoji: '🐪',
+    color: '#CDB078',
+    resumen: 'El desierto al oeste de la sierra Aravalli: Gujarat, Rajasthan y Punjab del lado indio, Punjab y Sind del lado pakistaní: 92.200 millas cuadradas, unos 238.800 km², vulnerable. Toda la lluvia cae con el monzón del suroeste, de julio a septiembre: 100 a 500 mm. Va de casi helada en invierno a más de 50 °C en verano. El pastoreo intensivo de ovejas y cabras baja la fertilidad del suelo y cambia pastos perennes por anuales que no se comen; el canal Indira Gandhi trajo riego a lo que era desierto no cultivable. Once áreas protegidas suman casi 44.000 km², un 18 %.',
+    vegetacion: 'Pastos: Eragrostis, Aristida adscensionis, Cenchrus biflorus, Cymbopogon, Lasiurus scindicus, Aeluropus lagopoides, Panicum y Sporobolus. Árboles y arbustos de matorral: la acacia arábiga (Vachellia nilotica), el khejri (Prosopis cineraria), Prosopis juliflora, el tamarisco (Tamarix aphylla), el azufaifo (Ziziphus mauritiana), el ker (Capparis decidua), el phog (Calligonum polygonoides), Calotropis, Aerva, Crotalaria y Haloxylon salicornicum.',
+    fauna: '41 mamíferos, ningún endémico: el antílope negro (Antilope cervicapra), la chinkara (Gazella bennettii), el caracal (Caracal caracal) y el zorro bengalí (Vulpes bengalensis). 141 aves, con la avutarda india (Ardeotis nigriceps), amenazada. Por el desierto pasa una ruta migratoria de grullas (Grus grus, Grus virgo) y flamencos.',
+    suelos: 'La ficha de WWF dice que sólo un 10 % son médanos; el 90 % restante son formas rocosas, fondos compactados de lagos salados y áreas entre médanos y de médanos fijos. Con 100 a 500 mm en tres meses, todo depende del agua; la fuente marca dos cosas para el manejo: el sobrepastoreo ya bajó la fertilidad, y el riego por canal está cambiando el paisaje. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Prosopis cineraria',
+      'Capparis decidua',
+      'Calligonum polygonoides',
+      'Lasiurus scindicus',
+      'Ziziphus mauritiana',
+    ],
+    fuentes: [wwf('im1304', 'Thar desert'), RESOLVE],
+  },
+
+  // ID/MY/BN · ECO_ID 322 · bioma 14 · confianza baja
+  manglares_plataforma_sonda: {
+    id: 'manglares_plataforma_sonda',
+    nombre: 'Manglares de la plataforma de la Sonda',
+    emoji: '🐒',
+    color: '#356770',
+    resumen: 'Los manglares de las costas de Borneo y Sumatra, en Indonesia, Malasia y Brunéi: One Earth da 3.753 miles de hectáreas, unos 37.500 km². Costa de ciclones frecuentes, oleaje fuerte y mareas muy amplias, sobre el Cinturón de Fuego, con sismos, volcanes y a veces tsunamis. Queda más o menos la mitad del manglar, casi todo degradado: tala para leña, carbón y madera, camaroneras y conversión agrícola. No se encontró ficha de WWF para esta ecorregión; la fuente es One Earth.',
+    vegetacion: 'Cinco asociaciones, dominadas por Avicennia, Rhizophora, Sonneratia, Bruguiera o la palma nipa, con unas 28 especies en total: Avicennia marina, Rhizophora mucronata, Sonneratia alba, Bruguiera gymnorrhiza, Ceriops tagal y Nypa fruticans.',
+    fauna: 'El mono narigudo (Nasalis larvatus), en Borneo pero no en Sumatra; también el gato leopardo (Prionailurus bengalensis), el gato cabeza plana (Prionailurus planiceps), la nutria lisa (Lutrogale perspicillata) y el milano brahmán (Haliastur indus). One Earth no menciona endémicos.',
+    suelos: 'One Earth da el reparto por tipo de barro: hacia el mar, sedimento donde crecen Avicennia y Sonneratia; más adentro, barro blando y profundo con Rhizophora y Bruguiera; y más adentro todavía, suelo más firme con más agua dulce, donde domina la nipa. Es planicie intermareal: lo que mata el manglar es drenarlo, rellenarlo o cortarle la marea. El reparto de clases de suelo adentro del polígono no se relevó —ni HWSD v2 ni SoilGrids—, así que esta ficha no propone modificador de aptitud y hereda el del bioma.',
+    saberes: [],
+    especies: [
+      'Rhizophora mucronata',
+      'Avicennia marina',
+      'Sonneratia alba',
+      'Bruguiera gymnorrhiza',
+      'Nypa fruticans',
+    ],
+    fuentes: [ONE_EARTH_322, RESOLVE],
   },
 };
