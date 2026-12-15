@@ -99,7 +99,7 @@ describe('catálogos de fichas', () => {
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(322);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(323);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -152,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 397 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 399 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(397);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(399);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -480,20 +480,24 @@ describe('lista blanca de ecorregiones', () => {
     }
   });
 
-  it('África arranca por el miombo: tres ECO_ID y dos fichas', () => {
+  it('África va por el miombo y el mopane: cinco ECO_ID y tres fichas', () => {
     // El reino afrotropical tiene 116 ecorregiones y tenía ficha en siete,
     // las siete de Arabia y por el paquete de Medio Oriente. África al sur del
     // Sahara estaba entera en cero. Las 39 y 36 son una sola formación y van a
-    // una sola ficha; la 42 es otro sistema y tiene la suya; las otras 106
-    // siguen cayendo al bioma global a propósito.
+    // una sola ficha; la 42 es otro sistema y tiene la suya; las 65 y 34 son el
+    // mopane, una formación partida en dos ecorregiones de la misma bioregión
+    // que el miombo; las otras 104 siguen cayendo al bioma global a propósito.
     expect(fichaDeEcorregion(39)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(36)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(42)).toBe('miombo_seco');
-    // Las vecinas del mismo bloque del encargo, todavía sin ficha: el mopane
-    // zambeziano y el bushveld central. Y el 66, Zambezian-Limpopo mixed
-    // woodlands, que es donde cae Nyimba: dos fuentes del bloque lo citan y
-    // ninguna ficha lo cubre.
-    for (const eco of [65, 38, 66]) {
+    expect(fichaDeEcorregion(65)).toBe('mopane');
+    expect(fichaDeEcorregion(34)).toBe('mopane');
+    // Las vecinas del mismo bloque del encargo, todavía sin ficha: el bushveld
+    // central, que es donde está la única medición de forraje que la ficha del
+    // mopane usa como referencia, y el 66, Zambezian-Limpopo mixed woodlands,
+    // que es donde cae Nyimba: dos fuentes del bloque lo citan y ninguna ficha
+    // lo cubre.
+    for (const eco of [38, 66]) {
       expect(fichaDeEcorregion(eco), String(eco)).toBeNull();
     }
   });
