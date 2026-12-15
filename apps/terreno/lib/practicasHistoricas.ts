@@ -37,7 +37,23 @@ import type { PracticaHistorica } from './biomaTipos';
  * práctica: no prueba que la fuente diga lo que decimos —eso no lo puede probar
  * un test— pero deja cada afirmación a un clic de ser desmentida.
  *
- * ESTADO, al 13/12/2026
+ * ESTADO, al 15/12/2026
+ *
+ * 474 entradas sobre 242 fichas. De las 42 fichas indomalayas que existían al
+ * cerrar el 13/12 queda una sin ninguna práctica, `pinar_sumatra`. Las 62 que
+ * entraron después (el bloque de Indochina y las 44 que cerraron la región, el
+ * 14/12) llegaron sin prácticas: Indomalaya tiene hoy 104 fichas y 63 en cero.
+ *
+ * - **El 225 entra el 15/12.** La roza karen de Ban Rai Pa, en Thong Pha Phum
+ *   (Thaksin University, 2016). Las aldeas de Thung Yai dan 237, pero las de la
+ *   parte baja de Thong Pha Phum dan 225.
+ * - **El 305 sigue en cero tras otro intento.** El bosque consuetudinario de
+ *   Bona ni Dolok (Sipahutar, Tapanuli Utara) tiene reglas escritas, pero la
+ *   aldea da 279; el pastoreo gayo de búfalos sueltos (peruweren) se estudió en
+ *   aldeas de Linge que dan 278, e Isaq, la cabecera, da 279. El pinar del 305
+ *   son sobre todo lomas sin aldeas, y ninguna fuente sitúa una práctica adentro.
+ *
+ * ESTADO anterior, al 13/12/2026
  *
  * 473 entradas sobre 241 fichas. Indomalaya baja a 2 fichas sin ninguna
  * práctica, de 42.
@@ -6330,6 +6346,25 @@ export const PRACTICAS_POR_FICHA: Record<string, PracticaHistorica[]> = {
         'El artículo registra que los jakun que viven al borde del bosque pantanoso de turba del sudeste de Pahang cortan el ratán en distintos lugares por turnos, y dejan en cada mancha bastantes tallos enteros para que rebroten antes de seguir. La misma costumbre regulaba la pesca con tuba, un veneno vegetal: se usaba una vez al año y sólo en los arroyos chicos, para no dejar sin peces a las aldeas de aguas abajo. Las quejas que recoge son contra los venenos químicos de gente de afuera, que mataron peces por semanas, y contra la tala de los árboles grandes que sostienen al ratán. Para quien diseña sobre una turbera con vecinos, la cosecha se reparte en el espacio y en el año, y el límite se pone pensando en quien está río abajo.',
       fuentes: [
         { label: 'Journal of Tropical Forest Science 31(3), FRIM (2019) — Kamal-Solhaimi y Lim, Forest Reserve as an Inclusive or Exclusive Space? Engaging Orang Asli as Stakeholder in Protected Area Management', url: 'https://jtfs.frim.gov.my/jtfs/article/download/196/133/280' },
+      ],
+    },
+  ],
+
+  // ── Bosque deciduo de tierras bajas del Chao Phraya (225) ─────────────────
+  // Ban Rai Pa, Huai Khayeng, Thong Pha Phum, Kanchanaburi. La fuente no da
+  // coordenadas; GeoNames tiene Ban Rai Pa en Huai Khayeng (14,5731/98,5939),
+  // con su escuela y su templo al lado, y da 225. Es el pueblo que el artículo
+  // describe a unos 35 km de Thong Pha Phum, sobre la meseta del Tenasserim.
+  chao_phraya_deciduo: [
+    {
+      practica: 'La roza karen de siete a diez años sobre bambusal en Ban Rai Pa',
+      periodo: 'Sistema de los abuelos, registrado en entrevistas de diciembre de 2015 a febrero de 2016, cuando ya no se podía sostener completo',
+      tipo: 'cultivo',
+      vigencia: 'en_retroceso',
+      detalle:
+        'El artículo registra que los karen pwo de Ban Rai Pa abrían la chacra en bambusal o en una roza vieja ya rebrotada, la quemaban y sembraban arroz de secano al empezar las lluvias, y no volvían a ese lote hasta que pasaban unos siete a diez años —un vecino dice que más de diez— para que el suelo recuperara la fertilidad. Cada familia trabajaba no más de unos 10 rai con su propia mano de obra y comía lo que sembraba. La misma regla de medida rige el monte: los brotes de bambú muy chicos o muy grandes no se cortan, hay un período fijo para cortarlos, y no se cazan cálaos ni gibones. La ley del parque nacional ya no deja rotar así, y parte del pueblo pasó al maíz forrajero, el caucho y la palma aceitera. Para quien diseña sobre una ladera de bosque seco, el descanso largo es lo que hace la fertilidad, y achicar la chacra o acortar la vuelta la consume.',
+      fuentes: [
+        { label: 'Journal of Humanities and Social Sciences, Thaksin University 11(2) (2016) — Chaichana y Udomsap, «Lue Ka Wo»: el modo de vida de los karen pwo de Ban Rai Pa, Huai Khayeng, Thong Pha Phum, Kanchanaburi (en tailandés)', url: 'https://so02.tci-thaijo.org/index.php/HUSOTSU/article/download/167670/120808/' },
       ],
     },
   ],
