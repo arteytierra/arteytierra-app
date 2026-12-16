@@ -105,15 +105,27 @@ describe('la que entró en el último intento', () => {
   });
 });
 
-describe('las dos que siguen en cero', () => {
-  it('chao_phraya_deciduo y pinar_sumatra no tienen entrada', () => {
-    // 225: el candidato de Kaeng Krachan no tiene coordenada de aldea, y las
-    // aldeas karen de Laiwo dan 237. 305: las aldeas gayo y de Kerinci que se
-    // ubicaron dan 278 o 279.
+describe('la que entró el 15/12', () => {
+  it('la roza karen de Ban Rai Pa está en el deciduo del Chao Phraya', () => {
+    // Ban Rai Pa (Huai Khayeng, Thong Pha Phum) da 225; las aldeas de Laiwo, en
+    // Thung Yai, dan 237 y no sirven para esta ficha.
     expect(fichaDeEcorregion(225)).toBe('chao_phraya_deciduo');
+    expect(fichaDeEcorregion(237)).not.toBe('chao_phraya_deciduo');
+    const p = practicasDeFicha('chao_phraya_deciduo');
+    expect(p).toHaveLength(1);
+    expect(p[0]!.tipo).toBe('cultivo');
+    expect(p[0]!.vigencia).toBe('en_retroceso');
+    expect(p[0]!.detalle).toMatch(/siete a diez años/);
+    expect(p[0]!.detalle).toMatch(/parque nacional/);
+    expect(p[0]!.fuentes[0]!.url).toMatch(/tci-thaijo\.org/);
+  });
+});
+
+describe('la que sigue en cero', () => {
+  it('pinar_sumatra no tiene entrada', () => {
+    // Bona ni Dolok (Sipahutar) da 279; las aldeas de Linge con peruweren dan
+    // 278, e Isaq da 279. Ninguna fuente sitúa una práctica dentro del 305.
     expect(fichaDeEcorregion(305)).toBe('pinar_sumatra');
-    for (const id of ['chao_phraya_deciduo', 'pinar_sumatra']) {
-      expect(PRACTICAS_POR_FICHA[id], id).toBeUndefined();
-    }
+    expect(PRACTICAS_POR_FICHA['pinar_sumatra']).toBeUndefined();
   });
 });

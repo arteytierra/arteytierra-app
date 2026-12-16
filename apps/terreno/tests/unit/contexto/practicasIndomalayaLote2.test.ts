@@ -48,11 +48,13 @@ describe('las mudanzas del lote: el ECO_ID manda sobre el nombre', () => {
   });
 
   it('el proyecto entre Chai Nat y Sing Buri es planicie inundable, no bosque deciduo', () => {
-    // 224 es la planicie; 225, el deciduo del Chao Phraya, sigue en cero.
+    // 224 es la planicie; 225 es el deciduo del Chao Phraya, que se abrió el
+    // 15/12/2026 con otra fuente y otro lugar (Ban Rai Pa, Thong Pha Phum).
     expect(fichaDeEcorregion(224)).toBe('pantanos_chao_phraya');
     expect(fichaDeEcorregion(225)).toBe('chao_phraya_deciduo');
     expect(practicasDeFicha('pantanos_chao_phraya')).toHaveLength(2);
-    expect(PRACTICAS_POR_FICHA['chao_phraya_deciduo']).toBeUndefined();
+    expect(practicasDeFicha('chao_phraya_deciduo')).toHaveLength(1);
+    expect(practicasDeFicha('chao_phraya_deciduo')[0]!.detalle).not.toMatch(/Chai Nat|Sing Buri/);
   });
 
   it('la aldea de Air Terjun es montano, aunque el centroide del distrito sea el pinar', () => {

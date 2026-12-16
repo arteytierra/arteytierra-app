@@ -169,7 +169,9 @@ describe('las dos que ya estaban escritas, con la misma fuente', () => {
     expect(fichaDeEcorregion(224)).toBe('pantanos_chao_phraya');
     expect(fichaDeEcorregion(225)).toBe('chao_phraya_deciduo');
     expect(practicasDeFicha('pantanos_chao_phraya')).toHaveLength(2);
-    expect(PRACTICAS_POR_FICHA['chao_phraya_deciduo']).toBeUndefined();
+    // `chao_phraya_deciduo` se abrió el 15/12/2026 con la roza karen de Ban
+    // Rai Pa, no con Bang Kum.
+    expect(practicasDeFicha('chao_phraya_deciduo')[0]!.detalle).not.toMatch(/Bang Kum/);
   });
 });
 
@@ -275,8 +277,9 @@ describe('las fuentes y los totales del lote', () => {
     // El 13/12/2026 el cierre de Indomalaya sumó doce entradas sobre doce
     // fichas que estaban en cero: 472 sobre 240. El último
     // intento sumó el ratán jakun en `pantanos_turba_malaca`: 473 sobre 241.
-    expect(fichas).toHaveLength(241);
-    expect(total).toBe(473);
+    // El 15/12 entró la roza karen en `chao_phraya_deciduo`: 474 sobre 242.
+    expect(fichas).toHaveLength(242);
+    expect(total).toBe(474);
   });
 
   it('ninguna fuente cuelga de un repositorio que sólo aloja', () => {
@@ -313,6 +316,7 @@ describe('las fuentes y los totales del lote', () => {
     expect(ids).toHaveLength(11);
     // El 13/12/2026 el cierre de Indomalaya abrió nueve de estas once. Siguen en
     // cero las dos que no tienen ni coordenada ni fuente que aguante.
-    expect(ids.filter((id) => !PRACTICAS_POR_FICHA[id])).toEqual(['chao_phraya_deciduo', 'pinar_sumatra']);
+    // El 15/12/2026 entró `chao_phraya_deciduo`; queda el pinar.
+    expect(ids.filter((id) => !PRACTICAS_POR_FICHA[id])).toEqual(['pinar_sumatra']);
   });
 });

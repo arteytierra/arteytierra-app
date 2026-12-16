@@ -129,8 +129,9 @@ describe('las fuentes y los totales de la repesca', () => {
     // El 13/12/2026 el cierre de Indomalaya sumó doce entradas sobre doce
     // fichas que estaban en cero: 472 sobre 240. El último
     // intento sumó el ratán jakun en `pantanos_turba_malaca`: 473 sobre 241.
-    expect(fichas).toHaveLength(241);
-    expect(total).toBe(473);
+    // El 15/12 entró la roza karen en `chao_phraya_deciduo`: 474 sobre 242.
+    expect(fichas).toHaveLength(242);
+    expect(total).toBe(474);
     // Y la ficha de contexto ve lo mismo que el catálogo, que es lo que se imprime.
     for (const id of IDS) {
       expect(fichaPorId(id)?.practicas, id).toHaveLength(practicasDeFicha(id).length);
@@ -146,7 +147,8 @@ describe('las fuentes y los totales de la repesca', () => {
     expect(ids).toHaveLength(11);
     // El 13/12/2026 el cierre de Indomalaya abrió nueve de estas once. Siguen en
     // cero las dos que no tienen ni coordenada ni fuente que aguante.
-    expect(ids.filter((id) => !PRACTICAS_POR_FICHA[id])).toEqual(['chao_phraya_deciduo', 'pinar_sumatra']);
+    // El 15/12/2026 entró `chao_phraya_deciduo`; queda el pinar.
+    expect(ids.filter((id) => !PRACTICAS_POR_FICHA[id])).toEqual(['pinar_sumatra']);
   });
 
   it('el devrai lleva dos fuentes porque la del editor está cerrada por el camino', () => {
