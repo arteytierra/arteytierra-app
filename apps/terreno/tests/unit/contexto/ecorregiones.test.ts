@@ -99,7 +99,7 @@ describe('catálogos de fichas', () => {
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(324);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(325);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -152,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 400 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 401 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(400);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(401);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -480,25 +480,28 @@ describe('lista blanca de ecorregiones', () => {
     }
   });
 
-  it('África va por el miombo, el mopane y el bushveld: seis ECO_ID y cuatro fichas', () => {
+  it('África va por el miombo, el mopane, el bushveld y el Limpopo: siete ECO_ID y cinco fichas', () => {
     // El reino afrotropical tiene 116 ecorregiones y tenía ficha en siete,
     // las siete de Arabia y por el paquete de Medio Oriente. África al sur del
     // Sahara estaba entera en cero. Las 39 y 36 son una sola formación y van a
     // una sola ficha; la 42 es otro sistema y tiene la suya; las 65 y 34 son el
     // mopane, una formación partida en dos ecorregiones de la misma bioregión
     // que el miombo; la 38 es el bushveld central, que entró el 15/12/2026 y es
-    // la primera del reino con mediciones propias adentro del polígono; las
-    // otras 103 siguen cayendo al bioma global a propósito.
+    // la primera del reino con mediciones propias adentro del polígono; el 66
+    // es el bosque mixto zambeziano-Limpopo, del 16/12/2026, que es la primera
+    // con la carga publicada por un ministerio y con rendimientos agrícolas
+    // medidos; las otras 102 siguen cayendo al bioma global a propósito.
     expect(fichaDeEcorregion(39)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(36)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(42)).toBe('miombo_seco');
     expect(fichaDeEcorregion(65)).toBe('mopane');
     expect(fichaDeEcorregion(34)).toBe('mopane');
     expect(fichaDeEcorregion(38)).toBe('bushveld_central');
-    // La vecina del mismo bloque del encargo que sigue sin ficha: el 66,
-    // Zambezian-Limpopo mixed woodlands, que es donde cae Nyimba: dos fuentes
-    // del bloque lo citan y ninguna ficha lo cubre.
-    expect(fichaDeEcorregion(66)).toBeNull();
+    expect(fichaDeEcorregion(66)).toBe('zambezian_limpopo');
+    // La vecina del mismo bloque del encargo que sigue sin ficha: el 64,
+    // Zambezian Baikiaea woodlands, el bosque de teca sobre arena del Kalahari,
+    // que es la otra formación zambeziana grande sin cubrir.
+    expect(fichaDeEcorregion(64)).toBeNull();
   });
 
   it('las dos mitades no se pisan: ningún ECO_ID está en las dos', () => {

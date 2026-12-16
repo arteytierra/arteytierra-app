@@ -67,7 +67,7 @@
  *
  * ## Lo que estos lotes no cubren
  *
- * Las otras 103 ecorregiones del reino siguen cayendo al bioma global. El orden
+ * Las otras 102 ecorregiones del reino siguen cayendo al bioma global. El orden
  * que viene está en el encargo de la fase 5: el resto de las sabanas y el mopane,
  * después el Congo y los bosques húmedos de África occidental, después el Karoo
  * y los desiertos del suroeste, después los pastizales de montaña y los
@@ -94,9 +94,14 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   65: 'mopane',                   // Zambezian mopane woodlands
   34: 'mopane',                   // Angolan mopane woodlands
 
-  // El bushveld central, la sabana arquetipica: es la ecorregion sobre la que
-  // esta escrito el +20 del bioma global, asi que el numero y la razon de
+  // El bushveld central, la sabana arquetípica: es la ecorregión sobre la que
+  // está escrito el +20 del bioma global, así que el número y la razón de
   // pasturas se conservan. Lo que la ficha agrega es la magnitud, y es la
-  // primera del reino que la tiene medida adentro del poligono.
+  // primera del reino que la tiene medida adentro del polígono.
   38: 'bushveld_central',        // Central bushveld
+
+  // El bosque mixto zambeziano-Limpopo, donde cae Nyimba: la primera del reino
+  // con la carga publicada por un ministerio y con rendimientos agrícolas
+  // medidos por hectárea. También conserva el +20 y le cambia la razón.
+  66: 'zambezian_limpopo',      // Zambezian-Limpopo mixed woodlands
 };
