@@ -99,7 +99,7 @@ describe('catálogos de fichas', () => {
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(325);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(326);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -152,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 401 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 402 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(401);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(402);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -480,7 +480,7 @@ describe('lista blanca de ecorregiones', () => {
     }
   });
 
-  it('África va por el miombo, el mopane, el bushveld y el Limpopo: siete ECO_ID y cinco fichas', () => {
+  it('África va por el miombo, el mopane, el bushveld, el Limpopo y la teca: ocho ECO_ID y seis fichas', () => {
     // El reino afrotropical tiene 116 ecorregiones y tenía ficha en siete,
     // las siete de Arabia y por el paquete de Medio Oriente. África al sur del
     // Sahara estaba entera en cero. Las 39 y 36 son una sola formación y van a
@@ -490,7 +490,10 @@ describe('lista blanca de ecorregiones', () => {
     // la primera del reino con mediciones propias adentro del polígono; el 66
     // es el bosque mixto zambeziano-Limpopo, del 16/12/2026, que es la primera
     // con la carga publicada por un ministerio y con rendimientos agrícolas
-    // medidos; las otras 102 siguen cayendo al bioma global a propósito.
+    // medidos; el 64 es el bosque de teca sobre arena del Kalahari, del
+    // 16/12/2026, la más grande de las seis y la primera del reino con
+    // fitomasa herbácea medida adentro del polígono; las otras 101
+    // siguen cayendo al bioma global a propósito.
     expect(fichaDeEcorregion(39)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(36)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(42)).toBe('miombo_seco');
@@ -498,10 +501,13 @@ describe('lista blanca de ecorregiones', () => {
     expect(fichaDeEcorregion(34)).toBe('mopane');
     expect(fichaDeEcorregion(38)).toBe('bushveld_central');
     expect(fichaDeEcorregion(66)).toBe('zambezian_limpopo');
-    // La vecina del mismo bloque del encargo que sigue sin ficha: el 64,
-    // Zambezian Baikiaea woodlands, el bosque de teca sobre arena del Kalahari,
-    // que es la otra formación zambeziana grande sin cubrir.
-    expect(fichaDeEcorregion(64)).toBeNull();
+    expect(fichaDeEcorregion(64)).toBe('zambezian_baikiaea');
+    // La vecina del mismo bloque del encargo que sigue sin ficha: el 47,
+    // Kalahari Acacia woodlands, que comparte con el 64 la arena del
+    // Kalahari y es la que sigue hacia el suroeste seco. Se verificó hoy
+    // contra RESOLVE: la coordenada de Tsumkwe, en Namibia, cae en el 47
+    // y no en el 64.
+    expect(fichaDeEcorregion(47)).toBeNull();
   });
 
   it('las dos mitades no se pisan: ningún ECO_ID está en las dos', () => {

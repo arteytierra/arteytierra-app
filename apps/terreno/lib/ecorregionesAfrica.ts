@@ -67,7 +67,7 @@
  *
  * ## Lo que estos lotes no cubren
  *
- * Las otras 102 ecorregiones del reino siguen cayendo al bioma global. El orden
+ * Las otras 101 ecorregiones del reino siguen cayendo al bioma global. El orden
  * que viene está en el encargo de la fase 5: el resto de las sabanas y el mopane,
  * después el Congo y los bosques húmedos de África occidental, después el Karoo
  * y los desiertos del suroeste, después los pastizales de montaña y los
@@ -99,6 +99,11 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   // pasturas se conservan. Lo que la ficha agrega es la magnitud, y es la
   // primera del reino que la tiene medida adentro del polígono.
   38: 'bushveld_central',        // Central bushveld
+
+  // El bosque de teca sobre arena profunda del Kalahari: 36,05 millones
+  // de hectáreas en cinco países, la ecorregión más grande que este
+  // catálogo cubrió en el reino. Ficha propia desde el 16/12/2026.
+  64: 'zambezian_baikiaea',     // Zambezian Baikiaea woodlands
 
   // El bosque mixto zambeziano-Limpopo, donde cae Nyimba: la primera del reino
   // con la carga publicada por un ministerio y con rendimientos agrícolas
