@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { esperarHidratacion, juntarErroresDePagina } from './helpers';
 
 test.describe('Centro de ayuda', () => {
   test('index carga con buscador y categorías', async ({ page }) => {
@@ -8,7 +9,11 @@ test.describe('Centro de ayuda', () => {
   });
 
   test('búsqueda actualiza URL con ?q=', async ({ page }) => {
+    const errores = juntarErroresDePagina(page);
     await page.goto('/ayuda');
+    // El debounce que escribe ?q= es del cliente: sin hidratar, tipear no hace nada.
+    await esperarHidratacion(page);
+    expect(errores).toEqual([]);
     const input = page.getByPlaceholder(/cómo/i);
     await input.fill('certificado');
     // Debounce 240ms

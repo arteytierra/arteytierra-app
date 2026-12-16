@@ -16,6 +16,16 @@ archivos, nunca corre.** Pasó: cuatro jobs (`process-webhook-deliveries`,
 `process-scheduled-deletions`, `weekly-db-snapshot`, `refresh-recommendations`)
 estuvieron meses escritos y sin scheduler. Se arreglaron en `6e6318d`.
 
+## El secret tiene que estar en los dos lados
+
+`CRON_SECRET` va **en Vercel** (proyecto `arteytierra-app-web`, lo lee la ruta
+`/api/cron/[job]`) **y en GitHub** (Settings → Secrets and variables → Actions,
+lo manda `cron.yml`), con el mismo valor. Si falta en GitHub, el header sale
+vacío y todo responde 401; si falta en Vercel, la ruta rechaza cualquier token.
+Pasó: los 11 jobs de Actions fallaron todas sus corridas de julio a diciembre de
+2026 porque el secret sólo se había cargado en Vercel. Desde entonces cada paso
+de `cron.yml` corta con un error que lo dice.
+
 ## Los doce
 
 | Job | Cuándo | Qué hace |

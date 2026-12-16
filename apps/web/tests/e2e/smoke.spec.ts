@@ -9,12 +9,15 @@ test.describe('Smoke · navegación pública', () => {
 
   test('catálogo de cursos lista productos', async ({ page }) => {
     await page.goto('/cursos');
-    await expect(page.locator('h1')).toContainText(/curso/i);
+    // El h1 es el lema de la página ("Aprender haciendo en un espacio vivo."),
+    // no la palabra "cursos": la regex vieja nunca coincidió con el diseño actual.
+    await expect(page.locator('h1')).toContainText(/aprender haciendo/i);
   });
 
   test('blog lista posts publicados', async ({ page }) => {
     await page.goto('/blog');
-    await expect(page.locator('h1')).toContainText(/diario|blog/i);
+    // El h1 es "Notas desde el monte."; la regex /diario|blog/ era de un diseño anterior.
+    await expect(page.locator('h1')).toContainText(/notas desde el monte/i);
   });
 
   test('JSON-LD Organization presente en home', async ({ page }) => {
