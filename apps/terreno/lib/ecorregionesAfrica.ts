@@ -67,7 +67,7 @@
  *
  * ## Lo que estos lotes no cubren
  *
- * Las otras 106 ecorregiones del reino siguen cayendo al bioma global. El orden
+ * Las otras 103 ecorregiones del reino siguen cayendo al bioma global. El orden
  * que viene está en el encargo de la fase 5: el resto de las sabanas y el mopane,
  * después el Congo y los bosques húmedos de África occidental, después el Karoo
  * y los desiertos del suroeste, después los pastizales de montaña y los
@@ -87,4 +87,16 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   // de punta a punta, y el único tramo del miombo donde el desmonte contra la
   // tsetsé queda abierto.
   42: 'miombo_seco',              // Dry miombo woodlands
+
+  // El mopane — el lote del 15/12/2026, que no corrige el número de pasturas:
+  // lo deja en +20 y le cambia la razón, porque acá el herbívoro no vive de la
+  // gramínea sino de la hoja caída del mopane, que es lo que está medido.
+  65: 'mopane',                   // Zambezian mopane woodlands
+  34: 'mopane',                   // Angolan mopane woodlands
+
+  // El bushveld central, la sabana arquetipica: es la ecorregion sobre la que
+  // esta escrito el +20 del bioma global, asi que el numero y la razon de
+  // pasturas se conservan. Lo que la ficha agrega es la magnitud, y es la
+  // primera del reino que la tiene medida adentro del poligono.
+  38: 'bushveld_central',        // Central bushveld
 };

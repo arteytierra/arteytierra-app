@@ -90,7 +90,7 @@ describe('toda ficha sin cultivos declara por qué', () => {
    * ponerle `cultivos` en el catálogo, y entonces la de abajo —la que exige que
    * las curadas tengan lista y no declaración— empieza a cuidarla.
    */
-  it('las que esperan la lista son exactamente las cincuenta y cinco declaradas', () => {
+  it('las que esperan la lista son exactamente las cincuenta y seis declaradas', () => {
     const porCurar = Object.entries(SIN_CULTIVOS)
       .filter(([, d]) => d.motivo === 'sin_curar')
       .map(([id]) => id)
@@ -102,6 +102,7 @@ describe('toda ficha sin cultivos declara por qué', () => {
       'aravalli_matorral_espinoso',
       'borneo_montano',
       'borneo_tierras_bajas',
+      'bushveld_central',
       'cardamomo_camboya',
       'chin_arakan_montano',
       'chota_nagpur_seco',
@@ -192,7 +193,7 @@ describe('toda ficha sin cultivos declara por qué', () => {
       (a, d) => { a[d.motivo] = (a[d.motivo] ?? 0) + 1; return a; }, {});
     expect(cuenta['no_corresponde']).toBeGreaterThanOrEqual(20);
     expect(cuenta['otro_uso']).toBe(2);          // Pilbara y mulga
-    expect(cuenta['sin_curar']).toBe(55);        // las de cobertura de Indomalaya
+    expect(cuenta['sin_curar']).toBe(56);        // 55 de cobertura de Indomalaya + el bushveld
     expect(Object.keys(cuenta).sort()).toEqual(['no_corresponde', 'otro_uso', 'sin_curar']);
   });
 

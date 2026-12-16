@@ -91,7 +91,7 @@ describe('catálogos de fichas', () => {
     // 22 escritas a mano + 57 americanas + 10 canadienses + 8 europeas
     // + 28 de la UE y sus asociados + 28 de Medio Oriente + 14 del norte de
     // África mediterráneo + 102 de Indomalaya + 2 de Australasia
-    // + 47 sudamericanas + 2 del África tropical y austral.
+    // + 47 sudamericanas + 3 del África tropical y austral.
     //
     // Las de Indomalaya eran 58 hasta el 15/12/2026, cuando entraron las 44
     // que faltaban para cubrir el reino entero.
@@ -99,7 +99,7 @@ describe('catálogos de fichas', () => {
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(322);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(324);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -152,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 397 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 400 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(397);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(400);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -480,22 +480,25 @@ describe('lista blanca de ecorregiones', () => {
     }
   });
 
-  it('África arranca por el miombo: tres ECO_ID y dos fichas', () => {
+  it('África va por el miombo, el mopane y el bushveld: seis ECO_ID y cuatro fichas', () => {
     // El reino afrotropical tiene 116 ecorregiones y tenía ficha en siete,
     // las siete de Arabia y por el paquete de Medio Oriente. África al sur del
     // Sahara estaba entera en cero. Las 39 y 36 son una sola formación y van a
-    // una sola ficha; la 42 es otro sistema y tiene la suya; las otras 106
-    // siguen cayendo al bioma global a propósito.
+    // una sola ficha; la 42 es otro sistema y tiene la suya; las 65 y 34 son el
+    // mopane, una formación partida en dos ecorregiones de la misma bioregión
+    // que el miombo; la 38 es el bushveld central, que entró el 15/12/2026 y es
+    // la primera del reino con mediciones propias adentro del polígono; las
+    // otras 103 siguen cayendo al bioma global a propósito.
     expect(fichaDeEcorregion(39)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(36)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(42)).toBe('miombo_seco');
-    // Las vecinas del mismo bloque del encargo, todavía sin ficha: el mopane
-    // zambeziano y el bushveld central. Y el 66, Zambezian-Limpopo mixed
-    // woodlands, que es donde cae Nyimba: dos fuentes del bloque lo citan y
-    // ninguna ficha lo cubre.
-    for (const eco of [65, 38, 66]) {
-      expect(fichaDeEcorregion(eco), String(eco)).toBeNull();
-    }
+    expect(fichaDeEcorregion(65)).toBe('mopane');
+    expect(fichaDeEcorregion(34)).toBe('mopane');
+    expect(fichaDeEcorregion(38)).toBe('bushveld_central');
+    // La vecina del mismo bloque del encargo que sigue sin ficha: el 66,
+    // Zambezian-Limpopo mixed woodlands, que es donde cae Nyimba: dos fuentes
+    // del bloque lo citan y ninguna ficha lo cubre.
+    expect(fichaDeEcorregion(66)).toBeNull();
   });
 
   it('las dos mitades no se pisan: ningún ECO_ID está en las dos', () => {
