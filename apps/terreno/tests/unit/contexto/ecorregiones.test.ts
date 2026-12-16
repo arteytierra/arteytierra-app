@@ -99,7 +99,7 @@ describe('catálogos de fichas', () => {
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(326);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(327);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -152,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 402 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 403 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(402);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(403);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -480,7 +480,7 @@ describe('lista blanca de ecorregiones', () => {
     }
   });
 
-  it('África va por el miombo, el mopane, el bushveld, el Limpopo y la teca: ocho ECO_ID y seis fichas', () => {
+  it('África va por el miombo, el mopane, el bushveld, el Limpopo, la teca y las acacias: nueve ECO_ID y siete fichas', () => {
     // El reino afrotropical tiene 116 ecorregiones y tenía ficha en siete,
     // las siete de Arabia y por el paquete de Medio Oriente. África al sur del
     // Sahara estaba entera en cero. Las 39 y 36 son una sola formación y van a
@@ -491,9 +491,12 @@ describe('lista blanca de ecorregiones', () => {
     // es el bosque mixto zambeziano-Limpopo, del 16/12/2026, que es la primera
     // con la carga publicada por un ministerio y con rendimientos agrícolas
     // medidos; el 64 es el bosque de teca sobre arena del Kalahari, del
-    // 16/12/2026, la más grande de las seis y la primera del reino con
-    // fitomasa herbácea medida adentro del polígono; las otras 101
-    // siguen cayendo al bioma global a propósito.
+    // 16/12/2026, la más grande de las siete y la primera del reino con
+    // fitomasa herbácea medida adentro del polígono; el 47 es el bosque de
+    // acacias del sandveld y el hardveld del Kalahari, del 16/12/2026, la
+    // primera del catálogo en la bioregión AT9, la de mayor objetivo de
+    // conservación del reino y la primera con suelo medido adentro del
+    // polígono; las otras 100 siguen cayendo al bioma global a propósito.
     expect(fichaDeEcorregion(39)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(36)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(42)).toBe('miombo_seco');
@@ -502,12 +505,16 @@ describe('lista blanca de ecorregiones', () => {
     expect(fichaDeEcorregion(38)).toBe('bushveld_central');
     expect(fichaDeEcorregion(66)).toBe('zambezian_limpopo');
     expect(fichaDeEcorregion(64)).toBe('zambezian_baikiaea');
-    // La vecina del mismo bloque del encargo que sigue sin ficha: el 47,
-    // Kalahari Acacia woodlands, que comparte con el 64 la arena del
-    // Kalahari y es la que sigue hacia el suroeste seco. Se verificó hoy
-    // contra RESOLVE: la coordenada de Tsumkwe, en Namibia, cae en el 47
-    // y no en el 64.
-    expect(fichaDeEcorregion(47)).toBeNull();
+    expect(fichaDeEcorregion(47)).toBe('kalahari_acacia');
+    // La vecina que sigue sin ficha y que más se ganó tenerla: el 97, la
+    // sabana xérica del Kalahari. Es la única ecorregión de este reino cuyo
+    // primario ya está leído y verificado antes de que exista su ficha,
+    // porque todo el dato de forraje del 47 sale de ahí: la Estación de
+    // Investigación de Sandveld del ministerio namibio, con diecisiete años
+    // de serie de lluvia y cinco de rinde medido, cae en el 97 y no en el
+    // 47. Se verificó contra RESOLVE junto con Gobabis, Epukiro, Otjinene,
+    // Okondjatu y Okakarara, que dan todas lo mismo.
+    expect(fichaDeEcorregion(97)).toBeNull();
   });
 
   it('las dos mitades no se pisan: ningún ECO_ID está en las dos', () => {

@@ -67,7 +67,7 @@
  *
  * ## Lo que estos lotes no cubren
  *
- * Las otras 101 ecorregiones del reino siguen cayendo al bioma global. El orden
+ * Las otras 100 ecorregiones del reino siguen cayendo al bioma global. El orden
  * que viene está en el encargo de la fase 5: el resto de las sabanas y el mopane,
  * después el Congo y los bosques húmedos de África occidental, después el Karoo
  * y los desiertos del suroeste, después los pastizales de montaña y los
@@ -109,4 +109,12 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   // con la carga publicada por un ministerio y con rendimientos agrícolas
   // medidos por hectárea. También conserva el +20 y le cambia la razón.
   66: 'zambezian_limpopo',      // Zambezian-Limpopo mixed woodlands
+
+  // El bosque de acacias sobre el sandveld y el hardveld del Kalahari:
+  // 10,70 millones de hectáreas en dos países, primera ficha del catálogo
+  // en la bioregión AT9 y la de mayor objetivo de conservación del reino,
+  // el 91 %. Conserva el +20 de pasturas y le cambia la razón; es la
+  // primera del reino con suelo medido adentro del polígono y con días de
+  // helada contados. Ficha propia desde el 16/12/2026.
+  47: 'kalahari_acacia',        // Kalahari Acacia woodlands
 };
