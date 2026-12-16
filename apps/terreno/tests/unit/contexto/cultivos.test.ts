@@ -203,6 +203,10 @@ describe('cobertura del catálogo de cultivos', () => {
     'borneo_tierras_bajas', 'borneo_montano', 'sundaland_kerangas',
     'kinabalu_alpino', 'mentawai_selvas', 'christmas_cocos',
     'manglares_plataforma_sonda', 'palawan_selvas', 'sulu_selvas',
+    // Y la primera de África, del 15/12/2026: el bushveld central, que no es
+    // el pendiente de siempre. Acá hay agricultura documentada sobre la
+    // arcilla vértica de los Springbok Flats y lo que falta es qué se siembra.
+    'bushveld_central',
   ]);
 
   it('toda ficha regional declara cultivos salvo las excluidas a propósito', () => {

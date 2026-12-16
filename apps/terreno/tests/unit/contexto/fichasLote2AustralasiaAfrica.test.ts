@@ -59,10 +59,10 @@ describe('las dos fichas existen y su ECO_ID deja de caer al bioma global', () =
     expect(fichaDeEcorregion(42)).toBe(MIOMBO_SECO);
   });
 
-  it('cada bloque pasó de una ficha a dos, y África ya va por tres', () => {
+  it('cada bloque pasó de una ficha a dos, y África ya va por cuatro', () => {
     expect(Object.keys(BIOMAS_REGIONALES_AUSTRALASIA)).toHaveLength(2);
     // La tercera es el mopane, del 15/12/2026.
-    expect(Object.keys(BIOMAS_REGIONALES_AFRICA)).toHaveLength(3);
+    expect(Object.keys(BIOMAS_REGIONALES_AFRICA)).toHaveLength(4);
   });
 
   it('las dos declaran el id igual que su clave y no atribuyen saberes', () => {

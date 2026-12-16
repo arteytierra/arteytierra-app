@@ -53,7 +53,7 @@ describe('la ficha del miombo húmedo', () => {
     expect(fichaDeEcorregion(36)).toBe(MIOMBO);
   });
 
-  it('es la primera del bloque, y el bloque ya tiene tres', () => {
+  it('es la primera del bloque, y el bloque ya tiene cuatro', () => {
     // El lote 2 agregó el miombo seco (ECO_ID 42), que llegó con el primario
     // que a esta ficha le faltaba: la regresión entre lluvia anual y rinde
     // herbáceo del miombo, que no es significativa y tiene pendiente negativa.
@@ -61,7 +61,7 @@ describe('la ficha del miombo húmedo', () => {
     // entró el mopane (65 y 34), que es la primera del reino que deja el delta
     // del bioma donde estaba y le cambia la razón; sus tests, en
     // fichaMopane.test.ts.
-    expect(Object.keys(BIOMAS_REGIONALES_AFRICA)).toHaveLength(3);
+    expect(Object.keys(BIOMAS_REGIONALES_AFRICA)).toHaveLength(4);
     expect(Object.keys(BIOMAS_REGIONALES_AFRICA)[0]).toBe(MIOMBO);
   });
 

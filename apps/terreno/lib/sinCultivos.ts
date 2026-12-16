@@ -299,6 +299,19 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
   // Acá estuvo también `indochina_sureste_siempreverde_seco`, hasta el
   // 15/12/2026: se curó con el anuario de Binh Phuoc, y la lista dice de qué
   // parte del polígono es.
+  // ─── África tropical y austral (1) ──────────────────────────────────────────
+  // El bushveld central es el primer caso del reino, y no es el pendiente de
+  // siempre: acá hay agricultura documentada y de las buenas —la arcilla
+  // vértica de los Springbok Flats, que la fuente llama ideal para cultivo— y
+  // lo que falta es qué se siembra sobre ella. La ficha sí tiene el otro uso
+  // documentado, que es doble, así que el motivo no es `otro_uso`: sería
+  // decirle al usuario que la pregunta agrícola no corresponde, y corresponde.
+  bushveld_central: {
+    motivo: 'sin_curar',
+    detalle: 'El uso dominante publicado de esta ecorregión es doble y no es de cultivos: la cría de fauna silvestre y la de ganado son las prácticas principales de uso del suelo en Limpopo. Pero cultivo hay, y sobre el mejor suelo: en los Springbok Flats el avance de la agricultura es la amenaza principal de la ecorregión, justamente porque esa arcilla vértica derivada de basalto es ideal para cultivo. Lo que falta es la lista, porque ninguna de las fuentes leídas nombra qué especies se siembran ahí. Cuidado con la lista gruesa que se ofrece mientras tanto: esta ecorregión tiene dos suelos opuestos —ese vertisol fértil y el arenal ácido e infértil de Nylsvley, con 85 % de arena y pH 5,2— y ningún catálogo por clima distingue en cuál de los dos está el predio.',
+    uso: null,
+  },
+
   // Acá estuvieron antes `decan_norte_sal`, `decan_sur_elefantes` y
   // `galapagos_matorral_xerico`, que eran otro tipo de pendiente: había
   // agricultura documentada y la ficha no decía cuál. Las tres tienen su lista
