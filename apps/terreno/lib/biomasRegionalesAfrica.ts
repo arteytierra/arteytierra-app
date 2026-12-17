@@ -498,6 +498,52 @@ const SPOTLIGHT_72 = { label: 'Bester, Van Eck, Kolling y Van Rooyen 2003 — «
  */
 const SPOTLIGHT_74 = { label: 'Bester, Van Eck, Kolling y Van Rooyen 2003 — «The influence of stocking rate on the distribution of individual grass species in the sward», Spotlight on Agriculture 74, Ministerio de Agricultura, Agua y Desarrollo Rural de Namibia, Windhoek (ISSN 1562-5192)', url: 'https://the-eis.com/elibrary/sites/default/files/downloads/literature/Spotlight_074.pdf' };
 
+const ONE_EARTH_97 = { label: 'Kalahari Xeric Savanna | One Earth', url: 'https://www.oneearth.org/ecoregions/kalahari-xeric-savanna/' };
+
+/**
+ * El capítulo de Sudáfrica del compendio de pastizales de la FAO, que es de
+ * donde sale la única capacidad de carga publicada para esta sabana árida: 30 a
+ * 40 hectáreas por unidad de ganado mayor.
+ *
+ * Lo que lo vuelve utilizable para acequia no es el número sino que **publica la
+ * conversión**: «production may be converted to carrying capacity for cattle by
+ * assuming a daily requirement of 11.25 kg DM/LSU and a use factor of 0.4 (Le
+ * Houérou, pers. comm.)», con la advertencia de que el factor puede bajar a 0,2
+ * en pastizales mésicos ácidos de alta relación C:N. Las cinco fichas africanas
+ * anteriores tuvieron que derivar esa conversión a mano; ésta la cita.
+ *
+ * Y el marco conceptual es el mismo que `prodForrajera` intenta ser, lo que
+ * hace que el choque de este lote sea el más directo de los siete: «production
+ * relationships can be simplified to straightforward expressions of kilograms of
+ * annual dry matter production of forage per millimetre of annual rainfall (Le
+ * Houérou, 1984)».
+ */
+const FAO_SUDAFRICA = { label: 'Palmer, A. R. y Ainslie, A. M. 2005 — «Grasslands of South Africa», cap. 3 de «Grasslands of the world», Suttie, Reynolds y Batello (eds.), FAO Plant Production and Protection Series 34', url: 'https://www.fao.org/4/y8344e/y8344e08.htm' };
+
+/**
+ * El relevamiento de doble escala del Kalahari del sur, y la fuente que cierra
+ * el pendiente que la ficha del 47 dejó anotado: **el piósfero con sus
+ * distancias**, que Perkins y Thomas 1993 no daba abierto.
+ *
+ * Diez sitios, transectos de cinco kilómetros con siete puntos de muestreo a 50,
+ * 200, 400 y 800 metros y a 1,5, 3 y 5 kilómetros de la aguada; parcela de
+ * 30 × 30 m para las leñosas y nueve cuadrantes de 1 × 1 m para las herbáceas.
+ * Marzo de 2014, con permiso de investigación del gobierno de Botsuana y
+ * licencia Creative Commons Attribution.
+ */
+const DOUGILL_KALAHARI = { label: 'Dougill, Akanyang, Perkins, Eckardt, Stringer, Favretto, Atlhopheng y Mulale 2016 — «Land use, rangeland degradation and ecological changes in the southern Kalahari, Botswana», African Journal of Ecology 54(1):59-67 (DOI 10.1111/aje.12265), acceso abierto', url: 'https://onlinelibrary.wiley.com/doi/full/10.1111/aje.12265' };
+
+/**
+ * El estudio de caso de la Iniciativa ELD sobre el distrito sur de Kgalagadi, de
+ * donde salen las cargas reales por tipo de tenencia y la única cuenta económica
+ * por hectárea que este catálogo tiene para una ecorregión africana.
+ *
+ * La fila de las Áreas de Manejo de Fauna de su Tabla 3 **no se cita**: el rango
+ * y la media que la tabla imprime no son consistentes entre sí, y de una tabla
+ * que no cierra no se toma un número.
+ */
+const ELD_KGALAGADI = { label: 'ELD Initiative y UNEP 2015 — «The Economics of Land Degradation in Africa: A Case Study of Botswana\'s Kalahari», Tabla 3 y Tabla 4', url: 'https://www.eld-initiative.org/fileadmin/ELD_Filter_Tool/Case_Study_Botswana_2014/Botswana_Kalahari_2015_Ecosystem_Services_ELD_Case_Study_Report_EN.pdf' };
+
 export const BIOMAS_REGIONALES_AFRICA: Record<string, BiomaFicha> = {
   // AO, BI, CD, MW, MZ, TZ, ZM · ECO_ID 39 y 36 · bioma 7 · confianza media
   miombo_humedo_zambeziano: {
@@ -737,5 +783,47 @@ export const BIOMAS_REGIONALES_AFRICA: Record<string, BiomaFicha> = {
       { uso: 'reserva', delta: 15, razon: 'Agregado, porque el bioma de sabana tampoco nombra la reserva, y agregado con un número alto porque acá la reserva no es una renuncia productiva: es un uso con mercado documentado. Tres cosas lo sostienen. La primera es el objetivo de conservación de la propia ecorregión, el 91 % de la superficie, que es el más alto que este catálogo encontró en el reino afrotropical, más del doble que el de la ecorregión vecina del bosque de teca y tres veces y media el del bushveld central. La segunda es que buena parte de la vegetación natural sigue intacta y ya está bajo figuras que funcionan: áreas protegidas, las conservancies comunitarias de Eiseb y Omuramba Ua, y los bosques comunitarios de Nyae Nyae y Ondjou, con la ecorregión extendiéndose en Botsuana hasta el sitio Ramsar del delta del Okavango. La segunda de las tres acciones prioritarias que la fuente propone para la década es justamente promover el desarrollo de bosques comunitarios y conservancies para que las comunidades locales manejen sus recursos y generen medios de vida alternativos. Y la tercera es el número que convierte eso en una decisión económica y no en una declaración: en Namibia hay cerca de 700 establecimientos cubriendo más de 3,5 millones de hectáreas registrados para caza de trofeo, y las conservancies que manejan más de 10 millones de hectáreas de tierra comunal obtienen ingreso de la caza en sociedad con operadores, con el valor de los animales vendidos para trofeo excediendo por mucho el de los faenados para carne local y cuero. El mismo Atlas estima que la caza de trofeo remueve menos del 1 % del stock nacional de fauna por año, que es menos que la tasa normal de crecimiento poblacional. Dicho de otro modo: en esta ecorregión dejar monte y fauna rinde, y la ganadería compite con eso y no al revés. El número no sube más que 15 por una razón honesta: el pastoreo extensivo también es nativo acá y también es legítimo, así que la reserva es un uso excelente pero no el único que la ecorregión banca. Lo que sí conviene saber antes de decidir el alambrado, y está en la ficha de fauna, es que los cordones veterinarios de los años cincuenta cortaron la migración y colapsaron las poblaciones de ñu y hartebeest: cualquier cosa que se alambre acá se suma a esa red.' },
     ],
     fuentes: [ONE_EARTH_47, STROHBACH_KALAHARI, SPOTLIGHT_70, SPOTLIGHT_72, SPOTLIGHT_74, ATLAS_NAMIBIA, FAO_ARENOSOLES, SOILGRIDS, RESOLVE],
+  },
+
+  // La primera ficha africana de este catálogo que NO es de sabana: el ECO_ID 97
+  // cae en el bioma 13 de RESOLVE, desierto y matorral xerófilo, así que el
+  // bioma global que compone con ella no es `resolve_sabana_tropical` sino
+  // `resolve_desierto_matorral_xerofilo`, que trae huerta −25, pasturas −15 y
+  // reserva +15. Y es la primera del reino que **no mueve ningún número
+  // heredado**: conserva los tres y les cambia la razón, y agrega el forestal
+  // que el bioma no nombra. Que el bioma global le haya acertado los tres es,
+  // en sí, el resultado del lote.
+  kalahari_xerica: {
+    id: 'kalahari_xerica',
+    nombre: 'Sabana xérica del Kalahari',
+    emoji: '🐾',
+    color: '#C1683C',
+    resumen: '68,86 millones de hectáreas entre Botsuana, Namibia y Sudáfrica: la ecorregión más grande que este catálogo cubrió en el reino afrotropical, casi el doble que la segunda. Pertenece a la bioregión AT9, igual que el bosque de acacias vecino, pero no al mismo bioma: RESOLVE la clasifica como desierto y matorral xerófilo, y es la primera ficha africana de este catálogo fuera de la sabana. El objetivo de conservación es del 52 % y el nivel de protección, 3. De las veintiuna coordenadas que se midieron contra el polígono, diecinueve caen adentro, desde Okakarara a los 20 grados 35 minutos sur hasta Kuruman a los 27 grados 28 minutos: casi siete grados de latitud. La altura medida va de 850 m en Askham a 1.526 m en la Estación de Sandveld, con siete de nueve puntos por arriba de los 960, que es lo que la fuente dice. Y la lluvia confirma el gradiente que la fuente declara, punto por punto: 450 mm en Ghanzi al noreste contra 238 en Askham y 240 en Aranos al suroeste. Es también la ficha con el frío más severo del reino.',
+    vegetacion: 'Sabana abierta de gramíneas con leñosas espaciadas, y en las zonas más secas los árboles grandes quedan confinados a los cauces antiguos mientras las dunas rojas sostienen arbustos chicos, escobas y cañas de duna. Las gramíneas son de cuatro géneros: Schmidtia, Stipagrostis, Aristida y Eragrostis. La riqueza de plantas por unidad de área está entre las más bajas de todas las ecorregiones del sur de África y menos del 3 % de las plantas son endémicas. La degradación dominante no es la pérdida de cobertura sino el espesamiento leñoso, y tiene dos caras según la aridez: en los sitios semiáridos avanzan Acacia mellifera, Acacia karroo, Grewia flava y Dichrostachys cinerea, y en el suroeste árido lo hace Rhigozum trichotomum sobre los suelos calcáreos. Hay una trampa de lectura que conviene saber antes de identificar un pastizal acá: las dos Schmidtia dicen cosas opuestas. La perenne Schmidtia pappophoroides indica condición excelente, y la anual Schmidtia kalahariensis es la que domina lo que se pastorea fuerte. Cerca del río Molopo aparece además la exótica Prosopis glandulosa, a la que se responsabiliza del descenso del nivel de agua en las perforaciones de pueblo y de ganado.',
+    fauna: 'La especie insignia es el gemsbok, un antílope grande de cuernos rectos muy adaptado a la aridez, y el león del Kalahari es el ejemplo de manual de adaptación al extremo: manadas más chicas y ámbitos más grandes que los de zonas más húmedas, más alto de cruz, más liviano y con muchos machos de melena negra. La diversidad de mamíferos grandes es notable para un sistema tan oligotrófico y árido, con león, guepardo, leopardo, hiena manchada y parda y licaón, más una variedad alta de carnívoros chicos. El nido comunal del tejedor sociable llega a seis metros de largo por dos de alto, pesa hasta mil kilos y aloja trescientos individuos, y está tan bien aislado que amortigua los extremos de temperatura de afuera. La historia que importa para el manejo es la de los que no están adaptados a la aridez: el ñu azul y el hartebeest tienen que moverse para comer y beber, y los alambrados de campo, veterinarios y de frontera son los principales responsables del desplome de sus números desde los años sesenta. Lo que se cortó fueron las migraciones estacionales hacia zonas más húmedas como el río Boteti y hacia el Schwelle, el cinturón de pans ricos en minerales que es área de parición en estación húmeda. El alambrado a prueba de leones de cien kilómetros que se levantó a fines de los noventa en el límite sureste del parque transfronterizo fracasó en su objetivo, porque chacales e hienas cavan debajo y los leones pasan, pero sí funciona como barrera para los ungulados silvestres en unos 2.000 kilómetros cuadrados.',
+    suelos: 'Arenas del Kalahari de espesor variable, a veces de más de doscientos metros, pobres en nutrientes y de color pardo rojizo salvo donde el agua las lavó. La medición propia en nueve puntos del polígono encontró Arenosol como clase más probable en cinco, con 72 % en Khutse y 62 % en Aranos, que son los dos valores de arena más altos de todo el catálogo africano; Calcisol en tres, con 36 % en Askham y 35 % en Tsabong; y Luvisol en Kuruman, el borde este, donde además aparece Vertisol con 11 %. Los tres puntos que dieron Calcisol son los tres del suroeste, y eso corrobora el sustrato que la fuente nombra para la forma árida de degradación: el espesamiento de Rhigozum trichotomum ocurre sobre suelos calcáreos. Nueve puntos no son un reparto de superficie, así que de esta ficha no sale ninguna corrección de aptitud por limitante de suelo. Hay dos cosas más que conviene saber antes de proyectar una obra. La primera es que la arena se mueve: el pastoreo intensivo hace caer la perenne Stipagrostis amabilis, que es la que fija la duna, hasta 1,2 kilómetros de la perforación, y ahí las dunas se reactivan aunque la cobertura arbustiva siga alta. La segunda es que el agua subterránea existe y es lo que hizo posible el poblamiento ganadero permanente, pero su calidad decide dónde se puede vivir: entre el alambrado del parque y la cuenca del Molopo hay unos 2.000 kilómetros cuadrados sin agua potable de perforación por la salinidad.',
+    saberes: [],
+    especies: [
+      'Espino camello (Acacia erioloba)',
+      'Espino camello gris (Acacia haematoxylon)',
+      'Espino negro (Acacia mellifera)',
+      'Acacia hebeclada',
+      'Árbol del pastor (Boscia albitrunca)',
+      'Terminalia sericea',
+      'Grewia flava',
+      'Ziziphus mucronata',
+      'Rhigozum trichotomum',
+      'Schmidtia pappophoroides',
+      'Stipagrostis amabilis',
+      'Eragrostis pallens',
+      'Anthephora pubescens',
+    ],
+    aptitud: [
+      { uso: 'pasturas', delta: -15, razon: 'El número del bioma no se mueve, porque el bioma ya dice lo correcto: la carga que aguanta es baja y el error se paga con desertificación y no con menos kilos. Lo que esta ficha agrega es cuánto, medido en dos países y por dos métodos distintos. La FAO publica para esta sabana árida una capacidad de carga de 30 a 40 hectáreas por unidad de ganado mayor, y con la conversión que esa misma fuente cita —11,25 kg de materia seca por unidad y por día, con factor de uso 0,4— eso equivale a producir de 257 a 342 kg de materia seca por hectárea y por año. La escalera de la app devuelve 700 para los 238 a 287 mm del suroeste y 1.500 para los 400 a 450 del noreste: de dos a seis veces más, y el error va para el lado peligroso. Y acá el gradiente cruza los dos escalones a la vez, que es la primera vez que le pasa a una ecorregión de este catálogo: entre Tsabong con 287 mm y Okakarara con 400 hay ciento trece milímetros, y en el medio quedan tanto el escalón de forraje como el umbral que separa la banda desértica de la árida, así que la oferta aprovechable que la app calcula salta de 210 a 600 kg por hectárea, casi el triple, entre dos puntos del mismo polígono. Las cargas reales del distrito sur de Kgalagadi son de 9 a 20 hectáreas por unidad, con 11 de media en el pastoreo comunal, 14 en las estancias privadas y 9,5 en los cotos de caza, o sea de dos a cuatro veces más pesadas que la capacidad publicada. La consecuencia está relevada: en diez sitios con transectos de cinco kilómetros desde la aguada se encontró de 70 a 90 % de suelo desnudo bajo todos los usos, y el espesamiento por Acacia mellifera avanza igual en tierra comunal que en estancia privada, así que cuarenta años de cambio de tenencia no lo evitaron. La seña temprana no es el kilo sino la especie: donde se pastorea fuerte domina la anual Schmidtia kalahariensis, donde se pastorea moderado la perenne Eragrostis lehmanniana, y las perennes nutritivas quedan en las áreas de manejo de fauna. Y lo que más pesa del relevamiento es otra cosa: entre 2000 y 2013 la variabilidad del índice de vegetación de un año a otro fue mayor que cualquier efecto del uso de la tierra o del manejo, así que acá el año manda más que la decisión, y una carga fija es la forma de equivocarse todos los años.' },
+      { uso: 'huerta', delta: -25, razon: 'El número se queda y el motivo cambia, y el motivo cambia qué hay que medir antes de invertir. El bioma dice que sin agua traída de otro lado no hay huerta y que el sistema histórico es el oasis; acá el agua traída existe, porque la perforación profunda es justamente lo que permitió que el ganadero comercial se estableciera de forma permanente, y el problema es que puede no servir. Entre el alambrado del parque y la cuenca del Molopo hay unos 2.000 kilómetros cuadrados sin agua potable de perforación por la salinidad del agua subterránea, y una de las tres acciones prioritarias que la fuente pide para la ecorregión es desalinizar o sacar de servicio las fuentes de pésima calidad. Así que lo primero que hay que medir acá no es la lluvia sino la conductividad del agua del pozo. La lluvia igual manda: 238 mm en Askham y 240 en Aranos contra 450 en Ghanzi, y la propia fuente la describe como notablemente parchada. Y el frío es el más severo de las siete fichas del reino: hay media mensual del mínimo diario bajo cero en ocho de los nueve puntos medidos, con cinco meses seguidos en Kuruman y hasta 3,7 grados bajo cero de media, mientras la fuente publica noches de invierno de catorce bajo cero. Esta ecorregión no lleva lista de cultivos, y el motivo está escrito aparte: lo que le corresponde es forraje y no hortaliza.' },
+      { uso: 'forestal', delta: -20, razon: 'El bioma no nombra el uso forestal y acá hay que nombrarlo, porque el espesamiento leñoso no es una consecuencia lejana sino la forma dominante de degradación. En los sitios semiáridos avanzan Acacia mellifera, Acacia karroo, Grewia flava y Dichrostachys cinerea, y en el suroeste árido Rhigozum trichotomum sobre los suelos calcáreos, que son los mismos tres puntos donde la medición propia dio Calcisol. El avance es a expensas de la capa de pasto y está documentado por igual en tierra comunal y en estancia privada. Plantar leñosas acá es acelerar el proceso que está arruinando el pastizal, y el gasto que la región ya hace en sentido contrario lo confirma: la FAO estima diez millones de rand al año en herbicidas para controlar el avance leñoso en el bioma de sabana sudafricano. Lo que falta acá no es árbol: es cobertura de pasto.' },
+      { uso: 'reserva', delta: 15, razon: 'El número se queda y la razón es otra. El bioma lo apoya en la costra biológica del suelo, que se rompe en una pasada y tarda décadas; acá lo que está en juego es la conectividad, porque la amenaza que la fuente pone primera son los alambrados de campo, veterinarios y de frontera, y una de las tres acciones prioritarias es reevaluarlos y removerlos donde se pueda. Hay superficie protegida de verdad: el parque transfronterizo de Kgalagadi, proclamado en 1931, la Reserva Central del Kalahari junto con la de Khutse, y varias conservancies comunales namibias. Pero el objetivo de conservación es del 52 %, el más bajo de las siete fichas del reino, y el nivel de protección es 3. Y acá no corre el argumento económico que sostiene el mismo número en la ecorregión vecina: la veda nacional de caza de Botsuana, vigente desde principios de 2014, eliminó enteramente el ingreso por licencias, y los cotos de caza privados del distrito dan una pérdida media de 2,07 dólares por hectárea y por año contra una ganancia de 1,21 en las estancias ganaderas. Por eso el número no sube: lo que sostiene el 15 es la función ecológica y no un mercado.' },
+    ],
+    fuentes: [ONE_EARTH_97, FAO_SUDAFRICA, DOUGILL_KALAHARI, ELD_KGALAGADI, SPOTLIGHT_70, SPOTLIGHT_74, STROHBACH_KALAHARI, ATLAS_NAMIBIA, FAO_ARENOSOLES, SOILGRIDS, RESOLVE],
   },
 };

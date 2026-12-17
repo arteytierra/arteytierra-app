@@ -67,7 +67,7 @@
  *
  * ## Lo que estos lotes no cubren
  *
- * Las otras 100 ecorregiones del reino siguen cayendo al bioma global. El orden
+ * Las otras 99 ecorregiones del reino siguen cayendo al bioma global. El orden
  * que viene está en el encargo de la fase 5: el resto de las sabanas y el mopane,
  * después el Congo y los bosques húmedos de África occidental, después el Karoo
  * y los desiertos del suroeste, después los pastizales de montaña y los
@@ -117,4 +117,16 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   // primera del reino con suelo medido adentro del polígono y con días de
   // helada contados. Ficha propia desde el 16/12/2026.
   47: 'kalahari_acacia',        // Kalahari Acacia woodlands
+
+  // La sabana xérica, que es la vecina inmediata del 47 y no es del mismo
+  // bioma: 68,86 millones de hectáreas en tres países, la ecorregión más
+  // grande del catálogo en el reino, y la primera ficha africana que cae en
+  // el bioma 13 —desierto y matorral xerófilo— en vez de en la sabana. No
+  // mueve ninguno de los tres números que hereda: conserva huerta −25,
+  // pasturas −15 y reserva +15 cambiándoles la razón, y agrega el forestal
+  // −20 que el bioma global no nombra. Es además la ecorregión que ya tenía
+  // su primario leído y verificado antes de existir la ficha, porque todo el
+  // dato de forraje del 47 sale de una estación que cae acá adentro.
+  // Ficha propia desde el 17/12/2026.
+  97: 'kalahari_xerica',        // Kalahari xeric savanna
 };

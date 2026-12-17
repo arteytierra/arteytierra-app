@@ -207,6 +207,11 @@ describe('cobertura del catálogo de cultivos', () => {
     // el pendiente de siempre. Acá hay agricultura documentada sobre la
     // arcilla vértica de los Springbok Flats y lo que falta es qué se siembra.
     'bushveld_central',
+    // La sabana xérica del Kalahari no es un pendiente: ninguna fuente
+    // relevada documenta agricultura en el polígono y la FAO lo describe como
+    // área de producción ganadera extensiva, así que el motivo declarado en
+    // `lib/sinCultivos.ts` es `otro_uso` y no `sin_curar`.
+    'kalahari_xerica',
   ]);
 
   it('toda ficha regional declara cultivos salvo las excluidas a propósito', () => {

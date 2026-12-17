@@ -99,7 +99,7 @@ describe('catálogos de fichas', () => {
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(327);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(328);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -152,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 403 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 404 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(403);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(404);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -480,7 +480,7 @@ describe('lista blanca de ecorregiones', () => {
     }
   });
 
-  it('África va por el miombo, el mopane, el bushveld, el Limpopo, la teca y las acacias: nueve ECO_ID y siete fichas', () => {
+  it('África va por el miombo, el mopane, el bushveld, el Limpopo, la teca, las acacias y la sabana xérica: diez ECO_ID y ocho fichas', () => {
     // El reino afrotropical tiene 116 ecorregiones y tenía ficha en siete,
     // las siete de Arabia y por el paquete de Medio Oriente. África al sur del
     // Sahara estaba entera en cero. Las 39 y 36 son una sola formación y van a
@@ -496,7 +496,11 @@ describe('lista blanca de ecorregiones', () => {
     // acacias del sandveld y el hardveld del Kalahari, del 16/12/2026, la
     // primera del catálogo en la bioregión AT9, la de mayor objetivo de
     // conservación del reino y la primera con suelo medido adentro del
-    // polígono; las otras 100 siguen cayendo al bioma global a propósito.
+    // polígono; y el 97 es la sabana xérica, del 17/12/2026, la más grande
+    // del reino con sus 68,86 millones de hectáreas y la primera africana
+    // fuera del bioma de sabana: compone con el de desierto y matorral
+    // xerófilo, así que es la única del reino con el pasturas en negativo.
+    // Las otras 99 siguen cayendo al bioma global a propósito.
     expect(fichaDeEcorregion(39)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(36)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(42)).toBe('miombo_seco');
@@ -506,15 +510,13 @@ describe('lista blanca de ecorregiones', () => {
     expect(fichaDeEcorregion(66)).toBe('zambezian_limpopo');
     expect(fichaDeEcorregion(64)).toBe('zambezian_baikiaea');
     expect(fichaDeEcorregion(47)).toBe('kalahari_acacia');
-    // La vecina que sigue sin ficha y que más se ganó tenerla: el 97, la
-    // sabana xérica del Kalahari. Es la única ecorregión de este reino cuyo
-    // primario ya está leído y verificado antes de que exista su ficha,
-    // porque todo el dato de forraje del 47 sale de ahí: la Estación de
-    // Investigación de Sandveld del ministerio namibio, con diecisiete años
-    // de serie de lluvia y cinco de rinde medido, cae en el 97 y no en el
-    // 47. Se verificó contra RESOLVE junto con Gobabis, Epukiro, Otjinene,
-    // Okondjatu y Okakarara, que dan todas lo mismo.
-    expect(fichaDeEcorregion(97)).toBeNull();
+    expect(fichaDeEcorregion(97)).toBe('kalahari_xerica');
+    // La vecina que sigue sin ficha: el 48, el lowveld del Limpopo. Es la que
+    // cierra el conjunto del lowveld sudafricano, porque el bushveld central
+    // (38) y el bosque mixto zambeziano-Limpopo (66) ya la rodean y las tres
+    // comparten tanto el régimen de lluvia como buena parte de la bibliografía
+    // de carga que esas dos fichas ya citan.
+    expect(fichaDeEcorregion(48)).toBeNull();
   });
 
   it('las dos mitades no se pisan: ningún ECO_ID está en las dos', () => {

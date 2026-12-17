@@ -1,7 +1,7 @@
 /**
  * Por qué estas ecorregiones no llevan lista de cultivos.
  *
- * Son las 87 fichas regionales que no declaran `cultivos`, y hasta el
+ * Son las 88 fichas regionales que no declaran `cultivos`, y hasta el
  * 22/11/2026 la ausencia tenía una sola lectura en todo el programa: «todavía
  * no está curada». De ahí salían dos afirmaciones falsas en lugares distintos.
  * El bloque «en esta ecorregión» ofrecía el catálogo por clase Köppen con el
@@ -225,7 +225,12 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
     uso: null,
   },
 
-  // ─── Pastoril, no agrícola (2) ──────────────────────────────────────────────
+  // ─── Pastoril, no agrícola (3) ──────────────────────────────────────────────
+  kalahari_xerica: {
+    motivo: 'otro_uso',
+    detalle: 'La FAO la describe como un área muy importante de producción ganadera extensiva y publica su capacidad de carga —30 a 40 hectáreas por unidad de ganado mayor—, mientras que ninguna de las fuentes relevadas documenta agricultura en el polígono. Llueven de 238 a 450 mm según se esté al suroeste o al noreste, con la lluvia descrita como notablemente parchada, y hay media mensual del mínimo diario bajo cero en ocho de los nueve puntos medidos. El agua subterránea existe y es lo que permitió el poblamiento permanente, pero su salinidad decide dónde se puede: hay unos 2.000 km² sin agua potable de perforación. Acá la pregunta no es qué plantar sino con qué carga, y antes de eso, qué sale del pozo.',
+    uso: 'pastoril extensivo',
+  },
   pilbara_matorral: {
     motivo: 'otro_uso',
     detalle: 'El 58 % de lo relevado son 44 estaciones ganaderas: es un sistema pastoril con siglo y medio de manejo documentado, no un desierto vacío. Llueven menos de 450 mm y caen casi todos entre diciembre y marzo, en tormenta o ciclón, sobre suelos pedregosos muy someros o arenas profundas. La lista que le corresponde a esta ecorregión es de forraje, no de hortaliza.',

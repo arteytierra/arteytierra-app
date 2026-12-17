@@ -192,7 +192,8 @@ describe('toda ficha sin cultivos declara por qué', () => {
     const cuenta = Object.values(SIN_CULTIVOS).reduce<Record<string, number>>(
       (a, d) => { a[d.motivo] = (a[d.motivo] ?? 0) + 1; return a; }, {});
     expect(cuenta['no_corresponde']).toBeGreaterThanOrEqual(20);
-    expect(cuenta['otro_uso']).toBe(2);          // Pilbara y mulga
+    expect(cuenta['otro_uso']).toBe(3);          // Pilbara, mulga y la
+                                                 // sabana xérica del Kalahari
     expect(cuenta['sin_curar']).toBe(56);        // 55 de cobertura de Indomalaya + el bushveld
     expect(Object.keys(cuenta).sort()).toEqual(['no_corresponde', 'otro_uso', 'sin_curar']);
   });

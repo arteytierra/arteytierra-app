@@ -61,7 +61,7 @@ describe('los saberes de las fichas', () => {
     }
   });
 
-  it('en total, 22 de 327 fichas regionales tienen saberes', () => {
+  it('en total, 22 de 328 fichas regionales tienen saberes', () => {
     // El número importa porque explica lo que se ve: en casi cualquier predio
     // del mundo esa sección del panel no tiene contenido, y no es un error.
     // BIOMAS_REGIONALES ya es la unión de los once bloques: las 22 a mano más
@@ -72,7 +72,7 @@ describe('los saberes de las fichas', () => {
     // llevan `saberes: []`, por el mismo motivo que las otras 237. Y el
     // 15/12/2026 entraron 44 de Indomalaya, también sin saberes.
     const todas = Object.values(BIOMAS_REGIONALES);
-    expect(todas.length).toBe(327);
+    expect(todas.length).toBe(328);
     expect(todas.filter((f) => f.saberes.length > 0).length).toBe(22);
   });
 });
