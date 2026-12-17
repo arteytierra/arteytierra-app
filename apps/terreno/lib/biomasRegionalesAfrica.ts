@@ -703,6 +703,99 @@ const SCHOLTE_CRECIDA = { label: 'Scholte, P. 2007 — «Maximum flood depth cha
  */
 const POZOS_LLANURAS_ZM = { label: 'van Steenbergen, Kool, Vuik y van den Pol 2015 — «Floodplains in Zambia: The Scope for Shallow Well Development», Overview Paper 16, Spate Irrigation Network Foundation, febrero de 2015', url: 'https://www.practica.org/wp-content/uploads/OP16_Flood-Wells-Zambia.pdf' };
 
+/**
+ * La ficha de One Earth para el 75 es, en numeros, la mas exacta del reino:
+ * declara 1.947.000 hectareas y la medicion del poligono da 19.429 km2, un
+ * 0,21 % de diferencia. Y acierta una afirmacion geometrica que suena a
+ * redondeo y no lo es: dice que el delta penetra «up to 120 km inland», y un
+ * punto a 120 km de la costa, pasado Caia, devuelve 75.
+ *
+ * Donde no acierta es en el clima de detalle. Declara 800 a 1.400 mm y el
+ * parche austral del Save mide 702, por debajo del piso; el maximo medido en
+ * los quince puntos es 1.198,5 y no llega al techo. El rango declarado erra
+ * por los dos lados a la vez, que es lo que pasa cuando un intervalo se
+ * escribe para una region y se aplica a un poligono.
+ *
+ * Tiene ademas tres erratas en nombres cientificos que esta ficha no copia:
+ * «Hypeprthelia dissolute» por Hyperthelia dissoluta y «Vossia cuspidate»
+ * por Vossia cuspidata. Es el mismo patron que en el 76 y en el 48: la prosa
+ * de esta fuente se mide, sus numeros se usan.
+ *
+ * El dato que cambia el eje de la ficha esta en dos frases suyas. Una: «they
+ * are also influenced by oceanic tides», la unica ecorregion del catalogo
+ * donde la marea entra en la ecuacion del agua. La otra: «Flooding of the
+ * Zambezi has reduced since the construction of the dams; consequently,
+ * productivity of the alluvial plain is now largely determined by rainfall».
+ */
+const ONE_EARTH_75 = { label: 'Zambezian Coastal Flooded Savanna | One Earth', url: 'https://oneearth.org/ecoregions/zambezian-coastal-flooded-savanna/' };
+/**
+ * Beilfuss modelo noventa y un anios de caudales del Zambeze para contestar
+ * si Cahora Bassa puede soltar crecidas a proposito sin perder la potencia
+ * firme. De ahi sale la Tabla 4-10, que es el dato duro de esta ficha: el
+ * porcentaje de meses en que el caudal supera cada umbral, sin regulacion y
+ * regulado.
+ *
+ *   umbral        sin regular   regulado
+ *   >12.000 m3/s      0,5 %       0,1 %
+ *   >8.000  m3/s      2,6 %       1,0 %
+ *   >6.000  m3/s      6,9 %       3,8 %
+ *   >5.000  m3/s     11,9 %       7,0 %
+ *   >4.000  m3/s     19,1 %      11,4 %
+ *   >3.000  m3/s     31,0 %      20,8 %
+ *   >2.000  m3/s     45,5 %      38,2 %
+ *
+ * La crecida grande no desaparecio: se volvio entre dos y cinco veces mas
+ * rara. El maximo no regulado fue de 13.698 m3/s en febrero de 1958.
+ *
+ * El diagnostico que abre el trabajo es la razon de los cuatro modificadores
+ * de esta ficha: «La productividad de la agricultura de recesion, la pesca y
+ * las tierras de pastoreo ha declinado. Invasion generalizada de especies
+ * lenosas en los pastizales del delta, retroceso de los manglares costeros,
+ * desplazamiento de la vegetacion de humedal por especies de pasto macolloso
+ * de tierra alta menos palatables, y terrestrializacion de los cauces
+ * abandonados.»
+ *
+ * Y trae el mecanismo, que es lo que hace util al dato: la crecida lava las
+ * sales acumuladas, de modo que sin crecida la vegetacion pasa de dulce a
+ * halofila. Despues de la crecida de 1978 el bufalo y el cobo aumentaron y
+ * «encroaching upland vegetation receded from the floodplain»: el proceso es
+ * reversible y se sabe con que se revierte.
+ *
+ * La serie tiene un problema de citado que conviene anotar: la portada dice
+ * WORKING PAPER #3 y el cuerpo cita «Working Paper #3» como otro documento,
+ * mientras la biblioteca que lo publica lo archiva como el #4. Por eso aca
+ * se cita por autor, anio y titulo, que es lo inequivoco.
+ */
+const BEILFUSS_DELTA = { label: 'Beilfuss, R. 2001 - «Prescribed flooding and restoration potential in the Zambezi Delta, Mozambique», Program for the Sustainable Management of Cahora Bassa Dam and the Lower Zambezi Valley, International Crane Foundation, 78 pags.; Tabla 4-10', url: 'https://biblioteca.biofund.org.mz/wp-content/uploads/2018/12/1544826852-F2282._%20PRESCRIBED%20FLOODING%20AND%20RESTORATION%20POTENTIAL%20IN%20THE%20ZAMBEZI%20DELTA_MOZAMBIQUE__Zambezi_Modeling_Working_Paper4.Pdf' };
+/**
+ * Seis relevamientos aereos sobre el Complejo de Marromeu entre 1995 y 2001.
+ * Es la fuente que convierte el deterioro hidrologico en una cifra biologica
+ * y, de paso, la que explica por que el delta todavia funciona.
+ *
+ * La grulla caruncular come una sola cosa: los tuberculos subterraneos de
+ * Eleocharis acutangula, que «solo se producen despues de que la planicie
+ * atraviesa un ciclo de inundacion y bajante». No alcanza con que haya agua:
+ * hace falta el ciclo entero, porque el tuberculo se forma en la bajante y
+ * porque el suelo tiene que quedar lo bastante penetrable para que el ave lo
+ * saque.
+ *
+ * Y aca esta el hallazgo: de los 900 km2 de camas de Eleocharis del delta,
+ * 650 -el 72 %- estan al pie del escarpe de Cheringoma, donde desembocan
+ * arroyos SIN REGULAR, y solo 250 -el 28 %- sobre la planicie del Zambeze.
+ * Los primeros se inundan todos los anios; en los segundos la produccion de
+ * tuberculos y la penetrabilidad del suelo son «extremadamente bajas». La
+ * densidad de grullas lo confirma con un orden de magnitud de diferencia:
+ * 0,12, 0,15 y 0,31 aves/km2 en Cheringoma contra un maximo de 0,06 en el
+ * Zambeze. El rio que le da el nombre a la ecorregion dejo de ser el que la
+ * sostiene.
+ *
+ * Tambien corrige la lectura del numero mas citado de la ecorregion. En 1990
+ * se contaron 2.570 grullas, mas del 30 % de la poblacion mundial, pero los
+ * autores advierten que era «likely an occasional flock from elsewhere in
+ * southern Africa»: una bandada de refugio, no poblacion residente. La
+ * residente son unas 120 parejas reproductoras.
+ */
+const BENTO_GRULLA = { label: 'Bento, Beilfuss y Hockey 2007 - «Distribution, structure and simulation modelling of the Wattled Crane population in the Marromeu Complex of the Zambezi Delta, Mozambique», Ostrich 78(2):185-193 (DOI 10.2989/OSTRICH.2007.78.2.12.92)', url: 'https://biblioteca.biofund.org.mz/wp-content/uploads/2019/02/1549380908-F.0824Distribution,%20structure%20and%20simulation%20modelling%20of%20the%20Wattled%20Crane%20population%20in%20the%20Marromeu%20Complex.pdf' };
 export const BIOMAS_REGIONALES_AFRICA: Record<string, BiomaFicha> = {
   // AO, BI, CD, MW, MZ, TZ, ZM · ECO_ID 39 y 36 · bioma 7 · confianza media
   miombo_humedo_zambeziano: {
@@ -1044,5 +1137,38 @@ export const BIOMAS_REGIONALES_AFRICA: Record<string, BiomaFicha> = {
       { uso: 'reserva', delta: 25, razon: 'El bioma ya suma 20 porque el valor esta en el pulso de inundacion y cualquier drenaje lo cancela. Sube a 25, que es el escalon mas usado del catalogo, por tres razones que se suman. La primera es que el objetivo de conservacion que declara la fuente es el 53 % de la superficie, mas del doble del de cualquier otra ficha del reino, con nivel de proteccion 9 sobre 10. La segunda es la cantidad de humedal de importancia internacional que contiene: el delta del Okavango, Bangweulu, la llanura del Kilombero con 7.967 kilometros cuadrados y el sistema Malagarasi-Muyovozi con 32.500, todos sitios Ramsar. Y la tercera es que aca el daño que el bioma describe en abstracto ya esta consumado y medido adentro del poligono: la represa de Itezhi-Tezhi, sobre el Kafue, cambio el regimen de inundacion y produjo crecidas fuera de temporada que amenazan los sitios de cria de la grulla caruncular. El mecanismo es facil de ver en los numeros del canal: el cauce del Kafue pasa unos 170 metros cubicos por segundo y el pico normal de entrada es de 1.410, siete u ocho veces mas, de modo que la inundacion es lo que ocurre cuando el agua no cabe. Quien regula esa diferencia decide la ecorregion entera, y por eso la restauracion de los regimenes naturales de crecida en la operacion de las represas es la accion que la fuente pone primero.' },
     ],
     fuentes: [ONE_EARTH_76, SCHOLTE_CRECIDA, POZOS_LLANURAS_ZM, CIFOR_MIOMBO, ATLAS_AFRICA, WRB, SOILGRIDS, RESOLVE],
+  },
+
+  // MZ · ECO_ID 75 · bioma 9 · confianza alta
+  zambezian_sabana_inundable_costera: {
+    id: 'zambezian_sabana_inundable_costera',
+    nombre: 'Sabana inundable costera zambeziana',
+    emoji: '\u{1F305}',        // 🌅, verificado libre
+    color: '#3E7E8C',          // verificado libre
+    resumen: 'Undécima ficha del reino y segunda del bioma 9, pero de un bioma que acá funciona al revés que en su vecina. Son 19.429 kilómetros cuadrados medidos contra 1.947.000 hectáreas declaradas, un 0,21 % de diferencia, en tres parches y un solo país: Mozambique. El mayor, con el 72,6 %, es el delta del Zambeze; el segundo, 18,6 %, el sistema del Pungwe y el Buzi; el tercero, 8,7 %, el del Save y el Govuro, y es tan chico que todo lo que lo rodea devuelve otra ecorregión. La bioregión declarada no es la de las sabanas subecuatoriales sino AT7, la de los bosques costeros, y la medición le da la razón: el vecino de casi todo el borde es el 28, bosque y arbolado costero del Swahili austral, no el arbolado zambeziano. El objetivo de conservación es del 70 % y el nivel de protección es 10 sobre 10, los dos más altos del catálogo. Es además la ficha más baja y más plana de todas: los treinta y tres puntos relevados van de 2 a 31 metros sobre el mar, contra los 265 a 1.219 de la vecina. La fuente dice que el delta penetra hasta 120 kilómetros tierra adentro y un punto a esa distancia devuelve 75, así que acierta. Pero diez de los treinta y tres puntos caen en un hueco sin ecorregión ninguna, y son todos los de la boca del Zambeze y la franja costera: el polígono de una ecorregión que se llama costera no llega al mar. La lluvia va de 702 milímetros en el Save a 1.198,5 en el ápice del delta, un factor de 1,7, y los quince puntos de clima cayeron en nueve celdas de la grilla: en una ecorregión de este tamaño el dato climatológico global ya no resuelve el gradiente interno.',
+    vegetacion: 'Cuatro comunidades sobre un mismo plano: sabana de palmera, pastizal inundable, papiral y cañaveral. Las palmeras son Borassus aethiopum y Hyphaene coriacea, y las leñosas dispersas, Acacia sieberiana y Acacia polyacantha. En los cauces y las orillas crecen el papiro, el carrizo y el pasto hipopótamo, Vossia cuspidata, que la fuente escribe «Vossia cuspidate». Sobre antiguas plantaciones de azúcar quedó pastizal secundario de Pennisetum polystachion, Hyperthelia dissoluta -«Hypeprthelia dissolute» en el original- e Hyparrhenia. Pero la especie que define a esta ecorregión no es un pasto sino un junco: Eleocharis acutangula, cuyos tubérculos subterráneos son el alimento del ave insignia del lugar. Hay unos 900 kilómetros cuadrados de camas de Eleocharis, y el reparto es el dato: 650, el 72 %, están al pie del escarpe de Cheringoma, donde bajan arroyos sin represar, y solo 250, el 28 %, sobre la planicie del Zambeze. El tubérculo no se forma con agua: se forma con el ciclo completo de inundación y bajante, y además el suelo tiene que quedar lo bastante blando para que el ave lo saque. Donde la crecida ya no llega con regularidad, las dos cosas son, textualmente, extremadamente bajas. El resto del diagnóstico va en la misma dirección y está medido: invasión generalizada de leñosas en el pastizal, desplazamiento de la vegetación de humedal por macollo de tierra alta menos palatable, retroceso del manglar costero y terrestrialización de los cauces abandonados. En el agua se instalaron el jacinto, Eichhornia crassipes, la salvinia, Salvinia molesta, y el helecho de agua, Azolla filiculoides, y la propia fuente duda de que eso sea reversible.',
+    fauna: 'El ave de la ecorregión es la grulla caruncular, Grus carunculatus, catalogada como vulnerable, y su historia acá es la de la ecorregión entera. En 1990 se contaron 2.570 en el delta, más del 30 % de la población mundial, y esa cifra es la más citada del lugar; pero los que la midieron advierten que era probablemente una bandada venida de otra parte del sur de África, porque una sequía regional había dejado sin crecida a todos los demás humedales. La población que vive acá son unas 120 parejas reproductoras, contadas en relevamientos anuales entre 1995 y 2002. Las parejas se ponen a criar cuando el agua sube y levantan los pichones mientras baja, de modo que en un año sin crecida casi no hay intentos de cría. La densidad separa las dos mitades del delta con una claridad incómoda: 0,12, 0,15 y 0,31 aves por kilómetro cuadrado en los juncales del escarpe en 1999, 2000 y 2001, contra un máximo de 0,06 en los de la planicie del Zambeze. El herbívoro grande es el búfalo del Cabo, que da nombre a la Reserva Especial de Marromeu y que fue diezmado por la caza ilegal después de que la planicie se secó bajo la represa; el valor de capital del plantel de herbívoros mayores del complejo se estimó en más de 13 millones de dólares. Tras la gran crecida de 1978 se observaron aumentos marcados de búfalo y de cobo sobre el pastizal, junto con el retroceso de la leñosa invasora: la evidencia de que el deterioro se revierte y de con qué se revierte. Quedan elefante, hipopótamo, león y leopardo. La caída del hipopótamo tuvo una consecuencia que no es obvia: sin su tránsito, los canales se taparon de vegetación. Hay también pelicanos, picotenazas, jabirus africanos, agachadiza mayor, rayador africano y flamenco chico, y una serpiente endémica, la culebrilla ciega del Pungwe.',
+    suelos: 'El reparto de suelos de esta ficha no tiene ganador, y esa es la información. En diecisiete puntos medidos, ninguna clase dominante pasa del 21 % de probabilidad, contra el 44 % de Vertisoles que devuelve la vecina en las llanuras del Kafue. Aparecen Gleysoles entre el 12 y el 18 % en Luabo, en la boca norte y en el Pungwe; Fluvisoles al 14 % en el Pungwe medio, que es la primera vez que el suelo aluvial por antonomasia sale dominante en el catálogo africano; Vertisoles al 17 % en Marromeu norte; Arenosoles entre el 17 y el 21 % en Mopeia, Quelimane y el estuario del Pungwe; Lixisoles al 15 % en el centro del delta; Planosoles al 15 % en Beira y Cambisoles al 14 % en el Save. Un mosaico así es lo que cabe esperar de un sistema que deposita: cada brazo y cada crecida dejó su material y el resultado no se parece a sí mismo a dos kilómetros. Un punto, en la boca del Save, no devuelve clasificación ninguna, con 2 metros de altura: cae sobre lámina de agua, igual que dos puntos de la ficha vecina. Lo que importa para el uso no es el grupo sino la sal. La crecida grande lavaba las sales acumuladas, y al hacerse entre dos y cinco veces más rara, el lavado se espació; en el mismo movimiento la marea empuja agua salada hacia adentro desde una costa que está a 6 metros sobre el mar y a nada de distancia. La sucesión documentada va de vegetación de agua dulce a vegetación tolerante a la sal, y el objetivo de restauración publicado incluye reducir la salinidad del suelo. Esta ficha no aplica la regla del reparto de suelos, no porque falte el reparto sino porque la limitante no la pone el grupo: la ponen el anegamiento y la sal.',
+    saberes: [],
+    especies: [
+      'Junco de los tubérculos (Eleocharis acutangula)',
+      'Palmera de Borassus (Borassus aethiopum)',
+      'Palmera enana africana (Hyphaene coriacea)',
+      'Pasto hipopótamo (Vossia cuspidata)',
+      'Papiro (Cyperus papyrus)',
+      'Carrizo (Phragmites)',
+      'Acacia de corteza clara (Acacia sieberiana)',
+      'Acacia blanca (Acacia polyacantha)',
+      'Hyperthelia dissoluta',
+      'Pasto elefante anual (Pennisetum polystachion)',
+    ],
+    cultivos: ['arroz', 'coco', 'batata', 'yuca'],
+    aptitud: [
+      { uso: 'reserva', delta: 30, razon: 'Sube de 20 a 30, el escalón más alto que usa el catálogo, y los tres argumentos se suman. El objetivo de conservación declarado es del 70 % y el nivel de protección es 10 sobre 10: los dos valores más altos de las veinte fichas del reino, y el segundo es el máximo que la escala admite. El Complejo de Marromeu, 14.000 kilómetros cuadrados que reúnen la Reserva Especial de Marromeu, cuatro concesiones de caza y las dunas y manglares de la costa, está declarado humedal de importancia internacional, y el sitio Ramsar del delta, con 31.712 kilómetros cuadrados, es más grande que la ecorregión entera. Pero lo que decide el escalón es que acá el daño que el bioma describe en abstracto está medido, fechado y en curso: la crecida grande se volvió entre dos y cinco veces más rara desde las represas, y hay objetivos de restauración publicados -20 % menos de cobertura leñosa, 10 % menos de acuática flotante, 5 % más de manglar costero interior en cinco años- que son la prueba de que alguien ya cuantificó lo que se perdió. El precedente del escalón es el manglar, que lo tiene por ser defensa de costa y guardería de la pesca, y acá esa misma cuenta está hecha: una reducción leve de la generación de Cahora Bassa devolvería cerca de un 20 %, unas 1.500 toneladas al año, de camarón costero.' },
+      { uso: 'pasturas', delta: 0, razon: 'El bioma da 5 porque admite pastoreo estacional en la ventana en que el bajo escurre, y acá esa ventana dejó de ser un hecho del clima para pasar a ser una decisión de operación tomada a cientos de kilómetros. Los números son de un modelo de noventa y un años de caudales: los meses con más de 8.000 metros cúbicos por segundo pasaron del 2,6 % al 1,0 %, los de más de 6.000 del 6,9 % al 3,8 % y los de más de 4.000 del 19,1 % al 11,4 %. Y el recurso no solo mengua: cambia de calidad, porque la vegetación de humedal la reemplaza macollo de tierra alta expresamente menos palatable, y el búfalo del Cabo fue diezmado por la caza ilegal después de que la planicie se secó bajo la represa. Es el contraste exacto con la ficha vecina, donde el mismo bioma sostiene la carga más alta del reino con 3,4 y 2,6 hectáreas por cabeza. No baja de cero por una razón documentada: después de la crecida de 1978 el búfalo y el cobo aumentaron de forma marcada sobre el pastizal y la leñosa invasora retrocedió, así que el recurso está deprimido, no perdido, y responde rápido cuando el agua vuelve. Lo que hay que averiguar en el predio no es la lluvia sino de qué depende el agua que lo inunda: en la mitad del delta que da al escarpe de Cheringoma baja por arroyos sin represar y llega todos los años.' },
+      { uso: 'huerta', delta: -25, razon: 'Endurece el 20 del bioma en vez de aflojarlo, que es lo contrario de lo que hizo la ficha vecina, y el motivo es un factor que el bioma no contempla: la sal. El suelo saturado ya está en la cuenta del bioma -la raíz no respira-, pero acá encima la crecida grande era lo que lavaba las sales acumuladas, y al espaciarse el lavado la sucesión documentada va de vegetación de agua dulce a vegetación tolerante a la sal. Al mismo tiempo la marea empuja agua salada tierra adentro, sobre una llanura cuyos treinta y tres puntos relevados están entre 2 y 31 metros sobre el nivel del mar: es la única ecorregión del catálogo donde la fuente mete la marea dentro de la ecuación del agua, y reducir la salinidad del suelo figura entre los objetivos de restauración. La agricultura de recesión existe, da de comer y es el primer sistema que la fuente nombra entre los que declinaron, así que esto no dice que no haya huerta: dice que el riesgo que la amenaza no se ve el primer año y no se arregla drenando, porque drenar en un delta regulado acelera justamente la entrada de sal.' },
+      { uso: 'forestal', delta: -20, razon: 'El bioma no declara forestal, así que sin este delta un predio del polígono no recibiría ninguna advertencia, y la razón es casi la contraria a la que lleva el mismo número en la ficha vecina. Allá el árbol no prospera porque el anegamiento estacional es lo que impidió que hubiera bosque. Acá el árbol sí prospera, y eso es el problema: la invasión generalizada de leñosas sobre el pastizal es el primer síntoma que la fuente enumera del régimen alterado, y la prueba de que es el agua la que lo gobierna es que después de la crecida de 1978 esa leñosa retrocedió sola. Plantar acá no cancela un pulso que el árbol no tolera: acelera exactamente el proceso que hay que revertir, y lo hace contra un objetivo de restauración publicado que pide reducir la cobertura leñosa un 20 %. No baja más porque dos leñosas de acá no son invasoras sino propias: la sabana de palmera de Borassus aethiopum y Hyphaene coriacea, y el manglar costero, cuya recuperación es uno de los objetivos del mismo programa.' },
+    ],
+    fuentes: [ONE_EARTH_75, BEILFUSS_DELTA, BENTO_GRULLA, GORONGOSA, ATLAS_AFRICA, WRB, SOILGRIDS, RESOLVE],
   },
 };

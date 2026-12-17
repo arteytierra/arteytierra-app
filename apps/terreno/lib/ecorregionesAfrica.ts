@@ -67,7 +67,7 @@
  *
  * ## Lo que estos lotes no cubren
  *
- * Las otras 97 ecorregiones del reino siguen cayendo al bioma global. El orden
+ * Las otras 96 ecorregiones del reino siguen cayendo al bioma global. El orden
  * que viene está en el encargo de la fase 5: el resto de las sabanas y el mopane,
  * después el Congo y los bosques húmedos de África occidental, después el Karoo
  * y los desiertos del suroeste, después los pastizales de montaña y los
@@ -154,4 +154,29 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   // mide: el agua que inunda estas llanuras cae en otra cuenca.
   // Ficha propia desde el 17/12/2026.
   76: 'zambezian_pastizal_inundable',  // Zambezian flooded grasslands
+
+  // La vecina del 76: mismo bioma, el mismo río y la mitad de abajo de su
+  // cuenca, y sin embargo casi todo lo demás cambia. Son tres parches y un
+  // solo país contra ochenta y cinco parches y siete, 19.429 kilómetros
+  // cuadrados contra 202.778, y una llanura de 2 a 31 metros sobre el mar
+  // contra un altiplano de 265 a 1.219. La bioregión declarada tampoco es la
+  // misma: AT7, la de los bosques costeros, y por eso el vecino de casi todo
+  // el borde es el 28 y no un arbolado zambeziano.
+  //
+  // Lo que la distingue de verdad son dos cosas. La marea, que es el único
+  // lugar del catálogo donde la fuente la mete dentro de la ecuación del
+  // agua. Y que acá el deterioro no es una hipótesis: la crecida que sostenía
+  // el sistema se volvió entre dos y cinco veces más rara desde Kariba y
+  // Cahora Bassa, está medido sobre noventa y un años de caudales, y la
+  // consecuencia se puede leer en el reparto del juncal que alimenta a la
+  // grulla: el 72 % de las camas de Eleocharis está al pie de un escarpe que
+  // drena arroyos sin represar, no sobre la planicie del río que le da el
+  // nombre a la ecorregión.
+  //
+  // Por eso es la primera ficha que ENDURECE la huerta del bioma en vez de
+  // aflojarla, y la primera donde el modificador forestal se pone por el
+  // motivo contrario al de su vecina: no porque el árbol no prospere, sino
+  // porque prospera y su avance es el síntoma.
+  // Ficha propia desde el 17/12/2026.
+  75: 'zambezian_sabana_inundable_costera',  // Zambezian coastal flooded savanna
 };

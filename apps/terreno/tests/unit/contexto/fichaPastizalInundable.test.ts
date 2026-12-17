@@ -119,12 +119,20 @@ describe('la ficha del 76, pastizales inundables zambezianos', () => {
     expect(delta(SABANA, 'huerta')).toBeUndefined();
   });
 
-  it('el reserva +25 es el más alto del reino africano', () => {
+  it('el reserva +25 ya no es el más alto del reino: lo pasó su vecina', () => {
     const reservas = Object.values(BIOMAS_REGIONALES_AFRICA)
       .map((f) => delta(f, 'reserva'))
       .filter((d): d is number => d !== undefined);
     expect(delta(FICHA, 'reserva')).toBe(25);
-    expect(Math.max(...reservas)).toBe(25);
+    // Hasta el 17/12/2026 este +25 era el techo del reino. Lo superó el 75,
+    // la sabana inundable costera, con +30: tiene un objetivo de conservación
+    // del 70 % contra el 53 % de esta, nivel de protección 10 sobre 10 contra
+    // 9, y un deterioro ya medido en vez de uno previsible. Que esta ficha
+    // haya quedado segunda no la corrige: las dos cifras siguen siendo las
+    // que cada fuente declara.
+    expect(Math.max(...reservas)).toBe(30);
+    const costera = BIOMAS_REGIONALES_AFRICA['zambezian_sabana_inundable_costera'];
+    expect(delta(costera!, 'reserva')).toBe(30);
   });
 
   it('la recta de Scholte pone el techo de la escalera en 28,8 cm de crecida', () => {
@@ -258,9 +266,19 @@ describe('la ficha del 76, pastizales inundables zambezianos', () => {
     }
   });
 
-  it('la vecina del bioma 9 sigue sin ficha', () => {
-    // El 75, la sabana inundable costera zambeziana, es el hermano directo:
-    // mismo bioma, mismo reino y el nombre casi igual. Sin ficha todavía.
-    expect(fichaDeEcorregion(75)).toBeNull();
+  it('su vecina directa ya tiene ficha, y quedan seis del bioma 9', () => {
+    // El 75, la sabana inundable costera zambeziana, era el hermano directo
+    // sin ficha: mismo bioma, mismo reino y el nombre casi igual. Tiene ficha
+    // propia desde el 17/12/2026, y resultó ser el contraste más útil de
+    // esta: mismo bioma y mismo río, pero allá la crecida se puede medir
+    // porque está regulada, y por eso la huerta se endurece en vez de
+    // aflojarse.
+    expect(fichaDeEcorregion(75)).toBe('zambezian_sabana_inundable_costera');
+    // Los seis que quedan del bioma 9, todos afrotropicales. Dos de ellos
+    // -el Sudd y el delta interior del Níger- son sitios de la recta de
+    // Scholte que esta misma ficha cita, así que entrarían con la ley puesta.
+    for (const eco of [69, 70, 71, 72, 73, 74]) {
+      expect(fichaDeEcorregion(eco), `ECO_ID ${eco}`).toBeNull();
+    }
   });
 });
