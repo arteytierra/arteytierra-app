@@ -67,7 +67,7 @@
  *
  * ## Lo que estos lotes no cubren
  *
- * Las otras 99 ecorregiones del reino siguen cayendo al bioma global. El orden
+ * Las otras 98 ecorregiones del reino siguen cayendo al bioma global. El orden
  * que viene está en el encargo de la fase 5: el resto de las sabanas y el mopane,
  * después el Congo y los bosques húmedos de África occidental, después el Karoo
  * y los desiertos del suroeste, después los pastizales de montaña y los
@@ -129,4 +129,16 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   // dato de forraje del 47 sale de una estación que cae acá adentro.
   // Ficha propia desde el 17/12/2026.
   97: 'kalahari_xerica',        // Kalahari xeric savanna
+
+  // El lowveld del Limpopo, que cierra el conjunto del lowveld sudafricano
+  // junto al bushveld central (38) y al bosque mixto zambeziano-Limpopo (66):
+  // 8,24 millones de hectáreas entre Mozambique, Esuatini y Sudáfrica, la
+  // ecorregión más chica de las nueve del reino y la más protegida, con nivel
+  // 6. Vuelve al bioma 7 y conserva sus dos números —pasturas +20 y forestal
+  // −10— cambiándoles la razón, y agrega el reserva +20, que es el tercero
+  // del reino y el primero con mercado medido. Es la primera ficha a la que
+  // hubo que corregirle la fuente de identidad: One Earth le atribuye los
+  // Springbok Flats y la Reserva Kruger to Canyons, que medidos contra
+  // RESOLVE caen en el bushveld central. Ficha propia desde el 17/12/2026.
+  48: 'limpopo_lowveld',        // Limpopo lowveld
 };
