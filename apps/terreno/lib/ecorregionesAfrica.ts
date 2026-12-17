@@ -67,7 +67,7 @@
  *
  * ## Lo que estos lotes no cubren
  *
- * Las otras 98 ecorregiones del reino siguen cayendo al bioma global. El orden
+ * Las otras 97 ecorregiones del reino siguen cayendo al bioma global. El orden
  * que viene está en el encargo de la fase 5: el resto de las sabanas y el mopane,
  * después el Congo y los bosques húmedos de África occidental, después el Karoo
  * y los desiertos del suroeste, después los pastizales de montaña y los
@@ -141,4 +141,17 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   // Springbok Flats y la Reserva Kruger to Canyons, que medidos contra
   // RESOLVE caen en el bushveld central. Ficha propia desde el 17/12/2026.
   48: 'limpopo_lowveld',        // Limpopo lowveld
+  // 7. La primera del bioma 9 en el reino: pastizal y sabana inundable, donde
+  // el pulso del agua manda sobre todo lo demás. Conserva el reserva del
+  // bioma subiéndolo a +25, afloja la huerta de −20 a −10 porque acá la
+  // huerta es posicional y la posición tiene seis nombres propios en lozi,
+  // sube las pasturas de +5 a +10 con la carga más alta del reino —3,4 y 2,6
+  // hectáreas por cabeza— y agrega un forestal −20 que el bioma no declara.
+  // Es la ficha más dispersa del catálogo: 85 parches, el mayor con el 48,1 %
+  // de la superficie, y cinco cuencas distintas adentro de un nombre que
+  // nombra una sola. Y es la primera donde el dato que gobierna el cálculo
+  // —la profundidad máxima de la crecida— no es ninguno de los que acequia
+  // mide: el agua que inunda estas llanuras cae en otra cuenca.
+  // Ficha propia desde el 17/12/2026.
+  76: 'zambezian_pastizal_inundable',  // Zambezian flooded grasslands
 };

@@ -99,7 +99,7 @@ describe('catálogos de fichas', () => {
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(329);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(330);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -152,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 405 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 406 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(405);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(406);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -480,7 +480,7 @@ describe('lista blanca de ecorregiones', () => {
     }
   });
 
-  it('África va por el miombo, el mopane, el bushveld, el Limpopo, la teca, las acacias, la sabana xérica y el lowveld: once ECO_ID y nueve fichas', () => {
+  it('África va por el miombo, el mopane, el bushveld, el Limpopo, la teca, las acacias, la sabana xérica, el lowveld y los pastizales inundables: doce ECO_ID y diez fichas', () => {
     // El reino afrotropical tiene 116 ecorregiones y tenía ficha en siete,
     // las siete de Arabia y por el paquete de Medio Oriente. África al sur del
     // Sahara estaba entera en cero. Las 39 y 36 son una sola formación y van a
@@ -516,14 +516,16 @@ describe('lista blanca de ecorregiones', () => {
     expect(fichaDeEcorregion(47)).toBe('kalahari_acacia');
     expect(fichaDeEcorregion(97)).toBe('kalahari_xerica');
     expect(fichaDeEcorregion(48)).toBe('limpopo_lowveld');
-    // La vecina que sigue sin ficha y que más se ganó tenerla: el 76, los
-    // pastizales inundables zambezianos. Es el hueco literal que dejaron las
-    // fichas ya escritas, porque la del bosque mixto zambeziano-Limpopo (66)
-    // se describe a sí misma como los parches que rodean esos pastizales. Y
-    // sería la primera ficha africana del bioma 9, pastizales y sabanas
-    // inundables, que ninguna de las nueve toca: un régimen donde el agua
-    // sobra por temporada y la pregunta de manejo se da vuelta entera.
-    expect(fichaDeEcorregion(76)).toBeNull();
+    expect(fichaDeEcorregion(76)).toBe('zambezian_pastizal_inundable');
+    // La vecina que sigue sin ficha y que más se ganó tenerla: el 75, la
+    // sabana inundable costera zambeziana. Es el hermano directo del 76 -mismo
+    // bioma, mismo reino y casi el mismo nombre- y sería la segunda del bioma
+    // 9, con una diferencia que cambia todo el manejo: la costera recibe el
+    // pulso de un río que ya está por desembocar y tiene la cuña salina
+    // adentro del problema, así que el calendario del agua no se resuelve sólo
+    // mirando río arriba. Con ella quedarían cubiertos los dos extremos del
+    // mismo río: la llanura alta y el borde del mar.
+    expect(fichaDeEcorregion(75)).toBeNull();
   });
 
   it('las dos mitades no se pisan: ningún ECO_ID está en las dos', () => {

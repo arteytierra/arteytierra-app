@@ -70,9 +70,13 @@ describe('los saberes de las fichas', () => {
     // Eran 256 hasta el 23/11/2026, cuando `california_klamath_sierra_valle` se
     // partió en las cinco ecorregiones que cubría. Las cinco nuevas también
     // llevan `saberes: []`, por el mismo motivo que las otras 237. Y el
-    // 15/12/2026 entraron 44 de Indomalaya, también sin saberes.
+    // 15/12/2026 entraron 44 de Indomalaya, también sin saberes. La del
+    // 17/12/2026, el 76, es la primera del bioma 9 en África y
+    // tampoco los trae: el material de los lozi de Barotse y de los
+    // ila y tonga de las Kafue Flats existe y está publicado, pero
+    // todavía no se curó para este catálogo.
     const todas = Object.values(BIOMAS_REGIONALES);
-    expect(todas.length).toBe(329);
+    expect(todas.length).toBe(330);
     expect(todas.filter((f) => f.saberes.length > 0).length).toBe(22);
   });
 });
