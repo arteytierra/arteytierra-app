@@ -67,7 +67,7 @@
  *
  * ## Lo que estos lotes no cubren
  *
- * Las otras 96 ecorregiones del reino siguen cayendo al bioma global. El orden
+ * Las otras 94 ecorregiones del reino siguen cayendo al bioma global. El orden
  * que viene está en el encargo de la fase 5: el resto de las sabanas y el mopane,
  * después el Congo y los bosques húmedos de África occidental, después el Karoo
  * y los desiertos del suroeste, después los pastizales de montaña y los
@@ -179,4 +179,46 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   // porque prospera y su avance es el síntoma.
   // Ficha propia desde el 17/12/2026.
   75: 'zambezian_sabana_inundable_costera',  // Zambezian coastal flooded savanna
+  // El delta interior del Niger: la medicion mas ajustada del reino (0,23 %) y
+  // la unica ecorregion del catalogo con un solo parche cuyo centro geometrico
+  // cae afuera de si mismo, porque el poligono es largo, curvo y agujereado
+  // por lagos y dunas.
+  //
+  // Es la primera del bloque donde la fuente declara por escrito la tesis que
+  // las tres fichas anteriores tuvieron que deducir: la lluvia local, dice One
+  // Earth, «tiene un impacto despreciable sobre la inundacion». El agua cae
+  // sobre el Fouta Djalon, en Guinea, a mas de mil kilometros. Y es la unica
+  // del bloque cuyo rango de lluvia publicado contiene a todos los puntos
+  // medidos.
+  //
+  // Lo que la ordena es el colapso de su propia pastura: las bourgoutieres del
+  // delta central pasaron de unas 250.000 hectareas hace un siglo a entre
+  // 8.000 y 10.000 hacia 1970, reemplazadas sobre todo por arroz. Por eso su
+  // `pasturas +20` -el mas alto del bioma- describe lo que el sitio puede dar
+  // y no lo que hay, y la razon trae la receta de replantacion.
+  // Ficha propia desde el 18/12/2026.
+  71: 'sahel_delta_interior_niger',  // Inner Niger Delta flooded savanna
+
+  // El Sudd: la cuarta y ultima ficha del bioma 9 con fuente cerrada, y la que
+  // trae la fauna mas grande del catalogo -la mayor poblacion mundial de
+  // picozapato, 758.000 cobos de orejas blancas, el lechwe del Nilo endemico-
+  // con el objetivo de conservacion mas bajo de las cuatro: 27 %. Esa brecha
+  // entre lo que vale y lo que tiene declarado es la que sostiene su
+  // `reserva +25`.
+  //
+  // Tres cosas lo separan de los otros tres inundables. Su entrada de agua
+  // AUMENTO -desde 1961, por mas lluvia sobre el lago Victoria-, al reves que
+  // el delta del Zambeze: el pantano crecio casi un 300 % en cuatro anos, de
+  // 15.000 a 60.000 kilometros cuadrados, y nunca volvio. Su suelo si tiene un
+  // ganador claro, Vertisoles hasta el 31 %, contra el mosaico sin dominante
+  // de los dos deltas. Y su amenaza esta modelada pero no ejecutada: los
+  // escenarios del canal de Jonglei se llevan entre el 15 y el 25 % del
+  // pantano, la obra se paro en 1984, y los tramos vacios ya matan tiang en
+  // los cruces.
+  //
+  // El poligono no incluye la salida del sistema: el lago No, la confluencia
+  // del Sobat y Malakal devuelven 53. Y Juba, puesto como control del extremo
+  // sur, resulto estar adentro.
+  // Ficha propia desde el 18/12/2026.
+  74: 'sudd_pastizal_inundable',  // Sudd flooded grasslands
 };

@@ -61,7 +61,7 @@ describe('los saberes de las fichas', () => {
     }
   });
 
-  it('en total, 22 de 330 fichas regionales tienen saberes', () => {
+  it('en total, 22 de 333 fichas regionales tienen saberes', () => {
     // El número importa porque explica lo que se ve: en casi cualquier predio
     // del mundo esa sección del panel no tiene contenido, y no es un error.
     // BIOMAS_REGIONALES ya es la unión de los once bloques: las 22 a mano más
@@ -74,9 +74,18 @@ describe('los saberes de las fichas', () => {
     // 17/12/2026, el 76, es la primera del bioma 9 en África y
     // tampoco los trae: el material de los lozi de Barotse y de los
     // ila y tonga de las Kafue Flats existe y está publicado, pero
-    // todavía no se curó para este catálogo.
+    // todavía no se curó para este catálogo. Lo mismo vale para las
+    // cuatro fichas del bioma 9 que entraron después: los peul y bozo
+    // del delta interior del Níger y los dinka, nuer y shilluk del
+    // Sudd están nombrados en las fuentes y en el cuerpo de la ficha,
+    // pero nombrar un pueblo no es curar su saber.
+    //
+    // Y hasta el 18/12/2026 el título de este test decía un número y la
+    // aserción decía otro, con un desfasaje de uno arrastrado de un lote
+    // anterior: el mismo número escrito en dos lugares se corrige en uno
+    // y sigue mal en el otro.
     const todas = Object.values(BIOMAS_REGIONALES);
-    expect(todas.length).toBe(331);
+    expect(todas.length).toBe(333);
     expect(todas.filter((f) => f.saberes.length > 0).length).toBe(22);
   });
 });

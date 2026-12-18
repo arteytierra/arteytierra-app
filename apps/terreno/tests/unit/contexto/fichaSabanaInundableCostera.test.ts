@@ -273,12 +273,17 @@ describe('ficha de la sabana inundable costera zambeziana (ECO_ID 75)', () => {
     expect(FICHA.flujoLaminar).toBeUndefined();
   });
 
-  it('deja señalado el vecino del bioma 9 que sigue sin ficha', () => {
-    // El Sudd (74) es ademas uno de los cuatro sitios de la recta de Scholte
-    // que la ficha vecina ya cita, asi que entraria con la ley puesta.
-    expect(fichaDeEcorregion(74)).toBeNull();
+  it('los dos vecinos que esta ficha senalo ya tienen la suya', () => {
+    // Esta asercion decia, el 17/12/2026, que el Sudd y el delta interior del
+    // Niger seguian sin ficha, y anotaba que entrarian con la ley de Scholte
+    // puesta porque esta misma ficha ya la citaba. Entraron al dia siguiente.
+    expect(fichaDeEcorregion(74)).toBe('sudd_pastizal_inundable');
+    expect(fichaDeEcorregion(71)).toBe('sahel_delta_interior_niger');
+    // El Sudd es ademas el que mejor contrasta con esta: alla la entrada de
+    // agua AUMENTO desde 1961 y aca la crecida se volvio entre dos y cinco
+    // veces mas rara, y sin embargo las dos terminaron con huerta en -25 por
+    // mecanismos distintos, sal aca y arcilla expansiva alla.
     expect(fichaDeEcorregion(73)).toBeNull();
-    expect(fichaDeEcorregion(71)).toBeNull();
     // Y el vecino medido de casi todo el borde, que tampoco tiene ficha.
     expect(fichaDeEcorregion(28)).toBeNull();
   });

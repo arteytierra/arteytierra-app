@@ -99,7 +99,7 @@ describe('catálogos de fichas', () => {
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(331);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(333);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -152,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 407 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 409 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(407);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(409);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -480,7 +480,7 @@ describe('lista blanca de ecorregiones', () => {
     }
   });
 
-  it('África va por el miombo, el mopane, el bushveld, el Limpopo, la teca, las acacias, la sabana xérica, el lowveld y los dos inundables: trece ECO_ID y once fichas', () => {
+  it('África va por el miombo, el mopane, el bushveld, el Limpopo, la teca, las acacias, la sabana xérica, el lowveld y los dos inundables: quince ECO_ID y trece fichas', () => {
     // El reino afrotropical tiene 116 ecorregiones y tenía ficha en siete,
     // las siete de Arabia y por el paquete de Medio Oriente. África al sur del
     // Sahara estaba entera en cero. Las 39 y 36 son una sola formación y van a

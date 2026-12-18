@@ -796,6 +796,137 @@ const BEILFUSS_DELTA = { label: 'Beilfuss, R. 2001 - «Prescribed flooding and r
  * residente son unas 120 parejas reproductoras.
  */
 const BENTO_GRULLA = { label: 'Bento, Beilfuss y Hockey 2007 - «Distribution, structure and simulation modelling of the Wattled Crane population in the Marromeu Complex of the Zambezi Delta, Mozambique», Ostrich 78(2):185-193 (DOI 10.2989/OSTRICH.2007.78.2.12.92)', url: 'https://biblioteca.biofund.org.mz/wp-content/uploads/2019/02/1549380908-F.0824Distribution,%20structure%20and%20simulation%20modelling%20of%20the%20Wattled%20Crane%20population%20in%20the%20Marromeu%20Complex.pdf' };
+/**
+ * El delta interior del Niger segun One Earth. Es la fuente mas exacta del
+ * reino en superficie -4.613.000 ha declaradas contra 46.023 km2 medidos, un
+ * 0,23 %- y la unica del bioma 9 que declara por escrito lo que las otras tres
+ * fichas tuvieron que deducir: «The local rainfall over the delta varies from
+ * 750 mm to 250 mm, but has a negligible impact on the flooding». El rango de
+ * lluvia local, ademas, contiene a los seis puntos medidos (334,7 a 660,1 mm),
+ * y es el primero del bloque que no erra por ningun lado.
+ *
+ * Lo que aporta y la ficha usa: bioregion AT23 (Sahel Acacia Savannas, no una
+ * del agua), objetivo de conservacion 51 %, nivel de proteccion 10 sobre 10, un
+ * solo pais. La superficie inundada va de 3.900 km2 en seca a 30.000 km2 en
+ * crecida, un factor de 7,7. El agua que la inunda cae sobre el Fouta Djalon,
+ * en Guinea, de mayo a septiembre, y la onda llega al delta en octubre. El rio
+ * baja «only 8 m over its course». Represas: Selingue (1981) y Markala, con el
+ * Fomi propuesto. Ramsar de 2004 «Delta interieur du Niger», 41.195 km2, que
+ * reemplazo a tres sitios de 1.620 km2 de 1987. Dos millones de personas
+ * dependen del delta. Mas de un millon de aves, con mas de 500.000 cercetas
+ * carretonas y hasta 200.000 patos rabudos. Hipopotamos reducidos a 40-60
+ * individuos. Dos de las mayores colonias de cria de garzas y cormoranes de
+ * Africa, en bosque inundado de Acacia kirkii, «a characteristic, but
+ * dwindling, type of vegetation».
+ *
+ * El conflicto que la fuente nombra y la ficha hereda: «rice farmers move their
+ * production to lower elevations during periods of low flooding, usually
+ * encroaching on bourgeou pastures», y los ganaderos vuelven en diciembre.
+ * Escribe «bourgeou» por bourgou y «Okavanga» por Okavango; la ficha no copia
+ * ninguna de las dos.
+ */
+const ONE_EARTH_71 = { label: 'Inner Niger Delta Flooded Savanna | One Earth', url: 'https://oneearth.org/ecoregions/inner-niger-delta-flooded-savanna/' };
+
+/**
+ * La ficha PROTA del bourgou, que es la planta de la que vive el delta. Se cita
+ * por tres cosas que ninguna otra fuente del bloque da.
+ *
+ * La primera es la biomasa CON SU BASE DE MEDICION, que es justo lo que las
+ * fuentes que la citan omiten: «In the central Niger delta the biomass
+ * accumulated in the flooding season can be as high as 15-30(-40) t dry matter
+ * per ha». Es biomasa ACUMULADA DURANTE LA CRECIDA, no cosechable ni de fin de
+ * temporada, y PROTA no convierte una en otra. Por eso la ficha nombra el
+ * numero y nombra su base, y no lo compara con una cifra de forraje: los 6 a 20
+ * t/ha que circulan en otras fuentes pueden ser la misma planta medida de otro
+ * modo. Valor nutritivo en floracion media (Niger): proteina cruda 11,3 %,
+ * fibra cruda 32,5 %. La medula del tallo tiene 10 % de sacarosa.
+ *
+ * La segunda es el colapso de la superficie, que es el dato mas fuerte de la
+ * ficha: hace un siglo el bourgou del delta central se estimaba en unas 250.000
+ * ha, y hacia 1970 en 8.000-10.000 ha. Lo reemplazo el arroz, y despues
+ * siguieron la menor lluvia, el menor nivel del rio, la sobrecosecha y el
+ * sobrepastoreo. PROTA dice que la tendencia «will be difficult to reverse».
+ *
+ * La tercera es operativa y por eso entra en la razon de pasturas: en los
+ * programas de regeneracion de Mali se plantan plantines o esquejes enraizados
+ * a 10.000-16.000 plantas por hectarea. Se propaga por semilla, esqueje de
+ * tallo y division. La semilla no tiene dormancia si se guarda bajo agua a 20
+ * grados (casi 100 % de germinacion) y tiene 6-7 meses de dormancia si se
+ * guarda seca. La planta llega a 2,5 m erguida y hasta 10 m flotando, tolera
+ * hasta 4 m de agua y acompana un ascenso de 4 cm por dia.
+ */
+const PROTA_BOURGOU = { label: 'Brink, M. 2006 - «Echinochloa stagnina (Retz.) P.Beauv.», en Brink y Belay (eds.), PROTA 1: Cereals and pulses, Wageningen; version de Pl@ntUse del 26/08/2015', url: 'https://plantuse.plantnet.org/en/Echinochloa_stagnina_(PROTA)' };
+
+/**
+ * El Sudd segun One Earth. Superficie declarada 18.933.000 ha contra 188.837
+ * km2 medidos: 0,26 %. Bioregion AT20 (West Sudanian Savanna), Sudan del Sur y
+ * marginalmente Etiopia, objetivo de conservacion 27 % -el mas bajo de las
+ * cuatro fichas del bioma 9- y nivel de proteccion 8 sobre 10.
+ *
+ * Lo que la ficha usa: unos 600 km de largo y otro tanto de ancho, a 380-450 m
+ * sobre el mar, con planicies estacionales de hasta 25 km de ancho a los dos
+ * lados del pantano principal. Lluvia de unos 800 mm en el sur y 600 en el
+ * norte, de abril a septiembre, gobernada por la ZCIT. Y una frase que fecha el
+ * cambio en direccion contraria a la del delta del Zambeze: «Since 1961, inflow
+ * to the Sudd has increased substantially, presumably due to increased rainfall
+ * around Lake Victoria».
+ *
+ * Fauna con cifras, que es lo que sostiene el modificador de reserva: mas de
+ * 400 especies de ave y mas de 2,5 millones de individuos usando las planicies
+ * cada ano; mas de 90 de mamifero; la mayor poblacion mundial de picozapato,
+ * «estimated at around 6,400 individuals»; 758.000 cobos de orejas blancas y
+ * 155.000 tiangs en los censos de 2007, contra un millon y medio millon
+ * respectivamente en el pasado; y el lechwe del Nilo, endemico, en 30.000 a
+ * 40.000. Protegidas: Ramsar del Sudd 57.000 km2, Parque Nacional de Shambe 620
+ * km2, Reserva de Caza de Ez Zeraf 8.000 km2, Fanyikang 480 km2, mas parte de
+ * Boma y Badingilo.
+ *
+ * Sobre el canal de Jonglei: planes desde 1902, obra empezada en 1978 y parada
+ * en 1984 por la segunda guerra civil. Y el dano que ya hizo sin agua adentro:
+ * «the empty canals block the annual movement of the tiang southwest to their
+ * wet season grazing area, and many thousands have been shot as they try to
+ * find crossing points».
+ *
+ * Escribe «Echinochloa pyramidals» por Echinochloa pyramidalis; la ficha no
+ * copia la errata.
+ */
+const ONE_EARTH_74 = { label: 'Sudd Flooded Grasslands | One Earth', url: 'https://oneearth.org/ecoregions/sudd-flooded-grasslands/' };
+
+/**
+ * La tesis de Lamberts sobre el canal de Jonglei, que es de donde salen los
+ * unicos numeros del bloque que miden una superficie inundada a lo largo de
+ * cuarenta anos. Reconstruye el balance mensual del Sudd de 1961 a 2000 con el
+ * modelo de Sutcliffe y Parks (1987), alimentado con lluvia del GPCC,
+ * evapotranspiracion de Penman-Monteith calculada con datos de Juba y Malakal,
+ * entrada en Mongalla y salida como Malakal menos Doleib Hill.
+ *
+ * El resultado que la ficha cita: entre 1961 y 1964 el pantano crecio «by
+ * almost 300 % from 15 Gm2 to around 60 Gm2» -de 15.000 a 60.000 km2-, bajo a
+ * unos 42.000 y despues a 35.000 hasta 1978, volvio a subir entre 1979 y 1981
+ * por un aumento de la lluvia, y hasta 2000 fluctuo alrededor de 30.000 km2. Es
+ * un humedal que cuadruplico su tamano en cuatro anos y no volvio.
+ *
+ * Y los escenarios del canal, que es lo que sostiene la razon de reserva: con
+ * caudales fijos la reduccion es del 16 al 26 % del pantano permanente, del 13
+ * al 22 % del estacional y del 15 al 25 % del total; para dejar 4,8 Gm3 al ano
+ * aguas abajo el canal tiene que llevar 18 Mm3 por dia, y el escenario de 10
+ * Mm3/dia en seca y 26 en humeda se lleva casi el 26 % del pantano total.
+ *
+ * Sobre el toich, que es el pastizal de ribera del que vive el ganado: lo
+ * produce la inundacion estacional y sostiene los rebanos «from about January
+ * until April»; los pantanos permanentes, inundados todo el ano, son «less
+ * economically valuable» aunque sean refugio de fauna; y no hay con que
+ * reemplazarlo, «there is no alternative to the toichs in a grazing economy
+ * without recourse to irrigated grassland». Los Dinka, Nuer y Shilluk conviven
+ * ahi con decenas de miles de grandes herbivoros.
+ *
+ * La frase que resume por que el motor de forraje por lluvia no sirve en este
+ * bioma, y que esta escrita en la tesis y no deducida: «the natural production
+ * of river-flooded grasses being a function of the annual fluctuation in river
+ * discharge and thus of the annual variation in area flooded».
+ */
+const LAMBERTS_SUDD = { label: 'Lamberts, E. 2009 - «The effects of Jonglei Canal operation scenarios on the Sudd swamps in Southern Sudan», tesis de maestria, Twente University, agosto de 2009, 64 pags.', url: 'https://essay.utwente.nl/fileshare/file/59163/scriptie_E_Lamberts.pdf' };
+
 export const BIOMAS_REGIONALES_AFRICA: Record<string, BiomaFicha> = {
   // AO, BI, CD, MW, MZ, TZ, ZM · ECO_ID 39 y 36 · bioma 7 · confianza media
   miombo_humedo_zambeziano: {
@@ -1170,5 +1301,68 @@ export const BIOMAS_REGIONALES_AFRICA: Record<string, BiomaFicha> = {
       { uso: 'forestal', delta: -20, razon: 'El bioma no declara forestal, así que sin este delta un predio del polígono no recibiría ninguna advertencia, y la razón es casi la contraria a la que lleva el mismo número en la ficha vecina. Allá el árbol no prospera porque el anegamiento estacional es lo que impidió que hubiera bosque. Acá el árbol sí prospera, y eso es el problema: la invasión generalizada de leñosas sobre el pastizal es el primer síntoma que la fuente enumera del régimen alterado, y la prueba de que es el agua la que lo gobierna es que después de la crecida de 1978 esa leñosa retrocedió sola. Plantar acá no cancela un pulso que el árbol no tolera: acelera exactamente el proceso que hay que revertir, y lo hace contra un objetivo de restauración publicado que pide reducir la cobertura leñosa un 20 %. No baja más porque dos leñosas de acá no son invasoras sino propias: la sabana de palmera de Borassus aethiopum y Hyphaene coriacea, y el manglar costero, cuya recuperación es uno de los objetivos del mismo programa.' },
     ],
     fuentes: [ONE_EARTH_75, BEILFUSS_DELTA, BENTO_GRULLA, GORONGOSA, ATLAS_AFRICA, WRB, SOILGRIDS, RESOLVE],
+  },
+  // ML - ECO_ID 71 - bioma 9 - confianza alta
+  sahel_delta_interior_niger: {
+    id: 'sahel_delta_interior_niger',
+    nombre: 'Delta interior del Niger',
+    emoji: '\u{1F4A6}',       // gotas, verificado libre
+    color: '#4A7C7E',          // verificado libre
+    resumen: 'Duodecima ficha del reino y tercera del bioma 9. Un solo parche de 46.023 kilometros cuadrados medidos contra 4.613.000 hectareas declaradas, un 0,23 por ciento: la medicion mas ajustada del reino. Un solo pais, Mali. El centro geometrico de ese unico parche cae afuera, en la sabana de acacias saheliana, porque el delta es largo, curvo y agujereado por lagos y dunas, asi que su promedio no esta adentro de el. Seis de los catorce puntos relevados devuelven 71; los bordes devuelven 53 al norte y al oeste -Tombuctu, el lago Faguibine, Lere- y 62 al sur -Ke-Macina, Segou, San-. La bioregion declarada no es una del agua sino AT23, las sabanas de acacia del Sahel, y la medicion le da la razon. El objetivo de conservacion es del 51 por ciento y el nivel de proteccion es 10 sobre 10. Los seis puntos van de 259 a 277 metros sobre el mar: dieciocho metros de desnivel en 46.000 kilometros cuadrados, coherente con un rio que, dice la fuente, baja ocho metros en todo su recorrido por el delta. La lluvia medida va de 334,7 milimetros en Niafounke a 660,1 en Djenne, y por primera vez en el bloque el rango publicado -250 a 750- contiene a todos los puntos medidos. Pero esa lluvia casi no cuenta, y la fuente lo dice con todas las letras: el agua que inunda el delta cae sobre el Fouta Djalon, en Guinea, a mas de mil kilometros, de mayo a septiembre, y la onda llega aca en octubre. La superficie inundada va de 3.900 kilometros cuadrados en seca a 30.000 en crecida: un factor de 7,7. Entre el 94,9 y el 96,1 por ciento de la lluvia local cae de mayo a septiembre, y hay siete u ocho meses con menos de 25 milimetros. Dos millones de personas viven de este delta.',
+    vegetacion: 'La planta de la que vive el delta es el bourgou, Echinochloa stagnina, un pasto acuatico perenne que llega a 2,5 metros erguido y hasta 10 flotando, tolera cuatro metros de agua y acompana un ascenso de cuatro centimetros por dia. Su biomasa acumulada durante la crecida llega, en el delta central, a entre 15 y 30 -y excepcionalmente 40- toneladas de materia seca por hectarea; conviene retener que esa cifra es biomasa acumulada en la inundacion y no forraje cosechable, porque la fuente no convierte una en otra. En floracion media tiene 11,3 por ciento de proteina cruda y 32,5 de fibra, y la medula del tallo guarda un 10 por ciento de sacarosa, que es por lo que se lo considera un forraje excelente y por lo que tambien se lo usa para azucar y bebidas. El dato que ordena toda la ficha es el de su superficie: hace un siglo las bourgoutieres del delta central se estimaban en unas 250.000 hectareas y hacia 1970 en entre 8.000 y 10.000, reemplazadas sobre todo por arrozales y despues erosionadas por la menor lluvia, el menor nivel del rio, la sobrecosecha y el sobrepastoreo. Queda del orden del tres al cuatro por ciento de lo que habia, y la fuente dice que la tendencia sera dificil de revertir. La otra formacion propia es el bosque inundado de Acacia kirkii, que la fuente llama una vegetacion caracteristica pero en retroceso, acompanado de Ziziphus mauritiana, de Diospyros y de Kigelia africana. En las partes altas hay palmeras Hyphaene thebaica y Borassus aethiopum, y en los bajos arroz salvaje, Oryza longistaminata, que es la especie que domina los pastizales de inundacion somera de la region.',
+    fauna: 'Mas de un millon de aves acuaticas en los anos suficientemente humedos, con mas de 500.000 cercetas carretonas y hasta 200.000 patos rabudos pasando el invierno boreal, ademas de porron pardo, fumarel aliblanco, combatiente y aguja colinegra. En el acacial inundado estan dos de las mayores colonias de cria de garzas y cormoranes de Africa, lo que ata la poblacion de aves al arbol y el arbol a la crecida. De los mamiferos grandes queda poco: los hipopotamos estan reducidos a entre 40 y 60 individuos, el cocodrilo del Nilo esta, segun la fuente, al borde de la extincion local, y del manati africano occidental se dice que la poblacion es importante pero decreciente. Una poblacion chica de elefantes migra entre Burkina Faso y el sur de Mali. Tambien hay facochero, mangosta rayada del Sahara, chacal de flancos rayados, mono patas, zorro palido y gato montes africano, y entre los reptiles varano del Nilo y piton de roca africana. El delta es ademas la guarderia de los juveniles de pez de toda la cuenca alta.',
+    suelos: 'El reparto de SoilGrids vuelve a ser un mosaico sin ganador: ninguna clase dominante pasa del 21 por ciento de probabilidad. Salen Luvisoles al 18 y Lixisoles al 18, Arenosoles entre 17 y 21, Vertisoles al 15 y Gleysoles al 14. El patron tiene sentido leido contra el mapa: los Vertisoles aparecen donde el agua se queda -el lago Debo y Youvarou, los dos puntos mas bajos y mas secos de lluvia local-, los Arenosoles donde el delta rodea dunas antiguas que no se inundan, y los Luvisoles y Lixisoles en los bordes de transicion hacia la sabana. Esta ficha tampoco aplica la regla del reparto de suelos, y por el mismo motivo que su vecina costera: la limitante no la pone el grupo de suelo sino el calendario del agua, que aca es ademas un calendario decidido en otro pais.',
+    saberes: [],
+    especies: [
+      'Bourgou (Echinochloa stagnina)',
+      'Arroz salvaje africano (Oryza longistaminata)',
+      'Acacia de Kirk (Acacia kirkii)',
+      'Azufaifo (Ziziphus mauritiana)',
+      'Palmera dum (Hyphaene thebaica)',
+      'Palmera de Borassus (Borassus aethiopum)',
+      'Arbol de las salchichas (Kigelia africana)',
+      'Pasto hipopotamo (Vossia cuspidata)',
+      'Papiro (Cyperus papyrus)',
+      'Ebano africano (Diospyros)',
+    ],
+    cultivos: ['arroz', 'mijo', 'sorgo', 'caupi'],
+    aptitud: [
+      { uso: 'reserva', delta: 25, razon: 'Sube de 20 a 25, un escalon por debajo del 30 que tomo la sabana costera. Lo sostienen el sitio Ramsar de 41.195 kilometros cuadrados declarado en 2004, que cubre cerca del 89 por ciento de la ecorregion y reemplazo a tres sitios chicos de 1.620 kilometros cuadrados de 1987; un objetivo de conservacion del 51 por ciento y un nivel de proteccion de 10 sobre 10; y mas de un millon de aves acuaticas con dos de las mayores colonias de cria de garzas y cormoranes de Africa. No llega a 30 por una razon y no por falta de valor: el objetivo declarado es del 51 por ciento contra el 70 de la costera, y sobre todo porque aca conservar no puede querer decir vaciar. Dos millones de personas viven del delta y la propiedad es del Estado con uso de los residentes y de los pastores nomades, asi que lo que se protege es un sistema habitado. La amenaza principal, ademas, no esta adentro del predio: son las represas aguas arriba -Selingue desde 1981, Markala, y el Fomi propuesto- que recortan el alcance de la inundacion. Un dueno de campo aca no decide si el delta se inunda.' },
+      { uso: 'pasturas', delta: 20, razon: 'Sube de 5 a 20, y es el modificador de pastura mas alto que da una ficha de este bioma, porque el bourgou es la mejor pastura de Africa occidental y esta medida: de 15 a 30 toneladas de materia seca por hectarea acumuladas durante la crecida, con 11,3 por ciento de proteina cruda en floracion media y un 10 por ciento de sacarosa en la medula del tallo. Pero el numero alto describe lo que el sitio puede dar, no lo que hay: de unas 250.000 hectareas de bourgoutieres hace un siglo quedaban entre 8.000 y 10.000 hacia 1970, del orden del tres al cuatro por ciento, reemplazadas sobre todo por arroz. Por eso aca la pastura es sobre todo una obra de restauracion y no una existencia que se cosecha, y por suerte es una obra con receta publicada: se replanta con plantines o esquejes enraizados a entre 10.000 y 16.000 plantas por hectarea, y la semilla guardada bajo agua a 20 grados germina casi al 100 por ciento mientras que seca entra en seis o siete meses de dormancia. Las dos cosas que hay que averiguar antes son de quien es el acceso al pastoreo, que lo fijan reglas comunitarias y no el titulo, y si el arroz ya ocupo la cota: cuando la crecida viene baja los arroceros bajan a cotas menores y entran justo sobre el bourgou, y los ganaderos vuelven en diciembre y encuentran el conflicto armado ahi.' },
+      { uso: 'huerta', delta: -10, razon: 'Afloja el -20 del bioma hasta -10, al reves que la sabana costera, que lo endurecio. El bioma castiga la huerta porque el suelo saturado no deja respirar la raiz, y eso aca vale en la temporada de crecida pero no despues: la bajante deja una llanura humeda y fertil sobre la que la agricultura de recesion es una practica establecida y antigua, con siete u ocho meses secos por delante para usarla. No afloja mas porque el agua de riego depende del mismo calendario ajeno que todo lo demas, y porque la huerta compite por la misma cota baja que el bourgou y el arroz: el problema no es agronomico sino de a quien le toca ese pedazo.' },
+      { uso: 'forestal', delta: -10, razon: 'El bioma no declara forestal y esta ficha lo declara en -10, que es un numero chico y deliberado. Aca hay un bosque propio y en retroceso -el acacial inundado de Acacia kirkii, que la fuente llama caracteristico pero decreciente- y en el estan dos de las mayores colonias de cria de garzas y cormoranes de Africa, asi que el arbol no es ajeno al sistema como lo es en el Sudd. La razon del numero negativo es otra: lo que hace falta para que ese bosque vuelva no es plantarlo sino que vuelva la inundacion que lo regenera, de modo que una plantacion sobre la cota inundable es trabajo puesto donde no esta el cuello de botella. Restaurar el acacial donde todavia queda semillero es otra cosa y vale la pena, y por eso el modificador no baja mas.' },
+    ],
+    fuentes: [ONE_EARTH_71, PROTA_BOURGOU, SCHOLTE_CRECIDA, ATLAS_AFRICA, WRB, SOILGRIDS, RESOLVE],
+  },
+
+  // SS - ECO_ID 74 - bioma 9 - confianza alta
+  sudd_pastizal_inundable: {
+    id: 'sudd_pastizal_inundable',
+    nombre: 'Pastizal inundable del Sudd',
+    emoji: '\u{1F9A2}',       // ave acuatica, verificado libre
+    color: '#1E8A5F',          // verificado libre
+    resumen: 'Decimotercera ficha del reino y cuarta y ultima del bioma 9 que tiene fuente cerrada. Son 188.837 kilometros cuadrados en tres parches, pero el mayor se lleva 188.828 y los otros dos suman nueve, asi que a los efectos es un solo cuerpo; contra 18.933.000 hectareas declaradas, la diferencia es del 0,26 por ciento. El parche de ocho kilometros cuadrados tiene su centro en la sabana sudanesa oriental, que es el mismo reparo metodologico que ya habia aparecido: el centro de un parche no siempre cae adentro del parche. Diez de los quince puntos relevados devuelven 74, y uno de ellos es Juba, que se habia puesto como control del extremo sur y resulto estar adentro. Lo mas informativo esta en el otro extremo: el lago No -donde el Bahr el Jebel se junta con el Bahr el Ghazal-, la confluencia del Sobat y Malakal devuelven 53, sabana de acacias saheliana. El poligono no incluye la salida del sistema, que es justo donde se mide cuanta agua sale del pantano. La bioregion declarada es AT20, sabana sudanesa occidental, y tampoco es una del agua. El objetivo de conservacion es del 27 por ciento, el mas bajo de las cuatro fichas del bioma, y el nivel de proteccion es 8 sobre 10. Los quince puntos van de 397 a 509 metros sobre el mar, con el pantano entre 397 y 428 y Juba arriba del rango declarado de 380 a 450. La lluvia medida va de 783,4 milimetros en el Bahr el Zeraf a 936,7 en Juba, con entre dos y seis meses secos; los 600 milimetros que la fuente atribuye al norte no aparecen en ningun punto de adentro, porque los puntos que los tendrian estan fuera del poligono. Y a diferencia del delta del Zambeze, aca la entrada de agua aumento: desde 1961, dice la fuente, por mas lluvia sobre el lago Victoria.',
+    vegetacion: 'Cyperus papyrus domina las orillas y los pantanos mas humedos, con Phragmites y Typha, y las planicies de inundacion estacional las dominan el arroz salvaje y Echinochloa pyramidalis, que la fuente escribe «Echinochloa pyramidals». La distincion que importa para cualquier decision de manejo no es botanica sino hidrologica, y esta medida: el pantano permanente, inundado todo el ano, es segun la fuente de menor valor economico aunque sea refugio de fauna, mientras que el toich -el pastizal de ribera que produce la inundacion estacional- es el que sostiene los rebanos, y lo hace en una ventana precisa, de enero a abril. Las planicies estacionales llegan a veinticinco kilometros de ancho a cada lado del pantano principal. La superficie total del sistema no es un dato fijo: el pantano crecio casi un 300 por ciento entre 1961 y 1964, de 15.000 a unos 60.000 kilometros cuadrados, bajo a unos 42.000 y despues a 35.000 hasta 1978, volvio a subir entre 1979 y 1981 por mas lluvia, y hasta 2000 fluctuo alrededor de 30.000. Es un humedal que cuadruplico su tamano en cuatro anos y nunca volvio al anterior.',
+    fauna: 'Es la fauna mas grande que cita una ficha de este catalogo y por eso sostiene sola el modificador de reserva. Mas de 400 especies de ave y mas de 2,5 millones de individuos usando las planicies cada ano, en su mayoria migratorias; mas de 90 especies de mamifero; la mayor poblacion mundial de picozapato, estimada en unos 6.400 individuos; 758.000 cobos de orejas blancas y 155.000 tiangs en los censos de 2007; y el lechwe del Nilo, endemico, entre 30.000 y 40.000. Las cifras historicas son la otra mitad del dato: el cobo de orejas blancas llegaba al millon y hacia una migracion de 1.500 kilometros, y el tiang se estimaba en medio millon en los anos ochenta. Tambien hay pelicano blanco grande, porron pardo y grulla coronada negra, y la culebra de liga de Werner es casi endemica. Los Dinka, Nuer y Shilluk conviven en el Sudd con decenas de miles de grandes herbivoros. El dano que la fuente documenta no es futuro: los tramos de canal excavados y vacios cortan el movimiento anual del tiang hacia su pastoreo de estacion humeda, y muchos miles fueron baleados mientras buscaban por donde cruzar.',
+    suelos: 'A diferencia de las dos fichas vecinas, aca el reparto de SoilGrids si tiene un ganador claro: Vertisoles salen dominantes en cinco de los diez puntos de adentro, con 31 por ciento en los pantanos de Machar, 29 en el Bahr el Ghazal y 22 en Ganyliel. El resto se reparte entre Luvisoles -dominantes en cuatro puntos, hasta el 22 por ciento- y Gleysoles entre 10 y 14. Juba, el punto mas alto y mas lluvioso, devuelve Leptosoles, que es coherente con estar fuera de la llanura de inundacion aunque adentro del poligono. La arcilla expansiva en esta proporcion es la explicacion fisica de dos cosas que la fuente describe sin nombrarla: que el agua se quede meses en superficie en vez de infiltrar, y que el suelo sea intransitable en humedo y se agriete en seco. Es tambien lo que hace que el pantano permanente valga poco en produccion y el toich valga todo.',
+    saberes: [],
+    especies: [
+      'Papiro (Cyperus papyrus)',
+      'Pasto de los pantanos (Echinochloa pyramidalis)',
+      'Arroz salvaje africano (Oryza longistaminata)',
+      'Carrizo (Phragmites)',
+      'Espadana (Typha)',
+      'Pasto hipopotamo (Vossia cuspidata)',
+      'Bourgou (Echinochloa stagnina)',
+      'Palmera dum (Hyphaene thebaica)',
+    ],
+    cultivos: ['sorgo', 'mijo', 'maiz_tropical', 'caupi'],
+    aptitud: [
+      { uso: 'reserva', delta: 25, razon: 'Sube de 20 a 25 por la brecha mas ancha del reino entre lo que un sitio vale y lo que tiene declarado: el objetivo de conservacion es del 27 por ciento, el mas bajo de las cuatro fichas de este bioma y menos de la mitad del 70 de la sabana costera, mientras que la fauna medida es la mas grande del catalogo -la mayor poblacion mundial de picozapato con unos 6.400 individuos, 758.000 cobos de orejas blancas, 155.000 tiangs, el lechwe del Nilo endemico entre 30.000 y 40.000 y mas de 2,5 millones de aves al ano-. Hay sitio Ramsar de 57.000 kilometros cuadrados, que es casi un tercio de la ecorregion, mas Shambe, Ez Zeraf, Fanyikang y parte de Boma y Badingilo. No llega a 30 porque el riesgo principal no se mide en hectareas convertidas sino en una obra hidraulica cuyo efecto esta modelado pero no ejecutado: los escenarios del canal de Jonglei quitan entre el 15 y el 25 por ciento del pantano total y entre el 16 y el 26 del permanente, la obra se paro en 1984 y los tramos vacios ya matan tiang en los cruces. Conservar aca es sobre todo una decision de cuenca, tomada rio arriba y entre Estados.' },
+      { uso: 'pasturas', delta: 15, razon: 'Sube de 5 a 15, cinco puntos por debajo del delta del Niger, y la diferencia es deliberada. A favor: el toich sostiene los rebanos de mas de un millon de personas y de decenas de miles de grandes herbivoros, y la fuente dice que no hay con que reemplazarlo, que en una economia de pastoreo sin pastizal irrigado no existe alternativa al toich. En contra, tres cosas medidas: la ventana es corta y fija -de enero a abril, cuando la bajante deja el pasto accesible-, buena parte de la superficie es pantano permanente que la propia fuente llama de menor valor economico, y el recurso es el blanco directo de la obra, porque los escenarios del canal se llevan entre el 13 y el 22 por ciento del pantano estacional, que es exactamente el toich. Lo que hay que averiguar en el predio es de que lado de la cota esta: el pantano permanente y el toich se ven parecidos en una foto satelital de la estacion humeda y valen cosas distintas el resto del ano.' },
+      { uso: 'huerta', delta: -25, razon: 'Endurece el -20 del bioma hasta -25, el mismo numero que puso la sabana costera pero por una razon que no tiene nada que ver con la de alla. En la costa el problema es la sal; aca es la arcilla, y esta medida: Vertisoles dominantes en cinco de los diez puntos de adentro, con hasta 31 por ciento de probabilidad, que es el reparto mas dominante del bioma despues del 44 por ciento de la vecina zambeziana. Una arcilla expansiva en esa proporcion no infiltra, deja el agua meses en superficie, se vuelve intransitable en humedo y se agrieta en seco, y eso ocurre sobre una llanura donde la inundacion dura meses y la crecida crecio de golpe en los anos sesenta sin volver. No baja mas porque los bordes altos -Juba devuelve Leptosoles y 936,7 milimetros con solo dos meses secos- si admiten huerta, y la ficha cubre a los dos.' },
+      { uso: 'forestal', delta: -30, razon: 'El bioma no declara forestal y esta ficha lo declara en -30, el mas duro de las cuatro del bioma 9, por dos motivos que se suman. El primero es que aca el arbol no es parte del sistema: la vegetacion que la fuente describe es papiro, carrizo, espadana, arroz salvaje y Echinochloa, y un pantano con metros de agua durante meses sobre Vertisol no es sitio para una plantacion. El segundo es el que importa, porque es donde alguien se equivocaria: donde el arbol si prosperaria es en la franja de borde, y esa franja es exactamente el toich, el unico pastizal del que depende la ganaderia de mas de un millon de personas entre enero y abril. Plantar en la parte plantable es ocupar el recurso escaso con lo que sobra.' },
+    ],
+    fuentes: [ONE_EARTH_74, LAMBERTS_SUDD, SCHOLTE_CRECIDA, ATLAS_AFRICA, WRB, SOILGRIDS, RESOLVE],
   },
 };

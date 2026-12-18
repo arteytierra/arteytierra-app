@@ -266,7 +266,7 @@ describe('la ficha del 76, pastizales inundables zambezianos', () => {
     }
   });
 
-  it('su vecina directa ya tiene ficha, y quedan seis del bioma 9', () => {
+  it('los tres vecinos con fuente cerrada ya tienen ficha', () => {
     // El 75, la sabana inundable costera zambeziana, era el hermano directo
     // sin ficha: mismo bioma, mismo reino y el nombre casi igual. Tiene ficha
     // propia desde el 17/12/2026, y resultó ser el contraste más útil de
@@ -274,10 +274,17 @@ describe('la ficha del 76, pastizales inundables zambezianos', () => {
     // porque está regulada, y por eso la huerta se endurece en vez de
     // aflojarse.
     expect(fichaDeEcorregion(75)).toBe('zambezian_sabana_inundable_costera');
-    // Los seis que quedan del bioma 9, todos afrotropicales. Dos de ellos
-    // -el Sudd y el delta interior del Níger- son sitios de la recta de
-    // Scholte que esta misma ficha cita, así que entrarían con la ley puesta.
-    for (const eco of [69, 70, 71, 72, 73, 74]) {
+    // Y el 18/12/2026 entraron los otros dos sitios de la recta de Scholte que
+    // esta ficha cita, que era lo que la versión anterior de esta aserción
+    // dejaba señalado: el delta interior del Níger y el Sudd. Entraron, como
+    // estaba previsto, con la ley de la crecida ya puesta.
+    expect(fichaDeEcorregion(71)).toBe('sahel_delta_interior_niger');
+    expect(fichaDeEcorregion(74)).toBe('sudd_pastizal_inundable');
+    // Los cuatro que quedan del bioma 9 son todos afrotropicales y todos
+    // halofíticos o semisalinos -halófitas de África oriental, Etosha, lago
+    // Chad y Makgadikgadi-, así que ninguno hereda la ley de Scholte: ahí la
+    // limitante es la sal y no la profundidad de la crecida.
+    for (const eco of [69, 70, 72, 73]) {
       expect(fichaDeEcorregion(eco), `ECO_ID ${eco}`).toBeNull();
     }
   });
