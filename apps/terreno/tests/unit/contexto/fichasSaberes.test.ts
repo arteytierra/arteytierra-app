@@ -61,10 +61,10 @@ describe('los saberes de las fichas', () => {
     }
   });
 
-  it('en total, 22 de 337 fichas regionales tienen saberes', () => {
+  it('en total, 22 de 342 fichas regionales tienen saberes', () => {
     // El número importa porque explica lo que se ve: en casi cualquier predio
     // del mundo esa sección del panel no tiene contenido, y no es un error.
-    // BIOMAS_REGIONALES ya es la unión de los once bloques: las 22 a mano más
+    // BIOMAS_REGIONALES ya es la unión de los doce bloques: las 22 a mano más
     // las 238 que no atribuyen saberes a nadie.
     //
     // Eran 256 hasta el 23/11/2026, cuando `california_klamath_sierra_valle` se
@@ -85,7 +85,7 @@ describe('los saberes de las fichas', () => {
     // anterior: el mismo número escrito en dos lugares se corrige en uno
     // y sigue mal en el otro.
     const todas = Object.values(BIOMAS_REGIONALES);
-    expect(todas.length).toBe(337);
+    expect(todas.length).toBe(342);
     expect(todas.filter((f) => f.saberes.length > 0).length).toBe(22);
   });
 });

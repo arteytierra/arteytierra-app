@@ -10,7 +10,7 @@ import { ECO_ID_INDOMALAYA } from '@/lib/ecorregionesIndomalaya';
 import { BIOMAS_REGIONALES_AMERICA } from '@/lib/biomasRegionalesAmerica';
 import { BIOMAS_REGIONALES_CANADA } from '@/lib/biomasRegionalesCanada';
 import { BIOMAS_REGIONALES_EUROPA } from '@/lib/biomasRegionalesEuropa';
-import { BIOMAS_REGIONALES_AFRICA, BIOMAS_REGIONALES_AUSTRALASIA, BIOMAS_REGIONALES_EUROPA_UE, BIOMAS_REGIONALES_INDOMALAYA, BIOMAS_REGIONALES_MEDIO_ORIENTE, BIOMAS_REGIONALES_NORTE_AFRICA } from '@/lib/biomasRegionales';
+import { BIOMAS_REGIONALES_AFRICA, BIOMAS_REGIONALES_AUSTRALASIA, BIOMAS_REGIONALES_EUROPA_UE, BIOMAS_REGIONALES_INDOMALAYA, BIOMAS_REGIONALES_MEDIO_ORIENTE, BIOMAS_REGIONALES_NORTE_AFRICA, BIOMAS_REGIONALES_PALEARTICO_ASIA } from '@/lib/biomasRegionales';
 import { BIOMAS_REGIONALES_SUDAMERICA } from '@/lib/biomasRegionalesSudamerica';
 import { BIOMAS_GLOBALES } from '@/lib/biomasGlobales';
 import type { Koppen } from '@/lib/clima';
@@ -99,7 +99,7 @@ describe('catálogos de fichas', () => {
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(337);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(342);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -119,15 +119,15 @@ describe('catálogos de fichas', () => {
     for (const f of Object.values(BIOMAS_REGIONALES_CURADAS)) {
       expect(f.saberes.length, f.id).toBeGreaterThan(0);
     }
-    for (const f of Object.values({ ...BIOMAS_REGIONALES_AFRICA, ...BIOMAS_REGIONALES_AMERICA, ...BIOMAS_REGIONALES_AUSTRALASIA, ...BIOMAS_REGIONALES_CANADA, ...BIOMAS_REGIONALES_EUROPA, ...BIOMAS_REGIONALES_EUROPA_UE, ...BIOMAS_REGIONALES_INDOMALAYA, ...BIOMAS_REGIONALES_MEDIO_ORIENTE, ...BIOMAS_REGIONALES_NORTE_AFRICA, ...BIOMAS_REGIONALES_SUDAMERICA })) {
+    for (const f of Object.values({ ...BIOMAS_REGIONALES_AFRICA, ...BIOMAS_REGIONALES_AMERICA, ...BIOMAS_REGIONALES_AUSTRALASIA, ...BIOMAS_REGIONALES_CANADA, ...BIOMAS_REGIONALES_EUROPA, ...BIOMAS_REGIONALES_EUROPA_UE, ...BIOMAS_REGIONALES_INDOMALAYA, ...BIOMAS_REGIONALES_MEDIO_ORIENTE, ...BIOMAS_REGIONALES_NORTE_AFRICA, ...BIOMAS_REGIONALES_PALEARTICO_ASIA, ...BIOMAS_REGIONALES_SUDAMERICA })) {
       expect(f.saberes, f.id).toEqual([]);
     }
   });
 
-  it('los once bloques de fichas regionales son disjuntos', () => {
+  it('los doce bloques de fichas regionales son disjuntos', () => {
     // Se unen con spread: un id repetido ganaría en silencio y dejaría la otra
     // ficha muerta sin que falle nada.
-    const bloques = [BIOMAS_REGIONALES_CURADAS, BIOMAS_REGIONALES_AFRICA, BIOMAS_REGIONALES_AMERICA, BIOMAS_REGIONALES_AUSTRALASIA, BIOMAS_REGIONALES_CANADA, BIOMAS_REGIONALES_EUROPA, BIOMAS_REGIONALES_EUROPA_UE, BIOMAS_REGIONALES_INDOMALAYA, BIOMAS_REGIONALES_MEDIO_ORIENTE, BIOMAS_REGIONALES_NORTE_AFRICA, BIOMAS_REGIONALES_SUDAMERICA];
+    const bloques = [BIOMAS_REGIONALES_CURADAS, BIOMAS_REGIONALES_AFRICA, BIOMAS_REGIONALES_AMERICA, BIOMAS_REGIONALES_AUSTRALASIA, BIOMAS_REGIONALES_CANADA, BIOMAS_REGIONALES_EUROPA, BIOMAS_REGIONALES_EUROPA_UE, BIOMAS_REGIONALES_INDOMALAYA, BIOMAS_REGIONALES_MEDIO_ORIENTE, BIOMAS_REGIONALES_NORTE_AFRICA, BIOMAS_REGIONALES_PALEARTICO_ASIA, BIOMAS_REGIONALES_SUDAMERICA];
     const ids = bloques.flatMap(b => Object.keys(b));
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.length).toBe(Object.keys(BIOMAS_REGIONALES).length);
@@ -152,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 413 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 418 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(413);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(418);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }

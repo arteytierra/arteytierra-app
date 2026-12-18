@@ -1,8 +1,8 @@
 /**
  * Fichas regionales de ecosistema — Norteamérica, Canadá y Groenlandia,
  * Mesoamérica, Caribe, la Unión Europea y sus asociados, Medio Oriente, el
- * norte de África mediterráneo, Indomalaya, Australasia, Sudamérica y el
- * África tropical y austral.
+ * norte de África mediterráneo, Indomalaya, Australasia, Sudamérica, el
+ * África tropical y austral y el Paleártico asiático.
  *
  * Se activan por ECO_ID de RESOLVE (ver la lista blanca en lib/ecorregiones.ts),
  * nunca por clima: dos regiones pueden compartir clase Köppen y no compartir ni
@@ -28,6 +28,7 @@ import { BIOMAS_REGIONALES_EUROPA_UE } from './biomasRegionalesEuropaUE';
 import { BIOMAS_REGIONALES_INDOMALAYA } from './biomasRegionalesIndomalaya';
 import { BIOMAS_REGIONALES_MEDIO_ORIENTE } from './biomasRegionalesMedioOriente';
 import { BIOMAS_REGIONALES_NORTE_AFRICA } from './biomasRegionalesNorteAfrica';
+import { BIOMAS_REGIONALES_PALEARTICO_ASIA } from './biomasRegionalesPalearticoAsia';
 import { BIOMAS_REGIONALES_SUDAMERICA } from './biomasRegionalesSudamerica';
 
 const CURADAS_A_MANO: Record<string, BiomaFicha> = {
@@ -737,10 +738,11 @@ export const BIOMAS_REGIONALES: Record<string, BiomaFicha> = {
   ...BIOMAS_REGIONALES_INDOMALAYA,
   ...BIOMAS_REGIONALES_MEDIO_ORIENTE,
   ...BIOMAS_REGIONALES_NORTE_AFRICA,
+  ...BIOMAS_REGIONALES_PALEARTICO_ASIA,
   ...BIOMAS_REGIONALES_SUDAMERICA,
 };
 
-/** Los once bloques por separado, para que el test pueda cruzarlos. */
+/** Los doce bloques por separado, para que el test pueda cruzarlos. */
 export { CURADAS_A_MANO as BIOMAS_REGIONALES_CURADAS };
 export { BIOMAS_REGIONALES_AFRICA };
 export { BIOMAS_REGIONALES_AUSTRALASIA };
@@ -748,3 +750,4 @@ export { BIOMAS_REGIONALES_EUROPA_UE };
 export { BIOMAS_REGIONALES_INDOMALAYA };
 export { BIOMAS_REGIONALES_MEDIO_ORIENTE };
 export { BIOMAS_REGIONALES_NORTE_AFRICA };
+export { BIOMAS_REGIONALES_PALEARTICO_ASIA };

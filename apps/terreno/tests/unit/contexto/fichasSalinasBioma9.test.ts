@@ -107,7 +107,7 @@ function compuesta(ficha: typeof SODICOS): Record<string, number> {
   return salida;
 }
 
-describe('las cuatro salinas que cierran el bioma 9', () => {
+describe('las cuatro salinas del bioma 9 afrotropical', () => {
   it('las ocho afrotropicales del bioma 9 tienen ficha, y no son todas', () => {
     const esperado: Record<number, string> = {
       69: 'halofitas_africa_oriental',
@@ -128,15 +128,18 @@ describe('las cuatro salinas que cierran el bioma 9', () => {
     // falso: el bioma 9 tiene 25 ecorregiones en RESOLVE y éstas son las ocho
     // afrotropicales. Lo dijo el medidor de cobertura, que cuenta por bioma y
     // no por reino, y por eso vio lo que seis textos escritos a mano no veían.
-    // Las cinco que siguen sin ficha son todas paleárticas y todas del este de
-    // Asia, que es un pendiente concreto en vez de un bioma cerrado de mentira.
-    const SIN_FICHA_EN_EL_MUNDO = [741, 742, 743, 746, 748];
+    // Las cinco que faltaban eran todas paleárticas y todas del este de Asia, y
+    // quedaron escritas el 18/12/2026 en `biomasRegionalesPalearticoAsia.ts`;
+    // la lista de abajo, que estuvo cuatro lotes con cinco ECO_ID adentro, es
+    // hoy la prueba de que no queda ninguno y por eso se deja vacía en vez de
+    // borrarla: si mañana RESOLVE agrega una, acá se ve.
+    const SIN_FICHA_EN_EL_MUNDO: number[] = [];
     for (const eco of SIN_FICHA_EN_EL_MUNDO) {
       expect(fichaDeEcorregion(eco), `ECO_ID ${eco}`).toBeNull();
     }
     // 8 afrotropicales + 1 indomalaya + 8 neotropicales + 8 paleárticas = 25,
-    // menos las cinco de arriba.
-    expect(8 + 1 + 8 + 8 - SIN_FICHA_EN_EL_MUNDO.length).toBe(20);
+    // y ahora las 25 tienen ficha.
+    expect(8 + 1 + 8 + 8 - SIN_FICHA_EN_EL_MUNDO.length).toBe(25);
   });
 
   it('el cero de pasturas de los lagos sodicos no cae al +5 del bioma', () => {
