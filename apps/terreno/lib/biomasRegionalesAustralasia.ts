@@ -1,5 +1,5 @@
 /**
- * Fichas regionales de Australasia y Oceanía: 2 fichas para 2 ECO_ID.
+ * Fichas regionales de Australasia y Oceanía: 3 fichas para 3 ECO_ID.
  *
  * El alcance y el porqué del recorte están en `ecorregionesAustralasia.ts`. Acá
  * va lo que hay que saber para tocar los números.
@@ -265,6 +265,17 @@ const SUELOS_WA = { label: 'Schoknecht y Pathan 2013 — Soil groups of Western 
  *  dos tramos con `curl -C -`. */
 const AUDITORIA_RANGELANDS = { label: 'National Land and Water Resources Audit — Rangelands: Tracking Changes, Australian Collaborative Rangeland Information System', url: 'https://library.dbca.wa.gov.au/static/FullTextFiles/621427.pdf' };
 
+
+// ── El manglar de Nueva Guinea, 18/12/2026: el que cierra el bioma 14 ─────
+// La fuente no da clima, ni marea, ni suelo, asi que todo lo fisico de esa
+// ficha sale de los seis puntos medidos. El suelo es lo que mas cambia: cinco
+// de los seis devuelven turba, que la fuente no menciona.
+const ONE_EARTH_217 = { label: 'New Guinea Mangroves | One Earth', url: 'https://www.oneearth.org/ecoregions/new-guinea-mangroves/' };
+const NASA_POWER = { label: 'NASA POWER — climatología mensual 1991-2020 (resolución 0,5° × 0,625°), consultada por punto', url: 'https://power.larc.nasa.gov/' };
+const SRTM = { label: 'OpenTopoData — SRTM 30 m, consultado por punto', url: 'https://www.opentopodata.org/datasets/srtm/' };
+const SOILGRIDS = { label: 'ISRIC — SoilGrids WRB MostProbable (~250 m), consultado por punto', url: 'https://files.isric.org/soilgrids/latest/data/wrb/' };
+const WRB = { label: 'IUSS Working Group WRB 2022 — World Reference Base for Soil Resources, 4.ª ed. (un Histosol es suelo organico saturado: turba)', url: 'https://wrb.isric.org/system.html' };
+
 export const BIOMAS_REGIONALES_AUSTRALASIA: Record<string, BiomaFicha> = {
   // AU · ECO_ID 213 · bioma 13 · confianza alta
   pilbara_matorral: {
@@ -344,5 +355,31 @@ export const BIOMAS_REGIONALES_AUSTRALASIA: Record<string, BiomaFicha> = {
       { uso: 'reserva', delta: 15, razon: 'Se mantiene el valor, con un mecanismo más duro que el del bioma. El bioma habla de la costra biológica que tarda décadas en formarse; acá lo medido es que el suelo mismo no vuelve. La erosión acelerada al menos leve cubre 15 a 17 % del área por dos métodos independientes, se cartografiaron 1.561 km² de degradación y erosión severas en manchas de más de 40 ha, y el informe dice que la mayor parte de las planicies duplex erosionadas va a seguir irreversiblemente desinflada. El perfil tiene menos de 50 cm sobre hardpan o roca, así que no hay nada abajo hacia donde erosionar: lo que queda como superficie del terreno es el subsuelo salino o el hardpan inerte. Y el suelo dominante del paisaje trae medido un declive alto de la estructura superficial, que es el camino por el que eso empieza.' },
     ],
     fuentes: [ONE_EARTH_216, TB84, DPIRD_TB84, SUELOS_WA, AUDITORIA_RANGELANDS, RESOLVE],
+  },
+  // ID PG · ECO_ID 217 · bioma 14 · confianza alta
+  manglares_nueva_guinea: {
+    id: 'manglares_nueva_guinea',
+    nombre: 'Manglares de Nueva Guinea',
+    emoji: '🌊',
+    color: '#1E7A66',
+    resumen: 'Son 26.675 kilómetros cuadrados medidos contra 26.880 declarados -0,76 por ciento- en 143 parches repartidos entre Indonesia y Papúa Nueva Guinea, con el mayor en 4.978 y el 18,7 por ciento del total. La bioregión es AU13 y la fuente le pone el objetivo de conservación más alto de los seis manglares de este lote, 75 por ciento, con un nivel de protección de 3 sobre 10; los llama los manglares más ricos en especies del mundo y los cuenta entre los humedales más intactos que quedan. Lo que la fuente no da es física: ni clima, ni marea, ni suelo. Seis puntos verificados adentro la miden, y es el conjunto más húmedo de los seis manglares por lejos, de 1.603 milímetros en el delta del Purari a 4.246 en el Fly y el Otakwa, con medias de 25,9 a 27,4 grados y, en los seis, ningún mes por debajo de 25 milímetros de lluvia. Un manglar sin estación seca se comporta distinto a los cinco africanos: la cuña salina no se mete tierra adentro en la seca porque no hay seca, y el agua dulce de río es una entrada permanente y no estacional. Hay además el mismo reparo de método que en las otras fichas de este bioma: cuatro de los diez centros de parche que se probaron cayeron afuera del polígono, y uno de ellos, el de Merauke, devolvió 154, bosque pantanoso de agua dulce del sur de Nueva Guinea, que es bioma 1. El delta del Níger, en la otra punta del mundo, devolvió lo mismo: río arriba de un manglar hay bosque pantanoso dulce, y el polígono del manglar termina donde termina la sal.',
+    vegetacion: 'La fuente nombra rodales monoespecíficos de Xylocarpus granatum y la presencia de Nypa fruticans en las zonas de agua más dulce, sin llamarla introducida; en África occidental, donde es introducida, está invadiendo. La misma palmera es nativa acá y plaga allá, y las dos fichas lo dicen. Es la única de las seis en la que la fuente no da ni lista de especies de mangle ni zonación por franja, pese a describirlos como los más ricos en especies del mundo, así que la composición concreta de un predio hay que relevarla y no deducirla. De las erratas de binomios de esta fuente conviene saber que son sistemáticas -escribe «racemose» por racemosa en tres géneros distintos, más «Instia bijuga» por Intsia bijuga y «Macrophtalmus» por Macrophthalmus-, y que por lo tanto un nombre leído ahí hay que verificarlo antes de usarlo como criterio.',
+    fauna: 'La fuente describe este complejo como uno de los humedales más intactos del planeta, con los deltas del Fly, el Purari y el Kikori formando un sistema continuo de manglar, bosque pantanoso y pradera de marea. El valor pesquero es grande y está ligado al barramundi y al langostino, que usan el manglar como vivero antes de salir al golfo de Papúa. Entre los cangrejos nombra los géneros Uca, Scylla, Macrophthalmus y Sesarma, y en el agua cocodrilo marino, Crocodylus porosus. Lo que amenaza a este sistema no es la conversión directa a estanque, que es lo que domina en el sudeste asiático, sino lo que llega desde la cuenca: la fuente señala la minería y el sedimento, más la tala y el desarrollo costero, y todo eso baja por los mismos ríos que mantienen el manglar. Esa es la diferencia operativa con las fichas africanas, donde la presión se ejerce sobre el manglar; acá se ejerce sobre el río.',
+    suelos: 'Este es el hallazgo del lote y no está en la fuente, que no habla de suelos: cinco de los seis puntos devuelven Histosoles como clase dominante -36 por ciento en el parche 4 del sur, 32 en Vogelkop, 19 en el Fly y en el Purari, 18 en Bintuni-, y el sexto, el parche 5 del sur, devuelve Gleysoles con 16 e Histosoles en 11. Un Histosol es suelo de turba, materia orgánica acumulada bajo agua que nunca terminó de descomponerse, y eso cambia por completo cuál es el riesgo de una obra. En los manglares africanos el argumento es que drenar mata el bosque; acá el argumento es que drenar oxida un depósito de carbono que tardó milenios en formarse y hunde la superficie del terreno al hacerlo, porque el volumen de la turba está sostenido por el agua que la satura. La diferencia es de otro orden de magnitud y tiene consecuencias de cota: una excavación en turba drenada sigue bajando años después de terminada. Esto coincide con lo que la física mide: 1.603 a 4.246 milímetros de lluvia sin ningún mes seco es el régimen que acumula turba, y es el mismo mecanismo que acequia ya describe en otros suelos orgánicos. Las alturas van de 0 a 27 metros, consistentes con un intermareal.',
+    saberes: [],
+    especies: [
+      'Xilocarpo (Xylocarpus granatum)',
+      'Palma nipa (Nypa fruticans)',
+      'Cocodrilo marino (Crocodylus porosus)',
+      'Cangrejo de manglar (Scylla serrata)',
+    ],
+    aptitud: [
+      { uso: 'reserva', delta: 30, razon: 'Mantiene el +30 del bioma, el techo del catálogo, sobre la combinación que ninguna de las otras cinco tiene: la fuente le pone el objetivo de conservación más alto del lote, 75 por ciento, contra un nivel de protección de 3 sobre 10, y lo que hay para proteger está casi entero. Proteger un sistema intacto cuesta menos y rinde más que restaurar uno perdido, y acá se suma un argumento de suelo que la fuente no menciona: cinco de los seis puntos medidos devuelven turba dominante, así que lo que está en juego no es sólo el bosque sino el depósito de carbono que tiene debajo. La amenaza que la fuente nombra -minería, sedimento, tala y desarrollo costero- llega por los ríos, de modo que la figura de protección útil es de cuenca y no de franja costera.' },
+      { uso: 'huerta', delta: -35, razon: 'Mantiene el -35 del bioma y acá el motivo pesa más que en las otras cinco. Al lodo salino y anóxico se suma que el sustrato es turba en cinco de los seis puntos: una huerta en turba drenada empieza bien, porque la materia orgánica es mucha, y después el suelo se hunde y se acidifica a medida que esa materia se oxida. Es el caso en que el resultado del primer año miente sobre el del quinto, que es exactamente el tipo de error que acequia existe para no cometer.' },
+      { uso: 'forestal', delta: -25, razon: 'Mantiene el -25 del bioma. La fuente describe rodales monoespecíficos de Xylocarpus granatum, que es madera aprovechable y es justamente lo que vuelve tentador medir este bosque como recurso maderero; el bioma ya advierte que ese es el camino por el que estos bosques se perdieron. No se endurece el número porque la presión documentada acá no es la extracción del manglar sino la tala y la minería de la cuenca de arriba, que es otro problema y se trata en otro lado.' },
+      { uso: 'pasturas', delta: -30, razon: 'Mantiene el -30 del bioma. Sobre turba saturada no hay carga posible y el pisoteo de un Histosol lo compacta de forma que no se revierte: la estructura de un suelo orgánico es el propio tejido vegetal sin descomponer, y una vez aplastado no se vuelve a armar.' },
+      { uso: 'frutales', delta: -35, razon: 'Mantiene el -35 del bioma. Ningún frutal tolera sal más anoxia, y la nipa, que sí prospera, es una palma de estuario y no un frutal. Lo que la fuente agrega para esta ficha es dónde está la nipa -en las zonas de agua más dulce-, que es un indicador útil leído al revés: donde hay nipa, el agua es menos salada, y eso dice más sobre el sitio que cualquier intento de plantar.' },
+    ],
+    fuentes: [ONE_EARTH_217, NASA_POWER, SRTM, WRB, SOILGRIDS, RESOLVE],
   },
 };

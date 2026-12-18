@@ -81,7 +81,9 @@
 
 import type { SinCultivos } from './biomaTipos';
 
-/** Repetido en los doce manglares, que comparten exactamente el argumento. */
+/** Repetido en los dieciocho manglares, que comparten exactamente el
+ *  argumento. Eran doce hasta el 18/12/2026, cuando entraron los cinco
+ *  africanos y el de Nueva Guinea y el bioma 14 quedo completo. */
 const MANGLAR: SinCultivos = {
   motivo: 'no_corresponde',
   detalle: 'Es planicie intermareal: lodo salino y anóxico que la marea inunda y drena todos los días. Lo que la ficha registra no es que rinda poco, es que la obra agrícola mata el bosque: abrir drenajes, rellenar, compactar o cortar el flujo de mareas causa acidificación, subsidencia y mortalidad, con los árboles en pie. Lo que se produce acá es pesca y marisco, y depende de que el manglar siga funcionando.',
@@ -101,7 +103,13 @@ const COBERTURA_POR_CURAR: SinCultivos = {
 };
 
 export const SIN_CULTIVOS: Record<string, SinCultivos> = {
-  // ─── Manglares (12) ─────────────────────────────────────────────────────────
+  // ─── Manglares (18) ─────────────────────────────────────────────────────────
+  manglares_africa_central: MANGLAR,
+  manglares_africa_oriental: MANGLAR,
+  manglares_guineanos: MANGLAR,
+  manglares_madagascar: MANGLAR,
+  manglares_africa_austral: MANGLAR,
+  manglares_nueva_guinea: MANGLAR,
   manglares_antillanos: MANGLAR,
   manglares_centroamericanos: MANGLAR,
   manglares_mexico: MANGLAR,

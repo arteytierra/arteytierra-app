@@ -112,7 +112,7 @@ describe('las dos últimas fichas del bioma 9 con fuente cerrada', () => {
     expect(razon(SUDD, 'reserva')).toContain('Jonglei');
   });
 
-  it('el techo de reserva sigue siendo 30 y lo tiene una sola ficha', () => {
+  it('el techo de reserva sigue siendo 30 y ya lo comparten ocho fichas', () => {
     const todas = [
       ...Object.values(BIOMAS_REGIONALES_AFRICA),
       ...Object.values(BIOMAS_GLOBALES),
@@ -122,15 +122,27 @@ describe('las dos últimas fichas del bioma 9 con fuente cerrada', () => {
     expect(Math.max(...reservas)).toBe(30);
     const enElTecho = Object.values(BIOMAS_REGIONALES_AFRICA)
       .filter(f => delta(f, 'reserva') === 30).map(f => f.id).sort();
-    // Eran una el 18/12/2026 a la mañana y son tres a la tarde: el bloque de
-    // las cuatro salinas sumó Etosha y el Makgadikgadi. Lo que importa de esa
-    // subida es que los tres llegan al techo por caminos que no se parecen
-    // -una por una crecida que se volvió rara, una porque ya está entera
-    // dentro de un parque nacional y una porque no lo está casi nada-, así que
-    // el techo sigue sin ser una escala de urgencia.
+    // Eran una el 18/12/2026 a la mañana, tres a la tarde y ocho al cerrar el
+    // bioma 14: el bloque de las cuatro salinas sumó Etosha y el Makgadikgadi,
+    // y los cinco manglares africanos entraron después. Los manglares llegan al
+    // techo de una forma distinta de las tres primeras y por eso vale
+    // distinguirlo: las tres subieron desde el +20 del bioma 9, mientras que el
+    // bioma 14 ya vale +30, así que los cinco no subieron nada, nacieron en el
+    // techo. Eso es justamente lo que confirma que el techo no es una escala de
+    // urgencia sino el tope de la escala: Madagascar tiene nivel de protección
+    // 1 sobre 10 y perdió el 21 % de su manglar, y no puede decirlo con un
+    // número más alto porque no hay número más alto. Lo dice en la razón, que
+    // es el texto que llega a la pantalla. Subir el techo desde una ficha
+    // cambiaría la escala de todo el catálogo, porque los deltas se suman en
+    // componerAptitud, y esa es una decisión de Jonatan y no de un lote.
     expect(enElTecho).toEqual([
       'etosha_halofitas',
       'makgadikgadi_halofitas',
+      'manglares_africa_austral',
+      'manglares_africa_central',
+      'manglares_africa_oriental',
+      'manglares_guineanos',
+      'manglares_madagascar',
       'zambezian_sabana_inundable_costera',
     ]);
   });

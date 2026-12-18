@@ -66,4 +66,7 @@ export const ECO_ID_AUSTRALASIA: Record<number, string> = {
   // Australia Occidental — los rangelands áridos del noroeste y del interior
   213: 'pilbara_matorral',            // Pilbara shrublands
   216: 'mulga_australia_occidental',  // Western Australian Mulga shrublands
+  // Tercera de Australasia, 18/12/2026: la que cierra el bioma 14 en el
+  // mundo. El reino sigue siendo el peor cubierto con cobertura real.
+  217: 'manglares_nueva_guinea',      // New Guinea mangroves
 };

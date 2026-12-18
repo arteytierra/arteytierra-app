@@ -292,4 +292,11 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   // puntos mas al sur del mismo pan devuelven 73.
   // Ficha propia desde el 18/12/2026.
   73: 'makgadikgadi_halofitas',  // Makgadikgadi halophytics
+  // Los cinco manglares africanos, 18/12/2026. Con estos y el de Nueva Guinea
+  // el bioma 14 queda completo en el mundo: 19 ecorregiones, 19 fichas.
+  111: 'manglares_africa_central',     // Central African mangroves
+  112: 'manglares_africa_oriental',    // East African mangroves
+  113: 'manglares_guineanos',          // Guinean mangroves
+  114: 'manglares_madagascar',         // Madagascar mangroves
+  116: 'manglares_africa_austral',     // Southern Africa mangroves
 };
