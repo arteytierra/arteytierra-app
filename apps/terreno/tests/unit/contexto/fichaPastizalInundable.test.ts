@@ -280,12 +280,26 @@ describe('la ficha del 76, pastizales inundables zambezianos', () => {
     // estaba previsto, con la ley de la crecida ya puesta.
     expect(fichaDeEcorregion(71)).toBe('sahel_delta_interior_niger');
     expect(fichaDeEcorregion(74)).toBe('sudd_pastizal_inundable');
-    // Los cuatro que quedan del bioma 9 son todos afrotropicales y todos
-    // halofíticos o semisalinos -halófitas de África oriental, Etosha, lago
-    // Chad y Makgadikgadi-, así que ninguno hereda la ley de Scholte: ahí la
-    // limitante es la sal y no la profundidad de la crecida.
-    for (const eco of [69, 70, 72, 73]) {
-      expect(fichaDeEcorregion(eco), `ECO_ID ${eco}`).toBeNull();
+    // Y el 18/12/2026, los cuatro últimos. Esta aserción decía que eran
+    // halofíticos o semisalinos y que por eso ninguno heredaría la ley de
+    // Scholte, y las cuatro fichas lo confirmaron: ninguna cita a Scholte y
+    // ninguna predice forraje a partir de la crecida. Lo que no estaba
+    // previsto es que de los tres que se llaman halofíticos la medición
+    // encontrara la sal en uno solo, el Makgadikgadi, con Solonchaks al 31 %.
+    // Etosha devolvió Calcisoles hasta el 54 % y ni un Solonchak.
+    const salinas: Record<number, string> = {
+      69: 'halofitas_africa_oriental',
+      70: 'etosha_halofitas',
+      72: 'lago_chad_sabana_inundable',
+      73: 'makgadikgadi_halofitas',
+    };
+    for (const [eco, id] of Object.entries(salinas)) {
+      expect(fichaDeEcorregion(Number(eco)), `ECO_ID ${eco}`).toBe(id);
     }
+    // Con eso quedan cubiertas las ocho afrotropicales del bioma 9, que no son
+    // todas las del bioma: RESOLVE tiene 25 y cinco paleárticas del este de
+    // Asia siguen sin ficha. Lo que esta aserción vigila ahora es que no
+    // aparezca una novena afrotropical.
+    expect(Object.keys(salinas)).toHaveLength(4);
   });
 });

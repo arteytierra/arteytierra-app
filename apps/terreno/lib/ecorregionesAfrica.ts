@@ -67,7 +67,7 @@
  *
  * ## Lo que estos lotes no cubren
  *
- * Las otras 94 ecorregiones del reino siguen cayendo al bioma global. El orden
+ * Las otras 90 ecorregiones del reino siguen cayendo al bioma global. El orden
  * que viene está en el encargo de la fase 5: el resto de las sabanas y el mopane,
  * después el Congo y los bosques húmedos de África occidental, después el Karoo
  * y los desiertos del suroeste, después los pastizales de montaña y los
@@ -221,4 +221,75 @@ export const ECO_ID_AFRICA: Record<number, string> = {
   // sur, resulto estar adentro.
   // Ficha propia desde el 18/12/2026.
   74: 'sudd_pastizal_inundable',  // Sudd flooded grasslands
+
+  // Las halofitas de Africa oriental: la mas fragmentada del reino, catorce
+  // parches de lagos sodicos del Rift sin ninguno dominante -el mayor es el
+  // 28,8 %- y la unica donde los ocho centros de parche consultados cayeron
+  // todos adentro, al reves del delta interior del Niger. Sostiene entre 1,5 y
+  // 2,5 millones de flamencos menores, el 75 % de la poblacion mundial.
+  //
+  // Su dato incomodo es la lluvia: la fuente declara unos 600 mm y la medicion
+  // va de 571,2 en Magadi a 1.275,2 en el parche sur, que ademas no tiene
+  // ningun mes seco. Dos de seis puntos quedan dentro de lo declarado. Lo que
+  // cierra la huerta en -30 no es el agua, entonces, sino el sodio: pH de 9 a
+  // 10 y agua a 41 grados cerca de las surgencias.
+  // Ficha propia desde el 18/12/2026.
+  69: 'halofitas_africa_oriental',  // East African halophytics
+
+  // El pan de Etosha: 39 parches con el mayor llevandose el 92,8 %, el primero
+  // del bloque con hoyos en el poligono -147 km2 de islas que hay que restar- y
+  // el mejor protegido del catalogo, con un objetivo del 99 % y un nivel de
+  // proteccion de 10 sobre 10 porque esta entero dentro del parque nacional.
+  //
+  // Dos cosas que la medicion aporto. Su suelo no es salino sino calcareo:
+  // Calcisoles al 54 % en el parche oeste y ni un solo Solonchak en cuatro
+  // puntos, con el centro del pan sin clasificar. Y tiene heladas, -0,68 grados
+  // en el parche oeste, que es lo que la fuente describe al decir que el
+  // invierno baja de cero. Su agua viene del Cuvelai, al norte, que la fuente
+  // declara fuera de toda red de areas protegidas: la misma dependencia de
+  // afuera que tienen las cuatro inundables del bloque anterior.
+  // Ficha propia desde el 18/12/2026.
+  70: 'etosha_halofitas',  // Etosha Pan halophytics
+
+  // La sabana inundable del lago Chad: la unica de las cuatro salinas con
+  // agricultura, con mas de 30 millones de personas dependiendo del lago, y la
+  // unica donde la fuente pide plantar -forestacion y reforestacion de la
+  // cuenca, no de la llanura inundable-, que es de donde sale su `forestal +5`.
+  //
+  // Es tambien el caso del pinar de Toba otra vez: tiene dos parches y el menor,
+  // 1.900 km2 y el 5,9 % de la superficie, esta a unos 680 km al suroeste del
+  // lago, en una mancha compacta de 64 por 50 km. RESOLVE confirma que es 72 y
+  // difiere del lago en todo lo medido: 558 m de altura contra 280, 726 mm de
+  // lluvia contra 438, cinco meses secos contra ocho y Acrisoles al 25 % contra
+  // Arenosoles. Las dos reservas que la fuente nombra junto al parque nacional
+  // estan por ahi y no en la orilla.
+  //
+  // Su `reserva` es el unico modificador del bloque que no cambia el numero del
+  // bioma y se declara igual, porque cambia la razon: el bioma pone 20 por el
+  // pulso de inundacion y aca el pulso ya se perdio -95 % del volumen entre 1963
+  // y 2008-, asi que el mismo 20 dice ahora que lo que queda por conservar es de
+  // lo que vive esa gente.
+  // Ficha propia desde el 18/12/2026.
+  72: 'lago_chad_sabana_inundable',  // Lake Chad flooded savanna
+
+  // El Makgadikgadi cierra las ocho afrotropicales del bioma 9, que no
+  // son todas: RESOLVE tiene 25 ecorregiones en el bioma y las cinco
+  // que siguen sin ficha son palearticas del este de Asia -741 Amur,
+  // 742 Bohai, 743 Nenjiang, 746 Suiphun-Khanka y 748 Yellow Sea-. Es el caso mas limpio que midio el catalogo -un solo
+  // parche, ningun hoyo, el centro adentro, 0,17 % de diferencia contra lo
+  // declarado, la medicion mas ajustada del reino- y la planicie mas plana:
+  // doce metros de desnivel en 357 km de ancho.
+  //
+  // Es ademas el unico de los tres halofiticos donde la medicion encuentra la
+  // sal, Solonchaks al 31 % en el centro y al 29 en Ntwetwe, contra los
+  // Calcisoles de Etosha y el mosaico de los lagos sodicos. Y lleva el mismo
+  // `reserva +30` que Etosha desde la situacion opuesta: alla un objetivo del
+  // 99 % con proteccion 10 sobre 10, aca un 94 % con proteccion 2 sobre 10, la
+  // brecha mas ancha del catalogo.
+  //
+  // Un aviso sobre el borde, porque costo: Ntwetwe Pan aparecio primero como
+  // afuera y era un error de coordenada propio, no un hueco del poligono. Dos
+  // puntos mas al sur del mismo pan devuelven 73.
+  // Ficha propia desde el 18/12/2026.
+  73: 'makgadikgadi_halofitas',  // Makgadikgadi halophytics
 };

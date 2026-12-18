@@ -283,8 +283,16 @@ describe('ficha de la sabana inundable costera zambeziana (ECO_ID 75)', () => {
     // agua AUMENTO desde 1961 y aca la crecida se volvio entre dos y cinco
     // veces mas rara, y sin embargo las dos terminaron con huerta en -25 por
     // mecanismos distintos, sal aca y arcilla expansiva alla.
-    expect(fichaDeEcorregion(73)).toBeNull();
-    // Y el vecino medido de casi todo el borde, que tampoco tiene ficha.
+    // Y el Makgadikgadi, que esta asercion daba por pendiente el 17/12/2026,
+    // entro el 18 con el bloque de las cuatro salinas. Termino siendo el otro
+    // contraste util de esta ficha, por el lado de la huerta: aca -25 por sal
+    // de origen marino en un delta que todavia recibe agua, alla -35 por sal
+    // de evaporacion en un endorreico con doce metros de desnivel en 357 km,
+    // que es lo que vuelve imposible el lavado del perfil.
+    expect(fichaDeEcorregion(73)).toBe('makgadikgadi_halofitas');
+    expect(delta(FICHA, 'huerta')).toBe(-25);
+    // El vecino medido de casi todo el borde sigue sin ficha, y es el unico
+    // pendiente que esta asercion todavia vigila.
     expect(fichaDeEcorregion(28)).toBeNull();
   });
 });

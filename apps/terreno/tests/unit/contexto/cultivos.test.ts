@@ -17,6 +17,7 @@ import { describe, it, expect } from 'vitest';
 import { ESPECIES, ESPECIES_POR_ID, resolverEspecies } from '@/lib/especies';
 import { BIOMAS, componerAptitud, resolverBioma } from '@/lib/contexto';
 import { BIOMAS_REGIONALES } from '@/lib/biomasRegionales';
+import { SIN_CULTIVOS as SIN_CULTIVOS_DECLARADAS } from '@/lib/sinCultivos';
 import { BIOMAS_GLOBALES } from '@/lib/biomasGlobales';
 import type { BiomaFicha } from '@/lib/biomaTipos';
 import type { Koppen } from '@/lib/clima';
@@ -113,106 +114,24 @@ describe('herencia de la aptitud del bioma', () => {
 
 describe('cobertura del catálogo de cultivos', () => {
   /**
-   * Las únicas fichas regionales sin cultivos, y por qué.
+   * Las fichas regionales sin cultivos salen de `lib/sinCultivos.ts`, que es
+   * donde vive el motivo de cada una.
    *
-   * Manglar, hielo, erg y roca desnuda no tienen respuesta honesta a "qué
-   * planto acá", y la isla que es reserva tampoco: en Revillagigedo, Malpelo,
-   * Desventuradas y Galápagos la respuesta correcta es no plantar. La arena
-   * blanca amazónica (campinarana) y el campo rupestre son suelos que no
-   * sostienen cultivo aunque llueva encima.
+   * Hasta el 18/12/2026 este test mantenía su propia copia de la lista, un Set
+   * literal con noventa ids escritos a mano, y las dos listas decían el mismo
+   * criterio en dos lugares. El bloque de las cuatro salinas del bioma 9 la
+   * hizo fallar como estaba anotado que iba a fallar: tres fichas nuevas
+   * entraron declaradas en `lib/sinCultivos.ts` y este archivo no se enteró, así
+   * que exigió cultivos donde la declaración dice que no corresponde.
    *
-   * Y el Pilbara es un caso distinto de los anteriores: ahí sí se cultiva y se
-   * cría, pero **este catálogo no tiene con qué decirlo**. Se armó para América,
-   * Europa, Medio Oriente, el norte de África e Indomalaya, y no trae ni una
-   * especie australiana: no hay macadamia, ni buffel, ni canola. La producción
-   * del Pilbara es carne sobre pastura nativa, así que la lista honesta está
-   * vacía hasta que alguien agregue especies al catálogo, que es trabajo de
-   * código y no de ficha.
-   *
-   * Sin lista se cae al catálogo por clase Köppen, que avisa que es genérico.
-   * Eso es lo que corresponde acá; inventar una lista sería peor.
+   * Lo que la copia aportaba no se pierde. El segundo test de este bloque
+   * recorre las declaradas y exige que ninguna tenga lista, así que una ficha
+   * que se cura sigue obligando a una decisión a mano: hay que sacarla de
+   * `lib/sinCultivos.ts`, que es exactamente donde corresponde decidirlo.
+   * Y cuántas hay de cada motivo lo vigila `sinCultivos.test.ts`, que es el
+   * archivo de esa fuente.
    */
-  const SIN_CULTIVOS = new Set([
-    'alaska_tundra_hielo_beringia', 'alto_artico_desierto_polar',
-    'montana_artica_baffin_torngat', 'tundra_artica_canadiense',
-    'manglares_mexico', 'manglares_centroamericanos', 'manglares_antillanos',
-    'manglares_pacifico_suramericano', 'manglares_atlantico_sur_brasil',
-    'manglares_amazon_orinoco_caribe_sur', 'golfo_persico_mangle', 'mar_rojo_mangle',
-    'nefud_rub_al_khali', 'sahara_occidental_erg', 'sahara_oriental', 'chotts_sebkhas',
-    'revillagigedo_ecosistemas_insulares', 'isla_malpelo_xerica', 'islas_desventuradas',
-    'pantepui_guayana_alta',
-    'campinaranas_aguas_negras', 'campos_rupestres',
-    // Las dos de Australia Occidental: el catalogo de lib/especies.ts no tiene
-    // ninguna especie que estos rangelands produzcan y la produccion es carne y
-    // lana sobre pastura nativa. Sin el campo, la seccion cae al catalogo por
-    // clase Koppen en vez de mostrar una lista inventada.
-    'pilbara_matorral', 'mulga_australia_occidental',
-    // El Decán norte, el Decán sur y Galápagos estuvieron acá y salieron el
-    // 22/11/2026. El motivo por el que estaban no era que no se cultive —se
-    // cultiva muchísimo— sino que las fuentes que había a mano no abrían: el
-    // proyecto FOLUR de Odisha y el plan distrital de Tiruchirappalli no
-    // resolvían desde esta máquina. Lo que destrabó el caso fue cambiar de
-    // host: `kvk.icar.gov.in` y `krishi.icar.gov.in` siguen sin resolver, y los
-    // mismos planes de contingencia están publicados en `icar-crida.res.in`,
-    // que sí abre. Las listas y sus números están en
-    // `_research/CULTIVOS_SIN_CURAR.md`.
-    // Las dos turberas del 12/11/2026, y acá el motivo es otro que los
-    // anteriores: no es que no se cultive, ni que la fuente no abra. Es que las
-    // dos especies que la evidencia señala —el sagú (Metroxylon sagu) y el
-    // jelutong de pantano (Dyera polyphylla), que son las que producen sobre
-    // turba sin bajar la napa— **no tienen id en lib/especies.ts**, y no se
-    // pueden crear: de ninguna de las dos se encontró temperatura base, GDD de
-    // ciclo, temperatura letal ni Kc, y un perenne que madura a los diez años no
-    // entra en el motor de cultivos sin esos campos. Lo que sí hay está en la
-    // razón del modificador forestal de cada ficha, en prosa y con fuente. El
-    // día que alguien consiga esos campos, esto se saca de acá.
-    'pantanos_turba_borneo', 'pantanos_turba_malaca',
-    // Las 18 de Indochina del 14/12/2026, y acá el motivo es el más simple de
-    // todos: ese lote escribió la descripción del territorio y no la
-    // estadística de superficie sembrada del polígono, que es otro
-    // relevamiento. Quince están declaradas con motivo `sin_curar` en
-    // lib/sinCultivos.ts —son, literalmente, el pendiente— y las dos de manglar
-    // con el `no_corresponde` que comparten los otros manglares. La que falta,
-    // el sureste siempreverde seco, salió de acá el 15/12/2026 con el anuario
-    // de Binh Phuoc.
-    'cardamomo_camboya', 'chin_arakan_montano', 'kayah_karen_montano',
-    'luang_prabang_montano', 'myanmar_costero', 'annamitas_norte',
-    'indochina_norte_subtropical', 'khorat_norte_deciduo',
-    'tailandia_laos_deciduo', 'triangulo_norte_subtropical',
-    'vietnam_norte_bajo', 'annamitas_sur_montano', 'tenasserim_tailandia_sur',
-    'indochina_central_seco',
-    'vietnam_sur_seco', 'manglares_indochina', 'manglares_costa_myanmar',
-    // Las 44 del 15/12/2026 que cierran Indomalaya, por el mismo motivo:
-    // cuarenta `sin_curar`, dos manglares, el Rann de Kutch y las islas del mar
-    // de China con `no_corresponde`.
-    'andaman_selvas', 'nicobar_selvas', 'decan_este_humedo',
-    'costa_malabar_humedo', 'maldivas_laquedivas_chagos',
-    'odisha_semisiempreverde', 'chota_nagpur_seco',
-    'decan_este_siempreverde_seco', 'kathiawar_gir_seco', 'narmada_seco',
-    'manglares_godavari_krishna', 'rann_kutch', 'aravalli_matorral_espinoso',
-    'desierto_valle_indo', 'desierto_thar',
-    'himalaya_subtropical_latifoliado', 'meghalaya_subtropical',
-    'mizoram_manipur_kachin', 'himalaya_pinar_subtropical',
-    'pinar_noreste_india_myanmar', 'himalaya_este_latifoliado',
-    'triangulo_norte_templado', 'himalaya_oeste_latifoliado',
-    'himalaya_este_subalpino', 'himalaya_oeste_subalpino', 'terai_duar',
-    'jiangnan_siempreverde', 'hainan_monzonico',
-    'sur_china_vietnam_subtropical', 'taiwan_subtropical',
-    'taiwan_sur_monzonico', 'nansei_islas', 'mar_china_islas',
-    'malasia_peninsular_montano', 'malasia_peninsular_selvas',
-    'borneo_tierras_bajas', 'borneo_montano', 'sundaland_kerangas',
-    'kinabalu_alpino', 'mentawai_selvas', 'christmas_cocos',
-    'manglares_plataforma_sonda', 'palawan_selvas', 'sulu_selvas',
-    // Y la primera de África, del 15/12/2026: el bushveld central, que no es
-    // el pendiente de siempre. Acá hay agricultura documentada sobre la
-    // arcilla vértica de los Springbok Flats y lo que falta es qué se siembra.
-    'bushveld_central',
-    // La sabana xérica del Kalahari no es un pendiente: ninguna fuente
-    // relevada documenta agricultura en el polígono y la FAO lo describe como
-    // área de producción ganadera extensiva, así que el motivo declarado en
-    // `lib/sinCultivos.ts` es `otro_uso` y no `sin_curar`.
-    'kalahari_xerica',
-  ]);
+  const SIN_CULTIVOS = new Set(Object.keys(SIN_CULTIVOS_DECLARADAS));
 
   it('toda ficha regional declara cultivos salvo las excluidas a propósito', () => {
     for (const f of Object.values(BIOMAS_REGIONALES)) {

@@ -145,7 +145,7 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
     uso: null,
   },
 
-  // ─── Desierto hiperárido y costra salina (5) ────────────────────────────────
+  // ─── Desierto hiperárido y costra salina (7) ────────────────────────────────
   nefud_rub_al_khali: {
     motivo: 'no_corresponde',
     detalle: 'No es un desierto con poca agua: es arena móvil sin freática accesible ni asentamiento permanente, y el arenal continuo más grande del mundo. Lo que hay se hace en el corredor interdunar y de paso, no en un predio. Sobre duna viva no se planta: se fija, y eso es obra y no producción.',
@@ -170,6 +170,16 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
   rann_kutch: {
     motivo: 'no_corresponde',
     detalle: 'Es barro salino que el monzón inunda de julio a septiembre con medio metro de agua y que después se seca con una de las evaporaciones más altas de la región, dejando la sal arriba. Lo único sin sal son los bet, islotes de arena de 2 a 3 m sobre la crecida. Los usos que registra la fuente son la extracción de sal, el pastoreo y el carbón, no el cultivo.',
+    uso: null,
+  },
+  halofitas_africa_oriental: {
+    motivo: 'no_corresponde',
+    detalle: 'Son catorce lagos sódicos del Rift, con agua de pH 9 a 10 que llega a 41 °C cerca de las surgencias minerales y fuentes termales que entran entre 36 y 40 °C. No es un pastizal con sal encima: la productividad está en la cianobacteria del agua cáustica, y esa agua no riega nada. Que llueva bien no cambia el caso, y acá llueve bien en cuatro de los seis puntos medidos —de 775 a 1.275 mm—: lo que cierra el uso agrícola es el sodio. El predio con huerta posible de esta zona está en la ladera de arriba, fuera del polígono.',
+    uso: null,
+  },
+  etosha_halofitas: {
+    motivo: 'no_corresponde',
+    detalle: 'La fuente lo resume en que la vegetación es escasa, y lo que domina el pan no es una planta sino un conjunto de crustáceos que completan su ciclo en el agua temporaria. El suelo medido del borde es calcáreo —Calcisoles hasta el 54 %— y el del centro ni siquiera se clasifica. Al caso biofísico se le suma uno legal que lo decide solo: el pan está entero dentro del Parque Nacional de Etosha.',
     uso: null,
   },
 
@@ -225,7 +235,7 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
     uso: null,
   },
 
-  // ─── Pastoril, no agrícola (3) ──────────────────────────────────────────────
+  // ─── Pastoril, no agrícola (4) ──────────────────────────────────────────────
   kalahari_xerica: {
     motivo: 'otro_uso',
     detalle: 'La FAO la describe como un área muy importante de producción ganadera extensiva y publica su capacidad de carga —30 a 40 hectáreas por unidad de ganado mayor—, mientras que ninguna de las fuentes relevadas documenta agricultura en el polígono. Llueven de 238 a 450 mm según se esté al suroeste o al noreste, con la lluvia descrita como notablemente parchada, y hay media mensual del mínimo diario bajo cero en ocho de los nueve puntos medidos. El agua subterránea existe y es lo que permitió el poblamiento permanente, pero su salinidad decide dónde se puede: hay unos 2.000 km² sin agua potable de perforación. Acá la pregunta no es qué plantar sino con qué carga, y antes de eso, qué sale del pozo.',
@@ -239,6 +249,11 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
   mulga_australia_occidental: {
     motivo: 'otro_uso',
     detalle: 'Llueven 190 a 240 mm y la razón que da la fuente para que quede tanta superficie intacta no es la conservación sino la aridez: la lluvia variable y la falta de agua subterránea confiable frenaron la agricultura. Los suelos son «mainly shallow, sandy and infertile» sobre un hardpan silíceo. Lo que hubo entre 1992 y 2001 fue conversión a uso pastoril con degradación severa, así que acá la pregunta no es qué plantar sino con qué carga.',
+    uso: 'pastoril extensivo',
+  },
+  makgadikgadi_halofitas: {
+    motivo: 'otro_uso',
+    detalle: 'En los pans la medición encuentra la sal y es dominante —Solonchaks al 31 % en el centro y al 29 en Ntwetwe—, y con doce metros de desnivel en 357 km de ancho no hay salida de drenaje: el agua de lavado no se va a ninguna parte y la sal vuelve arriba al evaporarse. Lo que la fuente sí documenta son los pastizales salinos del entorno, que es donde entra el ganado y de donde las cercas de cordón veterinario lo separan. Acá la pregunta no es qué plantar sino dónde se concentra el animal cuando el pan se seca, y eso lo deciden los dos lugares donde el agua permanece: el lago Xau y el río Boteti, los dos con sobrepastoreo documentado.',
     uso: 'pastoril extensivo',
   },
 

@@ -88,11 +88,15 @@ describe('las dos últimas fichas del bioma 9 con fuente cerrada', () => {
     for (const id of conFicha) {
       expect(fichaDeEcorregion(id), `el ${id} debería tener ficha`).toBeTruthy();
     }
-    // Los cuatro que quedan son halofíticos o semisalinos: 69 halófitas de
-    // África oriental, 70 Etosha, 72 lago Chad, 73 Makgadikgadi. Cuando alguno
-    // reciba ficha, esta aserción avisa.
+    // Y aviso: los cuatro halofíticos entraron al día siguiente, el
+    // 18/12/2026, así que las ocho afrotropicales del bioma 9 quedaron
+    // cubiertas -que no son todas: el bioma tiene 25 en RESOLVE-. Esta
+    // aserción es la tercera del catálogo que sonó el día después de
+    // escribirse, y por eso ahora mide lo que queda por mirar en vez de un
+    // pendiente que ya no existe: que las cuatro salinas no hayan heredado la
+    // ley de la crecida que estas dos sí comparten.
     for (const id of [69, 70, 72, 73]) {
-      expect(fichaDeEcorregion(id), `el ${id} todavía no tiene ficha`).toBeNull();
+      expect(fichaDeEcorregion(id), `el ${id} ya tiene ficha`).toBeTruthy();
     }
   });
 
@@ -117,9 +121,18 @@ describe('las dos últimas fichas del bioma 9 con fuente cerrada', () => {
       (f.aptitud ?? []).filter(a => a.uso === 'reserva').map(a => a.delta));
     expect(Math.max(...reservas)).toBe(30);
     const enElTecho = Object.values(BIOMAS_REGIONALES_AFRICA)
-      .filter(f => delta(f, 'reserva') === 30);
-    expect(enElTecho).toHaveLength(1);
-    expect(enElTecho[0]!.id).toBe('zambezian_sabana_inundable_costera');
+      .filter(f => delta(f, 'reserva') === 30).map(f => f.id).sort();
+    // Eran una el 18/12/2026 a la mañana y son tres a la tarde: el bloque de
+    // las cuatro salinas sumó Etosha y el Makgadikgadi. Lo que importa de esa
+    // subida es que los tres llegan al techo por caminos que no se parecen
+    // -una por una crecida que se volvió rara, una porque ya está entera
+    // dentro de un parque nacional y una porque no lo está casi nada-, así que
+    // el techo sigue sin ser una escala de urgencia.
+    expect(enElTecho).toEqual([
+      'etosha_halofitas',
+      'makgadikgadi_halofitas',
+      'zambezian_sabana_inundable_costera',
+    ]);
   });
 
   it('la huerta se mueve en direcciones opuestas desde el mismo bioma', () => {

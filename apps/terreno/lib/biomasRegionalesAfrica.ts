@@ -927,6 +927,73 @@ const ONE_EARTH_74 = { label: 'Sudd Flooded Grasslands | One Earth', url: 'https
  */
 const LAMBERTS_SUDD = { label: 'Lamberts, E. 2009 - «The effects of Jonglei Canal operation scenarios on the Sudd swamps in Southern Sudan», tesis de maestria, Twente University, agosto de 2009, 64 pags.', url: 'https://essay.utwente.nl/fileshare/file/59163/scriptie_E_Lamberts.pdf' };
 
+const ONE_EARTH_69 = { label: 'East African Halophytics | One Earth', url: 'https://www.oneearth.org/ecoregions/east-african-halophytics/' };
+const ONE_EARTH_70 = { label: 'Etosha Pan Halophytics | One Earth', url: 'https://www.oneearth.org/ecoregions/etosha-pan-halophytics/' };
+const ONE_EARTH_72 = { label: 'Lake Chad Flooded Savanna | One Earth', url: 'https://www.oneearth.org/ecoregions/lake-chad-flooded-savanna/' };
+const ONE_EARTH_73 = { label: 'Makgadikgadi Halophytics | One Earth', url: 'https://www.oneearth.org/ecoregions/makgadikgadi-halophytics/' };
+/**
+ * Las cuatro salinas del bioma 9, y por que no heredan nada de las cuatro
+ * anteriores.
+ *
+ * Las fichas del 76, el 75, el 71 y el 74 comparten una ley: la superficie
+ * inundada es funcion de la crecida de un rio, y el rio nace afuera del
+ * poligono. Estas cuatro estan en el mismo bioma y la limitante es otra. El
+ * agua que llega a un pan endorreico no se va aguas abajo: se evapora, y deja
+ * la sal arriba. Por eso aca no hay una recta de Scholte que prediga el forraje
+ * a partir de la profundidad de la crecida; hay una costra.
+ *
+ * Lo que este bloque midio y no esperaba:
+ *
+ * 1. DE LOS CUATRO HALOFITICOS, UNO SOLO LO CONFIRMA EN EL SUELO. El nombre de
+ *    tres de las cuatro ecorregiones dice «halophytics», y SoilGrids devuelve
+ *    Solonchaks dominantes unicamente en el Makgadikgadi: 31 % en el centro y
+ *    29 % en Ntwetwe. Etosha da Calcisoles hasta el 54 %, las halofitas de
+ *    Africa oriental dan un mosaico con Solonchaks al 11 % en un solo punto, y
+ *    el lago Chad -que no se llama halofitico- da Arenosoles. El nombre
+ *    describe la vegetacion, no el suelo medido, y las dos cosas no coinciden.
+ *
+ * 2. DONDE NO HAY SUELO, EL SERVICIO NO DEVUELVE SUELO. En el centro del pan de
+ *    Etosha, en el centro del lago Chad y en dos de los seis puntos de los
+ *    lagos sodicos, SoilGrids contesto con la lista de clases y sin una sola
+ *    probabilidad: clase dominante nula. No es un error del servicio ni un
+ *    hueco del dataset, es la respuesta correcta sobre una lamina de agua o una
+ *    costra de sal. Lo que haria dano es rellenarlo con el promedio del borde,
+ *    y por eso las cuatro fichas dicen cuantos puntos quedaron sin clasificar
+ *    en vez de inventar un reparto.
+ *
+ * 3. EL CHOTT YA HABIA ESCRITO LA DIFERENCIA. La entrada de `chotts_sebkhas` en
+ *    lib/sinCultivos.ts dice, desde antes de este bloque, que «la costra del
+ *    chott no es pastizal inundable: es sal». Estas tres son pastizales
+ *    inundables del bioma 9 que son sal. La frase separaba dos biomas y lo que
+ *    separa en realidad son dos sustratos que el bioma 9 mete en la misma
+ *    bolsa: su propio campo de suelos dice «a veces salinos o sodicos» y no
+ *    cuantifica ese «a veces». Aca se cuantifica: una de cuatro.
+ *
+ * 4. EL 5,9 % DEL LAGO CHAD NO ESTA EN EL LAGO. El ECO_ID 72 tiene dos parches
+ *    y el menor, de 1.900 kilometros cuadrados, esta a unos 680 kilometros al
+ *    suroeste, en una mancha compacta de 64 por 50 kilometros entre 8,18 y 8,77
+ *    de longitud este y 11,11 y 11,56 de latitud norte. RESOLVE confirma que es
+ *    72, y difiere del lago en todo lo que se midio: 558 metros de altura
+ *    contra 280, 726 milimetros de lluvia contra 438, cinco meses secos contra
+ *    ocho y Acrisoles al 25 % contra Arenosoles. Es el patron del pinar de Toba
+ *    otra vez, y la ficha lo dice en el resumen en vez de dejar que el nombre
+ *    hable por el polígono entero.
+ *
+ * 5. LOS FLAMENCOS ATAN TRES DE LAS CUATRO. One Earth declara que el flamenco
+ *    menor se mueve entre los lagos sodicos de Africa oriental y los pans de
+ *    Etosha y Makgadikgadi. Son tres fichas de este mismo lote, en tres paises
+ *    que no se tocan, y la poblacion es una sola. Ninguna de las tres puede
+ *    conservar su parte sin las otras dos, y eso no sale de ningun modelo: sale
+ *    de la pagina de las tres.
+ *
+ * Una advertencia sobre las temperaturas. One Earth dice que en los lagos
+ * sodicos las maximas pasan «frequently above 40°C» y que en Etosha van «from
+ * below zero in winter to over 45 °C in summer». NASA POWER devuelve maximas
+ * mensuales medias de 33,8 a 39,3 en el 69 y de 41,3 a 41,5 en el 70. No se
+ * contradicen: la fuente habla del extremo absoluto y la medicion de la media
+ * mensual de la maxima diaria, que son dos magnitudes distintas. La minima si
+ * se puede cotejar y coincide: el parche oeste de Etosha da -0,68 grados.
+ */
 export const BIOMAS_REGIONALES_AFRICA: Record<string, BiomaFicha> = {
   // AO, BI, CD, MW, MZ, TZ, ZM · ECO_ID 39 y 36 · bioma 7 · confianza media
   miombo_humedo_zambeziano: {
@@ -1364,5 +1431,139 @@ export const BIOMAS_REGIONALES_AFRICA: Record<string, BiomaFicha> = {
       { uso: 'forestal', delta: -30, razon: 'El bioma no declara forestal y esta ficha lo declara en -30, el mas duro de las cuatro del bioma 9, por dos motivos que se suman. El primero es que aca el arbol no es parte del sistema: la vegetacion que la fuente describe es papiro, carrizo, espadana, arroz salvaje y Echinochloa, y un pantano con metros de agua durante meses sobre Vertisol no es sitio para una plantacion. El segundo es el que importa, porque es donde alguien se equivocaria: donde el arbol si prosperaria es en la franja de borde, y esa franja es exactamente el toich, el unico pastizal del que depende la ganaderia de mas de un millon de personas entre enero y abril. Plantar en la parte plantable es ocupar el recurso escaso con lo que sobra.' },
     ],
     fuentes: [ONE_EARTH_74, LAMBERTS_SUDD, SCHOLTE_CRECIDA, ATLAS_AFRICA, WRB, SOILGRIDS, RESOLVE],
+  },
+  // TZ KE - ECO_ID 69 - bioma 9 - confianza alta
+  halofitas_africa_oriental: {
+    id: 'halofitas_africa_oriental',
+    nombre: 'Halófitas de África oriental',
+    emoji: '\u{2668}\uFE0F',   // fuentes termales, verificado libre
+    color: '#C86B85',           // verificado libre
+    resumen: 'Decimocuarta ficha del reino y quinta del bioma 9 en el Afrotropic, la primera de las cuatro salinas. 3.774 kilómetros cuadrados medidos contra 380.000 hectáreas declaradas, un 0,7 por ciento de diferencia, repartidos en catorce parches sin ninguno dominante: el mayor se lleva el 28,8 por ciento y hacen falta seis para pasar la mitad. Es la más fragmentada del bloque y la única donde los ocho centros de parche consultados cayeron todos adentro del polígono, al revés del delta interior del Níger, donde el centro del único parche caía afuera. La diferencia es la forma: catorce lagos compactos en vez de una cinta curva. La bioregión declarada es AT11, las sabanas y bosques mixtos subecuatoriales, con un objetivo de conservación del 46 por ciento y un nivel de protección de 9 sobre 10, el segundo más alto del catálogo africano. Los puntos de adentro van de 602 metros sobre el mar en Magadi a 1.027 en Eyasi. Y la lluvia es el dato incómodo: la fuente declara unos 600 milímetros y la medición da 571,2 en Magadi y 599,7 en Natron, que encajan, pero 775,8 en Burunge, 845,7 en Manyara, 926,0 en Eyasi y 1.275,2 en el parche sur, que además no tiene un solo mes seco. Dos de seis puntos quedan dentro de lo declarado. Los dos controles que se pusieron afuera confirmaron el borde: Amboseli devuelve 51 y el lago Jipe 57, los dos matorrales de acacia y commiphora.',
+    vegetacion: 'Es la ficha del catálogo donde la vegetación superior casi no participa. La fuente habla de unas pocas especies halófitas sin nombrarlas y pone el peso productivo en otro lado: la cianobacteria Spirulina, que florece en el agua alcalina y es la base de toda la cadena. El agua de estos lagos tiene un pH de 9 a 10, llega a 41 grados cerca de las surgencias minerales, y las fuentes termales que los alimentan entran entre 36 y 40 grados. Conviene retener qué significa eso para un predio: no es un pastizal inundable con sal encima, es un cuerpo de agua cáustico y caliente cuya productividad está en el plancton. El pastizal que un visitante ve alrededor está, en buena parte, fuera del polígono, y los dos controles medidos lo confirman.',
+    fauna: 'La cifra que define la ecorregión es de aves y es la más concentrada del catálogo: el lago Natron sostiene entre 1,5 y 2,5 millones de flamencos menores, el 75 por ciento de la población mundial de la especie, y es su sitio de cría regular en África oriental. Lo acompaña el flamenco mayor. En el agua hay una tilapia alcalina endémica, que la fuente nombra sin binomio. Y alrededor de los lagos la fuente registra elefante africano, búfalo, león, órice, eland y caracal. El dato que ata este lote con los otros dos: la fuente declara que los flamencos se mueven entre estos lagos sódicos y los pans de Etosha y Makgadikgadi, que son otras dos fichas de este mismo bloque, en países que no se tocan. La población es una sola y está repartida en tres fichas; ninguna puede conservar su parte sin las otras dos.',
+    suelos: 'El reparto no tiene ganador en ningún punto: la clase dominante más alta de los seis medidos llega al 15 por ciento. Natron da Luvisoles al 15 y Vertisoles al 15 empatados, con Fluvisoles y Gleysoles al 10; Magadi da Vertisoles al 13, Leptosoles al 12 y Solonchaks al 11, que es la única aparición de la sal en el suelo medido de esta ficha; Burunge da Cambisoles al 16 con Solonetz al 8. Y dos de los seis puntos, Eyasi y Manyara, devolvieron la lista de clases sin una sola probabilidad: el servicio no clasifica ahí, que es la respuesta correcta sobre una lámina de agua. Esta ficha tampoco aplica la regla del reparto de suelos, por la misma razón que los dos deltas: sin clase dominante no hay reparto que declarar.',
+    saberes: [],
+    especies: [
+      'Espirulina (Spirulina)',
+      'Flamenco menor (Phoeniconaias minor)',
+      'Flamenco mayor',
+      'Tilapia alcalina',
+      'Elefante africano',
+      'Búfalo cafre',
+      'León',
+      'Órice',
+      'Eland común',
+      'Caracal',
+    ],
+    aptitud: [
+      { uso: 'reserva', delta: 25, razon: 'El 75 por ciento de la población mundial de flamenco menor cría acá, y el parche mayor de la ecorregión -el lago Eyasi, el 28,8 por ciento de la superficie- es el único de los tres grandes que la fuente declara sin protección: Natron es sitio Ramsar y Manyara es parque nacional. No llega a 30 porque el nivel de protección declarado ya es 9 sobre 10, así que la brecha no está en cuánto falta proteger sino en cuál parche quedó afuera, y es justo el más grande. Las dos amenazas que la fuente nombra vienen de la cuenca y no del predio: la hidroeléctrica proyectada sobre el Ewaso Ngiro, que es la entrada principal de agua del Natron, y una planta de carbonato de sodio propuesta desde 1951 que Tanzania descartó en 2018 pero que no desapareció del mapa.' },
+      { uso: 'huerta', delta: -30, razon: 'Endurece el -20 del bioma hasta -30 y no por falta de agua: cuatro de los seis puntos medidos pasan los 775 milímetros y uno llega a 1.275 sin un solo mes seco. Lo que cierra la huerta es el sodio. El agua tiene un pH de 9 a 10 y llega a 41 grados, aparecen Solonchaks al 11 por ciento en Magadi y Solonetz al 8 en Burunge, y con esa agua no se riega nada. El predio con huerta posible de esta zona está en la ladera de arriba, fuera del polígono, y es exactamente lo que devolvieron los dos controles.' },
+      { uso: 'pasturas', delta: 0, razon: 'Corrige a cero el +5 que suma el bioma, que vale para un bajo que escurre y no para un lago cáustico cerrado. El animal no bebe agua de pH 9 a 10 y en la costra no hay forraje; el pastizal que rodea estos lagos y que sí se pastorea está, en buena parte, afuera del polígono. El cero no dice que el pastoreo sea dañino acá, dice que la superficie de esta ficha no es la que lo sostiene, y por eso no se declara un negativo que castigaría un predio de borde que en los hechos vive del pasto de al lado.' },
+      { uso: 'forestal', delta: -20, razon: 'Es un uso que el bioma no declara, así que sin esto un predio de este polígono no recibiría ninguna corrección forestal. Va negativo por el sodio y el pH, no por el clima. Y hay una vuelta que conviene no perder: la única amenaza forestal que la fuente registra es la tala en la cuenca del Mau, que está fuera del polígono y aguas arriba. El bosque que le importa a esta ecorregión no se planta adentro, se deja de cortar afuera, igual que el agua del delta interior del Níger cae en Guinea.' },
+    ],
+    fuentes: [ONE_EARTH_69, ATLAS_AFRICA, WRB, SOILGRIDS, RESOLVE],
+  },
+
+  // NA - ECO_ID 70 - bioma 9 - confianza alta
+  etosha_halofitas: {
+    id: 'etosha_halofitas',
+    nombre: 'Halófitas del pan de Etosha',
+    emoji: '\u{1F990}',        // crustáceo, verificado libre
+    color: '#C4A77D',           // verificado libre
+    resumen: 'Decimoquinta ficha del reino y sexta del bioma 9 en el Afrotropic. 7.675 kilómetros cuadrados medidos contra 773.000 hectáreas declaradas, un 0,7 por ciento, pero el reparto es el inverso del anterior: de 39 parches, el mayor se lleva el 92,8 por ciento y los 38 restantes suman 554 kilómetros cuadrados. Es además el primero del bloque con hoyos en el polígono, 147 kilómetros cuadrados de islas que hay que restar y no sumar. El pan propiamente dicho, dice la fuente, mide unos 4.850 kilómetros cuadrados, así que la ecorregión es bastante más ancha que el pan y conviene no mezclar las dos cifras. La bioregión es AT11 y los dos números de conservación son los más altos del catálogo: objetivo del 99 por ciento y nivel de protección de 10 sobre 10, porque el pan está entero dentro del Parque Nacional de Etosha. Es un pan alto, de 1.088 a 1.177 metros sobre el mar. Llueven de 379,3 a 425,7 milímetros, contra los 430 que la fuente da para el parque, y la concentración estacional es la más extrema del bloque: entre el 95,8 y el 97 por ciento cae de noviembre a abril, con seis o siete meses por debajo de 25 milímetros. Namutoni, en el borde este, devuelve 34, el mopane angoleño, y ahí está el límite del polígono; Okaukuejo, que se puso como control esperando que quedara afuera, resultó estar adentro.',
+    vegetacion: 'La fuente lo dice en tres palabras: la vegetación es escasa. Lo que domina el pan no es una planta sino un conjunto de crustáceos, que es un caso único en este catálogo: la productividad de la ecorregión está en invertebrados que completan su ciclo en el agua temporaria y sostienen la llegada masiva de aves. En los bordes húmedos hay marisma. Para un predio eso significa que la superficie dominante no produce biomasa aprovechable en ninguna de las formas que la app calcula, y que lo que sí produce depende de que el pan se inunde, cosa que no decide la lluvia local.',
+    fauna: 'En los años de inundación se han registrado hasta 1,1 millones de flamencos, mayores y menores, y la fuente declara que esos mismos flamencos se mueven entre este pan, el de Makgadikgadi y los lagos sódicos de África oriental, las otras dos fichas salinas de este bloque. También cría acá el pelícano blanco, y el pan sostiene la única población reproductora de grulla azul fuera de Sudáfrica. En los pastizales del entorno la fuente registra cebra de Burchell, ñu azul, springbok, elefante, jirafa, rinoceronte negro, gemsbok, eland, kudú mayor, steenbok, dik dik de Damara, impala de cara negra, rinoceronte blanco introducido, león, leopardo, guepardo, hiena manchada e hiena parda. Y una amenaza sanitaria que la fuente nombra con nombre propio: el ántrax, con brotes en la temporada húmeda.',
+    suelos: 'Es el único de los cuatro con una clase claramente dominante, y no es la que el nombre de la ecorregión haría esperar: Calcisoles, al 54 por ciento en el parche oeste, al 36 en Okaukuejo y al 27 en el parche de 146 kilómetros cuadrados. Son suelos de acumulación de carbonato, no de sal soluble, y no apareció un solo Solonchak en los cuatro puntos medidos. El centro del pan, en cambio, devolvió la lista de clases sin una sola probabilidad: el servicio no clasifica la costra, que es la respuesta correcta y no un hueco. De manera que la ecorregión se llama halofítica, el suelo medido del borde es calcáreo y el del centro no está clasificado; las tres cosas son verdad a la vez y la ficha no elige una.',
+    saberes: [],
+    especies: [
+      'Flamenco mayor',
+      'Flamenco menor',
+      'Pelícano blanco',
+      'Grulla azul',
+      'Cebra de Burchell',
+      'Ñu azul',
+      'Springbok',
+      'Gemsbok',
+      'Kudú mayor',
+      'Dik dik de Damara',
+      'Impala de cara negra',
+      'Rinoceronte negro',
+    ],
+    aptitud: [
+      { uso: 'reserva', delta: 30, razon: 'Es el techo, y es la única ficha del catálogo donde la fuente declara a la vez un objetivo de conservación del 99 por ciento y un nivel de protección de 10 sobre 10: el pan está entero dentro del Parque Nacional de Etosha. No hay brecha que cerrar y por eso el 30 no mide una urgencia sino una constatación, que es un uso distinto del mismo número. Lo que sí queda afuera, y la fuente lo marca, es el sistema de drenaje del Cuvelai, al norte, que es de donde viene el agua que inunda el pan y que no está en ninguna red de áreas protegidas. Un desvío de caudales allá cancela la inundación acá, y es la misma dependencia de afuera que tienen las cuatro fichas inundables anteriores con sus ríos.' },
+      { uso: 'huerta', delta: -25, razon: 'Endurece el -20 del bioma hasta -25 por tres cosas medidas que se suman: Calcisoles hasta el 54 por ciento, que son suelos de costra calcárea; seis o siete meses por debajo de 25 milímetros con el 95,8 al 97 por ciento de la lluvia apretada en noviembre-abril; y heladas, porque el parche oeste mide una mínima de -0,68 grados y Okaukuejo y el centro quedan a medio grado del cero, que es lo que la fuente describe al decir que el invierno baja de cero. No llega a los -30 de los lagos sódicos porque acá la limitante es el calcáreo y la estación, no el sodio, y eso es menos irreversible. Lo que de todas formas decide el caso no está en estos números: el pan entero es parque nacional.' },
+      { uso: 'pasturas', delta: -15, razon: 'Corrige el +5 del bioma a -15 y es la única de las cuatro que va negativa en pastoreo. Dos motivos, y los dos los nombra la fuente. El primero es sanitario y tiene nombre: el ántrax, con brotes en la temporada húmeda, que es justamente cuando el pan atrae a los herbívoros. El segundo es que no hay forraje en la superficie dominante, porque la vegetación es escasa y lo que produce el pan son crustáceos. El pastoreo de esta zona vive de los pastizales del entorno, y Namutoni, en el borde este, ya devuelve otra ecorregión.' },
+      { uso: 'forestal', delta: -30, razon: 'Es un uso que el bioma no declara y acá va al fondo. Sobre costra calcárea con seis o siete meses secos y heladas, el árbol no cierra el ciclo; y donde el suelo lo permitiría, en el borde, la inundación periódica lo ahoga. Es el mismo -30 que lleva el Sudd y por un motivo que no se parece: allá la franja plantable es exactamente el toich del que vive el ganado, acá no hay franja plantable que disputar, hay un pan dentro de un parque nacional.' },
+    ],
+    fuentes: [ONE_EARTH_70, ATLAS_AFRICA, WRB, SOILGRIDS, RESOLVE],
+  },
+
+  // TD NG CM NE - ECO_ID 72 - bioma 9 - confianza alta
+  lago_chad_sabana_inundable: {
+    id: 'lago_chad_sabana_inundable',
+    nombre: 'Sabana inundable del lago Chad',
+    emoji: '\u{1F9A6}',        // nutria, verificado libre
+    color: '#5D7B8A',           // verificado libre
+    resumen: 'Decimosexta ficha del reino y séptima del bioma 9 en el Afrotropic, y la única de las cuatro salinas donde hay agricultura. 32.091 kilómetros cuadrados medidos contra 3.218.000 hectáreas declaradas, un 0,28 por ciento. Son dos parches, y el menor es el hallazgo de la ficha: 1.900 kilómetros cuadrados, el 5,9 por ciento, en una mancha compacta de 64 por 50 kilómetros a unos 680 kilómetros al suroeste del lago, entre 8,18 y 8,77 de longitud este y 11,11 y 11,56 de latitud norte. RESOLVE confirma que es 72 y la medición lo separa del lago en todo: 558 metros sobre el mar contra 280, 726 milímetros de lluvia contra 438, cinco meses secos contra ocho y Acrisoles al 25 por ciento contra Arenosoles. No está en el lago y el nombre de la ficha no lo describe; las dos áreas protegidas que la fuente nombra junto al Parque Nacional de la Cuenca del Chad, la Reserva de Caza de Falgore y la Reserva Forestal de Rurum, están por ahí y no en la orilla. La bioregión es AT23, las sabanas de acacia del Sahel, con objetivo del 65 por ciento y nivel de protección 9 sobre 10; el sitio Ramsar del lago, en Nigeria y Camerún, cubre 8.225 kilómetros cuadrados. El régimen de lluvia es el más concentrado de todo el catálogo africano: el 99,6 por ciento cae de mayo a octubre, con pico en agosto y ocho meses por debajo de 25 milímetros. Y el borde del polígono deja afuera cosas que la fuente cuenta como propias: Bol y Yamena devuelven 53 y el yaéré de Waza también.',
+    vegetacion: 'La fuente es la más generosa del bloque en nombres y da nueve binomios. En los juncales y las orillas, Cyperus papyrus, Phragmites mauritianus y Vossia cuspidata; hacia el norte, donde el agua es más salina, Phragmites australis y Typha australis; y en el pastizal inundable Echinochloa pyramidalis, Vetiveria nigritana, Oryza longistaminata e Hyparrhenia rufa. Aparecen también la lechuga del Nilo, flotante, y el yaéré, el pastizal estacional que da nombre a la llanura camerunesa. Tres de esos nombres -el papiro, el pasto hipopótamo y el arroz salvaje africano- son los mismos que sostienen el delta interior del Níger y el Sudd: es la misma flora de humedal saheliano, y lo que cambia entre las tres fichas es de dónde viene el agua y cuánta se evapora.',
+    fauna: 'La fuente nombra al mensajero sagitario como especie insignia y registra 17 especies de anátidas y 49 más de aves de humedal, con más de un millón de combatientes contabilizados en el lago. Entre las aves casi endémicas, la prinia de río y la alondra herrumbrosa; de paso, el águila esteparia y el águila calzada. En mamíferos, un roedor casi endémico con binomio, Mastomys verheyeni, más gerbo del lago Chad, gacela de frente roja, gacela dama, mono patas, hiena rayada, guepardo, caracal, elefante africano, dos especies de nutria, sitatunga y kob. En el agua, cocodrilo del Nilo, perca del Nilo y carácidos. Y una frase de la fuente que conviene leer entera: los grandes mamíferos fueron cazados hasta desaparecer y reemplazados por gran cantidad de ganado. Lo que sostiene a la ecorregión ya no es su fauna.',
+    suelos: 'En la orilla, Baga Kawa da Arenosoles al 19 por ciento, Cambisoles al 15, Vertisoles al 11 y Luvisoles al 10: un mosaico sin dominante, igual que los dos deltas del bloque anterior. El centro del lago devolvió la lista de clases sin probabilidades, que sobre una lámina de agua es la respuesta correcta. Y el parche sur, a 680 kilómetros, da Acrisoles al 25 por ciento con Lixisoles al 12: suelos ácidos y lixiviados de una zona bastante más lluviosa, que no tienen nada que ver con los del lago. Es la diferencia más clara de las que separan a los dos parches de esta ficha, y la que explica por qué un solo juego de recomendaciones no sirve para los dos.',
+    saberes: [],
+    especies: [
+      'Papiro (Cyperus papyrus)',
+      'Carrizo de Mauricio (Phragmites mauritianus)',
+      'Pasto hipopótamo (Vossia cuspidata)',
+      'Carrizo común (Phragmites australis)',
+      'Espadaña australiana (Typha australis)',
+      'Pasto de los pantanos (Echinochloa pyramidalis)',
+      'Vetiver africano (Vetiveria nigritana)',
+      'Arroz salvaje africano (Oryza longistaminata)',
+      'Jaragua (Hyparrhenia rufa)',
+      'Rata de Verheyen (Mastomys verheyeni)',
+      'Mensajero sagitario',
+      'Sitatunga',
+    ],
+    cultivos: ['sorgo', 'mijo', 'caupi', 'mani'],
+    aptitud: [
+      { uso: 'reserva', delta: 20, razon: 'Es el único modificador de este bloque que no cambia el número del bioma, y se declara igual porque cambia la razón, que es lo que el usuario lee. El bioma pone 20 diciendo que el valor está en el pulso de inundación y que cualquier drenaje lo cancela. Acá el pulso ya se perdió casi entero: la fuente declara que el volumen del lago cayó un 95 por ciento entre 1963 y 2008 y que la superficie pasó de 25.000 kilómetros cuadrados en los años sesenta a una décima parte hacia mediados de los ochenta, con una recuperación parcial a un promedio mensual de 12.700 en la seca de 1989 a 2017. El mismo 20 dice ahora otra cosa: lo que queda por conservar es de lo que dependen más de 30 millones de personas, así que acá conservar es compatibilizar usos y no excluirlos, y el sitio Ramsar cubre 8.225 de los 32.091 kilómetros cuadrados medidos contra un objetivo declarado del 65 por ciento.' },
+      { uso: 'huerta', delta: -10, razon: 'Afloja el -20 del bioma hasta -10 y es el único de las cuatro salinas que lo hace, porque es el único con agricultura documentada: más de 30 millones de personas dependen de los recursos del lago y la fuente registra el riego con pequeñas bombas a nafta como una práctica extendida, al punto de nombrarlo entre las amenazas. No llega a cero por dos cosas medidas: ocho meses por debajo de 25 milímetros con el 99,6 por ciento de la lluvia entre mayo y octubre, y una evaporación que la fuente pone en 2.300 milímetros al año, 5,2 veces los 438 que se midieron de lluvia en el centro. La huerta acá existe y depende del agua de recesión, no de la lluvia; en el parche sur, con 726 milímetros y cinco meses secos, la cuenta es otra.' },
+      { uso: 'pasturas', delta: 15, razon: 'Sube el +5 del bioma a 15 apoyándose en una frase que la fuente escribe como diagnóstico y no como elogio: los grandes mamíferos fueron cazados hasta desaparecer y reemplazados por gran cantidad de ganado. El pastoreo acá no es una posibilidad a evaluar, es lo que ya pasó y lo que sostiene la economía de la orilla, sobre un pastizal inundable que rebrota con la bajante. No sube más porque la superficie que rebrota depende del nivel del lago, que es exactamente lo que viene cayendo, y porque la ficha no tiene ninguna medición de carga: ningún número de este catálogo dice cuántos animales entran acá.' },
+      { uso: 'forestal', delta: 5, razon: 'Es el único positivo forestal de las cuatro y el único caso del bloque donde la fuente pide plantar: entre sus tres acciones prioritarias para la próxima década está la forestación y reforestación de la cuenca. Pero dice cuenca, no llanura inundable, y la diferencia es justamente la que esta ficha tiene adentro: el 5,9 por ciento de su superficie está a 680 kilómetros del lago, en la cuenca alta, con 726 milímetros, cinco meses secos y Acrisoles al 25 por ciento, y es ahí donde el árbol cierra. En la orilla del lago no, porque ahí el árbol compite con el pulso que produce el pastizal. Es un +5 chico a propósito: dice que el uso es posible en una parte identificada del polígono y no en todo él.' },
+    ],
+    fuentes: [ONE_EARTH_72, ATLAS_AFRICA, WRB, SOILGRIDS, RESOLVE],
+  },
+
+  // BW - ECO_ID 73 - bioma 9 - confianza alta
+  makgadikgadi_halofitas: {
+    id: 'makgadikgadi_halofitas',
+    nombre: 'Halófitas del Makgadikgadi',
+    emoji: '\u{1F6B1}',        // agua no potable, verificado libre
+    color: '#A3927C',           // verificado libre
+    resumen: 'Decimoséptima ficha del reino y octava y última del bioma 9 en el Afrotropic: con esta quedan cubiertas las ocho ecorregiones afrotropicales del bioma, que no son todas las del bioma. RESOLVE tiene 25 en el mundo -ocho acá, una en Indomalaya, ocho en el Neotropic y ocho en el Paleártico- y las cinco que siguen sin ficha son todas paleárticas del este de Asia. 17.650 kilómetros cuadrados medidos contra 1.768.000 hectáreas declaradas, un 0,17 por ciento, la medición más ajustada de todo el catálogo africano. Y es la única del reino con un solo parche y sin un solo hoyo, lo que la vuelve el caso más limpio que se midió: el centro geométrico cae adentro y no hay nada que repartir. Los pans cubren más de 12.000 de esos kilómetros cuadrados. La bioregión es AT11 y la brecha de conservación es la más ancha del catálogo: un objetivo declarado del 94 por ciento contra un nivel de protección de 2 sobre 10, con el Parque Nacional de Makgadikgadi y Nxai Pan cubriendo unos 7.478 kilómetros cuadrados. Es también la planicie más plana que este catálogo midió: cinco puntos repartidos en 357 kilómetros de ancho devuelven alturas de 904 a 916 metros, doce metros de desnivel. Llueven de 411,5 a 459,0 milímetros contra los 450 a 500 que declara la fuente, con el 93,4 al 95 por ciento entre noviembre y abril y pico en enero. Un aviso sobre el borde: Ntwetwe Pan apareció primero como afuera y era un error de coordenada, porque dos puntos más al sur del mismo pan dan 73; el delta del Nata, Nxai Pan y Gweta sí están afuera, en el mopane zambeziano, y el extremo oeste limita con la sabana xérica del Kalahari.',
+    vegetacion: 'La fuente describe una capa fina de algas verdeazuladas -cianobacterias- que cubre los pans en la estación de lluvia, marismas en los bordes húmedos y suelos solonetz casi sin vegetación macrofítica. Es la misma base de cadena que los lagos sódicos de África oriental, donde el papel lo cumple la espirulina, y la misma conclusión práctica: la productividad de la superficie dominante no está en plantas que se puedan cosechar ni pastorear. Lo que sí hay, y la fuente lo nombra, son pastizales salinos en el entorno de los pans, que es donde entra el ganado y donde están las cercas.',
+    fauna: 'La especie insignia es el flamenco mayor, acompañado por el menor, y tras las buenas lluvias llegan de a miles junto con pelícanos blancos y otras aves acuáticas; la fuente declara que esos flamencos se mueven entre este sistema, el pan de Etosha y los lagos sódicos de África oriental, las otras dos fichas salinas de este bloque. En los pans viven invertebrados muy especializados, de forma permanente. En los pastizales, hartebeest, springbok, kudú mayor, jirafa, ñu azul, hiena manchada, león, guepardo y elefante a lo largo del río Boteti; en Nxai Pan, impala con springbok. Entre las aves, avestruz, chorlito de bandas castañas, chorlito de Kittlitz, avutarda kori, mensajero sagitario, ganga de Burchell, ganga gorgiamarilla, buitre orejudo y pelícano blanco, con el chacal de lomo negro depredando los nidos de avestruz. La amenaza que la fuente cuenta con más detalle no es la caza: son las cercas de cordón veterinario, que separan los pans de los pastizales salinos, matan flamencos adultos en Sua Pan todos los años y bloquean la migración de ñus y hartebeest hacia el Kalahari central, con sobrepastoreo resultante en el lago Xau y el Boteti.',
+    suelos: 'Es el único de los cuatro halofíticos donde la medición encuentra la sal: Solonchaks dominantes al 31 por ciento en el centro y al 29 en Ntwetwe, y al 21 en Sua Pan, donde los Arenosoles los pasan apenas por un punto. En los bordes manda la arena: Arenosoles al 57 por ciento en el Boteti a la altura de Rakops y al 34 en el lago Xau. De manera que la ficha tiene las dos cosas medidas y separadas, sal en el centro y arena en el borde, que es exactamente el gradiente que describe la fuente. Vale la pena anotar el contraste con las otras tres de este bloque, porque sostiene todo lo demás: Etosha devolvió Calcisoles hasta el 54 por ciento sin un solo Solonchak, los lagos sódicos un mosaico con Solonchaks al 11 en un punto, y el lago Chad Arenosoles. Tres se llaman halofíticas y una sola lo confirma en el suelo.',
+    saberes: [],
+    especies: [
+      'Flamenco mayor',
+      'Flamenco menor',
+      'Pelícano blanco',
+      'Avestruz',
+      'Avutarda kori',
+      'Chorlito de bandas castañas',
+      'Ganga de Burchell',
+      'Buitre orejudo',
+      'Hartebeest',
+      'Springbok',
+      'Ñu azul',
+      'Chacal de lomo negro',
+    ],
+    aptitud: [
+      { uso: 'reserva', delta: 30, razon: 'Es el techo y mide la brecha más ancha que este catálogo encontró entre lo que un sitio vale y lo que tiene: un objetivo de conservación declarado del 94 por ciento contra un nivel de protección de 2 sobre 10. Es el mismo 30 que lleva el pan de Etosha en este mismo bloque y sale de la situación exactamente opuesta: allá el 99 por ciento de objetivo está cubierto por un 10 sobre 10 y el número constata; acá el 94 está cubierto por un 2 y el número reclama. Que dos fichas del mismo bioma lleguen al mismo techo desde los dos extremos es un recordatorio de qué mide este campo: la aptitud del predio para el uso, no la urgencia del trámite. Lo que está en juego lo nombra la fuente: una planta de carbonato de sodio en el borde noreste de Sua Pan que ya bajó la freática, el represamiento posible del río Mosetse, y las cercas.' },
+      { uso: 'huerta', delta: -35, razon: 'Es el más duro de las cuatro y el único que baja de -30, porque acá se suman tres cosas que en las otras aparecen sueltas. La sal está medida y es dominante, Solonchaks al 31 por ciento en el centro y al 29 en Ntwetwe, no inferida del nombre. La estación es corta y concentrada: seis o siete meses por debajo de 25 milímetros, con el 93,4 al 95 por ciento de la lluvia entre noviembre y abril y sequías en ciclos de unos siete años. Y no hay a dónde drenar, que es lo que define un endorreico: doce metros de desnivel en 357 kilómetros de ancho, así que el agua de lavado no se va a ninguna parte y la sal que se moviliza vuelve a la superficie al evaporarse. Lavar un suelo salino necesita una salida, y acá la salida no existe.' },
+      { uso: 'pasturas', delta: 10, razon: 'Sube el +5 del bioma a 10 por los pastizales salinos del entorno de los pans, que la fuente nombra como el sistema que sostiene al ganado y que las cercas de cordón veterinario separan de los pans. No sube más, y la razón está en la misma frase de la fuente: el bloqueo de la migración de ñus y hartebeest viene con sobrepastoreo documentado en el lago Xau y en el Boteti, que son los dos lugares donde el agua permanece. Un predio acá no tiene el problema de si el pastoreo es posible sino el de dónde se concentra el animal cuando el pan se seca, y eso no lo resuelve la carga sino el acceso al agua. Este número no se apoya en ninguna medición de forraje: no hay corte publicado para esta ecorregión.' },
+      { uso: 'forestal', delta: -35, razon: 'Es el fondo de la tabla forestal de este bloque. Sobre Solonchaks dominantes el árbol se cierra por sodio antes que por sequía, que es el mismo mecanismo que la ficha de los chotts y las sebkhas ya tenía escrito, y acá sin salida de drenaje no hay forma de lavar el perfil. Donde la arena domina, en el Boteti con Arenosoles al 57 por ciento, el agua no se retiene. Y queda la franja de ribera del Boteti, que es lo único donde el árbol prosperaría y es también por donde pasa el elefante y donde se concentra el ganado cuando el pan se seca: plantar ahí es ocupar el recurso escaso con lo que sobra, que es el mismo argumento con el que el Sudd llegó a -30 por el toich.' },
+    ],
+    fuentes: [ONE_EARTH_73, ATLAS_AFRICA, WRB, SOILGRIDS, RESOLVE],
   },
 };
