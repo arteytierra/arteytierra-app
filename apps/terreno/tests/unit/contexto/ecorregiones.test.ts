@@ -99,7 +99,7 @@ describe('catálogos de fichas', () => {
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(348);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(349);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -152,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 424 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 425 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(424);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(425);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }

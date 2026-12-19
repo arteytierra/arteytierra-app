@@ -112,7 +112,7 @@ describe('las dos últimas fichas del bioma 9 con fuente cerrada', () => {
     expect(razon(SUDD, 'reserva')).toContain('Jonglei');
   });
 
-  it('el techo de reserva sigue siendo 30 y ya lo comparten ocho fichas', () => {
+  it('el techo de reserva sigue siendo 30 y ocho fichas africanas lo comparten', () => {
     const todas = [
       ...Object.values(BIOMAS_REGIONALES_AFRICA),
       ...Object.values(BIOMAS_GLOBALES),

@@ -61,7 +61,7 @@ describe('los saberes de las fichas', () => {
     }
   });
 
-  it('en total, 22 de 348 fichas regionales tienen saberes', () => {
+  it('en total, 22 de 349 fichas regionales tienen saberes', () => {
     // El número importa porque explica lo que se ve: en casi cualquier predio
     // del mundo esa sección del panel no tiene contenido, y no es un error.
     // BIOMAS_REGIONALES ya es la unión de los doce bloques: las 22 a mano más
@@ -85,7 +85,7 @@ describe('los saberes de las fichas', () => {
     // anterior: el mismo número escrito en dos lugares se corrige en uno
     // y sigue mal en el otro.
     const todas = Object.values(BIOMAS_REGIONALES);
-    expect(todas.length).toBe(348);
+    expect(todas.length).toBe(349);
     expect(todas.filter((f) => f.saberes.length > 0).length).toBe(22);
   });
 });
