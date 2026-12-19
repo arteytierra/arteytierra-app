@@ -1,5 +1,5 @@
 /**
- * Fichas regionales del Paleártico asiático: 5 fichas para 5 ECO_ID.
+ * Fichas regionales del Paleártico asiático: 14 fichas para 14 ECO_ID.
  *
  * Las cinco son del bioma 9 —pastizal y sabana inundable— y son las que
  * faltaban para cerrarlo en el mundo entero. El bioma tiene 25 ecorregiones en
@@ -75,9 +75,358 @@ const WRB = { label: 'IUSS Working Group WRB 2022 — World Reference Base for S
 const RESOLVE = { label: 'Dinerstein et al. 2017 — RESOLVE Ecoregions 2017 (polígonos)', url: 'https://storage.googleapis.com/teow2016/Ecoregions2017.zip' };
 const SRTM = { label: 'OpenTopoData — SRTM 30 m, consultado por punto', url: 'https://www.opentopodata.org/datasets/srtm/' };
 
+const ONE_EARTH_710 = { label: 'One Earth — East Siberian taiga (ecorregion 710)', url: 'https://www.oneearth.org/ecoregions/east-siberian-taiga/' };
+const ONE_EARTH_712 = { label: 'One Earth — Kamchatka taiga (ecorregion 712)', url: 'https://www.oneearth.org/ecoregions/kamchatka-taiga/' };
+const ONE_EARTH_713 = { label: 'One Earth — Kamchatka-Kurile meadows and sparse forest (ecorregion 713)', url: 'https://www.oneearth.org/ecoregions/kamchatka-kurile-meadows-and-sparse-forest/' };
+const ONE_EARTH_714 = { label: 'One Earth — Northeast Siberian taiga (ecorregion 714)', url: 'https://www.oneearth.org/ecoregions/northeast-siberian-taiga/' };
+const ONE_EARTH_715 = { label: 'One Earth — Okhotsk-Manchurian taiga (ecorregion 715)', url: 'https://www.oneearth.org/ecoregions/okhotsk-manchurian-taiga/' };
+const ONE_EARTH_716 = { label: 'One Earth — Sakhalin Island taiga (ecorregion 716)', url: 'https://www.oneearth.org/ecoregions/sakhalin-island-taiga/' };
+const ONE_EARTH_718 = { label: 'One Earth — Trans-Baikal conifer forests (ecorregion 718)', url: 'https://www.oneearth.org/ecoregions/trans-baikal-conifer-forests/' };
+const ONE_EARTH_719 = { label: 'One Earth — Urals montane forest and taiga (ecorregion 719)', url: 'https://www.oneearth.org/ecoregions/urals-montane-forest-and-taiga/' };
+const ONE_EARTH_720 = { label: 'One Earth — West Siberian taiga (ecorregion 720)', url: 'https://www.oneearth.org/ecoregions/west-siberian-taiga/' };
+
 /* ── Fichas ──────────────────────────────────────────────────────────────── */
 
 export const BIOMAS_REGIONALES_PALEARTICO_ASIA: Record<string, BiomaFicha> = {
+  // RU · Yakutia y Siberia central · confianza media
+  taiga_siberiana_oriental: {
+    id: 'taiga_siberiana_oriental',
+    nombre: 'Taiga de Siberia oriental',
+    emoji: '🌲',
+    color: '#3B5A4A',
+    resumen: 'Cuatro millones de kilómetros cuadrados de alerce sobre permafrost entre el Yeniséi y las cordilleras del Lejano Oriente: la ecorregión terrestre más grande del mundo.',
+    vegetacion: 'Bosque de conífera caducifolia, que es una rareza: el alerce pierde la hoja cada otoño y por eso tolera un invierno que ninguna perenne aguanta. Alerce siberiano al oeste y al sur, alerce dahuriano al norte y al este, e híbridos de los dos donde sus áreas se encuentran. El sotobosque es escaso -té de Labrador de pantano, arándano, arándano rojo- con musgos, líquenes y hongos. Hacia el sur y el oeste aparecen bosques mixtos con coníferas oscuras (picea, pino y abeto siberianos, pino silvestre) y frondosas (abedul plateado, abedul pubescente, álamo temblón). La fuente cuenta unas 2.300 especies de plantas vasculares y nombra siete endémicas con binomio, pero ninguno de los árboles.',
+    fauna: 'Oso pardo, lobo gris, alce, reno, glotón, gato de Pallas y marta cibelina, con el ciervo almizclero siberiano como especie insignia. En el Baikal, la foca endémica y el topillo de la montaña Olkhon. Entre las aves en riesgo, el águila pescadora de Pallas, el porrón de Baer -en peligro crítico- y el búho real de Blakiston dependen de esta ecorregión. En el parque nacional de los Pilares del Lena hay una población introducida de bisonte americano.',
+    suelos: 'Criosoles, o sea suelo con permafrost dentro del perfil, en cinco de los seis puntos medidos, y con probabilidades que no dejan lugar a dudas: 94 por ciento en la Tunguska occidental, 80 en el Vilyuy, 65 en el parche oriental. Eso define la obra: el horizonte orgánico de arriba es el aislante que mantiene el hielo abajo, y rasparlo o compactarlo con maquinaria derrite el permafrost y hunde el terreno. La lluvia va de 394 a 710 milímetros según el punto y la temperatura media anual de -1,9 a -9,5, con una amplitud térmica que en el Lena llega a 57,2 grados entre el mes más frío y el más cálido: es la mayor que este catálogo midió en ninguna parte. Dos avisos sobre los números publicados. La fuente declara 3.908.790 kilómetros cuadrados y el polígono mide 4.093.273, un 4,7 por ciento más; cotejado contra el campo de área del propio dataset de RESOLVE, la medición coincide dentro del medio por ciento, así que la diferencia no es del cálculo. Y la altura no se pudo medir en cuatro de los seis puntos: el modelo de elevación que esta app usa no existe arriba de los 60 grados de latitud, y buena parte de esta ecorregión está arriba de esa línea.',
+    saberes: [],
+    especies: [
+      'Campanilla de Yakutia (Adenophora jacutica)',
+      'Polígono del Amga (Polygonum amgense)',
+      'Megadenia de Bardunov (Megadenia bardunovii)',
+      'Violeta de Alexandrova (Viola alexandroviana)',
+      'Cincoenrama de Yakutia (Potentilla jacutica)',
+      'Artemisa de Czekanowski (Artemisia czekanowskiana)',
+      'Redowskia (Redowskia sophiifolia)',
+      'Lobo euroasiático (Canis lupus lupus)',
+      'Alerce siberiano y alerce dahuriano, con sus híbridos',
+      'Pino, picea y abeto siberianos',
+    ],
+    cultivos: ['papa', 'cebada', 'avena', 'centeno', 'alforfon', 'trebol_blanco', 'arandano'],
+    aptitud: [
+      { uso: 'reserva', delta: 30, razon: 'Mantiene el +30, que es el techo del catálogo. La fuente pide proteger el 89 por ciento y califica el nivel de protección actual en 1 sobre 10, con menos del 8 por ciento del área bajo figura alguna. Lo que está en juego no es sólo bosque: el carbono de un suelo con permafrost se libera si el perfil se perturba, y acá eso cubre cuatro millones de kilómetros cuadrados. Súmense la contaminación radiactiva en Sakha por explosiones nucleares subterráneas y la salmuera mineralizada y los metales pesados de la minería de diamantes, que la fuente nombra como daño ya ocurrido.' },
+      { uso: 'forestal', delta: 5, razon: 'Deja el uso forestal apenas positivo, que es lo que el bioma reconoce, pero con dos condiciones que acá no son opcionales. La temporada va de 594 a 1.240 grados-día sobre base cinco según el punto, así que el turno de corta se mide en siglos y no en décadas, y el suelo es criosol: la vía de saca mal trazada no erosiona, derrite. La fuente señala que una parte de la tala en la región del Angara es ilegal, y esa es la que no deja ni turno ni suelo.' },
+      { uso: 'huerta', delta: -30, razon: 'Baja a -30, cinco puntos por debajo del -25 del bioma, pero el motivo real es la varianza y no el promedio: entre el punto más al sur, Bratsk, con 1.240 grados-día y dos meses secos, y el parche oriental con 594 y cinco, hay dos climas que esta ficha no puede separar porque son la misma ecorregión. Siete meses con media bajo cero en los seis puntos medidos. Donde se cultiva es en los valles de los ríos y con ciclos de noventa días, no en la media de la ecorregión.' },
+      { uso: 'frutales', delta: -35, razon: 'Baja a -35 por el mes más frío, que va de -22,5 a -37,4 grados de media mensual: ningún frutal de hoja caduca corriente tiene esa resistencia, y el daño no viene del promedio invernal sino de que la madera no alcanza a endurecer en una temporada de tres meses. Lo que sí hay son arbustos de baya -arándano, arándano rojo- que son parte del sotobosque natural y no una plantación.' },
+    ],
+    fuentes: [
+      ONE_EARTH_710,
+      NASA_POWER,
+      SRTM,
+      WRB,
+      SOILGRIDS,
+      RESOLVE,
+    ],
+  },
+
+  // RU · Kamchatka · confianza media
+  kamchatka_taiga_coniferas: {
+    id: 'kamchatka_taiga_coniferas',
+    nombre: 'Taiga de coníferas de Kamchatka',
+    emoji: '🌋',
+    color: '#4A6355',
+    resumen: 'Una isla de coníferas en una península que casi no las tiene, en la depresión central de Kamchatka, entre volcanes activos y los ríos de desove del salmón rojo.',
+    vegetacion: 'La fuente la llama isla de coníferas y el dato que la explica es de historia, no de clima: la expansión de las coníferas en la depresión central de Kamchatka ocurrió sólo durante el último milenio. El abeto de Yeddo forma manchas puras intermitentes hasta los 350 metros y es una población relicta, genéticamente distinta de las más cercanas del continente; por encima lo reemplaza el bosque de abedul de Erman. La mayor parte de la ecorregión es bosque mixto de alerce dahuriano con abedul blanco asiático. Junto a los ríos crecen aliso de Manchuria, álamo de Mongolia y sauce de Sajalín. Hay una advertencia en la propia fuente que conviene no perder: dice que el dominio del abeto de Yeddo pudo haberse exagerado, que hay poca evidencia de un bosque previo de abeto, y que el nombre del pueblo de Esso viene del nombre indígena del alerce.',
+    fauna: 'Los osos pardos más grandes del mundo, que comen salmón junto a los lechos de los ríos antes del invierno. El salmón rojo es la especie insignia y el río Kamchatka es un sitio de desove importante del rojo y del chinook; la fuente da esa población por amenazada. También marmota de gorro negro, lobo gris, nutria, águila pescadora, pigargo de Steller, azor, lechuza de Tengmalm y escribano rústico.',
+    suelos: 'Andosoles con 32 por ciento de probabilidad en el punto de baja altura, que es lo esperable al pie de un complejo volcánico activo y que la fuente no menciona: no habla de suelos en ninguna parte. Un andosol es ceniza meteorizada, liviana, muy porosa y con una fijación de fósforo que condiciona cualquier fertilización. La ecorregión está en la zona de permafrost discontinuo, con entre el 50 y el 90 por ciento del suelo congelado de forma permanente, y la fuente aclara que la actividad volcánica complica ese cuadro. Hay que decir algo sobre el muestreo: el centro del único parche de esta ecorregión cae a 3.250 metros de altura, adentro del complejo volcánico Klyuchevskaya, y esa celda devuelve 1.894 milímetros de lluvia y 271 grados-día, que son los datos de una cumbre y no de un bosque. El punto representativo es el otro, a 109 metros: 951 milímetros, cero meses secos y 601 grados-día.',
+    saberes: [],
+    especies: [
+      'Saussurea endémica de Kamchatka (Saussurea pseudotilesii)',
+      'Helecho siberiano (Diplazium sibiricum)',
+      'Lince euroasiático (Lynx lynx)',
+      'Abeto de Yeddo, población relicta',
+      'Alerce dahuriano y abedul blanco asiatico',
+      'Abedul de Erman, por encima de los 350 metros',
+      'Aliso de Manchuria, álamo de Mongolia y sauce de Sajalín, de ribera',
+    ],
+    cultivos: ['papa', 'cebada', 'avena', 'trebol_blanco', 'arandano'],
+    aptitud: [
+      { uso: 'reserva', delta: 25, razon: 'La cifra que lo decide es de la fuente y es dura: sólo el 23 por ciento de la región de coníferas de Kamchatka, unos 3.500 kilómetros cuadrados, sigue sin alterar por tala o incendios recientes, y no hay ninguna área protegida dedicada a los bosques de abeto, abedul y alerce. La fuente pide proteger el 74 por ciento y califica lo protegido en 2 sobre 10. A eso se agrega que el abeto de Yeddo de acá es una población relicta genéticamente distinta: lo que se pierda no se repone trayendo semilla del continente.' },
+      { uso: 'forestal', delta: -10, razon: 'Da vuelta el +15 del bioma a un -10. Con 271 a 601 grados-día sobre base cinco según el punto, el crecimiento anual es mínimo y el turno de corta no cierra; y el recurso que quedaría por cortar es justamente el 23 por ciento que no ardió ni se taló todavía. La segunda acción prioritaria que pide la fuente es aumentar la protección de los bosques de abeto que quedan, o sea exactamente lo contrario de un plan de corta.' },
+      { uso: 'huerta', delta: -35, razon: 'Baja el -25 del bioma a -35. Ocho meses con media bajo cero en el punto alto y siete en el bajo, y 601 grados-día en el mejor de los dos: alcanza para hortaliza de ciclo corto bajo cubierta y para poco más a campo abierto. La lluvia no falta -cero meses por debajo de 25 milímetros en los dos puntos-, así que lo que limita acá es la temperatura y la luz, no el agua, y eso cambia qué tiene sentido hacer: invernadero y cama caliente antes que riego.' },
+    ],
+    fuentes: [
+      ONE_EARTH_712,
+      NASA_POWER,
+      SRTM,
+      WRB,
+      SOILGRIDS,
+      RESOLVE,
+    ],
+  },
+
+  // RU · Kamchatka, Kuriles y Comandante · confianza media
+  kamchatka_kuriles_praderas: {
+    id: 'kamchatka_kuriles_praderas',
+    nombre: 'Praderas y bosque ralo de Kamchatka y las Kuriles',
+    emoji: '🌾',
+    color: '#6B8A5A',
+    resumen: 'La única pieza del bosque boreal donde llueve más en el semestre frío que en el cálido: nieve de ciclón del Pacífico que se acumula, se derrite tarde y deja praderas de hierbas de más de tres metros.',
+    vegetacion: 'Donde la nieve profunda se acumula y se derrite tarde en primavera crecen praderas de plantas gigantes que superan los tres metros: la angélica del oso, Parasenecio hastatus y la reina de los prados gigante. Por encima del matorral de pino enano siberiano y de aliso siberiano, el abedul de Erman forma la franja forestal superior. En los valles de los ríos hay álamo de Mongolia, sauce de Sajalín y chosenia. En las Kuriles del norte hay matorral de aliso siberiano, pino siberiano y serbal siberiano con abundante helecho, y los sauces de Sajalín son los únicos árboles. En las islas del Comandante la fuente es terminante: no hay árboles, sólo tundra de brezos con parches de turbera y pradera, y sauces en ríos y barrancos.',
+    fauna: 'Cinco millones de aves marinas de más de treinta especies crían en los acantilados y las islas, y cien mil lobos marinos de dos pelos llegan cada año. Pigargo de Steller, ánsar campestre y ánsar emperador en poblaciones significativas. Las nutrias marinas están en peligro y los lobos marinos del norte, en situación vulnerable; hay colonias de cría importantes de león marino de Steller. Los ríos tienen frezaderos de importancia mundial de cinco salmones -rosado, keta, coho, rojo y chinook- que son el alimento principal de los osos pardos, los más grandes del mundo.',
+    suelos: 'Andosoles con 31 y 32 por ciento de probabilidad en los dos puntos medidos, o sea ceniza volcánica meteorizada, sobre la que la fuente no dice nada: no habla de suelos. Lo que sí describe, y es la clave del lugar, es el régimen de nieve, y los números lo confirman de una manera que no se repite en ningún otro punto de este bioma: de los 907 y 843 milímetros anuales, sólo el 45,4 y el 48,4 por ciento cae entre mayo y octubre, y el mes más lluvioso es diciembre en un punto y noviembre en el otro. Es la única ecorregión del bosque boreal donde el semestre frío recibe más agua que el cálido. La temperatura media anual es de -0,5 y +0,1 grados y la amplitud térmica de 26,0 y 24,4 grados, las más bajas del bioma: el océano amortigua. La altitud va del nivel del mar a los 900 metros, con una franja de 350 a 800 en el centro de Kamchatka.',
+    saberes: [],
+    especies: [
+      'Angélica del oso (Angelica ursina)',
+      'Parasenecio (Parasenecio hastatus)',
+      'Acólito de Woroschilov (Aconitum woroschilovii)',
+      'Oxytropis del litoral (Oxytropis littoralis)',
+      'Diente de león rojizo (Taraxacum rufum)',
+      'Tomillo de Novograblenov (Thymus novograblenovii)',
+      'Abedul de Erman, la franja forestal superior',
+      'Pino enano siberiano y aliso siberiano, el matorral de abajo',
+      'Álamo de Mongolia, sauce de Sajalín y chosenia, de ribera',
+    ],
+    cultivos: ['papa', 'avena', 'trebol_blanco', 'arandano', 'raigras'],
+    aptitud: [
+      { uso: 'reserva', delta: 25, razon: 'La fuente pide proteger el 82 por ciento y califica lo protegido en 2 sobre 10, y describe una red de áreas protegidas establecida pero con el control dividido entre gobierno federal y local. El motivo más propio de acá es de fauna introducida y no de uso de la tierra: zorros árticos y rojos, visones americano y europeo, marta cibelina y armiño fueron introducidos para cría de piel, compiten con las nutrias y comen huevos de las aves marinas que hacen de este lugar lo que es.' },
+      { uso: 'pasturas', delta: 10, razon: 'Es el único uso que esta ficha mueve hacia arriba y el motivo está en el nombre de la ecorregión: hay pradera natural de herbácea alta, no bosque cerrado, sobre buena parte de la costa oeste. Con todo, el dato que la hace posible es el mismo que la limita: la pradera existe porque la nieve profunda se derrite tarde, así que la temporada arranca cuando el campo se descubre y no cuando sube la temperatura, y eso no se adelanta con manejo. Cero meses por debajo de 25 milímetros, así que el agua no es el límite.' },
+      { uso: 'forestal', delta: -10, razon: 'Da vuelta el +15 del bioma a un -10, porque acá el bosque no es el estado del lugar: es una franja. El abedul de Erman forma la zona forestal por encima del matorral de pino enano y aliso, en las islas del Comandante no hay árboles en absoluto, y en las Kuriles del norte el único árbol es el sauce de Sajalín. Un plan forestal acá se aplicaría sobre la pieza más chica y más expuesta del paisaje, con 660 a 732 grados-día de temporada.' },
+      { uso: 'huerta', delta: -35, razon: 'Baja a -35, pero por una razón que conviene nombrar bien: con 0 grados de media anual y seis meses bajo cero, el problema no es el frío del invierno sino que el verano no levanta. El mes más cálido promedia 12,8 y 13,7 grados y la temporada da 660 a 732 grados-día sobre base cinco. Lo que crece acá a campo abierto crece despacio y en lo que dura la nieve derretida; la lluvia, otra vez, no falta.' },
+    ],
+    fuentes: [
+      ONE_EARTH_713,
+      NASA_POWER,
+      SRTM,
+      WRB,
+      SOILGRIDS,
+      RESOLVE,
+    ],
+  },
+
+  // RU · Yakutia nororiental y Kolymá · confianza media
+  taiga_siberiana_nororiental: {
+    id: 'taiga_siberiana_nororiental',
+    nombre: 'Taiga de Siberia nororiental',
+    emoji: '❄️',
+    color: '#4C6A72',
+    resumen: 'El bosque más frío del mundo: alerce ralo sobre permafrost continuo en toda su extensión, con inviernos que la fuente pone entre los más fríos de la Tierra.',
+    vegetacion: 'Bosques ralos y extensos de alerce dahuriano, con algo de pino siberiano enano y abedul plateado. La cubierta del suelo es de Calamagrostis purpurea, Epilobium angustifolium y ciperáceas. Hacia el noreste el alerce se mezcla con turberas de tundra de crestas poligonales, y en la costa sur hay manchas de matorral de abedul de Erman. Lo más interesante está en las cuencas del Yana y el Indigirka: restos de estepa relicta en laderas orientadas al sur, o sea vegetación de un clima que ya no está, sostenida por la exposición. La fuente anticipa que el bosque se expandirá hacia el norte y el este sobre la tundra, y que la ventaja competitiva del alerce frente a otras especies podría disminuir.',
+    fauna: 'Oso pardo, lobo gris, reno, alce, zorro ártico, glotón y oso polar en el borde norte. El lemming del Amur es endémico y la especie insignia. La grulla siberiana, en peligro crítico, es endémica de acá. En la isla Talán crían cientos de miles de frailecillos, gaviotas tridáctilas y charranes aleutianos. Entre las aves hay además el correlimos grande, en peligro, el búho real de Blakiston y el pigargo de Steller.',
+    suelos: 'Criosoles con 59 y 75 por ciento de probabilidad en dos de los tres puntos, e Histosoles -turba- con 29 y 31 en dos: permafrost y materia orgánica acumulada, que son las dos caras del mismo hecho, porque lo que no se descompone es lo que queda. La fuente dice que toda la ecorregión está sujeta a permafrost permanente y describe una sola forma del terreno, los alasy: depresiones someras que deja el deshielo y el congelamiento estacional de la superficie, con un borde de pradera o estepa y a veces un charco al centro. Un alás es termokarst, o sea una cicatriz de hielo derretido, y es la forma que toma el terreno cuando se perturba el perfil. Los tres puntos medidos dan de -11,3 a -12,5 grados de media anual, el mes más frío entre -32,2 y -35,7, de siete a nueve meses con media bajo cero y apenas 466 a 667 grados-día sobre base cinco: es lo más frío de este catálogo. La lluvia va de 436 a 603 milímetros con cinco o seis meses secos, bastante más que los 175 que la fuente da para Verkhoyansk, que es una estación de valle y no una celda de medio grado. Dos cosas no se pudieron medir: la altura, porque el modelo de elevación de esta app no llega arriba de los 60 grados y los tres puntos están entre 64 y 67; y la superficie coincide con el dataset de RESOLVE dentro del 0,1 por ciento, pero queda 4,5 por ciento por encima de los 1.128.410 kilómetros cuadrados que la fuente declara.',
+    saberes: [],
+    especies: [
+      'Draba de Maja (Draba majae)',
+      'Magadania de Ola (Magadania olaensis)',
+      'Cincoenrama de roca (Potentilla rupifraga)',
+      'Sauce de Khokriakov (Salix khokriakovii)',
+      'Diente de león del Kolyma (Taraxacum kolymense)',
+      'Cañuela purpúrea (Calamagrostis purpurea)',
+      'Adelfilla (Epilobium angustifolium)',
+      'Negrón común (Melanitta nigra)',
+      'Lobo euroasiático (Canis lupus lupus)',
+      'Lince euroasiático (Lynx lynx)',
+      'Alerce dahuriano, el dosel',
+    ],
+    cultivos: ['papa', 'cebada', 'avena', 'trebol_blanco'],
+    aptitud: [
+      { uso: 'reserva', delta: 30, razon: 'Mantiene el +30, que es el techo del catálogo, y acá la fuente pide el objetivo de conservación más alto de todo el bioma: el 93 por ciento, con el nivel de protección en 1 sobre 10. El permafrost cubre la ecorregión entera y el suelo mide 59 a 75 por ciento de probabilidad de criosol con 29 a 31 de turba: el carbono que hay debajo no vuelve si el perfil se abre, y la forma que toma cuando se abre tiene nombre propio y está en el paisaje, el alás. La fuente agrega que en la región de Magadán se taló más del 15 por ciento del bosque entre 1965 y 1990.' },
+      { uso: 'forestal', delta: -15, razon: 'Da vuelta el +15 del bioma a un -15. Con 466 a 667 grados-día sobre base cinco, el alerce de acá crece menos que en ningún otro punto medido de este bioma, de modo que un turno de corta no se mide en décadas sino en varios siglos; y el suelo que lo sostiene es criosol con turba encima, donde la vía de saca derrite antes que erosionar. Lo que la fuente señala como amenaza concreta es la tala ilegal para exportación, sobre todo en las zonas accesibles del sur, y su tercera acción prioritaria es frenarla.' },
+      { uso: 'huerta', delta: -40, razon: 'Baja a -40, que es lo más bajo de este lote y de todo el bioma: entre siete y nueve meses con media bajo cero, mes más frío de -32 a -36 grados, y 466 a 667 grados-día. Para comparar dentro del mismo bioma, el borde sur transbaikálico tiene 1.468. La agricultura de acá es de valle fluvial, bajo cubierta y con ciclos de dos meses; la ficha lo dice en negativo para que nadie lea la ecorregión entera como tierra de huerta por la cifra de lluvia, que con 436 a 603 milímetros parece suficiente y es irrelevante cuando el suelo está helado.' },
+      { uso: 'pasturas', delta: -20, razon: 'La fuente nombra la ganadería bovina y equina en las cuencas fluviales y en las áreas de alasy entre las presiones de la ecorregión, y conviene entender por qué: un alás es una depresión de termokarst con pradera en el borde, o sea el único lugar con forraje, y es también la cicatriz de un derretimiento anterior. Pastorear ahí es cargar justamente el punto donde el perfil ya se abrió una vez. El reno, en cambio, es fauna de la ecorregión y no ganadería intensiva.' },
+    ],
+    fuentes: [
+      ONE_EARTH_714,
+      NASA_POWER,
+      SRTM,
+      WRB,
+      SOILGRIDS,
+      RESOLVE,
+    ],
+  },
+
+  // RU · bajo Amur y costa de Ojotsk · confianza media
+  ojotsk_manchuria_taiga: {
+    id: 'ojotsk_manchuria_taiga',
+    nombre: 'Taiga de Ojotsk y Manchuria',
+    emoji: '🌲',
+    color: '#41614F',
+    resumen: 'La taiga que el Pacífico suaviza y la nieve sepulta: inviernos más templados y veranos más frescos que tierra adentro, con uno a dos metros de manto de nieve al final del invierno.',
+    vegetacion: 'El grueso del bosque son bolsones de abeto de Yeddo, mezclados hacia el sur con abeto de Hinggan, y alerce dahuriano extendido por todas partes. En el sur aparece el pino coreano, a veces con frondosas -arce pintado de hoja ancha, abedul coreano, fresno de Manchuria, tilo del Amur-, y el roble de Manchuria llega al límite de su área en las laderas sur junto al Amur, que es el detalle que marca dónde termina la taiga y empieza otra cosa. En altura, las coníferas ceden al abedul de Erman. El sotobosque del alerce -arándano alpino, té de Labrador, líquenes- es lo que comen el reno y el almizclero.',
+    fauna: 'Reno, almizclero siberiano, lobo, glotón, oso pardo, lince, alce y wapití, con el urogallo siberiano como especie insignia. En peligro, el archibebe moteado y el búho pescador de Blakiston; la grulla de Manchuria usa los humedales. En el río, dos esturiones en peligro crítico: el kaluga y el del Amur. La fuente aclara que la cría de esturión en China es un riesgo adicional y no un alivio, porque captura reproductores silvestres y libera híbridos.',
+    suelos: 'Cambisoles con 24 y 31 por ciento de probabilidad, con Histosoles en 20 y Luvisoles en 13 a 26 según el punto: suelos jóvenes de ladera con turba en las partes planas, que es lo que cabe esperar de una ecorregión dominada por montañas -más de la mitad de la cordillera de Sijote-Alín- con las llanuras meandrosas del bajo Amur al costado. La fuente no habla de suelos ni de permafrost. Sí habla de la nieve, y es su dato más propio: el bajo Amur y la costa de Ojotsk están entre las zonas más nevadas del mundo, con uno a dos metros de manto al final del invierno. Eso cambia la obra: el agua del deshielo no llega como lluvia repartida sino como una sola onda de primavera. Los dos puntos medidos dan 719 y 736 milímetros anuales con el 75 y el 79 por ciento entre mayo y octubre, media anual de -3,4 y -1,7 grados, y 1.189 y 1.405 grados-día sobre base cinco, que es de lo más alto del bioma. La fuente también la describe como particularmente propensa a incendios, con el resultado de que aumenta la cobertura de alerce.',
+    saberes: [],
+    especies: [
+      'Glotón (Gulo gulo)',
+      'Abeto de Yeddo, el dosel principal',
+      'Abeto de Hinggan, hacia el sur',
+      'Alerce dahuriano, extendido',
+      'Pino coreano, en el sur',
+      'Roble de Manchuria, en el límite de su área',
+      'Fresno de Manchuria y tilo del Amur',
+      'Abedul de Erman, en altura',
+    ],
+    cultivos: ['papa', 'cebada', 'avena', 'centeno', 'alforfon', 'colza', 'trebol_blanco', 'arandano'],
+    aptitud: [
+      { uso: 'reserva', delta: 25, razon: 'La fuente pide proteger el 90 por ciento y pone el nivel actual en 1 sobre 10. Lo que está en riesgo no es sólo bosque: el Amur acumula zinc, níquel, cobre, plomo e hidrocarburos en sus sedimentos y es el río donde desova el esturión kaluga, en peligro crítico. La primera acción prioritaria que pide la fuente es impedir la tala de los bosques primarios de abeto, y la segunda, controlar esa contaminación.' },
+      { uso: 'forestal', delta: 10, razon: 'Deja el uso forestal positivo, que es lo que el bioma reconoce y lo que la temporada acá sostiene mejor que en ninguna otra pieza de este bioma: 1.189 y 1.405 grados-día sobre base cinco. Pero el recorte es específico y la fuente lo nombra: la tala fue una industria mayor hasta alrededor de 1990 y lo que queda por cortar son bosques primarios de abeto, que es justo lo que su primera acción prioritaria pide no tocar. Un plan de corta acá tiene sentido sobre el alerce de regeneración posfuego, no sobre el abeto viejo.' },
+      { uso: 'huerta', delta: -15, razon: 'Sube a -15, diez puntos sobre el -25 del bioma y todavía en negativo, y es honesto porque acá el verano sí da: 1.405 grados-día sobre base cinco en el punto sur del Amur, mes más cálido en 18,9 grados y seis meses bajo cero en vez de ocho. La lluvia, 736 milímetros con el 79 por ciento entre mayo y octubre, cae cuando el cultivo la necesita. Lo que no se puede ignorar es el manto de nieve de uno a dos metros: la tierra se descubre tarde y el agua del deshielo llega de golpe, así que lo que decide la temporada es el drenaje de abril y no el riego de julio.' },
+    ],
+    fuentes: [
+      ONE_EARTH_715,
+      NASA_POWER,
+      SRTM,
+      WRB,
+      SOILGRIDS,
+      RESOLVE,
+    ],
+  },
+
+  // RU · isla de Sajalín · confianza media
+  sajalin_taiga: {
+    id: 'sajalin_taiga',
+    nombre: 'Taiga de la isla de Sajalín',
+    emoji: '🏝️',
+    color: '#4F7254',
+    resumen: 'Una isla de 948 kilómetros de largo entre dos mares, con ciento sesenta volcanes de lodo, plantas que llegan a cuatro metros y once especies de salmón.',
+    vegetacion: 'En el norte, taiga de alerce sobre suelos pantanosos, con abedul, aliso de montaña y sauce, matorral de pino enano siberiano y turberas de esfagno. En el sur dominan las piceas y los abetos, con abundancia del abeto de Sajalín. Hay praderas en laderas, valles y costas. Y hay gigantismo vegetal: plantas de hasta cuatro metros, sobre todo en el sur, que la fuente atribuye a la combinación de suelos ricos tras la actividad volcánica reciente, las sales marinas y el clima. Sólo dos llevan binomio en la fuente, Polygonum sachalinensis -endémica regional- y Cardiocrinum glehnii; las demás, incluido el abeto de Sajalín, se nombran como ella las nombra.',
+    fauna: 'Oso pardo, lince, reno en el norte y una subespecie endémica de almizclero siberiano. Once especies de salmónidos: la fuente dice que es la región con más salmón del mundo después de Alaska y Kamchatka, y que el declive de los stocks afecta al oso pardo, cuya dieta depende del pescado, y genera conflictos. El taimen de Sajalín está en peligro crítico. Cría acá el archibebe de Nordmann, y hay mérgulo de pico largo, búho pescador de Blakiston, grévol siberiano y charrán aleutiano. Una población pequeña de ballena gris se alimenta en estos mares.',
+    suelos: 'Podzoles con 36 y 53 por ciento de probabilidad en dos de los tres puntos y Cambisoles en el tercero, con Andosoles en el 10 a 12 por ciento en los tres: un podzol es el suelo ácido y lavado que deja la conífera cuando el agua atraviesa el perfil llevándose el hierro y el aluminio hacia abajo, y la capa de ceniza explica el andosol de fondo. Son los únicos podzoles dominantes de este lote junto a los de los Urales. La fuente describe suelos pantanosos en las llanuras del norte y suelos ricos tras la actividad volcánica reciente, y cuenta ciento sesenta volcanes, la mayoría de lodo, con el monte Lopatin a 1.609 metros como punto más alto. Los tres puntos medidos dan de 748 a 851 milímetros de lluvia con cero meses secos, y la temperatura media anual va de -1,4 en el norte a +2,0 en el sur, que es el punto más templado de todo este bioma. La amplitud térmica, de 29,3 a 35,2 grados, es baja para la latitud: el mar de los dos lados.',
+    saberes: [],
+    especies: [
+      'Polígono de Sajalín (Polygonum sachalinensis)',
+      'Lirio de Glehn (Cardiocrinum glehnii)',
+      'Abeto de Sajalín, abundante en el sur',
+      'Alerce, la taiga del norte',
+      'Pino enano siberiano, en matorral',
+    ],
+    cultivos: ['papa', 'cebada', 'avena', 'centeno', 'colza', 'trebol_blanco', 'arandano', 'manzano'],
+    aptitud: [
+      { uso: 'reserva', delta: 25, razon: 'La fuente pide proteger el 69 por ciento y pone lo protegido en 1 sobre 10, y la presión que describe es de una clase que no aparece en las otras piezas de este bioma: el desarrollo de petróleo y gas está presente desde los años noventa en prácticamente todas las áreas de la isla, con oleoductos, gasoductos y contaminación de cuerpos de agua. Su primera acción prioritaria no es prohibir sino trabajar con las operadoras para limitar el impacto con planificación estratégica, y la tercera es proteger legalmente el salmón, del que dependen tanto el oso como la pesca.' },
+      { uso: 'forestal', delta: 5, razon: 'Deja el uso forestal apenas positivo. La temporada lo permite -999 a 1.138 grados-día sobre base cinco y cero meses secos-, pero la fuente nombra la tala de madera de alto valor en el centro y el sur con falta de reforestación, y señala que amenaza a las aves que anidan en bosque antiguo. Y el suelo pone su propia condición: un podzol con 53 por ciento de probabilidad es un perfil ya lavado, donde el horizonte orgánico de superficie es la única reserva de nutrientes y la corta a tala rasa lo expone.' },
+      { uso: 'huerta', delta: -20, razon: 'Sube apenas, a -20, y el motivo es que el sur de esta isla es lo más benigno del bosque boreal: media anual de +2,0 grados, mes más frío en -12,7, seis meses bajo cero y 1.138 grados-día sobre base cinco. Llueve entre 847 y 851 milímetros sin ningún mes por debajo de 25, así que a campo abierto el agua alcanza. El límite que queda es el norte de la misma isla, donde el suelo es pantanoso y la media baja a -1,4, y esta ficha cubre las dos cosas.' },
+      { uso: 'frutales', delta: -15, razon: 'Es la única pieza de este bioma donde el frutal de hoja caduca merece una mirada en vez de un no: el mes más frío del sur promedia -12,7 grados, contra los -32 a -37 de las taigas continentales de este mismo lote. Sigue en negativo porque el invierno excede lo que la fruticultura corriente tolera y porque la nieve y la niebla de esta isla no están cuantificadas en la fuente, pero la diferencia con el interior es de veinte grados y merece quedar dicha.' },
+    ],
+    fuentes: [
+      ONE_EARTH_716,
+      NASA_POWER,
+      SRTM,
+      WRB,
+      SOILGRIDS,
+      RESOLVE,
+    ],
+  },
+
+  // RU y MN · Transbaikalia y Khentii · confianza media
+  transbaikal_coniferas: {
+    id: 'transbaikal_coniferas',
+    nombre: 'Bosques de coníferas transbaikálicos',
+    emoji: '🏔️',
+    color: '#5E7A52',
+    resumen: 'El borde sur de la taiga, donde el bosque sólo ocupa las laderas frías: a 1.100 metros, con 340 milímetros de lluvia y siete meses secos, la ladera que mira al sol ya es estepa.',
+    vegetacion: 'La orientación de la ladera decide la vegetación más que la altura, y la fuente lo dice sin rodeos. Las laderas norte y oeste, más húmedas, llevan pino siberiano con abeto y picea siberianos. Las laderas sur y este, más secas, un piso inferior de alerce siberiano y abedul blanco. Y en el sur de la ecorregión el alerce y el abedul quedan sólo en las laderas frías de exposición norte, porque las caras del sur son demasiado secas para sostener bosque: ahí hay pradera o estepa de montaña y bolsones relictos de olmo siberiano. Por altura, pinos y abetos desde unos 1.200 metros, un cinturón subalpino de prados y árboles dispersos desde 1.500, y tundra arriba de 1.700. El sotobosque lleva Rhododendron dauricum, arándano europeo, aliso siberiano, pimpinela mayor, lirio de mayo y orquídea militar.',
+    fauna: 'El zarzalero del Baikal es endémico y la especie insignia, y vive en los claros del bosque, que es coherente con un bosque que no cierra. Almizclero siberiano, en situación vulnerable, que come líquenes de las coníferas; perro mapache, alce, wapití, lobo gris, oso pardo, lince euroasiático y marmota siberiana, en peligro. Las grullas de nuca blanca anidan en los humedales de tierras altas y la avutarda cría en las estepas. La rana arborícola japonesa llega acá al límite mismo de su área. En el Selenga, el esturión del Baikal, endémico, y el taimen siberiano.',
+    suelos: 'Acá está el hallazgo del lote y lo confirma el suelo: en el parche dáurico, SoilGrids devuelve Kastanozems con 40 por ciento de probabilidad y Chernozems con 15, que son suelos de estepa y no de taiga. En el parche principal, Cambisoles con 21, Luvisoles con 19 y Feozems con 9. Los dos puntos están a 1.179 y 1.040 metros, reciben 363 y 339 milímetros de lluvia -los más secos de todo el bioma boreal medido- y acumulan siete meses por debajo de 25 milímetros cada uno, con el 81 y el 89 por ciento del agua concentrada entre mayo y octubre. La temperatura media anual es de -1,2 y +0,2 grados y la temporada da 1.287 y 1.468 grados-día sobre base cinco, la más larga del bioma. Y hace falta un aviso sobre la superficie que publica la fuente, porque la diferencia no es un redondeo: declara 26.790 kilómetros cuadrados y el polígono mide 199.198, siete veces y media más. Cotejada contra el campo de área del propio dataset de RESOLVE, la medición coincide dentro del 0,2 por ciento, y lo mismo pasa en las otras ocho ecorregiones de este bioma, así que el número que no cierra es el publicado. Esta app resuelve la ecorregión por el polígono, de modo que la superficie y el nivel de protección que la fuente declara para esta entrada no describen lo que el polígono contiene.',
+    saberes: [],
+    especies: [
+      'Zarzalero del Baikal (Locustella davidi)',
+      'Rododendro dahuriano (Rhododendron dauricum)',
+      'Perro mapache (Nyctereutes procyonoides)',
+      'Almizclero siberiano (Moschus moschiferus)',
+      'Pino, abeto y picea siberianos, en las laderas norte y oeste',
+      'Alerce siberiano y abedul blanco, en las laderas sur y este',
+      'Olmo siberiano, en bolsones relictos',
+    ],
+    cultivos: ['papa', 'cebada', 'avena', 'centeno', 'alforfon', 'colza', 'trebol_blanco', 'raigras'],
+    aptitud: [
+      { uso: 'reserva', delta: 20, razon: 'Es el +20 y no más, y es la única ficha de este lote donde la fuente declara un nivel de protección alto: 9 sobre 10, contra el 1 o 2 del resto del bioma, con el objetivo de conservación más bajo, 41 por ciento. Más de la mitad de la porción mongola está cubierta por Khan Khentii, Gorkhi-Terelj y Onon-Balj, y el monte Burkhan Khaldun con su paisaje sagrado es Patrimonio Mundial. Conviene leer esas cifras con la salvedad de la superficie: vienen de la misma entrada cuya área está siete veces y media por debajo del polígono.' },
+      { uso: 'forestal', delta: -5, razon: 'Da vuelta el +15 del bioma a un -5, y no por crecimiento -la temporada acá es la más larga del bioma, 1.287 a 1.468 grados-día- sino por lo que el fuego y la frontera ya hicieron. La fuente dice que en el sureste es difícil encontrar bosques que no hayan ardido en más de veinticinco años, y que la tala ilegal es generalizada por la cercanía a China y la demanda de madera. A eso se suma que el bosque que queda está en las laderas de exposición norte: cortar ahí es cortar la única cara donde el bosque se sostiene.' },
+      { uso: 'pasturas', delta: 10, razon: 'Es la única ficha de este bioma que mueve el pastoreo hacia arriba, y lo justifica el suelo antes que la fuente: Kastanozems con 40 por ciento de probabilidad y Chernozems con 15 en el parche dáurico son suelos de pastizal templado. La fuente dice que las caras del sur son demasiado secas para sostener bosque y que en su lugar hay pradera o estepa de montaña. Ahí el pastoreo es el uso del lugar; en las laderas norte, donde está el bosque, es lo contrario. La misma ecorregión pide dos manejos distintos según hacia dónde mire la ladera, y esa es la decisión que hay que tomar en el terreno y no en el promedio.' },
+      { uso: 'huerta', delta: -15, razon: 'Sube a -15, diez puntos sobre el -25 del bioma y todavía en negativo. Es el extremo cálido del bosque boreal: 1.468 grados-día sobre base cinco, cinco meses con media bajo cero en vez de siete u ocho, mes más cálido en 19,5 grados y media anual apenas sobre cero. Pero el que manda acá es el agua y no el frío: 339 milímetros al año y siete meses por debajo de 25 milímetros, con casi el noventa por ciento concentrado entre mayo y octubre. Es la única pieza de este bioma donde una huerta a campo necesita riego de verdad, y a 1.100 metros la fuente de ese riego es lo primero que hay que resolver.' },
+    ],
+    fuentes: [
+      ONE_EARTH_718,
+      NASA_POWER,
+      SRTM,
+      WRB,
+      SOILGRIDS,
+      RESOLVE,
+    ],
+  },
+
+  // RU · montes Urales · confianza media
+  urales_bosque_montano: {
+    id: 'urales_bosque_montano',
+    nombre: 'Bosque montano y taiga de los Urales',
+    emoji: '⛰️',
+    color: '#547A62',
+    resumen: 'Dos mil kilómetros de cordillera norte-sur, la única del mundo que separa dos continentes, con trescientos años de tala y minería encima y un límite arbóreo que ya subió.',
+    vegetacion: 'Coníferas -abeto siberiano, pino siberiano, pino silvestre, picea siberiana, picea noruega, alerce siberiano- mezcladas con abedules plateado y pubescente. La fuente no dice cuál domina. En el norte polar el bosque se ralea y aparecen pantanos, líquenes, abedul enano y bayas. En el sur está la mayor diversidad, con las coníferas acompañadas de roble inglés, arce noruego, tilo de hoja pequeña y olmo, que son árboles de bosque templado europeo y marcan el otro extremo del gradiente. Y hay un cambio ya medido por la fuente: el calentamiento del último siglo desplazó el límite arbóreo notablemente hacia arriba, reduciendo el hábitat de pastizal alpino, que es donde viven las dos plantas endémicas de las que comen los dos escarabajos endémicos.',
+    fauna: 'La marta cibelina es la especie insignia y su historia es de recuperación: la caza intensiva por su piel la diezmó y las restricciones de cosecha permitieron que volviera a crecer. En los Urales se cruza con la marta de pino y a las crías de ese híbrido se las llama kidus. Oso pardo, alce, urogallo, corzo, armiño y una subespecie endémica de pika norteña. El endemismo es bajo y la fuente explica por qué: las montañas son bajas y accesibles, así que nunca aislaron gran cosa.',
+    suelos: 'Podzoles con 30 y 37 por ciento de probabilidad en el norte y el centro, y Albeluvisoles con 31 en el sur: el perfil lavado y ácido de la conífera arriba, y abajo el suelo con lengüetas de blanqueo que corresponde al bosque mixto del gradiente sur. La fuente no habla de suelos ni de permafrost, y tampoco da una sola cifra de temperatura o de lluvia: dice que el clima es continental con extremos y que lo es cada vez más de norte a sur y de oeste a este. Medido, el gradiente va de -2,8 grados de media anual en el norte a +0,6 en el sur, con 914, 1.023 y 771 milímetros de lluvia y cero meses secos en los tres puntos, que es lo más húmedo de este bioma después de Kamchatka: el Atlántico todavía llega hasta acá y la amplitud térmica, de 33,3 a 34,9 grados, lo confirma. La temporada va de 760 a 1.247 grados-día sobre base cinco. El punto más alto declarado es el monte Narodnaya con 1.895 metros; la altura del punto norte no se pudo medir porque el modelo de elevación de esta app no llega arriba de los 60 grados de latitud.',
+    saberes: [],
+    especies: [
+      'Marta cibelina (Martes zibellina)',
+      'Escarabajo endémico de los Urales (Chrysolina septentrion)',
+      'Escarabajo endémico de los Urales (Chrysolina subcostata)',
+      'Lagotis de los Urales (Lagotis uralensis)',
+      'Anémona de los Urales (Anemonastrum biarmiensis)',
+      'Abeto, pino, picea y alerce siberianos',
+      'Picea noruega y abedules plateado y pubescente',
+      'Roble inglés, arce noruego, tilo de hoja pequeña y olmo, en el sur',
+    ],
+    cultivos: ['papa', 'cebada', 'avena', 'centeno', 'lino', 'colza', 'trebol_blanco', 'arandano', 'manzano'],
+    aptitud: [
+      { uso: 'reserva', delta: 20, razon: 'Es el +20 y no el techo, porque la fuente pone acá el segundo nivel de protección más alto del bioma, 3 sobre 10, con el objetivo de conservación más bajo después del transbaikálico, 67 por ciento, y porque ella misma dice que el endemismo es bajo. Hay con qué: el sitio de Patrimonio Mundial de los Bosques Vírgenes de Komi, en el norte, es uno de los bosques boreales más extensos que quedan en Europa, y la Reserva de la Biosfera del Ural bashkir protege fauna junto con la apicultura tradicional. Lo que sí es severo y la fuente nombra es la contaminación del aire y del agua por la metalurgia del extremo sur.' },
+      { uso: 'forestal', delta: 10, razon: 'Deja el uso forestal positivo, que es lo que la temporada permite -760 a 1.247 grados-día sobre base cinco, cero meses secos y 771 a 1.023 milímetros-, pero con la condición que la fuente pone como primera acción prioritaria: adaptar el manejo para conservar la composición natural de especies. No es una recomendación abstracta. Acá se tala industrialmente hace trescientos años, la tala intensiva de coníferas oscuras ya cambió la composición del bosque, y la picea y el abeto siberianos cayeron fuerte. Un plan de corta que no mire la composición repite lo que hicieron tres siglos.' },
+      { uso: 'huerta', delta: -20, razon: 'Sube apenas, a -20, por el extremo sur del gradiente: media anual de +0,6 grados, cinco meses bajo cero y 1.247 grados-día sobre base cinco. El agua no es problema en ningún punto -cero meses por debajo de 25 milímetros en los tres-, y el suelo del sur es un albeluvisol, que con encalado y materia orgánica responde. Queda en negativo porque la misma ficha cubre el norte polar, donde la media es -2,8 y el bosque ya se ralea, y porque el suelo dominante en dos de los tres puntos es un podzol ácido y lavado.' },
+      { uso: 'frutales', delta: -15, razon: 'El extremo sur de esta cordillera es el único lugar de este bioma donde crecen de forma natural árboles de bosque templado europeo -roble inglés, arce noruego, tilo, olmo-, y eso dice más sobre el invierno que cualquier promedio: el mes más frío del punto sur promedia -16,2 grados contra los -32 a -37 de las taigas siberianas de este mismo lote. Sigue negativo porque el invierno excede lo que la fruticultura de hoja caduca corriente tolera, y porque los 1.895 metros de la cordillera significan que la misma ecorregión tiene pisos donde esto no aplica en absoluto.' },
+    ],
+    fuentes: [
+      ONE_EARTH_719,
+      NASA_POWER,
+      SRTM,
+      WRB,
+      SOILGRIDS,
+      RESOLVE,
+    ],
+  },
+
+  // RU · llanura del Ob · confianza media
+  taiga_siberiana_occidental: {
+    id: 'taiga_siberiana_occidental',
+    nombre: 'Taiga de Siberia occidental',
+    emoji: '🪵',
+    color: '#46684E',
+    resumen: 'La llanura entre los Urales y el Yeniséi, con las turberas más extensas del mundo: Histosoles con 88 por ciento de probabilidad, el suelo más inequívoco que este catálogo midió en ninguna parte.',
+    vegetacion: 'No hay una especie que domine el dosel y la fuente no la nombra: la composición cambia según el microrrelieve de la turbera. A lo largo de los cursos de agua, donde el suelo drena más, hay alerce siberiano y picea siberiana; donde el agua se estanca, pino siberiano. Sobre las mesetas de turba crecen arbustos -té de Labrador de pantano, abedul enano, romero de turbera, arándano, arándano rojo, camarina-, líquenes de los géneros Cladonia, Cetraria y Ochrolechia y musgos de Sphagnum, Dicranum y Polytrichum. En las hondonadas y turberas bajas, arándano rojo, algodoneras, cárices, trébol de agua y comaruela. Las frondosas están en gran parte ausentes salvo en los terrenos algo más altos del sur. La fuente dice que la diversidad vegetal es relativamente baja y, en el mismo párrafo, que hay más de mil quinientas especies de líquenes.',
+    fauna: 'La ardilla voladora siberiana es la especie insignia. Oso pardo, lobo gris, lince euroasiático, reno, glotón, nutria, marta cibelina, turón estepario, tejón asiático, comadreja siberiana, musaraña de tundra, ardilla roja y ratón listado. Entre las aves, la grulla siberiana y el escribano aureolado están en peligro crítico y la malvasía cabeciblanca en peligro; los humedales del bajo Dvuobje son el sitio de las grullas. Hay además águila moteada, barnacla cuelliroja, zampullín cuellirrojo y escribano rústico.',
+    suelos: 'Histosoles -turba- con 74 por ciento de probabilidad en el Ob medio y 88 en el noreste. Esos 88 son la probabilidad más alta que SoilGrids devolvió para cualquier clase en todo este lote de veintisiete puntos, y vale la pena decir qué confirman: la fuente afirma que acá están las turberas más extensas del mundo pero no publica ni una cifra de superficie ni de carbono, y la medición de suelo por punto la respalda sin necesidad de esa cifra. Los otros dos puntos dan Albeluvisoles con 23 y 26 por ciento, que es el suelo del borde más drenado. Una turbera no es un suelo con mucha materia orgánica: es un depósito de carbono acumulado durante milenios que se oxida cuando se drena, y la fuente la describe como fuente global de metano atmosférico y sumidero de dióxido de carbono a la vez. Los cuatro puntos dan de 649 a 795 milímetros de lluvia, media anual de -0,6 a -4,9 grados y 847 a 1.246 grados-día sobre base cinco. Tres de las cuatro alturas no se pudieron medir porque el modelo de elevación de esta app no llega arriba de los 60 grados, aunque acá eso importa menos que en otras: la fuente la describe como una llanura extensa. Queda una cosa que la fuente cuenta y que explica el paisaje: los incendios catastróficos de 1915 destruyeron áreas de bosque de coníferas y el bosque se recuperó sólo a lo largo de los cursos de agua, porque el resto estaba demasiado húmedo.',
+    saberes: [],
+    especies: [
+      'Lince euroasiático (Lynx lynx)',
+      'Líquenes de los géneros Cladonia, Cetraria y Ochrolechia',
+      'Musgos de los géneros Sphagnum, Dicranum y Polytrichum',
+      'Alerce y picea siberianos, junto a los cursos de agua',
+      'Pino siberiano, donde el agua se estanca',
+      'Té de Labrador de pantano, abedul enano y romero de turbera',
+    ],
+    cultivos: ['papa', 'cebada', 'avena', 'centeno', 'alforfon', 'colza', 'trebol_blanco', 'arandano'],
+    aptitud: [
+      { uso: 'reserva', delta: 30, razon: 'Mantiene el +30, que es el techo del catálogo, y lo sostiene el suelo antes que la fuente: Histosoles con 74 y 88 por ciento de probabilidad en dos de los cuatro puntos. Acá están las turberas más extensas del mundo, que son a la vez fuente global de metano y sumidero de dióxido de carbono, y la fuente pone el nivel de protección en 1 sobre 10 con un objetivo del 82 por ciento y siete reservas estrictas de conectividad baja. Lo que mantuvo esto intacto no fue la conservación sino la inaccesibilidad: la densidad de población baja, el estado anegado y la temporada corta. Y eso se está yendo, porque cerca del 70 por ciento de la extracción rusa de petróleo y gas ocurre en Siberia occidental.' },
+      { uso: 'forestal', delta: -20, razon: 'Da vuelta el +15 del bioma a un -20, el número más bajo que este lote le pone al forestal. El motivo no es el crecimiento: con 847 a 1.246 grados-día la temporada es de las mejores del bioma. Es el suelo. Sobre un Histosol con 88 por ciento de probabilidad, la vía de saca y el drenaje que un aprovechamiento necesita oxidan un depósito de carbono de milenios y hunden la superficie del terreno, y eso sigue ocurriendo años después de que la maquinaria se fue. La fuente lo dice sin querer cuando cuenta lo de 1915: después de aquellos incendios, el bosque volvió sólo a lo largo de los cursos de agua porque el resto estaba demasiado húmedo. Donde el bosque no vuelve solo, la corta no es una cosecha.' },
+      { uso: 'huerta', delta: -35, razon: 'Baja a -35 por el anegamiento y no por el frío, que es lo que distingue a esta pieza de las otras ocho: la temporada da 847 a 1.246 grados-día y en el suroeste la media anual es de apenas -0,6 grados, pero el suelo dominante es turba saturada y la fuente dice que el estado anegado limita la presencia humana. Drenar para cultivar es exactamente la operación que no corresponde hacer acá. Lo que queda son los bordes más drenados, los mismos donde el suelo es albeluvisol y donde el bosque volvió después de 1915.' },
+      { uso: 'pasturas', delta: -30, razon: 'Mismo motivo que el forestal y con la misma gravedad: una pastura sobre turbera necesita drenaje para que el animal no se hunda y para que la gramínea prospere, y ese drenaje es la oxidación del depósito. El pisoteo agrega lo suyo, porque compacta el único horizonte que retiene el agua y acelera la pérdida. Si hay forraje acá es en las hondonadas y las turberas bajas, que es donde están las algodoneras y los cárices, o sea el lugar donde cargar es peor.' },
+    ],
+    fuentes: [
+      ONE_EARTH_720,
+      NASA_POWER,
+      SRTM,
+      WRB,
+      SOILGRIDS,
+      RESOLVE,
+    ],
+  },
+
   // RU CN · ECO_ID 741 · bioma 9 · confianza alta
   amur_estepa_pradera: {
     id: 'amur_estepa_pradera',

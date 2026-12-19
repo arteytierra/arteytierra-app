@@ -26,6 +26,20 @@
  */
 
 export const ECO_ID_PALEARTICO_ASIA: Record<number, string> = {
+  // Bioma 6 (boreal / taiga): las nueve palearticas, 19/12/2026.
+  // El 719 son los Urales, que son el limite entre Europa y Asia; vive en
+  // esta tabla porque el resto del lote es asiatico y la bioregion PA8 que
+  // la fuente le asigna cruza los dos continentes.
+  710: 'taiga_siberiana_oriental',     // East Siberian taiga
+  712: 'kamchatka_taiga_coniferas',    // Kamchatka taiga
+  713: 'kamchatka_kuriles_praderas',   // Kamchatka-Kurile meadows
+  714: 'taiga_siberiana_nororiental',  // Northeast Siberian taiga
+  715: 'ojotsk_manchuria_taiga',       // Okhotsk-Manchurian taiga
+  716: 'sajalin_taiga',                // Sakhalin Island taiga
+  718: 'transbaikal_coniferas',        // Trans-Baikal conifer forests
+  719: 'urales_bosque_montano',        // Urals montane forest and taiga
+  720: 'taiga_siberiana_occidental',   // West Siberian taiga
+
   741: 'amur_estepa_pradera',            // Amur meadow steppe
   742: 'bohai_pradera_salina',           // Bohai Sea saline meadow
   743: 'nenjiang_pastizal',              // Nenjiang River grassland
