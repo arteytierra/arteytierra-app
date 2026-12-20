@@ -115,6 +115,51 @@ ahí lo declaran. **Queda como pendiente de la app**: para latitudes altas harí
 falta otra fuente de elevación (ASTER GDEM llega a 83° N, Copernicus DEM a 90°),
 y hoy `/mapa` no tiene nada que ofrecer arriba de los 60°.
 
+> **CORRECCIÓN del 20/12/2026 — este hallazgo estaba mal, y el error era de
+> método.** La app sí tiene elevación arriba de los 60°: `/api/elevacion` dejó
+> de usar SRTM cuando se escribió `lib/elevacion/`, y hoy lee Copernicus GLO-30
+> de los COGs de AWS, que cubre hasta los 90°. SRTM quedó como **tercer**
+> respaldo, detrás de Open-Meteo. Los nueve `null` no venían de la app: venían
+> de este relevamiento, que consulta `api.opentopodata.org/v1/srtm30m` directo
+> desde un script, y ése sí tiene el borde en 60° N.
+>
+> Medidos de nuevo por el camino real de la app, **los diez puntos de estas
+> cuatro ecorregiones que están arriba de 60° devuelven cota, los diez por
+> GLO-30**, mientras SRTM devuelve `null` en los diez:
+>
+> | punto | lat | GLO-30 | SRTM |
+> |---|---|---|---|
+> | 710 centro | 60,127 | 391 m | null |
+> | 710 Vilyuy / Mirny | 63,5 | 225 m | null |
+> | 710 Tunguska oeste | 64,0 | 524 m | null |
+> | 710 Lena / Yakutsk | 62,0 | 99 m | null |
+> | 714 centro | 64,366 | 720 m | null |
+> | 714 Indigirka | 65,5 | **1.950 m** | null |
+> | 714 norte | 67,0 | 86 m | null |
+> | 719 norte | 62,5 | 398 m | null |
+> | 720 centro, Ob medio | 61,004 | 63 m | null |
+> | 720 noreste | 63,5 | 68 m | null |
+>
+> **La lección es sobre el relevamiento, no sobre la app: un script de
+> relevamiento que no consulta lo mismo que la app no puede concluir nada sobre
+> la app.** Los scripts de `_research/` pegan a los servicios directo, que es lo
+> correcto para medir una ecorregión, pero convierte cualquier límite del
+> servicio en una afirmación falsa sobre el producto si no se verifica.
+>
+> La verificación, además, destapó un bug real en `glo30.ts`, ya arreglado: un
+> punto que caía exactamente en el borde sur u oeste del tile de 1°×1° volvía
+> sin cota, porque daba el índice de píxel `H` o `W`, que no existen. No era un
+> problema de latitud —pasa en todo grado entero— y `grilla.ts` no lo tenía
+> porque acota el píxel antes de leer. Y un segundo bug: cuando GLO-30 dejaba un
+> hueco y Open-Meteo lo llenaba, el lote salía declarado `glo30`, o sea 30 m
+> sobre una cota de GLO-90 a 90 m.
+>
+> **Las cuatro fichas siguen diciendo lo que este hallazgo decía**, y eso es
+> texto impreso en `/mapa` y en el informe. Corregirlas implica además remedir
+> con GLO-30 los puntos que sí tenían altura, para no citar dos fuentes
+> distintas en la misma ficha: es un cambio de números publicados y lo decide
+> Jonatan.
+
 **El centroide del 712 cae a 3.250 m, adentro del complejo volcánico
 Klyuchevskaya.** Devuelve 1.894 mm y 271 grados-día, que son los datos de una
 cumbre y no de un bosque de coníferas. La ficha nombra el punto representativo
@@ -202,7 +247,10 @@ forestal igual queda en −5, por el fuego y la tala ilegal de frontera.
 
 ## Pendientes que abre este lote
 
-- **Elevación arriba de 60° N**: la app no tiene fuente. Es el pendiente más
+- **Elevación arriba de 60° N**: ~~la app no tiene fuente~~ **resuelto el
+  20/12/2026: la tenía desde siempre y el relevamiento midió mal** (ver la
+  corrección más arriba). Lo que queda abierto es el texto de las cuatro fichas.
+  Era el pendiente más
   concreto y afecta a todo el bioma boreal, no sólo a estas fichas.
 - **Dos cifras de superficie de One Earth quedan sin explicar**: el +4,7 % del
   710 y el +4,5 % del 714. Las dos son las que tienen hoyos de escala de país

@@ -32,6 +32,32 @@ export function validaCota(v: number, noData: number | null): number | null {
 
 interface Pt { lat: number; lng: number; idx: number }
 
+/**
+ * Acota un índice de píxel al rango que la imagen realmente tiene.
+ *
+ * No es cosmético. Cada COG cubre 1°×1° y los índices van de 0 a W-1 / H-1, así
+ * que un punto que cae EXACTAMENTE sobre el borde sur u oeste del tile da
+ * `py = H` o `px = W`: la fila y la columna que no existen. Sin acotar, eso se
+ * descartaba como «fuera del tile» y el punto volvía sin cota, aunque estuviera
+ * justo adentro y el dato estuviera ahí.
+ *
+ * Verificado el 20/12/2026 contra el bucket: el punto (62, 125) —la esquina SO
+ * exacta del tile N62/E125, en la taiga siberiana oriental— devolvió `null`
+ * cinco veces de cinco, mientras (62,001, 125,001) devolvía 204 m, el centro
+ * del tile 258 m y (61,999, 124,999) —ya en el tile de abajo— 215 m. La cota
+ * existía en los cuatro casos; la perdía el borde.
+ *
+ * Pasa en todo grado entero de latitud o longitud, que es donde caen los puntos
+ * cargados a mano y los centroides redondeados, no sólo en latitudes altas.
+ *
+ * `grilla.ts` nunca tuvo esta falla: su `muestrear` acota con
+ * `Math.min(hh - 2, …)` antes de leer la banda. Es el mismo criterio escrito en
+ * dos archivos, bien en uno y mal en el otro.
+ */
+function acotaPx(v: number, largo: number): number {
+  return Math.max(0, Math.min(largo - 1, v));
+}
+
 async function leerTile(url: string, pts: Pt[], out: Array<number | null>): Promise<void> {
   const tiff  = await fromUrl(url);
   const image = await tiff.getImage();
@@ -45,7 +71,7 @@ async function leerTile(url: string, pts: Pt[], out: Array<number | null>): Prom
   // Ventana que envuelve todos los puntos de este tile
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const p of pts) {
-    const x = toPx(p.lng), y = toPy(p.lat);
+    const x = acotaPx(toPx(p.lng), W), y = acotaPx(toPy(p.lat), H);
     x0 = Math.min(x0, x); x1 = Math.max(x1, x);
     y0 = Math.min(y0, y); y1 = Math.max(y1, y);
   }
@@ -58,13 +84,15 @@ async function leerTile(url: string, pts: Pt[], out: Array<number | null>): Prom
     const rasters = await image.readRasters({ window: [x0, y0, x1, y1] });
     const band = (rasters as unknown as ArrayLike<number>[])[0]!;
     for (const p of pts) {
-      const x = Math.round(toPx(p.lng)) - x0, y = Math.round(toPy(p.lat)) - y0;
+      const x = Math.round(acotaPx(toPx(p.lng), W)) - x0;
+      const y = Math.round(acotaPx(toPy(p.lat), H)) - y0;
       out[p.idx] = (x < 0 || y < 0 || x >= ww || y >= hh) ? null : validaCota(band[y * ww + x]!, noData);
     }
   } else {
     // Puntos muy dispersos: una ventana de 1px por punto
     for (const p of pts) {
-      const px = Math.round(toPx(p.lng)), py = Math.round(toPy(p.lat));
+      const px = Math.round(acotaPx(toPx(p.lng), W));
+      const py = Math.round(acotaPx(toPy(p.lat), H));
       if (px < 0 || py < 0 || px >= W || py >= H) { out[p.idx] = null; continue; }
       const rasters = await image.readRasters({ window: [px, py, px + 1, py + 1] });
       const band = (rasters as unknown as ArrayLike<number>[])[0]!;

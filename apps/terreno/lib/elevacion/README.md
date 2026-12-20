@@ -26,7 +26,22 @@ index.ts ──▶ router.ts ──▶ proveedor nacional (si aplica)
 | `tipos.ts` | Tipos compartidos de la capa de proveedores. |
 | `grilla.ts` | Grilla densa GLO-30 leída server-side de los COGs de Copernicus. |
 | `glo30.ts` | Proveedor Copernicus GLO-30 (DEM global 30 m) directo de los COGs. |
+| `openmeteo.ts` | Respaldo Copernicus GLO-90 (90 m) vía Open-Meteo. |
 | `srtm.ts` | Respaldo SRTM 30 m vía OpenTopoData (lo que usaba `/api/elevacion`). |
+
+## Hasta dónde llega cada una
+
+De las tres fuentes globales, **la única con borde geográfico es SRTM**: cubre de
+60° N a 56° S porque hasta ahí voló el transbordador. GLO-30 y GLO-90 llegan a
+los 90°. Por eso SRTM es el **último** respaldo y no la fuente: un predio en
+Alaska, el norte de Escandinavia o Siberia obtiene cota por GLO-30.
+
+Está escrito acá porque ya se concluyó lo contrario una vez: un relevamiento de
+`_research/` que consultaba OpenTopoData directo midió nueve puntos sin altura
+arriba de 60° N y de ahí se dedujo que la app no tenía fuente para esas
+latitudes. **Un script que no consulta lo mismo que la app no puede concluir
+nada sobre la app.** Verificado el 20/12/2026 leyendo el píxel: 66,5° N → 1.726
+m, 69,65° N → 6 m, 78,22° N (Svalbard) → 20 m, con SRTM en `null` en los tres.
 | `atribucion.ts` | Crédito legal por fuente. **Copernicus exige atribución** — no quitar. |
 
 ## Proveedores nacionales (`proveedores/`)
