@@ -90,7 +90,7 @@ describe('toda ficha sin cultivos declara por qué', () => {
    * ponerle `cultivos` en el catálogo, y entonces la de abajo —la que exige que
    * las curadas tengan lista y no declaración— empieza a cuidarla.
    */
-  it('las que esperan la lista son exactamente las cincuenta y seis declaradas', () => {
+  it('las que esperan la lista son exactamente las sesenta y seis declaradas', () => {
     const porCurar = Object.entries(SIN_CULTIVOS)
       .filter(([, d]) => d.motivo === 'sin_curar')
       .map(([id]) => id)
@@ -103,6 +103,7 @@ describe('toda ficha sin cultivos declara por qué', () => {
       'borneo_montano',
       'borneo_tierras_bajas',
       'bushveld_central',
+      'cabo_verde_bosque_seco',
       'cardamomo_camboya',
       'chin_arakan_montano',
       'chota_nagpur_seco',
@@ -112,6 +113,7 @@ describe('toda ficha sin cultivos declara por qué', () => {
       'decan_este_siempreverde_seco',
       'desierto_thar',
       'desierto_valle_indo',
+      'fiji_bosque_seco',
       'hainan_monzonico',
       'himalaya_este_latifoliado',
       'himalaya_este_subalpino',
@@ -127,9 +129,11 @@ describe('toda ficha sin cultivos declara por qué', () => {
       'khorat_norte_deciduo',
       'kinabalu_alpino',
       'luang_prabang_montano',
+      'madagascar_bosque_seco_caducifolio',
       'malasia_peninsular_montano',
       'malasia_peninsular_selvas',
       'maldivas_laquedivas_chagos',
+      'marianas_bosque_seco',
       'meghalaya_subtropical',
       'mentawai_selvas',
       'mizoram_manipur_kachin',
@@ -137,10 +141,13 @@ describe('toda ficha sin cultivos declara por qué', () => {
       'nansei_islas',
       'narmada_seco',
       'nicobar_selvas',
+      'nueva_caledonia_bosque_seco',
       'odisha_semisiempreverde',
       'palawan_selvas',
       'pinar_noreste_india_myanmar',
+      'sondas_menores_caducifolio',
       'sulu_selvas',
+      'sumba_caducifolio',
       'sundaland_kerangas',
       'sur_china_vietnam_subtropical',
       'tailandia_laos_deciduo',
@@ -148,10 +155,13 @@ describe('toda ficha sin cultivos declara por qué', () => {
       'taiwan_sur_monzonico',
       'tenasserim_tailandia_sur',
       'terai_duar',
+      'timor_wetar_caducifolio',
       'triangulo_norte_subtropical',
       'triangulo_norte_templado',
       'vietnam_norte_bajo',
       'vietnam_sur_seco',
+      'yap_bosque_seco',
+      'zambeziano_bosque_seco_siempreverde',
     ]);
   });
 
@@ -194,7 +204,10 @@ describe('toda ficha sin cultivos declara por qué', () => {
     expect(cuenta['no_corresponde']).toBeGreaterThanOrEqual(20);
     expect(cuenta['otro_uso']).toBe(4);          // Pilbara, mulga, la
                                                  // sabana xérica del Kalahari
-    expect(cuenta['sin_curar']).toBe(56);        // 55 de cobertura de Indomalaya + el bushveld
+    expect(cuenta['sin_curar']).toBe(66);        // 55 de cobertura de Indomalaya,
+                                                 // el bushveld y las diez del
+                                                 // bioma 2, donde sí se
+                                                 // cultiva y falta saber qué
     expect(Object.keys(cuenta).sort()).toEqual(['no_corresponde', 'otro_uso', 'sin_curar']);
   });
 

@@ -112,7 +112,7 @@ describe('las dos últimas fichas del bioma 9 con fuente cerrada', () => {
     expect(razon(SUDD, 'reserva')).toContain('Jonglei');
   });
 
-  it('el techo de reserva sigue siendo 30 y ocho fichas africanas lo comparten', () => {
+  it('el techo de reserva sigue siendo 30 y diez fichas africanas lo comparten', () => {
     const todas = [
       ...Object.values(BIOMAS_REGIONALES_AFRICA),
       ...Object.values(BIOMAS_GLOBALES),
@@ -122,9 +122,11 @@ describe('las dos últimas fichas del bioma 9 con fuente cerrada', () => {
     expect(Math.max(...reservas)).toBe(30);
     const enElTecho = Object.values(BIOMAS_REGIONALES_AFRICA)
       .filter(f => delta(f, 'reserva') === 30).map(f => f.id).sort();
-    // Eran una el 18/12/2026 a la mañana, tres a la tarde y ocho al cerrar el
-    // bioma 14: el bloque de las cuatro salinas sumó Etosha y el Makgadikgadi,
-    // y los cinco manglares africanos entraron después. Los manglares llegan al
+    // Eran una el 18/12/2026 a la mañana, tres a la tarde, ocho al cerrar el
+    // bioma 14 y diez al cerrar el bioma 2 el 19/12/2026: el bloque de las
+    // cuatro salinas sumó Etosha y el Makgadikgadi, los cinco manglares
+    // africanos entraron después, y el oeste seco de Madagascar y el bosque
+    // siempreverde zambeziano llegaron con el bosque seco tropical. Los manglares llegan al
     // techo de una forma distinta de las tres primeras y por eso vale
     // distinguirlo: las tres subieron desde el +20 del bioma 9, mientras que el
     // bioma 14 ya vale +30, así que los cinco no subieron nada, nacieron en el
@@ -133,10 +135,15 @@ describe('las dos últimas fichas del bioma 9 con fuente cerrada', () => {
     // 1 sobre 10 y perdió el 21 % de su manglar, y no puede decirlo con un
     // número más alto porque no hay número más alto. Lo dice en la razón, que
     // es el texto que llega a la pantalla. Subir el techo desde una ficha
-    // cambiaría la escala de todo el catálogo, porque los deltas se suman en
-    // componerAptitud, y esa es una decisión de Jonatan y no de un lote.
+    // cambiaría la escala de todo el catálogo, y esa es una decisión de
+    // Jonatan y no de un lote. (Dos correcciones a lo que decía acá antes: el
+    // delta regional no se suma al del bioma, lo PISA, así que una ficha en 30
+    // imprime 30 y no 30 más lo que traiga el bioma; y «no subieron nada,
+    // nacieron en el techo» vale igual con esa semántica, porque el bioma 14 y
+    // la ficha declaran los dos el mismo número.)
     expect(enElTecho).toEqual([
       'etosha_halofitas',
+      'madagascar_bosque_seco_caducifolio',
       'makgadikgadi_halofitas',
       'manglares_africa_austral',
       'manglares_africa_central',
@@ -144,6 +151,7 @@ describe('las dos últimas fichas del bioma 9 con fuente cerrada', () => {
       'manglares_guineanos',
       'manglares_madagascar',
       'zambezian_sabana_inundable_costera',
+      'zambeziano_bosque_seco_siempreverde',
     ]);
   });
 

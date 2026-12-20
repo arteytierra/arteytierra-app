@@ -59,12 +59,12 @@ describe('las dos fichas existen y su ECO_ID deja de caer al bioma global', () =
     expect(fichaDeEcorregion(42)).toBe(MIOMBO_SECO);
   });
 
-  it('Australasia pasó de dos fichas a tres, y África ya va por veintidos', () => {
-    expect(Object.keys(BIOMAS_REGIONALES_AUSTRALASIA)).toHaveLength(3);
+  it('Australasia pasó de dos fichas a diez, y África ya va por veinticinco', () => {
+    expect(Object.keys(BIOMAS_REGIONALES_AUSTRALASIA)).toHaveLength(10);
     // La tercera es el mopane y la cuarta el bushveld central, las dos
     // del 15/12/2026; la quinta es el bosque mixto zambeziano-Limpopo,
     // del 16/12/2026.
-    expect(Object.keys(BIOMAS_REGIONALES_AFRICA)).toHaveLength(22);
+    expect(Object.keys(BIOMAS_REGIONALES_AFRICA)).toHaveLength(25);
   });
 
   it('las dos declaran el id igual que su clave y no atribuyen saberes', () => {

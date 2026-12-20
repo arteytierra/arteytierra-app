@@ -201,13 +201,24 @@ describe('el texto de pantalla de las fichas va acentuado', () => {
     // latín montanus- y «campina» es el tipo de vegetación amazónica que
     // acompaña a la campinarana. Esas sólo se deciden leyendo la oración, y
     // ponerlas acá haría fallar al test por texto bien escrito.
+    //
+    // Y por el mismo motivo se descuentan los nombres propios antes de buscar.
+    // Un nombre propio es una cita y se escribe como se llama: el parque
+    // nacional de Timor Oriental es «Nino Konis Santana», por el comandante
+    // timorense, y ahí «Nino» no es «niño» que perdió la eñe. La lista de
+    // abajo es de palabras castellanas y no sabe mirar si lo que encontró es
+    // un nombre, así que la excepción va acá, declarada y con el porqué, y no
+    // sacando «nino» de la lista: «nino» por «niño» es real y ya apareció.
+    const NOMBRES_PROPIOS = [/Nino Konis Santana/g];
     const PELIGROSAS = ['ano', 'anos', 'dano', 'danos', 'tamano', 'tamanos',
       'rebano', 'rebanos', 'dueno', 'duenos', 'sueno', 'punado', 'nino',
       'ninos', 'diseno', 'lenosa', 'lenosas', 'ribereno'];
     const re = limitada(PELIGROSAS);
     const fallas: string[] = [];
     for (const [, f] of TODAS) {
-      for (const [campo, texto] of textosDe(f)) {
+      for (const [campo, crudo] of textosDe(f)) {
+        let texto = crudo;
+        for (const n of NOMBRES_PROPIOS) texto = texto.replace(n, '');
         const m = texto.match(re);
         if (m) fallas.push(`${f.id} · ${campo}: ${[...new Set(m)].join(', ')}`);
       }

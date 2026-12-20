@@ -77,6 +77,12 @@
  */
 
 export const ECO_ID_AFRICA: Record<number, string> = {
+  // Bioma 2 (bosque seco tropical), 19/12/2026: las tres afrotropicales del
+  // lote que cierra el bioma en el mundo. Cabo Verde es Macaronesia y vive en
+  // esta tabla porque RESOLVE la pone en el reino afrotropical.
+  31: 'cabo_verde_bosque_seco',                 // Cape Verde Islands dry forests
+  32: 'madagascar_bosque_seco_caducifolio',     // Madagascar dry deciduous forests
+  33: 'zambeziano_bosque_seco_siempreverde',    // Zambezian evergreen dry forests
   // El miombo húmedo — una sola formación partida en dos ecorregiones, las dos
   // de la bioregión AT11 y las dos del centro de endemismo zambeziano.
   39: 'miombo_humedo_zambeziano', // Central Zambezian wet miombo woodlands

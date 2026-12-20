@@ -53,7 +53,7 @@ describe('la ficha del miombo húmedo', () => {
     expect(fichaDeEcorregion(36)).toBe(MIOMBO);
   });
 
-  it('es la primera del bloque, y el bloque ya tiene veintidos', () => {
+  it('es la primera del bloque, y el bloque ya tiene veinticinco', () => {
     // El lote 2 agregó el miombo seco (ECO_ID 42), que llegó con el primario
     // que a esta ficha le faltaba: la regresión entre lluvia anual y rinde
     // herbáceo del miombo, que no es significativa y tiene pendiente negativa.
@@ -64,7 +64,7 @@ describe('la ficha del miombo húmedo', () => {
     // zambeziano-Limpopo (66), que es la ecorregión donde cae Nyimba:
     // esta ficha y la del miombo seco lo citan prestado y aquella lo cita
     // por derecho propio; sus tests, en fichaZambezianLimpopo.test.ts.
-    expect(Object.keys(BIOMAS_REGIONALES_AFRICA)).toHaveLength(22);
+    expect(Object.keys(BIOMAS_REGIONALES_AFRICA)).toHaveLength(25);
     expect(Object.keys(BIOMAS_REGIONALES_AFRICA)[0]).toBe(MIOMBO);
   });
 

@@ -1,7 +1,7 @@
 /**
  * Por qué estas ecorregiones no llevan lista de cultivos.
  *
- * Son las 88 fichas regionales que no declaran `cultivos`, y hasta el
+ * Son las 98 fichas regionales que no declaran `cultivos`, y hasta el
  * 22/11/2026 la ausencia tenía una sola lectura en todo el programa: «todavía
  * no está curada». De ahí salían dos afirmaciones falsas en lugares distintos.
  * El bloque «en esta ecorregión» ofrecía el catálogo por clase Köppen con el
@@ -39,7 +39,9 @@
  * `lib/especies.ts` todavía no los tiene —el ragi y el urad entre ellos—, está
  * en `_research/CULTIVOS_SIN_CURAR.md`.
  *
- * **Hoy hay cincuenta y cinco esperando**, todas de Indomalaya y de los dos
+ * **Hoy hay sesenta y cinco esperando**: cincuenta y cinco de Indomalaya y
+ * de los dos bloques de cobertura que la completaron, más las diez del lote
+ * que cerró el bioma 2 el 19/12/2026. Las primeras son de Indomalaya y de los dos
  * bloques de cobertura que la completaron. Quince entraron el 14/12/2026 con
  * Indochina —eran dieciséis, y `indochina_sureste_siempreverde_seco` se curó el
  * 15/12/2026— y cuarenta el 15/12/2026 con el resto del reino. Ahí está el otro
@@ -102,6 +104,19 @@ const COBERTURA_POR_CURAR: SinCultivos = {
   uso: null,
 };
 
+/** Repetido en las diez del lote que cerro el bioma 2 el 19/12/2026, que
+ *  comparten exactamente el argumento. Y acá la distinción entre `sin_curar` y
+ *  `no_corresponde` importa más que en otros lotes: en las diez hay
+ *  agricultura real y la fuente la nombra, en casi todas, entre las causas de
+ *  que el bosque ya no esté -roza y quema, caña de azúcar, arrozal, pastura
+ *  quemada-. La ausencia de lista acá no dice que no se cultive: dice que no se
+ *  relevó qué. */
+const BOSQUE_SECO_POR_CURAR: SinCultivos = {
+  motivo: 'sin_curar',
+  detalle: 'Esta ecorregión entró con el lote que cerró el bioma de bosque seco tropical, que relevó la descripción del territorio y la física por punto -lluvia, temperatura, altura y suelo- y no la estadística de superficie sembrada del polígono. Acá se cultiva: la propia fuente de la ecorregión nombra la agricultura entre las causas de la pérdida de bosque. Lo que falta es saber qué, y la lista que se ofrece mientras tanto sale del catálogo por clase climática, que es más gruesa y no distingue una ecorregión de su vecina, así que conviene contrastarla con lo que se siembre en la zona.',
+  uso: null,
+};
+
 export const SIN_CULTIVOS: Record<string, SinCultivos> = {
   // ─── Manglares (18) ─────────────────────────────────────────────────────────
   manglares_africa_central: MANGLAR,
@@ -120,6 +135,17 @@ export const SIN_CULTIVOS: Record<string, SinCultivos> = {
   manglares_godavari_krishna: MANGLAR,
   manglares_plataforma_sonda: MANGLAR,
   manglares_pacifico_suramericano: MANGLAR,
+  // ─── Bosque seco tropical, el lote que cerro el bioma 2 (10) ────────────────
+  cabo_verde_bosque_seco: BOSQUE_SECO_POR_CURAR,
+  madagascar_bosque_seco_caducifolio: BOSQUE_SECO_POR_CURAR,
+  zambeziano_bosque_seco_siempreverde: BOSQUE_SECO_POR_CURAR,
+  sondas_menores_caducifolio: BOSQUE_SECO_POR_CURAR,
+  nueva_caledonia_bosque_seco: BOSQUE_SECO_POR_CURAR,
+  sumba_caducifolio: BOSQUE_SECO_POR_CURAR,
+  timor_wetar_caducifolio: BOSQUE_SECO_POR_CURAR,
+  fiji_bosque_seco: BOSQUE_SECO_POR_CURAR,
+  marianas_bosque_seco: BOSQUE_SECO_POR_CURAR,
+  yap_bosque_seco: BOSQUE_SECO_POR_CURAR,
   golfo_persico_mangle: {
     motivo: 'no_corresponde',
     detalle: 'Es manglar de hara en parches finos y aislados, no un cinturón: cada uno depende de un aporte local de agua dulce o de un canal de marea concreto, así que cualquier obra que lo toque lo deja sin la entrada de la que vive. Lo que se produce acá es pesca.',

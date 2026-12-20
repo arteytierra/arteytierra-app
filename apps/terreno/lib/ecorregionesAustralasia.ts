@@ -69,4 +69,15 @@ export const ECO_ID_AUSTRALASIA: Record<number, string> = {
   // Tercera de Australasia, 18/12/2026: la que cierra el bioma 14 en el
   // mundo. El reino sigue siendo el peor cubierto con cobertura real.
   217: 'manglares_nueva_guinea',      // New Guinea mangroves
+  // Bioma 2 (bosque seco tropical), 19/12/2026: las siete del Indo-Pacífico
+  // que, con las tres afrotropicales, cierran el bioma en el mundo. Las tres
+  // de Oceanía viven en esta tabla porque no hay otra: las seis de Oceanía que
+  // ya tenían ficha están en las tablas de América y de Sudamérica, por país.
+  163: 'sondas_menores_caducifolio',  // Lesser Sundas deciduous forests
+  164: 'nueva_caledonia_bosque_seco', // New Caledonia dry forests
+  165: 'sumba_caducifolio',           // Sumba deciduous forests
+  166: 'timor_wetar_caducifolio',     // Timor and Wetar deciduous forests
+  635: 'fiji_bosque_seco',            // Fiji tropical dry forests
+  637: 'marianas_bosque_seco',        // Marianas tropical dry forests
+  638: 'yap_bosque_seco',             // Yap tropical dry forests
 };
