@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getCourse } from '@/lib/courses/data';
-import { cantidadDeDias, precioParaMostrar, rangoFechas } from '@/lib/courses/formato';
+import { aniosDelCalendario, cantidadDeDias, precioParaMostrar, rangoFechas } from '@/lib/courses/formato';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
 
@@ -22,13 +22,20 @@ const MTMC = getCourse('mi-tierra-mi-casa')!;
 const MTMC_PRECIO = MTMC.opciones[0] ? precioParaMostrar(MTMC.opciones[0], 'en') : '';
 
 /* La fecha del intensivo sale de `BIOARQ_FECHAS` y no se escribe: esta misma
-   tarjeta decía «Dec 5–8» a mano, tres líneas arriba del dato derivado. */
+   tarjeta decía «Dec 5–8» a mano, tres líneas arriba del dato derivado. Arriba
+   del intensivo había además un «Oct 10–17 · Bioconstruction Intensive» que
+   terminó en octubre de 2026 y seguía listado como próxima actividad. */
 const CALENDARIO = [
-  { fecha: 'Oct 10–17', titulo: 'Bioconstruction Intensive (3 or 8 days)', tipo: 'Intensive', color: 'bg-clay-700' },
   { fecha: BIOARQ_FECHAS, titulo: 'Bioarchitecture & Territory — Intensive', tipo: 'Intensive', color: 'bg-clay-700' },
   { fecha: 'TBC', titulo: 'Mushroom Cultivation — 3 modules', tipo: 'Workshop', color: 'bg-moss-700' },
   { fecha: 'Year-round', titulo: 'Living Immersion (weekly stays)', tipo: 'Immersion', color: 'bg-ink-800' },
 ];
+
+/* El año del encabezado sale de las actividades con fecha que el calendario
+   lista. Estaba tipeado —«2026 calendar»— y quedó un año atrás el día que el
+   intensivo se mudó a febrero de 2027. */
+const ANIO_CALENDARIO = aniosDelCalendario([BIOARQ.fechas]);
+const CALENDARIO_EYEBROW = ANIO_CALENDARIO ? `${ANIO_CALENDARIO} calendar` : 'Calendar';
 
 const DESTACADOS = [
   {
@@ -71,7 +78,7 @@ export default function CursosEnPage() {
         <section className="bg-bone-50 py-20 px-6">
           <div className="max-w-editorial mx-auto">
             <div className="mb-10">
-              <p className="text-xs font-sans font-bold uppercase tracking-widest text-clay-700 mb-4">2026 calendar</p>
+              <p className="text-xs font-sans font-bold uppercase tracking-widest text-clay-700 mb-4">{CALENDARIO_EYEBROW}</p>
               <h2 className="font-display text-4xl md:text-5xl text-ink-950">Upcoming <em>activities.</em></h2>
             </div>
             <div className="flex flex-col divide-y divide-bone-200">

@@ -15,6 +15,7 @@ import { COURSES, INTENSIVO_BIOARQ } from '@/lib/courses/data';
 import { COURSE_TRADUCCIONES } from '@/lib/courses/traducciones';
 import {
   PRECIOS_SIN_IMPORTE,
+  aniosDelCalendario,
   cantidadDeDias,
   diaDeLaSemana,
   fechaSola,
@@ -109,6 +110,22 @@ describe('formato de fechas y precios', () => {
   it('cuenta los días contando el primero y el último', () => {
     expect(cantidadDeDias(bioarq.fechas!)).toBe(3);
     expect(cantidadDeDias({ desde: '2026-12-05', hasta: '2026-12-05' })).toBe(1);
+  });
+
+  it('el año del calendario sale de las actividades que lista', () => {
+    // «2026 calendar» y «Calendrier 2026» estaban tipeados en los encabezados
+    // del listado en inglés y en francés, y quedaron un año atrás el día que el
+    // intensivo se mudó a febrero de 2027.
+    expect(aniosDelCalendario([bioarq.fechas])).toBe('2027');
+    // Una actividad que cruza el año nombra los dos.
+    expect(aniosDelCalendario([{ desde: '2026-12-16', hasta: '2027-01-31' }])).toBe('2026–2027');
+    // Las que no tienen fecha —«a confirmar», «todo el año»— no ponen año.
+    expect(aniosDelCalendario([undefined, bioarq.fechas])).toBe('2027');
+  });
+
+  it('un calendario sin ninguna fecha no inventa un año', () => {
+    expect(aniosDelCalendario([])).toBeNull();
+    expect(aniosDelCalendario([undefined, undefined])).toBeNull();
   });
 
   it('el horario nombra el día que corresponde', () => {

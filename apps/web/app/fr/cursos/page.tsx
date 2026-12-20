@@ -2,21 +2,34 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getCourse } from '@/lib/courses/data';
-import { cantidadDeDias, precioParaMostrar, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
+import { aniosDelCalendario, cantidadDeDias, precioParaMostrar, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
-
-export const metadata: Metadata = {
-  title: 'Formations et Ateliers 2026',
-  description: 'Calendrier 2026 des formations et ateliers à Tay Pichín : bioarchitecture, hydrologie, enduits, champignons. Formations en ligne Mi Tierra Mi Casa et Tadelakt.',
-  alternates: { canonical: '/fr/cursos' },
-};
 
 /* Fechas y precios del intensivo: derivados del catálogo, no tipeados. */
 const BIOARQ = getCourse('bioarquitectura')!;
 const BIOARQ_FECHAS = BIOARQ.fechas ? rangoFechas(BIOARQ.fechas, 'fr') : '';
 const BIOARQ_DIAS = BIOARQ.fechas ? cantidadDeDias(BIOARQ.fechas) : 0;
 const BIOARQ_PRECIOS = rangoPrecios(BIOARQ.opciones) ?? '';
+
+/* El año sale de las actividades con fecha que esta página lista. Estaba
+   tipeado cuatro veces —título, descripción, volanta del hero y encabezado del
+   calendario— y las cuatro seguían diciendo 2026 con el intensivo ya mudado a
+   febrero de 2027. Va arriba de `metadata` porque `metadata` lo usa: un
+   `const` leído antes de declararse no da un año viejo, revienta el módulo. */
+const ANIO = aniosDelCalendario([BIOARQ.fechas]);
+/** « 2027 » para pegar atrás de un título; vacío si ninguna tiene fecha. */
+const ANIO_SUFIJO = ANIO ? ` ${ANIO}` : '';
+/** El año con su punto, o nada: «Calendrier .» no se imprime. */
+const ANIO_CON_PUNTO = ANIO ? `${ANIO}.` : '';
+/* El título del hero y el de la pestaña son la misma frase: se escribe una. */
+const TITULO = `Formations et Ateliers${ANIO_SUFIJO}`;
+
+export const metadata: Metadata = {
+  title: TITULO,
+  description: `Calendrier${ANIO_SUFIJO} des formations et ateliers à Tay Pichín : bioarchitecture, hydrologie, enduits, champignons. Formations en ligne Mi Tierra Mi Casa et Tadelakt.`,
+  alternates: { canonical: '/fr/cursos' },
+};
 
 /* Gírgolas no tiene precio cargado —las dos opciones dicen «Consultanos»— y
    esta página anunciaba $60.000 ARS por módulo y $150.000 el ciclo. */
@@ -78,7 +91,7 @@ export default function CursosFrPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/40 to-transparent" />
           <div className="relative z-10 max-w-editorial mx-auto w-full px-6 pb-16">
             <p className="text-xs font-sans font-bold uppercase tracking-widest text-clay-300 mb-4">
-              Formations et Ateliers 2026
+              {TITULO}
             </p>
             <h1 className="font-display text-5xl md:text-6xl text-bone-50 leading-tight max-w-3xl">
               Apprendre le métier<br />d'<em>habiter la terre.</em>
@@ -95,7 +108,7 @@ export default function CursosFrPage() {
             <div className="text-center mb-10">
               <p className="text-xs font-sans font-bold uppercase tracking-widest text-moss-700 mb-4">Calendrier</p>
               <h2 className="font-display text-4xl md:text-5xl text-ink-950">
-                Calendrier <em>2026.</em>
+                Calendrier <em>{ANIO_CON_PUNTO}</em>
               </h2>
               <p className="mt-4 font-sans text-sm text-ink-700">Ateliers confirmés pour les prochains mois.</p>
             </div>
