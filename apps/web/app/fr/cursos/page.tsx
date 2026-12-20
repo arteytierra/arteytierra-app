@@ -41,7 +41,7 @@ const CALENDARIO = [
 const DESTACADOS = [
   {
     href: '/fr/cursos/bioarquitectura',
-    tag: 'Atelier intensif · Décembre 2026',
+    tag: `Atelier intensif · ${BIOARQ_FECHAS}`,
     badge: 'PLACES DISPONIBLES',
     title: 'Bioarchitecture, Construction et Territoire',
     meta: `${BIOARQ_FECHAS} · ${BIOARQ_DIAS} jours · Jonatan Palma`,

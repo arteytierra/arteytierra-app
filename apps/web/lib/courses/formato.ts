@@ -85,6 +85,16 @@ export function cantidadDeDias(f: CourseFechas): number {
   return Math.round(ms / 86_400_000) + 1;
 }
 
+/**
+ * Una fecha sola, en el idioma pedido: «31 de enero 2027», «January 31, 2027»,
+ * «31 janvier 2027». Es el rango de un solo día, para los plazos que no son el
+ * encuentro —el vencimiento de un descuento, por ejemplo— y que igual tienen
+ * que salir escritos igual en las cuatro lenguas.
+ */
+export function fechaSola(iso: string, locale: Locale): string {
+  return rangoFechas({ desde: iso, hasta: iso }, locale);
+}
+
 /** "10:00" → "10 hs" en castellano, "10 am" en inglés, "10 h" en francés. */
 function hora(hhmm: string, locale: Locale): string {
   const [h = '0', m = '00'] = hhmm.split(':');

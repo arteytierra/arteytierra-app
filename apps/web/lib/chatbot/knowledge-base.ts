@@ -1,6 +1,6 @@
 import 'server-only';
-import { getCourse, CONVOCATORIA_VOLUNTARIADO } from '@/lib/courses/data';
-import { horarioApertura, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
+import { getCourse, CONVOCATORIA_VOLUNTARIADO, INTENSIVO_BIOARQ } from '@/lib/courses/data';
+import { fechaSola, horarioApertura, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
 import { semanaDeInmersion } from '@/lib/courses/inmersion';
 
 /* El bot tiene prohibido inventar fechas y precios, así que tampoco se los
@@ -9,6 +9,7 @@ const BIOARQ = getCourse('bioarquitectura')!;
 const BIOARQ_FECHAS = BIOARQ.fechas ? rangoFechas(BIOARQ.fechas, 'es') : 'fechas a confirmar';
 const BIOARQ_HORARIO = BIOARQ.fechas ? horarioApertura(BIOARQ.fechas, 'es') ?? '' : '';
 const BIOARQ_PRECIOS = rangoPrecios(BIOARQ.opciones) ?? 'consultar';
+const BIOARQ_DESCUENTO = `${INTENSIVO_BIOARQ.descuento.porcentaje}% de descuento pagando antes del ${fechaSola(INTENSIVO_BIOARQ.descuento.hasta, 'es')}`;
 const INMERSION_CAMPING = semanaDeInmersion('camping', 'es');
 const INMERSION_HABITACION = semanaDeInmersion('habitacion', 'es');
 
@@ -34,7 +35,7 @@ Flujo: presentar → aclarar que es período completo y sin comidas → llevar a
   : '';
 
 const LINEA_BIOARQ = BIOARQ_VIGENTE
-  ? `- ${BIOARQ.name} — Presencial (Tay Pichín) — ${BIOARQ_FECHAS}, ${BIOARQ_HORARIO} — ${BIOARQ_PRECIOS} según hospedaje (sin hospedaje / camping / habitación compartida). Incluye materiales, certificado y desayuno, almuerzo y merienda; camping y habitación cubren 3 noches (sábado, domingo y lunes).\n`
+  ? `- ${BIOARQ.name} — Presencial (Tay Pichín) — ${BIOARQ_FECHAS}, ${BIOARQ_HORARIO} — ${BIOARQ_PRECIOS} según hospedaje (sin hospedaje / camping / habitación compartida). Incluye materiales, certificado y desayuno, almuerzo y merienda; camping y habitación cubren ${INTENSIVO_BIOARQ.noches}. ${BIOARQ_DESCUENTO}.\n`
   : '';
 
 /**
@@ -86,7 +87,7 @@ ${FLUJO_VOLUNTARIADO}
 ${LINEA_BIOARQ}- Tadelakt Online — Online, permanente — $90.000 ARS.
 - La Vuelta a la Tierra — Online en vivo (7 semanas) — desde marzo 2027 — desde $350.000 ARS (se puede en 4 pagos).
 - Cultivo de Gírgolas · Diseño Ecosistémico del Agua · Biopiscinas · Revoques Naturales · Alquimia Natural y Limpieza Consciente — Presencial — en pausa / fechas a confirmar.
-- Ya terminaron y hoy NO se ofrecen: la Formación Integral en Construcción Natural (sep–nov 2026), el Intensivo de octubre 2026${BIOARQ_VIGENTE ? '' : ' y el intensivo de Bioarquitectura de diciembre 2026'}. Si preguntan, decí que esa edición ya pasó, que las próximas fechas están a confirmar, y ofrecé Mi Tierra Mi Casa (online, cuando quieran) o la Inmersión Viva mientras tanto. No inventes fechas nuevas.
+- Ya terminaron y hoy NO se ofrecen: la Formación Integral en Construcción Natural (sep–nov 2026), el Intensivo de octubre 2026${BIOARQ_VIGENTE ? '' : ` y el intensivo de Bioarquitectura (${BIOARQ_FECHAS})`}. Si preguntan, decí que esa edición ya pasó, que las próximas fechas están a confirmar, y ofrecé Mi Tierra Mi Casa (online, cuando quieran) o la Inmersión Viva mientras tanto. No inventes fechas nuevas.
 
 # Hospedaje — Tay Pichín (ecohostel)
 San Marcos Sierras, Córdoba. Espacio de tierra, madera y piedra: se enseña, se construye y se hospeda. Reservas turísticas por Booking (ecohostel-tay-pichin) y Airbnb. Más info en la sección /hospedaje del sitio.

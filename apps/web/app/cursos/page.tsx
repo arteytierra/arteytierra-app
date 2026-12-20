@@ -8,8 +8,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { coursesItemListJsonLd } from '@/lib/seo/jsonld';
 import { buildSocial } from '@/lib/seo/og';
 import { YouTubeFacade } from '@/components/media/YouTubeFacade';
-import { getCourse, FICN_PRECIOS } from '@/lib/courses/data';
-import { horarioApertura, modalidadTeoriaPractica, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
+import { getCourse, FICN_PRECIOS, INTENSIVO_BIOARQ } from '@/lib/courses/data';
+import { fechaSola, horarioApertura, modalidadTeoriaPractica, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
 
 export const revalidate = 86400;
 
@@ -21,6 +21,8 @@ const BIOARQ_FECHAS = BIOARQ.fechas ? rangoFechas(BIOARQ.fechas, 'es') : '';
 const BIOARQ_HORARIO = BIOARQ.fechas ? horarioApertura(BIOARQ.fechas, 'es') ?? '' : '';
 const BIOARQ_MODALIDAD = BIOARQ.teoriaPractica ? modalidadTeoriaPractica(BIOARQ.teoriaPractica, 'es') : '';
 const BIOARQ_PRECIOS = rangoPrecios(BIOARQ.opciones);
+/* El descuento por pago anticipado: el porcentaje y el plazo salen del catálogo. */
+const BIOARQ_DESCUENTO = `${INTENSIVO_BIOARQ.descuento.porcentaje}% de descuento pagando antes del ${fechaSola(INTENSIVO_BIOARQ.descuento.hasta, 'es')}`;
 
 /* El voluntariado tiene ventana y cupo: nada de eso se vuelve a tipear acá. */
 const VOLUNTARIADO = getCourse('voluntariado')!;
@@ -87,7 +89,7 @@ const FALLBACK_TODOS: TodoItem[] = [
   // ── Arriba: las 3 presenciales insignia ──────────────
   { slug: 'formacion-construccion-natural', name: 'Formación Integral en Construcción Natural', tag: '21 sep – 30 nov · 3 cupos + 2 con experiencia', img: '/img/cursos/bioarquitectura/1.jpg', badge: 'Presencial · 2 meses', tentativo: false, online: false },
   { slug: 'formacion-integral-intensivo', name: 'Formación Integral — Intensivo', tag: '10 al 12 (o 17) oct', img: '/img/cursos/mitierramicasa/2.jpg', badge: 'Intensivo · 3 u 8 días', tentativo: false, online: false },
-  { slug: 'bioarquitectura',              name: 'Bioarquitectura',               tag: '5–8 dic 2026',             img: '/img/proyectos/alihuen/5.jpg',          badge: 'Presencial',     tentativo: false, online: false },
+  { slug: 'bioarquitectura',              name: 'Bioarquitectura',               tag: BIOARQ_FECHAS,              img: '/img/proyectos/alihuen/5.jpg',          badge: 'Presencial',     tentativo: false, online: false },
   // ── Medio: las online ─────────────────────────────────
   { slug: 'mi-tierra-mi-casa',           name: 'Mi Tierra, Mi Casa',           tag: 'Disponible ahora',         img: '/img/cursos/mitierramicasa/1.jpg',      badge: 'Online',         tentativo: false, online: true  },
   { slug: 'tadelakt',                     name: 'Tadelakt Online',               tag: 'Disponible ahora',         img: '/img/cursos/tadelakt/0.jpg',            badge: 'Online',         tentativo: false, online: true  },
@@ -133,7 +135,7 @@ const FALLBACK_CURSOS: Curso[] = [
     img: '/img/proyectos/alihuen/5.jpg',
     datos: [{ label: 'Fechas', val: `${BIOARQ_FECHAS} · ${BIOARQ_HORARIO}` }, { label: 'Lugar', val: 'Ecoescuela Tay Pichín, San Marcos Sierras' }, { label: 'Modalidad', val: BIOARQ_MODALIDAD }, { label: 'Facilita', val: 'Jonatan Palma' }],
     contenidos: BIOARQ.modulos.map(m => m.title),
-    precio: BIOARQ_PRECIOS ?? 'Consultanos', precioNote: 'Sin hospedaje / camping / habitación compartida. Incluye materiales, desayuno, almuerzo y merienda.',
+    precio: BIOARQ_PRECIOS ?? 'Consultanos', precioNote: `Sin hospedaje / camping / habitación compartida. Incluye materiales, desayuno, almuerzo y merienda. ${BIOARQ_DESCUENTO}.`,
     href: '/cursos/bioarquitectura', whatsapp: waLink(WHATSAPP_PRINCIPAL, `Hola, quiero inscribirme al Curso de Bioarquitectura (${BIOARQ_FECHAS})`),
   },
   {

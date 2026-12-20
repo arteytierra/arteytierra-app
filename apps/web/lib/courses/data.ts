@@ -1,4 +1,4 @@
-import { horarioApertura, modalidadTeoriaPractica, rangoFechas } from './formato';
+import { cantidadDeDias, fechaSola, horarioApertura, modalidadTeoriaPractica, rangoFechas } from './formato';
 import { COMO_LLEGAR } from '../ubicacion';
 
 export type CourseKind = 'presencial' | 'online-live' | 'online-async' | 'inmersion';
@@ -180,21 +180,49 @@ export const FICN_PRECIOS = {
   mitad: FICN_MITAD_TEXTO,
 } as const;
 
-/* ── Bioarquitectura · intensivo de diciembre ─────────
+/* ── Bioarquitectura · intensivo de febrero ───────────
  * Los datos que las versiones en inglés y francés, el listado y los datos
  * estructurados también necesitan. Viven acá arriba para que ninguna de esas
  * páginas los vuelva a tipear.
  */
 const BIOARQ_FECHAS: CourseFechas = {
-  desde: '2026-12-05',
-  hasta: '2026-12-08',
+  desde: '2027-02-20',
+  hasta: '2027-02-22',
   horaInicio: '10:00',
   horaFin: '15:00',
 };
 const BIOARQ_TEORIA_PRACTICA = { teoria: 30, practica: 70 } as const;
-/** Las noches que cubren las opciones con hospedaje: todas menos la del último día, que cierra a las 15 hs. */
-const BIOARQ_NOCHES = '3 noches (sábado, domingo y lunes)';
+/**
+ * Las noches que cubren las opciones con hospedaje: la de llegada y las dos del
+ * encuentro. La del último día no entra —el lunes cierra a las 15 hs—, así que
+ * no se deriva de las fechas: es una decisión y por eso está escrita.
+ */
+const BIOARQ_NOCHES = '3 noches (viernes, sábado y domingo)';
 const BIOARQ_BASE = ['Materiales', 'Certificado de participación', 'Desayuno, almuerzo y merienda'] as const;
+/**
+ * El descuento por pago anticipado: cuánto y hasta cuándo.
+ *
+ * Vive acá porque lo dicen las tres fichas y el listado, y porque un plazo
+ * escrito cuatro veces es un plazo que en algún momento va a decir dos cosas
+ * distintas. `cursos-traducciones.test.ts` también verifica que venza **antes**
+ * del encuentro: un descuento por pagar antes que cierra después de terminar no
+ * es un descuento, es el precio.
+ */
+const BIOARQ_DESCUENTO = { porcentaje: 10, hasta: '2027-01-31' } as const;
+
+/**
+ * Lo que la prosa de cada idioma necesita interpolar en vez de volver a
+ * escribir. Cuántos días dura salió de acá por un caso real: las fichas en
+ * inglés y francés anunciaron dos días durante un mes mientras la castellana
+ * decía cuatro.
+ */
+export const INTENSIVO_BIOARQ = {
+  fechas: BIOARQ_FECHAS,
+  /** Contando el primero y el último. */
+  dias: cantidadDeDias(BIOARQ_FECHAS),
+  noches: BIOARQ_NOCHES,
+  descuento: BIOARQ_DESCUENTO,
+} as const;
 
 /* ── Voluntariado · ventana de verano ─────────────────
  * La ventana y el cupo viven acá arriba porque los lee todo lo demás: la
@@ -502,7 +530,7 @@ export const COURSES: Record<string, CourseData> = {
     kind: 'presencial',
     badge: 'Intensivo presencial',
     name: 'Bioarquitectura, Construcción y Territorio',
-    subtitle: 'Cuatro días de obra real para aprender técnicas ancestrales de bioconstrucción integradas con diseño bioclimático y ecológico.',
+    subtitle: `${INTENSIVO_BIOARQ.dias} días de obra real para aprender técnicas ancestrales de bioconstrucción integradas con diseño bioclimático y ecológico.`,
     heroImg: '/img/cursos/bioarquitectura/1.jpg',
     galeria: [
       '/img/cursos/bioarquitectura/2.jpg',
@@ -519,7 +547,7 @@ export const COURSES: Record<string, CourseData> = {
     ],
     tag: `Intensivo · ${rangoFechas(BIOARQ_FECHAS, 'es')} · Tay Pichín`,
     intro: [
-      'Cuatro días de experiencia intensiva donde aprenderemos integrando técnicas ancestrales de bioconstrucción con principios contemporáneos de diseño ecológico y arquitectura bioclimática.',
+      `${INTENSIVO_BIOARQ.dias} días de experiencia intensiva donde aprenderemos integrando técnicas ancestrales de bioconstrucción con principios contemporáneos de diseño ecológico y arquitectura bioclimática.`,
       'Durante el encuentro trabajaremos colectivamente en distintas etapas constructivas utilizando tierra, piedra, fibras vegetales y materiales naturales, comprendiendo la vivienda como un organismo vivo en relación directa con el paisaje, el clima y las personas que la habitan.',
     ],
     fechas: BIOARQ_FECHAS,
@@ -536,18 +564,17 @@ export const COURSES: Record<string, CourseData> = {
       { num: 'Técnicas de muro', title: 'Adobes, quincha y cob', items: ['Práctica en obra real', 'Criterios estructurales básicos'] },
       { num: 'Revoques tierra', title: 'Revoques gruesos y finos', items: ['Tierra estabilizada', 'Mezclas y proporciones', 'Aplicación en capas'] },
       { num: 'Revoques cal', title: 'Cal para zonas húmedas', items: ['Tipos de cal y comportamiento', 'Preparación y aplicación', 'Compatibilidad con muros de tierra'] },
-      { num: 'Techos', title: 'Techos secos y techos vivos', items: ['Criterios de diseño (sólo teoría)'] },
       { num: 'Colectivo', title: 'Construcción colectiva', items: ['Como herramienta pedagógica', 'Organización del trabajo en minga', 'Aprendizaje comunitario'] },
     ],
     facilitadores: [JONATAN],
     opciones: [
-      { id: 'sin-hospedaje', label: 'Sin hospedaje', precio: precioArs(110_000), precioAlt: precioUsd(110_000), includes: [...BIOARQ_BASE] },
-      { id: 'camping', label: 'Con camping', precio: precioArs(130_000), precioAlt: precioUsd(130_000), includes: [...BIOARQ_BASE, `Lugar de camping en Tay Pichín · ${BIOARQ_NOCHES}`] },
-      { id: 'habitacion', label: 'Habitación compartida', precio: precioArs(150_000), precioAlt: precioUsd(150_000), includes: [...BIOARQ_BASE, `Habitación compartida en Tay Pichín · ${BIOARQ_NOCHES}`], highlighted: true },
+      { id: 'sin-hospedaje', label: 'Sin hospedaje', precio: precioArs(130_000), precioAlt: precioUsd(130_000), includes: [...BIOARQ_BASE] },
+      { id: 'camping', label: 'Con camping', precio: precioArs(150_000), precioAlt: precioUsd(150_000), includes: [...BIOARQ_BASE, `Lugar de camping en Tay Pichín · ${BIOARQ_NOCHES}`] },
+      { id: 'habitacion', label: 'Habitación compartida', precio: precioArs(180_000), precioAlt: precioUsd(180_000), includes: [...BIOARQ_BASE, `Habitación compartida en Tay Pichín · ${BIOARQ_NOCHES}`], highlighted: true },
     ],
-    opcionesNota: `Todas las opciones incluyen materiales, certificado de participación y desayuno, almuerzo y merienda durante el intensivo. El encuentro ${horarioApertura(BIOARQ_FECHAS, 'es')} — tenelo en cuenta para organizar el viaje.`,
-    formCurso: 'Bioarquitectura, Construcción y Territorio · 5 al 8 diciembre 2026',
-    whatsapp: 'https://wa.me/5493549431594?text=Hola%2C%20quiero%20inscribirme%20al%20Curso%20de%20Bioarquitectura%20(5%20al%208%20de%20diciembre)',
+    opcionesNota: `Todas las opciones incluyen materiales, certificado de participación y desayuno, almuerzo y merienda durante el intensivo. El encuentro ${horarioApertura(BIOARQ_FECHAS, 'es')} — tenelo en cuenta para organizar el viaje. ${BIOARQ_DESCUENTO.porcentaje}% de descuento pagando antes del ${fechaSola(BIOARQ_DESCUENTO.hasta, 'es')}.`,
+    formCurso: `Bioarquitectura, Construcción y Territorio · ${rangoFechas(BIOARQ_FECHAS, 'es')}`,
+    whatsapp: `https://wa.me/5493549431594?text=${encodeURIComponent(`Hola, quiero inscribirme al Curso de Bioarquitectura (${rangoFechas(BIOARQ_FECHAS, 'es')})`)}`,
     mercadopago: 'https://link.mercadopago.com.ar/arteytierra',
   },
 
