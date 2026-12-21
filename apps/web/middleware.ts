@@ -1,5 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { enabledLocales } from '@/lib/i18n/config';
+import {
+  COOKIE_PORTON,
+  PORTON_MAX_AGE,
+  decidirPorton,
+} from '@arteytierra/config/porton';
 // `@supabase/ssr` se carga cuando hace falta: el middleware corre en cada
 // request del sitio y la enorme mayoria son visitas anonimas a paginas publicas,
 // que ni siquiera llegan hasta aca.
@@ -30,7 +35,45 @@ const ENABLED_LOCALES = new Set(
   enabledLocales().filter((l): l is Extra => l !== 'es'),
 );
 
+/*
+ * La ficha de acequia, detrás del portón (21/12/2026).
+ *
+ * Es la única parte de arteytierra.org que queda tapada: la página cuenta la
+ * propuesta entera con los precios, y hasta hoy alcanzaba con tipear la URL.
+ * Era `noindex, nofollow`, estaba en el `Disallow` del robots y no la enlazaba
+ * nada, pero eso esconde de los buscadores, no de una persona.
+ *
+ * El resto del sitio no se toca: los cursos, el hospedaje y la tienda tienen
+ * que seguir respondiéndole a cualquiera. Y los webhooks de Mercado Pago,
+ * PayPal y Stripe ni se enteran, porque el `matcher` de abajo deja `/api`
+ * afuera del middleware entero.
+ */
+const PORTON_PREFIJOS = ['/acequia'];
+
 export async function middleware(request: NextRequest) {
+  // El portón va antes que todo: un 404 no necesita locale ni atribución.
+  const llavePorton = process.env.PORTON_LLAVE;
+  const decisionPorton = decidirPorton({
+    url: request.url,
+    cookie: request.cookies.get(COOKIE_PORTON)?.value,
+    exento: !PORTON_PREFIJOS.some(
+      (p) => request.nextUrl.pathname === p || request.nextUrl.pathname.startsWith(p + '/'),
+    ),
+    llave: llavePorton,
+  });
+  if (decisionPorton.tipo === 'cerrado') return new NextResponse(null, { status: 404 });
+  if (decisionPorton.tipo === 'guardar-llave') {
+    const guardada = NextResponse.redirect(decisionPorton.destino, 307);
+    guardada.cookies.set(COOKIE_PORTON, (llavePorton ?? '').trim(), {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: true,
+      maxAge: PORTON_MAX_AGE,
+      path: '/',
+    });
+    return guardada;
+  }
+
   // Propagar pathname al server vía header (consumido por getLocale)
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-pathname', request.nextUrl.pathname);

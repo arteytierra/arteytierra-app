@@ -74,6 +74,32 @@ Los `.env.local` están ignorados a propósito y así tiene que seguir: **nunca 
 commitean**. Y `pnpm install` deja unos 500 MB por worktree, así que son para
 trabajar, no para acumular.
 
+**acequia está detrás de un portón, y por eso devuelve 404.** Desde el
+21/12/2026 las tres superficies —`acequia.app`, `app.acequia.app` y
+`arteytierra.org/acequia`— no le responden a nadie que no traiga la llave:
+**un 404 pelado, sin cuerpo y sin pedir contraseña**, porque un formulario de
+contraseña anuncia que hay algo detrás. Si abrís uno de esos dominios y no ves
+nada, *no está roto*: así tiene que estar. No lo arregles.
+
+La llave es `PORTON_LLAVE`, cargada en los tres proyectos de Vercel, y es el
+interruptor: sin ella no hay portón. Entra una vez por dominio con
+`?llave=<la llave>`, queda en una cookie `porton` por un año y se borra de la
+URL en el mismo movimiento. El criterio vive una sola vez, en
+`packages/config/src/porton.ts`, y la landing `acequia.app` tiene **una copia a
+mano** en otro repositorio (`lib/porton.ts`): si difieren, se corrige la
+landing. El nombre de la cookie y el del parámetro no pueden diferir nunca, o
+la misma llave abre un dominio y no el otro; hay un test de cada lado.
+
+El segundo cerrojo es `PORTON_CUENTAS`: los cinco mails que pueden tener sesión
+adentro de la app. Con el portón armado, tener cuenta no alcanza. Había 23
+cuentas registradas y las 18 ajenas no habían dibujado un proyecto: entraron una
+vez el día del alta y no volvieron. **Ninguno de los dos valores se escribe en
+el repo** — los mails son datos personales y el repo estuvo público.
+
+Lo único exento es `/informe/*`, que es la pantalla que Jonatan le manda a un
+cliente a propósito y ya está protegida por su token: taparla rompería la única
+función del producto que mira hacia afuera.
+
 **`/mapa` y `/informe/*` están detrás de login.** No se pueden verificar desde
 el navegador del agente y no se consultan endpoints de producción. Esas rutas
 las valida Jonatan.

@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./acequia": "./src/acequia.ts",
+    "./porton": "./src/porton.ts",
     "./tailwind": "./src/tailwind.ts",
     "./tokens": "./src/tokens.ts"
   },

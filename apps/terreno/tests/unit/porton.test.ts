@@ -1,0 +1,190 @@
+/**
+ * El portón, pieza por pieza.
+ *
+ * Es código de permiso, y el código de permiso falla de dos maneras opuestas y
+ * las dos silenciosas: dejando pasar a quien no va —y entonces el encierro es
+ * una sensación, no un hecho— o cerrándole la puerta al dueño, que es lo que
+ * pasa el día que alguien renombra una variable de entorno. Ninguna de las dos
+ * se nota mirando la pantalla, porque las dos devuelven una página.
+ *
+ * Lo que más importa de todo esto es lo de abajo de todo: los dos literales que
+ * también están escritos a mano en `lib/porton.ts` de la landing `acequia.app`,
+ * que vive en otro repositorio. Si alguno cambia de un lado y no del otro, la
+ * misma llave abre un dominio y no el otro.
+ */
+import { describe, it, expect } from 'vitest';
+import {
+  COOKIE_PORTON,
+  PARAM_LLAVE,
+  cuentaPermitida,
+  cuentasPermitidas,
+  decidirPorton,
+  llaveCorrecta,
+  llaveInsuficiente,
+  portonArmado,
+} from '@arteytierra/config/porton';
+
+/** Una llave de las que de verdad se usan: 32 caracteres. */
+const LLAVE = 'K7mQ2xZv9Lpa4RtN6wYc8EjH3bUd5SgF';
+
+const pedido = (ruta: string, extra?: Partial<Parameters<typeof decidirPorton>[0]>) =>
+  decidirPorton({
+    url: `https://app.acequia.app${ruta}`,
+    cookie: undefined,
+    exento: false,
+    llave: LLAVE,
+    ...extra,
+  });
+
+describe('el interruptor del portón es la llave misma', () => {
+  it('sin llave en el entorno no hay portón', () => {
+    // Si esto cerrara, un preview recién creado nacería devolviendo 404 y no
+    // habría con qué entrar: no hay llave contra la cual comparar.
+    expect(portonArmado(undefined)).toBe(false);
+    expect(portonArmado('')).toBe(false);
+    expect(pedido('/mapa', { llave: undefined }).tipo).toBe('pasa');
+  });
+
+  it('una llave corta no es un portón, y se avisa', () => {
+    expect(portonArmado('corta')).toBe(false);
+    expect(llaveInsuficiente('corta')).toBe(true);
+    // Lo que no puede pasar es que una llave corta dé sensación de encierro.
+    expect(pedido('/mapa', { llave: 'corta' }).tipo).toBe('pasa');
+    // Ausente no es insuficiente: no hay nada que avisar.
+    expect(llaveInsuficiente(undefined)).toBe(false);
+    expect(llaveInsuficiente('')).toBe(false);
+  });
+
+  it('una llave de 24 ya arma, una de 23 todavía no', () => {
+    expect(portonArmado('a'.repeat(24))).toBe(true);
+    expect(portonArmado('a'.repeat(23))).toBe(false);
+  });
+});
+
+describe('quién pasa y quién no', () => {
+  it('con la cookie buena, pasa', () => {
+    expect(pedido('/mapa', { cookie: LLAVE }).tipo).toBe('pasa');
+  });
+
+  it('sin nada, 404', () => {
+    expect(pedido('/mapa').tipo).toBe('cerrado');
+    expect(pedido('/').tipo).toBe('cerrado');
+    expect(pedido('/planes').tipo).toBe('cerrado');
+  });
+
+  it('con una cookie parecida, 404', () => {
+    expect(pedido('/mapa', { cookie: LLAVE.slice(0, -1) }).tipo).toBe('cerrado');
+    expect(pedido('/mapa', { cookie: LLAVE + 'x' }).tipo).toBe('cerrado');
+    expect(pedido('/mapa', { cookie: LLAVE.toLowerCase() }).tipo).toBe('cerrado');
+  });
+
+  it('lo exento pasa aunque no traiga nada', () => {
+    // El informe compartido y el callback de Supabase.
+    expect(pedido('/informe/abc123', { exento: true }).tipo).toBe('pasa');
+  });
+
+  it('la llave se compara saneada: un BOM pegado no deja a nadie afuera', () => {
+    expect(llaveCorrecta(`\uFEFF${LLAVE}`, LLAVE)).toBe(true);
+    expect(llaveCorrecta(`"${LLAVE}"`, LLAVE)).toBe(true);
+    expect(llaveCorrecta(` ${LLAVE} `, LLAVE)).toBe(true);
+  });
+
+  it('una cookie vacía no es una llave', () => {
+    expect(llaveCorrecta('', LLAVE)).toBe(false);
+    expect(llaveCorrecta(undefined, LLAVE)).toBe(false);
+  });
+});
+
+describe('la llave entra por la URL una sola vez', () => {
+  it('con el parámetro correcto se guarda y se va de la URL', () => {
+    const d = decidirPorton({
+      url: `https://app.acequia.app/mapa?${PARAM_LLAVE}=${LLAVE}&zoom=14`,
+      cookie: undefined,
+      exento: false,
+      llave: LLAVE,
+    });
+    expect(d.tipo).toBe('guardar-llave');
+    if (d.tipo !== 'guardar-llave') return;
+    // Si la llave quedara en la barra se iría al historial y al `Referer`.
+    expect(d.destino).not.toContain(PARAM_LLAVE);
+    expect(d.destino).not.toContain(LLAVE);
+    // Y lo que el visitante pidió de verdad se conserva.
+    expect(d.destino).toContain('/mapa');
+    expect(d.destino).toContain('zoom=14');
+  });
+
+  it('con el parámetro equivocado, 404 y ninguna cookie', () => {
+    const d = pedido(`/?${PARAM_LLAVE}=nopeNopeNopeNopeNopeNope00`);
+    expect(d.tipo).toBe('cerrado');
+  });
+
+  it('la cookie gana antes de mirar el parámetro', () => {
+    const d = decidirPorton({
+      url: `https://app.acequia.app/mapa?${PARAM_LLAVE}=cualquiera`,
+      cookie: LLAVE,
+      exento: false,
+      llave: LLAVE,
+    });
+    expect(d.tipo).toBe('pasa');
+  });
+});
+
+describe('la lista de cuentas', () => {
+  /* Los mails de acá son inventados, y el dominio `example.com` está reservado
+     por la RFC 2606 justamente para que no pueda ser el buzón de nadie. Los
+     cinco de verdad son datos personales y viven sólo en `PORTON_CUENTAS` de
+     Vercel: este repositorio estuvo público, y un test es el lugar más fácil
+     del mundo para filtrar una lista sin darse cuenta. Lo que el test tiene
+     que probar es el criterio —plegar mayúsculas, recortar espacios, dejar
+     afuera al que no está—, y para eso da igual quién sea. */
+  const LISTA = 'duena@example.com, Segunda.Cuenta@Example.com';
+
+  it('el mail se cuenta en minúscula y sin espacios', () => {
+    // Supabase lo guarda en minúscula, y `Segunda.Cuenta@Example.com` es la
+    // misma persona en cualquier lectura que no sea la de un `===`.
+    expect(cuentaPermitida('segunda.cuenta@example.com', LISTA)).toBe(true);
+    expect(cuentaPermitida('  DUENA@EXAMPLE.COM ', LISTA)).toBe(true);
+    expect(cuentasPermitidas(LISTA)).toEqual([
+      'duena@example.com',
+      'segunda.cuenta@example.com',
+    ]);
+  });
+
+  it('quien no está, no entra', () => {
+    // La forma de las 18 cuentas que se habían registrado solas: existen en la
+    // base, tienen sesión válida, y con el portón armado eso ya no alcanza.
+    expect(cuentaPermitida('ajena@example.com', LISTA)).toBe(false);
+  });
+
+  it('sin lista no entra nadie', () => {
+    // Con el portón armado, lista vacía sólo puede significar «alguien puso la
+    // llave y se olvidó la lista». Dejar pasar a todas las sesiones que ya
+    // existen sería abrir en silencio, que es la dirección peligrosa.
+    expect(cuentaPermitida('duena@example.com', undefined)).toBe(false);
+    expect(cuentaPermitida('duena@example.com', '')).toBe(false);
+    expect(cuentasPermitidas(undefined)).toEqual([]);
+  });
+
+  it('una sesión sin mail no se puede cotejar contra nada', () => {
+    expect(cuentaPermitida(undefined, LISTA)).toBe(false);
+    expect(cuentaPermitida('', LISTA)).toBe(false);
+  });
+
+  it('la basura de la lista se descarta sin llevarse puesto el resto', () => {
+    expect(cuentasPermitidas('uno@example.com, , sin-arroba, dos@example.com')).toEqual([
+      'uno@example.com',
+      'dos@example.com',
+    ]);
+  });
+});
+
+describe('los dos literales que también están en el otro repositorio', () => {
+  it('la cookie se llama `porton` y el parámetro `llave`', () => {
+    // Están copiados a mano en `lib/porton.ts` de `arteytierra/acequia-landing`.
+    // Si acá cambian y allá no, la misma llave abre `app.acequia.app` y no
+    // `acequia.app`, y nadie entiende por qué. Cambiar esto obliga a tocar el
+    // otro repositorio en el mismo movimiento.
+    expect(COOKIE_PORTON).toBe('porton');
+    expect(PARAM_LLAVE).toBe('llave');
+  });
+});
