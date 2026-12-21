@@ -304,6 +304,16 @@ const FABRICIO: Facilitador = {
 
 export const COURSES: Record<string, CourseData> = {
 
+  /* Las dos ediciones 2026 terminaron y el 21/12/2026 salieron del sitio: no
+     están en el listado como vigentes —figuran en «Próximamente», sin fecha— y
+     sus fichas ya no existen como ruta: `/cursos/formacion-construccion-natural`
+     y `/cursos/formacion-integral-intensivo` redirigen a `/cursos` desde
+     `next.config.ts`. El contenido se queda acá entero —módulos, galería,
+     precios— porque la formación vuelve: el día que haya fechas se repone la
+     ruta, se saca el redirect y la tarjeta sube de `FALLBACK_PROXIMOS` a
+     `FALLBACK_CURSOS`. El chatbot ya sabe que no se ofrecen
+     (`lib/chatbot/knowledge-base.ts`) y `tarifas.test.ts` sigue atando este
+     precio al que cotiza n8n. */
   'formacion-construccion-natural': {
     slug: 'formacion-construccion-natural',
     kind: 'presencial',
@@ -429,6 +439,7 @@ export const COURSES: Record<string, CourseData> = {
     crossLink: { href: '/cursos/formacion-integral-intensivo', label: '¿Preferís algo más corto? Mirá el Intensivo (3 a 8 días) →' },
   },
 
+  /* Edición 2026 terminada: ver la nota de `formacion-construccion-natural`. */
   'formacion-integral-intensivo': {
     slug: 'formacion-integral-intensivo',
     kind: 'presencial',

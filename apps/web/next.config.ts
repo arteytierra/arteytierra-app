@@ -114,6 +114,13 @@ const config: NextConfig = {
       // Terreno se renombró a acequia (ago 2026). Los links viejos siguen andando.
       { source: '/terreno', destination: '/acequia', permanent: true },
       { source: '/terreno/gracias', destination: '/acequia/gracias', permanent: true },
+      // Las dos ediciones 2026 de la Formación Integral terminaron y sus fichas
+      // salieron del sitio (21/12/2026). El link sigue andando: en vez de un 404
+      // lleva al listado, donde las dos figuran en «Próximamente» con el botón
+      // para pedir las nuevas fechas. `permanent: false` a propósito — un 308
+      // le diría a Google que la URL no vuelve, y la formación sí vuelve.
+      { source: '/cursos/formacion-construccion-natural', destination: '/cursos', permanent: false },
+      { source: '/cursos/formacion-integral-intensivo', destination: '/cursos', permanent: false },
     ];
   },
 };

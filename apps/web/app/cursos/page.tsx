@@ -8,8 +8,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { coursesItemListJsonLd } from '@/lib/seo/jsonld';
 import { buildSocial } from '@/lib/seo/og';
 import { YouTubeFacade } from '@/components/media/YouTubeFacade';
-import { getCourse, FICN_PRECIOS, INTENSIVO_BIOARQ } from '@/lib/courses/data';
-import { fechaSola, horarioApertura, modalidadTeoriaPractica, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
+import { getCourse, INTENSIVO_BIOARQ } from '@/lib/courses/data';
+import { aniosDelCalendario, fechaSola, horarioApertura, modalidadTeoriaPractica, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
 
 export const revalidate = 86400;
 
@@ -26,6 +26,13 @@ const BIOARQ_DESCUENTO = `${INTENSIVO_BIOARQ.descuento.porcentaje}% de descuento
 
 /* El voluntariado tiene ventana y cupo: nada de eso se vuelve a tipear acá. */
 const VOLUNTARIADO = getCourse('voluntariado')!;
+
+/* El año del encabezado del listado sale de las actividades con fecha que el
+   catálogo declara. Estaba tipeado —«Formaciones · 2026»— y lo que lo volvía
+   falso no era el almanaque sino el retiro de los dos cursos de 2026: una vez
+   que se van, el año que queda escrito es el de nada. */
+const ANIO_FORMACIONES = aniosDelCalendario([BIOARQ.fechas, VOLUNTARIADO.fechas]);
+const EYEBROW_FORMACIONES = ANIO_FORMACIONES ? `Formaciones · ${ANIO_FORMACIONES}` : 'Formaciones';
 
 const META_TITLE = 'Ecoescuela';
 const META_DESC =
@@ -86,9 +93,7 @@ type ProximoItem = {
 /* ─── Datos estáticos de fallback ────────────────────── */
 
 const FALLBACK_TODOS: TodoItem[] = [
-  // ── Arriba: las 3 presenciales insignia ──────────────
-  { slug: 'formacion-construccion-natural', name: 'Formación Integral en Construcción Natural', tag: '21 sep – 30 nov · 3 cupos + 2 con experiencia', img: '/img/cursos/bioarquitectura/1.jpg', badge: 'Presencial · 2 meses', tentativo: false, online: false },
-  { slug: 'formacion-integral-intensivo', name: 'Formación Integral — Intensivo', tag: '10 al 12 (o 17) oct', img: '/img/cursos/mitierramicasa/2.jpg', badge: 'Intensivo · 3 u 8 días', tentativo: false, online: false },
+  // ── Arriba: la presencial insignia ───────────────────
   { slug: 'bioarquitectura',              name: 'Bioarquitectura',               tag: BIOARQ_FECHAS,              img: '/img/proyectos/alihuen/5.jpg',          badge: 'Presencial',     tentativo: false, online: false },
   // ── Medio: las online ─────────────────────────────────
   { slug: 'mi-tierra-mi-casa',           name: 'Mi Tierra, Mi Casa',           tag: 'Disponible ahora',         img: '/img/cursos/mitierramicasa/1.jpg',      badge: 'Online',         tentativo: false, online: true  },
@@ -99,6 +104,8 @@ const FALLBACK_TODOS: TodoItem[] = [
   { slug: 'voluntariado',                 name: VOLUNTARIADO.name,               tag: VOLUNTARIADO.tag,           img: VOLUNTARIADO.heroImg,                    badge: VOLUNTARIADO.badge, tentativo: false, online: false },
   { slug: 'inmersion-viva',               name: 'Inmersión Viva',                tag: 'Mínimo 2 semanas',         img: '/img/taypichin/carousel/5.jpg',         badge: 'Inmersión',      tentativo: false, online: false },
   // ── Próximamente (sin fecha confirmada) ───────────────
+  { slug: 'formacion-construccion-natural', name: 'Formación Integral en Construcción Natural', tag: 'Nuevas fechas a confirmar', img: '/img/cursos/bioarquitectura/1.jpg',  badge: 'Sin fecha',      tentativo: true,  online: false },
+  { slug: 'formacion-integral-intensivo', name: 'Formación Integral — Intensivo',             tag: 'Nuevas fechas a confirmar', img: '/img/cursos/mitierramicasa/2.jpg', badge: 'Sin fecha',      tentativo: true,  online: false },
   { slug: 'cultivo-girgolas',             name: 'Cultivo de Gírgolas',           tag: 'Próximamente',             img: '/img/cursos/cultivo-girgolas/1.jpg',    badge: 'Sin fecha',      tentativo: true,  online: false },
   { slug: 'diseno-ecosistemico-del-agua', name: 'Diseño Ecosistémico del Agua',  tag: 'Próximamente',             img: '/img/cursos/vueltatierra/3.jpg',        badge: 'Sin fecha',      tentativo: true,  online: false },
   { slug: 'biopiscinas',                  name: 'Biopiscinas',                   tag: 'Próximamente',             img: '/img/taypichin/carousel/5.jpg',         badge: 'Sin fecha',      tentativo: true,  online: false },
@@ -107,27 +114,6 @@ const FALLBACK_TODOS: TodoItem[] = [
 ];
 
 const FALLBACK_CURSOS: Curso[] = [
-  {
-    slug: 'formacion-construccion-natural', badge: 'Formación intensiva · 2 meses', name: 'Formación Integral en Construcción Natural',
-    tag: '21 de septiembre al 30 de noviembre 2026 · San Marcos Sierras · 3 cupos + 2 con experiencia (50% dto)',
-    desc: 'Dos meses viviendo una obra real de principio a fin: construimos una cabaña completa de los cimientos al techo. Estructura de madera, adobe y quincha, techos vivos, revoques de barro y cal, biofiltros y cosecha de lluvia.',
-    img: '/img/cursos/bioarquitectura/1.jpg',
-    datos: [{ label: 'Cuándo', val: '21 sep – 30 nov 2026 · 2 meses (10 semanas)' }, { label: 'Lugar', val: 'San Marcos Sierras · Hospedaje en Tay Pichín' }, { label: 'Modalidad', val: 'Obra real diaria + teoría + acompañamiento' }, { label: 'Cupos', val: '3 regulares + 2 con 50% dto (experiencia previa)' }],
-    contenidos: ['Cimientos y contrapisos', 'Estructura en madera', 'Adobe y quincha alivianada', 'Techos vivos y de chapa', 'Revoques de barro y cal', 'Biofiltros y cosecha de lluvia', 'Instalación de servicios y fin de obra'],
-    precio: FICN_PRECIOS.total,
-    precioNote: `Precio único, todo incluido (hospedaje + alimentación). Se reserva con seña del 50% (${FICN_PRECIOS.mitad}). 2 cupos con 50% de descuento para personas con experiencia previa (hospedaje en carpa propia).`,
-    href: '/cursos/formacion-construccion-natural', whatsapp: waLink(WHATSAPP_PRINCIPAL, 'Hola, quiero postularme a la Formación Integral en Construcción Natural (arranca el 21 de septiembre)'),
-  },
-  {
-    slug: 'formacion-integral-intensivo', badge: 'Intensivo · 3 u 8 días', name: 'Formación Integral — Intensivo',
-    tag: '10, 11 y 12 de octubre · o toda la semana hasta el 17 · San Marcos Sierras',
-    desc: 'La versión corta de la Formación Integral: en 3 días recorrés la secuencia completa de un muro de tierra — adobe y quincha, revoque grueso, revoque fino y pintura. Quedate hasta el 17 y sumás techo verde, aberturas y carpintería.',
-    img: '/img/cursos/casualidad/1.jpg',
-    datos: [{ label: 'Cuándo', val: '10, 11 y 12 oct · o hasta el 17' }, { label: 'Lugar', val: 'San Marcos Sierras · Hospedaje en Tay Pichín' }, { label: 'Modalidad', val: 'Práctica intensiva en obra' }, { label: 'Cupos', val: 'Cupo máximo 25 personas' }],
-    contenidos: ['Muros de adobe y quincha', 'Revoque grueso', 'Revoque fino y pinturas', 'Techo verde', 'Radiestesia y geobiología', 'Arquitectura simbiótica', 'Carpintería de obra'],
-    precio: '$120.000 – $250.000 ARS', precioNote: 'Según camping u habitación compartida, y 3 días o semana completa. Precio de lanzamiento.',
-    href: '/cursos/formacion-integral-intensivo', whatsapp: waLink(WHATSAPP_PRINCIPAL, 'Hola, quiero inscribirme al Intensivo de Formación Integral (10 de octubre)'),
-  },
   {
     slug: 'bioarquitectura', badge: BIOARQ.badge, name: BIOARQ.name,
     tag: `${BIOARQ_FECHAS} · Tay Pichín`,
@@ -182,6 +168,8 @@ const FALLBACK_CURSOS: Curso[] = [
 ];
 
 const FALLBACK_PROXIMOS: ProximoItem[] = [
+  { slug: 'formacion-construccion-natural', badge: 'Formación intensiva · 2 meses', name: 'Formación Integral en Construcción Natural', desc: 'Dos meses viviendo una obra real de principio a fin: de los cimientos al techo de una cabaña completa. Estructura de madera, adobe y quincha, techos vivos, revoques de barro y cal, biofiltros y cosecha de lluvia. La edición 2026 terminó — nuevas fechas a confirmar.', img: '/img/cursos/bioarquitectura/1.jpg', whatsapp: waLink(WHATSAPP_PRINCIPAL, 'Hola, quiero info de la Formación Integral en Construcción Natural y sus próximas fechas') },
+  { slug: 'formacion-integral-intensivo', badge: 'Intensivo · 3 u 8 días', name: 'Formación Integral — Intensivo', desc: 'La versión corta de la Formación Integral: en tres días recorrés la secuencia completa de un muro de tierra — adobe y quincha, revoque grueso, revoque fino y pintura. La edición 2026 terminó — nuevas fechas a confirmar.', img: '/img/cursos/casualidad/1.jpg', whatsapp: waLink(WHATSAPP_PRINCIPAL, 'Hola, quiero info del Intensivo de Formación Integral y sus próximas fechas') },
   { slug: 'cultivo-girgolas',             badge: 'Taller modular · Presencial', name: 'Cultivo de Gírgolas', desc: 'Tres encuentros independientes para aprender todo el proceso: biología del hongo, producción casera y escala productiva. FUNGO × Tay Pichín. Nuevas fechas a confirmar.', img: '/img/cursos/cultivo-girgolas/1.jpg', whatsapp: waLink(WHATSAPP_PRINCIPAL, 'Hola, quiero info del Taller de Cultivo de Gírgolas y sus próximas fechas') },
   { slug: 'diseno-ecosistemico-del-agua', badge: 'Taller presencial', name: 'Diseño Ecosistémico del Agua', desc: 'Hidrología regenerativa aplicada al territorio. Zanjas de infiltración, captación de lluvia, humedales y cuencas vivas. Lectura del paisaje e intervención con criterio ecosistémico.', img: '/img/cursos/vueltatierra/3.jpg', whatsapp: waLink(WHATSAPP_PRINCIPAL, 'Hola, quiero anotarme para el taller de Diseño Ecosistémico del Agua') },
   { slug: 'biopiscinas',                  badge: 'Taller presencial', name: 'Biopiscinas',                   desc: 'Diseño y construcción de piscinas naturales que se autorregulan sin químicos. Sistemas biológicos de filtración, plantas acuáticas y equilibrio ecológico para nadar en agua viva.', img: '/img/taypichin/carousel/5.jpg', whatsapp: waLink(WHATSAPP_PRINCIPAL, 'Hola, quiero anotarme para el taller de Biopiscinas') },
@@ -201,7 +189,7 @@ function GridCardLarge({ c, idx }: { c: TodoItem; idx: number }) {
     <Link href={`/cursos/${c.slug}`} className="group relative block aspect-[4/3] overflow-hidden bg-ink-800">
       <Image src={c.img} alt={c.name} fill priority={idx < 4}
         className="object-cover transition-transform duration-300 group-hover:scale-105"
-        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
+        sizes="(max-width: 640px) 50vw, 25vw" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/15 to-transparent" />
       {c.online && (
         <span className="absolute top-3 left-3 text-[10px] font-sans font-bold uppercase tracking-widest bg-moss-700 text-bone-50 px-2 py-0.5">Online</span>
@@ -324,9 +312,14 @@ export default async function CursosPage() {
   const proximos = FALLBACK_PROXIMOS;
   const inmersionWa = waLink(WHATSAPP_PRINCIPAL, 'Hola, quiero info de la Inmersión Viva');
 
-  // Vigentes: 2 filas de 3 (las 3 presenciales insignia + las 3 online) y, abajo,
-  // las dos propuestas de voluntariado a todo el ancho. Las sin fecha confirmada
-  // van en su propia fila aparte, apagadas.
+  // Vigentes: una fila con las que tienen fecha o están disponibles y, abajo, las
+  // dos propuestas de voluntariado a todo el ancho. Las sin fecha confirmada van
+  // en su propia fila aparte, apagadas.
+  //
+  // La grilla es de 4 columnas desde `sm` porque hoy quedan cuatro: el intensivo
+  // de bioarquitectura y las tres online. Eran seis hasta que la Formación
+  // Integral y su intensivo terminaron sus ediciones 2026 (21/12/2026) y pasaron
+  // a la fila de abajo.
   //
   // El orden de ANCHO es el orden en que se muestran, y no es casual: la
   // convocatoria con fecha va antes que la abierta todo el año porque vence.
@@ -361,7 +354,7 @@ export default async function CursosPage() {
       <section className="bg-ink-900 py-10 px-6 border-b border-ink-700">
         <div className="max-w-editorial mx-auto">
           <p className="text-xs font-sans font-bold uppercase tracking-widest text-clay-200 mb-5 text-center">Todas las formaciones</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {gridVigentes.map((c, idx) => <GridCardLarge key={c.slug} c={c} idx={idx} />)}
           </div>
           {anchoCards.map(c => (
@@ -397,7 +390,7 @@ export default async function CursosPage() {
       {/* CURSOS PRINCIPALES */}
       <section className="bg-bone-50 py-20 md:py-28 px-6">
         <div className="max-w-editorial mx-auto mb-14">
-          <p className="text-xs font-sans font-bold uppercase tracking-widest text-clay-700 mb-3">Formaciones · 2026</p>
+          <p className="text-xs font-sans font-bold uppercase tracking-widest text-clay-700 mb-3">{EYEBROW_FORMACIONES}</p>
           <h2 className="font-display text-4xl md:text-5xl text-ink-950">Todos los<br /><em>cursos.</em></h2>
           <p className="mt-4 font-sans text-ink-700 text-base max-w-xl">
             Presenciales en Tay Pichín, online en vivo y a tu ritmo. Elegí la formación que más resuena con tu camino.
