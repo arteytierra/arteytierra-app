@@ -7,7 +7,7 @@ import {
   decidirPorton,
   portonArmado,
 } from '@arteytierra/config/porton';
-import { esExenta } from '@/lib/porton-rutas';
+import { esArchivo, esExenta } from '@/lib/porton-rutas';
 
 const RUTAS_PROTEGIDAS = ['/mapa'];
 
@@ -43,6 +43,9 @@ export async function middleware(request: NextRequest) {
     });
     return guardada;
   }
+
+  // Un archivo no paga la sesión: ver `esArchivo` en `lib/porton-rutas.ts`.
+  if (esArchivo(pathname)) return NextResponse.next({ request });
 
   let response = NextResponse.next({ request });
 
@@ -106,8 +109,21 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
+/*
+ * Hasta el 21/12/2026 el matcher dejaba afuera, además, `favicon.ico` y todo lo
+ * que terminara en `.svg .png .jpg .jpeg .webp .ico`. Con el portón puesto eso
+ * era un agujero de una sola adivinanza: `app.acequia.app/cualquiera.png` no
+ * pasaba por el middleware y contestaba el 404 propio de Next —10 kB con el
+ * `<title>` «acequia · Diseño ecosistémico del territorio» y «Arte y Tierra»
+ * dos veces—, mientras que `/`, `/login` y `/mapa` devolvían cero bytes.
+ * Cualquier nombre inventado con `.png` al final servía.
+ *
+ * Quedan afuera sólo `_next/static` y `_next/image`, que son los que el
+ * informe compartido necesita para dibujarse en la máquina de un cliente que
+ * no tiene la llave. Las dos imágenes que ese informe pide de `public/`
+ * —`/marca/firma-negro.png` y `/marca/logo-negro.png`, los dos `<img>` de
+ * `InformeView.tsx`— ahora pasan por el portón y las exime `esExenta`.
+ */
 export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|webp|ico)$).*)',
-  ],
+  matcher: ['/((?!_next/static|_next/image).*)'],
 };

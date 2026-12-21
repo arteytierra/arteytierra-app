@@ -12,6 +12,8 @@
  * que vive en otro repositorio. Si alguno cambia de un lado y no del otro, la
  * misma llave abre un dominio y no el otro.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   COOKIE_PORTON,
@@ -23,7 +25,7 @@ import {
   llaveInsuficiente,
   portonArmado,
 } from '@arteytierra/config/porton';
-import { esExenta } from '@/lib/porton-rutas';
+import { esArchivo, esExenta } from '@/lib/porton-rutas';
 
 /** Una llave de las que de verdad se usan: 32 caracteres. */
 const LLAVE = 'K7mQ2xZv9Lpa4RtN6wYc8EjH3bUd5SgF';
@@ -226,6 +228,14 @@ describe('qué rutas de acequia quedan afuera del portón', () => {
     expect(esExenta('/auth/nueva-password/x')).toBe(false);
   });
 
+  it('las dos imágenes de marca que el informe pide pasan', () => {
+    // `InformeView.tsx` las trae con `<img src="/marca/...">`. Sin esto, el
+    // informe compartido le llega al cliente con dos cuadritos rotos.
+    expect(esExenta('/marca/firma-negro.png')).toBe(true);
+    expect(esExenta('/marca/logo-negro.png')).toBe(true);
+    expect(esExenta('/marca')).toBe(false);
+  });
+
   it('nada más se exime, y `/api` menos que nada', () => {
     // `/api` son proxies a datos abiertos que el navegador llama con la cookie
     // puesta; el informe compartido no pide nada de ahí.
@@ -234,8 +244,64 @@ describe('qué rutas de acequia quedan afuera del portón', () => {
     expect(esExenta('/login')).toBe(false);
     expect(esExenta('/registro')).toBe(false);
     expect(esExenta('/api/clima')).toBe(false);
+    // El agujero de la tercera vuelta: cualquier nombre con `.png` al final
+    // salteaba el middleware entero por el `matcher`, y contestaba con la
+    // página con marca mientras `/login` devolvía cero bytes.
+    expect(esExenta('/cualquiera.png')).toBe(false);
+    expect(esExenta('/favicon.ico')).toBe(false);
+    expect(esExenta('/img/guia/algo.png')).toBe(false);
     // Un prefijo que apenas empieza igual no es el prefijo.
     expect(esExenta('/informes/abc')).toBe(false);
     expect(esExenta('/authorize/abc')).toBe(false);
+  });
+});
+
+describe('un archivo no paga la llamada a Supabase', () => {
+  it('distingue un archivo de una pantalla', () => {
+    expect(esArchivo('/marca/logo-negro.png')).toBe(true);
+    expect(esArchivo('/favicon.ico')).toBe(true);
+    expect(esArchivo('/sw.js')).toBe(true);
+    expect(esArchivo('/mapa')).toBe(false);
+    expect(esArchivo('/')).toBe(false);
+    expect(esArchivo('/informe/abc123')).toBe(false);
+  });
+
+  it('el punto de una carpeta no convierte la pantalla en archivo', () => {
+    // Mira sólo el último segmento.
+    expect(esArchivo('/carpeta.vieja/mapa')).toBe(false);
+  });
+});
+
+describe('el matcher del middleware no deja agujeros por extensión', () => {
+  /* `esExenta` sola no alcanza: una ruta que el `matcher` deja afuera no llega
+     nunca al portón, por más que `esExenta` diga que no está exenta. Ese fue
+     el tercer agujero del 21/12/2026 —cualquier nombre con `.png` al final
+     salteaba el middleware entero— y es invisible desde los tests de la
+     función. Por eso éste lee el archivo. */
+  const middleware = readFileSync(join(process.cwd(), 'middleware.ts'), 'utf8');
+
+  /** Sin comentarios: el de arriba del matcher cita las extensiones viejas. */
+  const sinComentarios = middleware
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/^\s*\/\/.*$/gm, '');
+
+  const matcher = sinComentarios.match(/matcher: \[([^\]]*)\]/)?.[1] ?? '';
+
+  it('ninguna extensión de imagen queda afuera del portón', () => {
+    // Se mira el matcher y no el archivo entero: «ico» es una sílaba, un
+    // identificador cualquiera la tendría y el test fallaría por nada.
+    expect(matcher).not.toBe('');
+    for (const ext of ['svg', 'png', 'jpg', 'jpeg', 'webp', 'ico']) {
+      expect(matcher).not.toContain(ext);
+    }
+    expect(matcher).not.toContain('favicon');
+  });
+
+  it('sólo `_next/static` y `_next/image` quedan afuera', () => {
+    // Son los dos que el informe compartido necesita para dibujarse en la
+    // máquina de un cliente que no trae la llave.
+    expect(matcher).toContain('_next/static');
+    expect(matcher).toContain('_next/image');
+    expect(matcher.match(/_next\//g)).toHaveLength(2);
   });
 });
