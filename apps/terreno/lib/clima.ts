@@ -290,31 +290,25 @@ interface PowerResponse {
 const DAYS_IN_MONTH = [31,28,31,30,31,30,31,31,30,31,30,31] as const;
 const MONTH_KEYS    = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'] as const;
 
-export async function obtenerClima(lat: number, lng: number): Promise<DatosClima> {
-  const url = `/api/clima?lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}`;
-
-  const res = await fetch(url, { signal: AbortSignal.timeout(35_000) });
-  // Si NASA (o el gateway de Vercel por timeout) devuelve un body vacío o no-JSON,
-  // res.json() tira "Unexpected end of JSON input". Lo traducimos a algo accionable.
-  let json: PowerResponse & { error?: string };
-  try {
-    json = await res.json() as PowerResponse & { error?: string };
-  } catch {
-    throw new Error(
-      res.ok
-        ? 'El servidor de clima (NASA POWER) tardó demasiado. Reintentá en unos segundos.'
-        : `El servidor de clima respondió ${res.status}. Reintentá en unos segundos.`,
-    );
-  }
-  if (json.error) throw new Error(json.error);
-  if (!res.ok) throw new Error(`NASA POWER respondió con error ${res.status}.`);
-  const param = json.properties.parameter;
-
-  // La altura de la celda, que POWER manda y hasta ahora se tiraba. Con ella se
-  // corrige la temperatura en montaña; sin ella no se corrige nada.
-  const alturaCelda = json.geometry?.coordinates?.[2];
-  const altura_celda_m = Number.isFinite(alturaCelda) ? alturaCelda : undefined;
-
+/**
+ * Los doce meses, calculados desde el bloque `properties.parameter` que devuelve
+ * el endpoint de climatología de NASA POWER.
+ *
+ * Existe como función aparte, y exportada, porque hay dos consumidores: el
+ * cliente, que pide el dato por `/api/clima` y lo ensambla con Köppen, Daymet
+ * y la corrección por altura, y el prediagnóstico público, que lo pide del lado
+ * del servidor y no ensambla nada. Escribir el parseo dos veces es la falla que
+ * en este repo ya apareció tres veces: el mismo criterio en dos archivos se
+ * corrige una vez y sigue mal en el otro.
+ *
+ * Unidades de entrada: PRECTOTCORR en mm/día, temperaturas en grados Celsius,
+ * WS10M en m/s, WD10M en grados desde el norte, RH2M en por ciento,
+ * ALLSKY_SFC_SW_DWN en MJ/m²/día. Las de salida son las de `MesDato`.
+ */
+export function mesesDePower(
+  lat: number,
+  param: Record<string, Record<string, number>>,
+): MesDato[] {
   const precip  = param['PRECTOTCORR'] ?? {};
   const tmean   = param['T2M'] ?? {};
   const tmax    = param['T2M_MAX'] ?? {};
@@ -373,6 +367,36 @@ export async function obtenerClima(lat: number, lng: number): Promise<DatosClima
       helada_riesgo: tmin_c <= 3,
     };
   });
+  return meses;
+}
+
+export async function obtenerClima(lat: number, lng: number): Promise<DatosClima> {
+  const url = `/api/clima?lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}`;
+
+  const res = await fetch(url, { signal: AbortSignal.timeout(35_000) });
+  // Si NASA (o el gateway de Vercel por timeout) devuelve un body vacío o no-JSON,
+  // res.json() tira "Unexpected end of JSON input". Lo traducimos a algo accionable.
+  let json: PowerResponse & { error?: string };
+  try {
+    json = await res.json() as PowerResponse & { error?: string };
+  } catch {
+    throw new Error(
+      res.ok
+        ? 'El servidor de clima (NASA POWER) tardó demasiado. Reintentá en unos segundos.'
+        : `El servidor de clima respondió ${res.status}. Reintentá en unos segundos.`,
+    );
+  }
+  if (json.error) throw new Error(json.error);
+  if (!res.ok) throw new Error(`NASA POWER respondió con error ${res.status}.`);
+  const param = json.properties.parameter;
+
+  // La altura de la celda, que POWER manda y hasta ahora se tiraba. Con ella se
+  // corrige la temperatura en montaña; sin ella no se corrige nada.
+  const alturaCelda = json.geometry?.coordinates?.[2];
+  const altura_celda_m = Number.isFinite(alturaCelda) ? alturaCelda : undefined;
+
+  const meses = mesesDePower(lat, param);
+  const wdir  = param['WD10M'] ?? {};
 
   // Dirección predominante del viento. El valor anual de POWER queda como
   // respaldo: la dirección que se publica la calcula `ensamblar` con los doce

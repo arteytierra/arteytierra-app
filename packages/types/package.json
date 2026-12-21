@@ -6,7 +6,8 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./database": "./src/database.ts"
+    "./database": "./src/database.ts",
+    "./prediagnostico": "./src/prediagnostico.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

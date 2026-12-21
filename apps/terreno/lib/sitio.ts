@@ -43,6 +43,11 @@ export const ACEQUIA_APP_URL = `https://${ACEQUIA_APP_HOST}`;
  * filtra una pantalla de cuenta a un buscador.
  */
 export const RUTAS_PUBLICAS = [
+  // La prioridad más alta del sitio, y no por entusiasmo: es la única página
+  // que devuelve un resultado del predio de quien entra sin pedirle cuenta, y
+  // por eso es la que tiene sentido que un buscador traiga primero. La guía
+  // explica lo que la app hace; ésta lo hace.
+  { path: '/prediagnostico', prioridad: 1.0, frecuencia: 'monthly' as const },
   { path: '/guia',       prioridad: 0.9, frecuencia: 'monthly' as const },
   // El botón de arrepentimiento TIENE que ser alcanzable sin sesión: la
   // Resolución 424/2020 pide que el consumidor pueda revocar sin trámite, y
