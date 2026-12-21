@@ -32,6 +32,9 @@ importers:
       '@arteytierra/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@arteytierra/ia':
+        specifier: workspace:*
+        version: link:../../packages/ia
       '@arteytierra/types':
         specifier: workspace:*
         version: link:../../packages/types
@@ -141,6 +144,9 @@ importers:
       '@arteytierra/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@arteytierra/ia':
+        specifier: workspace:*
+        version: link:../../packages/ia
       '@arteytierra/types':
         specifier: workspace:*
         version: link:../../packages/types
@@ -246,6 +252,12 @@ importers:
         version: 5.9.3
 
   packages/i18n:
+    devDependencies:
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
+  packages/ia:
     devDependencies:
       typescript:
         specifier: ^5.7.2

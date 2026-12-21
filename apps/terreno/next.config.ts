@@ -40,7 +40,7 @@ const config: NextConfig = {
       { protocol: 'https', hostname: '**.supabase.co' },
     ],
   },
-  transpilePackages: ['@arteytierra/config', '@arteytierra/types'],
+  transpilePackages: ['@arteytierra/config', '@arteytierra/ia', '@arteytierra/types'],
   /**
    * El mapa Köppen de 1 km es un archivo de datos, no un import: el tracer de
    * Next no puede verlo siguiendo el código, así que hay que nombrarlo. Sin

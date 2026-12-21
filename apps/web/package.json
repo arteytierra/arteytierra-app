@@ -17,6 +17,7 @@
   "dependencies": {
     "@arteytierra/config": "workspace:*",
     "@arteytierra/i18n": "workspace:*",
+    "@arteytierra/ia": "workspace:*",
     "@arteytierra/types": "workspace:*",
     "@arteytierra/ui": "workspace:*",
     "@supabase/ssr": "^0.5.2",
