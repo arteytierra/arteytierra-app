@@ -23,6 +23,7 @@ import {
   llaveInsuficiente,
   portonArmado,
 } from '@arteytierra/config/porton';
+import { esExenta } from '@/lib/porton-rutas';
 
 /** Una llave de las que de verdad se usan: 32 caracteres. */
 const LLAVE = 'K7mQ2xZv9Lpa4RtN6wYc8EjH3bUd5SgF';
@@ -186,5 +187,41 @@ describe('los dos literales que también están en el otro repositorio', () => {
     // otro repositorio en el mismo movimiento.
     expect(COOKIE_PORTON).toBe('porton');
     expect(PARAM_LLAVE).toBe('llave');
+  });
+});
+
+describe('qué rutas de acequia quedan afuera del portón', () => {
+  it('el informe compartido y el callback de Supabase pasan', () => {
+    // Las dos únicas que tienen que abrirle a alguien que no trae la llave.
+    expect(esExenta('/informe/abc123')).toBe(true);
+    expect(esExenta('/informe/borrador')).toBe(true);
+    expect(esExenta('/auth/callback')).toBe(true);
+    expect(esExenta('/auth/nueva-password')).toBe(true);
+  });
+
+  it('el prefijo pelado no se exime', () => {
+    /* Esto es lo que estaba mal el 21/12/2026 y se vio en producción:
+       `app.acequia.app/informe`, sin token, caía en la exención y contestaba
+       el 404 propio de Next, 10 kB con el nombre del producto, el lema y
+       «Arte y Tierra» dos veces. Dos palabras tipeadas y el portón no servía
+       de nada. Un prefijo pelado no lleva token ni código: nadie legítimo lo
+       pide. La barra sola tampoco, que es la misma ruta escrita distinto. */
+    expect(esExenta('/informe')).toBe(false);
+    expect(esExenta('/informe/')).toBe(false);
+    expect(esExenta('/auth')).toBe(false);
+    expect(esExenta('/auth/')).toBe(false);
+  });
+
+  it('nada más se exime, y `/api` menos que nada', () => {
+    // `/api` son proxies a datos abiertos que el navegador llama con la cookie
+    // puesta; el informe compartido no pide nada de ahí.
+    expect(esExenta('/')).toBe(false);
+    expect(esExenta('/mapa')).toBe(false);
+    expect(esExenta('/login')).toBe(false);
+    expect(esExenta('/registro')).toBe(false);
+    expect(esExenta('/api/clima')).toBe(false);
+    // Un prefijo que apenas empieza igual no es el prefijo.
+    expect(esExenta('/informes/abc')).toBe(false);
+    expect(esExenta('/authorize/abc')).toBe(false);
   });
 });

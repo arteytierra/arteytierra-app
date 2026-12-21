@@ -7,28 +7,9 @@ import {
   decidirPorton,
   portonArmado,
 } from '@arteytierra/config/porton';
+import { esExenta } from '@/lib/porton-rutas';
 
 const RUTAS_PROTEGIDAS = ['/mapa'];
-
-/**
- * Lo que el portón deja pasar sin llave, y por qué cada una.
- *
- *   · `/informe` — el informe compartido es la única pantalla de acequia hecha
- *     para que la abra alguien de afuera: Jonatan le manda el enlace a un
- *     cliente. Taparla no esconde nada que él no esté mostrando a propósito, y
- *     el token de la URL ya la protege de todos los demás. Si cayera acá, el
- *     portón rompería la única función del producto que mira hacia afuera.
- *   · `/auth` — el callback que vuelve de Supabase con el código. Quien llega
- *     ahí ya pasó por `/login`, así que trae la cookie igual; se exime para que
- *     una cookie vencida a mitad del rulo no deje a nadie trabado en un 404 sin
- *     forma de volver a entrar.
- *
- * `/api` **no** está exento. Son proxies a datos abiertos que el navegador
- * llama con la cookie puesta, y el informe compartido no los usa —lo comprobado
- * el 21/12/2026: `InformeView` no pide nada a `/api`—. Si algún día el informe
- * necesita uno, hay que eximir ese path acá o el informe sale sin ese dato.
- */
-const EXENTAS = ['/informe', '/auth'];
 
 /** 404 pelado: sin cuerpo, sin marca, sin pedir nada. No dice que haya algo. */
 function cerrado(): NextResponse {
@@ -46,7 +27,7 @@ export async function middleware(request: NextRequest) {
   const decision = decidirPorton({
     url: request.url,
     cookie: request.cookies.get(COOKIE_PORTON)?.value,
-    exento: EXENTAS.some(r => pathname === r || pathname.startsWith(r + '/')),
+    exento: esExenta(pathname),
     llave,
   });
 
