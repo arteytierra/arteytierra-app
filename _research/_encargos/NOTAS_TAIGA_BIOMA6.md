@@ -230,9 +230,11 @@ reserva ni pasturas.
 
 Tres llegan al techo de reserva (710, 714, 720): las tres grandes de Siberia,
 dos por permafrost y una por turba. Con estas, doce fichas del catálogo están en
-el techo de 30. **Sigue pendiente la decisión de Jonatan**: el techo no puede
-decir «proteger urgente», sólo «proteger», y ya son doce las que querrían decir
-lo primero.
+el techo de 30. ~~**Sigue pendiente la decisión de Jonatan**~~ **decidida el
+21/12/2026**: el techo se queda en 30 y no hay «proteger urgente», porque es el
+tope de una escala de aptitud y no una escala de urgencia; lo que un caso
+extremo tiene de más se dice en la `razon`. (Y el recuento de acá era de un
+subconjunto: las fichas en el techo son 31, no doce.)
 
 El forestal se invierte exactamente donde el suelo manda y no donde la
 temporada: el 720 tiene 847 a 1.246 grados-día (de los mejores del bioma) y

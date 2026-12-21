@@ -192,6 +192,14 @@ describe('Bermuda: la ficha que cierra el bioma 3 y el reino neártico', () => {
     // África y Globales, así que una ficha de cualquiera de los otros once
     // bloques podía pasarse del techo sin que nada lo viera. Bermuda entró al
     // techo desde América y lo confirmó: ese it no se movió.
+    //
+    // Desde el 21/12/2026 esta red ya no vigila un número provisorio: Jonatan
+    // decidió que el techo se queda en 30 y que no hay «proteger urgente». Así
+    // que un 35 acá no es una ficha que se adelantó a una discusión abierta,
+    // es una ficha que se salió de la escala. Ese día las que llegaban al techo
+    // eran 31 en el catálogo entero, y el número no se fija en una aserción a
+    // propósito: va a crecer en cada lote y lo que importa es el tope, no el
+    // recuento.
     const todas = Object.values({
       ...BIOMAS, ...BIOMAS_REGIONALES, ...BIOMAS_GLOBALES,
     }) as BiomaFicha[];

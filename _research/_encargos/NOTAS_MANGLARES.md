@@ -140,9 +140,14 @@ estaban ahí: las tres subieron desde el +20 del bioma 9, mientras que el bioma
 14 ya vale +30, así que los cinco africanos no subieron nada, nacieron en el
 techo. Son ocho fichas en el techo y el test lo fija.
 
-**Queda para Jonatan:** si el catálogo quiere distinguir «proteger» de
+~~**Queda para Jonatan:** si el catálogo quiere distinguir «proteger» de
 «proteger urgente», hace falta decidir un techo nuevo. No se decide desde una
-ficha.
+ficha.~~ **Decidido el 21/12/2026: el techo se queda en +30 y no se agrega
+«proteger urgente».** El delta modifica un puntaje de 0 a 100 y un +30 ya domina
+cualquier relieve, así que esto es el tope de una escala de aptitud y no una
+escala de urgencia; lo que un caso extremo tiene de más se dice en la `razon`,
+que es el texto que llega a la pantalla. El porqué quedó escrito en el docblock
+de `ModificadorAptitud` de `apps/terreno/lib/biomaTipos.ts`.
 
 ## Fuentes
 

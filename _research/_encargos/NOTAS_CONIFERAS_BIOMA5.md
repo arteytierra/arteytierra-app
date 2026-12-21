@@ -186,9 +186,10 @@ regional, un usuario con predio en el Gobi-Altái recibía el texto de Cascadia.
   10.1038/s41467-017-00336-7) ubica el linaje en Kazajistán y deja afuera a la
   población de Xinjiang, que resultó un ecotipo antiguo aislado. Las dos citas
   están en la ficha.
-- **Ninguna llega al techo de reserva de 30.** Siguen siendo dieciséis las que
-  lo comparten. El Khangai sube sólo +15 porque su protección declarada es 10
-  sobre 10.
+- **Ninguna llega al techo de reserva de 30.** El Khangai sube sólo +15 porque
+  su protección declarada es 10 sobre 10. (Las que llegan al techo son 31,
+  recontadas el 21/12/2026 sobre el catálogo entero; los lotes anteriores venían
+  contando subconjuntos.)
 - **El 748 dejó de ser el único 10 del catálogo.** Decía serlo en dos lugares y
   el Khangai también lo es; se corrigió el texto y hay un test que vigila que la
   afirmación de unicidad no vuelva. Una afirmación de superlativo se vence sola
@@ -223,5 +224,14 @@ regional, un usuario con predio en el Gobi-Altái recibía el texto de Cascadia.
   piedemonte árido —el punto del Bogda Shan está a 911 m y mide 189 mm con once
   meses secos— y la picea vive entre 1.500 y 2.700. Para decir el clima del
   rodal haría falta muestrear por banda de altura, no por punto interior.
-- **El techo de reserva** sigue siendo decisión de Jonatan, con dieciséis fichas
-  compartiéndolo y sin poder decir «proteger urgente».
+- ~~**El techo de reserva**~~ **decidido el 21/12/2026.** Jonatan resolvió que
+  el techo se queda en +30 y que no se agrega un nivel de «proteger urgente»:
+  para esas fichas alcanza con «proteger». El porqué quedó escrito donde vive la
+  escala, en el docblock de `ModificadorAptitud` de
+  `apps/terreno/lib/biomaTipos.ts`: el delta modifica un puntaje de 0 a 100 y un +30 ya domina
+  cualquier relieve, así que esto es el tope de una escala de aptitud y no una
+  escala de urgencia; la urgencia se dice en la `razon`, que es el texto que
+  llega a la pantalla. **De paso se recontó, porque las cuentas de los lotes
+  anteriores iban por subconjunto y no por catálogo: las fichas en el techo son
+  31** —29 regionales y dos biomas globales, el manglar y roca y hielo—, no doce
+  ni dieciséis.

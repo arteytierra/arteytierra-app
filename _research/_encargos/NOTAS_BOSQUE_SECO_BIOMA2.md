@@ -220,7 +220,8 @@ el catálogo ya usa como afirmación explícita): ahí el pastoreo sobre sabana 
 herramienta de renovación es el fuego.
 
 **Seis llegan al techo de reserva de 30.** Van **dieciséis fichas** en el techo
-en todo el catálogo. El techo sigue sin poder decir «proteger urgente», sólo
+en todo el catálogo. *(Corregido el 21/12/2026: ese recuento era de un
+subconjunto. Medidas sobre el catálogo entero son 31.)* El techo sigue sin poder decir «proteger urgente», sólo
 «proteger», y las seis de este lote lo muestran de nuevo: Yap tiene objetivo de
 conservación 92 % y nivel de protección **0**, Fiji tiene 1 sobre 10 con el 36 %
 de su flora exclusiva del bosque seco, y Nueva Caledonia conserva menos del 2 %
@@ -272,7 +273,17 @@ de alguien, así que se corrigió ahí mismo.
   superficie sembrada. La fuente nombra caña de azúcar y pino en Fiji, arrozal en
   Madagascar y el árbol del pan nativo en las Marianas, pero eso no es una lista
   curada contra `lib/especies.ts`.
-- **El techo de reserva**, ahora con dieciséis fichas compartiéndolo.
+- ~~**El techo de reserva**~~ **decidido el 21/12/2026.** Jonatan resolvió que
+  el techo se queda en +30 y que no se agrega un nivel de «proteger urgente»:
+  para esas fichas alcanza con «proteger». El porqué quedó escrito donde vive la
+  escala, en el docblock de `ModificadorAptitud` de
+  `apps/terreno/lib/biomaTipos.ts`: el delta modifica un puntaje de 0 a 100 y un +30 ya domina
+  cualquier relieve, así que esto es el tope de una escala de aptitud y no una
+  escala de urgencia; la urgencia se dice en la `razon`, que es el texto que
+  llega a la pantalla. **De paso se recontó, porque las cuentas de los lotes
+  anteriores iban por subconjunto y no por catálogo: las fichas en el techo son
+  31** —29 regionales y dos biomas globales, el manglar y roca y hielo—, no doce
+  ni dieciséis.
 - **Los biomas que siguen con faltantes**: 78 bosque húmedo tropical, 40
   desiertos, 33 pastizal montano, 33 bosque templado mixto, 32 tundra, 31 sabana
   tropical, 19 pastizal templado, **14 conífera templada** (todas paleárticas, el

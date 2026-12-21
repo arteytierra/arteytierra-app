@@ -135,9 +135,12 @@ describe('las dos últimas fichas del bioma 9 con fuente cerrada', () => {
     // 1 sobre 10 y perdió el 21 % de su manglar, y no puede decirlo con un
     // número más alto porque no hay número más alto. Lo dice en la razón, que
     // es el texto que llega a la pantalla. Subir el techo desde una ficha
-    // cambiaría la escala de todo el catálogo, y esa es una decisión de
-    // Jonatan y no de un lote. (Dos correcciones a lo que decía acá antes: el
-    // delta regional no se suma al del bioma, lo PISA, así que una ficha en 30
+    // cambiaría la escala de todo el catálogo, y esa era una decisión de
+    // Jonatan y no de un lote: la tomó el 21/12/2026 y el techo se queda en
+    // 30, sin nivel de «proteger urgente». El porqué está escrito donde vive
+    // la escala, en el docblock de `ModificadorAptitud` en `lib/biomaTipos.ts`.
+    // (Dos correcciones a lo que decía acá antes: el delta regional no se
+    // suma al del bioma, lo PISA, así que una ficha en 30
     // imprime 30 y no 30 más lo que traiga el bioma; y «no subieron nada,
     // nacieron en el techo» vale igual con esa semántica, porque el bioma 14 y
     // la ficha declaran los dos el mismo número.)
