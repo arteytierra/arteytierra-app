@@ -96,13 +96,15 @@ cuentas registradas y las 18 ajenas no habían dibujado un proyecto: entraron un
 vez el día del alta y no volvieron. **Ninguno de los dos valores se escribe en
 el repo** — los mails son datos personales y el repo estuvo público.
 
-Lo exento es `/informe/<token>`, la pantalla que Jonatan le manda a un cliente a
-propósito y que ya protege su token —taparla rompería la única función del
-producto que mira hacia afuera—, y `/auth/<algo>`, para que una cookie vencida a
-mitad del rulo de Supabase no deje a nadie trabado. **El prefijo pelado no se
-exime**: `/informe` sin token devolvía el 404 propio de Next, con el nombre del
-producto y el lema adentro, y dos palabras tipeadas alcanzaban para enterarse.
-La regla vive en `apps/terreno/lib/porton-rutas.ts` con su test.
+Lo exento es `/informe/<token>`, la pantalla que Jonatan le manda a un cliente
+a propósito y que ya protege su token —taparla rompería la única función del
+producto que mira hacia afuera—, y las dos rutas de `/auth` nombradas una por
+una, `callback` y `nueva-password`, para que una cookie vencida a mitad del
+rulo de Supabase no deje a nadie trabado. **Ni un prefijo pelado ni `/auth`
+entero se eximen**: `/informe` sin token devolvía el 404 propio de Next, con el
+nombre del producto y el lema adentro, y después `/auth/loquesea` servía la
+misma página; las dos veces alcanzaba con adivinar una palabra. La regla vive
+en `apps/terreno/lib/porton-rutas.ts` con su test.
 
 **`/mapa` y `/informe/*` están detrás de login.** No se pueden verificar desde
 el navegador del agente y no se consultan endpoints de producción. Esas rutas

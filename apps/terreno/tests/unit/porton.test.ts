@@ -191,25 +191,39 @@ describe('los dos literales que también están en el otro repositorio', () => {
 });
 
 describe('qué rutas de acequia quedan afuera del portón', () => {
-  it('el informe compartido y el callback de Supabase pasan', () => {
-    // Las dos únicas que tienen que abrirle a alguien que no trae la llave.
+  it('el informe compartido pasa, con el token que sea', () => {
     expect(esExenta('/informe/abc123')).toBe(true);
     expect(esExenta('/informe/borrador')).toBe(true);
+  });
+
+  it('las dos rutas de auth pasan, nombradas una por una', () => {
     expect(esExenta('/auth/callback')).toBe(true);
     expect(esExenta('/auth/nueva-password')).toBe(true);
   });
 
   it('el prefijo pelado no se exime', () => {
-    /* Esto es lo que estaba mal el 21/12/2026 y se vio en producción:
+    /* Lo que estaba mal el 21/12/2026 y se vio en producción:
        `app.acequia.app/informe`, sin token, caía en la exención y contestaba
        el 404 propio de Next, 10 kB con el nombre del producto, el lema y
-       «Arte y Tierra» dos veces. Dos palabras tipeadas y el portón no servía
-       de nada. Un prefijo pelado no lleva token ni código: nadie legítimo lo
-       pide. La barra sola tampoco, que es la misma ruta escrita distinto. */
+       «Arte y Tierra» dos veces. Una palabra tipeada y el portón no servía de
+       nada. Un prefijo pelado no lleva token: nadie legítimo lo pide. La barra
+       sola tampoco, que es la misma ruta escrita distinto. */
     expect(esExenta('/informe')).toBe(false);
     expect(esExenta('/informe/')).toBe(false);
     expect(esExenta('/auth')).toBe(false);
     expect(esExenta('/auth/')).toBe(false);
+  });
+
+  it('bajo `/auth` no pasa nada que no esté nombrado', () => {
+    /* El segundo agujero del mismo día: cerrado el prefijo pelado,
+       `/auth/loquesea` seguía sirviendo la misma página con marca, porque
+       eximir `/auth/` entero es eximir todo lo que alguien quiera tipear ahí
+       abajo. Son dos rutas, están escritas en el código, y nombrarlas cuesta
+       acordarse de agregar la tercera —que falla ruidosamente— mientras que el
+       prefijo cuesta una filtración callada. */
+    expect(esExenta('/auth/loquesea')).toBe(false);
+    expect(esExenta('/auth/callback/extra')).toBe(false);
+    expect(esExenta('/auth/nueva-password/x')).toBe(false);
   });
 
   it('nada más se exime, y `/api` menos que nada', () => {
