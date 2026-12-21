@@ -27,20 +27,28 @@
 const EXENTAS_PREFIJO = ['/informe', '/marca'] as const;
 
 /**
- * Rutas exactas: son dos, están escritas en el código y se pueden nombrar.
+ * Rutas exactas: una sola, está escrita en el código y se puede nombrar.
  *
- *   · `/auth/callback` — donde vuelve Supabase con el código. Lo arman
- *     `LoginForm.tsx` y `RegistroForm.tsx` como `redirectTo`.
- *   · `/auth/nueva-password` — adonde cae quien pidió restablecer la clave,
- *     después de pasar por el callback.
+ * `/auth/callback` es donde vuelve Supabase con el código; lo arman
+ * `LoginForm.tsx` y `RegistroForm.tsx` como `redirectTo`. Se exime para que una
+ * cookie vencida a mitad del rulo no deje a nadie trabado sin forma de volver a
+ * entrar, y no filtra nada: contesta un 307 sin cuerpo.
  *
- * Se eximen para que una cookie vencida a mitad del rulo no deje a nadie
- * trabado en un 404 sin forma de volver a entrar. Si mañana aparece una ruta
- * nueva bajo `/auth`, hay que agregarla acá o va a devolver un 404 pelado y
- * quien la debuguee no va a entender por qué: ese es el precio de nombrarlas
- * una por una, y se paga a propósito (ver abajo).
+ * `/auth/nueva-password` **no** está exenta, y es una decisión con un costo.
+ * Servía una página entera con marca —`<title>` «acequia · Nueva contraseña» y
+ * «acequia» siete veces— a cualquiera que adivinara dos palabras, que es la
+ * misma filtración que el portón vino a tapar. Lo que cuesta cerrarla: quien
+ * restablezca la clave desde una máquina que no tiene la cookie va a caer en un
+ * 404 en blanco después de clickear el mail. Se arregla abriendo primero el
+ * enlace con `?llave=` en esa máquina; está anotado en el instructivo de la
+ * llave. Se prefiere esa molestia, que pasa una vez cada mucho y se resuelve
+ * sola, a una página con el nombre del producto servida a cualquiera.
+ *
+ * Si mañana aparece una ruta nueva bajo `/auth`, hay que agregarla acá o va a
+ * devolver un 404 pelado y quien la debuguee no va a entender por qué: ese es
+ * el precio de nombrarlas una por una, y se paga a propósito (ver abajo).
  */
-const EXENTAS_EXACTAS = ['/auth/callback', '/auth/nueva-password'] as const;
+const EXENTAS_EXACTAS = ['/auth/callback'] as const;
 
 /**
  * Exenta `/informe/<algo>` y las dos rutas de `/auth`, y nada más.

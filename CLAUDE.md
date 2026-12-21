@@ -98,13 +98,23 @@ el repo** — los mails son datos personales y el repo estuvo público.
 
 Lo exento es `/informe/<token>`, la pantalla que Jonatan le manda a un cliente
 a propósito y que ya protege su token —taparla rompería la única función del
-producto que mira hacia afuera—, y las dos rutas de `/auth` nombradas una por
-una, `callback` y `nueva-password`, para que una cookie vencida a mitad del
-rulo de Supabase no deje a nadie trabado. **Ni un prefijo pelado ni `/auth`
+producto que mira hacia afuera—, y `/auth/callback`, que contesta un 307 sin
+cuerpo y sin el cual una cookie vencida a mitad del rulo de Supabase deja a
+alguien trabado. `/auth/nueva-password` **no** está exenta a propósito: servía
+una página con marca a quien adivinara dos palabras, y el costo —restablecer la
+clave desde una máquina sin la cookie cae en un 404 en blanco— se arregla
+abriendo primero el enlace con la llave ahí. **Ni un prefijo pelado ni `/auth`
 entero se eximen**: `/informe` sin token devolvía el 404 propio de Next, con el
 nombre del producto y el lema adentro, y después `/auth/loquesea` servía la
-misma página; las dos veces alcanzaba con adivinar una palabra. La regla vive
-en `apps/terreno/lib/porton-rutas.ts` con su test.
+misma página; las dos veces alcanzaba con adivinar una palabra. Tampoco se
+salvan los archivos: el `matcher` dejaba afuera todo lo terminado en `.png`,
+`.svg`, `.jpg`, `.webp` o `.ico`, así que cualquier nombre inventado con esa
+cola servía la página con marca. Hoy del `matcher` quedan afuera sólo
+`_next/static` y `_next/image`, y las dos imágenes que el informe pide de
+`public/` se eximen por `/marca/`. La regla vive en
+`apps/terreno/lib/porton-rutas.ts` con su test, y hay otro test que lee el
+`matcher`, porque una ruta que el `matcher` deja afuera no llega nunca al
+portón por más que la función diga que no está exenta.
 
 **`/mapa` y `/informe/*` están detrás de login.** No se pueden verificar desde
 el navegador del agente y no se consultan endpoints de producción. Esas rutas

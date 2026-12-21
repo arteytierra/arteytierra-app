@@ -198,9 +198,18 @@ describe('qué rutas de acequia quedan afuera del portón', () => {
     expect(esExenta('/informe/borrador')).toBe(true);
   });
 
-  it('las dos rutas de auth pasan, nombradas una por una', () => {
+  it('el callback de Supabase pasa, nombrado', () => {
+    // Contesta un 307 sin cuerpo: no filtra nada y sin él una cookie vencida
+    // a mitad del rulo deja a alguien trabado sin forma de volver a entrar.
     expect(esExenta('/auth/callback')).toBe(true);
-    expect(esExenta('/auth/nueva-password')).toBe(true);
+  });
+
+  it('la pantalla de nueva contraseña no pasa, y es a propósito', () => {
+    /* Servía una página entera con marca a quien adivinara dos palabras. El
+       costo de cerrarla está asumido y escrito: restablecer la clave desde una
+       máquina sin la cookie cae en un 404 en blanco, y se arregla abriendo
+       primero el enlace con la llave en esa máquina. */
+    expect(esExenta('/auth/nueva-password')).toBe(false);
   });
 
   it('el prefijo pelado no se exime', () => {
@@ -225,7 +234,7 @@ describe('qué rutas de acequia quedan afuera del portón', () => {
        prefijo cuesta una filtración callada. */
     expect(esExenta('/auth/loquesea')).toBe(false);
     expect(esExenta('/auth/callback/extra')).toBe(false);
-    expect(esExenta('/auth/nueva-password/x')).toBe(false);
+    expect(esExenta('/auth/callback/extra')).toBe(false);
   });
 
   it('las dos imágenes de marca que el informe pide pasan', () => {
