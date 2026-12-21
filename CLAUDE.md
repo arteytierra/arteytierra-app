@@ -96,6 +96,12 @@ cuentas registradas y las 18 ajenas no habían dibujado un proyecto: entraron un
 vez el día del alta y no volvieron. **Ninguno de los dos valores se escribe en
 el repo** — los mails son datos personales y el repo estuvo público.
 
+**Lo exento se nombra uno por uno, y lo que cuelga de un prefijo exento se
+revisa**: cinco veces el 21/12/2026 la exención agarró de más —el prefijo
+pelado, `/auth/` entero, todas las extensiones de imagen en el `matcher`, la
+pantalla de al lado y el borrador del informe—, ninguna tiró excepción y las
+cinco salieron preguntándole al dominio con `curl`.
+
 Lo exento es `/informe/<token>`, la pantalla que Jonatan le manda a un cliente
 a propósito y que ya protege su token —taparla rompería la única función del
 producto que mira hacia afuera—, y `/auth/callback`, que contesta un 307 sin
@@ -114,7 +120,10 @@ cola servía la página con marca. Hoy del `matcher` quedan afuera sólo
 `public/` se eximen por `/marca/`. La regla vive en
 `apps/terreno/lib/porton-rutas.ts` con su test, y hay otro test que lee el
 `matcher`, porque una ruta que el `matcher` deja afuera no llega nunca al
-portón por más que la función diga que no está exenta.
+portón por más que la función diga que no está exenta. Un tercer test lee
+`app/informe/` y falla si aparece un hijo nuevo, porque `/informe/borrador` se
+había eximido solo por caer adentro del prefijo: es la vista previa del dueño,
+no el informe de un cliente, y contestaba 200 con marca a cualquiera.
 
 **`/mapa` y `/informe/*` están detrás de login.** No se pueden verificar desde
 el navegador del agente y no se consultan endpoints de producción. Esas rutas

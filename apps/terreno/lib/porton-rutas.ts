@@ -51,34 +51,33 @@ const EXENTAS_PREFIJO = ['/informe', '/marca'] as const;
 const EXENTAS_EXACTAS = ['/auth/callback'] as const;
 
 /**
- * Exenta `/informe/<algo>` y las dos rutas de `/auth`, y nada más.
+ * Lo que cuelga de un prefijo exento y aun así no se exime.
  *
- * Verificado en producción el 21/12/2026, dos veces. Primero eximía el prefijo
- * pelado y `app.acequia.app/informe`, sin token, contestaba el 404 propio de
- * Next: 10 kB con el `<title>` «acequia · Diseño ecosistémico del territorio»
- * y «Arte y Tierra» dos veces. Cerrado eso, `/auth/loquesea` seguía sirviendo
- * la misma página, porque eximir `/auth/` entero es eximir todo lo que alguien
- * quiera tipear ahí abajo. Las dos veces alcanzaba con adivinar una palabra
- * para enterarse del nombre del producto, del lema y de quién está atrás, que
- * es justo lo que el portón vino a tapar.
+ * `/informe/borrador` no es el informe de un cliente: es la vista previa del
+ * dueño, y sus datos salen del almacenamiento del navegador, no de un token.
+ * Para un desconocido renderiza la cáscara vacía —y con marca—, así que el
+ * 21/12/2026 contestaba 200 con 10 kB a cualquiera sólo por caer bajo
+ * `/informe/`. Quien lo usa de verdad es Jonatan, que siempre trae la cookie.
  *
- * Por eso bajo `/auth` van las rutas exactas y no el prefijo: son dos, están
- * escritas en el código, y nombrarlas cuesta acordarse de agregar la tercera
- * —que falla ruidosamente, del lado seguro— mientras que el prefijo cuesta una
- * filtración silenciosa.
+ * Es el quinto agujero del mismo día y el patrón ya tiene nombre: **cada vez
+ * que se exime algo se exime de más**. El prefijo era `/informe` en vez de
+ * `/informe/<token>`, después `/auth/` en vez de `/auth/callback`, después
+ * todas las extensiones de imagen, después la pantalla de al lado. Ninguno
+ * tiraba excepción; los cinco salieron preguntándole al dominio con `curl`.
+ * Por eso lo exento se nombra y lo que queda adentro de un prefijo se revisa
+ * uno por uno: `app/informe/` tiene exactamente dos hijos, `[token]` y
+ * `borrador`, y sólo el primero mira hacia afuera.
+ */
+export const NO_EXENTAS = ['/informe/borrador'] as const;
+
+/**
+ * Si el portón la deja pasar sin llave.
  *
- * El techo de todo esto, y queda escrito: `/informe/<token-equivocado>`
- * contesta igual con una página con marca, porque esa ruta tiene que abrirle a
- * un cliente de verdad y al que copió mal el enlace hay que decirle algo
- * legible. Quien adivine la ruta exacta se entera del nombre. Taparlo sería
- * dejar al cliente que tipeó mal frente a una página en blanco.
- *
- * `/api` tampoco está exento: son proxies a datos abiertos que el navegador
- * llama con la cookie puesta, y el informe compartido no pide nada de ahí
- * (comprobado el 21/12/2026). Si algún día lo necesita, hay que eximir ese
- * path o el informe sale sin ese dato.
+ * Primero lo que no, porque una excepción adentro de un prefijo exento es
+ * justamente lo que no se ve leyendo las listas de arriba.
  */
 export function esExenta(pathname: string): boolean {
+  if ((NO_EXENTAS as readonly string[]).includes(pathname)) return false;
   if ((EXENTAS_EXACTAS as readonly string[]).includes(pathname)) return true;
   return EXENTAS_PREFIJO.some(
     (r) => pathname.startsWith(r + '/') && pathname.length > r.length + 1,

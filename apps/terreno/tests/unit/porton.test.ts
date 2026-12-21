@@ -12,7 +12,7 @@
  * que vive en otro repositorio. Si alguno cambia de un lado y no del otro, la
  * misma llave abre un dominio y no el otro.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
@@ -25,7 +25,7 @@ import {
   llaveInsuficiente,
   portonArmado,
 } from '@arteytierra/config/porton';
-import { esArchivo, esExenta } from '@/lib/porton-rutas';
+import { NO_EXENTAS, esArchivo, esExenta } from '@/lib/porton-rutas';
 
 /** Una llave de las que de verdad se usan: 32 caracteres. */
 const LLAVE = 'K7mQ2xZv9Lpa4RtN6wYc8EjH3bUd5SgF';
@@ -195,7 +195,6 @@ describe('los dos literales que también están en el otro repositorio', () => {
 describe('qué rutas de acequia quedan afuera del portón', () => {
   it('el informe compartido pasa, con el token que sea', () => {
     expect(esExenta('/informe/abc123')).toBe(true);
-    expect(esExenta('/informe/borrador')).toBe(true);
   });
 
   it('el callback de Supabase pasa, nombrado', () => {
@@ -210,6 +209,14 @@ describe('qué rutas de acequia quedan afuera del portón', () => {
        máquina sin la cookie cae en un 404 en blanco, y se arregla abriendo
        primero el enlace con la llave en esa máquina. */
     expect(esExenta('/auth/nueva-password')).toBe(false);
+  });
+
+  it('el borrador del informe no se exime, aunque cuelgue del prefijo', () => {
+    /* No es el informe de un cliente: es la vista previa del dueño y sus datos
+       salen del almacenamiento del navegador, no de un token. Para un
+       desconocido renderizaba la cáscara vacía y con marca, 200 con 10 kB,
+       sólo por caer bajo un prefijo exento. */
+    expect(esExenta('/informe/borrador')).toBe(false);
   });
 
   it('el prefijo pelado no se exime', () => {
@@ -312,5 +319,29 @@ describe('el matcher del middleware no deja agujeros por extensión', () => {
     expect(matcher).toContain('_next/static');
     expect(matcher).toContain('_next/image');
     expect(matcher.match(/_next\//g)).toHaveLength(2);
+  });
+});
+
+describe('nada nuevo bajo `/informe` se exime sin decidirlo', () => {
+  /* El quinto agujero del 21/12/2026 fue `/informe/borrador`: cayó adentro de
+     un prefijo exento sin que nadie lo decidiera. Mañana un hijo nuevo de
+     `app/informe/` entraría igual, callado. Esto lee la carpeta: si aparece
+     uno, el test falla y hay que decidir si mira hacia afuera o no. */
+  const hijos = readdirSync(join(process.cwd(), 'app', 'informe'), {
+    withFileTypes: true,
+  })
+    .filter((e) => e.isDirectory())
+    .map((e) => e.name);
+
+  it('`app/informe/` tiene el token y lo que esté declarado, nada más', () => {
+    const declarados = NO_EXENTAS.filter((r) => r.startsWith('/informe/')).map(
+      (r) => r.slice('/informe/'.length),
+    );
+    // Que la carpeta se haya leído de verdad: sin esto el test pasa vacío.
+    expect(hijos).toContain('[token]');
+    const sinDecidir = hijos.filter(
+      (h) => h !== '[token]' && !declarados.includes(h),
+    );
+    expect(sinDecidir).toEqual([]);
   });
 });
