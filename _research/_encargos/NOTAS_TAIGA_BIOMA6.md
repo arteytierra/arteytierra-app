@@ -154,11 +154,23 @@ y hoy `/mapa` no tiene nada que ofrecer arriba de los 60°.
 > hueco y Open-Meteo lo llenaba, el lote salía declarado `glo30`, o sea 30 m
 > sobre una cota de GLO-90 a 90 m.
 >
-> **Las cuatro fichas siguen diciendo lo que este hallazgo decía**, y eso es
-> texto impreso en `/mapa` y en el informe. Corregirlas implica además remedir
-> con GLO-30 los puntos que sí tenían altura, para no citar dos fuentes
-> distintas en la misma ficha: es un cambio de números publicados y lo decide
-> Jonatan.
+> **Las cuatro fichas decían lo que este hallazgo decía**, y eso era texto
+> impreso en `/mapa` y en el informe. Corregirlas del todo implicaba remedir con
+> GLO-30 los puntos que sí tenían altura, para no citar dos fuentes distintas
+> en la misma ficha, o sea cambiar números publicados. **Jonatan decidió el
+> 20/12/2026: se saca la afirmación falsa y las alturas quedan como están.**
+> Hecho: el 710, el 714 y el 719 perdieron la oración entera; el 720 conserva
+> lo único que esa oración aportaba, que la fuente describe una llanura
+> extensa. Las alturas publicadas siguen siendo las de SRTM, que es la fuente
+> que las cuatro fichas citan, así que no hay dos fuentes en ninguna. Y el test
+> `fichasTaigaBioma6.test.ts` pasó de exigir la afirmación a prohibirla: el
+> hallazgo 2 ahora verifica que ninguna de las nueve fichas diga que esta app no
+> tiene altura arriba de los 60 grados.
+>
+> **Lo que sigue sin medirse es lo que esas cuatro fichas no publican**: las
+> diez cotas remedidas con GLO-30 están en la tabla de arriba y no entraron al
+> catálogo. Si alguna vez se reescriben los pasajes de altura de estas fichas,
+> se remiden todos los puntos con GLO-30 de una vez, no de a uno.
 
 **El centroide del 712 cae a 3.250 m, adentro del complejo volcánico
 Klyuchevskaya.** Devuelve 1.894 mm y 271 grados-día, que son los datos de una
@@ -247,11 +259,11 @@ forestal igual queda en −5, por el fuego y la tala ilegal de frontera.
 
 ## Pendientes que abre este lote
 
-- **Elevación arriba de 60° N**: ~~la app no tiene fuente~~ **resuelto el
-  20/12/2026: la tenía desde siempre y el relevamiento midió mal** (ver la
-  corrección más arriba). Lo que queda abierto es el texto de las cuatro fichas.
-  Era el pendiente más
-  concreto y afecta a todo el bioma boreal, no sólo a estas fichas.
+- ~~**Elevación arriba de 60° N**~~ **cerrado el 20/12/2026.** La app tenía
+  cota ahí desde siempre y el que midió mal fue el relevamiento (ver la
+  corrección más arriba). El texto de las cuatro fichas también quedó
+  resuelto: por decisión de Jonatan se sacó la afirmación falsa y las alturas
+  quedaron como estaban.
 - **Dos cifras de superficie de One Earth quedan sin explicar**: el +4,7 % del
   710 y el +4,5 % del 714. Las dos son las que tienen hoyos de escala de país
   (183.607 y 290.815 km² descontados), así que la hipótesis es que One Earth

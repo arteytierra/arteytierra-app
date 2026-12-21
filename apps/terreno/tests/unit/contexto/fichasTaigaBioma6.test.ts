@@ -16,12 +16,18 @@
  *    la ficha tiene que decir que esa superficie y esa protección no describen
  *    lo que el polígono contiene.
  *
- * 2. **El modelo de elevación de esta app no existe arriba de los 60 grados de
- *    latitud.** SRTM cubre de 60° N a 56° S, y nueve de los veintisiete puntos
- *    medidos de este bioma quedaron sin altura por eso: los cuatro del 714, los
- *    cuatro del norte del 710 y del 720, y el punto norte del 719. No es una
- *    falla de red, es el borde del dataset, y afecta a buena parte del bioma
- *    boreal. Las fichas que tienen puntos ahí lo declaran.
+ * 2. **Lo que este lote concluyó sobre la elevación estaba mal, y el error
+ *    era de método.** Cuatro fichas declararon que el modelo de elevación de
+ *    esta app no existe arriba de los 60 grados de latitud. Es falso: la app
+ *    lee Copernicus GLO-30 de los COGs y cubre hasta los 90°, con SRTM como
+ *    tercer respaldo. Los nueve puntos que volvieron sin altura venían de los
+ *    scripts de relevamiento de `_research/`, que consultan OpenTopoData
+ *    directo, y ahí SRTM sí se termina en 60° N. Remedidos con la cadena que
+ *    la app usa de verdad, los diez dieron cota, de 63 m en el Ob medio a
+ *    1.950 en el Indigirka (20/12/2026, `ef13557`; el detalle vive en
+ *    `lib/elevacion/README.md`). La afirmación se sacó de las cuatro fichas
+ *    y las alturas quedaron como estaban, medidas con SRTM, que es la fuente
+ *    que cada una cita. Lo que esta red fija es que la afirmación no vuelva.
  *
  * 3. **El centroide de una ecorregión puede no representarla.** El del único
  *    parche del 712 cae a 3.250 metros, adentro del complejo volcánico
@@ -124,21 +130,24 @@ describe('las nueve taigas paleárticas del bioma 6', () => {
     expect(s710).not.toContain('356 milímetros');
   });
 
-  // ── Hallazgo 2: SRTM se termina en 60° N ───────────────────────────────
-  it('las cuatro fichas con puntos arriba de 60 grados declaran que no hay altura', () => {
-    // 710, 714, 719 y 720 tienen puntos sin dato de elevación. Decir "no se
-    // pudo medir" es la respuesta honesta; inventar una altura sería el
-    // número plausible y equivocado.
-    for (const eco of [710, 714, 719, 720]) {
-      const s = ficha(ECO[eco] as string).suelos;
-      expect(s, `ficha ${eco}`).toContain('60 grados');
-      expect(s, `ficha ${eco}`).toMatch(/no se pudo medir|no se pudieron medir/);
+  // ── Hallazgo 2, corregido: la afirmación era falsa ─────────────────────
+  it('ninguna ficha afirma que la app no tiene altura arriba de 60 grados', () => {
+    // Un script que no consulta lo mismo que la app no puede concluir nada
+    // sobre la app: los nueve puntos sin cota eran de OpenTopoData, no de la
+    // cadena de `lib/elevacion/`, que arranca en Copernicus GLO-30 y llega a
+    // los 90°. Un usuario con predio en Siberia, Alaska o Escandinavia sí
+    // obtiene altura, y la ficha no puede decirle lo contrario.
+    for (const eco of Object.values(ECO)) {
+      const texto = JSON.stringify(ficha(eco));
+      expect(texto, `ficha ${eco}`).not.toMatch(/modelo de elevación/);
+      expect(texto, `ficha ${eco}`).not.toMatch(/arriba de los 60 grados/);
     }
-    // Y las que sí tienen altura en todos sus puntos no lo dicen, porque no
-    // corresponde: 712, 713, 715, 716 y 718 están todas bajo los 60° N.
-    for (const eco of [713, 715, 716, 718]) {
-      expect(ficha(ECO[eco] as string).suelos, `ficha ${eco}`)
-        .not.toContain('60 grados');
+    // Las alturas que las cuatro publican se midieron con SRTM y quedaron como
+    // estaban, así que la fuente que cada una cita sigue siendo la correcta.
+    for (const eco of [710, 714, 719, 720]) {
+      const labels = ficha(ECO[eco] as string).fuentes
+        .map((f) => f.label).join(' | ');
+      expect(labels, `ficha ${eco}`).toContain('SRTM');
     }
   });
 
