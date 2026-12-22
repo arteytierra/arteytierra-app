@@ -238,6 +238,11 @@ export const ECO_ID_AMERICA: Record<number, string> = {
   // Sierra Nevada: bosque mixto de coníferas
   366: 'sierra_nevada_coniferas',
 
+  // Bermuda: la que cierra el bioma 3 y el reino neartico, 19/12/2026.
+  // Es la unica ecorregion de su bioregion (NA26) y la unica de todo el
+  // bioma 3 que faltaba en el mundo.
+  325: 'bermuda_cedro_subtropical',
+
   // Bosques de pino-encino de las Sierras Madre
   326: 'sierras_madre_pino_encino',
   327: 'sierras_madre_pino_encino',

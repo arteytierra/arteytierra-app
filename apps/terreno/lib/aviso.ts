@@ -65,10 +65,25 @@ export interface Aviso {
    * une él: ver el encabezado.
    */
   rotulos?: Readonly<Record<string, string | readonly string[]>>;
+  /**
+   * Con qué se une la lista de rótulos de **esta** oración, escrito en
+   * castellano. Por defecto `UNION_DE_LISTA`.
+   *
+   * Existe porque no toda lista se lee como una enumeración. «Arranca con
+   * clima y agua» une con una conjunción, y una conjunción es una palabra:
+   * en portugués es «e». El borde la pasa por el traductor como cualquier
+   * otro texto de pantalla, así que acá va el castellano y nada más.
+   * Para un separador que no es una palabra —`'; '`, `' → '`— el traductor
+   * devuelve la clave tal cual, que es lo correcto.
+   */
+  union?:   string;
 }
 
 /** Con qué se unen los rótulos de una lista. Acá y en el borde, el mismo. */
 export const UNION_DE_LISTA = ', ';
+
+/** La conjunción, para una lista que se lee como prosa y no como enumeración. */
+export const UNION_Y = ' y ';
 
 /**
  * Con qué se unen las oraciones de un párrafo. Acá y en el borde, el mismo.
@@ -87,10 +102,11 @@ export const UNION_DE_ORACIONES = ' ';
  * El aviso en castellano, que es lo que la pantalla imprimía antes.
  *
  * Existe por dos motivos y los dos importan. Uno: las pantallas que todavía no
- * hablan más de un idioma no tienen por qué enterarse de nada —hoy son las
- * entregas de papel y el anexo del modelo declarado; el informe dejó de
- * serlo en la 2d-34—. Dos: es con lo que los tests comprueban que el
- * castellano no se movió ni una letra al volverse plantilla.
+ * hablan más de un idioma no tienen por qué enterarse de nada —ya no queda
+ * ninguna que imprima avisos: el informe dejó de serlo en la 2d-34, el anexo
+ * del modelo declarado en la 2d-37 y las tres entregas de papel en la 2d-38—.
+ * Dos: es con lo que los tests comprueban que el castellano no se movió ni una
+ * letra al volverse plantilla, y para eso va a seguir haciendo falta.
  */
 /**
  * Un aviso que puede venir de un proyecto guardado antes de que su motor
@@ -129,7 +145,7 @@ export function textoDeParrafo(as: readonly Aviso[]): string {
 export function textoDeAviso(a: Aviso): string {
   const rotulos: Record<string, string> = {};
   for (const [k, v] of Object.entries(a.rotulos ?? {})) {
-    rotulos[k] = Array.isArray(v) ? v.join(UNION_DE_LISTA) : (v as string);
+    rotulos[k] = Array.isArray(v) ? v.join(a.union ?? UNION_DE_LISTA) : (v as string);
   }
   return interpolar(a.clave, { ...a.datos, ...rotulos });
 }

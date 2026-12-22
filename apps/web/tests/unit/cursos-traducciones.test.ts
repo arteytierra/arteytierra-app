@@ -11,12 +11,14 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { COURSES } from '@/lib/courses/data';
+import { COURSES, INTENSIVO_BIOARQ } from '@/lib/courses/data';
 import { COURSE_TRADUCCIONES } from '@/lib/courses/traducciones';
 import {
   PRECIOS_SIN_IMPORTE,
+  aniosDelCalendario,
   cantidadDeDias,
   diaDeLaSemana,
+  fechaSola,
   horarioApertura,
   montoDePrecio,
   precioParaMostrar,
@@ -92,19 +94,43 @@ describe('formato de fechas y precios', () => {
 
   it('arma el rango en cada idioma', () => {
     const f = bioarq.fechas!;
-    expect(rangoFechas(f, 'es')).toBe('5 al 8 de diciembre 2026');
-    expect(rangoFechas(f, 'en')).toBe('December 5–8, 2026');
-    expect(rangoFechas(f, 'fr')).toBe('5 au 8 décembre 2026');
+    expect(rangoFechas(f, 'es')).toBe('20 al 22 de febrero 2027');
+    expect(rangoFechas(f, 'en')).toBe('February 20–22, 2027');
+    expect(rangoFechas(f, 'fr')).toBe('20 au 22 février 2027');
+  });
+
+  it('una fecha sola sale escrita en cada idioma', () => {
+    // El vencimiento del descuento por pago anticipado: el mismo día, tres
+    // formas de escribirlo, ninguna tipeada en la prosa.
+    expect(fechaSola('2027-01-31', 'es')).toBe('31 de enero 2027');
+    expect(fechaSola('2027-01-31', 'en')).toBe('January 31, 2027');
+    expect(fechaSola('2027-01-31', 'fr')).toBe('31 janvier 2027');
   });
 
   it('cuenta los días contando el primero y el último', () => {
-    expect(cantidadDeDias(bioarq.fechas!)).toBe(4);
+    expect(cantidadDeDias(bioarq.fechas!)).toBe(3);
     expect(cantidadDeDias({ desde: '2026-12-05', hasta: '2026-12-05' })).toBe(1);
   });
 
+  it('el año del calendario sale de las actividades que lista', () => {
+    // «2026 calendar» y «Calendrier 2026» estaban tipeados en los encabezados
+    // del listado en inglés y en francés, y quedaron un año atrás el día que el
+    // intensivo se mudó a febrero de 2027.
+    expect(aniosDelCalendario([bioarq.fechas])).toBe('2027');
+    // Una actividad que cruza el año nombra los dos.
+    expect(aniosDelCalendario([{ desde: '2026-12-16', hasta: '2027-01-31' }])).toBe('2026–2027');
+    // Las que no tienen fecha —«a confirmar», «todo el año»— no ponen año.
+    expect(aniosDelCalendario([undefined, bioarq.fechas])).toBe('2027');
+  });
+
+  it('un calendario sin ninguna fecha no inventa un año', () => {
+    expect(aniosDelCalendario([])).toBeNull();
+    expect(aniosDelCalendario([undefined, undefined])).toBeNull();
+  });
+
   it('el horario nombra el día que corresponde', () => {
-    expect(horarioApertura(bioarq.fechas!, 'es')).toBe('arranca sábado 10 hs, cierra martes 15 hs');
-    expect(horarioApertura(bioarq.fechas!, 'en')).toBe('Saturday 10 am to Tuesday 3 pm');
+    expect(horarioApertura(bioarq.fechas!, 'es')).toBe('arranca sábado 10 hs, cierra lunes 15 hs');
+    expect(horarioApertura(bioarq.fechas!, 'en')).toBe('Saturday 10 am to Monday 3 pm');
   });
 
   it('sin horario cargado no inventa uno', () => {
@@ -118,7 +144,7 @@ describe('formato de fechas y precios', () => {
   });
 
   it('el rango de precios sale de las opciones', () => {
-    expect(rangoPrecios(bioarq.opciones)).toBe('$110.000 – $150.000');
+    expect(rangoPrecios(bioarq.opciones)).toBe('$130.000 – $180.000');
   });
 
   it('la unidad de tiempo del precio se traduce', () => {
@@ -131,7 +157,7 @@ describe('formato de fechas y precios', () => {
   });
 
   it('un precio sin unidad de tiempo no inventa una', () => {
-    expect(precioParaMostrar(bioarq.opciones[0]!, 'en')).toBe('$110,000 ARS');
+    expect(precioParaMostrar(bioarq.opciones[0]!, 'en')).toBe('$130,000 ARS');
   });
 });
 
@@ -196,6 +222,37 @@ describe('catálogo de cursos', () => {
     for (const [slug, c] of Object.entries(COURSES)) {
       if (!c.fechas) continue;
       expect(c.fechas.hasta >= c.fechas.desde, slug).toBe(true);
+    }
+  });
+
+  it('el descuento por pago anticipado vence antes del encuentro', () => {
+    // El pedido llegó con el descuento venciendo el 31 de marzo para un curso
+    // del 20 al 22 de febrero: un mes después de terminar. Así escrito no es un
+    // descuento por pagar antes, es el único precio del curso.
+    expect(INTENSIVO_BIOARQ.descuento.hasta < INTENSIVO_BIOARQ.fechas.desde).toBe(true);
+  });
+});
+
+describe('las noches del hospedaje dicen lo mismo en los tres idiomas', () => {
+  /** "3 nights (Friday…)" → 3. `null` si la línea no habla de noches. */
+  function noches(linea: string): number | null {
+    const m = /(\d+)\s*(noches?|nights?|nuits?)/i.exec(linea);
+    return m?.[1] ? Number(m[1]) : null;
+  }
+
+  it('cada opción con hospedaje cubre la misma cantidad de noches en cada idioma', () => {
+    for (const [slug, porIdioma] of Object.entries(COURSE_TRADUCCIONES)) {
+      for (const op of COURSES[slug]!.opciones) {
+        const esperadas = op.includes.map(noches).find(n => n !== null);
+        if (esperadas == null) continue;
+        for (const [locale, t] of Object.entries(porIdioma)) {
+          const traducidas = t!.opciones[op.id]?.includes.map(noches).find(n => n !== null);
+          expect(
+            traducidas,
+            `${slug} · ${op.id} · ${locale}: el catálogo dice ${esperadas} noches`,
+          ).toBe(esperadas);
+        }
+      }
     }
   });
 });

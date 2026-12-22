@@ -15,15 +15,34 @@
  * Está pensado para imprimirse: nada se despliega, todo se ve. El informe se
  * baja en PDF y se lleva al campo, y un panel cerrado en el papel es un panel
  * que no existe.
+ *
+ * ## Qué cambió en la 2d-37, y por qué importaba
+ *
+ * Desde la 2d-34 el informe habla portugués, y el idioma lo resuelve el
+ * **lector** —cookie, `Accept-Language`, castellano— porque es la única pantalla
+ * que se comparte con alguien de afuera. Este anexo era una de las dos que
+ * seguían imprimiéndose en castellano adentro de esa hoja; la otra son las tres
+ * entregas de papel. Una hoja impresa que cambia de idioma a la mitad no es una
+ * traducción incompleta: es un error visible, y en la única página que el
+ * usuario le muestra a un tercero.
+ *
+ * Lo que había que mover no era esta pantalla sino `lib/modeloDeclarado.ts`,
+ * que armaba sus oraciones con los números adentro. Ahora declara plantillas y
+ * esta pantalla las cierra con `traducirAviso`, que es el contrato de
+ * `lib/aviso.ts`. Las **citas** —el GUM, el manual de Copernicus, el paper de
+ * SRTM— no se traducen nunca: una cita traducida deja de poder buscarse.
  */
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { Ruler, MountainSnow, ClipboardCheck, Scale } from 'lucide-react';
 
 import {
   declararSuperficie, declararDesnivel, incertidumbreDeCota, leerDeclaracion,
-  FUENTE_GUM, K_95,
+  FUENTE_GUM, K_95, MAGNITUD,
   type ModeloDeclarado, type RenglonRelevamiento,
 } from '../lib/modeloDeclarado';
+import { useTextos, useTextosRicos } from '../lib/contextoIdioma';
+import { traducirAviso } from '../lib/textos';
+import type { Traductor } from '@arteytierra/i18n/catalogo';
 import type { DatosTopografia } from '../lib/topografia';
 import type { Mojon } from '../lib/types';
 
@@ -43,6 +62,27 @@ import type { Mojon } from '../lib/types';
  */
 const SIGMA_MOJON_ASUMIDO_M = 2;
 
+/**
+ * El nombre de cada magnitud cuando va adentro de una oración.
+ *
+ * La tabla del relevamiento dice «la posición de cada mojón · para superficie
+ * del predio», con minúscula, y hasta la 2d-37 esa minúscula salía de un
+ * `.toLowerCase()` sobre el nombre de la magnitud. Eso no se puede hacer con un
+ * rótulo traducido: **bajarle la mayúscula es una decisión de idioma**, la
+ * cadena que sale no existe en ningún archivo y nadie la puede traducir. Es la
+ * misma falla que la clase de aridez de la 2d-34 y la forma corta de la
+ * meteorización, y se arregla igual: la forma en oración está escrita, al lado
+ * del nombre, y hay un test que las ata.
+ *
+ * La llave es el nombre tal como lo declara el motor, que es también su clave
+ * de catálogo.
+ */
+export const MAGNITUD_EN_ORACION: Readonly<Record<string, string>> = {
+  [MAGNITUD.superficie]: 'superficie del predio',
+  [MAGNITUD.desnivel]:   'desnivel entre los dos puntos',
+  [MAGNITUD.vaso]:       'volumen del vaso',
+};
+
 interface Props {
   mojones:  readonly Mojon[];
   topo?:    DatosTopografia | null;
@@ -51,6 +91,9 @@ interface Props {
 }
 
 export function ModeloDeclaradoAnexo({ mojones, topo, numero = 'B' }: Props) {
+  const t = useTextos();
+  const tr = useTextosRicos();
+
   const superficie = declararSuperficie({
     mojones, sigma_vertice_m: SIGMA_MOJON_ASUMIDO_M,
   });
@@ -84,53 +127,52 @@ export function ModeloDeclaradoAnexo({ mojones, topo, numero = 'B' }: Props) {
       <div className="flex items-baseline gap-2 border-b border-bone-200 pb-2">
         <span className="text-xs font-bold text-moss-700 bg-moss-100 rounded px-1.5 py-0.5">{numero}</span>
         <h2 className="font-semibold text-base text-ink-950 uppercase tracking-wide">
-          Anexo — el modelo declarado
+          {t('Anexo — el modelo declarado')}
         </h2>
       </div>
 
       <p className="text-xs text-ink-700/70 leading-relaxed">
-        El anexo anterior dice de dónde salió cada dato. Este dice cuánto puede
-        valer cada número. Los dos de abajo están arriba de todo el resto del
-        informe: la superficie, de la que cuelgan la receptividad, el agua y el
-        presupuesto, y el desnivel, del que cuelgan la pendiente, las curvas de
-        nivel, los swales y la represa. Todo lo que se multiplica por ellos
-        hereda su intervalo.
+        {t('El anexo anterior dice de dónde salió cada dato. Este dice cuánto puede valer cada número. Los dos de abajo están arriba de todo el resto del informe: la superficie, de la que cuelgan la receptividad, el agua y el presupuesto, y el desnivel, del que cuelgan la pendiente, las curvas de nivel, los swales y la represa. Todo lo que se multiplica por ellos hereda su intervalo.')}
       </p>
 
       {/* ── La fuente de relieve y su exactitud, o la falta de ella ── */}
       <div className="rounded-lg border border-bone-200 bg-bone-50 p-3 space-y-1.5">
         <p className="text-xs font-semibold text-ink-900 flex items-center gap-1.5">
           <Scale className="w-3.5 h-3.5 text-moss-700 shrink-0" />
-          Lo que se asumió
+          {t('Lo que se asumió')}
         </p>
         <ul className="text-xs text-ink-700/70 leading-relaxed list-disc pl-4 space-y-1">
           <li>
-            <span className="font-medium text-ink-800">Modelo de elevación:</span>{' '}
-            {inc.etiqueta}, celdas de {inc.paso_m} m.{' '}
+            <span className="font-medium text-ink-800">{t('Modelo de elevación:')}</span>{' '}
+            {t('{modelo}, celdas de {paso} m.', { modelo: t(inc.etiqueta), paso: inc.paso_m })}{' '}
             {inc.motivo
-              ? <span className="text-clay-800">{inc.motivo}</span>
-              : <>Exactitud vertical publicada: {inc.exactitud!.le90_abs_m} m absoluta
-                 y {inc.exactitud!.le90_rel_m} m punto a punto, las dos al 90 %
-                 ({inc.exactitud!.base_declarada}). Convertidas a incertidumbre
-                 típica: {inc.u_absoluta!.toFixed(2)} m y {inc.u_relativa!.toFixed(2)} m.</>}
+              ? <span className="text-clay-800">{traducirAviso(t, inc.motivo)}</span>
+              : t('Exactitud vertical publicada: {absoluta} m absoluta y {relativa} m punto a punto, las dos al 90 % ({base}). Convertidas a incertidumbre típica: {uAbsoluta} m y {uRelativa} m.', {
+                  absoluta:   inc.exactitud!.le90_abs_m,
+                  relativa:   inc.exactitud!.le90_rel_m,
+                  base:       t(inc.exactitud!.base_declarada!),
+                  uAbsoluta:  inc.u_absoluta!.toFixed(2),
+                  uRelativa:  inc.u_relativa!.toFixed(2),
+                })}
           </li>
           <li>
-            <span className="font-medium text-ink-800">Corrimiento de cada mojón:</span>{' '}
-            {SIGMA_MOJON_ASUMIDO_M} m. <span className="italic">Es un supuesto y no un
-            dato publicado</span>: no existe una exactitud publicada para un clic sobre
-            una imagen satelital. Va escrito para que se pueda corregir — con la mensura
-            del lote son centímetros.
+            <span className="font-medium text-ink-800">{t('Corrimiento de cada mojón:')}</span>{' '}
+            {tr(
+              '{metros} m. *Es un supuesto y no un dato publicado*: no existe una exactitud publicada para un clic sobre una imagen satelital. Va escrito para que se pueda corregir — con la mensura del lote son centímetros.',
+              { metros: SIGMA_MOJON_ASUMIDO_M },
+              texto => <span className="italic">{texto}</span>,
+            )}
           </li>
           <li>
-            <span className="font-medium text-ink-800">Factor de cobertura:</span>{' '}
-            k&nbsp;=&nbsp;{K_95}, que da un intervalo de ≈95 % de confianza.
+            <span className="font-medium text-ink-800">{t('Factor de cobertura:')}</span>{' '}
+            {t('k = {k}, que da un intervalo de ≈95 % de confianza.', { k: K_95 })}
           </li>
         </ul>
       </div>
 
       {/* ── Las magnitudes ── */}
       {declaradas.map(d => (
-        <Magnitud key={d.magnitud} d={d} icono={
+        <Magnitud key={d.magnitud} d={d} t={t} icono={
           d.unidad === 'm²'
             ? <Ruler className="w-3.5 h-3.5 text-moss-700 shrink-0" />
             : <MountainSnow className="w-3.5 h-3.5 text-moss-700 shrink-0" />
@@ -142,35 +184,33 @@ export function ModeloDeclaradoAnexo({ mojones, topo, numero = 'B' }: Props) {
         <div className="rounded-lg border border-water-500/30 bg-water-500/5 p-3 space-y-2">
           <p className="text-xs font-semibold text-ink-900 flex items-center gap-1.5">
             <ClipboardCheck className="w-3.5 h-3.5 text-water-500 shrink-0" />
-            Lo que hay que ir a medir, y en qué orden
+            {t('Lo que hay que ir a medir, y en qué orden')}
           </p>
           <p className="text-xs text-ink-700/70 leading-relaxed">
-            El orden no es una preferencia: sale de la cuenta. Para cada medición
-            se vuelve a propagar todo el modelo con la incertidumbre que quedaría
-            después de medirla, y lo que se informa es cuánto baja el intervalo.
-            Medir algo que pone el 2 % de la varianza es un viaje al campo que no
-            cambia el resultado, y por eso no está en esta lista.
+            {t('El orden no es una preferencia: sale de la cuenta. Para cada medición se vuelve a propagar todo el modelo con la incertidumbre que quedaría después de medirla, y lo que se informa es cuánto baja el intervalo. Medir algo que pone el 2 % de la varianza es un viaje al campo que no cambia el resultado, y por eso no está en esta lista.')}
           </p>
           <div className="rounded-lg border border-bone-200 overflow-hidden bg-white">
             <table className="w-full">
               <thead>
                 <tr className="bg-bone-100">
-                  <th className="py-1.5 px-3 text-xs font-semibold text-ink-700/60 text-left">Qué medir</th>
-                  <th className="py-1.5 px-3 text-xs font-semibold text-ink-700/60 text-left">Con qué</th>
-                  <th className="py-1.5 px-3 text-xs font-semibold text-ink-700/60 text-right">Baja el intervalo</th>
+                  <th className="py-1.5 px-3 text-xs font-semibold text-ink-700/60 text-left">{t('Qué medir')}</th>
+                  <th className="py-1.5 px-3 text-xs font-semibold text-ink-700/60 text-left">{t('Con qué')}</th>
+                  <th className="py-1.5 px-3 text-xs font-semibold text-ink-700/60 text-right">{t('Baja el intervalo')}</th>
                 </tr>
               </thead>
               <tbody>
                 {relevamiento.map((r, i) => (
                   <tr key={`${r.de}-${r.id}`} className={`border-t border-bone-100 ${i % 2 === 1 ? 'bg-bone-50/60' : ''}`}>
                     <td className="py-1.5 px-3 text-xs text-ink-800">
-                      {r.medicion.que}
-                      <span className="block text-ink-700/50">para {r.de.toLowerCase()}</span>
+                      {t(r.medicion.que)}
+                      <span className="block text-ink-700/50">
+                        {t('para {magnitud}', { magnitud: t(enOracion(r.de)) })}
+                      </span>
                     </td>
                     <td className="py-1.5 px-3 text-xs text-ink-800">
-                      {r.medicion.como}
+                      {t(r.medicion.como)}
                       {r.medicion.esfuerzo && (
-                        <span className="block text-ink-700/50">{r.medicion.esfuerzo}</span>
+                        <span className="block text-ink-700/50">{t(r.medicion.esfuerzo)}</span>
                       )}
                     </td>
                     <td className="py-1.5 px-3 text-xs font-mono text-ink-800 text-right align-top">
@@ -182,34 +222,19 @@ export function ModeloDeclaradoAnexo({ mojones, topo, numero = 'B' }: Props) {
             </table>
           </div>
           <p className="text-xs text-ink-700/60 leading-relaxed">
-            Con eso medido, el cálculo siguiente no es el mismo cálculo con más
-            decimales: es otro cálculo. Es lo que convierte esta entrega en un
-            ciclo.
+            {t('Con eso medido, el cálculo siguiente no es el mismo cálculo con más decimales: es otro cálculo. Es lo que convierte esta entrega en un ciclo.')}
           </p>
         </div>
       )}
 
       {/* ── Cómo se declara ── */}
       <div className="rounded-lg border border-bone-200 bg-white p-3 space-y-2">
-        <p className="text-xs font-semibold text-ink-900">Por qué los números vienen con un ±</p>
+        <p className="text-xs font-semibold text-ink-900">{t('Por qué los números vienen con un ±')}</p>
         <p className="text-xs text-ink-700/70 leading-relaxed">
-          Porque hay un estándar internacional que dice cómo se declara un
-          resultado medido, y es el mismo que usa un laboratorio de calibración.
-          De ahí sale todo: una cota publicada como «±a» se convierte en
-          incertidumbre típica dividiendo por √3; un intervalo publicado al 90 %
-          se divide por 1,64; las incertidumbres de las entradas se combinan por
-          la ley de propagación, que compone las derivadas del modelo y no los
-          números sueltos; el resultado se expande por k para dar un intervalo de
-          confianza; y la incertidumbre se imprime con dos cifras significativas
-          y el valor se redondea al mismo lugar.
+          {t('Porque hay un estándar internacional que dice cómo se declara un resultado medido, y es el mismo que usa un laboratorio de calibración. De ahí sale todo: una cota publicada como «±a» se convierte en incertidumbre típica dividiendo por √3; un intervalo publicado al 90 % se divide por 1,64; las incertidumbres de las entradas se combinan por la ley de propagación, que compone las derivadas del modelo y no los números sueltos; el resultado se expande por k para dar un intervalo de confianza; y la incertidumbre se imprime con dos cifras significativas y el valor se redondea al mismo lugar.')}
         </p>
         <p className="text-xs text-ink-700/70 leading-relaxed">
-          Ese último punto es el que más cambia lo que se ve en pantalla. Escribir
-          «1.247,38 m³» cuando la incertidumbre es de 600 m³ no es más preciso: es
-          menos honesto, porque las cifras de la derecha son ruido con aspecto de
-          dato. Y cuando el intervalo termina siendo más ancho que el propio
-          valor, el número sirve para saber el orden de magnitud y para decidir
-          qué medir, no para dimensionar una obra.
+          {t('Ese último punto es el que más cambia lo que se ve en pantalla. Escribir «1.247,38 m³» cuando la incertidumbre es de 600 m³ no es más preciso: es menos honesto, porque las cifras de la derecha son ruido con aspecto de dato. Y cuando el intervalo termina siendo más ancho que el propio valor, el número sirve para saber el orden de magnitud y para decidir qué medir, no para dimensionar una obra.')}
         </p>
         <p className="text-xs text-ink-700/50 leading-relaxed border-t border-bone-100 pt-2">
           {FUENTE_GUM}
@@ -220,16 +245,29 @@ export function ModeloDeclaradoAnexo({ mojones, topo, numero = 'B' }: Props) {
   );
 }
 
+/**
+ * La forma en oración de una magnitud, o su nombre si no la tiene declarada.
+ *
+ * El `??` no es defensivo de más: el motor puede declarar una magnitud nueva
+ * —el movimiento de suelo, la receptividad— antes de que alguien escriba su
+ * forma en minúscula, y entonces sale con mayúscula adentro de la oración, que
+ * es raro pero legible. Lo que no puede pasar es que salga en castellano, y el
+ * test de la tabla lo controla.
+ */
+function enOracion(magnitud: string): string {
+  return MAGNITUD_EN_ORACION[magnitud] ?? magnitud;
+}
+
 // ─── Una magnitud declarada ───────────────────────────────────────────────────
 
-function Magnitud({ d, icono }: { d: ModeloDeclarado; icono: React.ReactNode }) {
+function Magnitud({ d, icono, t }: { d: ModeloDeclarado; icono: React.ReactNode; t: Traductor }) {
   const r = d.redondeo;
   return (
     <div className="rounded-lg border border-bone-200 bg-white p-3 space-y-2">
       <div className="flex items-baseline justify-between gap-3 flex-wrap">
         <p className="text-xs font-semibold text-ink-900 flex items-center gap-1.5">
           {icono}
-          {d.magnitud}
+          {t(d.magnitud)}
         </p>
         <p className="font-mono text-sm font-bold text-ink-950">
           {r.valorTexto} ± {r.uTexto} {d.unidad}
@@ -250,17 +288,17 @@ function Magnitud({ d, icono }: { d: ModeloDeclarado; icono: React.ReactNode }) 
       )}
 
       <p className="text-xs text-ink-700/60 leading-relaxed">
-        <span className="font-medium text-ink-800">El modelo:</span> {d.modelo}.
+        <span className="font-medium text-ink-800">{t('El modelo:')}</span> {traducirAviso(t, d.modelo)}.
       </p>
 
       <div className="rounded-lg border border-bone-200 overflow-hidden">
         <table className="w-full">
           <thead>
             <tr className="bg-bone-100">
-              <th className="py-1 px-2.5 text-xs font-semibold text-ink-700/60 text-left">Entrada</th>
+              <th className="py-1 px-2.5 text-xs font-semibold text-ink-700/60 text-left">{t('Entrada')}</th>
               <th className="py-1 px-2.5 text-xs font-semibold text-ink-700/60 text-right">u</th>
-              <th className="py-1 px-2.5 text-xs font-semibold text-ink-700/60 text-right">Aporta</th>
-              <th className="py-1 px-2.5 text-xs font-semibold text-ink-700/60 text-left">De dónde sale</th>
+              <th className="py-1 px-2.5 text-xs font-semibold text-ink-700/60 text-right">{t('Aporta')}</th>
+              <th className="py-1 px-2.5 text-xs font-semibold text-ink-700/60 text-left">{t('De dónde sale')}</th>
             </tr>
           </thead>
           <tbody>
@@ -269,8 +307,8 @@ function Magnitud({ d, icono }: { d: ModeloDeclarado; icono: React.ReactNode }) 
               return (
                 <tr key={c.id} className={`border-t border-bone-100 ${i % 2 === 1 ? 'bg-bone-50/60' : ''}`}>
                   <td className="py-1 px-2.5 text-xs text-ink-800">
-                    {c.rotulo}
-                    <span className="text-ink-700/40"> · tipo {e?.tipo ?? 'B'}</span>
+                    {t(c.rotulo)}
+                    <span className="text-ink-700/40"> {t('· tipo {tipo}', { tipo: e?.tipo ?? 'B' })}</span>
                   </td>
                   <td className="py-1 px-2.5 text-xs font-mono text-ink-800 text-right">
                     {e ? `${fmt(e.u)} ${e.unidad}` : '—'}
@@ -280,7 +318,9 @@ function Magnitud({ d, icono }: { d: ModeloDeclarado; icono: React.ReactNode }) 
                   }`}>
                     {c.fraccion < 0.005 ? '0 %' : `${(c.fraccion * 100).toFixed(0)} %`}
                   </td>
-                  <td className="py-1 px-2.5 text-xs text-ink-700/60 leading-snug">{e?.origen ?? '—'}</td>
+                  <td className="py-1 px-2.5 text-xs text-ink-700/60 leading-snug">
+                    {e ? traducirAviso(t, e.origen) : '—'}
+                  </td>
                 </tr>
               );
             })}
@@ -290,11 +330,13 @@ function Magnitud({ d, icono }: { d: ModeloDeclarado; icono: React.ReactNode }) 
 
       {d.advertencias.length > 0 && (
         <ul className="text-xs text-clay-800 leading-relaxed list-disc pl-4 space-y-1">
-          {d.advertencias.map((a, i) => <li key={i}>{a}</li>)}
+          {d.advertencias.map((a, i) => <li key={i}>{traducirAviso(t, a)}</li>)}
         </ul>
       )}
 
-      <p className="text-xs text-ink-700/40 leading-relaxed">{leerDeclaracion(d)}</p>
+      <p className="text-xs text-ink-700/40 leading-relaxed">
+        {traducirAviso(t, leerDeclaracion(d))}
+      </p>
     </div>
   );
 }

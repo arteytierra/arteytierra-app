@@ -12,6 +12,8 @@
  * cuenta que se puede hacer a mano, y en los dos casos el test dice cuál.
  */
 import { describe, it, expect } from 'vitest';
+
+import { textoDeAviso } from '../../../lib/aviso';
 import {
   uDeCota, uDeIntervalo, uDeMedia, propagar, expandir, redondearGUM,
   declarar, declararDesnivel, declararVolumenDeVaso, declararSuperficie,
@@ -37,7 +39,8 @@ function cuadrado(lado_m: number): Mojon[] {
 }
 
 function entrada(id: string, valor: number, u: number, grupo?: string): Entrada {
-  return { id, rotulo: id, valor, unidad: '', u, tipo: 'B', origen: 'test', grupo };
+  return { id, rotulo: id, valor, unidad: '', u, tipo: 'B',
+           origen: { clave: 'test' }, grupo };
 }
 
 // ─── De una cota publicada a una incertidumbre típica ─────────────────────────
@@ -254,7 +257,7 @@ describe('la exactitud publicada del relieve', () => {
     const inc = incertidumbreDeCota('srtm30');
     expect(inc.u_absoluta).toBeCloseTo(16 / 1.64, 4);
     expect(inc.u_relativa).toBeNull();
-    expect(inc.motivo).toContain('sobre qué distancia');
+    expect(textoDeAviso(inc.motivo!)).toContain('sobre qué distancia');
     expect(declararDesnivel({
       cota_alta_m: 120, cota_baja_m: 100, distancia_m: 200, fuente: 'srtm30',
     })).toBeNull();
@@ -264,7 +267,7 @@ describe('la exactitud publicada del relieve', () => {
     const inc = incertidumbreDeCota('usgs3dep');
     expect(inc.u_absoluta).toBeNull();
     expect(inc.u_relativa).toBeNull();
-    expect(inc.motivo).toContain('no cuánto puede estar errada una cota');
+    expect(textoDeAviso(inc.motivo!)).toContain('no cuánto puede estar errada una cota');
   });
 });
 
@@ -294,7 +297,7 @@ describe('el desnivel, donde el sesgo se cancela', () => {
     expect(d.propagacion.valor).toBeCloseTo(20, 6);
     expect(d.U).toBeCloseTo(3.45, 2);
     expect(d.redondeo.valorTexto).toBe('20,0');
-    expect(d.advertencias.some(a => a.includes('se cancela entero'))).toBe(true);
+    expect(d.advertencias.some(a => textoDeAviso(a).includes('se cancela entero'))).toBe(true);
   });
 
   /*
@@ -327,7 +330,7 @@ describe('el desnivel, donde el sesgo se cancela', () => {
     const corto = declararDesnivel({
       cota_alta_m: 220, cota_baja_m: 219, distancia_m: 12, fuente: 'glo30',
     })!;
-    expect(corto.advertencias.some(a => a.includes('interpolada dos veces'))).toBe(true);
+    expect(corto.advertencias.some(a => textoDeAviso(a).includes('interpolada dos veces'))).toBe(true);
   });
 });
 
@@ -372,7 +375,7 @@ describe('el volumen del vaso, donde una sola celda manda', () => {
   it('Y ENTONCES ESTE VASO SATELITAL TIENE UN INTERVALO MÁS ANCHO QUE SU PROPIO VOLUMEN', () => {
     expect(d.propagacion.valor).toBeCloseTo(N * AREA_CELDA * PROF, 6);   // 10.000 m³
     expect(d.U).toBeGreaterThan(d.propagacion.valor);
-    expect(d.advertencias.some(a => a.includes('más ancho que el propio valor'))).toBe(true);
+    expect(d.advertencias.some(a => textoDeAviso(a).includes('más ancho que el propio valor'))).toBe(true);
     // No es un error de cálculo: con 2 m de error punto a punto, 2 m de
     // profundidad media no se resuelven. Es el mismo hallazgo de la etapa I,
     // visto desde el volumen en lugar del surco.
@@ -380,7 +383,7 @@ describe('el volumen del vaso, donde una sola celda manda', () => {
   });
 
   it('CON CELDAS DE 30 m AVISA QUE TODO LO QUE SE VE ADENTRO DEL VASO ES INTERPOLACIÓN', () => {
-    expect(d.advertencias.some(a => a.includes('es interpolación'))).toBe(true);
+    expect(d.advertencias.some(a => textoDeAviso(a).includes('es interpolación'))).toBe(true);
   });
 });
 
@@ -429,10 +432,11 @@ describe('el pedido de relevamiento, que sale de la cuenta y no de la intuición
 
   it('NO PIDE MEDIR LO QUE YA ESTÁ MEJOR MEDIDO QUE LO QUE EL RELEVAMIENTO DARÍA', () => {
     const sinGanancia = declarar({
-      magnitud: 'x', unidad: 'm', modelo: 'x', fuente: 'test',
+      magnitud: 'x', unidad: 'm', modelo: { clave: 'x' }, fuente: 'test',
       f: v => v.x ?? 0,
       entradas: [{
-        id: 'x', rotulo: 'x', valor: 10, unidad: 'm', u: 0.01, tipo: 'B', origen: 'test',
+        id: 'x', rotulo: 'x', valor: 10, unidad: 'm', u: 0.01, tipo: 'B',
+        origen: { clave: 'test' },
         medicion: { que: 'x', como: 'cinta', u_esperada: 0.05 },
       }],
     })!;
@@ -488,21 +492,22 @@ describe('la advertencia de correlación (GUM 5.2.5)', () => {
     // significant». Diez celdas del mismo modelo sumadas: la cuenta ingenua da
     // √10 veces menos.
     const d = declarar({
-      magnitud: 'Movimiento de suelo', unidad: 'm³', modelo: 'Σ hᵢ · A', fuente: 'test',
+      magnitud: 'Movimiento de suelo', unidad: 'm³',
+      modelo: { clave: 'Σ hᵢ · A' }, fuente: 'test',
       f: v => Object.values(v).reduce((a, b) => a + b, 0) * 100,
       entradas: Array.from({ length: 10 }, (_, i) => entrada(`h${i}`, 0.5, 0.2, 'dem')),
     })!;
     expect(d.propagacion.uc / d.propagacion.uc_independiente).toBeCloseTo(Math.sqrt(10), 6);
-    expect(d.advertencias.some(a => a.includes('veces más chica'))).toBe(true);
+    expect(d.advertencias.some(a => textoDeAviso(a).includes('veces más chica'))).toBe(true);
   });
 
   it('Y CUANDO NO HAY CORRELACIÓN NO INVENTA LA ADVERTENCIA', () => {
     const d = declarar({
-      magnitud: 'x', unidad: 'm', modelo: 'a + b', fuente: 'test',
+      magnitud: 'x', unidad: 'm', modelo: { clave: 'a + b' }, fuente: 'test',
       f: v => (v.a ?? 0) + (v.b ?? 0),
       entradas: [entrada('a', 1, 0.1), entrada('b', 2, 0.1)],
     })!;
     expect(d.propagacion.uc).toBeCloseTo(d.propagacion.uc_independiente, 10);
-    expect(d.advertencias.some(a => a.includes('veces más chica'))).toBe(false);
+    expect(d.advertencias.some(a => textoDeAviso(a).includes('veces más chica'))).toBe(false);
   });
 });

@@ -10,6 +10,8 @@
  * que la norma ya traía la respuesta.
  */
 import { describe, it, expect } from 'vitest';
+
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 import { balanceCiclico, type BalanceCiclico } from '../../../lib/balanceHidrico';
 import {
   ventanaDeMovimientoDeSuelo, ventanaDeSiembra, ventanaCompuesta,
@@ -49,11 +51,11 @@ describe('la ventana de movimiento de suelo', () => {
     const v = ventanaDeMovimientoDeSuelo(CLIMA_MONZON)!;
     const mojado = v.meses.find(m => m.estado === 'bloqueado')!;
     const seco   = v.meses.find(m => m.estado === 'pide_agua')!;
-    expect(mojado.porque).toMatch(/esperar/);
-    expect(mojado.porque).not.toMatch(/mojar/);
-    expect(seco.porque).toMatch(/mojar por aspersión/);
+    expect(textoDeAviso(mojado.porque)).toMatch(/esperar/);
+    expect(textoDeAviso(mojado.porque)).not.toMatch(/mojar/);
+    expect(textoDeAviso(seco.porque)).toMatch(/mojar por aspersión/);
     // Y la diferencia de costo: uno es un renglón de materiales, el otro un mes.
-    expect(seco.porque).toMatch(/lista de materiales/);
+    expect(textoDeAviso(seco.porque)).toMatch(/lista de materiales/);
   });
 
   it('el piso del lado seco es el agua fácilmente aprovechable de FAO-56, no el cero', () => {
@@ -70,7 +72,7 @@ describe('la ventana de movimiento de suelo', () => {
     const v = ventanaDeMovimientoDeSuelo(CLIMA_ARIDO)!;
     expect(v.bloqueados).toEqual([]);
     expect(v.pidenAgua).toHaveLength(12);
-    expect(v.lectura).toMatch(/todos piden mojar/i);
+    expect(textoDeParrafo(v.lectura)).toMatch(/todos piden mojar/i);
   });
 
   it('SIN BALANCE NO INVENTA UN CALENDARIO, QUE ES PEOR QUE NO TENERLO PORQUE SE CUMPLE', () => {
@@ -99,7 +101,7 @@ describe('la ventana de siembra', () => {
   it('en el árido no hay mes que alcance el umbral: toda siembra va con riego', () => {
     const v = ventanaDeSiembra(CLIMA_ARIDO)!;
     expect(v.buenos).toEqual([]);
-    expect(v.lectura).toMatch(/riego de implantación/);
+    expect(textoDeParrafo(v.lectura)).toMatch(/riego de implantación/);
   });
 });
 
@@ -132,8 +134,8 @@ describe('la ventana compuesta', () => {
   it('CUANDO LAS DOS VENTANAS NO SE TOCAN LO DICE, Y NOMBRA LA SALIDA QUE LA NORMA YA TRAÍA', () => {
     const c = ventanaCompuesta(CLIMA_ARIDO)!;
     expect(c.cierran).toEqual([]);
-    expect(c.lectura).toMatch(/no se tocan/);
-    expect(c.lectura).toMatch(/mulch|cultivo niñera|desviar/i);
+    expect(textoDeParrafo(c.lectura)).toMatch(/no se tocan/);
+    expect(textoDeParrafo(c.lectura)).toMatch(/mulch|cultivo niñera|desviar/i);
   });
 });
 
@@ -148,7 +150,7 @@ describe('las precedencias publicadas', () => {
     const ps = precedenciasPublicadas(obras);
     const p = ps.find(x => x.antes === 'rep' && x.despues === 'cam')!;
     expect(p).toBeDefined();
-    expect(p.porque).toMatch(/before construction is started/);
+    expect(textoDeAviso(p.porque)).toMatch(/before construction is started/);
   });
 
   it('y la cobertura que no es parte de otra obra va después del movimiento de suelo', () => {
@@ -159,7 +161,7 @@ describe('las precedencias publicadas', () => {
   it('CADA PRECEDENCIA VIAJA CON SU FUENTE, PARA PODER DISCUTIR EL CRONOGRAMA CONTRA EL MANUAL', () => {
     for (const p of precedenciasPublicadas(obras)) {
       expect(p.fuente.length).toBeGreaterThan(20);
-      expect(p.porque.length).toBeGreaterThan(20);
+      expect(textoDeAviso(p.porque).length).toBeGreaterThan(20);
     }
   });
 
@@ -205,14 +207,14 @@ describe('el ordenamiento en etapas', () => {
     const etapa = plan.etapas.find(e => e.obras.some(o => o.id === 'represa'))!;
     expect(etapa.conCobertura.length).toBeGreaterThan(0);
     expect(etapa.compuesta).not.toBeNull();
-    expect(etapa.advertencias.join(' ')).toMatch(/no está terminada sin ella|no están terminadas sin ella/i);
+    expect(textoDeParrafo(etapa.advertencias)).toMatch(/no está terminada sin ella|no están terminadas sin ella/i);
   });
 
   it('una etapa de movimiento de suelo avisa que mientras dura el terreno escurre distinto', () => {
     const plan = ordenarEtapas(obrasDelProyecto({ represa: true }), CLIMA_MONZON)!;
     const etapa = plan.etapas.find(e => e.clase === 'movimiento_de_suelo')!;
-    expect(etapa.advertencias.join(' ')).toMatch(/superficie queda desnuda/);
-    expect(etapa.advertencias.join(' ')).toMatch(/meses bloqueados/);
+    expect(textoDeParrafo(etapa.advertencias)).toMatch(/superficie queda desnuda/);
+    expect(textoDeParrafo(etapa.advertencias)).toMatch(/meses bloqueados/);
   });
 
   it('DENTRO DE UNA ETAPA EL ORDEN ES EL DE LA ESCALA DE PERMANENCIA', () => {
@@ -243,7 +245,7 @@ describe('el ordenamiento en etapas', () => {
     expect(plan.etapas).toHaveLength(1);
     expect(plan.etapas[0]!.obras.map(o => o.id)).toEqual(['c']);
     expect(plan.enCiclo.map(o => o.id).sort()).toEqual(['a', 'b']);
-    expect(plan.advertencias.join(' ')).toMatch(/imprimible e inejecutable/);
+    expect(textoDeParrafo(plan.advertencias)).toMatch(/imprimible e inejecutable/);
   });
 
   it('las dependencias fantasma se ignoran en vez de trabar el plan', () => {
@@ -258,7 +260,7 @@ describe('el ordenamiento en etapas', () => {
     const plan = ordenarEtapas(obrasDelProyecto({ represa: true }), null)!;
     expect(plan.etapas.length).toBeGreaterThan(0);
     expect(plan.etapas.every(e => e.ventana === null)).toBe(true);
-    expect(plan.advertencias.join(' ')).toMatch(/el orden y no los meses/);
+    expect(textoDeParrafo(plan.advertencias)).toMatch(/el orden y no los meses/);
   });
 
   it('sin obras no hay plan', () => {

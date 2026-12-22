@@ -35,6 +35,15 @@ Si el dominio quedó en el deployment equivocado, se corrige con
 `npx vercel@latest promote <url-del-deployment-bueno>`; no hace falta
 reconstruir nada.
 
+**Y un push puede no disparar nada.** El 14/12/2026 un push a `main` no creó
+deployment en ninguno de los dos proyectos: 45 minutos después no había build
+nuevo, con Vercel y GitHub en «All Systems Operational» y el commit confirmado
+en el remoto. El webhook no se emitió, nada más. Lo que lo destrabó fue **otro
+push**: un commit vacío (con el índice limpio, verificado antes con
+`git diff --cached`) y el deployment apareció en menos de dos minutos. No
+intentes la vía CLI desde el checkout principal: `vercel deploy` sube los
+archivos locales y ahí está el `.vercelignore` sin trackear.
+
 **El índice de git es compartido.** Puede haber otra sesión trabajando en el
 mismo árbol. Nunca `git add -A`: stagear archivo por archivo y acotar el commit
 con pathspecs (`git commit -F msg.txt -- ruta/uno ruta/dos`), o te llevás
@@ -64,6 +73,57 @@ pnpm install
 Los `.env.local` están ignorados a propósito y así tiene que seguir: **nunca se
 commitean**. Y `pnpm install` deja unos 500 MB por worktree, así que son para
 trabajar, no para acumular.
+
+**acequia está detrás de un portón, y por eso devuelve 404.** Desde el
+21/12/2026 las tres superficies —`acequia.app`, `app.acequia.app` y
+`arteytierra.org/acequia`— no le responden a nadie que no traiga la llave:
+**un 404 pelado, sin cuerpo y sin pedir contraseña**, porque un formulario de
+contraseña anuncia que hay algo detrás. Si abrís uno de esos dominios y no ves
+nada, *no está roto*: así tiene que estar. No lo arregles.
+
+La llave es `PORTON_LLAVE`, cargada en los tres proyectos de Vercel, y es el
+interruptor: sin ella no hay portón. Entra una vez por dominio con
+`?llave=<la llave>`, queda en una cookie `porton` por un año y se borra de la
+URL en el mismo movimiento. El criterio vive una sola vez, en
+`packages/config/src/porton.ts`, y la landing `acequia.app` tiene **una copia a
+mano** en otro repositorio (`lib/porton.ts`): si difieren, se corrige la
+landing. El nombre de la cookie y el del parámetro no pueden diferir nunca, o
+la misma llave abre un dominio y no el otro; hay un test de cada lado.
+
+El segundo cerrojo es `PORTON_CUENTAS`: los cinco mails que pueden tener sesión
+adentro de la app. Con el portón armado, tener cuenta no alcanza. Había 23
+cuentas registradas y las 18 ajenas no habían dibujado un proyecto: entraron una
+vez el día del alta y no volvieron. **Ninguno de los dos valores se escribe en
+el repo** — los mails son datos personales y el repo estuvo público.
+
+**Lo exento se nombra uno por uno, y lo que cuelga de un prefijo exento se
+revisa**: cinco veces el 21/12/2026 la exención agarró de más —el prefijo
+pelado, `/auth/` entero, todas las extensiones de imagen en el `matcher`, la
+pantalla de al lado y el borrador del informe—, ninguna tiró excepción y las
+cinco salieron preguntándole al dominio con `curl`.
+
+Lo exento es `/informe/<token>`, la pantalla que Jonatan le manda a un cliente
+a propósito y que ya protege su token —taparla rompería la única función del
+producto que mira hacia afuera—, y `/auth/callback`, que contesta un 307 sin
+cuerpo y sin el cual una cookie vencida a mitad del rulo de Supabase deja a
+alguien trabado. `/auth/nueva-password` **no** está exenta a propósito: servía
+una página con marca a quien adivinara dos palabras, y el costo —restablecer la
+clave desde una máquina sin la cookie cae en un 404 en blanco— se arregla
+abriendo primero el enlace con la llave ahí. **Ni un prefijo pelado ni `/auth`
+entero se eximen**: `/informe` sin token devolvía el 404 propio de Next, con el
+nombre del producto y el lema adentro, y después `/auth/loquesea` servía la
+misma página; las dos veces alcanzaba con adivinar una palabra. Tampoco se
+salvan los archivos: el `matcher` dejaba afuera todo lo terminado en `.png`,
+`.svg`, `.jpg`, `.webp` o `.ico`, así que cualquier nombre inventado con esa
+cola servía la página con marca. Hoy del `matcher` quedan afuera sólo
+`_next/static` y `_next/image`, y las dos imágenes que el informe pide de
+`public/` se eximen por `/marca/`. La regla vive en
+`apps/terreno/lib/porton-rutas.ts` con su test, y hay otro test que lee el
+`matcher`, porque una ruta que el `matcher` deja afuera no llega nunca al
+portón por más que la función diga que no está exenta. Un tercer test lee
+`app/informe/` y falla si aparece un hijo nuevo, porque `/informe/borrador` se
+había eximido solo por caer adentro del prefijo: es la vista previa del dueño,
+no el informe de un cliente, y contestaba 200 con marca a cualquiera.
 
 **`/mapa` y `/informe/*` están detrás de login.** No se pueden verificar desde
 el navegador del agente y no se consultan endpoints de producción. Esas rutas
@@ -109,8 +169,8 @@ Una sola fuente: `packages/config/src/acequia.ts`. Los entitlements, la
 vidriera y el trigger de la base leen de ahí y hay un test que compara el SQL
 contra esos números. Nunca escribas un precio o un tope en otro archivo.
 
-Semilla (gratis, 1 proyecto) · Personal (7/70, 2) · Profesional (15/150, 10) ·
-Estudio (35/350, 10 proyectos × 5 cuentas). Los asientos de Estudio **todavía no
+Semilla (gratis, 1 proyecto) · Personal (7/70, 2) · Profesional (20/200, 10) ·
+Estudio (40/400, 10 proyectos × 5 cuentas). Los asientos de Estudio **todavía no
 están implementados**: hoy se resuelven a mano.
 
 Hay un sexto consumidor que este repo no puede vigilar: `lib/plans.ts` de la

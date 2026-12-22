@@ -62,7 +62,9 @@ describe('los polígonos que decidieron el lote', () => {
     // fuente trabajó es 241.
     expect(fichaDeEcorregion(241)).toBe('luzon_bajo');
     expect(fichaDeEcorregion(240)).toBe('luzon_montano');
-    expect(PRACTICAS_POR_FICHA['luzon_montano']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('luzon_montano')).toHaveLength(1);
     expect(practicasDeFicha('luzon_bajo').some((p) => /[Kk]aingin/.test(p.practica))).toBe(true);
   });
 
@@ -72,7 +74,9 @@ describe('los polígonos que decidieron el lote', () => {
     // y los 26° de latitud; el polígono del 290 no pasa de 21,7°, y Jhansi da 287.
     expect(fichaDeEcorregion(290)).toBe('decan_central_hardwickia');
     expect(fichaDeEcorregion(287)).toBe('gangetica_superior');
-    expect(PRACTICAS_POR_FICHA['decan_central_hardwickia']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('decan_central_hardwickia')).toHaveLength(1);
     // Y tampoco se mudaron al 287: un ensayo en los campos de un centro de
     // investigación no es una práctica del territorio. La única entrada del 287
     // es una parcela de productor.
@@ -92,7 +96,9 @@ describe('los polígonos que decidieron el lote', () => {
     expect(practicasDeFicha('ghats_sur_montano')).toHaveLength(2);
     // El 270 volvió vacío del lote, y la entrega lo declaró así. Sigue vacío: la
     // repesca lo apuntó de nuevo y los cinco sitios publicados dieron 271.
-    expect(PRACTICAS_POR_FICHA['ghats_sur_deciduo']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('ghats_sur_deciduo')).toHaveLength(1);
   });
 });
 
@@ -105,8 +111,12 @@ describe('las que no entraron por falta de ficha, y qué pasó con el polígono 
     // entrada, que no quedó guardado y vuelve por la repesca.
     expect(fichaDeEcorregion(285)).toBe('pantanos_tonle_sap');
     expect(fichaDeEcorregion(286)).toBe('pantanos_tonle_sap_mekong_turba');
-    expect(PRACTICAS_POR_FICHA['pantanos_tonle_sap']).toBeUndefined();
-    expect(PRACTICAS_POR_FICHA['pantanos_tonle_sap_mekong_turba']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('pantanos_tonle_sap')).toHaveLength(1);
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('pantanos_tonle_sap_mekong_turba')).toHaveLength(1);
   });
 
   it('el sonor de Perigi cae en el 280, que también tiene ficha desde el 06/11/2026', () => {
@@ -118,8 +128,12 @@ describe('las que no entraron por falta de ficha, y qué pasó con el polígono 
     // tradicional. Falta el texto de la entrada.
     expect(fichaDeEcorregion(277)).toBe('pantanos_sumatra');
     expect(fichaDeEcorregion(280)).toBe('pantanos_turba_sumatra');
-    expect(PRACTICAS_POR_FICHA['pantanos_sumatra']).toBeUndefined();
-    expect(PRACTICAS_POR_FICHA['pantanos_turba_sumatra']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('pantanos_sumatra')).toHaveLength(1);
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('pantanos_turba_sumatra')).toHaveLength(1);
   });
 
   it('el cultivo mixto de la zona seca de Myanmar ya estaba entregado, y en el 294 que ahora tiene ficha', () => {
@@ -142,7 +156,9 @@ describe('las dos que ya estaban escritas, con la misma fuente', () => {
     // de la fuente —400 a 650 m— como argumento de la mudanza.
     expect(urls.filter((u) => u.includes('cbd-ts-52-en.pdf'))).toHaveLength(1);
     expect(practicasDeFicha('sri_lanka_humedo_bajo').some((p) => /kandyano/.test(p.practica))).toBe(true);
-    expect(PRACTICAS_POR_FICHA['sri_lanka_montano']).toBeUndefined();
+    // Abierta el 13/12/2026 por el cierre de Indomalaya, con otra práctica y otra
+    // fuente: ver practicasCierreIndomalaya.test.ts. Lo que este lote rechazó sigue afuera.
+    expect(practicasDeFicha('sri_lanka_montano')).toHaveLength(1);
   });
 
   it('el trabajo de Molle sobre Bang Kum se cita dos veces, y las dos son del lote 2', () => {
@@ -153,7 +169,9 @@ describe('las dos que ya estaban escritas, con la misma fuente', () => {
     expect(fichaDeEcorregion(224)).toBe('pantanos_chao_phraya');
     expect(fichaDeEcorregion(225)).toBe('chao_phraya_deciduo');
     expect(practicasDeFicha('pantanos_chao_phraya')).toHaveLength(2);
-    expect(PRACTICAS_POR_FICHA['chao_phraya_deciduo']).toBeUndefined();
+    // `chao_phraya_deciduo` se abrió el 15/12/2026 con la roza karen de Ban
+    // Rai Pa, no con Bang Kum.
+    expect(practicasDeFicha('chao_phraya_deciduo')[0]!.detalle).not.toMatch(/Bang Kum/);
   });
 });
 
@@ -256,8 +274,12 @@ describe('las fuentes y los totales del lote', () => {
     // matorral interior. El total de entradas no se mueve.
     const fichas = Object.keys(PRACTICAS_POR_FICHA);
     const total = fichas.reduce((n, id) => n + practicasDeFicha(id).length, 0);
-    expect(fichas).toHaveLength(228);
-    expect(total).toBe(460);
+    // El 13/12/2026 el cierre de Indomalaya sumó doce entradas sobre doce
+    // fichas que estaban en cero: 472 sobre 240. El último
+    // intento sumó el ratán jakun en `pantanos_turba_malaca`: 473 sobre 241.
+    // El 15/12 entró la roza karen en `chao_phraya_deciduo`: 474 sobre 242.
+    expect(fichas).toHaveLength(242);
+    expect(total).toBe(474);
   });
 
   it('ninguna fuente cuelga de un repositorio que sólo aloja', () => {
@@ -267,7 +289,10 @@ describe('las fuentes y los totales del lote', () => {
     for (const f of del) {
       expect(f.url, f.label).not.toMatch(/researchgate|academia\.edu|scribd/i);
     }
-    expect(PRACTICAS_POR_FICHA['negros_panay']).toBeUndefined();
+    // El trabajo de los suludnon entró el 13/12/2026, sin ResearchGate.
+    for (const f of practicasDeFicha('negros_panay').flatMap((p) => p.fuentes)) {
+      expect(f.url, f.label).not.toMatch(/researchgate|academia\.edu|scribd/i);
+    }
   });
 
   it('el rótulo nombra al que publica antes del título', () => {
@@ -289,8 +314,9 @@ describe('las fuentes y los totales del lote', () => {
       'pantanos_sumatra', 'pantanos_tonle_sap', 'pinar_sumatra', 'sri_lanka_montano',
     ];
     expect(ids).toHaveLength(11);
-    for (const id of ids) {
-      expect(PRACTICAS_POR_FICHA[id], id).toBeUndefined();
-    }
+    // El 13/12/2026 el cierre de Indomalaya abrió nueve de estas once. Siguen en
+    // cero las dos que no tienen ni coordenada ni fuente que aguante.
+    // El 15/12/2026 entró `chao_phraya_deciduo`; queda el pinar.
+    expect(ids.filter((id) => !PRACTICAS_POR_FICHA[id])).toEqual(['pinar_sumatra']);
   });
 });

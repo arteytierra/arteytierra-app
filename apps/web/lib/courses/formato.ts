@@ -85,6 +85,39 @@ export function cantidadDeDias(f: CourseFechas): number {
   return Math.round(ms / 86_400_000) + 1;
 }
 
+/**
+ * Una fecha sola, en el idioma pedido: «31 de enero 2027», «January 31, 2027»,
+ * «31 janvier 2027». Es el rango de un solo día, para los plazos que no son el
+ * encuentro —el vencimiento de un descuento, por ejemplo— y que igual tienen
+ * que salir escritos igual en las cuatro lenguas.
+ */
+export function fechaSola(iso: string, locale: Locale): string {
+  return rangoFechas({ desde: iso, hasta: iso }, locale);
+}
+
+/**
+ * El año —o los años— que abarca un calendario, derivado de las fechas de las
+ * actividades que lista. No lleva idioma: un año es un número, no una palabra.
+ *
+ * Existe porque «Calendario 2026» estaba tipeado en el encabezado de cada
+ * idioma y quedó un año atrás el día que el intensivo se mudó a febrero de
+ * 2027. Un listado titulado con un año que ya pasó dice, antes que cualquier
+ * otra cosa, que nadie lo mira hace rato.
+ *
+ * Las actividades sin fecha —«a confirmar», «todo el año»— no cuentan: no
+ * ponen año. Si ninguna tiene fecha devuelve `null`, y entonces el encabezado
+ * va sin año en vez de inventar uno.
+ */
+export function aniosDelCalendario(fechas: (CourseFechas | undefined)[]): string | null {
+  const anios = fechas
+    .filter((f): f is CourseFechas => f !== undefined)
+    .flatMap(f => [f.desde.slice(0, 4), f.hasta.slice(0, 4)]);
+  const primero = anios.reduce<string | null>((a, b) => (a === null || b < a ? b : a), null);
+  const ultimo = anios.reduce<string | null>((a, b) => (a === null || b > a ? b : a), null);
+  if (primero === null || ultimo === null) return null;
+  return primero === ultimo ? primero : primero + '–' + ultimo;
+}
+
 /** "10:00" → "10 hs" en castellano, "10 am" en inglés, "10 h" en francés. */
 function hora(hhmm: string, locale: Locale): string {
   const [h = '0', m = '00'] = hhmm.split(':');

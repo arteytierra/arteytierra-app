@@ -43,6 +43,12 @@ const SERIE_HOLLAND = { label: 'NRCS — descripción oficial de la serie Hollan
 const SERIE_AUBURN = { label: 'NRCS — descripción oficial de la serie Auburn, somera del pie de la Sierra (roca de 25 a 70 cm y variación en menos de 3,5 m), vía SoilWeb de UC Davis', url: 'https://casoilresource.lawr.ucdavis.edu/sde/?series=auburn' };
 const SERIE_SUR = { label: 'NRCS — descripción oficial de la serie Sur, del rango de Santa Lucía (pendientes de 30 a 85 % y movimiento gravitacional del suelo), vía SoilWeb de UC Davis', url: 'https://casoilresource.lawr.ucdavis.edu/sde/?series=sur' };
 
+const ONE_EARTH_325 = { label: 'One Earth — Bermuda subtropical conifer forests (ecorregión 325, bioregión NA26)', url: 'https://www.oneearth.org/ecoregions/bermuda-subtropical-conifer-forests/' };
+const CONIFERS_BERMUDIANA = { label: 'The Gymnosperm Database — Juniperus bermudiana L. (1753): binomio, escamas introducidas, hibridación y reservas', url: 'https://www.conifers.org/cu/Juniperus_bermudiana.php' };
+const NORMA_AGUA_BERMUDA = { label: 'Bermuda — Public Health (Water Storage) Regulations 1951 (SR&O 69/1951, revisión de 1989), reglas 3 y 4: captación de techo y capacidad de aljibe, vía FAOLEX de la FAO', url: 'https://faolex.fao.org/docs/pdf/ber49598.pdf' };
+const NASA_POWER = { label: 'NASA POWER — climatología mensual 1991-2020, celda de 0,5° × 0,625°, consultada por punto dentro del polígono', url: 'https://power.larc.nasa.gov/' };
+const SRTM = { label: 'OpenTopoData — SRTM 30 m, altura consultada por punto', url: 'https://www.opentopodata.org/datasets/srtm/' };
+
 export const BIOMAS_REGIONALES_AMERICA: Record<string, BiomaFicha> = {
   // US · confianza alta
   alaska_costa_taiga: {
@@ -262,6 +268,44 @@ export const BIOMAS_REGIONALES_AMERICA: Record<string, BiomaFicha> = {
   },
 
   // BZ, GT, HN, NI, CO · confianza media
+  // UK · Bermuda · confianza media
+  bermuda_cedro_subtropical: {
+    id: 'bermuda_cedro_subtropical',
+    nombre: 'Bosque subtropical de cedro de Bermuda',
+    emoji: '🌲',
+    color: '#4E7A5C',
+    resumen: 'Más de 150 islas de caliza en media luna a 1.070 km de Cabo Hatteras, con el bosque de cedro endémico reducido a restos y una superficie más chica que la celda de las fuentes globales que la describen.',
+    vegetacion: 'El dosel original era cedro de Bermuda —un enebro endémico— con palmito y olivillo, también endémicos. Hoy queda cerca del 10 por ciento de la vegetación nativa: de unas mil plantas vasculares sólo 165 son nativas y quince endémicas. Entre 1946 y 1951, dos insectos escama llegados del continente norteamericano antes de 1942 mataron el grueso de los cedros que quedaban, y la reforestación con una cepa resistente devolvió la especie a cerca del diez por ciento de su abundancia anterior. Cuánto murió exactamente es una pregunta con dos respuestas publicadas que nadie concilió: la fuente de la ecorregión da el 95 por ciento entre 1946 y 1951, y la fuente botánica cita además un 90 por ciento ya en 1955 y un 99 en 1978, de modo que la cifra que se use depende de cuál se cite y conviene no promediarlas. La fuente de la ecorregión no publica un solo nombre latino, así que acá sólo lleva binomio lo que se pudo verificar en una fuente botánica: el palmito, el olivillo y los mangles se nombran como ella los nombra. El mangle blanco no está presente; sí el negro, el rojo y el botoncillo, en parches chicos y dispersos.',
+    fauna: 'Dos aves endémicas, un reptil, cinco murciélagos nativos y ningún anfibio nativo. El petrel de Bermuda, la cahow, se dio por extinto a mediados del siglo XVII por la caza y por los cerdos introducidos, y se lo redescubrió en 1951; su recuperación viene con retrocesos por marejadas de tormenta. Los endemismos que casi nadie cuenta son los chicos: cuarenta musgos, diez líquenes, al menos cuarenta y un insectos y más de una docena de otros invertebrados, y de esos insectos ya se extinguieron al menos dieciséis en el último siglo.',
+    suelos: 'Caliza coralina porosa formada de arena calcárea arrastrada por el viento, sobre un pedestal volcánico de la dorsal medioatlántica; el suelo es somero, alcalino y derivado de esa caliza, en laderas. Lo que hay que saber antes de excavar acá no es el perfil: es que la isla es más chica que la resolución de las fuentes globales que esta app consulta. Los seis puntos medidos adentro del polígono caen en sólo dos celdas de NASA POWER, así que el clima no distingue un extremo de la isla del otro; SoilGrids devuelve su clase más probable con 12 a 21 por ciento de probabilidad —Luvisoles en Devonshire, Cambisoles en los otros tres— sobre píxeles de 250 metros cuya mayoría es océano, y en los dos puntos del noreste devuelve las clases sin ninguna probabilidad asociada, que es el caso de no haber dato y no una predicción; y la fuente publica la superficie redondeada a miles de hectáreas, de modo que para una ecorregión de este tamaño su propia cifra viene con un redondeo de más o menos el doce por ciento. Medimos 37 kilómetros cuadrados en tres parches contra los 40 declarados, y esa diferencia cae adentro del redondeo de la fuente, no en nuestra medición. Queda una cosa que no es del suelo mineral: las turberas del interior pasaron de 1,16 kilómetros cuadrados en 1900 a unos 0,48.',
+    saberes: [],
+    especies: [
+      'Cedro de Bermuda (Juniperus bermudiana)',
+      'Cedro rojo del este, introducido e hibridante (Juniperus virginiana)',
+      'Palmito de Bermuda, endémico',
+      'Olivillo de Bermuda, endémico',
+      'Mangle negro, mangle rojo y botoncillo',
+      'Casuarina, introducida',
+    ],
+    cultivos: ['cebolla', 'papa', 'batata', 'platano', 'naranjo', 'higuera'],
+    aptitud: [
+      { uso: 'reserva', delta: 30, razon: 'Mantiene el +30, que es el techo del catálogo, y lo pide el recuento: queda cerca del 10 por ciento de la vegetación nativa, el árbol que le da nombre al bioma está en peligro crítico, las turberas interiores se redujeron a 0,48 de 1,16 kilómetros cuadrados y ya se extinguieron al menos dieciséis insectos endémicos. La fuente no publica porcentaje protegido; describe las áreas protegidas como limitadas en superficie pero completas y bien gestionadas, y la fuente botánica cuenta doce reservas naturales que suman unas 48 hectáreas.' },
+      { uso: 'forestal', delta: -30, razon: 'Baja el +15 del bioma a un neto negativo porque ese +15 supone pinares de montaña con fuego recurrente y manejo de combustible, y acá no hay ni una cosa ni la otra: hay 40 kilómetros cuadrados de isla y la especie dominante en peligro crítico. Plantar cedro acá es restauración, no producción, y tiene un riesgo propio que la fuente de la ecorregión no menciona: el cedro rojo del este, introducido, hibrida con el endémico, así que el material de plantación sin procedencia verificada mete el híbrido en el único lugar del mundo donde vive la especie.' },
+      { uso: 'huerta', delta: -5, razon: 'El clima no es el límite y conviene decirlo al revés de como suena: cero meses por debajo de 25 milímetros, mes más frío en 18,1 grados y ninguna helada registrada, así que la huerta puede producir el año entero. El límite es el agua, y es legal antes que agronómico: no hay río ni lago de agua dulce, y la norma de almacenamiento de 1951 exige encanalar no menos de cuatro quintos del techo —medido en proyección horizontal, no en superficie real— y guardar cien galones por cada diez pies cuadrados de esa área prescrita. Son unos 490 litros por metro cuadrado de captación si el galón es el imperial, cerca del 39 por ciento de lo que esa misma superficie cosecha en un año. La norma no dice de qué galón habla, y con el estadounidense serían 408: un veinte por ciento menos de aljibe. Lo que decide la huerta es que ese aljibe es el agua de beber, así que acá el riego se descuenta del consumo de la casa y no de una red.' },
+      { uso: 'frutales', delta: -10, razon: 'El frutal perenne aguanta mejor que la hortaliza anual un suelo somero sobre caliza, pero paga el sitio: el viento a diez metros promedia 6,6 metros por segundo todo el año y llega a 8,3 en el mes más ventoso, con el spray salino que eso arrastra, y en una isla de dos kilómetros de ancho no hay interior de donde sacar reparo. La cortina rompevientos acá no se diseña contra una dirección dominante sino contra el mar, que está de los dos lados.' },
+      { uso: 'pasturas', delta: -25, razon: 'No es un problema de forraje sino de superficie: la ecorregión entera mide 40 kilómetros cuadrados declarados y 37 medidos, sobre uno de los territorios más densamente poblados del mundo, que además recibe más de medio millón de turistas al año. Cualquier hectárea que se destine a pastoreo sale de la que la fuente pide para ampliar la vegetación nativa y la red de áreas protegidas.' },
+    ],
+    fuentes: [
+      ONE_EARTH_325,
+      CONIFERS_BERMUDIANA,
+      NORMA_AGUA_BERMUDA,
+      NASA_POWER,
+      SRTM,
+      SOILGRIDS,
+      RESOLVE_AMERICA,
+    ],
+  },
+
   bosque_atlantico_mosquitia: {
     id: 'bosque_atlantico_mosquitia',
     nombre: 'Bosques húmedos del Caribe centroamericano y la Mosquitia',

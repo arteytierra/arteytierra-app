@@ -28,6 +28,7 @@ import { TIPOS_SECTOR } from '@/lib/sectores';
 import type { CapasVisibles } from '../MapLeaflet';
 import type { Tab } from './riel';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { traducirAviso } from '@/lib/textos';
 /**
  * El panel de capas de /mapa —el árbol tipo Photoshop— y las filas que lo
  * componen.
@@ -566,9 +567,7 @@ export function PanelCapas({
                     <Cautela claim={corrimientoCurvas.corrimiento_m != null
                       ? t('Estas curvas pueden estar corridas hasta {cuanto} en horizontal.', { cuanto: fmtPaso(corrimientoCurvas.corrimiento_m) })
                       : t('En terreno plano estas curvas no tienen una posición definida.')}>
-                      {/* `lectura` la escribe `lib/planilla.ts` y todavía no está
-                          traducida: es otra rebanada. */}
-                      {corrimientoCurvas.lectura}
+                      {traducirAviso(t, corrimientoCurvas.lectura)}
                       {' '}{t('El intervalo dice cada cuántos metros de altura se dibuja una curva; esto dice cuánto puede estar corrida de lugar. Son dos cosas distintas, y bajar el intervalo no mejora esto.')}
                       {/* De qué pendiente habla. Sin esta frase la pantalla mostraba
                           dos pendientes distintas del mismo predio sin decir que

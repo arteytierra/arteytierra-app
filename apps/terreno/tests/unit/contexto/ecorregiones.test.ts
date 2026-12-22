@@ -6,10 +6,11 @@ import {
 } from '@/lib/ecorregiones';
 import { resolverBioma, determinarBioma, fichaPorId, BIOMAS } from '@/lib/contexto';
 import { BIOMAS_REGIONALES, BIOMAS_REGIONALES_CURADAS } from '@/lib/biomasRegionales';
+import { ECO_ID_INDOMALAYA } from '@/lib/ecorregionesIndomalaya';
 import { BIOMAS_REGIONALES_AMERICA } from '@/lib/biomasRegionalesAmerica';
 import { BIOMAS_REGIONALES_CANADA } from '@/lib/biomasRegionalesCanada';
 import { BIOMAS_REGIONALES_EUROPA } from '@/lib/biomasRegionalesEuropa';
-import { BIOMAS_REGIONALES_AFRICA, BIOMAS_REGIONALES_AUSTRALASIA, BIOMAS_REGIONALES_EUROPA_UE, BIOMAS_REGIONALES_INDOMALAYA, BIOMAS_REGIONALES_MEDIO_ORIENTE, BIOMAS_REGIONALES_NORTE_AFRICA } from '@/lib/biomasRegionales';
+import { BIOMAS_REGIONALES_AFRICA, BIOMAS_REGIONALES_AUSTRALASIA, BIOMAS_REGIONALES_EUROPA_UE, BIOMAS_REGIONALES_INDOMALAYA, BIOMAS_REGIONALES_MEDIO_ORIENTE, BIOMAS_REGIONALES_NORTE_AFRICA, BIOMAS_REGIONALES_PALEARTICO_ASIA } from '@/lib/biomasRegionales';
 import { BIOMAS_REGIONALES_SUDAMERICA } from '@/lib/biomasRegionalesSudamerica';
 import { BIOMAS_GLOBALES } from '@/lib/biomasGlobales';
 import type { Koppen } from '@/lib/clima';
@@ -89,13 +90,16 @@ describe('catálogos de fichas', () => {
   it('toda ficha regional trae especies, salvo una y con motivo', () => {
     // 22 escritas a mano + 57 americanas + 10 canadienses + 8 europeas
     // + 28 de la UE y sus asociados + 28 de Medio Oriente + 14 del norte de
-    // África mediterráneo + 40 de Indomalaya + 2 de Australasia
-    // + 47 sudamericanas + 2 del África tropical y austral.
+    // África mediterráneo + 102 de Indomalaya + 2 de Australasia
+    // + 47 sudamericanas + 3 del África tropical y austral.
+    //
+    // Las de Indomalaya eran 58 hasta el 15/12/2026, cuando entraron las 44
+    // que faltaban para cubrir el reino entero.
     //
     // Las americanas eran 53 hasta el 23/11/2026, cuando
     // `california_klamath_sierra_valle` se partió en las cinco ecorregiones que
     // cubría. No entró ningún ECO_ID nuevo: son los mismos cinco repartidos.
-    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(260);
+    expect(Object.keys(BIOMAS_REGIONALES)).toHaveLength(372);
 
     // La única excepción: la ficha de WWF de IM0108 no nombra ninguna planta
     // con nombre científico, y deducirla de las ecorregiones vecinas sería
@@ -115,15 +119,15 @@ describe('catálogos de fichas', () => {
     for (const f of Object.values(BIOMAS_REGIONALES_CURADAS)) {
       expect(f.saberes.length, f.id).toBeGreaterThan(0);
     }
-    for (const f of Object.values({ ...BIOMAS_REGIONALES_AFRICA, ...BIOMAS_REGIONALES_AMERICA, ...BIOMAS_REGIONALES_AUSTRALASIA, ...BIOMAS_REGIONALES_CANADA, ...BIOMAS_REGIONALES_EUROPA, ...BIOMAS_REGIONALES_EUROPA_UE, ...BIOMAS_REGIONALES_INDOMALAYA, ...BIOMAS_REGIONALES_MEDIO_ORIENTE, ...BIOMAS_REGIONALES_NORTE_AFRICA, ...BIOMAS_REGIONALES_SUDAMERICA })) {
+    for (const f of Object.values({ ...BIOMAS_REGIONALES_AFRICA, ...BIOMAS_REGIONALES_AMERICA, ...BIOMAS_REGIONALES_AUSTRALASIA, ...BIOMAS_REGIONALES_CANADA, ...BIOMAS_REGIONALES_EUROPA, ...BIOMAS_REGIONALES_EUROPA_UE, ...BIOMAS_REGIONALES_INDOMALAYA, ...BIOMAS_REGIONALES_MEDIO_ORIENTE, ...BIOMAS_REGIONALES_NORTE_AFRICA, ...BIOMAS_REGIONALES_PALEARTICO_ASIA, ...BIOMAS_REGIONALES_SUDAMERICA })) {
       expect(f.saberes, f.id).toEqual([]);
     }
   });
 
-  it('los once bloques de fichas regionales son disjuntos', () => {
+  it('los doce bloques de fichas regionales son disjuntos', () => {
     // Se unen con spread: un id repetido ganaría en silencio y dejaría la otra
     // ficha muerta sin que falle nada.
-    const bloques = [BIOMAS_REGIONALES_CURADAS, BIOMAS_REGIONALES_AFRICA, BIOMAS_REGIONALES_AMERICA, BIOMAS_REGIONALES_AUSTRALASIA, BIOMAS_REGIONALES_CANADA, BIOMAS_REGIONALES_EUROPA, BIOMAS_REGIONALES_EUROPA_UE, BIOMAS_REGIONALES_INDOMALAYA, BIOMAS_REGIONALES_MEDIO_ORIENTE, BIOMAS_REGIONALES_NORTE_AFRICA, BIOMAS_REGIONALES_SUDAMERICA];
+    const bloques = [BIOMAS_REGIONALES_CURADAS, BIOMAS_REGIONALES_AFRICA, BIOMAS_REGIONALES_AMERICA, BIOMAS_REGIONALES_AUSTRALASIA, BIOMAS_REGIONALES_CANADA, BIOMAS_REGIONALES_EUROPA, BIOMAS_REGIONALES_EUROPA_UE, BIOMAS_REGIONALES_INDOMALAYA, BIOMAS_REGIONALES_MEDIO_ORIENTE, BIOMAS_REGIONALES_NORTE_AFRICA, BIOMAS_REGIONALES_PALEARTICO_ASIA, BIOMAS_REGIONALES_SUDAMERICA];
     const ids = bloques.flatMap(b => Object.keys(b));
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.length).toBe(Object.keys(BIOMAS_REGIONALES).length);
@@ -148,9 +152,9 @@ describe('catálogos de fichas', () => {
 
 describe('lista blanca de ecorregiones', () => {
   it('toda ecorregión curada apunta a una ficha que existe', () => {
-    // 109 sudamericanas + 333 del resto del mundo, de las 846 de RESOLVE.
+    // 109 sudamericanas + 448 del resto del mundo, de las 846 de RESOLVE.
     expect(Object.keys(ECO_ID_SUDAMERICA)).toHaveLength(109);
-    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(335);
+    expect(Object.keys(ECO_ID_RESTO_DEL_MUNDO)).toHaveLength(448);
     for (const [eco, id] of Object.entries(ECO_ID_A_FICHA)) {
       expect(fichaPorId(id), `ECO_ID ${eco} → ${id}`).not.toBeNull();
     }
@@ -381,21 +385,89 @@ describe('lista blanca de ecorregiones', () => {
       [286, 'pantanos_tonle_sap_mekong_turba'],
       [221, 'pantanos_turba_borneo'],
       [264, 'pantanos_turba_malaca'],
+      // Indochina continental, 14/12/2026. El código de WWF no se deduce del
+      // ECO_ID —el desfase cambia a lo largo de la lista— y los 18 se
+      // verificaron página por página; los dos manglares están en la serie
+      // IM14xx y no en la IM01xx.
+      [223, 'cardamomo_camboya'],
+      [226, 'chin_arakan_montano'],
+      [237, 'kayah_karen_montano'],
+      [239, 'luang_prabang_montano'],
+      [250, 'myanmar_costero'],
+      [255, 'annamitas_norte'],
+      [256, 'indochina_norte_subtropical'],
+      [257, 'khorat_norte_deciduo'],
+      [258, 'tailandia_laos_deciduo'],
+      [259, 'triangulo_norte_subtropical'],
+      [260, 'vietnam_norte_bajo'],
+      [272, 'annamitas_sur_montano'],
+      [284, 'tenasserim_tailandia_sur'],
+      [291, 'indochina_central_seco'],
+      [299, 'indochina_sureste_siempreverde_seco'],
+      [300, 'vietnam_sur_seco'],
+      [319, 'manglares_indochina'],
+      [321, 'manglares_costa_myanmar'],
+      // Las 44 del 15/12/2026, que cierran Indomalaya.
+      [218, 'andaman_selvas'],
+      [252, 'nicobar_selvas'],
+      [228, 'decan_este_humedo'],
+      [242, 'costa_malabar_humedo'],
+      [243, 'maldivas_laquedivas_chagos'],
+      [261, 'odisha_semisiempreverde'],
+      [292, 'chota_nagpur_seco'],
+      [293, 'decan_este_siempreverde_seco'],
+      [295, 'kathiawar_gir_seco'],
+      [296, 'narmada_seco'],
+      [316, 'manglares_godavari_krishna'],
+      [312, 'rann_kutch'],
+      [314, 'aravalli_matorral_espinoso'],
+      [317, 'desierto_valle_indo'],
+      [318, 'desierto_thar'],
+      [233, 'himalaya_subtropical_latifoliado'],
+      [244, 'meghalaya_subtropical'],
+      [249, 'mizoram_manipur_kachin'],
+      [302, 'himalaya_pinar_subtropical'],
+      [304, 'pinar_noreste_india_myanmar'],
+      [306, 'himalaya_este_latifoliado'],
+      [307, 'triangulo_norte_templado'],
+      [308, 'himalaya_oeste_latifoliado'],
+      [309, 'himalaya_este_subalpino'],
+      [310, 'himalaya_oeste_subalpino'],
+      [311, 'terai_duar'],
+      [236, 'jiangnan_siempreverde'],
+      [232, 'hainan_monzonico'],
+      [268, 'sur_china_vietnam_subtropical'],
+      [283, 'taiwan_subtropical'],
+      [269, 'taiwan_sur_monzonico'],
+      [251, 'nansei_islas'],
+      [267, 'mar_china_islas'],
+      [263, 'malasia_peninsular_montano'],
+      [265, 'malasia_peninsular_selvas'],
+      [219, 'borneo_tierras_bajas'],
+      [220, 'borneo_montano'],
+      [281, 'sundaland_kerangas'],
+      [313, 'kinabalu_alpino'],
+      [245, 'mentawai_selvas'],
+      [227, 'christmas_cocos'],
+      [322, 'manglares_plataforma_sonda'],
+      [262, 'palawan_selvas'],
+      [276, 'sulu_selvas'],
     ];
-    expect(im).toHaveLength(43);
+    expect(im).toHaveLength(105);
     for (const [eco, ficha] of im) expect(fichaDeEcorregion(eco), String(eco)).toBe(ficha);
   });
 
-  it('el resto de Indomalaya sigue cayendo al bioma global, y es a propósito', () => {
-    // El lote cubrió las 32 que corregían un número, más las tres del Decán
-    // después, y no una región cerrada.
-    // Estos tres son ECO_ID reales del rango indomalayo que quedaron sin
-    // curar; no se ponen sus nombres porque no se verificaron contra el
-    // FeatureServer. Si algún día se cierra Indomalaya dejan de ser null y
-    // hay que venir a sacarlos de acá.
-    for (const eco of [226, 259, 272]) {
-      expect(fichaDeEcorregion(eco), String(eco)).toBeNull();
+  it('ya no queda Indomalaya cayendo al bioma global', () => {
+    // Acá estaban 304 y 307, los dos últimos ECO_ID indomalayos sin ficha
+    // cuando entró el bloque de Indochina. Entraron el 15/12/2026 con las otras
+    // 42 que faltaban. Lo que este test cuida ahora es lo contrario: que ningún
+    // ECO_ID del reino vuelva a quedar sin ficha. Los 105 se toman del propio
+    // polígono de RESOLVE (REALM «Indomalayan», sin el 320, que es de Medio
+    // Oriente y tiene su ficha en otro mapa).
+    for (const eco of [304, 307]) {
+      expect(fichaDeEcorregion(eco), String(eco)).not.toBeNull();
     }
+    expect(Object.keys(ECO_ID_INDOMALAYA)).toHaveLength(105);
   });
 
   it('Rusia, el Sahel y el Cuerno de África siguen afuera, y es a propósito', () => {
@@ -408,22 +480,52 @@ describe('lista blanca de ecorregiones', () => {
     }
   });
 
-  it('África arranca por el miombo: tres ECO_ID y dos fichas', () => {
+  it('África va por el miombo, el mopane, el bushveld, el Limpopo, la teca, las acacias, la sabana xérica, el lowveld y los inundables y las cuatro salinas y los cinco manglares: veinticuatro ECO_ID y veintidos fichas', () => {
     // El reino afrotropical tiene 116 ecorregiones y tenía ficha en siete,
     // las siete de Arabia y por el paquete de Medio Oriente. África al sur del
     // Sahara estaba entera en cero. Las 39 y 36 son una sola formación y van a
-    // una sola ficha; la 42 es otro sistema y tiene la suya; las otras 106
-    // siguen cayendo al bioma global a propósito.
+    // una sola ficha; la 42 es otro sistema y tiene la suya; las 65 y 34 son el
+    // mopane, una formación partida en dos ecorregiones de la misma bioregión
+    // que el miombo; la 38 es el bushveld central, que entró el 15/12/2026 y es
+    // la primera del reino con mediciones propias adentro del polígono; el 66
+    // es el bosque mixto zambeziano-Limpopo, del 16/12/2026, que es la primera
+    // con la carga publicada por un ministerio y con rendimientos agrícolas
+    // medidos; el 64 es el bosque de teca sobre arena del Kalahari, del
+    // 16/12/2026, la más grande de las siete y la primera del reino con
+    // fitomasa herbácea medida adentro del polígono; el 47 es el bosque de
+    // acacias del sandveld y el hardveld del Kalahari, del 16/12/2026, la
+    // primera del catálogo en la bioregión AT9, la de mayor objetivo de
+    // conservación del reino y la primera con suelo medido adentro del
+    // polígono; y el 97 es la sabana xérica, del 17/12/2026, la más grande
+    // del reino con sus 68,86 millones de hectáreas y la primera africana
+    // fuera del bioma de sabana: compone con el de desierto y matorral
+    // xerófilo, así que es la única del reino con el pasturas en negativo.
+    // Y el 48 es el lowveld del Limpopo, del 17/12/2026, la más chica de las
+    // nueve con sus 8,24 millones de hectáreas y la más protegida del reino,
+    // con nivel 6: vuelve al bioma de sabana tropical, conserva sus dos
+    // números y agrega el reserva +20, el tercero del reino y el único con
+    // mercado medido. Las otras 98 siguen cayendo al bioma global a propósito.
     expect(fichaDeEcorregion(39)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(36)).toBe('miombo_humedo_zambeziano');
     expect(fichaDeEcorregion(42)).toBe('miombo_seco');
-    // Las vecinas del mismo bloque del encargo, todavía sin ficha: el mopane
-    // zambeziano y el bushveld central. Y el 66, Zambezian-Limpopo mixed
-    // woodlands, que es donde cae Nyimba: dos fuentes del bloque lo citan y
-    // ninguna ficha lo cubre.
-    for (const eco of [65, 38, 66]) {
-      expect(fichaDeEcorregion(eco), String(eco)).toBeNull();
-    }
+    expect(fichaDeEcorregion(65)).toBe('mopane');
+    expect(fichaDeEcorregion(34)).toBe('mopane');
+    expect(fichaDeEcorregion(38)).toBe('bushveld_central');
+    expect(fichaDeEcorregion(66)).toBe('zambezian_limpopo');
+    expect(fichaDeEcorregion(64)).toBe('zambezian_baikiaea');
+    expect(fichaDeEcorregion(47)).toBe('kalahari_acacia');
+    expect(fichaDeEcorregion(97)).toBe('kalahari_xerica');
+    expect(fichaDeEcorregion(48)).toBe('limpopo_lowveld');
+    expect(fichaDeEcorregion(76)).toBe('zambezian_pastizal_inundable');
+    // La vecina que sigue sin ficha y que más se ganó tenerla: el 75, la
+    // sabana inundable costera zambeziana. Es el hermano directo del 76 -mismo
+    // bioma, mismo reino y casi el mismo nombre- y sería la segunda del bioma
+    // 9, con una diferencia que cambia todo el manejo: la costera recibe el
+    // pulso de un río que ya está por desembocar y tiene la cuña salina
+    // adentro del problema, así que el calendario del agua no se resuelve sólo
+    // mirando río arriba. Con ella quedarían cubiertos los dos extremos del
+    // mismo río: la llanura alta y el borde del mar.
+    expect(fichaDeEcorregion(75)).toBe('zambezian_sabana_inundable_costera');
   });
 
   it('las dos mitades no se pisan: ningún ECO_ID está en las dos', () => {

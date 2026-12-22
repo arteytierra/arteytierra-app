@@ -154,6 +154,46 @@ detalle completo está en `censo2022-jurisdicciones.tsv` y
 `censo2022-pueblos.tsv`, que son la copia congelada y auditable de lo que se
 extrajo de las planillas.
 
+## Seis nombres cortados, encontrados el 12/12/2026
+
+El título de cada cuadro del INDEC trae el nombre del departamento —«Cuadro
+1.17.7. Provincia de Salta, departamento General Güemes. …»— y se leía con un
+`[^.]+`, que corta en el primer punto. Seis divisiones del país llevan una
+inicial adentro del nombre, así que quedaron montadas así:
+
+| Montado | Es |
+|---|---|
+| `Dr` | Dr. Manuel Belgrano (Jujuy) |
+| `José C` | José C. Paz (Buenos Aires) |
+| `Leandro N` | Leandro N. Alem (Buenos Aires) |
+| `Leandro N` | Leandro N. Alem (Misiones) |
+| `Mayor Luis J` | Mayor Luis J. Fontana (Chaco) |
+| `General Ángel V` | General Ángel V. Peñaloza (La Rioja) |
+
+**Ningún número estaba mal**: las 527 cifras son las mismas antes y después de
+corregirlo, y los controles de suma del script nunca se iban a quejar porque el
+nombre no entra en ninguna suma. Lo que estaba mal era lo que leía el usuario, y
+el peor caso es el primero: el departamento capital de Jujuy, con 21.417
+personas que se reconocen indígenas, se mostraba como «departamento Dr».
+
+Tampoco fallaba la búsqueda, y eso es lo que lo mantuvo escondido: `casarNombre`
+acepta que un nombre sea subconjunto de palabras del otro, así que «José C»
+encontraba igual a «José C. Paz» del geocodificador. El dato salía bien con el
+rótulo partido.
+
+El punto que cierra el nombre es ahora el que **no** viene detrás de una
+inicial —ni una letra sola, ni una abreviatura de grado o tratamiento—, y lo que
+no lleva punto no se toca: «Chical Co» de La Pampa y las quince comunas de la
+Ciudad de Buenos Aires salen igual que antes.
+
+De paso apareció otra cosa, que no era de los datos: la plantilla del script
+tenía **una versión vieja del encabezado**. El párrafo que explica por qué el
+ejemplo de esta capa no nombra ningún pueblo —«kolla» en minúscula, fuera de la
+tabla, circula como término despectivo— se había escrito a mano sobre el archivo
+generado, que dice «GENERADO. No editar a mano» en la primera línea. Volver a
+correr el script lo habría borrado sin que nadie se enterara. Ahora está en la
+plantilla.
+
 ## Lo que sigue
 
 - Los **registros provinciales** de comunidades: el CSV del INAI distingue

@@ -25,6 +25,34 @@ export interface Fuente { label: string; url: string }
  * El `delta` se suma al score de 0 a 100 de ese uso en todas las celdas del
  * predio, y la `razon` viaja hasta la pantalla. Un puntaje que se mueve sin
  * decir por qué es peor que no moverlo, porque el usuario no puede discutirlo.
+ *
+ * ## El techo de reserva es +30, y es una decisión tomada
+ *
+ * Decidido por Jonatan el 21/12/2026, después de que seis lotes seguidos lo
+ * dejaran anotado como pregunta abierta: **el tope se queda en +30 y no se
+ * agrega un nivel de «proteger urgente»**. Para las fichas que lo comparten
+ * alcanza con «proteger».
+ *
+ * Lo que esto zanja es lo que esas fichas venían pidiendo sin poder decirlo.
+ * Medido el día de la decisión, **31 fichas del catálogo llegan al techo** —29
+ * regionales y dos biomas globales, el manglar y roca y hielo—, y entre ellas
+ * hay casos que no son comparables entre sí: el manglar de Madagascar tiene
+ * nivel de protección 1 sobre 10 y perdió el 21 % de su superficie, Yap tiene
+ * objetivo de conservación del 92 % con protección 0, y la taiga de Siberia
+ * oriental son cuatro millones de kilómetros cuadrados de carbono sobre
+ * permafrost. Las tres dicen lo mismo con el mismo número.
+ *
+ * La razón por la que eso está bien: **esto no es una escala de urgencia, es
+ * el tope de una escala de aptitud**. El delta modifica un puntaje de 0 a 100
+ * y un +30 ya domina cualquier relieve; un +40 no diría «más urgente», diría
+ * que la reserva gana siempre, y además correría la escala de todo el catálogo
+ * —el regional pisa al global, así que el techo es el mismo número en los dos
+ * niveles—. La urgencia se dice donde se puede argumentar, que es la `razon`:
+ * es el texto que llega a la pantalla y el único lugar donde «1 sobre 10 y 21 %
+ * perdido» se lee como lo que es.
+ *
+ * Consecuencia práctica para quien escriba una ficha: si el caso parece pedir
+ * más de 30, el número no es el problema. Lo que falta está en la razón.
  */
 export interface ModificadorAptitud {
   /** Id de `TipoAptitud` en `lib/aptitud.ts`. Va como unión literal y no

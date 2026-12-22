@@ -8,6 +8,7 @@ import type { Pin } from './pines';
 import type { Camino } from './caminos';
 import type { Sector } from './sectores';
 import { planillaCSV, type Planilla } from './planilla';
+import type { Traductor } from '@arteytierra/i18n/catalogo';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -180,8 +181,13 @@ export function importarGPX(text: string): Array<{ lat: number; lng: number }> {
  *
  * El armado del texto vive en `lib/planilla.ts`, que es una función pura y
  * tiene test; acá queda sólo la descarga.
+ *
+ * El traductor viaja porque el archivo que se baja es una hoja que alguien
+ * lee: desde la 2d-38 sale en el idioma de la pantalla desde la que se pidió.
  */
-export function exportarPlanillaCSV(planilla: Planilla, nombre = 'planilla'): void {
+export function exportarPlanillaCSV(
+  planilla: Planilla, t: Traductor, nombre = 'planilla',
+): void {
   const limpio = nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '_');
-  descargar(planillaCSV(planilla), `${limpio || 'planilla'}_replanteo.csv`, 'text/csv;charset=utf-8');
+  descargar(planillaCSV(planilla, t), `${limpio || 'planilla'}_replanteo.csv`, 'text/csv;charset=utf-8');
 }

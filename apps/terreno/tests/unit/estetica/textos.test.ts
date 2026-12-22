@@ -199,6 +199,25 @@ const TRADUCIDOS = [
   // los datos —razón social, domicilio, correo— salen de `lib/titular.ts` y
   // no se traducen.
   'components/IdentificacionProveedor.tsx',
+  // 2d-37 · el anexo B del informe. Era una de las dos pantallas que seguían
+  // en castellano adentro de una hoja portuguesa desde que el informe cambió
+  // de idioma en la 2d-34; la otra son las tres entregas de papel. Lo que
+  // había que mover no era esta pantalla sino `lib/modeloDeclarado.ts`, que
+  // armaba sus oraciones con los números adentro.
+  'components/ModeloDeclaradoAnexo.tsx',
+  // 2d-38 · el renderizador de las cuatro planillas de replanteo. Entra tarde y
+  // no por olvido: tres de las pantallas que lo usan —`CutFillPanel`,
+  // `SwalesPanel` y `KeylinePanel`— estaban declaradas desde la 2d-4 y la
+  // 2d-21, y la tabla salía en castellano adentro de las tres. **Una pantalla
+  // que delega su tabla en un componente que nadie declaró queda vigilada por
+  // la mitad.**
+  'components/PlanillaBloque.tsx',
+  // 2d-38 · las tres entregas de papel del informe: la planilla, la lista de
+  // materiales y el plan por etapas. Eran la última pantalla del informe sin
+  // traducir, y desde la 2d-34 —cuando el informe pasó a resolver el idioma del
+  // lector— eran la única hoja que salía en castellano adentro de un informe en
+  // portugués.
+  'components/EntregasDePapel.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -258,6 +277,78 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'components/mapa/riel.tsx',     nombre: 'SUBS_REPRESA' },
   { rel: 'components/DibujoToolbar.tsx', nombre: 'HERRAMIENTAS' },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_ELEV' },
+  // ── 2d-37 · el modelo declarado ────────────────────────────────────────────
+  //
+  // Las plantillas del motor y los rótulos de sus entradas. Van como bloque
+  // indirecto y no como pantalla porque el motor es puro: declara la oración
+  // con sus marcas y el anexo la cierra con `traducirAviso`.
+  { rel: 'lib/modeloDeclarado.ts',       nombre: 'PLANTILLAS_MODELO' },
+  // Las tres magnitudes declaran adentro de la función el nombre de la
+  // magnitud, el rótulo de cada entrada y qué hay que ir a medir con qué. Es
+  // texto de pantalla escrito en el motor, igual que `rotuloEstado`.
+  // El nombre de cada magnitud, el rótulo de cada entrada y qué hay que ir a
+  // medir con qué. Estaban escritos adentro de las tres funciones `declarar*`
+  // y de ahí los sacó esta rebanada: el recorte del guardia es el bloque de
+  // una constante con nombre y no entra en el cuerpo de una función, así que
+  // una oración ahí adentro no la vigila nada.
+  { rel: 'lib/modeloDeclarado.ts',       nombre: 'MAGNITUD' },
+  { rel: 'lib/modeloDeclarado.ts',       nombre: 'ROTULO_ENTRADA' },
+  { rel: 'lib/modeloDeclarado.ts',       nombre: 'MEDICION' },
+  // De la exactitud publicada sólo `base_declarada` es prosa —«punto a punto
+  // dentro de un área de 1° × 1°»—. `fuente` es la cita del manual del
+  // proveedor y una cita no se traduce nunca; `nota` es la trazabilidad de por
+  // qué se eligió ese número, que no sale impresa en ninguna pantalla y cita
+  // en inglés la especificación de la misión.
+  { rel: 'lib/modeloDeclarado.ts', nombre: 'EXACTITUD_DEM',
+    salvo: ['fuente', 'nota'] },
+  // El nombre del modelo de elevación. Nueve de los diez son nombres de
+  // producto y en portugués se escriben igual; el décimo, «DEM propio», es
+  // prosa. Estaba sin declarar desde la 2d-1 y por eso nadie pedía su
+  // portugués: el anexo fue la primera pantalla traducida que lo imprime.
+  { rel: 'lib/grillaElevacion.ts',       nombre: 'ETIQUETA_RELIEVE' },
+  // La forma de cada magnitud adentro de una oración. Bajarle la mayúscula a
+  // un rótulo traducido es una decisión de idioma: la minúscula está escrita.
+  { rel: 'components/ModeloDeclaradoAnexo.tsx', nombre: 'MAGNITUD_EN_ORACION' },
+  // ── 2d-38 · la planilla de replanteo ───────────────────────────────
+  //
+  // Las plantillas de las cuatro planillas, los rótulos de la lista de entrega
+  // y los del CSV. El CSV entra por lo mismo que los otros dos: el archivo que
+  // se baja es una hoja que alguien lee, y sus cabeceras estaban escritas
+  // adentro de `planillaCSV`, donde el recorte del guardia no entra.
+  { rel: 'lib/planilla.ts',              nombre: 'PLANTILLAS_PLANILLA' },
+  { rel: 'lib/planilla.ts',              nombre: 'ROTULO_ENTREGA' },
+  { rel: 'lib/planilla.ts',              nombre: 'ROTULO_CSV' },
+  // Para qué es el relevamiento. TR-62 lo exige en el encabezado y la planilla
+  // lo imprime: es un rótulo y se traduce en el borde, como `rotuloEstado`.
+  { rel: 'lib/planilla.ts',              nombre: 'PROPOSITO_TEXTO' },
+
+  // ── 2d-38b · la lista de materiales y el plan por etapas ────────────
+  //
+  // Las otras dos entregas de papel. Las tres tablas de rótulos de materiales
+  // —estado, qué significa cada estado y dónde se mide la cantidad— estaban
+  // sin declarar desde que existen: las imprimía `EntregasDePapel.tsx`, que
+  // tampoco estaba declarado, así que nadie pedía su portugués.
+  { rel: 'lib/materiales.ts',            nombre: 'PLANTILLAS_MATERIALES' },
+  { rel: 'lib/materiales.ts',            nombre: 'RUBRO' },
+  { rel: 'lib/materiales.ts',            nombre: 'SALIDA_TEXTO' },
+  { rel: 'lib/materiales.ts',            nombre: 'FORMA_TEXTO' },
+  { rel: 'lib/materiales.ts',            nombre: 'ESTADO_TEXTO' },
+  { rel: 'lib/materiales.ts',            nombre: 'ESTADO_QUE_SIGNIFICA' },
+  { rel: 'lib/materiales.ts',            nombre: 'BASE_TEXTO' },
+  { rel: 'lib/materiales.ts',            nombre: 'CALIDAD_POSTE' },
+  { rel: 'lib/materiales.ts',            nombre: 'CALIDAD_ALAMBRE' },
+  // Las ocho preguntas del cap. 5 del EFH: la pregunta y cómo la contesta
+  // acequia son prosa; `quien` es un dato.
+  { rel: 'lib/materiales.ts',            nombre: 'CHECKLIST_EFH5', salvo: ['quien'] },
+  { rel: 'lib/etapas.ts',                nombre: 'PLANTILLAS_ETAPAS' },
+  { rel: 'lib/etapas.ts',                nombre: 'FACTOR_PERMANENCIA' },
+  { rel: 'lib/etapas.ts',                nombre: 'FACTOR_EN_ORACION' },
+  { rel: 'lib/etapas.ts',                nombre: 'CLASE_TEXTO' },
+  // El nombre de cada obra del proyecto, que el plan imprime en su lista. Está
+  // escrito adentro de la función y no en una tabla, así que entra acá por el
+  // nombre de la función: `rasgos`, `clase` y los ids son datos.
+  { rel: 'lib/etapas.ts',                nombre: 'obrasDelProyecto',
+    salvo: ['id', 'clase', 'rasgos', 'requiere'] },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_PEND' },
   { rel: 'lib/erosion.ts',               nombre: 'CLASES_EROSION' },
   { rel: 'lib/masterplan.ts',            nombre: 'TIPOS_ITEM' },
@@ -662,6 +753,24 @@ function palabrasTraducibles(texto: string): number {
 const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // 2d-38d · el título de la tercera entrega de papel. «Master plan» ya es un
+  // préstamo del inglés en los dos idiomas y «por etapas» se escribe igual.
+  'Master plan por etapas',
+  // 2d-38a · dos cabeceras del CSV de la planilla. En portugués no cambia
+  // ninguna palabra: intervalo, entre, estacas, cota, de, gabinete y el
+  // símbolo del metro se escriben igual. «Taludes (H:1V)» y «Avisos» son lo
+  // mismo y no llegan a tres palabras, así que el test ni las mira.
+  'Intervalo entre estacas (m)',
+  'Cota de gabinete (m)',
+  // 2d-37 · tres nombres de producto de la tabla de modelos de elevación. Un
+  // organismo cartográfico se nombra como se llama —`IGN`, `AHN`— y el nombre
+  // de su producto también, igual que una ley o una norma: traducir «IGN
+  // España MDT» a «IGN Espanha MDT» nombraría algo que no existe. Las otras
+  // siete entradas de la tabla no están acá porque no llegan a tres palabras
+  // y el test ni las mira; la única que es prosa, «DEM propio», se traduce.
+  'IGN RGE ALTI',
+  'IGN España MDT',
+  'AHN Países Bajos',
   // 2d-35 · seis del manual de uso. Las cuatro primeras son listas de lo que
   // una herramienta produce o de lo que un plan incluye, y están hechas de
   // palabras que el portugués escribe igual —arco, solar, horas, mapa,
@@ -899,6 +1008,7 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   'xMidYMid slice',
   'DXF (AutoCAD)',
   'KML (Google Earth)',
+  'CSV',
 
   // 4 · Nombres que se guardan en el proyecto y salen en el DXF. La regla de
   // la casa: lo que se muestra se traduce, lo que se guarda o se compara, no.

@@ -1,0 +1,405 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+import {
+  CATEGORIAS, CATEGORIAS_BITACORA, UNIDADES, UNIDADES_BITACORA, MAX_FOTOS, MAX_NOTA,
+  esUnidad, validarEntrada,
+  type CategoriaBitacora, type EntradaBitacora, type ProyectoDeBitacora,
+  type UnidadBitacora,
+} from '@/lib/bitacora';
+import {
+  borrarEntrada, crearEntrada, faltaLaTabla, listarBitacora, subirFoto, urlDeFoto,
+} from '@/lib/bitacoraCliente';
+import { LoQueViene } from './LoQueViene';
+
+/**
+ * La pantalla de carga de la bitácora de campo.
+ *
+ * ## Por qué no está adentro del mapa
+ *
+ * Porque se usa en el campo. `/mapa` arrastra Leaflet, las teselas, el modelo
+ * de elevación y el resto del análisis, y eso con una barra de señal no abre.
+ * Esta pantalla no carga ningún mapa: toma el punto del GPS del teléfono, o del
+ * centro del predio, o de dos números escritos a mano. La capa de pines sobre
+ * el plano es otra cosa y va en `/mapa`, para mirar, no para cargar.
+ *
+ * ## El idioma
+ *
+ * Castellano, y **no** declarada en el guardia de
+ * `tests/unit/estetica/textos.test.ts`: deuda anotada, igual que
+ * `/prediagnostico` y el asistente del agua.
+ */
+
+function hoyISO(): string {
+  const d = new Date();
+  const mes = String(d.getMonth() + 1).padStart(2, '0');
+  const dia = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${mes}-${dia}`;
+}
+
+function fechaLegible(iso: string): string {
+  const [a = '', m = '', d = ''] = iso.split('-');
+  return `${d}/${m}/${a}`;
+}
+
+export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos: ProyectoDeBitacora[] }) {
+  const [proyectoId, setProyectoId] = useState(proyectos[0]?.id ?? '');
+  const [entradas, setEntradas] = useState<EntradaBitacora[]>([]);
+  const [urls, setUrls] = useState<Record<string, string>>({});
+  const [leyendo, setLeyendo] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [sinTabla, setSinTabla] = useState(false);
+
+  const [fecha, setFecha] = useState(hoyISO());
+  const [categoria, setCategoria] = useState<CategoriaBitacora>('obra');
+  const [nota, setNota] = useState('');
+  const [lat, setLat] = useState('');
+  const [lng, setLng] = useState('');
+  const [valor, setValor] = useState('');
+  const [unidad, setUnidad] = useState<UnidadBitacora | ''>('');
+  const [archivos, setArchivos] = useState<File[]>([]);
+  const [guardando, setGuardando] = useState(false);
+  const [listo, setListo] = useState<string | null>(null);
+  const [ubicando, setUbicando] = useState(false);
+
+  const proyecto = proyectos.find(p => p.id === proyectoId) ?? null;
+
+  const cargar = useCallback(async (id: string) => {
+    if (!id) return;
+    setLeyendo(true);
+    setError(null);
+    try {
+      const filas = await listarBitacora(id);
+      setEntradas(filas);
+      // Las fotos del bucket son privadas: cada una necesita su URL firmada.
+      const pares = await Promise.all(
+        filas.flatMap(e => e.fotos).map(async c => [c, await urlDeFoto(c)] as const),
+      );
+      setUrls(Object.fromEntries(pares.filter((p): p is [string, string] => !!p[1])));
+    } catch (e) {
+      if (faltaLaTabla(e)) {
+        setSinTabla(true);
+      } else {
+        setError('No se pudo leer la bitácora. Probá de nuevo.');
+      }
+    } finally {
+      setLeyendo(false);
+    }
+  }, []);
+
+  useEffect(() => { void cargar(proyectoId); }, [proyectoId, cargar]);
+
+  function ubicar() {
+    if (!navigator.geolocation) {
+      setError('Este navegador no sabe dónde está. Escribí las coordenadas.');
+      return;
+    }
+    setUbicando(true);
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        setLat(pos.coords.latitude.toFixed(6));
+        setLng(pos.coords.longitude.toFixed(6));
+        setUbicando(false);
+      },
+      () => {
+        setUbicando(false);
+        setError('No se pudo tomar la ubicación. Escribí las coordenadas o usá el centro del predio.');
+      },
+      { enableHighAccuracy: true, timeout: 15_000 },
+    );
+  }
+
+  function usarCentro() {
+    if (proyecto?.lat == null || proyecto?.lng == null) return;
+    setLat(proyecto.lat.toFixed(6));
+    setLng(proyecto.lng.toFixed(6));
+  }
+
+  function elegirFotos(e: React.ChangeEvent<HTMLInputElement>) {
+    const nuevos = Array.from(e.target.files ?? []);
+    setArchivos(a => [...a, ...nuevos].slice(0, MAX_FOTOS));
+    e.target.value = '';
+  }
+
+  async function guardar(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setListo(null);
+
+    const entrada = {
+      proyecto_id: proyectoId,
+      fecha,
+      lat: Number(lat),
+      lng: Number(lng),
+      categoria,
+      nota,
+      medicion_valor: valor.trim() === '' ? null : Number(valor.replace(',', '.')),
+      medicion_unidad: esUnidad(unidad) ? unidad : null,
+      fotos: [] as string[],
+    };
+
+    const problema = validarEntrada(entrada);
+    if (problema) { setError(problema); return; }
+
+    setGuardando(true);
+    try {
+      // Las fotos primero: si después falla el insert, queda un archivo sin
+      // dueño en el bucket, que no se le muestra a nadie. Al revés quedaría
+      // una entrada apuntando a una foto que no existe, que sí se ve.
+      const caminos: string[] = [];
+      for (const archivo of archivos) {
+        caminos.push(await subirFoto(archivo, userId, proyectoId));
+      }
+      const creada = await crearEntrada({ ...entrada, fotos: caminos });
+      setEntradas(prev => [creada, ...prev]);
+      const pares = await Promise.all(caminos.map(async c => [c, await urlDeFoto(c)] as const));
+      setUrls(u => ({ ...u, ...Object.fromEntries(pares.filter((p): p is [string, string] => !!p[1])) }));
+      setNota('');
+      setValor('');
+      setUnidad('');
+      setArchivos([]);
+      setListo('Anotado.');
+    } catch (err) {
+      if (faltaLaTabla(err)) setSinTabla(true);
+      else setError(err instanceof Error ? err.message : 'No se pudo guardar la entrada.');
+    } finally {
+      setGuardando(false);
+    }
+  }
+
+  async function borrar(entrada: EntradaBitacora) {
+    if (!window.confirm('¿Borrar esta entrada y su foto? No se puede deshacer.')) return;
+    try {
+      await borrarEntrada(entrada);
+      setEntradas(prev => prev.filter(e => e.id !== entrada.id));
+    } catch {
+      setError('No se pudo borrar la entrada.');
+    }
+  }
+
+  if (proyectos.length === 0) {
+    return (
+      <p className="border-bone-200 text-ink-700/75 rounded-xl border bg-white p-6 text-sm leading-relaxed shadow-paper">
+        La bitácora se anota sobre un proyecto guardado, porque lo que se
+        registra es lo que pasó en <em>ese</em> predio. Dibujá el terreno en el
+        mapa y guardalo; después volvé acá.
+      </p>
+    );
+  }
+
+  if (sinTabla) {
+    return (
+      <p className="border-clay-200 text-ink-700/75 rounded-xl border bg-white p-6 text-sm leading-relaxed shadow-paper">
+        <strong className="text-ink-950">La bitácora todavía no está instalada en la base.</strong>{' '}
+        La pantalla está publicada pero la tabla que guarda las entradas —la
+        migración <code>0065_terreno_bitacora.sql</code>— no se aplicó. Nada de
+        lo que cargues acá se guardaría, así que el formulario no se muestra.
+      </p>
+    );
+  }
+
+  return (
+    <>
+      {proyectos.length > 1 && (
+        <label className="mt-8 block">
+          <span className="text-ink-700/75 text-sm">Predio</span>
+          <select
+            value={proyectoId}
+            onChange={e => setProyectoId(e.target.value)}
+            className="border-bone-200 focus:border-water-500 mt-1 w-full rounded-lg border bg-white px-3 py-2"
+          >
+            {proyectos.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+          </select>
+        </label>
+      )}
+
+      {proyecto && proyecto.lat !== null && proyecto.lng !== null && (
+        <LoQueViene
+          lat={proyecto.lat}
+          lng={proyecto.lng}
+          onAnotar={setCategoria}
+        />
+      )}
+
+      <form onSubmit={guardar} className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
+        <p className="eyebrow">Anotar lo que viste</p>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <label className="block">
+            <span className="text-ink-700/75 text-sm">¿Cuándo pasó?</span>
+            <input
+              type="date" value={fecha} max={hoyISO()}
+              onChange={e => setFecha(e.target.value)}
+              className="border-bone-200 focus:border-water-500 mt-1 w-full rounded-lg border px-3 py-2"
+            />
+          </label>
+
+          <label className="block">
+            <span className="text-ink-700/75 text-sm">¿De qué se trata?</span>
+            <select
+              value={categoria}
+              onChange={e => setCategoria(e.target.value as CategoriaBitacora)}
+              className="border-bone-200 focus:border-water-500 mt-1 w-full rounded-lg border bg-white px-3 py-2"
+            >
+              {CATEGORIAS.map(c => (
+                <option key={c} value={c}>{CATEGORIAS_BITACORA[c].etiqueta}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <p className="text-ink-700/60 mt-2 text-xs leading-relaxed">
+          {CATEGORIAS_BITACORA[categoria].ejemplo}
+        </p>
+
+        <label className="mt-4 block">
+          <span className="text-ink-700/75 text-sm">¿Qué viste?</span>
+          <textarea
+            value={nota} onChange={e => setNota(e.target.value)} rows={4} maxLength={MAX_NOTA}
+            placeholder="La zanja de la loma trabajó toda la tormenta y desbordó por el extremo norte, donde el camellón quedó bajo."
+            className="border-bone-200 focus:border-water-500 mt-1 w-full rounded-lg border px-3 py-2 text-sm leading-relaxed"
+          />
+        </label>
+
+        <fieldset className="border-bone-200 mt-4 rounded-lg border p-4">
+          <legend className="text-ink-700/75 px-1 text-sm">¿Dónde?</legend>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button" onClick={ubicar} disabled={ubicando}
+              className="border-water-500 text-water-700 rounded-lg border px-3 py-1.5 text-sm disabled:opacity-50"
+            >
+              {ubicando ? 'Buscando…' : 'Estoy acá (GPS)'}
+            </button>
+            {proyecto?.lat != null && (
+              <button
+                type="button" onClick={usarCentro}
+                className="border-bone-200 text-ink-700 rounded-lg border px-3 py-1.5 text-sm"
+              >
+                El centro del predio
+              </button>
+            )}
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <input
+              value={lat} onChange={e => setLat(e.target.value)} inputMode="decimal" placeholder="Latitud"
+              className="border-bone-200 focus:border-water-500 w-full rounded-lg border px-3 py-2 text-sm"
+            />
+            <input
+              value={lng} onChange={e => setLng(e.target.value)} inputMode="decimal" placeholder="Longitud"
+              className="border-bone-200 focus:border-water-500 w-full rounded-lg border px-3 py-2 text-sm"
+            />
+          </div>
+        </fieldset>
+
+        <fieldset className="border-bone-200 mt-4 rounded-lg border p-4">
+          <legend className="text-ink-700/75 px-1 text-sm">¿Mediste algo? (opcional)</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <input
+              value={valor} onChange={e => setValor(e.target.value)} inputMode="decimal"
+              placeholder="1,20"
+              className="border-bone-200 focus:border-water-500 w-full rounded-lg border px-3 py-2 text-sm"
+            />
+            <select
+              value={unidad} onChange={e => setUnidad(e.target.value as UnidadBitacora | '')}
+              className="border-bone-200 focus:border-water-500 w-full rounded-lg border bg-white px-3 py-2 text-sm"
+            >
+              <option value="">Unidad…</option>
+              {UNIDADES.map(u => <option key={u} value={u}>{UNIDADES_BITACORA[u]}</option>)}
+            </select>
+          </div>
+          <p className="text-ink-700/60 mt-2 text-xs leading-relaxed">
+            Lo que midas queda guardado como medición tuya, con la fecha, y no
+            se mezcla nunca con lo que calcularon los análisis: son dos cosas
+            distintas y la app las muestra separadas.
+          </p>
+        </fieldset>
+
+        <div className="mt-4">
+          <label className="text-ink-700/75 text-sm">
+            Fotos (hasta {MAX_FOTOS})
+            <input
+              type="file" accept="image/*" capture="environment" multiple
+              onChange={elegirFotos}
+              className="text-ink-700 mt-1 block w-full text-sm"
+            />
+          </label>
+          {archivos.length > 0 && (
+            <ul className="text-ink-700/75 mt-2 space-y-1 text-xs">
+              {archivos.map((a, i) => (
+                <li key={`${a.name}-${i}`} className="flex items-center justify-between gap-3">
+                  <span className="truncate">{a.name}</span>
+                  <button
+                    type="button" onClick={() => setArchivos(l => l.filter((_, j) => j !== i))}
+                    className="text-clay-700 shrink-0 underline"
+                  >
+                    sacar
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {error && <p className="text-clay-700 mt-4 text-sm">{error}</p>}
+        {listo && <p className="text-moss-700 mt-4 text-sm">{listo}</p>}
+
+        <button
+          type="submit" disabled={guardando}
+          className="bg-moss-700 mt-5 rounded-lg px-5 py-2.5 text-sm font-medium text-white disabled:opacity-50"
+        >
+          {guardando ? 'Guardando…' : 'Anotar'}
+        </button>
+      </form>
+
+      <h2 className="font-display text-ink-950 mt-12 text-2xl">Lo anotado</h2>
+      {leyendo && <p className="text-ink-700/60 mt-3 text-sm">Leyendo…</p>}
+      {!leyendo && entradas.length === 0 && (
+        <p className="text-ink-700/75 mt-3 text-sm leading-relaxed">
+          Todavía no hay ninguna entrada en este predio. La primera suele ser
+          la foto de una obra después de la primera lluvia fuerte: es la única
+          forma de saber si funcionó.
+        </p>
+      )}
+
+      <ul className="mt-4 space-y-4">
+        {entradas.map(e => (
+          <li key={e.id} className="border-bone-200 rounded-xl border bg-white p-4 shadow-paper">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-ink-950 text-sm font-medium">
+                {fechaLegible(e.fecha)} · {CATEGORIAS_BITACORA[e.categoria].etiqueta}
+              </p>
+              <button onClick={() => void borrar(e)} className="text-ink-700/50 text-xs underline">
+                borrar
+              </button>
+            </div>
+            <p className="text-ink-700 mt-2 text-sm leading-relaxed whitespace-pre-line">{e.nota}</p>
+            {e.medicion_valor !== null && e.medicion_unidad && (
+              <p className="text-water-700 mt-2 text-sm">
+                Medido en el campo: {formatearNumero(e.medicion_valor, undefined, { decimalesMax: 2 })} {e.medicion_unidad}
+              </p>
+            )}
+            <p className="text-ink-700/50 mt-2 text-xs">
+              {e.lat.toFixed(5)}, {e.lng.toFixed(5)}
+            </p>
+            {e.fotos.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {e.fotos.map(c => {
+                  const url = urls[c];
+                  if (!url) return null;
+                  return (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={c} src={url} alt="Foto de campo"
+                      className="border-bone-200 h-28 w-auto rounded-lg border object-cover"
+                    />
+                  );
+                })}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}

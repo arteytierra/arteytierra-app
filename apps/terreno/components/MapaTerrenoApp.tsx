@@ -16,6 +16,7 @@ import {
   FileText, Sun, Eye, Camera, X, FileDown,
   FileUp, ImagePlus, Save, Download, CloudOff, Check, Moon, Palette,
   IdCard, DollarSign, BookOpen, Keyboard, Scale, ShieldCheck, Sparkles, ClipboardList,
+  NotebookPen,
   Archive, Settings, Upload, Image as ImageIcon,
 } from 'lucide-react';
 import { MojonForm } from './MojonForm';
@@ -157,6 +158,8 @@ import { BarraSuperior } from './BarraSuperior';
 import { descargarGeoTIFF, descargarMDE } from '@/lib/demExport';
 import { useHistory } from '@/lib/useHistory';
 import { FeatureLock } from './FeatureLock';
+import AsistenteDelAgua from './AsistenteDelAgua';
+import { useArmarInforme } from '@/hooks/useArmarInforme';
 import { can, featureDeTab, tabBloqueada, tabBloqueadaConArea, planMinimo, NOMBRE_PLAN, BENEFICIO_FEATURE, type Feature, type Plan } from '@/lib/entitlements';
 import { registrarCandado } from '@/lib/telemetria';
 
@@ -2735,6 +2738,23 @@ export function MapaTerrenoApp({
   }, [limpiarBorrador, dirtyRef]);
 
   // ─── Informe ──────────────────────────────────────────────────────────────
+  /**
+   * El análisis del proyecto: lo que acequia calculó de este predio. Lo arma
+   * `useArmarInforme` porque hay dos consumidores —el informe y el asistente—
+   * y dos versiones serían dos análisis distintos en la misma pantalla.
+   */
+  const armarInforme = useArmarInforme({
+    proyecto: proyectoActual ?? null, mojones, metricas, clima: datosClima,
+    topo: datosTopografia, extremos: datosExtremos, captacion: captacionSnap,
+    suelo: datosSuelo, redAgua: redAguaResumen, represa: represaResumen,
+    camellon: camellonResumen, riego: riegoResumen, cobertura: coberturaResumen,
+    entorno: entornoResumen, economia: economiaResumen, carbono: carbonoResumen,
+    zonas, plan,
+  });
+
+  /** El mismo análisis, para el asistente: sin la imagen del mapa. */
+  const informeParaAsistente = useMemo(() => armarInforme(), [armarInforme]);
+
   const handleVerInforme = useCallback(async () => {
     // Imagen del mapa para el informe: compuesta desde las teselas satelitales
     // (no con html-to-image, que se cuelga con las teselas de Esri y dejaba el
@@ -2747,32 +2767,9 @@ export function MapaTerrenoApp({
       mapaDataUrl = await Promise.race([captura, timeout]);
     } catch { /* ignorar si falla la captura */ }
 
-    guardarInformeBorrador({
-      nombre: proyectoActual?.nombre ?? 'Terreno sin nombre',
-      fecha:  new Date().toISOString(),
-      mojones, metricas: metricas ?? undefined,
-      clima:  datosClima ?? undefined, topo: datosTopografia ?? undefined,
-      extremos: datosExtremos ?? undefined,
-      captacion: captacionSnap ?? undefined, suelo: datosSuelo ?? undefined,
-      redAgua: redAguaResumen ?? undefined, represa: represaResumen ?? undefined,
-      camellon: camellonResumen ?? undefined,
-      riego: riegoResumen ?? undefined,
-      cobertura: coberturaResumen ?? undefined,
-      entorno: entornoResumen ?? undefined,
-      zonas: zonas.length ? zonas : undefined,
-      economia: economiaResumen ?? undefined,
-      carbono: carbonoResumen ?? undefined,
-      mapaDataUrl,
-      profesional: leerPerfil() ?? undefined,
-      conMarca: plan === 'semilla',
-      sinRumbos: !can(plan, 'catastro.rumbos'),
-      // Semilla puede ABRIR el informe y compartirlo por link; lo que no puede
-      // es bajarlo. Por eso el candado no corta acá: cortar la apertura dejaría
-      // a Semilla publicando un informe que nunca pudo mirar.
-      sinDescarga: !can(plan, 'informe.descarga'),
-    });
+    guardarInformeBorrador(armarInforme(mapaDataUrl));
     window.open('/informe/borrador', '_blank');
-  }, [proyectoActual, mojones, metricas, datosClima, datosTopografia, captacionSnap, datosSuelo, datosExtremos, redAguaResumen, camellonResumen, represaResumen, riegoResumen, coberturaResumen, entornoResumen, zonas, zoomSatelital, economiaResumen, carbonoResumen, plan]);
+  }, [armarInforme, mojones, zoomSatelital]);
 
   // ─── Captura (hook useCapturaPng) ──────────────────────────────────────────
   // Exporta #print-capture-root a PNG vía html-to-image; el nombre sale del
@@ -2920,6 +2917,7 @@ export function MapaTerrenoApp({
       { id: 'panel',   grupo: t('Vista'),    label: t('Mostrar / ocultar panel lateral'), keywords: 'sidebar',          accion: () => setPanelAbierto(p => !p) },
       { id: 'ayuda',   grupo: t('Vista'),    label: t('Ver atajos de teclado'),       keywords: t('help shortcuts'),    accion: () => setAyudaOpen(true) },
       { id: 'guia',    grupo: t('Vista'),    label: t('Abrir la guía de uso'),        keywords: t('ayuda manual tutorial cómo funciona'), accion: () => window.open('/guia', '_blank', 'noopener') },
+      { id: 'bitacora', grupo: t('Vista'),   label: t('Abrir la bitácora de campo'), keywords: t('foto observación tormenta registro'), accion: () => window.open('/bitacora', '_blank', 'noopener') },
     ];
     return [...irA, ...herramientas, ...acciones];
   }, [
@@ -3087,6 +3085,7 @@ export function MapaTerrenoApp({
                 <div className="fixed inset-0 z-[1250]" onClick={() => setConfigOpen(false)} />
                 <div className="fixed bottom-2 left-[60px] w-56 max-h-[85vh] overflow-y-auto bg-white border border-bone-200 rounded-xl shadow-raised z-[1300] py-1.5">
                   <ExportItem icon={<BookOpen className="w-3.5 h-3.5" />} label={t('Guía de uso y fuentes')} onClick={() => { setConfigOpen(false); window.open('/guia', '_blank', 'noopener'); }} />
+                  <ExportItem icon={<NotebookPen className="w-3.5 h-3.5" />} label={t('Bitácora de campo')} onClick={() => { setConfigOpen(false); window.open('/bitacora', '_blank', 'noopener'); }} />
                   {process.env.NEXT_PUBLIC_PILOT_MODE_ENABLED === 'true' && <ExportItem icon={<ClipboardList className="w-3.5 h-3.5" />} label={t('Enviar devolución del piloto')} onClick={() => { setConfigOpen(false); window.open(`${process.env.NEXT_PUBLIC_ACEQUIA_SITE_URL ?? 'https://acequia.app'}/devolucion`, '_blank', 'noopener'); }} />}
                   <ExportItem icon={<Keyboard className="w-3.5 h-3.5" />} label={t('Atajos de teclado')} onClick={() => { setConfigOpen(false); setAyudaOpen(true); }} />
                   <div className="h-px bg-bone-100 my-1" />
@@ -4171,6 +4170,9 @@ export function MapaTerrenoApp({
 
       {/* ─── Imagen histórica (Wayback) ─────────────────────────────────────── */}
       {showHistorico && mojones.length >= 3 && <VistaHistorica mojones={mojones} onClose={() => setShowHistorico(false)} />}
+
+      {/* ─── Asistente del agua ─────────────────────────────────────────────── */}
+      <AsistenteDelAgua informe={informeParaAsistente} proyectoId={proyectoActual?.id} />
 
       {/* ─── Modal global ──────────────────────────────────────────────────── */}
       <Modal modal={modal} onClose={() => setModal(null)} />

@@ -1,7 +1,9 @@
 import 'server-only';
-import { getCourse, CONVOCATORIA_VOLUNTARIADO } from '@/lib/courses/data';
-import { horarioApertura, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
+import { getCourse, CONVOCATORIA_VOLUNTARIADO, INTENSIVO_BIOARQ } from '@/lib/courses/data';
+import { fechaSola, horarioApertura, rangoFechas, rangoPrecios } from '@/lib/courses/formato';
 import { semanaDeInmersion } from '@/lib/courses/inmersion';
+import { ACEQUIA_PLANS, ACEQUIA_TRIAL_DAYS, ACEQUIA_TRIAL_PLAN } from '@arteytierra/config/acequia';
+import { portonArmado } from '@arteytierra/config/porton';
 
 /* El bot tiene prohibido inventar fechas y precios, así que tampoco se los
    tipea a mano: los lee del mismo catálogo que la web. */
@@ -9,6 +11,7 @@ const BIOARQ = getCourse('bioarquitectura')!;
 const BIOARQ_FECHAS = BIOARQ.fechas ? rangoFechas(BIOARQ.fechas, 'es') : 'fechas a confirmar';
 const BIOARQ_HORARIO = BIOARQ.fechas ? horarioApertura(BIOARQ.fechas, 'es') ?? '' : '';
 const BIOARQ_PRECIOS = rangoPrecios(BIOARQ.opciones) ?? 'consultar';
+const BIOARQ_DESCUENTO = `${INTENSIVO_BIOARQ.descuento.porcentaje}% de descuento pagando antes del ${fechaSola(INTENSIVO_BIOARQ.descuento.hasta, 'es')}`;
 const INMERSION_CAMPING = semanaDeInmersion('camping', 'es');
 const INMERSION_HABITACION = semanaDeInmersion('habitacion', 'es');
 
@@ -34,8 +37,38 @@ Flujo: presentar → aclarar que es período completo y sin comidas → llevar a
   : '';
 
 const LINEA_BIOARQ = BIOARQ_VIGENTE
-  ? `- ${BIOARQ.name} — Presencial (Tay Pichín) — ${BIOARQ_FECHAS}, ${BIOARQ_HORARIO} — ${BIOARQ_PRECIOS} según hospedaje (sin hospedaje / camping / habitación compartida). Incluye materiales, certificado y desayuno, almuerzo y merienda; camping y habitación cubren 3 noches (sábado, domingo y lunes).\n`
+  ? `- ${BIOARQ.name} — Presencial (Tay Pichín) — ${BIOARQ_FECHAS}, ${BIOARQ_HORARIO} — ${BIOARQ_PRECIOS} según hospedaje (sin hospedaje / camping / habitación compartida). Incluye materiales, certificado y desayuno, almuerzo y merienda; camping y habitación cubren ${INTENSIVO_BIOARQ.noches}. ${BIOARQ_DESCUENTO}.\n`
   : '';
+
+/* ── acequia ──────────────────────────────────────────────────────────────
+ *
+ * Los precios y los topes NO se tipean: salen de `ACEQUIA_PLANS`, que es la
+ * fuente única de los planes. Es la misma razón por la que las fechas de los
+ * cursos se leen del catálogo: el bot tiene prohibido inventar un precio, así
+ * que tampoco se le da la oportunidad de quedarse con uno viejo. Ya pasó con la
+ * copia a mano de la landing, que se desincronizó.
+ *
+ * Y el bloque entero desaparece mientras el portón esté armado. El 21/12/2026
+ * acequia se tapó: la app, la vidriera y la ficha de arteytierra.org devuelven
+ * 404 a quien no trae la llave. Un asistente ofreciendo un producto que
+ * contesta 404 es peor que uno que no lo menciona, y no se arregla con una
+ * nota: se arregla no hablando de eso hasta que la puerta se abra. Cuando
+ * `PORTON_LLAVE` se saque del entorno, el bloque vuelve solo.
+ */
+const ACEQUIA_TAPADA = portonArmado(process.env.PORTON_LLAVE);
+const PLANES = ACEQUIA_PLANS;
+const PRUEBA = `${ACEQUIA_TRIAL_DAYS} días de ${PLANES[ACEQUIA_TRIAL_PLAN].name} sin pagar`;
+
+const BLOQUE_ACEQUIA = ACEQUIA_TAPADA ? '' : `
+# acequia (la app de análisis de territorio) — respondés si preguntan
+Es la app de Arte y Tierra para analizar un predio y diseñar con el agua: clima, suelo, relieve, cuencas, líneas clave, represas, riego, forraje y el informe técnico que sale de todo eso. Se usa desde el navegador, en app.acequia.app.
+Planes (precios en dólares): ${PLANES.semilla.name} gratis (${PLANES.semilla.projects} proyecto) · ${PLANES.personal.name} USD ${PLANES.personal.monthlyUsd}/mes o ${PLANES.personal.annualUsd}/año (${PLANES.personal.projects} proyectos) · ${PLANES.profesional.name} USD ${PLANES.profesional.monthlyUsd}/mes o ${PLANES.profesional.annualUsd}/año (${PLANES.profesional.projects} proyectos) · ${PLANES.estudio.name} USD ${PLANES.estudio.monthlyUsd}/mes o ${PLANES.estudio.annualUsd}/año (${PLANES.estudio.projects} proyectos × ${PLANES.estudio.seats} cuentas).
+${PLANES.personal.name} y ${PLANES.profesional.name} se contratan solos desde la app. ${PLANES.estudio.name} se da de alta a mano: si lo piden, tomá el dato y avisá que alguien del equipo los contacta.
+Para probar sin pagar: ${PRUEBA}.
+Hay además un prediagnóstico hídrico gratis y SIN cuenta, que devuelve la lluvia, el déficit y el agua que se podría juntar en un punto: arteytierra.org/acequia/agua. Es lo primero que conviene ofrecer a quien pregunta "qué hace".
+
+REGLA DURA de acequia: vos NO analizás el predio de nadie, no decís cuánta agua tiene un campo, no interpretás un resultado y no dimensionás una obra. Eso lo hace la app, y adentro de la app hay un asistente propio que lee el análisis de ESE proyecto. Vos contás qué es, qué resuelve, cuánto sale y cómo se prueba. Si insisten con un número de su predio, mandalos al prediagnóstico gratis o a la app.
+`;
 
 /**
  * Base de conocimiento + reglas del asistente de WhatsApp de Arte y Tierra.
@@ -86,8 +119,9 @@ ${FLUJO_VOLUNTARIADO}
 ${LINEA_BIOARQ}- Tadelakt Online — Online, permanente — $90.000 ARS.
 - La Vuelta a la Tierra — Online en vivo (7 semanas) — desde marzo 2027 — desde $350.000 ARS (se puede en 4 pagos).
 - Cultivo de Gírgolas · Diseño Ecosistémico del Agua · Biopiscinas · Revoques Naturales · Alquimia Natural y Limpieza Consciente — Presencial — en pausa / fechas a confirmar.
-- Ya terminaron y hoy NO se ofrecen: la Formación Integral en Construcción Natural (sep–nov 2026), el Intensivo de octubre 2026${BIOARQ_VIGENTE ? '' : ' y el intensivo de Bioarquitectura de diciembre 2026'}. Si preguntan, decí que esa edición ya pasó, que las próximas fechas están a confirmar, y ofrecé Mi Tierra Mi Casa (online, cuando quieran) o la Inmersión Viva mientras tanto. No inventes fechas nuevas.
+- Ya terminaron y hoy NO se ofrecen: la Formación Integral en Construcción Natural (sep–nov 2026), el Intensivo de octubre 2026${BIOARQ_VIGENTE ? '' : ` y el intensivo de Bioarquitectura (${BIOARQ_FECHAS})`}. Si preguntan, decí que esa edición ya pasó, que las próximas fechas están a confirmar, y ofrecé Mi Tierra Mi Casa (online, cuando quieran) o la Inmersión Viva mientras tanto. No inventes fechas nuevas.
 
+${BLOQUE_ACEQUIA}
 # Hospedaje — Tay Pichín (ecohostel)
 San Marcos Sierras, Córdoba. Espacio de tierra, madera y piedra: se enseña, se construye y se hospeda. Reservas turísticas por Booking (ecohostel-tay-pichin) y Airbnb. Más info en la sección /hospedaje del sitio.
 

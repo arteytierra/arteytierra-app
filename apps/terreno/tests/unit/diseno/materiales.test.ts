@@ -9,6 +9,7 @@
  * contra ella.
  */
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso, textoDeParrafo, type Aviso } from '../../../lib/aviso';
 import {
   tierraDeclarada, separacionDePostes, renglonesDeCierre, renglonesDeMuro,
   renglonesDeRed, renglonDeTierraSinMuro, armarLista,
@@ -20,6 +21,9 @@ import type { ResultadoMuro, BalanceTierra, PartidasMuro } from '../../../lib/cu
 import type { RedAguaResumen } from '../../../lib/hidraulica';
 import type { MetricasPoligono } from '../../../lib/geometria';
 import type { CamellonResumen, SalidaResumen } from '../../../lib/camellon';
+
+/** El castellano de un campo que ahora es un aviso. */
+const dice = (a: Aviso | null | undefined) => (a ? textoDeAviso(a) : '');
 import {
   PASO_BBF_M, PASO_BBM_ILCA_M, PASO_MANUAL_MIN_M, PASO_MANUAL_MAX_M,
 } from '../../../lib/camellon';
@@ -108,22 +112,22 @@ describe('los renglones del muro', () => {
     const banco = rs.find(r => r.base === 'banco_excavado')!;
     expect(disp.cantidad).toBe(2700);          // 1800 × 1,5
     expect(banco.cantidad).toBe(2070);         // 1800 × 1,15
-    expect(disp.advertencia).toMatch(/faltan 630/);
+    expect(dice(disp.advertencia)).toMatch(/faltan 630/);
   });
 
   it('el destape se acopia y se devuelve: no es descarte y no va al terraplén', () => {
     const rs = renglonesDeMuro(muro(), balance());
-    const d = rs.find(r => r.concepto.includes('Destape'))!;
+    const d = rs.find(r => dice(r.concepto).includes('Destape'))!;
     expect(d.cantidad).toBe(180);
-    expect(d.calidad).toMatch(/stockpiled|acopia/i);
+    expect(dice(d.calidad)).toMatch(/stockpiled|acopia/i);
   });
 
   it('LA CAPACIDAD EMBALSADA NO SIRVE PARA ESTIMAR LA TIERRA, Y EL RENGLÓN LO DICE', () => {
     // Es el error que tenía el presupuesto: cobraba el agua como si fuera tierra.
     const r = renglonDeTierraSinMuro(12000);
     expect(r.cantidad).toBe(0);
-    expect(r.advertencia).toMatch(/es el agua/);
-    expect(r.advertencia).toMatch(/12\.000/);
+    expect(dice(r.advertencia)).toMatch(/es el agua/);
+    expect(dice(r.advertencia)).toMatch(/12\.000/);
   });
 });
 
@@ -154,7 +158,7 @@ describe('la separación de postes', () => {
   it('un N/A de la tabla no es un cero: cae en la otra columna y lo explica', () => {
     const c = separacionDePostes('bovino', 'tejido_alta_resistencia', true)!;
     expect(c.maximo_m).toBeCloseTo(25 * PIE, 6);
-    expect(c.porque).toMatch(/N\/A/);
+    expect(dice(c.porque)).toMatch(/N\/A/);
   });
 
   it('Y UNA COMBINACIÓN QUE LA TABLA NO CUBRE DEVUELVE NULL EN VEZ DE EXTRAPOLAR', () => {
@@ -176,7 +180,7 @@ describe('los ocho metros que había', () => {
   it('PARA UN CIERRE DE PÚA DE BOVINOS, LOS 8 m DEJABAN AFUERA 40 POSTES POR KILÓMETRO', () => {
     const publicado = renglonesDeCierre({
       largo_m: 1000, esquinas: 0, especie: 'bovino', tipo: 'pua',
-    }).find(r => r.concepto.startsWith('Postes'))!;
+    }).find(r => dice(r.concepto).startsWith('Postes'))!;
     expect(publicado.cantidad).toBe(postesCada(20 * PIE));    // 166
     expect(publicado.cantidad - postesCada(8)).toBe(40);
     expect(1 - postesCada(8) / publicado.cantidad).toBeCloseTo(0.241, 2);
@@ -185,7 +189,7 @@ describe('los ocho metros que había', () => {
   it('PARA CAPRINOS FALTABA MÁS DE LA MITAD: HAY QUE PONER UN 74 % MÁS DE POSTES', () => {
     const cabras = renglonesDeCierre({
       largo_m: 1000, esquinas: 0, especie: 'caprino', tipo: 'pua',
-    }).find(r => r.concepto.startsWith('Postes'))!;
+    }).find(r => dice(r.concepto).startsWith('Postes'))!;
     expect(cabras.cantidad).toBe(postesCada(15 * PIE));       // 220
     expect(cabras.cantidad / postesCada(8)).toBeCloseTo(1.746, 2);
   });
@@ -193,7 +197,7 @@ describe('los ocho metros que había', () => {
   it('Y PARA UN ELÉCTRICO SOBRABAN CASI CUATRO DE CADA CINCO', () => {
     const elec = renglonesDeCierre({
       largo_m: 1000, esquinas: 0, especie: 'bovino', tipo: 'electrico_liso',
-    }).find(r => r.concepto.startsWith('Postes'))!;
+    }).find(r => dice(r.concepto).startsWith('Postes'))!;
     expect(elec.cantidad).toBe(postesCada(100 * PIE));        // 34
     expect(postesCada(8) / elec.cantidad).toBeCloseTo(3.7, 1);
   });
@@ -202,16 +206,16 @@ describe('los ocho metros que había', () => {
 describe('los renglones del cierre', () => {
   it('UN POLÍGONO DE DOCE MOJONES LLEVA DOCE CONJUNTOS DE ESQUINA, Y EL PRESUPUESTO TENÍA CERO', () => {
     const rs = renglonesDeCierre({ largo_m: 2600, esquinas: 12, especie: 'bovino', tipo: 'pua' });
-    const esq = rs.find(r => r.concepto.includes('esquina'))!;
+    const esq = rs.find(r => dice(r.concepto).includes('esquina'))!;
     expect(esq.cantidad).toBe(12);
-    expect(esq.calidad).toMatch(/3 pies|0,91/);
+    expect(dice(esq.calidad)).toMatch(/3 pies|0,91/);
     expect(ENTERRADO_ARRIOSTRE_M).toBeCloseTo(3 * PIE, 6);
-    expect(esq.advertencia).toMatch(/tensión/i);
+    expect(dice(esq.advertencia)).toMatch(/tensión/i);
   });
 
   it('y los postes de línea no cuentan las esquinas dos veces', () => {
     const rs = renglonesDeCierre({ largo_m: 2600, esquinas: 12, especie: 'bovino', tipo: 'pua' });
-    const linea = rs.find(r => r.concepto.startsWith('Postes'))!;
+    const linea = rs.find(r => dice(r.concepto).startsWith('Postes'))!;
     const claros = Math.ceil(2600 / (20 * PIE));
     expect(linea.cantidad).toBe(claros - 12 + 1);
   });
@@ -228,7 +232,7 @@ describe('los renglones del cierre', () => {
     const abierto = renglonesDeCierre({ ...base });
     const cerrado = renglonesDeCierre({ ...base, cerrado: true });
     const postes = (rs: ReturnType<typeof renglonesDeCierre>) =>
-      rs.find(r => r.concepto.startsWith('Postes'))!.cantidad;
+      rs.find(r => dice(r.concepto).startsWith('Postes'))!.cantidad;
     const claros = Math.ceil(2600 / (20 * PIE));
     expect(postes(abierto)).toBe(claros - 12 + 1);
     expect(postes(cerrado)).toBe(claros - 12);
@@ -236,22 +240,22 @@ describe('los renglones del cierre', () => {
 
   it('CON VARILLAS APARECE EL RENGLÓN DE VARILLAS, DOS POR CLARO', () => {
     const rs = renglonesDeCierre({ largo_m: 1000, esquinas: 0, especie: 'bovino', tipo: 'pua', conVarillas: true });
-    const v = rs.find(r => r.concepto.startsWith('Varillas'))!;
+    const v = rs.find(r => dice(r.concepto).startsWith('Varillas'))!;
     expect(v.cantidad).toBe(Math.ceil(1000 / (30 * PIE)) * 2);
   });
 
   it('EL ALAMBRE SON METROS DE CIERRE POR CANTIDAD DE HILOS, QUE ES LA CUENTA QUE SE ESCONDÍA', () => {
     const rs = renglonesDeCierre({ largo_m: 1000, esquinas: 0, especie: 'bovino', tipo: 'pua', hilos: 5 });
-    const a = rs.find(r => r.concepto.startsWith('Alambre'))!;
+    const a = rs.find(r => dice(r.concepto).startsWith('Alambre'))!;
     expect(a.cantidad).toBe(5000);
-    expect(a.calidad).toMatch(/A 121|Clase III/);
+    expect(dice(a.calidad)).toMatch(/A 121|Clase III/);
   });
 
   it('Y SIN LA CANTIDAD DE HILOS NO LA SUPONE: EL RENGLÓN SALE EN CERO Y PIDE EL DATO', () => {
     const rs = renglonesDeCierre({ largo_m: 1000, esquinas: 0, especie: 'bovino', tipo: 'pua' });
-    const a = rs.find(r => r.concepto === 'Alambre')!;
+    const a = rs.find(r => dice(r.concepto) === 'Alambre')!;
     expect(a.cantidad).toBe(0);
-    expect(a.advertencia).toMatch(/cantidad mínima de hilos/i);
+    expect(dice(a.advertencia)).toMatch(/cantidad mínima de hilos/i);
   });
 });
 
@@ -262,8 +266,8 @@ describe('la red de agua', () => {
     const rs = renglonesDeRed(red);
     const cano = rs[0]!;
     expect(cano.cantidad).toBe(480);
-    expect(cano.calidad).toMatch(/PN 10/);
-    expect(cano.calidad).toMatch(/72 %/);
+    expect(dice(cano.calidad)).toMatch(/PN 10/);
+    expect(dice(cano.calidad)).toMatch(/72 %/);
   });
 
   it('y la bomba aparece sólo si hace falta bombear', () => {
@@ -282,14 +286,14 @@ describe('la lista completa', () => {
     });
     expect(l.porRubro.map(r => r.rubro)).toEqual(['Cierres', 'Agua', 'Movimiento de suelo']);
     expect(l.sinCalidad).toBeGreaterThan(0);
-    expect(l.advertencias.join(' ')).toMatch(/sin calidad declarada/);
+    expect(textoDeParrafo(l.advertencias)).toMatch(/sin calidad declarada/);
   });
 
   it('SIN EL MURO NO EMITE VOLUMEN DE TIERRA, Y DICE POR QUÉ', () => {
     const l = armarLista({ capacidadRepresa_m3: 12000 });
     const tierra = l.renglones.find(r => r.rubro === 'Movimiento de suelo')!;
     expect(tierra.cantidad).toBe(0);
-    expect(l.advertencias.join(' ')).toMatch(/capacidad embalsada no lo reemplaza/i);
+    expect(textoDeParrafo(l.advertencias)).toMatch(/capacidad embalsada no lo reemplaza/i);
   });
 
   it('todos los renglones nacen en estado «necesario»: el estado lo pone una persona', () => {
@@ -363,9 +367,9 @@ describe('renglonesDeCamellon', () => {
     expect(r.cantidad).toBe(80004);
     expect(r.base).toBe('largo_trazado');
     expect(BASE_TEXTO['largo_trazado']).toMatch(/largo trazado/);
-    expect(r.calidad).toMatch(/0,6 %/);
-    expect(r.calidad).toMatch(/0,4 a 0,8 %/);
-    expect(r.calidad).toMatch(/se replantea con nivel/);
+    expect(dice(r.calidad)).toMatch(/0,6 %/);
+    expect(dice(r.calidad)).toMatch(/0,4 a 0,8 %/);
+    expect(dice(r.calidad)).toMatch(/se replantea con nivel/);
     expect(r.advertencia).toBeUndefined();
   });
 
@@ -380,16 +384,16 @@ describe('renglonesDeCamellon', () => {
   it('la yunta toma el techo del rango y declara el rango', () => {
     const r = renglonesDeCamellon(camellon())[1]!;
     expect(r.cantidad).toBe(30);
-    expect(r.deDonde).toMatch(/0,4 a 1,2 ha/);
-    expect(r.deDonde).toMatch(/10 a 30 jornadas/);
-    expect(r.calidad).toMatch(/ICRISAT/);
+    expect(dice(r.deDonde)).toMatch(/0,4 a 1,2 ha/);
+    expect(dice(r.deDonde)).toMatch(/10 a 30 jornadas/);
+    expect(dice(r.calidad)).toMatch(/ICRISAT/);
     expect(r.advertencia).toBeUndefined();
   });
 
   it('cada implemento publicado tiene su paso, y cualquier otro paso no tiene implemento', () => {
-    expect(implementoDelPaso(PASO_BBF_M)).toMatch(/ICRISAT/);
-    expect(implementoDelPaso(PASO_BBM_ILCA_M)).toMatch(/broadbed maker/i);
-    expect(implementoDelPaso(PASO_MANUAL_MIN_M)).toMatch(/a mano|Inewari/);
+    expect(dice(implementoDelPaso(PASO_BBF_M))).toMatch(/ICRISAT/);
+    expect(dice(implementoDelPaso(PASO_BBM_ILCA_M))).toMatch(/broadbed maker/i);
+    expect(dice(implementoDelPaso(PASO_MANUAL_MIN_M))).toMatch(/a mano|Inewari/);
     expect(implementoDelPaso((PASO_MANUAL_MIN_M + PASO_MANUAL_MAX_M) / 2)).not.toBeNull();
     expect(implementoDelPaso(2.5)).toBeNull();
   });
@@ -397,7 +401,7 @@ describe('renglonesDeCamellon', () => {
   it('con un paso que ningún implemento traza, la yunta sale sin calidad declarada y con el motivo', () => {
     const r = renglonesDeCamellon(camellon({ paso_m: 2.5 }))[1]!;
     expect(r.calidad).toBeNull();
-    expect(r.advertencia).toMatch(/Ningún implemento publicado/);
+    expect(dice(r.advertencia)).toMatch(/Ningún implemento publicado/);
   });
 
   it('sin superficie el surco declara la ausencia en vez de inventar una cantidad', () => {
@@ -405,7 +409,7 @@ describe('renglonesDeCamellon', () => {
     const r = rs[0]!;
     expect(r.cantidad).toBe(0);
     expect(r.calidad).toBeNull();
-    expect(r.advertencia).toMatch(/Falta la superficie/);
+    expect(dice(r.advertencia)).toMatch(/Falta la superficie/);
     // Y sin cantidades no hay renglón de yunta: no se supone la mano de obra.
     expect(rs.some(x => x.unidad === 'jornadas')).toBe(false);
   });
@@ -416,19 +420,19 @@ describe('renglonesDeCamellon', () => {
       banda: { min_pct: 0.4, max_pct: 0.1, vacia: true, nota: 'vacía' },
       pendienteTerreno_pct: 0.5,
     }))[0]!;
-    expect(r.advertencia).toMatch(/no se puede hacer acá/);
+    expect(dice(r.advertencia)).toMatch(/no se puede hacer acá/);
   });
 
   it('la excavación es la del motor y declara la sección como calidad', () => {
     const rs = renglonesDeCamellon(camellon());
-    const desague = rs.find(r => r.concepto.includes('desagüe'))!;
-    const cauce = rs.find(r => r.concepto.includes('cauce empastado'))!;
+    const desague = rs.find(r => dice(r.concepto).includes('desagüe'))!;
+    const cauce = rs.find(r => dice(r.concepto).includes('cauce empastado'))!;
     expect(desague.cantidad).toBe(1331);
     expect(cauce.cantidad).toBe(1283);
     expect(cauce.base).toBe('banco_excavado');
-    expect(cauce.calidad).toMatch(/6,68 m de ancho/);
-    expect(cauce.calidad).toMatch(/talud de orilla 5,64:1/);
-    expect(cauce.deDonde).toMatch(/10 años y 24 h/);
+    expect(dice(cauce.calidad)).toMatch(/6,68 m de ancho/);
+    expect(dice(cauce.calidad)).toMatch(/talud de orilla 5,64:1/);
+    expect(dice(cauce.deDonde)).toMatch(/10 años y 24 h/);
   });
 
   it('si el suelo no aguanta el esfuerzo, el renglón lo dice: la sección está pero la obra es otra', () => {
@@ -437,7 +441,7 @@ describe('renglonesDeCamellon', () => {
       salidaCauce: salida({ sueloAguanta: false, esfuerzoEfectivo_pa: 5, esfuerzoAdmisible_pa: 2.39 }),
     }));
     const cauce = rs.find(r => r.unidad === 'm³')!;
-    expect(cauce.advertencia).toMatch(/revestimiento o estructuras de caída/);
+    expect(dice(cauce.advertencia)).toMatch(/revestimiento o estructuras de caída/);
   });
 
   it('el empastado suma las dos salidas y pide el tapiz con el que se calculó', () => {
@@ -445,17 +449,17 @@ describe('renglonesDeCamellon', () => {
     const emp = rs.find(r => r.unidad === 'm²')!;
     expect(emp.cantidad).toBe(6495 + 6653);
     expect(emp.base).toBe('superficie');
-    expect(emp.calidad).toMatch(/Mezcla de gramíneas/);
-    expect(emp.calidad).toMatch(/clase D/);           // el pobre, que decidió el ancho
-    expect(emp.calidad).toMatch(/clase C/);           // el denso, que decidió la profundidad
-    expect(emp.calidad).toMatch(/parte del cálculo/);
-    expect(emp.deDonde).toMatch(/ANTES/);
+    expect(dice(emp.calidad)).toMatch(/Mezcla de gramíneas/);
+    expect(dice(emp.calidad)).toMatch(/clase D/);           // el pobre, que decidió el ancho
+    expect(dice(emp.calidad)).toMatch(/clase C/);           // el denso, que decidió la profundidad
+    expect(dice(emp.calidad)).toMatch(/parte del cálculo/);
+    expect(dice(emp.deDonde)).toMatch(/ANTES/);
   });
 
   it('con una sola salida el empastado nombra sólo esa', () => {
     const rs = renglonesDeCamellon(camellon({ salidaDesague: null }));
     const emp = rs.find(r => r.unidad === 'm²')!;
-    expect(emp.concepto).toMatch(/cauce de salida/);
+    expect(dice(emp.concepto)).toMatch(/cauce de salida/);
     expect(emp.cantidad).toBe(6495);
   });
 
@@ -475,11 +479,11 @@ describe('armarLista con el camellón', () => {
 
   it('y si las dos salidas están trazadas sin sección, la lista lo advierte', () => {
     const l = armarLista({ camellon: camellon({ salidaDesague: null, salidaCauce: null }) });
-    expect(l.advertencias.join(' ')).toMatch(/sin las dos salidas/);
+    expect(textoDeParrafo(l.advertencias)).toMatch(/sin las dos salidas/);
   });
 
   it('con las dos salidas dimensionadas no hay esa advertencia', () => {
     const l = armarLista({ camellon: camellon() });
-    expect(l.advertencias.join(' ')).not.toMatch(/sin las dos salidas/);
+    expect(textoDeParrafo(l.advertencias)).not.toMatch(/sin las dos salidas/);
   });
 });

@@ -33,6 +33,7 @@ import { ECO_ID_EUROPA_UE } from './ecorregionesEuropaUE';
 import { ECO_ID_INDOMALAYA } from './ecorregionesIndomalaya';
 import { ECO_ID_MEDIO_ORIENTE } from './ecorregionesMedioOriente';
 import { ECO_ID_NORTE_AFRICA } from './ecorregionesNorteAfrica';
+import { ECO_ID_PALEARTICO_ASIA } from './ecorregionesPalearticoAsia';
 import { ECO_ID_SUDAMERICA_NUEVAS } from './ecorregionesSudamerica';
 
 export interface Ecorregion {
@@ -179,7 +180,7 @@ const RESTO_CURADO_A_MANO: Record<number, string> = {
 };
 
 /**
- * La unión de los diez bloques del resto del mundo. Los dos generados vienen de
+ * La unión de los once bloques del resto del mundo. Los dos generados vienen de
  * los paquetes de investigación; los otros siete se escribieron a mano, y de
  * esos, cuatro salieron de enumerar contra RESOLVE en vez de heredar una lista.
  * Son disjuntos entre sí: un ECO_ID repetido se resolvería en silencio a favor
@@ -196,6 +197,7 @@ const RESTO_DEL_MUNDO: Record<number, string> = {
   ...ECO_ID_INDOMALAYA,
   ...ECO_ID_MEDIO_ORIENTE,
   ...ECO_ID_NORTE_AFRICA,
+  ...ECO_ID_PALEARTICO_ASIA,
 };
 
 /**
