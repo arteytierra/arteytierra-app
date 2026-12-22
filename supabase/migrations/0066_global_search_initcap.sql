@@ -1,4 +1,4 @@
--- 0065_global_search_initcap.sql
+-- 0066_global_search_initcap.sql
 -- La búsqueda del sitio devolvía siempre vacío.
 --
 -- `shop.products.type` es el enum `shop.product_type`, y `initcap()` sólo
