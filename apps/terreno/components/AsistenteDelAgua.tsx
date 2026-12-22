@@ -36,6 +36,14 @@ import type { ClaudeMessage } from '@arteytierra/ia/claude';
 interface Props {
   /** El análisis del proyecto abierto, armado por `MapaTerrenoApp`. */
   informe: InformeData;
+  /**
+   * El id del proyecto guardado, si está guardado.
+   *
+   * Es lo único que el servidor necesita para leer la bitácora de campo, que
+   * es el único pedazo del contexto que no viaja en el análisis: las entradas
+   * se cargan desde el teléfono y esta pantalla no las tiene.
+   */
+  proyectoId?: string;
 }
 
 /**
@@ -72,7 +80,7 @@ interface Turno {
   faltaron?: string[];
 }
 
-export default function AsistenteDelAgua({ informe }: Props) {
+export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
   const [abierto, setAbierto] = useState(false);
   const [turnos, setTurnos] = useState<Turno[]>([]);
   const [pregunta, setPregunta] = useState('');
@@ -106,7 +114,7 @@ export default function AsistenteDelAgua({ informe }: Props) {
       const res = await fetch('/api/asistente', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ informe, pregunta: texto, historial }),
+        body: JSON.stringify({ informe, proyectoId, pregunta: texto, historial }),
       });
       const data = await res.json() as {
         respuesta?: string; error?: string;

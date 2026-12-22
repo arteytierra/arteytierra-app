@@ -164,6 +164,7 @@ export const pt: Catalogo = {
     'O Semilla inclui um projeto. Os planos pagos ampliam o limite e as ferramentas, e são cancelados aqui mesmo, em um clique.',
   'Ver planes': 'Ver planos',
   'Guía de uso y fuentes': 'Guia de uso e fontes',
+  'Bitácora de campo': 'Caderno de campo',
 
   // ── Selector de idioma ───────────────────────────────────────────────────
   'Idioma': 'Idioma',
@@ -380,6 +381,8 @@ export const pt: Catalogo = {
   'Ver atajos de teclado': 'Ver atalhos do teclado',
   'help shortcuts': 'ajuda atalhos help shortcuts',
   'ayuda manual tutorial cómo funciona': 'ajuda manual tutorial como funciona',
+  'Abrir la bitácora de campo': 'Abrir o caderno de campo',
+  'foto observación tormenta registro': 'foto observação tempestade registro',
 
   // ─── /mapa · Archivo y Ajustes ────────────────────────────────────────────
   'Proyecto': 'Projeto',

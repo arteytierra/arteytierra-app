@@ -16,6 +16,7 @@ import {
   FileText, Sun, Eye, Camera, X, FileDown,
   FileUp, ImagePlus, Save, Download, CloudOff, Check, Moon, Palette,
   IdCard, DollarSign, BookOpen, Keyboard, Scale, ShieldCheck, Sparkles, ClipboardList,
+  NotebookPen,
   Archive, Settings, Upload, Image as ImageIcon,
 } from 'lucide-react';
 import { MojonForm } from './MojonForm';
@@ -2916,6 +2917,7 @@ export function MapaTerrenoApp({
       { id: 'panel',   grupo: t('Vista'),    label: t('Mostrar / ocultar panel lateral'), keywords: 'sidebar',          accion: () => setPanelAbierto(p => !p) },
       { id: 'ayuda',   grupo: t('Vista'),    label: t('Ver atajos de teclado'),       keywords: t('help shortcuts'),    accion: () => setAyudaOpen(true) },
       { id: 'guia',    grupo: t('Vista'),    label: t('Abrir la guía de uso'),        keywords: t('ayuda manual tutorial cómo funciona'), accion: () => window.open('/guia', '_blank', 'noopener') },
+      { id: 'bitacora', grupo: t('Vista'),   label: t('Abrir la bitácora de campo'), keywords: t('foto observación tormenta registro'), accion: () => window.open('/bitacora', '_blank', 'noopener') },
     ];
     return [...irA, ...herramientas, ...acciones];
   }, [
@@ -3083,6 +3085,7 @@ export function MapaTerrenoApp({
                 <div className="fixed inset-0 z-[1250]" onClick={() => setConfigOpen(false)} />
                 <div className="fixed bottom-2 left-[60px] w-56 max-h-[85vh] overflow-y-auto bg-white border border-bone-200 rounded-xl shadow-raised z-[1300] py-1.5">
                   <ExportItem icon={<BookOpen className="w-3.5 h-3.5" />} label={t('Guía de uso y fuentes')} onClick={() => { setConfigOpen(false); window.open('/guia', '_blank', 'noopener'); }} />
+                  <ExportItem icon={<NotebookPen className="w-3.5 h-3.5" />} label={t('Bitácora de campo')} onClick={() => { setConfigOpen(false); window.open('/bitacora', '_blank', 'noopener'); }} />
                   {process.env.NEXT_PUBLIC_PILOT_MODE_ENABLED === 'true' && <ExportItem icon={<ClipboardList className="w-3.5 h-3.5" />} label={t('Enviar devolución del piloto')} onClick={() => { setConfigOpen(false); window.open(`${process.env.NEXT_PUBLIC_ACEQUIA_SITE_URL ?? 'https://acequia.app'}/devolucion`, '_blank', 'noopener'); }} />}
                   <ExportItem icon={<Keyboard className="w-3.5 h-3.5" />} label={t('Atajos de teclado')} onClick={() => { setConfigOpen(false); setAyudaOpen(true); }} />
                   <div className="h-px bg-bone-100 my-1" />
@@ -4169,7 +4172,7 @@ export function MapaTerrenoApp({
       {showHistorico && mojones.length >= 3 && <VistaHistorica mojones={mojones} onClose={() => setShowHistorico(false)} />}
 
       {/* ─── Asistente del agua ─────────────────────────────────────────────── */}
-      <AsistenteDelAgua informe={informeParaAsistente} />
+      <AsistenteDelAgua informe={informeParaAsistente} proyectoId={proyectoActual?.id} />
 
       {/* ─── Modal global ──────────────────────────────────────────────────── */}
       <Modal modal={modal} onClose={() => setModal(null)} />

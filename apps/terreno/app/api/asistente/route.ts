@@ -3,8 +3,10 @@ import { limitar } from '@/lib/rateLimit';
 import { getCurrentUser } from '@/lib/auth/session';
 import { askClaude, type ClaudeMessage } from '@arteytierra/ia/claude';
 import { contextoDelProyecto } from '@/lib/asistente/contexto';
+import { leerBitacoraDelProyecto } from '@/lib/bitacoraServidor';
 import {
-  asistenteHabilitado, promptDelAsistente, LIMITE_HISTORIAL, LIMITE_PREGUNTA,
+  asistenteHabilitado, promptDelAsistente,
+  LIMITE_BITACORA, LIMITE_HISTORIAL, LIMITE_PREGUNTA,
 } from '@/lib/asistente/contrato';
 import type { InformeData } from '@/lib/informe';
 
@@ -28,6 +30,16 @@ import type { InformeData } from '@/lib/informe';
  * peor que puede hacer alguien mandando un análisis inventado es recibir una
  * respuesta sobre un predio inventado.
  *
+ * ## Y por qué la bitácora sí se lee de la base
+ *
+ * Por lo contrario de lo anterior: no está en la pantalla. Las entradas se
+ * cargan desde el teléfono, en el campo, y el mapa abierto en la computadora no
+ * las tiene. Además son el único dato del contexto que no es copia de lo que el
+ * usuario ya ve: leerlas de la base con la sesión de quien pregunta, y no con
+ * la clave de service-role, es lo que impide que un `proyectoId` ajeno escrito
+ * a mano en el cuerpo del pedido devuelva la bitácora de otra persona. La
+ * política de `terreno.bitacora` es la que decide, no este archivo.
+ *
  * ## Las tres puertas antes de gastar un peso
  *
  * 1. **La bandera**, que falla cerrada: sin `ASISTENTE_ENABLED=true` esto no
@@ -50,6 +62,8 @@ interface Body {
   informe?: InformeData;
   pregunta?: string;
   historial?: ClaudeMessage[];
+  /** El proyecto guardado, si lo hay: sin él no hay bitácora que leer. */
+  proyectoId?: string;
 }
 
 export async function POST(req: Request) {
@@ -76,7 +90,14 @@ export async function POST(req: Request) {
   }
   if (!body.informe) return err('Falta el análisis del proyecto.', 400);
 
-  const contexto = contextoDelProyecto(body.informe);
+  // Sin proyecto guardado va `undefined`, que el contexto dice como «todavía
+  // no se puede tener bitácora» y no como «no hay entradas».
+  const proyectoId = typeof body.proyectoId === 'string' ? body.proyectoId.trim() : '';
+  const bitacora = proyectoId
+    ? await leerBitacoraDelProyecto(proyectoId, LIMITE_BITACORA)
+    : undefined;
+
+  const contexto = contextoDelProyecto(body.informe, bitacora);
 
   // El historial se recorta acá y no en el cliente: lo que el cliente mande es
   // una sugerencia, y un historial largo es la forma más fácil de inflar el

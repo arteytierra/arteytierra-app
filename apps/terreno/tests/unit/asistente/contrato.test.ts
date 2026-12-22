@@ -7,6 +7,7 @@ import {
   LIMITE_HISTORIAL, LIMITE_PREGUNTA,
 } from '@/lib/asistente/contrato';
 import type { InformeData } from '@/lib/informe';
+import type { EntradaBitacora } from '@/lib/bitacora';
 
 /**
  * El guardia del asistente del agua.
@@ -64,7 +65,7 @@ describe('el contexto declara los huecos', () => {
     expect(c.texto).toMatch(/no se puede decir cuánto infiltra/);
   });
 
-  it('siempre aclara que la bitácora de campo no existe', () => {
+  it('siempre dice en qué estado está la bitácora de campo', () => {
     for (const informe of [VACIO, conClima()]) {
       expect(contextoDelProyecto(informe).texto).toContain('La bitácora de campo');
     }
@@ -103,7 +104,7 @@ describe('el contexto declara los huecos', () => {
   });
 });
 
-describe('las cuatro reglas llegan enteras', () => {
+describe('las cinco reglas llegan enteras', () => {
   it('el contrato prohíbe calcular, con todas las letras', () => {
     expect(PREFIJO_SISTEMA).toContain('No calculás');
     expect(PREFIJO_SISTEMA).toMatch(/no sumás|no promediás/);
@@ -120,6 +121,21 @@ describe('las cuatro reglas llegan enteras', () => {
 
   it('el contrato le prohíbe dimensionar obra', () => {
     expect(PREFIJO_SISTEMA).toMatch(/No dimensionás obra/);
+  });
+
+  /**
+   * La quinta regla la hizo necesaria la bitácora: antes no había con qué
+   * mezclar. Una medición de campo tiene el error de quien la tomó, y meterla
+   * adentro de un resultado del modelo produce un número sin fuente ni rango de
+   * validez, que es la falla que acequia no puede permitirse.
+   */
+  it('el contrato prohíbe mezclar lo medido con lo calculado', () => {
+    expect(PREFIJO_SISTEMA).toMatch(/no se mezclan/);
+    expect(PREFIJO_SISTEMA).toContain('es una cuenta y está prohibida');
+  });
+
+  it('el contrato le prohíbe describir las fotos que no ve', () => {
+    expect(PREFIJO_SISTEMA).toMatch(/fotos de una entrada no las ves/);
   });
 
   /**
@@ -169,6 +185,89 @@ describe('los topes', () => {
   it('la pregunta tiene un techo de caracteres', () => {
     expect(LIMITE_PREGUNTA).toBeGreaterThan(200);
     expect(LIMITE_PREGUNTA).toBeLessThanOrEqual(4_000);
+  });
+});
+
+/**
+ * Los cuatro estados de la bitácora.
+ *
+ * Es el test que impide la peor respuesta posible de esta pieza: decirle a
+ * alguien que no anotó nada cuando sí anotó y la consulta falló. «No hay
+ * entradas», «no se pudo leer» y «todavía no se puede tener» suenan parecido y
+ * significan cosas distintas, y el contexto tiene que decirlas distinto.
+ */
+describe('la bitácora de campo en el contexto', () => {
+  const ENTRADA: EntradaBitacora = {
+    id: 'e1',
+    proyecto_id: 'p1',
+    fecha: '2026-03-12',
+    lat: -31.42,
+    lng: -64.18,
+    categoria: 'agua',
+    nota: 'La represa llegó hasta la marca del año pasado y bajó dos palmos en diez días.',
+    medicion_valor: 1.2,
+    medicion_unidad: 'm',
+    fotos: ['u/p/a.webp'],
+    created_at: '2026-03-13T10:00:00Z',
+    updated_at: '2026-03-13T10:00:00Z',
+  };
+
+  it('sin proyecto guardado dice que todavía no se puede tener, no que nadie fue', () => {
+    const t = contextoDelProyecto(conClima(), undefined).texto;
+    expect(t).toContain('todavía no está guardado');
+    expect(t).toContain('no es que nadie haya ido');
+  });
+
+  it('cuando la lectura falla, prohíbe decir que no hay entradas', () => {
+    const t = contextoDelProyecto(conClima(), null).texto;
+    expect(t).toContain('NO digas que no hay');
+    expect(t).toContain('no se pudo leer');
+  });
+
+  it('con el proyecto guardado y vacío dice que nadie anotó nada', () => {
+    const t = contextoDelProyecto(conClima(), []).texto;
+    expect(t).toContain('no tiene ninguna entrada');
+    expect(t).not.toContain('NO digas que no hay');
+  });
+
+  it('con entradas, cada una lleva su fecha', () => {
+    const t = contextoDelProyecto(conClima(), [ENTRADA]).texto;
+    expect(t).toContain('2026-03-12');
+    expect(t).toContain('La represa llegó hasta la marca');
+  });
+
+  /**
+   * Lo medido se dice medido. Si entrara al contexto como «1,2 m» a secas, el
+   * modelo lo leería igual que un resultado de motor y la regla 5 quedaría sin
+   * nada que la sostenga del lado de los datos.
+   */
+  it('una medición entra declarada como medición de campo', () => {
+    const t = contextoDelProyecto(conClima(), [ENTRADA]).texto;
+    expect(t).toContain('MEDIDO EN EL CAMPO');
+    expect(t).toContain('1,2 m');
+  });
+
+  it('avisa que las fotos no las ve', () => {
+    const t = contextoDelProyecto(conClima(), [ENTRADA]).texto;
+    expect(t).toMatch(/foto\(s\) adjunta\(s\), que vos NO ves/);
+  });
+
+  it('una entrada sin medición no inventa ninguna', () => {
+    const sin = { ...ENTRADA, medicion_valor: null, medicion_unidad: null };
+    expect(contextoDelProyecto(conClima(), [sin]).texto).not.toContain('MEDIDO EN EL CAMPO');
+  });
+
+  /** Una nota larga se recorta, pero el recorte se declara: nadie cita media oración creyendo que es entera. */
+  it('la nota larga se recorta avisando', () => {
+    const larga = { ...ENTRADA, nota: 'x'.repeat(900) };
+    const t = contextoDelProyecto(conClima(), [larga]).texto;
+    expect(t).toContain('nota recortada');
+    expect(t).not.toContain('x'.repeat(900));
+  });
+
+  it('la regla de no mezclar viaja con los datos y no sólo en el prompt', () => {
+    const t = contextoDelProyecto(conClima(), [ENTRADA]).texto;
+    expect(t).toMatch(/no restes una medición de un cálculo/);
   });
 });
 

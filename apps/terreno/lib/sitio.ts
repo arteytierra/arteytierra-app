@@ -63,6 +63,9 @@ export const RUTAS_PRIVADAS = [
   '/api',
   '/auth',
   '/bienvenida',
+  // La bitácora de campo: fotos y observaciones del predio de alguien. Es de
+  // lo más privado que la app guarda.
+  '/bitacora',
   '/canjear',
   '/cuenta',
   '/informe',

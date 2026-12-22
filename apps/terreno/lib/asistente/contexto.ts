@@ -25,11 +25,23 @@
  *   el proyecto que el usuario tiene abierto y nada más.
  * - **Ninguna magnitud que no haya calculado un motor.** Este módulo no promedia,
  *   no convierte y no deriva: copia lo que el motor dejó, con su unidad.
- * - **La bitácora de campo**, que todavía no existe. Cuando exista, es una
- *   sección más acá y el contrato ya la nombra.
+ *
+ * ## La bitácora de campo entra, pero aparte
+ *
+ * Desde la migración 0065 el predio tiene además lo que alguien fue a ver. Eso
+ * viaja en el segundo parámetro, lo lee el servidor de la base —no el cliente—
+ * y se escribe en su propio bloque, al final y con su propia advertencia: una
+ * medición de campo y un resultado de motor son datos de distinta naturaleza y
+ * el contrato prohíbe mezclarlos. El bloque distingue cuatro estados y los dice
+ * distinto, porque «no hay entradas» y «no se pudo leer la bitácora» son dos
+ * afirmaciones diferentes y confundirlas es decirle a alguien que no anotó nada
+ * cuando anotó.
  */
 
 import type { InformeData } from '../informe';
+import {
+  CATEGORIAS_BITACORA, type EntradaBitacora,
+} from '../bitacora';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 
 /** Un número con su unidad, escrito como lo lee una persona. */
@@ -89,7 +101,15 @@ const SIN_MODULO: Record<string, string> = {
     'Sin zonificación no hay usos asignados a cada parte del predio.',
 };
 
-export function contextoDelProyecto(informe: InformeData): ContextoAsistente {
+/**
+ * @param bitacora Las entradas de campo del proyecto. `undefined` si el
+ *   proyecto todavía no está guardado (y entonces no puede tener ninguna),
+ *   `null` si no se pudieron leer, una lista —acaso vacía— si se leyeron.
+ */
+export function contextoDelProyecto(
+  informe: InformeData,
+  bitacora?: EntradaBitacora[] | null,
+): ContextoAsistente {
   const bloques: string[] = [];
   const presentes: string[] = [];
   const ausentes: string[] = [];
@@ -268,15 +288,81 @@ export function contextoDelProyecto(informe: InformeData): ContextoAsistente {
     ].join('\n'));
   }
 
-  bloques.push(
-    '# La bitácora de campo\n'
-    + 'Todavía no existe en acequia. No hay observaciones de campo, ni fotos '
-    + 'fechadas, ni mediciones que alguien haya tomado en el predio: todo lo de '
-    + 'arriba sale de fuentes abiertas y de los motores de la app. Si te '
-    + 'preguntan cómo respondió una obra después de una tormenta, o qué nivel '
-    + 'tiene la represa hoy, la respuesta honesta es que acequia todavía no '
-    + 'registra eso.',
-  );
+  bloques.push(bloqueBitacora(bitacora));
 
   return { texto: bloques.join('\n\n'), presentes, ausentes };
+}
+
+/** Lo que se escribe de cada entrada, recortado. */
+const LIMITE_NOTA_CONTEXTO = 600;
+
+/**
+ * El bloque de la bitácora, en sus cuatro estados.
+ *
+ * Los cuatro se dicen distinto a propósito. Un proyecto sin guardar no puede
+ * tener entradas; uno guardado y vacío no tiene ninguna; una lectura fallida
+ * no sabe si las hay. Las tres cosas suenan parecido y significan lo opuesto:
+ * si el asistente contesta «no anotaste nada» cuando en realidad la consulta
+ * falló, está afirmando algo sobre el trabajo de la persona que no le consta.
+ */
+function bloqueBitacora(entradas: EntradaBitacora[] | null | undefined): string {
+  const titulo = '# La bitácora de campo';
+
+  if (entradas === undefined) {
+    return `${titulo}\n`
+      + 'Este proyecto todavía no está guardado, y las entradas de campo se '
+      + 'anotan sobre un predio guardado. Así que de este predio no hay '
+      + 'ninguna observación hecha en el lugar, y no la hay porque todavía no '
+      + 'se puede: no es que nadie haya ido.';
+  }
+
+  if (entradas === null) {
+    return `${titulo}\n`
+      + 'No se pudo leer la bitácora de este proyecto. NO digas que no hay '
+      + 'entradas, porque puede haberlas: decí que la bitácora no se pudo leer '
+      + 'y que conviene abrirla en la pantalla de bitácora de la app.';
+  }
+
+  if (entradas.length === 0) {
+    return `${titulo}\n`
+      + 'El proyecto está guardado y todavía no tiene ninguna entrada: nadie '
+      + 'anotó una observación de campo de este predio. Si te preguntan cómo '
+      + 'respondió una obra después de una tormenta, o qué nivel tiene la '
+      + 'represa hoy, la respuesta es que no está registrado y que se anota en '
+      + 'la bitácora de campo de la app.';
+  }
+
+  const filas = entradas.map(e => {
+    const nota = e.nota.length > LIMITE_NOTA_CONTEXTO
+      ? `${e.nota.slice(0, LIMITE_NOTA_CONTEXTO)}… (nota recortada acá; está entera en la bitácora)`
+      : e.nota;
+    const partes = [
+      e.fecha,
+      CATEGORIAS_BITACORA[e.categoria].etiqueta,
+      `«${nota.replace(/\s+/g, ' ').trim()}»`,
+    ];
+    if (e.medicion_valor !== null && e.medicion_unidad !== null) {
+      // Dicho así y no como «1,2 m» a secas: lo que sigue es una medición de
+      // una persona, con su método y su error, y tiene que leerse distinto de
+      // los números de los bloques de arriba.
+      partes.push(`MEDIDO EN EL CAMPO ese día: ${n(e.medicion_valor, e.medicion_unidad, 2)}`);
+    }
+    if (e.fotos.length > 0) {
+      partes.push(`${e.fotos.length} foto(s) adjunta(s), que vos NO ves: no describas lo que muestran`);
+    }
+    return `- ${partes.join(' · ')}`;
+  });
+
+  return [
+    titulo,
+    `${entradas.length} entrada(s), de la más nueva a la más vieja. Esto lo `
+    + 'anotó una persona parada en el predio, y es de otra naturaleza que todo '
+    + 'lo de arriba, que lo calculó un motor sobre datos abiertos. Las dos '
+    + 'cosas no se mezclan: no restes una medición de un cálculo, no las '
+    + 'promedies y no corrijas un resultado del modelo con una medición. Lo que '
+    + 'sí podés hacer es ponerlas una al lado de la otra y decir si coinciden o '
+    + 'no, que muchas veces es lo más útil que hay para decir. Cada entrada '
+    + 'vale para su fecha: citala siempre.',
+    ...filas,
+  ].join('\n');
 }
