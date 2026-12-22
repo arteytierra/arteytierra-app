@@ -11,6 +11,7 @@ import {
 import {
   borrarEntrada, crearEntrada, faltaLaTabla, listarBitacora, subirFoto, urlDeFoto,
 } from '@/lib/bitacoraCliente';
+import { LoQueViene } from './LoQueViene';
 
 /**
  * La pantalla de carga de la bitácora de campo.
@@ -211,6 +212,14 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
             {proyectos.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
           </select>
         </label>
+      )}
+
+      {proyecto && proyecto.lat !== null && proyecto.lng !== null && (
+        <LoQueViene
+          lat={proyecto.lat}
+          lng={proyecto.lng}
+          onAnotar={setCategoria}
+        />
       )}
 
       <form onSubmit={guardar} className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
