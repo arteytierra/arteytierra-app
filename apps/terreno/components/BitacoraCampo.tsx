@@ -11,6 +11,7 @@ import {
 import {
   borrarEntrada, crearEntrada, faltaLaTabla, listarBitacora, subirFoto, urlDeFoto,
 } from '@/lib/bitacoraCliente';
+import { ComoVieneElAgua } from './ComoVieneElAgua';
 import { LoQueViene } from './LoQueViene';
 
 /**
@@ -220,6 +221,15 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
           lng={proyecto.lng}
           onAnotar={setCategoria}
         />
+      )}
+
+      {/*
+        El satélite no necesita el punto: necesita el predio, y lo lee del
+        proyecto del lado del servidor. Por eso no pide lat/lng y por eso un
+        proyecto sin polígono devuelve un aviso en vez de una medición.
+      */}
+      {proyecto && (
+        <ComoVieneElAgua proyectoId={proyecto.id} onAnotar={setCategoria} />
       )}
 
       <form onSubmit={guardar} className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">

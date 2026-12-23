@@ -46,9 +46,9 @@ export async function askClaude(opts: OpcionesClaude): Promise<string> {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) throw new Error('ANTHROPIC_API_KEY no configurada');
 
-  const model = opts.model ?? process.env.ANTHROPIC_MODEL ?? DEFAULT_MODEL;
+  const pedido = opts.model ?? process.env.ANTHROPIC_MODEL ?? DEFAULT_MODEL;
 
-  const res = await fetch(ANTHROPIC_API, {
+  const llamar = (model: string) => fetch(ANTHROPIC_API, {
     method: 'POST',
     headers: {
       'x-api-key': key,
@@ -64,6 +64,22 @@ export async function askClaude(opts: OpcionesClaude): Promise<string> {
     }),
     ...(opts.timeoutMs ? { signal: AbortSignal.timeout(opts.timeoutMs) } : {}),
   });
+
+  let res = await llamar(pedido);
+
+  // Un modelo que ya no existe da 404, y ése es el modo de falla más silencioso
+  // que tiene esta función: `ANTHROPIC_MODEL` se carga una vez en un panel y
+  // queda ahí años, así que el día que el modelo se retira el asistente deja de
+  // contestar sin que nada en la pantalla diga por qué. Si el nombre venía del
+  // entorno —no de quien llama, que sabe lo que pide— se reintenta una vez con
+  // el modelo por defecto y queda anotado en los logs. Un asistente que
+  // responde con el modelo de hoy es mejor que uno que no responde.
+  if (res.status === 404 && !opts.model && pedido !== DEFAULT_MODEL) {
+    console.warn(
+      `[ia] ANTHROPIC_MODEL="${pedido}" no existe; se usa ${DEFAULT_MODEL}.`,
+    );
+    res = await llamar(DEFAULT_MODEL);
+  }
 
   if (!res.ok) {
     throw new Error(`Anthropic ${res.status}: ${await res.text()}`);

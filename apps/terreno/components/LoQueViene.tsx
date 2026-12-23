@@ -8,6 +8,7 @@ import {
   type AvisoDePronostico, type DiaPronosticado, type Pronostico,
 } from '@/lib/pronostico';
 import type { CategoriaBitacora } from '@/lib/bitacora';
+import { diaCorto } from '@/lib/fechaCorta';
 
 /**
  * Lo que viene: el pronóstico del predio y qué amerita ir a ver.
@@ -42,21 +43,10 @@ import type { CategoriaBitacora } from '@/lib/bitacora';
  * las etapas 1, 2 y 3. Deuda anotada. Los nombres de los días son una tabla
  * propia y no `toLocaleDateString`: el runtime de producción puede venir con un
  * ICU recortado, y ahí un día en castellano sale en inglés sin que falle nada.
+ * Esa tabla vive en `lib/fechaCorta.ts` desde que el bloque del satélite
+ * necesitó los mismos nombres de mes: copiarla habría sido la manera prolija de
+ * que «mié» quede bien acá y mal en la pantalla de al lado.
  */
-
-const DIAS_SEMANA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'] as const;
-const MESES_ABR = [
-  'ene', 'feb', 'mar', 'abr', 'may', 'jun',
-  'jul', 'ago', 'sep', 'oct', 'nov', 'dic',
-] as const;
-
-/** `2026-12-25` → `jue 25 dic`. El mediodía UTC evita el corrimiento de un día. */
-function diaCorto(iso: string): string {
-  const d = new Date(`${iso}T12:00:00Z`);
-  const semana = DIAS_SEMANA[d.getUTCDay()] ?? '';
-  const mes = MESES_ABR[d.getUTCMonth()] ?? '';
-  return `${semana} ${d.getUTCDate()} ${mes}`;
-}
 
 /** La hora del modelo, dicha para que se vea si el dato quedó viejo. */
 function corridoEn(iso: string): string | null {
