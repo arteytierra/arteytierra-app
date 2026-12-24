@@ -176,8 +176,47 @@ promedio recorre menos kilómetros.
 5. Declarar de dónde sale el 4,6 del equivalente en autos.
 
 Los puntos 1, 2 y 4 **cambian un número que ya sale impreso en el informe de
-un comitente**, así que no se tocan sin que Jonatan lo decida. El 3 y el 5 no
-cambian ningún número.
+un comitente**, así que no se tocaron sin que Jonatan lo decidiera.
+
+## Qué quedó implementado, el 24/12/2026
+
+Jonatan decidió corregir todo y citar las fuentes. `lib/carbono.ts` quedó así:
+
+| práctica | forma | valor | rango publicado | profundidad | fuente |
+|---|---|---|---|---|---|
+| Pastoreo AMP | régimen | 0,51 tC/ha/año | 0,03–1 | sin verificar | Johnson et al. (2022) |
+| Cobertura | régimen | 0,32 tC/ha/año | 0,24–0,40 | 22 cm | Poeplau & Don (2015) |
+| Agroforestería | régimen | 1,4 tC/ha/año | 0,23–4,38 | sin verificar | revisión de 27 estudios |
+| Compost | **pulso** | 2,1 tC/ha por aplicación | 1,1–3,1 | sin verificar | Silver et al. (2018) |
+| Siembra directa | régimen | **0** tC/ha/año | 0–0,57 | 40 cm | Luo, Wang & Sun (2010) |
+
+Las cuatro decisiones que esa tabla contiene:
+
+- **El compost dejó de ser una tasa anual.** Hay dos formas de captura,
+  `regimen` y `pulso`, y los pulsos entran una sola vez en la proyección a
+  diez años en vez de multiplicarse por diez.
+- **La siembra directa quedó en cero** y la práctica se sigue ofreciendo: con
+  muestreo profundo redistribuye el carbono en el perfil en vez de agregarlo,
+  y el informe lo dice con todas las letras. Vale por la erosión, la
+  infiltración y la estructura.
+- **La profundidad se declara, y `null` cuando no se verificó.** No se rellena
+  con un supuesto, que es la regla de degradar avisando.
+- **Con tres o más regímenes a la vez el total se declara techo y no
+  expectativa** (`cota_superior`), porque la literatura muestra sinergia entre
+  pares de prácticas pero nadie publicó el apilado de cinco. El método
+  multiplicativo del IPCC queda pendiente; mientras tanto, sumar con el aviso
+  puesto es menos malo que sumar en silencio.
+
+Cómo cambian los números, con las cinco prácticas prendidas y por hectárea:
+la captura anual pasa de 10,6 a **8,2 tCO₂e/ha/año**, y el total a diez años
+de 106,3 a **89,5 tCO₂e/ha** (81,7 de los regímenes más 7,7 del pulso del
+compost, contado una vez). Con el par que viene prendido por defecto
+—pastoreo y cobertura— el cambio es casi nulo: de 2,93 a 3,04 tCO₂e/ha/año.
+
+Lo que **no** se hizo: implementar el método multiplicativo del IPCC,
+verificar la profundidad de muestreo de Johnson et al. y de la revisión de
+agroforestería, y leer los artículos completos de Gravuer et al. y Feliciano
+et al. Las tres cosas están pendientes y ninguna invalida lo de arriba.
 
 ## Fuentes
 

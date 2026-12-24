@@ -2089,7 +2089,24 @@ function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: 
                 }, (txt) => <span className="font-semibold">{txt}</span>)}
               </p>
             )}
-            <p className="text-xs text-ink-700/50 mt-2">{t('Estimación orientativa: las tasas de captura por práctica todavía no tienen una fuente publicada declarada, y la del compost queda alta porque la literatura mide su efecto por aplicación y no por año. Para créditos de carbono se requiere muestreo y una metodología certificada.')}</p>
+            {(datos.carbono.pulso_unico_tCO2e ?? 0) > 0 && (
+              <p className="text-sm text-ink-700/80 mt-1">
+                {t('Más {pulso} t CO₂e por cada aplicación de enmienda, que no se repite sola: ya está contada una vez en el total de diez años.', {
+                  pulso: formatearNumero(Math.round(datos.carbono.pulso_unico_tCO2e ?? 0)),
+                })}
+              </p>
+            )}
+            {datos.carbono.cota_superior && (
+              <p className="text-sm text-ink-700/80 mt-1">{t('Con tres o más prácticas de manejo a la vez, este total es un techo y no una expectativa: la literatura muestra sinergia entre pares de prácticas, pero nadie publicó el apilado de todas.')}</p>
+            )}
+            {(datos.carbono.sin_captura?.length ?? 0) > 0 && (
+              <p className="text-sm text-ink-700/80 mt-1">
+                {t('No suma carbono al perfil: {practicas}. Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de agregarlo; vale por la erosión, la infiltración y la estructura, no por el carbono.', {
+                  practicas: (datos.carbono.sin_captura ?? []).join(', '),
+                })}
+              </p>
+            )}
+            <p className="text-xs text-ink-700/50 mt-2">{t('Estimación orientativa. Cada tasa viaja con su fuente y su rango publicado al pie del informe, y ninguna de esas fuentes es argentina. Para créditos de carbono se requiere muestreo y una metodología certificada.')}</p>
           </Section>
         )}
 
@@ -2178,7 +2195,18 @@ function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: 
             {datos.suelo?.roca && <li>{fuente(t('Geología'), `${FUENTE_MACROSTRAT.atribucion}. ${datos.suelo.roca.mapa.cita}`)}</li>}
             {datos.cobertura && <li>{fuente(t('Cobertura'), `ESA WorldCover 10 m (${datos.cobertura.anio}).`)}</li>}
             {datos.entorno && <li>{fuente(t('Biodiversidad'), t('GBIF; entorno OpenStreetMap.'))}</li>}
-            {datos.carbono && <li>{fuente(t('Carbono'), t('tasas por práctica sin fuente declarada; ver la nota de la sección.'))}</li>}
+            {datos.carbono && (
+              <li>
+                {fuente(
+                  t('Carbono'),
+                  // Las fuentes son citas y viajan como dato: se nombran como
+                  // se llaman, igual que una norma.
+                  (datos.carbono.fuentes?.length ?? 0) > 0
+                    ? `${t('cada práctica con su fuente:')} ${(datos.carbono.fuentes ?? []).join('; ')}.`
+                    : t('cada práctica con su fuente:'),
+                )}
+              </li>
+            )}
           </ul>
           <p className="text-xs text-ink-700/50 mt-3 leading-relaxed">
             {t('Los valores son orientativos y no reemplazan un relevamiento topográfico, edafológico o climático profesional.')}{' '}
