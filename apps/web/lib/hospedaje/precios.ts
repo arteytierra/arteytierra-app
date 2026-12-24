@@ -19,6 +19,10 @@
  * sube $20.000 y no $10.000 como el resto de la escala, así que por cabeza
  * empata con la de cuatro: dos tamaños pueden salir lo mismo por persona, y lo
  * que no puede pasar es que el grupo más grande pague más. Lo fija el test.
+ *
+ * Ese empate está confirmado, no deducido: el 24/12/2026 Jonatan ratificó los
+ * $100.000 de la privada de cinco. No es un error de tipeo en la lista y no se
+ * “corrige” bajándolo a $90.000.
  */
 import type { Locale } from '@/lib/i18n/config';
 import { precioLocalizado } from '@/lib/courses/formato';
