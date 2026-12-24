@@ -6610,6 +6610,20 @@ export const pt: Catalogo = {
   'No suma carbono al perfil: {practicas}. Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de agregarlo; vale por la erosión, la infiltración y la estructura, no por el carbono.':
     'Não soma carbono ao perfil: {practicas}. Com amostragem profunda o plantio direto redistribui o carbono —ganha em cima e perde embaixo— em vez de acrescentá-lo; vale pela erosão, pela infiltração e pela estrutura, não pelo carbono.',
 
+  // La aprobación de etapas del comitente, sobre el informe compartido.
+  'Aprobadas {hechas} de {total} etapas.':
+    'Aprovadas {hechas} de {total} etapas.',
+  'Aprobadas {hechas} de {total} obras de esta etapa.':
+    'Aprovadas {hechas} de {total} obras desta etapa.',
+  'Aprobar esta etapa': 'Aprovar esta etapa',
+  'Aprobada por {nombre} el {fecha}': 'Aprovada por {nombre} em {fecha}',
+  'Tu nombre, o el de tu empresa': 'Seu nome, ou o da sua empresa',
+  'Confirmar la aprobación': 'Confirmar a aprovação',
+  'No se pudo registrar la aprobación. Puede que el informe ya no esté compartido.':
+    'Não foi possível registrar a aprovação. Pode ser que o relatório já não esteja compartilhado.',
+  'Queda registrado el nombre que escribas y la fecha, sin verificar de quién es: cualquiera con este enlace puede aprobar. Sirve como constancia, no como firma.':
+    'Fica registrado o nome que você escrever e a data, sem verificar de quem é: qualquer pessoa com este link pode aprovar. Serve como comprovante, não como assinatura.',
+
   // Presupuesto y retorno.
   'Concepto': 'Conceito',
   'Precio': 'Preço',

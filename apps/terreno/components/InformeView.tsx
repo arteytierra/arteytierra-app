@@ -78,6 +78,15 @@ interface Props {
    * consultar el perfil. Ver `lib/i18n.ts`.
    */
   locale?: Locale;
+  /**
+   * El token del informe compartido, cuando esta pantalla es el enlace que
+   * recibió un comitente. Con él aparece el control para aprobar etapas; en el
+   * borrador del dueño no va, porque ahí no hay comitente.
+   *
+   * Es la credencial de lectura, no un secreto adicional: quien ve esta
+   * pantalla ya la tiene en su barra de direcciones.
+   */
+  token?: string;
 }
 
 /**
@@ -98,15 +107,15 @@ interface Props {
  * del dueño. Son dos preguntas distintas: lo que se puede hacer con el informe
  * lo pagó el dueño; en qué idioma se lee es de quien lee.
  */
-export function InformeView({ datos, compartido = false, locale = DEFAULT_LOCALE }: Props) {
+export function InformeView({ datos, compartido = false, locale = DEFAULT_LOCALE, token }: Props) {
   return (
     <ProveedorIdioma locale={locale}>
-      <InformeCuerpo datos={datos} compartido={compartido} />
+      <InformeCuerpo datos={datos} compartido={compartido} token={token} />
     </ProveedorIdioma>
   );
 }
 
-function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: boolean }) {
+function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compartido: boolean; token?: string }) {
   const t = useTextos();
   const tr = useTextosRicos();
   // El único uso de `useLocale()` del informe, y es el legítimo: la nota al pie
@@ -2163,6 +2172,7 @@ function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: 
           numero="M"
         />
         <PlanDeEtapas
+          token={token}
           clima={datos.clima ?? null}
           suelo={datos.suelo ?? null}
           hay={{

@@ -145,7 +145,7 @@ export default async function InformeTokenPage({ params }: PageProps) {
   return (
     <>
       <ScriptIdioma locale={locale} />
-      <InformeView datos={informeData} locale={locale} compartido />
+      <InformeView datos={informeData} locale={locale} token={token} compartido />
     </>
   );
 }
