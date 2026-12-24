@@ -2089,7 +2089,7 @@ function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: 
                 }, (txt) => <span className="font-semibold">{txt}</span>)}
               </p>
             )}
-            <p className="text-xs text-ink-700/50 mt-2">{t('Estimación orientativa con coeficientes medios de literatura; para créditos de carbono se requiere muestreo y metodología certificada.')}</p>
+            <p className="text-xs text-ink-700/50 mt-2">{t('Estimación orientativa: las tasas de captura por práctica todavía no tienen una fuente publicada declarada, y la del compost queda alta porque la literatura mide su efecto por aplicación y no por año. Para créditos de carbono se requiere muestreo y una metodología certificada.')}</p>
           </Section>
         )}
 
@@ -2178,7 +2178,7 @@ function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: 
             {datos.suelo?.roca && <li>{fuente(t('Geología'), `${FUENTE_MACROSTRAT.atribucion}. ${datos.suelo.roca.mapa.cita}`)}</li>}
             {datos.cobertura && <li>{fuente(t('Cobertura'), `ESA WorldCover 10 m (${datos.cobertura.anio}).`)}</li>}
             {datos.entorno && <li>{fuente(t('Biodiversidad'), t('GBIF; entorno OpenStreetMap.'))}</li>}
-            {datos.carbono && <li>{fuente(t('Carbono'), t('coeficientes medios de literatura (orientativo).'))}</li>}
+            {datos.carbono && <li>{fuente(t('Carbono'), t('tasas por práctica sin fuente declarada; ver la nota de la sección.'))}</li>}
           </ul>
           <p className="text-xs text-ink-700/50 mt-3 leading-relaxed">
             {t('Los valores son orientativos y no reemplazan un relevamiento topográfico, edafológico o climático profesional.')}{' '}

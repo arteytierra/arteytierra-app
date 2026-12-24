@@ -102,7 +102,7 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
 
       <p className="text-[10px] text-ink-700/50 flex gap-1.5 leading-relaxed">
         <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-        Estimación orientativa con coeficientes medios de literatura. Para créditos de carbono o reportes formales se requiere muestreo de suelo y una metodología certificada.
+        Estimación orientativa. Las tasas de captura por práctica todavía no tienen una fuente publicada declarada, y la del compost queda alta porque la literatura mide su efecto por aplicación y no por año. Para créditos de carbono o reportes formales se requiere muestreo de suelo y una metodología certificada.
       </p>
     </div>
   );

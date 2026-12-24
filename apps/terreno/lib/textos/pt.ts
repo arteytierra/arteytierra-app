@@ -6601,8 +6601,8 @@ export const pt: Catalogo = {
   'Captura potencial': 'Captura potencial',
   'En 10 años': 'Em 10 anos',
   '*Prácticas consideradas:* {practicas}.': '*Práticas consideradas:* {practicas}.',
-  'Estimación orientativa con coeficientes medios de literatura; para créditos de carbono se requiere muestreo y metodología certificada.':
-    'Estimativa orientativa com coeficientes médios de literatura; para créditos de carbono é necessária amostragem e metodologia certificada.',
+  'Estimación orientativa: las tasas de captura por práctica todavía no tienen una fuente publicada declarada, y la del compost queda alta porque la literatura mide su efecto por aplicación y no por año. Para créditos de carbono se requiere muestreo y una metodología certificada.':
+    'Estimativa orientativa: as taxas de captura por prática ainda não têm uma fonte publicada declarada, e a do composto fica alta porque a literatura mede o seu efeito por aplicação e não por ano. Para créditos de carbono é necessária amostragem e uma metodologia certificada.',
 
   // Presupuesto y retorno.
   'Concepto': 'Conceito',
@@ -6632,8 +6632,8 @@ export const pt: Catalogo = {
   'Geología': 'Geologia',
   'Biodiversidad': 'Biodiversidade',
   'GBIF; entorno OpenStreetMap.': 'GBIF; entorno OpenStreetMap.',
-  'coeficientes medios de literatura (orientativo).':
-    'coeficientes médios de literatura (orientativo).',
+  'tasas por práctica sin fuente declarada; ver la nota de la sección.':
+    'taxas por prática sem fonte declarada; ver a nota da seção.',
   'Los valores son orientativos y no reemplazan un relevamiento topográfico, edafológico o climático profesional.':
     'Os valores são orientativos e não substituem um levantamento topográfico, pedológico ou climático profissional.',
   'Verificar en campo antes de ejecutar obras.': 'Verificar em campo antes de executar obras.',
