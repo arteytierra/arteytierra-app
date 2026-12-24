@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { BOOKING_URL } from '@/lib/hospedaje/booking';
-import { TARIFAS_HOSPEDAJE, importePorNoche } from '@/lib/hospedaje/precios';
+import { TARIFAS_HOSPEDAJE, importePorNoche, CARTEL_DESCUENTO } from '@/lib/hospedaje/precios';
 
 export const metadata: Metadata = {
   title: 'Écolodge Tay Pichín — Hébergement à San Marcos Sierras',
@@ -121,6 +121,10 @@ export default function HospedajeFrPage() {
                   <p className="font-sans text-xs text-ink-700/70 mt-1">ARS · {t.detalle.fr}</p>
                 </div>
               ))}
+            </div>
+            <div className="bg-clay-700 px-6 py-5 mb-6">
+              <p className="font-display text-xl text-bone-50 leading-snug">{CARTEL_DESCUENTO.fr.titulo}</p>
+              <p className="font-sans text-xs text-bone-200/80 mt-1">{CARTEL_DESCUENTO.fr.nota}</p>
             </div>
             <p className="font-sans text-xs text-ink-700/70 leading-relaxed mb-8">
               Prix en pesos argentins, par nuit. Pour une réservation directe ou un long séjour —un mois ou plus— écrivez-nous sur WhatsApp. Les prix sur Booking et Airbnb peuvent varier selon la date et la disponibilité.
