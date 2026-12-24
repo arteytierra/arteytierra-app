@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import { notFound } from 'next/navigation';
 import { InformeView } from '@/components/InformeView';
@@ -27,6 +28,9 @@ import type { CarbonoResumen } from '@/lib/carbono';
 import type { Zona } from '@/lib/zonificacion';
 import type { Mojon } from '@/lib/types';
 import { calcularMetricas } from '@/lib/geometria';
+import {
+  FORMAS_ELEMENTO, leerLista, leerSeccion, seccionesDescartadas,
+} from '@/lib/informeMetadatos';
 
 interface PageProps {
   params: Promise<{ token: string }>;
@@ -70,7 +74,29 @@ export default async function InformeTokenPage({ params }: PageProps) {
   if (!data || !data.informe_publico) return notFound();
 
   const meta = (data.metadatos ?? {}) as Record<string, unknown>;
-  const mojones = (data.mojones ?? []) as Mojon[];
+
+  // ── Lo que sigue se leía con un cast ciego por sección y por eso esta
+  //    pantalla contestaba 500 con el cuerpo vacío ante un `metadatos` con
+  //    otra forma. Ahora cada sección se verifica contra `lib/informeMetadatos`
+  //    y la que no cumple se omite, como si el proyecto no la tuviera: el
+  //    resto del informe se imprime igual. El porqué largo está en ese módulo.
+  //
+  //    Los mojones son la excepción que no puede degradar: sin polígono no hay
+  //    predio, así que si la lista no cumple el informe no existe. Es un 404 y
+  //    no una hoja a medias.
+  const mojones = leerLista<Mojon>(data.mojones ?? [], FORMAS_ELEMENTO.mojon);
+  if (!mojones) return notFound();
+
+  // Queda en el log del servidor, con el nombre del proyecto, para que se
+  // pueda ir a arreglar el dato. El lector no tiene cómo saber que le falta un
+  // capítulo, y el dueño es el único que puede corregirlo desde /mapa.
+  const descartadas = seccionesDescartadas(meta);
+  if (descartadas.length) {
+    console.warn(
+      `[informe] «${String(data.nombre ?? '?')}»: secciones con forma `
+      + `inesperada, omitidas: ${descartadas.join(', ')}`,
+    );
+  }
 
   // Marca de agua según el plan del dueño del proyecto (Semilla → con marca).
   const planDueno = data.user_id ? await getPlanServiceRole(String(data.user_id)) : 'semilla';
@@ -90,9 +116,9 @@ export default async function InformeTokenPage({ params }: PageProps) {
   //    El orden es el mismo que el de `useCapaClima` y no es intercambiable: el
   //    balance mensual es precip − ETP y cada corrección mueve un término, así
   //    que la altura tiene que ver la lluvia ya calibrada.
-  const calibracion = meta['calibracion_precip'] as CalibracionPrecip | undefined;
-  const topo = meta['topo'] as DatosTopografia | undefined;
-  const climaCrudo = migrarRadiacionClima(meta['clima'] as DatosClima | undefined);
+  const calibracion = leerSeccion<CalibracionPrecip>(meta, 'calibracion_precip');
+  const topo = leerSeccion<DatosTopografia>(meta, 'topo');
+  const climaCrudo = migrarRadiacionClima(leerSeccion<DatosClima>(meta, 'clima'));
   const clima = climaCrudo
     ? aplicarCorreccionAltura(
         aplicarCalibracionPrecip(climaCrudo, calibracion),
@@ -109,25 +135,27 @@ export default async function InformeTokenPage({ params }: PageProps) {
     // Y la serie diaria se escala al mismo dato local, que es lo que hace que
     // el capítulo de clima y el del balance hídrico hablen de la misma lluvia.
     // Es idempotente: un snapshot que ya la traiga vuelve intacto.
-    extremos: calibrarExtremos(meta['extremos'] as Extremos | undefined ?? null, calibracion) ?? undefined,
+    extremos: calibrarExtremos(leerSeccion<Extremos>(meta, 'extremos') ?? null, calibracion) ?? undefined,
     topo,
-    captacion: meta['captacion'] as CaptacionSnapshot | undefined,
-    suelo:    meta['suelo'] as DatosSuelo | undefined,
-    redAgua:  meta['red_agua'] as RedAguaResumen | undefined,
-    camellon: meta['camellon'] as CamellonResumen | undefined,
-    represa:  meta['represa'] as RepresaResumen | undefined,
-    riego:    meta['riego'] as RiegoResumen | undefined,
+    captacion: leerSeccion<CaptacionSnapshot>(meta, 'captacion'),
+    suelo:    leerSeccion<DatosSuelo>(meta, 'suelo'),
+    redAgua:  leerSeccion<RedAguaResumen>(meta, 'red_agua'),
+    camellon: leerSeccion<CamellonResumen>(meta, 'camellon'),
+    represa:  leerSeccion<RepresaResumen>(meta, 'represa'),
+    riego:    leerSeccion<RiegoResumen>(meta, 'riego'),
     cobertura: (() => {
-      const c = meta['cobertura'] as DatosCobertura | undefined;
-      return c && Array.isArray(c.items) ? resumirCobertura(c) : undefined;
+      const c = leerSeccion<DatosCobertura>(meta, 'cobertura');
+      return c ? resumirCobertura(c) : undefined;
     })(),
     entorno: (() => {
-      const e = meta['entorno'] as DatosEntorno | undefined;
+      const e = leerSeccion<DatosEntorno>(meta, 'entorno');
+      // Las dos capas son opcionales por separado, pero un entorno sin ninguna
+      // de las dos no tiene nada que contar.
       return e && (e.biodiversidad || e.ubicacion) ? resumirEntorno(e) : undefined;
     })(),
-    economia: meta['economia'] as EconomiaResumen | undefined,
-    carbono:  meta['carbono'] as CarbonoResumen | undefined,
-    zonas:    meta['zonas'] as Zona[] | undefined,
+    economia: leerSeccion<EconomiaResumen>(meta, 'economia'),
+    carbono:  leerSeccion<CarbonoResumen>(meta, 'carbono'),
+    zonas:    leerLista<Zona>(meta['zonas'], FORMAS_ELEMENTO.zona) ?? undefined,
     conMarca: planDueno === 'semilla',
     sinRumbos: !can(planDueno, 'catastro.rumbos'),
     // El plan que manda es el del dueño del proyecto, no el de quien abre el
@@ -142,10 +170,24 @@ export default async function InformeTokenPage({ params }: PageProps) {
   // idioma del lector, que es lo que corresponde —el dueño no es el lector—.
   const locale = await idiomaDeRenderizado();
 
+  // ── El `Suspense` es lo que hace que `error.tsx` sirva de algo.
+  //
+  //    Sin él, una excepción al renderizar `InformeView` en el servidor aborta
+  //    el shell: Next contesta 500 y el límite de error nunca corre. Probado
+  //    contra el servidor local con un `extremos.tormenta` vacío: 500 y una
+  //    hoja que no dice nada. Adentro de un límite de Suspense, React manda el
+  //    fallback, el navegador vuelve a renderizar ese pedazo y ahí sí lo ataja
+  //    `error.tsx`: 200 y la pantalla que explica que el enlace está bien.
+  //    Verificado en el navegador, no deducido del HTML.
+  //
+  //    En el camino bueno no cambia nada: el informe se sigue renderizando en
+  //    el servidor y el fallback no se ve nunca, por eso está vacío.
   return (
     <>
       <ScriptIdioma locale={locale} />
-      <InformeView datos={informeData} locale={locale} token={token} compartido />
+      <Suspense fallback={<div />}>
+        <InformeView datos={informeData} locale={locale} token={token} compartido />
+      </Suspense>
     </>
   );
 }
