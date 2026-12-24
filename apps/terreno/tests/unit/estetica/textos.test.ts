@@ -218,6 +218,11 @@ const TRADUCIDOS = [
   // lector— eran la única hoja que salía en castellano adentro de un informe en
   // portugués.
   'components/EntregasDePapel.tsx',
+  // 24/12/2026 · el control con el que el comitente aprueba una etapa.
+  // Entra declarado desde el día uno: cuelga del plan por etapas, que
+  // ya hablaba portugués, y un control en castellano adentro habría
+  // sido la única parte en castellano de un informe en portugués.
+  'components/AprobarEtapa.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene

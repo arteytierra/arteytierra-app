@@ -1,8 +1,16 @@
 'use client';
 
 /**
- * Pestaña "Carbono": stock actual en el suelo + potencial de captura según las
+ * Pestaña "Carbono": stock actual en el suelo + captura adicional según las
  * prácticas regenerativas que se activen. Gancho de MRV, orientativo.
+ *
+ * Cada práctica muestra su valor con la unidad que le corresponde: las de
+ * manejo entregan una tasa por año mientras duren, y las enmiendas una
+ * cantidad por aplicación que no se repite sola. La distinción está explicada
+ * en `lib/carbono.ts`; mezclarlas era lo que inflaba la proyección.
+ *
+ * Esta pantalla es del dueño y está en castellano; la deuda de idioma está
+ * declarada en `lib/carbono.ts` por el lado de los nombres de las prácticas.
  */
 import { formatearHasta } from '@arteytierra/i18n/numeros';
 import { useMemo, useEffect } from 'react';
@@ -36,11 +44,11 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
 
   const toggle = (id: string) => setActivas(a => a.includes(id) ? a.filter(x => x !== id) : [...a, id]);
 
+  const fmt = (v: number) => formatearHasta(v, 1);
+
   if (areaHa <= 0) {
     return <p className="text-sm text-ink-700/50">Dibujá el predio (3+ mojones) para estimar el carbono.</p>;
   }
-
-  const fmt = (v: number) => formatearHasta(v, 1);
 
   return (
     <div className="space-y-4">
@@ -67,10 +75,18 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
         <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1.5">Prácticas a implementar</p>
         <div className="space-y-1">
           {PRACTICAS.map(p => (
-            <label key={p.id} className="flex items-center gap-2 text-sm text-ink-800 cursor-pointer">
-              <input type="checkbox" checked={activas.includes(p.id)} onChange={() => toggle(p.id)} className="accent-moss-700" />
-              <span className="flex-1">{p.nombre}</span>
-              <span className="text-[11px] font-mono text-ink-700/50">{p.tasa_tC_ha_anio} tC/ha·a</span>
+            <label key={p.id} className="flex items-start gap-2 text-sm text-ink-800 cursor-pointer">
+              <input type="checkbox" checked={activas.includes(p.id)} onChange={() => toggle(p.id)} className="accent-moss-700 mt-1" />
+              <span className="flex-1">
+                {p.nombre}
+                <span className="block text-[10px] text-ink-700/50 leading-snug">{p.fuente}</span>
+              </span>
+              <span className="text-[11px] font-mono text-ink-700/50 shrink-0 text-right">
+                {fmt(p.valor_tC_ha)}
+                <span className="block text-[9px] font-sans">
+                  {p.forma === 'pulso' ? 'tC/ha por aplicación' : 'tC/ha·a'}
+                </span>
+              </span>
             </label>
           ))}
         </div>
@@ -89,8 +105,28 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
             <p className="text-[10px] text-ink-700/60">t CO₂e en 10 años</p>
           </div>
         </div>
+        {resumen != null && (resumen.pulso_unico_tCO2e ?? 0) > 0 && (
+          <p className="text-[11px] text-ink-700/70">
+            Más <span className="font-medium">{fmt(resumen.pulso_unico_tCO2e ?? 0)} t CO₂e</span> por
+            cada aplicación de enmienda, que no se repite sola: ya está contada una vez en los diez años.
+          </p>
+        )}
         {resumen && resumen.captura_anual_tCO2e > 0 && (
           <p className="text-[11px] text-ink-700/70">≈ compensar {fmt(resumen.autos_equiv_anio)} autos por año.</p>
+        )}
+        {resumen?.cota_superior && (
+          <p className="text-[11px] text-ink-700/70">
+            Con tres o más prácticas de manejo a la vez, este total es un <span className="font-medium">techo y no una
+            expectativa</span>: la literatura muestra sinergia entre pares de prácticas, pero nadie publicó el apilado
+            de todas, y sumar las tasas da por encima de lo observado.
+          </p>
+        )}
+        {resumen != null && (resumen.sin_captura?.length ?? 0) > 0 && (
+          <p className="text-[11px] text-ink-700/70">
+            No suma carbono al perfil: <span className="font-medium">{(resumen.sin_captura ?? []).join(', ')}</span>.
+            Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de
+            agregarlo. Vale por la erosión, la infiltración y la estructura, no por el carbono.
+          </p>
         )}
       </div>
 
@@ -102,7 +138,7 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
 
       <p className="text-[10px] text-ink-700/50 flex gap-1.5 leading-relaxed">
         <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-        Estimación orientativa con coeficientes medios de literatura. Para créditos de carbono o reportes formales se requiere muestreo de suelo y una metodología certificada.
+        Estimación orientativa. Cada tasa viaja con su fuente y su rango publicado, y ninguna fuente es argentina: en agroforestería el rango abarca un factor 20, así que el valor del medio no se lee solo. Para créditos de carbono o reportes formales se requiere muestreo de suelo y una metodología certificada.
       </p>
     </div>
   );

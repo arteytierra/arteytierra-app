@@ -32,6 +32,7 @@
  * cada campo y los párrafos que explican qué es cada hoja— y cada oración va
  * entera por `t()` o por `tr()`, nunca partida en el JSX.
  */
+import { useEffect, useState } from 'react';
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { ClipboardList, PackageCheck, CalendarRange, AlertTriangle } from 'lucide-react';
 
@@ -51,6 +52,9 @@ import {
   ordenarEtapas, obrasDelProyecto, CLASE_TEXTO, FACTOR_PERMANENCIA, UNION_DE_OBRAS,
   type PlanPorEtapas, type QueHayEnElProyecto,
 } from '../lib/etapas';
+import { AprobarEtapa } from './AprobarEtapa';
+import { estadoDeEtapa, contarAprobadas, type AprobacionEtapa } from '../lib/aprobacion';
+import { listarAprobaciones, aprobarObra } from '../lib/aprobacionCliente';
 import { balanceCiclico, MESES_CORTOS } from '../lib/balanceHidrico';
 import type { DatosTopografia } from '../lib/topografia';
 import type { DatosClima } from '../lib/clima';
@@ -351,15 +355,36 @@ export function ListaDeMaterialesSeccion({
 // ─── 3 · El plan por etapas ───────────────────────────────────────────────────
 
 export function PlanDeEtapas({
-  clima, suelo, hay, numero = 'E',
+  clima, suelo, hay, numero = 'E', token,
 }: {
   clima?: DatosClima | null;
   suelo?: DatosSuelo | null;
   hay:    QueHayEnElProyecto;
   numero?: string;
+  /**
+   * El token del informe compartido. Con él aparece el control con el que el
+   * comitente aprueba cada etapa; sin él —en el borrador del dueño— no, porque
+   * ahí no hay comitente a quien preguntarle.
+   */
+  token?: string;
 }) {
   const t  = useTextos();
   const tr = useTextosRicos();
+
+  // Las aprobaciones que ya están. Se leen una vez para todo el plan y no una
+  // por etapa: es una sola llamada y el estado de cada etapa se deriva.
+  const [aprobaciones, setAprobaciones] = useState<AprobacionEtapa[]>([]);
+  useEffect(() => {
+    if (!token) return;
+    let vivo = true;
+    listarAprobaciones(token)
+      .then(as => { if (vivo) setAprobaciones(as); })
+      // Un informe que ya no se comparte, o la migración sin correr, dejan la
+      // lista vacía y el control igual se puede intentar: la base decide.
+      .catch(() => { if (vivo) setAprobaciones([]); });
+    return () => { vivo = false; };
+  }, [token]);
+
   const obras = obrasDelProyecto(hay);
   if (obras.length === 0) return null;
 
@@ -401,6 +426,15 @@ export function PlanDeEtapas({
             {tr('Si el suelo está *demasiado seco*, la norma dice mojarlo por aspersión: es una partida de la lista de materiales y un camión. Si está *demasiado mojado*, la norma dice esperar: es un mes perdido, y si el que sigue también está mojado, son dos. Por eso el calendario no es una banda de meses buenos con los costados peor: es un conjunto de meses bloqueados, que no se discuten, y un resto en el que algunos piden agua.')}
           </p>
         </div>
+      )}
+
+      {token && plan.etapas.length > 0 && (
+        <p className="text-[11px] text-ink-800">
+          {t('Aprobadas {hechas} de {total} etapas.', {
+            hechas: String(contarAprobadas(plan.etapas, aprobaciones)),
+            total:  String(plan.etapas.length),
+          })}
+        </p>
       )}
 
       {plan.etapas.map(e => (
@@ -484,6 +518,29 @@ export function PlanDeEtapas({
             {e.advertencias.map((a, i) => (
               <p key={i} className="text-[10px] text-clay-800 leading-relaxed">{traducirTitulo(t, a)}</p>
             ))}
+
+            {/* La aprobación del comitente, sólo sobre el informe compartido.
+                Se aprueban las obras de la etapa una por una porque el número
+                de etapa se recalcula y el id de obra no; ver
+                `lib/aprobacion.ts`. */}
+            {token && (
+              <div className="border-t border-bone-200 pt-2">
+                <AprobarEtapa
+                  estado={estadoDeEtapa(e.obras, aprobaciones)}
+                  onAprobar={async (nombre) => {
+                    const hechas = await Promise.all(
+                      e.obras.map(o => aprobarObra(token, o.id, nombre)),
+                    );
+                    // Se relee en vez de armar el estado a mano: si otra
+                    // persona ya había aprobado una obra de esta etapa, el
+                    // nombre que queda es el de ella y no el que se acaba de
+                    // escribir.
+                    setAprobaciones(await listarAprobaciones(token));
+                    return hechas.every(Boolean);
+                  }}
+                />
+              </div>
+            )}
           </div>
         </div>
       ))}

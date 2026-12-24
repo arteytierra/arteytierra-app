@@ -35,18 +35,37 @@ interface PageProps {
 export default async function InformeTokenPage({ params }: PageProps) {
   const { token } = await params;
 
-  // Cliente anónimo — la política RLS permite SELECT donde informe_publico = true
+  // ── Esta pantalla le contestaba 404 a todo el que no tuviera sesión, que es
+  //    exactamente la gente para la que existe.
+  //
+  //    Leía la tabla con la clave anónima confiando en la política RLS
+  //    «Informe público legible» de la migración 0037, que dice
+  //    `informe_publico = true` y no nombra el token. Pero RLS filtra filas
+  //    *después* del permiso de tabla, y la 0036 le dio a `anon` el USAGE del
+  //    esquema y nunca el SELECT: `GRANT ALL ON terreno.proyectos` nombra sólo
+  //    a `authenticated` y a `service_role`. Así que el pedido moría en un
+  //    42501 «permission denied for table proyectos», la respuesta venía vacía
+  //    y la página caía en `notFound()`. Funcionaba sólo para quien ya tenía
+  //    sesión abierta en acequia —que es quien la probaba— y, de paso, a ése
+  //    la política abierta le dejaba leer los informes publicados de todos los
+  //    demás sin conocer ningún token.
+  //
+  //    Ahora el token es la credencial y no un adorno de la URL: la función
+  //    `terreno.informe_por_token` (migración 0066) es SECURITY DEFINER, pide
+  //    el token y devuelve una fila o ninguna. La política abierta se quita en
+  //    una migración posterior, cuando esto esté desplegado y visto.
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
   );
 
-  const { data } = await (supabase as any)
+  // Un token que no es un UUID lo rechaza PostgREST antes de la base, y acá
+  // llega como respuesta vacía: el 404 de abajo lo cubre igual.
+  const { data: filas } = await (supabase as any)
     .schema('terreno')
-    .from('proyectos')
-    .select('nombre, updated_at, mojones, metadatos, informe_publico, user_id')
-    .eq('informe_token', token)
-    .single();
+    .rpc('informe_por_token', { p_token: token });
+
+  const data = Array.isArray(filas) ? filas[0] : null;
 
   if (!data || !data.informe_publico) return notFound();
 
@@ -126,7 +145,7 @@ export default async function InformeTokenPage({ params }: PageProps) {
   return (
     <>
       <ScriptIdioma locale={locale} />
-      <InformeView datos={informeData} locale={locale} compartido />
+      <InformeView datos={informeData} locale={locale} token={token} compartido />
     </>
   );
 }

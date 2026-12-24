@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { SiteHeader } from '@/components/site/SiteHeader';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import { BOOKING_URL, puntajeBooking } from '@/lib/hospedaje/booking';
-import { TARIFAS_HOSPEDAJE, importePorNoche } from '@/lib/hospedaje/precios';
+import { TARIFAS_HOSPEDAJE, importePorNoche, CARTEL_DESCUENTO } from '@/lib/hospedaje/precios';
 
 export const metadata: Metadata = {
   title: 'EcoHostel Tay Pichín — Accommodation in Earth Architecture',
@@ -108,6 +108,10 @@ export default function HospedajeEnPage() {
                   <p className={`font-sans text-xs mt-1 ${t.destacada ? 'text-bone-200/70' : 'text-ink-700/70'}`}>ARS · {t.detalle.en}</p>
                 </div>
               ))}
+            </div>
+            <div className="bg-clay-700 px-6 py-5 mb-6">
+              <p className="font-display text-xl text-bone-50 leading-snug">{CARTEL_DESCUENTO.en.titulo}</p>
+              <p className="font-sans text-xs text-bone-200/80 mt-1">{CARTEL_DESCUENTO.en.nota}</p>
             </div>
             <p className="font-sans text-sm text-ink-700/60 italic">Prices in Argentine pesos, per night. Rates on Booking and Airbnb may vary by date and availability. For a direct booking, or for a long stay of a month or more, message us on WhatsApp.</p>
           </div>

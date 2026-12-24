@@ -21,7 +21,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
-import { TARIFAS_HOSPEDAJE, importePorNoche } from '@/lib/hospedaje/precios';
+import { TARIFAS_HOSPEDAJE, importePorNoche, DESCUENTO_ESTADIA, CARTEL_DESCUENTO } from '@/lib/hospedaje/precios';
 import { semanaDeInmersion } from '@/lib/courses/inmersion';
 import { COURSES, FICN_PRECIOS } from '@/lib/courses/data';
 
@@ -81,12 +81,19 @@ describe('las tarifas del hostel son una escala coherente', () => {
     // Es la razón por la que a partir de tres personas la privada sale más
     // barata que las camas sueltas equivalentes: el descuento por grupo está
     // puesto a propósito y acá queda escrito.
+    //
+    // Hasta el 23/12/2026 esto se comprobaba con un «menor estricto», que es
+    // más de lo que dice el título. La lista nueva puso la privada de cinco en
+    // $100.000 y la de cuatro en $80.000: las dos salen $20.000 por cabeza. Un
+    // empate no es un error de tipeo —la escala sigue subiendo y el grupo más
+    // grande no paga de más—, así que lo que se exige es lo que el nombre de
+    // este test siempre dijo: nunca *más* por cabeza.
     const porCabeza = privadas.map(t => t.porNoche / t.personas);
     for (let i = 1; i < porCabeza.length; i += 1) {
       expect(
         porCabeza[i]!,
         `la privada de ${privadas[i]!.personas} sale más por cabeza que la de ${privadas[i - 1]!.personas}`,
-      ).toBeLessThan(porCabeza[i - 1]!);
+      ).toBeLessThanOrEqual(porCabeza[i - 1]!);
     }
   });
 
@@ -111,11 +118,11 @@ describe('las tarifas del hostel son una escala coherente', () => {
 
   it('el importe se formatea con los separadores de cada idioma', () => {
     const cama = TARIFAS_HOSPEDAJE.find(t => t.id === 'cama-compartida')!;
-    expect(importePorNoche(cama, 'es')).toBe('$22.000');
-    expect(importePorNoche(cama, 'en')).toBe('$22,000');
+    expect(importePorNoche(cama, 'es')).toBe('$25.000');
+    expect(importePorNoche(cama, 'en')).toBe('$25,000');
     // En francés el separador de miles es un espacio, no un punto. Es el mismo
     // criterio que ya usan las fichas de los cursos.
-    expect(importePorNoche(cama, 'fr')).toMatch(/^\$22\s000$/);
+    expect(importePorNoche(cama, 'fr')).toMatch(/^\$25\s000$/);
   });
 });
 
@@ -227,5 +234,59 @@ describe('el chatbot de n8n cotiza la Formación Integral igual que el sitio', (
     expect(ficn.opcionesNota, 'el importe de la seña no es la mitad del precio').toContain(
       FICN_PRECIOS.mitad,
     );
+  });
+});
+
+/*
+ * El descuento por estadía larga se anunció el 23/12/2026 y es la misma clase
+ * de afirmación que un precio: dos números —el 10% y el mínimo de tres noches—
+ * dichos en tres idiomas. `IMPORTE_TIPEADO` no lo habría visto, porque caza
+ * importes con signo peso y un porcentaje no lo lleva.
+ */
+describe('el descuento por estadía larga lo decide un solo lugar', () => {
+  const IDIOMAS = ['es', 'en', 'fr'] as const;
+
+  /**
+   * Las URLs de WhatsApp llevan el mensaje percent-encoded (`%C3%A9`, `%21`) y
+   * ahí un dígito pegado a un `%` no es un porcentaje. Se sacan antes de mirar,
+   * o el test falla por un acento escrito en un enlace.
+   */
+  const sinPercentEncoding = (codigo: string) => codigo.replace(/%[0-9A-Fa-f]{2}/g, '');
+
+  it('el cartel dice el porcentaje y las noches que declara el módulo', () => {
+    for (const idioma of IDIOMAS) {
+      const { titulo, nota } = CARTEL_DESCUENTO[idioma];
+      expect(titulo, `${idioma}: el cartel no dice el porcentaje`).toContain(
+        `${DESCUENTO_ESTADIA.porcentaje}%`,
+      );
+      expect(titulo, `${idioma}: el cartel no dice desde cuántas noches`).toContain(
+        String(DESCUENTO_ESTADIA.nochesMinimas),
+      );
+      expect(nota.trim(), `${idioma}: falta la nota`).toBeTruthy();
+    }
+  });
+
+  it('las tres notas aclaran que vale sólo en reserva directa', () => {
+    // No es una cortesía legal: en Booking y en Airbnb el precio lo pone la
+    // plataforma y el descuento no se puede aplicar del otro lado. Si una de
+    // las tres páginas se olvida de la aclaración, el huésped que reservó por
+    // ahí tiene razón en reclamar el 10%.
+    expect(DESCUENTO_ESTADIA.soloDirecta).toBe(true);
+    const directa = { es: /directa/i, en: /direct/i, fr: /directe/i } as const;
+    for (const idioma of IDIOMAS) {
+      expect(
+        CARTEL_DESCUENTO[idioma].nota,
+        `${idioma}: la nota no dice que es sólo en reserva directa`,
+      ).toMatch(directa[idioma]);
+    }
+  });
+
+  it.each(PAGINAS_DE_HOSPEDAJE)('%s dibuja el cartel y no lo tipea', ruta => {
+    const texto = sinComentarios(fuente(ruta));
+    expect(texto, 'esta página no muestra el cartel del descuento').toContain('CARTEL_DESCUENTO');
+    expect(
+      sinPercentEncoding(texto),
+      'tiene un porcentaje escrito a mano. Va a lib/hospedaje/precios.ts',
+    ).not.toMatch(/\d\s?%/);
   });
 });

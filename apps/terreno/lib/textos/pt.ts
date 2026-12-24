@@ -6601,8 +6601,28 @@ export const pt: Catalogo = {
   'Captura potencial': 'Captura potencial',
   'En 10 años': 'Em 10 anos',
   '*Prácticas consideradas:* {practicas}.': '*Práticas consideradas:* {practicas}.',
-  'Estimación orientativa con coeficientes medios de literatura; para créditos de carbono se requiere muestreo y metodología certificada.':
-    'Estimativa orientativa com coeficientes médios de literatura; para créditos de carbono é necessária amostragem e metodologia certificada.',
+  'Estimación orientativa. Cada tasa viaja con su fuente y su rango publicado al pie del informe, y ninguna de esas fuentes es argentina. Para créditos de carbono se requiere muestreo y una metodología certificada.':
+    'Estimativa orientativa. Cada taxa viaja com a sua fonte e o seu intervalo publicado no rodapé do relatório, e nenhuma dessas fontes é argentina. Para créditos de carbono é necessária amostragem e uma metodologia certificada.',
+  'Más {pulso} t CO₂e por cada aplicación de enmienda, que no se repite sola: ya está contada una vez en el total de diez años.':
+    'Mais {pulso} t CO₂e por cada aplicação de corretivo orgânico, que não se repete sozinha: já está contada uma vez no total de dez anos.',
+  'Con tres o más prácticas de manejo a la vez, este total es un techo y no una expectativa: la literatura muestra sinergia entre pares de prácticas, pero nadie publicó el apilado de todas.':
+    'Com três ou mais práticas de manejo ao mesmo tempo, este total é um teto e não uma expectativa: a literatura mostra sinergia entre pares de práticas, mas ninguém publicou o empilhamento de todas.',
+  'No suma carbono al perfil: {practicas}. Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de agregarlo; vale por la erosión, la infiltración y la estructura, no por el carbono.':
+    'Não soma carbono ao perfil: {practicas}. Com amostragem profunda o plantio direto redistribui o carbono —ganha em cima e perde embaixo— em vez de acrescentá-lo; vale pela erosão, pela infiltração e pela estrutura, não pelo carbono.',
+
+  // La aprobación de etapas del comitente, sobre el informe compartido.
+  'Aprobadas {hechas} de {total} etapas.':
+    'Aprovadas {hechas} de {total} etapas.',
+  'Aprobadas {hechas} de {total} obras de esta etapa.':
+    'Aprovadas {hechas} de {total} obras desta etapa.',
+  'Aprobar esta etapa': 'Aprovar esta etapa',
+  'Aprobada por {nombre} el {fecha}': 'Aprovada por {nombre} em {fecha}',
+  'Tu nombre, o el de tu empresa': 'Seu nome, ou o da sua empresa',
+  'Confirmar la aprobación': 'Confirmar a aprovação',
+  'No se pudo registrar la aprobación. Puede que el informe ya no esté compartido.':
+    'Não foi possível registrar a aprovação. Pode ser que o relatório já não esteja compartilhado.',
+  'Queda registrado el nombre que escribas y la fecha, sin verificar de quién es: cualquiera con este enlace puede aprobar. Sirve como constancia, no como firma.':
+    'Fica registrado o nome que você escrever e a data, sem verificar de quem é: qualquer pessoa com este link pode aprovar. Serve como comprovante, não como assinatura.',
 
   // Presupuesto y retorno.
   'Concepto': 'Conceito',
@@ -6632,8 +6652,8 @@ export const pt: Catalogo = {
   'Geología': 'Geologia',
   'Biodiversidad': 'Biodiversidade',
   'GBIF; entorno OpenStreetMap.': 'GBIF; entorno OpenStreetMap.',
-  'coeficientes medios de literatura (orientativo).':
-    'coeficientes médios de literatura (orientativo).',
+  'cada práctica con su fuente:':
+    'cada prática com a sua fonte:',
   'Los valores son orientativos y no reemplazan un relevamiento topográfico, edafológico o climático profesional.':
     'Os valores são orientativos e não substituem um levantamento topográfico, pedológico ou climático profissional.',
   'Verificar en campo antes de ejecutar obras.': 'Verificar em campo antes de executar obras.',

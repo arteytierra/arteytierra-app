@@ -221,8 +221,8 @@ export function CourseEnrollForm({ curso, whatsapp, mercadopago, opciones, senaP
             <fieldset className="border-t border-bone-200 pt-5 flex flex-col gap-5">
               <legend className="sr-only">Salud</legend>
               <p className="font-sans text-sm text-ink-800">
-                <strong>Salud.</strong>{' '}
-                <span className="text-ink-700/70">Esto no decide tu lugar en el curso: lo lee el equipo que te recibe, para saber cómo actuar si pasa algo. Contestá lo que quieras contar.</span>
+                <strong>Información confidencial.</strong>{' '}
+                <span className="text-ink-700/70">Contestá con sinceridad. Tus respuestas no interfieren en tu inscripción.</span>
               </p>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="medicacion" className="font-sans text-sm font-semibold text-ink-800">

@@ -1,0 +1,23 @@
+-- Quita la lectura abierta del informe, que ya no la usa nadie.
+--
+-- La política «Informe público legible» de la 0037 decía
+-- `USING (informe_publico = true)` y no nombraba el token. Para un visitante
+-- sin cuenta era letra muerta —RLS filtra filas después del permiso de tabla
+-- y la 0036 nunca le dio `SELECT` a `anon`—, pero para cualquier cuenta
+-- registrada era real: `GRANT ALL ON terreno.proyectos TO authenticated`
+-- más esta política dejaban listar los informes publicados de las demás
+-- personas sin conocer ningún token, y con ellos el nombre del predio, los
+-- mojones y los metadatos enteros.
+--
+-- El informe ya no se lee por esta política: desde la 0066 lo sirve
+-- `terreno.informe_por_token(uuid)`, que pide el token, y eso se verificó en
+-- producción el 24/12/2026 —un informe de prueba pedido desde afuera, sin
+-- cookie, devolvió 200 con el informe, y un token inventado 404— antes de
+-- correr este DROP, para no dejar la pantalla sin camino en el medio.
+--
+-- Lo que queda en pie para la tabla son las cuatro políticas de la 0036, las
+-- del dueño (`user_id = auth.uid()`). El `GRANT` a `authenticated` también
+-- queda: es el que necesita cada persona para sus propios proyectos, y sin
+-- la política abierta sólo alcanza a los suyos.
+
+DROP POLICY IF EXISTS "Informe público legible" ON terreno.proyectos;

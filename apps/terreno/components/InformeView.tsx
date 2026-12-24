@@ -78,6 +78,15 @@ interface Props {
    * consultar el perfil. Ver `lib/i18n.ts`.
    */
   locale?: Locale;
+  /**
+   * El token del informe compartido, cuando esta pantalla es el enlace que
+   * recibió un comitente. Con él aparece el control para aprobar etapas; en el
+   * borrador del dueño no va, porque ahí no hay comitente.
+   *
+   * Es la credencial de lectura, no un secreto adicional: quien ve esta
+   * pantalla ya la tiene en su barra de direcciones.
+   */
+  token?: string;
 }
 
 /**
@@ -98,15 +107,15 @@ interface Props {
  * del dueño. Son dos preguntas distintas: lo que se puede hacer con el informe
  * lo pagó el dueño; en qué idioma se lee es de quien lee.
  */
-export function InformeView({ datos, compartido = false, locale = DEFAULT_LOCALE }: Props) {
+export function InformeView({ datos, compartido = false, locale = DEFAULT_LOCALE, token }: Props) {
   return (
     <ProveedorIdioma locale={locale}>
-      <InformeCuerpo datos={datos} compartido={compartido} />
+      <InformeCuerpo datos={datos} compartido={compartido} token={token} />
     </ProveedorIdioma>
   );
 }
 
-function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: boolean }) {
+function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compartido: boolean; token?: string }) {
   const t = useTextos();
   const tr = useTextosRicos();
   // El único uso de `useLocale()` del informe, y es el legítimo: la nota al pie
@@ -2089,7 +2098,24 @@ function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: 
                 }, (txt) => <span className="font-semibold">{txt}</span>)}
               </p>
             )}
-            <p className="text-xs text-ink-700/50 mt-2">{t('Estimación orientativa con coeficientes medios de literatura; para créditos de carbono se requiere muestreo y metodología certificada.')}</p>
+            {(datos.carbono.pulso_unico_tCO2e ?? 0) > 0 && (
+              <p className="text-sm text-ink-700/80 mt-1">
+                {t('Más {pulso} t CO₂e por cada aplicación de enmienda, que no se repite sola: ya está contada una vez en el total de diez años.', {
+                  pulso: formatearNumero(Math.round(datos.carbono.pulso_unico_tCO2e ?? 0)),
+                })}
+              </p>
+            )}
+            {datos.carbono.cota_superior && (
+              <p className="text-sm text-ink-700/80 mt-1">{t('Con tres o más prácticas de manejo a la vez, este total es un techo y no una expectativa: la literatura muestra sinergia entre pares de prácticas, pero nadie publicó el apilado de todas.')}</p>
+            )}
+            {(datos.carbono.sin_captura?.length ?? 0) > 0 && (
+              <p className="text-sm text-ink-700/80 mt-1">
+                {t('No suma carbono al perfil: {practicas}. Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de agregarlo; vale por la erosión, la infiltración y la estructura, no por el carbono.', {
+                  practicas: (datos.carbono.sin_captura ?? []).join(', '),
+                })}
+              </p>
+            )}
+            <p className="text-xs text-ink-700/50 mt-2">{t('Estimación orientativa. Cada tasa viaja con su fuente y su rango publicado al pie del informe, y ninguna de esas fuentes es argentina. Para créditos de carbono se requiere muestreo y una metodología certificada.')}</p>
           </Section>
         )}
 
@@ -2146,6 +2172,7 @@ function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: 
           numero="M"
         />
         <PlanDeEtapas
+          token={token}
           clima={datos.clima ?? null}
           suelo={datos.suelo ?? null}
           hay={{
@@ -2178,7 +2205,18 @@ function InformeCuerpo({ datos, compartido }: { datos: InformeData; compartido: 
             {datos.suelo?.roca && <li>{fuente(t('Geología'), `${FUENTE_MACROSTRAT.atribucion}. ${datos.suelo.roca.mapa.cita}`)}</li>}
             {datos.cobertura && <li>{fuente(t('Cobertura'), `ESA WorldCover 10 m (${datos.cobertura.anio}).`)}</li>}
             {datos.entorno && <li>{fuente(t('Biodiversidad'), t('GBIF; entorno OpenStreetMap.'))}</li>}
-            {datos.carbono && <li>{fuente(t('Carbono'), t('coeficientes medios de literatura (orientativo).'))}</li>}
+            {datos.carbono && (
+              <li>
+                {fuente(
+                  t('Carbono'),
+                  // Las fuentes son citas y viajan como dato: se nombran como
+                  // se llaman, igual que una norma.
+                  (datos.carbono.fuentes?.length ?? 0) > 0
+                    ? `${t('cada práctica con su fuente:')} ${(datos.carbono.fuentes ?? []).join('; ')}.`
+                    : t('cada práctica con su fuente:'),
+                )}
+              </li>
+            )}
           </ul>
           <p className="text-xs text-ink-700/50 mt-3 leading-relaxed">
             {t('Los valores son orientativos y no reemplazan un relevamiento topográfico, edafológico o climático profesional.')}{' '}
