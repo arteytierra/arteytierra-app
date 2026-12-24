@@ -28,12 +28,14 @@ type Status = 'idle' | 'sending' | 'ok' | 'error';
  * hay nada que decidir: en lugar de un calendario que acepta una llegada que la
  * regla rechaza, va una confirmación de que puede estar entero.
  *
- * Las dos preguntas de salud y el contacto de emergencia son opcionales a
- * propósito, con el para qué escrito al lado. Son datos sensibles: pedirlos
- * como requisito sería condicionar la admisión a una enfermedad, y en Argentina
- * nadie está obligado a declararlos (Ley 25.326, art. 7). Lo que sí es
- * obligatorio es el contacto de emergencia, que es de otra persona y existe
- * justamente para no tener que adivinar a quién llamar.
+ * Las dos preguntas de salud son opcionales a propósito. Son datos sensibles:
+ * pedirlas como requisito sería condicionar la admisión a una enfermedad, y en
+ * Argentina nadie está obligado a declararlas (Ley 25.326, art. 7). Por eso el
+ * aviso de arriba dice, desde el 23/12/2026, las dos cosas que alguien necesita
+ * saber antes de contestar: que es información confidencial y que la respuesta
+ * no interfiere en la postulación. Lo que sí es obligatorio es el contacto de
+ * emergencia, que es de otra persona y existe justamente para no tener que
+ * adivinar a quién llamar.
  *
  * Con el cupo cubierto el formulario no se dibuja: en su lugar va el panel que
  * lo dice y ofrece la Inmersión Viva, que es la otra puerta de la ecoescuela. Un
@@ -235,10 +237,9 @@ export function VoluntariadoApplyForm() {
       <fieldset className="border-t border-bone-200 pt-5 flex flex-col gap-5">
         <legend className="sr-only">Salud y alimentación</legend>
         <p className="font-sans text-sm text-ink-800">
-          <strong>Salud.</strong>{' '}
+          <strong>Información confidencial.</strong>{' '}
           <span className="text-ink-700/70">
-            Esto no decide tu postulación: lo lee el equipo que te recibe, para saber cómo actuar si
-            pasa algo. Contestá lo que quieras contar.
+            Contestá con sinceridad. Tus respuestas no interfieren en tu postulación.
           </span>
         </p>
         <div className="flex flex-col gap-1.5">
