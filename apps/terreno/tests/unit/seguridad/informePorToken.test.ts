@@ -76,6 +76,28 @@ describe('el informe publicado se lee por su token', () => {
     );
   });
 
+  it('la política abierta de la 0037 no vuelve', () => {
+    // `USING (informe_publico = true)` sin nombrar el token era letra muerta
+    // para un visitante sin cuenta, pero real para cualquier cuenta
+    // registrada: con el `GRANT ALL ... TO authenticated` de la 0036, una
+    // persona con sesión podía listar los informes publicados de las demás
+    // sin conocer ningún token. Se quitó el 24/12/2026, después de verificar
+    // en producción que la pantalla se ve sin sesión por el camino nuevo.
+    //
+    // La búsqueda va por la última migración que la nombra, porque la 0037
+    // la crea y una posterior la tira: el que manda es el final de la fila.
+    const dir = join(raiz, 'supabase/migrations');
+    const nombra = readdirSync(dir)
+      .filter((n) => n.endsWith('.sql'))
+      .sort()
+      .filter((n) => readFileSync(join(dir, n), 'utf8').includes('Informe público legible'));
+    expect(nombra.length, 'ninguna migración nombra la política').toBeGreaterThan(0);
+
+    const ultima = readFileSync(join(dir, nombra[nombra.length - 1] as string), 'utf8');
+    expect(ultima).toMatch(/DROP POLICY IF EXISTS "Informe público legible"/);
+    expect(ultima).not.toMatch(/CREATE POLICY\s*\n?\s*"Informe público legible"/);
+  });
+
   it('la página no vuelve a leer la tabla con la clave anónima', () => {
     const pagina = readFileSync(
       join(raiz, 'apps/terreno/app/informe/[token]/page.tsx'),
