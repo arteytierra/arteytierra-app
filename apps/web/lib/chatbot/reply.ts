@@ -1,11 +1,12 @@
 import 'server-only';
 
 import { createSupabaseAdminClient } from '@/lib/db/admin';
-import { askClaude, type ClaudeMessage } from '@/lib/integrations/anthropic';
+import type { ClaudeMessage } from '@/lib/integrations/anthropic';
 import { sendWhatsappText } from '@/lib/integrations/whatsapp';
 import { sendMetaMessage } from '@/lib/integrations/meta-messenger';
 import { sendEmail } from '@/lib/integrations/resend';
-import { BOT_SYSTEM_PROMPT } from './knowledge-base';
+import type { CanalDelBot } from './knowledge-base';
+import { decidirRespuesta } from './decidir';
 
 /**
  * Cerebro del chatbot OMNICANAL (WhatsApp, Messenger, Instagram): toma un
@@ -17,7 +18,15 @@ import { BOT_SYSTEM_PROMPT } from './knowledge-base';
  * que su latencia no afecta el webhook. Toda falla se loguea sin romper nada.
  */
 
-export type BotChannel = 'whatsapp' | 'messenger' | 'instagram';
+/**
+ * Los canales de Meta, que son los que este archivo sabe entregar.
+ *
+ * Sale del tipo compartido en vez de repetirse: el chat del sitio es un canal
+ * del mismo bot pero no se entrega por acá —no hay a quién mandarle un mensaje
+ * ni conversación que registrar—, y escribir la lista dos veces terminaba en
+ * que una de las dos se olvidara de un canal nuevo.
+ */
+export type BotChannel = Exclude<CanalDelBot, 'web'>;
 
 /**
  * El bot contesta sólo si alguien lo prendió a propósito.
@@ -42,12 +51,6 @@ const CHANNEL_LABEL: Record<BotChannel, string> = {
 };
 
 type Admin = ReturnType<typeof createSupabaseAdminClient>;
-
-interface BotDecision {
-  reply: string;
-  escalate?: boolean;
-  reason?: string;
-}
 
 /** El identificador es un teléfono (WhatsApp) o un id de usuario (Messenger/IG). */
 function normalizeId(channel: BotChannel, id: string): string {
@@ -131,23 +134,9 @@ export async function generateAndSendReply(opts: {
     messages.push({ role: 'user', content: opts.text });
   }
 
-  // Prefill con "{" para forzar que Claude devuelva JSON válido.
-  messages.push({ role: 'assistant', content: '{' });
-
-  // 2. Cerebro.
-  let decision: BotDecision;
-  try {
-    const raw = await askClaude({ system: BOT_SYSTEM_PROMPT, messages, maxTokens: 1024 });
-    decision = JSON.parse('{' + raw) as BotDecision;
-  } catch (err) {
-    console.error('[bot] fallo generando/parseando respuesta', err);
-    decision = {
-      reply:
-        '¡Hola! Gracias por escribir a Arte y Tierra 🌱 En un ratito te responde alguien del equipo. Si es urgente, escribinos a info.arteytierra@gmail.com 🙏',
-      escalate: true,
-      reason: 'fallo técnico del asistente',
-    };
-  }
+  // 2. Cerebro: el mismo que atiende en el sitio. El prefill, el parseo del
+  //    JSON y qué contestar si el modelo falla viven en `decidir.ts`.
+  const decision = await decidirRespuesta({ canal: channel, mensajes: messages });
 
   const replyText =
     (decision.reply || '').trim() ||

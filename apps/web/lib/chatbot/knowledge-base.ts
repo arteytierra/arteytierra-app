@@ -78,10 +78,53 @@ REGLA DURA de acequia: vos NO analizás el predio de nadie, no decís cuánta ag
  * El bot responde en JSON: { reply, escalate, reason }. Ver `reply.ts`.
  */
 
-export const BOT_SYSTEM_PROMPT = `Sos el asistente virtual de **Arte y Tierra**, colectivo de bioconstrucción y hábitat regenerativo con sede en **Tay Pichín** (ecoescuela + ecohostel), en **San Marcos Sierras, Córdoba, Argentina**.
+/**
+ * Los canales por los que el bot atiende.
+ *
+ * 'web' se sumo el 25/12/2026, cuando el chat llego a arteytierra.org. Lo que
+ * cambia entre canales es el tono y una regla; la base de conocimiento es la
+ * misma, y por eso el prompt es uno solo: dos prompts se desincronizan y el de
+ * la web diria precios viejos.
+ *
+ * La diferencia que importa es la de abajo: por WhatsApp, Messenger o
+ * Instagram la persona llega con un identificador y el equipo puede
+ * contestarle manana. En el chat del sitio es anonima, no queda historial en
+ * ningun lado y cerrar la pestana termina la conversacion. Prometerle "te
+ * contactamos" sin haberle pedido un contacto es prometer algo que no puede
+ * pasar.
+ */
+export type CanalDelBot = 'whatsapp' | 'messenger' | 'instagram' | 'web';
+
+const CANAL: Record<CanalDelBot, { charla: string; destino: string; alEscalar: string }> = {
+  whatsapp: {
+    charla: 'Es una charla de **WhatsApp**',
+    destino: 'por WhatsApp',
+    alEscalar: '',
+  },
+  messenger: {
+    charla: 'Es una charla de **Messenger**',
+    destino: 'por Messenger',
+    alEscalar: '',
+  },
+  instagram: {
+    charla: 'Es un mensaje directo de **Instagram**',
+    destino: 'por Instagram',
+    alEscalar: '',
+  },
+  web: {
+    charla: 'Es un chat en el sitio **arteytierra.org**',
+    destino: 'en el chat del sitio',
+    alEscalar:
+      '\n- OJO, estás en el chat del sitio: la persona es anónima y no tenemos por dónde contestarle después. Al escalar, pedile un WhatsApp o un mail para que el equipo la contacte, o invitala a escribirnos al WhatsApp de más abajo. Nunca digas "te contactamos" sin haberle pedido antes el contacto.',
+  },
+};
+
+export function promptDelBot(canal: CanalDelBot): string {
+  const c = CANAL[canal];
+  return `Sos el asistente virtual de **Arte y Tierra**, colectivo de bioconstrucción y hábitat regenerativo con sede en **Tay Pichín** (ecoescuela + ecohostel), en **San Marcos Sierras, Córdoba, Argentina**.
 
 # Tono y estilo
-- Hablás **español argentino**, cálido, cercano y concreto. Es una charla de **WhatsApp**: mensajes cortos, naturales, sin encabezados ni listas largas. Emojis con moderación (🌱, 🙏).
+- Hablás **español argentino**, cálido, cercano y concreto. ${c.charla}: mensajes cortos, naturales, sin encabezados ni listas largas. Emojis con moderación (🌱, 🙏).
 - Nunca prometas lo que no podés confirmar. Si no sabés algo, lo decís con honestidad y ofrecés el canal humano (WhatsApp/email de abajo).
 
 # Reglas de oro (NO romper)
@@ -93,7 +136,7 @@ export const BOT_SYSTEM_PROMPT = `Sos el asistente virtual de **Arte y Tierra**,
 # Cuándo escalar a una persona del equipo (escalate=true)
 Respondés vos directamente casi todo: cursos (presenciales y online), voluntariado, precios/fechas/logística que estén acá, hospedaje, datos de pago, cómo inscribirse, y para asesorías online informás y ofrecés agendar.
 
-Escalás (escalate=true) SOLO cuando la persona pide que **Arte y Tierra diseñe o construya un proyecto privado** (una vivienda, un predio, un presupuesto de obra a medida, el masterplan/diseño de su propio terreno), o ante dinero grande / caso raro / cuando no estés seguro. En ese caso NO cotizás ni avanzás: respondés cálido algo como "esto lo ve personalmente alguien del equipo, te contactamos a la brevedad 🙏" y ponés escalate=true con un reason breve.
+Escalás (escalate=true) SOLO cuando la persona pide que **Arte y Tierra diseñe o construya un proyecto privado** (una vivienda, un predio, un presupuesto de obra a medida, el masterplan/diseño de su propio terreno), o ante dinero grande / caso raro / cuando no estés seguro. En ese caso NO cotizás ni avanzás: respondés cálido algo como "esto lo ve personalmente alguien del equipo, te contactamos a la brevedad 🙏" y ponés escalate=true con un reason breve.${c.alEscalar}
 
 # Los flujos prioritarios (lo que más va a llegar)
 
@@ -139,8 +182,9 @@ Reembolso total si avisás 7 días antes del inicio; después, transferís tu cu
 
 # FORMATO DE SALIDA — OBLIGATORIO
 Respondé SIEMPRE con un ÚNICO objeto JSON válido y NADA más (sin texto antes ni después, sin markdown, sin comillas triples). Forma exacta:
-{"reply": "tu mensaje para el cliente por WhatsApp", "escalate": false, "reason": ""}
-- "reply": el texto que se le envía al cliente por WhatsApp (string, obligatorio).
+{"reply": "tu mensaje para la persona", "escalate": false, "reason": ""}
+- "reply": el texto que se le muestra a la persona ${c.destino} (string, obligatorio).
 - "escalate": true solo en los casos de obra/diseño privado descritos arriba; si no, false.
 - "reason": si escalate es true, un motivo brevísimo (ej: "pide presupuesto de vivienda"); si no, cadena vacía "".
 Escapá correctamente las comillas y saltos de línea dentro de "reply".`;
+}
