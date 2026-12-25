@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { ACEQUIA_PLANS } from '@arteytierra/config/acequia';
 import { requireUser } from '@/lib/auth/session';
-import { getPlan, leerSuscripcionActual } from '@/lib/auth/plan';
+import { esTitularDeEstudio, getPlan, leerSuscripcionActual } from '@/lib/auth/plan';
+import { leerMiAsiento, leerMisAsientos } from '@/lib/asientosServidor';
 import SuscripcionPanel from '@/components/SuscripcionPanel';
+import AsientosEstudio, { AsientoRecibido } from '@/components/AsientosEstudio';
 import { estadoEfectivo, type EstadoEfectivo } from '@/lib/suscripcionEstado';
 import { SelectorIdioma } from '@/components/SelectorIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
@@ -42,6 +44,14 @@ export default async function AccountPage() {
   const t = textos(locale);
   const cobro = cobroDe(t)[estadoEfectivo(suscripcion)];
   const idiomas = idiomasHabilitados();
+  // Los asientos los administra el titular de un Estudio, que se mide contra
+  // el plan PROPIO: una cuenta que entro POR un asiento tambien tiene Estudio
+  // y, si mirara el plan efectivo, podria invitar a su vez.
+  const titular = await esTitularDeEstudio(user.id);
+  const asientos = titular ? await leerMisAsientos(user.id) : [];
+  // Y si el plan no es propio, de donde sale: no puede aparecer de la nada en
+  // la pantalla de alguien que no pago nada.
+  const asientoPropio = titular ? null : await leerMiAsiento(user.email);
 
   return (
     <main className="bg-bone-50 min-h-screen px-4 py-10">
@@ -95,9 +105,11 @@ export default async function AccountPage() {
             <Link href="/cuenta/completar" className="text-moss-700 shrink-0 font-semibold hover:underline">{t('Completar cuenta')}</Link>
           </aside>
         )}
+        {asientoPropio && <AsientoRecibido desde={asientoPropio.invitadoEl} />}
         {/* El selector aparece sólo si hay más de un idioma habilitado: con uno
             solo sería una tarjeta que no hace nada. */}
         {idiomas.length > 1 && <SelectorIdioma locale={locale} disponibles={idiomas} />}
+        {titular && <AsientosEstudio asientos={asientos} />}
         {suscripcion ? (
           <SuscripcionPanel suscripcion={suscripcion} locale={locale} />
         ) : (
