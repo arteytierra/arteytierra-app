@@ -1,0 +1,216 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { ACEQUIA_PLANS, acequiaMejorPlan } from '@arteytierra/config/acequia';
+import {
+  ASIENTOS_POR_ESTUDIO, asientosLibres, normalizarMail, normalizarNota,
+} from '@/lib/asientos';
+
+/*
+ * Los asientos del plan Estudio.
+ *
+ * El riesgo de esta parte no es que se caiga: es que entregue de más. Un tope
+ * mal puesto son cuatro cuentas pagas de regalo, y una puerta que mira el plan
+ * efectivo en vez del propio son veinticinco cuentas pagando una. Las dos
+ * cosas se ven igual de prolijas en la pantalla.
+ */
+
+const raiz = join(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..', '..', '..');
+const dirMigraciones = join(raiz, 'supabase/migrations');
+
+/** La migración que crea la tabla, buscada por lo que hace y no por su número:
+ *  las migraciones ya se renumeraron una vez. */
+function sqlDeAsientos(): string {
+  const archivo = readdirSync(dirMigraciones)
+    .filter(n => n.endsWith('.sql'))
+    .sort()
+    .reverse()
+    .find(n => readFileSync(join(dirMigraciones, n), 'utf8').includes('CREATE TABLE IF NOT EXISTS terreno.asientos'));
+  expect(archivo, 'falta la migracion de asientos').toBeTruthy();
+  return readFileSync(join(dirMigraciones, archivo!), 'utf8');
+}
+
+/** Lo mismo sin los comentarios: el encabezado de una migración explica la
+ *  regla, y nombrarla no es tenerla. */
+function sentenciasDeAsientos(): string {
+  return sqlDeAsientos()
+    .split('\n')
+    .filter(l => !l.trimStart().startsWith('--'))
+    .join('\n')
+    .replace(/[ \t]+/g, ' ');
+}
+
+describe('asientos de Estudio', () => {
+  it('el titular ocupa uno de los cinco', () => {
+    // "Cinco cuentas" en la vidriera y "cuatro invitaciones" en la pantalla
+    // tienen que ser el mismo numero, y el unico lugar donde se escribe es el
+    // catalogo.
+    expect(ASIENTOS_POR_ESTUDIO).toBe(ACEQUIA_PLANS.estudio.seats - 1);
+    expect(ASIENTOS_POR_ESTUDIO).toBe(4);
+  });
+
+  it('la base repite el mismo tope', () => {
+    // El SQL no puede importar el catalogo, asi que el numero esta escrito a
+    // mano en el trigger. Este test es lo unico que los ata.
+    expect(sentenciasDeAsientos()).toContain(`IF n >= ${ASIENTOS_POR_ESTUDIO} THEN`);
+  });
+
+  it('solo un Estudio vigente puede tener asientos', () => {
+    const sql = sentenciasDeAsientos();
+    // Sin esto, cualquiera con una fila en suscripciones podria invitar cuatro.
+    expect(sql).toContain("<> 'estudio' THEN");
+    expect(sql).toContain('asientos_sin_plan');
+    // Y la vigencia se mide con el mismo criterio que planEfectivo().
+    expect(sql).toContain("s.estado = 'prueba'");
+    expect(sql).toContain('s.vigente_hasta > now()');
+  });
+
+  it('un mail ocupa un solo asiento en toda la app', () => {
+    // Si dos titulares invitan a la misma persona, el plan sale del primero
+    // que encuentre la consulta: eso no es una respuesta, es una moneda al
+    // aire. Lo impide un unico parcial, no la app.
+    expect(sentenciasDeAsientos()).toMatch(
+      /CREATE UNIQUE INDEX[^;]*ON terreno\.asientos \(email\) WHERE revocado_el IS NULL/,
+    );
+  });
+
+  it('el titular no se puede invitar a si mismo', () => {
+    expect(sentenciasDeAsientos()).toContain('asiento_propio');
+  });
+
+  it('de un asiento escrito solo se cambia la nota y la revocacion', () => {
+    // La RLS deja UPDATE al titular y no sabe decir "pero no el mail": sin el
+    // trigger, se podia reescribir el mail de un asiento vigente y saltear el
+    // tope, que solo corre en el INSERT.
+    const sql = sentenciasDeAsientos();
+    expect(sql).toContain('asiento_inmutable');
+    expect(sql).toContain('NEW.email <> OLD.email');
+    expect(sql).toContain('BEFORE UPDATE ON terreno.asientos');
+  });
+
+  it('la tabla tiene RLS y nadie ve los asientos de otro', () => {
+    const sql = sentenciasDeAsientos();
+    expect(sql).toContain('ALTER TABLE terreno.asientos ENABLE ROW LEVEL SECURITY');
+    // El titular ve los suyos; el invitado, el propio y por su mail.
+    expect(sql).toContain('titular_id = auth.uid()');
+    expect(sql).toContain("auth.jwt() ->> 'email'");
+    // Y no hay DELETE: un asiento se revoca, no se borra.
+    expect(sql).not.toContain('FOR DELETE');
+  });
+
+  it('las funciones nuevas nacen cerradas', () => {
+    // El default de Postgres es EXECUTE para PUBLIC: una funcion nueva que no
+    // se cierra en la misma migracion queda abierta.
+    const sql = sentenciasDeAsientos();
+    for (const fn of ['terreno.asiento_inmutable()', 'terreno.limite_asientos()']) {
+      expect(sql).toContain(`REVOKE EXECUTE ON FUNCTION ${fn} FROM anon, authenticated, public`);
+    }
+    // La version con parametro contesta por cualquier usuario: no la puede
+    // llamar una sesion. La sin parametro pregunta por auth.uid() y por nadie
+    // mas, y esa si.
+    expect(sql).toContain('REVOKE EXECUTE ON FUNCTION terreno.plan_por_asiento(uuid) FROM anon, authenticated, public');
+    expect(sql).toContain('GRANT EXECUTE ON FUNCTION terreno.mi_plan_por_asiento() TO authenticated');
+    expect(sql).toContain('SELECT terreno.plan_por_asiento(auth.uid())');
+  });
+
+  it('un asiento revocado deja de dar plan', () => {
+    expect(sentenciasDeAsientos()).toMatch(/WHERE a\.revocado_el IS NULL/);
+  });
+});
+
+describe('el mejor de dos planes', () => {
+  it('un asiento nunca baja el plan que alguien paga', () => {
+    // El caso real: alguien con Profesional propio recibe un asiento de un
+    // Estudio. Y el inverso, que es el que importa de verdad: si el asiento
+    // fuera de un plan menor, no le puede quitar lo suyo.
+    expect(acequiaMejorPlan('profesional', 'estudio')).toBe('estudio');
+    expect(acequiaMejorPlan('estudio', 'profesional')).toBe('estudio');
+    expect(acequiaMejorPlan('profesional', 'personal')).toBe('profesional');
+    expect(acequiaMejorPlan('semilla', 'estudio')).toBe('estudio');
+  });
+
+  it('null no es Semilla', () => {
+    // "No hay plan por ese lado" no es "tiene el plan gratis": quien llama
+    // decide el piso, no esta funcion.
+    expect(acequiaMejorPlan(null, null)).toBeNull();
+    expect(acequiaMejorPlan('personal', null)).toBe('personal');
+    expect(acequiaMejorPlan(null, 'personal')).toBe('personal');
+  });
+});
+
+describe('el mail de un asiento', () => {
+  it('se normaliza como lo exige la base', () => {
+    // La base tiene un CHECK que rechaza lo no normalizado en vez de
+    // arreglarlo: si la app no normaliza, el INSERT falla.
+    expect(normalizarMail('  Juan@Example.COM ')).toBe('juan@example.com');
+    expect(normalizarMail('ana.perez+acequia@gmail.com')).toBe('ana.perez+acequia@gmail.com');
+  });
+
+  it('rechaza lo que gastaria un asiento en una direccion que no existe', () => {
+    for (const malo of [
+      '', 'sinarroba', 'dos@@arrobas.com', 'con espacio@x.com', '@sinusuario.com',
+      'sindominio@', 'sinpunto@localhost', 'punto@.com', 'punto@x..com', 'x@y.com.',
+      null, undefined, 42, {},
+    ]) {
+      expect(normalizarMail(malo), String(malo)).toBeNull();
+    }
+  });
+
+  it('el tope de largo es el de la base', () => {
+    expect(normalizarMail(`${'a'.repeat(250)}@x.com`)).toBeNull();
+    expect(normalizarMail('a@b.co')).toBe('a@b.co');
+  });
+});
+
+describe('la nota de un asiento', () => {
+  it('vacia es null y no cadena vacia', () => {
+    // Una cadena vacia se veria en la pantalla como un renglon en blanco con
+    // un separador colgando.
+    expect(normalizarNota('')).toBeNull();
+    expect(normalizarNota('   ')).toBeNull();
+    expect(normalizarNota(null)).toBeNull();
+  });
+
+  it('se recorta al tope de la base', () => {
+    expect(normalizarNota('x'.repeat(200))?.length).toBe(120);
+    expect(normalizarNota('  Ana   Perez  ')).toBe('Ana Perez');
+  });
+});
+
+describe('cuantos asientos quedan', () => {
+  it('nunca es negativo', () => {
+    expect(asientosLibres(0)).toBe(ASIENTOS_POR_ESTUDIO);
+    expect(asientosLibres(ASIENTOS_POR_ESTUDIO)).toBe(0);
+    // Si alguien quedo con mas asientos que el tope —porque el tope bajo—, la
+    // pantalla no puede ofrecerle invitar a "menos dos" personas.
+    expect(asientosLibres(ASIENTOS_POR_ESTUDIO + 2)).toBe(0);
+  });
+});
+
+describe('quien administra los asientos', () => {
+  const plan = readFileSync(join(raiz, 'apps/terreno/lib/auth/plan.ts'), 'utf8');
+  const api = readFileSync(join(raiz, 'apps/terreno/app/api/asientos/route.ts'), 'utf8');
+
+  it('la puerta mira el plan propio y no el efectivo', () => {
+    // Es la falla que convierte cinco asientos en veinticinco: una cuenta que
+    // entro POR un asiento tambien tiene Estudio, y con el plan efectivo
+    // podria invitar a su vez.
+    expect(plan).toMatch(/esTitularDeEstudio[\s\S]{0,200}getPlanPropio\(userId\)\)\s*===\s*'estudio'/);
+    expect(api).toContain('esTitularDeEstudio');
+  });
+
+  it('el plan propio no consulta asientos', () => {
+    // `getPlanPropio` es la base de la comparacion: si mirara el asiento se
+    // llamaria a si mismo.
+    const cuerpo = plan.slice(plan.indexOf('export const getPlanPropio'));
+    const hasta = cuerpo.indexOf('\n});');
+    expect(cuerpo.slice(0, hasta)).not.toMatch(/Asiento/);
+  });
+
+  it('el informe publico resuelve el asiento por id y no por sesion', () => {
+    // En `/informe/[token]` no hay sesion del dueño: la RPC sin parametro
+    // devolveria el asiento del lector, o nada.
+    expect(plan).toContain('planPorAsientoServiceRole(userId)');
+  });
+});

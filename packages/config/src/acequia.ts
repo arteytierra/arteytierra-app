@@ -207,6 +207,25 @@ export const ACEQUIA_PLAN_ORDER: Record<AcequiaPlanId, number> = {
   semilla: 0, personal: 1, profesional: 2, estudio: 3,
 };
 
+/** El mejor de dos planes, o de uno y nada.
+ *
+ *  Existe por los asientos de Estudio: una persona puede tener un plan propio
+ *  y, al mismo tiempo, un asiento del Estudio de otra. Un asiento nunca le
+ *  puede bajar el plan que paga, asi que lo que vale es el mas alto de los
+ *  dos. El trigger `terreno.limite_proyectos()` (migracion 0070) hace lo mismo
+ *  comparando los topes.
+ *
+ *  `null` significa "no hay plan por ese lado", que no es lo mismo que
+ *  Semilla: alguien sin suscripcion ni asiento igual queda en Semilla, pero
+ *  esa decision la toma quien llama y no esta funcion. */
+export function acequiaMejorPlan(
+  a: AcequiaPlanId | null, b: AcequiaPlanId | null,
+): AcequiaPlanId | null {
+  if (a === null) return b;
+  if (b === null) return a;
+  return ACEQUIA_PLAN_ORDER[a] >= ACEQUIA_PLAN_ORDER[b] ? a : b;
+}
+
 /** El plan MÍNIMO que habilita cada feature. Lo que no está acá es libre. */
 export const ACEQUIA_FEATURES: Record<AcequiaFeature, AcequiaPlanId> = {
   'catastro.rumbos':     'personal',

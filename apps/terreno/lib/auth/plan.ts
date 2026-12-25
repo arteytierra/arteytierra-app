@@ -2,7 +2,10 @@ import 'server-only';
 import { cache } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import { createSupabaseServerClient } from '@/lib/db/server';
+import { acequiaMejorPlan } from '@arteytierra/config/acequia';
 import { PLANES, type Plan } from '@/lib/entitlements';
+import { getCurrentUser } from '@/lib/auth/session';
+import { miPlanPorAsiento, planPorAsientoServiceRole } from '@/lib/asientosServidor';
 import type { SuscripcionActual } from '@/lib/suscripcionEstado';
 
 /**
@@ -58,7 +61,13 @@ export async function getPlanServiceRole(userId: string): Promise<Plan> {
       .select(COLUMNAS_PLAN)
       .eq('user_id', userId)
       .maybeSingle();
-    return planEfectivo(data);
+    const propio = planEfectivo(data);
+    // Un asiento de Estudio tambien da plan, y aca es donde importa: el
+    // informe publico decide la marca de agua con el plan de quien creo el
+    // proyecto. Sin esto, el informe de una cuenta invitada saldria con la
+    // marca de Semilla aunque el Estudio este pago.
+    if (propio === 'estudio') return propio;
+    return acequiaMejorPlan(propio, await planPorAsientoServiceRole(userId)) ?? 'semilla';
   } catch {
     return 'semilla';
   }
@@ -72,6 +81,31 @@ export async function getPlanServiceRole(userId: string): Promise<Plan> {
  * Cacheado por request (como getCurrentUser) para no repetir la consulta.
  */
 export const getPlan = cache(async (userId: string): Promise<Plan> => {
+  const propio = await getPlanPropio(userId);
+  // Estudio ya es el plan mas alto: no hay asiento que lo mejore y preguntar
+  // seria un viaje a la base por cada request de quien mas la usa.
+  if (propio === 'estudio') return propio;
+
+  // El asiento se resuelve con `auth.uid()` del lado de la base, asi que solo
+  // vale cuando el que pregunta es el de la sesion. Fuera de la sesion esta
+  // `getPlanServiceRole`, que lo resuelve por id.
+  const sesion = await getCurrentUser();
+  if (sesion?.id !== userId) return propio;
+
+  return acequiaMejorPlan(propio, await miPlanPorAsiento()) ?? 'semilla';
+});
+
+/**
+ * El plan que paga esta cuenta, sin contar un asiento recibido.
+ *
+ * Es lo que `getPlan` devolvia hasta que existieron los asientos. Sigue
+ * haciendo falta por separado para dos cosas: `getPlan` lo usa como base de la
+ * comparacion, y `esTitularDeEstudio` lo necesita porque **administrar los
+ * asientos es facultad del titular y no del plan**. Si mirara el plan
+ * efectivo, una cuenta invitada —que tiene Estudio— podria invitar a su vez, y
+ * cinco asientos serian veinticinco.
+ */
+export const getPlanPropio = cache(async (userId: string): Promise<Plan> => {
   if (!userId) return 'semilla';
   const supabase = await createSupabaseServerClient();
 
@@ -94,6 +128,12 @@ export const getPlan = cache(async (userId: string): Promise<Plan> => {
 
   return planEfectivo(data);
 });
+
+/** Esta cuenta administra los asientos de un Estudio: los suyos, no los de
+ *  nadie mas. Se mide contra el plan PROPIO a proposito; ver `getPlanPropio`. */
+export async function esTitularDeEstudio(userId: string): Promise<boolean> {
+  return (await getPlanPropio(userId)) === 'estudio';
+}
 
 /**
  * Cuenta interna de Arte y Tierra: plan sin vencimiento y sin tope de proyectos.

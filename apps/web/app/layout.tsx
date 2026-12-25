@@ -13,6 +13,8 @@ import { CommandK } from '@/components/search/CommandK';
 import { AttributionBeacon } from '@/components/analytics/AttributionBeacon';
 import { ConsentBanner } from '@/components/privacy/ConsentBanner';
 import { ScriptArranque } from '@/components/site/ScriptArranque';
+import ChatAsistente from '@/components/chatbot/ChatAsistente';
+import { chatSitioHabilitado } from '@/lib/chatbot/bandera';
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -95,6 +97,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CommandK />
         <AttributionBeacon />
         <ConsentBanner />
+        {/* La burbuja del asistente. Se monta sólo si la bandera está prendida:
+            si el componente llegara siempre, alguien vería un chat que al
+            escribirle contesta 503. */}
+        {chatSitioHabilitado() && <ChatAsistente />}
       </body>
     </html>
   );

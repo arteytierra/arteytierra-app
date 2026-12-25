@@ -127,7 +127,14 @@ describe('catálogo de planes', () => {
       .replace(/[ 	]+/g, ' ');
     expect(sql).toContain("s.fundador AND s.provider = 'manual'");
     // El salteo va ANTES de calcular el tope; si quedara después no serviría.
-    expect(sql.indexOf('RETURN NEW;')).toBeLessThan(sql.indexOf('lim := CASE plan_usuario'));
+    // Se mira SOLO el cuerpo de limite_proyectos(). El 24/12/2026 la migracion
+    // de los asientos trajo otra funcion al mismo archivo, con su propio
+    // `RETURN NEW`, y este test seguia pasando por el RETURN de la otra: habia
+    // dejado de mirar lo que dice mirar. (Por eso ademas los asientos y el tope
+    // quedaron en dos migraciones separadas.)
+    const cuerpo = sql.slice(sql.indexOf('CREATE OR REPLACE FUNCTION terreno.limite_proyectos()'));
+    expect(cuerpo).toContain('lim := CASE plan_usuario');
+    expect(cuerpo.indexOf('RETURN NEW;')).toBeLessThan(cuerpo.indexOf('lim := CASE plan_usuario'));
   });
 
   it('el informe con marca propia arranca en Profesional', () => {

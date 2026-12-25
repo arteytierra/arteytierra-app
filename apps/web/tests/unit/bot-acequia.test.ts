@@ -16,7 +16,7 @@ async function promptCon(llave: string | undefined): Promise<string> {
   if (llave === undefined) delete process.env.PORTON_LLAVE;
   else process.env.PORTON_LLAVE = llave;
   const mod = await import('@/lib/chatbot/knowledge-base');
-  return mod.BOT_SYSTEM_PROMPT;
+  return mod.promptDelBot('whatsapp');
 }
 
 const original = process.env.PORTON_LLAVE;
