@@ -60,6 +60,22 @@ describe('el prompt sabe por qué canal está hablando', () => {
     expect(promptDelBot('messenger')).toContain('**Messenger**');
     expect(promptDelBot('instagram')).toContain('**Instagram**');
   });
+
+  /**
+   * El chat del sitio no guarda nada, ni siquiera lo que la persona escriba.
+   * Pedirle el teléfono ahí sería pedirle un dato para tirarlo: el escalado
+   * tiene que mandarla al formulario, que sí lo registra, o al WhatsApp.
+   */
+  it('en el sitio el bot no pide teléfono ni mail por el chat', () => {
+    const web = promptDelBot('web');
+    expect(web).toContain('arteytierra.org/contacto');
+    expect(web).toContain('NO le pidas el teléfono ni el mail');
+    // Por mensajería sí tiene sentido pedir un contacto: la persona ya llegó
+    // con uno y el equipo puede contestarle.
+    for (const canal of ['whatsapp', 'messenger', 'instagram'] as const) {
+      expect(promptDelBot(canal)).not.toContain('NO le pidas el teléfono');
+    }
+  });
 });
 
 describe('la bandera del chat del sitio', () => {
@@ -199,5 +215,20 @@ describe('el bot de Meta y el del sitio no se desincronizan', () => {
     const ruta = readFileSync(join(process.cwd(), 'app', 'api', 'chat', 'route.ts'), 'utf8');
     expect(ruta).not.toContain('createSupabaseAdminClient');
     expect(ruta).not.toContain('sendEmail');
+  });
+
+  /**
+   * Qué decide convertirse en enlace vive en lib/chatbot/enlaces.ts justamente
+   * para poder probarse sin montar React. Si alguien vuelve a copiar la
+   * función adentro del componente, los tests de enlaces siguen pasando y la
+   * pantalla usa otra cosa, que es como se cuela una regresión silenciosa.
+   */
+  it('la pantalla no define su propia versión de pedazos()', () => {
+    const comp = readFileSync(
+      join(process.cwd(), 'components', 'chatbot', 'ChatAsistente.tsx'),
+      'utf8',
+    );
+    expect(comp).toContain("from '@/lib/chatbot/enlaces'");
+    expect(comp).not.toContain('function pedazos');
   });
 });

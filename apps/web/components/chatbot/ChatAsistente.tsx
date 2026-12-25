@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { pedazos } from '@/lib/chatbot/enlaces';
 
 /**
  * El asistente de Arte y Tierra, en una burbuja del sitio.
@@ -18,9 +19,9 @@ import { usePathname } from 'next/navigation';
  *
  * **Lo que contesta el modelo se muestra como texto, nunca como HTML.** Un
  * `dangerouslySetInnerHTML` con la salida de un modelo es una inyección
- * esperando a alguien que le pida "escribime un div". Los enlaces se arman acá
- * y sólo para los dominios propios: el href lo construye este archivo a partir
- * de lo que matcheó, así que el modelo no puede elegir a dónde apunta.
+ * esperando a alguien que le pida "escribime un div". Qué se convierte en
+ * enlace lo decide `lib/chatbot/enlaces.ts`, que arma el href él mismo y sólo
+ * para los dominios propios: el modelo no elige a dónde apunta nada.
  *
  * **Cuando el bot deriva, aparecen los dos caminos que sí registran.** El chat
  * no junta teléfonos ni mails; el formulario de /contacto sí, y el WhatsApp
@@ -41,33 +42,6 @@ const SALUDO =
   '¡Hola! 🌱 Soy el asistente de Arte y Tierra. Te puedo contar de los cursos, la Inmersión Viva, el hospedaje en Tay Pichín o cómo inscribirte. ¿Qué andabas buscando?';
 
 const WHATSAPP = 'https://wa.me/5493549431594';
-
-/** Los dominios cuyos enlaces esta pantalla arma sola. */
-const DOMINIOS = /\b((?:www\.)?arteytierra\.org|app\.acequia\.app|acequia\.app)((?:\/[\w\-./]*)?)/g;
-
-/**
- * Texto del modelo → pedazos para pintar.
- *
- * Saca los asteriscos del markdown (el prompt pide negritas y acá no hay dónde
- * ponerlas) y separa los enlaces de los dominios propios.
- */
-function pedazos(texto: string): Array<{ t: string; href?: string }> {
-  const limpio = texto.replace(/\*\*(.+?)\*\*/g, '$1');
-  const salida: Array<{ t: string; href?: string }> = [];
-  let ultimo = 0;
-  for (const m of limpio.matchAll(DOMINIOS)) {
-    const i = m.index ?? 0;
-    if (i > ultimo) salida.push({ t: limpio.slice(ultimo, i) });
-    // El href se arma acá con lo que matcheó, que por la regex sólo puede ser
-    // un dominio propio y un camino.
-    const host = m[1] ?? '';
-    const ruta = (m[2] ?? '').replace(/[.,;:)]+$/, '');
-    salida.push({ t: `${host}${ruta}`, href: `https://${host}${ruta}` });
-    ultimo = i + host.length + ruta.length;
-  }
-  if (ultimo < limpio.length) salida.push({ t: limpio.slice(ultimo) });
-  return salida;
-}
 
 export default function ChatAsistente() {
   const ruta = usePathname() ?? '/';

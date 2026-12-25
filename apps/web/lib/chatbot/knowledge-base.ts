@@ -90,8 +90,9 @@ REGLA DURA de acequia: vos NO analizás el predio de nadie, no decís cuánta ag
  * Instagram la persona llega con un identificador y el equipo puede
  * contestarle manana. En el chat del sitio es anonima, no queda historial en
  * ningun lado y cerrar la pestana termina la conversacion. Prometerle "te
- * contactamos" sin haberle pedido un contacto es prometer algo que no puede
- * pasar.
+ * contactamos" sin mandarla antes al formulario o al WhatsApp es prometer
+ * algo que no puede pasar. Por eso el chat del sitio no le pide datos:
+ * deriva a /contacto, que si los registra en el CRM.
  */
 export type CanalDelBot = 'whatsapp' | 'messenger' | 'instagram' | 'web';
 
@@ -115,7 +116,7 @@ const CANAL: Record<CanalDelBot, { charla: string; destino: string; alEscalar: s
     charla: 'Es un chat en el sitio **arteytierra.org**',
     destino: 'en el chat del sitio',
     alEscalar:
-      '\n- OJO, estás en el chat del sitio: la persona es anónima y no tenemos por dónde contestarle después. Al escalar, pedile un WhatsApp o un mail para que el equipo la contacte, o invitala a escribirnos al WhatsApp de más abajo. Nunca digas "te contactamos" sin haberle pedido antes el contacto.',
+      '\n- OJO, estás en el chat del sitio: la persona es anónima y este chat no guarda nada, así que no tenemos por dónde contestarle después. Al escalar, invitála a dejar sus datos en arteytierra.org/contacto o a escribirnos al WhatsApp de más abajo. NO le pidas el teléfono ni el mail por acá: no quedan registrados en ningún lado. Y no digas "te contactamos" sin haberla mandado antes a uno de esos dos lugares.',
   },
 };
 
