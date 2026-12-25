@@ -2,7 +2,7 @@ import 'server-only';
 import { createClient } from '@supabase/supabase-js';
 import { createSupabaseServerClient } from '@/lib/db/server';
 import { PLANES, type Plan } from '@/lib/entitlements';
-import type { Asiento } from '@/lib/asientos';
+import { mensajeDeRechazo, type Asiento } from '@/lib/asientos';
 
 /**
  * Los asientos de Estudio del lado del servidor.
@@ -82,21 +82,7 @@ export async function invitarAsiento(
     .select(COLUMNAS)
     .maybeSingle();
 
-  if (error) {
-    // 23505: el índice único parcial sobre el mail vigente. Puede ser un
-    // asiento propio repetido o uno de otro estudio, y no se distingue a
-    // propósito: decir «esa persona ya tiene un asiento en otro estudio»
-    // contaría algo de un tercero.
-    if (error.code === '23505') {
-      return { ok: false, error: 'Ese mail ya tiene un asiento. Revisá la lista de abajo.' };
-    }
-    // 23514: el CHECK del mail. No debería llegar —la API normaliza antes—
-    // pero si llega, el mensaje de Postgres nombra la constraint y no sirve.
-    if (error.code === '23514') {
-      return { ok: false, error: 'Ese mail no parece válido. Revisalo y probá de nuevo.' };
-    }
-    return { ok: false, error: error.message || 'No se pudo invitar.' };
-  }
+  if (error) return { ok: false, error: mensajeDeRechazo(error) };
   if (!data) return { ok: false, error: 'No se pudo invitar.' };
   return { ok: true, asiento: aAsiento(data as Record<string, unknown>) };
 }

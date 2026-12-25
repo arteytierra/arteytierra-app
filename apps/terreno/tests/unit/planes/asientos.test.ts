@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { ACEQUIA_PLANS, acequiaMejorPlan } from '@arteytierra/config/acequia';
 import {
-  ASIENTOS_POR_ESTUDIO, asientosLibres, normalizarMail, normalizarNota,
+  ASIENTOS_POR_ESTUDIO, asientosLibres, mensajeDeRechazo, normalizarMail, normalizarNota,
 } from '@/lib/asientos';
 
 /*
@@ -75,11 +75,22 @@ describe('asientos de Estudio', () => {
   it('la base repite el mismo tope', () => {
     // El SQL no puede importar el catalogo, asi que el numero esta escrito a
     // mano en el trigger. Este test es lo unico que los ata.
-    expect(sentenciasDeAsientos()).toContain(`IF n >= ${ASIENTOS_POR_ESTUDIO} THEN`);
+    expect(funcionVigente('terreno.limite_asientos')).toContain(`IF n >= ${ASIENTOS_POR_ESTUDIO} THEN`);
+  });
+
+  it('las invitaciones de un titular se cuentan de a una', () => {
+    // Sin el bloqueo, dos invitaciones a la vez con tres asientos ocupados
+    // cuentan tres las dos y entran las dos. Y tiene que estar ANTES del
+    // count: despues, harian fila con la cuenta ya hecha.
+    const fn = funcionVigente('terreno.limite_asientos');
+    const bloqueo = fn.search(/FROM terreno\.suscripciones s WHERE[^;]* FOR UPDATE;/);
+    const cuenta = fn.indexOf('SELECT count(*) INTO n FROM terreno.asientos');
+    expect(bloqueo).toBeGreaterThan(-1);
+    expect(cuenta).toBeGreaterThan(bloqueo);
   });
 
   it('solo un Estudio vigente puede tener asientos', () => {
-    const sql = sentenciasDeAsientos();
+    const sql = funcionVigente('terreno.limite_asientos');
     // Sin esto, cualquiera con una fila en suscripciones podria invitar cuatro.
     expect(sql).toContain("<> 'estudio' THEN");
     expect(sql).toContain('asientos_sin_plan');
@@ -98,7 +109,7 @@ describe('asientos de Estudio', () => {
   });
 
   it('el titular no se puede invitar a si mismo', () => {
-    expect(sentenciasDeAsientos()).toContain('asiento_propio');
+    expect(funcionVigente('terreno.limite_asientos')).toContain('asiento_propio');
   });
 
   it('de un asiento escrito solo se cambia la nota y la revocacion', () => {
@@ -195,6 +206,39 @@ describe('el mail de un asiento', () => {
   it('el tope de largo es el de la base', () => {
     expect(normalizarMail(`${'a'.repeat(250)}@x.com`)).toBeNull();
     expect(normalizarMail('a@b.co')).toBe('a@b.co');
+  });
+});
+
+describe('lo que lee el titular cuando la base dice que no', () => {
+  it('cada rechazo del trigger llega con su motivo', () => {
+    // El trigger y el CHECK del mail comparten codigo (23514). Mirando solo el
+    // codigo, con el tope lleno la pantalla decia que el mail no era valido.
+    // Los mensajes salen del SQL vigente: si se agrega un rechazo y no se lo
+    // traduce, falla aca.
+    const rechazos = [...funcionVigente('terreno.limite_asientos')
+      .matchAll(/RAISE EXCEPTION '([a-z_]+: [^']+)'/g)].map(m => m[1]!);
+    expect(rechazos.length).toBe(3);
+    for (const message of rechazos) {
+      const visto = mensajeDeRechazo({ code: '23514', message });
+      expect(visto, message).not.toMatch(/no parece válido/);
+      // Sin el identificador, que es para el codigo y no para leerse.
+      expect(visto, message).not.toMatch(/^[a-z_]+:/i);
+      expect(message.toLowerCase()).toContain(visto.toLowerCase());
+    }
+  });
+
+  it('el CHECK del mail sigue diciendo lo suyo', () => {
+    const visto = mensajeDeRechazo({
+      code: '23514',
+      message: 'new row for relation "asientos" violates check constraint "asientos_email_check"',
+    });
+    expect(visto).toMatch(/no parece válido/);
+  });
+
+  it('un mail repetido no cuenta de quien es', () => {
+    const visto = mensajeDeRechazo({ code: '23505', message: 'duplicate key value' });
+    expect(visto).toMatch(/ya tiene un asiento/);
+    expect(visto).not.toMatch(/otro estudio/i);
   });
 });
 

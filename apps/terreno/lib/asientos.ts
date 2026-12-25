@@ -83,6 +83,33 @@ export function normalizarNota(valor: unknown): string | null {
   return nota.length > 0 ? nota : null;
 }
 
+/**
+ * Lo que lee el titular cuando la base rechaza una invitación.
+ *
+ * El trigger `terreno.limite_asientos()` rechaza con `check_violation`, que es
+ * el mismo código (23514) que usa Postgres para el CHECK del mail. Mirar sólo
+ * el código junta cosas que no tienen nada que ver: con el tope lleno, la
+ * pantalla decía «ese mail no parece válido». Se distinguen por el mensaje: los
+ * del trigger empiezan con un identificador y dos puntos, y lo que sigue ya
+ * está escrito para leerse.
+ */
+export function mensajeDeRechazo(error: { code?: string; message?: string }): string {
+  const mensaje = error.message ?? '';
+  // 23505: el índice único parcial sobre el mail vigente. Puede ser un asiento
+  // propio repetido o uno de otro estudio, y no se distingue a propósito: decir
+  // «esa persona ya tiene un asiento en otro estudio» contaría algo de un
+  // tercero.
+  if (error.code === '23505') return 'Ese mail ya tiene un asiento. Revisá la lista de abajo.';
+  if (error.code === '23514') {
+    const delTrigger = /^(?:asientos_sin_plan|asiento_propio|limite_asientos): (.+)$/.exec(mensaje);
+    if (delTrigger?.[1]) return delTrigger[1].charAt(0).toUpperCase() + delTrigger[1].slice(1);
+    // El CHECK del mail. No debería llegar —la API normaliza antes— pero si
+    // llega, el mensaje de Postgres nombra la constraint y no sirve.
+    return 'Ese mail no parece válido. Revisalo y probá de nuevo.';
+  }
+  return mensaje || 'No se pudo invitar.';
+}
+
 /** Cuántos asientos quedan libres, dado cuántos hay vigentes. */
 export function asientosLibres(vigentes: number): number {
   return Math.max(0, ASIENTOS_POR_ESTUDIO - vigentes);
