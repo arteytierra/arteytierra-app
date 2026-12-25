@@ -116,7 +116,7 @@ const CANAL: Record<CanalDelBot, { charla: string; destino: string; alEscalar: s
     charla: 'Es un chat en el sitio **arteytierra.org**',
     destino: 'en el chat del sitio',
     alEscalar:
-      '\n- OJO, estás en el chat del sitio: la persona es anónima y este chat no guarda nada, así que no tenemos por dónde contestarle después. Al escalar, invitála a dejar sus datos en arteytierra.org/contacto o a escribirnos al WhatsApp de más abajo. NO le pidas el teléfono ni el mail por acá: no quedan registrados en ningún lado. Y no digas "te contactamos" sin haberla mandado antes a uno de esos dos lugares.',
+      '\n- OJO, estás en el chat del sitio: la persona es anónima y este chat no guarda nada, así que no tenemos por dónde contestarle después. Al escalar, invitala a dejar sus datos en arteytierra.org/contacto o a escribirnos al WhatsApp de más abajo. NO le pidas el teléfono ni el mail por acá: no quedan registrados en ningún lado. Y no digas "te contactamos" sin haberla mandado antes a uno de esos dos lugares.',
   },
 };
 
