@@ -41,6 +41,28 @@ function sentenciasDeAsientos(): string {
     .replace(/[ \t]+/g, ' ');
 }
 
+/** El cuerpo VIGENTE de una función: el de la última migración que la define.
+ *  Un CREATE OR REPLACE pisa la función entera, así que leer la migración que
+ *  la creó diría que una regla sigue ahí cuando otra posterior la perdió. */
+function funcionVigente(nombre: string): string {
+  const cabecera = `CREATE OR REPLACE FUNCTION ${nombre}(`;
+  const archivo = readdirSync(dirMigraciones)
+    .filter(n => n.endsWith('.sql'))
+    .sort()
+    .reverse()
+    .find(n => readFileSync(join(dirMigraciones, n), 'utf8').includes(cabecera));
+  expect(archivo, `ninguna migracion define ${nombre}`).toBeTruthy();
+  const sql = readFileSync(join(dirMigraciones, archivo!), 'utf8');
+  const desde = sql.lastIndexOf(cabecera);
+  const hasta = sql.indexOf('\n$$;', desde);
+  expect(hasta, `no se encontro el final de ${nombre}`).toBeGreaterThan(desde);
+  return sql.slice(desde, hasta)
+    .split('\n')
+    .filter(l => !l.trimStart().startsWith('--'))
+    .join('\n')
+    .replace(/\s+/g, ' ');
+}
+
 describe('asientos de Estudio', () => {
   it('el titular ocupa uno de los cinco', () => {
     // "Cinco cuentas" en la vidriera y "cuatro invitaciones" en la pantalla
@@ -83,10 +105,23 @@ describe('asientos de Estudio', () => {
     // La RLS deja UPDATE al titular y no sabe decir "pero no el mail": sin el
     // trigger, se podia reescribir el mail de un asiento vigente y saltear el
     // tope, que solo corre en el INSERT.
-    const sql = sentenciasDeAsientos();
-    expect(sql).toContain('asiento_inmutable');
-    expect(sql).toContain('NEW.email <> OLD.email');
-    expect(sql).toContain('BEFORE UPDATE ON terreno.asientos');
+    const fn = funcionVigente('terreno.asiento_inmutable');
+    for (const columna of ['id', 'titular_id', 'email', 'invitado_el']) {
+      expect(fn).toContain(`NEW.${columna} <> OLD.${columna}`);
+    }
+    expect(sentenciasDeAsientos()).toContain('BEFORE UPDATE ON terreno.asientos');
+  });
+
+  it('un asiento revocado no se reactiva', () => {
+    // El tope se cuenta en el INSERT y nada mas. Si se pudiera desrevocar,
+    // revocar cuatro, invitar cuatro y reactivar los primeros da ocho cuentas
+    // con un solo Estudio. Paso en la 0069; lo cierra la 0071.
+    const fn = funcionVigente('terreno.asiento_inmutable');
+    // Con <> en vez de IS DISTINCT FROM la regla no agarra nada: comparar
+    // contra NULL da NULL y el IF lo deja pasar.
+    expect(fn).toMatch(
+      /IF OLD\.revocado_el IS NOT NULL AND NEW\.revocado_el IS DISTINCT FROM OLD\.revocado_el THEN RAISE EXCEPTION 'asiento_revocado/,
+    );
   });
 
   it('la tabla tiene RLS y nadie ve los asientos de otro', () => {
