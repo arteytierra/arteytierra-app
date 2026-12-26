@@ -101,11 +101,14 @@ export async function globalSearch(rawQ: string, limit = MAX): Promise<SearchHit
   const grupos = juntar(buscarEnElSitio(q, limit), await buscarEnLaBase(q, limit));
 
   // Round-robin: uno de cada tipo por vuelta, para que un tipo con muchos
-  // resultados no tape a los demás.
+  // resultados no tape a los demás. Empieza el que tiene la mejor coincidencia:
+  // «hostel» es el hospedaje antes que el voluntariado del hostel.
+  const mejor = (k: SearchKind) => grupos[k][0]?.rank ?? 0;
+  const orden = [...SEARCH_KINDS].sort((a, b) => mejor(b) - mejor(a));
   const out: SearchHit[] = [];
   for (let vuelta = 0; out.length < limit; vuelta++) {
     let agregados = 0;
-    for (const k of SEARCH_KINDS) {
+    for (const k of orden) {
       const item = grupos[k][vuelta];
       if (!item) continue;
       out.push(item);

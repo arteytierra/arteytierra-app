@@ -186,6 +186,13 @@ describe('la base y el sitio, juntos', () => {
     expect(SEARCH_KINDS.flatMap((k) => grupos[k]).map((h) => h.href).sort()).toEqual(planos.map((h) => h.href).sort());
   });
 
+  it('lo primero es la mejor coincidencia, sea del tipo que sea', async () => {
+    rpc.mockResolvedValue({ data: [], error: null });
+    const { globalSearch } = await import('@/lib/search');
+    expect((await globalSearch('hostel'))[0]?.href).toBe('/hospedaje');
+    expect((await globalSearch('casa'))[0]?.kind).toBe('project');
+  });
+
   it('un tipo que la pantalla no conoce no se cuela', async () => {
     rpc.mockResolvedValue({ data: [{ kind: 'otro', id: 'z', title: 'Z', href: '/z' }], error: null });
     const { globalSearch } = await import('@/lib/search');
