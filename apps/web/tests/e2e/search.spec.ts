@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { esperarHidratacion, juntarErroresDePagina } from './helpers';
 
 test.describe('Búsqueda', () => {
   test('/buscar?q= renderiza página de resultados', async ({ page }) => {
@@ -17,7 +18,11 @@ test.describe('Búsqueda', () => {
   });
 
   test('CommandK shortcut (Cmd/Ctrl+K) abre overlay', async ({ page }) => {
+    const errores = juntarErroresDePagina(page);
     await page.goto('/');
+    // El listener de teclado se registra en un useEffect: sin hidratar no existe.
+    await esperarHidratacion(page);
+    expect(errores).toEqual([]);
     const meta = process.platform === 'darwin' ? 'Meta' : 'Control';
     await page.keyboard.press(`${meta}+k`);
     // Espera el dialog

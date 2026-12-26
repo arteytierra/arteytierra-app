@@ -66,7 +66,11 @@ jobs:
           if-no-files-found: ignore
 
   e2e:
-    runs-on: ubuntu-latest
+    # Fijado a 24.04: desde que ubuntu-latest pasó a 26.04 (nov. 2026),
+    # `playwright install --with-deps` corta con "Playwright does not support
+    # chromium on ubuntu26.04-x64" y el job no llega ni a buildear. Volver a
+    # ubuntu-latest cuando una versión de Playwright soporte 26.04.
+    runs-on: ubuntu-24.04
     needs: install
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}

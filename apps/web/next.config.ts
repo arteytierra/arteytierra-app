@@ -50,6 +50,15 @@ const config: NextConfig = {
     ],
   },
   async headers() {
+    // `upgrade-insecure-requests` sólo sirve en https. Cuando el sitio corre en
+    // http://localhost (el e2e del CI), WebKit la aplica igual a localhost y
+    // pide los chunks de /_next a https://localhost, que no existe: la página
+    // queda sin JS y nada hidrata. Chromium exime a localhost, por eso sólo
+    // fallaban las pruebas de mobile-safari. Si NEXT_PUBLIC_SITE_URL falta o
+    // es https, la directiva queda como siempre.
+    const sitioLocalSinTls = /^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(
+      process.env.NEXT_PUBLIC_SITE_URL ?? '',
+    );
     const csp = [
       "default-src 'self'",
       // `static.cloudflareinsights.com` lo inyecta solo el proxy de Cloudflare
@@ -71,7 +80,7 @@ const config: NextConfig = {
       // bloqueaba y esos eventos — los más gordos, los de compra — no llegaban
       // nunca, con las campañas optimizando sobre datos incompletos.
       "form-action 'self' https://checkout.stripe.com https://www.mercadopago.com https://www.facebook.com",
-      "upgrade-insecure-requests",
+      ...(sitioLocalSinTls ? [] : ['upgrade-insecure-requests']),
     ].join('; ');
 
     const security = [
