@@ -7,6 +7,7 @@
  * el proyecto (keyline_check).
  */
 import { Check, ChevronLeft, ListChecks } from 'lucide-react';
+import { useTextos } from '@/lib/contextoIdioma';
 
 export interface KeylineCheck { hecho: boolean; nota: string }
 
@@ -28,6 +29,7 @@ interface Props {
 }
 
 export function EscalaPermanenciaPanel({ check, onCheck, onVolver }: Props) {
+  const t = useTextos();
   const hechos = FACTORES.filter(f => check[f.id]?.hecho).length;
 
   return (
@@ -36,16 +38,16 @@ export function EscalaPermanenciaPanel({ check, onCheck, onVolver }: Props) {
       <div className="flex items-center justify-between px-3 py-2 bg-ink-950 border-b border-ink-800 shrink-0">
         <button onClick={onVolver} className="flex items-center gap-1 text-bone-300 hover:text-bone-100 transition-colors">
           <ChevronLeft className="w-3 h-3" />
-          <span className="text-[10px]">Capas</span>
+          <span className="text-[10px]">{t('Capas')}</span>
         </button>
-        <span className="text-[10px] font-bold text-bone-100 uppercase tracking-widest">Escala de permanencia</span>
+        <span className="text-[10px] font-bold text-bone-100 uppercase tracking-widest">{t('Escala de permanencia')}</span>
         <span className="text-[10px] font-mono text-moss-300">{hechos}/{FACTORES.length}</span>
       </div>
 
       <div className="flex-1 overflow-y-auto p-3 space-y-2">
         <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1.5">
           <ListChecks className="w-3.5 h-3.5 shrink-0 mt-0.5 text-moss-700" />
-          Los 8 factores de Yeomans para diseñar el predio, de lo más permanente a lo más cambiable. Marcá lo que ya analizaste o decidiste y anotá la decisión. Se guarda con el proyecto.
+          {t('Los 8 factores de Yeomans para diseñar el predio, de lo más permanente a lo más cambiable. Marcá lo que ya analizaste o decidiste y anotá la decisión. Se guarda con el proyecto.')}
         </p>
         <div className="space-y-1.5">
           {FACTORES.map(f => {
@@ -57,15 +59,15 @@ export function EscalaPermanenciaPanel({ check, onCheck, onVolver }: Props) {
                     {st.hecho && <Check className="w-3 h-3" />}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <p className={`text-xs font-semibold ${st.hecho ? 'text-moss-900' : 'text-ink-900'}`}>{f.nombre}</p>
-                    <p className="text-[10px] text-ink-700/55 leading-tight">{f.desc}</p>
+                    <p className={`text-xs font-semibold ${st.hecho ? 'text-moss-900' : 'text-ink-900'}`}>{t(f.nombre)}</p>
+                    <p className="text-[10px] text-ink-700/55 leading-tight">{t(f.desc)}</p>
                   </div>
                 </button>
                 {st.hecho && (
                   <input
                     value={st.nota}
                     onChange={e => onCheck(f.id, { nota: e.target.value })}
-                    placeholder="Nota / decisión…"
+                    placeholder={t('Nota / decisión…')}
                     className="mt-1.5 w-full text-[10px] bg-white border border-bone-200 rounded px-2 py-1 text-ink-900 placeholder-ink-700/30 focus:outline-none focus:border-moss-500"
                   />
                 )}

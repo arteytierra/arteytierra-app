@@ -21,17 +21,11 @@
  * `datos.fuente` es la atribución de ESA WorldCover y del Planetary Computer:
  * viaja como cita y se imprime tal cual, que es la misma deuda declarada de
  * `DatosSuelo.fuente`.
- *
- * Y el `e.message` de un fetch fallado, que es lo que contesta
- * `app/api/cobertura` y lo que tiran los dos `throw` del motor. Es la misma
- * deuda que el clima y el suelo, y se paga cuando se decida el idioma del
- * servidor: lo único que esta pantalla traduce es el reemplazo de cuando lo
- * que vino no es un `Error`.
  */
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState, useEffect } from 'react';
 import { Trees, TriangleAlert, Loader2, Sprout } from 'lucide-react';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useFalla, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso } from '@/lib/textos';
 import type { Aviso } from '@/lib/aviso';
 import {
@@ -52,6 +46,7 @@ interface Props {
 export function CoberturaPanel({ mojones, datos, onDatos, onResumen }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const falla = useFalla();
   /** El motor no termina la oración: manda plantilla y valores. */
   const aviso = (a: Aviso) => traducirAviso(t, a);
   const [cargando, setCargando] = useState(false);
@@ -72,7 +67,7 @@ export function CoberturaPanel({ mojones, datos, onDatos, onResumen }: Props) {
     try {
       onDatos(await obtenerCobertura(mojones));
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('No se pudo obtener la cobertura.'));
+      setError(falla(e, 'No se pudo obtener la cobertura.'));
     } finally {
       setCargando(false);
     }

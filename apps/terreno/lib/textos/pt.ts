@@ -915,11 +915,10 @@ export const pt: Catalogo = {
   // Las carpetas: crear, ordenar, borrar
   '+ Nueva carpeta': '+ Nova pasta',
   '+ Restaurar carpetas de la Escala': '+ Restaurar pastas da Escala',
-  // Los ocho nombres van en castellano adentro de la oración a propósito: son
-  // los nombres con los que las carpetas quedan escritas en el proyecto, así
-  // que el aviso dice cómo van a llamarse de verdad. Hay un test que lo exige.
+  // Los ocho nombres, como los muestra `nombreDeCapa` en el panel. Hay un test
+  // que lo exige.
   'Crea las 8 carpetas en orden de permanencia: Clima, Geografía, Agua, Accesos, Sistemas, Estructuras, Subdivisiones, Suelo':
-    'Cria as 8 pastas em ordem de permanência: Clima, Geografía, Agua, Accesos, Sistemas, Estructuras, Subdivisiones, Suelo',
+    'Cria as 8 pastas em ordem de permanência: Clima, Geografia, Água, Acessos, Sistemas, Estruturas, Subdivisões, Solo',
   'Mostrar grupo': 'Mostrar grupo',
   'Ocultar grupo': 'Ocultar grupo',
   'Mostrar capa': 'Mostrar camada',
@@ -3775,7 +3774,6 @@ export const pt: Catalogo = {
   // franco-argilo-arenosa—: es nomenclatura del oficio y no una
   // traducción libre. La **clave** de cada una sigue siendo el id con el
   // que `lib/usle.ts` indexa la erodabilidad K, que no se toca.
-  'Error al consultar SoilGrids': 'Erro ao consultar o SoilGrids',
   'Análisis de suelo': 'Análise de solo',
   'Agregá mojones al terreno para analizar su suelo.':
     'Acrescente marcos ao terreno para analisar o seu solo.',
@@ -6606,7 +6604,7 @@ export const pt: Catalogo = {
   'Estimación orientativa. Cada tasa viaja con su fuente y su rango publicado al pie del informe, y ninguna de esas fuentes es argentina. Para créditos de carbono se requiere muestreo y una metodología certificada.':
     'Estimativa orientativa. Cada taxa viaja com a sua fonte e o seu intervalo publicado no rodapé do relatório, e nenhuma dessas fontes é argentina. Para créditos de carbono é necessária amostragem e uma metodologia certificada.',
   'Más {pulso} t CO₂e por cada aplicación de enmienda, que no se repite sola: ya está contada una vez en el total de diez años.':
-    'Mais {pulso} t CO₂e por cada aplicação de corretivo orgânico, que não se repete sozinha: já está contada uma vez no total de dez anos.',
+    'Mais {pulso} t CO₂e por cada aplicação de adubo orgânico, que não se repete sozinha: já está contada uma vez no total de dez anos.',
   'Con tres o más prácticas de manejo a la vez, este total es un techo y no una expectativa: la literatura muestra sinergia entre pares de prácticas, pero nadie publicó el apilado de todas.':
     'Com três ou mais práticas de manejo ao mesmo tempo, este total é um teto e não uma expectativa: a literatura mostra sinergia entre pares de práticas, mas ninguém publicou o empilhamento de todas.',
   'No suma carbono al perfil: {practicas}. Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de agregarlo; vale por la erosión, la infiltración y la estructura, no por el carbono.':
@@ -8792,4 +8790,1604 @@ export const pt: Catalogo = {
   'Desde el satélite': 'Por satélite',
   'Medido a pie': 'Medido a pé',
   'Calculado': 'Calculado',
+
+  // ─── Lo que la app pone en el plano ────────────────────────────────────────
+  'Swale {n} ({cota} m · {volumen} m³)': 'Swale {n} ({cota} m · {volumen} m³)',
+  'Cortafuego {n} ({largo} m)': 'Aceiro {n} ({largo} m)',
+  'Cortina rompevientos ({ancho}×{alto} m · {protegidos} m protegidos)':
+    'Quebra-vento ({ancho}×{alto} m · {protegidos} m protegidos)',
+  'Hilera silvopastoril {n} ({arboles} árb.)': 'Fileira silvipastoril {n} ({arboles} árv.)',
+  'Cuenca (editable)': 'Bacia (editável)',
+  'Punto de interés': 'Ponto de interesse',
+  'Camino': 'Caminho',
+  'Cruce de vertiente ({tipo}) sobre el camino "{camino}"':
+    'Travessia de drenagem ({tipo}) no caminho "{camino}"',
+  'Espejo de agua': 'Espelho de água',
+  'Error desconocido.': 'Erro desconhecido.',
+  'Keyline — guías': 'Keyline — guias',
+  'Keyline {cota} m (principal)': 'Keyline {cota} m (principal)',
+  'Línea clave (maestra)': 'Linha-chave (mestra)',
+  'Camellón — línea guía ({grado} %)': 'Camalhão — linha guia ({grado} %)',
+  'Camellón — desagüe de parcela': 'Camalhão — dreno da parcela',
+  'Camellón — cauce empastado de salida': 'Camalhão — canal gramado de saída',
+  'Zona: {nombre}': 'Zona: {nombre}',
+  'Sector: {nombre}': 'Setor: {nombre}',
+  'Represa sugerida #{n} (ef. {eficiencia}:1)': 'Barragem sugerida #{n} (ef. {eficiencia}:1)',
+  'Muro sugerido — {ancho} m de ancho por {alto} m de alto, {volumen} m³ de terraplén.':
+    'Barramento sugerido — {ancho} m de largura por {alto} m de altura, {volumen} m³ de aterro.',
+  'Embalsaría {agua} sobre un espejo de ~{area} ha.':
+    'Represaria {agua} sobre um espelho de ~{area} ha.',
+  'Represa {n} (ef. {eficiencia}:1)': 'Barragem {n} (ef. {eficiencia}:1)',
+  'Sitio sugerido — agua {agua}, muro {muro} m³':
+    'Local sugerido — água {agua}, barramento {muro} m³',
+  'Vivienda {n} ({puntaje}%)': 'Moradia {n} ({puntaje}%)',
+  'Acceso bebedero {n}': 'Acesso ao bebedouro {n}',
+  'Cruce de vertiente ({tipo}) — acceso bebedero {n}':
+    'Travessia de drenagem ({tipo}) — acesso ao bebedouro {n}',
+  'Borrador': 'Rascunho',
+  'Presupuesto': 'Orçamento',
+  'Verde = superficie visible desde el punto (línea de visión sobre el MDE{fuente}). No considera vegetación ni construcciones. Útil para miradores, torres de agua, cámaras y privacidad.':
+    'Verde = área visível do ponto (linha de visada sobre o MDT{fuente}). Não considera vegetação nem construções. Útil para mirantes, torres de água, câmeras e privacidade.',
+  'no cierra nada': 'não fecha nada',
+  'Calculá': 'Calcule',
+  'No se pudo consultar SoilGrids.': 'Não foi possível consultar o SoilGrids.',
+  'L/día': 'L/dia',
+
+  // ─── La puerta publica: el prediagnostico ──────────────────────────────────
+  'Prediagnóstico hídrico, gratis y sin cuenta': 'Pré-diagnóstico hídrico, grátis e sem conta',
+  'Con un punto y la superficie, acequia devuelve cuánto llueve en ese lugar, en qué parte del año, cuánta agua falta, cuánta se podría juntar y en qué ecorregión está el predio, con las fuentes a la vista.':
+    'Com um ponto e a área, acequia devolve quanto chove nesse lugar, em que parte do ano, quanta água falta, quanta se poderia juntar e em que ecorregião está a propriedade, com as fontes à vista.',
+  'Gratis y sin cuenta': 'Grátis e sem conta',
+  '¿Cuánta agua tiene tu campo?': 'Quanta água tem a sua terra?',
+  'Poné dónde está el predio y cuántas hectáreas tiene. acequia te devuelve cuánto llueve ahí, en qué parte del año cae, cuánta agua falta, cuánta se podría juntar y en qué ecorregión estás parado —con la fuente de cada número y con lo que cada número no sabe—.':
+    'Diga onde fica a propriedade e quantos hectares ela tem. acequia devolve quanto chove ali, em que parte do ano cai, quanta água falta, quanta se poderia juntar e em que ecorregião você está —com a fonte de cada número e com o que cada número não sabe—.',
+  '*Es un prediagnóstico de un punto, no el análisis del predio.* Alcanza para saber con qué agua se cuenta y si vale la pena seguir; no alcanza para dimensionar una obra. Funciona hasta {ha} ha: más arriba de eso un punto solo ya no describe al campo.':
+    '*É um pré-diagnóstico de um ponto, não a análise da propriedade.* Basta para saber com que água se conta e se vale a pena seguir; não basta para dimensionar uma obra. Funciona até {ha} ha: acima disso um só ponto já não descreve a propriedade.',
+  'No se pudo buscar el lugar. Probá de nuevo o escribí las coordenadas.':
+    'Não foi possível buscar o lugar. Tente de novo ou escreva as coordenadas.',
+  'El servidor respondió {codigo}.': 'O servidor respondeu {codigo}.',
+  'No se pudo calcular el prediagnóstico. Reintentá en unos segundos.':
+    'Não foi possível calcular o pré-diagnóstico. Tente de novo em alguns segundos.',
+  'Elegí un lugar de la lista o escribí la latitud y la longitud, por ejemplo -31,42 y -64,18.':
+    'Escolha um lugar da lista ou escreva a latitude e a longitude, por exemplo -31,42 e -64,18.',
+  'Escribí la superficie en hectáreas.': 'Escreva a área em hectares.',
+  'Dónde está el predio': 'Onde fica a propriedade',
+  'Localidad, paraje o departamento': 'Localidade, lugarejo ou município',
+  'Buscar': 'Buscar',
+  'Superficie (ha)': 'Área (ha)',
+  'Ver el agua de este lugar': 'Ver a água deste lugar',
+  'Pidiendo la climatología del punto. La primera consulta de un lugar nuevo puede tardar hasta medio minuto.':
+    'Pedindo a climatologia do ponto. A primeira consulta de um lugar novo pode levar até meio minuto.',
+  'El agua que cae': 'A água que cai',
+  'Lluvia del año': 'Chuva do ano',
+  'Lo que la atmósfera pide': 'O que a atmosfera pede',
+  'Clima, por aridez': 'Clima, por aridez',
+  'Del año': 'Do ano',
+  'El mes más seco es {seco} y el más húmedo {humedo}.':
+    'O mês mais seco é {seco} e o mais úmido, {humedo}.',
+  'El agua que falta': 'A água que falta',
+  'Déficit del año': 'Déficit do ano',
+  'Excedente del año': 'Excedente do ano',
+  'Meses con déficit': 'Meses com déficit',
+  '{meses} de 12': '{meses} de 12',
+  'Balance mensual de Thornthwaite-Mather, iterado hasta que el año cierra, con una capacidad de agua útil supuesta de {awc} mm.':
+    'Balanço mensal de Thornthwaite-Mather, iterado até o ano fechar, com uma capacidade de água disponível suposta de {awc} mm.',
+  'El agua que se podría juntar': 'A água que se poderia juntar',
+  '{min} a {max} m³ por año': '{min} a {max} m³ por ano',
+  'Con un coeficiente de escurrimiento de {min} a {max} sobre {superficie} ha.':
+    'Com um coeficiente de escoamento de {min} a {max} sobre {superficie} ha.',
+  'Dónde está parado': 'Onde você está',
+  'Acá ya se hizo antes': 'Aqui isso já foi feito antes',
+  'Lo que hay que saber de estos números': 'O que é preciso saber destes números',
+  'De dónde salen': 'De onde saem',
+  'Y esto es sólo el punto': 'E isto é só o ponto',
+  'Dibujando el predio, acequia calcula por dónde corre el agua: la cuenca que aporta a cada punto, cuánto escurre, dónde da el nivel para una represa y cuánta tierra hay que mover, las líneas clave con los criterios de Yeomans, el riego desde la evapotranspiración, el suelo con datos y el master plan por etapas. Eso ya necesita una cuenta, y la primera es gratis.':
+    'Desenhando a propriedade, acequia calcula por onde corre a água: a bacia que contribui para cada ponto, quanto escoa, onde o nível dá para uma barragem e quanta terra há que mover, as linhas-chave com os critérios de Yeomans, a irrigação a partir da evapotranspiração, o solo com dados e o master plan por etapas. Isso já precisa de uma conta, e a primeira é grátis.',
+  'Dibujar el predio': 'Desenhar a propriedade',
+  'Cómo se lee un predio': 'Como se lê uma propriedade',
+
+  // ─── El asistente del agua ─────────────────────────────────────────────────
+  'No se pudo responder.': 'Não foi possível responder.',
+  'Se cortó la conexión. Probá de nuevo.': 'A conexão caiu. Tente de novo.',
+  'Preguntar sobre este predio': 'Perguntar sobre esta propriedade',
+  'Asistente del agua': 'Assistente da água',
+  'Cerrar': 'Fechar',
+  'Preguntá sobre el análisis de este predio: qué significa un número, de dónde sale, qué conviene correr después.':
+    'Pergunte sobre a análise desta propriedade: o que significa um número, de onde sai, o que convém rodar depois.',
+  'Leyó: {leidos} · le faltó: {faltaron}': 'Leu: {leidos} · faltou: {faltaron}',
+  'Leyó: {leidos}': 'Leu: {leidos}',
+  'Leyendo el análisis…': 'Lendo a análise…',
+  '¿Por qué el déficit es tan alto en enero?': 'Por que o déficit é tão alto em janeiro?',
+  'Preguntar': 'Perguntar',
+  'Lee lo que acequia ya calculó para este predio y cita el módulo de cada número. No calcula, no estima y no dimensiona obra.':
+    'Lê o que acequia já calculou para esta propriedade e cita o módulo de cada número. Não calcula, não estima e não dimensiona obra.',
+
+  // ─── Los asientos de Estudio ───────────────────────────────────────────────
+  'No se pudo invitar.': 'Não foi possível convidar.',
+  'No se pudo invitar. Revisá la conexión.': 'Não foi possível convidar. Verifique a conexão.',
+  'No se pudo devolver el asiento.': 'Não foi possível devolver o assento.',
+  'No se pudo devolver el asiento. Revisá la conexión.':
+    'Não foi possível devolver o assento. Verifique a conexão.',
+  'Asientos': 'Assentos',
+  'Tu Estudio incluye cinco cuentas': 'O seu Estudio inclui cinco contas',
+  'La tuya y {invitadas} más. Cada una es una cuenta independiente: tiene sus propios proyectos, con el mismo tope que la tuya, y no ve los de nadie. No son {todas} personas trabajando sobre el mismo predio.':
+    'A sua e mais {invitadas}. Cada uma é uma conta independente: tem os seus próprios projetos, com o mesmo limite que a sua, e não vê os de ninguém. Não são {todas} pessoas trabalhando na mesma propriedade.',
+  'Todavía no invitaste a nadie.': 'Você ainda não convidou ninguém.',
+  'Invitado el {fecha}': 'Convidado em {fecha}',
+  'Vuelve a su propio plan. Sus proyectos no se borran.':
+    'Volta para o seu próprio plano. Os projetos dela não são apagados.',
+  'Confirmar': 'Confirmar',
+  'Devolver el asiento': 'Devolver o assento',
+  'Te queda un asiento libre.': 'Resta um assento livre.',
+  'Te quedan {libres} asientos libres.': 'Restam {libres} assentos livres.',
+  'mail de la cuenta': 'e-mail da conta',
+  'quién es (opcional)': 'quem é (opcional)',
+  'Invitando…': 'Convidando…',
+  'Invitar': 'Convidar',
+  'Usaste los {asientos} asientos. Devolvé uno para invitar a otra persona.':
+    'Você usou os {asientos} assentos. Devolva um para convidar outra pessoa.',
+  'El asiento queda anotado apenas invitás, y vale desde que esa persona se registra con ese mail. Mientras acequia esté en acceso restringido, cada cuenta nueva se habilita a mano: avisanos y la damos de alta.':
+    'O assento fica anotado assim que você convida, e vale desde que essa pessoa se cadastra com esse e-mail. Enquanto acequia estiver em acesso restrito, cada conta nova é habilitada à mão: avise a gente e nós ativamos.',
+  '*Tu plan viene de un asiento de Estudio.* Lo recibiste el {fecha}. Tus proyectos son tuyos y nadie más los ve; el plan vale mientras el Estudio que te invitó siga vigente, y quien lo administra puede devolver el asiento. Si eso pasa, tu cuenta vuelve al plan que tengas propio y no se borra ningún proyecto.':
+    '*O seu plano vem de um assento de Estudio.* Você o recebeu em {fecha}. Os seus projetos são seus e mais ninguém os vê; o plano vale enquanto o Estudio que convidou você continuar vigente, e quem o administra pode devolver o assento. Se isso acontecer, a sua conta volta ao plano que você tiver e nenhum projeto é apagado.',
+
+  // ─── El pago ───────────────────────────────────────────────────────────────
+  '/año': '/ano',
+  '/mes': '/mês',
+  'No pudimos iniciar el pago.': 'Não conseguimos iniciar o pagamento.',
+  'acequia · Suscripción': 'acequia · Assinatura',
+  'Plan {nombre}': 'Plano {nombre}',
+  'Facturación anual (2 meses gratis)': 'Cobrança anual (2 meses grátis)',
+  'Facturación mensual': 'Cobrança mensal',
+  'o AR$ {ars}/año desde Argentina': 'ou AR$ {ars}/ano da Argentina',
+  'o AR$ {ars}/mes desde Argentina': 'ou AR$ {ars}/mês da Argentina',
+  'Incluye {cuentas} cuentas: la tuya y {invitadas} más, que invitás desde tu cuenta. Cada una tiene sus propios proyectos y no ve los de las demás.':
+    'Inclui {cuentas} contas: a sua e mais {invitadas}, que você convida na sua conta. Cada uma tem os seus próprios projetos e não vê os das outras.',
+  '*Hoy: USD 0.* Acceso completo por {dias} días. Primer cobro previsto: {fecha}, salvo cancelación previa.':
+    '*Hoje: USD 0.* Acesso completo por {dias} dias. Primeira cobrança prevista: {fecha}, salvo cancelamento prévio.',
+  'El primer cobro es hoy y la renovación es automática.':
+    'A primeira cobrança é hoje e a renovação é automática.',
+  'La prueba sin cargo es del plan {plan}, que ya trae todo el análisis y todo el diseño; desde ahí podés pasar a este plan cuando quieras.':
+    'O teste sem custo é do plano {plan}, que já traz toda a análise e todo o projeto; dali você pode passar para este plano quando quiser.',
+  'Elegí cómo pagar:': 'Escolha como pagar:',
+  'Los cobros están cerrados por ahora. Escribinos y te damos de alta a mano.':
+    'As cobranças estão fechadas por enquanto. Escreva para nós e ativamos você à mão.',
+  'Mercado Pago · Argentina (AR$)': 'Mercado Pago · Argentina (AR$)',
+  'PayPal · Internacional (USD)': 'PayPal · Internacional (USD)',
+  'La renovación es automática. Podés cancelar antes del primer cobro o más adelante; tu cuenta vuelve a Semilla y conservás tus proyectos.':
+    'A renovação é automática. Você pode cancelar antes da primeira cobrança ou mais adiante; a sua conta volta para Semilla e você conserva os seus projetos.',
+  'Al suscribirte aceptás los *Términos de Servicio* y la *Política de Privacidad*.':
+    'Ao assinar você aceita os *Termos de Serviço* e a *Política de Privacidade*.',
+  'Tenés diez días corridos para arrepentirte y que te devolvamos el importe: *botón de arrepentimiento*.':
+    'Você tem dez dias corridos para se arrepender e receber o valor de volta: *botão de arrependimento*.',
+  '¿Tenés un código de invitación?': 'Tem um código de convite?',
+
+  // ─── El analisis de relieve ────────────────────────────────────────────────
+  'No se pudo analizar el relieve (sin datos de elevación).':
+    'Não foi possível analisar o relevo (sem dados de elevação).',
+  'El relieve es muy plano o uniforme: sin sitios de represa claros. Igual se calcularon las escorrentías.':
+    'O relevo é muito plano ou uniforme: sem locais de barragem claros. Mesmo assim os escoamentos foram calculados.',
+  'Hubo un error al analizar el relieve. Reintentá.':
+    'Houve um erro ao analisar o relevo. Tente de novo.',
+  'Acequia analiza el relieve de tu predio y sugiere los mejores sitios de *represas* por eficiencia agua/tierra, junto a un *análisis hídrico de escorrentías*. Son sugerencias orientativas: evaluá cuáles incorporás.':
+    'Acequia analisa o relevo da sua propriedade e sugere os melhores locais de *barragens* por eficiência água/terra, junto com uma *análise hídrica dos escoamentos*. São sugestões orientativas: avalie quais incorporar.',
+  'Las viviendas y los caminos los propone el *Master Plan*.':
+    'As moradias e os caminhos são propostos pelo *Master Plan*.',
+  'Primero calculá la *topografía* del predio: de ahí salen las escorrentías y las sugerencias.':
+    'Primeiro calcule a *topografia* da propriedade: dali saem os escoamentos e as sugestões.',
+  'Analizando el relieve…': 'Analisando o relevo…',
+  'Analizar relieve completo': 'Analisar o relevo completo',
+  'Represas ({n})': 'Barragens ({n})',
+  '{agua} de agua · muro {muro} m³': '{agua} de água · barramento {muro} m³',
+  'Represas colocadas ✓': 'Barragens colocadas ✓',
+  'Colocar represas en el plano': 'Colocar barragens na planta',
+  'Sobre {relieve} — orientativo. Verificá en campo antes de construir.':
+    'Sobre {relieve} — orientativo. Verifique em campo antes de construir.',
+
+  // ─── La aptitud de uso ─────────────────────────────────────────────────────
+  'Identificando la ecorregión para corregir la aptitud. El relieve ya está calculado; falta saber en qué ecosistema cae, que es lo que decide si una ladera de este porte es para huerta, para pastura o para monte.':
+    'Identificando a ecorregião para corrigir a aptidão. O relevo já está calculado; falta saber em que ecossistema ele cai, que é o que decide se uma encosta deste porte é para horta, para pastagem ou para mata.',
+  'Calculá la topografía del predio para obtener la aptitud de uso del suelo.':
+    'Calcule a topografia da propriedade para obter a aptidão de uso do solo.',
+  'Aptitud de uso del suelo': 'Aptidão de uso do solo',
+  'Corregido por el ecosistema': 'Corrigido pelo ecossistema',
+  'El relieve no sabe en qué bioma está: una loma suave es igual de suave en cualquier parte del mundo. Estos ajustes ya están aplicados en los porcentajes y en el mapa.':
+    'O relevo não sabe em que bioma está: uma coxilha suave é igualmente suave em qualquer parte do mundo. Estes ajustes já estão aplicados nas porcentagens e no mapa.',
+  'Distribución por aptitud': 'Distribuição por aptidão',
+  '{area} analizados, en celdas de {celda} m²': '{area} analisados, em células de {celda} m²',
+  'Crea zonas por aptitud dominante en base a pendiente, orientación y acumulación hídrica. No reemplaza relevamiento agronómico/edafológico profesional.':
+    'Cria zonas por aptidão dominante com base em declividade, orientação e acumulação hídrica. Não substitui levantamento agronômico/edafológico profissional.',
+
+  // ─── Los caminos y el perfil ───────────────────────────────────────────────
+  'Error al trazar por crestas.': 'Erro ao traçar pelas cristas.',
+  'Caminos y senderos': 'Caminhos e trilhas',
+  '*━* Trazando camino': '*━* Traçando caminho',
+  'Color:': 'Cor:',
+  'Hacé clic en el mapa para agregar puntos del recorrido.':
+    'Clique no mapa para adicionar pontos do percurso.',
+  '({vertices}/2 mínimo)': '({vertices}/2 mínimo)',
+  '{vertices} puntos — listo': '{vertices} pontos — pronto',
+  'Guardar camino ({vertices} pts.)': 'Salvar caminho ({vertices} pts.)',
+  'Trazar nuevo camino': 'Traçar novo caminho',
+  'Perfil interactivo: {error}': 'Perfil interativo: {error}',
+  'Con *⛰* optimizás el trazado entre el primer y último punto: va por crestas/parteaguas, con poca pendiente, y cruza las vertientes con puente/alcantarilla.':
+    'Com *⛰* você otimiza o traçado entre o primeiro e o último ponto: vai pelas cristas/divisores de águas, com pouca declividade, e cruza as linhas de drenagem com ponte/bueiro.',
+  '{longitud} · {vertices} pts.': '{longitud} · {vertices} pts.',
+  'Optimizar por crestas / parteaguas (evita vertientes, poca pendiente)':
+    'Otimizar pelas cristas / divisores de águas (evita linhas de drenagem, pouca declividade)',
+  'Ver perfil de elevación (en el panel)': 'Ver o perfil de elevação (no painel)',
+  'Perfil interactivo abajo (cursor sincronizado con el mapa)':
+    'Perfil interativo embaixo (cursor sincronizado com o mapa)',
+  'Consultando el relieve…': 'Consultando o relevo…',
+  'Error al obtener el perfil': 'Erro ao obter o perfil',
+  'Reintentar': 'Tentar de novo',
+  'Hacé clic en 📈 para cargar.': 'Clique em 📈 para carregar.',
+  'Color': 'Cor',
+  'Trazá caminos, senderos o accesos.': 'Trace caminhos, trilhas ou acessos.',
+  'Podés ver el perfil de elevación de cada uno.': 'Você pode ver o perfil de elevação de cada um.',
+  '↑ Subida': '↑ Subida',
+  '↓ Bajada': '↓ Descida',
+  'Pendiente': 'Declividade',
+  'Perfil sobre {relieve} — orientativo.': 'Perfil sobre {relieve} — orientativo.',
+
+  // ─── La captacion ──────────────────────────────────────────────────────────
+  'Superficie {n}': 'Superfície {n}',
+  'Para calcular la captación necesitás cargar los datos climáticos del terreno.':
+    'Para calcular a captação você precisa carregar os dados climáticos do terreno.',
+  'Ir a Clima y cargar datos': 'Ir a Clima e carregar os dados',
+  'Total consumo: *{consumo_total_litros_dia} L/día · {consumo_anual} m³/año*':
+    'Consumo total: *{consumo_total_litros_dia} L/dia · {consumo_anual} m³/ano*',
+  'las superficies de suelo': 'as superfícies de solo',
+  'Captación por superficie': 'Captação por superfície',
+  '↓ {captacion} m³ capt.': '↓ {captacion} m³ capt.',
+  '↑ {consumo} m³ cons.': '↑ {consumo} m³ cons.',
+  'C = {coef} sale del suelo de este predio (grupo hidrológico {grupo}), no de una tabla general.':
+    'C = {coef} sai do solo desta propriedade (grupo hidrológico {grupo}), não de uma tabela geral.',
+  'Coeficiente puesto a mano. Para «{superficie}», acá corresponde {coef}.':
+    'Coeficiente posto à mão. Para «{superficie}», aqui corresponde {coef}.',
+  'Cantidad ({unidad})': 'Quantidade ({unidad})',
+  'L/día por unidad': 'L/dia por unidade',
+  'Total: *{litros} L/día* · *{volumen} m³/año*': 'Total: *{litros} L/dia* · *{volumen} m³/ano*',
+  'Tanque / cisterna recomendado': 'Cisterna recomendada',
+  '= {volumen} litros': '= {volumen} litros',
+  'En el mes más seco, la captación cubre alrededor de *1 día* de consumo.':
+    'No mês mais seco, a captação cobre cerca de *1 dia* de consumo.',
+  'En el mes más seco, la captación cubre alrededor de *{dias} días* de consumo.':
+    'No mês mais seco, a captação cobre cerca de *{dias} dias* de consumo.',
+  '✓ La captación supera el consumo todos los meses.':
+    '✓ A captação supera o consumo todos os meses.',
+  'Esto *no es un tanque*: sale de la misma cuenta, pero el año no cierra. Con {captacionAnual} m³ de captación anual, una cisterna más grande que eso no se llena nunca, y el problema no es dónde guardar el agua sino que no llega.':
+    'Isto *não é uma cisterna*: sai da mesma conta, mas o ano não fecha. Com {captacionAnual} m³ de captação anual, uma cisterna maior que isso nunca enche, e o problema não é onde guardar a água e sim que ela não chega.',
+  'Para que cierre con lo que hoy se consume hacen falta unos *{techoNecesario} m²* de superficie captante —la que hay rinde eso—, o bajar el consumo, o traer agua de otro lado.':
+    'Para fechar com o que hoje se consome são necessários uns *{techoNecesario} m²* de superfície de captação —a que existe rende isso—, ou baixar o consumo, ou trazer água de outro lado.',
+  'Captación vs Consumo mensual (m³)': 'Captação vs Consumo mensal (m³)',
+  'Capt.': 'Capt.',
+  'Cons.': 'Cons.',
+  'Captación {mes}: {volumen} m³': 'Captação {mes}: {volumen} m³',
+  'Consumo {mes}: {volumen} m³': 'Consumo {mes}: {volumen} m³',
+  'Detalle mensual (m³)': 'Detalhe mensal (m³)',
+  'Bal.': 'Bal.',
+
+  // ─── El carbono ────────────────────────────────────────────────────────────
+  'Dibujá el predio (3+ mojones) para estimar el carbono.':
+    'Desenhe a propriedade (3+ marcos) para estimar o carbono.',
+  'Carbono del predio': 'Carbono da propriedade',
+  'Stock actual en el suelo (0–30 cm)': 'Estoque atual no solo (0–30 cm)',
+  'Cargá el análisis de *Suelo* para estimar el stock (usa carbono orgánico y densidad aparente).':
+    'Carregue a análise de *Solo* para estimar o estoque (usa carbono orgânico e densidade aparente).',
+  'Prácticas a implementar': 'Práticas a implementar',
+  'tC/ha por aplicación': 'tC/ha por aplicação',
+  'Potencial de captura': 'Potencial de captura',
+  't CO₂e / año': 't CO₂e / ano',
+  't CO₂e en 10 años': 't CO₂e em 10 anos',
+  'Más *{pulso_unico} t CO₂e* por cada aplicación de enmienda, que no se repite sola: ya está contada una vez en los diez años.':
+    'Mais *{pulso_unico} t CO₂e* por cada aplicação de adubo orgânico, que não se repete sozinha: já está contada uma vez nos dez anos.',
+  '≈ compensar {autos} autos por año.': '≈ compensar {autos} carros por ano.',
+  'Con tres o más prácticas de manejo a la vez, este total es un *techo y no una expectativa*: la literatura muestra sinergia entre pares de prácticas, pero nadie publicó el apilado de todas, y sumar las tasas da por encima de lo observado.':
+    'Com três ou mais práticas de manejo ao mesmo tempo, este total é um *teto e não uma expectativa*: a literatura mostra sinergia entre pares de práticas, mas ninguém publicou o empilhamento de todas, e somar as taxas dá acima do observado.',
+  'No suma carbono al perfil: *{sin_captura}*. Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de agregarlo. Vale por la erosión, la infiltración y la estructura, no por el carbono.':
+    'Não soma carbono ao perfil: *{sin_captura}*. Com amostragem profunda o plantio direto redistribui o carbono —ganha em cima e perde embaixo— em vez de acrescentá-lo. Vale pela erosão, pela infiltração e pela estrutura, não pelo carbono.',
+  'Cobertura arbolada actual: *{arbolado} %* del predio (contexto para agroforestería).':
+    'Cobertura arbórea atual: *{arbolado} %* da propriedade (contexto para agrofloresta).',
+  'Estimación orientativa. Cada tasa viaja con su fuente y su rango publicado, y ninguna fuente es argentina: en agroforestería el rango abarca un factor 20, así que el valor del medio no se lee solo. Para créditos de carbono o reportes formales se requiere muestreo de suelo y una metodología certificada.':
+    'Estimativa orientativa. Cada taxa viaja com a sua fonte e a sua faixa publicada, e nenhuma fonte é argentina: em agrofloresta a faixa abrange um fator 20, então o valor do meio não se lê sozinho. Para créditos de carbono ou relatórios formais é necessária amostragem de solo e uma metodologia certificada.',
+
+  // ─── Los cortafuegos ───────────────────────────────────────────────────────
+  'Fajas cortafuego sobre las líneas de cresta (divisorias): cortan la ladera arriba, son de fácil acceso y el fuego pierde impulso al llegar al filo.':
+    'Faixas corta-fogo sobre as linhas de crista (divisores de águas): cortam a encosta em cima, são de fácil acesso e o fogo perde impulso ao chegar ao topo.',
+  'Primero calculá la topografía para detectar las líneas de cresta.':
+    'Primeiro calcule a topografia para detectar as linhas de crista.',
+  'Ancho de la faja despejada': 'Largura da faixa limpa',
+  'Según combustible y pendiente: 4–8 m en pastizal, 10–20 m en monte.':
+    'Segundo o combustível e a declividade: 4–8 m em campo nativo, 10–20 m em mata.',
+  'Detectar cortafuegos': 'Detectar aceiros',
+  'fajas': 'faixas',
+  'ha despejadas': 'ha limpos',
+  'Ancho {ancho} m. Orientativo — no reemplaza un plan de manejo del fuego.':
+    'Largura {ancho} m. Orientativo — não substitui um plano de manejo do fogo.',
+
+  // ─── El presupuesto ────────────────────────────────────────────────────────
+  'Traer cantidades del proyecto': 'Trazer as quantidades do projeto',
+  'Fila': 'Linha',
+  'El movimiento de suelo de la represa no entra acá: el volumen de tierra del muro no se puede deducir de la capacidad embalsada. Dimensioná el muro en la pestaña Represa y traé el volumen medido en banco desde ahí.':
+    'O movimento de terra da barragem não entra aqui: o volume de terra do barramento não pode ser deduzido da capacidade represada. Dimensione o barramento na aba Barragem e traga dali o volume medido no corte.',
+  'Traé las cantidades del proyecto (perímetro, cañerías, represa, riego) o agregá filas manualmente. Los precios son editables.':
+    'Traga as quantidades do projeto (perímetro, tubulações, barragem, irrigação) ou adicione linhas à mão. Os preços são editáveis.',
+  'Cant.': 'Quant.',
+  'Total': 'Total',
+  'Retorno estimado': 'Retorno estimado',
+  'Ingreso anual esperado': 'Receita anual esperada',
+  'Costo operativo anual': 'Custo operacional anual',
+  'Recuperación de la inversión': 'Recuperação do investimento',
+  '{payback} años': '{payback} anos',
+  'Cargá un margen anual positivo (ingreso > costo) para calcular el repago.':
+    'Informe uma margem anual positiva (receita > custo) para calcular o retorno.',
+  'Precios orientativos y editables. Las cantidades se toman de lo ya calculado en el proyecto; ajustá valores a tu zona y proveedores.':
+    'Preços orientativos e editáveis. As quantidades vêm do que já foi calculado no projeto; ajuste os valores à sua região e aos seus fornecedores.',
+
+  // ─── El electrificador ─────────────────────────────────────────────────────
+  'El electrificador para esos {alambrado} m': 'O eletrificador para esses {alambrado} m',
+  'Hilos electrificados': 'Fios eletrificados',
+  'Vegetación sobre el alambre': 'Vegetação sobre o arame',
+  'Animal a contener': 'Animal a conter',
+  'Equipo': 'Aparelho',
+  'joules de SALIDA, no almacenados': 'joules de SAÍDA, não armazenados',
+  'Varilla de tierra': 'Haste de aterramento',
+  '{varillas} varillas de {largo_varilla} m, cada {separacion} m':
+    '{varillas} hastes de {largo_varilla} m, a cada {separacion} m',
+  'A medir en la punta': 'A medir na ponta',
+  'con voltímetro, no con la cuenta': 'com voltímetro, não com a conta',
+  '*Las dos fuentes publicadas no coinciden, y las dos tienen razón.* Por recorrido de cerco —hilos unidos en las puntas, que trabajan en paralelo— dan *{cota_cerco_j} J*; por alambre energizado y fuga de vegetación dan *{cota_alambre_j} J*. La primera mira la resistencia del conductor, la segunda la fuga: con el alambre limpio manda una y con pasto encima manda la otra. {explicacion} Se recomienda la mayor.':
+    '*As duas fontes publicadas não coincidem, e as duas têm razão.* Por percurso de cerca —fios unidos nas pontas, que trabalham em paralelo— dão *{cota_cerco_j} J*; por arame energizado e fuga da vegetação dão *{cota_alambre_j} J*. A primeira olha a resistência do condutor, a segunda a fuga: com o arame limpo manda uma e com capim em cima manda a outra. {explicacion} Recomenda-se a maior.',
+  '*El alambre pesa más que el equipo en una tirada larga.*':
+    '*O arame pesa mais que o aparelho em um trecho longo.*',
+  'Este alambre tiene la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.':
+    'Este arame tem a resistência do calibre 12,5 que a fonte recomenda para cerca permanente.',
+  'Este alambre tiene {veces} veces la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.':
+    'Este arame tem {veces} vezes a resistência do calibre 12,5 que a fonte recomenda para cerca permanente.',
+  'Con {metros} m de alambre energizado, el circuito queda en *{ohm} Ω*.':
+    'Com {metros} m de arame energizado, o circuito fica em *{ohm} Ω*.',
+  '*El ensayo de la tierra*, que es la única verificación publicada que existe y la que casi nadie hace: {ensayo}':
+    '*O teste do aterramento*, que é a única verificação publicada que existe e a que quase ninguém faz: {ensayo}',
+  'Voltaje en la punta, salida mínima bajo carga y mínimo de varillas: {fuente_nrcs_382}. Resistencia por calibre, regla de varilla por joule y ensayo de la tierra: {fuente_kurtz_frey}. Las dos lecturas sobre los hilos: {fuente_booher} y {fuente_ontario}. El equipo tiene que entregar al menos {salida_min_bajo_carga_v} V con el alambrado cargado, y los aisladores aguantar 10.000 V.':
+    'Tensão na ponta, saída mínima sob carga e mínimo de hastes: {fuente_nrcs_382}. Resistência por calibre, regra de haste por joule e teste do aterramento: {fuente_kurtz_frey}. As duas leituras sobre os fios: {fuente_booher} e {fuente_ontario}. O aparelho tem que entregar pelo menos {salida_min_bajo_carga_v} V com a cerca carregada, e os isoladores aguentar 10.000 V.',
+
+  // ─── El entorno y el contexto actual ───────────────────────────────────────
+  'Marcá al menos 3 mojones.': 'Marque ao menos 3 marcos.',
+  'No se pudo obtener el contexto.': 'Não foi possível obter o contexto.',
+  'Marcá los mojones del predio para consultar su entorno.':
+    'Marque os marcos da propriedade para consultar o seu entorno.',
+  'Consultando datos abiertos…': 'Consultando dados abertos…',
+  'Volver a consultar': 'Consultar de novo',
+  'Consultar el entorno del predio': 'Consultar o entorno da propriedade',
+  'en {radio} km': 'em {radio} km',
+  '*{amenazadas}* registros de especies con algún grado de amenaza (IUCN) en la zona. Verificá presencia de especies protegidas antes de intervenir.':
+    '*{amenazadas}* registros de espécies com algum grau de ameaça (IUCN) na região. Verifique a presença de espécies protegidas antes de intervir.',
+  'Estado de conservación (IUCN)': 'Estado de conservação (IUCN)',
+  'Especies más observadas': 'Espécies mais observadas',
+  'Entorno (OpenStreetMap)': 'Entorno (OpenStreetMap)',
+  'Poblados': 'Povoados',
+  'Áreas protegidas': 'Áreas protegidas',
+  'Cursos de agua': 'Cursos de água',
+  'Cuerpos de agua': 'Corpos de água',
+  'Contexto actual — qué hay alrededor': 'Contexto atual — o que há em volta',
+  'No se pudo consultar el servicio de mapas en este momento. No es que no haya nada: es que no se pudo preguntar. Volvé a intentar en un rato.':
+    'Não foi possível consultar o serviço de mapas neste momento. Não é que não haja nada: é que não foi possível perguntar. Tente de novo daqui a pouco.',
+  'No hay actividad industrial, agroindustria ni infraestructura de paso *mapeada* en {radio} km a la redonda, ni cultivos declarados en {radio_cultivo} km. OpenStreetMap se releva a mano y su cobertura es despareja: en buena parte del continente la minería chica y los pozos todavía no están cargados, y casi ningún campo dice qué se siembra en él. Que no aparezca no quiere decir que no exista.':
+    'Não há atividade industrial, agroindústria nem infraestrutura de passagem *mapeada* em {radio} km ao redor, nem cultivos declarados em {radio_cultivo} km. O OpenStreetMap é levantado à mão e a sua cobertura é desigual: em boa parte do continente a mineração pequena e os poços ainda não estão carregados, e quase nenhuma área diz o que se planta nela. Que não apareça não quer dizer que não exista.',
+  'Hay más de los que entran en una consulta: las cantidades son un piso, no un total.':
+    'Há mais do que cabe em uma consulta: as quantidades são um piso, não um total.',
+  'OpenStreetMap (ODbL), radio de {radio} km. La distancia es al borde del rasgo mapeado y el rumbo, hacia su centro; en ductos y líneas, al punto más cercano de la traza. La infraestructura —ductos, líneas y estaciones transformadoras— se busca en {radio_infraestructura} km, porque no contamina sino que restringe, y una restricción lejos no restringe. Los cultivos se buscan en {radio_cultivo} km y sólo aparecen los campos que declaran qué se siembra, que son pocos. Es un radio de vecindad, no un modelo de deriva de agroquímicos. Se nombra la actividad, no a quien la realiza.':
+    'OpenStreetMap (ODbL), raio de {radio} km. A distância é até a borda do elemento mapeado e o rumo, até o seu centro; em dutos e linhas, até o ponto mais próximo do traçado. A infraestrutura —dutos, linhas e subestações— é buscada em {radio_infraestructura} km, porque não contamina e sim restringe, e uma restrição longe não restringe. Os cultivos são buscados em {radio_cultivo} km e só aparecem as áreas que declaram o que se planta, que são poucas. É um raio de vizinhança, não um modelo de deriva de agrotóxicos. Nomeia-se a atividade, não quem a realiza.',
+
+  // ─── La escala de permanencia ──────────────────────────────────────────────
+  'Escala de permanencia': 'Escala de permanência',
+  'Los 8 factores de Yeomans para diseñar el predio, de lo más permanente a lo más cambiable. Marcá lo que ya analizaste o decidiste y anotá la decisión. Se guarda con el proyecto.':
+    'Os 8 fatores de Yeomans para projetar a propriedade, do mais permanente ao mais mutável. Marque o que você já analisou ou decidiu e anote a decisão. Fica salvo com o projeto.',
+  'Nota / decisión…': 'Nota / decisão…',
+  '{longitud} · ↑{sube} ↓{baja} m · {pendiente}% medio':
+    '{longitud} · ↑{sube} ↓{baja} m · {pendiente}% médio',
+  'Cerrar perfil': 'Fechar o perfil',
+  '{pend}% local': '{pend}% local',
+
+  // ─── El riego ──────────────────────────────────────────────────────────────
+  'Riego por sector (ETc → caudal)': 'Irrigação por setor (ETc → vazão)',
+  'Cargá el *clima* para tomar la evapotranspiración (ETo) y la lluvia mensual. El riego se calcula sobre esos datos.':
+    'Carregue o *clima* para tomar a evapotranspiração (ETo) e a chuva mensal. A irrigação é calculada sobre esses dados.',
+  'Zona de riego': 'Zona de irrigação',
+  'Manual (ingresar ha)': 'Manual (informar ha)',
+  'Sector (ha)': 'Setor (ha)',
+  'Sector (ha) · de la zona': 'Setor (ha) · da zona',
+  'Horas de riego/día': 'Horas de rega/dia',
+  'Agua útil del suelo: {agua} mm/m (de Suelo → agua útil 0–100 cm).':
+    'Água disponível do solo: {agua} mm/m (de Solo → água disponível 0–100 cm).',
+  'Agua útil asumida {agua} mm/m. Cargá Suelo para afinar el turno de riego.':
+    'Água disponível assumida {agua} mm/m. Carregue Solo para afinar o turno de rega.',
+  'Pico ({mes})': 'Pico ({mes})',
+  'necesidad neta de riego': 'necessidade líquida de irrigação',
+  'nodo de consumo (red B1)': 'nó de consumo (rede B1)',
+  'Caudal en {horas} h': 'Vazão em {horas} h',
+  'si regás por turnos': 'se você regar por turnos',
+  '{neto} mm/año netos': '{neto} mm/ano líquidos',
+  'Turno de riego (mes pico)': 'Turno de rega (mês de pico)',
+  'Cada': 'A cada',
+  'Lámina neta': 'Lâmina líquida',
+  'Lámina bruta': 'Lâmina bruta',
+  'La lámina neta = agua útil de la zona radicular × agotamiento permitido ({agotamiento} %). El intervalo se ajusta al consumo del mes de mayor demanda.':
+    'A lâmina líquida = água disponível da zona das raízes × esgotamento permitido ({agotamiento} %). O intervalo se ajusta ao consumo do mês de maior demanda.',
+  'Emisores': 'Emissores',
+  '{caudal} L/h cada uno': '{caudal} L/h cada um',
+  'Caudal sistema': 'Vazão do sistema',
+  'Riego/día pico': 'Rega/dia no pico',
+  '{horas} h por turno': '{horas} h por turno',
+  'Necesidad de riego por mes': 'Necessidade de irrigação por mês',
+  'FAO-56 · ETc = ETo·Kc, precipitación efectiva USDA-SCS, lámina por agua útil (Saxton-Rawls). El caudal continuo puede cargarse como consumo en la Red de agua para dimensionar la cañería.':
+    'FAO-56 · ETc = ETo·Kc, precipitação efetiva USDA-SCS, lâmina por água disponível (Saxton-Rawls). A vazão contínua pode ser carregada como consumo na Rede de água para dimensionar a tubulação.',
+
+  // ─── El emplazamiento y los sectores ───────────────────────────────────────
+  'El relieve es muy plano o uniforme: sin sitios claros.':
+    'O relevo é muito plano ou uniforme: sem locais claros.',
+  'Análisis de sectores': 'Análise de setores',
+  'Emplazamiento de vivienda': 'Localização da moradia',
+  'La casa es la zona 0 del diseño. Sugerimos los mejores sitios por pendiente suave, orientación al sol, fuera de drenajes y posición media-alta.':
+    'A casa é a zona 0 do projeto. Sugerimos os melhores locais por declividade suave, orientação ao sol, fora das linhas de drenagem e posição média-alta.',
+  'Sugerir zona de vivienda': 'Sugerir zona de moradia',
+  '🏠 Vivienda {n}': '🏠 Moradia {n}',
+  'pend. {pendiente}% · {motivos}': 'decl. {pendiente}% · {motivos}',
+  'Colocadas en el plano ✓': 'Colocadas na planta ✓',
+  'Colocar {viviendas} en el plano': 'Colocar {viviendas} na planta',
+  '{icono} Dibujando: {label}': '{icono} Desenhando: {label}',
+  'Restaurar color por defecto': 'Restaurar a cor padrão',
+  'Hacé clic en el mapa para delimitar el sector.': 'Clique no mapa para delimitar o setor.',
+  '({vertices}/3 mínimo)': '({vertices}/3 mínimo)',
+  '{vertices} vértices — listo': '{vertices} vértices — pronto',
+  'Guardar sector ({vertices} vért.)': 'Salvar setor ({vertices} vért.)',
+  'Marcar sector en mapa': 'Marcar setor no mapa',
+  'Sectores detectados automáticamente ({n})': 'Setores detectados automaticamente ({n})',
+  'Aplicar todos al plano': 'Aplicar todos à planta',
+  'Aplicado al plano ✓': 'Aplicado à planta ✓',
+  '+ Aplicar al plano': '+ Aplicar à planta',
+  'Sectores marcados': 'Setores marcados',
+  '{vertices} vértices': '{vertices} vértices',
+  'Color personalizado': 'Cor personalizada',
+  'restaurar': 'restaurar',
+  'Usá el botón de arriba para marcar sectores en el mapa.':
+    'Use o botão acima para marcar setores no mapa.',
+
+  // ─── La silvopastura ───────────────────────────────────────────────────────
+  'Hileras de árboles a nivel sobre las curvas, con pasto entre ellas: sombra para el ganado, forraje, cortina interna y retención de agua y suelo sin perder superficie de pastoreo.':
+    'Fileiras de árvores em nível sobre as curvas, com pasto entre elas: sombra para o gado, forragem, quebra-vento interno e retenção de água e solo sem perder área de pastoreio.',
+  'Primero calculá la topografía para trazar las hileras sobre las curvas de nivel.':
+    'Primeiro calcule a topografia para traçar as fileiras sobre as curvas de nível.',
+  'Separación entre hileras (vertical)': 'Espaçamento entre fileiras (vertical)',
+  'Desnivel entre una hilera y la siguiente ladera abajo.':
+    'Desnível entre uma fileira e a seguinte encosta abaixo.',
+  'Distancia entre árboles': 'Distância entre árvores',
+  'Espaciamiento de plantación dentro de cada hilera.':
+    'Espaçamento de plantio dentro de cada fileira.',
+  'Generar hileras': 'Gerar fileiras',
+  'hileras': 'fileiras',
+  'árboles': 'árvores',
+  'Hileras cada {desnivel} m de desnivel · árboles cada {espaciamiento} m. Orientativo — no elige especie ni valida densidad.':
+    'Fileiras a cada {desnivel} m de desnível · árvores a cada {espaciamiento} m. Orientativo — não escolhe espécie nem valida densidade.',
+
+  // ─── Los sitios de represa ─────────────────────────────────────────────────
+  'No se encontraron sitios claros dentro del terreno. Probá con la cuenca a mano.':
+    'Não foram encontrados locais claros dentro do terreno. Tente com a bacia à mão.',
+  'Hubo un error al buscar sitios. Reintentá.': 'Houve um erro ao buscar locais. Tente de novo.',
+  'Buscando sitios…': 'Buscando locais…',
+  'Sugerir mejores sitios de represa': 'Sugerir os melhores locais de barragem',
+  'Rankeados por eficiencia (agua embalsable ÷ muro): prioriza los cuellos de botella entre laderas, donde poco muro embalsa mucho.':
+    'Ordenados por eficiência (água represável ÷ barramento): prioriza os gargalos entre encostas, onde pouco barramento represa muito.',
+  'agua/muro': 'água/barramento',
+  'Muro': 'Barramento',
+  'Ancho muro': 'Largura do barramento',
+  'Altura': 'Altura',
+  'Sitio puesto en el mapa': 'Local posto no mapa',
+  'Poner el sitio en el mapa': 'Pôr o local no mapa',
+  'Las cifras salen del relieve global (~30 m) con la altura de muro mejor rankeada: sirven para ordenar los sitios entre sí, no como proyecto. El pin marca dónde iría el muro; el espejo lo dibujás vos en «Cálculo de embalse», sobre las curvas de nivel finas.':
+    'Os números saem do relevo global (~30 m) com a altura de barramento mais bem ranqueada: servem para ordenar os locais entre si, não como projeto. O pino marca onde iria o barramento; o espelho é você quem desenha em «Cálculo de reservatório», sobre as curvas de nível finas.',
+
+  // ─── El sol y las sombras ──────────────────────────────────────────────────
+  'Sol y sombras': 'Sol e sombras',
+  'Calculá primero la *topografía* (grilla de elevación densa) para proyectar las sombras del terreno.':
+    'Calcule primeiro a *topografia* (grade de elevação densa) para projetar as sombras do terreno.',
+  'Sombras activas — ocultar': 'Sombras ativas — ocultar',
+  'Mostrar mapa de sombras': 'Mostrar o mapa de sombras',
+  'Altura del sol': 'Altura do sol',
+  'sobre el horizonte': 'sobre o horizonte',
+  'dirección del sol': 'direção do sol',
+  'El sol está bajo el horizonte a esta hora — todo el predio queda en penumbra.':
+    'O sol está abaixo do horizonte a esta hora — toda a propriedade fica na penumbra.',
+  'Fecha (día del año)': 'Data (dia do ano)',
+  'día {doy}': 'dia {doy}',
+  'Hora solar': 'Hora solar',
+  'Pausar': 'Pausar',
+  'Ver pasar el día': 'Ver o dia passar',
+  'Horas de sol del día': 'Horas de sol do dia',
+  'mín': 'mín',
+  'prom': 'média',
+  'Luz astronómica del día: {horas} h ({salida}–{puesta}).':
+    'Luz astronômica do dia: {horas} h ({salida}–{puesta}).',
+  'Incluye la sombra de los objetos.': 'Inclui a sombra dos objetos.',
+  'Ocultar mapa de horas de sol': 'Ocultar o mapa de horas de sol',
+  'Calcular horas de sol': 'Calcular horas de sol',
+  'Objetos que dan sombra': 'Objetos que fazem sombra',
+  'Hacé clic en el mapa para plantar el árbol.': 'Clique no mapa para plantar a árvore.',
+  'Levantar un polígono del plano como volumen:': 'Levantar um polígono da planta como volume:',
+  'Dibujá una zona o un polígono (la casa, el galpón, una tapia) y vas a poder levantarlo acá con su altura.':
+    'Desenhe uma zona ou um polígono (a casa, o galpão, um muro) e você vai poder levantá-lo aqui com a sua altura.',
+  'Sombras del terreno por ray-march sobre el MDE ({relieve}). Las sombras de árboles y construcciones se proyectan geométricamente (mucho más finas que la celda del MDE) y suponen suelo plano bajo el objeto. Hora solar, sin nubes. Orientativo para ubicar cultivos, invernaderos, viviendas y paneles.':
+    'Sombras do terreno por ray-march sobre o MDT ({relieve}). As sombras de árvores e construções são projetadas geometricamente (muito mais finas que a célula do MDT) e supõem solo plano sob o objeto. Hora solar, sem nuvens. Orientativo para localizar cultivos, estufas, moradias e painéis.',
+
+  // ─── La topografia ─────────────────────────────────────────────────────────
+  'No se pudo consultar el relieve. Revisá la conexión y probá de nuevo.':
+    'Não foi possível consultar o relevo. Verifique a conexão e tente de novo.',
+  'Agregá mojones para consultar la elevación y pendiente del terreno.':
+    'Adicione marcos para consultar a elevação e a declividade do terreno.',
+  '{resolucion} · enciende relieve + curvas': '{resolucion} · liga relevo + curvas',
+  'Mejor modelo disponible del lugar · enciende relieve + curvas':
+    'Melhor modelo disponível do lugar · liga relevo + curvas',
+  'Analizando…': 'Analisando…',
+  'Analizar relieve': 'Analisar o relevo',
+  'Elevación mín.': 'Elevação mín.',
+  'Elevación máx.': 'Elevação máx.',
+  'max − min': 'máx − mín',
+  'de la muestra': 'da amostra',
+  'Pendiente y escurrimiento': 'Declividade e escoamento',
+  'Dirección escurrimiento': 'Direção do escoamento',
+  'agua fluye hacia {rumbo}': 'a água flui para {rumbo}',
+  'Punto más alto: *{alto}* ({cota_alto} m) → más bajo: *{bajo}* ({cota_bajo} m)':
+    'Ponto mais alto: *{alto}* ({cota_alto} m) → mais baixo: *{bajo}* ({cota_bajo} m)',
+  'Resolución {resolucion}. Puede diferir de la topografía actual. No apto para diseño de obras sin relevamiento GPS profesional.':
+    'Resolução {resolucion}. Pode diferir da topografia atual. Não é apto para projeto de obras sem levantamento GPS profissional.',
+  'Medido sobre *{celdas}* celdas del relieve que caen adentro del perímetro. Es el mismo relieve que dibuja las curvas de nivel, así que el máximo de acá y el rótulo de la curva más alta coinciden.':
+    'Medido sobre *{celdas}* células do relevo que caem dentro do perímetro. É o mesmo relevo que desenha as curvas de nível, então o máximo daqui e o rótulo da curva mais alta coincidem.',
+  '*Es una muestra* de *{puntos}* puntos —los mojones, el centro y una grilla interior—, no el relieve completo: un pico o una vaguada entre dos puntos no aparece, y la pendiente general sale de los dos extremos de esa muestra. Calculá el relieve para que estos números salgan de todas las celdas.':
+    '*É uma amostra* de *{puntos}* pontos —os marcos, o centro e uma grade interna—, não o relevo completo: um pico ou um talvegue entre dois pontos não aparece, e a declividade geral sai dos dois extremos dessa amostra. Calcule o relevo para que estes números saiam de todas as células.',
+  'Perfil de elevación (mojones)': 'Perfil de elevação (marcos)',
+  'min {cota} m': 'mín {cota} m',
+  'max {cota} m': 'máx {cota} m',
+
+  // ─── El vaso real de la represa ────────────────────────────────────────────
+  'El vaso que encuentra el terreno': 'O vaso que o terreno encontra',
+  '({veces}× el dibujado)': '({veces}× o desenhado)',
+  'Vaso real · agua': 'Vaso real · água',
+  'Polígono · agua': 'Polígono · água',
+  'Vaso real · espejo': 'Vaso real · espelho',
+  'Polígono · espejo': 'Polígono · espelho',
+  'Cota de derrame': 'Cota de vertimento',
+  'Límite del relieve disponible': 'Limite do relevo disponível',
+  'Por encima de esa cota el agua se va por la silla de montar más baja del contorno y el embalse no existe. Ahí va el vertedero: el punto está marcado en el mapa.':
+    'Acima dessa cota a água sai pela sela mais baixa do contorno e o reservatório não existe. Ali vai o vertedouro: o ponto está marcado no mapa.',
+  'Al nivel actual quedan {margen} m de margen.': 'No nível atual restam {margen} m de margem.',
+  'El vaso llega al límite de la ventana de relieve antes de encontrar por dónde derramar, así que esa cota es lo que el modelo alcanza a ver y no la cota de derrame del terreno.':
+    'O vaso chega ao limite da janela de relevo antes de encontrar por onde verter, então essa cota é o que o modelo consegue ver e não a cota de vertimento do terreno.',
+  'El nivel de agua que estás mirando está por encima de ese tope: el agua se iría antes de llegar ahí. El volumen del vaso real que figura arriba es el de un embalse que no se puede llenar tanto.':
+    'O nível de água que você está olhando está acima desse teto: a água sairia antes de chegar ali. O volume do vaso real que aparece acima é o de um reservatório que não pode encher tanto.',
+  'Prof. contra el muro': 'Prof. contra o barramento',
+  'Prof. máxima del vaso': 'Prof. máxima do vaso',
+  'No son el mismo número y el que decide la altura del muro es el primero. En un cuello de botella con hoya, el punto más hondo del vaso está lejos del muro; el muro sólo tiene que llegar al pelo de agua que toca su cara interna. El dimensionamiento de abajo todavía usa la profundidad máxima, que lo engorda.':
+    'Não são o mesmo número, e o que decide a altura do barramento é o primeiro. Em um gargalo com uma cova no fundo, o ponto mais fundo do vaso está longe do barramento; o barramento só precisa chegar ao nível de água que toca a sua face interna. O dimensionamento abaixo ainda usa a profundidade máxima, que o engorda.',
+  'El vaso real se inunda desde el muro con el método Priority-Flood (Barnes, Lehman y Mulla, 2014: *Computers & Geosciences* 62: 117–127) sobre {celdas} celdas de {paso} m. El polígono dibujado no define el volumen: define de qué lado del muro está el agua. *Los dos números se muestran juntos a propósito*, hasta validar el nuevo con predios medidos; el que sigue alimentando el movimiento de tierra y la simulación anual es el del polígono.':
+    'O vaso real é inundado a partir do barramento com o método Priority-Flood (Barnes, Lehman e Mulla, 2014: *Computers & Geosciences* 62: 117–127) sobre {celdas} células de {paso} m. O polígono desenhado não define o volume: define de que lado do barramento está a água. *Os dois números aparecem juntos de propósito*, até validar o novo com propriedades medidas; o que continua alimentando o movimento de terra e a simulação anual é o do polígono.',
+
+  // ─── El vertedero ──────────────────────────────────────────────────────────
+  'Punta A': 'Ponta A',
+  'Punta B': 'Ponta B',
+  'empatan': 'empatam',
+  'ninguna': 'nenhuma',
+  'De qué lado va el vertedero': 'De que lado vai o vertedouro',
+  'Los dos criterios son los de la fuente y en ese orden: primero la *pendiente*, porque es la que decide si el vertido encárcava, y después el *recorrido hasta el cauce*, que es costo. El recorrido se mide siguiendo el agua sobre el relieve desde cada punta hasta el curso que la represa interrumpe, y el camino del lado elegido se dibuja en el mapa: lo que hay que mirar es si el agua va para donde dice.':
+    'Os dois critérios são os da fonte e nessa ordem: primeiro a *declividade*, porque é a que decide se o vertimento abre voçoroca, e depois o *percurso até o curso de água*, que é custo. O percurso é medido seguindo a água sobre o relevo desde cada ponta até o curso que a barragem interrompe, e o caminho do lado escolhido é desenhado no mapa: o que é preciso olhar é se a água vai para onde diz.',
+  'Lo que se mide es la pendiente del *terreno alrededor* de cada punta, no la del canal: con celdas de relieve de decenas de metros un canal de vertedero no existe en el modelo. Sirve para comparar las dos puntas entre sí, que es la pregunta de este paso; el vertedero se dimensiona aparte y el ancho se releva a campo. Fuentes: {fuentes}.':
+    'O que se mede é a declividade do *terreno ao redor* de cada ponta, não a do canal: com células de relevo de dezenas de metros um canal de vertedouro não existe no modelo. Serve para comparar as duas pontas entre si, que é a pergunta deste passo; o vertedouro é dimensionado à parte e a largura se levanta em campo. Fontes: {fuentes}.',
+
+  // ─── La zonificacion ───────────────────────────────────────────────────────
+  'Zonificación del predio': 'Zoneamento da propriedade',
+  'Dibujando: {label}': 'Desenhando: {label}',
+  'Hacé clic en el mapa para agregar vértices.': 'Clique no mapa para adicionar vértices.',
+  '{vertices} vértices — listo para guardar': '{vertices} vértices — pronto para salvar',
+  'Guardar zona ({vertices} vért.)': 'Salvar zona ({vertices} vért.)',
+  'Nueva zona': 'Nova zona',
+  'Aún no hay zonas. Creá la primera usando el botón de arriba.':
+    'Ainda não há zonas. Crie a primeira usando o botão acima.',
+  'Usos del suelo · {area} ha en total': 'Usos do solo · {area} ha no total',
+  'Uso': 'Uso',
+  '{area} ha · {vertices} vértices': '{area} ha · {vertices} vértices',
+  'Observaciones, plan de uso...': 'Observações, plano de uso...',
+
+  // ─── Lo que contestan las rutas ────────────────────────────────────────────
+  'Necesitás iniciar sesión.': 'Você precisa entrar na sua conta.',
+  'Esta función está incluida en el plan {plan}.': 'Esta função está incluída no plano {plan}.',
+  'Demasiadas solicitudes. Probá de nuevo en un momento.':
+    'Solicitações demais. Tente de novo em um momento.',
+  'Tu sesión venció. Volvé a ingresar.': 'A sua sessão venceu. Entre novamente.',
+  'Los asientos los incluye el plan Estudio.': 'Os assentos estão incluídos no plano Estudio.',
+  'Solicitud inválida.': 'Solicitação inválida.',
+  'Escribí un mail válido, con arroba y dominio.':
+    'Escreva um e-mail válido, com arroba e domínio.',
+  'Falta el asiento.': 'Falta o assento.',
+  'El asistente todavía no está disponible.': 'O assistente ainda não está disponível.',
+  'Esperá unos segundos antes de la próxima pregunta.':
+    'Espere alguns segundos antes da próxima pergunta.',
+  'JSON inválido.': 'JSON inválido.',
+  'Escribí una pregunta.': 'Escreva uma pergunta.',
+  'La pregunta no puede pasar de {tope} caracteres.':
+    'A pergunta não pode passar de {tope} caracteres.',
+  'Falta el análisis del proyecto.': 'Falta a análise do projeto.',
+  'No se pudo responder ahora. Probá de nuevo; si sigue pasando, avisanos con el código {codigo}.':
+    'Não foi possível responder agora. Tente de novo; se continuar acontecendo, avise a gente com o código {codigo}.',
+  'El asistente no devolvió una respuesta.': 'O assistente não devolveu uma resposta.',
+  'Faltan lat/lng.': 'Faltam lat/lng.',
+  'Coordenadas fuera de rango.': 'Coordenadas fora da faixa.',
+  'Iniciá sesión.': 'Entre na sua conta.',
+  'Demasiados intentos. Esperá un momento y probá de nuevo.':
+    'Tentativas demais. Espere um momento e tente de novo.',
+  'Ingresá un código.': 'Informe um código.',
+  'No pudimos validar el código.': 'Não conseguimos validar o código.',
+  'Falta arranque, el día de rebrote en formato MM-DD.':
+    'Falta arranque, o dia de rebrota no formato MM-DD.',
+  'El 29 de febrero no existe en tres de cada cuatro años: elegí otro día de arranque.':
+    'O 29 de fevereiro não existe em três de cada quatro anos: escolha outro dia de início.',
+  'Falta dias, el largo de la temporada, entre 1 y 365.':
+    'Falta dias, a duração da temporada, entre 1 e 365.',
+  'Falta aw: el agua útil de las tres capas de 30 cm en mm, separadas por coma.':
+    'Falta aw: a água disponível das três camadas de 30 cm em mm, separadas por vírgula.',
+  'cn tiene que estar entre 0 y 100 sin incluirlos: en 0 la retención es infinita y en 100 escurre toda la lluvia.':
+    'cn tem que estar entre 0 e 100 sem incluí-los: em 0 a retenção é infinita e em 100 escoa toda a chuva.',
+  'lat/lng no son números.': 'lat/lng não são números.',
+  'Open-Meteo no disponible, reintentá en unos segundos.':
+    'Open-Meteo não disponível, tente de novo em alguns segundos.',
+  'Open-Meteo respondió con error {codigo}.': 'Open-Meteo respondeu com erro {codigo}.',
+  'Respuesta inválida de Open-Meteo.': 'Resposta inválida de Open-Meteo.',
+  'Open-Meteo no devolvió serie para este punto.': 'Open-Meteo não devolveu série para este ponto.',
+  'La serie de este punto trae {dias} días incompletos y la cadena es continua, así que un hueco se arrastra a las temporadas siguientes. No se puede calcular el índice acá.':
+    'A série deste ponto traz {dias} dias incompletos e a cadeia é contínua, então uma lacuna se arrasta para as temporadas seguintes. Não é possível calcular o índice aqui.',
+  'La ventana de temporada pedida no es válida.': 'A janela de temporada pedida não é válida.',
+  'El balance no corrió con estas entradas: revisá el agua útil y la ventana.':
+    'O balanço não rodou com estas entradas: confira a água disponível e a janela.',
+  'Open-Meteo no devolvió serie diaria para este punto.':
+    'Open-Meteo não devolveu série diária para este ponto.',
+  'Serie insuficiente para calcular extremos.': 'Série insuficiente para calcular extremos.',
+  'Faltan desde/hasta, en formato YYYY-MM-DD.': 'Faltam desde/hasta, no formato YYYY-MM-DD.',
+  'Las fechas van en formato YYYY-MM-DD.': 'As datas vão no formato YYYY-MM-DD.',
+  'Alguna de las dos fechas no existe.': 'Alguma das duas datas não existe.',
+  'La fecha de inicio tiene que ser anterior o igual a la de fin.':
+    'A data de início tem que ser anterior ou igual à de fim.',
+  'La ventana pedida son {dias} días y el tope es {tope}. Se pide una temporada de crecimiento y su calentamiento, no la serie entera.':
+    'A janela pedida tem {dias} dias e o limite é {tope}. Pede-se uma temporada de crescimento e o seu aquecimento, não a série inteira.',
+  'El archivo de ERA5 arranca el {dia}.': 'O arquivo de ERA5 começa em {dia}.',
+  'Open-Meteo no devolvió serie para esta ventana.':
+    'Open-Meteo não devolveu série para esta janela.',
+  'Daymet no disponible.': 'Daymet não disponível.',
+  'Daymet respondió {codigo}.': 'Daymet respondeu {codigo}.',
+  'Daymet cambió el formato de la tabla.': 'Daymet mudou o formato da tabela.',
+  'NASA POWER no disponible, reintentá en unos segundos.':
+    'NASA POWER não disponível, tente de novo em alguns segundos.',
+  'NASA POWER respondió con error {codigo}.': 'NASA POWER respondeu com erro {codigo}.',
+  'Se necesitan al menos 3 mojones.': 'São necessários ao menos 3 marcos.',
+  'Planetary Computer respondió {codigo}.': 'Planetary Computer respondeu {codigo}.',
+  'No se pudo consultar la cobertura (Planetary Computer no disponible).':
+    'Não foi possível consultar a cobertura (Planetary Computer não disponível).',
+  'Sin datos de cobertura para esta ubicación.': 'Sem dados de cobertura para esta localização.',
+  'No se pudo calcular la cobertura ({codigo}).':
+    'Não foi possível calcular a cobertura ({codigo}).',
+  'El cálculo de cobertura tardó demasiado, reintentá.':
+    'O cálculo de cobertura demorou demais, tente de novo.',
+  'Respuesta de cobertura sin datos.': 'Resposta de cobertura sem dados.',
+  'Ese idioma no está disponible.': 'Esse idioma não está disponível.',
+  'No pudimos guardar el idioma. Probá nuevamente.':
+    'Não conseguimos salvar o idioma. Tente novamente.',
+  'Ingresá un nombre de entre 2 y 120 caracteres.': 'Informe um nome de 2 a 120 caracteres.',
+  'No pudimos guardar el nombre. Probá nuevamente.':
+    'Não conseguimos salvar o nome. Tente novamente.',
+  'Faltan los puntos.': 'Faltam os pontos.',
+  'Un pedido no puede pasar de 500 puntos.': 'Um pedido não pode passar de 500 pontos.',
+  'No se pudo obtener el contexto (servicios no disponibles).':
+    'Não foi possível obter o contexto (serviços não disponíveis).',
+  'Demasiadas búsquedas seguidas. Esperá unos segundos.':
+    'Buscas demais em seguida. Espere alguns segundos.',
+  'Servicio de búsqueda no disponible.': 'Serviço de busca não disponível.',
+  'No se pudo buscar la localidad.': 'Não foi possível buscar a localidade.',
+  'Macrostrat respondió {codigo}.': 'Macrostrat respondeu {codigo}.',
+  'No se pudo consultar la geología (Macrostrat no disponible).':
+    'Não foi possível consultar a geologia (Macrostrat não disponível).',
+  'Ningún mapa geológico cubre ese punto.': 'Nenhum mapa geológico cobre esse ponto.',
+  'CHIRPS sólo cubre entre {tope}°S y {tope}°N.': 'CHIRPS só cobre entre {tope}°S e {tope}°N.',
+  'ClimateSERV no responde.': 'ClimateSERV não responde.',
+  'ClimateSERV rechazó el pedido.': 'ClimateSERV recusou o pedido.',
+  'CHIRPS no tiene datos para este punto.': 'CHIRPS não tem dados para este ponto.',
+  'Falta la superficie en hectáreas.': 'Falta a área em hectares.',
+  'La superficie tiene que estar entre {min} y {max} ha. Abajo del piso el resultado es ruido; arriba del techo un punto solo ya no describe al predio.':
+    'A área tem que estar entre {min} e {max} ha. Abaixo do piso o resultado é ruído; acima do teto um só ponto já não descreve a propriedade.',
+  'El servidor de clima (NASA POWER) no respondió. Reintentá en unos segundos.':
+    'O servidor de clima (NASA POWER) não respondeu. Tente de novo em alguns segundos.',
+  'El servidor de clima respondió {codigo}. Reintentá en unos segundos.':
+    'O servidor de clima respondeu {codigo}. Tente de novo em alguns segundos.',
+  'El servidor de clima devolvió una respuesta que no se pudo leer.':
+    'O servidor de clima devolveu uma resposta que não foi possível ler.',
+  'El servidor de clima no devolvió los parámetros esperados.':
+    'O servidor de clima não devolveu os parâmetros esperados.',
+  'No se pudo calcular el prediagnóstico con esos datos.':
+    'Não foi possível calcular o pré-diagnóstico com esses dados.',
+  'Esta ecorregión todavía no tiene ficha propia en el catálogo, así que lo que se muestra es el bioma global, que es más grueso.':
+    'Esta ecorregião ainda não tem ficha própria no catálogo, então o que aparece é o bioma global, que é mais grosseiro.',
+  'No se pudo determinar la ecorregión: {detalle}':
+    'Não foi possível determinar a ecorregião: {detalle}',
+  'El pronóstico todavía no está disponible.': 'A previsão ainda não está disponível.',
+  'lat/lng fuera de rango.': 'lat/lng fora da faixa.',
+  'Falta el proyecto.': 'Falta o projeto.',
+  'No se encontró el proyecto.': 'O projeto não foi encontrado.',
+  'La medición satelital todavía no está disponible.':
+    'A medição por satélite ainda não está disponível.',
+  'SoilGrids rechazó la consulta ({codigo}).': 'SoilGrids recusou a consulta ({codigo}).',
+  'No se pudo leer SoilGrids (ISRIC) ni desde los rásters ni desde la API de consulta. El dato del punto existe: volvé a tocar «Analizar suelo» en un minuto. Cuando entre queda guardado 30 días y no se vuelve a pedir.':
+    'Não foi possível ler o SoilGrids (ISRIC) nem pelos rasters nem pela API de consulta. O dado do ponto existe: toque de novo em «Analisar o solo» em um minuto. Quando entrar, fica guardado 30 dias e não é pedido de novo.',
+  'Soil Data Access no disponible.': 'Soil Data Access não disponível.',
+  'Soil Data Access respondió {codigo}.': 'Soil Data Access respondeu {codigo}.',
+  'Wayback respondió {codigo}.': 'Wayback respondeu {codigo}.',
+  'No se pudo cargar el índice histórico (Wayback no disponible).':
+    'Não foi possível carregar o índice histórico (Wayback não disponível).',
+
+  // ─── Cuando algo falla ─────────────────────────────────────────────────────
+  'No hubo respuesta. Revisá la conexión y probá de nuevo.':
+    'Não houve resposta. Verifique a conexão e tente de novo.',
+  'La consulta tardó demasiado. Probá de nuevo en unos segundos.':
+    'A consulta demorou demais. Tente de novo em alguns segundos.',
+  'El servicio de relieve no contestó. Probá de nuevo en unos minutos.':
+    'O serviço de relevo não respondeu. Tente de novo em alguns minutos.',
+  'Pasaron 30 segundos sin respuesta. Intentá de nuevo.':
+    'Passaram 30 segundos sem resposta. Tente de novo.',
+  'Sin datos de elevación válidos.': 'Sem dados de elevação válidos.',
+  'El servidor de clima (NASA POWER) tardó demasiado. Reintentá en unos segundos.':
+    'O servidor de clima (NASA POWER) demorou demais. Tente de novo em alguns segundos.',
+  'El servicio de cobertura respondió {codigo}.': 'O serviço de cobertura respondeu {codigo}.',
+  'No se obtuvieron píxeles de cobertura para el predio.':
+    'Não foram obtidos pixels de cobertura para a propriedade.',
+  'Marcá al menos 3 mojones para ubicar el predio.':
+    'Marque ao menos 3 marcos para localizar a propriedade.',
+  'El servicio de contexto respondió {codigo}.': 'O serviço de contexto respondeu {codigo}.',
+  'El servicio de suelo no respondió ({codigo}). Probá de nuevo en un minuto.':
+    'O serviço de solo não respondeu ({codigo}). Tente de novo em um minuto.',
+  'El servicio histórico respondió {codigo}.': 'O serviço histórico respondeu {codigo}.',
+  'El GeoTIFF no dice en qué proyección está. Reproyectalo a WGS84 o UTM WGS84.':
+    'O GeoTIFF não diz em que projeção está. Reprojete para WGS84 ou UTM WGS84.',
+  'Proyección no soportada (EPSG {epsg}). Reproyectá el GeoTIFF a WGS84 o UTM WGS84.':
+    'Projeção não suportada (EPSG {epsg}). Reprojete o GeoTIFF para WGS84 ou UTM WGS84.',
+  'El GeoTIFF no tiene bandas.': 'O GeoTIFF não tem bandas.',
+  'El archivo tiene {bandas} bandas: parece una imagen, no un modelo de elevación. Para calcarlo de fondo usá «Pegar plano».':
+    'O arquivo tem {bandas} bandas: parece uma imagem, não um modelo de elevação. Para decalcá-lo de fundo use «Colar planta».',
+  'El GeoTIFF no tiene cotas válidas.': 'O GeoTIFF não tem cotas válidas.',
+  'No se pudo leer el archivo KMZ.': 'Não foi possível ler o arquivo KMZ.',
+  'El KMZ no contiene un archivo .kml.': 'O KMZ não contém um arquivo .kml.',
+  'Archivo .kml vacío.': 'Arquivo .kml vazio.',
+  'El CSV no tiene datos.': 'O CSV não tem dados.',
+  'El CSV necesita columnas «lat» y «lng» (o latitude/longitude). Columnas encontradas: {columnas}.':
+    'O CSV precisa das colunas «lat» e «lng» (ou latitude/longitude). Colunas encontradas: {columnas}.',
+  'No se encontraron coordenadas válidas en el CSV.':
+    'Não foram encontradas coordenadas válidas no CSV.',
+  'No se encontraron coordenadas en el archivo.': 'Não foram encontradas coordenadas no arquivo.',
+  'No hay sesión activa.': 'Não há sessão ativa.',
+  'Tu plan incluye 1 proyecto activo. Eliminá alguno o pasá a un plan superior para crear más.':
+    'O seu plano inclui 1 projeto ativo. Exclua algum ou passe para um plano superior para criar mais.',
+  'Tu plan incluye {tope} proyectos activos. Eliminá alguno o pasá a un plan superior para crear más.':
+    'O seu plano inclui {tope} projetos ativos. Exclua algum ou passe para um plano superior para criar mais.',
+  'Se necesitan al menos 2 puntos.': 'São necessários ao menos 2 pontos.',
+  'No se pudo construir la línea.': 'Não foi possível construir a linha.',
+  'No se pudieron generar puntos de muestra.': 'Não foi possível gerar pontos de amostra.',
+  'Polígono inválido.': 'Polígono inválido.',
+  'Ninguna celda del grid cayó dentro del polígono.':
+    'Nenhuma célula da grade caiu dentro do polígono.',
+  'No recibimos la URL de pago.': 'Não recebemos a URL de pagamento.',
+  'Iniciá sesión para dar de baja la suscripción.':
+    'Entre na sua conta para cancelar a assinatura.',
+  'El servicio de pronóstico no respondió, probá de nuevo en un rato.':
+    'O serviço de previsão não respondeu, tente de novo daqui a pouco.',
+  'El servicio de pronóstico respondió con error {codigo}.':
+    'O serviço de previsão respondeu com erro {codigo}.',
+  'Respuesta inválida del servicio de pronóstico.': 'Resposta inválida do serviço de previsão.',
+  'El servicio no devolvió pronóstico para este punto.':
+    'O serviço não devolveu previsão para este ponto.',
+  'El proyecto todavía no tiene un predio dibujado.':
+    'O projeto ainda não tem uma propriedade desenhada.',
+  'El predio del proyecto no cierra un polígono.':
+    'A propriedade do projeto não fecha um polígono.',
+  'La medición satelital no está configurada todavía.':
+    'A medição por satélite ainda não está configurada.',
+  'El servicio satelital no respondió, probá de nuevo en un rato.':
+    'O serviço de satélite não respondeu, tente de novo daqui a pouco.',
+  'La medición satelital rechazó las credenciales.':
+    'A medição por satélite recusou as credenciais.',
+  'Se agotó la cuota mensual de mediciones satelitales.':
+    'Esgotou-se a cota mensal de medições por satélite.',
+  'El servicio satelital respondió con error {codigo}.':
+    'O serviço de satélite respondeu com erro {codigo}.',
+  'Respuesta inválida del servicio satelital.': 'Resposta inválida do serviço de satélite.',
+  'RESOLVE respondió {codigo}.': 'RESOLVE respondeu {codigo}.',
+  'No se pudo consultar la ecorregión (RESOLVE no disponible).':
+    'Não foi possível consultar a ecorregião (RESOLVE não disponível).',
+  'RESOLVE contestó con un error: {mensaje}.': 'RESOLVE respondeu com um erro: {mensaje}.',
+  'Sin ecorregión terrestre en ese punto.': 'Sem ecorregião terrestre nesse ponto.',
+  'Ese mail ya tiene un asiento. Revisá la lista de abajo.':
+    'Esse e-mail já tem um assento. Confira a lista abaixo.',
+  'Ese mail no parece válido. Revisalo y probá de nuevo.':
+    'Esse e-mail não parece válido. Confira e tente de novo.',
+  'Tu cuenta ya es una de las {cuentas}; los asientos son para las otras {asientos}.':
+    'A sua conta já é uma das {cuentas}; os assentos são para as outras {asientos}.',
+  'Estudio incluye {cuentas} cuentas (la tuya y {asientos} asientos). Revocá uno para invitar a otra persona.':
+    'Estudio inclui {cuentas} contas (a sua e {asientos} assentos). Revogue um para convidar outra pessoa.',
+  'No se pudo revocar.': 'Não foi possível revogar.',
+  'Ese asiento no está vigente.': 'Esse assento não está vigente.',
+  'Esta forma se coloca con un solo clic.': 'Esta forma se coloca com um só clique.',
+  '{forma} necesita {minimo} puntos: todavía no marcaste ninguno.':
+    '{forma} precisa de {minimo} pontos: você ainda não marcou nenhum.',
+  '{forma} necesita {minimo} puntos: marcaste 1.':
+    '{forma} precisa de {minimo} pontos: você marcou 1.',
+  '{forma} necesita {minimo} puntos: marcaste {puestos}.':
+    '{forma} precisa de {minimo} pontos: você marcou {puestos}.',
+  'Una línea': 'Uma linha',
+  'Una curva': 'Uma curva',
+  'Un polígono': 'Um polígono',
+  'Un círculo': 'Um círculo',
+  'Una cota': 'Uma cota',
+  'Una flecha': 'Uma seta',
+  'No pudimos verificar tu sesión. Probá recargar la página; si sigue pasando, avisanos con el código {codigo}.':
+    'Não conseguimos verificar a sua sessão. Tente recarregar a página; se continuar acontecendo, avise a gente com o código {codigo}.',
+  'La muestra gratis de topografía llega hasta {tope} ha y este predio tiene {predio} ha. Sin tope de tamaño está en el plan {plan}.':
+    'A amostra grátis de topografia vai até {tope} ha e esta propriedade tem {predio} ha. Sem limite de tamanho está no plano {plan}.',
+  'Unidad sin nombre en el mapa': 'Unidade sem nome no mapa',
+  'Mapa no identificado': 'Mapa não identificado',
+  'Sin cita en la fuente': 'Sem citação na fonte',
+  'Mercado Pago no pudo iniciar este pago. No se cobró nada y tu plan sigue como estaba. Probá con PayPal o escribinos.':
+    'O Mercado Pago não conseguiu iniciar este pagamento. Nada foi cobrado e o seu plano continua como estava. Tente com PayPal ou escreva para nós.',
+  'PayPal no pudo iniciar este pago. No se cobró nada y tu plan sigue como estaba. Probá con Mercado Pago o escribinos.':
+    'O PayPal não conseguiu iniciar este pagamento. Nada foi cobrado e o seu plano continua como estava. Tente com Mercado Pago ou escreva para nós.',
+
+  // ─── Lo que el prediagnostico no sabe ──────────────────────────────────────
+  'Es un rango porque el coeficiente de escurrimiento lo decide el suelo, y este prediagnóstico no lo mide: entre un suelo arenoso y uno arcilloso hay un factor {factor}, sobre pastura en estado regular. En suelos que se agrietan —vertisoles— hasta el extremo bajo puede quedar alto: con escurrimiento medido durante años en Patancheru, un vertisol escurrió entre el 7 y el 11 % de la lluvia donde esta tabla da 32 %. Para dimensionar un tanque o una represa hace falta el análisis de suelo del predio.':
+    'É uma faixa porque o coeficiente de escoamento é decidido pelo solo, e este pré-diagnóstico não o mede: entre um solo arenoso e um argiloso há um fator {factor}, sobre pastagem em estado regular. Em solos que racham —vertissolos— até o extremo baixo pode ficar alto: com escoamento medido durante anos em Patancheru, um vertissolo escoou entre 7 e 11 % da chuva onde esta tabela dá 32 %. Para dimensionar uma cisterna ou uma barragem é necessária a análise de solo da propriedade.',
+  'La lluvia y la temperatura salen de una grilla de unos 50 km, así que en montaña o cerca de la costa pueden diferir bastante de las del predio. Adentro de acequia se calibran con el dato de una estación cercana.':
+    'A chuva e a temperatura saem de uma grade de uns 50 km, então em montanha ou perto da costa podem diferir bastante das da propriedade. Dentro de acequia são calibradas com o dado de uma estação próxima.',
+  'El déficit se calculó suponiendo una capacidad de agua útil de {awc} mm, que es un valor medio: el suelo real del predio puede guardar la mitad o el doble, y eso mueve el déficit.':
+    'O déficit foi calculado supondo uma capacidade de água disponível de {awc} mm, que é um valor médio: o solo real da propriedade pode guardar a metade ou o dobro, e isso move o déficit.',
+  'Es el prediagnóstico de un punto, no el análisis del predio: todavía no hay cuenca de aporte, ni pendiente, ni líneas clave, ni sitios de represa.':
+    'É o pré-diagnóstico de um ponto, não a análise da propriedade: ainda não há bacia de contribuição, nem declividade, nem linhas-chave, nem locais de barragem.',
+  'NASA POWER — climatología 1981-2023, grilla de ~50 km, consultada por punto':
+    'NASA POWER — climatologia 1981-2023, grade de ~50 km, consultada por ponto',
+  'Coeficiente de escorrentía anual orientativo por grupo hidrológico y cobertura (tabla de lib/cuenca.ts; es una fracción media del año y no el CN de una tormenta, y en suelos que se agrietan se sabe alta)':
+    'Coeficiente de escoamento anual orientativo por grupo hidrológico e cobertura (tabela de lib/cuenca.ts; é uma fração média do ano e não o CN de uma tempestade, e em solos que racham se sabe alta)',
+
+  // ─── Los modulos que el asistente dice que leyo ────────────────────────────
+  'clima': 'clima',
+  'relieve': 'relevo',
+  'suelo': 'solo',
+  'captación': 'captação',
+  'represa': 'barragem',
+  'riego': 'irrigação',
+  'cobertura': 'cobertura',
+  'carbono': 'carbono',
+  'entorno': 'entorno',
+  'red de servicios': 'rede de serviços',
+  'camellones': 'camalhões',
+  'zonificación': 'zoneamento',
+
+  // ─── El motor del electrificador ───────────────────────────────────────────
+  'Los {hilos} hilos no están unidos en las puntas, así que no trabajan en paralelo: unirlos divide la resistencia por {hilos} y no cuesta nada.':
+    'Os {hilos} fios não estão unidos nas pontas, então não trabalham em paralelo: uni-los divide a resistência por {hilos} e não custa nada.',
+  '{veces} veces la resistencia del calibre 12,5 en una tirada de {km} km: la fuente dice textualmente que no hay que depender del polihilo en tiradas largas.':
+    '{veces} vezes a resistência do calibre 12,5 em um trecho de {km} km: a fonte diz textualmente que não se deve depender do fio eletroplástico em trechos longos.',
+  'Manda la fuga: con {hilos} hilos el alambre energizado son {millas} millas, y para la carga elegida —«{banda}»— la fuente da un joule por milla.':
+    'Manda a fuga: com {hilos} fios o arame energizado são {millas} milhas, e para a carga escolhida —«{banda}»— a fonte dá um joule por milha.',
+  'Manda la fuga: con {hilos} hilos el alambre energizado son {millas} millas, y para la carga elegida —«{banda}»— la fuente da un joule cada {por_joule} millas.':
+    'Manda a fuga: com {hilos} fios o arame energizado são {millas} milhas, e para a carga escolhida —«{banda}»— a fonte dá um joule a cada {por_joule} milhas.',
+  'Manda el recorrido: con el alambre limpio los hilos unidos no suman carga, así que gobierna la regla de un joule por milla de cerco.':
+    'Manda o percurso: com o arame limpo os fios unidos não somam carga, então vale a regra de um joule por milha de cerca.',
+  'No mezclar metales en el sistema de tierra: el par galvanizado-cobre se come las conexiones por electrólisis. La fuente pide el mismo metal en todo el circuito.':
+    'Não misturar metais no sistema de aterramento: o par galvanizado-cobre corrói as conexões por eletrólise. A fonte pede o mesmo metal em todo o circuito.',
+  'El equipo de {joules} J pide {metros} m de varilla por la regla de 3 pies por joule, bastante más que el mínimo de tres varillas.':
+    'O aparelho de {joules} J pede {metros} m de haste pela regra de 3 pés por joule, bem mais que o mínimo de três hastes.',
+  'A 90 m del equipo, poner el alambre a tierra hasta que baje a 2.000 V o menos y medir la última varilla: tendría que dar 0 y se tolera hasta {tolerancia} V. Si da más, se agregan varillas.':
+    'A 90 m do aparelho, pôr o arame em contato com a terra até que baixe a 2.000 V ou menos e medir a última haste: deveria dar 0 e se tolera até {tolerancia} V. Se der mais, acrescentam-se hastes.',
+  'El alambrado es corto: cualquier equipo del mercado alcanza en energía, así que lo que decide es la puesta a tierra.':
+    'A cerca é curta: qualquer aparelho do mercado basta em energia, então o que decide é o aterramento.',
+  'Con varios hilos y vegetación encima, la fuente menciona que algunos productores desconectan los hilos de abajo en la temporada de más pasto en vez de comprar más equipo.':
+    'Com vários fios e vegetação em cima, a fonte menciona que alguns produtores desconectam os fios de baixo na temporada de mais capim em vez de comprar mais aparelho.',
+  'Los joules son una estimación: nadie publica la fuga de un aislador ni de un metro de pasto mojado. Lo que está publicado es cuánto voltaje tiene que haber en la punta —{animal}: {volts} V— y eso se mide, no se calcula.':
+    'Os joules são uma estimativa: ninguém publica a fuga de um isolador nem de um metro de capim molhado. O que está publicado é quanta tensão tem que haver na ponta —{animal}: {volts} V— e isso se mede, não se calcula.',
+  'Vacunos': 'Bovinos',
+  'Ovinos y caprinos de pelo': 'Ovinos e caprinos de pelo',
+  'Equinos, porcinos y caprinos de carne': 'Equinos, suínos e caprinos de corte',
+  'Acero alta resistencia, calibre 8': 'Aço de alta resistência, calibre 8',
+  'El de menor resistencia de la tabla. Se usa en tiradas largas o como conductor de bajada.':
+    'O de menor resistência da tabela. Usa-se em trechos longos ou como condutor de descida.',
+  'Acero alta resistencia, calibre 10': 'Aço de alta resistência, calibre 10',
+  'Acero alta resistencia, calibre 12,5': 'Aço de alta resistência, calibre 12,5',
+  'El que la fuente recomienda para alambrado permanente y semipermanente, con galvanizado tipo III. Es la referencia contra la que se comparan los demás.':
+    'O que a fonte recomenda para cerca permanente e semipermanente, com galvanização tipo III. É a referência contra a qual se comparam os demais.',
+  'Acero alta resistencia, calibre 14': 'Aço de alta resistência, calibre 14',
+  'Más fino que lo recomendado: en tiradas largas puede obligar a un equipo más grande.':
+    'Mais fino que o recomendado: em trechos longos pode obrigar a um aparelho maior.',
+  'Acero alta resistencia, calibre 16': 'Aço de alta resistência, calibre 16',
+  '2,4 veces más resistente que el de 12,5. La fuente lo nombra justamente para mostrar lo que se paga por ahorrar en el alambre.':
+    '2,4 vezes mais resistente que o de 12,5. A fonte o cita justamente para mostrar o que se paga por economizar no arame.',
+  'Polihilo de 6 conductores': 'Fio eletroplástico de 6 condutores',
+  'Alambrado temporario. Sirve para dividir una parcela, no para una tirada larga.':
+    'Cerca temporária. Serve para dividir uma parcela, não para um trecho longo.',
+  'Polihilo de 3 conductores': 'Fio eletroplástico de 3 condutores',
+  'El más resistivo de todos: casi 300 veces el de 12,5. Para tramos cortos y nada más.':
+    'O mais resistivo de todos: quase 300 vezes o de 12,5. Para trechos curtos e nada mais.',
+  'Alambre limpio, sin pasto tocando': 'Arame limpo, sem capim encostando',
+  'Algo de pasto en la base': 'Algum capim na base',
+  'Pasto y ramas sobre el alambre': 'Capim e galhos sobre o arame',
+
+  // ─── Las practicas de carbono ──────────────────────────────────────────────
+  'Pastoreo regenerativo (AMP)': 'Pastoreio regenerativo (AMP)',
+  'Johnson et al. (2022), PeerJ — ranchos AMP del sudeste de EE. UU., 17,6 años de adopción':
+    'Johnson et al. (2022), PeerJ — ranchos AMP do sudeste dos EUA, 17,6 anos de adoção',
+  'Cobertura permanente del suelo': 'Cobertura permanente do solo',
+  'Poeplau & Don (2015), metaanálisis de 33 estudios, 0,32 ± 0,08 tC/ha/año a 22 cm':
+    'Poeplau & Don (2015), metanálise de 33 estudos, 0,32 ± 0,08 tC/ha/ano a 22 cm',
+  'Agroforestería / silvopastoril': 'Agrofloresta / silvipastoril',
+  'Revisión de 27 estudios de suelo, 1,4 tC/ha/año; el rango publicado va de 0,23 a 4,38':
+    'Revisão de 27 estudos de solo, 1,4 tC/ha/ano; a faixa publicada vai de 0,23 a 4,38',
+  'Compost / enmiendas orgánicas': 'Composto / adubos orgânicos',
+  'Silver et al. (2018), pastizales de California: 2,1 ± 1,0 tC/ha por aplicación':
+    'Silver et al. (2018), campos da Califórnia: 2,1 ± 1,0 tC/ha por aplicação',
+  'Siembra directa / sin laboreo': 'Plantio direto / sem preparo do solo',
+  'Luo, Wang & Sun (2010), 69 experimentos pareados con muestreo a más de 40 cm: redistribuye el carbono en el perfil, no lo agrega':
+    'Luo, Wang & Sun (2010), 69 experimentos pareados com amostragem a mais de 40 cm: redistribui o carbono no perfil, não o acrescenta',
+
+  // ─── El contexto actual, rasgo por rasgo ───────────────────────────────────
+  '1 tramo mapeado': '1 trecho mapeado',
+  '{n} tramos mapeados': '{n} trechos mapeados',
+  '1 parcela mapeada': '1 parcela mapeada',
+  '{n} parcelas mapeadas': '{n} parcelas mapeadas',
+  '{n} en el radio': '{n} no raio',
+  'cruza el predio o pasa al lado': 'cruza a propriedade ou passa ao lado',
+  'dentro del predio o lindando': 'dentro da propriedade ou na divisa',
+  'a {km} km al {rumbo}': 'a {km} km a {rumbo}',
+  'áridos': 'agregados',
+  'carbón': 'carvão',
+  'arcilla': 'argila',
+  'oro': 'ouro',
+  'arena': 'areia',
+  'hierro': 'ferro',
+  'ripio': 'cascalho',
+  'turba': 'turfa',
+  'caliza': 'calcário',
+  'petróleo': 'petróleo',
+  'piedra': 'pedra',
+  'sal': 'sal',
+  'cobre': 'cobre',
+  'litio': 'lítio',
+  'plata': 'prata',
+  'mármol': 'mármore',
+  'granito': 'granito',
+  'piedra de corte': 'pedra de cantaria',
+  'solar': 'solar',
+  'hidroeléctrica': 'hidrelétrica',
+  'eólica': 'eólica',
+  'a gas': 'a gás',
+  'a biomasa': 'a biomassa',
+  'a carbón': 'a carvão',
+  'a fuel oil': 'a óleo combustível',
+  'de baterías': 'de baterias',
+  'por quema de residuos': 'por queima de resíduos',
+  'a biogás': 'a biogás',
+  'a gasoil': 'a diesel',
+  'geotérmica': 'geotérmica',
+  'nuclear': 'nuclear',
+  'Estación transformadora de alta tensión': 'Subestação de alta tensão',
+  'Subestación de tracción ferroviaria': 'Subestação de tração ferroviária',
+  'Estación convertidora (corriente continua)': 'Estação conversora (corrente contínua)',
+  'gas': 'gás',
+  'gas natural': 'gás natural',
+  'hidrocarburos': 'hidrocarbonetos',
+  'líquidos de gas natural': 'líquidos de gás natural',
+  'GLP': 'GLP',
+  'GNL': 'GNL',
+  'combustible': 'combustível',
+  'agua': 'água',
+  'agua caliente': 'água quente',
+  'agua de lluvia': 'água de chuva',
+  'cloacal': 'esgoto',
+  'efluentes': 'efluentes',
+  'desagüe': 'drenagem',
+  'calor': 'calor',
+  'vapor': 'vapor',
+  'salmuera': 'salmoura',
+  'pulpa mineral (mineroducto)': 'polpa mineral (mineroduto)',
+  'productos químicos': 'produtos químicos',
+  'amoníaco': 'amônia',
+  'hidrógeno': 'hidrogênio',
+  'etileno': 'etileno',
+  'propileno': 'propileno',
+  'arroz': 'arroz',
+  'cereal': 'cereal',
+  'trigo': 'trigo',
+  'cebada': 'cevada',
+  'avena': 'aveia',
+  'centeno': 'centeio',
+  'maíz': 'milho',
+  'soja': 'soja',
+  'girasol': 'girassol',
+  'colza': 'canola',
+  'algodón': 'algodão',
+  'caña de azúcar': 'cana-de-açúcar',
+  'remolacha azucarera': 'beterraba açucareira',
+  'remolacha': 'beterraba',
+  'papa': 'batata',
+  'mandioca': 'mandioca',
+  'sorgo': 'sorgo',
+  'pastura': 'pastagem',
+  'forraje': 'forragem',
+  'alfalfa': 'alfafa',
+  'hortalizas': 'hortaliças',
+  'huerta': 'horta',
+  'espárrago': 'aspargo',
+  'frutilla': 'morango',
+  'arándanos': 'mirtilo',
+  'uva': 'uva',
+  'olivo': 'oliveira',
+  'café': 'café',
+  'té': 'chá',
+  'cacao': 'cacau',
+  'tabaco': 'tabaco',
+  'lúpulo': 'lúpulo',
+  'lavanda': 'lavanda',
+  'flores': 'flores',
+  'banana': 'banana',
+  'coco': 'coco',
+  'dátil': 'tâmara',
+  'palma': 'palma',
+  'palma aceitera': 'dendê',
+  'caucho': 'borracha',
+  'agave': 'agave',
+  'propano': 'propano',
+  'purines': 'dejetos líquidos',
+  'estiércol': 'esterco',
+  'líquido cloacal': 'esgoto',
+  'ensilaje': 'silagem',
+  'grano': 'grão',
+  'cosecha': 'colheita',
+  'alimento balanceado': 'ração',
+  'vino': 'vinho',
+  'cerveza': 'cerveja',
+  'agua potable': 'água potável',
+  'Cantera a cielo abierto': 'Pedreira a céu aberto',
+  'Relleno sanitario o basural': 'Aterro sanitário ou lixão',
+  'Invernaderos': 'Estufas',
+  'Cría de animales a corral': 'Criação de animais em confinamento',
+  'Vivero': 'Viveiro',
+  'Viñedo': 'Vinhedo',
+  'Plantación frutal': 'Pomar',
+  'Campo de cultivo': 'Área de cultivo',
+  'Mina': 'Mina',
+  'Aserradero': 'Serraria',
+  'Frigorífico o matadero': 'Frigorífico ou matadouro',
+  'Molino': 'Moinho',
+  'Planta agroindustrial': 'Planta agroindustrial',
+  'Depósito de chatarra': 'Depósito de sucata',
+  'Ladrillería': 'Olaria',
+  'Pozo de mina': 'Poço de mina',
+  'Socavón de mina': 'Galeria de mina',
+  'Dique de colas (residuo minero)': 'Barragem de rejeitos (resíduo de mineração)',
+  'Pozo de petróleo o gas': 'Poço de petróleo ou gás',
+  'Antorcha de quema de gas': 'Flare de queima de gás',
+  'Gasómetro': 'Gasômetro',
+  'Planta de tratamiento de efluentes': 'Estação de tratamento de efluentes',
+  'Planta industrial': 'Planta industrial',
+  'Chimenea industrial': 'Chaminé industrial',
+  'Silo': 'Silo',
+  'Silo bunker (forraje)': 'Silo trincheira (forragem)',
+  'Tanque de almacenamiento': 'Tanque de armazenamento',
+  'Ducto': 'Duto',
+  'Central eléctrica': 'Usina elétrica',
+  'Línea de alta tensión': 'Linha de alta tensão',
+
+  // ─── Las categorias de conservacion ────────────────────────────────────────
+  'En peligro crítico': 'Criticamente em perigo',
+  'En peligro': 'Em perigo',
+  'Vulnerable': 'Vulnerável',
+  'Casi amenazada': 'Quase ameaçada',
+  'Preocupación menor': 'Pouco preocupante',
+  'Datos insuficientes': 'Dados insuficientes',
+  'Animalia': 'Animalia',
+  'Fungi': 'Fungi',
+  'Plantae': 'Plantae',
+  'GBIF (biodiversidad) · OpenStreetMap/Nominatim + Overpass (ubicación, entorno y contexto actual) — datos abiertos, orientativos':
+    'GBIF (biodiversidade) · OpenStreetMap/Nominatim + Overpass (localização, entorno e contexto atual) — dados abertos, orientativos',
+
+  // ─── Las fechas clave del sol ──────────────────────────────────────────────
+  '21 dic (verano)': '21 dez (verão)',
+  '21 mar (otoño)': '21 mar (outono)',
+  '21 jun (invierno)': '21 jun (inverno)',
+  '23 sep (primavera)': '23 set (primavera)',
+  '21 dic (invierno)': '21 dez (inverno)',
+  '21 mar (primavera)': '21 mar (primavera)',
+  '21 jun (verano)': '21 jun (verão)',
+  '23 sep (otoño)': '23 set (outono)',
+  '21 dic': '21 dez',
+  '21 mar': '21 mar',
+  '21 jun': '21 jun',
+  '23 sep': '23 set',
+  'Árbol joven': 'Árvore jovem',
+  'Árbol adulto': 'Árvore adulta',
+  'Algarrobo maduro': 'Algarobeira adulta',
+  'Vivienda': 'Moradia',
+  'Muro / tapia': 'Muro / mureta',
+
+  // ─── Las clases de aptitud ─────────────────────────────────────────────────
+  'A — Huerta intensiva': 'A — Horta intensiva',
+  'B — Frutales': 'B — Frutíferas',
+  'C — Pasturas / silvopastoril': 'C — Pastagens / silvipastoril',
+  'D — Forestal / conservación': 'D — Florestal / conservação',
+  'E — Reserva / sin uso': 'E — Reserva / sem uso',
+  'Zonas planas en la ladera asoleada y con acceso al agua. Aptas para horticultura intensiva, jardines productivos y cultivos de ciclo corto.':
+    'Zonas planas na encosta ensolarada e com acesso à água. Aptas para horticultura intensiva, jardins produtivos e cultivos de ciclo curto.',
+  'Laderas suaves que miran al sol del mediodía. Buenas condiciones de temperatura y drenaje para árboles frutales y viña.':
+    'Encostas suaves voltadas para o sol do meio-dia. Boas condições de temperatura e drenagem para árvores frutíferas e videira.',
+  'Áreas moderadamente planas a inclinadas. Adecuadas para pasturas naturales o implantadas, silvopastoril y cultivos extensivos.':
+    'Áreas moderadamente planas a inclinadas. Adequadas para pastagens naturais ou plantadas, silvipastoril e cultivos extensivos.',
+  'Pendientes pronunciadas y laderas con menos insolación. Conservación de monte nativo, forestación productiva o cortafuegos.':
+    'Declives acentuados e encostas com menos insolação. Conservação de mata nativa, florestamento produtivo ou aceiros.',
+  'Zonas con limitaciones severas: pendiente muy alta, fondos de valle inundables o posición expuesta. Reserva ecológica o sin uso.':
+    'Zonas com limitações severas: declividade muito alta, fundos de vale inundáveis ou posição exposta. Reserva ecológica ou sem uso.',
+
+  // ─── Los ocho factores de la Escala ────────────────────────────────────────
+  '1 · Clima': '1 · Clima',
+  'Lluvias, vientos, heladas, Köppen, asoleamiento.': 'Chuvas, ventos, geadas, Köppen, insolação.',
+  '2 · Geografía': '2 · Geografia',
+  'Relieve, pendientes, orientación, curvas de nivel.':
+    'Relevo, declividades, orientação, curvas de nível.',
+  'Keyline, represas, swales, cosecha y distribución.':
+    'Keyline, barragens, swales, captação e distribuição.',
+  '4 · Accesos': '4 · Acessos',
+  'Caminos principales por lomas y divisorias.':
+    'Caminhos principais por coxilhas e divisores de águas.',
+  '5 · Sistemas': '5 · Sistemas',
+  'Vegetación, cultivos, animales, zonas de uso.': 'Vegetação, cultivos, animais, zonas de uso.',
+  '6 · Estructuras': '6 · Estruturas',
+  'Casa, galpones, infraestructura productiva.': 'Casa, galpões, infraestrutura produtiva.',
+  '7 · Subdivisiones': '7 · Subdivisões',
+  'Potreros, cercos, parcelas de manejo.': 'Piquetes, cercas, parcelas de manejo.',
+  '8 · Suelo': '8 · Solo',
+  'Fertilidad, materia orgánica, manejo regenerativo.':
+    'Fertilidade, matéria orgânica, manejo regenerativo.',
+
+  // ─── El motor del vaso ─────────────────────────────────────────────────────
+  'El muro no cierra el vaso: {seco} de las {celdas} celdas inundadas ({pct} %) caen del lado seco, o sea que el agua le da la vuelta al muro antes de llegar a los {cota} m. El volumen y la cota de derrame de este cálculo no describen un embalse sino hasta dónde se inunda el valle: para embalsar hay que alargar el muro o bajar el pelo de agua.':
+    'O barramento não fecha o vaso: {seco} das {celdas} células inundadas ({pct} %) caem do lado seco, ou seja, a água contorna o barramento antes de chegar aos {cota} m. O volume e a cota de vertimento deste cálculo não descrevem um reservatório e sim até onde o vale se inunda: para represar é preciso alongar o barramento ou baixar o nível de água.',
+  'El vaso llega al límite del modelo de elevación a los {cota} m. El volumen informado es un mínimo, no una estimación: hay que ampliar la ventana de relieve.':
+    'O vaso chega ao limite do modelo de elevação aos {cota} m. O volume informado é um mínimo, não uma estimativa: é preciso ampliar a janela de relevo.',
+  'El vaso entra en {celdas} celdas de {paso} m. Con tan pocas celdas la forma del vaso es la de la grilla y no la del terreno.':
+    'O vaso cabe em {celdas} células de {paso} m. Com tão poucas células a forma do vaso é a da grade e não a do terreno.',
+  'El agua se derrama por la punta del muro, no por una silla de montar del vaso. Eso no se arregla con un vertedero: hay que alargar el muro.':
+    'A água verte pela ponta do barramento, não por uma sela do vaso. Isso não se resolve com um vertedouro: é preciso alongar o barramento.',
+  'No se puede decidir si el agua se iría por la punta del muro: el eje ocupa {eje} celda(s) de {paso} m y la prueba necesita al menos {minimo} para distinguir una punta del medio del muro. Con un paso efectivo de {paso_fuente} m, un cierre de este largo no está representado en el relieve. No es un defecto del muro y no se arregla alargándolo: la verificación necesita relieve de paso fino sobre el cierre o un relevamiento.':
+    'Não dá para decidir se a água sairia pela ponta do barramento: o eixo ocupa {eje} célula(s) de {paso} m e a prova precisa de pelo menos {minimo} para distinguir uma ponta do meio do barramento. Com um passo efetivo de {paso_fuente} m, um fechamento deste comprimento não está representado no relevo. Não é um defeito do barramento e não se resolve alongando-o: a verificação precisa de relevo de passo fino sobre o fechamento ou de um levantamento.',
+  'El eje del muro ocupa {eje} celda(s) de {paso} m: más corto que el paso de la grilla, el cierre no está representado en el relieve.':
+    'O eixo do barramento ocupa {eje} célula(s) de {paso} m: mais curto que o passo da grade, o fechamento não está representado no relevo.',
+  'Los dos lados del muro tienen casi la misma cota: el relieve no alcanza para saber de qué lado queda el agua. Conviene dibujar el espejo para que el cálculo lo deduzca del polígono.':
+    'Os dois lados do barramento têm quase a mesma cota: o relevo não basta para saber de que lado fica a água. Convém desenhar o espelho para que o cálculo o deduza do polígono.',
+  'El terreno baja de los dos lados del eje elegido: ahí no hay vaso que cerrar, el muro está sobre un lomo y no sobre un cierre de valle.':
+    'O terreno desce dos dois lados do eixo escolhido: ali não há vaso para fechar, o barramento está sobre uma crista e não sobre um fechamento de vale.',
+  'El polígono no embalsa nada a este nivel; el vaso real sí.':
+    'O polígono não represa nada neste nível; o vaso real sim.',
+  'El agua llega más allá de lo que dibujaste: el vaso real son {vaso} ha contra las {poligono} del polígono. Es terreno que el muro inunda igual.':
+    'A água chega além do que você desenhou: o vaso real são {vaso} ha contra os {poligono} do polígono. É terreno que o barramento inunda do mesmo jeito.',
+  'Parte de lo que dibujaste no se inunda: el vaso real son {vaso} ha contra las {poligono} del polígono. El agua no llega hasta ahí.':
+    'Parte do que você desenhou não se inunda: o vaso real são {vaso} ha contra os {poligono} do polígono. A água não chega até ali.',
+  'Los dos cálculos coinciden: el polígono que dibujaste sigue bastante bien el borde del agua.':
+    'Os dois cálculos coincidem: o polígono que você desenhou segue bastante bem a borda da água.',
+
+  // ─── El vertedero, lado por lado ───────────────────────────────────────────
+  'No se pudo medir la pendiente del canal de salida sobre el relieve.':
+    'Não foi possível medir a declividade do canal de saída sobre o relevo.',
+  'Sin pendiente medida no hay cuadro que consultar.':
+    'Sem declividade medida não há quadro para consultar.',
+  '{pct} % es más plano que la fila más plana del cuadro 10 de AH-590 ({minimo} %): a esa pendiente el canal no evacúa.':
+    '{pct} % é mais plano que a linha mais plana do quadro 10 do AH-590 ({minimo} %): com essa declividade o canal não evacua.',
+  'El terreno cae {pct} % de este lado, casi nada. No es el mejor candidato por ser el más plano: es uno que no drena. El manual pide {entrada} % hacia el vaso sólo para que el canal de entrada se vacíe, y su cuadro de vertederos naturales no tiene fila por debajo de {minimo} %. Acá el vertedero hay que excavarlo con pendiente de proyecto.':
+    'O terreno cai {pct} % deste lado, quase nada. Não é o melhor candidato por ser o mais plano: é um que não drena. O manual pede {entrada} % para o vaso só para que o canal de entrada se esvazie, e o seu quadro de vertedouros naturais não tem linha abaixo de {minimo} %. Aqui o vertedouro tem que ser escavado com declividade de projeto.',
+  'El terreno cae {pct} % de este lado, dentro de las filas del cuadro 10 de AH-590 ({minimo} a {maximo} %): puede funcionar como vertedero natural, y ahí el manual se ahorra la obra entera del canal —«excavation of the inlet channel or the exit channel, or both, can be omitted where the natural slopes meet the minimum slope requirements»—. La consigna es tocarlo lo menos posible.':
+    'O terreno cai {pct} % deste lado, dentro das linhas do quadro 10 do AH-590 ({minimo} a {maximo} %): pode funcionar como vertedouro natural, e aí o manual poupa a obra inteira do canal —«excavation of the inlet channel or the exit channel, or both, can be omitted where the natural slopes meet the minimum slope requirements»—. A regra é mexer nele o mínimo possível.',
+  'Con {pct} % el canal queda en la banda empinada del cuadro 8 (5 a 10 %), donde la velocidad admisible baja un escalón para toda cobertura y todo suelo.':
+    'Com {pct} % o canal fica na faixa íngreme do quadro 8 (5 a 10 %), onde a velocidade admissível desce um degrau para toda cobertura e todo solo.',
+  'El terreno cae {pct} % de este lado: pasa las filas del cuadro 10, así que el vertedero deja de poder ser natural y hay que excavarlo. Sigue estando en tabla, pero en la banda empinada: la cobertura se elige por la velocidad admisible más baja, y el pie del canal pide protección.':
+    'O terreno cai {pct} % deste lado: passa das linhas do quadro 10, então o vertedouro deixa de poder ser natural e é preciso escavá-lo. Continua na tabela, mas na faixa íngreme: a cobertura é escolhida pela velocidade admissível mais baixa, e o pé do canal pede proteção.',
+  '{pct} % pasa el {maximo} % que cubre el cuadro 8 de AH-590: ahí no hay velocidad admisible publicada para ninguna cobertura.':
+    '{pct} % passa dos {maximo} % que o quadro 8 do AH-590 cobre: ali não há velocidade admissível publicada para nenhuma cobertura.',
+  'El terreno cae {pct} % de este lado, más empinado que la última banda del cuadro 8 ({maximo} %). El manual deja de dar velocidad admisible: un vertedero de tierra con pasto acá se encárcava, y lo que corresponde es revestirlo o buscar el otro estribo. acequia no interpola más allá de la tabla.':
+    'O terreno cai {pct} % deste lado, mais íngreme que a última faixa do quadro 8 ({maximo} %). O manual deixa de dar velocidade admissível: um vertedouro de terra com capim aqui abre voçoroca, e o que corresponde é revesti-lo ou buscar a outra ombreira. acequia não interpola além da tabela.',
+  'Aguas abajo del muro el relieve no dibuja un cauce sobre esta grilla: el recorrido de vuelta no se puede medir y los dos estribos quedan comparados sólo por su pendiente.':
+    'A jusante do barramento o relevo não desenha um curso de água sobre esta grade: o percurso de volta não pode ser medido e as duas ombreiras ficam comparadas só pela sua declividade.',
+  'Desde esta punta del muro no hay celda con dato del lado de aguas abajo: la grilla se corta ahí.':
+    'Desta ponta do barramento não há célula com dado do lado de jusante: a grade se corta ali.',
+  'La pendiente media del recorrido es {media} %, pero tiene un tramo de {tramo} %: la media está en tabla y ese tramo no. Es donde se encárcava.':
+    'A declividade média do percurso é {media} %, mas tem um trecho de {tramo} %: a média está na tabela e esse trecho não. É onde abre voçoroca.',
+  'El agua que saliera por acá se vuelve al embalse en vez de irse: no es una salida.':
+    'A água que saísse por aqui volta para o reservatório em vez de ir embora: não é uma saída.',
+  'El recorrido del vertido pasa pegado al muro. AH-590 lo prohíbe —«the direction of slope of the exit channel must be such that discharge does not flow against any part of the dam»— porque es así como se rompe el talud de aguas abajo. Se arregla con un dique de encauce, no eligiendo este lado.':
+    'O percurso do vertimento passa colado ao barramento. O AH-590 proíbe isso —«the direction of slope of the exit channel must be such that discharge does not flow against any part of the dam»— porque é assim que se rompe o talude de jusante. Resolve-se com um dique de encaminhamento, não escolhendo este lado.',
+  'El terreno ya tiene por dónde derramar: la silla de montar que le pone el techo al vaso. Ese es el vertedero natural que AH-590 prefiere a cualquier canal excavado —«a natural spillway does not require excavation to provide enough capacity to conduct the pond outflow to a safe point of release»—, así que antes de elegir un estribo conviene ir a mirar ese punto.':
+    'O terreno já tem por onde verter: a sela que põe o teto no vaso. Esse é o vertedouro natural que o AH-590 prefere a qualquer canal escavado —«a natural spillway does not require excavation to provide enough capacity to conduct the pond outflow to a safe point of release»—, então antes de escolher uma ombreira convém ir olhar esse ponto.',
+  'Ojo que hoy el vaso derrama por una punta del muro, no por una silla: eso no es un vertedero, es el agua yéndose por el estribo. Se arregla alargando el muro.':
+    'Atenção: hoje o vaso verte por uma ponta do barramento, não por uma sela: isso não é um vertedouro, é a água indo embora pela ombreira. Resolve-se alongando o barramento.',
+  'El cierre entra en {celdas} celda(s) de {paso} m, así que no se puede saber si el agua se iría por una silla del vaso o por la punta del muro: a este paso de relieve las dos cosas caen en la misma celda. La elección del estribo que sigue vale para el recorrido del vertido; la cota de derrame hay que verificarla con relieve fino o en el campo.':
+    'O fechamento cabe em {celdas} célula(s) de {paso} m, então não dá para saber se a água sairia por uma sela do vaso ou pela ponta do barramento: com este passo de relevo as duas coisas caem na mesma célula. A escolha da ombreira que segue vale para o percurso do vertimento; a cota de vertimento tem que ser verificada com relevo fino ou em campo.',
+  'Ninguna de las dos puntas devuelve el agua a un lugar seguro: las dos la llevan contra el muro o de vuelta al embalse. La fuente tiene una salida para eso y es una obra, no una elección: un dique de encauce que lleve el vertido a un punto de descarga seguro aguas abajo.':
+    'Nenhuma das duas pontas devolve a água a um lugar seguro: as duas a levam contra o barramento ou de volta ao reservatório. A fonte tem uma saída para isso e é uma obra, não uma escolha: um dique de encaminhamento que leve o vertimento a um ponto de descarga seguro a jusante.',
+  'Las dos puntas dan parecido: {pendiente} % y {largo} m de vuelta al cauce de un lado, {otra_pendiente} % y {otro_largo} m del otro. En esa franja la grilla no alcanza para distinguirlas, así que la decisión es tuya: elegí por lo que viste en el campo.':
+    'As duas pontas dão parecido: {pendiente} % e {largo} m de volta ao curso de água de um lado, {otra_pendiente} % e {otro_largo} m do outro. Nessa faixa a grade não basta para distingui-las, então a decisão é sua: escolha pelo que você viu em campo.',
+  'Conviene la punta A del muro.': 'Convém a ponta A do barramento.',
+  'Conviene la punta B del muro.': 'Convém a ponta B do barramento.',
+  'El vertido vuelve al cauce en {largo} m, bajando {desnivel} m.':
+    'O vertimento volta ao curso de água em {largo} m, descendo {desnivel} m.',
+  'Pero el agua no llega al cauce: se queda en una hoya a los {largo} m. Eso es un encharcamiento al pie de la represa, y la fuente pide descargar «at a point well downstream».':
+    'Mas a água não chega ao curso de água: fica em uma depressão aos {largo} m. Isso é um encharcamento ao pé da barragem, e a fonte pede descarregar «at a point well downstream».',
+  'El recorrido llega al límite de la grilla a los {largo} m sin encontrar el cauce: más allá el modelo no sabe, así que ese número es un mínimo.':
+    'O percurso chega ao limite da grade aos {largo} m sem encontrar o curso de água: além dali o modelo não sabe, então esse número é um mínimo.',
+  'La otra punta queda descartada.': 'A outra ponta fica descartada.',
+  'Y ojo con la otra punta, porque es la más tendida de las dos —{otra} % contra {esta} %— y aun así no es la que conviene: el criterio de «menor pendiente» tiene piso.':
+    'E atenção à outra ponta, porque é a mais suave das duas —{otra} % contra {esta} %— e mesmo assim não é a que convém: o critério de «menor declividade» tem piso.',
+  'La otra punta queda peor.': 'A outra ponta fica pior.',
+  'La otra punta cae {pendiente} % y vuelve al cauce en {largo} m.':
+    'A outra ponta cai {pendiente} % e volta ao curso de água em {largo} m.',
+
+  // ─── El cierre, lado por lado ──────────────────────────────────────────────
+  'La grilla tiene {celdas} celdas y comparar los {lados} lados pide recorrerla una vez por lado. Se omite la comparación para no colgar la pantalla; el lado se elige a mano.':
+    'A grade tem {celdas} células e comparar os {lados} lados pede percorrê-la uma vez por lado. A comparação é omitida para não travar a tela; o lado se escolhe à mão.',
+  'Cerrando por este lado no se forma vaso: el terreno baja de los dos lados del eje o la arista cae fuera de la grilla.':
+    'Fechando por este lado não se forma vaso: o terreno desce dos dois lados do eixo ou a aresta cai fora da grade.',
+  'El vaso de este lado son {celdas} celdas, menos de {minimo}: a esa escala la forma que se mide es la de la grilla y no la del terreno.':
+    'O vaso deste lado são {celdas} células, menos de {minimo}: nessa escala a forma que se mede é a da grade e não a do terreno.',
+  'Cerrando por acá el muro no embalsa nada: el terreno derrama a una cota que no llega al punto más bajo del eje, así que el agua que hay la sostiene la hoya y se va por otro lado. El muro sobra.':
+    'Fechando por aqui o barramento não represa nada: o terreno verte a uma cota que não chega ao ponto mais baixo do eixo, então a água que há é sustentada pela depressão e sai por outro lado. O barramento sobra.',
+  'La comparación no incluye la carga sobre el vertedero —todavía no se eligió el lado— así que los muros salen con el mínimo de altura y la tierra de todos está subestimada por igual. La relación entre lados se sostiene; los m³ de cada uno, no.':
+    'A comparação não inclui a carga sobre o vertedouro —ainda não se escolheu o lado— então os barramentos saem com o mínimo de altura e a terra de todos está subestimada por igual. A relação entre lados se sustenta; os m³ de cada um, não.',
+  'Algún lado llena su vaso hasta el límite de la grilla en vez de hasta una silla de montar: ahí el volumen informado es un mínimo y la comparación lo favorece sin motivo. Conviene ampliar el área analizada.':
+    'Algum lado enche o seu vaso até o limite da grade em vez de até uma sela: ali o volume informado é um mínimo e a comparação o favorece sem motivo. Convém ampliar a área analisada.',
+  'Ningún lado del polígono forma un vaso que se pueda medir sobre esta grilla.':
+    'Nenhum lado do polígono forma um vaso que se possa medir sobre esta grade.',
+  'Los dos mejores lados dan casi lo mismo, así que elegí vos: el lado {lado} deja {relacion} m³ de agua por cada m³ de tierra movida, {agua} m³ embalsados con {muro} m de muro.':
+    'Os dois melhores lados dão quase o mesmo, então escolha você: o lado {lado} deixa {relacion} m³ de água por cada m³ de terra movida, {agua} m³ represados com {muro} m de barramento.',
+  'Conviene cerrar por el lado {lado}: deja {relacion} m³ de agua por cada m³ de tierra movida, {agua} m³ embalsados con {muro} m de muro.':
+    'Convém fechar pelo lado {lado}: deixa {relacion} m³ de água por cada m³ de terra movida, {agua} m³ represados com {muro} m de barramento.',
+  'Aun así es el mejor de los lados y no un buen cierre: con {relacion} m³ de agua por m³ de tierra se está portando como una presa de ladera, que es la posición de menor eficiencia que describe la fuente. Vale la pena probar otro lugar del predio antes que otro lado de este polígono.':
+    'Mesmo assim é o melhor dos lados e não um bom fechamento: com {relacion} m³ de água por m³ de terra se comporta como uma barragem de encosta, que é a posição de menor eficiência que a fonte descreve. Vale a pena tentar outro lugar da propriedade antes que outro lado deste polígono.',
+  'El muro mide {veces} veces el largo del espejo: es la relación que la fuente manda mirar, y cuanto más chica, más cuello de botella y menos ladera.':
+    'O barramento mede {veces} vezes o comprimento do espelho: é a relação que a fonte manda olhar, e quanto menor, mais gargalo e menos encosta.',
+  'El vaso llega a {prof} m de profundidad natural, menos de los {minimo} m que pide la fuente: a esa profundidad el agua se calienta, pierde calidad y la evaporación se lleva una fracción grande de lo embalsado.':
+    'O vaso chega a {prof} m de profundidade natural, menos que os {minimo} m que a fonte pede: a essa profundidade a água esquenta, perde qualidade e a evaporação leva uma fração grande do que foi represado.',
+  'El vaso llega a {prof} m de profundidad natural, más de los {maximo} m que la fuente toma como límite: un muro así termina en 8 o 9 m y eso ya es proyecto de ingeniero.':
+    'O vaso chega a {prof} m de profundidade natural, mais que os {maximo} m que a fonte toma como limite: um barramento assim termina em 8 ou 9 m e isso já é projeto de engenheiro.',
+  'Para juntar el material de ese muro habría que bajar el fondo del vaso más de lo razonable: la tierra hay que traerla de un préstamo cercano, y entonces el m³ de agua de ese lado cuesta otra cosa.':
+    'Para juntar o material desse barramento seria preciso baixar o fundo do vaso mais do que o razoável: a terra tem que vir de um empréstimo próximo, e então o m³ de água desse lado custa outra coisa.',
+  'Ojo con esto: el lado más bajo es el {lado}, que es el que acequia venía sugiriendo, y no es el que conviene. Cerrando por ahí la relación baja a {relacion} m³ de agua por m³ de tierra. La cota más baja no es un criterio publicado; la relación de almacenamiento sí.':
+    'Atenção a isto: o lado mais baixo é o {lado}, que é o que acequia vinha sugerindo, e não é o que convém. Fechando por ali a relação cai para {relacion} m³ de água por m³ de terra. A cota mais baixa não é um critério publicado; a relação de armazenamento sim.',
+  'Ojo con esto: el lado más bajo es el {lado}, que es el que acequia venía sugiriendo, y no es el que conviene. Cerrando por ahí ese muro no sirve: el motivo está en su fila. La cota más baja no es un criterio publicado; la relación de almacenamiento sí.':
+    'Atenção a isto: o lado mais baixo é o {lado}, que é o que acequia vinha sugerindo, e não é o que convém. Fechando por ali esse barramento não serve: o motivo está na sua linha. A cota mais baixa não é um critério publicado; a relação de armazenamento sim.',
+  'sirve sin excavar': 'serve sem escavar',
+  'hay que excavarlo': 'é preciso escavá-lo',
+  'muy empinado': 'muito íngreme',
+  'no drena': 'não drena',
+  'vuelve al cauce': 'volta ao curso de água',
+  'se encharca antes': 'encharca antes',
+  'sin dato más allá': 'sem dado além',
+
+  // ─── El credito del relieve ────────────────────────────────────────────────
+  'Relieve: Copernicus GLO-30 · © DLR e.V. 2010-2014 y © Airbus DS GmbH 2014-2018 (COPERNICUS · UE · ESA)':
+    'Relevo: Copernicus GLO-30 · © DLR e.V. 2010-2014 e © Airbus DS GmbH 2014-2018 (COPERNICUS · UE · ESA)',
+  'Relieve: SRTM 30 m · NASA / USGS': 'Relevo: SRTM 30 m · NASA / USGS',
+  'Relieve: Terrarium · Mapzen / AWS (SRTM + GMTED)':
+    'Relevo: Terrarium · Mapzen / AWS (SRTM + GMTED)',
+  'Relieve: DEM propio del usuario': 'Relevo: DEM próprio do usuário',
+  'Relieve: USGS 3DEP · U.S. Geological Survey (dominio público)':
+    'Relevo: USGS 3DEP · U.S. Geological Survey (domínio público)',
+  'Relieve: IGN RGE ALTI · © IGN France (Licence Ouverte / Etalab 2.0)':
+    'Relevo: IGN RGE ALTI · © IGN France (Licence Ouverte / Etalab 2.0)',
+  'Relieve: MDT PNOA-LiDAR · © IGN España (CC-BY 4.0, scne.es)':
+    'Relevo: MDT PNOA-LiDAR · © IGN España (CC-BY 4.0, scne.es)',
+  'Relieve: HRDEM · CanElevation / RNCan (Open Government Licence – Canada)':
+    'Relevo: HRDEM · CanElevation / RNCan (Open Government Licence – Canada)',
+  'Relieve: AHN · PDOK / Rijkswaterstaat (Países Bajos, dominio público)':
+    'Relevo: AHN · PDOK / Rijkswaterstaat (Países Baixos, domínio público)',
+  'Relieve: swissALTI3D · © swisstopo (Suiza, datos abiertos)':
+    'Relevo: swissALTI3D · © swisstopo (Suíça, dados abertos)',
+  '~{paso} m/píxel': '~{paso} m/pixel',
+
+  // ─── Las superficies de captacion ──────────────────────────────────────────
+  'Techo metálico / tejas': 'Telhado metálico / telhas',
+  'Zinc, chapa, teja cerámica': 'Zinco, chapa, telha cerâmica',
+  'chapa galvanizada, el material de mayor rendimiento del catálogo; la pérdida es humectación y evaporación del primer milímetro':
+    'chapa galvanizada, o material de maior rendimento do catálogo; a perda é molhamento e evaporação do primeiro milímetro',
+  'Techo paja / orgánico': 'Telhado de palha / orgânico',
+  'Paja, quincho, palma': 'Palha, sapê, palmeira',
+  'rango muy ancho y muy dependiente del espesor, la pendiente y la edad del quincho: acá el default es el que menos hay que creerle':
+    'faixa muito larga e muito dependente da espessura, da inclinação e da idade da palha: aqui o valor padrão é aquele em que menos se deve acreditar',
+  'Pavimento / concreto': 'Pavimento / concreto',
+  'Asfalto, hormigón, ladrillo': 'Asfalto, concreto, tijolo',
+  'hormigón y asfalto en buen estado; el ladrillo con junta abierta baja al piso del rango':
+    'concreto e asfalto em bom estado; o tijolo com junta aberta desce ao piso da faixa',
+  'Camino compactado': 'Caminho compactado',
+  'Tosca, tierra apisonada': 'Cascalho, terra batida',
+  'depende del grado de compactación y de si hay cuneta; un camino recién rastreado escurre la mitad que uno transitado':
+    'depende do grau de compactação e de haver valeta; um caminho recém-patrolado escoa a metade de um já transitado',
+  'Suelo natural / pastizal': 'Solo natural / campo',
+  'Pastura, campo abierto': 'Pastagem, campo aberto',
+  'el rango son los cuatro grupos hidrológicos: 0,08 en suelo arenoso y 0,28 en arcilloso':
+    'a faixa são os quatro grupos hidrológicos: 0,08 em solo arenoso e 0,28 em argiloso',
+  'Suelo con cobertura arbórea': 'Solo com cobertura arbórea',
+  'Monte, bosque, jardín denso': 'Mata, bosque, jardim denso',
+  'el rango son los cuatro grupos hidrológicos: 0,06 en suelo arenoso y 0,21 en arcilloso':
+    'a faixa são os quatro grupos hidrológicos: 0,06 em solo arenoso e 0,21 em argiloso',
+  'Suelo cultivado': 'Solo cultivado',
+  'Huerta, cultivo anual': 'Horta, cultivo anual',
+  'el rango son los cuatro grupos hidrológicos: 0,09 en suelo arenoso y 0,32 en arcilloso':
+    'a faixa são os quatro grupos hidrológicos: 0,09 em solo arenoso e 0,32 em argiloso',
+  'Personalizado': 'Personalizado',
+  'Ingresá el coeficiente manualmente': 'Informe o coeficiente à mão',
+  'lo pone el usuario': 'quem define é o usuário',
+
+  // ─── Los consumos de agua ──────────────────────────────────────────────────
+  'Bebida, cocina, higiene (~80 L/p/día)': 'Bebida, cozinha, higiene (~80 L/p/dia)',
+  'Huerta / jardín': 'Horta / jardim',
+  'Riego promedio anual (~2 L/m²/día)': 'Rega média anual (~2 L/m²/dia)',
+  'Riego suplementario (~5 mm/día, 5.000 L/ha)': 'Irrigação suplementar (~5 mm/dia, 5.000 L/ha)',
+  'Ganadería bovina': 'Pecuária bovina',
+  '15–80 L/animal/día': '15–80 L/animal/dia',
+  'Ganadería caprina/ovina': 'Criação de caprinos/ovinos',
+  '3–11 L/animal/día': '3–11 L/animal/dia',
+  'Ganadería porcina': 'Criação de suínos',
+  '1–30 L/animal/día': '1–30 L/animal/dia',
+  'Aves de corral': 'Aves de criação',
+  '0,2–0,5 L/ave/día': '0,2–0,5 L/ave/dia',
+  'Equinos': 'Equinos',
+  '18–82 L/animal/día': '18–82 L/animal/dia',
+  'Ingresá el consumo por unidad manualmente': 'Informe o consumo por unidade à mão',
+  'Coeficiente de material, no medido en este predio. Rango de trabajo {piso}–{techo}: {fuente}.':
+    'Coeficiente de material, não medido nesta propriedade. Faixa de trabalho {piso}–{techo}: {fuente}.',
+  'Sin análisis de suelo todavía: este coeficiente es el de un suelo pesado y puede sobreestimar lo que junta una ladera arenosa hasta tres veces. Corré el análisis de suelo antes de dimensionar el tanque con esto.':
+    'Ainda sem análise de solo: este coeficiente é o de um solo pesado e pode superestimar em até três vezes o que uma encosta arenosa junta. Rode a análise de solo antes de dimensionar a cisterna com isto.',
+
+  // ─── Los sectores ──────────────────────────────────────────────────────────
+  'Sol de verano': 'Sol de verão',
+  'Trayectoria alta del sol, verano': 'Trajetória alta do sol, verão',
+  'Sol de invierno': 'Sol de inverno',
+  'Trayectoria baja del sol, invierno': 'Trajetória baixa do sol, inverno',
+  'Viento predominante': 'Vento predominante',
+  'Dirección del viento principal': 'Direção do vento principal',
+  'Viento de la estación fría': 'Vento da estação fria',
+  'Viento predominante del trimestre más frío': 'Vento predominante do trimestre mais frio',
+  'Brisa cálida': 'Brisa quente',
+  'Viento cálido / brisa de verano': 'Vento quente / brisa de verão',
+  'Riesgo de incendio': 'Risco de incêndio',
+  'Zona de mayor riesgo de incendio': 'Zona de maior risco de incêndio',
+  'Riesgo de inundación': 'Risco de inundação',
+  'Área susceptible a anegamiento': 'Área suscetível a alagamento',
+  'Bolsón de helada': 'Bolsão de geada',
+  'Acumulación de aire frío / heladas': 'Acúmulo de ar frio / geadas',
+  'Deriva / contaminación': 'Deriva / contaminação',
+  'Agroquímicos, humo, polvo de vecinos': 'Agrotóxicos, fumaça, poeira de vizinhos',
+  'Corredor de fauna': 'Corredor de fauna',
+  'Paso de fauna nativa, biodiversidad': 'Passagem de fauna nativa, biodiversidade',
+  'Polinizadores': 'Polinizadores',
+  'Flujo de abejas y polinizadores': 'Fluxo de abelhas e polinizadores',
+  'Privacidad / miradas': 'Privacidade / olhares',
+  'Miradas externas a tapar con vegetación': 'Olhares externos a tapar com vegetação',
+  'Vista positiva': 'Vista positiva',
+  'Paisaje, cerros, vegetación linda': 'Paisagem, morros, vegetação bonita',
+  'Vista negativa': 'Vista negativa',
+  'Ruta, industria, construcción fea': 'Estrada, indústria, construção feia',
+  'Fuente de ruido': 'Fonte de ruído',
+  'Ruta, vecinos, actividad industrial': 'Estrada, vizinhos, atividade industrial',
+  'Acceso al predio': 'Acesso à propriedade',
+  'Entrada, caminos, portal': 'Entrada, caminhos, portal',
+  'Sector de uso personalizado': 'Setor de uso personalizado',
+  'Viento {rumbo}': 'Vento {rumbo}',
+  'Dirección predominante del viento: {rumbo} ({azimut}°), media de los {meses} meses medidos.':
+    'Direção predominante do vento: {rumbo} ({azimut}°), média dos {meses} meses medidos.',
+  'La rosa está partida (concentración {concentracion}): en el año el viento entra por más de un lado y una sola flecha no lo describe.':
+    'A rosa está partida (concentração {concentracion}): no ano o vento entra por mais de um lado e uma só seta não o descreve.',
+  'Concentración {concentracion} de 1: el viento entra casi siempre por el mismo lado.':
+    'Concentração {concentracion} de 1: o vento entra quase sempre pelo mesmo lado.',
+  'Viento de la estación fría ({rumbo})': 'Vento da estação fria ({rumbo})',
+  'Trimestre más frío: {meses}.': 'Trimestre mais frio: {meses}.',
+  'Esos meses no traen dirección, así que se usó el año entero.':
+    'Esses meses não trazem direção, então se usou o ano inteiro.',
+  'El viento entra del {rumbo} ({azimut}°), medido.':
+    'O vento entra de {rumbo} ({azimut}°), medido.',
+  'La rosa de esos meses está partida: una sola cortina perpendicular no alcanza, hacen falta dos con orientaciones distintas.':
+    'A rosa desses meses está partida: um só quebra-vento perpendicular não basta, são necessários dois com orientações diferentes.',
+  'Una cortina forestal perpendicular a ese rumbo es la que más resguardo da.':
+    'Um quebra-vento florestal perpendicular a esse rumo é o que mais abrigo dá.',
+  'Sol del solsticio alto': 'Sol do solstício alto',
+  'Noche polar': 'Noite polar',
+  'En esta latitud el sol no sale ese día: no hay recorrido que dibujar.':
+    'Nesta latitude o sol não nasce nesse dia: não há percurso para desenhar.',
+  'Sol de verano (trayectoria alta)': 'Sol de verão (trajetória alta)',
+  'Sol de invierno (trayectoria baja)': 'Sol de inverno (trajetória baixa)',
+  'En el solsticio de verano el sol sale por el {salida} y se pone por el {puesta}, y pasa por el {lado} a máxima elevación.':
+    'No solstício de verão o sol nasce a {salida} e se põe a {puesta}, e passa pelo {lado} na elevação máxima.',
+  'En el solsticio de verano el sol no se pone: da la vuelta completa al horizonte, y pasa por el {lado} a máxima elevación.':
+    'No solstício de verão o sol não se põe: dá a volta completa no horizonte, e passa pelo {lado} na elevação máxima.',
+  'En el solsticio de invierno el sol sale por el {salida} y se pone por el {puesta}, con una trayectoria baja hacia el {lado}. Es la que manda para invernaderos, termosifones y sombra de invierno.':
+    'No solstício de inverno o sol nasce a {salida} e se põe a {puesta}, com uma trajetória baixa para o {lado}. É a que manda para estufas, aquecedores solares e sombra de inverno.',
+  'Riesgo de fuego (ladera {rumbo})': 'Risco de fogo (encosta {rumbo})',
+  'Escurrimiento hacia el {rumbo}.': 'Escoamento para {rumbo}.',
+  'Ladera expuesta al sol → mayor desecación → riesgo alto.':
+    'Encosta exposta ao sol → mais ressecamento → risco alto.',
+  'Ladera umbría → menor desecación → riesgo moderado.':
+    'Encosta sombreada → menos ressecamento → risco moderado.',
+  'Pendiente: {pct} %.': 'Declividade: {pct} %.',
+
+  // ─── Las categorias de zona ────────────────────────────────────────────────
+  'Zona de vivienda': 'Zona de moradia',
+  'Casa, galpón, construcciones principales': 'Casa, galpão, construções principais',
+  'Horticultura intensiva, aromáticas, flores': 'Horticultura intensiva, aromáticas, flores',
+  'Frutales, berries, árboles productivos': 'Frutíferas, berries, árvores produtivas',
+  'Monte nativo / bosque': 'Mata nativa / bosque',
+  'Vegetación nativa, reserva ecológica': 'Vegetação nativa, reserva ecológica',
+  'Pasturas / ganadería': 'Pastagens / pecuária',
+  'Pastizal, paddocks, manejo rotacional': 'Campo nativo, piquetes, manejo rotacionado',
+  'Granos, forraje, siembra directa': 'Grãos, forragem, plantio direto',
+  'Infraestructura / caminos': 'Infraestrutura / caminhos',
+  'Caminos, alambrados, instalaciones': 'Caminhos, cercas, instalações',
+  'Cuerpo de agua': 'Corpo de água',
+  'Represas, jagüeles, zanjas, arroyos': 'Barragens, cacimbas, valas, córregos',
+  'Compost / vivero': 'Composto / viveiro',
+  'Área de compostaje, propagación, semillero': 'Área de compostagem, propagação, sementeira',
+  'Zona 0 · Centro': 'Zona 0 · Centro',
+  'Casa / núcleo. Máxima frecuencia de uso': 'Casa / núcleo. Máxima frequência de uso',
+  'Zona 1 · Intensiva': 'Zona 1 · Intensiva',
+  'Huerta diaria, aromáticas, lo más visitado': 'Horta diária, aromáticas, o mais visitado',
+  'Zona 2 · Semi-intensiva': 'Zona 2 · Semi-intensiva',
+  'Frutales, animales menores, riego': 'Frutíferas, animais menores, irrigação',
+  'Zona 3 · Granja': 'Zona 3 · Lavoura',
+  'Cultivos, pasturas, producción comercial': 'Cultivos, pastagens, produção comercial',
+  'Zona 4 · Semi-silvestre': 'Zona 4 · Semissilvestre',
+  'Forraje, leña, manejo extensivo': 'Forragem, lenha, manejo extensivo',
+  'Zona 5 · Silvestre': 'Zona 5 · Silvestre',
+  'Reserva, observación, sin intervención': 'Reserva, observação, sem intervenção',
+  'Bosque de alimento': 'Floresta de alimentos',
+  'Food forest: estratos comestibles': 'Food forest: estratos comestíveis',
+  'Silvopastoril': 'Silvipastoril',
+  'Árboles + pastura + animales integrados': 'Árvores + pastagem + animais integrados',
+  'Acuicultura': 'Aquicultura',
+  'Estanque productivo, peces, plantas acuát.': 'Tanque produtivo, peixes, plantas aquát.',
+  'Apiario': 'Apiário',
+  'Colmenas, flora melífera': 'Colmeias, flora melífera',
+  'Cortina / barrera': 'Quebra-vento / barreira',
+  'Cortina rompevientos, barrera viva': 'Quebra-vento, barreira viva',
+  'Recreación': 'Recreação',
+  'Descanso, juegos, fogón, camping': 'Descanso, jogos, fogueira, camping',
+  'Uso personalizado': 'Uso personalizado',
+  'Definí el uso específico': 'Defina o uso específico',
+
+  // ─── Por que un sitio sirve para la vivienda ───────────────────────────────
+  'casi plano': 'quase plano',
+  'pendiente moderada': 'declividade moderada',
+  'orientación norte': 'orientação norte',
+  'orientación sur': 'orientação sul',
+  'buena orientación solar': 'boa orientação solar',
+  'orientación fría': 'orientação fria',
+  'en zona de escorrentía': 'em zona de escoamento',
+  'posición media-alta': 'posição média-alta',
+  'cima expuesta': 'topo exposto',
+  'fondo de valle (húmedo)': 'fundo de vale (úmido)',
+  'sobre loma bien drenada': 'sobre coxilha bem drenada',
+  'Puente': 'Ponte',
+  'puente': 'ponte',
+  'Alcantarilla / tubo': 'Bueiro / tubo',
+  'alcantarilla': 'bueiro',
+
+  // ─── El motor del riego ────────────────────────────────────────────────────
+  'La lluvia efectiva cubre la demanda todo el año: riego sólo de apoyo en rachas secas.':
+    'A chuva efetiva cobre a demanda o ano todo: irrigação só de apoio em estiagens.',
+  'Pico de riego en {mes}: {neto} mm/día netos ({bruto} mm/día brutos con eficiencia {eficiencia} %).':
+    'Pico de irrigação em {mes}: {neto} mm/dia líquidos ({bruto} mm/dia brutos com eficiência {eficiencia} %).',
+  'El sistema necesita {necesita} h/día en el pico pero hay {hay} h disponibles: subí el caudal, agregá líneas o dividí el sector en turnos.':
+    'O sistema precisa de {necesita} h/dia no pico mas há {hay} h disponíveis: suba a vazão, adicione linhas ou divida o setor em turnos.',
+  'Sistema de baja eficiencia: el goteo puede ahorrar 30–40 % de agua en clima seco y ventoso.':
+    'Sistema de baixa eficiência: o gotejamento pode economizar 30–40 % de água em clima seco e ventoso.',
+  'Turno de riego todos los días, con lámina neta de {lamina} mm (agua útil de la zona radicular).':
+    'Turno de rega todos os dias, com lâmina líquida de {lamina} mm (água disponível da zona das raízes).',
+  'Turno de riego cada {dias} días aproximadamente, con lámina neta de {lamina} mm (agua útil de la zona radicular).':
+    'Turno de rega a cada {dias} dias aproximadamente, com lâmina líquida de {lamina} mm (água disponível da zona das raízes).',
+  'Huerta / hortalizas': 'Horta / hortaliças',
+  'Frutales de pepita/carozo': 'Frutíferas de pomo/caroço',
+  'Cítricos': 'Cítricos',
+  'Aromáticas / medicinales': 'Aromáticas / medicinais',
+  'Pastura / forraje': 'Pastagem / forragem',
+  'Césped / jardín': 'Gramado / jardim',
+  'Forestal / monte joven': 'Florestal / mata jovem',
+  'Goteo': 'Gotejamento',
+  'Goteo espaciado (frutal)': 'Gotejamento espaçado (frutífera)',
+  'Cinta de goteo (hortaliza)': 'Fita gotejadora (hortaliça)',
+  'Goteo subsuperficial': 'Gotejamento subsuperficial',
+  'Manguera exudante': 'Mangueira porosa',
+  'Microaspersión': 'Microaspersão',
+  'Nebulización (invernadero)': 'Nebulização (estufa)',
+  'Aspersión': 'Aspersão',
+  'Cañón / aspersor grande': 'Canhão / aspersor grande',
+  'Pivote central': 'Pivô central',
+  'Surco / manto': 'Sulco / inundação',
+
+  // ─── Los conceptos del presupuesto ─────────────────────────────────────────
+  'Postes de línea (cada {separacion} m)': 'Mourões de linha (a cada {separacion} m)',
+  'Varillas': 'Balancins',
+  'Cañería {diametro} PN {presion}': 'Tubulação {diametro} PN {presion}',
+  'Movimiento de suelo (banco excavado)': 'Movimento de terra (escavado no corte)',
+  'Alambrado perimetral': 'Cerca perimetral',
+  'Alambrado interno': 'Cerca interna',
+  'Postes': 'Mourões',
+  'Conjuntos de esquina': 'Conjuntos de canto',
+  'Cañería': 'Tubulação',
+  'Tanque de reserva': 'Tanque de reserva',
+  'Bebedero': 'Bebedouro',
+  'Movimiento': 'Movimento',
+  'Instalación de riego': 'Instalação de irrigação',
+  'Plantación': 'Plantio',
+  'Árboles / plantines': 'Árvores / mudas',
+  'Mano obra': 'Mão de obra',
+  'Jornal': 'Diária',
+
+  // ─── Los simbolos y los elementos a escala ─────────────────────────────────
+  'Construcción': 'Construção',
+  'Animales': 'Animais',
+  'Energía': 'Energia',
+  'Acceso': 'Acesso',
+  'Casa': 'Casa',
+  'Invernadero': 'Estufa',
+  'Depósito': 'Depósito',
+  'Molino / bomba': 'Moinho / bomba',
+  'Huerta': 'Horta',
+  'Frutal': 'Frutífera',
+  'Colmena': 'Colmeia',
+  'Vacas': 'Vacas',
+  'Corral': 'Curral',
+  'Estanque peces': 'Tanque de peixes',
+  'Panel solar': 'Painel solar',
+  'Eólico': 'Eólico',
+  'Biodigestor': 'Biodigestor',
+  'Portón / acceso': 'Portão / acesso',
+  'Estacionamiento': 'Estacionamento',
+  'Mirador': 'Mirante',
+  'Canteros y masas': 'Canteiros e massas',
+  'Personas y vehículos': 'Pessoas e veículos',
+  'Árbol grande': 'Árvore grande',
+  'Árbol': 'Árvore',
+  'Conífera': 'Conífera',
+  'Palmera': 'Palmeira',
+  'Arbusto': 'Arbusto',
+  'Herbácea': 'Herbácea',
+  'Gramíneas': 'Gramíneas',
+  'Pastura': 'Pastagem',
+  'Flores': 'Flores',
+  'Masa arbustiva': 'Massa arbustiva',
+  'Monte / bosque': 'Mata / bosque',
+  'Persona': 'Pessoa',
+  'Camioneta': 'Caminhonete',
+  'Tractor': 'Trator',
+  'Bicicleta': 'Bicicleta',
+  'Dibujos': 'Desenhos',
+
+  // ─── Una unidad del presupuesto ────────────────────────────────────────────
+  'jornal': 'diária',
+
+  // ─── Por que falta la clase del mapa de climas ─────────────────────────────
+  'el mapa respondió con un error': 'o mapa respondeu com um erro',
+  'el mapa respondió sin la clase': 'o mapa respondeu sem a classe',
+  'el mapa tardó más de 12 s': 'o mapa demorou mais de 12 s',
+  'no se pudo consultar el mapa': 'não foi possível consultar o mapa',
+  'Punto más alto: *{cota_alto} m* → más bajo: *{cota_bajo} m*':
+    'Ponto mais alto: *{cota_alto} m* → mais baixo: *{cota_bajo} m*',
+
+  // ─── Unidades del consumo de agua y categoria por defecto del presupuesto ───
+  'personas': 'pessoas',
+  'animales': 'animais',
+  'unidades': 'unidades',
+  'Otros': 'Outros',
 };

@@ -3,6 +3,7 @@
  * Sectores calculados (desde clima/topo) + sectores dibujados manualmente.
  * Referencia metodológica: diseño en permacultura (Mollison, Holmgren).
  */
+import type { Aviso } from './aviso';
 import type { DatosClima } from './clima';
 import type { DatosTopografia } from './topografia';
 import { azimutDeRumbo, rosaDelViento, rumboDeAzimut, vientoDeLaEstacionFria } from './viento';
@@ -71,12 +72,50 @@ export interface Sector {
 
 // ─── Sectores automáticos desde datos ────────────────────────────────────────
 
+/**
+ * Un sector que propone la app. El nombre y la nota no son texto todavía: la
+ * pantalla los cierra en su idioma, y al aplicarlo al plano se guardan escritos,
+ * porque desde ahí el sector es de quien lo puso y lo puede editar.
+ */
+export interface SectorAuto extends Omit<Sector, 'nombre' | 'notas'> {
+  nombre: Aviso;
+  /** La nota, oración por oración. */
+  notas:  Aviso[];
+}
+
+export const PLANTILLAS_SECTOR = {
+  viento: 'Viento {rumbo}',
+  viento_de_donde: 'Dirección predominante del viento: {rumbo} ({azimut}°), media de los {meses} meses medidos.',
+  viento_partido: 'La rosa está partida (concentración {concentracion}): en el año el viento entra por más de un lado y una sola flecha no lo describe.',
+  viento_parejo: 'Concentración {concentracion} de 1: el viento entra casi siempre por el mismo lado.',
+  viento_frio: 'Viento de la estación fría ({rumbo})',
+  trimestre_frio: 'Trimestre más frío: {meses}.',
+  anio_entero: 'Esos meses no traen dirección, así que se usó el año entero.',
+  viento_entra: 'El viento entra del {rumbo} ({azimut}°), medido.',
+  dos_cortinas: 'La rosa de esos meses está partida: una sola cortina perpendicular no alcanza, hacen falta dos con orientaciones distintas.',
+  una_cortina: 'Una cortina forestal perpendicular a ese rumbo es la que más resguardo da.',
+  solsticio_alto: 'Sol del solsticio alto',
+  noche_polar: 'Noche polar',
+  sin_sol: 'En esta latitud el sol no sale ese día: no hay recorrido que dibujar.',
+  sol_verano: 'Sol de verano (trayectoria alta)',
+  sol_invierno: 'Sol de invierno (trayectoria baja)',
+  verano: 'En el solsticio de verano el sol sale por el {salida} y se pone por el {puesta}, y pasa por el {lado} a máxima elevación.',
+  verano_sin_puesta: 'En el solsticio de verano el sol no se pone: da la vuelta completa al horizonte, y pasa por el {lado} a máxima elevación.',
+  invierno: 'En el solsticio de invierno el sol sale por el {salida} y se pone por el {puesta}, con una trayectoria baja hacia el {lado}. Es la que manda para invernaderos, termosifones y sombra de invierno.',
+  fuego: 'Riesgo de fuego (ladera {rumbo})',
+  escurre: 'Escurrimiento hacia el {rumbo}.',
+  ladera_al_sol: 'Ladera expuesta al sol → mayor desecación → riesgo alto.',
+  ladera_umbria: 'Ladera umbría → menor desecación → riesgo moderado.',
+  pendiente: 'Pendiente: {pct} %.',
+} as const;
+
 export function calcularSectoresAuto(
   lat: number,
   clima: DatosClima | null,
   topo: DatosTopografia | null,
-): Sector[] {
-  const sectores: Sector[] = [];
+): SectorAuto[] {
+  const T = PLANTILLAS_SECTOR;
+  const sectores: SectorAuto[] = [];
 
   // Sectores de viento desde la serie medida. Los dos salen de `lib/viento.ts`
   // con media vectorial: una dirección no se promedia sumando grados, y el
@@ -87,28 +126,33 @@ export function calcularSectoresAuto(
       sectores.push({
         id:       'auto-viento',
         tipo:     'viento_ppal',
-        nombre:   `Viento ${anual.rumbo}`,
+        nombre:   { clave: T.viento, datos: { rumbo: anual.rumbo } },
         vertices: [],  // no tiene geometría — mostrar como flecha/info
-        notas:    `Dirección predominante del viento: ${anual.rumbo} (${anual.az_deg}°), media de los ${anual.n} meses medidos. ` + (anual.disperso
-          ? `La rosa está partida (concentración ${anual.concentracion}): en el año el viento entra por más de un lado y una sola flecha no lo describe.`
-          : `Concentración ${anual.concentracion} de 1: el viento entra casi siempre por el mismo lado.`),
+        notas: [
+          { clave: T.viento_de_donde, datos: { rumbo: anual.rumbo, azimut: anual.az_deg, meses: anual.n } },
+          {
+            clave: anual.disperso ? T.viento_partido : T.viento_parejo,
+            datos: { concentracion: anual.concentracion },
+          },
+        ],
         auto:     true,
       });
     }
 
     const fria = vientoDeLaEstacionFria(clima.meses);
     if (fria) {
-      const meses = fria.periodo === 'trimestre_frio'
-        ? `Trimestre más frío: ${fria.meses.join(', ')}.`
-        : 'Esos meses no traen dirección, así que se usó el año entero.';
       sectores.push({
         id:    'auto-viento-frio',
         tipo:  'viento_frio',
-        nombre: `Viento de la estación fría (${fria.rumbo})`,
+        nombre: { clave: T.viento_frio, datos: { rumbo: fria.rumbo } },
         vertices: [],
-        notas: `${meses} El viento entra del ${fria.rumbo} (${fria.az_deg}°), medido. ` + (fria.disperso
-          ? 'La rosa de esos meses está partida: una sola cortina perpendicular no alcanza, hacen falta dos con orientaciones distintas.'
-          : 'Una cortina forestal perpendicular a ese rumbo es la que más resguardo da.'),
+        notas: [
+          fria.periodo === 'trimestre_frio'
+            ? { clave: T.trimestre_frio, rotulos: { meses: fria.meses } }
+            : { clave: T.anio_entero },
+          { clave: T.viento_entra, datos: { rumbo: fria.rumbo, azimut: fria.az_deg } },
+          { clave: fria.disperso ? T.dos_cortinas : T.una_cortina },
+        ],
         auto: true,
       });
     }
@@ -127,44 +171,46 @@ export function calcularSectoresAuto(
     const doy = doyDelSolsticio(cual, lat);
     const s = azimutsSolsticio(lat, doy);
     const alto = cual === 'verano';
+    const comun = {
+      id: `auto-sol-${cual}`,
+      tipo: alto ? 'sol_verano' as const : 'sol_invierno' as const,
+      vertices: [], auto: true,
+    };
 
     if (s.siempreAbajo) {
       sectores.push({
-        id: `auto-sol-${cual}`,
-        tipo: alto ? 'sol_verano' : 'sol_invierno',
-        nombre: alto ? 'Sol del solsticio alto' : 'Noche polar',
-        vertices: [],
-        notas: 'En esta latitud el sol no sale ese día: no hay recorrido que dibujar.',
-        auto: true,
+        ...comun,
+        nombre: { clave: alto ? T.solsticio_alto : T.noche_polar },
+        notas: [{ clave: T.sin_sol }],
       });
       continue;
     }
 
-    const porDonde = s.porElNorte ? 'norte' : 'sur';
-    const recorrido = s.siempreArriba
-      ? 'el sol no se pone: da la vuelta completa al horizonte'
-      : `sale por el ${rumboDeAzimut(s.amanecer)} y se pone por el ${rumboDeAzimut(s.atardecer)}`;
+    const rotulos = { lado: s.porElNorte ? 'norte' : 'sur' };
     sectores.push({
-      id: `auto-sol-${cual}`,
-      tipo: alto ? 'sol_verano' : 'sol_invierno',
-      nombre: alto ? 'Sol de verano (trayectoria alta)' : 'Sol de invierno (trayectoria baja)',
-      vertices: [],
-      notas: alto
-        ? `En el solsticio de verano ${recorrido}, y pasa por el ${porDonde} a máxima elevación.`
-        : `En el solsticio de invierno ${recorrido}, con una trayectoria baja hacia el ${porDonde}. Es la que manda para invernaderos, termosifones y sombra de invierno.`,
-      auto: true,
+      ...comun,
+      nombre: { clave: alto ? T.sol_verano : T.sol_invierno },
+      notas: [alto && s.siempreArriba
+        ? { clave: T.verano_sin_puesta, rotulos }
+        : {
+          clave: alto ? T.verano : T.invierno, rotulos,
+          datos: { salida: rumboDeAzimut(s.amanecer), puesta: rumboDeAzimut(s.atardecer) },
+        }],
     });
   }
 
   // Sector fuego desde topografía
   if (topo) {
-    const orientFuego = orientacionRiesgoFuego(topo.orientacion, lat);
     sectores.push({
       id:    'auto-fuego',
       tipo:  'fuego',
-      nombre: `Riesgo de fuego (ladera ${topo.orientacion})`,
+      nombre: { clave: T.fuego, datos: { rumbo: topo.orientacion } },
       vertices: [],
-      notas: `Escurrimiento hacia el ${topo.orientacion}. ${orientFuego}. Pendiente: ${topo.pendiente_pct}%.`,
+      notas: [
+        { clave: T.escurre, datos: { rumbo: topo.orientacion } },
+        { clave: laderaAlSol(topo.orientacion, lat) ? T.ladera_al_sol : T.ladera_umbria },
+        { clave: T.pendiente, datos: { pct: topo.pendiente_pct } },
+      ],
       auto: true,
     });
   }
@@ -366,12 +412,9 @@ export function generarVerticesSector(
   }
 }
 
-function orientacionRiesgoFuego(orient: string, lat: number): string {
-  // En hemisferio sur, laderas N son más secas → mayor riesgo
-  const altoRiesgo = lat < 0
+/** Si la ladera mira al ecuador: es la que más se seca y la de más riesgo. */
+function laderaAlSol(orient: string, lat: number): boolean {
+  return lat < 0
     ? ['N', 'NNE', 'NE', 'NNO', 'NO'].includes(orient)
     : ['S', 'SSE', 'SE', 'SSO', 'SO'].includes(orient);
-  return altoRiesgo
-    ? 'Ladera expuesta al sol → mayor desecación → riesgo alto'
-    : 'Ladera umbría → menor desecación → riesgo moderado';
 }

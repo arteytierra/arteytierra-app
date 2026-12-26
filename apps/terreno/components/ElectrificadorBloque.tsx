@@ -18,8 +18,12 @@ import {
   type CargaVegetacion,
   FUENTE_NRCS_382, FUENTE_KURTZ_FREY, FUENTE_BOOHER, FUENTE_ONTARIO,
 } from '@/lib/electrificador';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
+  const t = useTextos();
+  const tr = useTextosRicos();
+  const oracion = useOracion();
   const [hilos, setHilos]   = useState('2');
   const [veg, setVeg]       = useState<CargaVegetacion>('media');
   const [alam, setAlam]     = useState('cal12_5');
@@ -39,86 +43,88 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
     <details className="bg-white rounded-xl border border-bone-200 overflow-hidden group">
       <summary className="px-3 py-2 text-[11px] font-medium text-ink-700 cursor-pointer select-none flex items-center gap-1.5 hover:bg-bone-50">
         <Zap className="w-3 h-3 text-amber-600" />
-        El electrificador para esos {formatearNumero(alambrado_m)} m
+        {t('El electrificador para esos {alambrado} m', { alambrado: formatearNumero(alambrado_m) })}
       </summary>
 
       <div className="px-3 pb-3 space-y-3">
         <div className="grid grid-cols-2 gap-2">
-          <Campo label="Hilos electrificados">
+          <Campo label={t('Hilos electrificados')}>
             <input type="number" min={1} max={12} step={1} value={hilos} onChange={e => setHilos(e.target.value)}
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
           </Campo>
-          <Campo label="Vegetación sobre el alambre">
+          <Campo label={t('Vegetación sobre el alambre')}>
             <select value={veg} onChange={e => setVeg(e.target.value as CargaVegetacion)}
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white">
-              {BANDAS_VEGETACION.map(b => <option key={b.id} value={b.id}>{b.nombre}</option>)}
+              {BANDAS_VEGETACION.map(b => <option key={b.id} value={b.id}>{t(b.nombre)}</option>)}
             </select>
           </Campo>
-          <Campo label="Alambre">
+          <Campo label={t('Alambre')}>
             <select value={alam} onChange={e => setAlam(e.target.value)}
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white">
-              {ALAMBRES.map(a => <option key={a.id} value={a.id}>{a.nombre}</option>)}
+              {ALAMBRES.map(a => <option key={a.id} value={a.id}>{t(a.nombre)}</option>)}
             </select>
           </Campo>
-          <Campo label="Animal a contener">
+          <Campo label={t('Animal a contener')}>
             <select value={animal} onChange={e => setAnimal(e.target.value)}
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white">
-              {VOLTAJE_PUNTA.map(v => <option key={v.id} value={v.id}>{v.nombre}</option>)}
+              {VOLTAJE_PUNTA.map(v => <option key={v.id} value={v.id}>{t(v.nombre)}</option>)}
             </select>
           </Campo>
         </div>
 
         {/* ── Energía: las dos cotas publicadas, y por qué son dos ───────── */}
         <div className="grid grid-cols-3 gap-2">
-          <Caja label="Equipo" valor={`${r.joules.recomendado_j.toFixed(1)} J`}
-            sub="joules de SALIDA, no almacenados" fuerte />
-          <Caja label="Varilla de tierra" valor={`${r.tierra.metros_varilla.toFixed(1)} m`}
-            sub={`${r.tierra.varillas} varillas de ${r.tierra.largo_varilla_m.toFixed(2)} m, cada ${r.tierra.separacion_m.toFixed(1)} m`} />
-          <Caja label="A medir en la punta" valor={`${formatearNumero(r.objetivo.volts)} V`}
-            sub="con voltímetro, no con la cuenta" />
+          <Caja label={t('Equipo')} valor={`${r.joules.recomendado_j.toFixed(1)} J`}
+            sub={t('joules de SALIDA, no almacenados')} fuerte />
+          <Caja label={t('Varilla de tierra')} valor={`${r.tierra.metros_varilla.toFixed(1)} m`}
+            sub={t('{varillas} varillas de {largo_varilla} m, cada {separacion} m', { varillas: r.tierra.varillas, largo_varilla: r.tierra.largo_varilla_m.toFixed(2), separacion: r.tierra.separacion_m.toFixed(1) })} />
+          <Caja label={t('A medir en la punta')} valor={`${formatearNumero(r.objetivo.volts)} V`}
+            sub={t('con voltímetro, no con la cuenta')} />
         </div>
 
         <p className="text-[10px] text-ink-700/70 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
-          <b>Las dos fuentes publicadas no coinciden, y las dos tienen razón.</b> Por recorrido de
-          cerco —hilos unidos en las puntas, que trabajan en paralelo— dan{' '}
-          <b>{r.joules.cota_cerco_j.toFixed(1)} J</b>; por alambre energizado y fuga de vegetación
-          dan <b>{r.joules.cota_alambre_j.toFixed(1)} J</b>. La primera mira la resistencia del
-          conductor, la segunda la fuga: con el alambre limpio manda una y con pasto encima manda
-          la otra. {r.joules.explicacion} Se recomienda la mayor.
+          {tr('*Las dos fuentes publicadas no coinciden, y las dos tienen razón.* Por recorrido de cerco —hilos unidos en las puntas, que trabajan en paralelo— dan *{cota_cerco_j} J*; por alambre energizado y fuga de vegetación dan *{cota_alambre_j} J*. La primera mira la resistencia del conductor, la segunda la fuga: con el alambre limpio manda una y con pasto encima manda la otra. {explicacion} Se recomienda la mayor.', {
+            cota_cerco_j: r.joules.cota_cerco_j.toFixed(1),
+            cota_alambre_j: r.joules.cota_alambre_j.toFixed(1),
+            explicacion: oracion(r.joules.explicacion),
+          })}
         </p>
 
         <p className="text-[10px] text-ink-700/70 leading-relaxed">
-          <b>El alambre pesa más que el equipo en una tirada larga.</b> Este alambre tiene{' '}
+          {tr('*El alambre pesa más que el equipo en una tirada larga.*')}{' '}
           {r.conductor.veces_referencia < 1.05
-            ? 'la resistencia de referencia'
-            : `${r.conductor.veces_referencia < 10
-                ? r.conductor.veces_referencia.toFixed(1)
-                : Math.round(r.conductor.veces_referencia)} veces la resistencia`}{' '}
-          del calibre 12,5 que la fuente recomienda para alambrado permanente. Con{' '}
-          {formatearNumero(r.conductor.alambre_total_m)} m de alambre energizado, el
-          circuito queda en <b>{r.conductor.resistencia_ohm.toFixed(0)} Ω</b>.
+            ? t('Este alambre tiene la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.')
+            : t('Este alambre tiene {veces} veces la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.', {
+                veces: r.conductor.veces_referencia < 10
+                  ? r.conductor.veces_referencia.toFixed(1)
+                  : Math.round(r.conductor.veces_referencia),
+              })}{' '}
+          {tr('Con {metros} m de alambre energizado, el circuito queda en *{ohm} Ω*.', {
+            metros: formatearNumero(r.conductor.alambre_total_m),
+            ohm: r.conductor.resistencia_ohm.toFixed(0),
+          })}
         </p>
 
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">{r.a_medir}</p>
+        <p className="text-[10px] text-ink-700/70 leading-relaxed">{oracion(r.a_medir)}</p>
 
         <p className="text-[10px] text-ink-700/70 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
-          <b>El ensayo de la tierra</b>, que es la única verificación publicada que existe y la
-          que casi nadie hace: {r.tierra.ensayo}
+          {tr('*El ensayo de la tierra*, que es la única verificación publicada que existe y la que casi nadie hace: {ensayo}', {
+            ensayo: oracion(r.tierra.ensayo),
+          })}
         </p>
 
         {r.avisos.map((a, i) => (
           <p key={i} className="text-[10px] text-ink-700/70 leading-relaxed flex gap-1.5">
-            <TriangleAlert className="w-3 h-3 shrink-0 mt-0.5 text-amber-600" />{a}
+            <TriangleAlert className="w-3 h-3 shrink-0 mt-0.5 text-amber-600" />{oracion(a)}
           </p>
         ))}
 
         <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
-          Voltaje en la punta, salida mínima bajo carga y mínimo de varillas: {FUENTE_NRCS_382}.
-          Resistencia por calibre, regla de varilla por joule y ensayo de la tierra:{' '}
-          {FUENTE_KURTZ_FREY}. Las dos lecturas sobre los hilos: {FUENTE_BOOHER} y{' '}
-          {FUENTE_ONTARIO}. El equipo tiene que entregar al menos{' '}
-          {formatearNumero(r.salida_min_bajo_carga_v)} V con el alambrado cargado, y los
-          aisladores aguantar 10.000 V.
+          {t('Voltaje en la punta, salida mínima bajo carga y mínimo de varillas: {fuente_nrcs_382}. Resistencia por calibre, regla de varilla por joule y ensayo de la tierra: {fuente_kurtz_frey}. Las dos lecturas sobre los hilos: {fuente_booher} y {fuente_ontario}. El equipo tiene que entregar al menos {salida_min_bajo_carga_v} V con el alambrado cargado, y los aisladores aguantar 10.000 V.', {
+            fuente_nrcs_382: FUENTE_NRCS_382, fuente_kurtz_frey: FUENTE_KURTZ_FREY,
+            fuente_booher: FUENTE_BOOHER, fuente_ontario: FUENTE_ONTARIO,
+            salida_min_bajo_carga_v: formatearNumero(r.salida_min_bajo_carga_v),
+          })}
         </p>
       </div>
     </details>

@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { textoDeAviso } from '@/lib/aviso';
+import { avisoDeFalla } from '@/lib/falla';
 import { obtenerEspejo, type SerieEspejo } from '@/lib/satelite';
 import { obtenerVegetacion, type SerieVegetacion } from '@/lib/vegetacion';
 
@@ -33,7 +35,7 @@ async function resolver<T>(pedir: Promise<T | null>, sino: string): Promise<Pedi
     const serie = await pedir;
     return serie === null ? { estado: 'no_hay' } : { estado: 'listo', serie };
   } catch (e) {
-    return { estado: 'error', mensaje: e instanceof Error ? e.message : sino };
+    return { estado: 'error', mensaje: textoDeAviso(avisoDeFalla(e, sino)) };
   }
 }
 

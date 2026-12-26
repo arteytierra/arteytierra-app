@@ -3,9 +3,10 @@
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useCallback, useEffect, useRef } from 'react';
 import { Mountain, Loader2, ArrowDown, ArrowRight, Grid3x3 } from 'lucide-react';
-import { obtenerTopografia, topografiaConGrillaDensa, type DatosTopografia } from '@/lib/topografia';
+import { obtenerTopografia, rotuloResolucion, topografiaConGrillaDensa, type DatosTopografia } from '@/lib/topografia';
 import type { DatosShader } from '@/lib/shaders';
 import type { Mojon } from '@/lib/types';
+import { useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   mojones:  Mojon[];
@@ -34,7 +35,32 @@ interface Props {
   shader:   DatosShader | null;
 }
 
+/**
+ * De dónde a dónde cae el terreno.
+ *
+ * Con la muestra, los dos extremos son un mojón o el centro y tienen nombre.
+ * Medido sobre todas las celdas casi nunca lo son: ahí van las dos cotas solas.
+ */
+function PuntosExtremos({ datos }: { datos: DatosTopografia }) {
+  const t = useTextos();
+  const tr = useTextosRicos();
+  const { desde, hacia } = datos.escurrimiento;
+  const cotas = { cota_alto: desde.elevation.toFixed(0), cota_bajo: hacia.elevation.toFixed(0) };
+  const enMono = (x: string) => <span className="font-mono font-medium text-ink-900">{x}</span>;
+  return (
+    <span>
+      {datos.base !== 'grilla_densa' && desde.etiqueta && hacia.etiqueta
+        ? tr('Punto más alto: *{alto}* ({cota_alto} m) → más bajo: *{bajo}* ({cota_bajo} m)',
+            { ...cotas, alto: t(desde.etiqueta), bajo: t(hacia.etiqueta) }, enMono)
+        : tr('Punto más alto: *{cota_alto} m* → más bajo: *{cota_bajo} m*', cotas, enMono)}
+    </span>
+  );
+}
+
 export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando, error, onError, onFetchShader, shaderCargando, shader }: Props) {
+  const t = useTextos();
+  const oracion = useOracion();
+  const falla = useFalla();
   const handleCargar = useCallback(async () => {
     onCargando(true);
     onError(null);
@@ -46,11 +72,11 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
       const data = await obtenerTopografia(mojones);
       onDatos(data);
     } catch (e) {
-      onError(e instanceof Error ? e.message : 'Error al obtener elevaciones.');
+      onError(falla(e, 'No se pudo consultar el relieve. Revisá la conexión y probá de nuevo.'));
     } finally {
       onCargando(false);
     }
-  }, [mojones, onDatos, onCargando, onError, onFetchShader]);
+  }, [mojones, onDatos, onCargando, onError, onFetchShader, falla]);
 
   /**
    * Cuando el relieve denso está, las estadísticas se recalculan con él.
@@ -76,7 +102,7 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
       <div className="text-center py-8 px-4">
         <Mountain className="w-8 h-8 text-moss-700/40 mx-auto mb-2" />
         <p className="text-xs text-ink-700/50 leading-relaxed">
-          Agregá mojones para consultar la elevación y pendiente del terreno.
+          {t('Agregá mojones para consultar la elevación y pendiente del terreno.')}
         </p>
       </div>
     );
@@ -88,9 +114,11 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
       <div className="flex items-center justify-between gap-2">
         <div>
           <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-            Topografía
+            {t('Topografía')}
           </p>
-          <p className="text-xs text-ink-700/50 mt-0.5">{datos ? datos.resolucion : 'Mejor modelo disponible del lugar'} · enciende relieve + curvas</p>
+          <p className="text-xs text-ink-700/50 mt-0.5">{datos
+              ? t('{resolucion} · enciende relieve + curvas', { resolucion: oracion(rotuloResolucion(datos.resolucion)) })
+              : t('Mejor modelo disponible del lugar · enciende relieve + curvas')}</p>
         </div>
         <button
           onClick={handleCargar}
@@ -100,7 +128,7 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
           {ocupado
             ? <Loader2 className="w-3 h-3 animate-spin" />
             : <Mountain className="w-3 h-3" />}
-          {ocupado ? 'Analizando…' : datos ? 'Actualizar' : 'Analizar relieve'}
+          {ocupado ? t('Analizando…') : datos ? t('Actualizar') : t('Analizar relieve')}
         </button>
       </div>
 
@@ -117,17 +145,17 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
 
           {/* Tarjetas de resumen */}
           <div className="grid grid-cols-2 gap-2">
-            <TopoCard label="Elevación mín." value={`${datos.elev_min.toFixed(0)} m`}  sub="s.n.m." />
-            <TopoCard label="Elevación máx." value={`${datos.elev_max.toFixed(0)} m`}  sub="s.n.m." />
-            <TopoCard label="Desnivel"        value={`${datos.desnivel.toFixed(1)} m`} sub="max − min" />
-            <TopoCard label="Elev. media"     value={`${datos.elev_media.toFixed(0)} m`}
-                      sub={datos.base === 'grilla_densa' ? 'del predio' : 'de la muestra'} />
+            <TopoCard label={t('Elevación mín.')} value={`${datos.elev_min.toFixed(0)} m`}  sub="s.n.m." />
+            <TopoCard label={t('Elevación máx.')} value={`${datos.elev_max.toFixed(0)} m`}  sub="s.n.m." />
+            <TopoCard label={t('Desnivel')}        value={`${datos.desnivel.toFixed(1)} m`} sub={t('max − min')} />
+            <TopoCard label={t('Elev. media')}     value={`${datos.elev_media.toFixed(0)} m`}
+                      sub={datos.base === 'grilla_densa' ? t('del predio') : t('de la muestra')} />
           </div>
 
           {/* Pendiente y orientación */}
           <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
             <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-              Pendiente y escurrimiento
+              {t('Pendiente y escurrimiento')}
             </p>
             <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
               <div>
@@ -137,39 +165,30 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
                     porque las ondas del terreno no se cancelan— y se usa en el
                     aviso de corrimiento de las curvas. Llamarlas igual hacía que
                     la pantalla mostrara 3,2 % y 6,9 % con el mismo nombre. */}
-                <span className="text-ink-700/60">Pendiente general</span>
+                <span className="text-ink-700/60">{t('Pendiente general')}</span>
                 <p className="font-mono font-bold text-sm text-ink-900">
                   {datos.pendiente_pct.toFixed(1)}%
                 </p>
                 <p className="text-ink-700/50">
-                  {datos.pendiente_grados.toFixed(1)}° · de la punta más alta a la más baja
+                  {t('{grados}° · de la punta más alta a la más baja', {
+                    grados: datos.pendiente_grados.toFixed(1),
+                  })}
                 </p>
               </div>
               <div>
-                <span className="text-ink-700/60">Dirección escurrimiento</span>
+                <span className="text-ink-700/60">{t('Dirección escurrimiento')}</span>
                 <p className="font-mono font-bold text-sm text-ink-900 flex items-center gap-1">
                   <ArrowDown className="w-3 h-3 text-water-500" />
                   {datos.orientacion}
                 </p>
-                <p className="text-ink-700/50">agua fluye hacia {datos.orientacion}</p>
+                <p className="text-ink-700/50">{t('agua fluye hacia {rumbo}', { rumbo: datos.orientacion })}</p>
               </div>
             </div>
 
             {/* De dónde a dónde */}
             <div className="bg-bone-50 rounded-lg p-2 text-xs text-ink-700/70 flex items-center gap-1.5">
               <ArrowRight className="w-3 h-3 text-moss-700 shrink-0" />
-              <span>
-                Punto más alto:{' '}
-                <span className="font-mono font-medium text-ink-900">
-                  {datos.escurrimiento.desde.etiqueta}
-                </span>
-                {' '}({datos.escurrimiento.desde.elevation.toFixed(0)} m) →{' '}
-                más bajo:{' '}
-                <span className="font-mono font-medium text-ink-900">
-                  {datos.escurrimiento.hacia.etiqueta}
-                </span>
-                {' '}({datos.escurrimiento.hacia.elevation.toFixed(0)} m)
-              </span>
+              <PuntosExtremos datos={datos} />
             </div>
           </div>
 
@@ -178,11 +197,11 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
 
           {/* Nota de precisión */}
           <div className="text-xs text-ink-700/50 leading-relaxed pt-1 border-t border-bone-200">
-            <p>📡 {datos.fuente}</p>
+            <p>📡 {t(datos.fuente)}</p>
             <p className="mt-1 italic">
-              Resolución {datos.resolucion}. Puede diferir de la topografía
-              actual. No apto para diseño de obras sin relevamiento GPS
-              profesional.
+              {t('Resolución {resolucion}. Puede diferir de la topografía actual. No apto para diseño de obras sin relevamiento GPS profesional.', {
+                resolucion: oracion(rotuloResolucion(datos.resolucion)),
+              })}
             </p>
           </div>
         </>
@@ -203,6 +222,7 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
  * esos mismos dos puntos: 20,2 % contra 30,8 %.
  */
 function BaseDelDato({ datos }: { datos: DatosTopografia }) {
+  const tr = useTextosRicos();
   const denso = datos.base === 'grilla_densa';
   return (
     <div className={`rounded-lg px-2.5 py-2 text-[11px] leading-relaxed flex items-start gap-1.5 ${
@@ -213,20 +233,15 @@ function BaseDelDato({ datos }: { datos: DatosTopografia }) {
       <span>
         {denso ? (
           <>
-            Medido sobre{' '}
-            <span className="font-mono font-medium text-ink-900">
-              {formatearNumero(datos.celdas_densas ?? 0)}
-            </span>{' '}
-            celdas del relieve que caen adentro del perímetro. Es el mismo relieve que dibuja las
-            curvas de nivel, así que el máximo de acá y el rótulo de la curva más alta coinciden.
+            {tr('Medido sobre *{celdas}* celdas del relieve que caen adentro del perímetro. Es el mismo relieve que dibuja las curvas de nivel, así que el máximo de acá y el rótulo de la curva más alta coinciden.', {
+              celdas: formatearNumero(datos.celdas_densas ?? 0),
+            }, (x) => <span className="font-mono font-medium text-ink-900">{x}</span>)}
           </>
         ) : (
           <>
-            <span className="font-medium text-ink-900">Es una muestra</span> de{' '}
-            <span className="font-mono font-medium text-ink-900">{datos.muestra_n ?? '—'}</span>{' '}
-            puntos —los mojones, el centro y una grilla interior—, no el relieve completo: un pico o
-            una vaguada entre dos puntos no aparece, y la pendiente general sale de los dos extremos
-            de esa muestra. Calculá el relieve para que estos números salgan de todas las celdas.
+            {tr('*Es una muestra* de *{puntos}* puntos —los mojones, el centro y una grilla interior—, no el relieve completo: un pico o una vaguada entre dos puntos no aparece, y la pendiente general sale de los dos extremos de esa muestra. Calculá el relieve para que estos números salgan de todas las celdas.', {
+              puntos: datos.muestra_n ?? '—',
+            }, (x, i) => (i === 0 ? <span className="font-medium text-ink-900">{x}</span> : <span className="font-mono font-medium text-ink-900">{x}</span>))}
           </>
         )}
       </span>
@@ -249,6 +264,7 @@ function TopoCard({ label, value, sub }: { label: string; value: string; sub: st
 // ─── Gráfico de barras: elevación por mojón ───────────────────────────────────
 
 function ElevacionChart({ puntos }: { puntos: DatosTopografia['puntos'] }) {
+  const t = useTextos();
   if (puntos.length === 0) return null;
 
   const elevs  = puntos.map(p => p.elevation);
@@ -260,7 +276,7 @@ function ElevacionChart({ puntos }: { puntos: DatosTopografia['puntos'] }) {
   return (
     <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
       <div className="px-3 py-2 border-b border-bone-200">
-        <p className="text-xs font-medium text-ink-700">Perfil de elevación (mojones)</p>
+        <p className="text-xs font-medium text-ink-700">{t('Perfil de elevación (mojones)')}</p>
       </div>
       <div className="px-3 pt-3 pb-1">
         <div className="flex items-end gap-1" style={{ height: HEIGHT }}>
@@ -289,8 +305,8 @@ function ElevacionChart({ puntos }: { puntos: DatosTopografia['puntos'] }) {
           ))}
         </div>
         <div className="flex justify-between text-[9px] text-ink-700/40 mt-0.5">
-          <span>min {minE.toFixed(0)} m</span>
-          <span>max {maxE.toFixed(0)} m</span>
+          <span>{t('min {cota} m', { cota: minE.toFixed(0) })}</span>
+          <span>{t('max {cota} m', { cota: maxE.toFixed(0) })}</span>
         </div>
       </div>
     </div>

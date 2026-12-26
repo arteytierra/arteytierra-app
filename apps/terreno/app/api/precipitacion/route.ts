@@ -1,6 +1,7 @@
 import { SITE_ORIGIN } from '@/lib/http';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { requierePlan } from '@/lib/auth/apiGuard';
+import { decirEnLaRuta } from '@/lib/idiomaRuta';
 
 /**
  * Precipitación mensual de CHIRPS (~5 km), vía la API de ClimateSERV (SERVIR).
@@ -124,10 +125,10 @@ export async function GET(req: Request) {
   const lng  = parseFloat(p.get('lng') ?? '');
   const job  = p.get('job');
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-    return new Response('Missing lat/lng', { status: 400 });
+    return json({ error: await decirEnLaRuta(t => t('Faltan lat/lng.')) }, 400);
   }
   if (Math.abs(lat) > LAT_MAX) {
-    return json({ estado: 'no_disponible', motivo: `CHIRPS sólo cubre entre ${LAT_MAX}°S y ${LAT_MAX}°N.` });
+    return json({ estado: 'no_disponible', motivo: await decirEnLaRuta(t => t('CHIRPS sólo cubre entre {tope}°S y {tope}°N.', { tope: LAT_MAX })) });
   }
 
   const clave    = `precip_chirps:${celda(lat)},${celda(lng)}`;
@@ -144,9 +145,9 @@ export async function GET(req: Request) {
     try {
       nuevo = await encolar(lat, lng);
     } catch {
-      return json({ estado: 'error', motivo: 'ClimateSERV no responde.' }, 503);
+      return json({ estado: 'error', motivo: await decirEnLaRuta(t => t('ClimateSERV no responde.')) }, 503);
     }
-    if (!nuevo) return json({ estado: 'error', motivo: 'ClimateSERV rechazó el pedido.' }, 502);
+    if (!nuevo) return json({ estado: 'error', motivo: await decirEnLaRuta(t => t('ClimateSERV rechazó el pedido.')) }, 502);
     await cacheSet(claveJob, { id: nuevo }, TTL_JOB);
     return json({ estado: 'procesando', job: nuevo, progreso: 0 });
   }
@@ -166,7 +167,7 @@ export async function GET(req: Request) {
     const r = await fetch(`${API}/getDataFromRequest/?id=${idJob}`, { signal: AbortSignal.timeout(30_000) });
     const j = await r.json() as { data?: RegistroCS[] };
     const clima = climatologia(j.data ?? []);
-    if (!clima) return json({ estado: 'no_disponible', motivo: 'CHIRPS no tiene datos para este punto.' });
+    if (!clima) return json({ estado: 'no_disponible', motivo: await decirEnLaRuta(t => t('CHIRPS no tiene datos para este punto.')) });
     await cacheSet(clave, clima, TTL_DATO);
     return json({ estado: 'listo', ...clima });
   } catch {

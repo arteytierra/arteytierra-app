@@ -2,7 +2,19 @@
  * Importación de coordenadas desde KML, KMZ y CSV.
  * Todo corre en el browser — no hay uploads a servidor.
  */
+import { Falla } from './falla';
 import type { Mojon } from './types';
+
+/** Por qué no se pudo leer un archivo de coordenadas. */
+export const FALLAS_IMPORTAR = {
+  kmz: 'No se pudo leer el archivo KMZ.',
+  kmz_sin_kml: 'El KMZ no contiene un archivo .kml.',
+  kml_vacio: 'Archivo .kml vacío.',
+  csv_vacio: 'El CSV no tiene datos.',
+  csv_columnas: 'El CSV necesita columnas «lat» y «lng» (o latitude/longitude). Columnas encontradas: {columnas}.',
+  csv_sin_coordenadas: 'No se encontraron coordenadas válidas en el CSV.',
+  sin_coordenadas: 'No se encontraron coordenadas en el archivo.',
+} as const;
 
 // ─── KML ─────────────────────────────────────────────────────────────────────
 
@@ -64,11 +76,11 @@ export async function importarKMZ(file: File): Promise<Mojon[]> {
 
   return new Promise((resolve, reject) => {
     unzip(uint8, (err, files) => {
-      if (err) { reject(new Error('No se pudo leer el archivo KMZ.')); return; }
+      if (err) { reject(new Falla({ clave: FALLAS_IMPORTAR.kmz })); return; }
       const kmlEntry = Object.entries(files).find(([name]) => name.endsWith('.kml'));
-      if (!kmlEntry) { reject(new Error('El KMZ no contiene un archivo .kml.')); return; }
+      if (!kmlEntry) { reject(new Falla({ clave: FALLAS_IMPORTAR.kmz_sin_kml })); return; }
       const [, bytes] = kmlEntry;
-      if (!bytes) { reject(new Error('Archivo .kml vacío.')); return; }
+      if (!bytes) { reject(new Falla({ clave: FALLAS_IMPORTAR.kml_vacio })); return; }
       const text = new TextDecoder().decode(bytes);
       resolve(buildMojones(coordsFromKMLString(text)));
     });
@@ -81,17 +93,14 @@ export async function importarKMZ(file: File): Promise<Mojon[]> {
 export async function importarCSV(file: File): Promise<Mojon[]> {
   const text = await file.text();
   const lines = text.split(/\r?\n/).filter(l => l.trim());
-  if (lines.length < 2) throw new Error('El CSV no tiene datos.');
+  if (lines.length < 2) throw new Falla({ clave: FALLAS_IMPORTAR.csv_vacio });
 
   const header = lines[0]?.toLowerCase().split(/[,;\t]/).map(h => h.trim()) ?? [];
   const latIdx = header.findIndex(h => ['lat', 'latitude', 'latitud', 'y'].includes(h));
   const lngIdx = header.findIndex(h => ['lng', 'lon', 'long', 'longitude', 'longitud', 'x'].includes(h));
 
   if (latIdx === -1 || lngIdx === -1) {
-    throw new Error(
-      'El CSV necesita columnas "lat" y "lng" (o latitude/longitude). ' +
-      `Columnas encontradas: ${header.join(', ')}`,
-    );
+    throw new Falla({ clave: FALLAS_IMPORTAR.csv_columnas, datos: { columnas: header.join(', ') } });
   }
 
   const puntos: Array<{ lat: number; lng: number }> = [];
@@ -102,14 +111,14 @@ export async function importarCSV(file: File): Promise<Mojon[]> {
     if (!isNaN(lat) && !isNaN(lng)) puntos.push({ lat, lng });
   }
 
-  if (puntos.length === 0) throw new Error('No se encontraron coordenadas válidas en el CSV.');
+  if (puntos.length === 0) throw new Falla({ clave: FALLAS_IMPORTAR.csv_sin_coordenadas });
   return buildMojones(puntos);
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function buildMojones(puntos: Array<{ lat: number; lng: number }>): Mojon[] {
-  if (puntos.length === 0) throw new Error('No se encontraron coordenadas en el archivo.');
+  if (puntos.length === 0) throw new Falla({ clave: FALLAS_IMPORTAR.sin_coordenadas });
   return puntos.map((p, i) => ({
     id: crypto.randomUUID(),
     numero: i + 1,

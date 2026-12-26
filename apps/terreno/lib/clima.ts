@@ -11,6 +11,7 @@
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { fuentesRegionalesClima } from './climaFuentes';
 import { diagnosticarAltura, type CorreccionAltura } from './climaAltura';
+import { Falla } from './falla';
 import { rotuloKoppen } from './koppenTexto';
 import { azimutDeRumbo, rosaDelViento, rumboDeAzimut } from './viento';
 
@@ -370,6 +371,12 @@ export function mesesDePower(
   return meses;
 }
 
+/** Por qué no hay clima, cuando la ruta no llegó a explicarlo. */
+export const FALLAS_CLIMA = {
+  demora: 'El servidor de clima (NASA POWER) tardó demasiado. Reintentá en unos segundos.',
+  codigo: 'El servidor de clima respondió {codigo}. Reintentá en unos segundos.',
+} as const;
+
 export async function obtenerClima(lat: number, lng: number): Promise<DatosClima> {
   const url = `/api/clima?lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}`;
 
@@ -380,14 +387,12 @@ export async function obtenerClima(lat: number, lng: number): Promise<DatosClima
   try {
     json = await res.json() as PowerResponse & { error?: string };
   } catch {
-    throw new Error(
-      res.ok
-        ? 'El servidor de clima (NASA POWER) tardó demasiado. Reintentá en unos segundos.'
-        : `El servidor de clima respondió ${res.status}. Reintentá en unos segundos.`,
-    );
+    throw new Falla(res.ok
+      ? { clave: FALLAS_CLIMA.demora }
+      : { clave: FALLAS_CLIMA.codigo, datos: { codigo: res.status } });
   }
   if (json.error) throw new Error(json.error);
-  if (!res.ok) throw new Error(`NASA POWER respondió con error ${res.status}.`);
+  if (!res.ok) throw new Falla({ clave: FALLAS_CLIMA.codigo, datos: { codigo: res.status } });
   const param = json.properties.parameter;
 
   // La altura de la celda, que POWER manda y hasta ahora se tiraba. Con ella se
@@ -444,6 +449,17 @@ export async function obtenerClima(lat: number, lng: number): Promise<DatosClima
 // ─── Köppen de 1 km (global) ──────────────────────────────────────────────────
 
 /**
+ * Por qué no hay clase del mapa. Va adentro de una oración de la pantalla, así
+ * que cada motivo es un pedazo fijo que el catálogo puede tener entero.
+ */
+export const MOTIVOS_KOPPEN = {
+  error: 'el mapa respondió con un error',
+  sin_clase: 'el mapa respondió sin la clase',
+  demora: 'el mapa tardó más de 12 s',
+  sin_respuesta: 'no se pudo consultar el mapa',
+} as const;
+
+/**
  * Clase Köppen leída del mapa de 1 km de Beck et al. (2023). Devuelve `null`
  * ante cualquier problema —incluido el océano, donde el mapa no tiene clase— y
  * el llamador se queda con el Köppen calculado a partir de las medias.
@@ -469,7 +485,7 @@ async function obtenerKoppenBeck(
       { signal: AbortSignal.timeout(12_000) },
     );
     if (!res.ok) {
-      return { ...vacio, falla: `el mapa respondió ${res.status}` };
+      return { ...vacio, falla: MOTIVOS_KOPPEN.error };
     }
     const json = await res.json() as {
       koppen?: Koppen;
@@ -483,7 +499,7 @@ async function obtenerKoppenBeck(
     // `sinDatos` no es una falla: es el mapa diciendo que ahí no hay clase
     // (océano). Ese caso se queda sin `falla` a propósito.
     if (json.sinDatos) return vacio;
-    if (!json.koppen) return { ...vacio, falla: 'el mapa respondió sin la clase' };
+    if (!json.koppen) return { ...vacio, falla: MOTIVOS_KOPPEN.sin_clase };
     const d = json.deriva;
     return {
       koppen: json.koppen,
@@ -499,7 +515,7 @@ async function obtenerKoppenBeck(
     };
   } catch (e) {
     const timeout = e instanceof DOMException && e.name === 'TimeoutError';
-    return { ...vacio, falla: timeout ? 'el mapa tardó más de 12 s' : 'no se pudo consultar el mapa' };
+    return { ...vacio, falla: timeout ? MOTIVOS_KOPPEN.demora : MOTIVOS_KOPPEN.sin_respuesta };
   }
 }
 

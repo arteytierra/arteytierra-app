@@ -20,6 +20,7 @@ import type { GrupoHidro } from '@/lib/cuenca';
 import type { DatosClima } from '@/lib/clima';
 import { MESES } from '@/lib/clima';
 import { EscurrimientoTabla } from './EscurrimientoTabla';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 /** Superficies que son ladera y no obra: las únicas que la tabla 8.3 cubre. */
 const SUELO_NATURAL = new Set<TipoSuperficie>(['suelo_pasto', 'suelo_bosque', 'suelo_cultivo']);
@@ -44,19 +45,29 @@ interface Props {
 }
 
 export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, grupoHidro = null, onSnapshot, snapshotInicial }: Props) {
-  const [superficies, setSuperficies] = useState<Superficie[]>(
-    snapshotInicial?.superficies?.length ? snapshotInicial.superficies : [nuevaSuperficieDefault()]);
-  const [consumos,    setConsumos]    = useState<ConsumoCategoria[]>(
-    snapshotInicial?.consumoCategorias?.length ? snapshotInicial.consumoCategorias : [nuevaConsumoDefault()]);
+  const t = useTextos();
+  const tr = useTextosRicos();
+  // El nombre de cada fila nace en el idioma de la pantalla y se guarda así: desde
+  // que existe es de quien lo cargó, que lo puede cambiar.
+  const [superficies, setSuperficies] = useState<Superficie[]>(() => {
+    if (snapshotInicial?.superficies?.length) return snapshotInicial.superficies;
+    const una = nuevaSuperficieDefault();
+    return [{ ...una, nombre: t(una.nombre) }];
+  });
+  const [consumos,    setConsumos]    = useState<ConsumoCategoria[]>(() => {
+    if (snapshotInicial?.consumoCategorias?.length) return snapshotInicial.consumoCategorias;
+    const uno = nuevaConsumoDefault();
+    return [{ ...uno, nombre: t(uno.nombre) }];
+  });
 
   // ── Superficies ─────────────────────────────────────────────────────────────
   const agregarSuperficie = useCallback(() => {
     setSuperficies(prev => [...prev, {
       ...nuevaSuperficieDefault(),
       id: crypto.randomUUID(),
-      nombre: `Superficie ${prev.length + 1}`,
+      nombre: t('Superficie {n}', { n: prev.length + 1 }),
     }]);
-  }, []);
+  }, [t]);
 
   const eliminarSuperficie = useCallback((id: string) => {
     setSuperficies(prev => prev.filter(s => s.id !== id));
@@ -79,11 +90,11 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
     setConsumos(prev => [...prev, {
       id:                    crypto.randomUUID(),
       tipo,
-      nombre:                ref.label,
+      nombre:                t(ref.label),
       cantidad:              tipo === 'domestico' ? 4 : tipo === 'huerta' ? 50 : tipo === 'cultivo_extensivo' ? 1 : 10,
       litros_dia_por_unidad: ref.litros_dia_por_unidad,
     }]);
-  }, []);
+  }, [t]);
 
   const eliminarConsumo = useCallback((id: string) => {
     setConsumos(prev => prev.filter(c => c.id !== id));
@@ -95,11 +106,11 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
       const next = { ...c, ...campo };
       if (campo.tipo) {
         next.litros_dia_por_unidad = CONSUMO_REFS[campo.tipo].litros_dia_por_unidad;
-        next.nombre = CONSUMO_REFS[campo.tipo].label;
+        next.nombre = t(CONSUMO_REFS[campo.tipo].label);
       }
       return next;
     }));
-  }, []);
+  }, [t]);
 
   // ── Cálculo ─────────────────────────────────────────────────────────────────
   const precipMensual = useMemo(
@@ -147,14 +158,14 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
       <div className="text-center py-8 px-4 space-y-3">
         <Cloud className="w-8 h-8 text-moss-700/40 mx-auto" />
         <p className="text-xs text-ink-700/60 leading-relaxed">
-          Para calcular la captación necesitás cargar los datos climáticos del terreno.
+          {t('Para calcular la captación necesitás cargar los datos climáticos del terreno.')}
         </p>
         <button
           onClick={onIrAClima}
           className="mx-auto flex items-center gap-1.5 px-4 py-2 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded-lg text-xs font-medium transition-colors"
         >
           <Cloud className="w-3.5 h-3.5" />
-          Ir a Clima y cargar datos
+          {t('Ir a Clima y cargar datos')}
         </button>
       </div>
     );
@@ -163,18 +174,18 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-        Captación de agua de lluvia
+        {t('Captación de agua de lluvia')}
       </p>
 
       {/* ── Superficies de captación ─────────────────────────────────────────── */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-ink-700">Superficies de captación</p>
+          <p className="text-xs font-medium text-ink-700">{t('Superficies de captación')}</p>
           <button
             onClick={agregarSuperficie}
             className="flex items-center gap-1 text-xs text-moss-700 hover:text-moss-900 transition-colors"
           >
-            <Plus className="w-3 h-3" />Agregar
+            <Plus className="w-3 h-3" />{t('Agregar')}
           </button>
         </div>
         {superficies.map(s => (
@@ -192,7 +203,7 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
       {/* ── Categorías de consumo ────────────────────────────────────────────── */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-ink-700">Consumo por categoría</p>
+          <p className="text-xs font-medium text-ink-700">{t('Consumo por categoría')}</p>
           <AgregarConsumoMenu onAgregar={agregarConsumo} />
         </div>
         {consumos.map(c => (
@@ -206,11 +217,10 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
         ))}
         {resultado && (
           <p className="text-xs text-ink-700/50 text-right">
-            Total consumo:{' '}
-            <span className="font-mono font-medium text-ink-900">
-              {resultado.consumo_total_litros_dia.toFixed(0)} L/día ·{' '}
-              {resultado.consumo_anual_m3.toFixed(1)} m³/año
-            </span>
+            {tr('Total consumo: *{consumo_total_litros_dia} L/día · {consumo_anual} m³/año*', {
+              consumo_total_litros_dia: resultado.consumo_total_litros_dia.toFixed(0),
+              consumo_anual: resultado.consumo_anual_m3.toFixed(1),
+            }, (x) => <span className="font-mono font-medium text-ink-900">{x}</span>)}
           </p>
         )}
       </div>
@@ -222,7 +232,7 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
           <div className="grid grid-cols-2 gap-2">
             <div className="bg-white rounded-xl p-3 border border-bone-200">
               <p className="text-xs text-water-500 flex items-center gap-1 mb-1">
-                <Droplets className="w-3 h-3" />Captación anual
+                <Droplets className="w-3 h-3" />{t('Captación anual')}
               </p>
               <p className="font-mono text-sm font-bold text-ink-900">
                 {resultado.captacion_anual_m3.toFixed(1)} m³
@@ -232,12 +242,14 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
               </p>
             </div>
             <div className={`rounded-xl p-3 border ${resultado.balance_anual_m3 >= 0 ? 'bg-moss-50 border-moss-200' : 'bg-clay-100 border-clay-200'}`}>
-              <p className="text-xs text-ink-700/60 mb-1">Balance anual</p>
+              <p className="text-xs text-ink-700/60 mb-1">{t('Balance anual')}</p>
               <p className={`font-mono text-sm font-bold ${resultado.balance_anual_m3 >= 0 ? 'text-moss-700' : 'text-clay-700'}`}>
                 {resultado.balance_anual_m3 > 0 ? '+' : ''}{resultado.balance_anual_m3.toFixed(1)} m³
               </p>
               <p className="text-xs text-ink-700/50">
-                {resultado.meses_deficit} mes{resultado.meses_deficit !== 1 ? 'es' : ''} c/ déficit
+                {resultado.meses_deficit === 1
+                  ? t('1 mes con déficit')
+                  : t('{meses} meses con déficit', { meses: resultado.meses_deficit })}
               </p>
             </div>
           </div>
@@ -250,12 +262,12 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
               areaHa={Math.round(ladera.ha * 100) / 100}
               texturaSuelo={texturaSuelo}
               comparar={{
-                label: 'coeficiente de escorrentía',
+                label: t('coeficiente de escorrentía'),
                 m3: Math.round(resultado.captacion_por_superficie
                   .filter(s => ladera.ids.has(s.id))
                   .reduce((a, s) => a + s.anual_m3, 0)),
               }}
-              queCapta="las superficies de suelo"
+              queCapta={t('las superficies de suelo')}
             />
           )}
 
@@ -263,13 +275,13 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
           {resultado.captacion_por_superficie.length > 1 && (
             <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
               <div className="px-3 py-2 border-b border-bone-200">
-                <p className="text-xs font-medium text-ink-700">Captación por superficie</p>
+                <p className="text-xs font-medium text-ink-700">{t('Captación por superficie')}</p>
               </div>
               <table className="w-full text-xs">
                 <thead>
                   <tr className="bg-bone-50 border-b border-bone-200">
-                    <th className="text-left px-3 py-1.5 text-ink-700/60 font-medium">Superficie</th>
-                    <th className="text-right px-2 py-1.5 text-water-500 font-medium">Anual (m³)</th>
+                    <th className="text-left px-3 py-1.5 text-ink-700/60 font-medium">{t('Superficie')}</th>
+                    <th className="text-right px-2 py-1.5 text-water-500 font-medium">{t('Anual (m³)')}</th>
                     <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">%</th>
                   </tr>
                 </thead>
@@ -290,14 +302,14 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
           {resultado.consumo_por_categoria.length > 1 && (
             <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
               <div className="px-3 py-2 border-b border-bone-200">
-                <p className="text-xs font-medium text-ink-700">Consumo por categoría</p>
+                <p className="text-xs font-medium text-ink-700">{t('Consumo por categoría')}</p>
               </div>
               <table className="w-full text-xs">
                 <thead>
                   <tr className="bg-bone-50 border-b border-bone-200">
-                    <th className="text-left px-3 py-1.5 text-ink-700/60 font-medium">Categoría</th>
-                    <th className="text-right px-2 py-1.5 text-clay-700 font-medium">L/día</th>
-                    <th className="text-right px-2 py-1.5 text-clay-700 font-medium">Anual (m³)</th>
+                    <th className="text-left px-3 py-1.5 text-ink-700/60 font-medium">{t('Categoría')}</th>
+                    <th className="text-right px-2 py-1.5 text-clay-700 font-medium">{t('L/día')}</th>
+                    <th className="text-right px-2 py-1.5 text-clay-700 font-medium">{t('Anual (m³)')}</th>
                     <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">%</th>
                   </tr>
                 </thead>
@@ -317,23 +329,23 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
 
           {/* Balance estacional */}
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-ink-700">Balance estacional</p>
+            <p className="text-xs font-medium text-ink-700">{t('Balance estacional')}</p>
             <div className="grid grid-cols-2 gap-2">
-              {resultado.balance_trimestral.map(t => {
-                const ok = t.balance_m3 >= 0;
+              {resultado.balance_trimestral.map(tri => {
+                const ok = tri.balance_m3 >= 0;
                 return (
                   <div
-                    key={t.nombre}
+                    key={tri.nombre}
                     className={`rounded-xl p-2.5 border ${ok ? 'bg-moss-50 border-moss-200' : 'bg-clay-100 border-clay-200'}`}
                   >
-                    <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">{t.nombre}</p>
-                    <p className="text-[9px] text-ink-700/50 mb-1">{t.meses_label}</p>
+                    <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">{t(tri.nombre)}</p>
+                    <p className="text-[9px] text-ink-700/50 mb-1">{t(tri.meses_label)}</p>
                     <p className={`font-mono text-xs font-bold ${ok ? 'text-moss-700' : 'text-clay-700'}`}>
-                      {t.balance_m3 > 0 ? '+' : ''}{t.balance_m3.toFixed(1)} m³
+                      {tri.balance_m3 > 0 ? '+' : ''}{tri.balance_m3.toFixed(1)} m³
                     </p>
                     <div className="text-[9px] text-ink-700/50 mt-0.5 space-y-0.5">
-                      <div>↓ {t.captacion_m3.toFixed(1)} m³ capt.</div>
-                      <div>↑ {t.consumo_m3.toFixed(1)} m³ cons.</div>
+                      <div>{t('↓ {captacion} m³ capt.', { captacion: tri.captacion_m3.toFixed(1) })}</div>
+                      <div>{t('↑ {consumo} m³ cons.', { consumo: tri.consumo_m3.toFixed(1) })}</div>
                     </div>
                   </div>
                 );
@@ -372,6 +384,7 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
 // ─── Menú para agregar categoría de consumo ───────────────────────────────────
 
 function AgregarConsumoMenu({ onAgregar }: { onAgregar: (t: TipoConsumo) => void }) {
+  const t = useTextos();
   const [abierto, setAbierto] = useState(false);
   const tipos = Object.entries(CONSUMO_REFS) as [TipoConsumo, typeof CONSUMO_REFS[TipoConsumo]][];
 
@@ -381,7 +394,7 @@ function AgregarConsumoMenu({ onAgregar }: { onAgregar: (t: TipoConsumo) => void
         onClick={() => setAbierto(v => !v)}
         className="flex items-center gap-1 text-xs text-moss-700 hover:text-moss-900 transition-colors"
       >
-        <Plus className="w-3 h-3" />Agregar
+        <Plus className="w-3 h-3" />{t('Agregar')}
       </button>
       {abierto && (
         <>
@@ -393,8 +406,8 @@ function AgregarConsumoMenu({ onAgregar }: { onAgregar: (t: TipoConsumo) => void
                 onClick={() => { onAgregar(key); setAbierto(false); }}
                 className="w-full text-left px-3 py-2 text-xs hover:bg-bone-50 transition-colors"
               >
-                <span className="font-medium text-ink-900">{info.label}</span>
-                <span className="block text-ink-700/50 text-[10px]">{info.descripcion}</span>
+                <span className="font-medium text-ink-900">{t(info.label)}</span>
+                <span className="block text-ink-700/50 text-[10px]">{t(info.descripcion)}</span>
               </button>
             ))}
           </div>
@@ -415,6 +428,8 @@ function SuperficieRow({
   soloUna: boolean;
   grupoHidro: GrupoHidro | null;
 }) {
+  const t = useTextos();
+  const oracion = useOracion();
   const inputCls =
     'w-full px-2 py-1.5 rounded-md border border-bone-200 bg-white text-ink-950 text-xs focus:outline-none focus:ring-2 focus:ring-moss-500/30 focus:border-moss-500 transition-colors';
 
@@ -429,7 +444,7 @@ function SuperficieRow({
       <div className="flex items-center gap-2">
         <input
           className="flex-1 px-2 py-1.5 rounded-md border border-bone-200 bg-white text-ink-950 text-xs focus:outline-none focus:ring-2 focus:ring-moss-500/30 focus:border-moss-500 transition-colors font-medium"
-          placeholder="Nombre"
+          placeholder={t('Nombre')}
           value={superficie.nombre}
           onChange={e => onUpdate({ nombre: e.target.value })}
         />
@@ -452,14 +467,14 @@ function SuperficieRow({
         {(Object.entries(TIPOS_SUPERFICIE) as [TipoSuperficie, typeof TIPOS_SUPERFICIE[TipoSuperficie]][]).map(
           ([key, info]) => (
             <option key={key} value={key}>
-              {info.label} (C={coefDeSuperficie(key, grupoHidro).coef})
+              {t(info.label)} (C={coefDeSuperficie(key, grupoHidro).coef})
             </option>
           ),
         )}
       </select>
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="block text-xs text-ink-700/60 mb-1">Área (m²)</label>
+          <label className="block text-xs text-ink-700/60 mb-1">{t('Área (m²)')}</label>
           <input
             type="number" min={0.1} step={0.5} value={superficie.area_m2}
             onChange={e => onUpdate({ area_m2: parseFloat(e.target.value) || 0 })}
@@ -467,7 +482,7 @@ function SuperficieRow({
           />
         </div>
         <div>
-          <label className="block text-xs text-ink-700/60 mb-1">Coef. escorrentía</label>
+          <label className="block text-xs text-ink-700/60 mb-1">{t('Coef. escorrentía')}</label>
           <input
             type="number" min={0} max={1} step={0.05} value={superficie.coef}
             onChange={e => onUpdate({ coef: parseFloat(e.target.value) || 0, tipo: 'personalizado' })}
@@ -478,17 +493,19 @@ function SuperficieRow({
 
       {resuelto.origen === 'predio' && !editado && (
         <p className="text-[10px] leading-relaxed text-moss-700">
-          C = {resuelto.coef} sale del suelo de este predio (grupo hidrológico{' '}
-          {grupoHidro}), no de una tabla general.
+          {t('C = {coef} sale del suelo de este predio (grupo hidrológico {grupo}), no de una tabla general.', {
+            coef: resuelto.coef, grupo: grupoHidro ?? '—',
+          })}
         </p>
       )}
       {resuelto.aviso && !editado && (
-        <p className="text-[10px] leading-relaxed text-ink-700/60">{resuelto.aviso}</p>
+        <p className="text-[10px] leading-relaxed text-ink-700/60">{oracion(resuelto.aviso)}</p>
       )}
       {editado && (
         <p className="text-[10px] leading-relaxed text-ink-700/60">
-          Coeficiente puesto a mano. El que corresponde a{' '}
-          {TIPOS_SUPERFICIE[superficie.tipo].label.toLowerCase()} acá es {resuelto.coef}.
+          {t('Coeficiente puesto a mano. Para «{superficie}», acá corresponde {coef}.', {
+            superficie: t(TIPOS_SUPERFICIE[superficie.tipo].label), coef: resuelto.coef,
+          })}
         </p>
       )}
     </div>
@@ -505,6 +522,8 @@ function ConsumoRow({
   onDelete: () => void;
   soloUna: boolean;
 }) {
+  const t = useTextos();
+  const tr = useTextosRicos();
   const inputCls =
     'w-full px-2 py-1.5 rounded-md border border-bone-200 bg-white text-ink-950 text-xs focus:outline-none focus:ring-2 focus:ring-moss-500/30 focus:border-moss-500 transition-colors';
 
@@ -516,7 +535,7 @@ function ConsumoRow({
       <div className="flex items-center gap-2">
         <input
           className="flex-1 px-2 py-1.5 rounded-md border border-bone-200 bg-white text-ink-950 text-xs focus:outline-none focus:ring-2 focus:ring-moss-500/30 focus:border-moss-500 transition-colors font-medium"
-          placeholder="Nombre"
+          placeholder={t('Nombre')}
           value={consumo.nombre}
           onChange={e => onUpdate({ nombre: e.target.value })}
         />
@@ -533,14 +552,14 @@ function ConsumoRow({
       >
         {(Object.entries(CONSUMO_REFS) as [TipoConsumo, typeof CONSUMO_REFS[TipoConsumo]][]).map(
           ([key, info]) => (
-            <option key={key} value={key}>{info.label}</option>
+            <option key={key} value={key}>{t(info.label)}</option>
           ),
         )}
       </select>
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label className="block text-xs text-ink-700/60 mb-1">
-            Cantidad ({ref.unidad})
+            {t('Cantidad ({unidad})', { unidad: t(ref.unidad) })}
           </label>
           <input
             type="number" min={0.1} step={consumo.tipo === 'huerta' || consumo.tipo === 'cultivo_extensivo' ? 0.5 : 1}
@@ -550,7 +569,7 @@ function ConsumoRow({
           />
         </div>
         <div>
-          <label className="block text-xs text-ink-700/60 mb-1">L/día por unidad</label>
+          <label className="block text-xs text-ink-700/60 mb-1">{t('L/día por unidad')}</label>
           <input
             type="number" min={0.01} step={0.1}
             value={consumo.litros_dia_por_unidad}
@@ -560,10 +579,10 @@ function ConsumoRow({
         </div>
       </div>
       <p className="text-xs text-ink-700/50">
-        Total:{' '}
-        <span className="font-mono font-medium text-clay-700">{totalLitros.toFixed(1)} L/día</span>
-        {' · '}
-        <span className="font-mono text-ink-700/40">{(totalLitros * 365 / 1000).toFixed(1)} m³/año</span>
+        {tr('Total: *{litros} L/día* · *{volumen} m³/año*', {
+          litros: totalLitros.toFixed(1),
+          volumen: (totalLitros * 365 / 1000).toFixed(1),
+        }, (x, i) => (i === 0 ? <span className="font-mono font-medium text-clay-700">{x}</span> : <span className="font-mono text-ink-700/40">{x}</span>))}
       </p>
     </div>
   );
@@ -581,6 +600,8 @@ function TanqueCard({
   captacionAnual: number;
   techoNecesario: number | null;
 }) {
+  const t = useTextos();
+  const tr = useTextosRicos();
   const color = mesesDeficit === 0 ? 'moss' : mesesDeficit <= 3 ? 'sun' : 'clay';
   const bgMap  = { moss: 'bg-moss-50 border-moss-200', sun: 'bg-sun-300/20 border-sun-300', clay: 'bg-clay-100 border-clay-200' };
   const txtMap = { moss: 'text-moss-700', sun: 'text-clay-700', clay: 'text-clay-700' };
@@ -588,29 +609,30 @@ function TanqueCard({
   return (
     <div className={`rounded-xl border p-3 ${bgMap[color]}`}>
       <p className="text-xs font-semibold text-ink-700 mb-2">
-        {cierra ? 'Tanque / cisterna recomendado' : 'Lo que falta en el año'}
+        {cierra ? t('Tanque / cisterna recomendado') : t('Lo que falta en el año')}
       </p>
       <p className={`font-mono text-xl font-bold ${txtMap[color]}`}>{volumen.toFixed(1)} m³</p>
-      <p className="text-xs text-ink-700/60 mt-0.5">= {formatearNumero(Math.round(volumen * 1000))} litros</p>
+      <p className="text-xs text-ink-700/60 mt-0.5">{t('= {volumen} litros', {
+        volumen: formatearNumero(Math.round(volumen * 1000)),
+      })}</p>
       {diasCobertura > 0 && (
         <p className="text-xs text-ink-700/70 mt-2">
-          En el mes más seco, la captación cubre aprox.{' '}
-          <span className="font-semibold">{diasCobertura} {diasCobertura === 1 ? 'día' : 'días'}</span> de consumo.
+          {diasCobertura === 1
+            ? tr('En el mes más seco, la captación cubre alrededor de *1 día* de consumo.', undefined, x => <span className="font-semibold">{x}</span>)
+            : tr('En el mes más seco, la captación cubre alrededor de *{dias} días* de consumo.', { dias: diasCobertura }, x => <span className="font-semibold">{x}</span>)}
         </p>
       )}
       {mesesDeficit === 0 && (
-        <p className="text-xs text-moss-700 mt-1">✓ La captación supera el consumo todos los meses.</p>
+        <p className="text-xs text-moss-700 mt-1">{t('✓ La captación supera el consumo todos los meses.')}</p>
       )}
       {!cierra && (
         <p className="text-xs text-ink-700/70 mt-2 leading-snug">
-          Esto <b>no es un tanque</b>: sale de la misma cuenta, pero el año no cierra.
-          Con {captacionAnual.toFixed(1)} m³ de captación anual, una cisterna más
-          grande que eso no se llena nunca, y el problema no es dónde guardar el
-          agua sino que no llega.
-          {techoNecesario != null && <> Para que cierre con lo que hoy se consume
-          hacen falta unos <b className="font-mono">{formatearNumero(techoNecesario)} m²</b> de
-          superficie captante —la que hay rinde eso—, o bajar el consumo, o traer
-          agua de otro lado.</>}
+          {tr('Esto *no es un tanque*: sale de la misma cuenta, pero el año no cierra. Con {captacionAnual} m³ de captación anual, una cisterna más grande que eso no se llena nunca, y el problema no es dónde guardar el agua sino que no llega.', {
+            captacionAnual: captacionAnual.toFixed(1),
+          })}
+          {techoNecesario != null && <>{' '}{tr('Para que cierre con lo que hoy se consume hacen falta unos *{techoNecesario} m²* de superficie captante —la que hay rinde eso—, o bajar el consumo, o traer agua de otro lado.', {
+            techoNecesario: formatearNumero(techoNecesario),
+          }, (x) => <b className="font-mono">{x}</b>)}</>}
         </p>
       )}
     </div>
@@ -620,19 +642,20 @@ function TanqueCard({
 // ─── Gráfico captación vs consumo ────────────────────────────────────────────
 
 function GraficoCaptacion({ captacion, consumo }: { captacion: number[]; consumo: number[] }) {
+  const t = useTextos();
   const maxVal = Math.max(...captacion, ...consumo, 0.1);
   const HEIGHT = 72;
 
   return (
     <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
       <div className="px-3 py-2 border-b border-bone-200 flex items-center justify-between">
-        <p className="text-xs font-medium text-ink-700">Captación vs Consumo mensual (m³)</p>
+        <p className="text-xs font-medium text-ink-700">{t('Captación vs Consumo mensual (m³)')}</p>
         <div className="flex items-center gap-3 text-xs text-ink-700/60">
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-water-500 inline-block" />Capt.
+            <span className="w-2.5 h-2.5 rounded-sm bg-water-500 inline-block" />{t('Capt.')}
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-clay-500 inline-block" />Cons.
+            <span className="w-2.5 h-2.5 rounded-sm bg-clay-500 inline-block" />{t('Cons.')}
           </span>
         </div>
       </div>
@@ -642,10 +665,10 @@ function GraficoCaptacion({ captacion, consumo }: { captacion: number[]; consumo
             const cons = consumo[i] ?? 0;
             return (
               <div key={i} className="flex-1 flex items-end gap-px">
-                <div className="flex-1 flex flex-col justify-end" title={`${MESES[i]}: ${c} m³`}>
+                <div className="flex-1 flex flex-col justify-end" title={t('Captación {mes}: {volumen} m³', { mes: t(MESES[i] ?? ''), volumen: c })}>
                   <div className="bg-water-500 rounded-t-sm opacity-80" style={{ height: (c / maxVal) * HEIGHT, minHeight: 1 }} />
                 </div>
-                <div className="flex-1 flex flex-col justify-end" title={`Consumo ${MESES[i]}: ${cons} m³`}>
+                <div className="flex-1 flex flex-col justify-end" title={t('Consumo {mes}: {volumen} m³', { mes: t(MESES[i] ?? ''), volumen: cons })}>
                   <div className="bg-clay-500 rounded-t-sm opacity-80" style={{ height: (cons / maxVal) * HEIGHT, minHeight: 1 }} />
                 </div>
               </div>
@@ -655,7 +678,7 @@ function GraficoCaptacion({ captacion, consumo }: { captacion: number[]; consumo
         <div className="flex mt-1">
           {MESES.map((m, i) => (
             <div key={i} className="flex-1 text-center">
-              <span className="text-[9px] text-ink-700/50">{m.slice(0, 1)}</span>
+              <span className="text-[9px] text-ink-700/50">{t(m).slice(0, 1)}</span>
             </div>
           ))}
         </div>
@@ -673,19 +696,20 @@ function TablaMensual({
   consumo: number[];
   balance: number[];
 }) {
+  const t = useTextos();
   return (
     <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
       <div className="px-3 py-2 border-b border-bone-200">
-        <p className="text-xs font-medium text-ink-700">Detalle mensual (m³)</p>
+        <p className="text-xs font-medium text-ink-700">{t('Detalle mensual (m³)')}</p>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-xs min-w-[280px]">
           <thead>
             <tr className="bg-bone-50 border-b border-bone-200">
-              <th className="text-left px-3 py-1.5 text-ink-700/60 font-medium">Mes</th>
-              <th className="text-right px-2 py-1.5 text-water-500 font-medium">Capt.</th>
-              <th className="text-right px-2 py-1.5 text-clay-700 font-medium">Cons.</th>
-              <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">Bal.</th>
+              <th className="text-left px-3 py-1.5 text-ink-700/60 font-medium">{t('Mes')}</th>
+              <th className="text-right px-2 py-1.5 text-water-500 font-medium">{t('Capt.')}</th>
+              <th className="text-right px-2 py-1.5 text-clay-700 font-medium">{t('Cons.')}</th>
+              <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">{t('Bal.')}</th>
             </tr>
           </thead>
           <tbody>
@@ -693,7 +717,7 @@ function TablaMensual({
               const b = balance[i] ?? 0;
               return (
                 <tr key={i} className={`border-t border-bone-200/50 ${i % 2 === 0 ? '' : 'bg-bone-50/60'}`}>
-                  <td className="px-3 py-1.5 font-medium text-ink-700">{mes}</td>
+                  <td className="px-3 py-1.5 font-medium text-ink-700">{t(mes)}</td>
                   <td className="px-2 py-1.5 text-right font-mono text-water-500">{(captacion[i] ?? 0).toFixed(1)}</td>
                   <td className="px-2 py-1.5 text-right font-mono text-clay-700">{(consumo[i] ?? 0).toFixed(1)}</td>
                   <td className={`px-3 py-1.5 text-right font-mono font-semibold ${b >= 0 ? 'text-moss-700' : 'text-clay-700'}`}>

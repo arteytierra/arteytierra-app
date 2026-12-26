@@ -3,8 +3,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { ACEQUIA_PLANS, acequiaMejorPlan } from '@arteytierra/config/acequia';
+import { oracion } from '@/lib/aviso';
 import {
-  ASIENTOS_POR_ESTUDIO, asientosLibres, mensajeDeRechazo, normalizarMail, normalizarNota,
+  ASIENTOS_POR_ESTUDIO, PLANTILLAS_ASIENTO, asientosLibres, mensajeDeRechazo, normalizarMail, normalizarNota,
 } from '@/lib/asientos';
 
 /*
@@ -213,30 +214,50 @@ describe('lo que lee el titular cuando la base dice que no', () => {
   it('cada rechazo del trigger llega con su motivo', () => {
     // El trigger y el CHECK del mail comparten codigo (23514). Mirando solo el
     // codigo, con el tope lleno la pantalla decia que el mail no era valido.
-    // Los mensajes salen del SQL vigente: si se agrega un rechazo y no se lo
-    // traduce, falla aca.
+    // Los identificadores salen del SQL vigente: si se agrega un rechazo y no se
+    // le escribe su oracion, sale el texto crudo de la base y falla aca. No se
+    // comparan las dos redacciones: la base dice «cinco» con letras y la
+    // pantalla lo saca del catalogo de planes.
     const rechazos = [...funcionVigente('terreno.limite_asientos')
       .matchAll(/RAISE EXCEPTION '([a-z_]+: [^']+)'/g)].map(m => m[1]!);
     expect(rechazos.length).toBe(3);
-    for (const message of rechazos) {
-      const visto = mensajeDeRechazo({ code: '23514', message });
+    const claves = rechazos.map((message) => {
+      const aviso = mensajeDeRechazo({ code: '23514', message });
+      const visto = oracion(aviso);
       expect(visto, message).not.toMatch(/no parece válido/);
-      // Sin el identificador, que es para el codigo y no para leerse.
+      // Sin el identificador, que es para el codigo y no para leerse, y sin
+      // ninguna marca a medio llenar.
       expect(visto, message).not.toMatch(/^[a-z_]+:/i);
-      expect(message.toLowerCase()).toContain(visto.toLowerCase());
-    }
+      expect(visto, message).not.toMatch(/[{}]/);
+      expect(Object.values(PLANTILLAS_ASIENTO), message).toContain(aviso.clave);
+      return aviso.clave;
+    });
+    expect(new Set(claves).size).toBe(rechazos.length);
+  });
+
+  it('las cuentas que nombra son las del catalogo', () => {
+    const visto = oracion(mensajeDeRechazo({
+      code: '23514', message: 'asiento_propio: tu cuenta ya es una de las cinco',
+    }));
+    expect(visto).toContain(String(ACEQUIA_PLANS.estudio.seats));
+    expect(visto).toContain(String(ASIENTOS_POR_ESTUDIO));
+  });
+
+  it('un rechazo que el codigo no conoce sale como lo escribio la base', () => {
+    expect(oracion(mensajeDeRechazo({ code: '23514', message: 'cosa_nueva: algo que no existe todavia' })))
+      .toBe('Algo que no existe todavia');
   });
 
   it('el CHECK del mail sigue diciendo lo suyo', () => {
-    const visto = mensajeDeRechazo({
+    const visto = oracion(mensajeDeRechazo({
       code: '23514',
       message: 'new row for relation "asientos" violates check constraint "asientos_email_check"',
-    });
+    }));
     expect(visto).toMatch(/no parece válido/);
   });
 
   it('un mail repetido no cuenta de quien es', () => {
-    const visto = mensajeDeRechazo({ code: '23505', message: 'duplicate key value' });
+    const visto = oracion(mensajeDeRechazo({ code: '23505', message: 'duplicate key value' }));
     expect(visto).toMatch(/ya tiene un asiento/);
     expect(visto).not.toMatch(/otro estudio/i);
   });

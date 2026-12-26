@@ -5,6 +5,7 @@ import { haDePuntos } from '@/lib/coordenadas';
 import { obtenerElevacionPuntos } from '@/lib/elevacion';
 import { atribucionDe } from '@/lib/elevacion/atribucion';
 import type { LatLng } from '@/lib/elevacion';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 // geotiff (lectura de COG por range request) requiere Node runtime.
 export const runtime = 'nodejs';
@@ -30,8 +31,12 @@ function claveCanonica(coords: LatLng[]): string {
   return coords.map(c => `${c.lat.toFixed(4)},${c.lng.toFixed(4)}`).sort().join('|');
 }
 
+async function err(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
+}
+
 async function responder(coords: LatLng[]): Promise<Response> {
-  if (coords.length === 0) return new Response('Missing locations', { status: 400, headers: HDRS });
+  if (coords.length === 0) return err(t => t('Faltan los puntos.'), 400);
 
   const dbKey = await claveHash('elev2', claveCanonica(coords));
   const hit = await cacheGet<{ raw: string }>(dbKey);
@@ -87,7 +92,7 @@ export async function POST(req: Request) {
 
   let coords: LatLng[];
   if (Array.isArray(body.locations)) {
-    if (body.locations.length > 500) return new Response('Max 500 locations por request', { status: 400, headers: HDRS });
+    if (body.locations.length > 500) return err(t => t('Un pedido no puede pasar de 500 puntos.'), 400);
     coords = (body.locations as Array<{ latitude: number; longitude: number }>)
       .map(l => ({ lat: l.latitude, lng: l.longitude }))
       .filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lng));

@@ -59,7 +59,8 @@
  *   · K.D. Nelson (1985), «Design and Construction of Small Earth Dams», vía el
  *     relevamiento de la clase 9 del curso de Planificación de Tierras.
  */
-import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 import type { GrillaElevacion } from './grillaElevacion';
 import { N8, dimsCelda, flujoD8 } from './cuencaHidro';
 import {
@@ -173,6 +174,55 @@ function distAlSegmento_m(
   return Math.hypot(px - (ax + t * vx), py - (ay + t * vy));
 }
 
+// ─── Lo que se dice ──────────────────────────────────────────────────────────
+
+/**
+ * Las oraciones del lado del vertedero. La pantalla las cierra en su idioma: ver
+ * `lib/aviso.ts`. Lo que va entre comillas angulares y en inglés es la cita del
+ * manual, y se queda así en cualquier idioma.
+ */
+export const PLANTILLAS_LADO_VERTEDERO = {
+  sin_cauce: 'Aguas abajo del muro el relieve no dibuja un cauce sobre esta grilla: el recorrido de vuelta no se puede medir y los dos estribos quedan comparados sólo por su pendiente.',
+  punta_sin_dato: 'Desde esta punta del muro no hay celda con dato del lado de aguas abajo: la grilla se corta ahí.',
+  tramo_empinado: 'La pendiente media del recorrido es {media} %, pero tiene un tramo de {tramo} %: la media está en tabla y ese tramo no. Es donde se encárcava.',
+  vuelve_al_vaso: 'El agua que saliera por acá se vuelve al embalse en vez de irse: no es una salida.',
+  contra_el_muro: 'El recorrido del vertido pasa pegado al muro. AH-590 lo prohíbe —«the direction of slope of the exit channel must be such that discharge does not flow against any part of the dam»— porque es así como se rompe el talud de aguas abajo. Se arregla con un dique de encauce, no eligiendo este lado.',
+  derrame_natural: 'El terreno ya tiene por dónde derramar: la silla de montar que le pone el techo al vaso. Ese es el vertedero natural que AH-590 prefiere a cualquier canal excavado —«a natural spillway does not require excavation to provide enough capacity to conduct the pond outflow to a safe point of release»—, así que antes de elegir un estribo conviene ir a mirar ese punto.',
+  derrama_por_la_punta: 'Ojo que hoy el vaso derrama por una punta del muro, no por una silla: eso no es un vertedero, es el agua yéndose por el estribo. Se arregla alargando el muro.',
+  estribo_no_se_sabe: 'El cierre entra en {celdas} celda(s) de {paso} m, así que no se puede saber si el agua se iría por una silla del vaso o por la punta del muro: a este paso de relieve las dos cosas caen en la misma celda. La elección del estribo que sigue vale para el recorrido del vertido; la cota de derrame hay que verificarla con relieve fino o en el campo.',
+  ninguna: 'Ninguna de las dos puntas devuelve el agua a un lugar seguro: las dos la llevan contra el muro o de vuelta al embalse. La fuente tiene una salida para eso y es una obra, no una elección: un dique de encauce que lleve el vertido a un punto de descarga seguro aguas abajo.',
+  empate: 'Las dos puntas dan parecido: {pendiente} % y {largo} m de vuelta al cauce de un lado, {otra_pendiente} % y {otro_largo} m del otro. En esa franja la grilla no alcanza para distinguirlas, así que la decisión es tuya: elegí por lo que viste en el campo.',
+  conviene_a: 'Conviene la punta A del muro.',
+  conviene_b: 'Conviene la punta B del muro.',
+  vuelve_al_cauce: 'El vertido vuelve al cauce en {largo} m, bajando {desnivel} m.',
+  queda_en_hoya: 'Pero el agua no llega al cauce: se queda en una hoya a los {largo} m. Eso es un encharcamiento al pie de la represa, y la fuente pide descargar «at a point well downstream».',
+  sale_de_la_grilla: 'El recorrido llega al límite de la grilla a los {largo} m sin encontrar el cauce: más allá el modelo no sabe, así que ese número es un mínimo.',
+  otra_descartada: 'La otra punta queda descartada.',
+  otra_mas_tendida: 'Y ojo con la otra punta, porque es la más tendida de las dos —{otra} % contra {esta} %— y aun así no es la que conviene: el criterio de «menor pendiente» tiene piso.',
+  otra_peor: 'La otra punta queda peor.',
+  otra_cae: 'La otra punta cae {pendiente} % y vuelve al cauce en {largo} m.',
+} as const;
+
+/** Las de la comparación de lados del muro. */
+export const PLANTILLAS_LADO_MURO = {
+  grilla_enorme: 'La grilla tiene {celdas} celdas y comparar los {lados} lados pide recorrerla una vez por lado. Se omite la comparación para no colgar la pantalla; el lado se elige a mano.',
+  no_forma_vaso: 'Cerrando por este lado no se forma vaso: el terreno baja de los dos lados del eje o la arista cae fuera de la grilla.',
+  pocas_celdas: 'El vaso de este lado son {celdas} celdas, menos de {minimo}: a esa escala la forma que se mide es la de la grilla y no la del terreno.',
+  el_muro_sobra: 'Cerrando por acá el muro no embalsa nada: el terreno derrama a una cota que no llega al punto más bajo del eje, así que el agua que hay la sostiene la hoya y se va por otro lado. El muro sobra.',
+  sin_carga: 'La comparación no incluye la carga sobre el vertedero —todavía no se eligió el lado— así que los muros salen con el mínimo de altura y la tierra de todos está subestimada por igual. La relación entre lados se sostiene; los m³ de cada uno, no.',
+  hasta_el_borde: 'Algún lado llena su vaso hasta el límite de la grilla en vez de hasta una silla de montar: ahí el volumen informado es un mínimo y la comparación lo favorece sin motivo. Conviene ampliar el área analizada.',
+  ningun_lado: 'Ningún lado del polígono forma un vaso que se pueda medir sobre esta grilla.',
+  empate: 'Los dos mejores lados dan casi lo mismo, así que elegí vos: el lado {lado} deja {relacion} m³ de agua por cada m³ de tierra movida, {agua} m³ embalsados con {muro} m de muro.',
+  conviene: 'Conviene cerrar por el lado {lado}: deja {relacion} m³ de agua por cada m³ de tierra movida, {agua} m³ embalsados con {muro} m de muro.',
+  como_de_ladera: 'Aun así es el mejor de los lados y no un buen cierre: con {relacion} m³ de agua por m³ de tierra se está portando como una presa de ladera, que es la posición de menor eficiencia que describe la fuente. Vale la pena probar otro lugar del predio antes que otro lado de este polígono.',
+  muro_sobre_espejo: 'El muro mide {veces} veces el largo del espejo: es la relación que la fuente manda mirar, y cuanto más chica, más cuello de botella y menos ladera.',
+  poco_hondo: 'El vaso llega a {prof} m de profundidad natural, menos de los {minimo} m que pide la fuente: a esa profundidad el agua se calienta, pierde calidad y la evaporación se lleva una fracción grande de lo embalsado.',
+  muy_hondo: 'El vaso llega a {prof} m de profundidad natural, más de los {maximo} m que la fuente toma como límite: un muro así termina en 8 o 9 m y eso ya es proyecto de ingeniero.',
+  traer_la_tierra: 'Para juntar el material de ese muro habría que bajar el fondo del vaso más de lo razonable: la tierra hay que traerla de un préstamo cercano, y entonces el m³ de agua de ese lado cuesta otra cosa.',
+  mas_bajo_no_conviene: 'Ojo con esto: el lado más bajo es el {lado}, que es el que acequia venía sugiriendo, y no es el que conviene. Cerrando por ahí la relación baja a {relacion} m³ de agua por m³ de tierra. La cota más baja no es un criterio publicado; la relación de almacenamiento sí.',
+  mas_bajo_no_sirve: 'Ojo con esto: el lado más bajo es el {lado}, que es el que acequia venía sugiriendo, y no es el que conviene. Cerrando por ahí ese muro no sirve: el motivo está en su fila. La cota más baja no es un criterio publicado; la relación de almacenamiento sí.',
+} as const;
+
 // ─── El lado del vertedero ───────────────────────────────────────────────────
 
 /** Por qué se cortó el seguimiento del agua desde un estribo. */
@@ -215,7 +265,7 @@ export interface CandidatoVertedero {
   pendiente:  PendienteVertedero;
   /** true si este estribo queda descartado por una razón de la fuente. */
   descartado: boolean;
-  motivo:     string | null;
+  motivo:     Aviso | null;
 }
 
 export interface LadoVertedero {
@@ -229,8 +279,10 @@ export interface LadoVertedero {
    * excavar nada, y le gana a los dos estribos.
    */
   derrameNatural: { lat: number; lng: number } | null;
-  lectura:     string;
-  advertencias: string[];
+  /** El párrafo, oración por oración. */
+  lectura:     Aviso[];
+  advertencias: Aviso[];
+  /** Citas: no se traducen. */
   fuentes:     string[];
 }
 
@@ -271,7 +323,8 @@ export function ladoDelVertedero(
   const { dx, dy } = dimsCelda(g);
   const paso_m = Math.max(Math.abs(dx), Math.abs(dy));
 
-  const advertencias: string[] = [...lado.advertencias];
+  const T = PLANTILLAS_LADO_VERTEDERO;
+  const advertencias: Aviso[] = [...lado.advertencias];
   const { signo, ladoDe, eje, ejeConDato } = lado;
 
   const esObra = new Uint8Array(rows * cols);
@@ -346,9 +399,7 @@ export function ladoDelVertedero(
     for (const i of r.celdas) cauce.add(i);
   }
   if (cauce.size < 3) {
-    advertencias.push(
-      'Aguas abajo del muro el relieve no dibuja un cauce sobre esta grilla: el recorrido de vuelta no se ' +
-      'puede medir y los dos estribos quedan comparados sólo por su pendiente.');
+    advertencias.push({ clave: T.sin_cauce });
   }
   /** Llegó al cauce: la celda está en el cauce o pegada a él. */
   const enCauce = (i: number): boolean => {
@@ -374,7 +425,7 @@ export function ladoDelVertedero(
     if (arranque < 0) {
       candidatos.push({
         extremo: ex.extremo, punto: ex.punto, descartado: true,
-        motivo: 'Desde esta punta del muro no hay celda con dato del lado de aguas abajo: la grilla se corta ahí.',
+        motivo: { clave: T.punta_sin_dato },
         camino: {
           largo_m: 0, desnivel_m: 0, pendiente_media_pct: 0, pendiente_max_pct: 0,
           llegaAlCauce: false, motivoCorte: 'borde_del_dem', haciaElMuro: false, vuelveAlVaso: false,
@@ -397,20 +448,15 @@ export function ladoDelVertedero(
     const pendMedia = r.largo_m > 0 ? (r.desnivel_m / r.largo_m) * 100 : 0;
     const pendiente = clasificarPendienteVertedero(r.largo_m > 0 ? pendMedia : NaN);
     if (r.pendMax_pct > VERTEDERO_SALIDA_MAX_TABULADO_PCT && pendiente.aptitud !== 'fuera_de_tabla') {
-      pendiente.advertencias.push(
-        `La pendiente media del recorrido es ${pendMedia.toFixed(1)} %, pero tiene un tramo de ` +
-        `${r.pendMax_pct.toFixed(0)} %: la media está en tabla y ese tramo no. Es donde se encárcava.`);
+      pendiente.advertencias.push({
+        clave: T.tramo_empinado,
+        datos: { media: Math.round(pendMedia * 10) / 10, tramo: Math.round(r.pendMax_pct) },
+      });
     }
 
-    let motivo: string | null = null;
-    if (vuelveAlVaso) {
-      motivo = 'El agua que saliera por acá se vuelve al embalse en vez de irse: no es una salida.';
-    } else if (haciaElMuro) {
-      motivo =
-        'El recorrido del vertido pasa pegado al muro. AH-590 lo prohíbe —«the direction of slope of the ' +
-        'exit channel must be such that discharge does not flow against any part of the dam»— porque es ' +
-        'así como se rompe el talud de aguas abajo. Se arregla con un dique de encauce, no eligiendo este lado.';
-    }
+    let motivo: Aviso | null = null;
+    if (vuelveAlVaso) motivo = { clave: T.vuelve_al_vaso };
+    else if (haciaElMuro) motivo = { clave: T.contra_el_muro };
 
     candidatos.push({
       extremo: ex.extremo, punto: ex.punto, pendiente,
@@ -465,79 +511,62 @@ export function ladoDelVertedero(
     }
   }
 
-  const nombre = (e: 'a' | 'b') => e === 'a' ? 'la punta A del muro' : 'la punta B del muro';
-  const partes: string[] = [];
-  if (derrameNatural) {
-    partes.push(
-      'El terreno ya tiene por dónde derramar: la silla de montar que le pone el techo al vaso. ' +
-      'Ese es el vertedero natural que AH-590 prefiere a cualquier canal excavado —«a natural spillway ' +
-      'does not require excavation to provide enough capacity to conduct the pond outflow to a safe ' +
-      'point of release»—, así que antes de elegir un estribo conviene ir a mirar ese punto.');
-  }
+  const lectura: Aviso[] = [];
+  const decir = (clave: string, datos?: Aviso['datos']) => {
+    lectura.push(datos ? { clave, datos } : { clave });
+  };
+  if (derrameNatural) decir(T.derrame_natural);
   if (vaso?.derramePorEstribo === true) {
-    partes.push(
-      'Ojo que hoy el vaso derrama por una punta del muro, no por una silla: eso no es un vertedero, ' +
-      'es el agua yéndose por el estribo. Se arregla alargando el muro.');
+    decir(T.derrama_por_la_punta);
   } else if (vaso?.derramePorEstribo === null) {
-    partes.push(
-      `El cierre entra en ${vaso.ejeCeldas} celda(s) de ${vaso.paso_m.toFixed(0)} m, así que no se ` +
-      'puede saber si el agua se iría por una silla del vaso o por la punta del muro: a este paso ' +
-      'de relieve las dos cosas caen en la misma celda. La elección del estribo que sigue vale para ' +
-      'el recorrido del vertido; la cota de derrame hay que verificarla con relieve fino o en el campo.');
+    decir(T.estribo_no_se_sabe, { celdas: vaso.ejeCeldas, paso: Math.round(vaso.paso_m) });
   }
   if (vivos.length === 0) {
-    partes.push(
-      'Ninguna de las dos puntas devuelve el agua a un lugar seguro: las dos la llevan contra el muro o ' +
-      'de vuelta al embalse. La fuente tiene una salida para eso y es una obra, no una elección: un dique ' +
-      'de encauce que lleve el vertido a un punto de descarga seguro aguas abajo.');
+    decir(T.ninguna);
   } else if (empate) {
     const [p, q] = vivos as [CandidatoVertedero, CandidatoVertedero];
-    partes.push(
-      `Las dos puntas dan parecido: ${p.camino.pendiente_media_pct} % y ${p.camino.largo_m} m de vuelta al ` +
-      `cauce de un lado, ${q.camino.pendiente_media_pct} % y ${q.camino.largo_m} m del otro. En esa franja la ` +
-      'grilla no alcanza para distinguirlas, así que la decisión es tuya: elegí por lo que viste en el campo.');
+    decir(T.empate, {
+      pendiente: p.camino.pendiente_media_pct, largo: p.camino.largo_m,
+      otra_pendiente: q.camino.pendiente_media_pct, otro_largo: q.camino.largo_m,
+    });
   } else if (recomendado) {
     const g1 = vivos.find(c => c.extremo === recomendado)!;
     const otro = candidatos.find(c => c.extremo !== recomendado);
-    partes.push(`Conviene ${nombre(recomendado)}. ${g1.pendiente.nota}`);
+    decir(recomendado === 'a' ? T.conviene_a : T.conviene_b);
+    lectura.push(g1.pendiente.nota);
     if (g1.camino.llegaAlCauce) {
-      partes.push(`El vertido vuelve al cauce en ${g1.camino.largo_m} m, bajando ${g1.camino.desnivel_m} m.`);
-    } else if (g1.camino.motivoCorte === 'hoya') {
-      partes.push(
-        `Pero el agua no llega al cauce: se queda en una hoya a los ${g1.camino.largo_m} m. Eso es un ` +
-        'encharcamiento al pie de la represa, y la fuente pide descargar «at a point well downstream».');
+      decir(T.vuelve_al_cauce, { largo: g1.camino.largo_m, desnivel: g1.camino.desnivel_m });
     } else {
-      partes.push(
-        `El recorrido llega al límite de la grilla a los ${g1.camino.largo_m} m sin encontrar el cauce: ` +
-        'más allá el modelo no sabe, así que ese número es un mínimo.');
+      decir(g1.camino.motivoCorte === 'hoya' ? T.queda_en_hoya : T.sale_de_la_grilla,
+        { largo: g1.camino.largo_m });
     }
     if (otro) {
       const peor = ORDEN_APTITUD_VERTEDERO[otro.pendiente.aptitud]
                  > ORDEN_APTITUD_VERTEDERO[g1.pendiente.aptitud];
       const masTendida = otro.camino.pendiente_media_pct < g1.camino.pendiente_media_pct;
       if (otro.descartado) {
-        partes.push(`La otra punta queda descartada. ${otro.motivo}`);
+        decir(T.otra_descartada);
+        if (otro.motivo) lectura.push(otro.motivo);
       } else if (peor && masTendida) {
         // Esto es lo que hay que decir y no estaba: la punta perdedora es la
         // MÁS TENDIDA. Si la pantalla sólo elogia a la ganadora, el usuario ve
         // que la app eligió el lado más empinado y piensa que se equivocó.
-        partes.push(
-          `Y ojo con la otra punta, porque es la más tendida de las dos —${otro.camino.pendiente_media_pct} % ` +
-          `contra ${g1.camino.pendiente_media_pct} %— y aun así no es la que conviene: el criterio de «menor ` +
-          `pendiente» tiene piso. ${otro.pendiente.nota}`);
+        decir(T.otra_mas_tendida, {
+          otra: otro.camino.pendiente_media_pct, esta: g1.camino.pendiente_media_pct,
+        });
+        lectura.push(otro.pendiente.nota);
       } else if (peor) {
-        partes.push(`La otra punta queda peor. ${otro.pendiente.nota}`);
+        decir(T.otra_peor);
+        lectura.push(otro.pendiente.nota);
       } else {
-        partes.push(
-          `La otra punta cae ${otro.camino.pendiente_media_pct} % y vuelve al cauce en ${otro.camino.largo_m} m.`);
+        decir(T.otra_cae, { pendiente: otro.camino.pendiente_media_pct, largo: otro.camino.largo_m });
       }
     }
   }
 
   return {
     candidatos, recomendado, empate, derrameNatural,
-    lectura: partes.join(' '),
-    advertencias,
+    lectura, advertencias,
     fuentes: [FUENTE_AH590, FUENTE_NELSON_CURSO],
   };
 }
@@ -573,7 +602,7 @@ export interface CandidatoLadoMuro {
   prestamoViable:         boolean | null;
   /** true si el candidato no se pudo evaluar y queda afuera del ranking. */
   descartado:             boolean;
-  motivo:                 string | null;
+  motivo:                 Aviso | null;
 }
 
 export interface ComparacionLadosMuro {
@@ -583,8 +612,10 @@ export interface ComparacionLadosMuro {
   empate:      boolean;
   /** Índice del lado más bajo: la sugerencia vieja, para poder contrastarla. */
   masBajo:     number | null;
-  lectura:     string;
-  advertencias: string[];
+  /** El párrafo, oración por oración. */
+  lectura:     Aviso[];
+  advertencias: Aviso[];
+  /** Citas: no se traducen. */
   fuentes:     string[];
 }
 
@@ -632,14 +663,13 @@ export function compararLadosDelMuro(
   const n = poligono.length;
   if (n < 3 || g.rows < 3 || g.cols < 3) return null;
 
-  const advertencias: string[] = [];
+  const T = PLANTILLAS_LADO_MURO;
+  const advertencias: Aviso[] = [];
   if (g.rows * g.cols > CELDAS_MAX_COMPARACION) {
-    advertencias.push(
-      `La grilla tiene ${formatearNumero(g.rows * g.cols)} celdas y comparar los ${n} lados pide ` +
-      'recorrerla una vez por lado. Se omite la comparación para no colgar la pantalla; el lado se elige a mano.');
+    advertencias.push({ clave: T.grilla_enorme, datos: { celdas: g.rows * g.cols, lados: n } });
     return {
       candidatos: [], recomendado: null, empate: false, masBajo: null,
-      lectura: '', advertencias, fuentes: [FUENTE_NELSON_CURSO, FUENTE_AH590],
+      lectura: [], advertencias, fuentes: [FUENTE_NELSON_CURSO, FUENTE_AH590],
     };
   }
 
@@ -669,7 +699,7 @@ export function compararLadosDelMuro(
         areaEspejo_m2: null, profEnMuro_m: null, profNatural_m: null, tierra_m3: null,
         relacion: null, razonMuroEspejo: null, profundidadEnVentana: null, prestamoViable: null,
         descartado: true,
-        motivo: 'Cerrando por este lado no se forma vaso: el terreno baja de los dos lados del eje o la arista cae fuera de la grilla.',
+        motivo: { clave: T.no_forma_vaso },
       });
       continue;
     }
@@ -682,7 +712,7 @@ export function compararLadosDelMuro(
         profEnMuro_m: nivel.profEnMuro_m, profNatural_m: nivel.prof_max_m, tierra_m3: null,
         relacion: null, razonMuroEspejo: null, profundidadEnVentana: null, prestamoViable: null,
         descartado: true,
-        motivo: `El vaso de este lado son ${nivel.celdas} celdas, menos de ${CELDAS_MINIMAS_VASO}: a esa escala la forma que se mide es la de la grilla y no la del terreno.`,
+        motivo: { clave: T.pocas_celdas, datos: { celdas: nivel.celdas, minimo: CELDAS_MINIMAS_VASO } },
       });
       continue;
     }
@@ -728,10 +758,7 @@ export function compararLadosDelMuro(
         profEnMuro_m: 0, profNatural_m: nivel.prof_max_m, tierra_m3: null,
         relacion: null, razonMuroEspejo: null, profundidadEnVentana: null, prestamoViable: null,
         descartado: true,
-        motivo:
-          'Cerrando por acá el muro no embalsa nada: el terreno derrama a una cota que no llega al punto ' +
-          'más bajo del eje, así que el agua que hay la sostiene la hoya y se va por otro lado. El muro ' +
-          'sobra.',
+        motivo: { clave: T.el_muro_sobra },
       });
       continue;
     }
@@ -774,15 +801,10 @@ export function compararLadosDelMuro(
   }
 
   if (faltaCarga) {
-    advertencias.push(
-      'La comparación no incluye la carga sobre el vertedero —todavía no se eligió el lado— así que los ' +
-      'muros salen con el mínimo de altura y la tierra de todos está subestimada por igual. La relación ' +
-      'entre lados se sostiene; los m³ de cada uno, no.');
+    advertencias.push({ clave: T.sin_carga });
   }
   if (candidatos.some(c => c.tipoTope === 'borde_del_dem')) {
-    advertencias.push(
-      'Algún lado llena su vaso hasta el límite de la grilla en vez de hasta una silla de montar: ahí el ' +
-      'volumen informado es un mínimo y la comparación lo favorece sin motivo. Conviene ampliar el área analizada.');
+    advertencias.push({ clave: T.hasta_el_borde });
   }
 
   const conCota = candidatos.filter(c => c.cotaMin_m !== null);
@@ -802,62 +824,39 @@ export function compararLadosDelMuro(
     else recomendado = mejor.i;
   }
 
-  const partes: string[] = [];
-  const num = (v: number, d = 2) => formatearHasta(v, d);
+  const lectura: Aviso[] = [];
+  const decir = (clave: string, datos?: Aviso['datos']) => {
+    lectura.push(datos ? { clave, datos } : { clave });
+  };
   const mejorPorRelacion = vivos.length > 0
     ? vivos.reduce((p, q) => (q.relacion! > p.relacion! ? q : p)) : null;
 
   if (vivos.length === 0) {
-    partes.push('Ningún lado del polígono forma un vaso que se pueda medir sobre esta grilla.');
+    decir(T.ningun_lado);
   } else if (mejorPorRelacion) {
     const m = mejorPorRelacion;
-    const frase = empate
-      ? `Los dos mejores lados dan casi lo mismo, así que elegí vos: el lado ${m.i + 1} deja`
-      : `Conviene cerrar por el lado ${m.i + 1}: deja`;
-    partes.push(
-      `${frase} ${num(m.relacion!)} m³ de agua por cada m³ de tierra movida, ` +
-      `${num(m.volumenAgua_m3!, 0)} m³ embalsados con ${m.largoMuro_m} m de muro.`);
-    if (m.relacion! <= RELACION_LADERA) {
-      partes.push(
-        `Aun así es el mejor de los lados y no un buen cierre: con ${num(m.relacion!)} m³ de agua por m³ de ` +
-        'tierra se está portando como una presa de ladera, que es la posición de menor eficiencia que ' +
-        'describe la fuente. Vale la pena probar otro lugar del predio antes que otro lado de este polígono.');
-    }
-    if (m.razonMuroEspejo !== null) {
-      partes.push(
-        `El muro mide ${num(m.razonMuroEspejo)} veces el largo del espejo: es la relación que la fuente ` +
-        'manda mirar, y cuanto más chica, más cuello de botella y menos ladera.');
-    }
+    decir(empate ? T.empate : T.conviene, {
+      lado: m.i + 1, relacion: m.relacion!,
+      agua: formatearNumero(Math.round(m.volumenAgua_m3!)), muro: m.largoMuro_m,
+    });
+    if (m.relacion! <= RELACION_LADERA) decir(T.como_de_ladera, { relacion: m.relacion! });
+    if (m.razonMuroEspejo !== null) decir(T.muro_sobre_espejo, { veces: m.razonMuroEspejo });
     if (m.profundidadEnVentana === false) {
-      partes.push(
-        m.profNatural_m! < PROF_NATURAL_MIN_M
-          ? `El vaso llega a ${num(m.profNatural_m!, 1)} m de profundidad natural, menos de los ${num(PROF_NATURAL_MIN_M, 1)} m ` +
-            'que pide la fuente: a esa profundidad el agua se calienta, pierde calidad y la evaporación se ' +
-            'lleva una fracción grande de lo embalsado.'
-          : `El vaso llega a ${num(m.profNatural_m!, 1)} m de profundidad natural, más de los ${num(PROF_NATURAL_MAX_M, 1)} m ` +
-            'que la fuente toma como límite: un muro así termina en 8 o 9 m y eso ya es proyecto de ingeniero.');
+      const prof = Math.round(m.profNatural_m! * 10) / 10;
+      if (m.profNatural_m! < PROF_NATURAL_MIN_M) decir(T.poco_hondo, { prof, minimo: PROF_NATURAL_MIN_M });
+      else decir(T.muy_hondo, { prof, maximo: PROF_NATURAL_MAX_M });
     }
-    if (m.prestamoViable === false) {
-      partes.push(
-        'Para juntar el material de ese muro habría que bajar el fondo del vaso más de lo razonable: la ' +
-        'tierra hay que traerla de un préstamo cercano, y entonces el m³ de agua de ese lado cuesta otra cosa.');
-    }
+    if (m.prestamoViable === false) decir(T.traer_la_tierra);
     if (masBajo !== null && masBajo !== m.i) {
       const b = candidatos.find(c => c.i === masBajo)!;
-      partes.push(
-        `Ojo con esto: el lado más bajo es el ${masBajo + 1}, que es el que acequia venía sugiriendo, y no ` +
-        'es el que conviene. ' +
-        (b.relacion !== null
-          ? `Cerrando por ahí la relación baja a ${num(b.relacion)} m³ de agua por m³ de tierra.`
-          : 'Cerrando por ahí ese muro no sirve: el motivo está en su fila.') +
-        ' La cota más baja no es un criterio publicado; la relación de almacenamiento sí.');
+      if (b.relacion !== null) decir(T.mas_bajo_no_conviene, { lado: masBajo + 1, relacion: b.relacion });
+      else decir(T.mas_bajo_no_sirve, { lado: masBajo + 1 });
     }
   }
 
   return {
     candidatos, recomendado, empate, masBajo,
-    lectura: partes.join(' '),
-    advertencias,
+    lectura, advertencias,
     fuentes: [FUENTE_NELSON_CURSO, FUENTE_AH590],
   };
 }

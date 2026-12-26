@@ -4,6 +4,7 @@
  * Grid 10×10 = 100 puntos (máximo de OpenTopoData por request).
  */
 import * as turf from '@turf/turf';
+import { FALLAS_RELIEVE } from './falla';
 import { remuestrearGrilla, type FuenteRelieve, type GrillaElevacion } from './grillaElevacion';
 
 export interface CeldaShader {
@@ -310,8 +311,9 @@ export async function fetchShader(
     });
 
     if (!res.ok) {
-      const txt = await res.text().catch(() => res.statusText);
-      return { error: `API ${res.status}: ${txt.slice(0, 100)}` };
+      // La ruta explica sus rechazos en el idioma de quien pregunta.
+      const cuerpo = await res.json().catch(() => null) as { error?: string } | null;
+      return { error: cuerpo?.error ?? FALLAS_RELIEVE.sin_respuesta };
     }
 
     const json = await res.json() as {
@@ -320,7 +322,7 @@ export async function fetchShader(
       fuente?: FuenteRelieve;
       paso_fuente_m?: number;
     };
-    if (json.status !== 'OK') return { error: `API status: ${json.status}` };
+    if (json.status !== 'OK') return { error: FALLAS_RELIEVE.sin_respuesta };
 
     // Asignar elevaciones a celdas
     const conElev = celdas.map((c, i) => ({
@@ -328,7 +330,7 @@ export async function fetchShader(
       elevation: json.results[i]?.elevation ?? 0,
     })).filter(c => c.elevation > -500);
 
-    if (conElev.length < 2) return { error: 'Sin datos de elevación válidos.' };
+    if (conElev.length < 2) return { error: FALLAS_RELIEVE.sin_dato };
 
     const elevaciones = conElev.map(c => c.elevation);
     const elev_min = Math.min(...elevaciones);
@@ -380,8 +382,8 @@ export async function fetchShader(
     return { celdas: celdaShaders, elev_min, elev_max, pend_max, fuente: json.fuente,
       paso_fuente_m: json.paso_fuente_m };
   } catch (e) {
-    if ((e as Error).name === 'AbortError') return { error: 'Tiempo de espera agotado.' };
-    return { error: String(e) };
+    if ((e as Error).name === 'AbortError') return { error: FALLAS_RELIEVE.demora };
+    return { error: FALLAS_RELIEVE.sin_conexion };
   } finally {
     clearTimeout(timer);
   }

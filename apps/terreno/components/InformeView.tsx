@@ -48,7 +48,9 @@ import { CENSO_BR_PAIS } from '@/lib/censoIndigena2022Br';
 import { CENSO_MX_PAIS, AUTOADSCRIPCION_MX } from '@/lib/censoIndigena2020Mx';
 import { CENSO_GT_PAIS } from '@/lib/censoIndigena2018Gt';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
-import { ProveedorIdioma, useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { TIPOS_SUPERFICIE } from '@/lib/captacion';
+import { rotuloResolucion } from '@/lib/topografia';
+import { ProveedorIdioma, useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirParrafo } from '@/lib/textos';
 import { ModeloDeclaradoAnexo } from './ModeloDeclaradoAnexo';
 import { PlanillaDeReplanteo, ListaDeMaterialesSeccion, PlanDeEtapas } from './EntregasDePapel';
@@ -121,7 +123,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
   // El único uso de `useLocale()` del informe, y es el legítimo: la nota al pie
   // de «Contexto» habla *de* la ficha del territorio, que no se traduce en esta
   // fase, y en castellano no hay nada que avisar.
-  const enOtroIdioma = useLocale() !== DEFAULT_LOCALE;
+  const locale = useLocale();
+  const oracion = useOracion();
+  const enOtroIdioma = locale !== DEFAULT_LOCALE;
 
   /**
    * Un renglón del anexo: «rótulo: fuente», con el rótulo en negrita.
@@ -218,7 +222,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
 
   const fechaLarga = (() => {
     try {
-      return formatearFechaLarga(datos.fecha);
+      return formatearFechaLarga(datos.fecha, locale);
     } catch { return datos.fecha; }
   })();
 
@@ -1426,12 +1430,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                     <Table
                       head={[t('Actividad'), t('Cuántos'), t('Distancia y rumbo')]}
                       rows={datos.entorno.contexto_actual.presencias.map(p => [
-                        `${t(ROTULO_CLASE[p.clase])} — ${titulo(p)}`,
-                        // `titulo`, `cantidadTexto` y `ubicacionTexto` escriben
-                        // oraciones terminadas en `lib/contextoActual.ts` y salen
-                        // en castellano: esa lib es de `EntornoPanel`.
-                        cantidadTexto(p),
-                        ubicacionTexto(p),
+                        `${t(ROTULO_CLASE[p.clase])} — ${oracion(titulo(p))}`,
+                        oracion(cantidadTexto(p)),
+                        oracion(ubicacionTexto(p)),
                       ])}
                       colAlign={['left', 'right', 'right']}
                     />
@@ -1503,8 +1504,8 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               colAlign={['left', 'right']}
             />
             <p className="text-xs text-ink-700/50 mt-2 italic">
-              {t('Fuente: {fuente}.', { fuente: datos.topo.fuente })}{' '}
-              {t('Resolución {resolucion}.', { resolucion: datos.topo.resolucion })}{' '}
+              {t('Fuente: {fuente}.', { fuente: t(datos.topo.fuente) })}{' '}
+              {t('Resolución {resolucion}.', { resolucion: oracion(rotuloResolucion(datos.topo.resolucion)) })}{' '}
               {t('Datos de 2000 — orientativos. No apto para diseño de obras sin relevamiento GPS.')}
             </p>
           </Section>
@@ -1530,11 +1531,11 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               />
             </div>
 
-            {/* Categorías de consumo. El nombre de cada una sale de
-                `lib/categorias.ts`, que todavía no está traducido. */}
+            {/* Categorías de consumo. El nombre de cada una se guarda con el
+                proyecto: es de quien la cargó y sale como lo dejó. */}
             <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">{t('Consumo por categoría')}</p>
             <Table
-              head={[t('Categoría'), t('Cantidad'), 'L/día', t('Anual (m³)')]}
+              head={[t('Categoría'), t('Cantidad'), t('L/día'), t('Anual (m³)')]}
               rows={datos.captacion.consumoCategorias.map(c => [
                 c.nombre,
                 `${c.cantidad} ${c.tipo === 'domestico' ? 'p' : c.tipo === 'huerta' || c.tipo === 'cultivo_extensivo' ? (c.tipo === 'huerta' ? 'm²' : 'ha') : 'anim.'}`,
@@ -1552,7 +1553,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 const sup = datos.captacion!.superficies.find(x => x.id === s.id);
                 return [
                   s.nombre,
-                  sup ? sup.tipo.replace(/_/g, ' ') : '—',
+                  sup ? t(TIPOS_SUPERFICIE[sup.tipo]?.label ?? sup.tipo) : '—',
                   String(sup?.area_m2 ?? '—'),
                   String(sup?.coef ?? '—'),
                   s.anual_m3.toFixed(1),
@@ -1597,7 +1598,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               head={[t('Temporada'), t('Meses'), t('Captación (m³)'), t('Consumo (m³)'), t('Balance (m³)')]}
               rows={datos.captacion.resultado.balance_trimestral.map(tri => [
                 t(tri.nombre),
-                tri.meses_label,
+                t(tri.meses_label),
                 tri.captacion_m3.toFixed(1),
                 tri.consumo_m3.toFixed(1),
                 `${tri.balance_m3 > 0 ? '+' : ''}${tri.balance_m3.toFixed(1)}`,
@@ -1709,7 +1710,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 <div className="grid grid-cols-3 gap-2">
                   <StatBlock
                     label={t('Unidad geológica')}
-                    value={datos.suelo.roca.unidad}
+                    value={t(datos.suelo.roca.unidad)}
                     sub={datos.suelo.roca.edad.periodo ?? t('período no declarado')}
                   />
                   <StatBlock
@@ -1759,8 +1760,8 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 </p>
                 <p className="text-[10px] text-ink-700/50 leading-relaxed italic">
                   {t('{nombre} · {cita} — vía {fuente}, {licencia}.', {
-                    nombre: datos.suelo.roca.mapa.nombre,
-                    cita: datos.suelo.roca.mapa.cita,
+                    nombre: t(datos.suelo.roca.mapa.nombre),
+                    cita: t(datos.suelo.roca.mapa.cita),
                     fuente: FUENTE_MACROSTRAT.label,
                     licencia: FUENTE_MACROSTRAT.licencia,
                   })}
@@ -2015,13 +2016,11 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               <StatBlock label={t('Turno de riego')} value={`c/${datos.riego.intervalo_dias} d`}
                          sub={t('lámina {mm} mm', { mm: datos.riego.lamina_neta_mm })} />
             </div>
-            {/* El cultivo y el sistema de riego los nombra `lib/riego.ts` y
-                salen en castellano: deuda declarada de esa lib. */}
             <Table
               head={[t('Parámetro'), t('Valor')]}
               rows={[
-                [t('Cultivo'), datos.riego.cultivo],
-                [t('Sistema de riego'), datos.riego.sistema],
+                [t('Cultivo'), t(datos.riego.cultivo)],
+                [t('Sistema de riego'), t(datos.riego.sistema)],
                 [t('Superficie del sector'), `${datos.riego.area_ha} ha`],
                 [t('Mes de mayor demanda'), t(datos.riego.mes_pico)],
                 [t('Lámina neta por turno'), `${datos.riego.lamina_neta_mm} mm`],
@@ -2048,7 +2047,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               head={[t('Zona'), t('Categoría'), t('Área (ha)'), t('Área (m²)'), t('Notas')]}
               rows={datos.zonas.map(z => [
                 z.nombre,
-                CATEGORIAS_ZONA[z.categoria].label,
+                t(CATEGORIAS_ZONA[z.categoria].label),
                 numeroConDecimales(z.area_ha, 2),
                 formatearNumero(Math.round(z.area_m2)),
                 z.notas || '—',
@@ -2067,7 +2066,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   <Table
                     head={[t('Categoría'), t('Área (ha)'), t('% del total')]}
                     rows={Object.entries(porCategoria).map(([cat, area]) => [
-                      CATEGORIAS_ZONA[cat as keyof typeof CATEGORIAS_ZONA]?.label ?? cat,
+                      t(CATEGORIAS_ZONA[cat as keyof typeof CATEGORIAS_ZONA]?.label ?? cat),
                       numeroConDecimales(area / 10000, 2),
                       total > 0 ? `${((area / total) * 100).toFixed(1)}%` : '—',
                     ])}
@@ -2111,7 +2110,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             {(datos.carbono.sin_captura?.length ?? 0) > 0 && (
               <p className="text-sm text-ink-700/80 mt-1">
                 {t('No suma carbono al perfil: {practicas}. Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de agregarlo; vale por la erosión, la infiltración y la estructura, no por el carbono.', {
-                  practicas: (datos.carbono.sin_captura ?? []).join(', '),
+                  practicas: (datos.carbono.sin_captura ?? []).map(n => t(n)).join(', '),
                 })}
               </p>
             )}
@@ -2122,12 +2121,12 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
         {/* ── Presupuesto y retorno ── */}
         {datos.economia && (
           <Section numero={sec.economia!} titulo={t('Presupuesto y retorno')}>
-            {/* El concepto y la unidad de cada rubro los escribió el usuario. */}
+            {/* El concepto de cada rubro es del usuario: se guarda como quedó escrito. */}
             <Table
               head={[t('Concepto'), t('Cantidad'), t('Precio'), t('Subtotal')]}
               rows={datos.economia.rubros.map(r => [
                 r.concepto || '—',
-                `${formatearNumero(r.cantidad)} ${r.unidad}`,
+                `${formatearNumero(r.cantidad)} ${t(r.unidad)}`,
                 formatearMoneda(r.precioUnit, datos.economia!.moneda),
                 formatearMoneda(r.subtotal, datos.economia!.moneda),
               ])}
@@ -2195,14 +2194,14 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             <li>{fuente(t('Imagen satelital'), 'Esri World Imagery.')}</li>
             <li>
               {fuente(t('Topografía'), datos.topo
-                ? `${datos.topo.fuente} (${datos.topo.resolucion}).`
+                ? `${t(datos.topo.fuente)} (${oracion(rotuloResolucion(datos.topo.resolucion))}).`
                 : t('modelo de elevación Copernicus GLO-30 (~30 m) — © DLR/Airbus (COPERNICUS · UE · ESA).'))}{' '}
               {t('La app elige el mejor modelo disponible del lugar: servicios nacionales donde existen, Copernicus GLO-30 en el resto y SRTM de respaldo.')}
             </li>
             {datos.clima && <li>{fuente(t('Clima'), `${datos.clima.fuente ?? 'NASA POWER / Open-Meteo'}.`)}</li>}
             {datos.extremos && <li>{fuente(t('Extremos'), `${datos.extremos.fuente} (${datos.extremos.periodo}).`)}</li>}
             {datos.suelo && <li>{fuente(t('Suelo'), t('SoilGrids (ISRIC); agua útil por pedotransferencia Saxton-Rawls (2006).'))}</li>}
-            {datos.suelo?.roca && <li>{fuente(t('Geología'), `${FUENTE_MACROSTRAT.atribucion}. ${datos.suelo.roca.mapa.cita}`)}</li>}
+            {datos.suelo?.roca && <li>{fuente(t('Geología'), `${FUENTE_MACROSTRAT.atribucion}. ${t(datos.suelo.roca.mapa.cita)}`)}</li>}
             {datos.cobertura && <li>{fuente(t('Cobertura'), `ESA WorldCover 10 m (${datos.cobertura.anio}).`)}</li>}
             {datos.entorno && <li>{fuente(t('Biodiversidad'), t('GBIF; entorno OpenStreetMap.'))}</li>}
             {datos.carbono && (

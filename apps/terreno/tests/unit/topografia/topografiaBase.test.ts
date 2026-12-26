@@ -28,9 +28,11 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
-  PUNTOS_POR_PEDIDO, divisionesMuestra, topografiaConGrillaDensa,
+  PUNTOS_POR_PEDIDO, divisionesMuestra, rotuloResolucion, topografiaConGrillaDensa,
   type DatosTopografia,
 } from '@/lib/topografia';
+import { oracion } from '@/lib/aviso';
+import { textos, traducirAviso } from '@/lib/textos';
 import { shaderDesdeGrilla } from '@/lib/shaders';
 import { grillaMetrica, puntoMetrico } from './_grilla';
 
@@ -277,5 +279,27 @@ describe('los bordes de la mejora', () => {
     expect(r.fuenteRelieve).toBe('glo30');
     expect(r.resolucion).toContain('30 m');
     expect(r.fuente).not.toBe('sintético');
+  });
+});
+
+/**
+ * La resolución viaja guardada con el número adentro: «~30 m/píxel».
+ *
+ * Así está en los proyectos ya guardados, y con el número adentro no hay clave
+ * de catálogo que buscar. Se separa al mostrarla.
+ */
+describe('la resolución se puede decir en otro idioma', () => {
+  it('saca el número del texto guardado y no lo toca', () => {
+    for (const guardada of ['~30 m/píxel', '~4,5 m/píxel', '~0,5 m/píxel']) {
+      expect(oracion(rotuloResolucion(guardada)).replace(/\u00a0/g, ' ')).toBe(guardada);
+    }
+    expect(traducirAviso(textos('pt'), rotuloResolucion('~30 m/píxel')).replace(/\u00a0/g, ' '))
+      .toBe('~30 m/pixel');
+  });
+
+  it('lo que no tiene esa forma sale como vino', () => {
+    // Un relevamiento propio dice otra cosa, y un proyecto viejo también puede.
+    expect(rotuloResolucion('DEM propio')).toEqual({ clave: 'DEM propio' });
+    expect(rotuloResolucion('')).toEqual({ clave: '' });
   });
 });

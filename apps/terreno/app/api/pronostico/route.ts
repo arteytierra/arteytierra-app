@@ -2,6 +2,7 @@ import { SITE_ORIGIN } from '@/lib/http';
 import { requierePlan } from '@/lib/auth/apiGuard';
 import { pronosticoHabilitado } from '@/lib/pronostico';
 import { traerPronostico } from '@/lib/pronosticoServidor';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * El pronóstico del punto, por MET Norway.
@@ -24,8 +25,8 @@ const HDRS = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin'
 /** Un pedido chico a un servicio ajeno, con su propio corte a los 10 s. */
 export const maxDuration = 20;
 
-function err(mensaje: string, status: number): Response {
-  return new Response(JSON.stringify({ error: mensaje }), { status, headers: HDRS });
+async function err(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }
 
 export async function GET(req: Request) {
@@ -35,7 +36,7 @@ export async function GET(req: Request) {
   // hay. Mirar el texto del error para distinguirlo sería atar la pantalla a
   // una oración.
   if (!pronosticoHabilitado()) {
-    return err('El pronóstico todavía no está disponible.', 404);
+    return err(t => t('El pronóstico todavía no está disponible.'), 404);
   }
 
   const bloqueo = await requierePlan('analisis.clima');
@@ -44,12 +45,12 @@ export async function GET(req: Request) {
   const p   = new URL(req.url).searchParams;
   const lat = parseFloat(p.get('lat') ?? '');
   const lng = parseFloat(p.get('lng') ?? '');
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return err('Faltan lat/lng.', 400);
-  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return err('lat/lng fuera de rango.', 400);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return err(t => t('Faltan lat/lng.'), 400);
+  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return err(t => t('lat/lng fuera de rango.'), 400);
 
   const alt = parseFloat(p.get('altitud') ?? '');
   const { pronostico, falla } = await traerPronostico(lat, lng, Number.isFinite(alt) ? alt : null);
   return falla
-    ? err(falla.mensaje, falla.status)
+    ? err((_, aviso) => aviso(falla.aviso), falla.status)
     : new Response(JSON.stringify(pronostico), { status: 200, headers: HDRS });
 }

@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { MessageCircleQuestion, X, CornerDownLeft } from 'lucide-react';
 import type { InformeData } from '@/lib/informe';
 import type { ClaudeMessage } from '@arteytierra/ia/claude';
+import { useTextos } from '@/lib/contextoIdioma';
 
 /**
  * El asistente del agua: la ventanita que pregunta sobre ESTE predio.
@@ -25,12 +26,11 @@ import type { ClaudeMessage } from '@arteytierra/ia/claude';
  * que el asistente tenía delante y de lo que le faltaba. Es lo que permite
  * discutirle: si contestó sobre el agua sin tener el suelo, se ve.
  *
- * ## Todavía no está declarada traducida
+ * ## El idioma
  *
- * Esta pantalla está en castellano y no figura en la lista del guardia de
- * `tests/unit/estetica/textos.test.ts`. Es deuda anotada, igual que
- * `/prediagnostico`: el asistente contesta en el idioma en el que se le
- * pregunta, pero la cáscara —estos cinco rótulos— no.
+ * El asistente contesta en el idioma en el que se le pregunta, y eso lo decide
+ * el modelo leyendo la pregunta; lo que escribe esta pantalla pasa por el
+ * traductor como en cualquier otra.
  */
 
 interface Props {
@@ -68,10 +68,6 @@ const NOMBRE_MODULO: Record<string, string> = {
   zonas: 'zonificación',
 };
 
-function nombrar(claves: string[]): string {
-  return claves.map(k => NOMBRE_MODULO[k] ?? k).join(', ');
-}
-
 interface Turno {
   rol: 'user' | 'assistant';
   texto: string;
@@ -81,6 +77,8 @@ interface Turno {
 }
 
 export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
+  const t = useTextos();
+  const nombrar = (claves: string[]) => claves.map(k => t(NOMBRE_MODULO[k] ?? k)).join(', ');
   const [abierto, setAbierto] = useState(false);
   const [turnos, setTurnos] = useState<Turno[]>([]);
   const [pregunta, setPregunta] = useState('');
@@ -108,7 +106,7 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
 
     // El historial va sin los metadatos de pantalla: al modelo le llega lo que
     // se dijo, no de qué módulos salió.
-    const historial: ClaudeMessage[] = turnos.map(t => ({ role: t.rol, content: t.texto }));
+    const historial: ClaudeMessage[] = turnos.map(x => ({ role: x.rol, content: x.texto }));
 
     try {
       const res = await fetch('/api/asistente', {
@@ -123,7 +121,7 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
 
       if (res.status === 503) { setNoDisponible(true); return; }
       if (!res.ok || !data.respuesta) {
-        setError(data.error ?? 'No se pudo responder.');
+        setError(data.error ?? t('No se pudo responder.'));
         return;
       }
 
@@ -134,7 +132,7 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
         faltaron: data.modulos_ausentes,
       }]);
     } catch {
-      setError('Se cortó la conexión. Probá de nuevo.');
+      setError(t('Se cortó la conexión. Probá de nuevo.'));
     } finally {
       setEsperando(false);
     }
@@ -145,13 +143,13 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
       <button
         type="button"
         onClick={() => setAbierto(true)}
-        title="Preguntar sobre este predio"
+        title={t('Preguntar sobre este predio')}
         className="no-print fixed bottom-3 right-3 z-[1200] flex items-center gap-2 px-3 py-2
                    bg-white border border-bone-200 rounded-full shadow-raised
                    text-xs text-ink-700 hover:text-moss-700 hover:border-moss-700/40"
       >
         <MessageCircleQuestion className="w-4 h-4" />
-        Preguntar sobre este predio
+        {t('Preguntar sobre este predio')}
       </button>
     );
   }
@@ -160,11 +158,11 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
     <div className="no-print fixed bottom-3 right-3 z-[1200] w-[22rem] max-w-[calc(100vw-1.5rem)]
                     flex flex-col bg-bone-50 border border-bone-200 rounded-xl shadow-raised">
       <header className="flex items-center justify-between px-3 py-2 border-b border-bone-200">
-        <span className="eyebrow text-ink-700/70">Asistente del agua</span>
+        <span className="eyebrow text-ink-700/70">{t('Asistente del agua')}</span>
         <button
           type="button"
           onClick={() => setAbierto(false)}
-          title="Cerrar"
+          title={t('Cerrar')}
           className="text-ink-700/60 hover:text-ink-950"
         >
           <X className="w-4 h-4" />
@@ -174,24 +172,24 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
       <div className="flex-1 overflow-y-auto max-h-[22rem] px-3 py-2 space-y-3 text-sm">
         {turnos.length === 0 && (
           <p className="text-ink-700/70">
-            Preguntá sobre el análisis de este predio: qué significa un número, de
-            dónde sale, qué conviene correr después.
+            {t('Preguntá sobre el análisis de este predio: qué significa un número, de dónde sale, qué conviene correr después.')}
           </p>
         )}
 
-        {turnos.map((t, i) => (
-          <div key={i} className={t.rol === 'user' ? 'text-ink-950' : 'text-ink-700'}>
-            {t.rol === 'user'
-              ? <p className="font-medium">{t.texto}</p>
+        {turnos.map((x, i) => (
+          <div key={i} className={x.rol === 'user' ? 'text-ink-950' : 'text-ink-700'}>
+            {x.rol === 'user'
+              ? <p className="font-medium">{x.texto}</p>
               : (
                 <>
-                  <p className="whitespace-pre-wrap">{t.texto}</p>
-                  {t.leidos && t.leidos.length > 0 && (
+                  <p className="whitespace-pre-wrap">{x.texto}</p>
+                  {x.leidos && x.leidos.length > 0 && (
                     <p className="mt-1 text-[11px] text-ink-700/60">
-                      Leyó: {nombrar(t.leidos)}
-                      {t.faltaron && t.faltaron.length > 0
-                        ? ` · le faltó: ${nombrar(t.faltaron)}`
-                        : ''}
+                      {x.faltaron && x.faltaron.length > 0
+                        ? t('Leyó: {leidos} · le faltó: {faltaron}', {
+                            leidos: nombrar(x.leidos), faltaron: nombrar(x.faltaron),
+                          })
+                        : t('Leyó: {leidos}', { leidos: nombrar(x.leidos) })}
                     </p>
                   )}
                 </>
@@ -199,7 +197,7 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
           </div>
         ))}
 
-        {esperando && <p className="text-ink-700/60 text-sm">Leyendo el análisis…</p>}
+        {esperando && <p className="text-ink-700/60 text-sm">{t('Leyendo el análisis…')}</p>}
         {error && <p className="text-sm text-clay-700">{error}</p>}
         <div ref={finRef} />
       </div>
@@ -214,7 +212,7 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
             }}
             rows={2}
             maxLength={1000}
-            placeholder="¿Por qué el déficit es tan alto en enero?"
+            placeholder={t('¿Por qué el déficit es tan alto en enero?')}
             className="flex-1 resize-none bg-white border border-bone-200 rounded-lg px-2 py-1.5
                        text-sm text-ink-950 placeholder:text-ink-700/40
                        focus:outline-none focus:border-water-500"
@@ -223,7 +221,7 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
             type="button"
             onClick={() => void preguntar()}
             disabled={esperando || !pregunta.trim()}
-            title="Preguntar"
+            title={t('Preguntar')}
             className="p-2 rounded-lg border border-bone-200 bg-white text-ink-700
                        hover:text-moss-700 disabled:opacity-40"
           >
@@ -231,8 +229,7 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
           </button>
         </div>
         <p className="mt-1.5 text-[11px] text-ink-700/60">
-          Lee lo que acequia ya calculó para este predio y cita el módulo de cada
-          número. No calcula, no estima y no dimensiona obra.
+          {t('Lee lo que acequia ya calculó para este predio y cita el módulo de cada número. No calcula, no estima y no dimensiona obra.')}
         </p>
       </div>
     </div>

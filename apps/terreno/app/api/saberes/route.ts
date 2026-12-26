@@ -3,6 +3,7 @@ import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { requierePlan } from '@/lib/auth/apiGuard';
 import { GEOMETRIAS_SABERES, saberesActivos } from '@/lib/saberes';
 import type { SaberTerritorial } from '@/lib/saberesTipos';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Saberes territoriales activos sobre el predio.
@@ -50,11 +51,11 @@ export async function POST(req: Request) {
   if (bloqueo) return bloqueo;
 
   let body: Body;
-  try { body = await req.json() as Body; } catch { return err('JSON inválido', 400); }
+  try { body = await req.json() as Body; } catch { return err(t => t('JSON inválido.'), 400); }
 
   const lat = Number(body.lat), lng = Number(body.lng);
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return err('Faltan lat/lng.', 400);
-  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return err('Coordenadas fuera de rango.', 400);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return err(t => t('Faltan lat/lng.'), 400);
+  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return err(t => t('Coordenadas fuera de rango.'), 400);
   const ecoId = Number.isFinite(Number(body.ecoId)) ? Number(body.ecoId) : undefined;
 
   const pais = await paisDelPunto(lat, lng);
@@ -105,6 +106,6 @@ async function paisDelPunto(lat: number, lng: number): Promise<string | null> {
   return pais;
 }
 
-function err(msg: string, status: number) {
-  return new Response(JSON.stringify({ error: msg }), { status, headers: HDRS });
+async function err(decir: Decir, status: number) {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }

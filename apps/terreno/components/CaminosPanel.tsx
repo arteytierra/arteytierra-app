@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { Plus, Trash2, PenLine, Check, X, RotateCcw, TrendingUp, Ruler, Maximize2, Loader2, Mountain } from 'lucide-react';
 import { crearCamino, fetchPerfilElevacion, type Camino, type PerfilElevacion } from '@/lib/caminos';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface ModoCamino {
   vertices: Array<{ lat: number; lng: number }>;
@@ -29,6 +30,8 @@ export function CaminosPanel({
   onAbrirPerfil, perfilDockId = null, perfilCargando = false, perfilError = null,
   onOptimizarCresta,
 }: Props) {
+  const t = useTextos();
+  const tr = useTextosRicos();
   const [editandoId,    setEditandoId]    = useState<string | null>(null);
   const [colorModo,     setColorModo]     = useState('#8B4513');
   const [perfilId,      setPerfilId]      = useState<string | null>(null);
@@ -45,7 +48,7 @@ export function CaminosPanel({
       const r = await onOptimizarCresta(camino);
       setOptResultado(prev => ({ ...prev, [camino.id]: r }));
     } catch {
-      setOptResultado(prev => ({ ...prev, [camino.id]: { ok: false, msg: 'Error al trazar por crestas.' } }));
+      setOptResultado(prev => ({ ...prev, [camino.id]: { ok: false, msg: t('Error al trazar por crestas.') } }));
     } finally {
       setOptimizandoId(null);
     }
@@ -83,18 +86,18 @@ export function CaminosPanel({
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-        Caminos y senderos
+        {t('Caminos y senderos')}
       </p>
 
       {/* ── Modo dibujo activo ───────────────────────────────────────────────── */}
       {modoCamino ? (
         <div className="bg-sun-300/20 rounded-xl border border-sun-300 p-3 space-y-2.5">
           <p className="text-xs font-semibold text-ink-900 flex items-center gap-1.5">
-            <span style={{ color: colorModo }}>━</span> Trazando camino
+            {tr('*━* Trazando camino', undefined, (x) => <span style={{ color: colorModo }}>{x}</span>)}
           </p>
 
           <div className="flex items-center gap-2">
-            <label className="text-[10px] text-ink-700/60 shrink-0">Color:</label>
+            <label className="text-[10px] text-ink-700/60 shrink-0">{t('Color:')}</label>
             <input
               type="color"
               value={colorModo}
@@ -107,10 +110,10 @@ export function CaminosPanel({
           </div>
 
           <p className="text-[10px] text-ink-700/70">
-            Hacé clic en el mapa para agregar puntos del recorrido.{' '}
+            {t('Hacé clic en el mapa para agregar puntos del recorrido.')}{' '}
             {modoCamino.vertices.length < 2
-              ? `(${modoCamino.vertices.length}/2 mínimo)`
-              : `${modoCamino.vertices.length} puntos — listo`}
+              ? t('({vertices}/2 mínimo)', { vertices: modoCamino.vertices.length })
+              : t('{vertices} puntos — listo', { vertices: modoCamino.vertices.length })}
           </p>
           <div className="flex gap-2">
             <button
@@ -119,7 +122,7 @@ export function CaminosPanel({
               className="flex-1 flex items-center justify-center gap-1 py-1.5 bg-moss-700 hover:bg-moss-900 disabled:opacity-40 text-bone-50 rounded-lg text-xs font-medium transition-colors"
             >
               <Check className="w-3 h-3" />
-              Guardar camino ({modoCamino.vertices.length} pts.)
+              {t('Guardar camino ({vertices} pts.)', { vertices: modoCamino.vertices.length })}
             </button>
             <button onClick={onCancelarCamino} className="px-3 py-1.5 bg-white border border-bone-200 hover:border-clay-300 text-ink-700 rounded-lg text-xs transition-colors">
               <X className="w-3 h-3" />
@@ -132,18 +135,18 @@ export function CaminosPanel({
           className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded-xl text-xs font-medium transition-colors"
         >
           <Plus className="w-3.5 h-3.5" />
-          Trazar nuevo camino
+          {t('Trazar nuevo camino')}
         </button>
       )}
 
       {perfilError && (
-        <p className="text-[10px] text-clay-600 bg-clay-50 rounded-lg px-2 py-1.5 leading-tight">Perfil interactivo: {perfilError}</p>
+        <p className="text-[10px] text-clay-600 bg-clay-50 rounded-lg px-2 py-1.5 leading-tight">{t('Perfil interactivo: {error}', { error: t(perfilError) })}</p>
       )}
 
       {onOptimizarCresta && caminos.length > 0 && (
         <p className="text-[10px] text-ink-700/55 bg-moss-50/60 rounded-lg px-2 py-1.5 leading-tight flex items-start gap-1">
           <Mountain className="w-3 h-3 shrink-0 mt-0.5 text-moss-700" />
-          <span>Con <span className="font-medium">⛰</span> optimizás el trazado entre el primer y último punto: va por crestas/parteaguas, con poca pendiente, y cruza las vertientes con puente/alcantarilla.</span>
+          <span>{tr('Con *⛰* optimizás el trazado entre el primer y último punto: va por crestas/parteaguas, con poca pendiente, y cruza las vertientes con puente/alcantarilla.', undefined, (x) => <span className="font-medium">{x}</span>)}</span>
         </p>
       )}
 
@@ -161,7 +164,10 @@ export function CaminosPanel({
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium text-ink-900 truncate">{c.nombre}</p>
                   <p className="text-[9px] text-ink-700/50">
-                    {c.longitud_m != null ? `${c.longitud_m >= 1000 ? (c.longitud_m / 1000).toFixed(2) + ' km' : c.longitud_m + ' m'}` : '—'} · {c.vertices.length} pts.
+                    {t('{longitud} · {vertices} pts.', {
+                      longitud: c.longitud_m != null ? `${c.longitud_m >= 1000 ? (c.longitud_m / 1000).toFixed(2) + ' km' : c.longitud_m + ' m'}` : '—',
+                      vertices: c.vertices.length,
+                    })}
                   </p>
                 </div>
                 {onOptimizarCresta && c.vertices.length >= 2 && (
@@ -169,7 +175,7 @@ export function CaminosPanel({
                     onClick={() => handleOptimizar(c)}
                     disabled={optimizandoId !== null}
                     className={`shrink-0 transition-colors disabled:opacity-40 ${optimizandoId === c.id ? 'text-moss-700' : 'text-ink-700/30 hover:text-moss-700'}`}
-                    title="Optimizar por crestas / parteaguas (evita vertientes, poca pendiente)"
+                    title={t('Optimizar por crestas / parteaguas (evita vertientes, poca pendiente)')}
                   >
                     {optimizandoId === c.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Mountain className="w-3.5 h-3.5" />}
                   </button>
@@ -177,7 +183,7 @@ export function CaminosPanel({
                 <button
                   onClick={() => handleVerPerfil(c)}
                   className={`shrink-0 transition-colors ${perfilId === c.id ? 'text-water-600' : 'text-ink-700/30 hover:text-water-600'}`}
-                  title="Ver perfil de elevación (en el panel)"
+                  title={t('Ver perfil de elevación (en el panel)')}
                 >
                   <TrendingUp className="w-3.5 h-3.5" />
                 </button>
@@ -185,7 +191,7 @@ export function CaminosPanel({
                   <button
                     onClick={() => onAbrirPerfil(c)}
                     className={`shrink-0 transition-colors ${perfilDockId === c.nombre ? 'text-water-600' : 'text-ink-700/30 hover:text-water-600'}`}
-                    title="Perfil interactivo abajo (cursor sincronizado con el mapa)"
+                    title={t('Perfil interactivo abajo (cursor sincronizado con el mapa)')}
                   >
                     {perfilCargando && perfilDockId !== c.nombre ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Maximize2 className="w-3.5 h-3.5" />}
                   </button>
@@ -214,23 +220,23 @@ export function CaminosPanel({
                   {cargandoId === c.id ? (
                     <div className="text-center py-4 space-y-1">
                       <div className="w-4 h-4 border-2 border-moss-700 border-t-transparent rounded-full animate-spin mx-auto" />
-                      <p className="text-xs text-ink-700/50">Consultando el relieve…</p>
+                      <p className="text-xs text-ink-700/50">{t('Consultando el relieve…')}</p>
                     </div>
                   ) : c.perfil ? (
                     <PerfilChart perfil={c.perfil} color={c.color} />
                   ) : errorPerfil[c.id] ? (
                     <div className="bg-clay-50 rounded-lg p-2.5 space-y-1">
-                      <p className="text-xs font-medium text-clay-700">Error al obtener el perfil</p>
-                      <p className="text-[10px] text-clay-600 font-mono break-all">{errorPerfil[c.id]}</p>
+                      <p className="text-xs font-medium text-clay-700">{t('Error al obtener el perfil')}</p>
+                      <p className="text-[10px] text-clay-600 font-mono break-all">{t(errorPerfil[c.id] ?? '')}</p>
                       <button
                         onClick={() => handleVerPerfil(c)}
                         className="text-[10px] text-moss-700 hover:underline"
                       >
-                        Reintentar
+                        {t('Reintentar')}
                       </button>
                     </div>
                   ) : (
-                    <p className="text-xs text-ink-700/50 text-center py-2">Hacé clic en 📈 para cargar.</p>
+                    <p className="text-xs text-ink-700/50 text-center py-2">{t('Hacé clic en 📈 para cargar.')}</p>
                   )}
                 </div>
               )}
@@ -239,11 +245,11 @@ export function CaminosPanel({
               {editandoId === c.id && (
                 <div className="border-t border-bone-200 p-2.5 space-y-2">
                   <div>
-                    <label className="block text-[10px] text-ink-700/60 mb-1">Nombre</label>
+                    <label className="block text-[10px] text-ink-700/60 mb-1">{t('Nombre')}</label>
                     <input className={inputCls} value={c.nombre} onChange={e => actualizarCamino(c.id, { nombre: e.target.value })} />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-ink-700/60 mb-1">Color</label>
+                    <label className="block text-[10px] text-ink-700/60 mb-1">{t('Color')}</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -255,7 +261,7 @@ export function CaminosPanel({
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] text-ink-700/60 mb-1">Notas</label>
+                    <label className="block text-[10px] text-ink-700/60 mb-1">{t('Notas')}</label>
                     <textarea className={inputCls + ' resize-none'} rows={2} value={c.notas} onChange={e => actualizarCamino(c.id, { notas: e.target.value })} />
                   </div>
                 </div>
@@ -266,8 +272,8 @@ export function CaminosPanel({
       ) : (
         !modoCamino && (
           <p className="text-xs text-ink-700/50 text-center py-4 leading-relaxed">
-            Trazá caminos, senderos o accesos.<br />
-            Podés ver el perfil de elevación de cada uno.
+            {t('Trazá caminos, senderos o accesos.')}<br />
+            {t('Podés ver el perfil de elevación de cada uno.')}
           </p>
         )
       )}
@@ -278,6 +284,7 @@ export function CaminosPanel({
 // ─── Gráfico de perfil ────────────────────────────────────────────────────────
 
 function PerfilChart({ perfil, color }: { perfil: PerfilElevacion; color: string }) {
+  const t = useTextos();
   const relieve = useTextoRelieve();
   const { puntos, elev_min, elev_max } = perfil;
   const rango = elev_max - elev_min || 1;
@@ -298,10 +305,10 @@ function PerfilChart({ perfil, color }: { perfil: PerfilElevacion; color: string
       {/* Stats rápidas */}
       <div className="grid grid-cols-4 gap-1.5">
         {[
-          { label: 'Longitud', value: perfil.longitud_m >= 1000 ? `${(perfil.longitud_m/1000).toFixed(2)}km` : `${perfil.longitud_m}m` },
-          { label: '↑ Subida', value: `${perfil.desnivel_pos}m` },
-          { label: '↓ Bajada', value: `${perfil.desnivel_neg}m` },
-          { label: 'Pendiente', value: `${perfil.pendiente_media_pct}%` },
+          { label: t('Longitud'), value: perfil.longitud_m >= 1000 ? `${(perfil.longitud_m/1000).toFixed(2)}km` : `${perfil.longitud_m}m` },
+          { label: t('↑ Subida'), value: `${perfil.desnivel_pos}m` },
+          { label: t('↓ Bajada'), value: `${perfil.desnivel_neg}m` },
+          { label: t('Pendiente'), value: `${perfil.pendiente_media_pct}%` },
         ].map(s => (
           <div key={s.label} className="bg-bone-50 rounded-lg p-1.5 text-center">
             <p className="text-[8px] text-ink-700/50">{s.label}</p>
@@ -324,7 +331,7 @@ function PerfilChart({ perfil, color }: { perfil: PerfilElevacion; color: string
         <div className="absolute left-1 top-0.5 text-[8px] font-mono text-ink-700/40">{elev_max.toFixed(0)}m</div>
         <div className="absolute left-1 bottom-4 text-[8px] font-mono text-ink-700/40">{elev_min.toFixed(0)}m</div>
       </div>
-      <p className="text-[9px] text-ink-700/40 italic">Perfil sobre {relieve} — orientativo.</p>
+      <p className="text-[9px] text-ink-700/40 italic">{t('Perfil sobre {relieve} — orientativo.', { relieve })}</p>
     </div>
   );
 }

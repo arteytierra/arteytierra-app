@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import type { RespuestaPrediagnostico } from '@arteytierra/types/prediagnostico';
 import { parsearDecimal } from '@/lib/coordenadaDecimal';
+import { MarcaCastellano } from '@/components/MarcaCastellano';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
+import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 
 /**
  * El formulario del prediagnóstico y su resultado.
@@ -24,10 +27,10 @@ import { parsearDecimal } from '@/lib/coordenadaDecimal';
  *
  * ## El idioma
  *
- * Esta pantalla está escrita en castellano y **no** está declarada traducida en
- * el guardia de `tests/unit/estetica/textos.test.ts`. Es deuda anotada, no un
- * olvido: sumarla es agregar el archivo a esa lista y traducir sus oraciones,
- * y el guardia dirá exactamente cuáles faltan.
+ * Lo que llega de `/api/prediagnostico` ya viene en el idioma de quien
+ * pregunta, rótulos incluidos: acá se traduce sólo lo que escribe la pantalla.
+ * La ficha de la ecorregión y la práctica son contenido y salen en castellano;
+ * cuando el visitante lee otro idioma, `MarcaCastellano` lo dice al lado.
  */
 
 interface Lugar {
@@ -45,11 +48,14 @@ interface Lugar {
  * clavado adentro de una pantalla pública le escribiría «6.400 m³» a un lector
  * que leería «6,4».
  */
-function miles(n: number): string {
-  return formatearNumero(n, undefined, { decimalesMax: 0 });
+function escribirMiles(n: number, locale: Locale): string {
+  return formatearNumero(n, locale, { decimalesMax: 0 });
 }
 
 export function PrediagnosticoForm() {
+  const t = useTextos();
+  const locale = useLocale();
+  const miles = (n: number) => escribirMiles(n, locale);
   const [consulta, setConsulta] = useState('');
   const [lugares, setLugares] = useState<Lugar[]>([]);
   const [buscando, setBuscando] = useState(false);
@@ -71,7 +77,7 @@ export function PrediagnosticoForm() {
       if (j.error) setError(j.error);
       setLugares(j.resultados ?? []);
     } catch {
-      setError('No se pudo buscar el lugar. Probá de nuevo o escribí las coordenadas.');
+      setError(t('No se pudo buscar el lugar. Probá de nuevo o escribí las coordenadas.'));
     } finally {
       setBuscando(false);
     }
@@ -89,12 +95,12 @@ export function PrediagnosticoForm() {
       });
       const j = await r.json() as RespuestaPrediagnostico & { error?: string };
       if (!r.ok || j.error) {
-        setError(j.error ?? `El servidor respondió ${r.status}.`);
+        setError(j.error ?? t('El servidor respondió {codigo}.', { codigo: r.status }));
         return;
       }
       setResultado(j);
     } catch {
-      setError('No se pudo calcular el prediagnóstico. Reintentá en unos segundos.');
+      setError(t('No se pudo calcular el prediagnóstico. Reintentá en unos segundos.'));
     } finally {
       setCargando(false);
     }
@@ -105,11 +111,11 @@ export function PrediagnosticoForm() {
     const ha = Number(superficie.replace(',', '.'));
     const punto = parsearDecimal(lat, lng);
     if (!punto) {
-      setError('Elegí un lugar de la lista o escribí la latitud y la longitud, por ejemplo -31,42 y -64,18.');
+      setError(t('Elegí un lugar de la lista o escribí la latitud y la longitud, por ejemplo -31,42 y -64,18.'));
       return;
     }
     if (!Number.isFinite(ha) || ha <= 0) {
-      setError('Escribí la superficie en hectáreas.');
+      setError(t('Escribí la superficie en hectáreas.'));
       return;
     }
     void calcular(punto.lat, punto.lng, ha);
@@ -121,12 +127,12 @@ export function PrediagnosticoForm() {
     <div className="mt-10">
       <form onSubmit={buscar} className="flex flex-wrap items-end gap-3">
         <label className="flex-1 min-w-[16rem]">
-          <span className="text-ink-700/75 block text-sm font-medium">Dónde está el predio</span>
+          <span className="text-ink-700/75 block text-sm font-medium">{t('Dónde está el predio')}</span>
           <input
             type="text"
             value={consulta}
             onChange={e => setConsulta(e.target.value)}
-            placeholder="Localidad, paraje o departamento"
+            placeholder={t('Localidad, paraje o departamento')}
             className="border-bone-200 text-ink-950 mt-1 w-full rounded-lg border bg-white px-3 py-2"
           />
         </label>
@@ -135,7 +141,7 @@ export function PrediagnosticoForm() {
           disabled={buscando}
           className="bg-moss-700 rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
-          {buscando ? 'Buscando…' : 'Buscar'}
+          {buscando ? t('Buscando…') : t('Buscar')}
         </button>
       </form>
 
@@ -160,7 +166,7 @@ export function PrediagnosticoForm() {
 
       <form onSubmit={onSubmit} className="mt-6 flex flex-wrap items-end gap-3">
         <label>
-          <span className="text-ink-700/75 block text-sm font-medium">Latitud</span>
+          <span className="text-ink-700/75 block text-sm font-medium">{t('Latitud')}</span>
           <input
             type="text"
             value={lat}
@@ -169,7 +175,7 @@ export function PrediagnosticoForm() {
           />
         </label>
         <label>
-          <span className="text-ink-700/75 block text-sm font-medium">Longitud</span>
+          <span className="text-ink-700/75 block text-sm font-medium">{t('Longitud')}</span>
           <input
             type="text"
             value={lng}
@@ -178,7 +184,7 @@ export function PrediagnosticoForm() {
           />
         </label>
         <label>
-          <span className="text-ink-700/75 block text-sm font-medium">Superficie (ha)</span>
+          <span className="text-ink-700/75 block text-sm font-medium">{t('Superficie (ha)')}</span>
           <input
             type="text"
             inputMode="decimal"
@@ -192,14 +198,13 @@ export function PrediagnosticoForm() {
           disabled={cargando}
           className="bg-water-500 rounded-lg px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
-          {cargando ? 'Calculando…' : 'Ver el agua de este lugar'}
+          {cargando ? t('Calculando…') : t('Ver el agua de este lugar')}
         </button>
       </form>
 
       {cargando && (
         <p className="text-ink-700/75 mt-4 text-sm">
-          Pidiendo la climatología del punto. La primera consulta de un lugar
-          nuevo puede tardar hasta medio minuto.
+          {t('Pidiendo la climatología del punto. La primera consulta de un lugar nuevo puede tardar hasta medio minuto.')}
         </p>
       )}
 
@@ -213,84 +218,92 @@ export function PrediagnosticoForm() {
         <div className="mt-10 space-y-8">
           <section className="border-bone-200 rounded-2xl border bg-white p-6 shadow-paper">
             <h2 className="font-display text-ink-950 text-2xl leading-tight">
-              El agua que cae
+              {t('El agua que cae')}
             </h2>
             <p className="text-ink-700/75 mt-2 text-sm">
               {p.lat.toFixed(4)}, {p.lng.toFixed(4)} · {p.superficie_ha} ha
             </p>
             <dl className="mt-5 grid gap-5 sm:grid-cols-3">
               <div>
-                <dt className="text-ink-700/75 text-sm">Lluvia del año</dt>
+                <dt className="text-ink-700/75 text-sm">{t('Lluvia del año')}</dt>
                 <dd className="font-display text-ink-950 text-3xl">{miles(p.lluvia_anual_mm)} mm</dd>
               </div>
               <div>
-                <dt className="text-ink-700/75 text-sm">Lo que la atmósfera pide</dt>
+                <dt className="text-ink-700/75 text-sm">{t('Lo que la atmósfera pide')}</dt>
                 <dd className="font-display text-ink-950 text-3xl">{miles(p.balance.etp_anual_mm)} mm</dd>
               </div>
               <div>
-                <dt className="text-ink-700/75 text-sm">Clima, por aridez</dt>
+                <dt className="text-ink-700/75 text-sm">{t('Clima, por aridez')}</dt>
                 <dd className="font-display text-ink-950 text-3xl">{p.aridez.clase}</dd>
               </div>
             </dl>
             <table className="mt-6 w-full text-sm">
               <thead>
                 <tr className="text-ink-700/75 text-left">
-                  <th className="py-1 font-medium">Temporada</th>
-                  <th className="py-1 font-medium">Meses</th>
-                  <th className="py-1 text-right font-medium">Lluvia</th>
-                  <th className="py-1 text-right font-medium">Del año</th>
+                  <th className="py-1 font-medium">{t('Temporada')}</th>
+                  <th className="py-1 font-medium">{t('Meses')}</th>
+                  <th className="py-1 text-right font-medium">{t('Lluvia')}</th>
+                  <th className="py-1 text-right font-medium">{t('Del año')}</th>
                 </tr>
               </thead>
               <tbody className="text-ink-950">
-                {p.temporadas.map(t => (
-                  <tr key={t.meses} className="border-bone-200 border-t">
-                    <td className="py-1.5">{t.nombre}</td>
-                    <td className="py-1.5">{t.meses}</td>
-                    <td className="py-1.5 text-right">{miles(t.precip_mm)} mm</td>
-                    <td className="py-1.5 text-right">{Math.round(t.fraccion * 100)} %</td>
+                {p.temporadas.map(x => (
+                  <tr key={x.meses} className="border-bone-200 border-t">
+                    <td className="py-1.5">{x.nombre}</td>
+                    <td className="py-1.5">{x.meses}</td>
+                    <td className="py-1.5 text-right">{miles(x.precip_mm)} mm</td>
+                    <td className="py-1.5 text-right">{Math.round(x.fraccion * 100)} %</td>
                   </tr>
                 ))}
               </tbody>
             </table>
             <p className="text-ink-700/75 mt-4 text-sm">
-              El mes más seco es {p.mes_mas_seco} y el más húmedo {p.mes_mas_humedo}.
+              {t('El mes más seco es {seco} y el más húmedo {humedo}.', {
+                seco: p.mes_mas_seco, humedo: p.mes_mas_humedo,
+              })}
             </p>
           </section>
 
           <section className="border-bone-200 rounded-2xl border bg-white p-6 shadow-paper">
             <h2 className="font-display text-ink-950 text-2xl leading-tight">
-              El agua que falta
+              {t('El agua que falta')}
             </h2>
             <dl className="mt-5 grid gap-5 sm:grid-cols-3">
               <div>
-                <dt className="text-ink-700/75 text-sm">Déficit del año</dt>
+                <dt className="text-ink-700/75 text-sm">{t('Déficit del año')}</dt>
                 <dd className="font-display text-ink-950 text-3xl">{miles(p.balance.deficit_anual_mm)} mm</dd>
               </div>
               <div>
-                <dt className="text-ink-700/75 text-sm">Excedente del año</dt>
+                <dt className="text-ink-700/75 text-sm">{t('Excedente del año')}</dt>
                 <dd className="font-display text-ink-950 text-3xl">{miles(p.balance.excedente_anual_mm)} mm</dd>
               </div>
               <div>
-                <dt className="text-ink-700/75 text-sm">Meses con déficit</dt>
-                <dd className="font-display text-ink-950 text-3xl">{p.balance.meses_con_deficit} de 12</dd>
+                <dt className="text-ink-700/75 text-sm">{t('Meses con déficit')}</dt>
+                <dd className="font-display text-ink-950 text-3xl">{t('{meses} de 12', { meses: p.balance.meses_con_deficit })}</dd>
               </div>
             </dl>
             <p className="text-ink-700/75 mt-4 text-sm leading-relaxed">
-              Balance mensual de Thornthwaite-Mather, iterado hasta que el año
-              cierra, con una capacidad de agua útil supuesta de {p.balance.awc_mm} mm.
+              {t('Balance mensual de Thornthwaite-Mather, iterado hasta que el año cierra, con una capacidad de agua útil supuesta de {awc} mm.', {
+                awc: p.balance.awc_mm,
+              })}
             </p>
           </section>
 
           <section className="border-bone-200 rounded-2xl border bg-white p-6 shadow-paper">
             <h2 className="font-display text-ink-950 text-2xl leading-tight">
-              El agua que se podría juntar
+              {t('El agua que se podría juntar')}
             </h2>
             <p className="font-display text-ink-950 mt-4 text-3xl">
-              {miles(p.cosecha.volumen_min_m3)} a {miles(p.cosecha.volumen_max_m3)} m³ por año
+              {t('{min} a {max} m³ por año', {
+                min: miles(p.cosecha.volumen_min_m3), max: miles(p.cosecha.volumen_max_m3),
+              })}
             </p>
             <p className="text-ink-700/75 mt-2 text-sm">
-              Con un coeficiente de escurrimiento de {p.cosecha.coef_min} a {p.cosecha.coef_max}
-              {' '}sobre {p.superficie_ha} ha.
+              {t('Con un coeficiente de escurrimiento de {min} a {max} sobre {superficie} ha.', {
+                min: formatearNumero(p.cosecha.coef_min, locale),
+                max: formatearNumero(p.cosecha.coef_max, locale),
+                superficie: formatearNumero(p.superficie_ha, locale),
+              })}
             </p>
             <p className="text-ink-700/75 mt-4 text-sm leading-relaxed">{p.cosecha.aviso}</p>
           </section>
@@ -298,7 +311,7 @@ export function PrediagnosticoForm() {
           {resultado.ecorregion && (
             <section className="border-bone-200 rounded-2xl border bg-white p-6 shadow-paper">
               <h2 className="font-display text-ink-950 text-2xl leading-tight">
-                Dónde está parado
+                {t('Dónde está parado')}{resultado.ficha && <MarcaCastellano />}
               </h2>
               <p className="text-ink-950 mt-3 text-base">
                 {resultado.ecorregion.emoji} {resultado.ecorregion.eco_name}
@@ -315,7 +328,7 @@ export function PrediagnosticoForm() {
           {resultado.practica && (
             <section className="border-water-200 rounded-2xl border bg-white p-6 shadow-paper">
               <h2 className="font-display text-ink-950 text-2xl leading-tight">
-                Acá ya se hizo antes
+                {t('Acá ya se hizo antes')}<MarcaCastellano />
               </h2>
               <p className="text-ink-950 mt-3 text-base font-medium">
                 {resultado.practica.practica}
@@ -338,12 +351,12 @@ export function PrediagnosticoForm() {
 
           <section className="border-bone-200 rounded-2xl border bg-white p-6">
             <h2 className="font-display text-ink-950 text-xl leading-tight">
-              Lo que hay que saber de estos números
+              {t('Lo que hay que saber de estos números')}
             </h2>
             <ul className="text-ink-700/75 mt-3 space-y-2 text-sm leading-relaxed">
               {p.avisos.map(a => <li key={a}>· {a}</li>)}
             </ul>
-            <h3 className="text-ink-950 mt-5 text-sm font-medium">De dónde salen</h3>
+            <h3 className="text-ink-950 mt-5 text-sm font-medium">{t('De dónde salen')}</h3>
             <ul className="text-ink-700/75 mt-2 space-y-1 text-xs">
               {p.fuentes.map(f => (
                 <li key={f.label}>
@@ -358,22 +371,17 @@ export function PrediagnosticoForm() {
 
           <section className="border-water-200 rounded-2xl border bg-white p-6 shadow-paper">
             <h2 className="font-display text-ink-950 text-2xl leading-tight">
-              Y esto es sólo el punto
+              {t('Y esto es sólo el punto')}
             </h2>
             <p className="text-ink-700/75 mt-3 text-sm leading-relaxed">
-              Dibujando el predio, acequia calcula por dónde corre el agua: la
-              cuenca que aporta a cada punto, cuánto escurre, dónde da el nivel
-              para una represa y cuánta tierra hay que mover, las líneas clave
-              con los criterios de Yeomans, el riego desde la
-              evapotranspiración, el suelo con datos y el master plan por
-              etapas. Eso ya necesita una cuenta, y la primera es gratis.
+              {t('Dibujando el predio, acequia calcula por dónde corre el agua: la cuenca que aporta a cada punto, cuánto escurre, dónde da el nivel para una represa y cuánta tierra hay que mover, las líneas clave con los criterios de Yeomans, el riego desde la evapotranspiración, el suelo con datos y el master plan por etapas. Eso ya necesita una cuenta, y la primera es gratis.')}
             </p>
             <div className="mt-5 flex flex-wrap gap-3 text-sm">
               <Link href="/registro" className="bg-moss-700 rounded-lg px-4 py-2 font-medium text-white">
-                Dibujar el predio
+                {t('Dibujar el predio')}
               </Link>
               <Link href="/guia" className="text-moss-700 px-2 py-2 hover:underline">
-                Cómo se lee un predio
+                {t('Cómo se lee un predio')}
               </Link>
             </div>
           </section>

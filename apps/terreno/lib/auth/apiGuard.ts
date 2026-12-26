@@ -2,6 +2,7 @@ import 'server-only';
 import { SITE_ORIGIN } from '@/lib/http';
 import { getPlan } from './plan';
 import { createSupabaseServerClient } from '@/lib/db/server';
+import { decirEnLaRuta } from '@/lib/idiomaRuta';
 import {
   can, planMinimo, NOMBRE_PLAN, acequiaTopoPermitida, ACEQUIA_TOPO_SEMILLA_HA,
   type Feature,
@@ -22,7 +23,7 @@ export async function requierePlan(feature: Feature): Promise<Response | null> {
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
-      return json(401, { error: 'Necesitás iniciar sesión.' });
+      return json(401, { error: await decirEnLaRuta(t => t('Necesitás iniciar sesión.')) });
     }
 
     const plan = await getPlan(user.id);
@@ -30,7 +31,7 @@ export async function requierePlan(feature: Feature): Promise<Response | null> {
 
     const min = planMinimo(feature);
     return json(403, {
-      error: `Esta función está incluida en el plan ${NOMBRE_PLAN[min]}.`,
+      error: await decirEnLaRuta(t => t('Esta función está incluida en el plan {plan}.', { plan: NOMBRE_PLAN[min] })),
       feature,
       plan_minimo: min,
       upgrade: 'https://acequia.app/planes',
@@ -47,9 +48,26 @@ export async function requierePlan(feature: Feature): Promise<Response | null> {
     const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
     console.error(`[requierePlan ${ref}] feature=${feature}`, e);
     return json(500, {
-      error: `No pudimos verificar tu sesión. Probá recargar la página; si sigue pasando, avisanos con el código ${ref}.`,
+      error: await sesionSinVerificar(ref),
       ref,
     });
+  }
+}
+
+const PLANTILLAS_GUARDIA = {
+  sesion: 'No pudimos verificar tu sesión. Probá recargar la página; si sigue pasando, avisanos con el código {codigo}.',
+  muestra: 'La muestra gratis de topografía llega hasta {tope} ha y este predio tiene {predio} ha. Sin tope de tamaño está en el plan {plan}.',
+};
+
+/** El aviso de que falló la sesión misma. Sin el catálogo a mano, en castellano:
+ *  este camino corre cuando algo ya se rompió, y resolver el idioma también lee
+ *  la sesión. */
+async function sesionSinVerificar(ref: string): Promise<string> {
+  const clave = PLANTILLAS_GUARDIA.sesion;
+  try {
+    return await decirEnLaRuta(t => t(clave, { codigo: ref }));
+  } catch {
+    return clave.replace('{codigo}', ref);
   }
 }
 
@@ -83,16 +101,19 @@ export async function requiereTopoDe(haDelPedido: number): Promise<Response | nu
   try {
     const supabase = await createSupabaseServerClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return json(401, { error: 'Necesitás iniciar sesión.' });
+    if (!user) return json(401, { error: await decirEnLaRuta(t => t('Necesitás iniciar sesión.')) });
 
     const plan = await getPlan(user.id);
     if (acequiaTopoPermitida(plan, haDelPedido)) return null;
 
     const min = planMinimo('analisis.topo_sin_limite');
     return json(403, {
-      error: `La muestra gratis de topografía llega hasta ${ACEQUIA_TOPO_SEMILLA_HA} ha `
-        + `y este predio tiene ${haDelPedido.toFixed(1)} ha. `
-        + `Sin tope de tamaño está en el plan ${NOMBRE_PLAN[min]}.`,
+      error: await decirEnLaRuta((_, aviso) => aviso({
+        clave: PLANTILLAS_GUARDIA.muestra,
+        datos: {
+          tope: ACEQUIA_TOPO_SEMILLA_HA, predio: Math.round(haDelPedido * 10) / 10, plan: NOMBRE_PLAN[min],
+        },
+      })),
       feature: 'analisis.topo_sin_limite',
       plan_minimo: min,
       tope_ha: ACEQUIA_TOPO_SEMILLA_HA,
@@ -102,7 +123,7 @@ export async function requiereTopoDe(haDelPedido: number): Promise<Response | nu
     const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
     console.error(`[requiereTopoDe ${ref}]`, e);
     return json(500, {
-      error: `No pudimos verificar tu sesión. Probá recargar la página; si sigue pasando, avisanos con el código ${ref}.`,
+      error: await sesionSinVerificar(ref),
       ref,
     });
   }

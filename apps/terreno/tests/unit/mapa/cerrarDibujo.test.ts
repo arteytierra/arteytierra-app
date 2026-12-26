@@ -4,6 +4,7 @@ import {
   tipoBaseDe, cierraSola, rectanguloDesdeEsquinas,
   type ContextoCierre,
 } from '@/lib/mapa/cerrarDibujo';
+import { oracion } from '@/lib/aviso';
 import type { DibujoEnCurso, TipoDibujo } from '@/lib/dibujos';
 import type { HerramientaDibujo } from '@/lib/mapa/modoMapa';
 
@@ -35,14 +36,13 @@ describe('puedeCerrar', () => {
 describe('motivoNoCierra', () => {
   // Este es el bug que motivó el módulo: antes el trazo se borraba mudo.
   it('dice cuánto falta en vez de callarse', () => {
-    const m = motivoNoCierra(enCurso('poligono', [P, Q]));
-    expect(m).toContain('3 puntos');
-    expect(m).toContain('2');
+    const m = oracion(motivoNoCierra(enCurso('poligono', [P, Q]))!);
+    expect(m).toBe('Un polígono necesita 3 puntos: marcaste 2.');
   });
 
   it('distingue no haber marcado nada de haber marcado uno', () => {
-    expect(motivoNoCierra(enCurso('linea', []))).toContain('ninguno');
-    expect(motivoNoCierra(enCurso('linea', [P]))).toContain('marcaste 1');
+    expect(oracion(motivoNoCierra(enCurso('linea', []))!)).toContain('ninguno');
+    expect(oracion(motivoNoCierra(enCurso('linea', [P]))!)).toContain('marcaste 1');
   });
 
   it('calla cuando el trazo sí se puede cerrar', () => {

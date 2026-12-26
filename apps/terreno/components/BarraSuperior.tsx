@@ -86,8 +86,12 @@ export function BarraSuperior({
           src="/marca/firma-negro-ui.png" alt="acequia" width={628} height={159}
           className="marca-ui h-[22px] w-auto shrink-0"
         />
-        <span className="w-px h-4 bg-bone-200 shrink-0 hidden lg:block" aria-hidden />
-        <p className="text-sm font-medium text-ink-950 truncate max-w-[14rem] font-display hidden lg:block">
+        {/* Las trece herramientas del medio no se achican: lo que no entra se
+            encima. Por eso el nombre y los rótulos aparecen recién cuando
+            queda lugar para todo, con el relieve ya cargado, que suma dos
+            botones a la derecha. */}
+        <span className="w-px h-4 bg-bone-200 shrink-0 hidden xl:block" aria-hidden />
+        <p className="text-sm font-medium text-ink-950 truncate max-w-[10rem] 2xl:max-w-[14rem] font-display hidden xl:block">
           {nombreProyecto || t('Proyecto sin guardar')}
         </p>
       </div>
@@ -109,7 +113,7 @@ export function BarraSuperior({
           className={`flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-60 ${guardado.estado.clase}`}
         >
           {guardado.estado.icono}
-          <span className="hidden lg:inline">{guardado.estado.label}</span>
+          <span className="hidden xl:inline">{guardado.estado.label}</span>
         </button>
         {/* Captura del plano: abrir el editor de plano o guardar PNG directo. */}
         {/* El candado va en un envoltorio `relative` SIN `overflow-hidden`: el
@@ -119,9 +123,9 @@ export function BarraSuperior({
             documenta `mapa/riel.tsx` para el indicador de pestaña activa. */}
         <div className={`relative ${captura.bloqueada ? 'opacity-60' : ''}`}>
           <div className="flex items-stretch rounded-lg border border-bone-200 overflow-hidden">
-            <button onClick={captura.onEditor} title={captura.bloqueada ? t('Capturar mapa · plan pago') : t('Capturar mapa — editor de plano (rótulo + leyenda)')} className="h-8 px-2 flex items-center gap-1 text-ink-700/55 hover:text-moss-700 hover:bg-bone-50 transition-colors border-r border-bone-200"><Camera className="w-4 h-4" /><span className="hidden xl:inline text-[11px] font-medium">{t('Capturar')}</span></button>
+            <button onClick={captura.onEditor} title={captura.bloqueada ? t('Capturar mapa · plan pago') : t('Capturar mapa — editor de plano (rótulo + leyenda)')} className="h-8 px-2 flex items-center gap-1 text-ink-700/55 hover:text-moss-700 hover:bg-bone-50 transition-colors border-r border-bone-200"><Camera className="w-4 h-4" /><span className="hidden 2xl:inline text-[11px] font-medium">{t('Capturar')}</span></button>
             <button onClick={captura.onPng} disabled={captura.guardandoPng} title={captura.bloqueada ? t('Guardar PNG del mapa · plan pago') : t('Guardar PNG del mapa')} className="h-8 px-2 flex items-center gap-1 text-ink-700/55 hover:text-moss-700 hover:bg-bone-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
-              {captura.guardandoPng ? <span className="w-3.5 h-3.5 border border-current border-t-transparent rounded-full animate-spin" /> : <ImageIcon className="w-4 h-4" />}<span className="hidden xl:inline text-[11px] font-medium">PNG</span>
+              {captura.guardandoPng ? <span className="w-3.5 h-3.5 border border-current border-t-transparent rounded-full animate-spin" /> : <ImageIcon className="w-4 h-4" />}<span className="hidden 2xl:inline text-[11px] font-medium">PNG</span>
             </button>
           </div>
           {captura.bloqueada && (

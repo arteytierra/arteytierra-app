@@ -15,6 +15,7 @@ import {
 } from '@/lib/riego';
 import type { DatosClima } from '@/lib/clima';
 import type { DatosSuelo } from '@/lib/suelos';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface ParcelaRiego { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }
 
@@ -54,6 +55,9 @@ function areaHaDe(v: Array<{ lat: number; lng: number }>): number {
 }
 
 export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parcelas = [], inicial, onInputs }: Props) {
+  const t = useTextos();
+  const oracion = useOracion();
+  const tr = useTextosRicos();
   const [area,      setArea]      = useState(inicial?.area ?? AREA_INICIAL_HA);
   const [cultivoId, setCultivoId] = useState(inicial?.cultivoId ?? CULTIVOS[0]!.id);
   const [sistemaId, setSistemaId] = useState(inicial?.sistemaId ?? SISTEMAS[0]!.id);
@@ -93,20 +97,20 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-        Riego por sector (ETc → caudal)
+        {t('Riego por sector (ETc → caudal)')}
       </p>
 
       {!datosClima && (
         <p className="text-[11px] text-ink-700/60 bg-bone-50 border border-bone-200 rounded-xl p-3 flex gap-2">
           <TriangleAlert className="w-4 h-4 shrink-0 text-sun-500" />
-          <span>Cargá el <button onClick={onIrAClima} className="underline text-moss-700">clima</button> para tomar la evapotranspiración (ETo) y la lluvia mensual. El riego se calcula sobre esos datos.</span>
+          <span>{tr('Cargá el *clima* para tomar la evapotranspiración (ETo) y la lluvia mensual. El riego se calcula sobre esos datos.', undefined, (x) => <button onClick={onIrAClima} className="underline text-moss-700">{x}</button>)}</span>
         </p>
       )}
 
       {/* Parámetros */}
       <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2.5">
         {parcelas.length > 0 && (
-          <Campo label="Zona de riego">
+          <Campo label={t('Zona de riego')}>
             <select
               value={zonaSel}
               onChange={e => {
@@ -118,68 +122,70 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
                 }
               }}
               className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5 bg-white">
-              <option value="manual">Manual (ingresar ha)</option>
+              <option value="manual">{t('Manual (ingresar ha)')}</option>
               {parcelas.map(p => <option key={p.id} value={p.id}>{p.nombre} · {areaHaDe(p.vertices).toFixed(2)} ha</option>)}
             </select>
           </Campo>
         )}
         <div className="grid grid-cols-2 gap-2.5">
-          <Campo label={zonaSel === 'manual' ? 'Sector (ha)' : 'Sector (ha) · de la zona'}><Num v={area} set={setArea} step={0.1} /></Campo>
-          <Campo label="Horas de riego/día"><Num v={horas} set={setHoras} step={1} /></Campo>
+          <Campo label={zonaSel === 'manual' ? t('Sector (ha)') : t('Sector (ha) · de la zona')}><Num v={area} set={setArea} step={0.1} /></Campo>
+          <Campo label={t('Horas de riego/día')}><Num v={horas} set={setHoras} step={1} /></Campo>
         </div>
-        <Campo label="Cultivo">
-          <Sel v={cultivoId} set={setCultivoId} opts={CULTIVOS.map(c => ({ v: c.id, l: `${c.nombre} · Kc ${c.kc}` }))} />
+        <Campo label={t('Cultivo')}>
+          <Sel v={cultivoId} set={setCultivoId} opts={CULTIVOS.map(c => ({ v: c.id, l: `${t(c.nombre)} · Kc ${c.kc}` }))} />
         </Campo>
-        <Campo label="Sistema de riego">
-          <Sel v={sistemaId} set={setSistemaId} opts={SISTEMAS.map(s => ({ v: s.id, l: `${s.nombre} · ${Math.round(s.eficiencia * 100)} %` }))} />
+        <Campo label={t('Sistema de riego')}>
+          <Sel v={sistemaId} set={setSistemaId} opts={SISTEMAS.map(s => ({ v: s.id, l: `${t(s.nombre)} · ${Math.round(s.eficiencia * 100)} %` }))} />
         </Campo>
       </div>
       <p className="text-[10px] text-ink-700/55 flex gap-1.5">
         <Droplets className="w-3.5 h-3.5 shrink-0 text-moss-600" />
         {datosSuelo
-          ? `Agua útil del suelo: ${aguaUtil} mm/m (de Suelo → agua útil 0–100 cm).`
-          : `Agua útil asumida ${AGUA_UTIL_ASUMIDA_MM_M} mm/m. Cargá Suelo para afinar el turno de riego.`}
+          ? t('Agua útil del suelo: {agua} mm/m (de Suelo → agua útil 0–100 cm).', { agua: aguaUtil })
+          : t('Agua útil asumida {agua} mm/m. Cargá Suelo para afinar el turno de riego.', { agua: AGUA_UTIL_ASUMIDA_MM_M })}
       </p>
 
       {res && (
         <>
           {/* Diseño en el mes pico */}
           <div className="grid grid-cols-2 gap-2">
-            <Stat label={`Pico (${res.mes_pico})`} value={`${res.neto_pico_mm_dia} mm/d`} color="moss" sub="necesidad neta de riego" icon="drop" />
-            <Stat label="Caudal continuo" value={`${res.caudal_continuo_ls} L/s`} sub="nodo de consumo (red B1)" icon="gauge" />
-            <Stat label={`Caudal en ${horas} h`} value={`${res.caudal_operativo_ls} L/s`} sub="si regás por turnos" icon="gauge" />
-            <Stat label="Volumen anual" value={`${formatearNumero(res.volumen_anual_m3)} m³`} sub={`${res.neto_anual_mm} mm/año netos`} icon="drop" />
+            <Stat label={t('Pico ({mes})', { mes: t(res.mes_pico) })} value={`${res.neto_pico_mm_dia} mm/d`} color="moss" sub={t('necesidad neta de riego')} icon="drop" />
+            <Stat label={t('Caudal continuo')} value={`${res.caudal_continuo_ls} L/s`} sub={t('nodo de consumo (red B1)')} icon="gauge" />
+            <Stat label={t('Caudal en {horas} h', { horas })} value={`${res.caudal_operativo_ls} L/s`} sub={t('si regás por turnos')} icon="gauge" />
+            <Stat label={t('Volumen anual')} value={`${formatearNumero(res.volumen_anual_m3)} m³`} sub={t('{neto} mm/año netos', { neto: res.neto_anual_mm })} icon="drop" />
           </div>
 
           {/* Turno de riego */}
           <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-            <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5"><CalendarClock className="w-3.5 h-3.5 text-moss-600" />Turno de riego (mes pico)</p>
+            <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5"><CalendarClock className="w-3.5 h-3.5 text-moss-600" />{t('Turno de riego (mes pico)')}</p>
             <div className="grid grid-cols-3 gap-2 text-center">
-              <MiniStat label="Cada" value={`${res.intervalo_dias} d`} />
-              <MiniStat label="Lámina neta" value={`${res.lamina_neta_mm} mm`} />
-              <MiniStat label="Lámina bruta" value={`${res.lamina_bruta_mm} mm`} />
+              <MiniStat label={t('Cada')} value={`${res.intervalo_dias} d`} />
+              <MiniStat label={t('Lámina neta')} value={`${res.lamina_neta_mm} mm`} />
+              <MiniStat label={t('Lámina bruta')} value={`${res.lamina_bruta_mm} mm`} />
             </div>
             <p className="text-[9px] text-ink-700/55 leading-relaxed">
-              La lámina neta = agua útil de la zona radicular × agotamiento permitido ({Math.round(cultivo.agotamiento * 100)} %). El intervalo se ajusta al consumo del mes de mayor demanda.
+              {t('La lámina neta = agua útil de la zona radicular × agotamiento permitido ({agotamiento} %). El intervalo se ajusta al consumo del mes de mayor demanda.', {
+                agotamiento: Math.round(cultivo.agotamiento * 100),
+              })}
             </p>
           </div>
 
           {/* Diseño de emisores */}
           {res.n_emisores !== null && (
             <div className="grid grid-cols-3 gap-2">
-              <Stat label="Emisores" value={formatearNumero(res.n_emisores)} sub={`${sistema.caudal_lh} L/h c/u`} />
-              <Stat label="Caudal sistema" value={`${formatearNumero((res.caudal_sistema_lh ?? 0) / 1000)} m³/h`} sub={`${formatearNumero(res.caudal_sistema_lh ?? 0)} L/h`} />
-              <Stat label="Riego/día pico" value={res.horas_riego_dia !== null ? `${res.horas_riego_dia} h` : '—'} sub={res.tiempo_turno_h !== null ? `${res.tiempo_turno_h} h/turno` : undefined} />
+              <Stat label={t('Emisores')} value={formatearNumero(res.n_emisores)} sub={t('{caudal} L/h cada uno', { caudal: sistema.caudal_lh })} />
+              <Stat label={t('Caudal sistema')} value={`${formatearNumero((res.caudal_sistema_lh ?? 0) / 1000)} m³/h`} sub={`${formatearNumero(res.caudal_sistema_lh ?? 0)} L/h`} />
+              <Stat label={t('Riego/día pico')} value={res.horas_riego_dia !== null ? `${res.horas_riego_dia} h` : '—'} sub={res.tiempo_turno_h !== null ? t('{horas} h por turno', { horas: res.tiempo_turno_h }) : undefined} />
             </div>
           )}
 
           {/* Balance mensual */}
           <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-1.5">
-            <p className="text-xs font-medium text-ink-700">Necesidad de riego por mes</p>
+            <p className="text-xs font-medium text-ink-700">{t('Necesidad de riego por mes')}</p>
             <div className="space-y-1">
               {res.meses.map(m => (
                 <div key={m.mes} className="flex items-center gap-2 text-[10px]">
-                  <span className="w-7 text-ink-700/60">{m.mes}</span>
+                  <span className="w-7 text-ink-700/60">{t(m.mes)}</span>
                   <div className="flex-1 h-3 bg-bone-100 rounded-full overflow-hidden">
                     <div className="h-full bg-moss-500 rounded-full" style={{ width: `${(m.volumen_m3 / maxVol) * 100}%` }} />
                   </div>
@@ -193,12 +199,12 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
           {/* Advertencias */}
           <div className="rounded-xl border border-moss-200 bg-moss-50 p-3 space-y-1.5">
             {res.advertencias.map((a, i) => (
-              <p key={i} className="text-[11px] text-moss-700 flex gap-1.5"><span className="shrink-0 mt-0.5">→</span>{a}</p>
+              <p key={i} className="text-[11px] text-moss-700 flex gap-1.5"><span className="shrink-0 mt-0.5">→</span>{oracion(a)}</p>
             ))}
           </div>
 
           <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
-            FAO-56 · ETc = ETo·Kc, precipitación efectiva USDA-SCS, lámina por agua útil (Saxton-Rawls). El caudal continuo puede cargarse como consumo en la Red de agua para dimensionar la cañería.
+            {t('FAO-56 · ETc = ETo·Kc, precipitación efectiva USDA-SCS, lámina por agua útil (Saxton-Rawls). El caudal continuo puede cargarse como consumo en la Red de agua para dimensionar la cañería.')}
           </p>
         </>
       )}

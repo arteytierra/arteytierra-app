@@ -77,7 +77,7 @@
  * conviven mientras se valide con predios reales, que es el paso 2 del plan
  * `PLAN-embalse-vaso-real.md`.
  */
-import { formatearHasta } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 import { N8, dimsCelda } from './cuencaHidro';
 import { pasoEfectivoM, type GrillaElevacion } from './grillaElevacion';
 
@@ -87,6 +87,27 @@ export const FUENTE_PLANCHON_DARBOUX =
   'Planchon y Darboux (2002) — «A fast, simple and versatile algorithm to fill the depressions of digital elevation models», Catena 46: 159–176';
 export const FUENTE_EFM11 =
   'USDA SCS — Engineering Field Manual, cap. 11 «Ponds and Reservoirs» (NEH Part 650): fórmula prismoidal y ejemplo resuelto';
+
+/** Lo que el vaso tiene para avisar. La pantalla cierra cada oración: `lib/aviso.ts`. */
+export const PLANTILLAS_VASO = {
+  no_cierra: 'El muro no cierra el vaso: {seco} de las {celdas} celdas inundadas ({pct} %) caen del lado seco, o sea que el agua le da la vuelta al muro antes de llegar a los {cota} m. El volumen y la cota de derrame de este cálculo no describen un embalse sino hasta dónde se inunda el valle: para embalsar hay que alargar el muro o bajar el pelo de agua.',
+  toca_borde: 'El vaso llega al límite del modelo de elevación a los {cota} m. El volumen informado es un mínimo, no una estimación: hay que ampliar la ventana de relieve.',
+  pocas_celdas: 'El vaso entra en {celdas} celdas de {paso} m. Con tan pocas celdas la forma del vaso es la de la grilla y no la del terreno.',
+  por_la_punta: 'El agua se derrama por la punta del muro, no por una silla de montar del vaso. Eso no se arregla con un vertedero: hay que alargar el muro.',
+  estribo_no_se_sabe: 'No se puede decidir si el agua se iría por la punta del muro: el eje ocupa {eje} celda(s) de {paso} m y la prueba necesita al menos {minimo} para distinguir una punta del medio del muro. Con un paso efectivo de {paso_fuente} m, un cierre de este largo no está representado en el relieve. No es un defecto del muro y no se arregla alargándolo: la verificación necesita relieve de paso fino sobre el cierre o un relevamiento.',
+  eje_corto: 'El eje del muro ocupa {eje} celda(s) de {paso} m: más corto que el paso de la grilla, el cierre no está representado en el relieve.',
+  lados_iguales: 'Los dos lados del muro tienen casi la misma cota: el relieve no alcanza para saber de qué lado queda el agua. Conviene dibujar el espejo para que el cálculo lo deduzca del polígono.',
+  sobre_un_lomo: 'El terreno baja de los dos lados del eje elegido: ahí no hay vaso que cerrar, el muro está sobre un lomo y no sobre un cierre de valle.',
+  poligono_vacio: 'El polígono no embalsa nada a este nivel; el vaso real sí.',
+  vaso_mayor: 'El agua llega más allá de lo que dibujaste: el vaso real son {vaso} ha contra las {poligono} del polígono. Es terreno que el muro inunda igual.',
+  vaso_menor: 'Parte de lo que dibujaste no se inunda: el vaso real son {vaso} ha contra las {poligono} del polígono. El agua no llega hasta ahí.',
+  coinciden: 'Los dos cálculos coinciden: el polígono que dibujaste sigue bastante bien el borde del agua.',
+} as const;
+
+const redondear = (n: number, decimales: number): number => {
+  const k = 10 ** decimales;
+  return Math.round(n * k) / k;
+};
 
 /** Debajo de esto el vaso tiene tan pocas celdas que su forma es la de la grilla. */
 export const CELDAS_MINIMAS_VASO = 30;
@@ -206,7 +227,7 @@ export interface Vaso {
   paso_m:        number;
   /** Cómo se decidió cuál es el lado de aguas arriba. */
   ladoAguasArriba: 'referencia' | 'elevacion';
-  advertencias:  string[];
+  advertencias:  Aviso[];
   fuente:        string;
 }
 
@@ -439,7 +460,7 @@ function armarVaso(
   cotaEjeMin_m: number,
   ejeCeldas: ReadonlyArray<number>,
   ladoAguasArriba: 'referencia' | 'elevacion',
-  advertencias: string[],
+  advertencias: Aviso[],
   /** Para saber si el vaso se fue al lado seco. `null` cuando no hay muro. */
   lado?: Pick<LadoDelMuro, 'ladoDe' | 'signo'> | null,
 ): Vaso {
@@ -509,27 +530,21 @@ function armarVaso(
   const noCierra = (celdasLadoSeco ?? 0) > 0;
   if (noCierra) {
     const pct = Math.round((celdasLadoSeco! / Math.max(1, celdas.length)) * 100);
-    advertencias.push(
-      `El muro no cierra el vaso: ${celdasLadoSeco} de las ${celdas.length} celdas inundadas ` +
-      `(${pct} %) caen del lado seco, o sea que el agua le da la vuelta al muro antes de llegar ` +
-      `a los ${s.cota.toFixed(1)} m. El volumen y la cota de derrame de este cálculo no describen ` +
-      'un embalse sino hasta dónde se inunda el valle: para embalsar hay que alargar el muro o ' +
-      'bajar el pelo de agua.',
-    );
+    advertencias.push({
+      clave: PLANTILLAS_VASO.no_cierra,
+      datos: { seco: celdasLadoSeco!, celdas: celdas.length, pct, cota: redondear(s.cota, 1) },
+    });
   }
 
   const tocaBorde = tipoTope === 'borde_del_dem';
   if (tocaBorde) {
-    advertencias.push(
-      `El vaso llega al límite del modelo de elevación a los ${s.cota.toFixed(1)} m. ` +
-      'El volumen informado es un mínimo, no una estimación: hay que ampliar la ventana de relieve.',
-    );
+    advertencias.push({ clave: PLANTILLAS_VASO.toca_borde, datos: { cota: redondear(s.cota, 1) } });
   }
   if (celdas.length < CELDAS_MINIMAS_VASO) {
-    advertencias.push(
-      `El vaso entra en ${celdas.length} celdas de ${paso_m.toFixed(0)} m. ` +
-      'Con tan pocas celdas la forma del vaso es la de la grilla y no la del terreno.',
-    );
+    advertencias.push({
+      clave: PLANTILLAS_VASO.pocas_celdas,
+      datos: { celdas: celdas.length, paso: Math.round(paso_m) },
+    });
   }
   // El orden importa: si el vaso ya se fue al lado seco, la vuelta del agua está
   // establecida y hablar del estribo —para afirmarlo o para decir que no se
@@ -539,23 +554,19 @@ function armarVaso(
   if (noCierra) {
     /* ya avisado arriba, con el porcentaje */
   } else if (derramePorEstribo === true) {
-    advertencias.push(
-      'El agua se derrama por la punta del muro, no por una silla de montar del vaso. ' +
-      'Eso no se arregla con un vertedero: hay que alargar el muro.',
-    );
+    advertencias.push({ clave: PLANTILLAS_VASO.por_la_punta });
   } else if (derramePorEstribo === null) {
     // El aviso dice de QUÉ está hablando, que es lo que faltaba: antes, en este
     // mismo caso, decía «hay que alargar el muro» y mandaba a una obra que no
     // arregla nada. Alargar el muro no mejora el paso del relieve.
     const pasoFuente = pasoEfectivoM(g);
-    advertencias.push(
-      `No se puede decidir si el agua se iría por la punta del muro: el eje ocupa ` +
-      `${ejeCeldas.length} celda(s) de ${paso_m.toFixed(0)} m y la prueba necesita al menos ` +
-      `${CELDAS_MINIMAS_PRUEBA_ESTRIBO} para distinguir una punta del medio del muro. ` +
-      `Con un paso efectivo de ${pasoFuente.toFixed(0)} m, un cierre de este largo no está ` +
-      'representado en el relieve. No es un defecto del muro y no se arregla alargándolo: ' +
-      'la verificación necesita relieve de paso fino sobre el cierre o un relevamiento.',
-    );
+    advertencias.push({
+      clave: PLANTILLAS_VASO.estribo_no_se_sabe,
+      datos: {
+        eje: ejeCeldas.length, paso: Math.round(paso_m),
+        minimo: CELDAS_MINIMAS_PRUEBA_ESTRIBO, paso_fuente: Math.round(pasoFuente),
+      },
+    });
   }
 
   return {
@@ -714,7 +725,7 @@ export interface LadoDelMuro {
   cotaEjeMin_m:     number;
   /** Largo del eje en metros. */
   largoEje_m:       number;
-  advertencias:     string[];
+  advertencias:     Aviso[];
 }
 
 export function ladoAguasArribaDeMuro(
@@ -731,12 +742,12 @@ export function ladoAguasArribaDeMuro(
   const ejeConDato = eje.filter(i => !Number.isNaN(elev[i]!));
   if (ejeConDato.length === 0) return null;
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   if (ejeConDato.length < CELDAS_MINIMAS_MURO) {
-    advertencias.push(
-      `El eje del muro ocupa ${ejeConDato.length} celda(s) de ${paso_m.toFixed(0)} m: ` +
-      'más corto que el paso de la grilla, el cierre no está representado en el relieve.',
-    );
+    advertencias.push({
+      clave: PLANTILLAS_VASO.eje_corto,
+      datos: { eje: ejeConDato.length, paso: Math.round(paso_m) },
+    });
   }
 
   let cotaEjeMin = Infinity;
@@ -792,16 +803,10 @@ export function ladoAguasArribaDeMuro(
     if (Number.isNaN(mNeg) || mPos > mNeg) signo = 1; else signo = -1;
     if (!Number.isNaN(mPos) && !Number.isNaN(mNeg)) {
       if (Math.abs(mPos - mNeg) < 0.5) {
-        advertencias.push(
-          'Los dos lados del muro tienen casi la misma cota: el relieve no alcanza para saber de qué lado ' +
-          'queda el agua. Conviene dibujar el espejo para que el cálculo lo deduzca del polígono.',
-        );
+        advertencias.push({ clave: PLANTILLAS_VASO.lados_iguales });
       }
       if (Math.max(mPos, mNeg) < cotaEjeMin) {
-        advertencias.push(
-          'El terreno baja de los dos lados del eje elegido: ahí no hay vaso que cerrar, ' +
-          'el muro está sobre un lomo y no sobre un cierre de valle.',
-        );
+        advertencias.push({ clave: PLANTILLAS_VASO.sobre_un_lomo });
       }
     }
   }
@@ -864,7 +869,7 @@ export interface ComparacionVaso {
   /** Cociente vaso real ÷ polígono. > 1 = el polígono se queda corto. */
   razonVolumen:      number;
   /** Qué hay que leer de la diferencia, en una línea. */
-  lectura:           string;
+  lectura:           Aviso;
 }
 
 /**
@@ -883,18 +888,19 @@ export function compararConPoligono(p: {
 }): ComparacionVaso {
   const vm = p.nivelMuro.volumen_m3, vp = p.volumenPoligono_m3;
   const razon = vp > 0 ? vm / vp : 0;
-  const ha = (m2: number) => formatearHasta(m2 / 10_000, 2);
-  let lectura: string;
+  const datos = {
+    vaso: redondear(p.nivelMuro.area_inundada_m2 / 10_000, 2),
+    poligono: redondear(p.areaPoligono_m2 / 10_000, 2),
+  };
+  let lectura: Aviso;
   if (vp <= 0) {
-    lectura = 'El polígono no embalsa nada a este nivel; el vaso real sí.';
+    lectura = { clave: PLANTILLAS_VASO.poligono_vacio };
   } else if (razon >= 1.15) {
-    lectura = `El agua llega más allá de lo que dibujaste: el vaso real son ${ha(p.nivelMuro.area_inundada_m2)} ha ` +
-      `contra las ${ha(p.areaPoligono_m2)} del polígono. Es terreno que el muro inunda igual.`;
+    lectura = { clave: PLANTILLAS_VASO.vaso_mayor, datos };
   } else if (razon <= 0.85) {
-    lectura = `Parte de lo que dibujaste no se inunda: el vaso real son ${ha(p.nivelMuro.area_inundada_m2)} ha ` +
-      `contra las ${ha(p.areaPoligono_m2)} del polígono. El agua no llega hasta ahí.`;
+    lectura = { clave: PLANTILLAS_VASO.vaso_menor, datos };
   } else {
-    lectura = 'Los dos cálculos coinciden: el polígono que dibujaste sigue bastante bien el borde del agua.';
+    lectura = { clave: PLANTILLAS_VASO.coinciden };
   }
   return {
     volumenMuro_m3: vm,

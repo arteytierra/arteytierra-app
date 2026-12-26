@@ -1,6 +1,7 @@
 import { SITE_ORIGIN } from '@/lib/http';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { requierePlan } from '@/lib/auth/apiGuard';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * SSURGO vía Soil Data Access (USDA-NRCS).
@@ -64,6 +65,10 @@ function consulta(lng: string, lat: string): string {
  */
 export const maxDuration = 60;
 
+async function err(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
+}
+
 export async function GET(req: Request) {
   const bloqueo = await requierePlan('analisis.suelo');
   if (bloqueo) return bloqueo;
@@ -71,13 +76,13 @@ export async function GET(req: Request) {
   const p   = new URL(req.url).searchParams;
   const lat = p.get('lat');
   const lng = p.get('lng');
-  if (!lat || !lng) return new Response('Missing lat/lng', { status: 400 });
+  if (!lat || !lng) return err(t => t('Faltan lat/lng.'), 400);
 
   // 4 decimales (~11 m): los polígonos de SSURGO son chicos y redondear más
   // grueso haría saltar de una unidad cartográfica a la vecina.
   const latR = parseFloat(lat).toFixed(4);
   const lngR = parseFloat(lng).toFixed(4);
-  if (!isFinite(+latR) || !isFinite(+lngR)) return new Response('Bad lat/lng', { status: 400 });
+  if (!isFinite(+latR) || !isFinite(+lngR)) return err(t => t('lat/lng no son números.'), 400);
 
   // La versión va en la clave: una entrada vieja no trae `cec7_r` ni `lep_r`,
   // que entraron el 12/11/2026, y el TTL es de 90 días. v2 desde entonces.
@@ -94,11 +99,11 @@ export async function GET(req: Request) {
       signal:  AbortSignal.timeout(30_000),
     });
   } catch {
-    return new Response(JSON.stringify({ error: 'Soil Data Access no disponible.' }), { status: 503, headers: HDRS });
+    return err(t => t('Soil Data Access no disponible.'), 503);
   }
 
   if (!res.ok) {
-    return new Response(JSON.stringify({ error: `Soil Data Access respondió ${res.status}.` }), { status: res.status, headers: HDRS });
+    return err(t => t('Soil Data Access respondió {codigo}.', { codigo: res.status }), res.status);
   }
 
   const text = await res.text();

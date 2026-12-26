@@ -1,6 +1,7 @@
 import { SITE_ORIGIN } from '@/lib/http';
 import { requierePlan } from '@/lib/auth/apiGuard';
 import { derivaKoppen, PERIODOS, FUENTE_KOPPEN_BECK } from '@/lib/koppenBeck';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Köppen-Geiger de 1 km del predio (Beck et al. 2023, CC BY 4.0).
@@ -25,6 +26,10 @@ const HDRS = {
   'Cache-Control': 'public, max-age=31536000, immutable',
 };
 
+async function err(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
+}
+
 export async function GET(req: Request) {
   const bloqueo = await requierePlan('analisis.clima');
   if (bloqueo) return bloqueo;
@@ -33,7 +38,7 @@ export async function GET(req: Request) {
   const lat = parseFloat(p.get('lat') ?? '');
   const lng = parseFloat(p.get('lng') ?? '');
   if (!isFinite(lat) || !isFinite(lng)) {
-    return new Response(JSON.stringify({ error: 'Falta lat/lng.' }), { status: 400, headers: HDRS });
+    return err(t => t('Faltan lat/lng.'), 400);
   }
 
   const d = await derivaKoppen(lat, lng);

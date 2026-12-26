@@ -182,16 +182,12 @@ describe('la leyenda del plano', () => {
     expect(construirLeyenda(d, es)[0]?.color).toBe('#ABCDEF');
   });
 
-  it('LAS DOS TABLAS QUE TODAVÍA NO HABLAN PASAN POR t() IGUAL', () => {
-    // `CATEGORIAS_ZONA` y `TIPOS_SECTOR` no están declaradas como bloques
-    // traducidos, así que hoy salen en castellano en los dos idiomas. Lo que
-    // este test fija es que la traducción pase **en el borde**: el día que la
-    // rebanada de zonificación declare esas tablas, esta leyenda empieza a
-    // hablar portugués sola. Si alguien moviera el `t()` adentro de la tabla,
-    // el `switch` que elige el color de una zona dejaría de encontrar su
-    // rama.
+  it('LA CATEGORÍA DE UNA ZONA SE TRADUCE EN EL BORDE', () => {
+    // La traducción pasa al armar la leyenda y no adentro de la tabla: si
+    // alguien moviera el `t()` a `CATEGORIAS_ZONA`, el `switch` que elige el
+    // color de una zona dejaría de encontrar su rama.
     const d = base();
     d.zonas = [{ categoria: 'agua' }];
-    expect(rotulos(d, pt)).toEqual(['Cuerpo de agua']);
+    expect(rotulos(d, pt)).toEqual(['Corpo de água']);
   });
 });

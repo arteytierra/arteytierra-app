@@ -19,11 +19,9 @@ export const CAPA_DEFAULT_ID = 'default';
  * permanencia (de lo más permanente a lo más cambiable). Es el andamiaje para
  * organizar el diseño del predio capa por capa, y viene pre-armada por defecto.
  *
- * **Estos ocho nombres no se traducen.** No son rótulos de pantalla: se
- * escriben como `nombre` de una carpeta, quedan guardados en el proyecto y
- * salen en el DXF. Traducirlos daría proyectos donde cada carpeta habla del
- * idioma que tenía puesto quien la creó, y ese nombre además se compara
- * —`crearCapasKeyline` lo usa para no duplicar—.
+ * **Se guardan siempre en castellano** —`crearCapasKeyline` compara el nombre
+ * para no duplicar— y se muestran en el idioma de la pantalla con
+ * `nombreDeCapa`.
  */
 export const PLANTILLA_KEYLINE: string[] = [
   'Clima', 'Geografía', 'Agua', 'Accesos',
@@ -32,6 +30,31 @@ export const PLANTILLA_KEYLINE: string[] = [
 
 /** Id estable de cada carpeta de la Escala pre-armada (idéntico entre proyectos). */
 export const idKeyline = (i: number) => `keyline-${i + 1}`;
+
+/** Cómo nace la carpeta donde cae todo lo que no tiene carpeta. */
+const NOMBRE_DEFAULT = 'Dibujos';
+const nombreKeyline = (i: number) => `${i + 1} · ${PLANTILLA_KEYLINE[i]}`;
+
+/**
+ * Cómo se escribe una carpeta en pantalla.
+ *
+ * Las nueve que trae la app se muestran en el idioma de la pantalla mientras
+ * conserven el nombre con el que nacieron. En cuanto alguien le pone otro, el
+ * nombre es suyo y sale como lo escribió, también si coincide con una palabra
+ * que el catálogo sabe traducir: por eso se mira el id y no sólo el texto.
+ */
+export function nombreDeCapa(
+  capa: Pick<CapaUsuario, 'id' | 'nombre'>, t: (es: string) => string,
+): string {
+  if (capa.id === CAPA_DEFAULT_ID) {
+    return capa.nombre === NOMBRE_DEFAULT ? t(NOMBRE_DEFAULT) : capa.nombre;
+  }
+  const i = PLANTILLA_KEYLINE.findIndex((_, k) => idKeyline(k) === capa.id);
+  const factor = PLANTILLA_KEYLINE[i];
+  return factor !== undefined && capa.nombre === nombreKeyline(i)
+    ? `${i + 1} · ${t(factor)}`
+    : capa.nombre;
+}
 
 /** ¿Las 8 carpetas de la Escala ya están todas creadas? (para no ofrecer la plantilla de nuevo) */
 export function tieneEscalaCompleta(capas: CapaUsuario[]): boolean {
@@ -67,10 +90,10 @@ export function carpetaEscalaPara(tipo: TipoElementoCapa): string | undefined {
  * puede borrarlas; la carpeta "Dibujos" no se puede borrar.
  */
 export const CAPAS_USUARIO_INICIAL: CapaUsuario[] = [
-  { id: CAPA_DEFAULT_ID, nombre: 'Dibujos', orden: 0 },
-  ...PLANTILLA_KEYLINE.map((factor, i) => ({
+  { id: CAPA_DEFAULT_ID, nombre: NOMBRE_DEFAULT, orden: 0 },
+  ...PLANTILLA_KEYLINE.map((_, i) => ({
     id:     idKeyline(i),
-    nombre: `${i + 1} · ${factor}`,
+    nombre: nombreKeyline(i),
     orden:  i + 1,
   })),
 ];
@@ -115,8 +138,8 @@ export function crearCapasKeyline(existentes: CapaUsuario[]): CapaUsuario[] {
   const idsExistentes = new Set(existentes.map(c => c.id));
   const nombresExistentes = new Set(existentes.map(c => c.nombre.toLowerCase()));
   const nuevas: CapaUsuario[] = [];
-  PLANTILLA_KEYLINE.forEach((factor, i) => {
-    const nombre = `${i + 1} · ${factor}`;
+  PLANTILLA_KEYLINE.forEach((_, i) => {
+    const nombre = nombreKeyline(i);
     if (idsExistentes.has(idKeyline(i))) return;
     if (nombresExistentes.has(nombre.toLowerCase())) return;
     nuevas.push({ id: idKeyline(i), nombre, orden: ++orden });

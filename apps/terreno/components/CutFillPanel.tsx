@@ -37,7 +37,7 @@ import type { Mojon } from '@/lib/types';
 import type { DatosShader } from '@/lib/shaders';
 import type { DatosClima } from '@/lib/clima';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso } from '@/lib/textos';
 import { type Aviso } from '@/lib/aviso';
 
@@ -137,6 +137,7 @@ interface Props {
 export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo, seccion = 'embalse', datosClima = null, cuencaHa = null, grupoHidro = null, expansivo = null, muestreoRelieve = null, texturaSuelo = null, inicial = null, onInputs, guardadas = [], onGuardar, onAbrir, onEliminar, rodeo, onRodeo, onResumenRepresa, onCuencaCalculada, onMuroLinea, onPuntoDerrame, onSalidaVertedero, coefAnualPredio = null, composicionPredio = [] }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   // El nombre de la fuente es un dato —«swissALTI3D (~2 m)»— pero el
   // reemplazo de cuando no se sabe cuál es, es una oración de pantalla.
   const relieve = useTextoRelieve(t('el modelo de elevación'));
@@ -807,7 +808,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                       </span>
                     )}
                     {cmp?.descartado && (
-                      <span className={`block ${elegido ? 'text-bone-50/75' : 'text-clay-700'}`}>no cierra nada</span>
+                      <span className={`block ${elegido ? 'text-bone-50/75' : 'text-clay-700'}`}>{t('no cierra nada')}</span>
                     )}
                     {reco && !elegido && <span className="block text-moss-700 font-semibold">{t('el que más agua deja')}</span>}
                     {sugerido && !elegido && !reco && <span className="block text-water-700">{t('el más bajo')}</span>}
@@ -822,9 +823,9 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
             {/* La recomendación con su porqué. El criterio no es la cota más baja
                 —eso no está publicado en ninguna parte— sino cuántos m³ de agua
                 deja cada cierre por m³ de tierra movida. */}
-            {comparacionLados?.lectura && (
+            {!!comparacionLados?.lectura.length && (
               <div className="rounded-lg border border-moss-200 bg-moss-50/60 px-2.5 py-1.5 space-y-1">
-                <p className="text-[9px] text-ink-700/75 leading-relaxed">{comparacionLados.lectura}</p>
+                <p className="text-[9px] text-ink-700/75 leading-relaxed">{comparacionLados.lectura.map(a => oracion(a)).join(' ')}</p>
                 <p className="text-[9px] text-ink-700/45 leading-relaxed">
                   {tr('*m³/m³* es la relación de almacenamiento: agua embalsada sobre tierra movida, con el muro en los mínimos publicados y el vaso que encuentra el terreno. Es el mismo número que más abajo figura como «eficiencia del sitio», calculado antes de elegir. Por debajo de {umbral} el cierre se porta como una presa de ladera, que es la posición menos eficiente del paisaje.', {
                     umbral: RELACION_LADERA,
@@ -833,7 +834,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
               </div>
             )}
             {comparacionLados?.advertencias.map((a, i) => (
-              <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed">{a}</p>
+              <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed">{oracion(a)}</p>
             ))}
             {comparacionLados && comparacionLados.candidatos.some(c => c.descartado) && (
               <details className="text-[9px] text-ink-700/55">
@@ -842,7 +843,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                 </summary>
                 <ul className="mt-1 space-y-1 pl-3 list-disc">
                   {comparacionLados.candidatos.filter(c => c.descartado).map(c => (
-                    <li key={c.i}><b>{t('Lado {n}:', { n: c.i + 1 })}</b> {c.motivo}</li>
+                    <li key={c.i}><b>{t('Lado {n}:', { n: c.i + 1 })}</b> {c.motivo && oracion(c.motivo)}</li>
                   ))}
                 </ul>
               </details>
@@ -851,7 +852,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
         )}
       </Paso>
 
-      <Paso n={4} hecho={!!res} titulo="Calculá">
+      <Paso n={4} hecho={!!res} titulo={t('Calculá')}>
         <button
           onClick={analizar}
           disabled={cargando || !sel || muroIdx === null}
@@ -1317,7 +1318,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
           {onGuardar && ficha && (
             <div className="border-t border-bone-200 pt-2.5 mt-1 space-y-1">
               <button
-                onClick={() => onGuardar(inputsActuales, ficha, sel?.nombre ?? 'Espejo de agua')}
+                onClick={() => onGuardar(inputsActuales, ficha, sel?.nombre ?? t('Espejo de agua'))}
                 disabled={!!yaEsta}
                 className={`w-full flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-medium border transition-colors ${
                   yaEsta

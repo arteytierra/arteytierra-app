@@ -20,10 +20,15 @@ import {
   CELDAS_MINIMAS_VASO, CELDAS_MINIMAS_PRUEBA_ESTRIBO, RADIO_ESTRIBO_CELDAS,
 } from '@/lib/vaso';
 import { calcularEmbalse } from '@/lib/cutfill';
+import { oracion, type Aviso } from '@/lib/aviso';
 import { grillaMetrica, puntoMetrico } from './_grilla';
 
 const PIE_M = 0.3048;
 const YARDA3_M3 = 0.764554857984;
+
+/** El párrafo en castellano, con el espacio duro de las unidades vuelto común. */
+const leerTodo = (as: readonly Aviso[]) =>
+  as.map(a => oracion(a)).join(' ').replace(/\u00a0/g, ' ');
 
 /** Error relativo, para que la tolerancia de cada caso quede escrita. */
 const rel = (obtenido: number, esperado: number) => Math.abs(obtenido - esperado) / esperado;
@@ -125,7 +130,7 @@ describe('vasoDesdeMuro — valle en V con pendiente longitudinal', () => {
   it('el valle sigue más allá de la ventana: el tope es el borde del DEM, no un derrame', () => {
     expect(v.tipoTope).toBe('borde_del_dem');
     expect(v.tocaBorde).toBe(true);
-    expect(v.advertencias.join(' ')).toMatch(/mínimo, no una estimación/);
+    expect(leerTodo(v.advertencias)).toMatch(/mínimo, no una estimación/);
     // Y el nivel que se está evaluando está por debajo de ese tope, así que el
     // número de arriba sigue valiendo.
     expect(v.cotaDerrame_m).toBeGreaterThan(NIVEL);
@@ -155,7 +160,7 @@ describe('vasoDesdeMuro — un muro que no cierra el valle', () => {
   it('el derrame cae sobre el estribo y lo dice: no es un vertedero, es muro faltante', () => {
     expect(v.tipoTope).toBe('derrame');
     expect(v.derramePorEstribo).toBe(true);
-    expect(v.advertencias.join(' ')).toMatch(/alargar el muro/);
+    expect(leerTodo(v.advertencias)).toMatch(/alargar el muro/);
   });
 
   it('el embalse se termina a la cota de la punta del muro', () => {
@@ -171,7 +176,7 @@ describe('vasoDesdeMuro — un muro que no cierra el valle', () => {
     // eje, por eso vale más que la prueba del estribo.
     expect(v.noCierra).toBe(true);
     expect(v.celdasLadoSeco).toBeGreaterThan(0);
-    expect(v.advertencias.join(' ')).toMatch(/no cierra el vaso/);
+    expect(leerTodo(v.advertencias)).toMatch(/no cierra el vaso/);
   });
 });
 
@@ -252,7 +257,7 @@ describe('vasoDesdeMuro — el estribo con un cierre más chico que la prueba', 
     expect(v.ejeCeldas).toBeLessThan(CELDAS_MINIMAS_PRUEBA_ESTRIBO);
     expect(v.derramePorEstribo).toBeNull();
 
-    const aviso = v.advertencias.join(' ');
+    const aviso = leerTodo(v.advertencias);
     expect(aviso).toMatch(/No se puede decidir si el agua se iría por la punta/);
     expect(aviso).toMatch(/relieve de paso fino|relevamiento/);
     // Lo que NO puede decir: que se arregla alargando el muro. Alargarlo no
@@ -266,7 +271,7 @@ describe('vasoDesdeMuro — el estribo con un cierre más chico que la prueba', 
     // es el hecho y el estribo es ruido encima.
     const v = vasoDesdeMuro(g, muroDe(2), { referenciaAguasArriba: aguasArriba })!;
     expect(v.noCierra).toBe(true);
-    const aviso = v.advertencias.join(' ');
+    const aviso = leerTodo(v.advertencias);
     expect(aviso).toMatch(/no cierra el vaso/);
     expect(aviso).not.toMatch(/No se puede decidir si el agua se iría/);
   });
@@ -325,7 +330,7 @@ describe('vasoDesdeMuro — una silla pegada al medio del muro no es un estribo'
     // del eje. Acá la silla está lejos de las dos puntas, que es lo que la
     // pregunta quiere saber.
     expect(v.derramePorEstribo).toBe(false);
-    expect(v.advertencias.join(' ')).not.toMatch(/alargar el muro/);
+    expect(leerTodo(v.advertencias)).not.toMatch(/alargar el muro/);
   });
 });
 
@@ -433,7 +438,7 @@ describe('vasoDesdeMuro — la hoya que el polígono no ve (regresión)', () => 
       areaPoligono_m2: porPoligono.area_inundada_m2,
     });
     expect(cmp.razonVolumen).toBeGreaterThan(2);
-    expect(cmp.lectura).toMatch(/más allá de lo que dibujaste/);
+    expect(oracion(cmp.lectura)).toMatch(/más allá de lo que dibujaste/);
   });
 
   it('el muro es bajo y el agua es mucha: la hoya entra completa', () => {
@@ -514,7 +519,7 @@ describe('vaso — cuando la grilla no alcanza', () => {
     const muro = { a: puntoMetrico(g, X_MURO, 0), b: puntoMetrico(g, X_MURO, 300) };
     const v = vasoDesdeMuro(g, muro, { referenciaAguasArriba: puntoMetrico(g, 240, Y_EJE) })!;
     expect(v.celdas.length).toBeLessThan(CELDAS_MINIMAS_VASO);
-    expect(v.advertencias.join(' ')).toMatch(/celdas de 30 m/);
+    expect(leerTodo(v.advertencias)).toMatch(/celdas de 30 m/);
   });
 
   it('cuando los dos cálculos coinciden, la lectura lo dice en vez de alarmar', () => {
@@ -527,6 +532,6 @@ describe('vaso — cuando la grilla no alcanza', () => {
       areaPoligono_m2: 2_050,
     });
     expect(cmp.razonVolumen).toBeCloseTo(0.98, 2);
-    expect(cmp.lectura).toMatch(/coinciden/);
+    expect(oracion(cmp.lectura)).toMatch(/coinciden/);
   });
 });

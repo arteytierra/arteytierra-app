@@ -1,6 +1,7 @@
 import 'server-only';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import type { Ecorregion } from '@/lib/ecorregiones';
+import type { Aviso } from '@/lib/aviso';
 
 /**
  * La ecorregión de un punto, preguntada del lado del servidor.
@@ -38,7 +39,15 @@ interface RespuestaArcGIS {
 
 export type ResultadoEcorregion =
   | { ok: true; eco: Ecorregion }
-  | { ok: false; motivo: 'no_encontrada' | 'servicio_caido' | 'servicio_error'; detalle: string };
+  | { ok: false; motivo: 'no_encontrada' | 'servicio_caido' | 'servicio_error'; detalle: Aviso };
+
+/** Por qué no hay ecorregión. La ruta que la pidió cierra la oración. */
+export const PLANTILLAS_ECORREGION = {
+  respondio: 'RESOLVE respondió {codigo}.',
+  caido: 'No se pudo consultar la ecorregión (RESOLVE no disponible).',
+  error: 'RESOLVE contestó con un error: {mensaje}.',
+  sin_poligono: 'Sin ecorregión terrestre en ese punto.',
+} as const;
 
 /** La clave de caché compartida. Dos decimales: ~1 km. */
 export function claveCacheEcorregion(lat: number, lng: number): string {
@@ -73,14 +82,14 @@ export async function ecorregionDelPuntoServidor(
   try {
     const r = await fetch(`${RESOLVE}?${params}`, { signal: AbortSignal.timeout(12_000) });
     if (!r.ok) {
-      return { ok: false, motivo: 'servicio_error', detalle: `RESOLVE respondió ${r.status}.` };
+      return { ok: false, motivo: 'servicio_error', detalle: { clave: PLANTILLAS_ECORREGION.respondio, datos: { codigo: r.status } } };
     }
     js = await r.json() as RespuestaArcGIS;
   } catch {
     return {
       ok: false,
       motivo: 'servicio_caido',
-      detalle: 'No se pudo consultar la ecorregión (RESOLVE no disponible).',
+      detalle: { clave: PLANTILLAS_ECORREGION.caido },
     };
   }
 
@@ -88,7 +97,7 @@ export async function ecorregionDelPuntoServidor(
     return {
       ok: false,
       motivo: 'servicio_error',
-      detalle: `RESOLVE: ${js.error.message ?? 'error'}`,
+      detalle: { clave: PLANTILLAS_ECORREGION.error, datos: { mensaje: js.error.message ?? '?' } },
     };
   }
 
@@ -97,7 +106,7 @@ export async function ecorregionDelPuntoServidor(
     return {
       ok: false,
       motivo: 'no_encontrada',
-      detalle: 'Sin ecorregión terrestre en ese punto.',
+      detalle: { clave: PLANTILLAS_ECORREGION.sin_poligono },
     };
   }
 

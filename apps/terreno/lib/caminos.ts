@@ -3,6 +3,7 @@
  * El perfil se obtiene vía OpenTopoData SRTM via POST (evita límites de URL).
  */
 import * as turf from '@turf/turf';
+import { FALLAS_RELIEVE } from './falla';
 
 export interface Camino {
   id:         string;
@@ -115,8 +116,10 @@ export async function fetchPerfilElevacion(
     });
 
     if (!res.ok) {
-      const txt = await res.text().catch(() => res.statusText);
-      return { error: `API error ${res.status}: ${txt.slice(0, 120)}` };
+      // La ruta explica sus rechazos en el idioma de quien pregunta; lo que no
+      // trae explicación (un corte, una página de error) se dice con palabras.
+      const cuerpo = await res.json().catch(() => null) as { error?: string } | null;
+      return { error: cuerpo?.error ?? FALLAS_RELIEVE.sin_respuesta };
     }
 
     const json = await res.json() as {
@@ -124,7 +127,7 @@ export async function fetchPerfilElevacion(
       results: Array<{ elevation: number | null }>;
     };
 
-    if (json.status !== 'OK') return { error: `API status: ${json.status}` };
+    if (json.status !== 'OK') return { error: FALLAS_RELIEVE.sin_respuesta };
 
     const puntos: PuntoPerfilElevacion[] = json.results
       .map((r, i) => ({
@@ -133,7 +136,7 @@ export async function fetchPerfilElevacion(
       }))
       .filter(p => p.elevation > -500);
 
-    if (puntos.length < 2) return { error: 'Sin datos de elevación válidos.' };
+    if (puntos.length < 2) return { error: FALLAS_RELIEVE.sin_dato };
 
     let desnivel_pos = 0, desnivel_neg = 0;
     for (let i = 1; i < puntos.length; i++) {
@@ -160,8 +163,8 @@ export async function fetchPerfilElevacion(
       },
     };
   } catch (e) {
-    if ((e as Error).name === 'AbortError') return { error: 'Tiempo de espera agotado (30s). Intentá de nuevo.' };
-    return { error: String(e) };
+    if ((e as Error).name === 'AbortError') return { error: FALLAS_RELIEVE.demora };
+    return { error: FALLAS_RELIEVE.sin_conexion };
   } finally {
     clearTimeout(timer);
   }

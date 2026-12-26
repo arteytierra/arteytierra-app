@@ -972,9 +972,18 @@ export function analizarRelieve(g: GrillaElevacion): AnalisisRelieve {
   return { g, filled, acum, ridge, pend, acumMax, ridgeMax, umbralCauce };
 }
 
+/**
+ * Cómo se llama cada cruce: el pin que queda en el plano, y la palabra que va
+ * adentro de una oración. Quien lo escribe lo pasa por `t()`.
+ */
+export const CRUCE = {
+  puente:       { nombre: 'Puente',              corto: 'puente',       icono: '🌉' },
+  alcantarilla: { nombre: 'Alcantarilla / tubo', corto: 'alcantarilla', icono: '🚧' },
+} as const;
+
 export interface CruceDrenaje {
   lat: number; lng: number;
-  tipo: 'puente' | 'alcantarilla';
+  tipo: keyof typeof CRUCE;
   caudalRel: number;   // 0-1, tamaño del cauce cruzado
 }
 

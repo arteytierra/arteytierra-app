@@ -13,7 +13,8 @@
  */
 import { fromArrayBuffer } from 'geotiff';
 import proj4 from 'proj4';
-import { proj4Def } from './geotiffImport';
+import { Falla } from './falla';
+import { FALLAS_GEOTIFF, proj4Def, proyeccionNoSoportada } from './geotiffImport';
 import type { GrillaElevacion } from './grillaElevacion';
 
 export interface DEMImportado {
@@ -36,7 +37,7 @@ export async function cargarDEM(file: File): Promise<DEMImportado> {
   const gk   = (image.getGeoKeys() ?? {}) as Record<string, number>;
   const epsg = gk['ProjectedCSTypeGeoKey'] ?? gk['GeographicTypeGeoKey'] ?? null;
   const def  = proj4Def(epsg);
-  if (!def) throw new Error(`Proyección no soportada (EPSG ${epsg}). Reproyectá el GeoTIFF a WGS84 o UTM WGS84.`);
+  if (!def) throw proyeccionNoSoportada(epsg);
 
   const bbox = image.getBoundingBox();
   const minX = bbox[0]!, minY = bbox[1]!, maxX = bbox[2]!, maxY = bbox[3]!;
@@ -58,9 +59,9 @@ export async function cargarDEM(file: File): Promise<DEMImportado> {
   const rasters = await image.readRasters({ width: cols, height: rows }) as unknown as {
     length: number; [i: number]: ArrayLike<number>;
   };
-  if (rasters.length < 1) throw new Error('El GeoTIFF no tiene bandas.');
+  if (rasters.length < 1) throw new Falla({ clave: FALLAS_GEOTIFF.sin_bandas });
   if (rasters.length > 1) {
-    throw new Error(`El archivo tiene ${rasters.length} bandas: parece una imagen, no un modelo de elevación. Para calcarlo de fondo usá "Pegar plano".`);
+    throw new Falla({ clave: FALLAS_GEOTIFF.es_imagen, datos: { bandas: rasters.length } });
   }
   const banda = rasters[0]!;
   const nodata = image.getGDALNoData();
@@ -82,7 +83,7 @@ export async function cargarDEM(file: File): Promise<DEMImportado> {
       validos++;
     }
   }
-  if (validos === 0) throw new Error('El GeoTIFF no tiene cotas válidas.');
+  if (validos === 0) throw new Falla({ clave: FALLAS_GEOTIFF.sin_cotas });
 
   // Paso horizontal: ancho real del recuadro dividido por las columnas leídas.
   const latMedia = ((latMin + latMax) / 2) * Math.PI / 180;

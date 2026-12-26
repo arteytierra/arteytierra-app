@@ -5,6 +5,7 @@ import {
   ORDEN_ESCALA, familiaDeLitologias, familiaDeTipos,
   type EscalaMapa, type RocaMadre,
 } from '@/lib/rocaMadre';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Roca de base del predio — Macrostrat, compilación de mapas geológicos.
@@ -34,6 +35,16 @@ import {
 const HDRS      = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': SITE_ORIGIN };
 const CACHE_TTL = 60 * 60 * 24 * 365; // 1 año — un mapa geológico no cambia
 const API       = 'https://macrostrat.org/api/v2';
+
+/**
+ * Lo que se dice donde el mapa no trae el dato. La respuesta se cachea y es la
+ * misma para todos, así que sale en castellano y la traduce la pantalla.
+ */
+const SIN_DATO_DEL_MAPA = {
+  unidad: 'Unidad sin nombre en el mapa',
+  mapa:   'Mapa no identificado',
+  cita:   'Sin cita en la fuente',
+};
 
 interface Body { lat?: number; lng?: number }
 
@@ -133,11 +144,11 @@ export async function POST(req: Request) {
   if (bloqueo) return bloqueo;
 
   let body: Body;
-  try { body = await req.json() as Body; } catch { return err('JSON inválido', 400); }
+  try { body = await req.json() as Body; } catch { return err(t => t('JSON inválido.'), 400); }
 
   const lat = Number(body.lat), lng = Number(body.lng);
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return err('Faltan lat/lng.', 400);
-  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return err('Coordenadas fuera de rango.', 400);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return err(t => t('Faltan lat/lng.'), 400);
+  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return err(t => t('Coordenadas fuera de rango.'), 400);
 
   // Dos decimales (~1 km): incluso el mapa más detallado tiene polígonos más
   // grandes que eso, así que la vecindad comparte unidad.
@@ -150,15 +161,15 @@ export async function POST(req: Request) {
     const r = await fetch(`${API}/geologic_units/map?lat=${lat}&lng=${lng}`, {
       signal: AbortSignal.timeout(12_000),
     });
-    if (!r.ok) return err(`Macrostrat respondió ${r.status}.`, 502);
+    if (!r.ok) return err(t => t('Macrostrat respondió {codigo}.', { codigo: r.status }), 502);
     const j = await r.json() as { success?: { data?: UnidadCruda[] } };
     crudas = j.success?.data ?? [];
   } catch {
-    return err('No se pudo consultar la geología (Macrostrat no disponible).', 503);
+    return err(t => t('No se pudo consultar la geología (Macrostrat no disponible).'), 503);
   }
 
   // Punto en el mar, o sin ningún mapa que lo cubra. No se busca el vecino.
-  if (crudas.length === 0) return err('Ningún mapa geológico cubre ese punto.', 404);
+  if (crudas.length === 0) return err(t => t('Ningún mapa geológico cubre ese punto.'), 404);
 
   const fuentes = await tablaFuentes();
 
@@ -202,7 +213,7 @@ export async function POST(req: Request) {
   ].filter(Boolean).join('. ');
 
   const roca: RocaMadre = {
-    unidad:      elegida.name?.trim() || 'Unidad sin nombre en el mapa',
+    unidad:      elegida.name?.trim() || SIN_DATO_DEL_MAPA.unidad,
     formacion:   elegida.strat_name?.trim() || null,
     litologias,
     // La familia se resuelve acá y no en el cliente para que viaje dentro del
@@ -217,8 +228,8 @@ export async function POST(req: Request) {
     },
     descripcion: elegida.descrip?.trim() || null,
     mapa: {
-      nombre: fuente?.name?.trim() || 'Mapa no identificado',
-      cita:   cita || 'Sin cita en la fuente',
+      nombre: fuente?.name?.trim() || SIN_DATO_DEL_MAPA.mapa,
+      cita:   cita || SIN_DATO_DEL_MAPA.cita,
       escala: escala,
       poligono_km2,
     },
@@ -229,6 +240,6 @@ export async function POST(req: Request) {
   return new Response(payload, { status: 200, headers: HDRS });
 }
 
-function err(msg: string, status: number) {
-  return new Response(JSON.stringify({ error: msg }), { status, headers: HDRS });
+async function err(decir: Decir, status: number) {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }

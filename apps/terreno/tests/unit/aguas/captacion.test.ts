@@ -10,6 +10,7 @@ import {
   type Superficie,
   type TipoSuperficie,
 } from '@/lib/captacion';
+import { oracion } from '@/lib/aviso';
 import { coefEscorrentiaAnual, type GrupoHidro } from '@/lib/cuenca';
 import { nombresDeTemporada } from '@/lib/estaciones';
 
@@ -210,7 +211,7 @@ describe('el coeficiente de escorrentía de cada superficie', () => {
     const r = coefDeSuperficie('techo_metal', 'A');
     expect(r.coef).toBe(0.90);
     expect(r.origen).toBe('tabla');
-    expect(r.aviso).toContain('material');
+    expect(oracion(r.aviso!)).toContain('Rango de trabajo 0,8–0,95: chapa galvanizada');
   });
 
   it('una ladera con análisis de suelo usa el del predio y no el de la tabla', () => {
@@ -227,7 +228,7 @@ describe('el coeficiente de escorrentía de cada superficie', () => {
     const r = coefDeSuperficie('suelo_pasto', null);
     expect(r.origen).toBe('tabla');
     expect(r.coef).toBe(0.25);
-    expect(r.aviso).toContain('sobreestimar');
+    expect(oracion(r.aviso!)).toContain('sobreestimar');
   });
 
   it('el error que se corrigió, medido: hasta 3,9x sobre suelo arenoso', () => {

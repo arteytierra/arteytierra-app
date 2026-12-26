@@ -60,6 +60,8 @@ import { balanceCiclico, AWC_POR_DEFECTO_MM, FUENTE_TM } from './balanceHidrico'
 import { coefEscorrentiaAnual } from './cuenca';
 import { COBERTURA_SCS_DE_SUPERFICIE } from './captacion';
 import { ETIQUETAS_TRIMESTRE, MESES_POR_TRIMESTRE, nombresDeTemporada } from './estaciones';
+import type { Traductor } from '@arteytierra/i18n/catalogo';
+import type { Aviso } from './aviso';
 import type {
   BalanceDelPunto, CosechaDeAgua, FuenteCitada, Prediagnostico, TemporadaLluvia,
 } from '@arteytierra/types/prediagnostico';
@@ -97,18 +99,76 @@ export const M2_POR_HA = 10_000;
  */
 export const COBERTURA_SUPUESTA = COBERTURA_SCS_DE_SUPERFICIE.suelo_pasto!;
 
+/**
+ * Lo que este motor tiene para decir, una oración entera por línea.
+ *
+ * No las termina: devuelve la plantilla con sus valores y el idioma lo pone la
+ * ruta, con `cerrarPrediagnostico`. Es el contrato de `lib/aviso.ts`.
+ */
+export const PLANTILLAS_PREDIAGNOSTICO = {
+  rango: 'Es un rango porque el coeficiente de escurrimiento lo decide el suelo, y este prediagnóstico no lo mide: entre un suelo arenoso y uno arcilloso hay un factor {factor}, sobre pastura en estado regular. En suelos que se agrietan —vertisoles— hasta el extremo bajo puede quedar alto: con escurrimiento medido durante años en Patancheru, un vertisol escurrió entre el 7 y el 11 % de la lluvia donde esta tabla da 32 %. Para dimensionar un tanque o una represa hace falta el análisis de suelo del predio.',
+  grilla: 'La lluvia y la temperatura salen de una grilla de unos 50 km, así que en montaña o cerca de la costa pueden diferir bastante de las del predio. Adentro de acequia se calibran con el dato de una estación cercana.',
+  awc: 'El déficit se calculó suponiendo una capacidad de agua útil de {awc} mm, que es un valor medio: el suelo real del predio puede guardar la mitad o el doble, y eso mueve el déficit.',
+  punto: 'Es el prediagnóstico de un punto, no el análisis del predio: todavía no hay cuenca de aporte, ni pendiente, ni líneas clave, ni sitios de represa.',
+} as const;
+
+/** Las fuentes que son una descripción y no una cita: ésas sí se traducen. */
+export const FUENTES_PREDIAGNOSTICO = {
+  power: 'NASA POWER — climatología 1981-2023, grilla de ~50 km, consultada por punto',
+  coef: 'Coeficiente de escorrentía anual orientativo por grupo hidrológico y cobertura (tabla de lib/cuenca.ts; es una fracción media del año y no el CN de una tormenta, y en suelos que se agrietan se sabe alta)',
+} as const;
+
 const FUENTE_POWER: FuenteCitada = {
-  label: 'NASA POWER — climatología 1981-2023, grilla de ~50 km, consultada por punto',
+  label: FUENTES_PREDIAGNOSTICO.power,
   url: 'https://power.larc.nasa.gov/',
 };
 
 const FUENTE_BALANCE: FuenteCitada = { label: FUENTE_TM };
 
-const FUENTE_COEF: FuenteCitada = {
-  label: 'Coeficiente de escorrentía anual orientativo por grupo hidrológico y '
-    + 'cobertura (tabla de lib/cuenca.ts; es una fracción media del año y no el '
-    + 'CN de una tormenta, y en suelos que se agrietan se sabe alta)',
-};
+const FUENTE_COEF: FuenteCitada = { label: FUENTES_PREDIAGNOSTICO.coef };
+
+/** La cosecha como la arma el motor: con su aviso sin cerrar. */
+export interface CosechaDelMotor extends Omit<CosechaDeAgua, 'aviso'> {
+  aviso: Aviso;
+}
+
+/**
+ * El prediagnóstico como lo arma el motor.
+ *
+ * Difiere del contrato que sale por la red en una sola cosa: las oraciones
+ * vienen sin terminar. `cerrarPrediagnostico` las escribe en un idioma y
+ * devuelve la forma del contrato.
+ */
+export interface PrediagnosticoDelMotor extends Omit<Prediagnostico, 'avisos' | 'cosecha'> {
+  cosecha: CosechaDelMotor;
+  avisos: Aviso[];
+}
+
+/**
+ * El prediagnóstico escrito en un idioma: la forma que sale por la red.
+ *
+ * Los rótulos —la temporada, los meses, la clase de aridez— se traducen acá
+ * junto con las oraciones, para que la respuesta hable un solo idioma de punta
+ * a punta: la leen esta app y arteytierra.org, y la segunda no tiene el
+ * catálogo. La cita de Thornthwaite y Mather pasa por el traductor y sale
+ * igual, porque no tiene entrada: una cita no se traduce.
+ */
+export function cerrarPrediagnostico(
+  p: PrediagnosticoDelMotor,
+  t: Traductor,
+  decir: (a: Aviso) => string,
+): Prediagnostico {
+  return {
+    ...p,
+    temporadas: p.temporadas.map(x => ({ ...x, nombre: t(x.nombre), meses: t(x.meses) })),
+    mes_mas_seco: t(p.mes_mas_seco),
+    mes_mas_humedo: t(p.mes_mas_humedo),
+    aridez: { ...p.aridez, clase: t(p.aridez.clase) },
+    cosecha: { ...p.cosecha, aviso: decir(p.cosecha.aviso) },
+    avisos: p.avisos.map(decir),
+    fuentes: p.fuentes.map(f => ({ ...f, label: t(f.label) })),
+  };
+}
 
 /**
  * El agua de cosecha de un año, en metros cúbicos.
@@ -137,7 +197,7 @@ export function volumenCosechaM3(
  * supuesta, así que si esa tabla cambia este rango cambia con ella y no queda
  * un número viejo escrito acá.
  */
-export function cosechaDeAgua(precipAnualMm: number, superficieHa: number): CosechaDeAgua {
+export function cosechaDeAgua(precipAnualMm: number, superficieHa: number): CosechaDelMotor {
   const coefMin = coefEscorrentiaAnual('A', COBERTURA_SUPUESTA);
   const coefMax = coefEscorrentiaAnual('D', COBERTURA_SUPUESTA);
 
@@ -147,15 +207,10 @@ export function cosechaDeAgua(precipAnualMm: number, superficieHa: number): Cose
     coef_max: coefMax,
     volumen_min_m3: Math.round(volumenCosechaM3(precipAnualMm, superficieHa, coefMin)),
     volumen_max_m3: Math.round(volumenCosechaM3(precipAnualMm, superficieHa, coefMax)),
-    aviso:
-      'Es un rango porque el coeficiente de escurrimiento lo decide el suelo, y '
-      + 'este prediagnóstico no lo mide: entre un suelo arenoso y uno arcilloso '
-      + `hay un factor ${(coefMax / coefMin).toFixed(1)}, sobre pastura en estado `
-      + 'regular. En suelos que se agrietan —vertisoles— hasta el extremo bajo '
-      + 'puede quedar alto: con escurrimiento medido durante años en Patancheru, '
-      + 'un vertisol escurrió entre el 7 y el 11 % de la lluvia donde esta tabla '
-      + 'da 32 %. Para dimensionar un tanque o una represa hace falta el análisis '
-      + 'de suelo del predio.',
+    aviso: {
+      clave: PLANTILLAS_PREDIAGNOSTICO.rango,
+      datos: { factor: Math.round((coefMax / coefMin) * 10) / 10 },
+    },
   };
 }
 
@@ -188,7 +243,7 @@ export function prediagnosticoDelPunto(
   lng: number,
   superficieHa: number,
   meses: MesDato[],
-): Prediagnostico | null {
+): PrediagnosticoDelMotor | null {
   if (meses.length !== 12) return null;
   if (!Number.isFinite(superficieHa)) return null;
   if (superficieHa < SUPERFICIE_MIN_HA || superficieHa > SUPERFICIE_MAX_HA) return null;
@@ -210,15 +265,10 @@ export function prediagnosticoDelPunto(
     if (m.precip_mm > (meses[iHumedo]?.precip_mm ?? -Infinity)) iHumedo = i;
   });
 
-  const avisos = [
-    'La lluvia y la temperatura salen de una grilla de unos 50 km, así que en '
-    + 'montaña o cerca de la costa pueden diferir bastante de las del predio. '
-    + 'Adentro de acequia se calibran con el dato de una estación cercana.',
-    'El déficit se calculó suponiendo una capacidad de agua útil de '
-    + `${AWC_POR_DEFECTO_MM} mm, que es un valor medio: el suelo real del predio `
-    + 'puede guardar la mitad o el doble, y eso mueve el déficit.',
-    'Es el prediagnóstico de un punto, no el análisis del predio: todavía no hay '
-    + 'cuenca de aporte, ni pendiente, ni líneas clave, ni sitios de represa.',
+  const avisos: Aviso[] = [
+    { clave: PLANTILLAS_PREDIAGNOSTICO.grilla },
+    { clave: PLANTILLAS_PREDIAGNOSTICO.awc, datos: { awc: AWC_POR_DEFECTO_MM } },
+    { clave: PLANTILLAS_PREDIAGNOSTICO.punto },
   ];
 
   return {

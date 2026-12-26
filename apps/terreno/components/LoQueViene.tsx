@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { obtenerExtremos, type Extremos } from '@/lib/climaExtremos';
-import { useLocale, useOracion, useTextos } from '@/lib/contextoIdioma';
+import { useFalla, useLocale, useOracion, useTextos } from '@/lib/contextoIdioma';
 import {
   evaluarPronostico, obtenerPronostico,
   type AvisoDePronostico, type DiaPronosticado, type Pronostico,
@@ -53,6 +53,7 @@ export function LoQueViene({
   const t = useTextos();
   const locale = useLocale();
   const decir = useOracion();
+  const falla = useFalla();
   const [pronostico, setPronostico] = useState<Pronostico | null>(null);
   /** Distinto de «todavía no llegó»: la ruta dijo que el pronóstico no está. */
   const [noHay, setNoHay] = useState(false);
@@ -74,7 +75,7 @@ export function LoQueViene({
         setPronostico(p);
         hay = p;
       } catch (e) {
-        if (vivo) setError(e instanceof Error ? e.message : t('No se pudo traer el pronóstico.'));
+        if (vivo) setError(falla(e, 'No se pudo traer el pronóstico.'));
         return;
       }
 

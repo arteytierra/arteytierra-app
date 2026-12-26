@@ -7,6 +7,7 @@ import {
   ATRIBUCION_SATELITE, FUENTE_SATELITE, TTL_SATELITE_S,
   type SerieEspejo,
 } from '@/lib/satelite';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * El espejo de agua del predio, por Sentinel-2.
@@ -51,15 +52,15 @@ export const maxDuration = 55;
 /** Cuántos meses hacia atrás como máximo. Más que eso no es una serie, es un archivo. */
 const MESES_MAX = 36;
 
-function err(mensaje: string, status: number): Response {
-  return new Response(JSON.stringify({ error: mensaje }), { status, headers: HDRS });
+async function err(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }
 
 export async function GET(req: Request) {
   // 404 y no 503: con la bandera apagada el satélite no está caído, todavía no
   // existe, y la pantalla que lo pide tiene que poder no dibujar nada.
   if (!sateliteHabilitado()) {
-    return err('La medición satelital todavía no está disponible.', 404);
+    return err(t => t('La medición satelital todavía no está disponible.'), 404);
   }
 
   const bloqueo = await requierePlan('analisis.cobertura');
@@ -67,7 +68,7 @@ export async function GET(req: Request) {
 
   const p = new URL(req.url).searchParams;
   const proyecto = (p.get('proyecto') ?? '').trim();
-  if (!/^[0-9a-f-]{36}$/i.test(proyecto)) return err('Falta el proyecto.', 400);
+  if (!/^[0-9a-f-]{36}$/i.test(proyecto)) return err(t => t('Falta el proyecto.'), 400);
 
   const mesesNum = parseInt(p.get('meses') ?? '12', 10);
   const meses = Number.isFinite(mesesNum)
@@ -75,7 +76,7 @@ export async function GET(req: Request) {
     : 12;
 
   const predio = await leerPredio(proyecto);
-  if (!predio.ok) return err(predio.mensaje, predio.status);
+  if (!predio.ok) return err((_, aviso) => aviso(predio.aviso), predio.status);
 
   // El rango arranca en el primer día de un mes para que la misma consulta de
   // dos días seguidos caiga en la misma clave de caché, y los intervalos de
@@ -96,7 +97,7 @@ export async function GET(req: Request) {
   const r = await pedirEstadistica(
     cuerpoDelPedido(predio.mojones, desdeISO, hastaISO), 43_000,
   );
-  if (!r.ok) return err(r.mensaje, r.status);
+  if (!r.ok) return err((_, aviso) => aviso(r.aviso), r.status);
 
   const mediciones = interpretarRespuesta(r.crudo, predio.area_ha);
   const serie: SerieEspejo = {

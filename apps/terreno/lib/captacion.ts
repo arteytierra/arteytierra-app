@@ -42,6 +42,7 @@
  * WorldCover no ve tu techo, y para esos la tabla es la respuesta correcta.
  */
 
+import type { Aviso } from './aviso';
 import { coefEscorrentiaAnual, type GrupoHidro } from './cuenca';
 import {
   ETIQUETAS_TRIMESTRE,
@@ -142,8 +143,14 @@ export interface CoefResuelto {
   coef:   number;
   origen: OrigenCoef;
   /** Qué hay que saber del número. `null` cuando no hay nada que aclarar. */
-  aviso:  string | null;
+  aviso:  Aviso | null;
 }
+
+/** Lo que se aclara de un coeficiente que no salió del predio. */
+export const PLANTILLAS_CAPTACION = {
+  material: 'Coeficiente de material, no medido en este predio. Rango de trabajo {piso}–{techo}: {fuente}.',
+  sin_suelo: 'Sin análisis de suelo todavía: este coeficiente es el de un suelo pesado y puede sobreestimar lo que junta una ladera arenosa hasta tres veces. Corré el análisis de suelo antes de dimensionar el tanque con esto.',
+} as const;
 
 /**
  * El coeficiente que corresponde a una superficie, dada la hidrología del predio.
@@ -172,7 +179,11 @@ export function coefDeSuperficie(
   if (ref.naturaleza === 'obra') {
     return {
       coef: ref.coef, origen: 'tabla',
-      aviso: `Coeficiente de material, no medido en este predio. Rango de trabajo ${ref.rango![0]}–${ref.rango![1]}: ${ref.fuente}.`,
+      aviso: {
+        clave: PLANTILLAS_CAPTACION.material,
+        datos: { piso: ref.rango![0], techo: ref.rango![1] },
+        rotulos: { fuente: ref.fuente },
+      },
     };
   }
 
@@ -180,7 +191,7 @@ export function coefDeSuperficie(
   if (grupo === null || !cobertura) {
     return {
       coef: ref.coef, origen: 'tabla',
-      aviso: 'Sin análisis de suelo todavía: este coeficiente es el de un suelo pesado y puede sobreestimar lo que junta una ladera arenosa hasta tres veces. Corré el análisis de suelo antes de dimensionar el tanque con esto.',
+      aviso: { clave: PLANTILLAS_CAPTACION.sin_suelo },
     };
   }
 

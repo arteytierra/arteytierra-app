@@ -42,6 +42,7 @@ import {
   aguaUtilDelPerfil, texturaDelPixel, ADVERTENCIAS_AGUA_DEL_PERFIL,
   type TexturaDelPixel,
 } from '@/lib/aguaDelPerfil';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 const HDRS = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': SITE_ORIGIN };
 
@@ -81,8 +82,8 @@ function diasEntre(desde: string, hasta: string): number | null {
   return Math.round((t1 - t0) / 86_400_000) + 1;
 }
 
-function error(msg: string, status: number): Response {
-  return new Response(JSON.stringify({ error: msg }), { status, headers: HDRS });
+async function error(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }
 
 export async function GET(req: Request) {
@@ -94,30 +95,28 @@ export async function GET(req: Request) {
   const lng = p.get('lng');
   const desde = p.get('desde');
   const hasta = p.get('hasta');
-  if (!lat || !lng) return error('Faltan lat/lng.', 400);
-  if (!desde || !hasta) return error('Faltan desde/hasta, en formato YYYY-MM-DD.', 400);
+  if (!lat || !lng) return error(t => t('Faltan lat/lng.'), 400);
+  if (!desde || !hasta) return error(t => t('Faltan desde/hasta, en formato YYYY-MM-DD.'), 400);
   if (!ES_FECHA.test(desde) || !ES_FECHA.test(hasta)) {
-    return error('Las fechas van en formato YYYY-MM-DD.', 400);
+    return error(t => t('Las fechas van en formato YYYY-MM-DD.'), 400);
   }
 
   const n = diasEntre(desde, hasta);
-  if (n === null) return error('Alguna de las dos fechas no existe.', 400);
-  if (n < 1) return error('La fecha de inicio tiene que ser anterior o igual a la de fin.', 400);
+  if (n === null) return error(t => t('Alguna de las dos fechas no existe.'), 400);
+  if (n < 1) return error(t => t('La fecha de inicio tiene que ser anterior o igual a la de fin.'), 400);
   if (n > MAX_DIAS) {
-    return error(
-      `La ventana pedida son ${n} días y el tope es ${MAX_DIAS}. `
-      + 'Esta ruta es para una temporada de crecimiento y su calentamiento, no para la serie entera.',
-      400,
-    );
+    return error(t => t('La ventana pedida son {dias} días y el tope es {tope}. Se pide una temporada de crecimiento y su calentamiento, no la serie entera.', {
+      dias: n, tope: MAX_DIAS,
+    }), 400);
   }
-  if (desde < PRIMER_DIA) return error(`El archivo de ERA5 arranca el ${PRIMER_DIA}.`, 400);
+  if (desde < PRIMER_DIA) return error(t => t('El archivo de ERA5 arranca el {dia}.', { dia: PRIMER_DIA }), 400);
 
   // Mismo redondeo que la ruta hermana: ~1 km, bajo la resolución de ERA5 pero
   // estable para la clave de caché.
   const latR = parseFloat(lat).toFixed(2);
   const lngR = parseFloat(lng).toFixed(2);
   if (!Number.isFinite(parseFloat(latR)) || !Number.isFinite(parseFloat(lngR))) {
-    return error('lat/lng no son números.', 400);
+    return error(t => t('lat/lng no son números.'), 400);
   }
 
   const dbKey = `clima-ventana-v3:${latR},${lngR},${desde},${hasta}`;
@@ -136,9 +135,9 @@ export async function GET(req: Request) {
   try {
     res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
   } catch {
-    return error('Open-Meteo no disponible, reintentá en unos segundos.', 503);
+    return error(t => t('Open-Meteo no disponible, reintentá en unos segundos.'), 503);
   }
-  if (!res.ok) return error(`Open-Meteo respondió con error ${res.status}.`, res.status);
+  if (!res.ok) return error(t => t('Open-Meteo respondió con error {codigo}.', { codigo: res.status }), res.status);
 
   let raw: {
     elevation?: number;
@@ -158,11 +157,11 @@ export async function GET(req: Request) {
   try {
     raw = await res.json();
   } catch {
-    return error('Respuesta inválida de Open-Meteo.', 502);
+    return error(t => t('Respuesta inválida de Open-Meteo.'), 502);
   }
 
   const d = raw.daily;
-  if (!d?.time?.length) return error('Open-Meteo no devolvió serie para esta ventana.', 502);
+  if (!d?.time?.length) return error(t => t('Open-Meteo no devolvió serie para esta ventana.'), 502);
 
   const precip = d.precipitation_sum ?? [];
   const et0 = d.et0_fao_evapotranspiration ?? [];

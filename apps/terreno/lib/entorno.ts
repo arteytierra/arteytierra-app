@@ -6,6 +6,8 @@
  * eBird…) agregadas por GBIF.
  */
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { oracion } from './aviso';
+import { Falla } from './falla';
 import type { Mojon } from './types';
 import { titulo, ubicacionTexto, type ContextoActual } from './contextoActual';
 
@@ -59,6 +61,9 @@ export interface DatosEntorno {
   fuente:        string;
 }
 
+/** De dónde sale todo esto. La pantalla la traduce: `t(datos.fuente)`. */
+const FUENTE_ENTORNO = 'GBIF (biodiversidad) · OpenStreetMap/Nominatim + Overpass (ubicación, entorno y contexto actual) — datos abiertos, orientativos';
+
 const REINOS: Record<string, string> = { '1': 'Animalia', '5': 'Fungi', '6': 'Plantae' };
 const IUCN_LABEL: Record<string, string> = {
   CR: 'En peligro crítico', EN: 'En peligro', VU: 'Vulnerable',
@@ -81,8 +86,14 @@ export function nombreLimpio(sci: string): string {
   return m ? m[1]! : sci.replace(/\s*\(.*$/, '').trim();
 }
 
+/** Por qué no hay contexto del entorno. */
+export const FALLAS_ENTORNO = {
+  sin_predio: 'Marcá al menos 3 mojones para ubicar el predio.',
+  codigo: 'El servicio de contexto respondió {codigo}.',
+} as const;
+
 export async function obtenerEntorno(mojones: Mojon[]): Promise<DatosEntorno> {
-  if (mojones.length < 3) throw new Error('Marcá al menos 3 mojones para ubicar el predio.');
+  if (mojones.length < 3) throw new Falla({ clave: FALLAS_ENTORNO.sin_predio });
   const lat = mojones.reduce((s, m) => s + m.lat, 0) / mojones.length;
   const lng = mojones.reduce((s, m) => s + m.lng, 0) / mojones.length;
   const radio_km = radioEntorno(mojones);
@@ -94,7 +105,7 @@ export async function obtenerEntorno(mojones: Mojon[]): Promise<DatosEntorno> {
   });
   const json = await res.json() as (Partial<DatosEntorno> & { error?: string });
   if (json.error) throw new Error(json.error);
-  if (!res.ok) throw new Error(`El servicio de contexto respondió ${res.status}.`);
+  if (!res.ok) throw new Falla({ clave: FALLAS_ENTORNO.codigo, datos: { codigo: res.status } });
 
   const bio = json.biodiversidad ?? null;
   const fauna  = bio?.reinos?.['1'] ?? 0;
@@ -126,7 +137,7 @@ export async function obtenerEntorno(mojones: Mojon[]): Promise<DatosEntorno> {
 
   const ctx = json.contexto_actual ?? null;
   if (ctx?.consultado && ctx.presencias.length) {
-    const tres = ctx.presencias.slice(0, 3).map(p => `${titulo(p).toLowerCase()} ${ubicacionTexto(p)}`);
+    const tres = ctx.presencias.slice(0, 3).map(p => `${oracion(titulo(p)).toLowerCase()} ${oracion(ubicacionTexto(p))}`);
     resumen_texto.push(`Actividad e infraestructura mapeadas en ${ctx.radio_km} km: ${tres.join('; ')}.`);
   }
 
@@ -138,7 +149,7 @@ export async function obtenerEntorno(mojones: Mojon[]): Promise<DatosEntorno> {
     radio_km,
     fauna, flora, hongos, amenazadas, especies_top,
     resumen_texto,
-    fuente: 'GBIF (biodiversidad) · OpenStreetMap/Nominatim + Overpass (ubicación, entorno y contexto actual) — datos abiertos, orientativos',
+    fuente: FUENTE_ENTORNO,
   };
 }
 

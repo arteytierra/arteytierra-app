@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import type { TipoDibujo, DibujoEnCurso, MedidaDibujo } from '@/lib/dibujos';
 import { COLORES_DIBUJO } from '@/lib/dibujos';
-import type { CapaUsuario } from '@/lib/capasUsuario';
+import { nombreDeCapa, type CapaUsuario } from '@/lib/capasUsuario';
 import type { TransformarOp } from '@/lib/transformaciones';
 import { useTextos } from '@/lib/contextoIdioma';
 
@@ -200,7 +200,7 @@ export function DibujoToolbar({
             className="w-full text-[10px] bg-white border border-bone-200 rounded px-1 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500 cursor-pointer"
           >
             {[...capasUsuario].sort((a, b) => a.orden - b.orden).map(c => (
-              <option key={c.id} value={c.id}>{c.nombre}</option>
+              <option key={c.id} value={c.id}>{nombreDeCapa(c, t)}</option>
             ))}
           </select>
         </div>
@@ -247,7 +247,7 @@ export function DibujoToolbar({
             key={modo}
             title={title}
             onClick={() => onModo(modoDibujo === modo ? null : modo)}
-            className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center transition-colors ${
+            className={`w-7 xl:w-8 h-8 shrink-0 rounded-lg flex items-center justify-center transition-colors ${
               modoDibujo === modo ? 'bg-sun-500 text-ink-950' : 'text-ink-700/60 hover:bg-bone-100'
             }`}
           >

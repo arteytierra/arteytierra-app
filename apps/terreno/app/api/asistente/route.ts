@@ -9,6 +9,7 @@ import {
   LIMITE_BITACORA, LIMITE_HISTORIAL, LIMITE_PREGUNTA,
 } from '@/lib/asistente/contrato';
 import type { InformeData } from '@/lib/informe';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * El asistente del agua.
@@ -68,27 +69,27 @@ interface Body {
 
 export async function POST(req: Request) {
   if (!asistenteHabilitado()) {
-    return err('El asistente todavía no está disponible.', 503);
+    return err(t => t('El asistente todavía no está disponible.'), 503);
   }
 
   const user = await getCurrentUser();
-  if (!user) return err('Necesitás iniciar sesión.', 401);
+  if (!user) return err(t => t('Necesitás iniciar sesión.'), 401);
 
   // Por usuario y no por IP: acá ya sabemos quién es, y la IP de una oficina
   // con varias personas trabajando es una sola.
   if (!limitar(`asistente:${user.id}`, 20, 60_000)) {
-    return err('Esperá unos segundos antes de la próxima pregunta.', 429);
+    return err(t => t('Esperá unos segundos antes de la próxima pregunta.'), 429);
   }
 
   let body: Body;
-  try { body = await req.json() as Body; } catch { return err('JSON inválido.', 400); }
+  try { body = await req.json() as Body; } catch { return err(t => t('JSON inválido.'), 400); }
 
   const pregunta = (body.pregunta ?? '').trim();
-  if (!pregunta) return err('Escribí una pregunta.', 400);
+  if (!pregunta) return err(t => t('Escribí una pregunta.'), 400);
   if (pregunta.length > LIMITE_PREGUNTA) {
-    return err(`La pregunta no puede pasar de ${LIMITE_PREGUNTA} caracteres.`, 400);
+    return err(t => t('La pregunta no puede pasar de {tope} caracteres.', { tope: LIMITE_PREGUNTA }), 400);
   }
-  if (!body.informe) return err('Falta el análisis del proyecto.', 400);
+  if (!body.informe) return err(t => t('Falta el análisis del proyecto.'), 400);
 
   // Sin proyecto guardado va `undefined`, que el contexto dice como «todavía
   // no se puede tener bitácora» y no como «no hay entradas».
@@ -126,12 +127,12 @@ export async function POST(req: Request) {
     const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
     console.error(`[asistente ${ref}]`, e);
     return err(
-      `No se pudo responder ahora. Probá de nuevo; si sigue pasando, avisanos con el código ${ref}.`,
+      t => t('No se pudo responder ahora. Probá de nuevo; si sigue pasando, avisanos con el código {codigo}.', { codigo: ref }),
       502,
     );
   }
 
-  if (!respuesta) return err('El asistente no devolvió una respuesta.', 502);
+  if (!respuesta) return err(t => t('El asistente no devolvió una respuesta.'), 502);
 
   return new Response(
     JSON.stringify({
@@ -145,6 +146,6 @@ export async function POST(req: Request) {
   );
 }
 
-function err(msg: string, status: number) {
-  return new Response(JSON.stringify({ error: msg }), { status, headers: HDRS });
+async function err(decir: Decir, status: number) {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }

@@ -14,6 +14,7 @@
  * ese día. Las tres salen de `items`, que sí se guarda.
  */
 import type { Aviso } from './aviso';
+import { Falla } from './falla';
 import { FORRAJE_MEDIDO } from './forrajeMedido';
 import type { Mojon } from './types';
 
@@ -375,6 +376,12 @@ export function forrajePorCobertura(items: readonly ItemCobertura[]): ForrajeDeC
   };
 }
 
+/** Por qué no hay cobertura. */
+export const FALLAS_COBERTURA = {
+  codigo: 'El servicio de cobertura respondió {codigo}.',
+  sin_pixeles: 'No se obtuvieron píxeles de cobertura para el predio.',
+} as const;
+
 export async function obtenerCobertura(mojones: Mojon[]): Promise<DatosCobertura> {
   const res = await fetch('/api/cobertura', {
     method: 'POST',
@@ -384,12 +391,12 @@ export async function obtenerCobertura(mojones: Mojon[]): Promise<DatosCobertura
   });
   const json = await res.json() as RespCobertura;
   if (json.error) throw new Error(json.error);
-  if (!res.ok) throw new Error(`El servicio de cobertura respondió ${res.status}.`);
+  if (!res.ok) throw new Falla({ clave: FALLAS_COBERTURA.codigo, datos: { codigo: res.status } });
 
   const counts = json.counts ?? [];
   const clases = json.clases ?? [];
   const total = counts.reduce((s, c) => s + c, 0);
-  if (total === 0) throw new Error('No se obtuvieron píxeles de cobertura para el predio.');
+  if (total === 0) throw new Falla({ clave: FALLAS_COBERTURA.sin_pixeles });
 
   const items: ItemCobertura[] = clases
     .map((v, i) => ({

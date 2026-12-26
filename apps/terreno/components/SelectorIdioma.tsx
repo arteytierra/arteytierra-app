@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { LOCALE_LABELS, type Locale } from '@arteytierra/i18n/config';
-import { textos } from '@/lib/textos';
+import { avisoDeFalla } from '@/lib/falla';
+import { textos, traducirAviso } from '@/lib/textos';
 
 /**
  * Elegir el idioma de la interfaz.
@@ -50,9 +51,7 @@ export function SelectorIdioma({
       // `locale` nuevo del perfil y el estado del formulario se conserva.
       router.refresh();
     } catch (e) {
-      setError(e instanceof Error && e.message
-        ? e.message
-        : t('No pudimos guardar el idioma. Probá de nuevo.'));
+      setError(traducirAviso(t, avisoDeFalla(e, 'No pudimos guardar el idioma. Probá de nuevo.')));
     } finally {
       setGuardando(false);
     }

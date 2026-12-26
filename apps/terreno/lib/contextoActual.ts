@@ -140,7 +140,7 @@
  * `cana-de-açúcar` en portugués (8.410), y `no` y `yes` suman casi 20.000 usos
  * que no nombran ningún cultivo. Un valor que no esté en la tabla no se muestra.
  */
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { UNION_Y, type Aviso } from './aviso';
 import { rumboDeAzimut } from './sectores';
 
 /**
@@ -363,7 +363,7 @@ export function cultivoTexto(crop: string | undefined): string | undefined {
     if (!n) return undefined;
     if (!nombres.includes(n)) nombres.push(n);
   }
-  return nombres.join(' y ');
+  return nombres.join(UNION_Y);
 }
 
 /**
@@ -801,9 +801,32 @@ export const ROTULO_CLASE: Record<ClaseContexto, string> = {
   infraestructura: 'Ductos y líneas',
 };
 
-/** "Cantera a cielo abierto (oro)" · "Central eléctrica (a gas)" */
-export function titulo(p: Etiqueta): string {
-  return p.detalle ? `${p.que} (${p.detalle})` : p.que;
+/** Cómo se dice cada fila. La pantalla cierra la oración en su idioma. */
+export const PLANTILLAS_CONTEXTO_ACTUAL = {
+  titulo: '{que} ({detalle})',
+  tramo: '1 tramo mapeado',
+  tramos: '{n} tramos mapeados',
+  parcela: '1 parcela mapeada',
+  parcelas: '{n} parcelas mapeadas',
+  en_radio: '{n} en el radio',
+  cruza: 'cruza el predio o pasa al lado',
+  lindando: 'dentro del predio o lindando',
+  a_km: 'a {km} km al {rumbo}',
+} as const;
+
+/**
+ * "Cantera a cielo abierto (oro)" · "Central eléctrica (a gas)"
+ *
+ * El detalle puede ser una rotación —"trigo y cebada"—, que son dos rótulos y
+ * no uno: se vuelve a separar para que el borde traduzca cada cultivo.
+ */
+export function titulo(p: Etiqueta): Aviso {
+  if (!p.detalle) return { clave: p.que };
+  return {
+    clave: PLANTILLAS_CONTEXTO_ACTUAL.titulo,
+    rotulos: { que: p.que, detalle: p.detalle.split(UNION_Y) },
+    union: UNION_Y,
+  };
 }
 
 /**
@@ -816,25 +839,27 @@ export function titulo(p: Etiqueta): string {
  * Trece tramos mapeados sí es cierto, y además dice algo —que la red está densa
  * por ahí—.
  */
-export function cantidadTexto(p: Presencia): string {
+export function cantidadTexto(p: Presencia): Aviso {
+  const T = PLANTILLAS_CONTEXTO_ACTUAL;
+  const datos = { n: p.cantidad };
   if (p.clase === 'infraestructura') {
-    return p.cantidad === 1 ? '1 tramo mapeado' : `${p.cantidad} tramos mapeados`;
+    return p.cantidad === 1 ? { clave: T.tramo } : { clave: T.tramos, datos };
   }
   // El cultivo no puede decir "en el radio": el suyo es otro, más chico, y en la
   // misma lista conviven los dos. Se cuentan parcelas mapeadas, que además es lo
   // que son —una chacra puede estar dibujada en cinco polígonos—.
   if (p.clase === 'cultivo') {
-    return p.cantidad === 1 ? '1 parcela mapeada' : `${p.cantidad} parcelas mapeadas`;
+    return p.cantidad === 1 ? { clave: T.parcela } : { clave: T.parcelas, datos };
   }
-  return `${p.cantidad} en el radio`;
+  return { clave: T.en_radio, datos };
 }
 
 /** "a 3,4 km al NNO" · "dentro del predio o lindando" · "cruza el predio o pasa al lado" */
-export function ubicacionTexto(p: Presencia): string {
+export function ubicacionTexto(p: Presencia): Aviso {
+  const T = PLANTILLAS_CONTEXTO_ACTUAL;
   // Una traza no está "adentro": pasa. Y si pasa, lo que hay que ir a mirar es
   // la servidumbre, no la distancia.
-  if (p.dist_km === 0 && p.clase === 'infraestructura') return 'cruza el predio o pasa al lado';
-  if (p.dist_km === 0) return 'dentro del predio o lindando';
-  const km = p.dist_km < 10 ? formatearNumero(p.dist_km) : String(p.dist_km);
-  return `a ${km} km al ${p.rumbo}`;
+  if (p.dist_km === 0 && p.clase === 'infraestructura') return { clave: T.cruza };
+  if (p.dist_km === 0) return { clave: T.lindando };
+  return { clave: T.a_km, datos: { km: p.dist_km, rumbo: p.rumbo } };
 }

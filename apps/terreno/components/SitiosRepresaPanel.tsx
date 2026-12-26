@@ -11,6 +11,7 @@ import { Loader2, Sparkles, MapPin, Waves, Check } from 'lucide-react';
 import { sugerirSitiosRepresa, bboxDeMojones, type SitioRepresa } from '@/lib/cuencaHidro';
 import { volumenM3, volumenEnLitros, miles } from '@/lib/unidades';
 import type { Mojon } from '@/lib/types';
+import { useTextos } from '@/lib/contextoIdioma';
 
 /**
  * La búsqueda de sitios tarda y pega contra el DEM: se guarda el resultado, no
@@ -30,6 +31,7 @@ interface Props {
 }
 
 export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }: Props) {
+  const t = useTextos();
   const [puestos, setPuestos] = useState<Set<number>>(new Set(inicial?.puestos ?? []));
   const [cargando, setCargando] = useState(false);
   const [sitios, setSitios]     = useState<SitioRepresa[] | null>(inicial?.sitios ?? null);
@@ -38,14 +40,14 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
   useEffect(() => { onInputs?.({ sitios, puestos: [...puestos] }); }, [sitios, puestos, onInputs]);
 
   const buscar = useCallback(async () => {
-    if (mojones.length < 3) { setError('Cargá el terreno (al menos 3 mojones) primero.'); return; }
+    if (mojones.length < 3) { setError(t('Cargá el terreno (al menos 3 mojones) primero.')); return; }
     setCargando(true); setError(null); setSitios(null); setPuestos(new Set());
     try {
       const s = await sugerirSitiosRepresa(bboxDeMojones(mojones), mojones);
       setSitios(s);
-      if (s.length === 0) setError('No se encontraron sitios claros dentro del terreno. Probá con la cuenca a mano.');
+      if (s.length === 0) setError(t('No se encontraron sitios claros dentro del terreno. Probá con la cuenca a mano.'));
     } catch {
-      setError('Hubo un error al buscar sitios. Reintentá.');
+      setError(t('Hubo un error al buscar sitios. Reintentá.'));
     } finally {
       setCargando(false);
     }
@@ -59,10 +61,10 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
         className="w-full flex items-center justify-center gap-1.5 py-2 bg-moss-700 hover:bg-moss-900 disabled:opacity-50 text-bone-50 rounded-xl text-xs font-medium transition-colors"
       >
         {cargando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-        {cargando ? 'Buscando sitios…' : 'Sugerir mejores sitios de represa'}
+        {cargando ? t('Buscando sitios…') : t('Sugerir mejores sitios de represa')}
       </button>
       <p className="text-[10px] text-ink-700/55 leading-relaxed">
-        Rankeados por eficiencia (agua embalsable ÷ muro): prioriza los cuellos de botella entre laderas, donde poco muro embalsa mucho.
+        {t('Rankeados por eficiencia (agua embalsable ÷ muro): prioriza los cuellos de botella entre laderas, donde poco muro embalsa mucho.')}
       </p>
 
       {error && <p className="text-[10px] text-clay-700 leading-relaxed">{error}</p>}
@@ -75,17 +77,17 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
                 <span className="flex items-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-moss-700 text-bone-50 text-[9px] font-bold flex items-center justify-center shrink-0">{i + 1}</span>
                   <span className="font-mono text-sm font-bold text-moss-700">{s.eficiencia} : 1</span>
-                  <span className="text-[9px] text-ink-700/50">agua/muro</span>
+                  <span className="text-[9px] text-ink-700/50">{t('agua/muro')}</span>
                 </span>
                 <span className="text-[9px] text-ink-700/55 shrink-0">{volumenEnLitros(s.volumen_agua_m3)}</span>
               </div>
               <div className="grid grid-cols-3 gap-1.5 text-[9px]">
-                <Mini label="Agua" valor={volumenM3(s.volumen_agua_m3)} />
-                <Mini label="Muro" valor={`${miles(s.volumen_muro_m3)} m³`} />
-                <Mini label="Espejo" valor={`${s.area_ha} ha`} />
-                <Mini label="Ancho muro" valor={`${s.ancho_muro_m} m`} />
-                <Mini label="Altura" valor={`${s.altura_m} m`} />
-                <Mini label="Cota" valor={`${s.elev} m`} />
+                <Mini label={t('Agua')} valor={volumenM3(s.volumen_agua_m3)} />
+                <Mini label={t('Muro')} valor={`${miles(s.volumen_muro_m3)} m³`} />
+                <Mini label={t('Espejo')} valor={`${s.area_ha} ha`} />
+                <Mini label={t('Ancho muro')} valor={`${s.ancho_muro_m} m`} />
+                <Mini label={t('Altura')} valor={`${s.altura_m} m`} />
+                <Mini label={t('Cota')} valor={`${s.elev} m`} />
               </div>
               {/* Sólo el pin del muro. El espejo se llegó a dibujar como
                   polígono, pero el contorno sale del relieve global (~30 m) y a
@@ -102,15 +104,15 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
                   }`}
                 >
                   {puestos.has(i)
-                    ? <><Check className="w-3 h-3" /> Sitio puesto en el mapa</>
-                    : <><MapPin className="w-3 h-3" /> Poner el sitio en el mapa</>}
+                    ? <><Check className="w-3 h-3" />{' '}{t('Sitio puesto en el mapa')}</>
+                    : <><MapPin className="w-3 h-3" />{' '}{t('Poner el sitio en el mapa')}</>}
                 </button>
               )}
             </div>
           ))}
           <p className="text-[9px] text-ink-700/45 leading-relaxed flex gap-1">
             <Waves className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />
-            Las cifras salen del relieve global (~30 m) con la altura de muro mejor rankeada: sirven para ordenar los sitios entre sí, no como proyecto. El pin marca dónde iría el muro; el espejo lo dibujás vos en «Cálculo de embalse», sobre las curvas de nivel finas.
+            {t('Las cifras salen del relieve global (~30 m) con la altura de muro mejor rankeada: sirven para ordenar los sitios entre sí, no como proyecto. El pin marca dónde iría el muro; el espejo lo dibujás vos en «Cálculo de embalse», sobre las curvas de nivel finas.')}
           </p>
         </div>
       )}

@@ -11,7 +11,7 @@ import { CONCENTRACION_MINIMA } from '@/lib/viento';
 import { BalanceHidricoBloque } from './BalanceHidricoBloque';
 import { Cautela } from './Cautela';
 import type { Mojon } from '@/lib/types';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useFalla, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 /**
  * El panel de clima: el escalón 1 de la Escala de Permanencia.
@@ -32,7 +32,7 @@ import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
  *    tocarlos no es que coincidan: es que alguien los parsea.
  * 3. **Las oraciones que arma un motor con números adentro**
  *    —`heladas.periodo_libre`, `correccion_altura.leyenda`,
- *    `cs.advertencias`, `koppen_mapa_falla`—. Viven en `lib/` y son fase 3;
+ *    `cs.advertencias`—. Viven en `lib/` y son fase 3;
  *    el marco de la pantalla habla portugués y esas líneas, castellano.
  *
  * Y una que sí, por la puerta de al lado: **los nombres de los meses y la
@@ -74,6 +74,7 @@ interface Props {
 export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, calibracion, onCalibracion, precipCruda, pendientePct, buscandoCHIRPS, aguaUtil_mm }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const falla = useFalla();
   // El énfasis de este panel ya venía en `<b>`; se lo pasa explícito para no
   // cambiar el marcado al traducir.
   const fuerte = (x: string) => <b className="text-ink-700/70">{x}</b>;
@@ -92,11 +93,11 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
     try {
       onExtremos(await obtenerExtremos(centro.lat, centro.lng));
     } catch (e) {
-      setErrorExt(e instanceof Error ? e.message : t('No se pudieron calcular los extremos.'));
+      setErrorExt(falla(e, 'No se pudieron calcular los extremos.'));
     } finally {
       setCargandoExt(false);
     }
-  }, [centro.lat, centro.lng, onExtremos, t]);
+  }, [centro.lat, centro.lng, onExtremos, falla]);
 
   const handleCargar = useCallback(async () => {
     setCargando(true);
@@ -105,11 +106,11 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
       const data = await obtenerClima(centro.lat, centro.lng);
       onDatos(data);
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('No se pudo obtener los datos climáticos.'));
+      setError(falla(e, 'No se pudo obtener los datos climáticos.'));
     } finally {
       setCargando(false);
     }
-  }, [centro.lat, centro.lng, onDatos, t]);
+  }, [centro.lat, centro.lng, onDatos, falla]);
 
   if (mojones.length < 3) {
     return (
@@ -193,11 +194,8 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
                       opuesta a la que corresponde. */}
                   {datos.koppen_mapa_falla && (
                     <p className="text-[10px] text-clay-100/90 mt-1 leading-snug">
-                      {/* El motivo de la falla lo escribe el motor y queda en
-                          castellano: es una de las oraciones de `lib/` que todavía
-                          no son de esta rebanada. */}
                       {t('Sin proyección a futuro: {motivo}. La clase de arriba es la calculada; volvé a actualizar el clima en un rato.',
-                         { motivo: datos.koppen_mapa_falla })}
+                         { motivo: t(datos.koppen_mapa_falla) })}
                     </p>
                   )}
                 </div>

@@ -15,7 +15,7 @@ import {
   type RocaMadre,
 } from '@/lib/rocaMadre';
 import { centroide, type DatosClima } from '@/lib/clima';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useFalla, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { Cautela } from './Cautela';
 import type { Mojon } from '@/lib/types';
 
@@ -38,6 +38,7 @@ export function SuelosPanel({
 
   const t  = useTextos();
   const tr = useTextosRicos();
+  const falla = useFalla();
   const centro = mojones.length > 0 ? centroide(mojones) : null;
   const porQue = porQueEsteSuelo(datos, datosClima);
 
@@ -49,11 +50,11 @@ export function SuelosPanel({
       const d = await obtenerSuelo(centro.lat, centro.lng);
       onDatos(d);
     } catch (e) {
-      onError(e instanceof Error ? e.message : t('Error al consultar SoilGrids'));
+      onError(falla(e, 'No se pudo consultar SoilGrids.'));
     } finally {
       onCargando(false);
     }
-  }, [centro, onDatos, onCargando, onError, t]);
+  }, [centro, onDatos, onCargando, onError, falla]);
 
   return (
     <div className="space-y-4">
@@ -381,7 +382,7 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
       </p>
 
       <div>
-        <p className="text-sm font-semibold text-ink-900 leading-snug">{r.unidad}</p>
+        <p className="text-sm font-semibold text-ink-900 leading-snug">{t(r.unidad)}</p>
         {r.formacion && r.formacion !== r.unidad && (
           <p className="text-[10px] text-ink-700/60">{r.formacion}</p>
         )}
@@ -448,8 +449,8 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
 
       <p className="text-[9px] text-ink-700/40 leading-relaxed italic">
         {t('{mapa} · {cita} — vía {fuente}, {licencia}.', {
-          mapa:     r.mapa.nombre,
-          cita:     r.mapa.cita,
+          mapa:     t(r.mapa.nombre),
+          cita:     t(r.mapa.cita),
           fuente:   t(FUENTE_MACROSTRAT.label),
           licencia: t(FUENTE_MACROSTRAT.licencia),
         })}

@@ -15,6 +15,7 @@ import {
   type ClaseContexto, type ContextoActual, type Presencia,
 } from '@/lib/contextoActual';
 import type { Mojon } from '@/lib/types';
+import { useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   mojones:    Mojon[];
@@ -28,16 +29,19 @@ const IUCN_COLOR: Record<string, string> = {
 };
 
 export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
+  const t = useTextos();
+  const tr = useTextosRicos();
+  const falla = useFalla();
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => { onResumen?.(datos ? resumirEntorno(datos) : null); }, [datos, onResumen]);
 
   const analizar = async () => {
-    if (mojones.length < 3) { setError('Marcá al menos 3 mojones.'); return; }
+    if (mojones.length < 3) { setError(t('Marcá al menos 3 mojones.')); return; }
     setCargando(true); setError(null);
     try { onDatos(await obtenerEntorno(mojones)); }
-    catch (e) { setError(e instanceof Error ? e.message : 'No se pudo obtener el contexto.'); }
+    catch (e) { setError(falla(e, 'No se pudo obtener el contexto.')); }
     finally { setCargando(false); }
   };
 
@@ -47,19 +51,19 @@ export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-        Contexto vivo (biodiversidad y entorno)
+        {t('Contexto vivo (biodiversidad y entorno)')}
       </p>
 
       {mojones.length < 3 ? (
         <p className="text-[11px] text-ink-700/60 bg-bone-50 border border-bone-200 rounded-xl p-3 flex gap-2">
           <TriangleAlert className="w-4 h-4 shrink-0 text-sun-500" />
-          Marcá los mojones del predio para consultar su entorno.
+          {t('Marcá los mojones del predio para consultar su entorno.')}
         </p>
       ) : (
         <button onClick={analizar} disabled={cargando}
           className="w-full flex items-center justify-center gap-2 text-xs font-medium bg-moss-700 text-bone-50 rounded-xl px-3 py-2.5 hover:bg-moss-800 disabled:opacity-60 transition-colors">
           {cargando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Bird className="w-4 h-4" />}
-          {cargando ? 'Consultando datos abiertos…' : datos ? 'Volver a consultar' : 'Consultar el entorno del predio'}
+          {cargando ? t('Consultando datos abiertos…') : datos ? t('Volver a consultar') : t('Consultar el entorno del predio')}
         </button>
       )}
 
@@ -85,16 +89,18 @@ export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
           {bio && bio.total > 0 && (
             <>
               <div className="grid grid-cols-3 gap-2">
-                <Stat label="Registros" value={formatearNumero(bio.total)} sub={`en ${datos.radio_km} km`} color="moss" />
-                <Stat label="Fauna" value={formatearNumero(datos.fauna)} icon="bird" />
-                <Stat label="Flora" value={formatearNumero(datos.flora)} icon="leaf" />
+                <Stat label={t('Registros')} value={formatearNumero(bio.total)} sub={t('en {radio} km', { radio: datos.radio_km })} color="moss" />
+                <Stat label={t('Fauna')} value={formatearNumero(datos.fauna)} icon="bird" />
+                <Stat label={t('Flora')} value={formatearNumero(datos.flora)} icon="leaf" />
               </div>
 
               {datos.amenazadas > 0 && (
                 <div className="bg-clay-100 border border-clay-200 rounded-xl p-3 flex items-start gap-2">
                   <ShieldAlert className="w-4 h-4 shrink-0 text-clay-700 mt-0.5" />
                   <p className="text-[11px] text-clay-700 leading-relaxed">
-                    <span className="font-semibold">{datos.amenazadas}</span> registros de especies con algún grado de amenaza (IUCN) en la zona. Verificá presencia de especies protegidas antes de intervenir.
+                    {tr('*{amenazadas}* registros de especies con algún grado de amenaza (IUCN) en la zona. Verificá presencia de especies protegidas antes de intervenir.', {
+                      amenazadas: datos.amenazadas,
+                    }, (x) => <span className="font-semibold">{x}</span>)}
                   </p>
                 </div>
               )}
@@ -102,16 +108,16 @@ export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
               {/* Barra IUCN */}
               {bio.iucn && Object.keys(bio.iucn).length > 0 && (
                 <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-                  <p className="text-xs font-medium text-ink-700">Estado de conservación (IUCN)</p>
+                  <p className="text-xs font-medium text-ink-700">{t('Estado de conservación (IUCN)')}</p>
                   <div className="flex h-3 rounded-full overflow-hidden border border-bone-200">
                     {iucnOrden.filter(k => bio.iucn[k]).map(k => (
-                      <div key={k} style={{ width: `${(bio.iucn[k]! / bio.total) * 100}%`, background: IUCN_COLOR[k] }} title={`${etiquetaIUCN(k)}: ${bio.iucn[k]}`} />
+                      <div key={k} style={{ width: `${(bio.iucn[k]! / bio.total) * 100}%`, background: IUCN_COLOR[k] }} title={`${t(etiquetaIUCN(k))}: ${bio.iucn[k]}`} />
                     ))}
                   </div>
                   <div className="flex flex-wrap gap-x-3 gap-y-1">
                     {iucnOrden.filter(k => bio.iucn[k]).map(k => (
                       <span key={k} className="text-[9px] text-ink-700/70 flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-sm" style={{ background: IUCN_COLOR[k] }} />{etiquetaIUCN(k)} ({bio.iucn[k]})
+                        <span className="w-2 h-2 rounded-sm" style={{ background: IUCN_COLOR[k] }} />{t(etiquetaIUCN(k))} ({bio.iucn[k]})
                       </span>
                     ))}
                   </div>
@@ -120,7 +126,7 @@ export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
 
               {/* Top especies */}
               <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-1.5">
-                <p className="text-xs font-medium text-ink-700">Especies más observadas</p>
+                <p className="text-xs font-medium text-ink-700">{t('Especies más observadas')}</p>
                 {datos.especies_top.slice(0, 8).map((e, i) => (
                   <div key={i} className="flex items-center gap-2 text-[11px]">
                     <span className="flex-1 italic text-ink-700/85">{e.nombre}</span>
@@ -134,19 +140,19 @@ export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
           {/* Entorno OSM */}
           {datos.osm && (
             <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-              <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5"><Waves className="w-3.5 h-3.5 text-moss-600" />Entorno (OpenStreetMap)</p>
+              <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5"><Waves className="w-3.5 h-3.5 text-moss-600" />{t('Entorno (OpenStreetMap)')}</p>
               {datos.osm.poblados.length > 0 && (
-                <Fila label="Poblados" items={datos.osm.poblados.map(p => `${p.nombre} (${p.dist_km} km)`)} />
+                <Fila label={t('Poblados')} items={datos.osm.poblados.map(p => `${p.nombre} (${p.dist_km} km)`)} />
               )}
-              {datos.osm.areas_protegidas.length > 0 && <Fila label="Áreas protegidas" items={datos.osm.areas_protegidas} />}
-              {datos.osm.cursos_agua.length > 0 && <Fila label="Cursos de agua" items={datos.osm.cursos_agua} />}
-              {datos.osm.cuerpos_agua.length > 0 && <Fila label="Cuerpos de agua" items={datos.osm.cuerpos_agua} />}
+              {datos.osm.areas_protegidas.length > 0 && <Fila label={t('Áreas protegidas')} items={datos.osm.areas_protegidas} />}
+              {datos.osm.cursos_agua.length > 0 && <Fila label={t('Cursos de agua')} items={datos.osm.cursos_agua} />}
+              {datos.osm.cuerpos_agua.length > 0 && <Fila label={t('Cuerpos de agua')} items={datos.osm.cuerpos_agua} />}
             </div>
           )}
 
           {datos.contexto_actual && <ContextoActualBloque ctx={datos.contexto_actual} />}
 
-          <p className="text-[9px] text-ink-700/45 italic leading-relaxed">{datos.fuente}</p>
+          <p className="text-[9px] text-ink-700/45 italic leading-relaxed">{t(datos.fuente)}</p>
         </>
       )}
     </div>
@@ -167,6 +173,9 @@ const ICONO_CLASE: Record<ClaseContexto, typeof Factory> = {
  * pantalla y no significan lo mismo en el territorio.
  */
 function ContextoActualBloque({ ctx }: { ctx: ContextoActual }) {
+  const t = useTextos();
+  const tr = useTextosRicos();
+  const oracion = useOracion();
   const porClase = new Map<ClaseContexto, Presencia[]>();
   for (const p of ctx.presencias) {
     const lista = porClase.get(p.clase);
@@ -177,21 +186,18 @@ function ContextoActualBloque({ ctx }: { ctx: ContextoActual }) {
     <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2.5">
       <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5">
         <Factory className="w-3.5 h-3.5 text-clay-700" />
-        Contexto actual — qué hay alrededor
+        {t('Contexto actual — qué hay alrededor')}
       </p>
 
       {!ctx.consultado ? (
         <p className="text-[11px] text-ink-700/70 leading-relaxed">
-          No se pudo consultar el servicio de mapas en este momento. No es que no haya nada:
-          es que no se pudo preguntar. Volvé a intentar en un rato.
+          {t('No se pudo consultar el servicio de mapas en este momento. No es que no haya nada: es que no se pudo preguntar. Volvé a intentar en un rato.')}
         </p>
       ) : ctx.presencias.length === 0 ? (
         <p className="text-[11px] text-ink-700/70 leading-relaxed">
-          No hay actividad industrial, agroindustria ni infraestructura de paso <span className="font-medium">mapeada</span> en {ctx.radio_km} km
-          a la redonda, ni cultivos declarados en {RADIO_CULTIVO_KM} km. OpenStreetMap se releva a
-          mano y su cobertura es despareja: en buena parte del continente la minería chica y los
-          pozos todavía no están cargados, y casi ningún campo dice qué se siembra en él. Que no
-          aparezca no quiere decir que no exista.
+          {tr('No hay actividad industrial, agroindustria ni infraestructura de paso *mapeada* en {radio} km a la redonda, ni cultivos declarados en {radio_cultivo} km. OpenStreetMap se releva a mano y su cobertura es despareja: en buena parte del continente la minería chica y los pozos todavía no están cargados, y casi ningún campo dice qué se siembra en él. Que no aparezca no quiere decir que no exista.', {
+            radio: ctx.radio_km, radio_cultivo: RADIO_CULTIVO_KM,
+          }, (x) => <span className="font-medium">{x}</span>)}
         </p>
       ) : (
         <>
@@ -200,15 +206,15 @@ function ContextoActualBloque({ ctx }: { ctx: ContextoActual }) {
             return (
               <div key={clase} className="space-y-1">
                 <p className="text-[10px] uppercase tracking-wide text-ink-700/55 flex items-center gap-1">
-                  <Ico className="w-3 h-3" />{ROTULO_CLASE[clase]}
+                  <Ico className="w-3 h-3" />{t(ROTULO_CLASE[clase])}
                 </p>
                 {lista.map((p, i) => (
                   <div key={i} className="text-[11px] text-ink-700/85 flex gap-1.5 pl-4">
                     <span className="flex-1">
-                      {titulo(p)}
-                      {p.cantidad > 1 && <span className="text-ink-700/55"> · {cantidadTexto(p)}</span>}
+                      {oracion(titulo(p))}
+                      {p.cantidad > 1 && <span className="text-ink-700/55"> · {oracion(cantidadTexto(p))}</span>}
                     </span>
-                    <span className="shrink-0 font-mono text-ink-700/70">{ubicacionTexto(p)}</span>
+                    <span className="shrink-0 font-mono text-ink-700/70">{oracion(ubicacionTexto(p))}</span>
                   </div>
                 ))}
               </div>
@@ -216,20 +222,17 @@ function ContextoActualBloque({ ctx }: { ctx: ContextoActual }) {
           })}
           {ctx.truncado && (
             <p className="text-[10px] text-ink-700/60 leading-relaxed">
-              Hay más de los que entran en una consulta: las cantidades son un piso, no un total.
+              {t('Hay más de los que entran en una consulta: las cantidades son un piso, no un total.')}
             </p>
           )}
         </>
       )}
 
       <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
-        OpenStreetMap (ODbL), radio de {ctx.radio_km} km. La distancia es al borde del rasgo mapeado
-        y el rumbo, hacia su centro; en ductos y líneas, al punto más cercano de la traza. La
-        infraestructura —ductos, líneas y estaciones transformadoras— se busca en{' '}
-        {RADIO_INFRAESTRUCTURA_KM} km, porque no contamina sino que restringe, y una restricción
-        lejos no restringe. Los cultivos se buscan en {RADIO_CULTIVO_KM} km y sólo
-        aparecen los campos que declaran qué se siembra, que son pocos. Es un radio de vecindad, no
-        un modelo de deriva de agroquímicos. Se nombra la actividad, no a quien la realiza.
+        {t('OpenStreetMap (ODbL), radio de {radio} km. La distancia es al borde del rasgo mapeado y el rumbo, hacia su centro; en ductos y líneas, al punto más cercano de la traza. La infraestructura —ductos, líneas y estaciones transformadoras— se busca en {radio_infraestructura} km, porque no contamina sino que restringe, y una restricción lejos no restringe. Los cultivos se buscan en {radio_cultivo} km y sólo aparecen los campos que declaran qué se siembra, que son pocos. Es un radio de vecindad, no un modelo de deriva de agroquímicos. Se nombra la actividad, no a quien la realiza.', {
+          radio: ctx.radio_km, radio_infraestructura: RADIO_INFRAESTRUCTURA_KM,
+          radio_cultivo: RADIO_CULTIVO_KM,
+        })}
       </p>
     </div>
   );

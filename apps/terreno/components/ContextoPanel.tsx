@@ -53,6 +53,7 @@ import { fichaClimaFuturo } from '@/lib/climaFuturo';
 import { ATRIBUCION_RESOLVE } from '@/lib/ecorregiones';
 import { Cautela } from './Cautela';
 import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { MarcaCastellano } from '@/components/MarcaCastellano';
 import { useEcorregion } from '@/lib/useEcorregion';
 import { useSaberes } from '@/lib/useSaberes';
 import {
@@ -1737,30 +1738,6 @@ const ESTILO_VIGENCIA: Record<VigenciaPractica, string> = {
   en_retroceso: 'bg-clay-100 text-clay-900 border-clay-200',
   historica:    'bg-bone-100 text-ink-700/70 border-bone-300',
 };
-
-/**
- * El aviso de que lo que viene abajo sigue en castellano.
- *
- * Es la clase 3 del encabezado del archivo —contenido que escribimos
- * nosotros, que se va a traducir y que hoy no está— y la única que lleva
- * marca. En castellano no hay nada que avisar, así que no devuelve nada: por
- * eso pregunta el idioma en vez de recibirlo. Es el caso legítimo de
- * `useLocale()` que su propio docblock describe —hablar *de* un texto que no
- * se tradujo— y no el habitual, que es una oración que debería haber sido una
- * clave del catálogo.
- */
-function MarcaCastellano() {
-  const t = useTextos();
-  if (useLocale() === DEFAULT_LOCALE) return null;
-  return (
-    <span
-      className="ml-1 align-middle text-[8px] font-semibold tracking-wide px-1 py-px rounded border border-bone-300 bg-bone-100 text-ink-700/55"
-      title={t('Este contenido todavía está en castellano: la traducción de las fichas del territorio está en curso.')}
-    >
-      ES
-    </span>
-  );
-}
 
 function Seccion({ icon, titulo, enCastellano, children }: { icon: React.ReactNode; titulo: string; enCastellano?: boolean; children: React.ReactNode }) {
   return (

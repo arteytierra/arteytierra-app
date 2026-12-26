@@ -1,6 +1,7 @@
 import { SITE_ORIGIN } from '@/lib/http';
 import { requierePlan } from '@/lib/auth/apiGuard';
 import { ecorregionDelPuntoServidor } from '@/lib/ecorregionServidor';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Ecorregión del predio — RESOLVE Ecoregions 2017 vía FeatureServer público.
@@ -41,11 +42,11 @@ export async function POST(req: Request) {
   if (bloqueo) return bloqueo;
 
   let body: Body;
-  try { body = await req.json() as Body; } catch { return err('JSON inválido', 400); }
+  try { body = await req.json() as Body; } catch { return err(t => t('JSON inválido.'), 400); }
 
   const lat = Number(body.lat), lng = Number(body.lng);
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return err('Faltan lat/lng.', 400);
-  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return err('Coordenadas fuera de rango.', 400);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return err(t => t('Faltan lat/lng.'), 400);
+  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return err(t => t('Coordenadas fuera de rango.'), 400);
 
   const r = await ecorregionDelPuntoServidor(lat, lng);
   if (r.ok) return new Response(JSON.stringify(r.eco), { status: 200, headers: HDRS });
@@ -54,9 +55,9 @@ export async function POST(req: Request) {
   const status = r.motivo === 'no_encontrada' ? 404
     : r.motivo === 'servicio_caido' ? 503
     : 502;
-  return err(r.detalle, status);
+  return err((_, aviso) => aviso(r.detalle), status);
 }
 
-function err(msg: string, status: number) {
-  return new Response(JSON.stringify({ error: msg }), { status, headers: HDRS });
+async function err(decir: Decir, status: number) {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }

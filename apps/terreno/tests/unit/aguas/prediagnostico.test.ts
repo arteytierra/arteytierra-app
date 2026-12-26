@@ -14,13 +14,18 @@
  * milímetro sobre un metro cuadrado es un litro.
  */
 import { describe, it, expect } from 'vitest';
+import { oracion, type Aviso } from '@/lib/aviso';
 import {
-  cosechaDeAgua, prediagnosticoDelPunto, temporadasDeLluvia, volumenCosechaM3,
+  cerrarPrediagnostico, cosechaDeAgua, prediagnosticoDelPunto, temporadasDeLluvia, volumenCosechaM3,
   COBERTURA_SUPUESTA, M2_POR_HA, SUPERFICIE_MAX_HA, SUPERFICIE_MIN_HA,
 } from '@/lib/prediagnostico';
 import { coefEscorrentiaAnual } from '@/lib/cuenca';
 import { AWC_POR_DEFECTO_MM } from '@/lib/balanceHidrico';
 import { MESES, type MesDato } from '@/lib/clima';
+import { oracionEn, textos } from '@/lib/textos';
+
+/** Lo que se lee en pantalla, con el espacio duro de las unidades como uno común. */
+const leido = (a: Aviso) => oracion(a).replace(/\u00a0/g, ' ');
 
 /** Doce meses con la lluvia y la ETP que se le pidan. Lo demás no se usa. */
 function mesesDe(precip: number[], etp: number[]): MesDato[] {
@@ -65,11 +70,11 @@ describe('la cosecha de agua', () => {
 
   it('el aviso dice el factor entre los dos extremos', () => {
     // 0,28 / 0,08 = 3,5. Si la tabla de `cuenca.ts` cambia, cambia el aviso.
-    expect(cosechaDeAgua(800, 10).aviso).toContain('3.5');
+    expect(leido(cosechaDeAgua(800, 10).aviso)).toContain('3,5');
   });
 
   it('el aviso nombra el vertisol, que es donde la tabla se sabe alta', () => {
-    const aviso = cosechaDeAgua(800, 10).aviso;
+    const aviso = leido(cosechaDeAgua(800, 10).aviso);
     expect(aviso).toContain('vertisol');
     expect(aviso).toContain('análisis de suelo');
   });
@@ -132,7 +137,7 @@ describe('el prediagnóstico del punto', () => {
   it('declara la capacidad de agua útil que supuso', () => {
     const r = prediagnosticoDelPunto(-31.4, -64.2, 10, mesesDe(plano(50), plano(60)));
     expect(r!.balance.awc_mm).toBe(AWC_POR_DEFECTO_MM);
-    expect(r!.avisos.join(' ')).toContain(String(AWC_POR_DEFECTO_MM));
+    expect(r!.avisos.map(leido).join(' ')).toContain(String(AWC_POR_DEFECTO_MM));
   });
 
   it('encuentra el mes más seco y el más húmedo por su nombre', () => {
@@ -157,7 +162,7 @@ describe('el prediagnóstico del punto', () => {
 
   it('avisa que la grilla es gruesa y que esto no es el análisis del predio', () => {
     const avisos = prediagnosticoDelPunto(-31.4, -64.2, 10, mesesDe(plano(50), plano(60)))!
-      .avisos.join(' ');
+      .avisos.map(leido).join(' ');
     expect(avisos).toContain('50 km');
     expect(avisos).toContain('cuenca');
   });
@@ -197,5 +202,45 @@ describe('el prediagnóstico del punto', () => {
     expect(r!.lng).toBe(-64.2);
     expect(r!.superficie_ha).toBe(7.5);
     expect(r!.cosecha.superficie_ha).toBe(7.5);
+  });
+});
+
+/**
+ * La respuesta sale en un solo idioma, de punta a punta.
+ *
+ * La leen dos páginas, y la de arteytierra.org no tiene el catálogo: lo que la
+ * ruta mande a medio traducir se imprime a medio traducir.
+ */
+describe('el prediagnóstico escrito en un idioma', () => {
+  const precip = [180, 160, 120, 60, 20, 10, 5, 10, 25, 70, 110, 150];
+  const motor = prediagnosticoDelPunto(-31.4, -64.2, 10, mesesDe(precip, plano(90)))!;
+  const en = (locale: 'es' | 'pt') => {
+    const t = textos(locale);
+    return cerrarPrediagnostico(motor, t, a => oracionEn(t, a, { locale }));
+  };
+
+  it('en portugués no queda una oración sin cerrar ni en castellano', () => {
+    const pt = en('pt');
+    const es = en('es');
+    const textosDe = (p: typeof pt) => [
+      ...p.avisos, p.cosecha.aviso, p.mes_mas_seco, p.mes_mas_humedo, p.aridez.clase,
+      ...p.temporadas.flatMap(x => [x.nombre, x.meses]),
+      ...p.fuentes.map(f => f.label),
+    ];
+    for (const x of textosDe(pt)) expect(x).not.toMatch(/[{}]/);
+    // Las oraciones largas son las que delatan: si una falta en el catálogo
+    // sale igual que en castellano y no hay error que lo diga.
+    const iguales = textosDe(pt).filter((x, i) => x === textosDe(es)[i] && x.split(' ').length > 6);
+    // La cita de Thornthwaite y Mather es la única: una cita no se traduce.
+    expect(iguales.every(x => /Thornthwaite/.test(x)), iguales.join('\n')).toBe(true);
+  });
+
+  it('LOS NÚMEROS SON LOS MISMOS EN LOS DOS', () => {
+    const numeros = (p: ReturnType<typeof en>) => ({
+      lluvia: p.lluvia_anual_mm, balance: p.balance, aridez: p.aridez.valor,
+      cosecha: { ...p.cosecha, aviso: null },
+      temporadas: p.temporadas.map(x => x.precip_mm),
+    });
+    expect(numeros(en('pt'))).toEqual(numeros(en('es')));
   });
 });

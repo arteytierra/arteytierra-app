@@ -1,5 +1,6 @@
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { ipDe, limitar } from '@/lib/rateLimit';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Búsqueda de localidad/dirección (forward geocoding) vía Nominatim (OSM).
@@ -56,13 +57,13 @@ export async function GET(req: Request) {
   // tenía ningún límite: alguien tecleando rápido, o un script, le pegaba de
   // corrido con nuestro User-Agent.
   if (!limitar(`geocode:${ipDe(req)}`, 30, 60_000))
-    return err('Demasiadas búsquedas seguidas. Esperá unos segundos.', 429);
+    return err(t => t('Demasiadas búsquedas seguidas. Esperá unos segundos.'), 429);
 
   try {
     const u = 'https://nominatim.openstreetmap.org/search'
       + `?q=${encodeURIComponent(q)}&format=jsonv2&addressdetails=1&limit=6&accept-language=es`;
     const r = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15_000) });
-    if (!r.ok) return err('Servicio de búsqueda no disponible.', 503);
+    if (!r.ok) return err(t => t('Servicio de búsqueda no disponible.'), 503);
 
     const arr = await r.json() as Array<{
       display_name: string; lat: string; lon: string;
@@ -88,10 +89,10 @@ export async function GET(req: Request) {
     await cacheSet(dbKey, { raw: payload }, CACHE_TTL);
     return new Response(payload, { status: 200, headers: HDRS });
   } catch {
-    return err('No se pudo buscar la localidad.', 503);
+    return err(t => t('No se pudo buscar la localidad.'), 503);
   }
 }
 
-function err(msg: string, status: number) {
-  return new Response(JSON.stringify({ error: msg, resultados: [] }), { status, headers: HDRS });
+async function err(decir: Decir, status: number) {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir), resultados: [] }), { status, headers: HDRS });
 }

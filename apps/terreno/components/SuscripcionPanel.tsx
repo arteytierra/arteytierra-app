@@ -12,7 +12,8 @@ import {
 import { darDeBajaSuscripcion } from '@/lib/suscribir';
 import type { SuscripcionActual } from '@/lib/auth/plan';
 import { estadoEfectivo, rotuloEstado, type EstadoEfectivo } from '@/lib/suscripcionEstado';
-import { textos } from '@/lib/textos';
+import { avisoDeFalla } from '@/lib/falla';
+import { textos, traducirAviso } from '@/lib/textos';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 
 /**
@@ -22,10 +23,10 @@ import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
  * base: por eso hay una confirmación antes, y el resultado dice si se cobró algo.
  */
 
-function fecha(iso: string | null): string {
+function escribirFecha(iso: string | null, locale: Locale): string {
   if (!iso) return '—';
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '—' : formatearFechaLarga(d);
+  return Number.isNaN(d.getTime()) ? '—' : formatearFechaLarga(d, locale);
 }
 
 const PROVEEDOR: Record<string, string> = {
@@ -36,6 +37,7 @@ const PROVEEDOR: Record<string, string> = {
 
 export default function SuscripcionPanel({ suscripcion, locale = DEFAULT_LOCALE }: { suscripcion: SuscripcionActual; locale?: Locale }) {
   const t = textos(locale);
+  const fecha = (iso: string | null) => escribirFecha(iso, locale);
   // El estado que se muestra es el efectivo, no el crudo de la fila: una
   // suscripción `activa` con la vigencia pasada ya no da acceso, y decía "Activa".
   const [estado, setEstado] = useState<EstadoEfectivo>(() => estadoEfectivo(suscripcion));
@@ -78,7 +80,7 @@ export default function SuscripcionPanel({ suscripcion, locale = DEFAULT_LOCALE 
             : t('Listo. La suscripción quedó dada de baja.'),
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('No pudimos dar de baja la suscripción.'));
+      setError(traducirAviso(t, avisoDeFalla(e, 'No pudimos dar de baja la suscripción.')));
     } finally {
       setEnviando(false);
     }

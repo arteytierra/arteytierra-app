@@ -1,4 +1,5 @@
 import 'server-only';
+import { decirEnLaRuta } from '@/lib/idiomaRuta';
 
 /**
  * Rate limit best-effort en memoria del proceso.
@@ -41,9 +42,9 @@ export function ipDe(req: Request): string {
 }
 
 /** Respuesta 429 estándar para cuando se supera el límite. */
-export function demasiadasSolicitudes(): Response {
+export async function demasiadasSolicitudes(): Promise<Response> {
   return new Response(
-    JSON.stringify({ error: 'Demasiadas solicitudes. Probá de nuevo en un momento.' }),
+    JSON.stringify({ error: await decirEnLaRuta(t => t('Demasiadas solicitudes. Probá de nuevo en un momento.')) }),
     { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': '60' } },
   );
 }

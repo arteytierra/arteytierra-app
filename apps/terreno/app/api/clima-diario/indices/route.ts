@@ -51,6 +51,7 @@ import {
   ventanasDeCadaAnio,
 } from '@/lib/forrajeAnios';
 import { humedadDeLaSerie, ADVERTENCIAS_AGUA_DEL_PERFIL } from '@/lib/aguaDelPerfil';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 const HDRS = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': SITE_ORIGIN };
 
@@ -72,8 +73,8 @@ export const maxDuration = 60;
 
 const ES_MD = /^\d{2}-\d{2}$/;
 
-function error(msg: string, status: number): Response {
-  return new Response(JSON.stringify({ error: msg }), { status, headers: HDRS });
+async function error(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }
 
 export async function GET(req: Request) {
@@ -83,25 +84,25 @@ export async function GET(req: Request) {
   const p = new URL(req.url).searchParams;
   const lat = p.get('lat');
   const lng = p.get('lng');
-  if (!lat || !lng) return error('Faltan lat/lng.', 400);
+  if (!lat || !lng) return error(t => t('Faltan lat/lng.'), 400);
 
   const arranque = p.get('arranque');
   if (!arranque || !ES_MD.test(arranque)) {
-    return error('Falta arranque, el día de rebrote en formato MM-DD.', 400);
+    return error(t => t('Falta arranque, el día de rebrote en formato MM-DD.'), 400);
   }
   if (arranque === '02-29') {
-    return error('El 29 de febrero no existe en tres de cada cuatro años: elegí otro día de arranque.', 400);
+    return error(t => t('El 29 de febrero no existe en tres de cada cuatro años: elegí otro día de arranque.'), 400);
   }
 
   const dias = Number(p.get('dias'));
   if (!Number.isInteger(dias) || dias < 1 || dias > 365) {
-    return error('Falta dias, el largo de la temporada, entre 1 y 365.', 400);
+    return error(t => t('Falta dias, el largo de la temporada, entre 1 y 365.'), 400);
   }
 
   // El agua útil de las tres capas de 30 cm, en mm, de arriba hacia abajo.
   const awCrudo = (p.get('aw') ?? '').split(',').map(x => Number(x.trim()));
   if (awCrudo.length !== 3 || awCrudo.some(v => !Number.isFinite(v) || v <= 0)) {
-    return error('Falta aw: el agua útil de las tres capas de 30 cm en mm, separadas por coma.', 400);
+    return error(t => t('Falta aw: el agua útil de las tres capas de 30 cm en mm, separadas por coma.'), 400);
   }
 
   const numeroOpcional = (nombre: string): number | undefined => {
@@ -124,15 +125,14 @@ export async function GET(req: Request) {
    */
   const cn = numeroOpcional('cn');
   if (cn !== undefined && (cn <= 0 || cn >= 100)) {
-    return error('cn tiene que estar entre 0 y 100 sin incluirlos: en 0 la retención es '
-      + 'infinita y en 100 escurre toda la lluvia.', 400);
+    return error(t => t('cn tiene que estar entre 0 y 100 sin incluirlos: en 0 la retención es infinita y en 100 escurre toda la lluvia.'), 400);
   }
 
   // Mismo redondeo que las rutas hermanas: ~1 km, estable para la clave de caché.
   const latR = parseFloat(lat).toFixed(2);
   const lngR = parseFloat(lng).toFixed(2);
   if (!Number.isFinite(parseFloat(latR)) || !Number.isFinite(parseFloat(lngR))) {
-    return error('lat/lng no son números.', 400);
+    return error(t => t('lat/lng no son números.'), 400);
   }
 
   // Todo lo que cambia el resultado entra en la clave. Si falta un parámetro acá,
@@ -153,9 +153,9 @@ export async function GET(req: Request) {
   try {
     res = await fetch(url, { signal: AbortSignal.timeout(45_000) });
   } catch {
-    return error('Open-Meteo no disponible, reintentá en unos segundos.', 503);
+    return error(t => t('Open-Meteo no disponible, reintentá en unos segundos.'), 503);
   }
-  if (!res.ok) return error(`Open-Meteo respondió con error ${res.status}.`, res.status);
+  if (!res.ok) return error(t => t('Open-Meteo respondió con error {codigo}.', { codigo: res.status }), res.status);
 
   let raw: {
     elevation?: number;
@@ -175,11 +175,11 @@ export async function GET(req: Request) {
   try {
     raw = await res.json();
   } catch {
-    return error('Respuesta inválida de Open-Meteo.', 502);
+    return error(t => t('Respuesta inválida de Open-Meteo.'), 502);
   }
 
   const d = raw.daily;
-  if (!d?.time?.length) return error('Open-Meteo no devolvió serie para este punto.', 502);
+  if (!d?.time?.length) return error(t => t('Open-Meteo no devolvió serie para este punto.'), 502);
 
   const precip = d.precipitation_sum ?? [];
   const et0 = d.et0_fao_evapotranspiration ?? [];
@@ -222,15 +222,13 @@ export async function GET(req: Request) {
   if (nulos > 0) {
     // Sin rellenar y sin seguir: un hueco del reanálisis no es un día sin lluvia,
     // y la cadena es continua, así que un hueco en 1974 contamina 1975.
-    return error(
-      `La serie de este punto trae ${nulos} días incompletos y la cadena es continua, `
-      + 'así que un hueco se arrastra a las temporadas siguientes. No se puede calcular el índice acá.',
-      502,
-    );
+    return error(t => t('La serie de este punto trae {dias} días incompletos y la cadena es continua, así que un hueco se arrastra a las temporadas siguientes. No se puede calcular el índice acá.', {
+      dias: nulos,
+    }), 502);
   }
 
   const ventanas = ventanasDeCadaAnio(PRIMER_ANIO, ULTIMO_ANIO, arranque, dias);
-  if (ventanas === null) return error('La ventana de temporada pedida no es válida.', 400);
+  if (ventanas === null) return error(t => t('La ventana de temporada pedida no es válida.'), 400);
 
   /**
    * La `Eo` del modelo, calculada con las normales del mes más cálido de esta
@@ -260,7 +258,7 @@ export async function GET(req: Request) {
     },
   });
   if (r === null) {
-    return error('El balance no corrió con estas entradas: revisá el agua útil y la ventana.', 400);
+    return error(t => t('El balance no corrió con estas entradas: revisá el agua útil y la ventana.'), 400);
   }
 
   const payload = JSON.stringify({

@@ -53,12 +53,9 @@ const RIEL = readFileSync(
  * Son dos clases de cosa y ninguna es un olvido. El nombre de cada modelo
  * oficial de elevación es el nombre del producto del instituto que lo publica
  * —por el §4.2 del plan de idiomas eso se escribe como se publicó—, y la
- * dirección donde se baja es una dirección. `'clima'` es la tercera: se
- * escribe igual en los dos idiomas y una entrada idéntica a su clave manda
- * bytes al navegador para no decir nada.
+ * dirección donde se baja es una dirección.
  */
 const SIN_ENTRADA = new Map<string, string>([
-  ['clima', 'se escribe igual en portugués'],
   ['IGN — MDE-Ar, 5 m', 'nombre del producto del instituto'],
   ['INPE — TOPODATA, 30 m', 'nombre del producto del instituto'],
   ['INEGI — Continuo de Elevaciones Mexicano, 15 m', 'nombre del producto'],

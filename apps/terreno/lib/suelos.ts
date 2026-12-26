@@ -17,6 +17,7 @@
  *
  * Todo esto es orientativo y no reemplaza un análisis de laboratorio.
  */
+import { Falla } from './falla';
 import { fuentesNacionalesSuelo, pasoSueloTexto, PASO_SUELO_M } from './sueloFuentes';
 import { detectarSueloOrganico, type SueloOrganico } from './sueloOrganico';
 import { detectarSueloExpansivo, type SueloExpansivo } from './sueloExpansivo';
@@ -241,6 +242,11 @@ async function sinOrganico(lat: number, lng: number): Promise<SueloCrudo> {
   return desdeSoilGrids(lat, lng);
 }
 
+/** Por qué no hay suelo, cuando la ruta no llegó a explicarlo. */
+export const FALLAS_SUELO = {
+  codigo: 'El servicio de suelo no respondió ({codigo}). Probá de nuevo en un minuto.',
+} as const;
+
 async function desdeSoilGrids(lat: number, lng: number): Promise<SueloCrudo> {
   const url = `/api/suelo?lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}`;
 
@@ -256,7 +262,7 @@ async function desdeSoilGrids(lat: number, lng: number): Promise<SueloCrudo> {
     // en pantalla no le sirve a nadie.
     const json = await res.json().catch(() => null) as (SoilGridsResponse & { error?: string }) | null;
     if (json?.error) throw new Error(json.error);
-    if (!res.ok || !json) throw new Error(`El servicio de suelo no respondió (${res.status}). Probá de nuevo en un minuto.`);
+    if (!res.ok || !json) throw new Falla({ clave: FALLAS_SUELO.codigo, datos: { codigo: res.status } });
 
     const layers = json.properties.layers;
 

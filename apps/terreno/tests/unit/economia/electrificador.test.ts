@@ -16,6 +16,7 @@
  *      alambre y, con carga pesada —1 milla por joule—, 25 joules.
  */
 import { describe, it, expect } from 'vitest';
+import { oracion, type Aviso } from '@/lib/aviso';
 import {
   joulesNecesarios, puestaATierra, diagnosticoConductor, dimensionarElectrificador,
   alambre, voltajePunta, bandaVegetacion,
@@ -23,6 +24,9 @@ import {
   MILLA_M, VARILLAS_MINIMO, VARILLA_LARGO_M, VARILLA_M_POR_JOULE,
   SALIDA_MIN_BAJO_CARGA_V, SALIDA_MIN_PICO_V, AISLADOR_MIN_V, TIERRA_TOLERANCIA_V,
 } from '@/lib/electrificador';
+
+/** Lo que se lee en pantalla, con el espacio duro de las unidades como uno común. */
+const leido = (a: Aviso) => oracion(a).replace(/\u00a0/g, ' ');
 
 describe('la tabla de resistencias, contra la frase de control de la fuente', () => {
   it('el calibre 16 es 2,4-2,5 veces más resistente que el 12,5, como dice el texto', () => {
@@ -146,13 +150,13 @@ describe('puestaATierra: la parte que nadie calcula', () => {
 
   it('trae el ensayo publicado, que es la única verificación que existe', () => {
     const t = puestaATierra(10);
-    expect(t.ensayo).toContain('2.000 V');
-    expect(t.ensayo).toContain(String(TIERRA_TOLERANCIA_V));
+    expect(leido(t.ensayo)).toContain('2.000 V');
+    expect(leido(t.ensayo)).toContain(String(TIERRA_TOLERANCIA_V));
     expect(TIERRA_TOLERANCIA_V).toBe(300);
   });
 
   it('avisa de la electrólisis, que es lo que come las conexiones', () => {
-    expect(puestaATierra(2).advertencias.join(' ')).toContain('electrólisis');
+    expect(puestaATierra(2).advertencias.map(leido).join(' ')).toContain('electrólisis');
   });
 });
 
@@ -167,7 +171,7 @@ describe('diagnosticoConductor', () => {
     const sueltos = diagnosticoConductor({ largo_cerco_m: 2000, hilos: 4, alambre_id: 'cal12_5', unidos: false });
     const unidos  = diagnosticoConductor({ largo_cerco_m: 2000, hilos: 4, alambre_id: 'cal12_5', unidos: true });
     expect(sueltos.resistencia_ohm).toBeCloseTo(unidos.resistencia_ohm * 4, 6);
-    expect(sueltos.advertencias.join(' ')).toContain('no están unidos');
+    expect(sueltos.advertencias.map(leido).join(' ')).toContain('no están unidos');
   });
 
   it('el alambre total es hilos por recorrido, que es lo que ve la fuga', () => {
@@ -177,7 +181,7 @@ describe('diagnosticoConductor', () => {
 
   it('avisa del polihilo en una tirada larga, con la frase de la fuente', () => {
     const d = diagnosticoConductor({ largo_cerco_m: 4000, hilos: 1, alambre_id: 'poly6' });
-    expect(d.advertencias.join(' ')).toContain('tiradas largas');
+    expect(d.advertencias.map(leido).join(' ')).toContain('tiradas largas');
     expect(d.veces_referencia).toBeGreaterThan(100);
   });
 
@@ -231,18 +235,18 @@ describe('dimensionarElectrificador, los tres criterios juntos', () => {
 
   it('dice explícitamente que los joules se estiman y los volts se miden', () => {
     const r = dimensionarElectrificador(caso);
-    expect(r.a_medir).toContain('estimación');
-    expect(r.a_medir).toContain('se mide');
-    expect(r.a_medir).toContain('1.600');
+    expect(leido(r.a_medir)).toContain('estimación');
+    expect(leido(r.a_medir)).toContain('se mide');
+    expect(leido(r.a_medir)).toContain('1.600');
   });
 
   it('con muchos hilos y vegetación pesada menciona la maniobra de desconectar los de abajo', () => {
     const r = dimensionarElectrificador({ ...caso, hilos: 4, vegetacion: 'pesada' });
-    expect(r.avisos.join(' ')).toContain('desconectan los hilos de abajo');
+    expect(r.avisos.map(leido).join(' ')).toContain('desconectan los hilos de abajo');
   });
 
   it('en un alambrado corto avisa que lo que decide es la tierra y no el equipo', () => {
     const r = dimensionarElectrificador({ ...caso, largo_cerco_m: 800, hilos: 1, vegetacion: 'limpio' });
-    expect(r.avisos.join(' ')).toContain('la puesta a tierra');
+    expect(r.avisos.map(leido).join(' ')).toContain('la puesta a tierra');
   });
 });

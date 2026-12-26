@@ -5,7 +5,9 @@ import {
   doyDelSolsticio,
   generarVerticesSector,
   rumboDeAzimut,
+  type SectorAuto,
 } from '@/lib/sectores';
+import { oracion } from '@/lib/aviso';
 import type { DatosClima } from '@/lib/clima';
 
 /*
@@ -163,6 +165,9 @@ describe('la geometría del arco se barre por el lado correcto', () => {
   });
 });
 
+/** La nota como se lee en castellano. */
+const leer = (s: SectorAuto | undefined) => (s?.notas ?? []).map((a) => oracion(a)).join(' ');
+
 describe('los sectores automáticos', () => {
   it('se generan los dos de sol en cualquier hemisferio', () => {
     for (const sitio of [CORDOBA, AMSTERDAM, QUITO]) {
@@ -177,10 +182,10 @@ describe('los sectores automáticos', () => {
       .find((s) => s.tipo === 'sol_verano');
     const norte = calcularSectoresAuto(AMSTERDAM.lat, null, null)
       .find((s) => s.tipo === 'sol_verano');
-    expect(sur?.notas).toContain('por el norte');
-    expect(norte?.notas).toContain('por el sur');
+    expect(leer(sur)).toContain('por el norte');
+    expect(leer(norte)).toContain('por el sur');
     // El recorrido que decía antes para el sur.
-    expect(sur?.notas).not.toContain('sale por el NE');
+    expect(leer(sur)).not.toContain('sale por el NE');
   });
 
   it('el viento frío sale de los meses fríos y no de la latitud', () => {
@@ -190,19 +195,19 @@ describe('los sectores automáticos', () => {
       .find((s) => s.tipo === 'viento_frio');
     const norte = calcularSectoresAuto(AMSTERDAM.lat, clima(0, 225), null)
       .find((s) => s.tipo === 'viento_frio');
-    expect(sur?.notas).toContain('del SO (225°)');
-    expect(norte?.notas).toContain('del SO (225°)');
+    expect(leer(sur)).toContain('del SO (225°)');
+    expect(leer(norte)).toContain('del SO (225°)');
     // Lo que decía antes, cada uno con su polo.
-    expect(sur?.notas).not.toContain('Protegerse del S ');
-    expect(norte?.notas).not.toContain('Protegerse del N ');
+    expect(leer(sur)).not.toContain('Protegerse del S ');
+    expect(leer(norte)).not.toContain('Protegerse del N ');
   });
 
   it('el trimestre frío manda sobre el promedio del año', () => {
     // Nueve meses del E y tres del SO, que son los fríos. El predominante del
     // año es el E; la cortina se orienta contra el SO.
     const sectores = calcularSectoresAuto(CORDOBA.lat, clima(6, 225, 90), null);
-    expect(sectores.find((s) => s.tipo === 'viento_ppal')?.nombre).toBe('Viento E');
-    expect(sectores.find((s) => s.tipo === 'viento_frio')?.nombre).toContain('(SO)');
+    expect(oracion(sectores.find((s) => s.tipo === 'viento_ppal')!.nombre)).toBe('Viento E');
+    expect(oracion(sectores.find((s) => s.tipo === 'viento_frio')!.nombre)).toContain('(SO)');
   });
 
   it('la cuña del viento frío apunta al rumbo medido', () => {

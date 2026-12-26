@@ -8,9 +8,6 @@
  * manejo entregan una tasa por año mientras duren, y las enmiendas una
  * cantidad por aplicación que no se repite sola. La distinción está explicada
  * en `lib/carbono.ts`; mezclarlas era lo que inflaba la proyección.
- *
- * Esta pantalla es del dueño y está en castellano; la deuda de idioma está
- * declarada en `lib/carbono.ts` por el lado de los nombres de las prácticas.
  */
 import { formatearHasta } from '@arteytierra/i18n/numeros';
 import { useMemo, useEffect } from 'react';
@@ -19,6 +16,7 @@ import { Wind, Info } from 'lucide-react';
 import { calcularCarbono, PRACTICAS, type CarbonoResumen } from '@/lib/carbono';
 import type { DatosSuelo } from '@/lib/suelos';
 import type { DatosCobertura } from '@/lib/cobertura';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   areaHa: number;
@@ -28,6 +26,8 @@ interface Props {
 }
 
 export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: Props) {
+  const t = useTextos();
+  const tr = useTextosRicos();
   const [activas, setActivas] = useState<string[]>(['pastoreo', 'cobertura']);
 
   const resumen = useMemo(() => {
@@ -47,44 +47,44 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
   const fmt = (v: number) => formatearHasta(v, 1);
 
   if (areaHa <= 0) {
-    return <p className="text-sm text-ink-700/50">Dibujá el predio (3+ mojones) para estimar el carbono.</p>;
+    return <p className="text-sm text-ink-700/50">{t('Dibujá el predio (3+ mojones) para estimar el carbono.')}</p>;
   }
 
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
         <Wind className="w-4 h-4 text-moss-700" />
-        <h3 className="text-sm font-semibold text-ink-950">Carbono del predio</h3>
+        <h3 className="text-sm font-semibold text-ink-950">{t('Carbono del predio')}</h3>
       </div>
 
       {/* Stock actual del suelo */}
       <div className="rounded-lg border border-bone-200 bg-white p-3">
-        <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">Stock actual en el suelo (0–30 cm)</p>
+        <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">{t('Stock actual en el suelo (0–30 cm)')}</p>
         {resumen?.stock_suelo_tCO2e != null ? (
           <div className="flex items-end justify-between">
             <p className="text-2xl font-semibold text-moss-900">{fmt(resumen.stock_suelo_tCO2e)} <span className="text-sm font-normal text-ink-700/60">t CO₂e</span></p>
             <p className="text-xs text-ink-700/60">{fmt(resumen.stock_suelo_tCO2e_ha ?? 0)} t CO₂e/ha</p>
           </div>
         ) : (
-          <p className="text-xs text-ink-700/50">Cargá el análisis de <span className="font-medium">Suelo</span> para estimar el stock (usa carbono orgánico y densidad aparente).</p>
+          <p className="text-xs text-ink-700/50">{tr('Cargá el análisis de *Suelo* para estimar el stock (usa carbono orgánico y densidad aparente).', undefined, (x) => <span className="font-medium">{x}</span>)}</p>
         )}
       </div>
 
       {/* Prácticas regenerativas */}
       <div>
-        <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1.5">Prácticas a implementar</p>
+        <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1.5">{t('Prácticas a implementar')}</p>
         <div className="space-y-1">
           {PRACTICAS.map(p => (
             <label key={p.id} className="flex items-start gap-2 text-sm text-ink-800 cursor-pointer">
               <input type="checkbox" checked={activas.includes(p.id)} onChange={() => toggle(p.id)} className="accent-moss-700 mt-1" />
               <span className="flex-1">
-                {p.nombre}
-                <span className="block text-[10px] text-ink-700/50 leading-snug">{p.fuente}</span>
+                {t(p.nombre)}
+                <span className="block text-[10px] text-ink-700/50 leading-snug">{t(p.fuente)}</span>
               </span>
               <span className="text-[11px] font-mono text-ink-700/50 shrink-0 text-right">
                 {fmt(p.valor_tC_ha)}
                 <span className="block text-[9px] font-sans">
-                  {p.forma === 'pulso' ? 'tC/ha por aplicación' : 'tC/ha·a'}
+                  {p.forma === 'pulso' ? t('tC/ha por aplicación') : 'tC/ha·a'}
                 </span>
               </span>
             </label>
@@ -94,51 +94,54 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
 
       {/* Captura potencial */}
       <div className="rounded-lg border border-moss-200 bg-moss-50 p-3 space-y-2">
-        <p className="text-[10px] uppercase tracking-wide text-moss-900/70">Potencial de captura</p>
+        <p className="text-[10px] uppercase tracking-wide text-moss-900/70">{t('Potencial de captura')}</p>
         <div className="grid grid-cols-2 gap-3">
           <div>
             <p className="text-xl font-semibold text-moss-900">{fmt(resumen?.captura_anual_tCO2e ?? 0)}</p>
-            <p className="text-[10px] text-ink-700/60">t CO₂e / año</p>
+            <p className="text-[10px] text-ink-700/60">{t('t CO₂e / año')}</p>
           </div>
           <div>
             <p className="text-xl font-semibold text-moss-900">{fmt(resumen?.captura_10anios_tCO2e ?? 0)}</p>
-            <p className="text-[10px] text-ink-700/60">t CO₂e en 10 años</p>
+            <p className="text-[10px] text-ink-700/60">{t('t CO₂e en 10 años')}</p>
           </div>
         </div>
         {resumen != null && (resumen.pulso_unico_tCO2e ?? 0) > 0 && (
           <p className="text-[11px] text-ink-700/70">
-            Más <span className="font-medium">{fmt(resumen.pulso_unico_tCO2e ?? 0)} t CO₂e</span> por
-            cada aplicación de enmienda, que no se repite sola: ya está contada una vez en los diez años.
+            {tr('Más *{pulso_unico} t CO₂e* por cada aplicación de enmienda, que no se repite sola: ya está contada una vez en los diez años.', {
+              pulso_unico: fmt(resumen.pulso_unico_tCO2e ?? 0),
+            }, (x) => <span className="font-medium">{x}</span>)}
           </p>
         )}
         {resumen && resumen.captura_anual_tCO2e > 0 && (
-          <p className="text-[11px] text-ink-700/70">≈ compensar {fmt(resumen.autos_equiv_anio)} autos por año.</p>
+          <p className="text-[11px] text-ink-700/70">{t('≈ compensar {autos} autos por año.', {
+            autos: fmt(resumen.autos_equiv_anio),
+          })}</p>
         )}
         {resumen?.cota_superior && (
           <p className="text-[11px] text-ink-700/70">
-            Con tres o más prácticas de manejo a la vez, este total es un <span className="font-medium">techo y no una
-            expectativa</span>: la literatura muestra sinergia entre pares de prácticas, pero nadie publicó el apilado
-            de todas, y sumar las tasas da por encima de lo observado.
+            {tr('Con tres o más prácticas de manejo a la vez, este total es un *techo y no una expectativa*: la literatura muestra sinergia entre pares de prácticas, pero nadie publicó el apilado de todas, y sumar las tasas da por encima de lo observado.', undefined, (x) => <span className="font-medium">{x}</span>)}
           </p>
         )}
         {resumen != null && (resumen.sin_captura?.length ?? 0) > 0 && (
           <p className="text-[11px] text-ink-700/70">
-            No suma carbono al perfil: <span className="font-medium">{(resumen.sin_captura ?? []).join(', ')}</span>.
-            Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de
-            agregarlo. Vale por la erosión, la infiltración y la estructura, no por el carbono.
+            {tr('No suma carbono al perfil: *{sin_captura}*. Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de agregarlo. Vale por la erosión, la infiltración y la estructura, no por el carbono.', {
+              sin_captura: (resumen.sin_captura ?? []).map(n => t(n)).join(', '),
+            }, (x) => <span className="font-medium">{x}</span>)}
           </p>
         )}
       </div>
 
       {datosCobertura && (
         <p className="text-[11px] text-ink-700/60">
-          Cobertura arbolada actual: <span className="font-medium">{Math.round(datosCobertura.arbolado_pct)} %</span> del predio (contexto para agroforestería).
+          {tr('Cobertura arbolada actual: *{arbolado} %* del predio (contexto para agroforestería).', {
+            arbolado: Math.round(datosCobertura.arbolado_pct),
+          }, (x) => <span className="font-medium">{x}</span>)}
         </p>
       )}
 
       <p className="text-[10px] text-ink-700/50 flex gap-1.5 leading-relaxed">
         <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-        Estimación orientativa. Cada tasa viaja con su fuente y su rango publicado, y ninguna fuente es argentina: en agroforestería el rango abarca un factor 20, así que el valor del medio no se lee solo. Para créditos de carbono o reportes formales se requiere muestreo de suelo y una metodología certificada.
+        {t('Estimación orientativa. Cada tasa viaja con su fuente y su rango publicado, y ninguna fuente es argentina: en agroforestería el rango abarca un factor 20, así que el valor del medio no se lee solo. Para créditos de carbono o reportes formales se requiere muestreo de suelo y una metodología certificada.')}
       </p>
     </div>
   );

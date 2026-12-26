@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { cancelarPreapprovalMp, crearPreapprovalMp, seContrataEnLinea, esPeriodo, esProveedorPago, pagosAcequiaHabilitados, puedePagarAcequia } from '@/lib/terreno/suscripciones';
+import { cancelarPreapprovalMp, crearPreapprovalMp, seContrataEnLinea, esPeriodo, esProveedorPago, pagosAcequiaHabilitados, puedePagarAcequia, type ProveedorPago } from '@/lib/terreno/suscripciones';
 import { cancelarSubscripcionPaypal, crearSubscripcionPaypal } from '@/lib/terreno/paypal';
 import { cerrarRenovacionPorCambioDePlan, leerSuscripcionTerreno } from '@/lib/terreno/fulfillment-suscripcion';
 import { corsAcequia, esOrigenAcequia } from '@/lib/terreno/cors';
@@ -15,6 +15,17 @@ export const runtime = 'nodejs';
  * proyecto, el token se valida acá para obtener el user_id/email. Devuelve la
  * URL de pago (PayPal para USD, Mercado Pago para ARS). El webhook asigna el plan.
  */
+
+/**
+ * Lo que se contesta cuando el proveedor no dejó empezar.
+ *
+ * Son dos oraciones enteras y no una con dos huecos, porque la pantalla que las
+ * muestra es la de acequia, que las busca tal cual en su catálogo de idiomas.
+ */
+const NO_SE_INICIO: Record<ProveedorPago, string> = {
+  mercadopago: 'Mercado Pago no pudo iniciar este pago. No se cobró nada y tu plan sigue como estaba. Probá con PayPal o escribinos.',
+  paypal: 'PayPal no pudo iniciar este pago. No se cobró nada y tu plan sigue como estaba. Probá con Mercado Pago o escribinos.',
+};
 
 export function OPTIONS(req: NextRequest) {
   return new NextResponse(null, { status: 204, headers: corsAcequia(req.headers.get('origin'), 'POST, OPTIONS') });
@@ -84,11 +95,7 @@ export async function POST(req: NextRequest) {
     if (!url) throw new Error('sin URL de checkout');
   } catch (err) {
     console.error('[terreno checkout]', { plan, periodo, provider }, err);
-    const [este, otro] = provider === 'mercadopago' ? ['Mercado Pago', 'PayPal'] : ['PayPal', 'Mercado Pago'];
-    return NextResponse.json(
-      { error: `${este} no pudo iniciar este pago. No se cobró nada y tu plan sigue como estaba. Probá con ${otro} o escribinos.` },
-      { status: 502, headers },
-    );
+    return NextResponse.json({ error: NO_SE_INICIO[provider] }, { status: 502, headers });
   }
 
   // Cambio de plan: se cierra la suscripción que ya existe.

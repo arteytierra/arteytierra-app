@@ -9,6 +9,9 @@ import {
 import { getCurrentUser } from '@/lib/auth/session';
 import { leerEstadoPagos } from '@/lib/estadoPagos';
 import { SuscribirConfirm } from '@/components/SuscribirConfirm';
+import { ScriptIdioma } from '@/components/ScriptIdioma';
+import { ProveedorIdioma } from '@/lib/contextoIdioma';
+import { idiomaDeRenderizado } from '@/lib/i18n';
 
 export const metadata = { title: 'Suscribirme' };
 
@@ -50,15 +53,19 @@ export default async function SuscribirPage({
   const diasPrueba = pagos.prueba ? acequiaTrialDays(plan) : 0;
   const primerCobro = new Date();
   primerCobro.setUTCDate(primerCobro.getUTCDate() + diasPrueba);
-  const fechaPrimerCobro = formatearFechaLarga(primerCobro);
+  const locale = await idiomaDeRenderizado();
+  const fechaPrimerCobro = formatearFechaLarga(primerCobro, locale);
 
   return (
-    <SuscribirConfirm
-      plan={plan}
-      periodo={periodo}
-      pagos={pagos}
-      diasPrueba={diasPrueba}
-      fechaPrimerCobro={fechaPrimerCobro}
-    />
+    <ProveedorIdioma locale={locale}>
+      <ScriptIdioma locale={locale} />
+      <SuscribirConfirm
+        plan={plan}
+        periodo={periodo}
+        pagos={pagos}
+        diasPrueba={diasPrueba}
+        fechaPrimerCobro={fechaPrimerCobro}
+      />
+    </ProveedorIdioma>
   );
 }

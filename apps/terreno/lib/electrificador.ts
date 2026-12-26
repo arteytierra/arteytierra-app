@@ -59,6 +59,7 @@
  */
 
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 
 export const FUENTE_NRCS_382 =
   'USDA NRCS (2015) — Conservation Practice General Specification: Fence (Code 382), NRCS Texas, TX-382';
@@ -69,10 +70,32 @@ export const FUENTE_BOOHER =
 export const FUENTE_ONTARIO =
   'Ontario Forage Council (2018) — Selecting an Energizer for Your Electric Fence, Field Crop News';
 
+/**
+ * Las oraciones del motor, con sus números afuera: la pantalla las cierra en el
+ * idioma de quien lee. El porqué está en `lib/aviso.ts`.
+ */
+export const PLANTILLAS_ELECTRIFICADOR = {
+  alambre: '{alambre}: {nota}',
+  sin_unir: 'Los {hilos} hilos no están unidos en las puntas, así que no trabajan en paralelo: unirlos divide la resistencia por {hilos} y no cuesta nada.',
+  polihilo_largo: '{veces} veces la resistencia del calibre 12,5 en una tirada de {km} km: la fuente dice textualmente que no hay que depender del polihilo en tiradas largas.',
+  fuga_una: 'Manda la fuga: con {hilos} hilos el alambre energizado son {millas} millas, y para la carga elegida —«{banda}»— la fuente da un joule por milla.',
+  fuga_varias: 'Manda la fuga: con {hilos} hilos el alambre energizado son {millas} millas, y para la carga elegida —«{banda}»— la fuente da un joule cada {por_joule} millas.',
+  recorrido: 'Manda el recorrido: con el alambre limpio los hilos unidos no suman carga, así que gobierna la regla de un joule por milla de cerco.',
+  metales: 'No mezclar metales en el sistema de tierra: el par galvanizado-cobre se come las conexiones por electrólisis. La fuente pide el mismo metal en todo el circuito.',
+  por_joule: 'El equipo de {joules} J pide {metros} m de varilla por la regla de 3 pies por joule, bastante más que el mínimo de tres varillas.',
+  ensayo: 'A 90 m del equipo, poner el alambre a tierra hasta que baje a 2.000 V o menos y medir la última varilla: tendría que dar 0 y se tolera hasta {tolerancia} V. Si da más, se agregan varillas.',
+  corto: 'El alambrado es corto: cualquier equipo del mercado alcanza en energía, así que lo que decide es la puesta a tierra.',
+  desconectar: 'Con varios hilos y vegetación encima, la fuente menciona que algunos productores desconectan los hilos de abajo en la temporada de más pasto en vez de comprar más equipo.',
+  a_medir: 'Los joules son una estimación: nadie publica la fuga de un aislador ni de un metro de pasto mojado. Lo que está publicado es cuánto voltaje tiene que haber en la punta —{animal}: {volts} V— y eso se mide, no se calcula.',
+} as const;
+
 /** 1 milla = 1.609,344 m. */
 export const MILLA_M = 1609.344;
 /** 1 pie = 0,3048 m. */
 export const PIE_M = 0.3048;
+
+/** Un decimal, que es lo que se imprime: la coma la pone el borde. */
+const redondear1 = (n: number): number => Math.round(n * 10) / 10;
 
 // ─── El voltaje que tiene que llegar a la punta ───────────────────────────────
 
@@ -178,7 +201,7 @@ export interface DiagnosticoConductor {
   veces_referencia:  number;
   /** Largo total de alambre energizado (m), que es hilos × largo del cerco. */
   alambre_total_m:   number;
-  advertencias:      string[];
+  advertencias:      Aviso[];
 }
 
 /**
@@ -200,16 +223,19 @@ export function diagnosticoConductor(p: {
   const unidos = p.unidos ?? true;
 
   const resistencia_ohm = unidos ? (a.ohm_km * km) / hilos : a.ohm_km * km;
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   if (!a.permanente && p.largo_cerco_m > 0) {
-    advertencias.push(`${a.nombre}: ${a.nota}`);
+    advertencias.push({ clave: PLANTILLAS_ELECTRIFICADOR.alambre, rotulos: { alambre: a.nombre, nota: a.nota } });
   }
   if (!unidos && hilos > 1) {
-    advertencias.push(`Los ${hilos} hilos no están unidos en las puntas, así que no trabajan en paralelo: unirlos divide la resistencia por ${hilos} y no cuesta nada.`);
+    advertencias.push({ clave: PLANTILLAS_ELECTRIFICADOR.sin_unir, datos: { hilos } });
   }
   if (a.ohm_km > ref.ohm_km * 10 && km > 1) {
-    advertencias.push(`${Math.round(a.ohm_km / ref.ohm_km)} veces la resistencia del calibre 12,5 en una tirada de ${km.toFixed(1)} km: la fuente dice textualmente que no hay que depender del polihilo en tiradas largas.`);
+    advertencias.push({
+      clave: PLANTILLAS_ELECTRIFICADOR.polihilo_largo,
+      datos: { veces: Math.round(a.ohm_km / ref.ohm_km), km: redondear1(km) },
+    });
   }
 
   return {
@@ -264,7 +290,7 @@ export interface JoulesNecesarios {
   /** Cuál de las dos cotas gobierna. */
   manda:          'cerco' | 'alambre';
   banda:          BandaVegetacion;
-  explicacion:    string;
+  explicacion:    Aviso;
 }
 
 /**
@@ -295,9 +321,17 @@ export function joulesNecesarios(p: {
   const manda: 'cerco' | 'alambre' = cota_alambre_j > cota_cerco_j ? 'alambre' : 'cerco';
   const recomendado_j  = Math.max(cota_cerco_j, cota_alambre_j);
 
-  const explicacion = manda === 'alambre'
-    ? `Manda la fuga: con ${hilos} ${hilos === 1 ? 'hilo' : 'hilos'} y ${banda.nombre.toLowerCase()}, el alambre energizado son ${millas_alambre.toFixed(1)} millas y la banda publicada da ${banda.millas_por_joule} milla${banda.millas_por_joule === 1 ? '' : 's'} por joule.`
-    : `Manda el recorrido: con el alambre limpio los hilos unidos no suman carga, así que gobierna la regla de un joule por milla de cerco.`;
+  // Con un solo hilo nunca manda el alambre —ninguna banda baja de una milla por
+  // joule—, así que la oración de la fuga siempre habla de varios hilos.
+  const explicacion: Aviso = manda === 'alambre'
+    ? {
+        clave: banda.millas_por_joule === 1
+          ? PLANTILLAS_ELECTRIFICADOR.fuga_una
+          : PLANTILLAS_ELECTRIFICADOR.fuga_varias,
+        datos: { hilos, millas: redondear1(millas_alambre), por_joule: banda.millas_por_joule },
+        rotulos: { banda: banda.nombre },
+      }
+    : { clave: PLANTILLAS_ELECTRIFICADOR.recorrido };
 
   return { cota_cerco_j, cota_alambre_j, recomendado_j, manda, banda, explicacion };
 }
@@ -323,8 +357,8 @@ export interface PuestaATierra {
   distancia_otra_tierra_m: number;
   /** Qué criterio fijó el total: el mínimo de obra o la regla por joule. */
   manda:            'minimo' | 'por_joule';
-  ensayo:           string;
-  advertencias:     string[];
+  ensayo:           Aviso;
+  advertencias:     Aviso[];
 }
 
 /**
@@ -350,11 +384,12 @@ export function puestaATierra(joules_salida: number): PuestaATierra {
   const metros_varilla = Math.max(porMinimo, porJoule);
   const varillas = Math.max(VARILLAS_MINIMO, Math.ceil(metros_varilla / VARILLA_LARGO_M));
 
-  const advertencias: string[] = [
-    'No mezclar metales en el sistema de tierra: el par galvanizado-cobre se come las conexiones por electrólisis. La fuente pide el mismo metal en todo el circuito.',
-  ];
+  const advertencias: Aviso[] = [{ clave: PLANTILLAS_ELECTRIFICADOR.metales }];
   if (manda === 'por_joule') {
-    advertencias.push(`El equipo de ${joules_salida.toFixed(1)} J pide ${metros_varilla.toFixed(1)} m de varilla por la regla de 3 pies por joule, bastante más que el mínimo de tres varillas.`);
+    advertencias.push({
+      clave: PLANTILLAS_ELECTRIFICADOR.por_joule,
+      datos: { joules: redondear1(joules_salida), metros: redondear1(metros_varilla) },
+    });
   }
 
   return {
@@ -363,7 +398,7 @@ export function puestaATierra(joules_salida: number): PuestaATierra {
     separacion_m: VARILLA_SEPARACION_M,
     distancia_otra_tierra_m: DISTANCIA_OTRA_TIERRA_M,
     manda,
-    ensayo: `A 90 m del equipo, poner el alambre a tierra hasta que baje a 2.000 V o menos y medir la última varilla: tendría que dar 0 y se tolera hasta ${TIERRA_TOLERANCIA_V} V. Si da más, se agregan varillas.`,
+    ensayo: { clave: PLANTILLAS_ELECTRIFICADOR.ensayo, datos: { tolerancia: TIERRA_TOLERANCIA_V } },
     advertencias,
   };
 }
@@ -378,8 +413,8 @@ export interface ResultadoElectrificador {
   objetivo:   VoltajePunta;
   salida_min_bajo_carga_v: number;
   /** Lo que la cuenta NO decide, dicho en una línea. */
-  a_medir:    string;
-  avisos:     string[];
+  a_medir:    Aviso;
+  avisos:     Aviso[];
 }
 
 /**
@@ -402,12 +437,12 @@ export function dimensionarElectrificador(p: {
   const conductor = diagnosticoConductor(p);
   const objetivo  = voltajePunta(p.animal_id ?? 'vacunos');
 
-  const avisos: string[] = [];
+  const avisos: Aviso[] = [];
   if (joules.recomendado_j > 0 && joules.recomendado_j < 1) {
-    avisos.push('El alambrado es corto: cualquier equipo del mercado alcanza en energía, así que lo que decide es la puesta a tierra.');
+    avisos.push({ clave: PLANTILLAS_ELECTRIFICADOR.corto });
   }
   if (p.hilos >= 3 && (p.vegetacion ?? 'media') === 'pesada') {
-    avisos.push('Con varios hilos y vegetación encima, la fuente menciona que algunos productores desconectan los hilos de abajo en la temporada de más pasto en vez de comprar más equipo.');
+    avisos.push({ clave: PLANTILLAS_ELECTRIFICADOR.desconectar });
   }
   avisos.push(...conductor.advertencias);
   avisos.push(...tierra.advertencias);
@@ -415,7 +450,11 @@ export function dimensionarElectrificador(p: {
   return {
     joules, tierra, conductor, objetivo,
     salida_min_bajo_carga_v: SALIDA_MIN_BAJO_CARGA_V,
-    a_medir: `Los joules son una estimación: nadie publica la fuga de un aislador ni de un metro de pasto mojado. Lo que está publicado es cuánto voltaje tiene que haber en la punta —${formatearNumero(objetivo.volts)} V para ${objetivo.nombre.toLowerCase()}— y eso se mide, no se calcula.`,
+    a_medir: {
+      clave: PLANTILLAS_ELECTRIFICADOR.a_medir,
+      datos: { volts: formatearNumero(objetivo.volts) },
+      rotulos: { animal: objetivo.nombre },
+    },
     avisos,
   };
 }

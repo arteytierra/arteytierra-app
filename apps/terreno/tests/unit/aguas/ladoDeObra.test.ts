@@ -24,6 +24,7 @@ import {
   VERTEDERO_SALIDA_MAX_TABULADO_PCT,
   PIE_M,
 } from '@/lib/represaDiseno';
+import { oracion, type Aviso } from '@/lib/aviso';
 import {
   ladoDelVertedero, compararLadosDelMuro, largoSegmento_m, relacionAlmacenamiento,
   PROF_NATURAL_MIN_M, PROF_NATURAL_MAX_M, RELACION_LADERA,
@@ -31,6 +32,10 @@ import {
   type LadoVertedero,
 } from '@/lib/ladoDeObra';
 import { ladoAguasArribaDeMuro, vasoDesdeMuro } from '@/lib/vaso';
+
+/** El párrafo en castellano, con el espacio duro de las unidades vuelto común. */
+const leerTodo = (as: readonly Aviso[]) =>
+  as.map(a => oracion(a)).join(' ').replace(/\u00a0/g, ' ');
 
 // ─── Terrenos sintéticos ─────────────────────────────────────────────────────
 
@@ -92,7 +97,7 @@ describe('clasificarPendienteVertedero', () => {
   it('por debajo de la fila más plana del cuadro 10 no drena', () => {
     const r = clasificarPendienteVertedero(0.4);
     expect(r.aptitud).toBe('sin_drenaje');
-    expect(r.nota).toContain('no drena');
+    expect(oracion(r.nota)).toContain('no drena');
     expect(r.advertencias.length).toBeGreaterThan(0);
   });
 
@@ -104,14 +109,14 @@ describe('clasificarPendienteVertedero', () => {
   it('hasta 5 % es natural y se puede no excavar el canal', () => {
     expect(clasificarPendienteVertedero(3).aptitud).toBe('natural');
     expect(clasificarPendienteVertedero(5).aptitud).toBe('natural');
-    expect(clasificarPendienteVertedero(3).nota).toContain('natural');
+    expect(oracion(clasificarPendienteVertedero(3).nota)).toContain('natural');
   });
 
   it('entre 5 y 10 % hay que excavar y baja la velocidad admisible', () => {
     const r = clasificarPendienteVertedero(7);
     expect(r.aptitud).toBe('excavado');
     expect(r.bandaVelocidad).toBe('5-10');
-    expect(r.advertencias.join(' ')).toContain('banda empinada');
+    expect(leerTodo(r.advertencias)).toContain('banda empinada');
     expect(clasificarPendienteVertedero(5.01).aptitud).toBe('excavado');
     expect(clasificarPendienteVertedero(10).aptitud).toBe('excavado');
   });
@@ -120,7 +125,7 @@ describe('clasificarPendienteVertedero', () => {
     const r = clasificarPendienteVertedero(12);
     expect(r.aptitud).toBe('fuera_de_tabla');
     expect(r.bandaVelocidad).toBeNull();
-    expect(r.nota).toContain('no interpola');
+    expect(oracion(r.nota)).toContain('no interpola');
   });
 
   it('las dos bandas de velocidad del cuadro 8 se reparten en 5 %', () => {
@@ -132,7 +137,7 @@ describe('clasificarPendienteVertedero', () => {
   it('sin pendiente medida no inventa un cuadro', () => {
     const r = clasificarPendienteVertedero(NaN);
     expect(r.aptitud).toBe('sin_drenaje');
-    expect(r.advertencias.join(' ')).toContain('No se pudo medir');
+    expect(leerTodo(r.advertencias)).toContain('No se pudo medir');
   });
 
   it('la preferencia es natural, excavado, fuera de tabla, sin drenaje', () => {
@@ -157,7 +162,7 @@ describe('ladoDelVertedero', () => {
     expect(sur.pendiente.aptitud).toBe('excavado');
     expect(norte.camino.pendiente_media_pct).toBeLessThan(sur.camino.pendiente_media_pct);
     expect(r!.recomendado).toBe('b');
-    expect(r!.lectura).toContain('punta B');
+    expect(leerTodo(r!.lectura)).toContain('punta B');
   });
 
   it('el vertido del estribo recomendado vuelve al cauce', () => {
@@ -190,7 +195,7 @@ describe('ladoDelVertedero', () => {
 
     // Y la recomendación es el OTRO.
     expect(r.recomendado).toBe('a');
-    expect(r.lectura).toContain('no drena');
+    expect(leerTodo(r.lectura)).toContain('no drena');
   });
 
   it('un vertido que correría pegado al muro queda descartado', () => {
@@ -204,7 +209,7 @@ describe('ladoDelVertedero', () => {
     const sur = cand(r, 'a');
     expect(sur.camino.haciaElMuro).toBe(true);
     expect(sur.descartado).toBe(true);
-    expect(sur.motivo).toContain('pegado al muro');
+    expect(oracion(sur.motivo!)).toContain('pegado al muro');
     expect(r.recomendado).toBe('b');
   });
 
@@ -218,10 +223,10 @@ describe('ladoDelVertedero', () => {
     const ref = puntoMetrico(g, 200, YC);
     const r = ladoDelVertedero(g, muro, { referenciaAguasArriba: ref })!;
 
-    expect(r.advertencias.join(' ')).toContain('no dibuja un cauce');
+    expect(leerTodo(r.advertencias)).toContain('no dibuja un cauce');
     expect(r.candidatos.every(c => c.descartado)).toBe(true);
     expect(r.recomendado).toBeNull();
-    expect(r.lectura).toContain('dique');
+    expect(leerTodo(r.lectura)).toContain('dique');
   });
 
   it('cuando el vaso ya derrama por una silla, eso le gana a los dos estribos', () => {
@@ -231,7 +236,7 @@ describe('ladoDelVertedero', () => {
     const r = ladoDelVertedero(g, muro, { referenciaAguasArriba: ref, vaso })!;
     if (vaso && vaso.tipoTope === 'derrame' && !vaso.derramePorEstribo) {
       expect(r.derrameNatural).not.toBeNull();
-      expect(r.lectura).toContain('natural spillway');
+      expect(leerTodo(r.lectura)).toContain('natural spillway');
     } else {
       // Si el tope de este terreno no es una silla, la salida es la otra: no se
       // inventa un derrame natural que no existe.
@@ -315,7 +320,7 @@ describe('compararLadosDelMuro', () => {
   it('recomienda el único lado que cierra la salida', () => {
     // El lado 1 es el del este (x = 550), el que cruza el canal de desagüe.
     expect(r.recomendado).toBe(1);
-    expect(r.lectura).toContain('lado 2');
+    expect(leerTodo(r.lectura)).toContain('lado 2');
   });
 
   it('los otros tres no cierran nada y quedan afuera del ranking, con motivo', () => {
@@ -327,7 +332,7 @@ describe('compararLadosDelMuro', () => {
       expect(c.descartado).toBe(true);
       expect(c.profEnMuro_m).toBe(0);
       expect(c.cotaDerrame_m!).toBeLessThanOrEqual(c.cotaMin_m!);
-      expect(c.motivo).toContain('El muro sobra');
+      expect(oracion(c.motivo!)).toContain('El muro sobra');
       // Y lo que importa: NO se les calcula relación.
       expect(c.relacion).toBeNull();
     }
@@ -347,7 +352,7 @@ describe('compararLadosDelMuro', () => {
     expect(c.volumenAgua_m3).toBeGreaterThan(0);
     expect(c.tierra_m3).toBeGreaterThan(0);
     expect(c.relacion).toBeCloseTo(c.volumenAgua_m3! / c.tierra_m3!, 1);
-    expect(r.lectura).toContain('m³ de agua por cada m³ de tierra');
+    expect(leerTodo(r.lectura)).toContain('m³ de agua por cada m³ de tierra');
   });
 
   it('el recomendado es el de mayor relación, y la cota más baja se informa aparte', () => {
@@ -363,7 +368,7 @@ describe('compararLadosDelMuro', () => {
     const c = r.candidatos.find(x => x.i === 1)!;
     expect(c.profNatural_m!).toBeGreaterThan(PROF_NATURAL_MAX_M);
     expect(c.profundidadEnVentana).toBe(false);
-    expect(r.lectura).toContain('profundidad natural');
+    expect(leerTodo(r.lectura)).toContain('profundidad natural');
   });
 
   it('mide el espejo y la profundidad contra el muro del vaso real', () => {
@@ -376,7 +381,7 @@ describe('compararLadosDelMuro', () => {
   });
 
   it('avisa que la tierra está subestimada por falta de carga del vertedero', () => {
-    expect(r.advertencias.join(' ')).toContain('carga sobre el vertedero');
+    expect(leerTodo(r.advertencias)).toContain('carga sobre el vertedero');
   });
 
   it('cita la planilla del curso y el manual', () => {
@@ -391,7 +396,7 @@ describe('compararLadosDelMuro', () => {
     const rr = compararLadosDelMuro(grande, poly)!;
     expect(rr.candidatos).toHaveLength(0);
     expect(rr.recomendado).toBeNull();
-    expect(rr.advertencias.join(' ')).toContain('Se omite');
+    expect(leerTodo(rr.advertencias)).toContain('Se omite');
   });
 
   it('un polígono de menos de tres vértices no tiene lados que comparar', () => {

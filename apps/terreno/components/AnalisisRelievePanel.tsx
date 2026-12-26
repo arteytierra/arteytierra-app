@@ -12,6 +12,7 @@ import { analizarTopografiaIntegral, type AnalisisTopoIntegral } from '@/lib/cue
 import type { Mojon } from '@/lib/types';
 import { volumenM3, miles } from '@/lib/unidades';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
+import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 /**
  * El análisis integral tarda y descarga relieve: se guarda el resultado para
@@ -37,6 +38,8 @@ interface Props {
 }
 
 export function AnalisisRelievePanel({ mojones, onAplicar, topoLista = true, onIrATopo, onAnalizado, inicial, onInputs }: Props) {
+  const t = useTextos();
+  const tr = useTextosRicos();
   const relieve = useTextoRelieve();
   const [cargando, setCargando] = useState(false);
   const [res, setRes]           = useState<AnalisisTopoIntegral | null>(inicial?.res ?? null);
@@ -46,18 +49,18 @@ export function AnalisisRelievePanel({ mojones, onAplicar, topoLista = true, onI
   useEffect(() => { onInputs?.({ res, colocado }); }, [res, colocado, onInputs]);
 
   const analizar = useCallback(async () => {
-    if (mojones.length < 3) { setError('Cargá el terreno (al menos 3 mojones) primero.'); return; }
+    if (mojones.length < 3) { setError(t('Cargá el terreno (al menos 3 mojones) primero.')); return; }
     setCargando(true); setError(null); setRes(null); setColocado(false);
     try {
       const r = await analizarTopografiaIntegral(mojones);
-      if (!r) { setError('No se pudo analizar el relieve (sin datos de elevación).'); return; }
+      if (!r) { setError(t('No se pudo analizar el relieve (sin datos de elevación).')); return; }
       setRes(r);
       onAnalizado?.();
       if (r.represas.length === 0) {
-        setError('El relieve es muy plano o uniforme: sin sitios de represa claros. Igual se calcularon las escorrentías.');
+        setError(t('El relieve es muy plano o uniforme: sin sitios de represa claros. Igual se calcularon las escorrentías.'));
       }
     } catch {
-      setError('Hubo un error al analizar el relieve. Reintentá.');
+      setError(t('Hubo un error al analizar el relieve. Reintentá.'));
     } finally {
       setCargando(false);
     }
@@ -67,21 +70,21 @@ export function AnalisisRelievePanel({ mojones, onAplicar, topoLista = true, onI
     <div className="space-y-2">
       <div className="flex items-center gap-1.5 text-ink-900">
         <Sparkles className="w-4 h-4 text-moss-700" />
-        <h3 className="font-serif text-sm">Análisis del predio</h3>
+        <h3 className="font-serif text-sm">{t('Análisis del predio')}</h3>
       </div>
       <p className="text-[11px] text-ink-700/70 leading-relaxed">
-        Acequia analiza el relieve de tu predio y sugiere los mejores sitios de <span className="text-water-700 font-medium">represas</span> por eficiencia agua/tierra, junto a un <span className="text-water-700 font-medium">análisis hídrico de escorrentías</span>. Son sugerencias orientativas: evaluá cuáles incorporás. <span className="text-ink-700/90">Las viviendas y los caminos los propone el <b>Master Plan</b>.</span>
+        {tr('Acequia analiza el relieve de tu predio y sugiere los mejores sitios de *represas* por eficiencia agua/tierra, junto a un *análisis hídrico de escorrentías*. Son sugerencias orientativas: evaluá cuáles incorporás.', undefined, (x) => <span className="text-water-700 font-medium">{x}</span>)}{' '}<span className="text-ink-700/90">{tr('Las viviendas y los caminos los propone el *Master Plan*.')}</span>
       </p>
 
       {!topoLista ? (
         <div className="bg-sun-300/15 border border-sun-300 rounded-xl px-3 py-2.5 space-y-1.5">
           <p className="text-[11px] text-ink-900 leading-relaxed">
-            Primero calculá la <b>topografía</b> del predio: de ahí salen las escorrentías y las sugerencias.
+            {tr('Primero calculá la *topografía* del predio: de ahí salen las escorrentías y las sugerencias.')}
           </p>
           {onIrATopo && (
             <button onClick={onIrATopo}
               className="w-full flex items-center justify-center gap-1.5 py-1.5 bg-ink-950 hover:bg-ink-700 text-bone-50 rounded-lg text-[11px] font-medium transition-colors">
-              <Mountain className="w-3.5 h-3.5" /> Ir a Topografía
+              <Mountain className="w-3.5 h-3.5" />{' '}{t('Ir a Topografía')}
             </button>
           )}
         </div>
@@ -92,7 +95,7 @@ export function AnalisisRelievePanel({ mojones, onAplicar, topoLista = true, onI
           className="w-full flex items-center justify-center gap-1.5 py-2 bg-ink-950 hover:bg-ink-700 disabled:opacity-50 text-bone-50 rounded-xl text-xs font-medium transition-colors"
         >
           {cargando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Mountain className="w-3.5 h-3.5" />}
-          {cargando ? 'Analizando el relieve…' : 'Analizar relieve completo'}
+          {cargando ? t('Analizando el relieve…') : t('Analizar relieve completo')}
         </button>
       )}
 
@@ -101,9 +104,9 @@ export function AnalisisRelievePanel({ mojones, onAplicar, topoLista = true, onI
       {res && res.represas.length > 0 && (
         <div className="space-y-2">
           {/* Represas */}
-          <Grupo icono={<Droplets className="w-3.5 h-3.5 text-water-600" />} titulo={`Represas (${res.represas.length})`}>
+          <Grupo icono={<Droplets className="w-3.5 h-3.5 text-water-600" />} titulo={t('Represas ({n})', { n: res.represas.length })}>
             {res.represas.map((s, i) => (
-              <Fila key={i} izq={`#${i + 1} · ef. ${s.eficiencia}:1`} der={`${volumenM3(s.volumen_agua_m3)} de agua · muro ${miles(s.volumen_muro_m3)} m³`} />
+              <Fila key={i} izq={`#${i + 1} · ef. ${s.eficiencia}:1`} der={t('{agua} de agua · muro {muro} m³', { agua: volumenM3(s.volumen_agua_m3), muro: miles(s.volumen_muro_m3) })} />
             ))}
           </Grupo>
 
@@ -113,10 +116,10 @@ export function AnalisisRelievePanel({ mojones, onAplicar, topoLista = true, onI
             className="w-full flex items-center justify-center gap-1.5 py-2 bg-moss-700 hover:bg-moss-900 disabled:opacity-50 text-bone-50 rounded-xl text-xs font-semibold transition-colors"
           >
             <MapPin className="w-3.5 h-3.5" />
-            {colocado ? 'Represas colocadas ✓' : 'Colocar represas en el plano'}
+            {colocado ? t('Represas colocadas ✓') : t('Colocar represas en el plano')}
           </button>
           <p className="text-[9px] text-ink-700/45 leading-relaxed">
-            Sobre {relieve} — orientativo. Verificá en campo antes de construir.
+            {t('Sobre {relieve} — orientativo. Verificá en campo antes de construir.', { relieve })}
           </p>
         </div>
       )}

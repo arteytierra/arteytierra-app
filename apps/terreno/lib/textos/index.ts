@@ -339,12 +339,13 @@
  * antes de decidir si paga. Traducir la cuenta y no la venta no tendría
  * sentido.
  *
- * ## Y una que no entra
+ * ## Y una que entra una sola vez
  *
- * Los **nombres de los objetos dibujados** —«Swale 3», «Espejo de agua 2»— no
- * se traducen: se guardan en el proyecto, salen en el DXF, y uno de ellos se
- * usa como dato para numerar los siguientes. Está explicado en el docblock de
- * `components/MapaTerrenoApp.tsx`.
+ * Los **nombres de los objetos que la app pone en el plano** —«Swale 3»,
+ * «Espejo de agua 2»— nacen en el idioma de quien los pone y desde ahí son del
+ * proyecto: se guardan, salen en el DXF y no vuelven a traducirse. Las carpetas,
+ * en cambio, se guardan en castellano y se traducen al mostrarlas. Está en el
+ * docblock de `components/MapaTerrenoApp.tsx` y en `nombreDeCapa`.
  */
 import { traductor, type Catalogo, type Traductor } from '@arteytierra/i18n/catalogo';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';

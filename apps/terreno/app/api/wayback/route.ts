@@ -1,5 +1,6 @@
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { ipDe, limitar } from '@/lib/rateLimit';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Imagen histórica (D2) — ESRI World Imagery Wayback.
@@ -30,7 +31,7 @@ interface ReleaseCfg { itemTitle?: string; itemURL?: string }
 export const maxDuration = 30;
 
 export async function GET(req: Request) {
-  if (!limitar(`wayback:${ipDe(req)}`, 20, 60_000)) return err('Demasiadas solicitudes. Probá de nuevo en un momento.', 429);
+  if (!limitar(`wayback:${ipDe(req)}`, 20, 60_000)) return err(t => t('Demasiadas solicitudes. Probá de nuevo en un momento.'), 429);
 
   const dbKey = 'wayback:releases:v1';
   const dbHit = await cacheGet<{ raw: string }>(dbKey);
@@ -39,10 +40,10 @@ export async function GET(req: Request) {
   let cfg: Record<string, ReleaseCfg>;
   try {
     const r = await fetch(CONFIG, { signal: AbortSignal.timeout(25_000) });
-    if (!r.ok) return err(`Wayback respondió ${r.status}.`, 502);
+    if (!r.ok) return err(t => t('Wayback respondió {codigo}.', { codigo: r.status }), 502);
     cfg = await r.json() as Record<string, ReleaseCfg>;
   } catch {
-    return err('No se pudo cargar el índice histórico (Wayback no disponible).', 503);
+    return err(t => t('No se pudo cargar el índice histórico (Wayback no disponible).'), 503);
   }
 
   // Parsea todas las releases con su fecha (del título "… (Wayback YYYY-MM-DD)").
@@ -70,6 +71,6 @@ export async function GET(req: Request) {
   return new Response(payload, { status: 200, headers: HDRS });
 }
 
-function err(msg: string, status: number) {
-  return new Response(JSON.stringify({ error: msg }), { status, headers: HDRS });
+async function err(decir: Decir, status: number) {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }

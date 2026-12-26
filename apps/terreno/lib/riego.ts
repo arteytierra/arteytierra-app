@@ -11,6 +11,7 @@
  * planificación — ajustar con lecturas de humedad reales.
  */
 
+import type { Aviso } from './aviso';
 import type { DatosClima } from './clima';
 import type { DatosSuelo } from './suelos';
 import { MESES } from './clima';
@@ -108,8 +109,17 @@ export interface ResultadoRiego {
   neto_anual_mm:       number;
   volumen_anual_m3:    number;
   meses:               MesRiego[];
-  advertencias:        string[];
+  advertencias:        Aviso[];
 }
+
+export const PLANTILLAS_RIEGO = {
+  lluvia_alcanza: 'La lluvia efectiva cubre la demanda todo el año: riego sólo de apoyo en rachas secas.',
+  pico: 'Pico de riego en {mes}: {neto} mm/día netos ({bruto} mm/día brutos con eficiencia {eficiencia} %).',
+  faltan_horas: 'El sistema necesita {necesita} h/día en el pico pero hay {hay} h disponibles: subí el caudal, agregá líneas o dividí el sector en turnos.',
+  baja_eficiencia: 'Sistema de baja eficiencia: el goteo puede ahorrar 30–40 % de agua en clima seco y ventoso.',
+  todos_los_dias: 'Turno de riego todos los días, con lámina neta de {lamina} mm (agua útil de la zona radicular).',
+  cada_tantos: 'Turno de riego cada {dias} días aproximadamente, con lámina neta de {lamina} mm (agua útil de la zona radicular).',
+} as const;
 
 const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
@@ -185,20 +195,31 @@ export function calcularRiego(p: ParamsRiego): ResultadoRiego | null {
   const neto_anual = meses.reduce((s, m) => s + m.neto_mm, 0);
   const volumen_anual = meses.reduce((s, m) => s + m.volumen_m3, 0);
 
-  const advertencias: string[] = [];
+  const T = PLANTILLAS_RIEGO;
+  const advertencias: Aviso[] = [];
   if (neto_anual <= 0) {
-    advertencias.push('La lluvia efectiva cubre la demanda todo el año: riego sólo de apoyo en rachas secas.');
+    advertencias.push({ clave: T.lluvia_alcanza });
   } else {
-    advertencias.push(`Pico de riego en ${mp.mes}: ${Math.round(neto_pico_dia * 10) / 10} mm/día netos (${Math.round(bruto_pico_dia * 10) / 10} mm/día brutos con eficiencia ${Math.round(ef * 100)} %).`);
+    advertencias.push({
+      clave: T.pico,
+      datos: {
+        neto: Math.round(neto_pico_dia * 10) / 10, bruto: Math.round(bruto_pico_dia * 10) / 10,
+        eficiencia: Math.round(ef * 100),
+      },
+      rotulos: { mes: mp.mes },
+    });
   }
   if (horas_riego_dia !== null && horas_riego_dia > horas) {
-    advertencias.push(`El sistema necesita ${horas_riego_dia} h/día en el pico pero hay ${horas} h disponibles: subí el caudal, agregá líneas o dividí el sector en turnos.`);
+    advertencias.push({ clave: T.faltan_horas, datos: { necesita: horas_riego_dia, hay: horas } });
   }
   if (['surco', 'aspersion', 'canon'].includes(p.sistema.id)) {
-    advertencias.push('Sistema de baja eficiencia: el goteo puede ahorrar 30–40 % de agua en clima seco y ventoso.');
+    advertencias.push({ clave: T.baja_eficiencia });
   }
   if (intervalo >= 1) {
-    advertencias.push(`Turno de riego cada ~${intervalo} día(s) con lámina neta de ${Math.round(lamina_neta)} mm (agua útil de la zona radicular).`);
+    advertencias.push({
+      clave: intervalo === 1 ? T.todos_los_dias : T.cada_tantos,
+      datos: { dias: intervalo, lamina: Math.round(lamina_neta) },
+    });
   }
 
   return {

@@ -1,4 +1,5 @@
 import 'server-only';
+import type { Aviso } from '@/lib/aviso';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import {
   agruparPorDia,
@@ -43,10 +44,18 @@ const TIMEOUT_MS = 10_000;
 
 export type RespuestaPronostico =
   | { pronostico: Pronostico; falla: null }
-  | { pronostico: null; falla: { mensaje: string; status: number } };
+  | { pronostico: null; falla: { aviso: Aviso; status: number } };
 
-const falla = (mensaje: string, status: number): RespuestaPronostico =>
-  ({ pronostico: null, falla: { mensaje, status } });
+/** Por qué no hay pronóstico. Lo cierra la ruta, en el idioma de quien mira. */
+export const PLANTILLAS_PRONOSTICO_SERVIDOR = {
+  sin_respuesta: 'El servicio de pronóstico no respondió, probá de nuevo en un rato.',
+  con_error: 'El servicio de pronóstico respondió con error {codigo}.',
+  invalida: 'Respuesta inválida del servicio de pronóstico.',
+  sin_dato: 'El servicio no devolvió pronóstico para este punto.',
+} as const;
+
+const falla = (aviso: Aviso, status: number): RespuestaPronostico =>
+  ({ pronostico: null, falla: { aviso, status } });
 
 async function openCache(): Promise<Cache | null> {
   try { return await caches.open('terreno-pronostico-v1'); } catch { return null; }
@@ -85,7 +94,7 @@ export async function traerPronostico(
       },
     );
   } catch {
-    return falla('El servicio de pronóstico no respondió, probá de nuevo en un rato.', 503);
+    return falla({ clave: PLANTILLAS_PRONOSTICO_SERVIDOR.sin_respuesta }, 503);
   }
 
   // 203 significa que esta versión del producto quedó deprecada y la apagan en
@@ -95,7 +104,7 @@ export async function traerPronostico(
     console.warn('[pronostico] MET Norway devolvió 203: locationforecast 2.0 está deprecada.');
   }
   if (!res.ok) {
-    return falla(`El servicio de pronóstico respondió con error ${res.status}.`, 502);
+    return falla({ clave: PLANTILLAS_PRONOSTICO_SERVIDOR.con_error, datos: { codigo: res.status } }, 502);
   }
 
   let crudo: {
@@ -104,11 +113,11 @@ export async function traerPronostico(
   try {
     crudo = await res.json() as typeof crudo;
   } catch {
-    return falla('Respuesta inválida del servicio de pronóstico.', 502);
+    return falla({ clave: PLANTILLAS_PRONOSTICO_SERVIDOR.invalida }, 502);
   }
 
   const pasos = crudo.properties?.timeseries;
-  if (!pasos?.length) return falla('El servicio no devolvió pronóstico para este punto.', 502);
+  if (!pasos?.length) return falla({ clave: PLANTILLAS_PRONOSTICO_SERVIDOR.sin_dato }, 502);
 
   const pronostico: Pronostico = {
     fuente:      FUENTE_PRONOSTICO,

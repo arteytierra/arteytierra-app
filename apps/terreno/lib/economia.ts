@@ -7,6 +7,7 @@
  * aporta la estructura y las cantidades, el usuario pone los valores de su zona.
  */
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { oracion, type Aviso } from './aviso';
 import type { MetricasPoligono } from './geometria';
 import type { RedAguaResumen }   from './hidraulica';
 import type { RepresaResumen }   from './represa';
@@ -56,13 +57,24 @@ export const CONCEPTOS_SUGERIDOS: Array<{ categoria: string; concepto: string; u
   { categoria: 'Mano obra',  concepto: 'Jornal',                   unidad: 'jornal', precioDefault: 40 },
 ];
 
+/** Los conceptos que llevan una medida del proyecto adentro. */
+export const PLANTILLAS_RUBRO = {
+  postes: 'Postes de línea (cada {separacion} m)',
+  varillas: 'Varillas',
+  caneria: 'Cañería {diametro} PN {presion}',
+  banco: 'Movimiento de suelo (banco excavado)',
+} as const;
+
+/** La categoría de un renglón que nadie clasificó. Se guarda así y se traduce al mostrar. */
+const CATEGORIA_SIN_CLASIFICAR = 'Otros';
+
 let _n = 0;
 const nuevoId = () => `r${Date.now().toString(36)}${(_n++).toString(36)}`;
 
 export function nuevoRubro(base: Partial<RubroPresupuesto> = {}): RubroPresupuesto {
   return {
     id: nuevoId(),
-    categoria: base.categoria ?? 'Otros',
+    categoria: base.categoria ?? CATEGORIA_SIN_CLASIFICAR,
     concepto:  base.concepto  ?? '',
     cantidad:  base.cantidad  ?? 0,
     unidad:    base.unidad    ?? 'u',
@@ -87,6 +99,11 @@ export function nuevoRubro(base: Partial<RubroPresupuesto> = {}): RubroPresupues
  *   para el caso más común —púa para bovinos sin varillas— son 6,10 m, con lo
  *   cual los 8 m dejaban afuera un 24 % de los postes. Y faltaba el renglón de
  *   los conjuntos de esquina, uno por mojón, que es el más caro del alambrado.
+ *
+ * El concepto sale **escrito**: el renglón nace en el idioma de la pantalla y
+ * desde ahí es del usuario, que lo edita y lo guarda con el proyecto. Por eso
+ * la función recibe con qué cerrarlo. La categoría y la unidad no se editan y
+ * se guardan en castellano, que es la clave con la que se traducen al mostrar.
  */
 export function rubrosDesdeProyecto(d: {
   metricas?: MetricasPoligono | null;
@@ -97,12 +114,16 @@ export function rubrosDesdeProyecto(d: {
   movimientoTierra_m3?: number | null;
   /** Especie y tipo del cierre perimetral. Por defecto, púa para bovinos. */
   cierre?: { especie: EspecieCierre; tipo: TipoDeCierre; conVarillas?: boolean } | null;
-}): RubroPresupuesto[] {
+}, decir: (a: Aviso) => string = a => oracion(a)): RubroPresupuesto[] {
+  const T = PLANTILLAS_RUBRO;
   const out: RubroPresupuesto[] = [];
-  const p = (concepto: string) => CONCEPTOS_SUGERIDOS.find(c => c.concepto === concepto);
+  const p = (concepto: string) => {
+    const c = CONCEPTOS_SUGERIDOS.find(x => x.concepto === concepto)!;
+    return { ...c, concepto: decir({ clave: c.concepto }) };
+  };
 
   if (d.metricas) {
-    const s = p('Alambrado perimetral')!;
+    const s = p('Alambrado perimetral');
     out.push(nuevoRubro({ ...s, cantidad: Math.round(d.metricas.perimetro_m) }));
 
     const c   = d.cierre ?? { especie: 'bovino' as EspecieCierre, tipo: 'pua' as TipoDeCierre };
@@ -113,30 +134,36 @@ export function rubrosDesdeProyecto(d: {
     if (sep) {
       const claros = Math.ceil(d.metricas.perimetro_m / sep.maximo_m);
       out.push(nuevoRubro({
-        ...p('Postes')!,
-        concepto: `Postes de línea (cada ${sep.maximo_m.toFixed(2)} m)`,
+        ...p('Postes'),
+        concepto: decir({ clave: T.postes, datos: { separacion: Math.round(sep.maximo_m * 100) / 100 } }),
         cantidad: Math.max(0, claros - esquinas + 1),
       }));
       if (sep.varillasPorClaro > 0) {
         out.push(nuevoRubro({
-          categoria: 'Cierres', concepto: 'Varillas', unidad: 'u', precioUnit: 2,
+          categoria: 'Cierres', concepto: decir({ clave: T.varillas }), unidad: 'u', precioUnit: 2,
           cantidad: claros * sep.varillasPorClaro,
         }));
       }
     }
-    if (esquinas > 0) out.push(nuevoRubro({ ...p('Conjuntos de esquina')!, cantidad: esquinas }));
+    if (esquinas > 0) out.push(nuevoRubro({ ...p('Conjuntos de esquina'), cantidad: esquinas }));
   }
   if (d.redAgua) {
-    const s = p('Cañería')!;
-    out.push(nuevoRubro({ ...s, concepto: `Cañería ${d.redAgua.diametro} PN ${d.redAgua.pn_recomendado}`, cantidad: Math.round(d.redAgua.longitud_m) }));
-    if (d.redAgua.bomba_kw) out.push(nuevoRubro({ ...p('Bomba')!, cantidad: 1 }));
+    out.push(nuevoRubro({
+      ...p('Cañería'),
+      concepto: decir({ clave: T.caneria, datos: { diametro: d.redAgua.diametro, presion: d.redAgua.pn_recomendado } }),
+      cantidad: Math.round(d.redAgua.longitud_m),
+    }));
+    if (d.redAgua.bomba_kw) out.push(nuevoRubro({ ...p('Bomba'), cantidad: 1 }));
   }
   if (d.movimientoTierra_m3 != null && d.movimientoTierra_m3 > 0) {
-    const s = p('Movimiento de suelo (represa)')!;
-    out.push(nuevoRubro({ ...s, concepto: 'Movimiento de suelo (banco excavado)', cantidad: Math.round(d.movimientoTierra_m3) }));
+    out.push(nuevoRubro({
+      ...p('Movimiento de suelo (represa)'),
+      concepto: decir({ clave: T.banco }),
+      cantidad: Math.round(d.movimientoTierra_m3),
+    }));
   }
   if (d.riego) {
-    const s = p('Instalación de riego')!;
+    const s = p('Instalación de riego');
     out.push(nuevoRubro({ ...s, cantidad: Math.round(d.riego.area_ha * 100) / 100 }));
   }
   return out;

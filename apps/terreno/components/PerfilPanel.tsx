@@ -11,6 +11,7 @@ import { useMemo, useRef, useState, useCallback } from 'react';
 import * as turf from '@turf/turf';
 import { X, Route as RouteIcon } from 'lucide-react';
 import type { PerfilElevacion } from '@/lib/caminos';
+import { useTextos } from '@/lib/contextoIdioma';
 
 interface Props {
   perfil:   PerfilElevacion;
@@ -30,6 +31,7 @@ function colorPendiente(pct: number): string {
 }
 
 export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose }: Props) {
+  const t = useTextos();
   const { puntos, elev_min, elev_max, longitud_m } = perfil;
   const [hover, setHover] = useState<{ x: number; dist: number; elev: number; pend: number } | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -106,9 +108,10 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
           <RouteIcon className="w-3.5 h-3.5 shrink-0" style={{ color }} />
           <span className="text-xs font-semibold text-ink-800 truncate">{nombre}</span>
           <span className="text-[10px] font-mono text-ink-700/55 shrink-0">
-            {longitud_m >= 1000 ? `${(longitud_m / 1000).toFixed(2)} km` : `${longitud_m} m`} ·
-            ↑{perfil.desnivel_pos} ↓{perfil.desnivel_neg} m ·
-            {perfil.pendiente_media_pct}% medio
+            {t('{longitud} · ↑{sube} ↓{baja} m · {pendiente}% medio', {
+              longitud: longitud_m >= 1000 ? `${(longitud_m / 1000).toFixed(2)} km` : `${longitud_m} m`,
+              sube: perfil.desnivel_pos, baja: perfil.desnivel_neg, pendiente: perfil.pendiente_media_pct,
+            })}
           </span>
         </div>
         <div className="flex items-center gap-3 shrink-0">
@@ -117,7 +120,7 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
             <span className="flex items-center gap-1"><span className="w-2.5 h-1.5 rounded-sm inline-block" style={{ background: '#F9A825' }} />8–15%</span>
             <span className="flex items-center gap-1"><span className="w-2.5 h-1.5 rounded-sm inline-block" style={{ background: '#C62828' }} />&gt;15%</span>
           </div>
-          <button onClick={onClose} className="text-ink-700/40 hover:text-ink-800 transition-colors" title="Cerrar perfil">
+          <button onClick={onClose} className="text-ink-700/40 hover:text-ink-800 transition-colors" title={t('Cerrar perfil')}>
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -173,7 +176,9 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
           >
             <div>{hover.dist >= 1000 ? `${(hover.dist / 1000).toFixed(2)} km` : `${Math.round(hover.dist)} m`}</div>
             <div className="text-sun-300">{Math.round(hover.elev)} m s.n.m.</div>
-            <div style={{ color: colorPendiente(hover.pend) }}>{hover.pend.toFixed(1)}% local</div>
+            <div style={{ color: colorPendiente(hover.pend) }}>{t('{pend}% local', {
+              pend: hover.pend.toFixed(1),
+            })}</div>
           </div>
         )}
       </div>

@@ -3,6 +3,7 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { esTitularDeEstudio } from '@/lib/auth/plan';
 import { normalizarMail, normalizarNota } from '@/lib/asientos';
 import { invitarAsiento, revocarAsiento } from '@/lib/asientosServidor';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Los asientos de Estudio: invitar una cuenta y devolver el asiento.
@@ -24,16 +25,17 @@ import { invitarAsiento, revocarAsiento } from '@/lib/asientosServidor';
 
 export const runtime = 'nodejs';
 
+async function err(decir: Decir, status: number) {
+  return NextResponse.json({ error: await decirEnLaRuta(decir) }, { status });
+}
+
 async function titular(): Promise<{ id: string } | NextResponse> {
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: 'Tu sesión venció. Volvé a ingresar.' }, { status: 401 });
+    return err(t => t('Tu sesión venció. Volvé a ingresar.'), 401);
   }
   if (!(await esTitularDeEstudio(user.id))) {
-    return NextResponse.json(
-      { error: 'Los asientos los incluye el plan Estudio.' },
-      { status: 403 },
-    );
+    return err(t => t('Los asientos los incluye el plan Estudio.'), 403);
   }
   return { id: user.id };
 }
@@ -44,16 +46,13 @@ export async function POST(request: Request) {
 
   let crudo: unknown;
   try { crudo = await request.json(); } catch {
-    return NextResponse.json({ error: 'Solicitud inválida.' }, { status: 400 });
+    return err(t => t('Solicitud inválida.'), 400);
   }
   const cuerpo = (crudo ?? {}) as { email?: unknown; nota?: unknown };
 
   const email = normalizarMail(cuerpo.email);
   if (!email) {
-    return NextResponse.json(
-      { error: 'Escribí un mail válido, con arroba y dominio.' },
-      { status: 400 },
-    );
+    return err(t => t('Escribí un mail válido, con arroba y dominio.'), 400);
   }
 
   const resultado = await invitarAsiento(quien.id, email, normalizarNota(cuerpo.nota));
@@ -61,7 +60,7 @@ export async function POST(request: Request) {
     // 409 y no 400: lo que falla acá no es la forma del pedido sino el estado
     // —el tope lleno, el mail ya invitado, el plan vencido—, y la pantalla lo
     // muestra tal cual porque los mensajes vienen escritos para leerse.
-    return NextResponse.json({ error: resultado.error }, { status: 409 });
+    return err((_, aviso) => aviso(resultado.error), 409);
   }
   return NextResponse.json({ ok: true, asiento: resultado.asiento });
 }
@@ -72,16 +71,16 @@ export async function DELETE(request: Request) {
 
   let crudo: unknown;
   try { crudo = await request.json(); } catch {
-    return NextResponse.json({ error: 'Solicitud inválida.' }, { status: 400 });
+    return err(t => t('Solicitud inválida.'), 400);
   }
   const id = (crudo as { id?: unknown })?.id;
   if (typeof id !== 'string' || !id) {
-    return NextResponse.json({ error: 'Falta el asiento.' }, { status: 400 });
+    return err(t => t('Falta el asiento.'), 400);
   }
 
   const resultado = await revocarAsiento(quien.id, id);
   if (!resultado.ok) {
-    return NextResponse.json({ error: resultado.error ?? 'No se pudo revocar.' }, { status: 409 });
+    return err((_, aviso) => aviso(resultado.error), 409);
   }
   return NextResponse.json({ ok: true });
 }

@@ -49,6 +49,35 @@ const NOMBRES_TROPICO = [
   'Dic–Feb', 'Mar–May', 'Jun–Ago', 'Sep–Nov',
 ] as const;
 
+/**
+ * Las cuatro fechas de referencia del panel de sombras, en este orden: 21 de
+ * diciembre, 21 de marzo, 21 de junio y 23 de septiembre.
+ *
+ * Estaban escritas en el panel con los nombres del sur, así que a un predio de
+ * España le ofrecía el 21 de diciembre como «verano» para mirar hasta dónde
+ * llega la sombra de una casa.
+ */
+export const DIAS_CLAVE = [355, 80, 172, 266] as const;
+
+const FECHAS_CLAVE_SUR = [
+  '21 dic (verano)', '21 mar (otoño)', '21 jun (invierno)', '23 sep (primavera)',
+] as const;
+const FECHAS_CLAVE_NORTE = [
+  '21 dic (invierno)', '21 mar (primavera)', '21 jun (verano)', '23 sep (otoño)',
+] as const;
+const FECHAS_CLAVE_TROPICO = [
+  '21 dic', '21 mar', '21 jun', '23 sep',
+] as const;
+
+/** El rótulo de cada fecha de `DIAS_CLAVE`, en el mismo orden. */
+export function nombresDeFechasClave(lat: number | null | undefined): readonly string[] {
+  switch (hemisferioDe(lat)) {
+    case 'sur':   return FECHAS_CLAVE_SUR;
+    case 'norte': return FECHAS_CLAVE_NORTE;
+    default:      return FECHAS_CLAVE_TROPICO;
+  }
+}
+
 /** Nombre de cada trimestre, en el orden de `MESES_POR_TRIMESTRE`. */
 export function nombresDeTemporada(lat: number | null | undefined): readonly string[] {
   switch (hemisferioDe(lat)) {

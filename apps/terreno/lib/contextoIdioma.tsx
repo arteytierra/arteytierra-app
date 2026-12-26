@@ -43,6 +43,7 @@ import type { ReactNode } from 'react';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import type { Traductor } from '@arteytierra/i18n/catalogo';
 import type { Aviso } from '@/lib/aviso';
+import { avisoDeFalla } from '@/lib/falla';
 import { oracionEn, textos } from '@/lib/textos';
 import { rico, type TraductorRico } from '@/lib/enfasis';
 
@@ -160,4 +161,10 @@ export function useOracion(): (a: Aviso, opciones?: { decimales?: number }) => s
   const t = useTextos();
   const locale = useLocale();
   return useMemo(() => (a, opciones) => oracionEn(t, a, { locale, ...opciones }), [t, locale]);
+}
+
+/** Qué se dice de un error atrapado, en el idioma de la pantalla. Ver `avisoDeFalla`. */
+export function useFalla(): (e: unknown, sino: string) => string {
+  const decir = useOracion();
+  return useMemo(() => (e, sino) => decir(avisoDeFalla(e, sino)), [decir]);
 }

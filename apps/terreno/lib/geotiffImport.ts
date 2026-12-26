@@ -7,6 +7,7 @@
  */
 import { fromArrayBuffer } from 'geotiff';
 import proj4 from 'proj4';
+import { Falla } from './falla';
 
 export interface GeoTIFFOverlay {
   url:    string;                          // dataURL PNG
@@ -34,6 +35,19 @@ export function proj4Def(epsg: number | null): string | null {
   return null;
 }
 
+/** Por qué no se pudo leer un GeoTIFF. */
+export const FALLAS_GEOTIFF = {
+  sin_proyeccion: 'El GeoTIFF no dice en qué proyección está. Reproyectalo a WGS84 o UTM WGS84.',
+  proyeccion: 'Proyección no soportada (EPSG {epsg}). Reproyectá el GeoTIFF a WGS84 o UTM WGS84.',
+  sin_bandas: 'El GeoTIFF no tiene bandas.',
+  es_imagen: 'El archivo tiene {bandas} bandas: parece una imagen, no un modelo de elevación. Para calcarlo de fondo usá «Pegar plano».',
+  sin_cotas: 'El GeoTIFF no tiene cotas válidas.',
+} as const;
+
+export const proyeccionNoSoportada = (epsg: number | null): Falla => new Falla(epsg === null
+  ? { clave: FALLAS_GEOTIFF.sin_proyeccion }
+  : { clave: FALLAS_GEOTIFF.proyeccion, datos: { epsg: String(epsg) } });
+
 export async function cargarGeoTIFF(file: File): Promise<GeoTIFFOverlay> {
   const buf = await file.arrayBuffer();
   const tiff = await fromArrayBuffer(buf);
@@ -42,7 +56,7 @@ export async function cargarGeoTIFF(file: File): Promise<GeoTIFFOverlay> {
   const gk = (image.getGeoKeys() ?? {}) as Record<string, number>;
   const epsg = gk['ProjectedCSTypeGeoKey'] ?? gk['GeographicTypeGeoKey'] ?? null;
   const def = proj4Def(epsg);
-  if (!def) throw new Error(`Proyección no soportada (EPSG ${epsg}). Reproyectá el GeoTIFF a WGS84 o UTM WGS84.`);
+  if (!def) throw proyeccionNoSoportada(epsg);
 
   // Esquinas del bounding box en el CRS del archivo → WGS84
   const bbox = image.getBoundingBox();

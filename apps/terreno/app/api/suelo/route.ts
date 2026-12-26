@@ -2,6 +2,7 @@ import { SITE_ORIGIN } from '@/lib/http';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { requierePlan } from '@/lib/auth/apiGuard';
 import { perfilSoilGridsCog } from '@/lib/soilgridsCog';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -113,6 +114,10 @@ function vencimiento(ms: number): Promise<never> {
   return new Promise((_, rechazar) => setTimeout(() => rechazar(new Error('presupuesto agotado')), ms));
 }
 
+async function err(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
+}
+
 export async function GET(req: Request) {
   const arranque = Date.now();
   const restanteMs = () => PRESUPUESTO_MS - (Date.now() - arranque);
@@ -123,12 +128,12 @@ export async function GET(req: Request) {
   const p   = new URL(req.url).searchParams;
   const lat = p.get('lat');
   const lng = p.get('lng');
-  if (!lat || !lng) return new Response('Missing lat/lng', { status: 400 });
+  if (!lat || !lng) return err(t => t('Faltan lat/lng.'), 400);
 
   const latN = parseFloat(lat);
   const lngN = parseFloat(lng);
-  if (!Number.isFinite(latN) || !Number.isFinite(lngN)) return new Response('Bad lat/lng', { status: 400 });
-  if (latN < -90 || latN > 90) return new Response('lat fuera de rango', { status: 400 });
+  if (!Number.isFinite(latN) || !Number.isFinite(lngN)) return err(t => t('lat/lng no son números.'), 400);
+  if (latN < -90 || latN > 90) return err(t => t('Coordenadas fuera de rango.'), 400);
 
   // Redondear a 3 decimales (~110 m): la clave de caché no puede ser más fina
   // que el dato, o se guardan mil entradas idénticas del mismo píxel.
@@ -165,14 +170,12 @@ export async function GET(req: Request) {
     if ('texto' in r) {
       texto = r.texto;
     } else if (!valeReintentar(r.status)) {
-      return new Response(JSON.stringify({ error: `SoilGrids rechazó la consulta (${r.status}).` }), { status: r.status, headers: HDRS });
+      return err(t => t('SoilGrids rechazó la consulta ({codigo}).', { codigo: r.status }), r.status);
     } else {
       // Se cayeron los dos caminos. El mensaje dice qué pasó y qué hacer, porque
       // "503" no le dice nada a quien está midiendo un campo.
       return new Response(JSON.stringify({
-        error: 'No se pudo leer SoilGrids (ISRIC) ni desde los rásters ni desde la API de '
-             + 'consulta. El dato del punto existe: volvé a tocar «Analizar suelo» en un minuto. '
-             + 'Cuando entre queda guardado 30 días y no se vuelve a pedir.',
+        error: await decirEnLaRuta(t => t('No se pudo leer SoilGrids (ISRIC) ni desde los rásters ni desde la API de consulta. El dato del punto existe: volvé a tocar «Analizar suelo» en un minuto. Cuando entre queda guardado 30 días y no se vuelve a pedir.')),
         status: r.status,
       }), { status: 503, headers: HDRS });
     }

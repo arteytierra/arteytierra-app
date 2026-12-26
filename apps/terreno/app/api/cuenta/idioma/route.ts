@@ -3,6 +3,11 @@ import { cookies } from 'next/headers';
 import { esLocale } from '@arteytierra/i18n/config';
 import { createSupabaseServerClient } from '@/lib/db/server';
 import { idiomasHabilitados } from '@/lib/idiomas';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
+
+async function no(decir: Decir, status: number) {
+  return NextResponse.json({ error: await decirEnLaRuta(decir) }, { status });
+}
 
 /**
  * El idioma de la cuenta se guarda en dos lados, y los dos hacen falta.
@@ -23,14 +28,14 @@ export async function PATCH(request: Request) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) {
-    return NextResponse.json({ error: 'Tu sesión venció. Volvé a ingresar.' }, { status: 401 });
+    return no(t => t('Tu sesión venció. Volvé a ingresar.'), 401);
   }
 
   let raw: unknown;
   try {
     raw = await request.json();
   } catch {
-    return NextResponse.json({ error: 'Solicitud inválida.' }, { status: 400 });
+    return no(t => t('Solicitud inválida.'), 400);
   }
 
   const pedido = (raw as { locale?: unknown })?.locale;
@@ -40,7 +45,7 @@ export async function PATCH(request: Request) {
   // que existen: un `fr` por acá no puede habilitar una interfaz que no está
   // escrita, por mucho que `Locale` lo acepte como tipo.
   if (!esLocale(locale) || !idiomasHabilitados().includes(locale)) {
-    return NextResponse.json({ error: 'Ese idioma no está disponible.' }, { status: 400 });
+    return no(t => t('Ese idioma no está disponible.'), 400);
   }
 
   const { error } = await supabase
@@ -50,7 +55,7 @@ export async function PATCH(request: Request) {
     .eq('id', user.id);
   if (error) {
     console.error('[account_locale_update]', error.message);
-    return NextResponse.json({ error: 'No pudimos guardar el idioma. Probá nuevamente.' }, { status: 503 });
+    return no(t => t('No pudimos guardar el idioma. Probá nuevamente.'), 503);
   }
 
   const jar = await cookies();

@@ -1,7 +1,9 @@
 import { SITE_ORIGIN } from '@/lib/http';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { requierePlan } from '@/lib/auth/apiGuard';
-import { leerPredio, pedirEstadistica, type RespuestaEstadistica } from '@/lib/sateliteServidor';
+import {
+  leerPredio, pedirEstadistica, PLANTILLAS_SATELITE, type RespuestaEstadistica,
+} from '@/lib/sateliteServidor';
 import {
   cuerpoEstadistica, sateliteHabilitado, ATRIBUCION_SATELITE, TTL_SATELITE_S,
 } from '@/lib/satelite';
@@ -11,6 +13,7 @@ import {
   FUENTE_LLUVIA_MENSUAL, FUENTE_VEGETACION, PRIMER_ANIO,
   type FechaVegetacion, type SerieVegetacion,
 } from '@/lib/vegetacion';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * El vigor y la humedad de la vegetación del predio, y la lluvia para leerlos.
@@ -52,8 +55,8 @@ const A_LA_VEZ = 4;
 
 const TTL_ANIO_CERRADO_S = 365 * 24 * 60 * 60;
 
-function err(mensaje: string, status: number): Response {
-  return new Response(JSON.stringify({ error: mensaje }), { status, headers: HDRS });
+async function err(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }
 
 /** Corre `tarea` sobre la lista, de a `cuantas` a la vez. */
@@ -105,17 +108,17 @@ async function traerLluvia(lat: number, lng: number, hoy: Date): Promise<Record<
 
 export async function GET(req: Request) {
   if (!sateliteHabilitado()) {
-    return err('La medición satelital todavía no está disponible.', 404);
+    return err(t => t('La medición satelital todavía no está disponible.'), 404);
   }
 
   const bloqueo = await requierePlan('analisis.cobertura');
   if (bloqueo) return bloqueo;
 
   const proyecto = (new URL(req.url).searchParams.get('proyecto') ?? '').trim();
-  if (!/^[0-9a-f-]{36}$/i.test(proyecto)) return err('Falta el proyecto.', 400);
+  if (!/^[0-9a-f-]{36}$/i.test(proyecto)) return err(t => t('Falta el proyecto.'), 400);
 
   const predio = await leerPredio(proyecto);
-  if (!predio.ok) return err(predio.mensaje, predio.status);
+  if (!predio.ok) return err((_, aviso) => aviso(predio.aviso), predio.status);
 
   const inicio = Date.now();
   const queda = () => PRESUPUESTO_MS - (Date.now() - inicio);
@@ -172,7 +175,7 @@ export async function GET(req: Request) {
   const falla = corte as Extract<RespuestaEstadistica, { ok: false }> | null;
   if (porAnio.size === 0) {
     return err(
-      falla?.mensaje ?? 'El servicio satelital no respondió, probá de nuevo en un rato.',
+      (_, aviso) => aviso(falla?.aviso ?? { clave: PLANTILLAS_SATELITE.sin_respuesta }),
       falla?.status ?? 503,
     );
   }

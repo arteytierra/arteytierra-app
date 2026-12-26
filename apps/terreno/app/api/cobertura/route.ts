@@ -1,6 +1,7 @@
 import { SITE_ORIGIN } from '@/lib/http';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { requierePlan } from '@/lib/auth/apiGuard';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Cobertura del suelo (C3) — ESA WorldCover 10 m vía Microsoft Planetary Computer.
@@ -35,9 +36,9 @@ export async function POST(req: Request) {
   if (bloqueo) return bloqueo;
 
   let body: Body;
-  try { body = await req.json() as Body; } catch { return err('JSON inválido', 400); }
+  try { body = await req.json() as Body; } catch { return err(t => t('JSON inválido.'), 400); }
   const moj = body.mojones ?? [];
-  if (moj.length < 3) return err('Se necesitan al menos 3 mojones.', 400);
+  if (moj.length < 3) return err(t => t('Se necesitan al menos 3 mojones.'), 400);
 
   // Centroide para clave de caché y búsqueda del tile
   const cLat = moj.reduce((s, m) => s + m.lat, 0) / moj.length;
@@ -57,16 +58,16 @@ export async function POST(req: Request) {
       // 25 s: con el histograma de abajo suman 55 y el techo del plan es 60.
       signal: AbortSignal.timeout(25_000),
     });
-    if (!r.ok) return err(`Planetary Computer respondió ${r.status}.`, 502);
+    if (!r.ok) return err(t => t('Planetary Computer respondió {codigo}.', { codigo: r.status }), 502);
     const js = await r.json() as { features?: Array<{ id: string; properties?: Record<string, unknown> }> };
     items = (js.features ?? []).map(f => ({
       id: f.id,
       year: f.id.includes('2021') ? 2021 : f.id.includes('2020') ? 2020 : 0,
     })).sort((a, b) => b.year - a.year);
   } catch {
-    return err('No se pudo consultar la cobertura (Planetary Computer no disponible).', 503);
+    return err(t => t('No se pudo consultar la cobertura (Planetary Computer no disponible).'), 503);
   }
-  if (items.length === 0) return err('Sin datos de cobertura para esta ubicación.', 404);
+  if (items.length === 0) return err(t => t('Sin datos de cobertura para esta ubicación.'), 404);
   const item = items[0]!;
 
   // 2) titiler statistics — histograma categórico del polígono
@@ -81,24 +82,24 @@ export async function POST(req: Request) {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify(feature), signal: AbortSignal.timeout(30_000),
     });
-    if (!r.ok) return err(`No se pudo calcular la cobertura (${r.status}).`, 502);
+    if (!r.ok) return err(t => t('No se pudo calcular la cobertura ({codigo}).', { codigo: r.status }), 502);
     stats = await r.json();
   } catch {
-    return err('El cálculo de cobertura tardó demasiado, reintentá.', 503);
+    return err(t => t('El cálculo de cobertura tardó demasiado, reintentá.'), 503);
   }
 
   // Extrae histograma [[counts],[classValues]]
   const hist = (stats as { properties?: { statistics?: { map_b1?: { histogram?: [number[], number[]] } } } })
     ?.properties?.statistics?.map_b1?.histogram;
-  if (!hist || !hist[0] || !hist[1]) return err('Respuesta de cobertura sin datos.', 502);
+  if (!hist || !hist[0] || !hist[1]) return err(t => t('Respuesta de cobertura sin datos.'), 502);
 
   const payload = JSON.stringify({ counts: hist[0], clases: hist[1], item: item.id, year: item.year });
   await cacheSet(dbKey, { raw: payload }, CACHE_TTL);
   return new Response(payload, { status: 200, headers: HDRS });
 }
 
-function err(msg: string, status: number) {
-  return new Response(JSON.stringify({ error: msg }), { status, headers: HDRS });
+async function err(decir: Decir, status: number) {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }
 
 function bboxArea(moj: Array<{ lat: number; lng: number }>): number {

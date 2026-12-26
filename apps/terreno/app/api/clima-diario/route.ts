@@ -2,6 +2,7 @@ import { SITE_ORIGIN } from '@/lib/http';
 import { calcularExtremos, type SerieDiaria } from '@/lib/climaExtremos';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { requierePlan } from '@/lib/auth/apiGuard';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 const HDRS      = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': SITE_ORIGIN };
 const CACHE_TTL = 60 * 60 * 24 * 90; // 90 días — reanálisis histórico, casi estático
@@ -29,6 +30,10 @@ async function openCache(): Promise<Cache | null> {
  */
 export const maxDuration = 60;
 
+async function err(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
+}
+
 export async function GET(req: Request) {
   const bloqueo = await requierePlan('analisis.clima');
   if (bloqueo) return bloqueo;
@@ -36,7 +41,7 @@ export async function GET(req: Request) {
   const p   = new URL(req.url).searchParams;
   const lat = p.get('lat');
   const lng = p.get('lng');
-  if (!lat || !lng) return new Response('Missing lat/lng', { status: 400 });
+  if (!lat || !lng) return err(t => t('Faltan lat/lng.'), 400);
 
   // Redondeo a 2 decimales (~1 km — bajo la resolución de ERA5 pero estable para caché)
   const latR = parseFloat(lat).toFixed(2);
@@ -67,11 +72,11 @@ export async function GET(req: Request) {
   try {
     res = await fetch(url, { signal: AbortSignal.timeout(40_000) });
   } catch {
-    return new Response(JSON.stringify({ error: 'Open-Meteo no disponible, reintentá en unos segundos.' }), { status: 503, headers: HDRS });
+    return err(t => t('Open-Meteo no disponible, reintentá en unos segundos.'), 503);
   }
 
   if (!res.ok) {
-    return new Response(JSON.stringify({ error: `Open-Meteo respondió con error ${res.status}.` }), { status: res.status, headers: HDRS });
+    return err(t => t('Open-Meteo respondió con error {codigo}.', { codigo: res.status }), res.status);
   }
 
   let raw: {
@@ -88,12 +93,12 @@ export async function GET(req: Request) {
   try {
     raw = await res.json();
   } catch {
-    return new Response(JSON.stringify({ error: 'Respuesta inválida de Open-Meteo.' }), { status: 502, headers: HDRS });
+    return err(t => t('Respuesta inválida de Open-Meteo.'), 502);
   }
 
   const d = raw.daily;
   if (!d?.time?.length) {
-    return new Response(JSON.stringify({ error: 'Open-Meteo no devolvió serie diaria para este punto.' }), { status: 502, headers: HDRS });
+    return err(t => t('Open-Meteo no devolvió serie diaria para este punto.'), 502);
   }
 
   const serie: SerieDiaria = {
@@ -111,7 +116,7 @@ export async function GET(req: Request) {
   });
 
   if (!extremos) {
-    return new Response(JSON.stringify({ error: 'Serie insuficiente para calcular extremos.' }), { status: 502, headers: HDRS });
+    return err(t => t('Serie insuficiente para calcular extremos.'), 502);
   }
 
   const payload = JSON.stringify(extremos);

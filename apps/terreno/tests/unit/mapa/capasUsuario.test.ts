@@ -7,8 +7,10 @@ import {
   carpetaEscalaPara,
   crearCapasKeyline,
   idKeyline,
+  nombreDeCapa,
   tieneEscalaCompleta,
 } from '../../../lib/capasUsuario';
+import { textos } from '../../../lib/textos';
 
 /**
  * Las carpetas de la Escala de permanencia se identifican por id.
@@ -99,5 +101,41 @@ describe('las carpetas de la Escala de permanencia', () => {
     // La degradación de `capaDeElemento`, que es la que escondía el error.
     expect(capaDeElemento('keyline-4', CAPAS_USUARIO_INICIAL)).toBe(idKeyline(3));
     expect(capaDeElemento('no-existe', CAPAS_USUARIO_INICIAL)).toBe(CAPA_DEFAULT_ID);
+  });
+});
+
+/**
+ * El nombre de una carpeta se guarda en castellano y se muestra traducido.
+ *
+ * Se guarda así porque el mismo proyecto lo puede abrir alguien en otro idioma,
+ * y porque dos partes del código la buscan por ese texto. Pero en cuanto alguien
+ * le cambia el nombre, el nombre es suyo.
+ */
+describe('cómo se lee el nombre de una carpeta', () => {
+  const t = textos('pt');
+
+  it('las nueve que trae la app salen en el idioma de la pantalla', () => {
+    expect(CAPAS_USUARIO_INICIAL.map(c => nombreDeCapa(c, t))).toEqual([
+      'Desenhos', '1 · Clima', '2 · Geografia', '3 · Água', '4 · Acessos',
+      '5 · Sistemas', '6 · Estruturas', '7 · Subdivisões', '8 · Solo',
+    ]);
+  });
+
+  it('y en castellano salen como se guardaron', () => {
+    const es = textos('es');
+    expect(CAPAS_USUARIO_INICIAL.map(c => nombreDeCapa(c, es)))
+      .toEqual(CAPAS_USUARIO_INICIAL.map(c => c.nombre));
+  });
+
+  it('LA QUE ALGUIEN RENOMBRÓ SALE COMO LA ESCRIBIÓ', () => {
+    expect(nombreDeCapa({ id: idKeyline(2), nombre: 'Agua de la casa' }, t)).toBe('Agua de la casa');
+    // Aunque la palabra esté en el catálogo: le sacó el número, es suya.
+    expect(nombreDeCapa({ id: idKeyline(2), nombre: 'Agua' }, t)).toBe('Agua');
+    expect(nombreDeCapa({ id: CAPA_DEFAULT_ID, nombre: 'Agua' }, t)).toBe('Agua');
+  });
+
+  it('y una carpeta propia tampoco se traduce, aunque se llame igual que una de la app', () => {
+    expect(nombreDeCapa({ id: 'c3f0a1b2', nombre: '4 · Accesos' }, t)).toBe('4 · Accesos');
+    expect(nombreDeCapa({ id: 'c3f0a1b2', nombre: 'Dibujos' }, t)).toBe('Dibujos');
   });
 });

@@ -2,7 +2,8 @@ import 'server-only';
 import { createClient } from '@supabase/supabase-js';
 import { createSupabaseServerClient } from '@/lib/db/server';
 import { PLANES, type Plan } from '@/lib/entitlements';
-import { mensajeDeRechazo, type Asiento } from '@/lib/asientos';
+import { mensajeDeRechazo, PLANTILLAS_ASIENTO, type Asiento } from '@/lib/asientos';
+import type { Aviso } from '@/lib/aviso';
 
 /**
  * Los asientos de Estudio del lado del servidor.
@@ -12,11 +13,9 @@ import { mensajeDeRechazo, type Asiento } from '@/lib/asientos';
  * quién ve y escribe qué. La única excepción es `planPorAsientoServiceRole`,
  * que existe para el informe público, donde no hay sesión del dueño.
  *
- * Los mensajes de error que vuelven de la base ya están escritos para que los
- * lea una persona: el trigger `terreno.limite_asientos()` los redacta en
- * castellano con el prefijo de la regla que falló. Acá se traducen los dos
- * errores que no vienen de un RAISE propio —el del índice único y el del
- * CHECK del mail— y el resto se pasa tal cual.
+ * Lo que sale mal vuelve como un `Aviso` y no como un texto: el rechazo de la
+ * base se reconoce acá (`mensajeDeRechazo`) y lo cierra la ruta, que es la que
+ * sabe en qué idioma está leyendo quien administra los asientos.
  */
 
 const COLUMNAS = 'id, email, nota, invitado_el, revocado_el';
@@ -69,7 +68,7 @@ export async function leerMiAsiento(email: string): Promise<Asiento | null> {
   return aAsiento(data as Record<string, unknown>);
 }
 
-export type ResultadoAsiento = { ok: true; asiento: Asiento } | { ok: false; error: string };
+export type ResultadoAsiento = { ok: true; asiento: Asiento } | { ok: false; error: Aviso };
 
 /** Invita una cuenta. El mail ya tiene que venir normalizado. */
 export async function invitarAsiento(
@@ -83,7 +82,7 @@ export async function invitarAsiento(
     .maybeSingle();
 
   if (error) return { ok: false, error: mensajeDeRechazo(error) };
-  if (!data) return { ok: false, error: 'No se pudo invitar.' };
+  if (!data) return { ok: false, error: { clave: PLANTILLAS_ASIENTO.no_se_invito } };
   return { ok: true, asiento: aAsiento(data as Record<string, unknown>) };
 }
 
@@ -91,8 +90,10 @@ export async function invitarAsiento(
  *
  *  No borra la fila. Un asiento es parte de lo que se cobró, y saber que una
  *  cuenta estuvo adentro tres meses importa si mañana alguien reclama. */
-export async function revocarAsiento(userId: string, id: string): Promise<{ ok: boolean; error?: string }> {
-  if (!id) return { ok: false, error: 'Falta el asiento.' };
+export async function revocarAsiento(
+  userId: string, id: string,
+): Promise<{ ok: true } | { ok: false; error: Aviso }> {
+  if (!id) return { ok: false, error: { clave: PLANTILLAS_ASIENTO.falta } };
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .schema('terreno').from('asientos')
@@ -102,10 +103,10 @@ export async function revocarAsiento(userId: string, id: string): Promise<{ ok: 
     .is('revocado_el', null)
     .select('id')
     .maybeSingle();
-  if (error) return { ok: false, error: error.message || 'No se pudo revocar.' };
+  if (error) return { ok: false, error: { clave: error.message || PLANTILLAS_ASIENTO.no_se_revoco } };
   // Sin fila: o no existe, o es de otra persona, o ya estaba revocado. Las
   // tres se contestan igual para no confirmar cuál fue.
-  if (!data) return { ok: false, error: 'Ese asiento no está vigente.' };
+  if (!data) return { ok: false, error: { clave: PLANTILLAS_ASIENTO.no_vigente } };
   return { ok: true };
 }
 

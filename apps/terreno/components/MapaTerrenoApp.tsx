@@ -98,7 +98,7 @@ import { volumenM3, miles } from '@/lib/unidades';
 import { crearCuencaGuardada, type CuencaGuardada, type ParamsCuenca } from '@/lib/cuencasGuardadas';
 import { crearRepresaGuardada, migrarRepresasGuardadas, type RepresaGuardada, type FichaRepresa } from '@/lib/represasGuardadas';
 import { perdidaSuelo, type EntradaUSLE, type PerdidaSuelo } from '@/lib/usle';
-import { simplificarAnillo, sugerirCaminoRelieve, sugerirCaminosAcceso, analizarRelieve, type AnalisisTopoIntegral, type ZonaVivienda, type SitioRepresa } from '@/lib/cuencaHidro';
+import { CRUCE, simplificarAnillo, sugerirCaminoRelieve, sugerirCaminosAcceso, analizarRelieve, type AnalisisTopoIntegral, type ZonaVivienda, type SitioRepresa } from '@/lib/cuencaHidro';
 import { CuencaPanel, type CuencaInputs } from './CuencaPanel';
 import type { RedAguaResumen, RedAguaInputs } from '@/lib/hidraulica';
 import { colorServicio, type TipoServicio } from '@/lib/servicios';
@@ -131,7 +131,8 @@ import { EscenariosPanel, type EscenarioMeta } from './EscenariosPanel';
 import { BLOQUES, GRUPOS_BLOQUE, type BloqueDef } from '@/lib/bloques';
 import { ELEMENTOS, GRUPOS_ELEMENTO, type ElementoPreset } from '@/lib/elementos';
 import type { ResultadoKeyline } from '@/lib/keyline';
-import { avisoGuardado, textoDeAviso } from '@/lib/aviso';
+import { avisoGuardado } from '@/lib/aviso';
+import { avisoDeFalla } from '@/lib/falla';
 import { Modal, type ModalState } from './Modal';
 import { estaDibujando, agregarVertice, quitarUltimoVertice, tieneVertices, etiquetaModo, NOMBRE_HERRAMIENTA, type ModoMapa, type HerramientaDibujo } from '@/lib/mapa/modoMapa';
 import { cerrarDibujo, motivoNoCierra, faltanVertices, tipoBaseDe, cierraSola, rectanguloDesdeEsquinas, VERTICES_MINIMOS } from '@/lib/mapa/cerrarDibujo';
@@ -239,35 +240,22 @@ interface Props {
  * `textos(locale)` porque es el que monta el proveedor y no puede leer su
  * propio contexto.
  *
- * **No se traducen los nombres de los objetos que se dibujan** —«Swale 3»,
- * «Cortina rompevientos (120 m)», «Keyline 820 m», «Espejo de agua 2»,
- * «Acceso bebedero 1»—, y no es un olvido. Esos nombres se **guardan en el
- * proyecto** y salen en el DXF y en el GeoJSON: no se vuelven a dibujar desde
- * una clave, así que traducirlos no cambiaría el idioma de un proyecto viejo
- * —cambiaría el de los objetos nuevos y nada más—, y un proyecto donde cada
- * dibujo habla del idioma que tenía puesto quien lo hizo es peor que uno
- * entero en castellano.
+ * **Los objetos que la app pone en el plano nacen en el idioma de quien los
+ * pone** —«Swale 3», «Cortina rompevientos (120 m)», «Acceso bebedero 1»—, con
+ * `t()` en el momento de crearlos. Se guardan escritos así y desde ahí son un
+ * dato del proyecto, igual que si los hubiera tipeado la persona: no se vuelven
+ * a traducir si después cambia de idioma, y salen así en el DXF y en el
+ * GeoJSON. Hasta el 26/12/2026 nacían siempre en castellano, y quien trabaja en
+ * portugués terminaba con un plano para su cliente en un idioma que no eligió.
  *
- * Y hay una razón más dura, que ya estuvo a punto de romper algo: el nombre
- * del espejo de agua se numera contando los que ya hay con
- * `nombre.startsWith('Espejo de agua')`. Es un nombre que se usa como dato.
- * Traducirlo habría hecho que el contador no encontrara ninguno y que todos
- * los espejos nuevos se llamaran «Espejo de agua 1».
+ * El espejo de agua se numera contando los que ya hay, así que el contador
+ * busca con el mismo `t()` con el que se escribió el nombre.
  *
- * La regla, entonces: **lo que se muestra se traduce; lo que se guarda o se
- * compara, no.** Si alguna vez hay que traducir un nombre guardado, primero
- * tiene que dejar de ser el dato con el que se lo compara.
+ * Lo que se compara contra un valor fijo —`pin.capa`, los `tipo`, las
+ * categorías del presupuesto— sigue guardado en castellano y se traduce al
+ * mostrarlo.
  */
 
-function errMsgApp(err: unknown): string {
-  if (err instanceof Error) return err.message;
-  if (err && typeof err === 'object') {
-    const o = err as Record<string, unknown>;
-    const parts = [o['message'], o['details'], o['hint'], o['code']].filter(Boolean).map(String);
-    if (parts.length) return parts.join(' · ');
-  }
-  return String(err);
-}
 /** Lo que se contesta cuando una cortina no tiene contra qué orientarse.
  *
  *  Va en una sola línea, aunque pase a lo ancho: la clave del catálogo es la
@@ -637,8 +625,8 @@ export function MapaTerrenoApp({
   const fuenteRelieveNombre = useMemo(() => {
     if (demPropio) return demPropio.nombre;
     const f = grillaActiva?.fuente;
-    return f ? ETIQUETA_RELIEVE[f] : null;
-  }, [demPropio, grillaActiva]);
+    return f ? t(ETIQUETA_RELIEVE[f]) : null;
+  }, [demPropio, grillaActiva, t]);
 
   /** El candado de topografía, que además del plan mira el tamaño del predio:
    *  la muestra gratis de Semilla está acotada por superficie. Se calcula una
@@ -728,7 +716,7 @@ export function MapaTerrenoApp({
         },
       ) });
     } catch (e) {
-      setModal({ type: 'alert', message: e instanceof Error ? e.message : t('No se pudo leer el modelo de elevación.') });
+      setModal({ type: 'alert', message: traducirAviso(t, avisoDeFalla(e, 'No se pudo leer el modelo de elevación.')) });
     }
   }, [mojones, t]);
 
@@ -1019,7 +1007,7 @@ export function MapaTerrenoApp({
     if (!swales) return;
     const nuevos = swales.swales.map((sw, i) => {
       const cam = crearCamino(sw.puntos);
-      return { ...cam, nombre: `Swale ${i + 1} (${sw.cota.toFixed(0)} m · ${sw.volumen_m3} m³)`, color: '#00838F', longitud_m: sw.longitud_m };
+      return { ...cam, nombre: t('Swale {n} ({cota} m · {volumen} m³)', { n: i + 1, cota: sw.cota.toFixed(0), volumen: sw.volumen_m3 }), color: '#00838F', longitud_m: sw.longitud_m };
     });
     setCaminos(prev => [...prev, ...nuevos]);
     setModal({ type: 'alert', message: t('Se colocaron {cuantos} swales en el plano (pestaña Caminos). Podés editarlos o exportarlos.', { cuantos: nuevos.length }) });
@@ -1039,11 +1027,11 @@ export function MapaTerrenoApp({
     if (!cortafuegos) return;
     const nuevos = cortafuegos.lineas.map((cf, i) => {
       const cam = crearCamino(cf.puntos);
-      return { ...cam, nombre: `Cortafuego ${i + 1} (${cf.longitud_m} m)`, color: '#E65100', longitud_m: cf.longitud_m };
+      return { ...cam, nombre: t('Cortafuego {n} ({largo} m)', { n: i + 1, largo: cf.longitud_m }), color: '#E65100', longitud_m: cf.longitud_m };
     });
     setCaminos(prev => [...prev, ...nuevos]);
     setModal({ type: 'alert', message: t('Se colocaron {cuantos} cortafuegos en el plano (pestaña Caminos).', { cuantos: nuevos.length }) });
-  }, [cortafuegos]);
+  }, [cortafuegos, t]);
 
   // La ficha del ecosistema del predio. Se pide acá arriba —y no junto a la
   // aptitud, que es donde se usaba— porque las cortinas también la necesitan:
@@ -1092,11 +1080,11 @@ export function MapaTerrenoApp({
     // Se persiste la franja de plantación como dibujo (polígono editable).
     setDibujos(d => [...d, {
       id: crypto.randomUUID(), tipo: 'poligono' as const, color: '#2E7D32', opacidad: 0.5,
-      simbolo: '🌲', nombre: `Cortina rompevientos (${cortina.ancho_m}×${cortina.alto_m} m · ${cortina.proteccion_m} m protegidos)`,
+      simbolo: '🌲', nombre: t('Cortina rompevientos ({ancho}×{alto} m · {protegidos} m protegidos)', { ancho: cortina.ancho_m, alto: cortina.alto_m, protegidos: cortina.proteccion_m }),
       capaId: capaActivaId, vertices: cortina.banda,
     }]);
     setModal({ type: 'alert', message: t('Cortina colocada en el plano ({largo} m de largo, protege {protegidos} m a sotavento). Queda como dibujo editable.', { largo: cortina.longitud_m, protegidos: cortina.proteccion_m }) });
-  }, [cortina, capaActivaId]);
+  }, [cortina, capaActivaId, t]);
 
   // ─── Silvopastura (hileras de árboles a nivel) ───────────────────────────
   const [silvopastura, setSilvopastura] = useState<ResultadoSilvo | null>(null);
@@ -1112,11 +1100,11 @@ export function MapaTerrenoApp({
     if (!silvopastura) return;
     const nuevos = silvopastura.hileras.map((h, i) => {
       const cam = crearCamino(h.puntos);
-      return { ...cam, nombre: `Hilera silvopastoril ${i + 1} (${h.arboles.length} árb.)`, color: '#2E7D32', longitud_m: h.longitud_m };
+      return { ...cam, nombre: t('Hilera silvopastoril {n} ({arboles} árb.)', { n: i + 1, arboles: h.arboles.length }), color: '#2E7D32', longitud_m: h.longitud_m };
     });
     setCaminos(prev => [...prev, ...nuevos]);
     setModal({ type: 'alert', message: t('Se colocaron {cuantos} hileras en el plano (pestaña Caminos). Los árboles quedan como referencia en la capa Silvopastura.', { cuantos: nuevos.length }) });
-  }, [silvopastura]);
+  }, [silvopastura, t]);
 
   // ─── Aptitud de uso del suelo (7.2) ──────────────────────────────────────
   //
@@ -1304,7 +1292,7 @@ export function MapaTerrenoApp({
     setDibujos(d => [...d, {
       id, tipo: 'poligono', color: '#1565C0',
       vertices: simplificarAnillo(cuenca.poligono, 30),
-      opacidad: 0.12, capaId: capaActivaId, nombre: 'Cuenca (editable)',
+      opacidad: 0.12, capaId: capaActivaId, nombre: t('Cuenca (editable)'),
     }]);
     setDibujoSelId(id);
     setModo({ k: 'dibujo', tipo: 'seleccion' });
@@ -1355,8 +1343,8 @@ export function MapaTerrenoApp({
 
       case 'pin':
         setPines(prev => [...prev, bloqueActivo
-          ? { id: crypto.randomUUID(), lat, lng, nombre: bloqueActivo.nombre, color: bloqueActivo.color, icono: bloqueActivo.icono, notas: '' }
-          : crearPin(lat, lng)]);
+          ? { id: crypto.randomUUID(), lat, lng, nombre: t(bloqueActivo.nombre), color: bloqueActivo.color, icono: bloqueActivo.icono, notas: '' }
+          : { ...crearPin(lat, lng), nombre: t('Punto de interés') }]);
         setModo(null); setBloqueActivo(null);
         return;
 
@@ -1369,7 +1357,7 @@ export function MapaTerrenoApp({
           const dLng = (e.ancho_m ?? 2) / 2 / (111_320 * Math.cos(lat * Math.PI / 180));
           setDibujos(d => [...d, {
             id, tipo: 'poligono', color: e.color, opacidad: e.opacidad,
-            simbolo: e.emoji, nombre: e.nombre, capaId: capaActivaId,
+            simbolo: e.emoji, nombre: t(e.nombre), capaId: capaActivaId,
             vertices: [
               { lat: lat + dLat, lng: lng - dLng },
               { lat: lat + dLat, lng: lng + dLng },
@@ -1381,7 +1369,7 @@ export function MapaTerrenoApp({
           setDibujos(d => [...d, {
             id, tipo: 'circulo', color: e.color,
             lat, lng, radio: e.radio_m ?? 1, opacidad: e.opacidad,
-            simbolo: e.emoji, nombre: e.nombre, capaId: capaActivaId,
+            simbolo: e.emoji, nombre: t(e.nombre), capaId: capaActivaId,
           }]);
         }
         return; // se mantiene el sello activo para colocar varios
@@ -1446,7 +1434,7 @@ export function MapaTerrenoApp({
         return;
       }
     }
-  }, [modo, procesarCuenca, alturaObs, datosShader, elementoActivo, tab, colorDibujo, capaActivaId, bloqueActivo, agregarMojon, objetoPendienteRef, setSombrasObjetos, setPines, setDibujos]);
+  }, [modo, procesarCuenca, alturaObs, datosShader, elementoActivo, tab, colorDibujo, capaActivaId, bloqueActivo, agregarMojon, objetoPendienteRef, setSombrasObjetos, setPines, setDibujos, t]);
 
   // Si el modo "agregar mojón" quedó prendido y salís de Lugar, se apaga solo.
   useEffect(() => { if (tab !== 'mojones' && modoClick) setModo(null); }, [tab, modoClick]);
@@ -1455,9 +1443,9 @@ export function MapaTerrenoApp({
   const handleIniciarZona    = useCallback((categoria: CategoriaZona) => { setModo({ k: 'zona', categoria, vertices: [] }); }, []);
   const handleFinalizarZona  = useCallback((color?: string) => {
     if (!modoZona || modoZona.vertices.length < 3) return;
-    setZonas(prev => [...prev, crearZona(modoZona.categoria, modoZona.vertices, color)]);
+    setZonas(prev => [...prev, { ...crearZona(modoZona.categoria, modoZona.vertices, color), nombre: t(CATEGORIAS_ZONA[modoZona.categoria].label) }]);
     setModo(null);
-  }, [modoZona, setZonas]);
+  }, [modoZona, setZonas, t]);
   const handleCancelarZona   = useCallback(() => setModo(null), []);
 
   // ─── Sectores ─────────────────────────────────────────────────────────────
@@ -1466,12 +1454,12 @@ export function MapaTerrenoApp({
     if (!modoSector || modoSector.vertices.length < 3) return;
     const nuevo: Sector = {
       id: crypto.randomUUID(), tipo: modoSector.tipo,
-      nombre: TIPOS_SECTOR[modoSector.tipo].label,
+      nombre: t(TIPOS_SECTOR[modoSector.tipo].label),
       vertices: modoSector.vertices, notas: '', auto: false, color,
     };
     setSectores(prev => [...prev, nuevo]);
     setModo(null);
-  }, [modoSector, setSectores]);
+  }, [modoSector, setSectores, t]);
   const handleCancelarSector  = useCallback(() => setModo(null), []);
 
   const handleAplicarSectorAuto = useCallback((sector: Sector) => {
@@ -1498,9 +1486,9 @@ export function MapaTerrenoApp({
       return;
     }
     const c = crearCamino(modoCamino.vertices);
-    setCaminos(prev => [...prev, { ...c, color: color ?? c.color }]);
+    setCaminos(prev => [...prev, { ...c, nombre: t('Camino'), color: color ?? c.color }]);
     setModo(null);
-  }, [modoCamino, mojones, setCaminos]);
+  }, [modoCamino, mojones, setCaminos, t]);
   const handleCancelarCamino  = useCallback(() => setModo(null), []);
 
   // Optimiza un camino: lo reruta entre sus extremos siguiendo crestas/parteaguas,
@@ -1516,19 +1504,19 @@ export function MapaTerrenoApp({
     if (res.cruces.length) {
       setPines(prev => [...prev, ...res.cruces.map(cr => ({
         id: crypto.randomUUID(), lat: cr.lat, lng: cr.lng,
-        nombre: cr.tipo === 'puente' ? 'Puente' : 'Alcantarilla / tubo',
-        icono: cr.tipo === 'puente' ? '🌉' : '🚧', color: '#6D4C41',
-        notas: `Cruce de vertiente (${cr.tipo}) sobre el camino "${camino.nombre}"`,
+        nombre: t(CRUCE[cr.tipo].nombre), icono: CRUCE[cr.tipo].icono, color: '#6D4C41',
+        notas: t('Cruce de vertiente ({tipo}) sobre el camino "{camino}"', { tipo: t(CRUCE[cr.tipo].corto), camino: camino.nombre }),
       }))]);
     }
     // Tres oraciones enteras y no un texto armado a pedazos: el orden de
     // «cruces» y «pin» no es el mismo en otro idioma, y un texto concatenado
     // es invisible para el guardia de cobertura.
+    const tipos = res.cruces.map(c => t(CRUCE[c.tipo].corto)).join(', ');
     const cruceTxt = res.cruces.length === 0
       ? t(' · sin cruces de vertiente')
       : res.cruces.length === 1
-      ? t(' · 1 cruce de vertiente: {tipos} (marcado con pin)', { tipos: res.cruces.map(c => c.tipo).join(', ') })
-      : t(' · {cuantos} cruces de vertiente: {tipos} (marcados con pin)', { cuantos: res.cruces.length, tipos: res.cruces.map(c => c.tipo).join(', ') });
+      ? t(' · 1 cruce de vertiente: {tipos} (marcado con pin)', { tipos })
+      : t(' · {cuantos} cruces de vertiente: {tipos} (marcados con pin)', { cuantos: res.cruces.length, tipos });
     // Y la oración que las cierra también va entera, por el mismo motivo.
     // Estaba escrita como literal de plantilla —la comilla invertida— y así
     // no la veía nadie: el guardia mira la comilla simple y la doble. Es la
@@ -1550,7 +1538,7 @@ export function MapaTerrenoApp({
         cruces: cruceTxt,
       }),
     };
-  }, [mojones]);
+  }, [mojones, t]);
 
 
   // ─── Dibujo libre ─────────────────────────────────────────────────────────
@@ -1626,23 +1614,25 @@ export function MapaTerrenoApp({
     if (!dibujoEnCurso) return;
 
     const motivo = motivoNoCierra(dibujoEnCurso);
-    if (motivo) { setAvisoDibujo(motivo); return; }
+    if (motivo) { setAvisoDibujo(traducirAviso(t, motivo)); return; }
 
     const id     = crypto.randomUUID();
     const capaId = capaActivaId;
     // El nombre del espejo se numera contra los que ya hay, así que la
     // construcción entra al updater: es el único lugar con la lista al día.
     setDibujos(prev => {
+      const espejo = t('Espejo de agua');
       const nombreEspejo = espejoPendiente
-        ? `Espejo de agua ${prev.filter(d => d.nombre?.startsWith('Espejo de agua')).length + 1}`
+        ? `${espejo} ${prev.filter(d => d.nombre?.startsWith(espejo)).length + 1}`
         : null;
-      const el = cerrarDibujo(dibujoEnCurso, { id, color: colorDibujo, capaId, elementoPoli, nombreEspejo });
+      const sello = elementoPoli && { ...elementoPoli, nombre: t(elementoPoli.nombre) };
+      const el = cerrarDibujo(dibujoEnCurso, { id, color: colorDibujo, capaId, elementoPoli: sello, nombreEspejo });
       return el ? [...prev, el] : prev;
     });
 
     setAvisoDibujo(null);
     setDibujoEnCurso({ tipo: dibujoEnCurso.tipo, vertices: [] });
-  }, [dibujoEnCurso, colorDibujo, capaActivaId, espejoPendiente, elementoPoli, setDibujos]);
+  }, [dibujoEnCurso, colorDibujo, capaActivaId, espejoPendiente, elementoPoli, setDibujos, t]);
 
   const handleCancelarDibujo = useCallback(() => {
     setModo(null);
@@ -1797,9 +1787,9 @@ export function MapaTerrenoApp({
       await actualizarProyecto(proyectoActual.id, proyectoActual.nombre, proyectoActual.descripcion ?? '', mojones, metadatos);
       setGuardadoTick(true);
       setTimeout(() => setGuardadoTick(false), 2200);
-      flashListo('Guardado en la nube');
+      flashListo(t('Guardado en la nube'));
     } catch (e) {
-      setModal({ type: 'alert', message: t('No se pudo guardar en la nube: {motivo}', { motivo: errMsgApp(e) }) });
+      setModal({ type: 'alert', message: t('No se pudo guardar en la nube: {motivo}', { motivo: traducirAviso(t, avisoDeFalla(e, 'Error desconocido.')) }) });
     } finally {
       setGuardandoNube(false);
     }
@@ -1861,7 +1851,7 @@ export function MapaTerrenoApp({
             px: `${g.ancho}×${g.alto}`, bandas: g.bandas, epsg: g.epsg ? `, EPSG ${g.epsg}` : '',
           }) });
     } catch (e) {
-      setModal({ type: 'alert', message: e instanceof Error ? e.message : t('No se pudo leer el GeoTIFF.') });
+      setModal({ type: 'alert', message: traducirAviso(t, avisoDeFalla(e, 'No se pudo leer el GeoTIFF.')) });
     }
   }, []);
 
@@ -2129,7 +2119,7 @@ export function MapaTerrenoApp({
   const handleAplicarKeyline = useCallback((res: ResultadoKeyline) => {
     setCapasUsuario(prev => prev.some(c => c.id === CAPA_KEYLINE) ? prev : [
       ...prev,
-      { id: CAPA_KEYLINE, nombre: 'Keyline — guías', orden: prev.length, color: '#5E35B1' },
+      { id: CAPA_KEYLINE, nombre: t('Keyline — guías'), orden: prev.length, color: '#5E35B1' },
     ]);
     setDibujos(prev => [
       ...prev,
@@ -2139,12 +2129,12 @@ export function MapaTerrenoApp({
         vertices: g.puntos,
         grosor: g.principal ? 3 : 2,
         color: g.principal ? '#5E35B1' : '#9575CD',
-        nombre: g.principal ? `Keyline ${g.cota} m (principal)` : `Keyline ${g.cota} m`,
+        nombre: g.principal ? t('Keyline {cota} m (principal)', { cota: g.cota }) : `Keyline ${g.cota} m`,
         capaId: CAPA_KEYLINE,
       })),
     ]);
-    setPines(prev => [...prev, { id: crypto.randomUUID(), lat: res.keypoint.lat, lng: res.keypoint.lng, nombre: `Keypoint ${res.keypoint.elevation.toFixed(0)} m`, color: '#5E35B1', icono: '📍', notas: textoDeAviso(res.nota) }]);
-  }, []);
+    setPines(prev => [...prev, { id: crypto.randomUUID(), lat: res.keypoint.lat, lng: res.keypoint.lng, nombre: `Keypoint ${res.keypoint.elevation.toFixed(0)} m`, color: '#5E35B1', icono: '📍', notas: traducirAviso(t, res.nota) }]);
+  }, [t]);
 
   /** Salida para el caso puntual en que una guía sí vaya a ser un camino. */
   const handleKeylineComoCaminos = useCallback((res: ResultadoKeyline) => {
@@ -2152,19 +2142,19 @@ export function MapaTerrenoApp({
       ...prev,
       ...res.guias.filter(g => g.puntos.length >= 2).map(g => {
         const c = crearCamino(g.puntos);
-        return { ...c, nombre: g.principal ? `Keyline ${g.cota} m (principal)` : `Keyline ${g.cota} m`, color: g.principal ? '#5E35B1' : '#9575CD' };
+        return { ...c, nombre: g.principal ? t('Keyline {cota} m (principal)', { cota: g.cota }) : `Keyline ${g.cota} m`, color: g.principal ? '#5E35B1' : '#9575CD' };
       }),
     ]);
     setTab('caminos');
-  }, []);
+  }, [t]);
 
   const handleAplicarPatron = useCallback((res: import('@/lib/keyline').ResultadoPatron) => {
     const nuevos: Camino[] = [];
-    if (res.master.length >= 2) { const c = crearCamino(res.master); nuevos.push({ ...c, nombre: 'Línea clave (maestra)', color: '#3949AB' }); }
-    res.lineas.forEach((ln, i) => { if (ln.length >= 2) { const c = crearCamino(ln); nuevos.push({ ...c, nombre: `Línea ${i + 1}`, color: '#26A69A' }); } });
+    if (res.master.length >= 2) { const c = crearCamino(res.master); nuevos.push({ ...c, nombre: t('Línea clave (maestra)'), color: '#3949AB' }); }
+    res.lineas.forEach((ln, i) => { if (ln.length >= 2) { const c = crearCamino(ln); nuevos.push({ ...c, nombre: t('Línea {n}', { n: i + 1 }), color: '#26A69A' }); } });
     if (nuevos.length) setCaminos(prev => [...prev, ...nuevos]);
     setTab('caminos');
-  }, []);
+  }, [t]);
 
   /**
    * Las tres líneas del camellón al plano, como caminos.
@@ -2178,19 +2168,19 @@ export function MapaTerrenoApp({
     const nuevos: Camino[] = [];
     if (r.guia && r.guia.puntos.length >= 2) {
       const c = crearCamino(r.guia.puntos);
-      nuevos.push({ ...c, nombre: `Camellón — línea guía (${r.banda.grado_pct} %)`, color: '#6D4C41' });
+      nuevos.push({ ...c, nombre: t('Camellón — línea guía ({grado} %)', { grado: r.banda.grado_pct ?? '—' }), color: '#6D4C41' });
     }
     if (r.desague && r.desague.puntos.length >= 2) {
       const c = crearCamino(r.desague.puntos);
-      nuevos.push({ ...c, nombre: 'Camellón — desagüe de parcela', color: '#039BE5' });
+      nuevos.push({ ...c, nombre: t('Camellón — desagüe de parcela'), color: '#039BE5' });
     }
     if (r.cauce && r.cauce.puntos.length >= 2) {
       const c = crearCamino(r.cauce.puntos);
-      nuevos.push({ ...c, nombre: 'Camellón — cauce empastado de salida', color: '#1565C0' });
+      nuevos.push({ ...c, nombre: t('Camellón — cauce empastado de salida'), color: '#1565C0' });
     }
     if (nuevos.length) setCaminos(prev => [...prev, ...nuevos]);
     setTab('caminos');
-  }, []);
+  }, [t]);
 
   // ─── Escenarios (snapshots del diseño) ────────────────────────────────────
   const snapshotActual = useCallback((): DocDisenoSnapshot => ({
@@ -2224,11 +2214,11 @@ export function MapaTerrenoApp({
   // Polígonos cerrados candidatos para cut&fill de represas
   const poligonosCutFill = useMemo<PoligonoCutFill[]>(() => {
     const out: PoligonoCutFill[] = [];
-    dibujos.forEach((d, i) => { if (d.tipo === 'poligono' && d.vertices.length >= 3) out.push({ id: d.id, nombre: d.nombre || `Polígono ${i + 1}`, vertices: d.vertices }); });
-    zonas.forEach(z => { if (z.vertices.length >= 3) out.push({ id: z.id, nombre: `Zona: ${z.nombre}`, vertices: z.vertices }); });
-    sectores.forEach(s => { if (s.vertices.length >= 3) out.push({ id: s.id, nombre: `Sector: ${s.nombre}`, vertices: s.vertices }); });
+    dibujos.forEach((d, i) => { if (d.tipo === 'poligono' && d.vertices.length >= 3) out.push({ id: d.id, nombre: d.nombre || t('Polígono {n}', { n: i + 1 }), vertices: d.vertices }); });
+    zonas.forEach(z => { if (z.vertices.length >= 3) out.push({ id: z.id, nombre: t('Zona: {nombre}', { nombre: z.nombre }), vertices: z.vertices }); });
+    sectores.forEach(s => { if (s.vertices.length >= 3) out.push({ id: s.id, nombre: t('Sector: {nombre}', { nombre: s.nombre }), vertices: s.vertices }); });
     return out;
-  }, [dibujos, zonas, sectores]);
+  }, [dibujos, zonas, sectores, t]);
 
   // ─── Áreas candidatas para swales, con su pendiente y su criterio ────────
   // Se miden acá y no en el panel porque la grilla vive acá; el panel sólo
@@ -2236,7 +2226,7 @@ export function MapaTerrenoApp({
   const areasSwales = useMemo<AreaSwales[]>(() => [
     { id: 'predio', nombre: t('Todo el predio'), vertices: null },
     ...poligonosCutFill.map(p => ({ id: p.id, nombre: p.nombre, vertices: p.vertices })),
-  ], [poligonosCutFill]);
+  ], [poligonosCutFill, t]);
 
   const ctxSwales = useMemo<ContextoSwales>(() => ({
     infiltracion: claseInfiltracionDeKsat(hidroPredio.ksat_mm_h),
@@ -2527,12 +2517,14 @@ export function MapaTerrenoApp({
   const handlePonerSitioEnMapa = useCallback((s: SitioRepresa, i: number) => {
     setPines(prev => [...prev, {
       id: crypto.randomUUID(), lat: s.lat, lng: s.lng,
-      nombre: `Represa sugerida #${i + 1} (ef. ${s.eficiencia}:1)`, icono: '💧', color: '#1565C0',
-      notas: `Muro sugerido — ${s.ancho_muro_m} m de ancho por ${s.altura_m} m de alto, ${miles(s.volumen_muro_m3)} m³ de terraplén. `
-           + `Embalsaría ${volumenM3(s.volumen_agua_m3)} sobre un espejo de ~${s.area_ha} ha.`,
+      nombre: t('Represa sugerida #{n} (ef. {eficiencia}:1)', { n: i + 1, eficiencia: s.eficiencia }), icono: '💧', color: '#1565C0',
+      notas: [
+        t('Muro sugerido — {ancho} m de ancho por {alto} m de alto, {volumen} m³ de terraplén.', { ancho: s.ancho_muro_m, alto: s.altura_m, volumen: miles(s.volumen_muro_m3) }),
+        t('Embalsaría {agua} sobre un espejo de ~{area} ha.', { agua: volumenM3(s.volumen_agua_m3), area: s.area_ha }),
+      ].join(' '),
     }]);
     flyToRef.current?.(s.lat, s.lng);
-  }, []);
+  }, [t]);
 
   // Análisis topográfico integral: vuelca al plano represas + viviendas + caminos por cresta + cruces.
   const handleAplicarAnalisisIntegral = useCallback((res: AnalisisTopoIntegral) => {
@@ -2542,8 +2534,8 @@ export function MapaTerrenoApp({
     const CAPA_REPRESAS = 'Represas';
     const nuevosPines = res.represas.map((s, i) => ({
       id: crypto.randomUUID(), lat: s.lat, lng: s.lng,
-      nombre: `Represa ${i + 1} (ef. ${s.eficiencia}:1)`, icono: '💧', color: '#1565C0',
-      notas: `Sitio sugerido — agua ${volumenM3(s.volumen_agua_m3)}, muro ${miles(s.volumen_muro_m3)} m³`,
+      nombre: t('Represa {n} (ef. {eficiencia}:1)', { n: i + 1, eficiencia: s.eficiencia }), icono: '💧', color: '#1565C0',
+      notas: t('Sitio sugerido — agua {agua}, muro {muro} m³', { agua: volumenM3(s.volumen_agua_m3), muro: miles(s.volumen_muro_m3) }),
       capa: CAPA_REPRESAS, origen: 'analisis' as const,
     }));
     if (nuevosPines.length === 0) return;
@@ -2552,7 +2544,7 @@ export function MapaTerrenoApp({
     // de nivel del vaso — ver `handlePonerSitioEnMapa`.
     setPines(prev => [...prev, ...nuevosPines]);
     flyToRef.current?.(nuevosPines[0]!.lat, nuevosPines[0]!.lng);
-  }, []);
+  }, [t]);
 
   // Al correr el Análisis del predio: encender la capa de escorrentías (antes se
   // creaba pero quedaba apagada). Las sugerencias de programa las hace el master plan.
@@ -2564,10 +2556,10 @@ export function MapaTerrenoApp({
   // Zonas de vivienda sugeridas (desde Sectores): vuelca pines 🏠 al plano.
   const handleAplicarViviendas = useCallback((viviendas: ZonaVivienda[]) => {
     if (viviendas.length === 0) return;
-    const nuevosPines = viviendas.map((v, i) => ({ id: crypto.randomUUID(), lat: v.lat, lng: v.lng, nombre: `Vivienda ${i + 1} (${v.score}%)`, icono: '🏠', color: '#2E7D32', notas: v.motivos.join(', ') }));
+    const nuevosPines = viviendas.map((v, i) => ({ id: crypto.randomUUID(), lat: v.lat, lng: v.lng, nombre: t('Vivienda {n} ({puntaje}%)', { n: i + 1, puntaje: v.score }), icono: '🏠', color: '#2E7D32', notas: v.motivos.map(m => t(m)).join(', ') }));
     setPines(prev => [...prev, ...nuevosPines]);
     flyToRef.current?.(viviendas[0]!.lat, viviendas[0]!.lng);
-  }, []);
+  }, [t]);
 
   // Caminos de acceso/servicio a los bebederos de los potreros, por lomas.
   const handleCaminosAccesoPotreros = useCallback(async (layout: PotrerosLayout): Promise<{ ok: boolean; msg: string }> => {
@@ -2576,9 +2568,9 @@ export function MapaTerrenoApp({
     if (destinos.length === 0) return { ok: false, msg: t('No hay bebederos que conectar.') };
     const r = await sugerirCaminosAcceso(mojones, destinos);
     if (!r || r.caminos.length === 0) return { ok: false, msg: t('No se pudieron trazar los caminos (relieve insuficiente).') };
-    const nuevosCaminos = r.caminos.map((c, i) => { const cam = crearCamino(c.vertices); return { ...cam, nombre: `Acceso bebedero ${i + 1}`, color: '#8B4513', longitud_m: c.longitud_m }; });
+    const nuevosCaminos = r.caminos.map((c, i) => { const cam = crearCamino(c.vertices); return { ...cam, nombre: t('Acceso bebedero {n}', { n: i + 1 }), color: '#8B4513', longitud_m: c.longitud_m }; });
     setCaminos(prev => [...prev, ...nuevosCaminos]);
-    const cruces = r.caminos.flatMap((c, i) => c.cruces.map(cr => ({ id: crypto.randomUUID(), lat: cr.lat, lng: cr.lng, nombre: cr.tipo === 'puente' ? 'Puente' : 'Alcantarilla / tubo', icono: cr.tipo === 'puente' ? '🌉' : '🚧', color: '#6D4C41', notas: `Cruce de vertiente (${cr.tipo}) — acceso bebedero ${i + 1}` })));
+    const cruces = r.caminos.flatMap((c, i) => c.cruces.map(cr => ({ id: crypto.randomUUID(), lat: cr.lat, lng: cr.lng, nombre: t(CRUCE[cr.tipo].nombre), icono: CRUCE[cr.tipo].icono, color: '#6D4C41', notas: t('Cruce de vertiente ({tipo}) — acceso bebedero {n}', { tipo: t(CRUCE[cr.tipo].corto), n: i + 1 }) })));
     if (cruces.length) setPines(prev => [...prev, ...cruces]);
     const totalKm = r.caminos.reduce((s, c) => s + c.longitud_m, 0);
     return { ok: true, msg: t('{caminos} camino(s) por lomas · {km} km en total{cruces}. Se guardaron en Caminos.', {
@@ -2586,7 +2578,7 @@ export function MapaTerrenoApp({
       km: (totalKm / 1000).toFixed(2),
       cruces: cruces.length ? t(' · {cuantos} cruce(s) marcados', { cuantos: cruces.length }) : '',
     }) };
-  }, [mojones]);
+  }, [mojones, t]);
 
   // ─── Master Plan: generar y convertir ─────────────────────────────────────
   const handleGenerarMasterPlan = useCallback(() => {
@@ -2715,7 +2707,7 @@ export function MapaTerrenoApp({
     if (!autosaveBanner) return;
     handleCargarProyecto({
       id:              autosaveBanner.proyectoActualId ?? '',
-      nombre:          autosaveBanner.nombre || 'Borrador',
+      nombre:          autosaveBanner.nombre || t('Borrador'),
       descripcion:     null,
       mojones:         autosaveBanner.mojones,
       metadatos:       autosaveBanner.metadatos,
@@ -3136,7 +3128,7 @@ export function MapaTerrenoApp({
           <div className="px-4 h-12 flex items-center justify-between border-b border-bone-200 shrink-0">
             <div className="min-w-0">
               <p className="text-[9px] font-medium text-ink-700/40 uppercase tracking-[0.12em] leading-none">
-                {GRUPOS_RIEL.find(g => g.tabs.includes(tab))?.label ?? (tab === 'proyectos' ? 'Proyectos' : tab === 'economia' ? 'Presupuesto' : 'Predio')}
+                {t(GRUPOS_RIEL.find(g => g.tabs.includes(tab))?.label ?? '') || (tab === 'proyectos' ? t('Proyectos') : tab === 'economia' ? t('Presupuesto') : t('Predio'))}
               </p>
               <p className="text-[13px] font-semibold text-ink-900 truncate leading-tight mt-0.5 font-display">
                 {t(TAB_DEF.get(tab)?.label ?? '')}
@@ -3296,7 +3288,7 @@ export function MapaTerrenoApp({
               {bloqueActivo ? (
                 <div className="flex items-center gap-2 bg-sun-300/20 border border-sun-300 rounded-lg px-2.5 py-1.5">
                   <span className="text-base leading-none">{bloqueActivo.icono}</span>
-                  <span className="text-[11px] text-ink-900 flex-1 leading-tight">{t('Hacé clic en el mapa: {simbolo}', { simbolo: bloqueActivo.nombre })}</span>
+                  <span className="text-[11px] text-ink-900 flex-1 leading-tight">{t('Hacé clic en el mapa: {simbolo}', { simbolo: t(bloqueActivo.nombre) })}</span>
                   <button onClick={() => { setBloqueActivo(null); setModo(null); }} className="text-ink-700/40 hover:text-ink-700 transition-colors"><X className="w-3 h-3" /></button>
                 </div>
               ) : (
@@ -3325,14 +3317,14 @@ export function MapaTerrenoApp({
               )}
               {GRUPOS_BLOQUE.map(grupo => (
                 <div key={grupo}>
-                  <p className="text-[9px] uppercase tracking-wide text-ink-700/45 mb-1">{grupo}</p>
+                  <p className="text-[9px] uppercase tracking-wide text-ink-700/45 mb-1">{t(grupo)}</p>
                   <div className="grid grid-cols-4 gap-1">
                     {BLOQUES.filter(b => b.grupo === grupo).map(b => (
-                      <button key={b.id} title={b.nombre}
+                      <button key={b.id} title={t(b.nombre)}
                         onClick={() => { setBloqueActivo(b); setModo({ k: 'pin' }); }}
                         className={`flex flex-col items-center gap-0.5 py-1.5 rounded-lg border text-center transition-colors ${bloqueActivo?.id === b.id ? 'border-moss-400 bg-moss-100' : 'border-bone-200 hover:bg-bone-50'}`}>
                         <span className="text-base leading-none">{b.icono}</span>
-                        <span className="text-[7px] text-ink-700/60 leading-none truncate w-full px-0.5">{b.nombre}</span>
+                        <span className="text-[7px] text-ink-700/60 leading-none truncate w-full px-0.5">{t(b.nombre)}</span>
                       </button>
                     ))}
                   </div>
@@ -3351,8 +3343,8 @@ export function MapaTerrenoApp({
                   <span className="text-base leading-none">{elementoActivo.emoji}</span>
                   <span className="text-[11px] text-ink-900 flex-1 leading-tight">
                     {elementoActivo.forma === 'poligono'
-                      ? <>{t('Dibujá el contorno de {elemento}', { elemento: elementoActivo.nombre })} <span className="text-ink-700/50">{t('· Enter para cerrar')}</span></>
-                      : <>{t('Colocá en el mapa: {elemento}', { elemento: elementoActivo.nombre })} <span className="text-ink-700/50">· {elementoActivo.forma === 'rect' ? `${elementoActivo.largo_m}×${elementoActivo.ancho_m} m` : `r ${elementoActivo.radio_m} m`}</span></>}
+                      ? <>{t('Dibujá el contorno de {elemento}', { elemento: t(elementoActivo.nombre) })} <span className="text-ink-700/50">{t('· Enter para cerrar')}</span></>
+                      : <>{t('Colocá en el mapa: {elemento}', { elemento: t(elementoActivo.nombre) })} <span className="text-ink-700/50">· {elementoActivo.forma === 'rect' ? `${elementoActivo.largo_m}×${elementoActivo.ancho_m} m` : `r ${elementoActivo.radio_m} m`}</span></>}
                   </span>
                   <button onClick={() => { setElementoActivo(null); setElementoPoli(null); if (modoDibujo) handleCancelarDibujo(); else setModo(null); }} className="text-ink-700/40 hover:text-ink-700 transition-colors"><X className="w-3 h-3" /></button>
                 </div>
@@ -3361,10 +3353,10 @@ export function MapaTerrenoApp({
               )}
               {GRUPOS_ELEMENTO.map(grupo => (
                 <div key={grupo}>
-                  <p className="text-[9px] uppercase tracking-wide text-ink-700/45 mb-1">{grupo}</p>
+                  <p className="text-[9px] uppercase tracking-wide text-ink-700/45 mb-1">{t(grupo)}</p>
                   <div className="grid grid-cols-4 gap-1">
                     {ELEMENTOS.filter(e => e.grupo === grupo).map(e => (
-                      <button key={e.id} title={e.nombre}
+                      <button key={e.id} title={t(e.nombre)}
                         onClick={() => {
                           setElementoActivo(e); setBloqueActivo(null);
                           // Los elementos de forma libre se sellan con un clic; los que son
@@ -3374,7 +3366,7 @@ export function MapaTerrenoApp({
                         }}
                         className={`flex flex-col items-center gap-0.5 py-1.5 rounded-lg border text-center transition-colors ${elementoActivo?.id === e.id ? 'border-moss-400 bg-moss-100' : 'border-bone-200 hover:bg-bone-50'}`}>
                         <span className="text-base leading-none">{e.emoji}</span>
-                        <span className="text-[7px] text-ink-700/60 leading-none truncate w-full px-0.5">{e.nombre}</span>
+                        <span className="text-[7px] text-ink-700/60 leading-none truncate w-full px-0.5">{t(e.nombre)}</span>
                       </button>
                     ))}
                   </div>
@@ -3411,7 +3403,7 @@ export function MapaTerrenoApp({
           {tab === 'sombras' && (
             <div className="px-4 py-4">
               <SombrasPanel
-                tieneShader={!!datosShader}
+                lat={latCentro} tieneShader={!!datosShader}
                 activo={sombrasActivo} doy={sombrasDoy} hora={sombrasHora}
                 sombras={sombras}
                 animando={animando}
@@ -3469,11 +3461,11 @@ export function MapaTerrenoApp({
                           <p className="font-mono text-sm font-bold text-ink-900">{Math.round(viewshed.origen.elev)} m</p>
                         </div>
                       </div>
-                      <button onClick={() => setViewshed(null)} className="w-full text-[11px] text-clay-700 bg-clay-100 border border-clay-200 rounded-lg px-3 py-1.5 hover:bg-clay-200 transition-colors">Limpiar</button>
+                      <button onClick={() => setViewshed(null)} className="w-full text-[11px] text-clay-700 bg-clay-100 border border-clay-200 rounded-lg px-3 py-1.5 hover:bg-clay-200 transition-colors">{t('Limpiar')}</button>
                     </>
                   )}
                   <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
-                    Verde = superficie visible desde el punto (línea de visión sobre el MDE{fuenteRelieveNombre ? `: ${fuenteRelieveNombre}` : ''}). No considera vegetación ni construcciones. Útil para miradores, torres de agua, cámaras y privacidad.
+                    {t('Verde = superficie visible desde el punto (línea de visión sobre el MDE{fuente}). No considera vegetación ni construcciones. Útil para miradores, torres de agua, cámaras y privacidad.', { fuente: fuenteRelieveNombre ? `: ${fuenteRelieveNombre}` : '' })}
                   </p>
                 </>
               )}
@@ -3822,7 +3814,7 @@ export function MapaTerrenoApp({
           <div className="absolute top-3 left-3 z-[1001] no-print flex items-center gap-2 px-4 py-2 rounded-full shadow-raised text-xs font-medium bg-white border border-bone-200 text-ink-800 whitespace-nowrap">
             <span className="text-moss-700">
               {t('Trabajo sin guardar del {fecha}', {
-                fecha: formatearFechaHoraCorta(autosaveBanner.savedAt),
+                fecha: formatearFechaHoraCorta(autosaveBanner.savedAt, locale),
               })}
             </span>
             <button
@@ -4012,7 +4004,7 @@ export function MapaTerrenoApp({
         {!capturaActiva && datosShader?.fuente && (
           <div className="no-print absolute bottom-1.5 left-3 z-[900] pointer-events-none">
             <span className="text-[9px] text-ink-700/70 bg-white/85 backdrop-blur-sm rounded px-1.5 py-0.5 border border-bone-200/70 shadow-sm">
-              {ETIQUETA_RELIEVE[datosShader.fuente]}
+              {t(ETIQUETA_RELIEVE[datosShader.fuente])}
             </span>
           </div>
         )}

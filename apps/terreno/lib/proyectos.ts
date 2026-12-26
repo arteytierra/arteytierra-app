@@ -1,6 +1,7 @@
 'use client';
 
 import { getSupabaseBrowserClient } from './db/browser';
+import { Falla } from './falla';
 import type { Mojon } from './types';
 import { LIMITE_PROYECTOS, type Plan } from './entitlements';
 
@@ -44,6 +45,13 @@ export async function listarProyectos(): Promise<Proyecto[]> {
   return (data as Record<string, unknown>[]).map(toProyecto);
 }
 
+/** Por qué no se pudo guardar. */
+export const FALLAS_PROYECTO = {
+  sin_sesion: 'No hay sesión activa.',
+  tope_uno: 'Tu plan incluye 1 proyecto activo. Eliminá alguno o pasá a un plan superior para crear más.',
+  tope: 'Tu plan incluye {tope} proyectos activos. Eliminá alguno o pasá a un plan superior para crear más.',
+} as const;
+
 export async function guardarProyecto(
   nombre: string,
   descripcion: string,
@@ -54,7 +62,7 @@ export async function guardarProyecto(
 ): Promise<Proyecto> {
   const supabase = getSupabaseBrowserClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error('No hay sesión activa.');
+  if (!user) throw new Falla({ clave: FALLAS_PROYECTO.sin_sesion });
 
   // Tope de proyectos por plan (feedback inmediato; el trigger en DB es el que
   // enforcea de verdad). Los números viven en LIMITE_PROYECTOS, y la migración
@@ -66,10 +74,9 @@ export async function guardarProyecto(
     const { count } = await tabla()
       .select('id', { count: 'exact', head: true });
     if ((count ?? 0) >= limite) {
-      const plural = limite === 1 ? 'proyecto' : 'proyectos';
-      throw new Error(
-        `Tu plan incluye ${limite} ${plural} activo${limite === 1 ? '' : 's'}. Eliminá alguno o pasá a un plan superior para crear más.`,
-      );
+      throw new Falla(limite === 1
+        ? { clave: FALLAS_PROYECTO.tope_uno }
+        : { clave: FALLAS_PROYECTO.tope, datos: { tope: limite } });
     }
   }
 

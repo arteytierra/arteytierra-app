@@ -11,7 +11,7 @@ import {
 import {
   borrarEntrada, crearEntrada, faltaLaTabla, listarBitacora, subirFoto, urlDeFoto,
 } from '@/lib/bitacoraCliente';
-import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useFalla, useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { parsearDecimal } from '@/lib/coordenadaDecimal';
 import { hablaDeSueloCubierto, NOTA_DE_SUELO, PUNTOS_AL_PASO } from '@/lib/regeneracion';
 import { useSatelite } from '@/hooks/useSatelite';
@@ -57,6 +57,7 @@ export function BitacoraCampo({
   const tr = useTextosRicos();
   const locale = useLocale();
   const decir = useOracion();
+  const falla = useFalla();
   const [proyectoId, setProyectoId] = useState(proyectos[0]?.id ?? '');
   /** `null` mientras no se leyeron. Una lista vacía dice otra cosa: que no hay. */
   const [entradas, setEntradas] = useState<EntradaBitacora[] | null>(null);
@@ -224,7 +225,7 @@ export function BitacoraCampo({
       setListo(t('Anotado.'));
     } catch (err) {
       if (faltaLaTabla(err)) setSinTabla(true);
-      else setError(err instanceof Error ? err.message : t('No se pudo guardar la entrada.'));
+      else setError(falla(err, 'No se pudo guardar la entrada.'));
     } finally {
       setGuardando(false);
     }

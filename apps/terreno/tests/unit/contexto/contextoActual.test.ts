@@ -10,6 +10,10 @@ import {
   ROTULO_CLASE, TOPE_LINEAS, TOPE_ELEMENTOS, TOPE_CULTIVOS,
   type RasgoCrudo,
 } from '@/lib/contextoActual';
+import { oracion as cerrar, type Aviso } from '@/lib/aviso';
+
+/** Como se lee en castellano, con el espacio duro de las unidades vuelto común. */
+const oracion = (a: Aviso) => cerrar(a).replace(/\u00a0/g, ' ');
 
 /*
  * El contexto actual del predio.
@@ -351,8 +355,8 @@ describe('agregación', () => {
     const [p] = agrupar([linea], -31.4, -64.2);
     expect(p!.dist_km).toBeCloseTo(0.6, 1);
     expect(p!.rumbo).toBe('E');
-    expect(titulo(p!)).toBe('Línea de alta tensión (132 kV)');
-    expect(ubicacionTexto(p!)).toBe('a 0,6 km al E');
+    expect(oracion(titulo(p!))).toBe('Línea de alta tensión (132 kV)');
+    expect(oracion(ubicacionTexto(p!))).toBe('a 0,6 km al E');
   });
 
   it('el tope de trazas se cuenta aparte del de lugares', () => {
@@ -386,16 +390,16 @@ describe('agregación', () => {
 
 describe('cómo se lee', () => {
   it('arma el título con el detalle sólo cuando lo hay', () => {
-    expect(titulo({ clase: 'mineria', que: 'Cantera a cielo abierto', detalle: 'oro' }))
+    expect(oracion(titulo({ clase: 'mineria', que: 'Cantera a cielo abierto', detalle: 'oro' })))
       .toBe('Cantera a cielo abierto (oro)');
-    expect(titulo({ clase: 'mineria', que: 'Mina' })).toBe('Mina');
+    expect(oracion(titulo({ clase: 'mineria', que: 'Mina' }))).toBe('Mina');
   });
 
   it('dice la distancia en castellano y avisa cuando toca el predio', () => {
     const base = { clase: 'mineria', que: 'Mina', cantidad: 1 } as const;
-    expect(ubicacionTexto({ ...base, dist_km: 3.4, rumbo: 'NNO' })).toBe('a 3,4 km al NNO');
-    expect(ubicacionTexto({ ...base, dist_km: 18, rumbo: 'SE' })).toBe('a 18 km al SE');
-    expect(ubicacionTexto({ ...base, dist_km: 0, rumbo: 'N' })).toBe('dentro del predio o lindando');
+    expect(oracion(ubicacionTexto({ ...base, dist_km: 3.4, rumbo: 'NNO' }))).toBe('a 3,4 km al NNO');
+    expect(oracion(ubicacionTexto({ ...base, dist_km: 18, rumbo: 'SE' }))).toBe('a 18 km al SE');
+    expect(oracion(ubicacionTexto({ ...base, dist_km: 0, rumbo: 'N' }))).toBe('dentro del predio o lindando');
   });
 
   it('trece tramos de ducto no son trece ductos', () => {
@@ -403,9 +407,9 @@ describe('cómo se lee', () => {
     // de diámetro o cruza una jurisdicción. "13 ductos" es el número plausible y
     // equivocado; "13 tramos mapeados" es cierto y además dice algo.
     const ducto = { clase: 'infraestructura', que: 'Ducto', dist_km: 4.6, rumbo: 'NE' } as const;
-    expect(cantidadTexto({ ...ducto, cantidad: 13 })).toBe('13 tramos mapeados');
-    expect(cantidadTexto({ ...ducto, cantidad: 1 })).toBe('1 tramo mapeado');
-    expect(cantidadTexto({ clase: 'hidrocarburos', que: 'Pozo', cantidad: 46, dist_km: 1.9, rumbo: 'N' }))
+    expect(oracion(cantidadTexto({ ...ducto, cantidad: 13 }))).toBe('13 tramos mapeados');
+    expect(oracion(cantidadTexto({ ...ducto, cantidad: 1 }))).toBe('1 tramo mapeado');
+    expect(oracion(cantidadTexto({ clase: 'hidrocarburos', que: 'Pozo', cantidad: 46, dist_km: 1.9, rumbo: 'N' })))
       .toBe('46 en el radio');
   });
 
@@ -413,7 +417,7 @@ describe('cómo se lee', () => {
     // "Dentro del predio" describe una cantera. Un ducto que da cero no está
     // adentro, cruza, y lo que hay que ir a mirar entonces es la servidumbre.
     const ducto = { clase: 'infraestructura', que: 'Ducto', cantidad: 1, dist_km: 0, rumbo: 'N' } as const;
-    expect(ubicacionTexto(ducto)).toBe('cruza el predio o pasa al lado');
+    expect(oracion(ubicacionTexto(ducto))).toBe('cruza el predio o pasa al lado');
   });
 });
 
@@ -494,7 +498,7 @@ describe('qué se cultiva alrededor', () => {
   it('el campo que lo declara entra con su cultivo', () => {
     const c = clasificar({ landuse: 'farmland', crop: 'soy' });
     expect(c).toEqual({ clase: 'cultivo', que: 'Campo de cultivo', detalle: 'soja' });
-    expect(titulo(c!)).toBe('Campo de cultivo (soja)');
+    expect(oracion(titulo(c!))).toBe('Campo de cultivo (soja)');
   });
 
   it('el viñedo no dice "(uva)"', () => {
@@ -506,8 +510,8 @@ describe('qué se cultiva alrededor', () => {
   it('se cuentan parcelas mapeadas y no "en el radio", porque el radio es otro', () => {
     // En la misma lista conviven los 25 km de la cantera y los 5 del cultivo.
     const p = { clase: 'cultivo' as const, que: 'Campo de cultivo', cantidad: 3, dist_km: 0.4, rumbo: 'NNO' };
-    expect(cantidadTexto(p)).toBe('3 parcelas mapeadas');
-    expect(cantidadTexto({ ...p, cantidad: 1 })).toBe('1 parcela mapeada');
+    expect(oracion(cantidadTexto(p))).toBe('3 parcelas mapeadas');
+    expect(oracion(cantidadTexto({ ...p, cantidad: 1 }))).toBe('1 parcela mapeada');
   });
 });
 

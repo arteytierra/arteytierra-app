@@ -1,10 +1,12 @@
 import { SITE_ORIGIN } from '@/lib/http';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { limitar, ipDe, demasiadasSolicitudes } from '@/lib/rateLimit';
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { mesesDePower } from '@/lib/clima';
 import {
-  prediagnosticoDelPunto, SUPERFICIE_MAX_HA, SUPERFICIE_MIN_HA,
+  cerrarPrediagnostico, prediagnosticoDelPunto, SUPERFICIE_MAX_HA, SUPERFICIE_MIN_HA,
 } from '@/lib/prediagnostico';
+import { decirEnLaRuta, vozDeLaRuta, type Decir } from '@/lib/idiomaRuta';
 import { ecorregionDelPuntoServidor } from '@/lib/ecorregionServidor';
 import { ATRIBUCION_RESOLVE, biomaGlobal, fichaDeEcorregion } from '@/lib/ecorregiones';
 import { fichaPorId } from '@/lib/contexto';
@@ -47,6 +49,12 @@ import type {
  * Degrada avisando: si RESOLVE no contesta, el agua se calcula igual y la
  * ecorregión viene en `null` con el motivo escrito. Nunca se completa con el
  * vecino más cercano ni con un promedio regional.
+ *
+ * Todo lo que devuelve está escrito en el idioma de quien pregunta, rótulos
+ * incluidos. La página gemela pide sin cookie y sin sesión, así que recibe
+ * castellano, que es el idioma en que está escrita. La ficha, el bioma y la
+ * práctica son contenido y salen en castellano en cualquier idioma: ver
+ * `lib/textos/index.ts`.
  */
 
 const HDRS = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': SITE_ORIGIN };
@@ -113,7 +121,7 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   let body: Body;
-  try { body = await req.json() as Body; } catch { return err('JSON inválido.', 400); }
+  try { body = await req.json() as Body; } catch { return err(t => t('JSON inválido.'), 400); }
   return responder(req, body);
 }
 
@@ -125,16 +133,16 @@ async function responder(req: Request, body: Body) {
   const lng = Number(body.lng);
   const superficieHa = Number(body.superficie_ha);
 
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return err('Faltan lat/lng.', 400);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return err(t => t('Faltan lat/lng.'), 400);
   if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-    return err('Coordenadas fuera de rango.', 400);
+    return err(t => t('Coordenadas fuera de rango.'), 400);
   }
-  if (!Number.isFinite(superficieHa)) return err('Falta la superficie en hectáreas.', 400);
+  if (!Number.isFinite(superficieHa)) return err(t => t('Falta la superficie en hectáreas.'), 400);
   if (superficieHa < SUPERFICIE_MIN_HA || superficieHa > SUPERFICIE_MAX_HA) {
     return err(
-      `La superficie tiene que estar entre ${SUPERFICIE_MIN_HA} y `
-      + `${SUPERFICIE_MAX_HA} ha. Abajo del piso el resultado es ruido; arriba `
-      + 'del techo un punto solo ya no describe al predio.',
+      t => t('La superficie tiene que estar entre {min} y {max} ha. Abajo del piso el resultado es ruido; arriba del techo un punto solo ya no describe al predio.', {
+        min: formatearNumero(SUPERFICIE_MIN_HA), max: formatearNumero(SUPERFICIE_MAX_HA),
+      }),
       400,
     );
   }
@@ -160,10 +168,11 @@ async function responder(req: Request, body: Body) {
     try {
       res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
     } catch {
-      return err('El servidor de clima (NASA POWER) no respondió. Reintentá en unos segundos.', 503);
+      return err(t => t('El servidor de clima (NASA POWER) no respondió. Reintentá en unos segundos.'), 503);
     }
     if (!res.ok) {
-      return err(`El servidor de clima respondió ${res.status}. Reintentá en unos segundos.`, 502);
+      const codigo = res.status;
+      return err(t => t('El servidor de clima respondió {codigo}. Reintentá en unos segundos.', { codigo }), 502);
     }
     crudo = await res.text();
     await cacheSet(dbKey, { raw: crudo }, CLIMA_TTL);
@@ -173,17 +182,20 @@ async function responder(req: Request, body: Body) {
   try {
     power = JSON.parse(crudo) as PowerResponse;
   } catch {
-    return err('El servidor de clima devolvió una respuesta que no se pudo leer.', 502);
+    return err(t => t('El servidor de clima devolvió una respuesta que no se pudo leer.'), 502);
   }
 
   const param = power.properties?.parameter;
-  if (!param) return err('El servidor de clima no devolvió los parámetros esperados.', 502);
+  if (!param) return err(t => t('El servidor de clima no devolvió los parámetros esperados.'), 502);
 
   const meses = mesesDePower(lat, param);
-  const prediagnostico = prediagnosticoDelPunto(lat, lng, superficieHa, meses);
-  if (!prediagnostico) {
-    return err('No se pudo calcular el prediagnóstico con esos datos.', 422);
+  const delMotor = prediagnosticoDelPunto(lat, lng, superficieHa, meses);
+  if (!delMotor) {
+    return err(t => t('No se pudo calcular el prediagnóstico con esos datos.'), 422);
   }
+
+  const { t, aviso } = await vozDeLaRuta();
+  const prediagnostico = cerrarPrediagnostico(delMotor, t, aviso);
 
   // La ecorregión es la única parte que puede faltar sin que el resto se caiga.
   const r = await ecorregionDelPuntoServidor(lat, lng);
@@ -218,13 +230,10 @@ async function responder(req: Request, body: Body) {
       practica = practicaElegida(f.practicas);
     }
     if (fichaId === null) {
-      avisos.push(
-        'Esta ecorregión todavía no tiene ficha propia en el catálogo, así que '
-        + 'lo que se muestra es el bioma global, que es más grueso.',
-      );
+      avisos.push(t('Esta ecorregión todavía no tiene ficha propia en el catálogo, así que lo que se muestra es el bioma global, que es más grueso.'));
     }
   } else {
-    avisos.push(`No se pudo determinar la ecorregión: ${r.detalle}`);
+    avisos.push(t('No se pudo determinar la ecorregión: {detalle}', { detalle: aviso(r.detalle) }));
   }
 
   const respuesta: RespuestaPrediagnostico = {
@@ -238,6 +247,6 @@ async function responder(req: Request, body: Body) {
   return new Response(JSON.stringify(respuesta), { status: 200, headers: HDRS });
 }
 
-function err(msg: string, status: number) {
-  return new Response(JSON.stringify({ error: msg }), { status, headers: HDRS });
+async function err(decir: Decir, status: number) {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }

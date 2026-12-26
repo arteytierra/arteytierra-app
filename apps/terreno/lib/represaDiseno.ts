@@ -43,6 +43,7 @@
  * transitarlo; un muro corto se nota una sola vez, con la crecida encima, y el
  * modo de rotura de un terraplén desbordado es la brecha, no la filtración.
  */
+import type { Aviso } from './aviso';
 
 // ─── Conversiones, explícitas porque la fuente es imperial ───────────────────
 
@@ -1157,9 +1158,22 @@ export interface PendienteVertedero {
   /** Banda del cuadro 8 que manda la velocidad admisible. */
   bandaVelocidad: '0-5' | '5-10' | null;
   fuente:         string;
-  nota:           string;
-  advertencias:   string[];
+  nota:           Aviso;
+  advertencias:   Aviso[];
 }
+
+/** Qué se dice de la pendiente de un estribo. La pantalla cierra la oración. */
+export const PLANTILLAS_PENDIENTE_VERTEDERO = {
+  sin_medir: 'No se pudo medir la pendiente del canal de salida sobre el relieve.',
+  sin_cuadro: 'Sin pendiente medida no hay cuadro que consultar.',
+  muy_plano: '{pct} % es más plano que la fila más plana del cuadro 10 de AH-590 ({minimo} %): a esa pendiente el canal no evacúa.',
+  sin_drenaje: 'El terreno cae {pct} % de este lado, casi nada. No es el mejor candidato por ser el más plano: es uno que no drena. El manual pide {entrada} % hacia el vaso sólo para que el canal de entrada se vacíe, y su cuadro de vertederos naturales no tiene fila por debajo de {minimo} %. Acá el vertedero hay que excavarlo con pendiente de proyecto.',
+  natural: 'El terreno cae {pct} % de este lado, dentro de las filas del cuadro 10 de AH-590 ({minimo} a {maximo} %): puede funcionar como vertedero natural, y ahí el manual se ahorra la obra entera del canal —«excavation of the inlet channel or the exit channel, or both, can be omitted where the natural slopes meet the minimum slope requirements»—. La consigna es tocarlo lo menos posible.',
+  banda_empinada: 'Con {pct} % el canal queda en la banda empinada del cuadro 8 (5 a 10 %), donde la velocidad admisible baja un escalón para toda cobertura y todo suelo.',
+  excavado: 'El terreno cae {pct} % de este lado: pasa las filas del cuadro 10, así que el vertedero deja de poder ser natural y hay que excavarlo. Sigue estando en tabla, pero en la banda empinada: la cobertura se elige por la velocidad admisible más baja, y el pie del canal pide protección.',
+  sin_velocidad: '{pct} % pasa el {maximo} % que cubre el cuadro 8 de AH-590: ahí no hay velocidad admisible publicada para ninguna cobertura.',
+  fuera_de_tabla: 'El terreno cae {pct} % de este lado, más empinado que la última banda del cuadro 8 ({maximo} %). El manual deja de dar velocidad admisible: un vertedero de tierra con pasto acá se encárcava, y lo que corresponde es revestirlo o buscar el otro estribo. acequia no interpola más allá de la tabla.',
+} as const;
 
 /**
  * Qué dice AH-590 de una pendiente de canal de salida.
@@ -1170,12 +1184,12 @@ export interface PendienteVertedero {
  * y no una escala inventada.
  */
 export function clasificarPendienteVertedero(pendiente_pct: number): PendienteVertedero {
-  const advertencias: string[] = [];
+  const T = PLANTILLAS_PENDIENTE_VERTEDERO;
   if (!Number.isFinite(pendiente_pct) || pendiente_pct < 0) {
     return {
       pendiente_pct: 0, aptitud: 'sin_drenaje', bandaVelocidad: null, fuente: FUENTE_AH590,
-      advertencias: ['No se pudo medir la pendiente del canal de salida sobre el relieve.'],
-      nota: 'Sin pendiente medida no hay cuadro que consultar.',
+      advertencias: [{ clave: T.sin_medir }],
+      nota: { clave: T.sin_cuadro },
     };
   }
   const p = pendiente_pct;
@@ -1183,55 +1197,43 @@ export function clasificarPendienteVertedero(pendiente_pct: number): PendienteVe
     p <= VERTEDERO_SALIDA_BANDA_PCT ? '0-5'
     : p <= VERTEDERO_SALIDA_MAX_TABULADO_PCT ? '5-10'
     : null;
+  const comun = { pendiente_pct: p, bandaVelocidad: banda, fuente: FUENTE_AH590 };
+  // Casi plano, el segundo decimal es el que dice de qué lado del 0,5 % se está.
+  const fina = Math.round(p * 100) / 100, pct = Math.round(p * 10) / 10;
 
   if (p < VERTEDERO_NATURAL_PCT_MIN) {
-    advertencias.push(
-      `${p.toFixed(2)} % es más plano que la fila más plana del cuadro 10 de AH-590 ` +
-      `(${VERTEDERO_NATURAL_PCT_MIN} %): a esa pendiente el canal no evacúa.`);
     return {
-      pendiente_pct: p, aptitud: 'sin_drenaje', bandaVelocidad: banda, fuente: FUENTE_AH590, advertencias,
-      nota:
-        `El terreno cae ${p.toFixed(2)} % de este lado, casi nada. No es el mejor candidato por ser el más ` +
-        `plano: es uno que no drena. El manual pide ${VERTEDERO_ENTRADA_MIN_PCT} % hacia el vaso sólo para que ` +
-        'el canal de entrada se vacíe, y su cuadro de vertederos naturales no tiene fila por debajo de ' +
-        `${VERTEDERO_NATURAL_PCT_MIN} %. Acá el vertedero hay que excavarlo con pendiente de proyecto.`,
+      ...comun, aptitud: 'sin_drenaje',
+      advertencias: [{ clave: T.muy_plano, datos: { pct: fina, minimo: VERTEDERO_NATURAL_PCT_MIN } }],
+      nota: {
+        clave: T.sin_drenaje,
+        datos: { pct: fina, entrada: VERTEDERO_ENTRADA_MIN_PCT, minimo: VERTEDERO_NATURAL_PCT_MIN },
+      },
     };
   }
 
   if (p <= VERTEDERO_NATURAL_PCT_MAX) {
     return {
-      pendiente_pct: p, aptitud: 'natural', bandaVelocidad: banda, fuente: FUENTE_AH590, advertencias,
-      nota:
-        `El terreno cae ${p.toFixed(1)} % de este lado, dentro de las filas del cuadro 10 de AH-590 ` +
-        `(${VERTEDERO_NATURAL_PCT_MIN} a ${VERTEDERO_NATURAL_PCT_MAX} %): puede funcionar como vertedero ` +
-        'natural, y ahí el manual se ahorra la obra entera del canal —«excavation of the inlet channel or ' +
-        'the exit channel, or both, can be omitted where the natural slopes meet the minimum slope ' +
-        'requirements»—. La consigna es tocarlo lo menos posible.',
+      ...comun, aptitud: 'natural', advertencias: [],
+      nota: {
+        clave: T.natural,
+        datos: { pct, minimo: VERTEDERO_NATURAL_PCT_MIN, maximo: VERTEDERO_NATURAL_PCT_MAX },
+      },
     };
   }
 
   if (p <= VERTEDERO_SALIDA_MAX_TABULADO_PCT) {
-    advertencias.push(
-      `Con ${p.toFixed(1)} % el canal queda en la banda empinada del cuadro 8 (5 a 10 %), donde la ` +
-      'velocidad admisible baja un escalón para toda cobertura y todo suelo.');
     return {
-      pendiente_pct: p, aptitud: 'excavado', bandaVelocidad: banda, fuente: FUENTE_AH590, advertencias,
-      nota:
-        `El terreno cae ${p.toFixed(1)} % de este lado: pasa las filas del cuadro 10, así que el vertedero ` +
-        'deja de poder ser natural y hay que excavarlo. Sigue estando en tabla, pero en la banda empinada: ' +
-        'la cobertura se elige por la velocidad admisible más baja, y el pie del canal pide protección.',
+      ...comun, aptitud: 'excavado',
+      advertencias: [{ clave: T.banda_empinada, datos: { pct } }],
+      nota: { clave: T.excavado, datos: { pct } },
     };
   }
 
-  advertencias.push(
-    `${p.toFixed(1)} % pasa el ${VERTEDERO_SALIDA_MAX_TABULADO_PCT} % que cubre el cuadro 8 de AH-590: ` +
-    'ahí no hay velocidad admisible publicada para ninguna cobertura.');
+  const datos = { pct, maximo: VERTEDERO_SALIDA_MAX_TABULADO_PCT };
   return {
-    pendiente_pct: p, aptitud: 'fuera_de_tabla', bandaVelocidad: null, fuente: FUENTE_AH590, advertencias,
-    nota:
-      `El terreno cae ${p.toFixed(1)} % de este lado, más empinado que la última banda del cuadro 8 ` +
-      `(${VERTEDERO_SALIDA_MAX_TABULADO_PCT} %). El manual deja de dar velocidad admisible: un vertedero de ` +
-      'tierra con pasto acá se encárcava, y lo que corresponde es revestirlo o buscar el otro estribo. ' +
-      'acequia no interpola más allá de la tabla.',
+    ...comun, aptitud: 'fuera_de_tabla',
+    advertencias: [{ clave: T.sin_velocidad, datos }],
+    nota: { clave: T.fuera_de_tabla, datos },
   };
 }

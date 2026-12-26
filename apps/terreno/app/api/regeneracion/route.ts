@@ -2,6 +2,7 @@ import { createSupabaseServerClient } from '@/lib/db/server';
 import { FORMAS_ELEMENTO, leerLista } from '@/lib/informeMetadatos';
 import { datosDelProyecto } from '@/lib/regeneracionProyecto';
 import type { Mojon } from '@/lib/types';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Los números de un proyecto que lee el indicador de regeneración hídrica.
@@ -17,12 +18,12 @@ import type { Mojon } from '@/lib/types';
 // Lleva datos de una cuenta: no lo puede guardar nadie en el camino.
 const HDRS = { 'Cache-Control': 'private, no-store' };
 
-const err = (mensaje: string, status: number): Response =>
-  Response.json({ error: mensaje }, { status, headers: HDRS });
+const err = async (decir: Decir, status: number): Promise<Response> =>
+  Response.json({ error: await decirEnLaRuta(decir) }, { status, headers: HDRS });
 
 export async function GET(req: Request) {
   const proyecto = (new URL(req.url).searchParams.get('proyecto') ?? '').trim();
-  if (!/^[0-9a-f-]{36}$/i.test(proyecto)) return err('Falta el proyecto.', 400);
+  if (!/^[0-9a-f-]{36}$/i.test(proyecto)) return err(t => t('Falta el proyecto.'), 400);
 
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
@@ -30,7 +31,7 @@ export async function GET(req: Request) {
     .select('mojones, metadatos')
     .eq('id', proyecto)
     .maybeSingle();
-  if (error || !data) return err('No se encontró el proyecto.', 404);
+  if (error || !data) return err(t => t('No se encontró el proyecto.'), 404);
 
   const fila = data as { mojones: unknown; metadatos: unknown };
   const meta = fila.metadatos && typeof fila.metadatos === 'object'

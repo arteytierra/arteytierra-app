@@ -21,7 +21,7 @@ import { Cautela } from '../Cautela';
 import { SaludCalculo } from '../SaludCalculo';
 import { type CuencaGuardada } from '@/lib/cuencasGuardadas';
 import { TOLERANCIA_T_HA, type PerdidaSuelo } from '@/lib/usle';
-import { CAPA_DEFAULT_ID, capaDeElemento, carpetaEscalaPara, tieneEscalaCompleta, type CapaUsuario, type TipoElementoCapa } from '@/lib/capasUsuario';
+import { CAPA_DEFAULT_ID, capaDeElemento, carpetaEscalaPara, nombreDeCapa, tieneEscalaCompleta, type CapaUsuario, type TipoElementoCapa } from '@/lib/capasUsuario';
 import { TIPOS_ITEM, type ElementoMasterPlan } from '@/lib/masterplan';
 import type { ElementoAguada } from '@/lib/aguadas';
 import type { Mojon } from '@/lib/types';
@@ -47,11 +47,10 @@ import { traducirAviso } from '@/lib/textos';
  * **Lo que se muestra se traduce; lo que se guarda o se compara, no.** Acá la
  * regla manda tres veces:
  *
- * - Los nombres de los elementos archivados (`z.nombre`, `a.nombre`, el nombre
- *   de una carpeta) salen del proyecto guardado y se muestran tal cual.
- * - `PLANTILLA_KEYLINE` crea carpetas que quedan escritas en el proyecto, así
- *   que el aviso del botón nombra esas carpetas en castellano a propósito: dice
- *   cómo van a llamarse de verdad.
+ * - Los nombres de los elementos archivados (`z.nombre`, `a.nombre`) salen del
+ *   proyecto guardado y se muestran tal cual.
+ * - Las carpetas se guardan en castellano y se escriben con `nombreDeCapa`, que
+ *   traduce las que trae la app y deja como están las que alguien renombró.
  * - `ORDEN_ANALISIS` compara contra `pin.capa`, que viene del proyecto: el
  *   castellano es la clave y la traducción pasa donde se dibuja.
  *
@@ -974,7 +973,7 @@ export function PanelCapas({
                           onMouseDown={e => e.stopPropagation()}
                         >
                           {capasOrdenadas.map(c => (
-                            <option key={c.id} value={c.id}>{c.nombre}</option>
+                            <option key={c.id} value={c.id}>{nombreDeCapa(c, t)}</option>
                           ))}
                         </select>
                       }
@@ -1007,7 +1006,7 @@ export function PanelCapas({
                     >
                       <option value="__analisis__">{t('Análisis')}</option>
                       {capasOrdenadas.map(c => (
-                        <option key={c.id} value={c.id}>{c.nombre}</option>
+                        <option key={c.id} value={c.id}>{nombreDeCapa(c, t)}</option>
                       ))}
                     </select>
                     <button onClick={() => desvincularOverlay(o.key)} title={t('Sacar de la carpeta (vuelve al análisis)')} className="shrink-0 text-ink-700/20 hover:text-clay-500 transition-colors">
@@ -1180,8 +1179,9 @@ function CapaUsuarioGrupo({ capa, count, visible, activa, esDefault, aislada, on
   const t = useTextos();
   const [expanded, setExpanded] = useState(true);
   const [editando, setEditando] = useState(false);
-  const [nombre, setNombre]     = useState(capa.nombre);
-  useEffect(() => setNombre(capa.nombre), [capa.nombre]);
+  const rotulo = nombreDeCapa(capa, t);
+  const [nombre, setNombre]     = useState(rotulo);
+  useEffect(() => setNombre(rotulo), [rotulo]);
 
   return (
     <div className="border-b border-bone-100">
@@ -1205,11 +1205,11 @@ function CapaUsuarioGrupo({ capa, count, visible, activa, esDefault, aislada, on
             autoFocus
             value={nombre}
             onChange={e => setNombre(e.target.value)}
-            onBlur={() => { setEditando(false); if (nombre !== capa.nombre) onRenombrar(nombre); }}
+            onBlur={() => { setEditando(false); if (nombre !== rotulo) onRenombrar(nombre); }}
             onKeyDown={e => {
               // Igual que arriba: el resguardo del `onBlur` también acá.
-              if (e.key === 'Enter') { setEditando(false); if (nombre !== capa.nombre) onRenombrar(nombre); }
-              if (e.key === 'Escape') { setEditando(false); setNombre(capa.nombre); }
+              if (e.key === 'Enter') { setEditando(false); if (nombre !== rotulo) onRenombrar(nombre); }
+              if (e.key === 'Escape') { setEditando(false); setNombre(rotulo); }
             }}
             className="flex-1 text-[10px] bg-white border border-moss-300 rounded px-1 py-0.5 focus:outline-none min-w-0 font-semibold uppercase tracking-wider"
           />
@@ -1220,7 +1220,7 @@ function CapaUsuarioGrupo({ capa, count, visible, activa, esDefault, aislada, on
               className="text-[10px] font-semibold text-ink-800 uppercase tracking-wider truncate"
               onDoubleClick={e => { e.stopPropagation(); setEditando(true); }}
               title={t('Doble clic para renombrar')}
-            >{capa.nombre}</span>
+            >{rotulo}</span>
             {count > 0 && (
               <span className="text-[8px] bg-bone-200 text-ink-700/50 px-1 py-0.5 rounded-full shrink-0">{count}</span>
             )}

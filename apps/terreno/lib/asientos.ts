@@ -1,4 +1,5 @@
 import { ACEQUIA_PLANS } from '@arteytierra/config/acequia';
+import type { Aviso } from './aviso';
 
 /**
  * Los asientos del plan Estudio: el dominio, sin red y sin base.
@@ -83,6 +84,26 @@ export function normalizarNota(valor: unknown): string | null {
   return nota.length > 0 ? nota : null;
 }
 
+/** Lo que se le puede contestar a quien administra los asientos. */
+export const PLANTILLAS_ASIENTO = {
+  repetido: 'Ese mail ya tiene un asiento. Revisá la lista de abajo.',
+  mail: 'Ese mail no parece válido. Revisalo y probá de nuevo.',
+  sin_plan: 'Los asientos los incluye el plan Estudio.',
+  propio: 'Tu cuenta ya es una de las {cuentas}; los asientos son para las otras {asientos}.',
+  lleno: 'Estudio incluye {cuentas} cuentas (la tuya y {asientos} asientos). Revocá uno para invitar a otra persona.',
+  no_se_invito: 'No se pudo invitar.',
+  falta: 'Falta el asiento.',
+  no_se_revoco: 'No se pudo revocar.',
+  no_vigente: 'Ese asiento no está vigente.',
+} as const;
+
+/** El identificador con el que rechaza el trigger, y qué se dice de cada uno. */
+const RECHAZOS_DEL_TRIGGER: Record<string, string> = {
+  asientos_sin_plan: PLANTILLAS_ASIENTO.sin_plan,
+  asiento_propio:    PLANTILLAS_ASIENTO.propio,
+  limite_asientos:   PLANTILLAS_ASIENTO.lleno,
+};
+
 /**
  * Lo que lee el titular cuando la base rechaza una invitación.
  *
@@ -90,24 +111,33 @@ export function normalizarNota(valor: unknown): string | null {
  * el mismo código (23514) que usa Postgres para el CHECK del mail. Mirar sólo
  * el código junta cosas que no tienen nada que ver: con el tope lleno, la
  * pantalla decía «ese mail no parece válido». Se distinguen por el mensaje: los
- * del trigger empiezan con un identificador y dos puntos, y lo que sigue ya
- * está escrito para leerse.
+ * del trigger empiezan con un identificador y dos puntos.
+ *
+ * Lo que sigue a los dos puntos ya viene escrito para leerse, pero en
+ * castellano y sólo en castellano: el SQL no sabe quién pregunta. Por eso del
+ * mensaje se usa el identificador y la oración es la de acá. Si la base
+ * incorpora un rechazo que este archivo todavía no conoce, sale como vino: en
+ * castellano, y no como un error de mail que no es.
  */
-export function mensajeDeRechazo(error: { code?: string; message?: string }): string {
+export function mensajeDeRechazo(error: { code?: string; message?: string }): Aviso {
   const mensaje = error.message ?? '';
   // 23505: el índice único parcial sobre el mail vigente. Puede ser un asiento
   // propio repetido o uno de otro estudio, y no se distingue a propósito: decir
   // «esa persona ya tiene un asiento en otro estudio» contaría algo de un
   // tercero.
-  if (error.code === '23505') return 'Ese mail ya tiene un asiento. Revisá la lista de abajo.';
+  if (error.code === '23505') return { clave: PLANTILLAS_ASIENTO.repetido };
   if (error.code === '23514') {
-    const delTrigger = /^(?:asientos_sin_plan|asiento_propio|limite_asientos): (.+)$/.exec(mensaje);
-    if (delTrigger?.[1]) return delTrigger[1].charAt(0).toUpperCase() + delTrigger[1].slice(1);
+    const delTrigger = /^([a-z_]+): (.+)$/.exec(mensaje);
+    if (delTrigger?.[1] && delTrigger[2]) {
+      const clave = RECHAZOS_DEL_TRIGGER[delTrigger[1]];
+      if (!clave) return { clave: delTrigger[2].charAt(0).toUpperCase() + delTrigger[2].slice(1) };
+      return { clave, datos: { cuentas: ACEQUIA_PLANS.estudio.seats, asientos: ASIENTOS_POR_ESTUDIO } };
+    }
     // El CHECK del mail. No debería llegar —la API normaliza antes— pero si
     // llega, el mensaje de Postgres nombra la constraint y no sirve.
-    return 'Ese mail no parece válido. Revisalo y probá de nuevo.';
+    return { clave: PLANTILLAS_ASIENTO.mail };
   }
-  return mensaje || 'No se pudo invitar.';
+  return { clave: mensaje || PLANTILLAS_ASIENTO.no_se_invito };
 }
 
 /** Cuántos asientos quedan libres, dado cuántos hay vigentes. */

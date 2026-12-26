@@ -7,6 +7,7 @@ import {
   calcularSectoresAuto,
   generarVerticesSector,
   type Sector,
+  type SectorAuto,
   type TipoSector,
 } from '@/lib/sectores';
 import type { DatosClima } from '@/lib/clima';
@@ -15,6 +16,7 @@ import type { Mojon } from '@/lib/types';
 import { centroide } from '@/lib/clima';
 import { calcularRadioArco } from '@/lib/arco_solar';
 import { sugerirViviendas, type ZonaVivienda } from '@/lib/cuencaHidro';
+import { useOracion, useTextos } from '@/lib/contextoIdioma';
 
 interface ModoSector {
   tipo:     TipoSector;
@@ -56,6 +58,8 @@ export function SectoresPanel({
   onIniciarDibujo, onFinalizarSector, onCancelarSector, onAplicarSector, onAplicarViviendas,
   inicial, onInputs,
 }: Props) {
+  const t = useTextos();
+  const oracion = useOracion();
   const [menuAbierto,  setMenuAbierto]  = useState(false);
   const [editandoId,   setEditandoId]   = useState<string | null>(null);
   const [mostrarAuto,  setMostrarAuto]  = useState(inicial?.mostrarAuto ?? true);
@@ -72,18 +76,18 @@ export function SectoresPanel({
   }, [mostrarAuto, colorModo, aplicadosIds, viviendas, vivAplicado, onInputs]);
 
   const sugerirVivienda = useCallback(async () => {
-    if (mojones.length < 3) { setVivError('Cargá el terreno (al menos 3 mojones) primero.'); return; }
+    if (mojones.length < 3) { setVivError(t('Cargá el terreno (al menos 3 mojones) primero.')); return; }
     setVivCargando(true); setVivError(null); setViviendas(null); setVivAplicado(false);
     try {
       const r = await sugerirViviendas(mojones, 3);
-      if (!r || r.length === 0) { setVivError('El relieve es muy plano o uniforme: sin sitios claros.'); return; }
+      if (!r || r.length === 0) { setVivError(t('El relieve es muy plano o uniforme: sin sitios claros.')); return; }
       setViviendas(r);
     } catch {
-      setVivError('Hubo un error al analizar el relieve. Reintentá.');
+      setVivError(t('Hubo un error al analizar el relieve. Reintentá.'));
     } finally {
       setVivCargando(false);
     }
-  }, [mojones]);
+  }, [mojones, t]);
 
   // Sincronizar color default cuando cambia el tipo en modo dibujo
   useEffect(() => {
@@ -92,15 +96,20 @@ export function SectoresPanel({
 
   const centro = mojones.length > 0 ? centroide(mojones) : null;
 
-  const handleAplicar = useCallback((s: Sector) => {
+  const handleAplicar = useCallback((s: SectorAuto) => {
     if (!centro || !onAplicarSector) return;
     const radio  = calcularRadioArco(mojones, centro.lat);
     const verts  = generarVerticesSector(s.tipo, centro.lat, centro.lng, radio, datosClima, datosTopografia);
     if (verts.length < 3) return;
-    const nuevo: Sector = { ...s, id: crypto.randomUUID(), vertices: verts, auto: false };
+    // Al plano va escrito, en el idioma de la pantalla: desde acá es un sector
+    // del usuario, con un nombre y una nota que puede cambiar.
+    const nuevo: Sector = {
+      ...s, id: crypto.randomUUID(), vertices: verts, auto: false,
+      nombre: oracion(s.nombre), notas: s.notas.map(a => oracion(a)).join(' '),
+    };
     onAplicarSector(nuevo);
     setAplicadosIds(prev => new Set([...prev, s.id]));
-  }, [centro, mojones, datosClima, datosTopografia, onAplicarSector]);
+  }, [centro, mojones, datosClima, datosTopografia, onAplicarSector, oracion]);
 
   const sectoresAuto = useMemo(() => {
     if (!centro) return [];
@@ -125,16 +134,16 @@ export function SectoresPanel({
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-        Análisis de sectores
+        {t('Análisis de sectores')}
       </p>
 
       {/* ── Zona de vivienda (motor de relieve) ──────────────────────────────── */}
       <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
         <p className="text-xs font-semibold text-moss-800 flex items-center gap-1.5">
-          <Home className="w-3.5 h-3.5" /> Emplazamiento de vivienda
+          <Home className="w-3.5 h-3.5" />{' '}{t('Emplazamiento de vivienda')}
         </p>
         <p className="text-[10px] text-ink-700/55 leading-relaxed">
-          La casa es la zona 0 del diseño. Sugerimos los mejores sitios por pendiente suave, orientación al sol, fuera de drenajes y posición media-alta.
+          {t('La casa es la zona 0 del diseño. Sugerimos los mejores sitios por pendiente suave, orientación al sol, fuera de drenajes y posición media-alta.')}
         </p>
         <button
           onClick={sugerirVivienda}
@@ -142,9 +151,9 @@ export function SectoresPanel({
           className="w-full flex items-center justify-center gap-1.5 py-2 bg-moss-700 hover:bg-moss-900 disabled:opacity-40 text-bone-50 rounded-xl text-xs font-medium transition-colors"
         >
           {vivCargando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Home className="w-3.5 h-3.5" />}
-          {vivCargando ? 'Analizando relieve…' : 'Sugerir zona de vivienda'}
+          {vivCargando ? t('Analizando relieve…') : t('Sugerir zona de vivienda')}
         </button>
-        {mojones.length < 3 && <p className="text-[10px] text-ink-700/40 text-center">Necesitás al menos 3 mojones.</p>}
+        {mojones.length < 3 && <p className="text-[10px] text-ink-700/40 text-center">{t('Necesitás al menos 3 mojones.')}</p>}
         {vivError && <p className="text-[10px] text-clay-600 leading-tight">{vivError}</p>}
 
         {viviendas && viviendas.length > 0 && (
@@ -152,10 +161,12 @@ export function SectoresPanel({
             {viviendas.map((v, i) => (
               <div key={i} className="bg-bone-50 rounded-lg px-2.5 py-1.5">
                 <p className="text-[11px] font-semibold text-ink-900 flex items-center justify-between">
-                  <span>🏠 Vivienda {i + 1}</span>
+                  <span>{t('🏠 Vivienda {n}', { n: i + 1 })}</span>
                   <span className="font-mono text-moss-700">{v.score}%</span>
                 </p>
-                <p className="text-[9px] text-ink-700/55 leading-tight">pend. {v.pendiente_pct}% · {v.motivos.slice(0, 3).join(', ')}</p>
+                <p className="text-[9px] text-ink-700/55 leading-tight">{t('pend. {pendiente}% · {motivos}', {
+                  pendiente: v.pendiente_pct, motivos: v.motivos.slice(0, 3).map(m => t(m)).join(', '),
+                })}</p>
               </div>
             ))}
             {onAplicarViviendas && (
@@ -164,7 +175,7 @@ export function SectoresPanel({
                 disabled={vivAplicado}
                 className={`w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[11px] font-semibold transition-colors ${vivAplicado ? 'bg-moss-100 text-moss-700' : 'bg-ink-900 hover:bg-ink-700 text-bone-50'}`}
               >
-                {vivAplicado ? 'Colocadas en el plano ✓' : `Colocar ${viviendas.length} en el plano`}
+                {vivAplicado ? t('Colocadas en el plano ✓') : t('Colocar {viviendas} en el plano', { viviendas: viviendas.length })}
               </button>
             )}
           </div>
@@ -177,13 +188,16 @@ export function SectoresPanel({
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-sm shrink-0" style={{ background: colorModo }} />
             <p className="text-xs font-semibold text-ink-900">
-              {TIPOS_SECTOR[modoSector.tipo].icono} Dibujando: {TIPOS_SECTOR[modoSector.tipo].label}
+              {t('{icono} Dibujando: {label}', {
+                icono: TIPOS_SECTOR[modoSector.tipo].icono,
+                label: t(TIPOS_SECTOR[modoSector.tipo].label),
+              })}
             </p>
           </div>
 
           {/* Color picker en modo dibujo */}
           <div className="flex items-center gap-2">
-            <label className="text-[10px] text-ink-700/60 shrink-0">Color:</label>
+            <label className="text-[10px] text-ink-700/60 shrink-0">{t('Color:')}</label>
             <input
               type="color"
               value={colorModo}
@@ -192,7 +206,7 @@ export function SectoresPanel({
             />
             <button
               onClick={() => setColorModo(TIPOS_SECTOR[modoSector.tipo].color)}
-              title="Restaurar color por defecto"
+              title={t('Restaurar color por defecto')}
               className="text-ink-700/40 hover:text-ink-700 transition-colors"
             >
               <RotateCcw className="w-3 h-3" />
@@ -201,10 +215,10 @@ export function SectoresPanel({
           </div>
 
           <p className="text-[10px] text-ink-700/70">
-            Hacé clic en el mapa para delimitar el sector.{' '}
+            {t('Hacé clic en el mapa para delimitar el sector.')}{' '}
             {modoSector.vertices.length < 3
-              ? `(${modoSector.vertices.length}/3 mínimo)`
-              : `${modoSector.vertices.length} vértices — listo`}
+              ? t('({vertices}/3 mínimo)', { vertices: modoSector.vertices.length })
+              : t('{vertices} vértices — listo', { vertices: modoSector.vertices.length })}
           </p>
           <div className="flex gap-2">
             <button
@@ -213,7 +227,7 @@ export function SectoresPanel({
               className="flex-1 flex items-center justify-center gap-1 py-1.5 bg-moss-700 hover:bg-moss-900 disabled:opacity-40 text-bone-50 rounded-lg text-xs font-medium transition-colors"
             >
               <Check className="w-3 h-3" />
-              Guardar sector ({modoSector.vertices.length} vért.)
+              {t('Guardar sector ({vertices} vért.)', { vertices: modoSector.vertices.length })}
             </button>
             <button onClick={onCancelarSector} className="px-3 py-1.5 bg-white border border-bone-200 hover:border-clay-300 text-ink-700 rounded-lg text-xs transition-colors">
               <X className="w-3 h-3" />
@@ -229,7 +243,7 @@ export function SectoresPanel({
           >
             <span className="flex items-center gap-1.5">
               <Plus className="w-3.5 h-3.5" />
-              Marcar sector en mapa
+              {t('Marcar sector en mapa')}
             </span>
             <ChevronDown className="w-3 h-3 opacity-70" />
           </button>
@@ -245,8 +259,8 @@ export function SectoresPanel({
                   >
                     <span className="w-3 h-3 rounded-sm shrink-0" style={{ background: info.color }} />
                     <div>
-                      <span className="font-medium text-ink-900">{info.icono} {info.label}</span>
-                      <span className="block text-ink-700/50 text-[10px]">{info.descripcion}</span>
+                      <span className="font-medium text-ink-900">{info.icono} {t(info.label)}</span>
+                      <span className="block text-ink-700/50 text-[10px]">{t(info.descripcion)}</span>
                     </div>
                   </button>
                 ))}
@@ -265,7 +279,7 @@ export function SectoresPanel({
           >
             <span className="flex items-center gap-1.5">
               <Info className="w-3 h-3 text-water-500" />
-              Sectores detectados automáticamente ({sectoresAuto.length})
+              {t('Sectores detectados automáticamente ({n})', { n: sectoresAuto.length })}
             </span>
             <ChevronDown className={`w-3.5 h-3.5 text-ink-700/50 transition-transform ${mostrarAuto ? 'rotate-180' : ''}`} />
           </button>
@@ -276,7 +290,7 @@ export function SectoresPanel({
                   onClick={handleAplicarTodos}
                   className="w-full flex items-center justify-center gap-1 py-1.5 text-[10px] font-semibold text-moss-700 hover:bg-moss-100 transition-colors"
                 >
-                  <MapPin className="w-2.5 h-2.5" /> Aplicar todos al plano
+                  <MapPin className="w-2.5 h-2.5" />{' '}{t('Aplicar todos al plano')}
                 </button>
               )}
               {sectoresAuto.map(s => {
@@ -287,9 +301,9 @@ export function SectoresPanel({
                   <div key={s.id} className="px-3 py-2.5 space-y-1">
                     <p className="text-xs font-medium text-ink-900 flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ background: info.color }} />
-                      {info.icono} {s.nombre}
+                      {info.icono} {oracion(s.nombre)}
                     </p>
-                    <p className="text-[10px] text-ink-700/60 leading-relaxed ml-4">{s.notas}</p>
+                    <p className="text-[10px] text-ink-700/60 leading-relaxed ml-4">{s.notas.map(a => oracion(a)).join(' ')}</p>
                     {soportaGeom && onAplicarSector && (
                       <button
                         onClick={() => handleAplicar(s)}
@@ -301,7 +315,7 @@ export function SectoresPanel({
                         } disabled:opacity-40`}
                       >
                         <MapPin className="w-2.5 h-2.5" />
-                        {aplicado ? 'Aplicado al plano ✓' : '+ Aplicar al plano'}
+                        {aplicado ? t('Aplicado al plano ✓') : t('+ Aplicar al plano')}
                       </button>
                     )}
                   </div>
@@ -315,7 +329,7 @@ export function SectoresPanel({
       {/* ── Sectores dibujados manualmente ──────────────────────────────────── */}
       {sectores.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-medium text-ink-700">Sectores marcados</p>
+          <p className="text-xs font-medium text-ink-700">{t('Sectores marcados')}</p>
           {sectores.map(s => {
             const info = TIPOS_SECTOR[s.tipo];
             return (
@@ -324,7 +338,9 @@ export function SectoresPanel({
                   <span className="w-3 h-3 rounded-sm shrink-0 border border-black/10" style={{ background: s.color ?? info.color }} />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-medium text-ink-900 truncate">{s.nombre}</p>
-                    <p className="text-[9px] text-ink-700/50">{s.vertices.length} vértices</p>
+                    <p className="text-[9px] text-ink-700/50">{t('{vertices} vértices', {
+                      vertices: s.vertices.length,
+                    })}</p>
                   </div>
                   <button onClick={() => setEditandoId(id => id === s.id ? null : s.id)} className="shrink-0 text-ink-700/30 hover:text-moss-700 transition-colors">
                     <PenLine className="w-3.5 h-3.5" />
@@ -336,19 +352,19 @@ export function SectoresPanel({
                 {editandoId === s.id && (
                   <div className="border-t border-bone-200 p-2.5 space-y-2">
                     <div>
-                      <label className="block text-[10px] text-ink-700/60 mb-1">Nombre</label>
+                      <label className="block text-[10px] text-ink-700/60 mb-1">{t('Nombre')}</label>
                       <input className={inputCls} value={s.nombre} onChange={e => actualizarSector(s.id, { nombre: e.target.value })} />
                     </div>
                     <div>
-                      <label className="block text-[10px] text-ink-700/60 mb-1">Tipo</label>
+                      <label className="block text-[10px] text-ink-700/60 mb-1">{t('Tipo')}</label>
                       <select className={inputCls} value={s.tipo} onChange={e => actualizarSector(s.id, { tipo: e.target.value as TipoSector })}>
                         {(Object.entries(TIPOS_SECTOR) as [TipoSector, typeof TIPOS_SECTOR[TipoSector]][]).map(([key, inf]) => (
-                          <option key={key} value={key}>{inf.icono} {inf.label}</option>
+                          <option key={key} value={key}>{inf.icono} {t(inf.label)}</option>
                         ))}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[10px] text-ink-700/60 mb-1">Color personalizado</label>
+                      <label className="block text-[10px] text-ink-700/60 mb-1">{t('Color personalizado')}</label>
                       <div className="flex items-center gap-2">
                         <input
                           type="color"
@@ -362,13 +378,13 @@ export function SectoresPanel({
                             onClick={() => actualizarSector(s.id, { color: undefined })}
                             className="text-[10px] text-ink-700/40 hover:text-ink-700 flex items-center gap-1 transition-colors"
                           >
-                            <RotateCcw className="w-3 h-3" /> restaurar
+                            <RotateCcw className="w-3 h-3" />{' '}{t('restaurar')}
                           </button>
                         )}
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[10px] text-ink-700/60 mb-1">Notas</label>
+                      <label className="block text-[10px] text-ink-700/60 mb-1">{t('Notas')}</label>
                       <textarea className={inputCls + ' resize-none'} rows={2} value={s.notas} onChange={e => actualizarSector(s.id, { notas: e.target.value })} />
                     </div>
                   </div>
@@ -381,7 +397,7 @@ export function SectoresPanel({
 
       {sectores.length === 0 && !modoSector && (
         <p className="text-xs text-ink-700/50 text-center py-2">
-          Usá el botón de arriba para marcar sectores en el mapa.
+          {t('Usá el botón de arriba para marcar sectores en el mapa.')}
         </p>
       )}
     </div>

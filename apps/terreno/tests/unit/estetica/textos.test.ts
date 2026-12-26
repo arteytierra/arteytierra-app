@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { interpolar, marcasDe, partirEnfasis, traducir } from '@arteytierra/i18n/catalogo';
-import { PLANTILLA_KEYLINE } from '../../../lib/capasUsuario';
+import { idKeyline, nombreDeCapa, PLANTILLA_KEYLINE } from '../../../lib/capasUsuario';
 import { textos } from '../../../lib/textos';
 import { pt } from '../../../lib/textos/pt';
 
@@ -234,11 +234,85 @@ const TRADUCIDOS = [
   'components/ComoVieneLaVegetacion.tsx',
   'components/BandaAnual.tsx',
   'components/RegeneracionHidrica.tsx',
+  // 26/12/2026 · la puerta pública, el asistente, los asientos y el pago.
+  'app/prediagnostico/page.tsx',
+  'components/PrediagnosticoForm.tsx',
+  'components/MarcaCastellano.tsx',
+  'components/AsistenteDelAgua.tsx',
+  'components/AsientosEstudio.tsx',
+  'components/SuscribirConfirm.tsx',
+  // Y los paneles de /mapa que seguían en castellano, con sus motores.
+  'components/AnalisisRelievePanel.tsx',
+  'components/AptitudPanel.tsx',
+  'components/CaminosPanel.tsx',
+  'components/CaptacionPanel.tsx',
+  'components/CarbonoPanel.tsx',
+  'components/CortafuegosPanel.tsx',
+  'components/EconomiaPanel.tsx',
+  'components/ElectrificadorBloque.tsx',
+  'components/EntornoPanel.tsx',
+  'components/EscalaPermanenciaPanel.tsx',
+  'components/PerfilPanel.tsx',
+  'components/RiegoPanel.tsx',
+  'components/SectoresPanel.tsx',
+  'components/SilvopasturaPanel.tsx',
+  'components/SitiosRepresaPanel.tsx',
+  'components/SombrasPanel.tsx',
+  'components/TopografiaPanel.tsx',
+  'components/VasoRealBloque.tsx',
+  'components/VertederoBloque.tsx',
+  'components/ZonificacionPanel.tsx',
+  // Las rutas dicen sus propios errores en el idioma de quien pregunta, con
+  // `lib/idiomaRuta.ts`. No están las que nadie lee: las teselas, el modelo de
+  // elevación —la pantalla degrada sin mostrar el motivo— y las internas.
+  'lib/auth/apiGuard.ts',
+  'lib/rateLimit.ts',
+  'app/api/asientos/route.ts',
+  'app/api/asistente/route.ts',
+  'app/api/bioma/route.ts',
+  'app/api/canjear/route.ts',
+  'app/api/clima-diario/indices/route.ts',
+  'app/api/clima-diario/route.ts',
+  'app/api/clima-diario/ventana/route.ts',
+  'app/api/clima/daymet/route.ts',
+  'app/api/clima/koppen/route.ts',
+  'app/api/clima/route.ts',
+  'app/api/cobertura/route.ts',
+  'app/api/cuenta/idioma/route.ts',
+  'app/api/cuenta/perfil/route.ts',
+  'app/api/elevacion/route.ts',
+  'app/api/entorno/route.ts',
+  'app/api/geocoder/route.ts',
+  'app/api/geologia/route.ts',
+  'app/api/precipitacion/route.ts',
+  'app/api/prediagnostico/route.ts',
+  'app/api/pronostico/route.ts',
+  'app/api/regeneracion/route.ts',
+  'app/api/saberes/route.ts',
+  'app/api/satelite/route.ts',
+  'app/api/satelite/vegetacion/route.ts',
+  'app/api/suelo/route.ts',
+  'app/api/suelo/ssurgo/route.ts',
+  'app/api/wayback/route.ts',
 ];
 
-// `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
-// una oración propia, sólo le pasa el idioma a `CanjearForm`. El primer
-// test lo acusó por eso, y tenía razón.
+// `app/canjear/page.tsx` y `app/suscribir/page.tsx` no están en la lista y no
+// es un olvido: no tienen una oración propia, sólo le pasan el idioma a
+// `CanjearForm` y a `SuscribirConfirm`. El primer test los acusó por eso, y
+// tenía razón.
+
+/**
+ * Rutas cuya prosa no llega a ninguna pantalla: el `fuente` largo con el que la
+ * serie diaria explica su método a quien abre la respuesta, y la consulta SQL
+ * al servicio de suelos de Estados Unidos. De éstas se exige el portugués de sus
+ * errores, y no que todo lo demás pase por `t()`.
+ */
+const SOLO_SUS_ERRORES = new Set([
+  'app/api/clima-diario/route.ts',
+  'app/api/clima-diario/indices/route.ts',
+  'app/api/clima-diario/ventana/route.ts',
+  'app/api/suelo/ssurgo/route.ts',
+]);
 
 /**
  * Lo que se traduce en el borde: constantes de módulo con texto castellano.
@@ -574,9 +648,9 @@ const BLOQUES_INDIRECTOS: Array<{
   // plantillas del contrato `Aviso`, como las del balance y las del sol: el
   // motor declara la oración y la pantalla la cierra con `traducirParrafo`.
   { rel: 'lib/aspectosInforme.ts',       nombre: 'ASPECTOS' },
-  // Las ocho clases de actividad del contexto del predio. El `titulo`, el
-  // `cantidadTexto` y el `ubicacionTexto` de esa misma lib siguen armando
-  // oraciones terminadas con `+`: entran con el panel del entorno.
+  // Las ocho clases de actividad del contexto del predio. La cantidad y la
+  // distancia de cada una son avisos de la misma lib, y los rótulos de lo que
+  // se encontró están en las tablas de más abajo.
   { rel: 'lib/contextoActual.ts',        nombre: 'ROTULO_CLASE' },
   { rel: 'lib/rocaMadre.ts',             nombre: 'ROCA_NO_ES_MATERIAL_PARENTAL' },
   { rel: 'lib/rocaMadre.ts',             nombre: 'ROTULO_CONFIANZA' },
@@ -760,6 +834,90 @@ const BLOQUES_INDIRECTOS: Array<{
   // declaró —y así los acusó—.
   { rel: 'app/guia/page.tsx',            nombre: 'SECCIONES' },
   { rel: 'app/guia/page.tsx',            nombre: 'SECCIONES_DEL_INFORME' },
+  // 26/12/2026 · lo que se dice cuando algo falla. Cada motor que lee un
+  // servicio o un archivo tiene su tabla, y `lib/falla.ts` las que comparten.
+  { rel: 'lib/falla.ts',                  nombre: 'FALLAS_DE_RED' },
+  { rel: 'lib/falla.ts',                  nombre: 'FALLAS_RELIEVE' },
+  { rel: 'lib/clima.ts',                  nombre: 'FALLAS_CLIMA' },
+  { rel: 'lib/clima.ts',                  nombre: 'MOTIVOS_KOPPEN', todo: true },
+  { rel: 'lib/cobertura.ts',              nombre: 'FALLAS_COBERTURA' },
+  { rel: 'lib/entorno.ts',                nombre: 'FALLAS_ENTORNO' },
+  { rel: 'lib/suelos.ts',                 nombre: 'FALLAS_SUELO' },
+  { rel: 'lib/wayback.ts',                nombre: 'FALLAS_WAYBACK' },
+  { rel: 'lib/geotiffImport.ts',          nombre: 'FALLAS_GEOTIFF' },
+  { rel: 'lib/importar.ts',               nombre: 'FALLAS_IMPORTAR' },
+  { rel: 'lib/proyectos.ts',              nombre: 'FALLAS_PROYECTO' },
+  { rel: 'lib/caminos.ts',                nombre: 'fetchPerfilElevacion' },
+  { rel: 'lib/shaders.ts',                nombre: 'fetchShader' },
+  { rel: 'lib/suscribir.ts',              nombre: 'iniciarCheckout' },
+  { rel: 'lib/suscribir.ts',              nombre: 'darDeBajaSuscripcion' },
+  { rel: 'lib/pronosticoServidor.ts',     nombre: 'PLANTILLAS_PRONOSTICO_SERVIDOR' },
+  { rel: 'lib/sateliteServidor.ts',       nombre: 'PLANTILLAS_SATELITE' },
+  { rel: 'lib/ecorregionServidor.ts',     nombre: 'PLANTILLAS_ECORREGION' },
+  { rel: 'lib/asientos.ts',               nombre: 'PLANTILLAS_ASIENTO' },
+  { rel: 'lib/mapa/cerrarDibujo.ts',      nombre: 'PLANTILLAS_NO_CIERRA' },
+  { rel: 'lib/mapa/cerrarDibujo.ts',      nombre: 'NOMBRE_FORMA' },
+  { rel: 'lib/auth/apiGuard.ts',          nombre: 'PLANTILLAS_GUARDIA' },
+  { rel: 'app/api/geologia/route.ts',     nombre: 'SIN_DATO_DEL_MAPA' },
+  // Los errores del pago los escribe la otra app y los muestra ésta.
+  { rel: '../web/app/api/terreno/checkout/route.ts', nombre: 'NO_SE_INICIO' },
+  // La puerta pública y el asistente.
+  { rel: 'lib/prediagnostico.ts',         nombre: 'PLANTILLAS_PREDIAGNOSTICO' },
+  { rel: 'lib/prediagnostico.ts',         nombre: 'FUENTES_PREDIAGNOSTICO' },
+  { rel: 'components/AsistenteDelAgua.tsx', nombre: 'NOMBRE_MODULO', todo: true },
+  // Los motores de los paneles. Las citas y las clases de color no se piden.
+  { rel: 'lib/electrificador.ts',         nombre: 'PLANTILLAS_ELECTRIFICADOR' },
+  { rel: 'lib/electrificador.ts',         nombre: 'VOLTAJE_PUNTA', salvo: ['fuente'] },
+  { rel: 'lib/electrificador.ts',         nombre: 'ALAMBRES' },
+  { rel: 'lib/electrificador.ts',         nombre: 'BANDAS_VEGETACION', salvo: ['textual'] },
+  { rel: 'lib/carbono.ts',                nombre: 'PRACTICAS' },
+  { rel: 'lib/contextoActual.ts',         nombre: 'PLANTILLAS_CONTEXTO_ACTUAL' },
+  { rel: 'lib/contextoActual.ts',         nombre: 'RECURSO', todo: true },
+  { rel: 'lib/contextoActual.ts',         nombre: 'FUENTE_ENERGIA', todo: true },
+  { rel: 'lib/contextoActual.ts',         nombre: 'SUBESTACION', todo: true },
+  { rel: 'lib/contextoActual.ts',         nombre: 'SUSTANCIA', todo: true },
+  { rel: 'lib/contextoActual.ts',         nombre: 'CULTIVO', todo: true },
+  { rel: 'lib/contextoActual.ts',         nombre: 'CONTENIDO', todo: true },
+  { rel: 'lib/contextoActual.ts',         nombre: 'clasificar', salvo: ['clase'] },
+  { rel: 'lib/entorno.ts',                nombre: 'IUCN_LABEL' },
+  { rel: 'lib/entorno.ts',                nombre: 'REINOS' },
+  { rel: 'lib/entorno.ts',                nombre: 'FUENTE_ENTORNO' },
+  { rel: 'lib/estaciones.ts',             nombre: 'FECHAS_CLAVE_SUR' },
+  { rel: 'lib/estaciones.ts',             nombre: 'FECHAS_CLAVE_NORTE' },
+  { rel: 'lib/estaciones.ts',             nombre: 'FECHAS_CLAVE_TROPICO' },
+  { rel: 'lib/objetosSombra.ts',          nombre: 'PRESETS_OBJETO' },
+  { rel: 'lib/aptitud.ts',                nombre: 'LABELS_APTITUD' },
+  { rel: 'components/AptitudPanel.tsx',   nombre: 'DESCRIPCION_APTITUD' },
+  { rel: 'components/EscalaPermanenciaPanel.tsx', nombre: 'FACTORES' },
+  { rel: 'lib/vaso.ts',                   nombre: 'PLANTILLAS_VASO' },
+  { rel: 'lib/represaDiseno.ts',          nombre: 'PLANTILLAS_PENDIENTE_VERTEDERO' },
+  { rel: 'lib/ladoDeObra.ts',             nombre: 'PLANTILLAS_LADO_VERTEDERO' },
+  { rel: 'lib/ladoDeObra.ts',             nombre: 'PLANTILLAS_LADO_MURO' },
+  { rel: 'components/VertederoBloque.tsx', nombre: 'APTITUD' },
+  { rel: 'components/VertederoBloque.tsx', nombre: 'CORTE' },
+  { rel: 'lib/grillaElevacion.ts',        nombre: 'CREDITO_RELIEVE' },
+  { rel: 'lib/topografia.ts',             nombre: 'PLANTILLA_RESOLUCION' },
+  { rel: 'lib/captacion.ts',              nombre: 'TIPOS_SUPERFICIE' },
+  { rel: 'lib/captacion.ts',              nombre: 'CONSUMO_REFS', salvo: ['supuesto'] },
+  { rel: 'lib/captacion.ts',              nombre: 'PLANTILLAS_CAPTACION' },
+  { rel: 'lib/sectores.ts',               nombre: 'TIPOS_SECTOR' },
+  { rel: 'lib/sectores.ts',               nombre: 'PLANTILLAS_SECTOR' },
+  { rel: 'lib/zonificacion.ts',           nombre: 'CATEGORIAS_ZONA' },
+  { rel: 'lib/cuencaHidro.ts',            nombre: 'scorearViviendas' },
+  { rel: 'lib/cuencaHidro.ts',            nombre: 'CRUCE', salvo: ['icono'], todo: true },
+  { rel: 'lib/riego.ts',                  nombre: 'PLANTILLAS_RIEGO' },
+  { rel: 'lib/riego.ts',                  nombre: 'CULTIVOS' },
+  { rel: 'lib/riego.ts',                  nombre: 'SISTEMAS' },
+  { rel: 'lib/economia.ts',               nombre: 'PLANTILLAS_RUBRO' },
+  { rel: 'lib/economia.ts',               nombre: 'CONCEPTOS_SUGERIDOS' },
+  { rel: 'lib/economia.ts',               nombre: 'CATEGORIA_SIN_CLASIFICAR', todo: true },
+  // Lo que la app pone en el plano: nace con `t()` y desde ahí es del proyecto.
+  { rel: 'lib/bloques.ts',                nombre: 'GRUPOS_BLOQUE' },
+  { rel: 'lib/bloques.ts',                nombre: 'BLOQUES' },
+  { rel: 'lib/elementos.ts',              nombre: 'GRUPOS_ELEMENTO' },
+  { rel: 'lib/elementos.ts',              nombre: 'ELEMENTOS' },
+  { rel: 'lib/capasUsuario.ts',           nombre: 'PLANTILLA_KEYLINE' },
+  { rel: 'lib/capasUsuario.ts',           nombre: 'NOMBRE_DEFAULT' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y
@@ -818,6 +976,17 @@ const IGUALES_A_PROPOSITO = new Set([
   'Foto de campo',
   // Una fuente: el producto y la cita, con «índice» en el medio.
   'Copernicus Sentinel-2 L2A, índice NDWI (McFeeters, 1996)',
+  // 26/12/2026 · nueve rótulos que se escriben con las mismas letras en
+  // portugués. Se leyeron uno por uno.
+  'Clima, por aridez',
+  'Mercado Pago · Argentina (AR$)',
+  'PayPal · Internacional (USD)',
+  'Perfil sobre {relieve} — orientativo.',
+  'Potencial de captura',
+  'Calcular horas de sol',
+  'Corredor de fauna',
+  'Horticultura intensiva, aromáticas, flores',
+  'Tanque de reserva',
   // 2d-38d · el título de la tercera entrega de papel. «Master plan» ya es un
   // préstamo del inglés en los dos idiomas y «por etapas» se escribe igual.
   'Master plan por etapas',
@@ -1075,17 +1244,10 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   'KML (Google Earth)',
   'CSV',
 
-  // 4 · Nombres que se guardan en el proyecto y salen en el DXF. La regla de
-  // la casa: lo que se muestra se traduce, lo que se guarda o se compara, no.
-  // «Espejo de agua» además se compara —numera el siguiente—.
-  'Espejo de agua',
-  'Cuenca (editable)',
-  'Keyline — guías',
-  'Línea clave (maestra)',
-  'Camellón — desagüe de parcela',
-  'Camellón — cauce empastado de salida',
-  'Alcantarilla / tubo',
-  'Terreno sin nombre',
+  // 4 · Lo que se guarda o se compara. Los nombres de los objetos del plano ya
+  // no están acá: nacen con `t()`, en el idioma de quien los pone, y desde ahí
+  // son del proyecto.
+  //
   // El nombre del concepto con el que `CutFillPanel` busca su precio por
   // defecto en `CONCEPTOS_SUGERIDOS`. Es una clave de búsqueda: traducirla
   // haría que el precio por defecto deje de encontrarse y el panel arranque
@@ -1141,6 +1303,27 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   // rótulo interno. El día que la interfaz deje nombrar los grupos, el nombre
   // lo escribe quien diseña y deja de ser una constante del código.
   'Viviendas iguales',
+  // La moneda y la unidad del carbono, que se escriben igual en los cuatro
+  // idiomas.
+  'USD',
+  't CO₂e',
+  't CO₂e/ha',
+
+  // 6b · Palabras del protocolo y del lenguaje, que aparecen adentro de una
+  // función declarada como bloque.
+  'POST',
+  'DELETE',
+  'OK',
+  'Content-Type',
+  'AbortError',
+  'motivoCorte',
+  // El cultivo escrito en portugués en el mapa abierto: es la clave con la que
+  // se reconoce y no lo que se muestra.
+  'cana-de-açúcar',
+  'cana-de-açucar',
+  // Una nota detrás de su sujeto: no hay palabra propia que traducir.
+  '{alambre}: {nota}',
+  '{que} ({detalle})',
 
   // 7 · Referencias bibliográficas. El nombre de un trabajo publicado se
   // escribe como lo publicó su autor: quien lo vaya a buscar lo busca así.
@@ -1185,31 +1368,16 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
  * agregar uno acá es la prosa: si cambia, la declaración se rompe y hay que
  * volver a decidir.
  *
- * Son, todos, **nombres que se guardan en el proyecto y salen en el DXF**, y
- * uno de ellos se usa como dato para numerar el siguiente. Es la misma regla
- * de la casa que el grupo 4 de arriba —lo que se muestra se traduce, lo que
- * se guarda o se compara, no—, aplicada a los nombres que se arman con un
- * número adentro. Las notas de un pin entran por lo mismo: son texto
- * sembrado que después el usuario edita y que viaja guardado en el proyecto.
+ * Acá estuvieron hasta el 26/12/2026 los nombres y las notas de lo que la app
+ * pone en el plano, con el argumento de que se guardan. Se guardan, sí, pero
+ * los lee quien los puso: ahora nacen con `t()` en su idioma.
  */
 const PLANTILLAS_SIN_TRADUCIR = new Set([
-  // Nombres de objeto del plano.
-  'Espejo de agua ${}',
-  'Represa ${} (ef. ${}:1)',
-  'Represa sugerida #${} (ef. ${}:1)',
-  'Keyline ${} m (principal)',
-  'Camellón — línea guía (${} %)',
-  'Cortina rompevientos (${}×${} m · ${} m protegidos)',
-  'Hilera silvopastoril ${} (${} árb.)',
-  'Acceso bebedero ${}',
-  'Cruce de vertiente (${}) sobre el camino "${}"',
-  'Cruce de vertiente (${}) — acceso bebedero ${}',
-  // Notas de pin: texto sembrado, editable y guardado. No son rótulos de
-  // pantalla sino el contenido inicial de un campo que el usuario edita y que
-  // viaja en el proyecto, así que valen lo mismo que un nombre de objeto.
-  'Muro sugerido — ${} m de ancho por ${} m de alto, ${} m³ de terraplén.',
-  'Embalsaría ${} sobre un espejo de ~${} ha.',
-  'Sitio sugerido — agua ${}, muro ${} m³',
+  // El registro del servidor, para quien mantiene la app.
+  '[requierePlan ${}] feature=${}',
+  // La fuente de la lluvia satelital y la de Daymet: producto, celda y años.
+  'CHIRPS ~5 km (${} años)',
+  'Daymet V4 R1, celda de 1 km (promedio ${}–${}) — Thornton et al., ORNL DAAC',
   // Y una que no es un rótulo de pantalla aunque viva en un panel: el
   // «0,5 L/s (6 artefactos × 10 viviendas)» de la red de servicios no se
   // imprime en la pestaña, viaja en el resumen que lee el informe. Hasta la
@@ -1493,10 +1661,13 @@ function desescapar(crudo: string): string {
  * alguien le hubiera cambiado una coma a una de esas seis oraciones, el
  * test de huérfanas la habría acusado y el de cobertura no habría dicho
  * nada.
+ *
+ * Y la oración de respaldo de un error atrapado: `falla(e, 'No se pudo …')` y
+ * `avisoDeFalla(e, '…')` la traducen por dentro.
  */
 function clavesDe(fuente: string): string[] {
   const out: string[] = [];
-  const re = /\btr?\(\s*(['"])((?:[^\\\n]|\\.)*?)\1/g;
+  const re = /\b(?:tr?\(|(?:falla|avisoDeFalla)\(\s*\w+\s*,)\s*(['"])((?:[^\\\n]|\\.)*?)\1/g;
   for (const m of fuente.matchAll(re)) {
     const crudo = m[2];
     if (crudo) out.push(desescapar(crudo));
@@ -1543,7 +1714,8 @@ function literalesDe(fuente: string): string[] {
  *
  * Una constante que es una sola cadena no tiene llave que la cierre: termina en
  * su punto y coma. Sin eso el recorte seguía hasta la próxima llave y exigía
- * traducir las URL y los códigos de banda que venían abajo.
+ * traducir las URL y los códigos de banda que venían abajo. Y el tipo escrito en
+ * la misma línea —`Record<Clase, {` … `}> = {`— tampoco la cierra.
  */
 function bloque(fuente: string, nombre: string): string {
   const cadena = new RegExp(`\\bconst\\s+${nombre}\\s*=\\s*'(?:[^'\\\\\\n]|\\\\.)*';`).exec(fuente);
@@ -1552,7 +1724,7 @@ function bloque(fuente: string, nombre: string): string {
     .exec(fuente);
   const i = decl ? decl.index : fuente.indexOf(nombre);
   if (i < 0) return '';
-  const j = fuente.slice(i).search(/\n[}\]]/);
+  const j = fuente.slice(i).search(/\n[}\]](?!>)/);
   return j < 0 ? fuente.slice(i) : fuente.slice(i, i + j);
 }
 
@@ -1656,6 +1828,7 @@ describe('los textos traducidos', () => {
     // 100 % de cobertura.
     const sueltas: string[] = [];
     for (const rel of TRADUCIDOS) {
+      if (SOLO_SUS_ERRORES.has(rel)) continue;
       const fuente = sinComentarios(leer(rel));
       const propias = new Set(clavesDe(fuente));
       for (const { rel: r, nombre } of BLOQUES_INDIRECTOS) {
@@ -1748,24 +1921,16 @@ describe('los textos traducidos', () => {
 
   it('EL AVISO DE RESTAURAR PROMETE LOS NOMBRES QUE VAN A QUEDAR', () => {
     // El aviso del botón «Restaurar carpetas de la Escala» enumera las ocho
-    // carpetas que el botón crea, y esas quedan escritas en el proyecto y
-    // salen en el DXF. Traducirlas ahi sería prometer una carpeta «Solo» que
-    // después se llama «Suelo». Es la regla de los planes un paso más
-    // adentro: no se protege un nombre de producto sino uno que además se
-    // compara.
-    //
-    // La red va sobre **esta** oración y no sobre todo el catálogo, porque
-    // los mismos ocho nombres son también los rótulos de los grupos del riel
-    // —`GRUPOS_RIEL`— y ahí sí se traducen: son pura pantalla. La
-    // consecuencia es visible y vale decirla: en portugués el riel dice
-    // «3 · Água» y la carpeta del proyecto sigue diciendo «3 · Agua».
-    // Unificarlas es una decisión de producto —hay proyectos guardados con
-    // esos nombres— y no un efecto de haber traducido un panel.
+    // carpetas que el botón crea. Se guardan en castellano y se muestran con
+    // `nombreDeCapa`, en el idioma de la pantalla: el aviso tiene que nombrar
+    // cada una igual que el panel donde van a aparecer.
     const aviso = Object.keys(pt).find((k) => k.startsWith('Crea las 8 carpetas'));
     expect(aviso, 'el aviso del botón ya no está en el catálogo').toBeDefined();
-    for (const carpeta of PLANTILLA_KEYLINE) {
-      expect(pt[aviso!], carpeta).toContain(carpeta);
-    }
+    PLANTILLA_KEYLINE.forEach((nombre, i) => {
+      const enElPanel = nombreDeCapa({ id: idKeyline(i), nombre: `${i + 1} · ${nombre}` }, textos('pt'));
+      expect(enElPanel).toBe(`${i + 1} · ${pt[nombre]}`);
+      expect(pt[aviso!], nombre).toContain(pt[nombre]);
+    });
   });
 
   it('LOS NOMBRES DE PLAN NO SE TRADUCEN: SON EL CATÁLOGO', () => {

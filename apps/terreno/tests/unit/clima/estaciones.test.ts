@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import {
+  DIAS_CLAVE,
   estacionDelMes,
   hemisferioDe,
   nombreDelSolsticio,
+  nombresDeFechasClave,
   nombresDeTemporada,
 } from '@/lib/estaciones';
 import { calcularSolar } from '@/lib/solar';
@@ -61,6 +63,37 @@ describe('la estación de cada mes', () => {
     const sur = nombresDeTemporada(-40);
     const norte = nombresDeTemporada(40);
     expect(norte).toEqual([sur[2], sur[3], sur[0], sur[1]]);
+  });
+});
+
+describe('las cuatro fechas del panel de sombras', () => {
+  // El panel las tenía escritas para el sur: a un predio de España le ofrecía
+  // el 21 de diciembre como «verano» para mirar hasta dónde llega la sombra de
+  // una casa, que es exactamente al revés.
+  it('el 21 de diciembre es verano en el sur e invierno en el norte', () => {
+    expect(nombresDeFechasClave(CORDOBA.lat)[0]).toBe('21 dic (verano)');
+    expect(nombresDeFechasClave(AMSTERDAM.lat)[0]).toBe('21 dic (invierno)');
+  });
+
+  it('en el trópico va la fecha sola: ahí no hay cuatro estaciones que nombrar', () => {
+    expect(nombresDeFechasClave(QUITO.lat)).toEqual(['21 dic', '21 mar', '21 jun', '23 sep']);
+    expect(nombresDeFechasClave(null)).toEqual(['21 dic', '21 mar', '21 jun', '23 sep']);
+  });
+
+  it('hay un nombre por fecha, y la fecha es la misma en los tres casos', () => {
+    // El día del año se elige por posición: un nombre de más o en otro orden
+    // proyectaría la sombra de otra fecha sin que nada se vea raro.
+    for (const lat of [CORDOBA.lat, AMSTERDAM.lat, QUITO.lat]) {
+      const nombres = nombresDeFechasClave(lat);
+      expect(nombres).toHaveLength(DIAS_CLAVE.length);
+      expect(nombres.map(n => n.slice(0, 6))).toEqual(['21 dic', '21 mar', '21 jun', '23 sep']);
+    }
+  });
+
+  it('y los días del año son esos días', () => {
+    const doy = (mes: number, dia: number) =>
+      Math.round((Date.UTC(2025, mes, dia) - Date.UTC(2025, 0, 1)) / 86_400_000) + 1;
+    expect([...DIAS_CLAVE]).toEqual([doy(11, 21), doy(2, 21), doy(5, 21), doy(8, 23)]);
   });
 });
 

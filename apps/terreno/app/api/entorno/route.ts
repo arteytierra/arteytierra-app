@@ -5,6 +5,7 @@ import {
   agrupar, consultaOverpass, distanciaKm, hayTruncamiento, RADIO_CONTEXTO_KM,
   type ContextoActual, type RasgoCrudo,
 } from '@/lib/contextoActual';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Contexto vivo del predio (D1) — datos abiertos sin clave:
@@ -44,9 +45,9 @@ export async function POST(req: Request) {
   if (bloqueo) return bloqueo;
 
   let b: Body;
-  try { b = await req.json() as Body; } catch { return err('JSON inválido', 400); }
+  try { b = await req.json() as Body; } catch { return err(t => t('JSON inválido.'), 400); }
   const lat = b.lat, lng = b.lng;
-  if (typeof lat !== 'number' || typeof lng !== 'number') return err('Faltan lat/lng.', 400);
+  if (typeof lat !== 'number' || typeof lng !== 'number') return err(t => t('Faltan lat/lng.'), 400);
   const radio = Math.max(1, Math.min(15, b.radio_km ?? 3));
 
   // La versión va en la clave a propósito: el caché guarda el JSON ya armado, así
@@ -68,7 +69,7 @@ export async function POST(req: Request) {
     contextoActual(lat, lng),
   ]);
 
-  if (!bio && !ubicacion) return err('No se pudo obtener el contexto (servicios no disponibles).', 503);
+  if (!bio && !ubicacion) return err(t => t('No se pudo obtener el contexto (servicios no disponibles).'), 503);
 
   const payload = JSON.stringify({ ubicacion, biodiversidad: bio, osm, contexto_actual, radio_km: radio });
 
@@ -233,6 +234,6 @@ async function overpass(lat: number, lng: number, radioKm: number) {
   };
 }
 
-function err(msg: string, status: number) {
-  return new Response(JSON.stringify({ error: msg }), { status, headers: HDRS });
+async function err(decir: Decir, status: number) {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
 }

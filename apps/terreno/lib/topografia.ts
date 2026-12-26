@@ -7,6 +7,8 @@
  * ⚠️ Datos orientativos. Para proyectos de obra: contratar relevamiento GPS.
  */
 import * as turf from '@turf/turf';
+import type { Aviso } from './aviso';
+import { Falla, FALLAS_RELIEVE } from './falla';
 import { CREDITO_RELIEVE, PASO_RELIEVE, type FuenteRelieve } from './grillaElevacion';
 import type { DatosShader } from './shaders';
 import type { Mojon } from './types';
@@ -23,6 +25,20 @@ export interface PuntoElevacion {
   lng:       number;
   elevation: number; // metros sobre nivel del mar
   etiqueta?: string;
+}
+
+const PLANTILLA_RESOLUCION = '~{paso} m/píxel';
+
+/**
+ * La resolución del modelo, lista para decirse en otro idioma.
+ *
+ * El proyecto la guarda ya escrita, con el número adentro, y así no hay clave
+ * de catálogo que buscar. Se saca el número del texto guardado; lo que no tenga
+ * esa forma sale como vino.
+ */
+export function rotuloResolucion(resolucion: string): Aviso {
+  const paso = /^~(.+) m\/píxel$/.exec(resolucion)?.[1];
+  return paso ? { clave: PLANTILLA_RESOLUCION, datos: { paso } } : { clave: resolucion };
 }
 
 export interface DatosTopografia {
@@ -49,6 +65,7 @@ export interface DatosTopografia {
   pendiente_grados: number;
   orientacion:      string;              // dirección del escurrimiento (N, NE...)
   escurrimiento:    { desde: PuntoElevacion; hacia: PuntoElevacion }; // alto → bajo
+  /** `~30 m/píxel`, siempre en castellano: en pantalla se escribe con `rotuloResolucion`. */
   resolucion:       string;
   fuente:           string;
   /**
@@ -119,9 +136,13 @@ async function fetchElevaciones(
       `/api/elevacion?locations=${locs}`,
       { signal: controller.signal },
     );
-    if (!res.ok) throw new Error(`OpenTopoData respondió ${res.status}`);
+    if (!res.ok) {
+      // La ruta explica sus rechazos en el idioma de quien pregunta.
+      const cuerpo = await res.json().catch(() => null) as { error?: string } | null;
+      throw new Falla({ clave: cuerpo?.error ?? FALLAS_RELIEVE.sin_respuesta });
+    }
     const json: TopoResponse = await res.json();
-    if (json.status !== 'OK') throw new Error('OpenTopoData: estado no OK');
+    if (json.status !== 'OK') throw new Falla({ clave: FALLAS_RELIEVE.sin_respuesta });
     return { elevaciones: json.results.map(r => r.elevation), fuente: json.fuente };
   } finally {
     clearTimeout(timer);
@@ -319,8 +340,8 @@ export function topografiaConGrillaDensa(
     lat: (c.latMin + c.latMax) / 2,
     lng: (c.lngMin + c.lngMax) / 2,
   });
-  const pAlto: PuntoElevacion = { ...centro(alto), elevation: alto.elevation, etiqueta: 'Más alto' };
-  const pBajo: PuntoElevacion = { ...centro(bajo), elevation: bajo.elevation, etiqueta: 'Más bajo' };
+  const pAlto: PuntoElevacion = { ...centro(alto), elevation: alto.elevation };
+  const pBajo: PuntoElevacion = { ...centro(bajo), elevation: bajo.elevation };
 
   const { pendiente_pct, pendiente_grados, orientacion, escurrimiento } =
     pendienteOrientacion([pAlto, pBajo]);

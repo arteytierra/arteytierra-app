@@ -5,6 +5,7 @@ import { esTitularDeEstudio, getPlan, leerSuscripcionActual } from '@/lib/auth/p
 import { leerMiAsiento, leerMisAsientos } from '@/lib/asientosServidor';
 import SuscripcionPanel from '@/components/SuscripcionPanel';
 import AsientosEstudio, { AsientoRecibido } from '@/components/AsientosEstudio';
+import { ProveedorIdioma } from '@/lib/contextoIdioma';
 import { estadoEfectivo, type EstadoEfectivo } from '@/lib/suscripcionEstado';
 import { SelectorIdioma } from '@/components/SelectorIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
@@ -105,11 +106,15 @@ export default async function AccountPage() {
             <Link href="/cuenta/completar" className="text-moss-700 shrink-0 font-semibold hover:underline">{t('Completar cuenta')}</Link>
           </aside>
         )}
-        {asientoPropio && <AsientoRecibido desde={asientoPropio.invitadoEl} />}
+        {asientoPropio && (
+          <ProveedorIdioma locale={locale}><AsientoRecibido desde={asientoPropio.invitadoEl} /></ProveedorIdioma>
+        )}
         {/* El selector aparece sólo si hay más de un idioma habilitado: con uno
             solo sería una tarjeta que no hace nada. */}
         {idiomas.length > 1 && <SelectorIdioma locale={locale} disponibles={idiomas} />}
-        {titular && <AsientosEstudio asientos={asientos} />}
+        {titular && (
+          <ProveedorIdioma locale={locale}><AsientosEstudio asientos={asientos} /></ProveedorIdioma>
+        )}
         {suscripcion ? (
           <SuscripcionPanel suscripcion={suscripcion} locale={locale} />
         ) : (

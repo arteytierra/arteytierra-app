@@ -1,6 +1,7 @@
 import { SITE_ORIGIN } from '@/lib/http';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { requierePlan } from '@/lib/auth/apiGuard';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 // NASA POWER puede tardar 10-25 s en un punto sin caché. Sin esto Vercel corta
 // la función a los 10 s (default) y devuelve un body vacío → el cliente explota
@@ -21,6 +22,10 @@ async function openCache(): Promise<Cache | null> {
   try { return await caches.open('terreno-clima-v2'); } catch { return null; }
 }
 
+async function err(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
+}
+
 export async function GET(req: Request) {
   const bloqueo = await requierePlan('analisis.clima');
   if (bloqueo) return bloqueo;
@@ -28,7 +33,7 @@ export async function GET(req: Request) {
   const p   = new URL(req.url).searchParams;
   const lat = p.get('lat');
   const lng = p.get('lng');
-  if (!lat || !lng) return new Response('Missing lat/lng', { status: 400 });
+  if (!lat || !lng) return err(t => t('Faltan lat/lng.'), 400);
 
   // Redondear a 2 decimales (~10 km = resolución climática POWER)
   const latR = parseFloat(lat).toFixed(2);
@@ -54,11 +59,11 @@ export async function GET(req: Request) {
   try {
     res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
   } catch {
-    return new Response(JSON.stringify({ error: 'NASA POWER no disponible, reintentá en unos segundos.' }), { status: 503, headers: HDRS });
+    return err(t => t('NASA POWER no disponible, reintentá en unos segundos.'), 503);
   }
 
   if (!res.ok) {
-    return new Response(JSON.stringify({ error: `NASA POWER respondió con error ${res.status}.` }), { status: res.status, headers: HDRS });
+    return err(t => t('NASA POWER respondió con error {codigo}.', { codigo: res.status }), res.status);
   }
 
   const text = await res.text();

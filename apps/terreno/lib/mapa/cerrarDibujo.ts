@@ -9,10 +9,11 @@
  * con tres— borraba el trazo sin crear nada y sin decir por qué. El usuario veía
  * desaparecer su trabajo y no tenía forma de saber que le faltaba un clic.
  *
- * Acá el mínimo de cada tipo se declara una vez, `motivoNoCierra` dice en
- * castellano qué falta, y `cerrarDibujo` sólo construye cuando puede: el
- * llamador conserva los vértices si le devuelve `null`.
+ * Acá el mínimo de cada tipo se declara una vez, `motivoNoCierra` dice qué
+ * falta y `cerrarDibujo` sólo construye cuando puede: el llamador conserva los
+ * vértices si le devuelve `null`.
  */
+import type { Aviso } from '@/lib/aviso';
 import type { TipoDibujo, ElementoDibujo, DibujoEnCurso } from '@/lib/dibujos';
 import { distanciaMetros } from '@/lib/dibujos';
 import type { HerramientaDibujo, Punto } from '@/lib/mapa/modoMapa';
@@ -108,20 +109,30 @@ export function puedeCerrar(d: DibujoEnCurso): boolean {
   return esTrazo(d.tipo) && d.vertices.length >= VERTICES_MINIMOS[d.tipo];
 }
 
+/** Los mínimos de un trazo son dos o tres puntos: el plural no necesita otra oración. */
+const PLANTILLAS_NO_CIERRA = {
+  unClic:  'Esta forma se coloca con un solo clic.',
+  ninguno: '{forma} necesita {minimo} puntos: todavía no marcaste ninguno.',
+  uno:     '{forma} necesita {minimo} puntos: marcaste 1.',
+  varios:  '{forma} necesita {minimo} puntos: marcaste {puestos}.',
+} as const;
+
 /**
  * Por qué no se puede cerrar todavía, en palabras que sirvan en pantalla.
  * `null` cuando sí se puede.
  */
-export function motivoNoCierra(d: DibujoEnCurso): string | null {
-  if (!esTrazo(d.tipo)) return 'Esta forma se coloca con un solo clic.';
-  const min   = VERTICES_MINIMOS[d.tipo];
-  const faltan = min - d.vertices.length;
-  if (faltan <= 0) return null;
-  const puestos = d.vertices.length === 0
-    ? 'todavía no marcaste ninguno'
-    : d.vertices.length === 1 ? 'marcaste 1' : `marcaste ${d.vertices.length}`;
-  const pide = min === 1 ? '1 punto' : `${min} puntos`;
-  return `${NOMBRE_FORMA[d.tipo]} necesita ${pide}: ${puestos}.`;
+export function motivoNoCierra(d: DibujoEnCurso): Aviso | null {
+  if (!esTrazo(d.tipo)) return { clave: PLANTILLAS_NO_CIERRA.unClic };
+  const minimo  = VERTICES_MINIMOS[d.tipo];
+  const puestos = d.vertices.length;
+  if (puestos >= minimo) return null;
+  return {
+    clave: puestos === 0 ? PLANTILLAS_NO_CIERRA.ninguno
+      : puestos === 1 ? PLANTILLAS_NO_CIERRA.uno
+      : PLANTILLAS_NO_CIERRA.varios,
+    datos: puestos > 1 ? { minimo, puestos } : { minimo },
+    rotulos: { forma: NOMBRE_FORMA[d.tipo] },
+  };
 }
 
 /**

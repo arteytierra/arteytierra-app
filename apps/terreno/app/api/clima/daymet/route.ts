@@ -2,6 +2,7 @@ import { SITE_ORIGIN } from '@/lib/http';
 import { cacheGet, cacheSet } from '@/lib/db/cache';
 import { requierePlan } from '@/lib/auth/apiGuard';
 import type { MesDaymet } from '@/lib/clima';
+import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
 /**
  * Daymet V4 R1 — clima diario de 1 km para Norteamérica (ORNL DAAC / NASA).
@@ -49,6 +50,10 @@ function puntoDeRocio(vp_pa: number): number {
   return (243.04 * l) / (17.625 - l);
 }
 
+async function err(decir: Decir, status: number): Promise<Response> {
+  return new Response(JSON.stringify({ error: await decirEnLaRuta(decir) }), { status, headers: HDRS });
+}
+
 export async function GET(req: Request) {
   const bloqueo = await requierePlan('analisis.clima');
   if (bloqueo) return bloqueo;
@@ -56,13 +61,13 @@ export async function GET(req: Request) {
   const p   = new URL(req.url).searchParams;
   const lat = p.get('lat');
   const lng = p.get('lng');
-  if (!lat || !lng) return new Response('Missing lat/lng', { status: 400 });
+  if (!lat || !lng) return err(t => t('Faltan lat/lng.'), 400);
 
   // 2 decimales (~1 km): es exactamente la celda de Daymet. Redondear más fino
   // multiplicaría las entradas de caché sin traer un dato distinto.
   const latR = parseFloat(lat).toFixed(2);
   const lngR = parseFloat(lng).toFixed(2);
-  if (!isFinite(+latR) || !isFinite(+lngR)) return new Response('Bad lat/lng', { status: 400 });
+  if (!isFinite(+latR) || !isFinite(+lngR)) return err(t => t('lat/lng no son números.'), 400);
 
   // Daymet publica con más de un año de retraso, así que la ventana termina dos
   // años atrás: pedir el año en curso devolvería la serie incompleta o vacía.
@@ -81,7 +86,7 @@ export async function GET(req: Request) {
   try {
     res = await fetch(url, { signal: AbortSignal.timeout(50_000) });
   } catch {
-    return new Response(JSON.stringify({ error: 'Daymet no disponible.' }), { status: 503, headers: HDRS });
+    return err(t => t('Daymet no disponible.'), 503);
   }
 
   // Fuera de las celdas con dato (océano, o fuera de Norteamérica) Daymet
@@ -91,7 +96,7 @@ export async function GET(req: Request) {
     return new Response(JSON.stringify({ sinDatos: true }), { status: 200, headers: HDRS });
   }
   if (!res.ok) {
-    return new Response(JSON.stringify({ error: `Daymet respondió ${res.status}.` }), { status: res.status, headers: HDRS });
+    return err(t => t('Daymet respondió {codigo}.', { codigo: res.status }), res.status);
   }
 
   const csv    = await res.text();
@@ -106,7 +111,7 @@ export async function GET(req: Request) {
   const iP = col('prcp'), iTx = col('tmax'), iTn = col('tmin'),
         iS = col('srad'), iV  = col('vp'),   iD  = col('dayl');
   if ([iP, iTx, iTn, iS, iV, iD].some(i => i < 0)) {
-    return new Response(JSON.stringify({ error: 'Daymet cambió el formato de la tabla.' }), { status: 502, headers: HDRS });
+    return err(t => t('Daymet cambió el formato de la tabla.'), 502);
   }
 
   const acum = Array.from({ length: 12 }, () => ({ p: 0, tx: 0, tn: 0, mj: 0, vp: 0, n: 0 }));
