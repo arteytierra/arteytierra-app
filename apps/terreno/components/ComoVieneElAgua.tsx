@@ -1,7 +1,7 @@
 'use client';
 
 import { formatearNumero } from '@arteytierra/i18n/numeros';
-import { paraLeer, textoDeAviso } from '@/lib/aviso';
+import { oracion } from '@/lib/aviso';
 import { fechaCorta } from '@/lib/fechaCorta';
 import {
   evaluarEspejo, rangoDeAnios,
@@ -95,11 +95,11 @@ export function ComoVieneElAgua({
             key={`${a.aviso.clave}-${i}`}
             className="border-water-200 bg-water-50/50 rounded-lg border p-4"
           >
-            <p className="text-ink-950 text-sm font-semibold">{textoDeAviso(paraLeer(a.aviso))}</p>
+            <p className="text-ink-950 text-sm font-semibold">{oracion(a.aviso)}</p>
             {a.mirar && (
               <>
                 <p className="text-ink-700/80 mt-1 text-sm leading-relaxed">
-                  {textoDeAviso(a.mirar)}
+                  {oracion(a.mirar)}
                 </p>
                 {onAnotar && (
                   <button

@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { paraLeer, textoDeAviso } from '@/lib/aviso';
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { oracion } from '@/lib/aviso';
 import { obtenerExtremos, type Extremos } from '@/lib/climaExtremos';
 import {
   evaluarPronostico, obtenerPronostico,
@@ -159,10 +160,10 @@ export function LoQueViene({
               className="border-water-200 bg-water-50/50 rounded-lg border p-4"
             >
               <p className="text-ink-950 text-sm font-semibold">
-                {diaCorto(a.fecha)} · {textoDeAviso(paraLeer(a.aviso))}
+                {diaCorto(a.fecha)} · {oracion(a.aviso)}
               </p>
               <p className="text-ink-700/80 mt-1 text-sm leading-relaxed">
-                {textoDeAviso(a.mirar)}
+                {oracion(a.mirar)}
               </p>
               {onAnotar && (
                 <button
@@ -195,13 +196,13 @@ export function LoQueViene({
                 {porFecha.has(d.fecha) && <span className="text-water-700 ml-1">•</span>}
               </td>
               <td className="py-1.5 text-right tabular-nums">
-                {d.lluvia_mm > 0 ? `${d.lluvia_mm} mm` : '—'}
+                {d.lluvia_mm > 0 ? `${formatearNumero(d.lluvia_mm)} mm` : '—'}
               </td>
               <td className="py-1.5 text-right tabular-nums">
-                {d.tmin_c === null ? '—' : `${d.tmin_c} °C`}
+                {d.tmin_c === null ? '—' : `${formatearNumero(d.tmin_c)} °C`}
               </td>
               <td className="py-1.5 text-right tabular-nums">
-                {d.tmax_c === null ? '—' : `${d.tmax_c} °C`}
+                {d.tmax_c === null ? '—' : `${formatearNumero(d.tmax_c)} °C`}
               </td>
             </tr>
           ))}

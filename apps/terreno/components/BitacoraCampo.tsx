@@ -11,10 +11,14 @@ import {
 import {
   borrarEntrada, crearEntrada, faltaLaTabla, listarBitacora, subirFoto, urlDeFoto,
 } from '@/lib/bitacoraCliente';
+import { parsearDecimal } from '@/lib/coordenadaDecimal';
+import { hablaDeSueloCubierto, NOTA_DE_SUELO } from '@/lib/regeneracion';
 import { useSatelite } from '@/hooks/useSatelite';
 import { ComoVieneElAgua } from './ComoVieneElAgua';
 import { ComoVieneLaVegetacion } from './ComoVieneLaVegetacion';
+import { GuiaSueloCubierto } from './GuiaSueloCubierto';
 import { LoQueViene } from './LoQueViene';
+import { RegeneracionHidrica } from './RegeneracionHidrica';
 
 /**
  * La pantalla de carga de la bitácora de campo.
@@ -48,9 +52,10 @@ function fechaLegible(iso: string): string {
 
 export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos: ProyectoDeBitacora[] }) {
   const [proyectoId, setProyectoId] = useState(proyectos[0]?.id ?? '');
-  const [entradas, setEntradas] = useState<EntradaBitacora[]>([]);
+  /** `null` mientras no se leyeron. Una lista vacía dice otra cosa: que no hay. */
+  const [entradas, setEntradas] = useState<EntradaBitacora[] | null>(null);
   const [urls, setUrls] = useState<Record<string, string>>({});
-  const [leyendo, setLeyendo] = useState(false);
+  const [leyendo, setLeyendo] = useState(proyectos.length > 0);
   const [error, setError] = useState<string | null>(null);
   const [sinTabla, setSinTabla] = useState(false);
 
@@ -65,12 +70,18 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
   const [guardando, setGuardando] = useState(false);
   const [listo, setListo] = useState<string | null>(null);
   const [ubicando, setUbicando] = useState(false);
+  const [guia, setGuia] = useState(false);
 
   const proyecto = proyectos.find(p => p.id === proyectoId) ?? null;
   const satelite = useSatelite(proyecto?.id ?? null);
 
   const formulario = useRef<HTMLFormElement>(null);
   const campoNota = useRef<HTMLTextAreaElement>(null);
+  /** El predio que se está mirando, para no mezclar lo que llega tarde de otro. */
+  const predioActual = useRef('');
+
+  const irAlFormulario = () =>
+    formulario.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   /**
    * Deja el formulario listo y lleva hasta él.
@@ -79,32 +90,51 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
    * categoría sin moverse hacía que tocar «Anotar lo que viste» pareciera no
    * hacer nada.
    */
-  const anotar = useCallback((c: CategoriaBitacora) => {
+  const anotar = (c: CategoriaBitacora) => {
     setCategoria(c);
-    formulario.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    irAlFormulario();
     campoNota.current?.focus({ preventScroll: true });
-  }, []);
+  };
+
+  /**
+   * Abre la guía para medir el suelo cubierto, con lo que se pueda ya puesto.
+   *
+   * La nota y la unidad son las que después reconoce el indicador. Lo que alguien
+   * ya había escrito no se pisa: la nota se agrega abajo y la unidad no se cambia
+   * si hay un número cargado. No se enfoca ningún campo porque en un teléfono el
+   * teclado taparía la guía, que es lo que hay que leer.
+   */
+  const medirSuelo = () => {
+    setGuia(true);
+    setCategoria('vegetacion');
+    if (!valor.trim()) setUnidad('%');
+    if (!hablaDeSueloCubierto(nota)) {
+      setNota([nota.trim(), NOTA_DE_SUELO].filter(Boolean).join('\n'));
+    }
+    irAlFormulario();
+  };
 
   const cargar = useCallback(async (id: string) => {
+    predioActual.current = id;
+    setEntradas(null);
     if (!id) return;
     setLeyendo(true);
     setError(null);
     try {
       const filas = await listarBitacora(id);
+      if (predioActual.current !== id) return;
       setEntradas(filas);
       // Las fotos del bucket son privadas: cada una necesita su URL firmada.
       const pares = await Promise.all(
         filas.flatMap(e => e.fotos).map(async c => [c, await urlDeFoto(c)] as const),
       );
+      if (predioActual.current !== id) return;
       setUrls(Object.fromEntries(pares.filter((p): p is [string, string] => !!p[1])));
     } catch (e) {
-      if (faltaLaTabla(e)) {
-        setSinTabla(true);
-      } else {
-        setError('No se pudo leer la bitácora. Probá de nuevo.');
-      }
+      // Si no se pudo leer, `entradas` queda en `null` y la lista lo dice.
+      if (faltaLaTabla(e)) setSinTabla(true);
     } finally {
-      setLeyendo(false);
+      if (predioActual.current === id) setLeyendo(false);
     }
   }, []);
 
@@ -147,11 +177,13 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
     setError(null);
     setListo(null);
 
+    // Sin punto van dos `NaN`, que `validarEntrada` rechaza con su oración.
+    const punto = parsearDecimal(lat, lng);
     const entrada = {
       proyecto_id: proyectoId,
       fecha,
-      lat: Number(lat),
-      lng: Number(lng),
+      lat: punto?.lat ?? NaN,
+      lng: punto?.lng ?? NaN,
       categoria,
       nota,
       medicion_valor: valor.trim() === '' ? null : Number(valor.replace(',', '.')),
@@ -172,13 +204,17 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
         caminos.push(await subirFoto(archivo, userId, proyectoId));
       }
       const creada = await crearEntrada({ ...entrada, fotos: caminos });
-      setEntradas(prev => [creada, ...prev]);
+      if (predioActual.current === proyectoId) {
+        setEntradas(prev => prev && [creada, ...prev]);
+        if (!entradas) void cargar(proyectoId);
+      }
       const pares = await Promise.all(caminos.map(async c => [c, await urlDeFoto(c)] as const));
       setUrls(u => ({ ...u, ...Object.fromEntries(pares.filter((p): p is [string, string] => !!p[1])) }));
       setNota('');
       setValor('');
       setUnidad('');
       setArchivos([]);
+      setGuia(false);
       setListo('Anotado.');
     } catch (err) {
       if (faltaLaTabla(err)) setSinTabla(true);
@@ -192,7 +228,7 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
     if (!window.confirm('¿Borrar esta entrada y su foto? No se puede deshacer.')) return;
     try {
       await borrarEntrada(entrada);
-      setEntradas(prev => prev.filter(e => e.id !== entrada.id));
+      setEntradas(prev => prev && prev.filter(e => e.id !== entrada.id));
     } catch {
       setError('No se pudo borrar la entrada.');
     }
@@ -234,6 +270,10 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
         </label>
       )}
 
+      <a href="#anotar" className="text-moss-700 mt-6 inline-block text-sm underline underline-offset-2">
+        Ir a anotar lo que viste
+      </a>
+
       {proyecto && proyecto.lat !== null && proyecto.lng !== null && (
         <LoQueViene
           lat={proyecto.lat}
@@ -251,14 +291,21 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
         <>
           <ComoVieneElAgua pedido={satelite.agua} onAnotar={anotar} />
           <ComoVieneLaVegetacion pedido={satelite.vegetacion} onAnotar={anotar} />
+          {entradas && (
+            <RegeneracionHidrica
+              proyectoId={proyecto.id} satelite={satelite} entradas={entradas} onMedir={medirSuelo}
+            />
+          )}
         </>
       )}
 
       <form
-        ref={formulario} onSubmit={guardar}
+        id="anotar" ref={formulario} onSubmit={guardar}
         className="border-bone-200 mt-6 scroll-mt-4 rounded-xl border bg-white p-5 shadow-paper"
       >
         <p className="eyebrow">Anotar lo que viste</p>
+
+        {guia && <GuiaSueloCubierto onCerrar={() => setGuia(false)} />}
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block">
@@ -315,13 +362,15 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
               </button>
             )}
           </div>
+          {/* Sin `inputMode="decimal"`: el teclado decimal del iPhone no tiene el
+              signo menos, y acá casi todas las coordenadas lo llevan. */}
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <input
-              value={lat} onChange={e => setLat(e.target.value)} inputMode="decimal" placeholder="Latitud"
+              value={lat} onChange={e => setLat(e.target.value)} placeholder="Latitud"
               className="border-bone-200 focus:border-water-500 w-full rounded-lg border px-3 py-2 text-sm"
             />
             <input
-              value={lng} onChange={e => setLng(e.target.value)} inputMode="decimal" placeholder="Longitud"
+              value={lng} onChange={e => setLng(e.target.value)} placeholder="Longitud"
               className="border-bone-200 focus:border-water-500 w-full rounded-lg border px-3 py-2 text-sm"
             />
           </div>
@@ -348,6 +397,14 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
             se mezcla nunca con lo que calcularon los análisis: son dos cosas
             distintas y la app las muestra separadas.
           </p>
+          {!guia && (
+            <button
+              type="button" onClick={medirSuelo}
+              className="text-moss-700 mt-2 text-sm underline underline-offset-2"
+            >
+              Cómo medir el suelo cubierto
+            </button>
+          )}
         </fieldset>
 
         <div className="mt-4">
@@ -389,7 +446,15 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
 
       <h2 className="font-display text-ink-950 mt-12 text-2xl">Lo anotado</h2>
       {leyendo && <p className="text-ink-700/60 mt-3 text-sm">Leyendo…</p>}
-      {!leyendo && entradas.length === 0 && (
+      {!leyendo && !entradas && (
+        <p className="text-clay-700 mt-3 text-sm leading-relaxed">
+          No se pudo leer lo anotado.{' '}
+          <button type="button" onClick={() => void cargar(proyectoId)} className="underline">
+            Probar de nuevo
+          </button>
+        </p>
+      )}
+      {entradas?.length === 0 && (
         <p className="text-ink-700/75 mt-3 text-sm leading-relaxed">
           Todavía no hay ninguna entrada en este predio. La primera suele ser
           la foto de una obra después de la primera lluvia fuerte: es la única
@@ -398,7 +463,7 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
       )}
 
       <ul className="mt-4 space-y-4">
-        {entradas.map(e => (
+        {entradas?.map(e => (
           <li key={e.id} className="border-bone-200 rounded-xl border bg-white p-4 shadow-paper">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="text-ink-950 text-sm font-medium">

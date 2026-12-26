@@ -5,13 +5,10 @@ import { InformeView } from '@/components/InformeView';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
 import type { InformeData } from '@/lib/informe';
-import {
-  aplicarCalibracionPrecip, aplicarCorreccionAltura,
-  type CalibracionPrecip, type DatosClima,
-} from '@/lib/clima';
-import { migrarRadiacionClima } from '@/lib/climaMigracion';
+import type { CalibracionPrecip } from '@/lib/clima';
 import { calibrarExtremos } from '@/lib/climaCalibracionSerie';
 import type { Extremos } from '@/lib/climaExtremos';
+import { climaDelProyecto } from '@/lib/climaProyecto';
 import type { DatosTopografia } from '@/lib/topografia';
 import type { CaptacionSnapshot } from '@/lib/captacion';
 import type { DatosSuelo } from '@/lib/suelos';
@@ -101,42 +98,21 @@ export default async function InformeTokenPage({ params }: PageProps) {
   // Marca de agua según el plan del dueño del proyecto (Semilla → con marca).
   const planDueno = data.user_id ? await getPlanServiceRole(String(data.user_id)) : 'semilla';
 
-  // ── El clima guardado es el CRUDO, y acá había que reponerle las dos
-  //    correcciones. No se reponían.
-  //
-  //    `metadatos.clima` es el dato tal como vino de POWER, a propósito: la
-  //    calibración de lluvia y la corrección de temperatura por altura viajan
-  //    aparte y el mapa se las vuelve a aplicar al abrir el proyecto. Esta
-  //    página no lo hacía, así que el informe compartido —el único artefacto que
-  //    se le entrega a un tercero— imprimía la lluvia de la grilla de ~50 km
-  //    aunque el predio tuviera un pluviómetro cargado, y la temperatura de la
-  //    altura media de la celda aunque el predio estuviera 400 m más abajo. En
-  //    el predio de prueba eso es la diferencia entre semiárido y subhúmedo.
-  //
-  //    El orden es el mismo que el de `useCapaClima` y no es intercambiable: el
-  //    balance mensual es precip − ETP y cada corrección mueve un término, así
-  //    que la altura tiene que ver la lluvia ya calibrada.
+  // El clima guardado es el crudo: `climaDelProyecto` le repone la calibración de
+  // lluvia y la corrección por altura, que viajan aparte.
   const calibracion = leerSeccion<CalibracionPrecip>(meta, 'calibracion_precip');
-  const topo = leerSeccion<DatosTopografia>(meta, 'topo');
-  const climaCrudo = migrarRadiacionClima(leerSeccion<DatosClima>(meta, 'clima'));
-  const clima = climaCrudo
-    ? aplicarCorreccionAltura(
-        aplicarCalibracionPrecip(climaCrudo, calibracion),
-        topo?.elev_media ?? null,
-      )
-    : undefined;
 
   const informeData: InformeData = {
     nombre:   String(data.nombre ?? 'Terreno sin nombre'),
     fecha:    String(data.updated_at ?? new Date().toISOString()),
     mojones,
     metricas: calcularMetricas(mojones) ?? undefined,
-    clima,
+    clima: climaDelProyecto(meta),
     // Y la serie diaria se escala al mismo dato local, que es lo que hace que
     // el capítulo de clima y el del balance hídrico hablen de la misma lluvia.
     // Es idempotente: un snapshot que ya la traiga vuelve intacto.
     extremos: calibrarExtremos(leerSeccion<Extremos>(meta, 'extremos') ?? null, calibracion) ?? undefined,
-    topo,
+    topo: leerSeccion<DatosTopografia>(meta, 'topo'),
     captacion: leerSeccion<CaptacionSnapshot>(meta, 'captacion'),
     suelo:    leerSeccion<DatosSuelo>(meta, 'suelo'),
     redAgua:  leerSeccion<RedAguaResumen>(meta, 'red_agua'),

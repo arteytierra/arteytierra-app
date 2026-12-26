@@ -157,9 +157,10 @@ export function textoDeAviso(a: Aviso): string {
  * El mismo aviso con los decimales y las fechas escritos para leerlos.
  *
  * Un motor manda `0.45` y `2026-11-02`, que es lo que corresponde: escribir
- * «0,45» y «2 nov 2026» es decisión del idioma y se toma de este lado. Los
- * enteros no se tocan, porque un año no lleva punto de miles. `decimales` los
- * fija cuando el número los lleva siempre, como un índice: 0,50 y no 0,5.
+ * «0,45» y «2 nov 2026» es decisión del idioma y se toma de este lado. Un entero
+ * lleva separador de miles recién desde 10.000: abajo de eso puede ser un año, y
+ * «2.026» no lo es. `decimales` los fija cuando el número los lleva siempre, como
+ * un índice: 0,50 y no 0,5.
  *
  * No está adentro de `textoDeAviso` ni de `traducirAviso` porque varios motores
  * viejos mandan parte de sus números ya escritos con `toFixed`, y corregir sólo
@@ -176,6 +177,8 @@ export function paraLeer(
   for (const [k, v] of Object.entries(a.datos)) {
     if (typeof v === 'number' && !Number.isInteger(v)) {
       datos[k] = formatearNumero(v, locale, decimales === undefined ? undefined : { decimales });
+    } else if (typeof v === 'number' && Math.abs(v) >= 10_000) {
+      datos[k] = formatearNumero(v, locale);
     } else if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
       datos[k] = fechaCorta(v);
     } else {
@@ -184,3 +187,15 @@ export function paraLeer(
   }
   return { ...a, datos };
 }
+
+/**
+ * La unidad no se separa de su número al cortar el renglón: en un teléfono
+ * «46 %» quedaba con el signo solo abajo. Va sobre la oración ya escrita, así que
+ * sirve para cualquier idioma.
+ */
+export const sinPartir = (texto: string): string =>
+  texto.replace(/(\d) (?=(?:%|°C|mm|cm|km|ha|m³|m²|m|t|kg)(?![\p{L}\p{N}]))/gu, '$1\u00a0');
+
+/** Un aviso en castellano, listo para la pantalla. */
+export const oracion = (a: Aviso, opciones: { decimales?: number } = {}): string =>
+  sinPartir(textoDeAviso(paraLeer(a, opciones)));

@@ -153,6 +153,9 @@ export function esUnidad(v: unknown): v is UnidadBitacora {
  *
  * @param hoy La fecha de referencia, inyectada para que el test no dependa del reloj.
  */
+const FALTA_EL_PUNTO =
+  'Falta el punto donde pasó: tocá «Estoy acá», usá el centro del predio o escribí las coordenadas.';
+
 export function validarEntrada(e: EntradaNueva, hoy: Date = new Date()): string | null {
   if (!e.proyecto_id) return 'La entrada tiene que pertenecer a un proyecto guardado.';
 
@@ -164,8 +167,8 @@ export function validarEntrada(e: EntradaNueva, hoy: Date = new Date()): string 
   const limite = new Date(hoy.getTime() + 24 * 60 * 60 * 1000);
   if (fecha > limite) return 'No se puede anotar algo que todavía no pasó.';
 
-  if (!Number.isFinite(e.lat) || e.lat < -90 || e.lat > 90) return 'Falta el punto donde pasó.';
-  if (!Number.isFinite(e.lng) || e.lng < -180 || e.lng > 180) return 'Falta el punto donde pasó.';
+  if (!Number.isFinite(e.lat) || e.lat < -90 || e.lat > 90) return FALTA_EL_PUNTO;
+  if (!Number.isFinite(e.lng) || e.lng < -180 || e.lng > 180) return FALTA_EL_PUNTO;
 
   if (!esCategoria(e.categoria)) return 'Elegí de qué se trata.';
 

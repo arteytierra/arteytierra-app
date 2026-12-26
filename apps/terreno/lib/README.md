@@ -116,8 +116,9 @@ libremente; tocar sólo con intención explícita y validación:
 
 ## Lo que pasa en el predio: campo, pronóstico y satélite
 
-Las etapas 2, 3 y 5 del plan de seis. Lo que las une es la pantalla `/bitacora`:
-el pronóstico avisa, la persona va a ver, el satélite dice qué cambió.
+Las etapas 2, 3, 5 y 6 del plan de seis. Lo que las une es la pantalla `/bitacora`:
+el pronóstico avisa, la persona va a ver, el satélite dice qué cambió y el
+indicador junta las tres cosas.
 
 | Archivo | Qué es |
 |---|---|
@@ -129,6 +130,10 @@ el pronóstico avisa, la persona va a ver, el satélite dice qué cambió.
 | `tendencia.ts` | Si una serie anual cambió: Mann-Kendall (exacto con diez años o menos), Theil-Sen y RESTREND. Cuando la lluvia cambió para el mismo lado dice `confundida` y no atribuye. |
 | `sateliteServidor.ts` | Lo común de las dos rutas del satélite: la credencial, el predio y el pedido. La cuota es una para toda la app. |
 | `graficoIndice.ts` | El gráfico de un índice sin dibujar: eje, tramos y rótulos. El eje tiene un alto mínimo para que dos centésimas no se vean como un derrumbe. |
+| `regeneracion.ts` | El indicador de regeneración hídrica: cobertura, agua que entra al suelo, agua guardada y carbono. **No da una nota**: si una parte empeora, el conjunto empeora («One Out, All Out», ODS 15.3.1). Se califican sólo las dos que se pueden volver a medir. |
+| `regeneracionProyecto.ts` | Los números que ese indicador toma del proyecto guardado. Corre en el servidor (`/api/regeneracion`) para no bajar todos los metadatos al teléfono. |
+| `climaProyecto.ts` | El clima de un proyecto con la lluvia ya calibrada. Lo usan el informe y el indicador; si uno leyera la cruda, los dos darían números distintos del mismo predio. |
+| `coordenadaDecimal.ts` | Leer una coordenada escrita a mano. Un campo vacío no es 0°, 0°. |
 
 ## Producción agropecuaria y diseño del predio
 

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
-import { paraLeer, textoDeAviso, type Aviso } from '@/lib/aviso';
+import { oracion, type Aviso } from '@/lib/aviso';
 import type { CategoriaBitacora } from '@/lib/bitacora';
 import { fechaCorta, MESES_ABR } from '@/lib/fechaCorta';
 import { escribirIndice } from '@/lib/graficoIndice';
@@ -42,7 +42,7 @@ import { BandaAnual } from './BandaAnual';
  * Deuda anotada.
  */
 
-const decir = (a: Aviso): string => textoDeAviso(paraLeer(a, { decimales: 2 }));
+const decir = (a: Aviso): string => oracion(a, { decimales: 2 });
 
 const n2 = (v: number | null): string => (v === null ? '—' : escribirIndice(v));
 
