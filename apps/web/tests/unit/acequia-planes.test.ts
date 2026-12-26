@@ -41,7 +41,7 @@ describe('vidriera y checkout ofrecen lo mismo', () => {
     // Al cambiarla hay que regenerar la copia de la landing, que vive en otro
     // repositorio: `npm run planes:traer` en `acequia-landing`.
     const solos = IDS.filter((id) => acequiaSelfCheckout(id));
-    expect(solos).toEqual(['personal', 'profesional']);
+    expect(solos).toEqual(['personal', 'profesional', 'estudio']);
   });
 
   it('nadie anuncia las cuentas de Estudio como trabajo compartido', () => {

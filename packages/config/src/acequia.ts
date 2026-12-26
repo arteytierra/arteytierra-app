@@ -58,7 +58,7 @@ export const ACEQUIA_PLANS: Record<AcequiaPlanId, AcequiaPlanDefinition> = {
   semilla:      { id: 'semilla',      name: 'Semilla',      monthlyUsd: null, annualUsd: null, projects: 1,  seats: 1, selfCheckout: false },
   personal:     { id: 'personal',     name: 'Personal',     monthlyUsd: 7,    annualUsd: 70,   projects: 2,  seats: 1, selfCheckout: true  },
   profesional:  { id: 'profesional',  name: 'Profesional',  monthlyUsd: 20,   annualUsd: 200,  projects: 10, seats: 1, selfCheckout: true  },
-  estudio:      { id: 'estudio',      name: 'Estudio',      monthlyUsd: 40,   annualUsd: 400,  projects: 10, seats: 5, selfCheckout: false },
+  estudio:      { id: 'estudio',      name: 'Estudio',      monthlyUsd: 40,   annualUsd: 400,  projects: 10, seats: 5, selfCheckout: true  },
 };
 
 /** Los planes que una persona puede contratar sin que intervenga nadie. */
