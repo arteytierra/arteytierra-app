@@ -59,11 +59,30 @@ const ACEQUIA_TAPADA = portonArmado(process.env.PORTON_LLAVE);
 const PLANES = ACEQUIA_PLANS;
 const PRUEBA = `${ACEQUIA_TRIAL_DAYS} días de ${PLANES[ACEQUIA_TRIAL_PLAN].name} sin pagar`;
 
+/** Cómo se contrata cada plan pago. Lo dice `selfCheckout`, igual que en la
+ *  vidriera y en el checkout: escrito a mano, el día que un plan se empieza a
+ *  vender solo el bot sigue pidiendo un dato para que alguien llame. */
+function comoSeContrata(): string {
+  const pagos = Object.values(PLANES).filter((p) => p.monthlyUsd !== null);
+  const nombres = (solo: boolean) => pagos.filter((p) => p.selfCheckout === solo).map((p) => p.name);
+  const enLista = (n: string[]) => (n.length > 1 ? `${n.slice(0, -1).join(', ')} y ${n[n.length - 1]}` : n[0] ?? '');
+  const solos = nombres(true);
+  const aMano = nombres(false);
+  return [
+    solos.length > 1 ? `${enLista(solos)} se contratan solos desde la app.` : '',
+    solos.length === 1 ? `${enLista(solos)} se contrata solo desde la app.` : '',
+    aMano.length > 0
+      ? `${enLista(aMano)} se ${aMano.length > 1 ? 'dan' : 'da'} de alta a mano: si lo piden, tomá el dato y avisá que alguien del equipo los contacta.`
+      : '',
+  ].filter(Boolean).join(' ');
+}
+
 const BLOQUE_ACEQUIA = ACEQUIA_TAPADA ? '' : `
 # acequia (la app de análisis de territorio) — respondés si preguntan
 Es la app de Arte y Tierra para analizar un predio y diseñar con el agua: clima, suelo, relieve, cuencas, líneas clave, represas, riego, forraje y el informe técnico que sale de todo eso. Se usa desde el navegador, en app.acequia.app.
 Planes (precios en dólares): ${PLANES.semilla.name} gratis (${PLANES.semilla.projects} proyecto) · ${PLANES.personal.name} USD ${PLANES.personal.monthlyUsd}/mes o ${PLANES.personal.annualUsd}/año (${PLANES.personal.projects} proyectos) · ${PLANES.profesional.name} USD ${PLANES.profesional.monthlyUsd}/mes o ${PLANES.profesional.annualUsd}/año (${PLANES.profesional.projects} proyectos) · ${PLANES.estudio.name} USD ${PLANES.estudio.monthlyUsd}/mes o ${PLANES.estudio.annualUsd}/año (${PLANES.estudio.projects} proyectos × ${PLANES.estudio.seats} cuentas).
-${PLANES.personal.name} y ${PLANES.profesional.name} se contratan solos desde la app. ${PLANES.estudio.name} se da de alta a mano: si lo piden, tomá el dato y avisá que alguien del equipo los contacta.
+${comoSeContrata()}
+Las ${PLANES.estudio.seats} cuentas de ${PLANES.estudio.name} son independientes: cada una con sus proyectos, y ninguna ve los de las otras. No es trabajo de varias personas sobre el mismo proyecto; si lo preguntan, decilo.
 Para probar sin pagar: ${PRUEBA}.
 Hay además un prediagnóstico hídrico gratis y SIN cuenta, que devuelve la lluvia, el déficit y el agua que se podría juntar en un punto: arteytierra.org/acequia/agua. Es lo primero que conviene ofrecer a quien pregunta "qué hace".
 

@@ -170,8 +170,11 @@ vidriera y el trigger de la base leen de ahí y hay un test que compara el SQL
 contra esos números. Nunca escribas un precio o un tope en otro archivo.
 
 Semilla (gratis, 1 proyecto) · Personal (7/70, 2) · Profesional (20/200, 10) ·
-Estudio (40/400, 10 proyectos × 5 cuentas). Los asientos de Estudio **todavía no
-están implementados**: hoy se resuelven a mano.
+Estudio (40/400, 10 proyectos × 5 cuentas). Los asientos de Estudio existen
+desde el 24/12/2026 y los administra el titular en `/cuenta`: son cinco cuentas
+independientes, no cinco personas sobre el mismo proyecto. Si un plan se vende
+solo lo decide `selfCheckout`, y es una regla de venta: los webhooks siguen
+cobrando y renovando a quien ya lo paga aunque se apague.
 
 Hay un sexto consumidor que este repo no puede vigilar: `lib/plans.ts` de la
 landing `acequia.app`, que vive en **otro repositorio**

@@ -32,7 +32,8 @@ export interface TemplateVars {
   'welcome': { name: string; siteUrl: string };
   'terreno-trial-started': { name: string; planName: string; priceLabel: string; firstChargeLabel: string; manageUrl: string };
   'terreno-trial-ending': { name: string; planName: string; priceLabel: string; firstChargeLabel: string; manageUrl: string };
-  'terreno-first-charge': { name: string; planName: string; priceLabel: string; nextChargeLabel: string; manageUrl: string };
+  /** `cuentas` es cuántas incluye el plan: con más de una, el correo dice dónde se invita. */
+  'terreno-first-charge': { name: string; planName: string; priceLabel: string; nextChargeLabel: string; manageUrl: string; cuentas: number };
   'terreno-renewed': { name: string; planName: string; priceLabel: string; nextChargeLabel: string; manageUrl: string };
   'terreno-payment-failed': { name: string; planName: string; updateUrl: string };
   'terreno-cancelled': { name: string; planName: string; enPrueba: boolean; accesoHastaLabel: string };
@@ -343,9 +344,16 @@ const renderers: { [K in TemplateName]: Renderer<K> } = {
       es: `Se hizo el primer cobro de <strong>${v.priceLabel}</strong> por tu plan <strong>${v.planName}</strong>. La próxima renovación es el <strong>${v.nextChargeLabel}</strong>.`,
       en: `We charged the first <strong>${v.priceLabel}</strong> for your <strong>${v.planName}</strong> plan. Next renewal: <strong>${v.nextChargeLabel}</strong>.`,
     });
+    // Quien paga por cinco cuentas y no sabe dónde se invita, pagó por una.
+    const equipo = v.cuentas > 1
+      ? t(locale, {
+          es: `Tu plan incluye <strong>${v.cuentas} cuentas</strong>: la tuya y ${v.cuentas - 1} más, que invitás desde tu cuenta. Cada una tiene sus propios proyectos y no ve los de las demás.`,
+          en: `Your plan includes <strong>${v.cuentas} accounts</strong>: yours and ${v.cuentas - 1} more, which you invite from your account page. Each one has its own projects and can't see the others'.`,
+        })
+      : '';
     const cta = t(locale, { es: 'Ver mi suscripción', en: 'View my subscription' });
-    const html = `<h1>${subject}</h1><p>${greet}</p><p>${intro}</p><p><a class="btn" href="${v.manageUrl}">${cta}</a></p>`;
-    const text = `${greet}\n\n${stripHtml(intro)}\n\n${cta}: ${v.manageUrl}`;
+    const html = `<h1>${subject}</h1><p>${greet}</p><p>${intro}</p>${equipo ? `<p>${equipo}</p>` : ''}<p><a class="btn" href="${v.manageUrl}">${cta}</a></p>`;
+    const text = [greet, stripHtml(intro), stripHtml(equipo), `${cta}: ${v.manageUrl}`].filter(Boolean).join('\n\n');
     return { subject, html, text };
   },
 

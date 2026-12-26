@@ -2,21 +2,20 @@
  * La vidriera de /acequia y el checkout tienen que ofrecer lo mismo.
  *
  * El 12/09/2026 no lo hacían: la vidriera anunciaba Estudio a 35/350 USD con un
- * botón "Suscribirme" que llevaba a la pantalla de confirmación, y el checkout
- * rechaza cualquier plan que no sea Personal o Profesional porque los cinco
- * asientos de Estudio se dan de alta a mano. Con los pagos apagados el visitante
- * recibía el 503 genérico y no se notaba; prendidos, habría recorrido el alta del
- * plan más caro para recibir un error al final.
+ * botón "Suscribirme" que llevaba a la pantalla de confirmación, y el checkout lo
+ * rechazaba porque sus cinco asientos se daban de alta a mano. Con los pagos
+ * apagados el visitante recibía el 503 genérico y no se notaba; prendidos, habría
+ * recorrido el alta del plan más caro para recibir un error al final.
  *
- * Estos tests no miran `esPlanPago` porque vive en un módulo server-only que
- * arrastra Stripe y Mercado Pago. Miran la única fuente que las dos partes leen.
+ * Acá se mira la única fuente que las dos partes leen. El recorrido del cobro,
+ * con los proveedores simulados, está en `acequia-cobro-estudio.test.ts`.
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, dirname } from 'node:path';
 import {
-  ACEQUIA_PLANS, ACEQUIA_FEATURES, ACEQUIA_PLAN_ORDER, acequiaSelfCheckout,
+  ACEQUIA_PLANS, ACEQUIA_FEATURES, ACEQUIA_FEATURES_VITRINA, ACEQUIA_PLAN_ORDER, acequiaSelfCheckout,
   acequiaPlanHabilita, type AcequiaFeature, type AcequiaPlanId,
 } from '@arteytierra/config/acequia';
 import { PLANES } from '@/lib/terreno/planes';
@@ -34,19 +33,26 @@ describe('vidriera y checkout ofrecen lo mismo', () => {
     }
   });
 
-  it('sólo Personal y Profesional se contratan solos', () => {
-    const solos = IDS.filter((id) => ACEQUIA_PLANS[id].selfCheckout);
+  it('qué planes se venden solos es una decisión, y ésta es la vigente', () => {
+    // El único lugar que la clava. Cambiarla abre o cierra un cobro, así que
+    // tiene que ser un acto y no el efecto de otra cosa: todo lo demás —la
+    // vidriera, el checkout, la guía y el bot— la lee del catálogo.
+    //
+    // Al cambiarla hay que regenerar la copia de la landing, que vive en otro
+    // repositorio: `npm run planes:traer` en `acequia-landing`.
+    const solos = IDS.filter((id) => acequiaSelfCheckout(id));
     expect(solos).toEqual(['personal', 'profesional']);
   });
 
-  it('Estudio se pide, no se compra, mientras los asientos se den de alta a mano', () => {
-    // Si este test falla porque alguien implementó los asientos: además de
-    // poner selfCheckout en true hay que ampliar el tipo PlanPago y las tablas
-    // PRECIO_USD y NOMBRE de lib/terreno/suscripciones.ts, o el checkout va a
-    // seguir rechazándolo con la vidriera ya ofreciéndolo.
-    expect(ACEQUIA_PLANS.estudio.seats).toBeGreaterThan(1);
-    expect(ACEQUIA_PLANS.estudio.selfCheckout).toBe(false);
-    expect(acequiaSelfCheckout('estudio')).toBe(false);
+  it('nadie anuncia las cuentas de Estudio como trabajo compartido', () => {
+    // Son cinco cuentas independientes. «Varias cuentas sobre la misma cartera»
+    // estuvo en el catálogo y en las preguntas frecuentes hasta el 26/12/2026.
+    const base = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+    const preguntas = readFileSync(join(base, 'app', 'acequia', 'page.tsx'), 'utf8');
+    expect(preguntas).not.toMatch(/misma cartera/);
+    const { etiqueta, salvedad } = ACEQUIA_FEATURES_VITRINA.colaboracion;
+    expect(etiqueta).not.toMatch(/misma cartera/);
+    expect(salvedad).toMatch(/no ve los de las demás/);
   });
 
   it('un plan gratis no necesita autoservicio: se resuelve con el registro', () => {

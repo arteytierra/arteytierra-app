@@ -23,10 +23,10 @@ export default async function SuscribirPage({
 
   if (!plan) redirect('/mapa');
 
-  // Un plan válido puede no ser contratable solo. Estudio es el caso: sus cinco
-  // asientos se dan de alta a mano y el checkout lo rechaza. Sin esta guarda la
-  // pantalla de confirmación se mostraba igual y el error llegaba recién al
-  // apretar el botón de pago, después de anunciar el precio.
+  // Un plan válido puede no ser contratable solo: lo dice `selfCheckout`, y es
+  // lo mismo que mira el checkout para rechazarlo. Sin esta guarda la pantalla
+  // de confirmación se mostraba igual y el error llegaba recién al apretar el
+  // botón de pago, después de anunciar el precio.
   if (!acequiaSelfCheckout(plan)) redirect('/mapa');
 
   // Requiere sesión; si no hay, registrarse y volver acá.

@@ -50,6 +50,8 @@ export default function SuscripcionPanel({ suscripcion, locale = DEFAULT_LOCALE 
   // tuviera no sería forzosamente de la misma cantidad de días.
   const planPago = resolveAcequiaPaidPlan(suscripcion.plan);
   const diasDeLaPrueba = planPago ? acequiaTrialDays(planPago) : 0;
+  // Dar de baja un plan con más de una cuenta también se lo saca a los demás.
+  const conInvitados = planPago !== null && ACEQUIA_PLANS[planPago].seats > 1;
   // Los planes estrictamente superiores al actual, por el orden del catálogo.
   // Se decide con ACEQUIA_PLAN_ORDER y no con una lista escrita: con una lista,
   // a quien ya está en Estudio se le ofrecería Profesional como si fuera subir.
@@ -186,6 +188,12 @@ export default function SuscripcionPanel({ suscripcion, locale = DEFAULT_LOCALE 
                 {enPrueba
                   ? t('Perdés el acceso al plan y volvés a Semilla.')
                   : t('No se cobra más. Conservás el acceso hasta que termine el período que ya pagaste.')}
+                {conInvitados && (
+                  <>
+                    {' '}
+                    {t('Las cuentas que invitaste siguen con el plan hasta esa misma fecha y después vuelven al suyo. No se borra ningún proyecto.')}
+                  </>
+                )}
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <button

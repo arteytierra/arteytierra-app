@@ -57,10 +57,30 @@ describe('el bot y acequia', () => {
     }
   });
 
-  it('dice que Estudio se da de alta a mano', async () => {
-    const prompt = await promptCon(undefined);
-    expect(ACEQUIA_PLANS.estudio.selfCheckout).toBe(false);
-    expect(prompt).toMatch(/Estudio se da de alta a mano/);
+  /**
+   * Cómo se contrata Estudio lo decide el catálogo. Se prueban las dos
+   * posiciones: la que no está vigente es la que nadie mira hasta que cambia.
+   */
+  it('dice cómo se contrata Estudio, según lo que diga el catálogo', async () => {
+    async function promptVendiendo(solo: boolean): Promise<string> {
+      vi.doMock('@arteytierra/config/acequia', async (original) => {
+        const real = await original<typeof import('@arteytierra/config/acequia')>();
+        return {
+          ...real,
+          ACEQUIA_PLANS: { ...real.ACEQUIA_PLANS, estudio: { ...real.ACEQUIA_PLANS.estudio, selfCheckout: solo } },
+        };
+      });
+      try { return await promptCon(undefined); } finally { vi.doUnmock('@arteytierra/config/acequia'); }
+    }
+    const aMano = await promptVendiendo(false);
+    expect(aMano).toContain('Personal y Profesional se contratan solos desde la app. Estudio se da de alta a mano');
+    const enLinea = await promptVendiendo(true);
+    expect(enLinea).toContain('Personal, Profesional y Estudio se contratan solos desde la app.');
+    expect(enLinea).not.toMatch(/de alta a mano/);
+  });
+
+  it('no deja que las cinco cuentas se entiendan como trabajo compartido', async () => {
+    expect(await promptCon(undefined)).toMatch(/cuentas de Estudio son independientes/);
   });
 
   /**

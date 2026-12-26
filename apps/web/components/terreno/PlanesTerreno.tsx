@@ -5,7 +5,7 @@ import { Check } from 'lucide-react';
 import { PLANES, REGISTRO_URL, type Plan } from '@/lib/terreno/planes';
 
 import { ACEQUIA_SUSCRIBIR_URL as SUSCRIBIR_BASE } from '@/lib/terreno/app-url';
-/** Para los planes cuyo alta pasa por una persona (hoy, Estudio). */
+/** Para los planes cuyo alta pasa por una persona (`selfCheckout` en falso). */
 const CONSULTA_URL = '/contacto';
 
 type Moneda = 'ARS' | 'USD';
@@ -101,11 +101,11 @@ function PlanCard({ plan, anual, moneda, arsPorUsd }: { plan: Plan; anual: boole
   const periodo = anual ? '/año' : '/mes';
 
   const proveedor = moneda === 'ARS' ? 'mercadopago' : 'paypal';
-  // Un plan que no se contrata solo no lleva botón de pago. Estudio lo llevaba
-  // y el checkout no lo acepta —sus cinco asientos se dan de alta a mano—, así
-  // que el visitante recorría la confirmación del plan más caro para recibir un
-  // error. Quién puede comprarse solo lo dice `ACEQUIA_PLANS[].selfCheckout`,
-  // la misma fuente que valida el checkout.
+  // Un plan que no se contrata solo no lleva botón de pago. Estudio lo llevó
+  // cuando el checkout todavía lo rechazaba, y el visitante recorría la
+  // confirmación del plan más caro para recibir un error. Quién puede comprarse
+  // solo lo dice `ACEQUIA_PLANS[].selfCheckout`, la misma fuente que valida el
+  // checkout.
   const pagoHref = gratis
     ? REGISTRO_URL
     : plan.compraEnLinea

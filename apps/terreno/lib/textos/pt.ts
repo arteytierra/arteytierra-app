@@ -242,6 +242,8 @@ export const pt: Catalogo = {
     'Você perde o acesso ao plano e volta para o Semilla.',
   'No se cobra más. Conservás el acceso hasta que termine el período que ya pagaste.':
     'Não se cobra mais. Você mantém o acesso até terminar o período que já pagou.',
+  'Las cuentas que invitaste siguen con el plan hasta esa misma fecha y después vuelven al suyo. No se borra ningún proyecto.':
+    'As contas que você convidou seguem com o plano até essa mesma data e depois voltam para o delas. Nenhum projeto é apagado.',
   'Dando de baja…': 'Cancelando…',
   'Sí, dar de baja': 'Sim, cancelar',
   'Mejor no': 'Melhor não',
@@ -7355,8 +7357,8 @@ export const pt: Catalogo = {
     'Exportar a prancha em PNG, com carimbo e legenda',
   'Exportar a GeoJSON, KML y GPX': 'Exportar para GeoJSON, KML e GPX',
   'Exportar a DXF para CAD': 'Exportar para DXF para CAD',
-  'Varias cuentas sobre el mismo estudio':
-    'Várias contas sobre o mesmo escritório',
+  'Cuentas para tu equipo, cada una con sus proyectos':
+    'Contas para a sua equipe, cada uma com os seus projetos',
   // ── `lib/guia.ts` · 09 · dónde aplica cada fuente de relieve ─────────────
   //
   // Sólo el territorio. El nombre de cada fuente y su línea de atribución

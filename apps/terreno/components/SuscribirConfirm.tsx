@@ -39,6 +39,9 @@ export function SuscribirConfirm({ plan, periodo, pagos, diasPrueba, fechaPrimer
   const usd = PRECIO_USD[plan][periodo];
   const ars = pagos.arsPorUsd === null ? null : Math.round(usd * pagos.arsPorUsd);
   const sufijo = periodo === 'anual' ? '/año' : '/mes';
+  // Sólo Estudio trae más de una. Se dice acá, antes de pagar, porque «cinco
+  // cuentas» se lee fácil como cinco personas en el mismo predio y no es eso.
+  const cuentas = ACEQUIA_PLANS[plan].seats;
 
   async function pagar(provider: Proveedor) {
     setError(null);
@@ -69,6 +72,13 @@ export function SuscribirConfirm({ plan, periodo, pagos, diasPrueba, fechaPrimer
             <p className="font-display text-3xl text-ink-950">USD {usd}<span className="text-base text-ink-700/50 font-sans">{sufijo}</span></p>
             {ars !== null && (
               <p className="text-xs text-ink-700/60 mt-1">o AR$ {formatearNumero(ars)}{sufijo} desde Argentina</p>
+            )}
+            {cuentas > 1 && (
+              <p className="mt-4 text-xs leading-relaxed text-ink-700/70">
+                Incluye {cuentas} cuentas: la tuya y {cuentas - 1} más, que
+                invitás desde tu cuenta. Cada una tiene sus propios proyectos y
+                no ve los de las demás.
+              </p>
             )}
             {diasPrueba > 0 && (
               <div className="mt-4 rounded-lg bg-moss-50 border border-moss-200 px-3 py-2 text-xs text-moss-900">

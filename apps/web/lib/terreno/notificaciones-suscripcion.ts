@@ -95,6 +95,7 @@ export function notificarPrimerCobro(o: {
     priceLabel: precioLabel(o.plan, o.periodo),
     nextChargeLabel: fechaLabel(o.nextChargeAt),
     manageUrl: URL_CUENTA,
+    cuentas: ACEQUIA_PLANS[o.plan].seats,
   });
 }
 

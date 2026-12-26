@@ -701,7 +701,7 @@ export const ROTULO_FEATURE: Record<AcequiaFeature, string> = {
   'export.imagen':            'Exportar el plano en PNG, con rótulo y leyenda',
   'export.gis':               'Exportar a GeoJSON, KML y GPX',
   'export.dxf':               'Exportar a DXF para CAD',
-  'colaboracion':             'Varias cuentas sobre el mismo estudio',
+  'colaboracion':             'Cuentas para tu equipo, cada una con sus proyectos',
 };
 
 /* ─── 09 · De dónde sale el relieve ───────────────────────────────────────── */

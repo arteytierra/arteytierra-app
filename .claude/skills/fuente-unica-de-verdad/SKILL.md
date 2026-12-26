@@ -116,5 +116,8 @@ cumple es peor que una pantalla fea.
 - Si algo está construido pero apagado por una bandera —hoy la prueba de 3 días
   y los pagos— la vidriera **no lo promete** hasta que la bandera esté prendida.
 - Lo que está declarado pero sin implementar se dice con esas palabras. Los 5
-  asientos de Estudio existen como número y no existen como función: hoy se
-  resuelven a mano. La landing lo dice bien: *"en preparación"*.
+  asientos de Estudio fueron un número sin función durante meses, y mientras tanto
+  la landing decía *"en preparación"*. Ahora existen, pero son cinco cuentas
+  independientes: anunciarlas como trabajo sobre la misma cartera es falso.
+- Si un plan se compra solo lo dice `selfCheckout`. Es una regla de venta: los
+  webhooks y el cron preguntan si el plan es pago, nunca si está en venta.

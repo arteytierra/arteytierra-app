@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { cancelarPreapprovalMp, crearPreapprovalMp, esPlanPago, esPeriodo, esProveedorPago, pagosAcequiaHabilitados, puedePagarAcequia } from '@/lib/terreno/suscripciones';
+import { cancelarPreapprovalMp, crearPreapprovalMp, seContrataEnLinea, esPeriodo, esProveedorPago, pagosAcequiaHabilitados, puedePagarAcequia } from '@/lib/terreno/suscripciones';
 import { cancelarSubscripcionPaypal, crearSubscripcionPaypal } from '@/lib/terreno/paypal';
 import { cerrarRenovacionPorCambioDePlan, leerSuscripcionTerreno } from '@/lib/terreno/fulfillment-suscripcion';
 import { corsAcequia, esOrigenAcequia } from '@/lib/terreno/cors';
@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
   const plan = String(body.plan ?? '');
   const periodo = String(body.periodo ?? '');
   const provider = String(body.provider ?? '');
-  if (!esPlanPago(plan) || !esPeriodo(periodo)) {
+  if (!seContrataEnLinea(plan) || !esPeriodo(periodo)) {
     return NextResponse.json({ error: 'Plan o período inválido' }, { status: 400, headers });
   }
   if (!esProveedorPago(provider)) {

@@ -19,6 +19,22 @@ function tablaSusc(): any {
   return (createSupabaseAdminClient() as any).schema('terreno').from('suscripciones');
 }
 
+/**
+ * El primer cobro que ya tenía anotado ESTA suscripción, o null si es nueva.
+ *
+ * Los proveedores repiten el aviso de alta: Mercado Pago manda uno cada vez que
+ * el preapproval cambia. Sin esto, cada repetición borraba la fecha y la
+ * renovación siguiente volvía a parecer el primer cobro.
+ */
+async function primerCobroAnotado(userId: string, providerRef: string): Promise<string | null> {
+  const { data, error } = await tablaSusc()
+    .select('provider_ref, first_charge_at')
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (error) throw error;
+  return data?.provider_ref === providerRef ? (data.first_charge_at ?? null) : null;
+}
+
 export async function activarSuscripcionTerreno(opts: {
   userId:       string;
   plan:         PlanPago;
@@ -35,6 +51,7 @@ export async function activarSuscripcionTerreno(opts: {
   const trialEnd = opts.trialEnd && new Date(opts.trialEnd).getTime() > now.getTime()
     ? new Date(opts.trialEnd).toISOString()
     : null;
+  const primerCobro = trialEnd ?? await primerCobroAnotado(opts.userId, opts.providerRef);
   const { error } = await tablaSusc().upsert(
     {
       user_id:       opts.userId,
@@ -46,7 +63,7 @@ export async function activarSuscripcionTerreno(opts: {
       vigente_hasta: trialEnd ?? opts.vigenteHasta,
       trial_start:   trialEnd ? now.toISOString() : null,
       trial_end:     trialEnd,
-      first_charge_at: trialEnd,
+      first_charge_at: primerCobro,
       provider_event_id: opts.providerEventId ?? null,
       provider_event_at: opts.providerEventAt ?? now.toISOString(),
       cancel_at_period_end: false,
@@ -77,7 +94,11 @@ export async function renovarSuscripcionTerreno(opts: {
     .eq('provider_ref', opts.providerRef)
     .maybeSingle();
   if (readError) throw readError;
-  const veniaDePrueba = existing?.estado === 'prueba';
+  // Los planes sin prueba —Profesional y Estudio— se cobran al contratar, así
+  // que su primer pago llega con la fila ya `activa`. Mirando sólo si venía de
+  // una prueba, a quien recién compraba le llegaba «Renovamos tu plan» como
+  // primer correo. Lo que los delata es que todavía no tienen cobro anotado.
+  const esPrimerCobro = existing?.estado === 'prueba' || !existing?.first_charge_at;
   const now = new Date().toISOString();
   const { error } = await tablaSusc()
     .update({
@@ -93,7 +114,7 @@ export async function renovarSuscripcionTerreno(opts: {
     .eq('provider_ref', opts.providerRef);
   if (error) throw error;
 
-  // El primer cobro después de la prueba merece otro texto que una renovación.
+  // El primer cobro merece otro texto que una renovación.
   if (existing?.user_id && esPlanPago(existing.plan) && esPeriodo(existing.periodo)) {
     const datos = {
       userId: existing.user_id as string,
@@ -101,7 +122,7 @@ export async function renovarSuscripcionTerreno(opts: {
       periodo: existing.periodo,
       nextChargeAt: opts.vigenteHasta,
     };
-    await (veniaDePrueba ? notificarPrimerCobro(datos) : notificarRenovacion(datos));
+    await (esPrimerCobro ? notificarPrimerCobro(datos) : notificarRenovacion(datos));
   }
 }
 
@@ -110,13 +131,20 @@ export async function cancelarSuscripcionTerreno(opts: {
   userId?: string;
   providerRef?: string;
 }): Promise<void> {
-  let lookup = tablaSusc().select('user_id,estado,plan,periodo,vigente_hasta,first_charge_at');
+  let lookup = tablaSusc().select('user_id,estado,plan,periodo,vigente_hasta,first_charge_at,cancel_at_period_end');
   if (opts.userId) lookup = lookup.eq('user_id', opts.userId);
   else if (opts.providerRef) lookup = lookup.eq('provider_ref', opts.providerRef);
   else return;
   const { data, error: readError } = await lookup.maybeSingle();
   if (readError) throw readError;
   if (!data) return;
+
+  // Una baja llega dos veces: la que pide la persona y el aviso del proveedor.
+  // Y un cambio de plan llega una, por el proveedor, sin que nadie haya pedido
+  // una baja: `cerrarRenovacionPorCambioDePlan` ya dejó la marca puesta. En los
+  // dos casos la segunda no se cuenta por correo; si no, quien pasa de Personal
+  // a Estudio recibe «Se canceló tu suscripción» mientras está pagando.
+  const yaEstabaCerrada = data.cancel_at_period_end === true || data.estado === 'cancelada';
 
   const now = new Date();
   const paidAccessRemains = data.estado === 'activa'
@@ -134,7 +162,7 @@ export async function cancelarSuscripcionTerreno(opts: {
   const { error } = await tablaSusc().update(updates).eq('user_id', data.user_id);
   if (error) throw error;
 
-  if (esPlanPago(data.plan)) {
+  if (!yaEstabaCerrada && esPlanPago(data.plan)) {
     await notificarCancelacion({
       userId: data.user_id as string,
       plan: data.plan,

@@ -25,35 +25,41 @@ import { tasaArsPorUsd } from './cotizacion';
  * Reusa STRIPE_SECRET_KEY / MP_ACCESS_TOKEN ya configuradas para la tienda.
  */
 
-// Estudio sigue existiendo como plan interno para cuentas históricas, pero no se
-// ofrece ni puede comprarse desde la web pública.
-export type PlanPago = Extract<AcequiaPaidPlanId, 'personal' | 'profesional'>;
+/** Un plan con precio. Cuáles se ofrecen para comprar es otra pregunta: ver
+ *  `seContrataEnLinea`. */
+export type PlanPago = AcequiaPaidPlanId;
 export type Periodo = AcequiaBillingPeriod;
 
 /** Precio base en USD — debe coincidir con el landing (lib/terreno/planes.ts). */
 export const PRECIO_USD: Record<PlanPago, Record<Periodo, number>> = {
   personal:  { mensual: acequiaPlanPrice('personal', 'mensual'),  anual: acequiaPlanPrice('personal', 'anual') },
   profesional: { mensual: acequiaPlanPrice('profesional', 'mensual'), anual: acequiaPlanPrice('profesional', 'anual') },
-};
-
-const NOMBRE: Record<PlanPago, string> = {
-  personal: ACEQUIA_PLANS.personal.name,
-  profesional: ACEQUIA_PLANS.profesional.name,
+  estudio:   { mensual: acequiaPlanPrice('estudio', 'mensual'),   anual: acequiaPlanPrice('estudio', 'anual') },
 };
 
 /**
- * Qué planes acepta el checkout. Lo decide `selfCheckout` del catálogo
- * compartido y no una lista escrita acá: la vidriera lee lo mismo, así que no
- * puede volver a ofrecer un botón de pago para un plan que esto rechaza.
+ * ¿Es un plan que se paga? Es la pregunta de los webhooks, los correos y el
+ * cron: todo lo que trabaja sobre un cobro que ya existe.
+ *
+ * NO mira `selfCheckout`, y esa es la parte que importa. Hasta el 26/12/2026
+ * esta función contestaba las dos preguntas juntas, así que sacar un plan de la
+ * venta también lo sacaba del cobro: el aviso de renovación de alguien que ya
+ * lo pagaba se leía como un plan desconocido, se marcaba como procesado y se
+ * descartaba. Mercado Pago seguía debitando y la cuenta volvía a Semilla al
+ * vencer, sin un solo error en el registro.
  */
 export function esPlanPago(v: string): v is PlanPago {
-  if (!isAcequiaPaidPlan(v) || !acequiaSelfCheckout(v)) return false;
-  // `PlanPago` excluye 'estudio' estáticamente, y `PRECIO_USD` y `NOMBRE` de
-  // arriba tampoco lo tienen, así que esta línea además de filtrar estrecha el
-  // tipo. El día que Estudio se pueda cobrar no alcanza con poner `selfCheckout`
-  // en true: hay que ampliar el tipo y las dos tablas. Lo recuerda el test
-  // `apps/web/tests/unit/acequia-planes.test.ts`.
-  return v !== 'estudio';
+  return isAcequiaPaidPlan(v);
+}
+
+/**
+ * ¿Se puede comprar hoy, sin que intervenga nadie? Es la pregunta del checkout
+ * y de nadie más. La contesta `selfCheckout` del catálogo compartido y no una
+ * lista escrita acá: la vidriera lee lo mismo, así que no puede volver a
+ * ofrecer un botón de pago para un plan que esto rechaza.
+ */
+export function seContrataEnLinea(v: string): v is PlanPago {
+  return isAcequiaPaidPlan(v) && acequiaSelfCheckout(v);
 }
 export function esPeriodo(v: string): v is Periodo {
   return isAcequiaBillingPeriod(v);
@@ -131,7 +137,7 @@ export async function crearCheckoutStripe(o: CrearCheckoutOpts): Promise<string>
     line_items: [{
       price_data: {
         currency: 'usd',
-        product_data: { name: `Terreno ${NOMBRE[o.plan]}` },
+        product_data: { name: `Terreno ${ACEQUIA_PLANS[o.plan].name}` },
         unit_amount: usd * 100,
         recurring: { interval: o.periodo === 'anual' ? 'year' : 'month' },
       },
@@ -217,7 +223,7 @@ export async function crearPreapprovalMp(o: CrearCheckoutOpts): Promise<string> 
 
   const res = await pre.create({
     body: {
-      reason: `Acequia ${NOMBRE[o.plan]} (${o.periodo})`,
+      reason: `Acequia ${ACEQUIA_PLANS[o.plan].name} (${o.periodo})`,
       external_reference: JSON.stringify({ user_id: o.userId, plan: o.plan, periodo: o.periodo, trial_days: trialEnd ? acequiaTrialDays(o.plan) : 0 }),
       payer_email: o.email,
       auto_recurring: {

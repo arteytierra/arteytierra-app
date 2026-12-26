@@ -37,16 +37,20 @@ export interface AcequiaPlanDefinition {
   /** El plan se contrata solo, de punta a punta, sin que nadie intervenga.
    *
    *  Falso no significa "no se vende": significa que el alta pasa por una
-   *  persona. Semilla es gratis y se resuelve con el registro. Estudio no se
-   *  puede cobrar todavia porque sus cinco asientos se dan de alta a mano, y
-   *  ofrecerlo con un boton de pago fue exactamente el problema: la vidriera de
-   *  arteytierra.org/acequia lo anunciaba a 35/350 y mandaba al checkout, que
-   *  rechaza cualquier plan que no sea Personal o Profesional. El visitante
-   *  recorria la pantalla de confirmacion del plan mas caro para recibir un
-   *  error al final. Con los pagos apagados eso no se notaba.
+   *  persona. Semilla es gratis y se resuelve con el registro.
    *
-   *  Cuando los asientos de Estudio esten implementados, esto pasa a true y el
-   *  boton de la vidriera vuelve al checkout sin tocar nada mas. */
+   *  Estudio estuvo en falso porque sus cinco asientos se daban de alta a
+   *  mano, y ofrecerlo igual con un boton de pago fue un problema de verdad:
+   *  la vidriera de arteytierra.org/acequia lo anunciaba a 35/350 y mandaba al
+   *  checkout, que lo rechazaba. El visitante recorria la confirmacion del plan
+   *  mas caro para recibir un error al final. Los asientos existen desde el
+   *  24/12/2026 (migraciones 0069 a 0072) y el checkout ya sabe cobrarlo, asi
+   *  que lo unico que decide si se vende solo es este valor: la vidriera, el
+   *  checkout, la guia y el bot lo leen de aca.
+   *
+   *  Es una regla de VENTA y no de cobro. Pasarlo a falso deja de ofrecer el
+   *  plan; a quien ya lo paga se le sigue renovando, y por eso los webhooks
+   *  preguntan `isAcequiaPaidPlan` y nunca esto. */
   selfCheckout: boolean;
 }
 
@@ -408,7 +412,15 @@ export const ACEQUIA_FEATURES_VITRINA: Record<AcequiaFeature, AcequiaFeatureVitr
   },
   'export.gis':         { etiqueta: 'Exportar a GeoJSON, KML y GPX', salvedad: null, tarjeta: true },
   'export.dxf':         { etiqueta: 'Exportar a DXF/CAD por capas', salvedad: null, tarjeta: true },
-  'colaboracion':       { etiqueta: 'Varias cuentas sobre la misma cartera', salvedad: 'Las cinco cuentas de Estudio se dan de alta a mano: todavía no hay autoservicio.', tarjeta: true },
+  'colaboracion':       {
+    etiqueta: 'Cuentas para tu equipo, que invitás vos',
+    // Decía «Varias cuentas sobre la misma cartera», que es exactamente lo que
+    // Estudio no es: las cinco cuentas son independientes y ninguna ve los
+    // proyectos de otra. Quien paga el plan más caro por un trabajo compartido
+    // que no existe tiene razón en pedir la plata de vuelta.
+    salvedad: 'Son cuentas independientes: cada una tiene sus propios proyectos y no ve los de las demás. No son varias personas trabajando sobre el mismo predio.',
+    tarjeta: true,
+  },
 };
 
 /**

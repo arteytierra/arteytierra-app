@@ -12,11 +12,6 @@ import { PRECIO_USD, diasDePruebaDe, pruebaComercialHabilitada, type PlanPago, t
  * crean por API la primera vez y se cachean en terreno.paypal_planes.
  */
 
-const NOMBRE: Record<PlanPago, string> = {
-  personal: ACEQUIA_PLANS.personal.name,
-  profesional: ACEQUIA_PLANS.profesional.name,
-};
-
 function entorno(): 'sandbox' | 'live' {
   return process.env.PAYPAL_ENV === 'sandbox' ? 'sandbox' : 'live';
 }
@@ -121,7 +116,7 @@ async function ensurePlan(tk: string, plan: PlanPago, periodo: Periodo): Promise
     headers: { Authorization: `Bearer ${tk}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       product_id: productId,
-      name: `Acequia ${NOMBRE[plan]} (${periodo})`,
+      name: `Acequia ${ACEQUIA_PLANS[plan].name} (${periodo})`,
       billing_cycles: [
         // El precio cero va explícito. PayPal admite un TRIAL sin `pricing_scheme`,
         // pero entonces el importe queda a criterio del intérprete de turno; con el
