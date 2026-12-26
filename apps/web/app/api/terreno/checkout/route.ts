@@ -64,7 +64,34 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Proveedor de pago inválido' }, { status: 400, headers });
   }
 
-  // Cambio de plan: primero se cierra la suscripción que ya existe.
+  const siteUrl = process.env.NEXT_PUBLIC_ACEQUIA_SITE_URL ?? 'https://acequia.app';
+  const email = user.email ?? '';
+
+  // Primero se crea la suscripción nueva, después se cierra la anterior y recién
+  // entonces se entrega el enlace de pago.
+  //
+  // Crearla no cobra nada: queda pendiente hasta que la persona la autoriza en
+  // el proveedor, y sin el enlace no hay cómo autorizarla. Hasta el 26/12/2026 el
+  // orden era el inverso, y si el proveedor rechazaba la nueva la persona se
+  // quedaba sin la renovación que tenía y sin el plan que quería. No es un caso
+  // raro: Mercado Pago controla un importe máximo por cobro al crearla, distinto
+  // en cada país, y los planes anuales son los que más se le acercan.
+  let url: string;
+  try {
+    url = provider === 'mercadopago'
+      ? await crearPreapprovalMp({ plan, periodo, userId: user.id, email, siteUrl })
+      : await crearSubscripcionPaypal({ plan, periodo, userId: user.id, email, siteUrl });
+    if (!url) throw new Error('sin URL de checkout');
+  } catch (err) {
+    console.error('[terreno checkout]', { plan, periodo, provider }, err);
+    const [este, otro] = provider === 'mercadopago' ? ['Mercado Pago', 'PayPal'] : ['PayPal', 'Mercado Pago'];
+    return NextResponse.json(
+      { error: `${este} no pudo iniciar este pago. No se cobró nada y tu plan sigue como estaba. Probá con ${otro} o escribinos.` },
+      { status: 502, headers },
+    );
+  }
+
+  // Cambio de plan: se cierra la suscripción que ya existe.
   //
   // Es el camino normal desde el 23/11/2026, no un caso raro: la prueba es sólo
   // de Personal, así que quien quiere Profesional o Estudio llega acá con una
@@ -72,10 +99,10 @@ export async function POST(req: NextRequest) {
   // vivas en el proveedor y las dos cobran: la de Personal sigue su calendario
   // igual, y el usuario ve dos débitos.
   //
-  // El orden es el mismo que usa la baja de `/api/terreno/suscripcion`: el
-  // proveedor primero y, si falla, no se abre nada nuevo. Es preferible que
-  // reintente a que termine pagando dos planes. Las altas manuales (`provider`
-  // 'manual', que es lo que deja un código de piloto) no tienen nada que cerrar.
+  // Por eso, si el cierre falla, no se entrega el enlace: la nueva queda
+  // pendiente y sin autorizar, que no cobra. Es preferible que reintente a que
+  // termine pagando dos planes. Las altas manuales (`provider` 'manual', que es
+  // lo que deja un código de piloto) no tienen nada que cerrar.
   try {
     const actual = await leerSuscripcionTerreno(user.id);
     const viva = actual
@@ -95,17 +122,5 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_ACEQUIA_SITE_URL ?? 'https://acequia.app';
-  const email = user.email ?? '';
-
-  try {
-    const url = provider === 'mercadopago'
-      ? await crearPreapprovalMp({ plan, periodo, userId: user.id, email, siteUrl })
-      : await crearSubscripcionPaypal({ plan, periodo, userId: user.id, email, siteUrl });
-    if (!url) throw new Error('sin URL de checkout');
-    return NextResponse.json({ url }, { headers });
-  } catch (err) {
-    console.error('[terreno checkout]', err);
-    return NextResponse.json({ error: 'No pudimos iniciar el pago' }, { status: 500, headers });
-  }
+  return NextResponse.json({ url }, { headers });
 }

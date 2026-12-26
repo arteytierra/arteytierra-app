@@ -190,6 +190,45 @@ describe('vender y cobrar son dos preguntas distintas', () => {
     }
   });
 
+  it('si el proveedor rechaza la nueva, la suscripción que ya tenía no se toca', async () => {
+    // Mercado Pago controla un importe máximo por cobro al crear la suscripción,
+    // y Estudio anual es el más alto del catálogo.
+    ACEQUIA_PLANS.estudio.selfCheckout = true;
+    base.fila = { plan: 'personal', estado: 'activa', provider: 'mercadopago', provider_ref: 'viejo' };
+    mpCreate.mockRejectedValue(new Error('monto fuera de rango'));
+    const callar = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const r = await pedir({ plan: 'estudio', periodo: 'anual', provider: 'mercadopago' });
+    callar.mockRestore();
+    expect(r.status).toBe(502);
+    expect((await r.json()).error).toMatch(/tu plan sigue como estaba\. Probá con PayPal/);
+    expect(pedidos).toEqual([]);
+    expect(base.escrituras).toEqual([]);
+  });
+
+  it('si sale bien, cierra la anterior antes de entregar el enlace', async () => {
+    ACEQUIA_PLANS.estudio.selfCheckout = true;
+    base.fila = { plan: 'personal', estado: 'activa', provider: 'mercadopago', provider_ref: 'viejo' };
+    const r = await pedir({ plan: 'estudio', periodo: 'mensual', provider: 'mercadopago' });
+    expect(r.status).toBe(200);
+    expect(pedidos.map((p) => [p.url, p.cuerpo.status])).toEqual([
+      ['https://api.mercadopago.com/preapproval/viejo', 'cancelled'],
+    ]);
+    expect(base.escrituras).toHaveLength(1);
+    expect(base.escrituras[0]!.valores.cancel_at_period_end).toBe(true);
+  });
+
+  it('si no puede cerrar la anterior, no entrega el enlace: serían dos cobros', async () => {
+    ACEQUIA_PLANS.estudio.selfCheckout = true;
+    base.fila = { plan: 'personal', estado: 'activa', provider: 'mercadopago', provider_ref: 'viejo' };
+    vi.stubGlobal('fetch', async () => new Response('', { status: 500 }));
+    const callar = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const r = await pedir({ plan: 'estudio', periodo: 'mensual', provider: 'mercadopago' });
+    callar.mockRestore();
+    expect(r.status).toBe(502);
+    expect(await r.json()).not.toHaveProperty('url');
+    expect(base.escrituras).toEqual([]);
+  });
+
   it('sacarlo de la venta no corta la renovación de quien ya lo paga', () => {
     ACEQUIA_PLANS.estudio.selfCheckout = false;
     expect(esPlanPago('estudio')).toBe(true);

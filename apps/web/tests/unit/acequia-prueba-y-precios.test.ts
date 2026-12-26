@@ -92,23 +92,33 @@ describe('el plan de PayPal cambia cuando cambia el precio', () => {
   });
 });
 
-describe('el checkout cierra lo anterior antes de abrir lo nuevo', () => {
+describe('el checkout cierra lo anterior antes de entregar el enlace nuevo', () => {
   const src = codigo('app', 'api', 'terreno', 'checkout', 'route.ts');
 
-  it('cancela en el proveedor y lo hace antes de crear la suscripción nueva', () => {
+  it('cancela en el proveedor y lo hace antes de entregar el enlace de pago', () => {
+    // Lo que no puede pasar es que queden dos suscripciones cobrando. Crear la
+    // nueva no cobra —queda pendiente hasta que la persona la autoriza, y para
+    // eso necesita el enlace—, así que lo que tiene que ir después del cierre es
+    // la entrega y no la creación. Crearla primero permite saber si el proveedor
+    // la acepta antes de cerrar la que la persona ya tiene.
     expect(src).toContain('cancelarPreapprovalMp');
     expect(src).toContain('cancelarSubscripcionPaypal');
-    const cierre = src.indexOf('cancelarPreapprovalMp(');
     const alta = src.indexOf('crearPreapprovalMp(');
-    expect(cierre).toBeGreaterThan(-1);
+    const cierre = src.indexOf('cancelarPreapprovalMp(');
+    const entrega = src.indexOf('NextResponse.json({ url }');
     expect(alta).toBeGreaterThan(-1);
-    expect(cierre).toBeLessThan(alta);
+    expect(cierre).toBeGreaterThan(alta);
+    expect(entrega).toBeGreaterThan(cierre);
+    // Y se entrega en un solo lugar: una segunda salida se saltearía el cierre.
+    expect(src.indexOf('NextResponse.json({ url }', entrega + 1)).toBe(-1);
   });
 
-  it('si el cierre falla no abre nada: responde y corta', () => {
-    // El orden inverso —abrir y después intentar cerrar— deja dos cobros vivos
-    // cuando el segundo paso falla, que es el peor resultado posible.
-    expect(src).toMatch(/status: 502/);
+  it('si el cierre falla no entrega nada: responde y corta', () => {
+    // El caso entero, con el proveedor simulado, está en
+    // `acequia-cobro-estudio.test.ts`.
+    const cierre = src.indexOf('cancelarPreapprovalMp(');
+    const entrega = src.indexOf('NextResponse.json({ url }');
+    expect(src.slice(cierre, entrega)).toMatch(/status: 502/);
   });
 
   it('no toca las altas manuales, que no tienen nada que cancelar', () => {

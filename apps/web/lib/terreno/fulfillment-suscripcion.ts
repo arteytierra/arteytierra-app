@@ -179,9 +179,9 @@ export async function cancelarSuscripcionTerreno(opts: {
  *
  * Por qué existe. Desde el 23/11/2026 la prueba es sólo de Personal, y el camino
  * esperado es empezar la prueba ahí y contratar Profesional o Estudio al
- * terminarla. Ese camino pasa de nuevo por el checkout, que ahora cierra la
- * suscripción anterior en el proveedor antes de abrir la nueva —si no, quedan
- * dos vivas y la vieja cobra igual tres días después—. Si después de cerrarla la
+ * terminarla. Ese camino pasa de nuevo por el checkout, que cierra la
+ * suscripción anterior en el proveedor antes de entregar el enlace de la nueva
+ * —si no, quedan dos vivas y la vieja cobra igual tres días después—. Si la
  * persona abandona el pago nuevo, la fila local tiene que decir la verdad: que
  * no se renueva más. Sin esto el panel de "Mi cuenta" seguiría anunciando un
  * próximo cobro que el proveedor ya no va a hacer.
