@@ -187,7 +187,7 @@ export async function markOrderPaid(opts: {
   // Outbound webhooks
   {
     const { dispatchWebhook } = await import('@/lib/webhooks-out');
-    void dispatchWebhook('order.paid', {
+    dispatchWebhook('order.paid', {
       order_id: opts.orderId,
       amount_cents: opts.amountCents,
       currency: opts.currency,

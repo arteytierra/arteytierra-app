@@ -99,10 +99,9 @@ vivo — que es justo lo que hace falta cuando se sospecha de un build roto.
 
 ## 3. Cron
 
-Ver `docs/CRON_JOBS.md`. Resumen: doce jobs, dos schedulers
-(`.github/workflows/cron.yml` para once, `apps/web/vercel.json` para
-`acequia-aviso-cobro`), todos contra `/api/cron/<job>` con
-`Authorization: Bearer $CRON_SECRET`.
+Ver `docs/CRON_JOBS.md`. Resumen: doce jobs con horario en
+`apps/web/vercel.json`, una vez por día como mucho, todos contra
+`/api/cron/<job>` con `Authorization: Bearer $CRON_SECRET`.
 
 ## 4. Webhooks externos
 

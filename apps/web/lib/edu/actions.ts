@@ -149,7 +149,7 @@ export async function trackLessonProgress(input: z.infer<typeof trackSchema>) {
       // Outbound webhooks
       {
         const { dispatchWebhook } = await import('@/lib/webhooks-out');
-        void dispatchWebhook('certificate.issued', {
+        dispatchWebhook('certificate.issued', {
           code,
           enrollment_id: enrollment.id,
           course_id: courseId,

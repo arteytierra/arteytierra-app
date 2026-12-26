@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { requireUser, requireStaff } from '@/lib/auth/session';
 import { createSupabaseAdminClient } from '@/lib/db/admin';
 import { recordAudit } from '@/lib/audit';
-import { generateWebhookSecret } from './index';
+import { entregarAhora, generateWebhookSecret } from './index';
 
 const VALID_EVENTS = new Set([
   '*',
@@ -147,6 +147,8 @@ export async function redeliverWebhookAction(deliveryId: string) {
     status: 'pending',
     next_attempt_at: new Date().toISOString(),
   }).eq('id', deliveryId);
+  // Quien aprieta «reenviar» quiere ver qué contestó, no esperar a mañana.
+  await entregarAhora([deliveryId]);
   revalidatePath('/admin/webhooks');
   return { ok: true };
 }

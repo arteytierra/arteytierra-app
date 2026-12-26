@@ -6,11 +6,11 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 /**
- * Endpoint para disparar cron jobs. Llamado por Cloudflare Cron Triggers,
- * GitHub Actions schedule, o n8n.
+ * Endpoint para disparar cron jobs. Lo llama Vercel con los horarios de
+ * `apps/web/vercel.json`; a mano, `.github/workflows/cron.yml`.
  *
- * Auth: Bearer token vía header Authorization. Token único en CRON_SECRET.
- * Soporta GET (más simple para cron triggers) y POST.
+ * Auth: Bearer token vía header Authorization. Token único en CRON_SECRET, que
+ * Vercel manda solo. Soporta GET (el que usa Vercel) y POST.
  */
 
 function checkAuth(req: Request): boolean {

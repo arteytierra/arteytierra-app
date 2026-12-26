@@ -1,98 +1,48 @@
 name: CI
 
+# Un solo job a propósito. En un repositorio privado GitHub cobra cada job
+# redondeado al minuto y cada uno instala las dependencias de cero: los cuatro
+# que había hacían cuatro veces lo mismo antes de empezar. El navegador va
+# aparte, en e2e.yml, y sólo cuando cambia el sitio.
+
 on:
   push:
     branches: [main]
+    paths-ignore: ['_research/**', '_flyers/**', 'docs/**', '*.md']
   pull_request:
     branches: [main]
+    paths-ignore: ['_research/**', '_flyers/**', 'docs/**', '*.md']
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  install:
+  revisar:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+        with: { node-version: 24, cache: pnpm }
+      - id: instalar
+        run: pnpm install --frozen-lockfile
 
-  typecheck:
-    runs-on: ubuntu-latest
-    needs: install
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-
-  lint:
-    runs-on: ubuntu-latest
-    needs: install
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      # Corre las dos apps. Este job venia fallando en todas las corridas hasta
-      # el 10/09/2026: ninguna de las dos tenia eslint.config.mjs, asi que
-      # `next lint` caia en el asistente interactivo y salia 1.
-      - run: pnpm lint
-
-  unit:
-    runs-on: ubuntu-latest
-    needs: install
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @arteytierra/web test
-      - run: pnpm --filter @arteytierra/terreno test
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: coverage
-          path: apps/web/coverage
-          if-no-files-found: ignore
-
-  e2e:
-    # Fijado a 24.04: desde que ubuntu-latest pasó a 26.04 (nov. 2026),
-    # `playwright install --with-deps` corta con "Playwright does not support
-    # chromium on ubuntu26.04-x64" y el job no llega ni a buildear. Volver a
-    # ubuntu-latest cuando una versión de Playwright soporte 26.04.
-    runs-on: ubuntu-24.04
-    needs: install
-    env:
-      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
-      STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
-      MP_ACCESS_TOKEN: ${{ secrets.MP_ACCESS_TOKEN }}
-      MP_WEBHOOK_SECRET: ${{ secrets.MP_WEBHOOK_SECRET }}
-      NEXT_PUBLIC_SITE_URL: http://localhost:3000
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @arteytierra/web exec playwright install --with-deps chromium webkit
-      - run: pnpm --filter @arteytierra/web build
-      - run: pnpm --filter @arteytierra/web test:e2e
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: playwright-report
-          path: apps/web/playwright-report
-          if-no-files-found: ignore
+      # Cada control corre aunque falle el anterior: con un solo push se ve todo
+      # lo que hay para arreglar, y no de a uno por vez.
+      - name: Tipos
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: pnpm typecheck
+      - name: Estilo
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: pnpm lint
+      - name: Pruebas de la web
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: pnpm --filter @arteytierra/web test
+      - name: Pruebas de acequia
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: pnpm --filter @arteytierra/terreno test

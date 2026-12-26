@@ -1,9 +1,13 @@
 import 'server-only';
 import type { JobHandler } from './runner';
 import { emitN8nEvent } from '@/lib/integrations/n8n';
+import { VENTANAS, haciaAdelante, haciaAtras } from './ventanas';
 
 /**
  * Job handlers concretos. Cada uno recibe el admin client y devuelve métricas.
+ *
+ * Los dispara Vercel una vez por día como mucho (`apps/web/vercel.json`). El que
+ * busca «lo que pasó desde la última vez» toma su ventana de `ventanas.ts`.
  */
 
 // 1. Limpia suscripciones de newsletter no confirmadas con más de 14 días.
@@ -30,18 +34,17 @@ export const cleanupPendingOrders: JobHandler = async (admin) => {
   return { cancelled: count ?? 0 };
 };
 
-// 3. Detecta carritos abandonados: con items, sin orden creada, última actualización
-//    entre 2h y 24h atrás. Dispara n8n para enviar email de recovery (idempotencia
-//    via flag `abandoned_notified_at` en cart).
+// 3. Detecta carritos abandonados: con items y sin tocar desde hace más de 2 h.
+//    Dispara n8n para enviar email de recovery (idempotencia via flag
+//    `abandoned_email_sent_at` en cart).
 export const cartAbandonmentSweep: JobHandler = async (admin) => {
-  const minAge = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const maxAge = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+  const quieto = haciaAtras(VENTANAS.carrito);
 
   const { data: carts } = await admin
     .schema('shop').from('carts')
     .select('id, user_id, updated_at, abandoned_email_sent_at')
-    .gte('updated_at', minAge)
-    .lte('updated_at', maxAge)
+    .gte('updated_at', quieto.desde)
+    .lte('updated_at', quieto.hasta)
     .is('abandoned_email_sent_at', null)
     .not('user_id', 'is', null)
     .limit(200);
@@ -54,7 +57,7 @@ export const cartAbandonmentSweep: JobHandler = async (admin) => {
       .eq('cart_id', cart.id);
     if ((count ?? 0) === 0) continue;
 
-    void emitN8nEvent('cart-abandoned', {
+    await emitN8nEvent('cart-abandoned', {
       cart_id: cart.id,
       user_id: cart.user_id,
     });
@@ -68,22 +71,21 @@ export const cartAbandonmentSweep: JobHandler = async (admin) => {
   return { scanned: carts?.length ?? 0, dispatched };
 };
 
-// 4. Manda recordatorios de reservas a 24h del check-in / sesión. Idempotente.
+// 4. Manda el recordatorio de una reserva el día anterior. Idempotente.
 export const reservationReminders: JobHandler = async (admin) => {
-  const from = new Date(Date.now() + 22 * 60 * 60 * 1000).toISOString();
-  const to = new Date(Date.now() + 26 * 60 * 60 * 1000).toISOString();
+  const { desde, hasta } = haciaAdelante(VENTANAS.reserva);
 
   const { data } = await admin
     .schema('book').from('reservations')
     .select('id, user_id, resource_id, starts_at, reminder_sent_at, status')
     .eq('status', 'confirmed')
     .is('reminder_sent_at', null)
-    .gte('starts_at', from)
-    .lte('starts_at', to);
+    .gte('starts_at', desde)
+    .lte('starts_at', hasta);
 
   let sent = 0;
   for (const r of (data ?? []) as Array<{ id: string; user_id: string | null; resource_id: string; starts_at: string }>) {
-    void emitN8nEvent('reservation-confirmed', {
+    await emitN8nEvent('reservation-confirmed', {
       reservation_id: r.id,
       user_id: r.user_id,
       resource_id: r.resource_id,
@@ -141,19 +143,19 @@ export const reindexSearch: JobHandler = async (admin) => {
   return { products: products ?? 0, posts: posts ?? 0 };
 };
 
-// 7. Recordatorios de clases en vivo a 24h y a 1h del inicio. Idempotente
-//    via flag por bucket en `reminders_sent` jsonb.
+// 7. Recordatorios de clases en vivo: el día anterior y la mañana del día.
+//    Idempotente via flag por bucket en `reminders_sent` jsonb. Antes el segundo
+//    salía una hora antes, y eso pedía correr cada 15 minutos.
 export const liveSessionReminders: JobHandler = async (admin) => {
   const now = Date.now();
-  const buckets: Array<{ key: '24h' | '1h'; min: number; max: number }> = [
-    { key: '24h', min: 23 * 60 + 30, max: 24 * 60 + 30 }, // 23.5h - 24.5h
-    { key: '1h',  min: 45,           max: 75 },           // 45min - 75min
-  ];
+  const buckets = [
+    { key: '24h', ventana: VENTANAS.claseManana },
+    { key: 'hoy', ventana: VENTANAS.claseHoy },
+  ] as const;
 
   let sent = 0;
   for (const b of buckets) {
-    const from = new Date(now + b.min * 60_000).toISOString();
-    const to = new Date(now + b.max * 60_000).toISOString();
+    const { desde: from, hasta: to } = haciaAdelante(b.ventana, now);
     const { data } = await admin
       .schema('edu').from('live_sessions')
       .select('id, course_id, title, scheduled_at, reminders_sent')
@@ -163,7 +165,7 @@ export const liveSessionReminders: JobHandler = async (admin) => {
 
     for (const s of (data ?? []) as Array<{ id: string; course_id: string | null; title: string; scheduled_at: string; reminders_sent: Record<string, boolean> | null }>) {
       if ((s.reminders_sent ?? {})[b.key]) continue;
-      void emitN8nEvent('live-reminder', {
+      await emitN8nEvent('live-reminder', {
         session_id: s.id,
         course_id: s.course_id,
         title: s.title,
@@ -232,25 +234,22 @@ async function refreshRecommendations() {
   return { ok: true };
 }
 
-// Acequia: avisa "en ~24 h se hace el primer cobro" a quien está en prueba.
-// La ventana cubre 24 h enteras (12–36 h antes de trial_end) justamente porque el
-// cron corre una vez por día: con una ventana más angosta, la mitad de las pruebas
-// caería entre dos corridas y esa gente no recibiría ningún aviso.
-// `aviso_cobro_at` es lo que evita el reenvío.
+// Acequia: avisa del primer cobro a quien está en prueba, el día anterior. El
+// correo dice la fecha exacta. `aviso_cobro_at` es lo que evita el reenvío.
 const acequiaAvisoCobro: JobHandler = async (admin) => {
   const { esPlanPago, esPeriodo } = await import('@/lib/terreno/suscripciones');
   const { marcarAvisoCobroEnviado } = await import('@/lib/terreno/fulfillment-suscripcion');
   const { notificarAvisoPrimerCobro } = await import('@/lib/terreno/notificaciones-suscripcion');
 
-  const ahora = Date.now();
+  const { desde, hasta } = haciaAdelante(VENTANAS.primerCobro);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data, error } = await (admin as any)
     .schema('terreno').from('suscripciones')
     .select('user_id, plan, periodo, trial_end')
     .eq('estado', 'prueba')
     .is('aviso_cobro_at', null)
-    .gte('trial_end', new Date(ahora + 12 * 3600 * 1000).toISOString())
-    .lte('trial_end', new Date(ahora + 36 * 3600 * 1000).toISOString());
+    .gte('trial_end', desde)
+    .lte('trial_end', hasta);
   if (error) throw new Error(error.message);
 
   const filas = (data ?? []) as Array<{ user_id: string; plan: string; periodo: string; trial_end: string }>;

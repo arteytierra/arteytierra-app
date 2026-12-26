@@ -1,37 +1,41 @@
-name: Cron
+name: Cron (a mano)
+
+# Los horarios viven en apps/web/vercel.json y los dispara Vercel. Esto quedó
+# para correr una tarea cuando hace falta, sin tener el secret a mano: pestaña
+# Actions, «Cron (a mano)», «Run workflow» y elegir cuál.
+#
+# Si se le vuelve a poner un `schedule:`, cada tarea corre dos veces.
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 3 * * *'    # cleanup-expired-newsletter — diaria 03:00 UTC
-    - cron: '0 */6 * * *'  # cleanup-pending-orders — cada 6h
-    - cron: '5 * * * *'    # cart-abandonment-sweep — cada 1h
-    - cron: '15 * * * *'   # reservation-reminders — cada 1h
-    - cron: '0 9 1 * *'    # monthly-referral-payouts — mensual día 1, 09:00 UTC
-    - cron: '0 4 * * 0'    # reindex-search — semanal (domingo)
-    - cron: '*/15 * * * *' # live-session-reminders — cada 15 min
-    - cron: '*/10 * * * *' # process-webhook-deliveries — cada 10 min
-    - cron: '30 2 * * *'   # process-scheduled-deletions — diaria 02:30 UTC
-    - cron: '0 5 * * 1'    # weekly-db-snapshot — semanal (lunes)
-    - cron: '40 4 * * *'   # refresh-recommendations — diaria 04:40 UTC
+    inputs:
+      job:
+        description: Qué tarea correr
+        required: true
+        type: choice
+        options:
+          - acequia-aviso-cobro
+          - cart-abandonment-sweep
+          - cleanup-expired-newsletter
+          - cleanup-pending-orders
+          - live-session-reminders
+          - monthly-referral-payouts
+          - process-scheduled-deletions
+          - process-webhook-deliveries
+          - refresh-recommendations
+          - reindex-search
+          - reservation-reminders
+          - weekly-db-snapshot
 
-# Todos los jobs mandan `Authorization: Bearer $CRON_SECRET` y la ruta
-# /api/cron/[job] lo compara contra CRON_SECRET de Vercel. Si el secret de
-# GitHub falta, el header sale vacío y la web responde 401. Así fallaron las
-# 5.208 corridas registradas entre julio y diciembre de 2026 (los logs de
-# diciembre muestran el `Bearer ` vacío). Por eso cada paso corta primero con
-# un error que dice qué falta, en vez de un 401 mudo.
-
-concurrency:
-  group: cron-${{ github.event.schedule || github.event_name }}
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  cleanup-expired-newsletter:
-    if: github.event.schedule == '0 3 * * *' || github.event_name == 'workflow_dispatch'
+  correr:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     env:
       CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      JOB: ${{ inputs.job }}
     steps:
       - run: |
           if [ -z "$CRON_SECRET" ]; then
@@ -39,148 +43,4 @@ jobs:
             exit 1
           fi
           curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/cleanup-expired-newsletter
-
-  cleanup-pending-orders:
-    if: github.event.schedule == '0 */6 * * *' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    env:
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
-    steps:
-      - run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::error::Falta el secret CRON_SECRET en GitHub (Settings > Secrets and variables > Actions). Tiene que ser el mismo valor que CRON_SECRET en Vercel."
-            exit 1
-          fi
-          curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/cleanup-pending-orders
-
-  cart-abandonment-sweep:
-    if: github.event.schedule == '5 * * * *' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    env:
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
-    steps:
-      - run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::error::Falta el secret CRON_SECRET en GitHub (Settings > Secrets and variables > Actions). Tiene que ser el mismo valor que CRON_SECRET en Vercel."
-            exit 1
-          fi
-          curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/cart-abandonment-sweep
-
-  reservation-reminders:
-    if: github.event.schedule == '15 * * * *' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    env:
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
-    steps:
-      - run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::error::Falta el secret CRON_SECRET en GitHub (Settings > Secrets and variables > Actions). Tiene que ser el mismo valor que CRON_SECRET en Vercel."
-            exit 1
-          fi
-          curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/reservation-reminders
-
-  monthly-referral-payouts:
-    if: github.event.schedule == '0 9 1 * *' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    env:
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
-    steps:
-      - run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::error::Falta el secret CRON_SECRET en GitHub (Settings > Secrets and variables > Actions). Tiene que ser el mismo valor que CRON_SECRET en Vercel."
-            exit 1
-          fi
-          curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/monthly-referral-payouts
-
-  reindex-search:
-    if: github.event.schedule == '0 4 * * 0' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    env:
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
-    steps:
-      - run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::error::Falta el secret CRON_SECRET en GitHub (Settings > Secrets and variables > Actions). Tiene que ser el mismo valor que CRON_SECRET en Vercel."
-            exit 1
-          fi
-          curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/reindex-search
-
-  live-session-reminders:
-    if: github.event.schedule == '*/15 * * * *' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    env:
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
-    steps:
-      - run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::error::Falta el secret CRON_SECRET en GitHub (Settings > Secrets and variables > Actions). Tiene que ser el mismo valor que CRON_SECRET en Vercel."
-            exit 1
-          fi
-          curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/live-session-reminders
-
-  # Los cuatro de abajo existían en lib/jobs/handlers.ts pero no los llamaba
-  # nadie: ni este workflow ni los crons de vercel.json. Es decir, nunca
-  # corrieron. El más grave era process-scheduled-deletions, que es el que
-  # ejecuta los pedidos de borrado de cuenta que promete /privacidad.
-  process-webhook-deliveries:
-    if: github.event.schedule == '*/10 * * * *' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    env:
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
-    steps:
-      - run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::error::Falta el secret CRON_SECRET en GitHub (Settings > Secrets and variables > Actions). Tiene que ser el mismo valor que CRON_SECRET en Vercel."
-            exit 1
-          fi
-          curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/process-webhook-deliveries
-
-  process-scheduled-deletions:
-    if: github.event.schedule == '30 2 * * *' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    env:
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
-    steps:
-      - run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::error::Falta el secret CRON_SECRET en GitHub (Settings > Secrets and variables > Actions). Tiene que ser el mismo valor que CRON_SECRET en Vercel."
-            exit 1
-          fi
-          curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/process-scheduled-deletions
-
-  weekly-db-snapshot:
-    if: github.event.schedule == '0 5 * * 1' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    env:
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
-    steps:
-      - run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::error::Falta el secret CRON_SECRET en GitHub (Settings > Secrets and variables > Actions). Tiene que ser el mismo valor que CRON_SECRET en Vercel."
-            exit 1
-          fi
-          curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/weekly-db-snapshot
-
-  refresh-recommendations:
-    if: github.event.schedule == '40 4 * * *' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    env:
-      CRON_SECRET: ${{ secrets.CRON_SECRET }}
-    steps:
-      - run: |
-          if [ -z "$CRON_SECRET" ]; then
-            echo "::error::Falta el secret CRON_SECRET en GitHub (Settings > Secrets and variables > Actions). Tiene que ser el mismo valor que CRON_SECRET en Vercel."
-            exit 1
-          fi
-          curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
-            https://arteytierra.org/api/cron/refresh-recommendations
+            "https://arteytierra.org/api/cron/$JOB"
