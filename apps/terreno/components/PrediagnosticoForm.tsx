@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import type { RespuestaPrediagnostico } from '@arteytierra/types/prediagnostico';
+import { parsearDecimal } from '@/lib/coordenadaDecimal';
 
 /**
  * El formulario del prediagnóstico y su resultado.
@@ -52,7 +53,8 @@ export function PrediagnosticoForm() {
   const [consulta, setConsulta] = useState('');
   const [lugares, setLugares] = useState<Lugar[]>([]);
   const [buscando, setBuscando] = useState(false);
-  const [punto, setPunto] = useState<Lugar | null>(null);
+  const [lat, setLat] = useState('');
+  const [lng, setLng] = useState('');
   const [superficie, setSuperficie] = useState('10');
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -101,8 +103,9 @@ export function PrediagnosticoForm() {
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     const ha = Number(superficie.replace(',', '.'));
+    const punto = parsearDecimal(lat, lng);
     if (!punto) {
-      setError('Elegí primero un lugar o escribí las coordenadas.');
+      setError('Elegí un lugar de la lista o escribí la latitud y la longitud, por ejemplo -31,42 y -64,18.');
       return;
     }
     if (!Number.isFinite(ha) || ha <= 0) {
@@ -142,7 +145,10 @@ export function PrediagnosticoForm() {
             <li key={`${l.lat},${l.lng}`}>
               <button
                 type="button"
-                onClick={() => { setPunto(l); setLugares([]); setConsulta(l.nombre); }}
+                onClick={() => {
+                  setLat(String(l.lat)); setLng(String(l.lng));
+                  setLugares([]); setConsulta(l.nombre);
+                }}
                 className="text-ink-700/75 hover:text-moss-700 w-full px-3 py-2 text-left text-sm"
               >
                 {l.nombre}
@@ -156,28 +162,18 @@ export function PrediagnosticoForm() {
         <label>
           <span className="text-ink-700/75 block text-sm font-medium">Latitud</span>
           <input
-            type="number"
-            step="any"
-            value={punto?.lat ?? ''}
-            onChange={e => setPunto({
-              nombre: punto?.nombre ?? 'Coordenadas',
-              lat: Number(e.target.value),
-              lng: punto?.lng ?? 0,
-            })}
+            type="text"
+            value={lat}
+            onChange={e => setLat(e.target.value)}
             className="border-bone-200 text-ink-950 mt-1 w-36 rounded-lg border bg-white px-3 py-2"
           />
         </label>
         <label>
           <span className="text-ink-700/75 block text-sm font-medium">Longitud</span>
           <input
-            type="number"
-            step="any"
-            value={punto?.lng ?? ''}
-            onChange={e => setPunto({
-              nombre: punto?.nombre ?? 'Coordenadas',
-              lat: punto?.lat ?? 0,
-              lng: Number(e.target.value),
-            })}
+            type="text"
+            value={lng}
+            onChange={e => setLng(e.target.value)}
             className="border-bone-200 text-ink-950 mt-1 w-36 rounded-lg border bg-white px-3 py-2"
           />
         </label>

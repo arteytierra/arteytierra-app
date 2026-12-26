@@ -3,24 +3,12 @@
  * Para UTM usa proj4. Zona como número + hemisferio (ej. "20S"). Argentina: zonas 18S–22S.
  */
 import proj4 from 'proj4';
+import type { Coordenada } from './coordenadaDecimal';
 
-export interface Coordenada {
-  lat: number;
-  lng: number;
-}
+export { parsearDecimal, type Coordenada } from './coordenadaDecimal';
 
 function normDecSep(s: string): string {
   return s.replace(/(\d),(\d)/g, '$1.$2');
-}
-
-// ─── Decimal ──────────────────────────────────────────────────────────────────
-
-export function parsearDecimal(latStr: string, lngStr: string): Coordenada | null {
-  const lat = parseFloat(normDecSep(latStr.trim()));
-  const lng = parseFloat(normDecSep(lngStr.trim()));
-  if (isNaN(lat) || isNaN(lng)) return null;
-  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-  return { lat, lng };
 }
 
 // ─── GMS ─────────────────────────────────────────────────────────────────────
