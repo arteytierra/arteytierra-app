@@ -4,16 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, Loader2 } from 'lucide-react';
-
-export type Hit = {
-  kind: 'product' | 'post' | 'course';
-  id: string;
-  title: string;
-  subtitle?: string | null;
-  href: string;
-  thumb?: string | null;
-  badge?: string | null;
-};
+import type { SearchHit } from '@/lib/search/tipos';
 
 export function SearchBox({
   initialQuery = '',
@@ -28,7 +19,7 @@ export function SearchBox({
 }) {
   const router = useRouter();
   const [q, setQ] = useState(initialQuery);
-  const [hits, setHits] = useState<Hit[]>([]);
+  const [hits, setHits] = useState<SearchHit[]>([]);
   const [active, setActive] = useState(0);
   const [pending, startTransition] = useTransition();
   const abortRef = useRef<AbortController | null>(null);
@@ -49,7 +40,7 @@ export function SearchBox({
             signal: ctrl.signal,
           });
           if (!res.ok) return;
-          const data = (await res.json()) as { hits: Hit[] };
+          const data = (await res.json()) as { hits: SearchHit[] };
           setHits(data.hits ?? []);
           setActive(0);
         } catch {
@@ -60,7 +51,7 @@ export function SearchBox({
     return () => clearTimeout(t);
   }, [q]);
 
-  function go(hit: Hit) {
+  function go(hit: SearchHit) {
     onPick?.();
     router.push(hit.href);
   }
@@ -98,7 +89,7 @@ export function SearchBox({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={onKey}
-          placeholder="Buscar cursos, ebooks, hospedaje, posts…"
+          placeholder="Buscar cursos, obras, ebooks, hospedaje…"
           className="flex-1 bg-transparent outline-none text-sm placeholder:text-ink-800/40"
           aria-label="Buscar"
         />

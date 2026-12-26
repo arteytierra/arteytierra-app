@@ -1,18 +1,13 @@
 import Link from 'next/link';
 import { SearchBox } from '@/components/search/SearchBox';
 import { globalSearch } from '@/lib/search';
+import { SEARCH_LABELS } from '@/lib/search/tipos';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
   title: 'Buscar',
-  description: 'Encontrá cursos, ebooks, hospedaje, asesorías y artículos del blog.',
+  description: 'Encontrá cursos, obras, ebooks, hospedaje, asesorías y artículos del blog.',
   robots: { index: false },
-};
-
-const BADGES: Record<string, string> = {
-  course: 'Curso',
-  product: 'Producto',
-  post: 'Blog',
 };
 
 export default async function BuscarPage({
@@ -29,7 +24,7 @@ export default async function BuscarPage({
       <header className="space-y-2">
         <h1 className="text-3xl font-display text-ink-950">Buscar</h1>
         <p className="text-sm text-ink-800/70">
-          Cursos, ebooks, hospedaje, biocosmética, asesorías y artículos.
+          Cursos, obras, ebooks, hospedaje, biocosmética, asesorías y artículos.
         </p>
       </header>
 
@@ -58,7 +53,7 @@ export default async function BuscarPage({
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-0.5">
                   <span className="text-[10px] uppercase tracking-[0.12em] text-ink-800/60 bg-bone-100 px-2 py-0.5 rounded-full border border-ink-950/10">
-                    {hit.badge ?? BADGES[hit.kind] ?? hit.kind}
+                    {hit.badge ?? SEARCH_LABELS[hit.kind].etiqueta}
                   </span>
                 </div>
                 <p className="text-base font-medium text-ink-950">{hit.title}</p>

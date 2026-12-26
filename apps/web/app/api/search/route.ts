@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { globalSearch, groupedSearch } from '@/lib/search';
+import { emptySearchGroups } from '@/lib/search/tipos';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -13,7 +14,7 @@ export async function GET(req: Request) {
 
   if (q.trim().length < 2) {
     return NextResponse.json(
-      grouped ? { groups: { course: [], product: [], post: [], thread: [] } } : { hits: [] },
+      grouped ? { groups: emptySearchGroups() } : { hits: [] },
       { headers: { 'Cache-Control': 'no-store' } },
     );
   }

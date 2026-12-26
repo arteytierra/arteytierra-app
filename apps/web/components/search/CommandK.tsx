@@ -9,36 +9,29 @@ import {
   Clock,
   GraduationCap,
   FileText,
+  Home,
+  Compass,
   Package,
   MessageSquare,
   Command as CmdIcon,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import {
+  SEARCH_KINDS,
+  SEARCH_LABELS,
+  emptySearchGroups,
+  type SearchGroups,
+  type SearchHit,
+  type SearchKind,
+} from '@/lib/search/tipos';
 
-export type SearchKind = 'course' | 'product' | 'post' | 'thread';
-
-interface Hit {
-  kind: SearchKind;
-  id: string;
-  title: string;
-  subtitle?: string | null;
-  href: string;
-  thumb?: string | null;
-  badge?: string | null;
-}
-
-interface Groups {
-  course: Hit[];
-  product: Hit[];
-  post: Hit[];
-  thread: Hit[];
-}
-
-const KIND_META: Record<SearchKind, { label: string; Icon: typeof Search }> = {
-  course: { label: 'Cursos', Icon: GraduationCap },
-  product: { label: 'Productos', Icon: Package },
-  post: { label: 'Blog', Icon: FileText },
-  thread: { label: 'Foros', Icon: MessageSquare },
+const KIND_ICON: Record<SearchKind, typeof Search> = {
+  course: GraduationCap,
+  project: Home,
+  page: Compass,
+  product: Package,
+  post: FileText,
+  thread: MessageSquare,
 };
 
 const SHORTCUTS: Array<{ label: string; href: string; group: 'nav' }> = [
@@ -79,7 +72,7 @@ export function CommandK() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
-  const [groups, setGroups] = useState<Groups>({ course: [], product: [], post: [], thread: [] });
+  const [groups, setGroups] = useState<SearchGroups>(emptySearchGroups);
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(0);
   const [recents, setRecents] = useState<string[]>([]);
@@ -114,7 +107,7 @@ export function CommandK() {
     } else {
       setQ('');
       setActive(0);
-      setGroups({ course: [], product: [], post: [], thread: [] });
+      setGroups(emptySearchGroups());
     }
   }, [open]);
 
@@ -122,7 +115,7 @@ export function CommandK() {
   useEffect(() => {
     const term = q.trim();
     if (term.length < 2) {
-      setGroups({ course: [], product: [], post: [], thread: [] });
+      setGroups(emptySearchGroups());
       return;
     }
     abortRef.current?.abort();
@@ -136,7 +129,7 @@ export function CommandK() {
           credentials: 'include',
         });
         if (res.ok) {
-          const data = (await res.json()) as { groups: Groups };
+          const data = (await res.json()) as { groups: SearchGroups };
           setGroups(data.groups);
           setActive(0);
         }
@@ -151,12 +144,7 @@ export function CommandK() {
   }, [q]);
 
   // Flatten hits in display order for keyboard navigation
-  const flat = useMemo<Hit[]>(() => {
-    const order: SearchKind[] = ['course', 'product', 'post', 'thread'];
-    const out: Hit[] = [];
-    for (const k of order) for (const h of groups[k]) out.push(h);
-    return out;
-  }, [groups]);
+  const flat = useMemo<SearchHit[]>(() => SEARCH_KINDS.flatMap((k) => groups[k]), [groups]);
 
   const showEmpty = q.trim().length >= 2 && !loading && flat.length === 0;
   const showRecents = q.trim().length < 2 && recents.length > 0;
@@ -183,7 +171,6 @@ export function CommandK() {
   }
 
   let flatIdx = 0;
-  const order: SearchKind[] = ['course', 'product', 'post', 'thread'];
 
   return (
     <AnimatePresence>
@@ -213,7 +200,7 @@ export function CommandK() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKey}
-            placeholder="Buscar cursos, posts, productos, foros…"
+            placeholder="Buscar cursos, obras, productos, páginas…"
             className="flex-1 bg-transparent outline-none text-base placeholder:text-mute"
           />
           {loading && <Loader2 className="h-4 w-4 animate-spin text-mute" />}
@@ -269,14 +256,14 @@ export function CommandK() {
 
           {q.trim().length >= 2 && flat.length > 0 && (
             <div>
-              {order.map((k) => {
+              {SEARCH_KINDS.map((k) => {
                 if (groups[k].length === 0) return null;
-                const { label, Icon } = KIND_META[k];
+                const Icon = KIND_ICON[k];
                 return (
                   <div key={k} className="py-1.5">
                     <div className="px-4 py-1.5 text-[11px] uppercase tracking-wider text-mute flex items-center gap-1.5">
                       <Icon className="h-3.5 w-3.5" />
-                      {label}
+                      {SEARCH_LABELS[k].grupo}
                     </div>
                     {groups[k].map((hit) => {
                       const isActive = flatIdx === active;
