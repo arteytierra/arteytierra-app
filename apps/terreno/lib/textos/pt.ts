@@ -7421,6 +7421,7 @@ export const pt: Catalogo = {
   // La fecha es una oración corta, no un dato: el mes es una palabra. Cuando
   // cambie, el test de huérfanas va a pedir la nueva.
   '18 de noviembre de 2026': '18 de novembro de 2026',
+  '26 de diciembre de 2026': '26 de dezembro de 2026',
   '1. Quién presta el Servicio, y aceptación': '1. Quem presta o Serviço, e aceitação',
   '*acequia* (el «Servicio») es prestado por:': '*acequia* (o «Serviço») é prestado por:',
   '«{nombre}» es el nombre comercial con el que se conoce al estudio; quien contrata con vos y responde por el Servicio es la sociedad identificada arriba.':
@@ -7512,6 +7513,10 @@ export const pt: Catalogo = {
     '*Conta:* o seu e-mail e o seu nome. Se você entra com o Google, recebemos esses mesmos dados do seu perfil; nunca a sua senha.',
   '*Tus proyectos:* las coordenadas de los mojones que marcás y todo lo que dibujás encima (zonas, sectores, caminos, pines, capas), junto con los resultados de los análisis que corrés sobre ese predio. Son tuyos: los guardamos para que puedas volver a abrirlos.':
     '*Os seus projetos:* as coordenadas dos marcos que você marca e tudo o que desenha em cima (zonas, setores, caminhos, pinos, camadas), junto com os resultados das análises que roda sobre essa propriedade. São seus: guardamos para que você possa voltar a abri-los.',
+  '*Bitácora de campo:* la fecha, el lugar, la nota, las mediciones y las fotos que cargás de cada visita.':
+    '*Caderno de campo:* a data, o lugar, a anotação, as medições e as fotos que você carrega de cada visita.',
+  '*Avisos de lluvia por correo:* si los prendés, el punto del predio y desde cuántos milímetros avisarte, que se borran cuando los apagás; y qué avisos ya te mandamos.':
+    '*Avisos de chuva por e-mail:* se você os ativa, o ponto da propriedade e a partir de quantos milímetros avisar, que são apagados quando você os desativa; e quais avisos já enviamos.',
   '*Plan y pagos:* qué plan tenés, desde cuándo y por qué medio. Los datos de tu tarjeta los procesan Mercado Pago o PayPal —*nosotros no los vemos ni los almacenamos*.':
     '*Plano e pagamentos:* qual plano você tem, desde quando e por qual meio. Os dados do seu cartão são processados por Mercado Pago ou PayPal —*nós não os vemos nem os armazenamos*.',
   '*Uso del Servicio:* registros técnicos y eventos mínimos —por ejemplo, que intentaste abrir una función que tu plan no incluye— para entender qué mejorar.':
@@ -7538,8 +7543,10 @@ export const pt: Catalogo = {
   'Para analizar tu predio, el Servicio consulta fuentes públicas de datos abiertos (clima, relieve, suelo, cobertura, biodiversidad, mapas base). Esas consultas se hacen *desde nuestros servidores*, no desde tu navegador, y viajan sólo las coordenadas del área a analizar: nunca tu nombre, tu correo ni el nombre de tu proyecto. Los resultados se guardan en una caché propia para no repetir pedidos.':
     'Para analisar a sua propriedade, o Serviço consulta fontes públicas de dados abertos (clima, relevo, solo, cobertura, biodiversidade, mapas base). Essas consultas são feitas *dos nossos servidores*, não do seu navegador, e viajam só as coordenadas da área a analisar: nunca o seu nome, o seu e-mail nem o nome do seu projeto. Os resultados são guardados em um cache próprio para não repetir pedidos.',
   '5. Con quién los compartimos': '5. Com quem os compartilhamos',
-  'Con nadie, salvo los proveedores necesarios para que el Servicio funcione: Supabase (base de datos y autenticación), Vercel (alojamiento) y las plataformas de pago mencionadas. Cada uno trata los datos por nuestra cuenta y bajo sus propias obligaciones de seguridad. También podríamos compartirlos si nos lo exige una autoridad competente.':
-    'Com ninguém, salvo os fornecedores necessários para que o Serviço funcione: Supabase (banco de dados e autenticação), Vercel (hospedagem) e as plataformas de pagamento mencionadas. Cada um trata os dados por nossa conta e sob as suas próprias obrigações de segurança. Também poderíamos compartilhá-los se uma autoridade competente nos exigir.',
+  'Con nadie, salvo los proveedores necesarios para que el Servicio funcione: Supabase (base de datos y autenticación), Vercel (alojamiento), Resend (envío de correos), Anthropic (el asistente) y las plataformas de pago mencionadas. Cada uno trata los datos por nuestra cuenta y bajo sus propias obligaciones de seguridad. También podríamos compartirlos si nos lo exige una autoridad competente.':
+    'Com ninguém, salvo os fornecedores necessários para que o Serviço funcione: Supabase (banco de dados e autenticação), Vercel (hospedagem), Resend (envio de e-mails), Anthropic (o assistente) e as plataformas de pagamento mencionadas. Cada um trata os dados por nossa conta e sob as suas próprias obrigações de segurança. Também poderíamos compartilhá-los se uma autoridade competente nos exigir.',
+  'Cuando le preguntás algo al asistente, a Anthropic le llegan tu pregunta, el nombre del proyecto, los resultados de los análisis y lo que anotaste en la bitácora. No le mandamos tu nombre, tu correo, las coordenadas del predio ni las fotos.':
+    'Quando você pergunta algo ao assistente, a Anthropic recebe a sua pergunta, o nome do projeto, os resultados das análises e o que você anotou no caderno de campo. Não enviamos o seu nome, o seu e-mail, as coordenadas da propriedade nem as fotos.',
   '6. Cuánto los conservamos': '6. Por quanto tempo os conservamos',
   'Mientras tengas la cuenta activa. Si la cerrás, borramos tus proyectos y tus datos personales, salvo los registros contables de pagos que la ley nos obliga a conservar.':
     'Enquanto você tiver a conta ativa. Se você a encerrar, apagamos os seus projetos e os seus dados pessoais, salvo os registros contábeis de pagamentos que a lei nos obriga a conservar.',

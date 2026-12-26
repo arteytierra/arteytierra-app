@@ -65,6 +65,20 @@ describe('el contexto declara los huecos', () => {
     expect(c.texto).toMatch(/no se puede decir cuánto infiltra/);
   });
 
+  /** Lo promete la política de privacidad, y el contexto se lo lee Anthropic. */
+  it('no lleva las coordenadas del predio ni de lo anotado, ni las fotos', () => {
+    const c = contextoDelProyecto(
+      { ...conClima(), mojones: [{ lat: -31.417283, lng: -64.183947 }] as InformeData['mojones'] },
+      [{
+        id: 'e1', proyecto_id: 'p1', fecha: '2026-12-20', lat: -31.417555, lng: -64.183222,
+        categoria: 'agua', nota: 'El vertedero descargó.', medicion_valor: null, medicion_unidad: null,
+        fotos: ['u1/p1/foto-privada.webp'], created_at: '', updated_at: '',
+      }],
+    );
+    expect(c.texto).toContain('El vertedero descargó.');
+    expect(c.texto).not.toMatch(/31[.,]417|64[.,]183|foto-privada/);
+  });
+
   it('siempre dice en qué estado está la bitácora de campo', () => {
     for (const informe of [VACIO, conClima()]) {
       expect(contextoDelProyecto(informe).texto).toContain('La bitácora de campo');

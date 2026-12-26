@@ -6,6 +6,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./acequia": "./src/acequia.ts",
+    "./avisos-lluvia": "./src/avisos-lluvia.ts",
+    "./firma-interna": "./src/firma-interna.ts",
     "./porton": "./src/porton.ts",
     "./tailwind": "./src/tailwind.ts",
     "./tokens": "./src/tokens.ts"

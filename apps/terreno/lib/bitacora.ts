@@ -34,6 +34,7 @@
  */
 
 import { distanciaMetros } from './dibujos';
+import type { Mojon } from './types';
 
 /** Las categorías, con lo que cada una registra. Lista cerrada: la base la repite en un CHECK. */
 export const CATEGORIAS_BITACORA = {
@@ -134,9 +135,26 @@ export type EntradaNueva = Omit<
 export interface ProyectoDeBitacora {
   id: string;
   nombre: string;
-  /** El promedio de los mojones. No es el centroide del poligono: ver `leerProyectosDeBitacora`. */
+  /** Ver `puntoDelPredio`. */
   lat: number | null;
   lng: number | null;
+}
+
+/**
+ * El punto que representa a un predio: el promedio de sus mojones.
+ *
+ * No es el centroide del polígono —el promedio de los vértices se corre hacia el
+ * lado donde hay más vértices— y por eso no sirve para calcular nada sobre el
+ * terreno. Alcanza para lo que no distingue un par de kilómetros: posar el
+ * primer pin y pedir el pronóstico.
+ */
+export function puntoDelPredio(mojones: unknown): { lat: number; lng: number } | null {
+  if (!Array.isArray(mojones) || mojones.length === 0) return null;
+  const m = mojones as Mojon[];
+  return {
+    lat: m.reduce((s, x) => s + x.lat, 0) / m.length,
+    lng: m.reduce((s, x) => s + x.lng, 0) / m.length,
+  };
 }
 
 /**

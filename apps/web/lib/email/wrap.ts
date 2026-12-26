@@ -8,6 +8,8 @@ export interface WrapMeta {
   locale: Locale;
   category: EmailCategory;
   recipient: string;
+  /** Página propia de baja. Ver `SendArgs.baja`. */
+  baja?: string;
 }
 
 const FOOTER_STRINGS: Record<Locale, { tag: string; unsubscribe: string; address: string; preferences: string }> = {
@@ -37,6 +39,12 @@ const FOOTER_STRINGS: Record<Locale, { tag: string; unsubscribe: string; address
   },
 };
 
+function urlDeBaja(meta: WrapMeta): string {
+  return meta.baja
+    ? `${meta.siteUrl}${meta.baja}?token=${meta.messageId}`
+    : `${meta.siteUrl}/preferencias/email?token=${meta.messageId}&cat=${meta.category}`;
+}
+
 /** Reescribe href= con tracking redirect (excepto mailto:, tel: y anchors). */
 function rewriteLinks(html: string, meta: WrapMeta): string {
   return html.replace(/href="([^"]+)"/g, (_, url: string) => {
@@ -56,7 +64,7 @@ function rewriteLinks(html: string, meta: WrapMeta): string {
 
 export function wrapHtml(inner: string, meta: WrapMeta): string {
   const f = FOOTER_STRINGS[meta.locale];
-  const unsubUrl = `${meta.siteUrl}/preferencias/email?token=${meta.messageId}&cat=${meta.category}`;
+  const unsubUrl = urlDeBaja(meta);
   const prefsUrl = `${meta.siteUrl}/preferencias/email?token=${meta.messageId}`;
   const trackPx = `${meta.siteUrl}/api/email/track/${meta.messageId}.gif`;
   const rewritten = rewriteLinks(inner, meta);
@@ -101,7 +109,7 @@ export function wrapHtml(inner: string, meta: WrapMeta): string {
 
 export function wrapText(inner: string, meta: WrapMeta): string {
   const f = FOOTER_STRINGS[meta.locale];
-  const unsubUrl = `${meta.siteUrl}/preferencias/email?token=${meta.messageId}&cat=${meta.category}`;
+  const unsubUrl = urlDeBaja(meta);
   return [
     inner.trim(),
     '',

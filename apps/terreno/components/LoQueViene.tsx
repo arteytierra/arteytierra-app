@@ -9,7 +9,8 @@ import {
   type AvisoDePronostico, type DiaPronosticado, type Pronostico,
 } from '@/lib/pronostico';
 import type { CategoriaBitacora } from '@/lib/bitacora';
-import { diaCorto } from '@/lib/fechaCorta';
+import { diaCorto, haceCuanto } from '@/lib/fechaCorta';
+import { AvisosPorCorreo } from './AvisosPorCorreo';
 
 /**
  * Lo que viene: el pronóstico del predio y qué amerita ir a ver.
@@ -49,25 +50,16 @@ import { diaCorto } from '@/lib/fechaCorta';
  * que «mié» quede bien acá y mal en la pantalla de al lado.
  */
 
-/** La hora del modelo, dicha para que se vea si el dato quedó viejo. */
-function corridoEn(iso: string): string | null {
-  if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  const hs = Math.round((Date.now() - d.getTime()) / 3_600_000);
-  if (hs < 1) return 'hace menos de una hora';
-  if (hs === 1) return 'hace una hora';
-  return `hace ${hs} horas`;
-}
-
 export function LoQueViene({
-  lat, lng, altitudM, onAnotar,
+  lat, lng, altitudM, onAnotar, avisosDe,
 }: {
   lat: number;
   lng: number;
   altitudM?: number | null;
   /** Deja el formulario de abajo listo para anotar lo que se vaya a ver. */
   onAnotar?: (categoria: CategoriaBitacora) => void;
+  /** De qué predio y a qué correo. Sin esto no se ofrecen los avisos por correo. */
+  avisosDe?: { proyectoId: string; correo: string } | null;
 }) {
   const [pronostico, setPronostico] = useState<Pronostico | null>(null);
   /** Distinto de «todavía no llegó»: la ruta dijo que el pronóstico no está. */
@@ -115,11 +107,16 @@ export function LoQueViene({
   // Con la bandera apagada no se dibuja nada: no hay falla que contar.
   if (noHay) return null;
 
+  const porCorreo = avisosDe && (
+    <AvisosPorCorreo key={avisosDe.proyectoId} {...avisosDe} lat={lat} lng={lng} extremos={extremos} />
+  );
+
   if (error) {
     return (
       <section className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
         <p className="eyebrow">Lo que viene</p>
         <p className="text-ink-700/75 mt-2 text-sm leading-relaxed">{error}</p>
+        {porCorreo}
       </section>
     );
   }
@@ -138,7 +135,7 @@ export function LoQueViene({
   for (const a of avisos) {
     porFecha.set(a.fecha, [...(porFecha.get(a.fecha) ?? []), a]);
   }
-  const corrido = corridoEn(pronostico.corrido_utc);
+  const corrido = haceCuanto(pronostico.corrido_utc);
 
   return (
     <section className="border-water-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
@@ -216,6 +213,8 @@ export function LoQueViene({
             : 'Buscando la serie climática del punto para saber si esta lluvia es grande acá…'}
         </p>
       )}
+
+      {porCorreo}
 
       <p className="text-ink-700/60 mt-4 text-xs leading-relaxed">
         {pronostico.atribucion}

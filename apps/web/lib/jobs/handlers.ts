@@ -265,6 +265,12 @@ const acequiaAvisoCobro: JobHandler = async (admin) => {
   return { revisados: filas.length, enviados };
 };
 
+/** Los correos antes de una tormenta. Con la bandera de acequia apagada no hace nada. */
+const acequiaAvisosLluvia: JobHandler = async (admin) => {
+  const { correrAvisosDeLluvia } = await import('@/lib/terreno/avisos-lluvia');
+  return correrAvisosDeLluvia(admin);
+};
+
 export const HANDLERS = {
   'cleanup-expired-newsletter': cleanupExpiredNewsletter,
   'cleanup-pending-orders': cleanupPendingOrders,
@@ -278,6 +284,7 @@ export const HANDLERS = {
   'process-webhook-deliveries': processWebhookDeliveries,
   'weekly-db-snapshot': weeklyDbSnapshot,
   'acequia-aviso-cobro': acequiaAvisoCobro,
+  'acequia-avisos-lluvia': acequiaAvisosLluvia,
 } as const;
 
 export type ValidJobName = keyof typeof HANDLERS;

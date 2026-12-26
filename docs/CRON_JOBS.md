@@ -1,10 +1,10 @@
 # Cron Jobs
 
-Doce trabajos programados. Todos entran por `/api/cron/<job>` con
+Trece trabajos programados. Todos entran por `/api/cron/<job>` con
 `Authorization: Bearer $CRON_SECRET`, y todos pasan por el mismo despachador
 (`apps/web/lib/jobs/handlers.ts`, mapa `HANDLERS`).
 
-Los doce horarios viven en **`apps/web/vercel.json` → `crons`** y los dispara
+Los trece horarios viven en **`apps/web/vercel.json` → `crons`** y los dispara
 Vercel. `.github/workflows/cron.yml` quedó sólo para correr uno a mano.
 
 Hasta el 26/12/2026 once los disparaba GitHub Actions. Se movieron porque el
@@ -36,7 +36,7 @@ solo en cada corrida y la ruta `/api/cron/[job]` lo compara. Si falta, la ruta
 rechaza todo. También está **en GitHub** (Settings → Secrets and variables →
 Actions), con el mismo valor, para correr una a mano desde ahí.
 
-## Los doce
+## Los trece
 
 | Job | Cuándo | Qué hace |
 |---|---|---|
@@ -51,6 +51,7 @@ Actions), con el mismo valor, para correr una a mano desde ahí.
 | `process-scheduled-deletions` | diaria 02:30 UTC | **Ejecuta los borrados de cuenta que promete `/privacidad`**: anonimiza a quien pidió baja y ya cumplió el período de arrepentimiento. Hasta 100 por corrida. |
 | `weekly-db-snapshot` | lunes 05:00 UTC | Snapshot completo al bucket `backups`. |
 | `refresh-recommendations` | diaria 04:40 UTC | `refresh materialized view` de las co-compras que alimentan "quien compró esto…". |
+| `acequia-avisos-lluvia` | diaria 10:37 UTC | Le pregunta a acequia qué lluvias grandes vienen y le escribe a quien prendió los avisos en `/bitacora`. Hace falta `AVISOS_CORREO_ENABLED` y `PRONOSTICO_ENABLED` en el proyecto `terreno`: sin ellas acequia contesta que está apagado y la tarea termina bien sin mandar nada. **Termina en error si algún predio quedó sin revisar.** No va en la hora en punto porque lo pide el servicio de pronóstico. |
 | `acequia-aviso-cobro` | diaria 13:00 UTC | Avisa del primer cobro, el día anterior, a quien está en prueba. No reenvía: `aviso_cobro_at`. |
 
 ## Cómo se agrega un job

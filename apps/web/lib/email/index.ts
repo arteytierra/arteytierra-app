@@ -25,6 +25,12 @@ interface SendArgs<T extends TemplateName> {
   category?: EmailCategory;
   /** Saltar la verificación de preferencias/suppressions. Solo para transactional crítico. */
   force?: boolean;
+  /**
+   * La página donde se apaga este correo, si no es la de preferencias por
+   * categoría. Sin esto, «Dejar de recibir estos emails» lleva a una lista donde
+   * un aviso que no es de ninguna categoría no aparece.
+   */
+  baja?: string;
 }
 
 /**
@@ -101,6 +107,7 @@ export async function sendTransactional<T extends TemplateName>(
     locale,
     category,
     recipient,
+    baja: args.baja,
   };
 
   const html = wrapHtml(rendered.html, meta);

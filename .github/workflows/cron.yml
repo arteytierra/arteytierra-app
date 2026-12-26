@@ -15,6 +15,7 @@ on:
         type: choice
         options:
           - acequia-aviso-cobro
+          - acequia-avisos-lluvia
           - cart-abandonment-sweep
           - cleanup-expired-newsletter
           - cleanup-pending-orders

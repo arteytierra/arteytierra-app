@@ -17,7 +17,8 @@ export type TemplateName =
   | 'terreno-first-charge'
   | 'terreno-renewed'
   | 'terreno-payment-failed'
-  | 'terreno-cancelled';
+  | 'terreno-cancelled'
+  | 'terreno-aviso-lluvia';
 
 export interface TemplateVars {
   'order-paid': { name: string; orderId: string; totalLabel: string; url: string };
@@ -37,6 +38,12 @@ export interface TemplateVars {
   'terreno-renewed': { name: string; planName: string; priceLabel: string; nextChargeLabel: string; manageUrl: string };
   'terreno-payment-failed': { name: string; planName: string; updateUrl: string };
   'terreno-cancelled': { name: string; planName: string; enPrueba: boolean; accesoHastaLabel: string };
+  'terreno-aviso-lluvia': {
+    predios: Array<{ nombre: string; avisos: Array<{ dia: string; aviso: string }> }>;
+    mirar: string;
+    atribucion: string;
+    url: string;
+  };
 }
 
 export interface RenderedEmail {
@@ -408,10 +415,45 @@ const renderers: { [K in TemplateName]: Renderer<K> } = {
     const text = `${greet}\n\n${stripHtml(intro)}`;
     return { subject, html, text };
   },
+
+  // Sólo castellano: las oraciones vienen escritas de acequia, que las tiene en
+  // ese idioma. El nombre del predio lo escribió una persona, así que se escapa.
+  'terreno-aviso-lluvia': (v) => {
+    const donde = v.predios.length === 1 ? v.predios[0]!.nombre : `${v.predios.length} predios`;
+    const subject = `Lluvia grande en el pronóstico: ${donde}`;
+    const cambia =
+      'El pronóstico cambia de un día para el otro: antes de salir, volvé a mirarlo.';
+    const oficial =
+      'Esto no es una alerta oficial. Si el servicio meteorológico o Defensa Civil dicen otra cosa, hacé lo que digan ellos.';
+    const porque = 'Te llega porque prendiste los avisos de lluvia en la bitácora de acequia.';
+    const cta = 'Ver el pronóstico';
+    const html = [
+      `<h1>${esc(subject)}</h1>`,
+      ...v.predios.map((p) =>
+        `<div class="meta"><strong>${esc(p.nombre)}</strong>${p.avisos
+          .map((a) => `<br />${esc(a.dia)} · ${esc(a.aviso)}`).join('')}</div>`),
+      `<p>${esc(v.mirar)}</p>`,
+      `<p><strong>${cambia}</strong> ${oficial}</p>`,
+      `<p><a class="btn" href="${v.url}">${cta}</a></p>`,
+      `<p style="font-size:12px;color:#6B7065;">${esc(v.atribucion)}. ${porque}</p>`,
+    ].join('');
+    const text = [
+      ...v.predios.map((p) => [p.nombre, ...p.avisos.map((a) => `- ${a.dia}: ${a.aviso}`)].join('\n')),
+      v.mirar,
+      `${cambia} ${oficial}`,
+      `${cta}: ${v.url}`,
+      `${v.atribucion}. ${porque}`,
+    ].join('\n\n');
+    return { subject, html, text };
+  },
 };
 
 function stripHtml(s: string): string {
   return s.replace(/<[^>]+>/g, '');
+}
+
+function esc(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 export function renderTemplate<T extends TemplateName>(

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { requireUser } from '@/lib/auth/session';
+import { avisosCorreoHabilitados } from '@/lib/avisosCorreo';
 import { leerProyectosDeBitacora } from '@/lib/bitacoraServidor';
 import { BitacoraCampo } from '@/components/BitacoraCampo';
 
@@ -20,7 +21,7 @@ import { BitacoraCampo } from '@/components/BitacoraCampo';
 export const metadata = { title: 'Bitácora de campo' };
 
 export default async function BitacoraPage() {
-  const { id: userId } = await requireUser('/bitacora');
+  const { id: userId, email } = await requireUser('/bitacora');
   const proyectos = await leerProyectosDeBitacora();
 
   return (
@@ -56,7 +57,11 @@ export default async function BitacoraPage() {
           una tormenta no.
         </p>
 
-        <BitacoraCampo userId={userId} proyectos={proyectos} />
+        <BitacoraCampo
+          userId={userId}
+          proyectos={proyectos}
+          correoAvisos={avisosCorreoHabilitados() ? email : null}
+        />
       </div>
     </main>
   );

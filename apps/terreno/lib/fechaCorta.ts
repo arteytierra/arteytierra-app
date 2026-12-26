@@ -37,6 +37,16 @@ export function diaCorto(iso: string): string {
   return `${semana} ${d.getUTCDate()} ${mes}`;
 }
 
+/** Cuánto hace de un instante, para que se vea si un dato quedó viejo. */
+export function haceCuanto(iso: string): string | null {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return null;
+  const hs = Math.round((Date.now() - t) / 3_600_000);
+  if (hs < 1) return 'hace menos de una hora';
+  if (hs === 1) return 'hace una hora';
+  return `hace ${hs} horas`;
+}
+
 /**
  * `2026-03-01` → `1 mar 2026`. Para una serie que cruza años.
  *

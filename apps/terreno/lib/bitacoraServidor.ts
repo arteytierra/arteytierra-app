@@ -1,7 +1,8 @@
 import 'server-only';
 import { createSupabaseServerClient } from '@/lib/db/server';
-import { aEntrada, type EntradaBitacora, type ProyectoDeBitacora } from '@/lib/bitacora';
-import type { Mojon } from '@/lib/types';
+import {
+  aEntrada, puntoDelPredio, type EntradaBitacora, type ProyectoDeBitacora,
+} from '@/lib/bitacora';
 
 /**
  * La bitácora leída desde el servidor, con la sesión de quien pregunta.
@@ -19,14 +20,7 @@ import type { Mojon } from '@/lib/types';
 const COLUMNAS =
   'id, proyecto_id, fecha, lat, lng, categoria, nota, medicion_valor, medicion_unidad, fotos, created_at, updated_at';
 
-/**
- * Los predios de quien entró, con un punto para posar el primer pin.
- *
- * El punto es el promedio de los mojones. No es el centroide del polígono —el
- * promedio de los vértices se corre hacia el lado donde hay más vértices— y por
- * eso no se usa para calcular nada: sólo rellena el formulario para que nadie
- * tenga que escribir dos coordenadas a mano.
- */
+/** Los predios de quien entró, con un punto para posar el primer pin. */
 export async function leerProyectosDeBitacora(): Promise<ProyectoDeBitacora[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
@@ -36,13 +30,12 @@ export async function leerProyectosDeBitacora(): Promise<ProyectoDeBitacora[]> {
   if (error || !data) return [];
 
   return (data as Record<string, unknown>[]).map(r => {
-    const mojones = Array.isArray(r['mojones']) ? (r['mojones'] as Mojon[]) : [];
-    const n = mojones.length;
+    const punto = puntoDelPredio(r['mojones']);
     return {
       id: String(r['id'] ?? ''),
       nombre: String(r['nombre'] ?? 'Sin nombre'),
-      lat: n ? mojones.reduce((s, m) => s + m.lat, 0) / n : null,
-      lng: n ? mojones.reduce((s, m) => s + m.lng, 0) / n : null,
+      lat: punto?.lat ?? null,
+      lng: punto?.lng ?? null,
     };
   });
 }

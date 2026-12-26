@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('Política de Privacidad') };
 }
 
-const ACTUALIZADO = '18 de noviembre de 2026';
+const ACTUALIZADO = '26 de diciembre de 2026';
 
 /** Cómo se dibuja un enlace adentro de una oración, en esta página. */
 const ENLACE = 'text-moss-700 underline';
@@ -89,6 +89,20 @@ export default async function PrivacidadPage() {
               <li>
                 {tr(
                   '*Tus proyectos:* las coordenadas de los mojones que marcás y todo lo que dibujás encima (zonas, sectores, caminos, pines, capas), junto con los resultados de los análisis que corrés sobre ese predio. Son tuyos: los guardamos para que puedas volver a abrirlos.',
+                  undefined,
+                  negrita,
+                )}
+              </li>
+              <li>
+                {tr(
+                  '*Bitácora de campo:* la fecha, el lugar, la nota, las mediciones y las fotos que cargás de cada visita.',
+                  undefined,
+                  negrita,
+                )}
+              </li>
+              <li>
+                {tr(
+                  '*Avisos de lluvia por correo:* si los prendés, el punto del predio y desde cuántos milímetros avisarte, que se borran cuando los apagás; y qué avisos ya te mandamos.',
                   undefined,
                   negrita,
                 )}
@@ -165,7 +179,10 @@ export default async function PrivacidadPage() {
           <section className="space-y-3">
             <h2 className="font-display text-xl text-ink-950">{t('5. Con quién los compartimos')}</h2>
             <p className="text-sm leading-relaxed text-ink-700">
-              {t('Con nadie, salvo los proveedores necesarios para que el Servicio funcione: Supabase (base de datos y autenticación), Vercel (alojamiento) y las plataformas de pago mencionadas. Cada uno trata los datos por nuestra cuenta y bajo sus propias obligaciones de seguridad. También podríamos compartirlos si nos lo exige una autoridad competente.')}
+              {t('Con nadie, salvo los proveedores necesarios para que el Servicio funcione: Supabase (base de datos y autenticación), Vercel (alojamiento), Resend (envío de correos), Anthropic (el asistente) y las plataformas de pago mencionadas. Cada uno trata los datos por nuestra cuenta y bajo sus propias obligaciones de seguridad. También podríamos compartirlos si nos lo exige una autoridad competente.')}
+            </p>
+            <p className="text-sm leading-relaxed text-ink-700">
+              {t('Cuando le preguntás algo al asistente, a Anthropic le llegan tu pregunta, el nombre del proyecto, los resultados de los análisis y lo que anotaste en la bitácora. No le mandamos tu nombre, tu correo, las coordenadas del predio ni las fotos.')}
             </p>
           </section>
 

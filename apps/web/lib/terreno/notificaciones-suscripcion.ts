@@ -34,7 +34,7 @@ function fechaLabel(iso: string | null | undefined): string {
 }
 
 /** Busca correo y nombre del usuario. null si no se puede notificar. */
-async function destinatario(userId: string): Promise<{ email: string; name: string } | null> {
+export async function destinatario(userId: string): Promise<{ email: string; name: string } | null> {
   const admin = createSupabaseAdminClient();
   const { data: authUser } = await admin.auth.admin.getUserById(userId);
   const email = authUser?.user?.email ?? null;

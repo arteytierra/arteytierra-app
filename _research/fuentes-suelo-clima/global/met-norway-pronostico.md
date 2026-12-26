@@ -57,14 +57,14 @@ De https://api.met.no/doc/TermsOfService, revisión del 05/11/2026, leído el
 
 | Regla del TOS | Dónde se cumple |
 |---|---|
-| **Identificarse** con un `User-Agent` propio con dominio o contacto. Sin él, 403 | `app/api/pronostico/route.ts`: `acequia/1.0 (+https://acequia.app)`. El dominio, no un correo: un correo personal no se le manda a un servicio ajeno |
-| **Máximo 4 decimales** en lat/lon; 5 o más dan 403 | La ruta redondea a 2 decimales (~1 km), que además es la clave de caché |
+| **Identificarse** con un `User-Agent` propio con dominio o contacto. Sin él, 403 | `lib/pronosticoServidor.ts`, el único lugar que le pega: `acequia/1.0 (+https://acequia.app)`. El dominio, no un correo: un correo personal no se le manda a un servicio ajeno |
+| **Máximo 4 decimales** en lat/lon; 5 o más dan 403 | Se redondea a 2 decimales (~1 km), que además es la clave de caché |
 | **No repetir un pedido idéntico** antes de 3 horas fuera de la región nórdica (la documentación del producto manda sobre el `Expires`, que vino en ~32 minutos) | TTL de caché de 3 horas, en la caché del navegador y en la de la base |
 | **No pegarle desde el navegador**: proxy propio («backend for frontend») | Es el patrón de todo `app/api/` de acequia; el componente le pega a la ruta, no a MET |
 | **gzip y HTTPS** | `fetch` de Node manda `accept-encoding` solo; HTTPS en la URL |
-| **No programar pedidos en la hora en punto** | No hay cron: el pedido sale cuando alguien abre la pantalla |
-| **Menos de 20 pedidos por segundo** en toda la aplicación | Con un pedido cada 3 horas por predio no se llega ni de lejos |
-| **203 en vez de 200** = versión deprecada, hay que registrarlo | La ruta lo loguea y sigue sirviendo el dato |
+| **No programar pedidos en la hora en punto** | Sale cuando alguien abre la pantalla y, desde el 26/12/2026, una vez por día para los predios con los avisos por correo prendidos. Esa tarea está puesta a las 10:37 UTC; en el plan Hobby Vercel la corre en algún momento de esa hora |
+| **Menos de 20 pedidos por segundo** en toda la aplicación | La tarea diaria pregunta por 4 predios a la vez y hasta 200 por corrida, y deja de preguntar si un grupo entero falla |
+| **203 en vez de 200** = versión deprecada, hay que registrarlo | Se loguea y se sigue sirviendo el dato |
 | **No llamarse Yr ni parecer de Yr/NRK/MET** | Nada de la marca de ellos entra en la app |
 
 Y una que no es técnica:

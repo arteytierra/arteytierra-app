@@ -66,6 +66,7 @@
  * `tests/unit/estetica/textos.test.ts`, igual que `/prediagnostico`, el
  * asistente del agua y la bitácora: deuda anotada.
  */
+import type { ClaseDeLluvia } from '@arteytierra/config/avisos-lluvia';
 import type { Aviso } from './aviso';
 import type { Extremos, TormentaDiseno } from './climaExtremos';
 import type { CategoriaBitacora } from './bitacora';
@@ -175,11 +176,7 @@ export interface Pronostico {
  */
 export type ClimatologiaDelPunto = Pick<Extremos, 'heladas' | 'tormenta'>;
 
-export type ClaseAviso =
-  | 'lluvia'
-  | 'lluvia_fuerte'
-  | 'lluvia_extrema'
-  | 'helada';
+export type ClaseAviso = ClaseDeLluvia | 'helada';
 
 export interface AvisoDePronostico {
   clase:      ClaseAviso;
@@ -192,6 +189,8 @@ export interface AvisoDePronostico {
   /** Con qué categoría se anota en la bitácora lo que se vea. */
   categoria:  CategoriaBitacora;
 }
+
+export type AvisoDeLluvia = AvisoDePronostico & { clase: ClaseDeLluvia };
 
 /**
  * Las oraciones, una por línea y declaradas en una tabla con nombre.
@@ -212,7 +211,7 @@ export const PLANTILLAS_PRONOSTICO = {
 
 export const PLANTILLAS_MIRAR = {
   lluvia:
-    'Es el día de ir a ver la obra trabajando: por dónde entra el agua, si el vertedero descarga, hasta dónde sube la represa. Si hay movimiento de tierra abierto, conviene taparlo antes.',
+    'Es el día de ir a ver la obra trabajando: por dónde entra el agua, si el vertedero descarga, hasta dónde sube la represa. Miralo desde un lugar alto: no cruces agua que corre ni te pares aguas abajo de un muro. Si hay movimiento de tierra abierto, conviene taparlo antes.',
   helada:
     'Mirá la plantación nueva y dónde se queda el aire frío. Lo que veas, anotalo.',
 } as const;
@@ -232,7 +231,7 @@ export function desfasePorLongitud(lonDeg: number): number {
 }
 
 /** `YYYY-MM-DD` del día local que contiene ese instante UTC. */
-function diaLocal(iso: string, desfaseH: number): string {
+export function diaLocal(iso: string, desfaseH: number): string {
   const t = new Date(iso).getTime() + desfaseH * 3_600_000;
   return new Date(t).toISOString().slice(0, 10);
 }
@@ -394,6 +393,41 @@ export function periodoDeRetorno(
 
 // ─── La decisión ──────────────────────────────────────────────────────────────
 
+/** Con un hueco, o con pasos muy largos, lo que falta del día puede ser justo lo grande. */
+const diaCompleto = (d: DiaPronosticado): boolean =>
+  !d.incompleto && d.paso_max_h <= PASO_MAXIMO_AVISO_H;
+
+/**
+ * El aviso de lluvia de un día, o `null` si esa lluvia no es grande **acá**.
+ *
+ * Está aparte de `evaluarPronostico` porque la tarea que manda los correos sólo
+ * tiene la curva de lluvia del punto, no la climatología entera. Es la misma
+ * decisión en los dos lados: si hubiera dos, el correo y la pantalla podrían
+ * decir cosas distintas de la misma tormenta.
+ */
+export function avisoDeLluvia(
+  d: DiaPronosticado, tormenta: Pick<TormentaDiseno, 'recurrencias'>,
+): AvisoDeLluvia | null {
+  if (!diaCompleto(d) || d.lluvia_mm <= 0) return null;
+  const T = periodoDeRetorno(d.lluvia_mm, tormenta);
+  if (T === null || T < RETORNO_MINIMO_ANIOS) return null;
+
+  const extrema = T >= RETORNO_TOPE_ANIOS;
+  const clase = extrema
+    ? 'lluvia_extrema'
+    : T >= RETORNO_FUERTE_ANIOS ? 'lluvia_fuerte' : 'lluvia';
+  return {
+    clase,
+    fecha: d.fecha,
+    aviso: {
+      clave: PLANTILLAS_PRONOSTICO[clase],
+      datos: extrema ? { mm: d.lluvia_mm } : { mm: d.lluvia_mm, retorno: Math.round(T) },
+    },
+    mirar:     { clave: PLANTILLAS_MIRAR.lluvia },
+    categoria: 'obra',
+  };
+}
+
 /**
  * Qué amerita ir a ver, de todo lo que viene.
  *
@@ -415,29 +449,10 @@ export function evaluarPronostico(
   const umbralHelada = extremos?.heladas.umbral_c ?? UMBRAL_HELADA_C;
 
   for (const d of dias) {
-    if (d.incompleto || d.paso_max_h > PASO_MAXIMO_AVISO_H) continue;
+    if (!diaCompleto(d)) continue;
 
-    if (extremos && d.lluvia_mm > 0) {
-      const T = periodoDeRetorno(d.lluvia_mm, extremos.tormenta);
-      if (T !== null && T >= RETORNO_MINIMO_ANIOS) {
-        const extrema = T >= RETORNO_TOPE_ANIOS;
-        const clase: ClaseAviso = extrema
-          ? 'lluvia_extrema'
-          : T >= RETORNO_FUERTE_ANIOS ? 'lluvia_fuerte' : 'lluvia';
-        avisos.push({
-          clase,
-          fecha: d.fecha,
-          aviso: {
-            clave: PLANTILLAS_PRONOSTICO[clase],
-            datos: extrema
-            ? { mm: d.lluvia_mm }
-            : { mm: d.lluvia_mm, retorno: Math.round(T) },
-          },
-          mirar:     { clave: PLANTILLAS_MIRAR.lluvia },
-          categoria: 'obra',
-        });
-      }
-    }
+    const lluvia = extremos && avisoDeLluvia(d, extremos.tormenta);
+    if (lluvia) avisos.push(lluvia);
 
     if (d.tmin_c !== null && d.tmin_c <= umbralHelada) {
       avisos.push({

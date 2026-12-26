@@ -50,7 +50,14 @@ function fechaLegible(iso: string): string {
   return `${d}/${m}/${a}`;
 }
 
-export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos: ProyectoDeBitacora[] }) {
+export function BitacoraCampo({
+  userId, proyectos, correoAvisos,
+}: {
+  userId: string;
+  proyectos: ProyectoDeBitacora[];
+  /** A dónde llegan los avisos de lluvia. `null` si la función está apagada. */
+  correoAvisos: string | null;
+}) {
   const [proyectoId, setProyectoId] = useState(proyectos[0]?.id ?? '');
   /** `null` mientras no se leyeron. Una lista vacía dice otra cosa: que no hay. */
   const [entradas, setEntradas] = useState<EntradaBitacora[] | null>(null);
@@ -279,6 +286,7 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
           lat={proyecto.lat}
           lng={proyecto.lng}
           onAnotar={anotar}
+          avisosDe={correoAvisos ? { proyectoId: proyecto.id, correo: correoAvisos } : null}
         />
       )}
 

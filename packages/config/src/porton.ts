@@ -47,7 +47,7 @@ export const PARAM_LLAVE = 'llave';
 export const PORTON_MAX_AGE = 365 * 24 * 60 * 60;
 
 /** Limpia un valor de entorno (BOM y comillas, como en `lib/db/cache.ts`). */
-function limpio(valor: string | undefined | null): string {
+export function limpio(valor: string | undefined | null): string {
   return (valor ?? '').replace(/[\uFEFF\u200B]/g, '').replace(/^["']|["']$/g, '').trim();
 }
 
@@ -79,7 +79,7 @@ export function llaveInsuficiente(llave: string | undefined | null): boolean {
  * recorre el largo de los dos y la salida es un acumulador, no un `return`
  * temprano.
  */
-function igualesEnTiempoConstante(a: string, b: string): boolean {
+export function igualesEnTiempoConstante(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let acumulado = 0;
   for (let i = 0; i < a.length; i++) {

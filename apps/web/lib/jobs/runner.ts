@@ -14,7 +14,8 @@ export type JobName =
   | 'process-scheduled-deletions'
   | 'process-webhook-deliveries'
   | 'weekly-db-snapshot'
-  | 'acequia-aviso-cobro';
+  | 'acequia-aviso-cobro'
+  | 'acequia-avisos-lluvia';
 
 export type JobHandler = (admin: ReturnType<typeof createSupabaseAdminClient>) => Promise<Record<string, unknown>>;
 
