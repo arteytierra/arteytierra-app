@@ -9,6 +9,9 @@ import { type Camino } from '@/lib/caminos';
 import { type DatosArcoSolar } from '@/lib/arco_solar';
 import { gradienteCss, PALETAS_ELEV, PALETAS_PEND, type DatosShader, type Paleta, type PaletaElev, type PaletaPend } from '@/lib/shaders';
 
+import type { BitacoraEnMapa } from '@/hooks/useBitacoraEnMapa';
+import { CATEGORIAS_BITACORA } from '@/lib/bitacora';
+import { categoriasAnotadas, claveDeCategoria, ICONOS_BITACORA } from '@/lib/bitacoraEnMapa';
 import type { DEMImportado } from '@/lib/demImport';
 import { fmtPaso } from '@/lib/contextoRelieve';
 import { CLASES_EROSION, type DatosErosion } from '@/lib/erosion';
@@ -184,6 +187,7 @@ interface PanelCapasProps {
   paletaShader:        { elev: PaletaElev; pend: PaletaPend };
   onPaletaShader:      (v: { elev: PaletaElev; pend: PaletaPend }) => void;
   onResetTerrariumRango: () => void;
+  bitacora:            BitacoraEnMapa;
 }
 
 export function PanelCapas({
@@ -209,13 +213,14 @@ export function PanelCapas({
   opacidadShader, onOpacidadShader,
   paletaShader, onPaletaShader,
   onResetTerrariumRango,
+  bitacora,
 }: PanelCapasProps) {
   const t  = useTextos();
   const tr = useTextosRicos();
   // El énfasis de este panel ya venía en `<strong>`; se lo pasa explícito para
   // no cambiar el marcado al traducir.
   const fuerte = (x: string) => <strong>{x}</strong>;
-  const [exp, setExp] = useState({ topo: true, terreno: false, zonas: true, sectores: true, caminos: true, pines: true, hidrico: true, erosion: true, swales: true, cortinas: true, cortafuegos: true, silvopastura: true, sugerencias: true, analisis: true, aguadas: true, dibujos: true, arcSolar: true });
+  const [exp, setExp] = useState({ topo: true, terreno: false, zonas: true, sectores: true, caminos: true, pines: true, hidrico: true, erosion: true, swales: true, cortinas: true, cortafuegos: true, silvopastura: true, sugerencias: true, analisis: true, aguadas: true, dibujos: true, arcSolar: true, bitacora: true });
   const tog = (k: keyof typeof exp) => setExp(p => ({ ...p, [k]: !p[k] }));
 
   // ¿Hay sugerencias volcadas por el Análisis del predio? (para ofrecer ocultarlas en bloque)
@@ -810,6 +815,47 @@ export function PanelCapas({
           </div>
         </CapaGrupo>
         </div>{/* /terreno */}
+
+        {/* ── Bitácora de campo ── */}
+        <div {...makeDrag('bitacora')}>
+        {(bitacora.entradas.length > 0 || bitacora.fallo) && (
+          <CapaGrupo
+            label={t('Bitácora de campo')} count={bitacora.entradas.length}
+            visible={capas.bitacora}
+            onToggleVisible={() => onCapas({ ...capas, bitacora: !capas.bitacora })}
+            expanded={exp.bitacora} onExpand={() => tog('bitacora')}
+          >
+            {categoriasAnotadas(bitacora.entradas).map(cat => {
+              const key = claveDeCategoria(cat);
+              return (
+                <CapaItem key={key}
+                  visible={capas.bitacora && !subCapasOcultas.has(key)}
+                  onToggle={() => onToggleSubCapa(key)}
+                  label={t(CATEGORIAS_BITACORA[cat].etiqueta)}
+                  swatch={<span className="text-sm leading-none">{ICONOS_BITACORA[cat]}</span>}
+                />
+              );
+            })}
+            <p className="pl-6 pr-3 pb-2 pt-1 text-[9px] text-ink-700/45 leading-relaxed">
+              {bitacora.fallo ? (
+                <>
+                  {t('No se pudo leer lo que anotaste en este predio.')}{' '}
+                  <button onClick={bitacora.releer} disabled={bitacora.leyendo} className="text-moss-700 underline">
+                    {bitacora.leyendo ? t('Leyendo…') : t('Probar de nuevo')}
+                  </button>
+                </>
+              ) : (
+                <>
+                  {t('Es para mirar: no sale en el plano que se exporta.')}{' '}
+                  <a href="/bitacora" target="_blank" rel="noopener" className="text-moss-700 underline">
+                    {t('Anotar o borrar')}
+                  </a>
+                </>
+              )}
+            </p>
+          </CapaGrupo>
+        )}
+        </div>{/* /bitácora */}
 
         {/* ── Tus capas: carpetas de la Escala con TODO lo archivado ──
             Cada herramienta deja su salida en la carpeta que le toca (auto-archivado

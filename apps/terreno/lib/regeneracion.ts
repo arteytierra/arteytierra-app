@@ -63,10 +63,9 @@
  */
 
 import { UNION_Y, type Aviso } from './aviso';
-import type { EntradaBitacora } from './bitacora';
+import { agruparPorLugar, type EntradaBitacora } from './bitacora';
 import { CLASES_ARIDEZ } from './clima';
 import { COBERTURAS, escurrimientoSCS, type GrupoHidro } from './cuenca';
-import { distanciaMetros } from './dibujos';
 import type { MedicionAgua } from './satelite';
 import { ANIOS_MINIMOS, type Tendencia } from './tendencia';
 
@@ -180,19 +179,8 @@ function compararLugar(grupo: readonly [MedicionDeSuelo, ...MedicionDeSuelo[]]):
 }
 
 /** Las mediciones agrupadas por lugar, del que se midió último al que hace más. */
-export function lugaresMedidos(mediciones: readonly MedicionDeSuelo[]): LugarMedido[] {
-  let quedan = [...mediciones].sort((a, b) => b.fecha.localeCompare(a.fecha));
-  const lugares: LugarMedido[] = [];
-  while (quedan.length > 0) {
-    const [ultima, ...resto] = quedan as [MedicionDeSuelo, ...MedicionDeSuelo[]];
-    const mismos = resto.filter(
-      (m) => distanciaMetros(ultima.lat, ultima.lng, m.lat, m.lng) <= RADIO_MISMO_LUGAR_M,
-    );
-    lugares.push(compararLugar([ultima, ...mismos]));
-    quedan = resto.filter((m) => !mismos.includes(m));
-  }
-  return lugares;
-}
+export const lugaresMedidos = (mediciones: readonly MedicionDeSuelo[]): LugarMedido[] =>
+  agruparPorLugar(mediciones, RADIO_MISMO_LUGAR_M).map(compararLugar);
 
 /**
  * De los lugares medidos, cuál se cuenta.

@@ -25,6 +25,7 @@ import { TIPOS_SECTOR } from '@/lib/sectores';
 import type { Sector } from '@/lib/sectores';
 import type { PotrerosLayout } from '@/lib/potreros';
 import type { Pin } from '@/lib/pines';
+import type { EntradaBitacora } from '@/lib/bitacora';
 import type { Camino } from '@/lib/caminos';
 import type { DatosShader, PaletaElev, PaletaPend } from '@/lib/shaders';
 import type { ResultadoSombras } from '@/lib/sombras';
@@ -62,6 +63,7 @@ import {
 import { CadInteractivo } from './mapa/cad';
 import { DibujosLayer, DibujoPreview } from './mapa/dibujosLayer';
 import { AguadasLayer } from './mapa/aguadasLayer';
+import { BitacoraLayer } from './mapa/bitacoraLayer';
 import type { PuntoSnap, SnapSegmento, TipoActivo } from './mapa/cad';
 export type { PuntoSnap, SnapSegmento, TipoActivo } from './mapa/cad';
 
@@ -92,6 +94,7 @@ export interface CapasVisibles {
   cotas:          boolean;
   cotasAuto:      boolean;
   medidas:        boolean;
+  bitacora:       boolean;
 }
 
 export interface OverlayImagen {
@@ -230,6 +233,9 @@ interface Props {
   masterPlanCaminos?: Array<{ vertices: Array<{ lat: number; lng: number }> }>;
   // ── Perfil de elevación: punto sincronizado con el cursor del panel de perfil ──
   perfilPunto?:       { lat: number; lng: number } | null;
+  // ── Bitácora de campo: lo anotado, para mirar ──
+  bitacora?:            EntradaBitacora[];
+  bitacoraInteractiva?: boolean;
 }
 
 // Vista de arranque: mundo centrado en el Atlántico (Américas ↔ África/Europa).
@@ -238,7 +244,7 @@ interface Props {
 const CENTRO_INICIAL: LatLngExpression = [15, -30];
 const ZOOM_INICIAL = 3;
 
-const CAPAS_DEFAULT: CapasVisibles = { terreno: true, zonas: true, sectores: true, pines: true, caminos: true, shaderElev: false, shaderPend: false, terrariumElev: false, escorrentias: false, erosion: false, swales: true, cortinas: true, cortafuegos: true, silvopastura: true, sugerencias: false, analisisPredio: true, aguadas: true, dibujos: true, arcSolar: false, linderoLabels: false, curvasNivel: false, cotas: true, cotasAuto: false, medidas: true };
+const CAPAS_DEFAULT: CapasVisibles = { terreno: true, zonas: true, sectores: true, pines: true, caminos: true, shaderElev: false, shaderPend: false, terrariumElev: false, escorrentias: false, erosion: false, swales: true, cortinas: true, cortafuegos: true, silvopastura: true, sugerencias: false, analisisPredio: true, aguadas: true, dibujos: true, arcSolar: false, linderoLabels: false, curvasNivel: false, cotas: true, cotasAuto: false, medidas: true, bitacora: true };
 
 function MapLeaflet({
   mojones, seleccionado, onClickMapa, onSeleccionar,
@@ -318,6 +324,8 @@ function MapLeaflet({
   marcadorBusqueda = null,
   zona0 = null,
   acceso = null,
+  bitacora = [],
+  bitacoraInteractiva = true,
 }: Props) {
   const positions: LatLngExpression[] = mojones.map(m => [m.lat, m.lng]);
   // Zoom local (solo para dimensionar los emojis de elementos a escala). El paneo
@@ -855,6 +863,8 @@ function MapLeaflet({
 
         {/* ── Aguadas layer → components/mapa/aguadasLayer.tsx (Fase 1) ── */}
         <AguadasLayer capas={capas} aguadasLayer={aguadasLayer} />
+
+        <BitacoraLayer entradas={bitacora} interactivo={bitacoraInteractiva} />
 
         {/* ── Arco solar ── */}
         {capas.arcSolar && datosArcoSolar && <ArcoSolarLayer datos={datosArcoSolar} />}

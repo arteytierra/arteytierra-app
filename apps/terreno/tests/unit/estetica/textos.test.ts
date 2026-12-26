@@ -99,6 +99,7 @@ const TRADUCIDOS = [
   'components/mapa/controles.tsx',
   // 2c · el panel de capas
   'components/mapa/PanelCapas.tsx',
+  'components/mapa/bitacoraLayer.tsx',
   // 2d · el escalón 1 de la Escala: el clima del terreno.
   'components/ClimaPanel.tsx',
   'components/Cautela.tsx',
@@ -267,6 +268,12 @@ const BLOQUES_INDIRECTOS: Array<{
    * forma, y una regla así se tragaría rótulos de verdad sin que nada avise.
    */
   salvo?: readonly string[];
+  /**
+   * Toda la tabla es texto de pantalla, aunque parezca una lista de
+   * identificadores. «ene» y «feb» no tienen mayúscula, acento ni espacio, así
+   * que para `esProsa` son claves internas y nadie pediría traducirlas.
+   */
+  todo?: true;
 }> = [
   { rel: 'lib/suscripcionEstado.ts',     nombre: 'rotuloEstado' },
   { rel: 'lib/mapa/modoMapa.ts',         nombre: 'NOMBRE_HERRAMIENTA' },
@@ -281,6 +288,9 @@ const BLOQUES_INDIRECTOS: Array<{
   // una palabra de la 2d-4 —las cuatro son de una palabra—.
   { rel: 'components/mapa/riel.tsx',     nombre: 'SUBS_REPRESA' },
   { rel: 'components/DibujoToolbar.tsx', nombre: 'HERRAMIENTAS' },
+  // La bitácora de campo, que se carga en `/bitacora` y se mira en el mapa.
+  { rel: 'lib/bitacora.ts',              nombre: 'CATEGORIAS_BITACORA' },
+  { rel: 'lib/fechaCorta.ts',            nombre: 'MESES_ABR', todo: true },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_ELEV' },
   // ── 2d-37 · el modelo declarado ────────────────────────────────────────────
   //
@@ -758,6 +768,9 @@ function palabrasTraducibles(texto: string): number {
 const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // El texto alternativo de una foto de la bitácora: las tres palabras se
+  // escriben igual en los dos idiomas.
+  'Foto de campo',
   // 2d-38d · el título de la tercera entrega de papel. «Master plan» ya es un
   // préstamo del inglés en los dos idiomas y «por etapas» se escribe igual.
   'Master plan por etapas',
@@ -1531,7 +1544,7 @@ const clavesEnPantalla = new Set<string>();
 for (const rel of TRADUCIDOS) for (const k of clavesDe(leer(rel))) clavesEnPantalla.add(k);
 
 const clavesIndirectas = new Set<string>();
-for (const { rel, nombre, salvo } of BLOQUES_INDIRECTOS) {
+for (const { rel, nombre, salvo, todo } of BLOQUES_INDIRECTOS) {
   // Sin comentarios: un literal escrito en un comentario no es un rótulo de
   // pantalla y no tiene por qué estar traducido. Lo acusó el arreglo de
   // `bloque()`, que al arrancar en la declaración llegó hasta un comentario
@@ -1547,7 +1560,7 @@ for (const { rel, nombre, salvo } of BLOQUES_INDIRECTOS) {
   // del catálogo y mandar bytes de más a toda pantalla traducida.
   const crudo = bloque(sinComentarios(leer(rel)), nombre);
   for (const v of literalesDe(salvo ? sinCampos(crudo, salvo) : crudo)) {
-    if (esProsa(v) && !SIN_TRADUCIR_A_PROPOSITO.has(v)) clavesIndirectas.add(v);
+    if ((todo || esProsa(v)) && !SIN_TRADUCIR_A_PROPOSITO.has(v)) clavesIndirectas.add(v);
   }
 }
 
@@ -1566,10 +1579,10 @@ describe('los textos traducidos', () => {
   });
 
   it('LOS BLOQUES INDIRECTOS EXISTEN Y TIENEN TEXTO', () => {
-    for (const { rel, nombre } of BLOQUES_INDIRECTOS) {
+    for (const { rel, nombre, todo } of BLOQUES_INDIRECTOS) {
       const b = bloque(leer(rel), nombre);
       expect(b.length, `${rel} → ${nombre}`).toBeGreaterThan(0);
-      expect(literalesDe(b).filter(esProsa).length, `${rel} → ${nombre}`).toBeGreaterThan(0);
+      expect(literalesDe(b).filter((v) => todo || esProsa(v)).length, `${rel} → ${nombre}`).toBeGreaterThan(0);
     }
   });
 

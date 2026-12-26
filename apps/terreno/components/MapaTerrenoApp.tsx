@@ -55,6 +55,7 @@ import { getSupabaseBrowserClient } from '@/lib/db/browser';
 import { guardarInformeBorrador } from '@/lib/informe';
 import { useAutosave } from '@/hooks/useAutosave';
 import { useCapas } from '@/hooks/useCapas';
+import { useBitacoraEnMapa } from '@/hooks/useBitacoraEnMapa';
 import { useSombras } from '@/hooks/useSombras';
 import { usePerfilElevacion } from '@/hooks/usePerfilElevacion';
 import { useCuenca } from '@/hooks/useCuenca';
@@ -884,6 +885,8 @@ export function MapaTerrenoApp({
   const dibujosFiltrados  = useMemo(() => capas.dibujos
     ? dibujos.filter(d => !ocultosIds.has(d.id) && !capasOcultas.has(capaDeElemento(d.capaId, capasUsuario)))
     : [], [capas.dibujos, dibujos, ocultosIds, capasOcultas, capasUsuario]);
+  // Lo anotado en `/bitacora`. No sale en el plano que se exporta: es del que diseña.
+  const bitacoraCampo = useBitacoraEnMapa(proyectoActual?.id, capas.bitacora && !capturaActiva, subCapasOcultas);
 
   // ─── Escorrentías y sugerencias (cómputo derivado de shader) ─────────────
   const datosEscorrentia = useMemo<DatosEscorrentia | null>(
@@ -4001,6 +4004,8 @@ export function MapaTerrenoApp({
           marcadorBusqueda={marcadorBusqueda}
           zona0={zona0}
           acceso={acceso}
+          bitacora={bitacoraCampo.visibles}
+          bitacoraInteractiva={!modoClick && !dibujando}
         />
 
         {/* Crédito de la fuente de relieve (atribución dinámica DEM) */}
@@ -4083,6 +4088,7 @@ export function MapaTerrenoApp({
             hayConectoresMP={mpCaminos.length > 0}
             subCapasOcultas={subCapasOcultas}
             onToggleSubCapa={toggleSubCapa}
+            bitacora={bitacoraCampo}
             datosErosion={datosErosion}
             saludErosion={saludErosion} perdidaErosion={perdidaErosion}
             haySwales={!!swales}

@@ -5,7 +5,7 @@ import type { TipoElementoCapa } from '@/lib/capasUsuario';
 
 const ORDEN_GRUPOS_INICIAL = [
   'topo', 'plano', 'hidrico', 'erosion', 'swales', 'cortinas', 'cortafuegos', 'silvopastura', 'sugerencias', 'analisis', 'terreno',
-  'zonas', 'sectores', 'caminos', 'pines', 'dibujos', 'aguadas', 'arcSolar',
+  'zonas', 'sectores', 'caminos', 'pines', 'bitacora', 'dibujos', 'aguadas', 'arcSolar',
 ];
 
 /**

@@ -10,10 +10,9 @@
  * de meses duplicada es la forma más prolija de que «mié» quede bien en una
  * pantalla y mal en la de al lado.
  *
- * Todavía están en castellano y sin pasar por el catálogo. Cuando esta parte de
- * la app se traduzca, los nombres salen del traductor y estas tablas se van;
- * mientras tanto el nombre del mes es texto de pantalla y está anotado como
- * deuda en los componentes que lo imprimen.
+ * Los meses están en el catálogo y se traducen pasándole el traductor a
+ * `fechaCorta`. Sin él la fecha sale en castellano, que es lo que hacen las
+ * pantallas que todavía no están traducidas.
  */
 
 export const DIAS_SEMANA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'] as const;
@@ -44,9 +43,9 @@ export function diaCorto(iso: string): string {
  * Lleva el año y no el día de la semana: en una medición de hace ocho meses
  * saber que fue un martes no le sirve a nadie, y saber de qué año sí.
  */
-export function fechaCorta(iso: string): string {
+export function fechaCorta(iso: string, t: (es: string) => string = (es) => es): string {
   const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return iso;
   const mes = MESES_ABR[d.getUTCMonth()] ?? '';
-  return `${d.getUTCDate()} ${mes} ${d.getUTCFullYear()}`;
+  return `${d.getUTCDate()} ${t(mes)} ${d.getUTCFullYear()}`;
 }

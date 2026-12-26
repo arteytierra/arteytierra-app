@@ -7,6 +7,7 @@ const CAPAS_INICIAL: CapasVisibles = {
   terreno: true, zonas: true, sectores: true, pines: true, caminos: true,
   shaderElev: false, shaderPend: false, terrariumElev: false, escorrentias: false, erosion: false, swales: true, cortinas: true, cortafuegos: true, silvopastura: true, sugerencias: false, analisisPredio: true, aguadas: true, dibujos: true, arcSolar: false,
   linderoLabels: false, curvasNivel: false, cotas: true, cotasAuto: false, medidas: true,
+  bitacora: true,
 };
 
 /**

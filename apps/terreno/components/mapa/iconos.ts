@@ -69,6 +69,34 @@ export function crearIconoPin(pin: Pin): L.DivIcon {
   return icon;
 }
 
+const _cBitacora = new Map<string, L.DivIcon>();
+/**
+ * Lo anotado en el campo: una nota clara con la punta de abajo a la izquierda en el
+ * lugar exacto. Un pin del diseño se para justo encima del punto; si ésta hiciera lo
+ * mismo, un pin puesto en la misma obra la taparía entera.
+ */
+export function crearIconoBitacora(simbolo: string, cuantas: number): L.DivIcon {
+  const key = `${simbolo}-${cuantas}`;
+  if (_cBitacora.has(key)) return _cBitacora.get(key)!;
+  const cuenta = cuantas > 1
+    ? `<div style="position:absolute;top:-7px;right:-7px;min-width:16px;height:16px;padding:0 4px;
+        box-sizing:border-box;border-radius:8px;background:#5D3A21;color:#fff;
+        font:700 10px/16px system-ui,sans-serif;text-align:center;">${cuantas}</div>`
+    : '';
+  const icon = L.divIcon({
+    html: `<div style="position:relative;width:28px;height:28px;box-sizing:border-box;
+      border-radius:9px 9px 9px 1px;background:#FBF8F3;border:2px solid #5D3A21;
+      box-shadow:0 2px 6px rgba(0,0,0,0.4);display:flex;align-items:center;
+      justify-content:center;font-size:14px;">${simbolo}${cuenta}</div>`,
+    className: '',
+    iconSize: [28, 28],
+    iconAnchor: [0, 28],
+    popupAnchor: [14, -26],
+  });
+  _cBitacora.set(key, icon);
+  return icon;
+}
+
 const _cElem = new Map<string, L.DivIcon>();
 /** Emoji centrado (sin chapita) para los elementos, dimensionado en px. */
 export function crearIconoElemento(simbolo: string, sizePx = 16): L.DivIcon {

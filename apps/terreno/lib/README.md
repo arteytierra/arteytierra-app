@@ -124,6 +124,7 @@ indicador junta las tres cosas.
 |---|---|
 | `bitacora.ts` | El vocabulario y las reglas de una entrada de campo. **Lo medido en el campo no se mezcla con lo calculado**: no se restan, no se promedian y no se completan entre sí. |
 | `bitacoraCliente.ts`, `bitacoraServidor.ts` | El acceso a `terreno.bitacora` desde el navegador (con la sesión) y desde el servidor. |
+| `bitacoraEnMapa.ts` | Lo anotado, sobre el mapa: qué entradas comparten marcador y con qué dibujo. Es para mirar; se carga en `/bitacora`. |
 | `pronostico.ts` | Lo que viene, de MET Norway, comparado con la tormenta de 24 h del propio punto. |
 | `satelite.ts` | El espejo de agua por fecha (Sentinel-2, NDWI de McFeeters). Una fecha nublada se declara tapada y no cuenta como cero. |
 | `vegetacion.ts` | El vigor y la humedad de la vegetación por fecha (NDVI y NDMI). **Nunca un índice solo**: siempre contra los mismos meses de otros años y con la lluvia al lado, porque un índice mal calibrado sale igual de prolijo que uno bueno. |

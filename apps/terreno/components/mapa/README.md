@@ -36,6 +36,7 @@ compilación, no crea dependencia circular en runtime).
 | `cad.tsx` | **CAD interactivo**: clicks con snap/ortho + línea elástica + medidas en vivo. Componente puro (sin handlers de teclado). | `CadInteractivo` (+ tipos `PuntoSnap`, `SnapSegmento`, `TipoActivo`) |
 | `dibujosLayer.tsx` | Superficie de **dibujo libre**: dibujos guardados (línea/curva/polígono/círculo/cota/texto/flecha/punto) + 4 grupos de mangos (arrastre, redimensión círculo, vértices, insertar vértice "+"), y el **preview** del trazo en curso. | `DibujosLayer`, `DibujoPreview` |
 | `aguadasLayer.tsx` | Capa de **aguadas**: represas (marcador) + swales/keylines (polilíneas punteadas). Early-return si `!capas.aguadas`. | `AguadasLayer` |
+| `bitacoraLayer.tsx` | Lo anotado en la **bitácora de campo**, sólo para mirar: un marcador por lugar y un globo con las entradas. No se arrastra ni se edita, no roba el clic mientras se dibuja y no sale en el plano exportado. | `BitacoraLayer` |
 | `OverlaysCaptura.tsx` | Los **overlays del modo captura**: título, norte + barra de escala, leyenda editable, rótulo de plano y los botones. Se renderiza **después** de MapLeaflet (orden DOM > z-index) y adentro vive el `@media print` con los cuatro `id` que nombra. | `OverlaysCaptura`, tipos `Rotulo` y `LeyItem` |
 
 ## Convenciones al tocar esta carpeta

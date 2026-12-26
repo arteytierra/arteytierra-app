@@ -8343,4 +8343,54 @@ export const pt: Catalogo = {
   'AHN Países Bajos': 'AHN Países Bajos',
   'swissALTI3D': 'swissALTI3D',
 
+  // ─── La bitácora de campo sobre el mapa ───────────────────────────────────
+  'No se pudo leer lo que anotaste en este predio.':
+    'Não foi possível ler o que você anotou nesta propriedade.',
+  'Leyendo…': 'Lendo…',
+  'Probar de nuevo': 'Tentar de novo',
+  'Es para mirar: no sale en el plano que se exporta.':
+    'É só para ver: não sai na planta exportada.',
+  'Anotar o borrar': 'Anotar ou apagar',
+  'Medido en el campo: {valor} {unidad}': 'Medido em campo: {valor} {unidad}',
+  'Foto de campo': 'Foto de campo',
+  'No se pudieron traer todas las fotos.': 'Não foi possível trazer todas as fotos.',
+
+  // Las categorías, con el ejemplo que muestra el formulario.
+  'Obra de agua': 'Obra de água',
+  'Cómo respondió una zanja, un camellón, un canal o el vertedero de una represa.':
+    'Como respondeu uma vala, um camalhão, um canal ou o vertedouro de uma barragem.',
+  'Nivel de la represa, una vertiente que apareció, un bajo anegado, un pozo.':
+    'Nível da barragem, uma mina de água que apareceu, uma baixada alagada, um poço.',
+  'Erosión': 'Erosão',
+  'Una cárcava nueva, un socavón, una barranca que se corrió.':
+    'Uma voçoroca nova, um solapamento, um barranco que cedeu.',
+  'Una calicata, una capa dura, un piso de arado, dónde se encharca y no infiltra.':
+    'Uma trincheira, uma camada dura, um pé de arado, onde encharca e não infiltra.',
+  'Una plantación, el rebrote después del pastoreo, cobertura muerta, una especie que apareció.':
+    'Um plantio, a rebrota depois do pastejo, cobertura morta, uma espécie que apareceu.',
+  'Ganado': 'Gado',
+  'Dónde pastorearon, un abrevadero, un alambrado, el estado de un potrero.':
+    'Onde pastejaram, um bebedouro, uma cerca, o estado de um piquete.',
+  'Lo que pasó': 'O que aconteceu',
+  'La tormenta del sábado, una helada, granizo, una seca que se estira.':
+    'A tempestade de sábado, uma geada, granizo, uma seca que se prolonga.',
+  'Otro': 'Outro',
+  'Lo que no entra en ninguna de las anteriores.':
+    'O que não entra em nenhuma das anteriores.',
+
+  // Los meses abreviados de `lib/fechaCorta.ts`. En minúscula y aparte de los
+  // de los gráficos («Ene»), porque la clave es el rótulo tal cual se imprime.
+  'ene': 'jan',
+  'feb': 'fev',
+  'mar': 'mar',
+  'abr': 'abr',
+  'may': 'mai',
+  'jun': 'jun',
+  'jul': 'jul',
+  'ago': 'ago',
+  'sep': 'set',
+  'oct': 'out',
+  'nov': 'nov',
+  'dic': 'dez',
+
 };

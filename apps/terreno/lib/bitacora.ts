@@ -27,10 +27,13 @@
  *
  * ## El idioma
  *
- * Escrita en castellano y **no** declarada en el guardia de
- * `tests/unit/estetica/textos.test.ts`. Es deuda anotada, igual que
+ * `CATEGORIAS_BITACORA` está en el catálogo, porque la dibuja el mapa. El resto
+ * sigue en castellano y **no** está declarado en el guardia de
+ * `tests/unit/estetica/textos.test.ts`: es deuda anotada, igual que
  * `/prediagnostico` y el asistente del agua.
  */
+
+import { distanciaMetros } from './dibujos';
 
 /** Las categorías, con lo que cada una registra. Lista cerrada: la base la repite en un CHECK. */
 export const CATEGORIAS_BITACORA = {
@@ -134,6 +137,26 @@ export interface ProyectoDeBitacora {
   /** El promedio de los mojones. No es el centroide del poligono: ver `leerProyectosDeBitacora`. */
   lat: number | null;
   lng: number | null;
+}
+
+/**
+ * Lo anotado, agrupado por lugar: del que se anotó último al que hace más.
+ *
+ * Cada grupo empieza en su entrada más nueva y junta las que están a `radioM`
+ * metros de ella o menos.
+ */
+export function agruparPorLugar<T extends { lat: number; lng: number; fecha: string }>(
+  entradas: readonly T[], radioM: number,
+): Array<[T, ...T[]]> {
+  let quedan = [...entradas].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const lugares: Array<[T, ...T[]]> = [];
+  while (quedan.length > 0) {
+    const [ultima, ...resto] = quedan as [T, ...T[]];
+    const cerca = (e: T) => distanciaMetros(ultima.lat, ultima.lng, e.lat, e.lng) <= radioM;
+    lugares.push([ultima, ...resto.filter(cerca)]);
+    quedan = resto.filter((e) => !cerca(e));
+  }
+  return lugares;
 }
 
 export function esCategoria(v: unknown): v is CategoriaBitacora {
