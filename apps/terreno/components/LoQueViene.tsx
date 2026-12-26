@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { textoDeAviso } from '@/lib/aviso';
+import { paraLeer, textoDeAviso } from '@/lib/aviso';
 import { obtenerExtremos, type Extremos } from '@/lib/climaExtremos';
 import {
   evaluarPronostico, obtenerPronostico,
@@ -159,7 +159,7 @@ export function LoQueViene({
               className="border-water-200 bg-water-50/50 rounded-lg border p-4"
             >
               <p className="text-ink-950 text-sm font-semibold">
-                {diaCorto(a.fecha)} · {textoDeAviso(a.aviso)}
+                {diaCorto(a.fecha)} · {textoDeAviso(paraLeer(a.aviso))}
               </p>
               <p className="text-ink-700/80 mt-1 text-sm leading-relaxed">
                 {textoDeAviso(a.mirar)}

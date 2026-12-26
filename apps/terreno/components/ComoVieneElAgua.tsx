@@ -1,14 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { textoDeAviso } from '@/lib/aviso';
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { paraLeer, textoDeAviso } from '@/lib/aviso';
 import { fechaCorta } from '@/lib/fechaCorta';
 import {
-  evaluarEspejo, obtenerEspejo,
+  evaluarEspejo, rangoDeAnios,
   COBERTURA_MINIMA_PCT,
   type MedicionAgua, type SerieEspejo,
 } from '@/lib/satelite';
 import type { CategoriaBitacora } from '@/lib/bitacora';
+import type { Pedido } from '@/hooks/useSatelite';
 
 /**
  * Cómo viene el agua: el espejo del predio medido desde Sentinel-2.
@@ -49,50 +50,25 @@ import type { CategoriaBitacora } from '@/lib/bitacora';
  */
 
 export function ComoVieneElAgua({
-  proyectoId, onAnotar,
+  pedido, onAnotar,
 }: {
-  proyectoId: string;
+  pedido: Pedido<SerieEspejo>;
   /** Deja el formulario de abajo listo para anotar lo que se vaya a ver. */
   onAnotar?: (categoria: CategoriaBitacora) => void;
 }) {
-  const [serie, setSerie] = useState<SerieEspejo | null>(null);
-  /** Distinto de «todavía no llegó»: la ruta dijo que el satélite no está. */
-  const [noHay, setNoHay] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let vivo = true;
-    setSerie(null); setError(null); setNoHay(false);
-
-    void (async () => {
-      try {
-        const s = await obtenerEspejo(proyectoId);
-        if (!vivo) return;
-        if (s === null) { setNoHay(true); return; }
-        setSerie(s);
-      } catch (e) {
-        if (vivo) {
-          setError(e instanceof Error ? e.message : 'No se pudo medir el espejo de agua.');
-        }
-      }
-    })();
-
-    return () => { vivo = false; };
-  }, [proyectoId]);
-
   // Con la bandera apagada no se dibuja nada: no hay falla que contar.
-  if (noHay) return null;
+  if (pedido.estado === 'no_hay') return null;
 
-  if (error) {
+  if (pedido.estado === 'error') {
     return (
       <section className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
         <p className="eyebrow">Cómo viene el agua</p>
-        <p className="text-ink-700/75 mt-2 text-sm leading-relaxed">{error}</p>
+        <p className="text-ink-700/75 mt-2 text-sm leading-relaxed">{pedido.mensaje}</p>
       </section>
     );
   }
 
-  if (!serie) {
+  if (pedido.estado === 'cargando') {
     return (
       <section className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
         <p className="eyebrow">Cómo viene el agua</p>
@@ -103,8 +79,8 @@ export function ComoVieneElAgua({
     );
   }
 
+  const { serie } = pedido;
   const avisos = evaluarEspejo(serie.mediciones);
-  const anios = serie.anios.join(', ');
 
   return (
     <section className="border-water-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
@@ -119,7 +95,7 @@ export function ComoVieneElAgua({
             key={`${a.aviso.clave}-${i}`}
             className="border-water-200 bg-water-50/50 rounded-lg border p-4"
           >
-            <p className="text-ink-950 text-sm font-semibold">{textoDeAviso(a.aviso)}</p>
+            <p className="text-ink-950 text-sm font-semibold">{textoDeAviso(paraLeer(a.aviso))}</p>
             {a.mirar && (
               <>
                 <p className="text-ink-700/80 mt-1 text-sm leading-relaxed">
@@ -155,7 +131,7 @@ export function ComoVieneElAgua({
                 <td className="py-1.5">{fechaCorta(m.desde)}</td>
                 <td className="py-1.5 text-right tabular-nums">
                   {m.espejo_ha !== null
-                    ? `${m.espejo_ha} ha`
+                    ? `${formatearNumero(m.espejo_ha, undefined, { decimalesMax: 2 })} ha`
                     : m.motivo === 'nube' ? 'tapado' : 'muy chico'}
                 </td>
                 <td className="py-1.5 text-right tabular-nums">
@@ -176,8 +152,7 @@ export function ComoVieneElAgua({
       </p>
 
       <p className="text-ink-700/60 mt-3 text-xs leading-relaxed">
-        {serie.atribucion}
-        {anios && <> {anios}</>}
+        {serie.atribucion} {rangoDeAnios(serie.anios)}
         {' · '}
         {serie.fuente}
       </p>

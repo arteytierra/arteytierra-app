@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import {
   CATEGORIAS, CATEGORIAS_BITACORA, UNIDADES, UNIDADES_BITACORA, MAX_FOTOS, MAX_NOTA,
@@ -11,7 +11,9 @@ import {
 import {
   borrarEntrada, crearEntrada, faltaLaTabla, listarBitacora, subirFoto, urlDeFoto,
 } from '@/lib/bitacoraCliente';
+import { useSatelite } from '@/hooks/useSatelite';
 import { ComoVieneElAgua } from './ComoVieneElAgua';
+import { ComoVieneLaVegetacion } from './ComoVieneLaVegetacion';
 import { LoQueViene } from './LoQueViene';
 
 /**
@@ -65,6 +67,23 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
   const [ubicando, setUbicando] = useState(false);
 
   const proyecto = proyectos.find(p => p.id === proyectoId) ?? null;
+  const satelite = useSatelite(proyecto?.id ?? null);
+
+  const formulario = useRef<HTMLFormElement>(null);
+  const campoNota = useRef<HTMLTextAreaElement>(null);
+
+  /**
+   * Deja el formulario listo y lleva hasta él.
+   *
+   * Los avisos quedan varias pantallas más arriba que el formulario: elegir la
+   * categoría sin moverse hacía que tocar «Anotar lo que viste» pareciera no
+   * hacer nada.
+   */
+  const anotar = useCallback((c: CategoriaBitacora) => {
+    setCategoria(c);
+    formulario.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    campoNota.current?.focus({ preventScroll: true });
+  }, []);
 
   const cargar = useCallback(async (id: string) => {
     if (!id) return;
@@ -219,7 +238,7 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
         <LoQueViene
           lat={proyecto.lat}
           lng={proyecto.lng}
-          onAnotar={setCategoria}
+          onAnotar={anotar}
         />
       )}
 
@@ -229,10 +248,16 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
         proyecto sin polígono devuelve un aviso en vez de una medición.
       */}
       {proyecto && (
-        <ComoVieneElAgua proyectoId={proyecto.id} onAnotar={setCategoria} />
+        <>
+          <ComoVieneElAgua pedido={satelite.agua} onAnotar={anotar} />
+          <ComoVieneLaVegetacion pedido={satelite.vegetacion} onAnotar={anotar} />
+        </>
       )}
 
-      <form onSubmit={guardar} className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
+      <form
+        ref={formulario} onSubmit={guardar}
+        className="border-bone-200 mt-6 scroll-mt-4 rounded-xl border bg-white p-5 shadow-paper"
+      >
         <p className="eyebrow">Anotar lo que viste</p>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -266,7 +291,7 @@ export function BitacoraCampo({ userId, proyectos }: { userId: string; proyectos
         <label className="mt-4 block">
           <span className="text-ink-700/75 text-sm">¿Qué viste?</span>
           <textarea
-            value={nota} onChange={e => setNota(e.target.value)} rows={4} maxLength={MAX_NOTA}
+            ref={campoNota} value={nota} onChange={e => setNota(e.target.value)} rows={4} maxLength={MAX_NOTA}
             placeholder="La zanja de la loma trabajó toda la tormenta y desbordó por el extremo norte, donde el camellón quedó bajo."
             className="border-bone-200 focus:border-water-500 mt-1 w-full rounded-lg border px-3 py-2 text-sm leading-relaxed"
           />

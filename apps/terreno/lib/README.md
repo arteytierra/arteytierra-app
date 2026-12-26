@@ -114,6 +114,22 @@ libremente; tocar sólo con intención explícita y validación:
 | `entorno.ts` | Contexto vivo (datos abiertos: GBIF, OSM/Nominatim, Overpass). |
 | `sugerencias.ts` | Sugerencias de ubicación por principios de permacultura. Mismo arreglo de hemisferio que `aptitud.ts`. |
 
+## Lo que pasa en el predio: campo, pronóstico y satélite
+
+Las etapas 2, 3 y 5 del plan de seis. Lo que las une es la pantalla `/bitacora`:
+el pronóstico avisa, la persona va a ver, el satélite dice qué cambió.
+
+| Archivo | Qué es |
+|---|---|
+| `bitacora.ts` | El vocabulario y las reglas de una entrada de campo. **Lo medido en el campo no se mezcla con lo calculado**: no se restan, no se promedian y no se completan entre sí. |
+| `bitacoraCliente.ts`, `bitacoraServidor.ts` | El acceso a `terreno.bitacora` desde el navegador (con la sesión) y desde el servidor. |
+| `pronostico.ts` | Lo que viene, de MET Norway, comparado con la tormenta de 24 h del propio punto. |
+| `satelite.ts` | El espejo de agua por fecha (Sentinel-2, NDWI de McFeeters). Una fecha nublada se declara tapada y no cuenta como cero. |
+| `vegetacion.ts` | El vigor y la humedad de la vegetación por fecha (NDVI y NDMI). **Nunca un índice solo**: siempre contra los mismos meses de otros años y con la lluvia al lado, porque un índice mal calibrado sale igual de prolijo que uno bueno. |
+| `tendencia.ts` | Si una serie anual cambió: Mann-Kendall (exacto con diez años o menos), Theil-Sen y RESTREND. Cuando la lluvia cambió para el mismo lado dice `confundida` y no atribuye. |
+| `sateliteServidor.ts` | Lo común de las dos rutas del satélite: la credencial, el predio y el pedido. La cuota es una para toda la app. |
+| `graficoIndice.ts` | El gráfico de un índice sin dibujar: eje, tramos y rótulos. El eje tiene un alto mínimo para que dos centésimas no se vean como un derrumbe. |
+
 ## Producción agropecuaria y diseño del predio
 
 | Archivo | Qué es |

@@ -53,6 +53,9 @@
  * re-exporta para no romper a quien ya lo importaba de ahí.
  */
 import { interpolar } from '@arteytierra/i18n/catalogo';
+import type { Locale } from '@arteytierra/i18n/config';
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { fechaCorta } from './fechaCorta';
 
 export interface Aviso {
   /** El castellano con marcas `{asi}`. Es la clave del catálogo. */
@@ -148,4 +151,36 @@ export function textoDeAviso(a: Aviso): string {
     rotulos[k] = Array.isArray(v) ? v.join(a.union ?? UNION_DE_LISTA) : (v as string);
   }
   return interpolar(a.clave, { ...a.datos, ...rotulos });
+}
+
+/**
+ * El mismo aviso con los decimales y las fechas escritos para leerlos.
+ *
+ * Un motor manda `0.45` y `2026-11-02`, que es lo que corresponde: escribir
+ * «0,45» y «2 nov 2026» es decisión del idioma y se toma de este lado. Los
+ * enteros no se tocan, porque un año no lleva punto de miles. `decimales` los
+ * fija cuando el número los lleva siempre, como un índice: 0,50 y no 0,5.
+ *
+ * No está adentro de `textoDeAviso` ni de `traducirAviso` porque varios motores
+ * viejos mandan parte de sus números ya escritos con `toFixed`, y corregir sólo
+ * la otra parte dejaría los dos signos en la misma oración —«20.0 EV ÷ 0,7»—,
+ * que es peor que cualquiera de los dos. La usan las pantallas de los motores
+ * que mandan **todos** sus números como número: el pronóstico, el espejo de
+ * agua, la vegetación y la regeneración.
+ */
+export function paraLeer(
+  a: Aviso, { locale, decimales }: { locale?: Locale; decimales?: number } = {},
+): Aviso {
+  if (!a.datos) return a;
+  const datos: Record<string, string | number> = {};
+  for (const [k, v] of Object.entries(a.datos)) {
+    if (typeof v === 'number' && !Number.isInteger(v)) {
+      datos[k] = formatearNumero(v, locale, decimales === undefined ? undefined : { decimales });
+    } else if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+      datos[k] = fechaCorta(v);
+    } else {
+      datos[k] = v;
+    }
+  }
+  return { ...a, datos };
 }

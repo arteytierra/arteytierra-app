@@ -8,8 +8,8 @@
  * vertedero descargó después de la tormenta o si el espejo bajó más de lo
  * esperado en la seca.
  *
- * No contesta el vigor de la vegetación ni la humedad del suelo, que son la
- * otra mitad de la etapa y van después. La razón del orden es que **una
+ * No contesta el vigor de la vegetación ni su humedad, que son la otra mitad de
+ * la etapa y viven en `lib/vegetacion.ts`. Ésta fue primero porque **una
  * superficie de agua se puede ir a verificar**: alguien camina hasta la represa
  * y ve si está llena. Un índice de vigor sale igual de prolijo esté bien o mal
  * calibrado, y nadie lo puede desmentir parado en el lote.
@@ -224,24 +224,28 @@ export interface PuntoPredio {
 }
 
 /**
- * El cuerpo del pedido a la Statistical API.
+ * El cuerpo de un pedido a la Statistical API.
  *
  * La geometría va en CRS84 —grados— y la resolución se pide como su
  * equivalente aproximado: un grado de latitud son unos 110 540 m en cualquier
  * lado, y uno de longitud 111 320 m multiplicado por el coseno de la latitud.
  * Esa aproximación es la razón por la que la superficie se calcula de una
  * fracción y no contando píxeles; ver el encabezado.
+ *
+ * Lo usan el espejo de agua y el vigor (`lib/vegetacion.ts`), que cambian el
+ * evalscript y el lado del píxel y nada más.
  */
-export function cuerpoDelPedido(
+export function cuerpoEstadistica(
   contorno: readonly PuntoPredio[],
   desdeISO: string,
   hastaISO: string,
+  { evalscript, resolucion_m }: { evalscript: string; resolucion_m: number },
 ): Record<string, unknown> {
   const latMedia =
     contorno.reduce((s, p) => s + p.lat, 0) / Math.max(1, contorno.length);
   const cosLat = Math.max(0.01, Math.cos((latMedia * Math.PI) / 180));
-  const resy = RESOLUCION_M / 110_540;
-  const resx = RESOLUCION_M / (111_320 * cosLat);
+  const resy = resolucion_m / 110_540;
+  const resx = resolucion_m / (111_320 * cosLat);
 
   const anillo = contorno.map((p) => [p.lng, p.lat]);
   const primero = anillo[0];
@@ -263,11 +267,22 @@ export function cuerpoDelPedido(
     aggregation: {
       timeRange: { from: desdeISO, to: hastaISO },
       aggregationInterval: { of: `P${DIAS_INTERVALO}D` },
-      evalscript: evalscriptAgua(),
+      evalscript,
       resx,
       resy,
     },
   };
+}
+
+/** El pedido del espejo de agua: el NDWI, a 10 m. */
+export function cuerpoDelPedido(
+  contorno: readonly PuntoPredio[],
+  desdeISO: string,
+  hastaISO: string,
+): Record<string, unknown> {
+  return cuerpoEstadistica(contorno, desdeISO, hastaISO, {
+    evalscript: evalscriptAgua(), resolucion_m: RESOLUCION_M,
+  });
 }
 
 // ─── La respuesta ─────────────────────────────────────────────────────────────
@@ -293,8 +308,8 @@ export interface MedicionAgua {
   desde: string;
   /** Qué parte del predio no tapó la nube, en por ciento. */
   cobertura_clara_pct: number;
-  /** Fracción de agua sobre lo despejado, de 0 a 1. */
-  fraccion_agua: number;
+  /** Fracción de agua sobre lo despejado, de 0 a 1. `null` si no se vio nada. */
+  fraccion_agua: number | null;
   /**
    * Hectáreas de espejo sobre lo despejado, o `null` cuando la fecha no da
    * para una medición: demasiada nube, o un espejo más chico que el error de
@@ -344,8 +359,7 @@ export function interpretarRespuesta(
     const despejada = numero(predio.mean);
     const muestras = numero(predio.sampleCount);
     const fueraDelPredio = numero(predio.noDataCount);
-    if (fraccion === null || despejada === null) continue;
-    if (muestras === null || fueraDelPredio === null) continue;
+    if (despejada === null || muestras === null || fueraDelPredio === null) continue;
     // Un intervalo sin un solo píxel adentro del predio no es una medición con
     // cero agua: es una geometría que no cayó sobre la imagen.
     if (muestras - fueraDelPredio <= 0) continue;
@@ -362,6 +376,7 @@ export function interpretarRespuesta(
       });
       continue;
     }
+    if (fraccion === null) continue;
 
     const observadaHa = areaPredioHa * despejada;
     const espejoHa = fraccion * observadaHa;
@@ -568,4 +583,21 @@ export function aniosDeLaSerie(mediciones: readonly MedicionAgua[]): number[] {
     if (Number.isFinite(anio) && anio > 2000) vistos.add(anio);
   }
   return [...vistos].sort((a, b) => a - b);
+}
+
+/**
+ * `[2017, 2018, 2019, 2021]` → `2017–2019, 2021`.
+ *
+ * La licencia pide nombrar los años de las imágenes, y una serie de diez no
+ * necesita diez números. El hueco se conserva: no se dice 2017–2021 si falta uno.
+ */
+export function rangoDeAnios(anios: readonly number[]): string {
+  const orden = [...new Set(anios)].sort((a, b) => a - b);
+  const tramos: [number, number][] = [];
+  for (const a of orden) {
+    const ultimo = tramos.at(-1);
+    if (ultimo && ultimo[1] === a - 1) ultimo[1] = a;
+    else tramos.push([a, a]);
+  }
+  return tramos.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ');
 }

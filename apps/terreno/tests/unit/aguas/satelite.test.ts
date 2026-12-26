@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   aniosDeLaSerie, cuerpoDelPedido, esAgua, evalscriptAgua, evaluarEspejo,
-  interpretarRespuesta, ndwi,
+  interpretarRespuesta, ndwi, rangoDeAnios,
   AREA_MINIMA_HA, BANDAS_SATELITE, CAMBIO_MINIMO_FRACCION, CLASES_SCL_EXCLUIDAS,
   COBERTURA_MINIMA_PCT, DIAS_INTERVALO, PLANTILLAS_IR_A_VER, PLANTILLAS_SATELITE,
   RESOLUCION_M, UMBRAL_NDWI_AGUA,
@@ -179,6 +179,19 @@ describe('interpretar la respuesta', () => {
     expect(r[0]!.espejo_ha).toBeNull();
     expect(r[0]!.motivo).toBe('nube');
     expect(r[0]!.cobertura_clara_pct).toBeLessThan(COBERTURA_MINIMA_PCT);
+  });
+
+  it('una fecha tapada del todo queda en la serie, y no se saltea', () => {
+    // Sin un solo píxel despejado la media es 0/0, y el servicio la manda como
+    // el texto "NaN". Saltearla escondía justo las fechas más nubladas.
+    const tapada = intervalo('2026-02-01T00:00:00Z', 0, 0);
+    tapada.outputs.agua.bands.B0.stats.mean = 'NaN' as unknown as number;
+    const [m] = interpretarRespuesta(respuesta(tapada), 100);
+    expect(m).toEqual({
+      desde: '2026-02-01T00:00:00Z', cobertura_clara_pct: 0,
+      fraccion_agua: null, espejo_ha: null, motivo: 'nube',
+    });
+    expect(evaluarEspejo([m!])[0]!.aviso.clave).toBe(PLANTILLAS_SATELITE.solo_nube);
   });
 
   it('un espejo más chico que el error de borde se declara, no se mide', () => {
@@ -361,5 +374,14 @@ describe('los años de la serie, que la licencia pide nombrar', () => {
 
   it('ignora una fecha que no es una fecha', () => {
     expect(aniosDeLaSerie([medicion('', 1), medicion('0001-01-01', 1)])).toEqual([]);
+  });
+});
+
+describe('los años escritos', () => {
+  it('una serie seguida se escribe de punta a punta, y el hueco se conserva', () => {
+    expect(rangoDeAnios([2017, 2018, 2019, 2020])).toBe('2017–2020');
+    expect(rangoDeAnios([2021, 2017, 2019, 2018])).toBe('2017–2019, 2021');
+    expect(rangoDeAnios([2026])).toBe('2026');
+    expect(rangoDeAnios([])).toBe('');
   });
 });
