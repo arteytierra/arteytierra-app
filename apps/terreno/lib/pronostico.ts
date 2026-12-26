@@ -56,15 +56,6 @@
  * la licencia (NLOD 2.0 y CC BY 4.0, uso comercial permitido con atribución) y
  * las nueve reglas del TOS con el lugar del código que cumple cada una. La
  * atribución es obligatoria y se imprime; no es decorativa.
- *
- * ## El idioma
- *
- * Los avisos salen con el contrato de `lib/aviso.ts` —plantilla y valores, no
- * oraciones terminadas— aunque la pantalla que los imprime todavía hable un
- * solo idioma. Es más barato ahora que después. El componente y la pantalla
- * están en castellano y **no** declarados en el guardia de
- * `tests/unit/estetica/textos.test.ts`, igual que `/prediagnostico`, el
- * asistente del agua y la bitácora: deuda anotada.
  */
 import type { ClaseDeLluvia } from '@arteytierra/config/avisos-lluvia';
 import type { Aviso } from './aviso';

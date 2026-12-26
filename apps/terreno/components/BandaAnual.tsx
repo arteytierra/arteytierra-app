@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 import { MESES_ABR } from '@/lib/fechaCorta';
 import { dominioIndice, escribirIndice, rotulosDelEje, tramosSeguidos } from '@/lib/graficoIndice';
 import type { PuntoDelAnio } from '@/lib/vegetacion';
@@ -32,8 +33,6 @@ const TONOS = {
   humedad: { linea: 'stroke-water-500', punto: 'fill-water-500', muestra: 'bg-water-500' },
 } as const;
 
-const nombreMes = (mes: string): string => MESES_ABR[Number(mes.slice(5, 7)) - 1] ?? mes;
-
 export function BandaAnual({
   puntos, titulo, medida,
 }: {
@@ -41,6 +40,9 @@ export function BandaAnual({
   titulo: string;
   medida: keyof typeof TONOS;
 }) {
+  const t = useTextos();
+  const locale = useLocale();
+  const nombreMes = (mes: string) => t(MESES_ABR[Number(mes.slice(5, 7)) - 1] ?? mes);
   const caja = useRef<HTMLDivElement>(null);
   const [ancho, setAncho] = useState(560);
   /** El mes marcado, con el dedo, el puntero o las flechas. */
@@ -93,17 +95,17 @@ export function BandaAnual({
       <ul className="text-ink-700/80 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
         <li className="flex items-center gap-1.5">
           <span className={`inline-block h-0.5 w-4 ${tono.muestra}`} />
-          Los últimos doce meses
+          {t('Los últimos doce meses')}
         </li>
         {conBanda.length > 0 && (
           <>
             <li className="flex items-center gap-1.5">
               <span className="bg-bone-300 inline-block h-2.5 w-4 rounded-sm" />
-              Entre qué valores anduvo en los años anteriores
+              {t('Entre qué valores anduvo en los años anteriores')}
             </li>
             <li className="flex items-center gap-1.5">
               <span className="bg-ink-400 inline-block h-px w-4" />
-              El del medio
+              {t('El del medio')}
             </li>
           </>
         )}
@@ -113,7 +115,7 @@ export function BandaAnual({
         ref={caja}
         tabIndex={0}
         role="group"
-        aria-label={`${titulo}. Con las flechas se recorre mes por mes; los mismos datos están en la tabla de abajo.`}
+        aria-label={t('{titulo}. Con las flechas se recorre mes por mes; los mismos datos están en la tabla de abajo.', { titulo })}
         className="focus-visible:ring-water-500 relative mt-2 cursor-crosshair touch-pan-y rounded outline-none focus-visible:ring-2"
         onPointerMove={(e) => apuntar(e.clientX)}
         onPointerDown={(e) => apuntar(e.clientX)}
@@ -133,7 +135,7 @@ export function BandaAnual({
                 x={MARGEN.izquierda - 8} y={y(v)} dy="0.32em" textAnchor="end"
                 className="fill-ink-700/70 text-[11px] tabular-nums"
               >
-                {formatearNumero(v, undefined, { decimales: 1 })}
+                {formatearNumero(v, locale, { decimales: 1 })}
               </text>
             </g>
           ))}
@@ -203,7 +205,7 @@ export function BandaAnual({
                 className="fill-ink-950 stroke-white text-xs font-semibold tabular-nums"
                 strokeWidth={3} paintOrder="stroke"
               >
-                {escribirIndice(puntos[ultimo]!.valor!)}
+                {escribirIndice(puntos[ultimo]!.valor!, locale)}
               </text>
             </>
           )}
@@ -226,13 +228,17 @@ export function BandaAnual({
             <p className="text-ink-950 font-semibold">
               {nombreMes(marcado.mes)} {marcado.mes.slice(0, 4)}
               {' · '}
-              {marcado.valor === null ? 'sin una pasada despejada' : escribirIndice(marcado.valor)}
+              {marcado.valor === null ? t('sin una pasada despejada') : escribirIndice(marcado.valor, locale)}
             </p>
             {marcado.min !== null && (
-              <p>Otros años: {escribirIndice(marcado.min)} a {escribirIndice(marcado.max!)}</p>
+              <p>
+                {t('Otros años: {min} a {max}', {
+                  min: escribirIndice(marcado.min, locale), max: escribirIndice(marcado.max!, locale),
+                })}
+              </p>
             )}
             {marcado.lluvia_mm !== null && (
-              <p>Lluvia: {formatearNumero(Math.round(marcado.lluvia_mm))} mm</p>
+              <p>{t('Lluvia: {mm} mm', { mm: formatearNumero(Math.round(marcado.lluvia_mm), locale) })}</p>
             )}
           </div>
         )}

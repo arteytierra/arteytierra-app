@@ -1,3 +1,4 @@
+import type { Locale } from '@arteytierra/i18n/config';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 
 /**
@@ -9,8 +10,8 @@ import { formatearNumero } from '@arteytierra/i18n/numeros';
  */
 
 /** Dos decimales, sin el «-0,00» que deja un valor apenas negativo. */
-export function escribirIndice(v: number): string {
-  return formatearNumero(Math.round(v * 100) / 100 || 0, undefined, { decimales: 2 });
+export function escribirIndice(v: number, locale?: Locale): string {
+  return formatearNumero(Math.round(v * 100) / 100 || 0, locale, { decimales: 2 });
 }
 
 export interface Dominio {

@@ -24,15 +24,9 @@
  * no se promedian y no se completan entre sí. Por eso la unidad es obligatoria
  * cuando hay valor —un número sin unidad no significa nada— y por eso el
  * contexto del asistente las presenta siempre dichas como medición de campo.
- *
- * ## El idioma
- *
- * `CATEGORIAS_BITACORA` está en el catálogo, porque la dibuja el mapa. El resto
- * sigue en castellano y **no** está declarado en el guardia de
- * `tests/unit/estetica/textos.test.ts`: es deuda anotada, igual que
- * `/prediagnostico` y el asistente del agua.
  */
 
+import type { Aviso } from './aviso';
 import { distanciaMetros } from './dibujos';
 import type { Mojon } from './types';
 
@@ -185,49 +179,65 @@ export function esUnidad(v: unknown): v is UnidadBitacora {
   return typeof v === 'string' && v in UNIDADES_BITACORA;
 }
 
+/** Lo que se le contesta a quien quiso guardar una entrada incompleta. */
+export const PLANTILLAS_ENTRADA = {
+  sin_proyecto: 'La entrada tiene que pertenecer a un proyecto guardado.',
+  sin_fecha: 'Poné la fecha en que pasó.',
+  fecha_inexistente: 'Esa fecha no existe.',
+  futuro: 'No se puede anotar algo que todavía no pasó.',
+  sin_punto: 'Falta el punto donde pasó: tocá «Estoy acá», usá el centro del predio o escribí las coordenadas.',
+  sin_categoria: 'Elegí de qué se trata.',
+  sin_nota: 'Escribí qué viste. Una foto sola no dice qué se estaba mirando.',
+  nota_larga: 'La nota no puede pasar de {maximo} caracteres.',
+  no_es_numero: 'La medición tiene que ser un número.',
+  sin_unidad: 'Una medición sin unidad es un número sin significado: elegí la unidad.',
+  sin_valor: 'Pusiste la unidad pero no el valor medido.',
+  muchas_fotos: 'Hasta {maximo} fotos por entrada.',
+} as const;
+
 /**
- * Qué le falta o qué está mal a una entrada, dicho para que se lea en pantalla.
+ * Qué le falta o qué está mal a una entrada, o `null` si está bien.
  *
- * Devuelve `null` si está bien. Es la misma regla que la base aplica con sus
- * CHECK; acá existe para avisar antes de salir a la red y para que el mensaje
- * sea una oración y no un error de Postgres.
+ * Es la misma regla que la base aplica con sus CHECK; acá existe para avisar antes
+ * de salir a la red y para que el mensaje sea una oración y no un error de Postgres.
  *
  * @param hoy La fecha de referencia, inyectada para que el test no dependa del reloj.
  */
-const FALTA_EL_PUNTO =
-  'Falta el punto donde pasó: tocá «Estoy acá», usá el centro del predio o escribí las coordenadas.';
+export function validarEntrada(e: EntradaNueva, hoy: Date = new Date()): Aviso | null {
+  if (!e.proyecto_id) return { clave: PLANTILLAS_ENTRADA.sin_proyecto };
 
-export function validarEntrada(e: EntradaNueva, hoy: Date = new Date()): string | null {
-  if (!e.proyecto_id) return 'La entrada tiene que pertenecer a un proyecto guardado.';
-
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.fecha)) return 'Poné la fecha en que pasó.';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.fecha)) return { clave: PLANTILLAS_ENTRADA.sin_fecha };
   const fecha = new Date(`${e.fecha}T12:00:00Z`);
-  if (Number.isNaN(fecha.getTime())) return 'Esa fecha no existe.';
+  if (Number.isNaN(fecha.getTime())) return { clave: PLANTILLAS_ENTRADA.fecha_inexistente };
   // Una observación del futuro no es una observación. El margen de un día
   // cubre al que carga desde un huso horario adelantado al del servidor.
   const limite = new Date(hoy.getTime() + 24 * 60 * 60 * 1000);
-  if (fecha > limite) return 'No se puede anotar algo que todavía no pasó.';
+  if (fecha > limite) return { clave: PLANTILLAS_ENTRADA.futuro };
 
-  if (!Number.isFinite(e.lat) || e.lat < -90 || e.lat > 90) return FALTA_EL_PUNTO;
-  if (!Number.isFinite(e.lng) || e.lng < -180 || e.lng > 180) return FALTA_EL_PUNTO;
+  if (!Number.isFinite(e.lat) || e.lat < -90 || e.lat > 90
+    || !Number.isFinite(e.lng) || e.lng < -180 || e.lng > 180) {
+    return { clave: PLANTILLAS_ENTRADA.sin_punto };
+  }
 
-  if (!esCategoria(e.categoria)) return 'Elegí de qué se trata.';
+  if (!esCategoria(e.categoria)) return { clave: PLANTILLAS_ENTRADA.sin_categoria };
 
   const nota = e.nota.trim();
-  if (!nota) return 'Escribí qué viste. Una foto sola no dice qué se estaba mirando.';
-  if (nota.length > MAX_NOTA) return `La nota no puede pasar de ${MAX_NOTA} caracteres.`;
+  if (!nota) return { clave: PLANTILLAS_ENTRADA.sin_nota };
+  if (nota.length > MAX_NOTA) {
+    return { clave: PLANTILLAS_ENTRADA.nota_larga, datos: { maximo: MAX_NOTA } };
+  }
 
   // Las dos mitades de una medición viajan juntas o no viajan.
   const hayValor = e.medicion_valor !== null && e.medicion_valor !== undefined;
-  if (hayValor && !Number.isFinite(e.medicion_valor)) return 'La medición tiene que ser un número.';
-  if (hayValor && !esUnidad(e.medicion_unidad)) {
-    return 'Una medición sin unidad es un número sin significado: elegí la unidad.';
+  if (hayValor && !Number.isFinite(e.medicion_valor)) {
+    return { clave: PLANTILLAS_ENTRADA.no_es_numero };
   }
-  if (!hayValor && e.medicion_unidad) {
-    return 'Pusiste la unidad pero no el valor medido.';
-  }
+  if (hayValor && !esUnidad(e.medicion_unidad)) return { clave: PLANTILLAS_ENTRADA.sin_unidad };
+  if (!hayValor && e.medicion_unidad) return { clave: PLANTILLAS_ENTRADA.sin_valor };
 
-  if (e.fotos.length > MAX_FOTOS) return `Hasta ${MAX_FOTOS} fotos por entrada.`;
+  if (e.fotos.length > MAX_FOTOS) {
+    return { clave: PLANTILLAS_ENTRADA.muchas_fotos, datos: { maximo: MAX_FOTOS } };
+  }
 
   return null;
 }

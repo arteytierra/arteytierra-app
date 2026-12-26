@@ -123,9 +123,16 @@ export interface MedicionDeSuelo {
 }
 
 /** La nota con la que la guía del formulario deja anotada una medición. */
-export const NOTA_DE_SUELO = `Suelo cubierto, ${PUNTOS_AL_PASO} puntos al paso.`;
+export const NOTA_DE_SUELO = 'Suelo cubierto, {puntos} puntos al paso.';
 
-export const hablaDeSueloCubierto = (nota: string): boolean => /suelo\s+cubierto/i.test(nota);
+/**
+ * Si una nota habla del suelo cubierto, en cualquiera de los idiomas de la app.
+ *
+ * La nota se guarda como la escribió cada uno. Un idioma que falte acá hace que
+ * esas mediciones no cuenten y que nadie se entere.
+ */
+export const hablaDeSueloCubierto = (nota: string): boolean =>
+  /suelo\s+cubierto|solo\s+coberto/i.test(nota);
 
 /**
  * Las entradas de la bitácora que son una medición de suelo cubierto.

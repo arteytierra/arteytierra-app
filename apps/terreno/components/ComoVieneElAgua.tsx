@@ -1,7 +1,7 @@
 'use client';
 
 import { formatearNumero } from '@arteytierra/i18n/numeros';
-import { oracion } from '@/lib/aviso';
+import { useLocale, useOracion, useTextos } from '@/lib/contextoIdioma';
 import { fechaCorta } from '@/lib/fechaCorta';
 import {
   evaluarEspejo, rangoDeAnios,
@@ -41,12 +41,6 @@ import type { Pedido } from '@/hooks/useSatelite';
  * Mientras `SATELITE_ENABLED` esté apagada —o falten las credenciales del
  * Copernicus Data Space Ecosystem— la ruta contesta 404 y este bloque no se
  * dibuja, igual que el pronóstico.
- *
- * ## El idioma
- *
- * Castellano y **no** declarado en el guardia de
- * `tests/unit/estetica/textos.test.ts`, como el resto de las etapas 1 a 5.
- * Deuda anotada.
  */
 
 export function ComoVieneElAgua({
@@ -56,14 +50,18 @@ export function ComoVieneElAgua({
   /** Deja el formulario de abajo listo para anotar lo que se vaya a ver. */
   onAnotar?: (categoria: CategoriaBitacora) => void;
 }) {
+  const t = useTextos();
+  const locale = useLocale();
+  const decir = useOracion();
+
   // Con la bandera apagada no se dibuja nada: no hay falla que contar.
   if (pedido.estado === 'no_hay') return null;
 
   if (pedido.estado === 'error') {
     return (
       <section className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
-        <p className="eyebrow">Cómo viene el agua</p>
-        <p className="text-ink-700/75 mt-2 text-sm leading-relaxed">{pedido.mensaje}</p>
+        <p className="eyebrow">{t('Cómo viene el agua')}</p>
+        <p className="text-ink-700/75 mt-2 text-sm leading-relaxed">{t(pedido.mensaje)}</p>
       </section>
     );
   }
@@ -71,9 +69,9 @@ export function ComoVieneElAgua({
   if (pedido.estado === 'cargando') {
     return (
       <section className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
-        <p className="eyebrow">Cómo viene el agua</p>
+        <p className="eyebrow">{t('Cómo viene el agua')}</p>
         <p className="text-ink-700/75 mt-2 text-sm">
-          Midiendo el espejo de agua del predio desde satélite…
+          {t('Midiendo el espejo de agua del predio desde satélite…')}
         </p>
       </section>
     );
@@ -84,9 +82,9 @@ export function ComoVieneElAgua({
 
   return (
     <section className="border-water-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
-      <p className="eyebrow">Cómo viene el agua</p>
+      <p className="eyebrow">{t('Cómo viene el agua')}</p>
       <h2 className="font-display text-ink-950 mt-2 text-2xl leading-tight">
-        El espejo de agua del predio
+        {t('El espejo de agua del predio')}
       </h2>
 
       <ul className="mt-4 space-y-3">
@@ -95,11 +93,11 @@ export function ComoVieneElAgua({
             key={`${a.aviso.clave}-${i}`}
             className="border-water-200 bg-water-50/50 rounded-lg border p-4"
           >
-            <p className="text-ink-950 text-sm font-semibold">{oracion(a.aviso)}</p>
+            <p className="text-ink-950 text-sm font-semibold">{decir(a.aviso)}</p>
             {a.mirar && (
               <>
                 <p className="text-ink-700/80 mt-1 text-sm leading-relaxed">
-                  {oracion(a.mirar)}
+                  {decir(a.mirar)}
                 </p>
                 {onAnotar && (
                   <button
@@ -107,7 +105,7 @@ export function ComoVieneElAgua({
                     onClick={() => onAnotar('agua')}
                     className="text-moss-700 mt-2 text-sm underline underline-offset-2"
                   >
-                    Anotar lo que viste
+                    {t('Anotar lo que viste')}
                   </button>
                 )}
               </>
@@ -120,19 +118,19 @@ export function ComoVieneElAgua({
         <table className="mt-5 w-full text-sm">
           <thead>
             <tr className="text-ink-700/60 text-left text-xs uppercase tracking-wide">
-              <th className="pb-2 font-medium">Fecha</th>
-              <th className="pb-2 text-right font-medium">Espejo</th>
-              <th className="pb-2 text-right font-medium">Despejado</th>
+              <th className="pb-2 font-medium">{t('Fecha')}</th>
+              <th className="pb-2 text-right font-medium">{t('Espejo')}</th>
+              <th className="pb-2 text-right font-medium">{t('Despejado')}</th>
             </tr>
           </thead>
           <tbody className="text-ink-950">
             {serie.mediciones.map((m: MedicionAgua) => (
               <tr key={m.desde} className="border-bone-200 border-t">
-                <td className="py-1.5">{fechaCorta(m.desde)}</td>
+                <td className="py-1.5">{fechaCorta(m.desde, t)}</td>
                 <td className="py-1.5 text-right tabular-nums">
                   {m.espejo_ha !== null
-                    ? `${formatearNumero(m.espejo_ha, undefined, { decimalesMax: 2 })} ha`
-                    : m.motivo === 'nube' ? 'tapado' : 'muy chico'}
+                    ? `${formatearNumero(m.espejo_ha, locale, { decimalesMax: 2 })} ha`
+                    : m.motivo === 'nube' ? t('tapado') : t('muy chico')}
                 </td>
                 <td className="py-1.5 text-right tabular-nums">
                   {m.cobertura_clara_pct} %
@@ -144,17 +142,15 @@ export function ComoVieneElAgua({
       )}
 
       <p className="text-ink-700/75 mt-4 text-xs leading-relaxed">
-        Se mide con el índice NDWI sobre imágenes de 10 m por píxel, descartando
-        las fechas con menos del {COBERTURA_MINIMA_PCT} % del predio despejado.
-        Un techo metálico o un manto de nieve pueden contarse como agua, y un
-        espejo chico queda dentro del error de borde: esto dice cómo viene, no
-        reemplaza ir a medir.
+        {t('Se mide con el índice NDWI sobre imágenes de 10 m por píxel, descartando las fechas con menos del {minimo} % del predio despejado. Un techo metálico o un manto de nieve pueden contarse como agua, y un espejo chico queda dentro del error de borde: esto dice cómo viene, no reemplaza ir a medir.', {
+          minimo: COBERTURA_MINIMA_PCT,
+        })}
       </p>
 
       <p className="text-ink-700/60 mt-3 text-xs leading-relaxed">
         {serie.atribucion} {rangoDeAnios(serie.anios)}
         {' · '}
-        {serie.fuente}
+        {t(serie.fuente)}
       </p>
     </section>
   );

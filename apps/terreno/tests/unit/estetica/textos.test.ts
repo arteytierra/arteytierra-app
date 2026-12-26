@@ -224,6 +224,16 @@ const TRADUCIDOS = [
   // ya hablaba portugués, y un control en castellano adentro habría
   // sido la única parte en castellano de un informe en portugués.
   'components/AprobarEtapa.tsx',
+  // La bitácora de campo, con el pronóstico, el satélite y el indicador.
+  'app/bitacora/page.tsx',
+  'components/BitacoraCampo.tsx',
+  'components/GuiaSueloCubierto.tsx',
+  'components/LoQueViene.tsx',
+  'components/AvisosPorCorreo.tsx',
+  'components/ComoVieneElAgua.tsx',
+  'components/ComoVieneLaVegetacion.tsx',
+  'components/BandaAnual.tsx',
+  'components/RegeneracionHidrica.tsx',
 ];
 
 // `app/canjear/page.tsx` no está en la lista y no es un olvido: no tiene
@@ -290,7 +300,42 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'components/DibujoToolbar.tsx', nombre: 'HERRAMIENTAS' },
   // La bitácora de campo, que se carga en `/bitacora` y se mira en el mapa.
   { rel: 'lib/bitacora.ts',              nombre: 'CATEGORIAS_BITACORA' },
+  { rel: 'lib/bitacora.ts',              nombre: 'UNIDADES_BITACORA' },
+  { rel: 'lib/bitacora.ts',              nombre: 'PLANTILLAS_ENTRADA' },
   { rel: 'lib/fechaCorta.ts',            nombre: 'MESES_ABR', todo: true },
+  { rel: 'lib/fechaCorta.ts',            nombre: 'DIAS_SEMANA', todo: true },
+  { rel: 'lib/fechaCorta.ts',            nombre: 'haceCuanto' },
+  { rel: 'lib/pronostico.ts',            nombre: 'FUENTE_PRONOSTICO' },
+  { rel: 'lib/pronostico.ts',            nombre: 'ATRIBUCION_PRONOSTICO' },
+  { rel: 'lib/pronostico.ts',            nombre: 'PLANTILLAS_PRONOSTICO' },
+  { rel: 'lib/pronostico.ts',            nombre: 'PLANTILLAS_MIRAR' },
+  // El satélite. La atribución no está: es la fórmula que exige la licencia, en
+  // inglés. Los mensajes de cuando un pedido falla están en sus funciones.
+  { rel: 'lib/satelite.ts',              nombre: 'FUENTE_SATELITE' },
+  { rel: 'lib/satelite.ts',              nombre: 'PLANTILLAS_SATELITE' },
+  { rel: 'lib/satelite.ts',              nombre: 'PLANTILLAS_IR_A_VER' },
+  { rel: 'lib/satelite.ts',              nombre: 'obtenerEspejo' },
+  { rel: 'lib/vegetacion.ts',            nombre: 'FUENTE_VEGETACION' },
+  { rel: 'lib/vegetacion.ts',            nombre: 'FUENTE_LLUVIA_MENSUAL' },
+  { rel: 'lib/vegetacion.ts',            nombre: 'PLANTILLAS_VEGETACION' },
+  { rel: 'lib/vegetacion.ts',            nombre: 'PLANTILLAS_PORQUE' },
+  { rel: 'lib/vegetacion.ts',            nombre: 'PLANTILLAS_IR_A_VER_VEGETACION' },
+  { rel: 'lib/vegetacion.ts',            nombre: 'obtenerVegetacion' },
+  { rel: 'hooks/useSatelite.ts',         nombre: 'useSatelite' },
+  // El indicador de regeneración. Las citas van como se publicaron.
+  { rel: 'lib/regeneracion.ts',          nombre: 'FUENTES_REGENERACION' },
+  { rel: 'lib/regeneracion.ts',          nombre: 'NOTA_DE_SUELO' },
+  { rel: 'lib/regeneracion.ts',          nombre: 'TITULOS_LINEA' },
+  { rel: 'lib/regeneracion.ts',          nombre: 'LINEA_EN_ORACION' },
+  { rel: 'lib/regeneracion.ts',          nombre: 'PLANTILLAS_TITULAR' },
+  { rel: 'lib/regeneracion.ts',          nombre: 'PLANTILLAS_RETENIDA' },
+  { rel: 'lib/regeneracion.ts',          nombre: 'PLANTILLAS_INFILTRADA' },
+  { rel: 'lib/regeneracion.ts',          nombre: 'PLANTILLAS_COBERTURA' },
+  { rel: 'lib/regeneracion.ts',          nombre: 'PLANTILLAS_CARBONO' },
+  { rel: 'lib/regeneracion.ts',          nombre: 'PLANTILLAS_PASOS' },
+  { rel: 'lib/regeneracion.ts',          nombre: 'ANALISIS_QUE_FALTAN' },
+  { rel: 'components/RegeneracionHidrica.tsx', nombre: 'DISTINTIVOS' },
+  { rel: 'components/RegeneracionHidrica.tsx', nombre: 'DE_DONDE' },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_ELEV' },
   // ── 2d-37 · el modelo declarado ────────────────────────────────────────────
   //
@@ -771,6 +816,8 @@ const IGUALES_A_PROPOSITO = new Set([
   // El texto alternativo de una foto de la bitácora: las tres palabras se
   // escriben igual en los dos idiomas.
   'Foto de campo',
+  // Una fuente: el producto y la cita, con «índice» en el medio.
+  'Copernicus Sentinel-2 L2A, índice NDWI (McFeeters, 1996)',
   // 2d-38d · el título de la tercera entrega de papel. «Master plan» ya es un
   // préstamo del inglés en los dos idiomas y «por etapas» se escribe igual.
   'Master plan por etapas',
@@ -1493,8 +1540,14 @@ function literalesDe(fuente: string): string[] {
  * prosa, arriba, no debería cambiar lo que el test exige.** Si no hay
  * declaración reconocible se vuelve al comportamiento viejo, que para un
  * objeto con métodos sigue siendo lo que hay.
+ *
+ * Una constante que es una sola cadena no tiene llave que la cierre: termina en
+ * su punto y coma. Sin eso el recorte seguía hasta la próxima llave y exigía
+ * traducir las URL y los códigos de banda que venían abajo.
  */
 function bloque(fuente: string, nombre: string): string {
+  const cadena = new RegExp(`\\bconst\\s+${nombre}\\s*=\\s*'(?:[^'\\\\\\n]|\\\\.)*';`).exec(fuente);
+  if (cadena) return cadena[0];
   const decl = new RegExp(`\\b(?:const|let|var|function|class|enum)\\s+${nombre}\\b`)
     .exec(fuente);
   const i = decl ? decl.index : fuente.indexOf(nombre);

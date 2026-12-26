@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { CircleHelp, Equal, Info, TrendingDown, TrendingUp, type LucideIcon } from 'lucide-react';
-import { oracion } from '@/lib/aviso';
 import type { EntradaBitacora } from '@/lib/bitacora';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import {
   indicadorRegeneracion, obtenerDatosDelProyecto,
   CAMBIO_MINIMO_SUELO, DIAS_MISMA_EPOCA, FUENTES_REGENERACION, PUNTOS_AL_PASO,
@@ -31,12 +31,6 @@ import type { PedidosDelSatelite } from '@/hooks/useSatelite';
  * El vigor puede tardar casi un minuto la primera vez. Dar el resultado sin él y
  * cambiarlo después haría que alguien lea «todavía no hay con qué decirlo», cierre
  * la pantalla y se quede con eso.
- *
- * ## El idioma
- *
- * Castellano y **no** declarado en el guardia de
- * `tests/unit/estetica/textos.test.ts`, como el resto de las etapas 1 a 6. Deuda
- * anotada.
  */
 
 const DISTINTIVOS: Readonly<Record<Sentido, { texto: string; icono: LucideIcon; clase: string }>> = {
@@ -61,31 +55,33 @@ const DE_DONDE: Readonly<Record<Naturaleza, string>> = {
 };
 
 function Linea({ linea }: { linea: LineaRegeneracion }) {
+  const t = useTextos();
+  const decir = useOracion();
   const { texto, icono: Icono, clase } = DISTINTIVOS[linea.sentido];
   return (
     <li className="border-bone-200 border-t py-4">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <h3 className="text-ink-950 text-base font-semibold">{TITULOS_LINEA[linea.id]}</h3>
+        <h3 className="text-ink-950 text-base font-semibold">{t(TITULOS_LINEA[linea.id])}</h3>
         <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ${clase}`}>
           <Icono className="h-3.5 w-3.5" aria-hidden />
-          {texto}
+          {t(texto)}
         </span>
       </div>
       {linea.lecturas.map((a) => (
-        <p key={a.clave} className="text-ink-700 mt-1.5 text-sm leading-relaxed">{oracion(a)}</p>
+        <p key={a.clave} className="text-ink-700 mt-1.5 text-sm leading-relaxed">{decir(a)}</p>
       ))}
       {linea.datos.length > 0 && (
         <ul className="text-ink-700 mt-2 space-y-1 text-sm leading-relaxed">
           {linea.datos.map((d, i) => (
             <li key={i}>
-              <span className="text-ink-700/70 text-xs">{DE_DONDE[d.naturaleza]} · </span>
-              {oracion(d.aviso)}
+              <span className="text-ink-700/70 text-xs">{t(DE_DONDE[d.naturaleza])} · </span>
+              {decir(d.aviso)}
             </li>
           ))}
         </ul>
       )}
       {linea.aclaraciones.map((a) => (
-        <p key={a.clave} className="text-ink-700/80 mt-2 text-xs leading-relaxed">{oracion(a)}</p>
+        <p key={a.clave} className="text-ink-700/80 mt-2 text-xs leading-relaxed">{decir(a)}</p>
       ))}
     </li>
   );
@@ -101,6 +97,9 @@ export function RegeneracionHidrica({
   /** Abre en el formulario la guía para medir el suelo cubierto. */
   onMedir: () => void;
 }) {
+  const t = useTextos();
+  const tr = useTextosRicos();
+  const decir = useOracion();
   const [hoy] = useState(() => new Date());
   const [proyecto, setProyecto] = useState<DatosDelProyecto | null>(null);
   const [fallo, setFallo] = useState(false);
@@ -132,29 +131,29 @@ export function RegeneracionHidrica({
 
   return (
     <section className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
-      <p className="eyebrow">Regeneración hídrica</p>
+      <p className="eyebrow">{t('Regeneración hídrica')}</p>
       <h2 className="font-display text-ink-950 mt-2 text-2xl leading-tight">
-        ¿El predio se está regenerando?
+        {t('¿El predio se está regenerando?')}
       </h2>
 
       {!indicador && (
         <p className="text-ink-700/75 mt-3 text-sm leading-relaxed">
           {fallo
-            ? 'No se pudieron leer los datos del proyecto. Volvé a abrir esta pantalla en un rato.'
+            ? t('No se pudieron leer los datos del proyecto. Volvé a abrir esta pantalla en un rato.')
             : midiendo
-              ? 'Esperando lo que mide el satélite. El resultado sale cuando llega todo, para no decir una cosa ahora y otra en un minuto.'
-              : 'Leyendo el proyecto…'}
+              ? t('Esperando lo que mide el satélite. El resultado sale cuando llega todo, para no decir una cosa ahora y otra en un minuto.')
+              : t('Leyendo el proyecto…')}
         </p>
       )}
 
       {indicador && (
         <>
           <p className={`text-ink-950 mt-4 rounded-lg border p-4 text-sm leading-relaxed ${RECUADRO[indicador.sentido]}`}>
-            {oracion(indicador.titular)}
+            {decir(indicador.titular)}
           </p>
           {sinSatelite && (
             <p className="text-ink-700/80 mt-3 text-sm leading-relaxed">
-              El satélite no contestó del todo, así que falta parte de lo que mide.
+              {t('El satélite no contestó del todo, así que falta parte de lo que mide.')}
             </p>
           )}
 
@@ -163,48 +162,35 @@ export function RegeneracionHidrica({
           </ul>
 
           <div className="border-bone-200 border-t pt-4">
-            <h3 className="text-ink-950 text-base font-semibold">Para saberlo mejor</h3>
+            <h3 className="text-ink-950 text-base font-semibold">{t('Para saberlo mejor')}</h3>
             <ul className="text-ink-700 mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
-              {indicador.pasos.map((a) => <li key={a.clave}>{oracion(a)}</li>)}
+              {indicador.pasos.map((a) => <li key={a.clave}>{decir(a)}</li>)}
             </ul>
             <button
               type="button" onClick={onMedir}
               className="border-moss-600 text-moss-700 mt-3 rounded-lg border px-3 py-1.5 text-sm"
             >
-              Medir el suelo cubierto
+              {t('Medir el suelo cubierto')}
             </button>
           </div>
 
           <details className="mt-5 text-sm">
-            <summary className="text-moss-700 cursor-pointer">Cómo se arma y de dónde sale</summary>
+            <summary className="text-moss-700 cursor-pointer">{t('Cómo se arma y de dónde sale')}</summary>
             <div className="text-ink-700/80 mt-3 space-y-2 text-xs leading-relaxed">
               <p>
-                <strong className="text-ink-950">No hay una nota, y es a propósito.</strong>{' '}
-                Para sumar todo en un número habría que decidir cuánto carbono vale un
-                milímetro de agua, y eso no lo publicó nadie. Se usa la regla del
-                indicador ODS 15.3.1 de Naciones Unidas para juntar partes que no se
-                suman: si una empeora, el conjunto empeora. Las partes son otras, así que
-                esto no es ese indicador.
+                {tr('*No hay una nota, y es a propósito.* Para sumar todo en un número habría que decidir cuánto carbono vale un milímetro de agua, y eso no lo publicó nadie. Se usa la regla del indicador ODS 15.3.1 de Naciones Unidas para juntar partes que no se suman: si una empeora, el conjunto empeora. Las partes son otras, así que esto no es ese indicador.', undefined,
+                  (x) => <strong className="text-ink-950">{x}</strong>)}
               </p>
+              <p>{t('Se califican la cobertura y el agua que entra al suelo, porque se pueden volver a medir y se sabe cuánto error tienen. El agua guardada y el carbono se muestran sin calificar.')}</p>
               <p>
-                Se califican la cobertura y el agua que entra al suelo, porque se pueden
-                volver a medir y se sabe cuánto error tienen. El agua guardada y el carbono
-                se muestran sin calificar.
+                {t('El suelo cubierto se compara con el mismo lugar, a menos de {radio} m, y en la misma época de otro año, con hasta {dias} días de diferencia. Esos dos números son criterio de acequia. Un cambio se nombra desde {cambio} puntos: es lo que pueden diferir dos caminatas de {puntos} puntos sin que haya cambiado nada. Si mediste en varios lugares, cuenta el que más cayó.', {
+                  radio: RADIO_MISMO_LUGAR_M, dias: DIAS_MISMA_EPOCA,
+                  cambio: CAMBIO_MINIMO_SUELO, puntos: PUNTOS_AL_PASO,
+                })}
               </p>
-              <p>
-                El suelo cubierto se compara con el mismo lugar, a menos
-                de {RADIO_MISMO_LUGAR_M} m, y en la misma época de otro año, con
-                hasta {DIAS_MISMA_EPOCA} días de diferencia. Esos dos números son criterio de
-                acequia. Un cambio se nombra desde {CAMBIO_MINIMO_SUELO} puntos: es lo que
-                pueden diferir dos caminatas de {PUNTOS_AL_PASO} puntos sin que haya cambiado
-                nada. Si mediste en varios lugares, cuenta el que más cayó.
-              </p>
-              <p>
-                Las mediciones salen de esta bitácora: son las que traen un porcentaje y
-                dicen «suelo cubierto» en la nota.
-              </p>
+              <p>{t('Las mediciones salen de esta bitácora: son las que traen un porcentaje y dicen «suelo cubierto» en la nota.')}</p>
               <ul className="list-disc space-y-1 pl-4">
-                {FUENTES_REGENERACION.map((f) => <li key={f}>{f}</li>)}
+                {FUENTES_REGENERACION.map((f) => <li key={f}>{t(f)}</li>)}
               </ul>
             </div>
           </details>

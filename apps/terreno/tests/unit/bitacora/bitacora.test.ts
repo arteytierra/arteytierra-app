@@ -6,6 +6,7 @@ import {
   aEntrada, caminoFoto, esCategoria, esUnidad, validarEntrada,
   type EntradaNueva,
 } from '@/lib/bitacora';
+import { oracion } from '@/lib/aviso';
 
 /**
  * El guardia de la bitácora de campo.
@@ -42,52 +43,56 @@ const BUENA: EntradaNueva = {
 /** El reloj se inyecta: un test que dependa de la fecha real se rompe solo mañana. */
 const HOY = new Date('2026-12-21T15:00:00Z');
 
+/** Lo que se lee en pantalla cuando la entrada no se puede guardar. */
+const queFalta = (e: EntradaNueva): string | null => {
+  const aviso = validarEntrada(e, HOY);
+  return aviso && oracion(aviso);
+};
+
 describe('una entrada bien formada pasa', () => {
   it('la entrada mínima es válida', () => {
-    expect(validarEntrada(BUENA, HOY)).toBeNull();
+    expect(queFalta(BUENA)).toBeNull();
   });
 
   it('con medición y unidad también', () => {
-    expect(validarEntrada(
-      { ...BUENA, medicion_valor: 1.2, medicion_unidad: 'm' }, HOY,
-    )).toBeNull();
+    expect(queFalta({ ...BUENA, medicion_valor: 1.2, medicion_unidad: 'm' })).toBeNull();
   });
 
   it('una entrada de hace diez años es válida: alguien carga una foto vieja', () => {
-    expect(validarEntrada({ ...BUENA, fecha: '2016-03-04' }, HOY)).toBeNull();
+    expect(queFalta({ ...BUENA, fecha: '2016-03-04' })).toBeNull();
   });
 });
 
 describe('lo que la validación rechaza', () => {
   it('sin proyecto no hay entrada', () => {
-    expect(validarEntrada({ ...BUENA, proyecto_id: '' }, HOY)).toMatch(/proyecto/);
+    expect(queFalta({ ...BUENA, proyecto_id: '' })).toMatch(/proyecto/);
   });
 
   /** Lo que todavía no pasó no se observa. */
   it('una fecha futura no se puede anotar', () => {
-    expect(validarEntrada({ ...BUENA, fecha: '2027-01-15' }, HOY)).toMatch(/todavía no pasó/);
+    expect(queFalta({ ...BUENA, fecha: '2027-01-15' })).toMatch(/todavía no pasó/);
   });
 
   it('pero el día siguiente se acepta, por el huso horario de quien carga', () => {
-    expect(validarEntrada({ ...BUENA, fecha: '2026-12-22' }, HOY)).toBeNull();
+    expect(queFalta({ ...BUENA, fecha: '2026-12-22' })).toBeNull();
   });
 
   it('una fecha que no existe se rechaza', () => {
-    expect(validarEntrada({ ...BUENA, fecha: 'ayer' }, HOY)).toBeTruthy();
+    expect(queFalta({ ...BUENA, fecha: 'ayer' })).toBeTruthy();
   });
 
   it('sin punto no hay entrada', () => {
-    expect(validarEntrada({ ...BUENA, lat: NaN }, HOY)).toMatch(/Falta el punto/);
-    expect(validarEntrada({ ...BUENA, lng: 999 }, HOY)).toMatch(/Falta el punto/);
+    expect(queFalta({ ...BUENA, lat: NaN })).toMatch(/Falta el punto/);
+    expect(queFalta({ ...BUENA, lng: 999 })).toMatch(/Falta el punto/);
   });
 
   it('una nota vacía se rechaza, aunque haya foto', () => {
-    const r = validarEntrada({ ...BUENA, nota: '   ', fotos: ['u/p/a.webp'] }, HOY);
+    const r = queFalta({ ...BUENA, nota: '   ', fotos: ['u/p/a.webp'] });
     expect(r).toMatch(/Escribí qué viste/);
   });
 
   it('una nota más larga que el tope se rechaza', () => {
-    expect(validarEntrada({ ...BUENA, nota: 'a'.repeat(MAX_NOTA + 1) }, HOY)).toBeTruthy();
+    expect(queFalta({ ...BUENA, nota: 'a'.repeat(MAX_NOTA + 1) })).toBeTruthy();
   });
 
   /**
@@ -96,28 +101,26 @@ describe('lo que la validación rechaza', () => {
    * pensando en metros y otro lo lee como milímetros.
    */
   it('un valor sin unidad se rechaza, y lo dice con esas palabras', () => {
-    const r = validarEntrada({ ...BUENA, medicion_valor: 1.2 }, HOY);
+    const r = queFalta({ ...BUENA, medicion_valor: 1.2 });
     expect(r).toMatch(/sin unidad es un número sin significado/);
   });
 
   it('una unidad sin valor también', () => {
-    expect(validarEntrada({ ...BUENA, medicion_unidad: 'm' }, HOY)).toMatch(/unidad pero no el valor/);
+    expect(queFalta({ ...BUENA, medicion_unidad: 'm' })).toMatch(/unidad pero no el valor/);
   });
 
   it('una unidad que no existe se rechaza', () => {
-    const r = validarEntrada(
-      { ...BUENA, medicion_valor: 3, medicion_unidad: 'pulgadas' as never }, HOY,
-    );
+    const r = queFalta({ ...BUENA, medicion_valor: 3, medicion_unidad: 'pulgadas' as never });
     expect(r).toBeTruthy();
   });
 
   it('más fotos que el tope se rechazan', () => {
     const fotos = Array.from({ length: MAX_FOTOS + 1 }, (_, i) => `u/p/${i}.webp`);
-    expect(validarEntrada({ ...BUENA, fotos }, HOY)).toBeTruthy();
+    expect(queFalta({ ...BUENA, fotos })).toBeTruthy();
   });
 
   it('una categoría inventada se rechaza', () => {
-    expect(validarEntrada({ ...BUENA, categoria: 'cosecha' as never }, HOY)).toBeTruthy();
+    expect(queFalta({ ...BUENA, categoria: 'cosecha' as never })).toBeTruthy();
   });
 });
 

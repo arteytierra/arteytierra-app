@@ -8400,4 +8400,396 @@ export const pt: Catalogo = {
   'nov': 'nov',
   'dic': 'dez',
 
+  // ─── La bitácora de campo ──────────────────────────────────────────────────
+  'La memoria del predio': 'A memória da propriedade',
+  'Lo que viste parado en el lugar: cómo trabajó una zanja en la tormenta, hasta dónde llegó el agua en la represa, la cárcava que antes no estaba. Todo lo demás que acequia sabe de este predio lo calculó a partir de datos de satélite; esto lo sabe porque fuiste.':
+    'O que você viu estando no lugar: como uma vala trabalhou na tempestade, até onde a água chegou na barragem, a voçoroca que antes não estava. Todo o resto que acequia sabe desta propriedade foi calculado a partir de dados de satélite; isto se sabe porque você foi.',
+  '*No es la bitácora de diseño.* Esa es la Escala de permanencia del mapa, donde se anota lo que se decidió. Acá va lo que pasó, y no se deshace: una decisión se revisa, una tormenta no.':
+    '*Não é o diário de projeto.* Esse é a Escala de permanência do mapa, onde se anota o que foi decidido. Aqui vai o que aconteceu, e isso não se desfaz: uma decisão se revisa, uma tempestade não.',
+  'Este navegador no sabe dónde está. Escribí las coordenadas.':
+    'Este navegador não sabe onde está. Escreva as coordenadas.',
+  'No se pudo tomar la ubicación. Escribí las coordenadas o usá el centro del predio.':
+    'Não foi possível obter a localização. Escreva as coordenadas ou use o centro da propriedade.',
+  'Anotado.': 'Anotado.',
+  'No se pudo guardar la entrada.': 'Não foi possível salvar a anotação.',
+  '¿Borrar esta entrada y su foto? No se puede deshacer.':
+    'Apagar esta anotação e a foto dela? Não dá para desfazer.',
+  'No se pudo borrar la entrada.': 'Não foi possível apagar a anotação.',
+  'La bitácora se anota sobre un proyecto guardado, porque lo que se registra es lo que pasó en *ese* predio. Dibujá el terreno en el mapa y guardalo; después volvé acá.':
+    'As anotações se fazem sobre um projeto salvo, porque o que se registra é o que aconteceu *naquela* propriedade. Desenhe o terreno no mapa e salve; depois volte aqui.',
+  '*La bitácora todavía no está instalada en la base.* La pantalla está publicada, pero la tabla que guarda las entradas no se creó. Nada de lo que cargues acá se guardaría, así que el formulario no se muestra.':
+    '*O caderno ainda não está instalado na base de dados.* A tela está publicada, mas a tabela que guarda as anotações não foi criada. Nada do que você carregasse aqui seria salvo, então o formulário não aparece.',
+  'Ir a anotar lo que viste': 'Ir anotar o que você viu',
+  'Anotar lo que viste': 'Anotar o que você viu',
+  '¿Cuándo pasó?': 'Quando aconteceu?',
+  '¿De qué se trata?': 'Do que se trata?',
+  '¿Qué viste?': 'O que você viu?',
+  'La zanja de la loma trabajó toda la tormenta y desbordó por el extremo norte, donde el camellón quedó bajo.':
+    'A vala do alto trabalhou durante toda a tempestade e transbordou pela ponta norte, onde o camalhão ficou baixo.',
+  '¿Dónde?': 'Onde?',
+  'Buscando…': 'Procurando…',
+  'Estoy acá (GPS)': 'Estou aqui (GPS)',
+  'El centro del predio': 'O centro da propriedade',
+  '¿Mediste algo? (opcional)': 'Mediu alguma coisa? (opcional)',
+  'Unidad…': 'Unidade…',
+  'Lo que midas queda guardado como medición tuya, con la fecha, y no se mezcla nunca con lo que calcularon los análisis: son dos cosas distintas y la app las muestra separadas.':
+    'O que você medir fica salvo como medição sua, com a data, e nunca se mistura com o que as análises calcularam: são duas coisas diferentes e o app as mostra separadas.',
+  'Cómo medir el suelo cubierto': 'Como medir o solo coberto',
+  'Fotos (hasta {maximo})': 'Fotos (até {maximo})',
+  'sacar': 'tirar',
+  'Anotar': 'Anotar',
+  'Lo anotado': 'O que foi anotado',
+  'No se pudo leer lo anotado.': 'Não foi possível ler as anotações.',
+  'Todavía no hay ninguna entrada en este predio. La primera suele ser la foto de una obra después de la primera lluvia fuerte: es la única forma de saber si funcionó.':
+    'Ainda não há nenhuma anotação nesta propriedade. A primeira costuma ser a foto de uma obra depois da primeira chuva forte: é a única maneira de saber se funcionou.',
+  'borrar': 'apagar',
+  'La entrada tiene que pertenecer a un proyecto guardado.':
+    'A anotação tem que pertencer a um projeto salvo.',
+  'Poné la fecha en que pasó.': 'Coloque a data em que aconteceu.',
+  'Esa fecha no existe.': 'Essa data não existe.',
+  'No se puede anotar algo que todavía no pasó.':
+    'Não dá para anotar algo que ainda não aconteceu.',
+  'Falta el punto donde pasó: tocá «Estoy acá», usá el centro del predio o escribí las coordenadas.':
+    'Falta o ponto onde aconteceu: toque em «Estou aqui», use o centro da propriedade ou escreva as coordenadas.',
+  'Elegí de qué se trata.': 'Escolha do que se trata.',
+  'Escribí qué viste. Una foto sola no dice qué se estaba mirando.':
+    'Escreva o que você viu. Uma foto sozinha não diz o que se estava olhando.',
+  'La nota no puede pasar de {maximo} caracteres.':
+    'A nota não pode passar de {maximo} caracteres.',
+  'La medición tiene que ser un número.': 'A medição tem que ser um número.',
+  'Una medición sin unidad es un número sin significado: elegí la unidad.':
+    'Uma medição sem unidade é um número sem significado: escolha a unidade.',
+  'Pusiste la unidad pero no el valor medido.': 'Você colocou a unidade, mas não o valor medido.',
+  'Hasta {maximo} fotos por entrada.': 'Até {maximo} fotos por anotação.',
+  'milímetros (lluvia del pluviómetro, espesor)': 'milímetros (chuva do pluviômetro, espessura)',
+  'centímetros': 'centímetros',
+  'metros (profundidad, altura, largo)': 'metros (profundidade, altura, comprimento)',
+  'metros cúbicos': 'metros cúbicos',
+  'litros por segundo (caudal de una vertiente o una salida)':
+    'litros por segundo (vazão de uma mina de água ou de uma saída)',
+  'hectáreas': 'hectares',
+  'por ciento (cobertura, humedad declarada por un aparato)':
+    'por cento (cobertura, umidade informada por um aparelho)',
+
+  // ─── Cómo medir el suelo cubierto ──────────────────────────────────────────
+  'Elegí un lugar que represente al campo, parate donde vas a empezar y tocá «Estoy acá».':
+    'Escolha um lugar que represente o campo, pare onde vai começar e toque em «Estou aqui».',
+  'Hacé una marca en la punta de la bota y caminá derecho. Cada dos pasos, mirá qué hay debajo de la marca.':
+    'Faça uma marca na ponta da bota e caminhe em linha reta. A cada dois passos, olhe o que há debaixo da marca.',
+  'Si hay pasto u hojarasca, o lo tapa un arbusto, está cubierto. Si es tierra o piedra a la vista, no.':
+    'Se há capim ou serrapilheira, ou se um arbusto o tapa, está coberto. Se é terra ou pedra à vista, não.',
+  'Contá {puntos} puntos. Los que estaban cubiertos son el porcentaje: anotalo donde dice «¿Mediste algo?».':
+    'Conte {puntos} pontos. Os que estavam cobertos são a porcentagem: anote onde diz «Mediu alguma coisa?».',
+  'Agregá en la nota para qué lado caminaste. El año que viene repetilo igual, en la misma época y desde el mismo punto.':
+    'Acrescente na nota para que lado você caminhou. No ano que vem repita igual, na mesma época e a partir do mesmo ponto.',
+  'Es el método del punto al paso (Evans y Love, 1957).':
+    'É o método do ponto a passo (Evans e Love, 1957).',
+  'Suelo cubierto, {puntos} puntos al paso.': 'Solo coberto, {puntos} pontos a passo.',
+
+  // ─── Los días y las fechas de una medición ─────────────────────────────────
+  'domingo': 'domingo',
+  'lunes': 'segunda',
+  'martes': 'terça',
+  'miércoles': 'quarta',
+  'jueves': 'quinta',
+  'viernes': 'sexta',
+  'sábado': 'sábado',
+  'hace menos de una hora': 'há menos de uma hora',
+  'hace una hora': 'há uma hora',
+  'hace {horas} horas': 'há {horas} horas',
+
+  // ─── El pronóstico del predio ──────────────────────────────────────────────
+  'No se pudo traer el pronóstico.': 'Não foi possível trazer a previsão.',
+  'Lo que viene': 'O que vem por aí',
+  'Trayendo el pronóstico del predio…': 'Trazendo a previsão da propriedade…',
+  'Pronóstico del predio': 'Previsão da propriedade',
+  'Nada que amerite ir a ver: no se pronostican lluvias grandes para este punto ni mínimas bajo cero en los próximos días.':
+    'Nada que justifique ir ver: não há previsão de chuvas grandes para este ponto nem de mínimas abaixo de zero nos próximos dias.',
+  'Mínima': 'Mínima',
+  'Máxima': 'Máxima',
+  'Sin la serie climática de este punto no se puede decir si una lluvia es grande acá: los milímetros están, los avisos de lluvia no. Los de helada no la necesitan.':
+    'Sem a série climática deste ponto não dá para dizer se uma chuva é grande aqui: os milímetros aparecem, os avisos de chuva não. Os de geada não precisam dela.',
+  'Buscando la serie climática del punto para saber si esta lluvia es grande acá…':
+    'Buscando a série climática do ponto para saber se esta chuva é grande aqui…',
+  'modelo corrido {cuando}': 'modelo rodado {cuando}',
+  'MET Norway, Locationforecast 2.0 (modelo global, 9 días)':
+    'MET Norway, Locationforecast 2.0 (modelo global, 9 dias)',
+  'Datos del Instituto Meteorológico de Noruega (MET Norway)':
+    'Dados do Instituto Meteorológico da Noruega (MET Norway)',
+  'Se pronostican {mm} mm de lluvia en el día. Una lluvia diaria así vuelve acá cada {retorno} años.':
+    'A previsão é de {mm} mm de chuva no dia. Uma chuva diária assim volta aqui a cada {retorno} anos.',
+  'Se pronostican {mm} mm de lluvia en el día: una lluvia que en este punto vuelve cada {retorno} años.':
+    'A previsão é de {mm} mm de chuva no dia: uma chuva que neste ponto volta a cada {retorno} anos.',
+  'Se pronostican {mm} mm de lluvia en el día, más que la lluvia diaria que en este punto vuelve cada 100 años.':
+    'A previsão é de {mm} mm de chuva no dia, mais que a chuva diária que neste ponto volta a cada 100 anos.',
+  'La mínima baja a {tmin} °C.': 'A mínima cai a {tmin} °C.',
+  'Es el día de ir a ver la obra trabajando: por dónde entra el agua, si el vertedero descarga, hasta dónde sube la represa. Miralo desde un lugar alto: no cruces agua que corre ni te pares aguas abajo de un muro. Si hay movimiento de tierra abierto, conviene taparlo antes.':
+    'É o dia de ir ver a obra trabalhando: por onde a água entra, se o vertedouro descarrega, até onde a barragem sobe. Olhe de um lugar alto: não atravesse água correndo nem fique a jusante de um barramento. Se há movimento de terra aberto, convém cobri-lo antes.',
+  'Mirá la plantación nueva y dónde se queda el aire frío. Lo que veas, anotalo.':
+    'Olhe a plantação nova e onde o ar frio fica parado. O que você vir, anote.',
+
+  // ─── Los avisos de lluvia por correo ───────────────────────────────────────
+  'No se pudo leer si los tenés prendidos. Recargá la página para probar de nuevo.':
+    'Não foi possível ler se eles estão ligados. Recarregue a página para tentar de novo.',
+  'No se pudieron actualizar los avisos con el lugar nuevo del predio.':
+    'Não foi possível atualizar os avisos com o novo lugar da propriedade.',
+  'No se pudieron apagar. Siguen prendidos: probá de nuevo.':
+    'Não foi possível desligar. Continuam ligados: tente de novo.',
+  'No se pudieron prender. Probá de nuevo.': 'Não foi possível ligar. Tente de novo.',
+  'Avisame por correo antes de una lluvia grande': 'Me avise por e-mail antes de uma chuva grande',
+  'Para prenderlos hace falta la serie climática de este punto, que dice qué lluvia es grande acá.':
+    'Para ligá-los é preciso a série climática deste ponto, que diz que chuva é grande aqui.',
+  'A {correo}, hasta {dias} días antes, si se pronostican {mm} mm o más en un día: la lluvia que acá vuelve cada {anios} años. Es un pronóstico, no una alerta oficial.':
+    'Para {correo}, até {dias} dias antes, se a previsão for de {mm} mm ou mais em um dia: a chuva que aqui volta a cada {anios} anos. É uma previsão, não um alerta oficial.',
+  'Última revisión: {cuando}. Se revisa una vez por día.':
+    'Última revisão: {cuando}. A revisão é feita uma vez por dia.',
+  'Todavía no se revisó: se revisa una vez por día.':
+    'Ainda não foi revisado: a revisão é feita uma vez por dia.',
+  'Hace más de dos días que no se puede revisar este predio. Por ahora no cuentes con el correo: seguí el pronóstico por tu cuenta.':
+    'Faz mais de dois dias que não é possível revisar esta propriedade. Por enquanto não conte com o e-mail: acompanhe a previsão por sua conta.',
+
+  // ─── El espejo de agua, desde el satélite ──────────────────────────────────
+  'Cómo viene el agua': 'Como está a água',
+  'Midiendo el espejo de agua del predio desde satélite…':
+    'Medindo o espelho de água da propriedade por satélite…',
+  'El espejo de agua del predio': 'O espelho de água da propriedade',
+  'Despejado': 'Sem nuvens',
+  'tapado': 'encoberto',
+  'muy chico': 'muito pequeno',
+  'Se mide con el índice NDWI sobre imágenes de 10 m por píxel, descartando las fechas con menos del {minimo} % del predio despejado. Un techo metálico o un manto de nieve pueden contarse como agua, y un espejo chico queda dentro del error de borde: esto dice cómo viene, no reemplaza ir a medir.':
+    'Mede-se com o índice NDWI sobre imagens de 10 m por pixel, descartando as datas com menos de {minimo} % da propriedade sem nuvens. Um telhado metálico ou um manto de neve podem contar como água, e um espelho pequeno fica dentro do erro de borda: isto diz como está, não substitui ir medir.',
+  'Copernicus Sentinel-2 L2A, índice NDWI (McFeeters, 1996)':
+    'Copernicus Sentinel-2 L2A, índice NDWI (McFeeters, 1996)',
+  'En ese período no hubo ninguna imagen utilizable del predio.':
+    'Nesse período não houve nenhuma imagem aproveitável da propriedade.',
+  'Las {fechas} fechas con imagen quedaron tapadas por nubes. No hay medición, pero tampoco quiere decir que no haya agua.':
+    'As {fechas} datas com imagem ficaram encobertas por nuvens. Não há medição, mas isso também não quer dizer que não haja água.',
+  'El {fecha} había {ha} ha de espejo de agua adentro del predio.':
+    'Em {fecha} havia {ha} ha de espelho de água dentro da propriedade.',
+  'El espejo creció de {antes} a {ahora} ha entre el {fecha_antes} y el {fecha_ahora}.':
+    'O espelho cresceu de {antes} para {ahora} ha entre {fecha_antes} e {fecha_ahora}.',
+  'El espejo bajó de {antes} a {ahora} ha entre el {fecha_antes} y el {fecha_ahora}.':
+    'O espelho diminuiu de {antes} para {ahora} ha entre {fecha_antes} e {fecha_ahora}.',
+  'El espejo se mantuvo cerca de {ha} ha entre el {fecha_antes} y el {fecha_ahora}.':
+    'O espelho se manteve perto de {ha} ha entre {fecha_antes} e {fecha_ahora}.',
+  'Hay agua adentro del predio, pero el espejo es más chico que {minimo} ha y a 10 m por píxel eso es todo borde: se ve que está, no cuánto mide.':
+    'Há água dentro da propriedade, mas o espelho é menor que {minimo} ha e a 10 m por pixel isso é tudo borda: dá para ver que está ali, não quanto mede.',
+  'No se detectó agua abierta adentro del predio en ninguna de las {fechas} fechas despejadas.':
+    'Não foi detectada água aberta dentro da propriedade em nenhuma das {fechas} datas sem nuvens.',
+  'Si el agua subió, es el momento de ver hasta dónde llegó y si el vertedero trabajó. Sacá la foto desde el mismo lugar de la vez anterior.':
+    'Se a água subiu, é a hora de ver até onde chegou e se o vertedouro trabalhou. Tire a foto do mesmo lugar da vez anterior.',
+  'Una bajada fuerte puede ser consumo, evaporación o una pérdida. Mirá el pie del muro y el vaso.':
+    'Uma queda forte pode ser consumo, evaporação ou uma perda. Olhe o pé do barramento e a bacia de acumulação.',
+  'No se pudo medir el espejo de agua.': 'Não foi possível medir o espelho de água.',
+
+  // ─── El vigor de la vegetación, desde el satélite ──────────────────────────
+  '{min} a {max}': '{min} a {max}',
+  'Cómo viene la vegetación': 'Como está a vegetação',
+  'Midiendo el vigor de la vegetación. La primera vez puede tardar casi un minuto: son unos diez años de imágenes de este predio.':
+    'Medindo o vigor da vegetação. A primeira vez pode levar quase um minuto: são uns dez anos de imagens desta propriedade.',
+  'El vigor del campo, contra sus propios años':
+    'O vigor do campo, comparado com seus próprios anos',
+  'El servicio no alcanzó a entregar {anios}, así que la comparación está hecha con menos años. Volvé a abrir esta pantalla en un rato: lo que ya llegó queda guardado y se piden sólo los que faltan.':
+    'O serviço não conseguiu entregar {anios}, então a comparação foi feita com menos anos. Abra esta tela de novo daqui a pouco: o que já chegou fica salvo e só se pedem os que faltam.',
+  'Vigor, mes por mes': 'Vigor, mês a mês',
+  'Agua en la vegetación, mes por mes': 'Água na vegetação, mês a mês',
+  'Los mismos datos, en una tabla': 'Os mesmos dados, em uma tabela',
+  'Vigor': 'Vigor',
+  'Otros años': 'Outros anos',
+  'Fecha por fecha': 'Data por data',
+  'Cada fila es una pasada del satélite. Las que dicen «tapado» tenían menos del {minimo} % del predio a la vista y no entran en ninguna cuenta.':
+    'Cada linha é uma passagem do satélite. As que dizem «encoberto» tinham menos de {minimo} % da propriedade à vista e não entram em nenhuma conta.',
+  '*El vigor no tiene un valor bueno.* Es el índice NDVI: qué tan verde y tupida está la vegetación, de 0 en el suelo pelado a cerca de 1 en un monte en plena hoja. Un pastizal sano de una zona seca da un número que en una húmeda sería malo, y por eso se compara con este mismo campo en los mismos meses. Un cambio se nombra recién cuando pasa de {cambio}, que es lo que la medición distingue.':
+    '*O vigor não tem um valor bom.* É o índice NDVI: quão verde e fechada está a vegetação, de 0 no solo exposto a perto de 1 em uma mata em plena folha. Um campo nativo sadio de uma zona seca dá um número que em uma úmida seria ruim, e por isso se compara com este mesmo campo nos mesmos meses. Só se fala em mudança quando ela passa de {cambio}, que é o que a medição distingue.',
+  'Es el promedio de todo el predio, sin el agua, en píxeles de {lado} m. Una cosecha, un lote arado o un cambio de cultivo lo mueven igual que una seca. El agua es el índice NDMI: la que hay en las hojas y en el suelo a la vista, no la que hay en profundidad. La lluvia sale de una grilla de unos 50 km: sirve para saber si llovió más o menos que otros años, no cuánto llovió en tu predio.':
+    'É a média de toda a propriedade, sem a água, em pixels de {lado} m. Uma colheita, um talhão arado ou uma troca de cultura mexem nela tanto quanto uma seca. A água é o índice NDMI: a que há nas folhas e no solo à vista, não a que há em profundidade. A chuva sai de uma grade de uns 50 km: serve para saber se choveu mais ou menos que em outros anos, não quanto choveu na sua propriedade.',
+  'Los últimos doce meses': 'Os últimos doze meses',
+  'Entre qué valores anduvo en los años anteriores': 'Entre que valores andou nos anos anteriores',
+  'El del medio': 'O do meio',
+  '{titulo}. Con las flechas se recorre mes por mes; los mismos datos están en la tabla de abajo.':
+    '{titulo}. Com as setas se percorre mês a mês; os mesmos dados estão na tabela abaixo.',
+  'sin una pasada despejada': 'sem uma passagem sem nuvens',
+  'Otros años: {min} a {max}': 'Outros anos: {min} a {max}',
+  'Lluvia: {mm} mm': 'Chuva: {mm} mm',
+  'Copernicus Sentinel-2 L2A, índices NDVI (Rouse et al., 1974) y NDMI (Gao, 1996; Wilson y Sader, 2002)':
+    'Copernicus Sentinel-2 L2A, índices NDVI (Rouse et al., 1974) e NDMI (Gao, 1996; Wilson e Sader, 2002)',
+  'NASA POWER, precipitación diaria corregida (PRECTOTCORR)':
+    'NASA POWER, precipitação diária corrigida (PRECTOTCORR)',
+  'Píxeles de {lado} m que entran en el predio: {pixeles}. Hacen falta {minimo}: con menos, casi todo lo que se mide es el borde, mezclado con lo del vecino.':
+    'Pixels de {lado} m que cabem na propriedade: {pixeles}. São necessários {minimo}: com menos, quase tudo o que se mede é a borda, misturada com a do vizinho.',
+  'No hubo ninguna pasada con el predio despejado, así que no hay vigor para mostrar.':
+    'Não houve nenhuma passagem com a propriedade sem nuvens, então não há vigor para mostrar.',
+  'En {mes} de {anio} no hubo ninguna pasada con el predio despejado. Ese mes no tiene medición y no se completa con los de al lado.':
+    'Em {mes} de {anio} não houve nenhuma passagem com a propriedade sem nuvens. Esse mês não tem medição e não se completa com os vizinhos.',
+  'En {mes} de {anio} el vigor fue {valor}. Para saber si es mucho o poco en este campo hacen falta {minimo} años anteriores con {mes} medido, y por ahora hay {n}.':
+    'Em {mes} de {anio} o vigor foi {valor}. Para saber se é muito ou pouco neste campo são necessários {minimo} anos anteriores com {mes} medido, e por enquanto há {n}.',
+  'En {mes} de {anio} el vigor fue {valor}, más bajo que lo habitual: en {n} años anteriores {mes} dio entre {min} y {max}, con {mediana} al medio.':
+    'Em {mes} de {anio} o vigor foi {valor}, mais baixo que o habitual: em {n} anos anteriores {mes} deu entre {min} e {max}, com {mediana} no meio.',
+  'En {mes} de {anio} el vigor fue {valor}, dentro de lo habitual: en {n} años anteriores {mes} dio entre {min} y {max}, con {mediana} al medio.':
+    'Em {mes} de {anio} o vigor foi {valor}, dentro do habitual: em {n} anos anteriores {mes} deu entre {min} e {max}, com {mediana} no meio.',
+  'En {mes} de {anio} el vigor fue {valor}, más alto que lo habitual: en {n} años anteriores {mes} dio entre {min} y {max}, con {mediana} al medio.':
+    'Em {mes} de {anio} o vigor foi {valor}, mais alto que o habitual: em {n} anos anteriores {mes} deu entre {min} e {max}, com {mediana} no meio.',
+  'La vegetación tiene menos agua que lo habitual para {mes}: {valor}, contra {mediana} al medio de los otros años.':
+    'A vegetação tem menos água que o habitual para {mes}: {valor}, contra {mediana} no meio dos outros anos.',
+  'La vegetación tiene el agua habitual para {mes}: {valor}, contra {mediana} al medio de los otros años.':
+    'A vegetação tem a água habitual para {mes}: {valor}, contra {mediana} no meio dos outros anos.',
+  'La vegetación tiene más agua que lo habitual para {mes}: {valor}, contra {mediana} al medio de los otros años.':
+    'A vegetação tem mais água que o habitual para {mes}: {valor}, contra {mediana} no meio dos outros anos.',
+  'No hay lluvia medida para esos meses, así que no se puede decir cuánto de eso lo hizo el cielo.':
+    'Não há chuva medida para esses meses, então não dá para dizer quanto disso foi o céu que fez.',
+  'Llovió menos: {mm} mm entre {desde} y {hasta}, contra {mediana} al medio de esos mismos años. La seca alcanza para explicarlo y esto no dice nada malo del manejo.':
+    'Choveu menos: {mm} mm entre {desde} e {hasta}, contra {mediana} no meio desses mesmos anos. A seca basta para explicar e isto não diz nada de ruim do manejo.',
+  'No es por falta de lluvia: cayeron {mm} mm entre {desde} y {hasta}, contra {mediana} al medio de esos mismos años.':
+    'Não é por falta de chuva: caíram {mm} mm entre {desde} e {hasta}, contra {mediana} no meio desses mesmos anos.',
+  'Y con menos lluvia: {mm} mm entre {desde} y {hasta}, contra {mediana} al medio de esos mismos años. El campo sostuvo el verde con menos agua.':
+    'E com menos chuva: {mm} mm entre {desde} e {hasta}, contra {mediana} no meio desses mesmos anos. O campo sustentou o verde com menos água.',
+  'La lluvia también fue la habitual: {mm} mm entre {desde} y {hasta}, contra {mediana} al medio de esos mismos años.':
+    'A chuva também foi a habitual: {mm} mm entre {desde} e {hasta}, contra {mediana} no meio desses mesmos anos.',
+  'Y con más lluvia: {mm} mm entre {desde} y {hasta}, contra {mediana} al medio de esos mismos años. El agua de más no se convirtió en más pasto.':
+    'E com mais chuva: {mm} mm entre {desde} e {hasta}, contra {mediana} no meio desses mesmos anos. A água a mais não virou mais pasto.',
+  'Llovió más: {mm} mm entre {desde} y {hasta}, contra {mediana} al medio de esos mismos años. Con más agua el campo se pone más verde, así que esto todavía no es una mejora.':
+    'Choveu mais: {mm} mm entre {desde} e {hasta}, contra {mediana} no meio desses mesmos anos. Com mais água o campo fica mais verde, então isto ainda não é uma melhora.',
+  'No es por la lluvia: cayeron {mm} mm entre {desde} y {hasta}, contra {mediana} al medio de esos mismos años.':
+    'Não é pela chuva: caíram {mm} mm entre {desde} e {hasta}, contra {mediana} no meio desses mesmos anos.',
+  'Andá a ver qué cambió. Un pastoreo más cargado, un corte, una cosecha, una helada, una plaga o el fuego dan exactamente este número, y desde arriba no se distinguen.':
+    'Vá ver o que mudou. Um pastoreio mais pesado, um corte, uma colheita, uma geada, uma praga ou o fogo dão exatamente este número, e de cima não se distinguem.',
+  'Andá a ver dónde está más verde. Si es donde hiciste la obra, el descanso o la plantación, sacá la foto y anotalo.':
+    'Vá ver onde está mais verde. Se for onde você fez a obra, o descanso ou a plantação, tire a foto e anote.',
+  'Andá a ver por dónde se fue el agua después de la última lluvia fuerte: si corrió, si se encharcó o si el suelo está pelado.':
+    'Vá ver por onde a água foi embora depois da última chuva forte: se correu, se encharcou ou se o solo está exposto.',
+  'No se pudo medir el vigor de la vegetación.': 'Não foi possível medir o vigor da vegetação.',
+
+  // ─── El indicador de regeneración hídrica ──────────────────────────────────
+  'Regeneración hídrica': 'Regeneração hídrica',
+  '¿El predio se está regenerando?': 'A propriedade está se regenerando?',
+  'No se pudieron leer los datos del proyecto. Volvé a abrir esta pantalla en un rato.':
+    'Não foi possível ler os dados do projeto. Abra esta tela de novo daqui a pouco.',
+  'Esperando lo que mide el satélite. El resultado sale cuando llega todo, para no decir una cosa ahora y otra en un minuto.':
+    'Esperando o que o satélite mede. O resultado sai quando chega tudo, para não dizer uma coisa agora e outra daqui a um minuto.',
+  'Leyendo el proyecto…': 'Lendo o projeto…',
+  'El satélite no contestó del todo, así que falta parte de lo que mide.':
+    'O satélite não respondeu por completo, então falta parte do que ele mede.',
+  'Para saberlo mejor': 'Para saber melhor',
+  'Medir el suelo cubierto': 'Medir o solo coberto',
+  'Cómo se arma y de dónde sale': 'Como se monta e de onde sai',
+  '*No hay una nota, y es a propósito.* Para sumar todo en un número habría que decidir cuánto carbono vale un milímetro de agua, y eso no lo publicó nadie. Se usa la regla del indicador ODS 15.3.1 de Naciones Unidas para juntar partes que no se suman: si una empeora, el conjunto empeora. Las partes son otras, así que esto no es ese indicador.':
+    '*Não há uma nota, e é de propósito.* Para somar tudo em um número seria preciso decidir quanto carbono vale um milímetro de água, e isso ninguém publicou. Usa-se a regra do indicador ODS 15.3.1 das Nações Unidas para juntar partes que não se somam: se uma piora, o conjunto piora. As partes são outras, então isto não é esse indicador.',
+  'Se califican la cobertura y el agua que entra al suelo, porque se pueden volver a medir y se sabe cuánto error tienen. El agua guardada y el carbono se muestran sin calificar.':
+    'Avaliam-se a cobertura e a água que entra no solo, porque podem ser medidas de novo e se sabe quanto erro têm. A água guardada e o carbono aparecem sem avaliação.',
+  'El suelo cubierto se compara con el mismo lugar, a menos de {radio} m, y en la misma época de otro año, con hasta {dias} días de diferencia. Esos dos números son criterio de acequia. Un cambio se nombra desde {cambio} puntos: es lo que pueden diferir dos caminatas de {puntos} puntos sin que haya cambiado nada. Si mediste en varios lugares, cuenta el que más cayó.':
+    'O solo coberto se compara com o mesmo lugar, a menos de {radio} m, e na mesma época de outro ano, com até {dias} dias de diferença. Esses dois números são critério de acequia. Só se fala em mudança a partir de {cambio} pontos: é o que podem diferir duas caminhadas de {puntos} pontos sem que nada tenha mudado. Se você mediu em vários lugares, vale o que mais caiu.',
+  'Las mediciones salen de esta bitácora: son las que traen un porcentaje y dicen «suelo cubierto» en la nota.':
+    'As medições saem deste caderno: são as que trazem uma porcentagem e dizem «solo coberto» na nota.',
+  'Naciones Unidas, metadatos del indicador ODS 15.3.1, principio «One Out, All Out»':
+    'Nações Unidas, metadados do indicador ODS 15.3.1, princípio «One Out, All Out»',
+  'USDA NRCS, TR-55 «Urban Hydrology for Small Watersheds», 2.ª ed. (1986), tablas 2-2c y 2-2d':
+    'USDA NRCS, TR-55 «Urban Hydrology for Small Watersheds», 2.ª ed. (1986), tabelas 2-2c e 2-2d',
+  'Evans y Love (1957), «The Step-Point Method of Sampling», J. Range Management 10, 208-212':
+    'Evans e Love (1957), «The Step-Point Method of Sampling», J. Range Management 10, 208-212',
+  'Evans y Geerken (2004) y Wessels et al. (2007), J. Arid Environments 57 y 68: el vigor sin la lluvia':
+    'Evans e Geerken (2004) e Wessels et al. (2007), J. Arid Environments 57 e 68: o vigor sem a chuva',
+  'Agua guardada': 'Água guardada',
+  'Agua que entra al suelo': 'Água que entra no solo',
+  'Carbono del suelo': 'Carbono do solo',
+  'el agua que entra al suelo': 'a água que entra no solo',
+  'la cobertura': 'a cobertura',
+  'Hay un retroceso: {lineas}. Mientras una parte empeora no se puede decir que el predio se esté regenerando, aunque otra mejore.':
+    'Há um retrocesso: {lineas}. Enquanto uma parte piora não dá para dizer que a propriedade esteja se regenerando, mesmo que outra melhore.',
+  'Hay una mejora: {lineas}. De lo que se puede comparar, nada empeoró.':
+    'Há uma melhora: {lineas}. Do que se pode comparar, nada piorou.',
+  'No se distingue un cambio en lo que se puede comparar: {lineas}. No quiere decir que esté igual, sino que la diferencia es más chica que el error de medirla.':
+    'Não se distingue uma mudança no que se pode comparar: {lineas}. Não quer dizer que esteja igual, e sim que a diferença é menor que o erro de medi-la.',
+  'Todavía no hay con qué decir si el predio se está regenerando. Esto es el punto de partida.':
+    'Ainda não há com que dizer se a propriedade está se regenerando. Este é o ponto de partida.',
+  'Las reservas cargadas en el proyecto guardan {m3} m³ útiles: lo mismo que si {mm} mm de lluvia se quedaran en todo el predio.':
+    'As reservas carregadas no projeto guardam {m3} m³ úteis: o mesmo que se {mm} mm de chuva ficassem em toda a propriedade.',
+  'Las reservas cargadas en el proyecto guardan {m3} m³ útiles. Repartidos en todo el predio no llegan a una décima de milímetro de lluvia.':
+    'As reservas carregadas no projeto guardam {m3} m³ úteis. Distribuídos em toda a propriedade não chegam a um décimo de milímetro de chuva.',
+  'Las reservas cargadas en el proyecto guardan {m3} m³ útiles.':
+    'As reservas carregadas no projeto guardam {m3} m³ úteis.',
+  'Desde el satélite se ve agua adentro del predio, pero el proyecto no tiene cargado cuánto guarda.':
+    'Do satélite se vê água dentro da propriedade, mas o projeto não tem carregado quanto ela guarda.',
+  'El proyecto no tiene reservas de agua cargadas.':
+    'O projeto não tem reservas de água carregadas.',
+  'El {fecha} el espejo de agua medía {ha} ha.': 'Em {fecha} o espelho de água media {ha} ha.',
+  'El más grande de los últimos doce meses fue de {ha} ha, el {fecha}.':
+    'O maior dos últimos doze meses foi de {ha} ha, em {fecha}.',
+  'En este punto llueven unos {mm} mm por año.': 'Neste ponto chovem uns {mm} mm por ano.',
+  'No se califica: el espejo sube y baja con la lluvia y con el uso, y un año con más agua no es una obra que funciona mejor.':
+    'Não se avalia: o espelho sobe e desce com a chuva e com o uso, e um ano com mais água não é uma obra que funciona melhor.',
+  'Con {ahora} % de suelo cubierto, de una tormenta de {mm} mm en un día entran {entra} mm y se van {escurre}.':
+    'Com {ahora} % de solo coberto, de uma chuva de {mm} mm em um dia entram {entra} mm e vão embora {escurre}.',
+  'Con {ahora} % de suelo cubierto, de una tormenta de {mm} mm en un día entran {entra} mm y se van {escurre}. Con el {antes} % de antes entraban {entra_antes}.':
+    'Com {ahora} % de solo coberto, de uma chuva de {mm} mm em um dia entram {entra} mm e vão embora {escurre}. Com os {antes} % de antes entravam {entra_antes}.',
+  'Con {ahora} % de suelo cubierto, de una tormenta de {mm} mm en un día entran {entra} mm y se van {escurre}. Contra la medición anterior no se distingue un cambio.':
+    'Com {ahora} % de solo coberto, de uma chuva de {mm} mm em um dia entram {entra} mm e vão embora {escurre}. Em relação à medição anterior não se distingue uma mudança.',
+  'La tabla publicada no trae un número para un suelo arenoso en una zona seca, así que no se calcula cuánta agua entra.':
+    'A tabela publicada não traz um número para um solo arenoso em uma zona seca, então não se calcula quanta água entra.',
+  'Todavía no se puede calcular cuánta agua entra al suelo.':
+    'Ainda não dá para calcular quanta água entra no solo.',
+  'La de {mm} mm es la lluvia de un día que en este punto vuelve cada {anios} años.':
+    'A de {mm} mm é a chuva de um dia que neste ponto volta a cada {anios} anos.',
+  'En una hectárea como la que mediste, {entra} mm son {m3} m³.':
+    'Em um hectare como o que você mediu, {entra} mm são {m3} m³.',
+  'Con más de {corte} % de suelo cubierto y sin pastoreo intenso entrarían {entra} mm.':
+    'Com mais de {corte} % de solo coberto e sem pastoreio intenso entrariam {entra} mm.',
+  'Se calcula, no se mide: sale de una tabla de pastizales que va por escalones de suelo cubierto, y «entra» es todo lo que no se va. En un cultivo o en un monte no vale.':
+    'Calcula-se, não se mede: sai de uma tabela de pastagens que vai por degraus de solo coberto, e «entra» é tudo o que não vai embora. Em uma lavoura ou em uma mata não vale.',
+  'Con tan poca agua que se va, el método es menos exacto: tomalo como orden de magnitud.':
+    'Com tão pouca água indo embora, o método é menos exato: tome como ordem de grandeza.',
+  'Este suelo puede agrietarse al secarse. La cuenta es para cuando ya está mojado: con las grietas abiertas entra mucha más agua.':
+    'Este solo pode rachar ao secar. A conta é para quando já está molhado: com as rachaduras abertas entra muito mais água.',
+  'En {anios} años el vigor de la vegetación subió, y la lluvia no alcanza para explicarlo.':
+    'Em {anios} anos o vigor da vegetação subiu, e a chuva não basta para explicar.',
+  'En {anios} años el vigor de la vegetación bajó, y la lluvia no alcanza para explicarlo.':
+    'Em {anios} anos o vigor da vegetação caiu, e a chuva não basta para explicar.',
+  'En {anios} años el vigor de la vegetación no muestra una tendencia que se distinga de lo que varía solo.':
+    'Em {anios} anos o vigor da vegetação não mostra uma tendência que se distinga do que varia sozinho.',
+  'El vigor de la vegetación cambió en {anios} años, pero no se puede separar de la lluvia: no se cuenta ni como mejora ni como retroceso.':
+    'O vigor da vegetação mudou em {anios} anos, mas não dá para separar da chuva: não conta nem como melhora nem como retrocesso.',
+  'Para buscar una tendencia del vigor hacen falta {minimo} años de imágenes que se puedan comparar, y por ahora hay {anios}.':
+    'Para procurar uma tendência do vigor são necessários {minimo} anos de imagens comparáveis, e por enquanto há {anios}.',
+  'El suelo cubierto subió de {antes} % a {ahora} % entre el {fecha_antes} y el {fecha}, en el mismo lugar.':
+    'O solo coberto subiu de {antes} % para {ahora} % entre {fecha_antes} e {fecha}, no mesmo lugar.',
+  'El suelo cubierto bajó de {antes} % a {ahora} % entre el {fecha_antes} y el {fecha}, en el mismo lugar.':
+    'O solo coberto caiu de {antes} % para {ahora} % entre {fecha_antes} e {fecha}, no mesmo lugar.',
+  'El suelo cubierto dio {antes} % el {fecha_antes} y {ahora} % el {fecha}: la diferencia entra en el error de contar {puntos} puntos.':
+    'O solo coberto deu {antes} % em {fecha_antes} e {ahora} % em {fecha}: a diferença cabe no erro de contar {puntos} pontos.',
+  'El {fecha} había {ahora} % de suelo cubierto. Falta otra medición del mismo lugar y la misma época para compararla.':
+    'Em {fecha} havia {ahora} % de solo coberto. Falta outra medição do mesmo lugar e da mesma época para comparar.',
+  'Todavía no hay ninguna medición de la cobertura.': 'Ainda não há nenhuma medição da cobertura.',
+  'Suelo cubierto el {fecha}: {pct} %.': 'Solo coberto em {fecha}: {pct} %.',
+  'Más verde no siempre es mejor: un arbusto que invade el pastizal también sube el vigor. Andá a ver qué fue lo que creció.':
+    'Mais verde nem sempre é melhor: um arbusto que invade o campo nativo também aumenta o vigor. Vá ver o que foi que cresceu.',
+  'Se estima que los primeros 30 cm de suelo guardan {stock} t de CO₂ equivalente por hectárea, y que las prácticas elegidas sumarían {captura} t por año en todo el predio.':
+    'Estima-se que os primeiros 30 cm de solo guardam {stock} t de CO₂ equivalente por hectare, e que as práticas escolhidas somariam {captura} t por ano em toda a propriedade.',
+  'Se estima que los primeros 30 cm de suelo guardan {stock} t de CO₂ equivalente por hectárea.':
+    'Estima-se que os primeiros 30 cm de solo guardam {stock} t de CO₂ equivalente por hectare.',
+  'Se estima que las prácticas elegidas sumarían {captura} t de CO₂ equivalente por año en todo el predio.':
+    'Estima-se que as práticas escolhidas somariam {captura} t de CO₂ equivalente por ano em toda a propriedade.',
+  'El proyecto no tiene el carbono calculado.': 'O projeto não tem o carbono calculado.',
+  'Con tantas prácticas a la vez esa suma es un techo y no lo que hay que esperar.':
+    'Com tantas práticas ao mesmo tempo essa soma é um teto e não o que se deve esperar.',
+  'No se califica: sale de un mapa mundial y de tasas publicadas, no de este suelo. Para saber si subió hace falta un análisis de laboratorio de los primeros 30 cm, repetido en los mismos puntos después de unos años.':
+    'Não se avalia: sai de um mapa mundial e de taxas publicadas, não deste solo. Para saber se subiu é preciso uma análise de laboratório dos primeiros 30 cm, repetida nos mesmos pontos depois de alguns anos.',
+  'Medí el suelo cubierto en un lugar que represente al campo. Se hace caminando y sin instrumentos: abajo, en el formulario, está cómo.':
+    'Meça o solo coberto em um lugar que represente o campo. Faz-se caminhando e sem instrumentos: abaixo, no formulário, está como.',
+  'Volvé a medir el suelo cubierto en el mismo lugar cerca del {fecha}. Con dos mediciones de la misma época se puede decir si cambió.':
+    'Meça de novo o solo coberto no mesmo lugar perto de {fecha}. Com duas medições da mesma época dá para dizer se mudou.',
+  'Para calcular cuánta agua entra al suelo falta correr en el mapa: {que}.':
+    'Para calcular quanta água entra no solo falta rodar no mapa: {que}.',
+  'Si tenés represas, tanques o cisternas, cargalos en el mapa, en Agua → Balance de agua.':
+    'Se você tem barragens, caixas ou cisternas, carregue-as no mapa, em Água → Balanço de água.',
+  'el clima (pestaña Clima)': 'o clima (aba Clima)',
+  'los extremos (pestaña Clima, «Calcular extremos y riesgo»)':
+    'os extremos (aba Clima, «Calcular extremos e risco»)',
+  'el suelo (pestaña Suelo)': 'o solo (aba Solo)',
+  'Mejora': 'Melhora',
+  'Empeora': 'Piora',
+  'No se distingue un cambio': 'Não se distingue uma mudança',
+  'Todavía no se sabe': 'Ainda não se sabe',
+  'No se califica': 'Não se avalia',
+  'Desde el satélite': 'Por satélite',
+  'Medido a pie': 'Medido a pé',
+  'Calculado': 'Calculado',
 };

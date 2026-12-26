@@ -11,8 +11,9 @@ import {
 import {
   borrarEntrada, crearEntrada, faltaLaTabla, listarBitacora, subirFoto, urlDeFoto,
 } from '@/lib/bitacoraCliente';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { parsearDecimal } from '@/lib/coordenadaDecimal';
-import { hablaDeSueloCubierto, NOTA_DE_SUELO } from '@/lib/regeneracion';
+import { hablaDeSueloCubierto, NOTA_DE_SUELO, PUNTOS_AL_PASO } from '@/lib/regeneracion';
 import { useSatelite } from '@/hooks/useSatelite';
 import { ComoVieneElAgua } from './ComoVieneElAgua';
 import { ComoVieneLaVegetacion } from './ComoVieneLaVegetacion';
@@ -30,12 +31,6 @@ import { RegeneracionHidrica } from './RegeneracionHidrica';
  * Esta pantalla no carga ningún mapa: toma el punto del GPS del teléfono, o del
  * centro del predio, o de dos números escritos a mano. La capa de pines sobre
  * el plano es otra cosa y va en `/mapa`, para mirar, no para cargar.
- *
- * ## El idioma
- *
- * Castellano, y **no** declarada en el guardia de
- * `tests/unit/estetica/textos.test.ts`: deuda anotada, igual que
- * `/prediagnostico` y el asistente del agua.
  */
 
 function hoyISO(): string {
@@ -58,6 +53,10 @@ export function BitacoraCampo({
   /** A dónde llegan los avisos de lluvia. `null` si la función está apagada. */
   correoAvisos: string | null;
 }) {
+  const t = useTextos();
+  const tr = useTextosRicos();
+  const locale = useLocale();
+  const decir = useOracion();
   const [proyectoId, setProyectoId] = useState(proyectos[0]?.id ?? '');
   /** `null` mientras no se leyeron. Una lista vacía dice otra cosa: que no hay. */
   const [entradas, setEntradas] = useState<EntradaBitacora[] | null>(null);
@@ -116,7 +115,7 @@ export function BitacoraCampo({
     setCategoria('vegetacion');
     if (!valor.trim()) setUnidad('%');
     if (!hablaDeSueloCubierto(nota)) {
-      setNota([nota.trim(), NOTA_DE_SUELO].filter(Boolean).join('\n'));
+      setNota([nota.trim(), t(NOTA_DE_SUELO, { puntos: PUNTOS_AL_PASO })].filter(Boolean).join('\n'));
     }
     irAlFormulario();
   };
@@ -149,7 +148,7 @@ export function BitacoraCampo({
 
   function ubicar() {
     if (!navigator.geolocation) {
-      setError('Este navegador no sabe dónde está. Escribí las coordenadas.');
+      setError(t('Este navegador no sabe dónde está. Escribí las coordenadas.'));
       return;
     }
     setUbicando(true);
@@ -161,7 +160,7 @@ export function BitacoraCampo({
       },
       () => {
         setUbicando(false);
-        setError('No se pudo tomar la ubicación. Escribí las coordenadas o usá el centro del predio.');
+        setError(t('No se pudo tomar la ubicación. Escribí las coordenadas o usá el centro del predio.'));
       },
       { enableHighAccuracy: true, timeout: 15_000 },
     );
@@ -199,7 +198,7 @@ export function BitacoraCampo({
     };
 
     const problema = validarEntrada(entrada);
-    if (problema) { setError(problema); return; }
+    if (problema) { setError(decir(problema)); return; }
 
     setGuardando(true);
     try {
@@ -222,31 +221,30 @@ export function BitacoraCampo({
       setUnidad('');
       setArchivos([]);
       setGuia(false);
-      setListo('Anotado.');
+      setListo(t('Anotado.'));
     } catch (err) {
       if (faltaLaTabla(err)) setSinTabla(true);
-      else setError(err instanceof Error ? err.message : 'No se pudo guardar la entrada.');
+      else setError(err instanceof Error ? err.message : t('No se pudo guardar la entrada.'));
     } finally {
       setGuardando(false);
     }
   }
 
   async function borrar(entrada: EntradaBitacora) {
-    if (!window.confirm('¿Borrar esta entrada y su foto? No se puede deshacer.')) return;
+    if (!window.confirm(t('¿Borrar esta entrada y su foto? No se puede deshacer.'))) return;
     try {
       await borrarEntrada(entrada);
       setEntradas(prev => prev && prev.filter(e => e.id !== entrada.id));
     } catch {
-      setError('No se pudo borrar la entrada.');
+      setError(t('No se pudo borrar la entrada.'));
     }
   }
 
   if (proyectos.length === 0) {
     return (
       <p className="border-bone-200 text-ink-700/75 rounded-xl border bg-white p-6 text-sm leading-relaxed shadow-paper">
-        La bitácora se anota sobre un proyecto guardado, porque lo que se
-        registra es lo que pasó en <em>ese</em> predio. Dibujá el terreno en el
-        mapa y guardalo; después volvé acá.
+        {tr('La bitácora se anota sobre un proyecto guardado, porque lo que se registra es lo que pasó en *ese* predio. Dibujá el terreno en el mapa y guardalo; después volvé acá.', undefined,
+          (x) => <em>{x}</em>)}
       </p>
     );
   }
@@ -254,10 +252,8 @@ export function BitacoraCampo({
   if (sinTabla) {
     return (
       <p className="border-clay-200 text-ink-700/75 rounded-xl border bg-white p-6 text-sm leading-relaxed shadow-paper">
-        <strong className="text-ink-950">La bitácora todavía no está instalada en la base.</strong>{' '}
-        La pantalla está publicada pero la tabla que guarda las entradas —la
-        migración <code>0065_terreno_bitacora.sql</code>— no se aplicó. Nada de
-        lo que cargues acá se guardaría, así que el formulario no se muestra.
+        {tr('*La bitácora todavía no está instalada en la base.* La pantalla está publicada, pero la tabla que guarda las entradas no se creó. Nada de lo que cargues acá se guardaría, así que el formulario no se muestra.', undefined,
+          (x) => <strong className="text-ink-950">{x}</strong>)}
       </p>
     );
   }
@@ -266,7 +262,7 @@ export function BitacoraCampo({
     <>
       {proyectos.length > 1 && (
         <label className="mt-8 block">
-          <span className="text-ink-700/75 text-sm">Predio</span>
+          <span className="text-ink-700/75 text-sm">{t('Predio')}</span>
           <select
             value={proyectoId}
             onChange={e => setProyectoId(e.target.value)}
@@ -278,7 +274,7 @@ export function BitacoraCampo({
       )}
 
       <a href="#anotar" className="text-moss-700 mt-6 inline-block text-sm underline underline-offset-2">
-        Ir a anotar lo que viste
+        {t('Ir a anotar lo que viste')}
       </a>
 
       {proyecto && proyecto.lat !== null && proyecto.lng !== null && (
@@ -311,13 +307,13 @@ export function BitacoraCampo({
         id="anotar" ref={formulario} onSubmit={guardar}
         className="border-bone-200 mt-6 scroll-mt-4 rounded-xl border bg-white p-5 shadow-paper"
       >
-        <p className="eyebrow">Anotar lo que viste</p>
+        <p className="eyebrow">{t('Anotar lo que viste')}</p>
 
         {guia && <GuiaSueloCubierto onCerrar={() => setGuia(false)} />}
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="text-ink-700/75 text-sm">¿Cuándo pasó?</span>
+            <span className="text-ink-700/75 text-sm">{t('¿Cuándo pasó?')}</span>
             <input
               type="date" value={fecha} max={hoyISO()}
               onChange={e => setFecha(e.target.value)}
@@ -326,47 +322,47 @@ export function BitacoraCampo({
           </label>
 
           <label className="block">
-            <span className="text-ink-700/75 text-sm">¿De qué se trata?</span>
+            <span className="text-ink-700/75 text-sm">{t('¿De qué se trata?')}</span>
             <select
               value={categoria}
               onChange={e => setCategoria(e.target.value as CategoriaBitacora)}
               className="border-bone-200 focus:border-water-500 mt-1 w-full rounded-lg border bg-white px-3 py-2"
             >
               {CATEGORIAS.map(c => (
-                <option key={c} value={c}>{CATEGORIAS_BITACORA[c].etiqueta}</option>
+                <option key={c} value={c}>{t(CATEGORIAS_BITACORA[c].etiqueta)}</option>
               ))}
             </select>
           </label>
         </div>
 
         <p className="text-ink-700/60 mt-2 text-xs leading-relaxed">
-          {CATEGORIAS_BITACORA[categoria].ejemplo}
+          {t(CATEGORIAS_BITACORA[categoria].ejemplo)}
         </p>
 
         <label className="mt-4 block">
-          <span className="text-ink-700/75 text-sm">¿Qué viste?</span>
+          <span className="text-ink-700/75 text-sm">{t('¿Qué viste?')}</span>
           <textarea
             ref={campoNota} value={nota} onChange={e => setNota(e.target.value)} rows={4} maxLength={MAX_NOTA}
-            placeholder="La zanja de la loma trabajó toda la tormenta y desbordó por el extremo norte, donde el camellón quedó bajo."
+            placeholder={t('La zanja de la loma trabajó toda la tormenta y desbordó por el extremo norte, donde el camellón quedó bajo.')}
             className="border-bone-200 focus:border-water-500 mt-1 w-full rounded-lg border px-3 py-2 text-sm leading-relaxed"
           />
         </label>
 
         <fieldset className="border-bone-200 mt-4 rounded-lg border p-4">
-          <legend className="text-ink-700/75 px-1 text-sm">¿Dónde?</legend>
+          <legend className="text-ink-700/75 px-1 text-sm">{t('¿Dónde?')}</legend>
           <div className="flex flex-wrap gap-2">
             <button
               type="button" onClick={ubicar} disabled={ubicando}
               className="border-water-500 text-water-700 rounded-lg border px-3 py-1.5 text-sm disabled:opacity-50"
             >
-              {ubicando ? 'Buscando…' : 'Estoy acá (GPS)'}
+              {ubicando ? t('Buscando…') : t('Estoy acá (GPS)')}
             </button>
             {proyecto?.lat != null && (
               <button
                 type="button" onClick={usarCentro}
                 className="border-bone-200 text-ink-700 rounded-lg border px-3 py-1.5 text-sm"
               >
-                El centro del predio
+                {t('El centro del predio')}
               </button>
             )}
           </div>
@@ -374,18 +370,18 @@ export function BitacoraCampo({
               signo menos, y acá casi todas las coordenadas lo llevan. */}
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <input
-              value={lat} onChange={e => setLat(e.target.value)} placeholder="Latitud"
+              value={lat} onChange={e => setLat(e.target.value)} placeholder={t('Latitud')}
               className="border-bone-200 focus:border-water-500 w-full rounded-lg border px-3 py-2 text-sm"
             />
             <input
-              value={lng} onChange={e => setLng(e.target.value)} placeholder="Longitud"
+              value={lng} onChange={e => setLng(e.target.value)} placeholder={t('Longitud')}
               className="border-bone-200 focus:border-water-500 w-full rounded-lg border px-3 py-2 text-sm"
             />
           </div>
         </fieldset>
 
         <fieldset className="border-bone-200 mt-4 rounded-lg border p-4">
-          <legend className="text-ink-700/75 px-1 text-sm">¿Mediste algo? (opcional)</legend>
+          <legend className="text-ink-700/75 px-1 text-sm">{t('¿Mediste algo? (opcional)')}</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             <input
               value={valor} onChange={e => setValor(e.target.value)} inputMode="decimal"
@@ -396,28 +392,26 @@ export function BitacoraCampo({
               value={unidad} onChange={e => setUnidad(e.target.value as UnidadBitacora | '')}
               className="border-bone-200 focus:border-water-500 w-full rounded-lg border bg-white px-3 py-2 text-sm"
             >
-              <option value="">Unidad…</option>
-              {UNIDADES.map(u => <option key={u} value={u}>{UNIDADES_BITACORA[u]}</option>)}
+              <option value="">{t('Unidad…')}</option>
+              {UNIDADES.map(u => <option key={u} value={u}>{t(UNIDADES_BITACORA[u])}</option>)}
             </select>
           </div>
           <p className="text-ink-700/60 mt-2 text-xs leading-relaxed">
-            Lo que midas queda guardado como medición tuya, con la fecha, y no
-            se mezcla nunca con lo que calcularon los análisis: son dos cosas
-            distintas y la app las muestra separadas.
+            {t('Lo que midas queda guardado como medición tuya, con la fecha, y no se mezcla nunca con lo que calcularon los análisis: son dos cosas distintas y la app las muestra separadas.')}
           </p>
           {!guia && (
             <button
               type="button" onClick={medirSuelo}
               className="text-moss-700 mt-2 text-sm underline underline-offset-2"
             >
-              Cómo medir el suelo cubierto
+              {t('Cómo medir el suelo cubierto')}
             </button>
           )}
         </fieldset>
 
         <div className="mt-4">
           <label className="text-ink-700/75 text-sm">
-            Fotos (hasta {MAX_FOTOS})
+            {t('Fotos (hasta {maximo})', { maximo: MAX_FOTOS })}
             <input
               type="file" accept="image/*" capture="environment" multiple
               onChange={elegirFotos}
@@ -433,7 +427,7 @@ export function BitacoraCampo({
                     type="button" onClick={() => setArchivos(l => l.filter((_, j) => j !== i))}
                     className="text-clay-700 shrink-0 underline"
                   >
-                    sacar
+                    {t('sacar')}
                   </button>
                 </li>
               ))}
@@ -448,25 +442,23 @@ export function BitacoraCampo({
           type="submit" disabled={guardando}
           className="bg-moss-700 mt-5 rounded-lg px-5 py-2.5 text-sm font-medium text-white disabled:opacity-50"
         >
-          {guardando ? 'Guardando…' : 'Anotar'}
+          {guardando ? t('Guardando…') : t('Anotar')}
         </button>
       </form>
 
-      <h2 className="font-display text-ink-950 mt-12 text-2xl">Lo anotado</h2>
-      {leyendo && <p className="text-ink-700/60 mt-3 text-sm">Leyendo…</p>}
+      <h2 className="font-display text-ink-950 mt-12 text-2xl">{t('Lo anotado')}</h2>
+      {leyendo && <p className="text-ink-700/60 mt-3 text-sm">{t('Leyendo…')}</p>}
       {!leyendo && !entradas && (
         <p className="text-clay-700 mt-3 text-sm leading-relaxed">
-          No se pudo leer lo anotado.{' '}
+          {t('No se pudo leer lo anotado.')}{' '}
           <button type="button" onClick={() => void cargar(proyectoId)} className="underline">
-            Probar de nuevo
+            {t('Probar de nuevo')}
           </button>
         </p>
       )}
       {entradas?.length === 0 && (
         <p className="text-ink-700/75 mt-3 text-sm leading-relaxed">
-          Todavía no hay ninguna entrada en este predio. La primera suele ser
-          la foto de una obra después de la primera lluvia fuerte: es la única
-          forma de saber si funcionó.
+          {t('Todavía no hay ninguna entrada en este predio. La primera suele ser la foto de una obra después de la primera lluvia fuerte: es la única forma de saber si funcionó.')}
         </p>
       )}
 
@@ -475,16 +467,19 @@ export function BitacoraCampo({
           <li key={e.id} className="border-bone-200 rounded-xl border bg-white p-4 shadow-paper">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="text-ink-950 text-sm font-medium">
-                {fechaLegible(e.fecha)} · {CATEGORIAS_BITACORA[e.categoria].etiqueta}
+                {fechaLegible(e.fecha)} · {t(CATEGORIAS_BITACORA[e.categoria].etiqueta)}
               </p>
               <button onClick={() => void borrar(e)} className="text-ink-700/50 text-xs underline">
-                borrar
+                {t('borrar')}
               </button>
             </div>
             <p className="text-ink-700 mt-2 text-sm leading-relaxed whitespace-pre-line">{e.nota}</p>
             {e.medicion_valor !== null && e.medicion_unidad && (
               <p className="text-water-700 mt-2 text-sm">
-                Medido en el campo: {formatearNumero(e.medicion_valor, undefined, { decimalesMax: 2 })} {e.medicion_unidad}
+                {t('Medido en el campo: {valor} {unidad}', {
+                  valor: formatearNumero(e.medicion_valor, locale, { decimalesMax: 2 }),
+                  unidad: e.medicion_unidad,
+                })}
               </p>
             )}
             <p className="text-ink-700/50 mt-2 text-xs">
@@ -498,7 +493,7 @@ export function BitacoraCampo({
                   return (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      key={c} src={url} alt="Foto de campo"
+                      key={c} src={url} alt={t('Foto de campo')}
                       className="border-bone-200 h-28 w-auto rounded-lg border object-cover"
                     />
                   );

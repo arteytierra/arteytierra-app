@@ -1,5 +1,6 @@
 'use client';
 
+import { textoDeAviso } from './aviso';
 import { getSupabaseBrowserClient } from './db/browser';
 import {
   aEntrada, caminoFoto, validarEntrada, LADO_MAX_FOTO,
@@ -52,7 +53,7 @@ export async function listarBitacora(proyectoId: string): Promise<EntradaBitacor
 
 export async function crearEntrada(entrada: EntradaNueva): Promise<EntradaBitacora> {
   const problema = validarEntrada(entrada);
-  if (problema) throw new Error(problema);
+  if (problema) throw new Error(textoDeAviso(problema));
 
   const { data, error } = await tabla()
     .insert({

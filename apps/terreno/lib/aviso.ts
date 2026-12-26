@@ -52,7 +52,7 @@
  * donde el patrón se vuelve contrato, así que vive acá. `balanceHidrico.ts` lo
  * re-exporta para no romper a quien ya lo importaba de ahí.
  */
-import { interpolar } from '@arteytierra/i18n/catalogo';
+import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
 import type { Locale } from '@arteytierra/i18n/config';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { fechaCorta } from './fechaCorta';
@@ -170,7 +170,8 @@ export function textoDeAviso(a: Aviso): string {
  * agua, la vegetación y la regeneración.
  */
 export function paraLeer(
-  a: Aviso, { locale, decimales }: { locale?: Locale; decimales?: number } = {},
+  a: Aviso,
+  { locale, decimales, t }: { locale?: Locale; decimales?: number; t?: Traductor } = {},
 ): Aviso {
   if (!a.datos) return a;
   const datos: Record<string, string | number> = {};
@@ -180,7 +181,7 @@ export function paraLeer(
     } else if (typeof v === 'number' && Math.abs(v) >= 10_000) {
       datos[k] = formatearNumero(v, locale);
     } else if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
-      datos[k] = fechaCorta(v);
+      datos[k] = fechaCorta(v, t);
     } else {
       datos[k] = v;
     }
@@ -196,6 +197,6 @@ export function paraLeer(
 export const sinPartir = (texto: string): string =>
   texto.replace(/(\d) (?=(?:%|°C|mm|cm|km|ha|m³|m²|m|t|kg)(?![\p{L}\p{N}]))/gu, '$1\u00a0');
 
-/** Un aviso en castellano, listo para la pantalla. */
+/** Un aviso en castellano, listo para leer. En el idioma de la pantalla, `oracionEn`. */
 export const oracion = (a: Aviso, opciones: { decimales?: number } = {}): string =>
   sinPartir(textoDeAviso(paraLeer(a, opciones)));

@@ -10,12 +10,18 @@
  * de meses duplicada es la forma más prolija de que «mié» quede bien en una
  * pantalla y mal en la de al lado.
  *
- * Los meses están en el catálogo y se traducen pasándole el traductor a
- * `fechaCorta`. Sin él la fecha sale en castellano, que es lo que hacen las
- * pantallas que todavía no están traducidas.
+ * Las tres funciones reciben el traductor. Sin él sale castellano, que es lo que
+ * usa el correo de los avisos, escrito en un solo idioma.
  */
+import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
 
-export const DIAS_SEMANA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'] as const;
+/**
+ * Enteros, y `diaCorto` abrevia el nombre **ya traducido**: el martes es «mar» en
+ * castellano y «ter» en portugués, y «mar» ya es la clave de marzo.
+ */
+export const DIAS_SEMANA = [
+  'domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado',
+] as const;
 
 export const MESES_ABR = [
   'ene', 'feb', 'mar', 'abr', 'may', 'jun',
@@ -29,22 +35,22 @@ export const MESES_ABR = [
  * interpreta a medianoche UTC y al oeste de Greenwich eso ya es el día
  * anterior.
  */
-export function diaCorto(iso: string): string {
+export function diaCorto(iso: string, t: Traductor = interpolar): string {
   const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return iso;
-  const semana = DIAS_SEMANA[d.getUTCDay()] ?? '';
+  const semana = t(DIAS_SEMANA[d.getUTCDay()] ?? '').slice(0, 3);
   const mes = MESES_ABR[d.getUTCMonth()] ?? '';
-  return `${semana} ${d.getUTCDate()} ${mes}`;
+  return `${semana} ${d.getUTCDate()} ${t(mes)}`;
 }
 
 /** Cuánto hace de un instante, para que se vea si un dato quedó viejo. */
-export function haceCuanto(iso: string): string | null {
-  const t = Date.parse(iso);
-  if (Number.isNaN(t)) return null;
-  const hs = Math.round((Date.now() - t) / 3_600_000);
-  if (hs < 1) return 'hace menos de una hora';
-  if (hs === 1) return 'hace una hora';
-  return `hace ${hs} horas`;
+export function haceCuanto(iso: string, t: Traductor = interpolar): string | null {
+  const cuando = Date.parse(iso);
+  if (Number.isNaN(cuando)) return null;
+  const horas = Math.round((Date.now() - cuando) / 3_600_000);
+  if (horas < 1) return t('hace menos de una hora');
+  if (horas === 1) return t('hace una hora');
+  return t('hace {horas} horas', { horas });
 }
 
 /**
@@ -53,7 +59,7 @@ export function haceCuanto(iso: string): string | null {
  * Lleva el año y no el día de la semana: en una medición de hace ocho meses
  * saber que fue un martes no le sirve a nadie, y saber de qué año sí.
  */
-export function fechaCorta(iso: string, t: (es: string) => string = (es) => es): string {
+export function fechaCorta(iso: string, t: Traductor = interpolar): string {
   const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return iso;
   const mes = MESES_ABR[d.getUTCMonth()] ?? '';

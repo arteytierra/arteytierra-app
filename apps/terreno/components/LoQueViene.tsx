@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
-import { oracion } from '@/lib/aviso';
 import { obtenerExtremos, type Extremos } from '@/lib/climaExtremos';
+import { useLocale, useOracion, useTextos } from '@/lib/contextoIdioma';
 import {
   evaluarPronostico, obtenerPronostico,
   type AvisoDePronostico, type DiaPronosticado, type Pronostico,
@@ -37,17 +37,6 @@ import { AvisosPorCorreo } from './AvisosPorCorreo';
  * bloque no se dibuja. Es deliberado: un usuario no tiene por qué leer el
  * aviso de una función que todavía no se prendió, y una falla de red sí se
  * cuenta, porque ahí hay algo que anda mal.
- *
- * ## El idioma
- *
- * Castellano y **no** declarado en el guardia de
- * `tests/unit/estetica/textos.test.ts`, igual que el resto de lo que entró en
- * las etapas 1, 2 y 3. Deuda anotada. Los nombres de los días son una tabla
- * propia y no `toLocaleDateString`: el runtime de producción puede venir con un
- * ICU recortado, y ahí un día en castellano sale en inglés sin que falle nada.
- * Esa tabla vive en `lib/fechaCorta.ts` desde que el bloque del satélite
- * necesitó los mismos nombres de mes: copiarla habría sido la manera prolija de
- * que «mié» quede bien acá y mal en la pantalla de al lado.
  */
 
 export function LoQueViene({
@@ -61,6 +50,9 @@ export function LoQueViene({
   /** De qué predio y a qué correo. Sin esto no se ofrecen los avisos por correo. */
   avisosDe?: { proyectoId: string; correo: string } | null;
 }) {
+  const t = useTextos();
+  const locale = useLocale();
+  const decir = useOracion();
   const [pronostico, setPronostico] = useState<Pronostico | null>(null);
   /** Distinto de «todavía no llegó»: la ruta dijo que el pronóstico no está. */
   const [noHay, setNoHay] = useState(false);
@@ -82,7 +74,7 @@ export function LoQueViene({
         setPronostico(p);
         hay = p;
       } catch (e) {
-        if (vivo) setError(e instanceof Error ? e.message : 'No se pudo traer el pronóstico.');
+        if (vivo) setError(e instanceof Error ? e.message : t('No se pudo traer el pronóstico.'));
         return;
       }
 
@@ -102,7 +94,7 @@ export function LoQueViene({
     })();
 
     return () => { vivo = false; };
-  }, [lat, lng, altitudM]);
+  }, [lat, lng, altitudM, t]);
 
   // Con la bandera apagada no se dibuja nada: no hay falla que contar.
   if (noHay) return null;
@@ -114,8 +106,8 @@ export function LoQueViene({
   if (error) {
     return (
       <section className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
-        <p className="eyebrow">Lo que viene</p>
-        <p className="text-ink-700/75 mt-2 text-sm leading-relaxed">{error}</p>
+        <p className="eyebrow">{t('Lo que viene')}</p>
+        <p className="text-ink-700/75 mt-2 text-sm leading-relaxed">{t(error)}</p>
         {porCorreo}
       </section>
     );
@@ -124,8 +116,8 @@ export function LoQueViene({
   if (!pronostico) {
     return (
       <section className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
-        <p className="eyebrow">Lo que viene</p>
-        <p className="text-ink-700/75 mt-2 text-sm">Trayendo el pronóstico del predio…</p>
+        <p className="eyebrow">{t('Lo que viene')}</p>
+        <p className="text-ink-700/75 mt-2 text-sm">{t('Trayendo el pronóstico del predio…')}</p>
       </section>
     );
   }
@@ -135,19 +127,19 @@ export function LoQueViene({
   for (const a of avisos) {
     porFecha.set(a.fecha, [...(porFecha.get(a.fecha) ?? []), a]);
   }
-  const corrido = haceCuanto(pronostico.corrido_utc);
+  const corrido = haceCuanto(pronostico.corrido_utc, t);
+  const grados = (v: number | null) => (v === null ? '—' : `${formatearNumero(v, locale)} °C`);
 
   return (
     <section className="border-water-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
-      <p className="eyebrow">Lo que viene</p>
+      <p className="eyebrow">{t('Lo que viene')}</p>
       <h2 className="font-display text-ink-950 mt-2 text-2xl leading-tight">
-        Pronóstico del predio
+        {t('Pronóstico del predio')}
       </h2>
 
       {avisos.length === 0 ? (
         <p className="text-ink-700/75 mt-3 text-sm leading-relaxed">
-          Nada que amerite ir a ver: no se pronostican lluvias grandes para este
-          punto ni mínimas bajo cero en los próximos días.
+          {t('Nada que amerite ir a ver: no se pronostican lluvias grandes para este punto ni mínimas bajo cero en los próximos días.')}
         </p>
       ) : (
         <ul className="mt-4 space-y-3">
@@ -157,10 +149,10 @@ export function LoQueViene({
               className="border-water-200 bg-water-50/50 rounded-lg border p-4"
             >
               <p className="text-ink-950 text-sm font-semibold">
-                {diaCorto(a.fecha)} · {oracion(a.aviso)}
+                {diaCorto(a.fecha, t)} · {decir(a.aviso)}
               </p>
               <p className="text-ink-700/80 mt-1 text-sm leading-relaxed">
-                {oracion(a.mirar)}
+                {decir(a.mirar)}
               </p>
               {onAnotar && (
                 <button
@@ -168,7 +160,7 @@ export function LoQueViene({
                   onClick={() => onAnotar(a.categoria)}
                   className="text-moss-700 mt-2 text-sm underline underline-offset-2"
                 >
-                  Anotar lo que viste
+                  {t('Anotar lo que viste')}
                 </button>
               )}
             </li>
@@ -179,28 +171,24 @@ export function LoQueViene({
       <table className="mt-5 w-full text-sm">
         <thead>
           <tr className="text-ink-700/60 text-left text-xs uppercase tracking-wide">
-            <th className="pb-2 font-medium">Día</th>
-            <th className="pb-2 text-right font-medium">Lluvia</th>
-            <th className="pb-2 text-right font-medium">Mínima</th>
-            <th className="pb-2 text-right font-medium">Máxima</th>
+            <th className="pb-2 font-medium">{t('Día')}</th>
+            <th className="pb-2 text-right font-medium">{t('Lluvia')}</th>
+            <th className="pb-2 text-right font-medium">{t('Mínima')}</th>
+            <th className="pb-2 text-right font-medium">{t('Máxima')}</th>
           </tr>
         </thead>
         <tbody className="text-ink-950">
           {pronostico.dias.map((d: DiaPronosticado) => (
             <tr key={d.fecha} className="border-bone-200 border-t">
               <td className="py-1.5">
-                {diaCorto(d.fecha)}
+                {diaCorto(d.fecha, t)}
                 {porFecha.has(d.fecha) && <span className="text-water-700 ml-1">•</span>}
               </td>
               <td className="py-1.5 text-right tabular-nums">
-                {d.lluvia_mm > 0 ? `${formatearNumero(d.lluvia_mm)} mm` : '—'}
+                {d.lluvia_mm > 0 ? `${formatearNumero(d.lluvia_mm, locale)} mm` : '—'}
               </td>
-              <td className="py-1.5 text-right tabular-nums">
-                {d.tmin_c === null ? '—' : `${formatearNumero(d.tmin_c)} °C`}
-              </td>
-              <td className="py-1.5 text-right tabular-nums">
-                {d.tmax_c === null ? '—' : `${formatearNumero(d.tmax_c)} °C`}
-              </td>
+              <td className="py-1.5 text-right tabular-nums">{grados(d.tmin_c)}</td>
+              <td className="py-1.5 text-right tabular-nums">{grados(d.tmax_c)}</td>
             </tr>
           ))}
         </tbody>
@@ -209,16 +197,16 @@ export function LoQueViene({
       {(sinSerie || !extremos) && (
         <p className="text-ink-700/75 mt-4 text-xs leading-relaxed">
           {sinSerie
-            ? 'Sin la serie climática de este punto no se puede decir si una lluvia es grande acá: los milímetros están, los avisos de lluvia no. Los de helada no la necesitan.'
-            : 'Buscando la serie climática del punto para saber si esta lluvia es grande acá…'}
+            ? t('Sin la serie climática de este punto no se puede decir si una lluvia es grande acá: los milímetros están, los avisos de lluvia no. Los de helada no la necesitan.')
+            : t('Buscando la serie climática del punto para saber si esta lluvia es grande acá…')}
         </p>
       )}
 
       {porCorreo}
 
       <p className="text-ink-700/60 mt-4 text-xs leading-relaxed">
-        {pronostico.atribucion}
-        {corrido && <> · modelo corrido {corrido}</>}
+        {t(pronostico.atribucion)}
+        {corrido && <> · {t('modelo corrido {cuando}', { cuando: corrido })}</>}
         {' · '}
         <a
           href={pronostico.url_fuente}
@@ -226,7 +214,7 @@ export function LoQueViene({
           rel="noopener noreferrer"
           className="underline underline-offset-2"
         >
-          {pronostico.fuente}
+          {t(pronostico.fuente)}
         </a>
       </p>
     </section>

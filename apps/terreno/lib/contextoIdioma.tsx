@@ -42,7 +42,8 @@ import { createContext, useContext, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import type { Traductor } from '@arteytierra/i18n/catalogo';
-import { textos } from '@/lib/textos';
+import type { Aviso } from '@/lib/aviso';
+import { oracionEn, textos } from '@/lib/textos';
 import { rico, type TraductorRico } from '@/lib/enfasis';
 
 /**
@@ -152,4 +153,11 @@ export function useTextosRicos(): TraductorRico {
     () => (es, valores, fuerte) => rico(t, es, valores, fuerte),
     [t],
   );
+}
+
+/** Cierra el aviso de un motor en el idioma de la pantalla. Ver `oracionEn`. */
+export function useOracion(): (a: Aviso, opciones?: { decimales?: number }) => string {
+  const t = useTextos();
+  const locale = useLocale();
+  return useMemo(() => (a, opciones) => oracionEn(t, a, { locale, ...opciones }), [t, locale]);
 }

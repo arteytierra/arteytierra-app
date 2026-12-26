@@ -349,7 +349,7 @@
 import { traductor, type Catalogo, type Traductor } from '@arteytierra/i18n/catalogo';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import { pt } from './pt';
-import { UNION_DE_LISTA, UNION_DE_ORACIONES } from '../aviso';
+import { paraLeer, sinPartir, UNION_DE_LISTA, UNION_DE_ORACIONES, type Aviso } from '../aviso';
 
 export const CATALOGOS: Partial<Record<Locale, Catalogo>> = { pt };
 
@@ -413,4 +413,17 @@ export function traducirAviso(t: Traductor, a: AvisoTraducible): string {
       : t(v as string);
   }
   return t(a.clave, { ...a.datos, ...rotulos });
+}
+
+/**
+ * Un aviso listo para la pantalla, en el idioma de `t`.
+ *
+ * Es `oracion` de `lib/aviso.ts` con traductor: los decimales, las fechas y la
+ * unidad pegada a su número. Sirve para los motores que mandan **todos** sus
+ * números como número; ver `paraLeer`.
+ */
+export function oracionEn(
+  t: Traductor, a: Aviso, opciones: { locale?: Locale; decimales?: number } = {},
+): string {
+  return sinPartir(traducirAviso(t, paraLeer(a, { ...opciones, t })));
 }
