@@ -567,6 +567,12 @@ const BLOQUES_INDIRECTOS: Array<{
   // record es el dato y lo único que se muestra es `label` y `nota`: la
   // traducción pasa en el panel, con `t(TIPOS_FUENTE[tipo].label)`.
   { rel: 'lib/reservaPredio.ts',         nombre: 'TIPOS_FUENTE' },
+  { rel: 'lib/reservaPredio.ts',         nombre: 'ESCENARIOS_RACHA' },
+  { rel: 'lib/reservaPredio.ts',         nombre: 'FUENTE_AH590_RESERVA' },
+  { rel: 'lib/reservaPredio.ts',         nombre: 'FUENTE_FAO56_ESPEJO' },
+  { rel: 'lib/reservaPredio.ts',         nombre: 'FUENTE_RACHA' },
+  { rel: 'lib/balanceAgua.ts',           nombre: 'ROTULO_ORIGEN' },
+  { rel: 'lib/balanceAgua.ts',           nombre: 'MESES_ABR', todo: true },
   { rel: 'components/ReservaPredioPanel.tsx', nombre: 'GRUPOS' },
   // 2d-11 · la zonificación guiada. Tres bloques, y el primero es el caso
   // nuevo: `rumboEnPalabras` es una **función** de módulo, no una tabla, y
@@ -585,12 +591,20 @@ const BLOQUES_INDIRECTOS: Array<{
   // 2d-16 · las seis redes de servicio. El `id` se guarda y se dibuja con su
   // color; el `nombre` y la `nota` son lo único que se lee.
   { rel: 'lib/servicios.ts',             nombre: 'SERVICIOS' },
+  // Los artefactos que cuelgan de una red. La `nota` de cada uno no se dibuja.
+  { rel: 'lib/artefactos.ts',            nombre: 'ARTEFACTOS_DOMESTICOS', salvo: ['nota'] },
+  { rel: 'lib/artefactos.ts',            nombre: 'ARTEFACTOS_PRODUCCION', salvo: ['nota'] },
+  { rel: 'lib/artefactos.ts',            nombre: 'ARTEFACTOS_RIEGO', salvo: ['nota'] },
+  { rel: 'lib/artefactos.ts',            nombre: 'FUENTE_SIMULTANEIDAD_CONJUNTO' },
   // 2d-16 · los tres grupos de la lista de artefactos. El título viaja como
   // prop y lo envuelve `ListaArtefactos`.
   { rel: 'components/RedServiciosPanel.tsx', nombre: 'GRUPOS_ARTEFACTOS' },
   // Las seis frecuencias de visita de Mollison, con su cita textual y su
   // nota. Son la fuente única de «cada zona es una frecuencia, no un radio».
   { rel: 'lib/zonificacionGuiada.ts',    nombre: 'FRECUENCIA_ZONA' },
+  { rel: 'lib/zonificacionGuiada.ts',    nombre: 'EL_ANILLO_NO_ES_LA_ZONA' },
+  { rel: 'lib/zonificacionGuiada.ts',    nombre: 'LA_CARRETILLA_NO_ES_UN_EXCURSIONISTA' },
+  { rel: 'lib/zonificacionGuiada.ts',    nombre: 'FUENTE_IMHOF' },
   // 2d-12 · la bioconstrucción. `AVISOS` son plantillas, como las del balance
   // y las del sol; `CHIP_VEREDICTO` y `LAS_CINCO` son tablas de rótulos. Los
   // regímenes de humedad y las clases de exposición son una palabra en
@@ -667,6 +681,13 @@ const BLOQUES_INDIRECTOS: Array<{
   // sección. El `detalle` y el `manejo` de cada régimen los sigue armando
   // `biologiaDelSuelo` pegando párrafos con `+`: entran cuando ese motor
   // adopte el contrato `Aviso`.
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'PORQUE_LAVADO' },
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'PORQUE_TEXTURA' },
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'lecturaLavado' },
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'lecturaTextura' },
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'AGUA_Y_AIRE' },
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'biologiaDelSuelo' },
+  { rel: 'lib/sueloPorQue.ts',           nombre: 'huellaVegetacion' },
   { rel: 'lib/sueloPorQue.ts',           nombre: 'ROTULO_HUMEDAD' },
   { rel: 'lib/sueloPorQue.ts',           nombre: 'ROTULO_TERMICO' },
   { rel: 'lib/sueloPorQue.ts',           nombre: 'ROTULO_INTENSIDAD' },
@@ -690,6 +711,45 @@ const BLOQUES_INDIRECTOS: Array<{
   // distancia de cada una son avisos de la misma lib, y los rótulos de lo que
   // se encontró están en las tablas de más abajo.
   { rel: 'lib/contextoActual.ts',        nombre: 'ROTULO_CLASE' },
+  { rel: 'lib/rocaMadre.ts',             nombre: 'CONSECUENCIA' },
+  { rel: 'lib/fuenteDicha.ts',           nombre: 'PIEZAS_DE_FUENTE' },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'REGISTRO_CL_FALTANTE', salvo: ['organismo'] },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'REGISTRO_PY_FALTANTE', salvo: ['organismo'] },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'REGISTRO_PE_FALTANTE', salvo: ['organismo'] },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'REGISTRO_BR_FALTANTE', salvo: ['organismo'] },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'REGISTRO_MX_FALTANTE', salvo: ['organismo'] },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'REGISTRO_GT_FALTANTE' },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'FECHA_REGISTRO_AR' },
+  { rel: 'lib/censoIndigena2020Mx.ts',   nombre: 'AUTOADSCRIPCION_MX' },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'FUENTE_CENSO_2022_PY', salvo: ['label', 'url', 'atribucion', 'licenciaUrl'] },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'FUENTE_CENSO_2017_PE', salvo: ['label', 'url', 'atribucion', 'licenciaUrl'] },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'FUENTE_CENSO_2022_BR', salvo: ['label', 'url', 'atribucion', 'licenciaUrl'] },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'FUENTE_CENSO_2020_MX', salvo: ['label', 'url', 'atribucion', 'licenciaUrl'] },
+  { rel: 'lib/pueblosOriginarios.ts',    nombre: 'FUENTE_CENSO_2018_GT', salvo: ['label', 'url', 'atribucion', 'licenciaUrl'] },
+  // De los países que entran sólo con la cifra nacional se traduce lo que
+  // escribimos nosotros. La pregunta, el nombre del operativo y la frase que
+  // exige Statistics Canada son citas y quedan como se publicaron.
+  { rel: 'lib/pueblosOriginariosNacional.ts', nombre: 'PAISES_NACIONAL',
+    salvo: ['iso2', 'alias', 'organismo', 'organismoSigla', 'operativo', 'pregunta', 'porcentajePublicado', 'label', 'url', 'permiso', 'atribucionExigida'] },
+  { rel: 'lib/unidades.ts',              nombre: 'volumenEnLitros' },
+  { rel: 'lib/hidraulica.ts',            nombre: 'CAUDAL_UNIDADES' },
+  { rel: 'lib/ecorregiones.ts',          nombre: 'ATRIBUCION_RESOLVE' },
+  { rel: 'lib/exportar.ts',              nombre: 'nombreDeMojon' },
+  { rel: 'lib/represasGuardadas.ts',     nombre: 'nombreLibre' },
+  { rel: 'lib/cuencasGuardadas.ts',      nombre: 'nombreLibre' },
+  { rel: 'lib/captacion.ts',             nombre: 'nuevaSuperficieDefault' },
+  { rel: 'lib/captacion.ts',             nombre: 'nuevaConsumoDefault' },
+  { rel: 'lib/modulacion.ts',            nombre: 'BANDAS_USO' },
+  { rel: 'lib/modulacion.ts',            nombre: 'USO_ANUALES' },
+  { rel: 'lib/saludCalculo.ts',          nombre: 'NOMBRE_OBRA' },
+  { rel: 'lib/alero.ts',                 nombre: 'ALERO_NO_ES_AISLACION' },
+  { rel: 'lib/cauceEmpastado.ts',        nombre: 'RETARDANCIA_TEXTO' },
+  { rel: 'lib/cauceEmpastado.ts',        nombre: 'COBERTURAS_CAUCE' },
+  { rel: 'lib/ecorregiones.ts',          nombre: 'BIOMAS_RESOLVE' },
+  { rel: 'lib/climaExtremos.ts',         nombre: 'METODO_TORMENTA' },
+  { rel: 'lib/climaFuturo.ts',           nombre: 'ADVERTENCIAS' },
+  { rel: 'lib/climaFuturo.ts',           nombre: 'HORIZONTE' },
+  { rel: 'lib/climaFuturo.ts',           nombre: 'consecuenciasDe' },
   { rel: 'lib/rocaMadre.ts',             nombre: 'ROCA_NO_ES_MATERIAL_PARENTAL' },
   { rel: 'lib/rocaMadre.ts',             nombre: 'ROTULO_CONFIANZA' },
   { rel: 'lib/rocaMadre.ts',             nombre: 'FUENTE_MACROSTRAT' },
@@ -956,6 +1016,48 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/elementos.ts',              nombre: 'ELEMENTOS' },
   { rel: 'lib/capasUsuario.ts',           nombre: 'PLANTILLA_KEYLINE' },
   { rel: 'lib/capasUsuario.ts',           nombre: 'NOMBRE_DEFAULT' },
+  // 28/12/2026 · los motores que escribian prosa. Se declara la funcion entera
+  // donde las oraciones nacen adentro de ella y no en una tabla: sus claves son
+  // plantillas del contrato `Aviso`, o texto pelado que se lee con
+  // `avisoGuardado`. Las marcas sin dato las mira `marcasConValor.test.ts`.
+  //
+  // El forraje y el ganado.
+  { rel: 'lib/forrajeCorte.ts',           nombre: 'EL_PESO_VERDE_NO_SE_CONVIERTE' },
+  { rel: 'lib/forrajeCorte.ts',           nombre: 'evaluarCorte' },
+  { rel: 'lib/forrajeCorte.ts',           nombre: 'AVISO_ETO' },
+  { rel: 'lib/forrajeCorte.ts',           nombre: 'AVISO_CALENTAMIENTO' },
+  { rel: 'lib/forrajeCorte.ts',           nombre: 'ypDelCorte' },
+  { rel: 'lib/forrajeAnios.ts',           nombre: 'AVISO_DE_LA_CADENA' },
+  { rel: 'lib/forrajeAnios.ts',           nombre: 'AVISO_DEL_ANIO_SECO' },
+  { rel: 'lib/forrajeAnios.ts',           nombre: 'AVISO_DEL_INVIERNO' },
+  { rel: 'lib/forrajeAnios.ts',           nombre: 'indicesPorAnio' },
+  { rel: 'lib/aguaDelPerfil.ts',          nombre: 'AVISO_AGUA_INICIAL' },
+  // De esta tabla se muestra una sola; las otras cuatro documentan el motor.
+  { rel: 'lib/aguaDelPerfil.ts',          nombre: 'ADVERTENCIAS_AGUA_DEL_PERFIL',
+    salvo: ['una_humedad_para_dos_capas', 'la_superficie_no_baja_a_seco',
+      'textura_sin_identificar', 'sin_humedad_de_suelo'] },
+  { rel: 'lib/escurrimientoForraje.ts',   nombre: 'AVISO_ESCURRIMIENTO' },
+  { rel: 'lib/eoJensenHaise.ts',          nombre: 'AVISO_EO_JENSEN_HAISE' },
+  { rel: 'lib/actividadRadicular.ts',     nombre: 'AVISO_ACTIVIDAD_RADICULAR' },
+  { rel: 'lib/forrajeBalance.ts',         nombre: 'ADVERTENCIAS' },
+  { rel: 'lib/forrajeMedido.ts',          nombre: 'ADVERTENCIAS_YP' },
+  { rel: 'lib/miamiModel.ts',             nombre: 'nppMiami' },
+  { rel: 'lib/miamiModel.ts',             nombre: 'contrastarForraje' },
+  { rel: 'lib/produccion.ts',             nombre: 'ESCALERA_SE_EQUIVOCA', salvo: ['fuente'] },
+  { rel: 'lib/produccion.ts',             nombre: 'forrajeDeLaEscalera' },
+  { rel: 'lib/produccion.ts',             nombre: 'forrajeDeCobertura' },
+  { rel: 'lib/pastoreo.ts',               nombre: 'calcularPastoreo' },
+  { rel: 'lib/manejos.ts',                nombre: 'ROTULO_PASTURA', todo: true },
+  { rel: 'lib/manejos.ts',                nombre: 'DESCANSO_PUBLICADO', salvo: ['textual', 'nombre'] },
+  { rel: 'lib/manejos.ts',                nombre: 'diagnosticoPastura' },
+  { rel: 'lib/manejos.ts',                nombre: 'ALTURAS_PASTOREO', salvo: ['ejemplos'] },
+  { rel: 'lib/manejos.ts',                nombre: 'menuDeManejos' },
+  { rel: 'lib/manejos.ts',                nombre: 'etapasIntensificacion' },
+  // El muro, el vaso y el vertedero. Las oraciones no hace falta declararlas:
+  // de los que arman un `Aviso` se ocupa `marcasConValor.test.ts`.
+  { rel: 'lib/represaDiseno.ts',          nombre: 'TABLA_TALUDES_AH590' },
+  { rel: 'lib/represaDiseno.ts',          nombre: 'TABLA_PROFUNDIDAD_UTIL_AH590', salvo: ['banda'] },
+  { rel: 'lib/represaDiseno.ts',          nombre: 'RAZON_DEL_ESPEJO_SOMERO' },
 ];
 
 // `MESES_CORTOS` de `lib/balanceHidrico.ts` **no** se puede declarar acá, y
@@ -1013,6 +1115,12 @@ const NO_SON_EL_PLAN = new Set([
 ]);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // 28/12/2026 · un aparato de riego cuyas palabras son las mismas.
+  'Aspersor de impacto 1500 L/h',
+  // 28/12/2026 · dos nombres de pastura que se escriben igual.
+  'tropical',
+  'leguminosa',
+  'Leguminosas de porte alto',
   // 28/12/2026 · los botones de importar, que son tres formatos detrás de un
   // verbo que se escribe igual, y la paleta de comandos.
   'Abrir KML / KMZ / CSV',
@@ -1273,6 +1381,9 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   'UTM',
   'EV',
   'KML',
+  'L/min',
+  'L/s',
+  'm³/h',
   'GJ',
   'GPX',
 
@@ -1780,7 +1891,8 @@ function literalesDe(fuente: string): string[] {
  * Una constante que es una sola cadena no tiene llave que la cierre: termina en
  * su punto y coma. Sin eso el recorte seguía hasta la próxima llave y exigía
  * traducir las URL y los códigos de banda que venían abajo. Y el tipo escrito en
- * la misma línea —`Record<Clase, {` … `}> = {`— tampoco la cierra.
+ * la misma línea —`Record<Clase, {` … `}> = {`— tampoco la cierra, ni la llave
+ * que termina los argumentos de una función: `}): Manejo[] {`.
  */
 function bloque(fuente: string, nombre: string): string {
   const cadena = new RegExp(`\\bconst\\s+${nombre}\\s*=\\s*'(?:[^'\\\\\\n]|\\\\.)*';`).exec(fuente);
@@ -1789,7 +1901,7 @@ function bloque(fuente: string, nombre: string): string {
     .exec(fuente);
   const i = decl ? decl.index : fuente.indexOf(nombre);
   if (i < 0) return '';
-  const j = fuente.slice(i).search(/\n[}\]](?!>)/);
+  const j = fuente.slice(i).search(/\n[}\]](?!>|[^\n]*\{\n)/);
   return j < 0 ? fuente.slice(i) : fuente.slice(i, i + j);
 }
 
@@ -1854,9 +1966,19 @@ for (const { rel, nombre, salvo, todo } of BLOQUES_INDIRECTOS) {
   }
 }
 
+/**
+ * Los motores que arman sus oraciones con el contrato `Aviso`: se buscan solos,
+ * por el `import`. Que cada una tenga portugués lo mira `marcasConValor.test.ts`;
+ * acá hacen falta para saber que sus claves siguen escritas.
+ */
+const MOTORES_CON_AVISO = fs.readdirSync(path.join(RAIZ, 'lib'), { recursive: true, encoding: 'utf8' })
+  .map((f) => `lib/${f.replace(/\\/g, '/')}`)
+  .filter((rel) => /\.ts$/.test(rel) && !rel.startsWith('lib/textos/'))
+  .filter((rel) => /from '(?:\.{1,2}\/|@\/lib\/)aviso'/.test(leer(rel)));
+
 /** Todo lo que está escrito como literal en los archivos declarados. */
 const escritoEnElCodigo = new Set<string>();
-for (const rel of [...TRADUCIDOS, ...new Set(BLOQUES_INDIRECTOS.map((b) => b.rel))]) {
+for (const rel of [...TRADUCIDOS, ...MOTORES_CON_AVISO, ...new Set(BLOQUES_INDIRECTOS.map((b) => b.rel))]) {
   for (const v of literalesDe(leer(rel))) escritoEnElCodigo.add(v);
 }
 

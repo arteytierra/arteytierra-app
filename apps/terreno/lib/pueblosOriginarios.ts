@@ -1208,9 +1208,7 @@ export const FUENTE_CENSO_2020_MX = {
 /** Por qué no está la segunda fuente. Va en la pantalla, no sólo acá. */
 export const REGISTRO_MX_FALTANTE = {
   organismo: 'INPI — Catálogo Nacional de Pueblos y Comunidades Indígenas y Afromexicanas',
-  motivo:
-    'el catálogo no declara qué se puede hacer con él y su sitio no abre desde acá: ' +
-    'sin eso, montar los 71 pueblos sería publicar una lista de identidades sin permiso',
+  motivo: 'el catálogo no declara qué se puede hacer con él y su sitio no abre desde acá: sin eso, montar los 71 pueblos sería publicar una lista de identidades sin permiso',
 } as const;
 
 /**
@@ -1373,9 +1371,7 @@ export const FUENTE_CENSO_2018_GT = {
 /** Por qué no está la segunda fuente. Va en la pantalla, no sólo acá. */
 export const REGISTRO_GT_FALTANTE = {
   organismo: 'un registro nacional de comunidades indígenas comparable al del INAI argentino',
-  motivo:
-    'no se encontró publicado; queda por revisar el Registro de Información Catastral, ' +
-    'que inscribe tierras comunales y podría cambiar esta respuesta',
+  motivo: 'no se encontró publicado; queda por revisar el Registro de Información Catastral, que inscribe tierras comunales y podría cambiar esta respuesta',
 } as const;
 
 /**

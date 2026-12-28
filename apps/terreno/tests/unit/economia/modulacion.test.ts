@@ -20,6 +20,7 @@ import {
 } from '@/lib/modulacion';
 import { abrevaEnLaVentana } from '@/lib/abrevadero';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
+import { textoDeAviso } from '@/lib/aviso';
 
 /** La distribución de pendientes del ejemplo resuelto, en las cuatro bandas. */
 const DIST_EJEMPLO: DistribucionPendiente = {
@@ -209,7 +210,7 @@ describe('las dos reducciones NO se multiplican: manda la más grande', () => {
       agua: { fracciones: [0.30, 0.40, 0.30] },
     });
     expect(s.manda).toBe('agua');
-    expect(s.cautelas.join(' ')).toContain('GPS');
+    expect(s.cautelas.map(textoDeAviso).join(' ')).toContain('GPS');
   });
 });
 
@@ -388,7 +389,7 @@ describe('cuántos módulos pide el campo, y cuál es la traba', () => {
     expect(m.por_distancia).toBe(1);     // 200 ha entran en el tope de 518
     expect(m.modulos).toBe(7);
     expect(m.traba).toBe('agua');
-    expect(m.avisos.join(' ')).toContain('reserva');
+    expect(m.avisos.map(textoDeAviso).join(' ')).toContain('reserva');
   });
 
   it('cuando lo que traba es la superficie, el número sale de la distancia al agua', () => {
@@ -423,13 +424,13 @@ describe('cuántos módulos pide el campo, y cuál es la traba', () => {
     const m = modulacion({ ha_pastoreables: 100, cabezas: 50 });
     expect(m.modulos).toBe(1);
     expect(m.traba).toBe('ninguna');
-    expect(m.avisos.join(' ')).toContain('rotación');
+    expect(m.avisos.map(textoDeAviso).join(' ')).toContain('rotación');
   });
 
   it('la aguada en la esquina avisa que moverla es más barato que alambrar', () => {
     const m = modulacion({ ha_pastoreables: 400, cabezas: 100, aguaEn: 'esquina' });
     expect(m.por_distancia).toBe(4);     // ceil(400 / 130)
-    expect(m.avisos.join(' ')).toContain('centro');
+    expect(m.avisos.map(textoDeAviso).join(' ')).toContain('centro');
   });
 
   it('un campo sin hacienda cargada no pide módulos ni divide por cero', () => {

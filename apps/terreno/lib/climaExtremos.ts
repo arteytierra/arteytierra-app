@@ -18,6 +18,8 @@
  * Todas las funciones son puras. Resultados orientativos — verificar con series
  * de estaciones locales antes de un proyecto ejecutivo.
  */
+import type { Aviso } from './aviso';
+import { MESES_ABR } from './fechaCorta';
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 
@@ -120,12 +122,13 @@ export interface CalibracionSerie {
   modo:         'anual' | 'mensual';
   fuente?:      string;
   /** Lo que el escalado lineal no corrige, en palabras. Nunca viene vacío. */
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-const MESES_ABR = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+/** Cómo se ajusta la tormenta de diseño. Se guarda en castellano y se dice al dibujar. */
+export const METODO_TORMENTA = 'Gumbel (momentos) sobre máximos anuales de P24h';
 
 function fmtDia(fecha: Date): string {
   return `${fecha.getUTCDate()} ${MESES_ABR[fecha.getUTCMonth()] ?? '?'}`;
@@ -264,7 +267,7 @@ export function calcularExtremos(
   const beta  = sMax * Math.sqrt(6) / Math.PI;
   const mu    = mMax - 0.5772156649 * beta;
   const tormenta: TormentaDiseno = {
-    metodo:              'Gumbel (momentos) sobre máximos anuales de P24h',
+    metodo:              METODO_TORMENTA,
     p24h_max_registrada: Math.round(Math.max(...maximos, 0) * 10) / 10,
     recurrencias: [2, 5, 10, 25, 50, 100].map(T => {
       const yT = -Math.log(-Math.log(1 - 1 / T));

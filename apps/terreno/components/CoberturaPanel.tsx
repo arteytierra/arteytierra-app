@@ -26,6 +26,7 @@ import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState, useEffect } from 'react';
 import { Trees, TriangleAlert, Loader2, Sprout } from 'lucide-react';
 import { useFalla, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { decirFuente } from '@/lib/fuenteDicha';
 import { traducirAviso } from '@/lib/textos';
 import type { Aviso } from '@/lib/aviso';
 import {
@@ -167,7 +168,7 @@ export function CoberturaPanel({ mojones, datos, onDatos, onResumen }: Props) {
             )}
           </div>
 
-          <p className="text-[9px] text-ink-700/45 italic leading-relaxed">{datos.fuente}</p>
+          <p className="text-[9px] text-ink-700/45 italic leading-relaxed">{decirFuente(datos.fuente, aviso)}</p>
         </>
       )}
     </div>

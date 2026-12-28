@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '@/lib/aviso';
 import { calcularErosion, factorCobertura } from '@/lib/erosion';
 import { calcularEscorrentias } from '@/lib/escorrentias';
 import { USLE_C_REF } from '@/lib/hidrologiaPredio';
@@ -65,7 +66,7 @@ describe('calcularErosion · factor de cobertura', () => {
     const d = calcularErosion(shader, esc!)!;
     expect(d.usle_c).toBeNull();
     expect(d.factor_cobertura).toBe(1);
-    expect(d.nota_cobertura).toContain('Sin cobertura cargada');
+    expect(textoDeAviso(d.nota_cobertura)).toContain('Sin cobertura cargada');
   });
 
   it('el mismo relieve erosiona más con el suelo desnudo que bajo monte', () => {
@@ -86,8 +87,8 @@ describe('calcularErosion · factor de cobertura', () => {
   });
 
   it('explica en castellano qué hizo la cobertura', () => {
-    expect(calcularErosion(shader, esc!, 0.004)!.nota_cobertura).toContain('protegido');
-    expect(calcularErosion(shader, esc!, 1.0)!.nota_cobertura).toContain('desnudo');
+    expect(textoDeAviso(calcularErosion(shader, esc!, 0.004)!.nota_cobertura)).toContain('protegido');
+    expect(textoDeAviso(calcularErosion(shader, esc!, 1.0)!.nota_cobertura)).toContain('desnudo');
   });
 
   it('devuelve null si la grilla es demasiado chica', () => {

@@ -314,11 +314,20 @@ describe('cada aviso manda lo que su plantilla pide', () => {
     expect(dobles).toEqual([]);
   });
 
+  it('TODA PLANTILLA QUE ARMA UN AVISO TIENE PORTUGUÉS, SIN DECLARARLA', () => {
+    // El guardia de `textos.test.ts` mira lo que alguien anotó en su lista. Acá
+    // no hay lista: alcanza con que el código arme el aviso. Una plantilla sin
+    // letras —«{alto} × {largo} m»— se escribe igual en los dos idiomas, y una
+    // palabra pegada con guion bajo es un `id` de una tabla que no es un aviso.
+    const faltan = [...new Set(TODOS.flatMap(a => a.plantillas))]
+      .filter(p => !/^[a-z0-9_]+$/.test(p))
+      .filter(p => /[a-záéíóúñ]{2}/i.test(p.replace(/\{\w+\}/g, '')) && !(p in pt));
+    expect(faltan, `sin traducir:\n${faltan.join('\n')}`).toEqual([]);
+  });
+
   it('LOS RÓTULOS ESCRITOS AHÍ MISMO TIENEN PORTUGUÉS', () => {
-    const faltan = TODOS.flatMap(a => a.escritos
-      .filter(r => r !== '' && !(r in pt))
-      .map(r => `${a.donde} · «${r}»`));
-    expect(faltan).toEqual([]);
+    const faltan = [...new Set(TODOS.flatMap(a => a.escritos))].filter(r => r !== '' && !(r in pt));
+    expect(faltan, `sin traducir:\n${faltan.join('\n')}`).toEqual([]);
   });
 
   it('se miraron de verdad: si esto baja, el test dejó de entender el código', () => {

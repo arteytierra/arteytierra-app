@@ -18,6 +18,7 @@
  * divulgación; verificá con fuentes locales antes de decisiones de manejo.
  */
 
+import type { Aviso } from './aviso';
 import type { Koppen } from './clima';
 import { biomaGlobal, enSudamerica, fichaDeEcorregion, type Ecorregion } from './ecorregiones';
 import { BIOMAS_REGIONALES } from './biomasRegionales';
@@ -578,8 +579,8 @@ export interface ResultadoBioma {
   /** Ecorregión exacta según RESOLVE, cuando se pudo consultar. */
   ecorregion: Ecorregion | null;
   fuente:     FuenteBioma;
-  /** Qué le falta al resultado, en palabras. Vacío si la ficha es específica. */
-  aviso:      string | null;
+  /** Qué le falta al resultado. Vacío si la ficha es específica. La oración la cierra la pantalla. */
+  aviso:      Aviso | null;
 }
 
 /**
@@ -677,7 +678,10 @@ export function resolverBioma(
       emoji:  fichaG?.emoji ?? global?.emoji ?? '🌍',
       ecorregion: eco,
       fuente: 'bioma_global',
-      aviso: `Descripción a escala de bioma: todavía no tenemos ficha regional para ${eco.eco_name}, así que no listamos especies ni saberes locales.`,
+      aviso: {
+        clave: 'Descripción a escala de bioma: todavía no tenemos ficha regional para {ecorregion}, así que no listamos especies ni saberes locales.',
+        datos: { ecorregion: eco.eco_name },
+      },
     };
   }
 
@@ -694,7 +698,7 @@ export function resolverBioma(
     emoji:  '🌍',
     ecorregion: null,
     fuente: 'koppen',
-    aviso: 'No se pudo consultar la ecorregión. Mostramos sólo la clasificación climática: las fichas de ecosistema de acequia todavía cubren Sudamérica.',
+    aviso: { clave: 'No se pudo consultar la ecorregión. Mostramos sólo la clasificación climática: fuera de Sudamérica la ficha del ecosistema se elige por la ecorregión, y sin ese dato preferimos no adivinarla.' },
   };
 }
 
@@ -704,7 +708,7 @@ export type { Analogo };
 
 export interface Analogos extends Analogo {
   /** Presente cuando la clase del predio no tiene ficha propia y se usó otra. */
-  aviso: string | null;
+  aviso: Aviso | null;
 }
 
 /**
@@ -722,7 +726,10 @@ export function analogosDeKoppen(koppen: Koppen): Analogos | null {
   if (ficha) {
     return {
       ...ficha,
-      aviso: `Tu predio es ${koppen.codigo} y todavía no tenemos análogos documentados para esa clase. Mostramos los de ${ficha.clase}, la más parecida en régimen de temperatura y lluvia.`,
+      aviso: {
+        clave: 'Tu predio es {codigo} y todavía no tenemos análogos documentados para esa clase. Mostramos los de {clase}, la más parecida en régimen de temperatura y lluvia.',
+        datos: { codigo: koppen.codigo, clase: ficha.clase },
+      },
     };
   }
 

@@ -181,6 +181,7 @@
  *   Virmani y Swindale 1984, vía FAO https://www.fao.org/4/x5493e/x5493e03.htm
  *     tabla 2 (leída entera)
  */
+import type { Aviso } from './aviso';
 import type { CapaSuelo } from './suelos';
 
 /** Arcilla mínima del horizonte vértico y del protovértico (WRB 2022), en %. */
@@ -223,12 +224,16 @@ export interface SueloExpansivo {
   lep_pct: number | null;
   /** Orden taxonómico del USDA, si la fuente lo trae. */
   taxorder: string | null;
-  /** Qué es y qué hay que mirar en el campo, en una frase que se imprime. */
-  cautela: string;
+  /**
+   * Qué es y qué hay que mirar en el campo. Los tres textos son párrafos de
+   * oraciones declaradas; un informe guardado antes del 28/12/2026 los trae
+   * como texto pelado, así que la pantalla los lee con `avisosGuardados`.
+   */
+  cautela: Aviso[];
   /** El dato, su umbral y su límite, para que el número no salga solo. */
-  detalle: string;
+  detalle: Aviso[];
   /** Qué número de la app queda tocado. Lo lee `saludCalculo.ts`. */
-  efecto_hidrologico: string;
+  efecto_hidrologico: Aviso[];
 }
 
 /** Cuánto de la capa cae dentro del tramo de control, en cm. */
@@ -247,41 +252,29 @@ function ponderado(capas: Array<{ peso: number; valor: number | null }>): number
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
-/** El tramo de control, dicho en texto, para los `detalle`. */
-const TRAMO = `entre ${CONTROL_TOP_CM} y ${CONTROL_BOT_CM} cm`;
+/** Los bordes del tramo de control, para los `detalle`. */
+const TRAMO = { desde: CONTROL_TOP_CM, hasta: CONTROL_BOT_CM };
 
-const LIMITE_INFERENCIA =
-  'La actividad sale de la CEC y la arcilla de SoilGrids, que son dos valores '
-  + 'modelados: la variabilidad entre laboratorios de la CEC a pH 7 ya es del '
-  + '18 % (13 a 25 %) y se propaga entera al cociente, así que un valor pegado '
-  + 'al umbral no decide nada. Y a 1 km la celda promedia, así que un vertisol '
-  + 'chico en un paisaje de otra cosa queda diluido: esto subestima antes que '
-  + 'sobreestimar.';
+const LIMITE_INFERENCIA: Aviso = {
+  clave: 'La actividad sale de la CEC y la arcilla de SoilGrids, que son dos valores modelados: la variabilidad entre laboratorios de la CEC a pH 7 ya es del 18 % (13 a 25 %) y se propaga entera al cociente, así que un valor pegado al umbral no decide nada. Y a 1 km la celda promedia, así que un vertisol chico en un paisaje de otra cosa queda diluido: esto subestima antes que sobreestimar.',
+};
 
-const VERIFICACION_DE_CAMPO =
-  'Se confirma en una calicata, no en un mapa: grietas de contracción de 0,5 cm '
-  + 'o más que abren y cierran con el agua, agregados en cuña inclinados entre '
-  + '10° y 60°, y caras de deslizamiento lustrosas (slickensides). Si el suelo '
-  + 'está húmedo puede no verse nada hasta que seque.';
+const VERIFICACION_DE_CAMPO: Aviso = {
+  clave: 'Se confirma en una calicata, no en un mapa: grietas de contracción de 0,5 cm o más que abren y cierran con el agua, agregados en cuña inclinados entre 10° y 60°, y caras de deslizamiento lustrosas (slickensides). Si el suelo está húmedo puede no verse nada hasta que seque.',
+};
 
-const EFECTO =
-  'Toca el coeficiente de escorrentía ANUAL, que es el que alimenta el '
-  + 'rendimiento de la represa, y lo toca para arriba. En las microcuencas del '
-  + 'ICRISAT en Patancheru, con escurrimiento medido de 8 a 12 años, un vertisol '
-  + 'con cultivo escurrió 7 a 11 % de la lluvia en años normales y 17 % en '
-  + 'barbecho, mientras el alfisol arenoso de al lado —con conductividad MÁS '
-  + 'alta— escurrió 16 a 17 %: la arcilla escurrió la mitad que la arena, porque '
-  + 'se agrieta al principio de la temporada y guarda mucha agua. La tabla de la '
-  + 'app, por grupo hidrológico, daría 32 % para ese mismo vertisol con cultivo. '
-  + 'Para la tormenta de diseño, en cambio, el grupo D es razonable: cuando el '
-  + 'perfil está húmedo las grietas están cerradas, y ahí la infiltración medida '
-  + 'cae a 0,21 mm/h contra 76 mm/h en la primera media hora, un factor 360.';
+const EFECTO: Aviso = {
+  clave: 'Toca el coeficiente de escorrentía ANUAL, que es el que alimenta el rendimiento de la represa, y lo toca para arriba. En las microcuencas del ICRISAT en Patancheru, con escurrimiento medido de 8 a 12 años, un vertisol con cultivo escurrió 7 a 11 % de la lluvia en años normales y 17 % en barbecho, mientras el alfisol arenoso de al lado —con conductividad MÁS alta— escurrió 16 a 17 %: la arcilla escurrió la mitad que la arena, porque se agrieta al principio de la temporada y guarda mucha agua. La tabla de la app, por grupo hidrológico, daría 32 % para ese mismo vertisol con cultivo. Para la tormenta de diseño, en cambio, el grupo D es razonable: cuando el perfil está húmedo las grietas están cerradas, y ahí la infiltración medida cae a 0,21 mm/h contra 76 mm/h en la primera media hora, un factor 360.',
+};
 
-/** «Arcilla de 44,1 % entre 30 y 100 cm», o nada si el perfil no llega. */
-function frase(arcilla: number | null): string {
-  return arcilla === null
-    ? `El perfil no llega al tramo de ${CONTROL_TOP_CM} a ${CONTROL_BOT_CM} cm, así que no hay cociente que calcular`
-    : `Arcilla de ${r1(arcilla)} % ${TRAMO}`;
+/** La arcilla del tramo de control con su actividad, o que el perfil no llega. */
+function arcillaDelTramo(arcilla: number | null, actividad: number | null): Aviso {
+  if (arcilla === null) {
+    return { clave: 'El perfil no llega al tramo de {desde} a {hasta} cm, así que no hay cociente que calcular.', datos: TRAMO };
+  }
+  return actividad === null
+    ? { clave: 'Arcilla de {arcilla} % entre {desde} y {hasta} cm.', datos: { arcilla: r1(arcilla), ...TRAMO } }
+    : { clave: 'Arcilla de {arcilla} % entre {desde} y {hasta} cm, actividad de arcilla {actividad} cmol(c)/kg.', datos: { arcilla: r1(arcilla), ...TRAMO, actividad: Math.round(actividad) } };
 }
 
 /**
@@ -334,7 +327,7 @@ export function detectarSueloExpansivo(
     actividad: actividad === null ? null : Math.round(actividad),
     lep_pct: lep,
     taxorder,
-    efecto_hidrologico: EFECTO,
+    efecto_hidrologico: [EFECTO],
   };
 
   // 1. La clasificación del edafólogo. Es la única que dice «es», sin matices.
@@ -343,17 +336,15 @@ export function detectarSueloExpansivo(
       ...comun,
       nivel: 'medido',
       criterio: 'vertisol_ssurgo',
-      cautela:
-        'Suelo expansivo: el relevamiento de campo lo clasifica como Vertisol. '
-        + 'Se agrieta al secarse y se cierra al mojarse, así que no tiene una '
-        + 'infiltración, tiene dos. Lo que la app calcula de escurrimiento anual '
-        + 'está sobreestimado, y lo que se funde o se cimienta encima se mueve '
-        + 'con la humedad.',
-      detalle:
-        `SSURGO clasifica el componente dominante como Vertisol${
-          lep !== null ? `, con extensibilidad lineal medida de hasta ${r1(lep)} %` : ''
-        }. ${frase(arcilla)}`
-        + `${actividad !== null ? `, actividad de arcilla ${Math.round(actividad)} cmol(c)/kg` : ''}.`,
+      cautela: [
+        { clave: 'Suelo expansivo: el relevamiento de campo lo clasifica como Vertisol. Se agrieta al secarse y se cierra al mojarse, así que no tiene una infiltración, tiene dos. Lo que la app calcula de escurrimiento anual está sobreestimado, y lo que se funde o se cimienta encima se mueve con la humedad.' },
+      ],
+      detalle: [
+        lep !== null
+          ? { clave: 'SSURGO clasifica el componente dominante como Vertisol, con extensibilidad lineal medida de hasta {lep} %.', datos: { lep: r1(lep) } }
+          : { clave: 'SSURGO clasifica el componente dominante como Vertisol.' },
+        arcillaDelTramo(arcilla, actividad),
+      ],
     };
   }
 
@@ -364,16 +355,18 @@ export function detectarSueloExpansivo(
       ...comun,
       nivel: 'medido',
       criterio: 'lep_ssurgo',
-      cautela:
-        'Suelo expansivo: la extensibilidad lineal medida alcanza el valor que '
-        + 'WRB le pide a un horizonte vértico. Se agrieta al secarse y se cierra '
-        + 'al mojarse, así que no tiene una infiltración, tiene dos, y lo que la '
-        + 'app calcula de escurrimiento anual está sobreestimado.',
-      detalle:
-        `Extensibilidad lineal de ${r1(capaVertica.lep)} % medida por SSURGO en `
-        + `${capaVertica.label}, contra el ${LEP_VERTICO_PCT} % que equivale al `
-        + `COLE ≥ 0,06 del horizonte vértico de WRB, y ${r1(capaVertica.arcilla)} % `
-        + `de arcilla en ese mismo horizonte (WRB pide ≥ ${ARCILLA_VERTICA_PCT} %).`,
+      cautela: [
+        { clave: 'Suelo expansivo: la extensibilidad lineal medida alcanza el valor que WRB le pide a un horizonte vértico. Se agrieta al secarse y se cierra al mojarse, así que no tiene una infiltración, tiene dos, y lo que la app calcula de escurrimiento anual está sobreestimado.' },
+      ],
+      detalle: [
+        {
+          clave: 'Extensibilidad lineal de {lep} % medida por SSURGO en {capa}, contra el {umbral} % que equivale al COLE ≥ 0,06 del horizonte vértico de WRB, y {arcilla} % de arcilla en ese mismo horizonte (WRB pide ≥ {pide} %).',
+          datos: {
+            lep: r1(capaVertica.lep), capa: capaVertica.label, umbral: LEP_VERTICO_PCT,
+            arcilla: r1(capaVertica.arcilla), pide: ARCILLA_VERTICA_PCT,
+          },
+        },
+      ],
     };
   }
 
@@ -386,17 +379,20 @@ export function detectarSueloExpansivo(
       ...comun,
       nivel: 'posible',
       criterio: 'actividad_arcilla',
-      cautela:
-        'Puede ser un suelo expansivo, y conviene saberlo antes de dimensionar '
-        + 'una represa o cimentar. Tiene la arcilla que pide WRB y esa arcilla es '
-        + 'de alta actividad, o sea 2:1. Lo que el dato no puede separar es la '
-        + 'esmectita, que se hincha, de la ilita y la vermiculita, que tienen CEC '
-        + `alta y no. ${VERIFICACION_DE_CAMPO}`,
-      detalle:
-        `${frase(arcilla)} (WRB pide ≥ ${ARCILLA_VERTICA_PCT} % para el horizonte `
-        + `vértico) y actividad de ${Math.round(actividad)} cmol(c)/kg de arcilla, `
-        + `con CEC de ${r1(cec)} cmol(c)/kg de suelo (WRB llama baja actividad a `
-        + `< ${ACTIVIDAD_ALTA_CMOL}). ${LIMITE_INFERENCIA}`,
+      cautela: [
+        { clave: 'Puede ser un suelo expansivo, y conviene saberlo antes de dimensionar una represa o cimentar. Tiene la arcilla que pide WRB y esa arcilla es de alta actividad, o sea 2:1. Lo que el dato no puede separar es la esmectita, que se hincha, de la ilita y la vermiculita, que tienen CEC alta y no.' },
+        VERIFICACION_DE_CAMPO,
+      ],
+      detalle: [
+        {
+          clave: 'Arcilla de {arcilla} % entre {desde} y {hasta} cm (WRB pide ≥ {pide} % para el horizonte vértico) y actividad de {actividad} cmol(c)/kg de arcilla, con CEC de {cec} cmol(c)/kg de suelo (WRB llama baja actividad a < {baja}).',
+          datos: {
+            arcilla: r1(arcilla), ...TRAMO, pide: ARCILLA_VERTICA_PCT,
+            actividad: Math.round(actividad), cec: r1(cec), baja: ACTIVIDAD_ALTA_CMOL,
+          },
+        },
+        LIMITE_INFERENCIA,
+      ],
     };
   }
 

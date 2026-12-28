@@ -11,7 +11,10 @@ import { CONCENTRACION_MINIMA } from '@/lib/viento';
 import { BalanceHidricoBloque } from './BalanceHidricoBloque';
 import { Cautela } from './Cautela';
 import type { Mojon } from '@/lib/types';
-import { useFalla, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { avisoGuardado, avisosGuardados } from '@/lib/aviso';
+import { diaYMes } from '@/lib/fechaCorta';
+import { decirFuente } from '@/lib/fuenteDicha';
+import { useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 /**
  * El panel de clima: el escalón 1 de la Escala de Permanencia.
@@ -20,20 +23,16 @@ import { useFalla, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
  * panel cuelga de `MapaTerrenoApp` junto con los otros ciento cincuenta y
  * ninguno necesita el idioma para calcular nada.
  *
- * Tres cosas de esta pantalla no se traducen, y ninguna es un olvido:
+ * Dos cosas de esta pantalla no se traducen, y ninguna es un olvido:
  *
- * 1. **Los nombres de fuente y de método** —`datos.fuente`,
- *    `extremos.fuente`, `tormenta.metodo`, `FUENTE_ESCALADO_LINEAL`—. Son
- *    citas: «NASA POWER», «ERA5», «Gumbel sobre máximos anuales». Una cita
- *    traducida deja de poder buscarse, que es para lo único que está.
+ * 1. **Los nombres propios de una fuente** —«NASA POWER», «ERA5», «CHIRPS»— y
+ *    las citas, como `FUENTE_ESCALADO_LINEAL`: una cita traducida deja de poder
+ *    buscarse, que es para lo único que está. Lo que la app le agrega alrededor
+ *    —«precipitación calibrada con…»— sí, y lo hace `decirFuente`.
  * 2. **Los rumbos de la rosa** —`m.viento_dir`, `datos.viento_dir_ppal`—. Se
  *    usan como dato: `azimutDeRumbo` los vuelve a leer para orientar una
- *    cortina. En portugués se escriben igual igual, pero el motivo para no
- *    tocarlos no es que coincidan: es que alguien los parsea.
- * 3. **Las oraciones que arma un motor con números adentro**
- *    —`heladas.periodo_libre`, `correccion_altura.leyenda`,
- *    `cs.advertencias`—. Viven en `lib/` y son fase 3;
- *    el marco de la pantalla habla portugués y esas líneas, castellano.
+ *    cortina. En portugués se escriben igual, pero el motivo para no tocarlos
+ *    no es que coincidan: es que alguien los lee.
  *
  * Y una que sí, por la puerta de al lado: **los nombres de los meses y la
  * clase de aridez** salen de `lib/clima.ts` y se traducen *acá*, en el borde,
@@ -73,6 +72,7 @@ interface Props {
 
 export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, calibracion, onCalibracion, precipCruda, pendientePct, buscandoCHIRPS, aguaUtil_mm }: Props) {
   const t  = useTextos();
+  const oracion = useOracion();
   const tr = useTextosRicos();
   const falla = useFalla();
   // El énfasis de este panel ya venía en `<b>`; se lo pasa explícito para no
@@ -393,7 +393,7 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
                     </span>
                   </p>
                   <p className="text-[10px] text-ink-700/70 leading-relaxed mt-0.5">
-                    {datos.correccion_altura.leyenda}
+                    {avisosGuardados(datos.correccion_altura.leyenda).map(a => oracion(a)).join(' ')}
                   </p>
                   <p className="text-[10px] text-ink-700/50 leading-relaxed mt-1">
                     {t('La lluvia no se corrige así: cambia con la altura pero no con un gradiente, y eso lo resuelve la calibración de abajo.')}
@@ -466,7 +466,7 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
 
           {/* Fuente + Weather Spark */}
           <div className="text-xs text-ink-700/50 leading-relaxed pt-1 border-t border-bone-200">
-            <p className="mb-1">📡 {datos.fuente}</p>
+            <p className="mb-1">📡 {decirFuente(datos.fuente, oracion)}</p>
             <p className="italic mb-2">{t('ETP por Hargreaves y Köppen-Geiger (Peel et al. 2007) — orientativos.')}</p>
             <a
               href={weatherSparkURL(datos.lat, datos.lng)}
@@ -516,6 +516,7 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
   extremos: Extremos | null; cargando: boolean; error: string | null; onCargar: () => void;
 }) {
   const t  = useTextos();
+  const oracion = useOracion();
   const tr = useTextosRicos();
   if (!extremos) {
     return (
@@ -568,14 +569,14 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
                   {
                     antes:   formatearNumero(cs.antes_mm),
                     despues: formatearNumero(cs.despues_mm),
-                    con:     cs.fuente ? t(' con {fuente}', { fuente: cs.fuente }) : '',
+                    con:     cs.fuente ? t(' con {fuente}', { fuente: decirFuente(cs.fuente, oracion) }) : '',
                     factor:  formatearHasta(cs.factor_anual, 2),
                     modo:    cs.modo === 'mensual' ? t(', mes por mes') : '',
                   },
                   (x) => <b>{x}</b>)}
             </p>
             <Cautela claim={t('Por qué la tormenta queda sin calibrar.')}>
-              {cs.advertencias.map((a, i) => <p key={i} className="mb-1">{a}</p>)}
+              {avisosGuardados(cs.advertencias).map((a, i) => <p key={i} className="mb-1">{oracion(a)}</p>)}
               <p className="text-[9px] text-ink-700/45 mt-1">{FUENTE_ESCALADO_LINEAL}</p>
             </Cautela>
           </div>
@@ -613,13 +614,13 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
             <div className="space-y-1 text-[10px] text-ink-700/80">
               {heladas.ultima_helada && (
                 <p><span className="text-ink-700/50">{t('Última (fin invierno):')}</span>{' '}
-                  <b className="font-mono">{heladas.ultima_helada.p50}</b>{' '}
-                  <span className="text-ink-700/40">({heladas.ultima_helada.p10}–{heladas.ultima_helada.p90})</span></p>
+                  <b className="font-mono">{diaYMes(heladas.ultima_helada.p50, t)}</b>{' '}
+                  <span className="text-ink-700/40">({diaYMes(heladas.ultima_helada.p10, t)}–{diaYMes(heladas.ultima_helada.p90, t)})</span></p>
               )}
               {heladas.primera_helada && (
                 <p><span className="text-ink-700/50">{t('Primera (otoño):')}</span>{' '}
-                  <b className="font-mono">{heladas.primera_helada.p50}</b>{' '}
-                  <span className="text-ink-700/40">({heladas.primera_helada.p10}–{heladas.primera_helada.p90})</span></p>
+                  <b className="font-mono">{diaYMes(heladas.primera_helada.p50, t)}</b>{' '}
+                  <span className="text-ink-700/40">({diaYMes(heladas.primera_helada.p10, t)}–{diaYMes(heladas.primera_helada.p90, t)})</span></p>
               )}
               {heladas.periodo_libre_dias && (
                 <p><span className="text-ink-700/50">{t('Período libre de heladas:')}</span>{' '}
@@ -645,10 +646,8 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
           {/* «de esta serie» y no «del predio»: estos dos números salen del reanálisis y
               no de la climatología que imprime el panel unos centímetros más arriba.
               Sin esa aclaración se leían como el mismo dato, y acá diferían un 59 %. */}
-          {/* `extremos.fuente` y `tormenta.metodo` son citas y quedan como
-              están; el marco que las rodea sí se traduce. */}
-          {extremos.fuente}. {t('Tormenta: {metodo}. Precip. media de esta serie {precip} mm/año, ET0 {et0} mm/año. Orientativo — verificar con estaciones locales.',
-            { metodo: tormenta.metodo, precip: precip_anual.media_mm, et0: extremos.et0_anual_mm })}
+          {decirFuente(extremos.fuente, oracion)}. {t('Tormenta: {metodo}. Precip. media de esta serie {precip} mm/año, ET0 {et0} mm/año. Orientativo — verificar con estaciones locales.',
+            { metodo: t(tormenta.metodo), precip: precip_anual.media_mm, et0: extremos.et0_anual_mm })}
         </p>
       </div>
     </div>
@@ -771,15 +770,14 @@ function RosaVientos({ meses }: { meses: MesDato[] }) {
 
 function Heladas({ heladas }: { heladas: NonNullable<DatosClima['heladas']> }) {
   const t = useTextos();
+  const oracion = useOracion();
   return (
     <div className="bg-white rounded-xl border border-bone-200 p-3">
       <div className="flex items-center gap-1.5 mb-2">
         <Snowflake className="w-3.5 h-3.5 text-water-500" />
         <p className="text-xs font-medium text-ink-700">{t('Heladas (estimación)')}</p>
       </div>
-      {/* `periodo_libre` es una oración que arma `lib/clima.ts` con los meses
-          adentro: queda en castellano hasta que le toque a esa lib. */}
-      <p className="text-xs text-ink-700/70 mb-2">{heladas.periodo_libre}</p>
+      <p className="text-xs text-ink-700/70 mb-2">{oracion(avisoGuardado(heladas.periodo_libre))}</p>
       {heladas.meses_riesgo.length > 0 && (
         <div className="flex flex-wrap gap-1">
           {heladas.meses_riesgo.map(m => (
@@ -895,6 +893,7 @@ function CalibracionPrecipBloque({
   buscandoCHIRPS: boolean;
 }) {
   const t  = useTextos();
+  const oracion = useOracion();
   const tr = useTextosRicos();
   const [anual, setAnual]   = useState(calibracion?.anual_mm ? String(calibracion.anual_mm) : '');
   const [fuente, setFuente] = useState(calibracion?.fuente ?? '');
@@ -948,7 +947,7 @@ function CalibracionPrecipBloque({
           </p>
           {/* El nombre de la fuente lo escribe quien calibra —«estación del
               vecino»—, así que no pasa por `t()`: es un dato, no un rótulo. */}
-          {calibracion.fuente && <p className="text-[10px] text-ink-700/60">{t('Fuente: {fuente}', { fuente: calibracion.fuente })}</p>}
+          {calibracion.fuente && <p className="text-[10px] text-ink-700/60">{t('Fuente: {fuente}', { fuente: decirFuente(calibracion.fuente, oracion) })}</p>}
           {esAuto && (
             <p className="text-[10px] text-ink-700/60 leading-relaxed">
               {t('Dato satelital de ~5 km, mucho más fino que el de POWER. Si tenés el de una estación cercana, cargalo abajo y tiene prioridad.')}

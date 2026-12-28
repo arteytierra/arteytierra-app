@@ -548,13 +548,7 @@ export const LAS_DOS_MITADES_DEL_ERROR_DE_LA_EO = {
  * escribir un solo número obligaría a que uno de los dos paneles mienta.
  */
 export const AVISO_EO_JENSEN_HAISE = {
-  aviso:
-    'La Eo del balance se calculó por Jensen-Haise modificada, que es el método con el que Wight '
-    + 'y Hanks ajustaron su Kc y su b, así que el b publicado reproduce la Tp de su Tabla 1 con '
-    + '+1,6 % de error medio. Los coeficientes CT y Tx salen de las normales del mes más cálido de '
-    + 'la misma serie de reanálisis, que achata la oscilación diaria: eso baja la Eo, empuja el '
-    + 'índice T/Tp para ARRIBA y por lo tanto el Yp despejado de un corte para ABAJO. La superficie '
-    + 'de referencia del método es alfalfa y se derivó en el oeste árido de Estados Unidos.',
+  aviso: 'La Eo del balance se calculó por Jensen-Haise modificada, que es el método con el que Wight y Hanks ajustaron su Kc y su b, así que el b publicado reproduce la Tp de su Tabla 1 con +1,6 % de error medio. Los coeficientes CT y Tx salen de las normales del mes más cálido de la misma serie de reanálisis, que achata la oscilación diaria: eso baja la Eo, empuja el índice T/Tp para ARRIBA y por lo tanto el Yp despejado de un corte para ABAJO. La superficie de referencia del método es alfalfa y se derivó en el oeste árido de Estados Unidos.',
   /** Hacia dónde empuja al índice `T/Tp`. */
   sesgo_del_indice: 'alto' as const,
   /** Y hacia dónde empuja al `Yp`, que es el mismo error con el signo dado vuelta. */

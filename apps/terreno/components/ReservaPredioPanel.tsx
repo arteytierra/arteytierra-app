@@ -41,7 +41,8 @@ import {
   type EscenarioRacha, type FuenteAgua, type ReservaSnapshot, type TipoFuente,
 } from '@/lib/reservaPredio';
 import { Cautela } from './Cautela';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { avisoGuardado } from '@/lib/aviso';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   clima:     DatosClima | null;
@@ -103,6 +104,7 @@ export function ReservaPredioPanel({
 }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   const [fuentes, setFuentes] = useState<FuenteAgua[]>(() => snapshotInicial?.fuentes ?? []);
   const [escenario, setEscenario] = useState<EscenarioRacha>(() => snapshotInicial?.escenario ?? 'seco');
   const [abierta, setAbierta] = useState<string | null>(null);
@@ -249,7 +251,7 @@ export function ReservaPredioPanel({
                 }, texto => <b className="font-mono">{texto}</b>)}{' '}
                 {etp
                   ? tr('Con *{espejo} m²* de espejo al aire y la ETP de {mes}, el primer día se van *{perdida} m³* sin que nadie abra una canilla.', {
-                    espejo: n0(r.espejo_total_m2), mes: etp.mes,
+                    espejo: n0(r.espejo_total_m2), mes: t(etp.mes),
                     perdida: n1(v.perdida_dia1_m3),
                   }, texto => <b className="font-mono">{texto}</b>)
                   : tr('Con *{espejo} m²* de espejo al aire, el primer día se van *{perdida} m³* sin que nadie abra una canilla.', {
@@ -334,13 +336,13 @@ export function ReservaPredioPanel({
                       ? 'text-[9px] px-1.5 py-0.5 rounded border font-medium bg-water-500/15 text-water-800 border-water-500/40'
                       : 'text-[9px] px-1.5 py-0.5 rounded border font-medium bg-white text-ink-700/60 border-bone-300 hover:border-bone-400 disabled:opacity-40'}
                   >
-                    {ESCENARIOS_RACHA[k].rotulo}{dias !== null && <> · {dias} d</>}
+                    {t(ESCENARIOS_RACHA[k].rotulo)}{dias !== null && <> · {dias} d</>}
                   </button>
                 );
               })}
             </div>
             {racha && (
-              <p className="text-[9px] text-ink-700/55 mt-1 leading-snug">{racha.lectura}</p>
+              <p className="text-[9px] text-ink-700/55 mt-1 leading-snug">{t(racha.lectura)}</p>
             )}
           </div>
         </div>
@@ -381,7 +383,7 @@ export function ReservaPredioPanel({
                     <span className={`text-[10px] min-w-0 truncate ${ap.descartado
                       ? 'text-ink-700/40 line-through'
                       : 'font-semibold text-ink-700'}`}>
-                      {ap.rotulo}
+                      {oracion(avisoGuardado(ap.rotulo))}
                     </span>
                     <span className={`font-mono text-[10px] shrink-0 ${ap.descartado
                       ? 'text-ink-700/35 line-through'
@@ -390,17 +392,17 @@ export function ReservaPredioPanel({
                     </span>
                   </div>
                   <p className="text-[9px] text-ink-700/45">
-                    {ROTULO_ORIGEN[ap.origen]}
+                    {t(ROTULO_ORIGEN[ap.origen])}
                     {!ap.descartado && ap.pico_l_dia > ap.l_dia * 1.05 && (
                       <> · {ap.mes_pico !== null
                         ? t('pico {litros} L/día en {mes}', {
-                          litros: n0(ap.pico_l_dia), mes: mesAbr(ap.mes_pico) ?? '',
+                          litros: n0(ap.pico_l_dia), mes: t(mesAbr(ap.mes_pico) ?? ''),
                         })
                         : t('pico {litros} L/día', { litros: n0(ap.pico_l_dia) })}</>
                     )}
                   </p>
                   {ap.descartado && (
-                    <p className="text-[9px] text-clay-800 leading-snug mt-0.5">{ap.descartado}</p>
+                    <p className="text-[9px] text-clay-800 leading-snug mt-0.5">{oracion(ap.descartado)}</p>
                   )}
                 </div>
               ))}
@@ -410,7 +412,7 @@ export function ReservaPredioPanel({
           {demanda.advertencias.map((aviso, i) => (
             <p key={i} className="text-[9px] text-ink-700/60 leading-snug flex gap-1">
               <Info className="w-3 h-3 shrink-0 mt-px text-ink-700/40" />
-              <span>{aviso}</span>
+              <span>{oracion(aviso)}</span>
             </p>
           ))}
 
@@ -422,7 +424,7 @@ export function ReservaPredioPanel({
                 ? <TriangleAlert className="w-3 h-3 shrink-0 mt-px" />
                 : <Waves className="w-3 h-3 shrink-0 mt-px text-ink-700/40" />}
               <span>
-                <b>{t('La red de servicios.')}</b> {contRed.lectura}{' '}
+                <b>{t('La red de servicios.')}</b> {oracion(contRed.lectura)}{' '}
                 {t('El caudal de una traza es un caudal de diseño del caño y no un consumo: no se suma a lo de arriba.')}
               </span>
             </p>
@@ -456,7 +458,7 @@ export function ReservaPredioPanel({
           {delPredio.advertencias.map((aviso, i) => (
             <p key={i} className="text-[9px] text-ink-700/60 leading-snug flex gap-1">
               <Info className="w-3 h-3 shrink-0 mt-px text-ink-700/40" />
-              <span>{aviso}</span>
+              <span>{oracion(aviso)}</span>
             </p>
           ))}
         </div>
@@ -589,7 +591,7 @@ export function ReservaPredioPanel({
                   {g.tipos.map(tipo => (
                     <button
                       key={tipo}
-                      onClick={() => aplicar([...fuentes, nuevaFuenteDefault(tipo)])}
+                      onClick={() => aplicar([...fuentes, nuevaFuenteDefault(tipo, t(TIPOS_FUENTE[tipo].label))])}
                       className="text-[9px] px-1.5 py-0.5 rounded border font-medium bg-white text-ink-700/70 border-bone-300 hover:border-water-500 hover:text-water-800 transition-colors flex items-center gap-0.5"
                     >
                       <Plus className="w-2.5 h-2.5" />
@@ -629,7 +631,7 @@ export function ReservaPredioPanel({
                           {/* El nombre del trimestre sale de `NOMBRES_SUR` y
                               compañía, declaradas desde la 2d-3. */}
                           <span className="font-semibold text-ink-700">{t(trimestre.nombre)}</span>
-                          <span className="text-ink-700/45"> {trimestre.meses_label}</span>
+                          <span className="text-ink-700/45"> {t(trimestre.meses_label)}</span>
                         </td>
                         <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.captado_m3)}</td>
                         <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.caudales_firmes_m3)}</td>
@@ -687,7 +689,7 @@ export function ReservaPredioPanel({
           </div>
           <ul className="space-y-1">
             {r.advertencias.map((a, i) => (
-              <li key={i} className="text-[10px] text-ink-700/75 leading-snug">· {a}</li>
+              <li key={i} className="text-[10px] text-ink-700/75 leading-snug">· {oracion(a)}</li>
             ))}
           </ul>
           {!clima && onIrAClima && (
@@ -719,7 +721,7 @@ export function ReservaPredioPanel({
             {t('La evaporación y la infiltración son superficie por lámina: no les importa cuánta agua haya abajo. En una represa somera de verano pueden superar la demanda de todo el predio, y una cuenta que las ignora da un número grande y equivocado del lado peligroso.')}
           </p>
           <p>
-            <b>{t('El volumen útil no es el volumen.')}</b> {FUENTE_AH590_RESERVA}{' '}
+            <b>{t('El volumen útil no es el volumen.')}</b> {t(FUENTE_AH590_RESERVA)}{' '}
             {t('Esa lámina permanente no es reserva: es lo que tiene que seguir habiendo para que la represa no se arruine. La pestaña Represas calcula cuánta pide este clima.')}
           </p>
           <p>
@@ -727,20 +729,19 @@ export function ReservaPredioPanel({
             {t('Es la fuente que más se sobreestima, y el error va del lado caro: se dimensiona la reserva contando con un caudal que en febrero no está. Medirla es barato —un balde de volumen conocido y un reloj— y hay que hacerlo dos veces en la parte seca del año.')}
           </p>
           <p>
-            <b>{t('El período de diseño sale del dato.')}</b> {FUENTE_RACHA}
+            <b>{t('El período de diseño sale del dato.')}</b> {t(FUENTE_RACHA)}
           </p>
-          {etp && <p><b>{t('La ETP que se usa.')}</b> {etp.lectura}</p>}
+          {etp && <p><b>{t('La ETP que se usa.')}</b> {oracion(etp.lectura)}</p>}
           <p>
             <b>{t('Lo que este panel no sabe.')}</b>{' '}
             {t('No modela la napa que puede alimentar un vaso ni la que puede vaciarlo, no sabe la calidad del agua —dos represas con el mismo volumen pueden no servir para lo mismo—, no considera la pérdida en la conducción entre la fuente y el punto de uso, y toma el espejo proporcional al llenado, que es la misma aproximación de la simulación anual de la represa.')}
           </p>
           <div className="pt-1 border-t border-bone-200 space-y-0.5">
             <p className="font-semibold text-ink-700/80">{t('Fuentes')}</p>
-            <p className="text-ink-700/55">· {FUENTE_AH590_RESERVA}</p>
-            <p className="text-ink-700/55">· {FUENTE_FAO56_ESPEJO}</p>
+            <p className="text-ink-700/55">· {t(FUENTE_AH590_RESERVA)}</p>
+            <p className="text-ink-700/55">· {t(FUENTE_FAO56_ESPEJO)}</p>
             <p className="text-ink-700/55">
-              · {tr('Los consumos por categoría y la captación por superficie se delegan a *captacion.ts*, con sus propias fuentes publicadas.',
-                undefined, texto => <span className="font-mono">{texto}</span>)}
+              · {t('Los consumos por categoría y la captación por superficie salen de la pestaña Captación, con sus propias fuentes publicadas.')}
             </p>
           </div>
         </div>

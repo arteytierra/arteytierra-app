@@ -56,7 +56,7 @@ function balance(over: Partial<BalanceTierra> = {}): BalanceTierra {
   return {
     compactado_m3: 1800, banco_m3: 2250, prestamoInterno_m3: 2070,
     capacidadExtra_m3: 2070, volumenAgua_m3: 12070, profundizacionMedia_m: 0.6,
-    eficiencia: 5.4, viable: true, nota: '', ...over,
+    eficiencia: 5.4, viable: true, nota: { clave: '' }, ...over,
   };
 }
 

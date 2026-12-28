@@ -26,7 +26,7 @@ import {
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
 import { RodeoEditor } from './mapa/RodeoEditor';
 import { SombraGanadoBloque } from './SombraGanadoBloque';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   datosClima:  DatosClima | null;
@@ -47,6 +47,7 @@ interface Props {
 export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo, onRodeo, grilla, cobertura, onIrABalance }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   const [tab,       setTab]       = useState<'balance' | 'ganaderia'>('balance');
   const [cultivoId, setCultivoId] = useState('huerta');
   const [areaCult,  setAreaCult]  = useState(areaHa > 0 ? Math.round(areaHa * 10) / 10 : 1);
@@ -215,7 +216,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
                       <div className="flex-1 bg-water-400/60 rounded-t-sm" style={{ height: `${Math.round(m.precip_mm / maxVal * 56)}px` }} />
                       <div className={`flex-1 rounded-t-sm ${m.deficit_mm > 0 ? 'bg-clay-400/80' : 'bg-moss-400/60'}`} style={{ height: `${Math.round(m.etc_mm / maxVal * 56)}px` }} />
                     </div>
-                    <span className="text-[7px] text-ink-700/40">{MESES[i]?.[0]}</span>
+                    <span className="text-[7px] text-ink-700/40">{t(m.mes)[0]}</span>
                   </div>
                 );
               })}
@@ -243,7 +244,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
                 <tbody>
                   {balance.meses.map((m, i) => (
                     <tr key={i} className={`border-t border-bone-200/50 ${i % 2 === 0 ? '' : 'bg-bone-50/40'}`}>
-                      <td className="px-2 py-1 font-medium text-ink-700">{m.mes}</td>
+                      <td className="px-2 py-1 font-medium text-ink-700">{t(m.mes)}</td>
                       <td className="px-2 py-1 text-right font-mono text-water-500">{m.precip_mm}</td>
                       <td className="px-2 py-1 text-right font-mono text-moss-600">{m.etc_mm}</td>
                       <td className={`px-2 py-1 text-right font-mono font-semibold ${m.deficit_mm > 0 ? 'text-clay-600' : 'text-ink-700/30'}`}>{m.deficit_mm > 0 ? m.deficit_mm : '—'}</td>
@@ -326,9 +327,9 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
             <b>{ganaderia.forraje.origen === 'cobertura_medida'
               ? t('De dónde sale este número: cortes de pasto medidos.')
               : t('De dónde sale este número: de una escalera sin fuente.')}</b>{' '}
-            {t(ganaderia.forraje.nota)}
+            {oracion(ganaderia.forraje.nota)}
             {ganaderia.forraje.fuente && <> {t('Fuente: {fuente}.', {
-              fuente: ganaderia.forraje.fuente,
+              fuente: oracion(ganaderia.forraje.fuente),
             })}</>}
           </p>
 
@@ -342,7 +343,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
                  : ganaderia.contraste.veredicto === 'alto'    ? t('Esta cifra queda arriba de lo que el clima explica.')
                  :                                               t('Contraste con el clima:')}
               </b>{' '}
-              {t(ganaderia.contraste.frase)}{' '}
+              {oracion(ganaderia.contraste.frase)}{' '}
               <span className="opacity-70">
                 {t('Miami Model (Lieth, 1975) sobre {lluvia} mm y {temp} °C de medias anuales. Es NPP total del ecosistema, no forraje: en un bosque la capa herbácea medida es del 0,4 % al 10 % de ese número.', {
                   lluvia: datosClima.precip_anual_mm,
@@ -518,6 +519,7 @@ function SuperficieYModulos({
 }) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   const perdidoPct = superficie.ha_pastoreables > 0
     ? Math.round((1 - superficie.ha_equivalentes / superficie.ha_pastoreables) * 100)
     : 0;
@@ -660,7 +662,7 @@ function SuperficieYModulos({
         <div className="border-t border-bone-100 pt-1.5 space-y-0.5">
           {[...modul.avisos, ...superficie.cautelas].map((aviso, i) => (
             <p key={i} className="text-[9px] text-clay-700/80 leading-relaxed flex gap-1">
-              <span className="shrink-0">·</span><span>{aviso}</span>
+              <span className="shrink-0">·</span><span>{oracion(aviso)}</span>
             </p>
           ))}
         </div>

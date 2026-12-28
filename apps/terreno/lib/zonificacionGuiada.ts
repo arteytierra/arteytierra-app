@@ -113,6 +113,7 @@
  * Zonificación.
  */
 import * as turf from '@turf/turf';
+import type { Aviso } from './aviso';
 import { CATEGORIAS_ZONA, type CategoriaZona, type Zona } from './zonificacion';
 import type { GrillaElevacion } from './grillaElevacion';
 import {
@@ -134,17 +135,9 @@ export const FUENTE_TOBLER =
 export const FUENTE_IMHOF =
   'Imhof, E. (1950), Gelaende und Karte, Rentsch, Zúrich, pp. 217-220 (los datos sobre los que Tobler ajustó la función)';
 
-export const EL_ANILLO_NO_ES_LA_ZONA =
-  'La fuente dice que los anillos concéntricos son una convención de dibujo: ' +
-  '«zones often are shown as concentric circles. This may not always be the ' +
-  'case, depending on the site». Lo que define la zona es la frecuencia de ' +
-  'visita, y el terreno decide dónde se puede ir seguido.';
+export const EL_ANILLO_NO_ES_LA_ZONA = 'La fuente dice que los anillos concéntricos son una convención de dibujo: «zones often are shown as concentric circles. This may not always be the case, depending on the site». Lo que define la zona es la frecuencia de visita, y el terreno decide dónde se puede ir seguido.';
 
-export const LA_CARRETILLA_NO_ES_UN_EXCURSIONISTA =
-  'La función de caminata se ajustó sobre datos de excursionismo a pie y sin ' +
-  'carga. Llevar una carretilla de compost o un balde de agua es más lento, y ' +
-  'cuánto más no está publicado: acá no se corrige con un factor inventado. ' +
-  'Los tiempos son un piso, no una estimación de la jornada.';
+export const LA_CARRETILLA_NO_ES_UN_EXCURSIONISTA = 'La función de caminata se ajustó sobre datos de excursionismo a pie y sin carga. Llevar una carretilla de compost o un balde de agua es más lento, y cuánto más no está publicado: acá no se corrige con un factor inventado. Los tiempos son un piso, no una estimación de la jornada.';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // 1 · LA GEOMETRÍA DEL DIBUJO: SUMA, UNIÓN Y RECORTE NO SON LO MISMO
@@ -300,7 +293,7 @@ export interface BalanceZonificacion {
   /** Cuánto de lo dibujado cae afuera del predio. */
   afuera_ha:      number;
   solapes:        Solape[];
-  advertencias:   string[];
+  advertencias:   Aviso[];
 }
 
 /**
@@ -335,34 +328,26 @@ export function balanceDeZonificacion(zonas: Zona[], mojones: Mojon[]): BalanceZ
   const afuera_m2 = Math.max(0, union_m2 - dentro_m2);
 
   const ha = (m2: number) => Math.round((m2 / 10000) * 100) / 100;
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   if (doble_m2 > 0.005 * Math.max(suma_m2, 1)) {
     advertencias.push(
-      `La suma de las superficies de las zonas da ${ha(suma_m2)} ha y lo que ocupan de verdad son ` +
-      `${ha(union_m2)}: ${ha(doble_m2)} ha están contadas dos veces porque hay zonas que se pisan. ` +
-      'Los porcentajes por categoría del resumen de arriba se calculan sobre la suma, así que ' +
-      'están divididos por un total que no existe.',
+      { clave: 'La suma de las superficies de las zonas da {suma} ha y lo que ocupan de verdad son {ocupan}: {doble} ha están contadas dos veces porque hay zonas que se pisan. Los porcentajes por categoría del resumen de arriba se calculan sobre la suma, así que están divididos por un total que no existe.', datos: { suma: ha(suma_m2), ocupan: ha(union_m2), doble: ha(doble_m2) } },
     );
   }
   if (afuera_m2 > 0.005 * Math.max(union_m2, 1)) {
     advertencias.push(
-      `${ha(afuera_m2)} ha de lo dibujado caen afuera del perímetro de los mojones. Eso puede ser ` +
-      'un mojón mal puesto o una zona mal cerrada, pero no es superficie del predio y no debería ' +
-      'estar en el balance de usos.',
+      { clave: '{afuera} ha de lo dibujado caen afuera del perímetro de los mojones. Eso puede ser un mojón mal puesto o una zona mal cerrada, pero no es superficie del predio y no debería estar en el balance de usos.', datos: { afuera: ha(afuera_m2) } },
     );
   }
   if (!predio) {
     advertencias.push(
-      'Sin el perímetro del predio (hacen falta tres mojones) no se puede saber qué parte de lo ' +
-      'dibujado está adentro. Las superficies de acá son del dibujo, no del predio.',
+      { clave: 'Sin el perímetro del predio (hacen falta tres mojones) no se puede saber qué parte de lo dibujado está adentro. Las superficies de acá son del dibujo, no del predio.' },
     );
   }
   if (predio_m2 > 0 && union_m2 > 0 && dentro_m2 / predio_m2 > 0.995) {
     advertencias.push(
-      'El predio está zonificado casi por completo. Vale recordar que los caminos, los alambrados ' +
-      'y los retiros de curso de agua también ocupan superficie: si no tienen zona propia, están ' +
-      'contados dentro de otro uso.',
+      { clave: 'El predio está zonificado casi por completo. Vale recordar que los caminos, los alambrados y los retiros de curso de agua también ocupan superficie: si no tienen zona propia, están contados dentro de otro uso.' },
     );
   }
 
@@ -544,7 +529,7 @@ export interface CostoCaminata {
   km_anio:      readonly [number, number];
   /** Horas caminadas por año. */
   horas_anio:   readonly [number, number];
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /**
@@ -570,11 +555,12 @@ export function costoDeCaminata(
   const kmRedondo = (viaje.dist_ida_m * 2) / 1000;
   const r1 = (x: number) => Math.round(x * 10) / 10;
 
-  const advertencias: string[] = [LA_CARRETILLA_NO_ES_UN_EXCURSIONISTA, frecuencia.nota];
+  const advertencias: Aviso[] = [
+    { clave: LA_CARRETILLA_NO_ES_UN_EXCURSIONISTA }, { clave: frecuencia.nota },
+  ];
   if (opciones?.fuera_de_sendero) {
     advertencias.push(
-      'Calculado fuera de sendero: la fuente multiplica la velocidad por 3/5. Un camino hecho ' +
-      'devuelve ese 40 %, y es la cuenta que justifica abrir el camino antes que mover la zona.',
+      { clave: 'Calculado fuera de sendero: la fuente multiplica la velocidad por 3/5. Un camino hecho devuelve ese 40 %, y es la cuenta que justifica abrir el camino antes que mover la zona.' },
     );
   }
 
@@ -825,7 +811,7 @@ export interface VerificacionZona {
   exclusiones:  Exclusion[];
   /** Lo que cuesta, con su magnitud. */
   requisitos:   Requisito[];
-  advertencias: string[];
+  advertencias: Aviso[];
   /** La pérdida de suelo de esta zona, si la categoría lo pide y hay datos. */
   erosion:   PerdidaSuelo | null;
   /** Y cuánto cambia si la zona se gira. */
@@ -865,13 +851,12 @@ export function verificarZona(
   const chequeos = CHEQUEOS_POR_CATEGORIA[z.categoria] ?? [];
   const exclusiones: Exclusion[] = [];
   const requisitos: Requisito[] = [];
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   const recorte = recorteAlPredio(z, predio);
 
   if (recorte && recorte.frac_afuera > 0.01) {
     advertencias.push(
-      `El ${Math.round(recorte.frac_afuera * 100)} % de esta zona cae afuera del perímetro de los ` +
-      'mojones. Lo que se mide acá es sólo la parte de adentro.',
+      { clave: 'El {pct} % de esta zona cae afuera del perímetro de los mojones. Lo que se mide acá es sólo la parte de adentro.', datos: { pct: Math.round(recorte.frac_afuera * 100) } },
     );
   }
 
@@ -892,17 +877,13 @@ export function verificarZona(
       advertencias.push(...ev.advertencias);
     } else {
       advertencias.push(
-        'El centro de masa de esta zona cae fuera de la grilla de relieve, así que no se pudo ' +
-        'chequear el emplazamiento. Puede pasar con una zona en forma de C, cuyo centro de masa ' +
-        'queda en el hueco.',
+        { clave: 'El centro de masa de esta zona cae fuera de la grilla de relieve, así que no se pudo chequear el emplazamiento. Puede pasar con una zona en forma de C, cuyo centro de masa queda en el hueco.' },
       );
     }
     if (chequeos.includes('retiro_cauce') && BUFFER_ES_POR_ORILLA) {
       const b = bufferCauce(opciones?.buffer ?? 'nutrientes');
       advertencias.push(
-        `El retiro que se está aplicando es el de ${b.para} (${b.m.toFixed(1)} m) y es **por ` +
-        'orilla**: el corredor mide el doble. Cambiar el propósito cambia el retiro por un factor ' +
-        'de hasta 4,7.',
+        { clave: 'El retiro que se está aplicando es el de {para} ({m} m) y es por orilla: el corredor mide el doble. Cambiar el propósito cambia el retiro por un factor de hasta 4,7.', datos: { m: Number(b.m.toFixed(1)) }, rotulos: { para: b.para } },
       );
     }
   }
@@ -915,38 +896,26 @@ export function verificarZona(
       erosion = perdidaSuelo(opciones.usle, geometria.pend_mediana_pct, geometria.lambda_m);
       if (erosion.veces_tolerancia > 1) {
         requisitos.push({
-          titulo: `Pérdida de suelo: ${erosion.t_ha_anio} t/ha/año, ${erosion.veces_tolerancia}× la tolerancia`,
-          detalle:
-            `Con la pendiente mediana de esta zona (${geometria.pend_mediana_pct} %) y su propia ` +
-            `longitud de ladera (${geometria.lambda_m} m), la USLE da ${erosion.t_ha_anio} t/ha/año, ` +
-            `contra la tolerancia de referencia de ${TOLERANCIA_T_HA} t/ha/año. La banda va de ` +
-            `${erosion.min_t_ha} a ${erosion.max_t_ha}: el producto de cinco aproximaciones no da un punto.`,
+          titulo: { clave: 'Pérdida de suelo: {tasa} t/ha/año, {veces}× la tolerancia', datos: { tasa: erosion.t_ha_anio, veces: erosion.veces_tolerancia } },
+          detalle: { clave: 'Con la pendiente mediana de esta zona ({pend} %) y su propia longitud de ladera ({ladera} m), la USLE da {tasa} t/ha/año, contra la tolerancia de referencia de {tolerancia} t/ha/año. La banda va de {desde} a {hasta}: el producto de cinco aproximaciones no da un punto.', datos: { pend: geometria.pend_mediana_pct, ladera: geometria.lambda_m, tasa: erosion.t_ha_anio, tolerancia: TOLERANCIA_T_HA, desde: erosion.min_t_ha, hasta: erosion.max_t_ha } },
           fuente: 'USLE (Wischmeier & Smith), vía lib/usle.ts',
         });
       }
       if (geometria.lambda_m >= LAMBDA_MAX_M) {
         advertencias.push(
-          `La longitud de ladera de esta zona llega al tope de ${LAMBDA_MAX_M} m que la USLE ` +
-          'admite. Arriba de eso el flujo se concentra en cárcavas, que es otro proceso: el número ' +
-          'quedó recortado y es una cota inferior.',
+          { clave: 'La longitud de ladera de esta zona llega al tope de {tope} m que la USLE admite. Arriba de eso el flujo se concentra en cárcavas, que es otro proceso: el número quedó recortado y es una cota inferior.', datos: { tope: LAMBDA_MAX_M } },
         );
       }
     } else {
       advertencias.push(
-        'Sin el factor C de la cobertura y sin la textura del suelo no se puede estimar la pérdida ' +
-        'de suelo de esta zona. Corré los paneles de Suelo y de Cobertura: el número no se rellena ' +
-        'con un promedio.',
+        { clave: 'Sin el factor C de la cobertura y sin la textura del suelo no se puede estimar la pérdida de suelo de esta zona. Corré los paneles de Suelo y de Cobertura: el número no se rellena con un promedio.' },
       );
     }
     giro = girarLaZona(geometria, geometria.pend_mediana_pct);
     if (giro.mejor === 'girada' && giro.factor >= 1.2) {
       requisitos.push({
-        titulo: `La zona está cruzada a la pendiente: ${giro.factor}× más pérdida que tendida`,
-        detalle:
-          `Esta zona mide ${giro.lambda_actual_m} m pendiente abajo y ${giro.lambda_girada_m} m ` +
-          'sobre la curva de nivel. Tendida al revés, el factor topográfico de la USLE baja de ' +
-          `${giro.ls_actual} a ${giro.ls_girada}: la misma superficie perdería ${giro.factor} veces ` +
-          'menos suelo. Es la misma hectárea, girada.',
+        titulo: { clave: 'La zona está cruzada a la pendiente: {veces}× más pérdida que tendida', datos: { veces: giro.factor } },
+        detalle: { clave: 'Esta zona mide {abajo} m pendiente abajo y {curva} m sobre la curva de nivel. Tendida al revés, el factor topográfico de la USLE baja de {actual} a {girada}: la misma superficie perdería {veces} veces menos suelo. Es la misma hectárea, girada.', datos: { abajo: giro.lambda_actual_m, curva: giro.lambda_girada_m, actual: giro.ls_actual, girada: giro.ls_girada, veces: giro.factor } },
         fuente: 'Factor LS de la USLE: LS ∝ λ^m, con m = 0,5 arriba del 5 % de pendiente',
       });
     }
@@ -964,8 +933,7 @@ export function verificarZona(
       }
     } else if (num !== null && !centro) {
       advertencias.push(
-        'La zona 0 es el centro desde el que se mide todo lo demás, y no está definida. Dibujala ' +
-        '—o marcá la casa— y acá aparece lo que cuesta llegar a esta zona todos los años.',
+        { clave: 'La zona 0 es el centro desde el que se mide todo lo demás, y no está definida. Dibujala —o marcá la casa— y acá aparece lo que cuesta llegar a esta zona todos los años.' },
       );
     }
   }
@@ -973,9 +941,7 @@ export function verificarZona(
   // ── Las categorías sin chequeo, dicho ──
   if (chequeos.length === 0) {
     advertencias.push(
-      `No hay ninguna cifra publicada que condicione una zona de «${CATEGORIAS_ZONA[z.categoria].label}» ` +
-      'al terreno, así que acequia no le pone ninguna. Lo que se muestra es la geometría medida y ' +
-      'nada más.',
+      { clave: 'No hay ninguna cifra publicada que condicione una zona de «{categoria}» al terreno, así que acequia no le pone ninguna. Lo que se muestra es la geometría medida y nada más.', rotulos: { categoria: CATEGORIAS_ZONA[z.categoria].label } },
     );
   }
 
@@ -1038,7 +1004,7 @@ export interface ZonificacionGuiada {
   sin_medir: Array<{ id: string; nombre: string }>;
   /** Cuántas zonas tienen al menos una exclusión. */
   con_exclusion: number;
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /** El relevamiento de todas las zonas dibujadas. */
@@ -1050,15 +1016,14 @@ export function revisarZonificacion(
 ): ZonificacionGuiada {
   const balance = balanceDeZonificacion(zonas, mojones);
   const predio = poligonoDePredio(mojones);
-  const advertencias: string[] = [...balance.advertencias];
+  const advertencias: Aviso[] = [...balance.advertencias];
 
   const out: VerificacionZona[] = [];
   const sin_medir: Array<{ id: string; nombre: string }> = [];
 
   if (!ctx) {
     advertencias.push(
-      'Sin la grilla densa del relieve no se puede medir ninguna zona: la pendiente, la longitud ' +
-      'de ladera y el retiro de curso de agua salen de ahí. Prendé las curvas de nivel.',
+      { clave: 'Sin la grilla densa del relieve no se puede medir ninguna zona: la pendiente, la longitud de ladera y el retiro de curso de agua salen de ahí. Prendé las curvas de nivel.' },
     );
   } else {
     for (const z of zonas) {
@@ -1068,16 +1033,14 @@ export function revisarZonificacion(
     }
     if (ctx.paso_efectivo_m > 15) {
       advertencias.push(
-        `El relieve de acá tiene un paso efectivo de ${Math.round(ctx.paso_efectivo_m)} m. Las ` +
-        'pendientes por zona y las longitudes de ladera heredan ese paso, y el borde de un retiro ' +
-        `arrastra la mitad de la resolución de la fuente: ±${Math.round(ctx.paso_fuente_m / 2)} m.`,
+        { clave: 'El relieve de acá tiene un paso efectivo de {paso} m. Las pendientes por zona y las longitudes de ladera heredan ese paso, y el borde de un retiro arrastra la mitad de la resolución de la fuente: ±{borde} m.', datos: { paso: Math.round(ctx.paso_efectivo_m), borde: Math.round(ctx.paso_fuente_m / 2) } },
       );
     }
   }
 
   const centroDefinido = opciones?.centro != null || zonas.some(z => z.categoria === 'zona_0');
   if (!centroDefinido && zonas.some(z => numeroDeZona(z.categoria) !== null)) {
-    advertencias.push(EL_ANILLO_NO_ES_LA_ZONA);
+    advertencias.push({ clave: EL_ANILLO_NO_ES_LA_ZONA });
   }
 
   return {

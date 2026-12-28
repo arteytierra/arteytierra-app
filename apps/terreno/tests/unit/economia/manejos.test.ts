@@ -25,6 +25,7 @@ import {
   menuDeManejos, etapasIntensificacion, fusibleSequia, calendarioRotacion,
   haEquivalente, USO_CONSERVADOR_PCT, RESIGNA_PCT, GANA_EN_SEQUIA_PCT,
 } from '@/lib/manejos';
+import { textoDeAviso } from '@/lib/aviso';
 
 describe('la aritmética de parcelas, contra los ejemplos de A3529', () => {
   it('ejemplo 1: 30 días de descanso, 3 de ocupación, un grupo → 11 parcelas', () => {
@@ -168,7 +169,7 @@ describe('qué pastura sugiere el clima (criterio de Collatz)', () => {
     expect(d?.meses_c4).toBe(6);
     expect(d?.meses_crecimiento).toBe(12);
     expect(d?.sugerencia).toBe('mixta');
-    expect(d?.cautelas.some(c => c.includes('El clima no decide'))).toBe(true);
+    expect(d?.cautelas.some(c => textoDeAviso(c).includes('El clima no decide'))).toBe(true);
   });
 
   it('el filtro de lluvia deja afuera los meses que no son de crecimiento', () => {
@@ -183,17 +184,17 @@ describe('qué pastura sugiere el clima (criterio de Collatz)', () => {
     const d = diagnosticoPastura([mes(24, 5), mes(26, 10), mes(28, 8)]);
     expect(d?.meses_crecimiento).toBe(0);
     expect(d?.fraccion).toBeNull();
-    expect(d?.cautelas.some(c => c.includes('25 mm'))).toBe(true);
+    expect(d?.cautelas.some(c => textoDeAviso(c).includes('25 mm'))).toBe(true);
   });
 
   it('avisa de los meses que caen en la franja donde las dos parametrizaciones discrepan', () => {
     const d = diagnosticoPastura([mes(21, 80), mes(21, 80), mes(10, 80), mes(10, 80)]);
-    expect(d?.cautelas.some(c => c.includes('20 y 22'))).toBe(true);
+    expect(d?.cautelas.some(c => textoDeAviso(c).includes('20 y 22'))).toBe(true);
   });
 
   it('siempre avisa que el criterio predice clima y no lo que hay sembrado', () => {
     const d = diagnosticoPastura([mes(25, 100), mes(25, 100)]);
-    expect(d?.cautelas.some(c => c.includes('implantada'))).toBe(true);
+    expect(d?.cautelas.some(c => textoDeAviso(c).includes('implantada'))).toBe(true);
   });
 
   it('los umbrales son los publicados', () => {
@@ -347,9 +348,9 @@ describe('el menú', () => {
   it('marca las opciones que pasan el tope de conducta', () => {
     const menu = menuDeManejos(base);
     const larga = menu.find(m => m.ocupacion_d > TOPE_CONDUCTA_D);
-    expect(larga?.avisos.some(a => a.includes('querencia'))).toBe(true);
+    expect(larga?.avisos.some(a => textoDeAviso(a).includes('querencia'))).toBe(true);
     const corta = menu.find(m => m.ocupacion_d <= TOPE_CONDUCTA_D);
-    expect(corta?.avisos.some(a => a.includes('querencia'))).toBe(false);
+    expect(corta?.avisos.some(a => textoDeAviso(a).includes('querencia'))).toBe(false);
   });
 
   it('la exigencia es cuántas veces hay que ir al campo', () => {
@@ -361,7 +362,7 @@ describe('el menú', () => {
 
   it('avisa cuando las parcelas quedan demasiado chicas', () => {
     const menu = menuDeManejos({ ha_pastoreables: 1, descanso_objetivo_d: 40, grupos: 1 });
-    expect(menu.some(m => m.avisos.some(a => a.includes('1.000 m²')))).toBe(true);
+    expect(menu.some(m => m.avisos.some(a => textoDeAviso(a).includes('1.000 m²')))).toBe(true);
   });
 
   it('sin superficie o sin descanso no hay menú', () => {

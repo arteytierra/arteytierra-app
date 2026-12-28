@@ -27,7 +27,7 @@ const expansivo = (nivel: 'medido' | 'posible'): SueloExpansivo => ({
   arcilla_pct: 44.1, cec: 40.2, actividad: 91,
   lep_pct: nivel === 'medido' ? 9.3 : null,
   taxorder: nivel === 'medido' ? 'Vertisols' : null,
-  cautela: '(cautela)', detalle: '(detalle)', efecto_hidrologico: '(efecto)',
+  cautela: [{ clave: '(cautela)' }], detalle: [{ clave: '(detalle)' }], efecto_hidrologico: [{ clave: '(efecto)' }],
 });
 
 /** Un vertisol del Decán: semiárido, grupo D y pendiente de media loma. */
@@ -65,7 +65,7 @@ describe('aspectosAConsiderar', () => {
 
     it('y las de pendiente pronunciada, heladas, agua útil, racha y cobertura', () => {
       const n = es({
-        clima: { aridez: { valor: 0.9, clase: 'Húmedo' }, heladas: { meses_riesgo: ['jun', 'jul'], meses_seguras: [], periodo_libre: '' } },
+        clima: { aridez: { valor: 0.9, clase: 'Húmedo' }, heladas: { meses_riesgo: ['jun', 'jul'], meses_seguras: [], periodo_libre: { clave: '' } } },
         topo: { pendiente_pct: 22 },
         suelo: {
           agua_util: { total_mm_100: 70, total_mm_200: 120, por_capa: [], clase: 'Baja', color: 'rojo', descripcion: '' },

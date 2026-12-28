@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '@/lib/aviso';
 import { ANALOGOS_KOPPEN, EQUIVALENTES } from '@/lib/analogos';
 import { analogosDeKoppen } from '@/lib/contexto';
 import type { Koppen } from '@/lib/clima';
@@ -69,8 +70,8 @@ describe('analogosDeKoppen', () => {
   it('una clase derivada avisa de qué ficha salió', () => {
     const r = analogosDeKoppen(k('Dwa'))!;
     expect(r.clase).toBe('Dwb');
-    expect(r.aviso).toContain('Dwa');
-    expect(r.aviso).toContain('Dwb');
+    expect(textoDeAviso(r.aviso!)).toContain('Dwa');
+    expect(textoDeAviso(r.aviso!)).toContain('Dwb');
   });
 
   it('las variantes muy frías caen en el subártico', () => {

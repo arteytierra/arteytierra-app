@@ -20,7 +20,7 @@ import {
   Plus, Minus, Calculator, Pencil, Sprout,
 } from 'lucide-react';
 import type { Camino, PerfilElevacion } from '@/lib/caminos';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import {
   analizarLinea, diametroMinimo, calcularBomba, MATERIALES, DIAMETROS, CAUDAL_UNIDADES,
   type ResultadoLinea, type RedAguaResumen, type RedAguaInputs,
@@ -73,6 +73,7 @@ export function RedServiciosPanel({
 }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   const [servicio, setServicio]   = useState<TipoServicio>((inicial?.servicio as TipoServicio) ?? 'agua');
   const [caminoId, setCaminoId]   = useState<string>(inicial?.caminoId ?? '');
   const [cargando, setCargando]   = useState(false);
@@ -187,11 +188,11 @@ export function RedServiciosPanel({
   // nuevo por render haría que el panel le avisara a la app en cada render.
   const artefactos = demanda.n_total;
   const caudalTexto = useMemo((): RedAguaResumen['caudal'] => {
-    if (modoCaudal !== 'artefactos') return `${caudal} ${unidadCaudal.label}`;
+    if (modoCaudal !== 'artefactos') return `${caudal} ${t(unidadCaudal.label)}`;
     return viviendas > 1
       ? { clave: CAUDAL_DE_ARTEFACTOS.conjunto, datos: { caudal: disenoLs, artefactos, viviendas } }
       : { clave: CAUDAL_DE_ARTEFACTOS.una, datos: { caudal: disenoLs, artefactos } };
-  }, [modoCaudal, caudal, unidadCaudal.label, disenoLs, artefactos, viviendas]);
+  }, [modoCaudal, caudal, unidadCaudal.label, disenoLs, artefactos, viviendas, t]);
   const resumen: RedAguaResumen | null = useMemo(() =>
     camino && resultado && Q_m3s > 0 ? {
       camino:            camino.nombre,
@@ -441,7 +442,7 @@ export function RedServiciosPanel({
                     className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5 bg-white">
                     {MATERIALES.map(m => (
                       <option key={m.id} value={m.id}>
-                        {t('{material} (C={c})', { material: m.nombre, c: m.C })}
+                        {t('{material} (C={c})', { material: t(m.nombre), c: m.C })}
                       </option>
                     ))}
                   </select>
@@ -520,7 +521,7 @@ export function RedServiciosPanel({
                     <div className="bg-sun-300/15 border border-sun-300/50 rounded-xl p-3 space-y-1.5">
                       {resultado.advertencias.map((a, i) => (
                         <p key={i} className="text-[11px] text-clay-700 flex gap-1.5">
-                          <TriangleAlert className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {a}
+                          <TriangleAlert className="w-3.5 h-3.5 shrink-0 mt-0.5" /> {oracion(a)}
                         </p>
                       ))}
                     </div>
@@ -673,6 +674,7 @@ function ListaArtefactos({ titulo, artefactos, items, onCambiar }: {
 function BloqueConjunto({ conjunto }: { conjunto: DemandaConjunto }) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   const g = conjunto.grupos[0];
   if (!g) return null;
   const kv = g.kv;
@@ -707,16 +709,13 @@ function BloqueConjunto({ conjunto }: { conjunto: DemandaConjunto }) {
           })}
         </p>
       )}
-      <p className="text-[9px] text-ink-700/55 leading-relaxed">{kv.nota}</p>
-      {/* La nota y las advertencias las escribe `lib/artefactos.ts` en prosa
-          interpolada: son la deuda de esta rebanada y salen en castellano
-          hasta que ese motor declare sus plantillas. */}
+      <p className="text-[9px] text-ink-700/55 leading-relaxed">{oracion(kv.nota)}</p>
       {kv.advertencias.map((a, i) => (
-        <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed">{a}</p>
+        <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed">{oracion(a)}</p>
       ))}
       <p className="text-[9px] text-ink-700/40 leading-relaxed">
         {tr('Kv = (19 + N) / (10·(N + 1)), acotado a {piso}. Se aplica *encima* de la simultaneidad de los artefactos de cada vivienda, no en su lugar. Las viviendas tienen que ser del mismo tipo: ocho cabañas más la casa principal son dos conjuntos y no uno de nueve. Fuente: {fuente}.', {
-          piso: KV_MINIMO, fuente: kv.fuente,
+          piso: KV_MINIMO, fuente: t(kv.fuente),
         })}
       </p>
     </div>
@@ -731,6 +730,7 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
 }) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   const [porQue, setPorQue] = useState(false);
   if (demanda.n_total === 0 && riegoLs === 0) return null;
   const maximo = Math.round(((conjunto
@@ -760,7 +760,7 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
         </div>
       </div>
       <p className="text-[10px] text-ink-700/65 leading-relaxed">
-        {conjunto ? conjunto.nota : demanda.nota}
+        {oracion(conjunto ? conjunto.nota : demanda.nota)}
       </p>
       <button onClick={() => setPorQue(v => !v)} className="text-[10px] text-moss-700 underline">
         {porQue ? t('ocultar') : t('por qué no se suma todo')}
@@ -798,11 +798,11 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
             </p>
           )}
           {demanda.advertencias.map((a, i) => (
-            <p key={i} className="text-clay-700/90">{a}</p>
+            <p key={i} className="text-clay-700/90">{oracion(a)}</p>
           ))}
           <p className="text-ink-700/50">
             {t('Fuente: Hunter, «Methods for Estimating Loads in Plumbing Systems», NBS BMS65 (1940), base de los códigos de instalaciones sanitarias. El coeficiente de simultaneidad de artefactos es NF P 41-201; el de entre viviendas, {fuente}.', {
-              fuente: simultaneidadConjunto(2).fuente,
+              fuente: t(simultaneidadConjunto(2).fuente),
             })}
           </p>
         </div>

@@ -100,6 +100,7 @@
  * del 0,50 fijo), y el panel de Producción, pestaña Ganadería.
  */
 
+import type { Aviso } from './aviso';
 import type { GrillaElevacion } from './grillaElevacion';
 import { VENTANA_ABREVADO_H, VIAJES_POR_DIA } from './abrevadero';
 
@@ -115,9 +116,7 @@ export const FUENTE_HOLECHEK =
 export const FUENTE_B829 =
   'Spackman, C. (2023), «Estimating Carrying Capacity on Rangelands», NMSU Extension Guide B-829.';
 
-export const FUENTE_GPS =
-  'Millward, Bailey, Cibils y Holechek (2020), «A GPS-Based Evaluation of Factors Commonly Used to Adjust '
-  + 'Cattle Stocking Rates on Both Extensive and Mountainous Rangelands», Rangelands 42(3):63-71.';
+export const FUENTE_GPS = 'Millward, Bailey, Cibils y Holechek (2020), «A GPS-Based Evaluation of Factors Commonly Used to Adjust Cattle Stocking Rates on Both Extensive and Mountainous Rangelands», Rangelands 42(3):63-71.';
 
 // ─── El uso admisible: qué fracción del pasto se le puede dar al animal ───────
 
@@ -249,28 +248,28 @@ export interface AjusteAnio {
   factor: number | null;
   /** `null` cuando no hay con qué comparar. */
   desvio_pct: number | null;
-  motivo: string;
+  motivo: Aviso;
 }
 
 export function ajusteAnioPrevio(precip12m: number | null, precipMedia: number): AjusteAnio {
   if (precip12m === null || !Number.isFinite(precip12m) || !(precipMedia > 0)) {
-    return { factor: 1, desvio_pct: null, motivo: 'Sin la lluvia de los últimos doce meses, el forraje se toma como el del año medio.' };
+    return { factor: 1, desvio_pct: null, motivo: { clave: 'Sin la lluvia de los últimos doce meses, el forraje se toma como el del año medio.' } };
   }
   const razon = precip12m / precipMedia;
   const desvio_pct = Math.round((razon - 1) * 100);
   if (razon >= 1.5 || razon <= 0.5) {
     return {
       factor: null, desvio_pct,
-      motivo: `La lluvia de los últimos doce meses se apartó ${Math.abs(desvio_pct)} % de la media: con ese desvío la fuente dice que no se puede estimar la capacidad de carga de forma confiable.`,
+      motivo: { clave: 'La lluvia de los últimos doce meses se apartó {desvio} % de la media: con ese desvío la fuente dice que no se puede estimar la capacidad de carga de forma confiable.', datos: { desvio: Math.abs(desvio_pct) } },
     };
   }
   if (razon > 1.25) {
-    return { factor: 0.70, desvio_pct, motivo: 'Vino un año húmedo: el pasto que se ve hoy es más que el del año medio, así que se baja un 30 % para no cargar sobre una excepción.' };
+    return { factor: 0.70, desvio_pct, motivo: { clave: 'Vino un año húmedo: el pasto que se ve hoy es más que el del año medio, así que se baja un 30 % para no cargar sobre una excepción.' } };
   }
   if (razon < 0.70) {
-    return { factor: 1.30, desvio_pct, motivo: 'Vino un año seco: lo que se ve hoy subestima al año medio, así que se sube un 30 %.' };
+    return { factor: 1.30, desvio_pct, motivo: { clave: 'Vino un año seco: lo que se ve hoy subestima al año medio, así que se sube un 30 %.' } };
   }
-  return { factor: 1, desvio_pct, motivo: 'La lluvia de los últimos doce meses estuvo cerca de la media: el pasto en pie se toma tal cual.' };
+  return { factor: 1, desvio_pct, motivo: { clave: 'La lluvia de los últimos doce meses estuvo cerca de la media: el pasto en pie se toma tal cual.' } };
 }
 
 // ─── El terreno: cuánto de la capacidad se pierde por pendiente ───────────────
@@ -642,7 +641,7 @@ export interface SuperficieEfectiva {
    */
   ha_equivalentes: number;
   exclusiones: Exclusion[];
-  cautelas: string[];
+  cautelas: Aviso[];
 }
 
 export function superficieEfectiva(args: {
@@ -669,16 +668,16 @@ export function superficieEfectiva(args: {
   if (fPend !== null && (fAgua === null || fPend <= fAgua)) { factor = fPend; manda = 'pendiente'; }
   if (fAgua !== null && (fPend === null || fAgua < fPend))  { factor = fAgua; manda = 'agua'; }
 
-  const cautelas: string[] = [];
-  if (fPend === null) cautelas.push('Sin relieve cargado no se puede repartir el predio en bandas de pendiente, así que la capacidad se toma sin ajuste por terreno. En un campo quebrado eso la sobreestima.');
+  const cautelas: Aviso[] = [];
+  if (fPend === null) cautelas.push({ clave: 'Sin relieve cargado no se puede repartir el predio en bandas de pendiente, así que la capacidad se toma sin ajuste por terreno. En un campo quebrado eso la sobreestima.' });
   if (fPend !== null && args.pendiente && args.pendiente.paso_m > 20) {
-    cautelas.push(`El relieve se midió con un paso de ${args.pendiente.paso_m} m, que alisa las pendientes cortas: las bandas empinadas salen más chicas de lo que son en el campo.`);
+    cautelas.push({ clave: 'El relieve se midió con un paso de {paso} m, que alisa las pendientes cortas: las bandas empinadas salen más chicas de lo que son en el campo.', datos: { paso: args.pendiente.paso_m } });
   }
-  if (fAgua === null) cautelas.push('Sin la distancia del predio a las aguadas no se aplica el ajuste por agua, que en campo extensivo suele ser el que manda.');
+  if (fAgua === null) cautelas.push({ clave: 'Sin la distancia del predio a las aguadas no se aplica el ajuste por agua, que en campo extensivo suele ser el que manda.' });
   if (manda === 'agua' && (args.aguadas ?? 0) === 1) {
-    cautelas.push('Con una sola aguada esta reducción es la más conservadora de las dos tablas: medido con GPS, el ganado con poca agua camina bastante más de la milla. Tomalo como piso, no como medición.');
+    cautelas.push({ clave: 'Con una sola aguada esta reducción es la más conservadora de las dos tablas: medido con GPS, el ganado con poca agua camina bastante más de la milla. Tomalo como piso, no como medición.' });
   }
-  if (porte === 'menor') cautelas.push('Para ovinos y caprinos no corren las tablas de bovinos: el límite es 45 % de pendiente y la distancia al agua no reduce, porque no beben todos los días.');
+  if (porte === 'menor') cautelas.push({ clave: 'Para ovinos y caprinos no corren las tablas de bovinos: el límite es 45 % de pendiente y la distancia al agua no reduce, porque no beben todos los días.' });
 
   return {
     ha_brutas: Math.round(ha_brutas * 100) / 100,
@@ -712,7 +711,7 @@ export interface Modulacion {
   por_rodeo: number | null;
   /** Distancia que camina el animal más lejano dentro de un módulo. */
   distancia_maxima_m: number;
-  avisos: string[];
+  avisos: Aviso[];
 }
 
 /**
@@ -772,19 +771,19 @@ export function modulacion(args: {
   }
 
   const ha_modulo = modulos > 0 ? Math.round((ha / modulos) * 100) / 100 : 0;
-  const avisos: string[] = [];
+  const avisos: Aviso[] = [];
 
   if (maxPorAgua === 0 && args.caudal_l_min) {
-    avisos.push('El caudal declarado no alcanza para abrevar ni una cabeza en la ventana de dos horas: revisá el número o poné reserva en el bebedero.');
+    avisos.push({ clave: 'El caudal declarado no alcanza para abrevar ni una cabeza en la ventana de dos horas: revisá el número o poné reserva en el bebedero.' });
   }
   if (traba === 'ninguna') {
-    avisos.push('Con los datos cargados ninguna restricción obliga a subdividir: un solo módulo cumple. Eso no significa que convenga un solo potrero —la rotación es otra cosa— sino que el agua y las distancias dan.');
+    avisos.push({ clave: 'Con los datos cargados ninguna restricción obliga a subdividir: un solo módulo cumple. Eso no significa que convenga un solo potrero —la rotación es otra cosa— sino que el agua y las distancias dan.' });
   }
   if (aguaEn === 'esquina') {
-    avisos.push('Con la aguada en una esquina el animal camina el doble que con la aguada en el centro, y el tope de superficie por módulo baja a la cuarta parte. Moverla al centro es la decisión más barata de todo este cálculo.');
+    avisos.push({ clave: 'Con la aguada en una esquina el animal camina el doble que con la aguada en el centro, y el tope de superficie por módulo baja a la cuarta parte. Moverla al centro es la decisión más barata de todo este cálculo.' });
   }
   if (por_agua !== null && por_distancia !== null && por_agua > por_distancia * 2) {
-    avisos.push('Lo que obliga a subdividir es el caudal y no la superficie: antes de alambrar conviene ver si se puede agrandar la reserva del bebedero, que es mucho más barato que un módulo nuevo.');
+    avisos.push({ clave: 'Lo que obliga a subdividir es el caudal y no la superficie: antes de alambrar conviene ver si se puede agrandar la reserva del bebedero, que es mucho más barato que un módulo nuevo.' });
   }
 
   return {

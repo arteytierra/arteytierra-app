@@ -24,6 +24,7 @@
  * `lib/usle.ts` a partir de la pendiente media y la longitud de ladera que este
  * módulo devuelve por clase.
  */
+import type { Aviso } from './aviso';
 import type { DatosShader, CeldaShader } from './shaders';
 import type { DatosEscorrentia } from './escorrentias';
 import { USLE_C_REF } from './hidrologiaPredio';
@@ -61,7 +62,7 @@ export interface DatosErosion {
   usle_c:  number | null;
   /** cuánto corrió C los umbrales: >1 protege, <1 agrava, 1 = sin dato */
   factor_cobertura: number;
-  nota_cobertura: string;
+  nota_cobertura: Aviso;
 }
 
 /**
@@ -168,14 +169,14 @@ export function calcularErosion(
   };
 }
 
-function notaCobertura(usleC: number | null, k: number): string {
+function notaCobertura(usleC: number | null, k: number): Aviso {
   if (usleC === null) {
-    return 'Sin cobertura cargada: el mapa usa sólo relieve y flujo. Cargá Cobertura para que entre el factor C de la USLE.';
+    return { clave: 'Sin cobertura cargada: el mapa usa sólo relieve y flujo. Cargá Cobertura para que entre el factor C de la USLE.' };
   }
-  const c = usleC.toFixed(3);
-  if (k >= 1.4) return `Factor C ${c}: cobertura densa. El suelo está protegido, así que hace falta bastante más pendiente para llegar a riesgo alto.`;
-  if (k >= 1.1) return `Factor C ${c}: cobertura mejor que un pastizal medio. Los umbrales de riesgo suben un poco.`;
-  if (k > 0.9)  return `Factor C ${c}: cobertura equivalente a un pastizal medio. Umbrales sin corrección.`;
-  if (k > 0.6)  return `Factor C ${c}: cobertura pobre (cultivo o suelo ralo). El mismo relieve erosiona más que bajo pastura.`;
-  return `Factor C ${c}: suelo mayormente desnudo. Es la condición de máxima erosión — los umbrales bajan a la mitad.`;
+  const datos = { c: Number(usleC.toFixed(3)) };
+  if (k >= 1.4) return { clave: 'Factor C {c}: cobertura densa. El suelo está protegido, así que hace falta bastante más pendiente para llegar a riesgo alto.', datos };
+  if (k >= 1.1) return { clave: 'Factor C {c}: cobertura mejor que un pastizal medio. Los umbrales de riesgo suben un poco.', datos };
+  if (k > 0.9)  return { clave: 'Factor C {c}: cobertura equivalente a un pastizal medio. Umbrales sin corrección.', datos };
+  if (k > 0.6)  return { clave: 'Factor C {c}: cobertura pobre (cultivo o suelo ralo). El mismo relieve erosiona más que bajo pastura.', datos };
+  return { clave: 'Factor C {c}: suelo mayormente desnudo. Es la condición de máxima erosión — los umbrales bajan a la mitad.', datos };
 }

@@ -79,7 +79,7 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
                   <span className="font-mono text-sm font-bold text-moss-700">{s.eficiencia} : 1</span>
                   <span className="text-[9px] text-ink-700/50">{t('agua/muro')}</span>
                 </span>
-                <span className="text-[9px] text-ink-700/55 shrink-0">{volumenEnLitros(s.volumen_agua_m3)}</span>
+                <span className="text-[9px] text-ink-700/55 shrink-0">{volumenEnLitros(s.volumen_agua_m3, t)}</span>
               </div>
               <div className="grid grid-cols-3 gap-1.5 text-[9px]">
                 <Mini label={t('Agua')} valor={volumenM3(s.volumen_agua_m3)} />

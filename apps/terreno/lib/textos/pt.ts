@@ -168,8 +168,8 @@ export const pt: Catalogo = {
 
   // ── Selector de idioma ───────────────────────────────────────────────────
   'Idioma': 'Idioma',
-  'La interfaz de acequia. El contenido territorial —las fichas de ecorregión, el informe y la guía— todavía sale en castellano.':
-    'A interface de acequia. O conteúdo territorial —as fichas de ecorregião, o relatório e o guia— ainda sai em espanhol.',
+  'Cambia toda la app: los paneles, los avisos, el informe y la guía. Las fichas del territorio —el ecosistema, las prácticas y los saberes de cada lugar— salen en castellano.':
+    'Muda o app inteiro: os painéis, os avisos, o relatório e o guia. As fichas do território —o ecossistema, as práticas e os saberes de cada lugar— saem em espanhol.',
   'Guardar idioma': 'Salvar idioma',
   'Listo. La interfaz queda en este idioma en todos tus navegadores.':
     'Pronto. A interface fica neste idioma em todos os seus navegadores.',
@@ -2030,10 +2030,10 @@ export const pt: Catalogo = {
   // El pie, y la oración que explica la marca «ES».
   'Contenido curado de divulgación, derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades y fuentes de tu zona, que siempre tienen el conocimiento más preciso del lugar.':
     'Conteúdo curado de divulgação, derivado do clima e da localização. Orientativo — verifique os saberes locais com as comunidades e fontes da sua região, que sempre têm o conhecimento mais preciso do lugar.',
-  'Las secciones marcadas con «ES» siguen en castellano: la traducción de las fichas del territorio está en curso.':
-    'As seções marcadas com «ES» seguem em castelhano: a tradução das fichas do território está em curso.',
-  'Este contenido todavía está en castellano: la traducción de las fichas del territorio está en curso.':
-    'Este conteúdo ainda está em castelhano: a tradução das fichas do território está em curso.',
+  'Las secciones marcadas con «ES» están en castellano: las fichas del territorio todavía no se tradujeron.':
+    'As seções marcadas com «ES» estão em espanhol: as fichas do território ainda não foram traduzidas.',
+  'Este contenido está en castellano: las fichas del territorio todavía no se tradujeron.':
+    'Este conteúdo está em espanhol: as fichas do território ainda não foram traduzidas.',
   // ── 2d-5 · El embalse: cuánta agua guarda y cuánta tierra hay que mover ──
   //
   // El panel más largo de la app después del informe. Tiene cuatro pasos, seis
@@ -2281,7 +2281,7 @@ export const pt: Catalogo = {
   'Antes, todavía crecía': 'Antes, ainda crescia',
   'Después, ya estaba seco': 'Depois, já estava seco',
   'No sé': 'Não sei',
-  'Cortes del paño en la temporada': 'Cortes do pano na temporada',
+  'Cortes del paño en la temporada': 'Cortes do talhão na temporada',
   'El número de arriba es…': 'O número de cima é…',
   'Un corte solo': 'Um corte só',
   'La suma de la temporada': 'A soma da temporada',
@@ -2295,7 +2295,7 @@ export const pt: Catalogo = {
   'Seco al aire': 'Seco ao ar',
   'Verde, recién cortado': 'Verde, recém cortado',
   'Remanente en pie (cm)': 'Resíduo em pé (cm)',
-  '¿Qué había en el paño?': 'O que havia no pano?',
+  '¿Qué había en el paño?': 'O que havia no talhão?',
   'Pastizal natural': 'Campo nativo',
   'Pastura sembrada': 'Pastagem semeada',
   'Verdeo anual': 'Pastagem anual',
@@ -2349,10 +2349,10 @@ export const pt: Catalogo = {
   '{n} temporadas de {desde} a {hasta} ({afuera} quedaron afuera porque todavía arrastraban el agua con la que arrancó la cadena).':
     '{n} temporadas de {desde} a {hasta} ({afuera} ficaram de fora porque ainda arrastavam a água com que a cadeia começou).',
   '{n} temporadas de {desde} a {hasta}.': '{n} temporadas de {desde} a {hasta}.',
-  'El techo que se reparte son *{kg} kg/ha*, y sale de {de}: el balance continuo midió el agua que el perfil tenía cuando arrancó *tu* temporada, así que la banda se cierra en un punto.':
-    'O teto que se reparte é *{kg} kg/ha*, e sai de {de}: o balanço contínuo mediu a água que o perfil tinha quando *a sua* temporada começou, então a faixa se fecha num ponto.',
-  'El techo que se reparte son *{kg} kg/ha*, y sale de {de}.':
-    'O teto que se reparte é *{kg} kg/ha*, e sai de {de}.',
+  'El techo que se reparte son *{kg} kg/ha*, y sale de la cadena: el balance continuo midió el agua que el perfil tenía cuando arrancó *tu* temporada, así que la banda se cierra en un punto.':
+    'O teto que se reparte é *{kg} kg/ha*, e sai da cadeia: o balanço contínuo mediu a água que o perfil tinha quando *a sua* temporada começou, então a faixa se fecha num ponto.',
+  'El techo que se reparte son *{kg} kg/ha*, y sale de la punta conservadora de la banda.':
+    'O teto que se reparte é *{kg} kg/ha*, e sai da ponta conservadora da faixa.',
   'Un año malo (p10)': 'Um ano ruim (p10)',
   'uno de cada diez años da esto o menos': 'um de cada dez anos dá isto ou menos',
   'La mediana': 'A mediana',
@@ -2502,7 +2502,7 @@ export const pt: Catalogo = {
     'Vazão, não volume. Só conta na crise se foi medida na época seca.',
   'Vertiente': 'Mina de água',
   'Caudal, no volumen. Es la fuente que más se sobreestima: la medición de primavera no vale para febrero.':
-    'Vazão, não volume. É a fonte que mais se sobrestima: a medição de primavera não vale para fevereiro.',
+    'Vazão, não volume. É a fonte que mais se superestima: a medição de primavera não vale para fevereiro.',
   'Pozo': 'Poço',
   'Caudal, no volumen. Acá se toma el caudal declarado; acequia no sabe si el acuífero lo sostiene bombeando todos los días.':
     'Vazão, não volume. Aqui se toma a vazão declarada; acequia não sabe se o aquífero a sustenta bombeando todos os dias.',
@@ -2646,14 +2646,14 @@ export const pt: Catalogo = {
   'Una naciente no es firme hasta que se mide en la seca.':
     'Uma nascente não é firme até que se meça na seca.',
   'Es la fuente que más se sobreestima, y el error va del lado caro: se dimensiona la reserva contando con un caudal que en febrero no está. Medirla es barato —un balde de volumen conocido y un reloj— y hay que hacerlo dos veces en la parte seca del año.':
-    'É a fonte que mais se sobrestima, e o erro vai do lado caro: dimensiona-se a reserva contando com uma vazão que em fevereiro não está. Medi-la é barato —um balde de volume conhecido e um relógio— e é preciso fazê-lo duas vezes na parte seca do ano.',
+    'É a fonte que mais se superestima, e o erro vai do lado caro: dimensiona-se a reserva contando com uma vazão que em fevereiro não está. Medi-la é barato —um balde de volume conhecido e um relógio— e é preciso fazê-lo duas vezes na parte seca do ano.',
   'El período de diseño sale del dato.': 'O período de projeto sai do dado.',
   'La ETP que se usa.': 'A ETP que se usa.',
   'Lo que este panel no sabe.': 'O que este painel não sabe.',
   'No modela la napa que puede alimentar un vaso ni la que puede vaciarlo, no sabe la calidad del agua —dos represas con el mismo volumen pueden no servir para lo mismo—, no considera la pérdida en la conducción entre la fuente y el punto de uso, y toma el espejo proporcional al llenado, que es la misma aproximación de la simulación anual de la represa.':
     'Não modela o lençol que pode alimentar um vaso nem o que pode esvaziá-lo, não sabe a qualidade da água —duas barragens com o mesmo volume podem não servir para o mesmo—, não considera a perda na condução entre a fonte e o ponto de uso, e toma o espelho proporcional ao enchimento, que é a mesma aproximação da simulação anual da barragem.',
-  'Los consumos por categoría y la captación por superficie se delegan a *captacion.ts*, con sus propias fuentes publicadas.':
-    'Os consumos por categoria e a captação por superfície são delegados a *captacion.ts*, com suas próprias fontes publicadas.',
+  'Los consumos por categoría y la captación por superficie salen de la pestaña Captación, con sus propias fuentes publicadas.':
+    'Os consumos por categoria e a captação por superfície saem da aba Captação, com suas próprias fontes publicadas.',
   'Las fuentes cargadas acá se guardan con el proyecto. La autonomía se recalcula al abrirlo, porque depende del clima y de la captación: guardar el número sería guardar una conclusión vieja.':
     'As fontes carregadas aqui são salvas com o projeto. A autonomia é recalculada ao abri-lo, porque depende do clima e da captação: salvar o número seria salvar uma conclusão velha.',
 
@@ -3081,8 +3081,8 @@ export const pt: Catalogo = {
   'Las operaciones de polígono se hacen en lat/lng y se tratan como planas: a escala de predio el error es despreciable frente al del propio dibujo a mano alzada. Y no mira napa, servidumbres, catastro, caminos existentes ni la norma local.':
     'As operações de polígono são feitas em lat/lng e tratadas como planas: à escala de propriedade o erro é desprezível frente ao do próprio desenho à mão livre. E não olha lençol, servidões, cadastro, caminhos existentes nem a norma local.',
   // 'Fuentes' ya estaba desde la 2d-2, por lo mismo.
-  '· La pérdida de suelo, el retiro ribereño y las exclusiones se delegan a *usle.ts* y *emplazamiento.ts*, con sus propias fuentes.':
-    '· A perda de solo, a faixa de recuo ribeirinha e as exclusões são delegadas a *usle.ts* e *emplazamiento.ts*, com suas próprias fontes.',
+  '· La pérdida de suelo, el retiro ribereño y las exclusiones salen de los mismos cálculos que usa el resto de la app, con sus propias fuentes.':
+    '· A perda de solo, a faixa de recuo ribeirinha e as exclusões saem dos mesmos cálculos que o resto do app usa, com suas próprias fontes.',
 
   // ─── 2d-12 · La bioconstrucción: ocho técnicas y cinco variables ─────────
   //
@@ -3529,7 +3529,7 @@ export const pt: Catalogo = {
   'Coronamiento de {largo} m de largo: +{extra} m sobre el mínimo del manual, porque un muro largo tiene más frente expuesto al oleaje y más asentamiento diferencial. El ajuste es de acequia.':
     'Crista de {largo} m de comprimento: +{extra} m sobre o mínimo do manual, porque um barramento longo tem mais frente exposta às ondas e mais recalque diferencial. O ajuste é de acequia.',
   'Coronamiento transitable por vehículo: AH-590 pide al menos 16 pies ({m} m), que es la huella más las dos banquinas que evitan que el borde se desmorone.':
-    'Crista transitável por veículo: a AH-590 pede ao menos 16 pés ({m} m), que é a faixa de rodagem mais os dois acostamentos que evitam que a borda desmorone.',
+    'Crista transitável por veículo: o AH-590 pede ao menos 16 pés ({m} m), que é a faixa de rodagem mais os dois acostamentos que evitam que a borda desmorone.',
   'De ahí para arriba se puede ensanchar hasta unos {max} m; más que eso sólo agrega movimiento de suelo sin aportar seguridad.':
     'Daquilo para cima pode-se alargar até uns {max} m; mais que isso só acrescenta movimento de terra sem trazer segurança.',
   'Muro de {alto} m con material flojo: acequia tiende medio punto más que el mínimo del manual.':
@@ -4112,7 +4112,7 @@ export const pt: Catalogo = {
   'Del CN sale *S*, que sí está en milímetros y es la parte que se entiende: cuánta agua puede guardar este suelo antes de que empiece a correr. S = 25.400 / {cn} − 254 = *{s} mm*.':
     'Do CN sai o *S*, que sim está em milímetros e é a parte que se entende: quanta água este solo pode guardar antes de começar a correr. S = 25.400 / {cn} − 254 = *{s} mm*.',
   'De esos, los primeros *{ia} mm* —el 20 % de S— se van en mojar el pasto, llenar los charcos y humedecer la superficie *antes* de que escurra una gota. Por eso una llovizna no hace nada y esta tormenta de {precip} mm escurre {escurre} mm: no es que se pierda el {resto} % en el aire, es que el suelo se lo queda.':
-    'Desses, os primeiros *{ia} mm* —os 20 % de S— vão em molhar o pasto, encher as poças e umedecer a superfície *antes* de que escoe uma gota. Por isso um chuvisco não faz nada e esta tormenta de {precip} mm escoa {escurre} mm: não é que se perca {resto} % no ar, é que o solo fica com ela.',
+    'Desses, os primeiros *{ia} mm* —os 20 % de S— vão em molhar o pasto, encher as poças e umedecer a superfície *antes* de que escoe uma gota. Por isso um chuvisco não faz nada e esta chuva de {precip} mm escoa {escurre} mm: não é que se perca {resto} % no ar, é que o solo fica com ela.',
   'Un CN más alto no es «peor»: es un suelo más duro o una cobertura más rala. La manera de bajarlo es cobertura viva, materia orgánica y menos compactación — y eso baja el pico y el volumen a la vez.':
     'Um CN mais alto não é «pior»: é um solo mais duro ou uma cobertura mais rala. A maneira de baixá-lo é cobertura viva, matéria orgânica e menos compactação — e isso baixa o pico e o volume ao mesmo tempo.',
 
@@ -4120,7 +4120,7 @@ export const pt: Catalogo = {
   'Archivada como «{nombre}»': 'Arquivada como «{nombre}»',
   'Guardar esta cuenca como capa': 'Salvar esta bacia como camada',
   'Queda en la carpeta *3 · Agua* con el contorno y toda la ficha: cobertura, grupo, tormenta y resultados.':
-    'Fica na pasta *3 · Agua* com o contorno e toda a ficha: cobertura, grupo, tormenta e resultados.',
+    'Fica na pasta *3 · Agua* com o contorno e toda a ficha: cobertura, grupo, chuva de projeto e resultados.',
   // La fuga que destapó el filtro fino de las plantillas: el chip de los
   // potreros de Producción estaba en castellano desde la 2d-6.
   '~{area} ha c/u · {dias} días ocup.': '~{area} ha cada um · {dias} dias ocup.',
@@ -4376,7 +4376,7 @@ export const pt: Catalogo = {
   'La ladera mide {largo} m, debajo de los 30 m (100 pies) del rango de mayor efectividad. No invalida el patrón: lo vuelve poco relevante.':
     'A encosta mede {largo} m, abaixo dos 30 m (100 pés) da faixa de maior efetividade. Não invalida o padrão: torna-o pouco relevante.',
   'La tormenta de 10 años y 24 h deja {mm} mm, por encima de los 165 mm (6,5 pulgadas) arriba de los cuales el estándar da la práctica por menos efectiva. El patrón sigue sirviendo para repartir el agua de las lluvias comunes, pero no es el que va a contener la grande.':
-    'A tormenta de 10 anos e 24 h deixa {mm} mm, acima dos 165 mm (6,5 polegadas) a partir dos quais o padrão normativo dá a prática por menos efetiva. O padrão continua servindo para repartir a água das chuvas comuns, mas não é o que vai conter a grande.',
+    'A chuva de 10 anos e 24 h deixa {mm} mm, acima dos 165 mm (6,5 polegadas) a partir dos quais o padrão normativo dá a prática por menos efetiva. O padrão continua servindo para repartir a água das chuvas comuns, mas não é o que vai conter a grande.',
 
   // ── El motor: qué está haciendo el patrón con el agua ──
   'El {pct} del patrón corre con más del {techo} % de pendiente a lo largo del surco. Pasado ese grado el surco deja de repartir agua y se convierte en un canal que erosiona: hay que arrancar una directriz nueva más arriba o más abajo en vez de estirar esta.':
@@ -4484,7 +4484,7 @@ export const pt: Catalogo = {
   'Largo': 'Comprimento',
   'Excavación': 'Escavação',
   'Para {area} ha de aporte con CN {cn} y la tormenta de 10 años y 24 h ({lluvia} mm). Esfuerzo sobre el suelo {efectivo} Pa de {admisible} Pa admisibles. Talud de orilla {talud}:1.':
-    'Para {area} ha de contribuição com CN {cn} e a tormenta de 10 anos e 24 h ({lluvia} mm). Tensão sobre o solo {efectivo} Pa de {admisible} Pa admissíveis. Talude de margem {talud}:1.',
+    'Para {area} ha de contribuição com CN {cn} e a chuva de 10 anos e 24 h ({lluvia} mm). Tensão sobre o solo {efectivo} Pa de {admisible} Pa admissíveis. Talude de margem {talud}:1.',
   'Ni el cauce más ancho que admite el método baja el esfuerzo del admisible: acá un cauce empastado no alcanza y hace falta revestimiento o estructuras de caída.':
     'Nem o canal mais largo que o método admite baixa a tensão da admissível: aqui um canal gramado não basta e é preciso revestimento ou estruturas de queda.',
   'El esfuerzo pasa de lo que aguanta el pasto antes que de lo que aguanta el suelo.':
@@ -4527,16 +4527,16 @@ export const pt: Catalogo = {
     'O dreno e o canal estão traçados, mas sem seção',
   'Para decir cuánto miden falta {falta}. Por dónde van ya está resuelto; el ancho y la profundidad salen del pico de la tormenta de diseño y del esfuerzo que el suelo aguanta, y sin esos datos un ancho sería inventado.':
     'Para dizer quanto medem falta {falta}. Por onde vão já está resolvido; a largura e a profundidade saem do pico da chuva de projeto e da tensão que o solo suporta, e sem esses dados uma largura seria inventada.',
-  'la lámina de la tormenta de 10 años y 24 h': 'a lâmina da tormenta de 10 anos e 24 h',
+  'la lámina de la tormenta de 10 años y 24 h': 'a lâmina da chuva de 10 anos e 24 h',
   'el grupo hidrológico del suelo, para el número de curva':
     'o grupo hidrológico do solo, para o número da curva',
   'la clase textural del suelo del cauce': 'a classe textural do solo do canal',
   'El pico de la tormenta no alcanza para dimensionar una sección en este trazo: o el recorrido no tiene pendiente, o el área de aporte es despreciable.':
-    'O pico da tormenta não basta para dimensionar uma seção neste traçado: ou o percurso não tem declividade, ou a área de contribuição é desprezível.',
+    'O pico da chuva de projeto não basta para dimensionar uma seção neste traçado: ou o percurso não tem declividade, ou a área de contribuição é desprezível.',
   'El cauce de salida pide {ancho} m de ancho y {profundo} m de profundidad':
     'O canal de saída pede {ancho} m de largura e {profundo} m de profundidade',
   'Es la sección mínima para el pico de {caudal} m³/s de la tormenta de 10 años y 24 h, con el tapiz más pobre que se espera decidiendo el ancho. Mueve del orden de {suelo} m³ de suelo por cada metro de cauce. El detalle, los avisos de rango y las dos condiciones de estabilidad salen con la sección.':
-    'É a seção mínima para o pico de {caudal} m³/s da tormenta de 10 anos e 24 h, com o tapete mais pobre que se espera decidindo a largura. Move da ordem de {suelo} m³ de solo por cada metro de canal. O detalhe, os avisos de faixa de validade e as duas condições de estabilidade saem com a seção.',
+    'É a seção mínima para o pico de {caudal} m³/s da chuva de 10 anos e 24 h, com a cobertura mais pobre que se espera decidindo a largura. Move da ordem de {suelo} m³ de solo por cada metro de canal. O detalhe, os avisos de faixa de validade e as duas condições de estabilidade saem com a seção.',
   'El surco no termina en una salida': 'O sulco não termina em uma saída',
   'El desagüe trazado desde el final de los camellones no llega a un cauce dentro del área. Es exactamente la falla documentada del sistema tradicional: «no outside drainage is constructed to take the field water», y entonces el agua se queda en el surco. El camellón sin desagüe de parcela y cauce de salida no es una obra de drenaje: es una pileta alargada.':
     'O dreno traçado desde o final dos camalhões não chega a um canal dentro da área. É exatamente a falha documentada do sistema tradicional: «no outside drainage is constructed to take the field water», e então a água fica no sulco. O camalhão sem dreno de parcela e canal de saída não é uma obra de drenagem: é uma piscina alongada.',
@@ -4593,22 +4593,22 @@ export const pt: Catalogo = {
   'Ni ensanchando el cauce el suelo aguanta el esfuerzo':
     'Nem alargando o canal o solo suporta a tensão',
   'El esfuerzo efectivo que llega al suelo con el tapiz pobre sigue arriba del admisible ({efectivo} contra {admisible} Pa). Ensanchar no alcanza: hay que bajar la pendiente del cauce con saltos, mejorar el tapiz —el factor de cobertura entra en la ecuación— o cambiar de tapiz a piedra u hormigón, que es otro cálculo. Un cauce así se abre en cárcava justo por donde se concentró todo el escurrimiento del lote.':
-    'A tensão efetiva que chega ao solo com o tapete pobre segue acima da admissível ({efectivo} contra {admisible} Pa). Alargar não basta: é preciso baixar a declividade do canal com degraus, melhorar o tapete —o fator de cobertura entra na equação— ou trocar o tapete por pedra ou concreto, que é outro cálculo. Um canal assim se abre em voçoroca justamente por onde se concentrou todo o escoamento do lote.',
+    'A tensão efetiva que chega ao solo com a cobertura pobre segue acima da admissível ({efectivo} contra {admisible} Pa). Alargar não basta: é preciso baixar a declividade do canal com degraus, melhorar a cobertura —o fator de cobertura entra na equação— ou trocá-la por pedra ou concreto, que é outro cálculo. Um canal assim se abre em voçoroca justamente por onde se concentrou todo o escoamento do lote.',
   'El esfuerzo arranca el pasto antes de mover el suelo':
     'A tensão arranca o capim antes de mover o solo',
   'El esfuerzo total del agua ({total} Pa) pasa el que la vegetación aguanta ({admisible} Pa). Es el caso que el capítulo llama poco frecuente —en la mayoría de los suelos el grano se mueve antes de que el pasto se dañe— y pasa en suelos muy resistentes. La consecuencia es la misma: una vez que el tapiz se abre en un punto, se deshilacha rápido.':
-    'A tensão total da água ({total} Pa) passa a que a vegetação suporta ({admisible} Pa). É o caso que o capítulo chama de pouco frequente —na maioria dos solos o grão se move antes de o capim se danificar— e acontece em solos muito resistentes. A consequência é a mesma: uma vez que o tapete se abre num ponto, se desfia rápido.',
+    'A tensão total da água ({total} Pa) passa a que a vegetação suporta ({admisible} Pa). É o caso que o capítulo chama de pouco frequente —na maioria dos solos o grão se move antes de o capim se danificar— e acontece em solos muito resistentes. A consequência é a mesma: uma vez que a cobertura se abre num ponto, se desfaz rápido.',
   'El talud en la orilla queda en {talud}:1': 'O talude da margem fica em {talud}:1',
   'El capítulo pide revisar el diseño cuando la orilla queda más empinada que {revisar}:1, y no por hidráulica: por el corte del pasto. Un cauce que no se puede cortar con la máquina que hay no mantiene el tapiz, y sin tapiz el cálculo de estabilidad no vale. Conviene ensanchar y achatar la sección.':
-    'O capítulo pede revisar o desenho quando a margem fica mais inclinada que {revisar}:1, e não por hidráulica: pelo corte do capim. Um canal que não se pode cortar com a máquina que há não mantém o tapete, e sem tapete o cálculo de estabilidade não vale. Convém alargar e achatar a seção.',
+    'O capítulo pede revisar o desenho quando a margem fica mais inclinada que {revisar}:1, e não por hidráulica: pelo corte do capim. Um canal que não se pode cortar com a máquina que há não mantém a cobertura, e sem cobertura o cálculo de estabilidade não vale. Convém alargar e achatar a seção.',
   'La sección es la mínima hidráulica: no trae resguardo ni espacio para sedimento':
     'A seção é a mínima hidráulica: não traz borda livre nem espaço para sedimento',
   'El capítulo lo dice así: las dimensiones calculadas son las mínimas para pasar el caudal y «no incluyen un factor por la profundidad extra que ocupa la sedimentación o el resguardo». Donde la norma local pida resguardo, se suma. Y hay una razón de obra para sumarlo igual: la profundidad tiene que alcanzar para que el surco del camellón descargue sin ahogarse en la boca.':
     'O capítulo diz assim: as dimensões calculadas são as mínimas para passar a vazão e «não incluem um fator pela profundidade extra que ocupa a sedimentação ou a borda livre». Onde a norma local pedir borda livre, soma-se. E há uma razão de obra para somá-la de qualquer jeito: a profundidade tem que bastar para que o sulco do camalhão descarregue sem afogar na boca.',
   'Dimensionado contra la tormenta de {anios} años y {horas} h':
-    'Dimensionado contra a tormenta de {anios} anos e {horas} h',
+    'Dimensionado para a chuva de {anios} anos e {horas} h',
   'Es el criterio del capítulo: el cauce se construye para el pico de «al menos» una tormenta de {anios} años de recurrencia y {horas} h de duración. El «al menos» es del capítulo: varios estándares estatales piden 25 años para algunos usos, y donde haya norma local manda la local.':
-    'É o critério do capítulo: o canal se constrói para o pico de «ao menos» uma tormenta de {anios} anos de recorrência e {horas} h de duração. O «ao menos» é do capítulo: vários padrões estaduais pedem 25 anos para alguns usos, e onde houver norma local manda a local.',
+    'É o critério do capítulo: o canal se constrói para o pico de «ao menos» uma chuva de {anios} anos de recorrência e {horas} h de duração. O «ao menos» é do capítulo: vários padrões estaduais pedem 25 anos para alguns usos, e onde houver norma local manda a local.',
   'El esfuerzo admisible del suelo sale de la textura, no del ensayo':
     'A tensão admissível do solo sai da textura, não do ensaio',
   'Está tomado de la tabla 7–1, que reparte los suelos en cuatro categorías por clase textural. El capítulo ofrece una vía más fina —índice de plasticidad y relación de vacíos, con dos figuras y una corrección— que acequia no puede recorrer porque no tiene el índice de plasticidad del perfil. Si hay un ensayo de laboratorio del suelo del cauce, ese número manda sobre este.':
@@ -4629,7 +4629,7 @@ export const pt: Catalogo = {
   'CN compuesto por cobertura satelital': 'CN composto por cobertura de satélite',
   'WorldCover no distingue el estado de manejo, así que pasturas y cultivos se toman en condición regular. Si tu manejo es mejor que eso, el CN real es más bajo (menos escorrentía).':
     'O WorldCover não distingue o estado de manejo, então pastagens e cultivos são tomados em condição regular. Se o seu manejo é melhor que isso, o CN real é mais baixo (menos escoamento).',
-  'Sin tormenta de diseño: asumí {mm} mm': 'Sem tormenta de projeto: assumi {mm} mm',
+  'Sin tormenta de diseño: asumí {mm} mm': 'Sem chuva de projeto: assumi {mm} mm',
   'Es un número inventado, no el de tu lugar. Cargá Clima → Extremos para que la lluvia salga del ajuste de Gumbel sobre 30+ años de tu ubicación.':
     'É um número inventado, não o do seu lugar. Carregue Clima → Extremos para que a chuva saia do ajuste de Gumbel sobre 30+ anos da sua localização.',
   'T{t} extrapolado desde {anios} años de serie':
@@ -4640,16 +4640,16 @@ export const pt: Catalogo = {
   'Gumbel se banca series cortas pero pierde precisión en las recurrencias altas. Tomá el número como orden de magnitud.':
     'Gumbel aguenta séries curtas, mas perde precisão nas recorrências altas. Tome o número como ordem de grandeza.',
   'La tormenta no está calibrada y el dato local llueve un {pct} % más':
-    'A tormenta não está calibrada e o dado local chove {pct} % mais',
+    'A chuva de projeto não está calibrada e o dado local chove {pct} % mais',
   'El total anual de esta serie se escaló a un pluviómetro, pero la tormenta de diseño sigue saliendo de la serie cruda: el escalado lineal corrige la media y no la distribución, así que multiplicar el cuantil de Gumbel por el mismo factor no tendría respaldo. El efecto práctico es que esta lluvia de diseño queda del lado corto. Mientras no haya una serie diaria de estación, subir un escalón el período de retorno es la forma barata de cubrirlo.':
-    'O total anual desta série foi escalado a um pluviômetro, mas a tormenta de projeto continua saindo da série crua: o escalonamento linear corrige a média e não a distribuição, de modo que multiplicar o quantil de Gumbel pelo mesmo fator não teria respaldo. O efeito prático é que esta chuva de projeto fica do lado curto. Enquanto não houver uma série diária de estação, subir um degrau o período de retorno é a forma barata de cobrir isso.',
+    'O total anual desta série foi escalado a um pluviômetro, mas a chuva de projeto continua saindo da série crua: o escalonamento linear corrige a média e não a distribuição, de modo que multiplicar o quantil de Gumbel pelo mesmo fator não teria respaldo. O efeito prático é que esta chuva de projeto fica do lado curto. Enquanto não houver uma série diária de estação, subir um degrau o período de retorno é a forma barata de cobrir isso.',
   'Con este CN y esta lluvia, el SCS da escurrimiento cero':
     'Com este CN e esta chuva, o SCS dá escoamento zero',
   'CN {cn} sobre {mm} mm: toda la lluvia se va en abstracción inicial e infiltración. Es un resultado válido (suelo permeable y bien cubierto) pero no sirve para dimensionar: subí el período de retorno.':
     'CN {cn} sobre {mm} mm: toda a chuva se vai em abstração inicial e infiltração. É um resultado válido (solo permeável e bem coberto), mas não serve para dimensionar: suba o período de retorno.',
   'Suelo, cobertura y clima cargados': 'Solo, cobertura e clima carregados',
   'El CN, la tormenta y el coeficiente salen de datos del predio, no de supuestos.':
-    'O CN, a tormenta e o coeficiente saem de dados da propriedade, não de suposições.',
+    'O CN, a chuva de projeto e o coeficiente saem de dados da propriedade, não de suposições.',
   'El relieve llegó escalonado: {pct} % de los nodos repite la cota de su vecino':
     'O relevo chegou escalonado: {pct} % dos nós repete a cota do vizinho',
   'El servicio devolvió una cota por nodo en vez del ráster: cada valor es el píxel más cercano, sin interpolar. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.':
@@ -4689,7 +4689,7 @@ export const pt: Catalogo = {
   'Con este CN y esta lluvia el SCS da escurrimiento cero':
     'Com este CN e esta chuva o SCS dá escoamento zero',
   'CN {cn} sobre {mm} mm: toda la lluvia se va en abstracción inicial e infiltración. Es un resultado válido, pero no sirve para dimensionar nada: subí la tormenta de diseño al T50 o T100.':
-    'CN {cn} sobre {mm} mm: toda a chuva se vai em abstração inicial e infiltração. É um resultado válido, mas não serve para dimensionar nada: suba a tormenta de projeto ao T50 ou T100.',
+    'CN {cn} sobre {mm} mm: toda a chuva se vai em abstração inicial e infiltração. É um resultado válido, mas não serve para dimensionar nada: suba a chuva de projeto ao T50 ou T100.',
   'Cuenca de {area} ha: fuera del rango de Kirpich':
     'Bacia de {area} ha: fora da faixa de validade de Kirpich',
   'La fórmula del tiempo de concentración se calibró en cuencas de hasta ~{max} ha. Más grande que eso, subestima el tc y por lo tanto SOBREESTIMA el caudal pico: queda del lado seguro para el vertedero, pero no es el caudal real.':
@@ -4723,10 +4723,10 @@ export const pt: Catalogo = {
   'Puede ser suelo expansivo: serían dos infiltraciones, no una':
     'Pode ser solo expansivo: seriam duas infiltrações, não uma',
   'Las grietas de contracción controlan la infiltración mientras están abiertas, incluso rellenas de material de la superficie (WRB 2022). Medido en el vertisol del ICRISAT: 76 mm/h en la primera media hora, 34 en la segunda, 4 en la segunda hora y 0,21 ± 0,1 después de 144 h. Un factor 360 entre el suelo agrietado y el sellado, y el CN describe uno de los dos estados. Para la tormenta de diseño el estado sellado es el que corresponde —un T10 o un T50 cae con el perfil ya húmedo y las grietas cerradas—, así que este caudal pico no cambia. Lo que sí queda sobreestimado es el coeficiente ANUAL que usa la represa: miralo en esa pestaña.':
-    'As fendas de contração controlam a infiltração enquanto estão abertas, mesmo preenchidas com material da superfície (WRB 2022). Medido no vertissolo do ICRISAT: 76 mm/h na primeira meia hora, 34 na segunda, 4 na segunda hora e 0,21 ± 0,1 depois de 144 h. Um fator 360 entre o solo fendilhado e o selado, e o CN descreve um dos dois estados. Para a tormenta de projeto o estado selado é o que corresponde —um T10 ou um T50 cai com o perfil já úmido e as fendas fechadas—, de modo que esta vazão de pico não muda. O que sim fica sobrestimado é o coeficiente ANUAL que a barragem usa: olhe-o nessa aba.',
+    'As fendas de contração controlam a infiltração enquanto estão abertas, mesmo preenchidas com material da superfície (WRB 2022). Medido no vertissolo do ICRISAT: 76 mm/h na primeira meia hora, 34 na segunda, 4 na segunda hora e 0,21 ± 0,1 depois de 144 h. Um fator 360 entre o solo fendilhado e o selado, e o CN descreve um dos dois estados. Para a chuva de projeto o estado selado é o que corresponde —um T10 ou um T50 cai com o perfil já úmido e as fendas fechadas—, de modo que esta vazão de pico não muda. O que sim fica superestimado é o coeficiente ANUAL que a barragem usa: olhe-o nessa aba.',
   'CN en humedad antecedente media (AMC II)': 'CN em umidade antecedente média (AMC II)',
   'El método asume el suelo en estado medio al empezar a llover. Si el aguacero cae sobre suelo ya saturado —dos días de lluvia seguidos— el escurrimiento real puede ser cerca del doble. Para obras que no perdonan, dimensioná con la tormenta de mayor recurrencia.':
-    'O método assume o solo em estado médio ao começar a chover. Se o aguaceiro cai sobre solo já saturado —dois dias de chuva seguidos— o escoamento real pode ser perto do dobro. Para obras que não perdoam, dimensione com a tormenta de maior recorrência.',
+    'O método assume o solo em estado médio ao começar a chover. Se o aguaceiro cai sobre solo já saturado —dois dias de chuva seguidos— o escoamento real pode ser perto do dobro. Para obras que não perdoam, dimensione com a chuva de maior recorrência.',
   'Sin clima cargado no hay balance': 'Sem clima carregado não há balanço',
   'La simulación necesita la lluvia y la evapotranspiración mes a mes. Cargá la pestaña Clima.':
     'A simulação precisa da chuva e da evapotranspiração mês a mês. Carregue a aba Clima.',
@@ -4749,9 +4749,9 @@ export const pt: Catalogo = {
   'Son las normales mensuales, no una serie de años. Un año seco real cae bastante por debajo de esta curva: si la confiabilidad da justa en el año medio, en el año seco no alcanza. Miralo como el mejor caso razonable.':
     'São as normais mensais, não uma série de anos. Um ano seco real cai bem abaixo desta curva: se a confiabilidade dá no limite no ano médio, no ano seco não basta. Olhe isso como o melhor caso razoável.',
   'Suelo expansivo: el aporte anual está sobreestimado':
-    'Solo expansivo: a contribuição anual está sobrestimada',
+    'Solo expansivo: a contribuição anual está superestimada',
   'Puede ser suelo expansivo, y entonces el aporte anual está sobreestimado':
-    'Pode ser solo expansivo, e então a contribuição anual está sobrestimada',
+    'Pode ser solo expansivo, e então a contribuição anual está superestimada',
   'No cambia el vaso —un suelo así retiene—: cambia el agua que llega. Lo que hay que hacer es bajar el coeficiente a mano hacia el extremo inferior y ver si la represa sigue aguantando; si no aguanta, el dato que decide no es un pozo de infiltración sino el escurrimiento medido de una temporada en el mismo predio.':
     'Não muda o vaso —um solo assim retém—: muda a água que chega. O que se deve fazer é baixar o coeficiente à mão para o extremo inferior e ver se a barragem continua aguentando; se não aguenta, o dado que decide não é um poço de infiltração e sim o escoamento medido de uma temporada na mesma propriedade.',
   'Acá el coeficiente de escorrentía es ANUAL': 'Aqui o coeficiente de escoamento é ANUAL',
@@ -6123,7 +6123,7 @@ export const pt: Catalogo = {
   'Se escalaron las acumulaciones —el balance hídrico y los totales del año— *y no la tormenta de diseño*, que sigue saliendo de la serie cruda: el escalado lineal corrige la media y no la distribución, así que multiplicar el cuantil de Gumbel por el mismo factor no tendría respaldo.':
     'Foram escaladas as acumulações —o balanço hídrico e os totais do ano— *e não a tempestade de projeto*, que continua saindo da série bruta: o escalonamento linear corrige a média e não a distribuição, então multiplicar o quantil de Gumbel pelo mesmo fator não teria respaldo.',
   'Como el dato local llueve más que el reanálisis, esa tormenta queda del lado corto: para vertederos y alcantarillas conviene subir un escalón el período de retorno.':
-    'Como no dado local chove mais que na reanálise, essa tempestade fica do lado curto: para vertedores e bueiros convém subir um degrau no período de retorno.',
+    'Como no dado local chove mais que na reanálise, essa tempestade fica do lado curto: para vertedouros e bueiros convém subir um degrau no período de retorno.',
   'Fuente: {fuente} ({periodo}, {anios} años).': 'Fonte: {fuente} ({periodo}, {anios} anos).',
   'Tormenta de diseño por {metodo}.': 'Tempestade de projeto por {metodo}.',
   'ERA5 (~10 km) puede subestimar heladas en valles — orientativo.':
@@ -6362,8 +6362,8 @@ export const pt: Catalogo = {
   '*Regiones similares:* {regiones}.': '*Regiões similares:* {regiones}.',
   'Contenido de divulgación derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades de la zona.':
     'Conteúdo de divulgação derivado do clima e da localização. Orientativo — verifique os saberes locais com as comunidades da região.',
-  'La ficha del territorio —el ecosistema, las prácticas, los saberes y los análogos— está en castellano: su traducción está en curso.':
-    'A ficha do território —o ecossistema, as práticas, os saberes e os análogos— está em espanhol: sua tradução está em andamento.',
+  'La ficha del territorio —el ecosistema, las prácticas, los saberes y los análogos— está en castellano: todavía no se tradujo.':
+    'A ficha do território —o ecossistema, as práticas, os saberes e os análogos— está em espanhol: ainda não foi traduzida.',
 
   // ─── 2d-34 · El informe · contexto vivo, topografía, captación y suelo ───
   'Contexto vivo (biodiversidad y entorno)': 'Contexto vivo (biodiversidade e entorno)',
@@ -6502,7 +6502,7 @@ export const pt: Catalogo = {
     'Onde não coincidem, quem manda é o material de origem, a idade da superfície ou a posição na encosta, e isso se diz em vez de inventar uma causa.',
   'Balance P/ETP': 'Balanço P/ETP',
   'Media anual': 'Média anual',
-  'Meteorización': 'Meteorização',
+  'Meteorización': 'Intemperismo',
   'del clima del punto': 'do clima do ponto',
   '*Este clima haría:* {esperado} *El predio mide:* {medido}':
     '*Este clima faria:* {esperado} *A propriedade mede:* {medido}',
@@ -7046,7 +7046,7 @@ export const pt: Catalogo = {
     'Cruza a declividade com as linhas de escoamento —corrigida pela ficha do ecossistema— para dizer onde convém cada uso: onde construir, onde cultivar, onde florestar, o que deixar como reserva. As zonas podem ir direto para o projeto.',
   'zonas de aptitud → Zonas': 'zonas de aptidão → Zonas',
   'Elegís un punto de cierre y delimita toda la superficie que drena hacia ahí. Después estima, para la tormenta de diseño que definas, cuánta agua escurre y con qué caudal pico, por el método de la Curva Número, que combina suelo y cobertura.':
-    'Você escolhe um ponto de fechamento e ele delimita toda a superfície que drena para lá. Depois estima, para a tormenta de projeto que você definir, quanta água escoa e com que vazão de pico, pelo método da Curva-Número, que combina solo e cobertura.',
+    'Você escolhe um ponto de fechamento e ele delimita toda a superfície que drena para lá. Depois estima, para a chuva de projeto que você definir, quanta água escoa e com que vazão de pico, pelo método da Curva-Número, que combina solo e cobertura.',
   'topografía (mejora con suelo y cobertura)':
     'topografia (melhora com solo e cobertura)',
   'área · tiempo de concentración · volumen · caudal pico':
@@ -7343,7 +7343,7 @@ export const pt: Catalogo = {
   'Red de servicios y dimensionado hidráulico':
     'Rede de serviços e dimensionamento hidráulico',
   'Cuenca de aporte y tormenta de diseño':
-    'Bacia de contribuição e tormenta de projeto',
+    'Bacia de contribuição e chuva de projeto',
   'Pastoreo rotativo y calendario': 'Pastoreio rotativo e calendário',
   'Dimensionado del riego': 'Dimensionamento da irrigação',
   'Patrón keyline': 'Padrão keyline',
@@ -7674,7 +7674,7 @@ export const pt: Catalogo = {
 
   // El armado genérico
   'Se pidieron estacas cada {pedido} m y la planilla las puso cada {puesto} m: AH-590 fija el intervalo en 100 pies o menos, y es un máximo, no una sugerencia.':
-    'Foram pedidas estacas a cada {pedido} m e a planilha as colocou a cada {puesto} m: a AH-590 fixa o intervalo em 100 pés ou menos, e é um máximo, não uma sugestão.',
+    'Foram pedidas estacas a cada {pedido} m e a planilha as colocou a cada {puesto} m: o AH-590 fixa o intervalo em 100 pés ou menos, e é um máximo, não uma sugestão.',
   'Sin ese número no se puede comparar el dato con la precisión que pide la norma, así que las cotas de terreno van como referencia de gabinete y se llenan en el campo.':
     'Sem esse número não dá para comparar o dado com a precisão que a norma pede, então as cotas de terreno vão como referência de gabinete e são preenchidas no campo.',
   'La norma de campo pide anotar esta cota al {pedida} cm y el modelo de elevación la trae con {disponible} cm de incertidumbre punto a punto: {razon} veces más gruesa. Las progresivas, los mojones y la rasante de diseño son geometría y valen; la columna de cota de terreno se llena con el nivel.':
@@ -7733,7 +7733,7 @@ export const pt: Catalogo = {
   'se retiran pasto, piedras y suelo vegetal de toda la huella del terraplén, y el suelo vegetal se acopia en el sitio para devolverlo después sobre el talud externo (AH-590)':
     'retiram-se capim, pedras e solo vegetal de toda a área de apoio do aterro, e o solo vegetal fica estocado no local para devolvê-lo depois sobre o talude externo (AH-590)',
   'La corona se replantea a la cota CONSTRUIDA, que es más alta que la de proyecto: el terraplén asienta. TR-62 lo pone en la primera línea de lo que se entrega —«design height plus allowance for settlement»— y AH-590 aplica el mismo sobrealto al cómputo del volumen.':
-    'O coroamento é locado na cota CONSTRUÍDA, que é mais alta que a de projeto: o aterro recalca. A TR-62 põe isso na primeira linha do que se entrega —«design height plus allowance for settlement»— e a AH-590 aplica a mesma sobre-elevação ao cômputo do volume.',
+    'O coroamento é locado na cota CONSTRUÍDA, que é mais alta que a de projeto: o aterro recalca. A TR-62 põe isso na primeira linha do que se entrega —«design height plus allowance for settlement»— e o AH-590 aplica a mesma sobre-elevação ao cômputo do volume.',
   'Esta planilla trae el eje del coronamiento y nada más. Las estacas de talud —el pie del terraplén de cada lado— salen de la sección y no de la progresiva: TR-62 las enumera aparte («slope (toe of slope or edge of cut) and offset reference stakes»), y su posición depende del talud y de la altura de esa estación.':
     'Esta planilha traz o eixo do coroamento e mais nada. As estacas de talude —o pé do aterro de cada lado— saem da seção e não da progressiva: a TR-62 as enumera à parte («slope (toe of slope or edge of cut) and offset reference stakes»), e sua posição depende do talude e da altura daquela estação.',
   'La progresiva del eje del vertedero va marcada en el terreno antes de mover tierra: CPS 378 pide «show stations of intersections of principal and auxiliary spillway centerlines» y «establish stationing ground control» en el mismo renglón.':
@@ -7907,7 +7907,7 @@ export const pt: Catalogo = {
   'Destape de suelo vegetal, acopiado para devolver':
     'Decapagem do solo vegetal, estocado para devolver',
   'Se acopia y se devuelve: AH-590 dice «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». No es material de descarte y no va al terraplén.':
-    'Estoca-se e devolve-se: a AH-590 diz «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». Não é material de descarte e não vai para o aterro.',
+    'Estoca-se e devolve-se: o AH-590 diz «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». Não é material de descarte e não vai para o aterro.',
   'Huella del muro por el espesor de destape, de `cutfill.ts`.':
     'Área de apoio da barragem vezes a espessura de decapagem, de `cutfill.ts`.',
   'Terraplén de la represa': 'Aterro da barragem',
@@ -10788,4 +10788,1149 @@ export const pt: Catalogo = {
   'Hierro galv. usado': 'Ferro galv. usado',
   '{agua} m³ · muro {alto} × {largo} m · {eficiencia} m³ agua/m³ tierra':
     '{agua} m³ · barramento {alto} × {largo} m · {eficiencia} m³ água/m³ terra',
+
+  // ─── Los motores de forraje: el corte, los años, el balance y el agua del perfil ───
+  'La fracción de materia seca de un pasto cortado va de alrededor de un quinto a cerca de la mitad según la especie, el estado y la hora del corte, y no hay un factor publicado para el pastizal de un predio cualquiera.':
+    'A fração de matéria seca de um pasto cortado vai de cerca de um quinto a perto da metade conforme a espécie, o estado e a hora do corte, e não há um fator publicado para o campo nativo de uma propriedade qualquer.',
+  'Pesá una muestra verde, secala —estufa a 60-65 °C hasta peso constante, o al sol bajo techo hasta que deje de bajar— y volvé a pesarla. La fracción seca de esa muestra aplicada al corte entero da los kilos de materia seca.':
+    'Pese uma amostra verde, seque-a —estufa a 60-65 °C até peso constante, ou ao sol sob cobertura até que pare de baixar— e pese-a de novo. A fração seca dessa amostra aplicada ao corte inteiro dá os quilos de matéria seca.',
+  'El rendimiento tiene que ser un número mayor que cero.':
+    'O rendimento tem de ser um número maior que zero.',
+  'Los kilos de materia seca por hectárea del corte o, si cortaste con aro, los gramos secos y el área del aro.':
+    'Os quilos de matéria seca por hectare do corte ou, se você cortou com anel, os gramas secos e a área do anel.',
+  'Los cortes de la temporada tienen que ser un entero de 1 para arriba, y el corte informado tiene que ser uno de ellos.':
+    'Os cortes da temporada têm de ser um inteiro de 1 para cima, e o corte informado tem de ser um deles.',
+  'Cuántas veces se cortó ese paño en la temporada, y cuál de esos cortes es el que estás informando.':
+    'Quantas vezes esse talhão foi cortado na temporada, e qual desses cortes é o que você está informando.',
+  'El peso es seco al aire y el modelo midió seco en estufa: el corte todavía tiene la humedad que el aire no sacó, así que informa más kilos de los que hay y el Yp sale ALTO. acequia no aplica ningún factor porque no hay uno publicado para el pastizal de un predio cualquiera; la diferencia es chica frente al error del modelo, pero es de un solo lado.':
+    'O peso é seco ao ar e o modelo mediu seco em estufa: o corte ainda tem a umidade que o ar não tirou, então informa mais quilos do que há e o Yp sai ALTO. acequia não aplica nenhum fator porque não há um publicado para o campo nativo de uma propriedade qualquer; a diferença é pequena diante do erro do modelo, mas é de um lado só.',
+  'Una suma de {cortes} cortes no es el pico de materia en pie: cuenta el rebrote que volvió a crecer después de cada corte. Medido sobre las mismas cosechas, la suma de incrementos da {minimo} a {maximo} veces el pico, así que el Yp saldría alto.':
+    'Uma soma de {cortes} cortes não é o pico de matéria em pé: conta a rebrota que voltou a crescer depois de cada corte. Medido sobre as mesmas colheitas, a soma de incrementos dá de {minimo} a {maximo} vezes o pico, então o Yp sairia alto.',
+  'Un paño que se corte una sola vez en la temporada, al llegar las gramíneas principales a madurez. Alcanza con dejar sin cortar unos metros cuadrados —una jaula de exclusión, o un rincón alambrado— y cortar ahí ese único día.':
+    'Um talhão que seja cortado uma única vez na temporada, quando as gramíneas principais chegarem à maturação. Basta deixar sem cortar uns metros quadrados —uma gaiola de exclusão, ou um canto cercado— e cortar ali nesse único dia.',
+  'Es el corte número {orden} de la temporada: lo que se cortó es el rebrote de un paño al que ya se le había sacado la biomasa, no el pico de materia en pie. En las dos mediciones del catálogo que publican el reparto corte por corte, el corte más grande de la temporada fue el 30 % del total.':
+    'É o corte número {orden} da temporada: o que se cortou é a rebrota de um talhão do qual a biomassa já tinha sido retirada, não o pico de matéria em pé. Nas duas medições do catálogo que publicam a divisão corte por corte, o maior corte da temporada foi 30 % do total.',
+  'El primer corte de la temporada de un paño que no se había cortado, hecho al llegar las gramíneas principales a madurez.':
+    'O primeiro corte da temporada de um talhão que não tinha sido cortado, feito quando as gramíneas principais chegam à maturação.',
+  'El pastizal todavía estaba creciendo, así que el corte no mide el pico de materia en pie sino un punto cualquiera de la curva. Cuánto falta depende de cuándo se cortó y no se puede acotar: el Yp saldría bajo por un factor que nadie puede nombrar.':
+    'O campo nativo ainda estava crescendo, então o corte não mede o pico de matéria em pé, e sim um ponto qualquer da curva. Quanto falta depende de quando se cortou e não dá para delimitar: o Yp sairia baixo por um fator que ninguém consegue nomear.',
+  'Esperar a que las gramíneas principales lleguen a madurez —espiga y grano formándose, el pastizal dejando de verdear— y cortar ahí.':
+    'Esperar que as gramíneas principais cheguem à maturação —espiga e grão se formando, o campo deixando de verdejar— e cortar ali.',
+  'Sin saber cuándo se cortó no hay forma de saber si el número es el pico de materia en pie, y los dos errores posibles van para lados distintos.':
+    'Sem saber quando se cortou não há como saber se o número é o pico de matéria em pé, e os dois erros possíveis vão para lados diferentes.',
+  'La fecha del corte, y en qué estaba el pastizal ese día: creciendo todavía, en madurez de las gramíneas, o ya seco.':
+    'A data do corte, e em que estado o campo estava nesse dia: ainda crescendo, na maturação das gramíneas, ou já seco.',
+  'Se cortó con el pastizal ya seco, y a esa altura del año el canopeo pierde más material del que genera —medido en el Delta del Paraná, donde la tasa de crecimiento se vuelve negativa en otoño—. Parte del pico ya se cayó, así que el corte informa menos kilos de los que hubo y el Yp sale BAJO.':
+    'O corte foi feito com o campo já seco, e a essa altura do ano o dossel perde mais material do que gera —medido no Delta do Paraná, onde a taxa de crescimento fica negativa no outono—. Parte do pico já caiu, então o corte informa menos quilos do que houve e o Yp sai BAIXO.',
+  'El modelo mide materia en pie herbácea. Con ramas y hojas de arbustos adentro el número es de otra magnitud, y el aporte leñoso de un arbustal puede ser varias veces el herbáceo.':
+    'O modelo mede matéria em pé herbácea. Com galhos e folhas de arbustos dentro, o número é de outra magnitude, e o aporte lenhoso de um arbustal pode ser várias vezes o herbáceo.',
+  'Sólo lo herbáceo: pastos, graminoides y hierbas de hoja ancha. Lo leñoso se saca del aro antes de pesar.':
+    'Só o herbáceo: capins, graminoides e ervas de folha larga. O lenhoso se tira do anel antes de pesar.',
+  'Se cortaron sólo las especies que el animal come, y el modelo cortó todo lo herbáceo. En el Delta del Paraná, el único sitio del catálogo donde las dos cifras salen de la misma cosecha, el total herbáceo es {veces} veces la forrajera. El corte informa menos de lo que el modelo espera y el Yp sale BAJO. El uso admisible, que se aplica después, ya descuenta lo que el animal no come: acá no hay que descontar nada.':
+    'Foram cortadas só as espécies que o animal come, e o modelo cortou todo o herbáceo. No Delta do Paraná, o único local do catálogo onde os dois números saem da mesma colheita, o total herbáceo é {veces} vezes o forrageiro. O corte informa menos do que o modelo espera e o Yp sai BAIXO. O uso admissível, que se aplica depois, já desconta o que o animal não come: aqui não há nada a descontar.',
+  'Quedaron {cm} cm en pie y el modelo cortó a nivel del suelo: esos centímetros son materia que el corte no pesó, así que el Yp sale BAJO. No se corrige porque no hay una relación publicada entre altura de remanente y masa para el pastizal de un predio cualquiera, y un Yp bajo es el lado conservador.':
+    'Ficaram {cm} cm em pé e o modelo cortou rente ao solo: esses centímetros são matéria que o corte não pesou, então o Yp sai BAIXO. Não se corrige porque não há uma relação publicada entre altura do resíduo e massa para o campo nativo de uma propriedade qualquer, e um Yp baixo é o lado conservador.',
+  'El paño recibió riego, y el balance diario sólo conoce la lluvia: el agua que puso el riego nunca entra al perfil, así que T sale bajo, el índice T/Tp sale bajo y el Yp = Y·Tp/T sale ALTO. No es un matiz: la alfalfa de Curacó recibió 1.300 mm de riego en una temporada, más que la lluvia anual de cualquier sitio de secano del catálogo.':
+    'O talhão recebeu irrigação, e o balanço diário só conhece a chuva: a água que a irrigação pôs nunca entra no perfil, então T sai baixo, o índice T/Tp sai baixo e o Yp = Y·Tp/T sai ALTO. Não é um detalhe: a alfafa de Curacó recebeu 1.300 mm de irrigação numa temporada, mais que a chuva anual de qualquer local de sequeiro do catálogo.',
+  'O un paño de secano, o la lámina de cada riego con su fecha, para sumarla a la lluvia diaria del balance.':
+    'Ou um talhão de sequeiro, ou a lâmina de cada irrigação com a sua data, para somá-la à chuva diária do balanço.',
+  'Un Yp de un paño fertilizado y un Yp de un paño de secano son dos números distintos, y sin saber cuál es no se puede decir a qué potrero se parece el resultado. Un sitio sin insumos declarados y un sitio declarado sin insumos no son lo mismo.':
+    'Um Yp de um talhão adubado e um Yp de um talhão de sequeiro são dois números diferentes, e sem saber qual é não se pode dizer com que piquete o resultado se parece. Um local sem insumos declarados e um local declarado sem insumos não são a mesma coisa.',
+  'Si ese paño recibió fertilizante o riego en la temporada que se midió.':
+    'Se esse talhão recebeu adubo ou irrigação na temporada que foi medida.',
+  'El paño estaba fertilizado. El Yp del modelo incluye la fertilidad del sitio, así que el número que sale es legítimo pero describe ese paño CON esa fertilización: no se puede trasladar a un potrero que no se fertiliza, y ahí el forraje saldría alto.':
+    'O talhão estava adubado. O Yp do modelo inclui a fertilidade do local, então o número que sai é legítimo mas descreve esse talhão COM essa adubação: não pode ser levado a um piquete que não se aduba, e ali a forragem sairia alta.',
+  'una pastura sembrada': 'uma pastagem semeada',
+  'un verdeo anual': 'uma pastagem anual',
+  'Lo que se cortó fue {que}, y el modelo se calibró en pradera mixta nativa. El Yp incluye la composición de especies, así que eso no es problema; lo que sí lo es: el b del dosel y el umbral c del balance son los de pradera nativa, y con otra cobertura el T/Tp por el que se divide ya está extrapolado antes de que entre el kilo. La dirección del error no se puede nombrar sin una curva de dosel de esa pastura.':
+    'O que se cortou foi {que}, e o modelo foi calibrado em pradaria mista nativa. O Yp inclui a composição de espécies, então isso não é problema; o que é problema: o b do dossel e o limiar c do balanço são os de pradaria nativa, e com outra cobertura o T/Tp pelo qual se divide já está extrapolado antes que o quilo entre. A direção do erro não pode ser nomeada sem uma curva de dossel dessa pastagem.',
+  'La Eo del balance se llenó con la ETo de referencia de FAO-56 de la serie diaria, que no es la Eo que usaron Wight y Hanks: son dos superficies de referencia y dos métodos distintos. Esto es el respaldo para cuando la serie no trae radiación y temperaturas; con ellas la Eo se calcula por Jensen-Haise, que es el método del trabajo. Medido en su sitio de validación, la ETo lee 1,166 veces la Eo del método y con el b publicado infla la Tp un 16,5 %, así que la Tp sale ALTA y el índice T/Tp sale BAJO, o sea que el Yp despejado de un corte sale ALTO.':
+    'A Eo do balanço foi preenchida com a ETo de referência da FAO-56 da série diária, que não é a Eo que Wight e Hanks usaram: são duas superfícies de referência e dois métodos distintos. Isto é o respaldo para quando a série não traz radiação e temperaturas; com elas a Eo se calcula por Jensen-Haise, que é o método do trabalho. Medido no local de validação deles, a ETo lê 1,166 vezes a Eo do método e com o b publicado infla a Tp em 16,5 %, então a Tp sai ALTA e o índice T/Tp sai BAIXO, ou seja, o Yp isolado de um corte sai ALTO.',
+  'El agua del perfil al arranque de la temporada no se midió: se simuló corriendo el balance con la lluvia real de los días previos y la pastura dormida. Eso cierra la incertidumbre en una temporada húmeda —medido, a 180 días las dos puntas coinciden— pero casi no la cierra en una seca, donde las capas profundas no se recargan y el perfil recuerda con qué empezó.':
+    'A água do perfil no início da temporada não foi medida: foi simulada rodando o balanço com a chuva real dos dias anteriores e a pastagem dormente. Isso fecha a incerteza numa temporada úmida —medido, a 180 dias as duas pontas coincidem— mas quase não a fecha numa seca, onde as camadas profundas não se recarregam e o perfil lembra com que começou.',
+  'No se declaró cuánta agua tenía el perfil cuando arrancó la temporada, que es el dato que más mueve este cálculo, así que lo que se devuelve es la banda entre las dos puntas —{veces} veces de ancho—. La punta conservadora es la del perfil lleno: con más agua el índice T/Tp sube, y como el despeje divide por el índice, el Yp baja. Si la banda salió ancha es porque la temporada fue seca, y ahí lo único que la cierra es medir el agua del suelo: simular más historia previa no alcanza.':
+    'Não foi declarado quanta água o perfil tinha quando a temporada começou, que é o dado que mais move este cálculo, então o que se devolve é a faixa entre as duas pontas —{veces} vezes de largura—. A ponta conservadora é a do perfil cheio: com mais água o índice T/Tp sobe, e como o cálculo inverso divide pelo índice, o Yp baixa. Se a faixa saiu larga é porque a temporada foi seca, e aí a única coisa que a fecha é medir a água do solo: simular mais história prévia não basta.',
+  'No se declaró cuánta agua tenía el perfil cuando arrancó la temporada, que es el dato que más mueve este cálculo, así que lo que se devuelve es la banda entre las dos puntas. La punta conservadora es la del perfil lleno: con más agua el índice T/Tp sube, y como el despeje divide por el índice, el Yp baja. Si la banda salió ancha es porque la temporada fue seca, y ahí lo único que la cierra es medir el agua del suelo: simular más historia previa no alcanza.':
+    'Não foi declarado quanta água o perfil tinha quando a temporada começou, que é o dado que mais move este cálculo, então o que se devolve é a faixa entre as duas pontas. A ponta conservadora é a do perfil cheio: com mais água o índice T/Tp sobe, e como o cálculo inverso divide pelo índice, o Yp baixa. Se a faixa saiu larga é porque a temporada foi seca, e aí a única coisa que a fecha é medir a água do solo: simular mais história prévia não basta.',
+  'El balance no corrió con las entradas dadas: revisá el agua útil de las capas y la serie.':
+    'O balanço não rodou com as entradas dadas: confira a água disponível das camadas e a série.',
+  'El agua del perfil al arranque de cada temporada no se midió: sale del balance continuo, o sea de lo que dejó la temporada anterior, y por eso las primeras temporadas de la serie no entran. La cadena no acumula nieve, pero con la Eo del modelo eso mueve el p10 menos del 1 %. Lo que sí pesa es la demanda atmosférica de fuera de temporada, que el trabajo original nunca corrió: según cómo se la trate, el p10 se mueve hasta 3,3 veces.':
+    'A água do perfil no início de cada temporada não foi medida: sai do balanço contínuo, ou seja, do que a temporada anterior deixou, e por isso as primeiras temporadas da série não entram. A cadeia não acumula neve, mas com a Eo do modelo isso move o p10 menos de 1 %. O que pesa, sim, é a demanda atmosférica de fora de temporada, que o trabalho original nunca rodou: conforme se trate essa demanda, o p10 se move até 3,3 vezes.',
+  'El número del año seco es el que sirve para dimensionar la carga, y es también el más frágil: medido, un 14 % de error en la demanda atmosférica mueve el forraje de la mediana un 16 % y el del peor año hasta un 55 %, porque con el agua muy limitada el índice no responde en proporción. Tomalo como un orden de magnitud del año malo, no como una cifra.':
+    'O número do ano seco é o que serve para dimensionar a carga, e é também o mais frágil: medido, um erro de 14 % na demanda atmosférica move a forragem da mediana em 16 % e a do pior ano até 55 %, porque com a água muito limitada o índice não responde em proporção. Tome-o como uma ordem de grandeza do ano ruim, não como um número exato.',
+  'Con cuánta agua arranca cada temporada sale de correr el balance fuera de temporada, que es la única forma de no inventar ese dato y es también lo que el trabajo original nunca hizo: ellos lo medían con sonda de neutrones el 15 de abril. Medido, según cómo se trate la demanda atmosférica de fuera de temporada el p10 de la distribución se mueve hasta 3,3 veces. La mediana y el orden de los años aguantan; el valor de la cola seca no es una cifra. Contra los doce índices que el trabajo publica la cadena lee ALTO, con un sesgo medido de +0,13.':
+    'Com quanta água começa cada temporada sai de rodar o balanço fora de temporada, que é a única forma de não inventar esse dado e é também o que o trabalho original nunca fez: eles mediam com sonda de nêutrons em 15 de abril. Medido, conforme se trate a demanda atmosférica de fora de temporada o p10 da distribuição se move até 3,3 vezes. A mediana e a ordem dos anos se sustentam; o valor da cauda seca não é um número exato. Contra os doze índices que o trabalho publica a cadeia lê ALTO, com um viés medido de +0,13.',
+  '{afuera} de las {total} temporadas quedan marcadas y no entran en la distribución: el índice todavía se mueve más del umbral según con cuánta agua se arranque la cadena.':
+    '{afuera} das {total} temporadas ficam marcadas e não entram na distribuição: o índice ainda se move mais que o limiar conforme a quantidade de água com que se inicie a cadeia.',
+  'Ninguna temporada converge: en este punto el perfil nunca se llena, así que el agua inicial no se olvida y la serie no alcanza para dar una distribución. Hace falta medir el agua del suelo.':
+    'Nenhuma temporada converge: neste ponto o perfil nunca enche, então a água inicial não é esquecida e a série não basta para dar uma distribuição. É preciso medir a água do solo.',
+  'El agua con la que arranca la temporada sale de la humedad de suelo de ERA5-Land, no de una medición del predio. Contra las 158 mediciones con sonda de neutrones que publica la Figura 5 del trabajo, el reanálisis lee 0,046 de agua útil alto —unos 7 mm sobre 150— y en el día del rebrote erra 9,65 mm sin signo. Un segundo modelo de suelo (MERRA-2) coincide sólo a medias: de los seis arranques más secos de 44 años no comparten ninguno, así que el arranque de una temporada puntual puede estar errado aunque la distribución de la serie no lo esté.':
+    'A água com que a temporada começa sai da umidade do solo do ERA5-Land, não de uma medição da propriedade. Contra as 158 medições com sonda de nêutrons que a Figura 5 do trabalho publica, a reanálise lê 0,046 de água disponível a mais —uns 7 mm sobre 150— e no dia da rebrota erra 9,65 mm sem sinal. Um segundo modelo de solo (MERRA-2) coincide só pela metade: dos seis inícios mais secos de 44 anos não compartilham nenhum, então o início de uma temporada pontual pode estar errado mesmo que a distribuição da série não esteja.',
+  'La textura del píxel quedó identificada pero no sola: hay otra clase cuya saturación la serie no alcanza a descartar, porque una serie puede quedarse unas milésimas corta de su propio techo. Se tomó la de techo más ajustado. Las 159 mediciones con sonda de la Figura 5 tampoco separan al único par que cae acá —`media` y `media-fina`—, y aguas abajo elegir mal mueve los kilos de la cola seca un 2 %, contra el 33 % que mueve no elegir.':
+    'A textura do pixel ficou identificada mas não sozinha: há outra classe cuja saturação a série não consegue descartar, porque uma série pode ficar uns milésimos aquém do seu próprio teto. Foi tomada a de teto mais justo. As 159 medições com sonda da Figura 5 também não separam o único par que cai aqui —`media` e `media-fina`—, e mais adiante no cálculo escolher mal move os quilos da cauda seca em 2 %, contra os 33 % que move não escolher.',
+  'El escurrimiento sale de la curva número con la retención ligada al agua del perfil, que es lo que hace ERHYM-II, el modelo del mismo autor del balance. El manual de la NRCS dice que usar la curva número en simulación continua no es el uso previsto del método, y la única evaluación independiente que existe midió que sobreestima el escurrimiento entre dos y tres veces en pastizal semiárido —ocho a doce con el CN de tabla sin calibrar—. Así que el escurrimiento es una cota superior: el índice T/Tp sale BAJO y el Yp que se despeja dividiendo por él sale ALTO. Además el CN no tiene término de pendiente: las tablas suponen 5 %, y en un predio más empinado el escurrimiento real es mayor.':
+    'O escoamento sai da curva-número com a retenção ligada à água do perfil, que é o que faz o ERHYM-II, o modelo do mesmo autor do balanço. O manual da NRCS diz que usar a curva-número em simulação contínua não é o uso previsto do método, e a única avaliação independente que existe mediu que ela superestima o escoamento entre duas e três vezes em campo nativo semiárido —oito a doze com o CN de tabela sem calibrar—. Então o escoamento é uma cota superior: o índice T/Tp sai BAIXO e o Yp que se isola dividindo por ele sai ALTO. Além disso o CN não tem termo de declividade: as tabelas supõem 5 %, e numa propriedade mais inclinada o escoamento real é maior.',
+  'La Eo del balance se calculó por Jensen-Haise modificada, que es el método con el que Wight y Hanks ajustaron su Kc y su b, así que el b publicado reproduce la Tp de su Tabla 1 con +1,6 % de error medio. Los coeficientes CT y Tx salen de las normales del mes más cálido de la misma serie de reanálisis, que achata la oscilación diaria: eso baja la Eo, empuja el índice T/Tp para ARRIBA y por lo tanto el Yp despejado de un corte para ABAJO. La superficie de referencia del método es alfalfa y se derivó en el oeste árido de Estados Unidos.':
+    'A Eo do balanço foi calculada por Jensen-Haise modificada, que é o método com que Wight e Hanks ajustaram o seu Kc e o seu b, então o b publicado reproduz a Tp da Tabela 1 deles com +1,6 % de erro médio. Os coeficientes CT e Tx saem das normais do mês mais quente da mesma série de reanálise, que achata a oscilação diária: isso baixa a Eo, empurra o índice T/Tp para CIMA e portanto o Yp isolado de um corte para BAIXO. A superfície de referência do método é alfafa e foi derivada no oeste árido dos Estados Unidos.',
+  'La extracción de las capas de 30-60 y 60-90 cm se restringió por temperatura de suelo, como en el trabajo original. La temperatura sale de ERA5-Land, que tiene una sola capa entre 28 y 100 cm para las dos.':
+    'A extração das camadas de 30-60 e 60-90 cm foi restringida por temperatura do solo, como no trabalho original. A temperatura sai do ERA5-Land, que tem uma única camada entre 28 e 100 cm para as duas.',
+  'El b (0,5 × LAI relativo) salió del promedio de temporada de Sidney, Montana, porque la curva del trabajo es una figura y sus autores piden construir una propia por región. Fuera de pradera mixta templada es extrapolación.':
+    'O b (0,5 × LAI relativo) saiu da média de temporada de Sidney, Montana, porque a curva do trabalho é uma figura e os seus autores pedem que se construa uma própria por região. Fora de pradaria mista temperada é extrapolação.',
+  'No se aplicó el factor de actividad radicular por temperatura de suelo, que el trabajo usa en las capas de 30-60 y 60-90 cm. Sin él esas capas entregan agua que en suelo frío no entregarían: el índice sale ALTO.':
+    'Não foi aplicado o fator de atividade radicular por temperatura do solo, que o trabalho usa nas camadas de 30-60 e 60-90 cm. Sem ele essas camadas entregam água que em solo frio não entregariam: o índice sai ALTO.',
+  'No se declaró cuánta agua puede sacar la evaporación por debajo del límite inferior en la capa superficial. Sin eso el suelo se seca menos, la lluvia siguiente no tiene que reponer ese déficit y el índice sale ALTO.':
+    'Não foi declarado quanta água a evaporação pode tirar abaixo do limite inferior na camada superficial. Sem isso o solo seca menos, a chuva seguinte não precisa repor esse déficit e o índice sai ALTO.',
+  'El modelo asume escurrimiento nulo, como la prueba original. En pendiente, con suelo sellado o con lluvias intensas parte de esa lluvia no entra al perfil: el índice sale ALTO.':
+    'O modelo supõe escoamento nulo, como a prova original. Em declive, com solo selado ou com chuvas intensas parte dessa chuva não entra no perfil: o índice sai ALTO.',
+  'El escurrimiento salió de la curva número con la retención ligada al agua del perfil, como en ERHYM-II. El manual de la NRCS dice que ese no es el uso previsto del método y la única evaluación independiente midió que escurre dos a tres veces de más en pastizal semiárido, así que esta vez el índice sale BAJO.':
+    'O escoamento saiu da curva-número com a retenção ligada à água do perfil, como no ERHYM-II. O manual da NRCS diz que esse não é o uso previsto do método e a única avaliação independente mediu que escoa de duas a três vezes a mais em campo nativo semiárido, então desta vez o índice sai BAIXO.',
+  'El CN declarado no deja una retención definida —en 0 es infinita y en 100 es cero—, así que el escurrimiento quedó en cero y el índice sale ALTO.':
+    'O CN declarado não deixa uma retenção definida —em 0 é infinita e em 100 é zero—, então o escoamento ficou em zero e o índice sai ALTO.',
+  'La temporada queda fuera de los 68 a 99 días de la validación.':
+    'A temporada fica fora dos 68 a 99 dias da validação.',
+  'Una capa arrancó con más agua útil que su capacidad de almacenaje y se recortó al tope.':
+    'Uma camada começou com mais água disponível do que a sua capacidade de armazenamento e foi cortada no limite.',
+  'La Eo media diaria queda fuera de los 3,5 a 4,2 mm/día que se deducen de la Tabla 1.':
+    'A Eo média diária fica fora dos 3,5 a 4,2 mm/dia que se deduzem da Tabela 1.',
+  'Yp despejado de una sola temporada: el error mediano contra el valor publicado fue del 3,3 % y el peor del 6,1 %. Con varias temporadas promediadas baja mucho.':
+    'Yp isolado de uma única temporada: o erro mediano contra o valor publicado foi de 3,3 % e o pior de 6,1 %. Com várias temporadas na média baixa muito.',
+  'La temporada medida tuvo T/Tp abajo de 0,5. Dividir por un índice chico amplifica el error de la cosecha y del balance: el único año así de la serie de prueba despejó 13,9 % abajo del Yp publicado. El Yp que sale de acá puede estar bajo.':
+    'A temporada medida teve T/Tp abaixo de 0,5. Dividir por um índice pequeno amplifica o erro da colheita e do balanço: o único ano assim da série de prova isolou 13,9 % abaixo do Yp publicado. O Yp que sai daqui pode estar baixo.',
+  'El balance devolvió T/Tp arriba de 1, que no puede pasar: T no puede superar a Tp. El Yp despejado sale bajo. Revisar las entradas del balance antes de usarlo.':
+    'O balanço devolveu T/Tp acima de 1, o que não pode acontecer: T não pode superar Tp. O Yp isolado sai baixo. Confira as entradas do balanço antes de usá-lo.',
+
+  // ─── El contraste contra el clima y de dónde sale el kilo ──────────────────
+  'Con {mm} mm al año el sitio queda arriba de los 3.000 mm que Lieth excluyó de la correlación: el modelo devuelve un número cerca de su asíntota y deja de distinguir climas.':
+    'Com {mm} mm por ano o local fica acima dos 3.000 mm que Lieth excluiu da correlação: o modelo devolve um número perto da sua assíntota e deixa de distinguir climas.',
+  'Las dos ramas del modelo dan casi lo mismo, así que no dice si limita el frío o el agua.':
+    'Os dois ramos do modelo dão quase o mesmo, então ele não diz se o que limita é o frio ou a água.',
+  'Es NPP total —aérea y subterránea, leñosa y herbácea—, no forraje. Donde están medidas las dos cosas, la capa herbácea de un bosque es del 0,4 % al 10 % de este número.':
+    'É NPP total —aérea e subterrânea, lenhosa e herbácea—, não forragem. Onde as duas coisas estão medidas, a camada herbácea de uma mata é de 0,4 % a 10 % deste número.',
+  'y lo que limita es la temperatura, no el agua': 'e o que limita é a temperatura, não a água',
+  'y lo que limita es el agua': 'e o que limita é a água',
+  'sin que el modelo distinga si limita el frío o el agua':
+    'sem que o modelo distinga se o que limita é o frio ou a água',
+  'La cifra de {kg} kg MS/ha/año de forraje pide {veces} veces toda la materia seca que ese clima produce según el Miami Model ({npp} kg MS/ha/año de NPP total, {porQue}). Está mal por un margen que ningún sesgo del modelo explica.':
+    'O número de {kg} kg MS/ha/ano de forragem pede {veces} vezes toda a matéria seca que esse clima produz segundo o Miami Model ({npp} kg MS/ha/ano de NPP total, {porQue}). Está errado por uma margem que nenhum viés do modelo explica.',
+  'La cifra de {kg} kg MS/ha/año supera la NPP total del Miami Model para ese clima ({npp} kg MS/ha/año, {porQue}). Puede ser real —el modelo lee bajo en pastizal, hasta la mitad— pero no se puede sostener sin una medición del lugar.':
+    'O número de {kg} kg MS/ha/ano supera a NPP total do Miami Model para esse clima ({npp} kg MS/ha/ano, {porQue}). Pode ser real —o modelo lê baixo em campo nativo, até a metade— mas não se sustenta sem uma medição do lugar.',
+  'El Miami Model da {npp} kg MS/ha/año de NPP total para ese clima, {porQue}. La cifra de forraje es el {pct} % de eso, que es un orden de magnitud posible; el contraste no la confirma, sólo no la descarta.':
+    'O Miami Model dá {npp} kg MS/ha/ano de NPP total para esse clima, {porQue}. O número de forragem é {pct} % disso, que é uma ordem de grandeza possível; o contraste não o confirma, só não o descarta.',
+  'hasta 11 veces alto en el altiplano de Puno': 'até 11 vezes alto no altiplano de Puno',
+  '2,3 veces bajo en Dakota del Norte': '2,3 vezes baixo em Dakota do Norte',
+  'Sale de una escalera de cinco escalones por lluvia anual que no tiene fuente, y las mediciones la contradicen en las dos direcciones: {arriba} y {abajo}. Cargá la cobertura del predio y la cifra pasa a salir de cortes de pasto publicados de sitios con la misma clase de cobertura.':
+    'Sai de uma escada de cinco degraus por chuva anual que não tem fonte, e as medições a contradizem nas duas direções: {arriba} e {abajo}. Carregue a cobertura da propriedade e o número passa a sair de cortes de pasto publicados de locais com a mesma classe de cobertura.',
+  '{n} sitio medido con la misma clase de cobertura (ESA WorldCover)':
+    '{n} local medido com a mesma classe de cobertura (ESA WorldCover)',
+  '{n} sitios medidos con la misma clase de cobertura (ESA WorldCover)':
+    '{n} locais medidos com a mesma classe de cobertura (ESA WorldCover)',
+  'La banda medida de esta cobertura va de {minimo} a {maximo} kg MS/ha·año sobre el {pct} % del predio. La carga se calcula con el extremo BAJO: adentro de la banda falta resolver un factor que la clase de cobertura no ve, y en una carga animal equivocarse para arriba es sobrecargar el campo.':
+    'A faixa medida desta cobertura vai de {minimo} a {maximo} kg MS/ha·ano sobre {pct} % da propriedade. A carga se calcula com o extremo BAIXO: dentro da faixa falta resolver um fator que a classe de cobertura não vê, e numa carga animal errar para cima é sobrecarregar o campo.',
+
+  // ─── El pastoreo: la carga, el descanso y las parcelas ─────────────────────
+  'Sobrepastoreo: la demanda supera la oferta ({balance} %). Bajá la carga, suplementá o sumá superficie. Ajustar la carga rinde más que rotar: eso es lo que midieron los estudios de larga duración.':
+    'Sobrepastejo: a demanda supera a oferta ({balance} %). Baixe a carga, suplemente ou some superfície. Ajustar a carga rende mais que rotacionar: foi o que mediram os estudos de longa duração.',
+  'Carga ajustada ({balance} %): poco margen para años secos. El uso conservador del forraje resigna del 10 al 25 % de la ganancia en años normales y devuelve del 30 al 60 % más en una sequía severa.':
+    'Carga justa ({balance} %): pouca margem para anos secos. O uso conservador da forragem abre mão de 10 a 25 % do ganho em anos normais e devolve de 30 a 60 % a mais numa seca severa.',
+  'Con {ocupacion} días en cada parcela el rebrote vuelve a estar al alcance del diente antes de que el rodeo salga: en esta temporada el tope es {tope} días. Sumá parcelas o acortá la ocupación.':
+    'Com {ocupacion} dias em cada piquete a rebrota volta a ficar ao alcance da boca antes que o rebanho saia: nesta temporada o limite é {tope} dias. Some piquetes ou encurte a ocupação.',
+  'Pasando los {dias} días la planta todavía aguanta, pero el rodeo arma querencia: la parcela queda pastoreada desparejo y en las vueltas siguientes repite las mismas sendas.':
+    'Passando dos {dias} dias a planta ainda aguenta, mas o rebanho cria apego ao lugar: o piquete fica pastejado de forma desigual e nas voltas seguintes repete as mesmas trilhas.',
+  'El descanso de {descanso} días cae fuera de la banda de reposición de reservas de la planta ({minimo} a {maximo} días). Puede estar bien —con mucho crecimiento alcanzan 20 y en pleno verano una pastura templada pide más de 40— pero conviene mirarlo.':
+    'O descanso de {descanso} dias fica fora da faixa de reposição de reservas da planta ({minimo} a {maximo} dias). Pode estar certo —com muito crescimento bastam 20 e em pleno verão uma pastagem temperada pede mais de 40— mas convém conferir.',
+  'Las parcelas quedan {veces} veces más largas que anchas y el tope publicado es {tope}: el frente se sobrepastorea y el fondo queda sin comer. Probá otra grilla.':
+    'Os piquetes ficam {veces} vezes mais compridos que largos e o limite publicado é {tope}: a frente é sobrepastejada e o fundo fica sem comer. Tente outra grade.',
+  'Parcelas de menos de 1.000 m²: considerá menos parcelas con más días de ocupación.':
+    'Piquetes de menos de 1.000 m²: considere menos piquetes com mais dias de ocupação.',
+  'El manejo cierra con la oferta estimada. Movelo igual por la altura del pasto y no por el calendario: el descanso en días es una estimación, la altura es una medición.':
+    'O manejo fecha com a oferta estimada. Mesmo assim, mude o rebanho pela altura do pasto e não pelo calendário: o descanso em dias é uma estimativa, a altura é uma medição.',
+  'templada': 'temperada',
+  'tropical': 'tropical',
+  'leguminosa': 'leguminosa',
+  'mixta': 'mista',
+  'pasto ovillo, cebadilla, festuca alta, falaris, raigrás, poa':
+    'capim-dos-pomares, cevadilha, festuca alta, falaris, azevém, poa',
+  'gramón, pasto llorón, sorgo forrajero, panicum, setaria':
+    'grama-bermuda, capim-chorão, sorgo forrageiro, panicum, setária',
+  'alfalfa, trébol rojo, lotus': 'alfafa, trevo-vermelho, lótus',
+  'Ningún mes llega a 25 mm de lluvia, así que el criterio no tiene con qué decidir: la pastura la define el riego o la especie implantada, no el clima.':
+    'Nenhum mês chega a 25 mm de chuva, então o critério não tem com que decidir: a pastagem é definida pela irrigação ou pela espécie implantada, não pelo clima.',
+  '{meses} mes queda entre 20 y 22 °C, que es la franja donde las dos parametrizaciones publicadas de la temperatura de cruce no coinciden. Si tu pastura no se parece a lo que dice acá, mandá vos.':
+    '{meses} mês fica entre 20 e 22 °C, que é a faixa onde as duas parametrizações publicadas da temperatura de cruzamento não coincidem. Se a sua pastagem não se parece com o que diz aqui, quem manda é você.',
+  '{meses} meses quedan entre 20 y 22 °C, que es la franja donde las dos parametrizaciones publicadas de la temperatura de cruce no coinciden. Si tu pastura no se parece a lo que dice acá, mandá vos.':
+    '{meses} meses ficam entre 20 e 22 °C, que é a faixa onde as duas parametrizações publicadas da temperatura de cruzamento não coincidem. Se a sua pastagem não se parece com o que diz aqui, quem manda é você.',
+  'El clima no decide: hay meses de las dos. Un predio así suele tener las dos pasturas y conviene manejarlas con calendarios distintos, no promediarlas.':
+    'O clima não decide: há meses das duas. Uma propriedade assim costuma ter as duas pastagens e convém manejá-las com calendários diferentes, não tirar a média.',
+  'El criterio predice qué gramíneas favorece el clima, no qué hay sembrado. Si la pastura es implantada, la especie la elegiste vos y manda sobre esto.':
+    'O critério prevê que gramíneas o clima favorece, não o que está semeado. Se a pastagem é implantada, a espécie foi você quem escolheu e ela manda sobre isto.',
+  'Gramíneas templadas de porte alto': 'Gramíneas temperadas de porte alto',
+  'Leguminosas de porte alto': 'Leguminosas de porte alto',
+  'Raigrases': 'Azevéns',
+  'Gramíneas y leguminosas templadas de porte bajo':
+    'Gramíneas e leguminosas temperadas de porte baixo',
+  'Gramíneas tropicales': 'Gramíneas tropicais',
+  'Más de {dias} días en la misma parcela: la planta todavía no corre riesgo, pero el rodeo arma querencia y la parcela queda pastoreada desparejo, con sendas que vuelve a usar en las vueltas siguientes.':
+    'Mais de {dias} dias no mesmo piquete: a planta ainda não corre risco, mas o rebanho cria apego ao lugar e o piquete fica pastejado de forma desigual, com trilhas que volta a usar nas voltas seguintes.',
+  'Con esta grilla las parcelas quedan {veces} veces más largas que anchas, y el tope publicado es 4: el frente se sobrepastorea y el fondo queda sin comer.':
+    'Com esta grade os piquetes ficam {veces} vezes mais compridos que largos, e o limite publicado é 4: a frente é sobrepastejada e o fundo fica sem comer.',
+  'Parcelas de menos de 1.000 m²: conviene menos parcelas con más días, o un rodeo más chico.':
+    'Piquetes de menos de 1.000 m²: convém menos piquetes com mais dias, ou um rebanho menor.',
+  'Con los alambres que ya están y el relieve, sin comprar nada: la fuente dice que incluso este paso mejora mucho la pastura y el animal.':
+    'Com as cercas que já existem e o relevo, sem comprar nada: a fonte diz que mesmo este passo melhora muito a pastagem e o animal.',
+  'El escalón que la literatura señala como el que paga en cría: de 8 a 12 parcelas.':
+    'O degrau que a literatura aponta como o que compensa na cria: de 8 a 12 piquetes.',
+  'La etapa intensiva, donde el descanso lo deciden la ocupación y las parcelas y no los alambres viejos.':
+    'A etapa intensiva, em que o descanso é decidido pela ocupação e pelos piquetes e não pelas cercas antigas.',
+
+  // ─── La capacidad de carga: el terreno, el agua y los módulos ──────────────
+  'Sin relieve cargado no se puede repartir el predio en bandas de pendiente, así que la capacidad se toma sin ajuste por terreno. En un campo quebrado eso la sobreestima.':
+    'Sem relevo carregado não dá para repartir a propriedade em faixas de declividade, então a capacidade é tomada sem ajuste por terreno. Num campo acidentado isso a superestima.',
+  'El relieve se midió con un paso de {paso} m, que alisa las pendientes cortas: las bandas empinadas salen más chicas de lo que son en el campo.':
+    'O relevo foi medido com um passo de {paso} m, que alisa as declividades curtas: as faixas íngremes saem menores do que são no campo.',
+  'Sin la distancia del predio a las aguadas no se aplica el ajuste por agua, que en campo extensivo suele ser el que manda.':
+    'Sem a distância da propriedade até as aguadas não se aplica o ajuste por água, que em campo extensivo costuma ser o que manda.',
+  'Con una sola aguada esta reducción es la más conservadora de las dos tablas: medido con GPS, el ganado con poca agua camina bastante más de la milla. Tomalo como piso, no como medición.':
+    'Com uma única aguada esta redução é a mais conservadora das duas tabelas: medido com GPS, o gado com pouca água caminha bem mais que a milha. Tome-a como piso, não como medição.',
+  'Para ovinos y caprinos no corren las tablas de bovinos: el límite es 45 % de pendiente y la distancia al agua no reduce, porque no beben todos los días.':
+    'Para ovinos e caprinos não valem as tabelas de bovinos: o limite é 45 % de declividade e a distância até a água não reduz, porque não bebem todos os dias.',
+  'El caudal declarado no alcanza para abrevar ni una cabeza en la ventana de dos horas: revisá el número o poné reserva en el bebedero.':
+    'A vazão declarada não basta para dar água a uma única cabeça na janela de duas horas: confira o número ou ponha reserva no bebedouro.',
+  'Con los datos cargados ninguna restricción obliga a subdividir: un solo módulo cumple. Eso no significa que convenga un solo potrero —la rotación es otra cosa— sino que el agua y las distancias dan.':
+    'Com os dados carregados nenhuma restrição obriga a subdividir: um único módulo cumpre. Isso não quer dizer que convenha um único piquete —a rotação é outra coisa— e sim que a água e as distâncias dão.',
+  'Con la aguada en una esquina el animal camina el doble que con la aguada en el centro, y el tope de superficie por módulo baja a la cuarta parte. Moverla al centro es la decisión más barata de todo este cálculo.':
+    'Com a aguada num canto o animal caminha o dobro do que com a aguada no centro, e o limite de superfície por módulo cai à quarta parte. Movê-la para o centro é a decisão mais barata de todo este cálculo.',
+  'Lo que obliga a subdividir es el caudal y no la superficie: antes de alambrar conviene ver si se puede agrandar la reserva del bebedero, que es mucho más barato que un módulo nuevo.':
+    'O que obriga a subdividir é a vazão e não a superfície: antes de cercar convém ver se dá para aumentar a reserva do bebedouro, que é muito mais barato que um módulo novo.',
+
+  // ─── El muro, el vaso y el vertedero: lo que dice el manual ────────────────
+  'Falta la carga sobre el vertedero. La revancha se mide desde el pelo de agua CON la crecida de diseño pasando, no desde el nivel normal, así que la cota de corona que sale de acá es un mínimo: en el ejemplo de AH-590 la carga sobre el vertedero (1,3 pies) es mayor que la propia revancha (1 pie). El número lo calcula la pestaña Cuenca.':
+    'Falta a carga sobre o vertedouro. A borda livre se mede a partir do nível de água COM a cheia de projeto passando, não do nível normal, então a cota da crista que sai daqui é um mínimo: no exemplo do AH-590 a carga sobre o vertedouro (1,3 pés) é maior que a própria borda livre (1 pé). O número é calculado na aba Bacia.',
+  'El terreno del eje ya está por encima del nivel de agua: la obra es excavación, no muro. Todo el movimiento de suelo se convierte en capacidad.':
+    'O terreno do eixo já está acima do nível de água: a obra é escavação, não barramento. Todo o movimento de terra vira capacidade.',
+  'Sacando el material de adentro del vaso, del lado más alto, el fondo baja {baja} cm en promedio y el embalse gana {gana} m³.':
+    'Tirando o material de dentro do vaso, do lado mais alto, o fundo baixa {baja} cm em média e o reservatório ganha {gana} m³.',
+  'Para juntar el material habría que bajar el fondo {prof} m en promedio, que es demasiado para un préstamo interno: hay que traer material de un préstamo cercano o achicar el muro.':
+    'Para juntar o material seria preciso baixar o fundo {prof} m em média, o que é demais para um empréstimo interno: é preciso trazer material de um empréstimo próximo ou reduzir o barramento.',
+  'Sin altura de muro se devuelve el mínimo de la primera fila, que es el piso absoluto del manual.':
+    'Sem a altura do barramento se devolve o mínimo da primeira linha, que é o piso absoluto do manual.',
+  'Para un muro de {alto} m ({pies} pies) la tabla de AH-590 pide como mínimo {minimoPies} pies de corona, o sea {minimo} m.':
+    'Para um barramento de {alto} m ({pies} pés) a tabela do AH-590 pede no mínimo {minimoPies} pés de crista, ou seja, {minimo} m.',
+  'Un muro de {alto} m pasa los {tope} m (34 pies) que cubre la tabla de AH-590: a esa altura el manual deja de dar mínimos y pide proyecto de ingeniero. Se usa el último valor tabulado, que es un piso y no una recomendación.':
+    'Um barramento de {alto} m passa dos {tope} m (34 pés) que a tabela do AH-590 cobre: a essa altura o manual deixa de dar mínimos e pede projeto de engenheiro. Usa-se o último valor tabelado, que é um piso e não uma recomendação.',
+  'Corona transitable por vehículo: el mínimo pasa a {minimo} m (16 pies), que es la huella más las dos banquinas que evitan que el borde se desmorone.':
+    'Crista transitável por veículo: o mínimo passa a {minimo} m (16 pés), que é a faixa de rodagem mais os dois acostamentos que evitam que a borda desmorone.',
+  'Entre 10 y 11 pies la tabla del manual no dice nada —salta de «under 10» a «11 to 14»—, así que acá se aplica la fila de arriba, que es la conservadora.':
+    'Entre 10 e 11 pés a tabela do manual não diz nada —salta de «under 10» para «11 to 14»—, então aqui se aplica a linha de cima, que é a conservadora.',
+  'Mezcla areno-arcillosa: primera fila del cuadro 16 ({material}). Mínimos {interno}:1 aguas arriba y {externo}:1 aguas abajo.':
+    'Mistura areno-argilosa: primeira linha do quadro 16 ({material}). Mínimos {interno}:1 a montante e {externo}:1 a jusante.',
+  'Arcilla no expansiva: segunda fila del cuadro 16 ({material}). El manual pide {externo}:1 también aguas abajo, más tendido que en la fila de las arenas con finos.':
+    'Argila não expansiva: segunda linha do quadro 16 ({material}). O manual pede {externo}:1 também a jusante, mais suave que na linha das areias com finos.',
+  'Arcilla expansiva: el cuadro 16 no tiene fila para arcillas de alta plasticidad, y el texto de fundaciones manda consultar a un ingeniero. Se devuelven los taludes de la fila más tendida como piso, no como recomendación: este material se agrieta al secarse y además pide proteger la superficie de la desecación.':
+    'Argila expansiva: o quadro 16 não tem linha para argilas de alta plasticidade, e o texto de fundações manda consultar um engenheiro. São devolvidos os taludes da linha mais suave como piso, não como recomendação: este material racha ao secar e além disso pede proteger a superfície da dessecação.',
+  'Arena sin finos: el cuadro 16 sólo cubre arenas y gravas CON arcilla o limo. Para arena limpia el manual no da taludes: dice que la fundación y el cuerpo piden diseño de ingeniero y medidas contra la filtración y el sifonamiento. Se devuelve la fila más tendida como piso, y hace falta núcleo o pantalla impermeable.':
+    'Areia sem finos: o quadro 16 só cobre areias e cascalhos COM argila ou silte. Para areia limpa o manual não dá taludes: diz que a fundação e o corpo pedem projeto de engenheiro e medidas contra a percolação e a erosão interna. Devolve-se a linha mais suave como piso, e é preciso um núcleo ou uma cortina impermeável.',
+  'Sin clase de suelo no se puede elegir fila del cuadro 16: se devuelve la más tendida de las dos, que es la conservadora.':
+    'Sem classe de solo não dá para escolher a linha do quadro 16: devolve-se a mais suave das duas, que é a conservadora.',
+  'Sin el largo del vaso se usa la primera fila (1 pie), que es el piso absoluto del manual. Con el espejo dibujado el número se afina solo.':
+    'Sem o comprimento do vaso se usa a primeira linha (1 pé), que é o piso absoluto do manual. Com o espelho desenhado o número se ajusta sozinho.',
+  'El vaso mide {largo} m de punta a punta, más de la media milla ({tope} m) que cubre la tabla: ahí AH-590 pide que la revancha la determine un ingeniero, porque la ola ya no la acota una tabla. Se devuelven los 2 pies de la última fila como piso.':
+    'O vaso mede {largo} m de ponta a ponta, mais que a meia milha ({tope} m) que a tabela cobre: ali o AH-590 pede que a borda livre seja determinada por um engenheiro, porque a onda já não é limitada por uma tabela. São devolvidos os 2 pés da última linha como piso.',
+  'El vaso mide {largo} m de punta a punta ({largoPies} pies), así que la revancha mínima son {minimoPies} pies, o sea {minimo} m. La fija el largo del vaso y no la altura del muro, porque lo que la revancha frena es la ola y la ola la arma el viento sobre el agua libre.':
+    'O vaso mede {largo} m de ponta a ponta ({largoPies} pés), então a borda livre mínima são {minimoPies} pés, ou seja, {minimo} m. Quem a fixa é o comprimento do vaso e não a altura do barramento, porque o que a borda livre freia é a onda, e a onda é feita pelo vento sobre a água livre.',
+  'Terraplén compactado en capas delgadas con control de humedad: el sobrealto por asentamiento es del {pct} % de la altura de proyecto.':
+    'Aterro compactado em camadas finas com controle de umidade: a sobrealtura por recalque é de {pct} % da altura de projeto.',
+  'Sin compactación en capas con rodillo el sobrealto es del {pct} %, que es lo que AH-590 asume para casi toda represa de predio: los muros de menos de {alto} m (20 pies) por lo general no son rolled fill.':
+    'Sem compactação em camadas com rolo a sobrealtura é de {pct} %, que é o que o AH-590 assume para quase toda barragem de propriedade: os barramentos de menos de {alto} m (20 pés) em geral não são rolled fill.',
+  'Sin compactación en capas con rodillo el sobrealto es del {pct} %. Para un muro de esta altura vale la pena compactar en capas y bajar el sobrealto al 5 %.':
+    'Sem compactação em camadas com rolo a sobrealtura é de {pct} %. Para um barramento desta altura vale a pena compactar em camadas e baixar a sobrealtura para 5 %.',
+  'Falta la carga sobre el vertedero. La revancha de AH-590 se mide desde el pelo de agua CON la crecida de diseño pasando, no desde el nivel normal: sin ese número la cota de corona sale corta. En el ejemplo del manual la carga sobre el vertedero (1,3 pies) es mayor que la propia revancha (1 pie). acequia ya la calcula en la pestaña Cuenca.':
+    'Falta a carga sobre o vertedouro. A borda livre do AH-590 se mede a partir do nível de água COM a cheia de projeto passando, não do nível normal: sem esse número a cota da crista sai curta. No exemplo do manual a carga sobre o vertedouro (1,3 pés) é maior que a própria borda livre (1 pé). acequia já a calcula na aba Bacia.',
+  'La revancha puesta a mano ({revancha} m) es menor que el mínimo de AH-590 para un vaso de este largo ({minimo} m).':
+    'A borda livre posta à mão ({revancha} m) é menor que o mínimo do AH-590 para um vaso deste comprimento ({minimo} m).',
+  'Sin la cota del terreno en el punto más bajo del eje no se puede calcular el sobrealto por asentamiento, que se aplica a la ALTURA del muro y no a la cota. Se informa la corona asentada, que es la que hay que tener al final.':
+    'Sem a cota do terreno no ponto mais baixo do eixo não dá para calcular a sobrealtura por recalque, que se aplica à ALTURA do barramento e não à cota. Informa-se a crista já assentada, que é a que se deve ter no final.',
+  'Sobre la cresta del vertedero hay que subir {suma} m antes del asentamiento: {carga} m de carga de la crecida de diseño más {revancha} m de revancha. Con el {pct} % de sobrealto por asentamiento sobre una altura de proyecto de {alto} m, el muro se construye a {construida} m y queda en {asentada} m.':
+    'Sobre a soleira do vertedouro é preciso subir {suma} m antes do recalque: {carga} m de carga da cheia de projeto mais {revancha} m de borda livre. Com {pct} % de sobrealtura por recalque sobre uma altura de projeto de {alto} m, o barramento se constrói a {construida} m e fica em {asentada} m.',
+  'Sobre la cresta del vertedero hay que subir {suma} m antes del asentamiento: {carga} m de carga de la crecida de diseño más {revancha} m de revancha.':
+    'Sobre a soleira do vertedouro é preciso subir {suma} m antes do recalque: {carga} m de carga da cheia de projeto mais {revancha} m de borda livre.',
+  'El ancho de fondo pedido ({fondo} m) es menor que los {minimo} m (8 pies) que exige AH-590, que es ancho de hoja de topadora: más angosto que eso no se puede compactar el fondo, y una zanja sin compactar es un camino para el agua. Se usa el mínimo.':
+    'A largura de fundo pedida ({fondo} m) é menor que os {minimo} m (8 pés) que o AH-590 exige, que é a largura da lâmina de um trator de esteira: mais estreito que isso não dá para compactar o fundo, e uma trincheira sem compactar é um caminho para a água. Usa-se o mínimo.',
+  'Taludes de {talud}:1 son más parados que el 1,5:1 máximo de AH-590. Se usa 1,5:1.':
+    'Taludes de {talud}:1 são mais íngremes que o 1,5:1 máximo do AH-590. Usa-se 1,5:1.',
+  'Zanja trapecial de {fondo} m de fondo, {prof} m de profundidad y taludes {talud}:1, así que arriba abre {boca} m. Se rellena con arcilla compactada en {capas} capas de {espesor} cm como máximo, que es lo que una pasada de compactador densifica de verdad. La profundidad no la decide una tabla: la zanja tiene que entrar bien dentro del estrato impermeable, y eso se ve en la calicata.':
+    'Trincheira trapezoidal de {fondo} m de fundo, {prof} m de profundidade e taludes {talud}:1, então em cima abre {boca} m. É preenchida com argila compactada em {capas} camadas de {espesor} cm no máximo, que é o que uma passada de compactador adensa de verdade. A profundidade não é decidida por uma tabela: a trincheira tem de entrar bem dentro do estrato impermeável, e isso se vê na trincheira de observação.',
+  'Sin profundidad de zanja no hay cómputo. Si el estrato impermeable está en la superficie, AH-590 dice que basta con retirar el suelo vegetal y escarificar para que el terraplén agarre.':
+    'Sem profundidade de trincheira não há cálculo. Se o estrato impermeável está na superfície, o AH-590 diz que basta retirar o solo vegetal e escarificar para que o aterro pegue.',
+  'La figura 12 no llega al hiperárido: su banda más seca es «Arid». Se toma esa y el extremo profundo, y aun así el número queda del lado corto.':
+    'A figura 12 não chega ao hiperárido: a sua faixa mais seca é «Arid». Toma-se essa e o extremo profundo, e mesmo assim o número fica do lado curto.',
+  'Clima hiperárido: la tabla de AH-590 no cubre esta banda. La profundidad informada es la de la banda más seca que sí cubre, o sea un piso.':
+    'Clima hiperárido: a tabela do AH-590 não cobre esta faixa. A profundidade informada é a da faixa mais seca que ela cobre, ou seja, um piso.',
+  'Banda «{banda}» de la figura 12.': 'Faixa «{banda}» da figura 12.',
+  'La figura 12 separa «Humid» de «Wet» y acequia no: su clase Húmedo es todo P/ETP ≥ 1. Se usa «Humid», que es la más profunda de las dos.':
+    'A figura 12 separa «Humid» de «Wet» e acequia não: a sua classe Úmido é todo P/ETP ≥ 1. Usa-se «Humid», que é a mais profunda das duas.',
+  'Sin clase de clima no se puede elegir banda: se usa «Dry subhumid», que está en el medio de la tabla. Cargá la pestaña Clima y el número se afina.':
+    'Sem classe de clima não dá para escolher a faixa: usa-se «Dry subhumid», que está no meio da tabela. Carregue a aba Clima e o número se ajusta.',
+  'Falta la clase de aridez del predio: la profundidad informada es la de la banda intermedia, no la del lugar.':
+    'Falta a classe de aridez da propriedade: a profundidade informada é a da faixa intermediária, não a do lugar.',
+  'La infiltración del vaso ({infiltracion} mm/mes) pasa las 3 pulgadas por mes ({normal} mm/mes) que AH-590 considera normales: la figura 12 deja de valer y el vaso tiene que ser más hondo que esto, o impermeabilizarse. El manual no dice cuánto más, así que acequia tampoco: el camino es bajar la infiltración, no inventar una profundidad.':
+    'A infiltração do vaso ({infiltracion} mm/mês) passa das 3 polegadas por mês ({normal} mm/mês) que o AH-590 considera normais: a figura 12 deixa de valer e o vaso tem de ser mais fundo que isto, ou ser impermeabilizado. O manual não diz quanto mais, então acequia também não: o caminho é baixar a infiltração, não inventar uma profundidade.',
+  'Para un clima así AH-590 recomienda entre {minPies} y {maxPies} pies de agua permanente ({min} a {max} m); acequia informa el extremo profundo. No es la profundidad del vaso: es la lámina que tiene que seguir habiendo cuando la represa está en su mínimo, para que la evaporación y la infiltración no se la lleven. La correspondencia entre la banda del manual y la clase de aridez que calcula acequia es de acequia: los nombres coinciden, las definiciones no.':
+    'Para um clima assim o AH-590 recomenda entre {minPies} e {maxPies} pés de água permanente ({min} a {max} m); acequia informa o extremo profundo. Não é a profundidade do vaso: é a lâmina que tem de continuar havendo quando a barragem está no seu mínimo, para que a evaporação e a infiltração não a levem. A correspondência entre a faixa do manual e a classe de aridez que acequia calcula é de acequia: os nomes coincidem, as definições não.',
+  'Espejo somero: factor {factor} constante sobre la ETP de referencia, porque {razones}.':
+    'Espelho raso: fator {factor} constante sobre a ETP de referência, porque {razones}.',
+  'Es la primera fila de agua libre del cuadro 12 de FAO-56, que cubre «< 2 m depth or in subhumid climates or tropics». Un vaso de pocos metros no guarda calor de una estación a la otra, así que el factor no tiene por qué cambiar con el mes.':
+    'É a primeira linha de água livre do quadro 12 da FAO-56, que cobre «< 2 m depth or in subhumid climates or tropics». Um vaso de poucos metros não guarda calor de uma estação para a outra, então o fator não tem por que mudar com o mês.',
+  'La mitad que se calienta sale de la serie de temperatura media del predio, mes contra mes.':
+    'A metade que se aquece sai da série de temperatura média da propriedade, mês contra mês.',
+  'Sin serie de temperatura, la mitad que se calienta se toma del hemisferio sur.':
+    'Sem série de temperatura, a metade que se aquece é tomada do hemisfério sul.',
+  'Sin serie de temperatura, la mitad que se calienta se toma del hemisferio norte.':
+    'Sem série de temperatura, a metade que se aquece é tomada do hemisfério norte.',
+  'Falta la temperatura mes a mes: la mitad del año que se calienta se dedujo del hemisferio. Cargá la pestaña Clima y sale del dato.':
+    'Falta a temperatura mês a mês: a metade do ano que se aquece foi deduzida do hemisfério. Carregue a aba Clima e ela sai do dado.',
+  'Sin latitud ni temperatura no se puede saber qué mitad del año se calienta, y la fila de agua profunda de FAO-56 depende de eso. Se usa la fila somera (1,05), que en la mitad cálida es la más desfavorable.':
+    'Sem latitude nem temperatura não dá para saber que metade do ano se aquece, e a linha de água profunda da FAO-56 depende disso. Usa-se a linha rasa (1,05), que na metade quente é a mais desfavorável.',
+  'Vaso de {prof} m sin ubicación: se usa el factor somero {factor}, que es el conservador en la mitad cálida del año.':
+    'Vaso de {prof} m sem localização: usa-se o fator raso {factor}, que é o conservador na metade quente do ano.',
+  'Embalse hondo ({prof} m de profundidad media) en clima templado: FAO-56 no le da un factor constante sino dos. Mientras el agua se calienta evapora {calentando} veces la ETP de referencia, porque la radiación se va en calentar la masa de agua en vez de en evaporar; cuando se enfría devuelve ese calor y evapora {enfriando} veces, más que el pasto. Un promedio anual ({medio}) borra las dos mitades.':
+    'Reservatório fundo ({prof} m de profundidade média) em clima temperado: a FAO-56 não lhe dá um fator constante, e sim dois. Enquanto a água se aquece evapora {calentando} vezes a ETP de referência, porque a radiação se gasta em aquecer a massa de água em vez de evaporar; quando esfria devolve esse calor e evapora {enfriando} vezes, mais que o pasto. Uma média anual ({medio}) apaga as duas metades.',
+  'El vaso tiene {prof} m de profundidad media, entre los 2 m de la fila somera y los 5 m de la fila profunda de FAO-56: la fuente no cubre ese tramo. Se usa la fila somera, que en la mitad cálida del año es la más desfavorable, y es la mitad en la que una represa se queda sin agua. No se interpola entre las dos filas: nadie midió el medio.':
+    'O vaso tem {prof} m de profundidade média, entre os 2 m da linha rasa e os 5 m da linha profunda da FAO-56: a fonte não cobre esse trecho. Usa-se a linha rasa, que na metade quente do ano é a mais desfavorável, e é a metade em que uma barragem fica sem água. Não se interpola entre as duas linhas: ninguém mediu o meio.',
+  'Profundidad media de {prof} m: queda en el hueco entre las dos filas de agua libre de FAO-56. Se aplica el factor somero {factor} y se avisa.':
+    'Profundidade média de {prof} m: fica no vão entre as duas linhas de água livre da FAO-56. Aplica-se o fator raso {factor} e se avisa.',
+  'Por evaporación conviene {candidato}: pierde el {pierde} % de lo embalsado en el año contra el {pierdeOtro} % de {otro}. Es el mismo volumen concentrado en menos espejo: la evaporación se cobra por metro cuadrado.':
+    'Por evaporação convém {candidato}: perde {pierde} % do que represa no ano contra {pierdeOtro} % de {otro}. É o mesmo volume concentrado em menos espelho: a evaporação se cobra por metro quadrado.',
+  'Por movimiento de tierra conviene {candidato}, con {tierra} m³ de tierra por m³ de agua. No es el mismo candidato que gana por evaporación, y ahí la decisión deja de ser técnica: depende de si en este predio lo escaso es el agua o la plata.':
+    'Por movimento de terra convém {candidato}, com {tierra} m³ de terra por m³ de água. Não é o mesmo candidato que ganha por evaporação, e aí a decisão deixa de ser técnica: depende de se nesta propriedade o que falta é água ou dinheiro.',
+  'Sin ETP mensual no hay evaporación que comparar: cargá la pestaña Clima.':
+    'Sem ETP mensal não há evaporação para comparar: carregue a aba Clima.',
+  'arena arcillosa, grava arcillosa, arcilla arenosa, arena limosa, grava limosa':
+    'areia argilosa, cascalho argiloso, argila arenosa, areia siltosa, cascalho siltoso',
+  'arcilla limosa, limo arcilloso': 'argila siltosa, silte argiloso',
+  'Muy húmedo': 'Muito úmido',
+  'Subhúmedo húmedo': 'Subúmido úmido',
+  'Subhúmedo seco': 'Subúmido seco',
+  'la profundidad media del vaso no pasa los 2 m de la fila somera':
+    'a profundidade média do vaso não passa dos 2 m da linha rasa',
+  'el predio está en el trópico': 'a propriedade está no trópico',
+  'el clima es subhúmedo o más húmedo': 'o clima é subúmido ou mais úmido',
+
+  // ─── El rodeo, y el año que se está mirando ────────────────────────────────
+  'Sin la lluvia de los últimos doce meses, el forraje se toma como el del año medio.':
+    'Sem a chuva dos últimos doze meses, a forragem é tomada como a do ano médio.',
+  'La lluvia de los últimos doce meses se apartó {desvio} % de la media: con ese desvío la fuente dice que no se puede estimar la capacidad de carga de forma confiable.':
+    'A chuva dos últimos doze meses se afastou {desvio} % da média: com esse desvio a fonte diz que não se pode estimar a capacidade de suporte de forma confiável.',
+  'Vino un año húmedo: el pasto que se ve hoy es más que el del año medio, así que se baja un 30 % para no cargar sobre una excepción.':
+    'Veio um ano úmido: o pasto que se vê hoje é mais que o do ano médio, então se baixa 30 % para não carregar sobre uma exceção.',
+  'Vino un año seco: lo que se ve hoy subestima al año medio, así que se sube un 30 %.':
+    'Veio um ano seco: o que se vê hoje subestima o ano médio, então se sobe 30 %.',
+  'La lluvia de los últimos doce meses estuvo cerca de la media: el pasto en pie se toma tal cual.':
+    'A chuva dos últimos doze meses esteve perto da média: o pasto em pé é tomado tal qual.',
+  '{cabezas} cabezas ({categoria}) sugeridas por la receptividad del campo (Producción).':
+    '{cabezas} cabeças ({categoria}) sugeridas pela capacidade de suporte do campo (Produção).',
+  '{cabezas} cabezas ({categoria}) cargadas a mano.':
+    '{cabezas} cabeças ({categoria}) carregadas à mão.',
+  '{cabezas} cabezas ({lotes} lotes) sugeridas por la receptividad del campo (Producción).':
+    '{cabezas} cabeças ({lotes} lotes) sugeridas pela capacidade de suporte do campo (Produção).',
+  '{cabezas} cabezas ({lotes} lotes) cargadas a mano.':
+    '{cabezas} cabeças ({lotes} lotes) carregadas à mão.',
+  '{beben} de {cabezas}': '{beben} de {cabezas}',
+
+  // ─── La reserva de agua del predio: lo que consume, lo que guarda y cuánto aguanta ───
+  'Hacienda · {cabezas} cabeza': 'Rebanho · {cabezas} cabeça',
+  'Hacienda · {cabezas} cabezas': 'Rebanho · {cabezas} cabeças',
+  'El agua de la hacienda está saliendo del litraje declarado de cada categoría y no de la tabla por temperatura, porque este proyecto todavía no tiene clima. Entre 4 y 32 °C el consumo de un bovino se multiplica por 2,4: sin clima, el número de verano queda corto.':
+    'A água do rebanho está saindo da litragem declarada de cada categoria e não da tabela por temperatura, porque este projeto ainda não tem clima. Entre 4 e 32 °C o consumo de um bovino se multiplica por 2,4: sem clima, o número de verão fica curto.',
+  'Riego · {cultivo}, {ha} ha': 'Irrigação · {cultivo}, {ha} ha',
+  'Ya está contada en la hacienda, que sale del rodeo cargado en Producción: lotes por categoría y agua por temperatura, en vez de un litraje fijo por cabeza.':
+    'Já está contada no rebanho, que sai do carregado em Produção: lotes por categoria e água por temperatura, em vez de uma litragem fixa por cabeça.',
+  'Ya está contada en el riego, que sale de la ETc del cultivo mes a mes en vez de un promedio anual.':
+    'Já está contada na irrigação, que sai da ETc da cultura mês a mês em vez de uma média anual.',
+  'Un consumo cargado en Captación describe agua que otra pestaña ya calcula mejor, así que no suma dos veces. Abajo está cuál y por qué.':
+    'Um consumo carregado em Captação descreve água que outra aba já calcula melhor, então não soma duas vezes. Abaixo está qual e por quê.',
+  '{descartados} consumos cargados en Captación describen agua que otra pestaña ya calcula mejor, así que no suman dos veces. Abajo está cuál y por qué.':
+    '{descartados} consumos carregados em Captação descrevem água que outra aba já calcula melhor, então não somam duas vezes. Abaixo está quais e por quê.',
+  'El día de más demanda pide {pico} L contra los {medio} L del promedio del año. La racha seca se simula con el pico, porque una racha seca no cae en un mes cualquiera: cae en la seca, que es cuando el riego está al máximo y la hacienda toma más. Los picos se suman como si cayeran juntos, que en verano es casi cierto y es el lado correcto para dimensionar una reserva.':
+    'O dia de maior demanda pede {pico} L contra os {medio} L da média do ano. A estiagem é simulada com o pico, porque uma estiagem não cai em um mês qualquer: cai na seca, que é quando a irrigação está no máximo e o rebanho bebe mais. Os picos se somam como se caíssem juntos, o que no verão é quase certo e é o lado correto para dimensionar uma reserva.',
+  'La traza está dimensionada para {caudal} L/min. Abierta las 24 h mueve {techo} L y el día pico pide {pide}: el cuello no es el agua, es el caño.':
+    'O traçado está dimensionado para {caudal} L/min. Aberto as 24 h move {techo} L e o dia de pico pede {pide}: o gargalo não é a água, é a tubulação.',
+  'Con {caudal} L/min, el caño cubre el día pico en {horas} h de bombeo.':
+    'Com {caudal} L/min, a tubulação cobre o dia de pico em {horas} h de bombeamento.',
+  'Represas · {prof} m de profundidad máxima': 'Barragens · {prof} m de profundidade máxima',
+  'Hay {cuantas} represa marcada en el plano sin dimensionar. Un marcador no tiene volumen ni espejo, así que no entra acá: pasala por Represas y el volumen aparece solo.':
+    'Há {cuantas} barragem marcada na planta sem dimensionar. Um marcador não tem volume nem espelho, então não entra aqui: passe-a por Barragens e o volume aparece sozinho.',
+  'Hay {cuantas} represas marcadas en el plano sin dimensionar. Un marcador no tiene volumen ni espejo, así que no entran acá: pasalas por Represas y el volumen aparece solo.':
+    'Há {cuantas} barragens marcadas na planta sem dimensionar. Um marcador não tem volume nem espelho, então não entram aqui: passe-as por Barragens e o volume aparece sozinho.',
+  'No hay ninguna fuente cargada, así que no hay nada que comparar. La represa que se diseñó en la pestaña Represas no entra sola: se carga acá con su volumen y su espejo, porque un vaso calculado y un vaso construido no son lo mismo.':
+    'Não há nenhuma fonte carregada, então não há nada para comparar. A barragem que foi projetada na aba Barragens não entra sozinha: ela é carregada aqui com seu volume e seu espelho, porque um vaso calculado e um vaso construído não são a mesma coisa.',
+  'Hay una fuente de caudal ({nombres}) cuyo caudal no se midió en la época seca, así que no entra en la cuenta de autonomía: una vertiente que da {caudal} L/min en primavera puede dar cero en febrero, y febrero es cuando se la necesita. Medila dos veces en la seca —con balde y reloj alcanza— y marcala como medida.':
+    'Há uma fonte de vazão ({nombres}) cuja vazão não foi medida na época seca, então não entra na conta de autonomia: uma nascente que dá {caudal} L/min na primavera pode dar zero em fevereiro, e fevereiro é quando se precisa dela. Meça duas vezes na seca —com balde e relógio basta— e marque-a como medida.',
+  'Hay {cuantas} fuentes de caudal ({nombres}) cuyo caudal no se midió en la época seca, así que no entran en la cuenta de autonomía: una vertiente que da {caudal} L/min en primavera puede dar cero en febrero, y febrero es cuando se la necesita. Medila dos veces en la seca —con balde y reloj alcanza— y marcala como medida.':
+    'Há {cuantas} fontes de vazão ({nombres}) cuja vazão não foi medida na época seca, então não entram na conta de autonomia: uma nascente que dá {caudal} L/min na primavera pode dar zero em fevereiro, e fevereiro é quando se precisa dela. Meça duas vezes na seca —com balde e relógio basta— e marque-a como medida.',
+  '{nombres} guarda agua al aire y no tiene cargada la superficie del espejo, así que la evaporación de esa fuente sale cero y la autonomía sale optimista. El espejo es el dato que más mueve esta cuenta.':
+    '{nombres} guarda água ao ar livre e não tem carregada a superfície do espelho, então a evaporação dessa fonte sai zero e a autonomia sai otimista. O espelho é o dado que mais mexe nesta conta.',
+  '{nombres} guardan agua al aire y no tienen cargada la superficie del espejo, así que la evaporación de esas fuentes sale cero y la autonomía sale optimista. El espejo es el dato que más mueve esta cuenta.':
+    '{nombres} guardam água ao ar livre e não têm carregada a superfície do espelho, então a evaporação dessas fontes sai zero e a autonomia sai otimista. O espelho é o dado que mais mexe nesta conta.',
+  'Hay represas con volumen muerto en cero. AH-590 pide una lámina permanente que no se puede usar —«the water must be deep enough to meet the intended use requirements and to offset probable seepage and evaporation losses»—, y la pestaña Represas calcula cuánta pide este clima. Sin descontarla, la reserva disponible queda sobrestimada en el fondo del vaso.':
+    'Há barragens com volume morto em zero. O AH-590 pede uma lâmina permanente que não se pode usar —«the water must be deep enough to meet the intended use requirements and to offset probable seepage and evaporation losses»—, e a aba Barragens calcula quanta este clima pede. Sem descontá-la, a reserva disponível fica superestimada no fundo do vaso.',
+  'Las pérdidas solas vacían la reserva dentro de la racha, sin que nadie consuma una gota: la evaporación y la infiltración se la llevan. Acá el problema no es el consumo, es la relación entre el espejo y el volumen: el mismo agua en un vaso más hondo y más chico de boca dura más.':
+    'As perdas sozinhas esvaziam a reserva dentro da estiagem, sem que ninguém consuma uma gota: a evaporação e a infiltração a levam. Aqui o problema não é o consumo, é a relação entre o espelho e o volume: a mesma água em um vaso mais fundo e de boca menor dura mais.',
+  'Sin la serie diaria no hay racha seca medida, y el período de diseño no se inventa. Traé los extremos climáticos desde Clima y la autonomía se compara contra la racha de este predio.':
+    'Sem a série diária não há estiagem medida, e o período de projeto não se inventa. Traga os extremos climáticos em Clima e a autonomia é comparada com a estiagem desta propriedade.',
+  'Los cuatro trimestres salen de la pestaña Captación, que es la que tiene las superficies y los consumos. Sin eso, acá sólo está la reserva y no el ingreso de lluvia.':
+    'Os quatro trimestres saem da aba Captação, que é a que tem as superfícies e os consumos. Sem isso, aqui só está a reserva e não a entrada de chuva.',
+  'Se usa la ETP de {mes}, que es el mes de mayor demanda atmosférica ({mm} mm/día de referencia). No se usa el mes de balance más negativo porque en una racha seca no llueve: el término de lluvia no participa y sólo queda cuánto tira la atmósfera.':
+    'Usa-se a ETP de {mes}, que é o mês de maior demanda atmosférica ({mm} mm/dia de referência). Não se usa o mês de balanço mais negativo porque em uma estiagem não chove: o termo de chuva não participa e só resta quanto a atmosfera puxa.',
+  'Año típico': 'Ano típico',
+  'La mediana de la racha seca más larga de cada año de la serie: la mitad de los años trae una peor.':
+    'A mediana da estiagem mais longa de cada ano da série: metade dos anos traz uma pior.',
+  'Año seco': 'Ano seco',
+  'El percentil 90 de las rachas anuales: uno de cada diez años trae una más larga. Es el criterio que la app usa en el resto de los diseños.':
+    'O percentil 90 das estiagens anuais: um de cada dez anos traz uma mais longa. É o critério que o aplicativo usa no resto dos projetos.',
+  'El peor de la serie': 'O pior da série',
+  'La racha más larga que se midió. No tiene período de retorno asignado: es un dato, no un cuantil.':
+    'A estiagem mais longa que foi medida. Não tem período de retorno atribuído: é um dado, não um quantil.',
+  'USDA NRCS, Agriculture Handbook 590 «Ponds — Planning, Design, Construction» (1997): el criterio de la lámina permanente y la figura 12 de profundidad mínima recomendada.':
+    'USDA NRCS, Agriculture Handbook 590 «Ponds — Planning, Design, Construction» (1997): o critério da lâmina permanente e a figura 12 de profundidade mínima recomendada.',
+  'FAO Irrigation and Drainage Paper 56 «Crop evapotranspiration» (1998), cuadro 12: el coeficiente del espejo de agua libre sobre la ETP de referencia.':
+    'FAO Irrigation and Drainage Paper 56 «Crop evapotranspiration» (1998), quadro 12: o coeficiente do espelho de água livre sobre a ETP de referência.',
+  'La racha seca sale de la serie diaria del propio predio (días con menos de 1 mm). No hay norma leída que publique cuántos días de reserva tiene que tener un predio: el período de diseño es el que midió el clima del lugar.':
+    'A estiagem sai da série diária da própria propriedade (dias com menos de 1 mm). Não há norma lida que publique quantos dias de reserva uma propriedade deve ter: o período de projeto é o que o clima do lugar mediu.',
+  'Producción · hacienda': 'Produção · rebanho',
+
+  // ─── Dónde conviene construir: el cauce, el camino, la plataforma y el desagüe ───
+  'Con {personas} personas en {dorm} dormitorio la ocupación pasa de dos por dormitorio, y ahí la regla cambia de base: el caudal se calcula por persona.':
+    'Com {personas} pessoas em {dorm} dormitório a ocupação passa de duas por dormitório, e aí a regra muda de base: a vazão se calcula por pessoa.',
+  'Con {personas} personas en {dorm} dormitorios la ocupación pasa de dos por dormitorio, y ahí la regla cambia de base: el caudal se calcula por persona.':
+    'Com {personas} pessoas em {dorm} dormitórios a ocupação passa de duas por dormitório, e aí a regra muda de base: a vazão se calcula por pessoa.',
+  'El caudal de diseño sale de los dormitorios, no de la gente, y lleva un factor de seguridad implícito de {desde} a {hasta} sobre el consumo medido. Las tasas publicadas se calibraron con ese caudal inflado, así que los dos errores se cancelan en una vivienda. En un salón, una escuela o un conjunto de cabañas no se cancelan, y la fuente atribuye a eso fallas de sistemas grandes.':
+    'A vazão de projeto sai dos dormitórios, não das pessoas, e leva um fator de segurança implícito de {desde} a {hasta} sobre o consumo medido. As taxas publicadas foram calibradas com essa vazão inflada, então os dois erros se cancelam em uma moradia. Em um salão, uma escola ou um conjunto de cabanas não se cancelam, e a fonte atribui a isso falhas de sistemas grandes.',
+  'La tasa del grupo {grupo} va de {alta} a {baja} gpd/ft²: un factor {factor}. La fuente la condiciona a la estructura y la mineralogía de arcilla del suelo, que no se leen de un mapa. Por eso esto es un rango.':
+    'A taxa do grupo {grupo} vai de {alta} a {baja} gpd/ft²: um fator {factor}. A fonte a condiciona à estrutura e à mineralogia de argila do solo, que não se leem em um mapa. Por isso esta é uma faixa.',
+  'La regla manda tomar el horizonte más limitante de los primeros 90 cm, no el de la superficie. Donde haya un horizonte B arcilloso, la textura superficial sobreestima la tasa y el campo sale chico.':
+    'A regra manda tomar o horizonte mais limitante dos primeiros 90 cm, não o da superfície. Onde houver um horizonte B argiloso, a textura superficial superestima a taxa e o campo sai pequeno.',
+  'Es el cauce': 'É o curso de água',
+  'El relieve marca esta celda como fondo de valle con cauce. No es cuestión de retiro: es el lugar por donde pasa el agua.':
+    'O relevo marca esta célula como fundo de vale com curso de água. Não é questão de recuo: é o lugar por onde a água passa.',
+  'Dentro del retiro del curso de agua': 'Dentro do recuo do curso de água',
+  'Hay {hay} m hasta el cauce más cercano y el retiro para {para} es de {pide} m ({pies} pies), por orilla.':
+    'Há {hay} m até o curso de água mais próximo e o recuo para {para} é de {pide} m ({pies} pés), por margem.',
+  'La celda está {baja} m por debajo del promedio de su entorno. La fuente pide evitar vaguadas, depresiones y planicies de inundación y preferir laderas convexas o planos: una concavidad junta el flujo subsuperficial de toda la ladera de arriba, y ahí no se trata un desagüe ni se seca un cimiento.':
+    'A célula está {baja} m abaixo da média do seu entorno. A fonte pede para evitar talvegues, depressões e planícies de inundação e preferir encostas convexas ou planas: uma concavidade junta o fluxo subsuperficial de toda a encosta de cima, e ali não se trata um esgoto nem se seca uma fundação.',
+  '{largo} m desde el acceso sin pasar del {limite} % de pendiente. A {calzada} m de calzada, que es el mínimo de la norma para una mano de circulación, son {m2} m² de camino.':
+    '{largo} m a partir do acesso sem passar de {limite} % de declividade. Com {calzada} m de pista, que é o mínimo da norma para uma mão de circulação, são {m2} m² de caminho.',
+  'El recorrido del camino tiene permitido salir del predio, así que estos metros pueden incluir tierra que no es de quien decide. Eso no es un camino: es una servidumbre de paso que hay que negociar antes de contarla como acceso.':
+    'O percurso do caminho tem permissão para sair da propriedade, então estes metros podem incluir terra que não é de quem decide. Isso não é um caminho: é uma servidão de passagem que é preciso negociar antes de contá-la como acesso.',
+  'La grilla de relieve no trae el polígono del predio, así que el recorrido del camino no se pudo recortar: puede estar pasando por tierra de un vecino sin que se note.':
+    'A grade de relevo não traz o polígono da propriedade, então o percurso do caminho não pôde ser recortado: pode estar passando por terra de um vizinho sem que se note.',
+  'El punto de acceso marcado no cae sobre una celda utilizable del predio: el recorrido arranca {movido} m más adentro, en el nodo más cercano que sí lo es. Conviene volver a marcar la tranquera sobre el perímetro.':
+    'O ponto de acesso marcado não cai sobre uma célula utilizável da propriedade: o percurso começa {movido} m mais para dentro, no nó mais próximo que é utilizável. Convém marcar de novo a porteira sobre o perímetro.',
+  'Ningún recorrido dentro del predio llega hasta acá sin pasar del {limite} % de pendiente. Ni zigzagueando.':
+    'Nenhum percurso dentro da propriedade chega até aqui sem passar de {limite} % de declividade. Nem em zigue-zague.',
+  'Ningún recorrido llega hasta acá —y la búsqueda ni siquiera se limitó al predio— sin pasar del {limite} % de pendiente. Ni zigzagueando.':
+    'Nenhum percurso chega até aqui —e a busca nem sequer se limitou à propriedade— sem passar de {limite} % de declividade. Nem em zigue-zague.',
+  'Muro de contención': 'Muro de contenção',
+  'Con {pend} % de pendiente y {ancho} m de ancho el corte llega a {corte} m, y el talud de 2H:1V que pide la norma no cierra. Hay que sostener la tierra con una obra.':
+    'Com {pend} % de declividade e {ancho} m de largura o corte chega a {corte} m, e o talude de 2H:1V que a norma pede não fecha. É preciso conter a terra com uma obra.',
+  '{m3} m³ de corte y otro tanto de relleno, con un corte máximo de {corte} m. Contando los taludes se toca {toca} m² para un edificio de {edificio} m²: {veces} veces la huella.':
+    '{m3} m³ de corte e outro tanto de aterro, com um corte máximo de {corte} m. Contando os taludes se mexe em {toca} m² para um edifício de {edificio} m²: {veces} vezes a área de implantação.',
+  'El corte pasa de {tope} m, y a esa profundidad la norma de seguridad de obra exige que el talud lo diseñe un profesional matriculado.':
+    'O corte passa de {tope} m, e a essa profundidade a norma de segurança de obra exige que o talude seja projetado por um profissional habilitado.',
+  'El talud de corte se extiende {alcance} m hacia arriba, que es {veces} veces el ancho del propio edificio. Lo que se toca no es la huella: es la huella más los taludes.':
+    'O talude de corte se estende {alcance} m para cima, que é {veces} vezes a largura do próprio edifício. O que se mexe não é a área de implantação: é a área de implantação mais os taludes.',
+  'El relieve de este predio tiene un paso efectivo de {paso} m y el error punto a punto que publica el proveedor equivale a {ruido} % de pendiente, contra el {limite} % que se está probando. Sirve para descartar lo imposible, no para aprobar lo justo.':
+    'O relevo desta propriedade tem um passo efetivo de {paso} m e o erro ponto a ponto que o provedor publica equivale a {ruido} % de declividade, contra os {limite} % que estão sendo testados. Serve para descartar o impossível, não para aprovar o justo.',
+  'El criterio no encontró ningún cauce en este predio, y por eso no hay ningún retiro aplicado. Con la pendiente mediana de acá ({pend} %) harían falta {ha} ha de cuenca para que se abra uno. Si hay una zanja o un arroyo a la vista, hay que marcarlo a mano: el umbral describe dónde el flujo concentra lo suficiente para incidir, no dónde hay agua.':
+    'O critério não encontrou nenhum curso de água nesta propriedade, e por isso não há nenhum recuo aplicado. Com a declividade mediana daqui ({pend} %) seriam necessários {ha} ha de bacia para que um se abra. Se há uma vala ou um córrego à vista, é preciso marcá-lo à mão: o limiar descreve onde o fluxo concentra o suficiente para escavar, não onde há água.',
+  'El retiro se mide desde el eje del valle que ve el relieve, no desde el borde del cauce: en el terreno el punto de partida está medio ancho de cauce más afuera.':
+    'O recuo se mede a partir do eixo do vale que o relevo vê, não a partir da borda do curso de água: no terreno o ponto de partida está meia largura de leito mais para fora.',
+  'Y el cauce está ubicado con la resolución de la fuente, así que el borde de la banda de retiro tiene una incertidumbre de ±{borde} m. Con un modelo global eso es más que el propio retiro mínimo: la banda se dibuja, no se replantea con una cinta.':
+    'E o curso de água está localizado com a resolução da fonte, então a borda da faixa de recuo tem uma incerteza de ±{borde} m. Com um modelo global isso é mais que o próprio recuo mínimo: a faixa se desenha, não se loca com uma trena.',
+
+  // ─── Las zonas dibujadas, medidas contra el terreno ────────────────────────
+  'La suma de las superficies de las zonas da {suma} ha y lo que ocupan de verdad son {ocupan}: {doble} ha están contadas dos veces porque hay zonas que se pisan. Los porcentajes por categoría del resumen de arriba se calculan sobre la suma, así que están divididos por un total que no existe.':
+    'A soma das superfícies das zonas dá {suma} ha e o que ocupam de verdade são {ocupan}: {doble} ha estão contados duas vezes porque há zonas que se sobrepõem. As porcentagens por categoria do resumo de cima se calculam sobre a soma, então estão divididas por um total que não existe.',
+  '{afuera} ha de lo dibujado caen afuera del perímetro de los mojones. Eso puede ser un mojón mal puesto o una zona mal cerrada, pero no es superficie del predio y no debería estar en el balance de usos.':
+    '{afuera} ha do que foi desenhado caem fora do perímetro dos marcos. Isso pode ser um marco mal colocado ou uma zona mal fechada, mas não é superfície da propriedade e não deveria estar no balanço de usos.',
+  'Sin el perímetro del predio (hacen falta tres mojones) no se puede saber qué parte de lo dibujado está adentro. Las superficies de acá son del dibujo, no del predio.':
+    'Sem o perímetro da propriedade (são necessários três marcos) não dá para saber que parte do que foi desenhado está dentro. As superfícies daqui são do desenho, não da propriedade.',
+  'El predio está zonificado casi por completo. Vale recordar que los caminos, los alambrados y los retiros de curso de agua también ocupan superficie: si no tienen zona propia, están contados dentro de otro uso.':
+    'A propriedade está zoneada quase por completo. Vale lembrar que os caminhos, as cercas e os recuos de curso de água também ocupam superfície: se não têm zona própria, estão contados dentro de outro uso.',
+  'La función de caminata se ajustó sobre datos de excursionismo a pie y sin carga. Llevar una carretilla de compost o un balde de agua es más lento, y cuánto más no está publicado: acá no se corrige con un factor inventado. Los tiempos son un piso, no una estimación de la jornada.':
+    'A função de caminhada foi ajustada sobre dados de excursionismo a pé e sem carga. Levar um carrinho de mão com composto ou um balde de água é mais lento, e quanto mais não está publicado: aqui não se corrige com um fator inventado. Os tempos são um piso, não uma estimativa da jornada.',
+  'Calculado fuera de sendero: la fuente multiplica la velocidad por 3/5. Un camino hecho devuelve ese 40 %, y es la cuenta que justifica abrir el camino antes que mover la zona.':
+    'Calculado fora de trilha: a fonte multiplica a velocidade por 3/5. Um caminho feito devolve esses 40 %, e é a conta que justifica abrir o caminho antes de mover a zona.',
+  'El {pct} % de esta zona cae afuera del perímetro de los mojones. Lo que se mide acá es sólo la parte de adentro.':
+    '{pct} % desta zona cai fora do perímetro dos marcos. O que se mede aqui é só a parte de dentro.',
+  'El centro de masa de esta zona cae fuera de la grilla de relieve, así que no se pudo chequear el emplazamiento. Puede pasar con una zona en forma de C, cuyo centro de masa queda en el hueco.':
+    'O centro de massa desta zona cai fora da grade de relevo, então não foi possível verificar a localização. Pode acontecer com uma zona em forma de C, cujo centro de massa fica no vão.',
+  'El retiro que se está aplicando es el de {para} ({m} m) y es por orilla: el corredor mide el doble. Cambiar el propósito cambia el retiro por un factor de hasta 4,7.':
+    'O recuo que está sendo aplicado é o de {para} ({m} m) e é por margem: o corredor mede o dobro. Mudar o propósito muda o recuo por um fator de até 4,7.',
+  'Pérdida de suelo: {tasa} t/ha/año, {veces}× la tolerancia':
+    'Perda de solo: {tasa} t/ha/ano, {veces}× a tolerância',
+  'Con la pendiente mediana de esta zona ({pend} %) y su propia longitud de ladera ({ladera} m), la USLE da {tasa} t/ha/año, contra la tolerancia de referencia de {tolerancia} t/ha/año. La banda va de {desde} a {hasta}: el producto de cinco aproximaciones no da un punto.':
+    'Com a declividade mediana desta zona ({pend} %) e seu próprio comprimento de encosta ({ladera} m), a USLE dá {tasa} t/ha/ano, contra a tolerância de referência de {tolerancia} t/ha/ano. A faixa vai de {desde} a {hasta}: o produto de cinco aproximações não dá um ponto.',
+  'La longitud de ladera de esta zona llega al tope de {tope} m que la USLE admite. Arriba de eso el flujo se concentra en cárcavas, que es otro proceso: el número quedó recortado y es una cota inferior.':
+    'O comprimento de encosta desta zona chega ao limite de {tope} m que a USLE admite. Acima disso o fluxo se concentra em voçorocas, que é outro processo: o número ficou recortado e é uma cota inferior.',
+  'Sin el factor C de la cobertura y sin la textura del suelo no se puede estimar la pérdida de suelo de esta zona. Corré los paneles de Suelo y de Cobertura: el número no se rellena con un promedio.':
+    'Sem o fator C da cobertura e sem a textura do solo não dá para estimar a perda de solo desta zona. Rode os painéis de Solo e de Cobertura: o número não é preenchido com uma média.',
+  'La zona está cruzada a la pendiente: {veces}× más pérdida que tendida':
+    'A zona está atravessada na declividade: {veces}× mais perda do que acompanhando a curva',
+  'Esta zona mide {abajo} m pendiente abajo y {curva} m sobre la curva de nivel. Tendida al revés, el factor topográfico de la USLE baja de {actual} a {girada}: la misma superficie perdería {veces} veces menos suelo. Es la misma hectárea, girada.':
+    'Esta zona mede {abajo} m declive abaixo e {curva} m sobre a curva de nível. Girada, o fator topográfico da USLE baixa de {actual} para {girada}: a mesma superfície perderia {veces} vezes menos solo. É o mesmo hectare, girado.',
+  'La zona 0 es el centro desde el que se mide todo lo demás, y no está definida. Dibujala —o marcá la casa— y acá aparece lo que cuesta llegar a esta zona todos los años.':
+    'A zona 0 é o centro a partir do qual se mede todo o resto, e não está definida. Desenhe-a —ou marque a casa— e aqui aparece o que custa chegar a esta zona todos os anos.',
+  'No hay ninguna cifra publicada que condicione una zona de «{categoria}» al terreno, así que acequia no le pone ninguna. Lo que se muestra es la geometría medida y nada más.':
+    'Não há nenhum número publicado que condicione uma zona de «{categoria}» ao terreno, então acequia não lhe põe nenhum. O que se mostra é a geometria medida e nada mais.',
+  'Sin la grilla densa del relieve no se puede medir ninguna zona: la pendiente, la longitud de ladera y el retiro de curso de agua salen de ahí. Prendé las curvas de nivel.':
+    'Sem a grade densa do relevo não dá para medir nenhuma zona: a declividade, o comprimento de encosta e o recuo de curso de água saem dali. Ligue as curvas de nível.',
+  'El relieve de acá tiene un paso efectivo de {paso} m. Las pendientes por zona y las longitudes de ladera heredan ese paso, y el borde de un retiro arrastra la mitad de la resolución de la fuente: ±{borde} m.':
+    'O relevo daqui tem um passo efetivo de {paso} m. As declividades por zona e os comprimentos de encosta herdam esse passo, e a borda de um recuo arrasta a metade da resolução da fonte: ±{borde} m.',
+  'La fuente dice que los anillos concéntricos son una convención de dibujo: «zones often are shown as concentric circles. This may not always be the case, depending on the site». Lo que define la zona es la frecuencia de visita, y el terreno decide dónde se puede ir seguido.':
+    'A fonte diz que os anéis concêntricos são uma convenção de desenho: «zones often are shown as concentric circles. This may not always be the case, depending on the site». O que define a zona é a frequência de visita, e o terreno decide aonde se pode ir com frequência.',
+  'Imhof, E. (1950), Gelaende und Karte, Rentsch, Zúrich, pp. 217-220 (los datos sobre los que Tobler ajustó la función)':
+    'Imhof, E. (1950), Gelaende und Karte, Rentsch, Zurique, pp. 217-220 (os dados sobre os quais Tobler ajustou a função)',
+
+  // ─── La red de servicios: cuánta agua pide y con qué presión llega ─────────
+  'Una sola vivienda: no hay conjunto. La simultaneidad que corresponde acá es la de los artefactos.':
+    'Uma única moradia: não há conjunto. A simultaneidade que corresponde aqui é a dos aparelhos.',
+  'Con {cuantas} viviendas la fórmula sola da {crudo}, por debajo del piso publicado de {piso}: se usa el piso. Sin él el caño saldría dimensionado para un {menos} % menos de caudal.':
+    'Com {cuantas} moradias a fórmula sozinha dá {crudo}, abaixo do piso publicado de {piso}: usa-se o piso. Sem ele o cano sairia dimensionado para {menos} % menos de vazão.',
+  'La fuente da este coeficiente por aplicable en un edificio cuando las viviendas pasan de {umbral}, y acá son {cuantas}. En una red —un loteo, cabañas— dice que es donde más sirve, así que acequia lo aplica, pero con este tamaño de conjunto estás en el borde de lo que la fuente discute: si la red es corta y las casas se usan a la misma hora, conviene no descontar nada.':
+    'A fonte dá este coeficiente como aplicável em um edifício quando as moradias passam de {umbral}, e aqui são {cuantas}. Em uma rede —um loteamento, cabanas— diz que é onde mais serve, então acequia o aplica, mas com este tamanho de conjunto você está no limite do que a fonte discute: se a rede é curta e as casas são usadas na mesma hora, convém não descontar nada.',
+  '{cuantas} viviendas iguales en la misma red valen {equivalen} viviendas a la hora de dimensionar el caño: el coeficiente es {kv} (el piso publicado, porque la fórmula se le va por abajo). Se aplica ENCIMA de la simultaneidad de los artefactos de cada vivienda, no en su lugar.':
+    '{cuantas} moradias iguais na mesma rede valem {equivalen} moradias na hora de dimensionar o cano: o coeficiente é {kv} (o piso publicado, porque a fórmula fica abaixo dele). Aplica-se POR CIMA da simultaneidade dos aparelhos de cada moradia, não no lugar dela.',
+  '{cuantas} viviendas iguales en la misma red valen {equivalen} viviendas a la hora de dimensionar el caño: el coeficiente es {kv}. Se aplica ENCIMA de la simultaneidad de los artefactos de cada vivienda, no en su lugar.':
+    '{cuantas} moradias iguais na mesma rede valem {equivalen} moradias na hora de dimensionar o cano: o coeficiente é {kv}. Aplica-se POR CIMA da simultaneidade dos aparelhos de cada moradia, não no lugar dela.',
+  'Con {cuantos} artefactos intermitentes en el mismo tramo, el coeficiente de simultaneidad de la norma daría menos de {piso} y acá se usa ese piso, que es de acequia y no está publicado. Es una instalación grande para este método: a esa escala corresponde Hunter, que es el que manda el caudal de diseño igual.':
+    'Com {cuantos} aparelhos intermitentes no mesmo trecho, o coeficiente de simultaneidade da norma daria menos de {piso} e aqui se usa esse piso, que é de acequia e não está publicado. É uma instalação grande para este método: nessa escala corresponde Hunter, que é o que manda na vazão de projeto de qualquer forma.',
+  'Agregá artefactos para que la app calcule el caudal.':
+    'Adicione aparelhos para que o app calcule a vazão.',
+  'De los {total} artefactos, {cuantos} son de uso intermitente (se les aplica simultaneidad) y el resto es consumo continuo, que se suma entero.':
+    'Dos {total} aparelhos, {cuantos} são de uso intermitente (a eles se aplica a simultaneidade) e o resto é consumo contínuo, que se soma inteiro.',
+  'Todo el consumo es continuo (riego, llenado): no hay simultaneidad que descontar, se suma completo.':
+    'Todo o consumo é contínuo (irrigação, enchimento): não há simultaneidade a descontar, soma-se completo.',
+  'Con {cuantos} artefactos la chance de que se abran todos juntos es baja: el caño se dimensiona por el caudal probable, no por la suma.':
+    'Com {cuantos} aparelhos a chance de que todos sejam abertos juntos é baixa: o cano se dimensiona pela vazão provável, não pela soma.',
+  'Hay más de un tipo de vivienda. La fuente aplica el coeficiente a un conjunto de viviendas IGUALES y no dice cómo combinar tipos distintos, así que acequia suma los aportes de cada grupo, que es el lado conservador: dos grupos de 8 y 2 piden más caño que un solo grupo de 10.':
+    'Há mais de um tipo de moradia. A fonte aplica o coeficiente a um conjunto de moradias IGUAIS e não diz como combinar tipos diferentes, então acequia soma as contribuições de cada grupo, que é o lado conservador: dois grupos de 8 e 2 pedem mais cano que um só grupo de 10.',
+  'Cargá los artefactos de una vivienda y cuántas iguales alimenta la red.':
+    'Carregue os aparelhos de uma moradia e quantas iguais a rede alimenta.',
+  'Con una sola vivienda no hay nada que descontar entre casas: el caudal es el de sus artefactos.':
+    'Com uma única moradia não há nada a descontar entre casas: a vazão é a dos seus aparelhos.',
+  '{cuantas} viviendas en la red piden {piden} L/s, un {ahorro} % menos que dimensionar {cuantas} veces una vivienda ({sin} L/s). No es un ahorro inventado: es que las casas no tienen el pico a la misma hora, el mismo argumento que ya se usa adentro de cada una.':
+    '{cuantas} moradias na rede pedem {piden} L/s, {ahorro} % menos que dimensionar {cuantas} vezes uma moradia ({sin} L/s). Não é uma economia inventada: é que as casas não têm o pico na mesma hora, o mesmo argumento que já se usa dentro de cada uma.',
+
+  // ─── El mapa de erosión: qué hizo la cobertura ─────────────────────────────
+  'Sin cobertura cargada: el mapa usa sólo relieve y flujo. Cargá Cobertura para que entre el factor C de la USLE.':
+    'Sem cobertura carregada: o mapa usa só relevo e fluxo. Carregue Cobertura para que entre o fator C da USLE.',
+  'Factor C {c}: cobertura densa. El suelo está protegido, así que hace falta bastante más pendiente para llegar a riesgo alto.':
+    'Fator C {c}: cobertura densa. O solo está protegido, então é preciso bem mais declividade para chegar a risco alto.',
+  'Factor C {c}: cobertura mejor que un pastizal medio. Los umbrales de riesgo suben un poco.':
+    'Fator C {c}: cobertura melhor que um campo nativo médio. Os limiares de risco sobem um pouco.',
+  'Factor C {c}: cobertura equivalente a un pastizal medio. Umbrales sin corrección.':
+    'Fator C {c}: cobertura equivalente a um campo nativo médio. Limiares sem correção.',
+  'Factor C {c}: cobertura pobre (cultivo o suelo ralo). El mismo relieve erosiona más que bajo pastura.':
+    'Fator C {c}: cobertura pobre (cultivo ou solo ralo). O mesmo relevo erode mais que sob pastagem.',
+  'Factor C {c}: suelo mayormente desnudo. Es la condición de máxima erosión — los umbrales bajan a la mitad.':
+    'Fator C {c}: solo em sua maior parte exposto. É a condição de máxima erosão — os limiares baixam à metade.',
+
+  // ─── La línea de agua a presión ────────────────────────────────────────────
+  'Velocidad alta ({vel} m/s > {tope} m/s): riesgo de golpe de ariete y erosión. Subí el diámetro.':
+    'Velocidade alta ({vel} m/s > {tope} m/s): risco de golpe de aríete e erosão. Aumente o diâmetro.',
+  'Velocidad baja ({vel} m/s < 0,5 m/s): riesgo de sedimentación. Podés bajar el diámetro.':
+    'Velocidade baixa ({vel} m/s < 0,5 m/s): risco de sedimentação. Você pode reduzir o diâmetro.',
+  'Presión insuficiente: {mca} m.c.a. en la progresiva {progresiva} m (requerido {pide} m.c.a.). Falta carga o sobra pérdida.':
+    'Pressão insuficiente: {mca} m.c.a. na progressiva {progresiva} m (exigido {pide} m.c.a.). Falta carga ou sobra perda.',
+  'Presión negativa: por gravedad no llega el agua. Necesitás bombeo o mayor diámetro.':
+    'Pressão negativa: por gravidade a água não chega. Você precisa de bombeamento ou de um diâmetro maior.',
+  'Presión estática {mca} m.c.a.: supera PN16. Considerá rompecarga o caño de mayor clase.':
+    'Pressão estática {mca} m.c.a.: supera PN16. Considere uma caixa de quebra de pressão ou um tubo de classe maior.',
+
+  // ─── Suelo expansivo ───────────────────────────────────────────────────────
+  'La actividad sale de la CEC y la arcilla de SoilGrids, que son dos valores modelados: la variabilidad entre laboratorios de la CEC a pH 7 ya es del 18 % (13 a 25 %) y se propaga entera al cociente, así que un valor pegado al umbral no decide nada. Y a 1 km la celda promedia, así que un vertisol chico en un paisaje de otra cosa queda diluido: esto subestima antes que sobreestimar.':
+    'A atividade sai da CTC e da argila do SoilGrids, que são dois valores modelados: a variabilidade entre laboratórios da CTC a pH 7 já é de 18 % (13 a 25 %) e se propaga inteira para o quociente, então um valor colado no limiar não decide nada. E a 1 km a célula tira a média, então um vertissolo pequeno em uma paisagem de outra coisa fica diluído: isto subestima antes de superestimar.',
+  'Se confirma en una calicata, no en un mapa: grietas de contracción de 0,5 cm o más que abren y cierran con el agua, agregados en cuña inclinados entre 10° y 60°, y caras de deslizamiento lustrosas (slickensides). Si el suelo está húmedo puede no verse nada hasta que seque.':
+    'Confirma-se em uma trincheira, não em um mapa: fendas de contração de 0,5 cm ou mais que abrem e fecham com a água, agregados em cunha inclinados entre 10° e 60°, e superfícies de fricção lustrosas (slickensides). Se o solo está úmido pode não se ver nada até que seque.',
+  'Toca el coeficiente de escorrentía ANUAL, que es el que alimenta el rendimiento de la represa, y lo toca para arriba. En las microcuencas del ICRISAT en Patancheru, con escurrimiento medido de 8 a 12 años, un vertisol con cultivo escurrió 7 a 11 % de la lluvia en años normales y 17 % en barbecho, mientras el alfisol arenoso de al lado —con conductividad MÁS alta— escurrió 16 a 17 %: la arcilla escurrió la mitad que la arena, porque se agrieta al principio de la temporada y guarda mucha agua. La tabla de la app, por grupo hidrológico, daría 32 % para ese mismo vertisol con cultivo. Para la tormenta de diseño, en cambio, el grupo D es razonable: cuando el perfil está húmedo las grietas están cerradas, y ahí la infiltración medida cae a 0,21 mm/h contra 76 mm/h en la primera media hora, un factor 360.':
+    'Afeta o coeficiente de escoamento ANUAL, que é o que alimenta o rendimento da barragem, e afeta para cima. Nas microbacias do ICRISAT em Patancheru, com escoamento medido de 8 a 12 anos, um vertissolo com cultivo escoou 7 a 11 % da chuva em anos normais e 17 % em pousio, enquanto o alfissolo arenoso ao lado —com condutividade MAIS alta— escoou 16 a 17 %: a argila escoou metade do que a areia, porque racha no começo da estação e guarda muita água. A tabela do app, por grupo hidrológico, daria 32 % para esse mesmo vertissolo com cultivo. Para a chuva de projeto, em troca, o grupo D é razoável: quando o perfil está úmido as fendas estão fechadas, e aí a infiltração medida cai para 0,21 mm/h contra 76 mm/h na primeira meia hora, um fator 360.',
+  'El perfil no llega al tramo de {desde} a {hasta} cm, así que no hay cociente que calcular.':
+    'O perfil não chega ao trecho de {desde} a {hasta} cm, então não há quociente a calcular.',
+  'Arcilla de {arcilla} % entre {desde} y {hasta} cm.':
+    'Argila de {arcilla} % entre {desde} e {hasta} cm.',
+  'Arcilla de {arcilla} % entre {desde} y {hasta} cm, actividad de arcilla {actividad} cmol(c)/kg.':
+    'Argila de {arcilla} % entre {desde} e {hasta} cm, atividade de argila {actividad} cmol(c)/kg.',
+  'Suelo expansivo: el relevamiento de campo lo clasifica como Vertisol. Se agrieta al secarse y se cierra al mojarse, así que no tiene una infiltración, tiene dos. Lo que la app calcula de escurrimiento anual está sobreestimado, y lo que se funde o se cimienta encima se mueve con la humedad.':
+    'Solo expansivo: o levantamento de campo o classifica como Vertisol. Racha ao secar e se fecha ao molhar, então não tem uma infiltração, tem duas. O que o app calcula de escoamento anual está superestimado, e o que se funda ou se apoia em cima se move com a umidade.',
+  'SSURGO clasifica el componente dominante como Vertisol, con extensibilidad lineal medida de hasta {lep} %.':
+    'O SSURGO classifica o componente dominante como Vertisol, com extensibilidade linear medida de até {lep} %.',
+  'SSURGO clasifica el componente dominante como Vertisol.':
+    'O SSURGO classifica o componente dominante como Vertisol.',
+  'Suelo expansivo: la extensibilidad lineal medida alcanza el valor que WRB le pide a un horizonte vértico. Se agrieta al secarse y se cierra al mojarse, así que no tiene una infiltración, tiene dos, y lo que la app calcula de escurrimiento anual está sobreestimado.':
+    'Solo expansivo: a extensibilidade linear medida alcança o valor que o WRB pede a um horizonte vértico. Racha ao secar e se fecha ao molhar, então não tem uma infiltração, tem duas, e o que o app calcula de escoamento anual está superestimado.',
+  'Extensibilidad lineal de {lep} % medida por SSURGO en {capa}, contra el {umbral} % que equivale al COLE ≥ 0,06 del horizonte vértico de WRB, y {arcilla} % de arcilla en ese mismo horizonte (WRB pide ≥ {pide} %).':
+    'Extensibilidade linear de {lep} % medida pelo SSURGO em {capa}, contra os {umbral} % que equivalem ao COLE ≥ 0,06 do horizonte vértico do WRB, e {arcilla} % de argila nesse mesmo horizonte (o WRB pede ≥ {pide} %).',
+  'Puede ser un suelo expansivo, y conviene saberlo antes de dimensionar una represa o cimentar. Tiene la arcilla que pide WRB y esa arcilla es de alta actividad, o sea 2:1. Lo que el dato no puede separar es la esmectita, que se hincha, de la ilita y la vermiculita, que tienen CEC alta y no.':
+    'Pode ser um solo expansivo, e convém saber disso antes de dimensionar uma barragem ou fundar uma obra. Tem a argila que o WRB pede e essa argila é de alta atividade, ou seja, 2:1. O que o dado não consegue separar é a esmectita, que incha, da ilita e da vermiculita, que têm CTC alta e não incham.',
+  'Arcilla de {arcilla} % entre {desde} y {hasta} cm (WRB pide ≥ {pide} % para el horizonte vértico) y actividad de {actividad} cmol(c)/kg de arcilla, con CEC de {cec} cmol(c)/kg de suelo (WRB llama baja actividad a < {baja}).':
+    'Argila de {arcilla} % entre {desde} e {hasta} cm (o WRB pede ≥ {pide} % para o horizonte vértico) e atividade de {actividad} cmol(c)/kg de argila, com CTC de {cec} cmol(c)/kg de solo (o WRB chama de baixa atividade a < {baja}).',
+
+  // ─── Turba y suelo orgánico ────────────────────────────────────────────────
+  'El dato es de SoilGrids agregado a 1 km, que promedia dentro de la celda: una turbera chica o el borde de una grande quedan diluidos y no llegan al umbral. Esta lectura subestima, nunca sobreestima.':
+    'O dado é do SoilGrids agregado a 1 km, que tira a média dentro da célula: uma turfeira pequena ou a borda de uma grande ficam diluídas e não chegam ao limiar. Esta leitura subestima, nunca superestima.',
+  'No drenar. Este perfil cumple el criterio de Histosol de WRB: es turba. Drenarla para cultivar la hunde unos 142 cm en los primeros cinco años y después alrededor de {cm} cm por año, y más del 90 % de ese hundimiento es oxidación y no compactación: el suelo no se asienta, se va. El diseño que funciona mantiene el nivel del agua alto y cultiva sobre camellones, nunca bajando la napa.':
+    'Não drenar. Este perfil cumpre o critério de Histosol do WRB: é turfa. Drená-la para cultivar faz com que ela afunde uns 142 cm nos primeiros cinco anos e depois cerca de {cm} cm por ano, e mais de 90 % desse afundamento é oxidação e não compactação: o solo não se acomoda, vai embora. O desenho que funciona mantém o nível da água alto e cultiva sobre camalhões, nunca baixando o lençol freático.',
+  '{cm} cm de material orgánico en el primer metro, con hasta {pct} % de carbono orgánico. El umbral de WRB es 20 % en 40 cm.':
+    '{cm} cm de material orgânico no primeiro metro, com até {pct} % de carbono orgânico. O limiar do WRB é 20 % em 40 cm.',
+  'Tratar como suelo orgánico: hay un horizonte hístico de WRB en superficie. No llega a Histosol por espesor, pero ese carbono se oxida igual si se drena o se labra, y con él baja la cota. Conviene cobertura permanente y no bajar la napa.':
+    'Tratar como solo orgânico: há um horizonte hístico do WRB na superfície. Não chega a Histosol por espessura, mas esse carbono se oxida igual se for drenado ou lavrado, e com ele baixa a cota. Convém cobertura permanente e não baixar o lençol freático.',
+  '{cm} cm contiguos de material orgánico desde la superficie, con hasta {pct} % de carbono orgánico.':
+    '{cm} cm contínuos de material orgânico a partir da superfície, com até {pct} % de carbono orgânico.',
+  'Tratar como suelo orgánico. No alcanza el 20 % de carbono que pide WRB pero sí el 12 % de la taxonomía del USDA, y al drenarlo se comporta igual en grado menor: se oxida y pierde cota. Conviene cobertura permanente y no bajar la napa. Si el predio está en una turbera conocida, el valor real puede ser mayor que el que mide la celda.':
+    'Tratar como solo orgânico. Não alcança os 20 % de carbono que o WRB pede, mas sim os 12 % da taxonomia do USDA, e ao ser drenado se comporta igual em grau menor: se oxida e perde cota. Convém cobertura permanente e não baixar o lençol freático. Se a propriedade está em uma turfeira conhecida, o valor real pode ser maior que o que a célula mede.',
+  '{cm} cm de material orgánico del USDA en el primer metro, con hasta {pct} % de carbono orgánico; no alcanza el 20 % de WRB.':
+    '{cm} cm de material orgânico do USDA no primeiro metro, com até {pct} % de carbono orgânico; não alcança os 20 % do WRB.',
+
+  // ─── Por qué este suelo es así: lo medido y quién manda ────────────────────
+  'pH {ph} en los primeros 5 cm.': 'pH {ph} nos primeiros 5 cm.',
+  'pH {ph}, fuera del rango físico de un suelo.': 'pH {ph}, fora da faixa física de um solo.',
+  'El clima lava y aun así el suelo no está ácido: alguien le repone bases. Los candidatos son un material parental calcáreo o basáltico, una ceniza volcánica reciente, un aporte de ladera arriba, una napa con bicarbonatos, o un encalado previo. En todos los casos es una buena noticia con fecha de vencimiento: el lavado sigue corriendo.':
+    'O clima lava e mesmo assim o solo não está ácido: alguém repõe as bases dele. Os candidatos são um material de origem calcário ou basáltico, uma cinza vulcânica recente, uma contribuição de encosta acima, um lençol freático com bicarbonatos, ou uma calagem anterior. Em todos os casos é uma boa notícia com data de vencimento: a lavagem continua.',
+  'Más ácido de lo que pide el balance. Suele significar un material parental pobre en bases desde el arranque —arenas cuarzosas, granitos ácidos, areniscas— o una superficie muy vieja que ya se lavó en otro clima. También lo produce décadas de fertilización nitrogenada o de extracción sin reposición.':
+    'Mais ácido do que o balanço pede. Costuma significar um material de origem pobre em bases desde o início —areias quartzosas, granitos ácidos, arenitos— ou uma superfície muito velha que já foi lavada em outro clima. Também é o resultado de décadas de adubação nitrogenada ou de extração sem reposição.',
+  'Más alcalino de lo que pide el balance. Mirá si hay carbonato en el material parental, si el predio está en una posición baja donde se evapora agua de napa —ahí aparecen los parches sódicos— o si hubo riego con agua dura.':
+    'Mais alcalino do que o balanço pede. Veja se há carbonato no material de origem, se a propriedade está em uma posição baixa onde se evapora água do lençol —aí aparecem as manchas sódicas— ou se houve irrigação com água dura.',
+  'El balance no da para lavar y el suelo está ácido igual. Eso pasa sobre materiales que nunca tuvieron bases —arenas cuarzosas, granitos— o en superficies que se formaron bajo un clima más húmedo que el de hoy y conservan el suelo de entonces. Un suelo así es una pista de que el clima del lugar cambió.':
+    'O balanço não chega a lavar e o solo está ácido assim mesmo. Isso acontece sobre materiais que nunca tiveram bases —areias quartzosas, granitos— ou em superfícies que se formaram sob um clima mais úmido que o de hoje e conservam o solo de então. Um solo assim é uma pista de que o clima do lugar mudou.',
+  '{pct} % de arcilla en los primeros 5 cm.': '{pct} % de argila nos primeiros 5 cm.',
+  'Menos arcilla de la que este clima fabricaría. Puede ser una superficie joven —un aluvión, una ceniza reciente, una duna— que no tuvo tiempo, o una posición en ladera donde la erosión saca material tan rápido como el clima lo transforma. También lo da un material parental cuarzoso, que no tiene con qué hacer arcilla.':
+    'Menos argila do que este clima fabricaria. Pode ser uma superfície jovem —um alúvio, uma cinza recente, uma duna— que não teve tempo, ou uma posição de encosta onde a erosão tira material tão rápido quanto o clima o transforma. Também acontece com um material de origem quartzoso, que não tem com que fazer argila.',
+  '{pct} % de arcilla es mucho para un clima que casi no la fabrica, así que la arcilla no la hizo el clima. Las dos explicaciones habituales son un material parental rico en bases que da esmectita —el caso de los vertisoles, con grietas en la seca y suelo intransitable en la lluvia— o una posición baja donde la arcilla llegó lavada de más arriba. Las dos cambian el manejo: en ninguna se labra en húmedo.':
+    '{pct} % de argila é muito para um clima que quase não a fabrica, então a argila não foi feita pelo clima. As duas explicações habituais são um material de origem rico em bases que dá esmectita —o caso dos vertissolos, com fendas na seca e solo intransitável na chuva— ou uma posição baixa aonde a argila chegou lavada de mais acima. As duas mudam o manejo: em nenhuma se lavra com o solo úmido.',
+
+  // ─── Los artefactos que cuelgan de la red ──────────────────────────────────
+  'Canilla de cocina': 'Torneira de cozinha',
+  'Lavatorio / lavamanos': 'Lavatório / pia de banheiro',
+  'Bidet': 'Bidê',
+  'Inodoro con depósito': 'Vaso sanitário com caixa de descarga',
+  'Inodoro con válvula de descarga': 'Vaso sanitário com válvula de descarga',
+  'Ducha': 'Chuveiro',
+  'Bañera': 'Banheira',
+  'Pileta de lavar (lavadero)': 'Tanque de lavar roupa (lavanderia)',
+  'Lavarropas': 'Máquina de lavar roupa',
+  'Lavavajillas': 'Lava-louças',
+  'Canilla de servicio (manguera)': 'Torneira de serviço (mangueira)',
+  'Reposición de pileta': 'Reposição de piscina',
+  'Bebedero automático a flotante': 'Bebedouro automático com boia',
+  'Llenado de tanque australiano': 'Enchimento de reservatório australiano',
+  'Lavado de sala de ordeñe': 'Lavagem de sala de ordenha',
+  'Manguera de lavado 1 pulgada': 'Mangueira de lavagem 1 polegada',
+  'Toma de incendio': 'Tomada de incêndio',
+  'Gotero autocompensado 2 L/h': 'Gotejador autocompensado 2 L/h',
+  'Gotero autocompensado 4 L/h': 'Gotejador autocompensado 4 L/h',
+  'Gotero autocompensado 8 L/h': 'Gotejador autocompensado 8 L/h',
+  'Cinta de goteo, cada 100 m': 'Fita de gotejamento, a cada 100 m',
+  'Manguera exudante, cada 100 m': 'Mangueira porosa, a cada 100 m',
+  'Microaspersor 40 L/h': 'Microaspersor 40 L/h',
+  'Microaspersor 70 L/h': 'Microaspersor 70 L/h',
+  'Nebulizador de invernadero 7 L/h': 'Nebulizador de estufa 7 L/h',
+  'Aspersor sectorial 500 L/h': 'Aspersor setorial 500 L/h',
+  'Aspersor de impacto 1500 L/h': 'Aspersor de impacto 1500 L/h',
+  'Cañón de riego 10 m³/h': 'Canhão de irrigação 10 m³/h',
+  'Hidrante de riego 2 pulgadas': 'Hidrante de irrigação 2 polegadas',
+  'Carga de pulverizadora': 'Abastecimento de pulverizador',
+  'Vázquez Arenas, G., «Instalaciones I», tema 1, 3ª parte (UPCT OpenCourseWare), «Coeficiente de simultaneidad en viviendas de igual tipo»; contrastada con el material de formación del Govern de les Illes Balears':
+    'Vázquez Arenas, G., «Instalaciones I», tema 1, 3ª parte (UPCT OpenCourseWare), «Coeficiente de simultaneidad en viviendas de igual tipo»; conferida com o material de formação do Govern de les Illes Balears',
+
+  // ─── Por qué este suelo es así: el lavado y la arcilla ─────────────────────
+  'Todos los años sobra agua: llueve más de lo que el sol y el aire pueden evaporar, así que el excedente atraviesa el perfil y sale por abajo. No sale limpio: se lleva disueltos el calcio, el magnesio y el potasio del complejo de cambio, y en su lugar quedan hidrógeno y aluminio. Eso es acidificar un suelo, y es un proceso que no se detiene mientras siga sobrando agua.':
+    'Todos os anos sobra água: chove mais do que o sol e o ar conseguem evaporar, então o excedente atravessa o perfil e sai por baixo. Não sai limpo: leva dissolvidos o cálcio, o magnésio e o potássio do complexo de troca, e no lugar deles ficam hidrogênio e alumínio. Isso é acidificar um solo, e é um processo que não para enquanto continuar sobrando água.',
+  'El agua que llueve y la que el ambiente puede evaporar están casi empatadas. En los meses húmedos el perfil se lava y en los secos el agua vuelve a subir por capilaridad trayendo bases de abajo. Ninguno de los dos procesos gana del todo, y el resultado suele ser el rango más cómodo para cultivar: no es casualidad que los suelos agrícolas más buscados del mundo estén en esta franja.':
+    'A água que chove e a que o ambiente consegue evaporar estão quase empatadas. Nos meses úmidos o perfil é lavado e nos secos a água volta a subir por capilaridade trazendo bases de baixo. Nenhum dos dois processos vence de todo, e o resultado costuma ser a faixa mais cômoda para cultivar: não é coincidência que os solos agrícolas mais procurados do mundo estejam nesta faixa.',
+  'La ETP le gana a la lluvia: casi nunca sobra agua para atravesar el perfil. El movimiento neto del agua es hacia arriba, no hacia abajo, y lo que el agua trae disuelto queda donde se evapora. Por eso las bases no se van: se concentran, y el carbonato de calcio precipita formando una capa endurecida —tosca, caliche— a la profundidad a la que llega el frente de humedecimiento.':
+    'A ETP vence a chuva: quase nunca sobra água para atravessar o perfil. O movimento líquido da água é para cima, não para baixo, e o que a água traz dissolvido fica onde ela evapora. Por isso as bases não vão embora: se concentram, e o carbonato de cálcio precipita formando uma camada endurecida —tosca, calcrete— na profundidade a que chega a frente de umedecimento.',
+  'Agua en exceso y calor todo el año: la hidrólisis de los silicatos corre sin parar. Los minerales primarios se deshacen, la sílice y las bases se van con el agua y queda un residuo de caolinita y óxidos de hierro y aluminio. El suelo termina con mucha arcilla, y ahí viene la trampa: *es arcilla de baja actividad*. Un suelo tropical con 60 % de arcilla puede retener menos nutrientes que uno templado con 25 %, porque la caolinita tiene una fracción de la capacidad de intercambio que tiene una esmectita. Mucha arcilla no es mucha fertilidad; el color rojo tampoco.':
+    'Água em excesso e calor o ano todo: a hidrólise dos silicatos corre sem parar. Os minerais primários se desfazem, a sílica e as bases vão embora com a água e fica um resíduo de caulinita e óxidos de ferro e alumínio. O solo termina com muita argila, e aí vem a armadilha: *é argila de baixa atividade*. Um solo tropical com 60 % de argila pode reter menos nutrientes que um temperado com 25 %, porque a caulinita tem uma fração da capacidade de troca que tem uma esmectita. Muita argila não é muita fertilidade; a cor vermelha também não.',
+  'Hay agua y hay calor suficiente para que la hidrólisis fabrique arcilla, pero no para llevarla al extremo: se forman arcillas de actividad media y alta, las que sí retienen nutrientes. Y como sobra agua en parte del año, esa arcilla además viaja: se lava de la capa superficial y se deposita más abajo, formando un horizonte de acumulación más pesado que el resto del perfil.':
+    'Há água e há calor suficientes para que a hidrólise fabrique argila, mas não para levá-la ao extremo: formam-se argilas de atividade média e alta, as que de fato retêm nutrientes. E como sobra água em parte do ano, essa argila além disso viaja: é lavada da camada superficial e se deposita mais abaixo, formando um horizonte de acumulação mais pesado que o resto do perfil.',
+  'Sin agua suficiente —o sin calor— la hidrólisis casi no corre. Los minerales primarios llegan enteros: cuarzo, feldespatos, micas. La fracción fina que hay no la fabricó el clima, la heredó el suelo del material sobre el que está, y la que se fabrica se queda arriba porque no hay agua que la arrastre. En estos climas la textura la decide el material parental, no el clima.':
+    'Sem água suficiente —ou sem calor— a hidrólise quase não acontece. Os minerais primários chegam inteiros: quartzo, feldspatos, micas. A fração fina que existe não foi fabricada pelo clima, o solo a herdou do material sobre o qual está, e a que se fabrica fica em cima porque não há água que a arraste. Nestes climas a textura é decidida pelo material de origem, não pelo clima.',
+  'El agua no alcanza a lavar': 'A água não chega a lavar',
+  'El agua lava el perfil': 'A água lava o perfil',
+  'Un suelo ácido, por debajo de 6,0, y más ácido cuanto más viejo sea el paisaje.':
+    'Um solo ácido, abaixo de 6,0, e mais ácido quanto mais velha for a paisagem.',
+  'Un pH cerca del neutro, entre 5,8 y 7,6.': 'Um pH perto do neutro, entre 5,8 e 7,6.',
+  'Un pH neutro a alcalino, 7,0 o más, y carbonato en algún lugar del perfil.':
+    'Um pH neutro a alcalino, 7,0 ou mais, e carbonato em algum lugar do perfil.',
+  'El clima fabrica arcilla, el material parental la aporta':
+    'O clima fabrica argila, o material de origem a fornece',
+  'Bastante arcilla, 30 % o más, de baja actividad.':
+    'Bastante argila, 30 % ou mais, de baixa atividade.',
+  'Poca arcilla de origen climático: lo que haya viene del material parental.':
+    'Pouca argila de origem climática: o que houver vem do material de origem.',
+  'Arcilla intermedia y de actividad media a alta, la que sí retiene nutrientes.':
+    'Argila intermediária e de atividade média a alta, a que de fato retém nutrientes.',
+
+  // ─── La vida del suelo ─────────────────────────────────────────────────────
+  'La humedad manda tanto como la temperatura, y no de forma lineal: la actividad microbiana aerobia es máxima cerca del 60 % del espacio poroso ocupado por agua (Linn & Doran 1984). Más seco que eso, las películas de agua se cortan y los microorganismos no llegan a su comida; más húmedo, el problema es el oxígeno, que difunde en agua unas diez mil veces más lento que en aire. Un suelo saturado no descompone: acumula. Así se forma la turba.':
+    'A umidade manda tanto quanto a temperatura, e não de forma linear: a atividade microbiana aeróbia é máxima perto de 60 % do espaço poroso ocupado por água (Linn & Doran 1984). Mais seco que isso, os filmes de água se rompem e os microrganismos não chegam à sua comida; mais úmido, o problema é o oxigênio, que se difunde na água umas dez mil vezes mais devagar que no ar. Um solo saturado não decompõe: acumula. É assim que se forma a turfa.',
+  'Con esta temperatura media la descomposición es el cuello de botella: la planta produce más de lo que la biología alcanza a consumir, y la diferencia se queda en el suelo. Por eso los suelos fríos suelen ser los más ricos en materia orgánica del planeta aunque produzcan poca biomasa.':
+    'Com esta temperatura média a decomposição é o gargalo: a planta produz mais do que a biologia consegue consumir, e a diferença fica no solo. Por isso os solos frios costumam ser os mais ricos em matéria orgânica do planeta, embora produzam pouca biomassa.',
+  'El carbono acá se acumula solo; lo que cuesta es liberar nutrientes. La mineralización es el límite, no la materia orgánica: compost maduro antes que material fresco, y cuidado con roturar, que despierta de golpe décadas de acumulación.':
+    'O carbono aqui se acumula sozinho; o que custa é liberar nutrientes. A mineralização é o limite, não a matéria orgânica: composto maduro antes que material fresco, e cuidado ao revolver o solo, porque isso desperta de repente décadas de acumulação.',
+  'Acá la biología no es el límite de nada: con esta temperatura media, la materia orgánica que llega al suelo se mineraliza en meses. De ahí la paradoja de los suelos tropicales: el bosque encima es exuberante y el suelo debajo es pobre, porque la fertilidad no está guardada en el suelo sino circulando en la biomasa viva y en la hojarasca. Cortar ese ciclo lo vacía en dos o tres campañas.':
+    'Aqui a biologia não é o limite de nada: com esta temperatura média, a matéria orgânica que chega ao solo se mineraliza em meses. Daí o paradoxo dos solos tropicais: a floresta em cima é exuberante e o solo embaixo é pobre, porque a fertilidade não está guardada no solo, e sim circulando na biomassa viva e na serrapilheira. Cortar esse ciclo o esvazia em duas ou três safras.',
+  'La materia orgánica es un flujo, no un stock: hay que reponerla todo el año, no una vez. El suelo desnudo es el peor enemigo —cobertura permanente, sombra, estratos— y la labranza acelera una pérdida que ya era rápida.':
+    'A matéria orgânica é um fluxo, não um estoque: é preciso repô-la o ano todo, não uma vez. O solo exposto é o pior inimigo —cobertura permanente, sombra, estratos— e o preparo do solo acelera uma perda que já era rápida.',
+  'La temperatura media deja la descomposición a medio camino: corre fuerte en la estación cálida y frena en la fría. Ese freno anual es la razón por la que los suelos de pastizal templado son los más profundos y negros del mundo: reciben raíz nueva todos los años y tienen unos meses en los que casi nada se descompone.':
+    'A temperatura média deixa a decomposição no meio do caminho: corre forte na estação quente e freia na fria. Esse freio anual é a razão pela qual os solos de campo temperado são os mais profundos e negros do mundo: recebem raiz nova todos os anos e têm alguns meses em que quase nada se decompõe.',
+  'La temperatura media mantiene la biología trabajando casi todo el año, con un balance apretado entre lo que entra y lo que se mineraliza. El suelo responde rápido a lo que se le hace, para bien y para mal.':
+    'A temperatura média mantém a biologia trabalhando quase o ano todo, com um balanço apertado entre o que entra e o que se mineraliza. O solo responde rápido ao que se faz com ele, para o bem e para o mal.',
+  'Y como el agua es el factor escaso, la actividad no es constante sino a golpes: cada lluvia sobre suelo seco dispara una descarga de CO₂ y de nitrógeno mineral muy por encima del ritmo normal, el efecto Birch (Birch 1958). En la práctica, el nitrógeno aparece cuando llueve, no cuando el almanaque dice.':
+    'E como a água é o fator escasso, a atividade não é constante, e sim aos pulsos: cada chuva sobre solo seco dispara uma descarga de CO₂ e de nitrogênio mineral muito acima do ritmo normal, o efeito Birch (Birch 1958). Na prática, o nitrogênio aparece quando chove, não quando o calendário diz.',
+  'La materia orgánica se conserva porque falta agua, no porque sobre biología: si se riega sin reponer carbono, la mineralización se acelera y el suelo se descapitaliza rápido. Riego y aporte orgánico van juntos o no van.':
+    'A matéria orgânica se conserva porque falta água, não porque sobre biologia: se for irrigado sem repor carbono, a mineralização se acelera e o solo se descapitaliza rápido. Irrigação e aporte orgânico vão juntos ou não vão.',
+  'Es el régimen más manejable de los cuatro: las coberturas y las raíces vivas aumentan el carbono en pocos años y se sostiene, porque el invierno hace de freno. Aprovechalo.':
+    'É o regime mais manejável dos quatro: as coberturas e as raízes vivas aumentam o carbono em poucos anos e ele se sustenta, porque o inverno faz o papel de freio. Aproveite.',
+
+  // ─── La huella de la vegetación ────────────────────────────────────────────
+  'El carbono está concentrado arriba, como en un suelo construido por hojarasca: la entrada viene de la superficie hacia abajo. Es la firma de un suelo de bosque o de monte. Tiene una consecuencia práctica inmediata: casi todo el capital está en los primeros veinte centímetros, que son los que se pierden primero si se descubre el suelo o se remueve.':
+    'O carbono está concentrado em cima, como em um solo construído por serrapilheira: a entrada vem da superfície para baixo. É a assinatura de um solo de floresta ou de mata. Tem uma consequência prática imediata: quase todo o capital está nos primeiros vinte centímetros, que são os que se perdem primeiro se o solo for descoberto ou revolvido.',
+  'El carbono está repartido en profundidad, no amontonado arriba. Ésa es la firma de un suelo hecho por raíces: un pastizal pone cerca de la mitad de su biomasa bajo tierra y la renueva cada año, y así construye un horizonte oscuro y espeso en vez de una capa fina. Son los suelos agrícolas más buscados del mundo, y la pampa es uno de ellos.':
+    'O carbono está repartido em profundidade, não amontoado em cima. Essa é a assinatura de um solo feito por raízes: um campo nativo põe perto da metade da sua biomassa debaixo da terra e a renova a cada ano, e assim constrói um horizonte escuro e espesso em vez de uma camada fina. São os solos agrícolas mais procurados do mundo, e o pampa é um deles.',
+  'El carbono está repartido muy en profundidad, más de lo que haría un pastizal. Es lo que se ve donde el agua está lejos de la superficie y las raíces la van a buscar abajo: matorral y estepa. Significa que la fertilidad no está toda en el primer palmo, y que el sistema radicular profundo ya existe: conviene apoyarse en él antes que reemplazarlo.':
+    'O carbono está repartido muito em profundidade, mais do que faria um campo nativo. É o que se vê onde a água está longe da superfície e as raízes vão buscá-la embaixo: matagal e estepe. Significa que a fertilidade não está toda no primeiro palmo, e que o sistema radicular profundo já existe: convém se apoiar nele antes de substituí-lo.',
+  'La distribución del carbono no se parece a ninguno de los tres patrones de referencia. Suele pasar en suelos muy trabajados, donde la labranza homogeneizó la capa arable, o en perfiles jóvenes de aluvión donde el carbono vino con el sedimento y no lo puso la vegetación de arriba.':
+    'A distribuição do carbono não se parece com nenhum dos três padrões de referência. Costuma acontecer em solos muito trabalhados, onde o preparo homogeneizou a camada arável, ou em perfis jovens de alúvio onde o carbono veio com o sedimento e não foi posto pela vegetação de cima.',
+
+  // ─── La roca de abajo: qué le hereda al suelo ──────────────────────────────
+  'Roca ácida: sílice y pocas bases': 'Rocha ácida: sílica e poucas bases',
+  'Granitos, riolitas, gneises y cuarcitas son en buena medida cuarzo y feldespatos pobres en calcio. Cuando se deshacen, el cuarzo no se deshace: queda como arena. El suelo que sale de acá tiende a ser arenoso o franco-arenoso, ácido desde el arranque, pobre en calcio y magnesio, y con poca capacidad de retener nutrientes.':
+    'Granitos, riolitos, gnaisses e quartzitos são em boa medida quartzo e feldspatos pobres em cálcio. Quando se desfazem, o quartzo não se desfaz: fica como areia. O solo que sai daqui tende a ser arenoso ou franco-arenoso, ácido desde o início, pobre em cálcio e magnésio, e com pouca capacidade de reter nutrientes.',
+  'Si el clima además lava, se juntan las dos cosas y el suelo se acidifica rápido: el encalado acá no es una corrección de una vez, es un mantenimiento. Y como la capacidad de intercambio es baja, el fertilizante soluble se va con el agua: la materia orgánica es la que tiene que sostener la fertilidad.':
+    'Se o clima além disso lava, juntam-se as duas coisas e o solo se acidifica rápido: a calagem aqui não é uma correção de uma vez, é uma manutenção. E como a capacidade de troca é baixa, o adubo solúvel vai embora com a água: é a matéria orgânica que tem de sustentar a fertilidade.',
+  'Roca básica: la que da los suelos buenos': 'Rocha básica: a que dá os solos bons',
+  'Basaltos, gabros, andesitas y anfibolitas son ricos en calcio, magnesio y hierro y casi no tienen cuarzo. Al deshacerse no dejan arena: dejan arcillas, y arcillas de las que retienen nutrientes. Son los suelos rojos profundos y fértiles —la terra roxa del basalto del Paraná, los suelos del Deccan, los de las mesetas etíopes—, y aguantan un clima lavador mucho mejor que una roca ácida porque tienen bases de sobra para reponer.':
+    'Basaltos, gabros, andesitos e anfibolitos são ricos em cálcio, magnésio e ferro e quase não têm quartzo. Ao se desfazerem não deixam areia: deixam argilas, e argilas das que retêm nutrientes. São os solos vermelhos profundos e férteis —a terra roxa do basalto do Paraná, os solos do Decã, os dos planaltos etíopes—, e aguentam um clima que lava muito melhor que uma rocha ácida porque têm bases de sobra para repor.',
+  'Mucha arcilla también significa drenaje lento y riesgo de compactación: no se labra en húmedo. Y si el clima es muy lavador y la superficie muy vieja, hasta un basalto termina en caolinita y óxidos: mucha arcilla con poca capacidad de retención. Ahí manda el análisis, no la roca.':
+    'Muita argila também significa drenagem lenta e risco de compactação: não se lavra com o solo úmido. E se o clima lava muito e a superfície é muito velha, até um basalto termina em caulinita e óxidos: muita argila com pouca capacidade de retenção. Aí manda a análise, não a rocha.',
+  'Roca ultramáfica: el suelo que hay que mirar dos veces':
+    'Rocha ultramáfica: o solo que é preciso olhar duas vezes',
+  'Peridotitas, dunitas y serpentinitas tienen muchísimo magnesio y hierro y casi nada de calcio, potasio y fósforo. El suelo que sale es delgado, con una relación calcio/magnesio invertida respecto de lo que necesita una planta, y suele tener níquel, cromo y cobalto en concentraciones altas de origen natural.':
+    'Peridotitos, dunitos e serpentinitos têm muitíssimo magnésio e ferro e quase nada de cálcio, potássio e fósforo. O solo que sai é raso, com uma relação cálcio/magnésio invertida em relação ao que uma planta precisa, e costuma ter níquel, cromo e cobalto em concentrações altas de origem natural.',
+  'Es la única familia que puede limitar qué se planta por química y no por manejo. Los suelos serpentínicos sostienen floras endémicas propias justamente porque la mayoría de las especies no prospera ahí. Si el predio está sobre esto, conviene un análisis con calcio, magnesio y metales antes de decidir nada.':
+    'É a única família que pode limitar o que se planta por química e não por manejo. Os solos serpentínicos sustentam floras endêmicas próprias justamente porque a maioria das espécies não prospera ali. Se a propriedade está sobre isto, convém uma análise com cálcio, magnésio e metais antes de decidir qualquer coisa.',
+  'Ceniza volcánica: el suelo raro, y el mejor': 'Cinza vulcânica: o solo raro, e o melhor',
+  'Ceniza, tobas y depósitos volcaniclásticos. Al meteorizarse no dan arcillas comunes sino minerales de orden corto —alofano e imogolita— que arman un suelo que no se parece a ningún otro: muy liviano, oscurísimo, con muchísima materia orgánica y una capacidad de retener agua que ningún análisis de textura anticipa. Son los suelos del eje cafetero, de Costa Rica, de Java, de Nueva Zelanda y del Rift, y están entre los más productivos del planeta.':
+    'Cinza, tufos e depósitos vulcanoclásticos. Ao se intemperizarem não dão argilas comuns, e sim minerais de ordem curta —alofana e imogolita— que formam um solo que não se parece com nenhum outro: muito leve, escuríssimo, com muitíssima matéria orgânica e uma capacidade de reter água que nenhuma análise de textura antecipa. São os solos do eixo cafeeiro, da Costa Rica, de Java, da Nova Zelândia e do Rift, e estão entre os mais produtivos do planeta.',
+  'Un solo dato cambia todo el manejo: *fijan fósforo*. El alofano lo retiene con tanta fuerza que buena parte del fósforo que se aplica queda no disponible, y por eso un análisis puede mostrar fósforo total alto y la planta pasar hambre igual. Se trabaja con fósforo localizado, con micorrizas y con materia orgánica, no con dosis más grandes al voleo. Y ojo con la erosión: son livianos, y descubiertos se van.':
+    'Um único dado muda todo o manejo: *fixam fósforo*. A alofana o retém com tanta força que boa parte do fósforo que se aplica fica indisponível, e por isso uma análise pode mostrar fósforo total alto e a planta passar fome mesmo assim. Trabalha-se com fósforo localizado, com micorrizas e com matéria orgânica, não com doses maiores a lanço. E atenção à erosão: são leves, e descobertos vão embora.',
+  'Roca carbonática: calcio de sobra y agua que se escapa':
+    'Rocha carbonática: cálcio de sobra e água que escapa',
+  'Calizas, dolomías y mármoles son carbonato de calcio y magnesio. El suelo que dejan es alcalino, rico en calcio, y llamativamente *delgado*: la roca se disuelve casi entera en el agua de lluvia y deja muy poco residuo sólido, así que hace falta muchísima roca para hacer poco suelo. Suelen ser suelos pardos o rojos, arcillosos, de poca profundidad y apoyados directamente sobre la roca.':
+    'Calcários, dolomitos e mármores são carbonato de cálcio e magnésio. O solo que deixam é alcalino, rico em cálcio, e chama a atenção por ser *raso*: a rocha se dissolve quase inteira na água da chuva e deixa muito pouco resíduo sólido, então é preciso muitíssima rocha para fazer pouco solo. Costumam ser solos pardos ou vermelhos, argilosos, de pouca profundidade e apoiados diretamente sobre a rocha.',
+  'Dos cosas. El pH alto bloquea hierro, zinc y manganeso, y eso se ve como clorosis aunque el análisis diga que están. Y el agua: el carbonato se disuelve formando conductos, así que el agua superficial se va para abajo y desaparece. Una represa sobre calizas puede no llenarse nunca, y conviene verificar antes de excavar.':
+    'Duas coisas. O pH alto bloqueia ferro, zinco e manganês, e isso se vê como clorose mesmo que a análise diga que estão lá. E a água: o carbonato se dissolve formando condutos, então a água superficial vai para baixo e desaparece. Uma barragem sobre calcários pode não encher nunca, e convém verificar antes de escavar.',
+  'Evaporitas: sal en el material de origen': 'Evaporitos: sal no material de origem',
+  'Yeso, anhidrita y halita son sales precipitadas. Un suelo formado sobre esto, o regado con agua que las atravesó, arrastra el problema de la salinidad y a veces el de la sodicidad, que es peor porque destruye la estructura del suelo.':
+    'Gipsita, anidrita e halita são sais precipitados. Um solo formado sobre isto, ou irrigado com água que os atravessou, arrasta o problema da salinidade e às vezes o da sodicidade, que é pior porque destrói a estrutura do solo.',
+  'Antes que cualquier diseño de riego, medir conductividad eléctrica y sodio intercambiable, en el suelo y en el agua. En clima seco el riego concentra sales en superficie en pocos años, y si el material ya las traía el margen es mucho más corto.':
+    'Antes de qualquer projeto de irrigação, medir condutividade elétrica e sódio trocável, no solo e na água. Em clima seco a irrigação concentra sais na superfície em poucos anos, e se o material já os trazia a margem é muito mais curta.',
+  'Roca sedimentaria detrítica: hereda lo que hereda':
+    'Rocha sedimentar detrítica: herda o que herda',
+  'Areniscas, lutitas, limolitas y conglomerados están hechos de pedazos de otras rocas. Eso significa que el suelo no depende tanto de la roca como de qué estaba hecha la roca: una arenisca cuarzosa da un suelo arenoso y ácido, casi como un granito; una lutita da un suelo arcilloso y bastante más rico. Como regla gruesa, cuanto más fino el grano de la roca, más arcilloso y fértil el suelo.':
+    'Arenitos, folhelhos, siltitos e conglomerados são feitos de pedaços de outras rochas. Isso significa que o solo não depende tanto da rocha quanto do que a rocha era feita: um arenito quartzoso dá um solo arenoso e ácido, quase como um granito; um folhelho dá um solo argiloso e bem mais rico. Como regra grossa, quanto mais fino o grão da rocha, mais argiloso e fértil o solo.',
+  'Es la familia menos predecible y la que más gana con una calicata. También es la que más suele alternar: bancos de arenisca y de lutita intercalados dan suelos muy distintos a pocos metros de distancia, y cambios de drenaje bruscos dentro del mismo predio.':
+    'É a família menos previsível e a que mais ganha com uma trincheira. Também é a que mais costuma alternar: bancos de arenito e de folhelho intercalados dão solos muito diferentes a poucos metros de distância, e mudanças de drenagem bruscas dentro da mesma propriedade.',
+  'Sedimento suelto: acá sí es el material del suelo':
+    'Sedimento solto: aqui sim é o material do solo',
+  'Arenas, gravas, limos y arcillas sin consolidar. Es la respuesta más útil que puede dar un mapa geológico para un suelo, porque *no hay intermediario*: esto no es la roca debajo del material parental, esto es el material parental. Lo que diga acá sobre textura se traslada bastante directo al suelo.':
+    'Areias, cascalhos, siltes e argilas sem consolidar. É a resposta mais útil que um mapa geológico pode dar para um solo, porque *não há intermediário*: isto não é a rocha embaixo do material de origem, isto é o material de origem. O que disser aqui sobre textura se transfere bem diretamente para o solo.',
+  'Que el mapa nombre el sedimento no dice cómo llegó, y eso cambia el predio: un aluvión de río deja capas de texturas alternadas y napa cerca; un depósito de ladera deja material grueso y pendiente; el loess deja limo parejo y profundo, y también una erodibilidad muy alta apenas se lo descubre.':
+    'O fato de o mapa nomear o sedimento não diz como ele chegou, e isso muda a propriedade: um alúvio de rio deixa camadas de texturas alternadas e lençol freático perto; um depósito de encosta deixa material grosso e declividade; o loess deixa silte uniforme e profundo, e também uma erodibilidade muito alta assim que é descoberto.',
+  'Material orgánico: carbón o turba': 'Material orgânico: carvão ou turfa',
+  'Carbón, lignito o turba en el material de origen. Son suelos y sustratos con mucho carbono, típicamente ácidos, y con un comportamiento hidrológico propio.':
+    'Carvão, linhito ou turfa no material de origem. São solos e substratos com muito carbono, tipicamente ácidos, e com um comportamento hidrológico próprio.',
+  'Si hay turba, manda la regla de la turba sobre todo lo demás: drenarla libera el carbono acumulado durante milenios y el terreno se hunde de forma irreversible. El panel de suelo lo detecta aparte, y si lo dice, eso es lo que hay que leer.':
+    'Se há turfa, manda a regra da turfa sobre todo o resto: drená-la libera o carbono acumulado durante milênios e o terreno afunda de forma irreversível. O painel de solo a detecta à parte, e se ele disser isso, é isso que é preciso ler.',
+  'La unidad del mapa junta varias litologías': 'A unidade do mapa junta várias litologias',
+  'El mapa nombra rocas de familias distintas para esta misma unidad, así que no hay una herencia única que anunciar: depende de cuál aflore bajo el predio. Abajo están todas las litologías que declara la unidad.':
+    'O mapa nomeia rochas de famílias diferentes para esta mesma unidade, então não há uma herança única a anunciar: depende de qual aflora sob a propriedade. Abaixo estão todas as litologias que a unidade declara.',
+  'Es una señal de que la unidad es gruesa para el tamaño de un campo. Si el suelo medido no se parece a lo que predice el clima, la respuesta probablemente esté acá adentro, pero hace falta un mapa de más detalle o una calicata para saber cuál.':
+    'É um sinal de que a unidade é grossa para o tamanho de uma fazenda. Se o solo medido não se parece com o que o clima prevê, a resposta provavelmente está aqui dentro, mas é preciso um mapa com mais detalhe ou uma trincheira para saber qual.',
+
+  // ─── Clima: heladas y corrección por altura ────────────────────────────────
+  'Sin riesgo significativo de heladas (todo el año).':
+    'Sem risco significativo de geadas (o ano todo).',
+  'Riesgo de heladas prácticamente todo el año (clima frío de altura).':
+    'Risco de geadas praticamente o ano todo (clima frio de altitude).',
+  'Período libre de heladas muy acotado.': 'Período livre de geadas muito limitado.',
+  'Período libre de heladas aproximado: {mes} (~1 mes).':
+    'Período livre de geadas aproximado: {mes} (~1 mês).',
+  'Período libre de heladas aproximado: {ini}–{fin} (~{meses} meses).':
+    'Período livre de geadas aproximado: {ini}–{fin} (~{meses} meses).',
+  'El predio está {desnivel} m más arriba que la celda de la que sale el dato climático ({celda} m), así que la temperatura se corrigió {delta} °C con el gradiente estándar de {gradiente} °C por kilómetro: acá hace más frío que en el promedio de la celda.':
+    'A propriedade está {desnivel} m mais acima que a célula da qual sai o dado climático ({celda} m), então a temperatura foi corrigida em {delta} °C com o gradiente padrão de {gradiente} °C por quilômetro: aqui faz mais frio que na média da célula.',
+  'El predio está {desnivel} m más abajo que la celda de la que sale el dato climático ({celda} m), así que la temperatura se corrigió +{delta} °C con el gradiente estándar de {gradiente} °C por kilómetro: acá hace más calor que en el promedio de la celda.':
+    'A propriedade está {desnivel} m mais abaixo que a célula da qual sai o dado climático ({celda} m), então a temperatura foi corrigida em +{delta} °C com o gradiente padrão de {gradiente} °C por quilômetro: aqui faz mais calor que na média da célula.',
+  'La diferencia de altura es grande y el gradiente real varía con la humedad, así que esta corrección es gruesa: si tenés una estación cerca, cargá el dato.':
+    'A diferença de altitude é grande e o gradiente real varia com a umidade, então esta correção é grosseira: se você tem uma estação por perto, carregue o dado.',
+
+  // ─── Clima: la serie diaria escalada a la lluvia local ─────────────────────
+  'Un mes de la serie viene prácticamente en cero, así que ahí no hay cociente que calcular y se aplicó el factor del año. El escalado reparte la lluvia que el modelo ya puso: no la crea en un mes donde no puso ninguna.':
+    'Um mês da série vem praticamente em zero, então ali não há quociente a calcular e se aplicou o fator do ano. O escalonamento reparte a chuva que o modelo já pôs: não a cria em um mês em que não pôs nenhuma.',
+  '{meses} meses de la serie vienen prácticamente en cero, así que ahí no hay cociente que calcular y se aplicó el factor del año. El escalado reparte la lluvia que el modelo ya puso: no la crea en un mes donde no puso ninguna.':
+    '{meses} meses da série vêm praticamente em zero, então ali não há quociente a calcular e se aplicou o fator do ano. O escalonamento reparte a chuva que o modelo já pôs: não a cria em um mês em que não pôs nenhuma.',
+  'La tormenta de diseño no se calibró: sigue saliendo de la serie cruda. El escalado lineal corrige la media por construcción y no corrige la distribución: multiplicar el cuantil de Gumbel por el mismo factor sería afirmar que el sesgo del reanálisis es proporcional en toda la distribución, y para eso hace falta mapeo de cuantiles, que pide la serie diaria de la estación y no un total. Con esa tormenta se dimensionan vertederos y alcantarillas.':
+    'A chuva de projeto não foi calibrada: continua saindo da série bruta. O escalonamento linear corrige a média por construção e não corrige a distribuição: multiplicar o quantil de Gumbel pelo mesmo fator seria afirmar que o viés da reanálise é proporcional em toda a distribuição, e para isso é preciso mapeamento de quantis, que pede a série diária da estação e não um total. Com essa chuva se dimensionam vertedouros e bueiros.',
+  'La racha seca tampoco se movió, y no por una decisión: multiplicar los milímetros de cada día no vuelve húmedo ningún día seco. Si el sesgo está en cuántos días llueve y no en cuánto, el escalado no lo ve.':
+    'A estiagem também não mudou, e não por uma decisão: multiplicar os milímetros de cada dia não torna úmido nenhum dia seco. Se o viés está em quantos dias chove e não em quanto, o escalonamento não o vê.',
+  'El total del año quedó donde estaba: lo que esta calibración corrigió es en qué meses llueve. El balance hídrico y el período de crecimiento sí cambian —son mes a mes—; los totales anuales, no.':
+    'O total do ano ficou onde estava: o que esta calibração corrigiu é em que meses chove. O balanço hídrico e o período de crescimento mudam, sim —são mês a mês—; os totais anuais, não.',
+  'El dato local es un {pct} % más lluvioso que la serie, así que la tormenta de diseño sin calibrar queda del lado corto. Para dimensionar lo que tiene que aguantar el agua conviene equivocarse para arriba: tomar el período de retorno siguiente es la forma barata de cubrirlo mientras no haya una serie diaria de estación.':
+    'O dado local é {pct} % mais chuvoso que a série, então a chuva de projeto sem calibrar fica do lado curto. Para dimensionar o que tem de aguentar a água convém errar para cima: tomar o período de retorno seguinte é a forma barata de cobrir isso enquanto não houver uma série diária de estação.',
+  'El dato local es un {pct} % menos lluvioso que la serie, así que la tormenta de diseño sin calibrar queda del lado prudente para vertederos y alcantarillas. Para lo contrario —saber si el agua alcanza— el que manda es el total calibrado, y ese ya está aplicado.':
+    'O dado local é {pct} % menos chuvoso que a série, então a chuva de projeto sem calibrar fica do lado prudente para vertedouros e bueiros. Para o contrário —saber se a água é suficiente— quem manda é o total calibrado, e esse já está aplicado.',
+  'El factor es {factor}×, fuera de la banda {min}–{max}× en la que un solo número describe el sesgo de una grilla. Una diferencia así no suele ser un sesgo: suele ser que la estación y el predio no están en el mismo régimen —otra ladera, otra altura, otro lado de la cuenca—. Vale la pena revisar de dónde salió el dato antes de apoyar una obra en esto.':
+    'O fator é {factor}×, fora da faixa {min}–{max}× em que um único número descreve o viés de uma grade. Uma diferença assim não costuma ser um viés: costuma ser que a estação e a propriedade não estão no mesmo regime —outra encosta, outra altitude, outro lado da bacia—. Vale a pena revisar de onde saiu o dado antes de apoiar uma obra nisto.',
+
+  // ─── De dónde sale cada dato: las piezas de una fuente ─────────────────────
+  'NASA POWER Climatology (promedio {desde}–{hasta})':
+    'NASA POWER Climatology (média {desde}–{hasta})',
+  'Daymet V4 R1, celda de 1 km (promedio {desde}–{hasta}) — Thornton et al., ORNL DAAC':
+    'Daymet V4 R1, célula de 1 km (média {desde}–{hasta}) — Thornton et al., ORNL DAAC',
+  'Daymet V4 R1, celda de 1 km': 'Daymet V4 R1, célula de 1 km',
+  'viento de NASA POWER': 'vento da NASA POWER',
+  'CHIRPS ~5 km ({anios} años)': 'CHIRPS ~5 km ({anios} anos)',
+  'precipitación calibrada con {fuente}': 'precipitação calibrada com {fuente}',
+  'precipitación calibrada': 'precipitação calibrada',
+  'temperatura corregida por altura ({delta} °C)':
+    'temperatura corrigida por altitude ({delta} °C)',
+  'Open-Meteo / ERA5 (reanálisis, ~10 km)': 'Open-Meteo / ERA5 (reanálise, ~10 km)',
+  'lluvia escalada a {mm} mm/año ({fuente})': 'chuva escalonada para {mm} mm/ano ({fuente})',
+  'lluvia escalada a {mm} mm/año': 'chuva escalonada para {mm} mm/ano',
+  'agua útil y grupo hidrológico por pedotransferencia Saxton-Rawls (2006) — orientativo':
+    'água disponível e grupo hidrológico por pedotransferência Saxton-Rawls (2006) — orientativo',
+  'el píxel del punto no tiene dato: el valor es del más cercano con dato, a {km} km':
+    'o pixel do ponto não tem dado: o valor é do mais próximo com dado, a {km} km',
+  '{unidad} — componente {componente} ({pct}% de la unidad)':
+    '{unidad} — componente {componente} ({pct}% da unidade)',
+  '{unidad} — componente {componente}': '{unidad} — componente {componente}',
+  'unidad cartográfica sin nombre': 'unidade cartográfica sem nome',
+  'componente dominante': 'componente dominante',
+  'drenaje: {clase}': 'drenagem: {clase}',
+  'agua útil, conductividad y grupo hidrológico medidos a campo':
+    'água disponível, condutividade e grupo hidrológico medidos em campo',
+  'nitrógeno estimado con C:N ≈ 10 — orientativo': 'nitrogênio estimado com C:N ≈ 10 — orientativo',
+  'ESA WorldCover 10 m (2021) vía Microsoft Planetary Computer — orientativo':
+    'ESA WorldCover 10 m (2021) via Microsoft Planetary Computer — orientativo',
+  'Gumbel (momentos) sobre máximos anuales de P24h':
+    'Gumbel (momentos) sobre máximos anuais de P24h',
+
+  // ─── El clima futuro del predio ────────────────────────────────────────────
+  'Es un escenario, no un pronóstico. SSP2-4.5 describe un mundo posible con emisiones intermedias; que sea el más citado no lo hace el que va a pasar.':
+    'É um cenário, não uma previsão. O SSP2-4.5 descreve um mundo possível com emissões intermediárias; ser o mais citado não faz dele o que vai acontecer.',
+  'El mapa es de 1 km. Alcanza para el régimen de la zona, no para el fondo de tu valle: un bajo helador o una ladera al reparo pueden desmentirlo dentro del mismo píxel.':
+    'O mapa é de 1 km. Serve para o regime da região, não para o fundo do seu vale: uma baixada sujeita a geadas ou uma encosta abrigada podem desmenti-lo dentro do mesmo pixel.',
+  'SSP2-4.5 es el escenario del medio. Hay uno más benigno y uno bastante peor, y ninguno de los dos está en esta pantalla.':
+    'O SSP2-4.5 é o cenário do meio. Há um mais benigno e um bem pior, e nenhum dos dois está nesta tela.',
+  'La decisión de qué plantar se toma a veinte o treinta años, y el mapa disponible cubre 2071-2099: lo que ves es un clima más tardío y por lo tanto más marcado que el del horizonte de tu plantación. Leelo como la dirección en la que se mueve el lugar, no como la fecha en la que llega.':
+    'A decisão do que plantar se toma para vinte ou trinta anos, e o mapa disponível cobre 2071-2099: o que você vê é um clima mais tardio e, portanto, mais marcado que o do horizonte da sua plantação. Leia-o como a direção em que o lugar se move, não como a data em que chega.',
+  'Cambia el régimen de fondo, no un matiz: lo que hay que rediseñar es el agua del predio —cuánta se junta, dónde se guarda, cuánto tiempo dura— antes que la lista de plantas.':
+    'Muda o regime de fundo, não um matiz: o que é preciso redesenhar é a água da propriedade —quanta se junta, onde se guarda, quanto tempo dura— antes da lista de plantas.',
+  'El destino es árido o semiárido: cosecha de agua, sombra y cobertura del suelo dejan de ser mejoras y pasan a ser la estructura del sistema.':
+    'O destino é árido ou semiárido: captação de água, sombra e cobertura do solo deixam de ser melhorias e passam a ser a estrutura do sistema.',
+  'El destino es tropical: el problema se da vuelta y pasa a ser el exceso —drenaje, lavado de nutrientes y hongos— más que la falta.':
+    'O destino é tropical: o problema se inverte e passa a ser o excesso —drenagem, lavagem de nutrientes e fungos— mais que a falta.',
+  'Se afloja el frío: van a entrar especies que hoy no cierran ciclo, y a salir las que necesitan horas de frío para cuajar.':
+    'O frio diminui: vão entrar espécies que hoje não fecham o ciclo, e vão sair as que precisam de horas de frio para vingar.',
+  'Se corre la estación de las lluvias. El calendario de siembra que sirve hoy va a estar desfasado, y las obras de agua tienen que dimensionarse para el reparto nuevo, no para el actual.':
+    'A estação das chuvas se desloca. O calendário de semeadura que serve hoje vai ficar defasado, e as obras de água têm de ser dimensionadas para a distribuição nova, não para a atual.',
+  'El verano pasa a ser la estación seca: el almacenamiento de invierno deja de ser opcional.':
+    'O verão passa a ser a estação seca: o armazenamento de inverno deixa de ser opcional.',
+  'El invierno pasa a ser la estación seca: la reserva se llena en verano y tiene que durar la mitad fría del año.':
+    'O inverno passa a ser a estação seca: a reserva se enche no verão e tem de durar a metade fria do ano.',
+  'Cambia el rigor térmico. El régimen de lluvia se mantiene, pero la lista de especies no: hay que revisar qué aguanta el verano nuevo y qué se queda sin las horas de frío que pedía.':
+    'Muda o rigor térmico. O regime de chuva se mantém, mas a lista de espécies não: é preciso revisar o que aguenta o verão novo e o que fica sem as horas de frio que pedia.',
+  'El movimiento es dentro del mismo grupo climático: el diseño de fondo sigue en pie y lo que corresponde es ajustar variedades, no replantear el sistema.':
+    'O movimento é dentro do mesmo grupo climático: o desenho de fundo continua de pé e o que cabe é ajustar variedades, não repensar o sistema.',
+  'Lo que se planta hoy y tarda décadas —monte, frutales, cortinas— conviene elegirlo con la lista del clima futuro, aunque la huerta anual se siga manejando con la del presente.':
+    'O que se planta hoje e leva décadas —mata, fruteiras, quebra-ventos— convém escolher com a lista do clima futuro, ainda que a horta anual continue sendo conduzida com a do presente.',
+
+  // ─── El contexto del predio: qué falta y con qué se reemplaza ──────────────
+  'Descripción a escala de bioma: todavía no tenemos ficha regional para {ecorregion}, así que no listamos especies ni saberes locales.':
+    'Descrição em escala de bioma: ainda não temos ficha regional para {ecorregion}, então não listamos espécies nem saberes locais.',
+  'No se pudo consultar la ecorregión. Mostramos sólo la clasificación climática: fuera de Sudamérica la ficha del ecosistema se elige por la ecorregión, y sin ese dato preferimos no adivinarla.':
+    'Não foi possível consultar a ecorregião. Mostramos só a classificação climática: fora da América do Sul a ficha do ecossistema é escolhida pela ecorregião, e sem esse dado preferimos não adivinhar.',
+  'Tu predio es {codigo} y todavía no tenemos análogos documentados para esa clase. Mostramos los de {clase}, la más parecida en régimen de temperatura y lluvia.':
+    'Sua propriedade é {codigo} e ainda não temos análogos documentados para essa classe. Mostramos os de {clase}, a mais parecida em regime de temperatura e chuva.',
+
+  // ─── Volúmenes en litros ───────────────────────────────────────────────────
+  '1 millón de litros': '1 milhão de litros',
+  '{n} millones de litros': '{n} milhões de litros',
+  '{n} litros': '{n} litros',
+
+  // ─── El límite del alero ───────────────────────────────────────────────────
+  'El alero decide cuánto sol directo entra por la abertura. No decide la temperatura adentro: eso lo deciden además la masa, la aislación y la ventilación, que este cálculo no mira.':
+    'O beiral decide quanto sol direto entra pela abertura. Não decide a temperatura lá dentro: isso depende também da massa, do isolamento e da ventilação, que este cálculo não olha.',
+
+  // ─── El tapiz del cauce empastado ──────────────────────────────────────────
+  'tapiz excelente y muy alto, del orden de 75 a 90 cm':
+    'cobertura excelente e muito alta, da ordem de 75 a 90 cm',
+  'tapiz bueno sin cortar, del orden de 30 a 50 cm':
+    'cobertura boa sem cortar, da ordem de 30 a 50 cm',
+  'tapiz bueno, del orden de 15 a 20 cm, o más alto con semilla':
+    'cobertura boa, da ordem de 15 a 20 cm, ou mais alta com semente',
+  'tapiz bueno cortado, del orden de 5 a 15 cm': 'cobertura boa cortada, da ordem de 5 a 15 cm',
+  'cortado a 4 cm, o rastrojo quemado': 'cortada a 4 cm, ou palhada queimada',
+  'Gramilla (Cynodon dactylon)': 'Grama-bermuda (Cynodon dactylon)',
+  'Eremochloa ophiuroides': 'Eremochloa ophiuroides',
+  'Buchloe dactyloides': 'Buchloe dactyloides',
+  'Poa pratensis': 'Poa pratensis',
+  'Bouteloua gracilis': 'Bouteloua gracilis',
+  'Mezcla de gramíneas': 'Mistura de gramíneas',
+  'Eragrostis curvula': 'Eragrostis curvula',
+  'Bothriochloa ischaemum': 'Bothriochloa ischaemum',
+  'Alfalfa (Medicago sativa)': 'Alfafa (Medicago sativa)',
+  'Lespedeza sericea': 'Lespedeza sericea',
+  'Lespedeza striata': 'Lespedeza striata',
+  'Pasto sudán (Sorghum × drummondii)': 'Capim-sudão (Sorghum × drummondii)',
+
+  // ─── Los biomas de RESOLVE ─────────────────────────────────────────────────
+  'Bosque tropical y subtropical húmedo': 'Floresta tropical e subtropical úmida',
+  'Bosque tropical y subtropical seco': 'Floresta tropical e subtropical seca',
+  'Bosque tropical de coníferas': 'Floresta tropical de coníferas',
+  'Bosque templado caducifolio y mixto': 'Floresta temperada caducifólia e mista',
+  'Bosque templado de coníferas': 'Floresta temperada de coníferas',
+  'Bosque boreal / taiga': 'Floresta boreal / taiga',
+  'Sabana y pastizal tropical': 'Savana e campo tropical',
+  'Pastizal templado': 'Campo temperado',
+  'Pastizal y sabana inundable': 'Campo e savana inundável',
+  'Pastizal y matorral montano': 'Campo e matagal montano',
+  'Tundra': 'Tundra',
+  'Bosque y matorral mediterráneo': 'Floresta e matagal mediterrâneo',
+  'Desierto y matorral xerófilo': 'Deserto e matagal xerófilo',
+  'Roca y hielo': 'Rocha e gelo',
+
+  // ─── Los censos: por qué falta la segunda fuente y qué dice cada licencia ───
+  'la consulta pública pide clave y la única copia abierta no declara licencia de reutilización':
+    'a consulta pública pede senha e a única cópia aberta não declara licença de reutilização',
+  'la ley y el decreto que lo crean están publicados, pero la base no: no hay tabla, consulta ni descarga':
+    'a lei e o decreto que o criam estão publicados, mas a base não: não há tabela, consulta nem download',
+  'el archivo de 9.332 localidades se baja entero, pero no declara ninguna licencia de reutilización':
+    'o arquivo de 9.332 localidades pode ser baixado inteiro, mas não declara nenhuma licença de reutilização',
+  'el sitio se publica bajo CC BY-ND 3.0, que prohíbe las obras derivadas: montar la capa sería una':
+    'o site é publicado sob CC BY-ND 3.0, que proíbe as obras derivadas: montar a camada seria uma',
+  'el catálogo no declara qué se puede hacer con él y su sitio no abre desde acá: sin eso, montar los 71 pueblos sería publicar una lista de identidades sin permiso':
+    'o catálogo não declara o que se pode fazer com ele e o site não abre daqui: sem isso, montar os 71 povos seria publicar uma lista de identidades sem permissão',
+  'un registro nacional de comunidades indígenas comparable al del INAI argentino':
+    'um registro nacional de comunidades indígenas comparável ao do INAI argentino',
+  'no se encontró publicado; queda por revisar el Registro de Información Catastral, que inscribe tierras comunales y podría cambiar esta respuesta':
+    'não foi encontrado publicado; falta revisar o Registro de Información Catastral, que inscreve terras comunais e poderia mudar esta resposta',
+  '23 de febrero de 2024': '23 de fevereiro de 2024',
+  '23,2 millones': '23,2 milhões',
+  'sale del cuestionario ampliado, que es una muestra, y el INEGI la publica redondeada: repartir un número redondeado por municipio sería inventarlo':
+    'sai do questionário ampliado, que é uma amostra, e o INEGI a publica arredondada: repartir um número arredondado por município seria inventá-lo',
+  'Licencia de Uso de la Información Pública del Gobierno Paraguayo (Decreto 4064/2015)':
+    'Licença de Uso da Informação Pública do Governo Paraguaio (Decreto 4064/2015)',
+  'uso comercial contemplado por el INEI, citando la fuente':
+    'uso comercial contemplado pelo INEI, citando a fonte',
+  'política de datos abiertos del IBGE, citando la fuente':
+    'política de dados abertos do IBGE, citando a fonte',
+  'Términos de Libre Uso de la Información del INEGI, que permiten la explotación comercial citando la fuente':
+    'Termos de Livre Uso da Informação do INEGI, que permitem a exploração comercial citando a fonte',
+  'las sumas por entidad y por país las hace acequia a partir de los municipios del ITER; el INEGI no las avala':
+    'as somas por estado e por país quem faz é acequia, a partir dos municípios do ITER; o INEGI não as avaliza',
+  'Creative Commons Attribution, declarada en el propio dataset del portal de datos abiertos del INE':
+    'Creative Commons Attribution, declarada no próprio dataset do portal de dados abertos do INE',
+
+  // ─── Los países que entran con la cifra nacional ───────────────────────────
+  'Bolivia': 'Bolívia',
+  'Todas las personas censadas. Desde los siete años respondía cada persona; por los menores informaba quien estaba a cargo.':
+    'Todas as pessoas recenseadas. A partir dos sete anos cada pessoa respondia por si; pelos menores respondia quem estava a cargo.',
+  'personas que respondieron la pregunta': 'pessoas que responderam à pergunta',
+  'Los términos del INE no otorgan una licencia abierta y condicionan el uso comercial':
+    'Os termos do INE não outorgam uma licença aberta e condicionam o uso comercial',
+  'el INE publica los tabulados por departamento, provincia y municipio, pero sus términos no otorgan una licencia que permita montarlos en un producto pago. Se pidió la autorización por escrito':
+    'o INE publica as tabelas por departamento, província e município, mas seus termos não outorgam uma licença que permita montá-las em um produto pago. A autorização foi pedida por escrito',
+  'La respuesta afirmativa incluye, en la misma pregunta, a quienes se autoidentifican como afrobolivianos: el número no separa unos de otros.':
+    'A resposta afirmativa inclui, na mesma pergunta, quem se autoidentifica como afroboliviano: o número não separa uns dos outros.',
+  'La base son 11.124.437 personas y no las 11.365.333 censadas, porque el cuadro excluye 240.896 casos sin respuesta.':
+    'A base são 11.124.437 pessoas e não as 11.365.333 recenseadas, porque a tabela exclui 240.896 casos sem resposta.',
+  'De las respuestas afirmativas, 83.684 no nombran un pueblo. Eso no es lo mismo que no haber contestado.':
+    'Das respostas afirmativas, 83.684 não nomeiam um povo. Isso não é o mesmo que não ter respondido.',
+  'El listado de pueblos del INE es referencial y no vinculante: el propio organismo aclara que Bolivia no tiene un listado oficial.':
+    'A lista de povos do INE é referencial e não vinculante: o próprio órgão esclarece que a Bolívia não tem uma lista oficial.',
+  'Colombia': 'Colômbia',
+  'Todas las personas residentes habituales censadas, incluidas las de Lugares Especiales de Alojamiento.':
+    'Todas as pessoas residentes habituais recenseadas, incluídas as de Lugares Especiais de Alojamento.',
+  'El DANE autoriza citar la información, pero pide visto bueno escrito para reproducir datos en un medio abierto a múltiples usuarios':
+    'O DANE autoriza citar a informação, mas pede aprovação por escrito para reproduzir dados em um meio aberto a múltiplos usuários',
+  'el DANE autoriza citar, pero pide visto bueno escrito antes de reproducir los tabulados en un medio que los ponga a disposición de muchos usuarios. Se pidió esa autorización. Los resguardos indígenas de la ANT, que sí tienen licencia abierta, son otra capa y van aparte':
+    'o DANE autoriza citar, mas pede aprovação por escrito antes de reproduzir as tabelas em um meio que as ponha à disposição de muitos usuários. Essa autorização foi pedida. Os resguardos indígenas da ANT, que têm licença aberta, são outra camada e vão à parte',
+  'No se muestra un porcentaje porque el 4,4 % que difunde el DANE usa como denominador a quienes informaron pertenencia étnica, no a las personas censadas. Dividir por la población daría otro número y contradiría a la fuente.':
+    'Não se mostra uma porcentagem porque os 4,4 % que o DANE divulga usam como denominador quem informou pertencimento étnico, não as pessoas recenseadas. Dividir pela população daria outro número e contradiria a fonte.',
+  'Hay 22.298 personas registradas como indígenas sin pueblo especificado. No son un pueblo.':
+    'Há 22.298 pessoas registradas como indígenas sem povo especificado. Não são um povo.',
+  'El cuadro de hogares particulares da 1.876.752 personas sobre otro universo. No contradice este total: mide otra cosa.':
+    'A tabela de domicílios particulares dá 1.876.752 pessoas sobre outro universo. Não contradiz este total: mede outra coisa.',
+  'Esta cifra no dice dónde están los resguardos ni si el predio linda con uno.':
+    'Este número não diz onde ficam os resguardos nem se a propriedade faz divisa com um.',
+  'Ecuador': 'Equador',
+  'Todas las personas residentes habituales censadas en el Ecuador.':
+    'Todas as pessoas residentes habituais recenseadas no Equador.',
+  'personas censadas': 'pessoas recenseadas',
+  'El archivo censal no adjunta una licencia estándar al recurso':
+    'O arquivo do censo não anexa uma licença padrão ao recurso',
+  'el tabulado del INEC llega hasta la parroquia, pero el archivo no adjunta licencia y hace falta una confirmación escrita para redistribuirlo en un producto pago. Se pidió, junto con el turno en el formulario de requerimientos de información':
+    'a tabela do INEC chega até a paróquia, mas o arquivo não anexa licença e é preciso uma confirmação por escrito para redistribuí-la em um produto pago. Foi pedida, junto com o agendamento no formulário de requisições de informação',
+  'El primer informe del censo difundió 1.301.887 personas y el tabulado publicado después da 1.302.057: una diferencia de 170. Va el número más nuevo.':
+    'O primeiro relatório do censo divulgou 1.301.887 pessoas e a tabela publicada depois dá 1.302.057: uma diferença de 170. Vai o número mais novo.',
+  'Hay 17.675 personas en «No sabe/No responde» y 1.420 en «Otras nacionalidades/Otros Pueblos». Ninguna de las dos es un pueblo.':
+    'Há 17.675 pessoas em «No sabe/No responde» e 1.420 em «Otras nacionalidades/Otros Pueblos». Nenhuma das duas é um povo.',
+  'Esta cifra no dice dónde están las comunas, comunidades, pueblos o nacionalidades: el registro de la SGDPN no tiene geometría.':
+    'Este número não diz onde ficam as comunas, comunidades, povos ou nacionalidades: o registro da SGDPN não tem geometria.',
+  'Uruguay': 'Uruguai',
+  'Población total. Cada persona marca Sí o No en cada una de las cinco ascendencias.':
+    'População total. Cada pessoa marca Sim ou Não em cada uma das cinco ascendências.',
+  'personas, población ponderada al 31 de mayo de 2023':
+    'pessoas, população ponderada em 31 de maio de 2023',
+  'Los cuadros del Anuario no adjuntan una licencia estándar de reutilización':
+    'As tabelas do Anuário não anexam uma licença padrão de reutilização',
+  'los cuadros del Anuario dan porcentajes por departamento, pero no adjuntan licencia y no publican totales absolutos. Los microdatos, que sí los tendrían, exigen aceptar condiciones que prohíben redistribuirlos. Se pidió al INE el total oficial y la autorización':
+    'as tabelas do Anuário dão porcentagens por departamento, mas não anexam licença e não publicam totais absolutos. Os microdados, que os teriam, exigem aceitar condições que proíbem redistribuí-los. O total oficial e a autorização foram pedidos ao INE',
+  'Acá no hay un total de personas: el INE publica 6,3 % redondeado a un decimal y no un número absoluto. Multiplicarlo por la población daría una estimación nuestra, no el dato oficial.':
+    'Aqui não há um total de pessoas: o INE publica 6,3 % arredondado a uma casa decimal e não um número absoluto. Multiplicá-lo pela população daria uma estimativa nossa, não o dado oficial.',
+  'La pregunta es por ascendencia, no por pertenencia a un pueblo. El cuestionario no enumera Charrúa, Chaná ni ningún otro.':
+    'A pergunta é por ascendência, não por pertencimento a um povo. O questionário não enumera Charrúa, Chaná nem nenhum outro.',
+  'Cada persona podía responder Sí a más de una ascendencia, así que las cinco categorías no son excluyentes y no se suman.':
+    'Cada pessoa podia responder Sim a mais de uma ascendência, então as cinco categorias não são excludentes e não se somam.',
+  'No se encontró un padrón nacional de comunidades. Eso no dice que no existan: dice que no encontramos un registro administrativo reutilizable.':
+    'Não foi encontrado um cadastro nacional de comunidades. Isso não diz que não existam: diz que não encontramos um registro administrativo reutilizável.',
+  'Canadá': 'Canadá',
+  'Población en hogares particulares. El porcentaje que publica StatCan se calcula sobre ese universo y no sobre la población total censada, así que acá no se recalcula.':
+    'População em domicílios particulares. A porcentagem que o StatCan publica é calculada sobre esse universo e não sobre a população total recenseada, então aqui não se recalcula.',
+  'First Nations': 'First Nations',
+  'Métis': 'Métis',
+  'Inuit': 'Inuit',
+  'Statistics Canada Open Licence: permite uso comercial, adaptación y redistribución con atribución':
+    'Statistics Canada Open Licence: permite uso comercial, adaptação e redistribuição com atribuição',
+  'acá no falta permiso: la licencia de StatCan alcanza de sobra. Falta el relevamiento provincial y de las reservas, que es otro trabajo':
+    'aqui não falta permissão: a licença do StatCan é mais do que suficiente. Falta o levantamento provincial e das reservas, que é outro trabalho',
+  'Son tres pueblos distintos y no uno: First Nations, Métis e Inuit. El total no los reemplaza y StatCan no los funde en una palabra.':
+    'São três povos distintos e não um: First Nations, Métis e Inuit. O total não os substitui e o StatCan não os funde em uma palavra.',
+  'Los tres números del desglose no suman el total. StatCan redondea a múltiplos de 5, y además 64.080 personas declararon más de una identidad indígena o una no contemplada en la lista.':
+    'Os três números do detalhamento não somam o total. O StatCan arredonda para múltiplos de 5 e, além disso, 64.080 pessoas declararam mais de uma identidade indígena ou uma não contemplada na lista.',
+  'Esta cifra no dice dónde están las reservas ni los territorios de los tratados, ni si el predio cae en uno.':
+    'Este número não diz onde ficam as reservas nem os territórios dos tratados, nem se a propriedade cai em um deles.',
+  'Estados Unidos': 'Estados Unidos',
+  'Toda la población residente de los 50 estados y el Distrito de Columbia. Puerto Rico se releva aparte y no está en el total.':
+    'Toda a população residente dos 50 estados e do Distrito de Colúmbia. Porto Rico é recenseado à parte e não está no total.',
+  'habitantes de los 50 estados y el Distrito de Columbia':
+    'habitantes dos 50 estados e do Distrito de Colúmbia',
+  'ninguna de las páginas oficiales declara una licencia con esas palabras. Como obra del gobierno federal probablemente no tenga derecho de autor, pero eso es una deducción nuestra y no una autorización':
+    'nenhuma das páginas oficiais declara uma licença com essas palavras. Como obra do governo federal provavelmente não tem direito autoral, mas isso é uma dedução nossa e não uma autorização',
+  'el dato local existe y está descargable —hay 704 áreas AIANNH en el archivo nacional, y baja hasta el bloque—, así que acá no falta trabajo: falta una declaración escrita de que se puede usar comercialmente':
+    'o dado local existe e pode ser baixado —há 704 áreas AIANNH no arquivo nacional, e chega até a quadra—, então aqui não falta trabalho: falta uma declaração por escrito de que pode ser usado comercialmente',
+  'Hay dos cifras oficiales y ésta es la más chica. «AIAN alone» son 3.727.135 personas; «AIAN alone or in combination» son 9.666.058. Mostramos la primera porque cuenta personas que no se superponen con otra raza, mientras la segunda cuenta respuestas: la propia tabla del Census Bureau advierte que la suma de «alone or in combination» pasa la población total del país. Las dos son oficiales y no se suman entre sí.':
+    'Há dois números oficiais e este é o menor. «AIAN alone» são 3.727.135 pessoas; «AIAN alone or in combination» são 9.666.058. Mostramos o primeiro porque conta pessoas que não se sobrepõem com outra raça, enquanto o segundo conta respostas: a própria tabela do Census Bureau adverte que a soma de «alone or in combination» passa da população total do país. Os dois são oficiais e não se somam entre si.',
+  'La casilla del censo incluye expresamente a indígenas de América Latina —da como ejemplos «Mayan» y «Aztec»—, así que no todas las personas contadas pertenecen a pueblos de Estados Unidos.':
+    'A opção do censo inclui expressamente indígenas da América Latina —dá como exemplos «Mayan» e «Aztec»—, então nem todas as pessoas contadas pertencem a povos dos Estados Unidos.',
+  'No hay desagregado por pueblo acá. El censo pide escribir la tribu, pero los conteos por tribu se publican en otro archivo que no relevamos.':
+    'Não há detalhamento por povo aqui. O censo pede que se escreva a tribo, mas as contagens por tribo são publicadas em outro arquivo que não levantamos.',
+  'La lista federal de 575 entidades tribales reconocidas (Federal Register, 30/01/2026) es otra cosa: son nombres legales de gobiernos tribales, no rótulos del censo, y no se emparejan con esta cifra.':
+    'A lista federal de 575 entidades tribais reconhecidas (Federal Register, 30/01/2026) é outra coisa: são nomes legais de governos tribais, não rótulos do censo, e não se emparelham com este número.',
+  'Esta cifra no dice dónde están las reservas ni si el predio cae en una.':
+    'Este número não diz onde ficam as reservas nem se a propriedade cai em uma.',
+  'Panamá': 'Panamá',
+  'Población censada (4.064.780 personas).': 'População recenseada (4.064.780 pessoas).',
+  'personas censadas en 2023': 'pessoas recenseadas em 2023',
+  'La página de publicación declara CC BY 4.0 en su bloque de licencia y «Todos los derechos reservados» en el pie: se contradice, así que hasta confirmarlo por escrito se trata como cita':
+    'A página de publicação declara CC BY 4.0 no seu bloco de licença e «Todos los derechos reservados» no rodapé: contradiz-se, então até que se confirme por escrito é tratada como citação',
+  'el Cuadro 20 desagrega por provincia y comarca indígena, pero la licencia de la publicación se contradice consigo misma y hasta aclararlo sólo se cita la cifra nacional':
+    'a Tabela 20 desagrega por província e comarca indígena, mas a licença da publicação contradiz a si mesma e até que se esclareça só se cita o número nacional',
+  'El 17,2 % es sobre la población censada del país, no sobre la población de las comarcas.':
+    'Os 17,2 % são sobre a população recenseada do país, não sobre a população das comarcas.',
+  '«Otro grupo indígena» son 45.498 personas: es una categoría grande que no es un pueblo y que no se reparte entre los demás.':
+    '«Otro grupo indígena» são 45.498 pessoas: é uma categoria grande que não é um povo e que não se reparte entre os demais.',
+  'El cuadro lista «Naso» y «Teribe» como filas separadas. Son los rótulos de la fuente y no se unifican acá, aunque otras fuentes los traten como un mismo pueblo.':
+    'A tabela lista «Naso» e «Teribe» como linhas separadas. São os rótulos da fonte e não são unificados aqui, ainda que outras fontes os tratem como um mesmo povo.',
+  'La población afrodescendiente (1.286.857 según el comentario del INEC) es otra pregunta y no está incluida en este total.':
+    'A população afrodescendente (1.286.857 segundo o comentário do INEC) é outra pergunta e não está incluída neste total.',
+  'Nicaragua': 'Nicarágua',
+  'Todas las personas residentes en el país. El censo 2005 registró 5.142.098 personas.':
+    'Todas as pessoas residentes no país. O censo 2005 registrou 5.142.098 pessoas.',
+  'No se encontró una licencia publicada del INIDE':
+    'Não foi encontrada uma licença publicada do INIDE',
+  'el Resumen Censal sólo desagrega por área urbana y rural, no por territorio, y no declara licencia. Además el dato es de 2005: no se encontraron resultados étnicos de un censo posterior':
+    'o Resumen Censal só desagrega por área urbana e rural, não por território, e não declara licença. Além disso, o dado é de 2005: não foram encontrados resultados étnicos de um censo posterior',
+  'Este total es de «pueblo indígena o comunidad étnica», no de población indígena: incluye Creole (Kriol), 19.890 personas, y Mestizo de la Costa Caribe, 112.253, que no son pueblos indígenas. Restarlos daría otro número y ese cálculo no se hace acá.':
+    'Este total é de «pueblo indígena o comunidad étnica», não de população indígena: inclui Creole (Kriol), 19.890 pessoas, e Mestizo de la Costa Caribe, 112.253, que não são povos indígenas. Subtraí-los daria outro número e esse cálculo não é feito aqui.',
+  '«No sabe» (47.473) e «Ignorado» (19.460) están dentro del total: son personas que se reconocen parte de un pueblo o comunidad pero no dicen cuál.':
+    '«No sabe» (47.473) e «Ignorado» (19.460) estão dentro do total: são pessoas que se reconhecem parte de um povo ou comunidade mas não dizem qual.',
+  'El dato es de 2005, o sea de hace veinte años: es el más reciente que se encontró con resultados étnicos.':
+    'O dado é de 2005, ou seja, de vinte anos atrás: é o mais recente encontrado com resultados étnicos.',
+  'No se encontró un registro administrativo de comunidades ni una capa de territorios.':
+    'Não foi encontrado um registro administrativo de comunidades nem uma camada de territórios.',
+  'Costa Rica': 'Costa Rica',
+  'Población total (4.301.712 personas).': 'População total (4.301.712 pessoas).',
+  'personas censadas en 2011': 'pessoas recenseadas em 2011',
+  'con pueblo declarado': 'com povo declarado',
+  'sin pueblo': 'sem povo',
+  'No verificada: inec.cr responde 403 desde acá y la publicación se abrió en un espejo de la Universidad de Costa Rica':
+    'Não verificada: inec.cr responde 403 daqui e a publicação foi aberta em um espelho da Universidade da Costa Rica',
+  'la publicación 2011 sí desagrega por territorio indígena, pero el sitio del INEC no abre desde acá para verificar la licencia, y el archivo que se leyó es un espejo universitario y no la fuente':
+    'a publicação de 2011 desagrega, sim, por território indígena, mas o site do INEC não abre daqui para verificar a licença, e o arquivo lido é um espelho universitário e não a fonte',
+  'El dato es de 2011. El Censo 2022 tuvo cobertura parcial y no se publicaron resultados de etnicidad.':
+    'O dado é de 2011. O Censo 2022 teve cobertura parcial e não foram publicados resultados de etnicidade.',
+  'Las 26.070 personas «sin pueblo» se autoidentificaron indígenas sin pertenecer a un pueblo del país ni del extranjero, y están dentro del total.':
+    'As 26.070 pessoas «sin pueblo» se autoidentificaram indígenas sem pertencer a um povo do país nem do exterior, e estão dentro do total.',
+  'Las 78.073 «con pueblo» incluyen personas de pueblos indígenas de otros países que viven en Costa Rica: no es la suma de los ocho pueblos costarricenses.':
+    'As 78.073 «con pueblo» incluem pessoas de povos indígenas de outros países que vivem na Costa Rica: não é a soma dos oito povos costa-riquenhos.',
+  'La población que vive en territorios indígenas no es la población indígena: la misma publicación informa población no indígena dentro de los territorios.':
+    'A população que vive em territórios indígenas não é a população indígena: a mesma publicação informa população não indígena dentro dos territórios.',
+  'El Salvador': 'El Salvador',
+  'No declarado en la página consultada: el BCR no publica ahí la población total del censo.':
+    'Não declarado na página consultada: o BCR não publica ali a população total do censo.',
+  'El ítem del portal declara licenseInfo: null, o sea ninguna':
+    'O item do portal declara licenseInfo: null, ou seja, nenhuma',
+  'el portal es un ArcGIS Hub sin archivos descargables ni licencia declarada, y la página de etnia sólo publica el total nacional y porcentajes por pueblo':
+    'o portal é um ArcGIS Hub sem arquivos para baixar nem licença declarada, e a página de etnia só publica o total nacional e porcentagens por povo',
+  'No hay cifras absolutas por pueblo: el BCR publica sólo porcentajes.':
+    'Não há números absolutos por povo: o BCR publica só porcentagens.',
+  'El 12,6 % que responde «No sabe cuál es su pueblo indígena» está dentro de las 68.148 personas: no es población no indígena.':
+    'Os 12,6 % que respondem «No sabe cuál es su pueblo indígena» estão dentro das 68.148 pessoas: não é população não indígena.',
+  'El 1,1 % lo publica el BCR, pero en la página consultada no figura sobre qué población total está calculado.':
+    'O 1,1 % é publicado pelo BCR, mas na página consultada não consta sobre que população total está calculado.',
+  'La página presenta además población afrodescendiente, que es otra pregunta y no está incluida acá.':
+    'A página apresenta também população afrodescendente, que é outra pergunta e não está incluída aqui.',
+  'San Vicente y las Granadinas': 'São Vicente e Granadinas',
+  'Población en hogares (108.764 personas).': 'População em domicílios (108.764 pessoas).',
+  'personas en hogares, 2023': 'pessoas em domicílios, 2023',
+  'No se encontró una licencia publicada': 'Não foi encontrada uma licença publicada',
+  'el informe da la categoría por census division, pero no declara licencia y el dato no viene en un archivo reutilizable':
+    'o relatório dá a categoria por census division, mas não declara licença e o dado não vem em um arquivo reutilizável',
+  'El censo no separa pueblos: «Indigenous People» es una sola categoría. El texto del informe habla de herencia Carib y Garifuna sin dar cifras por separado.':
+    'O censo não separa povos: «Indigenous People» é uma única categoria. O texto do relatório fala de herança Carib e Garifuna sem dar números separados.',
+  '«Not Stated» (134 personas) es no respuesta a la pregunta de etnicidad en general, no «indígena sin pueblo».':
+    '«Not Stated» (134 pessoas) é não resposta à pergunta de etnicidade em geral, não «indígena sem povo».',
+  'El aumento del 70 % entre 2012 y 2023 lo atribuye el propio informe, entre otras cosas, a un mayor autorreconocimiento: no es sólo crecimiento demográfico.':
+    'O aumento de 70 % entre 2012 e 2023 é atribuído pelo próprio relatório, entre outras coisas, a um maior autorreconhecimento: não é só crescimento demográfico.',
+
+  // ─── Nombres que la app genera, bandas de uso y las obras que interceptan la lámina ───
+  'm³/día': 'm³/dia',
+  'Ecorregiones: RESOLVE Ecoregions 2017 (Dinerstein et al.), CC BY 4.0.':
+    'Ecorregiões: RESOLVE Ecoregions 2017 (Dinerstein et al.), CC BY 4.0.',
+  'Mojón {n}': 'Marco {n}',
+  'Represa {n}': 'Barragem {n}',
+  'Cuenca {n}': 'Bacia {n}',
+  'Techo principal': 'Telhado principal',
+  'Arbustal desértico': 'Arbustal desértico',
+  'Pastizal árido o semiárido': 'Campo árido ou semiárido',
+  'Pastizal húmedo': 'Campo úmido',
+  'Pastizal de anuales': 'Campo de anuais',
+  'la zanja de infiltración a nivel': 'a vala de infiltração em nível',
+  'el patrón de líneas clave': 'o padrão de linhas-chave',
+  'el camellón con surco a pendiente': 'o camalhão com sulco em declive',
+  'el trazado por curvas de nivel': 'o traçado por curvas de nível',
 };

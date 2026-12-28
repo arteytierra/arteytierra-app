@@ -26,6 +26,7 @@
  * de ancho de corona, los números guardados siguen siendo los de ayer. Por eso
  * cada una lleva `creada`, y por eso el panel muestra la fecha al listarlas.
  */
+import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
 import { formatearHasta } from '@arteytierra/i18n/numeros';
 import type { Aviso } from './aviso';
 import type { RepresaInputs } from './represa';
@@ -84,10 +85,11 @@ export function crearRepresaGuardada(
   ficha:          FichaRepresa,
   poligonoNombre: string,
   existentes:     RepresaGuardada[],
+  t:              Traductor = interpolar,
 ): RepresaGuardada {
   return {
     id:     crypto.randomUUID(),
-    nombre: nombreLibre(existentes),
+    nombre: nombreLibre(existentes, t),
     creada: new Date().toISOString(),
     inputs,
     ficha,
@@ -95,14 +97,19 @@ export function crearRepresaGuardada(
   };
 }
 
-/** "Represa 1", "Represa 2"… salteando los números que ya están tomados. */
-function nombreLibre(existentes: RepresaGuardada[]): string {
+/**
+ * "Represa 1", "Represa 2"… salteando los números que ya están tomados.
+ *
+ * El nombre nace en el idioma de quien la archiva y se guarda así: desde ese
+ * momento es suyo, y lo puede cambiar.
+ */
+function nombreLibre(existentes: RepresaGuardada[], t: Traductor): string {
   const usados = new Set(existentes.map(r => r.nombre));
   for (let n = 1; n <= existentes.length + 1; n++) {
-    const nombre = `Represa ${n}`;
+    const nombre = t('Represa {n}', { n });
     if (!usados.has(nombre)) return nombre;
   }
-  return `Represa ${existentes.length + 1}`;
+  return t('Represa {n}', { n: existentes.length + 1 });
 }
 
 /**

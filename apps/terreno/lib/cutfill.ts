@@ -5,6 +5,7 @@
  * Aproximación desde SRTM ~30 m — orientativa para predimensionar.
  */
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 import type { GrillaElevacion } from './grillaElevacion';
 import { asentamientoPct, zanjaAnclaje, ZANJA_ANCHO_FONDO_MIN_M } from './represaDiseno';
 
@@ -125,7 +126,7 @@ export interface ResultadoMuro {
   /** Geometría de la zanja de anclaje, con sus mínimos publicados. */
   zanja: { anchoFondo_m: number; anchoBoca_m: number; talud: number; prof_m: number; capas: number };
   /** Lo que el usuario tiene que saber y la pantalla no muestra sola. */
-  advertencias:     string[];
+  advertencias:     Aviso[];
 }
 
 function puntoEnPoligono(lat: number, lng: number, poly: Array<{ lat: number; lng: number }>): boolean {
@@ -348,7 +349,7 @@ export function calcularEmbalse(
 export function dimensionarMuro(p: ParamsMuro): ResultadoMuro {
   const ti = p.taludInterno, te = p.taludExterno;
   const corona = p.anchoCorona_m;
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   // La pila de AH-590: sobre el nivel normal va la carga de la crecida pasando
   // por el vertedero, y recién sobre eso la revancha.
@@ -356,11 +357,7 @@ export function dimensionarMuro(p: ParamsMuro): ResultadoMuro {
     ? p.cargaVertedero_m : 0;
   if (Hp === 0) {
     advertencias.push(
-      'Falta la carga sobre el vertedero. La revancha se mide desde el pelo de agua ' +
-      'CON la crecida de diseño pasando, no desde el nivel normal, así que la cota de ' +
-      'corona que sale de acá es un mínimo: en el ejemplo de AH-590 la carga sobre el ' +
-      'vertedero (1,3 pies) es mayor que la propia revancha (1 pie). El número lo ' +
-      'calcula la pestaña Cuenca.');
+      { clave: 'Falta la carga sobre el vertedero. La revancha se mide desde el pelo de agua CON la crecida de diseño pasando, no desde el nivel normal, así que la cota de corona que sale de acá es un mínimo: en el ejemplo de AH-590 la carga sobre el vertedero (1,3 pies) es mayor que la propia revancha (1 pie). El número lo calcula la pestaña Cuenca.' });
   }
   const altoMax = Math.max(0.1, p.profMax_m + Hp + p.revancha_m);
 
@@ -520,7 +517,7 @@ export interface BalanceTierra {
   profundizacionMedia_m: number;  // cuánto baja el fondo, en promedio
   eficiencia:            number;  // m³ de agua por m³ de tierra movida
   viable:                boolean;
-  nota:                  string;
+  nota:                  Aviso;
 }
 
 export function balanceTierra(muro: ResultadoMuro, embalse: ResultadoEmbalse): BalanceTierra {
@@ -540,11 +537,11 @@ export function balanceTierra(muro: ResultadoMuro, embalse: ResultadoEmbalse): B
   const efic  = banco > 0 ? agua / banco : 0;
 
   const viable = prof <= 1.5;
-  const nota = muro.sinMuro
-    ? 'El terreno del eje ya está por encima del nivel de agua: la obra es excavación, no muro. Todo el movimiento de suelo se convierte en capacidad.'
+  const nota: Aviso = muro.sinMuro
+    ? { clave: 'El terreno del eje ya está por encima del nivel de agua: la obra es excavación, no muro. Todo el movimiento de suelo se convierte en capacidad.' }
     : viable
-      ? 'Sacando el material de adentro del vaso, del lado más alto, el fondo baja ' + (prof * 100).toFixed(0) + ' cm en promedio y el embalse gana ' + formatearNumero(Math.round(extra)) + ' m³.'
-      : 'Para juntar el material habría que bajar el fondo ' + prof.toFixed(1) + ' m en promedio, que es demasiado para un préstamo interno: hay que traer material de un préstamo cercano o achicar el muro.';
+      ? { clave: 'Sacando el material de adentro del vaso, del lado más alto, el fondo baja {baja} cm en promedio y el embalse gana {gana} m³.', datos: { baja: Number((prof * 100).toFixed(0)), gana: formatearNumero(Math.round(extra)) } }
+      : { clave: 'Para juntar el material habría que bajar el fondo {prof} m en promedio, que es demasiado para un préstamo interno: hay que traer material de un préstamo cercano o achicar el muro.', datos: { prof: Number(prof.toFixed(1)) } };
 
   return {
     compactado_m3:         Math.round(compactado),

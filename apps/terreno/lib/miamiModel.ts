@@ -114,6 +114,7 @@
  */
 
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 
 /** Los cuatro números del modelo, con su fuente en el encabezado. */
 export const MIAMI = {
@@ -158,7 +159,7 @@ export interface ResultadoMiami {
    * funciones pasan una al lado de la otra.
    */
   margen_pct: number;
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /** La rama de temperatura: g MS/m²/año a partir de la media anual en °C. */
@@ -193,22 +194,19 @@ export function nppMiami(lluvia_mm_anio: number, temp_media_c: number): Resultad
   const limitante: LimitanteMiami =
     margen_pct < 10 ? 'empate' : porT < porP ? 'temperatura' : 'lluvia';
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   if (lluvia_mm_anio > DOMINIO_MIAMI.LLUVIA_FUERA_DE_AJUSTE_MM) {
     advertencias.push(
-      `Con ${Math.round(lluvia_mm_anio)} mm al año el sitio queda arriba de los 3.000 mm que ` +
-      'Lieth excluyó de la correlación: el modelo devuelve un número cerca de su asíntota y ' +
-      'deja de distinguir climas.',
+      { clave: 'Con {mm} mm al año el sitio queda arriba de los 3.000 mm que Lieth excluyó de la correlación: el modelo devuelve un número cerca de su asíntota y deja de distinguir climas.', datos: { mm: Math.round(lluvia_mm_anio) } },
     );
   }
   if (limitante === 'empate') {
     advertencias.push(
-      'Las dos ramas del modelo dan casi lo mismo, así que no dice si limita el frío o el agua.',
+      { clave: 'Las dos ramas del modelo dan casi lo mismo, así que no dice si limita el frío o el agua.' },
     );
   }
   advertencias.push(
-    'Es NPP total —aérea y subterránea, leñosa y herbácea—, no forraje. Donde están medidas las ' +
-    'dos cosas, la capa herbácea de un bosque es del 0,4 % al 10 % de este número.',
+    { clave: 'Es NPP total —aérea y subterránea, leñosa y herbácea—, no forraje. Donde están medidas las dos cosas, la capa herbácea de un bosque es del 0,4 % al 10 % de este número.' },
   );
 
   return {
@@ -246,9 +244,9 @@ export interface ContrasteForraje {
   /** Qué fracción de la NPP total reclama esa cifra de forraje. */
   fraccion_de_la_npp: number;
   veredicto: VeredictoContraste;
-  /** Una línea para la pantalla, ya redactada con los dos números. */
-  frase: string;
-  advertencias: string[];
+  /** Una línea para la pantalla: la plantilla y los dos números. */
+  frase: Aviso;
+  advertencias: Aviso[];
 }
 
 /**
@@ -286,18 +284,12 @@ export function contrastarForraje(
     : m.limitante === 'lluvia'    ? 'y lo que limita es el agua'
     :                               'sin que el modelo distinga si limita el frío o el agua';
 
-  const frase =
+  const frase: Aviso =
     veredicto === 'imposible'
-      ? `La cifra de ${kg(forraje_kg_ha_anio)} kg MS/ha/año de forraje pide ${fraccion.toFixed(1)} veces ` +
-        `toda la materia seca que ese clima produce según el Miami Model (${kg(m.npp_ms_kg_ha_anio)} ` +
-        `kg MS/ha/año de NPP total, ${porQue}). Está mal por un margen que ningún sesgo del modelo explica.`
+      ? { clave: 'La cifra de {kg} kg MS/ha/año de forraje pide {veces} veces toda la materia seca que ese clima produce según el Miami Model ({npp} kg MS/ha/año de NPP total, {porQue}). Está mal por un margen que ningún sesgo del modelo explica.', datos: { kg: kg(forraje_kg_ha_anio), veces: Number(fraccion.toFixed(1)), npp: kg(m.npp_ms_kg_ha_anio) }, rotulos: { porQue } }
       : veredicto === 'alto'
-      ? `La cifra de ${kg(forraje_kg_ha_anio)} kg MS/ha/año supera la NPP total del Miami Model para ese ` +
-        `clima (${kg(m.npp_ms_kg_ha_anio)} kg MS/ha/año, ${porQue}). Puede ser real —el modelo lee bajo ` +
-        'en pastizal, hasta la mitad— pero no se puede sostener sin una medición del lugar.'
-      : `El Miami Model da ${kg(m.npp_ms_kg_ha_anio)} kg MS/ha/año de NPP total para ese clima, ${porQue}. ` +
-        `La cifra de forraje es el ${Math.round(fraccion * 100)} % de eso, que es un orden de magnitud ` +
-        'posible; el contraste no la confirma, sólo no la descarta.';
+      ? { clave: 'La cifra de {kg} kg MS/ha/año supera la NPP total del Miami Model para ese clima ({npp} kg MS/ha/año, {porQue}). Puede ser real —el modelo lee bajo en pastizal, hasta la mitad— pero no se puede sostener sin una medición del lugar.', datos: { kg: kg(forraje_kg_ha_anio), npp: kg(m.npp_ms_kg_ha_anio) }, rotulos: { porQue } }
+      : { clave: 'El Miami Model da {npp} kg MS/ha/año de NPP total para ese clima, {porQue}. La cifra de forraje es el {pct} % de eso, que es un orden de magnitud posible; el contraste no la confirma, sólo no la descarta.', datos: { npp: kg(m.npp_ms_kg_ha_anio), pct: Math.round(fraccion * 100) }, rotulos: { porQue } };
 
   return {
     npp_total_kg_ha_anio: m.npp_ms_kg_ha_anio,

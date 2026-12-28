@@ -8,7 +8,7 @@ import type { Pin } from './pines';
 import type { Camino } from './caminos';
 import type { Sector } from './sectores';
 import { planillaCSV, type Planilla } from './planilla';
-import type { Traductor } from '@arteytierra/i18n/catalogo';
+import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -64,11 +64,22 @@ export function exportarGeoJSON(params: {
   descargar(JSON.stringify(geojson, null, 2), `${nombre}.geojson`, 'application/geo+json');
 }
 
+/**
+ * Cómo se llama un mojón en el archivo que se abre en otro programa.
+ *
+ * Sale en el idioma de la pantalla: el KML y el GPX los abre una persona en
+ * Google Earth o en un GPS. El GeoJSON, en cambio, lleva los `tipo` tal cual,
+ * porque lo vuelve a leer acequia.
+ */
+export function nombreDeMojon(numero: number, t: Traductor = interpolar): string {
+  return t('Mojón {n}', { n: numero });
+}
+
 // ─── KML ──────────────────────────────────────────────────────────────────────
 
-export function exportarKML(mojones: Mojon[], nombre = 'predio'): void {
+export function exportarKML(mojones: Mojon[], nombre = 'predio', t: Traductor = interpolar): void {
   const placemarks = mojones.map(m =>
-    `  <Placemark><name>Mojón ${m.numero}</name><Point><coordinates>${m.lng},${m.lat},0</coordinates></Point></Placemark>`,
+    `  <Placemark><name>${nombreDeMojon(m.numero, t)}</name><Point><coordinates>${m.lng},${m.lat},0</coordinates></Point></Placemark>`,
   ).join('\n');
 
   let polygon = '';
@@ -88,14 +99,14 @@ ${placemarks}
 
 // ─── GPX ──────────────────────────────────────────────────────────────────────
 
-export function exportarGPX(mojones: Mojon[], nombre = 'predio'): void {
+export function exportarGPX(mojones: Mojon[], nombre = 'predio', t: Traductor = interpolar): void {
   const wpts = mojones.map(m =>
-    `  <wpt lat="${m.lat}" lon="${m.lng}"><name>Mojón ${m.numero}</name></wpt>`,
+    `  <wpt lat="${m.lat}" lon="${m.lng}"><name>${nombreDeMojon(m.numero, t)}</name></wpt>`,
   ).join('\n');
 
   let rte = '';
   if (mojones.length >= 2) {
-    const rtepts = mojones.map(m => `    <rtept lat="${m.lat}" lon="${m.lng}"><name>Mojón ${m.numero}</name></rtept>`).join('\n');
+    const rtepts = mojones.map(m => `    <rtept lat="${m.lat}" lon="${m.lng}"><name>${nombreDeMojon(m.numero, t)}</name></rtept>`).join('\n');
     rte = `  <rte><name>${nombre}</name>\n${rtepts}\n  </rte>`;
   }
 

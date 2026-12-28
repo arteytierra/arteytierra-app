@@ -80,22 +80,10 @@ const AVISOS = {
   coronamientoTransitable: 'Coronamiento transitable por vehículo: AH-590 pide al menos 16 pies ({m} m), que es la huella más las dos banquinas que evitan que el borde se desmorone.',
   deAhiParaArriba: 'De ahí para arriba se puede ensanchar hasta unos {max} m; más que eso sólo agrega movimiento de suelo sin aportar seguridad.',
   muroAltoConMaterialFlojo: 'Muro de {alto} m con material flojo: acequia tiende medio punto más que el mínimo del manual.',
-  /**
-   * La compuerta de salida, declarada: la oración la escribió otro motor que
-   * todavía no declara plantillas —`represaDiseno.ts`— y pasa tal cual, en
-   * castellano. La plantilla es la marca sola, así que no hay nada que
-   * traducir acá; el día que ese motor se convierta, esta entrada se va.
-   */
-  notaDeFuente: '{nota}',
 } as const;
 
-/** Las treinta, para que un test pueda exigirlas todas alcanzables. */
+/** Las veintinueve, para que un test pueda exigirlas todas alcanzables. */
 export const AVISOS_DECLARADOS: readonly string[] = Object.values(AVISOS);
-
-/** Envuelve la oración de un motor que todavía no declara plantillas. */
-function nota(texto: string): Aviso {
-  return { clave: AVISOS.notaDeFuente, datos: { nota: texto } };
-}
 
 // ─── El contrato ──────────────────────────────────────────────────────────────
 
@@ -688,7 +676,7 @@ export function anchoCorona(e: EntradaCorona): Recomendacion {
       m: (16 * PIE_M).toFixed(2) } });
   }
   if (publicado.fueraDeTabla) {
-    ajustes.push(nota(publicado.nota));
+    ajustes.push(...publicado.nota);
   }
 
   return {
@@ -696,7 +684,7 @@ export function anchoCorona(e: EntradaCorona): Recomendacion {
     min:   +min.toFixed(2),
     max:   +max.toFixed(2),
     unidad: 'm',
-    criterio: [nota(publicado.nota), { clave: AVISOS.deAhiParaArriba, datos: {
+    criterio: [...publicado.nota, { clave: AVISOS.deAhiParaArriba, datos: {
       max: max.toFixed(1) } }],
     fuente: FUENTE,
     ajustes,
@@ -745,7 +733,7 @@ export function taludesSugeridos(suelo: SueloEscurrimiento | null, alto_m: numbe
   const interno = base.interno + extra;
   const externo = base.externo + extra;
 
-  const criterio: Aviso[] = [nota(base.nota)];
+  const criterio: Aviso[] = [base.nota];
   if (extra > 0) {
     criterio.push({ clave: AVISOS.muroAltoConMaterialFlojo, datos: {
       alto: alto_m.toFixed(1) } });

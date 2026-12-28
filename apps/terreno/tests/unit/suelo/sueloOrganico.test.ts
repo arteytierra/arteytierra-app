@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeParrafo } from '@/lib/aviso';
 import {
   detectarSueloOrganico,
   SOC_ORGANICO_WRB, SOC_ORGANICO_USDA, ESPESOR_HISTOSOL_CM,
@@ -91,7 +92,7 @@ describe('el escalón de abajo, que existe por la resolución', () => {
   it('y el aviso del USDA dice que el valor real puede ser mayor', () => {
     // Sin esa frase, un 12 % en una turbera se lee como "poco orgánico".
     const r = detectarSueloOrganico(perfil([109.7, 149.6, 93.7, 130.4, 145.1, 140.7]));
-    expect(r?.cautela).toMatch(/valor real puede ser mayor/);
+    expect(textoDeParrafo(r!.cautela)).toMatch(/valor real puede ser mayor/);
   });
 });
 
@@ -135,9 +136,9 @@ describe('sin dato no se afirma nada', () => {
 describe('lo que sale a pantalla', () => {
   it('la turba manda a no drenar y trae el hundimiento con su número', () => {
     const r = detectarSueloOrganico(perfil([300, 300, 300, 300, 300, 300]))!;
-    expect(r.cautela).toMatch(/No drenar/);
-    expect(r.cautela).toMatch(/5 cm por año/);
-    expect(r.cautela).toMatch(/oxidación/);
+    expect(textoDeParrafo(r.cautela)).toMatch(/No drenar/);
+    expect(textoDeParrafo(r.cautela)).toMatch(/5 cm por año/);
+    expect(textoDeParrafo(r.cautela)).toMatch(/oxidación/);
   });
 
   it('todos los niveles avisan que 1 km promedia y que subestima', () => {
@@ -148,13 +149,13 @@ describe('lo que sale a pantalla', () => {
     ];
     for (const p of casos) {
       const r = detectarSueloOrganico(p)!;
-      expect(r.detalle).toMatch(/1 km/);
-      expect(r.detalle).toMatch(/subestima/);
+      expect(textoDeParrafo(r.detalle)).toMatch(/1 km/);
+      expect(textoDeParrafo(r.detalle)).toMatch(/subestima/);
     }
   });
 
   it('el porcentaje que imprime es el carbono, con un decimal', () => {
     const r = detectarSueloOrganico(perfil([258.8, 348.8, 342.6, 440.5, 453.9, 455.5]))!;
-    expect(r.detalle).toMatch(/45,?\.?6 % de carbono orgánico/);
+    expect(textoDeParrafo(r.detalle)).toMatch(/45,?\.?6 % de carbono orgánico/);
   });
 });

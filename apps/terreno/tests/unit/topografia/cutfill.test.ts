@@ -4,8 +4,12 @@
  * dimensionamiento de la sección trapezoidal del muro.
  */
 import { describe, it, expect } from 'vitest';
+import { oracion, type Aviso } from '@/lib/aviso';
 import { rangoElevacionPoligono, calcularEmbalse, dimensionarMuro, balanceTierra } from '@/lib/cutfill';
 import { grillaDesdeFn, poligonoQueEnvuelve, BBOX_DEFECTO } from './_grilla';
+
+/** Lo que el motor avisa, cerrado en castellano como lo cierra la pantalla. */
+const dicho = (as: readonly Aviso[]): string => as.map(a => oracion(a)).join(' ');
 
 // Pendiente uniforme: elevación = fila (0..10).
 const g = grillaDesdeFn(11, 11, (r) => r, BBOX_DEFECTO);
@@ -114,8 +118,8 @@ describe('dimensionarMuro', () => {
     const con = dimensionarMuro({ ...p, cargaVertedero_m: 0.4 });
 
     expect(sin.cargaVertedero_m).toBe(0);
-    expect(sin.advertencias.join(' ')).toMatch(/carga sobre el vertedero/);
-    expect(sin.advertencias.join(' ')).toMatch(/Cuenca/);
+    expect(dicho(sin.advertencias)).toMatch(/carga sobre el vertedero/);
+    expect(dicho(sin.advertencias)).toMatch(/Cuenca/);
 
     expect(con.alto_m).toBeCloseTo(sin.alto_m + 0.4, 5);
     expect(con.advertencias).toHaveLength(0);
@@ -135,7 +139,7 @@ describe('dimensionarMuro', () => {
     expect(m.zanja.talud).toBe(1.5);
     expect(m.zanja.anchoBoca_m).toBeCloseTo(m.zanja.anchoFondo_m + 3, 2);
     expect(m.zanja.capas).toBe(5);         // 1 m en capas de 9 pulgadas
-    expect(m.advertencias.join(' ')).toMatch(/topadora/);
+    expect(dicho(m.advertencias)).toMatch(/topadora/);
   });
 
   it('con perfil, el muro se afina hacia los estribos y el terraplén baja a ~1/3', () => {
@@ -232,6 +236,6 @@ describe('balanceTierra', () => {
     // Un vaso diminuto no puede dar el material: deja de ser viable y lo dice.
     const chico = balanceTierra(muro, { ...embalse, area_inundada_m2: 200 });
     expect(chico.viable).toBe(false);
-    expect(chico.nota).toContain('préstamo');
+    expect(oracion(chico.nota)).toContain('préstamo');
   });
 });

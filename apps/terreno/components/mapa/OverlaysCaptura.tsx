@@ -139,7 +139,7 @@ export function OverlaysCaptura({
         {/* Crédito de relieve (atribución en el PNG) */}
         {fuenteShader && (
           <div className="bg-white border border-bone-200 rounded-lg px-2 py-1.5 shadow">
-            <span className="text-[8px] text-ink-700/70 font-mono">{ETIQUETA_RELIEVE[fuenteShader]}</span>
+            <span className="text-[8px] text-ink-700/70 font-mono">{t(ETIQUETA_RELIEVE[fuenteShader])}</span>
           </div>
         )}
       </div>

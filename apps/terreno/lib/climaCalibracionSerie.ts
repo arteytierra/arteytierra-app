@@ -71,7 +71,7 @@
  * y no recibe el de `aplicarCalibracionPrecip`.
  */
 
-import { formatearHasta } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 import type { CalibracionPrecip } from './clima';
 import type { CalibracionSerie, Extremos, SerieDekadalPorAnio } from './climaExtremos';
 
@@ -166,7 +166,7 @@ export function calibrarExtremos(
   const mediaMes = mediaMensualDeSerie(ex.dekadal);
   let factor_mes = new Array<number>(12).fill(factor_anual);
   let modo: 'anual' | 'mensual' = 'anual';
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   if (cal.modo === 'mensual' && cal.mensual_mm?.length === 12 && mediaMes) {
     const fs: number[] = [];
@@ -183,13 +183,9 @@ export function calibrarExtremos(
     factor_mes = fs;
     modo = 'mensual';
     if (mesesSinDato > 0) {
-      advertencias.push(
-        `${mesesSinDato === 1 ? 'Un mes' : `${mesesSinDato} meses`} de la serie ${
-          mesesSinDato === 1 ? 'viene' : 'vienen'
-        } prácticamente en cero, así que ahí no hay cociente que calcular y se ` +
-        'aplicó el factor del año. El escalado reparte la lluvia que el modelo ya ' +
-        'puso: no la crea en un mes donde no puso ninguna.',
-      );
+      advertencias.push(mesesSinDato === 1
+        ? { clave: 'Un mes de la serie viene prácticamente en cero, así que ahí no hay cociente que calcular y se aplicó el factor del año. El escalado reparte la lluvia que el modelo ya puso: no la crea en un mes donde no puso ninguna.' }
+        : { clave: '{meses} meses de la serie vienen prácticamente en cero, así que ahí no hay cociente que calcular y se aplicó el factor del año. El escalado reparte la lluvia que el modelo ya puso: no la crea en un mes donde no puso ninguna.', datos: { meses: mesesSinDato } });
     }
   }
 
@@ -204,55 +200,32 @@ export function calibrarExtremos(
 
   // ── Lo que el método no corrige, dicho siempre ──
   advertencias.push(
-    'La tormenta de diseño no se calibró: sigue saliendo de la serie cruda. ' +
-    'El escalado lineal corrige la media por construcción y no corrige la ' +
-    'distribución: multiplicar el cuantil de Gumbel por el mismo factor sería ' +
-    'afirmar que el sesgo del reanálisis es proporcional en toda la distribución, ' +
-    'y para eso hace falta mapeo de cuantiles, que pide la serie diaria de la ' +
-    'estación y no un total. Con esa tormenta se dimensionan vertederos y ' +
-    'alcantarillas.',
-  );
-  advertencias.push(
-    'La racha seca tampoco se movió, y no por una decisión: multiplicar los ' +
-    'milímetros de cada día no vuelve húmedo ningún día seco. Si el sesgo está en ' +
-    'cuántos días llueve y no en cuánto, el escalado no lo ve.',
+    { clave: 'La tormenta de diseño no se calibró: sigue saliendo de la serie cruda. El escalado lineal corrige la media por construcción y no corrige la distribución: multiplicar el cuantil de Gumbel por el mismo factor sería afirmar que el sesgo del reanálisis es proporcional en toda la distribución, y para eso hace falta mapeo de cuantiles, que pide la serie diaria de la estación y no un total. Con esa tormenta se dimensionan vertederos y alcantarillas.' },
+    { clave: 'La racha seca tampoco se movió, y no por una decisión: multiplicar los milímetros de cada día no vuelve húmedo ningún día seco. Si el sesgo está en cuántos días llueve y no en cuánto, el escalado no lo ve.' },
   );
 
   if (Math.abs(factor_anual - 1) < FACTOR_NEUTRO) {
     // El total del año no se movió: lo que se corrigió es el reparto entre
     // meses. La tormenta no queda ni corta ni larga, así que no hay lado del
     // que convenga equivocarse y decir que lo hay sería ruido.
-    advertencias.push(
-      'El total del año quedó donde estaba: lo que esta calibración corrigió es ' +
-      'en qué meses llueve. El balance hídrico y el período de crecimiento sí ' +
-      'cambian —son mes a mes—; los totales anuales, no.',
-    );
+    advertencias.push({ clave: 'El total del año quedó donde estaba: lo que esta calibración corrigió es en qué meses llueve. El balance hídrico y el período de crecimiento sí cambian —son mes a mes—; los totales anuales, no.' });
   } else if (factor_anual > 1) {
-    advertencias.push(
-      `El dato local es un ${pct(factor_anual - 1)} % más lluvioso que la serie, así ` +
-      'que la tormenta de diseño sin calibrar queda del lado corto. Para ' +
-      'dimensionar lo que tiene que aguantar el agua conviene equivocarse para ' +
-      'arriba: tomar el período de retorno siguiente es la forma barata de ' +
-      'cubrirlo mientras no haya una serie diaria de estación.',
-    );
+    advertencias.push({
+      clave: 'El dato local es un {pct} % más lluvioso que la serie, así que la tormenta de diseño sin calibrar queda del lado corto. Para dimensionar lo que tiene que aguantar el agua conviene equivocarse para arriba: tomar el período de retorno siguiente es la forma barata de cubrirlo mientras no haya una serie diaria de estación.',
+      datos: { pct: pct(factor_anual - 1) },
+    });
   } else {
-    advertencias.push(
-      `El dato local es un ${pct(1 - factor_anual)} % menos lluvioso que la serie, así ` +
-      'que la tormenta de diseño sin calibrar queda del lado prudente para ' +
-      'vertederos y alcantarillas. Para lo contrario —saber si el agua alcanza— el ' +
-      'que manda es el total calibrado, y ese ya está aplicado.',
-    );
+    advertencias.push({
+      clave: 'El dato local es un {pct} % menos lluvioso que la serie, así que la tormenta de diseño sin calibrar queda del lado prudente para vertederos y alcantarillas. Para lo contrario —saber si el agua alcanza— el que manda es el total calibrado, y ese ya está aplicado.',
+      datos: { pct: pct(1 - factor_anual) },
+    });
   }
 
   if (factor_anual < FACTOR_MIN || factor_anual > FACTOR_MAX) {
-    advertencias.push(
-      `El factor es ${formatearHasta(factor_anual, 2)}×, ` +
-      `fuera de la banda ${FACTOR_MIN}–${FACTOR_MAX}× en la que un solo número describe ` +
-      'el sesgo de una grilla. Una diferencia así no suele ser un sesgo: suele ser ' +
-      'que la estación y el predio no están en el mismo régimen —otra ladera, otra ' +
-      'altura, otro lado de la cuenca—. Vale la pena revisar de dónde salió el dato ' +
-      'antes de apoyar una obra en esto.',
-    );
+    advertencias.push({
+      clave: 'El factor es {factor}×, fuera de la banda {min}–{max}× en la que un solo número describe el sesgo de una grilla. Una diferencia así no suele ser un sesgo: suele ser que la estación y el predio no están en el mismo régimen —otra ladera, otra altura, otro lado de la cuenca—. Vale la pena revisar de dónde salió el dato antes de apoyar una obra en esto.',
+      datos: { factor: Math.round(factor_anual * 100) / 100, min: FACTOR_MIN, max: FACTOR_MAX },
+    });
   }
 
   const calibracion_serie: CalibracionSerie = {

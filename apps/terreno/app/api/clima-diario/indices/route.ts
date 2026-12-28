@@ -137,7 +137,7 @@ export async function GET(req: Request) {
 
   // Todo lo que cambia el resultado entra en la clave. Si falta un parámetro acá,
   // dos corridas distintas se sirven la misma respuesta.
-  const dbKey = `clima-indices-v6:${latR},${lngR},${arranque},${dias},${awCrudo.join('-')},`
+  const dbKey = `clima-indices-v7:${latR},${lngR},${arranque},${dias},${awCrudo.join('-')},`
     + `${kc ?? ''},${c ?? ''},${b ?? ''},${aguaBajo ?? ''},${cn ?? ''}`;
   const hit = await cacheGet<{ raw: string }>(dbKey);
   if (hit?.raw) return new Response(hit.raw, { status: 200, headers: HDRS });

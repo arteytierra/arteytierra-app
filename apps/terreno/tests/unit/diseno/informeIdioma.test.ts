@@ -44,7 +44,7 @@ const expansivo = (nivel: 'medido' | 'posible'): SueloExpansivo => ({
   arcilla_pct: 44.1, cec: 40.2, actividad: 91,
   lep_pct: nivel === 'medido' ? 9.3 : null,
   taxorder: nivel === 'medido' ? 'Vertisols' : null,
-  cautela: '(cautela)', detalle: '(detalle)', efecto_hidrologico: '(efecto)',
+  cautela: [{ clave: '(cautela)' }], detalle: [{ clave: '(detalle)' }], efecto_hidrologico: [{ clave: '(efecto)' }],
 });
 
 function predio(
@@ -56,7 +56,7 @@ function predio(
   return {
     clima: {
       aridez: { valor: 0.35, clase: 'Semiárido' },
-      heladas: { meses_riesgo: ['Junio', 'Julio'], meses_seguras: [], periodo_libre: '' },
+      heladas: { meses_riesgo: ['Junio', 'Julio'], meses_seguras: [], periodo_libre: { clave: '' } },
     },
     topo: { pendiente_pct },
     suelo: {

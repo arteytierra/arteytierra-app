@@ -85,6 +85,7 @@
  */
 
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 import { KC_ESPEJO_SOMERO } from './represaDiseno';
 
 // ─── 1 · Las fuentes de agua del predio ──────────────────────────────────────
@@ -178,12 +179,15 @@ export interface FuenteAgua {
   medidoEnSeca: boolean;
 }
 
-export function nuevaFuenteDefault(tipo: TipoFuente = 'represa'): FuenteAgua {
+/** El `nombre` es el que queda en el proyecto: la pantalla lo pasa en su idioma. */
+export function nuevaFuenteDefault(
+  tipo: TipoFuente = 'represa', nombre = TIPOS_FUENTE[tipo].label,
+): FuenteAgua {
   const ficha = TIPOS_FUENTE[tipo];
   return {
     id: `f${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
     tipo,
-    nombre: ficha.label,
+    nombre,
     volumen_m3: 0,
     volumenMuerto_m3: 0,
     espejo_m2: 0,
@@ -533,7 +537,7 @@ export interface ResumenReserva {
   dias_por_el_orden: number | null;
   racha:        RachaElegida | null;
   trimestres:   TrimestrePredio[];
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 export interface EntradaResumen {
@@ -607,59 +611,48 @@ export function resumenReserva(e: EntradaResumen): ResumenReserva {
   });
 
   // ─── Lo que hay que decir ───
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   if (fuentes.length === 0) {
     advertencias.push(
-      'No hay ninguna fuente cargada, así que no hay nada que comparar. La represa que se diseñó en '
-      + 'la pestaña Represas no entra sola: se carga acá con su volumen y su espejo, porque un vaso '
-      + 'calculado y un vaso construido no son lo mismo.');
+      { clave: 'No hay ninguna fuente cargada, así que no hay nada que comparar. La represa que se diseñó en la pestaña Represas no entra sola: se carga acá con su volumen y su espejo, porque un vaso calculado y un vaso construido no son lo mismo.' });
   }
 
   const sinMedir = fuentes.filter(f => TIPOS_FUENTE[f.tipo].clase === 'caudal' && !f.medidoEnSeca && n(f.caudal_l_min) > 0);
   if (sinMedir.length > 0) {
     advertencias.push(
-      `${sinMedir.length === 1 ? 'Hay una fuente de caudal' : `Hay ${sinMedir.length} fuentes de caudal`} `
-      + `(${sinMedir.map(f => `«${f.nombre}»`).join(', ')}) cuyo caudal no se midió en la época seca, así que `
-      + `${sinMedir.length === 1 ? 'no entra' : 'no entran'} en la cuenta de autonomía: una vertiente que da `
-      + `${Math.round(caudalDecl * 1000 / 1440)} L/min en primavera puede dar cero en febrero, y febrero es `
-      + 'cuando se la necesita. Medila dos veces en la seca —con balde y reloj alcanza— y marcala como medida.');
+      sinMedir.length === 1
+        ? { clave: 'Hay una fuente de caudal ({nombres}) cuyo caudal no se midió en la época seca, así que no entra en la cuenta de autonomía: una vertiente que da {caudal} L/min en primavera puede dar cero en febrero, y febrero es cuando se la necesita. Medila dos veces en la seca —con balde y reloj alcanza— y marcala como medida.', datos: { nombres: sinMedir.map(f => `«${f.nombre}»`).join(', '), caudal: Math.round(caudalDecl * 1000 / 1440) } }
+        : { clave: 'Hay {cuantas} fuentes de caudal ({nombres}) cuyo caudal no se midió en la época seca, así que no entran en la cuenta de autonomía: una vertiente que da {caudal} L/min en primavera puede dar cero en febrero, y febrero es cuando se la necesita. Medila dos veces en la seca —con balde y reloj alcanza— y marcala como medida.', datos: { cuantas: sinMedir.length, nombres: sinMedir.map(f => `«${f.nombre}»`).join(', '), caudal: Math.round(caudalDecl * 1000 / 1440) } });
   }
 
   const abiertasSinEspejo = fuentes.filter(f => TIPOS_FUENTE[f.tipo].abierta && volumenUtil_m3(f) > 0 && n(f.espejo_m2) <= 0);
   if (abiertasSinEspejo.length > 0) {
     advertencias.push(
-      `${abiertasSinEspejo.map(f => `«${f.nombre}»`).join(', ')} ${abiertasSinEspejo.length === 1 ? 'guarda agua al aire' : 'guardan agua al aire'} `
-      + 'y no tiene cargada la superficie del espejo, así que la evaporación de esa fuente sale cero y la '
-      + 'autonomía sale optimista. El espejo es el dato que más mueve esta cuenta.');
+      abiertasSinEspejo.length === 1
+        ? { clave: '{nombres} guarda agua al aire y no tiene cargada la superficie del espejo, así que la evaporación de esa fuente sale cero y la autonomía sale optimista. El espejo es el dato que más mueve esta cuenta.', datos: { nombres: abiertasSinEspejo.map(f => `«${f.nombre}»`).join(', ') } }
+        : { clave: '{nombres} guardan agua al aire y no tienen cargada la superficie del espejo, así que la evaporación de esas fuentes sale cero y la autonomía sale optimista. El espejo es el dato que más mueve esta cuenta.', datos: { nombres: abiertasSinEspejo.map(f => `«${f.nombre}»`).join(', ') } });
   }
 
   const muertoCero = fuentes.filter(f => TIPOS_FUENTE[f.tipo].abierta && n(f.volumen_m3) > 0 && n(f.volumenMuerto_m3) <= 0);
   if (muertoCero.length > 0) {
     advertencias.push(
-      'Hay represas con volumen muerto en cero. AH-590 pide una lámina permanente que no se puede usar '
-      + '—«the water must be deep enough to meet the intended use requirements and to offset probable '
-      + 'seepage and evaporation losses»—, y la pestaña Represas calcula cuánta pide este clima. Sin '
-      + 'descontarla, la reserva disponible queda sobrestimada en el fondo del vaso.');
+      { clave: 'Hay represas con volumen muerto en cero. AH-590 pide una lámina permanente que no se puede usar —«the water must be deep enough to meet the intended use requirements and to offset probable seepage and evaporation losses»—, y la pestaña Represas calcula cuánta pide este clima. Sin descontarla, la reserva disponible queda sobrestimada en el fondo del vaso.' });
   }
 
   if (gastandoEspejo.seVaciaSinConsumo) {
     advertencias.push(
-      'Las pérdidas solas vacían la reserva dentro de la racha, sin que nadie consuma una gota: la '
-      + 'evaporación y la infiltración se la llevan. Acá el problema no es el consumo, es la relación '
-      + 'entre el espejo y el volumen: el mismo agua en un vaso más hondo y más chico de boca dura más.');
+      { clave: 'Las pérdidas solas vacían la reserva dentro de la racha, sin que nadie consuma una gota: la evaporación y la infiltración se la llevan. Acá el problema no es el consumo, es la relación entre el espejo y el volumen: el mismo agua en un vaso más hondo y más chico de boca dura más.' });
   }
 
   if (e.racha == null) {
     advertencias.push(
-      'Sin la serie diaria no hay racha seca medida, y el período de diseño no se inventa. Traé los '
-      + 'extremos climáticos desde Clima y la autonomía se compara contra la racha de este predio.');
+      { clave: 'Sin la serie diaria no hay racha seca medida, y el período de diseño no se inventa. Traé los extremos climáticos desde Clima y la autonomía se compara contra la racha de este predio.' });
   }
 
   if (trimestres.length === 0) {
     advertencias.push(
-      'Los cuatro trimestres salen de la pestaña Captación, que es la que tiene las superficies y los '
-      + 'consumos. Sin eso, acá sólo está la reserva y no el ingreso de lluvia.');
+      { clave: 'Los cuatro trimestres salen de la pestaña Captación, que es la que tiene las superficies y los consumos. Sin eso, acá sólo está la reserva y no el ingreso de lluvia.' });
   }
 
   return {
@@ -687,7 +680,7 @@ export interface EtpCritica {
   /** ETP de referencia del mes elegido, en mm/día. */
   mm_dia: number;
   mes:    string;
-  lectura:string;
+  lectura:Aviso;
 }
 
 const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
@@ -719,11 +712,7 @@ export function etpCritica(meses: ReadonlyArray<{ mes: string; etp_mm: number }>
   return {
     mm_dia: Math.round(elegido.mm_dia * 100) / 100,
     mes: elegido.mes,
-    lectura:
-      `Se usa la ETP de ${elegido.mes}, que es el mes de mayor demanda atmosférica `
-      + `(${formatearNumero(Math.round(elegido.mm_dia * 100) / 100)} mm/día de referencia). `
-      + 'No se usa el mes de balance más negativo porque en una racha seca no llueve: el término de '
-      + 'lluvia no participa y sólo queda cuánto tira la atmósfera.',
+    lectura: { clave: 'Se usa la ETP de {mes}, que es el mes de mayor demanda atmosférica ({mm} mm/día de referencia). No se usa el mes de balance más negativo porque en una racha seca no llueve: el término de lluvia no participa y sólo queda cuánto tira la atmósfera.', datos: { mm: formatearNumero(Math.round(elegido.mm_dia * 100) / 100) }, rotulos: { mes: elegido.mes } },
   };
 }
 
@@ -741,15 +730,8 @@ export interface ReservaSnapshot {
 
 // ─── 5 · Las fuentes publicadas ──────────────────────────────────────────────
 
-export const FUENTE_AH590_RESERVA =
-  'USDA NRCS, Agriculture Handbook 590 «Ponds — Planning, Design, Construction» (1997): el criterio de '
-  + 'la lámina permanente y la figura 12 de profundidad mínima recomendada.';
+export const FUENTE_AH590_RESERVA = 'USDA NRCS, Agriculture Handbook 590 «Ponds — Planning, Design, Construction» (1997): el criterio de la lámina permanente y la figura 12 de profundidad mínima recomendada.';
 
-export const FUENTE_FAO56_ESPEJO =
-  'FAO Irrigation and Drainage Paper 56 «Crop evapotranspiration» (1998), cuadro 12: el coeficiente del '
-  + 'espejo de agua libre sobre la ETP de referencia.';
+export const FUENTE_FAO56_ESPEJO = 'FAO Irrigation and Drainage Paper 56 «Crop evapotranspiration» (1998), cuadro 12: el coeficiente del espejo de agua libre sobre la ETP de referencia.';
 
-export const FUENTE_RACHA =
-  'La racha seca sale de la serie diaria del propio predio (días con menos de 1 mm), calculada en '
-  + 'climaExtremos.ts. No hay norma leída que publique cuántos días de reserva tiene que tener un predio: '
-  + 'el período de diseño es el que midió el clima del lugar.';
+export const FUENTE_RACHA = 'La racha seca sale de la serie diaria del propio predio (días con menos de 1 mm). No hay norma leída que publique cuántos días de reserva tiene que tener un predio: el período de diseño es el que midió el clima del lugar.';

@@ -31,6 +31,10 @@ import { correrBalanceForraje, type DiaDeBalance } from '@/lib/forrajeBalance';
 import { actividadRadicular, AVISO_ACTIVIDAD_RADICULAR } from '@/lib/actividadRadicular';
 import { FORRAJE_MEDIDO } from '@/lib/forrajeMedido';
 import { AVISO_ESCURRIMIENTO, cnDePastizal } from '@/lib/escurrimientoForraje';
+import { avisoGuardado, textoDeAviso, type Aviso } from '@/lib/aviso';
+
+/** La oración como sale en pantalla, venga fija o con datos. */
+const dice = (x: string | Aviso) => textoDeAviso(avisoGuardado(x));
 
 // ─── Lo que hace falta para medir ────────────────────────────────────────────
 
@@ -258,7 +262,7 @@ describe('la compuerta rechaza, y dice qué medir', () => {
   it('la suma de varios cortes, nombrando que el Yp saldría alto', () => {
     const m = rechazo({ cortes_en_la_temporada: 4, informa: { es: 'la_suma_de_la_temporada' } });
     expect(m.map(x => x.motivo)).toContain('suma_de_varios_cortes');
-    expect(m.find(x => x.motivo === 'suma_de_varios_cortes')!.por_que).toMatch(/alto/);
+    expect(dice(m.find(x => x.motivo === 'suma_de_varios_cortes')!.por_que)).toMatch(/alto/);
   });
 
   it('un corte de rebrote, aunque sea el más grande de la temporada', () => {
@@ -325,7 +329,7 @@ describe('la compuerta rechaza, y dice qué medir', () => {
     for (const caso of todos) {
       for (const m of rechazo(caso)) {
         expect(m.que_medir.length).toBeGreaterThan(20);
-        expect(m.por_que.length).toBeGreaterThan(20);
+        expect(dice(m.por_que).length).toBeGreaterThan(20);
       }
     }
   });
@@ -352,13 +356,13 @@ describe('la compuerta avisa, y nombra la dirección', () => {
   it('cortar sólo las forrajeras lo empuja para abajo, y no hay que descontar dos veces', () => {
     const r = avisos({ que_se_corto: 'solo_las_forrajeras' });
     expect(r.sesgo).toBe('bajo');
-    expect(r.avisos[0]!.aviso).toMatch(/bandaUso/);
+    expect(dice(r.avisos[0]!.aviso)).toMatch(/ya descuenta lo que el animal no come/);
   });
 
   it('el remanente en pie lo empuja para abajo, y dice cuántos centímetros', () => {
     const r = avisos({ remanente_cm: 7 });
     expect(r.sesgo).toBe('bajo');
-    expect(r.avisos[0]!.aviso).toMatch(/7 cm/);
+    expect(dice(r.avisos[0]!.aviso)).toMatch(/7 cm/);
   });
 
   it('el fertilizado avisa que el Yp es de ese paño con esa fertilización', () => {
@@ -370,7 +374,7 @@ describe('la compuerta avisa, y nombra la dirección', () => {
   it('una pastura sembrada avisa que el b y el c del balance son de pradera nativa', () => {
     for (const que_habia of ['pastura_sembrada', 'verdeo_anual'] as const) {
       const r = avisos({ que_habia });
-      expect(r.avisos.some(a => /b del dosel|umbral c/.test(a.aviso))).toBe(true);
+      expect(r.avisos.some(a => /b del dosel|umbral c/.test(dice(a.aviso)))).toBe(true);
     }
   });
 
@@ -586,7 +590,7 @@ describe('del corte al Yp', () => {
     const r = ypDelCorte({ corte: CORTE_LIMPIO, dias: temporada(200), aw_por_capa_mm: AW });
     expect(r.yp_kg_ha).toBeNull();
     expect(r.banda_kg_ha).not.toBeNull();
-    expect(r.avisos.some(a => /banda/.test(a.aviso))).toBe(true);
+    expect(r.avisos.some(a => /banda/.test(dice(a.aviso)))).toBe(true);
   });
 
   it('la punta conservadora de la banda es el perfil lleno, no el seco', () => {
@@ -598,8 +602,8 @@ describe('del corte al Yp', () => {
 
   it('arrastra las advertencias del balance y del despeje sin reescribirlas', () => {
     const r = ypDelCorte({ corte: CORTE_LIMPIO, dias: temporada(150), aw_por_capa_mm: AW, fraccion_inicial: 0.5 });
-    expect(r.advertencias.some(a => /escurrimiento nulo/i.test(a))).toBe(true);
-    expect(r.advertencias.some(a => /una sola temporada/i.test(a))).toBe(true);
+    expect(r.advertencias.some(a => /escurrimiento nulo/i.test(dice(a)))).toBe(true);
+    expect(r.advertencias.some(a => /una sola temporada/i.test(dice(a)))).toBe(true);
   });
 
   it('el forraje del año es Yp por el índice, y no acepta un índice imposible', () => {
@@ -698,7 +702,7 @@ describe('el agua inicial no se olvida en la temporada seca', () => {
       corte: CORTE_LIMPIO, dias: temporada(200), aw_por_capa_mm: AW,
       dias_previos: serieDePrueba(31, 120, 130, 1.5),
     });
-    expect(r.avisos.some(a => /dormida/.test(a.aviso))).toBe(true);
+    expect(r.avisos.some(a => /dormida/.test(dice(a.aviso)))).toBe(true);
   });
 
   it('sembrarPerfil nunca devuelve agua negativa y respeta el tope de cada capa', () => {
@@ -741,7 +745,7 @@ describe('el agua del perfil al arranque, medida', () => {
 
   it('cuando la trae, avisa, y el aviso del Yp va para abajo', () => {
     const v = ventanaDeBalance(serieConAgua([0.8, 0.4, 0.2]), '2020-04-15', '2020-07-13')!;
-    const aviso = v.avisos.find(a => a.aviso.includes('humedad de suelo de ERA5-Land'));
+    const aviso = v.avisos.find(a => dice(a.aviso).includes('humedad de suelo de ERA5-Land'));
     expect(aviso).toBeDefined();
     // El reanálisis lee húmedo, así que el índice sale alto y el Yp que se
     // despeja dividiendo por él sale bajo. Son las dos direcciones.
@@ -783,7 +787,7 @@ describe('el agua del perfil al arranque, medida', () => {
       dias_previos: serieDePrueba(31, 120, 130, 1.5),
       agua_inicial_por_capa_mm: [40, 30, 20],
     });
-    expect(r.avisos.some(a => a.aviso.includes('calentamiento'))).toBe(false);
+    expect(r.avisos.some(a => dice(a.aviso).includes('calentamiento'))).toBe(false);
     expect(r.yp_kg_ha).not.toBeNull();
   });
 
@@ -877,7 +881,7 @@ describe('la ventana aplica el factor de actividad radicular si tiene temperatur
 
   it('el aviso del factor sale con la dirección del Yp, no la del índice', () => {
     const v = ventanaDeBalance(conSuelo, '2026-04-01', '2026-04-10')!;
-    const aviso = v.avisos.find(a => /temperatura de suelo/.test(a.aviso));
+    const aviso = v.avisos.find(a => /temperatura de suelo/.test(dice(a.aviso)));
     expect(aviso).toBeDefined();
     expect(aviso!.sesgo).toBe(AVISO_ACTIVIDAD_RADICULAR.sesgo_del_yp);
     expect(aviso!.sesgo).not.toBe(AVISO_ACTIVIDAD_RADICULAR.sesgo_del_indice);

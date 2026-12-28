@@ -10,7 +10,7 @@
  * de meses duplicada es la forma más prolija de que «mié» quede bien en una
  * pantalla y mal en la de al lado.
  *
- * Las tres funciones reciben el traductor. Sin él sale castellano, que es lo que
+ * Las cuatro funciones reciben el traductor. Sin él sale castellano, que es lo que
  * usa el correo de los avisos, escrito en un solo idioma.
  */
 import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
@@ -64,4 +64,15 @@ export function fechaCorta(iso: string, t: Traductor = interpolar): string {
   if (Number.isNaN(d.getTime())) return iso;
   const mes = MESES_ABR[d.getUTCMonth()] ?? '';
   return `${d.getUTCDate()} ${t(mes)} ${d.getUTCFullYear()}`;
+}
+
+/**
+ * `12 sep` → `12 set`. Para un día sin año que ya está guardado escrito.
+ *
+ * Los percentiles de las heladas viajan con el proyecto como texto, con el mes
+ * abreviado en castellano. El día no se toca y el mes se dice en el idioma de
+ * la pantalla.
+ */
+export function diaYMes(guardado: string, t: Traductor = interpolar): string {
+  return guardado.replace(/[a-z]{3}$/, mes => t(mes));
 }

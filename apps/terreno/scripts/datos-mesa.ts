@@ -50,6 +50,7 @@ import { fileURLToPath } from 'node:url';
 
 import * as turf from '@turf/turf';
 
+import { oracion } from '../lib/aviso';
 import { shaderDesdeGrilla } from '../lib/shaders';
 import { atribucionDe } from '../lib/elevacion/atribucion';
 import {
@@ -476,7 +477,7 @@ async function main() {
   if (vaso) {
     console.log(`           vaso.ts: fondo ${r1(vaso.cotaFondo_m)} m · derrame ${r1(vaso.cotaDerrame_m)} m ` +
       `(${vaso.tipoTope}) · pelo del buscador ${r1(nivelDisenio)} m`);
-    for (const av of vaso.advertencias) console.log(`           aviso: ${av}`);
+    for (const av of vaso.advertencias) console.log(`           aviso: ${oracion(av)}`);
   }
   console.log(`           el buscador: espejo ${sitio.area_ha} ha · ${formatearNumero(sitio.volumen_agua_m3)} m³ · ` +
     `muro de ${formatearNumero(sitio.volumen_muro_m3)} m³`);

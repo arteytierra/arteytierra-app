@@ -176,13 +176,24 @@ interface SoilGridsResponse {
  * usaba un DEM nacional. Si el número salió de una grilla de 1 km, la pantalla
  * dice 1 km.
  */
-function fuenteSoilGrids(meta: SoilGridsResponse['_acequia']): string {
+export function fuenteSoilGrids(meta: SoilGridsResponse['_acequia']): string {
   const paso = pasoSueloTexto(meta ? meta.resolucion_m : PASO_SUELO_M.rest);
   const corrido = meta?.desplazamiento_km
     ? ` · el píxel del punto no tiene dato: el valor es del más cercano con dato, a ${meta.desplazamiento_km} km`
     : '';
   return `ISRIC SoilGrids v2.0 (0–200 cm, ${paso}) · agua útil y grupo hidrológico por `
        + `pedotransferencia Saxton-Rawls (2006) — orientativo${corrido}`;
+}
+
+/** Lo mismo para el relevamiento de EE. UU.: qué unidad y qué componente contestó. */
+export function fuenteSsurgo(u: {
+  muname: string; compname: string; comppct: number | null; drenaje: string | null;
+}): string {
+  return `USDA-NRCS SSURGO · ${u.muname} — componente ${u.compname}`
+    + (u.comppct !== null ? ` (${u.comppct}% de la unidad)` : '')
+    + (u.drenaje ? ` · drenaje: ${u.drenaje}` : '')
+    + ' · agua útil, conductividad y grupo hidrológico medidos a campo'
+    + ' · nitrógeno estimado con C:N ≈ 10 — orientativo';
 }
 
 /** Profundidades estándar SoilGrids con su rango top/bottom en cm. */
@@ -445,11 +456,7 @@ async function desdeSsurgo(lat: number, lng: number): Promise<SueloCrudo | null>
     grupo_hidro: grupoHidroSsurgo(hydgrp, perfil),
     perfil,
     taxorder,
-    fuente: `USDA-NRCS SSURGO · ${muname} — componente ${compname}`
-      + (comppct !== null ? ` (${comppct}% de la unidad)` : '')
-      + (drenaje ? ` · drenaje: ${drenaje}` : '')
-      + ' · agua útil, conductividad y grupo hidrológico medidos a campo'
-      + ' · nitrógeno estimado con C:N ≈ 10 — orientativo',
+    fuente: fuenteSsurgo({ muname, compname, comppct, drenaje }),
   };
 }
 

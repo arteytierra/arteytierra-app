@@ -34,6 +34,7 @@
  * tenía fuente y el nuevo sí: eso es la corrección, no un efecto colateral.
  */
 
+import type { Aviso } from './aviso';
 import { categoriaPorId, type CategoriaAnimal } from './categorias';
 import { aguaAnimal } from './aguaGanado';
 import type { PerfilRodeo } from './produccion';
@@ -254,15 +255,19 @@ export function pesoVivoTotal_kg(rodeo: Rodeo): number {
  * Frase corta para explicar de dónde salió el rodeo. Se usa igual en las dos
  * pestañas, así que la respuesta es la misma mire donde mire el usuario.
  */
-export function procedencia(rodeo: Rodeo): string {
-  const n = cabezasTotal(rodeo);
-  const lotes = rodeo.lotes.filter(l => l.cabezas > 0).length;
-  const detalle = lotes === 1
-    ? (categoriaDe(rodeo.lotes.find(l => l.cabezas > 0) ?? rodeo.lotes[0]!)?.nombre.toLowerCase() ?? 'animales')
-    : `${lotes} lotes`;
-  return rodeo.origen === 'receptividad'
-    ? `${n} cabezas (${detalle}) sugeridas por la receptividad del campo (Producción).`
-    : `${n} cabezas (${detalle}) cargadas a mano.`;
+export function procedencia(rodeo: Rodeo): Aviso {
+  const cabezas = cabezasTotal(rodeo);
+  const lotes = rodeo.lotes.filter(l => l.cabezas > 0);
+  const delCampo = rodeo.origen === 'receptividad';
+  if (lotes.length === 1) {
+    const categoria = categoriaDe(lotes[0]!)?.nombre ?? 'animales';
+    return delCampo
+      ? { clave: '{cabezas} cabezas ({categoria}) sugeridas por la receptividad del campo (Producción).', datos: { cabezas }, rotulos: { categoria } }
+      : { clave: '{cabezas} cabezas ({categoria}) cargadas a mano.', datos: { cabezas }, rotulos: { categoria } };
+  }
+  return delCampo
+    ? { clave: '{cabezas} cabezas ({lotes} lotes) sugeridas por la receptividad del campo (Producción).', datos: { cabezas, lotes: lotes.length } }
+    : { clave: '{cabezas} cabezas ({lotes} lotes) cargadas a mano.', datos: { cabezas, lotes: lotes.length } };
 }
 
 // ─── Compatibilidad con proyectos guardados ──────────────────────────────────

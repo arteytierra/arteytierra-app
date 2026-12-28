@@ -54,8 +54,8 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
   // memorizamos contra sus campos y no contra su identidad.
   const { zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas } = datos;
   const vectores = useMemo(
-    () => construirVectores3D({ mojones, zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas }),
-    [mojones, zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas],
+    () => construirVectores3D({ mojones, zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas }, t),
+    [mojones, zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas, t],
   );
 
   useEffect(() => {

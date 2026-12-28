@@ -248,12 +248,12 @@ export function ProyectosPanel({
 
   function handleExportarKML() {
     if (mojones.length === 0) return;
-    exportarKML(mojones, nombre || 'terreno');
+    exportarKML(mojones, nombre || 'terreno', t);
   }
 
   function handleExportarGPX() {
     if (mojones.length === 0) return;
-    exportarGPX(mojones, nombre || 'terreno');
+    exportarGPX(mojones, nombre || 'terreno', t);
   }
 
   function handleExportarJSON() {

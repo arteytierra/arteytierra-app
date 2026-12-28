@@ -43,13 +43,14 @@ import {
   evaluarCorte, aguaUtilEnTresCapas, ventanaDeBalance, ypDelCorte, kgHaDeAro,
   EL_PICO_NO_ES_LA_PRODUCCION_ANUAL,
   type CorteDeclarado, type CuandoSeCorto, type QueSeCorto, type BaseDePeso,
-  type QueHabia, type DiaDeSerie, type YpDelCorte,
+  type QueHabia, type DiaDeSerie, type YpDelCorte, type DichoDeForraje,
 } from '@/lib/forrajeCorte';
 import { aguaInicialPorCapaMm } from '@/lib/aguaDelPerfil';
 import { cnDePastizal } from '@/lib/escurrimientoForraje';
 import type { Insumos } from '@/lib/forrajeMedido';
 import type { DatosSuelo } from '@/lib/suelos';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { avisoGuardado } from '@/lib/aviso';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 /**
  * Cuántos días antes del rebrote se trae la serie para calentar el perfil.
@@ -106,7 +107,8 @@ interface RespuestaDeAnios {
   distribucion: Distribucion | null;
   anios_descartados: number;
   anios_sin_serie: number[];
-  advertencias: string[];
+  /** Una respuesta que quedó en caché puede traer la oración ya armada: sale tal cual. */
+  advertencias: DichoDeForraje[];
   serie: { desde: string; hasta: string };
   /**
    * Los coeficientes de la `Eo` con los que corrió la cadena, o `null` si la ruta
@@ -165,6 +167,7 @@ interface Props {
 export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onIrASuelo }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   const [modo, setModo] = useState<'kg_ha' | 'aro'>('aro');
   const [kgHa, setKgHa] = useState(2000);
   const [gramos, setGramos] = useState(60);
@@ -442,9 +445,9 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
     const anioDelCorte = Number(desde.slice(0, 4));
     const suyo = anios.anios.find(a => a.anio === anioDelCorte);
     if (suyo && !suyo.el_arranque_todavia_pesa && suyo.indice !== null && suyo.indice > 0) {
-      return { yp: rendimiento / suyo.indice, de: 'la cadena' as const, indice: suyo.indice };
+      return { yp: rendimiento / suyo.indice, indice: suyo.indice };
     }
-    return { yp: banda.perfil_lleno, de: 'la punta conservadora de la banda' as const, indice: null };
+    return { yp: banda.perfil_lleno, indice: null };
   }, [anios, banda, desde, rendimiento]);
 
   const forrajes = useMemo<ForrajeDeUnAnio[] | null>(
@@ -584,9 +587,9 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
             </p>
             {compuerta.rechazos.map(r => (
               <div key={r.motivo} className="space-y-0.5">
-                <p className="text-[9px] text-clay-700 leading-relaxed">{r.por_que}</p>
+                <p className="text-[9px] text-clay-700 leading-relaxed">{oracion(avisoGuardado(r.por_que))}</p>
                 <p className="text-[9px] text-ink-700/70 leading-relaxed">
-                  <b>{t('Qué medir:')}</b> {r.que_medir}
+                  <b>{t('Qué medir:')}</b> {t(r.que_medir)}
                 </p>
               </div>
             ))}
@@ -725,13 +728,11 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                             hasta: anios.serie.hasta.slice(0, 4),
                           })}{' '}
                         {ypParaRepartir!.indice !== null
-                          ? tr('El techo que se reparte son *{kg} kg/ha*, y sale de {de}: el balance continuo midió el agua que el perfil tenía cuando arrancó *tu* temporada, así que la banda se cierra en un punto.', {
+                          ? tr('El techo que se reparte son *{kg} kg/ha*, y sale de la cadena: el balance continuo midió el agua que el perfil tenía cuando arrancó *tu* temporada, así que la banda se cierra en un punto.', {
                             kg: formatearNumero(Math.round(ypParaRepartir!.yp)),
-                            de: ypParaRepartir!.de,
                           }, texto => <b>{texto}</b>)
-                          : tr('El techo que se reparte son *{kg} kg/ha*, y sale de {de}.', {
+                          : tr('El techo que se reparte son *{kg} kg/ha*, y sale de la punta conservadora de la banda.', {
                             kg: formatearNumero(Math.round(ypParaRepartir!.yp)),
-                            de: ypParaRepartir!.de,
                           }, texto => <b>{texto}</b>)}
                       </p>
 
@@ -771,10 +772,10 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                         }, texto => <b>{texto}</b>)}
                       </p>
                       <p className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
-                        <span className="shrink-0">·</span><span>{AVISO_DEL_ANIO_SECO.aviso}</span>
+                        <span className="shrink-0">·</span><span>{oracion(avisoGuardado(AVISO_DEL_ANIO_SECO.aviso))}</span>
                       </p>
                       <p className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
-                        <span className="shrink-0">·</span><span>{AVISO_DEL_INVIERNO.aviso}</span>
+                        <span className="shrink-0">·</span><span>{oracion(avisoGuardado(AVISO_DEL_INVIERNO.aviso))}</span>
                       </p>
 
                       {anios.advertencias.length > 0 && (
@@ -787,7 +788,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                           <div className="pt-1 space-y-1">
                             {anios.advertencias.map((a, i) => (
                               <p key={i} className="text-ink-700/60 leading-relaxed flex gap-1">
-                                <span className="shrink-0">·</span><span>{a}</span>
+                                <span className="shrink-0">·</span><span>{oracion(avisoGuardado(a))}</span>
                               </p>
                             ))}
                           </div>
@@ -810,7 +811,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                 {res.avisos.map((a, i) => (
                   <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
                     <span className="shrink-0">·</span>
-                    <span>{a.aviso}</span>
+                    <span>{oracion(avisoGuardado(a.aviso))}</span>
                   </p>
                 ))}
               </div>
@@ -826,7 +827,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                 <div className="pt-1 space-y-1">
                   {res.advertencias.map((a, i) => (
                     <p key={i} className="text-ink-700/60 leading-relaxed flex gap-1">
-                      <span className="shrink-0">·</span><span>{a}</span>
+                      <span className="shrink-0">·</span><span>{oracion(avisoGuardado(a))}</span>
                     </p>
                   ))}
                 </div>

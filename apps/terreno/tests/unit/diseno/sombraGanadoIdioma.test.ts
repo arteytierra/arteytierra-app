@@ -35,11 +35,8 @@ import { traducirAviso } from '../../../lib/textos';
  *    eso es una decisión de idioma tomada adentro del motor: el rótulo en
  *    minúscula es **otra** clave, que el catálogo no tiene, y en alemán el
  *    sustantivo va en mayúscula siempre. Ahora sale como la fuente lo publica.
- * 4. **El nombre de la categoría del rodeo, que todavía sale en castellano.**
- *    Viaja como rótulo, que es lo que corresponde, pero `lib/categorias.ts` no
- *    está traducido: es una rebanada propia, con el panel del rodeo. Se nombra
- *    acá para que el día que entre se vea que esto empieza a hablar portugués
- *    sin tocar nada.
+ * 4. **El nombre de la categoría del rodeo**, que viaja como rótulo y sale de
+ *    `lib/categorias.ts`, declarado en el guardia desde que entró al catálogo.
  */
 
 const pt = textos('pt');

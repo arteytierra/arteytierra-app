@@ -15,7 +15,9 @@ import {
   type RocaMadre,
 } from '@/lib/rocaMadre';
 import { centroide, type DatosClima } from '@/lib/clima';
-import { useFalla, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { avisosGuardados } from '@/lib/aviso';
+import { decirFuente } from '@/lib/fuenteDicha';
+import { useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { Cautela } from './Cautela';
 import type { Mojon } from '@/lib/types';
 
@@ -39,6 +41,8 @@ export function SuelosPanel({
   const t  = useTextos();
   const tr = useTextosRicos();
   const falla = useFalla();
+  const oracion = useOracion();
+  const parrafo = (x: Parameters<typeof avisosGuardados>[0]) => avisosGuardados(x).map(a => oracion(a)).join(' ');
   const centro = mojones.length > 0 ? centroide(mojones) : null;
   const porQue = porQueEsteSuelo(datos, datosClima);
 
@@ -161,8 +165,8 @@ export function SuelosPanel({
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                   {datos.organico.nivel === 'turba' ? t('Turba: no drenar') : t('Suelo orgánico')}
                 </p>
-                <p className="text-[11px] text-ink-900 leading-relaxed">{datos.organico.cautela}</p>
-                <p className="text-[10px] text-ink-700/70 leading-relaxed">{datos.organico.detalle}</p>
+                <p className="text-[11px] text-ink-900 leading-relaxed">{parrafo(datos.organico.cautela)}</p>
+                <p className="text-[10px] text-ink-700/70 leading-relaxed">{parrafo(datos.organico.detalle)}</p>
               </div>
               )}
 
@@ -179,9 +183,9 @@ export function SuelosPanel({
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                   {datos.expansivo.nivel === 'medido' ? t('Suelo expansivo') : t('Puede ser suelo expansivo')}
                 </p>
-                <p className="text-[11px] text-ink-900 leading-relaxed">{datos.expansivo.cautela}</p>
-                <p className="text-[10px] text-ink-700/70 leading-relaxed">{datos.expansivo.detalle}</p>
-                <p className="text-[10px] text-ink-700/70 leading-relaxed">{datos.expansivo.efecto_hidrologico}</p>
+                <p className="text-[11px] text-ink-900 leading-relaxed">{parrafo(datos.expansivo.cautela)}</p>
+                <p className="text-[10px] text-ink-700/70 leading-relaxed">{parrafo(datos.expansivo.detalle)}</p>
+                <p className="text-[10px] text-ink-700/70 leading-relaxed">{parrafo(datos.expansivo.efecto_hidrologico)}</p>
               </div>
               )}
 
@@ -290,17 +294,7 @@ export function SuelosPanel({
                 ))}
               </div>
 
-              {/*
-                La procedencia sale en castellano a propósito. `fuente` se
-                arma interpolando en `lib/suelos.ts` —el paso de la grilla y,
-                si lo hubo, el corrimiento al píxel vecino—, así que para
-                traducirla hay que convertirla al contrato `Aviso`; y
-                `scripts/datos-informe.ts` le pasa una expresión regular a
-                esta misma cadena para sacarle la resolución. Cambiar el tipo
-                rompe a ese consumidor: es una decisión aparte, no una
-                traducción que falta.
-              */}
-              <p className="text-[9px] text-ink-700/40 italic">{datos.fuente}</p>
+              <p className="text-[9px] text-ink-700/40 italic">{decirFuente(datos.fuente, oracion)}</p>
             </>
           )}
         </>
@@ -325,19 +319,21 @@ const coma = (n: number, dec = 2) => n.toFixed(dec).replace('.', ',');
  */
 function Lectura({ l }: { l: LecturaSuelo }) {
   const t = useTextos();
+  const tr = useTextosRicos();
+  const oracion = useOracion();
   return (
     <div className="bg-bone-50 rounded-lg p-2.5 space-y-1.5">
-      <p className="text-[11px] font-semibold text-ink-800 leading-snug">{l.titulo}</p>
-      <p className="text-[10px] text-ink-700/70 leading-relaxed">{l.porque}</p>
+      <p className="text-[11px] font-semibold text-ink-800 leading-snug">{t(l.titulo)}</p>
+      <p className="text-[10px] text-ink-700/70 leading-relaxed">{tr(l.porque)}</p>
 
       <div className="grid grid-cols-2 gap-1.5 pt-0.5">
         <div className="bg-white rounded-md border border-bone-200 p-1.5">
           <p className="text-[9px] text-ink-700/50 mb-0.5">{t('Lo que haría este clima')}</p>
-          <p className="text-[10px] text-ink-800 leading-snug">{l.esperado}</p>
+          <p className="text-[10px] text-ink-800 leading-snug">{t(l.esperado)}</p>
         </div>
         <div className="bg-white rounded-md border border-bone-200 p-1.5">
           <p className="text-[9px] text-ink-700/50 mb-0.5">{t('Lo que mide el predio')}</p>
-          <p className="text-[10px] text-ink-800 leading-snug">{l.medido}</p>
+          <p className="text-[10px] text-ink-800 leading-snug">{oracion(l.medido)}</p>
         </div>
       </div>
 
@@ -353,7 +349,7 @@ function Lectura({ l }: { l: LecturaSuelo }) {
       )}
       {l.acuerdo === 'discrepa' && l.quienManda && (
         <Cautela claim={t('No coinciden, y ahí está lo interesante.')}>
-          {l.quienManda}
+          {oracion(l.quienManda)}
         </Cautela>
       )}
     </div>
@@ -407,10 +403,10 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
 
       {cons ? (
         <div className="bg-bone-50 rounded-lg p-2.5 space-y-1.5">
-          <p className="text-[11px] font-semibold text-ink-800 leading-snug">{cons.titulo}</p>
-          <p className="text-[10px] text-ink-700/70 leading-relaxed">{cons.hereda}</p>
+          <p className="text-[11px] font-semibold text-ink-800 leading-snug">{t(cons.titulo)}</p>
+          <p className="text-[10px] text-ink-700/70 leading-relaxed">{tr(cons.hereda)}</p>
           <p className="text-[10px] text-clay-700 leading-relaxed flex gap-1.5">
-            <span className="shrink-0 mt-0.5">→</span>{cons.cuidado}
+            <span className="shrink-0 mt-0.5">→</span><span>{tr(cons.cuidado)}</span>
           </p>
         </div>
       ) : (
@@ -547,9 +543,9 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
             })}
           </p>
         )}
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">{p.biologia.detalle}</p>
+        <p className="text-[10px] text-ink-700/70 leading-relaxed">{p.biologia.detalle.map(d => t(d)).join(' ')}</p>
         <p className="text-[10px] text-moss-700 leading-relaxed flex gap-1.5">
-          <span className="shrink-0 mt-0.5">→</span>{p.biologia.manejo}
+          <span className="shrink-0 mt-0.5">→</span>{t(p.biologia.manejo)}
         </p>
         {v && (
           <Cautela claim={t('La banda es ancha a propósito.')}>
@@ -580,7 +576,7 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
               <p className="text-[9px] text-ink-700/50">{t('de carbono orgánico')}</p>
             </div>
           </div>
-          <p className="text-[10px] text-ink-700/70 leading-relaxed">{p.huella.lectura}</p>
+          <p className="text-[10px] text-ink-700/70 leading-relaxed">{t(p.huella.lectura)}</p>
           <Cautela claim={t('La referencia son 2.700 perfiles, no este predio.')}>
             {t('Jobbágy y Jackson (2000) midieron que del carbono del primer metro está en los primeros 20 cm cerca del 50 % en bosques, el 42 % en pastizales y el 33 % en matorrales. Acá se compara contra esos valores. La distribución dice quién puso el carbono, no qué especie había: un suelo arado durante décadas puede haber perdido la firma original.')}
           </Cautela>

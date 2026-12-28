@@ -183,7 +183,7 @@ describe('los suelos expansivos medidos: los seis salen positivos', () => {
     // La extensibilidad se mira por capa en todo el primer metro, no promediada
     // sobre un tramo: WRB le pide el valor a un horizonte.
     expect(sinTax?.lep_pct).toBe(9.8);
-    expect(sinTax?.detalle).toMatch(/0-5cm/);
+    expect(textoDeParrafo(sinTax!.detalle)).toMatch(/0-5cm/);
   });
 
   it('Patancheru, Gezira, Entre Ríos y Darling Downs: los cuatro «posible»', () => {
@@ -265,16 +265,16 @@ describe('el falso positivo, que se declara en vez de esconderse', () => {
     // el texto manda a la calicata.
     const r = detectarSueloExpansivo(PERGAMINO);
     expect(r?.nivel).toBe('posible');
-    expect(r?.cautela).toMatch(/Puede ser/);
-    expect(r?.cautela).toMatch(/ilita/);
-    expect(r?.cautela).toMatch(/slickensides|cuña/);
+    expect(textoDeParrafo(r!.cautela)).toMatch(/Puede ser/);
+    expect(textoDeParrafo(r!.cautela)).toMatch(/ilita/);
+    expect(textoDeParrafo(r!.cautela)).toMatch(/slickensides|cuña/);
   });
 
   it('un «posible» nunca se dice en indicativo', () => {
     for (const p of [PATANCHERU, GEZIRA, ENTRE_RIOS, DARLING, PERGAMINO]) {
       const r = detectarSueloExpansivo(p)!;
       expect(r.nivel).toBe('posible');
-      expect(r.cautela).not.toMatch(/^Suelo expansivo/);
+      expect(textoDeParrafo(r.cautela)).not.toMatch(/^Suelo expansivo/);
     }
   });
 });
@@ -471,7 +471,7 @@ describe('el aviso en las dos herramientas que empujan a retener', () => {
     expect(textoDeParrafo(a.detalle)).toMatch(/menos de 500 mm/);
     expect(textoDeParrafo(a.detalle)).toMatch(/escurrimiento medido de una temporada/);
     // La cautela del diagnóstico viaja siempre: el aviso no es una certeza.
-    expect(textoDeParrafo(a.detalle)).toContain(MEDIDO.cautela);
+    expect(textoDeParrafo(a.detalle)).toContain(textoDeParrafo(MEDIDO.cautela));
   });
 
   it('las líneas clave: la geometría no es el problema y lo dice', () => {

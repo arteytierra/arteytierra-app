@@ -190,7 +190,7 @@ export interface ResultadoLinea {
   presion_estatica_max:  number;
   desnivel_m:            number;   // elev origen − elev final (positivo = a favor)
   pn_recomendado:        number;
-  advertencias:          string[];
+  advertencias:          Aviso[];
 }
 
 export interface ParamsLinea {
@@ -244,12 +244,12 @@ export function analizarLinea(p: ParamsLinea): ResultadoLinea | null {
 
   const velMax = p.velMax_ms ?? VEL_MAX_NRCS_MS;
   const presionMin = p.presionMin_mca ?? 0;
-  const advertencias: string[] = [];
-  if (vel > velMax)   advertencias.push(`Velocidad alta (${vel.toFixed(2)} m/s > ${velMax} m/s): riesgo de golpe de ariete y erosión. Subí el diámetro.`);
-  if (vel > 0 && vel < 0.5) advertencias.push(`Velocidad baja (${vel.toFixed(2)} m/s < 0.5 m/s): riesgo de sedimentación. Podés bajar el diámetro.`);
-  if (min.presion_mca < presionMin) advertencias.push(`Presión insuficiente: ${min.presion_mca.toFixed(1)} m.c.a. en la progresiva ${Math.round(min.distancia_m)} m (requerido ${presionMin} m.c.a.). Falta carga o sobra pérdida.`);
-  if (min.presion_mca < 0) advertencias.push('Presión negativa: por gravedad no llega el agua. Necesitás bombeo o mayor diámetro.');
-  if (estaticaMax > 163.1) advertencias.push(`Presión estática ${estaticaMax.toFixed(0)} m.c.a.: supera PN16. Considerá rompecarga o caño de mayor clase.`);
+  const advertencias: Aviso[] = [];
+  if (vel > velMax)   advertencias.push({ clave: 'Velocidad alta ({vel} m/s > {tope} m/s): riesgo de golpe de ariete y erosión. Subí el diámetro.', datos: { vel: Number(vel.toFixed(2)), tope: velMax } });
+  if (vel > 0 && vel < 0.5) advertencias.push({ clave: 'Velocidad baja ({vel} m/s < 0,5 m/s): riesgo de sedimentación. Podés bajar el diámetro.', datos: { vel: Number(vel.toFixed(2)) } });
+  if (min.presion_mca < presionMin) advertencias.push({ clave: 'Presión insuficiente: {mca} m.c.a. en la progresiva {progresiva} m (requerido {pide} m.c.a.). Falta carga o sobra pérdida.', datos: { mca: Number(min.presion_mca.toFixed(1)), progresiva: Math.round(min.distancia_m), pide: presionMin } });
+  if (min.presion_mca < 0) advertencias.push({ clave: 'Presión negativa: por gravedad no llega el agua. Necesitás bombeo o mayor diámetro.' });
+  if (estaticaMax > 163.1) advertencias.push({ clave: 'Presión estática {mca} m.c.a.: supera PN16. Considerá rompecarga o caño de mayor clase.', datos: { mca: Number(estaticaMax.toFixed(0)) } });
 
   return {
     estaciones,

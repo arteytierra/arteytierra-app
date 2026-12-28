@@ -3,6 +3,10 @@ import {
   GRADIENTE_TERMICO_C_KM, UMBRAL_IGNORAR_M, UMBRAL_AVISO_M,
   deltaTemperaturaC, diagnosticarAltura,
 } from '@/lib/climaAltura';
+import { oracion, type Aviso } from '@/lib/aviso';
+
+/** La leyenda como la lee una persona en castellano: con coma decimal. */
+const dicha = (leyenda: readonly Aviso[]) => leyenda.map(x => oracion(x)).join(' ').replace(/\u00a0/g, ' ');
 
 /**
  * El caso resuelto: Armenia, Quindío, Colombia.
@@ -79,9 +83,9 @@ describe('Armenia (Quindío): el caso que destapó el problema', () => {
     // 784 m no llega al umbral de aviso: la corrección es buena, no gruesa.
     expect(d.confianza).toBe('buena');
     // La leyenda tiene que decir para qué lado, con palabras y no sólo con signo.
-    expect(d.leyenda).toMatch(/más abajo/);
-    expect(d.leyenda).toMatch(/más calor/);
-    expect(d.leyenda).toMatch(/6,5 °C por kilómetro/);
+    expect(dicha(d.leyenda)).toMatch(/más abajo/);
+    expect(dicha(d.leyenda)).toMatch(/más calor/);
+    expect(dicha(d.leyenda)).toMatch(/6,5 °C por kilómetro/);
   });
 });
 
@@ -119,8 +123,8 @@ describe('un desnivel grande se corrige igual, pero avisando', () => {
     // No se deja de corregir: sin corregir el error serían 13 °C enteros, que
     // es la diferencia entre un clima templado y uno de páramo.
     expect(d.delta_c).toBeCloseTo(13, 1);
-    expect(d.leyenda).toMatch(/gruesa/);
-    expect(d.leyenda).toMatch(/estación/);
+    expect(dicha(d.leyenda)).toMatch(/gruesa/);
+    expect(dicha(d.leyenda)).toMatch(/estación/);
   });
 
   it('a 1.000 m justos todavía es buena', () => {
@@ -131,7 +135,7 @@ describe('un desnivel grande se corrige igual, pero avisando', () => {
   it('un predio más arriba que la celda sale más frío y lo dice así', () => {
     const d = diagnosticarAltura(1000, 2500)!;
     expect(d.delta_c).toBeLessThan(0);
-    expect(d.leyenda).toMatch(/más arriba/);
-    expect(d.leyenda).toMatch(/más frío/);
+    expect(dicha(d.leyenda)).toMatch(/más arriba/);
+    expect(dicha(d.leyenda)).toMatch(/más frío/);
   });
 });

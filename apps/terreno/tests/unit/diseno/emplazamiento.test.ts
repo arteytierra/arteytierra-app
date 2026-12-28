@@ -11,6 +11,7 @@
  * corte = ancho · pendiente / 2 y volumen = largo · ancho² · pendiente / 8.
  */
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 import {
   BUFFERS_CAUCE,
   CAUDAL_DORMITORIO_EPA_L_DIA,
@@ -189,8 +190,8 @@ describe('dónde empieza el cauce (Montgomery & Dietrich 1992)', () => {
     const lng = g.lngMin + ((g.lngMax - g.lngMin) * 15) / (g.cols - 1);
     const ev = evaluarPunto(ctx, lat, lng)!;
     expect(ev.dist_cauce_m).toBeNull();
-    expect(ev.advertencias.some(a => a.includes('ningún cauce'))).toBe(true);
-    expect(ev.advertencias.some(a => a.includes('marcarlo a mano'))).toBe(true);
+    expect(ev.advertencias.some(a => textoDeAviso(a).includes('ningún cauce'))).toBe(true);
+    expect(ev.advertencias.some(a => textoDeAviso(a).includes('marcarlo a mano'))).toBe(true);
   });
 
   it('Y EL ÁREA QUE HACE FALTA EXPLICA POR QUÉ: 40 ha AL 5 %, 250 ha AL 2 %', () => {
@@ -471,7 +472,7 @@ describe('el camino no sale del predio', () => {
     const ctx = prepararEmplazamiento(g, enHalo, {})!;
     expect(ctx.camino_acceso_movido_m).toBeGreaterThan(ctx.paso_m);
     const ev = evaluarEmplazamiento(ctx, (ROWS - 1 - FILAS_HALO) * COLS)!;
-    expect(ev.advertencias.join(' ')).toMatch(/no cae sobre una celda utilizable/);
+    expect(textoDeParrafo(ev.advertencias)).toMatch(/no cae sobre una celda utilizable/);
   });
 
   it('la exclusión «sin camino» cambia de respuesta, que es el error que había', () => {
@@ -492,7 +493,7 @@ describe('el camino no sale del predio', () => {
     expect(ctx.camino_recortado).toBe(false);
     const ev = evaluarEmplazamiento(ctx, 0 * COLS + 3)!;
     expect(ev.camino).not.toBeNull();
-    expect(ev.advertencias.join(' ')).toMatch(/servidumbre/);
+    expect(textoDeParrafo(ev.advertencias)).toMatch(/servidumbre/);
   });
 
   it('y recortado no la dice, porque entonces los metros son del predio', () => {
@@ -500,7 +501,7 @@ describe('el camino no sale del predio', () => {
     const ctx = prepararEmplazamiento(g, ACCESO, {})!;
     expect(ctx.camino_recortado).toBe(true);
     const ev = evaluarEmplazamiento(ctx, 0 * COLS + 3)!;
-    expect(ev.advertencias.join(' ')).not.toMatch(/servidumbre|no es de quien decide/);
+    expect(textoDeParrafo(ev.advertencias)).not.toMatch(/servidumbre|no es de quien decide/);
   });
 
   it('sin polígono la evaluación avisa que el recorrido no se pudo recortar', () => {
@@ -508,7 +509,7 @@ describe('el camino no sale del predio', () => {
     const ctx = prepararEmplazamiento(g, ACCESO, {})!;
     expect(ctx.camino_recortado).toBe(false);
     const ev = evaluarEmplazamiento(ctx, 0 * COLS + 3)!;
-    expect(ev.advertencias.join(' ')).toMatch(/no trae el polígono del predio/);
+    expect(textoDeParrafo(ev.advertencias)).toMatch(/no trae el polígono del predio/);
   });
 
   it('las hectáreas libres bajan al recortar: es el arrastre y es correcto', () => {
@@ -672,18 +673,18 @@ describe('el campo de infiltración (15A NCAC 18A + EPA)', () => {
     const lleno  = campoDeInfiltracion(2, { arcilla_pct: 18, arena_pct: 40, limo_pct: 42 }, { personas: 10 })!;
     expect(normal.caudal_l_dia).toBe(908);
     expect(lleno.caudal_l_dia).toBe(2271);                    // 10 × 60 gal/día
-    expect(lleno.advertencias.some(a => a.includes('dos por dormitorio'))).toBe(true);
+    expect(lleno.advertencias.some(a => textoDeAviso(a).includes('dos por dormitorio'))).toBe(true);
   });
 
   it('avisa siempre de los dos factores de seguridad que se cancelan sólo en una vivienda', () => {
     const c = campoDeInfiltracion(3, { arcilla_pct: 18, arena_pct: 40, limo_pct: 42 })!;
-    expect(c.advertencias.some(a => a.includes('2.3') && a.includes('3.6'))).toBe(true);
-    expect(c.advertencias.some(a => a.includes('no se cancelan'))).toBe(true);
+    expect(c.advertencias.some(a => textoDeAviso(a).includes('2.3') && textoDeAviso(a).includes('3.6'))).toBe(true);
+    expect(c.advertencias.some(a => textoDeAviso(a).includes('no se cancelan'))).toBe(true);
   });
 
   it('y de que la tasa se toma del horizonte más limitante y no del de superficie', () => {
     const c = campoDeInfiltracion(3, { arcilla_pct: 18, arena_pct: 40, limo_pct: 42 })!;
-    expect(c.advertencias.some(a => a.includes('90 cm'))).toBe(true);
+    expect(c.advertencias.some(a => textoDeAviso(a).includes('90 cm'))).toBe(true);
   });
 
   it('rechaza porcentajes que no son números', () => {
@@ -854,7 +855,7 @@ describe('la evaluación de un punto y el resumen del predio', () => {
     const lng = g.lngMin + ((g.lngMax - g.lngMin) * 12) / (g.cols - 1);
     const ev = evaluarPunto(ctx, lat, lng)!;
     expect(ev.camino).not.toBeNull();
-    expect(ev.requisitos.some(r => r.titulo === 'Camino')).toBe(true);
+    expect(ev.requisitos.some(r => r.titulo.clave === 'Camino')).toBe(true);
   });
 
   it('y si el camino no puede llegar, eso SÍ es una exclusión', () => {
@@ -877,7 +878,7 @@ describe('la evaluación de un punto y el resumen del predio', () => {
     const lng = valle.lngMin + ((valle.lngMax - valle.lngMin) * 24) / (valle.cols - 1);
     const ev = evaluarPunto(ctx, lat, lng)!;
     for (const e of ev.exclusiones) expect(e.fuente.length).toBeGreaterThan(10);
-    expect(ev.advertencias.some(a => a.includes('norma local'))).toBe(true);
+    expect(ev.advertencias.some(a => textoDeAviso(a).includes('norma local'))).toBe(true);
   });
 
   it('rechaza grillas demasiado chicas en vez de inventar un contexto', () => {

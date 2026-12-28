@@ -60,6 +60,7 @@
  * Fuentes de cada afirmación, en `FUENTES_POR_QUE`.
  */
 
+import type { Aviso } from './aviso';
 import { clasificarAridez, type DatosClima, type IndiceAridez } from './clima';
 import type { CapaSuelo, DatosSuelo } from './suelos';
 
@@ -137,33 +138,18 @@ export interface LecturaSuelo {
   /** Lo que este clima haría. */
   esperado:    string;
   /** Lo que el dato del punto dice. */
-  medido:      string;
+  medido:      Aviso;
   acuerdo:     'coincide' | 'discrepa' | 'sin_prediccion';
   /** Presente sólo cuando discrepa: qué factor está mandando en vez del clima. */
-  quienManda:  string | null;
+  quienManda:  Aviso | null;
 }
 
 // ─── El lavado: por qué el pH es el que es ────────────────────────────────────
 
 const PORQUE_LAVADO: Record<RegimenHumedad, string> = {
-  lavado:
-    'Todos los años sobra agua: llueve más de lo que el sol y el aire pueden ' +
-    'evaporar, así que el excedente atraviesa el perfil y sale por abajo. No sale ' +
-    'limpio: se lleva disueltos el calcio, el magnesio y el potasio del complejo de ' +
-    'cambio, y en su lugar quedan hidrógeno y aluminio. Eso es acidificar un suelo, ' +
-    'y es un proceso que no se detiene mientras siga sobrando agua.',
-  transicion:
-    'El agua que llueve y la que el ambiente puede evaporar están casi empatadas. ' +
-    'En los meses húmedos el perfil se lava y en los secos el agua vuelve a subir por ' +
-    'capilaridad trayendo bases de abajo. Ninguno de los dos procesos gana del todo, ' +
-    'y el resultado suele ser el rango más cómodo para cultivar: no es casualidad que ' +
-    'los suelos agrícolas más buscados del mundo estén en esta franja.',
-  acumulacion:
-    'La ETP le gana a la lluvia: casi nunca sobra agua para atravesar el perfil. ' +
-    'El movimiento neto del agua es hacia arriba, no hacia abajo, y lo que el agua ' +
-    'trae disuelto queda donde se evapora. Por eso las bases no se van: se concentran, ' +
-    'y el carbonato de calcio precipita formando una capa endurecida —tosca, caliche— ' +
-    'a la profundidad a la que llega el frente de humedecimiento.',
+  lavado: 'Todos los años sobra agua: llueve más de lo que el sol y el aire pueden evaporar, así que el excedente atraviesa el perfil y sale por abajo. No sale limpio: se lleva disueltos el calcio, el magnesio y el potasio del complejo de cambio, y en su lugar quedan hidrógeno y aluminio. Eso es acidificar un suelo, y es un proceso que no se detiene mientras siga sobrando agua.',
+  transicion: 'El agua que llueve y la que el ambiente puede evaporar están casi empatadas. En los meses húmedos el perfil se lava y en los secos el agua vuelve a subir por capilaridad trayendo bases de abajo. Ninguno de los dos procesos gana del todo, y el resultado suele ser el rango más cómodo para cultivar: no es casualidad que los suelos agrícolas más buscados del mundo estén en esta franja.',
+  acumulacion: 'La ETP le gana a la lluvia: casi nunca sobra agua para atravesar el perfil. El movimiento neto del agua es hacia arriba, no hacia abajo, y lo que el agua trae disuelto queda donde se evapora. Por eso las bases no se van: se concentran, y el carbonato de calcio precipita formando una capa endurecida —tosca, caliche— a la profundidad a la que llega el frente de humedecimiento.',
 };
 
 /**
@@ -178,15 +164,16 @@ const PORQUE_LAVADO: Record<RegimenHumedad, string> = {
  * así es un error de la fuente, no un suelo).
  */
 export function lecturaLavado(humedad: RegimenHumedad, phMedido: number): LecturaSuelo {
+  const ph = Number(phMedido.toFixed(1));
   const base = {
     titulo: humedad === 'acumulacion' ? 'El agua no alcanza a lavar' : 'El agua lava el perfil',
     porque: PORQUE_LAVADO[humedad],
-    medido: `pH ${phMedido.toFixed(1)} en los primeros 5 cm.`,
+    medido: { clave: 'pH {ph} en los primeros 5 cm.', datos: { ph } },
   };
 
   if (phMedido < 3 || phMedido > 10) {
     return { ...base, esperado: '—', acuerdo: 'sin_prediccion', quienManda: null,
-      medido: `pH ${phMedido.toFixed(1)}, fuera del rango físico de un suelo.` };
+      medido: { clave: 'pH {ph}, fuera del rango físico de un suelo.', datos: { ph } } };
   }
 
   if (humedad === 'lavado') {
@@ -196,11 +183,7 @@ export function lecturaLavado(humedad: RegimenHumedad, phMedido: number): Lectur
       esperado: 'Un suelo ácido, por debajo de 6,0, y más ácido cuanto más viejo sea el paisaje.',
       acuerdo: coincide ? 'coincide' : 'discrepa',
       quienManda: coincide ? null :
-        'El clima lava y aun así el suelo no está ácido: alguien le repone bases. ' +
-        'Los candidatos son un material parental calcáreo o basáltico, una ceniza ' +
-        'volcánica reciente, un aporte de ladera arriba, una napa con bicarbonatos, o ' +
-        'un encalado previo. En todos los casos es una buena noticia con fecha de ' +
-        'vencimiento: el lavado sigue corriendo.',
+        { clave: 'El clima lava y aun así el suelo no está ácido: alguien le repone bases. Los candidatos son un material parental calcáreo o basáltico, una ceniza volcánica reciente, un aporte de ladera arriba, una napa con bicarbonatos, o un encalado previo. En todos los casos es una buena noticia con fecha de vencimiento: el lavado sigue corriendo.' },
     };
   }
 
@@ -211,13 +194,8 @@ export function lecturaLavado(humedad: RegimenHumedad, phMedido: number): Lectur
       esperado: 'Un pH cerca del neutro, entre 5,8 y 7,6.',
       acuerdo: coincide ? 'coincide' : 'discrepa',
       quienManda: coincide ? null : phMedido < 5.8
-        ? 'Más ácido de lo que pide el balance. Suele significar un material parental ' +
-          'pobre en bases desde el arranque —arenas cuarzosas, granitos ácidos, ' +
-          'areniscas— o una superficie muy vieja que ya se lavó en otro clima. También ' +
-          'lo produce décadas de fertilización nitrogenada o de extracción sin reposición.'
-        : 'Más alcalino de lo que pide el balance. Mirá si hay carbonato en el material ' +
-          'parental, si el predio está en una posición baja donde se evapora agua de napa ' +
-          '—ahí aparecen los parches sódicos— o si hubo riego con agua dura.',
+        ? { clave: 'Más ácido de lo que pide el balance. Suele significar un material parental pobre en bases desde el arranque —arenas cuarzosas, granitos ácidos, areniscas— o una superficie muy vieja que ya se lavó en otro clima. También lo produce décadas de fertilización nitrogenada o de extracción sin reposición.' }
+        : { clave: 'Más alcalino de lo que pide el balance. Mirá si hay carbonato en el material parental, si el predio está en una posición baja donde se evapora agua de napa —ahí aparecen los parches sódicos— o si hubo riego con agua dura.' },
     };
   }
 
@@ -227,37 +205,16 @@ export function lecturaLavado(humedad: RegimenHumedad, phMedido: number): Lectur
     esperado: 'Un pH neutro a alcalino, 7,0 o más, y carbonato en algún lugar del perfil.',
     acuerdo: coincide ? 'coincide' : 'discrepa',
     quienManda: coincide ? null :
-      'El balance no da para lavar y el suelo está ácido igual. Eso pasa sobre ' +
-      'materiales que nunca tuvieron bases —arenas cuarzosas, granitos— o en ' +
-      'superficies que se formaron bajo un clima más húmedo que el de hoy y conservan ' +
-      'el suelo de entonces. Un suelo así es una pista de que el clima del lugar cambió.',
+      { clave: 'El balance no da para lavar y el suelo está ácido igual. Eso pasa sobre materiales que nunca tuvieron bases —arenas cuarzosas, granitos— o en superficies que se formaron bajo un clima más húmedo que el de hoy y conservan el suelo de entonces. Un suelo así es una pista de que el clima del lugar cambió.' },
   };
 }
 
 // ─── La textura: el eslabón donde el clima explica menos ──────────────────────
 
 const PORQUE_TEXTURA: Record<IntensidadMeteorizacion, string> = {
-  intensa:
-    'Agua en exceso y calor todo el año: la hidrólisis de los silicatos corre sin ' +
-    'parar. Los minerales primarios se deshacen, la sílice y las bases se van con el ' +
-    'agua y queda un residuo de caolinita y óxidos de hierro y aluminio. El suelo ' +
-    'termina con mucha arcilla, y ahí viene la trampa: **es arcilla de baja ' +
-    'actividad**. Un suelo tropical con 60 % de arcilla puede retener menos ' +
-    'nutrientes que uno templado con 25 %, porque la caolinita tiene una fracción de ' +
-    'la capacidad de intercambio que tiene una esmectita. Mucha arcilla no es mucha ' +
-    'fertilidad; el color rojo tampoco.',
-  moderada:
-    'Hay agua y hay calor suficiente para que la hidrólisis fabrique arcilla, pero no ' +
-    'para llevarla al extremo: se forman arcillas de actividad media y alta, las que ' +
-    'sí retienen nutrientes. Y como sobra agua en parte del año, esa arcilla además ' +
-    'viaja: se lava de la capa superficial y se deposita más abajo, formando un ' +
-    'horizonte de acumulación más pesado que el resto del perfil.',
-  debil:
-    'Sin agua suficiente —o sin calor— la hidrólisis casi no corre. Los minerales ' +
-    'primarios llegan enteros: cuarzo, feldespatos, micas. La fracción fina que hay ' +
-    'no la fabricó el clima, la heredó el suelo del material sobre el que está, y la ' +
-    'que se fabrica se queda arriba porque no hay agua que la arrastre. En estos ' +
-    'climas la textura la decide el material parental, no el clima.',
+  intensa: 'Agua en exceso y calor todo el año: la hidrólisis de los silicatos corre sin parar. Los minerales primarios se deshacen, la sílice y las bases se van con el agua y queda un residuo de caolinita y óxidos de hierro y aluminio. El suelo termina con mucha arcilla, y ahí viene la trampa: *es arcilla de baja actividad*. Un suelo tropical con 60 % de arcilla puede retener menos nutrientes que uno templado con 25 %, porque la caolinita tiene una fracción de la capacidad de intercambio que tiene una esmectita. Mucha arcilla no es mucha fertilidad; el color rojo tampoco.',
+  moderada: 'Hay agua y hay calor suficiente para que la hidrólisis fabrique arcilla, pero no para llevarla al extremo: se forman arcillas de actividad media y alta, las que sí retienen nutrientes. Y como sobra agua en parte del año, esa arcilla además viaja: se lava de la capa superficial y se deposita más abajo, formando un horizonte de acumulación más pesado que el resto del perfil.',
+  debil: 'Sin agua suficiente —o sin calor— la hidrólisis casi no corre. Los minerales primarios llegan enteros: cuarzo, feldespatos, micas. La fracción fina que hay no la fabricó el clima, la heredó el suelo del material sobre el que está, y la que se fabrica se queda arriba porque no hay agua que la arrastre. En estos climas la textura la decide el material parental, no el clima.',
 };
 
 /**
@@ -291,7 +248,7 @@ export function lecturaTextura(
   const base = {
     titulo: 'El clima fabrica arcilla, el material parental la aporta',
     porque: PORQUE_TEXTURA[intensidad],
-    medido: `${Math.round(arcillaPct)} % de arcilla en los primeros 5 cm.`,
+    medido: { clave: '{pct} % de arcilla en los primeros 5 cm.', datos: { pct: Math.round(arcillaPct) } },
   };
 
   if (intensidad === 'intensa') {
@@ -301,10 +258,7 @@ export function lecturaTextura(
       esperado: 'Bastante arcilla, 30 % o más, de baja actividad.',
       acuerdo: coincide ? 'coincide' : 'discrepa',
       quienManda: coincide ? null :
-        'Menos arcilla de la que este clima fabricaría. Puede ser una superficie joven ' +
-        '—un aluvión, una ceniza reciente, una duna— que no tuvo tiempo, o una posición ' +
-        'en ladera donde la erosión saca material tan rápido como el clima lo transforma. ' +
-        'También lo da un material parental cuarzoso, que no tiene con qué hacer arcilla.',
+        { clave: 'Menos arcilla de la que este clima fabricaría. Puede ser una superficie joven —un aluvión, una ceniza reciente, una duna— que no tuvo tiempo, o una posición en ladera donde la erosión saca material tan rápido como el clima lo transforma. También lo da un material parental cuarzoso, que no tiene con qué hacer arcilla.' },
     };
   }
 
@@ -315,12 +269,10 @@ export function lecturaTextura(
       esperado: 'Poca arcilla de origen climático: lo que haya viene del material parental.',
       acuerdo: coincide ? 'coincide' : 'discrepa',
       quienManda: coincide ? null :
-        `${Math.round(arcillaPct)} % de arcilla es mucho para un clima que casi no la ` +
-        'fabrica, así que la arcilla no la hizo el clima. Las dos explicaciones ' +
-        'habituales son un material parental rico en bases que da esmectita —el caso de ' +
-        'los vertisoles, con grietas en la seca y suelo intransitable en la lluvia— o una ' +
-        'posición baja donde la arcilla llegó lavada de más arriba. Las dos cambian el ' +
-        'manejo: en ninguna se labra en húmedo.',
+        {
+          clave: '{pct} % de arcilla es mucho para un clima que casi no la fabrica, así que la arcilla no la hizo el clima. Las dos explicaciones habituales son un material parental rico en bases que da esmectita —el caso de los vertisoles, con grietas en la seca y suelo intransitable en la lluvia— o una posición baja donde la arcilla llegó lavada de más arriba. Las dos cambian el manejo: en ninguna se labra en húmedo.',
+          datos: { pct: Math.round(arcillaPct) },
+        },
     };
   }
 
@@ -373,8 +325,8 @@ export function arcillaQueBaja(perfil: CapaSuelo[]): { razon: number; capa: stri
 export interface Biologia {
   /** Rótulo del régimen. */
   regimen:   string;
-  /** Qué hace la biología acá y por qué. */
-  detalle:   string;
+  /** Qué hace la biología acá y por qué, de a una oración por renglón. */
+  detalle:   string[];
   /**
    * Velocidad de descomposición relativa a un sitio de 10 °C, como banda.
    *
@@ -394,13 +346,7 @@ export interface Biologia {
   manejo:    string;
 }
 
-const AGUA_Y_AIRE =
-  'La humedad manda tanto como la temperatura, y no de forma lineal: la actividad ' +
-  'microbiana aerobia es máxima cerca del 60 % del espacio poroso ocupado por agua ' +
-  '(Linn & Doran 1984). Más seco que eso, las películas de agua se cortan y los ' +
-  'microorganismos no llegan a su comida; más húmedo, el problema es el oxígeno, ' +
-  'que difunde en agua unas diez mil veces más lento que en aire. Un suelo saturado ' +
-  'no descompone: acumula. Así se forma la turba.';
+const AGUA_Y_AIRE = 'La humedad manda tanto como la temperatura, y no de forma lineal: la actividad microbiana aerobia es máxima cerca del 60 % del espacio poroso ocupado por agua (Linn & Doran 1984). Más seco que eso, las películas de agua se cortan y los microorganismos no llegan a su comida; más húmedo, el problema es el oxígeno, que difunde en agua unas diez mil veces más lento que en aire. Un suelo saturado no descompone: acumula. Así se forma la turba.';
 
 /**
  * Los cuatro rótulos del régimen biológico.
@@ -429,67 +375,42 @@ export function biologiaDelSuelo(termico: RegimenTermico, humedad: RegimenHumeda
   if (termico === 'frio') {
     return {
       regimen: REGIMEN_BIOLOGICO.frio,
-      detalle:
-        'Con esta temperatura media la descomposición es el cuello de botella: la ' +
-        'planta produce más de lo que la biología alcanza a consumir, y la diferencia se ' +
-        'queda en el suelo. Por eso los suelos fríos suelen ser los más ricos en materia ' +
-        'orgánica del planeta aunque produzcan poca biomasa. ' + AGUA_Y_AIRE,
+      detalle: [
+        'Con esta temperatura media la descomposición es el cuello de botella: la planta produce más de lo que la biología alcanza a consumir, y la diferencia se queda en el suelo. Por eso los suelos fríos suelen ser los más ricos en materia orgánica del planeta aunque produzcan poca biomasa.',
+        AGUA_Y_AIRE,
+      ],
       velocidad,
-      manejo:
-        'El carbono acá se acumula solo; lo que cuesta es liberar nutrientes. La ' +
-        'mineralización es el límite, no la materia orgánica: compost maduro antes que ' +
-        'material fresco, y cuidado con roturar, que despierta de golpe décadas de ' +
-        'acumulación.',
+      manejo: 'El carbono acá se acumula solo; lo que cuesta es liberar nutrientes. La mineralización es el límite, no la materia orgánica: compost maduro antes que material fresco, y cuidado con roturar, que despierta de golpe décadas de acumulación.',
     };
   }
 
   if (termico === 'muy_calido') {
     return {
       regimen: REGIMEN_BIOLOGICO.muy_calido,
-      detalle:
-        'Acá la biología no es el límite de nada: con esta temperatura media, la materia ' +
-        'orgánica que llega al suelo se mineraliza en meses. De ahí la paradoja de los ' +
-        'suelos tropicales: el bosque encima es exuberante y el suelo debajo es pobre, ' +
-        'porque la fertilidad no está guardada en el suelo sino circulando en la biomasa ' +
-        'viva y en la hojarasca. Cortar ese ciclo lo vacía en dos o tres campañas. ' +
+      detalle: [
+        'Acá la biología no es el límite de nada: con esta temperatura media, la materia orgánica que llega al suelo se mineraliza en meses. De ahí la paradoja de los suelos tropicales: el bosque encima es exuberante y el suelo debajo es pobre, porque la fertilidad no está guardada en el suelo sino circulando en la biomasa viva y en la hojarasca. Cortar ese ciclo lo vacía en dos o tres campañas.',
         AGUA_Y_AIRE,
+      ],
       velocidad,
-      manejo:
-        'La materia orgánica es un flujo, no un stock: hay que reponerla todo el año, no ' +
-        'una vez. El suelo desnudo es el peor enemigo —cobertura permanente, sombra, ' +
-        'estratos— y la labranza acelera una pérdida que ya era rápida.',
+      manejo: 'La materia orgánica es un flujo, no un stock: hay que reponerla todo el año, no una vez. El suelo desnudo es el peor enemigo —cobertura permanente, sombra, estratos— y la labranza acelera una pérdida que ya era rápida.',
     };
   }
 
-  const pulsos = humedad === 'acumulacion'
-    ? ' Y como el agua es el factor escaso, la actividad no es constante sino a golpes: ' +
-      'cada lluvia sobre suelo seco dispara una descarga de CO₂ y de nitrógeno mineral ' +
-      'muy por encima del ritmo normal, el efecto Birch (Birch 1958). En la práctica, el ' +
-      'nitrógeno aparece cuando llueve, no cuando el almanaque dice.'
-    : '';
-
   return {
     regimen: termico === 'templado' ? REGIMEN_BIOLOGICO.templado : REGIMEN_BIOLOGICO.resto,
-    detalle:
-      (termico === 'templado'
-        ? 'La temperatura media deja la descomposición a medio camino: corre fuerte en la ' +
-          'estación cálida y frena en la fría. Ese freno anual es la razón por la que los ' +
-          'suelos de pastizal templado son los más profundos y negros del mundo: reciben ' +
-          'raíz nueva todos los años y tienen unos meses en los que casi nada se ' +
-          'descompone.'
-        : 'La temperatura media mantiene la biología trabajando casi todo el año, con un ' +
-          'balance apretado entre lo que entra y lo que se mineraliza. El suelo responde ' +
-          'rápido a lo que se le hace, para bien y para mal.') +
-      pulsos + ' ' + AGUA_Y_AIRE,
+    detalle: [
+      termico === 'templado'
+        ? 'La temperatura media deja la descomposición a medio camino: corre fuerte en la estación cálida y frena en la fría. Ese freno anual es la razón por la que los suelos de pastizal templado son los más profundos y negros del mundo: reciben raíz nueva todos los años y tienen unos meses en los que casi nada se descompone.'
+        : 'La temperatura media mantiene la biología trabajando casi todo el año, con un balance apretado entre lo que entra y lo que se mineraliza. El suelo responde rápido a lo que se le hace, para bien y para mal.',
+      ...(humedad === 'acumulacion'
+        ? ['Y como el agua es el factor escaso, la actividad no es constante sino a golpes: cada lluvia sobre suelo seco dispara una descarga de CO₂ y de nitrógeno mineral muy por encima del ritmo normal, el efecto Birch (Birch 1958). En la práctica, el nitrógeno aparece cuando llueve, no cuando el almanaque dice.']
+        : []),
+      AGUA_Y_AIRE,
+    ],
     velocidad,
-    manejo:
-      humedad === 'acumulacion'
-        ? 'La materia orgánica se conserva porque falta agua, no porque sobre biología: si ' +
-          'se riega sin reponer carbono, la mineralización se acelera y el suelo se ' +
-          'descapitaliza rápido. Riego y aporte orgánico van juntos o no van.'
-        : 'Es el régimen más manejable de los cuatro: las coberturas y las raíces vivas ' +
-          'aumentan el carbono en pocos años y se sostiene, porque el invierno hace de ' +
-          'freno. Aprovechalo.',
+    manejo: humedad === 'acumulacion'
+      ? 'La materia orgánica se conserva porque falta agua, no porque sobre biología: si se riega sin reponer carbono, la mineralización se acelera y el suelo se descapitaliza rápido. Riego y aporte orgánico van juntos o no van.'
+      : 'Es el régimen más manejable de los cuatro: las coberturas y las raíces vivas aumentan el carbono en pocos años y se sostiene, porque el invierno hace de freno. Aprovechalo.',
   };
 }
 
@@ -579,29 +500,10 @@ export function huellaVegetacion(perfil: CapaSuelo[]): HuellaVegetacion | null {
     frac >= 30 ? 'matorral' : 'intermedio';
 
   const LECTURA: Record<HuellaVegetacion['parecido'], string> = {
-    bosque:
-      'El carbono está concentrado arriba, como en un suelo construido por hojarasca: ' +
-      'la entrada viene de la superficie hacia abajo. Es la firma de un suelo de bosque ' +
-      'o de monte. Tiene una consecuencia práctica inmediata: casi todo el capital está ' +
-      'en los primeros veinte centímetros, que son los que se pierden primero si se ' +
-      'descubre el suelo o se remueve.',
-    pastizal:
-      'El carbono está repartido en profundidad, no amontonado arriba. Ésa es la firma ' +
-      'de un suelo hecho por raíces: un pastizal pone cerca de la mitad de su biomasa ' +
-      'bajo tierra y la renueva cada año, y así construye un horizonte oscuro y espeso ' +
-      'en vez de una capa fina. Son los suelos agrícolas más buscados del mundo, y la ' +
-      'pampa es uno de ellos.',
-    matorral:
-      'El carbono está repartido muy en profundidad, más de lo que haría un pastizal. ' +
-      'Es lo que se ve donde el agua está lejos de la superficie y las raíces la van a ' +
-      'buscar abajo: matorral y estepa. Significa que la fertilidad no está toda en el ' +
-      'primer palmo, y que el sistema radicular profundo ya existe: conviene apoyarse en ' +
-      'él antes que reemplazarlo.',
-    intermedio:
-      'La distribución del carbono no se parece a ninguno de los tres patrones de ' +
-      'referencia. Suele pasar en suelos muy trabajados, donde la labranza homogeneizó ' +
-      'la capa arable, o en perfiles jóvenes de aluvión donde el carbono vino con el ' +
-      'sedimento y no lo puso la vegetación de arriba.',
+    bosque: 'El carbono está concentrado arriba, como en un suelo construido por hojarasca: la entrada viene de la superficie hacia abajo. Es la firma de un suelo de bosque o de monte. Tiene una consecuencia práctica inmediata: casi todo el capital está en los primeros veinte centímetros, que son los que se pierden primero si se descubre el suelo o se remueve.',
+    pastizal: 'El carbono está repartido en profundidad, no amontonado arriba. Ésa es la firma de un suelo hecho por raíces: un pastizal pone cerca de la mitad de su biomasa bajo tierra y la renueva cada año, y así construye un horizonte oscuro y espeso en vez de una capa fina. Son los suelos agrícolas más buscados del mundo, y la pampa es uno de ellos.',
+    matorral: 'El carbono está repartido muy en profundidad, más de lo que haría un pastizal. Es lo que se ve donde el agua está lejos de la superficie y las raíces la van a buscar abajo: matorral y estepa. Significa que la fertilidad no está toda en el primer palmo, y que el sistema radicular profundo ya existe: conviene apoyarse en él antes que reemplazarlo.',
+    intermedio: 'La distribución del carbono no se parece a ninguno de los tres patrones de referencia. Suele pasar en suelos muy trabajados, donde la labranza homogeneizó la capa arable, o en perfiles jóvenes de aluvión donde el carbono vino con el sedimento y no lo puso la vegetación de arriba.',
   };
 
   return {

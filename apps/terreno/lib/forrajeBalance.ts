@@ -164,29 +164,12 @@ export const B_PRADERA_MIXTA = {
 
 /** Lo que el modelo no pudo traer, con la dirección del error de cada hueco. */
 export const ADVERTENCIAS = {
-  b_por_defecto:
-    'El b (0,5 × LAI relativo) salió del promedio de temporada de Sidney, Montana, '
-    + 'porque la curva del trabajo es una figura y sus autores piden construir una propia '
-    + 'por región. Fuera de pradera mixta templada es extrapolación.',
-  sin_actividad_radicular:
-    'No se aplicó el factor de actividad radicular por temperatura de suelo, que el '
-    + 'trabajo usa en las capas de 30-60 y 60-90 cm. Sin él esas capas entregan agua que '
-    + 'en suelo frío no entregarían: el índice sale ALTO.',
-  sin_agua_bajo_el_limite:
-    'No se declaró cuánta agua puede sacar la evaporación por debajo del límite inferior '
-    + 'en la capa superficial. Sin eso el suelo se seca menos, la lluvia siguiente no tiene '
-    + 'que reponer ese déficit y el índice sale ALTO.',
-  escorrentia_nula:
-    'El modelo asume escurrimiento nulo, como la prueba original. En pendiente, con suelo '
-    + 'sellado o con lluvias intensas parte de esa lluvia no entra al perfil: el índice sale ALTO.',
-  escorrentia_por_curva_numero:
-    'El escurrimiento salió de la curva número con la retención ligada al agua del perfil, '
-    + 'como en ERHYM-II. El manual de la NRCS dice que ese no es el uso previsto del método y '
-    + 'la única evaluación independiente midió que escurre dos a tres veces de más en pastizal '
-    + 'semiárido, así que esta vez el índice sale BAJO. Ver escurrimientoForraje.ts.',
-  cn_sin_retencion:
-    'El CN declarado no deja una retención definida —en 0 es infinita y en 100 es cero—, así '
-    + 'que el escurrimiento quedó en cero y el índice sale ALTO.',
+  b_por_defecto: 'El b (0,5 × LAI relativo) salió del promedio de temporada de Sidney, Montana, porque la curva del trabajo es una figura y sus autores piden construir una propia por región. Fuera de pradera mixta templada es extrapolación.',
+  sin_actividad_radicular: 'No se aplicó el factor de actividad radicular por temperatura de suelo, que el trabajo usa en las capas de 30-60 y 60-90 cm. Sin él esas capas entregan agua que en suelo frío no entregarían: el índice sale ALTO.',
+  sin_agua_bajo_el_limite: 'No se declaró cuánta agua puede sacar la evaporación por debajo del límite inferior en la capa superficial. Sin eso el suelo se seca menos, la lluvia siguiente no tiene que reponer ese déficit y el índice sale ALTO.',
+  escorrentia_nula: 'El modelo asume escurrimiento nulo, como la prueba original. En pendiente, con suelo sellado o con lluvias intensas parte de esa lluvia no entra al perfil: el índice sale ALTO.',
+  escorrentia_por_curva_numero: 'El escurrimiento salió de la curva número con la retención ligada al agua del perfil, como en ERHYM-II. El manual de la NRCS dice que ese no es el uso previsto del método y la única evaluación independiente midió que escurre dos a tres veces de más en pastizal semiárido, así que esta vez el índice sale BAJO.',
+  cn_sin_retencion: 'El CN declarado no deja una retención definida —en 0 es infinita y en 100 es cero—, así que el escurrimiento quedó en cero y el índice sale ALTO.',
   temporada_fuera_de_rango:
     'La temporada queda fuera de los 68 a 99 días de la validación.',
   sws_inicial_recortado:

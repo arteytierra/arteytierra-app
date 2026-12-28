@@ -17,6 +17,7 @@ import { describe, it, expect } from 'vitest';
 import {
   FACTOR_MAX, calibrarExtremos, mediaMensualDeSerie, objetivoAnual,
 } from '../../../lib/climaCalibracionSerie';
+import { textoDeParrafo } from '../../../lib/aviso';
 import type { Extremos, SerieDekadalPorAnio } from '../../../lib/climaExtremos';
 import type { CalibracionPrecip } from '../../../lib/clima';
 
@@ -153,7 +154,7 @@ describe('calibrarExtremos · el factor es contra ESTA serie', () => {
     const fila = out.dekadal!.precip[0]!;
     expect(fila[0]! + fila[1]! + fila[2]!).toBeCloseTo(60, 0);
 
-    const texto = out.calibracion_serie!.advertencias.join(' ');
+    const texto = textoDeParrafo(out.calibracion_serie!.advertencias);
     expect(texto).toContain('en qué meses llueve');
     expect(texto).not.toContain('del lado corto');
   });
@@ -188,8 +189,8 @@ describe('calibrarExtremos · lo que NO toca', () => {
   });
 
   it('siempre avisa de la tormenta y de la racha, no sólo a veces', () => {
-    const texto = calibrarExtremos(extremos(), pluviometro(700))!
-      .calibracion_serie!.advertencias.join(' ');
+    const texto = textoDeParrafo(calibrarExtremos(extremos(), pluviometro(700))!
+      .calibracion_serie!.advertencias);
     expect(texto).toContain('tormenta de diseño no se calibró');
     expect(texto).toContain('racha seca');
   });
@@ -197,22 +198,22 @@ describe('calibrarExtremos · lo que NO toca', () => {
 
 describe('calibrarExtremos · de qué lado queda la tormenta', () => {
   it('con el dato local más lluvioso, la tormenta cruda queda CORTA y lo dice', () => {
-    const texto = calibrarExtremos(extremos(), pluviometro(1200))!
-      .calibracion_serie!.advertencias.join(' ');
+    const texto = textoDeParrafo(calibrarExtremos(extremos(), pluviometro(1200))!
+      .calibracion_serie!.advertencias);
     expect(texto).toContain('del lado corto');
     expect(texto).toContain('período de retorno siguiente');
   });
 
   it('con el dato local menos lluvioso, queda del lado prudente', () => {
-    const texto = calibrarExtremos(extremos(), pluviometro(700))!
-      .calibracion_serie!.advertencias.join(' ');
+    const texto = textoDeParrafo(calibrarExtremos(extremos(), pluviometro(700))!
+      .calibracion_serie!.advertencias);
     expect(texto).toContain('lado prudente');
     expect(texto).not.toContain('del lado corto');
   });
 
   it('un factor fuera de banda no es un sesgo: es otro régimen, y avisa', () => {
-    const texto = calibrarExtremos(extremos(), pluviometro(Math.round(SERIE_ANUAL * (FACTOR_MAX + 0.5))))!
-      .calibracion_serie!.advertencias.join(' ');
+    const texto = textoDeParrafo(calibrarExtremos(extremos(), pluviometro(Math.round(SERIE_ANUAL * (FACTOR_MAX + 0.5))))!
+      .calibracion_serie!.advertencias);
     expect(texto).toContain('fuera de la banda');
     expect(texto).toContain('mismo régimen');
   });

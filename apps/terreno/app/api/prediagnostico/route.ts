@@ -215,8 +215,8 @@ async function responder(req: Request, body: Body) {
       eco_id:    r.eco.eco_id,
       eco_name:  r.eco.eco_name,
       bioma_num: r.eco.bioma_num,
-      // El nombre del bioma en castellano; RESOLVE lo publica en inglés.
-      bioma:     global?.nombre ?? r.eco.bioma_name,
+      // El nombre del bioma en el idioma del pedido; RESOLVE lo publica en inglés.
+      bioma:     global ? t(global.nombre) : r.eco.bioma_name,
       emoji:     global?.emoji ?? '',
       ficha_id:  fichaId,
     };
@@ -241,7 +241,7 @@ async function responder(req: Request, body: Body) {
     ecorregion,
     ficha,
     practica,
-    atribuciones: [ATRIBUCION_RESOLVE],
+    atribuciones: [t(ATRIBUCION_RESOLVE)],
   };
 
   return new Response(JSON.stringify(respuesta), { status: 200, headers: HDRS });

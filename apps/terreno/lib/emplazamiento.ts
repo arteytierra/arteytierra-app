@@ -140,6 +140,7 @@
  * `lib/masterplan.ts` toma de acá el lado asoleado del hemisferio.
  */
 
+import type { Aviso } from './aviso';
 import { dimsCelda } from './cuencaHidro';
 import { pasoFuenteM, pasoEfectivoM, type GrillaElevacion } from './grillaElevacion';
 import { claseTexturaUSDA, type ClaseUSDA } from './textura';
@@ -663,7 +664,7 @@ export interface CampoInfiltracion {
   /** Y con el área de reserva que la EPA pide dejar al lado. */
   con_reserva_m2:   readonly [number, number];
   separacion_m:     number;
-  advertencias:     string[];
+  advertencias:     Aviso[];
 }
 
 /**
@@ -699,15 +700,16 @@ export function campoDeInfiltracion(
   if (!Number.isFinite(suelo.arcilla_pct) || !Number.isFinite(suelo.arena_pct)) return null;
   if (!Number.isFinite(suelo.limo_pct)) return null;
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   let caudal = Math.max(CAUDAL_VIVIENDA_MIN_L_DIA, dorm * CAUDAL_DORMITORIO_L_DIA);
 
   const personas = opciones?.personas;
   if (personas != null && personas > 2 * dorm) {
     caudal = Math.max(caudal, personas * CAUDAL_PERSONA_L_DIA);
     advertencias.push(
-      `Con ${personas} personas en ${dorm} dormitorio${dorm === 1 ? '' : 's'} la ocupación pasa ` +
-      'de dos por dormitorio, y ahí la regla cambia de base: el caudal se calcula por persona.',
+      dorm === 1
+        ? { clave: 'Con {personas} personas en {dorm} dormitorio la ocupación pasa de dos por dormitorio, y ahí la regla cambia de base: el caudal se calcula por persona.', datos: { personas, dorm } }
+        : { clave: 'Con {personas} personas en {dorm} dormitorios la ocupación pasa de dos por dormitorio, y ahí la regla cambia de base: el caudal se calcula por persona.', datos: { personas, dorm } },
     );
   }
 
@@ -733,21 +735,13 @@ export function campoDeInfiltracion(
   const supMax = largoMax * separacion;
 
   advertencias.push(
-    'El caudal de diseño sale de los dormitorios, no de la gente, y lleva un factor de ' +
-    `seguridad implícito de ${FACTOR_SEGURIDAD_CAUDAL[0]} a ${FACTOR_SEGURIDAD_CAUDAL[1]} sobre ` +
-    'el consumo medido. Las tasas publicadas se calibraron con ese caudal inflado, así que los ' +
-    'dos errores se cancelan en una vivienda. En un salón, una escuela o un conjunto de cabañas ' +
-    'no se cancelan, y la fuente atribuye a eso fallas de sistemas grandes.',
+    { clave: 'El caudal de diseño sale de los dormitorios, no de la gente, y lleva un factor de seguridad implícito de {desde} a {hasta} sobre el consumo medido. Las tasas publicadas se calibraron con ese caudal inflado, así que los dos errores se cancelan en una vivienda. En un salón, una escuela o un conjunto de cabañas no se cancelan, y la fuente atribuye a eso fallas de sistemas grandes.', datos: { desde: FACTOR_SEGURIDAD_CAUDAL[0], hasta: FACTOR_SEGURIDAD_CAUDAL[1] } },
   );
   advertencias.push(
-    `La tasa del grupo ${grupo} va de ${def.gpd_ft2[0]} a ${def.gpd_ft2[1]} gpd/ft²: un factor ` +
-    `${redondear(def.gpd_ft2[0] / def.gpd_ft2[1], 1)}. La fuente la condiciona a la estructura y ` +
-    'la mineralogía de arcilla del suelo, que no se leen de un mapa. Por eso esto es un rango.',
+    { clave: 'La tasa del grupo {grupo} va de {alta} a {baja} gpd/ft²: un factor {factor}. La fuente la condiciona a la estructura y la mineralogía de arcilla del suelo, que no se leen de un mapa. Por eso esto es un rango.', datos: { grupo, alta: def.gpd_ft2[0], baja: def.gpd_ft2[1], factor: redondear(def.gpd_ft2[0] / def.gpd_ft2[1], 1) } },
   );
   advertencias.push(
-    'La regla manda tomar el horizonte más limitante de los primeros 90 cm, no el de la ' +
-    'superficie. Donde haya un horizonte B arcilloso, la textura superficial sobreestima la ' +
-    'tasa y el campo sale chico.',
+    { clave: 'La regla manda tomar el horizonte más limitante de los primeros 90 cm, no el de la superficie. Donde haya un horizonte B arcilloso, la textura superficial sobreestima la tasa y el campo sale chico.' },
   );
 
   return {
@@ -1470,16 +1464,16 @@ export const TITULOS_EXCLUSION: Record<ReglaExclusion, string> = {
 
 export interface Exclusion {
   regla:  ReglaExclusion;
-  titulo: string;
-  motivo: string;
+  titulo: Aviso;
+  motivo: Aviso;
   fuente: string;
   hay_m?:  number;
   pide_m?: number;
 }
 
 export interface Requisito {
-  titulo:  string;
-  detalle: string;
+  titulo:  Aviso;
+  detalle: Aviso;
   fuente?: string;
 }
 
@@ -1487,7 +1481,7 @@ export interface EvaluacionEmplazamiento {
   excluido:      boolean;
   exclusiones:   Exclusion[];
   requisitos:    Requisito[];
-  advertencias:  string[];
+  advertencias:  Aviso[];
   pendiente_pct: number;
   posicion:      PosicionPaisaje;
   dist_cauce_m:  number | null;
@@ -1516,7 +1510,7 @@ export function evaluarEmplazamiento(
 
   const exclusiones: Exclusion[] = [];
   const requisitos: Requisito[] = [];
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   const pend_pct = (ctx.pend[i] ?? 0) * 100;
   const ancho = bufferCauce(ctx.buffer);
@@ -1526,10 +1520,8 @@ export function evaluarEmplazamiento(
   if (ctx.clase_cauce[i] === CLASE_CAUCE) {
     exclusiones.push({
       regla:  'cauce',
-      titulo: 'Es el cauce',
-      motivo:
-        'El relieve marca esta celda como fondo de valle con cauce. No es cuestión de ' +
-        'retiro: es el lugar por donde pasa el agua.',
+      titulo: { clave: 'Es el cauce' },
+      motivo: { clave: 'El relieve marca esta celda como fondo de valle con cauce. No es cuestión de retiro: es el lugar por donde pasa el agua.' },
       fuente: FUENTE_MD92,
       hay_m:  0,
       pide_m: redondear(ancho.m, 1),
@@ -1537,10 +1529,8 @@ export function evaluarEmplazamiento(
   } else if (Number.isFinite(d) && d < ancho.m) {
     exclusiones.push({
       regla:  'buffer_cauce',
-      titulo: 'Dentro del retiro del curso de agua',
-      motivo:
-        `Hay ${redondear(d, 0)} m hasta el cauce más cercano y el retiro para ${ancho.para} es ` +
-        `de ${redondear(ancho.m, 1)} m (${ancho.pies} pies), por orilla.`,
+      titulo: { clave: 'Dentro del retiro del curso de agua' },
+      motivo: { clave: 'Hay {hay} m hasta el cauce más cercano y el retiro para {para} es de {pide} m ({pies} pies), por orilla.', datos: { hay: redondear(d, 0), pide: redondear(ancho.m, 1), pies: ancho.pies }, rotulos: { para: ancho.para } },
       fuente: FUENTE_CPS391,
       hay_m:  redondear(d, 1),
       pide_m: redondear(ancho.m, 1),
@@ -1553,12 +1543,8 @@ export function evaluarEmplazamiento(
   if (posicion === 'concava') {
     exclusiones.push({
       regla:  'concava',
-      titulo: 'Posición cóncava',
-      motivo:
-        `La celda está ${redondear(Math.abs(tpi), 2)} m por debajo del promedio de su entorno. ` +
-        'La fuente pide evitar vaguadas, depresiones y planicies de inundación y preferir ' +
-        'laderas convexas o planos: una concavidad junta el flujo subsuperficial de toda la ' +
-        'ladera de arriba, y ahí no se trata un desagüe ni se seca un cimiento.',
+      titulo: { clave: 'Posición cóncava' },
+      motivo: { clave: 'La celda está {baja} m por debajo del promedio de su entorno. La fuente pide evitar vaguadas, depresiones y planicies de inundación y preferir laderas convexas o planos: una concavidad junta el flujo subsuperficial de toda la ladera de arriba, y ahí no se trata un desagüe ni se seca un cimiento.', datos: { baja: redondear(Math.abs(tpi), 2) } },
       fuente: FUENTE_EPA_OWTS,
     });
   }
@@ -1573,12 +1559,8 @@ export function evaluarEmplazamiento(
         pend_max_pct: redondear(ctx.camino_pend_pct?.[i] ?? 0, 1),
       };
       requisitos.push({
-        titulo: 'Camino',
-        detalle:
-          `${camino.largo_m} m desde el acceso sin pasar del ${ctx.camino_limite_pct} % de ` +
-          `pendiente. A ${redondear(ANCHO_CAMINO_UNA_MANO_M, 1)} m de calzada, que es el mínimo ` +
-          'de la norma para una mano de circulación, son ' +
-          `${Math.round(camino.largo_m * ANCHO_CAMINO_UNA_MANO_M)} m² de camino.`,
+        titulo: { clave: 'Camino' },
+        detalle: { clave: '{largo} m desde el acceso sin pasar del {limite} % de pendiente. A {calzada} m de calzada, que es el mínimo de la norma para una mano de circulación, son {m2} m² de camino.', datos: { largo: camino.largo_m, limite: ctx.camino_limite_pct, calzada: redondear(ANCHO_CAMINO_UNA_MANO_M, 1), m2: Math.round(camino.largo_m * ANCHO_CAMINO_UNA_MANO_M) } },
         fuente: FUENTE_CPS560,
       });
       // Un corredor sin recortar puede estar pasando por tierra del vecino, y
@@ -1588,11 +1570,8 @@ export function evaluarEmplazamiento(
       if (ctx.camino_recortado === false) {
         advertencias.push(
           ctx.g.dentro
-            ? 'El recorrido del camino tiene permitido salir del predio, así que estos metros ' +
-              'pueden incluir tierra que no es de quien decide. Eso no es un camino: es una ' +
-              'servidumbre de paso que hay que negociar antes de contarla como acceso.'
-            : 'La grilla de relieve no trae el polígono del predio, así que el recorrido del camino ' +
-              'no se pudo recortar: puede estar pasando por tierra de un vecino sin que se note.',
+            ? { clave: 'El recorrido del camino tiene permitido salir del predio, así que estos metros pueden incluir tierra que no es de quien decide. Eso no es un camino: es una servidumbre de paso que hay que negociar antes de contarla como acceso.' }
+            : { clave: 'La grilla de relieve no trae el polígono del predio, así que el recorrido del camino no se pudo recortar: puede estar pasando por tierra de un vecino sin que se note.' },
         );
       }
       // El acceso se corre al nodo utilizable más cercano. Menos de una celda es
@@ -1602,20 +1581,16 @@ export function evaluarEmplazamiento(
       const movido = ctx.camino_acceso_movido_m ?? 0;
       if (movido > ctx.paso_m) {
         advertencias.push(
-          `El punto de acceso marcado no cae sobre una celda utilizable del predio: el recorrido ` +
-          `arranca ${redondear(movido, 0)} m más adentro, en el nodo más cercano que sí lo es. ` +
-          'Conviene volver a marcar la tranquera sobre el perímetro.',
+          { clave: 'El punto de acceso marcado no cae sobre una celda utilizable del predio: el recorrido arranca {movido} m más adentro, en el nodo más cercano que sí lo es. Conviene volver a marcar la tranquera sobre el perímetro.', datos: { movido: redondear(movido, 0) } },
         );
       }
     } else {
       exclusiones.push({
         regla:  'sin_camino',
-        titulo: 'Sin camino posible',
-        motivo:
-          (ctx.camino_recortado
-            ? 'Ningún recorrido dentro del predio llega hasta acá'
-            : 'Ningún recorrido llega hasta acá —y la búsqueda ni siquiera se limitó al predio—') +
-          ` sin pasar del ${ctx.camino_limite_pct} % de pendiente. Ni zigzagueando.`,
+        titulo: { clave: 'Sin camino posible' },
+        motivo: ctx.camino_recortado
+            ? { clave: 'Ningún recorrido dentro del predio llega hasta acá sin pasar del {limite} % de pendiente. Ni zigzagueando.', datos: { limite: ctx.camino_limite_pct } }
+            : { clave: 'Ningún recorrido llega hasta acá —y la búsqueda ni siquiera se limitó al predio— sin pasar del {limite} % de pendiente. Ni zigzagueando.', datos: { limite: ctx.camino_limite_pct } },
         fuente: FUENTE_CPS560,
       });
     }
@@ -1626,27 +1601,20 @@ export function evaluarEmplazamiento(
   if (plat) {
     if (plat.pide_muro) {
       requisitos.push({
-        titulo: 'Muro de contención',
-        detalle:
-          `Con ${redondear(pend_pct, 1)} % de pendiente y ${ctx.ancho_m} m de ancho el corte ` +
-          `llega a ${plat.corte_m} m, y el talud de 2H:1V que pide la norma no cierra. Hay que ` +
-          'sostener la tierra con una obra.',
+        titulo: { clave: 'Muro de contención' },
+        detalle: { clave: 'Con {pend} % de pendiente y {ancho} m de ancho el corte llega a {corte} m, y el talud de 2H:1V que pide la norma no cierra. Hay que sostener la tierra con una obra.', datos: { pend: redondear(pend_pct, 1), ancho: ctx.ancho_m, corte: plat.corte_m } },
         fuente: FUENTE_CPS560,
       });
     } else if (plat.vol_corte_m3 >= 1) {
       requisitos.push({
-        titulo: 'Movimiento de suelo',
-        detalle:
-          `${plat.vol_corte_m3} m³ de corte y otro tanto de relleno, con un corte máximo de ` +
-          `${plat.corte_m} m. Contando los taludes se toca ${plat.huella_tocada_m2} m² para un ` +
-          `edificio de ${plat.huella_edificio_m2} m²: ${plat.factor_huella} veces la huella.`,
+        titulo: { clave: 'Movimiento de suelo' },
+        detalle: { clave: '{m3} m³ de corte y otro tanto de relleno, con un corte máximo de {corte} m. Contando los taludes se toca {toca} m² para un edificio de {edificio} m²: {veces} veces la huella.', datos: { m3: plat.vol_corte_m3, corte: plat.corte_m, toca: plat.huella_tocada_m2, edificio: plat.huella_edificio_m2, veces: plat.factor_huella } },
         fuente: FUENTE_CPS560,
       });
     }
     if (plat.pide_profesional) {
       advertencias.push(
-        `El corte pasa de ${redondear(CORTE_CON_PROFESIONAL_M, 1)} m, y a esa profundidad la ` +
-        'norma de seguridad de obra exige que el talud lo diseñe un profesional matriculado.',
+        { clave: 'El corte pasa de {tope} m, y a esa profundidad la norma de seguridad de obra exige que el talud lo diseñe un profesional matriculado.', datos: { tope: redondear(CORTE_CON_PROFESIONAL_M, 1) } },
       );
     }
   }
@@ -1654,44 +1622,31 @@ export function evaluarEmplazamiento(
   // ── Las cautelas del método ──
   if (plat && Number.isFinite(plat.alcance_veces_ancho) && plat.alcance_veces_ancho > 1) {
     advertencias.push(
-      `El talud de corte se extiende ${plat.alcance_corte_m} m hacia arriba, que es ` +
-      `${plat.alcance_veces_ancho} veces el ancho del propio edificio. Lo que se toca no es la ` +
-      'huella: es la huella más los taludes.',
+      { clave: 'El talud de corte se extiende {alcance} m hacia arriba, que es {veces} veces el ancho del propio edificio. Lo que se toca no es la huella: es la huella más los taludes.', datos: { alcance: plat.alcance_corte_m, veces: plat.alcance_veces_ancho } },
     );
   }
   const ruido = pendienteMinimaResoluble(ctx.paso_efectivo_m, pend_pct);
   if (ruido >= ctx.camino_limite_pct / 2) {
     advertencias.push(
-      `El relieve de este predio tiene un paso efectivo de ${redondear(ctx.paso_efectivo_m, 1)} m ` +
-      `y el error punto a punto que publica el proveedor equivale a ${redondear(ruido, 1)} % de ` +
-      `pendiente, contra el ${ctx.camino_limite_pct} % que se está probando. Sirve para ` +
-      'descartar lo imposible, no para aprobar lo justo.',
+      { clave: 'El relieve de este predio tiene un paso efectivo de {paso} m y el error punto a punto que publica el proveedor equivale a {ruido} % de pendiente, contra el {limite} % que se está probando. Sirve para descartar lo imposible, no para aprobar lo justo.', datos: { paso: redondear(ctx.paso_efectivo_m, 1), ruido: redondear(ruido, 1), limite: ctx.camino_limite_pct } },
     );
   }
   if (ctx.celdas_cauce === 0) {
     const sMed = Math.max(0.001, ctx.pend_mediana_pct / 100);
     const haNecesarias = areaParaCauce(ctx.paso_m, sMed) / 10_000;
     advertencias.push(
-      'El criterio no encontró ningún cauce en este predio, y por eso no hay ningún retiro ' +
-      `aplicado. Con la pendiente mediana de acá (${ctx.pend_mediana_pct} %) harían falta ` +
-      `${Math.round(haNecesarias)} ha de cuenca para que se abra uno. Si hay una zanja o un ` +
-      'arroyo a la vista, hay que marcarlo a mano: el umbral describe dónde el flujo concentra ' +
-      'lo suficiente para incidir, no dónde hay agua.',
+      { clave: 'El criterio no encontró ningún cauce en este predio, y por eso no hay ningún retiro aplicado. Con la pendiente mediana de acá ({pend} %) harían falta {ha} ha de cuenca para que se abra uno. Si hay una zanja o un arroyo a la vista, hay que marcarlo a mano: el umbral describe dónde el flujo concentra lo suficiente para incidir, no dónde hay agua.', datos: { pend: ctx.pend_mediana_pct, ha: Math.round(haNecesarias) } },
     );
   }
   if (Number.isFinite(d)) {
     advertencias.push(
-      'El retiro se mide desde el eje del valle que ve el relieve, no desde el borde del cauce: ' +
-      'en el terreno el punto de partida está medio ancho de cauce más afuera.',
+      { clave: 'El retiro se mide desde el eje del valle que ve el relieve, no desde el borde del cauce: en el terreno el punto de partida está medio ancho de cauce más afuera.' },
     );
     advertencias.push(
-      `Y el cauce está ubicado con la resolución de la fuente, así que el borde de la banda de ` +
-      `retiro tiene una incertidumbre de ±${redondear(incertidumbreDeBorde(ctx.paso_fuente_m), 1)} m. ` +
-      'Con un modelo global eso es más que el propio retiro mínimo: la banda se dibuja, no se ' +
-      'replantea con una cinta.',
+      { clave: 'Y el cauce está ubicado con la resolución de la fuente, así que el borde de la banda de retiro tiene una incertidumbre de ±{borde} m. Con un modelo global eso es más que el propio retiro mínimo: la banda se dibuja, no se replantea con una cinta.', datos: { borde: redondear(incertidumbreDeBorde(ctx.paso_fuente_m), 1) } },
     );
   }
-  advertencias.push(LA_NORMA_LOCAL_MANDA);
+  advertencias.push({ clave: LA_NORMA_LOCAL_MANDA });
 
   return {
     excluido:      exclusiones.length > 0,

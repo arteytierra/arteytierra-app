@@ -16,7 +16,7 @@ import {
   FUENTE_TOBLER, LA_CARRETILLA_NO_ES_UN_EXCURSIONISTA, PENDIENTE_MAS_RAPIDA,
   VELOCIDAD_MAXIMA_KMH, numeroDeZona, revisarZonificacion, velocidadTobler,
 } from '@/lib/zonificacionGuiada';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   zonas:      Zona[];
@@ -43,6 +43,7 @@ function rumboEnPalabras(deg: number | null): string {
 export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   const [buffer, setBuffer]   = useState<PropositoBuffer>('nutrientes');
   const [sinSenda, setSinSenda] = useState(true);
   const [abierta, setAbierta] = useState<string | null>(null);
@@ -194,24 +195,24 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                         {v.exclusiones.length > 0
                           ? <span className="text-clay-800">{v.exclusiones.length > 1
                             ? t('No va ahí: {motivo} y {otras} más.', {
-                              motivo: minusculas(t(v.exclusiones[0]?.titulo ?? '')),
+                              motivo: minusculas(oracion(v.exclusiones[0]!.titulo)),
                               otras: v.exclusiones.length - 1,
                             })
                             : t('No va ahí: {motivo}.', {
-                              motivo: minusculas(t(v.exclusiones[0]?.titulo ?? '')),
+                              motivo: minusculas(oracion(v.exclusiones[0]!.titulo)),
                             })}</span>
                           : v.requisitos.length > 0
                             ? <span className="text-sun-700">{v.requisitos.length > 2
                               ? t('Va, pero pide {motivo} y {otras} cosas más.', {
-                                motivo: minusculas(t(v.requisitos[0]?.titulo ?? '')),
+                                motivo: minusculas(oracion(v.requisitos[0]!.titulo)),
                                 otras: v.requisitos.length - 1,
                               })
                               : v.requisitos.length === 2
                                 ? t('Va, pero pide {motivo} y 1 cosa más.', {
-                                  motivo: minusculas(t(v.requisitos[0]?.titulo ?? '')),
+                                  motivo: minusculas(oracion(v.requisitos[0]!.titulo)),
                                 })
                                 : t('Va, pero pide {motivo}.', {
-                                  motivo: minusculas(t(v.requisitos[0]?.titulo ?? '')),
+                                  motivo: minusculas(oracion(v.requisitos[0]!.titulo)),
                                 })}</span>
                             : <span className="text-moss-800">{t('Nada la objeta.')}</span>}
                         <span className="text-ink-700/50">
@@ -257,7 +258,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                           <p className="font-semibold text-clay-800">{t('No va ahí')}</p>
                           {v.exclusiones.map((e, i) => (
                             <p key={i} className="text-ink-700/75">{tr('· *{titulo}:* {motivo}', {
-                              titulo: t(e.titulo), motivo: t(e.motivo),
+                              titulo: oracion(e.titulo), motivo: oracion(e.motivo),
                             }, texto => <b>{texto}</b>)}</p>
                           ))}
                         </div>
@@ -268,7 +269,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                           <p className="font-semibold text-sun-700">{t('Lo que cuesta ponerla ahí')}</p>
                           {v.requisitos.map((r, i) => (
                             <p key={i} className="text-ink-700/75">{tr('· *{titulo}.* {detalle}', {
-                              titulo: t(r.titulo), detalle: t(r.detalle),
+                              titulo: oracion(r.titulo), detalle: oracion(r.detalle),
                             }, texto => <b>{texto}</b>)}</p>
                           ))}
                         </div>
@@ -372,7 +373,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                         <div>
                           <p className="font-semibold text-ink-700/70">{t('Lo que el método no resuelve')}</p>
                           {v.advertencias.map((a, i) => (
-                            <p key={i} className="text-ink-700/60">{t('· {aviso}', { aviso: t(a) })}</p>
+                            <p key={i} className="text-ink-700/60">{t('· {aviso}', { aviso: oracion(a) })}</p>
                           ))}
                         </div>
                       )}
@@ -506,7 +507,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
         {porQue && (
           <div className="space-y-2 text-[9px] text-ink-700/70 leading-relaxed border-t border-bone-200 pt-2">
             <p>
-              <b>{t('La zona de Mollison es una frecuencia, no un radio.')}</b> {EL_ANILLO_NO_ES_LA_ZONA}{' '}
+              <b>{t('La zona de Mollison es una frecuencia, no un radio.')}</b> {t(EL_ANILLO_NO_ES_LA_ZONA)}{' '}
               {tr('Y de ahí sale algo que los anillos dicen al revés: con las bandas de la fuente, una zona 1 a 150 m del centro camina más kilómetros por año que una zona 3 a 500 m. A igual distancia, el factor entre la zona 1 y la zona 4 va de *61 a 365 veces*.', {}, texto => <b>{texto}</b>)}
             </p>
             <div className="rounded-lg p-1.5 bg-bone-100 border border-bone-300">
@@ -550,9 +551,9 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
               <b>{t('Lo que este bloque no inventa.')}</b>{' '}
               {t('No hay una pendiente máxima publicada para una huerta ni una superficie mínima publicada para un bosque de alimento. Esas cifras circulan sin fuente primaria y acá no están: las categorías sin chequeo lo dicen en su propia fila. Lo que sí hay es lo que los motores de la app ya saben, apuntado a cada polígono.')}
             </p>
-            <p>{LA_CARRETILLA_NO_ES_UN_EXCURSIONISTA}</p>
+            <p>{t(LA_CARRETILLA_NO_ES_UN_EXCURSIONISTA)}</p>
             {rev.advertencias.map((a, i) => (
-              <p key={i}>{t(a)}</p>
+              <p key={i}>{oracion(a)}</p>
             ))}
             <p>
               {t('Las operaciones de polígono se hacen en lat/lng y se tratan como planas: a escala de predio el error es despreciable frente al del propio dibujo a mano alzada. Y no mira napa, servidumbres, catastro, caminos existentes ni la norma local.')}
@@ -560,10 +561,10 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
             <div className="pt-1 border-t border-bone-200 space-y-0.5">
               <p className="font-semibold text-ink-700/80">{t('Fuentes')}</p>
               {[FUENTE_NCSU_PERMA, FUENTE_TOBLER, FUENTE_IMHOF].map(f => (
-                <p key={f} className="text-ink-700/55">· {f}</p>
+                <p key={f} className="text-ink-700/55">· {t(f)}</p>
               ))}
               <p className="text-ink-700/55">
-                {tr('· La pérdida de suelo, el retiro ribereño y las exclusiones se delegan a *usle.ts* y *emplazamiento.ts*, con sus propias fuentes.', {}, texto => <span className="font-mono">{texto}</span>)}
+                {t('· La pérdida de suelo, el retiro ribereño y las exclusiones salen de los mismos cálculos que usa el resto de la app, con sus propias fuentes.')}
               </p>
             </div>
           </div>

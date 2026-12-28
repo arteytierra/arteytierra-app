@@ -43,7 +43,7 @@
  * transitarlo; un muro corto se nota una sola vez, con la crecida encima, y el
  * modo de rotura de un terraplén desbordado es la brecha, no la filtración.
  */
-import type { Aviso } from './aviso';
+import { UNION_Y, type Aviso } from './aviso';
 
 // ─── Conversiones, explícitas porque la fuente es imperial ───────────────────
 
@@ -105,7 +105,8 @@ export interface CoronaMinima {
   /** La fila de la tabla que se usó, o null si quedó fuera de tabla. */
   fila:     FilaCorona | null;
   fuente:   string;
-  nota:     string;
+  /** Una oración por cada regla que se aplicó. */
+  nota:     readonly Aviso[];
   /** true cuando el muro supera la última fila de la tabla. */
   fueraDeTabla: boolean;
 }
@@ -117,7 +118,7 @@ export function coronaMinima(alto_m: number, transitable = false): CoronaMinima 
     return {
       minimo_m: Math.max(TABLA_CORONA_AH590[0]!.minimo_m, porTransito),
       fila: TABLA_CORONA_AH590[0]!, fuente: FUENTE_AH590, fueraDeTabla: false,
-      nota: 'Sin altura de muro se devuelve el mínimo de la primera fila, que es el piso absoluto del manual.',
+      nota: [{ clave: 'Sin altura de muro se devuelve el mínimo de la primera fila, que es el piso absoluto del manual.' }],
     };
   }
 
@@ -125,31 +126,24 @@ export function coronaMinima(alto_m: number, transitable = false): CoronaMinima 
   const base = fila ? fila.minimo_m : TABLA_CORONA_AH590[TABLA_CORONA_AH590.length - 1]!.minimo_m;
   const minimo = Math.max(base, porTransito);
 
-  const partes: string[] = [];
+  const partes: Aviso[] = [];
   if (fila) {
     partes.push(
-      `Para un muro de ${alto_m.toFixed(1)} m (${(alto_m / PIE_M).toFixed(0)} pies) ` +
-      `la tabla de AH-590 pide como mínimo ${fila.minimo_ft} pies de corona, ` +
-      `o sea ${fila.minimo_m.toFixed(2)} m.`);
+      { clave: 'Para un muro de {alto} m ({pies} pies) la tabla de AH-590 pide como mínimo {minimoPies} pies de corona, o sea {minimo} m.', datos: { alto: Number(alto_m.toFixed(1)), pies: Number((alto_m / PIE_M).toFixed(0)), minimoPies: fila.minimo_ft, minimo: Number(fila.minimo_m.toFixed(2)) } });
   } else {
     partes.push(
-      `Un muro de ${alto_m.toFixed(1)} m pasa los ${ALTO_MAX_TABULADO_M.toFixed(1)} m ` +
-      '(34 pies) que cubre la tabla de AH-590: a esa altura el manual deja de dar ' +
-      'mínimos y pide proyecto de ingeniero. Se usa el último valor tabulado, que ' +
-      'es un piso y no una recomendación.');
+      { clave: 'Un muro de {alto} m pasa los {tope} m (34 pies) que cubre la tabla de AH-590: a esa altura el manual deja de dar mínimos y pide proyecto de ingeniero. Se usa el último valor tabulado, que es un piso y no una recomendación.', datos: { alto: Number(alto_m.toFixed(1)), tope: Number(ALTO_MAX_TABULADO_M.toFixed(1)) } });
   }
   if (transitable) {
     partes.push(
-      `Corona transitable por vehículo: el mínimo pasa a ${CORONA_TRANSITABLE_MIN_M.toFixed(2)} m ` +
-      '(16 pies), que es la huella más las dos banquinas que evitan que el borde se desmorone.');
+      { clave: 'Corona transitable por vehículo: el mínimo pasa a {minimo} m (16 pies), que es la huella más las dos banquinas que evitan que el borde se desmorone.', datos: { minimo: Number(CORONA_TRANSITABLE_MIN_M.toFixed(2)) } });
   }
   if (alto_m > 10 * PIE_M && alto_m <= 11 * PIE_M) {
     partes.push(
-      'Entre 10 y 11 pies la tabla del manual no dice nada —salta de «under 10» a ' +
-      '«11 to 14»—, así que acá se aplica la fila de arriba, que es la conservadora.');
+      { clave: 'Entre 10 y 11 pies la tabla del manual no dice nada —salta de «under 10» a «11 to 14»—, así que acá se aplica la fila de arriba, que es la conservadora.' });
   }
 
-  return { minimo_m: minimo, fila, fuente: FUENTE_AH590, fueraDeTabla: fila === null, nota: partes.join(' ') };
+  return { minimo_m: minimo, fila, fuente: FUENTE_AH590, fueraDeTabla: fila === null, nota: partes };
 }
 
 // ─── 2 · Taludes ─────────────────────────────────────────────────────────────
@@ -205,7 +199,7 @@ export interface TaludesMinimos {
   externo: number;
   fila:    FilaTaludes | null;
   fuente:  string;
-  nota:    string;
+  nota:    Aviso;
   /** true cuando el material no tiene fila en el cuadro 16. */
   fueraDeTabla: boolean;
 }
@@ -227,19 +221,19 @@ export function taludesMinimos(material: string | null | undefined): TaludesMini
   switch (material) {
     case 'areno_arcilloso':
       return { interno: fila0.interno, externo: fila0.externo, fila: fila0, fuente: FUENTE_AH590, fueraDeTabla: false,
-        nota: `Mezcla areno-arcillosa: primera fila del cuadro 16 (${fila0.material}). Mínimos ${fila0.interno}:1 aguas arriba y ${fila0.externo}:1 aguas abajo.` };
+        nota: { clave: 'Mezcla areno-arcillosa: primera fila del cuadro 16 ({material}). Mínimos {interno}:1 aguas arriba y {externo}:1 aguas abajo.', datos: { interno: fila0.interno, externo: fila0.externo }, rotulos: { material: fila0.material } } };
     case 'arcilloso_inelastico':
       return { interno: fila1.interno, externo: fila1.externo, fila: fila1, fuente: FUENTE_AH590, fueraDeTabla: false,
-        nota: `Arcilla no expansiva: segunda fila del cuadro 16 (${fila1.material}). El manual pide ${fila1.externo}:1 también aguas abajo, más tendido que en la fila de las arenas con finos.` };
+        nota: { clave: 'Arcilla no expansiva: segunda fila del cuadro 16 ({material}). El manual pide {externo}:1 también aguas abajo, más tendido que en la fila de las arenas con finos.', datos: { externo: fila1.externo }, rotulos: { material: fila1.material } } };
     case 'arcilloso_elastico':
       return { interno: fila1.interno, externo: fila1.externo, fila: null, fuente: FUENTE_AH590, fueraDeTabla: true,
-        nota: 'Arcilla expansiva: el cuadro 16 no tiene fila para arcillas de alta plasticidad, y el texto de fundaciones manda consultar a un ingeniero. Se devuelven los taludes de la fila más tendida como piso, no como recomendación: este material se agrieta al secarse y además pide proteger la superficie de la desecación.' };
+        nota: { clave: 'Arcilla expansiva: el cuadro 16 no tiene fila para arcillas de alta plasticidad, y el texto de fundaciones manda consultar a un ingeniero. Se devuelven los taludes de la fila más tendida como piso, no como recomendación: este material se agrieta al secarse y además pide proteger la superficie de la desecación.' } };
     case 'arenoso_superficial':
       return { interno: fila1.interno, externo: fila1.externo, fila: null, fuente: FUENTE_AH590, fueraDeTabla: true,
-        nota: 'Arena sin finos: el cuadro 16 sólo cubre arenas y gravas CON arcilla o limo. Para arena limpia el manual no da taludes: dice que la fundación y el cuerpo piden diseño de ingeniero y medidas contra la filtración y el sifonamiento. Se devuelve la fila más tendida como piso, y hace falta núcleo o pantalla impermeable.' };
+        nota: { clave: 'Arena sin finos: el cuadro 16 sólo cubre arenas y gravas CON arcilla o limo. Para arena limpia el manual no da taludes: dice que la fundación y el cuerpo piden diseño de ingeniero y medidas contra la filtración y el sifonamiento. Se devuelve la fila más tendida como piso, y hace falta núcleo o pantalla impermeable.' } };
     default:
       return { interno: fila1.interno, externo: fila1.externo, fila: null, fuente: FUENTE_AH590, fueraDeTabla: true,
-        nota: 'Sin clase de suelo no se puede elegir fila del cuadro 16: se devuelve la más tendida de las dos, que es la conservadora.' };
+        nota: { clave: 'Sin clase de suelo no se puede elegir fila del cuadro 16: se devuelve la más tendida de las dos, que es la conservadora.' } };
   }
 }
 
@@ -276,7 +270,7 @@ export interface RevanchaMinima {
   minimo_m: number;
   fila:     FilaRevancha | null;
   fuente:   string;
-  nota:     string;
+  nota:     Aviso;
   /** true cuando el vaso pasa la media milla y la tabla ya no responde. */
   fueraDeTabla: boolean;
 }
@@ -287,7 +281,7 @@ export function revanchaMinima(largoVaso_m: number | null | undefined): Revancha
 
   if (largoVaso_m == null || !Number.isFinite(largoVaso_m) || largoVaso_m <= 0) {
     return { minimo_m: primera.minimo_m, fila: primera, fuente: FUENTE_AH590, fueraDeTabla: false,
-      nota: 'Sin el largo del vaso se usa la primera fila (1 pie), que es el piso absoluto del manual. Con el espejo dibujado el número se afina solo.' };
+      nota: { clave: 'Sin el largo del vaso se usa la primera fila (1 pie), que es el piso absoluto del manual. Con el espejo dibujado el número se afina solo.' } };
   }
 
   // El manual dice «less than 660 feet» para la primera fila y «between 660 and
@@ -298,11 +292,11 @@ export function revanchaMinima(largoVaso_m: number | null | undefined): Revancha
     i === ultimoIdx ? largoVaso_m <= f.largo_max_m : largoVaso_m < f.largo_max_m) ?? null;
   if (!fila) {
     return { minimo_m: ultima.minimo_m, fila: null, fuente: FUENTE_AH590, fueraDeTabla: true,
-      nota: `El vaso mide ${Math.round(largoVaso_m)} m de punta a punta, más de la media milla (${Math.round(LARGO_VASO_MAX_TABULADO_M)} m) que cubre la tabla: ahí AH-590 pide que la revancha la determine un ingeniero, porque la ola ya no la acota una tabla. Se devuelven los 2 pies de la última fila como piso.` };
+      nota: { clave: 'El vaso mide {largo} m de punta a punta, más de la media milla ({tope} m) que cubre la tabla: ahí AH-590 pide que la revancha la determine un ingeniero, porque la ola ya no la acota una tabla. Se devuelven los 2 pies de la última fila como piso.', datos: { largo: Math.round(largoVaso_m), tope: Math.round(LARGO_VASO_MAX_TABULADO_M) } } };
   }
 
   return { minimo_m: fila.minimo_m, fila, fuente: FUENTE_AH590, fueraDeTabla: false,
-    nota: `El vaso mide ${Math.round(largoVaso_m)} m de punta a punta (${Math.round(largoVaso_m / PIE_M)} pies), así que la revancha mínima son ${fila.minimo_ft} pies, o sea ${fila.minimo_m.toFixed(2)} m. La fija el largo del vaso y no la altura del muro, porque lo que la revancha frena es la ola y la ola la arma el viento sobre el agua libre.` };
+    nota: { clave: 'El vaso mide {largo} m de punta a punta ({largoPies} pies), así que la revancha mínima son {minimoPies} pies, o sea {minimo} m. La fija el largo del vaso y no la altura del muro, porque lo que la revancha frena es la ola y la ola la arma el viento sobre el agua libre.', datos: { largo: Math.round(largoVaso_m), largoPies: Math.round(largoVaso_m / PIE_M), minimoPies: fila.minimo_ft, minimo: Number(fila.minimo_m.toFixed(2)) } } };
 }
 
 // ─── 4 · Asentamiento ────────────────────────────────────────────────────────
@@ -329,7 +323,7 @@ export const ALTO_SIN_RODILLO_M = 20 * PIE_M;
 export interface Asentamiento {
   pct:    number;
   fuente: string;
-  nota:   string;
+  nota:   Aviso;
 }
 
 /**
@@ -340,12 +334,13 @@ export interface Asentamiento {
 export function asentamientoPct(alto_m: number, compactadoEnCapas = false): Asentamiento {
   if (compactadoEnCapas) {
     return { pct: ASENTAMIENTO_RODILLO_PCT, fuente: FUENTE_AH590,
-      nota: `Terraplén compactado en capas delgadas con control de humedad: el sobrealto por asentamiento es del ${ASENTAMIENTO_RODILLO_PCT} % de la altura de proyecto.` };
+      nota: { clave: 'Terraplén compactado en capas delgadas con control de humedad: el sobrealto por asentamiento es del {pct} % de la altura de proyecto.', datos: { pct: ASENTAMIENTO_RODILLO_PCT } } };
   }
   const chico = alto_m > 0 && alto_m < ALTO_SIN_RODILLO_M;
   return { pct: ASENTAMIENTO_SIN_RODILLO_PCT, fuente: FUENTE_AH590,
-    nota: `Sin compactación en capas con rodillo el sobrealto es del ${ASENTAMIENTO_SIN_RODILLO_PCT} %` +
-      (chico ? `, que es lo que AH-590 asume para casi toda represa de predio: los muros de menos de ${ALTO_SIN_RODILLO_M.toFixed(1)} m (20 pies) por lo general no son rolled fill.` : '. Para un muro de esta altura vale la pena compactar en capas y bajar el sobrealto al 5 %.') };
+    nota: chico
+      ? { clave: 'Sin compactación en capas con rodillo el sobrealto es del {pct} %, que es lo que AH-590 asume para casi toda represa de predio: los muros de menos de {alto} m (20 pies) por lo general no son rolled fill.', datos: { pct: ASENTAMIENTO_SIN_RODILLO_PCT, alto: Number(ALTO_SIN_RODILLO_M.toFixed(1)) } }
+      : { clave: 'Sin compactación en capas con rodillo el sobrealto es del {pct} %. Para un muro de esta altura vale la pena compactar en capas y bajar el sobrealto al 5 %.', datos: { pct: ASENTAMIENTO_SIN_RODILLO_PCT } } };
 }
 
 // ─── 5 · La cota del coronamiento: las tres cosas que se apilan ──────────────
@@ -387,8 +382,8 @@ export interface CotaCorona {
   /** Lo que hay que subir por encima del nivel normal, sin el asentamiento. */
   sobreVertedero_m:number;
   fuente:          string;
-  advertencias:    string[];
-  nota:            string;
+  advertencias:    Aviso[];
+  nota:            Aviso;
 }
 
 /**
@@ -426,26 +421,19 @@ export function cotaCoronamiento(e: EntradaCotaCorona): CotaCorona {
   const altoConstruido = altoDisenado !== null ? altoDisenado + sobrealto : null;
   const cotaConstruida = cotaAsentada + sobrealto;
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   if (Hp <= 0) {
     advertencias.push(
-      'Falta la carga sobre el vertedero. La revancha de AH-590 se mide desde el ' +
-      'pelo de agua CON la crecida de diseño pasando, no desde el nivel normal: ' +
-      'sin ese número la cota de corona sale corta. En el ejemplo del manual la ' +
-      'carga sobre el vertedero (1,3 pies) es mayor que la propia revancha (1 pie). ' +
-      'acequia ya la calcula en la pestaña Cuenca.');
+      { clave: 'Falta la carga sobre el vertedero. La revancha de AH-590 se mide desde el pelo de agua CON la crecida de diseño pasando, no desde el nivel normal: sin ese número la cota de corona sale corta. En el ejemplo del manual la carga sobre el vertedero (1,3 pies) es mayor que la propia revancha (1 pie). acequia ya la calcula en la pestaña Cuenca.' });
   }
   if (e.revancha_m != null && e.revancha_m > 0 && e.revancha_m < rMin.minimo_m - 1e-9) {
     advertencias.push(
-      `La revancha puesta a mano (${e.revancha_m.toFixed(2)} m) es menor que el ` +
-      `mínimo de AH-590 para un vaso de este largo (${rMin.minimo_m.toFixed(2)} m). ${rMin.nota}`);
+      { clave: 'La revancha puesta a mano ({revancha} m) es menor que el mínimo de AH-590 para un vaso de este largo ({minimo} m).', datos: { revancha: Number(e.revancha_m.toFixed(2)), minimo: Number(rMin.minimo_m.toFixed(2)) } });
   }
   if (rMin.fueraDeTabla) advertencias.push(rMin.nota);
   if (fundacion === null) {
     advertencias.push(
-      'Sin la cota del terreno en el punto más bajo del eje no se puede calcular ' +
-      'el sobrealto por asentamiento, que se aplica a la ALTURA del muro y no a ' +
-      'la cota. Se informa la corona asentada, que es la que hay que tener al final.');
+      { clave: 'Sin la cota del terreno en el punto más bajo del eje no se puede calcular el sobrealto por asentamiento, que se aplica a la ALTURA del muro y no a la cota. Se informa la corona asentada, que es la que hay que tener al final.' });
   }
 
   return {
@@ -462,13 +450,9 @@ export function cotaCoronamiento(e: EntradaCotaCorona): CotaCorona {
     sobreVertedero_m: +(Hp + revancha).toFixed(3),
     fuente:           FUENTE_AH590,
     advertencias,
-    nota:
-      `Sobre la cresta del vertedero hay que subir ${(Hp + revancha).toFixed(2)} m antes del ` +
-      `asentamiento: ${Hp.toFixed(2)} m de carga de la crecida de diseño más ${revancha.toFixed(2)} m de ` +
-      `revancha` +
-      (altoDisenado !== null
-        ? `. Con el ${asent.pct} % de sobrealto por asentamiento sobre una altura de proyecto de ${altoDisenado.toFixed(2)} m, el muro se construye a ${cotaConstruida.toFixed(2)} m y queda en ${cotaAsentada.toFixed(2)} m.`
-        : '.'),
+    nota: altoDisenado !== null
+        ? { clave: 'Sobre la cresta del vertedero hay que subir {suma} m antes del asentamiento: {carga} m de carga de la crecida de diseño más {revancha} m de revancha. Con el {pct} % de sobrealto por asentamiento sobre una altura de proyecto de {alto} m, el muro se construye a {construida} m y queda en {asentada} m.', datos: { suma: Number((Hp + revancha).toFixed(2)), carga: Number(Hp.toFixed(2)), revancha: Number(revancha.toFixed(2)), pct: asent.pct, alto: Number(altoDisenado.toFixed(2)), construida: Number(cotaConstruida.toFixed(2)), asentada: Number(cotaAsentada.toFixed(2)) } }
+        : { clave: 'Sobre la cresta del vertedero hay que subir {suma} m antes del asentamiento: {carga} m de carga de la crecida de diseño más {revancha} m de revancha.', datos: { suma: Number((Hp + revancha).toFixed(2)), carga: Number(Hp.toFixed(2)), revancha: Number(revancha.toFixed(2)) } },
   };
 }
 
@@ -561,28 +545,25 @@ export interface Zanja {
   /** Cuántas capas de relleno compactado, al máximo publicado. */
   capas:         number;
   fuente:        string;
-  advertencias:  string[];
-  nota:          string;
+  advertencias:  Aviso[];
+  nota:          Aviso;
 }
 
 export function zanjaAnclaje(e: EntradaZanja): Zanja {
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   const d = Math.max(0, e.prof_m);
 
   let fondo = e.anchoFondo_m != null && Number.isFinite(e.anchoFondo_m) ? e.anchoFondo_m : ZANJA_ANCHO_FONDO_MIN_M;
   if (fondo < ZANJA_ANCHO_FONDO_MIN_M - 1e-9) {
     advertencias.push(
-      `El ancho de fondo pedido (${fondo.toFixed(2)} m) es menor que los ` +
-      `${ZANJA_ANCHO_FONDO_MIN_M.toFixed(2)} m (8 pies) que exige AH-590, que es ancho de hoja de ` +
-      'topadora: más angosto que eso no se puede compactar el fondo, y una zanja sin ' +
-      'compactar es un camino para el agua. Se usa el mínimo.');
+      { clave: 'El ancho de fondo pedido ({fondo} m) es menor que los {minimo} m (8 pies) que exige AH-590, que es ancho de hoja de topadora: más angosto que eso no se puede compactar el fondo, y una zanja sin compactar es un camino para el agua. Se usa el mínimo.', datos: { fondo: Number(fondo.toFixed(2)), minimo: Number(ZANJA_ANCHO_FONDO_MIN_M.toFixed(2)) } });
     fondo = ZANJA_ANCHO_FONDO_MIN_M;
   }
 
   let talud = e.talud != null && Number.isFinite(e.talud) ? e.talud : ZANJA_TALUD_MAX;
   if (talud < ZANJA_TALUD_MAX - 1e-9) {
     advertencias.push(
-      `Taludes de ${talud.toFixed(2)}:1 son más parados que el 1,5:1 máximo de AH-590. Se usa 1,5:1.`);
+      { clave: 'Taludes de {talud}:1 son más parados que el 1,5:1 máximo de AH-590. Se usa 1,5:1.', datos: { talud: Number(talud.toFixed(2)) } });
     talud = ZANJA_TALUD_MAX;
   }
 
@@ -602,12 +583,8 @@ export function zanjaAnclaje(e: EntradaZanja): Zanja {
     fuente:       FUENTE_AH590,
     advertencias,
     nota: d > 0
-      ? `Zanja trapecial de ${fondo.toFixed(2)} m de fondo, ${d.toFixed(2)} m de profundidad y taludes ${talud}:1, ` +
-        `así que arriba abre ${(fondo + 2 * talud * d).toFixed(2)} m. Se rellena con arcilla compactada en ` +
-        `${capas} capas de ${(ZANJA_CAPA_MAX_M * 100).toFixed(0)} cm como máximo, que es lo que una pasada de ` +
-        'compactador densifica de verdad. La profundidad no la decide una tabla: la zanja tiene que entrar ' +
-        'bien dentro del estrato impermeable, y eso se ve en la calicata.'
-      : 'Sin profundidad de zanja no hay cómputo. Si el estrato impermeable está en la superficie, AH-590 dice que basta con retirar el suelo vegetal y escarificar para que el terraplén agarre.',
+      ? { clave: 'Zanja trapecial de {fondo} m de fondo, {prof} m de profundidad y taludes {talud}:1, así que arriba abre {boca} m. Se rellena con arcilla compactada en {capas} capas de {espesor} cm como máximo, que es lo que una pasada de compactador densifica de verdad. La profundidad no la decide una tabla: la zanja tiene que entrar bien dentro del estrato impermeable, y eso se ve en la calicata.', datos: { fondo: Number(fondo.toFixed(2)), prof: Number(d.toFixed(2)), talud, boca: Number((fondo + 2 * talud * d).toFixed(2)), capas, espesor: Number((ZANJA_CAPA_MAX_M * 100).toFixed(0)) } }
+      : { clave: 'Sin profundidad de zanja no hay cómputo. Si el estrato impermeable está en la superficie, AH-590 dice que basta con retirar el suelo vegetal y escarificar para que el terraplén agarre.' },
   };
 }
 
@@ -653,6 +630,8 @@ export const PRESTAMO_DISPONIBLE_MIN = 1.5;
 export interface FilaProfundidadUtil {
   /** Nombre de la banda, tal cual la leyenda de la figura 12. */
   banda:     string;
+  /** La misma banda, como se lee en la pantalla. */
+  rotulo:    string;
   min_m:     number;
   max_m:     number;
   min_ft:    number;
@@ -660,12 +639,12 @@ export interface FilaProfundidadUtil {
 }
 
 export const TABLA_PROFUNDIDAD_UTIL_AH590: readonly FilaProfundidadUtil[] = [
-  { banda: 'Wet',            min_ft: 5,  max_ft: 5,  min_m: 5  * PIE_M, max_m: 5  * PIE_M },
-  { banda: 'Humid',          min_ft: 6,  max_ft: 7,  min_m: 6  * PIE_M, max_m: 7  * PIE_M },
-  { banda: 'Moist subhumid', min_ft: 7,  max_ft: 8,  min_m: 7  * PIE_M, max_m: 8  * PIE_M },
-  { banda: 'Dry subhumid',   min_ft: 8,  max_ft: 10, min_m: 8  * PIE_M, max_m: 10 * PIE_M },
-  { banda: 'Semiarid',       min_ft: 10, max_ft: 12, min_m: 10 * PIE_M, max_m: 12 * PIE_M },
-  { banda: 'Arid',           min_ft: 12, max_ft: 14, min_m: 12 * PIE_M, max_m: 14 * PIE_M },
+  { banda: 'Wet',            rotulo: 'Muy húmedo',       min_ft: 5,  max_ft: 5,  min_m: 5  * PIE_M, max_m: 5  * PIE_M },
+  { banda: 'Humid',          rotulo: 'Húmedo',           min_ft: 6,  max_ft: 7,  min_m: 6  * PIE_M, max_m: 7  * PIE_M },
+  { banda: 'Moist subhumid', rotulo: 'Subhúmedo húmedo', min_ft: 7,  max_ft: 8,  min_m: 7  * PIE_M, max_m: 8  * PIE_M },
+  { banda: 'Dry subhumid',   rotulo: 'Subhúmedo seco',   min_ft: 8,  max_ft: 10, min_m: 8  * PIE_M, max_m: 10 * PIE_M },
+  { banda: 'Semiarid',       rotulo: 'Semiárido',        min_ft: 10, max_ft: 12, min_m: 10 * PIE_M, max_m: 12 * PIE_M },
+  { banda: 'Arid',           rotulo: 'Árido',            min_ft: 12, max_ft: 14, min_m: 12 * PIE_M, max_m: 14 * PIE_M },
 ];
 
 /** Tres pulgadas por mes: por encima de esto el manual pide un vaso más hondo. */
@@ -677,12 +656,18 @@ export interface ProfundidadUtil {
   /** El rango publicado de la banda. */
   rango_m:    readonly [number, number];
   banda:      string;
+  /** La banda como se lee en la pantalla. */
+  rotulo:     string;
   /** Clase de aridez de acequia con la que se eligió la banda. */
   claseAridez:string;
   fuente:     string;
-  advertencias: string[];
-  nota:       string;
+  advertencias: Aviso[];
+  /** De qué banda salió, y qué quiere decir el número. */
+  nota:       readonly Aviso[];
 }
+
+/** Los nombres de banda van como los escribe el manual: son la llave para auditar. */
+const BANDA_DE_LA_FIGURA_12 = 'Banda «{banda}» de la figura 12.';
 
 /**
  * @param claseAridez una de las clases que devuelve `clasificarAridez` de
@@ -694,53 +679,47 @@ export function profundidadUtilMinima(
   infiltracion_mm_mes?: number | null,
 ): ProfundidadUtil {
   const fila = (b: string) => TABLA_PROFUNDIDAD_UTIL_AH590.find(f => f.banda === b)!;
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   let f: FilaProfundidadUtil;
-  let comentario: string;
+  let comentario: Aviso;
   switch (claseAridez) {
     case 'Hiperárido':
       f = fila('Arid');
-      comentario = 'La figura 12 no llega al hiperárido: su banda más seca es «Arid». Se toma esa y el extremo profundo, y aun así el número queda del lado corto.';
-      advertencias.push('Clima hiperárido: la tabla de AH-590 no cubre esta banda. La profundidad informada es la de la banda más seca que sí cubre, o sea un piso.');
+      comentario = { clave: 'La figura 12 no llega al hiperárido: su banda más seca es «Arid». Se toma esa y el extremo profundo, y aun así el número queda del lado corto.' };
+      advertencias.push({ clave: 'Clima hiperárido: la tabla de AH-590 no cubre esta banda. La profundidad informada es la de la banda más seca que sí cubre, o sea un piso.' });
       break;
-    case 'Árido':          f = fila('Arid');           comentario = 'Banda «Arid» de la figura 12.'; break;
-    case 'Semiárido':      f = fila('Semiarid');       comentario = 'Banda «Semiarid» de la figura 12.'; break;
-    case 'Seco subhúmedo': f = fila('Dry subhumid');   comentario = 'Banda «Dry subhumid» de la figura 12.'; break;
-    case 'Subhúmedo':      f = fila('Moist subhumid'); comentario = 'Banda «Moist subhumid» de la figura 12.'; break;
+    case 'Árido':          f = fila('Arid');           comentario = { clave: BANDA_DE_LA_FIGURA_12, datos: { banda: 'Arid' } }; break;
+    case 'Semiárido':      f = fila('Semiarid');       comentario = { clave: BANDA_DE_LA_FIGURA_12, datos: { banda: 'Semiarid' } }; break;
+    case 'Seco subhúmedo': f = fila('Dry subhumid');   comentario = { clave: BANDA_DE_LA_FIGURA_12, datos: { banda: 'Dry subhumid' } }; break;
+    case 'Subhúmedo':      f = fila('Moist subhumid'); comentario = { clave: BANDA_DE_LA_FIGURA_12, datos: { banda: 'Moist subhumid' } }; break;
     case 'Húmedo':
       f = fila('Humid');
-      comentario = 'La figura 12 separa «Humid» de «Wet» y acequia no: su clase Húmedo es todo P/ETP ≥ 1. Se usa «Humid», que es la más profunda de las dos.';
+      comentario = { clave: 'La figura 12 separa «Humid» de «Wet» y acequia no: su clase Húmedo es todo P/ETP ≥ 1. Se usa «Humid», que es la más profunda de las dos.' };
       break;
     default:
       f = fila('Dry subhumid');
-      comentario = 'Sin clase de clima no se puede elegir banda: se usa «Dry subhumid», que está en el medio de la tabla. Cargá la pestaña Clima y el número se afina.';
-      advertencias.push('Falta la clase de aridez del predio: la profundidad informada es la de la banda intermedia, no la del lugar.');
+      comentario = { clave: 'Sin clase de clima no se puede elegir banda: se usa «Dry subhumid», que está en el medio de la tabla. Cargá la pestaña Clima y el número se afina.' };
+      advertencias.push({ clave: 'Falta la clase de aridez del predio: la profundidad informada es la de la banda intermedia, no la del lugar.' });
       break;
   }
 
   const minimo = f.max_m;   // extremo profundo de la banda
   if (infiltracion_mm_mes != null && Number.isFinite(infiltracion_mm_mes) && infiltracion_mm_mes > INFILTRACION_NORMAL_MAX_MM_MES) {
     advertencias.push(
-      `La infiltración del vaso (${Math.round(infiltracion_mm_mes)} mm/mes) pasa las 3 pulgadas por mes ` +
-      `(${Math.round(INFILTRACION_NORMAL_MAX_MM_MES)} mm/mes) que AH-590 considera normales: la figura 12 deja de valer y el ` +
-      'vaso tiene que ser más hondo que esto, o impermeabilizarse. El manual no dice cuánto más, así que ' +
-      'acequia tampoco: el camino es bajar la infiltración, no inventar una profundidad.');
+      { clave: 'La infiltración del vaso ({infiltracion} mm/mes) pasa las 3 pulgadas por mes ({normal} mm/mes) que AH-590 considera normales: la figura 12 deja de valer y el vaso tiene que ser más hondo que esto, o impermeabilizarse. El manual no dice cuánto más, así que acequia tampoco: el camino es bajar la infiltración, no inventar una profundidad.', datos: { infiltracion: Math.round(infiltracion_mm_mes), normal: Math.round(INFILTRACION_NORMAL_MAX_MM_MES) } });
   }
 
   return {
     minimo_m: +minimo.toFixed(2),
     rango_m: [+f.min_m.toFixed(2), +f.max_m.toFixed(2)],
     banda: f.banda,
+    rotulo: f.rotulo,
     claseAridez: claseAridez ?? 'sin dato',
     fuente: FUENTE_AH590,
     advertencias,
-    nota:
-      `${comentario} Para un clima así AH-590 recomienda entre ${f.min_ft} y ${f.max_ft} pies de agua permanente ` +
-      `(${f.min_m.toFixed(1)} a ${f.max_m.toFixed(1)} m); acequia informa el extremo profundo. No es la profundidad del vaso: es ` +
-      'la lámina que tiene que seguir habiendo cuando la represa está en su mínimo, para que la evaporación ' +
-      'y la infiltración no se la lleven. La correspondencia entre la banda del manual y la clase de aridez ' +
-      'que calcula acequia es de acequia: los nombres coinciden, las definiciones no.',
+    nota: [comentario,
+      { clave: 'Para un clima así AH-590 recomienda entre {minPies} y {maxPies} pies de agua permanente ({min} a {max} m); acequia informa el extremo profundo. No es la profundidad del vaso: es la lámina que tiene que seguir habiendo cuando la represa está en su mínimo, para que la evaporación y la infiltración no se la lleven. La correspondencia entre la banda del manual y la clase de aridez que calcula acequia es de acequia: los nombres coinciden, las definiciones no.', datos: { minPies: f.min_ft, maxPies: f.max_ft, min: Number(f.min_m.toFixed(1)), max: Number(f.max_m.toFixed(1)) } }],
   };
 }
 
@@ -814,11 +793,17 @@ export interface FactorEvaporacion {
   factor_medio:   number;
   regimen:        RegimenEspejo;
   fuente:         string;
-  nota:           string;
-  advertencias:   string[];
+  nota:           readonly Aviso[];
+  advertencias:   Aviso[];
 }
 
 const LAT_TROPICO = 10;
+
+const RAZON_DEL_ESPEJO_SOMERO = {
+  poco_hondo: 'la profundidad media del vaso no pasa los 2 m de la fila somera',
+  tropico: 'el predio está en el trópico',
+  humedo: 'el clima es subhúmedo o más húmedo',
+} as const;
 
 /** Mitad del año que se calienta, por diferencia central de la temperatura. */
 function mesesCalentando(temp: readonly number[]): boolean[] {
@@ -830,7 +815,7 @@ function mesesCalentando(temp: readonly number[]): boolean[] {
 }
 
 export function factorEvaporacionEspejo(e: EntradaEvaporacion): FactorEvaporacion {
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   const lat = e.lat != null && Number.isFinite(e.lat) ? e.lat : null;
   const tropical = lat !== null && Math.abs(lat) <= LAT_TROPICO;
   const humedo = e.claseAridez === 'Húmedo' || e.claseAridez === 'Subhúmedo';
@@ -844,20 +829,20 @@ export function factorEvaporacionEspejo(e: EntradaEvaporacion): FactorEvaporacio
 
   if (porSomero || porClima) {
     const razones: string[] = [];
-    if (porSomero) razones.push(`el vaso tiene ${prof.toFixed(1)} m de profundidad media, menos de los 2 m de la fila somera`);
-    if (tropical)  razones.push('el predio está en el trópico');
-    if (humedo && !tropical) razones.push('el clima es subhúmedo o más húmedo');
+    if (porSomero) razones.push(RAZON_DEL_ESPEJO_SOMERO.poco_hondo);
+    if (tropical)  razones.push(RAZON_DEL_ESPEJO_SOMERO.tropico);
+    if (humedo && !tropical) razones.push(RAZON_DEL_ESPEJO_SOMERO.humedo);
     return {
       factor_mensual: Array(12).fill(KC_ESPEJO_SOMERO),
       factor_medio: KC_ESPEJO_SOMERO,
       regimen: 'somero',
       fuente: FUENTE_FAO56,
       advertencias,
-      nota:
-        `Espejo somero: factor ${KC_ESPEJO_SOMERO} constante sobre la ETP de referencia, porque ` +
-        `${razones.join(' y ')}. Es la primera fila de agua libre del cuadro 12 de FAO-56, que ` +
-        'cubre «< 2 m depth or in subhumid climates or tropics». Un vaso de pocos metros no guarda ' +
-        'calor de una estación a la otra, así que el factor no tiene por qué cambiar con el mes.',
+      nota: [{
+        clave: 'Espejo somero: factor {factor} constante sobre la ETP de referencia, porque {razones}.',
+        datos: { factor: KC_ESPEJO_SOMERO }, rotulos: { razones }, union: UNION_Y,
+      },
+        { clave: 'Es la primera fila de agua libre del cuadro 12 de FAO-56, que cubre «< 2 m depth or in subhumid climates or tropics». Un vaso de pocos metros no guarda calor de una estación a la otra, así que el factor no tiene por qué cambiar con el mes.' }],
     };
   }
 
@@ -866,24 +851,26 @@ export function factorEvaporacionEspejo(e: EntradaEvaporacion): FactorEvaporacio
       ? e.temp_mensual_c : null;
 
     let calentando: boolean[];
-    let comoSeDecidio: string;
+    let comoSeDecidio: Aviso;
     if (temp) {
       calentando = mesesCalentando(temp);
-      comoSeDecidio = 'La mitad que se calienta sale de la serie de temperatura media del predio, mes contra mes.';
+      comoSeDecidio = { clave: 'La mitad que se calienta sale de la serie de temperatura media del predio, mes contra mes.' };
     } else if (lat !== null) {
       const sur = lat < 0;
       // Hemisferio norte: marzo a agosto se calienta. Sur: septiembre a febrero.
       calentando = Array.from({ length: 12 }, (_, m) => sur ? (m >= 8 || m <= 1) : (m >= 2 && m <= 7));
-      comoSeDecidio = `Sin serie de temperatura, la mitad que se calienta se toma del hemisferio ${sur ? 'sur' : 'norte'}.`;
-      advertencias.push('Falta la temperatura mes a mes: la mitad del año que se calienta se dedujo del hemisferio. Cargá la pestaña Clima y sale del dato.');
+      comoSeDecidio = sur
+        ? { clave: 'Sin serie de temperatura, la mitad que se calienta se toma del hemisferio sur.' }
+        : { clave: 'Sin serie de temperatura, la mitad que se calienta se toma del hemisferio norte.' };
+      advertencias.push({ clave: 'Falta la temperatura mes a mes: la mitad del año que se calienta se dedujo del hemisferio. Cargá la pestaña Clima y sale del dato.' });
     } else {
       return {
         factor_mensual: Array(12).fill(KC_ESPEJO_SOMERO),
         factor_medio: KC_ESPEJO_SOMERO,
         regimen: 'intermedio',
         fuente: FUENTE_FAO56,
-        advertencias: ['Sin latitud ni temperatura no se puede saber qué mitad del año se calienta, y la fila de agua profunda de FAO-56 depende de eso. Se usa la fila somera (1,05), que en la mitad cálida es la más desfavorable.'],
-        nota: `Vaso de ${prof.toFixed(1)} m sin ubicación: se usa el factor somero ${KC_ESPEJO_SOMERO}, que es el conservador en la mitad cálida del año.`,
+        advertencias: [{ clave: 'Sin latitud ni temperatura no se puede saber qué mitad del año se calienta, y la fila de agua profunda de FAO-56 depende de eso. Se usa la fila somera (1,05), que en la mitad cálida es la más desfavorable.' }],
+        nota: [{ clave: 'Vaso de {prof} m sin ubicación: se usa el factor somero {factor}, que es el conservador en la mitad cálida del año.', datos: { prof: Number(prof.toFixed(1)), factor: KC_ESPEJO_SOMERO } }],
       };
     }
 
@@ -895,30 +882,23 @@ export function factorEvaporacionEspejo(e: EntradaEvaporacion): FactorEvaporacio
       regimen: 'profundo_templado',
       fuente: FUENTE_FAO56,
       advertencias,
-      nota:
-        `Embalse hondo (${prof.toFixed(1)} m de profundidad media) en clima templado: FAO-56 no le da un factor ` +
-        `constante sino dos. Mientras el agua se calienta evapora ${KC_ESPEJO_PROFUNDO_CALENTANDO} veces la ETP de ` +
-        `referencia, porque la radiación se va en calentar la masa de agua en vez de en evaporar; cuando se ` +
-        `enfría devuelve ese calor y evapora ${KC_ESPEJO_PROFUNDO_ENFRIANDO} veces, más que el pasto. Un promedio anual ` +
-        `(${medio.toFixed(2)}) borra las dos mitades. ${comoSeDecidio}`,
+      nota: [
+        { clave: 'Embalse hondo ({prof} m de profundidad media) en clima templado: FAO-56 no le da un factor constante sino dos. Mientras el agua se calienta evapora {calentando} veces la ETP de referencia, porque la radiación se va en calentar la masa de agua en vez de en evaporar; cuando se enfría devuelve ese calor y evapora {enfriando} veces, más que el pasto. Un promedio anual ({medio}) borra las dos mitades.', datos: { prof: Number(prof.toFixed(1)), calentando: KC_ESPEJO_PROFUNDO_CALENTANDO, enfriando: KC_ESPEJO_PROFUNDO_ENFRIANDO, medio: Number(medio.toFixed(2)) } },
+        comoSeDecidio],
     };
   }
 
   // Entre 2 y 5 m la fuente no dice nada.
   advertencias.push(
-    `El vaso tiene ${prof.toFixed(1)} m de profundidad media, entre los 2 m de la fila somera y los 5 m de la ` +
-    'fila profunda de FAO-56: la fuente no cubre ese tramo. Se usa la fila somera, que en la mitad cálida del ' +
-    'año es la más desfavorable, y es la mitad en la que una represa se queda sin agua. No se interpola entre ' +
-    'las dos filas: nadie midió el medio.');
+    { clave: 'El vaso tiene {prof} m de profundidad media, entre los 2 m de la fila somera y los 5 m de la fila profunda de FAO-56: la fuente no cubre ese tramo. Se usa la fila somera, que en la mitad cálida del año es la más desfavorable, y es la mitad en la que una represa se queda sin agua. No se interpola entre las dos filas: nadie midió el medio.', datos: { prof: Number(prof.toFixed(1)) } });
   return {
     factor_mensual: Array(12).fill(KC_ESPEJO_SOMERO),
     factor_medio: KC_ESPEJO_SOMERO,
     regimen: 'intermedio',
     fuente: FUENTE_FAO56,
     advertencias,
-    nota:
-      `Profundidad media de ${prof.toFixed(1)} m: queda en el hueco entre las dos filas de agua libre de FAO-56. ` +
-      `Se aplica el factor somero ${KC_ESPEJO_SOMERO} y se avisa.`,
+    nota: [
+      { clave: 'Profundidad media de {prof} m: queda en el hueco entre las dos filas de agua libre de FAO-56. Se aplica el factor somero {factor} y se avisa.', datos: { prof: Number(prof.toFixed(1)), factor: KC_ESPEJO_SOMERO } }],
   };
 }
 
@@ -954,7 +934,7 @@ export interface ComparacionCotas {
   /** El de menor tierra por m³ de agua. */
   mejorMovimiento:  CandidatoEvaluado | null;
   fuente:      string;
-  nota:        string;
+  nota:        readonly Aviso[];
 }
 
 /**
@@ -1019,30 +999,26 @@ export function compararCotas(p: {
     ? conTierra.reduce((a, b) => (b.tierra_por_agua! < a.tierra_por_agua! ? b : a))
     : null;
 
-  const partes: string[] = [];
+  const partes: Aviso[] = [];
   if (mejorEvap && conVolumen.length > 1) {
     const peor = conVolumen.reduce((a, b) => (b.perdida_anual_frac > a.perdida_anual_frac ? b : a));
     if (peor !== mejorEvap) {
       partes.push(
-        `Por evaporación conviene ${mejorEvap.etiqueta}: pierde el ${(mejorEvap.perdida_anual_frac * 100).toFixed(0)} % ` +
-        `de lo embalsado en el año contra el ${(peor.perdida_anual_frac * 100).toFixed(0)} % de ${peor.etiqueta}. ` +
-        'Es el mismo volumen concentrado en menos espejo: la evaporación se cobra por metro cuadrado.');
+        { clave: 'Por evaporación conviene {candidato}: pierde el {pierde} % de lo embalsado en el año contra el {pierdeOtro} % de {otro}. Es el mismo volumen concentrado en menos espejo: la evaporación se cobra por metro cuadrado.', datos: { candidato: mejorEvap.etiqueta, pierde: Number((mejorEvap.perdida_anual_frac * 100).toFixed(0)), pierdeOtro: Number((peor.perdida_anual_frac * 100).toFixed(0)), otro: peor.etiqueta } });
     }
   }
   if (mejorMov && conTierra.length > 1 && mejorEvap && mejorMov.etiqueta !== mejorEvap.etiqueta) {
     partes.push(
-      `Por movimiento de tierra conviene ${mejorMov.etiqueta}, con ${mejorMov.tierra_por_agua} m³ de tierra por m³ de agua. ` +
-      'No es el mismo candidato que gana por evaporación, y ahí la decisión deja de ser técnica: depende de si en ' +
-      'este predio lo escaso es el agua o la plata.');
+      { clave: 'Por movimiento de tierra conviene {candidato}, con {tierra} m³ de tierra por m³ de agua. No es el mismo candidato que gana por evaporación, y ahí la decisión deja de ser técnica: depende de si en este predio lo escaso es el agua o la plata.', datos: { candidato: mejorMov.etiqueta, tierra: mejorMov.tierra_por_agua! } });
   }
-  if (etpAnual <= 0) partes.push('Sin ETP mensual no hay evaporación que comparar: cargá la pestaña Clima.');
+  if (etpAnual <= 0) partes.push({ clave: 'Sin ETP mensual no hay evaporación que comparar: cargá la pestaña Clima.' });
 
   return {
     candidatos,
     mejorEvaporacion: mejorEvap,
     mejorMovimiento: mejorMov,
     fuente: `${FUENTE_FAO56} · ${FUENTE_AH590}`,
-    nota: partes.join(' '),
+    nota: partes,
   };
 }
 

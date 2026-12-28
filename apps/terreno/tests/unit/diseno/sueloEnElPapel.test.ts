@@ -19,7 +19,7 @@ const expansivo = (
   arcilla_pct: 44.1, cec: 40.2, actividad: 91,
   lep_pct,
   taxorder: nivel === 'medido' ? 'Vertisols' : null,
-  cautela: '(cautela)', detalle: '(detalle)', efecto_hidrologico: '(efecto)',
+  cautela: [{ clave: '(cautela)' }], detalle: [{ clave: '(detalle)' }], efecto_hidrologico: [{ clave: '(efecto)' }],
 });
 
 const LOS_TRES = [

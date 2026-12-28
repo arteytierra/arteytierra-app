@@ -110,6 +110,7 @@
  *   Hooijer et al. 2012, Subsidence and carbon loss in drained tropical
  *     peatlands, Biogeosciences 9:1053, doi:10.5194/bg-9-1053-2012
  */
+import type { Aviso } from './aviso';
 import type { CapaSuelo } from './suelos';
 
 /** Material orgánico de WRB 2022: ≥ 20 % de carbono orgánico, en g/kg. */
@@ -148,10 +149,14 @@ export interface SueloOrganico {
   soc_max: number;
   /** El mismo máximo en % de la masa, que es como lo expresan los umbrales. */
   soc_max_pct: number;
-  /** Qué hacer y qué no, en una frase que se imprime tal cual. */
-  cautela: string;
+  /**
+   * Qué hacer y qué no. Los dos textos son párrafos de oraciones declaradas;
+   * un informe guardado antes del 28/12/2026 los trae como texto pelado, así
+   * que la pantalla los lee con `avisosGuardados`.
+   */
+  cautela: Aviso[];
   /** El dato y su límite, para que el número no salga solo. */
-  detalle: string;
+  detalle: Aviso[];
 }
 
 /** Espesor de la capa en cm, desde los mm que guarda el perfil. */
@@ -181,10 +186,9 @@ function espesorContiguoDesdeSuperficie(perfil: CapaSuelo[], umbral: number): nu
   return total;
 }
 
-const LIMITE_RESOLUCION =
-  'El dato es de SoilGrids agregado a 1 km, que promedia dentro de la celda: una '
-  + 'turbera chica o el borde de una grande quedan diluidos y no llegan al umbral. '
-  + 'Esta lectura subestima, nunca sobreestima.';
+const LIMITE_RESOLUCION: Aviso = {
+  clave: 'El dato es de SoilGrids agregado a 1 km, que promedia dentro de la celda: una turbera chica o el borde de una grande quedan diluidos y no llegan al umbral. Esta lectura subestima, nunca sobreestima.',
+};
 
 /**
  * Detecta suelo orgánico en el perfil. Devuelve `null` cuando no llega a ningún
@@ -211,17 +215,13 @@ export function detectarSueloOrganico(perfil: CapaSuelo[]): SueloOrganico | null
       nivel: 'turba',
       criterio: 'histosol_wrb',
       espesor_cm: wrb,
-      cautela:
-        'No drenar. Este perfil cumple el criterio de Histosol de WRB: es turba. '
-        + 'Drenarla para cultivar la hunde unos 142 cm en los primeros cinco años '
-        + `y después alrededor de ${HUNDIMIENTO_CM_ANO} cm por año, y más del 90 % `
-        + 'de ese hundimiento es oxidación y no compactación: el suelo no se '
-        + 'asienta, se va. El diseño que funciona mantiene el nivel del agua alto '
-        + 'y cultiva sobre camellones, nunca bajando la napa.',
-      detalle:
-        `${wrb} cm de material orgánico en el primer metro, con hasta `
-        + `${comun.soc_max_pct} % de carbono orgánico. El umbral de WRB es 20 % en `
-        + `40 cm. ${LIMITE_RESOLUCION}`,
+      cautela: [
+        { clave: 'No drenar. Este perfil cumple el criterio de Histosol de WRB: es turba. Drenarla para cultivar la hunde unos 142 cm en los primeros cinco años y después alrededor de {cm} cm por año, y más del 90 % de ese hundimiento es oxidación y no compactación: el suelo no se asienta, se va. El diseño que funciona mantiene el nivel del agua alto y cultiva sobre camellones, nunca bajando la napa.', datos: { cm: HUNDIMIENTO_CM_ANO } },
+      ],
+      detalle: [
+        { clave: '{cm} cm de material orgánico en el primer metro, con hasta {pct} % de carbono orgánico. El umbral de WRB es 20 % en 40 cm.', datos: { cm: wrb, pct: comun.soc_max_pct } },
+        LIMITE_RESOLUCION,
+      ],
     };
   }
 
@@ -231,14 +231,13 @@ export function detectarSueloOrganico(perfil: CapaSuelo[]): SueloOrganico | null
       nivel: 'organico',
       criterio: 'histico_wrb',
       espesor_cm: histico,
-      cautela:
-        'Tratar como suelo orgánico: hay un horizonte hístico de WRB en '
-        + 'superficie. No llega a Histosol por espesor, pero ese carbono se oxida '
-        + 'igual si se drena o se labra, y con él baja la cota. Conviene cobertura '
-        + 'permanente y no bajar la napa.',
-      detalle:
-        `${histico} cm contiguos de material orgánico desde la superficie, con `
-        + `hasta ${comun.soc_max_pct} % de carbono orgánico. ${LIMITE_RESOLUCION}`,
+      cautela: [
+        { clave: 'Tratar como suelo orgánico: hay un horizonte hístico de WRB en superficie. No llega a Histosol por espesor, pero ese carbono se oxida igual si se drena o se labra, y con él baja la cota. Conviene cobertura permanente y no bajar la napa.' },
+      ],
+      detalle: [
+        { clave: '{cm} cm contiguos de material orgánico desde la superficie, con hasta {pct} % de carbono orgánico.', datos: { cm: histico, pct: comun.soc_max_pct } },
+        LIMITE_RESOLUCION,
+      ],
     };
   }
 
@@ -248,16 +247,13 @@ export function detectarSueloOrganico(perfil: CapaSuelo[]): SueloOrganico | null
       nivel: 'organico',
       criterio: 'organico_usda',
       espesor_cm: usda,
-      cautela:
-        'Tratar como suelo orgánico. No alcanza el 20 % de carbono que pide WRB '
-        + 'pero sí el 12 % de la taxonomía del USDA, y al drenarlo se comporta '
-        + 'igual en grado menor: se oxida y pierde cota. Conviene cobertura '
-        + 'permanente y no bajar la napa. Si el predio está en una turbera '
-        + 'conocida, el valor real puede ser mayor que el que mide la celda.',
-      detalle:
-        `${usda} cm de material orgánico del USDA en el primer metro, con hasta `
-        + `${comun.soc_max_pct} % de carbono orgánico; no alcanza el 20 % de WRB. `
-        + LIMITE_RESOLUCION,
+      cautela: [
+        { clave: 'Tratar como suelo orgánico. No alcanza el 20 % de carbono que pide WRB pero sí el 12 % de la taxonomía del USDA, y al drenarlo se comporta igual en grado menor: se oxida y pierde cota. Conviene cobertura permanente y no bajar la napa. Si el predio está en una turbera conocida, el valor real puede ser mayor que el que mide la celda.' },
+      ],
+      detalle: [
+        { clave: '{cm} cm de material orgánico del USDA en el primer metro, con hasta {pct} % de carbono orgánico; no alcanza el 20 % de WRB.', datos: { cm: usda, pct: comun.soc_max_pct } },
+        LIMITE_RESOLUCION,
+      ],
     };
   }
 

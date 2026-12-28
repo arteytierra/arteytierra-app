@@ -897,8 +897,7 @@ export function implementoDelPaso(paso_m: number): Aviso | null {
 
 /** La calidad del tapiz con el que se diseñó una sección, escrita para comprar semilla. */
 function calidadDelTapiz(s: SalidaResumen): Aviso {
-  // La cobertura y las dos clases de retardancia son rótulos de otro motor: se
-  // traducen cuando llegue su rebanada, y hasta entonces vuelven tal cual.
+  // La cobertura y las dos clases de retardancia son rótulos de `cauceEmpastado`.
   return decir(
     PLANTILLAS_MATERIALES.calidad_tapiz,
     { clasePobre: s.claseEstabilidad, claseDensa: s.claseCapacidad },

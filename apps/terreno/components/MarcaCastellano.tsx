@@ -26,7 +26,7 @@ export function MarcaCastellano() {
   return (
     <span
       className="ml-1 align-middle text-[8px] font-semibold tracking-wide px-1 py-px rounded border border-bone-300 bg-bone-100 text-ink-700/55"
-      title={t('Este contenido todavía está en castellano: la traducción de las fichas del territorio está en curso.')}
+      title={t('Este contenido está en castellano: las fichas del territorio todavía no se tradujeron.')}
     >
       ES
     </span>

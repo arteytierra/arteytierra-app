@@ -11,6 +11,7 @@ import { describe, it, expect } from 'vitest';
 import {
   caudalALMin, contrastarRed, reunirDemandas, reunirFuentes, rubroDeConsumo,
 } from '../../../lib/balanceAgua';
+import { textoDeAviso, textoDeParrafo } from '../../../lib/aviso';
 import type { CaptacionSnapshot, ConsumoPorCategoria } from '../../../lib/captacion';
 import type { Rodeo } from '../../../lib/rodeo';
 import type { RiegoResumen } from '../../../lib/riego';
@@ -98,8 +99,8 @@ describe('reunirDemandas · la misma agua contada una sola vez', () => {
     });
     const fuera = d.aportes.find(a => a.descartado !== null)!;
     expect(fuera.origen).toBe('captacion');
-    expect(fuera.descartado).toContain('Ya está contada');
-    expect(fuera.descartado).toContain('agua por temperatura');
+    expect(textoDeAviso(fuera.descartado!)).toContain('Ya está contada');
+    expect(textoDeAviso(fuera.descartado!)).toContain('agua por temperatura');
   });
 
   it('el riego del panel desplaza la huerta y el cultivo de Captación', () => {
@@ -169,12 +170,12 @@ describe('reunirDemandas · el pico, que es con lo que se dimensiona la racha', 
 
   it('avisa cuando el día pico se despega del promedio', () => {
     const d = reunirDemandas({ riego: riego({ area_ha: 1, neto_pico_mm_dia: 5 }) });
-    expect(d.advertencias.join(' ')).toContain('cae en la seca');
+    expect(textoDeParrafo(d.advertencias)).toContain('cae en la seca');
   });
 
   it('sin clima no se puede usar la tabla por temperatura, y lo dice', () => {
     const d = reunirDemandas({ rodeo: rodeo(40) });
-    expect(d.advertencias.join(' ')).toContain('tabla por temperatura');
+    expect(textoDeParrafo(d.advertencias)).toContain('tabla por temperatura');
     expect(d.total_l_dia).toBeGreaterThan(0);
   });
 });
@@ -224,7 +225,7 @@ describe('contrastarRed · la reserva llena y el agua que no llega', () => {
     const c = contrastarRed(red('5 L/min'), 20_000)!;
     expect(c.estrangula).toBe(true);
     expect(c.techo_l_dia).toBe(7200);
-    expect(c.lectura).toContain('el cuello no es el agua, es el caño');
+    expect(textoDeAviso(c.lectura)).toContain('el cuello no es el agua, es el caño');
   });
 
   it('cuando alcanza, dice cuántas horas de bombeo hacen falta', () => {
@@ -273,6 +274,6 @@ describe('reunirFuentes · lo ya diseñado entra; lo sólo marcado, no', () => {
     const f = reunirFuentes({ aguadas: [{ tipo: 'represa' }, { tipo: 'represa' }, { tipo: 'swale' }] });
     expect(f.sugeridas).toHaveLength(0);
     expect(f.sin_dimensionar).toBe(2);
-    expect(f.advertencias.join(' ')).toContain('sin dimensionar');
+    expect(textoDeParrafo(f.advertencias)).toContain('sin dimensionar');
   });
 });

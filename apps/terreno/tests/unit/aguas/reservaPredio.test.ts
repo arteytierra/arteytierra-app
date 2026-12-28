@@ -4,6 +4,7 @@ import {
   caudalDiario_m3, nuevaFuenteDefault, rachaDeDiseno, resumenReserva, simularRacha,
   volumenUtil_m3, type FuenteAgua, type TipoFuente,
 } from '@/lib/reservaPredio';
+import { textoDeAviso } from '@/lib/aviso';
 import { KC_ESPEJO_SOMERO } from '@/lib/represaDiseno';
 
 /** Una fuente armada a mano, para que cada test diga sólo lo que le importa. */
@@ -151,8 +152,8 @@ describe('el caudal de una naciente', () => {
     });
     expect(r.caudal_declarado_m3_dia).toBeCloseTo(14.4, 2);
     expect(r.caudal_firme_m3_dia).toBe(0);
-    expect(r.advertencias.some(a => /no se midió en la época seca/.test(a))).toBe(true);
-    expect(r.advertencias.some(a => /La vertiente del norte/.test(a))).toBe(true);
+    expect(r.advertencias.some(a => /no se midió en la época seca/.test(textoDeAviso(a)))).toBe(true);
+    expect(r.advertencias.some(a => /La vertiente del norte/.test(textoDeAviso(a)))).toBe(true);
   });
 });
 
@@ -203,7 +204,7 @@ describe('la racha de diseño', () => {
       fuentes: [CISTERNA], demanda_l_dia: DEMANDA_L_DIA,
       etp_mm_dia: ETP_VERANO_MM_DIA, racha: null,
     });
-    expect(r.advertencias.some(a => /el período de diseño no se inventa/.test(a))).toBe(true);
+    expect(r.advertencias.some(a => /el período de diseño no se inventa/.test(textoDeAviso(a)))).toBe(true);
   });
 
   it('los tres escenarios tienen su lectura, porque son tres decisiones distintas', () => {
@@ -228,7 +229,7 @@ describe('los casos degenerados, que son los que imprimen un número falso', () 
     expect(v.dias).toBe(0);
     expect(v.aguanta).toBe(false);
     const r = resumenReserva({ fuentes: [], demanda_l_dia: DEMANDA_L_DIA, etp_mm_dia: 8, racha: null });
-    expect(r.advertencias.some(a => /No hay ninguna fuente cargada/.test(a))).toBe(true);
+    expect(r.advertencias.some(a => /No hay ninguna fuente cargada/.test(textoDeAviso(a)))).toBe(true);
   });
 
   it('una represa sin espejo cargado avisa, porque la autonomía sale optimista', () => {
@@ -236,7 +237,7 @@ describe('los casos degenerados, que son los que imprimen un número falso', () 
       fuentes: [fuente('represa', { nombre: 'Sin espejo', volumen_m3: 100, volumenMuerto_m3: 10, espejo_m2: 0 })],
       demanda_l_dia: DEMANDA_L_DIA, etp_mm_dia: ETP_VERANO_MM_DIA, racha: null,
     });
-    expect(r.advertencias.some(a => /no tiene cargada la superficie del espejo/.test(a))).toBe(true);
+    expect(r.advertencias.some(a => /no tiene cargada la superficie del espejo/.test(textoDeAviso(a)))).toBe(true);
   });
 
   it('y una represa sin volumen muerto avisa con el criterio de AH-590', () => {
@@ -244,7 +245,7 @@ describe('los casos degenerados, que son los que imprimen un número falso', () 
       fuentes: [fuente('represa', { volumen_m3: 100, volumenMuerto_m3: 0, espejo_m2: 500 })],
       demanda_l_dia: DEMANDA_L_DIA, etp_mm_dia: ETP_VERANO_MM_DIA, racha: null,
     });
-    expect(r.advertencias.some(a => /lámina permanente/.test(a))).toBe(true);
+    expect(r.advertencias.some(a => /lámina permanente/.test(textoDeAviso(a)))).toBe(true);
   });
 
   it('una ETP de cero no rompe nada: sin evaporación la reserva dura lo que dice la división', () => {
@@ -308,7 +309,7 @@ describe('los cuatro trimestres', () => {
       fuentes: [CISTERNA], demanda_l_dia: DEMANDA_L_DIA, etp_mm_dia: 8, racha: null,
     });
     expect(r.trimestres).toHaveLength(0);
-    expect(r.advertencias.some(a => /salen de la pestaña Captación/.test(a))).toBe(true);
+    expect(r.advertencias.some(a => /salen de la pestaña Captación/.test(textoDeAviso(a)))).toBe(true);
   });
 });
 

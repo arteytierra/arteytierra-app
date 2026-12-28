@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '@/lib/aviso';
 import {
   porQueEsteSuelo,
   regimenHumedad, regimenTermico, intensidadMeteorizacion,
@@ -139,8 +140,8 @@ describe('la velocidad de descomposición, contra Davidson & Janssens (2006)', (
   });
 
   it('en clima seco avisa del efecto Birch, que es cuándo aparece el nitrógeno', () => {
-    expect(biologiaDelSuelo('calido', 'acumulacion', 18).detalle).toContain('Birch');
-    expect(biologiaDelSuelo('calido', 'lavado', 18).detalle).not.toContain('Birch');
+    expect(biologiaDelSuelo('calido', 'acumulacion', 18).detalle.join(' ')).toContain('Birch');
+    expect(biologiaDelSuelo('calido', 'lavado', 18).detalle.join(' ')).not.toContain('Birch');
   });
 });
 
@@ -225,13 +226,13 @@ describe('el lavado, en sitios reales', () => {
   it('un suelo alcalino donde el clima lava delata que alguien repone bases', () => {
     const r = porQueEsteSuelo(suelo({ ph: 7.4 }), clima(1800, 1200, 20))!;
     expect(r.lecturas[0]!.acuerdo).toBe('discrepa');
-    expect(r.lecturas[0]!.quienManda).toMatch(/calcáreo|basáltico/);
+    expect(textoDeAviso(r.lecturas[0]!.quienManda!)).toMatch(/calcáreo|basáltico/);
   });
 
   it('un suelo ácido donde el clima no lava puede ser un clima que cambió', () => {
     const r = porQueEsteSuelo(suelo({ ph: 5.4 }), clima(300, 1100, 18))!;
     expect(r.lecturas[0]!.acuerdo).toBe('discrepa');
-    expect(r.lecturas[0]!.quienManda).toContain('cambió');
+    expect(textoDeAviso(r.lecturas[0]!.quienManda!)).toContain('cambió');
   });
 
   it('un pH imposible no se explica, se marca', () => {
@@ -248,7 +249,7 @@ describe('la textura, que es donde el clima explica menos', () => {
     const r = porQueEsteSuelo(suelo({ arcilla: 50, ph: 7.2 }), clima(800, 1300, 23))!;
     expect(r.intensidad).toBe('debil');
     expect(r.lecturas[1]!.acuerdo).toBe('discrepa');
-    expect(r.lecturas[1]!.quienManda).toContain('vertisoles');
+    expect(textoDeAviso(r.lecturas[1]!.quienManda!)).toContain('vertisoles');
   });
 
   it('en el régimen intermedio no predice textura, y lo dice', () => {
@@ -260,7 +261,7 @@ describe('la textura, que es donde el clima explica menos', () => {
   it('nunca afirma una textura: siempre informa la medida', () => {
     for (const i of ['debil', 'moderada', 'intensa'] as const) {
       for (const arc of [5, 20, 35, 50, 70]) {
-        expect(lecturaTextura(i, arc).medido).toContain(`${arc} %`);
+        expect(textoDeAviso(lecturaTextura(i, arc).medido)).toContain(`${arc} %`);
       }
     }
   });

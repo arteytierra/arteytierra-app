@@ -37,6 +37,8 @@
  * Valores orientativos de diseño preliminar.
  */
 
+import type { Aviso } from './aviso';
+
 export type CategoriaArtefacto = 'domestico' | 'riego' | 'produccion';
 
 export interface Artefacto {
@@ -259,8 +261,8 @@ export interface SimultaneidadConjunto {
    */
   equivalentes: number;
   fuente:       string;
-  nota:         string;
-  advertencias: string[];
+  nota:         Aviso;
+  advertencias: Aviso[];
 }
 
 /**
@@ -271,14 +273,14 @@ export interface SimultaneidadConjunto {
  */
 export function simultaneidadConjunto(viviendas: number): SimultaneidadConjunto {
   const N = Math.max(0, Math.round(viviendas));
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   const r3 = (v: number) => Math.round(v * 1000) / 1000;
 
   if (N <= 1) {
     return {
       viviendas: N, kv: 1, kvCrudo: 1, pisoAplicado: false, equivalentes: N,
       fuente: FUENTE_SIMULTANEIDAD_CONJUNTO,
-      nota: 'Una sola vivienda: no hay conjunto. La simultaneidad que corresponde acá es la de los artefactos.',
+      nota: { clave: 'Una sola vivienda: no hay conjunto. La simultaneidad que corresponde acá es la de los artefactos.' },
       advertencias,
     };
   }
@@ -290,21 +292,16 @@ export function simultaneidadConjunto(viviendas: number): SimultaneidadConjunto 
   if (piso) {
     const menos = Math.round((1 - crudo / KV_MINIMO) * 100);
     advertencias.push(
-      `Con ${N} viviendas la fórmula sola da ${r3(crudo)}, por debajo del piso publicado de ${KV_MINIMO}: ` +
-      `se usa el piso. Sin él el caño saldría dimensionado para un ${menos} % menos de caudal.`);
+      { clave: 'Con {cuantas} viviendas la fórmula sola da {crudo}, por debajo del piso publicado de {piso}: se usa el piso. Sin él el caño saldría dimensionado para un {menos} % menos de caudal.', datos: { cuantas: N, crudo: r3(crudo), piso: KV_MINIMO, menos } });
   }
   if (N <= VIVIENDAS_UMBRAL_EDIFICIO) {
     advertencias.push(
-      `La fuente da este coeficiente por aplicable en un edificio cuando las viviendas pasan de ` +
-      `${VIVIENDAS_UMBRAL_EDIFICIO}, y acá son ${N}. En una red —un loteo, cabañas— dice que es donde más ` +
-      'sirve, así que acequia lo aplica, pero con este tamaño de conjunto estás en el borde de lo que ' +
-      'la fuente discute: si la red es corta y las casas se usan a la misma hora, conviene no descontar nada.');
+      { clave: 'La fuente da este coeficiente por aplicable en un edificio cuando las viviendas pasan de {umbral}, y acá son {cuantas}. En una red —un loteo, cabañas— dice que es donde más sirve, así que acequia lo aplica, pero con este tamaño de conjunto estás en el borde de lo que la fuente discute: si la red es corta y las casas se usan a la misma hora, conviene no descontar nada.', datos: { umbral: VIVIENDAS_UMBRAL_EDIFICIO, cuantas: N } });
   }
 
-  const nota =
-    `${N} viviendas iguales en la misma red valen ${r3(N * kv)} viviendas a la hora de dimensionar el caño: ` +
-    `el coeficiente es ${r3(kv)}${piso ? ' (el piso publicado, porque la fórmula se le va por abajo)' : ''}. ` +
-    'Se aplica ENCIMA de la simultaneidad de los artefactos de cada vivienda, no en su lugar.';
+  const nota = piso
+      ? { clave: '{cuantas} viviendas iguales en la misma red valen {equivalen} viviendas a la hora de dimensionar el caño: el coeficiente es {kv} (el piso publicado, porque la fórmula se le va por abajo). Se aplica ENCIMA de la simultaneidad de los artefactos de cada vivienda, no en su lugar.', datos: { cuantas: N, equivalen: r3(N * kv), kv: r3(kv) } }
+      : { clave: '{cuantas} viviendas iguales en la misma red valen {equivalen} viviendas a la hora de dimensionar el caño: el coeficiente es {kv}. Se aplica ENCIMA de la simultaneidad de los artefactos de cada vivienda, no en su lugar.', datos: { cuantas: N, equivalen: r3(N * kv), kv: r3(kv) } };
 
   return {
     viviendas: N, kv: r3(kv), kvCrudo: r3(crudo), pisoAplicado: piso,
@@ -340,9 +337,9 @@ export interface DemandaRed {
   /** Artefacto que impone esa presión. */
   presion_manda:   string | null;
   metodo:          string;
-  nota:            string;
+  nota:            Aviso;
   /** Lo que el usuario tiene que saber y la pantalla no muestra sola. */
-  advertencias:    string[];
+  advertencias:    Aviso[];
 }
 
 /**
@@ -384,24 +381,21 @@ export function demandaRed(items: ItemArtefacto[]): DemandaRed {
 
   const r3 = (v: number) => Math.round(v * 1000) / 1000;
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   if (nInter > 1 && 1 / Math.sqrt(nInter - 1) < COEF_SIMULTANEIDAD_PISO) {
     advertencias.push(
-      `Con ${nInter} artefactos intermitentes en el mismo tramo, el coeficiente de simultaneidad de la ` +
-      `norma daría menos de ${COEF_SIMULTANEIDAD_PISO} y acá se usa ese piso, que es de acequia y no está ` +
-      'publicado. Es una instalación grande para este método: a esa escala corresponde Hunter, que es el ' +
-      'que manda el caudal de diseño igual.');
+      { clave: 'Con {cuantos} artefactos intermitentes en el mismo tramo, el coeficiente de simultaneidad de la norma daría menos de {piso} y acá se usa ese piso, que es de acequia y no está publicado. Es una instalación grande para este método: a esa escala corresponde Hunter, que es el que manda el caudal de diseño igual.', datos: { cuantos: nInter, piso: COEF_SIMULTANEIDAD_PISO } });
   }
 
-  let nota: string;
+  let nota: Aviso;
   if (nTotal === 0) {
-    nota = 'Agregá artefactos para que la app calcule el caudal.';
+    nota = { clave: 'Agregá artefactos para que la app calcule el caudal.' };
   } else if (continuo > 0 && nInter > 0) {
-    nota = `De los ${nTotal} artefactos, ${nInter} son de uso intermitente (se les aplica simultaneidad) y el resto es consumo continuo, que se suma entero.`;
+    nota = { clave: 'De los {total} artefactos, {cuantos} son de uso intermitente (se les aplica simultaneidad) y el resto es consumo continuo, que se suma entero.', datos: { total: nTotal, cuantos: nInter } };
   } else if (continuo > 0) {
-    nota = 'Todo el consumo es continuo (riego, llenado): no hay simultaneidad que descontar, se suma completo.';
+    nota = { clave: 'Todo el consumo es continuo (riego, llenado): no hay simultaneidad que descontar, se suma completo.' };
   } else {
-    nota = `Con ${nInter} artefactos la chance de que se abran todos juntos es baja: el caño se dimensiona por el caudal probable, no por la suma.`;
+    nota = { clave: 'Con {cuantos} artefactos la chance de que se abran todos juntos es baja: el caño se dimensiona por el caudal probable, no por la suma.', datos: { cuantos: nInter } };
   }
 
   return {
@@ -460,8 +454,9 @@ export interface DemandaConjunto {
   presion_min_mca: number;
   presion_manda:   string | null;
   metodo:          string;
-  nota:            string;
-  advertencias:    string[];
+  nota:            Aviso;
+  /** De qué grupo habla cada una, o `null` si es del conjunto entero. */
+  advertencias:    { grupo: string | null; aviso: Aviso }[];
   fuentes:         string[];
 }
 
@@ -489,7 +484,7 @@ export function demandaConjunto(
   extras: ItemArtefacto[] = [],
 ): DemandaConjunto {
   const r3 = (v: number) => Math.round(v * 1000) / 1000;
-  const advertencias: string[] = [];
+  const advertencias: DemandaConjunto['advertencias'] = [];
 
   const evaluados: GrupoEvaluado[] = [];
   let diseno = 0, sinCoef = 0, viviendasTotal = 0;
@@ -512,7 +507,7 @@ export function demandaConjunto(
 
     diseno += aporte;
     sinCoef += sin;
-    advertencias.push(...kv.advertencias.map(a => `${g.nombre}: ${a}`));
+    advertencias.push(...kv.advertencias.map(aviso => ({ grupo: g.nombre, aviso })));
     evaluados.push({
       nombre: g.nombre, viviendas: N, porVivienda: d, kv,
       intermitentePorVivienda_ls: r3(inter),
@@ -527,26 +522,22 @@ export function demandaConjunto(
     if (dExtras.presion_min_mca > presionMin) {
       presionMin = dExtras.presion_min_mca; presionManda = dExtras.presion_manda;
     }
-    advertencias.push(...dExtras.advertencias);
+    advertencias.push(...dExtras.advertencias.map(aviso => ({ grupo: null, aviso })));
   }
 
   if (evaluados.length > 1) {
     advertencias.push(
-      'Hay más de un tipo de vivienda. La fuente aplica el coeficiente a un conjunto de viviendas IGUALES y ' +
-      'no dice cómo combinar tipos distintos, así que acequia suma los aportes de cada grupo, que es el lado ' +
-      'conservador: dos grupos de 8 y 2 piden más caño que un solo grupo de 10.');
+      { grupo: null, aviso: { clave: 'Hay más de un tipo de vivienda. La fuente aplica el coeficiente a un conjunto de viviendas IGUALES y no dice cómo combinar tipos distintos, así que acequia suma los aportes de cada grupo, que es el lado conservador: dos grupos de 8 y 2 piden más caño que un solo grupo de 10.' } });
   }
 
-  let nota: string;
+  let nota: Aviso;
   if (evaluados.length === 0) {
-    nota = 'Cargá los artefactos de una vivienda y cuántas iguales alimenta la red.';
+    nota = { clave: 'Cargá los artefactos de una vivienda y cuántas iguales alimenta la red.' };
   } else {
     const ahorro = sinCoef > 0 ? Math.round((1 - diseno / sinCoef) * 100) : 0;
     nota = viviendasTotal <= 1
-      ? 'Con una sola vivienda no hay nada que descontar entre casas: el caudal es el de sus artefactos.'
-      : `${viviendasTotal} viviendas en la red piden ${r3(diseno)} L/s, un ${ahorro} % menos que dimensionar ` +
-        `${viviendasTotal} veces una vivienda (${r3(sinCoef)} L/s). No es un ahorro inventado: es que las casas ` +
-        'no tienen el pico a la misma hora, el mismo argumento que ya se usa adentro de cada una.';
+      ? { clave: 'Con una sola vivienda no hay nada que descontar entre casas: el caudal es el de sus artefactos.' }
+      : { clave: '{cuantas} viviendas en la red piden {piden} L/s, un {ahorro} % menos que dimensionar {cuantas} veces una vivienda ({sin} L/s). No es un ahorro inventado: es que las casas no tienen el pico a la misma hora, el mismo argumento que ya se usa adentro de cada una.', datos: { cuantas: viviendasTotal, piden: r3(diseno), ahorro, sin: r3(sinCoef) } };
   }
 
   return {

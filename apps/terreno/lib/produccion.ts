@@ -6,6 +6,7 @@
  * Todos los valores son orientativos — no reemplazan asesoramiento agronómico.
  */
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 import type { MesDato } from './clima';
 import { MESES } from './clima';
 import { CULTIVOS_KC, type CultivoKc } from './calendario';
@@ -528,10 +529,10 @@ export interface ForrajeDelPredio {
   max_kg_ha:  number | null;
   origen:     OrigenForraje;
   /** Qué respalda el número. **`null` en la escalera, y eso es el punto.** */
-  fuente:     string | null;
+  fuente:     Aviso | null;
   /** % del predio sobre el que se midió, cuando el origen lo sabe. */
   pct_con_fuente: number | null;
-  nota:       string;
+  nota:       Aviso;
 }
 
 /** Las dos mediciones que miden cuánto se equivoca la escalera, para citarlas. */
@@ -556,10 +557,7 @@ export function forrajeDeLaEscalera(precip_anual_mm: number): ForrajeDelPredio {
     origen: 'escalera',
     fuente: null,
     pct_con_fuente: null,
-    nota: 'Sale de una escalera de cinco escalones por lluvia anual que no tiene '
-      + `fuente, y las mediciones la contradicen en las dos direcciones: ${ESCALERA_SE_EQUIVOCA.altoEn} `
-      + `y ${ESCALERA_SE_EQUIVOCA.bajoEn}. Cargá la cobertura del predio y la cifra pasa a salir `
-      + 'de cortes de pasto publicados de sitios con la misma clase de cobertura.',
+    nota: { clave: 'Sale de una escalera de cinco escalones por lluvia anual que no tiene fuente, y las mediciones la contradicen en las dos direcciones: {arriba} y {abajo}. Cargá la cobertura del predio y la cifra pasa a salir de cortes de pasto publicados de sitios con la misma clase de cobertura.', rotulos: { arriba: ESCALERA_SE_EQUIVOCA.altoEn, abajo: ESCALERA_SE_EQUIVOCA.bajoEn } },
   };
 }
 
@@ -587,14 +585,11 @@ export function forrajeDeCobertura(f: ForrajeDeCobertura): ForrajeDelPredio | nu
     min_kg_ha: f.kg_ms_ha_anio_min,
     max_kg_ha: f.kg_ms_ha_anio_max,
     origen: 'cobertura_medida',
-    fuente: `${f.sitios} ${f.sitios === 1 ? 'sitio medido' : 'sitios medidos'} con la misma clase de `
-      + 'cobertura (ESA WorldCover), de `lib/forrajeMedido.ts`',
+    fuente: f.sitios === 1
+      ? { clave: '{n} sitio medido con la misma clase de cobertura (ESA WorldCover)', datos: { n: f.sitios } }
+      : { clave: '{n} sitios medidos con la misma clase de cobertura (ESA WorldCover)', datos: { n: f.sitios } },
     pct_con_fuente: f.pct_con_fuente,
-    nota: `La banda medida de esta cobertura va de ${formatearNumero(f.kg_ms_ha_anio_min)} a `
-      + `${formatearNumero(f.kg_ms_ha_anio_max)} kg MS/ha·año sobre el `
-      + `${f.pct_con_fuente} % del predio. La carga se calcula con el extremo BAJO: adentro de la `
-      + 'banda falta resolver un factor que la clase de cobertura no ve, y en una carga animal '
-      + 'equivocarse para arriba es sobrecargar el campo.',
+    nota: { clave: 'La banda medida de esta cobertura va de {minimo} a {maximo} kg MS/ha·año sobre el {pct} % del predio. La carga se calcula con el extremo BAJO: adentro de la banda falta resolver un factor que la clase de cobertura no ve, y en una carga animal equivocarse para arriba es sobrecargar el campo.', datos: { minimo: formatearNumero(f.kg_ms_ha_anio_min), maximo: formatearNumero(f.kg_ms_ha_anio_max), pct: f.pct_con_fuente } },
   };
 }
 

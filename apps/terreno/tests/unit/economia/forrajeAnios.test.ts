@@ -46,6 +46,10 @@ import {
 import { ADVERTENCIAS, EO_DIARIA_DE_LA_PRUEBA } from '@/lib/forrajeBalance';
 import { AVISO_ESCURRIMIENTO, cnDePastizal } from '@/lib/escurrimientoForraje';
 import { type DiaDeSerie } from '@/lib/forrajeCorte';
+import { avisoGuardado, textoDeAviso, type Aviso } from '@/lib/aviso';
+
+/** La oración como sale en pantalla, venga fija o con datos. */
+const dice = (x: string | Aviso) => textoDeAviso(avisoGuardado(x));
 
 // ─── La serie sintética con la que se vuelve a medir ─────────────────────────
 
@@ -550,10 +554,10 @@ describe('la temporada sembrada con el agua medida', () => {
       serie: conAgua([0.6, 0.4, 0.3]).map(d => ({ ...d, rs_mj_m2: 15, t_max_c: 20, t_min_c: 5 })),
       ventanas: VENTANAS, aw_por_capa_mm: AW, coeficientes_eo: COEF_DE_PRUEBA,
     })!;
-    expect(sem.avisos.some(a => a.aviso.includes('humedad de suelo de ERA5-Land'))).toBe(true);
+    expect(sem.avisos.some(a => dice(a.aviso).includes('humedad de suelo de ERA5-Land'))).toBe(true);
     expect(sem.avisos.some(a => a.aviso === AVISO_DEL_INVIERNO.aviso)).toBe(false);
     // Y el aviso del índice va para arriba: el dato lee húmedo.
-    const aviso = sem.avisos.find(a => a.aviso.includes('humedad de suelo de ERA5-Land'))!;
+    const aviso = sem.avisos.find(a => dice(a.aviso).includes('humedad de suelo de ERA5-Land'))!;
     expect(aviso.sesgo).toBe('alto');
     // La advertencia de la cadena tampoco corresponde: no hubo cadena.
     expect(sem.advertencias.some(a => a === AVISO_DE_LA_CADENA.advertencia)).toBe(false);
@@ -774,7 +778,7 @@ describe('el índice de cada año', () => {
 
   it('los dos avisos que no se pueden evitar salen siempre', () => {
     const avisos = cadena().avisos.map(a => a.aviso);
-    expect(avisos.some(a => /ETo|Eo/.test(a))).toBe(true);
+    expect(avisos.some(a => /ETo|Eo/.test(dice(a)))).toBe(true);
     expect(avisos).toContain(AVISO_DE_LA_VENTANA.aviso);
   });
 });
@@ -815,7 +819,7 @@ describe('la convergencia se mide en la corrida, medido de nuevo', () => {
     const r = indicesPorAnio({ serie: seco, ventanas: VENTANAS, aw_por_capa_mm: AW })!;
     expect(r.anios_descartados).toBe(r.anios.length);
     expect(indicesQueSirven(r.anios)).toEqual([]);
-    expect(r.advertencias.some(a => /Ninguna temporada converge/.test(a))).toBe(true);
+    expect(r.advertencias.some(a => /Ninguna temporada converge/.test(dice(a)))).toBe(true);
   });
 
   it('con un umbral generoso entran todas y la distribución existe', () => {
@@ -941,7 +945,7 @@ describe('la cadena y el factor de actividad radicular', () => {
     const conSuelo = SERIE.map(d => ({ ...d, t_suelo_30_90_c: 9 }));
     const r = indicesPorAnio({ serie: conSuelo, ventanas: VENTANAS, aw_por_capa_mm: AW })!;
     expect(r.actividad_radicular).toBe(true);
-    expect(r.avisos.some(a => /temperatura de suelo/.test(a.aviso))).toBe(true);
+    expect(r.avisos.some(a => /temperatura de suelo/.test(dice(a.aviso)))).toBe(true);
     expect(r.advertencias).not.toContain(ADVERTENCIAS.sin_actividad_radicular);
   });
 

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 import {
   ARTEFACTOS, ARTEFACTOS_DOMESTICOS, ARTEFACTOS_RIEGO,
   artefactoPorId, caudalHunter_ls, coefSimultaneidad, demandaRed,
@@ -173,7 +174,7 @@ describe('simultaneidadConjunto', () => {
     for (const n of [0, 1]) {
       const r = simultaneidadConjunto(n);
       expect(r.kv).toBe(1);
-      expect(r.nota).toContain('no hay conjunto');
+      expect(textoDeAviso(r.nota)).toContain('no hay conjunto');
     }
   });
 
@@ -198,7 +199,7 @@ describe('simultaneidadConjunto', () => {
     expect(cincuenta.kv).toBe(KV_MINIMO);
     // La fórmula sola daría un 46 % menos de caudal de diseño.
     expect(1 - cincuenta.kvCrudo / KV_MINIMO).toBeCloseTo(0.459, 2);
-    expect(cincuenta.advertencias.join(' ')).toContain('por debajo del piso publicado');
+    expect(textoDeParrafo(cincuenta.advertencias)).toContain('por debajo del piso publicado');
   });
 
   it('la fórmula tiende a 0,10, que es por qué el piso tiene que existir', () => {
@@ -208,15 +209,15 @@ describe('simultaneidadConjunto', () => {
 
   it('avisa cuando el conjunto está en el borde del umbral de la fuente', () => {
     const r = simultaneidadConjunto(VIVIENDAS_UMBRAL_EDIFICIO);
-    expect(r.advertencias.join(' ')).toContain('borde');
+    expect(textoDeParrafo(r.advertencias)).toContain('borde');
     // Pasado el umbral el aviso de tamaño desaparece.
-    expect(simultaneidadConjunto(20).advertencias.join(' ')).not.toContain('borde');
+    expect(textoDeParrafo(simultaneidadConjunto(20).advertencias)).not.toContain('borde');
   });
 
   it('informa las viviendas equivalentes, que es como lo plantea la fuente', () => {
     const r = simultaneidadConjunto(15);
     expect(r.equivalentes).toBeCloseTo(15 * r.kv, 3);
-    expect(r.nota).toContain('viviendas a la hora de dimensionar');
+    expect(textoDeAviso(r.nota)).toContain('viviendas a la hora de dimensionar');
   });
 
   it('nunca devuelve más de 1 ni menos que el piso', () => {
@@ -262,7 +263,7 @@ describe('la mayoración de hora punta del coeficiente de artefactos', () => {
   it('el piso del coeficiente de artefactos es de acequia y se avisa cuando muerde', () => {
     expect(COEF_SIMULTANEIDAD_PISO).toBe(0.2);
     const d = demandaRed([{ artefactoId: 'lavatorio', cantidad: 60 }]);
-    expect(d.advertencias.join(' ')).toContain('no está publicado');
+    expect(textoDeParrafo(d.advertencias)).toContain('no está publicado');
     // Con pocos artefactos no muerde y no hay aviso.
     expect(demandaRed([{ artefactoId: 'lavatorio', cantidad: 4 }]).advertencias).toHaveLength(0);
   });
@@ -295,7 +296,7 @@ describe('demandaConjunto', () => {
   it('dice cuánto descuenta, y por qué', () => {
     const r = demandaConjunto([{ nombre: 'Cabañas', items: CABANA, viviendas: 20 }]);
     expect(r.sinCoeficiente_ls).toBeGreaterThan(r.diseno_ls);
-    expect(r.nota).toContain('no tienen el pico a la misma hora');
+    expect(textoDeAviso(r.nota)).toContain('no tienen el pico a la misma hora');
     expect(r.viviendas_total).toBe(20);
   });
 
@@ -303,7 +304,7 @@ describe('demandaConjunto', () => {
     const r = demandaConjunto([{ nombre: 'Loteo', items: CABANA, viviendas: 50 }]);
     expect(r.grupos[0]!.kv.kv).toBe(KV_MINIMO);
     expect(r.grupos[0]!.kv.pisoAplicado).toBe(true);
-    expect(r.advertencias.join(' ')).toContain('Loteo:');
+    expect(r.advertencias.some(a => a.grupo === 'Loteo')).toBe(true);
   });
 
   it('dos tipos de vivienda son dos grupos, cada uno con su N', () => {
@@ -317,7 +318,7 @@ describe('demandaConjunto', () => {
     expect(r.grupos[1]!.kv.kv).toBe(1);   // una sola: no hay conjunto
     expect(r.viviendas_total).toBe(9);
     // Y lo que la fuente NO dice queda escrito.
-    expect(r.advertencias.join(' ')).toContain('no dice cómo combinar tipos distintos');
+    expect(textoDeParrafo(r.advertencias.map(a => a.aviso))).toContain('no dice cómo combinar tipos distintos');
   });
 
   it('sumar los grupos es el lado conservador', () => {
@@ -363,7 +364,7 @@ describe('demandaConjunto', () => {
     const r = demandaConjunto([]);
     expect(r.diseno_ls).toBe(0);
     expect(r.grupos).toHaveLength(0);
-    expect(r.nota).toContain('Cargá los artefactos');
+    expect(textoDeAviso(r.nota)).toContain('Cargá los artefactos');
     expect(demandaConjunto([{ nombre: 'x', items: CABANA, viviendas: 0 }]).diseno_ls).toBe(0);
   });
 

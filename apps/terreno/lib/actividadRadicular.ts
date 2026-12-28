@@ -329,10 +329,7 @@ export const ADVERTENCIAS_ACTIVIDAD = {
  * campo `sesgo` no alcanza para dos consumidores.
  */
 export const AVISO_ACTIVIDAD_RADICULAR = {
-  aviso:
-    'La extracción de las capas de 30-60 y 60-90 cm se restringió por temperatura de suelo, como '
-    + 'en el trabajo original. La temperatura sale de ERA5-Land, que tiene una sola capa entre 28 '
-    + 'y 100 cm para las dos.',
+  aviso: 'La extracción de las capas de 30-60 y 60-90 cm se restringió por temperatura de suelo, como en el trabajo original. La temperatura sale de ERA5-Land, que tiene una sola capa entre 28 y 100 cm para las dos.',
   /** Queda el residuo: la tercera capa recibe una temperatura de primavera demasiado alta. */
   sesgo_del_indice: 'alto',
   sesgo_del_yp: 'bajo',

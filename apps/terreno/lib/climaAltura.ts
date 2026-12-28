@@ -76,7 +76,7 @@
  *    horquilla. https://glossary.ametsoc.org/wiki/Saturation-adiabatic_lapse_rate
  */
 
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 
 /**
  * Gradiente térmico vertical, en °C por kilómetro de altura.
@@ -118,8 +118,8 @@ export interface CorreccionAltura {
   /** Lo que se le suma a cada temperatura mensual, en °C. Positivo = más calor. */
   delta_c: number;
   confianza: ConfianzaAltura;
-  /** Una línea para la pantalla. Nunca vacía. */
-  leyenda: string;
+  /** Lo que se le dice a quien mira, de a una oración. Nunca vacía. */
+  leyenda: Aviso[];
 }
 
 /**
@@ -157,21 +157,22 @@ export function diagnosticarAltura(
   const confianza: ConfianzaAltura =
     Math.abs(desnivel_m) > UMBRAL_AVISO_M ? 'gruesa' : 'buena';
 
-  const masFrio = delta_c < 0;
-  const arriba  = desnivel_m > 0;
-  const signo   = delta_c > 0 ? '+' : '';
-
-  const base =
-    `El predio está ${formatearNumero(Math.abs(desnivel_m))} m más ${arriba ? 'arriba' : 'abajo'} `
-    + `que la celda de la que sale el dato climático (${formatearNumero(Math.round(alturaCeldaM))} m), `
-    + `así que la temperatura se corrigió ${signo}${formatearNumero(delta_c)} °C `
-    + `con el gradiente estándar de ${formatearNumero(GRADIENTE_TERMICO_C_KM)} °C por kilómetro: `
-    + `acá hace más ${masFrio ? 'frío' : 'calor'} que en el promedio de la celda.`;
-
-  const aviso = confianza === 'gruesa'
-    ? ' La diferencia de altura es grande y el gradiente real varía con la humedad,'
-      + ' así que esta corrección es gruesa: si tenés una estación cerca, cargá el dato.'
-    : '';
+  const datos = {
+    desnivel: Math.abs(desnivel_m),
+    celda: Math.round(alturaCeldaM),
+    delta: delta_c,
+    gradiente: GRADIENTE_TERMICO_C_KM,
+  };
+  // Más arriba siempre es más frío, porque el gradiente es uno solo: son dos
+  // oraciones y no cuatro.
+  const leyenda: Aviso[] = [
+    desnivel_m > 0
+      ? { clave: 'El predio está {desnivel} m más arriba que la celda de la que sale el dato climático ({celda} m), así que la temperatura se corrigió {delta} °C con el gradiente estándar de {gradiente} °C por kilómetro: acá hace más frío que en el promedio de la celda.', datos }
+      : { clave: 'El predio está {desnivel} m más abajo que la celda de la que sale el dato climático ({celda} m), así que la temperatura se corrigió +{delta} °C con el gradiente estándar de {gradiente} °C por kilómetro: acá hace más calor que en el promedio de la celda.', datos },
+  ];
+  if (confianza === 'gruesa') {
+    leyenda.push({ clave: 'La diferencia de altura es grande y el gradiente real varía con la humedad, así que esta corrección es gruesa: si tenés una estación cerca, cargá el dato.' });
+  }
 
   return {
     altura_celda_m: Math.round(alturaCeldaM),
@@ -179,6 +180,6 @@ export function diagnosticarAltura(
     desnivel_m,
     delta_c,
     confianza,
-    leyenda: base + aviso,
+    leyenda,
   };
 }

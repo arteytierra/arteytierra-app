@@ -83,6 +83,7 @@
  * superficie— lo decide la etapa A.
  */
 
+import type { Aviso } from './aviso';
 import { MESES_POR_TRIMESTRE, nombresDeTemporada } from './estaciones';
 
 export const FUENTE_A3529 =
@@ -207,6 +208,14 @@ export type TipoPastura = 'templada' | 'tropical' | 'leguminosa';
 /** El diagnóstico climático puede no poder elegir entre las dos gramíneas. */
 export type SugerenciaPastura = TipoPastura | 'mixta';
 
+/** Cómo se nombra cada pastura en la pantalla. La clave es el dato y no se traduce. */
+export const ROTULO_PASTURA: Record<SugerenciaPastura, string> = {
+  templada:   'templada',
+  tropical:   'tropical',
+  leguminosa: 'leguminosa',
+  mixta:      'mixta',
+};
+
 export interface DescansoPastura {
   id: TipoPastura;
   nombre: string;
@@ -313,7 +322,7 @@ export interface DiagnosticoPastura {
   /** De esos, los que además llegan a la temperatura de cruce. */
   meses_c4: number;
   fraccion: number | null;
-  cautelas: string[];
+  cautelas: Aviso[];
 }
 
 export function diagnosticoPastura(
@@ -323,10 +332,10 @@ export function diagnosticoPastura(
 
   const crecimiento = meses.filter(m => m.precip_mm >= PRECIP_MES_CRECIMIENTO_MM);
   const c4 = crecimiento.filter(m => m.tmean_c >= CRUCE_C3_C4_C);
-  const cautelas: string[] = [];
+  const cautelas: Aviso[] = [];
 
   if (crecimiento.length === 0) {
-    cautelas.push('Ningún mes llega a 25 mm de lluvia, así que el criterio no tiene con qué decidir: la pastura la define el riego o la especie implantada, no el clima.');
+    cautelas.push({ clave: 'Ningún mes llega a 25 mm de lluvia, así que el criterio no tiene con qué decidir: la pastura la define el riego o la especie implantada, no el clima.' });
     return { sugerencia: 'mixta', meses_crecimiento: 0, meses_c4: 0, fraccion: null, cautelas };
   }
 
@@ -342,12 +351,14 @@ export function diagnosticoPastura(
   // cambian de bando según con qué parametrización se mire.
   const frontera = crecimiento.filter(m => m.tmean_c >= 20 && m.tmean_c < CRUCE_C3_C4_C).length;
   if (frontera > 0) {
-    cautelas.push(`${frontera} ${frontera === 1 ? 'mes queda' : 'meses quedan'} entre 20 y 22 °C, que es la franja donde las dos parametrizaciones publicadas de la temperatura de cruce no coinciden. Si tu pastura no se parece a lo que dice acá, mandá vos.`);
+    cautelas.push(frontera === 1
+      ? { clave: '{meses} mes queda entre 20 y 22 °C, que es la franja donde las dos parametrizaciones publicadas de la temperatura de cruce no coinciden. Si tu pastura no se parece a lo que dice acá, mandá vos.', datos: { meses: frontera } }
+      : { clave: '{meses} meses quedan entre 20 y 22 °C, que es la franja donde las dos parametrizaciones publicadas de la temperatura de cruce no coinciden. Si tu pastura no se parece a lo que dice acá, mandá vos.', datos: { meses: frontera } });
   }
   if (sugerencia === 'mixta' && crecimiento.length > 0) {
-    cautelas.push('El clima no decide: hay meses de las dos. Un predio así suele tener las dos pasturas y conviene manejarlas con calendarios distintos, no promediarlas.');
+    cautelas.push({ clave: 'El clima no decide: hay meses de las dos. Un predio así suele tener las dos pasturas y conviene manejarlas con calendarios distintos, no promediarlas.' });
   }
-  cautelas.push('El criterio predice qué gramíneas favorece el clima, no qué hay sembrado. Si la pastura es implantada, la especie la elegiste vos y manda sobre esto.');
+  cautelas.push({ clave: 'El criterio predice qué gramíneas favorece el clima, no qué hay sembrado. Si la pastura es implantada, la especie la elegiste vos y manda sobre esto.' });
 
   return { sugerencia, meses_crecimiento: crecimiento.length, meses_c4: c4.length, fraccion, cautelas };
 }
@@ -577,7 +588,7 @@ export interface Manejo {
   exigencia: Exigencia;
   /** Cuántas veces al año hay que mover el rodeo con este manejo. */
   movidas_anio: number;
-  avisos: string[];
+  avisos: Aviso[];
 }
 
 /**
@@ -612,15 +623,15 @@ export function menuDeManejos(args: {
     const movidas_anio = Math.round(365 / ocupacion_d);
     const exigencia: Exigencia = ocupacion_d <= 1 ? 'alta' : ocupacion_d <= 3 ? 'media' : 'baja';
 
-    const avisos: string[] = [];
+    const avisos: Aviso[] = [];
     if (ocupacion_d > TOPE_CONDUCTA_D) {
-      avisos.push(`Más de ${TOPE_CONDUCTA_D} días en la misma parcela: la planta todavía no corre riesgo, pero el rodeo arma querencia y la parcela queda pastoreada desparejo, con sendas que vuelve a usar en las vueltas siguientes.`);
+      avisos.push({ clave: 'Más de {dias} días en la misma parcela: la planta todavía no corre riesgo, pero el rodeo arma querencia y la parcela queda pastoreada desparejo, con sendas que vuelve a usar en las vueltas siguientes.', datos: { dias: TOPE_CONDUCTA_D } });
     }
     if (grilla.relacion > RELACION_MAX) {
-      avisos.push(`Con esta grilla las parcelas quedan ${grilla.relacion.toFixed(1)} veces más largas que anchas, y el tope publicado es 4: el frente se sobrepastorea y el fondo queda sin comer.`);
+      avisos.push({ clave: 'Con esta grilla las parcelas quedan {veces} veces más largas que anchas, y el tope publicado es 4: el frente se sobrepastorea y el fondo queda sin comer.', datos: { veces: Number(grilla.relacion.toFixed(1)) } });
     }
     if (ha_parcela < 0.1) {
-      avisos.push('Parcelas de menos de 1.000 m²: conviene menos parcelas con más días, o un rodeo más chico.');
+      avisos.push({ clave: 'Parcelas de menos de 1.000 m²: conviene menos parcelas con más días, o un rodeo más chico.' });
     }
 
     manejos.push({

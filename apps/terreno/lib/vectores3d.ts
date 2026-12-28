@@ -13,7 +13,9 @@
  * `capas` sólo se consulta para el predio y las curvas de nivel, que no tienen
  * array filtrado propio.
  */
+import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
 import type { CapasVisibles } from '@/components/MapLeaflet';
+import { nombreDeMojon } from './exportar';
 import type { Mojon } from './types';
 import type { Zona } from './zonificacion';
 import { CATEGORIAS_ZONA } from './zonificacion';
@@ -88,7 +90,8 @@ function circulo(lat: number, lng: number, radio_m: number, lados = 48): LL[] {
   });
 }
 
-export function construirVectores3D(d: DatosVectores): Vectores3D {
+/** `decir` es el traductor de la pantalla: los rótulos que pone la app se leen al pasar el mouse. */
+export function construirVectores3D(d: DatosVectores, decir: Traductor = interpolar): Vectores3D {
   const poligonos: Feat<GeoJSON.Polygon>[] = [];
   const lineas:    Feat<GeoJSON.LineString>[] = [];
   const puntos:    Feat<GeoJSON.Point>[] = [];
@@ -118,10 +121,10 @@ export function construirVectores3D(d: DatosVectores): Vectores3D {
 
   // ── Predio ──
   if (visible('terreno') && d.mojones.length >= 3) {
-    poly(d.mojones, { color: COLOR_PREDIO, opacidad: 0.18, nombre: 'Predio' });
+    poly(d.mojones, { color: COLOR_PREDIO, opacidad: 0.18, nombre: decir('Predio') });
     line([...d.mojones, d.mojones[0]!], { color: COLOR_PREDIO, grosor: 3 });
   }
-  for (const m of d.mojones) point(m, { color: COLOR_PREDIO, simbolo: String(m.numero), nombre: `Mojón ${m.numero}` });
+  for (const m of d.mojones) point(m, { color: COLOR_PREDIO, simbolo: String(m.numero), nombre: nombreDeMojon(m.numero, decir) });
 
   // ── Zonas ──
   for (const z of d.zonas ?? []) {

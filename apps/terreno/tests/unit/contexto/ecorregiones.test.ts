@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '@/lib/aviso';
 import {
   BIOMAS_RESOLVE, ECO_ID_A_FICHA, ECO_ID_SUDAMERICA, ECO_ID_RESTO_DEL_MUNDO,
   biomaGlobal, fichaDeEcorregion, enSudamerica,
@@ -651,7 +652,7 @@ describe('resolverBioma — tres niveles', () => {
     expect(r.fuente).toBe('bioma_global');
     expect(r.ficha?.id).toBe('resolve_bosque_templado_caducifolio_mixto');
     expect(r.ficha?.saberes).toEqual([]);
-    expect(r.aviso).toContain('ecorregión sin curar');
+    expect(textoDeAviso(r.aviso!)).toContain('ecorregión sin curar');
     expect(r.ecorregion?.eco_id).toBe(653);
   });
 
@@ -705,7 +706,7 @@ describe('resolverBioma — tres niveles', () => {
   it('sin ecorregión y fuera de Sudamérica no inventa ficha', () => {
     const r = resolverBioma(k('Cfa'), 38.3, -96.6, 400, null);
     expect(r.ficha).toBeNull();
-    expect(r.aviso).toContain('Sudamérica');
+    expect(textoDeAviso(r.aviso!)).toContain('Sudamérica');
   });
 
   it('el bug histórico está cerrado: Ohio ya no es Espinal', () => {

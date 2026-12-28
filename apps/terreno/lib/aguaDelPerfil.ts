@@ -744,31 +744,11 @@ export const EL_SEGUNDO_MODELO_NO_CONFIRMA = {
 } as const;
 
 export const ADVERTENCIAS_AGUA_DEL_PERFIL = {
-  una_humedad_para_dos_capas:
-    'Las capas de 30-60 y 60-90 cm reciben la misma humedad, porque las dos caen adentro de la '
-    + 'capa de 28-100 cm del reanálisis. El perfil total cierra; el reparto entre las dos no. En '
-    + 'la Figura 5 hay un caso con 71 % de agua útil arriba y 4 % abajo donde el reanálisis pone '
-    + '31 % en las dos.',
-  la_superficie_no_baja_a_seco:
-    'El suelo real seca la capa superficial por debajo del punto de marchitez, hasta el contenido '
-    + 'de suelo seco al aire; el reanálisis se recorta en el marchitez. Contra la Figura 5 eso '
-    + 'hace que la capa de 0-30 cm lea 0,074 de agua útil alta, el doble que las dos de abajo.',
-  textura_sin_identificar:
-    'No se pudo identificar la clase de textura del píxel, por una de tres razones: la serie es '
-    + 'más corta que diez años, el máximo nunca se acercó a la saturación de ninguna clase, o las '
-    + 'clases que la serie no alcanza a descartar difieren tanto entre sí que elegir una sería '
-    + 'una apuesta. Sin textura no hay cómo pasar de contenido volumétrico a agua útil, y el agua '
-    + 'inicial vuelve a ser una banda.',
-  textura_en_duda:
-    'La textura del píxel quedó identificada pero no sola: hay otra clase cuya saturación la '
-    + 'serie no alcanza a descartar, porque una serie puede quedarse unas milésimas corta de su '
-    + 'propio techo. Se tomó la de techo más ajustado. Las 159 mediciones con sonda de la Figura '
-    + '5 tampoco separan al único par que cae acá —`media` y `media-fina`—, y aguas abajo elegir '
-    + 'mal mueve los kilos de la cola seca un 2 %, contra el 33 % que mueve no elegir.',
-  sin_humedad_de_suelo:
-    'La serie no trae humedad de suelo, así que el agua con la que arranca la temporada no está '
-    + 'medida: o se declara, o sale la banda entre el perfil seco y el lleno, o la simula la '
-    + 'cadena corriendo el invierno, que lee unos 40 mm húmeda de más.',
+  una_humedad_para_dos_capas: 'Las capas de 30-60 y 60-90 cm reciben la misma humedad, porque las dos caen adentro de la capa de 28-100 cm del reanálisis. El perfil total cierra; el reparto entre las dos no. En la Figura 5 hay un caso con 71 % de agua útil arriba y 4 % abajo donde el reanálisis pone 31 % en las dos.',
+  la_superficie_no_baja_a_seco: 'El suelo real seca la capa superficial por debajo del punto de marchitez, hasta el contenido de suelo seco al aire; el reanálisis se recorta en el marchitez. Contra la Figura 5 eso hace que la capa de 0-30 cm lea 0,074 de agua útil alta, el doble que las dos de abajo.',
+  textura_sin_identificar: 'No se pudo identificar la clase de textura del píxel, por una de tres razones: la serie es más corta que diez años, el máximo nunca se acercó a la saturación de ninguna clase, o las clases que la serie no alcanza a descartar difieren tanto entre sí que elegir una sería una apuesta. Sin textura no hay cómo pasar de contenido volumétrico a agua útil, y el agua inicial vuelve a ser una banda.',
+  textura_en_duda: 'La textura del píxel quedó identificada pero no sola: hay otra clase cuya saturación la serie no alcanza a descartar, porque una serie puede quedarse unas milésimas corta de su propio techo. Se tomó la de techo más ajustado. Las 159 mediciones con sonda de la Figura 5 tampoco separan al único par que cae acá —`media` y `media-fina`—, y aguas abajo elegir mal mueve los kilos de la cola seca un 2 %, contra el 33 % que mueve no elegir.',
+  sin_humedad_de_suelo: 'La serie no trae humedad de suelo, así que el agua con la que arranca la temporada no está medida: o se declara, o sale la banda entre el perfil seco y el lleno, o la simula la cadena corriendo el invierno, que lee unos 40 mm húmeda de más.',
 } as const;
 
 /**
@@ -784,14 +764,7 @@ export const ADVERTENCIAS_AGUA_DEL_PERFIL = {
  * sigue saliendo **bajo**.
  */
 export const AVISO_AGUA_INICIAL = {
-  aviso:
-    'El agua con la que arranca la temporada sale de la humedad de suelo de ERA5-Land, no de una '
-    + 'medición del predio. Contra las 158 mediciones con sonda de neutrones que publica la '
-    + 'Figura 5 del trabajo, el reanálisis lee 0,046 de agua útil alto —unos 7 mm sobre 150— y en '
-    + 'el día del rebrote erra 9,65 mm sin signo. Un segundo modelo de suelo (MERRA-2) coincide '
-    + 'sólo a medias: de los seis arranques más secos de 44 años no comparten ninguno, así que el '
-    + 'arranque de una temporada puntual puede estar errado aunque la distribución de la serie no '
-    + 'lo esté.',
+  aviso: 'El agua con la que arranca la temporada sale de la humedad de suelo de ERA5-Land, no de una medición del predio. Contra las 158 mediciones con sonda de neutrones que publica la Figura 5 del trabajo, el reanálisis lee 0,046 de agua útil alto —unos 7 mm sobre 150— y en el día del rebrote erra 9,65 mm sin signo. Un segundo modelo de suelo (MERRA-2) coincide sólo a medias: de los seis arranques más secos de 44 años no comparten ninguno, así que el arranque de una temporada puntual puede estar errado aunque la distribución de la serie no lo esté.',
   /** El índice `T/Tp` sigue leyendo alto, bastante menos que con el invierno simulado. */
   sesgo_del_indice: 'alto' as Direccion,
   /** Y por lo tanto el `Yp` que se despeja dividiendo por el índice sale bajo. */

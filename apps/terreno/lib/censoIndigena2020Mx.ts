@@ -2775,9 +2775,7 @@ export const CENSO_MX_PAIS = {
  */
 export const AUTOADSCRIPCION_MX = {
   aproximado: '23,2 millones',
-  porQueNoEstaPorMunicipio:
-    'sale del cuestionario ampliado, que es una muestra, y el INEGI la publica redondeada: ' +
-    'repartir un número redondeado por municipio sería inventarlo',
+  porQueNoEstaPorMunicipio: 'sale del cuestionario ampliado, que es una muestra, y el INEGI la publica redondeada: repartir un número redondeado por municipio sería inventarlo',
 } as const;
 
 /**

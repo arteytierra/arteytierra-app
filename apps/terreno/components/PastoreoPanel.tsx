@@ -19,7 +19,7 @@ import {
 import {
   diagnosticoPastura, calendarioRotacion, menuDeManejos, etapasIntensificacion,
   fusibleSequia, descansoObjetivo, pastura,
-  ALTURAS_PASTOREO, remanente_cm, AGUA_INTENSIVA_M, TOPE_CONDUCTA_D, RELACION_MAX,
+  ALTURAS_PASTOREO, ROTULO_PASTURA, remanente_cm, AGUA_INTENSIVA_M, TOPE_CONDUCTA_D, RELACION_MAX,
   FUENTE_A3529, FUENTE_GERRISH, FUENTE_ILLINOIS, FUENTE_HOLECHEK_99, FUENTE_COLLATZ, FUENTE_FOX,
   type TipoPastura, type Manejo, type TemporadaManejo,
 } from '@/lib/manejos';
@@ -34,7 +34,7 @@ import type { DatosSuelo } from '@/lib/suelos';
 import type { Mojon } from '@/lib/types';
 import { ElectrificadorBloque } from './ElectrificadorBloque';
 import { CorteDeForrajeBloque } from './CorteDeForrajeBloque';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface AreaSubdividible { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }
 
@@ -79,6 +79,7 @@ export function PastoreoPanel({
 }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   /**
    * La sugerencia de forraje, que acá siempre fue editable y nunca un dato.
    *
@@ -207,12 +208,12 @@ export function PastoreoPanel({
         <div className="flex items-center justify-between gap-2">
           <p className="text-[10px] font-semibold text-ink-700">{t('Qué pastura tenés')}</p>
           <div className="flex rounded-md overflow-hidden border border-bone-200">
-            {([['templada', 'templada'], ['tropical', 'tropical'], ['leguminosa', 'leguminosa']] as const).map(([v, rotulo]) => (
+            {(['templada', 'tropical', 'leguminosa'] as const).map(v => (
               <button key={v} onClick={() => { autoLlenar.current = false; setTipo(v); }}
                 className={`px-1.5 py-0.5 text-[9px] font-medium transition-colors ${
                   tipo === v ? 'bg-moss-700 text-bone-50' : 'bg-white text-ink-700/60 hover:bg-bone-50'
                 }`}>
-                {rotulo}
+                {t(ROTULO_PASTURA[v])}
               </button>
             ))}
           </div>
@@ -223,7 +224,7 @@ export function PastoreoPanel({
         </p>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
           {t('Vos tenés: {ejemplos}. Descanso de {fresco} días con tiempo fresco y {caluroso} con calor.', {
-            ejemplos: pastura(tipo).ejemplos,
+            ejemplos: t(pastura(tipo).ejemplos),
             fresco:   rangoDeDias(pastura(tipo).fresco_d),
             caluroso: rangoDeDias(pastura(tipo).caluroso_d),
           })}
@@ -232,14 +233,14 @@ export function PastoreoPanel({
           <div className="border-t border-bone-100 pt-1.5 space-y-0.5">
             <p className="text-[9px] text-moss-700 leading-relaxed">
               {tr('Por el clima de este punto, acequia sugiere *{pastura}*: de los {meses} meses con lluvia suficiente para crecer, {calurosos} llegan a los 22 °C a los que las gramíneas tropicales le ganan a las templadas.', {
-                pastura:   diag.sugerencia,
+                pastura:   t(ROTULO_PASTURA[diag.sugerencia]),
                 meses:     diag.meses_crecimiento,
                 calurosos: diag.meses_c4,
               }, texto => <b>{texto}</b>)}
             </p>
             {diag.cautelas.map((c, i) => (
               <p key={i} className="text-[9px] text-clay-700/80 leading-relaxed flex gap-1">
-                <span className="shrink-0">·</span><span>{c}</span>
+                <span className="shrink-0">·</span><span>{oracion(c)}</span>
               </p>
             ))}
           </div>
@@ -281,7 +282,7 @@ export function PastoreoPanel({
       {banda && (
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
           {t('El uso admisible del {pct} % sale de la banda «{banda}» de este predio. La regla de cosechar la mitad vale, dice su propia fuente, sólo para pastizal húmedo y de anuales.', {
-            pct: eficSugerida, banda: banda.nombre.toLowerCase(),
+            pct: eficSugerida, banda: t(banda.nombre).toLowerCase(),
           })}
         </p>
       )}
@@ -364,7 +365,7 @@ export function PastoreoPanel({
                         alambre: formatearNumero(e.alambre_m),
                       }, texto => <b>{texto}</b>)}
                     </p>
-                    <p className="text-[9px] text-ink-700/55 leading-relaxed">{e.nota}</p>
+                    <p className="text-[9px] text-ink-700/55 leading-relaxed">{t(e.nota)}</p>
                   </div>
                 </div>
               ))}
@@ -415,7 +416,7 @@ export function PastoreoPanel({
             <div className="space-y-0.5">
               {alturas.map(a => (
                 <div key={a.grupo} className="flex items-baseline justify-between gap-2 text-[9px]">
-                  <span className="text-ink-700/70 min-w-0 truncate">{a.grupo}</span>
+                  <span className="text-ink-700/70 min-w-0 truncate">{t(a.grupo)}</span>
                   <span className="font-mono shrink-0 text-ink-900">
                     {a.entrar_cm[0]}–{a.entrar_cm[1]} → {a.salir_cm[0]}
                     {a.salir_cm[1] !== a.salir_cm[0] ? `–${a.salir_cm[1]}` : ''} cm
@@ -521,7 +522,7 @@ export function PastoreoPanel({
           <div className={`rounded-xl border p-3 space-y-1.5 ${res.balance_pct < 100 ? 'bg-clay-100 border-clay-200' : 'bg-moss-50 border-moss-200'}`}>
             {res.advertencias.map((a, i) => (
               <p key={i} className={`text-[11px] flex gap-1.5 ${res.balance_pct < 100 ? 'text-clay-700' : 'text-moss-700'}`}>
-                <span className="shrink-0 mt-0.5">→</span>{a}
+                <span className="shrink-0 mt-0.5">→</span>{oracion(a)}
               </p>
             ))}
           </div>
@@ -566,6 +567,7 @@ export function PastoreoPanel({
 
 function FilaManejo({ m, elegido, onElegir }: { m: Manejo; elegido: boolean; onElegir: () => void }) {
   const t = useTextos();
+  const oracion = useOracion();
   const EXIGENCIA: Record<Manejo['exigencia'], string> = {
     alta: t('todos los días'), media: t('cada pocos días'), baja: t('una vez por semana'),
   };
@@ -591,7 +593,7 @@ function FilaManejo({ m, elegido, onElegir }: { m: Manejo; elegido: boolean; onE
           : t('{n} puntos de agua · mover {cuando}', { n: m.bebederos, cuando: EXIGENCIA[m.exigencia] })}
       </p>
       {m.avisos.map((a, i) => (
-        <p key={i} className="text-[9px] text-clay-700/80 leading-relaxed mt-0.5">· {a}</p>
+        <p key={i} className="text-[9px] text-clay-700/80 leading-relaxed mt-0.5">· {oracion(a)}</p>
       ))}
     </button>
   );

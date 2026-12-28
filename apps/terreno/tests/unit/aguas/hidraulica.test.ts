@@ -4,6 +4,7 @@
  * y el análisis de línea piezométrica.
  */
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '@/lib/aviso';
 import {
   perdidaHazenWilliams,
   velocidad,
@@ -112,6 +113,6 @@ describe('analizarLinea (integración)', () => {
       cargaOrigen_m: 2, Q_m3s: 0.005, C: 150, D_interior_m: 0.05, perdidasLocal_pct: 10,
     })!;
     expect(r.presion_final_mca).toBeLessThan(0);
-    expect(r.advertencias.some(a => a.toLowerCase().includes('negativa'))).toBe(true);
+    expect(r.advertencias.some(a => textoDeAviso(a).toLowerCase().includes('negativa'))).toBe(true);
   });
 });

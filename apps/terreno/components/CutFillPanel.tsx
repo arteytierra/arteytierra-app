@@ -974,7 +974,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
 
           {/* Resultados */}
           <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-            <Stat label={t('Volumen agua')} valor={volumen(res.volumen_m3, unidadVol)} />
+            <Stat label={t('Volumen agua')} valor={volumen(res.volumen_m3, unidadVol, t)} />
             <Stat label={t('Área inundada')} valor={`${(res.area_inundada_m2 / 10000).toFixed(2)} ha`} />
             <Stat label={t('Prof. máxima')} valor={`${res.prof_max_m} m`} />
             <Stat label={t('Prof. media')} valor={`${res.prof_media_m} m`} />
@@ -1232,7 +1232,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                     <Stat label={t('Baja el fondo')} valor={`${(balance.profundizacionMedia_m * 100).toFixed(0)} cm`} />
                   </div>
                   <p className={`text-[9px] leading-relaxed ${balance.viable ? 'text-ink-700/55' : 'text-clay-700 font-medium'}`}>
-                    {balance.nota}
+                    {oracion(balance.nota)}
                   </p>
                   <p className="text-[9px] text-ink-700/45 leading-relaxed">
                     {tr('Agua sobre el terreno natural {natural} m³ + {extra} m³ que gana la excavación del préstamo = *{total} m³*.', {
@@ -1405,6 +1405,7 @@ function RepresaSimSection({
 }) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   /**
    * Cómo llega el rodeo al bebedero. Arranca en «todo junto», que es el criterio
    * conservador: pide el doble de espacios de bebida y por lo tanto el doble de
@@ -1571,7 +1572,7 @@ function RepresaSimSection({
             <span className="text-[10px] text-ink-700/60">{t('Hacienda que bebe de acá')}</span>
             <RodeoEditor rodeo={rodeo} onRodeo={onRodeo} conRiego />
             <p className="text-[9px] text-ink-700/50 leading-relaxed">
-              {procedencia(rodeo)} {t('Es el mismo rodeo que usa Producción: lo que cambies acá se ve allá, y al revés.')}
+              {oracion(procedencia(rodeo))} {t('Es el mismo rodeo que usa Producción: lo que cambies acá se ve allá, y al revés.')}
             </p>
           </div>
 
@@ -1613,7 +1614,7 @@ function RepresaSimSection({
                   return (
                     <g key={i}>
                       <rect x={x} y={y} width={bw} height={h} fill={col} rx={1} />
-                      <text x={x + bw / 2} y={80} textAnchor="middle" fontSize={5.5} fill="#9a958c">{MESES_NOMBRE[i]!.slice(0, 1)}</text>
+                      <text x={x + bw / 2} y={80} textAnchor="middle" fontSize={5.5} fill="#9a958c">{t(MESES_NOMBRE[i]!).slice(0, 1)}</text>
                     </g>
                   );
                 })}
@@ -1893,7 +1894,7 @@ function AguaDelRodeo({
           </div>
         </div>
         <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-          <Stat label={t('Beben a la vez')} valor={`${espaciosBebida(cabezas, llegada)} de ${cabezas}`} />
+          <Stat label={t('Beben a la vez')} valor={t('{beben} de {cabezas}', { beben: espaciosBebida(cabezas, llegada), cabezas })} />
           <Stat label={t('Caudal de pico')} valor={`${formatearNumero(caudal)} L/h`} />
         </div>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
@@ -1911,19 +1912,19 @@ function AguaDelRodeo({
           {detalle.sinFuente.length > 0 && (
             <p className="text-[9px] text-clay-700/80 leading-relaxed flex gap-1">
               <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
-              <span>{tr('*{categorias}*: el consumo es el valor declarado, sin fuente publicada, y no se mueve con la temperatura.', { categorias: detalle.sinFuente.join(', ') })}</span>
+              <span>{tr('*{categorias}*: el consumo es el valor declarado, sin fuente publicada, y no se mueve con la temperatura.', { categorias: detalle.sinFuente.map(c => t(c)).join(', ') })}</span>
             </p>
           )}
           {otrasSinCurva.length > 0 && (
             <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
               <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
-              <span>{tr('*{categorias}*: la fuente publica un rango y no una curva, así que se toma el extremo alto y queda igual todo el año.', { categorias: otrasSinCurva.join(', ') })}</span>
+              <span>{tr('*{categorias}*: la fuente publica un rango y no una curva, así que se toma el extremo alto y queda igual todo el año.', { categorias: otrasSinCurva.map(c => t(c)).join(', ') })}</span>
             </p>
           )}
           {detalle.aMano.length > 0 && (
             <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
               <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
-              <span>{tr('*{categorias}*: los litros los escribiste vos, así que mandan sobre la tabla.', { categorias: detalle.aMano.join(', ') })}</span>
+              <span>{tr('*{categorias}*: los litros los escribiste vos, así que mandan sobre la tabla.', { categorias: detalle.aMano.map(c => t(c)).join(', ') })}</span>
             </p>
           )}
           {detalle.extrapolado && (

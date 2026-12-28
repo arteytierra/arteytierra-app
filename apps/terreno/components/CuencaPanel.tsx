@@ -436,7 +436,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                         mm: resultado.precip_mm, pct: Math.round(resultado.coef_evento * 100),
                       })} />
                     <Stat label={t('Volumen que escurre')} value={volumenM3(resultado.volumen_m3)}
-                      sub={t('{litros} · todo el evento de 24 h', { litros: volumenEnLitros(resultado.volumen_m3) })} />
+                      sub={t('{litros} · todo el evento de 24 h', { litros: volumenEnLitros(resultado.volumen_m3, t) })} />
                     <Stat label={t('Tiempo de concentración')} value={duracionMin(resultado.tc_min)}
                       sub={resultado.tc_factor === 1
                         ? t('del punto más lejano hasta la salida')

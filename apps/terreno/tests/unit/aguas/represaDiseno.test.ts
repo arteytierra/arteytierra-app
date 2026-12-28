@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso, textoDeParrafo, type Aviso } from '@/lib/aviso';
 import { clasificarAridez } from '@/lib/clima';
 import {
   PIE_M, PULGADA_M, YARDA3_M3,
@@ -14,6 +15,10 @@ import {
   KC_ESPEJO_SOMERO, KC_ESPEJO_PROFUNDO_CALENTANDO, KC_ESPEJO_PROFUNDO_ENFRIANDO,
   factorEvaporacionEspejo, compararCotas,
 } from '@/lib/represaDiseno';
+
+/** Lo que se lee: una nota sola, o las oraciones de un párrafo pegadas. */
+const dicho = (x: Aviso | readonly Aviso[]): string =>
+  'clave' in x ? textoDeAviso(x) : textoDeParrafo(x);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Casos resueltos de AH-590. La función es ciega a las unidades, así que los
@@ -113,8 +118,8 @@ describe('zanjaAnclaje — el caso resuelto de la zanja', () => {
   it('un fondo más angosto que los 8 pies se corrige y se avisa', () => {
     const z = zanjaAnclaje({ prof_m: 1, largo_m: 10, anchoFondo_m: 1.2 });
     expect(z.anchoFondo_m).toBeCloseTo(ZANJA_ANCHO_FONDO_MIN_M, 2);
-    expect(z.advertencias.join(' ')).toMatch(/8 pies/);
-    expect(z.advertencias.join(' ')).toMatch(/topadora/);
+    expect(dicho(z.advertencias)).toMatch(/8 pies/);
+    expect(dicho(z.advertencias)).toMatch(/topadora/);
   });
 
   it('taludes más parados que 1,5:1 también se corrigen', () => {
@@ -134,7 +139,7 @@ describe('zanjaAnclaje — el caso resuelto de la zanja', () => {
     const z = zanjaAnclaje({ prof_m: 0, largo_m: 50 });
     expect(z.volumen_m3).toBe(0);
     expect(z.capas).toBe(0);
-    expect(z.nota).toMatch(/escarificar/);
+    expect(dicho(z.nota)).toMatch(/escarificar/);
   });
 });
 
@@ -152,9 +157,9 @@ describe('asentamiento — el 10 % que faltaba en el cómputo', () => {
   });
 
   it('el aviso nombra los 20 pies por debajo de los cuales el manual asume que no es rolled fill', () => {
-    expect(asentamientoPct(4).nota).toMatch(/20 pies/);
+    expect(dicho(asentamientoPct(4).nota)).toMatch(/20 pies/);
     // Un muro alto ya no recibe ese comentario: ahí conviene compactar.
-    expect(asentamientoPct(9).nota).not.toMatch(/20 pies/);
+    expect(dicho(asentamientoPct(9).nota)).not.toMatch(/20 pies/);
   });
 });
 
@@ -204,14 +209,14 @@ describe('coronaMinima — AH-590 contra el criterio que acequia tenía', () => 
     const c = coronaMinima(2, true);
     expect(c.minimo_m).toBeCloseTo(CORONA_TRANSITABLE_MIN_M, 4);
     expect(CORONA_TRANSITABLE_MIN_M).toBeCloseTo(4.877, 3);
-    expect(c.nota).toMatch(/banquinas/);
+    expect(dicho(c.nota)).toMatch(/banquinas/);
   });
 
   it('más de 34 pies queda fuera de tabla y lo dice', () => {
     const c = coronaMinima(12);   // 39 pies
     expect(c.fueraDeTabla).toBe(true);
     expect(c.fila).toBeNull();
-    expect(c.nota).toMatch(/ingeniero/);
+    expect(dicho(c.nota)).toMatch(/ingeniero/);
     // Igual devuelve el último valor tabulado como piso, no null ni cero.
     expect(c.minimo_m).toBeCloseTo(14 * PIE_M, 4);
   });
@@ -219,7 +224,7 @@ describe('coronaMinima — AH-590 contra el criterio que acequia tenía', () => 
   it('el hueco de la tabla entre 10 y 11 pies se resuelve conservador y se declara', () => {
     const c = coronaMinima(10.5 * PIE_M);
     expect(c.minimo_m).toBeCloseTo(8 * PIE_M, 4);   // la fila de arriba
-    expect(c.nota).toMatch(/no dice nada/);
+    expect(dicho(c.nota)).toMatch(/no dice nada/);
   });
 });
 
@@ -257,8 +262,8 @@ describe('taludesMinimos — el cuadro 16 tiene dos filas, y eso importa', () =>
       expect(t.fila).toBeNull();
       expect(t.interno).toBeGreaterThanOrEqual(TALUD_INTERNO_MIN_AH590);
     }
-    expect(taludesMinimos('arenoso_superficial').nota).toMatch(/impermeable/);
-    expect(taludesMinimos('arcilloso_elastico').nota).toMatch(/agrieta/);
+    expect(dicho(taludesMinimos('arenoso_superficial').nota)).toMatch(/impermeable/);
+    expect(dicho(taludesMinimos('arcilloso_elastico').nota)).toMatch(/agrieta/);
   });
 
   it('sin clase de suelo devuelve la fila más tendida', () => {
@@ -299,12 +304,12 @@ describe('revanchaMinima — la fija el largo del vaso, no la altura del muro', 
   it('pasada la media milla la tabla no responde y lo dice', () => {
     const r = revanchaMinima(1000);
     expect(r.fueraDeTabla).toBe(true);
-    expect(r.nota).toMatch(/ingeniero/);
+    expect(dicho(r.nota)).toMatch(/ingeniero/);
     expect(r.minimo_m).toBeCloseTo(2.0 * PIE_M, 4);
   });
 
   it('la nota explica que lo que la revancha frena es la ola', () => {
-    expect(revanchaMinima(150).nota).toMatch(/ola/);
+    expect(dicho(revanchaMinima(150).nota)).toMatch(/ola/);
   });
 
   it('sin largo de vaso cae a la primera fila y no a cero', () => {
@@ -373,8 +378,8 @@ describe('cotaCoronamiento — las tres cosas que se apilan sobre el vertedero',
 
   it('sin carga de vertedero avisa, y el aviso nombra la pestaña donde está el número', () => {
     const c = cotaCoronamiento({ cotaVertedero_m: 100, cargaVertedero_m: 0, largoVaso_m: 200 });
-    expect(c.advertencias.join(' ')).toMatch(/Cuenca/);
-    expect(c.advertencias.join(' ')).toMatch(/crecida de diseño/);
+    expect(dicho(c.advertencias)).toMatch(/Cuenca/);
+    expect(dicho(c.advertencias)).toMatch(/crecida de diseño/);
   });
 
   it('una revancha puesta a mano por debajo del mínimo publicado se avisa pero se respeta', () => {
@@ -383,7 +388,7 @@ describe('cotaCoronamiento — las tres cosas que se apilan sobre el vertedero',
     });
     expect(c.revancha_m).toBeCloseTo(0.2, 3);            // se respeta: el usuario manda
     expect(c.revanchaMinima_m).toBeCloseTo(2 * PIE_M, 3);
-    expect(c.advertencias.join(' ')).toMatch(/menor que el mínimo/);
+    expect(dicho(c.advertencias)).toMatch(/menor que el mínimo/);
   });
 
   it('sin revancha explícita toma el mínimo que corresponde al largo del vaso', () => {
@@ -398,7 +403,7 @@ describe('cotaCoronamiento — las tres cosas que se apilan sobre el vertedero',
     expect(c.altoDisenado_m).toBeNull();
     expect(c.sobrealto_m).toBe(0);
     expect(c.cotaConstruida_m).toBeCloseTo(c.cotaAsentada_m, 6);
-    expect(c.advertencias.join(' ')).toMatch(/asentamiento/);
+    expect(dicho(c.advertencias)).toMatch(/asentamiento/);
   });
 });
 
@@ -444,13 +449,13 @@ describe('profundidadUtilMinima — figura 12 de AH-590', () => {
     expect(p.banda).toBe('Humid');
     expect(p.minimo_m).toBeCloseTo(7 * PIE_M, 2);
     // acequia no separa «Humid» de «Wet», así que usa la más profunda y lo dice.
-    expect(p.nota).toMatch(/no separa|separa «Humid»/);
+    expect(dicho(p.nota)).toMatch(/no separa|separa «Humid»/);
   });
 
   it('el hiperárido queda fuera de la figura y se declara', () => {
     const p = profundidadUtilMinima('Hiperárido');
     expect(p.banda).toBe('Arid');
-    expect(p.advertencias.join(' ')).toMatch(/no cubre esta banda/);
+    expect(dicho(p.advertencias)).toMatch(/no cubre esta banda/);
   });
 
   it('todas las clases que produce clasificarAridez tienen banda', () => {
@@ -462,22 +467,22 @@ describe('profundidadUtilMinima — figura 12 de AH-590', () => {
     expect(new Set(clases).size).toBe(6);
     for (const c of clases) {
       const p = profundidadUtilMinima(c);
-      expect(p.advertencias.join(' ')).not.toMatch(/Falta la clase de aridez/);
+      expect(dicho(p.advertencias)).not.toMatch(/Falta la clase de aridez/);
     }
   });
 
   it('sin clase de clima usa la banda intermedia y avisa', () => {
     const p = profundidadUtilMinima(null);
     expect(p.banda).toBe('Dry subhumid');
-    expect(p.advertencias.join(' ')).toMatch(/Falta la clase de aridez/);
+    expect(dicho(p.advertencias)).toMatch(/Falta la clase de aridez/);
   });
 
   it('con infiltración mayor a 3 pulgadas por mes la figura deja de valer', () => {
     expect(INFILTRACION_NORMAL_MAX_MM_MES).toBeCloseTo(76.2, 1);
     const p = profundidadUtilMinima('Semiárido', 120);
-    expect(p.advertencias.join(' ')).toMatch(/3 pulgadas por mes/);
+    expect(dicho(p.advertencias)).toMatch(/3 pulgadas por mes/);
     // Y no inventa un número nuevo: dice que el camino es bajar la infiltración.
-    expect(p.advertencias.join(' ')).toMatch(/bajar la infiltración/);
+    expect(dicho(p.advertencias)).toMatch(/bajar la infiltración/);
   });
 
   it('con infiltración normal no avisa nada', () => {
@@ -502,7 +507,7 @@ describe('factorEvaporacionEspejo — el 1,05 tenía razón y no tenía condici�
     // subhumid climates OR tropics».
     const f = factorEvaporacionEspejo({ profMedia_m: 9, lat: -5, claseAridez: 'Semiárido' });
     expect(f.regimen).toBe('somero');
-    expect(f.nota).toMatch(/trópico/);
+    expect(dicho(f.nota)).toMatch(/trópico/);
   });
 
   it('y en clima subhúmedo o más húmedo también', () => {
@@ -538,7 +543,7 @@ describe('factorEvaporacionEspejo — el 1,05 tenía razón y no tenía condici�
     const temp = [26, 25, 22, 18, 14, 11, 11, 13, 16, 20, 23, 25];
     const f = factorEvaporacionEspejo({ profMedia_m: 8, lat: -31, claseAridez: 'Semiárido', temp_mensual_c: temp });
     expect(f.advertencias).toHaveLength(0);
-    expect(f.nota).toMatch(/serie de temperatura/);
+    expect(dicho(f.nota)).toMatch(/serie de temperatura/);
     // Seis meses de cada lado, como corresponde a un ciclo anual.
     const calentando = f.factor_mensual.filter(v => v === KC_ESPEJO_PROFUNDO_CALENTANDO).length;
     expect(calentando).toBeGreaterThanOrEqual(5);
@@ -547,20 +552,20 @@ describe('factorEvaporacionEspejo — el 1,05 tenía razón y no tenía condici�
 
   it('sin temperatura usa el hemisferio y lo avisa', () => {
     const f = factorEvaporacionEspejo({ profMedia_m: 8, lat: -31, claseAridez: 'Semiárido' });
-    expect(f.advertencias.join(' ')).toMatch(/hemisferio/);
+    expect(dicho(f.advertencias)).toMatch(/hemisferio/);
   });
 
   it('entre 2 y 5 m la fuente no dice nada: se usa la fila somera y se declara el hueco', () => {
     const f = factorEvaporacionEspejo({ profMedia_m: 3.5, lat: -31, claseAridez: 'Semiárido' });
     expect(f.regimen).toBe('intermedio');
     expect(f.factor_mensual.every(v => v === KC_ESPEJO_SOMERO)).toBe(true);
-    expect(f.advertencias.join(' ')).toMatch(/No se interpola/);
+    expect(dicho(f.advertencias)).toMatch(/No se interpola/);
   });
 
   it('sin latitud ni temperatura no se afirma el régimen profundo', () => {
     const f = factorEvaporacionEspejo({ profMedia_m: 8 });
     expect(f.factor_mensual.every(v => v === KC_ESPEJO_SOMERO)).toBe(true);
-    expect(f.advertencias.join(' ')).toMatch(/qué mitad del año/);
+    expect(dicho(f.advertencias)).toMatch(/qué mitad del año/);
   });
 
   it('el promedio anual del régimen profundo es 0,95 y no es lo que se usa', () => {
@@ -637,7 +642,7 @@ describe('compararCotas — el vaso concentrado pierde menos', () => {
     });
     expect(c.mejorEvaporacion?.etiqueta).toBe('muro alto');
     expect(c.mejorMovimiento?.etiqueta).toBe('muro bajo');
-    expect(c.nota).toMatch(/agua o la plata/);
+    expect(dicho(c.nota)).toMatch(/agua o la plata/);
   });
 
   it('sin ETP lo dice en vez de devolver cero evaporación en silencio', () => {
@@ -645,6 +650,6 @@ describe('compararCotas — el vaso concentrado pierde menos', () => {
       candidatos: [{ etiqueta: 'A', nivel_m: 100, volumen_m3: 1000, area_espejo_m2: 500 }],
       etp_mensual_mm: Array(12).fill(0), lat: -31,
     });
-    expect(c.nota).toMatch(/Sin ETP/);
+    expect(dicho(c.nota)).toMatch(/Sin ETP/);
   });
 });

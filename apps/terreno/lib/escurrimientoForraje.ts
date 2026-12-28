@@ -382,15 +382,7 @@ export const ADVERTENCIAS_ESCURRIMIENTO = {
  * escurrimiento, y el componente las compara antes de multiplicar.
  */
 export const AVISO_ESCURRIMIENTO = {
-  aviso:
-    'El escurrimiento sale de la curva número con la retención ligada al agua del perfil, que es '
-    + 'lo que hace ERHYM-II, el modelo del mismo autor del balance. El manual de la NRCS dice que '
-    + 'usar la curva número en simulación continua no es el uso previsto del método, y la única '
-    + 'evaluación independiente que existe midió que sobreestima el escurrimiento entre dos y '
-    + 'tres veces en pastizal semiárido —ocho a doce con el CN de tabla sin calibrar—. Así que el '
-    + 'escurrimiento es una cota superior: el índice T/Tp sale BAJO y el Yp que se despeja '
-    + 'dividiendo por él sale ALTO. Además el CN no tiene término de pendiente: las tablas suponen '
-    + '5 %, y en un predio más empinado el escurrimiento real es mayor.',
+  aviso: 'El escurrimiento sale de la curva número con la retención ligada al agua del perfil, que es lo que hace ERHYM-II, el modelo del mismo autor del balance. El manual de la NRCS dice que usar la curva número en simulación continua no es el uso previsto del método, y la única evaluación independiente que existe midió que sobreestima el escurrimiento entre dos y tres veces en pastizal semiárido —ocho a doce con el CN de tabla sin calibrar—. Así que el escurrimiento es una cota superior: el índice T/Tp sale BAJO y el Yp que se despeja dividiendo por él sale ALTO. Además el CN no tiene término de pendiente: las tablas suponen 5 %, y en un predio más empinado el escurrimiento real es mayor.',
   /** El índice sale bajo, porque el escurrimiento es una cota superior. */
   sesgo_del_indice: 'bajo' as Direccion,
   /** Y por lo tanto el `Yp` que se despeja dividiendo por el índice sale alto. */

@@ -8,6 +8,7 @@
  * se verifica contra su propia parcela unitaria.
  */
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '@/lib/aviso';
 import * as turf from '@turf/turf';
 import {
   CATEGORIAS_MOLLISON, FACTOR_FUERA_DE_SENDERO, FRECUENCIA_ZONA,
@@ -230,7 +231,7 @@ describe('la zona de Mollison es una frecuencia, no un radio', () => {
     expect(FRECUENCIA_ZONA[1]!.nota).toContain('La fuente no da el número');
     expect(FRECUENCIA_ZONA[3]!.nota).toContain('se lee acá');
     const c = costoDeCaminata(1, [{ largo_m: 200, desnivel_m: 0 }])!;
-    expect(c.advertencias.some(a => a.includes('sin carga'))).toBe(true);
+    expect(c.advertencias.some(a => textoDeAviso(a).includes('sin carga'))).toBe(true);
   });
 
   it('fuera de sendero el costo sube un 67 %, que es el inverso del 3/5', () => {
@@ -240,7 +241,7 @@ describe('la zona de Mollison es una frecuencia, no un radio', () => {
     // Los kilómetros son los mismos: lo que cambia son las horas.
     expect(sinSenda.km_anio).toEqual(conSenda.km_anio);
     expect(sinSenda.horas_anio[0] / conSenda.horas_anio[0]).toBeCloseTo(1 / 0.6, 2);
-    expect(sinSenda.advertencias.some(a => a.includes('3/5'))).toBe(true);
+    expect(sinSenda.advertencias.some(a => textoDeAviso(a).includes('3/5'))).toBe(true);
   });
 });
 
@@ -268,8 +269,8 @@ describe('la geometría del dibujo: suma, unión y recorte', () => {
     const bal = balanceDeZonificacion([a, b], mojones);
     expect(bal.suma_ha).toBeGreaterThan(bal.union_ha);
     expect(bal.doble_conteo_ha).toBeGreaterThan(0);
-    expect(bal.advertencias.some(x => x.includes('contadas dos veces'))).toBe(true);
-    expect(bal.advertencias.some(x => x.includes('porcentajes'))).toBe(true);
+    expect(bal.advertencias.some(x => textoDeAviso(x).includes('contadas dos veces'))).toBe(true);
+    expect(bal.advertencias.some(x => textoDeAviso(x).includes('porcentajes'))).toBe(true);
   });
 
   it('sin solapes las tres cifras coinciden, y entonces el resumen de siempre estaba bien', () => {
@@ -280,7 +281,7 @@ describe('la geometría del dibujo: suma, unión y recorte', () => {
     expect(bal.suma_ha).toBeCloseTo(bal.union_ha, 1);
     expect(bal.doble_conteo_ha).toBe(0);
     expect(bal.solapes).toHaveLength(0);
-    expect(bal.advertencias.some(x => x.includes('contadas dos veces'))).toBe(false);
+    expect(bal.advertencias.some(x => textoDeAviso(x).includes('contadas dos veces'))).toBe(false);
   });
 
   it('UNA ZONA DIBUJADA AFUERA DEL PREDIO ENTRABA AL RESUMEN COMO SI ESTUVIERA ADENTRO', () => {
@@ -296,13 +297,13 @@ describe('la geometría del dibujo: suma, unión y recorte', () => {
 
     const bal = balanceDeZonificacion([cruza], mojones);
     expect(bal.afuera_ha).toBeGreaterThan(0);
-    expect(bal.advertencias.some(x => x.includes('afuera del perímetro'))).toBe(true);
+    expect(bal.advertencias.some(x => textoDeAviso(x).includes('afuera del perímetro'))).toBe(true);
   });
 
   it('sin predio lo dice en vez de suponer que todo está adentro', () => {
     const bal = balanceDeZonificacion([zonaCuadrada('a', 'huerta', -34, -58, 0.002)], []);
     expect(bal.predio_ha).toBe(0);
-    expect(bal.advertencias.some(x => x.includes('Sin el perímetro del predio'))).toBe(true);
+    expect(bal.advertencias.some(x => textoDeAviso(x).includes('Sin el perímetro del predio'))).toBe(true);
   });
 
   it('un polígono de menos de tres vértices no es un polígono y no rompe el balance', () => {
@@ -426,7 +427,7 @@ describe('la verificación de una zona', () => {
     const z = zonaCuadrada('z', 'cultivo', g.latMin + dLat * 0.3, g.lngMin + dLng * 0.3, dLat * 0.2, dLng * 0.2);
     const v = verificarZona(z, ctx, predio, {})!;
     expect(v.erosion).toBeNull();
-    expect(v.advertencias.some(a => a.includes('no se rellena'))).toBe(true);
+    expect(v.advertencias.some(a => textoDeAviso(a).includes('no se rellena'))).toBe(true);
   });
 
   it('una pérdida arriba de la tolerancia es un requisito y no una exclusión', () => {
@@ -439,7 +440,7 @@ describe('la verificación de una zona', () => {
     const v = verificarZona(z, ctxEmp, null, { usle })!;
     expect(v.erosion!.veces_tolerancia).toBeGreaterThan(1);
     expect(v.erosion!.t_ha_anio).toBeGreaterThan(TOLERANCIA_T_HA);
-    expect(v.requisitos.some(r => r.titulo.includes('Pérdida de suelo'))).toBe(true);
+    expect(v.requisitos.some(r => textoDeAviso(r.titulo).includes('Pérdida de suelo'))).toBe(true);
     expect(v.exclusiones.some(e => e.regla === 'cauce')).toBe(false);
   });
 
@@ -448,14 +449,14 @@ describe('la verificación de una zona', () => {
     const v = verificarZona(z, ctx, predio, { usle })!;
     expect(v.erosion).toBeNull();
     expect(v.requisitos).toHaveLength(0);
-    expect(v.advertencias.some(a => a.includes('no le pone ninguna'))).toBe(true);
+    expect(v.advertencias.some(a => textoDeAviso(a).includes('no le pone ninguna'))).toBe(true);
   });
 
   it('una zona de Mollison sin centro definido pide el centro en vez de suponerlo', () => {
     const z = zonaCuadrada('z', 'zona_1', g.latMin + dLat * 0.6, g.lngMin + dLng * 0.6, dLat * 0.15, dLng * 0.15);
     const v = verificarZona(z, ctx, predio, { usle })!;
     expect(v.caminata).toBeNull();
-    expect(v.advertencias.some(a => a.includes('zona 0'))).toBe(true);
+    expect(v.advertencias.some(a => textoDeAviso(a).includes('zona 0'))).toBe(true);
   });
 
   it('y con el centro definido calcula el presupuesto de caminata de esa zona', () => {
@@ -474,7 +475,7 @@ describe('la verificación de una zona', () => {
     const z = zonaCuadrada('z', 'cultivo', g.latMax - dLat * 0.05, g.lngMin + dLng * 0.4, dLat * 0.2, dLng * 0.2);
     const v = verificarZona(z, ctx, predio, { usle })!;
     expect(v.recorte!.frac_afuera).toBeGreaterThan(0.1);
-    expect(v.advertencias.some(a => a.includes('afuera del perímetro'))).toBe(true);
+    expect(v.advertencias.some(a => textoDeAviso(a).includes('afuera del perímetro'))).toBe(true);
   });
 });
 
@@ -504,7 +505,7 @@ describe('el relevamiento completo', () => {
     const z = zonaCuadrada('a', 'cultivo', g.latMin + dLat * 0.2, g.lngMin + dLng * 0.2, dLat * 0.3, dLng * 0.3);
     const r = revisarZonificacion([z], mojones, null, {});
     expect(r.zonas).toHaveLength(0);
-    expect(r.advertencias.some(a => a.includes('Sin la grilla densa'))).toBe(true);
+    expect(r.advertencias.some(a => textoDeAviso(a).includes('Sin la grilla densa'))).toBe(true);
     // Pero el balance de superficies sí se puede calcular sin relieve.
     expect(r.balance.union_ha).toBeGreaterThan(0);
   });
@@ -512,14 +513,14 @@ describe('el relevamiento completo', () => {
   it('con zonas de Mollison y sin zona 0 recuerda que el anillo no es la zona', () => {
     const z = zonaCuadrada('a', 'zona_2', g.latMin + dLat * 0.5, g.lngMin + dLng * 0.5, dLat * 0.2, dLng * 0.2);
     const r = revisarZonificacion([z], mojones, ctx, {});
-    expect(r.advertencias.some(a => a.includes('concentric circles'))).toBe(true);
+    expect(r.advertencias.some(a => textoDeAviso(a).includes('concentric circles'))).toBe(true);
   });
 
   it('y con una zona 0 dibujada ya no lo recuerda', () => {
     const z0 = zonaCuadrada('c', 'zona_0', g.latMin + dLat * 0.05, g.lngMin + dLng * 0.05, dLat * 0.08, dLng * 0.08);
     const z2 = zonaCuadrada('a', 'zona_2', g.latMin + dLat * 0.5, g.lngMin + dLng * 0.5, dLat * 0.2, dLng * 0.2);
     const r = revisarZonificacion([z0, z2], mojones, ctx, {});
-    expect(r.advertencias.some(a => a.includes('concentric circles'))).toBe(false);
+    expect(r.advertencias.some(a => textoDeAviso(a).includes('concentric circles'))).toBe(false);
   });
 
   it('sin zonas dibujadas no hay nada que revisar y no se rompe', () => {

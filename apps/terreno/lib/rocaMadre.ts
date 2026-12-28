@@ -77,133 +77,53 @@ export interface ConsecuenciaRoca {
 export const CONSECUENCIA: Record<FamiliaRoca, ConsecuenciaRoca> = {
   acida_cristalina: {
     titulo: 'Roca ácida: sílice y pocas bases',
-    hereda:
-      'Granitos, riolitas, gneises y cuarcitas son en buena medida cuarzo y feldespatos ' +
-      'pobres en calcio. Cuando se deshacen, el cuarzo no se deshace: queda como arena. ' +
-      'El suelo que sale de acá tiende a ser arenoso o franco-arenoso, ácido desde el ' +
-      'arranque, pobre en calcio y magnesio, y con poca capacidad de retener nutrientes.',
-    cuidado:
-      'Si el clima además lava, se juntan las dos cosas y el suelo se acidifica rápido: ' +
-      'el encalado acá no es una corrección de una vez, es un mantenimiento. Y como la ' +
-      'capacidad de intercambio es baja, el fertilizante soluble se va con el agua: la ' +
-      'materia orgánica es la que tiene que sostener la fertilidad.',
+    hereda: 'Granitos, riolitas, gneises y cuarcitas son en buena medida cuarzo y feldespatos pobres en calcio. Cuando se deshacen, el cuarzo no se deshace: queda como arena. El suelo que sale de acá tiende a ser arenoso o franco-arenoso, ácido desde el arranque, pobre en calcio y magnesio, y con poca capacidad de retener nutrientes.',
+    cuidado: 'Si el clima además lava, se juntan las dos cosas y el suelo se acidifica rápido: el encalado acá no es una corrección de una vez, es un mantenimiento. Y como la capacidad de intercambio es baja, el fertilizante soluble se va con el agua: la materia orgánica es la que tiene que sostener la fertilidad.',
   },
   basica: {
     titulo: 'Roca básica: la que da los suelos buenos',
-    hereda:
-      'Basaltos, gabros, andesitas y anfibolitas son ricos en calcio, magnesio y hierro y ' +
-      'casi no tienen cuarzo. Al deshacerse no dejan arena: dejan arcillas, y arcillas de ' +
-      'las que retienen nutrientes. Son los suelos rojos profundos y fértiles —la terra ' +
-      'roxa del basalto del Paraná, los suelos del Deccan, los de las mesetas etíopes—, y ' +
-      'aguantan un clima lavador mucho mejor que una roca ácida porque tienen bases de ' +
-      'sobra para reponer.',
-    cuidado:
-      'Mucha arcilla también significa drenaje lento y riesgo de compactación: no se ' +
-      'labra en húmedo. Y si el clima es muy lavador y la superficie muy vieja, hasta un ' +
-      'basalto termina en caolinita y óxidos: mucha arcilla con poca capacidad de ' +
-      'retención. Ahí manda el análisis, no la roca.',
+    hereda: 'Basaltos, gabros, andesitas y anfibolitas son ricos en calcio, magnesio y hierro y casi no tienen cuarzo. Al deshacerse no dejan arena: dejan arcillas, y arcillas de las que retienen nutrientes. Son los suelos rojos profundos y fértiles —la terra roxa del basalto del Paraná, los suelos del Deccan, los de las mesetas etíopes—, y aguantan un clima lavador mucho mejor que una roca ácida porque tienen bases de sobra para reponer.',
+    cuidado: 'Mucha arcilla también significa drenaje lento y riesgo de compactación: no se labra en húmedo. Y si el clima es muy lavador y la superficie muy vieja, hasta un basalto termina en caolinita y óxidos: mucha arcilla con poca capacidad de retención. Ahí manda el análisis, no la roca.',
   },
   ultramafica: {
     titulo: 'Roca ultramáfica: el suelo que hay que mirar dos veces',
-    hereda:
-      'Peridotitas, dunitas y serpentinitas tienen muchísimo magnesio y hierro y casi nada ' +
-      'de calcio, potasio y fósforo. El suelo que sale es delgado, con una relación ' +
-      'calcio/magnesio invertida respecto de lo que necesita una planta, y suele tener ' +
-      'níquel, cromo y cobalto en concentraciones altas de origen natural.',
-    cuidado:
-      'Es la única familia que puede limitar qué se planta por química y no por manejo. ' +
-      'Los suelos serpentínicos sostienen floras endémicas propias justamente porque la ' +
-      'mayoría de las especies no prospera ahí. Si el predio está sobre esto, conviene un ' +
-      'análisis con calcio, magnesio y metales antes de decidir nada.',
+    hereda: 'Peridotitas, dunitas y serpentinitas tienen muchísimo magnesio y hierro y casi nada de calcio, potasio y fósforo. El suelo que sale es delgado, con una relación calcio/magnesio invertida respecto de lo que necesita una planta, y suele tener níquel, cromo y cobalto en concentraciones altas de origen natural.',
+    cuidado: 'Es la única familia que puede limitar qué se planta por química y no por manejo. Los suelos serpentínicos sostienen floras endémicas propias justamente porque la mayoría de las especies no prospera ahí. Si el predio está sobre esto, conviene un análisis con calcio, magnesio y metales antes de decidir nada.',
   },
   ceniza_volcanica: {
     titulo: 'Ceniza volcánica: el suelo raro, y el mejor',
-    hereda:
-      'Ceniza, tobas y depósitos volcaniclásticos. Al meteorizarse no dan arcillas comunes ' +
-      'sino minerales de orden corto —alofano e imogolita— que arman un suelo que no se ' +
-      'parece a ningún otro: muy liviano, oscurísimo, con muchísima materia orgánica y ' +
-      'una capacidad de retener agua que ningún análisis de textura anticipa. Son los ' +
-      'suelos del eje cafetero, de Costa Rica, de Java, de Nueva Zelanda y del Rift, y ' +
-      'están entre los más productivos del planeta.',
-    cuidado:
-      'Un solo dato cambia todo el manejo: **fijan fósforo**. El alofano lo retiene con ' +
-      'tanta fuerza que buena parte del fósforo que se aplica queda no disponible, y por eso ' +
-      'un análisis puede mostrar fósforo total alto y la planta pasar hambre igual. Se ' +
-      'trabaja con fósforo localizado, con micorrizas y con materia orgánica, no con dosis ' +
-      'más grandes al voleo. Y ojo con la erosión: son livianos, y descubiertos se van.',
+    hereda: 'Ceniza, tobas y depósitos volcaniclásticos. Al meteorizarse no dan arcillas comunes sino minerales de orden corto —alofano e imogolita— que arman un suelo que no se parece a ningún otro: muy liviano, oscurísimo, con muchísima materia orgánica y una capacidad de retener agua que ningún análisis de textura anticipa. Son los suelos del eje cafetero, de Costa Rica, de Java, de Nueva Zelanda y del Rift, y están entre los más productivos del planeta.',
+    cuidado: 'Un solo dato cambia todo el manejo: *fijan fósforo*. El alofano lo retiene con tanta fuerza que buena parte del fósforo que se aplica queda no disponible, y por eso un análisis puede mostrar fósforo total alto y la planta pasar hambre igual. Se trabaja con fósforo localizado, con micorrizas y con materia orgánica, no con dosis más grandes al voleo. Y ojo con la erosión: son livianos, y descubiertos se van.',
   },
   carbonatica: {
     titulo: 'Roca carbonática: calcio de sobra y agua que se escapa',
-    hereda:
-      'Calizas, dolomías y mármoles son carbonato de calcio y magnesio. El suelo que dejan ' +
-      'es alcalino, rico en calcio, y llamativamente **delgado**: la roca se disuelve casi ' +
-      'entera en el agua de lluvia y deja muy poco residuo sólido, así que hace falta ' +
-      'muchísima roca para hacer poco suelo. Suelen ser suelos pardos o rojos, arcillosos, ' +
-      'de poca profundidad y apoyados directamente sobre la roca.',
-    cuidado:
-      'Dos cosas. El pH alto bloquea hierro, zinc y manganeso, y eso se ve como clorosis ' +
-      'aunque el análisis diga que están. Y el agua: el carbonato se disuelve formando ' +
-      'conductos, así que el agua superficial se va para abajo y desaparece. Una represa ' +
-      'sobre calizas puede no llenarse nunca, y conviene verificar antes de excavar.',
+    hereda: 'Calizas, dolomías y mármoles son carbonato de calcio y magnesio. El suelo que dejan es alcalino, rico en calcio, y llamativamente *delgado*: la roca se disuelve casi entera en el agua de lluvia y deja muy poco residuo sólido, así que hace falta muchísima roca para hacer poco suelo. Suelen ser suelos pardos o rojos, arcillosos, de poca profundidad y apoyados directamente sobre la roca.',
+    cuidado: 'Dos cosas. El pH alto bloquea hierro, zinc y manganeso, y eso se ve como clorosis aunque el análisis diga que están. Y el agua: el carbonato se disuelve formando conductos, así que el agua superficial se va para abajo y desaparece. Una represa sobre calizas puede no llenarse nunca, y conviene verificar antes de excavar.',
   },
   evaporitica: {
     titulo: 'Evaporitas: sal en el material de origen',
-    hereda:
-      'Yeso, anhidrita y halita son sales precipitadas. Un suelo formado sobre esto, o ' +
-      'regado con agua que las atravesó, arrastra el problema de la salinidad y a veces el ' +
-      'de la sodicidad, que es peor porque destruye la estructura del suelo.',
-    cuidado:
-      'Antes que cualquier diseño de riego, medir conductividad eléctrica y sodio ' +
-      'intercambiable, en el suelo y en el agua. En clima seco el riego concentra sales en ' +
-      'superficie en pocos años, y si el material ya las traía el margen es mucho más corto.',
+    hereda: 'Yeso, anhidrita y halita son sales precipitadas. Un suelo formado sobre esto, o regado con agua que las atravesó, arrastra el problema de la salinidad y a veces el de la sodicidad, que es peor porque destruye la estructura del suelo.',
+    cuidado: 'Antes que cualquier diseño de riego, medir conductividad eléctrica y sodio intercambiable, en el suelo y en el agua. En clima seco el riego concentra sales en superficie en pocos años, y si el material ya las traía el margen es mucho más corto.',
   },
   siliciclastica: {
     titulo: 'Roca sedimentaria detrítica: hereda lo que hereda',
-    hereda:
-      'Areniscas, lutitas, limolitas y conglomerados están hechos de pedazos de otras ' +
-      'rocas. Eso significa que el suelo no depende tanto de la roca como de qué estaba ' +
-      'hecha la roca: una arenisca cuarzosa da un suelo arenoso y ácido, casi como un ' +
-      'granito; una lutita da un suelo arcilloso y bastante más rico. Como regla gruesa, ' +
-      'cuanto más fino el grano de la roca, más arcilloso y fértil el suelo.',
-    cuidado:
-      'Es la familia menos predecible y la que más gana con una calicata. También es la que ' +
-      'más suele alternar: bancos de arenisca y de lutita intercalados dan suelos muy ' +
-      'distintos a pocos metros de distancia, y cambios de drenaje bruscos dentro del ' +
-      'mismo predio.',
+    hereda: 'Areniscas, lutitas, limolitas y conglomerados están hechos de pedazos de otras rocas. Eso significa que el suelo no depende tanto de la roca como de qué estaba hecha la roca: una arenisca cuarzosa da un suelo arenoso y ácido, casi como un granito; una lutita da un suelo arcilloso y bastante más rico. Como regla gruesa, cuanto más fino el grano de la roca, más arcilloso y fértil el suelo.',
+    cuidado: 'Es la familia menos predecible y la que más gana con una calicata. También es la que más suele alternar: bancos de arenisca y de lutita intercalados dan suelos muy distintos a pocos metros de distancia, y cambios de drenaje bruscos dentro del mismo predio.',
   },
   sedimento_suelto: {
     titulo: 'Sedimento suelto: acá sí es el material del suelo',
-    hereda:
-      'Arenas, gravas, limos y arcillas sin consolidar. Es la respuesta más útil que puede ' +
-      'dar un mapa geológico para un suelo, porque **no hay intermediario**: esto no es la ' +
-      'roca debajo del material parental, esto es el material parental. Lo que diga acá ' +
-      'sobre textura se traslada bastante directo al suelo.',
-    cuidado:
-      'Que el mapa nombre el sedimento no dice cómo llegó, y eso cambia el predio: un ' +
-      'aluvión de río deja capas de texturas alternadas y napa cerca; un depósito de ' +
-      'ladera deja material grueso y pendiente; el loess deja limo parejo y profundo, y ' +
-      'también una erodibilidad muy alta apenas se lo descubre.',
+    hereda: 'Arenas, gravas, limos y arcillas sin consolidar. Es la respuesta más útil que puede dar un mapa geológico para un suelo, porque *no hay intermediario*: esto no es la roca debajo del material parental, esto es el material parental. Lo que diga acá sobre textura se traslada bastante directo al suelo.',
+    cuidado: 'Que el mapa nombre el sedimento no dice cómo llegó, y eso cambia el predio: un aluvión de río deja capas de texturas alternadas y napa cerca; un depósito de ladera deja material grueso y pendiente; el loess deja limo parejo y profundo, y también una erodibilidad muy alta apenas se lo descubre.',
   },
   organica: {
     titulo: 'Material orgánico: carbón o turba',
-    hereda:
-      'Carbón, lignito o turba en el material de origen. Son suelos y sustratos con mucho ' +
-      'carbono, típicamente ácidos, y con un comportamiento hidrológico propio.',
-    cuidado:
-      'Si hay turba, manda la regla de la turba sobre todo lo demás: drenarla libera el ' +
-      'carbono acumulado durante milenios y el terreno se hunde de forma irreversible. ' +
-      'El panel de suelo lo detecta aparte, y si lo dice, eso es lo que hay que leer.',
+    hereda: 'Carbón, lignito o turba en el material de origen. Son suelos y sustratos con mucho carbono, típicamente ácidos, y con un comportamiento hidrológico propio.',
+    cuidado: 'Si hay turba, manda la regla de la turba sobre todo lo demás: drenarla libera el carbono acumulado durante milenios y el terreno se hunde de forma irreversible. El panel de suelo lo detecta aparte, y si lo dice, eso es lo que hay que leer.',
   },
   mixta: {
     titulo: 'La unidad del mapa junta varias litologías',
-    hereda:
-      'El mapa nombra rocas de familias distintas para esta misma unidad, así que no hay ' +
-      'una herencia única que anunciar: depende de cuál aflore bajo el predio. Abajo están ' +
-      'todas las litologías que declara la unidad.',
-    cuidado:
-      'Es una señal de que la unidad es gruesa para el tamaño de un campo. Si el suelo ' +
-      'medido no se parece a lo que predice el clima, la respuesta probablemente esté acá ' +
-      'adentro, pero hace falta un mapa de más detalle o una calicata para saber cuál.',
+    hereda: 'El mapa nombra rocas de familias distintas para esta misma unidad, así que no hay una herencia única que anunciar: depende de cuál aflore bajo el predio. Abajo están todas las litologías que declara la unidad.',
+    cuidado: 'Es una señal de que la unidad es gruesa para el tamaño de un campo. Si el suelo medido no se parece a lo que predice el clima, la respuesta probablemente esté acá adentro, pero hace falta un mapa de más detalle o una calicata para saber cuál.',
   },
 };
 

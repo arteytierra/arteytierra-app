@@ -499,11 +499,11 @@ export default async function GuidePage() {
             {FUENTES_DEM.map(f => (
               <div key={f} className="px-6 py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  {/* El nombre de la fuente y su línea de atribución no pasan
-                      por el traductor: son nombres de producto y la
-                      atribución que cada licencia exige, y por el §4.2 del
-                      plan de idiomas eso se reproduce como se publicó. */}
-                  <h3 className="text-ink-950 text-base font-semibold">{ETIQUETA_RELIEVE[f]}</h3>
+                  {/* La línea de atribución de abajo no pasa por el traductor:
+                      es la que cada licencia exige, y por el §4.2 del plan de
+                      idiomas se reproduce como se publicó. El nombre corto sí:
+                      varios llevan un país adentro. */}
+                  <h3 className="text-ink-950 text-base font-semibold">{t(ETIQUETA_RELIEVE[f])}</h3>
                   <span className="text-water-500 text-xs font-semibold">
                     {f === 'usuario'
                       ? t('el paso del archivo que subas')

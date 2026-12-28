@@ -19,6 +19,7 @@ import {
   bandaDeClase, forrajePorCobertura, CLASES_WC, type ItemCobertura,
 } from '@/lib/cobertura';
 import type { MesDato } from '@/lib/clima';
+import { textoDeAviso } from '@/lib/aviso';
 
 function doceMeses(precip_mm: number, etp_mm: number): MesDato[] {
   return Array.from({ length: 12 }, (_, i) => ({
@@ -252,10 +253,10 @@ describe('el origen del forraje', () => {
     expect(r.forraje.fuente).toBeNull();
     expect(r.forraje.min_kg_ha).toBeNull();
     expect(r.forraje.max_kg_ha).toBeNull();
-    expect(r.forraje.nota).toMatch(/no tiene\s+fuente/);
+    expect(textoDeAviso(r.forraje.nota)).toMatch(/no tiene\s+fuente/);
     // Y las dos mediciones que la contradicen van en el texto, con dirección.
-    expect(r.forraje.nota).toMatch(/altiplano/);
-    expect(r.forraje.nota).toMatch(/Dakota/);
+    expect(textoDeAviso(r.forraje.nota)).toMatch(/altiplano/);
+    expect(textoDeAviso(r.forraje.nota)).toMatch(/Dakota/);
   });
 
   it('la escalera suelta devuelve lo mismo que adentro de la receptividad', () => {
@@ -269,7 +270,7 @@ describe('el origen del forraje', () => {
     const banda = forrajePorCobertura(predioDe(30))!;
     const f = forrajeDeCobertura(banda)!;
     expect(f.origen).toBe('cobertura_medida');
-    expect(f.fuente).toMatch(/sitios? medidos?/);
+    expect(textoDeAviso(f.fuente!)).toMatch(/sitios? medidos?/);
     expect(f.pct_con_fuente).toBe(100);
     // La banda viaja entera y el valor de cálculo es su PISO.
     expect(f.min_kg_ha).toBe(banda.kg_ms_ha_anio_min);

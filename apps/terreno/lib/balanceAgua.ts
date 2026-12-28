@@ -77,7 +77,7 @@
  */
 
 import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
-import { avisoGuardado, textoDeAviso } from './aviso';
+import { avisoGuardado, textoDeAviso, type Aviso } from './aviso';
 import type { CaptacionSnapshot, ResultadoCaptacion, TipoConsumo } from './captacion';
 import type { RedAguaResumen } from './hidraulica';
 import type { RiegoResumen } from './riego';
@@ -86,7 +86,9 @@ import { demandaMensualPorTemperatura_m3, litrosDe, type Rodeo } from './rodeo';
 import { nuevaFuenteDefault, type FuenteAgua } from './reservaPredio';
 
 const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31] as const;
-const MESES_ABR = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] as const;
+const MESES_ABR = [
+  'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic',
+] as const;
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 1 · LAS DEMANDAS
@@ -115,7 +117,8 @@ export interface AporteDemanda {
   id:     string;
   rubro:  RubroAgua;
   origen: OrigenDemanda;
-  rotulo: string;
+  /** El de Captación es el nombre que le pusieron; los otros los arma el motor. */
+  rotulo: string | Aviso;
   /** Promedio del año, en litros por día. */
   l_dia:  number;
   /** El peor día del año, en litros por día. Nunca menor que `l_dia`. */
@@ -125,10 +128,10 @@ export interface AporteDemanda {
   /** Doce valores en m³/mes, cuando el origen los tiene. */
   mensual_m3: number[] | null;
   /**
-   * `null` significa que suma. Un texto significa que no suma, y es la razón:
+   * `null` significa que suma. Un aviso significa que no suma, y es la razón:
    * otro origen ya describe esta misma agua con mejor dato.
    */
-  descartado: string | null;
+  descartado: Aviso | null;
 }
 
 export interface DemandaUnificada {
@@ -142,7 +145,7 @@ export interface DemandaUnificada {
   anual_m3:     number;
   /** Cuántos aportes quedaron afuera por estar contados dos veces. */
   descartados:  number;
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 /** A qué rubro pertenece cada fila de consumo de Captación. */
@@ -188,7 +191,7 @@ export interface EntradaDemandas {
  */
 export function reunirDemandas(e: EntradaDemandas): DemandaUnificada {
   const aportes: AporteDemanda[] = [];
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
 
   // ── Captación: la lista cargada a mano ──
   const res: ResultadoCaptacion | null | undefined = e.captacion?.resultado;
@@ -228,7 +231,9 @@ export function reunirDemandas(e: EntradaDemandas): DemandaUnificada {
         id:     'rodeo',
         rubro:  'ganaderia',
         origen: 'rodeo',
-        rotulo: `Hacienda · ${cabezas} ${cabezas === 1 ? 'cabeza' : 'cabezas'}`,
+        rotulo: cabezas === 1
+          ? { clave: 'Hacienda · {cabezas} cabeza', datos: { cabezas } }
+          : { clave: 'Hacienda · {cabezas} cabezas', datos: { cabezas } },
         l_dia,
         pico_l_dia: Math.max(l_dia, pico.l_dia),
         mes_pico:   pico.mes,
@@ -237,9 +242,7 @@ export function reunirDemandas(e: EntradaDemandas): DemandaUnificada {
       });
       if (!tmean) {
         advertencias.push(
-          'El agua de la hacienda está saliendo del litraje declarado de cada categoría y no de ' +
-          'la tabla por temperatura, porque este proyecto todavía no tiene clima. Entre 4 y 32 °C ' +
-          'el consumo de un bovino se multiplica por 2,4: sin clima, el número de verano queda corto.',
+          { clave: 'El agua de la hacienda está saliendo del litraje declarado de cada categoría y no de la tabla por temperatura, porque este proyecto todavía no tiene clima. Entre 4 y 32 °C el consumo de un bovino se multiplica por 2,4: sin clima, el número de verano queda corto.' },
         );
       }
     }
@@ -256,7 +259,7 @@ export function reunirDemandas(e: EntradaDemandas): DemandaUnificada {
       id:     'riego',
       rubro:  'riego',
       origen: 'riego',
-      rotulo: `Riego · ${riego.cultivo}, ${formatearHasta(riego.area_ha, 2)} ha`,
+      rotulo: { clave: 'Riego · {cultivo}, {ha} ha', datos: { ha: formatearHasta(riego.area_ha, 2) }, rotulos: { cultivo: riego.cultivo } },
       l_dia,
       pico_l_dia,
       mes_pico:   null,
@@ -269,14 +272,11 @@ export function reunirDemandas(e: EntradaDemandas): DemandaUnificada {
   for (const a of aportes) {
     const manda = MANDA_EN[a.rubro];
     if (a.origen === manda) continue;
-    const dueno = aportes.find(x => x.rubro === a.rubro && x.origen === manda && x.l_dia > 0);
-    if (!dueno) continue;
+    if (!aportes.some(x => x.rubro === a.rubro && x.origen === manda && x.l_dia > 0)) continue;
     a.descartado =
       a.rubro === 'ganaderia'
-        ? `Ya está contada en «${dueno.rotulo}», que sale del rodeo cargado en Producción: lotes ` +
-          'por categoría y agua por temperatura, en vez de un litraje fijo por cabeza.'
-        : `Ya está contada en «${dueno.rotulo}», que sale de la ETc del cultivo mes a mes en vez ` +
-          'de un promedio anual.';
+        ? { clave: 'Ya está contada en la hacienda, que sale del rodeo cargado en Producción: lotes por categoría y agua por temperatura, en vez de un litraje fijo por cabeza.' }
+        : { clave: 'Ya está contada en el riego, que sale de la ETc del cultivo mes a mes en vez de un promedio anual.' };
   }
 
   const suman = aportes.filter(a => a.descartado === null);
@@ -298,20 +298,15 @@ export function reunirDemandas(e: EntradaDemandas): DemandaUnificada {
   const descartados = aportes.length - suman.length;
   if (descartados > 0) {
     advertencias.push(
-      `${descartados === 1 ? 'Un consumo cargado' : `${descartados} consumos cargados`} en Captación ` +
-      `${descartados === 1 ? 'describe' : 'describen'} agua que otra pestaña ya calcula mejor, así ` +
-      `que ${descartados === 1 ? 'no suma' : 'no suman'} dos veces. ` +
-      'Abajo está cuál y por qué.',
+      descartados === 1
+        ? { clave: 'Un consumo cargado en Captación describe agua que otra pestaña ya calcula mejor, así que no suma dos veces. Abajo está cuál y por qué.' }
+        : { clave: '{descartados} consumos cargados en Captación describen agua que otra pestaña ya calcula mejor, así que no suman dos veces. Abajo está cuál y por qué.', datos: { descartados } },
     );
   }
 
   if (pico_l_dia > total_l_dia * 1.05 && total_l_dia > 0) {
     advertencias.push(
-      `El día de más demanda pide ${formatearNumero(Math.round(pico_l_dia))} L contra los ` +
-      `${formatearNumero(Math.round(total_l_dia))} L del promedio del año. La racha seca se ` +
-      'simula con el pico, porque una racha seca no cae en un mes cualquiera: cae en la seca, que ' +
-      'es cuando el riego está al máximo y la hacienda toma más. Los picos se suman como si cayeran ' +
-      'juntos, que en verano es casi cierto y es el lado correcto para dimensionar una reserva.',
+      { clave: 'El día de más demanda pide {pico} L contra los {medio} L del promedio del año. La racha seca se simula con el pico, porque una racha seca no cae en un mes cualquiera: cae en la seca, que es cuando el riego está al máximo y la hacienda toma más. Los picos se suman como si cayeran juntos, que en verano es casi cierto y es el lado correcto para dimensionar una reserva.', datos: { pico: formatearNumero(Math.round(pico_l_dia)), medio: formatearNumero(Math.round(total_l_dia)) } },
     );
   }
 
@@ -345,7 +340,7 @@ export interface ContrasteRed {
   estrangula:      boolean;
   /** Horas por día que el caño tendría que correr para cubrir la demanda. */
   horas_necesarias: number;
-  lectura:         string;
+  lectura:         Aviso;
 }
 
 /**
@@ -392,11 +387,8 @@ export function contrastarRed(
     estrangula,
     horas_necesarias: Math.round(horas * 10) / 10,
     lectura: estrangula
-      ? `La traza está dimensionada para ${Math.round(caudal * 10) / 10} L/min. Abierta las 24 h ` +
-        `mueve ${formatearNumero(Math.round(techo))} L y el día pico pide ` +
-        `${formatearNumero(Math.round(demanda_l_dia))}: el cuello no es el agua, es el caño.`
-      : `Con ${Math.round(caudal * 10) / 10} L/min, el caño cubre el día pico en ` +
-        `${formatearNumero(Math.round(horas * 10) / 10)} h de bombeo.`,
+      ? { clave: 'La traza está dimensionada para {caudal} L/min. Abierta las 24 h mueve {techo} L y el día pico pide {pide}: el cuello no es el agua, es el caño.', datos: { caudal: Math.round(caudal * 10) / 10, techo: formatearNumero(Math.round(techo)), pide: formatearNumero(Math.round(demanda_l_dia)) } }
+      : { clave: 'Con {caudal} L/min, el caño cubre el día pico en {horas} h de bombeo.', datos: { caudal: Math.round(caudal * 10) / 10, horas: formatearNumero(Math.round(horas * 10) / 10) } },
   };
 }
 
@@ -408,14 +400,14 @@ export interface FuenteSugerida {
   /** Ya listo para entrar al inventario del panel. */
   fuente: FuenteAgua;
   /** De dónde salió, para decirlo en pantalla. */
-  de:     string;
+  de:     Aviso;
 }
 
 export interface FuentesDelPredio {
   sugeridas:  FuenteSugerida[];
   /** Represas marcadas en el plano que todavía no tienen volumen calculado. */
   sin_dimensionar: number;
-  advertencias: string[];
+  advertencias: Aviso[];
 }
 
 export interface EntradaFuentes {
@@ -437,7 +429,7 @@ export interface EntradaFuentes {
  */
 export function reunirFuentes(e: EntradaFuentes): FuentesDelPredio {
   const sugeridas: FuenteSugerida[] = [];
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   const nombresCargados = new Set((e.yaCargadas ?? []).map(f => f.nombre.trim().toLowerCase()));
 
   for (const r of e.represas ?? []) {
@@ -452,17 +444,16 @@ export function reunirFuentes(e: EntradaFuentes): FuentesDelPredio {
         volumen_m3: Math.round(r.ficha.capacidad_m3),
         espejo_m2:  Math.round(r.ficha.area_espejo_m2),
       },
-      de: `Represas · ${formatearHasta(r.ficha.prof_max_m, 1)} m de profundidad máxima`,
+      de: { clave: 'Represas · {prof} m de profundidad máxima', datos: { prof: formatearHasta(r.ficha.prof_max_m, 1) } },
     });
   }
 
   const sin_dimensionar = (e.aguadas ?? []).filter(a => a.tipo === 'represa').length;
   if (sin_dimensionar > 0) {
     advertencias.push(
-      `Hay ${sin_dimensionar} ${sin_dimensionar === 1 ? 'represa marcada' : 'represas marcadas'} en el ` +
-      `plano sin dimensionar. Un marcador no tiene volumen ni espejo, así que no ${
-        sin_dimensionar === 1 ? 'entra' : 'entran'} acá: ${sin_dimensionar === 1 ? 'pasala' : 'pasalas'} ` +
-      'por Represas y el volumen aparece solo.',
+      sin_dimensionar === 1
+        ? { clave: 'Hay {cuantas} represa marcada en el plano sin dimensionar. Un marcador no tiene volumen ni espejo, así que no entra acá: pasala por Represas y el volumen aparece solo.', datos: { cuantas: sin_dimensionar } }
+        : { clave: 'Hay {cuantas} represas marcadas en el plano sin dimensionar. Un marcador no tiene volumen ni espejo, así que no entran acá: pasalas por Represas y el volumen aparece solo.', datos: { cuantas: sin_dimensionar } },
     );
   }
 

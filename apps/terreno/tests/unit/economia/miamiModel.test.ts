@@ -16,6 +16,7 @@ import {
   MIAMI, DOMINIO_MIAMI, SESGO_PASTIZAL,
   nppMiami, nppPorLluvia, nppPorTemperatura, contrastarForraje,
 } from '@/lib/miamiModel';
+import { textoDeAviso } from '@/lib/aviso';
 
 describe('las dos ecuaciones, como las imprime la fuente', () => {
   it('tiene los cuatro coeficientes publicados', () => {
@@ -75,7 +76,7 @@ describe('«below 5 °C are temperature-limited»: la frase de la GPPDI, reprodu
   it('cuando las dos ramas pasan juntas, no dice cuál limita', () => {
     const r = nppMiami(597, 5);
     expect(r?.limitante).toBe('empate');
-    expect(r?.advertencias.some(a => /no dice si limita/.test(a))).toBe(true);
+    expect(r?.advertencias.some(a => /no dice si limita/.test(textoDeAviso(a)))).toBe(true);
   });
 });
 
@@ -95,8 +96,8 @@ describe('«Walter\'s ratio»: la rama de lluvia es casi una recta hasta los 1.0
     const pend = (p: number) => nppPorLluvia(p) / p;
     expect(1 - pend(3000) / pend(200)).toBeGreaterThan(0.5);
     const r = nppMiami(3200, 24);
-    expect(r?.advertencias.some(a => /3\.000 mm/.test(a))).toBe(true);
-    expect(nppMiami(2900, 24)?.advertencias.some(a => /3\.000 mm/.test(a))).toBe(false);
+    expect(r?.advertencias.some(a => /3\.000 mm/.test(textoDeAviso(a)))).toBe(true);
+    expect(nppMiami(2900, 24)?.advertencias.some(a => /3\.000 mm/.test(textoDeAviso(a)))).toBe(false);
   });
 });
 
@@ -156,24 +157,24 @@ describe('el contraste es un test de una sola dirección', () => {
     expect(c?.limitante).toBe('temperatura');
     expect(c?.fraccion_de_la_npp).toBeCloseTo(3.09, 2);
     expect(c?.veredicto).toBe('imposible');
-    expect(c?.frase).toMatch(/Está mal por un margen/);
+    expect(textoDeAviso(c!.frase)).toMatch(/Está mal por un margen/);
   });
 
   it('en la zona del sesgo documentado dice «alto» y no «imposible»', () => {
     const c = contrastarForraje(7000, 900, -5);
     expect(c?.fraccion_de_la_npp).toBeCloseTo(1.81, 2);
     expect(c?.veredicto).toBe('alto');
-    expect(c?.frase).toMatch(/el modelo lee bajo/);
+    expect(textoDeAviso(c!.frase)).toMatch(/el modelo lee bajo/);
   });
 
   it('cuando la cifra entra, no la confirma: dice que no la descarta', () => {
     const c = contrastarForraje(7000, 1000, 20);
     expect(c?.veredicto).toBe('plausible');
-    expect(c?.frase).toMatch(/no la confirma/);
+    expect(textoDeAviso(c!.frase)).toMatch(/no la confirma/);
   });
 
   it('le pasa las advertencias del modelo y rechaza lo que no se puede contrastar', () => {
-    expect(contrastarForraje(3000, 500, 15)?.advertencias.some(a => /no forraje/.test(a))).toBe(true);
+    expect(contrastarForraje(3000, 500, 15)?.advertencias.some(a => /no forraje/.test(textoDeAviso(a)))).toBe(true);
     expect(contrastarForraje(-1, 500, 15)).toBeNull();
     expect(contrastarForraje(3000, 500, 99)).toBeNull();
   });

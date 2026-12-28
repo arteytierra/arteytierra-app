@@ -33,7 +33,7 @@ import { MESES_NOMBRE } from '@/lib/represa';
 import type { ResultadoEmbalse, ResultadoMuro } from '@/lib/cutfill';
 import type { DatosClima } from '@/lib/clima';
 import type { RepresaGuardada } from '@/lib/represasGuardadas';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { CampoNumero } from './CampoNumero';
 
 const n1 = (v: number) => formatearHasta(v, 1);
@@ -84,6 +84,7 @@ export function RepresaCriteriosBloque({
 }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   const cota = useMemo(() => cotaCoronamiento({
     cotaVertedero_m:  nivel,
     cargaVertedero_m: cargaVertedero,
@@ -177,9 +178,9 @@ export function RepresaCriteriosBloque({
               })}
           </p>
 
-          {cota.advertencias.map((a, i) => <Aviso key={i}>{t(a)}</Aviso>)}
+          {cota.advertencias.map((a, i) => <Aviso key={i}>{oracion(a)}</Aviso>)}
           {rMin.fueraDeTabla || (
-            <p className="text-[9px] text-ink-700/45 leading-relaxed">{t(rMin.nota)}</p>
+            <p className="text-[9px] text-ink-700/45 leading-relaxed">{oracion(rMin.nota)}</p>
           )}
         </div>
 
@@ -187,21 +188,21 @@ export function RepresaCriteriosBloque({
         <div className="space-y-1 border-t border-bone-100 pt-2">
           <p className="text-[10px] font-semibold text-ink-900">{t('Cuánta agua permanente pide este clima')}</p>
           <div className="grid grid-cols-2 gap-1.5">
-            <Fila rotulo={t('Pide')} detalle={t(profUtil.banda)} valor={`${n1(profUtil.minimo_m)} m`} fuerte />
+            <Fila rotulo={t('Pide')} detalle={t(profUtil.rotulo)} valor={`${n1(profUtil.minimo_m)} m`} fuerte />
             <Fila rotulo={t('Tiene')} detalle={t('profundidad máxima')} valor={`${n1(res.prof_max_m)} m`} fuerte />
           </div>
           <p className={`text-[9px] leading-relaxed ${alcanza ? 'text-moss-800' : 'text-clay-700'}`}>
             {alcanza
               ? t('El vaso llega a los {pide} m que la tabla pide para un clima {clima}. No es la profundidad media: es que haya un sector hondo que no se seque.', {
                 pide: n1(profUtil.minimo_m),
-                clima: t(profUtil.banda).toLowerCase(),
+                clima: t(profUtil.rotulo).toLowerCase(),
               })
               : t('El vaso se queda en {tiene} m y la tabla pide {pide} m de agua permanente para este clima. Un vaso más chato no es sólo menos agua: la lámina que queda se calienta, se evapora más rápido y se termina antes de la punta seca. Subir la cota o profundizar el sector del muro es lo que lo arregla.', {
                 tiene: n1(res.prof_max_m), pide: n1(profUtil.minimo_m),
               })}
           </p>
-          <p className="text-[9px] text-ink-700/45 leading-relaxed">{t(profUtil.nota)}</p>
-          {profUtil.advertencias.map((a, i) => <Aviso key={i}>{t(a)}</Aviso>)}
+          <p className="text-[9px] text-ink-700/45 leading-relaxed">{profUtil.nota.map(a => oracion(a)).join(' ')}</p>
+          {profUtil.advertencias.map((a, i) => <Aviso key={i}>{oracion(a)}</Aviso>)}
         </div>
 
         {/* ── 3 · Evaporación del espejo ── */}
@@ -217,7 +218,7 @@ export function RepresaCriteriosBloque({
               fuerte
             />
           </div>
-          <p className="text-[9px] text-ink-700/55 leading-relaxed">{t(espejo.nota)}</p>
+          <p className="text-[9px] text-ink-700/55 leading-relaxed">{espejo.nota.map(a => oracion(a)).join(' ')}</p>
 
           {espejo.regimen === 'profundo_templado' && (
             <div className="flex flex-wrap gap-x-2 gap-y-0.5 pt-0.5">
@@ -250,7 +251,7 @@ export function RepresaCriteriosBloque({
               {t('Sin clima cargado no hay ETP mensual: el factor se informa igual, pero la lámina evaporada sale de la pestaña Clima.')}
             </p>
           )}
-          {espejo.advertencias.map((a, i) => <Aviso key={i}>{t(a)}</Aviso>)}
+          {espejo.advertencias.map((a, i) => <Aviso key={i}>{oracion(a)}</Aviso>)}
         </div>
 
         {/* ── El terraplén, con el sobrealto a la vista ── */}
@@ -278,7 +279,7 @@ export function RepresaCriteriosBloque({
               m: n2(8 * PIE_M),
             })}
           </p>
-          {muro.advertencias.map((a, i) => <Aviso key={i}>{t(a)}</Aviso>)}
+          {muro.advertencias.map((a, i) => <Aviso key={i}>{oracion(a)}</Aviso>)}
         </div>
 
         <details className="text-[9px]">
@@ -317,6 +318,7 @@ export interface PropsComparacion {
 export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra, onPrecio }: PropsComparacion) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   const comp = useMemo(() => {
     if (!datosClima || guardadas.length < 2) return null;
     const candidatos: CandidatoCota[] = guardadas.map(g => ({
@@ -377,7 +379,9 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
         </span>
       </p>
 
-      {comp.nota && <p className="text-[9px] text-ink-700/60 leading-relaxed">{t(comp.nota)}</p>}
+      {comp.nota.length > 0 && (
+        <p className="text-[9px] text-ink-700/60 leading-relaxed">{comp.nota.map(a => oracion(a)).join(' ')}</p>
+      )}
     </div>
   );
 }

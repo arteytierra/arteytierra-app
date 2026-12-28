@@ -9,6 +9,7 @@ import {
   separacionVerticalZanjas, separacionZanjas, taludesSugeridos,
   type SueloEscurrimiento,
 } from '../../../lib/criterios';
+import { coronaMinima, taludesMinimos } from '../../../lib/represaDiseno';
 import { textos, traducirAviso } from '../../../lib/textos';
 
 /**
@@ -20,24 +21,26 @@ import { textos, traducirAviso } from '../../../lib/textos';
  * `tests/unit/estetica/textos.test.ts` no puede ver: una marca sin valor, un
  * aviso que nadie alcanza, una plantilla declarada que nadie devuelve.
  *
- * Y con uno propio, que es la deuda de esta rebanada. `represaDiseno.ts`
- * todavía escribe sus notas en prosa, así que `anchoCorona` y
- * `taludesSugeridos` las envuelven en `notaDeFuente: '{nota}'` —la marca
- * sola—. Esa oración **no se traduce**: sale en castellano en cualquier
- * idioma, y acá se exige que se vea, para que nadie la confunda con una
- * traducción que falta. El día que ese motor declare sus plantillas, la
- * entrada se va y este test se queda con una aserción menos.
+ * Y con uno propio: `anchoCorona` y `taludesSugeridos` llevan adentro la nota
+ * de otro motor, `represaDiseno.ts`. Hasta el 28/12/2026 esa nota viajaba
+ * envuelta en una plantilla que era la marca sola y salía en castellano en
+ * cualquier idioma. Ahora ese motor declara las suyas: acá se separan, y se
+ * exige que lleguen traducidas.
  */
 
 const pt = textos('pt');
 const enPt = (a: Aviso) => traducirAviso(pt, a);
 
-/** La única plantilla que no tiene nada que traducir: es la marca sola. */
-const LA_NOTA_AJENA = '{nota}';
-
 // ─── Todas las ramas, cada una al menos una vez ─────────────────────────────
 
 const SUELOS = SUELOS_ESCURRIMIENTO.map(s => s.id);
+
+/** Lo que dice el manual, que escribe `represaDiseno.ts` y pasa por acá. */
+const NOTAS_DEL_MANUAL = new Set<string>([
+  ...[3, 40].flatMap(alto => [false, true].flatMap(
+    transitable => coronaMinima(alto, transitable).nota.map(a => a.clave))),
+  ...[...SUELOS, null].map(suelo => taludesMinimos(suelo).nota.clave),
+]);
 
 /**
  * Todos los avisos que el motor puede devolver.
@@ -177,28 +180,24 @@ describe('el motor de los criterios no escribe oraciones', () => {
 
     // Y uno devuelto y no declarado es una oración escrita en el medio del
     // cálculo, que es lo que esta rebanada vino a sacar.
-    const sinDeclarar = [...alcanzables].filter(c => !declarados.has(c));
+    const sinDeclarar = [...alcanzables]
+      .filter(c => !declarados.has(c) && !NOTAS_DEL_MANUAL.has(c));
     expect(sinDeclarar, `devueltos y sin declarar:\n${sinDeclarar.join('\n')}`)
       .toEqual([]);
 
-    expect(declarados.size).toBe(30);
+    expect(declarados.size).toBe(29);
   });
 
-  it('TODO AVISO DEL MOTOR TIENE PORTUGUÉS, MENOS LA NOTA AJENA', () => {
-    const sinPt = AVISOS_DECLARADOS
-      .filter(c => enPt({ clave: c }) === c)
-      .filter(c => c !== LA_NOTA_AJENA);
+  it('TODO AVISO DEL MOTOR TIENE PORTUGUÉS, Y LAS NOTAS DEL MANUAL TAMBIÉN', () => {
+    const sinPt = [...AVISOS_DECLARADOS, ...NOTAS_DEL_MANUAL]
+      .filter(c => enPt({ clave: c }) === c);
     expect(sinPt, `sin traducir:\n${sinPt.join('\n')}`).toEqual([]);
   });
 
-  it('LA NOTA DE OTRO MOTOR SALE EN CASTELLANO, Y SE VE QUE SALE ASÍ', () => {
-    // La deuda acotada de esta rebanada, declarada en el tipo en vez de
-    // escondida: `represaDiseno.ts` todavía escribe la oración entera.
-    expect(AVISOS_DECLARADOS).toContain(LA_NOTA_AJENA);
+  it('EL CRITERIO EMPIEZA POR LO QUE DICE EL MANUAL', () => {
     const criterio = anchoCorona({ alto_m: 3 }).criterio[0]!;
-    expect(criterio.clave).toBe(LA_NOTA_AJENA);
-    expect(enPt(criterio)).toBe(textoDeAviso(criterio));
-    expect(textoDeAviso(criterio).length).toBeGreaterThan(20);
+    expect(NOTAS_DEL_MANUAL.has(criterio.clave)).toBe(true);
+    expect(textoDeAviso(criterio)).toMatch(/AH-590/);
   });
 
   it('EL CASTELLANO NO SE MOVIÓ: TRES ORACIONES, CARÁCTER POR CARÁCTER', () => {
@@ -259,7 +258,7 @@ describe('lo que el motor de los criterios NO traduce', () => {
       // El docblock de la nota ajena explica por qué esa entrada existe y por
       // qué se va a ir: es la única que necesita explicación propia.
       .filter(l => !/^\s*(\/\*\*|\*|\*\/)/.test(l));
-    expect(lineas).toHaveLength(30);
+    expect(lineas).toHaveLength(29);
     for (const l of lineas) {
       expect(l, l.slice(0, 40)).toMatch(/^ {2}[a-zA-Z0-9]+: '(?:[^'\\]|\\.)*',$/);
     }

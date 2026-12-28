@@ -1798,8 +1798,8 @@ export function MapaTerrenoApp({
   }, [mojones, proyectoActual, metadatos, flashListo]);
 
   const handleExportGeoJSON = useCallback(() => { if (pedirPlan('export.gis')) return; exportarGeoJSON({ mojones, zonas, sectores, pines, caminos, nombre: proyectoActual?.nombre || 'terreno' }); setArchivoOpen(false); flashListo(t('GeoJSON descargado')); }, [mojones, zonas, sectores, pines, caminos, proyectoActual, flashListo, pedirPlan]);
-  const handleExportKML = useCallback(() => { if (pedirPlan('export.gis')) return; exportarKML(mojones, proyectoActual?.nombre || 'terreno'); setArchivoOpen(false); flashListo(t('KML descargado')); }, [mojones, proyectoActual, flashListo, pedirPlan]);
-  const handleExportGPX = useCallback(() => { if (pedirPlan('export.gis')) return; exportarGPX(mojones, proyectoActual?.nombre || 'terreno'); setArchivoOpen(false); flashListo(t('GPX descargado')); }, [mojones, proyectoActual, flashListo, pedirPlan]);
+  const handleExportKML = useCallback(() => { if (pedirPlan('export.gis')) return; exportarKML(mojones, proyectoActual?.nombre || 'terreno', t); setArchivoOpen(false); flashListo(t('KML descargado')); }, [mojones, proyectoActual, flashListo, pedirPlan]);
+  const handleExportGPX = useCallback(() => { if (pedirPlan('export.gis')) return; exportarGPX(mojones, proyectoActual?.nombre || 'terreno', t); setArchivoOpen(false); flashListo(t('GPX descargado')); }, [mojones, proyectoActual, flashListo, pedirPlan]);
 
   // Exportar el modelo de elevación activo (DEM propio si está cargado; si no, el satelital).
   const handleExportGeoTIFF = useCallback(() => {
@@ -2332,8 +2332,8 @@ export function MapaTerrenoApp({
   // ─── Cuencas archivadas ───────────────────────────────────────────────────
   const handleGuardarCuenca = useCallback((params: ParamsCuenca, resultado: ResultadoCuenca) => {
     if (!cuenca) return;
-    setCuencasGuardadas(prev => [...prev, crearCuencaGuardada(cuenca, params, resultado, !!cuencaExpandida, prev)]);
-  }, [cuenca, cuencaExpandida]);
+    setCuencasGuardadas(prev => [...prev, crearCuencaGuardada(cuenca, params, resultado, !!cuencaExpandida, prev, t)]);
+  }, [cuenca, cuencaExpandida, t]);
 
   const handleAbrirCuencaGuardada = useCallback((g: CuencaGuardada) => {
     setCuenca(g.cuenca);
@@ -2356,8 +2356,8 @@ export function MapaTerrenoApp({
   // Archivarlas es lo que permite comparar emplazamientos, que es la decisión
   // real: no si un cuello «da», sino cuál da más agua por tierra movida.
   const handleGuardarRepresa = useCallback((inputs: RepresaInputs, ficha: FichaRepresa, poligonoNombre: string) => {
-    setRepresasGuardadas(prev => [...prev, crearRepresaGuardada(inputs, ficha, poligonoNombre, prev)]);
-  }, []);
+    setRepresasGuardadas(prev => [...prev, crearRepresaGuardada(inputs, ficha, poligonoNombre, prev, t)]);
+  }, [t]);
 
   // Abrir repone los parámetros y el panel recalcula: el resultado no se guarda
   // porque la grilla de elevación pesa megas. Acá sólo hay que aceptar los

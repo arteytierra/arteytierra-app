@@ -5,6 +5,7 @@ import {
   pesoVivoTotal_kg, litrosDe, nuevoLote,
   type Rodeo,
 } from '@/lib/rodeo';
+import { textoDeAviso } from '@/lib/aviso';
 import { categoriaPorId, mcalEM_dia, CATEGORIAS } from '@/lib/categorias';
 import { EV_MCAL_EM_DIA } from '@/lib/produccion';
 
@@ -87,8 +88,8 @@ describe('rodeo', () => {
 
   it('la procedencia distingue lo sugerido de lo declarado', () => {
     const manual = unLote('bovino_vaca_prom', 40);
-    expect(procedencia(manual)).toContain('cargadas a mano');
-    expect(procedencia({ ...manual, origen: 'receptividad' })).toContain('receptividad');
+    expect(textoDeAviso(procedencia(manual))).toContain('cargadas a mano');
+    expect(textoDeAviso(procedencia({ ...manual, origen: 'receptividad' }))).toContain('receptividad');
   });
 
   it('nuevoLote da ids distintos', () => {

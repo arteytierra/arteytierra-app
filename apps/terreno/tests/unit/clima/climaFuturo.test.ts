@@ -8,6 +8,7 @@
  * clase futura la sección no aparezca en vez de aparecer vacía.
  */
 import { describe, it, expect } from 'vitest';
+import { textoDeAviso } from '@/lib/aviso';
 import { fichaClimaFuturo } from '@/lib/climaFuturo';
 import type { Koppen, DerivaClima } from '@/lib/clima';
 
@@ -79,7 +80,7 @@ describe('fichaClimaFuturo', () => {
   it('una clase sin ficha propia cae a la equivalente y lo avisa', () => {
     const f = fichaClimaFuturo(K('Cfb'), deriva(K('Csc')))!;
     expect(f.analogos!.clase).toBe('Csb');
-    expect(f.analogos!.aviso).toContain('Csc');
+    expect(textoDeAviso(f.analogos!.aviso!)).toContain('Csc');
   });
 
   it('un destino sin análogos posibles deja el resto de la ficha en pie', () => {

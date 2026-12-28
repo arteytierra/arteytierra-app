@@ -222,8 +222,7 @@ export default function SuscripcionPanel({ suscripcion, locale = DEFAULT_LOCALE 
 
       <p className="text-ink-700/60 mt-5 text-xs leading-relaxed">
         {/* La oración se traduce porque es información para quien compra; el
-            nombre de la ley no, porque es la ley que rige el contrato. El
-            texto legal mismo está en /terminos y sigue en castellano. */}
+            nombre de la ley no, porque es la ley que rige el contrato. */}
         {t('Podés arrepentirte dentro de los 10 días de contratado y pedir el reintegro, según el artículo 34 de la Ley 24.240.')}
       </p>
     </section>

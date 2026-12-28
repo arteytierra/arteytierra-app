@@ -38,6 +38,7 @@ import {
   topeRebrote, TOPE_CONDUCTA_D, RANGO_CHO_D, RELACION_MAX, AGUA_INTENSIVA_M,
   type Grilla,
 } from './manejos';
+import type { Aviso } from './aviso';
 import { consumoEV_kgMS_dia, EM_FORRAJE, prodForrajera } from './produccion';
 
 export interface ParamsPastoreo {
@@ -93,7 +94,7 @@ export interface ResultadoPastoreo {
   grilla:             Grilla;
   alambrado_m:        number;
   bebederos:          number;
-  advertencias:       string[];
+  advertencias:       Aviso[];
 }
 
 /**
@@ -197,28 +198,28 @@ export function calcularPastoreo(p: ParamsPastoreo): ResultadoPastoreo | null {
   const descanso_logrado = descansoLogrado(n_potreros, ocupacion, grupos);
   const tope = topeRebrote(p.descanso_objetivo_d);
 
-  const advertencias: string[] = [];
+  const advertencias: Aviso[] = [];
   if (balance_pct < 100) {
-    advertencias.push(`Sobrepastoreo: la demanda supera la oferta (${balance_pct} %). Bajá la carga, suplementá o sumá superficie. Ajustar la carga rinde más que rotar: eso es lo que midieron los estudios de larga duración.`);
+    advertencias.push({ clave: 'Sobrepastoreo: la demanda supera la oferta ({balance} %). Bajá la carga, suplementá o sumá superficie. Ajustar la carga rinde más que rotar: eso es lo que midieron los estudios de larga duración.', datos: { balance: balance_pct } });
   } else if (balance_pct < 130) {
-    advertencias.push(`Carga ajustada (${balance_pct} %): poco margen para años secos. El uso conservador del forraje resigna del 10 al 25 % de la ganancia en años normales y devuelve del 30 al 60 % más en una sequía severa.`);
+    advertencias.push({ clave: 'Carga ajustada ({balance} %): poco margen para años secos. El uso conservador del forraje resigna del 10 al 25 % de la ganancia en años normales y devuelve del 30 al 60 % más en una sequía severa.', datos: { balance: balance_pct } });
   }
   if (ocupacion > tope) {
-    advertencias.push(`Con ${ocupacion} días en cada parcela el rebrote vuelve a estar al alcance del diente antes de que el rodeo salga: en esta temporada el tope es ${tope} días. Sumá parcelas o acortá la ocupación.`);
+    advertencias.push({ clave: 'Con {ocupacion} días en cada parcela el rebrote vuelve a estar al alcance del diente antes de que el rodeo salga: en esta temporada el tope es {tope} días. Sumá parcelas o acortá la ocupación.', datos: { ocupacion, tope } });
   } else if (ocupacion > TOPE_CONDUCTA_D) {
-    advertencias.push(`Pasando los ${TOPE_CONDUCTA_D} días la planta todavía aguanta, pero el rodeo arma querencia: la parcela queda pastoreada desparejo y en las vueltas siguientes repite las mismas sendas.`);
+    advertencias.push({ clave: 'Pasando los {dias} días la planta todavía aguanta, pero el rodeo arma querencia: la parcela queda pastoreada desparejo y en las vueltas siguientes repite las mismas sendas.', datos: { dias: TOPE_CONDUCTA_D } });
   }
   if (p.descanso_objetivo_d < RANGO_CHO_D[0] || p.descanso_objetivo_d > RANGO_CHO_D[1]) {
-    advertencias.push(`El descanso de ${p.descanso_objetivo_d} días cae fuera de la banda de reposición de reservas de la planta (${RANGO_CHO_D[0]} a ${RANGO_CHO_D[1]} días). Puede estar bien —con mucho crecimiento alcanzan 20 y en pleno verano una pastura templada pide más de 40— pero conviene mirarlo.`);
+    advertencias.push({ clave: 'El descanso de {descanso} días cae fuera de la banda de reposición de reservas de la planta ({minimo} a {maximo} días). Puede estar bien —con mucho crecimiento alcanzan 20 y en pleno verano una pastura templada pide más de 40— pero conviene mirarlo.', datos: { descanso: p.descanso_objetivo_d, minimo: RANGO_CHO_D[0], maximo: RANGO_CHO_D[1] } });
   }
   if (grilla.relacion > RELACION_MAX) {
-    advertencias.push(`Las parcelas quedan ${grilla.relacion.toFixed(1)} veces más largas que anchas y el tope publicado es ${RELACION_MAX}: el frente se sobrepastorea y el fondo queda sin comer. Probá otra grilla.`);
+    advertencias.push({ clave: 'Las parcelas quedan {veces} veces más largas que anchas y el tope publicado es {tope}: el frente se sobrepastorea y el fondo queda sin comer. Probá otra grilla.', datos: { veces: Number(grilla.relacion.toFixed(1)), tope: RELACION_MAX } });
   }
   if (area_potrero < 0.1) {
-    advertencias.push('Parcelas de menos de 1.000 m²: considerá menos parcelas con más días de ocupación.');
+    advertencias.push({ clave: 'Parcelas de menos de 1.000 m²: considerá menos parcelas con más días de ocupación.' });
   }
   if (advertencias.length === 0) {
-    advertencias.push('El manejo cierra con la oferta estimada. Movelo igual por la altura del pasto y no por el calendario: el descanso en días es una estimación, la altura es una medición.');
+    advertencias.push({ clave: 'El manejo cierra con la oferta estimada. Movelo igual por la altura del pasto y no por el calendario: el descanso en días es una estimación, la altura es una medición.' });
   }
 
   return {

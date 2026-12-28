@@ -107,6 +107,7 @@ import {
   actividadDeLasCapas,
   AVISO_ACTIVIDAD_RADICULAR,
 } from './actividadRadicular';
+import type { Aviso } from './aviso';
 import { avisoDelAguaInicial } from './aguaDelPerfil';
 import { avisoDelEscurrimiento } from './escurrimientoForraje';
 
@@ -284,14 +285,8 @@ export const EL_PICO_NO_ES_LA_PRODUCCION_ANUAL = {
  * sólo la escala del problema, para que el mensaje pueda decir cuánto se juega.
  */
 export const EL_PESO_VERDE_NO_SE_CONVIERTE = {
-  por_que:
-    'La fracción de materia seca de un pasto cortado va de alrededor de un quinto a '
-    + 'cerca de la mitad según la especie, el estado y la hora del corte, y no hay un '
-    + 'factor publicado para el pastizal de un predio cualquiera.',
-  que_medir:
-    'Pesá una muestra verde, secala —estufa a 60-65 °C hasta peso constante, o al sol '
-    + 'bajo techo hasta que deje de bajar— y volvé a pesarla. La fracción seca de esa '
-    + 'muestra aplicada al corte entero da los kilos de materia seca.',
+  por_que: 'La fracción de materia seca de un pasto cortado va de alrededor de un quinto a cerca de la mitad según la especie, el estado y la hora del corte, y no hay un factor publicado para el pastizal de un predio cualquiera.',
+  que_medir: 'Pesá una muestra verde, secala —estufa a 60-65 °C hasta peso constante, o al sol bajo techo hasta que deje de bajar— y volvé a pesarla. La fracción seca de esa muestra aplicada al corte entero da los kilos de materia seca.',
 } as const;
 
 // ─── Las unidades del campo ──────────────────────────────────────────────────
@@ -395,8 +390,15 @@ export interface CorteDeclarado {
 /** Para qué lado empuja al `Yp` una degradación. */
 export type Direccion = 'alto' | 'bajo' | 'desconocido';
 
+/**
+ * Lo que dice un motor de forraje. Casi todo es fijo y va como texto pelado, que
+ * ya es su propia clave de catálogo; lleva `Aviso` lo que trae un dato adentro.
+ * En la pantalla las dos se leen con `avisoGuardado`.
+ */
+export type DichoDeForraje = string | Aviso;
+
 export interface AvisoDeCorte {
-  aviso: string;
+  aviso: DichoDeForraje;
   /** Hacia dónde empuja al `Yp` esta degradación. */
   sesgo: Direccion;
 }
@@ -415,7 +417,7 @@ export type CodigoDeRechazo =
 
 export interface MotivoDeRechazo {
   motivo: CodigoDeRechazo;
-  por_que: string;
+  por_que: DichoDeForraje;
   /** Qué hacer para que el corte sirva. Siempre algo concreto. */
   que_medir: string;
 }
@@ -452,7 +454,7 @@ export function evaluarCorte(c: CorteDeclarado): CorteEvaluado {
     rechazos.push({
       motivo: 'rendimiento_no_valido',
       por_que: 'El rendimiento tiene que ser un número mayor que cero.',
-      que_medir: 'Los kilos de materia seca por hectárea del corte. Si pesaste aros, usá kgHaDeAro.',
+      que_medir: 'Los kilos de materia seca por hectárea del corte o, si cortaste con aro, los gramos secos y el área del aro.',
     });
   }
 
@@ -462,9 +464,7 @@ export function evaluarCorte(c: CorteDeclarado): CorteEvaluado {
   if (!Number.isInteger(cortes) || cortes < 1 || !ordenValido) {
     rechazos.push({
       motivo: 'cortes_inconsistentes',
-      por_que:
-        'Los cortes de la temporada tienen que ser un entero de 1 para arriba, y el corte '
-        + 'informado tiene que ser uno de ellos.',
+      por_que: 'Los cortes de la temporada tienen que ser un entero de 1 para arriba, y el corte informado tiene que ser uno de ellos.',
       que_medir: 'Cuántas veces se cortó ese paño en la temporada, y cuál de esos cortes es el que estás informando.',
     });
   }
@@ -477,12 +477,7 @@ export function evaluarCorte(c: CorteDeclarado): CorteEvaluado {
     });
   } else if (c.peso === 'aire_seco') {
     avisos.push({
-      aviso:
-        'El peso es seco al aire y el modelo midió seco en estufa: el corte todavía tiene '
-        + 'la humedad que el aire no sacó, así que informa más kilos de los que hay y el Yp '
-        + 'sale ALTO. acequia no aplica ningún factor porque no hay uno publicado para el '
-        + 'pastizal de un predio cualquiera; la diferencia es chica frente al error del modelo, '
-        + 'pero es de un solo lado.',
+      aviso: 'El peso es seco al aire y el modelo midió seco en estufa: el corte todavía tiene la humedad que el aire no sacó, así que informa más kilos de los que hay y el Yp sale ALTO. acequia no aplica ningún factor porque no hay uno publicado para el pastizal de un predio cualquiera; la diferencia es chica frente al error del modelo, pero es de un solo lado.',
       sesgo: 'alto',
     });
   }
@@ -493,61 +488,35 @@ export function evaluarCorte(c: CorteDeclarado): CorteEvaluado {
   if (c.informa.es === 'la_suma_de_la_temporada' && cortes > 1) {
     rechazos.push({
       motivo: 'suma_de_varios_cortes',
-      por_que:
-        `Una suma de ${cortes} cortes no es el pico de materia en pie: cuenta el rebrote que `
-        + 'volvió a crecer después de cada corte. Medido sobre las mismas cosechas, la suma de '
-        + `incrementos da ${LA_SUMA_NO_ES_EL_PICO.suma_sobre_pico[0]} a `
-        + `${LA_SUMA_NO_ES_EL_PICO.suma_sobre_pico[1]} veces el pico, así que el Yp saldría alto.`,
-      que_medir:
-        'Un paño que se corte una sola vez en la temporada, al llegar las gramíneas principales '
-        + 'a madurez. Alcanza con dejar sin cortar unos metros cuadrados —una jaula de exclusión, '
-        + 'o un rincón alambrado— y cortar ahí ese único día.',
+      por_que: { clave: 'Una suma de {cortes} cortes no es el pico de materia en pie: cuenta el rebrote que volvió a crecer después de cada corte. Medido sobre las mismas cosechas, la suma de incrementos da {minimo} a {maximo} veces el pico, así que el Yp saldría alto.', datos: { cortes, minimo: LA_SUMA_NO_ES_EL_PICO.suma_sobre_pico[0], maximo: LA_SUMA_NO_ES_EL_PICO.suma_sobre_pico[1] } },
+      que_medir: 'Un paño que se corte una sola vez en la temporada, al llegar las gramíneas principales a madurez. Alcanza con dejar sin cortar unos metros cuadrados —una jaula de exclusión, o un rincón alambrado— y cortar ahí ese único día.',
     });
   }
   if (c.informa.es === 'un_corte' && c.informa.orden > 1) {
     rechazos.push({
       motivo: 'corte_de_rebrote',
-      por_que:
-        `Es el corte número ${c.informa.orden} de la temporada: lo que se cortó es el rebrote de `
-        + 'un paño al que ya se le había sacado la biomasa, no el pico de materia en pie. En las '
-        + 'dos mediciones del catálogo que publican el reparto corte por corte, el corte más '
-        + 'grande de la temporada fue el 30 % del total.',
-      que_medir:
-        'El primer corte de la temporada de un paño que no se había cortado, hecho al llegar las '
-        + 'gramíneas principales a madurez.',
+      por_que: { clave: 'Es el corte número {orden} de la temporada: lo que se cortó es el rebrote de un paño al que ya se le había sacado la biomasa, no el pico de materia en pie. En las dos mediciones del catálogo que publican el reparto corte por corte, el corte más grande de la temporada fue el 30 % del total.', datos: { orden: c.informa.orden } },
+      que_medir: 'El primer corte de la temporada de un paño que no se había cortado, hecho al llegar las gramíneas principales a madurez.',
     });
   }
 
   if (c.cuando === 'antes_del_pico') {
     rechazos.push({
       motivo: 'antes_del_pico',
-      por_que:
-        'El pastizal todavía estaba creciendo, así que el corte no mide el pico de materia en pie '
-        + 'sino un punto cualquiera de la curva. Cuánto falta depende de cuándo se cortó y no se '
-        + 'puede acotar: el Yp saldría bajo por un factor que nadie puede nombrar.',
-      que_medir:
-        'Esperar a que las gramíneas principales lleguen a madurez —espiga y grano formándose, el '
-        + 'pastizal dejando de verdear— y cortar ahí.',
+      por_que: 'El pastizal todavía estaba creciendo, así que el corte no mide el pico de materia en pie sino un punto cualquiera de la curva. Cuánto falta depende de cuándo se cortó y no se puede acotar: el Yp saldría bajo por un factor que nadie puede nombrar.',
+      que_medir: 'Esperar a que las gramíneas principales lleguen a madurez —espiga y grano formándose, el pastizal dejando de verdear— y cortar ahí.',
     });
   }
   if (c.cuando === 'no_se') {
     rechazos.push({
       motivo: 'momento_desconocido',
-      por_que:
-        'Sin saber cuándo se cortó no hay forma de saber si el número es el pico de materia en pie, '
-        + 'y los dos errores posibles van para lados distintos.',
-      que_medir:
-        'La fecha del corte, y en qué estaba el pastizal ese día: creciendo todavía, en madurez de '
-        + 'las gramíneas, o ya seco.',
+      por_que: 'Sin saber cuándo se cortó no hay forma de saber si el número es el pico de materia en pie, y los dos errores posibles van para lados distintos.',
+      que_medir: 'La fecha del corte, y en qué estaba el pastizal ese día: creciendo todavía, en madurez de las gramíneas, o ya seco.',
     });
   }
   if (c.cuando === 'despues_de_la_senescencia') {
     avisos.push({
-      aviso:
-        'Se cortó con el pastizal ya seco, y a esa altura del año el canopeo pierde más material '
-        + 'del que genera —medido en el Delta del Paraná, donde la tasa de crecimiento se vuelve '
-        + 'negativa en otoño—. Parte del pico ya se cayó, así que el corte informa menos kilos de '
-        + 'los que hubo y el Yp sale BAJO.',
+      aviso: 'Se cortó con el pastizal ya seco, y a esa altura del año el canopeo pierde más material del que genera —medido en el Delta del Paraná, donde la tasa de crecimiento se vuelve negativa en otoño—. Parte del pico ya se cayó, así que el corte informa menos kilos de los que hubo y el Yp sale BAJO.',
       sesgo: 'bajo',
     });
   }
@@ -555,33 +524,20 @@ export function evaluarCorte(c: CorteDeclarado): CorteEvaluado {
   if (c.que_se_corto === 'incluye_lenosas') {
     rechazos.push({
       motivo: 'incluye_lenosas',
-      por_que:
-        'El modelo mide materia en pie herbácea. Con ramas y hojas de arbustos adentro el número '
-        + 'es de otra magnitud, y el aporte leñoso de un arbustal puede ser varias veces el herbáceo.',
-      que_medir:
-        'Sólo lo herbáceo: pastos, graminoides y hierbas de hoja ancha. Lo leñoso se saca del aro '
-        + 'antes de pesar.',
+      por_que: 'El modelo mide materia en pie herbácea. Con ramas y hojas de arbustos adentro el número es de otra magnitud, y el aporte leñoso de un arbustal puede ser varias veces el herbáceo.',
+      que_medir: 'Sólo lo herbáceo: pastos, graminoides y hierbas de hoja ancha. Lo leñoso se saca del aro antes de pesar.',
     });
   }
   if (c.que_se_corto === 'solo_las_forrajeras') {
     avisos.push({
-      aviso:
-        'Se cortaron sólo las especies que el animal come, y el modelo cortó todo lo herbáceo. En el '
-        + `Delta del Paraná, el único sitio del catálogo donde las dos cifras salen de la misma `
-        + `cosecha, el total herbáceo es ${TOTAL_CONTRA_FORRAJERA.cociente} veces la forrajera. El `
-        + 'corte informa menos de lo que el modelo espera y el Yp sale BAJO. El uso admisible lo '
-        + 'descuenta después bandaUso, así que acá no hay que descontar nada.',
+      aviso: { clave: 'Se cortaron sólo las especies que el animal come, y el modelo cortó todo lo herbáceo. En el Delta del Paraná, el único sitio del catálogo donde las dos cifras salen de la misma cosecha, el total herbáceo es {veces} veces la forrajera. El corte informa menos de lo que el modelo espera y el Yp sale BAJO. El uso admisible, que se aplica después, ya descuenta lo que el animal no come: acá no hay que descontar nada.', datos: { veces: TOTAL_CONTRA_FORRAJERA.cociente } },
       sesgo: 'bajo',
     });
   }
 
   if (c.remanente_cm > 0) {
     avisos.push({
-      aviso:
-        `Quedaron ${c.remanente_cm} cm en pie y el modelo cortó a nivel del suelo: esos centímetros `
-        + 'son materia que el corte no pesó, así que el Yp sale BAJO. No se corrige porque no hay '
-        + 'una relación publicada entre altura de remanente y masa para el pastizal de un predio '
-        + 'cualquiera, y un Yp bajo es el lado conservador.',
+      aviso: { clave: 'Quedaron {cm} cm en pie y el modelo cortó a nivel del suelo: esos centímetros son materia que el corte no pesó, así que el Yp sale BAJO. No se corrige porque no hay una relación publicada entre altura de remanente y masa para el pastizal de un predio cualquiera, y un Yp bajo es el lado conservador.', datos: { cm: c.remanente_cm } },
       sesgo: 'bajo',
     });
   }
@@ -589,32 +545,20 @@ export function evaluarCorte(c: CorteDeclarado): CorteEvaluado {
   if (c.insumos === 'riego' || c.insumos === 'riego_y_fertilizado') {
     rechazos.push({
       motivo: 'riego_fuera_del_balance',
-      por_que:
-        'El paño recibió riego, y el balance diario sólo conoce la lluvia: el agua que puso el riego '
-        + 'nunca entra al perfil, así que T sale bajo, el índice T/Tp sale bajo y el Yp = Y·Tp/T sale '
-        + 'ALTO. No es un matiz: la alfalfa de Curacó recibió 1.300 mm de riego en una temporada, más '
-        + 'que la lluvia anual de cualquier sitio de secano del catálogo.',
-      que_medir:
-        'O un paño de secano, o la lámina de cada riego con su fecha, para sumarla a la lluvia diaria '
-        + 'del balance.',
+      por_que: 'El paño recibió riego, y el balance diario sólo conoce la lluvia: el agua que puso el riego nunca entra al perfil, así que T sale bajo, el índice T/Tp sale bajo y el Yp = Y·Tp/T sale ALTO. No es un matiz: la alfalfa de Curacó recibió 1.300 mm de riego en una temporada, más que la lluvia anual de cualquier sitio de secano del catálogo.',
+      que_medir: 'O un paño de secano, o la lámina de cada riego con su fecha, para sumarla a la lluvia diaria del balance.',
     });
   }
   if (c.insumos === 'desconocido') {
     rechazos.push({
       motivo: 'insumos_desconocidos',
-      por_que:
-        'Un Yp de un paño fertilizado y un Yp de un paño de secano son dos números distintos, y sin '
-        + 'saber cuál es no se puede decir a qué potrero se parece el resultado. Un sitio sin insumos '
-        + 'declarados y un sitio declarado sin insumos no son lo mismo.',
+      por_que: 'Un Yp de un paño fertilizado y un Yp de un paño de secano son dos números distintos, y sin saber cuál es no se puede decir a qué potrero se parece el resultado. Un sitio sin insumos declarados y un sitio declarado sin insumos no son lo mismo.',
       que_medir: 'Si ese paño recibió fertilizante o riego en la temporada que se midió.',
     });
   }
   if (c.insumos === 'fertilizado') {
     avisos.push({
-      aviso:
-        'El paño estaba fertilizado. El Yp del modelo incluye la fertilidad del sitio, así que el '
-        + 'número que sale es legítimo pero describe ese paño CON esa fertilización: no se puede '
-        + 'trasladar a un potrero que no se fertiliza, y ahí el forraje saldría alto.',
+      aviso: 'El paño estaba fertilizado. El Yp del modelo incluye la fertilidad del sitio, así que el número que sale es legítimo pero describe ese paño CON esa fertilización: no se puede trasladar a un potrero que no se fertiliza, y ahí el forraje saldría alto.',
       sesgo: 'desconocido',
     });
   }
@@ -622,12 +566,7 @@ export function evaluarCorte(c: CorteDeclarado): CorteEvaluado {
   if (c.que_habia !== 'pastizal_natural') {
     const que = c.que_habia === 'pastura_sembrada' ? 'una pastura sembrada' : 'un verdeo anual';
     avisos.push({
-      aviso:
-        `Lo que se cortó fue ${que}, y el modelo se calibró en pradera mixta nativa. El Yp incluye la `
-        + 'composición de especies, así que eso no es problema; lo que sí lo es: el b del dosel y el '
-        + 'umbral c del balance son los de pradera nativa, y con otra cobertura el T/Tp por el que se '
-        + 'divide ya está extrapolado antes de que entre el kilo. La dirección del error no se puede '
-        + 'nombrar sin una curva de dosel de esa pastura.',
+      aviso: { clave: 'Lo que se cortó fue {que}, y el modelo se calibró en pradera mixta nativa. El Yp incluye la composición de especies, así que eso no es problema; lo que sí lo es: el b del dosel y el umbral c del balance son los de pradera nativa, y con otra cobertura el T/Tp por el que se divide ya está extrapolado antes de que entre el kilo. La dirección del error no se puede nombrar sin una curva de dosel de esa pastura.', rotulos: { que } },
       sesgo: 'desconocido',
     });
   }
@@ -810,14 +749,7 @@ export const ETO_NO_ES_EO = {
 
 /** El aviso que acompaña a toda serie construida con la ETo de referencia. */
 export const AVISO_ETO = {
-  aviso:
-    'La Eo del balance se llenó con la ETo de referencia de FAO-56 de la serie diaria, que no es '
-    + 'la Eo que usaron Wight y Hanks: son dos superficies de referencia y dos métodos distintos. '
-    + 'Esto es el respaldo para cuando la serie no trae radiación y temperaturas; con ellas la Eo '
-    + 'se calcula por Jensen-Haise, que es el método del trabajo. Medido en su sitio de '
-    + 'validación, la ETo lee 1,166 veces la Eo del método y con el b publicado infla la Tp un '
-    + '16,5 %, así que la Tp sale ALTA y el índice T/Tp sale BAJO, o sea que el Yp despejado de un '
-    + 'corte sale ALTO.',
+  aviso: 'La Eo del balance se llenó con la ETo de referencia de FAO-56 de la serie diaria, que no es la Eo que usaron Wight y Hanks: son dos superficies de referencia y dos métodos distintos. Esto es el respaldo para cuando la serie no trae radiación y temperaturas; con ellas la Eo se calcula por Jensen-Haise, que es el método del trabajo. Medido en su sitio de validación, la ETo lee 1,166 veces la Eo del método y con el b publicado infla la Tp un 16,5 %, así que la Tp sale ALTA y el índice T/Tp sale BAJO, o sea que el Yp despejado de un corte sale ALTO.',
   sesgo: 'alto' as Direccion,
 };
 
@@ -1083,12 +1015,7 @@ export const EL_AGUA_INICIAL_NO_SE_OLVIDA = {
 
 /** El aviso que acompaña a un `Yp` despejado con el perfil calentado. */
 export const AVISO_CALENTAMIENTO = {
-  aviso:
-    'El agua del perfil al arranque de la temporada no se midió: se simuló corriendo el '
-    + 'balance con la lluvia real de los días previos y la pastura dormida. Eso cierra la '
-    + 'incertidumbre en una temporada húmeda —medido, a 180 días las dos puntas coinciden— '
-    + 'pero casi no la cierra en una seca, donde las capas profundas no se recargan y el '
-    + 'perfil recuerda con qué empezó.',
+  aviso: 'El agua del perfil al arranque de la temporada no se midió: se simuló corriendo el balance con la lluvia real de los días previos y la pastura dormida. Eso cierra la incertidumbre en una temporada húmeda —medido, a 180 días las dos puntas coinciden— pero casi no la cierra en una seca, donde las capas profundas no se recargan y el perfil recuerda con qué empezó.',
   sesgo: 'desconocido' as Direccion,
 };
 
@@ -1194,7 +1121,7 @@ export interface YpDelCorte {
   rechazos: MotivoDeRechazo[];
   avisos: AvisoDeCorte[];
   /** Las advertencias del balance y del despeje, tal cual vienen. */
-  advertencias: string[];
+  advertencias: DichoDeForraje[];
   sesgo: SesgoNeto;
 }
 
@@ -1241,7 +1168,7 @@ export function ypDelCorte(e: EntradasYpDelCorte): YpDelCorte {
   const calienta = medida === null && (e.dias_previos ?? []).length > 0;
   if (calienta) avisos.push({ ...AVISO_CALENTAMIENTO });
 
-  const corrida = (fraccion: number): { yp: YpDespejado; advertencias: string[] } | null => {
+  const corrida = (fraccion: number): { yp: YpDespejado; advertencias: DichoDeForraje[] } | null => {
     // Con días previos la temporada arranca con el agua que dejó el
     // calentamiento, y `fraccion` pasa a ser con qué arrancó el calentamiento.
     const semilla = calienta
@@ -1319,14 +1246,9 @@ export function ypDelCorte(e: EntradasYpDelCorte): YpDelCorte {
     if (banda !== null) {
       const ancho = banda.perfil_lleno > 0 ? banda.perfil_seco / banda.perfil_lleno : null;
       avisos.push({
-        aviso:
-          'No se declaró cuánta agua tenía el perfil cuando arrancó la temporada, que es el dato que '
-          + 'más mueve este cálculo, así que lo que se devuelve es la banda entre las dos puntas'
-          + (ancho !== null ? ` — ${ancho.toFixed(1)} veces de ancho—` : '—')
-          + '. La punta conservadora es la del perfil lleno: con más agua el índice T/Tp sube, y como '
-          + 'el despeje divide por el índice, el Yp baja. Si la banda salió ancha es porque la '
-          + 'temporada fue seca, y ahí lo único que la cierra es medir el agua del suelo: simular '
-          + 'más historia previa no alcanza.',
+        aviso: ancho !== null
+            ? { clave: 'No se declaró cuánta agua tenía el perfil cuando arrancó la temporada, que es el dato que más mueve este cálculo, así que lo que se devuelve es la banda entre las dos puntas —{veces} veces de ancho—. La punta conservadora es la del perfil lleno: con más agua el índice T/Tp sube, y como el despeje divide por el índice, el Yp baja. Si la banda salió ancha es porque la temporada fue seca, y ahí lo único que la cierra es medir el agua del suelo: simular más historia previa no alcanza.', datos: { veces: Number(ancho.toFixed(1)) } }
+            : { clave: 'No se declaró cuánta agua tenía el perfil cuando arrancó la temporada, que es el dato que más mueve este cálculo, así que lo que se devuelve es la banda entre las dos puntas. La punta conservadora es la del perfil lleno: con más agua el índice T/Tp sube, y como el despeje divide por el índice, el Yp baja. Si la banda salió ancha es porque la temporada fue seca, y ahí lo único que la cierra es medir el agua del suelo: simular más historia previa no alcanza.' },
         sesgo: 'desconocido',
       });
     }

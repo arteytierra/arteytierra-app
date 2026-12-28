@@ -9,6 +9,7 @@
  * Resultados son valores promedio históricos — orientativos, no de precisión agronómica.
  */
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 import { fuentesRegionalesClima } from './climaFuentes';
 import { diagnosticarAltura, type CorreccionAltura } from './climaAltura';
 import { Falla } from './falla';
@@ -83,7 +84,7 @@ export interface IndiceAridez {
 export interface Heladas {
   meses_riesgo: string[];   // meses con tmin medio ≤ 3 °C
   meses_seguras: string[];  // meses con tmin medio ≤ 0 °C
-  periodo_libre: string;    // descripción del período libre de heladas
+  periodo_libre: Aviso;    // descripción del período libre de heladas
 }
 
 /** Clase Köppen del predio en los tres períodos hosteados. */
@@ -1024,19 +1025,21 @@ function estimarHeladas(meses: MesDato[], lat: number): Heladas {
   const meses_riesgo  = meses.filter(m => m.tmin_c <= 3).map(m => m.mes);
   const meses_seguras = meses.filter(m => m.tmin_c <= 0).map(m => m.mes);
 
-  let periodo_libre: string;
-  if (meses_riesgo.length === 0)      periodo_libre = 'Sin riesgo significativo de heladas (todo el año).';
-  else if (meses_riesgo.length >= 11) periodo_libre = 'Riesgo de heladas prácticamente todo el año (clima frío de altura).';
-  else {
+  let periodo_libre: Aviso;
+  if (meses_riesgo.length === 0) {
+    periodo_libre = { clave: 'Sin riesgo significativo de heladas (todo el año).' };
+  } else if (meses_riesgo.length >= 11) {
+    periodo_libre = { clave: 'Riesgo de heladas prácticamente todo el año (clima frío de altura).' };
+  } else {
     // El período libre se define como la corrida CONTIGUA más larga de meses
     // sin riesgo (tmin > 3 °C), tratando el año como cíclico: en el hemisferio
     // sur el verano cruza el fin de año (p. ej. Nov–Mar). Tomar el primer y el
     // último mes libre en orden de calendario daba "Ene–Dic" —todo el año—
     // aunque el medio tuviera riesgo, contradiciendo `meses_riesgo`.
     const r = corridaLibreMasLarga(meses);
-    periodo_libre = r
-      ? `Período libre de heladas aproximado: ${r.ini}–${r.fin} (~${r.meses} meses).`
-      : 'Período libre de heladas muy acotado.';
+    if (!r) periodo_libre = { clave: 'Período libre de heladas muy acotado.' };
+    else if (r.meses === 1) periodo_libre = { clave: 'Período libre de heladas aproximado: {mes} (~1 mes).', rotulos: { mes: r.ini } };
+    else periodo_libre = { clave: 'Período libre de heladas aproximado: {ini}–{fin} (~{meses} meses).', datos: { meses: r.meses }, rotulos: { ini: r.ini, fin: r.fin } };
   }
   void lat;
   return { meses_riesgo, meses_seguras, periodo_libre };

@@ -1,3 +1,4 @@
+import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
 import { formatearEntero, formatearNumero } from '@arteytierra/i18n/numeros';
 
 /**
@@ -14,6 +15,9 @@ import { formatearEntero, formatearNumero } from '@arteytierra/i18n/numeros';
  *     es la unidad con la que la gente piensa el agua;
  *   · todo caudal lleva su equivalente en litros por segundo;
  *   · todo número que sea un total lleva dicho de qué período es el total.
+ *
+ * Las que escriben una palabra —«millones de litros»— reciben el traductor; las
+ * que sólo escriben un símbolo —m³, L/s, ha— no lo necesitan.
  */
 
 /** Entero con separador de miles (1.234.567). */
@@ -33,14 +37,15 @@ export function volumenM3(m3: number): string {
  * Arriba del millón se redondea a millones: "19 millones de litros" dice más
  * que "19.041.000 litros".
  */
-export function volumenEnLitros(m3: number): string {
+export function volumenEnLitros(m3: number, t: Traductor = interpolar): string {
   if (!Number.isFinite(m3) || m3 <= 0) return '—';
   const litros = m3 * 1000;
   if (litros >= 1e6) {
     const M = litros / 1e6;
-    return `${formatearNumero(Math.round(M * (M < 10 ? 10 : 1)) / (M < 10 ? 10 : 1))} millones de litros`;
+    const n = Math.round(M * (M < 10 ? 10 : 1)) / (M < 10 ? 10 : 1);
+    return n === 1 ? t('1 millón de litros') : t('{n} millones de litros', { n: formatearNumero(n) });
   }
-  return `${miles(litros)} litros`;
+  return t('{n} litros', { n: miles(litros) });
 }
 
 /**
@@ -60,8 +65,8 @@ export const UNIDADES_VOLUMEN: Array<{ id: UnidadVolumen; label: string }> = [
 ];
 
 /** Un volumen en m³, escrito en la unidad elegida. */
-export function volumen(m3: number, unidad: UnidadVolumen): string {
-  return unidad === 'litros' ? volumenEnLitros(m3) : volumenM3(m3);
+export function volumen(m3: number, unidad: UnidadVolumen, t: Traductor = interpolar): string {
+  return unidad === 'litros' ? volumenEnLitros(m3, t) : volumenM3(m3);
 }
 
 /** Caudal en m³/s. Abajo de 1 m³/s el número interesante es el de litros. */
@@ -69,12 +74,6 @@ export function caudalM3s(m3s: number): string {
   if (!Number.isFinite(m3s)) return '—';
   if (m3s < 1) return `${miles(m3s * 1000)} L/s`;
   return `${formatearNumero(Math.round(m3s * 100) / 100)} m³/s`;
-}
-
-/** El mismo caudal en litros por segundo (vacío si el principal ya son litros). */
-export function caudalEnLitros(m3s: number): string {
-  if (!Number.isFinite(m3s) || m3s < 1) return '';
-  return `${miles(m3s * 1000)} litros por segundo`;
 }
 
 /**

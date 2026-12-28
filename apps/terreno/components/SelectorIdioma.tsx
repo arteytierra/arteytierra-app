@@ -61,7 +61,7 @@ export function SelectorIdioma({
     <section className="border-bone-200 mt-5 rounded-2xl border bg-white p-6 md:p-8">
       <p className="eyebrow">{t('Idioma')}</p>
       <p className="text-ink-700/70 mt-3 max-w-xl text-sm leading-relaxed">
-        {t('La interfaz de acequia. El contenido territorial —las fichas de ecorregión, el informe y la guía— todavía sale en castellano.')}
+        {t('Cambia toda la app: los paneles, los avisos, el informe y la guía. Las fichas del territorio —el ecosistema, las prácticas y los saberes de cada lugar— salen en castellano.')}
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <select

@@ -16,17 +16,19 @@
  *    de cada ley. No se traducen en ninguna fase y **no llevan marca**: nadie
  *    espera leer «Mapuche» en portugués, y marcarlo sería ruido.
  * 2. **Citas.** La pregunta que hizo un censo —«{paisNac.pregunta}»—, el
- *    universo con el que la publicó, la licencia, y la frase textual que
- *    Statistics Canada exige en cualquier producto derivado. Tampoco se
- *    traducen, y **tampoco son una deuda**: traducir la pregunta que hizo un
- *    censo sería falsificar la fuente. Van entre comillas, y las comillas
- *    **son** la marca.
+ *    nombre del operativo y la frase textual que Statistics Canada exige en
+ *    cualquier producto derivado. Tampoco se traducen, y **tampoco son una
+ *    deuda**: traducir la pregunta que hizo un censo sería falsificar la
+ *    fuente. Van entre comillas, y las comillas **son** la marca. Lo que
+ *    escribimos nosotros alrededor —a quién se le preguntó, qué dice la
+ *    licencia, por qué falta el dato local, qué no dice el número— sí se
+ *    traduce.
  * 3. **Contenido pendiente.** La ficha de la ecorregión —vegetación, fauna,
- *    suelos, especies—, las prácticas fechadas, los saberes, los análogos del
- *    mundo y la prosa del clima futuro. Es prosa que escribimos nosotros, se
- *    va a traducir, y hoy no está: son las ~158.000 palabras del renglón de
- *    contenido del plan. **Ésta es la única que lleva marca**, porque es la
- *    única donde el silencio se lee como una falla.
+ *    suelos, especies—, las prácticas fechadas, los saberes y los análogos del
+ *    mundo. Es prosa que escribimos nosotros, se va a traducir, y hoy no está:
+ *    son las ~158.000 palabras del renglón de contenido del plan. **Ésta es la
+ *    única que lleva marca**, porque es la única donde el silencio se lee como
+ *    una falla.
  *
  * La marca es un «ES» chico al lado del título de la sección, con la
  * explicación en su `title`, más una oración en la nota al pie. Sólo aparece
@@ -52,7 +54,7 @@ import { resolverBioma, analogosDeKoppen } from '@/lib/contexto';
 import { fichaClimaFuturo } from '@/lib/climaFuturo';
 import { ATRIBUCION_RESOLVE } from '@/lib/ecorregiones';
 import { Cautela } from './Cautela';
-import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { MarcaCastellano } from '@/components/MarcaCastellano';
 import { useEcorregion } from '@/lib/useEcorregion';
 import { useSaberes } from '@/lib/useSaberes';
@@ -96,6 +98,7 @@ interface Props {
 export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrAClima }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
+  const oracion = useOracion();
   // El mismo caso legítimo de `useLocale()` que `MarcaCastellano`: la nota al
   // pie habla *de* un texto que no se tradujo, y en castellano no existe.
   const enOtroIdioma = useLocale() !== DEFAULT_LOCALE;
@@ -345,8 +348,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
 
       {bioma.aviso && (
         <p className="text-[11px] text-ink-700/70 leading-relaxed bg-bone-50 border border-bone-200 rounded-lg p-2.5">
-          {bioma.aviso}
-          <MarcaCastellano />
+          {oracion(bioma.aviso)}
         </p>
       )}
 
@@ -575,7 +577,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </a>
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               {t('Foto del registro al {fecha} · {licencia}. El registro se mueve; esta tabla no.', {
-                fecha: FECHA_REGISTRO_AR, licencia: FUENTE_REGISTRO_AR.licencia,
+                fecha: t(FECHA_REGISTRO_AR), licencia: FUENTE_REGISTRO_AR.licencia,
               })}
             </p>
           </div>
@@ -751,7 +753,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
 
           <Cautela claim={t('El censo cuenta personas donde viven, no territorio.')}>
             {t('Y la otra fuente —el {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice si hay tierra indígena inscripta al lado del predio.', {
-              organismo: REGISTRO_CL_FALTANTE.organismo, motivo: REGISTRO_CL_FALTANTE.motivo,
+              organismo: REGISTRO_CL_FALTANTE.organismo, motivo: t(REGISTRO_CL_FALTANTE.motivo),
             })}
           </Cautela>
 
@@ -900,7 +902,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <Cautela claim={t('El censo cuenta personas donde viven, no territorio.')}>
             {t('Y la otra fuente —el {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice si hay personería, liderazgo reconocido ni tierra titulada al lado del predio.', {
               organismo: REGISTRO_PY_FALTANTE.organismo,
-              motivo:    REGISTRO_PY_FALTANTE.motivo,
+              motivo:    t(REGISTRO_PY_FALTANTE.motivo),
             })}
           </Cautela>
 
@@ -911,7 +913,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </a>
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               {t('Relevado desde el 9 de noviembre de 2022, durante quince días · {licencia}. El total oficial del país es {total} personas —el {porcentaje}% de {poblacion}—: las {operativo} de estas tablas más {porCarnet} que el Censo Nacional captó aparte, por declarar que tienen carnet indígena, y que ningún cuadro abre por departamento. Los nombres van como los escribe el cuadro: los archivos que publica el INE no traen tildes, aunque su propia publicación escriba Nivaclé, Angaité, Guaraní y Tavyterã.', {
-                licencia:   FUENTE_CENSO_2022_PY.licencia,
+                licencia:   t(FUENTE_CENSO_2022_PY.licencia),
                 total:      formatearNumero(CENSO_PY_PAIS.total),
                 porcentaje: PORCENTAJE_PAIS_PY,
                 poblacion:  formatearNumero(CENSO_PY_PAIS.poblacionPais),
@@ -981,7 +983,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <Cautela claim={t('Esta respuesta es departamental y no baja.')}>
             {t('Los anexos del INEI abren por edad, por sexo y por área urbana o rural, pero no por provincia ni por distrito. Y la otra fuente —la {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice qué comunidades hay al lado del predio ni si están tituladas.', {
               organismo: REGISTRO_PE_FALTANTE.organismo,
-              motivo:    REGISTRO_PE_FALTANTE.motivo,
+              motivo:    t(REGISTRO_PE_FALTANTE.motivo),
             })}
           </Cautela>
 
@@ -992,7 +994,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </a>
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               {t('Momento censal del 22 de octubre de 2017 · {licencia}. En todo el país son {personas} personas —el {porcentaje}% de {censadas} censadas de 12 y más años—. Los números son los de la publicación final, que recodifica las respuestas: dan 5.179.774 quechuas donde los primeros perfiles difundidos daban 5.176.809.', {
-                licencia:   FUENTE_CENSO_2017_PE.licencia,
+                licencia:   t(FUENTE_CENSO_2017_PE.licencia),
                 personas:   formatearNumero(CENSO_PE_PAIS.indigena),
                 porcentaje: PORCENTAJE_PAIS_PE,
                 censadas:   formatearNumero(CENSO_PE_PAIS.censada12),
@@ -1093,7 +1095,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <Cautela claim={t('Esto no dice dónde están las tierras indígenas.')}>
             {t('Las demarca y publica la {organismo}, y no está acá: {motivo}. Así que esta sección no dice si el predio linda con una tierra demarcada ni en qué etapa está.', {
               organismo: REGISTRO_BR_FALTANTE.organismo,
-              motivo:    REGISTRO_BR_FALTANTE.motivo,
+              motivo:    t(REGISTRO_BR_FALTANTE.motivo),
             })}
           </Cautela>
 
@@ -1104,7 +1106,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </a>
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               {t('{licencia}. En todo el país son {personas} personas —el {porcentaje}% de {poblacion} habitantes—, en {municipios} municipios.', {
-                licencia:   FUENTE_CENSO_2022_BR.licencia,
+                licencia:   t(FUENTE_CENSO_2022_BR.licencia),
                 personas:   formatearNumero(CENSO_BR_PAIS.indigena),
                 porcentaje: PORCENTAJE_PAIS_BR,
                 poblacion:  formatearNumero(CENSO_BR_PAIS.poblacion),
@@ -1200,8 +1202,8 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <Cautela claim={t('Esto cuenta lengua, no identidad.')}>
             {t('El cuestionario que se le hizo a toda la población pregunta si la persona habla una lengua indígena, y son {hablantes} en el país. La pregunta por considerarse indígena se hizo aparte, en el cuestionario ampliado —que es una muestra— y da alrededor de {aproximado}: cerca de tres veces más gente. Esa cifra no está acá porque {porQue}. Así que este número deja afuera a la mayoría de las personas indígenas de México, y no es un error del censo: es otra pregunta.', {
               hablantes:  formatearNumero(CENSO_MX_PAIS.hablantes),
-              aproximado: AUTOADSCRIPCION_MX.aproximado,
-              porQue:     AUTOADSCRIPCION_MX.porQueNoEstaPorMunicipio,
+              aproximado: t(AUTOADSCRIPCION_MX.aproximado),
+              porQue:     t(AUTOADSCRIPCION_MX.porQueNoEstaPorMunicipio),
             })}
           </Cautela>
 
@@ -1244,7 +1246,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <Cautela claim={t('Esto no dice qué pueblos son.')}>
             {t('El censo no desagrega por pueblo, y la lista de los 71 pueblos la publica el {organismo}: no está acá porque {motivo}.', {
               organismo: REGISTRO_MX_FALTANTE.organismo,
-              motivo:    REGISTRO_MX_FALTANTE.motivo,
+              motivo:    t(REGISTRO_MX_FALTANTE.motivo),
             })}
           </Cautela>
 
@@ -1256,12 +1258,12 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               {t('{atribucion}. {licencia}. En todo el país son {personas} personas —el {porcentaje}% de {tresYMas} de 3 años y más—, en {municipios} municipios. {transformacion}.', {
                 atribucion:     FUENTE_CENSO_2020_MX.atribucion,
-                licencia:       FUENTE_CENSO_2020_MX.licencia,
+                licencia:       t(FUENTE_CENSO_2020_MX.licencia),
                 personas:       formatearNumero(CENSO_MX_PAIS.hablantes),
                 porcentaje:     PORCENTAJE_PAIS_MX,
                 tresYMas:       formatearNumero(CENSO_MX_PAIS.tresYMas),
                 municipios:     formatearNumero(CENSO_MX_PAIS.municipios),
-                transformacion: FUENTE_CENSO_2020_MX.transformacion,
+                transformacion: t(FUENTE_CENSO_2020_MX.transformacion),
               })}
             </p>
           </div>
@@ -1390,8 +1392,8 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
 
             <Cautela claim={t('Falta la otra fuente.')}>
               {t('No se encontró {organismo}: {motivo}. O sea que acá hay censo y no hay registro, y las dos cosas contestan preguntas distintas.', {
-                organismo: REGISTRO_GT_FALTANTE.organismo,
-                motivo:    REGISTRO_GT_FALTANTE.motivo,
+                organismo: t(REGISTRO_GT_FALTANTE.organismo),
+                motivo:    t(REGISTRO_GT_FALTANTE.motivo),
               })}
             </Cautela>
 
@@ -1403,7 +1405,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <p className="text-[10px] text-ink-700/50 leading-relaxed">
                 {t('{atribucion}. {licencia}. En todo el país son {maya} personas del pueblo Maya —el {pctMaya}%—, {xinka} Xinka —el {pctXinka}%— y {garifuna} Garífuna, sobre {poblacion} personas censadas en {municipios} municipios. La pregunta se le hizo a toda la población y las categorías del cuadro suman exactamente ese total: no hay «no declarado».', {
                   atribucion: FUENTE_CENSO_2018_GT.atribucion,
-                  licencia:   FUENTE_CENSO_2018_GT.licencia,
+                  licencia:   t(FUENTE_CENSO_2018_GT.licencia),
                   maya:       formatearNumero(CENSO_GT_PAIS.maya),
                   pctMaya:    PORCENTAJES_PAIS_GT.maya,
                   xinka:      formatearNumero(CENSO_GT_PAIS.xinka),
@@ -1431,7 +1433,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             y con la lista de lo que no dice, que es la parte importante. */}
         {paisNac && <>
           <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
-            {paisNac.operativo} · {paisNac.pais}
+            {paisNac.operativo} · {t(paisNac.pais)}
           </p>
 
           <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
@@ -1452,7 +1454,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                     personas:   formatearNumero(paisNac.total),
                     porcentaje: pct,
                     base:       formatearNumero(paisNac.base),
-                    baseDice:   paisNac.baseDice,
+                    baseDice:   t(paisNac.baseDice),
                   }, texto => <strong className="text-ink-700">{texto}</strong>)
                   : tr('*{personas} personas* en todo el país, el {porcentaje}% según {organismo}.', {
                     personas:   formatearNumero(paisNac.total),
@@ -1474,18 +1476,18 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 return tr('El {porcentaje}% de las {base} {baseDice} contestó que sí. *{organismo} no publica un total de personas*, así que acá no hay uno: sacarlo del porcentaje sería una estimación nuestra.', {
                   porcentaje: pct,
                   base:       formatearNumero(base),
-                  baseDice,
+                  baseDice: t(baseDice),
                   organismo:  paisNac.organismoSigla,
                 }, texto => <strong className="text-ink-700">{texto}</strong>);
               })()}
             </p>
 
-            {/* La pregunta y el universo van como los publicó el organismo:
-                son citas, y las comillas son la marca. Lo único que se
-                traduce es el rótulo que las presenta. */}
+            {/* La pregunta va como la publicó el organismo: es una cita, y las
+                comillas son la marca. A quién se le preguntó lo contamos
+                nosotros, y eso sí se traduce. */}
             <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
               {t('La pregunta fue «{pregunta}» · {universo}', {
-                pregunta: paisNac.pregunta, universo: paisNac.universo,
+                pregunta: paisNac.pregunta, universo: t(paisNac.universo),
               })}
             </p>
 
@@ -1494,7 +1496,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 {paisNac.desglose.map(d => (
                   <span key={d.etiqueta}
                     className="text-[10px] px-1.5 py-0.5 bg-white rounded border border-bone-200 text-ink-700/70">
-                    {d.etiqueta} {formatearNumero(d.personas)}
+                    {t(d.etiqueta)} {formatearNumero(d.personas)}
                   </span>
                 ))}
               </div>
@@ -1505,13 +1507,13 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               es, exactamente, el «por qué». */}
           <Cautela claim={t('No hay dato del lugar del predio.')}>
             {t('Es el número de todo el país y nada más: {porQue}.', {
-              porQue: paisNac.porQueNoHayDatoLocal,
+              porQue: t(paisNac.porQueNoHayDatoLocal),
             })}
             <ul className="mt-1.5 space-y-1">
               {paisNac.loQueNoDice.map((dice, i) => (
                 <li key={i} className="flex gap-1.5">
                   <span className="text-clay-400 shrink-0">·</span>
-                  <span>{dice}</span>
+                  <span>{t(dice)}</span>
                 </li>
               ))}
             </ul>
@@ -1523,7 +1525,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <ExternalLink className="w-3 h-3 shrink-0" /> {paisNac.fuente.label}
             </a>
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
-              {paisNac.organismo} ({paisNac.organismoSigla}). {paisNac.licencia}.
+              {paisNac.organismo} ({paisNac.organismoSigla}). {t(paisNac.licencia)}.
             </p>
             {/* Statistics Canada exige esta frase textual en cualquier producto
                 derivado. No es decorativa: es la condición de la licencia. */}
@@ -1604,7 +1606,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </a>
           ))}
         </div>
-        {analogos.aviso && <p className="text-[10px] text-ink-700/60 leading-relaxed mt-2">{analogos.aviso}</p>}
+        {analogos.aviso && <p className="text-[10px] text-ink-700/60 leading-relaxed mt-2">{oracion(analogos.aviso)}</p>}
       </Seccion>}
 
       {/* ── El clima al que va el predio ────────────────────────────────────
@@ -1656,7 +1658,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 <ul className="space-y-1">
                   {futuro.consecuencias.map((c, i) => (
                     <li key={i} className="text-[11px] text-ink-700/75 leading-relaxed flex gap-1.5">
-                      <span className="text-water-700 mt-0.5">→</span><span>{c}</span>
+                      <span className="text-water-700 mt-0.5">→</span><span>{t(c)}</span>
                     </li>
                   ))}
                 </ul>
@@ -1683,7 +1685,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                   ))}
                 </ul>
                 {futuro.analogos.aviso && (
-                  <p className="text-[10px] text-ink-700/60 leading-relaxed mt-2">{futuro.analogos.aviso}</p>
+                  <p className="text-[10px] text-ink-700/60 leading-relaxed mt-2">{oracion(futuro.analogos.aviso)}</p>
                 )}
               </div>
             )}
@@ -1693,10 +1695,10 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <div className="border-t border-water-200 pt-2 space-y-1.5">
               <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1">
                 <AlertTriangle className="w-3 h-3 shrink-0 mt-0.5 text-clay-700/60" />
-                {futuro.horizonte}
+                {t(futuro.horizonte)}
               </p>
               {futuro.advertencias.map((aviso, i) => (
-                <p key={i} className="text-[9px] text-ink-700/50 leading-relaxed pl-4">{aviso}</p>
+                <p key={i} className="text-[9px] text-ink-700/50 leading-relaxed pl-4">{t(aviso)}</p>
               ))}
             </div>
           </div>
@@ -1719,8 +1721,8 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           acá abajo y no al lado de cada párrafo: ver el encabezado. */}
       <p className="text-[9px] text-ink-700/45 leading-tight pt-1 border-t border-bone-200">
         {t('Contenido curado de divulgación, derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades y fuentes de tu zona, que siempre tienen el conocimiento más preciso del lugar.')}
-        {enOtroIdioma && <> {t('Las secciones marcadas con «ES» siguen en castellano: la traducción de las fichas del territorio está en curso.')}</>}
-        {bioma.ecorregion && <> {ATRIBUCION_RESOLVE}</>}
+        {enOtroIdioma && <> {t('Las secciones marcadas con «ES» están en castellano: las fichas del territorio todavía no se tradujeron.')}</>}
+        {bioma.ecorregion && <> {t(ATRIBUCION_RESOLVE)}</>}
       </p>
     </div>
   );

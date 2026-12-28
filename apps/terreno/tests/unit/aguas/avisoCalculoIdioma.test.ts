@@ -69,9 +69,9 @@ const expansivo = (nivel: 'medido' | 'posible', lep: number | null = 9.3): Suelo
   nivel, criterio: nivel === 'medido' ? 'vertisol_ssurgo' : 'actividad_arcilla',
   arcilla_pct: 48, cec: 35, actividad: 73, lep_pct: lep,
   taxorder: 'Vertisols',
-  cautela: PRESTADA.cautela,
-  detalle: 'El dato con su umbral.',
-  efecto_hidrologico: PRESTADA.efecto,
+  cautela: [{ clave: PRESTADA.cautela }],
+  detalle: [{ clave: 'El dato con su umbral.' }],
+  efecto_hidrologico: [{ clave: PRESTADA.efecto }],
 });
 
 const CUENCA: EntradaCuencaSalud = {
@@ -490,7 +490,7 @@ describe('el camellón habla portugués', () => {
     });
     const a = r.avisos.find(x => x.id === 'camellon_salidas_sin_seccion')!;
     const frase = traducirParrafo(pt, a.detalle);
-    expect(frase).toContain('a lâmina da tormenta');
+    expect(frase).toContain('a lâmina da chuva');
     expect(frase).toContain('o grupo hidrológico do solo');
     expect(frase).toContain('a classe textural do solo do canal');
     expect(frase).toContain(UNION_DE_LISTA);
@@ -562,7 +562,7 @@ describe('los cuatro motores del bloque de confianza hablan portugués', () => {
     const seccion = dimensionarCauce(CAUCE)!;
     const tormenta = seccion.avisos.find(a => a.id === 'cauce_tormenta_de_diseno')!;
     expect(enPt(tormenta.titulo))
-      .toBe('Dimensionado contra a tormenta de 10 anos e 24 h');
+      .toBe('Dimensionado para a chuva de 10 anos e 24 h');
 
     // el suelo en el papel: la planilla de replanteo.
     const planilla = avisoPlanillaExpansivo({ expansivo: expansivo('medido') })!;

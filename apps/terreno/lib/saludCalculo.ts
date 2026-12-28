@@ -35,7 +35,7 @@ import {
   DERIVA_MAX_FRACCION_PENDIENTE, DERIVA_MIN_DRENAJE_PCT,
 } from './keylineGeometria';
 import { DUR_MIN_MIN } from './tormenta';
-import type { Aviso } from './aviso';
+import { avisoGuardado, avisosGuardados, type Aviso } from './aviso';
 
 // ─── Las oraciones ────────────────────────────────────────────────────────────
 
@@ -380,10 +380,7 @@ export function confianzaCuenca(e: EntradaCuencaSalud): Confianza {
       },
       detalle: [
         { clave: AVISOS.expansivoCuencaDetalle },
-        // La cautela la escribe `lib/sueloExpansivo.ts`, que todavía no
-        // declara sus oraciones: viaja con su castellano por clave y sale en
-        // castellano hasta que ese módulo tenga este mismo tratamiento.
-        { clave: e.expansivo.cautela },
+        ...avisosGuardados(e.expansivo.cautela),
       ],
     });
   }
@@ -503,9 +500,9 @@ export function confianzaRepresa(e: EntradaRepresaSalud): Confianza {
       detalle: [
         // El efecto y la cautela son de `lib/sueloExpansivo.ts`: ver el aviso
         // homólogo de la cuenca.
-        { clave: e.expansivo.efecto_hidrologico },
+        ...avisosGuardados(e.expansivo.efecto_hidrologico),
         { clave: AVISOS.expansivoRepresaDetalle },
-        { clave: e.expansivo.cautela },
+        ...avisosGuardados(e.expansivo.cautela),
       ],
     });
   }
@@ -528,7 +525,8 @@ export function confianzaRepresa(e: EntradaRepresaSalud): Confianza {
 export interface EntradaErosionSalud {
   area_ha:        number;
   usle_c:         number | null;
-  nota_cobertura: string;
+  /** La oración del panel de erosión; de un informe guardado puede venir como texto. */
+  nota_cobertura: Aviso | string;
   fuenteDem?:     FuenteRelieve | null;
   /** Paso del ráster de relieve realmente leído (m), si la fuente tiene más de uno. */
   pasoFuenteDemM?:  number | null;
@@ -556,9 +554,7 @@ export function confianzaErosion(e: EntradaErosionSalud): Confianza {
       id: 'cobertura_magnitud', nivel: 'ok',
       titulo: { clave: AVISOS.coberturaMagnitud },
       detalle: [
-        // La nota la escribe el panel que llama, no este módulo: viaja con su
-        // propio castellano por clave.
-        { clave: e.nota_cobertura },
+        avisoGuardado(e.nota_cobertura),
         { clave: AVISOS.coberturaMagnitudDetalle },
       ],
     });
@@ -792,7 +788,7 @@ export function avisoSwalesExpansivo(e: EntradaSwalesSalud): AvisoCalculo | null
       ...vaciadoEntreLosDos(e.ksat_mm_h),
       bandaPublicada(),
       { clave: AVISOS.swalesExpansivoDetalle },
-      { clave: x.cautela },
+      ...avisosGuardados(x.cautela),
     ],
   };
 }
@@ -875,7 +871,7 @@ export function avisoKeylineExpansivo(e: EntradaKeylineSalud): AvisoCalculo | nu
       },
       cuenta,
       { clave: AVISOS.keylineGrietasPorElArado },
-      { clave: x.cautela },
+      ...avisosGuardados(x.cautela),
     ],
   };
 }

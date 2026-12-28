@@ -15,6 +15,7 @@ import { describe, it, expect } from 'vitest';
 import { calcularPastoreo, forrajePorLluvia } from '@/lib/pastoreo';
 import { consumoEV_kgMS_dia, EM_FORRAJE } from '@/lib/produccion';
 import { parcelasNecesarias, descansoLogrado, TOPE_CONDUCTA_D, topeRebrote } from '@/lib/manejos';
+import { textoDeAviso } from '@/lib/aviso';
 
 const BASE = {
   area_ha: 120,
@@ -99,38 +100,38 @@ describe('las advertencias', () => {
     // Con 14 días de descanso —crecimiento rápido— el tope es 4 días.
     const r = calcularPastoreo({ ...BASE, descanso_objetivo_d: 14, dias_ocupacion: 6 })!;
     expect(topeRebrote(14)).toBe(4);
-    expect(r.advertencias.some(a => a.includes('rebrote'))).toBe(true);
+    expect(r.advertencias.some(a => textoDeAviso(a).includes('rebrote'))).toBe(true);
   });
 
   it('avisa por querencia cuando pasa los 3 días pero la planta todavía aguanta', () => {
     const r = calcularPastoreo({ ...BASE, descanso_objetivo_d: 42, dias_ocupacion: 5 })!;
     expect(5).toBeGreaterThan(TOPE_CONDUCTA_D);
     expect(5).toBeLessThanOrEqual(topeRebrote(42));
-    expect(r.advertencias.some(a => a.includes('querencia'))).toBe(true);
-    expect(r.advertencias.some(a => a.includes('rebrote vuelve'))).toBe(false);
+    expect(r.advertencias.some(a => textoDeAviso(a).includes('querencia'))).toBe(true);
+    expect(r.advertencias.some(a => textoDeAviso(a).includes('rebrote vuelve'))).toBe(false);
   });
 
   it('en sobrepastoreo dice que ajustar la carga rinde más que rotar', () => {
     const r = calcularPastoreo({ ...BASE, n_animales: 600 })!;
     expect(r.balance_pct).toBeLessThan(100);
-    expect(r.advertencias.some(a => a.includes('rinde más que rotar'))).toBe(true);
+    expect(r.advertencias.some(a => textoDeAviso(a).includes('rinde más que rotar'))).toBe(true);
   });
 
   it('con carga ajustada trae la asimetría del uso conservador', () => {
     const r = calcularPastoreo({ ...BASE, n_animales: 30 })!;
     expect(r.balance_pct).toBeGreaterThanOrEqual(100);
     expect(r.balance_pct).toBeLessThan(130);
-    expect(r.advertencias.some(a => a.includes('sequía severa'))).toBe(true);
+    expect(r.advertencias.some(a => textoDeAviso(a).includes('sequía severa'))).toBe(true);
   });
 
   it('cuando todo cierra, recuerda que se mueve por la altura y no por el calendario', () => {
     const r = calcularPastoreo({ ...BASE, n_animales: 25, dias_ocupacion: 2 })!;
-    expect(r.advertencias.some(a => a.includes('altura es una medición'))).toBe(true);
+    expect(r.advertencias.some(a => textoDeAviso(a).includes('altura es una medición'))).toBe(true);
   });
 
   it('avisa cuando el descanso cae fuera de la banda de reposición de reservas', () => {
     const r = calcularPastoreo({ ...BASE, descanso_objetivo_d: 60, dias_ocupacion: 6 })!;
-    expect(r.advertencias.some(a => a.includes('reposición de reservas'))).toBe(true);
+    expect(r.advertencias.some(a => textoDeAviso(a).includes('reposición de reservas'))).toBe(true);
   });
 });
 

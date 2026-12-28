@@ -121,6 +121,7 @@ import {
   actividadDeLasCapas,
   AVISO_ACTIVIDAD_RADICULAR,
 } from './actividadRadicular';
+import type { Aviso } from './aviso';
 import { avisoDelAguaInicial } from './aguaDelPerfil';
 import { avisoDelEscurrimiento } from './escurrimientoForraje';
 
@@ -1095,31 +1096,18 @@ export const LA_DISTRIBUCION_ES_DEL_PASADO = {
 
 /** El aviso de la cadena continua, que sale siempre. */
 export const AVISO_DE_LA_CADENA = {
-  advertencia:
-    'El agua del perfil al arranque de cada temporada no se midió: sale del balance continuo, o '
-    + 'sea de lo que dejó la temporada anterior, y por eso las primeras temporadas de la serie no '
-    + 'entran. La cadena no acumula nieve, pero con la Eo del modelo eso mueve el p10 menos del '
-    + '1 %. Lo que sí pesa es la demanda atmosférica de fuera de temporada, que el trabajo '
-    + 'original nunca corrió: según cómo se la trate, el p10 se mueve hasta 3,3 veces.',
+  advertencia: 'El agua del perfil al arranque de cada temporada no se midió: sale del balance continuo, o sea de lo que dejó la temporada anterior, y por eso las primeras temporadas de la serie no entran. La cadena no acumula nieve, pero con la Eo del modelo eso mueve el p10 menos del 1 %. Lo que sí pesa es la demanda atmosférica de fuera de temporada, que el trabajo original nunca corrió: según cómo se la trate, el p10 se mueve hasta 3,3 veces.',
 } as const;
 
 /** El aviso de la ventana fija, que también sale siempre. */
 export const AVISO_DE_LA_VENTANA: AvisoDeCorte = {
-  aviso:
-    'La temporada de todos los años usa la misma ventana de calendario que declaraste para tu '
-    + 'corte. El pastizal no rebrota el mismo día todos los años, y no hay forma de saber qué día '
-    + 'rebrotó en un año pasado: corriendo el arranque quince días el índice del año seco se mueve '
-    + 'hasta un 24 %, así que la ventana es una declaración y no un dato.',
+  aviso: 'La temporada de todos los años usa la misma ventana de calendario que declaraste para tu corte. El pastizal no rebrota el mismo día todos los años, y no hay forma de saber qué día rebrotó en un año pasado: corriendo el arranque quince días el índice del año seco se mueve hasta un 24 %, así que la ventana es una declaración y no un dato.',
   sesgo: 'desconocido',
 };
 
 /** El aviso del año seco, que es el más útil y el más frágil. */
 export const AVISO_DEL_ANIO_SECO: AvisoDeCorte = {
-  aviso:
-    'El número del año seco es el que sirve para dimensionar la carga, y es también el más '
-    + 'frágil: medido, un 14 % de error en la demanda atmosférica mueve el forraje de la mediana '
-    + 'un 16 % y el del peor año hasta un 55 %, porque con el agua muy limitada el índice no '
-    + 'responde en proporción. Tomalo como un orden de magnitud del año malo, no como una cifra.',
+  aviso: 'El número del año seco es el que sirve para dimensionar la carga, y es también el más frágil: medido, un 14 % de error en la demanda atmosférica mueve el forraje de la mediana un 16 % y el del peor año hasta un 55 %, porque con el agua muy limitada el índice no responde en proporción. Tomalo como un orden de magnitud del año malo, no como una cifra.',
   sesgo: 'desconocido',
 };
 
@@ -1130,14 +1118,7 @@ export const AVISO_DEL_ANIO_SECO: AvisoDeCorte = {
  * original nunca corrió ninguno.
  */
 export const AVISO_DEL_INVIERNO: AvisoDeCorte = {
-  aviso:
-    'Con cuánta agua arranca cada temporada sale de correr el balance fuera de temporada, que es '
-    + 'la única forma de no inventar ese dato y es también lo que el trabajo original nunca hizo: '
-    + 'ellos lo medían con sonda de neutrones el 15 de abril. Medido, según cómo se trate la '
-    + 'demanda atmosférica de fuera de temporada el p10 de la distribución se mueve hasta 3,3 '
-    + 'veces. La mediana y el orden de los años aguantan; el valor de la cola seca no es una '
-    + 'cifra. Contra los doce índices que el trabajo publica la cadena lee ALTO, con un sesgo '
-    + 'medido de +0,13.',
+  aviso: 'Con cuánta agua arranca cada temporada sale de correr el balance fuera de temporada, que es la única forma de no inventar ese dato y es también lo que el trabajo original nunca hizo: ellos lo medían con sonda de neutrones el 15 de abril. Medido, según cómo se trate la demanda atmosférica de fuera de temporada el p10 de la distribución se mueve hasta 3,3 veces. La mediana y el orden de los años aguantan; el valor de la cola seca no es una cifra. Contra los doce índices que el trabajo publica la cadena lee ALTO, con un sesgo medido de +0,13.',
   sesgo: 'alto',
 };
 
@@ -1309,7 +1290,7 @@ export interface IndicesPorAnio {
    * escurrimiento y la otra sin él se multiplican mal en los dos sentidos.
    */
   escurrimiento: boolean;
-  advertencias: string[];
+  advertencias: (string | Aviso)[];
   avisos: AvisoDeCorte[];
 }
 
@@ -1539,7 +1520,7 @@ export function indicesPorAnio(e: EntradasIndicesPorAnio): IndicesPorAnio | null
   //
   // Un aviso que sale siempre no avisa nada: es la forma más barata de que
   // alguien deje de leerlos. Así que las dos se recalculan sobre las ventanas.
-  const advertencias = advertenciasDelBalance.filter(
+  const advertencias: (string | Aviso)[] = advertenciasDelBalance.filter(
     a => a !== ADVERTENCIAS.temporada_fuera_de_rango && a !== ADVERTENCIAS.eo_fuera_de_rango,
   );
   const largo = dentro[0]!.i1 - dentro[0]!.i0 + 1;
@@ -1569,16 +1550,12 @@ export function indicesPorAnio(e: EntradasIndicesPorAnio): IndicesPorAnio | null
   if (!sembrada) advertencias.push(AVISO_DE_LA_CADENA.advertencia);
   if (descartados > 0) {
     advertencias.push(
-      `${descartados} de las ${anios.length} temporadas quedan marcadas y no entran en la `
-      + 'distribución: el índice todavía se mueve más del umbral según con cuánta agua se '
-      + 'arranque la cadena.',
+      { clave: '{afuera} de las {total} temporadas quedan marcadas y no entran en la distribución: el índice todavía se mueve más del umbral según con cuánta agua se arranque la cadena.', datos: { afuera: descartados, total: anios.length } },
     );
   }
   if (descartados === anios.length) {
     advertencias.push(
-      'Ninguna temporada converge: en este punto el perfil nunca se llena, así que el agua '
-      + 'inicial no se olvida y la serie no alcanza para dar una distribución. Hace falta medir '
-      + 'el agua del suelo.',
+      'Ninguna temporada converge: en este punto el perfil nunca se llena, así que el agua inicial no se olvida y la serie no alcanza para dar una distribución. Hace falta medir el agua del suelo.',
     );
   }
 

@@ -53,10 +53,11 @@ export function crearCuencaGuardada(
   resultado: ResultadoCuenca,
   expandida: boolean,
   existentes: CuencaGuardada[],
+  t: Traductor = interpolar,
 ): CuencaGuardada {
   return {
     id:     crypto.randomUUID(),
-    nombre: nombreLibre(existentes),
+    nombre: nombreLibre(existentes, t),
     creada: new Date().toISOString(),
     color:  COLORES_CUENCA[existentes.length % COLORES_CUENCA.length]!,
     // sin celdas: ver el docstring del módulo
@@ -67,14 +68,14 @@ export function crearCuencaGuardada(
   };
 }
 
-/** "Cuenca 1", "Cuenca 2"… salteando los números que ya están tomados. */
-function nombreLibre(existentes: CuencaGuardada[]): string {
+/** "Cuenca 1", "Cuenca 2"… salteando los tomados, en el idioma de quien archiva. */
+function nombreLibre(existentes: CuencaGuardada[], t: Traductor): string {
   const usados = new Set(existentes.map(c => c.nombre));
   for (let n = 1; n <= existentes.length + 1; n++) {
-    const nombre = `Cuenca ${n}`;
+    const nombre = t('Cuenca {n}', { n });
     if (!usados.has(nombre)) return nombre;
   }
-  return `Cuenca ${existentes.length + 1}`;
+  return t('Cuenca {n}', { n: existentes.length + 1 });
 }
 
 /**
