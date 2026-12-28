@@ -34,7 +34,7 @@ export default async function HelpArticlePage({
   return (
     <Section>
       <Container className="max-w-3xl">
-        <Link href="/ayuda" className="inline-flex items-center gap-1 text-sm text-mute hover:text-ink-950">
+        <Link href="/ayuda" className="inline-flex items-center gap-1 text-sm text-ink-800/70 hover:text-ink-950">
           <ChevronLeft size={14} /> Centro de ayuda
         </Link>
         {article.categories && (

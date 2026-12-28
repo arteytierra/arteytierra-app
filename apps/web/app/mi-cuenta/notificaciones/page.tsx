@@ -33,16 +33,16 @@ export default async function NotificationsPage() {
   return (
     <main className="container mx-auto max-w-3xl px-4 py-10">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="font-display text-3xl text-ink">Notificaciones</h1>
+        <h1 className="font-display text-3xl text-ink-950">Notificaciones</h1>
         {unread > 0 && (
           <form action={async () => { await markAllNotificationsReadAction(); }}>
-            <button className="text-sm text-mute hover:text-ink">Marcar todas como leídas</button>
+            <button className="text-sm text-ink-800/70 hover:text-ink-950">Marcar todas como leídas</button>
           </form>
         )}
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-lg border border-ink/10 p-12 text-center text-mute">
+        <div className="rounded-lg border border-ink-950/10 p-12 text-center text-ink-800/70">
           Todo al día 🌱
         </div>
       ) : (
@@ -51,15 +51,15 @@ export default async function NotificationsPage() {
             const inner = (
               <div
                 className={`rounded-lg border p-4 ${
-                  n.read_at ? 'border-ink/5 opacity-70' : 'border-leaf/30 bg-leaf/[0.04]'
+                  n.read_at ? 'border-ink-950/5' : 'border-moss-700/30 bg-moss-700/[0.04]'
                 }`}
               >
-                <div className="text-[11px] uppercase tracking-wide text-mute">
+                <div className="text-[11px] uppercase tracking-wide text-ink-800/70">
                   {KIND_LABELS[n.kind] ?? n.kind}
                 </div>
-                <div className="font-medium text-ink mt-0.5">{n.title}</div>
-                {n.body && <div className="text-sm text-mute mt-1">{n.body}</div>}
-                <div className="text-[11px] text-mute mt-1.5">
+                <div className={`font-medium mt-0.5 ${n.read_at ? 'text-ink-800/70' : 'text-ink-950'}`}>{n.title}</div>
+                {n.body && <div className="text-sm text-ink-800/70 mt-1">{n.body}</div>}
+                <div className="text-[11px] text-ink-800/70 mt-1.5">
                   {new Date(n.created_at).toLocaleString('es-AR')}
                 </div>
               </div>

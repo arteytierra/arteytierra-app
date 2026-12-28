@@ -151,11 +151,11 @@ export function NotificationBell({ userId: userIdProp }: { userId?: string | nul
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-ink/5"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-ink-950/5"
         aria-label="Notificaciones"
         aria-expanded={open}
       >
-        <Bell className="h-5 w-5 text-ink" />
+        <Bell className="h-5 w-5 text-ink-950" />
         <AnimatePresence>
           {unread > 0 && (
             <motion.span
@@ -164,7 +164,7 @@ export function NotificationBell({ userId: userIdProp }: { userId?: string | nul
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.4, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-              className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-leaf px-1 text-[10px] font-bold text-bone tabular-nums"
+              className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-moss-700 px-1 text-[10px] font-bold text-bone-50 tabular-nums"
             >
               {unread > 99 ? '99+' : unread}
             </motion.span>
@@ -179,13 +179,13 @@ export function NotificationBell({ userId: userIdProp }: { userId?: string | nul
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -6, scale: 0.98 }}
           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute right-0 z-50 mt-2 w-[360px] max-h-[480px] overflow-auto rounded-lg border border-ink/10 bg-bone shadow-xl origin-top-right">
-          <div className="sticky top-0 flex items-center justify-between border-b border-ink/10 bg-bone px-4 py-2.5">
-            <div className="font-medium text-ink">Notificaciones</div>
+          className="absolute right-0 z-50 mt-2 w-[360px] max-h-[480px] overflow-auto rounded-lg border border-ink-950/10 bg-bone-50 shadow-xl origin-top-right">
+          <div className="sticky top-0 flex items-center justify-between border-b border-ink-950/10 bg-bone-50 px-4 py-2.5">
+            <div className="font-medium text-ink-950">Notificaciones</div>
             {unread > 0 && (
               <button
                 onClick={onMarkAll}
-                className="inline-flex items-center gap-1 text-xs text-mute hover:text-ink"
+                className="inline-flex items-center gap-1 text-xs text-ink-800/70 hover:text-ink-950"
               >
                 <CheckCheck className="h-3.5 w-3.5" /> Marcar todas
               </button>
@@ -193,43 +193,41 @@ export function NotificationBell({ userId: userIdProp }: { userId?: string | nul
           </div>
 
           {loading && items.length === 0 ? (
-            <div className="p-6 text-center text-sm text-mute">Cargando…</div>
+            <div className="p-6 text-center text-sm text-ink-800/70">Cargando…</div>
           ) : items.length === 0 ? (
-            <div className="p-6 text-center text-sm text-mute">Todo al día 🌱</div>
+            <div className="p-6 text-center text-sm text-ink-800/70">Todo al día 🌱</div>
           ) : (
             <ul>
               {items.map((it) => (
                 <li
                   key={it.id}
                   onClick={() => onItemClick(it)}
-                  className={`cursor-pointer border-b border-ink/5 px-4 py-3 hover:bg-ink/[0.03] ${
-                    it.read_at ? 'opacity-60' : ''
-                  }`}
+                  className="cursor-pointer border-b border-ink-950/5 px-4 py-3 hover:bg-ink-950/[0.03]"
                 >
                   <div className="flex items-start gap-3">
-                    {!it.read_at && <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-leaf" />}
+                    {!it.read_at && <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-moss-700" />}
                     <div className="flex-1 min-w-0">
-                      <div className="text-[11px] uppercase tracking-wide text-mute">
+                      <div className="text-[11px] uppercase tracking-wide text-ink-800/70">
                         {KIND_LABELS[it.kind] ?? it.kind}
                       </div>
-                      <div className="font-medium text-ink leading-tight">{it.title}</div>
-                      {it.body && <div className="text-sm text-mute mt-0.5 line-clamp-2">{it.body}</div>}
-                      <div className="text-[11px] text-mute mt-1">
+                      <div className={`font-medium leading-tight ${it.read_at ? 'text-ink-800/70' : 'text-ink-950'}`}>{it.title}</div>
+                      {it.body && <div className="text-sm text-ink-800/70 mt-0.5 line-clamp-2">{it.body}</div>}
+                      <div className="text-[11px] text-ink-800/70 mt-1">
                         {new Date(it.created_at).toLocaleString('es-AR', {
                           dateStyle: 'short',
                           timeStyle: 'short',
                         })}
                       </div>
                     </div>
-                    {it.read_at && <Check className="mt-1 h-3.5 w-3.5 text-mute" />}
+                    {it.read_at && <Check className="mt-1 h-3.5 w-3.5 text-ink-800/70" />}
                   </div>
                 </li>
               ))}
             </ul>
           )}
 
-          <div className="sticky bottom-0 border-t border-ink/10 bg-bone px-4 py-2 text-center">
-            <a href="/mi-cuenta/notificaciones" className="text-xs text-mute hover:text-ink">
+          <div className="sticky bottom-0 border-t border-ink-950/10 bg-bone-50 px-4 py-2 text-center">
+            <a href="/mi-cuenta/notificaciones" className="text-xs text-ink-800/70 hover:text-ink-950">
               Ver todas
             </a>
           </div>

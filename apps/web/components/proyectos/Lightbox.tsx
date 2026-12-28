@@ -67,7 +67,7 @@ export function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-ink-950/96 flex items-center justify-center"
+      className="fixed inset-0 z-50 bg-ink-950/95 flex items-center justify-center"
       role="dialog"
       aria-modal="true"
       aria-label={`${nombre} — foto ${indice + 1} de ${total}`}

@@ -13,22 +13,22 @@ export default async function AdminSnapshotsPage() {
     <div className="space-y-6">
       <header className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl text-ink">Snapshots de DB</h1>
-          <p className="text-sm text-mute mt-1">
+          <h1 className="font-display text-2xl text-ink-950">Snapshots de DB</h1>
+          <p className="text-sm text-ink-800/70 mt-1">
             Exportaciones NDJSON por tabla a Storage. Útiles para backup, compliance o migrar a otro stack.
           </p>
         </div>
         <form action={async () => { await runSnapshotAction(); }}>
           <button
             type="submit"
-            className="rounded-md bg-leaf text-bone px-4 py-2 text-sm hover:opacity-90"
+            className="rounded-md bg-moss-700 text-bone-50 px-4 py-2 text-sm hover:opacity-90"
           >
             Crear snapshot ahora
           </button>
         </form>
       </header>
 
-      <div className="overflow-x-auto rounded-xl border border-ink/10 bg-bone-50">
+      <div className="overflow-x-auto rounded-xl border border-ink-950/10 bg-bone-50">
         <table className="w-full text-sm">
           <thead className="text-left bg-bone-100">
             <tr>
@@ -48,8 +48,8 @@ export default async function AdminSnapshotsPage() {
               const totalRows = Object.values(rowCounts).reduce((a, b) => a + b, 0);
               const sizeMb = (Number(s.total_bytes ?? 0) / 1024 / 1024).toFixed(2);
               return (
-                <tr key={s.id} className="border-t border-ink/5">
-                  <td className="px-3 py-2 whitespace-nowrap text-mute">
+                <tr key={s.id} className="border-t border-ink-950/5">
+                  <td className="px-3 py-2 whitespace-nowrap text-ink-800/70">
                     {s.started_at ? new Date(s.started_at).toLocaleString('es-AR') : ''}
                   </td>
                   <td className="px-3 py-2 text-xs">{s.kind}</td>
@@ -59,7 +59,7 @@ export default async function AdminSnapshotsPage() {
                   <td className="px-3 py-2 text-right tabular-nums">{(s.tables ?? []).length}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{totalRows.toLocaleString('es-AR')}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{sizeMb} MB</td>
-                  <td className="px-3 py-2 text-right tabular-nums text-mute">
+                  <td className="px-3 py-2 text-right tabular-nums text-ink-800/70">
                     {s.duration_s ? `${s.duration_s}s` : '—'}
                   </td>
                   <td className="px-3 py-2">
@@ -68,14 +68,14 @@ export default async function AdminSnapshotsPage() {
                     ) : s.error ? (
                       <span className="text-xs text-red-700 truncate max-w-[200px] inline-block">{s.error}</span>
                     ) : (
-                      <span className="text-xs text-mute">—</span>
+                      <span className="text-xs text-ink-800/70">—</span>
                     )}
                   </td>
                 </tr>
               );
             })}
             {snapshots.length === 0 && (
-              <tr><td colSpan={8} className="px-3 py-12 text-center text-mute">Aún no hay snapshots. Crea el primero.</td></tr>
+              <tr><td colSpan={8} className="px-3 py-12 text-center text-ink-800/70">Aún no hay snapshots. Crea el primero.</td></tr>
             )}
           </tbody>
         </table>
@@ -87,7 +87,7 @@ export default async function AdminSnapshotsPage() {
 function StatusBadge({ status }: { status: string }) {
   const map: Record<string, string> = {
     running: 'bg-amber-100 text-amber-800',
-    completed: 'bg-leaf/15 text-leaf',
+    completed: 'bg-moss-700/15 text-moss-700',
     failed: 'bg-red-100 text-red-800',
   };
   return (
@@ -99,6 +99,6 @@ function StatusBadge({ status }: { status: string }) {
 
 async function SnapshotFiles({ snapshotId }: { snapshotId: string }) {
   const files = await listSnapshotFiles(snapshotId);
-  if (files.length === 0) return <span className="text-xs text-mute">—</span>;
+  if (files.length === 0) return <span className="text-xs text-ink-800/70">—</span>;
   return <SnapshotFileDownload snapshotId={snapshotId} files={files} />;
 }

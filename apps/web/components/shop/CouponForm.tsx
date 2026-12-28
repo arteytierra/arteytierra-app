@@ -34,7 +34,7 @@ export function CouponForm({
             </span>
           )}
           {c.freeShipping && (
-            <span className="ml-2 text-xs bg-leaf/15 text-leaf rounded px-1.5 py-0.5">
+            <span className="ml-2 text-xs bg-moss-700/15 text-moss-700 rounded px-1.5 py-0.5">
               envío gratis
             </span>
           )}

@@ -180,7 +180,7 @@ export function CommandK() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.18 }}
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-ink/40 backdrop-blur-sm pt-24 px-4"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-ink-950/40 backdrop-blur-sm pt-24 px-4"
       onClick={() => setOpen(false)}
       role="dialog"
       aria-label="Buscar"
@@ -190,21 +190,21 @@ export function CommandK() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -8, scale: 0.98 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-2xl rounded-xl bg-bone shadow-2xl ring-1 ring-ink/10 overflow-hidden"
+        className="w-full max-w-2xl rounded-xl bg-bone-50 shadow-2xl ring-1 ring-ink-950/10 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-ink/10">
-          <Search className="h-5 w-5 text-mute" />
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-ink-950/10">
+          <Search className="h-5 w-5 text-ink-800/70" />
           <input
             ref={inputRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKey}
             placeholder="Buscar cursos, obras, productos, páginas…"
-            className="flex-1 bg-transparent outline-none text-base placeholder:text-mute"
+            className="flex-1 bg-transparent outline-none text-base placeholder:text-ink-800/70"
           />
-          {loading && <Loader2 className="h-4 w-4 animate-spin text-mute" />}
-          <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-ink/15 bg-ink/5 px-1.5 py-0.5 text-[11px] text-mute">
+          {loading && <Loader2 className="h-4 w-4 animate-spin text-ink-800/70" />}
+          <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-ink-950/15 bg-ink-950/5 px-1.5 py-0.5 text-[11px] text-ink-800/70">
             esc
           </kbd>
         </div>
@@ -212,7 +212,7 @@ export function CommandK() {
         <div className="max-h-[60vh] overflow-y-auto">
           {showRecents && (
             <div className="py-2">
-              <div className="px-4 py-1.5 text-[11px] uppercase tracking-wider text-mute">
+              <div className="px-4 py-1.5 text-[11px] uppercase tracking-wider text-ink-800/70">
                 Búsquedas recientes
               </div>
               {recents.map((r) => (
@@ -220,9 +220,9 @@ export function CommandK() {
                   key={r}
                   type="button"
                   onClick={() => setQ(r)}
-                  className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm hover:bg-ink/5"
+                  className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm hover:bg-ink-950/5"
                 >
-                  <Clock className="h-4 w-4 text-mute" />
+                  <Clock className="h-4 w-4 text-ink-800/70" />
                   <span className="flex-1">{r}</span>
                 </button>
               ))}
@@ -231,7 +231,7 @@ export function CommandK() {
 
           {q.trim().length < 2 && (
             <div className="py-2">
-              <div className="px-4 py-1.5 text-[11px] uppercase tracking-wider text-mute">
+              <div className="px-4 py-1.5 text-[11px] uppercase tracking-wider text-ink-800/70">
                 Ir a
               </div>
               {SHORTCUTS.map((s) => (
@@ -239,9 +239,9 @@ export function CommandK() {
                   key={s.href}
                   type="button"
                   onClick={() => onPick(s.href)}
-                  className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm hover:bg-ink/5"
+                  className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm hover:bg-ink-950/5"
                 >
-                  <ArrowRight className="h-4 w-4 text-mute" />
+                  <ArrowRight className="h-4 w-4 text-ink-800/70" />
                   <span className="flex-1">{s.label}</span>
                 </button>
               ))}
@@ -249,7 +249,7 @@ export function CommandK() {
           )}
 
           {showEmpty && (
-            <div className="px-4 py-12 text-center text-sm text-mute">
+            <div className="px-4 py-12 text-center text-sm text-ink-800/70">
               Sin resultados para "{q}"
             </div>
           )}
@@ -261,7 +261,7 @@ export function CommandK() {
                 const Icon = KIND_ICON[k];
                 return (
                   <div key={k} className="py-1.5">
-                    <div className="px-4 py-1.5 text-[11px] uppercase tracking-wider text-mute flex items-center gap-1.5">
+                    <div className="px-4 py-1.5 text-[11px] uppercase tracking-wider text-ink-800/70 flex items-center gap-1.5">
                       <Icon className="h-3.5 w-3.5" />
                       {SEARCH_LABELS[k].grupo}
                     </div>
@@ -276,25 +276,25 @@ export function CommandK() {
                           onMouseEnter={() => setActive(myIdx)}
                           onClick={() => onPick(hit.href, q)}
                           className={`flex w-full items-center gap-3 px-4 py-2.5 text-left ${
-                            isActive ? 'bg-leaf/10' : 'hover:bg-ink/5'
+                            isActive ? 'bg-moss-700/10' : 'hover:bg-ink-950/5'
                           }`}
                         >
                           {hit.thumb ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={hit.thumb} alt="" className="h-10 w-10 rounded-md object-cover flex-none" />
                           ) : (
-                            <div className="h-10 w-10 rounded-md bg-ink/5 flex-none flex items-center justify-center">
-                              <Icon className="h-4 w-4 text-mute" />
+                            <div className="h-10 w-10 rounded-md bg-ink-950/5 flex-none flex items-center justify-center">
+                              <Icon className="h-4 w-4 text-ink-800/70" />
                             </div>
                           )}
                           <div className="flex-1 min-w-0">
-                            <div className="text-sm font-medium text-ink truncate">{hit.title}</div>
+                            <div className="text-sm font-medium text-ink-950 truncate">{hit.title}</div>
                             {hit.subtitle && (
-                              <div className="text-xs text-mute truncate">{hit.subtitle}</div>
+                              <div className="text-xs text-ink-800/70 truncate">{hit.subtitle}</div>
                             )}
                           </div>
                           {hit.badge && (
-                            <span className="text-[10px] uppercase tracking-wider text-mute bg-ink/5 rounded px-1.5 py-0.5">
+                            <span className="text-[10px] uppercase tracking-wider text-ink-800/70 bg-ink-950/5 rounded px-1.5 py-0.5">
                               {hit.badge}
                             </span>
                           )}
@@ -308,10 +308,10 @@ export function CommandK() {
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-ink/10 px-4 py-2 text-[11px] text-mute">
+        <div className="flex items-center justify-between border-t border-ink-950/10 px-4 py-2 text-[11px] text-ink-800/70">
           <div className="flex items-center gap-3">
-            <span><kbd className="bg-ink/5 rounded px-1">↑↓</kbd> navegar</span>
-            <span><kbd className="bg-ink/5 rounded px-1">↵</kbd> ir</span>
+            <span><kbd className="bg-ink-950/5 rounded px-1">↑↓</kbd> navegar</span>
+            <span><kbd className="bg-ink-950/5 rounded px-1">↵</kbd> ir</span>
           </div>
           <div className="inline-flex items-center gap-1">
             <CmdIcon className="h-3 w-3" /> K

@@ -46,21 +46,21 @@ export function HelpArticleEditor({
             title: e.target.value,
             slug: s.slug || slugify(e.target.value),
           }))}
-          className="w-full rounded-md border border-ink/15 px-3 py-2 text-sm"
+          className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-sm"
         />
       </Field>
       <Field label="Slug (URL)">
         <input
           value={state.slug}
           onChange={(e) => setState((s) => ({ ...s, slug: slugify(e.target.value) }))}
-          className="w-full rounded-md border border-ink/15 px-3 py-2 text-sm font-mono"
+          className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-sm font-mono"
         />
       </Field>
       <Field label="Categoría">
         <select
           value={state.category_id ?? ''}
           onChange={(e) => setState((s) => ({ ...s, category_id: e.target.value || null }))}
-          className="w-full rounded-md border border-ink/15 px-3 py-2 text-sm"
+          className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-sm"
         >
           <option value="">— sin categoría —</option>
           {categories.map((c) => (
@@ -74,7 +74,7 @@ export function HelpArticleEditor({
           onChange={(e) => setState((s) => ({ ...s, excerpt: e.target.value }))}
           maxLength={300}
           rows={2}
-          className="w-full rounded-md border border-ink/15 px-3 py-2 text-sm"
+          className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-sm"
         />
       </Field>
       <Field label="Cuerpo (Markdown)">
@@ -82,7 +82,7 @@ export function HelpArticleEditor({
           value={state.body_md}
           onChange={(e) => setState((s) => ({ ...s, body_md: e.target.value }))}
           rows={18}
-          className="w-full rounded-md border border-ink/15 px-3 py-2 text-sm font-mono"
+          className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-sm font-mono"
         />
       </Field>
       <Field label="Tags (separados por coma)">
@@ -92,7 +92,7 @@ export function HelpArticleEditor({
             ...s,
             tags: e.target.value.split(',').map((t) => t.trim()).filter(Boolean),
           }))}
-          className="w-full rounded-md border border-ink/15 px-3 py-2 text-sm"
+          className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-sm"
         />
       </Field>
       <label className="inline-flex items-center gap-2 text-sm">
@@ -110,13 +110,13 @@ export function HelpArticleEditor({
         <button
           onClick={save}
           disabled={pending}
-          className="rounded-md bg-leaf text-bone px-5 py-2 text-sm hover:opacity-90 disabled:opacity-50"
+          className="rounded-md bg-moss-700 text-bone-50 px-5 py-2 text-sm hover:opacity-90 disabled:opacity-50"
         >
           {pending ? 'Guardando…' : 'Guardar'}
         </button>
         <button
           onClick={() => router.back()}
-          className="rounded-md border border-ink/15 px-5 py-2 text-sm hover:bg-bone-100"
+          className="rounded-md border border-ink-950/15 px-5 py-2 text-sm hover:bg-bone-100"
         >
           Cancelar
         </button>
@@ -128,7 +128,7 @@ export function HelpArticleEditor({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="text-sm text-mute mb-1 block">{label}</span>
+      <span className="text-sm text-ink-800/70 mb-1 block">{label}</span>
       {children}
     </label>
   );

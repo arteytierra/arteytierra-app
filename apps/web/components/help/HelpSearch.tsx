@@ -30,7 +30,7 @@ export function HelpSearch({ defaultQuery = '' }: { defaultQuery?: string }) {
 
   return (
     <div className="relative mt-6">
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-mute" />
+      <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-800/70" />
       <input
         autoFocus
         value={q}
@@ -42,7 +42,7 @@ export function HelpSearch({ defaultQuery = '' }: { defaultQuery?: string }) {
         <button
           onClick={() => setQ('')}
           aria-label="Limpiar"
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-mute hover:text-ink-950"
+          className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-800/70 hover:text-ink-950"
         >
           <X size={18} />
         </button>

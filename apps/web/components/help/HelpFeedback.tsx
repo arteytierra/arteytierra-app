@@ -20,7 +20,7 @@ export function HelpFeedback({ articleId }: { articleId: string }) {
 
   if (done !== null && !showComment) {
     return (
-      <div className="mt-12 rounded-xl bg-leaf/10 text-leaf p-4 text-sm flex items-center gap-2">
+      <div className="mt-12 rounded-xl bg-moss-700/10 text-moss-700 p-4 text-sm flex items-center gap-2">
         <Check size={16} /> Gracias por tu feedback.
       </div>
     );
@@ -59,7 +59,7 @@ export function HelpFeedback({ articleId }: { articleId: string }) {
             });
           }}
         >
-          <label className="block text-sm text-mute">¿Qué te faltó? (opcional)</label>
+          <label className="block text-sm text-ink-800/70">¿Qué te faltó? (opcional)</label>
           <textarea
             value={comment}
             onChange={(e) => setComment(e.target.value)}

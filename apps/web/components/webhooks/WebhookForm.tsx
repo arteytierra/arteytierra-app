@@ -27,48 +27,48 @@ export function WebhookForm({ admin = false }: { admin?: boolean }) {
   }
 
   return (
-    <form action={onSubmit} className="space-y-4 rounded-lg border border-ink/10 bg-bone p-5">
+    <form action={onSubmit} className="space-y-4 rounded-lg border border-ink-950/10 bg-bone-50 p-5">
       <div>
-        <label className="block text-sm text-mute mb-1">Etiqueta</label>
-        <input name="label" required maxLength={80} className="w-full rounded-md border border-ink/15 px-3 py-2 text-sm" />
+        <label className="block text-sm text-ink-800/70 mb-1">Etiqueta</label>
+        <input name="label" required maxLength={80} className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-sm" />
       </div>
       <div>
-        <label className="block text-sm text-mute mb-1">URL del endpoint</label>
+        <label className="block text-sm text-ink-800/70 mb-1">URL del endpoint</label>
         <input
           name="url"
           type="url"
           required
           placeholder="https://tu-app.com/webhooks/ay"
-          className="w-full rounded-md border border-ink/15 px-3 py-2 text-sm font-mono"
+          className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-sm font-mono"
         />
       </div>
       <div>
-        <label className="block text-sm text-mute mb-1">Eventos</label>
+        <label className="block text-sm text-ink-800/70 mb-1">Eventos</label>
         <select
           name="events"
           multiple
           defaultValue={['*']}
-          className="w-full rounded-md border border-ink/15 px-3 py-2 text-sm min-h-[120px]"
+          className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-sm min-h-[120px]"
         >
           <option value="*">* (todos)</option>
           {EVENTS.map((e) => <option key={e} value={e}>{e}</option>)}
         </select>
-        <p className="text-xs text-mute mt-1">Cmd/Ctrl+click para seleccionar varios.</p>
+        <p className="text-xs text-ink-800/70 mt-1">Cmd/Ctrl+click para seleccionar varios.</p>
       </div>
       {admin && (
         <label className="inline-flex items-center gap-2 text-sm">
           <input type="checkbox" name="admin" /> Endpoint global (no atado a usuario)
         </label>
       )}
-      <button disabled={pending} className="rounded-md bg-leaf px-5 py-2 text-sm text-bone disabled:opacity-50">
+      <button disabled={pending} className="rounded-md bg-moss-700 px-5 py-2 text-sm text-bone-50 disabled:opacity-50">
         {pending ? 'Creando…' : 'Crear endpoint'}
       </button>
 
       {secret && (
         <div className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm">
-          <div className="font-medium text-ink mb-1">Endpoint creado · guardá tu secret ahora:</div>
+          <div className="font-medium text-ink-950 mb-1">Endpoint creado · guardá tu secret ahora:</div>
           <code className="font-mono text-xs break-all">{secret}</code>
-          <div className="text-xs text-mute mt-2">
+          <div className="text-xs text-ink-800/70 mt-2">
             No volveremos a mostrarlo. Si lo perdés, podés rotarlo desde la lista.
           </div>
         </div>

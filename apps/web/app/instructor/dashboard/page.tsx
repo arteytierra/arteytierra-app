@@ -18,10 +18,10 @@ export default async function InstructorDashboard() {
 
   return (
     <main className="container mx-auto max-w-6xl px-4 py-8">
-      <h1 className="font-display text-2xl text-ink mb-2">
+      <h1 className="font-display text-2xl text-ink-950 mb-2">
         Hola{ctx.fullName ? `, ${ctx.fullName}` : ''} 👋
       </h1>
-      <p className="text-mute mb-6">
+      <p className="text-ink-800/70 mb-6">
         {ctx.isStaff ? 'Vista admin: todos los cursos.' : `Estás asignado a ${ctx.courseIds.length} curso(s).`}
       </p>
 
@@ -31,8 +31,8 @@ export default async function InstructorDashboard() {
         <Stat label="Tu share acumulado" value={money(totalShare)} />
       </div>
 
-      <h2 className="font-display text-lg text-ink mb-3">Revenue por curso</h2>
-      <div className="overflow-x-auto rounded-lg border border-ink/10 mb-10">
+      <h2 className="font-display text-lg text-ink-950 mb-3">Revenue por curso</h2>
+      <div className="overflow-x-auto rounded-lg border border-ink-950/10 mb-10">
         <table className="w-full text-sm">
           <thead className="bg-bone-50 text-left">
             <tr>
@@ -45,7 +45,7 @@ export default async function InstructorDashboard() {
           </thead>
           <tbody>
             {revenue.map((r) => (
-              <tr key={`${r.instructor_id}-${r.course_id}`} className="border-t border-ink/5">
+              <tr key={`${r.instructor_id}-${r.course_id}`} className="border-t border-ink-950/5">
                 <td className="px-3 py-2 font-medium">{r.course_name}</td>
                 <td className="px-3 py-2 text-right tabular-nums">{r.students}</td>
                 <td className="px-3 py-2 text-right tabular-nums">{money(r.gross_cents)}</td>
@@ -54,26 +54,26 @@ export default async function InstructorDashboard() {
               </tr>
             ))}
             {revenue.length === 0 && (
-              <tr><td colSpan={5} className="px-3 py-8 text-center text-mute">Sin revenue todavía.</td></tr>
+              <tr><td colSpan={5} className="px-3 py-8 text-center text-ink-800/70">Sin revenue todavía.</td></tr>
             )}
           </tbody>
         </table>
       </div>
 
       <div className="flex items-center justify-between mb-3">
-        <h2 className="font-display text-lg text-ink">Q&amp;A abiertas</h2>
-        <Link href="/instructor/qa" className="text-sm text-mute hover:text-ink">Ver todas →</Link>
+        <h2 className="font-display text-lg text-ink-950">Q&amp;A abiertas</h2>
+        <Link href="/instructor/qa" className="text-sm text-ink-800/70 hover:text-ink-950">Ver todas →</Link>
       </div>
       <ul className="space-y-2">
         {queue.map((t) => (
-          <li key={t.id} className="rounded-md border border-ink/10 p-3 hover:bg-ink/[0.02]">
-            <div className="font-medium text-ink">{t.title}</div>
-            <div className="text-xs text-mute mt-1">
+          <li key={t.id} className="rounded-md border border-ink-950/10 p-3 hover:bg-ink-950/[0.02]">
+            <div className="font-medium text-ink-950">{t.title}</div>
+            <div className="text-xs text-ink-800/70 mt-1">
               {t.reply_count} respuesta(s) · última actividad {new Date(t.last_activity_at).toLocaleString('es-AR')}
             </div>
           </li>
         ))}
-        {queue.length === 0 && <li className="text-mute text-sm">Sin preguntas abiertas.</li>}
+        {queue.length === 0 && <li className="text-ink-800/70 text-sm">Sin preguntas abiertas.</li>}
       </ul>
     </main>
   );
@@ -81,9 +81,9 @@ export default async function InstructorDashboard() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-ink/10 bg-bone-50 p-4">
-      <div className="text-xs uppercase tracking-wider text-mute">{label}</div>
-      <div className="font-display text-2xl text-ink mt-1">{value}</div>
+    <div className="rounded-lg border border-ink-950/10 bg-bone-50 p-4">
+      <div className="text-xs uppercase tracking-wider text-ink-800/70">{label}</div>
+      <div className="font-display text-2xl text-ink-950 mt-1">{value}</div>
     </div>
   );
 }

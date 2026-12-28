@@ -29,7 +29,7 @@ export function SnapshotFileDownload({
       <select
         value={selected}
         onChange={(e) => setSelected(e.target.value)}
-        className="text-xs rounded border border-ink/15 px-2 py-1 max-w-[180px]"
+        className="text-xs rounded border border-ink-950/15 px-2 py-1 max-w-[180px]"
       >
         {files.map((f) => (
           <option key={f} value={f}>{f}</option>
@@ -38,7 +38,7 @@ export function SnapshotFileDownload({
       <button
         onClick={download}
         disabled={pending || !selected}
-        className="text-xs rounded border border-ink/15 px-2 py-1 hover:bg-bone-100 disabled:opacity-50"
+        className="text-xs rounded border border-ink-950/15 px-2 py-1 hover:bg-bone-100 disabled:opacity-50"
       >
         {pending ? '…' : 'Descargar'}
       </button>

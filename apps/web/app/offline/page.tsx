@@ -33,7 +33,7 @@ export default function OfflinePage() {
     <Section tone="bone" spacing="lg">
       <Container className="max-w-prose text-center">
         <div className="mx-auto h-16 w-16 rounded-full bg-bone-100 flex items-center justify-center">
-          <WifiOff className="h-7 w-7 text-mute" />
+          <WifiOff className="h-7 w-7 text-ink-800/70" />
         </div>
         <p className="mt-6 text-xs uppercase tracking-[0.16em] text-clay-700">Sin conexión</p>
         <h1 className="font-display text-4xl mt-2">Estás offline.</h1>
@@ -57,7 +57,7 @@ export default function OfflinePage() {
           </Link>
         </div>
 
-        <p className="mt-10 text-xs text-mute">
+        <p className="mt-10 text-xs text-ink-800/70">
           Los videos descargados siguen disponibles en{' '}
           <Link href="/mis-cursos" className="underline">Mis cursos</Link>.
         </p>

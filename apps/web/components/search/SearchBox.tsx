@@ -80,7 +80,7 @@ export function SearchBox({
       <div
         className={
           'flex items-center gap-3 border border-ink-950/10 bg-bone-50 ' +
-          (isPalette ? 'px-4 py-3' : 'rounded-2xl px-4 py-3 shadow-soft')
+          (isPalette ? 'px-4 py-3' : 'rounded-2xl px-4 py-3 shadow-raised')
         }
       >
         <Search size={18} className="text-ink-800/60 shrink-0" />

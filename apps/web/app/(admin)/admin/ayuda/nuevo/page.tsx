@@ -9,7 +9,7 @@ export default async function NewHelpArticlePage() {
   const categories = await listHelpCategories();
   return (
     <div>
-      <h1 className="font-display text-2xl text-ink mb-6">Nuevo artículo</h1>
+      <h1 className="font-display text-2xl text-ink-950 mb-6">Nuevo artículo</h1>
       <HelpArticleEditor categories={categories} />
     </div>
   );

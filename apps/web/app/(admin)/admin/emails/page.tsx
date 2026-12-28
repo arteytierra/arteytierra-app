@@ -38,27 +38,27 @@ export default async function AdminEmailsPage({
 
   return (
     <main className="container mx-auto max-w-6xl px-4 py-8">
-      <h1 className="font-display text-2xl text-ink mb-6">Emails enviados</h1>
+      <h1 className="font-display text-2xl text-ink-950 mb-6">Emails enviados</h1>
 
       <form method="get" className="mb-6 flex flex-wrap gap-2">
         <input
           name="q"
           defaultValue={sp.q ?? ''}
           placeholder="buscar por email"
-          className="rounded-md border border-ink/15 px-3 py-1.5 text-sm"
+          className="rounded-md border border-ink-950/15 px-3 py-1.5 text-sm"
         />
-        <select name="status" defaultValue={sp.status ?? ''} className="rounded-md border border-ink/15 px-3 py-1.5 text-sm">
+        <select name="status" defaultValue={sp.status ?? ''} className="rounded-md border border-ink-950/15 px-3 py-1.5 text-sm">
           <option value="">Todos los estados</option>
           {Object.keys(STATUS_COLOR).map((s) => (
             <option key={s} value={s}>{s}</option>
           ))}
         </select>
-        <button className="rounded-md bg-leaf px-4 py-1.5 text-sm text-bone">Filtrar</button>
+        <button className="rounded-md bg-moss-700 px-4 py-1.5 text-sm text-bone-50">Filtrar</button>
       </form>
 
-      <div className="overflow-x-auto rounded-lg border border-ink/10">
+      <div className="overflow-x-auto rounded-lg border border-ink-950/10">
         <table className="w-full text-sm">
-          <thead className="bg-bone/50 text-left">
+          <thead className="bg-bone-50 text-left">
             <tr>
               <th className="px-3 py-2">Fecha</th>
               <th className="px-3 py-2">Destinatario</th>
@@ -76,25 +76,25 @@ export default async function AdminEmailsPage({
                 error: string | null;
               };
               return (
-                <tr key={row.id} className="border-t border-ink/5">
-                  <td className="px-3 py-2 text-mute">{new Date(row.created_at).toLocaleString('es-AR')}</td>
+                <tr key={row.id} className="border-t border-ink-950/5">
+                  <td className="px-3 py-2 text-ink-800/70">{new Date(row.created_at).toLocaleString('es-AR')}</td>
                   <td className="px-3 py-2">{row.recipient}</td>
-                  <td className="px-3 py-2 text-mute">{row.template}</td>
-                  <td className="px-3 py-2 text-mute">{row.category}</td>
+                  <td className="px-3 py-2 text-ink-800/70">{row.template}</td>
+                  <td className="px-3 py-2 text-ink-800/70">{row.category}</td>
                   <td className="px-3 py-2">
                     <span className={`rounded px-2 py-0.5 text-xs ${STATUS_COLOR[row.status] ?? 'bg-gray-100'}`}>
                       {row.status}
                     </span>
                     {row.error && <div className="text-xs text-red-600 mt-1 truncate max-w-[280px]">{row.error}</div>}
                   </td>
-                  <td className="px-3 py-2 text-mute tabular-nums">
+                  <td className="px-3 py-2 text-ink-800/70 tabular-nums">
                     {row.open_count} / {row.click_count}
                   </td>
                 </tr>
               );
             })}
             {(!rows || rows.length === 0) && (
-              <tr><td colSpan={6} className="px-3 py-8 text-center text-mute">Sin mensajes.</td></tr>
+              <tr><td colSpan={6} className="px-3 py-8 text-center text-ink-800/70">Sin mensajes.</td></tr>
             )}
           </tbody>
         </table>

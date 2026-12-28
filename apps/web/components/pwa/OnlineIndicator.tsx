@@ -50,7 +50,7 @@ export function OnlineIndicator() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -40, opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed top-0 inset-x-0 z-[70] bg-leaf/15 text-leaf text-sm px-4 py-2 flex items-center justify-center gap-2"
+          className="fixed top-0 inset-x-0 z-[70] bg-moss-700/15 text-moss-700 text-sm px-4 py-2 flex items-center justify-center gap-2"
           role="status"
         >
           <Wifi size={14} /> Conexión restablecida.

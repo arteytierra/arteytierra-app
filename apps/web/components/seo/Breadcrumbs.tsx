@@ -16,7 +16,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   if (items.length === 0) return null;
   return (
     <>
-      <nav aria-label="Breadcrumb" className="text-sm text-mute">
+      <nav aria-label="Breadcrumb" className="text-sm text-ink-800/70">
         <ol className="flex flex-wrap items-center gap-1">
           {items.map((c, i) => {
             const isLast = i === items.length - 1;
@@ -24,11 +24,11 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
               <li key={`${c.url}-${i}`} className="flex items-center gap-1">
                 {i === 0 && <Home className="h-3.5 w-3.5" aria-hidden />}
                 {isLast ? (
-                  <span aria-current="page" className="text-ink font-medium truncate max-w-[40ch]">
+                  <span aria-current="page" className="text-ink-950 font-medium truncate max-w-[40ch]">
                     {c.name}
                   </span>
                 ) : (
-                  <Link href={c.url} className="hover:text-ink underline-offset-2 hover:underline">
+                  <Link href={c.url} className="hover:text-ink-950 underline-offset-2 hover:underline">
                     {c.name}
                   </Link>
                 )}

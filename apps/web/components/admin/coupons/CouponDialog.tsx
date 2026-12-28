@@ -220,7 +220,7 @@ export function CouponDialog({ coupon, onClose }: Props) {
                 id={id}
                 rows={3}
                 placeholder='{"product_types":["course"],"first_order_only":true,"max_uses_per_user":1}'
-                className="w-full rounded-md border border-ink/15 px-3 py-2 text-xs font-mono"
+                className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-xs font-mono"
                 value={JSON.stringify(state.conditions ?? {}, null, 0)}
                 onChange={(e) => {
                   try {
@@ -252,7 +252,7 @@ export function CouponDialog({ coupon, onClose }: Props) {
                       ? '{"buy_product_ids":["uuid1"],"buy_qty":1,"get_product_ids":["uuid2"],"get_qty":1,"get_discount_pct":100}'
                       : '{"required_product_ids":["uuid1","uuid2"],"bundle_price_cents":50000}'
                   }
-                  className="w-full rounded-md border border-ink/15 px-3 py-2 text-xs font-mono"
+                  className="w-full rounded-md border border-ink-950/15 px-3 py-2 text-xs font-mono"
                   value={JSON.stringify(state.config ?? {}, null, 0)}
                   onChange={(e) => {
                     try {

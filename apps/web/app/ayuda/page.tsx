@@ -39,7 +39,7 @@ export default async function HelpIndexPage({
 
         {q && (
           <div className="mt-8">
-            <p className="text-sm text-mute mb-3">
+            <p className="text-sm text-ink-800/70 mb-3">
               {hits.length === 0 ? 'Sin resultados.' : `${hits.length} resultado(s) para "${q}"`}
             </p>
             <ul className="space-y-2">
@@ -54,10 +54,10 @@ export default async function HelpIndexPage({
                       <div className="min-w-0">
                         <div className="font-medium text-ink-950">{h.title}</div>
                         {h.excerpt && (
-                          <div className="text-sm text-mute mt-1 line-clamp-2">{h.excerpt}</div>
+                          <div className="text-sm text-ink-800/70 mt-1 line-clamp-2">{h.excerpt}</div>
                         )}
                         {h.category_slug && (
-                          <div className="text-[11px] uppercase tracking-wide text-mute mt-1.5">
+                          <div className="text-[11px] uppercase tracking-wide text-ink-800/70 mt-1.5">
                             {h.category_slug}
                           </div>
                         )}

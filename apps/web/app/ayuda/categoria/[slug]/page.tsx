@@ -34,7 +34,7 @@ export default async function HelpCategoryPage({
   return (
     <Section>
       <Container className="max-w-3xl">
-        <Link href="/ayuda" className="inline-flex items-center gap-1 text-sm text-mute hover:text-ink-950">
+        <Link href="/ayuda" className="inline-flex items-center gap-1 text-sm text-ink-800/70 hover:text-ink-950">
           <ChevronLeft size={14} /> Centro de ayuda
         </Link>
         <h1 className="mt-4 font-display text-4xl text-ink-950">{category.title}</h1>
@@ -52,13 +52,13 @@ export default async function HelpCategoryPage({
                 <FileText size={18} className="text-moss-700 mt-0.5 flex-none" />
                 <div className="min-w-0">
                   <div className="font-medium text-ink-950">{a.title}</div>
-                  {a.excerpt && <div className="text-sm text-mute mt-1 line-clamp-2">{a.excerpt}</div>}
+                  {a.excerpt && <div className="text-sm text-ink-800/70 mt-1 line-clamp-2">{a.excerpt}</div>}
                 </div>
               </Link>
             </li>
           ))}
           {articles.length === 0 && (
-            <li className="text-mute text-sm">Aún no hay artículos en esta categoría.</li>
+            <li className="text-ink-800/70 text-sm">Aún no hay artículos en esta categoría.</li>
           )}
         </ul>
       </Container>

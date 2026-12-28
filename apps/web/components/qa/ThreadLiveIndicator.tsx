@@ -21,8 +21,8 @@ export function ThreadLiveIndicator({ threadId }: { threadId: string }) {
 
   if (pending === 0) {
     return (
-      <div className="inline-flex items-center gap-1.5 text-xs text-mute">
-        <Radio className="h-3.5 w-3.5 text-leaf animate-pulse" />
+      <div className="inline-flex items-center gap-1.5 text-xs text-ink-800/70">
+        <Radio className="h-3.5 w-3.5 text-moss-700 animate-pulse" />
         En vivo
       </div>
     );
@@ -35,7 +35,7 @@ export function ThreadLiveIndicator({ threadId }: { threadId: string }) {
         setPending(0);
         router.refresh();
       }}
-      className="inline-flex items-center gap-2 rounded-full bg-leaf px-3 py-1 text-xs font-medium text-bone"
+      className="inline-flex items-center gap-2 rounded-full bg-moss-700 px-3 py-1 text-xs font-medium text-bone-50"
     >
       <Radio className="h-3.5 w-3.5 animate-pulse" />
       {pending} {pending === 1 ? 'nueva respuesta' : 'nuevas respuestas'} · ver

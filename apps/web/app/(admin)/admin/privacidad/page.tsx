@@ -18,8 +18,8 @@ export default async function AdminPrivacyPage() {
 
   return (
     <main className="container mx-auto max-w-5xl px-4 py-8">
-      <h1 className="font-display text-2xl text-ink mb-6">Solicitudes de privacidad</h1>
-      <div className="overflow-x-auto rounded-lg border border-ink/10">
+      <h1 className="font-display text-2xl text-ink-950 mb-6">Solicitudes de privacidad</h1>
+      <div className="overflow-x-auto rounded-lg border border-ink-950/10">
         <table className="w-full text-sm">
           <thead className="bg-bone-50 text-left">
             <tr>
@@ -39,12 +39,12 @@ export default async function AdminPrivacyPage() {
                 && scheduled !== null
                 && scheduled <= now;
               return (
-                <tr key={r.id as string} className="border-t border-ink/5">
-                  <td className="px-3 py-2 text-mute">{new Date(r.created_at as string).toLocaleString('es-AR')}</td>
+                <tr key={r.id as string} className="border-t border-ink-950/5">
+                  <td className="px-3 py-2 text-ink-800/70">{new Date(r.created_at as string).toLocaleString('es-AR')}</td>
                   <td className="px-3 py-2 font-mono text-xs">{(r.user_id as string).slice(0, 8)}</td>
                   <td className="px-3 py-2 capitalize">{r.kind as string}</td>
                   <td className="px-3 py-2">{r.status as string}</td>
-                  <td className="px-3 py-2 text-mute">
+                  <td className="px-3 py-2 text-ink-800/70">
                     {r.scheduled_for ? new Date(r.scheduled_for as string).toLocaleDateString('es-AR') : '—'}
                   </td>
                   <td className="px-3 py-2">
@@ -58,7 +58,7 @@ export default async function AdminPrivacyPage() {
               );
             })}
             {(!reqs || reqs.length === 0) && (
-              <tr><td colSpan={6} className="px-3 py-8 text-center text-mute">Sin solicitudes.</td></tr>
+              <tr><td colSpan={6} className="px-3 py-8 text-center text-ink-800/70">Sin solicitudes.</td></tr>
             )}
           </tbody>
         </table>

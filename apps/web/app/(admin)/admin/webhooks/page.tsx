@@ -7,7 +7,7 @@ export const metadata = { title: 'Webhooks' };
 
 const STATUS_COLOR: Record<string, string> = {
   pending: 'bg-gray-100 text-gray-700',
-  success: 'bg-leaf/10 text-leaf',
+  success: 'bg-moss-700/10 text-moss-700',
   retrying: 'bg-amber-100 text-amber-800',
   failed: 'bg-red-100 text-red-800',
   dead: 'bg-red-200 text-red-900',
@@ -29,11 +29,11 @@ export default async function AdminWebhooksPage() {
 
   return (
     <main className="container mx-auto max-w-6xl px-4 py-8">
-      <h1 className="font-display text-2xl text-ink mb-6">Webhooks outbound</h1>
+      <h1 className="font-display text-2xl text-ink-950 mb-6">Webhooks outbound</h1>
 
       <section className="mb-10">
-        <h2 className="font-display text-lg text-ink mb-3">Endpoints</h2>
-        <div className="overflow-x-auto rounded-lg border border-ink/10">
+        <h2 className="font-display text-lg text-ink-950 mb-3">Endpoints</h2>
+        <div className="overflow-x-auto rounded-lg border border-ink-950/10">
           <table className="w-full text-sm">
             <thead className="bg-bone-50 text-left">
               <tr>
@@ -47,16 +47,16 @@ export default async function AdminWebhooksPage() {
             </thead>
             <tbody>
               {((endpoints ?? []) as Array<Record<string, unknown>>).map((e) => (
-                <tr key={e.id as string} className="border-t border-ink/5">
+                <tr key={e.id as string} className="border-t border-ink-950/5">
                   <td className="px-3 py-2 font-medium">{e.label as string}</td>
-                  <td className="px-3 py-2 font-mono text-xs text-mute truncate max-w-[260px]">{e.url as string}</td>
-                  <td className="px-3 py-2 text-xs text-mute">
+                  <td className="px-3 py-2 font-mono text-xs text-ink-800/70 truncate max-w-[260px]">{e.url as string}</td>
+                  <td className="px-3 py-2 text-xs text-ink-800/70">
                     {e.owner_user_id ? (e.owner_user_id as string).slice(0, 8) : 'global'}
                   </td>
                   <td className="px-3 py-2 text-xs">{(e.events as string[]).join(', ')}</td>
                   <td className="px-3 py-2">
                     {e.enabled ? (
-                      <span className="text-xs rounded bg-leaf/10 text-leaf px-2 py-0.5">activo</span>
+                      <span className="text-xs rounded bg-moss-700/10 text-moss-700 px-2 py-0.5">activo</span>
                     ) : (
                       <span className="text-xs rounded bg-red-100 text-red-800 px-2 py-0.5">inactivo</span>
                     )}
@@ -66,7 +66,7 @@ export default async function AdminWebhooksPage() {
                   </td>
                   <td className="px-3 py-2">
                     <form action={async () => { 'use server'; await toggleWebhookEndpointAction(e.id as string); }}>
-                      <button className="text-xs rounded border border-ink/15 px-2 py-1">
+                      <button className="text-xs rounded border border-ink-950/15 px-2 py-1">
                         {e.enabled ? 'Pausar' : 'Reactivar'}
                       </button>
                     </form>
@@ -74,7 +74,7 @@ export default async function AdminWebhooksPage() {
                 </tr>
               ))}
               {(!endpoints || endpoints.length === 0) && (
-                <tr><td colSpan={6} className="px-3 py-8 text-center text-mute">Sin endpoints.</td></tr>
+                <tr><td colSpan={6} className="px-3 py-8 text-center text-ink-800/70">Sin endpoints.</td></tr>
               )}
             </tbody>
           </table>
@@ -82,13 +82,13 @@ export default async function AdminWebhooksPage() {
       </section>
 
       <section className="mb-10">
-        <h2 className="font-display text-lg text-ink mb-3">Crear endpoint global</h2>
+        <h2 className="font-display text-lg text-ink-950 mb-3">Crear endpoint global</h2>
         <WebhookForm admin />
       </section>
 
       <section>
-        <h2 className="font-display text-lg text-ink mb-3">Últimas entregas</h2>
-        <div className="overflow-x-auto rounded-lg border border-ink/10">
+        <h2 className="font-display text-lg text-ink-950 mb-3">Últimas entregas</h2>
+        <div className="overflow-x-auto rounded-lg border border-ink-950/10">
           <table className="w-full text-sm">
             <thead className="bg-bone-50 text-left">
               <tr>
@@ -103,8 +103,8 @@ export default async function AdminWebhooksPage() {
             </thead>
             <tbody>
               {((deliveries ?? []) as Array<Record<string, unknown>>).map((d) => (
-                <tr key={d.id as string} className="border-t border-ink/5">
-                  <td className="px-3 py-2 text-mute whitespace-nowrap">
+                <tr key={d.id as string} className="border-t border-ink-950/5">
+                  <td className="px-3 py-2 text-ink-800/70 whitespace-nowrap">
                     {new Date(d.created_at as string).toLocaleString('es-AR')}
                   </td>
                   <td className="px-3 py-2 font-mono text-xs">{d.event as string}</td>
@@ -114,21 +114,21 @@ export default async function AdminWebhooksPage() {
                     </span>
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums">{d.attempts as number}</td>
-                  <td className="px-3 py-2 text-mute">{(d.last_response_status ?? '—') as number | string}</td>
-                  <td className="px-3 py-2 text-mute text-xs truncate max-w-[240px]">
+                  <td className="px-3 py-2 text-ink-800/70">{(d.last_response_status ?? '—') as number | string}</td>
+                  <td className="px-3 py-2 text-ink-800/70 text-xs truncate max-w-[240px]">
                     {(d.last_error ?? '') as string}
                   </td>
                   <td className="px-3 py-2">
                     {(d.status === 'failed' || d.status === 'dead' || d.status === 'retrying') && (
                       <form action={async () => { 'use server'; await redeliverWebhookAction(d.id as string); }}>
-                        <button className="text-xs rounded border border-ink/15 px-2 py-1">Re-enviar</button>
+                        <button className="text-xs rounded border border-ink-950/15 px-2 py-1">Re-enviar</button>
                       </form>
                     )}
                   </td>
                 </tr>
               ))}
               {(!deliveries || deliveries.length === 0) && (
-                <tr><td colSpan={7} className="px-3 py-8 text-center text-mute">Sin entregas.</td></tr>
+                <tr><td colSpan={7} className="px-3 py-8 text-center text-ink-800/70">Sin entregas.</td></tr>
               )}
             </tbody>
           </table>

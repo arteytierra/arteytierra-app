@@ -61,7 +61,7 @@ function DropdownMenu({
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full mt-2 w-44 rounded-xl border border-ink-950/8 bg-bone-50 shadow-lg shadow-ink-950/5 py-1 z-50">
+        <div className="absolute left-0 top-full mt-2 w-44 rounded-xl border border-ink-950/10 bg-bone-50 shadow-lg shadow-ink-950/5 py-1 z-50">
           {item.children.map((child) => (
             <L
               key={child.href}
