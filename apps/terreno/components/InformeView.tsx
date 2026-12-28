@@ -51,7 +51,8 @@ import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import { TIPOS_SUPERFICIE } from '@/lib/captacion';
 import { rotuloResolucion } from '@/lib/topografia';
 import { ProveedorIdioma, useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
-import { traducirParrafo } from '@/lib/textos';
+import { traducirAviso, traducirParrafo } from '@/lib/textos';
+import { avisoGuardado } from '@/lib/aviso';
 import { ModeloDeclaradoAnexo } from './ModeloDeclaradoAnexo';
 import { PlanillaDeReplanteo, ListaDeMaterialesSeccion, PlanDeEtapas } from './EntregasDePapel';
 
@@ -481,7 +482,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               {datos.clima.rh_anual_pct !== undefined
                 ? <StatBlock label={t('Humedad rel.')} value={`${datos.clima.rh_anual_pct}%`} sub={t('media anual')} />
                 : <StatBlock label={t('Viento ppal.')} value={datos.clima.viento_dir_ppal} sub={t('dirección')} />}
-              {datos.clima.rad_anual_kwh !== undefined && <StatBlock label={t('Radiación')} value={`${datos.clima.rad_anual_kwh}`} sub="kWh/m²/día" />}
+              {datos.clima.rad_anual_kwh !== undefined && <StatBlock label={t('Radiación')} value={`${datos.clima.rad_anual_kwh}`} sub={t('kWh/m²/día')} />}
               {datos.clima.gdd_anual !== undefined && <StatBlock label={t('GDD (base 10)')} value={`${datos.clima.gdd_anual}`} sub={t('grados-día anuales')} />}
               {datos.clima.viento_medio_ms !== undefined && <StatBlock label={t('Viento')} value={`${datos.clima.viento_dir_ppal}`} sub={t('{v} m/s medio', { v: datos.clima.viento_medio_ms })} />}
               {datos.clima.amplitud_anual_c !== undefined && <StatBlock label={t('Amplitud térmica')} value={`${datos.clima.amplitud_anual_c}°C`} sub={t('media diaria')} />}
@@ -1522,8 +1523,8 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             <div className="grid grid-cols-2 gap-3 mb-4">
               <StatBlock
                 label={t('Consumo total')}
-                value={`${datos.captacion.resultado.consumo_total_litros_dia.toFixed(0)} L/día`}
-                sub={`${datos.captacion.resultado.consumo_anual_m3.toFixed(1)} m³/año`}
+                value={t('{litros} L/día', { litros: datos.captacion.resultado.consumo_total_litros_dia.toFixed(0) })}
+                sub={t('{volumen} m³/año', { volumen: datos.captacion.resultado.consumo_anual_m3.toFixed(1) })}
               />
               <StatBlock
                 label={t('Categorías')}
@@ -1948,16 +1949,13 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               <StatBlock label={t('Velocidad')} value={`${datos.redAgua.velocidad_ms} m/s`} sub={t('en la tubería')} />
               <StatBlock label={t('Clase de caño')} value={`PN ${datos.redAgua.pn_recomendado}`} sub={t('recomendada')} />
             </div>
-            {/* El nombre del camino, el material y el caudal los escribe
-                `lib/redAgua.ts` y salen en castellano: deuda declarada de esa
-                lib, igual que en el panel. */}
             <Table
               head={[t('Parámetro'), t('Valor')]}
               rows={[
                 [t('Traza (camino)'), datos.redAgua.camino],
-                [t('Material'), datos.redAgua.material],
+                [t('Material'), t(datos.redAgua.material)],
                 [t('Diámetro nominal'), `DN ${datos.redAgua.diametro}`],
-                [t('Caudal de diseño'), datos.redAgua.caudal],
+                [t('Caudal de diseño'), traducirAviso(t, avisoGuardado(datos.redAgua.caudal))],
                 [t('Longitud'), `${datos.redAgua.longitud_m} m`],
                 ...(datos.redAgua.bomba_kw != null ? [[t('Bombeo requerido'), `${datos.redAgua.bomba_kw} kW`]] : []),
               ]}
@@ -2086,7 +2084,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               {datos.carbono.stock_suelo_tCO2e != null && (
                 <StatBlock label={t('Stock en suelo')} value={`${formatearNumero(Math.round(datos.carbono.stock_suelo_tCO2e))} t`} sub={t('CO₂e (0–30 cm)')} />
               )}
-              <StatBlock label={t('Captura potencial')} value={`${datos.carbono.captura_anual_tCO2e.toFixed(1)} t/año`} sub="CO₂e" />
+              <StatBlock label={t('Captura potencial')} value={t('{toneladas} t/año', { toneladas: datos.carbono.captura_anual_tCO2e.toFixed(1) })} sub="CO₂e" />
               <StatBlock label={t('En 10 años')} value={`${formatearNumero(Math.round(datos.carbono.captura_10anios_tCO2e))} t`} sub="CO₂e" />
             </div>
             {datos.carbono.practicas.length > 0 && (

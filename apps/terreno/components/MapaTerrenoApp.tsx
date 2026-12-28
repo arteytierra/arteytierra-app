@@ -2746,7 +2746,7 @@ export function MapaTerrenoApp({
     suelo: datosSuelo, redAgua: redAguaResumen, represa: represaResumen,
     camellon: camellonResumen, riego: riegoResumen, cobertura: coberturaResumen,
     entorno: entornoResumen, economia: economiaResumen, carbono: carbonoResumen,
-    zonas, plan,
+    zonas, plan, t,
   });
 
   /** El mismo análisis, para el asistente: sin la imagen del mapa. */
@@ -2773,7 +2773,7 @@ export function MapaTerrenoApp({
   // título de captura y los errores se muestran en el modal compartido.
   const { guardandoPng, handleGuardarPng } = useCapturaPng(
     capturaTitulo,
-    (mensaje) => setModal({ type: 'alert', message: mensaje }),
+    (mensaje) => setModal({ type: 'alert', message: t(mensaje) }),
   );
 
   /** El PNG de la barra superior, que se puede apretar sin entrar al modo

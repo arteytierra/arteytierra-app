@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import { useTextos } from '@/lib/contextoIdioma';
 
 // ─── Tipos ────────────────────────────────────────────────────────────────────
 
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export function Modal({ modal, onClose }: Props) {
+  const t = useTextos();
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -94,7 +96,7 @@ export function Modal({ modal, onClose }: Props) {
               onClick={handleCancel}
               className="px-4 py-1.5 text-sm text-ink-700 border border-bone-200 rounded-lg hover:bg-bone-50 transition-colors"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
           )}
           <button
@@ -105,7 +107,7 @@ export function Modal({ modal, onClose }: Props) {
                 : 'bg-moss-700 hover:bg-moss-900 text-bone-50'
             }`}
           >
-            {isAlert ? 'Aceptar' : isConfirm ? 'Eliminar' : 'Aceptar'}
+            {isAlert ? t('Aceptar') : isConfirm ? t('Eliminar') : t('Aceptar')}
           </button>
         </div>
       </div>

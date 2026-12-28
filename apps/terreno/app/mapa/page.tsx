@@ -4,8 +4,12 @@ import { MapaTerrenoApp } from '@/components/MapaTerrenoApp';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
 import { leerEstadoPagos } from '@/lib/estadoPagos';
+import { textos } from '@/lib/textos';
 
-export const metadata = { title: 'Mapa' };
+export async function generateMetadata() {
+  const t = textos(await idiomaDeRenderizado());
+  return { title: t('Mapa') };
+}
 
 export default async function MapaPage() {
   const user = await requireUser('/mapa');

@@ -77,6 +77,7 @@
  */
 
 import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
+import { avisoGuardado, textoDeAviso } from './aviso';
 import type { CaptacionSnapshot, ResultadoCaptacion, TipoConsumo } from './captacion';
 import type { RedAguaResumen } from './hidraulica';
 import type { RiegoResumen } from './riego';
@@ -377,7 +378,7 @@ export function contrastarRed(
   red: RedAguaResumen | null | undefined,
   demanda_l_dia: number,
 ): ContrasteRed | null {
-  const caudal = caudalALMin(red?.caudal);
+  const caudal = caudalALMin(red?.caudal ? textoDeAviso(avisoGuardado(red.caudal)) : null);
   if (caudal === null || !(demanda_l_dia > 0)) return null;
 
   const techo = caudal * 1440;

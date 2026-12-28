@@ -12,8 +12,12 @@ import { SuscribirConfirm } from '@/components/SuscribirConfirm';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import { ProveedorIdioma } from '@/lib/contextoIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
+import { textos } from '@/lib/textos';
 
-export const metadata = { title: 'Suscribirme' };
+export async function generateMetadata() {
+  const t = textos(await idiomaDeRenderizado());
+  return { title: t('Suscribirme') };
+}
 
 export default async function SuscribirPage({
   searchParams,

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Search, X, CornerDownLeft, BookOpen } from 'lucide-react';
+import { useTextos } from '@/lib/contextoIdioma';
 
 export interface Comando {
   id:        string;
@@ -13,6 +14,7 @@ export interface Comando {
 
 // ─── Paleta de comandos (Ctrl+K) ───────────────────────────────────────────────
 export function ComandoPalette({ comandos, onClose }: { comandos: Comando[]; onClose: () => void }) {
+  const t = useTextos();
   const [q, setQ]     = useState('');
   const [idx, setIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -21,9 +23,9 @@ export function ComandoPalette({ comandos, onClose }: { comandos: Comando[]; onC
   useEffect(() => { inputRef.current?.focus(); }, []);
 
   const filtrados = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    if (!t) return comandos;
-    const terms = t.split(/\s+/);
+    const texto = q.trim().toLowerCase();
+    if (!texto) return comandos;
+    const terms = texto.split(/\s+/);
     return comandos.filter(c => {
       const hay = `${c.label} ${c.grupo} ${c.keywords ?? ''}`.toLowerCase();
       return terms.every(term => hay.includes(term));
@@ -61,7 +63,7 @@ export function ComandoPalette({ comandos, onClose }: { comandos: Comando[]; onC
             ref={inputRef}
             value={q}
             onChange={e => setQ(e.target.value)}
-            placeholder="Buscar acción… (ir a, herramienta, exportar…)"
+            placeholder={t('Buscar acción… (ir a, herramienta, exportar…)')}
             className="flex-1 text-sm bg-transparent text-ink-950 placeholder-ink-700/35 focus:outline-none"
           />
           <kbd className="text-[9px] font-mono text-ink-700/40 border border-bone-200 rounded px-1 py-0.5">ESC</kbd>
@@ -70,7 +72,7 @@ export function ComandoPalette({ comandos, onClose }: { comandos: Comando[]; onC
         {/* Resultados */}
         <div ref={listRef} className="max-h-80 overflow-y-auto py-1">
           {filtrados.length === 0 ? (
-            <p className="px-4 py-6 text-center text-xs text-ink-700/40">Sin resultados para “{q}”.</p>
+            <p className="px-4 py-6 text-center text-xs text-ink-700/40">{t('Sin resultados para “{busqueda}”.', { busqueda: q })}</p>
           ) : (
             filtrados.map((c, i) => (
               <button
@@ -91,7 +93,10 @@ export function ComandoPalette({ comandos, onClose }: { comandos: Comando[]; onC
         </div>
 
         <div className="flex items-center gap-3 px-4 h-8 border-t border-bone-200 bg-bone-50 text-[10px] text-ink-700/45 font-mono">
-          <span>↑↓ navegar</span><span>⏎ ejecutar</span><span className="ml-auto">{filtrados.length} acciones</span>
+          <span>{t('↑↓ navegar')}</span><span>{t('⏎ ejecutar')}</span>
+          <span className="ml-auto">
+            {filtrados.length === 1 ? t('1 acción') : t('{n} acciones', { n: filtrados.length })}
+          </span>
         </div>
       </div>
     </div>
@@ -99,6 +104,8 @@ export function ComandoPalette({ comandos, onClose }: { comandos: Comando[]; onC
 }
 
 // ─── Hoja de atajos (tecla ?) ──────────────────────────────────────────────────
+// En castellano, que es la clave del catálogo: se traduce al dibujarla. También
+// las teclas, porque «Espacio» o «Supr» se llaman distinto en cada teclado.
 const ATAJOS: Array<{ grupo: string; items: Array<[string, string]> }> = [
   { grupo: 'General', items: [
     ['Ctrl + K', 'Paleta de comandos'],
@@ -131,6 +138,7 @@ const ATAJOS: Array<{ grupo: string; items: Array<[string, string]> }> = [
 ];
 
 export function AtajosAyuda({ onClose }: { onClose: () => void }) {
+  const t = useTextos();
   return (
     <div className="fixed inset-0 z-[2000] flex items-center justify-center bg-ink-950/40 backdrop-blur-sm no-print" onClick={onClose}>
       <div
@@ -138,18 +146,18 @@ export function AtajosAyuda({ onClose }: { onClose: () => void }) {
         onClick={e => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 h-12 border-b border-bone-200">
-          <span className="text-sm font-semibold text-ink-950">Atajos de teclado</span>
+          <span className="text-sm font-semibold text-ink-950">{t('Atajos de teclado')}</span>
           <button onClick={onClose} className="text-ink-700/40 hover:text-ink-700 transition-colors"><X className="w-4 h-4" /></button>
         </div>
         <div className="p-5 grid grid-cols-2 gap-x-6 gap-y-4 max-h-[70vh] overflow-y-auto">
           {ATAJOS.map(sec => (
             <div key={sec.grupo}>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-moss-700/70 mb-1.5">{sec.grupo}</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-moss-700/70 mb-1.5">{t(sec.grupo)}</p>
               <div className="space-y-1">
                 {sec.items.map(([k, d]) => (
                   <div key={k} className="flex items-baseline justify-between gap-2">
-                    <kbd className="text-[10px] font-mono text-ink-800 bg-bone-100 border border-bone-200 rounded px-1.5 py-0.5 whitespace-nowrap shrink-0">{k}</kbd>
-                    <span className="text-[11px] text-ink-700/70 text-right leading-tight">{d}</span>
+                    <kbd className="text-[10px] font-mono text-ink-800 bg-bone-100 border border-bone-200 rounded px-1.5 py-0.5 whitespace-nowrap shrink-0">{t(k)}</kbd>
+                    <span className="text-[11px] text-ink-700/70 text-right leading-tight">{t(d)}</span>
                   </div>
                 ))}
               </div>
@@ -161,7 +169,7 @@ export function AtajosAyuda({ onClose }: { onClose: () => void }) {
           className="flex items-center gap-2.5 px-5 h-12 border-t border-bone-200 text-sm font-medium text-moss-700 hover:bg-bone-50 transition-colors"
         >
           <BookOpen className="w-4 h-4 shrink-0" />
-          Guía de uso — qué hace cada análisis y cómo se conectan
+          {t('Guía de uso — qué hace cada análisis y cómo se conectan')}
         </a>
       </div>
     </div>

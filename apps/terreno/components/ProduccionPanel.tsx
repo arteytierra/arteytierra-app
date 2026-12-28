@@ -181,7 +181,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               onChange={e => setCultivoId(e.target.value)}
               className="flex-1 min-w-0 text-[10px] border border-bone-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-moss-500"
             >
-              {CULTIVOS_KC.map(c => <option key={c.id} value={c.id}>{c.nombre} (Kc {c.kc})</option>)}
+              {CULTIVOS_KC.map(c => <option key={c.id} value={c.id}>{t(c.nombre)} (Kc {c.kc})</option>)}
             </select>
             <div className="flex items-center gap-1 border border-bone-200 rounded px-2 py-1">
               <span className="text-[9px] text-ink-700/60">{t('Área:')}</span>
@@ -198,7 +198,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
           {/* Resumen */}
           <div className="grid grid-cols-2 gap-2">
             <Chip label={t('Déficit anual')} value={`${balance.deficit_anual_mm} mm`} sub={t('{meses} meses con déficit', { meses: balance.meses_deficit })} color={balance.meses_deficit <= 3 ? 'verde' : balance.meses_deficit <= 6 ? 'amarillo' : 'rojo'} />
-            <Chip label={t('Reservorio necesario')} value={`${balance.reservorio_m3} m³`} sub={`para ${areaCult} ha de ${cultivo.nombre}`} color={balance.reservorio_m3 > 0 ? 'amarillo' : 'verde'} />
+            <Chip label={t('Reservorio necesario')} value={`${balance.reservorio_m3} m³`} sub={t('para {ha} ha de {cultivo}', { ha: areaCult, cultivo: t(cultivo.nombre) })} color={balance.reservorio_m3 > 0 ? 'amarillo' : 'verde'} />
           </div>
 
           {/* Gráfico de barras mensual */}
@@ -222,8 +222,8 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
             </div>
             <div className="flex gap-3 mt-1 text-[9px] text-ink-700/60">
               <span className="flex items-center gap-1"><span className="w-2 h-2 bg-water-400/60 rounded-sm inline-block"/>{t('Lluvia')}</span>
-              <span className="flex items-center gap-1"><span className="w-2 h-2 bg-moss-400/60 rounded-sm inline-block"/>ETc (sin déficit)</span>
-              <span className="flex items-center gap-1"><span className="w-2 h-2 bg-clay-400/80 rounded-sm inline-block"/>ETc (déficit)</span>
+              <span className="flex items-center gap-1"><span className="w-2 h-2 bg-moss-400/60 rounded-sm inline-block"/>{t('ETc (sin déficit)')}</span>
+              <span className="flex items-center gap-1"><span className="w-2 h-2 bg-clay-400/80 rounded-sm inline-block"/>{t('ETc (déficit)')}</span>
             </div>
           </div>
 
@@ -253,7 +253,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
                 </tbody>
               </table>
             </div>
-            <p className="px-3 py-1.5 text-[8px] text-ink-700/40 italic">ETc = ETP × Kc {cultivo.kc} (FAO-56 simplificado). Valores promedio históricos NASA POWER.</p>
+            <p className="px-3 py-1.5 text-[8px] text-ink-700/40 italic">{t('ETc = ETP × Kc {kc} (FAO-56 simplificado). Valores promedio históricos NASA POWER.', { kc: cultivo.kc })}</p>
           </div>
         </div>
       )}
@@ -275,8 +275,10 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
             <Chip label={t('Aguanta el pasto')} value={`${formatearNumero(ganaderia.carga_ev)} EV`} sub={t('{min}–{max} según la calidad del forraje', {
               min: ganaderia.carga_ev_min, max: ganaderia.carga_ev_max,
             })} color={ganaderia.carga_ev > 0 ? 'verde' : 'rojo'} />
-            <Chip label={t('Rodeo del predio')} value={`${formatearNumero(evTotal(rodeo))} EV`} sub={`${cabezasTotal(rodeo)} cabezas · ${rodeo.origen === 'receptividad' ? 'de la receptividad' : 'cargado a mano'}`} color="neutro" />
-            <Chip label={t('Agua necesaria')} value={`${formatearNumero(aguaHacienda_l_dia(rodeo, mesCaluroso?.t))} L/día`}
+            <Chip label={t('Rodeo del predio')} value={`${formatearNumero(evTotal(rodeo))} EV`} sub={rodeo.origen === 'receptividad'
+              ? t('{cabezas} cabezas · de la receptividad', { cabezas: cabezasTotal(rodeo) })
+              : t('{cabezas} cabezas · cargado a mano', { cabezas: cabezasTotal(rodeo) })} color="neutro" />
+            <Chip label={t('Agua necesaria')} value={t('{agua} L/día', { agua: formatearNumero(aguaHacienda_l_dia(rodeo, mesCaluroso?.t)) })}
               sub={mesCaluroso
                 ? t('en {mes}, el mes de más calor · {litros} L por cabeza', {
                   mes: t(MESES[mesCaluroso.mes] ?? ''),
@@ -590,7 +592,7 @@ function SuperficieYModulos({
                   aguaEn === v ? 'bg-moss-700 text-bone-50' : 'bg-white text-ink-700/60 hover:bg-bone-50'
                 }`}
               >
-                {rotulo}
+                {t(rotulo)}
               </button>
             ))}
           </div>

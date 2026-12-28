@@ -214,7 +214,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
             {aviso && (
               <p className="text-[10px] text-clay-800 bg-clay-600/10 border border-clay-600/25 rounded-lg px-2.5 py-1.5 flex gap-1.5 leading-relaxed">
                 <TriangleAlert className="w-3.5 h-3.5 shrink-0 text-clay-700 mt-px" />
-                {aviso}
+                {t(aviso)}
               </p>
             )}
             {cuenca && (

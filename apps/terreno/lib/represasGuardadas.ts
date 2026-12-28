@@ -27,6 +27,7 @@
  * cada una lleva `creada`, y por eso el panel muestra la fecha al listarlas.
  */
 import { formatearHasta } from '@arteytierra/i18n/numeros';
+import type { Aviso } from './aviso';
 import type { RepresaInputs } from './represa';
 
 /**
@@ -141,12 +142,20 @@ export function yaArchivada(
  * números con los que se elige un emplazamiento: cuánta agua, cuánto muro, y
  * cuánta agua por tierra movida.
  */
-export function resumenRepresa(r: RepresaGuardada): string {
+export function resumenRepresa(r: RepresaGuardada): Aviso {
   const { ficha } = r;
-  const agua = formatearHasta(ficha.capacidad_m3, 0);
-  const ef   = formatearHasta(ficha.eficiencia, 2);
-  return `${agua} m³ · muro ${formatearHasta(ficha.alturaMuro_m, 1)} × ${Math.round(ficha.largoMuro_m)} m · ${ef} m³ agua/m³ tierra`;
+  return {
+    clave: RESUMEN_REPRESA,
+    datos: {
+      agua: formatearHasta(ficha.capacidad_m3, 0),
+      alto: formatearHasta(ficha.alturaMuro_m, 1),
+      largo: Math.round(ficha.largoMuro_m),
+      eficiencia: formatearHasta(ficha.eficiencia, 2),
+    },
+  };
 }
+
+export const RESUMEN_REPRESA = '{agua} m³ · muro {alto} × {largo} m · {eficiencia} m³ agua/m³ tierra';
 
 /**
  * Las archivadas ordenadas por eficiencia, de mayor a menor: el mejor

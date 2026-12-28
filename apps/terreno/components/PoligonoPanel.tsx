@@ -4,6 +4,7 @@ import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { Lock } from 'lucide-react';
 import type { MetricasPoligono } from '@/lib/geometria';
 import { formatearDistancia, formatearMetros, formatearHa } from '@/lib/geometria';
+import { useTextos } from '@/lib/contextoIdioma';
 
 interface Props {
   metricas: MetricasPoligono;
@@ -17,18 +18,19 @@ interface Props {
 }
 
 export function PoligonoPanel({ metricas, rumbosBloqueados = false, onDesbloquearRumbos }: Props) {
+  const t = useTextos();
   const { area_m2, area_ha, perimetro_m, linderos } = metricas;
 
   return (
     <div className="space-y-3">
       <h2 className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-        Polígono
+        {t('Polígono')}
       </h2>
 
       {/* Superficie y perímetro */}
       <div className="grid grid-cols-2 gap-2">
         <div className="bg-white rounded-xl p-3 border border-bone-200">
-          <p className="text-xs text-moss-700 mb-1">Superficie</p>
+          <p className="text-xs text-moss-700 mb-1">{t('Superficie')}</p>
           <p className="font-mono text-sm font-bold text-ink-900">
             {formatearHa(area_ha)}
           </p>
@@ -40,7 +42,7 @@ export function PoligonoPanel({ metricas, rumbosBloqueados = false, onDesbloquea
           </p>
         </div>
         <div className="bg-white rounded-xl p-3 border border-bone-200">
-          <p className="text-xs text-moss-700 mb-1">Perímetro</p>
+          <p className="text-xs text-moss-700 mb-1">{t('Perímetro')}</p>
           <p className="font-mono text-sm font-bold text-ink-900">
             {formatearDistancia(perimetro_m)}
           </p>
@@ -53,16 +55,16 @@ export function PoligonoPanel({ metricas, rumbosBloqueados = false, onDesbloquea
       {/* Tabla de linderos */}
       <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
         <div className="px-3 py-2 bg-bone-100 border-b border-bone-200">
-          <p className="text-xs font-medium text-moss-700">Linderos</p>
+          <p className="text-xs font-medium text-moss-700">{t('Linderos')}</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-bone-200">
-                <th className="text-left px-3 py-1.5 text-ink-700/60 font-medium">Tramo</th>
-                <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">Longitud</th>
-                <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">Az.</th>
-                <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">Rumbo</th>
+                <th className="text-left px-3 py-1.5 text-ink-700/60 font-medium">{t('Tramo')}</th>
+                <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">{t('Longitud')}</th>
+                <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">{t('Az.')}</th>
+                <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">{t('Rumbo')}</th>
               </tr>
             </thead>
             <tbody>
@@ -100,7 +102,7 @@ export function PoligonoPanel({ metricas, rumbosBloqueados = false, onDesbloquea
             className="w-full flex items-center justify-center gap-1.5 px-3 py-2 border-t border-bone-200 bg-bone-50 text-[11px] text-ink-700/70 hover:bg-bone-100 transition-colors"
           >
             <Lock className="w-3 h-3 shrink-0" />
-            Azimut y rumbo para replanteo — ver planes
+            {t('Azimut y rumbo para replanteo — ver planes')}
           </button>
         )}
       </div>

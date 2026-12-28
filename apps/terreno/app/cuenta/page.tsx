@@ -14,7 +14,10 @@ import { textos } from '@/lib/textos';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import type { Traductor } from '@arteytierra/i18n/catalogo';
 
-export const metadata = { title: 'Mi cuenta' };
+export async function generateMetadata() {
+  const t = textos(await idiomaDeRenderizado());
+  return { title: t('Mi cuenta') };
+}
 
 const acequiaSiteUrl = process.env.NEXT_PUBLIC_ACEQUIA_SITE_URL ?? 'https://acequia.app';
 

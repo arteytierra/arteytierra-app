@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { InformeView } from '@/components/InformeView';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
+import { textos } from '@/lib/textos';
 import type { InformeData } from '@/lib/informe';
 import type { CalibracionPrecip } from '@/lib/clima';
 import { calibrarExtremos } from '@/lib/climaCalibracionSerie';
@@ -102,8 +103,15 @@ export default async function InformeTokenPage({ params }: PageProps) {
   // lluvia y la corrección por altura, que viajan aparte.
   const calibracion = leerSeccion<CalibracionPrecip>(meta, 'calibracion_precip');
 
+  // El idioma se resuelve acá porque es la última capa de servidor. Y para
+  // quien abre el link no hay perfil, así que la cadena cae en la cookie y en
+  // el `Accept-Language` del navegador: el informe compartido se lee en el
+  // idioma del lector, que es lo que corresponde —el dueño no es el lector—.
+  const locale = await idiomaDeRenderizado();
+  const t = textos(locale);
+
   const informeData: InformeData = {
-    nombre:   String(data.nombre ?? 'Terreno sin nombre'),
+    nombre:   String(data.nombre ?? t('Terreno sin nombre')),
     fecha:    String(data.updated_at ?? new Date().toISOString()),
     mojones,
     metricas: calcularMetricas(mojones) ?? undefined,
@@ -139,12 +147,6 @@ export default async function InformeTokenPage({ params }: PageProps) {
     // propio link compartido y el candado de la app no serviría para nada.
     sinDescarga: !can(planDueno, 'informe.descarga'),
   };
-
-  // El idioma se resuelve acá porque es la última capa de servidor. Y para
-  // quien abre el link no hay perfil, así que la cadena cae en la cookie y en
-  // el `Accept-Language` del navegador: el informe compartido se lee en el
-  // idioma del lector, que es lo que corresponde —el dueño no es el lector—.
-  const locale = await idiomaDeRenderizado();
 
   // ── El `Suspense` es lo que hace que `error.tsx` sirva de algo.
   //

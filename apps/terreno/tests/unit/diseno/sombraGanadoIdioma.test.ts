@@ -195,14 +195,14 @@ describe('la sombra para el ganado habla portugués', () => {
   it('EL NOMBRE DE LA CATEGORÍA DEL RODEO VIAJA COMO RÓTULO', () => {
     const toro = sombraDelRodeo(lotes(['bovino_toro', 2])).advertencias
       .map(dice).find(a => a.includes('700 kg'));
-    // La nota del mapeo sale en portugués. El nombre de la categoría todavía
-    // no, y es la rebanada de `lib/categorias.ts`: cuando entre, esta misma
-    // oración empieza a decir «Touro» sin que acá cambie nada.
+    // El motor manda el nombre como rótulo y no como dato: por eso, cuando
+    // `lib/categorias.ts` entró en el catálogo, esta oración empezó a decir
+    // «Touro» sin tocar el motor.
     expect(toro).toBe(
-      'Toro: A tabela termina na vaca adulta e o touro pesa 700 kg. A AEN-99'
+      'Touro: A tabela termina na vaca adulta e o touro pesa 700 kg. A AEN-99'
       + ' avisa que o animal mais pesado é MAIS sensível ao calor por causa da'
       + ' gordura de cobertura, então este número é um piso e não a exigência.',
     );
-    expect(pt('Toro')).toBe('Toro');
+    expect(pt('Toro')).toBe('Touro');
   });
 });

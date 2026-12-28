@@ -14,6 +14,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Mojon } from '@/lib/types';
 import { construirVectores3D, type DatosVectores } from '@/lib/vectores3d';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
+import { useTextos } from '@/lib/contextoIdioma';
 
 interface Props extends DatosVectores {
   mojones: Mojon[];
@@ -23,6 +24,7 @@ interface Props extends DatosVectores {
 }
 
 export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
+  const t = useTextos();
   const relieve = useTextoRelieve();
   const { mojones } = datos;
   const contRef = useRef<HTMLDivElement>(null);
@@ -258,10 +260,10 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
     map.on('error', e => { console.warn('[Vista3D] MapLibre:', e.error?.message ?? e); });
 
     // Red de seguridad: si el estilo tampoco carga, sacamos el spinner igual.
-    const t = setTimeout(() => { if (!cancelado) setCargando(false); }, 12_000);
+    const tRed = setTimeout(() => { if (!cancelado) setCargando(false); }, 12_000);
 
     return () => {
-      cancelado = true; clearTimeout(t); clearTimeout(t1); clearTimeout(t2); ro.disconnect();
+      cancelado = true; clearTimeout(tRed); clearTimeout(t1); clearTimeout(t2); ro.disconnect();
       canvas3d.removeEventListener('mousedown', onMedioDown);
       canvas3d.removeEventListener('auxclick', onAuxClick);
       window.removeEventListener('mousemove', onMedioMove);
@@ -366,7 +368,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
       {cargando && (
         <div className="absolute inset-0 flex items-center justify-center bg-ink-900/70 pointer-events-none">
           <div className="flex items-center gap-2 text-bone-50 text-sm">
-            <Loader2 className="w-5 h-5 animate-spin" /> Cargando la imagen satelital…
+            <Loader2 className="w-5 h-5 animate-spin" />{' '}{t('Cargando la imagen satelital…')}
           </div>
         </div>
       )}
@@ -374,7 +376,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
       {!cargando && !relieveListo && (
         <div className="absolute bottom-9 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-ink-900/80 backdrop-blur rounded-full px-3 py-1.5 border border-bone-50/15 pointer-events-none">
           <Loader2 className="w-3.5 h-3.5 animate-spin text-bone-50/70" />
-          <span className="text-bone-50/80 text-[11px]">Levantando el relieve…</span>
+          <span className="text-bone-50/80 text-[11px]">{t('Levantando el relieve…')}</span>
         </div>
       )}
       {error && (
@@ -385,10 +387,10 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
 
       {/* Barra superior */}
       <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-ink-900/80 backdrop-blur rounded-full px-4 py-2 border border-bone-50/15">
-        <span className="text-bone-50 text-xs font-medium flex items-center gap-1.5"><Mountain className="w-3.5 h-3.5" />Vista 3D</span>
+        <span className="text-bone-50 text-xs font-medium flex items-center gap-1.5"><Mountain className="w-3.5 h-3.5" />{t('Vista 3D')}</span>
         <span className="text-bone-50/40 text-xs">·</span>
         <label className="text-bone-50/80 text-[11px] flex items-center gap-2">
-          Relieve
+          {t('Relieve')}
           <input type="range" min={1} max={4} step={0.1} value={exag}
             onChange={e => setExag(parseFloat(e.target.value))}
             className="w-20 accent-sun-400" />
@@ -397,7 +399,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
         <span className="text-bone-50/40 text-xs">·</span>
         {/* Girar la escena (rumbo de la cámara). */}
         <label className="text-bone-50/80 text-[11px] flex items-center gap-2">
-          Girar
+          {t('Girar')}
           <input type="range" min={-180} max={180} step={1} value={bearing}
             onChange={e => girar(parseFloat(e.target.value))}
             className="w-20 accent-sun-400" />
@@ -405,13 +407,13 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
         </label>
         <button
           onClick={alNorte}
-          title="Volver al norte"
+          title={t('Volver al norte')}
           className="flex items-center justify-center w-6 h-6 rounded-full bg-bone-50/10 hover:bg-bone-50/20 border border-bone-50/20 text-bone-50/80 transition-colors">
           <Compass className="w-3.5 h-3.5" />
         </button>
         <button
           onClick={() => setOrbita(o => !o)}
-          title={orbita ? 'Detener el giro' : 'Giro automático'}
+          title={orbita ? t('Detener el giro') : t('Giro automático')}
           className={`flex items-center justify-center w-6 h-6 rounded-full border transition-colors ${
             orbita
               ? 'bg-sun-400/90 border-sun-400 text-ink-900'
@@ -424,7 +426,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
             <span className="text-bone-50/40 text-xs">·</span>
             <button
               onClick={() => setVerVectores(v => !v)}
-              title="Mostrar u ocultar lo dibujado en el plano"
+              title={t('Mostrar u ocultar lo dibujado en el plano')}
               className={`flex items-center gap-1.5 text-[11px] rounded-full px-2 py-1 border transition-colors ${
                 verVectores
                   ? 'bg-bone-50/15 border-bone-50/25 text-bone-50'
@@ -432,7 +434,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
-              Plano
+              {t('Plano')}
               <span className="font-mono opacity-60">{vectores.total}</span>
             </button>
           </>
@@ -442,11 +444,13 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
       {/* Cerrar */}
       <button onClick={onClose}
         className="absolute top-3 right-3 flex items-center gap-1.5 bg-ink-900/80 hover:bg-ink-900 text-bone-50 text-xs font-medium rounded-full px-3 py-2 border border-bone-50/15 transition-colors">
-        <X className="w-4 h-4" /> Cerrar
+        <X className="w-4 h-4" />{' '}{t('Cerrar')}
       </button>
 
       <p className="absolute bottom-2 left-1/2 -translate-x-1/2 text-bone-50/45 text-[10px] text-center">
-        Girá e incliná con la ruedita del mouse apretada + arrastrar (o botón derecho) · arrastrá para desplazar · rueda para zoom · relieve: {relieve}, orientativo
+        {t('Girá e incliná con la ruedita del mouse apretada + arrastrar (o botón derecho) · arrastrá para desplazar · rueda para zoom · relieve: {relieve}, orientativo', {
+          relieve,
+        })}
       </p>
     </div>
   );

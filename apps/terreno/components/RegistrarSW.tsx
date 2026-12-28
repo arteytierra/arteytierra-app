@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
+import { useTextosDelDocumento } from '@/hooks/useTextosDelDocumento';
 
 /**
  * Registra el service worker (PWA offline) y avisa cuando hay una versión nueva.
@@ -48,17 +49,21 @@ export function RegistrarSW() {
     return () => window.removeEventListener('load', onLoad);
   }, []);
 
-  if (!hayVersionNueva) return null;
+  return hayVersionNueva ? <AvisoVersionNueva /> : null;
+}
 
+/** Aparte, para que el idioma se averigüe recién cuando hay algo que decir. */
+function AvisoVersionNueva() {
+  const t = useTextosDelDocumento();
   return (
     <div className="fixed bottom-14 right-3 z-[9999] flex items-center gap-2 rounded-full bg-ink-900 text-bone-50 pl-3 pr-1.5 py-1.5 shadow-raised border border-bone-50/15 no-print">
       <RefreshCw className="w-3.5 h-3.5 shrink-0" />
-      <span className="text-[11px]">Hay una versión nueva</span>
+      <span className="text-[11px]">{t('Hay una versión nueva')}</span>
       <button
         onClick={() => window.location.reload()}
         className="text-[11px] font-medium rounded-full bg-sun-500 text-ink-950 px-2.5 py-1 hover:bg-sun-400 transition-colors"
       >
-        Recargar
+        {t('Recargar')}
       </button>
     </div>
   );

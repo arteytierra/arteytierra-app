@@ -96,7 +96,7 @@ export function useSombras({ datosShader, latCentro, zonas, dibujos, onPedirClic
   const poligonosLevantables = useMemo(() => [
     ...zonas.map(z => ({ id: z.id, nombre: z.nombre, vertices: z.vertices })),
     ...dibujos.flatMap(d => d.tipo === 'poligono'
-      ? [{ id: d.id, nombre: d.nombre || 'Polígono', vertices: d.vertices }]
+      ? [{ id: d.id, nombre: d.nombre ?? '', vertices: d.vertices }]
       : []),
   ], [zonas, dibujos]);
 

@@ -11,6 +11,17 @@ interface Params {
   mojones: Mojon[];
 }
 
+/** En castellano, que es la clave del catálogo: los traduce el panel que los
+ *  muestra, porque este hook corre afuera del proveedor de idioma. */
+const AVISOS_CUENCA = {
+  sin_terreno: 'Cargá primero el terreno (al menos 3 mojones) para calcular la cuenca.',
+  incompleta: 'La cuenca puede estar incompleta: la divisoria llega al límite del área analizada.',
+  sin_cuenca: 'No se pudo delinear la cuenca en ese punto. Marcá sobre un cauce o cañada (donde concentraría el agua).',
+  fallo: 'Hubo un error al calcular la cuenca. Reintentá.',
+  sin_relieve: 'No se pudo calcular la cuenca del polígono. Fijate que tenga relieve cargado.',
+  fallo_manual: 'Hubo un error al calcular la cuenca manual. Reintentá.',
+} as const;
+
 /**
  * Delineación de la cuenca de aporte (Fase B del refactor de MapaTerrenoApp).
  * Dueño del modo/resultado/carga/aviso de cuenca y de los tres flujos de cálculo
@@ -29,7 +40,7 @@ export function useCuenca({ mojones }: Params) {
   // Por defecto la acota al terreno; con expand=true sube hasta la divisoria real.
   const procesarCuenca = useCallback(async (lat: number, lng: number, expand = false) => {
     if (mojones.length < 3) {
-      setCuencaAviso('Cargá primero el terreno (al menos 3 mojones) para calcular la cuenca.');
+      setCuencaAviso(AVISOS_CUENCA.sin_terreno);
       return;
     }
     setCuencaLoading(true);
@@ -43,13 +54,13 @@ export function useCuenca({ mojones }: Params) {
         setCuenca(res.cuenca);
         setCuencaExpandida(expand);
         if (expand && !res.completa) {
-          setCuencaAviso('La cuenca puede estar incompleta: la divisoria llega al límite del área analizada.');
+          setCuencaAviso(AVISOS_CUENCA.incompleta);
         }
       } else {
-        setCuencaAviso('No se pudo delinear la cuenca en ese punto. Marcá sobre un cauce o cañada (donde concentraría el agua).');
+        setCuencaAviso(AVISOS_CUENCA.sin_cuenca);
       }
     } catch {
-      setCuencaAviso('Hubo un error al calcular la cuenca. Reintentá.');
+      setCuencaAviso(AVISOS_CUENCA.fallo);
     } finally {
       setCuencaLoading(false);
     }
@@ -67,9 +78,9 @@ export function useCuenca({ mojones }: Params) {
     try {
       const c = await cuencaManualDesdePoligono(vertices);
       if (c) { setCuenca(c); setCuencaExpandida(false); }
-      else setCuencaAviso('No se pudo calcular la cuenca del polígono. Fijate que tenga relieve cargado.');
+      else setCuencaAviso(AVISOS_CUENCA.sin_relieve);
     } catch {
-      setCuencaAviso('Hubo un error al calcular la cuenca manual. Reintentá.');
+      setCuencaAviso(AVISOS_CUENCA.fallo_manual);
     } finally {
       setCuencaLoading(false);
     }

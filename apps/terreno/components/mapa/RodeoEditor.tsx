@@ -22,6 +22,7 @@ import {
   nuevoLote, litrosDe, evTotal, cabezasTotal, aguaHacienda_l_dia,
   type Rodeo, type LoteRodeo,
 } from '@/lib/rodeo';
+import { useTextos } from '@/lib/contextoIdioma';
 
 interface Props {
   rodeo:   Rodeo;
@@ -32,16 +33,19 @@ interface Props {
 
 /** Las categorías agrupadas por especie, para que el select no sea una lista de 18. */
 function OpcionesCategoria() {
+  const t = useTextos();
   return (
     <>
       {ESPECIES.map(e => {
         const filas = CATEGORIAS.filter(c => c.especie === e.id);
         if (filas.length === 0) return null;
         return (
-          <optgroup key={e.id} label={e.nombre}>
+          <optgroup key={e.id} label={t(e.nombre)}>
             {filas.map(c => (
               <option key={c.id} value={c.id}>
-                {c.nombre}{c.ev !== null ? ` · ${formatearNumero(c.ev)} EV` : ' · no pastorea'}
+                {c.ev !== null
+                  ? `${t(c.nombre)} · ${formatearNumero(c.ev)} EV`
+                  : t('{categoria} · no pastorea', { categoria: t(c.nombre) })}
               </option>
             ))}
           </optgroup>
@@ -52,6 +56,7 @@ function OpcionesCategoria() {
 }
 
 export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
+  const t = useTextos();
   const cambiar = (id: string, cambios: Partial<LoteRodeo>) => {
     onRodeo({
       ...rodeo,
@@ -79,7 +84,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
       .filter(l => l.cabezas > 0)
       .map(l => categoriaPorId(l.categoriaId))
       .filter((c): c is NonNullable<typeof c> => !!c && !!c.nota)
-      .map(c => `${c.nombre}: ${c.nota}`),
+      .map(c => `${t(c.nombre)}: ${t(c.nota ?? '')}`),
   ));
 
   return (
@@ -99,7 +104,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
               {rodeo.lotes.length > 1 && (
                 <button
                   onClick={() => quitar(lote.id)}
-                  aria-label="Quitar lote"
+                  aria-label={t('Quitar lote')}
                   className="shrink-0 p-0.5 rounded text-ink-700/40 hover:text-clay-600 hover:bg-clay-50 transition-colors"
                 >
                   <X className="w-3 h-3" />
@@ -108,7 +113,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/60">
-                Cabezas
+                {t('Cabezas')}
                 <input
                   type="number" min={0} step={1} value={lote.cabezas}
                   onChange={e => {
@@ -119,7 +124,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
                 />
               </label>
               <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/60">
-                L/cab./día
+                {t('L/cab./día')}
                 <input
                   type="number" min={0} step={1} value={litrosDe(lote)}
                   onChange={e => {
@@ -143,12 +148,12 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
         onClick={agregar}
         className="w-full flex items-center justify-center gap-1 text-[10px] font-medium text-moss-700 border border-dashed border-moss-300 rounded-lg py-1 hover:bg-moss-50 transition-colors"
       >
-        <Plus className="w-3 h-3" /> Agregar un lote
+        <Plus className="w-3 h-3" />{' '}{t('Agregar un lote')}
       </button>
 
       {conRiego && (
         <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/60 bg-white rounded-lg border border-bone-200 px-1.5 py-1">
-          Riego de la misma fuente (m³/mes)
+          {t('Riego de la misma fuente (m³/mes)')}
           <input
             type="number" min={0} step={10} value={rodeo.riego_m3_mes}
             onChange={e => {
@@ -161,9 +166,9 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
       )}
 
       <div className="flex items-center justify-between gap-2 bg-bone-100 rounded-lg px-2 py-1 text-[9px] text-ink-700/70">
-        <span className="font-mono">{formatearNumero(cabezas)} cabezas</span>
+        <span className="font-mono">{t('{cabezas} cabezas', { cabezas: formatearNumero(cabezas) })}</span>
         <span className="font-mono font-semibold text-moss-700">{formatearHasta(ev, 1)} EV</span>
-        <span className="font-mono">{formatearNumero(agua)} L/día</span>
+        <span className="font-mono">{t('{agua} L/día', { agua: formatearNumero(agua) })}</span>
       </div>
 
       {notas.length > 0 && (

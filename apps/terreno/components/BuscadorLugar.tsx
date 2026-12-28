@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { Search, X, Loader2, MapPin } from 'lucide-react';
+import { useTextos } from '@/lib/contextoIdioma';
 
 export interface ResultadoBusqueda {
   nombre: string;
@@ -17,6 +18,7 @@ export interface ResultadoBusqueda {
  * Al elegir uno, el padre vuela el mapa hasta ahí y deja un marcador temporal.
  */
 export function BuscadorLugar({ onElegir }: { onElegir: (r: ResultadoBusqueda) => void }) {
+  const t = useTextos();
   const [q, setQ] = useState('');
   const [abierto, setAbierto] = useState(false);
   const [resultados, setResultados] = useState<ResultadoBusqueda[]>([]);
@@ -62,13 +64,13 @@ export function BuscadorLugar({ onElegir }: { onElegir: (r: ResultadoBusqueda) =
           value={q}
           onChange={e => { setQ(e.target.value); buscar(e.target.value); }}
           onFocus={() => resultados.length > 0 && setAbierto(true)}
-          placeholder="Buscar localidad…"
+          placeholder={t('Buscar localidad…')}
           className="flex-1 min-w-0 bg-transparent px-2 py-1.5 text-[12px] text-ink-900 placeholder:text-ink-700/40 focus:outline-none"
         />
         {cargando
           ? <Loader2 className="w-3.5 h-3.5 mr-2 text-ink-700/40 animate-spin shrink-0" />
           : q
-            ? <button onClick={limpiar} title="Limpiar" className="mr-1.5 p-0.5 text-ink-700/40 hover:text-clay-600 transition-colors"><X className="w-3.5 h-3.5" /></button>
+            ? <button onClick={limpiar} title={t('Limpiar')} className="mr-1.5 p-0.5 text-ink-700/40 hover:text-clay-600 transition-colors"><X className="w-3.5 h-3.5" /></button>
             : null}
       </div>
 
@@ -87,7 +89,7 @@ export function BuscadorLugar({ onElegir }: { onElegir: (r: ResultadoBusqueda) =
 
       {abierto && !cargando && resultados.length === 0 && q.trim().length >= 3 && (
         <div className="absolute right-0 mt-1 w-full bg-white rounded-lg shadow-lg border border-bone-200 px-3 py-2 text-[11px] text-ink-700/50 z-[500]">
-          Sin resultados
+          {t('Sin resultados')}
         </div>
       )}
     </div>

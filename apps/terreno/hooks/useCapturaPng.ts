@@ -3,6 +3,9 @@
 import { etiquetaIntl } from '@arteytierra/i18n/config';
 import { useState, useEffect, useRef, useCallback } from 'react';
 
+/** En castellano, que es la clave del catálogo: la traduce quien arma el cartel. */
+export const FALLA_CAPTURA = 'No se pudo guardar la imagen. Usá el botón "Imprimir" y guardá como PDF.';
+
 /**
  * Exportar el mapa a PNG. Captura `#print-capture-root` (título + leyenda +
  * mapa) con `html-to-image`, descartando los controles de Leaflet y lo marcado
@@ -50,7 +53,7 @@ export function useCapturaPng(capturaTitulo: string, onError: (mensaje: string) 
       a.download = `${capturaTitulo || 'mapa'}-${new Date().toLocaleDateString(etiquetaIntl()).replace(/\//g, '-')}.png`;
       a.click();
     } catch (e) {
-      onErrorRef.current('No se pudo guardar la imagen. Usá el botón "Imprimir" y guardá como PDF.');
+      onErrorRef.current(FALLA_CAPTURA);
       console.error(e);
     } finally {
       setGuardandoPng(false);

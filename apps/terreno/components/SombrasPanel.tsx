@@ -195,7 +195,7 @@ export function SombrasPanel({
                           {poligonos.map(z => (
                             <button key={z.id} onClick={() => onAgregarObjeto(p, z.vertices)}
                               className="w-full text-left text-[10px] rounded px-2 py-1 hover:bg-moss-50 text-ink-700/70">
-                              → {z.nombre}
+                              → {z.nombre || t('Polígono')}
                             </button>
                           ))}
                         </div>

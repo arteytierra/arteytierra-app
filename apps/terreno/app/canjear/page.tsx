@@ -2,8 +2,12 @@ import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth/session';
 import { CanjearForm } from '@/components/CanjearForm';
 import { idiomaDeRenderizado } from '@/lib/i18n';
+import { textos } from '@/lib/textos';
 
-export const metadata = { title: 'Activar invitación' };
+export async function generateMetadata() {
+  const t = textos(await idiomaDeRenderizado());
+  return { title: t('Activar invitación') };
+}
 
 export default async function CanjearPage({
   searchParams,

@@ -10,6 +10,7 @@ import {
   migrarRepresasGuardadas, type FichaRepresa, type RepresaGuardada,
 } from '@/lib/represasGuardadas';
 import type { RepresaInputs } from '@/lib/represa';
+import { textoDeAviso } from '@/lib/aviso';
 
 const INPUTS: RepresaInputs = {
   poligonoId: 'p1', nivel: 112.4, muroIdx: 2, tipoMuro: 'ladera',
@@ -101,7 +102,7 @@ describe('yaArchivada', () => {
 
 describe('resumenRepresa', () => {
   it('dice los tres números con los que se elige: agua, muro y eficiencia', () => {
-    const t = resumenRepresa(crear());
+    const t = textoDeAviso(resumenRepresa(crear()));
     expect(t).toContain('12.400 m³');
     expect(t).toContain('4,6 × 84 m');
     expect(t).toContain('3,44 m³ agua/m³ tierra');

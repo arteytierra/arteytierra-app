@@ -262,6 +262,33 @@ const TRADUCIDOS = [
   'components/VasoRealBloque.tsx',
   'components/VertederoBloque.tsx',
   'components/ZonificacionPanel.tsx',
+  // 28/12/2026 · lo que quedaba del mapa: el plano, sus controles, la carga de
+  // mojones, los proyectos y los carteles.
+  'components/BuscadorLugar.tsx',
+  'components/ComandoPalette.tsx',
+  'components/ControlesMapa.tsx',
+  'components/EscenariosPanel.tsx',
+  'components/MapLeaflet.tsx',
+  'components/Modal.tsx',
+  'components/MojonForm.tsx',
+  'components/PerfilProfesionalModal.tsx',
+  'components/PoligonoPanel.tsx',
+  'components/ProyectosPanel.tsx',
+  'components/Vista3D.tsx',
+  'components/VistaHistorica.tsx',
+  'components/mapa/OverlaysCaptura.tsx',
+  'components/mapa/RodeoEditor.tsx',
+  'components/mapa/cad.tsx',
+  // Y las pantallas que viven afuera del proveedor de idioma.
+  'app/error.tsx',
+  'app/not-found.tsx',
+  'app/informe/[token]/error.tsx',
+  'app/informe/[token]/page.tsx',
+  'app/informe/layout.tsx',
+  'app/canjear/page.tsx',
+  'app/suscribir/page.tsx',
+  'app/mapa/page.tsx',
+  'components/RegistrarSW.tsx',
   // Las rutas dicen sus propios errores en el idioma de quien pregunta, con
   // `lib/idiomaRuta.ts`. No están las que nadie lee: las teselas, el modelo de
   // elevación —la pantalla degrada sin mostrar el motivo— y las internas.
@@ -296,10 +323,9 @@ const TRADUCIDOS = [
   'app/api/wayback/route.ts',
 ];
 
-// `app/canjear/page.tsx` y `app/suscribir/page.tsx` no están en la lista y no
-// es un olvido: no tienen una oración propia, sólo le pasan el idioma a
-// `CanjearForm` y a `SuscribirConfirm`. El primer test los acusó por eso, y
-// tenía razón.
+// No está `app/global-error.tsx`, que se dibuja cuando se cayó hasta el layout y
+// no puede consultar nada, ni `app/layout.tsx` y `app/manifest.ts`: el nombre de
+// la pestaña de inicio y el de la app instalada son la marca con su lema.
 
 /**
  * Rutas cuya prosa no llega a ninguna pantalla: el `fuente` largo con el que la
@@ -372,6 +398,18 @@ const BLOQUES_INDIRECTOS: Array<{
   // una palabra de la 2d-4 —las cuatro son de una palabra—.
   { rel: 'components/mapa/riel.tsx',     nombre: 'SUBS_REPRESA' },
   { rel: 'components/DibujoToolbar.tsx', nombre: 'HERRAMIENTAS' },
+  { rel: 'components/ComandoPalette.tsx', nombre: 'ATAJOS' },
+  // Los hooks corren afuera del proveedor: declaran la oración y la traduce
+  // quien la muestra.
+  { rel: 'hooks/useCuenca.ts',           nombre: 'AVISOS_CUENCA' },
+  { rel: 'components/RedServiciosPanel.tsx', nombre: 'CAUDAL_DE_ARTEFACTOS' },
+  { rel: 'lib/hidraulica.ts',            nombre: 'MATERIALES' },
+  { rel: 'lib/represasGuardadas.ts',     nombre: 'RESUMEN_REPRESA' },
+  { rel: 'hooks/useCapturaPng.ts',       nombre: 'FALLA_CAPTURA' },
+  { rel: 'hooks/useArmarInforme.ts',     nombre: 'useArmarInforme' },
+  // El rodeo. El `fuente` de cada categoría es la cita y no se traduce.
+  { rel: 'lib/categorias.ts',            nombre: 'ESPECIES' },
+  { rel: 'lib/categorias.ts',            nombre: 'CATEGORIAS', salvo: ['fuente'] },
   // La bitácora de campo, que se carga en `/bitacora` y se mira en el mapa.
   { rel: 'lib/bitacora.ts',              nombre: 'CATEGORIAS_BITACORA' },
   { rel: 'lib/bitacora.ts',              nombre: 'UNIDADES_BITACORA' },
@@ -968,9 +1006,20 @@ function palabrasTraducibles(texto: string): number {
  * crecer; cada vez que crece hay que mirar si de verdad no es el plan, que es
  * exactamente el trabajo que el test existe para forzar.
  */
-const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
+const NO_SON_EL_PLAN = new Set([
+  'Plano Profesional',
+  // El nombre de un estudio de arquitectura, de ejemplo.
+  'Ej: Estudio Regenera / Ing. Ana Pérez',
+]);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // 28/12/2026 · los botones de importar, que son tres formatos detrás de un
+  // verbo que se escribe igual, y la paleta de comandos.
+  'Abrir KML / KMZ / CSV',
+  'Importar KML / KMZ / CSV',
+  'Paleta de comandos',
+  // Una superficie y su cultivo: «para» y «de» son las mismas en portugués.
+  'para {ha} ha de {cultivo}',
   // El rótulo de la cotización en el presupuesto: las tres palabras se
   // escriben igual en los dos idiomas.
   'Pesos por dólar',
@@ -1213,16 +1262,19 @@ const IGUALES_A_PROPOSITO = new Set([
  * oración olvidada y no una excepción.
  */
 const SIN_TRADUCIR_A_PROPOSITO = new Set([
-  // 1 · `metadata.title` de cada página. Next lo evalúa al construir el
-  // módulo, antes de que exista una request, así que traducirlo pide
-  // `generateMetadata` y eso saca esas páginas del prerenderizado. Es una
-  // decisión pendiente, no un olvido.
-  'Ingresar',
-  'Crear cuenta',
-  'Nueva contraseña',
-  'Primeros pasos',
-  'Mi cuenta',
-  'Completar cuenta',
+  // 1 · Lo que hay en el mapa y no es una palabra de acequia: la atribución
+  // que exige cada fondo, tal como la pide su licencia, una tecla, un sistema de
+  // coordenadas, una unidad y el nombre de un formato en un botón.
+  'Esri World Imagery',
+  'Tiles &copy; Esri',
+  'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap (CC-BY-SA)',
+  '[Vista3D] MapLibre:',
+  'ESC',
+  'UTM',
+  'EV',
+  'KML',
+  'GJ',
+  'GPX',
 
   // 2 · El mensaje de otro sistema, usado como clave para reconocerlo.
   'User already registered',
@@ -1418,7 +1470,8 @@ function sinComentarios(fuente: string): string {
  * discriminante, porque está entre dos etiquetas. Ahí una palabra en
  * mayúscula es un rótulo de pantalla y nada más. Con dos se escapaban ocho.
  */
-function pareceOracion(v: string, minimo = 2): boolean {
+function pareceOracion(crudo: string, minimo = 2): boolean {
+  const v = sinMarcado(crudo);
   if (!esProsa(v)) return false;
   if (v === 'use client' || v === 'use server') return false;
   if (v.startsWith('http') || v.includes('linear-gradient') || v.includes('[role=')) {
@@ -1445,6 +1498,20 @@ function pareceOracion(v: string, minimo = 2): boolean {
   // Los datos de un `path` de SVG: `M17.64 9.2c0-.637…`.
   if (/^[A-Za-z][\d.]/.test(v)) return false;
   return palabrasTraducibles(v) >= minimo;
+}
+
+/**
+ * Un literal con HTML o con estilos en línea, leído como lo lee una persona.
+ *
+ * Los marcadores del mapa se arman así —`L.divIcon({ html: '<div …>' })`—, y lo
+ * que alguien lee ahí es el texto entre etiquetas y el `title`. Una lista de
+ * declaraciones sola, `top:-8px;color:#fff`, no dice nada.
+ */
+function sinMarcado(v: string): string {
+  if (/^[\s\w-]+:[^;]+;/.test(v) && v.split(';').every((p) => !p.trim() || /^\s*[a-z-]+\s*:/.test(p))) return '';
+  if (!/<[a-z]+[\s>]/i.test(v)) return v;
+  const titulos = [...v.matchAll(/\btitle="([^"]*)"/g)].map((m) => m[1] ?? '');
+  return [v.replace(/<[^>]*>/g, ' '), ...titulos].join(' ').replace(/\s+/g, ' ').trim();
 }
 
 /**

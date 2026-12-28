@@ -7,7 +7,10 @@ import { idiomaDeRenderizado } from '@/lib/i18n';
 import { textos } from '@/lib/textos';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 
-export const metadata = { title: 'Crear cuenta' };
+export async function generateMetadata() {
+  const t = textos(await idiomaDeRenderizado());
+  return { title: t('Crear cuenta') };
+}
 
 export default async function RegistroPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const query = await searchParams;

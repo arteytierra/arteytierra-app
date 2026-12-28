@@ -9,6 +9,7 @@ import {
   pieDePerpendicular, puntoMasCercanoEnSegmento, anguloEnVertice,
 } from '@/lib/dibujos';
 import type { TipoDibujo } from '@/lib/dibujos';
+import { useTextos } from '@/lib/contextoIdioma';
 
 /** Punto candidato de snap (vértices, puntos medios, centros) */
 export interface PuntoSnap { lat: number; lng: number }
@@ -36,6 +37,7 @@ export function CadInteractivo({
   colorPreview:    string;
   onCursor?:       (lat: number, lng: number) => void;
 }) {
+  const t = useTextos();
   const map = useMap();
   const [cursor, setCursor] = useState<{ lat: number; lng: number; snap: boolean } | null>(null);
 
@@ -109,16 +111,16 @@ export function CadInteractivo({
     if (tipoActivo === 'circulo') {
       radioPreview = d;
       lineasInfo.push(`r = ${formatearLongitud(d)}`);
-      lineasInfo.push(`área ${formatearArea(Math.PI * d * d)}`);
+      lineasInfo.push(t('área {area}', { area: formatearArea(Math.PI * d * d) }));
     } else {
       lineasInfo.push(`${formatearLongitud(d)} · ${az.toFixed(0)}°`);
       const va = verticesActivos;
       const conArea = tipoActivo === 'poligono' || tipoActivo === 'zona' || tipoActivo === 'sector' || tipoActivo === 'medir';
       if (conArea && va && va.length >= 2) {
-        lineasInfo.push(`área ${formatearArea(areaPoligonoM2([...va, cursor]))}`);
+        lineasInfo.push(t('área {area}', { area: formatearArea(areaPoligonoM2([...va, cursor])) }));
       }
       if ((tipoActivo === 'linea' || tipoActivo === 'curva' || tipoActivo === 'camino' || tipoActivo === 'medir') && va && va.length >= 1) {
-        lineasInfo.push(`total ${formatearLongitud(longitudLineaM([...va, cursor]))}`);
+        lineasInfo.push(t('total {largo}', { largo: formatearLongitud(longitudLineaM([...va, cursor])) }));
       }
       // Ángulo en el vértice actual (acotación angular en vivo)
       if (va && va.length >= 2) {

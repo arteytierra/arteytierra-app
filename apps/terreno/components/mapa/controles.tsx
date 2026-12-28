@@ -105,13 +105,13 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
                 value={pin.lat}
                 onChange={e => { const v = parseFloat(e.target.value); if (!isNaN(v)) onUpdate({ lat: v }); }}
                 className={inputCls + ' w-1/2'}
-                title="Latitud"
+                title={t('Latitud')}
               />
               <input type="number" step="0.00001"
                 value={pin.lng}
                 onChange={e => { const v = parseFloat(e.target.value); if (!isNaN(v)) onUpdate({ lng: v }); }}
                 className={inputCls + ' w-1/2'}
-                title="Longitud"
+                title={t('Longitud')}
               />
             </div>
           </div>

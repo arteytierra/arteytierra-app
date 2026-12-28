@@ -249,7 +249,7 @@ export function PastoreoPanel({
       {/* Parámetros */}
       <div className="bg-white rounded-xl border border-bone-200 p-3 grid grid-cols-2 gap-2.5">
         <Campo label={t('Superficie de pastoreo (ha)')}><Num v={area} set={n => { autoLlenar.current = false; setArea(n); }} step={1} /></Campo>
-        <Campo label="Animales"><Num v={animales} set={setAnimales} step={5} /></Campo>
+        <Campo label={t('Animales')}><Num v={animales} set={setAnimales} step={5} /></Campo>
         <Campo label={t('Peso prom. (kg)')}><Num v={peso} set={setPeso} step={20} /></Campo>
         <Campo label={t('Consumo (% peso)')}><Num v={consumo} set={setConsumo} step={0.1} /></Campo>
         <Campo label={t('Forraje (kg MS/ha·año)')}><Num v={forraje} set={n => { autoLlenar.current = false; setForraje(n); }} step={250} /></Campo>
@@ -299,9 +299,9 @@ export function PastoreoPanel({
           {/* Balance + carga */}
           <div className="grid grid-cols-2 gap-2">
             <Stat label={t('Balance forrajero')} value={`${res.balance_pct}%`} color={balColor}
-              sub={res.balance_pct >= 100 ? 'oferta cubre demanda' : 'sobrepastoreo'} />
-            <Stat label={t('Carga instantánea')} value={`${res.carga_ins_ev_ha} EV/ha`} sub="en la parcela ocupada" />
-            <Stat label="Parcelas" value={String(res.n_potreros)} color="moss" sub={`descanso ${res.descanso_logrado_d} d`} />
+              sub={res.balance_pct >= 100 ? t('oferta cubre demanda') : t('sobrepastoreo')} />
+            <Stat label={t('Carga instantánea')} value={`${res.carga_ins_ev_ha} EV/ha`} sub={t('en la parcela ocupada')} />
+            <Stat label={t('Parcelas')} value={String(res.n_potreros)} color="moss" sub={t('descanso {dias} d', { dias: res.descanso_logrado_d })} />
             <Stat label={t('Cada una')} value={`${res.area_potrero_ha} ha`} sub={`${res.grilla.filas} × ${res.grilla.columnas}`} />
           </div>
 
@@ -424,18 +424,18 @@ export function PastoreoPanel({
               ))}
             </div>
             <p className="text-[9px] text-ink-700/55 leading-relaxed">
-              {t('La altura de salida es el fusible: comerla más abajo no ahorra superficie,')}
-              <b> alarga el descanso</b>. En tu pastura dejá {remanente[0]}
-              {remanente[1] !== remanente[0] ? ` a ${remanente[1]}` : ''} cm de hoja en pie.
+              {tr('La altura de salida es el fusible: comerla más abajo no ahorra superficie, *alarga el descanso*. En tu pastura dejá {cm} cm de hoja en pie.', {
+                cm: remanente[1] === remanente[0] ? remanente[0] : `${remanente[0]}–${remanente[1]}`,
+              })}
             </p>
           </div>
 
           {/* Infraestructura */}
           <div className="grid grid-cols-3 gap-2">
-            <Stat label="Alambrado" value={`${formatearNumero(res.alambrado_m)} m`} sub="subdivisión" icon="fence" />
-            <Stat label="Forma" value={`${res.grilla.relacion.toFixed(1)} : 1`}
-              sub={res.grilla.relacion > RELACION_MAX ? 'pasa el tope' : 'largo / ancho'} icon="fence" />
-            <Stat label={t('Puntos de agua')} value={String(res.bebederos)} sub={`radio ${AGUA_INTENSIVA_M} m`} icon="water" />
+            <Stat label={t('Alambrado')} value={`${formatearNumero(res.alambrado_m)} m`} sub={t('subdivisión')} icon="fence" />
+            <Stat label={t('Forma')} value={`${res.grilla.relacion.toFixed(1)} : 1`}
+              sub={res.grilla.relacion > RELACION_MAX ? t('pasa el tope') : t('largo / ancho')} icon="fence" />
+            <Stat label={t('Puntos de agua')} value={String(res.bebederos)} sub={t('radio {metros} m', { metros: AGUA_INTENSIVA_M })} icon="water" />
           </div>
           <p className="text-[9px] text-ink-700/50 leading-relaxed">
             {tr('La grilla más cuadrada no es sólo prolija: gasta menos alambre y se pastorea más pareja. Tanto que *dieciséis parcelas cuadradas pueden salir más baratas que doce en tiras* —un cuadrado tiene menos perímetro que un rectángulo de la misma superficie—. El agua se cuenta con un radio de {radio} m, que es el criterio del pastoreo manejado; los 1,6 km de la pestaña Producción contestan otra pregunta —si la hectárea cuenta para la carga— y por eso no se contradicen. Un bebedero en un cruce de alambres sirve a las cuatro parcelas que se tocan.', {
@@ -530,10 +530,8 @@ export function PastoreoPanel({
             <summary className="cursor-pointer select-none text-ink-700/45 hover:text-ink-700/70">{t('de dónde salen estos números')}</summary>
             <div className="pt-1 space-y-1 text-ink-700/55 leading-relaxed">
               <p>
-                <b>{t('Parcelas, descanso, tope de rebrote y alturas:')}</b> {FUENTE_A3529} De ahí sale la
-                cuenta —parcelas = descanso ÷ ocupación + rodeos en la secuencia—, los rangos de
-                descanso por tipo de pastura, los cuatro y diez días de rebrote, la tabla 7 de alturas
-                y la regla de igualar las parcelas por comida y no por superficie.
+                <b>{t('Parcelas, descanso, tope de rebrote y alturas:')}</b> {FUENTE_A3529}{' '}
+                {t('De ahí sale la cuenta —parcelas = descanso ÷ ocupación + rodeos en la secuencia—, los rangos de descanso por tipo de pastura, los cuatro y diez días de rebrote, la tabla 7 de alturas y la regla de igualar las parcelas por comida y no por superficie.')}
               </p>
               <p>
                 <b>{t('El tope de {dias} días, la forma y el alambre:', { dias: TOPE_CONDUCTA_D })}</b> {FUENTE_GERRISH}{' '}
@@ -587,8 +585,10 @@ function FilaManejo({ m, elegido, onElegir }: { m: Manejo; elegido: boolean; onE
         </span>
       </div>
       <p className="text-[9px] text-ink-700/55">
-        {m.grilla.filas} × {m.grilla.columnas} · {m.bebederos} {m.bebederos === 1 ? 'punto' : 'puntos'} de agua ·
-        {' '}mover {EXIGENCIA[m.exigencia]}
+        {m.grilla.filas} × {m.grilla.columnas} ·{' '}
+        {m.bebederos === 1
+          ? t('1 punto de agua · mover {cuando}', { cuando: EXIGENCIA[m.exigencia] })
+          : t('{n} puntos de agua · mover {cuando}', { n: m.bebederos, cuando: EXIGENCIA[m.exigencia] })}
       </p>
       {m.avisos.map((a, i) => (
         <p key={i} className="text-[9px] text-clay-700/80 leading-relaxed mt-0.5">· {a}</p>

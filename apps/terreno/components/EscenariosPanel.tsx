@@ -3,6 +3,7 @@
 import { formatearFechaHoraCorta } from '@arteytierra/i18n/fechas';
 import { useState } from 'react';
 import { Plus, Check, Trash2, PenLine, Copy, RefreshCw } from 'lucide-react';
+import { useTextos } from '@/lib/contextoIdioma';
 
 export interface EscenarioMeta { id: string; nombre: string; creado: string }
 
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export function EscenariosPanel({ escenarios, activoId, onGuardarNuevo, onCargar, onActualizar, onRenombrar, onEliminar }: Props) {
+  const t = useTextos();
   const [nuevo, setNuevo]       = useState('');
   const [editId, setEditId]     = useState<string | null>(null);
   const [editNom, setEditNom]   = useState('');
@@ -24,9 +26,9 @@ export function EscenariosPanel({ escenarios, activoId, onGuardarNuevo, onCargar
   return (
     <div className="space-y-3">
       <div>
-        <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">Escenarios</p>
+        <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">{t('Escenarios')}</p>
         <p className="text-[10px] text-ink-700/55 leading-relaxed mt-0.5">
-          Guardá variantes del diseño (Opción A, B…) y alterná entre ellas sin perder ninguna.
+          {t('Guardá variantes del diseño (Opción A, B…) y alterná entre ellas sin perder ninguna.')}
         </p>
       </div>
 
@@ -36,7 +38,7 @@ export function EscenariosPanel({ escenarios, activoId, onGuardarNuevo, onCargar
           value={nuevo}
           onChange={e => setNuevo(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter' && nuevo.trim()) { onGuardarNuevo(nuevo.trim()); setNuevo(''); } }}
-          placeholder="Nombre del escenario…"
+          placeholder={t('Nombre del escenario…')}
           className="flex-1 min-w-0 text-xs bg-white border border-bone-200 rounded-lg px-2 py-1.5 text-ink-900 placeholder-ink-700/30 focus:outline-none focus:border-moss-500"
         />
         <button
@@ -44,12 +46,12 @@ export function EscenariosPanel({ escenarios, activoId, onGuardarNuevo, onCargar
           disabled={!nuevo.trim()}
           className="shrink-0 flex items-center gap-1 px-2.5 py-1.5 bg-moss-700 hover:bg-moss-900 disabled:opacity-40 text-bone-50 rounded-lg text-xs font-medium transition-colors"
         >
-          <Plus className="w-3.5 h-3.5" /> Guardar
+          <Plus className="w-3.5 h-3.5" />{' '}{t('Guardar')}
         </button>
       </div>
 
       {escenarios.length === 0 ? (
-        <p className="text-[11px] text-ink-700/45 text-center py-2">Todavía no guardaste escenarios.</p>
+        <p className="text-[11px] text-ink-700/45 text-center py-2">{t('Todavía no guardaste escenarios.')}</p>
       ) : (
         <div className="space-y-1.5">
           {escenarios.map(esc => {
@@ -74,8 +76,8 @@ export function EscenariosPanel({ escenarios, activoId, onGuardarNuevo, onCargar
                       </p>
                       <p className="text-[9px] text-ink-700/45 font-mono">{formatearFechaHoraCorta(esc.creado)}</p>
                     </div>
-                    <button onClick={() => { setEditId(esc.id); setEditNom(esc.nombre); }} title="Renombrar" className="shrink-0 text-ink-700/30 hover:text-moss-700 transition-colors"><PenLine className="w-3.5 h-3.5" /></button>
-                    <button onClick={() => onEliminar(esc.id)} title="Eliminar" className="shrink-0 text-ink-700/30 hover:text-clay-500 transition-colors"><Trash2 className="w-3.5 h-3.5" /></button>
+                    <button onClick={() => { setEditId(esc.id); setEditNom(esc.nombre); }} title={t('Renombrar')} className="shrink-0 text-ink-700/30 hover:text-moss-700 transition-colors"><PenLine className="w-3.5 h-3.5" /></button>
+                    <button onClick={() => onEliminar(esc.id)} title={t('Eliminar')} className="shrink-0 text-ink-700/30 hover:text-clay-500 transition-colors"><Trash2 className="w-3.5 h-3.5" /></button>
                   </div>
                 )}
                 {editId !== esc.id && (
@@ -85,14 +87,14 @@ export function EscenariosPanel({ escenarios, activoId, onGuardarNuevo, onCargar
                       disabled={activo}
                       className="flex-1 flex items-center justify-center gap-1 py-1 rounded-md text-[10px] font-semibold bg-bone-100 hover:bg-moss-100 disabled:opacity-40 text-ink-700 transition-colors"
                     >
-                      <Copy className="w-3 h-3" /> {activo ? 'En uso' : 'Cargar'}
+                      <Copy className="w-3 h-3" /> {activo ? t('En uso') : t('Cargar')}
                     </button>
                     <button
                       onClick={() => onActualizar(esc.id)}
-                      title="Reemplazar con el diseño actual"
+                      title={t('Reemplazar con el diseño actual')}
                       className="flex items-center justify-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold bg-bone-100 hover:bg-bone-200 text-ink-700 transition-colors"
                     >
-                      <RefreshCw className="w-3 h-3" /> Actualizar
+                      <RefreshCw className="w-3 h-3" />{' '}{t('Actualizar')}
                     </button>
                   </div>
                 )}

@@ -5,7 +5,10 @@ import { textos } from '@/lib/textos';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import type { Traductor } from '@arteytierra/i18n/catalogo';
 
-export const metadata = { title: 'Primeros pasos' };
+export async function generateMetadata() {
+  const t = textos(await idiomaDeRenderizado());
+  return { title: t('Primeros pasos') };
+}
 
 /**
  * Los cinco pasos, armados recién cuando se sabe el idioma.

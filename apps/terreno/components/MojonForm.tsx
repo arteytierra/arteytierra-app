@@ -5,6 +5,7 @@ import { MapPin, Navigation, MousePointerClick, Upload, ChevronDown, List } from
 import { parsearDecimal, parsearGMS, parsearUTM } from '@/lib/coordenadas';
 import { importarKML, importarKMZ, importarCSV } from '@/lib/importar';
 import type { Mojon } from '@/lib/types';
+import { useFalla, useTextos } from '@/lib/contextoIdioma';
 
 type Formato = 'decimal' | 'gms' | 'utm';
 
@@ -16,6 +17,8 @@ interface Props {
 }
 
 export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMojones }: Props) {
+  const t = useTextos();
+  const falla = useFalla();
   const [formato,   setFormato]   = useState<Formato>('decimal');
   const [error,     setError]     = useState<string | null>(null);
   const [geoLoad,   setGeoLoad]   = useState(false);
@@ -52,16 +55,16 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
 
     if (formato === 'decimal') {
       coord = parsearDecimal(decLat, decLng);
-      if (!coord) { setError('Coordenadas inválidas. Ejemplo: -31.234567 / -64.123456'); return; }
+      if (!coord) { setError(t('Coordenadas inválidas. Ejemplo: -31.234567 / -64.123456')); return; }
     } else if (formato === 'gms') {
       coord = parsearGMS(gmsLat, gmsLng);
-      if (!coord) { setError('Formato inválido. Ejemplo: 31°14\'04"S / 64°07\'24"O'); return; }
+      if (!coord) { setError(t('Formato inválido. Ejemplo: 31°14\'04"S / 64°07\'24"O')); return; }
     } else {
       const este  = parseFloat(utmEste.replace(',', '.'));
       const norte = parseFloat(utmNorte.replace(',', '.'));
-      if (isNaN(este) || isNaN(norte)) { setError('Ingresá Este y Norte como números.'); return; }
+      if (isNaN(este) || isNaN(norte)) { setError(t('Ingresá Este y Norte como números.')); return; }
       coord = parsearUTM(utmZona, este, norte);
-      if (!coord) { setError('Zona o coordenadas UTM inválidas. Ejemplo: Zona 20S, Este 398700, Norte 6541200'); return; }
+      if (!coord) { setError(t('Zona o coordenadas UTM inválidas. Ejemplo: Zona 20S, Este 398700, Norte 6541200')); return; }
     }
 
     onAgregar(coord.lat, coord.lng);
@@ -70,7 +73,7 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
 
   function usarUbicacion() {
     if (!navigator.geolocation) {
-      setError('Tu navegador no soporta geolocalización.');
+      setError(t('Tu navegador no soporta geolocalización.'));
       return;
     }
     setGeoLoad(true);
@@ -82,9 +85,9 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
       },
       (err) => {
         setGeoLoad(false);
-        if (err.code === 1) setError('Permiso de ubicación denegado. Habilitalo en la configuración del navegador.');
-        else if (err.code === 2) setError('Posición no disponible. Revisá que el GPS o la red estén activos.');
-        else setError('Tiempo agotado al obtener la ubicación. Intentá de nuevo.');
+        if (err.code === 1) setError(t('Permiso de ubicación denegado. Habilitalo en la configuración del navegador.'));
+        else if (err.code === 2) setError(t('Posición no disponible. Revisá que el GPS o la red estén activos.'));
+        else setError(t('Tiempo agotado al obtener la ubicación. Intentá de nuevo.'));
       },
       { enableHighAccuracy: true, timeout: 12000 },
     );
@@ -99,10 +102,10 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
       if (file.name.endsWith('.kmz'))      mojones = await importarKMZ(file);
       else if (file.name.endsWith('.kml')) mojones = await importarKML(file);
       else if (file.name.endsWith('.csv')) mojones = await importarCSV(file);
-      else { setImportErr('Formato no soportado. Usá .kml, .kmz o .csv'); return; }
+      else { setImportErr(t('Formato no soportado. Usá .kml, .kmz o .csv')); return; }
       onCargarMojones(mojones);
     } catch (err) {
-      setImportErr(err instanceof Error ? err.message : 'Error al importar el archivo.');
+      setImportErr(falla(err, 'Error al importar el archivo.'));
     } finally {
       e.target.value = '';
     }
@@ -123,7 +126,7 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
         puntos.push({ lat: a, lng: b });
     }
 
-    if (puntos.length === 0) { setImportErr('No se encontraron coordenadas válidas. Usá formato: lat, lng (una por línea).'); return; }
+    if (puntos.length === 0) { setImportErr(t('No se encontraron coordenadas válidas. Usá formato: lat, lng (una por línea).')); return; }
 
     if (onCargarMojones) {
       onCargarMojones(puntos.map((p, i) => ({ id: crypto.randomUUID(), numero: i + 1, lat: p.lat, lng: p.lng })));
@@ -146,54 +149,54 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h3 className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-          Agregar mojón
+          {t('Agregar mojón')}
         </h3>
         <button
           type="button"
           onClick={usarUbicacion}
           disabled={geoLoad}
-          title="Usar mi ubicación GPS"
+          title={t('Usar mi ubicación GPS')}
           className="flex items-center gap-1 text-xs text-moss-700 hover:text-moss-900 disabled:opacity-50 transition-colors"
         >
           {geoLoad
             ? <span className="w-3 h-3 border border-moss-700 border-t-transparent rounded-full animate-spin" />
             : <Navigation className="w-3 h-3" />
           }
-          <span>{geoLoad ? 'Buscando…' : 'Mi ubicación'}</span>
+          <span>{geoLoad ? t('Buscando…') : t('Mi ubicación')}</span>
         </button>
       </div>
 
       {/* Formato tabs */}
       <div className="flex gap-1 bg-bone-100 p-1 rounded-lg">
-        <button type="button" className={tabClass('decimal')} onClick={() => { setFormato('decimal'); setError(null); }}>Decimal</button>
-        <button type="button" className={tabClass('gms')}     onClick={() => { setFormato('gms');     setError(null); }}>GMS</button>
+        <button type="button" className={tabClass('decimal')} onClick={() => { setFormato('decimal'); setError(null); }}>{t('Decimal')}</button>
+        <button type="button" className={tabClass('gms')}     onClick={() => { setFormato('gms');     setError(null); }}>{t('GMS')}</button>
         <button type="button" className={tabClass('utm')}     onClick={() => { setFormato('utm');     setError(null); }}>UTM</button>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-2">
         {formato === 'decimal' && (
           <>
-            <input className={inputClass} placeholder="Latitud: -31.234567"   value={decLat} onChange={e => setDecLat(e.target.value)} />
-            <input className={inputClass} placeholder="Longitud: -64.123456"  value={decLng} onChange={e => setDecLng(e.target.value)} />
+            <input className={inputClass} placeholder={t('Latitud: -31.234567')}   value={decLat} onChange={e => setDecLat(e.target.value)} />
+            <input className={inputClass} placeholder={t('Longitud: -64.123456')}  value={decLng} onChange={e => setDecLng(e.target.value)} />
           </>
         )}
         {formato === 'gms' && (
           <>
-            <input className={inputClass} placeholder={`Lat: 31°14'04"S`} value={gmsLat} onChange={e => setGmsLat(e.target.value)} />
-            <input className={inputClass} placeholder={`Lng: 64°07'24"O`} value={gmsLng} onChange={e => setGmsLng(e.target.value)} />
+            <input className={inputClass} placeholder={t('Lat: 31°14\'04"S')} value={gmsLat} onChange={e => setGmsLat(e.target.value)} />
+            <input className={inputClass} placeholder={t('Lng: 64°07\'24"O')} value={gmsLng} onChange={e => setGmsLng(e.target.value)} />
           </>
         )}
         {formato === 'utm' && (
           <>
-            <input className={inputClass} placeholder="Zona: 20S"        value={utmZona}  onChange={e => setUtmZona(e.target.value)} />
-            <input className={inputClass} placeholder="Este: 398700"      value={utmEste}  onChange={e => setUtmEste(e.target.value)} />
-            <input className={inputClass} placeholder="Norte: 6541200"    value={utmNorte} onChange={e => setUtmNorte(e.target.value)} />
+            <input className={inputClass} placeholder={t('Zona: 20S')}        value={utmZona}  onChange={e => setUtmZona(e.target.value)} />
+            <input className={inputClass} placeholder={t('Este: 398700')}      value={utmEste}  onChange={e => setUtmEste(e.target.value)} />
+            <input className={inputClass} placeholder={t('Norte: 6541200')}    value={utmNorte} onChange={e => setUtmNorte(e.target.value)} />
           </>
         )}
         {error && <p className="text-xs text-danger-500 leading-snug">{error}</p>}
         <button type="submit" className="w-full flex items-center justify-center gap-2 py-2 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded-lg text-xs font-medium transition-colors">
           <MapPin className="w-3.5 h-3.5" />
-          Agregar mojón
+          {t('Agregar mojón')}
         </button>
       </form>
 
@@ -206,16 +209,16 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
         }`}
       >
         <MousePointerClick className="w-3.5 h-3.5" />
-        {modoClick ? 'Hacé clic en el mapa…' : 'Clic en el mapa'}
+        {modoClick ? t('Hacé clic en el mapa…') : t('Clic en el mapa')}
       </button>
 
       {/* ─── Importar archivo (KML/KMZ/CSV) ─────────────────────────── */}
       {onCargarMojones && (
         <div className="space-y-1.5 border-t border-bone-200 pt-3">
-          <p className="text-[10px] text-ink-700/50 uppercase tracking-wide font-semibold">Importar límites del terreno</p>
+          <p className="text-[10px] text-ink-700/50 uppercase tracking-wide font-semibold">{t('Importar límites del terreno')}</p>
           <label className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium border border-dashed border-bone-200 hover:border-moss-300 text-moss-700 transition-colors cursor-pointer">
             <Upload className="w-3.5 h-3.5" />
-            Abrir KML / KMZ / CSV
+            {t('Abrir KML / KMZ / CSV')}
             <input ref={fileRef} type="file" accept=".kml,.kmz,.csv" className="hidden" onChange={handleImportarArchivo} />
           </label>
 
@@ -227,7 +230,7 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
           >
             <span className="flex items-center gap-1.5">
               <List className="w-3.5 h-3.5" />
-              Pegar lista de coordenadas
+              {t('Pegar lista de coordenadas')}
             </span>
             <ChevronDown className={`w-3 h-3 opacity-60 transition-transform ${pegando ? 'rotate-180' : ''}`} />
           </button>
@@ -237,7 +240,7 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
               <textarea
                 className="w-full px-3 py-2 rounded-lg border border-bone-200 bg-white text-ink-950 placeholder:text-ink-700/30 focus:outline-none focus:ring-2 focus:ring-moss-500/30 focus:border-moss-500 transition-colors text-xs font-mono resize-none"
                 rows={6}
-                placeholder={`Una coordenada por línea:\n-31.234567, -64.123456\n-31.235678, -64.133456\n-31.243567, -64.143456`}
+                placeholder={`${t('Una coordenada por línea:')}\n-31.234567, -64.123456\n-31.235678, -64.133456\n-31.243567, -64.143456`}
                 value={textCoords}
                 onChange={e => setTextCoords(e.target.value)}
               />
@@ -248,7 +251,7 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
                 className="w-full flex items-center justify-center gap-1.5 py-2 bg-moss-700 hover:bg-moss-900 disabled:opacity-40 text-bone-50 rounded-lg text-xs font-medium transition-colors"
               >
                 <MapPin className="w-3.5 h-3.5" />
-                Cargar coordenadas
+                {t('Cargar coordenadas')}
               </button>
             </div>
           )}

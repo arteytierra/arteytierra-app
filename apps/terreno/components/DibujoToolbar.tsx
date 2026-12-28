@@ -218,7 +218,7 @@ export function DibujoToolbar({
           <textarea
             value={notasSeleccionado ?? ''}
             onChange={e => onRenombrar(nombreSeleccionado ?? '', e.target.value)}
-            placeholder="Notas…"
+            placeholder={t('Notas…')}
             rows={2}
             className="w-full px-2 py-1 rounded-md border border-bone-200 bg-white text-ink-900 text-[10px] placeholder-ink-700/30 focus:outline-none focus:border-moss-500 resize-none transition-colors"
           />
@@ -245,7 +245,7 @@ export function DibujoToolbar({
         {visibles.map(({ modo, icon, title }) => (
           <button
             key={modo}
-            title={title}
+            title={t(title)}
             onClick={() => onModo(modoDibujo === modo ? null : modo)}
             className={`w-7 xl:w-8 h-8 shrink-0 rounded-lg flex items-center justify-center transition-colors ${
               modoDibujo === modo ? 'bg-sun-500 text-ink-950' : 'text-ink-700/60 hover:bg-bone-100'
@@ -477,7 +477,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
         <Scaling className="w-3 h-3 text-ink-700/50 shrink-0" />
         <input className={inputCls} value={escala} onChange={e => setEscala(e.target.value)} title={t('Factor de escala')} />
         <span className="text-[8px] text-ink-700/40">×</span>
-        <button className={btnCls} title="Escalar" onClick={() => { const f = num(escala); if (f > 0) onTransformar({ op: 'escala', factor: f }); }}>
+        <button className={btnCls} title={t('Escalar')} onClick={() => { const f = num(escala); if (f > 0) onTransformar({ op: 'escala', factor: f }); }}>
           <Check className="w-3 h-3" />
         </button>
       </div>
@@ -486,7 +486,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
         <RotateCw className="w-3 h-3 text-ink-700/50 shrink-0" />
         <input className={inputCls} value={rot} onChange={e => setRot(e.target.value)} title={t('Ángulo (° antihorario)')} />
         <span className="text-[8px] text-ink-700/40">°</span>
-        <button className={btnCls} title="Rotar" onClick={() => { const g = num(rot); if (Number.isFinite(g)) onTransformar({ op: 'rotar', grados: g }); }}>
+        <button className={btnCls} title={t('Rotar')} onClick={() => { const g = num(rot); if (Number.isFinite(g)) onTransformar({ op: 'rotar', grados: g }); }}>
           <Check className="w-3 h-3" />
         </button>
       </div>
@@ -539,9 +539,9 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
         <div className="space-y-1 pl-1 border-l border-bone-200">
           <p className="text-[8px] text-ink-700/40 uppercase">{t('Rectangular')}</p>
           <div className="flex items-center gap-1">
-            <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={filas} onChange={e => setFilas(e.target.value)} title="Filas" />
+            <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={filas} onChange={e => setFilas(e.target.value)} title={t('Filas')} />
             <span className="text-[8px] text-ink-700/40">×</span>
-            <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={cols} onChange={e => setCols(e.target.value)} title="Columnas" />
+            <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={cols} onChange={e => setCols(e.target.value)} title={t('Columnas')} />
             <input className="w-10 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={paso} onChange={e => setPaso(e.target.value)} title={t('Paso (m)')} />
             <button className={btnCls} title={t('Matriz rectangular')}
               onClick={() => { const f = num(filas), c = num(cols), p = num(paso); if (f >= 1 && c >= 1 && p) onTransformar({ op: 'matrizRect', filas: f, cols: c, pasoX: p, pasoY: p }); }}>
@@ -550,7 +550,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
           </div>
           <p className="text-[8px] text-ink-700/40 uppercase">{t('Polar')}</p>
           <div className="flex items-center gap-1">
-            <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={pN} onChange={e => setPN(e.target.value)} title="Cantidad" />
+            <input className="w-8 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={pN} onChange={e => setPN(e.target.value)} title={t('Cantidad')} />
             <input className="w-10 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={pAng} onChange={e => setPAng(e.target.value)} title={t('Ángulo total (°)')} />
             <span className="text-[8px] text-ink-700/40">°</span>
             <button className={btnCls} title={t('Matriz polar')}

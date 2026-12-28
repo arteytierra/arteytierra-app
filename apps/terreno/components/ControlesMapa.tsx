@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { Plus, Minus, Layers, History, Mountain, Satellite, Map as MapIcon, ListChecks } from 'lucide-react';
 import type { NavegacionMapa } from './MapLeaflet';
+import { useTextos } from '@/lib/contextoIdioma';
 
 export type CapaFondo = 'satelite' | 'topo';
 
@@ -41,6 +42,7 @@ const NAV_BTN = 'flex items-center justify-center text-ink-700/70 hover:text-mos
 export function ControlesNavegacion({
   navegacion, bearing, capaFondo, onCapaFondo, habilitarVistas, onHistorico, on3D,
 }: NavProps) {
+  const t = useTextos();
   const grados = Math.round(((bearing % 360) + 360) % 360);
   const girado = Math.min(grados, 360 - grados) >= 1;
   const arrastre = useRef<{ x: number; recorrido: number } | null>(null);
@@ -48,7 +50,7 @@ export function ControlesNavegacion({
   return (
     <div className="flex items-center gap-1.5 no-print">
       {habilitarVistas && (
-        <button onClick={on3D} title="Vista 3D del relieve"
+        <button onClick={on3D} title={t('Vista 3D del relieve')}
           className={`${NAV_BTN} w-8 h-8 rounded-lg border border-bone-200`}>
           <Mountain className="w-4 h-4" />
         </button>
@@ -56,11 +58,11 @@ export function ControlesNavegacion({
 
       {/* Zoom + brújula. */}
       <div className="flex items-stretch rounded-lg border border-bone-200 overflow-hidden">
-        <button onClick={() => navegacion?.zoomOut()} disabled={!navegacion} title="Alejar"
+        <button onClick={() => navegacion?.zoomOut()} disabled={!navegacion} title={t('Alejar')}
           className={`${NAV_BTN} w-8 h-8 border-r border-bone-200`}>
           <Minus className="w-4 h-4" />
         </button>
-        <button onClick={() => navegacion?.zoomIn()} disabled={!navegacion} title="Acercar"
+        <button onClick={() => navegacion?.zoomIn()} disabled={!navegacion} title={t('Acercar')}
           className={`${NAV_BTN} w-8 h-8 border-r border-bone-200`}>
           <Plus className="w-4 h-4" />
         </button>
@@ -93,8 +95,8 @@ export function ControlesNavegacion({
           onPointerCancel={() => { arrastre.current = null; }}
           disabled={!navegacion}
           title={girado
-            ? `Rumbo ${grados}° — arrastrá para girar, clic para volver el norte arriba`
-            : 'Norte arriba — arrastrá para girar el plano'}
+            ? t('Rumbo {grados}° — arrastrá para girar, clic para volver el norte arriba', { grados })
+            : t('Norte arriba — arrastrá para girar el plano')}
           className={`${NAV_BTN} h-8 gap-0.5 cursor-ew-resize touch-none select-none ${girado ? 'w-9' : 'w-8'}`}
         >
           {/* El norte del terreno queda a -bearing respecto de la pantalla. */}
@@ -110,18 +112,18 @@ export function ControlesNavegacion({
 
       {/* Satélite / Topo. */}
       <div className="flex items-stretch rounded-lg border border-bone-200 overflow-hidden">
-        <button onClick={() => onCapaFondo('satelite')} title="Imagen satelital"
+        <button onClick={() => onCapaFondo('satelite')} title={t('Imagen satelital')}
           className={`w-8 h-8 flex items-center justify-center transition-colors border-r border-bone-200 ${capaFondo === 'satelite' ? 'bg-moss-700 text-bone-50' : 'text-ink-700/70 hover:text-moss-700 hover:bg-bone-50'}`}>
           <Satellite className="w-4 h-4" />
         </button>
-        <button onClick={() => onCapaFondo('topo')} title="Mapa topográfico"
+        <button onClick={() => onCapaFondo('topo')} title={t('Mapa topográfico')}
           className={`w-8 h-8 flex items-center justify-center transition-colors ${capaFondo === 'topo' ? 'bg-moss-700 text-bone-50' : 'text-ink-700/70 hover:text-moss-700 hover:bg-bone-50'}`}>
           <MapIcon className="w-4 h-4" />
         </button>
       </div>
 
       {habilitarVistas && (
-        <button onClick={onHistorico} title="Imagen satelital histórica"
+        <button onClick={onHistorico} title={t('Imagen satelital histórica')}
           className={`${NAV_BTN} w-8 h-8 rounded-lg border border-bone-200`}>
           <History className="w-4 h-4" />
         </button>
@@ -140,23 +142,24 @@ interface PanelesProps {
 }
 
 export function ControlesPaneles({ capasAbierto, onCapas, escalaAbierta, onEscala }: PanelesProps) {
+  const t = useTextos();
   return (
     <div className="flex items-center gap-1.5 no-print">
       <button
         onClick={onEscala}
-        title="Escala de permanencia (bitácora de diseño)"
+        title={t('Escala de permanencia (bitácora de diseño)')}
         className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg shadow-md text-[11px] font-semibold transition-colors border ${escalaAbierta ? 'bg-moss-700 text-bone-50 border-moss-700' : 'bg-white text-ink-700 border-bone-200 hover:bg-bone-50'}`}
       >
         <ListChecks className="w-3.5 h-3.5" />
-        Escala
+        {t('Escala')}
       </button>
       <button
         onClick={onCapas}
-        title={capasAbierto ? 'Cerrar capas' : 'Mostrar capas'}
+        title={capasAbierto ? t('Cerrar capas') : t('Mostrar capas')}
         className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg shadow-md text-[11px] font-semibold transition-colors border ${capasAbierto ? 'bg-moss-700 text-bone-50 border-moss-700' : 'bg-white text-ink-700 border-bone-200 hover:bg-bone-50'}`}
       >
         <Layers className="w-3.5 h-3.5" />
-        Capas
+        {t('Capas')}
       </button>
     </div>
   );

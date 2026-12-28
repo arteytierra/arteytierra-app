@@ -821,8 +821,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                   return (
                     <p key={`${l.nombre}-${l.censadas}`} className="text-[11px] text-ink-700/75 leading-snug">
                       <span className="font-medium text-ink-700">{l.nombre}</span>
-                      <span className="text-ink-700/55"> · {formatearNumero(l.censadas)} personas
-                        · {formatearNumero(l.viviendas)} viviendas · {l.urbana ? t('urbana') : t('rural')}</span>
+                      <span className="text-ink-700/55"> · {t('{personas} personas · {viviendas} viviendas', {
+                        personas: formatearNumero(l.censadas), viviendas: formatearNumero(l.viviendas),
+                      })} · {l.urbana ? t('urbana') : t('rural')}</span>
                       <br />
                       {/* Los nombres de los pueblos van como los escribe el
                           cuadro del INE: nombre propio, clase 1. */}

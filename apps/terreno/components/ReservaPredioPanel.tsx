@@ -522,7 +522,7 @@ export function ReservaPredioPanel({
                     <button
                       onClick={() => aplicar(fuentes.filter(x => x.id !== f.id))}
                       className="px-2 text-ink-700/30 hover:text-clay-700 transition-colors"
-                      title="Quitar"
+                      title={t('Quitar')}
                     >
                       <Trash2 className="w-3 h-3" />
                     </button>
@@ -541,15 +541,15 @@ export function ReservaPredioPanel({
 
                       {ficha.clase === 'almacenaje' ? (
                         <div className="grid grid-cols-2 gap-2">
-                          <NumeroCampo label="Volumen" sufijo="m³" valor={f.volumen_m3}
+                          <NumeroCampo label={t('Volumen')} sufijo="m³" valor={f.volumen_m3}
                             onCambio={volumen_m3 => cambiar({ volumen_m3 })} />
                           <NumeroCampo label={t('Volumen muerto')} sufijo="m³" valor={f.volumenMuerto_m3}
                             onCambio={volumenMuerto_m3 => cambiar({ volumenMuerto_m3 })} />
                           {ficha.abierta && (
                             <>
-                              <NumeroCampo label="Espejo" sufijo="m²" valor={f.espejo_m2}
+                              <NumeroCampo label={t('Espejo')} sufijo="m²" valor={f.espejo_m2}
                                 onCambio={espejo_m2 => cambiar({ espejo_m2 })} paso={10} />
-                              <NumeroCampo label="Infiltración" sufijo="mm/día" valor={f.infiltracion_mm_dia}
+                              <NumeroCampo label={t('Infiltración')} sufijo={t('mm/día')} valor={f.infiltracion_mm_dia}
                                 onCambio={infiltracion_mm_dia => cambiar({ infiltracion_mm_dia })} paso={0.5} />
                             </>
                           )}
@@ -711,10 +711,8 @@ export function ReservaPredioPanel({
       {porQue && (
         <div className="space-y-2 text-[9px] text-ink-700/70 leading-relaxed border-t border-bone-200 pt-2">
           <p>
-            <b>{t('Este panel no calcula nada nuevo.')}</b> La captación y el consumo salen de la pestaña
-            Captación con sus fuentes publicadas; la racha seca, de la serie diaria del predio; la ETP,
-            del clima; y la evaporación del espejo, del coeficiente de FAO-56 que la pestaña Represas ya
-            usaba. Lo único que estaba faltando era sumarlos.
+            <b>{t('Este panel no calcula nada nuevo.')}</b>{' '}
+            {t('La captación y el consumo salen de la pestaña Captación con sus fuentes publicadas; la racha seca, de la serie diaria del predio; la ETP, del clima; y la evaporación del espejo, del coeficiente de FAO-56 que la pestaña Represas ya usaba. Lo único que estaba faltando era sumarlos.')}
           </p>
           <p>
             <b>{t('La autonomía no es volumen sobre consumo.')}</b>{' '}

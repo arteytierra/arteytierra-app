@@ -61,6 +61,7 @@ import {
   ArcoSolarLayer,
 } from './mapa/vectorLayers';
 import { CadInteractivo } from './mapa/cad';
+import { useTextos } from '@/lib/contextoIdioma';
 import { DibujosLayer, DibujoPreview } from './mapa/dibujosLayer';
 import { AguadasLayer } from './mapa/aguadasLayer';
 import { BitacoraLayer } from './mapa/bitacoraLayer';
@@ -327,6 +328,7 @@ function MapLeaflet({
   bitacora = [],
   bitacoraInteractiva = true,
 }: Props) {
+  const t = useTextos();
   const positions: LatLngExpression[] = mojones.map(m => [m.lat, m.lng]);
   // Zoom local (solo para dimensionar los emojis de elementos a escala). El paneo
   // no rerenderiza: MapChangeWatcher reporta el mismo zoom y React descarta el set.
@@ -569,7 +571,7 @@ function MapLeaflet({
             radius={4}
             pathOptions={{ color: '#fff', weight: 1.5, fillColor: g.color, fillOpacity: 1 }}
           >
-            <Tooltip>{g.nombre} · salida</Tooltip>
+            <Tooltip>{t('{cuenca} · salida', { cuenca: g.nombre })}</Tooltip>
           </CircleMarker>
         ))}
 
@@ -871,8 +873,9 @@ function MapLeaflet({
         {/* Mango para mover el arco solar */}
         {capas.arcSolar && datosArcoSolar && onMoverArcoSolar && (() => {
           const c = datosArcoSolar.centro;
+          const titulo = t('Arrastrar para mover el arco solar');
           const icon = L.divIcon({
-            html: `<div title="Arrastrar para mover el arco solar" style="width:20px;height:20px;border-radius:50%;background:#FFD54F;border:2.5px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;cursor:move;font-size:11px;color:#0F1410;">☀</div>`,
+            html: `<div title="${titulo}" style="width:20px;height:20px;border-radius:50%;background:#FFD54F;border:2.5px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;cursor:move;font-size:11px;color:#0F1410;">☀</div>`,
             className: '', iconSize: [20, 20], iconAnchor: [10, 10],
           });
           return (

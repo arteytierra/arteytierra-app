@@ -12,6 +12,8 @@
  * Valores orientativos de diseño preliminar — no reemplazan cálculo de ingeniería.
  */
 
+import type { Aviso } from './aviso';
+
 // ─── Resumen para el informe / snapshot ──────────────────────────────────────
 
 export interface RedAguaResumen {
@@ -20,7 +22,8 @@ export interface RedAguaResumen {
   servicio?:         string;
   material:          string;
   diametro:          string;   // etiqueta DN
-  caudal:            string;   // p.ej. "10 L/min"
+  /** "10 L/min", o de cuántos artefactos sale. Los proyectos viejos traen texto. */
+  caudal:            Aviso | string;
   longitud_m:        number;
   presion_final_mca: number;
   presion_min_mca:   number;

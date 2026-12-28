@@ -61,6 +61,12 @@ const GRUPOS_ARTEFACTOS = {
   riego:      'Riego',
 } as const;
 
+/** El caudal del informe, cuando sale de contar artefactos y no de un número. */
+const CAUDAL_DE_ARTEFACTOS = {
+  una:      '{caudal} L/s ({artefactos} artefactos)',
+  conjunto: '{caudal} L/s ({artefactos} artefactos × {viviendas} viviendas)',
+} as const;
+
 export function RedServiciosPanel({
   caminos, onCargarPerfil, onIrACaminos, onMarcarServicio, riego, onIrARiego,
   onResumen, inicial, onInputs,
@@ -176,9 +182,16 @@ export function RedServiciosPanel({
   // El rótulo que va al informe tiene que decir SOBRE QUÉ se calculó: "0,5 L/s
   // (6 artefactos)" y "1,3 L/s (6 artefactos x 10 viviendas)" son dos obras
   // distintas, y la segunda no se puede leer sin el "x 10".
-  const caudalTexto = modoCaudal === 'artefactos'
-    ? `${disenoLs} L/s (${demanda.n_total} artefactos${viviendas > 1 ? ` x ${viviendas} viviendas` : ''})`
-    : `${caudal} ${unidadCaudal.label}`;
+  //
+  // Memoizado, porque el resumen de abajo depende de él y es un objeto: uno
+  // nuevo por render haría que el panel le avisara a la app en cada render.
+  const artefactos = demanda.n_total;
+  const caudalTexto = useMemo((): RedAguaResumen['caudal'] => {
+    if (modoCaudal !== 'artefactos') return `${caudal} ${unidadCaudal.label}`;
+    return viviendas > 1
+      ? { clave: CAUDAL_DE_ARTEFACTOS.conjunto, datos: { caudal: disenoLs, artefactos, viviendas } }
+      : { clave: CAUDAL_DE_ARTEFACTOS.una, datos: { caudal: disenoLs, artefactos } };
+  }, [modoCaudal, caudal, unidadCaudal.label, disenoLs, artefactos, viviendas]);
   const resumen: RedAguaResumen | null = useMemo(() =>
     camino && resultado && Q_m3s > 0 ? {
       camino:            camino.nombre,

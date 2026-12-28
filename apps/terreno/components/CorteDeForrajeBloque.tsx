@@ -629,7 +629,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                   })}
                 </p>
                 <p className="text-[9px] text-ink-700/60 leading-relaxed">
-                  La punta baja es la conservadora.
+                  {t('La punta baja es la conservadora.')}
                   {anchoBanda !== null && anchoBanda > 1.3 && (
                     <>
                       {' '}

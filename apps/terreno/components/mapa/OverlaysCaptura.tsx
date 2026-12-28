@@ -25,6 +25,7 @@ import { Isotipo } from '../Isotipo';
 import { can, type Plan } from '@/lib/entitlements';
 import { ETIQUETA_RELIEVE, type FuenteRelieve } from '@/lib/grillaElevacion';
 import type { ModalState } from '../Modal';
+import { useTextos } from '@/lib/contextoIdioma';
 
 /** El cajetín del plano. `marca` y `logo` son el white-label del plan Estudio. */
 export interface Rotulo {
@@ -97,13 +98,14 @@ export function OverlaysCaptura({
   leyenda, onLeyenda, rotulo, onRotulo, rotuloVisible, onRotuloVisible,
   areaHa, plan, guardandoPng, onGuardarPng, onCerrar, onModal,
 }: Props) {
+  const t = useTextos();
   return (
     <>
       {/* ── Título (banda superior) — compacto, no tapa el mapa ─────────── */}
       <div id="captura-titulo" className="absolute top-1.5 left-3 z-[1001] pointer-events-auto flex items-baseline gap-2 max-w-[calc(100%-224px)]">
         <Isotipo className="w-6 h-6 self-center shrink-0 text-[#2E6B8A]" />
         <p className="font-display text-base font-bold text-ink-950 leading-tight truncate">
-          {titulo || 'Mapa del terreno'}
+          {titulo || t('Mapa del terreno')}
         </p>
         <p className="text-[10px] text-ink-700/55 font-mono shrink-0">
           {new Date().toLocaleDateString(etiquetaIntl(), { year: 'numeric', month: 'short', day: 'numeric' })}
@@ -112,7 +114,7 @@ export function OverlaysCaptura({
         <input
           value={titulo}
           onChange={e => onTitulo(e.target.value)}
-          placeholder="Título…"
+          placeholder={t('Título…')}
           className="no-print w-40 text-xs bg-white border border-bone-200 rounded px-2 py-1 text-ink-950 focus:outline-none focus:ring-1 focus:ring-moss-500"
         />
       </div>
@@ -145,7 +147,7 @@ export function OverlaysCaptura({
       {/* ── Leyenda (banda derecha, arriba) ────────────────────────────── */}
       {(leyenda ?? []).length > 0 && (
         <div id="captura-leyenda" className="absolute top-[60px] right-3 z-[1001] bg-white border border-bone-200 rounded-xl shadow-lg px-3 py-2.5 w-[196px]">
-          <p className="text-[9px] font-bold text-ink-800 uppercase tracking-wider mb-1.5">Leyenda</p>
+          <p className="text-[9px] font-bold text-ink-800 uppercase tracking-wider mb-1.5">{t('Leyenda')}</p>
 
           {/* ─ Ítems estáticos (visibles en PNG) ─ */}
           <div className="space-y-1">
@@ -166,7 +168,7 @@ export function OverlaysCaptura({
 
           {/* ─ Panel edición (no-print) — scrollable ─ */}
           <div className="no-print mt-2.5 pt-2.5 border-t border-bone-200 space-y-1 max-h-48 overflow-y-auto">
-            <p className="text-[9px] text-moss-700 font-semibold mb-1 sticky top-0 bg-white pb-0.5">✏ Editar leyenda</p>
+            <p className="text-[9px] text-moss-700 font-semibold mb-1 sticky top-0 bg-white pb-0.5">{t('✏ Editar leyenda')}</p>
             {(leyenda ?? []).map(item => (
               <div key={`ed-${item.id}`} className="flex items-center gap-1">
                 {item.icon ? (
@@ -179,7 +181,7 @@ export function OverlaysCaptura({
                     value={item.color ?? '#999999'}
                     onChange={e => onLeyenda(prev => prev?.map(x => x.id === item.id ? { ...x, color: e.target.value } : x) ?? null)}
                     className="w-4 h-4 shrink-0 cursor-pointer border border-bone-200 rounded p-0 bg-transparent"
-                    title="Color del ítem"
+                    title={t('Color del ítem')}
                   />
                 )}
                 <input
@@ -195,7 +197,7 @@ export function OverlaysCaptura({
                 <button
                   onClick={() => onLeyenda(prev => prev?.filter(x => x.id !== item.id) ?? null)}
                   className="shrink-0 text-ink-700/25 hover:text-clay-500 transition-colors"
-                  title="Quitar de leyenda"
+                  title={t('Quitar de leyenda')}
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -204,11 +206,11 @@ export function OverlaysCaptura({
             <button
               className="w-full flex items-center justify-center gap-1 mt-1 py-1 rounded text-[9px] text-moss-700 hover:bg-bone-50 transition-colors border border-dashed border-bone-200"
               onClick={() => onModal({
-                type: 'prompt', message: 'Texto para el ítem de leyenda:', placeholder: 'Etiqueta…',
+                type: 'prompt', message: t('Texto para el ítem de leyenda:'), placeholder: t('Etiqueta…'),
                 onConfirm: label => onLeyenda(prev => [...(prev ?? []), { id: crypto.randomUUID(), label }]),
               })}
             >
-              + Agregar ítem
+              {t('+ Agregar ítem')}
             </button>
           </div>
         </div>
@@ -224,7 +226,7 @@ export function OverlaysCaptura({
               : <Isotipo className="w-5 h-5 shrink-0" />}
             <div className="leading-none flex-1 min-w-0">
               <p className="text-[6px] uppercase tracking-[0.2em] text-bone-50/60">{(can(plan, 'informe.white_label') && rotulo.marca) || 'Arte y Tierra'}</p>
-              <p className="text-[9px] font-bold truncate">{rotulo.nombre || 'Plano del terreno'}</p>
+              <p className="text-[9px] font-bold truncate">{rotulo.nombre || t('Plano del terreno')}</p>
             </div>
             {/* Norte */}
             <svg width="14" height="18" viewBox="0 0 18 22" fill="none" className="shrink-0">
@@ -237,12 +239,12 @@ export function OverlaysCaptura({
           <table className="text-[8px] text-ink-800 w-full border-collapse">
             <tbody>
               {([
-                ['Propietario',  rotulo.propietario],
-                ['Ubicación',    rotulo.ubicacion],
-                ['Superficie',   areaHa != null ? `${areaHa.toFixed(2)} ha` : ''],
-                ['Fecha',        rotulo.fecha],
-                ['Escala',       rotulo.escala || `barra ${escala.label}`],
-                ['Autor',        rotulo.autor],
+                [t('Propietario'),  rotulo.propietario],
+                [t('Ubicación'),    rotulo.ubicacion],
+                [t('Superficie'),   areaHa != null ? `${areaHa.toFixed(2)} ha` : ''],
+                [t('Fecha'),        rotulo.fecha],
+                [t('Escala'),       rotulo.escala || t('barra {escala}', { escala: escala.label })],
+                [t('Autor'),        rotulo.autor],
               ] as [string, string][]).filter(([,v]) => v).map(([k, v]) => (
                 <tr key={k} className="border-t border-bone-200/60">
                   <td className="px-2 py-0.5 font-semibold text-ink-700/60 whitespace-nowrap border-r border-bone-200/60 bg-bone-50">{k}</td>
@@ -253,14 +255,14 @@ export function OverlaysCaptura({
           </table>
           {/* Formulario de edición — filtrado en PNG */}
           <div className="no-print border-t border-bone-200 p-2 space-y-1 bg-bone-50/50">
-            <p className="text-[9px] text-moss-700 font-semibold">✏ Editar rótulo</p>
+            <p className="text-[9px] text-moss-700 font-semibold">{t('✏ Editar rótulo')}</p>
             {([
-              ['nombre',      'Predio'],
-              ['propietario', 'Propietario'],
-              ['ubicacion',   'Ubicación'],
-              ['fecha',       'Fecha'],
-              ['escala',      'Escala (ej: 1:2000)'],
-              ['autor',       'Autor'],
+              ['nombre',      t('Predio')],
+              ['propietario', t('Propietario')],
+              ['ubicacion',   t('Ubicación')],
+              ['fecha',       t('Fecha')],
+              ['escala',      t('Escala (ej: 1:2000)')],
+              ['autor',       t('Autor')],
             ] as [keyof Rotulo, string][]).map(([field, label]) => (
               <input
                 key={field}
@@ -273,23 +275,23 @@ export function OverlaysCaptura({
             {/* Marca propia (white-label) — plan Estudio */}
             {can(plan, 'informe.white_label') ? (
               <div className="pt-1 mt-1 border-t border-bone-200 space-y-1">
-                <p className="text-[8px] uppercase tracking-wider text-water-700 font-semibold">Tu marca</p>
+                <p className="text-[8px] uppercase tracking-wider text-water-700 font-semibold">{t('Tu marca')}</p>
                 <input
                   value={rotulo.marca ?? ''}
                   onChange={e => onRotulo(r => ({ ...r, marca: e.target.value }))}
-                  placeholder="Nombre de tu estudio / marca"
+                  placeholder={t('Nombre de tu estudio / marca')}
                   className="w-full text-[9px] border border-bone-200 rounded px-1.5 py-0.5 bg-white focus:outline-none focus:ring-1 focus:ring-moss-500"
                 />
                 <div className="flex items-center gap-1.5">
                   <label className="flex-1 text-[9px] text-center border border-dashed border-water-500/40 text-water-700 rounded px-1.5 py-1 bg-white hover:bg-water-500/5 cursor-pointer transition-colors">
-                    {rotulo.logo ? 'Cambiar logo' : 'Subir logo'}
+                    {rotulo.logo ? t('Cambiar logo') : t('Subir logo')}
                     <input
                       type="file" accept="image/png,image/jpeg,image/svg+xml" className="hidden"
                       onChange={e => {
                         const file = e.target.files?.[0];
                         e.target.value = '';
                         if (!file) return;
-                        if (file.size > 400_000) { onModal({ type: 'alert', message: 'El logo es muy pesado (máx. 400 KB). Reducilo antes de subirlo.' }); return; }
+                        if (file.size > 400_000) { onModal({ type: 'alert', message: t('El logo es muy pesado (máx. 400 KB). Reducilo antes de subirlo.') }); return; }
                         const reader = new FileReader();
                         reader.onload = () => onRotulo(r => ({ ...r, logo: String(reader.result) }));
                         reader.readAsDataURL(file);
@@ -299,7 +301,7 @@ export function OverlaysCaptura({
                   {rotulo.logo && (
                     <button
                       onClick={() => onRotulo(r => ({ ...r, logo: undefined }))}
-                      title="Quitar logo propio"
+                      title={t('Quitar logo propio')}
                       className="shrink-0 p-1 text-ink-700/40 hover:text-clay-600 transition-colors"
                     ><X className="w-3 h-3" /></button>
                   )}
@@ -307,7 +309,7 @@ export function OverlaysCaptura({
               </div>
             ) : (
               <p className="pt-1 mt-1 border-t border-bone-200 text-[8px] text-ink-700/50 leading-tight">
-                🔒 Logo y marca propios todavía no forman parte de los planes públicos.
+                {t('🔒 Logo y marca propios todavía no forman parte de los planes públicos.')}
               </p>
             )}
           </div>
@@ -322,22 +324,22 @@ export function OverlaysCaptura({
           className="flex items-center gap-1.5 px-3 py-2 bg-moss-700 hover:bg-moss-900 disabled:opacity-50 text-bone-50 rounded-lg text-xs font-semibold shadow-md transition-colors"
         >
           {guardandoPng
-            ? <><span className="w-3 h-3 border border-white border-t-transparent rounded-full animate-spin" />Guardando…</>
-            : <><Camera className="w-3.5 h-3.5" />Guardar PNG</>}
+            ? <><span className="w-3 h-3 border border-white border-t-transparent rounded-full animate-spin" />{t('Guardando…')}</>
+            : <><Camera className="w-3.5 h-3.5" />{t('Guardar PNG')}</>}
         </button>
         <button
           onClick={imprimirMapa}
           className="flex items-center gap-1.5 px-3 py-2 bg-ink-950 hover:bg-ink-700 text-bone-50 rounded-lg text-xs font-semibold shadow-md transition-colors"
         >
           <Camera className="w-3.5 h-3.5" />
-          Imprimir / PDF
+          {t('Imprimir / PDF')}
         </button>
         <button
           onClick={onRotuloVisible}
-          title="Mostrar/ocultar rótulo de plano"
+          title={t('Mostrar/ocultar rótulo de plano')}
           className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold shadow-md transition-colors ${rotuloVisible ? 'bg-moss-100 text-moss-900 border border-moss-300' : 'bg-white border border-bone-200 text-ink-700 hover:bg-bone-50'}`}
         >
-          Rótulo
+          {t('Rótulo')}
         </button>
         <button
           onClick={onCerrar}

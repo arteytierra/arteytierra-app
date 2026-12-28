@@ -3,7 +3,10 @@ import { idiomaDeRenderizado } from '@/lib/i18n';
 import { textos } from '@/lib/textos';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 
-export const metadata = { title: 'Nueva contraseña' };
+export async function generateMetadata() {
+  const t = textos(await idiomaDeRenderizado());
+  return { title: t('Nueva contraseña') };
+}
 
 /**
  * Única página del camino de la cuenta que no consultaba la sesión.

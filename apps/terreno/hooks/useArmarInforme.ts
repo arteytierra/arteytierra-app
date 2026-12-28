@@ -20,6 +20,7 @@ import type { EntornoResumen } from '@/lib/entorno';
 import type { EconomiaResumen } from '@/lib/economia';
 import type { CarbonoResumen } from '@/lib/carbono';
 import type { Zona } from '@/lib/zonificacion';
+import type { Traductor } from '@arteytierra/i18n/catalogo';
 
 /**
  * Arma el análisis del proyecto: lo que acequia calculó de este predio.
@@ -54,17 +55,19 @@ export interface PartesDelInforme {
   carbono: CarbonoResumen | null;
   zonas: Zona[];
   plan: Plan;
+  /** Sólo para nombrar un terreno que todavía no se guardó. */
+  t: Traductor;
 }
 
 export function useArmarInforme(p: PartesDelInforme) {
   const {
     proyecto, mojones, metricas, clima, topo, extremos, captacion, suelo,
     redAgua, represa, camellon, riego, cobertura, entorno, economia, carbono,
-    zonas, plan,
+    zonas, plan, t,
   } = p;
 
   return useCallback((mapaDataUrl?: string): InformeData => ({
-    nombre: proyecto?.nombre ?? 'Terreno sin nombre',
+    nombre: proyecto?.nombre ?? t('Terreno sin nombre'),
     fecha:  new Date().toISOString(),
     mojones,
     metricas:  metricas  ?? undefined,
@@ -93,6 +96,6 @@ export function useArmarInforme(p: PartesDelInforme) {
   }), [
     proyecto, mojones, metricas, clima, topo, extremos, captacion, suelo,
     redAgua, represa, camellon, riego, cobertura, entorno, economia, carbono,
-    zonas, plan,
+    zonas, plan, t,
   ]);
 }

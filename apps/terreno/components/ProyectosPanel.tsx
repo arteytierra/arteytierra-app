@@ -20,10 +20,16 @@ import type { Pin } from '@/lib/pines';
 import type { Camino } from '@/lib/caminos';
 import type { Sector } from '@/lib/sectores';
 import type { Plan } from '@/lib/entitlements';
+import { useFalla, useTextos } from '@/lib/contextoIdioma';
 
-/** Extrae un mensaje legible de cualquier error (incluye PostgrestError de Supabase). */
-function errMsg(err: unknown): string {
-  if (err instanceof Error) return err.message;
+/**
+ * El motivo legible de cualquier error, en el idioma de la pantalla.
+ *
+ * Los de Supabase no son `Error` y traen más que un mensaje: el detalle y el
+ * código son lo que permite encontrar qué pasó, así que se muestran enteros.
+ */
+function motivo(err: unknown, falla: ReturnType<typeof useFalla>): string {
+  if (err instanceof Error) return falla(err, err.message);
   if (err && typeof err === 'object') {
     const o = err as Record<string, unknown>;
     const parts = [o['message'], o['details'], o['hint'], o['code']].filter(Boolean).map(String);
@@ -59,6 +65,8 @@ export function ProyectosPanel({
   plan = 'estudio',
   sinTope = false,
 }: Props) {
+  const t = useTextos();
+  const falla = useFalla();
   const [proyectos, setProyectos]     = useState<Proyecto[]>([]);
   const [cargando, setCargando]       = useState(true);
   const [guardando, setGuardando]     = useState(false);
@@ -75,12 +83,11 @@ export function ProyectosPanel({
       const data = await listarProyectos();
       setProyectos(data);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      setError(`No se pudo cargar proyectos: ${msg}`);
+      setError(t('No se pudieron cargar los proyectos: {motivo}', { motivo: motivo(err, falla) }));
     } finally {
       setCargando(false);
     }
-  }, []);
+  }, [t, falla]);
 
   useEffect(() => { recargar(); }, [recargar]);
 
@@ -98,8 +105,8 @@ export function ProyectosPanel({
   }, [proyectoActual]);
 
   async function handleGuardar() {
-    if (!nombre.trim()) { setError('Escribí un nombre para el proyecto.'); return; }
-    if (mojones.length === 0) { setError('No hay mojones para guardar.'); return; }
+    if (!nombre.trim()) { setError(t('Escribí un nombre para el proyecto.')); return; }
+    if (mojones.length === 0) { setError(t('No hay mojones para guardar.')); return; }
     setGuardando(true);
     setError(null);
     try {
@@ -112,7 +119,7 @@ export function ProyectosPanel({
       }
       await recargar();
     } catch (err) {
-      setError(`Error al guardar: ${errMsg(err)}`);
+      setError(t('Error al guardar: {motivo}', { motivo: motivo(err, falla) }));
     } finally {
       setGuardando(false);
     }
@@ -120,7 +127,7 @@ export function ProyectosPanel({
 
   async function handleCompartir() {
     if (!proyectoActual?.id) {
-      setError('Primero guardá el proyecto para poder compartirlo.');
+      setError(t('Primero guardá el proyecto para poder compartirlo.'));
       return;
     }
     setCompartiendo(true);
@@ -133,8 +140,7 @@ export function ProyectosPanel({
       setUrlCompartida(url);
       onProyectoActualChange({ ...proyectoActual, informe_publico: true, informe_token: token });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      setError(`No se pudo generar el link: ${msg}`);
+      setError(t('No se pudo generar el link: {motivo}', { motivo: motivo(err, falla) }));
     } finally {
       setCompartiendo(false);
     }
@@ -179,14 +185,14 @@ export function ProyectosPanel({
         }
         await recargar();
       } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        setError(`No se pudo eliminar el proyecto: ${msg}`);
+        setError(t('No se pudo eliminar el proyecto: {motivo}', { motivo: motivo(err, falla) }));
       }
     };
+    const pregunta = t('¿Eliminar «{nombre}»? Esta acción no se puede deshacer.', { nombre: nombreProyecto });
     if (onConfirm) {
-      onConfirm(`¿Eliminar «${nombreProyecto}»? Esta acción no se puede deshacer.`, doEliminar);
+      onConfirm(pregunta, doEliminar);
     } else {
-      if (!confirm(`¿Eliminar «${nombreProyecto}»? Esta acción no se puede deshacer.`)) return;
+      if (!confirm(pregunta)) return;
       await doEliminar();
     }
   }
@@ -209,7 +215,7 @@ export function ProyectosPanel({
       } else if (file.name.endsWith('.gpx')) {
         coords = importarGPX(await file.text());
       } else {
-        setError('Formato no soportado. Usá .kml, .kmz, .csv, .geojson o .gpx');
+        setError(t('Formato no soportado. Usá .kml, .kmz, .csv, .geojson o .gpx'));
         return;
       }
       const mojonesImport: Mojon[] = coords.map((c, i) => ({ id: crypto.randomUUID(), numero: i + 1, lat: c.lat, lng: c.lng }));
@@ -223,7 +229,7 @@ export function ProyectosPanel({
       onCargarProyecto(p);
       setNombre(nom);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error al importar el archivo.');
+      setError(falla(err, 'Error al importar el archivo.'));
     } finally {
       setImportando(false);
       e.target.value = '';
@@ -268,7 +274,7 @@ export function ProyectosPanel({
     try {
       const text = await file.text();
       const data = JSON.parse(text) as { nombre?: string; descripcion?: string; mojones?: Mojon[]; metadatos?: Record<string, unknown> | null };
-      if (!Array.isArray(data.mojones)) { setError('Archivo JSON inválido: falta "mojones".'); return; }
+      if (!Array.isArray(data.mojones)) { setError(t('Archivo JSON inválido: falta "mojones".')); return; }
       const p: Proyecto = {
         id: '', nombre: data.nombre ?? file.name.replace('.terreno.json', ''),
         descripcion: data.descripcion ?? null,
@@ -280,7 +286,7 @@ export function ProyectosPanel({
       setNombre(p.nombre);
       setDescripcion(p.descripcion ?? '');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error al leer el archivo JSON.');
+      setError(falla(err, 'Error al leer el archivo JSON.'));
     } finally {
       e.target.value = '';
     }
@@ -295,7 +301,7 @@ export function ProyectosPanel({
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-semibold text-ink-700 uppercase tracking-wide">
-            {proyectoActual ? 'Proyecto actual' : 'Guardar proyecto'}
+            {proyectoActual ? t('Proyecto actual') : t('Guardar proyecto')}
           </h3>
           {proyectoActual && (
             <button
@@ -303,20 +309,20 @@ export function ProyectosPanel({
               className="flex items-center gap-1 text-xs text-moss-700 hover:text-moss-900 transition-colors"
             >
               <Plus className="w-3 h-3" />
-              Nuevo
+              {t('Nuevo')}
             </button>
           )}
         </div>
 
         <input
           className={inputClass}
-          placeholder="Nombre del terreno"
+          placeholder={t('Nombre del terreno')}
           value={nombre}
           onChange={e => setNombre(e.target.value)}
         />
         <input
           className={inputClass}
-          placeholder="Descripción (opcional)"
+          placeholder={t('Descripción (opcional)')}
           value={descripcion}
           onChange={e => setDescripcion(e.target.value)}
         />
@@ -327,16 +333,16 @@ export function ProyectosPanel({
           <button
             onClick={handleGuardar}
             disabled={guardando || mojones.length === 0}
-            title="Guardar proyecto en la nube"
+            title={t('Guardar proyecto en la nube')}
             className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded-lg text-xs font-medium transition-colors disabled:opacity-40"
           >
             <Save className="w-3.5 h-3.5" />
-            {guardando ? 'Guardando…' : proyectoActual ? 'Actualizar' : 'Guardar'}
+            {guardando ? t('Guardando…') : proyectoActual ? t('Actualizar') : t('Guardar')}
           </button>
           <button
             onClick={handleExportarJSON}
             disabled={mojones.length === 0}
-            title="Guardar proyecto completo como archivo JSON local"
+            title={t('Guardar proyecto completo como archivo JSON local')}
             className="p-2 border border-bone-200 hover:border-moss-300 text-moss-700 rounded-lg transition-colors disabled:opacity-40"
           >
             <HardDrive className="w-3.5 h-3.5" />
@@ -344,7 +350,7 @@ export function ProyectosPanel({
           <button
             onClick={handleExportar}
             disabled={mojones.length === 0}
-            title="Exportar mojones como CSV"
+            title={t('Exportar mojones como CSV')}
             className="p-2 border border-bone-200 hover:border-moss-300 text-moss-700 rounded-lg transition-colors disabled:opacity-40"
           >
             <Download className="w-3.5 h-3.5" />
@@ -352,7 +358,7 @@ export function ProyectosPanel({
           <button
             onClick={handleExportarGeoJSON}
             disabled={mojones.length === 0}
-            title="Exportar como GeoJSON (predio + capas)"
+            title={t('Exportar como GeoJSON (predio + capas)')}
             className="p-2 border border-bone-200 hover:border-moss-300 text-moss-700 rounded-lg transition-colors disabled:opacity-40 text-[9px] font-bold"
           >
             GJ
@@ -360,7 +366,7 @@ export function ProyectosPanel({
           <button
             onClick={handleExportarKML}
             disabled={mojones.length === 0}
-            title="Exportar mojones como KML (Google Earth)"
+            title={t('Exportar mojones como KML (Google Earth)')}
             className="p-2 border border-bone-200 hover:border-moss-300 text-moss-700 rounded-lg transition-colors disabled:opacity-40 text-[9px] font-bold"
           >
             KML
@@ -368,7 +374,7 @@ export function ProyectosPanel({
           <button
             onClick={handleExportarGPX}
             disabled={mojones.length === 0}
-            title="Exportar mojones como GPX (GPS)"
+            title={t('Exportar mojones como GPX (GPS)')}
             className="p-2 border border-bone-200 hover:border-moss-300 text-moss-700 rounded-lg transition-colors disabled:opacity-40 text-[9px] font-bold"
           >
             GPX
@@ -380,18 +386,18 @@ export function ProyectosPanel({
           <button
             onClick={handleCompartir}
             disabled={compartiendo}
-            title="Generar link público de sólo lectura"
+            title={t('Generar link público de sólo lectura')}
             className="w-full flex items-center justify-center gap-1.5 py-2 border border-moss-300 hover:bg-moss-50 text-moss-700 rounded-lg text-xs font-medium transition-colors disabled:opacity-40"
           >
             <Share2 className="w-3.5 h-3.5" />
-            {compartiendo ? 'Generando link…' : 'Compartir informe'}
+            {compartiendo ? t('Generando link…') : t('Compartir informe')}
           </button>
         )}
 
         {/* URL compartida */}
         {urlCompartida && (
           <div className="rounded-lg border border-moss-200 bg-moss-50 p-2.5 space-y-1.5">
-            <p className="text-xs font-medium text-moss-700">Link de sólo lectura:</p>
+            <p className="text-xs font-medium text-moss-700">{t('Link de sólo lectura:')}</p>
             <div className="flex items-center gap-1.5">
               <input
                 readOnly
@@ -401,14 +407,14 @@ export function ProyectosPanel({
               />
               <button
                 onClick={handleCopiar}
-                title="Copiar link"
+                title={t('Copiar link')}
                 className="shrink-0 p-1.5 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded transition-colors"
               >
                 {copiado ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
               </button>
             </div>
             <p className="text-xs text-moss-700/70">
-              Cualquier persona con este link puede ver el informe.
+              {t('Cualquier persona con este link puede ver el informe.')}
             </p>
           </div>
         )}
@@ -418,7 +424,7 @@ export function ProyectosPanel({
       <div className="space-y-1.5">
         <label className="w-full flex items-center justify-center gap-2 py-2 border border-dashed border-bone-200 hover:border-moss-300 text-moss-700 rounded-lg text-xs font-medium transition-colors cursor-pointer">
           <Upload className="w-3.5 h-3.5" />
-          {importando ? 'Importando…' : 'Importar KML / KMZ / CSV'}
+          {importando ? t('Importando…') : t('Importar KML / KMZ / CSV')}
           <input
             type="file"
             accept=".kml,.kmz,.csv"
@@ -429,7 +435,7 @@ export function ProyectosPanel({
         </label>
         <label className="w-full flex items-center justify-center gap-2 py-2 border border-dashed border-bone-200 hover:border-moss-300 text-moss-700 rounded-lg text-xs font-medium transition-colors cursor-pointer">
           <HardDrive className="w-3.5 h-3.5" />
-          Cargar proyecto JSON local
+          {t('Cargar proyecto JSON local')}
           <input
             type="file"
             accept=".json"
@@ -442,14 +448,14 @@ export function ProyectosPanel({
       {/* Lista de proyectos */}
       <div>
         <h3 className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">
-          Mis proyectos
+          {t('Mis proyectos')}
         </h3>
 
         {cargando ? (
-          <p className="text-xs text-ink-700/50 text-center py-4">Cargando…</p>
+          <p className="text-xs text-ink-700/50 text-center py-4">{t('Cargando…')}</p>
         ) : proyectos.length === 0 ? (
           <p className="text-xs text-ink-700/50 text-center py-4">
-            Todavía no guardaste ningún proyecto.
+            {t('Todavía no guardaste ningún proyecto.')}
           </p>
         ) : (
           <div className="space-y-1.5">
@@ -467,16 +473,19 @@ export function ProyectosPanel({
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium text-ink-900 truncate">{p.nombre}</p>
                   <p className="text-xs text-ink-700/50 truncate">
-                    {p.mojones.length} moj.{p.informe_publico ? ' · compartido' : ''}{' '}
-                    · {new Date(p.updated_at).toLocaleDateString(etiquetaIntl(), {
-                      day: '2-digit', month: '2-digit', year: '2-digit',
-                    })}
+                    {[
+                      p.mojones.length === 1 ? t('1 mojón') : t('{n} mojones', { n: p.mojones.length }),
+                      p.informe_publico ? t('compartido') : null,
+                      new Date(p.updated_at).toLocaleDateString(etiquetaIntl(), {
+                        day: '2-digit', month: '2-digit', year: '2-digit',
+                      }),
+                    ].filter(Boolean).join(' · ')}
                   </p>
                 </div>
                 <button
                   onClick={e => handleEliminar(p.id, p.nombre, e)}
-                  title={`Eliminar «${p.nombre}»`}
-                  aria-label={`Eliminar «${p.nombre}»`}
+                  title={t('Eliminar «{nombre}»', { nombre: p.nombre })}
+                  aria-label={t('Eliminar «{nombre}»', { nombre: p.nombre })}
                   className="shrink-0 text-ink-700/25 hover:text-danger-500 transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
