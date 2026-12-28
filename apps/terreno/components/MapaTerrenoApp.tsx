@@ -229,6 +229,8 @@ interface Props {
   sinTope?: boolean;
   /** El idioma que resolvió `/mapa/page.tsx`. De acá abajo viaja por contexto. */
   locale?: Locale;
+  /** El dólar con el que cobra acequia, para arrancar el presupuesto en pesos. */
+  arsPorUsd?: number | null;
 }
 
 /*
@@ -288,7 +290,7 @@ function zoomParaBbox(bbox?: [number, number, number, number]): number {
 }
 
 export function MapaTerrenoApp({
-  userName, plan, sinTope = false, locale = DEFAULT_LOCALE,
+  userName, plan, sinTope = false, locale = DEFAULT_LOCALE, arsPorUsd = null,
 }: Props) {
   const router = useRouter();
   // Este componente ES el que monta el proveedor, asi que no puede leer su
@@ -3728,7 +3730,7 @@ export function MapaTerrenoApp({
             <div className="px-4 py-4">
               <EconomiaPanel
                 metricas={metricas} redAgua={redAguaResumen} represa={represaResumen} riego={riegoResumen}
-                resumenInicial={economiaResumen}
+                arsPorUsd={arsPorUsd} resumenInicial={economiaResumen}
                 onResumen={setEconomiaResumen}
               />
             </div>

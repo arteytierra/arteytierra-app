@@ -2,50 +2,68 @@
 
 /**
  * Pestaña "Economía": presupuesto de obras (con cantidades traídas del proyecto)
- * y retorno simple (payback). Los precios son editables y orientativos.
+ * y retorno simple (payback).
+ *
+ * El precio viene cargado sólo donde hay uno publicado, y abajo dice cuál es y
+ * qué incluye. En el resto el campo queda vacío y a la vista, y el total se
+ * anuncia como parcial hasta que alguien lo complete. Ver `lib/economia.ts`.
  */
 import { useMemo, useEffect, useState } from 'react';
 import { DollarSign, Plus, Trash2, Wand2 } from 'lucide-react';
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import {
-  calcularEconomia, rubrosDesdeProyecto, nuevoRubro, formatearMoneda,
-  type RubroPresupuesto, type Moneda, type EconomiaResumen,
+  calcularEconomia, entradaDesdeResumen, formatearMoneda, necesitaDolar, notasDePrecio,
+  nuevoRubro, rubrosDesdeProyecto, rubrosSinPrecio, traerCantidades, SIGNO,
+  type EconomiaResumen, type EntradaEconomia, type RubroPresupuesto, type Importe, type Moneda,
 } from '@/lib/economia';
 import type { MetricasPoligono } from '@/lib/geometria';
 import type { RedAguaResumen } from '@/lib/hidraulica';
 import type { RepresaResumen } from '@/lib/represa';
 import type { RiegoResumen } from '@/lib/riego';
-import { useOracion, useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos } from '@/lib/contextoIdioma';
+import { CampoNumero } from './CampoNumero';
 
 interface Props {
   metricas: MetricasPoligono | null;
   redAgua:  RedAguaResumen | null;
   represa:  RepresaResumen | null;
   riego:    RiegoResumen | null;
+  /** El dólar con el que cobra acequia, de arranque. `null` si la web no contestó. */
+  arsPorUsd: number | null;
   resumenInicial: EconomiaResumen | null;
   onResumen: (r: EconomiaResumen | null) => void;
 }
 
-export function EconomiaPanel({ metricas, redAgua, represa, riego, resumenInicial, onResumen }: Props) {
+const SIN_IMPORTE: Importe = { valor: 0, moneda: 'USD' };
+
+export function EconomiaPanel({ metricas, redAgua, represa, riego, arsPorUsd, resumenInicial, onResumen }: Props) {
   const t = useTextos();
+  const locale = useLocale();
   const oracion = useOracion();
-  const [rubros, setRubros] = useState<RubroPresupuesto[]>(() =>
-    resumenInicial?.rubros.map(({ subtotal: _s, ...r }) => r) ?? []);
-  const [moneda, setMoneda] = useState<Moneda>(resumenInicial?.moneda ?? 'USD');
-  const [ingreso, setIngreso] = useState(String(resumenInicial?.ingresoAnual ?? 0));
-  const [costoOp, setCostoOp] = useState(String(resumenInicial?.costoOperativoAnual ?? 0));
+  // Un presupuesto guardado conserva su dólar: abrirlo otro día no lo mueve solo.
+  const [entrada, setEntrada] = useState<EntradaEconomia>(() => {
+    const e = resumenInicial ? entradaDesdeResumen(resumenInicial)
+      : { rubros: [], moneda: 'USD' as Moneda, ingreso: SIN_IMPORTE, costoOperativo: SIN_IMPORTE, arsPorUsd: null };
+    return { ...e, arsPorUsd: e.arsPorUsd ?? arsPorUsd };
+  });
+  const { moneda } = entrada;
 
-  const resumen = useMemo(
-    () => calcularEconomia(rubros, moneda, parseFloat(ingreso) || 0, parseFloat(costoOp) || 0),
-    [rubros, moneda, ingreso, costoOp],
-  );
-  useEffect(() => { onResumen(rubros.length ? resumen : null); }, [resumen, rubros.length, onResumen]);
+  const resumen = useMemo(() => calcularEconomia(entrada), [entrada]);
+  const hayRubros = entrada.rubros.length > 0;
+  useEffect(() => { onResumen(hayRubros ? resumen : null); }, [resumen, hayRubros, onResumen]);
 
-  const editar = (id: string, campo: keyof RubroPresupuesto, valor: string) =>
-    setRubros(rs => rs.map(r => r.id === id ? { ...r, [campo]: campo === 'cantidad' || campo === 'precioUnit' ? (parseFloat(valor) || 0) : valor } : r));
-  const borrar = (id: string) => setRubros(rs => rs.filter(r => r.id !== id));
-  const traer = () => setRubros(rs => [...rs, ...rubrosDesdeProyecto({ metricas, redAgua, represa, riego }, a => oracion(a))]);
+  const cambiar = (c: Partial<EntradaEconomia>) => setEntrada(e => ({ ...e, ...c }));
+  const conRubros = (f: (rs: readonly RubroPresupuesto[]) => RubroPresupuesto[]) =>
+    setEntrada(e => ({ ...e, rubros: f(e.rubros) }));
+  const editar = (id: string, c: Partial<RubroPresupuesto>) =>
+    conRubros(rs => rs.map(r => r.id === id ? { ...r, ...c } : r));
+  const traer = () =>
+    conRubros(rs => traerCantidades(rs, rubrosDesdeProyecto({ metricas, redAgua, represa, riego }, a => oracion(a))));
 
-  const numCls = 'w-16 text-[11px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500 text-right';
+  const faltan = rubrosSinPrecio(resumen.rubros).length;
+  const notas = notasDePrecio(entrada.rubros);
+  const plata = (v: number) => v === 0 ? '—' : formatearMoneda(v, moneda);
+  const anios = resumen.payback_anios != null ? formatearDecimales(resumen.payback_anios, 1, locale) : null;
 
   return (
     <div className="space-y-4">
@@ -56,17 +74,32 @@ export function EconomiaPanel({ metricas, redAgua, represa, riego, resumenInicia
         </div>
         <div className="flex rounded-lg border border-bone-200 overflow-hidden text-[11px]">
           {(['USD', 'ARS'] as Moneda[]).map(m => (
-            <button key={m} onClick={() => setMoneda(m)}
+            <button key={m} onClick={() => cambiar({ moneda: m })}
               className={`px-2 py-1 transition-colors ${moneda === m ? 'bg-moss-700 text-bone-50' : 'text-ink-700/60 hover:bg-bone-50'}`}>{m}</button>
           ))}
         </div>
       </div>
 
+      {necesitaDolar(entrada) && (
+        <div className="rounded-lg border border-bone-200 bg-bone-50/50 px-2.5 py-2 space-y-1">
+          <label className="flex items-center justify-between text-[11px] text-ink-700/70">
+            {t('Pesos por dólar')}
+            <CampoNumero valor={entrada.arsPorUsd ?? 0} alCambiar={n => cambiar({ arsPorUsd: n > 0 ? n : null })}
+              rotulo={t('Pesos por dólar')} vacio="$" falta={entrada.arsPorUsd === null} />
+          </label>
+          <p className="text-[10px] text-ink-700/50 leading-relaxed">
+            {arsPorUsd !== null
+              ? t('Con este valor se pasa de una moneda a la otra. De entrada viene el que usa acequia para cobrar: cambialo por el tuyo.')
+              : t('Poné a cuánto está el dólar para pasar los precios de una moneda a la otra.')}
+          </p>
+        </div>
+      )}
+
       <div className="flex gap-2">
         <button onClick={traer} className="flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-moss-100 hover:bg-moss-200 text-moss-900 transition-colors">
           <Wand2 className="w-3.5 h-3.5" />{' '}{t('Traer cantidades del proyecto')}
         </button>
-        <button onClick={() => setRubros(rs => [...rs, nuevoRubro()])} className="flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-bone-200 hover:bg-bone-50 text-ink-700 transition-colors">
+        <button onClick={() => conRubros(rs => [...rs, nuevoRubro()])} className="flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-bone-200 hover:bg-bone-50 text-ink-700 transition-colors">
           <Plus className="w-3.5 h-3.5" />{' '}{t('Fila')}
         </button>
       </div>
@@ -80,45 +113,54 @@ export function EconomiaPanel({ metricas, redAgua, represa, riego, resumenInicia
         </p>
       )}
 
-      {rubros.length === 0 ? (
+      {!hayRubros ? (
         <p className="text-xs text-ink-700/50">{t('Traé las cantidades del proyecto (perímetro, cañerías, represa, riego) o agregá filas manualmente. Los precios son editables.')}</p>
       ) : (
-        <div className="space-y-1">
-          {/* Cabecera */}
-          <div className="flex items-center gap-1 text-[9px] uppercase tracking-wide text-ink-700/40 px-1">
-            <span className="flex-1">{t('Concepto')}</span>
-            <span className="w-16 text-right">{t('Cant.')}</span>
-            <span className="w-16 text-right">{t('Precio')}</span>
-            <span className="w-16 text-right">{t('Subtotal')}</span>
-            <span className="w-4" />
-          </div>
-          {rubros.map(r => (
-            <div key={r.id} className="flex items-center gap-1">
-              <input value={r.concepto} onChange={e => editar(r.id, 'concepto', e.target.value)} placeholder={t('Concepto')}
-                className="flex-1 min-w-0 text-[11px] bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
-              <input value={r.cantidad} onChange={e => editar(r.id, 'cantidad', e.target.value)} className={numCls} title={t(r.unidad)} />
-              <input value={r.precioUnit} onChange={e => editar(r.id, 'precioUnit', e.target.value)} className={numCls} />
-              <span className="w-16 text-right text-[11px] font-mono text-ink-900">{formatearMoneda(r.cantidad * r.precioUnit, moneda)}</span>
-              <button onClick={() => borrar(r.id)} className="w-4 text-ink-700/30 hover:text-clay-600 transition-colors"><Trash2 className="w-3.5 h-3.5" /></button>
+        // Dos líneas por renglón. En una sola, con el panel en su ancho de
+        // siempre, al concepto le quedaban unos treinta píxeles.
+        <div className="space-y-2.5">
+          {resumen.rubros.map(r => (
+            <div key={r.id} className="space-y-1">
+              <div className="flex items-center gap-1">
+                <input value={r.concepto} onChange={e => editar(r.id, { concepto: e.target.value })} placeholder={t('Concepto')}
+                  className="flex-1 min-w-0 text-[11px] bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
+                <button onClick={() => conRubros(rs => rs.filter(x => x.id !== r.id))} className="w-4 text-ink-700/30 hover:text-clay-600 transition-colors"><Trash2 className="w-3.5 h-3.5" /></button>
+              </div>
+              <div className="flex items-center gap-1 text-[11px] text-ink-700/60">
+                <CampoNumero valor={r.cantidad} alCambiar={n => editar(r.id, { cantidad: n })}
+                  rotulo={`${t('Cantidad')} (${t(r.unidad)})`} />
+                <span className="min-w-8">{t(r.unidad)} ×</span>
+                {/* Un precio escrito a mano deja de ser el publicado, y su nota se va con él. */}
+                <CampoNumero valor={r.precioUnit} alCambiar={n => editar(r.id, { precio: { valor: n, moneda }, precioRef: undefined })}
+                  rotulo={`${t('Precio')} (${SIGNO[moneda]}/${t(r.unidad)})`} vacio={`${SIGNO[moneda]}/${t(r.unidad)}`} falta={r.precioUnit === 0} />
+                <span className="ml-auto font-mono text-ink-900 whitespace-nowrap">{plata(r.subtotal)}</span>
+              </div>
             </div>
           ))}
         </div>
       )}
 
-      {rubros.length > 0 && (
+      {hayRubros && (
         <>
           {/* Por categoría */}
           <div className="rounded-lg border border-bone-200 bg-bone-50/50 p-2.5 space-y-1">
             {resumen.porCategoria.map(c => (
               <div key={c.categoria} className="flex items-center justify-between text-[11px]">
                 <span className="text-ink-700/60">{t(c.categoria)}</span>
-                <span className="font-mono text-ink-800">{formatearMoneda(c.subtotal, moneda)}</span>
+                <span className="font-mono text-ink-800">{plata(c.subtotal)}</span>
               </div>
             ))}
             <div className="flex items-center justify-between pt-1 mt-1 border-t border-bone-200">
-              <span className="text-sm font-semibold text-ink-950">{t('Total')}</span>
-              <span className="text-sm font-semibold text-moss-900">{formatearMoneda(resumen.total, moneda)}</span>
+              <span className="text-sm font-semibold text-ink-950">{faltan > 0 ? t('Total parcial') : t('Total')}</span>
+              <span className="text-sm font-semibold text-moss-900">{plata(resumen.total)}</span>
             </div>
+            {faltan > 0 && (
+              <p className="text-[11px] text-clay-800 leading-relaxed">
+                {faltan === 1
+                  ? t('Falta el precio de 1 renglón: la inversión es mayor que este total.')
+                  : t('Faltan los precios de {n} renglones: la inversión es mayor que este total.', { n: faltan })}
+              </p>
+            )}
           </div>
 
           {/* Retorno */}
@@ -126,27 +168,35 @@ export function EconomiaPanel({ metricas, redAgua, represa, riego, resumenInicia
             <p className="text-[10px] uppercase tracking-wide text-ink-700/50">{t('Retorno estimado')}</p>
             <label className="flex items-center justify-between text-[11px] text-ink-700/70">
               {t('Ingreso anual esperado')}
-              <input value={ingreso} onChange={e => setIngreso(e.target.value)} className={numCls} />
+              <CampoNumero valor={resumen.ingresoAnual} alCambiar={valor => cambiar({ ingreso: { valor, moneda } })}
+                rotulo={t('Ingreso anual esperado')} />
             </label>
             <label className="flex items-center justify-between text-[11px] text-ink-700/70">
               {t('Costo operativo anual')}
-              <input value={costoOp} onChange={e => setCostoOp(e.target.value)} className={numCls} />
+              <CampoNumero valor={resumen.costoOperativoAnual} alCambiar={valor => cambiar({ costoOperativo: { valor, moneda } })}
+                rotulo={t('Costo operativo anual')} />
             </label>
             <div className="flex items-center justify-between pt-1 border-t border-bone-100">
               <span className="text-[11px] text-ink-700/60">{t('Recuperación de la inversión')}</span>
               <span className="text-sm font-semibold text-moss-900">
-                {resumen.payback_anios != null ? t('{payback} años', { payback: resumen.payback_anios.toFixed(1) }) : '—'}
+                {anios === null ? '—' : faltan > 0 ? t('al menos {payback} años', { payback: anios }) : t('{payback} años', { payback: anios })}
               </span>
             </div>
-            {resumen.payback_anios == null && resumen.total > 0 && (
+            {anios === null && resumen.total > 0 && (
               <p className="text-[10px] text-ink-700/40">{t('Cargá un margen anual positivo (ingreso > costo) para calcular el repago.')}</p>
             )}
           </div>
         </>
       )}
 
+      {notas.length > 0 && (
+        <div className="space-y-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/50">{t('De dónde salen los precios')}</p>
+          {notas.map(n => <p key={n} className="text-[10px] text-ink-700/60 leading-relaxed">{t(n)}</p>)}
+        </div>
+      )}
       <p className="text-[10px] text-ink-700/50 leading-relaxed">
-        {t('Precios orientativos y editables. Las cantidades se toman de lo ya calculado en el proyecto; ajustá valores a tu zona y proveedores.')}
+        {t('Las cantidades salen de lo ya calculado en el proyecto. Viene con precio sólo lo que tiene uno publicado, y es de Argentina: ajustalo a tu zona y a tus proveedores.')}
       </p>
     </div>
   );

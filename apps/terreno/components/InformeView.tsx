@@ -1,7 +1,7 @@
 'use client';
 
 import { formatearFechaLarga } from '@arteytierra/i18n/fechas';
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { FileDown, ArrowLeft, Lock } from 'lucide-react';
 import type { InformeData } from '@/lib/informe';
 import { ACEQUIA_APP_HOST } from '@/lib/sitio';
@@ -22,7 +22,7 @@ import {
   CONSECUENCIA, confianzaDelMapa, ladoEquivalenteKm,
   ROTULO_CONFIANZA, ROCA_NO_ES_MATERIAL_PARENTAL, FUENTE_MACROSTRAT,
 } from '@/lib/rocaMadre';
-import { formatearMoneda } from '@/lib/economia';
+import { formatearMoneda, formatearPrecio, notasDePrecio, rubrosSinPrecio } from '@/lib/economia';
 import { volumenM3, volumenEnLitros } from '@/lib/unidades';
 import { ROTULO_CLASE, titulo, ubicacionTexto, cantidadTexto, RADIO_CULTIVO_KM, RADIO_INFRAESTRUCTURA_KM } from '@/lib/contextoActual';
 import {
@@ -138,6 +138,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
     tr('*{categoria}:* {nota}', { categoria, nota },
       (txt) => <span className="font-medium">{txt}</span>);
   const metricas = datos.metricas ?? calcularMetricas(datos.mojones);
+  const preciosQueFaltan = rubrosSinPrecio(datos.economia?.rubros ?? []).length;
 
   // La ecorregión es un hook: va acá arriba, no dentro de la sección Contexto.
   const centroPredio = datos.mojones.length >= 3 ? centroide(datos.mojones) : null;
@@ -2127,21 +2128,41 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               rows={datos.economia.rubros.map(r => [
                 r.concepto || '—',
                 `${formatearNumero(r.cantidad)} ${t(r.unidad)}`,
-                formatearMoneda(r.precioUnit, datos.economia!.moneda),
-                formatearMoneda(r.subtotal, datos.economia!.moneda),
+                r.precioUnit === 0 ? t('sin precio') : formatearPrecio(r.precioUnit, datos.economia!.moneda),
+                r.precioUnit === 0 ? '—' : formatearMoneda(r.subtotal, datos.economia!.moneda),
               ])}
               colAlign={['left', 'right', 'right', 'right']}
             />
             <div className="grid grid-cols-3 gap-4 mt-4">
-              <StatBlock label={t('Inversión total')} value={formatearMoneda(datos.economia.total, datos.economia.moneda)} sub={t('obras')} />
+              {/* Con un renglón sin precio esto no es la inversión: es la parte
+                  que se conoce, y el retorno que sale de ahí es un mínimo. */}
+              <StatBlock
+                label={preciosQueFaltan > 0 ? t('Inversión parcial') : t('Inversión total')}
+                value={datos.economia.total === 0 ? '—' : formatearMoneda(datos.economia.total, datos.economia.moneda)}
+                sub={preciosQueFaltan === 0 ? t('obras')
+                  : preciosQueFaltan === 1 ? t('falta el precio de 1 renglón')
+                  : t('faltan los precios de {n} renglones', { n: preciosQueFaltan })}
+              />
               {datos.economia.margenAnual > 0 && (
                 <StatBlock label={t('Margen anual')} value={formatearMoneda(datos.economia.margenAnual, datos.economia.moneda)} sub={t('ingreso − costo')} />
               )}
               {datos.economia.payback_anios != null && (
-                <StatBlock label={t('Recuperación')} value={t('{anios} años', { anios: datos.economia.payback_anios.toFixed(1) })} sub={t('repago de la inversión')} />
+                <StatBlock
+                  label={t('Recuperación')}
+                  value={preciosQueFaltan > 0
+                    ? t('al menos {anios} años', { anios: formatearDecimales(datos.economia.payback_anios, 1, locale) })
+                    : t('{anios} años', { anios: formatearDecimales(datos.economia.payback_anios, 1, locale) })}
+                  sub={t('repago de la inversión')}
+                />
               )}
             </div>
-            <p className="text-xs text-ink-700/50 mt-2">{t('Precios orientativos; validar con proveedores de la zona.')}</p>
+            <div className="text-xs text-ink-700/50 mt-2 space-y-1">
+              {notasDePrecio(datos.economia.rubros).map(n => <p key={n}>{t(n)}</p>)}
+              {datos.economia.arsPorUsd != null && (
+                <p>{t('Los importes cargados en otra moneda se pasaron con un dólar de {pesos} pesos argentinos.', { pesos: formatearHasta(datos.economia.arsPorUsd, 2) })}</p>
+              )}
+              <p>{t('Precios orientativos; validar con proveedores de la zona.')}</p>
+            </div>
           </Section>
         )}
 

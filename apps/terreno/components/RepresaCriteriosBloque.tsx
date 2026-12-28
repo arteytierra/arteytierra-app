@@ -34,6 +34,7 @@ import type { ResultadoEmbalse, ResultadoMuro } from '@/lib/cutfill';
 import type { DatosClima } from '@/lib/clima';
 import type { RepresaGuardada } from '@/lib/represasGuardadas';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { CampoNumero } from './CampoNumero';
 
 const n1 = (v: number) => formatearHasta(v, 1);
 const n2 = (v: number) => formatearDecimales(v, 2);
@@ -299,9 +300,9 @@ export function RepresaCriteriosBloque({
 export interface PropsComparacion {
   guardadas:  RepresaGuardada[];
   datosClima: DatosClima | null;
-  /** Precio del m³ de tierra movida; sale del catálogo de `economia.ts`. */
-  precio_m3_tierra: number;
-  onPrecio: (v: number) => void;
+  /** Precio del m³ de tierra movida. Lo pone el usuario; `null` mientras no lo puso. */
+  precio_m3_tierra: number | null;
+  onPrecio: (v: number | null) => void;
 }
 
 /**
@@ -366,17 +367,13 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
 
       <label className="flex items-center justify-between gap-2 border-t border-bone-100 pt-1.5">
         <span className="text-[10px] text-ink-700/70">{t('Movimiento de suelo (por m³)')}</span>
-        <input
-          type="number" step={0.5} min={0}
-          value={precio_m3_tierra}
-          onChange={e => onPrecio(parseFloat(e.target.value) || 0)}
-          className="w-20 px-1.5 py-0.5 text-[10px] font-mono text-right rounded border border-bone-200 focus:outline-none focus:border-moss-600"
-        />
+        <CampoNumero valor={precio_m3_tierra ?? 0} alCambiar={v => onPrecio(v > 0 ? v : null)}
+          rotulo={t('Movimiento de suelo (por m³)')} vacio="—" />
       </label>
       <p className="text-[9px] text-ink-700/45 leading-relaxed flex gap-1">
         <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
         <span>
-          {tr('El precio es el del presupuesto y lo pone el usuario: cuánto cuesta mover un metro cúbico depende de la máquina, la distancia y el país, y eso no hay fuente que lo publique. Lo que sí es transferible es el número de al lado, *metros cúbicos de tierra por metro cúbico de agua*, que compara dos emplazamientos sin pasar por la moneda.', {}, texto => <b>{texto}</b>)}
+          {tr('El precio lo pone el usuario: cuánto cuesta mover un metro cúbico depende de la máquina, la distancia y el país, y eso no hay fuente que lo publique. Lo que sí es transferible es el número de al lado, *metros cúbicos de tierra por metro cúbico de agua*, que compara dos emplazamientos sin pasar por la moneda.', {}, texto => <b>{texto}</b>)}
         </span>
       </p>
 

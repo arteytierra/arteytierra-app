@@ -2040,9 +2040,8 @@ export const pt: Catalogo = {
   // partidas de obra, el replanteo del muro, la cuenca de aporte, el balance
   // anual y el agua del rodeo que bebe de ahí.
   //
-  // Lo que no está acá: «Movimiento de suelo (represa)», que es la clave con
-  // la que el panel busca su precio en `CONCEPTOS_SUGERIDOS`, y el título del
-  // manual del NRC, que es una cita. Los dos están declarados en el guardia.
+  // Lo que no está acá: el título del manual del NRC, que es una cita. Está
+  // declarado en el guardia.
   'El lado elegido no cae sobre datos de elevación.':
     'O lado escolhido não cai sobre dados de elevação.',
   'La cuenca puede estar incompleta: la divisoria llega al límite del área analizada.':
@@ -2908,8 +2907,8 @@ export const pt: Catalogo = {
   'El archivo los ordena por agua sobre tierra movida. Acá se agrega la otra mitad: cuánta de esa agua se evapora en el año, que depende del *espejo* y no del volumen. Para el mismo volumen conviene el vaso concentrado, porque la evaporación se cobra por metro cuadrado y el almacenamiento se paga por metro cúbico.':
     'O arquivo os ordena por água sobre terra movida. Aqui se acrescenta a outra metade: quanta dessa água evapora no ano, que depende do *espelho* e não do volume. Para o mesmo volume convém o vaso concentrado, porque a evaporação se cobra por metro quadrado e o armazenamento se paga por metro cúbico.',
   'Movimiento de suelo (por m³)': 'Movimentação de solo (por m³)',
-  'El precio es el del presupuesto y lo pone el usuario: cuánto cuesta mover un metro cúbico depende de la máquina, la distancia y el país, y eso no hay fuente que lo publique. Lo que sí es transferible es el número de al lado, *metros cúbicos de tierra por metro cúbico de agua*, que compara dos emplazamientos sin pasar por la moneda.':
-    'O preço é o do orçamento e quem o põe é o usuário: quanto custa mover um metro cúbico depende da máquina, da distância e do país, e disso não há fonte que publique. O que sim é transferível é o número ao lado, *metros cúbicos de terra por metro cúbico de água*, que compara dois locais sem passar pela moeda.',
+  'El precio lo pone el usuario: cuánto cuesta mover un metro cúbico depende de la máquina, la distancia y el país, y eso no hay fuente que lo publique. Lo que sí es transferible es el número de al lado, *metros cúbicos de tierra por metro cúbico de agua*, que compara dos emplazamientos sin pasar por la moneda.':
+    'Quem põe o preço é o usuário: quanto custa mover um metro cúbico depende da máquina, da distância e do país, e disso não há fonte que publique. O que sim é transferível é o número ao lado, *metros cúbicos de terra por metro cúbico de água*, que compara dois locais sem passar pela moeda.',
 
   // ─── 2d-11 · La zonificación guiada ──────────────────────────────────────
   //
@@ -6628,12 +6627,19 @@ export const pt: Catalogo = {
   'Concepto': 'Conceito',
   'Precio': 'Preço',
   'Subtotal': 'Subtotal',
+  'sin precio': 'sem preço',
   'Inversión total': 'Investimento total',
+  'Inversión parcial': 'Investimento parcial',
+  'falta el precio de 1 renglón': 'falta o preço de 1 linha',
+  'faltan los precios de {n} renglones': 'faltam os preços de {n} linhas',
   'obras': 'obras',
   'Margen anual': 'Margem anual',
   'ingreso − costo': 'receita − custo',
   'Recuperación': 'Recuperação',
   'repago de la inversión': 'retorno do investimento',
+  'al menos {anios} años': 'pelo menos {anios} anos',
+  'Los importes cargados en otra moneda se pasaron con un dólar de {pesos} pesos argentinos.':
+    'Os valores informados em outra moeda foram convertidos com o dólar a {pesos} pesos argentinos.',
   'Precios orientativos; validar con proveedores de la zona.':
     'Preços orientativos; validar com fornecedores da região.',
 
@@ -9113,17 +9119,28 @@ export const pt: Catalogo = {
     'O movimento de terra da barragem não entra aqui: o volume de terra do barramento não pode ser deduzido da capacidade represada. Dimensione o barramento na aba Barragem e traga dali o volume medido no corte.',
   'Traé las cantidades del proyecto (perímetro, cañerías, represa, riego) o agregá filas manualmente. Los precios son editables.':
     'Traga as quantidades do projeto (perímetro, tubulações, barragem, irrigação) ou adicione linhas à mão. Os preços são editáveis.',
-  'Cant.': 'Quant.',
   'Total': 'Total',
   'Retorno estimado': 'Retorno estimado',
   'Ingreso anual esperado': 'Receita anual esperada',
   'Costo operativo anual': 'Custo operacional anual',
   'Recuperación de la inversión': 'Recuperação do investimento',
   '{payback} años': '{payback} anos',
+  'al menos {payback} años': 'pelo menos {payback} anos',
   'Cargá un margen anual positivo (ingreso > costo) para calcular el repago.':
     'Informe uma margem anual positiva (receita > custo) para calcular o retorno.',
-  'Precios orientativos y editables. Las cantidades se toman de lo ya calculado en el proyecto; ajustá valores a tu zona y proveedores.':
-    'Preços orientativos e editáveis. As quantidades vêm do que já foi calculado no projeto; ajuste os valores à sua região e aos seus fornecedores.',
+  'Pesos por dólar': 'Pesos por dólar',
+  'Con este valor se pasa de una moneda a la otra. De entrada viene el que usa acequia para cobrar: cambialo por el tuyo.':
+    'Com este valor se passa de uma moeda à outra. De início vem o que acequia usa para cobrar: troque pelo seu.',
+  'Poné a cuánto está el dólar para pasar los precios de una moneda a la otra.':
+    'Informe a cotação do dólar para passar os preços de uma moeda à outra.',
+  'Total parcial': 'Total parcial',
+  'Falta el precio de 1 renglón: la inversión es mayor que este total.':
+    'Falta o preço de 1 linha: o investimento é maior que este total.',
+  'Faltan los precios de {n} renglones: la inversión es mayor que este total.':
+    'Faltam os preços de {n} linhas: o investimento é maior que este total.',
+  'De dónde salen los precios': 'De onde vêm os preços',
+  'Las cantidades salen de lo ya calculado en el proyecto. Viene con precio sólo lo que tiene uno publicado, y es de Argentina: ajustalo a tu zona y a tus proveedores.':
+    'As quantidades vêm do que já foi calculado no projeto. Só vem com preço o que tem um publicado, e ele é da Argentina: ajuste-o à sua região e aos seus fornecedores.',
 
   // ─── El electrificador ─────────────────────────────────────────────────────
   'El electrificador para esos {alambrado} m': 'O eletrificador para esses {alambrado} m',
@@ -10316,23 +10333,20 @@ export const pt: Catalogo = {
   'Surco / manto': 'Sulco / inundação',
 
   // ─── Los conceptos del presupuesto ─────────────────────────────────────────
-  'Postes de línea (cada {separacion} m)': 'Mourões de linha (a cada {separacion} m)',
-  'Varillas': 'Balancins',
   'Cañería {diametro} PN {presion}': 'Tubulação {diametro} PN {presion}',
   'Movimiento de suelo (banco excavado)': 'Movimento de terra (escavado no corte)',
   'Alambrado perimetral': 'Cerca perimetral',
-  'Alambrado interno': 'Cerca interna',
-  'Postes': 'Mourões',
   'Conjuntos de esquina': 'Conjuntos de canto',
-  'Cañería': 'Tubulação',
-  'Tanque de reserva': 'Tanque de reserva',
-  'Bebedero': 'Bebedouro',
   'Movimiento': 'Movimento',
   'Instalación de riego': 'Instalação de irrigação',
-  'Plantación': 'Plantio',
-  'Árboles / plantines': 'Árvores / mudas',
-  'Mano obra': 'Mão de obra',
-  'Jornal': 'Diária',
+
+  // ─── De dónde sale cada precio del presupuesto ─────────────────────────────
+  'Alambrado: 7 hilos de alambre liso, con postes cada 12 m, varillas cada 2 m y mano de obra; no incluye esquineros ni tranqueras. INTA Bordenave, marzo de 2026: 14.490 pesos argentinos por metro, US$ 10,30 al dólar de ese día.':
+    'Cerca: 7 fios de arame liso, com mourões a cada 12 m, balancins a cada 2 m e mão de obra; não inclui os conjuntos de canto nem as porteiras. INTA Bordenave, março de 2026: 14.490 pesos argentinos por metro, US$ 10,30 pelo câmbio daquele dia.',
+  'Riego por goteo enterrado: entre US$ 3.200 y US$ 3.300 por hectárea en cultivos extensivos, según un relevamiento del INTA entre proveedores publicado en abril de 2026. No aclara si incluye la perforación y la bomba.':
+    'Irrigação por gotejamento subsuperficial: entre US$ 3.200 e US$ 3.300 por hectare em culturas extensivas, segundo um levantamento do INTA entre fornecedores publicado em abril de 2026. Não esclarece se inclui a perfuração do poço e a bomba.',
+  'Riego por pivote de dos o tres posiciones: unos US$ 2.500 por hectárea en cultivos extensivos, según un relevamiento del INTA entre proveedores publicado en abril de 2026. No aclara si incluye la perforación y la bomba.':
+    'Irrigação por pivô de duas ou três posições: cerca de US$ 2.500 por hectare em culturas extensivas, segundo um levantamento do INTA entre fornecedores publicado em abril de 2026. Não esclarece se inclui a perfuração do poço e a bomba.',
 
   // ─── Los simbolos y los elementos a escala ─────────────────────────────────
   'Construcción': 'Construção',
@@ -10373,9 +10387,6 @@ export const pt: Catalogo = {
   'Tractor': 'Trator',
   'Bicicleta': 'Bicicleta',
   'Dibujos': 'Desenhos',
-
-  // ─── Una unidad del presupuesto ────────────────────────────────────────────
-  'jornal': 'diária',
 
   // ─── Por que falta la clase del mapa de climas ─────────────────────────────
   'el mapa respondió con un error': 'o mapa respondeu com um erro',

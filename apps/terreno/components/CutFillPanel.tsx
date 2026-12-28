@@ -23,7 +23,6 @@ import { compararLadosDelMuro, ladoDelVertedero, RELACION_LADERA } from '@/lib/l
 import { planillaDeMuro } from '@/lib/planilla';
 import { pendienteMediaPct } from '@/lib/swales';
 import { PlanillaBloque } from './PlanillaBloque';
-import { CONCEPTOS_SUGERIDOS } from '@/lib/economia';
 
 /** Valor del desplegable de cobertura que significa "usá el motor compartido". */
 const COBERTURA_PREDIO = 'predio';
@@ -170,9 +169,8 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
   const [cargaVertedero, setCargaVertedero] = useState<number>(inicial?.cargaVertedero ?? 0.3);
   /** Rolled fill: decide si el sobrealto por asentamiento es 5 % o 10 %. */
   const [compactadoEnCapas, setCompactadoEnCapas] = useState<boolean>(inicial?.compactadoEnCapas ?? false);
-  /** Precio del m³ de tierra movida, del catálogo del presupuesto. */
-  const [precioTierra, setPrecioTierra] = useState<number>(
-    CONCEPTOS_SUGERIDOS.find(c => c.concepto === 'Movimiento de suelo (represa)')?.precioDefault ?? 4);
+  /** Precio del m³ de tierra movida. Arranca vacío: no hay uno publicado que sirva para cualquier obra. */
+  const [precioTierra, setPrecioTierra] = useState<number | null>(null);
   const [longMuro, setLongMuro] = useState<number | null>(inicial?.longMuro ?? null);
   /** true mientras la corona y los taludes sigan siendo los que sugiere el criterio. */
   const [muroAuto, setMuroAuto] = useState(!inicial);

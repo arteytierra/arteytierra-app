@@ -908,8 +908,8 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/riego.ts',                  nombre: 'PLANTILLAS_RIEGO' },
   { rel: 'lib/riego.ts',                  nombre: 'CULTIVOS' },
   { rel: 'lib/riego.ts',                  nombre: 'SISTEMAS' },
-  { rel: 'lib/economia.ts',               nombre: 'PLANTILLAS_RUBRO' },
-  { rel: 'lib/economia.ts',               nombre: 'CONCEPTOS_SUGERIDOS' },
+  { rel: 'lib/economia.ts',               nombre: 'RENGLONES_DEL_PROYECTO' },
+  { rel: 'lib/economia.ts',               nombre: 'PRECIOS_DE_REFERENCIA' },
   { rel: 'lib/economia.ts',               nombre: 'CATEGORIA_SIN_CLASIFICAR', todo: true },
   // Lo que la app pone en el plano: nace con `t()` y desde ahí es del proyecto.
   { rel: 'lib/bloques.ts',                nombre: 'GRUPOS_BLOQUE' },
@@ -971,6 +971,9 @@ function palabrasTraducibles(texto: string): number {
 const NO_SON_EL_PLAN = new Set(['Plano Profesional']);
 
 const IGUALES_A_PROPOSITO = new Set([
+  // El rótulo de la cotización en el presupuesto: las tres palabras se
+  // escriben igual en los dos idiomas.
+  'Pesos por dólar',
   // El texto alternativo de una foto de la bitácora: las tres palabras se
   // escriben igual en los dos idiomas.
   'Foto de campo',
@@ -1248,11 +1251,6 @@ const SIN_TRADUCIR_A_PROPOSITO = new Set([
   // no están acá: nacen con `t()`, en el idioma de quien los pone, y desde ahí
   // son del proyecto.
   //
-  // El nombre del concepto con el que `CutFillPanel` busca su precio por
-  // defecto en `CONCEPTOS_SUGERIDOS`. Es una clave de búsqueda: traducirla
-  // haría que el precio por defecto deje de encontrarse y el panel arranque
-  // en el fallback, sin que nada avise.
-  'Movimiento de suelo (represa)',
   // El título del manual del que sale la curva de consumo de agua del
   // ganado. Es una cita: el nombre de una publicación no se traduce, porque
   // quien la vaya a buscar la busca por ese nombre.
