@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { InformeView } from '@/components/InformeView';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 import type { InformeData } from '@/lib/informe';
 import type { CalibracionPrecip } from '@/lib/clima';
 import { calibrarExtremos } from '@/lib/climaCalibracionSerie';
@@ -159,7 +159,10 @@ export default async function InformeTokenPage({ params }: PageProps) {
   //    Verificado en el navegador, no deducido del HTML.
   //
   //    En el camino bueno no cambia nada: el informe se sigue renderizando en
-  //    el servidor y el fallback no se ve nunca, por eso está vacío.
+  //    el servidor y el fallback no se ve, por eso está vacío. La única vez que
+  //    sale es el primer informe en portugués de un servidor recién arrancado:
+  //    mientras lee el catálogo manda el hueco, y el informe llega atrás en la
+  //    misma respuesta.
   return (
     <>
       <ScriptIdioma locale={locale} />

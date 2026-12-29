@@ -19,7 +19,7 @@ import {
   type Permanencia,
 } from '@/lib/etapas';
 import { balanceCiclico, type BalanceCiclico } from '@/lib/balanceHidrico';
-import { textos, traducirAviso } from '@/lib/textos';
+import { textos, traducirAviso } from '@/lib/textos/servidor';
 import type { ResultadoMuro, BalanceTierra, PartidasMuro } from '@/lib/cutfill';
 import type { RedAguaResumen } from '@/lib/hidraulica';
 import type { MetricasPoligono } from '@/lib/geometria';

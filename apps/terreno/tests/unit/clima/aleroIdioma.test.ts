@@ -15,7 +15,7 @@ import {
 } from '../../../lib/estaciones';
 import { RUMBOS } from '../../../lib/viento';
 import { calcularSolar } from '../../../lib/solar';
-import { textos, traducirAviso } from '../../../lib/textos';
+import { textos, traducirAviso } from '../../../lib/textos/servidor';
 
 /**
  * Que el sol se lea entero en un idioma, y que el motor siga en castellano.

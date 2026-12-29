@@ -5,7 +5,7 @@ import {
   AVISOS, CLASES_WC, forrajePorCobertura, interpretarCobertura,
   notaDeEscorrentia, type ItemCobertura,
 } from '../../../lib/cobertura';
-import { textos, traducirAviso } from '../../../lib/textos';
+import { textos, traducirAviso } from '../../../lib/textos/servidor';
 import { pt as CATALOGO } from '../../../lib/textos/pt';
 
 /**
@@ -132,7 +132,7 @@ describe('la cobertura del suelo habla portugués', () => {
       rotulos: { clases: ['Bosque / arbolado', 'Pastizal'] },
     };
     expect(dice(armado)).toBe(
-      '40 % do terreno tem classes sem nenhuma medição de campo '
+      '40 % da propriedade tem classes sem nenhuma medição de campo '
       + '(Mata / arvoredo, Campo): fica fora da faixa.',
     );
   });

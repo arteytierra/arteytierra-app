@@ -39,7 +39,8 @@ tres un problema conocido.
 - `localize.ts`, el helper de `hreflang`, y `RUTAS_TRADUCIDAS`, que existe
   porque pegarle el prefijo a una ruta sin traducir devuelve un 404 y «un 404
   por apretar EN es peor que leer esa página en castellano».
-- Una bandera `ENABLE_LOCALES` para encender idiomas sin redeploy.
+- Una bandera `ENABLE_LOCALES` para encender idiomas sin tocar código. (Pide
+  volver a deployar: la variable le llega sólo a los deployments nuevos.)
 
 Y la base acompaña desde la migración **0001**: `app.profiles.locale` con
 default `'es'`, y `cms.pages` / `cms.posts` con `unique (slug, locale)`. Los
@@ -1155,6 +1156,97 @@ claves con `\btr?\(` seguido del literal: `tr(cond ? 'una' : 'otra', {...})`
 le deja las dos afuera de la vista. El ternario va **afuera** de la llamada.
 Es el mismo agujero que el del nombre del ayudante de la 2d-35.
 
+### 4.16 El cierre del portugués · **hecho (28/12/2026)**
+
+Entre el 14 y el 28/12 entró todo lo que faltaba: `app/api/`, las pantallas de
+error, los títulos de pestaña, las páginas nuevas (el prediagnóstico, la
+bitácora, los asientos, el selector de idioma), los paneles que quedaban y los
+motores de `lib/`. El catálogo tiene **7.202 entradas y 92.722
+palabras** de castellano, más de dos veces y media la cáscara que midió el §3:
+la mayor parte de lo que acequia le dice a una persona lo escribe un motor y no
+una pantalla.
+
+**La decisión de `app/api/` fue la primera de las dos, no la segunda.** El plan
+prefería que la ruta devolviera un código; se hizo que la ruta sepa el idioma
+(`lib/idiomaRuta.ts`). Un mensaje de error no llega siempre al panel que lo
+pidió: pasa por un `throw`, un hook y un cartel que ya no sabe si tiene adelante
+una clave o lo que contestó la NASA. El idioma se averigua sólo cuando hay algo
+que decir, así que la ruta que contesta bien no paga nada. Lo que se guarda en
+una caché compartida sale siempre en castellano y lo traduce la pantalla.
+
+**Un motor devuelve un `Aviso`, y lo ya guardado sigue siendo texto.** Los
+informes compartidos antes traen la oración armada: la pantalla lee las dos
+cosas (`avisoGuardado`). TypeScript no avisa cuando un `Aviso` termina pegado a
+un texto —`${aviso}`, `avisos.join(' ')` compilan— y en pantalla sale
+«[object Object]». Se buscó con los tipos del compilador en toda la app: no
+quedó ninguno, y las tres pruebas que hacían eso fallaron como correspondía.
+
+**Los nombres que pone la app nacen en el idioma de quien los crea** y desde ahí
+son un dato del proyecto: no se vuelven a traducir. Es lo mismo que ya valía
+para los objetos del plano, ahora también para represas, cuencas y mojones.
+
+**El catálogo se baja aparte** (`lib/textos/cliente.ts`). Pesa 1,16 MB (364 kB
+comprimido) y viajaba con toda pantalla traducida, también para quien lee en
+castellano. Se compararon las dos salidas que este plan había dejado escritas. Pasarlo como prop
+desde el servidor era la barata cuando pesaba 168 kB; con un mega largo lo
+habría metido adentro de cada HTML, sin caché. Quedó `import()` con `use`: el
+servidor espera el catálogo antes de mandar la página, el navegador muestra ese
+HTML mientras baja el archivo, y el service worker lo guarda para el campo.
+
+| pantalla | JavaScript de la primera carga, antes | después |
+|---|---|---|
+| `/login`, `/registro` | 533 kB | 170 kB |
+| `/cuenta` | 541 kB | 179 kB |
+| `/bitacora` | 578 kB | 216 kB |
+| `/mapa` | 1,76 MB | 1,40 MB |
+| `/informe/<token>` | 1,56 MB | 1,19 MB |
+
+Probado en el navegador con el build de producción y la bandera prendida: en
+castellano el archivo no se pide; en portugués se pide una vez y la pantalla no
+pasa por el castellano; si no llega, abre en castellano; y al cambiar de idioma
+con el mapa abierto el panel que estaba abierto sigue abierto. Esa mirada
+encontró dos cosas que ninguna prueba veía: `use` no se puede saltear aunque el
+catálogo ya esté en memoria (error 467 de React, sólo en el navegador), y el
+`lang` del documento quedaba en el idioma anterior al cambiar sin recargar
+(`components/EtiquetaIdioma.tsx`).
+
+**Una revisión de las palabras, no de las oraciones.** Ninguna prueba mira si la
+palabra elegida es la que se usa en Brasil. Se leyeron enteros el glosario, las
+700 entradas que ve primero una cuenta nueva y los 930 rótulos cortos donde hubo
+que elegir; el resto, con listas de palabras y por muestras. Se corrigieron 192
+entradas, casi la mitad por palabras que existen en los dos idiomas y allá dicen
+otra cosa: la planta que «trepa» (una grosería), el «vaso» de la represa (una
+maceta), el «sítio» (una chacra), el molino que era «moinho». Lo que es de obra
+se confirmó en los manuales de la ANA y de Embrapa («espaldares», «canal
+escoadouro vegetado», «reservatório»). Las que no van quedaron en el glosario y
+en una prueba (`palabrasPt.test.ts`). Sigue faltando que lo lea alguien del
+oficio.
+
+Corregir en bloque también se equivoca: «molino» es «cata-vento» entre las
+infraestructuras del predio y «moinho de grãos» entre las industrias del
+entorno. Antes de cambiar una palabra en todas partes hay que mirar quién usa
+cada clave.
+
+Leer así también encontró un error que venía del castellano: el alero decía
+«ojos de buey» donde el catálogo de ONU-Hábitat dice «egg-crate devices», que
+son parasoles en cuadrícula. Quedó corregido en los dos idiomas.
+
+**El punto ciego que le queda al guardia.** `t(x.nombre)`, cuando `x` sale de una
+tabla de `lib/` que nadie declaró en `BLOQUES_INDIRECTOS`, pasa todas las pruebas
+y se lee en castellano. Se encontraron buscando al revés —los textos de `lib/`
+que no están en el catálogo, uno por uno— y recorriendo la app en portugués con
+los cinco niveles cargados. Toda tabla nueva que se muestre va declarada el mismo
+día.
+
+**Sigue en castellano a propósito:** las fichas del territorio (fase 4, con la
+marca «ES»), las citas, las preguntas de los censos, los correos y los nombres de
+especies cuando son el binomio.
+
+**Nadie que hable portugués lo leyó todavía.** Lo tradujo Claude, con un
+glosario fijo: `_research/GLOSARIO_PT_ACEQUIA.md`. Es lo primero que tendría que
+mirar una persona del oficio, porque cada término se usó siempre igual y
+corregirlo una vez lo corrige en todas las pantallas.
+
 ---
 
 ## 5. El diseño: el patrón que el repo ya probó
@@ -1323,9 +1415,10 @@ pasan a dinámicas el mismo día. Ver la §4.12 y la §4.13.)
 **Estar escrito no es estar prendido.** `LOCALES_CON_INTERFAZ` pasa a
 `['es', 'pt']` y dice que el portugués está *escrito*; `ENABLE_LOCALES` dice
 que se *sirve*, y en producción no está puesta. Hacen falta las dos, y por eso
-son dos: el día que se prenda no hay que deployar nada, y mientras tanto el
-portugués a medio escribir no sale por accidente. Hoy prenderlo daría una
-cuenta en portugués y un mapa en castellano.
+son dos: mientras tanto el portugués a medio escribir no sale por accidente.
+Hoy prenderlo daría una cuenta en portugués y un mapa en castellano. (Acá
+decía que el día que se prenda no hay que deployar nada, y era falso: ver la
+§4.16.)
 
 #### 2b · El marco de `/mapa`, en portugués · **hecho** (`19145b7`)
 
@@ -3027,98 +3120,13 @@ archivo entero). El catálogo portugués pasó a **3.384 entradas, 548 kB**
 (560.675 bytes) y el chunk de cliente que lo lleva a **505 kB** (516.700
 bytes): +11 kB.
 
-#### Lo que falta de la fase 2
+#### Lo que faltaba de la fase 2 · **hecho en portugués (28/12/2026)**
 
-**8.963 palabras en 99 archivos.** Es el trabajo que hace que prender la
-bandera tenga sentido, y el que necesita la decisión de traductor técnico
-contra máquina con revisión. El número lo imprime `medir-cascara.py`, que
-resta la lista `TRADUCIDOS` del guardia archivo por archivo; en el §4.10 está
-por qué no es comparable con el de las rebanadas anteriores a la 2d-31.
+Ver la §4.16: las rutas de `app/api/`, los paneles que quedaban, los títulos de
+pestaña, las pantallas de error y el catálogo, que dejó de viajar con todas las
+pantallas. Para inglés y francés falta entera.
 
-**`app/api/` (1.205 palabras) no es cáscara y necesita una decisión antes de
-tocarse.** Son los mensajes de error que las rutas devuelven en el JSON y que
-los paneles muestran tal cual (`j.error ?? t('…')`). Una ruta de servidor no
-sabe en qué idioma lee quien pregunta, así que hay dos caminos y no son
-equivalentes: que la ruta lea el idioma de la request —y entonces el
-catálogo viaja también al servidor—, o que devuelva un **código** y el panel
-elija la oración —y entonces cada mensaje nuevo pide tocar dos archivos—. La
-segunda es la que respeta la regla de la casa (toda oración de pantalla
-escrita entera en algún lado) y la que no manda bytes de más al servidor. No
-entra en una rebanada de traducción.
-
-Los renglones de arriba, ya con el medidor que ve: `app/api/` 1.205,
-`app/arrepentimiento` 295, `MasterPlanPanel.tsx` 207,
-`ElectrificadorBloque.tsx` 201, `EntornoPanel.tsx` 192, `ProyectosPanel.tsx` y
-`SombrasPanel.tsx` 180 cada uno, `AptitudPanel.tsx` 177 y
-`TopografiaPanel.tsx` 175.
-
-**Hechas la guía (2d-35) y las tres legales (2d-36), la próxima es
-`EntregasDePapel.tsx`** 515, con `ModeloDeclaradoAnexo.tsx` 355: las dos hojas
-que todavía saldrían en castellano adentro de un informe en portugués. Arriba
-de ellas no queda nada más que `app/api/` 1.208, que espera la decisión del
-idioma del servidor.
-
-La guía salió del renglón del medidor y resultó cinco veces más grande que lo
-que el medidor veía: 923 palabras de cáscara y 4.678 en `lib/guia.ts`, que el
-medidor no lee. Ver la §4.12.
-
-**Y dos que cambiaron de lado con la 2d-34.** `EntregasDePapel.tsx` (515) y
-`ModeloDeclaradoAnexo.tsx` (355) los renderiza **sólo `InformeView`**, así
-que no son cáscara de `/mapa`. Hasta la 2d-33 esperaban al informe, porque
-traducirlas antes habría puesto tres secciones en portugués adentro de un
-informe en castellano —lo que la 2d-19 dejó declarado como lo que no se
-hace—. Ahora el informe habla portugués y la asimetría es la de enfrente:
-son las únicas tres hojas que saldrían en castellano adentro de un informe
-traducido, así que pasan a ser lo que sigue. (**`app/terminos`,
-`app/privacidad` y `app/arrepentimiento` estuvieron en esta lista como «no las
-traduzco yo»** hasta el 12/12/2026, esperando la revisión de abogado. Jonatan
-mandó traducirlas y eligió que rija el castellano, que es la parte que un
-catálogo no podía decidir: ver la §4.13.) Y las libs que
-escriben texto de pantalla y no entran en la cuenta de la cáscara:
-`lib/planilla.ts` 2.025 —`lib/saludCalculo.ts` entró en la 2d-24 con sus
-2.342—. Es prosa de motor y ya tiene patrón: el `Aviso` de `lib/aviso.ts`.
-`InformeView.tsx` salió de esta lista en la 2d-34.
-
-**Y una deuda que dejó de ser teórica, y en la 2d-4 dejó de ser chica.** El
-catálogo portugués pasó los 100 kB en la 2d-2, los 125 en la 2d-3, los
-**168 kB** en la 2d-4 (**+42 kB en una sola rebanada**, el salto más grande
-de la serie), los 199 en la 2d-6, los 229 en la 2d-8, los 243 en la 2d-9, los 270 en la
-2d-11, los 293 en la 2d-12, los 301 en la 2d-13, los 311 en la 2d-14, los
-322 en la 2d-15, los 344 en la 2d-17, los 355 en la 2d-18, los 365 en la
-2d-19, los 375 en la 2d-20, los 403 en la 2d-21, los 416 en la 2d-23, los
-467 en la 2d-24, los 475 en la 2d-25, los 497 en la 2d-26, los 512 en la
-2d-27, los 537 en la 2d-28 y los **548 kB** en la 2d-29 (560.675 bytes),
-y `lib/textos/index.ts` lo importa de forma **estática**: viaja en el bundle
-de toda pantalla traducida, esté la bandera prendida o no. El chunk de
-cliente que lo lleva pasó de **94 kB** en la 2d-2 a **112** en la 2d-3,
-**152** en la 2d-4, **181** en la 2d-6, **210** en la 2d-8, **222** en la
-2d-9, **247** en la 2d-11, **269** en la 2d-12, **276** en la 2d-13,
-**285** en la 2d-14, **296** en la 2d-15, **309** en la 2d-17, **327** en la
-2d-18, **335** en la 2d-19, **343** en la 2d-20, **371** en la 2d-21,
-**383** en la 2d-23, **434** en la 2d-24, **441** en la 2d-25, **461** en la
-2d-26, **474** en la 2d-27, **495** en la 2d-28 y **505 kB** en la 2d-29
-(516.700 bytes, `chunks/3252-*.js`), y lo baja todo el que abre
-`/mapa`,
-**también quien lee en castellano**. Partirlo por idioma con `import()` era
-«para cuando pase los 100 kB» y ya pasó veintidós veces.
-
-Lo que sí apareció en la 2d-4 es una forma más barata que «hacer `textos()`
-asincrónica», que era lo que frenaba la decisión: que un componente de
-servidor le pase al proveedor **el único catálogo que hace falta** como prop.
-Los bytes viajan en la carga RSC para quien lee en portugués y son cero para
-todos los demás, sin frontera de suspensión y sin desajuste de hidratación.
-
-**Lo que no se traducía, y dejó de ser así el 12/12/2026:** `/terminos`,
-`/privacidad` y `/arrepentimiento` son el contrato bajo la ley argentina (Ley
-24.240, Res. 424/2020), y una traducción de cortesía de un texto que obliga
-crea una segunda versión que nadie redactó y que podría decir otra cosa. Eso
-no se resolvió traduciéndolas: se resolvió **diciendo cuál rige**, que es una
-decisión de Jonatan y no de un catálogo. Ver la §4.13. Y los `metadata.title`
-de cada página —el texto de la pestaña del navegador— siguen en castellano
-salvo en las cuatro que ya tienen `generateMetadata` —`/guia` y las tres
-legales—: traducir el resto es otra rebanada.
-
-### Fase 3 — el informe, los motores y la guía
+### Fase 3 — el informe, los motores y la guía · **hecha en portugués (28/12/2026)**
 
 **~51.000 palabras × 3 = ~153.000 palabras.** Es el entregable: `InformeView`,
 las tres entregas de papel (planilla, materiales, etapas), los avisos de
@@ -3159,11 +3167,13 @@ el portugués.
 
 ## 7. Lo que decide Jonatan
 
-1. **Qué idioma primero.** Mi recomendación es portugués, por §6. Si la
-   prospección de pilotos dice inglés, manda la prospección.
-2. **Traductor técnico o máquina con revisión.** Para la fase 2 —interfaz—
-   máquina con revisión alcanza. Para las fases 3 y 4 no: son textos con citas,
-   agronomía y números, y el error no se ve.
+1. **Qué idioma primero.** Decidido: portugués, y está escrito (§4.16). Falta
+   prenderlo: `ENABLE_LOCALES=pt` en el proyecto `terreno` de Vercel y volver a
+   deployar.
+2. **Quién revisa el portugués.** Las fases 2 y 3 salieron de máquina y **la
+   revisión no se hizo**. Para la interfaz alcanza con un lector nativo; el
+   informe y los motores piden alguien del oficio: son textos con citas,
+   agronomía y números, y el error no se ve. Se empieza por el glosario.
 3. **Si las fichas se traducen o se declaran.** Mi recomendación: cerrar la fase
    2 declarando, y traducir fichas sólo cuando haya quien las revise en ese
    idioma. Pasar 1,3 millones de caracteres de contenido con fuentes por una

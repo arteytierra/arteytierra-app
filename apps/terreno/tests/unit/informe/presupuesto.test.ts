@@ -7,17 +7,21 @@
  */
 import { createElement, type ComponentProps } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, it, expect, vi } from 'vitest';
+import { beforeAll, describe, it, expect, vi } from 'vitest';
 import { EconomiaPanel } from '@/components/EconomiaPanel';
 import { InformeView } from '@/components/InformeView';
 import {
   calcularEconomia, rubrosDesdeProyecto, type EconomiaResumen, type EntradaEconomia,
 } from '@/lib/economia';
+import { cargarCatalogo } from '@/lib/textos/cliente';
 import type { InformeData } from '@/lib/informe';
 import type { MetricasPoligono } from '@/lib/geometria';
 import type { RiegoResumen } from '@/lib/riego';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({}), usePathname: () => '/', useSearchParams: () => new URLSearchParams() }));
+
+// El render a texto no sabe esperar: el catálogo tiene que estar en memoria.
+beforeAll(() => cargarCatalogo('pt'));
 
 const texto = (html: string) => html
   .replace(/<[^>]+>/g, '|').replace(/&gt;/g, '>').replace(/\u00a0/g, ' ').replace(/\|+/g, '|');

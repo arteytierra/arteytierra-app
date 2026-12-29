@@ -18,7 +18,7 @@ import {
   DERIVA_POR_REDONDEO_TIERRA_PCT, DERIVA_POR_REDONDEO_ESTRUCTURA_PCT,
 } from '../../../lib/planilla';
 import { textoDeAviso, textoDeParrafo, type Aviso } from '../../../lib/aviso';
-import { textos } from '../../../lib/textos';
+import { textos } from '../../../lib/textos/servidor';
 import { DERIVA_MIN_DRENAJE_PCT } from '../../../lib/keylineGeometria';
 import { incertidumbreDeCota } from '../../../lib/modeloDeclarado';
 import { perfilDeEje } from '../../../lib/cutfill';

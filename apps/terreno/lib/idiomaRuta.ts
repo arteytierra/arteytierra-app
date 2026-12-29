@@ -47,7 +47,7 @@ export async function vozDeLaRuta(): Promise<VozDeLaRuta> {
     return { locale: DEFAULT_LOCALE, t: interpolar, aviso: a => oracion(a) };
   }
   const [{ idiomaDeRenderizado }, { oracionEn, textos }] = await Promise.all([
-    import('@/lib/i18n'), import('@/lib/textos'),
+    import('@/lib/i18n'), import('@/lib/textos/servidor'),
   ]);
   const locale = await idiomaDeRenderizado();
   const t = textos(locale);

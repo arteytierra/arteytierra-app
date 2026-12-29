@@ -7,7 +7,7 @@ import { ProveedorIdioma } from '@/lib/contextoIdioma';
 import { rico, type TraductorRico } from '@/lib/enfasis';
 import { idiomaDeRenderizado } from '@/lib/i18n';
 import { SUPERFICIE_MAX_HA } from '@/lib/prediagnostico';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 
 /**
  * La puerta: el prediagnóstico hídrico, sin cuenta.

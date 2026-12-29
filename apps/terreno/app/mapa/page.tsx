@@ -4,7 +4,7 @@ import { MapaTerrenoApp } from '@/components/MapaTerrenoApp';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
 import { leerEstadoPagos } from '@/lib/estadoPagos';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 
 export async function generateMetadata() {
   const t = textos(await idiomaDeRenderizado());

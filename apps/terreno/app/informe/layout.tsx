@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { idiomaDeRenderizado } from '@/lib/i18n';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = textos(await idiomaDeRenderizado());

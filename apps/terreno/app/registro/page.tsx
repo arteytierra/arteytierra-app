@@ -4,7 +4,7 @@ import { RegistroForm } from '@/components/RegistroForm';
 import { rutaInterna } from '@/lib/rutaInterna';
 import { leerEstadoPagos } from '@/lib/estadoPagos';
 import { idiomaDeRenderizado } from '@/lib/i18n';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 
 export async function generateMetadata() {

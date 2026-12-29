@@ -9,7 +9,7 @@ import {
   indicadorRegeneracion, medicionesDeSuelo, NOTA_DE_SUELO, PUNTOS_AL_PASO,
 } from '@/lib/regeneracion';
 import { PLANTILLAS_SATELITE } from '@/lib/satelite';
-import { oracionEn, textos } from '@/lib/textos';
+import { oracionEn, textos } from '@/lib/textos/servidor';
 import { correrMes, leerVegetacion, type MesVegetacion } from '@/lib/vegetacion';
 
 /** La bitácora y sus tres motores, leídos en portugués. */

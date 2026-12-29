@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { avisoDeFalla, FALLAS_DE_RED, Falla } from '../../../lib/falla';
-import { textos, traducirAviso } from '../../../lib/textos';
+import { textos, traducirAviso } from '../../../lib/textos/servidor';
 
 /**
  * Lo que se le muestra a alguien cuando algo falla.

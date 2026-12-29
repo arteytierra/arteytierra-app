@@ -9,7 +9,7 @@ import {
   type ElementoMasterPlan, type ItemPrograma,
 } from '../../../lib/masterplan';
 import type { CeldaShader, DatosShader } from '../../../lib/shaders';
-import { textos, traducirAviso } from '../../../lib/textos';
+import { textos, traducirAviso } from '../../../lib/textos/servidor';
 import { pt as CATALOGO } from '../../../lib/textos/pt';
 
 /**

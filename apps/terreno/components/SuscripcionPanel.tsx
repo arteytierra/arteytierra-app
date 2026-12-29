@@ -13,7 +13,8 @@ import { darDeBajaSuscripcion } from '@/lib/suscribir';
 import type { SuscripcionActual } from '@/lib/auth/plan';
 import { estadoEfectivo, rotuloEstado, type EstadoEfectivo } from '@/lib/suscripcionEstado';
 import { avisoDeFalla } from '@/lib/falla';
-import { textos, traducirAviso } from '@/lib/textos';
+import { traducirAviso } from '@/lib/textos';
+import { useTextosDe } from '@/lib/textos/cliente';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 
 /**
@@ -36,7 +37,7 @@ const PROVEEDOR: Record<string, string> = {
 };
 
 export default function SuscripcionPanel({ suscripcion, locale = DEFAULT_LOCALE }: { suscripcion: SuscripcionActual; locale?: Locale }) {
-  const t = textos(locale);
+  const t = useTextosDe(locale);
   const fecha = (iso: string | null) => escribirFecha(iso, locale);
   // El estado que se muestra es el efectivo, no el crudo de la fila: una
   // suscripción `activa` con la vigencia pasada ya no da acceso, y decía "Activa".

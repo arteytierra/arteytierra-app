@@ -1,4 +1,5 @@
 import { DEFAULT_LOCALE, LOCALE_NATIVE_TAGS, etiquetaIntl, type Locale } from '@arteytierra/i18n/config';
+import { EtiquetaIdioma } from './EtiquetaIdioma';
 
 /**
  * El `lang` del documento, resuelto antes de pintar.
@@ -29,7 +30,8 @@ import { DEFAULT_LOCALE, LOCALE_NATIVE_TAGS, etiquetaIntl, type Locale } from '@
  * documento quedaría con texto portugués y `lang="es-AR"`, que es
  * exactamente la mentira que esta fase existe para no decir. Con la cookie
  * escrita acá, la navegación siguiente —incluida una página estática— ya
- * coincide.
+ * coincide. Y si el idioma cambia con la página ya abierta, el script no
+ * vuelve a correr: de eso se ocupa `EtiquetaIdioma`.
  *
  * La cookie no es `httpOnly` porque la tiene que leer este script, y no hay
  * nada sensible en saber en qué idioma lee alguien. Es la misma decisión que
@@ -74,9 +76,13 @@ export function ScriptIdioma({ locale }: { locale?: Locale } = {}) {
   // navegador de quien tiene castellano en el perfil pondría `lang="pt-BR"`
   // arriba de texto castellano. Estampar hace que la cookie converja a lo que
   // el servidor decidió.
+  if (locale === undefined) {
+    return <script dangerouslySetInnerHTML={{ __html: DESDE_COOKIE }} />;
+  }
   return (
-    <script dangerouslySetInnerHTML={{
-      __html: locale === undefined ? DESDE_COOKIE : resuelto(locale),
-    }} />
+    <>
+      <script dangerouslySetInnerHTML={{ __html: resuelto(locale) }} />
+      <EtiquetaIdioma locale={locale} />
+    </>
   );
 }

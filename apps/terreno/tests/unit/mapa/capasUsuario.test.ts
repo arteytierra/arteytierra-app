@@ -10,7 +10,7 @@ import {
   nombreDeCapa,
   tieneEscalaCompleta,
 } from '../../../lib/capasUsuario';
-import { textos } from '../../../lib/textos';
+import { textos } from '../../../lib/textos/servidor';
 
 /**
  * Las carpetas de la Escala de permanencia se identifican por id.

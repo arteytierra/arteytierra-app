@@ -1,5 +1,5 @@
 import { PROVEEDOR } from '@/lib/titular';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 
 /**

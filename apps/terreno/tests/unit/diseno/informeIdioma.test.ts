@@ -7,7 +7,7 @@ import {
 import { CLASES_ARIDEZ, CLASE_ARIDEZ_EN_ORACION } from '../../../lib/clima';
 import { INTENSIDAD_SOLA, ROTULO_INTENSIDAD } from '../../../lib/sueloPorQue';
 import type { SueloExpansivo } from '../../../lib/sueloExpansivo';
-import { textos, traducirAviso } from '../../../lib/textos';
+import { textos, traducirAviso } from '../../../lib/textos/servidor';
 import { pt as CATALOGO } from '../../../lib/textos/pt';
 
 /**

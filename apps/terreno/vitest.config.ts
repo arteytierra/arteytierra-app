@@ -41,6 +41,9 @@ export default defineConfig({
       '@arteytierra/config': path.resolve(here, '../../packages/config/src'),
       '@arteytierra/i18n': path.resolve(here, '../../packages/i18n/src'),
       '@arteytierra/types': path.resolve(here, '../../packages/types/src'),
+      // El mismo módulo vacío con que Next resuelve `server-only` del lado del
+      // servidor. Sin esto no se puede probar nada que lo importe.
+      'server-only': path.resolve(here, 'node_modules/next/dist/compiled/server-only/empty.js'),
     },
   },
 });

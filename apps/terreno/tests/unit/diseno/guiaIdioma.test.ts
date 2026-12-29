@@ -37,7 +37,7 @@ import {
   DEM_PARA_IMPORTAR, CAPTURAS, DATOS_GUIA,
 } from '@/lib/guia';
 import { pt } from '@/lib/textos/pt';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 
 const t = textos('pt');
 

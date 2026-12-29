@@ -8,7 +8,7 @@ import {
   EXCEDENTE_NO_ES_RECARGA, MESES_CORTOS, DEKADAS_ANIO,
   type AnioMensual, type Aviso, type SerieDekadal,
 } from '../../../lib/balanceHidrico';
-import { textos, traducirAviso } from '../../../lib/textos';
+import { textos, traducirAviso } from '../../../lib/textos/servidor';
 
 /**
  * Que el balance hídrico se lea entero en un idioma, y que el motor siga

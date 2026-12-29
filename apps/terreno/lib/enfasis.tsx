@@ -71,8 +71,8 @@ export type TraductorRico = (
  * contexto que él mismo provee: arriba de él no hay ninguno, así que el hook
  * le devolvería castellano siempre, en silencio y sin que nada se ponga rojo.
  * `MapaTerrenoApp` está en ese caso: tiene el `locale` como prop —es de ahí de
- * donde sale el de todos los demás—, arma su `t` con `textos(locale)` y llama
- * a esta función. Los paneles que cuelgan abajo usan el hook.
+ * donde sale el de todos los demás—, arma su `t` con `useTextosDe` y llama a
+ * esta función. Los paneles que cuelgan abajo usan el hook.
  *
  * Y lo necesita también quien no tiene contexto porque no tiene navegador: una
  * página de servidor resuelve el idioma, arma su `t` y llama a esto.

@@ -3,7 +3,7 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { LoginForm } from '@/components/LoginForm';
 import { rutaInterna } from '@/lib/rutaInterna';
 import { idiomaDeRenderizado } from '@/lib/i18n';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 
 export async function generateMetadata() {

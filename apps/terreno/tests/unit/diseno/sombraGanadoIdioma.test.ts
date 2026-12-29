@@ -8,7 +8,7 @@ import {
   sombraDelRodeo, sombraEnElPiso, thiDelMes, ubicacionDeLaSombra,
   umbralDelRodeo,
 } from '../../../lib/sombraGanado';
-import { textos } from '../../../lib/textos';
+import { textos } from '../../../lib/textos/servidor';
 import { traducirAviso } from '../../../lib/textos';
 
 /**

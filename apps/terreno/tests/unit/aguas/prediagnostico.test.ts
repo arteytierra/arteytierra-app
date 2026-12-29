@@ -22,7 +22,7 @@ import {
 import { coefEscorrentiaAnual } from '@/lib/cuenca';
 import { AWC_POR_DEFECTO_MM } from '@/lib/balanceHidrico';
 import { MESES, type MesDato } from '@/lib/clima';
-import { oracionEn, textos } from '@/lib/textos';
+import { oracionEn, textos } from '@/lib/textos/servidor';
 
 /** Lo que se lee en pantalla, con el espacio duro de las unidades como uno común. */
 const leido = (a: Aviso) => oracion(a).replace(/\u00a0/g, ' ');

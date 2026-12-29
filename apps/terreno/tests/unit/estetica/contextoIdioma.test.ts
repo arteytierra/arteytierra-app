@@ -1,9 +1,10 @@
 import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import type { Locale } from '@arteytierra/i18n';
 import { ProveedorIdioma, useLocale, useTextos, useTextosRicos, rico } from '../../../lib/contextoIdioma';
-import { textos } from '../../../lib/textos';
+import { cargarCatalogo } from '../../../lib/textos/cliente';
+import { textos } from '../../../lib/textos/servidor';
 
 /**
  * Que el idioma llegue de verdad al fondo del árbol.
@@ -70,6 +71,10 @@ function renderizar(nodo: ReactNode): string {
 function conIdioma(locale: Locale, hijo: ReactNode): string {
   return renderizar(createElement(ProveedorIdioma, { locale, children: hijo }));
 }
+
+// `renderToStaticMarkup` no sabe esperar, así que el catálogo tiene que estar en
+// memoria antes. Lo que pasa cuando no está lo mira `catalogoAparte.test.ts`.
+beforeAll(() => cargarCatalogo('pt'));
 
 describe('el idioma en el árbol cliente', () => {
   it('EL PROVEEDOR LLEGA AL FONDO DEL ÁRBOL', () => {

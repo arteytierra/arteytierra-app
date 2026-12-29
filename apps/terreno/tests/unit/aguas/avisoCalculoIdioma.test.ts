@@ -22,7 +22,7 @@ import {
   trazarCamellon, type EntradaCamellon,
 } from '@/lib/camellon';
 import { textoDeAviso, UNION_DE_LISTA, type Aviso } from '@/lib/aviso';
-import { textos, traducirAviso, traducirParrafo } from '@/lib/textos';
+import { textos, traducirAviso, traducirParrafo } from '@/lib/textos/servidor';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
 import type { SueloExpansivo } from '@/lib/sueloExpansivo';
 import type { FlujoLaminar } from '@/lib/biomaTipos';
@@ -555,7 +555,7 @@ describe('los cuatro motores del bloque de confianza hablan portugués', () => {
     // castellano fija carácter por carácter.
     const vaso = confianzaRepresa({ ...REPRESA, grupo: 'A' })
       .avisos.find(a => a.id === 'vaso_permeable')!;
-    expect(enPt(vaso.titulo)).toBe('Solo grupo A (arenoso): o vaso perde água');
+    expect(enPt(vaso.titulo)).toBe('Solo grupo A (arenoso): o reservatório perde água');
     expect(traducirParrafo(pt, vaso.detalle)).toContain('Com 3 mm/dia');
 
     // cauce empastado: la tormenta de diseño.

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { interpolar, marcasDe, partirEnfasis, traducir } from '@arteytierra/i18n/catalogo';
 import { idKeyline, nombreDeCapa, PLANTILLA_KEYLINE } from '../../../lib/capasUsuario';
-import { textos } from '../../../lib/textos';
+import { textos } from '../../../lib/textos/servidor';
 import { pt } from '../../../lib/textos/pt';
 
 /**
@@ -281,6 +281,7 @@ const TRADUCIDOS = [
   'components/mapa/cad.tsx',
   // Y las pantallas que viven afuera del proveedor de idioma.
   'app/error.tsx',
+  'app/global-error.tsx',
   'app/not-found.tsx',
   'app/informe/[token]/error.tsx',
   'app/informe/[token]/page.tsx',
@@ -323,9 +324,8 @@ const TRADUCIDOS = [
   'app/api/wayback/route.ts',
 ];
 
-// No está `app/global-error.tsx`, que se dibuja cuando se cayó hasta el layout y
-// no puede consultar nada, ni `app/layout.tsx` y `app/manifest.ts`: el nombre de
-// la pestaña de inicio y el de la app instalada son la marca con su lema.
+// No están `app/layout.tsx` y `app/manifest.ts`: el nombre de la pestaña de
+// inicio y el de la app instalada son la marca con su lema.
 
 /**
  * Rutas cuya prosa no llega a ninguna pantalla: el `fuente` largo con el que la

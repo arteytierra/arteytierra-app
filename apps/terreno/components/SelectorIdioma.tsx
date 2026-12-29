@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { LOCALE_LABELS, type Locale } from '@arteytierra/i18n/config';
 import { avisoDeFalla } from '@/lib/falla';
-import { textos, traducirAviso } from '@/lib/textos';
+import { traducirAviso } from '@/lib/textos';
+import { useTextosDe } from '@/lib/textos/cliente';
 
 /**
  * Elegir el idioma de la interfaz.
@@ -27,7 +28,7 @@ export function SelectorIdioma({
   locale: Locale;
   disponibles: readonly Locale[];
 }) {
-  const t = textos(locale);
+  const t = useTextosDe(locale);
   const router = useRouter();
   const [elegido, setElegido] = useState<Locale>(locale);
   const [guardando, setGuardando] = useState(false);

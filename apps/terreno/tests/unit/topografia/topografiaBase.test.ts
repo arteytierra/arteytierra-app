@@ -32,7 +32,7 @@ import {
   type DatosTopografia,
 } from '@/lib/topografia';
 import { oracion } from '@/lib/aviso';
-import { textos, traducirAviso } from '@/lib/textos';
+import { textos, traducirAviso } from '@/lib/textos/servidor';
 import { shaderDesdeGrilla } from '@/lib/shaders';
 import { grillaMetrica, puntoMetrico } from './_grilla';
 

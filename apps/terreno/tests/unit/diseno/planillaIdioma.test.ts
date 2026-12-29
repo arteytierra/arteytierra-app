@@ -13,7 +13,7 @@ import {
   EXACTITUD_DEM, PLANTILLAS_MODELO, incertidumbreDeCota,
 } from '@/lib/modeloDeclarado';
 import type { FuenteRelieve } from '@/lib/grillaElevacion';
-import { textos, traducirAviso } from '@/lib/textos';
+import { textos, traducirAviso } from '@/lib/textos/servidor';
 
 /**
  * Que la planilla de replanteo se lea entera en un idioma.

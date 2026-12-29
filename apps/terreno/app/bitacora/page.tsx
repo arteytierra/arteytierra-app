@@ -6,7 +6,7 @@ import { leerProyectosDeBitacora } from '@/lib/bitacoraServidor';
 import { ProveedorIdioma } from '@/lib/contextoIdioma';
 import { rico, type TraductorRico } from '@/lib/enfasis';
 import { idiomaDeRenderizado } from '@/lib/i18n';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 import { BitacoraCampo } from '@/components/BitacoraCampo';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 

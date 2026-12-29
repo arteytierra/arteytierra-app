@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { getSupabaseBrowserClient } from '@/lib/db/browser';
-import { textos } from '@/lib/textos';
+import { useTextosDe } from '@/lib/textos/cliente';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 
 export function PasswordUpdateForm({ locale = DEFAULT_LOCALE }: { locale?: Locale } = {}) {
-  const t = textos(locale);
+  const t = useTextosDe(locale);
   const router = useRouter();
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');

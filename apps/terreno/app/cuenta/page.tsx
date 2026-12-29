@@ -10,7 +10,7 @@ import { estadoEfectivo, type EstadoEfectivo } from '@/lib/suscripcionEstado';
 import { SelectorIdioma } from '@/components/SelectorIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
 import { idiomasHabilitados } from '@/lib/idiomas';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import type { Traductor } from '@arteytierra/i18n/catalogo';
 

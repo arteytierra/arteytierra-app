@@ -12,7 +12,7 @@ import {
   FUENTE_NRCS_430, ESPACIADO_MAX_M, QUIEBRE_DESCENDENTE_GRADOS,
   ORIFICIO_CAV_MM, ventosasEnPerfil,
 } from '@/lib/ventosas';
-import { textos, traducirAviso } from '@/lib/textos';
+import { textos, traducirAviso } from '@/lib/textos/servidor';
 
 /**
  * Que la manguera móvil y las trampas de aire se lean enteras en un idioma.

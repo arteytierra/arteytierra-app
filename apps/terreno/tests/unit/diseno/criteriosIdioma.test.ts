@@ -10,7 +10,7 @@ import {
   type SueloEscurrimiento,
 } from '../../../lib/criterios';
 import { coronaMinima, taludesMinimos } from '../../../lib/represaDiseno';
-import { textos, traducirAviso } from '../../../lib/textos';
+import { textos, traducirAviso } from '../../../lib/textos/servidor';
 
 /**
  * Que los criterios de obra se lean enteros en un idioma, y que el motor siga

@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { nombreDeMojon } from '@/lib/exportar';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 import { construirVectores3D } from '@/lib/vectores3d';
 import { crearRepresaGuardada, type FichaRepresa, type RepresaGuardada } from '@/lib/represasGuardadas';
 import type { RepresaInputs } from '@/lib/represa';

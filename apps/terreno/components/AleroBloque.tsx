@@ -228,7 +228,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
         </p>
         {pared.mas_profundo_que_alto && (
           <p className="text-[10px] text-clay-700 leading-relaxed">
-            {t('El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías u ojos de buey, que mantienen el mismo ángulo de corte repartido en piezas chicas.')}
+            {t('El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías, que mantienen el mismo ángulo de corte repartido en piezas chicas, o con parasoles en cuadrícula.')}
           </p>
         )}
       </div>

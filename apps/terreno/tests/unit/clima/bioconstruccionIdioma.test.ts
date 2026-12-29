@@ -9,7 +9,7 @@ import {
   comparacionAridez, evaluarBioconstruccion, hieloDeshielo,
   indiceLluviaBatiente, zonaIECC,
 } from '../../../lib/bioconstruccion';
-import { textos, traducirAviso } from '../../../lib/textos';
+import { textos, traducirAviso } from '../../../lib/textos/servidor';
 
 /**
  * Que la bioconstrucción se lea entera en un idioma, y que el motor siga en

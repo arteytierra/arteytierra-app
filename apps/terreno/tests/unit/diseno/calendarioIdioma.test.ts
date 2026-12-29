@@ -10,7 +10,7 @@ import {
 } from '../../../lib/especies';
 import { AVISOS_FOTOPERIODO, calcularFotoperiodo } from '../../../lib/fotoperiodo';
 import { LABEL_BANDA_FRIO, LECTURA_FRIO } from '../../../lib/horasFrio';
-import { textos, traducirAviso, traducirParrafo } from '../../../lib/textos';
+import { textos, traducirAviso, traducirParrafo } from '../../../lib/textos/servidor';
 import type { SinCultivos } from '../../../lib/biomaTipos';
 
 /**

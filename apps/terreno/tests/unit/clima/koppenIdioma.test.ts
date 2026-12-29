@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CODIGOS_KOPPEN, textoKoppen, rotuloKoppen } from '../../../lib/koppenTexto';
 import { MESES, clasificarAridez } from '../../../lib/clima';
-import { textos } from '../../../lib/textos';
+import { textos } from '../../../lib/textos/servidor';
 
 /**
  * Que la clase climática se lea entera en un idioma, y que la tabla siga

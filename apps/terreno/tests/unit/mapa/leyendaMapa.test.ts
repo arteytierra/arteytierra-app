@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { construirLeyenda, type DatosLeyenda } from '@/lib/leyendaMapa';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 import { EQUINOCCIOS } from '@/lib/estaciones';
 
 /**

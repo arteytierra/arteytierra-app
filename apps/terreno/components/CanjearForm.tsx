@@ -3,12 +3,12 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Ticket, Loader2, CheckCircle2 } from 'lucide-react';
-import { textos } from '@/lib/textos';
+import { useTextosDe } from '@/lib/textos/cliente';
 import { DEFAULT_LOCALE, etiquetaIntl, type Locale } from '@arteytierra/i18n/config';
 import { useEffect } from 'react';
 
 export function CanjearForm({ codigoInicial, locale = DEFAULT_LOCALE }: { codigoInicial: string; locale?: Locale }) {
-  const t = textos(locale);
+  const t = useTextosDe(locale);
   const router = useRouter();
   // Un componente de cliente no puede emitir el script antes de pintar, y
   // esta pantalla es la única del lote cuya página no renderiza texto

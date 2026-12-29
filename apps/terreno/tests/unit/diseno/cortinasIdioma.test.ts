@@ -3,7 +3,7 @@ import { MESES } from '../../../lib/clima';
 import {
   ESTRATOS_CORTINA, FACTOR_PROTECCION, LARGO_MINIMO_H,
 } from '../../../lib/cortinas';
-import { textos } from '../../../lib/textos';
+import { textos } from '../../../lib/textos/servidor';
 import { RUMBOS, azimutDeRumbo } from '../../../lib/viento';
 
 /**

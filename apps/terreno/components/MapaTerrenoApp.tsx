@@ -49,7 +49,8 @@ import { calcularViewshed, type ResultadoViewshed } from '@/lib/viewshed';
 import { calcularMetricas } from '@/lib/geometria';
 import { ProveedorIdioma, rico, useTextos } from '@/lib/contextoIdioma';
 import type { Valores } from '@arteytierra/i18n/catalogo';
-import { textos, traducirAviso } from '@/lib/textos';
+import { traducirAviso } from '@/lib/textos';
+import { useTextosDe } from '@/lib/textos/cliente';
 import * as turf from '@turf/turf';
 import { getSupabaseBrowserClient } from '@/lib/db/browser';
 import { guardarInformeBorrador } from '@/lib/informe';
@@ -239,7 +240,7 @@ interface Props {
  * Se traduce la interfaz: rótulos, menús, avisos, la barra de estado, el
  * candado de las features pagas. El idioma entra por el prop `locale` y baja
  * por contexto (`lib/contextoIdioma.tsx`); este componente arma su `t` con
- * `textos(locale)` porque es el que monta el proveedor y no puede leer su
+ * `useTextosDe` porque es el que monta el proveedor y no puede leer su
  * propio contexto.
  *
  * **Los objetos que la app pone en el plano nacen en el idioma de quien los
@@ -296,7 +297,7 @@ export function MapaTerrenoApp({
   // Este componente ES el que monta el proveedor, asi que no puede leer su
   // propio contexto: arriba de el no hay ninguno. Tiene el locale como prop,
   // que es de donde sale el de todos los demas, y lo usa directo.
-  const t = useMemo(() => textos(locale), [locale]);
+  const t = useTextosDe(locale);
   // Las oraciones que resaltan algo adentro van por `rico`, la funcion, y
   // no por el hook `useTextosRicos`: el hook lee el contexto, y arriba de
   // este componente -que es el que lo monta- no hay ninguno, asi que

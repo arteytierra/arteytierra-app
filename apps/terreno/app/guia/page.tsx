@@ -14,7 +14,7 @@ import {
   CAPTURAS, DATOS_GUIA,
 } from '@/lib/guia';
 import { idiomaDeRenderizado } from '@/lib/i18n';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 import { rico, type TraductorRico } from '@/lib/enfasis';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import type { Metadata } from 'next';

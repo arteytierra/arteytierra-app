@@ -26,25 +26,22 @@
  * olvidarse el proveedor tiene que costar una pantalla en castellano, no una
  * pantalla en blanco.
  *
- * ## Lo que cuesta, dicho antes de que se note
+ * ## Lo que cuesta
  *
- * El catálogo lo importa código cliente, así que viaja al navegador en el
- * bundle. Hoy son 164 entradas y no se mide; cuando esté traducido todo el
- * mapa van a ser miles, y en ese momento un visitante en castellano va a estar
- * descargando el portugués que no va a leer nunca. La salida es partir
- * `CATALOGOS` por locale con `import()` y no la tomamos hoy, porque un
- * `import()` asincrónico en el camino del primer render pide una frontera de
- * suspensión y trae desajustes de hidratación: cambiarlo cuando el costo se
- * pueda medir es más barato que convivir con eso desde ahora. El disparador
- * concreto: cuando `lib/textos/pt.ts` pase los 100 kB.
+ * En castellano, nada. En otro idioma, un archivo aparte que el navegador baja
+ * una vez: lo pide `useTextosDe` (`lib/textos/cliente.ts`), y mientras llega se
+ * ve el HTML que mandó el servidor, que ya viene traducido. Hasta el 28/12/2026
+ * el catálogo entero viajaba con toda pantalla traducida y lo bajaba también
+ * quien lee en castellano.
  */
 import { createContext, useContext, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
-import type { Traductor } from '@arteytierra/i18n/catalogo';
+import { traductor, type Traductor } from '@arteytierra/i18n/catalogo';
 import type { Aviso } from '@/lib/aviso';
 import { avisoDeFalla } from '@/lib/falla';
-import { oracionEn, textos } from '@/lib/textos';
+import { oracionEn } from '@/lib/textos';
+import { useTextosDe } from '@/lib/textos/cliente';
 import { rico, type TraductorRico } from '@/lib/enfasis';
 
 /**
@@ -55,7 +52,7 @@ import { rico, type TraductorRico } from '@/lib/enfasis';
 export { rico, type TraductorRico };
 
 /** El traductor de castellano: interpola las marcas y no toca ningún catálogo. */
-const CASTELLANO: Traductor = textos(DEFAULT_LOCALE);
+const CASTELLANO: Traductor = traductor(DEFAULT_LOCALE, {});
 
 const Ctx = createContext<Traductor>(CASTELLANO);
 
@@ -87,7 +84,7 @@ const CtxLocale = createContext<Locale>(DEFAULT_LOCALE);
  * servidor, que es el único lugar donde se puede consultar el perfil.
  */
 export function ProveedorIdioma({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const t = useMemo(() => textos(locale), [locale]);
+  const t = useTextosDe(locale);
   return (
     <CtxLocale.Provider value={locale}>
       <Ctx.Provider value={t}>{children}</Ctx.Provider>

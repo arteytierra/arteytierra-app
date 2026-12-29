@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { getSupabaseBrowserClient } from '@/lib/db/browser';
 import { rutaInterna } from '@/lib/rutaInterna';
-import { textos } from '@/lib/textos';
+import { useTextosDe } from '@/lib/textos/cliente';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 
 /** Destino post-registro: `?next=` si es una ruta interna segura, si no la bienvenida. */
@@ -15,7 +15,7 @@ function destinoNext(): string {
 }
 
 export function RegistroForm({ locale = DEFAULT_LOCALE }: { locale?: Locale } = {}) {
-  const t = textos(locale);
+  const t = useTextosDe(locale);
   const router = useRouter();
   const [nombre, setNombre] = useState('');
   const [email, setEmail] = useState('');
@@ -158,7 +158,7 @@ export function RegistroForm({ locale = DEFAULT_LOCALE }: { locale?: Locale } = 
             required
             value={email}
             onChange={e => setEmail(e.target.value)}
-            placeholder="tu@email.com"
+            placeholder={t('tu@email.com')}
             className="w-full px-3 py-2.5 rounded-lg border border-bone-200 bg-white text-ink-950 placeholder:text-ink-700/40 focus:outline-none focus:ring-2 focus:ring-moss-500/40 focus:border-moss-500 transition-colors text-sm"
           />
         </div>

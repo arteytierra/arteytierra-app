@@ -65,7 +65,9 @@
  *   localidades entre 0° y 10° S que este módulo reproduce. También la
  *   advertencia de que al este y al oeste los ángulos de corte son bajos y el
  *   alero único resultante puede no ser construible, y que la solución son
- *   celosías u ojos de buey manteniendo el mismo ángulo de corte.
+ *   celosías manteniendo el mismo ángulo de corte, o parasoles en cuadrícula:
+ *   «multiple louvers (while maintaining the same cut-off angle) or use of
+ *   egg-crate devices» (pág. 23 del PDF).
  *
  * · **Brager, G.S. & de Dear, R., «Climate, Comfort & Natural Ventilation: A new
  *   adaptive comfort standard for ASHRAE Standard 55», Proceedings: Moving
@@ -274,7 +276,7 @@ const AVISOS = {
   ningunMesPideSombra: 'Ningún mes supera el techo de confort: en este predio el alero no está para tapar calor sino para no tapar el sol de invierno, y el criterio de dimensionamiento es el opuesto.',
   losDoceMesesPidenSombra: 'Los doce meses piden sombra, así que no hay un sol de invierno que convenga dejar entrar y el alero puede ser todo lo profundo que haga falta.',
   noLoDecideElMediodia: 'El corte no lo decide el mediodía sino el sol de las {hora}, a {hsa}° del eje de la pared, que trae el {frente} % de la intensidad que tendría de frente. Un alero dimensionado con la altura del mediodía no cubre ese rato.',
-  masProfundoQueAlto: 'El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías u ojos de buey que mantienen el mismo ángulo de corte en varias piezas chicas, en vez de una sola pieza voladiza.',
+  masProfundoQueAlto: 'El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías, que mantienen el mismo ángulo de corte en varias piezas chicas en vez de una sola pieza voladiza, o con parasoles en cuadrícula.',
   simetriaDelSol: 'El sol repite el recorrido del medio de {mes} el {dia} de {mesGemelo}, así que el alero da la misma sombra los dos días. En {mes} la máxima media es de {tmaxMes} °C y en {gemelo} de {tmaxGemelo} °C: {dif} °C que el alero no puede distinguir.',
   dosLadosTropico: 'El sol del mediodía queda {dias} días del año del lado del {ladoPolo}, así que la pared que mira al {ladoPolo} también recibe sol alto y también necesita alero.',
   dosLadosTemplado: 'El sol del mediodía queda siempre del lado del {ladoEcuador}: la pared del {ladoPolo} nunca lo recibe al mediodía, pero sí de mañana y de tarde.',

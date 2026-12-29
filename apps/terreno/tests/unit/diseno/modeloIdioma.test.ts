@@ -11,7 +11,7 @@ import {
   type ModeloDeclarado,
 } from '@/lib/modeloDeclarado';
 import { MAGNITUD_EN_ORACION } from '@/components/ModeloDeclaradoAnexo';
-import { textos, traducirAviso } from '@/lib/textos';
+import { textos, traducirAviso } from '@/lib/textos/servidor';
 import type { Mojon } from '@/lib/types';
 
 /**

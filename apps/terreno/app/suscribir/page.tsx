@@ -12,7 +12,7 @@ import { SuscribirConfirm } from '@/components/SuscribirConfirm';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import { ProveedorIdioma } from '@/lib/contextoIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
-import { textos } from '@/lib/textos';
+import { textos } from '@/lib/textos/servidor';
 
 export async function generateMetadata() {
   const t = textos(await idiomaDeRenderizado());

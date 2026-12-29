@@ -15,7 +15,7 @@ import { calibrarExtremos } from '@/lib/climaCalibracionSerie';
 import type { Extremos } from '@/lib/climaExtremos';
 import { decirFuente } from '@/lib/fuenteDicha';
 import { fuenteSoilGrids, fuenteSsurgo } from '@/lib/suelos';
-import { textos, traducirAviso } from '@/lib/textos';
+import { textos, traducirAviso } from '@/lib/textos/servidor';
 
 const pt = textos('pt');
 const enPortugues = (f: string) => decirFuente(f, a => traducirAviso(pt, a));

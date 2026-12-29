@@ -4,7 +4,7 @@ import { textoDeAviso, type Aviso } from '@/lib/aviso';
 import {
   AVISOS_DECLARADOS, BOCAS, diametroAlcantarilla,
 } from '@/lib/alcantarilla';
-import { textos, traducirAviso } from '@/lib/textos';
+import { textos, traducirAviso } from '@/lib/textos/servidor';
 
 /**
  * Que la alcantarilla se lea entera en un idioma, y que el motor siga en

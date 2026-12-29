@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ESPECIES, ESPECIES_POR_ID, ordenVisible, type EvaluacionEspecie,
 } from '../../../lib/especies';
-import { textos } from '../../../lib/textos';
+import { textos } from '../../../lib/textos/servidor';
 import { pt as CATALOGO } from '../../../lib/textos/pt';
 
 /**

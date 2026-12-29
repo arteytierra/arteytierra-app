@@ -16,7 +16,7 @@ import {
   type OpcionesValidacion, type ValidacionPatron, type VeredictoFila,
 } from '@/lib/validacionPatron';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
-import { textos, traducirAviso } from '@/lib/textos';
+import { textos, traducirAviso } from '@/lib/textos/servidor';
 import { grillaMetrica, puntoMetrico } from '../topografia/_grilla';
 
 /**
