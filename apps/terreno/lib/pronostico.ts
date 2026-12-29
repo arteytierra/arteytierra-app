@@ -65,8 +65,27 @@ import type { CategoriaBitacora } from './bitacora';
 export const FUENTE_PRONOSTICO =
   'MET Norway, Locationforecast 2.0 (modelo global, 9 días)';
 
-/** Obligatoria por la licencia del dato (CC BY 4.0 / NLOD 2.0). Se imprime. */
-export const ATRIBUCION_PRONOSTICO = 'Datos del Instituto Meteorológico de Noruega (MET Norway)';
+/**
+ * Lo que hay que decir para poder usar el dato. Va entero, en la pantalla y en
+ * el correo, y no es cortesía: la licencia pide nombrar a quien lo hizo,
+ * enlazarla y avisar que se cambió algo; el servicio pide además dejar claro que
+ * lo calculado encima no es de ellos. Acá se suman los milímetros por día y se
+ * los compara con otra serie, que es exactamente ese caso.
+ */
+export const ATRIBUCION_PRONOSTICO =
+  'Basado en datos del Instituto Meteorológico de Noruega (MET Norway)';
+
+export const LICENCIA_PRONOSTICO = {
+  nombre: 'CC BY 4.0',
+  url: 'https://creativecommons.org/licenses/by/4.0/',
+} as const;
+
+export const DERIVADO_PRONOSTICO =
+  'Los totales por día y los avisos los calcula acequia: MET Norway no responde por ellos.';
+
+/** Lo mismo de corrido, para el correo, que sale sólo en castellano. */
+export const ATRIBUCION_DEL_CORREO =
+  `${ATRIBUCION_PRONOSTICO}, con licencia ${LICENCIA_PRONOSTICO.nombre} (${LICENCIA_PRONOSTICO.url}). ${DERIVADO_PRONOSTICO}`;
 
 export const URL_PRONOSTICO = 'https://api.met.no/weatherapi/locationforecast/2.0/documentation';
 

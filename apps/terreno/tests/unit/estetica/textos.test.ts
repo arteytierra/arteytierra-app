@@ -419,6 +419,7 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/fechaCorta.ts',            nombre: 'haceCuanto' },
   { rel: 'lib/pronostico.ts',            nombre: 'FUENTE_PRONOSTICO' },
   { rel: 'lib/pronostico.ts',            nombre: 'ATRIBUCION_PRONOSTICO' },
+  { rel: 'lib/pronostico.ts',            nombre: 'DERIVADO_PRONOSTICO' },
   { rel: 'lib/pronostico.ts',            nombre: 'PLANTILLAS_PRONOSTICO' },
   { rel: 'lib/pronostico.ts',            nombre: 'PLANTILLAS_MIRAR' },
   // El satélite. La atribución no está: es la fórmula que exige la licencia, en

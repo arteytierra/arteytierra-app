@@ -8514,8 +8514,10 @@ export const pt: Catalogo = {
   'modelo corrido {cuando}': 'modelo rodado {cuando}',
   'MET Norway, Locationforecast 2.0 (modelo global, 9 días)':
     'MET Norway, Locationforecast 2.0 (modelo global, 9 dias)',
-  'Datos del Instituto Meteorológico de Noruega (MET Norway)':
-    'Dados do Instituto Meteorológico da Noruega (MET Norway)',
+  'Basado en datos del Instituto Meteorológico de Noruega (MET Norway)':
+    'Baseado em dados do Instituto Meteorológico da Noruega (MET Norway)',
+  'Los totales por día y los avisos los calcula acequia: MET Norway no responde por ellos.':
+    'Os totais por dia e os avisos são calculados por acequia: MET Norway não responde por eles.',
   'Se pronostican {mm} mm de lluvia en el día. Una lluvia diaria así vuelve acá cada {retorno} años.':
     'A previsão é de {mm} mm de chuva no dia. Uma chuva diária assim volta aqui a cada {retorno} anos.',
   'Se pronostican {mm} mm de lluvia en el día: una lluvia que en este punto vuelve cada {retorno} años.':

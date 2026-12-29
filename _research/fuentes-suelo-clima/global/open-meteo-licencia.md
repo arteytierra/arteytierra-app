@@ -48,10 +48,13 @@ derecho a pegarle al servidor de ellos desde un producto que factura.
 Las escribo en orden de esfuerzo, no de preferencia — la decisión es comercial y
 no me corresponde.
 
-1. **Pagar el plan Standard.** Es lo más barato en trabajo: se agrega la
-   `apikey` a las dos llamadas y no se toca nada más. Se levanta además el techo
-   de 10.000 llamadas por día, que hoy es un riesgo real si la app crece: cada
-   predio analizado se lleva varias.
+1. **Pagar el plan Professional.** Es lo más barato en trabajo: se agrega la
+   `apikey` a las llamadas y no se toca nada más. **Standard no alcanza**: deja
+   afuera la Historical Weather API, que es de donde sale la serie diaria. El
+   precio no figura en su página (mirada el 29/12/2026, ya dibujada en el
+   navegador: aparece recién al suscribirse). El único número que ellos
+   publicaron es de cuando abrieron los planes, el 12/06/2023: US$ 99 por mes
+   (https://openmeteo.substack.com/p/api-subscriptions-for-commercial).
 
 2. **Ir a ERA5 por la fuente original.** El dato de Open-Meteo es ERA5, de
    Copernicus, y Copernicus **sí permite uso comercial** sin pagar. Pero el
@@ -70,6 +73,10 @@ no me corresponde.
 Mi lectura: **el punto 1 por ahora** —el costo es chico frente al trabajo del
 punto 3— y el punto 2 como plan si algún día el volumen lo justifica. Pero lo
 importante es que quede dicho, no que lo decida yo.
+
+**Decidido por Jonatan el 31/08/2026:** se sigue con el gratuito y se pasa al
+pago con el primer suscriptor que pague. Sus términos cuentan como comercial a
+cualquier app con suscripciones.
 
 ## Qué NO hay que hacer
 

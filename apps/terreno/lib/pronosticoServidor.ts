@@ -19,9 +19,11 @@ import {
  * `_research/fuentes-suelo-clima/global/met-norway-pronostico.md`. Las que viven
  * en este archivo:
  *
- * 1. **Identificación.** El `User-Agent` lleva el nombre de la app y el dominio.
- *    El dominio y no un correo, a propósito: el correo de Jonatan no se le manda
- *    a un servicio ajeno.
+ * 1. **Identificación.** El `User-Agent` lleva el nombre de la app y la página de
+ *    contacto del estudio. La página y no un correo, a propósito: el correo de
+ *    Jonatan no se le manda a un servicio ajeno. Y no `acequia.app`, que está
+ *    detrás del portón y contesta un 404 en blanco: piden poder encontrar con
+ *    quién hablar, y a quien no ubican lo bloquean sin avisar.
  * 2. **Coordenadas cortas.** Piden 4 decimales como máximo —con 5 contestan
  *    403— y acá van 2, que es la misma clave de caché que usa el resto de la app
  *    y sobra para un modelo de decenas de kilómetros.
@@ -36,7 +38,7 @@ import {
  */
 
 /** Lo que el servicio pide ver para no bloquear a nadie. Ver el encabezado. */
-const USER_AGENT = 'acequia/1.0 (+https://acequia.app)';
+const USER_AGENT = 'acequia/1.0 (+https://arteytierra.org/contacto)';
 
 const URL_BASE = 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
 

@@ -435,14 +435,14 @@ const renderers: { [K in TemplateName]: Renderer<K> } = {
       `<p>${esc(v.mirar)}</p>`,
       `<p><strong>${cambia}</strong> ${oficial}</p>`,
       `<p><a class="btn" href="${v.url}">${cta}</a></p>`,
-      `<p style="font-size:12px;color:#6B7065;">${esc(v.atribucion)}. ${porque}</p>`,
+      `<p style="font-size:12px;color:#6B7065;">${esc(v.atribucion)} ${porque}</p>`,
     ].join('');
     const text = [
       ...v.predios.map((p) => [p.nombre, ...p.avisos.map((a) => `- ${a.dia}: ${a.aviso}`)].join('\n')),
       v.mirar,
       `${cambia} ${oficial}`,
       `${cta}: ${v.url}`,
-      `${v.atribucion}. ${porque}`,
+      `${v.atribucion} ${porque}`,
     ].join('\n\n');
     return { subject, html, text };
   },

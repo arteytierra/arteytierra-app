@@ -45,7 +45,10 @@ export type RespuestaDeAvisos =
       habilitado: true;
       /** Qué conviene ir a mirar. Es el mismo consejo para cualquier lluvia. */
       mirar: string;
-      /** La que exige la licencia del pronóstico: tiene que ir en el correo. */
+      /**
+       * La que exige la licencia del pronóstico: tiene que ir en el correo, tal
+       * cual. Es un párrafo entero, con su punto final.
+       */
       atribucion: string;
       predios: PredioRevisado[];
       /** Los que no entraron en esta corrida. */

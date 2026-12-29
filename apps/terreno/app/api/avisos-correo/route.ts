@@ -11,7 +11,7 @@ import {
 } from '@/lib/avisosCorreo';
 import { puntoDelPredio } from '@/lib/bitacora';
 import { diaCorto } from '@/lib/fechaCorta';
-import { ATRIBUCION_PRONOSTICO, PLANTILLAS_MIRAR } from '@/lib/pronostico';
+import { ATRIBUCION_DEL_CORREO, PLANTILLAS_MIRAR } from '@/lib/pronostico';
 import { traerPronostico } from '@/lib/pronosticoServidor';
 
 /**
@@ -124,7 +124,7 @@ export async function GET(req: Request) {
   return contestar({
     habilitado: true,
     mirar: oracion({ clave: PLANTILLAS_MIRAR.lluvia }),
-    atribucion: ATRIBUCION_PRONOSTICO,
+    atribucion: ATRIBUCION_DEL_CORREO,
     predios,
     quedan: Math.max(0, (avisos.count ?? 0) - filas.length),
   });

@@ -52,7 +52,7 @@ function contesta(cuerpo: RespuestaDeAvisos | string, status = 200) {
   ));
 }
 const conPredios = (...predios: PredioRevisado[]): RespuestaDeAvisos => ({
-  habilitado: true, mirar: 'Andá a mirar.', atribucion: 'Datos de MET Norway', predios, quedan: 0,
+  habilitado: true, mirar: 'Andá a mirar.', atribucion: 'Datos de MET Norway.', predios, quedan: 0,
 });
 
 beforeEach(() => {
@@ -167,7 +167,7 @@ describe('qué se manda y qué se anota', () => {
 describe('el correo', () => {
   const vars = {
     predios: [{ nombre: 'La <b>Loma</b> & Cía', avisos: [{ dia: 'mar 29 dic', aviso: 'Se pronostican 60 mm.' }] }],
-    mirar: 'Andá a mirar.', atribucion: 'Datos de MET Norway', url: 'https://app.ejemplo.test/bitacora',
+    mirar: 'Andá a mirar.', atribucion: 'Datos de MET Norway.', url: 'https://app.ejemplo.test/bitacora',
   };
   const meta = {
     messageId: 'id-1', siteUrl: 'https://sitio.test', locale: 'es' as const,

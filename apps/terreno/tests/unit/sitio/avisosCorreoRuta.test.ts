@@ -101,7 +101,11 @@ describe('qué contesta', () => {
     });
     const texto = JSON.stringify(cuerpo);
     expect(texto).toMatch(/62,5\smm/);
+    // Sin estas tres cosas el dato no se puede usar: de quién es, con qué
+    // licencia y que lo calculado encima no es de ellos.
     expect(texto).toContain('MET Norway');
+    expect(texto).toContain('creativecommons.org/licenses/by/4.0');
+    expect(texto).toContain('los calcula acequia');
     expect(texto).not.toMatch(/\{\w+\}/);
   });
 

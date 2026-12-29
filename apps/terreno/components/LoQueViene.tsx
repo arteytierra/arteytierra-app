@@ -5,7 +5,7 @@ import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { obtenerExtremos, type Extremos } from '@/lib/climaExtremos';
 import { useFalla, useLocale, useOracion, useTextos } from '@/lib/contextoIdioma';
 import {
-  evaluarPronostico, obtenerPronostico,
+  DERIVADO_PRONOSTICO, evaluarPronostico, LICENCIA_PRONOSTICO, obtenerPronostico,
   type AvisoDePronostico, type DiaPronosticado, type Pronostico,
 } from '@/lib/pronostico';
 import type { CategoriaBitacora } from '@/lib/bitacora';
@@ -207,6 +207,15 @@ export function LoQueViene({
 
       <p className="text-ink-700/60 mt-4 text-xs leading-relaxed">
         {t(pronostico.atribucion)}
+        {' · '}
+        <a
+          href={LICENCIA_PRONOSTICO.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2"
+        >
+          {LICENCIA_PRONOSTICO.nombre}
+        </a>
         {corrido && <> · {t('modelo corrido {cuando}', { cuando: corrido })}</>}
         {' · '}
         <a
@@ -217,6 +226,8 @@ export function LoQueViene({
         >
           {t(pronostico.fuente)}
         </a>
+        {'. '}
+        {t(DERIVADO_PRONOSTICO)}
       </p>
     </section>
   );
