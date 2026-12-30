@@ -97,6 +97,11 @@ falla cerrada, como el asistente): el código cumple el TOS línea por línea, p
 quien lo acepta tiene que ser Jonatan, no el agente que lo escribió. Mientras la
 bandera esté apagada la ruta contesta 404 y no sale ni un pedido.
 
+**Prendido el 30/12/2026:** Jonatan cargó `PRONOSTICO_ENABLED` y
+`AVISOS_CORREO_ENABLED` en el proyecto `terreno` de Vercel. Para frenar todo
+alcanza con sacar la primera y volver a deployar: sin ella tampoco salen los
+correos.
+
 ### Dos reglas que esta ficha daba por cumplidas y no lo estaban
 
 Aparecieron el 29/12/2026, al releer los términos antes de que Jonatan los
