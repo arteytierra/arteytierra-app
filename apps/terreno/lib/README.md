@@ -137,7 +137,7 @@ indicador junta las tres cosas.
 | `regeneracion.ts` | El indicador de regeneración hídrica: cobertura, agua que entra al suelo, agua guardada y carbono. **No da una nota**: si una parte empeora, el conjunto empeora («One Out, All Out», ODS 15.3.1). Se califican sólo las dos que se pueden volver a medir. |
 | `regeneracionProyecto.ts` | Los números que ese indicador toma del proyecto guardado. Corre en el servidor (`/api/regeneracion`) para no bajar todos los metadatos al teléfono. |
 | `climaProyecto.ts` | El clima de un proyecto con la lluvia ya calibrada. Lo usan el informe y el indicador; si uno leyera la cruda, los dos darían números distintos del mismo predio. |
-| `coordenadaDecimal.ts` | Leer una coordenada escrita a mano. Un campo vacío no es 0°, 0°. |
+| `coordenadaDecimal.ts` | Leer una coordenada escrita a mano, o una línea pegada. Un campo vacío no es 0°, 0°, y «-31,42 -64,18» no es latitud -31, longitud 42. |
 
 ## Producción agropecuaria y diseño del predio
 

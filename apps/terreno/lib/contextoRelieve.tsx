@@ -13,6 +13,7 @@
  * para nombrarlo en una nota al pie. Pasarlo prop a prop por MapaTerrenoApp
  * —que ya es demasiado grande— habría sumado ruido en cada capa intermedia.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
 export interface FuenteRelieve {
@@ -38,7 +39,7 @@ export function useFuenteRelieve(): FuenteRelieve {
 /** "50 cm", "2 m", "1,5 m" — el paso dicho en la unidad que se lee de un vistazo. */
 export function fmtPaso(m: number): string {
   if (m < 1) return `${Math.round(m * 100)} cm`;
-  return `${Number.isInteger(m) ? m : m.toFixed(1)} m`;
+  return `${Number.isInteger(m) ? m : formatearDecimales(m, 1)} m`;
 }
 
 /**

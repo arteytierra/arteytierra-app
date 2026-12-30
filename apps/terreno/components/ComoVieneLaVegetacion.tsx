@@ -184,7 +184,7 @@ export function ComoVieneLaVegetacion({
                     <td className="py-1.5 whitespace-nowrap">{fechaCorta(f.desde, t)}</td>
                     <td className={CELDA}>{f.vigor === null ? t('tapado') : n2(f.vigor)}</td>
                     <td className={CELDA}>{f.humedad === null ? '—' : n2(f.humedad)}</td>
-                    <td className={CELDA}>{f.despejado_pct} %</td>
+                    <td className={CELDA}>{formatearNumero(f.despejado_pct)} %</td>
                   </tr>
                 ))}
               </tbody>

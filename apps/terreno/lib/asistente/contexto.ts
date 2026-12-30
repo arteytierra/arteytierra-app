@@ -140,7 +140,7 @@ export function contextoDelProyecto(
       `Lluvia anual: ${n(c.precip_anual_mm, 'mm')}`,
       `Evapotranspiración potencial anual: ${n(c.etp_anual_mm, 'mm')}`,
       `Temperatura media anual: ${n(c.tmean_anual_c, '°C', 1)}`,
-      c.aridez ? `Índice de aridez (P/ETP): ${c.aridez.valor} — ${c.aridez.clase}` : '',
+      c.aridez ? `Índice de aridez (P/ETP): ${formatearNumero(c.aridez.valor)} — ${c.aridez.clase}` : '',
       c.koppen ? `Clase Köppen: ${c.koppen.codigo} — ${c.koppen.descripcion}` : '',
       c.mes_mas_seco ? `Mes más seco: ${c.mes_mas_seco}` : '',
       c.mes_mas_humedo ? `Mes más húmedo: ${c.mes_mas_humedo}` : '',
@@ -151,7 +151,7 @@ export function contextoDelProyecto(
         : 'La lluvia NO fue calibrada con ninguna estación: es la de la grilla, '
           + 'que en montaña puede diferir bastante de la del predio.',
       'Lluvia y ETP mes a mes (mm):',
-      c.meses.map(m => `  ${m.mes}: lluvia ${m.precip_mm}, ETP ${m.etp_mm}`).join('\n'),
+      c.meses.map(m => `  ${m.mes}: lluvia ${formatearNumero(m.precip_mm)}, ETP ${formatearNumero(m.etp_mm)}`).join('\n'),
       'Módulo: clima (lib/clima.ts). La ETP sale de Hargreaves.',
       'El BALANCE HÍDRICO no está acá: el déficit, el excedente y la reserva '
       + 'los calcula el panel de balance con el agua útil del suelo de ESTE '
@@ -181,8 +181,8 @@ export function contextoDelProyecto(
     const s = informe.suelo!;
     bloques.push([
       '# Suelo',
-      `Textura (0–5 cm): ${s.clase_textura} — arcilla ${s.arcilla} %, `
-      + `limo ${s.limo} %, arena ${s.arena} %`,
+      `Textura (0–5 cm): ${s.clase_textura} — arcilla ${formatearNumero(s.arcilla)} %, `
+      + `limo ${formatearNumero(s.limo)} %, arena ${formatearNumero(s.arena)} %`,
       `pH en agua: ${n(s.ph, '', 1)}`,
       `Carbono orgánico: ${n(s.carbono_org, 'g/kg', 1)}`,
       `Grupo hidrológico: ${s.grupo_hidro.grupo} — ${s.grupo_hidro.descripcion}`,
@@ -211,7 +211,7 @@ export function contextoDelProyecto(
       `Consumo anual: ${n(r.consumo_anual_m3, 'm³')}`,
       `Tanque recomendado por la curva de masa: ${n(r.tanque_recomendado_m3, 'm³')}`,
       r.tanque_cierra
-        ? `Con ese tanque la cobertura mínima es de ${r.cobertura_minima_dias} días.`
+        ? `Con ese tanque la cobertura mínima es de ${formatearNumero(r.cobertura_minima_dias)} días.`
         : 'ATENCIÓN: el año NO cierra — entra menos agua de la que sale, así que ese '
           + 'número no es un tanque sino el faltante del año con su margen. Un tanque '
           + 'más grande no arregla esto: hace falta más superficie de captación o '
@@ -244,7 +244,7 @@ export function contextoDelProyecto(
       `Mes pico: ${r.mes_pico}, con ${n(r.neto_pico_mm_dia, 'mm/día', 1)} netos.`,
       `Caudal continuo necesario: ${n(r.caudal_continuo_ls, 'L/s', 2)}`,
       `Volumen anual: ${n(r.volumen_anual_m3, 'm³')}`,
-      `Riego cada ${r.intervalo_dias} días con una lámina de ${n(r.lamina_neta_mm, 'mm', 1)}.`,
+      `Riego cada ${formatearNumero(r.intervalo_dias)} días con una lámina de ${n(r.lamina_neta_mm, 'mm', 1)}.`,
       'Módulo: riego (lib/riego.ts), sobre la evapotranspiración del cultivo (FAO-56).',
     ].join('\n'));
   }
@@ -254,8 +254,8 @@ export function contextoDelProyecto(
     bloques.push([
       '# Cobertura del suelo',
       `Dominante: ${c.dominante} (año ${c.anio})`,
-      `Vegetación ${c.veg_pct} %, arbolado ${c.arbolado_pct} %, `
-      + `suelo desnudo ${c.suelo_pct} %, construido ${c.artificial_pct} %`,
+      `Vegetación ${formatearNumero(c.veg_pct)} %, arbolado ${formatearNumero(c.arbolado_pct)} %, `
+      + `suelo desnudo ${formatearNumero(c.suelo_pct)} %, construido ${formatearNumero(c.artificial_pct)} %`,
       'Módulo: cobertura (lib/cobertura.ts), sobre ESA WorldCover.',
     ].join('\n'));
   }

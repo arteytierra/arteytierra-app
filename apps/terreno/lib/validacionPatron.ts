@@ -82,6 +82,7 @@
  *   · P.A. Yeomans, «Water for Every Farm» — por qué un punto bajo adentro del
  *     surco es el problema y no el detalle.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { elevacionEn } from './cutfill';
 import { pasoEfectivoM, type GrillaElevacion } from './grillaElevacion';
 import { intervaloConfiableRemoto } from './curvasNivel';
@@ -748,7 +749,7 @@ function veredictoDeFila(
   const sumideros = p.salidas.filter(s => s.tipo === 'sumidero');
   if (sumideros.length > 0) {
     const peor = sumideros.reduce((m, s) => (s.prominencia_m > m.prominencia_m ? s : m), sumideros[0]!);
-    const prominencia = peor.prominencia_m.toFixed(2);
+    const prominencia = formatearDecimales(peor.prominencia_m, 2);
     return {
       veredicto: 'encharca',
       motivo: sumideros.length === 1
@@ -764,7 +765,7 @@ function veredictoDeFila(
       veredicto: 'excede',
       motivo: {
         clave: AVISOS.excede,
-        datos: { deriva: p.deriva_max_pct.toFixed(2), techo: banda.max_pct.toFixed(2) },
+        datos: { deriva: formatearDecimales(p.deriva_max_pct, 2), techo: formatearDecimales(banda.max_pct, 2) },
       },
     };
   }
@@ -774,10 +775,10 @@ function veredictoDeFila(
       motivo: {
         clave: AVISOS.noMedible,
         datos: {
-          desnivel: p.desnivel_m.toFixed(2),
-          largo: p.largo_m.toFixed(0),
-          resolucion: p.resolucion_m.toFixed(1),
-          minima: p.resolucion_pct.toFixed(2),
+          desnivel: formatearDecimales(p.desnivel_m, 2),
+          largo: formatearDecimales(p.largo_m, 0),
+          resolucion: formatearDecimales(p.resolucion_m, 1),
+          minima: formatearDecimales(p.resolucion_pct, 2),
         },
       },
     };
@@ -787,7 +788,7 @@ function veredictoDeFila(
       veredicto: 'sin_drenaje',
       motivo: {
         clave: AVISOS.sinDrenaje,
-        datos: { deriva: p.deriva_max_pct.toFixed(2), piso: banda.min_pct.toFixed(1) },
+        datos: { deriva: formatearDecimales(p.deriva_max_pct, 2), piso: formatearDecimales(banda.min_pct, 1) },
       },
     };
   }
@@ -800,7 +801,7 @@ function veredictoDeFila(
   }
   return {
     veredicto: 'drena',
-    motivo: { clave: AVISOS.drena, datos: { deriva: p.deriva_max_pct.toFixed(2) } },
+    motivo: { clave: AVISOS.drena, datos: { deriva: formatearDecimales(p.deriva_max_pct, 2) } },
   };
 }
 
@@ -873,8 +874,8 @@ export function validarPatron(
       advertencias.push({
         clave: AVISOS.filasCortasParaElPiso,
         datos: {
-          piso: pisoPct.toFixed(1),
-          resolucion: resolucion.toFixed(1),
+          piso: formatearDecimales(pisoPct, 1),
+          resolucion: formatearDecimales(resolucion, 1),
           largo: largoParaElPiso,
           cortas,
           filas: filas.length,

@@ -1,5 +1,7 @@
 /** Elementos de dibujo libre sobre el mapa. */
 
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
+
 export type TipoDibujo = 'linea' | 'poligono' | 'curva' | 'circulo' | 'texto' | 'cota' | 'flecha' | 'punto';
 
 interface DBase { id: string; tipo: TipoDibujo; color: string; nombre?: string; notas?: string; capaId?: string; simbolo?: string }
@@ -128,13 +130,13 @@ export function longitudLineaM(vertices: Array<{ lat: number; lng: number }>, ce
 }
 
 export function formatearLongitud(m: number): string {
-  if (m >= 1000) return `${(m / 1000).toFixed(2)} km`;
-  return `${m.toFixed(m < 100 ? 1 : 0)} m`;
+  if (m >= 1000) return `${formatearDecimales(m / 1000, 2)} km`;
+  return `${formatearDecimales(m, m < 100 ? 1 : 0)} m`;
 }
 
 export function formatearArea(m2: number): string {
-  if (m2 >= 10_000) return `${(m2 / 10_000).toFixed(2)} ha`;
-  return `${m2.toFixed(0)} m²`;
+  if (m2 >= 10_000) return `${formatearDecimales(m2 / 10_000, 2)} ha`;
+  return `${formatearDecimales(m2, 0)} m²`;
 }
 
 // ─── Geometría para snaps avanzados ────────────────────────────────────────────
@@ -207,7 +209,7 @@ export function medidasDibujo(d: ElementoDibujo): MedidaDibujo[] {
       if (!a || !b) return [];
       return [
         { label: 'Distancia', valor: formatearLongitud(distanciaMetros(a.lat, a.lng, b.lat, b.lng)) },
-        { label: 'Azimut',    valor: `${azimutGrados(a.lat, a.lng, b.lat, b.lng).toFixed(1)}°` },
+        { label: 'Azimut',    valor: `${formatearDecimales(azimutGrados(a.lat, a.lng, b.lat, b.lng), 1)}°` },
       ];
     }
     case 'poligono':
@@ -225,7 +227,7 @@ export function medidasDibujo(d: ElementoDibujo): MedidaDibujo[] {
       if (!a || !b) return [];
       return [
         { label: 'Longitud', valor: formatearLongitud(distanciaMetros(a.lat, a.lng, b.lat, b.lng)) },
-        { label: 'Azimut',   valor: `${azimutGrados(a.lat, a.lng, b.lat, b.lng).toFixed(1)}°` },
+        { label: 'Azimut',   valor: `${formatearDecimales(azimutGrados(a.lat, a.lng, b.lat, b.lng), 1)}°` },
       ];
     }
     case 'texto':

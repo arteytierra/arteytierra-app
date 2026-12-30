@@ -3890,8 +3890,8 @@ export const pt: Catalogo = {
   'Toxicidad severa por Al y Mn. Requiere encalado urgente.':
     'Toxicidade severa por Al e Mn. Requer calagem urgente.',
   'Muy ácido': 'Muito ácido',
-  'Posible toxicidad por Al. Encalar para subir a 6.0–6.5.':
-    'Possível toxicidade por Al. Fazer calagem para subir a 6.0–6.5.',
+  'Posible toxicidad por Al. Encalar para subir a 6,0–6,5.':
+    'Possível toxicidade por Al. Fazer calagem para subir a 6,0–6,5.',
   'Ácido': 'Ácido',
   'Aceptable para muchos cultivos. Monitorear micronutrientes.':
     'Aceitável para muitas culturas. Monitorar os micronutrientes.',
@@ -3930,8 +3930,8 @@ export const pt: Catalogo = {
     'Potencial produtivo com manejo orgânico e correções pontuais.',
   'Suelo degradado o con limitaciones. Trabajo de restauración ecosistémica necesario.':
     'Solo degradado ou com limitações. Trabalho de restauração ecossistêmica necessário.',
-  'Encalar con calcita o dolomita para subir pH a 6.0–6.5.':
-    'Fazer calagem com calcita ou dolomita para subir o pH a 6.0–6.5.',
+  'Encalar con calcita o dolomita para subir pH a 6,0–6,5.':
+    'Fazer calagem com calcita ou dolomita para subir o pH a 6,0–6,5.',
   'Aplicar azufre elemental o materia orgánica ácida para bajar pH.':
     'Aplicar enxofre elementar ou matéria orgânica ácida para baixar o pH.',
   'Incorporar compost maduro, abonos verdes y coberturas permanentes.':
@@ -4125,8 +4125,8 @@ export const pt: Catalogo = {
   // potreros de Producción estaba en castellano desde la 2d-6.
   '~{area} ha c/u · {dias} días ocup.': '~{area} ha cada um · {dias} dias ocup.',
 
-  'Volumen por SCS-CN (AMC II) · tc de Kirpich (1940) con el factor de ajuste por tipo de recorrido de FHWA HEC-22 · caudal pico por método racional sobre la ráfaga de duración tc, desagregada de la lámina de 24 h · vertedero de cresta ancha (C=1.7). Diseño preliminar — verificá con estudio hidrológico local.':
-    'Volume por SCS-CN (AMC II) · tc de Kirpich (1940) com o fator de ajuste por tipo de percurso de FHWA HEC-22 · vazão de pico por método racional sobre a rajada de duração tc, desagregada da lâmina de 24 h · vertedouro de crista larga (C=1.7). Projeto preliminar — verifique com estudo hidrológico local.',
+  'Volumen por SCS-CN (AMC II) · tc de Kirpich (1940) con el factor de ajuste por tipo de recorrido de FHWA HEC-22 · caudal pico por método racional sobre la ráfaga de duración tc, desagregada de la lámina de 24 h · vertedero de cresta ancha (C=1,7). Diseño preliminar — verificá con estudio hidrológico local.':
+    'Volume por SCS-CN (AMC II) · tc de Kirpich (1940) com o fator de ajuste por tipo de percurso de FHWA HEC-22 · vazão de pico por método racional sobre a rajada de duração tc, desagregada da lâmina de 24 h · vertedouro de crista larga (C=1,7). Projeto preliminar — verifique com estudo hidrológico local.',
 
   // ─── 2d-20 · La alcantarilla del cruce ──────────────────────────────────
   //
@@ -4714,8 +4714,8 @@ export const pt: Catalogo = {
     'A cobertura que você escolheu escoa MENOS que a que o satélite vê sobre a propriedade. Se a bacia cai majoritariamente dentro do lote, revise a cobertura; se vem de campos vizinhos com outro uso, está certo que difiram.',
   'El pico sale de una ráfaga de {dur} min a {intensidad} mm/h':
     'O pico sai de uma rajada de {dur} min a {intensidad} mm/h',
-  'El volumen es de todo el evento de 24 h; el caudal pico, no: lo produce la ráfaga corta que coincide con el tiempo de concentración. Como el clima sólo da la lámina diaria, esa ráfaga se desagrega con la ley potencia P(d) = P(24h)·(d/24)^0.30, que es la aproximación empírica clásica. Si conseguís curvas IDF de una estación cercana, mandan ellas.':
-    'O volume é de todo o evento de 24 h; a vazão de pico, não: quem a produz é a rajada curta que coincide com o tempo de concentração. Como o clima só dá a lâmina diária, essa rajada se desagrega com a lei de potência P(d) = P(24h)·(d/24)^0.30, que é a aproximação empírica clássica. Se você conseguir curvas IDF de uma estação próxima, mandam elas.',
+  'El volumen es de todo el evento de 24 h; el caudal pico, no: lo produce la ráfaga corta que coincide con el tiempo de concentración. Como el clima sólo da la lámina diaria, esa ráfaga se desagrega con la ley potencia P(d) = P(24h)·(d/24)^0,30, que es la aproximación empírica clásica. Si conseguís curvas IDF de una estación cercana, mandan ellas.':
+    'O volume é de todo o evento de 24 h; a vazão de pico, não: quem a produz é a rajada curta que coincide com o tempo de concentração. Como o clima só dá a lâmina diária, essa rajada se desagrega com a lei de potência P(d) = P(24h)·(d/24)^0,30, que é a aproximação empírica clássica. Se você conseguir curvas IDF de uma estação próxima, mandam elas.',
   'Acá el tc dio menos de {dur} min y se recortó ahí: abajo de eso la ley se dispara y daría una intensidad irreal.':
     'Aqui o tc deu menos de {dur} min e foi cortado ali: abaixo disso a lei dispara e daria uma intensidade irreal.',
   'Suelo expansivo: este perfil tiene dos infiltraciones, no una':

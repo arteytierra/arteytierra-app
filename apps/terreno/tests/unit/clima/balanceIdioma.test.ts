@@ -177,7 +177,7 @@ describe('los avisos del motor del balance', () => {
     );
     const e = contrastarEtp(900, 1100, 4.5, 55)!;
     expect(textoDeAviso(e.sesgo_esperado!)).toBe(
-      'Con viento medio de 4.5 m/s —arriba de los 3 m/s que marca FAO-56— la '
+      'Con viento medio de 4,5 m/s —arriba de los 3 m/s que marca FAO-56— la '
       + 'ecuación 52 tiende a quedarse corta.',
     );
     const b = balanceCiclico(P_ESTIVAL, E_ESTIVAL, 125, { ciclosMax: 1 })!;

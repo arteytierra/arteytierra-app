@@ -186,7 +186,7 @@ describe('el master plan habla portugués', () => {
 
     const pasto = PLAN.find(el => el.tipo === 'pastoreo')!;
     expect(pasto.nombre.rotulos?.['que']).toBe('Pastoreo / ganadería');
-    expect(dice(pasto.nombre)).toMatch(/^Pastoreio \/ pecuária \(\d+\.\d ha\)$/);
+    expect(dice(pasto.nombre)).toMatch(/^Pastoreio \/ pecuária \(\d+,\d ha\)$/);
 
     // Y el del vecino afín, armado a mano: el motor sólo lo devuelve cuando
     // dos elementos afines caen cerca, y lo que importa acá es que la palabra
@@ -208,9 +208,9 @@ describe('el master plan habla portugués', () => {
   it('EL CASTELLANO DEL DIMENSIONADO NO SE MOVIÓ', () => {
     const detalle = (item: ItemPrograma) => textoDeAviso(dimensionarItem(item).detalle);
     expect(detalle({ id: '1', tipo: 'cultivo', cantidad: 1, hectareas: 1.5 }))
-      .toBe('1.5 ha declaradas');
+      .toBe('1,5 ha declaradas');
     expect(detalle({ id: '2', tipo: 'reservorio', cantidad: 1, hectareas: 2 }))
-      .toBe('riego de 2 ha ≈ 3.000 m³ → espejo 0.12 ha (prof. 2.5 m)');
+      .toBe('riego de 2 ha ≈ 3.000 m³ → espejo 0,12 ha (prof. 2,5 m)');
     expect(detalle({ id: '3', tipo: 'galpon', cantidad: 3 }))
       .toBe('3 × 600 m² (huella + entorno)');
     expect(detalle({ id: '4', tipo: 'huerta', cantidad: 1 }))
@@ -230,7 +230,7 @@ describe('el master plan habla portugués', () => {
       id: '5', tipo: 'pastoreo', cantidad: 1, cabezas: 20, especie: 'bovino', receptividad: 0.7,
     };
     expect(textoDeAviso(dimensionarItem(pastoreo).detalle))
-      .toBe('20 cab. Bovino ≈ 20.0 EV ÷ 0.7 EV/ha = 28.6 ha');
+      .toBe('20 cab. Bovino ≈ 20,0 EV ÷ 0,7 EV/ha = 28,6 ha');
     expect(textoDeAviso({ clave: AVISOS.juntoA, rotulos: { que: 'Casa / vivienda' } }))
       .toBe('junto a Casa / vivienda');
   });

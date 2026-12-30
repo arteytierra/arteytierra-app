@@ -47,7 +47,7 @@ export function CortafuegosPanel({ topoLista, cortafuegos, onGenerar, onColocar,
           <label className="block">
             <span className="flex items-center justify-between text-[11px] text-ink-700/80">
               <span>{t('Ancho de la faja despejada')}</span>
-              <span className="tabular-nums font-semibold text-ink-900">{anchoM} m</span>
+              <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(anchoM)} m</span>
             </span>
             <input type="range" min={3} max={30} step={1} value={anchoM}
               onChange={e => setAnchoM(+e.target.value)} className="w-full accent-orange-700 mt-1" />

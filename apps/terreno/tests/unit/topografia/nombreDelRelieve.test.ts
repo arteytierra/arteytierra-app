@@ -117,7 +117,7 @@ describe('fmtPaso', () => {
   });
 
   it('con paso quebrado deja un solo decimal', () => {
-    expect(fmtPaso(2.5)).toBe('2.5 m');
-    expect(fmtPaso(3.14159)).toBe('3.1 m');
+    expect(fmtPaso(2.5)).toBe('2,5 m');
+    expect(fmtPaso(3.14159)).toBe('3,1 m');
   });
 });

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import type { RespuestaPrediagnostico } from '@arteytierra/types/prediagnostico';
 import { parsearDecimal } from '@/lib/coordenadaDecimal';
+import { leerNumeroEscrito } from '@/lib/numeroEscrito';
 import { MarcaCastellano } from '@/components/MarcaCastellano';
 import { useLocale, useTextos } from '@/lib/contextoIdioma';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
@@ -108,13 +109,13 @@ export function PrediagnosticoForm() {
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const ha = Number(superficie.replace(',', '.'));
+    const ha = leerNumeroEscrito(superficie);
     const punto = parsearDecimal(lat, lng);
     if (!punto) {
       setError(t('Elegí un lugar de la lista o escribí la latitud y la longitud, por ejemplo -31,42 y -64,18.'));
       return;
     }
-    if (!Number.isFinite(ha) || ha <= 0) {
+    if (ha === null || ha <= 0) {
       setError(t('Escribí la superficie en hectáreas.'));
       return;
     }
@@ -221,7 +222,7 @@ export function PrediagnosticoForm() {
               {t('El agua que cae')}
             </h2>
             <p className="text-ink-700/75 mt-2 text-sm">
-              {p.lat.toFixed(4)}, {p.lng.toFixed(4)} · {p.superficie_ha} ha
+              {p.lat.toFixed(4)}, {p.lng.toFixed(4)} · {formatearNumero(p.superficie_ha)} ha
             </p>
             <dl className="mt-5 grid gap-5 sm:grid-cols-3">
               <div>

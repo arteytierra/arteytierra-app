@@ -7,6 +7,7 @@
  * Se monta en un modal a pantalla completa y se carga de forma perezosa
  * (dynamic import desde MapaTerrenoApp) para no pesar en el bundle principal.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { X, Loader2, Mountain, Layers, Compass, RotateCw, Pause } from 'lucide-react';
 import maplibregl from 'maplibre-gl';
@@ -394,7 +395,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
           <input type="range" min={1} max={4} step={0.1} value={exag}
             onChange={e => setExag(parseFloat(e.target.value))}
             className="w-20 accent-sun-400" />
-          <span className="font-mono w-7">{exag.toFixed(1)}×</span>
+          <span className="font-mono w-7">{formatearDecimales(exag, 1)}×</span>
         </label>
         <span className="text-bone-50/40 text-xs">·</span>
         {/* Girar la escena (rumbo de la cámara). */}

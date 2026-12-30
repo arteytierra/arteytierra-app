@@ -7,6 +7,7 @@
  * permacultura) y traza los caminos que conectan. Vive en el panel izquierdo,
  * separado del análisis de topografía.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useState } from 'react';
 import { Sparkles, Trash2, Plus, Target, DoorOpen, Mountain, ClipboardList, Compass, Droplets, LayoutGrid } from 'lucide-react';
 import {
@@ -303,9 +304,9 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
       {/* ── Total y validación ── */}
       {programa.length > 0 && (
         <div className={`rounded-lg px-2 py-1.5 text-[9px] leading-tight ${excede ? 'bg-clay-50 text-clay-700 border border-clay-200' : 'bg-bone-50 text-ink-700/60'}`}>
-          {tr('Superficie requerida: *{ha} ha*', { ha: totalHa.toFixed(1) }, x => <strong className="font-mono">{x}</strong>)}
+          {tr('Superficie requerida: *{ha} ha*', { ha: formatearDecimales(totalHa, 1) }, x => <strong className="font-mono">{x}</strong>)}
           {areaPredioHa !== null
-            && tr(' · Predio: *{ha} ha*', { ha: areaPredioHa.toFixed(1) }, x => <strong className="font-mono">{x}</strong>)}
+            && tr(' · Predio: *{ha} ha*', { ha: formatearDecimales(areaPredioHa, 1) }, x => <strong className="font-mono">{x}</strong>)}
           {excede && t(' — ⚠ el programa no entra completo en el predio')}
         </div>
       )}

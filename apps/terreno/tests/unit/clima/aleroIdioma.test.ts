@@ -171,7 +171,7 @@ describe('el motor del alero no escribe oraciones', () => {
 
     const panel = inclinacionPanel(4.7)!;
     expect(textoDeAviso(panel.advertencias[0]!)).toBe(
-      'El óptimo anual cae en 6.7°, casi plano. Se lleva a 10° porque un panel '
+      'El óptimo anual cae en 6,7°, casi plano. Se lleva a 10° porque un panel '
       + 'más acostado no se lava con la lluvia y el polvo cuesta más que los grados.',
     );
 

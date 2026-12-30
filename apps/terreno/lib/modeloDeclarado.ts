@@ -660,7 +660,7 @@ export function declarar(params: {
     if (razon > 1.2) {
       advertencias.push({
         clave: PLANTILLAS_MODELO.correlacion_ignorada,
-        datos: { razon: razon.toFixed(1) },
+        datos: { razon: formatearDecimales(razon, 1) },
       });
     }
   }
@@ -696,7 +696,7 @@ export function leerDeclaracion(d: ModeloDeclarado): Aviso {
   return d.relativa != null
     ? {
         clave: PLANTILLAS_MODELO.declaracion_con_relativa,
-        datos: { ...datos, relativa: (d.relativa * 100).toFixed(0) },
+        datos: { ...datos, relativa: formatearDecimales(d.relativa * 100, 0) },
         rotulos,
       }
     : { clave: PLANTILLAS_MODELO.declaracion, datos, rotulos };
@@ -900,15 +900,15 @@ export function declararDesnivel(params: {
   if (params.distancia_m < inc.paso_m) {
     advertencias.push({
       clave: PLANTILLAS_MODELO.puntos_dentro_de_una_celda,
-      datos: { distancia: params.distancia_m.toFixed(1), paso: inc.paso_m },
+      datos: { distancia: formatearDecimales(params.distancia_m, 1), paso: inc.paso_m },
     });
   }
   advertencias.push({
     clave: PLANTILLAS_MODELO.sesgo_se_cancela,
     datos: {
-      sesgo:    inc.u_sesgo.toFixed(2),
-      conSesgo: (Math.sqrt(2) * (inc.u_absoluta ?? 0)).toFixed(2),
-      sinSesgo: (Math.sqrt(2) * inc.u_relativa).toFixed(2),
+      sesgo:    formatearDecimales(inc.u_sesgo, 2),
+      conSesgo: formatearDecimales(Math.sqrt(2) * (inc.u_absoluta ?? 0), 2),
+      sinSesgo: formatearDecimales(Math.sqrt(2) * inc.u_relativa, 2),
     },
   });
 
@@ -997,12 +997,12 @@ export function declararVolumenDeVaso(params: {
       datos: {
         celdas: n,
         espejo: formatearNumero(Math.round(area_espejo)),
-        u: u.toFixed(2),
+        u: formatearDecimales(u, 2),
       },
     },
     {
       clave: PLANTILLAS_MODELO.cota_por_celda_independiente,
-      datos: { razon: Math.sqrt((n + 1) / 2).toFixed(1) },
+      datos: { razon: formatearDecimales(Math.sqrt((n + 1) / 2), 1) },
     },
   ];
   if (inc.paso_m >= 30) {
@@ -1011,7 +1011,7 @@ export function declararVolumenDeVaso(params: {
       datos: {
         paso:   inc.paso_m,
         espejo: formatearNumero(Math.round(area_espejo)),
-        celdas: (area_espejo / (inc.paso_m * inc.paso_m)).toFixed(1),
+        celdas: formatearDecimales(area_espejo / (inc.paso_m * inc.paso_m), 1),
       },
     });
   }
@@ -1021,7 +1021,7 @@ export function declararVolumenDeVaso(params: {
     unidad: 'm³',
     modelo: {
       clave: PLANTILLAS_MODELO.modelo_del_vaso,
-      datos: { celdas: n, area: area_celda_m2.toFixed(0) },
+      datos: { celdas: n, area: formatearDecimales(area_celda_m2, 0) },
     },
     fuente: inc.exactitud?.fuente ?? FUENTE_GUM,
     f: v => area_celda_m2 * n * (
@@ -1040,7 +1040,7 @@ export function declararVolumenDeVaso(params: {
         u: u / Math.sqrt(n), tipo: 'B',
         origen: {
           clave: PLANTILLAS_MODELO.origen_fondo_promediado,
-          datos: { celdas: n, raiz: Math.sqrt(n).toFixed(1) },
+          datos: { celdas: n, raiz: formatearDecimales(Math.sqrt(n), 1) },
         },
         fuente: inc.exactitud?.fuente, medicion: medicionNivel },
       { id: 'sesgo', rotulo: ROTULO_ENTRADA.sesgo, valor: 0, unidad: 'm',
@@ -1095,7 +1095,7 @@ export function declararSuperficie(params: {
     unidad: 'm²',
     modelo: {
       clave: PLANTILLAS_MODELO.modelo_de_la_superficie,
-      datos: { mojones: n, factor: peso.toFixed(0) },
+      datos: { mojones: n, factor: formatearDecimales(peso, 0) },
     },
     fuente: FUENTE_GUM,
     // El modelo se expresa en una sola entrada: el corrimiento equivalente del

@@ -15,6 +15,7 @@
  *
  * Aproximación didáctica desde SRTM ~30 m, no un relevamiento de precisión.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { elevEnGrilla, type GrillaElevacion } from './grillaElevacion';
 import { flujoD8 } from './cuencaHidro';
 import {
@@ -274,9 +275,9 @@ export function analizarKeyline(g: GrillaElevacion): ResultadoKeyline | null {
     nota: {
       clave: AVISOS.keypoint,
       datos: {
-        cota: keypoint.elevation.toFixed(0),
-        arriba: pArr.toFixed(0),
-        abajo: pAb.toFixed(0),
+        cota: formatearDecimales(keypoint.elevation, 0),
+        arriba: formatearDecimales(pArr, 0),
+        abajo: formatearDecimales(pAb, 0),
       },
     },
   };
@@ -739,10 +740,10 @@ export function generarPatronCultivo(
       lineas: lineas.length,
       espaciado: espaciadoM,
       vertices: simplificada.length,
-      tolerancia: tol.toFixed(0),
-      radio: radio.toFixed(1),
-      maniobra: headland_m.toFixed(0),
-      deriva: resumen.deriva_media_pct.toFixed(2),
+      tolerancia: formatearDecimales(tol, 0),
+      radio: formatearDecimales(radio, 1),
+      maniobra: formatearDecimales(headland_m, 0),
+      deriva: formatearDecimales(resumen.deriva_media_pct, 2),
     },
   }];
   if (cerrados.length > 0) {
@@ -750,7 +751,7 @@ export function generarPatronCultivo(
       clave: AVISOS.verticesCerrados,
       datos: {
         cuantos: cerrados.length,
-        grados: (10 * DERIVA_POR_ANGULO_PAVLOV).toFixed(0),
+        grados: formatearDecimales(10 * DERIVA_POR_ANGULO_PAVLOV, 0),
       },
     });
   }

@@ -95,6 +95,24 @@ export function formatearHasta(
   return formatearNumero(valor, locale, { decimalesMax });
 }
 
+/**
+ * El mismo número, con los mismos dígitos que trae y los signos del idioma.
+ *
+ * `formatearNumero` a secas corta en tres decimales, que es el default de
+ * `Intl`. Acá no se corta ni se rellena: quien calculó el valor ya decidió con
+ * cuántos decimales va, y escribirlo no es el momento de volver a opinar. Es lo
+ * que `String(valor)` imprimía, sin el punto inglés.
+ */
+export function formatearSinRedondear(valor: number, locale: Locale = DEFAULT_LOCALE): string {
+  const crudo = String(valor);
+  // `String(1e-7)` es «1e-7»: ahí los dígitos no están a la vista y se pide el
+  // máximo que `Intl` acepta en todos los navegadores.
+  const decimalesMax = crudo.includes('e')
+    ? 20
+    : Math.min(20, (crudo.split('.')[1] ?? '').length);
+  return formatearNumero(valor, locale, { decimalesMax });
+}
+
 /** Un entero con separador de miles: 1.234.567 en castellano, 1,234,567 en inglés. */
 export function formatearEntero(valor: number, locale: Locale = DEFAULT_LOCALE): string {
   return formatearNumero(Math.round(valor), locale, { decimalesMax: 0 });

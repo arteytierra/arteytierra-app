@@ -1,4 +1,5 @@
 import { DEFAULT_LOCALE, type Locale } from './config';
+import { formatearSinRedondear } from './numeros';
 
 /**
  * Traducción con el castellano como clave.
@@ -53,12 +54,43 @@ export function marcasDe(texto: string): string[] {
   return out;
 }
 
-/** Reemplaza `{clave}` por su valor. Una marca sin valor queda como está. */
-export function interpolar(texto: string, valores?: Valores): string {
+/**
+ * Un valor, escrito para leerlo adentro de una oración.
+ *
+ * El signo del decimal es del idioma y se decide acá, una sola vez. En es-AR el
+ * punto separa los MILES: «1.234 L/s» son mil doscientos treinta y cuatro, y el
+ * motor que mandó `1.234` quería decir uno coma dos. Es la falla que más cuida
+ * este repo —un número plausible y equivocado, y acá por mil— y entraba por
+ * esta función, porque `String(v)` escribe siempre en inglés.
+ *
+ * **Un entero pasa tal cual.** Puede ser una cantidad, pero también un año o un
+ * código EPSG, y «2.026» no es un año. Desde acá no hay cómo saberlo: el punto de
+ * miles lo pone quien sí lo sabe, que es quien arma el valor.
+ *
+ * **Una cadena tampoco se toca**, aunque parezca un número. `'1.234'` puede venir
+ * de `toFixed(3)` o de `formatearNumero(1234)`, y son dos lecturas a mil veces
+ * de distancia: adivinar cuál sería fabricar el mismo error que esto arregla.
+ */
+function escribir(v: string | number, locale: Locale): string {
+  return typeof v === 'number' && Number.isFinite(v) && !Number.isInteger(v)
+    ? formatearSinRedondear(v, locale)
+    : String(v);
+}
+
+/**
+ * Reemplaza `{clave}` por su valor. Una marca sin valor queda como está.
+ *
+ * Sin `locale` escribe los decimales en castellano, igual que `formatearNumero`.
+ */
+export function interpolar(
+  texto: string,
+  valores?: Valores,
+  locale: Locale = DEFAULT_LOCALE,
+): string {
   if (!valores) return texto;
   return texto.replace(MARCA, (crudo, clave: string) => {
     const v = valores[clave];
-    return v === undefined ? crudo : String(v);
+    return v === undefined ? crudo : escribir(v, locale);
   });
 }
 
@@ -72,9 +104,10 @@ export function traducir(
   catalogo: Catalogo | null | undefined,
   es: string,
   valores?: Valores,
+  locale: Locale = DEFAULT_LOCALE,
 ): string {
   const t = catalogo?.[es];
-  return interpolar(t && t.trim() ? t : es, valores);
+  return interpolar(t && t.trim() ? t : es, valores, locale);
 }
 
 // ─── Énfasis dentro de la oración ───────────────────────────────────────────
@@ -142,5 +175,5 @@ export function traductor(
 ): Traductor {
   if (locale === DEFAULT_LOCALE) return (es, valores) => interpolar(es, valores);
   const catalogo = catalogos[locale];
-  return (es, valores) => traducir(catalogo, es, valores);
+  return (es, valores) => traducir(catalogo, es, valores, locale);
 }

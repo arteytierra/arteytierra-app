@@ -126,6 +126,7 @@
  * fuente que `solar.ts` publicaba como «ángulo óptimo».
  */
 
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { declinacion, posicionSolar } from './arco_solar';
 import type { Aviso } from './aviso';
 import { AZIMUT_DE_RUMBO, RUMBOS } from './viento';
@@ -512,7 +513,7 @@ export function periodoSobrecalentado(
     meses,
     indices,
     mes_pico,
-    criterio: `Máxima media del mes por encima de Tcomf + ${BANDA_80_C / 2} °C, con Tcomf = ${ADAPTATIVO_PENDIENTE}·Tmedia + ${ADAPTATIVO_CONSTANTE_C} °C`,
+    criterio: `Máxima media del mes por encima de Tcomf + ${formatearNumero(BANDA_80_C / 2)} °C, con Tcomf = ${formatearNumero(ADAPTATIVO_PENDIENTE)}·Tmedia + ${formatearNumero(ADAPTATIVO_CONSTANTE_C)} °C`,
     fuente: FUENTE_ADAPTATIVO,
     advertencias,
   };
@@ -637,9 +638,9 @@ export function costoDeLaSimetria(p: PeriodoSobrecalentado): CostoDeLaSimetria |
           clave: AVISOS.simetriaDelSol,
           datos: {
             dia:        parte.dia,
-            tmaxMes:    mi.tmax_c.toFixed(1),
-            tmaxGemelo: mg.tmax_c.toFixed(1),
-            dif:        Math.abs(dif).toFixed(1),
+            tmaxMes:    formatearDecimales(mi.tmax_c, 1),
+            tmaxGemelo: formatearDecimales(mg.tmax_c, 1),
+            dif:        formatearDecimales(Math.abs(dif), 1),
           },
           rotulos: { mes: mi.nombre, mesGemelo: parte.mes, gemelo: mg.nombre },
         },
@@ -842,8 +843,8 @@ export function aleroDeUnaPared(
       clave: AVISOS.noLoDecideElMediodia,
       datos: {
         hora:   hhmm(critico.hora_reloj),
-        hsa:    Math.abs(critico.hsa).toFixed(0),
-        frente: (frente * 100).toFixed(0),
+        hsa:    formatearDecimales(Math.abs(critico.hsa), 0),
+        frente: formatearDecimales(frente * 100, 0),
       },
     });
   }
@@ -1022,7 +1023,7 @@ export function desempenoAlero(
     horas_con_sol: (n * paso) / meses.length,
     nota: {
       clave: AVISOS.desempeno,
-      datos: { pesado: pctPesado.toFixed(0), crudo: pct.toFixed(0) },
+      datos: { pesado: formatearDecimales(pctPesado, 0), crudo: formatearDecimales(pct, 0) },
     },
   };
 }
@@ -1077,7 +1078,7 @@ export function inclinacionPanel(lat: number): InclinacionPanel | null {
   if (piso) {
     advertencias.push({
       clave: AVISOS.pisoDeLluvia,
-      datos: { grados: mag.toFixed(1), piso: INCLINACION_MIN_LLUVIA },
+      datos: { grados: formatearDecimales(mag, 1), piso: INCLINACION_MIN_LLUVIA },
     });
   }
   advertencias.push({ clave: AVISOS.estimacionPorLatitud });
@@ -1156,7 +1157,7 @@ export function controlSolar(
       clave: AVISOS.mediodiaCorrido,
       datos: {
         hora:    tabla.mediodia_reloj,
-        minutos: Math.abs(tabla.desfase_min).toFixed(0),
+        minutos: formatearDecimales(Math.abs(tabla.desfase_min), 0),
       },
     });
   }

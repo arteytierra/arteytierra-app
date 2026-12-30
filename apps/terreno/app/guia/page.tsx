@@ -457,7 +457,7 @@ export default async function GuidePage() {
                     {plan.seats > 1 ? ` · ${t('{n} cuentas', { n: plan.seats })}` : ''}
                     {plan.id === 'semilla'
                       ? ` · ${t('el relieve, hasta {ha} ha', {
-                          ha: String(ACEQUIA_TOPO_SEMILLA_HA).replace('.', ','),
+                          ha: ACEQUIA_TOPO_SEMILLA_HA,
                         })}`
                       : ''}
                   </p>
@@ -509,11 +509,11 @@ export default async function GuidePage() {
                       ? t('el paso del archivo que subas')
                       : PASO_FINO_RELIEVE[f] != null
                         ? t('~{fino} a {grueso} m de paso', {
-                            fino: String(PASO_FINO_RELIEVE[f]).replace('.', ','),
-                            grueso: String(PASO_RELIEVE[f]).replace('.', ','),
+                            fino: PASO_FINO_RELIEVE[f],
+                            grueso: PASO_RELIEVE[f],
                           })
                         : t('~{paso} m de paso', {
-                            paso: String(PASO_RELIEVE[f]).replace('.', ','),
+                            paso: PASO_RELIEVE[f],
                           })}
                   </span>
                 </div>

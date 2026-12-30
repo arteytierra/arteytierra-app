@@ -25,7 +25,7 @@
  */
 'use client';
 
-import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import {
   type Distribucion,
@@ -618,7 +618,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                 sub={t('{dias} días, {lluvia} mm de lluvia', {
                   dias: res.dias, lluvia: Math.round(res.lluvia_mm),
                 })} />
-              <Dato label={t('Sed de la temporada')} valor={res.indice !== null ? res.indice.toFixed(2) : '—'}
+              <Dato label={t('Sed de la temporada')} valor={res.indice !== null ? formatearDecimales(res.indice, 2) : '—'}
                 sub={t('T/Tp: 1,00 es agua sin limitar')} />
             </div>
 
@@ -637,7 +637,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                     <>
                       {' '}
                       {tr('La banda salió *{ancho} veces ancha* porque la temporada fue seca: ahí el perfil no se recarga y recuerda con qué empezó, así que ningún mes extra de historia la cierra. Lo que la cierra es medir el agua del suelo cuando arranca el rebrote.', {
-                        ancho: anchoBanda.toFixed(1),
+                        ancho: formatearDecimales(anchoBanda, 1),
                       }, texto => <b>{texto}</b>)}
                     </>
                   )}
@@ -666,7 +666,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
             <div className="rounded-lg border border-bone-200 bg-white p-2.5 space-y-2">
               <p className="text-[10px] text-ink-700/70 leading-relaxed">
                 {tr('*Ese corte es de un año.* El techo del sitio repartido en las temporadas que de verdad pasaron dice cuánto forraje hubo en cada una, y con eso se puede elegir para qué año dimensionar el rodeo. En el sitio donde este modelo está validado, un año bueno dio *{ancho} veces* el forraje de uno malo.', {
-                  ancho: EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.ancho.toFixed(1),
+                  ancho: formatearDecimales(EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.ancho, 1),
                 }, texto => <b>{texto}</b>)}
               </p>
 
@@ -751,7 +751,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                                 <span className="text-[10px] text-ink-700/70">{rotulo}</span>
                                 <span className="block text-[9px] text-ink-700/50 leading-tight">
                                   {t('{glosa} — fue {anio}, índice {indice}', {
-                                    glosa, anio: a.anio, indice: a.indice.toFixed(2),
+                                    glosa, anio: a.anio, indice: formatearDecimales(a.indice, 2),
                                   })}
                                 </span>
                               </span>

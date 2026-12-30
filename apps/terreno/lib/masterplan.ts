@@ -6,7 +6,7 @@
  *
  * ⚠️ Resultados orientativos (SRTM 30m). Verificar en campo.
  */
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import * as turf from '@turf/turf';
 import type { Aviso } from './aviso';
 import type { DatosShader, CeldaShader } from './shaders';
@@ -216,7 +216,7 @@ export function dimensionarItem(item: ItemPrograma): Dimensionado {
       area_m2: ha * 10_000,
       detalle: {
         clave:   AVISOS.pastoreo,
-        datos:   { cabezas, ev: ev.toFixed(1), recept, ha: ha.toFixed(1) },
+        datos:   { cabezas, ev: formatearDecimales(ev, 1), recept, ha: formatearDecimales(ha, 1) },
         rotulos: { especie: EQUIV_EV[especie].label },
       },
     };
@@ -238,7 +238,7 @@ export function dimensionarItem(item: ItemPrograma): Dimensionado {
         datos: {
           ha:     haRiego,
           m3:     formatearNumero(volumen),
-          espejo: (espejo / 10_000).toFixed(2),
+          espejo: formatearDecimales(espejo / 10_000, 2),
           prof:   PROFUNDIDAD_RESERVORIO_M,
         },
       },
@@ -821,7 +821,7 @@ export function calcularMasterPlan(
       tipo:    item.tipo,
       nombre:  {
         clave:   AVISOS.nombreConArea,
-        datos:   { ha: (areaReal / 10_000).toFixed(1) },
+        datos:   { ha: formatearDecimales(areaReal / 10_000, 1) },
         rotulos: { que: def.label },
       },
       vertices,

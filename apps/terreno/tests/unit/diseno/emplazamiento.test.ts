@@ -678,7 +678,7 @@ describe('el campo de infiltración (15A NCAC 18A + EPA)', () => {
 
   it('avisa siempre de los dos factores de seguridad que se cancelan sólo en una vivienda', () => {
     const c = campoDeInfiltracion(3, { arcilla_pct: 18, arena_pct: 40, limo_pct: 42 })!;
-    expect(c.advertencias.some(a => textoDeAviso(a).includes('2.3') && textoDeAviso(a).includes('3.6'))).toBe(true);
+    expect(c.advertencias.some(a => textoDeAviso(a).includes('2,3') && textoDeAviso(a).includes('3,6'))).toBe(true);
     expect(c.advertencias.some(a => textoDeAviso(a).includes('no se cancelan'))).toBe(true);
   });
 

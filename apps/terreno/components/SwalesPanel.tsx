@@ -1,6 +1,6 @@
 'use client';
 
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useEffect, useMemo } from 'react';
 import { Ruler, Droplets, ArrowRight, AlertTriangle, Sparkles, SlidersHorizontal, Timer, Shovel, TriangleAlert, BookOpen } from 'lucide-react';
 import type {
@@ -229,20 +229,20 @@ export function SwalesPanel({
           {manual ? t('Calculado del predio (referencia)') : t('Calculado de tu predio')}
         </p>
         <div className="grid grid-cols-3 gap-1.5 text-center">
-          <Auto n={hidro.cn.toFixed(0)} u={t('CN compuesto')}
+          <Auto n={formatearDecimales(hidro.cn, 0)} u={t('CN compuesto')}
             nota={hidro.grupoAsumido
               ? t('grupo {grupo} (asumido)', { grupo: hidro.grupo })
               : t('grupo {grupo}', { grupo: hidro.grupo })} />
           <Auto n={Math.round(hidro.precip_mm).toString()} u={t('mm de lluvia')}
             nota={t('T{T} en 24 h', { T: hidro.periodoRetorno })} />
-          <Auto n={hidro.coef.toFixed(2)} u={t('coef. escorrentía')}
+          <Auto n={formatearDecimales(hidro.coef, 2)} u={t('coef. escorrentía')}
             nota={t('escurren {mm} mm', { mm: hidro.escurrimiento_mm })} />
         </div>
         {hidro.composicion.length > 0 && (
           <p className="text-[9px] text-ink-700/55 leading-tight">
             {t('CN ponderado por cobertura: {lista}', {
               lista: hidro.composicion.slice(0, 3)
-                .map(c => `${t(c.nombre)} ${c.pct}% (CN ${c.cn})`).join(' · ')
+                .map(c => `${t(c.nombre)} ${formatearNumero(c.pct)}% (CN ${formatearNumero(c.cn)})`).join(' · ')
                 + (hidro.composicion.length > 3 ? ' …' : ''),
             })}
           </p>
@@ -290,7 +290,7 @@ export function SwalesPanel({
           <Campo label={t('Coeficiente de escorrentía')} sufijo=""
             value={coef} min={0.05} max={0.95} step={0.05} onChange={setCoef}
             ayuda={t('Automático sería {coef} (SCS-CN {cn} sobre {mm} mm).', {
-              coef: hidro.coef.toFixed(2), cn: hidro.cn.toFixed(0),
+              coef: formatearDecimales(hidro.coef, 2), cn: formatearDecimales(hidro.cn, 0),
               mm: Math.round(hidro.precip_mm) })} />
         </div>
       )}
@@ -383,13 +383,13 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
               className="w-full accent-teal-700 mt-1"
             />
             <span className="flex items-center justify-between text-[8px] text-ink-700/45 tabular-nums">
-              <span>{rec.min} m</span>
+              <span>{formatearNumero(rec.min)} m</span>
               <span className={enSugerido ? 'text-teal-700 font-semibold' : ''}>
                 {enSugerido
                   ? t('valor recomendado')
                   : t('recomendado {m} m', { m: rec.valor })}
               </span>
-              <span>{rec.max} m</span>
+              <span>{formatearNumero(rec.max)} m</span>
             </span>
           </div>
 
@@ -572,7 +572,7 @@ function ReplanteoSwales({ b, fuenteRelieve, pasoFuenteRelieveM }: {
             {orden.map((o, k) => (
               <option key={o.i} value={k}>
                 {t('Cota {cota} m · {largo} m',
-                   { cota: o.s.cota.toFixed(2), largo: Math.round(o.s.longitud_m) })}
+                   { cota: formatearDecimales(o.s.cota, 2), largo: Math.round(o.s.longitud_m) })}
               </option>
             ))}
           </select>
@@ -721,7 +721,7 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
     <label className="block">
       <span className="flex items-center justify-between text-[11px] text-ink-700/80">
         <span>{label}</span>
-        <span className="tabular-nums font-semibold text-ink-900">{value}{sufijo && ` ${sufijo}`}</span>
+        <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(value)}{sufijo && ` ${sufijo}`}</span>
       </span>
       <input type="range" min={min} max={max} step={step} value={value}
         onChange={e => onChange(+e.target.value)}

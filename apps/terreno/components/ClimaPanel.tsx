@@ -1,6 +1,6 @@
 'use client';
 
-import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useCallback } from 'react';
 import { Cloud, Loader2, ExternalLink, Wind, Thermometer, Droplets, Sun, Snowflake, Gauge, Navigation, CloudRain, TriangleAlert, CalendarClock, Mountain } from 'lucide-react';
 import { obtenerClima, centroide, weatherSparkURL, MESES, type DatosClima, type MesDato, type CalibracionPrecip } from '@/lib/clima';
@@ -13,6 +13,7 @@ import { Cautela } from './Cautela';
 import type { Mojon } from '@/lib/types';
 import { avisoGuardado, avisosGuardados } from '@/lib/aviso';
 import { diaYMes } from '@/lib/fechaCorta';
+import { leerNumeroEscrito, numeroParaEditar } from '@/lib/numeroEscrito';
 import { decirFuente } from '@/lib/fuenteDicha';
 import { useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
@@ -203,7 +204,7 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
                   <div className="text-right shrink-0">
                     <p className="text-[10px] uppercase tracking-wide text-bone-50/70">{t('Aridez')}</p>
                     <p className="text-sm font-bold">{t(datos.aridez.clase)}</p>
-                    <p className="text-[10px] font-mono text-bone-50/70">P/ETP {datos.aridez.valor}</p>
+                    <p className="text-[10px] font-mono text-bone-50/70">P/ETP {formatearNumero(datos.aridez.valor)}</p>
                   </div>
                 )}
               </div>
@@ -336,17 +337,17 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
             <StatCard
               icon={<Droplets className="w-3.5 h-3.5" />}
               label={t('Precipitación')}
-              value={`${datos.precip_anual_mm} mm`}
+              value={`${formatearNumero(datos.precip_anual_mm)} mm`}
               sub={buscandoCHIRPS && !calibracion ? t('anual · afinando…') : t('anual')}
               color="water"
             />
-            <StatCard icon={<Thermometer className="w-3.5 h-3.5" />} label={t('Temperatura')} value={`${datos.tmean_anual_c}°C`}    sub={t('media anual')} color="sun" />
+            <StatCard icon={<Thermometer className="w-3.5 h-3.5" />} label={t('Temperatura')} value={`${formatearNumero(datos.tmean_anual_c)}°C`}    sub={t('media anual')} color="sun" />
             {datos.rh_anual_pct !== undefined && (
-              <StatCard icon={<Droplets className="w-3.5 h-3.5" />} label={t('Humedad rel.')} value={`${datos.rh_anual_pct}%`}    sub={t('media anual')} color="water" />
+              <StatCard icon={<Droplets className="w-3.5 h-3.5" />} label={t('Humedad rel.')} value={`${formatearNumero(datos.rh_anual_pct)}%`}    sub={t('media anual')} color="water" />
             )}
-            <StatCard icon={<Droplets className="w-3.5 h-3.5" />} label="ETP"           value={`${datos.etp_anual_mm} mm`}     sub={t('anual Hargreaves')} color="clay" />
+            <StatCard icon={<Droplets className="w-3.5 h-3.5" />} label="ETP"           value={`${formatearNumero(datos.etp_anual_mm)} mm`}     sub={t('anual Hargreaves')} color="clay" />
             {datos.rad_anual_kwh !== undefined && (
-              <StatCard icon={<Sun className="w-3.5 h-3.5" />}    label={t('Radiación')}      value={`${datos.rad_anual_kwh}`}        sub={t('kWh/m²/día')} color="sun" />
+              <StatCard icon={<Sun className="w-3.5 h-3.5" />}    label={t('Radiación')}      value={`${formatearNumero(datos.rad_anual_kwh)}`}        sub={t('kWh/m²/día')} color="sun" />
             )}
             {/* El rumbo NO pasa por `t()`: lo vuelve a leer `azimutDeRumbo`
                 para orientar una cortina. Ver el docblock de arriba. */}
@@ -406,13 +407,13 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
           {/* Indicadores agronómicos */}
           <div className="grid grid-cols-3 gap-2">
             {datos.gdd_anual !== undefined && (
-              <MiniStat icon={<Gauge className="w-3 h-3" />} label="GDD" value={`${datos.gdd_anual}`} sub={t('base 10°C')} />
+              <MiniStat icon={<Gauge className="w-3 h-3" />} label="GDD" value={`${formatearNumero(datos.gdd_anual)}`} sub={t('base 10°C')} />
             )}
             {datos.amplitud_anual_c !== undefined && (
-              <MiniStat icon={<Thermometer className="w-3 h-3" />} label={t('Amplitud')} value={`${datos.amplitud_anual_c}°C`} sub={t('térmica')} />
+              <MiniStat icon={<Thermometer className="w-3 h-3" />} label={t('Amplitud')} value={`${formatearNumero(datos.amplitud_anual_c)}°C`} sub={t('térmica')} />
             )}
             {datos.viento_max_ms !== undefined && (
-              <MiniStat icon={<Wind className="w-3 h-3" />} label={t('Racha máx.')} value={`${datos.viento_max_ms}`} sub="m/s" />
+              <MiniStat icon={<Wind className="w-3 h-3" />} label={t('Racha máx.')} value={`${formatearNumero(datos.viento_max_ms)}`} sub="m/s" />
             )}
           </div>
 
@@ -594,7 +595,7 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
             {tormenta.recurrencias.map(r => (
               <div key={r.periodo_retorno} className="bg-water-500/8 rounded-lg py-1.5 text-center">
                 <p className="text-[9px] text-ink-700/60">{t('T {n} años', { n: r.periodo_retorno })}</p>
-                <p className="font-mono text-xs font-bold text-water-800">{r.mm} mm</p>
+                <p className="font-mono text-xs font-bold text-water-800">{formatearNumero(r.mm)} mm</p>
               </div>
             ))}
           </div>
@@ -638,7 +639,7 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
         {/* Sequía + variabilidad + calor */}
         <div className="border-t border-bone-200 pt-2 grid grid-cols-3 gap-2">
           <MiniStat icon={<CalendarClock className="w-3 h-3" />} label={t('Racha seca')} value={`${sequia.racha_anual_p50}d`} sub={t('máx {n}d', { n: sequia.racha_max_dias })} />
-          <MiniStat icon={<Droplets className="w-3 h-3" />} label={t('Lluvia CV')} value={`${precip_anual.cv_pct}%`} sub={`${precip_anual.min_mm}–${precip_anual.max_mm}mm`} />
+          <MiniStat icon={<Droplets className="w-3 h-3" />} label={t('Lluvia CV')} value={`${formatearNumero(precip_anual.cv_pct)}%`} sub={`${formatearNumero(precip_anual.min_mm)}–${formatearNumero(precip_anual.max_mm)}mm`} />
           <MiniStat icon={<Thermometer className="w-3 h-3" />} label={t('Calor')} value={`${calor.dias_ge_35}d`} sub={t('≥35°C/año')} />
         </div>
 
@@ -712,7 +713,7 @@ function GraficoMensual({ meses }: { meses: MesDato[] }) {
         <div className="flex items-end gap-0.5" style={{ height: H }}>
           {meses.map((m, i) => (
             <div key={i} className="flex-1 flex items-end gap-px">
-              <div className="flex-1 flex flex-col justify-end" title={`${t(m.mes)}: ${m.precip_mm} mm`}>
+              <div className="flex-1 flex flex-col justify-end" title={`${t(m.mes)}: ${formatearNumero(m.precip_mm)} mm`}>
                 <div className="bg-water-500 rounded-t-sm opacity-80" style={{ height: (m.precip_mm / maxVal) * H, minHeight: 1 }} />
               </div>
               <div className="flex-1 flex flex-col justify-end" title={t('ETP {mes}: {mm} mm', { mes: t(m.mes), mm: m.etp_mm })}>
@@ -746,7 +747,7 @@ function RosaVientos({ meses }: { meses: MesDato[] }) {
         {meses.map((m, i) => {
           const intensidad = m.viento_ms / maxV; // 0..1
           return (
-            <div key={i} className="flex flex-col items-center gap-0.5 py-1 rounded-lg bg-bone-50" title={`${t(m.mes)}: ${m.viento_dir ?? '—'} · ${m.viento_ms} m/s${m.viento_max_ms ? ` (${t('máx')} ${m.viento_max_ms})` : ''}`}>
+            <div key={i} className="flex flex-col items-center gap-0.5 py-1 rounded-lg bg-bone-50" title={`${t(m.mes)}: ${m.viento_dir ?? '—'} · ${formatearNumero(m.viento_ms)} m/s${m.viento_max_ms ? ` (${t('máx')} ${formatearNumero(m.viento_max_ms)})` : ''}`}>
               <span className="text-[9px] text-ink-700/60 font-medium">{t(m.mes)}</span>
               {/* Flecha de procedencia del viento */}
               <svg viewBox="0 0 24 24" className="w-5 h-5" style={{ transform: `rotate(${(m.viento_dir_deg ?? 0)}deg)` }}>
@@ -754,7 +755,7 @@ function RosaVientos({ meses }: { meses: MesDato[] }) {
                   strokeLinecap="round" strokeLinejoin="round" opacity={0.4 + intensidad * 0.6} />
               </svg>
               <span className="text-[9px] font-semibold text-moss-900">{m.viento_dir ?? '—'}</span>
-              <span className="text-[8px] font-mono text-ink-700/50">{m.viento_ms}</span>
+              <span className="text-[8px] font-mono text-ink-700/50">{formatearNumero(m.viento_ms)}</span>
             </div>
           );
         })}
@@ -816,7 +817,7 @@ function BalanceHidrico({ meses }: { meses: MesDato[] }) {
               const pos = m.balance_mm >= 0;
               const h = (Math.abs(m.balance_mm) / maxAbs) * H;
               return (
-                <div key={i} className="flex-1 flex flex-col" title={`${t(m.mes)}: ${m.balance_mm > 0 ? '+' : ''}${m.balance_mm} mm`}>
+                <div key={i} className="flex-1 flex flex-col" title={`${t(m.mes)}: ${m.balance_mm > 0 ? '+' : ''}${formatearNumero(m.balance_mm)} mm`}>
                   <div className="flex-none flex items-end justify-center" style={{ height: H }}>
                     {pos && <div className="w-full bg-moss-500 rounded-t-sm opacity-80" style={{ height: h, minHeight: pos ? 1 : 0 }} />}
                   </div>
@@ -856,13 +857,13 @@ function BalanceHidrico({ meses }: { meses: MesDato[] }) {
             {meses.map((m, i) => (
               <tr key={i} className={`border-t border-bone-200/50 ${i % 2 === 0 ? '' : 'bg-bone-50/60'}`}>
                 <td className="px-3 py-1.5 font-medium text-ink-700">{t(m.mes)}</td>
-                <td className="px-2 py-1.5 text-right font-mono text-water-500">{m.precip_mm}</td>
-                <td className="px-2 py-1.5 text-right font-mono text-clay-700">{m.etp_mm}</td>
+                <td className="px-2 py-1.5 text-right font-mono text-water-500">{formatearNumero(m.precip_mm)}</td>
+                <td className="px-2 py-1.5 text-right font-mono text-clay-700">{formatearNumero(m.etp_mm)}</td>
                 <td className={`px-2 py-1.5 text-right font-mono font-semibold ${m.balance_mm >= 0 ? 'text-moss-700' : 'text-clay-700'}`}>
-                  {m.balance_mm > 0 ? '+' : ''}{m.balance_mm}
+                  {m.balance_mm > 0 ? '+' : ''}{formatearNumero(m.balance_mm)}
                 </td>
-                <td className="px-2 py-1.5 text-right font-mono text-ink-700/70">{m.tmean_c}°C</td>
-                {hayRH && <td className="px-3 py-1.5 text-right font-mono text-water-500">{m.rh_pct !== undefined ? `${m.rh_pct}%` : '—'}</td>}
+                <td className="px-2 py-1.5 text-right font-mono text-ink-700/70">{formatearNumero(m.tmean_c)}°C</td>
+                {hayRH && <td className="px-3 py-1.5 text-right font-mono text-water-500">{m.rh_pct !== undefined ? `${formatearNumero(m.rh_pct)}%` : '—'}</td>}
               </tr>
             ))}
           </tbody>
@@ -895,23 +896,23 @@ function CalibracionPrecipBloque({
   const t  = useTextos();
   const oracion = useOracion();
   const tr = useTextosRicos();
-  const [anual, setAnual]   = useState(calibracion?.anual_mm ? String(calibracion.anual_mm) : '');
+  const [anual, setAnual]   = useState(calibracion?.anual_mm ? numeroParaEditar(calibracion.anual_mm) : '');
   const [fuente, setFuente] = useState(calibracion?.fuente ?? '');
   const [abierto, setAbierto] = useState(false);
   const [mensual, setMensual] = useState<string[]>(
-    calibracion?.mensual_mm?.map(String) ?? Array(12).fill(''),
+    calibracion?.mensual_mm?.map(numeroParaEditar) ?? Array(12).fill(''),
   );
 
   const factor = calibracion && precipCruda ? precipActual / precipCruda : null;
   const quebrado = (pendientePct ?? 0) > 8;
 
   const aplicarAnual = () => {
-    const v = parseFloat(anual.replace(',', '.'));
-    if (Number.isFinite(v) && v > 0) onCalibracion({ modo: 'anual', anual_mm: v, fuente: fuente.trim() || undefined, origen: 'manual' });
+    const v = leerNumeroEscrito(anual);
+    if (v !== null && v > 0) onCalibracion({ modo: 'anual', anual_mm: v, fuente: fuente.trim() || undefined, origen: 'manual' });
   };
   const aplicarMensual = () => {
-    const vals = mensual.map(s => parseFloat(s.replace(',', '.')));
-    if (vals.every(v => Number.isFinite(v) && v >= 0)) {
+    const vals = mensual.map(leerNumeroEscrito);
+    if (vals.every((v): v is number => v !== null && v >= 0)) {
       onCalibracion({ modo: 'mensual', mensual_mm: vals, fuente: fuente.trim() || undefined, origen: 'manual' });
     }
   };
@@ -943,7 +944,7 @@ function CalibracionPrecipBloque({
               ? t('Afinada a {mm} mm/año', { mm: precipActual })
               : t('Calibrada a {mm} mm/año', { mm: precipActual })}
             {precipCruda ? ' ' + t('· la grilla de ~50 km daba {mm} mm', { mm: precipCruda }) : null}
-            {factor ? ` (×${factor.toFixed(2)})` : null}
+            {factor ? ` (×${formatearDecimales(factor, 2)})` : null}
           </p>
           {/* El nombre de la fuente lo escribe quien calibra —«estación del
               vecino»—, así que no pasa por `t()`: es un dato, no un rótulo. */}
@@ -974,13 +975,13 @@ function CalibracionPrecipBloque({
             <p className="text-[11px] text-clay-700 flex gap-1.5">
               <TriangleAlert className="w-3.5 h-3.5 shrink-0 mt-0.5" />
               {t('Pendiente media {pct} %: terreno quebrado, conviene calibrar.',
-                 { pct: pendientePct!.toFixed(0) })}
+                 { pct: formatearDecimales(pendientePct!, 0) })}
             </p>
           )}
           <div className="flex items-end gap-1.5">
             <label className="flex-1">
               <span className="block text-[10px] text-ink-700/50 uppercase tracking-wide mb-0.5">{t('Lluvia anual conocida (mm)')}</span>
-              <input className={inputCls} value={anual} onChange={e => setAnual(e.target.value)} placeholder={precipCruda ? String(precipCruda) : '850'} inputMode="decimal" />
+              <input className={inputCls} value={anual} onChange={e => setAnual(e.target.value)} placeholder={precipCruda ? numeroParaEditar(precipCruda) : '850'} inputMode="decimal" />
             </label>
             <button onClick={aplicarAnual} className="px-2.5 py-1 rounded bg-moss-700 hover:bg-moss-900 text-bone-50 text-xs font-medium transition-colors">
               {t('Aplicar')}

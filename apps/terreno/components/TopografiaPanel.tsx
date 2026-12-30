@@ -1,6 +1,6 @@
 'use client';
 
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useCallback, useEffect, useRef } from 'react';
 import { Mountain, Loader2, ArrowDown, ArrowRight, Grid3x3 } from 'lucide-react';
 import { obtenerTopografia, rotuloResolucion, topografiaConGrillaDensa, type DatosTopografia } from '@/lib/topografia';
@@ -45,7 +45,7 @@ function PuntosExtremos({ datos }: { datos: DatosTopografia }) {
   const t = useTextos();
   const tr = useTextosRicos();
   const { desde, hacia } = datos.escurrimiento;
-  const cotas = { cota_alto: desde.elevation.toFixed(0), cota_bajo: hacia.elevation.toFixed(0) };
+  const cotas = { cota_alto: formatearDecimales(desde.elevation, 0), cota_bajo: formatearDecimales(hacia.elevation, 0) };
   const enMono = (x: string) => <span className="font-mono font-medium text-ink-900">{x}</span>;
   return (
     <span>
@@ -145,10 +145,10 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
 
           {/* Tarjetas de resumen */}
           <div className="grid grid-cols-2 gap-2">
-            <TopoCard label={t('Elevación mín.')} value={`${datos.elev_min.toFixed(0)} m`}  sub="s.n.m." />
-            <TopoCard label={t('Elevación máx.')} value={`${datos.elev_max.toFixed(0)} m`}  sub="s.n.m." />
-            <TopoCard label={t('Desnivel')}        value={`${datos.desnivel.toFixed(1)} m`} sub={t('max − min')} />
-            <TopoCard label={t('Elev. media')}     value={`${datos.elev_media.toFixed(0)} m`}
+            <TopoCard label={t('Elevación mín.')} value={`${formatearDecimales(datos.elev_min, 0)} m`}  sub="s.n.m." />
+            <TopoCard label={t('Elevación máx.')} value={`${formatearDecimales(datos.elev_max, 0)} m`}  sub="s.n.m." />
+            <TopoCard label={t('Desnivel')}        value={`${formatearDecimales(datos.desnivel, 1)} m`} sub={t('max − min')} />
+            <TopoCard label={t('Elev. media')}     value={`${formatearDecimales(datos.elev_media, 0)} m`}
                       sub={datos.base === 'grilla_densa' ? t('del predio') : t('de la muestra')} />
           </div>
 
@@ -167,11 +167,11 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
                     la pantalla mostrara 3,2 % y 6,9 % con el mismo nombre. */}
                 <span className="text-ink-700/60">{t('Pendiente general')}</span>
                 <p className="font-mono font-bold text-sm text-ink-900">
-                  {datos.pendiente_pct.toFixed(1)}%
+                  {formatearDecimales(datos.pendiente_pct, 1)}%
                 </p>
                 <p className="text-ink-700/50">
                   {t('{grados}° · de la punta más alta a la más baja', {
-                    grados: datos.pendiente_grados.toFixed(1),
+                    grados: formatearDecimales(datos.pendiente_grados, 1),
                   })}
                 </p>
               </div>
@@ -284,9 +284,9 @@ function ElevacionChart({ puntos }: { puntos: DatosTopografia['puntos'] }) {
             const h = ((p.elevation - minE) / rango) * (HEIGHT - 10) + 10;
             return (
               <div key={i} className="flex-1 flex flex-col items-center gap-0.5"
-                title={`M${p.etiqueta}: ${p.elevation.toFixed(0)} m`}>
+                title={`M${p.etiqueta}: ${formatearDecimales(p.elevation, 0)} m`}>
                 <span className="text-[9px] font-mono text-ink-700/70 leading-none">
-                  {p.elevation.toFixed(0)}
+                  {formatearDecimales(p.elevation, 0)}
                 </span>
                 <div
                   className="w-full bg-moss-700 rounded-t-sm"
@@ -305,8 +305,8 @@ function ElevacionChart({ puntos }: { puntos: DatosTopografia['puntos'] }) {
           ))}
         </div>
         <div className="flex justify-between text-[9px] text-ink-700/40 mt-0.5">
-          <span>{t('min {cota} m', { cota: minE.toFixed(0) })}</span>
-          <span>{t('max {cota} m', { cota: maxE.toFixed(0) })}</span>
+          <span>{t('min {cota} m', { cota: formatearDecimales(minE, 0) })}</span>
+          <span>{t('max {cota} m', { cota: formatearDecimales(maxE, 0) })}</span>
         </div>
       </div>
     </div>

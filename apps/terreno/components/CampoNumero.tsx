@@ -10,7 +10,7 @@
  */
 import { useState } from 'react';
 import { formatearHasta } from '@arteytierra/i18n/numeros';
-import { leerNumeroEscrito } from '@/lib/numeroEscrito';
+import { leerNumeroEscrito, numeroParaEditar } from '@/lib/numeroEscrito';
 
 export function CampoNumero({ valor, alCambiar, rotulo, vacio = '0', falta = false }: {
   /** Cero se ve vacío, con `vacio` de fondo. */
@@ -30,7 +30,7 @@ export function CampoNumero({ valor, alCambiar, rotulo, vacio = '0', falta = fal
       title={rotulo}
       placeholder={vacio}
       value={texto ?? (valor === 0 ? '' : formatearHasta(valor, 2))}
-      onFocus={() => setTexto(valor === 0 ? '' : String(Math.round(valor * 100) / 100).replace('.', ','))}
+      onFocus={() => setTexto(valor === 0 ? '' : numeroParaEditar(valor))}
       onBlur={() => setTexto(null)}
       onChange={e => {
         setTexto(e.target.value);

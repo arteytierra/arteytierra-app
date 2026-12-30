@@ -346,6 +346,9 @@ export interface ContrasteRed {
 /**
  * Pasa a L/min el caudal que la Red de servicios imprime como etiqueta.
  *
+ * Sólo para los proyectos guardados sin `caudal_ls`: esas etiquetas se armaban
+ * con el número pelado, así que el separador que traen es siempre el decimal.
+ *
  * Devuelve `null` cuando no se puede leer, que es una respuesta y no un error:
  * inventar una unidad acá cambiaría el veredicto por un factor 60.
  */
@@ -373,8 +376,10 @@ export function contrastarRed(
   red: RedAguaResumen | null | undefined,
   demanda_l_dia: number,
 ): ContrasteRed | null {
-  const caudal = caudalALMin(red?.caudal ? textoDeAviso(avisoGuardado(red.caudal)) : null);
-  if (caudal === null || !(demanda_l_dia > 0)) return null;
+  const caudal = red?.caudal_ls != null
+    ? red.caudal_ls * 60
+    : caudalALMin(red?.caudal ? textoDeAviso(avisoGuardado(red.caudal)) : null);
+  if (caudal === null || !(caudal > 0) || !(demanda_l_dia > 0)) return null;
 
   const techo = caudal * 1440;
   const horas = demanda_l_dia / (caudal * 60);

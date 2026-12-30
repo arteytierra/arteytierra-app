@@ -125,8 +125,8 @@ describe('la planilla del muro de la represa', () => {
     const p = planillaDeMuro(base)!;
     expect(p.renglones.every(r => r.cota_diseno_m === 105.5)).toBe(true);
     const entrega = p.entrega.find(i => /proyecto contra/i.test(i.que))!;
-    expect(textoDeAviso(entrega.valor)).toMatch(/105\.00 m de proyecto/);
-    expect(textoDeAviso(entrega.valor)).toMatch(/105\.50 m/);
+    expect(textoDeAviso(entrega.valor)).toMatch(/105,00 m de proyecto/);
+    expect(textoDeAviso(entrega.valor)).toMatch(/105,50 m/);
   });
 
   it('Y LA COLUMNA Δ ES LA CORONA RESPECTO DEL MOJÓN, QUE ES LO QUE SE LLEVA AL CAMPO', () => {
@@ -140,7 +140,7 @@ describe('la planilla del muro de la represa', () => {
     // mira, y la entrega lo dice así en vez de confundir las dos cosas.
     const alt = p.entrega.find(i => /altura de relleno/i.test(i.que))!;
     expect(textoDeAviso(alt.valor)).toMatch(/menos la lectura de mira/);
-    expect(textoDeAviso(alt.valor)).toMatch(/0\.50 m/);          // el sobrealto, ya incluido
+    expect(textoDeAviso(alt.valor)).toMatch(/0,50 m/);          // el sobrealto, ya incluido
   });
 
   it('EL EJE DEL VERTEDERO ES UN RENGLÓN PROPIO, QUE ES LO QUE PIDE LA NORMA DE PRÁCTICA', () => {
@@ -161,7 +161,7 @@ describe('la planilla del muro de la represa', () => {
     // same hub». 104 − 108 = −4 m respecto de M1.
     const p = planillaDeMuro(base)!;
     const v = p.entrega.find(i => /vertedero/i.test(i.que))!;
-    expect(textoDeAviso(v.valor)).toMatch(/-4\.00 m/);
+    expect(textoDeAviso(v.valor)).toMatch(/-4,00 m/);
   });
 
   it('SI EL MURO SE DIMENSIONÓ CON OTRO LARGO QUE EL EJE DIBUJADO, LO DICE', () => {

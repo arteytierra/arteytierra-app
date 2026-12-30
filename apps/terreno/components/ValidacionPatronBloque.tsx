@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useState } from 'react';
 import { ChevronDown, Info, TriangleAlert, Compass, Droplets, Ruler } from 'lucide-react';
 import type { ValidacionPatron, VeredictoFila } from '@/lib/validacionPatron';
@@ -111,9 +112,9 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
               className="w-full flex items-center gap-2 px-2 py-1 text-[10px] hover:bg-bone-50 transition-colors text-left"
             >
               <span className="font-mono text-ink-700/45 w-8 shrink-0">#{f.i + 1}</span>
-              <span className="font-mono text-ink-900 w-14 shrink-0">{f.largo_m.toFixed(0)} m</span>
+              <span className="font-mono text-ink-900 w-14 shrink-0">{formatearDecimales(f.largo_m, 0)} m</span>
               <span className="font-mono text-ink-900 w-14 shrink-0">
-                {f.medible ? `${f.deriva_max_pct.toFixed(2)} %` : '—'}
+                {f.medible ? `${formatearDecimales(f.deriva_max_pct, 2)} %` : '—'}
               </span>
               <span className={`px-1.5 py-0.5 rounded-full font-semibold ${FILA[f.veredicto].clase}`}>
                 {t(FILA[f.veredicto].corto)}
@@ -126,7 +127,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
                 <div className="grid grid-cols-3 gap-1 text-[9px]">
                   <div className="bg-white rounded px-1.5 py-1">
                     <span className="text-ink-700/45">{t('Desnivel')}</span><br />
-                    <span className="font-mono font-bold text-ink-900">{f.desnivel_m.toFixed(2)} m</span>
+                    <span className="font-mono font-bold text-ink-900">{formatearDecimales(f.desnivel_m, 2)} m</span>
                   </div>
                   <div className="bg-white rounded px-1.5 py-1">
                     <span className="text-ink-700/45">{t('Tramos')}</span><br />
@@ -134,7 +135,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
                   </div>
                   <div className="bg-white rounded px-1.5 py-1">
                     <span className="text-ink-700/45">{t('Mínimo medible')}</span><br />
-                    <span className="font-mono font-bold text-ink-900">{f.resolucion_pct.toFixed(2)} %</span>
+                    <span className="font-mono font-bold text-ink-900">{formatearDecimales(f.resolucion_pct, 2)} %</span>
                   </div>
                 </div>
                 {f.sumideros.length > 0 && (
@@ -143,7 +144,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
                     <span>
                       {t('{cuantos} punto(s) bajo(s) adentro del surco. El más hondo pide {agua} m de agua para rebalsar.', {
                         cuantos: f.sumideros.length,
-                        agua: Math.max(...f.sumideros.map(s => s.prominencia_m)).toFixed(2),
+                        agua: formatearDecimales(Math.max(...f.sumideros.map(s => s.prominencia_m)), 2),
                       })}
                     </span>
                   </p>
@@ -153,7 +154,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
                     <Compass className="w-2.5 h-2.5 mt-[2px] shrink-0" />
                     <span>
                       {t(DESTINO[d.final] ?? DESTINO['sigue']!, {
-                        largo: d.largo_m, caida: d.caida_m.toFixed(1),
+                        largo: d.largo_m, caida: formatearDecimales(d.caida_m, 1),
                       })}
                     </span>
                   </p>
@@ -168,14 +169,14 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
         <Ruler className="w-2.5 h-2.5 shrink-0" />
         <span>
           {t('Banda {min}–{max} % · el modelo resuelve {resolucion} m de desnivel', {
-            min: banda.min_pct.toFixed(1),
-            max: banda.max_pct.toFixed(2),
-            resolucion: v.resolucion_m.toFixed(1),
+            min: formatearDecimales(banda.min_pct, 1),
+            max: formatearDecimales(banda.max_pct, 2),
+            resolucion: formatearDecimales(v.resolucion_m, 1),
           })}
           {v.largoParaElPiso_m !== null
             && t(' · el piso necesita {largo} m de surco', { largo: v.largoParaElPiso_m })}
           {v.sesgoD8
-            && t(' · D8 se desvía {desvio}° de media acá', { desvio: v.sesgoD8.desvio_medio_deg.toFixed(1) })}
+            && t(' · D8 se desvía {desvio}° de media acá', { desvio: formatearDecimales(v.sesgoD8.desvio_medio_deg, 1) })}
         </span>
       </div>
 
@@ -208,7 +209,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
           </p>
           <p>
             {tr('*Y hay un piso que no es del método, es del dato.* Con {resolucion} m de resolución vertical, una deriva chica no se distingue de cero hasta que el surco es largo. Cuando no se distingue, acequia no imprime el número: dice que no lo puede medir.', {
-              resolucion: v.resolucion_m.toFixed(1),
+              resolucion: formatearDecimales(v.resolucion_m, 1),
             })}
           </p>
           {v.fuentes.map((f, i) => <p key={i} className="text-ink-700/50">{f}</p>)}

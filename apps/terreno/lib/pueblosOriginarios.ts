@@ -1,3 +1,4 @@
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import type { Ubicacion } from './entorno';
 import { REGISTRO_AR } from './pueblosOriginariosAr';
 import { CENSO_AR } from './censoIndigena2022Ar';
@@ -359,7 +360,7 @@ export function casarNombre<T>(buscado: string, candidatos: T[], nombreDe: (t: T
  */
 export function porcentaje(parte: number, total: number): string {
   if (!total) return '—';
-  return (parte / total * 100).toFixed(1).replace('.', ',');
+  return formatearDecimales(parte / total * 100, 1);
 }
 
 /**

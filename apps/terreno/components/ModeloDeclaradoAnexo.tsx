@@ -32,7 +32,7 @@
  * `lib/aviso.ts`. Las **citas** —el GUM, el manual de Copernicus, el paper de
  * SRTM— no se traducen nunca: una cita traducida deja de poder buscarse.
  */
-import { formatearDecimales } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { Ruler, MountainSnow, ClipboardCheck, Scale } from 'lucide-react';
 
 import {
@@ -151,8 +151,8 @@ export function ModeloDeclaradoAnexo({ mojones, topo, numero = 'B' }: Props) {
                   absoluta:   inc.exactitud!.le90_abs_m,
                   relativa:   inc.exactitud!.le90_rel_m,
                   base:       t(inc.exactitud!.base_declarada!),
-                  uAbsoluta:  inc.u_absoluta!.toFixed(2),
-                  uRelativa:  inc.u_relativa!.toFixed(2),
+                  uAbsoluta:  formatearDecimales(inc.u_absoluta!, 2),
+                  uRelativa:  formatearDecimales(inc.u_relativa!, 2),
                 })}
           </li>
           <li>
@@ -273,7 +273,7 @@ function Magnitud({ d, icono, t }: { d: ModeloDeclarado; icono: React.ReactNode;
           {r.valorTexto} ± {r.uTexto} {d.unidad}
           {d.relativa != null && (
             <span className="font-sans font-normal text-xs text-ink-700/50">
-              {' '}({(d.relativa * 100).toFixed(0)} %, k = {d.k})
+              {' '}({formatearDecimales(d.relativa * 100, 0)} %, k = {formatearNumero(d.k)})
             </span>
           )}
         </p>
@@ -283,7 +283,7 @@ function Magnitud({ d, icono, t }: { d: ModeloDeclarado; icono: React.ReactNode;
           hectáreas son la unidad del campo, y el informe habla en hectáreas. */}
       {d.unidad === 'm²' && Math.abs(r.valor) >= 10_000 && (
         <p className="font-mono text-xs text-ink-700/60">
-          = {(r.valor / 10_000).toFixed(2)} ± {(r.u / 10_000).toFixed(2)} ha
+          = {formatearDecimales(r.valor / 10_000, 2)} ± {formatearDecimales(r.u / 10_000, 2)} ha
         </p>
       )}
 
@@ -316,7 +316,7 @@ function Magnitud({ d, icono, t }: { d: ModeloDeclarado; icono: React.ReactNode;
                   <td className={`py-1 px-2.5 text-xs font-mono text-right ${
                     c.fraccion < 0.005 ? 'text-moss-800' : 'text-ink-800'
                   }`}>
-                    {c.fraccion < 0.005 ? '0 %' : `${(c.fraccion * 100).toFixed(0)} %`}
+                    {c.fraccion < 0.005 ? '0 %' : `${formatearDecimales(c.fraccion * 100, 0)} %`}
                   </td>
                   <td className="py-1 px-2.5 text-xs text-ink-700/60 leading-snug">
                     {e ? traducirAviso(t, e.origen) : '—'}

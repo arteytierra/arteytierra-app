@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useCallback, useEffect } from 'react';
 import { Plus, Trash2, PenLine, Check, X, ChevronDown, RotateCcw } from 'lucide-react';
 import {
@@ -193,7 +194,7 @@ export function ZonificacionPanel({
         <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
           <div className="px-3 py-2 border-b border-bone-200">
             <p className="text-xs font-medium text-ink-700">
-              {t('Usos del suelo · {area} ha en total', { area: resumen.area_total_zonificada_ha.toFixed(4) })}
+              {t('Usos del suelo · {area} ha en total', { area: formatearDecimales(resumen.area_total_zonificada_ha, 4) })}
             </p>
           </div>
           <table className="w-full text-xs">
@@ -214,8 +215,8 @@ export function ZonificacionPanel({
                       <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ background: colorCat }} />
                       {t(cat.label)}
                     </td>
-                    <td className="px-2 py-1.5 text-right font-mono text-ink-900">{cat.area_ha.toFixed(4)}</td>
-                    <td className="px-3 py-1.5 text-right font-mono text-ink-700/60">{cat.porcentaje}%</td>
+                    <td className="px-2 py-1.5 text-right font-mono text-ink-900">{formatearDecimales(cat.area_ha, 4)}</td>
+                    <td className="px-3 py-1.5 text-right font-mono text-ink-700/60">{formatearNumero(cat.porcentaje)}%</td>
                   </tr>
                 );
               })}
@@ -261,7 +262,7 @@ function ZonaRow({
           <p className="text-xs font-medium text-ink-900 truncate">{zona.nombre}</p>
           <p className="text-[9px] text-ink-700/50">
             {t('{area} ha · {vertices} vértices', {
-              area: zona.area_ha.toFixed(4), vertices: zona.vertices.length,
+              area: formatearDecimales(zona.area_ha, 4), vertices: zona.vertices.length,
             })}
           </p>
         </div>

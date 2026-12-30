@@ -28,6 +28,7 @@
  * leyenda y el dibujo se cruzarían los colores.
  */
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo } from 'react';
 import { Sun, MapPin, Map } from 'lucide-react';
 import { useTextos } from '@/lib/contextoIdioma';
@@ -105,7 +106,7 @@ export function SolarPanel({ mojones, datosClima, arcSolarVisible, onMostrarEnMa
               del ajuste publicado sobre PVWatts, y sigue siendo una estimación:
               dos ciudades a la misma latitud pueden diferir once grados. */}
           <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Inclinación de panel estimada')}</p>
-          <p className="font-mono text-base font-bold text-ink-900">{solar.angulo_optimo_panel}°</p>
+          <p className="font-mono text-base font-bold text-ink-900">{formatearNumero(solar.angulo_optimo_panel)}°</p>
           <p className="text-[9px] text-ink-700/50">
             {/* Dos oraciones enteras y no una con un pedazo pegado: en otro
                 idioma el pedazo no cae en el mismo lugar de la frase. */}
@@ -121,14 +122,14 @@ export function SolarPanel({ mojones, datosClima, arcSolarVisible, onMostrarEnMa
         </div>
         <div className="bg-white rounded-xl border border-bone-200 p-2.5">
           <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Horas de luz máx.')}</p>
-          <p className="font-mono text-base font-bold text-ink-900">{solar.horas_luz_max} h</p>
+          <p className="font-mono text-base font-bold text-ink-900">{formatearNumero(solar.horas_luz_max)} h</p>
           <p className="text-[9px] text-ink-700/50">
             {t('{mes} (solsticio de verano)', { mes: t(MESES[solar.mes_max_radiacion] ?? '') })}
           </p>
         </div>
         <div className="bg-white rounded-xl border border-bone-200 p-2.5">
           <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Horas de luz mín.')}</p>
-          <p className="font-mono text-base font-bold text-ink-900">{solar.horas_luz_min} h</p>
+          <p className="font-mono text-base font-bold text-ink-900">{formatearNumero(solar.horas_luz_min)} h</p>
           <p className="text-[9px] text-ink-700/50">
             {t('{mes} (solsticio de invierno)', { mes: t(MESES[solar.mes_min_radiacion] ?? '') })}
           </p>
@@ -170,9 +171,9 @@ export function SolarPanel({ mojones, datosClima, arcSolarVisible, onMostrarEnMa
                         castellano y traducir el pedazo no da nada. */}
                     <span className="text-[9px] text-ink-700/40 ml-1">({t(m.estacion).slice(0, 3)})</span>
                   </td>
-                  <td className="px-2 py-1.5 text-right font-mono text-sun-600">{m.horas_luz}</td>
-                  <td className="px-2 py-1.5 text-right font-mono text-sun-600">{m.radiacion_mj}</td>
-                  <td className="px-2 py-1.5 text-right font-mono text-ink-700/70">{m.elev_solar_noon}°</td>
+                  <td className="px-2 py-1.5 text-right font-mono text-sun-600">{formatearNumero(m.horas_luz)}</td>
+                  <td className="px-2 py-1.5 text-right font-mono text-sun-600">{formatearNumero(m.radiacion_mj)}</td>
+                  <td className="px-2 py-1.5 text-right font-mono text-ink-700/70">{formatearNumero(m.elev_solar_noon)}°</td>
                   <td className="px-3 py-1.5 text-right font-mono text-ink-700/50">
                     {m.amanecer_hh} – {m.atardecer_hh}
                   </td>

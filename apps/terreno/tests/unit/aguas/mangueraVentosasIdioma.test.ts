@@ -203,9 +203,9 @@ describe('la manguera y las ventosas en dos idiomas', () => {
     const alto = ventosasEnPerfil({ perfil: CON_LOMA }).puntos
       .find(q => q.motivo === 'punto_alto')!;
     expect(alto.detalle.clave).toContain('{prominencia}');
-    expect(alto.detalle.datos!.prominencia).toBe('12.0');
+    expect(alto.detalle.datos!.prominencia).toBe('12,0');
     expect(enPt(alto.detalle)).toBe(
-      'Ponto alto de 12.0 m de proeminência. Aqui o ar se acumula enquanto a'
+      'Ponto alto de 12,0 m de proeminência. Aqui o ar se acumula enquanto a'
       + ' linha trabalha: vai uma purga contínua.',
     );
 
@@ -236,7 +236,7 @@ describe('la manguera y las ventosas en dos idiomas', () => {
     expect(pt('*{motivo}* — {detalle}', {
       motivo: pt('Punto alto'), detalle: enPt(q.detalle),
     })).toBe(
-      '*Ponto alto* — Ponto alto de 12.0 m de proeminência. Aqui o ar se'
+      '*Ponto alto* — Ponto alto de 12,0 m de proeminência. Aqui o ar se'
       + ' acumula enquanto a linha trabalha: vai uma purga contínua.',
     );
   });

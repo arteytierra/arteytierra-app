@@ -14,8 +14,64 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   FORMAS, FORMAS_ELEMENTO, cumpleForma, leerLista, leerSeccion,
-  seccionesDescartadas, type Exigencia, type Forma,
+  seccionesDescartadas, type ClaveSeccion, type Exigencia, type Forma,
 } from '@/lib/informeMetadatos';
+import type { CamellonResumen } from '@/lib/camellon';
+import type { CaptacionSnapshot } from '@/lib/captacion';
+import type { CarbonoResumen } from '@/lib/carbono';
+import type { CalibracionPrecip, DatosClima } from '@/lib/clima';
+import type { Extremos } from '@/lib/climaExtremos';
+import type { DatosCobertura } from '@/lib/cobertura';
+import type { EconomiaResumen } from '@/lib/economia';
+import type { DatosEntorno } from '@/lib/entorno';
+import type { RedAguaResumen } from '@/lib/hidraulica';
+import type { RepresaResumen } from '@/lib/represa';
+import type { RiegoResumen } from '@/lib/riego';
+import type { DatosSuelo } from '@/lib/suelos';
+import type { DatosTopografia } from '@/lib/topografia';
+import type { Mojon } from '@/lib/types';
+import type { Zona } from '@/lib/zonificacion';
+
+// ── La forma contra el tipo, al compilar ─────────────────────────────────────
+// La red de agua pasó a llevar el caudal como `Aviso` y su forma siguió pidiendo
+// un texto: con artefactos cargados, el capítulo entero se caía del informe
+// compartido y no fallaba nada. Esto no corre. Si un tipo permite una clase que
+// su forma rechaza, `pnpm typecheck` corta acá y dice qué campo es.
+
+type ClaseDe<T> =
+  T extends number ? 'numero' : T extends string ? 'texto'
+  : T extends boolean ? 'booleano' : T extends null ? 'nulo'
+  : T extends undefined ? 'ausente'
+  : T extends readonly unknown[] ? 'lista' : 'objeto';
+type Partes<S> = S extends `${infer A}|${infer B}` ? A | Partes<B> : S;
+type Acepta<E> =
+  E extends string ? Partes<E> : E extends { cada: unknown } ? 'lista'
+  : E extends { nulo: true } ? 'objeto' | 'nulo' : 'objeto';
+type Adentro<T, E> =
+  E extends { cada: infer F } ? (T extends readonly (infer U)[] ? Desacuerdo<U, F> : never)
+  : E extends { forma: infer F } ? Desacuerdo<NonNullable<T>, F> : never;
+type EnGrupo<T, X, Libre> = {
+  [K in keyof X & string]: K extends keyof T
+    ? [Exclude<ClaseDe<T[K]>, Acepta<X[K]> | Libre>] extends [never] ? Adentro<T[K], X[K]> : K
+    : K;
+}[keyof X & string];
+/** Los campos cuyo tipo permite algo que la forma no acepta, a cualquier hondura. */
+type Desacuerdo<T, F> =
+  | (F extends { exige: infer X } ? EnGrupo<T, X, never> : never)
+  | (F extends { siEsta: infer X } ? EnGrupo<T, X, 'ausente'> : never);
+
+interface TipoDeSeccion {
+  clima: DatosClima; calibracion_precip: CalibracionPrecip; topo: DatosTopografia;
+  extremos: Extremos; captacion: CaptacionSnapshot; suelo: DatosSuelo;
+  red_agua: RedAguaResumen; camellon: CamellonResumen; represa: RepresaResumen;
+  riego: RiegoResumen; cobertura: DatosCobertura; entorno: DatosEntorno;
+  economia: EconomiaResumen; carbono: CarbonoResumen;
+}
+type EnDesacuerdo =
+  | { [S in ClaveSeccion]: Desacuerdo<TipoDeSeccion[S], (typeof FORMAS)[S]> }[ClaveSeccion]
+  | Desacuerdo<Zona, typeof FORMAS_ELEMENTO.zona>
+  | Desacuerdo<Mojon, typeof FORMAS_ELEMENTO.mojon>;
+const NINGUN_DESACUERDO: [EnDesacuerdo] extends [never] ? true : EnDesacuerdo = true;
 
 // ── Un ejemplo válido armado desde la propia declaración ─────────────────────
 // Así una sección nueva queda cubierta por el solo hecho de declararla, que es
@@ -105,6 +161,31 @@ describe('el caso que tiró la pantalla', () => {
     // `metadatos` tiene veinte claves que el informe no lee (`capas`,
     // `rotulo`, `shader`…). Ninguna puede aparecer acá.
     expect(seccionesDescartadas({ shader: 'relieve', capas: [1, 2] })).toEqual([]);
+  });
+});
+
+describe('la red de agua dimensionada por sus artefactos', () => {
+  const red: RedAguaResumen = {
+    camino: 'Línea 1', servicio: 'Agua', material: 'PEAD', diametro: 'DN 32',
+    caudal: { clave: '{caudal} L/s ({artefactos} artefactos)', datos: { caudal: 0.42, artefactos: 9 } },
+    caudal_ls: 0.42, longitud_m: 180, presion_final_mca: 12.4, presion_min_mca: 10.1,
+    velocidad_ms: 0.8, pn_recomendado: 6, bomba_kw: null,
+  };
+
+  it('LLEGA AL INFORME, CON EL CAUDAL DICHO POR EL MOTOR O ESCRITO A MANO', () => {
+    expect(leerSeccion({ red_agua: red }, 'red_agua')).toBe(red);
+    const aMano = { ...red, caudal: '10 L/min' };
+    expect(leerSeccion({ red_agua: aMano }, 'red_agua')).toBe(aMano);
+  });
+
+  it('Y LA GUARDADA ANTES, SIN EL NÚMERO, TAMBIÉN', () => {
+    const { caudal_ls: _, ...vieja } = { ...red, caudal: '10 L/min' };
+    expect(leerSeccion({ red_agua: vieja }, 'red_agua')).toBe(vieja);
+  });
+
+  it('ninguna forma rechaza lo que su tipo permite', () => {
+    // Lo que vale es que esta línea compile: ver el encabezado del archivo.
+    expect(NINGUN_DESACUERDO).toBe(true);
   });
 });
 

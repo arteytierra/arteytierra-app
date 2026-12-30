@@ -65,6 +65,7 @@
  * sale el rótulo: una tabla de seis líneas que el catálogo puede traducir,
  * en vez de una clave fabricada al correr que no existe en ningún archivo.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import type { DatosClima }       from './clima';
 import type { DatosTopografia }  from './topografia';
 import type { DatosSuelo }       from './suelos';
@@ -216,16 +217,16 @@ export function aspectosAConsiderar(d: EntradaAspectos): Aviso[][] {
       notas.push([exp
         ? {
             clave: ASPECTOS.PENDIENTE_PRONUNCIADA_EXPANSIVO,
-            datos: { pct: p.toFixed(0), min: SURCO_MIN, max: SURCO_MAX },
+            datos: { pct: formatearDecimales(p, 0), min: SURCO_MIN, max: SURCO_MAX },
           }
-        : { clave: ASPECTOS.PENDIENTE_PRONUNCIADA, datos: { pct: p.toFixed(0) } }]);
+        : { clave: ASPECTOS.PENDIENTE_PRONUNCIADA, datos: { pct: formatearDecimales(p, 0) } }]);
     } else if (p > PENDIENTE_MODERADA_PCT) {
       notas.push([exp
         ? {
             clave: ASPECTOS.PENDIENTE_MODERADA_EXPANSIVO,
-            datos: { pct: p.toFixed(0), min: SURCO_MIN, max: SURCO_MAX },
+            datos: { pct: formatearDecimales(p, 0), min: SURCO_MIN, max: SURCO_MAX },
           }
-        : { clave: ASPECTOS.PENDIENTE_MODERADA, datos: { pct: p.toFixed(0) } }]);
+        : { clave: ASPECTOS.PENDIENTE_MODERADA, datos: { pct: formatearDecimales(p, 0) } }]);
     }
   }
 

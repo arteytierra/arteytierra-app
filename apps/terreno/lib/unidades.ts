@@ -86,7 +86,7 @@ export function caudalM3s(m3s: number): string {
  */
 export function superficie(m2: number): string {
   if (!Number.isFinite(m2) || m2 < 0) return '—';
-  if (m2 < 100) return `${Math.round(m2 * 10) / 10} m²`;
+  if (m2 < 100) return `${formatearNumero(Math.round(m2 * 10) / 10)} m²`;
   return `${miles(m2)} m²`;
 }
 
@@ -101,7 +101,7 @@ export function superficieEnHa(m2: number): string {
 /** Duración en minutos escrita como la diría una persona. */
 export function duracionMin(min: number): string {
   if (!Number.isFinite(min) || min <= 0) return '—';
-  if (min < 60) return `${Math.round(min * 10) / 10} min`;
+  if (min < 60) return `${formatearNumero(Math.round(min * 10) / 10)} min`;
   const h = Math.floor(min / 60), m = Math.round(min % 60);
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
 }

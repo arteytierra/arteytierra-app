@@ -10,7 +10,7 @@
  */
 'use client';
 
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Zap, TriangleAlert } from 'lucide-react';
 import {
@@ -74,18 +74,18 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
 
         {/* ── Energía: las dos cotas publicadas, y por qué son dos ───────── */}
         <div className="grid grid-cols-3 gap-2">
-          <Caja label={t('Equipo')} valor={`${r.joules.recomendado_j.toFixed(1)} J`}
+          <Caja label={t('Equipo')} valor={`${formatearDecimales(r.joules.recomendado_j, 1)} J`}
             sub={t('joules de SALIDA, no almacenados')} fuerte />
-          <Caja label={t('Varilla de tierra')} valor={`${r.tierra.metros_varilla.toFixed(1)} m`}
-            sub={t('{varillas} varillas de {largo_varilla} m, cada {separacion} m', { varillas: r.tierra.varillas, largo_varilla: r.tierra.largo_varilla_m.toFixed(2), separacion: r.tierra.separacion_m.toFixed(1) })} />
+          <Caja label={t('Varilla de tierra')} valor={`${formatearDecimales(r.tierra.metros_varilla, 1)} m`}
+            sub={t('{varillas} varillas de {largo_varilla} m, cada {separacion} m', { varillas: r.tierra.varillas, largo_varilla: formatearDecimales(r.tierra.largo_varilla_m, 2), separacion: formatearDecimales(r.tierra.separacion_m, 1) })} />
           <Caja label={t('A medir en la punta')} valor={`${formatearNumero(r.objetivo.volts)} V`}
             sub={t('con voltímetro, no con la cuenta')} />
         </div>
 
         <p className="text-[10px] text-ink-700/70 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
           {tr('*Las dos fuentes publicadas no coinciden, y las dos tienen razón.* Por recorrido de cerco —hilos unidos en las puntas, que trabajan en paralelo— dan *{cota_cerco_j} J*; por alambre energizado y fuga de vegetación dan *{cota_alambre_j} J*. La primera mira la resistencia del conductor, la segunda la fuga: con el alambre limpio manda una y con pasto encima manda la otra. {explicacion} Se recomienda la mayor.', {
-            cota_cerco_j: r.joules.cota_cerco_j.toFixed(1),
-            cota_alambre_j: r.joules.cota_alambre_j.toFixed(1),
+            cota_cerco_j: formatearDecimales(r.joules.cota_cerco_j, 1),
+            cota_alambre_j: formatearDecimales(r.joules.cota_alambre_j, 1),
             explicacion: oracion(r.joules.explicacion),
           })}
         </p>
@@ -96,12 +96,12 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
             ? t('Este alambre tiene la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.')
             : t('Este alambre tiene {veces} veces la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.', {
                 veces: r.conductor.veces_referencia < 10
-                  ? r.conductor.veces_referencia.toFixed(1)
+                  ? formatearDecimales(r.conductor.veces_referencia, 1)
                   : Math.round(r.conductor.veces_referencia),
               })}{' '}
           {tr('Con {metros} m de alambre energizado, el circuito queda en *{ohm} Ω*.', {
             metros: formatearNumero(r.conductor.alambre_total_m),
-            ohm: r.conductor.resistencia_ohm.toFixed(0),
+            ohm: formatearDecimales(r.conductor.resistencia_ohm, 0),
           })}
         </p>
 

@@ -34,6 +34,7 @@
  * Y una tercera cosa que es idioma y no se ve: **el orden alfabético**. Ver
  * `ordenVisible` y el `ordenar` de `bloqueEcorregion`.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import type { Aviso } from './aviso';
 import type { SinCultivos } from './biomaTipos';
 import type { MesDato } from './clima';
@@ -963,7 +964,7 @@ export function evaluarEspecie(esp: Especie, meses: MesDato[]): EvaluacionEspeci
     if (masFrio.tmin_c < esp.tmin_letal_c) {
       return { especie: esp, siembra: [], viable: false, duracion_meses: 0, riego_mm: deficit,
         razon: [{ clave: AVISOS.inviernoDuro, datos: {
-          min: masFrio.tmin_c.toFixed(0), letal: esp.tmin_letal_c } }] };
+          min: formatearDecimales(masFrio.tmin_c, 0), letal: esp.tmin_letal_c } }] };
     }
     if (esp.gdd_ciclo > 0 && gddAnual < esp.gdd_ciclo) {
       return { especie: esp, siembra: [], viable: false, duracion_meses: 0, riego_mm: deficit,

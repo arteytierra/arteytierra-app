@@ -121,7 +121,7 @@ export async function obtenerEntorno(mojones: Mojon[]): Promise<DatosEntorno> {
     if (partes.length) resumen_texto.push(`Ubicación: ${partes.join(', ')}.`);
   }
   if (bio && bio.total > 0) {
-    resumen_texto.push(`${formatearNumero(bio.total)} registros de biodiversidad en ${radio_km} km: ${fauna} de fauna, ${flora} de flora${hongos ? `, ${hongos} de hongos` : ''}.`);
+    resumen_texto.push(`${formatearNumero(bio.total)} registros de biodiversidad en ${formatearNumero(radio_km)} km: ${formatearNumero(fauna)} de fauna, ${formatearNumero(flora)} de flora${hongos ? `, ${formatearNumero(hongos)} de hongos` : ''}.`);
     if (amenazadas > 0) {
       const criticas = ['CR', 'EN'].reduce((s, k) => s + (bio.iucn?.[k] ?? 0), 0);
       resumen_texto.push(`${amenazadas} registros de especies con algún grado de amenaza (IUCN)${criticas ? `, ${criticas} en peligro o crítico` : ''}. Verificá presencia de especies protegidas antes de intervenir.`);
@@ -138,7 +138,7 @@ export async function obtenerEntorno(mojones: Mojon[]): Promise<DatosEntorno> {
   const ctx = json.contexto_actual ?? null;
   if (ctx?.consultado && ctx.presencias.length) {
     const tres = ctx.presencias.slice(0, 3).map(p => `${oracion(titulo(p)).toLowerCase()} ${oracion(ubicacionTexto(p))}`);
-    resumen_texto.push(`Actividad e infraestructura mapeadas en ${ctx.radio_km} km: ${tres.join('; ')}.`);
+    resumen_texto.push(`Actividad e infraestructura mapeadas en ${formatearNumero(ctx.radio_km)} km: ${tres.join('; ')}.`);
   }
 
   return {

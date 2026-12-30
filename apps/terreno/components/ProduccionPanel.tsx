@@ -182,7 +182,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               onChange={e => setCultivoId(e.target.value)}
               className="flex-1 min-w-0 text-[10px] border border-bone-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-moss-500"
             >
-              {CULTIVOS_KC.map(c => <option key={c.id} value={c.id}>{t(c.nombre)} (Kc {c.kc})</option>)}
+              {CULTIVOS_KC.map(c => <option key={c.id} value={c.id}>{t(c.nombre)} (Kc {formatearNumero(c.kc)})</option>)}
             </select>
             <div className="flex items-center gap-1 border border-bone-200 rounded px-2 py-1">
               <span className="text-[9px] text-ink-700/60">{t('Área:')}</span>
@@ -198,8 +198,8 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
 
           {/* Resumen */}
           <div className="grid grid-cols-2 gap-2">
-            <Chip label={t('Déficit anual')} value={`${balance.deficit_anual_mm} mm`} sub={t('{meses} meses con déficit', { meses: balance.meses_deficit })} color={balance.meses_deficit <= 3 ? 'verde' : balance.meses_deficit <= 6 ? 'amarillo' : 'rojo'} />
-            <Chip label={t('Reservorio necesario')} value={`${balance.reservorio_m3} m³`} sub={t('para {ha} ha de {cultivo}', { ha: areaCult, cultivo: t(cultivo.nombre) })} color={balance.reservorio_m3 > 0 ? 'amarillo' : 'verde'} />
+            <Chip label={t('Déficit anual')} value={`${formatearNumero(balance.deficit_anual_mm)} mm`} sub={t('{meses} meses con déficit', { meses: balance.meses_deficit })} color={balance.meses_deficit <= 3 ? 'verde' : balance.meses_deficit <= 6 ? 'amarillo' : 'rojo'} />
+            <Chip label={t('Reservorio necesario')} value={`${formatearNumero(balance.reservorio_m3)} m³`} sub={t('para {ha} ha de {cultivo}', { ha: areaCult, cultivo: t(cultivo.nombre) })} color={balance.reservorio_m3 > 0 ? 'amarillo' : 'verde'} />
           </div>
 
           {/* Gráfico de barras mensual */}
@@ -245,10 +245,10 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
                   {balance.meses.map((m, i) => (
                     <tr key={i} className={`border-t border-bone-200/50 ${i % 2 === 0 ? '' : 'bg-bone-50/40'}`}>
                       <td className="px-2 py-1 font-medium text-ink-700">{t(m.mes)}</td>
-                      <td className="px-2 py-1 text-right font-mono text-water-500">{m.precip_mm}</td>
-                      <td className="px-2 py-1 text-right font-mono text-moss-600">{m.etc_mm}</td>
-                      <td className={`px-2 py-1 text-right font-mono font-semibold ${m.deficit_mm > 0 ? 'text-clay-600' : 'text-ink-700/30'}`}>{m.deficit_mm > 0 ? m.deficit_mm : '—'}</td>
-                      <td className={`px-2 py-1 text-right font-mono ${m.volumen_deficit_m3 > 0 ? 'text-clay-600' : 'text-ink-700/30'}`}>{m.volumen_deficit_m3 > 0 ? m.volumen_deficit_m3 : '—'}</td>
+                      <td className="px-2 py-1 text-right font-mono text-water-500">{formatearNumero(m.precip_mm)}</td>
+                      <td className="px-2 py-1 text-right font-mono text-moss-600">{formatearNumero(m.etc_mm)}</td>
+                      <td className={`px-2 py-1 text-right font-mono font-semibold ${m.deficit_mm > 0 ? 'text-clay-600' : 'text-ink-700/30'}`}>{m.deficit_mm > 0 ? formatearNumero(m.deficit_mm) : '—'}</td>
+                      <td className={`px-2 py-1 text-right font-mono ${m.volumen_deficit_m3 > 0 ? 'text-clay-600' : 'text-ink-700/30'}`}>{m.volumen_deficit_m3 > 0 ? formatearNumero(m.volumen_deficit_m3) : '—'}</td>
                     </tr>
                   ))}
                 </tbody>

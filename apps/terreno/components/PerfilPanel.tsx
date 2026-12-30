@@ -7,6 +7,7 @@
  * progresiva, la cota y la pendiente local. Los tramos se colorean por pendiente
  * (verde <8 %, amarillo 8–15 %, rojo >15 %) — criterio de caminos rurales.
  */
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useRef, useState, useCallback } from 'react';
 import * as turf from '@turf/turf';
 import { X, Route as RouteIcon } from 'lucide-react';
@@ -109,7 +110,7 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
           <span className="text-xs font-semibold text-ink-800 truncate">{nombre}</span>
           <span className="text-[10px] font-mono text-ink-700/55 shrink-0">
             {t('{longitud} · ↑{sube} ↓{baja} m · {pendiente}% medio', {
-              longitud: longitud_m >= 1000 ? `${(longitud_m / 1000).toFixed(2)} km` : `${longitud_m} m`,
+              longitud: longitud_m >= 1000 ? `${formatearDecimales(longitud_m / 1000, 2)} km` : `${formatearNumero(longitud_m)} m`,
               sube: perfil.desnivel_pos, baja: perfil.desnivel_neg, pendiente: perfil.pendiente_media_pct,
             })}
           </span>
@@ -141,7 +142,7 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
           {ticks.map((t, i) => (
             <g key={i}>
               <line x1={PAD_L} y1={yAt(t)} x2={W - PAD_R} y2={yAt(t)} stroke="#e7e3db" strokeWidth={1} vectorEffect="non-scaling-stroke" />
-              <text x={PAD_L - 5} y={yAt(t) + 3} textAnchor="end" fontSize={11} fill="#9a958c" fontFamily="monospace">{Math.round(t)}</text>
+              <text x={PAD_L - 5} y={yAt(t) + 3} textAnchor="end" fontSize={11} fill="#9a958c" fontFamily="monospace">{formatearNumero(Math.round(t))}</text>
             </g>
           ))}
 
@@ -164,7 +165,7 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
           {/* Eje X: 0 y longitud */}
           <text x={PAD_L} y={H - 7} textAnchor="start" fontSize={11} fill="#9a958c" fontFamily="monospace">0</text>
           <text x={W - PAD_R} y={H - 7} textAnchor="end" fontSize={11} fill="#9a958c" fontFamily="monospace">
-            {longitud_m >= 1000 ? `${(longitud_m / 1000).toFixed(1)} km` : `${longitud_m} m`}
+            {longitud_m >= 1000 ? `${formatearDecimales(longitud_m / 1000, 1)} km` : `${formatearNumero(longitud_m)} m`}
           </text>
         </svg>
 
@@ -174,10 +175,10 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
             className="absolute top-1 pointer-events-none bg-ink-950 text-bone-50 rounded-md px-2 py-1 text-[10px] font-mono leading-tight shadow-lg"
             style={{ left: `calc(${(hover.x / W) * 100}% + 6px)`, transform: hover.x > W * 0.7 ? 'translateX(-100%)' : undefined }}
           >
-            <div>{hover.dist >= 1000 ? `${(hover.dist / 1000).toFixed(2)} km` : `${Math.round(hover.dist)} m`}</div>
-            <div className="text-sun-300">{Math.round(hover.elev)} m s.n.m.</div>
+            <div>{hover.dist >= 1000 ? `${formatearDecimales(hover.dist / 1000, 2)} km` : `${Math.round(hover.dist)} m`}</div>
+            <div className="text-sun-300">{formatearNumero(Math.round(hover.elev))} m s.n.m.</div>
             <div style={{ color: colorPendiente(hover.pend) }}>{t('{pend}% local', {
-              pend: hover.pend.toFixed(1),
+              pend: formatearDecimales(hover.pend, 1),
             })}</div>
           </div>
         )}

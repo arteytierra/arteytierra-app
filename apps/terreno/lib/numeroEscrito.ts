@@ -1,5 +1,5 @@
 /**
- * Leer un número escrito a mano en un campo de plata o de cantidad.
+ * Leer un número escrito a mano en un campo de plata, de cantidad o de medida.
  *
  * `parseFloat` lee «17.046» como diecisiete, y en castellano y en portugués eso
  * es diecisiete **mil**: mil veces menos, sin error y sin aviso. Y «10,3» lo lee
@@ -47,4 +47,15 @@ export function leerNumeroEscrito(texto: string): number | null {
     : Number(t.split(sep === ',' ? '.' : ',').join('').replace(sep, '.'));
   if (!Number.isFinite(n)) return null;
   return negativo ? -n : n;
+}
+
+/**
+ * El número tal como se deja en un campo para corregirlo: con la coma y sin
+ * separar los miles, y con dos decimales a lo sumo.
+ *
+ * Es la inversa de `leerNumeroEscrito` y por eso vive acá. Con `String(v)` el
+ * campo muestra «102.456», y leído de vuelta son ciento dos **mil**.
+ */
+export function numeroParaEditar(valor: number): string {
+  return String(Math.round(valor * 100) / 100).replace('.', ',');
 }

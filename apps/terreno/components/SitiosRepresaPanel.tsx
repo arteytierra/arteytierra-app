@@ -6,6 +6,7 @@
  * laderas, donde un muro corto embalsa mucho. Corre el buscador sobre la grilla
  * de hidrología del predio (client-side).
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useCallback, useEffect } from 'react';
 import { Loader2, Sparkles, MapPin, Waves, Check } from 'lucide-react';
 import { sugerirSitiosRepresa, bboxDeMojones, type SitioRepresa } from '@/lib/cuencaHidro';
@@ -76,7 +77,7 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
               <div className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-moss-700 text-bone-50 text-[9px] font-bold flex items-center justify-center shrink-0">{i + 1}</span>
-                  <span className="font-mono text-sm font-bold text-moss-700">{s.eficiencia} : 1</span>
+                  <span className="font-mono text-sm font-bold text-moss-700">{formatearNumero(s.eficiencia)} : 1</span>
                   <span className="text-[9px] text-ink-700/50">{t('agua/muro')}</span>
                 </span>
                 <span className="text-[9px] text-ink-700/55 shrink-0">{volumenEnLitros(s.volumen_agua_m3, t)}</span>
@@ -84,10 +85,10 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
               <div className="grid grid-cols-3 gap-1.5 text-[9px]">
                 <Mini label={t('Agua')} valor={volumenM3(s.volumen_agua_m3)} />
                 <Mini label={t('Muro')} valor={`${miles(s.volumen_muro_m3)} m³`} />
-                <Mini label={t('Espejo')} valor={`${s.area_ha} ha`} />
-                <Mini label={t('Ancho muro')} valor={`${s.ancho_muro_m} m`} />
-                <Mini label={t('Altura')} valor={`${s.altura_m} m`} />
-                <Mini label={t('Cota')} valor={`${s.elev} m`} />
+                <Mini label={t('Espejo')} valor={`${formatearNumero(s.area_ha)} ha`} />
+                <Mini label={t('Ancho muro')} valor={`${formatearNumero(s.ancho_muro_m)} m`} />
+                <Mini label={t('Altura')} valor={`${formatearNumero(s.altura_m)} m`} />
+                <Mini label={t('Cota')} valor={`${formatearNumero(s.elev)} m`} />
               </div>
               {/* Sólo el pin del muro. El espejo se llegó a dibujar como
                   polígono, pero el contorno sale del relieve global (~30 m) y a

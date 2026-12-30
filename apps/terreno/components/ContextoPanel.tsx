@@ -183,7 +183,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <div className="flex items-center gap-2 mt-2 pt-2 border-t border-bone-50/20 text-[10px] text-bone-50/80">
             <span className="font-mono font-bold">{datosClima.koppen.codigo}</span>
             <span>· {t(datosClima.koppen.descripcion)}</span>
-            {elev !== undefined && <span className="ml-auto flex items-center gap-0.5"><Mountain className="w-3 h-3" />{Math.round(elev)} m</span>}
+            {elev !== undefined && <span className="ml-auto flex items-center gap-0.5"><Mountain className="w-3 h-3" />{formatearNumero(Math.round(elev))} m</span>}
           </div>
         </div>
         <div className="space-y-2" aria-hidden>
@@ -342,7 +342,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
         <div className="flex items-center gap-2 mt-2 pt-2 border-t border-bone-50/20 text-[10px] text-bone-50/80">
           <span className="font-mono font-bold">{datosClima.koppen.codigo}</span>
           <span>· {t(datosClima.koppen.descripcion)}</span>
-          {elev !== undefined && <span className="ml-auto flex items-center gap-0.5"><Mountain className="w-3 h-3" />{Math.round(elev)} m</span>}
+          {elev !== undefined && <span className="ml-auto flex items-center gap-0.5"><Mountain className="w-3 h-3" />{formatearNumero(Math.round(elev))} m</span>}
         </div>
       </div>
 

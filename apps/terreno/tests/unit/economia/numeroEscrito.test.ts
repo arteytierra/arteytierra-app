@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { formatearHasta } from '@arteytierra/i18n/numeros';
-import { leerNumeroEscrito } from '@/lib/numeroEscrito';
+import { leerNumeroEscrito, numeroParaEditar } from '@/lib/numeroEscrito';
 
 describe('leerNumeroEscrito', () => {
   it.each([
@@ -38,6 +38,15 @@ describe('leerNumeroEscrito', () => {
     // número cambia sin que nadie lo toque.
     for (const v of [0.5, 3, 10.3, 999, 1000, 2500, 17046.5, 5378750]) {
       expect(leerNumeroEscrito(formatearHasta(v, 2)), formatearHasta(v, 2)).toBeCloseTo(v, 9);
+    }
+  });
+
+  it('Y LO QUE UN CAMPO DEJA PARA CORREGIR SE LEE IGUAL', () => {
+    // La lluvia de CHIRPS trae tres decimales. Con `String(v)` el campo decía
+    // «102.456» y al aplicar los doce meses eran ciento dos mil milímetros.
+    expect(numeroParaEditar(102.456)).toBe('102,46');
+    for (const v of [0, 0.5, 102.456, 943.2, 1000, 17046.5]) {
+      expect(leerNumeroEscrito(numeroParaEditar(v))).toBeCloseTo(v, 2);
     }
   });
 });

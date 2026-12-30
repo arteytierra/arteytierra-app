@@ -8,6 +8,8 @@
  * radio de su copa, un auto ~2×4,5 m, una persona ~0,35 m.
  */
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+
 export interface ElementoPreset {
   id:       string;
   nombre:   string;
@@ -45,3 +47,10 @@ export const ELEMENTOS: ElementoPreset[] = [
   { id: 'tractor',      nombre: 'Tractor',       emoji: '🚜', color: '#FB8C00', grupo: 'Personas y vehículos', forma: 'rect', largo_m: 4.2, ancho_m: 2.2, opacidad: 0.3 },
   { id: 'bici',         nombre: 'Bicicleta',     emoji: '🚲', color: '#26A69A', grupo: 'Personas y vehículos', forma: 'rect', largo_m: 1.8, ancho_m: 0.6, opacidad: 0.35 },
 ];
+
+/** El tamaño con el que se estampa: «4,5×1,9 m» o «r 2,5 m». Lo dibujado a mano no tiene uno. */
+export function tamanoDeElemento(e: ElementoPreset): string {
+  const m = (v: number | undefined) => (v === undefined ? '—' : formatearNumero(v));
+  if (e.forma === 'poligono') return '';
+  return e.forma === 'rect' ? `${m(e.largo_m)}×${m(e.ancho_m)} m` : `r ${m(e.radio_m)} m`;
+}

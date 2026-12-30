@@ -387,7 +387,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                       : [
                           `M${l.desde} → M${l.hasta}`,
                           formatearMetros(l.longitud),
-                          `${l.azimut.toFixed(1)}°`,
+                          `${formatearDecimales(l.azimut, 1)}°`,
                           l.rumbo,
                         ])}
                   />
@@ -418,7 +418,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 {datos.clima.aridez && (
                   <div className="text-right">
                     <p className="text-xs text-ink-700/60 uppercase tracking-wide">{t('Aridez (P/ETP)')}</p>
-                    <p className="font-mono font-bold text-sm text-ink-950">{t(datos.clima.aridez.clase)} · {datos.clima.aridez.valor}</p>
+                    <p className="font-mono font-bold text-sm text-ink-950">{t(datos.clima.aridez.clase)} · {formatearNumero(datos.clima.aridez.valor)}</p>
                   </div>
                 )}
               </div>
@@ -479,27 +479,27 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               </div>
             )}
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label={t('Precipitación')} value={`${datos.clima.precip_anual_mm} mm`} sub={t('anual')} />
-              <StatBlock label={t('Temperatura')} value={`${datos.clima.tmean_anual_c}°C`} sub={t('media anual')} />
-              <StatBlock label={t('ETP Hargreaves')} value={`${datos.clima.etp_anual_mm} mm`} sub={t('anual')} />
+              <StatBlock label={t('Precipitación')} value={`${formatearNumero(datos.clima.precip_anual_mm)} mm`} sub={t('anual')} />
+              <StatBlock label={t('Temperatura')} value={`${formatearNumero(datos.clima.tmean_anual_c)}°C`} sub={t('media anual')} />
+              <StatBlock label={t('ETP Hargreaves')} value={`${formatearNumero(datos.clima.etp_anual_mm)} mm`} sub={t('anual')} />
               {datos.clima.rh_anual_pct !== undefined
-                ? <StatBlock label={t('Humedad rel.')} value={`${datos.clima.rh_anual_pct}%`} sub={t('media anual')} />
+                ? <StatBlock label={t('Humedad rel.')} value={`${formatearNumero(datos.clima.rh_anual_pct)}%`} sub={t('media anual')} />
                 : <StatBlock label={t('Viento ppal.')} value={datos.clima.viento_dir_ppal} sub={t('dirección')} />}
-              {datos.clima.rad_anual_kwh !== undefined && <StatBlock label={t('Radiación')} value={`${datos.clima.rad_anual_kwh}`} sub={t('kWh/m²/día')} />}
-              {datos.clima.gdd_anual !== undefined && <StatBlock label={t('GDD (base 10)')} value={`${datos.clima.gdd_anual}`} sub={t('grados-día anuales')} />}
+              {datos.clima.rad_anual_kwh !== undefined && <StatBlock label={t('Radiación')} value={`${formatearNumero(datos.clima.rad_anual_kwh)}`} sub={t('kWh/m²/día')} />}
+              {datos.clima.gdd_anual !== undefined && <StatBlock label={t('GDD (base 10)')} value={`${formatearNumero(datos.clima.gdd_anual)}`} sub={t('grados-día anuales')} />}
               {datos.clima.viento_medio_ms !== undefined && <StatBlock label={t('Viento')} value={`${datos.clima.viento_dir_ppal}`} sub={t('{v} m/s medio', { v: datos.clima.viento_medio_ms })} />}
-              {datos.clima.amplitud_anual_c !== undefined && <StatBlock label={t('Amplitud térmica')} value={`${datos.clima.amplitud_anual_c}°C`} sub={t('media diaria')} />}
+              {datos.clima.amplitud_anual_c !== undefined && <StatBlock label={t('Amplitud térmica')} value={`${formatearNumero(datos.clima.amplitud_anual_c)}°C`} sub={t('media diaria')} />}
             </div>
             <Table
               head={[t('Mes'), t('Precip.'), 'ETP', 'P − ETP', t('T med.'), 'HR', t('Viento')]}
               rows={datos.clima.meses.map(m => [
                 t(m.mes),
-                String(m.precip_mm),
-                String(m.etp_mm),
-                `${m.balance_mm > 0 ? '+' : ''}${m.balance_mm}`,
-                `${m.tmean_c}°`,
-                m.rh_pct !== undefined ? `${m.rh_pct}%` : '—',
-                m.viento_dir ? `${m.viento_dir} ${m.viento_ms}` : `${m.viento_ms}`,
+                formatearNumero(m.precip_mm),
+                formatearNumero(m.etp_mm),
+                `${m.balance_mm > 0 ? '+' : ''}${formatearNumero(m.balance_mm)}`,
+                `${formatearNumero(m.tmean_c)}°`,
+                m.rh_pct !== undefined ? `${formatearNumero(m.rh_pct)}%` : '—',
+                m.viento_dir ? `${m.viento_dir} ${formatearNumero(m.viento_ms)}` : `${formatearNumero(m.viento_ms)}`,
               ])}
               colAlign={['left', 'right', 'right', 'right', 'right', 'right', 'right']}
             />
@@ -521,12 +521,15 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
         {/* ── Extremos y riesgo climático ── */}
         {datos.extremos && (() => {
           const ex = datos.extremos;
-          const mmT = (n: number) => ex.tormenta.recurrencias.find(r => r.periodo_retorno === n)?.mm;
+          const mmT = (n: number) => {
+            const mm = ex.tormenta.recurrencias.find(r => r.periodo_retorno === n)?.mm;
+            return mm != null ? `${formatearNumero(mm)} mm` : '—';
+          };
           return (
             <Section numero={sec.extremos!} titulo={t('Extremos y riesgo climático')}>
               <div className="grid grid-cols-4 gap-3 mb-4">
-                <StatBlock label={t('Tormenta T10')} value={mmT(10) != null ? `${mmT(10)} mm` : '—'} sub={t('24 h · retorno 10 años')} />
-                <StatBlock label={t('Tormenta T100')} value={mmT(100) != null ? `${mmT(100)} mm` : '—'} sub={t('24 h · retorno 100 años')} />
+                <StatBlock label={t('Tormenta T10')} value={mmT(10)} sub={t('24 h · retorno 10 años')} />
+                <StatBlock label={t('Tormenta T100')} value={mmT(100)} sub={t('24 h · retorno 100 años')} />
                 <StatBlock label={t('Racha seca máx.')} value={`${ex.sequia.racha_max_dias} d`} sub={t('sin lluvia (histórica)')} />
                 <StatBlock label={t('Días ≥ 35 °C')} value={`${ex.calor.dias_ge_35}`} sub={t('media anual')} />
               </div>
@@ -535,7 +538,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 head={[t('Período de retorno'), t('Lluvia máx. 24 h (mm)')]}
                 rows={ex.tormenta.recurrencias.map(r => [
                   t('T{n} (1 en {n} años)', { n: r.periodo_retorno }),
-                  String(r.mm),
+                  formatearNumero(r.mm),
                 ])}
                 colAlign={['left', 'right']}
               />
@@ -1470,14 +1473,14 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
         {datos.topo && (
           <Section numero={sec.topo!} titulo={t('Topografía')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label={t('Elev. mínima')} value={`${datos.topo.elev_min.toFixed(0)} m`} sub="s.n.m." />
-              <StatBlock label={t('Elev. máxima')} value={`${datos.topo.elev_max.toFixed(0)} m`} sub="s.n.m." />
-              <StatBlock label={t('Desnivel')} value={`${datos.topo.desnivel.toFixed(1)} m`} sub={t('máx − mín')} />
-              <StatBlock label={t('Pendiente general')} value={`${datos.topo.pendiente_pct.toFixed(1)}%`}
-                         sub={t('{grados}° · de la punta más alta a la más baja', { grados: datos.topo.pendiente_grados.toFixed(1) })} />
+              <StatBlock label={t('Elev. mínima')} value={`${formatearDecimales(datos.topo.elev_min, 0)} m`} sub="s.n.m." />
+              <StatBlock label={t('Elev. máxima')} value={`${formatearDecimales(datos.topo.elev_max, 0)} m`} sub="s.n.m." />
+              <StatBlock label={t('Desnivel')} value={`${formatearDecimales(datos.topo.desnivel, 1)} m`} sub={t('máx − mín')} />
+              <StatBlock label={t('Pendiente general')} value={`${formatearDecimales(datos.topo.pendiente_pct, 1)}%`}
+                         sub={t('{grados}° · de la punta más alta a la más baja', { grados: formatearDecimales(datos.topo.pendiente_grados, 1) })} />
             </div>
             <div className="grid grid-cols-2 gap-3 mb-4">
-              <StatBlock label={t('Elev. media')} value={`${datos.topo.elev_media.toFixed(0)} m`}
+              <StatBlock label={t('Elev. media')} value={`${formatearDecimales(datos.topo.elev_media, 0)} m`}
                          sub={datos.topo.base === 'grilla_densa' ? t('de las celdas del predio') : t('de los puntos muestreados')} />
               <StatBlock label={t('Escurrimiento')} value={datos.topo.orientacion}
                          sub={t('fluye hacia el {rumbo}', { rumbo: datos.topo.orientacion })} />
@@ -1502,7 +1505,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             )}
             <Table
               head={[t('Mojón'), t('Elevación (m s.n.m.)')]}
-              rows={datos.topo.puntos.map(p => [p.etiqueta ?? '', `${p.elevation.toFixed(0)} m`])}
+              rows={datos.topo.puntos.map(p => [p.etiqueta ?? '', `${formatearDecimales(p.elevation, 0)} m`])}
               colAlign={['left', 'right']}
             />
             <p className="text-xs text-ink-700/50 mt-2 italic">
@@ -1523,8 +1526,8 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             <div className="grid grid-cols-2 gap-3 mb-4">
               <StatBlock
                 label={t('Consumo total')}
-                value={t('{litros} L/día', { litros: datos.captacion.resultado.consumo_total_litros_dia.toFixed(0) })}
-                sub={t('{volumen} m³/año', { volumen: datos.captacion.resultado.consumo_anual_m3.toFixed(1) })}
+                value={t('{litros} L/día', { litros: formatearDecimales(datos.captacion.resultado.consumo_total_litros_dia, 0) })}
+                sub={t('{volumen} m³/año', { volumen: formatearDecimales(datos.captacion.resultado.consumo_anual_m3, 1) })}
               />
               <StatBlock
                 label={t('Categorías')}
@@ -1540,9 +1543,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               head={[t('Categoría'), t('Cantidad'), t('L/día'), t('Anual (m³)')]}
               rows={datos.captacion.consumoCategorias.map(c => [
                 c.nombre,
-                `${c.cantidad} ${c.tipo === 'domestico' ? 'p' : c.tipo === 'huerta' || c.tipo === 'cultivo_extensivo' ? (c.tipo === 'huerta' ? 'm²' : 'ha') : 'anim.'}`,
-                (c.cantidad * c.litros_dia_por_unidad).toFixed(1),
-                ((c.cantidad * c.litros_dia_por_unidad * 365) / 1000).toFixed(1),
+                `${formatearNumero(c.cantidad)} ${c.tipo === 'domestico' ? 'p' : c.tipo === 'huerta' || c.tipo === 'cultivo_extensivo' ? (c.tipo === 'huerta' ? 'm²' : 'ha') : 'anim.'}`,
+                formatearDecimales(c.cantidad * c.litros_dia_por_unidad, 1),
+                formatearDecimales((c.cantidad * c.litros_dia_por_unidad * 365) / 1000, 1),
               ])}
               colAlign={['left', 'right', 'right', 'right']}
             />
@@ -1558,7 +1561,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   sup ? t(TIPOS_SUPERFICIE[sup.tipo]?.label ?? sup.tipo) : '—',
                   String(sup?.area_m2 ?? '—'),
                   String(sup?.coef ?? '—'),
-                  s.anual_m3.toFixed(1),
+                  formatearDecimales(s.anual_m3, 1),
                 ];
               })}
               colAlign={['left', 'left', 'right', 'right', 'right']}
@@ -1566,9 +1569,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
 
             {/* Resultados anuales */}
             <div className="grid grid-cols-4 gap-3 mt-4 mb-4">
-              <StatBlock label={t('Captación anual')} value={`${datos.captacion.resultado.captacion_anual_m3.toFixed(1)} m³`} sub={`${formatearNumero(datos.captacion.resultado.captacion_anual_litros)} L`} />
-              <StatBlock label={t('Consumo anual')} value={`${datos.captacion.resultado.consumo_anual_m3.toFixed(1)} m³`} sub={t('estimado')} />
-              <StatBlock label={t('Balance anual')} value={`${datos.captacion.resultado.balance_anual_m3 > 0 ? '+' : ''}${datos.captacion.resultado.balance_anual_m3.toFixed(1)} m³`}
+              <StatBlock label={t('Captación anual')} value={`${formatearDecimales(datos.captacion.resultado.captacion_anual_m3, 1)} m³`} sub={`${formatearNumero(datos.captacion.resultado.captacion_anual_litros)} L`} />
+              <StatBlock label={t('Consumo anual')} value={`${formatearDecimales(datos.captacion.resultado.consumo_anual_m3, 1)} m³`} sub={t('estimado')} />
+              <StatBlock label={t('Balance anual')} value={`${datos.captacion.resultado.balance_anual_m3 > 0 ? '+' : ''}${formatearDecimales(datos.captacion.resultado.balance_anual_m3, 1)} m³`}
                          sub={datos.captacion.resultado.meses_deficit === 1
                            ? t('1 mes con déficit')
                            : t('{meses} meses con déficit', { meses: datos.captacion.resultado.meses_deficit })} />
@@ -1576,15 +1579,15 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   del año, y sale con otro rótulo: un proyecto guardado antes del
                   09/10/2026 no trae `tanque_cierra`, así que se deduce del balance. */}
               {(datos.captacion.resultado.tanque_cierra ?? datos.captacion.resultado.balance_anual_m3 >= 0)
-                ? <StatBlock label={t('Tanque recomendado')} value={`${datos.captacion.resultado.tanque_recomendado_m3.toFixed(1)} m³`} sub={`${formatearNumero(Math.round(datos.captacion.resultado.tanque_recomendado_m3 * 1000))} L`} />
-                : <StatBlock label={t('Lo que falta en el año')} value={`${datos.captacion.resultado.tanque_recomendado_m3.toFixed(1)} m³`} sub={t('no es un tanque')} />}
+                ? <StatBlock label={t('Tanque recomendado')} value={`${formatearDecimales(datos.captacion.resultado.tanque_recomendado_m3, 1)} m³`} sub={`${formatearNumero(Math.round(datos.captacion.resultado.tanque_recomendado_m3 * 1000))} L`} />
+                : <StatBlock label={t('Lo que falta en el año')} value={`${formatearDecimales(datos.captacion.resultado.tanque_recomendado_m3, 1)} m³`} sub={t('no es un tanque')} />}
             </div>
 
             {!(datos.captacion.resultado.tanque_cierra ?? datos.captacion.resultado.balance_anual_m3 >= 0) && (
               <p className="text-xs text-ink-700/70 leading-relaxed mb-4">
                 {t('El año no cierra: entra menos agua de la que sale, así que la curva de masa con la que se dimensiona una cisterna nunca vuelve a llenarse y lo de arriba no es un tanque sino el faltante del año.')}{' '}
                 {t('Con {captacion} m³ de captación anual, un depósito más grande que eso no se llena nunca.', {
-                  captacion: datos.captacion.resultado.captacion_anual_m3.toFixed(1),
+                  captacion: formatearDecimales(datos.captacion.resultado.captacion_anual_m3, 1),
                 })}
                 {datos.captacion.resultado.techo_necesario_m2 != null && <>{' '}
                   {tr('Para que cierre con el consumo declarado harían falta unos *{techo} m²* de superficie captante con los mismos coeficientes; si no, hay que bajar el consumo o traer agua de otra fuente.', {
@@ -1601,9 +1604,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               rows={datos.captacion.resultado.balance_trimestral.map(tri => [
                 t(tri.nombre),
                 t(tri.meses_label),
-                tri.captacion_m3.toFixed(1),
-                tri.consumo_m3.toFixed(1),
-                `${tri.balance_m3 > 0 ? '+' : ''}${tri.balance_m3.toFixed(1)}`,
+                formatearDecimales(tri.captacion_m3, 1),
+                formatearDecimales(tri.consumo_m3, 1),
+                `${tri.balance_m3 > 0 ? '+' : ''}${formatearDecimales(tri.balance_m3, 1)}`,
               ])}
               colAlign={['left', 'left', 'right', 'right', 'right']}
             />
@@ -1616,9 +1619,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 const b = datos.captacion!.resultado!.balance_mensual_m3[i] ?? 0;
                 return [
                   t(mes),
-                  (datos.captacion!.resultado!.captacion_mensual_m3[i] ?? 0).toFixed(1),
-                  (datos.captacion!.resultado!.consumo_mensual_m3[i] ?? 0).toFixed(1),
-                  `${b > 0 ? '+' : ''}${b.toFixed(1)}`,
+                  formatearDecimales(datos.captacion!.resultado!.captacion_mensual_m3[i] ?? 0, 1),
+                  formatearDecimales(datos.captacion!.resultado!.consumo_mensual_m3[i] ?? 0, 1),
+                  `${b > 0 ? '+' : ''}${formatearDecimales(b, 1)}`,
                 ];
               })}
               colAlign={['left', 'right', 'right', 'right']}
@@ -1658,21 +1661,21 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               </div>
             )}
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label={t('pH (0–5 cm)')} value={String(datos.suelo.ph)} sub={t(datos.suelo.interp.ph.clase)} />
-              <StatBlock label={t('C. orgánico')} value={`${datos.suelo.carbono_org} g/kg`} sub={t(datos.suelo.interp.carbono.clase)} />
+              <StatBlock label={t('pH (0–5 cm)')} value={formatearNumero(datos.suelo.ph)} sub={t(datos.suelo.interp.ph.clase)} />
+              <StatBlock label={t('C. orgánico')} value={`${formatearNumero(datos.suelo.carbono_org)} g/kg`} sub={t(datos.suelo.interp.carbono.clase)} />
               <StatBlock label={t('Textura')} value={t(datos.suelo.interp.textura.clase)} sub={t('{arcilla}% arc · {arena}% are', { arcilla: datos.suelo.arcilla, arena: datos.suelo.arena })} />
               <StatBlock label={t('Fertilidad')} value={t(datos.suelo.interp.fertilidad.clase)} sub={t('estimada')} />
             </div>
             <Table
               head={[t('Propiedad'), t('Valor'), t('Detalle')]}
               rows={[
-                [t('pH (0–5 cm)'),       String(datos.suelo.ph),                      t(datos.suelo.interp.ph.descripcion)],
-                [t('C. orgánico (SOC)'), `${datos.suelo.carbono_org} g/kg`,           t(datos.suelo.interp.carbono.descripcion)],
-                [t('Arcilla'),          `${datos.suelo.arcilla}%`,                    t('% vol. 0–5 cm')],
-                [t('Limo'),             `${datos.suelo.limo}%`,                       t('% vol. 0–5 cm')],
-                [t('Arena'),            `${datos.suelo.arena}%`,                      t('% vol. 0–5 cm')],
-                [t('Dens. aparente'),   `${datos.suelo.densidad_ap} kg/dm³`,          '0–5 cm'],
-                [t('Nitrógeno total'),  `${datos.suelo.nitrogeno} g/kg`,              '0–5 cm'],
+                [t('pH (0–5 cm)'),       formatearNumero(datos.suelo.ph),                      t(datos.suelo.interp.ph.descripcion)],
+                [t('C. orgánico (SOC)'), `${formatearNumero(datos.suelo.carbono_org)} g/kg`,           t(datos.suelo.interp.carbono.descripcion)],
+                [t('Arcilla'),          `${formatearNumero(datos.suelo.arcilla)}%`,                    t('% vol. 0–5 cm')],
+                [t('Limo'),             `${formatearNumero(datos.suelo.limo)}%`,                       t('% vol. 0–5 cm')],
+                [t('Arena'),            `${formatearNumero(datos.suelo.arena)}%`,                      t('% vol. 0–5 cm')],
+                [t('Dens. aparente'),   `${formatearNumero(datos.suelo.densidad_ap)} kg/dm³`,          '0–5 cm'],
+                [t('Nitrógeno total'),  `${formatearNumero(datos.suelo.nitrogeno)} g/kg`,              '0–5 cm'],
               ]}
               colAlign={['left', 'right', 'left']}
             />
@@ -1681,11 +1684,11 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             {datos.suelo.agua_util && datos.suelo.grupo_hidro && (
               <>
                 <div className="grid grid-cols-4 gap-3 mt-4 mb-3">
-                  <StatBlock label={t('Agua útil 0–100 cm')} value={`${datos.suelo.agua_util.total_mm_100} mm`} sub={t(datos.suelo.agua_util.clase)} />
-                  <StatBlock label={t('Agua útil 0–200 cm')} value={`${datos.suelo.agua_util.total_mm_200} mm`} sub={t('perfil total')} />
+                  <StatBlock label={t('Agua útil 0–100 cm')} value={`${formatearNumero(datos.suelo.agua_util.total_mm_100)} mm`} sub={t(datos.suelo.agua_util.clase)} />
+                  <StatBlock label={t('Agua útil 0–200 cm')} value={`${formatearNumero(datos.suelo.agua_util.total_mm_200)} mm`} sub={t('perfil total')} />
                   <StatBlock label={t('Grupo hidrológico')} value={datos.suelo.grupo_hidro.grupo}
                              sub={t('Infiltr. {clase}', { clase: t(datos.suelo.grupo_hidro.infiltracion).toLowerCase() })} />
-                  <StatBlock label={t('CN referencia')} value={String(datos.suelo.grupo_hidro.cn_pastura)} sub={t('pastura buena')} />
+                  <StatBlock label={t('CN referencia')} value={formatearNumero(datos.suelo.grupo_hidro.cn_pastura)} sub={t('pastura buena')} />
                 </div>
                 {datos.suelo.perfil && datos.suelo.perfil.length > 0 && (
                   <Table
@@ -1693,9 +1696,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                     rows={datos.suelo.perfil.map(c => [
                       c.label,
                       t(c.clase_textura),
-                      `${c.arcilla}/${c.arena}`,
-                      `${c.awc_mm} mm`,
-                      String(c.ksat),
+                      `${formatearNumero(c.arcilla)}/${formatearNumero(c.arena)}`,
+                      `${formatearNumero(c.awc_mm)} mm`,
+                      formatearNumero(c.ksat),
                     ])}
                     colAlign={['left', 'left', 'right', 'right', 'right']}
                   />
@@ -1725,7 +1728,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   <StatBlock
                     label={t('Detalle del mapa')}
                     value={datos.suelo.roca.mapa.poligono_km2 != null
-                      ? `~${ladoEquivalenteKm(datos.suelo.roca.mapa.poligono_km2)} km`
+                      ? `~${formatearNumero(ladoEquivalenteKm(datos.suelo.roca.mapa.poligono_km2))} km`
                       : t('s/d')}
                     sub={t('lado del polígono medio')}
                   />
@@ -1785,8 +1788,8 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   {t('Donde no coinciden, manda el material parental, la edad de la superficie o la posición en la ladera, y eso se dice en vez de inventar una causa.')}
                 </p>
                 <div className="grid grid-cols-3 gap-2">
-                  <StatBlock label={t('Balance P/ETP')} value={porQue.aridez.valor.toFixed(2).replace('.', ',')} sub={t(ROTULO_HUMEDAD[porQue.humedad])} />
-                  <StatBlock label={t('Media anual')} value={`${porQue.tmedia_c.toFixed(1).replace('.', ',')} °C`} sub={t(ROTULO_TERMICO[porQue.termico])} />
+                  <StatBlock label={t('Balance P/ETP')} value={formatearDecimales(porQue.aridez.valor, 2)} sub={t(ROTULO_HUMEDAD[porQue.humedad])} />
+                  <StatBlock label={t('Media anual')} value={`${formatearDecimales(porQue.tmedia_c, 1)} °C`} sub={t(ROTULO_TERMICO[porQue.termico])} />
                   {/* El rótulo de al lado ya dice «Meteorización», así que acá va
                       el adjetivo solo. Sacarle una palabra al rótulo traducido
                       —`replace('Meteorización ', '')`, que es lo que había— es
@@ -1828,7 +1831,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                         (txt) => <span className="font-semibold text-ink-800">{txt}</span>)}{' '}
                     {t('La capa {capa} tiene {razon} veces la arcilla de la superficie: agua arrastrando arcilla hacia abajo durante mucho tiempo, que donde se deposita arma una capa más pesada y frena el agua y las raíces.', {
                       capa: porQue.bt.capa,
-                      razon: porQue.bt.razon.toFixed(1).replace('.', ','),
+                      razon: formatearDecimales(porQue.bt.razon, 1),
                     })}{' '}
                     {t('Es una sospecha y no un diagnóstico — el criterio del horizonte argílico (USDA) pide 1,2× dentro de 30 cm verticales, sobre horizontes descriptos a campo, y acá se compara entre profundidades fijas y suavizadas.')}
                   </p>
@@ -1847,8 +1850,8 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                           envoltorio no dibuja. Reusar la clave es lo que evita
                           dos copias de la misma oración. */}
                       {tr('A esta temperatura la materia orgánica se descompone *{min}× a {max}×* respecto de un sitio de 10 °C.', {
-                        min: porQue.biologia.velocidad.min.toFixed(2).replace('.', ','),
-                        max: porQue.biologia.velocidad.max.toFixed(2).replace('.', ','),
+                        min: formatearDecimales(porQue.biologia.velocidad.min, 2),
+                        max: formatearDecimales(porQue.biologia.velocidad.max, 2),
                       }, (txt) => <>{txt}</>)}{' '}
                       {t('La banda es ancha a propósito: el factor Q10 está entre 1,5 y 2,5 según el sustrato y el sitio, y un solo número sería precisión falsa.')}
                     </p>
@@ -1921,13 +1924,13 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
           <Section numero={sec.cobertura!} titulo={t('Cobertura del suelo (satelital)')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
               <StatBlock label={t('Dominante')} value={t(datos.cobertura.dominante)} sub={`ESA WorldCover ${datos.cobertura.anio}`} />
-              <StatBlock label={t('Vegetación')} value={`${datos.cobertura.veg_pct}%`} sub={t('cobertura vegetal')} />
-              <StatBlock label={t('Arbolado')} value={`${datos.cobertura.arbolado_pct}%`} sub={t('bosque/arbolado')} />
-              <StatBlock label={t('Suelo desnudo')} value={`${datos.cobertura.suelo_pct}%`} sub={t('ralo/expuesto')} />
+              <StatBlock label={t('Vegetación')} value={`${formatearNumero(datos.cobertura.veg_pct)}%`} sub={t('cobertura vegetal')} />
+              <StatBlock label={t('Arbolado')} value={`${formatearNumero(datos.cobertura.arbolado_pct)}%`} sub={t('bosque/arbolado')} />
+              <StatBlock label={t('Suelo desnudo')} value={`${formatearNumero(datos.cobertura.suelo_pct)}%`} sub={t('ralo/expuesto')} />
             </div>
             <Table
               head={[t('Clase de cobertura'), t('% del predio')]}
-              rows={datos.cobertura.top.map(cl => [t(cl.nombre), `${cl.pct} %`])}
+              rows={datos.cobertura.top.map(cl => [t(cl.nombre), `${formatearNumero(cl.pct)} %`])}
               colAlign={['left', 'right']}
             />
             <p className="text-xs text-ink-700/50 mt-2 italic">
@@ -1941,9 +1944,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
         {datos.redAgua && (
           <Section numero={sec.redAgua!} titulo={t('Red de agua por tubería')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label={t('Presión en extremo')} value={`${datos.redAgua.presion_final_mca} m.c.a.`} sub={t('dinámica residual')} />
-              <StatBlock label={t('Presión mínima')} value={`${datos.redAgua.presion_min_mca} m.c.a.`} sub={t('punto más exigido')} />
-              <StatBlock label={t('Velocidad')} value={`${datos.redAgua.velocidad_ms} m/s`} sub={t('en la tubería')} />
+              <StatBlock label={t('Presión en extremo')} value={`${formatearNumero(datos.redAgua.presion_final_mca)} m.c.a.`} sub={t('dinámica residual')} />
+              <StatBlock label={t('Presión mínima')} value={`${formatearNumero(datos.redAgua.presion_min_mca)} m.c.a.`} sub={t('punto más exigido')} />
+              <StatBlock label={t('Velocidad')} value={`${formatearNumero(datos.redAgua.velocidad_ms)} m/s`} sub={t('en la tubería')} />
               <StatBlock label={t('Clase de caño')} value={`PN ${datos.redAgua.pn_recomendado}`} sub={t('recomendada')} />
             </div>
             <Table
@@ -1953,8 +1956,8 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 [t('Material'), t(datos.redAgua.material)],
                 [t('Diámetro nominal'), `DN ${datos.redAgua.diametro}`],
                 [t('Caudal de diseño'), traducirAviso(t, avisoGuardado(datos.redAgua.caudal))],
-                [t('Longitud'), `${datos.redAgua.longitud_m} m`],
-                ...(datos.redAgua.bomba_kw != null ? [[t('Bombeo requerido'), `${datos.redAgua.bomba_kw} kW`]] : []),
+                [t('Longitud'), `${formatearNumero(datos.redAgua.longitud_m)} m`],
+                ...(datos.redAgua.bomba_kw != null ? [[t('Bombeo requerido'), `${formatearNumero(datos.redAgua.bomba_kw)} kW`]] : []),
               ]}
               colAlign={['left', 'right']}
             />
@@ -1971,10 +1974,10 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
         {datos.represa && (
           <Section numero={sec.represa!} titulo={t('Represa / reservorio — balance anual')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label={t('Confiabilidad')} value={`${datos.represa.confiabilidad_pct}%`} sub={datos.represa.aguanta ? t('aguanta el año') : t('con déficit')} />
+              <StatBlock label={t('Confiabilidad')} value={`${formatearNumero(datos.represa.confiabilidad_pct)}%`} sub={datos.represa.aguanta ? t('aguanta el año') : t('con déficit')} />
               <StatBlock label={t('Capacidad')} value={volumenM3(datos.represa.capacidad_m3)} sub={volumenEnLitros(datos.represa.capacidad_m3, t)} />
-              <StatBlock label={t('Cuenca de aporte')} value={`${datos.represa.cuenca_ha} ha`} sub={t('escurrimiento')} />
-              <StatBlock label={t('Demanda')} value={`${datos.represa.demanda_m3_mes} m³`} sub={t('promedio por mes')} />
+              <StatBlock label={t('Cuenca de aporte')} value={`${formatearNumero(datos.represa.cuenca_ha)} ha`} sub={t('escurrimiento')} />
+              <StatBlock label={t('Demanda')} value={`${formatearNumero(datos.represa.demanda_m3_mes)} m³`} sub={t('promedio por mes')} />
             </div>
             <Table
               head={[t('Parámetro'), t('Valor')]}
@@ -2005,11 +2008,11 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
         {datos.riego && (
           <Section numero={sec.riego!} titulo={t('Riego por sector')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label={t('Necesidad pico')} value={`${datos.riego.neto_pico_mm_dia} mm/d`}
+              <StatBlock label={t('Necesidad pico')} value={`${formatearNumero(datos.riego.neto_pico_mm_dia)} mm/d`}
                          sub={t('neto · {mes}', { mes: t(datos.riego.mes_pico) })} />
-              <StatBlock label={t('Caudal continuo')} value={`${datos.riego.caudal_continuo_ls} L/s`} sub={t('nodo de consumo (red)')} />
+              <StatBlock label={t('Caudal continuo')} value={`${formatearNumero(datos.riego.caudal_continuo_ls)} L/s`} sub={t('nodo de consumo (red)')} />
               <StatBlock label={t('Volumen anual')} value={`${formatearNumero(datos.riego.volumen_anual_m3)} m³`} sub={t('bruto de riego')} />
-              <StatBlock label={t('Turno de riego')} value={`c/${datos.riego.intervalo_dias} d`}
+              <StatBlock label={t('Turno de riego')} value={`c/${formatearNumero(datos.riego.intervalo_dias)} d`}
                          sub={t('lámina {mm} mm', { mm: datos.riego.lamina_neta_mm })} />
             </div>
             <Table
@@ -2017,9 +2020,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               rows={[
                 [t('Cultivo'), t(datos.riego.cultivo)],
                 [t('Sistema de riego'), t(datos.riego.sistema)],
-                [t('Superficie del sector'), `${datos.riego.area_ha} ha`],
+                [t('Superficie del sector'), `${formatearNumero(datos.riego.area_ha)} ha`],
                 [t('Mes de mayor demanda'), t(datos.riego.mes_pico)],
-                [t('Lámina neta por turno'), `${datos.riego.lamina_neta_mm} mm`],
+                [t('Lámina neta por turno'), `${formatearNumero(datos.riego.lamina_neta_mm)} mm`],
               ]}
               colAlign={['left', 'right']}
             />
@@ -2063,7 +2066,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                     rows={Object.entries(porCategoria).map(([cat, area]) => [
                       t(CATEGORIAS_ZONA[cat as keyof typeof CATEGORIAS_ZONA]?.label ?? cat),
                       numeroConDecimales(area / 10000, 2),
-                      total > 0 ? `${((area / total) * 100).toFixed(1)}%` : '—',
+                      total > 0 ? `${formatearDecimales((area / total) * 100, 1)}%` : '—',
                     ])}
                     colAlign={['left', 'right', 'right']}
                   />
@@ -2080,7 +2083,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               {datos.carbono.stock_suelo_tCO2e != null && (
                 <StatBlock label={t('Stock en suelo')} value={`${formatearNumero(Math.round(datos.carbono.stock_suelo_tCO2e))} t`} sub={t('CO₂e (0–30 cm)')} />
               )}
-              <StatBlock label={t('Captura potencial')} value={t('{toneladas} t/año', { toneladas: datos.carbono.captura_anual_tCO2e.toFixed(1) })} sub="CO₂e" />
+              <StatBlock label={t('Captura potencial')} value={t('{toneladas} t/año', { toneladas: formatearDecimales(datos.carbono.captura_anual_tCO2e, 1) })} sub="CO₂e" />
               <StatBlock label={t('En 10 años')} value={`${formatearNumero(Math.round(datos.carbono.captura_10anios_tCO2e))} t`} sub="CO₂e" />
             </div>
             {datos.carbono.practicas.length > 0 && (
@@ -2294,7 +2297,7 @@ function Portada({ datos, metricas, fechaLarga }: { datos: InformeData; metricas
       )}
 
       <div className="mt-8 grid grid-cols-3 gap-4">
-        {metricas && <StatBlock label={t('Superficie')} value={`${metricas.area_ha.toFixed(2)} ha`} sub={`${formatearNumero(Math.round(metricas.area_m2))} m²`} />}
+        {metricas && <StatBlock label={t('Superficie')} value={`${formatearDecimales(metricas.area_ha, 2)} ha`} sub={`${formatearNumero(Math.round(metricas.area_m2))} m²`} />}
         {metricas && <StatBlock label={t('Perímetro')} value={formatearDistancia(metricas.perimetro_m)}
                                 sub={datos.mojones.length === 1 ? t('1 mojón') : t('{mojones} mojones', { mojones: datos.mojones.length })} />}
         {datos.clima?.koppen && <StatBlock label={t('Clima')} value={datos.clima.koppen.codigo} sub={t(datos.clima.koppen.descripcion)} />}
@@ -2339,7 +2342,7 @@ function Portada({ datos, metricas, fechaLarga }: { datos: InformeData; metricas
 function ResumenEjecutivo({ datos, metricas }: { datos: InformeData; metricas: MetricasPoligono | null }) {
   const t = useTextos();
   const ind: Array<{ label: string; value: string; sub: string; tono?: Tono }> = [];
-  if (metricas) ind.push({ label: t('Superficie'), value: `${metricas.area_ha.toFixed(2)} ha`, sub: t('del predio') });
+  if (metricas) ind.push({ label: t('Superficie'), value: `${formatearDecimales(metricas.area_ha, 2)} ha`, sub: t('del predio') });
   if (datos.clima) {
     ind.push({ label: t('Precipitación'), value: `${Math.round(datos.clima.precip_anual_mm)} mm`, sub: t('media anual') });
     if (datos.clima.aridez) {
@@ -2347,7 +2350,7 @@ function ResumenEjecutivo({ datos, metricas }: { datos: InformeData; metricas: M
       // palabra que se compara es siempre la castellana, pase lo que pase con
       // el idioma de la pantalla.
       const seco = /árid|arid|semi/.test(datos.clima.aridez.clase.toLowerCase());
-      ind.push({ label: t('Aridez'), value: t(datos.clima.aridez.clase), sub: t('índice {valor}', { valor: datos.clima.aridez.valor.toFixed(2) }), tono: seco ? 'warn' : 'ok' });
+      ind.push({ label: t('Aridez'), value: t(datos.clima.aridez.clase), sub: t('índice {valor}', { valor: formatearDecimales(datos.clima.aridez.valor, 2) }), tono: seco ? 'warn' : 'ok' });
     }
   }
   if (datos.topo) {
@@ -2356,7 +2359,7 @@ function ResumenEjecutivo({ datos, metricas }: { datos: InformeData; metricas: M
     // comentario de `pendiente_pct` en `lib/topografia.ts`.
     // La orientación es una sigla de la rosa (N, NNE, SO…) y es dato: viaja
     // tal cual. Lo que se traduce es el aviso de que falta.
-    ind.push({ label: t('Pendiente general'), value: `${p.toFixed(1)} %`, sub: datos.topo.orientacion ?? t('orientación s/d'), tono: p > 15 ? 'alert' : p > 8 ? 'warn' : 'ok' });
+    ind.push({ label: t('Pendiente general'), value: `${formatearDecimales(p, 1)} %`, sub: datos.topo.orientacion ?? t('orientación s/d'), tono: p > 15 ? 'alert' : p > 8 ? 'warn' : 'ok' });
   }
   if (datos.suelo) {
     const aw = datos.suelo.agua_util.total_mm_100;

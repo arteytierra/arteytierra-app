@@ -139,6 +139,7 @@
  *   vía `lib/keylineGeometria.ts`: el techo de la mitad de la pendiente y la
  *   regla de la directriz nueva.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { elevEnGrilla, pasoEfectivoM, type GrillaElevacion } from './grillaElevacion';
 import { flujoD8 } from './cuencaHidro';
 import {
@@ -409,7 +410,7 @@ export function cantidadesCamellon(p: {
       min: r1(p.superficie_ha / JORNADA_YUNTA_HA_MAX),
       max: r1(p.superficie_ha / JORNADA_YUNTA_HA_MIN),
     },
-    nota: `Con un paso de ${coma(paso_m)} m son ${surcoPorHa} m de surco por hectárea. `
+    nota: `Con un paso de ${coma(paso_m)} m son ${formatearNumero(surcoPorHa)} m de surco por hectárea. `
       + `El camellón dura ${VIDA_CAMELLON_ANIOS_MIN} a ${VIDA_CAMELLON_ANIOS_MAX} años antes de rehacerse.`,
   };
 }

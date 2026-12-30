@@ -128,31 +128,31 @@ export function cumpleForma(v: unknown, f: Forma): boolean {
 
 // ── Las formas de adentro ────────────────────────────────────────────────────
 
-const PUNTO: Forma = {
+const PUNTO = {
   exige: { lat: 'numero', lng: 'numero', elevation: 'numero' },
-};
+} as const satisfies Forma;
 
-const MES: Forma = {
+const MES = {
   exige: {
     mes: 'texto', precip_mm: 'numero', tmax_c: 'numero', tmin_c: 'numero',
     tmean_c: 'numero', etp_mm: 'numero', balance_mm: 'numero',
     viento_ms: 'numero',
   },
-};
+} as const satisfies Forma;
 
-const ITEM_COBERTURA: Forma = {
+const ITEM_COBERTURA = {
   // `resumirCobertura` lee `it.clase.nombre` de los cinco primeros.
   exige: { clase: { forma: { exige: { nombre: 'texto' } } }, pct: 'numero' },
-};
+} as const satisfies Forma;
 
-const RUBRO: Forma = {
+const RUBRO = {
   exige: {
     categoria: 'texto', concepto: 'texto', unidad: 'texto',
     cantidad: 'numero', precioUnit: 'numero', subtotal: 'numero',
   },
-};
+} as const satisfies Forma;
 
-const VERTICE: Forma = { exige: { lat: 'numero', lng: 'numero' } };
+const VERTICE = { exige: { lat: 'numero', lng: 'numero' } } as const satisfies Forma;
 
 /*
  * ── Los cinco que hay que mirar por dentro ───────────────────────────────────
@@ -170,16 +170,16 @@ const VERTICE: Forma = { exige: { lat: 'numero', lng: 'numero' } };
  * vacío, por ejemplo— no se verifica, y ahí ataja `error.tsx`.
  */
 
-const TORMENTA: Forma = {
+const TORMENTA = {
   exige: {
     metodo: 'texto', p24h_max_registrada: 'numero',
     recurrencias: {
       cada: { exige: { periodo_retorno: 'numero', mm: 'numero' } },
     },
   },
-};
+} as const satisfies Forma;
 
-const RESULTADO_CAPTACION: Forma = {
+const RESULTADO_CAPTACION = {
   exige: {
     captacion_mensual_m3: 'lista', consumo_mensual_m3: 'lista',
     balance_mensual_m3: 'lista', captacion_anual_m3: 'numero',
@@ -195,24 +195,24 @@ const RESULTADO_CAPTACION: Forma = {
   // deduce si el tanque cierra a partir del balance anual. Tercera vez que la
   // interfaz dice obligatorio y el dato dice opcional.
   siEsta: { tanque_cierra: 'booleano', techo_necesario_m2: 'numero|nulo' },
-};
+} as const satisfies Forma;
 
-const INTERP_SUELO: Forma = {
+const INTERP_SUELO = {
   exige: {
     ph: 'objeto', carbono: 'objeto', fertilidad: 'objeto',
     recomendaciones: 'lista',
     textura: { forma: { exige: { clase: 'texto', descripcion: 'texto' } } },
   },
-};
+} as const satisfies Forma;
 
-const GRUPO_HIDRO: Forma = {
+const GRUPO_HIDRO = {
   exige: {
     grupo: 'texto', ksat_min: 'numero', capa_limitante: 'texto',
     cn_pastura: 'numero', infiltracion: 'texto', descripcion: 'texto',
   },
-};
+} as const satisfies Forma;
 
-const ROCA: Forma = {
+const ROCA = {
   exige: {
     unidad: 'texto', formacion: 'texto|nulo', litologias: 'lista',
     familia: 'texto|nulo', descripcion: 'texto|nulo',
@@ -226,7 +226,7 @@ const ROCA: Forma = {
     },
     mapa: { forma: { exige: { nombre: 'texto', cita: 'texto' } } },
   },
-};
+} as const satisfies Forma;
 
 // ── Las formas de cada sección ───────────────────────────────────────────────
 
@@ -234,6 +234,9 @@ const ROCA: Forma = {
  * Las claves son las de `metadatos`, tal como las escribe el mapa. No siempre
  * coinciden con el nombre del campo en `InformeData`: la red de servicios se
  * guarda en `red_agua` y se imprime como `redAgua`.
+ *
+ * Van `as const` para que `metadatos.test.ts` las compare contra los tipos al
+ * compilar: un campo que cambia de clase y no se cambia acá borra su capítulo.
  */
 export const FORMAS = {
   clima: {
@@ -325,11 +328,14 @@ export const FORMAS = {
 
   red_agua: {
     exige: {
-      camino: 'texto', material: 'texto', diametro: 'texto', caudal: 'texto',
+      camino: 'texto', material: 'texto', diametro: 'texto',
+      // Un texto si se escribió a mano y un `Aviso` si sale de los artefactos.
+      caudal: 'texto|objeto',
       longitud_m: 'numero', presion_final_mca: 'numero',
       presion_min_mca: 'numero', velocidad_ms: 'numero',
       pn_recomendado: 'numero', bomba_kw: 'numero|nulo',
     },
+    siEsta: { caudal_ls: 'numero' },
   },
 
   camellon: {
@@ -421,7 +427,7 @@ export const FORMAS = {
     },
   },
 
-} satisfies Record<string, Forma>;
+} as const satisfies Record<string, Forma>;
 
 export type ClaveSeccion = keyof typeof FORMAS;
 
@@ -442,7 +448,7 @@ export const FORMAS_ELEMENTO = {
   mojon: {
     exige: { numero: 'numero', lat: 'numero', lng: 'numero' },
   },
-} satisfies Record<string, Forma>;
+} as const satisfies Record<string, Forma>;
 
 /**
  * Devuelve la sección si cumple su forma, y `undefined` si no.

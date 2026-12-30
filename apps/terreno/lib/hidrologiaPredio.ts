@@ -22,6 +22,7 @@
  * `confianza`, que dice qué faltó, qué se asumió y cuánto hay que creerle al
  * número. Todo orientativo: diseño preliminar, no proyecto ejecutivo.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { COBERTURAS, coefEscorrentiaAnual, escurrimientoSCS, type GrupoHidro } from './cuenca';
 import type { FuenteRelieve } from './grillaElevacion';
 import { UMBRAL_MESETAS, type MuestreoDEM } from './elevacion/muestreo';
@@ -563,7 +564,7 @@ export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCa
         id: 'dem_grueso', nivel: 'alerta',
         titulo: {
           clave: AVISOS.demGrueso,
-          datos: { res, area: area.toFixed(1) },
+          datos: { res, area: formatearDecimales(area, 1) },
           rotulos: { objeto: obj },
         },
         detalle: [{
@@ -577,7 +578,7 @@ export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCa
     } else if (celdas < 30) {
       avisos.push({
         id: 'dem_justo', nivel: 'aviso',
-        titulo: { clave: AVISOS.demJusto, datos: { res, area: area.toFixed(1) } },
+        titulo: { clave: AVISOS.demJusto, datos: { res, area: formatearDecimales(area, 1) } },
         detalle: [{ clave: AVISOS.demJustoDetalle }],
       });
     }
@@ -588,13 +589,13 @@ export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCa
     if (p > 15) {
       avisos.push({
         id: 'pendiente_alta', nivel: 'alerta',
-        titulo: { clave: AVISOS.pendienteAlta, datos: { pct: p.toFixed(1) } },
+        titulo: { clave: AVISOS.pendienteAlta, datos: { pct: formatearDecimales(p, 1) } },
         detalle: [{ clave: AVISOS.pendienteAltaDetalle }],
       });
     } else if (p < 1) {
       avisos.push({
         id: 'pendiente_baja', nivel: 'aviso',
-        titulo: { clave: AVISOS.pendienteBaja, datos: { pct: p.toFixed(1) } },
+        titulo: { clave: AVISOS.pendienteBaja, datos: { pct: formatearDecimales(p, 1) } },
         detalle: [{ clave: AVISOS.pendienteBajaDetalle }],
       });
     }

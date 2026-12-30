@@ -23,6 +23,7 @@
  *
  * Todo esto es puro y no tira: son funciones de datos a texto.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import {
   armarConfianza, avisosDeContexto,
   type AvisoCalculo, type Confianza, type RelieveMedido,
@@ -99,7 +100,7 @@ const AVISOS = {
   cnAManoMenos: 'La cobertura que elegiste escurre MENOS que la que ve el satélite sobre el predio. Si la cuenca cae mayormente adentro del lote, revisá la cobertura; si viene de campos vecinos con otro uso, está bien que difieran.',
 
   rafaga: 'El pico sale de una ráfaga de {dur} min a {intensidad} mm/h',
-  rafagaDetalle: 'El volumen es de todo el evento de 24 h; el caudal pico, no: lo produce la ráfaga corta que coincide con el tiempo de concentración. Como el clima sólo da la lámina diaria, esa ráfaga se desagrega con la ley potencia P(d) = P(24h)·(d/24)^0.30, que es la aproximación empírica clásica. Si conseguís curvas IDF de una estación cercana, mandan ellas.',
+  rafagaDetalle: 'El volumen es de todo el evento de 24 h; el caudal pico, no: lo produce la ráfaga corta que coincide con el tiempo de concentración. Como el clima sólo da la lámina diaria, esa ráfaga se desagrega con la ley potencia P(d) = P(24h)·(d/24)^0,30, que es la aproximación empírica clásica. Si conseguís curvas IDF de una estación cercana, mandan ellas.',
   rafagaRecortada: 'Acá el tc dio menos de {dur} min y se recortó ahí: abajo de eso la ley se dispara y daría una intensidad irreal.',
 
   expansivoCuencaMedido: 'Suelo expansivo: este perfil tiene dos infiltraciones, no una',
@@ -287,7 +288,7 @@ export function confianzaCuenca(e: EntradaCuencaSalud): Confianza {
     const tambienRacional = e.area_ha > RACIONAL_HA_MAX;
     avisos.push({
       id: 'kirpich_rango', nivel: 'aviso',
-      titulo: { clave: AVISOS.kirpichRango, datos: { area: e.area_ha.toFixed(0) } },
+      titulo: { clave: AVISOS.kirpichRango, datos: { area: formatearDecimales(e.area_ha, 0) } },
       detalle: [
         { clave: AVISOS.kirpichRangoDetalle, datos: { max: KIRPICH_HA_MAX } },
         // La oración del método racional es una oración más del párrafo y no
@@ -311,7 +312,7 @@ export function confianzaCuenca(e: EntradaCuencaSalud): Confianza {
         titulo: {
           clave: AVISOS.kirpichPendiente,
           datos: {
-            pct: (p * 100).toFixed(1),
+            pct: formatearDecimales(p * 100, 1),
             min: KIRPICH_PEND_MIN * 100,
             max: KIRPICH_PEND_MAX * 100,
           },
@@ -822,7 +823,7 @@ export function avisoKeylineExpansivo(e: EntradaKeylineSalud): AvisoCalculo | nu
   const max = e.banda && Number.isFinite(e.banda.max_pct) ? e.banda.max_pct : null;
   // La cuenta sale de las cuatro maneras y cada una es su propia oración: el
   // techo de la banda contra la banda publicada.
-  const techo = max === null ? null : coma(max.toFixed(2));
+  const techo = max === null ? null : formatearDecimales(max, 2);
   const cuenta: Aviso =
     max === null ? {
       clave: AVISOS.keylineSinPatron,

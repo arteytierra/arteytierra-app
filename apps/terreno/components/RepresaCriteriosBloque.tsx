@@ -238,7 +238,7 @@ export function RepresaCriteriosBloque({
               </div>
               <p className={`text-[9px] leading-relaxed ${evap.frac > 0.5 ? 'text-clay-700' : 'text-ink-700/55'}`}>
                 {tr('Es el *{pct} %* de lo embalsado, en un año, si el espejo se mantuviera lleno.', {
-                  pct: (evap.frac * 100).toFixed(0),
+                  pct: formatearDecimales(evap.frac * 100, 0),
                 }, texto => <b>{texto}</b>)}{' '}
                 {evap.frac > 0.5
                   ? t('Con una fracción así la evaporación deja de ser una corrección y pasa a ser el problema de diseño: el mismo volumen en un vaso más angosto y más hondo pierde bastante menos.')
@@ -358,7 +358,7 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
             <span className="shrink-0 font-mono text-[9px] text-ink-700/70">
               {t('{m3} m³/año · {pct} %', {
                 m3:  n0(c.evaporacion_anual_m3),
-                pct: (c.perdida_anual_frac * 100).toFixed(0),
+                pct: formatearDecimales(c.perdida_anual_frac * 100, 0),
               })}
               {c.tierra_por_agua !== null && t(' · {v} m³ tierra/m³ agua', { v: n2(c.tierra_por_agua) })}
               {c.costo_por_m3_agua !== null && ` · ${n2(c.costo_por_m3_agua)}/m³`}

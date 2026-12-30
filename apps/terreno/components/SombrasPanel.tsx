@@ -4,6 +4,7 @@
  * Mapa de sombras — fecha, hora, animación del día, horas de sol acumuladas y
  * objetos con altura propia (árboles y construcciones) que proyectan su sombra.
  */
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { Sun, Moon, TriangleAlert, Play, Pause, Timer, TreePine, Building2, Trash2, Loader2 } from 'lucide-react';
 import { horaStr } from '@/lib/arco_solar';
 import type { ResultadoSombras } from '@/lib/sombras';
@@ -137,13 +138,13 @@ export function SombrasPanel({
                 {insolacion ? (
                   <>
                     <div className="grid grid-cols-3 gap-1.5">
-                      <Mini label={t('mín')} value={`${insolacion.min.toFixed(1)} h`} />
-                      <Mini label={t('prom')} value={`${insolacion.promedio.toFixed(1)} h`} />
-                      <Mini label={t('máx')} value={`${insolacion.max.toFixed(1)} h`} />
+                      <Mini label={t('mín')} value={`${formatearDecimales(insolacion.min, 1)} h`} />
+                      <Mini label={t('prom')} value={`${formatearDecimales(insolacion.promedio, 1)} h`} />
+                      <Mini label={t('máx')} value={`${formatearDecimales(insolacion.max, 1)} h`} />
                     </div>
                     <p className="text-[9px] text-ink-700/50">
                       {t('Luz astronómica del día: {horas} h ({salida}–{puesta}).', {
-                        horas: insolacion.horas_luz.toFixed(1),
+                        horas: formatearDecimales(insolacion.horas_luz, 1),
                         salida: horaStr(insolacion.salida), puesta: horaStr(insolacion.puesta),
                       })}
                       {insolacion.con_objetos && <>{' '}{t('Incluye la sombra de los objetos.')}</>}
@@ -177,7 +178,7 @@ export function SombrasPanel({
                       className="flex flex-col items-center gap-0.5 text-[9px] rounded-lg px-1 py-1.5 border border-bone-200 bg-bone-50 text-ink-700/80 hover:bg-moss-50 hover:border-moss-300">
                       <TreePine className="w-3.5 h-3.5 text-moss-700" />
                       <span className="leading-tight text-center">{t(p.etiqueta)}</span>
-                      <span className="font-mono text-ink-700/45">{p.altura_m} m</span>
+                      <span className="font-mono text-ink-700/45">{formatearNumero(p.altura_m)} m</span>
                     </button>
                   ))}
                 </div>
@@ -189,7 +190,7 @@ export function SombrasPanel({
                       <details key={p.clave} className="group">
                         <summary className="flex items-center gap-1.5 text-[10px] cursor-pointer rounded-lg px-2 py-1.5 border border-bone-200 bg-bone-50 text-ink-700/80 hover:bg-bone-100 list-none">
                           <Building2 className="w-3.5 h-3.5 text-clay-700" />
-                          {t(p.etiqueta)} <span className="font-mono text-ink-700/45">{p.altura_m} m</span>
+                          {t(p.etiqueta)} <span className="font-mono text-ink-700/45">{formatearNumero(p.altura_m)} m</span>
                         </summary>
                         <div className="pl-2 pt-1 space-y-1">
                           {poligonos.map(z => (

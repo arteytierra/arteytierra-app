@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useCallback, useEffect } from 'react';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { Plus, Trash2, PenLine, Check, X, RotateCcw, TrendingUp, Ruler, Maximize2, Loader2, Mountain } from 'lucide-react';
@@ -165,7 +166,7 @@ export function CaminosPanel({
                   <p className="text-xs font-medium text-ink-900 truncate">{c.nombre}</p>
                   <p className="text-[9px] text-ink-700/50">
                     {t('{longitud} · {vertices} pts.', {
-                      longitud: c.longitud_m != null ? `${c.longitud_m >= 1000 ? (c.longitud_m / 1000).toFixed(2) + ' km' : c.longitud_m + ' m'}` : '—',
+                      longitud: c.longitud_m != null ? `${c.longitud_m >= 1000 ? formatearDecimales(c.longitud_m / 1000, 2) + ' km' : formatearNumero(c.longitud_m) + ' m'}` : '—',
                       vertices: c.vertices.length,
                     })}
                   </p>
@@ -305,10 +306,10 @@ function PerfilChart({ perfil, color }: { perfil: PerfilElevacion; color: string
       {/* Stats rápidas */}
       <div className="grid grid-cols-4 gap-1.5">
         {[
-          { label: t('Longitud'), value: perfil.longitud_m >= 1000 ? `${(perfil.longitud_m/1000).toFixed(2)}km` : `${perfil.longitud_m}m` },
-          { label: t('↑ Subida'), value: `${perfil.desnivel_pos}m` },
-          { label: t('↓ Bajada'), value: `${perfil.desnivel_neg}m` },
-          { label: t('Pendiente'), value: `${perfil.pendiente_media_pct}%` },
+          { label: t('Longitud'), value: perfil.longitud_m >= 1000 ? `${formatearDecimales(perfil.longitud_m/1000, 2)}km` : `${formatearNumero(perfil.longitud_m)}m` },
+          { label: t('↑ Subida'), value: `${formatearNumero(perfil.desnivel_pos)}m` },
+          { label: t('↓ Bajada'), value: `${formatearNumero(perfil.desnivel_neg)}m` },
+          { label: t('Pendiente'), value: `${formatearNumero(perfil.pendiente_media_pct)}%` },
         ].map(s => (
           <div key={s.label} className="bg-bone-50 rounded-lg p-1.5 text-center">
             <p className="text-[8px] text-ink-700/50">{s.label}</p>
@@ -328,8 +329,8 @@ function PerfilChart({ perfil, color }: { perfil: PerfilElevacion; color: string
           <path d={pathD} fill="none" stroke={color} strokeWidth="1.5" />
         </svg>
         {/* Etiquetas elevación */}
-        <div className="absolute left-1 top-0.5 text-[8px] font-mono text-ink-700/40">{elev_max.toFixed(0)}m</div>
-        <div className="absolute left-1 bottom-4 text-[8px] font-mono text-ink-700/40">{elev_min.toFixed(0)}m</div>
+        <div className="absolute left-1 top-0.5 text-[8px] font-mono text-ink-700/40">{formatearDecimales(elev_max, 0)}m</div>
+        <div className="absolute left-1 bottom-4 text-[8px] font-mono text-ink-700/40">{formatearDecimales(elev_min, 0)}m</div>
       </div>
       <p className="text-[9px] text-ink-700/40 italic">{t('Perfil sobre {relieve} — orientativo.', { relieve })}</p>
     </div>

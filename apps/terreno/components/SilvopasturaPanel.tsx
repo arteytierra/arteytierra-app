@@ -95,7 +95,7 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
     <label className="block">
       <span className="flex items-center justify-between text-[11px] text-ink-700/80">
         <span>{label}</span>
-        <span className="tabular-nums font-semibold text-ink-900">{value}{sufijo && ` ${sufijo}`}</span>
+        <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(value)}{sufijo && ` ${sufijo}`}</span>
       </span>
       <input type="range" min={min} max={max} step={step} value={value}
         onChange={e => onChange(+e.target.value)} className="w-full accent-green-800 mt-1" />

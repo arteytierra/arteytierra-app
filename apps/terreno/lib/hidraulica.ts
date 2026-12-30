@@ -22,8 +22,14 @@ export interface RedAguaResumen {
   servicio?:         string;
   material:          string;
   diametro:          string;   // etiqueta DN
-  /** "10 L/min", o de cuántos artefactos sale. Los proyectos viejos traen texto. */
+  /** "10 L/min", o de cuántos artefactos sale. Es para leer: la cuenta usa `caudal_ls`. */
   caudal:            Aviso | string;
+  /**
+   * El mismo caudal, como número. `contrastarRed` lo sacaba de la etiqueta, y
+   * una etiqueta con separador de miles se lee mil veces menor. Los proyectos
+   * guardados antes del 30/12/2026 no lo traen.
+   */
+  caudal_ls?:        number;
   longitud_m:        number;
   presion_final_mca: number;
   presion_min_mca:   number;

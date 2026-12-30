@@ -202,7 +202,7 @@ describe('el motor de los criterios no escribe oraciones', () => {
 
   it('EL CASTELLANO NO SE MOVIÓ: TRES ORACIONES, CARÁCTER POR CARÁCTER', () => {
     expect(textoDeAviso(separacionZanjas({ pendiente_pct: 10 }).criterio[0]!)).toBe(
-      'Con 10.0% de pendiente la tabla pide 20 m entre zanjas: a mayor '
+      'Con 10,0% de pendiente la tabla pide 20 m entre zanjas: a mayor '
       + 'pendiente el agua escurre más rápido y en mayor cantidad, así que las '
       + 'zanjas van más juntas para alcanzar a guardarla.',
     );

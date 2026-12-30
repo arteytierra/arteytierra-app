@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { Plus, Trash2, PenLine, Check, X, ChevronDown, Info, RotateCcw, MapPin, Home, Loader2 } from 'lucide-react';
 import {
@@ -162,7 +163,7 @@ export function SectoresPanel({
               <div key={i} className="bg-bone-50 rounded-lg px-2.5 py-1.5">
                 <p className="text-[11px] font-semibold text-ink-900 flex items-center justify-between">
                   <span>{t('🏠 Vivienda {n}', { n: i + 1 })}</span>
-                  <span className="font-mono text-moss-700">{v.score}%</span>
+                  <span className="font-mono text-moss-700">{formatearNumero(v.score)}%</span>
                 </p>
                 <p className="text-[9px] text-ink-700/55 leading-tight">{t('pend. {pendiente}% · {motivos}', {
                   pendiente: v.pendiente_pct, motivos: v.motivos.slice(0, 3).map(m => t(m)).join(', '),

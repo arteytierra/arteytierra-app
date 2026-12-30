@@ -5,7 +5,7 @@
 import proj4 from 'proj4';
 import type { Coordenada } from './coordenadaDecimal';
 
-export { parsearDecimal, type Coordenada } from './coordenadaDecimal';
+export { parsearDecimal, parsearPar, type Coordenada } from './coordenadaDecimal';
 
 function normDecSep(s: string): string {
   return s.replace(/(\d),(\d)/g, '$1.$2');

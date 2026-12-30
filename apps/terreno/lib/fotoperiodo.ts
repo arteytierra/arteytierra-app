@@ -21,6 +21,7 @@
  *
  * Sin APIs: sale de la latitud y del día del año.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import type { Aviso } from './aviso';
 import { MESES } from './clima';
 
@@ -108,7 +109,7 @@ export function calcularFotoperiodo(lat: number): Fotoperiodo {
   // castellano impreso —«ene» pasa a «Ene»— y ninguna cifra.
   const nombres = meses_cortos.map(i => MESES[i] ?? '').filter(Boolean);
   const lectura: Aviso = !limita
-    ? { clave: AVISOS.noLimita, datos: { min: min.toFixed(1) } }
+    ? { clave: AVISOS.noLimita, datos: { min: formatearDecimales(min, 1) } }
     : meses_cortos.length >= 5
       ? { clave: AVISOS.medioAnio, rotulos: { meses: nombres } }
       : { clave: AVISOS.algunos,   rotulos: { meses: nombres } };

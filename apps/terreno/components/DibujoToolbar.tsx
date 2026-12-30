@@ -454,7 +454,7 @@ const num = (s: string) => parseFloat(s.replace(',', '.'));
 
 function TransformarControles({ onTransformar, disabled = false }: { onTransformar: (op: TransformarOp) => void; disabled?: boolean }) {
   const t = useTextos();
-  const [escala, setEscala] = useState('1.1');
+  const [escala, setEscala] = useState('1,1');
   const [rot,    setRot]    = useState('90');
   const [desf,   setDesf]   = useState('5');
   const [fil,    setFil]    = useState('3');

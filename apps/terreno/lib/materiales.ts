@@ -112,7 +112,7 @@
  * AH-590 (NRCS, 1997), p. 51-52; NRCS Texas, «Fence» (Code 382), Especificación,
  * octubre de 2015, Tabla 1 y secciones II-IV.
  */
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { PIE_M, PULGADA_M, YARDA3_M3 } from './represaDiseno';
 import type { ResultadoMuro, BalanceTierra } from './cutfill';
 import type { RedAguaResumen } from './hidraulica';
@@ -489,7 +489,7 @@ export function separacionDePostes(
       maximo_m: otra,
       varillasPorClaro: conVarillas ? 0 : VARILLAS_POR_CLARO,
       fila,
-      porque: decir(PLANTILLAS_MATERIALES.postes_otra_columna, { pies: (otra / PIE_M).toFixed(0) }),
+      porque: decir(PLANTILLAS_MATERIALES.postes_otra_columna, { pies: formatearDecimales(otra / PIE_M, 0) }),
     };
   }
   return {
@@ -500,7 +500,7 @@ export function separacionDePostes(
     // que le falta un tramo en el medio cambia de concordancia en el otro
     // idioma, y «pies» es una palabra que se traduce.
     porque: (() => {
-      const pies = (max / PIE_M).toFixed(0);
+      const pies = formatearDecimales(max / PIE_M, 0);
       const otra = conVarillas ? fila.sinVarillas_m : fila.conVarillas_m;
       if (otra == null) {
         return decir(conVarillas
@@ -510,7 +510,7 @@ export function separacionDePostes(
       return decir(conVarillas
         ? PLANTILLAS_MATERIALES.postes_con_varillas
         : PLANTILLAS_MATERIALES.postes_sin_varillas,
-        { pies, otros: (otra / PIE_M).toFixed(0) });
+        { pies, otros: formatearDecimales(otra / PIE_M, 0) });
     })(),
   };
 }
@@ -578,14 +578,14 @@ export function renglonesDeCierre(e: EntradaCierre): RenglonMaterial[] {
   out.push({
     id: nuevoId('pl'),
     rubro: RUBRO.cierres,
-    concepto: decir(PLANTILLAS_MATERIALES.concepto_postes_de_linea, { sep: sep.maximo_m.toFixed(2) }),
+    concepto: decir(PLANTILLAS_MATERIALES.concepto_postes_de_linea, { sep: formatearDecimales(sep.maximo_m, 2) }),
     cantidad: postes,
     unidad: 'u',
     base: 'unidad',
     calidad: decir(CALIDAD_POSTE[e.material ?? 'madera_tratada']),
     deDonde: decir(
       e.cerrado ? PLANTILLAS_MATERIALES.postes_de_donde_cerrado : PLANTILLAS_MATERIALES.postes_de_donde_abierto,
-      { largo: Math.round(e.largo_m), sep: sep.maximo_m.toFixed(2), claros, esquinas },
+      { largo: Math.round(e.largo_m), sep: formatearDecimales(sep.maximo_m, 2), claros, esquinas },
     ),
     fuente: FUENTE_382,
     margen: null,
@@ -602,7 +602,7 @@ export function renglonesDeCierre(e: EntradaCierre): RenglonMaterial[] {
       unidad: 'u',
       base: 'unidad',
       calidad: decir(PLANTILLAS_MATERIALES.calidad_varillas, {
-        largo: (sep.fila.altoHiloSuperior_m + SOBRANTE_VARILLA_M).toFixed(2),
+        largo: formatearDecimales(sep.fila.altoHiloSuperior_m + SOBRANTE_VARILLA_M, 2),
       }),
       deDonde: decir(PLANTILLAS_MATERIALES.varillas_de_donde, {
         claros, porClaro: sep.varillasPorClaro,
@@ -622,7 +622,7 @@ export function renglonesDeCierre(e: EntradaCierre): RenglonMaterial[] {
       unidad: 'u',
       base: 'unidad',
       calidad: decir(PLANTILLAS_MATERIALES.calidad_esquinas, {
-        enterrado: ENTERRADO_ARRIOSTRE_M.toFixed(2),
+        enterrado: formatearDecimales(ENTERRADO_ARRIOSTRE_M, 2),
       }),
       deDonde: decir(PLANTILLAS_MATERIALES.esquinas_de_donde),
       fuente: FUENTE_382,
@@ -739,7 +739,7 @@ export function renglonesDeMuro(muro: ResultadoMuro, balance: BalanceTierra): Re
     base: 'banco_excavado',
     calidad: null,
     deDonde: decir(PLANTILLAS_MATERIALES.banco_de_donde, {
-      compactado: t.compactado_m3, factor: muro.factorContraccion.toFixed(2),
+      compactado: t.compactado_m3, factor: formatearDecimales(muro.factorContraccion, 2),
     }),
     fuente: FUENTE_AH590_CANTIDADES,
     margen: {
@@ -856,7 +856,7 @@ export function renglonesDeRed(red: RedAguaResumen): RenglonMaterial[] {
       cantidad: 1,
       unidad: 'u',
       base: 'unidad',
-      calidad: decir(PLANTILLAS_MATERIALES.calidad_bomba, { kw: red.bomba_kw.toFixed(2) }),
+      calidad: decir(PLANTILLAS_MATERIALES.calidad_bomba, { kw: formatearDecimales(red.bomba_kw, 2) }),
       deDonde: decir(PLANTILLAS_MATERIALES.bomba_de_donde),
       fuente: null,
       margen: null,

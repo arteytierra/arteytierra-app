@@ -13,6 +13,7 @@ import {
 } from '@/lib/bitacoraCliente';
 import { useFalla, useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { parsearDecimal } from '@/lib/coordenadaDecimal';
+import { leerNumeroEscrito } from '@/lib/numeroEscrito';
 import { hablaDeSueloCubierto, NOTA_DE_SUELO, PUNTOS_AL_PASO } from '@/lib/regeneracion';
 import { useSatelite } from '@/hooks/useSatelite';
 import { ComoVieneElAgua } from './ComoVieneElAgua';
@@ -186,6 +187,8 @@ export function BitacoraCampo({
 
     // Sin punto van dos `NaN`, que `validarEntrada` rechaza con su oración.
     const punto = parsearDecimal(lat, lng);
+    // Una medición ilegible va como `NaN` por lo mismo: un `null` se guardaría
+    // como si no hubiera medido nada.
     const entrada = {
       proyecto_id: proyectoId,
       fecha,
@@ -193,7 +196,7 @@ export function BitacoraCampo({
       lng: punto?.lng ?? NaN,
       categoria,
       nota,
-      medicion_valor: valor.trim() === '' ? null : Number(valor.replace(',', '.')),
+      medicion_valor: valor.trim() === '' ? null : leerNumeroEscrito(valor) ?? NaN,
       medicion_unidad: esUnidad(unidad) ? unidad : null,
       fotos: [] as string[],
     };

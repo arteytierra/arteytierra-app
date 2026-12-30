@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import { Waypoints, Loader2, MapPin, Info, Grid3x3, TriangleAlert } from 'lucide-react';
 import { obtenerGrillaDensa, grillaDesdeShader, type GrillaElevacion } from '@/lib/grillaElevacion';
@@ -308,11 +309,11 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
         {res && (
           <div className="mt-3 space-y-2 bg-white rounded-xl border border-bone-200 p-3">
             <p className="text-xs font-semibold text-ink-900 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-moss-700" /> {t('Keypoint ~{cota} m', { cota: res.keypoint.elevation.toFixed(0) })}
+              <MapPin className="w-3.5 h-3.5 text-moss-700" /> {t('Keypoint ~{cota} m', { cota: formatearDecimales(res.keypoint.elevation, 0) })}
             </p>
             <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. arriba')}</span><br /><span className="font-mono font-bold text-ink-900">{res.pendienteArriba_pct}%</span></div>
-              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. abajo')}</span><br /><span className="font-mono font-bold text-ink-900">{res.pendienteAbajo_pct}%</span></div>
+              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. arriba')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(res.pendienteArriba_pct)}%</span></div>
+              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. abajo')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(res.pendienteAbajo_pct)}%</span></div>
             </div>
             <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1"><Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />{traducirAviso(t, avisoGuardado(res.nota))}</p>
             <button
@@ -418,7 +419,7 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
                 </p>
                 <div className="grid grid-cols-2 gap-1.5 text-[10px]">
                   <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Líneas')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.lineas.length}</span></div>
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Orient.')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.orientacion_deg}°</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Orient.')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(patron.orientacion_deg)}°</span></div>
                 </div>
               </div>
             )}
@@ -427,8 +428,8 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
               <div className="space-y-2 bg-white rounded-xl border border-bone-200 p-3">
                 <div className="grid grid-cols-3 gap-1.5 text-[10px]">
                   <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Líneas')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.lineas.length}</span></div>
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Deriva media')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.resumen.deriva_media_pct}%</span></div>
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Maniobra')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.headland_m} m</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Deriva media')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(patron.resumen.deriva_media_pct)}%</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Maniobra')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(patron.headland_m)} m</span></div>
                 </div>
                 <div className="flex items-center gap-2 text-[10px] flex-wrap">
                   <span className={`px-2 py-0.5 rounded-full font-semibold ${VEREDICTO[patron.resumen.veredicto].clase}`}>
@@ -462,7 +463,7 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
                     <span>
                       {t('{cuantos} vértice(s) de la directriz piden hasta {giro}° de giro, más de los 50–55° que puede la mayoría de los tractores. A campo esos vértices no se trazan: hay que redondearlos o correr la directriz.', {
                         cuantos: patron.verticesCerrados.length,
-                        giro: Math.max(...patron.verticesCerrados.map(v => v.giro_deg)).toFixed(0),
+                        giro: formatearDecimales(Math.max(...patron.verticesCerrados.map(v => v.giro_deg)), 0),
                       })}
                     </span>
                   </p>

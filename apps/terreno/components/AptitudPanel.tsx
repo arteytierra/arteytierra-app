@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo } from 'react';
 import { Mountain, Leaf } from 'lucide-react';
 import { calcularAptitud, LABELS_APTITUD, COLORES_APTITUD, type TipoAptitud, type ResultadoAptitud } from '@/lib/aptitud';
@@ -94,7 +95,7 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
                     advertencia del bioma acá no aplica, y por qué. Va en neutro para que
                     no se lea ni como premio ni como castigo. */}
                 <span className={`font-mono text-[10px] font-bold shrink-0 w-8 text-right ${m.delta === 0 ? 'text-ink-700/50' : m.delta > 0 ? 'text-moss-700' : 'text-clay-700'}`}>
-                  {m.delta > 0 ? '+' : ''}{m.delta}
+                  {m.delta > 0 ? '+' : ''}{formatearNumero(m.delta)}
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold text-ink-700">{t(LABELS_APTITUD[m.uso])}</p>
@@ -136,7 +137,7 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
                   <div className="w-14 h-1.5 bg-bone-100 rounded-full overflow-hidden">
                     <div className="h-full rounded-full" style={{ width: `${r.pct}%`, background: COLORES_APTITUD[tipo] }} />
                   </div>
-                  <span className="text-[9px] font-mono text-ink-700/60 w-8 text-right">{r.pct}%</span>
+                  <span className="text-[9px] font-mono text-ink-700/60 w-8 text-right">{formatearNumero(r.pct)}%</span>
                 </div>
               </div>
             );
@@ -154,7 +155,7 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
               <span className="ml-auto text-[9px] font-mono text-ink-700/60 text-right shrink-0">
                 {superficie(resultado.resumen[tipo].area_m2)}
                 {superficieEnHa(resultado.resumen[tipo].area_m2) && ` · ${superficieEnHa(resultado.resumen[tipo].area_m2)}`}
-                {' · '}{resultado.resumen[tipo].pct}%
+                {' · '}{formatearNumero(resultado.resumen[tipo].pct)}%
               </span>
             </div>
             <p className="text-[9px] text-ink-700/60 leading-relaxed">{t(DESCRIPCION_APTITUD[tipo])}</p>

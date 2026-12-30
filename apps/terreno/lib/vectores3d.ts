@@ -13,6 +13,7 @@
  * `capas` sólo se consulta para el predio y las curvas de nivel, que no tienen
  * array filtrado propio.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
 import type { CapasVisibles } from '@/components/MapLeaflet';
 import { nombreDeMojon } from './exportar';
@@ -169,7 +170,7 @@ export function construirVectores3D(d: DatosVectores, decir: Traductor = interpo
           color: maestra ? cc.maestra : cc.normal,
           grosor: maestra ? 2 : 1.1,
           opacidad: maestra ? 0.85 : 0.55,
-          nombre: `${c.cota} m`,
+          nombre: `${formatearNumero(c.cota)} m`,
         });
       }
     }

@@ -13,7 +13,7 @@
  * Acá no se calcula nada: todo sale de `lib/ladoDeObra.ts`.
  */
 
-import { formatearHasta } from '@arteytierra/i18n/numeros';
+import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { Info, TriangleAlert, Check, ArrowRightFromLine } from 'lucide-react';
 import type { LadoVertedero, CandidatoVertedero } from '@/lib/ladoDeObra';
 import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
@@ -76,7 +76,7 @@ export function VertederoBloque({ vertedero: v, rotuloA, rotuloB }: Props) {
                 <span className="font-mono font-bold text-ink-900">
                   {formatearHasta(c.camino.pendiente_media_pct, 2)} %
                 </span>
-                <span className="text-ink-700/45"> · {c.camino.largo_m} m</span>
+                <span className="text-ink-700/45"> · {formatearNumero(c.camino.largo_m)} m</span>
                 <br />
                 <span className={`${ap.clase} font-medium`}>{t(ap.rotulo)}</span>
                 <span className="text-ink-700/40"> · {t(CORTE[c.camino.motivoCorte])}</span>

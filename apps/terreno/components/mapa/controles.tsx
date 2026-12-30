@@ -5,6 +5,7 @@ import { useTextos } from '@/lib/contextoIdioma';
 import { useState, useEffect, useRef } from 'react';
 import { Trash2, Mountain, X, PenLine, FileDown, FileUp, ImagePlus } from 'lucide-react';
 import { decimalAGMS } from '@/lib/coordenadas';
+import { leerNumeroEscrito } from '@/lib/numeroEscrito';
 import { ICONOS_PIN, type Pin } from '@/lib/pines';
 import type { OverlayImagen } from '../MapLeaflet';
 import type { Mojon } from '@/lib/types';
@@ -138,13 +139,14 @@ function EntradaCoordenada({ onEnviar }: { onEnviar: (distM: number, azDeg: numb
   const enviar = () => {
     const txt = valor.trim();
     // Con ángulo: "20<90", "20 90", "20@90"  ·  Solo largo: "20" (usa dirección del cursor)
-    const conAng = txt.match(/^(-?\d+(?:[.,]\d+)?)\s*[<@ ]\s*(-?\d+(?:[.,]\d+)?)$/);
-    const soloLargo = txt.match(/^(\d+(?:[.,]\d+)?)$/);
-    let dist: number, az: number | null;
-    if (conAng) { dist = parseFloat(conAng[1]!.replace(',', '.')); az = parseFloat(conAng[2]!.replace(',', '.')); }
-    else if (soloLargo) { dist = parseFloat(soloLargo[1]!.replace(',', '.')); az = null; }
+    // El largo puede traer miles; el ángulo no, y «45.125» son 45 grados y pico.
+    const conAng = txt.match(/^([\d.,]+)\s*[<@ ]\s*(-?\d+(?:[.,]\d+)?)$/);
+    const soloLargo = txt.match(/^([\d.,]+)$/);
+    let dist: number | null, az: number | null;
+    if (conAng) { dist = leerNumeroEscrito(conAng[1]!); az = parseFloat(conAng[2]!.replace(',', '.')); }
+    else if (soloLargo) { dist = leerNumeroEscrito(soloLargo[1]!); az = null; }
     else { setError(true); return; }
-    if (!Number.isFinite(dist) || dist <= 0) { setError(true); return; }
+    if (dist === null || dist <= 0) { setError(true); return; }
     const ok = onEnviar(dist, az);
     if (ok) { setValor(''); setError(false); } else { setError(true); }
   };

@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState } from 'react';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { ChevronLeft, Home, Droplets, Route, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -107,10 +108,10 @@ export function SugerenciasPanel({
                 <div className="grid grid-cols-2 gap-1.5">
                   <Stat label="Longitud" value={
                     datos.caminoInfo.longitud_m >= 1000
-                      ? `${(datos.caminoInfo.longitud_m / 1000).toFixed(2)} km`
-                      : `${datos.caminoInfo.longitud_m} m`
+                      ? `${formatearDecimales(datos.caminoInfo.longitud_m / 1000, 2)} km`
+                      : `${formatearNumero(datos.caminoInfo.longitud_m)} m`
                   } />
-                  <Stat label="Pendiente media" value={`${datos.caminoInfo.pendiente_media_pct}%`} />
+                  <Stat label="Pendiente media" value={`${formatearNumero(datos.caminoInfo.pendiente_media_pct)}%`} />
                 </div>
                 <p className="text-[9px] text-ink-700/50 italic leading-tight">
                   Trazado por divisoria de aguas — sigue crestas para evitar barro y erosión.

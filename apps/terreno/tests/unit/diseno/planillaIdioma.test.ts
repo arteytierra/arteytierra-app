@@ -266,19 +266,19 @@ describe('la planilla de replanteo en portugués', () => {
     expect(textoDeAviso(cierre.renglones[0]!.nota!))
       .toBe('Mojón 1 — conjunto de esquina arriostrado');
     expect(textoDeAviso(cierre.notas[0]!))
-      .toContain('Los postes van cada 6.10 m como MÁXIMO');
+      .toContain('Los postes van cada 6,10 m como MÁXIMO');
 
     const swale = planillaDeSwale({
       puntos: [alEste(0), alEste(100)], cota_m: 320, prof_m: 0.8,
       seccion: { base_m: 0.6, talud_z: 1.5, ancho_sup_m: 3 },
       pendienteTerreno_pct: 5, fuenteRelieve: 'glo30',
     })!;
-    expect(textoDeAviso(swale.practica)).toBe('Swale en la cota 320.00 m');
+    expect(textoDeAviso(swale.practica)).toBe('Swale en la cota 320,00 m');
     expect(textoDeAviso(swale.entrega[0]!.valor))
-      .toBe('−0.80 m, igual en toda la traza (zanja a nivel)');
-    expect(textoDeAviso(swale.entrega[1]!.valor)).toBe('0.60 m');
+      .toBe('−0,80 m, igual en toda la traza (zanja a nivel)');
+    expect(textoDeAviso(swale.entrega[1]!.valor)).toBe('0,60 m');
     expect(textoDeParrafo(swale.advertencias[0]!))
-      .toContain('la curva de nivel sobre la que se trazó el swale (320.00 m)');
+      .toContain('la curva de nivel sobre la que se trazó el swale (320,00 m)');
   });
 
   it('EL VOCABULARIO DE LA LOCACIÓN DE OBRA ES EL DE BRASIL', () => {
@@ -347,7 +347,7 @@ describe('la planilla de replanteo en portugués', () => {
       pendienteTerreno_pct: 5, fuenteRelieve: 'glo30', longitud_m: 100,
     })!;
     const csv = planillaCSV(p, pt);
-    expect(csv).toContain('"Prática","Swale na cota 320.00 m · 100 m"');
+    expect(csv).toContain('"Prática","Swale na cota 320,00 m · 100 m"');
     expect(csv).toContain('"Locação de construção"');
     expect(csv).toContain('Progressiva');
     expect(csv).toContain('Altura sobre o marco (m)');

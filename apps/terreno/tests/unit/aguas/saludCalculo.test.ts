@@ -113,7 +113,7 @@ describe('confianzaCuenca', () => {
     const c = confianzaCuenca({ ...CUENCA_OK, duracion_min: 24.5, intensidad_mm_h: 96 });
     const a = c.avisos.find(x => x.id === 'rafaga_desagregada')!;
     expect(a.nivel).toBe('ok');
-    expect(textoDeAviso(a.titulo)).toContain('24.5 min');
+    expect(textoDeAviso(a.titulo)).toContain('24,5 min');
     expect(textoDeParrafo(a.detalle)).toContain('IDF');
     expect(c.nivel).toBe('alta');
   });

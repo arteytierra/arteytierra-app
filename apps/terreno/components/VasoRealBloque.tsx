@@ -122,11 +122,11 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
         <div className="border-t border-bone-200 pt-2 grid grid-cols-2 gap-1.5 text-[10px]">
           <div className="bg-bone-50 rounded px-2 py-1">
             <span className="text-ink-700/50">{t('Prof. contra el muro')}</span><br />
-            <span className="font-mono font-bold text-ink-900">{nv.profEnMuro_m} m</span>
+            <span className="font-mono font-bold text-ink-900">{formatearNumero(nv.profEnMuro_m)} m</span>
           </div>
           <div className="bg-bone-50 rounded px-2 py-1">
             <span className="text-ink-700/50">{t('Prof. máxima del vaso')}</span><br />
-            <span className="font-mono font-bold text-ink-900">{nv.prof_max_m} m</span>
+            <span className="font-mono font-bold text-ink-900">{formatearNumero(nv.prof_max_m)} m</span>
           </div>
         </div>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">

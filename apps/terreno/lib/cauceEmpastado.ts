@@ -148,6 +148,7 @@
  * y la lista de materiales, que cotiza el movimiento de suelo del cauce y la
  * semilla del tapiz. Si cambia una constante de acá cambia un ancho de obra.
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { PIE_M } from './represaDiseno';
 import type { AvisoCalculo } from './hidrologiaPredio';
 import type { ClaseUSDA } from './textura';
@@ -923,9 +924,9 @@ export function avisosCauce(e: EntradaCauce, s: SeccionCauce): AvisoCalculo[] {
       detalle: [{
         clave: AVISOS.fueraDeTablaDetalle,
         datos: {
-          min: CAUDAL_TABLA_MIN_M3S.toFixed(2),
-          max: CAUDAL_TABLA_MAX_M3S.toFixed(1),
-          pico: e.caudal_m3s.toFixed(3),
+          min: formatearDecimales(CAUDAL_TABLA_MIN_M3S, 2),
+          max: formatearDecimales(CAUDAL_TABLA_MAX_M3S, 1),
+          pico: formatearDecimales(e.caudal_m3s, 3),
         },
       }],
     });
@@ -937,7 +938,7 @@ export function avisosCauce(e: EntradaCauce, s: SeccionCauce): AvisoCalculo[] {
       nivel: e.pendiente_pct > PENDIENTE_TABLA_MAX_PCT ? 'alerta' : 'aviso',
       titulo: {
         clave: AVISOS.pendienteFueraDeRango,
-        datos: { pct: e.pendiente_pct.toFixed(1) },
+        datos: { pct: formatearDecimales(e.pendiente_pct, 1) },
       },
       detalle: [{
         clave: AVISOS.pendienteFueraDeRangoDetalle,

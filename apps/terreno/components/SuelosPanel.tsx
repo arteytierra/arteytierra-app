@@ -1,6 +1,6 @@
 'use client';
 
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useCallback } from 'react';
 import { Layers, MapPin, Droplets, Waves, AlertTriangle, Cloud, Sprout, Bug, TreePine, Mountain } from 'lucide-react';
 import { obtenerSuelo, type DatosSuelo, type InterpItem, type CapaSuelo } from '@/lib/suelos';
@@ -115,10 +115,10 @@ export function SuelosPanel({
             <>
               {/* Propiedades principales */}
               <div className="grid grid-cols-2 gap-2">
-                <SueloStat label={t('pH')} value={datos.ph.toFixed(1)} interp={datos.interp.ph} />
-                <SueloStat label={t('Carbono org.')} value={`${datos.carbono_org.toFixed(1)} g/kg`} interp={datos.interp.carbono} />
+                <SueloStat label={t('pH')} value={formatearDecimales(datos.ph, 1)} interp={datos.interp.ph} />
+                <SueloStat label={t('Carbono org.')} value={`${formatearDecimales(datos.carbono_org, 1)} g/kg`} interp={datos.interp.carbono} />
                 <SueloStat label={t('Fertilidad')} value={t(datos.interp.fertilidad.clase)} interp={datos.interp.fertilidad} />
-                <SueloStat label={t('Densidad ap.')} value={`${datos.densidad_ap.toFixed(2)} g/cm³`} interp={null} />
+                <SueloStat label={t('Densidad ap.')} value={`${formatearDecimales(datos.densidad_ap, 2)} g/cm³`} interp={null} />
               </div>
 
               {/* Textura */}
@@ -141,7 +141,7 @@ export function SuelosPanel({
               <div className="bg-white rounded-xl border border-bone-200 p-3">
                 <p className="text-xs font-medium text-ink-700 mb-1">{t('Nitrógeno total')}</p>
                 <p className="font-mono text-sm font-bold text-ink-900">
-                  {datos.nitrogeno.toFixed(2)} g/kg
+                  {formatearDecimales(datos.nitrogeno, 2)} g/kg
                 </p>
                 <p className="text-[10px] text-ink-700/50 mt-0.5">
                   {datos.nitrogeno >= 1
@@ -235,11 +235,11 @@ export function SuelosPanel({
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-bone-50 rounded-lg p-2">
                     <p className="text-[9px] text-ink-700/60">{t('0–100 cm · zona radicular')}</p>
-                    <p className="font-mono text-sm font-bold text-moss-700">{datos.agua_util.total_mm_100} mm</p>
+                    <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(datos.agua_util.total_mm_100)} mm</p>
                   </div>
                   <div className="bg-bone-50 rounded-lg p-2">
                     <p className="text-[9px] text-ink-700/60">{t('0–200 cm · perfil total')}</p>
-                    <p className="font-mono text-sm font-bold text-ink-900">{datos.agua_util.total_mm_200} mm</p>
+                    <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(datos.agua_util.total_mm_200)} mm</p>
                   </div>
                 </div>
                 <p className="text-[10px] text-ink-700/60 leading-relaxed">{t(datos.agua_util.descripcion)}</p>
@@ -306,7 +306,7 @@ export function SuelosPanel({
 // ─── Componentes internos ─────────────────────────────────────────────────────
 
 /** Coma decimal, que es como se escribe un número en castellano. */
-const coma = (n: number, dec = 2) => n.toFixed(dec).replace('.', ',');
+const coma = (n: number, dec = 2) => formatearDecimales(n, dec);
 
 /**
  * Una lectura: lo que el clima predice, lo que el dato mide, y qué significa que
@@ -567,12 +567,12 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
           <div className="grid grid-cols-2 gap-1.5">
             <div className="bg-white rounded-md border border-bone-200 p-1.5">
               <p className="text-[9px] text-ink-700/50">{t('Carbono en los primeros 20 cm')}</p>
-              <p className="font-mono text-sm font-bold text-ink-900">{p.huella.fraccion_0_20_pct} %</p>
+              <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(p.huella.fraccion_0_20_pct)} %</p>
               <p className="text-[9px] text-ink-700/50">{t('del primer metro')}</p>
             </div>
             <div className="bg-white rounded-md border border-bone-200 p-1.5">
               <p className="text-[9px] text-ink-700/50">{t('Stock 0–100 cm')}</p>
-              <p className="font-mono text-sm font-bold text-moss-700">{p.huella.stock_t_ha_100} t/ha</p>
+              <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(p.huella.stock_t_ha_100)} t/ha</p>
               <p className="text-[9px] text-ink-700/50">{t('de carbono orgánico')}</p>
             </div>
           </div>
@@ -675,7 +675,7 @@ function PerfilSueloChart({ perfil }: { perfil: CapaSuelo[] }) {
               <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ background: colorTextura(c) }} />
               <span className="font-mono text-ink-700/70 w-[52px] shrink-0">{c.label}</span>
               <span className="flex-1 truncate text-ink-800" title={t(c.clase_textura)}>{t(c.clase_textura)}</span>
-              <span className="font-mono text-moss-700 shrink-0 w-12 text-right">{c.awc_mm} mm</span>
+              <span className="font-mono text-moss-700 shrink-0 w-12 text-right">{formatearNumero(c.awc_mm)} mm</span>
             </div>
           ))}
         </div>
@@ -697,7 +697,7 @@ function TexturaBar({ label, valor, color }: { label: string; valor: number; col
           style={{ width: `${Math.min(valor, 100)}%` }}
         />
       </div>
-      <span className="text-[10px] font-mono text-ink-700/70 w-8 text-right">{valor.toFixed(0)}%</span>
+      <span className="text-[10px] font-mono text-ink-700/70 w-8 text-right">{formatearDecimales(valor, 0)}%</span>
     </div>
   );
 }

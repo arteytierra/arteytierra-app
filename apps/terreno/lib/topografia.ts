@@ -6,6 +6,7 @@
  *
  * ⚠️ Datos orientativos. Para proyectos de obra: contratar relevamiento GPS.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import * as turf from '@turf/turf';
 import type { Aviso } from './aviso';
 import { Falla, FALLAS_RELIEVE } from './falla';
@@ -295,7 +296,7 @@ export async function obtenerTopografia(mojones: Mojon[]): Promise<DatosTopograf
     // La fuente ya no se asume: la resuelve el router de elevación (servicio
     // nacional donde lo hay, GLO-30 si no) y la API la devuelve. Decir 'SRTM,
     // datos de 2000' sobre un predio suizo servido por swissALTI3D era falso.
-    resolucion: fuenteRelieve ? `~${PASO_RELIEVE[fuenteRelieve]} m/píxel` : '~30 m/píxel',
+    resolucion: fuenteRelieve ? `~${formatearNumero(PASO_RELIEVE[fuenteRelieve])} m/píxel` : '~30 m/píxel',
     fuente: fuenteRelieve ? CREDITO_RELIEVE[fuenteRelieve] : 'Copernicus GLO-30 / SRTM',
     ...(fuenteRelieve ? { fuenteRelieve } : {}),
     base: 'muestra',
@@ -359,7 +360,7 @@ export function topografiaConGrillaDensa(
       ? {
           fuenteRelieve: shader.fuente,
           ...(shader.paso_fuente_m != null ? { pasoFuenteM: shader.paso_fuente_m } : {}),
-          resolucion: `~${(shader.paso_fuente_m ?? PASO_RELIEVE[shader.fuente]).toString().replace('.', ',')} m/píxel`,
+          resolucion: `~${formatearNumero(shader.paso_fuente_m ?? PASO_RELIEVE[shader.fuente])} m/píxel`,
           fuente: CREDITO_RELIEVE[shader.fuente],
         }
       : {}),

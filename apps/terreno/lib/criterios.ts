@@ -31,7 +31,7 @@
  * acá las usan como piso. Las que había eran de criterio corriente y quedaban
  * por debajo del mínimo publicado, con el error creciendo con la altura.
  */
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { type Aviso } from './aviso';
 import { coronaMinima, taludesMinimos, FUENTE_AH590, PIE_M } from './represaDiseno';
 
@@ -301,11 +301,11 @@ export function separacionZanjas(e: EntradaSeparacion): Recomendacion {
   }
   if (p < PENDIENTE_MIN_PCT) {
     return sinRecomendacion('m', FUENTE, { clave: AVISOS.pendienteBajoLaTabla,
-      datos: { pct: p.toFixed(1) } });
+      datos: { pct: formatearDecimales(p, 1) } });
   }
   if (p > PENDIENTE_MAX_PCT) {
     return sinRecomendacion('m', FUENTE, { clave: AVISOS.pendienteSobreLaTabla,
-      datos: { pct: p.toFixed(1) } });
+      datos: { pct: formatearDecimales(p, 1) } });
   }
 
   const base = distanciaDeTabla(p);
@@ -320,7 +320,7 @@ export function separacionZanjas(e: EntradaSeparacion): Recomendacion {
         clave: e.infiltracion === 'rapida'
           ? AVISOS.infiltracionRapida
           : AVISOS.infiltracionLenta,
-        datos: { base: base.toFixed(0) },
+        datos: { base: formatearDecimales(base, 0) },
       });
     }
   }
@@ -344,7 +344,7 @@ export function separacionZanjas(e: EntradaSeparacion): Recomendacion {
     max: Math.round(valor * (1 + HOLGURA) * 2) / 2,
     unidad: 'm',
     criterio: [{ clave: AVISOS.laTablaPide, datos: {
-      pct: p.toFixed(1), base: base.toFixed(0) } }],
+      pct: formatearDecimales(p, 1), base: formatearDecimales(base, 0) } }],
     fuente: FUENTE,
     ajustes,
     aplica: true,
@@ -673,7 +673,7 @@ export function anchoCorona(e: EntradaCorona): Recomendacion {
 
   if (e.transitable) {
     ajustes.push({ clave: AVISOS.coronamientoTransitable, datos: {
-      m: (16 * PIE_M).toFixed(2) } });
+      m: formatearDecimales(16 * PIE_M, 2) } });
   }
   if (publicado.fueraDeTabla) {
     ajustes.push(...publicado.nota);
@@ -685,7 +685,7 @@ export function anchoCorona(e: EntradaCorona): Recomendacion {
     max:   +max.toFixed(2),
     unidad: 'm',
     criterio: [...publicado.nota, { clave: AVISOS.deAhiParaArriba, datos: {
-      max: max.toFixed(1) } }],
+      max: formatearDecimales(max, 1) } }],
     fuente: FUENTE,
     ajustes,
     aplica: true,
@@ -736,7 +736,7 @@ export function taludesSugeridos(suelo: SueloEscurrimiento | null, alto_m: numbe
   const criterio: Aviso[] = [base.nota];
   if (extra > 0) {
     criterio.push({ clave: AVISOS.muroAltoConMaterialFlojo, datos: {
-      alto: alto_m.toFixed(1) } });
+      alto: formatearDecimales(alto_m, 1) } });
   }
 
   return { interno, externo, criterio, fueraDeTabla: base.fueraDeTabla };

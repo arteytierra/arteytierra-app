@@ -53,6 +53,7 @@
  * la manguera se pide en la ferretería y se escribe igual en todos lados.
  */
 
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import type { Aviso } from './aviso';
 import {
   perdidaHazenWilliams, velocidad,
@@ -233,7 +234,7 @@ export function perdidaManguera(p: {
   if (vel > VEL_MAX_NRCS_MS) {
     avisos.push({
       clave: AVISOS.velocidadSobreElTecho,
-      datos: { v: vel.toFixed(2), tope: VEL_MAX_NRCS_MS.toFixed(2) },
+      datos: { v: formatearDecimales(vel, 2), tope: formatearDecimales(VEL_MAX_NRCS_MS, 2) },
     });
   }
   if (equivalente === 0) {
@@ -318,7 +319,7 @@ export function dimensionarManguera(p: {
   avisos.push({
     clave: AVISOS.presionNominal,
     datos: {
-      carga: CARGA_MAX_SIN_CLASE_MCA.toFixed(1),
+      carga: formatearDecimales(CARGA_MAX_SIN_CLASE_MCA, 1),
       pct: Math.round(FRACCION_PRESION_TRABAJO_NRCS * 100),
     },
   });

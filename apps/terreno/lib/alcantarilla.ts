@@ -60,6 +60,7 @@
  * obra, así que cada constante tiene su tabla de origen anotada al lado.
  */
 
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import type { Aviso } from './aviso';
 
 // La cita no se traduce: quien va a buscar el manual lo busca por el nombre
@@ -523,7 +524,7 @@ export function diametroAlcantarilla(p: {
     if (hwd > HW_SOBRE_D_HABITUAL[1]) {
       av.push({
         clave: AVISOS.embalsaDeMas,
-        datos: { veces: hwd.toFixed(1), tope: HW_SOBRE_D_HABITUAL[1] },
+        datos: { veces: formatearDecimales(hwd, 1), tope: HW_SOBRE_D_HABITUAL[1] },
       });
     }
     if (manda === 'salida' && hwd < 0.75) {

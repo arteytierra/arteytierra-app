@@ -2,8 +2,9 @@
 
 import { useState, useRef } from 'react';
 import { MapPin, Navigation, MousePointerClick, Upload, ChevronDown, List } from 'lucide-react';
-import { parsearDecimal, parsearGMS, parsearUTM } from '@/lib/coordenadas';
+import { parsearDecimal, parsearGMS, parsearPar, parsearUTM } from '@/lib/coordenadas';
 import { importarKML, importarKMZ, importarCSV } from '@/lib/importar';
+import { leerNumeroEscrito } from '@/lib/numeroEscrito';
 import type { Mojon } from '@/lib/types';
 import { useFalla, useTextos } from '@/lib/contextoIdioma';
 
@@ -60,9 +61,10 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
       coord = parsearGMS(gmsLat, gmsLng);
       if (!coord) { setError(t('Formato inválido. Ejemplo: 31°14\'04"S / 64°07\'24"O')); return; }
     } else {
-      const este  = parseFloat(utmEste.replace(',', '.'));
-      const norte = parseFloat(utmNorte.replace(',', '.'));
-      if (isNaN(este) || isNaN(norte)) { setError(t('Ingresá Este y Norte como números.')); return; }
+      // «6.541.200» es como se escribe un Norte, y con `parseFloat` son 6,5 m.
+      const este  = leerNumeroEscrito(utmEste);
+      const norte = leerNumeroEscrito(utmNorte);
+      if (este === null || norte === null) { setError(t('Ingresá Este y Norte como números.')); return; }
       coord = parsearUTM(utmZona, este, norte);
       if (!coord) { setError(t('Zona o coordenadas UTM inválidas. Ejemplo: Zona 20S, Este 398700, Norte 6541200')); return; }
     }
@@ -114,17 +116,7 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
   function handlePegarCoords() {
     setImportErr(null);
     const lineas = textCoords.split(/\r?\n/).filter(l => l.trim());
-    const puntos: Array<{ lat: number; lng: number }> = [];
-
-    for (const linea of lineas) {
-      // Acepta: "lat, lng" / "lat lng" / "lat;lng" con cualquier separador
-      const partes = linea.trim().split(/[\s,;]+/);
-      if (partes.length < 2) continue;
-      const a = parseFloat(partes[0]!.replace(',', '.'));
-      const b = parseFloat(partes[1]!.replace(',', '.'));
-      if (!isNaN(a) && !isNaN(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180)
-        puntos.push({ lat: a, lng: b });
-    }
+    const puntos = lineas.map(parsearPar).filter(p => p !== null);
 
     if (puntos.length === 0) { setImportErr(t('No se encontraron coordenadas válidas. Usá formato: lat, lng (una por línea).')); return; }
 

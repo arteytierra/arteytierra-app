@@ -406,7 +406,7 @@ export function BalanceHidricoBloque({
                   una cita con un número adentro. */}
               {([
                 ['Thornthwaite-Mather', reglas.thornthwaite, 'thornthwaite'],
-                [`FAO-56 (p = ${n1(FRAC_AGOTAMIENTO_FAO56).replace('.', ',')})`, reglas.fao56, 'fao56'],
+                [`FAO-56 (p = ${n1(FRAC_AGOTAMIENTO_FAO56)})`, reglas.fao56, 'fao56'],
               ] as const).map(([rotulo, b, id]) => (
                 <button
                   key={id}
@@ -423,7 +423,7 @@ export function BalanceHidricoBloque({
             </div>
             <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
               {reglas.factor_deficit !== null && reglas.factor_deficit > 1.2
-                ? <>{tr('Difieren por un factor *{factor}*.', { factor: n1(reglas.factor_deficit).replace('.', ',') })} </>
+                ? <>{tr('Difieren por un factor *{factor}*.', { factor: n1(reglas.factor_deficit) })} </>
                 : <>{t('Acá las dos casi coinciden.')} </>}
               {aviso(reglas.porque)}
             </p>

@@ -291,12 +291,10 @@ describe('la pestaña de Keyline en dos idiomas', () => {
 
   it('EL CASTELLANO NO SE MOVIÓ: DOS ORACIONES, CARÁCTER POR CARÁCTER', () => {
     const b = bandaDeriva({ pendienteTerreno_pct: 10, grupoHidro: 'C' });
-    // El 0.2 y el 4.00 llevan punto porque salen de `toFixed`, no del
-    // formateador con locale. Es la deuda de fase 1 —376 llamadas a
-    // `formatearNumero` sin `locale`— y se fija acá tal como se imprime, para
-    // que el día que se arregle este test lo diga en vez de dejarlo pasar.
+    // Los dos ceros del 4,00 son a propósito: la banda se replantea con dos
+    // decimales y «4 %» se leería como una precisión menor.
     expect(textoDeAviso(b.nota)).toBe(
-      'El surco tiene que correr entre 0.2 % y 4.00 %: el piso es el drenaje que '
+      'El surco tiene que correr entre 0,2 % y 4,00 %: el piso es el drenaje que '
       + 'pide un suelo de infiltración lenta, y el techo es la mitad de la '
       + 'pendiente del terreno.',
     );

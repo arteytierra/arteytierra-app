@@ -107,7 +107,7 @@ export function CoberturaPanel({ mojones, datos, onDatos, onResumen }: Props) {
           <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2.5">
             <div className="flex h-4 rounded-full overflow-hidden border border-bone-200">
               {datos.items.map((it, i) => (
-                <div key={i} style={{ width: `${it.pct}%`, background: it.clase.color }} title={`${t(it.clase.nombre)} ${it.pct}%`} />
+                <div key={i} style={{ width: `${it.pct}%`, background: it.clase.color }} title={`${t(it.clase.nombre)} ${formatearNumero(it.pct)}%`} />
               ))}
             </div>
             <div className="space-y-1">
@@ -115,7 +115,7 @@ export function CoberturaPanel({ mojones, datos, onDatos, onResumen }: Props) {
                 <div key={i} className="flex items-center gap-2 text-[11px]">
                   <span className="w-3 h-3 rounded-sm shrink-0 border border-black/10" style={{ background: it.clase.color }} />
                   <span className="flex-1 text-ink-700/80">{t(it.clase.nombre)}</span>
-                  <span className="font-mono font-semibold text-ink-900">{it.pct}%</span>
+                  <span className="font-mono font-semibold text-ink-900">{formatearNumero(it.pct)}%</span>
                 </div>
               ))}
             </div>
@@ -123,9 +123,9 @@ export function CoberturaPanel({ mojones, datos, onDatos, onResumen }: Props) {
 
           {/* Métricas derivadas */}
           <div className="grid grid-cols-3 gap-2">
-            <Stat label={t('Vegetación')} value={`${datos.veg_pct}%`} color="moss" />
-            <Stat label={t('Arbolado')} value={`${datos.arbolado_pct}%`} />
-            <Stat label={t('Suelo desnudo')} value={`${datos.suelo_pct}%`} />
+            <Stat label={t('Vegetación')} value={`${formatearNumero(datos.veg_pct)}%`} color="moss" />
+            <Stat label={t('Arbolado')} value={`${formatearNumero(datos.arbolado_pct)}%`} />
+            <Stat label={t('Suelo desnudo')} value={`${formatearNumero(datos.suelo_pct)}%`} />
           </div>
 
           {forraje && (

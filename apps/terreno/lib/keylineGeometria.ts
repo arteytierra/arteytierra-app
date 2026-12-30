@@ -100,6 +100,7 @@
  *   · USDA NRCS, Conservation Practice Standard 386 «Field Border»,
  *     NHCP, enero 2024.
  */
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { PIE_M, PULGADA_M } from './represaDiseno';
 import type { GrupoHidro } from './cuenca';
 import type { Aviso } from './aviso';
@@ -205,10 +206,10 @@ export function bandaDeriva(p: {
   const bandaVacia = min_pct > max_pct;
 
   const nota: Aviso = bandaVacia
-    ? { clave: AVISOS.bandaVacia, datos: { pend: pend.toFixed(1) } }
+    ? { clave: AVISOS.bandaVacia, datos: { pend: formatearDecimales(pend, 1) } }
     : pideDrenaje
-      ? { clave: AVISOS.bandaConPiso, datos: { min: min_pct.toFixed(1), max: max_pct.toFixed(2) } }
-      : { clave: AVISOS.bandaSinPiso, datos: { max: max_pct.toFixed(2) } };
+      ? { clave: AVISOS.bandaConPiso, datos: { min: formatearDecimales(min_pct, 1), max: formatearDecimales(max_pct, 2) } }
+      : { clave: AVISOS.bandaSinPiso, datos: { max: formatearDecimales(max_pct, 2) } };
 
   return { min_pct, max_pct, pideDrenaje, bandaVacia, fuente: FUENTE_NRCS330, nota };
 }
@@ -260,19 +261,19 @@ export function aptitudKeyline(p: {
     grado = 'otro_patron';
     motivos.push({
       clave: AVISOS.otroPatron,
-      datos: { pct: p.pendiente_pct.toFixed(0), deg: deg.toFixed(0) },
+      datos: { pct: formatearDecimales(p.pendiente_pct, 0), deg: formatearDecimales(deg, 0) },
     });
   } else if (p.pendiente_pct > PENDIENTE_EFECTIVA_MAX_PCT) {
     grado = 'con_reservas';
     motivos.push({
       clave: AVISOS.pendienteAlta,
-      datos: { pct: p.pendiente_pct.toFixed(0) },
+      datos: { pct: formatearDecimales(p.pendiente_pct, 0) },
     });
   } else if (p.pendiente_pct < PENDIENTE_EFECTIVA_MIN_PCT) {
     grado = 'con_reservas';
     motivos.push({
       clave: AVISOS.pendienteBaja,
-      datos: { pct: p.pendiente_pct.toFixed(1) },
+      datos: { pct: formatearDecimales(p.pendiente_pct, 1) },
     });
   }
 
@@ -399,10 +400,10 @@ export function headland(p: { anchoImplemento_m: number; tambienBordeDeLote?: bo
     sugerido_m,
     fuente: FUENTE_PAVLOV,
     nota: manda
-      ? `Con un implemento de ${ancho} m la maniobra pide de ${min_m.toFixed(0)} a ${max_m.toFixed(0)} m, pero `
+      ? `Con un implemento de ${formatearNumero(ancho)} m la maniobra pide de ${formatearDecimales(min_m, 0)} a ${formatearDecimales(max_m, 0)} m, pero `
         + 'como esta franja también va a hacer de borde de lote manda el mínimo de 30 pies (9,1 m) del estándar '
         + 'de borde de lote.'
-      : `Con un implemento de ${ancho} m la franja de maniobra va de ${min_m.toFixed(0)} a ${max_m.toFixed(0)} m. `
+      : `Con un implemento de ${formatearNumero(ancho)} m la franja de maniobra va de ${formatearDecimales(min_m, 0)} a ${formatearDecimales(max_m, 0)} m. `
         + 'El headland va en el borde del área y también entre conjuntos de patrones.',
   };
 }
@@ -621,7 +622,7 @@ export function leerVeredicto(r: ResumenPatron, banda: BandaDeriva): Aviso {
     case 'excede':
       return {
         clave: AVISOS.excede,
-        datos: { pct: pct(r.fraccionExcedida), techo: banda.max_pct.toFixed(2) },
+        datos: { pct: pct(r.fraccionExcedida), techo: formatearDecimales(banda.max_pct, 2) },
       };
     case 'reversa':
       return { clave: AVISOS.reversa, datos: { pct: pct(r.fraccionHaciaLadera) } };
@@ -629,7 +630,7 @@ export function leerVeredicto(r: ResumenPatron, banda: BandaDeriva): Aviso {
       return banda.min_pct > 0
         ? {
           clave: AVISOS.contornoConPiso,
-          datos: { pct: pct(1 - r.fraccionEnBanda), piso: banda.min_pct.toFixed(1) },
+          datos: { pct: pct(1 - r.fraccionEnBanda), piso: formatearDecimales(banda.min_pct, 1) },
         }
         : { clave: AVISOS.contornoSinPiso, datos: { pct: pct(1 - r.fraccionEnBanda) } };
     case 'keyline':
@@ -638,8 +639,8 @@ export function leerVeredicto(r: ResumenPatron, banda: BandaDeriva): Aviso {
         datos: {
           ladera: pct(r.fraccionHaciaLadera),
           banda: pct(r.fraccionEnBanda),
-          min: banda.min_pct.toFixed(1),
-          max: banda.max_pct.toFixed(2),
+          min: formatearDecimales(banda.min_pct, 1),
+          max: formatearDecimales(banda.max_pct, 2),
         },
       };
   }

@@ -544,12 +544,9 @@ describe('los cuatro motores del bloque de confianza hablan portugués', () => {
     avisosDeContexto({ fuenteDem: 'glo30', area_ha: 10, objeto: 'cuenca' }, xs);
     const dem = xs.find(a => a.id === 'dem_grueso')!;
     expect(enPt(dem.titulo)).toContain('DEM de 30 m para uma bacia');
-    // Con el punto decimal y no la coma: el número sale de `datos` sin pasar
-    // por `formatearNumero`, que es el pendiente de la fase 1 y no algo que
-    // esta rebanada invente. Queda escrito acá para que el día que se arregle
-    // el test lo diga.
+    // Con coma: el motor manda el número y la marca lo escribe en el idioma.
     expect(traducirParrafo(pt, dem.detalle))
-      .toContain('células de lado: cada célula do modelo cobre 0.09 ha');
+      .toContain('células de lado: cada célula do modelo cobre 0,09 ha');
 
     // salud del cálculo: el vaso arenoso, la misma oración que el test del
     // castellano fija carácter por carácter.

@@ -105,6 +105,7 @@
  * (métrico) y cap. 5 «Preparation of Engineering Plans»; AH-590 (NRCS, 1997);
  * CPS 378 «Pond»; Construction Specification «Earthfill».
  */
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import type { Aviso } from './aviso';
 // El CSV es la única función de este archivo que recibe un traductor, y es
 // por lo mismo que `ordenVisible`: no calcula nada, arma una hoja para que
@@ -677,7 +678,7 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
 
   if (intervaloPedido != null && intervaloPedido > INTERVALO_ESTACA_MAX_M) {
     advertencias.push([decir(PLANTILLAS_PLANILLA.intervalo_recortado, {
-      pedido: intervaloPedido.toFixed(0), puesto: intervalo.toFixed(2),
+      pedido: formatearDecimales(intervaloPedido, 0), puesto: formatearDecimales(intervalo, 2),
     })]);
   }
 
@@ -709,17 +710,17 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
          decir(PLANTILLAS_PLANILLA.sin_exactitud_que_implica)]
       : razon != null && razon > 1
         ? [decir(PLANTILLAS_PLANILLA.manda_el_dato, {
-            pedida:     (pedida * 100).toFixed(1),
-            disponible: (disponible * 100).toFixed(0),
-            razon:      razon.toFixed(0),
+            pedida:     formatearDecimales(pedida * 100, 1),
+            disponible: formatearDecimales(disponible * 100, 0),
+            razon:      formatearDecimales(razon, 0),
           })]
         : [decir(PLANTILLAS_PLANILLA.manda_la_norma, {
-            disponible: (disponible * 100).toFixed(1),
-            pedida:     (pedida * 100).toFixed(1),
+            disponible: formatearDecimales(disponible * 100, 1),
+            pedida:     formatearDecimales(pedida * 100, 1),
           })],
   };
   if (razon != null && razon > 1) {
-    advertencias.push([decir(PLANTILLAS_PLANILLA.no_es_un_relevamiento, { razon: razon.toFixed(0) })]);
+    advertencias.push([decir(PLANTILLAS_PLANILLA.no_es_un_relevamiento, { razon: formatearDecimales(razon, 0) })]);
   }
 
   // ── Estaciones ──
@@ -764,7 +765,7 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
       s: q.progresiva_m,
       tipo: 'quiebre',
       nota: decir(PLANTILLAS_PLANILLA.quiebre_del_terreno, {
-        desvio: `${q.desvio_m > 0 ? '+' : ''}${(q.desvio_m * 100).toFixed(0)}`,
+        desvio: `${q.desvio_m > 0 ? '+' : ''}${formatearDecimales(q.desvio_m * 100, 0)}`,
       }),
     });
   }
@@ -916,12 +917,12 @@ export function planillaDeCierre(params: {
 
   planilla.advertencias = sinLaDelRelevamiento(planilla.advertencias);
   planilla.notas = [
-    decir(PLANTILLAS_PLANILLA.cierre_postes_maximo, { sep: separacionPostes_m.toFixed(2) }),
+    decir(PLANTILLAS_PLANILLA.cierre_postes_maximo, { sep: formatearDecimales(separacionPostes_m, 2) }),
     ...(estacionesPorClaro > 1
       ? [decir(PLANTILLAS_PLANILLA.cierre_claro_partido, {
-          sep: separacionPostes_m.toFixed(2),
+          sep: formatearDecimales(separacionPostes_m, 2),
           estaciones: estacionesPorClaro,
-          intervalo: intervalo.toFixed(2),
+          intervalo: formatearDecimales(intervalo, 2),
         })]
       : []),
     decir(PLANTILLAS_PLANILLA.cierre_esquinas_arriostradas),
@@ -1004,12 +1005,12 @@ export function corrimientoDeTraza(
     u_vertical_m, pendiente_pct: p,
     corrimiento_m: Math.round(corr * 10) / 10,
     lectura: decir(PLANTILLAS_PLANILLA.corrimiento_lectura, {
-      u: (u_vertical_m * 100).toFixed(0),
-      pendiente: p.toFixed(1),
+      u: formatearDecimales(u_vertical_m * 100, 0),
+      pendiente: formatearDecimales(p, 1),
       // Un decimal siempre, que es el mismo redondeo de `corrimiento_m`. Con dos
       // reglas distintas el mapa imprimía «hasta 17,7 m» en el título y «hasta
       // 18 m» dos renglones abajo, con el mismo número adentro.
-      corrimiento: (Math.round(corr * 10) / 10).toFixed(1),
+      corrimiento: formatearDecimales(Math.round(corr * 10) / 10, 1),
     }),
   };
 }
@@ -1151,7 +1152,7 @@ export function planillaDeMuro(e: EntradaPlanillaMuro): Planilla | null {
   // ── Lo que se entrega además de la tabla (TR-62, fig. 2-1) ──
   const m1 = planilla.mojones[0] ?? null;
   const num = (v: number | null | undefined, d = 2) =>
-    v != null && Number.isFinite(v) ? v.toFixed(d) : null;
+    v != null && Number.isFinite(v) ? formatearDecimales(v, d) : null;
 
   const entrega: ItemDeEntrega[] = [];
   entrega.push({
@@ -1220,7 +1221,7 @@ export function planillaDeMuro(e: EntradaPlanillaMuro): Planilla | null {
   const dim = e.longitudDimensionada_m;
   if (dim != null && Number.isFinite(dim) && dim > 0 && Math.abs(dim - largo) > Math.max(1, largo * 0.02)) {
     planilla.advertencias.push([decir(PLANTILLAS_PLANILLA.muro_largo_distinto, {
-      dimensionado: dim.toFixed(0), dibujado: largo.toFixed(0),
+      dimensionado: formatearDecimales(dim, 0), dibujado: formatearDecimales(largo, 0),
     })]);
   }
   if (!e.perfil_m || e.perfil_m.length < 3) {
@@ -1331,8 +1332,8 @@ export function planillaDeSwale(e: EntradaPlanillaSwale): PlanillaDeSwale | null
   const planilla = armarPlanilla({
     practica: e.longitud_m != null
       ? decir(PLANTILLAS_PLANILLA.practica_swale_con_largo,
-              { cota: cota.toFixed(2), largo: Math.round(e.longitud_m) })
-      : decir(PLANTILLAS_PLANILLA.practica_swale, { cota: cota.toFixed(2) }),
+              { cota: formatearDecimales(cota, 2), largo: Math.round(e.longitud_m) })
+      : decir(PLANTILLAS_PLANILLA.practica_swale, { cota: formatearDecimales(cota, 2) }),
     proposito: 'replanteo',
     eje,
     // Ver el comentario de arriba: la precisión fina no es una reclasificación
@@ -1355,19 +1356,19 @@ export function planillaDeSwale(e: EntradaPlanillaSwale): PlanillaDeSwale | null
   if (prof != null) {
     entrega.push({
       que: ROTULO_ENTREGA.fondo_de_la_zanja,
-      valor: decir(PLANTILLAS_PLANILLA.fondo_a_nivel, { prof: prof.toFixed(2) }),
+      valor: decir(PLANTILLAS_PLANILLA.fondo_a_nivel, { prof: formatearDecimales(prof, 2) }),
     });
   }
   if (e.seccion) {
-    entrega.push({ que: ROTULO_ENTREGA.ancho_de_fondo, valor: medida(`${e.seccion.base_m.toFixed(2)} m`) });
-    entrega.push({ que: ROTULO_ENTREGA.talud_de_paredes, valor: medida(`${e.seccion.talud_z.toFixed(1)}:1`) });
-    entrega.push({ que: ROTULO_ENTREGA.ancho_de_boca, valor: medida(`${e.seccion.ancho_sup_m.toFixed(2)} m`) });
+    entrega.push({ que: ROTULO_ENTREGA.ancho_de_fondo, valor: medida(`${formatearDecimales(e.seccion.base_m, 2)} m`) });
+    entrega.push({ que: ROTULO_ENTREGA.talud_de_paredes, valor: medida(`${formatearDecimales(e.seccion.talud_z, 1)}:1`) });
+    entrega.push({ que: ROTULO_ENTREGA.ancho_de_boca, valor: medida(`${formatearDecimales(e.seccion.ancho_sup_m, 2)} m`) });
   }
   entrega.push({
     que: ROTULO_ENTREGA.pendiente_admitida,
     valor: decir(PLANTILLAS_PLANILLA.pendiente_admitida_cero, {
-      estructura: DERIVA_POR_REDONDEO_ESTRUCTURA_PCT.toFixed(2),
-      tierra:     DERIVA_POR_REDONDEO_TIERRA_PCT.toFixed(2),
+      estructura: formatearDecimales(DERIVA_POR_REDONDEO_ESTRUCTURA_PCT, 2),
+      tierra:     formatearDecimales(DERIVA_POR_REDONDEO_TIERRA_PCT, 2),
     }),
   });
   planilla.entrega = entrega;
@@ -1379,7 +1380,7 @@ export function planillaDeSwale(e: EntradaPlanillaSwale): PlanillaDeSwale | null
     planilla.advertencias.unshift([decir(PLANTILLAS_PLANILLA.swale_sin_profundidad)]);
   }
   planilla.advertencias.unshift([
-    decir(PLANTILLAS_PLANILLA.swale_cotas_de_la_curva, { cota: cota.toFixed(2) }),
+    decir(PLANTILLAS_PLANILLA.swale_cotas_de_la_curva, { cota: formatearDecimales(cota, 2) }),
   ]);
   if (corrimiento) {
     // La lectura es la de la curva, que es de donde sale el número. La frase de
@@ -1464,11 +1465,11 @@ export function planillaDeDirectriz(e: EntradaPlanillaDirectriz): Planilla | nul
   if (e.espaciado_m != null) {
     entrega.push({
       que: ROTULO_ENTREGA.separacion_lineas,
-      valor: decir(PLANTILLAS_PLANILLA.lineas_paralelas_a_la_directriz, { esp: e.espaciado_m.toFixed(1) }),
+      valor: decir(PLANTILLAS_PLANILLA.lineas_paralelas_a_la_directriz, { esp: formatearDecimales(e.espaciado_m, 1) }),
     });
   }
   if (e.headland_m != null) {
-    entrega.push({ que: ROTULO_ENTREGA.franja_de_maniobra, valor: medida(`${e.headland_m.toFixed(1)} m`) });
+    entrega.push({ que: ROTULO_ENTREGA.franja_de_maniobra, valor: medida(`${formatearDecimales(e.headland_m, 1)} m`) });
   }
   if (e.orientacion_deg != null) {
     entrega.push({ que: ROTULO_ENTREGA.orientacion, valor: medida(`${Math.round(e.orientacion_deg)}°`) });
@@ -1476,7 +1477,7 @@ export function planillaDeDirectriz(e: EntradaPlanillaDirectriz): Planilla | nul
   if (e.deriva_media_pct != null) {
     entrega.push({
       que: ROTULO_ENTREGA.deriva_media,
-      valor: decir(PLANTILLAS_PLANILLA.deriva_a_lo_largo, { deriva: e.deriva_media_pct.toFixed(2) }),
+      valor: decir(PLANTILLAS_PLANILLA.deriva_a_lo_largo, { deriva: formatearDecimales(e.deriva_media_pct, 2) }),
     });
   }
   entrega.push({

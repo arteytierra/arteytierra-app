@@ -14,6 +14,8 @@
  * de dato».
  */
 import { describe, it, expect } from 'vitest';
+import { interpolar, traductor } from '@arteytierra/i18n/catalogo';
+import { formatearSinRedondear } from '@arteytierra/i18n/numeros';
 import { formatearDistancia, formatearMetros, formatearHa, numeroConDecimales } from '../../../lib/geometria';
 
 describe('los números que salen impresos', () => {
@@ -34,5 +36,38 @@ describe('los números que salen impresos', () => {
   it('LA SUPERFICIE EN HECTÁREAS LLEVA DOS DECIMALES: 100 m², NO 1 m²', () => {
     expect(formatearHa(84.0769)).toBe('84,08 ha');
     expect(formatearHa(6.9102)).toBe('6,91 ha');
+  });
+});
+
+describe('el número que entra en una oración', () => {
+  // La marca lo escribía con `String(v)`: «1.234 L/s» por 1,234 L/s, en la
+  // misma pantalla donde «1.234 mm» son mil doscientos treinta y cuatro.
+  it('UN DECIMAL SALE CON LA COMA, SIN QUE QUIEN LLAMA TENGA QUE ACORDARSE', () => {
+    expect(interpolar('Caudal continuo: {q} L/s', { q: 1.234 })).toBe('Caudal continuo: 1,234 L/s');
+    expect(interpolar('{delta} °C', { delta: -0.5 })).toBe('-0,5 °C');
+  });
+
+  it('CADA IDIOMA CON SUS SIGNOS', () => {
+    const q = (locale: 'es' | 'pt' | 'en') => traductor(locale, {})('{q} m³', { q: 1234.5 });
+    expect(q('es')).toBe('1.234,5 m³');
+    expect(q('pt')).toBe('1.234,5 m³');
+    expect(q('en')).toBe('1,234.5 m³');
+  });
+
+  it('UN ENTERO QUEDA COMO ESTÁ: PUEDE SER UN AÑO O UN CÓDIGO', () => {
+    expect(interpolar('CHIRPS {anio} (EPSG {epsg})', { anio: 2026, epsg: 32720 }))
+      .toBe('CHIRPS 2026 (EPSG 32720)');
+  });
+
+  it('Y UN TEXTO TAMBIÉN, AUNQUE PAREZCA UN NÚMERO', () => {
+    // Las coordenadas viajan escritas: «-31.42010» no es un decimal castellano.
+    expect(interpolar('Centro: {lat}', { lat: '-31.42010' })).toBe('Centro: -31.42010');
+  });
+
+  it('NO REDONDEA NI RELLENA: ESO YA LO DECIDIÓ QUIEN CALCULÓ', () => {
+    expect(formatearSinRedondear(0.1234567)).toBe('0,1234567');
+    expect(formatearSinRedondear(2)).toBe('2');
+    expect(formatearSinRedondear(0.0000001)).toBe('0,0000001');
+    expect(interpolar('{x}', { x: NaN })).toBe('NaN');
   });
 });

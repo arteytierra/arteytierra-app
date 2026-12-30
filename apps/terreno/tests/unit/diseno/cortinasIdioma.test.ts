@@ -96,9 +96,8 @@ describe('la cortina rompevientos habla portugués', () => {
 
   it('EL RENGLÓN DEL VIENTO MEDIDO NO DEJA NINGUNA MARCA A LA VISTA', () => {
     // El trimestre frío de Córdoba, que es el caso con el que se arregló el
-    // default por hemisferio: 315,6° es NO. El azimut sale con el punto
-    // decimal y no con la coma porque viaja como valor de una marca y no pasa
-    // por `formatearNumero`, que es el pendiente de la fase 1.
+    // default por hemisferio: 315,6° es NO. El azimut viaja como número y la
+    // marca lo escribe con la coma del idioma, que en portugués es la misma.
     const linea = pt(
       'Medido: el viento entra del *{rumbo}* ({az}°), promedio del trimestre más frío ({meses}).',
       {
@@ -108,7 +107,7 @@ describe('la cortina rompevientos habla portugués', () => {
       },
     );
     expect(linea).toBe(
-      'Medido: o vento entra do *NO* (315.6°), média do trimestre mais frio (Jun, Jul, Ago).',
+      'Medido: o vento entra do *NO* (315,6°), média do trimestre mais frio (Jun, Jul, Ago).',
     );
   });
 });

@@ -27,6 +27,7 @@
  */
 'use client';
 
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Wind, Waves, TriangleAlert } from 'lucide-react';
 import type { PuntoPerfilElevacion } from '@/lib/caminos';
@@ -103,14 +104,14 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
               <div className="grid grid-cols-3 gap-2">
                 <Caja label={t('Diámetro')} valor={mang.elegida.diametro.pulgadas}
                   sub={t('{mm} mm interior', { mm: mang.elegida.diametro.interior_mm })} fuerte />
-                <Caja label={t('Pierde')} valor={`${mang.elegida.perdida.perdida_m.toFixed(1)} m`}
+                <Caja label={t('Pierde')} valor={`${formatearDecimales(mang.elegida.perdida.perdida_m, 1)} m`}
                   sub={t('con el caño de catálogo daría {m} m', {
-                    m: mang.elegida.perdida.perdida_catalogo_m.toFixed(1),
+                    m: formatearDecimales(mang.elegida.perdida.perdida_catalogo_m, 1),
                   })} />
-                <Caja label={t('Queda en la punta')} valor={`${mang.elegida.carga_final_m.toFixed(1)} m`}
+                <Caja label={t('Queda en la punta')} valor={`${formatearDecimales(mang.elegida.carga_final_m, 1)} m`}
                   sub={t('a {v} m/s · techo {tope}', {
-                    v: mang.elegida.perdida.velocidad_ms.toFixed(2),
-                    tope: VEL_MAX_NRCS_MS.toFixed(2),
+                    v: formatearDecimales(mang.elegida.perdida.velocidad_ms, 2),
+                    tope: formatearDecimales(VEL_MAX_NRCS_MS, 2),
                   })} />
               </div>
             ) : (
@@ -163,7 +164,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
               {vent.puntos.map((q, i) => (
                 <div key={i} className={`px-2.5 py-1.5 text-[10px] flex items-baseline gap-2 ${i % 2 ? 'bg-bone-50' : 'bg-white'}`}>
                   <span className="font-mono text-ink-900 tabular-nums w-16 shrink-0">
-                    {Math.round(q.distancia_m)} m
+                    {formatearNumero(Math.round(q.distancia_m))} m
                   </span>
                   <span className="font-medium text-moss-800 w-10 shrink-0">{q.tipo}</span>
                   <span className="text-ink-700/75 leading-snug">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parsearDecimal } from '@/lib/coordenadaDecimal';
+import { parsearDecimal, parsearPar } from '@/lib/coordenadaDecimal';
 
 describe('una coordenada escrita a mano', () => {
   it('con punto, con coma y con el signo de grados', () => {
@@ -24,5 +24,29 @@ describe('una coordenada escrita a mano', () => {
   it('fuera del planeta no hay punto', () => {
     expect(parsearDecimal('-91', '-64')).toBeNull();
     expect(parsearDecimal('-31', '-181')).toBeNull();
+  });
+});
+
+describe('una lista de coordenadas pegada', () => {
+  const punto = { lat: -31.42, lng: -64.18 };
+
+  it.each([
+    '-31.42, -64.18', '-31.42,-64.18', '-31.42 -64.18', '-31.42;-64.18', '-31.42\t-64.18',
+    '-31,42, -64,18', '-31,42 -64,18', '-31,42; -64,18', '-31,42\t-64,18', '-31,42,-64,18',
+    '-31.42, -64.18, 540 m',
+  ])('«%s»', linea => {
+    expect(parsearPar(linea)).toEqual(punto);
+  });
+
+  it('LA COMA DECIMAL NO PARTE LA LATITUD', () => {
+    // Partido en todas las comas daba latitud -31 y longitud 42: el Índico.
+    expect(parsearPar('-31,42 -64,18')).not.toEqual({ lat: -31, lng: 42 });
+  });
+
+  it('dos enteros valen, y lo que no se entiende no es un punto', () => {
+    expect(parsearPar('-31,-64')).toEqual({ lat: -31, lng: -64 });
+    for (const l of ['', '-31.42', 'esquina norte', '-31,42,-64']) {
+      expect(parsearPar(l), l).toBeNull();
+    }
   });
 });

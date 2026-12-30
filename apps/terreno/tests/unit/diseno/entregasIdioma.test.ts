@@ -426,13 +426,13 @@ describe('la lista de materiales en portugués', () => {
       cerrado: true,
     });
     const linea = rs.find(r => textoDeAviso(r.concepto).startsWith('Postes'))!;
-    expect(textoDeAviso(linea.concepto)).toBe('Postes de línea (cada 6.10 m como máximo)');
+    expect(textoDeAviso(linea.concepto)).toBe('Postes de línea (cada 6,10 m como máximo)');
     expect(textoDeAviso(linea.deDonde)).toContain('y el cierre vuelve sobre sí mismo');
     expect(textoDeAviso(linea.advertencia!)).toContain('es el máximo sin varillas');
 
     const tierra = renglonesDeMuro(muro(), balanceT());
     expect(textoDeAviso(tierra[1]!.deDonde))
-      .toBe('1800 m³ compactados × 1.15 de factor de contracción del proyecto.');
+      .toBe('1800 m³ compactados × 1,15 de factor de contracción del proyecto.');
     expect(textoDeAviso(tierra[1]!.margen!.motivo))
       .toBe('Contracción del banco al compactarse.');
   });

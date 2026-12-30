@@ -9,7 +9,7 @@
  *
  * Las reglas, con sus fuentes, están en `lib/manejos.ts`. Acá se dibujan.
  */
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState, useEffect, useRef } from 'react';
 import { TriangleAlert, Fence, Droplet, Grid3x3, Eraser, Route, Loader2, Ruler } from 'lucide-react';
 import {
@@ -299,11 +299,11 @@ export function PastoreoPanel({
         <>
           {/* Balance + carga */}
           <div className="grid grid-cols-2 gap-2">
-            <Stat label={t('Balance forrajero')} value={`${res.balance_pct}%`} color={balColor}
+            <Stat label={t('Balance forrajero')} value={`${formatearNumero(res.balance_pct)}%`} color={balColor}
               sub={res.balance_pct >= 100 ? t('oferta cubre demanda') : t('sobrepastoreo')} />
-            <Stat label={t('Carga instantánea')} value={`${res.carga_ins_ev_ha} EV/ha`} sub={t('en la parcela ocupada')} />
+            <Stat label={t('Carga instantánea')} value={`${formatearNumero(res.carga_ins_ev_ha)} EV/ha`} sub={t('en la parcela ocupada')} />
             <Stat label={t('Parcelas')} value={String(res.n_potreros)} color="moss" sub={t('descanso {dias} d', { dias: res.descanso_logrado_d })} />
-            <Stat label={t('Cada una')} value={`${res.area_potrero_ha} ha`} sub={`${res.grilla.filas} × ${res.grilla.columnas}`} />
+            <Stat label={t('Cada una')} value={`${formatearNumero(res.area_potrero_ha)} ha`} sub={`${res.grilla.filas} × ${res.grilla.columnas}`} />
           </div>
 
           {/* ── El calendario ── */}
@@ -418,15 +418,15 @@ export function PastoreoPanel({
                 <div key={a.grupo} className="flex items-baseline justify-between gap-2 text-[9px]">
                   <span className="text-ink-700/70 min-w-0 truncate">{t(a.grupo)}</span>
                   <span className="font-mono shrink-0 text-ink-900">
-                    {a.entrar_cm[0]}–{a.entrar_cm[1]} → {a.salir_cm[0]}
-                    {a.salir_cm[1] !== a.salir_cm[0] ? `–${a.salir_cm[1]}` : ''} cm
+                    {formatearNumero(a.entrar_cm[0])}–{formatearNumero(a.entrar_cm[1])} → {formatearNumero(a.salir_cm[0])}
+                    {a.salir_cm[1] !== a.salir_cm[0] ? `–${formatearNumero(a.salir_cm[1])}` : ''} cm
                   </span>
                 </div>
               ))}
             </div>
             <p className="text-[9px] text-ink-700/55 leading-relaxed">
               {tr('La altura de salida es el fusible: comerla más abajo no ahorra superficie, *alarga el descanso*. En tu pastura dejá {cm} cm de hoja en pie.', {
-                cm: remanente[1] === remanente[0] ? remanente[0] : `${remanente[0]}–${remanente[1]}`,
+                cm: remanente[1] === remanente[0] ? remanente[0] : `${formatearNumero(remanente[0])}–${formatearNumero(remanente[1])}`,
               })}
             </p>
           </div>
@@ -434,7 +434,7 @@ export function PastoreoPanel({
           {/* Infraestructura */}
           <div className="grid grid-cols-3 gap-2">
             <Stat label={t('Alambrado')} value={`${formatearNumero(res.alambrado_m)} m`} sub={t('subdivisión')} icon="fence" />
-            <Stat label={t('Forma')} value={`${res.grilla.relacion.toFixed(1)} : 1`}
+            <Stat label={t('Forma')} value={`${formatearDecimales(res.grilla.relacion, 1)} : 1`}
               sub={res.grilla.relacion > RELACION_MAX ? t('pasa el tope') : t('largo / ancho')} icon="fence" />
             <Stat label={t('Puntos de agua')} value={String(res.bebederos)} sub={t('radio {metros} m', { metros: AGUA_INTENSIVA_M })} icon="water" />
           </div>

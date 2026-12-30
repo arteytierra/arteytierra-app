@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useEffect } from 'react';
 import { Trash2, ChevronRight, Mountain, Droplets, Layers, Sun, Waves, Eye, EyeOff, X, GripVertical, Trees, TriangleAlert, Flame, Fence, Shapes, Target, Sparkles, ClipboardList } from 'lucide-react';
 import { useCapasDnD } from '@/hooks/useCapasDnD';
@@ -492,7 +493,7 @@ export function PanelCapas({
                       <button key={v}
                         onClick={() => setIntervaloContorno(v)}
                         className={`text-[9px] px-1.5 py-0.5 rounded font-mono font-semibold transition-colors ${intervaloContorno === v ? 'bg-moss-700 text-bone-50' : 'bg-bone-100 text-ink-700 hover:bg-bone-200'}`}
-                      >{v < 1 ? `${v * 100}cm` : `${v}m`}</button>
+                      >{v < 1 ? `${formatearNumero(v * 100)}cm` : `${formatearNumero(v)}m`}</button>
                     ))}
                     <button onClick={() => setIntervaloContorno(null)} className={`text-[9px] px-1.5 py-0.5 rounded font-semibold transition-colors ${intervaloContorno === null ? 'bg-moss-700 text-bone-50' : 'bg-bone-100 text-ink-700 hover:bg-bone-200'}`}>{t('Auto')}</button>
                   </div>
@@ -649,7 +650,7 @@ export function PanelCapas({
                           : t('{min}–{max} t/ha/año', { min: p.min_t_ha, max: p.max_t_ha })}
                       </span>}
                     </span>
-                    <span className="text-[10px] text-ink-700/50 tabular-nums shrink-0">{r?.pct ?? 0}% · {r?.ha ?? 0} ha</span>
+                    <span className="text-[10px] text-ink-700/50 tabular-nums shrink-0">{formatearNumero(r?.pct ?? 0)}% · {formatearNumero(r?.ha ?? 0)} ha</span>
                   </div>
                 );
               })}

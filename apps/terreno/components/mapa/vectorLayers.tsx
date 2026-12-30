@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import React, { useEffect, useRef } from 'react';
 import { Marker, Polygon, Polyline, CircleMarker, Circle as LeafCircle, useMap } from 'react-leaflet';
 import L, { type LatLngTuple } from 'leaflet';
@@ -43,7 +44,7 @@ export function MedicionLayer({ puntos }: { puntos: Array<{ lat: number; lng: nu
     return (
       <Marker key={`a${i}`} position={[p.lat, p.lng]} interactive={false}
         icon={L.divIcon({ className: '', iconAnchor: [-5, -5],
-          html: `<div style="background:rgba(15,20,16,0.8);color:#FFD166;font:600 8px monospace;padding:0 3px;border-radius:3px;">∠${ang.toFixed(0)}°</div>` })} />
+          html: `<div style="background:rgba(15,20,16,0.8);color:#FFD166;font:600 8px monospace;padding:0 3px;border-radius:3px;">∠${formatearDecimales(ang, 0)}°</div>` })} />
     );
   });
 
@@ -155,7 +156,7 @@ export function CotasAutoLayer({ mojones, metricas }: { mojones: Mojon[]; metric
     if (ang > 90) ang -= 180; else if (ang < -90) ang += 180;
     const lbl = L.divIcon({
       className: '',
-      html: `<span style="display:inline-block;transform:rotate(${ang}deg);font-size:10px;font-weight:700;color:${COLOR};font-family:sans-serif;background:rgba(255,255,255,0.9);padding:0 3px;border-radius:2px;white-space:nowrap;">${metricas.linderos[i]!.longitud.toFixed(1)} m</span>`,
+      html: `<span style="display:inline-block;transform:rotate(${ang}deg);font-size:10px;font-weight:700;color:${COLOR};font-family:sans-serif;background:rgba(255,255,255,0.9);padding:0 3px;border-radius:2px;white-space:nowrap;">${formatearDecimales(metricas.linderos[i]!.longitud, 1)} m</span>`,
       iconSize: [0, 0], iconAnchor: [0, 0],
     });
     elems.push(
@@ -260,7 +261,7 @@ export function CurvasNivelLayer({ curvas, colorNormal = '#E91E63', colorMaestra
         if (!linea.cerrada || linea.puntos.length < 3) return;
         const norte = linea.puntos.reduce((best, p) => p.lat > best.lat ? p : best, linea.puntos[0]!);
         const marca = linea.tipo === 'cima' ? '▲ ' : linea.tipo === 'depresion' ? '▼ ' : '';
-        etiquetar(norte.lat, norte.lng, `${marca}${curva.cota} m`, color);
+        etiquetar(norte.lat, norte.lng, `${marca}${formatearNumero(curva.cota)} m`, color);
         if (linea.tipo === 'depresion') marcarDepresion(linea.puntos, color);
       });
 
@@ -274,10 +275,10 @@ export function CurvasNivelLayer({ curvas, colorNormal = '#E91E63', colorMaestra
       if (masLarga && masLarga.puntos.length >= 2) {
         const n = masLarga.puntos.length;
         if (esMaestra) {
-          [0.33, 0.66].forEach(f => { const p = masLarga.puntos[Math.floor(n * f)]!; etiquetar(p.lat, p.lng, `${curva.cota} m`, color); });
+          [0.33, 0.66].forEach(f => { const p = masLarga.puntos[Math.floor(n * f)]!; etiquetar(p.lat, p.lng, `${formatearNumero(curva.cota)} m`, color); });
         } else if (idx % 2 === 0 && n >= 24) {
           const p = masLarga.puntos[Math.floor(n / 2)]!;
-          etiquetar(p.lat, p.lng, `${curva.cota} m`, color);
+          etiquetar(p.lat, p.lng, `${formatearNumero(curva.cota)} m`, color);
         }
       }
     });

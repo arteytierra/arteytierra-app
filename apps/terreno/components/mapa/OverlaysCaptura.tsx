@@ -18,6 +18,7 @@
  * arriba que el JSX al que apunta, y renombrar un `id` acá no avisaba allá.
  */
 
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { etiquetaIntl } from '@arteytierra/i18n/config';
 import type { Dispatch, SetStateAction } from 'react';
 import { Camera, X } from 'lucide-react';
@@ -241,7 +242,7 @@ export function OverlaysCaptura({
               {([
                 [t('Propietario'),  rotulo.propietario],
                 [t('Ubicación'),    rotulo.ubicacion],
-                [t('Superficie'),   areaHa != null ? `${areaHa.toFixed(2)} ha` : ''],
+                [t('Superficie'),   areaHa != null ? `${formatearDecimales(areaHa, 2)} ha` : ''],
                 [t('Fecha'),        rotulo.fecha],
                 [t('Escala'),       rotulo.escala || t('barra {escala}', { escala: escala.label })],
                 [t('Autor'),        rotulo.autor],

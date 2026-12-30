@@ -22,6 +22,8 @@
  * Topsoil (Europa), por ejemplo, quedó afuera por eso mismo.
  */
 
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+
 /**
  * Paso de la grilla de cada camino de SoilGrids, en metros.
  *
@@ -43,7 +45,7 @@ export const PASO_SUELO_M = { cog: 1000, rest: 250 } as const;
 
 /** El paso dicho como lo lee una persona: «~1 km», «~250 m». */
 export function pasoSueloTexto(m: number): string {
-  return m >= 1000 ? `~${m / 1000} km` : `~${m} m`;
+  return m >= 1000 ? `~${formatearNumero(m / 1000)} km` : `~${m} m`;
 }
 
 /**

@@ -6,6 +6,7 @@
  * zonas aptas para vivienda y los caminos de acceso por cresta que las conectan.
  * "Colocar en el plano" vuelca todo (pines + caminos + pins de cruce).
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useCallback, useEffect } from 'react';
 import { Loader2, Mountain, Droplets, MapPin, Sparkles } from 'lucide-react';
 import { analizarTopografiaIntegral, type AnalisisTopoIntegral } from '@/lib/cuencaHidro';
@@ -106,7 +107,7 @@ export function AnalisisRelievePanel({ mojones, onAplicar, topoLista = true, onI
           {/* Represas */}
           <Grupo icono={<Droplets className="w-3.5 h-3.5 text-water-600" />} titulo={t('Represas ({n})', { n: res.represas.length })}>
             {res.represas.map((s, i) => (
-              <Fila key={i} izq={`#${i + 1} · ef. ${s.eficiencia}:1`} der={t('{agua} de agua · muro {muro} m³', { agua: volumenM3(s.volumen_agua_m3), muro: miles(s.volumen_muro_m3) })} />
+              <Fila key={i} izq={`#${i + 1} · ef. ${formatearNumero(s.eficiencia)}:1`} der={t('{agua} de agua · muro {muro} m³', { agua: volumenM3(s.volumen_agua_m3), muro: miles(s.volumen_muro_m3) })} />
             ))}
           </Grupo>
 

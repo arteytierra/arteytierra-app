@@ -234,6 +234,23 @@ describe('contrastarRed · la reserva llena y el agua que no llega', () => {
     expect(c.horas_necesarias).toBe(2);
   });
 
+  it('LA CUENTA SALE DEL NÚMERO Y NO DE LA ETIQUETA', () => {
+    // «1.234,5 L/min» leído del texto son 1,2: el caño pasaría de sobrar a no
+    // alcanzar nunca.
+    const c = contrastarRed({ caudal: '1.234,5 L/min', caudal_ls: 1234.5 / 60 } as never, 20_000)!;
+    expect(c.caudal_l_min).toBe(1234.5);
+    expect(c.estrangula).toBe(false);
+    expect(contrastarRed({ caudal: '10 L/min', caudal_ls: 0 } as never, 1000)).toBeNull();
+  });
+
+  it('UN PROYECTO GUARDADO SIN EL NÚMERO SE SIGUE LEYENDO DE LA ETIQUETA', () => {
+    expect(contrastarRed(red('0.25 L/s'), 1000)!.caudal_l_min).toBe(15);
+    const deArtefactos = {
+      clave: '{caudal} L/s ({artefactos} artefactos)', datos: { caudal: 0.25, artefactos: 6 },
+    };
+    expect(contrastarRed({ caudal: deArtefactos } as never, 1000)!.caudal_l_min).toBe(15);
+  });
+
   it('sin caudal legible o sin demanda no hay contraste que hacer', () => {
     expect(contrastarRed(red('—'), 1000)).toBeNull();
     expect(contrastarRed(red('10 L/min'), 0)).toBeNull();

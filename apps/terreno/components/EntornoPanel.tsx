@@ -142,7 +142,7 @@ export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
             <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
               <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5"><Waves className="w-3.5 h-3.5 text-moss-600" />{t('Entorno (OpenStreetMap)')}</p>
               {datos.osm.poblados.length > 0 && (
-                <Fila label={t('Poblados')} items={datos.osm.poblados.map(p => `${p.nombre} (${p.dist_km} km)`)} />
+                <Fila label={t('Poblados')} items={datos.osm.poblados.map(p => `${p.nombre} (${formatearNumero(p.dist_km)} km)`)} />
               )}
               {datos.osm.areas_protegidas.length > 0 && <Fila label={t('Áreas protegidas')} items={datos.osm.areas_protegidas} />}
               {datos.osm.cursos_agua.length > 0 && <Fila label={t('Cursos de agua')} items={datos.osm.cursos_agua} />}

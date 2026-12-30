@@ -8,6 +8,7 @@
  * Soporta: LWPOLYLINE, POLYLINE/VERTEX, LINE, CIRCLE, TEXT, POINT.
  */
 
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import type { ElementoDibujo } from './dibujos';
 import type { Mojon } from './types';
 
@@ -68,7 +69,7 @@ export function exportarDXF(dibujos: ElementoDibujo[], mojones: Mojon[], origen:
   // Cotas de lindero → texto con la longitud en el punto medio
   for (const l of extras?.linderos ?? []) {
     const mid = { lat: (l.a.lat + l.b.lat) / 2, lng: (l.a.lng + l.b.lng) / 2 };
-    texto(mid, `${l.longitud.toFixed(1)} m`, 4, 'COTAS');
+    texto(mid, `${formatearDecimales(l.longitud, 1)} m`, 4, 'COTAS');
   }
 
   // Dibujos

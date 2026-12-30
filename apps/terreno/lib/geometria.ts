@@ -65,7 +65,7 @@ export function calcularMetricas(mojones: Mojon[]): MetricasPoligono | null {
 }
 
 function azimutARumbo(az: number): string {
-  const f = (n: number) => n.toFixed(1);
+  const f = (n: number) => formatearDecimales(n, 1);
   if (az <= 90)  return `N ${f(az)}° E`;
   if (az <= 180) return `S ${f(180 - az)}° E`;
   if (az <= 270) return `S ${f(az - 180)}° O`;

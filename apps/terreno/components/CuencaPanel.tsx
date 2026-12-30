@@ -7,6 +7,7 @@
  * por el método SCS para una tormenta de diseño, el caudal pico y el ancho de
  * vertedero.
  */
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState, useEffect, useRef } from 'react';
 import { Waves, MousePointerClick, Trash2, TriangleAlert, PenLine, Pencil, Maximize2, Archive, Check, Sparkles, SlidersHorizontal } from 'lucide-react';
 import {
@@ -306,10 +307,10 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
             <>
               {/* Geometría */}
               <div className="grid grid-cols-2 gap-2">
-                <Stat label={t('Área de cuenca')} value={`${cuenca.area_ha} ha`} />
-                <Stat label={t('Recorrido de flujo')} value={`${cuenca.long_flujo_m} m`} />
-                <Stat label={t('Desnivel')} value={`${cuenca.elev_max - cuenca.elev_salida} m`} sub={`${cuenca.elev_salida}–${cuenca.elev_max} m`} />
-                <Stat label={t('Pendiente media')} value={`${(cuenca.pendiente_m_m * 100).toFixed(1)} %`} />
+                <Stat label={t('Área de cuenca')} value={`${formatearNumero(cuenca.area_ha)} ha`} />
+                <Stat label={t('Recorrido de flujo')} value={`${formatearNumero(cuenca.long_flujo_m)} m`} />
+                <Stat label={t('Desnivel')} value={`${formatearNumero(cuenca.elev_max - cuenca.elev_salida)} m`} sub={`${formatearNumero(cuenca.elev_salida)}–${formatearNumero(cuenca.elev_max)} m`} />
+                <Stat label={t('Pendiente media')} value={`${formatearDecimales(cuenca.pendiente_m_m * 100, 1)} %`} />
               </div>
 
               {/* Acotada al terreno / extender a la divisoria real */}
@@ -355,19 +356,19 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                   {auto ? t('Calculado de tu predio') : t('Calculado del predio (referencia)')}
                 </p>
                 <div className="grid grid-cols-3 gap-1.5 text-center">
-                  <Auto n={hidro.cn.toFixed(0)} u={t('CN compuesto')}
+                  <Auto n={formatearDecimales(hidro.cn, 0)} u={t('CN compuesto')}
                     nota={hidro.grupoAsumido
                       ? t('grupo {grupo} (asumido)', { grupo: hidro.grupo })
                       : t('grupo {grupo}', { grupo: hidro.grupo })} />
                   <Auto n={Math.round(hidro.precip_mm).toString()} u={t('mm de lluvia')}
                     nota={t('T{T} en 24 h', { T: hidro.periodoRetorno })} />
-                  <Auto n={hidro.coef.toFixed(2)} u={t('coef. escorrentía')}
+                  <Auto n={formatearDecimales(hidro.coef, 2)} u={t('coef. escorrentía')}
                     nota={t('escurren {mm} mm', { mm: hidro.escurrimiento_mm })} />
                 </div>
                 {hidro.composicion.length > 0 && (
                   <p className="text-[9px] text-ink-700/55 leading-tight">
                     {t('CN ponderado por cobertura: {lista}', {
-                      lista: hidro.composicion.slice(0, 3).map(c => `${t(c.nombre)} ${c.pct}% (CN ${c.cn})`).join(' · '),
+                      lista: hidro.composicion.slice(0, 3).map(c => `${t(c.nombre)} ${formatearNumero(c.pct)}% (CN ${formatearNumero(c.cn)})`).join(' · '),
                     })}
                     {hidro.composicion.length > 3 && ' …'}
                   </p>
@@ -430,8 +431,8 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                     {tr('Dos escalas de tiempo distintas: el *volumen* es todo lo que escurre en el evento de 24 h; el *caudal pico* es el instante de máximo, dentro de la ráfaga corta.')}
                   </p>
                   <div className="grid grid-cols-2 gap-2">
-                    <Stat label={t('Curva número (CN)')} value={String(resultado.cn)} color="moss" />
-                    <Stat label={t('Escurre')} value={`${resultado.escurrimiento_mm} mm`}
+                    <Stat label={t('Curva número (CN)')} value={formatearNumero(resultado.cn)} color="moss" />
+                    <Stat label={t('Escurre')} value={`${formatearNumero(resultado.escurrimiento_mm)} mm`}
                       sub={t('de {mm} mm de lluvia · {pct} %', {
                         mm: resultado.precip_mm, pct: Math.round(resultado.coef_evento * 100),
                       })} />
@@ -452,7 +453,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                       sub={t('{ls} L/s por hectárea', {
                         ls: Math.round(resultado.caudal_pico_m3s * 1000 / Math.max(0.01, cuenca.area_ha)),
                       })} color="agua" />
-                    <Stat label={t('Ancho de vertedero')} value={`${resultado.vertedero_m} m`}
+                    <Stat label={t('Ancho de vertedero')} value={`${formatearNumero(resultado.vertedero_m)} m`}
                       sub={t('para pasar el pico con {m} m de carga', { m: resultado.head_vertedero_m })} color="agua" />
                   </div>
 
@@ -527,7 +528,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                   )}
 
                   <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
-                    {t('Volumen por SCS-CN (AMC II) · tc de Kirpich (1940) con el factor de ajuste por tipo de recorrido de FHWA HEC-22 · caudal pico por método racional sobre la ráfaga de duración tc, desagregada de la lámina de 24 h · vertedero de cresta ancha (C=1.7). Diseño preliminar — verificá con estudio hidrológico local.')}
+                    {t('Volumen por SCS-CN (AMC II) · tc de Kirpich (1940) con el factor de ajuste por tipo de recorrido de FHWA HEC-22 · caudal pico por método racional sobre la ráfaga de duración tc, desagregada de la lámina de 24 h · vertedero de cresta ancha (C=1,7). Diseño preliminar — verificá con estudio hidrológico local.')}
                   </p>
                 </>
               )}

@@ -70,6 +70,7 @@
  * rótulo lo pone la pantalla.
  */
 
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import type { Aviso } from './aviso';
 import type { PuntoPerfilElevacion } from './caminos';
 
@@ -261,7 +262,7 @@ export function ventosasEnPerfil(p: {
       tipo: 'CAV', motivo: 'punto_alto', prominencia_m,
       detalle: {
         clave: AVISOS.detallePuntoAlto,
-        datos: { prominencia: prominencia_m.toFixed(1) },
+        datos: { prominencia: formatearDecimales(prominencia_m, 1) },
       },
     });
   }
@@ -280,7 +281,7 @@ export function ventosasEnPerfil(p: {
       tipo: 'AVR', motivo: 'quiebre_descendente', quiebre_grados: quiebre,
       detalle: {
         clave: AVISOS.detalleQuiebre,
-        datos: { grados: quiebre.toFixed(0) },
+        datos: { grados: formatearDecimales(quiebre, 0) },
       },
     });
   }
@@ -331,7 +332,7 @@ export function ventosasEnPerfil(p: {
   if (conTramos.filter(q => q.motivo === 'punto_alto').length === 0 && largo_m > 0) {
     avisos.push({
       clave: AVISOS.sinPuntoAlto,
-      datos: { prom: prom_min.toFixed(1) },
+      datos: { prom: formatearDecimales(prom_min, 1) },
     });
   }
 

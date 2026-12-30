@@ -17,6 +17,7 @@
  *
  * Todo esto es orientativo y no reemplaza un análisis de laboratorio.
  */
+import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { Falla } from './falla';
 import { fuentesNacionalesSuelo, pasoSueloTexto, PASO_SUELO_M } from './sueloFuentes';
 import { detectarSueloOrganico, type SueloOrganico } from './sueloOrganico';
@@ -179,7 +180,7 @@ interface SoilGridsResponse {
 export function fuenteSoilGrids(meta: SoilGridsResponse['_acequia']): string {
   const paso = pasoSueloTexto(meta ? meta.resolucion_m : PASO_SUELO_M.rest);
   const corrido = meta?.desplazamiento_km
-    ? ` · el píxel del punto no tiene dato: el valor es del más cercano con dato, a ${meta.desplazamiento_km} km`
+    ? ` · el píxel del punto no tiene dato: el valor es del más cercano con dato, a ${formatearNumero(meta.desplazamiento_km)} km`
     : '';
   return `ISRIC SoilGrids v2.0 (0–200 cm, ${paso}) · agua útil y grupo hidrológico por `
        + `pedotransferencia Saxton-Rawls (2006) — orientativo${corrido}`;
@@ -697,7 +698,7 @@ function clasificarTextura(arc: number, are: number, li: number): string {
  */
 const INTERP_PH = {
   extremadamente_acido: { clase: 'Extremadamente ácido', descripcion: 'Toxicidad severa por Al y Mn. Requiere encalado urgente.',            color: 'rojo'     },
-  muy_acido:            { clase: 'Muy ácido',            descripcion: 'Posible toxicidad por Al. Encalar para subir a 6.0–6.5.',            color: 'rojo'     },
+  muy_acido:            { clase: 'Muy ácido',            descripcion: 'Posible toxicidad por Al. Encalar para subir a 6,0–6,5.',            color: 'rojo'     },
   acido:                { clase: 'Ácido',                descripcion: 'Aceptable para muchos cultivos. Monitorear micronutrientes.',         color: 'amarillo' },
   neutro:               { clase: 'Neutro',               descripcion: 'Óptimo para la gran mayoría de cultivos.',                           color: 'verde'    },
   levemente_alcalino:   { clase: 'Levemente alcalino',   descripcion: 'Buen rango. Atención a disponibilidad de Zn, Fe y Mn.',              color: 'verde'    },
@@ -730,7 +731,7 @@ const INTERP_FERTILIDAD = {
 
 /** Las siete recomendaciones posibles, cada una con su disparador. */
 const RECOMENDACIONES_SUELO = {
-  encalar:     'Encalar con calcita o dolomita para subir pH a 6.0–6.5.',
+  encalar:     'Encalar con calcita o dolomita para subir pH a 6,0–6,5.',
   azufre:      'Aplicar azufre elemental o materia orgánica ácida para bajar pH.',
   compost:     'Incorporar compost maduro, abonos verdes y coberturas permanentes.',
   retencion:   'Aumentar materia orgánica para mejorar retención de agua.',

@@ -1,5 +1,6 @@
 'use client';
 
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useEffect, useState } from 'react';
 import { Marker, Polyline, Circle as LeafCircle, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
@@ -113,7 +114,7 @@ export function CadInteractivo({
       lineasInfo.push(`r = ${formatearLongitud(d)}`);
       lineasInfo.push(t('área {area}', { area: formatearArea(Math.PI * d * d) }));
     } else {
-      lineasInfo.push(`${formatearLongitud(d)} · ${az.toFixed(0)}°`);
+      lineasInfo.push(`${formatearLongitud(d)} · ${formatearDecimales(az, 0)}°`);
       const va = verticesActivos;
       const conArea = tipoActivo === 'poligono' || tipoActivo === 'zona' || tipoActivo === 'sector' || tipoActivo === 'medir';
       if (conArea && va && va.length >= 2) {
@@ -124,7 +125,7 @@ export function CadInteractivo({
       }
       // Ángulo en el vértice actual (acotación angular en vivo)
       if (va && va.length >= 2) {
-        lineasInfo.push(`∠ ${anguloEnVertice(va[va.length - 2]!, base, cursor).toFixed(0)}°`);
+        lineasInfo.push(`∠ ${formatearDecimales(anguloEnVertice(va[va.length - 2]!, base, cursor), 0)}°`);
       }
     }
   }

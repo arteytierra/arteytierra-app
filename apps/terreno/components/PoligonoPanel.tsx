@@ -1,6 +1,6 @@
 'use client';
 
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { Lock } from 'lucide-react';
 import type { MetricasPoligono } from '@/lib/geometria';
 import { formatearDistancia, formatearMetros, formatearHa } from '@/lib/geometria';
@@ -84,7 +84,7 @@ export function PoligonoPanel({ metricas, rumbosBloqueados = false, onDesbloquea
                   <td className="px-3 py-1.5 text-right font-mono text-ink-700">
                     {rumbosBloqueados
                       ? <span className="text-ink-700/25 select-none">···</span>
-                      : `${l.azimut.toFixed(1)}°`}
+                      : `${formatearDecimales(l.azimut, 1)}°`}
                   </td>
                   <td className="px-3 py-1.5 text-right font-mono text-ink-700/80 whitespace-nowrap">
                     {rumbosBloqueados
