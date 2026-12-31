@@ -1,8 +1,8 @@
 # Cómo se protege acequia
 
 Informe y paso a paso. Titular: Jonatan Gabriel Palma, persona humana, 100 %.
-Fecha: 24 de octubre de 2026; revisado el 21 de noviembre de 2026.
-Versión de la obra preparada para depositar: la etiqueta `v1.1` de git.
+Fecha: 24 de octubre de 2026; revisado el 31 de diciembre de 2026.
+Versión de la obra depositada: la etiqueta `v1.2` de git.
 
 ---
 
@@ -59,9 +59,12 @@ hacer algo.
 
 ## 3. Trámite A — Depósito en custodia en la DNDA
 
-**Estado al 22/11/2026: expediente iniciado y pago hecho.**
-`EX-2026-112886704- -APN-DNDA#MJ`. Falta que el sobre con el pendrive llegue a
-la DNDA, y hay 60 días hábiles para eso.
+**Estado al 31/12/2026: expediente iniciado y pago hecho; falta entregar el
+ejemplar.** `EX-2026-112886704- -APN-DNDA#MJ`. El soporte está armado en la
+versión `v1.2` y lo presenta Bianca en Moreno 1230; el plazo vence a fines de
+febrero de 2027. El paso a paso de ella está en
+`C:\Arte y Tierra\Acequia\registro de marca\deposito de obra inedita de software\INSTRUCCIONES-PARA-BIANCA.txt`
+y la versión técnica en `ENTREGA-DNDA-en-persona.md`.
 
 Protege el **código fuente** con fecha cierta del Estado. Dura 3 años,
 renovable por 3 más dentro de los 30 días **posteriores** al vencimiento. Si
@@ -84,23 +87,41 @@ esto). Depositás una sola:
 
 | Carpeta | Cuál es | Commit | Archivos | Fecha de la versión |
 |---|---|---|---|---|
-| `v1.1/` | **la que recomiendo** | `4a28534`, etiqueta `v1.1` | 1.690 | 21/11/2026 |
+| `v1.2/` | **la que se deposita** | `a39a044`, etiqueta `v1.2` | 2.001 | 31/12/2026 |
+| `v1.1/` | la de noviembre, con la que se inició el expediente | `4a28534`, etiqueta `v1.1` | 1.690 | 21/11/2026 |
 | raíz | la de octubre | `7d975f8`, etiqueta `v1.0` | 1.570 | 24/10/2026 |
 
-Entre una y otra hay **87 commits**: entre ellos toda la obra legal de esta
-semana —la página de arrepentimiento, la identificación del proveedor, los
-registros de marca en los Términos— y el cálculo del cauce y el desagüe. El
-depósito dura tres años y protege *la versión que depositás*, así que conviene
-que sea la más completa. La de octubre queda ahí por si preferís la fecha de
-versión más vieja; no la borres hasta que el trámite esté cerrado.
+El depósito dura tres años y protege *la versión que depositás*, así que va la
+más completa: la `v1.2`. Las otras dos quedan ahí por trazabilidad; no las
+borres hasta que el trámite esté cerrado.
+
+**La versión depositada no coincide con lo que dice el documento de
+referencia, y está bien que así sea.** El expediente se inició el 22/11/2026
+con la obra en `v1.1`, y de ahí viene la cadena `ACEQUIA-V1.1-4A28534` que
+quedó estampada en la carátula variable. Entre ese commit y el que se deposita
+hay un mes y diez días de trabajo: el portón, los asientos de Estudio, el
+pronóstico con avisos, el espejo de agua por satélite, el portugués completo,
+las esquinas del muro en diagonal. Son **311 archivos y unas 74.400 líneas
+más**. Depositar la `v1.1` para que el número «cierre» sería dejar todo eso
+afuera de la custodia por un prurito de nomenclatura.
+
+El documento de referencia **no se toca**: es el identificador con el que la
+Dirección vincula el expediente y su renovación a los tres años, no un número
+de versión, y cambiarlo exigiría una subsanación por TAD. Lo que sí hice fue
+que el soporte lo diga expresamente: la declaración, el manifiesto y el
+`LEEME-SOPORTE` consignan las dos cosas por separado —el identificador
+registral `ACEQUIA-V1.1-4A28534` y el commit realmente depositado
+`a39a044`— con un párrafo que explica por qué difieren. Así el sobre no se
+contradice con la carátula pegada por fuera.
+
 
 Cada carpeta tiene los mismos cuatro archivos, y son los cuatro que van al
 pendrive, nada más:
 
 | Archivo | Qué es |
 |---|---|
-| `acequia-fuente-v1.1.tar.gz` | 33 MB. El código fuente completo de la obra. |
-| `MANIFIESTO-v1.1.txt` | SHA-256 de cada uno de los 1.690 archivos, más el del tarball y las exclusiones declaradas. |
+| `acequia-fuente-v1.2.tar.gz` | 35 MB. El código fuente completo de la obra. |
+| `MANIFIESTO-v1.2.txt` | SHA-256 de cada uno de los 2.001 archivos, más el del tarball y las exclusiones declaradas. |
 | `DECLARACION-DE-AUTORIA.txt` | Declaración de autoría y titularidad. **Completa: no le falta ningún dato.** |
 | `LEEME-SOPORTE.txt` | Qué hay en el pendrive, para quien lo abra. |
 
@@ -111,10 +132,10 @@ dentro de tres o de diez años, que el archivo que se abre es exactamente el
 que depositaste. No lo copio acá para que no queden dos versiones del dato: el
 que vale es el del soporte.
 
-En la v1.1 el comprimido es, byte por byte, el árbol del commit `4a28534`, y
+En la v1.2 el comprimido es, byte por byte, el árbol del commit `a39a044`, y
 cada hash del inventario corresponde al archivo **tal como está adentro del
-`.tar.gz`**. Lo verifiqué extrayendo el comprimido y recalculando los 1.690
-hashes: los 1.690 dan. Eso quiere decir que cualquiera puede repetir la
+`.tar.gz`**. El inventario se construyó extrayendo el comprimido y hasheando
+los 2.001 archivos uno por uno. Eso quiere decir que cualquiera puede repetir la
 verificación sin acceso al repositorio.
 
 **Qué dejé afuera del depósito, y por qué.** Dos cosas, ambas declaradas en el
@@ -141,8 +162,10 @@ estarías declarando como propio un mapa que no lo es.
 ### Paso a paso
 
 **1. Elegí la versión**
-`v1.1`, salvo que quieras la otra. Los cuatro archivos que vas a copiar son
-los de `_legal/deposito/v1.1/`. No hay nada que completar en ninguno: la
+`v1.2`, que es el estado de la obra al día de la entrega del soporte. Los
+cuatro archivos que vas a copiar son los de `_legal/deposito/v1.2/`, con copia
+lista en `C:\Arte y Tierra\Acequia\registro de marca\deposito de obra inedita de software\pendrive\`.
+No hay nada que completar en ninguno: la
 declaración ya tiene tu CUIT, estado civil, domicilio y teléfono cargados
 desde el 29 de octubre.
 
@@ -164,7 +187,7 @@ arancel; si pasan meses hasta que lo hagas, volvé a mirarlo antes de
 transferir.
 
 **3. Grabá el pendrive**
-Copiá los cuatro archivos de `_legal/deposito/v1.1/` a un pendrive. Nada más:
+Copiá los cuatro archivos de `_legal/deposito/v1.2/` a un pendrive. Nada más:
 sólo esos cuatro. La ficha acepta «cualquier soporte» y da como ejemplos CD,
 DVD o pendrive, así que el pendrive sirve.
 
@@ -263,7 +286,7 @@ Por fuera va, textual de la ficha, «título y nombre completo de el/los
 autores, el/los coordinadores y/o los titulares». O sea dos cosas:
 
 ```
-acequia  (v1.1)
+acequia  (v1.2)
 Jonatan Gabriel Palma
 EX-2026-112886704- -APN-DNDA#MJ
 ```
@@ -282,11 +305,13 @@ realmente contiene.
 Y por fuera, además, las **dos carátulas** del paso 4.
 
 **6. Presentalo**
-- **En persona, en CABA:** Moreno 1230, mesa de entradas, lunes a viernes de
-  9:30 a 14:30. Puede ir cualquier persona, no hace falta que vayas vos.
-- **Por correo, que es lo tuyo:** el sobre de papel madera cerrado **más las
-  dos carátulas** se meten dentro de **otro sobre**, y ese segundo sobre se
-  despacha a:
+- **En persona, en CABA — es la vía elegida:** Moreno 1230, mesa de entradas,
+  lunes a viernes de 9:30 a 14:30. Puede ir cualquier persona, no hace falta
+  que vayas vos; lo lleva Bianca. Se pide constancia de recepción con sello y
+  fecha, y se le saca una foto antes de salir del edificio.
+- **Por correo, la alternativa descartada:** el sobre de papel madera cerrado
+  **más las dos carátulas** se meten dentro de **otro sobre**, y ese segundo
+  sobre se despacha a:
 
   ```
   Direccion Nacional del Derecho de Autor
@@ -326,10 +351,10 @@ lo depositado se destruye.
 ### Para llevar en la mano
 
 - [ ] Comprobante de la transferencia de $1.400 (PDF o foto)
-- [ ] Pendrive con los **cuatro** archivos de `_legal/deposito/v1.1/`
+- [ ] Pendrive con los **cuatro** archivos de `_legal/deposito/v1.2/`
 - [ ] La declaración impresa, con lugar, fecha y firma de puño y letra
 - [ ] Las dos carátulas impresas: los archivos `1-CARATULA-EXPEDIENTE` y `2-CARATULA-VARIABLE`
-- [ ] Sobre de papel madera A4, cerrado, firmado cruzando el cierre, con «acequia (v1.1)», «Jonatan Gabriel Palma» y el número de expediente escritos por fuera
+- [ ] Sobre de papel madera A4, cerrado, firmado cruzando el cierre, con «acequia (v1.2)», «Jonatan Gabriel Palma» y el número de expediente escritos por fuera
 - [ ] Las dos carátulas **por fuera** del sobre, no adentro
 - [ ] Despachado con seguimiento **antes de fines de febrero de 2027** (60 días hábiles desde el 22/11/2026)
 
@@ -339,7 +364,7 @@ Prueba **esa versión** en **esa fecha**. Es una foto de un código que cambia
 todas las semanas. Lo que te da es una fecha sellada por el Estado, que es
 difícil de discutir. La prueba continua y gratis ya la tenés y es fuerte: 759
 commits desde el 17 de mayo de 2026 en un repositorio privado de GitHub, las
-etiquetas `v1.0` y `v1.1` publicadas en el remoto, y el log de deployments de
+etiquetas `v1.0`, `v1.1` y `v1.2` publicadas en el remoto, y el log de deployments de
 Vercel. El depósito no reemplaza eso: lo corona.
 
 ---

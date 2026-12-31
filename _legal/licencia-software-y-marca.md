@@ -309,7 +309,7 @@ interfaz, sus bases de conocimiento propias y su documentación técnica.
 Depósito en custodia ante la Dirección Nacional del Derecho de Autor: expediente
 N.º EX-2026-112886704- -APN-DNDA#MJ, iniciado el 22 de noviembre de 2026,
 con documento de referencia registral ACEQUIA-V1.1-4A28534. Versión
-depositada: v1.1 (commit 4a28534, 21 de noviembre de 2026).
+depositada: v1.2 (commit a39a044, 31 de diciembre de 2026).
 
 ### Anexo II — Identificación de la MARCA
 
