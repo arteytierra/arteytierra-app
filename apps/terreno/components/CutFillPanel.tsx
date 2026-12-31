@@ -5,7 +5,10 @@ import { Fragment, useState, useCallback, useEffect, useMemo, useRef } from 'rea
 import { Loader2, Waves, Info, PenLine, CalendarClock, Droplets, Check, Archive } from 'lucide-react';
 import { obtenerGrillaDensa, grillaDesdeShader, type GrillaElevacion } from '@/lib/grillaElevacion';
 import { calcularEmbalse, rangoElevacionPoligono, dimensionarMuro, perfilDeEje, balanceTierra, type ResultadoEmbalse } from '@/lib/cutfill';
-import { simularRepresaAnual, MESES_NOMBRE, type RepresaResumen, type RepresaInputs } from '@/lib/represa';
+import {
+  avisoOtroRelieve, nivelDeArranque, nivelEnElEspejo, relieveDeRepresa, simularRepresaAnual, MESES_NOMBRE, PASO_NIVEL_M,
+  type RelieveDeRepresa, type RepresaResumen, type RepresaInputs,
+} from '@/lib/represa';
 import { yaArchivada, resumenRepresa, porEficiencia, type RepresaGuardada, type FichaRepresa } from '@/lib/represasGuardadas';
 import { anchoCorona, taludesSugeridos, claseSueloSugerida, evaluar, type Recomendacion } from '@/lib/criterios';
 import { demandaMensual_m3, demandaMensualPorTemperatura_m3, aguaRodeo, cabezasTotal, procedencia, type Rodeo } from '@/lib/rodeo';
@@ -71,6 +74,8 @@ export type SeccionRepresa = 'embalse' | 'simulacion' | 'observaciones';
 interface Props {
   mojones:     Mojon[];
   datosShader: DatosShader | null;
+  /** El relieve que cargó el usuario. Si está, la represa se calcula con ése. */
+  relievePropio?: { nombre: string; grilla: GrillaElevacion } | null;
   poligonos:   PoligonoCutFill[];
   onDibujarEspejo: () => void;
   /** Pestaña activa. Las otras se ocultan con CSS, no se desmontan: el embalse
@@ -134,7 +139,7 @@ interface Props {
   composicionPredio?: Array<{ nombre: string; pct: number }>;
 }
 
-export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo, seccion = 'embalse', datosClima = null, cuencaHa = null, grupoHidro = null, expansivo = null, muestreoRelieve = null, texturaSuelo = null, inicial = null, onInputs, guardadas = [], onGuardar, onAbrir, onEliminar, rodeo, onRodeo, onResumenRepresa, onCuencaCalculada, onMuroLinea, onPuntoDerrame, onSalidaVertedero, coefAnualPredio = null, composicionPredio = [] }: Props) {
+export function CutFillPanel({ mojones, datosShader, relievePropio = null, poligonos, onDibujarEspejo, seccion = 'embalse', datosClima = null, cuencaHa = null, grupoHidro = null, expansivo = null, muestreoRelieve = null, texturaSuelo = null, inicial = null, onInputs, guardadas = [], onGuardar, onAbrir, onEliminar, rodeo, onRodeo, onResumenRepresa, onCuencaCalculada, onMuroLinea, onPuntoDerrame, onSalidaVertedero, coefAnualPredio = null, composicionPredio = [] }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -144,10 +149,13 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
   const [selId,    setSelId]    = useState<string>(inicial?.poligonoId ?? '');
   const [cargando, setCargando] = useState(false);
   const [error,    setError]    = useState<string | null>(null);
-  const [grilla,   setGrilla]   = useState<GrillaElevacion | null>(null);
-  const [rango,    setRango]    = useState<{ min: number; max: number; celdas: number } | null>(null);
+  const [grillaServidor, setGrillaServidor] = useState<GrillaElevacion | null>(null);
+  const grilla = relievePropio?.grilla ?? grillaServidor;
   const [nivel,    setNivel]    = useState<number | null>(inicial?.nivel ?? null);
-  const [res,      setRes]      = useState<ResultadoEmbalse | null>(null);
+  /** El relieve en que se eligió ese nivel: en otro, la misma cota es otra altura. */
+  const [relieveDelNivel, setRelieveDelNivel] = useState<RelieveDeRepresa | null>(inicial?.relieve ?? null);
+  /** Si para este polígono ya se pidió el cálculo, con el botón o al reponer lo guardado. */
+  const [calculado, setCalculado] = useState(false);
   // Parámetros de diseño del muro (trapecio).
   const [tipoMuro, setTipoMuro] = useState<TipoMuro>(inicial?.tipoMuro ?? 'aguada');
   const [muroP,    setMuroP]    = useState<ParamsMuroUI>(inicial
@@ -176,22 +184,39 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
   /** true mientras la corona y los taludes sigan siendo los que sugiere el criterio. */
   const [muroAuto, setMuroAuto] = useState(!inicial);
   // Cuenca de aporte desde el muro (C): lado elegido + resultado.
-  const [muroIdx,      setMuroIdx]      = useState<number | null>(inicial?.muroIdx ?? null);
+  const [ladoElegido,  setLadoElegido]  = useState<number | null>(inicial?.muroIdx ?? null);
   const [cuencaMuro,   setCuencaMuro]   = useState<Cuenca | null>(null);
   const [cuencaMuroLoad, setCuencaMuroLoad] = useState(false);
   const [cuencaMuroAviso, setCuencaMuroAviso] = useState<string | null>(null);
 
-  const sel = poligonos.find(p => p.id === selId) ?? null;
+  // `poligonos` se rearma entero con cada cosa que se dibuja. `sel` cambia sólo si
+  // cambió el polígono de la represa: si no, dibujar un pin volvería a recorrer
+  // todo el terreno buscando el vaso y el vertedero.
+  const dibujo = JSON.stringify(poligonos.find(p => p.id === selId) ?? null);
+  const sel = useMemo(() => JSON.parse(dibujo) as PoligonoCutFill | null, [dibujo]);
+  /** `null` también cuando ese lado ya no existe, que pasa al borrar un vértice. */
+  const muroIdx = sel && ladoElegido !== null && ladoElegido < sel.vertices.length ? ladoElegido : null;
 
   /**
-   * `inicial` cambia de identidad cada vez que el panel guarda sus campos: el
-   * efecto de persistencia llama a `onInputs` con un objeto nuevo, el
-   * contenedor lo pone en su estado y lo vuelve a bajar como prop. Por eso no
-   * puede ir en las dependencias de un efecto — guardar dispararía el efecto, y
-   * el efecto borraba lo que se acababa de calcular. Estos efectos sólo quieren
-   * el valor con el que se montó el panel, y eso es exactamente una ref.
+   * El embalse, que sale del relieve, del polígono y del nivel de agua.
+   *
+   * Se deriva y no se guarda, porque los tres pueden cambiar con el panel
+   * abierto. Guardado en un estado, al editar el polígono quedaba en pantalla el
+   * volumen de antes al lado de un muro ya recalculado con el dibujo nuevo.
    */
-  const inicialRef = useRef(inicial);
+  const relieveActual = useMemo(() => relieveDeRepresa(grilla, relievePropio?.nombre), [grilla, relievePropio?.nombre]);
+  const avisoRelieve = useMemo(
+    () => (sel ? avisoOtroRelieve({ nivel, relieve: relieveDelNivel }, relieveActual) : null),
+    [sel, nivel, relieveDelNivel, relieveActual]);
+  /** Sin lado de muro no hay resultado: el terraplén saldría inflado (ver `analizar`). */
+  const mostrar = calculado && muroIdx !== null && !avisoRelieve;
+  const rango = useMemo(
+    () => (mostrar && grilla && sel ? rangoElevacionPoligono(grilla, sel.vertices) : null),
+    [mostrar, grilla, sel]);
+  const res = useMemo<ResultadoEmbalse | null>(
+    () => (rango && grilla && sel && nivel !== null && nivelEnElEspejo(nivel, rango)
+      ? calcularEmbalse(grilla, sel.vertices, nivel) : null),
+    [rango, grilla, sel, nivel]);
 
   // El lado del muro lo ELIGE el usuario, antes de calcular (paso 3).
   //
@@ -208,15 +233,21 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
   // Ahora: el lado más bajo se sugiere (`muroSugerido`) y se marca, pero no se
   // selecciona. Lo único que se restaura solo es lo que el proyecto ya traía
   // guardado, que es una decisión que el usuario ya tomó.
-  useEffect(() => {
-    if (!sel || sel.vertices.length < 3) { setMuroIdx(null); return; }
-    const guardado = inicialRef.current;
-    if (guardado && guardado.poligonoId === sel.id && guardado.muroIdx !== null) {
-      setMuroIdx(guardado.muroIdx);
-      return;
-    }
-    setMuroIdx(null);
+  const elegirLado = useCallback((i: number | null) => {
+    setLadoElegido(i);
     setCuencaMuro(null); setCuencaMuroAviso(null);
+  }, []);
+
+  // Si se edita el polígono, la cuenca que salía de su muro ya no vale. Y si se
+  // agregó o se sacó un vértice los lados se corrieron, así que el número elegido
+  // pasó a ser otro lado y hay que volver a elegir.
+  const selAnterior = useRef(sel);
+  useEffect(() => {
+    const antes = selAnterior.current;
+    selAnterior.current = sel;
+    if (!antes || !sel || antes === sel || antes.id !== sel.id) return;
+    setCuencaMuro(null); setCuencaMuroAviso(null);
+    if (antes.vertices.length !== sel.vertices.length) setLadoElegido(null);
   }, [sel]);
 
   /**
@@ -539,105 +570,6 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
   // más eficiente el emplazamiento.
   const eficiencia = balance?.eficiencia ?? 0;
 
-  // Reset al cambiar de polígono. La primera pasada se saltea cuando venimos de
-  // un proyecto guardado: si no, el efecto borra el nivel que acabamos de
-  // restaurar y el usuario vuelve a la pestaña para encontrarla en blanco, que
-  // es justamente el problema que esta persistencia viene a resolver.
-  const primeraPasada = useRef(true);
-  /**
-   * Polígono cuyo cambio viene de abrir una represa archivada, no de que el
-   * usuario eligiera otro espejo. Sin esto, restaurar una archivada seteaba el
-   * polígono y este efecto borraba el nivel y los parámetros un instante
-   * después: el archivo no servía para nada.
-   */
-  const restaurado = useRef<string | null>(null);
-  useEffect(() => {
-    const vieneDelArchivo = restaurado.current === selId;
-    restaurado.current = null;
-    if (primeraPasada.current) { primeraPasada.current = false; if (inicialRef.current) return; }
-    if (vieneDelArchivo) return;
-    setRango(null); setNivel(null); setRes(null); setError(null); setLongMuro(null);
-  }, [selId]);
-
-  const analizar = useCallback(async () => {
-    if (!sel || sel.vertices.length < 3) { setError(t('Elegí un polígono cerrado.')); return; }
-    // Sin lado de muro no se calcula. De él salen el largo del coronamiento y el
-    // perfil del terreno bajo el eje; sin eso `dimensionarMuro` cae al prisma de
-    // altura constante, que sobredimensiona el terraplén entre 2,5 y 3 veces —y
-    // lo informa en una nota que es fácil pasar de largo.
-    if (muroIdx === null) { setError(t('Elegí de qué lado va el muro (paso 3).')); return; }
-    setCargando(true); setError(null);
-    try {
-      let g = grilla;
-      if (!g) {
-        g = (await obtenerGrillaDensa(mojones)) ?? (datosShader ? grillaDesdeShader(datosShader) : null);
-        if (!g) { setError(t('No se pudo obtener la elevación del terreno.')); return; }
-        setGrilla(g);
-      }
-      const rg = rangoElevacionPoligono(g, sel.vertices);
-      if (!rg) { setError(t('El polígono no contiene suficientes datos de elevación.')); return; }
-      setRango(rg);
-      const nivelInicial = nivel ?? (rg.min + (rg.max - rg.min) * 0.6);
-      setNivel(Math.round(nivelInicial * 10) / 10);
-      setRes(calcularEmbalse(g, sel.vertices, nivelInicial));
-    } catch {
-      setError(t('Error al calcular el embalse.'));
-    } finally {
-      setCargando(false);
-    }
-  }, [sel, grilla, mojones, datosShader, nivel, muroIdx]);
-
-  // Recalcular al mover el nivel (si ya hay grilla y polígono)
-  const onNivel = useCallback((v: number) => {
-    setNivel(v);
-    if (grilla && sel) setRes(calcularEmbalse(grilla, sel.vertices, v));
-  }, [grilla, sel]);
-
-  // Al volver a la pestaña con un proyecto que ya tenía represa, se recalcula
-  // solo: el usuario recupera su trabajo sin volver a apretar "Calcular".
-  const yaRestauro = useRef(false);
-  useEffect(() => {
-    if (yaRestauro.current || !inicial?.poligonoId || !sel || res || cargando) return;
-    // Un proyecto guardado antes del 01/10/2026 puede no traer lado de muro.
-    // Sin esta guarda el panel se abriría solo con el error del paso 3 puesto,
-    // que es decirle "te falta algo" a alguien que no hizo nada. Se espera a que
-    // elija: `analizar` está en las dependencias y depende de `muroIdx`, así que
-    // el cálculo arranca solo en cuanto lo haga.
-    if (muroIdx === null) return;
-    yaRestauro.current = true;
-    void analizar();
-  }, [inicial, sel, res, cargando, analizar, muroIdx]);
-
-  // ── Persistencia de los campos ─────────────────────────────────────────────
-  // Sube al contenedor todo lo que el usuario eligió, para que viaje con el
-  // proyecto. Sólo cuando hay un polígono elegido: un panel vacío no tiene nada
-  // que guardar y pisaría lo que ya había.
-  const [coberturaCuenca, setCoberturaCuenca] = useState(inicial?.cobertura ?? COBERTURA_PREDIO);
-  const [coefCuenca,      setCoefCuenca]      = useState(
-    inicial?.coef ?? String(coefAnualPredio ?? coefEscorrentiaAnual(grupoHidro ?? 'B', 'pastura_regular')));
-  const [haCuenca,        setHaCuenca]        = useState(inicial?.ha ?? (cuencaHa ? String(cuencaHa) : '10'));
-  const [seep,            setSeep]            = useState(inicial?.seep ?? '3');
-  // En qué unidad se muestra el volumen de agua. Selector y no equivalencia
-  // entre paréntesis: dos números juntos se confunden, y con el punto de miles
-  // del castellano la lectura se vuelve ambigua.
-  const [unidadVol,       setUnidadVol]       = useState<UnidadVolumen>((inicial?.unidadVol as UnidadVolumen) ?? 'm3');
-
-  /** Todo lo que el usuario eligió. Lo usan la persistencia y el archivo. */
-  const inputsActuales = useMemo<RepresaInputs>(() => ({
-    poligonoId: selId, nivel, muroIdx, tipoMuro,
-    anchoCorona: muroP.anchoCorona, taludInterno: muroP.taludInterno,
-    taludExterno: muroP.taludExterno, revancha: muroP.revancha,
-    longMuro, cobertura: coberturaCuenca, coef: coefCuenca, ha: haCuenca, seep, unidadVol,
-    cargaVertedero, compactadoEnCapas,
-  }), [selId, nivel, muroIdx, tipoMuro, muroP, longMuro, coberturaCuenca, coefCuenca, haCuenca, seep, unidadVol, cargaVertedero, compactadoEnCapas]);
-
-  useEffect(() => {
-    if (!selId || !onInputs) return;
-    onInputs(inputsActuales);
-  }, [selId, inputsActuales, onInputs]);
-
-  // ── Archivo de represas ────────────────────────────────────────────────────
-
   /**
    * El resumen de la simulación anual, que lo calcula la sección de abajo.
    * Se queda con una copia acá además de subirlo al contenedor porque la ficha
@@ -649,6 +581,122 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
     setResumenSim(r);
     onResumenRepresa?.(r);
   }, [onResumenRepresa]);
+
+  /** Traer el relieve tarda. Si mientras tanto se pasó a otra represa, lo que llega no es de ésta. */
+  const pedido = useRef(0);
+
+  /**
+   * Pasar a otra represa. La anterior sale también del informe: lo que se guarda
+   * de acá en más son los parámetros de ésta, y no pueden quedar con el balance
+   * de la otra.
+   */
+  const empezarOtra = useCallback((poligonoId: string) => {
+    pedido.current++;
+    setSelId(poligonoId);
+    setCalculado(false); setCargando(false); setError(null);
+    recibirResumen(null);
+  }, [recibirResumen]);
+
+  const elegirPoligono = (id: string) => {
+    empezarOtra(id);
+    elegirLado(null);
+    setNivel(null); setRelieveDelNivel(null); setLongMuro(null);
+  };
+
+  const analizar = useCallback(async (automatico = false) => {
+    if (!sel || sel.vertices.length < 3) { setError(t('Elegí un polígono cerrado.')); return; }
+    // Sin lado de muro no se calcula. De él salen el largo del coronamiento y el
+    // perfil del terreno bajo el eje; sin eso `dimensionarMuro` cae al prisma de
+    // altura constante, que sobredimensiona el terraplén entre 2,5 y 3 veces —y
+    // lo informa en una nota que es fácil pasar de largo.
+    if (muroIdx === null) { setError(t('Elegí de qué lado va el muro (paso 3).')); return; }
+    const este = ++pedido.current;
+    setCargando(true); setError(null);
+    try {
+      let g = grilla;
+      if (!g) {
+        g = (await obtenerGrillaDensa(mojones)) ?? (datosShader ? grillaDesdeShader(datosShader) : null);
+        if (pedido.current !== este) return;
+        if (!g) { setError(t('No se pudo obtener la elevación del terreno.')); return; }
+        setGrillaServidor(g);
+      }
+      const guardado = { nivel, relieve: relieveDelNivel };
+      const usado = relieveDeRepresa(g, relievePropio?.nombre);
+      // Reponer lo guardado no puede cambiar el nivel de agua: si es de otro
+      // relieve, volver a empezar lo decide la persona. El aviso sale solo.
+      if (automatico && avisoOtroRelieve(guardado, usado)) return;
+      const rg = rangoElevacionPoligono(g, sel.vertices);
+      if (rg) {
+        setNivel(nivelDeArranque(guardado, usado, rg));
+        setRelieveDelNivel(usado);
+      }
+      setCalculado(true);
+    } catch {
+      if (pedido.current === este) setError(t('Error al calcular el embalse.'));
+    } finally {
+      if (pedido.current === este) setCargando(false);
+    }
+  }, [sel, grilla, relievePropio?.nombre, mojones, datosShader, nivel, relieveDelNivel, muroIdx]);
+
+  /** Se pidió el cálculo y no hay qué mostrar: por qué. */
+  const sinResultado = !mostrar || !sel || res ? null
+    : !rango ? t('El polígono no contiene suficientes datos de elevación.')
+    : rango.max - rango.min < PASO_NIVEL_M ? t('Ahí el terreno es plano y no hay vaso que llenar. Dibujá el espejo donde haya más desnivel.')
+    : t('El nivel de agua quedó fuera del espejo. Calculá de nuevo.');
+
+  // Al volver a la pestaña con un proyecto que ya tenía represa, se recalcula
+  // solo: el usuario recupera su trabajo sin volver a apretar "Calcular".
+  const yaRestauro = useRef(false);
+  useEffect(() => {
+    if (yaRestauro.current || !inicial?.poligonoId || calculado || cargando || avisoRelieve) return;
+    // Un proyecto guardado antes del 01/10/2026 puede no traer lado de muro.
+    // Sin esta guarda el panel se abriría solo con el error del paso 3 puesto,
+    // que es decirle "te falta algo" a alguien que no hizo nada. Se espera a que
+    // elija: `analizar` está en las dependencias y depende de `muroIdx`, así que
+    // el cálculo arranca solo en cuanto lo haga.
+    if (muroIdx === null) return;
+    yaRestauro.current = true;
+    void analizar(true);
+  }, [inicial, calculado, cargando, avisoRelieve, analizar, muroIdx]);
+
+  // ── Persistencia de los campos ─────────────────────────────────────────────
+  // Sube al contenedor todo lo que el usuario eligió, para que viaje con el
+  // proyecto. Sólo cuando hay un polígono elegido: un panel vacío no tiene nada
+  // que guardar y pisaría lo que ya había.
+  const [coberturaCuenca, setCoberturaCuenca] = useState(inicial?.cobertura ?? COBERTURA_PREDIO);
+  const [coefCuenca,      setCoefCuenca]      = useState(
+    inicial?.coef ?? String(coefAnualPredio ?? coefEscorrentiaAnual(grupoHidro ?? 'B', 'pastura_regular')));
+  const [haCuenca,        setHaCuenca]        = useState(inicial?.ha ?? (cuencaHa ? String(cuencaHa) : '10'));
+  const [seep,            setSeep]            = useState(inicial?.seep ?? '3');
+
+  // La cuenca que se calcula —desde el muro o en su pestaña— se copia sola en el
+  // campo de hectáreas, una vez. Mientras siga siendo la misma manda lo escrito a
+  // mano: hasta el 31/12/2026 volver a la pestaña lo pisaba sin avisar.
+  const [cuencaVista, setCuencaVista] = useState(inicial?.cuencaVista ?? null);
+  useEffect(() => {
+    if (!cuencaHa || cuencaHa === cuencaVista) return;
+    setHaCuenca(String(cuencaHa)); setCuencaVista(cuencaHa);
+  }, [cuencaHa, cuencaVista]);
+  // En qué unidad se muestra el volumen de agua. Selector y no equivalencia
+  // entre paréntesis: dos números juntos se confunden, y con el punto de miles
+  // del castellano la lectura se vuelve ambigua.
+  const [unidadVol,       setUnidadVol]       = useState<UnidadVolumen>((inicial?.unidadVol as UnidadVolumen) ?? 'm3');
+
+  /** Todo lo que el usuario eligió. Lo usan la persistencia y el archivo. */
+  const inputsActuales = useMemo<RepresaInputs>(() => ({
+    poligonoId: selId, nivel, relieve: relieveDelNivel, muroIdx: ladoElegido, tipoMuro,
+    anchoCorona: muroP.anchoCorona, taludInterno: muroP.taludInterno,
+    taludExterno: muroP.taludExterno, revancha: muroP.revancha,
+    longMuro, cobertura: coberturaCuenca, coef: coefCuenca, ha: haCuenca, seep, unidadVol,
+    cargaVertedero, compactadoEnCapas, cuencaVista,
+  }), [selId, nivel, relieveDelNivel, ladoElegido, tipoMuro, muroP, longMuro, coberturaCuenca, coefCuenca, haCuenca, seep, unidadVol, cargaVertedero, compactadoEnCapas, cuencaVista]);
+
+  useEffect(() => {
+    if (!selId || !onInputs) return;
+    onInputs(inputsActuales);
+  }, [selId, inputsActuales, onInputs]);
+
+  // ── Archivo de represas ────────────────────────────────────────────────────
 
   /**
    * Los resultados que se archivan. `null` mientras no haya un cálculo completo:
@@ -684,10 +732,9 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
    */
   const abrirGuardada = useCallback((g: RepresaGuardada) => {
     const i = g.inputs;
-    restaurado.current = i.poligonoId;
-    setSelId(i.poligonoId);
-    setNivel(i.nivel);
-    setMuroIdx(i.muroIdx);
+    empezarOtra(i.poligonoId);
+    elegirLado(i.muroIdx);
+    setNivel(i.nivel); setRelieveDelNivel(i.relieve ?? null);
     setTipoMuro(i.tipoMuro);
     setMuroP({ anchoCorona: i.anchoCorona, taludInterno: i.taludInterno, taludExterno: i.taludExterno, revancha: i.revancha });
     // Lo archivado son valores fijos: dejar el automático prendido los pisaría
@@ -696,7 +743,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
     setLongMuro(i.longMuro);
     setCoberturaCuenca(i.cobertura);
     setCoefCuenca(i.coef);
-    setHaCuenca(i.ha);
+    setHaCuenca(i.ha); setCuencaVista(cuencaHa);
     setSeep(i.seep);
     if (i.unidadVol) setUnidadVol(i.unidadVol as UnidadVolumen);
     // Las represas archivadas antes del 03/10/2026 no tienen carga de
@@ -704,10 +751,9 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
     // cota de corona de esa ficha salió sin ese término.
     setCargaVertedero(i.cargaVertedero ?? 0.3);
     setCompactadoEnCapas(i.compactadoEnCapas ?? false);
-    setRes(null); setRango(null); setError(null);
     yaRestauro.current = false;
     onAbrir?.(g);
-  }, [onAbrir]);
+  }, [empezarOtra, elegirLado, cuencaHa, onAbrir]);
 
   return (
     <div className="space-y-3">
@@ -746,7 +792,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
         ) : (
           <select
             value={selId}
-            onChange={e => setSelId(e.target.value)}
+            onChange={e => elegirPoligono(e.target.value)}
             className="w-full text-xs bg-white border border-bone-200 rounded-lg px-2 py-1.5 text-ink-900 focus:outline-none focus:border-moss-500"
           >
             <option value="">{t('Elegí el polígono de la represa…')}</option>
@@ -777,7 +823,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                 return (
                   <button
                     key={l.i}
-                    onClick={() => { setMuroIdx(l.i); setCuencaMuro(null); setCuencaMuroAviso(null); }}
+                    onClick={() => elegirLado(l.i)}
                     onMouseEnter={() => onMuroLinea?.([sel.vertices[l.i]!, sel.vertices[(l.i + 1) % sel.vertices.length]!])}
                     // Al salir se repone lo elegido: el efecto que dibuja el
                     // muro depende de `muroIdx`, que el hover no cambia, así que
@@ -853,7 +899,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
 
       <Paso n={4} hecho={!!res} titulo={t('Calculá')}>
         <button
-          onClick={analizar}
+          onClick={() => void analizar()}
           disabled={cargando || !sel || muroIdx === null}
           title={!sel ? t('Primero elegí el polígono del espejo (paso 2)') : muroIdx === null ? t('Primero elegí el lado del muro (paso 3)') : undefined}
           className="w-full flex items-center justify-center gap-1.5 py-2 bg-moss-700 hover:bg-moss-900 disabled:opacity-40 disabled:cursor-not-allowed text-bone-50 rounded-xl text-xs font-medium transition-colors"
@@ -872,7 +918,10 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
         )}
       </Paso>
 
-      {error && <p className="text-[10px] text-clay-600 leading-tight">{error}</p>}
+      {(error ?? sinResultado) && <p className="text-[10px] text-clay-600 leading-tight">{error ?? sinResultado}</p>}
+      {avisoRelieve && (
+        <p className="text-[10px] text-clay-700 bg-clay-100/60 rounded-lg px-2.5 py-1.5 leading-relaxed">{oracion(avisoRelieve)}</p>
+      )}
 
       {/* Archivo de represas. Va arriba de los resultados a propósito: se
           puede volver a una calculada sin tener ninguna activa, que es lo que
@@ -902,6 +951,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
                     {[
                       g.poligonoNombre,
                       t('nivel {metros} m', { metros: formatearHasta(g.ficha.nivel_m, 1) }),
+                      g.inputs.relieve?.archivo && t('relieve «{archivo}»', { archivo: g.inputs.relieve.archivo }),
                       g.ficha.confiabilidad_pct !== undefined && t('aguanta el {pct} % de los meses', { pct: g.ficha.confiabilidad_pct }),
                       !g.ficha.perfilUsado && t('muro sin perfil del eje'),
                     ].filter(Boolean).join(' · ')}
@@ -947,9 +997,12 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
             </div>
             <input
               type="range"
-              min={rango.min} max={rango.max} step={0.1}
+              // Un paso arriba del fondo: en el fondo mismo no hay agua que mostrar.
+              // Redondeado, porque 601,7 + 0,1 da 601,8000000000001 y con ese
+              // arranque el deslizador no llega nunca al borde.
+              min={Math.round((rango.min + PASO_NIVEL_M) * 10) / 10} max={rango.max} step={PASO_NIVEL_M}
               value={nivel}
-              onChange={e => onNivel(parseFloat(e.target.value))}
+              onChange={e => setNivel(parseFloat(e.target.value))}
               className="w-full accent-moss-700"
             />
             <div className="flex justify-between text-[8px] font-mono text-ink-700/40">
@@ -1355,13 +1408,15 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
       {/* Simulación y observaciones.
           Va FUERA del bloque de arriba y se monta siempre que haya embalse
           calculado, aunque la pestaña visible sea otra: es esta sección la que
-          emite el resumen de la represa hacia el informe y el escenario, y si se
-          desmontara al cambiar de pestaña el informe se quedaría sin represa. */}
+          emite el resumen de la represa hacia el informe y el escenario. Al
+          desmontarse no lo borra, porque salir de la pestaña desmonta el panel
+          entero: hasta el 31/12/2026 lo borraba y la represa desaparecía del
+          informe con sólo pasar a otra. Se borra al empezar otra represa. */}
       {rango && nivel !== null && res ? (
         <RepresaSimSection
           seccion={seccion}
           res={res} datosClima={datosClima} cuencaHa={cuencaMuro?.area_ha ?? cuencaHa}
-          grupoHidro={grupoHidro} expansivo={expansivo} texturaSuelo={texturaSuelo} fuenteDem={datosShader?.fuente ?? null}
+          grupoHidro={grupoHidro} expansivo={expansivo} texturaSuelo={texturaSuelo} fuenteDem={grilla?.fuente ?? null} pasoFuenteDemM={grilla?.paso_fuente_m ?? null}
           relieve={muestreoRelieve} onResumen={recibirResumen}
           rodeo={rodeo} onRodeo={onRodeo}
           cobertura={coberturaCuenca} onCobertura={setCoberturaCuenca}
@@ -1386,7 +1441,7 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
 
 function RepresaSimSection({
   seccion,
-  res, datosClima, cuencaHa, grupoHidro = null, expansivo = null, texturaSuelo = null, fuenteDem = null, relieve = null, onResumen,
+  res, datosClima, cuencaHa, grupoHidro = null, expansivo = null, texturaSuelo = null, fuenteDem = null, pasoFuenteDemM = null, relieve = null, onResumen,
   rodeo, onRodeo, cobertura, onCobertura, coef, onCoef, ha, onHa, seep, onSeep,
   coefAnualPredio, composicionPredio, coefGuardado,
 }: {
@@ -1395,6 +1450,7 @@ function RepresaSimSection({
   expansivo?: SueloExpansivo | null;
   texturaSuelo?: { arcilla_pct: number; arena_pct: number } | null;
   fuenteDem?: DatosShader['fuente'] | null;
+  pasoFuenteDemM?: number | null;
   relieve?: RelieveMedido | null;
   onResumen?: (r: RepresaResumen | null) => void;
   rodeo: Rodeo; onRodeo: (r: Rodeo) => void;
@@ -1415,9 +1471,6 @@ function RepresaSimSection({
    * caudal. Entre quedarse corto y sobrar en un caño, sobra el caño.
    */
   const [llegada, setLlegada] = useState<LlegadaAlAgua>('rodeo');
-
-  // Autocompleta el área de cuenca (desde el muro o B2).
-  useEffect(() => { if (cuencaHa) onHa(String(cuencaHa)); }, [cuencaHa, onHa]);
 
   /**
    * El coeficiente sigue a la cobertura elegida — salvo la primera vuelta si el
@@ -1494,7 +1547,7 @@ function RepresaSimSection({
     });
   }, [res, datosClima, ha, coef, demandaMeses, demandaConstante, seep, factorEspejo]);
 
-  // Emite el resumen hacia arriba (para informe/snapshot); limpia al desmontar.
+  // Emite el resumen hacia arriba, para el informe y para lo que se guarda.
   const resumen: RepresaResumen | null = useMemo(() => sim ? {
     capacidad_m3:      res.volumen_m3,
     cuenca_ha:         parseFloat(ha) || 0,
@@ -1507,7 +1560,6 @@ function RepresaSimSection({
     aporte_anual_m3:   sim.aporte_anual_m3,
   } : null, [sim, res.volumen_m3, ha, demanda, mesPico]);
   useEffect(() => { onResumen?.(resumen); }, [resumen, onResumen]);
-  useEffect(() => () => { onResumen?.(null); }, [onResumen]);
 
   // El área de aporte cuenta como calculada mientras siga siendo la que trajo
   // el relieve (B2 o el muro); si la tocaste a mano, el llenado es tu supuesto.
@@ -1519,9 +1571,9 @@ function RepresaSimSection({
     infiltracion_mm_dia: parseFloat(seep) || 0,
     grupo:               grupoHidro,
     expansivo,
-    fuenteDem,
+    fuenteDem, pasoFuenteDemM,
     relieve,
-  }), [datosClima, res.area_inundada_m2, ha, cuencaHa, seep, grupoHidro, expansivo, fuenteDem, relieve]);
+  }), [datosClima, res.area_inundada_m2, ha, cuencaHa, seep, grupoHidro, expansivo, fuenteDem, pasoFuenteDemM, relieve]);
 
   return (
     <div className={seccion === 'embalse' ? 'hidden' : 'space-y-2'}>

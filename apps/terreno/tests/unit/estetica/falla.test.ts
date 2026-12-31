@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { avisoDeFalla, FALLAS_DE_RED, Falla } from '../../../lib/falla';
+import { avisoDeArchivo, avisoDeFalla, FALLAS_DE_RED, Falla } from '../../../lib/falla';
 import { textos, traducirAviso } from '../../../lib/textos/servidor';
 
 /**
@@ -54,6 +54,21 @@ describe('un error que ya sabe decirse', () => {
     expect(e.message).toBe('El servicio de suelo no respondió (503). Probá de nuevo en un minuto.');
     expect(e.name).toBe('Falla');
     expect(e).toBeInstanceOf(Error);
+  });
+});
+
+describe('un archivo que no se pudo leer', () => {
+  it('lo que dice la biblioteca que lo abre no llega a la pantalla', () => {
+    // Está en inglés y habla de bytes: «Invalid byte order value», «Offset is
+    // outside the bounds of the DataView».
+    const e = new RangeError('Offset is outside the bounds of the DataView');
+    expect(avisoDeArchivo(e, 'No se pudo leer el modelo de elevación.'))
+      .toEqual({ clave: 'No se pudo leer el modelo de elevación.' });
+  });
+
+  it('y lo que decimos nosotros, sí', () => {
+    const aviso = { clave: 'El GeoTIFF no tiene cotas válidas.' };
+    expect(avisoDeArchivo(new Falla(aviso), 'No se pudo leer el modelo de elevación.')).toBe(aviso);
   });
 });
 

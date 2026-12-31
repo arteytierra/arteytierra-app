@@ -96,17 +96,14 @@ solas a los treinta días.
 - **Captación** redondea mes por mes antes de sumar: 116,8 contra 116,7 m³ al año.
 - **Riesgo sísmico**: no aparece en el informe. Bioconstrucción lo nombra como límite
   y avisa que la app no conoce la amenaza del lugar.
-- **El relieve global mide la superficie y no el suelo**: Copernicus GLO-30 incluye la
-  vegetación y los edificios. Desde hoy lo dicen la guía y el anexo del modelo
-  declarado. Falta un aviso en los análisis que siguen el agua cuando el predio tiene
-  monte: el borde del monte aparece como un escalón y el agua lo rodea. La app ya
-  tiene el porcentaje de árboles (WorldCover); falta un umbral con respaldo.
 
 ### Datos
 
-- **Relieve nacional fino** para Noruega, Austria y Portugal. Falta mirar licencia y
-  forma de acceso. Hoy están Estados Unidos, Canadá, España, Francia, Suiza, Países
-  Bajos y, desde el 31/12, Uruguay.
+- **Relieve nacional fino** para Noruega y Austria. Falta mirar licencia y forma de
+  acceso. Hoy están Estados Unidos, Canadá, España, Francia, Suiza, Países Bajos y,
+  desde el 31/12, Uruguay. Portugal tiene LiDAR abierto de 2 m, pero pide una cuenta
+  para bajarlo. En la Argentina el de 5 m se cotiza por superficie y los términos no
+  dejan claro el uso comercial (`fuentes-suelo-clima/sudamerica/argentina-ign-mde.md`).
 - **Cultivos que las fichas piden y `lib/especies.ts` no tiene**: mijo dedo,
   porotos urad y mung, *horsegram*, cártamo, tabaco, repollo, poroto arbustivo,
   trigo sarraceno tartárico y goji. Ver `CULTIVOS_SIN_CURAR.md`.
@@ -122,14 +119,20 @@ solas a los treinta días.
   pasar el tope. En los asientos la 0072 lo arregló bloqueando la suscripción del
   titular; acá no alcanza, porque una cuenta gratis no tiene esa fila. Es una
   migración; la próxima libre es la 0075.
-- **`MapaTerrenoApp.tsx`** tiene 4.185 líneas de un techo de 4.200: lo próximo que se
-  le agregue obliga a sacar algo a un hook. El plan está en
+- **`MapaTerrenoApp.tsx`** tiene unas 4.160 líneas de un techo de 4.200: lo próximo que
+  se le agregue obliga a sacar algo a un hook. El plan está en
   `apps/terreno/PLAN-fase1-modularizacion.md`.
 - **Dependencias con salto de versión mayor**: zod 4 y maplibre 5.
 - **Pedidos de cambio superados** en GitHub: 11, 12, 13, 22 y 26.
 - **El esquema `respaldo_20260908`** sigue en la base. Borrarlo lo decide Jonatan.
-- **El admin de arteytierra.org** guarda «14.490» como 14,49: los montos se piden
-  con un campo nativo de número. Está separado como tarea.
+- **En arteytierra.org, dos tareas separadas**: hay acciones que sólo piden tener
+  cuenta (las clases en vivo, y los destinos de los avisos automáticos, que reciben los
+  de todos), y los formularios que se vacían cuando el envío falla.
+- **Un movimiento de Finanzas no puede pasar de $21.474.836,47**: la columna guarda
+  centavos en un entero. Ampliarla es una migración.
+- **El CSV de Finanzas** separa con comas y pone punto decimal: un Excel en español lo
+  abre todo en una columna. Y la fecha que propone un movimiento nuevo es la de
+  Greenwich: después de las 21 dice mañana.
 
 ## 4. Cerrado desde noviembre
 
@@ -146,4 +149,11 @@ Para no volver a abrirlo:
 - el relieve de Uruguay cada 2,5 m, y el aviso de que una cuenca se corta donde el
   modelo se termina;
 - los dos límites que se pone el método del número de curva (CN menor que 40, o menos
-  de 12,7 mm de escurrimiento), avisados al lado del resultado.
+  de 12,7 mm de escurrimiento), avisados al lado del resultado;
+- los montos del admin de arteytierra.org: «14.490» se guarda como 14.490;
+- el aviso de que el relieve satelital mide las copas, desde el 10 % de árboles
+  (`fuentes-suelo-clima/global/relieve-y-arboles.md`). Se probó ANADEM, que les
+  descuenta la altura, y no se adoptó: en campo abierto mide peor;
+- el relieve propio, que quedaba corrido hasta 10 m en un vuelo de 1 km y hasta 106 m en
+  una hoja de 10 km, y que el keyline y la represa no usaban;
+- la represa, que desaparecía del informe y de lo guardado al cambiar de pestaña.

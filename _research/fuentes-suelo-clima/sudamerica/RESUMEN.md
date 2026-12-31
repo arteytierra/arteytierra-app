@@ -23,6 +23,7 @@ Relevamiento verificado el **2026-08-31**. El orden pondera: mejora real sobre S
 | 17 | Argentina — GeoINTA cartas de suelo | suelo | MUERTA | baja | Habría mejorado la resolución y nomenclatura local | El WFS histórico redirige y termina en 404; no hay licencia recuperable |
 | 18 | Chile — CIREN/IDE Minagri histórico | suelo | MUERTA | baja | Habría aportado cartografía edáfica nacional | El WFS citado históricamente devuelve 404 y no se recuperó licencia comercial |
 | — | Uruguay — [IDE Uruguay, MDT 2,5 m](uruguay-ideuy-mdt.md) | relieve | IMPLEMENTADA (31/12/2026) | — | Terreno cada 2,5 m en todo el país frente a los ~30 m de GLO-30 | — |
+| — | Argentina — [IGN, MDE-Ar 5 m](argentina-ign-mde.md) | relieve | VIVA, no se rutea (31/12/2026) | alta si contestan | 5 m por fotos aéreas donde hubo vuelo | No hay servicio de alturas, se cotiza por km² y el uso comercial sólo se admite en obras derivadas, sin definirlas. Falta la respuesta escrita del IGN |
 | 19 | Bolivia — IDE-EPB | suelo / cartografía | MUERTA | baja | Potencial de capas nacionales | El host no resuelve por DNS; no hay endpoint ni licencia verificables |
 
 ## Orden recomendado de implementación

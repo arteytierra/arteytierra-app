@@ -427,6 +427,7 @@ function construirCuenca(set: Set<number>, g: GrillaElevacion, fd: Int32Array, o
     elev_salida:   Math.round(elevSalida),
     elev_max:      Math.round(elevMax),
     outlet:        { lat: latMin + or * dLat, lng: lngMin + oc * dLng },
+    fuente:        g.fuente,
   };
 }
 
@@ -619,6 +620,7 @@ export function cuencaDesdePoligono(g: GrillaElevacion, poligono: Array<{ lat: n
     elev_salida:   Math.round(elevMin),
     elev_max:      Math.round(elevMax),
     outlet:        { lat: outLat, lng: outLng },
+    fuente:        g.fuente,
   };
 }
 

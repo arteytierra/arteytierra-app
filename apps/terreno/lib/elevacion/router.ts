@@ -4,9 +4,12 @@
  *
  * Las coberturas se chequean por bounding box aproximado del centro del predio.
  * No hace falta precisión de frontera: si el servicio nacional falla, el llamador
- * cae a GLO-30 igual. Argentina y Ecuador NO se listan a propósito (B4: AR sin
- * licencia comercial explícita, EC es CC-BY-SA copyleft → quedan en GLO-30 +
- * la vía de import del usuario).
+ * cae a GLO-30 igual. Argentina y Ecuador NO se listan a propósito y quedan en
+ * GLO-30 más la vía de import del usuario. El IGN argentino no publica un servicio
+ * de alturas, cotiza el de 5 m por superficie y sólo admite el uso comercial en
+ * obras derivadas, sin definirlas
+ * (`_research/fuentes-suelo-clima/sudamerica/argentina-ign-mde.md`). El de Ecuador
+ * es CC-BY-SA.
  */
 import type { BBox } from './tipos';
 

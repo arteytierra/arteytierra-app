@@ -10,11 +10,7 @@ import { describe, it, expect } from 'vitest';
 import {
   pasoEfectivoM, pasoFuenteM, PASO_RELIEVE, PASO_FINO_RELIEVE, ETIQUETA_RELIEVE,
 } from '@/lib/grillaElevacion';
-import {
-  intervaloConfiablePara,
-  intervaloConfiableRemoto,
-  INTERVALO_CONFIABLE_M,
-} from '@/lib/curvasNivel';
+import { intervaloConfiable, INTERVALO_CONFIABLE_M } from '@/lib/curvasNivel';
 import { grillaDesdeFn, type BBoxLL } from './_grilla';
 
 /** ~1,1 km de lado (Berna): con N nodos por lado el paso es ~1100/(N-1) m. */
@@ -64,8 +60,8 @@ describe('pasoEfectivoM', () => {
     expect(pasoFuenteM(conTabla)).toBe(2);
     expect(pasoFuenteM(leido)).toBe(0.5);
     expect(pasoEfectivoM(leido)).toBeLessThan(pasoEfectivoM(conTabla));
-    expect(intervaloConfiableRemoto(pasoEfectivoM(leido))).toBeLessThan(
-      intervaloConfiableRemoto(pasoEfectivoM(conTabla)),
+    expect(intervaloConfiable(pasoEfectivoM(leido))).toBeLessThan(
+      intervaloConfiable(pasoEfectivoM(conTabla)),
     );
   });
 
@@ -91,24 +87,23 @@ describe('PASO_FINO_RELIEVE', () => {
   });
 });
 
-describe('intervaloConfiableRemoto', () => {
-  it('nunca empeora el piso empírico del satelital', () => {
-    // 30 m de paso daría 15 m con la regla de la media celda: absurdo, porque
-    // SRTM tiene 30 m de paso pero exactitud vertical mucho mejor.
-    expect(intervaloConfiableRemoto(30)).toBe(INTERVALO_CONFIABLE_M);
-    expect(intervaloConfiablePara(30)).toBe(15);   // la regla del DEM propio sí lo hace
+describe('intervaloConfiable', () => {
+  it('con un modelo grueso se queda en 2 m, y no en la media celda', () => {
+    expect(intervaloConfiable(30)).toBe(INTERVALO_CONFIABLE_M);
+    expect(intervaloConfiable(5)).toBe(INTERVALO_CONFIABLE_M);
   });
 
   it('baja de 2 m cuando el modelo da para más', () => {
-    expect(intervaloConfiableRemoto(2)).toBe(1);      // swissALTI3D
-    expect(intervaloConfiableRemoto(0.5)).toBe(0.25); // AHN
+    expect(intervaloConfiable(2)).toBe(1);      // swissALTI3D
+    expect(intervaloConfiable(1)).toBe(0.5);    // un LiDAR
+    expect(intervaloConfiable(0.5)).toBe(0.25); // AHN
   });
 
-  it('sin dato de paso se queda en el piso empírico', () => {
-    expect(intervaloConfiableRemoto(null)).toBe(INTERVALO_CONFIABLE_M);
+  it('sin dato de paso se queda en los 2 m', () => {
+    expect(intervaloConfiable(null)).toBe(INTERVALO_CONFIABLE_M);
   });
 
-  it('tiene el mismo suelo duro que la regla del DEM propio', () => {
-    expect(intervaloConfiableRemoto(0.01)).toBe(0.1);
+  it('nunca ofrece menos de 10 cm, ni con un vuelo de dron', () => {
+    expect(intervaloConfiable(0.05)).toBe(0.1);
   });
 });

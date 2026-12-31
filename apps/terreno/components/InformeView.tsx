@@ -2351,7 +2351,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             de elevacion del lugar no publica una exactitud vertical, el anexo lo
             dice en vez de declarar una incertidumbre inventada. */}
         {datos.mojones.length >= 3 && (
-          <ModeloDeclaradoAnexo mojones={datos.mojones} topo={datos.topo ?? null} numero="B" />
+          <ModeloDeclaradoAnexo mojones={datos.mojones} topo={datos.topo ?? null} arboladoPct={datos.cobertura?.arbolado_pct ?? null} numero="B" />
         )}
 
         {/* Pie de página */}

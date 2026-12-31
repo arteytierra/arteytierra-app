@@ -29,7 +29,7 @@
 import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
 import { formatearHasta } from '@arteytierra/i18n/numeros';
 import type { Aviso } from './aviso';
-import type { RepresaInputs } from './represa';
+import { mismoRelieve, type RepresaInputs } from './represa';
 
 /**
  * Los resultados que distinguen a un emplazamiento de otro. Todo en unidades de
@@ -125,6 +125,9 @@ function nombreLibre(existentes: RepresaGuardada[], t: Traductor): string {
  * La tolerancia es **medio paso del deslizador**, que se mueve de a 0,1 m. Con
  * un paso entero, dos posiciones vecinas del deslizador se daban por el mismo
  * escenario y la segunda no se podía archivar.
+ *
+ * Y el relieve, porque el mismo cuello medido con el satélite y con un vuelo da
+ * dos represas distintas, que es justo lo que se querría comparar.
  */
 export function yaArchivada(
   inputs:     RepresaInputs,
@@ -140,7 +143,8 @@ export function yaArchivada(
     r.inputs.revancha     === inputs.revancha &&
     r.inputs.longMuro     === inputs.longMuro &&
     r.inputs.nivel !== null && inputs.nivel !== null &&
-    Math.abs(r.inputs.nivel - inputs.nivel) < 0.05
+    Math.abs(r.inputs.nivel - inputs.nivel) < 0.05 &&
+    mismoRelieve(r.inputs.relieve, inputs.relieve)
   ) ?? null;
 }
 

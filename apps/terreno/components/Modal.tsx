@@ -75,7 +75,7 @@ export function Modal({ modal, onClose }: Props) {
         </button>
 
         {/* Mensaje */}
-        <p className="text-sm text-ink-800 leading-relaxed pr-5">{modal.message}</p>
+        <p className="text-sm text-ink-800 leading-relaxed pr-5 whitespace-pre-line">{modal.message}</p>
 
         {/* Input para prompt */}
         {isPrompt && (

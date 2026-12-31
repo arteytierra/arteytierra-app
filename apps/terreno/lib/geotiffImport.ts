@@ -1,13 +1,15 @@
 /**
- * Importación de GeoTIFF (D6) — ortofoto de dron o MDE (IGN, etc.).
- * Lee la georreferencia del archivo, reproyecta sus esquinas a WGS84 (proj4) y
- * rasteriza la imagen a un canvas para usarla como overlay georreferenciado en
- * el mapa. Soporta EPSG:4326/3857, UTM WGS84 (326xx/327xx) y Gauss-Krüger
- * POSGAR 2007 fajas 1–7 (5343–5349). Se muestrea a ≤1024 px por lado.
+ * Un GeoTIFF como imagen de fondo: la ortofoto de un vuelo, una carta escaneada.
+ *
+ * La imagen se redibuja derecha antes de ponerla en el mapa. Leaflet sólo sabe
+ * estirar una imagen entre dos esquinas, y la de un archivo en UTM o en POSGAR
+ * está girada: pegada tal cual queda corrida hasta 18 m por kilómetro (la cuenta
+ * está en `geotiffUbicacion.ts`).
+ *
+ * El que carga el relieve es otro: `demImport.ts`.
  */
-import { fromArrayBuffer } from 'geotiff';
-import proj4 from 'proj4';
-import { Falla } from './falla';
+import { fromBlob } from 'geotiff';
+import { reduccionQueAlcanza, ubicarGeoTIFF, type UbicacionTIFF } from './geotiffUbicacion';
 
 export interface GeoTIFFOverlay {
   url:    string;                          // dataURL PNG
@@ -19,106 +21,102 @@ export interface GeoTIFFOverlay {
   bandas: number;
 }
 
-/** Definición proj4 para un código EPSG (o null si no está soportado). */
-export function proj4Def(epsg: number | null): string | null {
-  if (epsg == null) return 'EPSG:4326';   // sin GeoKeys → asumimos lat/lng
-  if (epsg === 4326) return 'EPSG:4326';
-  if (epsg === 3857 || epsg === 900913) return 'EPSG:3857';
-  if (epsg >= 32601 && epsg <= 32660) return `+proj=utm +zone=${epsg - 32600} +datum=WGS84 +units=m +no_defs`;
-  if (epsg >= 32701 && epsg <= 32760) return `+proj=utm +zone=${epsg - 32700} +south +datum=WGS84 +units=m +no_defs`;
-  if (epsg >= 5343 && epsg <= 5349) {
-    const faja = epsg - 5342; // 5343 → faja 1
-    const lon0 = -72 + 3 * (faja - 1);
-    const x0 = faja * 1_000_000 + 500_000;
-    return `+proj=tmerc +lat_0=-90 +lon_0=${lon0} +k=1 +x_0=${x0} +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs`;
+/** Lado mayor de la imagen que va al mapa, en píxeles. */
+const LADO_MAX = 1024;
+
+const RAD = Math.PI / 180;
+const mercator = (lat: number) => Math.log(Math.tan(Math.PI / 4 + lat * RAD / 2));
+const latDeMercator = (y: number) => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) / RAD;
+
+/**
+ * De una imagen leída a `ancho` × `alto`, qué píxel va en cada lugar de la que se
+ * dibuja derecha. −1 donde el archivo no llega: las cuñas de las esquinas.
+ *
+ * La de salida es pareja en Mercator y no en latitud, porque así la estira
+ * Leaflet.
+ */
+export function enderezar(
+  u: UbicacionTIFF, ancho: number, alto: number,
+): { ancho: number; alto: number; indices: Int32Array } {
+  const yMin = mercator(u.latMin), yMax = mercator(u.latMax);
+  const w = (u.lngMax - u.lngMin) * RAD, h = yMax - yMin;
+  const lado = Math.max(ancho, alto), mayor = Math.max(w, h);
+  const W = Math.max(1, Math.round(lado * w / mayor));
+  const H = Math.max(1, Math.round(lado * h / mayor));
+
+  const indices = new Int32Array(W * H).fill(-1);
+  for (let f = 0; f < H; f++) {
+    const lat = latDeMercator(yMax - ((f + 0.5) / H) * h);
+    for (let c = 0; c < W; c++) {
+      const [px, py] = u.aPixel(u.lngMin + ((c + 0.5) / W) * (u.lngMax - u.lngMin), lat);
+      const x = Math.floor((px + 0.5) * ancho / u.ancho);
+      const y = Math.floor((py + 0.5) * alto / u.alto);
+      if (x >= 0 && x < ancho && y >= 0 && y < alto) indices[f * W + c] = y * ancho + x;
+    }
   }
-  return null;
+  return { ancho: W, alto: H, indices };
 }
 
-/** Por qué no se pudo leer un GeoTIFF. */
-export const FALLAS_GEOTIFF = {
-  sin_proyeccion: 'El GeoTIFF no dice en qué proyección está. Reproyectalo a WGS84 o UTM WGS84.',
-  proyeccion: 'Proyección no soportada (EPSG {epsg}). Reproyectá el GeoTIFF a WGS84 o UTM WGS84.',
-  sin_bandas: 'El GeoTIFF no tiene bandas.',
-  es_imagen: 'El archivo tiene {bandas} bandas: parece una imagen, no un modelo de elevación. Para calcarlo de fondo usá «Pegar plano».',
-  sin_cotas: 'El GeoTIFF no tiene cotas válidas.',
-} as const;
-
-export const proyeccionNoSoportada = (epsg: number | null): Falla => new Falla(epsg === null
-  ? { clave: FALLAS_GEOTIFF.sin_proyeccion }
-  : { clave: FALLAS_GEOTIFF.proyeccion, datos: { epsg: String(epsg) } });
-
 export async function cargarGeoTIFF(file: File): Promise<GeoTIFFOverlay> {
-  const buf = await file.arrayBuffer();
-  const tiff = await fromArrayBuffer(buf);
-  const image = await tiff.getImage();
+  const tiff = await fromBlob(file);
+  const original = await tiff.getImage();
+  const u = ubicarGeoTIFF(original);
 
-  const gk = (image.getGeoKeys() ?? {}) as Record<string, number>;
-  const epsg = gk['ProjectedCSTypeGeoKey'] ?? gk['GeographicTypeGeoKey'] ?? null;
-  const def = proj4Def(epsg);
-  if (!def) throw proyeccionNoSoportada(epsg);
-
-  // Esquinas del bounding box en el CRS del archivo → WGS84
-  const bbox = image.getBoundingBox();
-  const minX = bbox[0]!, minY = bbox[1]!, maxX = bbox[2]!, maxY = bbox[3]!;
-  const toWgs = (x: number, y: number): [number, number] => {
-    if (def === 'EPSG:4326') return [x, y]; // ya es lng,lat
-    return proj4(def, 'EPSG:4326', [x, y]) as [number, number];
-  };
-  const esquinas = [toWgs(minX, minY), toWgs(maxX, minY), toWgs(maxX, maxY), toWgs(minX, maxY)];
-  const lngs = esquinas.map(c => c[0]), lats = esquinas.map(c => c[1]);
-  const sw = { lat: Math.min(...lats), lng: Math.min(...lngs) };
-  const ne = { lat: Math.max(...lats), lng: Math.max(...lngs) };
-
-  // Muestreo (cap 1024 px por lado)
-  const W0 = image.getWidth(), H0 = image.getHeight();
-  const escala = Math.min(1, 1024 / Math.max(W0, H0));
-  const W = Math.max(1, Math.round(W0 * escala)), H = Math.max(1, Math.round(H0 * escala));
-
-  const rasters = await image.readRasters({ width: W, height: H }) as unknown as {
+  const escala = Math.min(1, LADO_MAX / Math.max(u.ancho, u.alto));
+  const image = await reduccionQueAlcanza(tiff, original, u.ancho * escala);
+  const ancho = Math.max(1, Math.round(u.ancho * escala));
+  const alto  = Math.max(1, Math.round(u.alto * escala));
+  const rasters = await image.readRasters({ width: ancho, height: alto }) as unknown as {
     length: number; [i: number]: ArrayLike<number>;
   };
   const bandas = rasters.length;
-  const nodata = image.getGDALNoData();
+  const nodata = original.getGDALNoData();
+  const vacio = (v: number) => !Number.isFinite(v) || v === nodata;
 
   // min/max por banda para normalizar (solo si el rango excede 0–255)
   const rango = (b: ArrayLike<number>) => {
     let mn = Infinity, mx = -Infinity;
-    for (let i = 0; i < b.length; i++) { const v = b[i]!; if (!Number.isFinite(v)) continue; if (v < mn) mn = v; if (v > mx) mx = v; }
+    for (let i = 0; i < b.length; i++) { const v = b[i]!; if (vacio(v)) continue; if (v < mn) mn = v; if (v > mx) mx = v; }
     return { mn, mx };
   };
+  const normal = (v: number, { mn, mx }: { mn: number; mx: number }) => (mx > mn ? ((v - mn) / (mx - mn)) * 255 : 0);
 
+  const derecha = enderezar(u, ancho, alto);
   const canvas = document.createElement('canvas');
-  canvas.width = W; canvas.height = H;
+  canvas.width = derecha.ancho; canvas.height = derecha.alto;
   const ctx = canvas.getContext('2d')!;
-  const img = ctx.createImageData(W, H);
-  const d = img.data;
+  const img = ctx.createImageData(derecha.ancho, derecha.alto);
+  const d = img.data;   // nace transparente: donde no hay píxel no se escribe nada
 
   if (bandas >= 3) {
     const R = rasters[0]!, G = rasters[1]!, B = rasters[2]!;
     const rr = rango(R), gr = rango(G), br = rango(B);
     const need = rr.mx > 255 || gr.mx > 255 || br.mx > 255;
-    const norm = (v: number, r: { mn: number; mx: number }) => need ? (r.mx > r.mn ? ((v - r.mn) / (r.mx - r.mn)) * 255 : 0) : v;
-    for (let i = 0; i < W * H; i++) {
-      const p = i * 4;
+    derecha.indices.forEach((i, destino) => {
+      if (i < 0) return;
       const rv = R[i]!, gv = G[i]!, bv = B[i]!;
-      const na = nodata != null && rv === nodata && gv === nodata && bv === nodata;
-      d[p] = norm(rv, rr); d[p + 1] = norm(gv, gr); d[p + 2] = norm(bv, br);
-      d[p + 3] = na || !Number.isFinite(rv) ? 0 : 255;
-    }
+      if (vacio(rv) && vacio(gv) && vacio(bv)) return;
+      const p = destino * 4;
+      d[p]     = need ? normal(rv, rr) : rv;
+      d[p + 1] = need ? normal(gv, gr) : gv;
+      d[p + 2] = need ? normal(bv, br) : bv;
+      d[p + 3] = 255;
+    });
   } else {
     const A = rasters[0]!;
-    const { mn, mx } = rango(A);
-    for (let i = 0; i < W * H; i++) {
-      const p = i * 4;
-      const v = A[i]!;
-      const na = (nodata != null && v === nodata) || !Number.isFinite(v);
-      const g = mx > mn ? Math.round(((v - mn) / (mx - mn)) * 255) : 0;
-      d[p] = d[p + 1] = d[p + 2] = g;
-      d[p + 3] = na ? 0 : 255;
-    }
+    const ar = rango(A);
+    derecha.indices.forEach((i, destino) => {
+      if (i < 0 || vacio(A[i]!)) return;
+      const p = destino * 4;
+      d[p] = d[p + 1] = d[p + 2] = Math.round(normal(A[i]!, ar));
+      d[p + 3] = 255;
+    });
   }
   ctx.putImageData(img, 0, 0);
 
-  return { url: canvas.toDataURL('image/png'), sw, ne, ancho: W0, alto: H0, epsg, bandas };
+  return {
+    url: canvas.toDataURL('image/png'),
+    sw: { lat: u.latMin, lng: u.lngMin }, ne: { lat: u.latMax, lng: u.lngMax },
+    ancho: u.ancho, alto: u.alto, epsg: u.epsg, bandas,
+  };
 }

@@ -6,7 +6,7 @@
  */
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import type { Aviso } from './aviso';
-import type { GrillaElevacion } from './grillaElevacion';
+import { extremosDeCota, type GrillaElevacion } from './grillaElevacion';
 import { asentamientoPct, zanjaAnclaje, ZANJA_ANCHO_FONDO_MIN_M } from './represaDiseno';
 
 export interface ResultadoEmbalse {
@@ -268,7 +268,7 @@ function areaCelda(g: GrillaElevacion): number {
 export function rangoElevacionPoligono(g: GrillaElevacion, poly: Array<{ lat: number; lng: number }>): { min: number; max: number; celdas: number } | null {
   const es = elevacionesDentro(g, poly);
   if (es.length < 3) return null;
-  return { min: Math.min(...es), max: Math.max(...es), celdas: es.length };
+  return { ...extremosDeCota(es), celdas: es.length };
 }
 
 /**
@@ -282,8 +282,7 @@ export function calcularEmbalse(
 ): ResultadoEmbalse | null {
   const es = elevacionesDentro(g, poly);
   if (es.length < 3) return null;
-  const elev_min = Math.min(...es);
-  const elev_max = Math.max(...es);
+  const { min: elev_min, max: elev_max } = extremosDeCota(es);
   const nivel = nivelAgua ?? (elev_min + (elev_max - elev_min) * 0.6);
 
   const aCelda = areaCelda(g);

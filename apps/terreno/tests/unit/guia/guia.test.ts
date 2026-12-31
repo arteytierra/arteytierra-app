@@ -25,8 +25,9 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  HERRAMIENTAS, PELDANOS, PERFILES, ROTULO_HERRAMIENTA, GLOSARIO,
+  DEM_PARA_IMPORTAR, HERRAMIENTAS, PELDANOS, PERFILES, ROTULO_HERRAMIENTA, GLOSARIO,
 } from '@/lib/guia';
+import { PASO_RELIEVE } from '@/lib/grillaElevacion';
 
 const RIEL = readFileSync(
   join(__dirname, '..', '..', '..', 'components', 'mapa', 'riel.tsx'),
@@ -119,6 +120,17 @@ describe('las promesas de la guía', () => {
   it('los perfiles no repiten id', () => {
     const ids = PERFILES.map(p => p.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  // Tres renglones mandaban a bajar un modelo peor que el que la app ya usa.
+  it('lo que manda a bajar mide mejor que el relieve global', () => {
+    for (const d of DEM_PARA_IMPORTAR) {
+      const pasos = [...d.fuente.matchAll(/(\d+(?:,\d+)?) m\b/g)].map(m => Number(m[1]!.replace(',', '.')));
+      expect(pasos.length, `${d.fuente} no dice su paso`).toBeGreaterThan(0);
+      expect(Math.max(...pasos), d.fuente).toBeLessThan(PASO_RELIEVE.glo30);
+      // Son el SRTM remuestreado: el píxel es más chico y la medición es la misma.
+      expect(d.fuente).not.toMatch(/ALOS|PALSAR|TOPODATA|SRTM/i);
+    }
   });
 
   it('el glosario no define dos veces el mismo término', () => {

@@ -14,6 +14,8 @@
  * cuadro 12 de FAO-56 y distingue el vaso somero del embalse hondo en clima
  * templado. Ver el comentario de `factorEvap_mensual`.
  */
+import type { Aviso } from './aviso';
+import type { FuenteRelieve, GrillaElevacion } from './grillaElevacion';
 import { KC_ESPEJO_SOMERO } from './represaDiseno';
 
 export interface MesRepresa {
@@ -111,6 +113,85 @@ export interface RepresaInputs {
   cargaVertedero?: number;
   /** Terraplén compactado en capas con rodillo. Decide el 5 % o el 10 %. */
   compactadoEnCapas?: boolean;
+  /** En qué relieve se eligió `nivel`. Ver `RelieveDeRepresa`. */
+  relieve?: RelieveDeRepresa | null;
+  /** La última cuenca calculada que se copió en `ha`. Si es otra, se vuelve a copiar. */
+  cuencaVista?: number | null;
+}
+
+/**
+ * El relieve en que se eligió el nivel de agua: la fuente, y el archivo si era
+ * uno propio.
+ *
+ * Hace falta porque el nivel es una cota, y dos relieves no miden desde el mismo
+ * cero: el de un vuelo de dron puede estar decenas de metros corrido del
+ * satelital. El nivel de uno puesto sobre el otro llena el vaso entero o lo deja
+ * seco, y los dos salen como un volumen cualquiera.
+ *
+ * Los proyectos guardados antes del 31/12/2026 no lo traen y son todos del
+ * relieve de la app: hasta ese día la represa no miraba el archivo cargado.
+ */
+export interface RelieveDeRepresa {
+  fuente:   FuenteRelieve;
+  archivo?: string;
+}
+
+export function relieveDeRepresa(
+  g: Pick<GrillaElevacion, 'fuente'> | null, archivo?: string,
+): RelieveDeRepresa | null {
+  return g?.fuente ? { fuente: g.fuente, ...(archivo ? { archivo } : {}) } : null;
+}
+
+/** Sin dato es «el de la app», y ahí sólo se sabe que no es un archivo propio. */
+export function mismoRelieve(
+  a: RelieveDeRepresa | null | undefined, b: RelieveDeRepresa | null | undefined,
+): boolean {
+  if (!a || !b) return (a ?? b)?.fuente !== 'usuario';
+  return a.fuente === b.fuente && a.archivo === b.archivo;
+}
+
+/** Lo que se mueve el deslizador del nivel, en metros. */
+export const PASO_NIVEL_M = 0.1;
+
+/** Si con ese nivel el espejo guarda agua sin pasarse de su punto más alto. */
+export function nivelEnElEspejo(nivel: number, rango: { min: number; max: number }): boolean {
+  // Con medio paso de tolerancia: el nivel guardado está redondeado y el rango no.
+  return nivel > rango.min && nivel <= rango.max + PASO_NIVEL_M / 2;
+}
+
+/**
+ * Con qué nivel de agua arranca el cálculo: el que ya se había elegido, si se
+ * eligió en este mismo relieve y cae adentro del vaso, y si no el 60 % del
+ * desnivel, que es con el que arranca una represa nueva.
+ */
+export function nivelDeArranque(
+  guardado: Pick<RepresaInputs, 'nivel' | 'relieve'>,
+  relieve: RelieveDeRepresa | null,
+  rango: { min: number; max: number },
+): number {
+  const { nivel } = guardado;
+  const sirve = nivel !== null && mismoRelieve(guardado.relieve, relieve) && nivelEnElEspejo(nivel, rango);
+  return Math.round((sirve ? nivel : rango.min + (rango.max - rango.min) * 0.6) * 10) / 10;
+}
+
+/** En castellano, que es la clave del catálogo. */
+export const AVISOS_RELIEVE_REPRESA = {
+  falta_archivo: 'Esta represa se calculó con tu relieve «{archivo}». Cargalo de nuevo para seguir ajustándola: si la calculás sin él, sale con el relieve de la app y el nivel de agua vuelve a empezar.',
+  cambio: 'El relieve cambió desde que se calculó esta represa, y dos relieves no miden la altura desde el mismo cero. Calculala otra vez: el nivel de agua vuelve a empezar.',
+} as const;
+
+/** Lo que hay que decir cuando el nivel elegido no vale en el relieve de ahora. */
+export function avisoOtroRelieve(
+  guardado: Pick<RepresaInputs, 'nivel' | 'relieve'>,
+  relieve: RelieveDeRepresa | null,
+): Aviso | null {
+  if (guardado.nivel === null) return null;
+  const archivo = guardado.relieve?.archivo;
+  if (archivo && relieve?.fuente !== 'usuario') {
+    return { clave: AVISOS_RELIEVE_REPRESA.falta_archivo, datos: { archivo } };
+  }
+  if (!relieve || mismoRelieve(guardado.relieve, relieve)) return null;
+  return { clave: AVISOS_RELIEVE_REPRESA.cambio };
 }
 
 export interface ParamsRepresa {

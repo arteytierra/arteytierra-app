@@ -85,7 +85,7 @@
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { elevacionEn } from './cutfill';
 import { pasoEfectivoM, type GrillaElevacion } from './grillaElevacion';
-import { intervaloConfiableRemoto } from './curvasNivel';
+import { intervaloConfiable } from './curvasNivel';
 import type { BandaDeriva } from './keylineGeometria';
 import type { Aviso } from './aviso';
 
@@ -590,7 +590,7 @@ export function perfilDeSurco(
   op: OpcionesPerfil = {},
 ): PerfilSurco | null {
   if (linea.length < 2) return null;
-  const resolucion = Math.max(0.01, op.resolucion_m ?? intervaloConfiableRemoto(pasoEfectivoM(g)));
+  const resolucion = Math.max(0.01, op.resolucion_m ?? intervaloConfiable(pasoEfectivoM(g)));
   // El paso de muestreo del perfil no es el paso del modelo, y la diferencia no
   // es una trampa: la superficie bilineal entre nodos es el modelo, así que
   // muestrearla más fino ubica mejor el punto bajo sin inventar relieve. Lo que
@@ -822,7 +822,7 @@ export function validarPatron(
   g: GrillaElevacion,
   op: OpcionesValidacion = {},
 ): ValidacionPatron | null {
-  const resolucion = Math.max(0.01, op.resolucion_m ?? intervaloConfiableRemoto(pasoEfectivoM(g)));
+  const resolucion = Math.max(0.01, op.resolucion_m ?? intervaloConfiable(pasoEfectivoM(g)));
   const maxFilas = op.maxFilas ?? 120;
   const filas: FilaValidada[] = [];
   const conteo: Record<VeredictoFila, number> = { ...VACIO };

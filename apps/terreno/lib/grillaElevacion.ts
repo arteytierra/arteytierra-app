@@ -1,11 +1,15 @@
 /**
- * Grilla densa de elevación a partir de tiles Terrarium (AWS elevation-tiles-prod,
- * servidos via /api/terrarium). Sin límite de puntos: decodifica los PNG en canvas
- * y muestrea con interpolación bilineal. Fuente SRTM ~30 m — los valores entre
- * píxeles son interpolados, adecuados para curvas de nivel orientativas.
+ * La grilla densa de elevación de la que sale todo lo que se dibuja sobre el
+ * terreno.
+ *
+ * Se pide a `/api/dem`, que elige el mejor modelo del lugar —el nacional donde
+ * hay uno, GLO-30 en el resto—. Si esa ruta no contesta, el respaldo son las
+ * teselas Terrarium (AWS elevation-tiles-prod, vía `/api/terrarium`), que se
+ * decodifican en un canvas y se leen con interpolación bilineal.
  */
 import * as turf from '@turf/turf';
 import { proporcionDeMesetas, type MuestreoDEM } from './elevacion/muestreo';
+import { cotaDeNodo, lecturasDeNodo } from './elevacion/remuestreo';
 export type { MuestreoDEM };
 
 export type FuenteRelieve = 'glo30' | 'srtm30' | 'terrarium' | 'usuario' | 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo' | 'ideuy';
@@ -69,12 +73,6 @@ export const PASO_RELIEVE: Record<FuenteRelieve, number> = {
 };
 
 /**
- * Paso EFECTIVO de una grilla ya calculada, en metros: el mayor entre lo que da
- * la fuente y lo que da el muestreo. Es el segundo el que suele mandar —un predio
- * de 9 ha muestreado con 120 nodos por lado son ~3 m de paso, aunque swissALTI3D
- * tenga 2—: por debajo de esa distancia lo que se dibuja es la interpolación.
- */
-/**
  * Cómo llegó muestreado el relieve de esta grilla, para que las herramientas de
  * agua puedan avisar antes de dar un número vacío.
  *
@@ -86,18 +84,33 @@ export const PASO_RELIEVE: Record<FuenteRelieve, number> = {
  *
  * El tipo de salida es estructural a propósito: `RelieveMedido` vive en
  * `hidrologiaPredio`, que ya importa de este módulo, y traerlo de vuelta sólo
- * para nombrar tres campos cerraría el círculo sin necesidad.
+ * para nombrar cuatro campos cerraría el círculo sin necesidad.
  */
 export function relieveMedido(
   g: GrillaElevacion | null | undefined,
-): { muestreo?: MuestreoDEM; mesetas: number; caida_por_nodo_m: number } | null {
+  /** Qué parte del predio tiene árboles, si ya se midió la cobertura. */
+  arbolado_pct?: number | null,
+): { muestreo?: MuestreoDEM; mesetas: number; caida_por_nodo_m: number; arbolado_pct: number | null } | null {
   if (!g) return null;
   const mesetas = g.mesetas ?? proporcionDeMesetas(g);
   const lado = Math.max(g.cols, g.rows);
   const caida = lado > 1 && Number.isFinite(g.elev_min) && Number.isFinite(g.elev_max)
     ? (g.elev_max - g.elev_min) / lado
     : 0;
-  return { muestreo: g.muestreo, mesetas, caida_por_nodo_m: caida };
+  return { muestreo: g.muestreo, mesetas, caida_por_nodo_m: caida, arbolado_pct: arboladoQueTapa(g.fuente, arbolado_pct) };
+}
+
+/**
+ * Los modelos que miden lo primero que encuentran desde arriba: donde hay árboles
+ * es la copa. Los nacionales son de terreno, y el propio no se sabe.
+ */
+const RELIEVE_DE_SUPERFICIE: ReadonlySet<FuenteRelieve> = new Set(['glo30', 'srtm30', 'terrarium']);
+
+/** El arbolado del predio si este relieve mide las copas; `null` si no le hace nada. */
+export function arboladoQueTapa(
+  fuente: FuenteRelieve | null | undefined, arbolado_pct: number | null | undefined,
+): number | null {
+  return fuente && RELIEVE_DE_SUPERFICIE.has(fuente) ? arbolado_pct ?? null : null;
 }
 
 /**
@@ -128,10 +141,14 @@ export function pasoFuenteM(
   return g.paso_fuente_m ?? (g.fuente ? PASO_RELIEVE[g.fuente] : PASO_RELIEVE.terrarium);
 }
 
+/**
+ * Paso EFECTIVO de una grilla ya calculada, en metros: el mayor entre lo que da
+ * la fuente y lo que da el muestreo. Es el segundo el que suele mandar —un predio
+ * de 9 ha muestreado con 120 nodos por lado son ~3 m de paso, aunque swissALTI3D
+ * tenga 2—: por debajo de esa distancia lo que se dibuja es la interpolación.
+ */
 export function pasoEfectivoM(g: GrillaElevacion): number {
-  const latC   = (g.latMin + g.latMax) / 2;
-  const anchoM = (g.lngMax - g.lngMin) * 111_320 * Math.cos(latC * Math.PI / 180);
-  const altoM  = (g.latMax - g.latMin) * 111_320;
+  const { anchoM, altoM } = medidasM(g);
   const pasoGrilla = Math.max(
     g.cols > 1 ? anchoM / (g.cols - 1) : Infinity,
     g.rows > 1 ? altoM  / (g.rows - 1) : Infinity,
@@ -193,10 +210,15 @@ export interface GrillaElevacion {
 }
 
 /**
- * Remuestrea una grilla a un tamaño manejable (vecino más cercano). Un DEM propio
- * importado puede traer 512×512 = 262 k celdas: demasiado para el shader,
- * escorrentías y el render de celdas en Leaflet. Se baja a ≤ `maxLado` por lado
- * conservando el encuadre y la fuente; si ya es chica, se devuelve tal cual.
+ * Remuestrea una grilla a un tamaño manejable. Un relieve propio puede traer
+ * 512×512 = 262 k celdas: demasiado para el shader, las escorrentías y el render
+ * de celdas en Leaflet. Se baja a ≤ `maxLado` por lado conservando el encuadre y
+ * la fuente; si ya es chica, se devuelve tal cual.
+ *
+ * Cada nodo nuevo es el promedio de lo que cae adentro (`elevacion/remuestreo`).
+ * Hasta el 31/12/2026 se copiaba el nodo más cercano, que tenía dos problemas: el
+ * redondeo de la posición corría la cota hasta medio nodo —un 12 % de error en la
+ * pendiente al pasar de 512 a 120— y la rugosidad del vuelo pasaba entera.
  */
 export function remuestrearGrilla(g: GrillaElevacion, maxLado: number): GrillaElevacion {
   if (g.rows <= maxLado && g.cols <= maxLado) return g;
@@ -204,17 +226,20 @@ export function remuestrearGrilla(g: GrillaElevacion, maxLado: number): GrillaEl
   const rows = Math.max(2, Math.round(g.rows * esc));
   const cols = Math.max(2, Math.round(g.cols * esc));
   const elev = new Float64Array(rows * cols);
-  // La máscara se remuestrea con el mismo vecino que la cota: si no viajara, una
-  // grilla remuestreada volvería a informar el halo como si fuera el predio.
+  // La máscara sí es la del nodo más cercano, porque es un sí o un no. Tiene que
+  // viajar: sin ella, una grilla remuestreada volvería a informar el halo como si
+  // fuera el predio.
   const dentro = g.dentro ? new Uint8Array(rows * cols) : undefined;
+  const pasoC = (g.cols - 1) / (cols - 1), pasoR = (g.rows - 1) / (rows - 1);
+  const lecturas = lecturasDeNodo([pasoC, 0], [0, pasoR]);
   let min = Infinity, max = -Infinity;
   for (let r = 0; r < rows; r++) {
-    const sr = Math.min(g.rows - 1, Math.round((r / (rows - 1)) * (g.rows - 1)));
     for (let c = 0; c < cols; c++) {
-      const sc = Math.min(g.cols - 1, Math.round((c / (cols - 1)) * (g.cols - 1)));
-      const v  = g.elev[sr * g.cols + sc]!;
+      const v = cotaDeNodo(g.elev, g.cols, g.rows, c * pasoC, r * pasoR, lecturas);
       elev[r * cols + c] = v;
-      if (dentro && g.dentro) dentro[r * cols + c] = g.dentro[sr * g.cols + sc]!;
+      if (dentro && g.dentro) {
+        dentro[r * cols + c] = g.dentro[Math.round(r * pasoR) * g.cols + Math.round(c * pasoC)]!;
+      }
       if (!Number.isNaN(v)) { if (v < min) min = v; if (v > max) max = v; }
     }
   }
@@ -372,6 +397,130 @@ function decodificarElev(px: Uint8ClampedArray, ix: number, iy: number): number 
   return elev < -500 ? NaN : elev;
 }
 
+// ─── La ventana que se lee de un predio ──────────────────────────────────────
+
+export interface BBox { latMin: number; latMax: number; lngMin: number; lngMax: number; }
+
+/** Un recuadro con la grilla que se le pone encima: un nodo en cada esquina. */
+export interface VentanaGrilla extends BBox { rows: number; cols: number }
+
+type Punto = { lat: number; lng: number };
+
+/** Los lados de un recuadro, en metros a su latitud media. */
+function medidasM(b: BBox): { latC: number; anchoM: number; altoM: number } {
+  const latC = (b.latMin + b.latMax) / 2;
+  return {
+    latC,
+    anchoM: (b.lngMax - b.lngMin) * 111_320 * Math.cos(latC * Math.PI / 180),
+    altoM:  (b.latMax - b.latMin) * 111_320,
+  };
+}
+
+/**
+ * El mínimo y el máximo de una lista de cotas.
+ *
+ * Con un ciclo y no con `Math.min(...cotas)`: un relieve propio puede poner más
+ * de doscientas mil adentro de un polígono, y a esa altura la llamada revienta
+ * por cantidad de argumentos.
+ */
+export function extremosDeCota(cotas: ArrayLike<number>): { min: number; max: number } {
+  let min = Infinity, max = -Infinity;
+  for (let i = 0; i < cotas.length; i++) {
+    const z = cotas[i]!;
+    if (z < min) min = z;
+    if (z > max) max = z;
+  }
+  return { min, max };
+}
+
+/** El lado mayor de un recuadro, en metros. */
+export function ladoMayorM(b: BBox): number {
+  const { anchoM, altoM } = medidasM(b);
+  return Math.max(anchoM, altoM);
+}
+
+/** Una grilla proporcional al recuadro, con `resolucion` nodos en el lado mayor. */
+export function ventanaDe(b: BBox, resolucion: number): VentanaGrilla {
+  const { anchoM, altoM } = medidasM(b);
+  const corto = Math.max(20, Math.round(resolucion * (Math.min(anchoM, altoM) / Math.max(anchoM, altoM))));
+  const { latMin, latMax, lngMin, lngMax } = b;
+  return anchoM >= altoM
+    ? { latMin, latMax, lngMin, lngMax, cols: resolucion, rows: corto }
+    : { latMin, latMax, lngMin, lngMax, cols: corto, rows: resolucion };
+}
+
+/** El recuadro del predio con 8 % de margen, para que el borde tenga vecinos. */
+export function recuadroDelPredio(mojones: readonly Punto[]): BBox {
+  const lats = mojones.map(m => m.lat);
+  const lngs = mojones.map(m => m.lng);
+  const latMin = Math.min(...lats), latMax = Math.max(...lats);
+  const lngMin = Math.min(...lngs), lngMax = Math.max(...lngs);
+  const mLat = (latMax - latMin) * 0.08 || 0.001;
+  const mLng = (lngMax - lngMin) * 0.08 || 0.001;
+  return { latMin: latMin - mLat, latMax: latMax + mLat, lngMin: lngMin - mLng, lngMax: lngMax + mLng };
+}
+
+/**
+ * Qué predio es, para saber si una grilla ya leída sigue sirviendo (~1 m).
+ * Vacía mientras no haya tres mojones: hasta ahí no hay predio.
+ */
+export function claveDePredio(mojones: readonly Punto[]): string {
+  return mojones.length < 3 ? '' : mojones.map(m => `${m.lat.toFixed(5)},${m.lng.toFixed(5)}`).join('|');
+}
+
+/**
+ * Vacía lo que queda lejos del predio y marca lo que cae adentro. Escribe sobre
+ * `elev`.
+ *
+ * Son dos polígonos y no uno: el del predio decide qué se INFORMA, y el mismo
+ * agrandado 1,15 decide hasta dónde hay dato para CALCULAR. Un nodo del predio
+ * no se vacía nunca, aunque el agrandado no lo contenga: pasa en un terreno con
+ * entrantes, porque se agranda desde el centro.
+ */
+export function recortarAlPredio(
+  elev: Float64Array, v: VentanaGrilla, mojones: readonly Punto[],
+): {
+  dentro?: Uint8Array;
+  /** Infinitos si no quedó ninguna cota. */
+  elev_min: number; elev_max: number;
+  /** Qué parte del predio tiene cota, de 0 a 1. `null` sin predio con qué medirla. */
+  cobertura: number | null;
+} {
+  const { rows, cols, latMin, latMax, lngMin, lngMax } = v;
+  let predio:  ReturnType<typeof turf.polygon> | null = null;
+  let mascara: ReturnType<typeof turf.polygon> | null = null;
+  if (mojones.length >= 3) {
+    const anillo = mojones.map(m => [m.lng, m.lat] as [number, number]);
+    anillo.push(anillo[0]!);
+    try {
+      predio  = turf.polygon([anillo]);
+      mascara = turf.transformScale(predio, 1.15) as ReturnType<typeof turf.polygon>;
+    } catch { predio = null; mascara = null; }
+  }
+  const dentro = predio ? new Uint8Array(rows * cols) : undefined;
+  let elev_min = Infinity, elev_max = -Infinity, nodos = 0, conCota = 0;
+  for (let r = 0; r < rows; r++) {
+    const lat = latMin + (r / (rows - 1)) * (latMax - latMin);
+    for (let c = 0; c < cols; c++) {
+      const idx = r * cols + c;
+      const e = elev[idx]!;
+      if (dentro && predio && mascara) {
+        const punto = turf.point([lngMin + (c / (cols - 1)) * (lngMax - lngMin), lat]);
+        if (turf.booleanPointInPolygon(punto, predio)) {
+          nodos++;
+          if (!Number.isNaN(e)) { dentro[idx] = 1; conCota++; }
+        } else if (!Number.isNaN(e) && !turf.booleanPointInPolygon(punto, mascara)) {
+          elev[idx] = NaN;
+          continue;
+        }
+      }
+      if (e < elev_min) elev_min = e;
+      if (e > elev_max) elev_max = e;
+    }
+  }
+  return { dentro, elev_min, elev_max, cobertura: nodos > 0 ? conCota / nodos : null };
+}
+
 // ─── API pública ─────────────────────────────────────────────────────────────
 
 /**
@@ -385,61 +534,17 @@ export async function obtenerGrillaDensa(
 ): Promise<GrillaElevacion | null> {
   if (mojones.length < 3 || typeof document === 'undefined') return null;
 
-  // Bbox con margen del 8%
-  const lats = mojones.map(m => m.lat);
-  const lngs = mojones.map(m => m.lng);
-  let latMin = Math.min(...lats), latMax = Math.max(...lats);
-  let lngMin = Math.min(...lngs), lngMax = Math.max(...lngs);
-  const mLat = (latMax - latMin) * 0.08 || 0.001;
-  const mLng = (lngMax - lngMin) * 0.08 || 0.001;
-  latMin -= mLat; latMax += mLat; lngMin -= mLng; lngMax += mLng;
-
-  const latC = (latMin + latMax) / 2;
-  const anchoM = (lngMax - lngMin) * 111_320 * Math.cos(latC * Math.PI / 180);
-  const altoM  = (latMax - latMin) * 111_320;
-
-  // Grilla proporcional al bbox, eje mayor = resolucion
-  let cols: number, rows: number;
-  if (anchoM >= altoM) {
-    cols = resolucion;
-    rows = Math.max(20, Math.round(resolucion * (altoM / anchoM)));
-  } else {
-    rows = resolucion;
-    cols = Math.max(20, Math.round(resolucion * (anchoM / altoM)));
-  }
+  const ventana = ventanaDe(recuadroDelPredio(mojones), resolucion);
+  const { latMin, latMax, lngMin, lngMax, rows, cols } = ventana;
+  const { latC, anchoM, altoM } = medidasM(ventana);
 
   // Fuente preferida: GLO-30 server-side. Si falla, tiles Terrarium (abajo).
   const dem = await grillaDemRemota(latMin, latMax, lngMin, lngMax, cols, rows);
   if (dem) {
-    const coordsMask = mojones.map(m => [m.lng, m.lat] as [number, number]);
-    coordsMask.push(coordsMask[0]!);
-    // Dos polígonos y no uno: el del predio decide qué se INFORMA, el escalado
-    // 1,15 decide hasta dónde hay dato para CALCULAR.
-    let predio:  ReturnType<typeof turf.polygon> | null = null;
-    let mascara: ReturnType<typeof turf.polygon> | null = null;
-    try {
-      predio  = turf.polygon([coordsMask]);
-      mascara = turf.transformScale(predio, 1.15) as ReturnType<typeof turf.polygon>;
-    } catch { predio = null; mascara = null; }
-    const elev = dem.elev;
-    const dentro = predio ? new Uint8Array(rows * cols) : undefined;
-    let elev_min = Infinity, elev_max = -Infinity;
-    for (let r = 0; r < rows; r++) {
-      const lat = latMin + (r / (rows - 1)) * (latMax - latMin);
-      for (let c = 0; c < cols; c++) {
-        const idx = r * cols + c;
-        if (Number.isNaN(elev[idx]!)) continue;
-        const lng = lngMin + (c / (cols - 1)) * (lngMax - lngMin);
-        const punto = turf.point([lng, lat]);
-        if (mascara && !turf.booleanPointInPolygon(punto, mascara)) { elev[idx] = NaN; continue; }
-        if (dentro && predio && turf.booleanPointInPolygon(punto, predio)) dentro[idx] = 1;
-        const e = elev[idx]!;
-        if (e < elev_min) elev_min = e;
-        if (e > elev_max) elev_max = e;
-      }
-    }
+    const { elev } = dem;
+    const { dentro, elev_min, elev_max } = recortarAlPredio(elev, ventana, mojones);
     if (isFinite(elev_min) && elev_max - elev_min >= 0.5)
-      return { rows, cols, latMin, latMax, lngMin, lngMax, elev, dentro, elev_min, elev_max,
+      return { ...ventana, elev, dentro, elev_min, elev_max,
         fuente: dem.fuente, muestreo: dem.muestreo, mesetas: dem.mesetas,
         paso_fuente_m: dem.paso_fuente_m };
   }
@@ -472,16 +577,6 @@ export async function obtenerGrillaDensa(
   await Promise.all(jobs);
   if (tiles.size === 0) return null;
 
-  // Máscara: polígono escalado 1.15 (curvas con un poco de contexto alrededor)
-  const coords = mojones.map(m => [m.lng, m.lat] as [number, number]);
-  coords.push(coords[0]!);
-  let poligonoPredio:  ReturnType<typeof turf.polygon> | null = null;
-  let poligonoMascara: ReturnType<typeof turf.polygon> | null = null;
-  try {
-    poligonoPredio  = turf.polygon([coords]);
-    poligonoMascara = turf.transformScale(poligonoPredio, 1.15) as ReturnType<typeof turf.polygon>;
-  } catch { poligonoPredio = null; poligonoMascara = null; }
-
   // Muestrear con bilineal sobre el espacio de píxeles global
   function muestrear(lat: number, lng: number): number {
     const gx = lngAPxGlobal(lng, z) - 0.5;
@@ -508,33 +603,20 @@ export async function obtenerGrillaDensa(
     return a + (b - a) * fy;
   }
 
-  const elev = new Float64Array(rows * cols).fill(NaN);
-  const dentro = poligonoPredio ? new Uint8Array(rows * cols) : undefined;
-  let elev_min = Infinity, elev_max = -Infinity;
-
+  const elev = new Float64Array(rows * cols);
   for (let r = 0; r < rows; r++) {
     const lat = latMin + (r / (rows - 1)) * (latMax - latMin);
     for (let c = 0; c < cols; c++) {
-      const lng = lngMin + (c / (cols - 1)) * (lngMax - lngMin);
-      const punto = turf.point([lng, lat]);
-      if (poligonoMascara && !turf.booleanPointInPolygon(punto, poligonoMascara)) continue;
-      const e = muestrear(lat, lng);
-      if (isNaN(e)) continue;
-      elev[r * cols + c] = e;
-      if (dentro && poligonoPredio && turf.booleanPointInPolygon(punto, poligonoPredio)) dentro[r * cols + c] = 1;
-      if (e < elev_min) elev_min = e;
-      if (e > elev_max) elev_max = e;
+      elev[r * cols + c] = muestrear(lat, lngMin + (c / (cols - 1)) * (lngMax - lngMin));
     }
   }
-
+  const { dentro, elev_min, elev_max } = recortarAlPredio(elev, ventana, mojones);
   if (!isFinite(elev_min) || elev_max - elev_min < 0.5) return null;
 
-  return { rows, cols, latMin, latMax, lngMin, lngMax, elev, dentro, elev_min, elev_max, fuente: 'terrarium' };
+  return { ...ventana, elev, dentro, elev_min, elev_max, fuente: 'terrarium' };
 }
 
 // ─── Grilla de hidrología (sin recorte al predio) ────────────────────────────
-
-export interface BBox { latMin: number; latMax: number; lngMin: number; lngMax: number; }
 
 /**
  * Grilla densa de elevación sobre un bbox explícito, SIN enmascarar al polígono
@@ -552,19 +634,8 @@ export async function obtenerGrillaHidro(
   const { latMin, latMax, lngMin, lngMax } = bbox;
   if (!(latMax > latMin) || !(lngMax > lngMin)) return null;
 
-  const latC = (latMin + latMax) / 2;
-  const anchoM = (lngMax - lngMin) * 111_320 * Math.cos(latC * Math.PI / 180);
-  const altoM  = (latMax - latMin) * 111_320;
-
-  // Grilla proporcional al bbox, eje mayor = resolucion
-  let cols: number, rows: number;
-  if (anchoM >= altoM) {
-    cols = resolucion;
-    rows = Math.max(20, Math.round(resolucion * (altoM / anchoM)));
-  } else {
-    rows = resolucion;
-    cols = Math.max(20, Math.round(resolucion * (anchoM / altoM)));
-  }
+  const { latC, anchoM, altoM } = medidasM(bbox);
+  const { rows, cols } = ventanaDe(bbox, resolucion);
 
   // Fuente preferida: GLO-30 server-side (sin máscara). Si falla, Terrarium (abajo).
   const dem = await grillaDemRemota(latMin, latMax, lngMin, lngMax, cols, rows);
@@ -660,10 +731,11 @@ export function elevEnGrilla(g: GrillaElevacion, lat: number, lng: number): numb
   return elev[r * cols + c] ?? NaN;
 }
 
-/** Grilla 10×10 a partir del shader existente (fallback offline). */
+/** La grilla que hay en un sombreado ya calculado, con la fuente de la que salió. */
 export function grillaDesdeShader(shader: {
   celdas: Array<{ row: number; col: number; latMin: number; latMax: number; lngMin: number; lngMax: number; elevation: number; dentro?: boolean }>;
   elev_min: number; elev_max: number;
+  fuente?: FuenteRelieve; paso_fuente_m?: number;
 }): GrillaElevacion | null {
   const { celdas } = shader;
   if (celdas.length === 0) return null;
@@ -699,5 +771,7 @@ export function grillaDesdeShader(shader: {
     if (dentro && c.dentro) dentro[i] = 1;
   }
 
-  return { rows, cols, latMin, latMax, lngMin, lngMax, elev, dentro, elev_min: shader.elev_min, elev_max: shader.elev_max };
+  return { rows, cols, latMin, latMax, lngMin, lngMax, elev, dentro,
+    elev_min: shader.elev_min, elev_max: shader.elev_max,
+    fuente: shader.fuente, paso_fuente_m: shader.paso_fuente_m };
 }

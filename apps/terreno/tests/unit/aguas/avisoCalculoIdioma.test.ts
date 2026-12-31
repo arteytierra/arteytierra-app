@@ -201,6 +201,7 @@ function todas(): { avisos: Aviso[]; rotulos: string[] } {
   // El relieve escalonado, en sus dos causas.
   contexto({ relieve: { mesetas: 0.4, caida_por_nodo_m: 1.2, muestreo: 'por_nodo' } });
   contexto({ relieve: { mesetas: 0.4, caida_por_nodo_m: 1.2, muestreo: 'bilineal' } });
+  contexto({ relieve: { arbolado_pct: 23.4 } });
   // Un DEM de 30 m sobre 10 ha entra en 10 celdas de lado; sobre 40, en 21.
   contexto({ fuenteDem: 'glo30', area_ha: 10, objeto: 'cuenca' });
   contexto({ fuenteDem: 'glo30', area_ha: 40, objeto: 'espejo' });
@@ -394,16 +395,16 @@ describe('el contrato AvisoCalculo habla por plantillas', () => {
     expect(ajenas.sort()).toEqual(Object.values(PRESTADA).sort());
   });
 
-  it('LAS CIENTO SETENTA Y CINCO ORACIONES SON LAS QUE DICEN SER', () => {
+  it('LAS CIENTO SETENTA Y SIETE ORACIONES SON LAS QUE DICEN SER', () => {
     // El recuento no es decoración: es el que dice cuántas oraciones hay que
     // escribir en portugués, y el que avisa que una plantilla nueva entró sin
     // que nadie la cuente.
-    expect(AVISOS_HIDRO).toHaveLength(37);
+    expect(AVISOS_HIDRO).toHaveLength(39);
     expect(AVISOS_SALUD).toHaveLength(83);
     expect(AVISOS_CAUCE).toHaveLength(16);
     expect(AVISOS_PAPEL).toHaveLength(12);
     expect(AVISOS_CAMELLON).toHaveLength(27);
-    expect(DECLARADAS.size).toBe(175);
+    expect(DECLARADAS.size).toBe(177);
   });
 });
 

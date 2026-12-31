@@ -90,6 +90,13 @@ describe('yaArchivada', () => {
     expect(yaArchivada({ ...INPUTS, poligonoId: 'p2' }, [crear()])).toBeNull();
   });
 
+  it('el mismo cuello medido con el satélite y con un vuelo son dos candidatos', () => {
+    const conVuelo = { ...INPUTS, relieve: { fuente: 'usuario', archivo: 'bajo.tif' } as const };
+    expect(yaArchivada(conVuelo, [crear()])).toBeNull();
+    // Las archivadas de antes no dicen el relieve, y era el de la app.
+    expect(yaArchivada({ ...INPUTS, relieve: { fuente: 'glo30' } }, [crear()])).not.toBeNull();
+  });
+
   it('sin nivel no hay comparación posible y no se da por archivada', () => {
     const r = crear();
     expect(yaArchivada({ ...INPUTS, nivel: null }, [r])).toBeNull();

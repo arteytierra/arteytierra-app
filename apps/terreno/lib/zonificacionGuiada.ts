@@ -115,7 +115,7 @@
 import * as turf from '@turf/turf';
 import type { Aviso } from './aviso';
 import { CATEGORIAS_ZONA, type CategoriaZona, type Zona } from './zonificacion';
-import type { GrillaElevacion } from './grillaElevacion';
+import { extremosDeCota, type GrillaElevacion } from './grillaElevacion';
 import {
   BUFFER_ES_POR_ORILLA, bufferCauce, type PropositoBuffer,
   evaluarEmplazamiento, indiceDePunto, type ContextoEmplazamiento,
@@ -635,7 +635,7 @@ export function geometriaDeZona(
 
   // Pendientes y elevaciones de la zona.
   const pends = idx.map(i => (pend[i] ?? 0) * 100).sort((a, b) => a - b);
-  const elevs = idx.map(i => g.elev[i]!);
+  const cotas = extremosDeCota(idx.map(i => g.elev[i]!));
   const mediana = pends[Math.floor(pends.length / 2)] ?? 0;
   const pendMax = pends[pends.length - 1] ?? 0;
 
@@ -710,8 +710,8 @@ export function geometriaDeZona(
     rumbo_bajada_deg: rumbo === null ? null : Math.round(rumbo),
     lambda_m: r1(lambda),
     ancho_m: r1(ancho),
-    elev_min_m: r1(Math.min(...elevs)),
-    elev_max_m: r1(Math.max(...elevs)),
+    elev_min_m: r1(cotas.min),
+    elev_max_m: r1(cotas.max),
     centro: (() => {
       try {
         const cm = turf.centerOfMass(poly);
@@ -898,7 +898,7 @@ export function verificarZona(
         requisitos.push({
           titulo: { clave: 'Pérdida de suelo: {tasa} t/ha/año, {veces}× la tolerancia', datos: { tasa: erosion.t_ha_anio, veces: erosion.veces_tolerancia } },
           detalle: { clave: 'Con la pendiente mediana de esta zona ({pend} %) y su propia longitud de ladera ({ladera} m), la USLE da {tasa} t/ha/año, contra la tolerancia de referencia de {tolerancia} t/ha/año. La banda va de {desde} a {hasta}: el producto de cinco aproximaciones no da un punto.', datos: { pend: geometria.pend_mediana_pct, ladera: geometria.lambda_m, tasa: erosion.t_ha_anio, tolerancia: TOLERANCIA_T_HA, desde: erosion.min_t_ha, hasta: erosion.max_t_ha } },
-          fuente: 'USLE (Wischmeier & Smith), vía lib/usle.ts',
+          fuente: 'USLE (Wischmeier & Smith)',
         });
       }
       if (geometria.lambda_m >= LAMBDA_MAX_M) {

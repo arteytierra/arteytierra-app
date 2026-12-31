@@ -4,9 +4,11 @@ import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useCallback, useEffect, useRef } from 'react';
 import { Mountain, Loader2, ArrowDown, ArrowRight, Grid3x3 } from 'lucide-react';
 import { obtenerTopografia, rotuloResolucion, topografiaConGrillaDensa, type DatosTopografia } from '@/lib/topografia';
+import { avisoRelieveConArboles, type RelieveMedido } from '@/lib/hidrologiaPredio';
 import type { DatosShader } from '@/lib/shaders';
 import type { Mojon } from '@/lib/types';
 import { useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { AvisoSueloObra } from './AvisoSueloObra';
 
 interface Props {
   mojones:  Mojon[];
@@ -33,6 +35,8 @@ interface Props {
    * prendió en Capas— y entonces el panel tiene que usarlo sin volver a pedirlo.
    */
   shader:   DatosShader | null;
+  /** Cómo llegó el relieve: de acá sale si está midiendo copas de árboles. */
+  relieve?: RelieveMedido | null;
 }
 
 /**
@@ -57,8 +61,9 @@ function PuntosExtremos({ datos }: { datos: DatosTopografia }) {
   );
 }
 
-export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando, error, onError, onFetchShader, shaderCargando, shader }: Props) {
+export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando, error, onError, onFetchShader, shaderCargando, shader, relieve = null }: Props) {
   const t = useTextos();
+  const avisoArboles = avisoRelieveConArboles(relieve?.arbolado_pct);
   const oracion = useOracion();
   const falla = useFalla();
   const handleCargar = useCallback(async () => {
@@ -135,6 +140,8 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
       {error && (
         <p className="text-xs text-danger-500 bg-danger-500/8 px-3 py-2 rounded-lg">{error}</p>
       )}
+
+      {datos && avisoArboles && <AvisoSueloObra aviso={avisoArboles} />}
 
       {datos && (
         <>

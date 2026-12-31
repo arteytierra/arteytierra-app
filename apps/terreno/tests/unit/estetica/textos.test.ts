@@ -903,7 +903,7 @@ const BLOQUES_INDIRECTOS: Array<{
   //
   // `salvo` en dos lugares. En `DEM_PARA_IMPORTAR` el campo `fuente` es el
   // nombre del producto de cada instituto —`IGN — MDE-Ar, 5 m`,
-  // `INPE — TOPODATA, 30 m`—, que por el §4.2 no se traduce nunca; el `pais`
+  // `INGV — TINITALY, 10 m`—, que por el §4.2 no se traduce nunca; el `pais`
   // y el `donde` sí. En `CAPTURAS` el `archivo` es el nombre del `.webp` y lo
   // que se lee es el `alt`, que es lo que escucha un lector de pantalla.
   //
@@ -944,7 +944,10 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/entorno.ts',                nombre: 'FALLAS_ENTORNO' },
   { rel: 'lib/suelos.ts',                 nombre: 'FALLAS_SUELO' },
   { rel: 'lib/wayback.ts',                nombre: 'FALLAS_WAYBACK' },
-  { rel: 'lib/geotiffImport.ts',          nombre: 'FALLAS_GEOTIFF' },
+  { rel: 'lib/geotiffUbicacion.ts',       nombre: 'FALLAS_GEOTIFF' },
+  { rel: 'lib/demImport.ts',              nombre: 'AVISOS_DEM' },
+  { rel: 'hooks/useRelievePropio.ts',     nombre: 'AVISOS_RELIEVE_PROPIO' },
+  { rel: 'lib/represa.ts',                nombre: 'AVISOS_RELIEVE_REPRESA' },
   { rel: 'lib/importar.ts',               nombre: 'FALLAS_IMPORTAR' },
   { rel: 'lib/proyectos.ts',              nombre: 'FALLAS_PROYECTO' },
   { rel: 'lib/caminos.ts',                nombre: 'fetchPerfilElevacion' },
@@ -1854,11 +1857,11 @@ function desescapar(crudo: string): string {
  * nada.
  *
  * Y la oración de respaldo de un error atrapado: `falla(e, 'No se pudo …')` y
- * `avisoDeFalla(e, '…')` la traducen por dentro.
+ * `avisoDeFalla(e, '…')` —o `avisoDeArchivo`— la traducen por dentro.
  */
 function clavesDe(fuente: string): string[] {
   const out: string[] = [];
-  const re = /\b(?:tr?\(|(?:falla|avisoDeFalla)\(\s*\w+\s*,)\s*(['"])((?:[^\\\n]|\\.)*?)\1/g;
+  const re = /\b(?:tr?\(|(?:falla|avisoDeFalla|avisoDeArchivo)\(\s*\w+\s*,)\s*(['"])((?:[^\\\n]|\\.)*?)\1/g;
   for (const m of fuente.matchAll(re)) {
     const crudo = m[2];
     if (crudo) out.push(desescapar(crudo));
@@ -2104,6 +2107,15 @@ describe('los textos traducidos', () => {
     const repetidas = claves.filter((k, i) => claves.indexOf(k) !== i);
     expect([...new Set(repetidas)], `escritas dos veces:\n${repetidas.join('\n')}`)
       .toEqual([]);
+  });
+
+  /**
+   * Cinco textos de pantalla y de papel mandaban a leer un archivo del código:
+   * «(ver `etapas.ts`)» salía al pie de la planilla de replanteo.
+   */
+  it('NINGÚN TEXTO MANDA A LEER UN ARCHIVO DEL CÓDIGO', () => {
+    const nombran = Object.entries(pt).flat().filter(s => /\b[\w/-]+\.(tsx?|mjs|sql)\b/.test(s));
+    expect(nombran).toEqual([]);
   });
 
   it('NINGUNA TRADUCCIÓN ESTÁ VACÍA', () => {

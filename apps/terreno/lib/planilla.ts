@@ -271,7 +271,7 @@ export const PLANTILLAS_PLANILLA = {
   nota_cota_terminada: 'Toda estaca de construcción se marca con la cota terminada: «All construction stakes should be set and marked to show finish elevation» (TR-62).',
   nota_antes_de_la_maquina: 'El replanteo va antes de que entre la máquina, no en paralelo: «Each job must be adequately and clearly staked before construction is started» (AH-590).',
   nota_notas_apretadas: 'Las anotaciones apretadas producen errores. TR-62 lo dice así: «Crowded notes are difficult to read and can cause errors». Si la planilla no alcanza, se sigue en otra hoja con el número de página.',
-  nota_humedad_del_relleno: 'La humedad del relleno se controla con la mano y no hace falta laboratorio: la especificación de terraplén dice que, bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Si está muy seco se moja por aspersión; si está muy mojado se espera a que seque. Las dos salidas no son simétricas, y eso decide el calendario de la obra (ver `etapas.ts`).',
+  nota_humedad_del_relleno: 'La humedad del relleno se controla con la mano y no hace falta laboratorio: la especificación de terraplén dice que, bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Si está muy seco se moja por aspersión; si está muy mojado se espera a que seque. Las dos salidas no son simétricas, y eso decide el calendario de la obra.',
 
   // ── El armado genérico ──
   intervalo_recortado: 'Se pidieron estacas cada {pedido} m y la planilla las puso cada {puesto} m: AH-590 fija el intervalo en 100 pies o menos, y es un máximo, no una sugerencia.',

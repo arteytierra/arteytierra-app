@@ -9,6 +9,7 @@
  * la ráfaga de diseño desagregada, `tormenta.ts`) y el ancho de vertedero
  * necesario. Valores orientativos de diseño preliminar.
  */
+import type { FuenteRelieve } from './grillaElevacion';
 import type { DatosShader, CeldaShader } from './shaders';
 import { duracionDeDiseno, laminaDuracion, intensidadDuracion, caudalPicoRacional } from './tormenta';
 
@@ -25,6 +26,12 @@ export interface Cuenca {
   elev_salida:  number;
   elev_max:     number;
   outlet:       { lat: number; lng: number };
+  /**
+   * De qué relieve salió. Es siempre el de la app, aunque haya uno propio cargado:
+   * la cuenca mira más allá del terreno, donde el archivo no llega. Las guardadas
+   * antes del 31/12/2026 no lo traen.
+   */
+  fuente?:      FuenteRelieve;
 }
 
 /** Celda más cercana a un punto (para ubicar la salida desde un clic). */

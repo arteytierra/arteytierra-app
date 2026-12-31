@@ -41,7 +41,9 @@ import {
   type ModeloDeclarado, type RenglonRelevamiento,
 } from '../lib/modeloDeclarado';
 import { useTextos, useTextosRicos } from '../lib/contextoIdioma';
-import { traducirAviso } from '../lib/textos';
+import { arboladoQueTapa } from '../lib/grillaElevacion';
+import { avisoRelieveConArboles } from '../lib/hidrologiaPredio';
+import { traducirAviso, traducirParrafo } from '../lib/textos';
 import type { Traductor } from '@arteytierra/i18n/catalogo';
 import type { DatosTopografia } from '../lib/topografia';
 import type { Mojon } from '../lib/types';
@@ -86,11 +88,13 @@ export const MAGNITUD_EN_ORACION: Readonly<Record<string, string>> = {
 interface Props {
   mojones:  readonly Mojon[];
   topo?:    DatosTopografia | null;
+  /** Qué parte del predio tiene árboles, si se midió la cobertura. */
+  arboladoPct?: number | null;
   /** número o letra de la sección, para encajar con la numeración del informe */
   numero?:  string;
 }
 
-export function ModeloDeclaradoAnexo({ mojones, topo, numero = 'B' }: Props) {
+export function ModeloDeclaradoAnexo({ mojones, topo, arboladoPct = null, numero = 'B' }: Props) {
   const t = useTextos();
   const tr = useTextosRicos();
 
@@ -99,6 +103,9 @@ export function ModeloDeclaradoAnexo({ mojones, topo, numero = 'B' }: Props) {
   });
 
   const inc = incertidumbreDeCota(topo?.fuenteRelieve, topo?.pendiente_pct, topo?.pasoFuenteM);
+  // El ± publicado es el del modelo contra lo que mide, y donde hay árboles lo que
+  // mide es la copa: la distancia hasta el suelo no está adentro de ese intervalo.
+  const conArboles = avisoRelieveConArboles(arboladoQueTapa(topo?.fuenteRelieve, arboladoPct));
   const desnivel = topo
     ? declararDesnivel({
         cota_alta_m: topo.elev_max,
@@ -156,6 +163,11 @@ export function ModeloDeclaradoAnexo({ mojones, topo, numero = 'B' }: Props) {
                 })}
             {inc.exactitud?.salvedad && <> {t(inc.exactitud.salvedad)}</>}
           </li>
+          {conArboles && (
+            <li className="text-clay-800">
+              {traducirAviso(t, conArboles.titulo)}. {traducirParrafo(t, conArboles.detalle)}
+            </li>
+          )}
           <li>
             <span className="font-medium text-ink-800">{t('Corrimiento de cada mojón:')}</span>{' '}
             {tr(

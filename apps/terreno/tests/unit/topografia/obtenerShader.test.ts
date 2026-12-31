@@ -30,6 +30,7 @@ function shaderFalso(marca: number): DatosShader {
 const DEM_FALSO = {
   grilla: grillaDesdeFn(5, 5, (r) => 800 + r),
   ancho: 5, alto: 5, pasoM: 1,
+  paraPredio: async () => DEM_FALSO,
 } as unknown as DEMImportado;
 
 /** Dobles de las cuatro dependencias. Por defecto todas fallan: cada test prende la suya. */
@@ -71,6 +72,21 @@ describe('obtenerShader — cascada de fuentes', () => {
     const r = await obtenerShader(PREDIO, { demPropio: DEM_FALSO }, d);
 
     expect(r).toMatchObject({ ok: true, via: 'grilla_densa' });
+  });
+
+  it('UN ARCHIVO QUE NO CUBRE ESTE PREDIO NO DEJA SIN RELIEVE', async () => {
+    const d = deps({
+      obtenerGrillaDensa: vi.fn(async () => grillaDesdeFn(5, 5, (r) => 800 + r)),
+      shaderDesdeGrilla:  vi.fn(() => shaderFalso(6)),
+    });
+    const deOtroLado = {
+      ...DEM_FALSO, paraPredio: async () => { throw new Error('no cubre'); },
+    } as unknown as DEMImportado;
+    const r = await obtenerShader(PREDIO, { demPropio: deOtroLado }, d);
+
+    expect(r).toMatchObject({ ok: true, via: 'grilla_densa' });
+    // Y no se dibuja con la grilla del predio anterior.
+    expect(d.shaderDesdeDEM).not.toHaveBeenCalled();
   });
 
   it('si la grilla densa explota, cae al muestreo 10×10 y NO queda en error', async () => {

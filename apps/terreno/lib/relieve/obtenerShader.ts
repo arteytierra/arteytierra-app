@@ -9,9 +9,9 @@
  * enciende es problema del componente, no de la cascada.
  *
  * El orden de las fuentes va de más a menos resolución:
- *   1. DEM propio (dron / estación total) — si el usuario cargó uno, manda.
- *   2. Grilla densa desde tiles Terrarium — cientos de celdas, sin API externa.
- *   3. Muestreo 10×10 vía OpenTopoData — el piso, siempre disponible.
+ *   1. Relieve propio (dron, relevamiento, hoja oficial): si hay uno, manda.
+ *   2. Grilla densa de `/api/dem`: el modelo nacional donde hay, y GLO-30.
+ *   3. Muestreo 10×10 vía OpenTopoData: el piso, siempre disponible.
  */
 import {
   fetchShader,
@@ -74,11 +74,16 @@ export async function obtenerShader(
 
   const { demPropio = null, detallado = true, resolucion = 100 } = opciones;
 
-  // 1. DEM propio. Si no alcanza para armar el shader (grilla degenerada o
-  //    predio fuera del archivo), se sigue con las fuentes satelitales.
+  // 1. Relieve propio. Si el archivo no cubre este predio, o no alcanza para
+  //    armar el shader, se sigue con las fuentes satelitales.
   if (demPropio) {
-    const ds = deps.shaderDesdeDEM(demPropio.grilla, mojones);
-    if (ds) return { ok: true, datos: ds, via: 'dem_propio' };
+    try {
+      const { grilla } = await demPropio.paraPredio(mojones);
+      const ds = deps.shaderDesdeDEM(grilla, mojones);
+      if (ds) return { ok: true, datos: ds, via: 'dem_propio' };
+    } catch {
+      /* no lo cubre */
+    }
   }
 
   // 2. Grilla densa. Es red: puede fallar entera, y eso no es un error del

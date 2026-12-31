@@ -58,7 +58,7 @@
  */
 import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { calcularMetricas } from './geometria';
-import { intervaloConfiableRemoto } from './curvasNivel';
+import { intervaloConfiable } from './curvasNivel';
 import {
   ETIQUETA_RELIEVE, PASO_RELIEVE,
   type FuenteRelieve,
@@ -105,6 +105,8 @@ export const PLANTILLAS_MODELO = {
     'No hay una exactitud publicada para «un clic sobre una imagen satelital»: el corrimiento de cada mojón lo declara quien dibuja, y de ahí sale todo lo demás.',
   sin_exactitud_publicada:
     'No se leyó la exactitud vertical publicada de {modelo}. acequia tiene su propio criterio de intervalo de curva confiable ({intervalo} m para este modelo), pero eso dice cada cuánto tiene sentido dibujar una curva, no cuánto puede estar errada una cota: usarlo acá sería inventar una exactitud.',
+  sin_exactitud_del_archivo:
+    'El relieve es el archivo que cargaste, y un GeoTIFF no dice con qué exactitud mide la altura. La informa quien hizo el relevamiento: sin ese dato, los desniveles y los volúmenes salen sin su ±.',
   sin_base_declarada:
     '{modelo} publica una exactitud vertical relativa de {relativa} m al 90 %, pero sin decir sobre qué distancia vale. El error entre dos celdas vecinas no es el mismo que entre dos celdas a 100 km, así que ese número no se puede propagar a un desnivel ni a un volumen.',
   sin_relativa_publicada:
@@ -866,11 +868,13 @@ export function incertidumbreDeCota(
   if (!exactitud) {
     return {
       u_absoluta: null, u_relativa: null, u_sesgo: null, etiqueta, paso_m, exactitud: null,
-      motivo: {
-        clave: PLANTILLAS_MODELO.sin_exactitud_publicada,
-        datos: { intervalo: intervaloConfiableRemoto(paso_m) },
-        rotulos: { modelo: etiqueta },
-      },
+      motivo: f === 'usuario'
+        ? { clave: PLANTILLAS_MODELO.sin_exactitud_del_archivo }
+        : {
+          clave: PLANTILLAS_MODELO.sin_exactitud_publicada,
+          datos: { intervalo: intervaloConfiable(paso_m) },
+          rotulos: { modelo: etiqueta },
+        },
     };
   }
   if (exactitud.le90_rel_m == null) {

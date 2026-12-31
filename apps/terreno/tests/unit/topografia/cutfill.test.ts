@@ -31,6 +31,17 @@ describe('rangoElevacionPoligono', () => {
     ];
     expect(rangoElevacionPoligono(g, fuera)).toBeNull();
   });
+
+  // `Math.min(...cotas)` revienta por cantidad de argumentos, y un relieve propio
+  // puede poner doscientas mil adentro del espejo.
+  it('TODO EL PREDIO EN UN RELIEVE PROPIO ENTRA', () => {
+    const fino = grillaDesdeFn(512, 512, (r, c) => 100 + r * 0.02 + c * 0.01, BBOX_DEFECTO);
+    const r = rangoElevacionPoligono(fino, poly)!;
+    expect(r.celdas).toBe(512 * 512);
+    expect(r.min).toBe(100);
+    expect(r.max).toBeCloseTo(100 + 511 * 0.03, 9);
+    expect(calcularEmbalse(fino, poly, 105)!.nivelAgua_m).toBe(105);
+  });
 });
 
 describe('calcularEmbalse', () => {

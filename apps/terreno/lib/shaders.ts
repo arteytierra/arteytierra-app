@@ -508,37 +508,16 @@ function recorteAlPredio(
 // ─── Puente: DatosShader desde un DEM propio importado ────────────────────────
 
 /**
- * Construye un DatosShader a partir de un modelo de elevación PROPIO importado
- * (`lib/demImport.ts`), para que el relevamiento del usuario alimente no solo las
- * curvas de nivel sino también el sombreado de pendientes y todo lo derivado
- * (escorrentías, aptitud, master plan, cut&fill, keyline, viewshed, sombras).
- * Se remuestrea a un tamaño manejable y, si hay mojones, se recorta al predio.
- * Marca la fuente como 'usuario' (para la atribución del chip/informe).
+ * El sombreado de un relieve propio (`lib/demImport.ts`): el mismo camino que el
+ * de cualquier otra fuente, con la grilla bajada antes a un tamaño manejable.
+ *
+ * Conserva las celdas del halo. Hasta el 31/12/2026 las tiraba, y sin la ladera
+ * de donde baja el agua las escorrentías del relieve propio nacían en el
+ * alambrado.
  */
 export function shaderDesdeDEM(
   grilla:   GrillaElevacion,
   mojones?: Array<{ lat: number; lng: number }>,
 ): DatosShader | null {
-  const g  = remuestrearGrilla({ ...grilla, fuente: 'usuario' }, 120);
-  const ds = shaderDesdeGrilla(g);
-  if (!ds) return null;
-  if (!mojones || mojones.length < 3) return { ...ds, fuente: 'usuario' };
-
-  const anillo = mojones.map(m => [m.lng, m.lat] as [number, number]);
-  anillo.push(anillo[0]!);
-  let poly: ReturnType<typeof turf.polygon>;
-  try { poly = turf.polygon([anillo]); } catch { return { ...ds, fuente: 'usuario' }; }
-
-  const dentro = ds.celdas.filter(c =>
-    turf.booleanPointInPolygon(turf.point([(c.lngMin + c.lngMax) / 2, (c.latMin + c.latMax) / 2]), poly));
-  if (dentro.length < 4) return { ...ds, fuente: 'usuario' };
-
-  const elevs = dentro.map(c => c.elevation);
-  return {
-    celdas:   dentro,
-    elev_min: Math.min(...elevs),
-    elev_max: Math.max(...elevs),
-    pend_max: Math.max(...dentro.map(c => c.pendiente_pct), 1),
-    fuente:   'usuario',
-  };
+  return shaderDesdeGrilla(remuestrearGrilla(grilla, 120), mojones);
 }

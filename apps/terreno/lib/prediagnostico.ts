@@ -115,7 +115,7 @@ export const PLANTILLAS_PREDIAGNOSTICO = {
 /** Las fuentes que son una descripción y no una cita: ésas sí se traducen. */
 export const FUENTES_PREDIAGNOSTICO = {
   power: 'NASA POWER — climatología 1981-2023, grilla de ~50 km, consultada por punto',
-  coef: 'Coeficiente de escorrentía anual orientativo por grupo hidrológico y cobertura (tabla de lib/cuenca.ts; es una fracción media del año y no el CN de una tormenta, y en suelos que se agrietan se sabe alta)',
+  coef: 'Coeficiente de escorrentía anual orientativo por grupo hidrológico y cobertura (es una fracción media del año y no el CN de una tormenta, y en suelos que se agrietan se sabe alta)',
 } as const;
 
 const FUENTE_POWER: FuenteCitada = {

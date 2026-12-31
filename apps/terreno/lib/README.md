@@ -53,9 +53,11 @@ libremente; tocar sólo con intención explícita y validación:
 | `shaders.ts` | Shaders topográficos: elevación + pendiente. |
 | `curvasNivel.ts` | Curvas de nivel vectoriales (Marching Squares) sobre `GrillaElevacion`. |
 | `topografia.ts` | Elevaciones desde OpenTopoData (SRTM 30m). |
-| `demImport.ts` | Importar DEM propio (GeoTIFF 1 banda: dron, etc.). |
-| `demExport.ts` | Exportar el DEM activo a formatos GIS. |
-| `geotiffImport.ts` | Importar GeoTIFF (ortofoto de dron o MDE IGN). |
+| `geotiffUbicacion.ts` | **Dónde cae cada píxel de un GeoTIFF.** Cada nodo se proyecta de ida y se lee en su lugar: antes se ubicaba por las cuatro esquinas, y en una faja de POSGAR un vuelo de 1 km quedaba corrido hasta 10 m y una hoja de 10 km hasta 106 m. Una proyección que no está en la lista se rechaza, no se adivina. |
+| `elevacion/remuestreo.ts` | De píxeles a nodos: bilineal si el archivo es más grueso que la grilla, promedio si es más fino. Pegado a un hueco promedia de a pares opuestos, para no correr la cota hacia el lado que tiene dato. |
+| `demImport.ts` | El relieve propio. `abrirDEM` lee sólo lo que cubre el predio, por tandas, y dice cuánto cubre, qué paso le quedó y si hay que recalcular; `paraPredio` rearma la grilla si se cambia de proyecto. No se guarda con el proyecto. |
+| `demExport.ts` | Exportar el DEM activo a GeoTIFF y XYZ. Lo que sale vuelve a entrar en el mismo lugar: hay una prueba de ida y vuelta. |
+| `geotiffImport.ts` | La ortofoto de fondo, enderezada con la misma cuenta que el relieve. |
 | `keyline.ts` | Análisis Keyline (P.A. Yeomans) orientativo desde grilla densa. |
 | `keylineGeometria.ts` | Los criterios publicados del patrón Keyline: la banda de deriva del surco, el giro del tractor, el headland, la aptitud de la pendiente y la simplificación de la directriz. |
 | `modeloDeclarado.ts` | **Cuanto puede valer cada numero**, y que habria que ir a medir para que valga menos. Implementa JCGM 100:2008 (el GUM): de una cota publicada a incertidumbre tipica (a/√3), de un intervalo al 90 % a incertidumbre tipica (÷1,64), la **ley de propagacion** con las derivadas evaluadas numericamente, el aporte de cada entrada a la varianza, la expansion por k y el redondeo —dos cifras en la incertidumbre y el valor al mismo lugar—. Trae la exactitud vertical **publicada** de los modelos de elevacion, separada en absoluta y punto a punto, porque el sesgo se cancela en una resta y no se cancela en una suma: propagar la absoluta en un desnivel lo duplica, e ignorar que la cota del agua es UNA celda deja la incertidumbre del vaso cinco veces corta. Y el **pedido de relevamiento** sale de la cuenta: cada medicion se vuelve a propagar y se informa cuanto baja el intervalo. Donde el proveedor no publica exactitud punto a punto con su base, no declara nada. |

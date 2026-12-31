@@ -57,16 +57,16 @@ const RIEL = readFileSync(
  */
 const SIN_ENTRADA = new Map<string, string>([
   ['IGN — MDE-Ar, 5 m', 'nombre del producto del instituto'],
-  ['INPE — TOPODATA, 30 m', 'nombre del producto del instituto'],
-  ['INEGI — Continuo de Elevaciones Mexicano, 15 m', 'nombre del producto'],
-  ['ALOS PALSAR, 12,5 m', 'nombre del producto'],
+  ['Pernambuco — PE3D, LiDAR, 1 m', 'nombre del producto del estado'],
+  ['Espírito Santo — GEOBASES, 2 m', 'nombre del producto del estado'],
+  ['Santa Catarina — SIGSC, 2 m', 'nombre del producto del estado'],
+  ['INEGI — LiDAR, 1,5 m / 5 m', 'nombre del producto del instituto'],
   ['INGV — TINITALY, 10 m', 'nombre del producto del instituto'],
-  ['DGT — MDT, 0,5 a 2 m por zonas', 'nombre del producto del instituto'],
-  ['dsr.inpe.br/topodata', 'es una dirección'],
-  ['inegi.org.mx', 'es una dirección'],
-  ['search.asf.alaska.edu', 'es una dirección'],
+  ['DGT — LiDAR, 0,5 m / 2 m', 'nombre del producto del instituto'],
+  ['pe3d.pe.gov.br', 'es una dirección'],
+  ['geobases.es.gov.br', 'es una dirección'],
+  ['sigsc.sc.gov.br', 'es una dirección'],
   ['tinitaly.pi.ingv.it', 'es una dirección'],
-  ['dgterritorio.gov.pt', 'es una dirección'],
 ]);
 
 /** Cada oración del manual, con el nombre del campo de donde salió. */

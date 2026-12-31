@@ -26,48 +26,30 @@ export interface LineaNivel {
 export interface CurvaNivel { cota: number; lineas: LineaNivel[] }
 
 /**
- * Por debajo de esto las curvas dibujan el ruido del sensor, no el terreno.
+ * El intervalo más fino que se dibuja con un modelo global de 30 m.
  *
- * El modelo de elevación es Terrarium, derivado de SRTM: ~30 m de paso
- * horizontal y varios metros de error absoluto (mejor en error *relativo*
- * entre puntos cercanos, que es lo que importa acá, pero no sub-métrico).
- * Que el formato codifique milímetros no significa que el dato los tenga.
+ * Es un criterio de uso y no sale de ninguna exactitud publicada: esos modelos
+ * se equivocan varios metros en la altura absoluta, pero bastante menos entre un
+ * punto y el de al lado, que es de lo que está hecha una curva. Por debajo de
+ * esto lo que se dibuja es el ruido del modelo.
  */
 export const INTERVALO_CONFIABLE_M = 2;
 
 /**
- * Intervalo mínimo con sentido para un MDE propio de paso `pasoM` metros.
+ * Cuál es el intervalo de curvas más fino que tiene sentido con un relieve de
+ * paso `pasoM` metros, venga de donde venga.
  *
- * Criterio geométrico, no de exactitud: con celdas de `pasoM` no se pueden
- * separar curvas que caigan dentro de media celda — de ahí para abajo lo que
- * se dibuja es la interpolación, no el terreno. Quien importa su propio
- * relevamiento sabe con qué lo voló, así que no le imponemos más que eso.
+ * La regla es geométrica: con celdas de `pasoM` no se separan dos curvas que
+ * caigan en la misma media celda, y de ahí para abajo se dibuja la interpolación.
  *
- *   dron RTK  ~5 cm/px  → 10 cm  (habilita los 25 cm que el satelital no puede)
- *   LiDAR     ~1 m/px   → 50 cm
- *   MDE IGN   ~5 m/px   → 2.5 m
+ *   dron     5 cm → 10 cm (el piso: más fino que eso no se dibuja)
+ *   AHN     50 cm → 25 cm
+ *   LiDAR     1 m → 50 cm
  *
- * Sin MDE propio vale `INTERVALO_CONFIABLE_M`, que es empírico: SRTM tiene
- * 30 m de paso pero exactitud vertical mucho mejor que eso, así que la regla
- * de la media celda no aplica.
+ * Con un modelo de 30 m esa cuenta daría 15 m, que es demasiado estricta por lo
+ * que dice `INTERVALO_CONFIABLE_M`: por eso los 2 m son también el techo.
  */
-export function intervaloConfiablePara(pasoM: number | null): number {
-  if (pasoM == null) return INTERVALO_CONFIABLE_M;
-  return Math.max(0.1, Math.round((pasoM / 2) * 100) / 100);
-}
-
-/**
- * Lo mismo, pero para un modelo REMOTO (satelital o servicio nacional), donde la
- * regla de la media celda no se aplica igual.
- *
- * El motivo está en el comentario de INTERVALO_CONFIABLE_M: SRTM tiene 30 m de
- * paso pero exactitud vertical mucho mejor, así que pedirle media celda daría
- * 15 m —absurdo— cuando en la práctica 2 m funciona. Al revés, con swissALTI3D
- * (2 m) o AHN (50 cm) sí se puede bajar de 2, y negarse sería tirar el dato.
- * De ahí la regla: el piso nunca es peor que los 2 m empíricos, y mejora cuando
- * el modelo da para más.
- */
-export function intervaloConfiableRemoto(pasoM: number | null): number {
+export function intervaloConfiable(pasoM: number | null): number {
   if (pasoM == null) return INTERVALO_CONFIABLE_M;
   return Math.min(INTERVALO_CONFIABLE_M, Math.max(0.1, Math.round((pasoM / 2) * 100) / 100));
 }

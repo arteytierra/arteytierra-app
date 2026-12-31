@@ -6,8 +6,6 @@
 import { describe, it, expect } from 'vitest';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
 import {
-  INTERVALO_CONFIABLE_M,
-  intervaloConfiablePara,
   intervaloAutomatico,
   nivelesEstimados,
   calcularCurvas,
@@ -15,18 +13,6 @@ import {
   TECHO_NIVELES,
 } from '@/lib/curvasNivel';
 import { grillaDesdeFn } from './_grilla';
-
-describe('intervaloConfiablePara', () => {
-  it('sin MDE propio vale el intervalo confiable satelital', () => {
-    expect(intervaloConfiablePara(null)).toBe(INTERVALO_CONFIABLE_M);
-  });
-
-  it('con MDE propio es media celda (y nunca baja de 0.1 m)', () => {
-    expect(intervaloConfiablePara(1)).toBe(0.5);
-    expect(intervaloConfiablePara(5)).toBe(2.5);
-    expect(intervaloConfiablePara(0.05)).toBe(0.1); // piso
-  });
-});
 
 describe('nivelesEstimados', () => {
   it('cuenta cuántas curvas saldrían', () => {

@@ -105,7 +105,7 @@ export const PERFILES: PerfilLector[] = [
       'Implantación: dónde va la casa, con qué orientación, por dónde entra, cómo llega el agua y qué se ve desde ahí.',
     recorrido:
       'Topografía → Solar → Sombras → Visibilidad → Aptitud → Caminos → Red de servicios. El informe sale con tu logo y tus datos.',
-    ojo: 'Las cotas vienen de un modelo de elevación, no de un relevamiento. Para proyecto ejecutivo necesitás medición propia — y si la tenés, la importás como GeoTIFF y la app la usa con prioridad sobre todo lo demás.',
+    ojo: 'Las cotas vienen de un modelo de elevación, no de un relevamiento. Para proyecto ejecutivo necesitás medición propia — y si la tenés, la importás como GeoTIFF y de ahí salen las curvas, los swales, el keyline y la represa.',
   },
   {
     id: 'agronomo',
@@ -323,7 +323,7 @@ export const HERRAMIENTAS: Herramienta[] = [
   {
     id: 'topo',
     peldano: 'relieve',
-    que: 'El relieve, muestreado de un modelo de elevación. De acá salen la pendiente media, el desnivel, las curvas de nivel y las líneas de escurrimiento. Podés importar tu propio relevamiento en GeoTIFF y tiene prioridad sobre cualquier otra fuente.',
+    que: 'El relieve, muestreado de un modelo de elevación. De acá salen la pendiente media, el desnivel, las curvas de nivel y las líneas de escurrimiento. Podés importar tu propio relevamiento en GeoTIFF, y entonces todo eso sale de él.',
     necesita: 'mojones',
     produce: 'pendiente · curvas · escorrentía · relieve 3D',
   },
@@ -729,14 +729,24 @@ export const TERRITORIO_DEM: Record<FuenteRelieve, string | null> = {
   terrarium: null,   // respaldo interno
 };
 
-/** Dónde bajar el modelo oficial en países que todavía no servimos solos. */
+/**
+ * Dónde conseguir un modelo mejor que el global en países que todavía no servimos
+ * solos.
+ *
+ * Tiene que medir mejor y no sólo tener píxeles más chicos. Hasta el 31/12/2026
+ * esta lista mandaba a bajar ALOS PALSAR (12,5 m) y TOPODATA (30 m), que son el
+ * SRTM remuestreado: alguien los cargaba y perdía el relieve de la app, que es
+ * mejor. Las fuentes de cada renglón están en
+ * `_research/fuentes-suelo-clima/global/relieve-para-importar.md`.
+ */
 export const DEM_PARA_IMPORTAR: Array<{ pais: string; fuente: string; donde: string }> = [
-  { pais: 'Argentina', fuente: 'IGN — MDE-Ar, 5 m', donde: 'ign.gob.ar, descarga por hojas' },
-  { pais: 'Brasil',    fuente: 'INPE — TOPODATA, 30 m', donde: 'dsr.inpe.br/topodata' },
-  { pais: 'México',    fuente: 'INEGI — Continuo de Elevaciones Mexicano, 15 m', donde: 'inegi.org.mx' },
-  { pais: 'Chile',     fuente: 'ALOS PALSAR, 12,5 m', donde: 'search.asf.alaska.edu' },
+  { pais: 'Argentina', fuente: 'IGN — MDE-Ar, 5 m', donde: 'Se pide en ign.gob.ar y lo cotizan por superficie. Viene en .img' },
+  { pais: 'Brasil',    fuente: 'Pernambuco — PE3D, LiDAR, 1 m', donde: 'pe3d.pe.gov.br' },
+  { pais: 'Brasil',    fuente: 'Espírito Santo — GEOBASES, 2 m', donde: 'geobases.es.gov.br' },
+  { pais: 'Brasil',    fuente: 'Santa Catarina — SIGSC, 2 m', donde: 'sigsc.sc.gov.br' },
+  { pais: 'México',    fuente: 'INEGI — LiDAR, 1,5 m / 5 m', donde: 'inegi.org.mx, donde hubo vuelo. Elegí el de tipo Terreno: el de Superficie incluye árboles y techos' },
   { pais: 'Italia',    fuente: 'INGV — TINITALY, 10 m', donde: 'tinitaly.pi.ingv.it' },
-  { pais: 'Portugal',  fuente: 'DGT — MDT, 0,5 a 2 m por zonas', donde: 'dgterritorio.gov.pt' },
+  { pais: 'Portugal',  fuente: 'DGT — LiDAR, 0,5 m / 2 m', donde: 'cdd.dgterritorio.gov.pt, con una cuenta gratuita' },
 ];
 
 /* ─── 10 · Los datos que interpolan las oraciones ─────────────────────────── */

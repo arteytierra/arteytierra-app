@@ -40,6 +40,11 @@ describe('la cuenca y los lugares sin dato', () => {
     expect(conHueco.completa).toBe(true);
   });
 
+  it('dice de qué relieve salió, que no es el del archivo propio aunque haya uno cargado', () => {
+    const g = { ...grillaDesdeFn(N, N, cerro), fuente: 'glo30' as const };
+    expect(delinearCuencaEnGrilla(g, salida.lat, salida.lng)!.cuenca.fuente).toBe('glo30');
+  });
+
   it('Y UNA FRONTERA LEJOS DE LA CUENCA NO MOLESTA', () => {
     expect(delinear((r, c) => (c > 55 ? NaN : cerro(r, c))).completa).toBe(true);
   });

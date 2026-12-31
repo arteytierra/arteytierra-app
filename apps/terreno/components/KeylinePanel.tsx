@@ -15,6 +15,7 @@ import { planillaDeDirectriz } from '@/lib/planilla';
 import { ValidacionPatronBloque } from './ValidacionPatronBloque';
 import { PlanillaBloque } from './PlanillaBloque';
 import { AvisoSueloObra } from './AvisoSueloObra';
+import { avisoRelieveConArboles, type RelieveMedido } from '@/lib/hidrologiaPredio';
 import { CamellonBloque } from './CamellonBloque';
 import { EntradaNumero } from './EntradaNumero';
 import { numeroParaEditar } from '@arteytierra/i18n/numeroEscrito';
@@ -104,6 +105,10 @@ const ERRORES = {
 interface Props {
   mojones:      Mojon[];
   datosShader:  DatosShader | null;
+  /** La grilla del relieve que cargó el usuario. Si está, se traza con ésa. */
+  grillaPropia?: GrillaElevacion | null;
+  /** Cómo llegó el relieve: de acá sale si está midiendo copas de árboles. */
+  relieve?: RelieveMedido | null;
   parcelas:     PoligonoCutFill[];
   /**
    * Grupo hidrológico del suelo. Decide el piso de la banda de deriva: en un
@@ -148,14 +153,15 @@ interface Props {
   onInputs?: (i: KeylineInputs) => void;
 }
 
-export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null, lluvia10a24h_mm = null, expansivo = null, textura = null, flujoLaminar = null, onAplicarGuias, onAplicarComoCaminos, onAplicarPatron, onCamellon, onAplicarCamellon, inicial, onInputs }: Props) {
+export function KeylinePanel({ mojones, datosShader, grillaPropia = null, relieve = null, parcelas, grupoHidro = null, lluvia10a24h_mm = null, expansivo = null, textura = null, flujoLaminar = null, onAplicarGuias, onAplicarComoCaminos, onAplicarPatron, onCamellon, onAplicarCamellon, inicial, onInputs }: Props) {
   const t  = useTextos();
   const tr = useTextosRicos();
   const [cargando, setCargando] = useState(false);
   const [error,    setError]    = useState<string | null>(null);
   const [res,      setRes]      = useState<ResultadoKeyline | null>(inicial?.res ?? null);
   const [aplicado, setAplicado] = useState(inicial?.aplicado ?? false);
-  const [grilla,   setGrilla]   = useState<GrillaElevacion | null>(null);
+  const [grillaServidor, setGrillaServidor] = useState<GrillaElevacion | null>(null);
+  const grilla = grillaPropia ?? grillaServidor;
   // Patrón de cultivo por parcela
   const [parcelaId,   setParcelaId]   = useState(inicial?.parcelaId ?? '');
   const [espaciado,   setEspaciado]   = useState(inicial?.espaciado ?? 12);
@@ -200,6 +206,8 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
     [flujoLaminar],
   );
 
+  const avisoArboles = useMemo(() => avisoRelieveConArboles(relieve?.arbolado_pct), [relieve]);
+
   useEffect(() => {
     onInputs?.({
       res, aplicado, parcelaId, espaciado, suavizado,
@@ -211,7 +219,7 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
   const obtenerGrilla = useCallback(async (): Promise<GrillaElevacion | null> => {
     if (grilla) return grilla;
     const g = (await obtenerGrillaDensa(mojones)) ?? (datosShader ? grillaDesdeShader(datosShader) : null);
-    if (g) setGrilla(g);
+    if (g) setGrillaServidor(g);
     return g;
   }, [grilla, mojones, datosShader]);
 
@@ -293,6 +301,7 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
           primero decide si la obra corresponde, el segundo si retiene o drena. */}
       {avisoLamina && <AvisoSueloObra aviso={avisoLamina} />}
       {avisoExpansivo && <AvisoSueloObra aviso={avisoExpansivo} />}
+      {avisoArboles && <AvisoSueloObra aviso={avisoArboles} />}
 
       {/* ── Keyline real desde topografía ── */}
       <div>

@@ -49,6 +49,15 @@ export function avisoDeFalla(e: unknown, sino: string): Aviso {
   return { clave: message };
 }
 
+/**
+ * Lo mismo, cuando lo que falló fue leer un archivo. Los mensajes de la
+ * biblioteca que lo abre vienen en inglés y hablan de bytes, así que de un error
+ * que no sea nuestro sólo se dice `sino`.
+ */
+export function avisoDeArchivo(e: unknown, sino: string): Aviso {
+  return e instanceof Falla ? e.aviso : { clave: sino };
+}
+
 /** Lo que se dice cuando la ruta de relieve no explica por qué falló. */
 export const FALLAS_RELIEVE = {
   sin_respuesta: 'El servicio de relieve no contestó. Probá de nuevo en unos minutos.',

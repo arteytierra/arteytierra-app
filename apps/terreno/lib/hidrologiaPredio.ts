@@ -217,6 +217,8 @@ export interface RelieveMedido {
   muestreo?:         MuestreoDEM | null;
   mesetas?:          number | null;
   caida_por_nodo_m?: number | null;
+  /** Qué parte del predio tiene árboles, sólo si este relieve mide las copas. */
+  arbolado_pct?:     number | null;
 }
 
 export interface EntradaHidro {
@@ -342,8 +344,11 @@ const AVISOS = {
   escalonadoPorNodo: 'El servicio devolvió una cota por nodo en vez del ráster: cada valor es el píxel más cercano, sin interpolar. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.',
   escalonadoRepetido: 'La grilla se pidió más fina que la fuente y los valores llegaron repetidos en vez de interpolados. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.',
 
+  relieveConArboles: '{pct} % del predio tiene árboles, y este relieve mide las copas',
+  relieveConArbolesDetalle: 'El modelo global de 30 m es de superficie: donde hay árboles, la cota es la de la copa y no la del suelo. En el borde de un monte aparece un escalón que no existe, y desvía las curvas, la pendiente y el camino del agua. Lo comparamos con el modelo oficial de terreno de Uruguay en cuadros de 9 ha: con 10 % o más de árboles, la pendiente se equivocó entre dos y ocho veces más que en campo abierto. Donde la obra pase cerca de un monte, medila en el campo o cargá un relevamiento que vea el suelo (LiDAR o topografía). Uno hecho con fotos de dron también ve las copas.',
+
   demGrueso: 'DEM de {res} m para {objeto} de {area} ha',
-  demGruesoDetalle: 'Entra en unas {celdas} celdas de lado: cada celda del modelo cubre {ha} ha. El resultado es orientativo — para replantear, cargá un DEM propio (dron o LiDAR) en Topografía.',
+  demGruesoDetalle: 'Entra en unas {celdas} celdas de lado: cada celda del modelo cubre {ha} ha. El resultado es orientativo — para replantear, cargá un DEM propio (dron o LiDAR) desde el menú Importar.',
 
   demJusto: 'DEM de {res} m: resolución justa para {area} ha',
   demJustoDetalle: 'Alcanza para ver la forma del terreno y decidir, no para cotas de obra.',
@@ -558,6 +563,30 @@ export function avisoMetodoSCS(cn: number, escurrimiento_mm: number, avisos: Avi
 }
 
 /**
+ * Con cuántos árboles el relieve de superficie deja de servir para el detalle.
+ *
+ * Medido el 31/12/2026 contra el modelo oficial de terreno de Uruguay, en cinco
+ * zonas y cuadros de 300 m: la mediana del error de pendiente pasa de 0,69–1,46
+ * puntos con menos de 2 % de árboles a 1,77–5,77 con 10 % o más, entre 2 y 8,4
+ * veces. Las tablas están en
+ * `_research/fuentes-suelo-clima/global/relieve-y-arboles.md`.
+ *
+ * El umbral es sobre el predio entero y la medición es por cuadro, así que con
+ * el 10 % de árboles en un rincón el resto del terreno está bien. Por eso es un
+ * aviso y no corrige ningún número.
+ */
+const ARBOLES_QUE_PESAN_PCT = 10;
+
+export function avisoRelieveConArboles(arbolado_pct: number | null | undefined): AvisoCalculo | null {
+  if (arbolado_pct == null || arbolado_pct < ARBOLES_QUE_PESAN_PCT) return null;
+  return {
+    id: 'relieve_con_arboles', nivel: 'aviso',
+    titulo:  { clave: AVISOS.relieveConArboles, datos: { pct: Math.round(arbolado_pct) } },
+    detalle: [{ clave: AVISOS.relieveConArbolesDetalle }],
+  };
+}
+
+/**
  * Avisos que no dependen de la hidrología sino de si la GRILLA alcanza para lo
  * que se le está pidiendo. Es el patrón que InfoDrainage llama "health check":
  * el número siempre sale, lo que cambia es cuánto vale.
@@ -589,6 +618,9 @@ export function avisosDeContexto(ctx: ContextoHidro | undefined, avisos: AvisoCa
       }],
     });
   }
+  const conArboles = avisoRelieveConArboles(ctx.relieve?.arbolado_pct);
+  if (conArboles) avisos.push(conArboles);
+
   const res  = resolucionDem(ctx.fuenteDem ?? undefined, ctx.pasoFuenteDemM);
   const area = ctx.area_ha ?? null;
   if (res !== null && area !== null && area > 0) {

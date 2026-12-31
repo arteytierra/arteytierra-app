@@ -536,20 +536,23 @@ export default async function GuidePage() {
           </h3>
           <p className="text-ink-700/70 mt-2 max-w-3xl text-sm leading-relaxed">
             {tr(
-              'Bajá el modelo oficial y subilo con *Importar GeoTIFF* desde la barra de dibujo: tu propio modelo tiene prioridad sobre todos los demás.',
-              undefined,
+              'Conseguí el modelo oficial y cargalo desde *{menu} → {item}*: de ahí salen las curvas, los swales, el keyline y la represa. Tiene que ser un GeoTIFF; si viene en otro formato se convierte con QGIS, que es gratis.',
+              { menu: t('Importar'), item: t('MDE propio (relieve)') },
               texto => <strong className="text-ink-950">{texto}</strong>,
             )}
           </p>
           <ul className="divide-bone-200 border-bone-200 mt-4 divide-y overflow-hidden rounded-2xl border bg-white">
             {DEM_PARA_IMPORTAR.map(d => (
-              <li key={d.pais} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-6 py-3 text-sm">
+              <li key={d.fuente} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-6 py-3 text-sm">
                 <span className="text-ink-950 w-24 shrink-0 font-semibold">{tg(d.pais)}</span>
                 <span className="text-ink-700/75">{d.fuente}</span>
                 <span className="text-ink-700/50 text-xs">{tg(d.donde)}</span>
               </li>
             ))}
           </ul>
+          <p className="text-ink-700/70 mt-4 max-w-3xl text-sm leading-relaxed">
+            {t('Uno de LiDAR mide el suelo entre los árboles; uno hecho con fotos aéreas lo estima. Y hay dos que circulan mucho y no suman nada: el de 12,5 m que acompaña a las imágenes de ALOS PALSAR y el TOPODATA de Brasil son el SRTM, de 30 y de 90 m, repartido en píxeles más chicos.')}
+          </p>
         </Seccion>
 
         {/* ── 10 · Problemas ───────────────────────────────────────────── */}

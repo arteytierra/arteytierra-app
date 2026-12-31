@@ -17,7 +17,7 @@ import {
   FileText, Sun, Eye, Camera, X, FileDown,
   FileUp, ImagePlus, Save, Download, CloudOff, Check, Moon, Palette,
   IdCard, DollarSign, BookOpen, Keyboard, Scale, ShieldCheck, Sparkles, ClipboardList,
-  NotebookPen,
+  NotebookPen, Loader2,
   Archive, Settings, Upload, Image as ImageIcon,
 } from 'lucide-react';
 import { MojonForm } from './MojonForm';
@@ -74,12 +74,12 @@ import { crearCamino, type Camino } from '@/lib/caminos';
 import { PerfilPanel } from './PerfilPanel';
 import { calcularArcoSolar, calcularRadioArco, type DatosArcoSolar } from '@/lib/arco_solar';
 import { construirLeyenda } from '@/lib/leyendaMapa';
-import { shaderDesdeDEM, gradienteCss, PALETAS_ELEV, PALETAS_PEND, type DatosShader } from '@/lib/shaders';
-import { calcularCurvasProgresivo, intervaloAutomatico, intervaloConfiablePara, intervaloConfiableRemoto, nivelesEstimados, NIVELES_MUCHOS, type CurvaNivel } from '@/lib/curvasNivel';
+import { gradienteCss, PALETAS_ELEV, PALETAS_PEND, type DatosShader } from '@/lib/shaders';
+import { calcularCurvasProgresivo, intervaloAutomatico, intervaloConfiable, nivelesEstimados, NIVELES_MUCHOS, type CurvaNivel } from '@/lib/curvasNivel';
 import { incertidumbreDeCota } from '@/lib/modeloDeclarado';
 import { corrimientoDeTraza } from '@/lib/planilla';
-import type { DEMImportado } from '@/lib/demImport';
-import { obtenerGrillaDensa, grillaDesdeShader, pasoEfectivoM, relieveMedido, ETIQUETA_RELIEVE, type GrillaElevacion } from '@/lib/grillaElevacion';
+import { useRelievePropio } from '@/hooks/useRelievePropio';
+import { arboladoQueTapa, claveDePredio, obtenerGrillaDensa, grillaDesdeShader, pasoEfectivoM, relieveMedido, ETIQUETA_RELIEVE, type GrillaElevacion } from '@/lib/grillaElevacion';
 import { obtenerShader } from '@/lib/relieve/obtenerShader';
 import { reducerRelieve, datosDe, RELIEVE_VACIO } from '@/lib/relieve/reducerRelieve';
 import { ProveedorRelieve } from '@/lib/contextoRelieve';
@@ -134,7 +134,7 @@ import { BLOQUES, GRUPOS_BLOQUE, type BloqueDef } from '@/lib/bloques';
 import { ELEMENTOS, GRUPOS_ELEMENTO, tamanoDeElemento, type ElementoPreset } from '@/lib/elementos';
 import type { ResultadoKeyline } from '@/lib/keyline';
 import { avisoGuardado } from '@/lib/aviso';
-import { avisoDeFalla } from '@/lib/falla';
+import { avisoDeArchivo, avisoDeFalla } from '@/lib/falla';
 import { Modal, type ModalState } from './Modal';
 import { estaDibujando, agregarVertice, quitarUltimoVertice, tieneVertices, etiquetaModo, NOMBRE_HERRAMIENTA, type ModoMapa, type HerramientaDibujo } from '@/lib/mapa/modoMapa';
 import { cerrarDibujo, motivoNoCierra, faltanVertices, tipoBaseDe, cierraSola, rectanguloDesdeEsquinas, VERTICES_MINIMOS } from '@/lib/mapa/cerrarDibujo';
@@ -572,10 +572,7 @@ export function MapaTerrenoApp({
   );
 
   // ─── Curvas de nivel: fetch de grilla densa al activar la capa ────────────
-  const mojonesKey = useMemo(
-    () => mojones.map(m => `${m.lat.toFixed(5)},${m.lng.toFixed(5)}`).join('|'),
-    [mojones],
-  );
+  const mojonesKey = useMemo(() => claveDePredio(mojones), [mojones]);
 
   useEffect(() => {
     if (!capas.curvasNivel || mojones.length < 3) return;
@@ -593,9 +590,13 @@ export function MapaTerrenoApp({
 
   const metricas = useMemo(() => calcularMetricas(mojones), [mojones]);
 
-  // MDE propio (dron/estación total). Si está cargado, manda sobre el satelital:
-  // es la única forma de tener curvas por debajo del par de metros.
-  const [demPropio, setDemPropio] = useState<DEMImportado | null>(null);
+  // Relieve propio (un vuelo, un relevamiento). Si está cargado manda sobre el de
+  // la app: es la única forma de tener curvas por debajo del par de metros.
+  const { demPropio, leyendoRelieve, cargarRelievePropio, quitarRelievePropio } = useRelievePropio({
+    mojones, datosShader,
+    ponerRelieve: datos => dispatchRelieve({ t: 'poner', datos }),
+    avisar: avisos => setModal({ type: 'alert', message: avisos.map(a => traducirAviso(t, a)).join('\n\n') }),
+  });
 
   const grillaActiva = useMemo(() => {
     if (demPropio) return demPropio.grilla;
@@ -604,26 +605,13 @@ export function MapaTerrenoApp({
   }, [demPropio, grillaCurvas, mojonesKey, datosShader]);
 
   /**
-   * Hasta qué intervalo de curvas tiene sentido dibujar. Antes salía sólo de un
-   * MDE propio importado y, si no había, se asumía SRTM (~30 m) para todo el
-   * planeta. Con las fuentes nacionales en producción eso es falso: en Suiza el
-   * relieve viene de swissALTI3D (2 m) y en Países Bajos de AHN (50 cm), así que
-   * la app se negaba a bajar de 2 m teniendo con qué, y encima avisaba de un
-   * ruido de sensor que no existía. Ahora manda el paso efectivo de la grilla
-   * que se está usando: el mayor entre lo que da la fuente y lo que da el
-   * muestreo (que en predios chicos suele ser el que limita).
+   * Hasta qué intervalo de curvas tiene sentido dibujar. Manda el paso efectivo de
+   * la grilla que se está usando, venga de donde venga: el mayor entre lo que da
+   * la fuente y lo que da el muestreo, que en predios chicos suele ser el que
+   * limita.
    */
-  const pasoRelieveM = useMemo(() => {
-    if (demPropio) return demPropio.pasoM;
-    return grillaActiva ? pasoEfectivoM(grillaActiva) : null;
-  }, [demPropio, grillaActiva]);
-
-  const pisoIntervalo = useMemo(
-    () => demPropio
-      ? intervaloConfiablePara(demPropio.pasoM)
-      : intervaloConfiableRemoto(pasoRelieveM),
-    [demPropio, pasoRelieveM],
-  );
+  const pasoRelieveM  = useMemo(() => (grillaActiva ? pasoEfectivoM(grillaActiva) : null), [grillaActiva]);
+  const pisoIntervalo = intervaloConfiable(pasoRelieveM);
 
   /** Cómo se llama la fuente del relieve en uso, para decirlo en vez de "SRTM". */
   const fuenteRelieveNombre = useMemo(() => {
@@ -692,37 +680,10 @@ export function MapaTerrenoApp({
   }, [grillaActiva, intervaloCurvasEfectivo]);
 
   const handleCargarDEM = useCallback(async (file: File) => {
-    try {
-      const { cargarDEM } = await import('@/lib/demImport');
-      const dem = await cargarDEM(file);
-      setDemPropio(dem);
-      setIntervaloContorno(null); // que el automático aproveche la resolución nueva
-      // El DEM propio alimenta también el sombreado de pendientes y todo lo que
-      // deriva de él (escorrentías, aptitud, master plan, cut&fill, keyline,
-      // viewshed, sombras), no solo las curvas de nivel.
-      const ds = shaderDesdeDEM(dem.grilla, mojones);
-      if (ds) dispatchRelieve({ t: 'poner', datos: ds });
-      setCapas(prev => ({ ...prev, curvasNivel: true, shaderElev: ds ? true : prev.shaderElev }));
-      // El paso, el EPSG y qué cosas pasan a salir del archivo son tres
-      // variantes, no tres pedazos de oración: cada una entra como marca y la
-      // oración viaja entera al catálogo.
-      setModal({ type: 'alert', message: t(
-        'Modelo de elevación cargado: {px} px, paso ≈ {paso}, cotas {min}–{max} m{epsg}. Ahora {derivados} salen de este archivo.',
-        {
-          px: `${dem.ancho}×${dem.alto}`,
-          paso: dem.pasoM < 1 ? `${formatearDecimales(dem.pasoM * 100, 0)} cm` : `${formatearDecimales(dem.pasoM, 1)} m`,
-          min: formatearDecimales(dem.grilla.elev_min, 1),
-          max: formatearDecimales(dem.grilla.elev_max, 1),
-          epsg: dem.epsg ? ` (EPSG ${dem.epsg})` : '',
-          derivados: ds
-            ? t('las curvas de nivel, el sombreado de pendientes y los análisis')
-            : t('las curvas de nivel'),
-        },
-      ) });
-    } catch (e) {
-      setModal({ type: 'alert', message: traducirAviso(t, avisoDeFalla(e, 'No se pudo leer el modelo de elevación.')) });
-    }
-  }, [mojones, t]);
+    if (!await cargarRelievePropio(file)) return;
+    setIntervaloContorno(null); // que el automático aproveche la resolución nueva
+    setCapas(prev => ({ ...prev, curvasNivel: true, shaderElev: true }));
+  }, [cargarRelievePropio, setCapas]);
 
   // ─── Dibujo libre ─────────────────────────────────────────────────────────
   const [dibujoEnCurso,  setDibujoEnCurso]  = useState<DibujoEnCurso | null>(null);
@@ -920,7 +881,7 @@ export function MapaTerrenoApp({
   }, [grillaActiva, pendienteMedia]);
 
   // Una grilla escalonada vacía el D8 sin avisar; se mide una vez y la reciben las cuatro herramientas de agua. El porqué, en `relieveMedido`.
-  const muestreoRelieve = useMemo(() => relieveMedido(grillaActiva), [grillaActiva]);
+  const muestreoRelieve = useMemo(() => relieveMedido(grillaActiva, datosCobertura?.arbolado_pct), [grillaActiva, datosCobertura]);
   const hidroPredio = useMemo<HidrologiaPredio>(() => hidrologiaPredio({
     suelo: datosSuelo?.grupo_hidro
       ? { grupo: datosSuelo.grupo_hidro.grupo, ksat_mm_h: datosSuelo.grupo_hidro.ksat_min, capa_limitante: datosSuelo.grupo_hidro.capa_limitante }
@@ -1133,6 +1094,20 @@ export function MapaTerrenoApp({
     return calcularArcoSolar(latC, lngC, radio);
   }, [mojones, arcoSolarOffset]);
 
+  // Polígonos cerrados candidatos para cut&fill de represas
+  const poligonosCutFill = useMemo<PoligonoCutFill[]>(() => {
+    const out: PoligonoCutFill[] = [];
+    dibujos.forEach((d, i) => { if (d.tipo === 'poligono' && d.vertices.length >= 3) out.push({ id: d.id, nombre: d.nombre || t('Polígono {n}', { n: i + 1 }), vertices: d.vertices }); });
+    zonas.forEach(z => { if (z.vertices.length >= 3) out.push({ id: z.id, nombre: t('Zona: {nombre}', { nombre: z.nombre }), vertices: z.vertices }); });
+    sectores.forEach(s => { if (s.vertices.length >= 3) out.push({ id: s.id, nombre: t('Sector: {nombre}', { nombre: s.nombre }), vertices: s.vertices }); });
+    return out;
+  }, [dibujos, zonas, sectores, t]);
+
+  // La represa calculada vale mientras su espejo siga en el mapa: el panel no la
+  // borra al cerrarse, así que si el polígono se elimina hay que mirarlo acá.
+  const represaVigente = represaInputs && !poligonosCutFill.some(p => p.id === represaInputs.poligonoId)
+    ? null : represaResumen;
+
   const metadatos = useMemo<Record<string, unknown>>(() => {
     const m: Record<string, unknown> = {};
     // Se guarda el clima CRUDO; la calibración viaja aparte y se reaplica al cargar.
@@ -1148,7 +1123,7 @@ export function MapaTerrenoApp({
     if (cuencasGuardadas.length) m['cuencas_guardadas'] = cuencasGuardadas;
     if (redAguaResumen)  m['red_agua'] = redAguaResumen;
     if (camellonResumen) m['camellon'] = camellonResumen;
-    if (represaResumen)  m['represa']  = represaResumen;
+    if (represaVigente)  m['represa']  = represaVigente;
     if (riegoResumen)    m['riego']    = riegoResumen;
     if (riegoInputs)     m['riego_inputs']    = riegoInputs;
     if (redAguaInputs)   m['red_agua_inputs'] = redAguaInputs;
@@ -1190,7 +1165,7 @@ export function MapaTerrenoApp({
     return m;
   // Shader, clima crudo y calibración se leen arriba y faltaban acá: el shader
   // se guardaba de rebote, y cambiarlo solo dejaba guardado el relieve anterior.
-  }, [datosShader, datosClimaRaw, calibracionPrecip, datosTopografia, captacionSnap, reservaSnap, datosSuelo, datosExtremosRaw, cuenca, cuencasGuardadas, redAguaResumen, camellonResumen, represaResumen, riegoResumen, riegoInputs, redAguaInputs, represaInputs, represasGuardadas, panelInputs, rodeo, economiaResumen, carbonoResumen, potrerosLayer, pastoreoInputs, datosCobertura, datosEntorno, sombrasObjetos, zonas, sectores, pines, caminos, dibujos, aguadasLayer, capasUsuario, programaMP, masterPlan, capas, overlay, ocultosIds, capasOcultas, subCapasOcultas, rotulo, rotuloVisible, capturaTitulo, intervaloContorno, keylineCheck, escenarios, analisisHecho, zona0, acceso]);
+  }, [datosShader, datosClimaRaw, calibracionPrecip, datosTopografia, captacionSnap, reservaSnap, datosSuelo, datosExtremosRaw, cuenca, cuencasGuardadas, redAguaResumen, camellonResumen, represaVigente, riegoResumen, riegoInputs, redAguaInputs, represaInputs, represasGuardadas, panelInputs, rodeo, economiaResumen, carbonoResumen, potrerosLayer, pastoreoInputs, datosCobertura, datosEntorno, sombrasObjetos, zonas, sectores, pines, caminos, dibujos, aguadasLayer, capasUsuario, programaMP, masterPlan, capas, overlay, ocultosIds, capasOcultas, subCapasOcultas, rotulo, rotuloVisible, capturaTitulo, intervaloContorno, keylineCheck, escenarios, analisisHecho, zona0, acceso]);
 
   // ─── Rango hipsométrico para TerrariumLayer ───────────────────────────────
   // Prioridad: shader (mejor fuente) → topografía → autodetectado → fallback
@@ -1855,9 +1830,9 @@ export function MapaTerrenoApp({
             px: `${g.ancho}×${g.alto}`, bandas: g.bandas, epsg: g.epsg ? `, EPSG ${g.epsg}` : '',
           }) });
     } catch (e) {
-      setModal({ type: 'alert', message: traducirAviso(t, avisoDeFalla(e, 'No se pudo leer el GeoTIFF.')) });
+      setModal({ type: 'alert', message: traducirAviso(t, avisoDeArchivo(e, 'No se pudo leer el GeoTIFF.')) });
     }
-  }, []);
+  }, [t]);
 
   const handleOverlayEsquina = useCallback((esq: 'sw' | 'ne' | 'centro', lat: number, lng: number) => {
     setOverlay(prev => {
@@ -2214,15 +2189,6 @@ export function MapaTerrenoApp({
   const handleEliminarEscenario  = useCallback((id: string) => { setEscenarios(prev => prev.filter(e => e.id !== id)); setEscenarioActivoId(a => a === id ? null : a); }, []);
 
   const escenariosMeta = useMemo<EscenarioMeta[]>(() => escenarios.map(({ id, nombre, creado }) => ({ id, nombre, creado })), [escenarios]);
-
-  // Polígonos cerrados candidatos para cut&fill de represas
-  const poligonosCutFill = useMemo<PoligonoCutFill[]>(() => {
-    const out: PoligonoCutFill[] = [];
-    dibujos.forEach((d, i) => { if (d.tipo === 'poligono' && d.vertices.length >= 3) out.push({ id: d.id, nombre: d.nombre || t('Polígono {n}', { n: i + 1 }), vertices: d.vertices }); });
-    zonas.forEach(z => { if (z.vertices.length >= 3) out.push({ id: z.id, nombre: t('Zona: {nombre}', { nombre: z.nombre }), vertices: z.vertices }); });
-    sectores.forEach(s => { if (s.vertices.length >= 3) out.push({ id: s.id, nombre: t('Sector: {nombre}', { nombre: s.nombre }), vertices: s.vertices }); });
-    return out;
-  }, [dibujos, zonas, sectores, t]);
 
   // ─── Áreas candidatas para swales, con su pendiente y su criterio ────────
   // Se miden acá y no en el panel porque la grilla vive acá; el panel sólo
@@ -2692,6 +2658,7 @@ export function MapaTerrenoApp({
     // Preferencias de capas guardadas; el shader, si existe, fuerza sus capas visibles
     const capasGuardadas = meta['capas'] as CapasVisibles | undefined;
     const shaderGuardado = (meta['shader'] as DatosShader) ?? null;
+    quitarRelievePropio();   // era del proyecto anterior
     dispatchRelieve({ t: 'poner', datos: shaderGuardado });
     setAnalisisHecho(Boolean(meta['analisis_hecho']));
     setCapas(prev => {
@@ -2704,7 +2671,7 @@ export function MapaTerrenoApp({
     setTerrariumRango(null);
     limpiarBorrador();
     dirtyRef.current = false;
-  }, [replaceDoc, limpiarBorrador, dirtyRef]);
+  }, [replaceDoc, limpiarBorrador, dirtyRef, quitarRelievePropio]);
 
   // ─── Autosave: restaurar borrador ─────────────────────────────────────────
   const handleRestaurarAutosave = useCallback(() => {
@@ -2745,7 +2712,7 @@ export function MapaTerrenoApp({
   const armarInforme = useArmarInforme({
     proyecto: proyectoActual ?? null, mojones, metricas, clima: datosClima,
     topo: datosTopografia, extremos: datosExtremos, captacion: captacionSnap,
-    suelo: datosSuelo, redAgua: redAguaResumen, represa: represaResumen,
+    suelo: datosSuelo, redAgua: redAguaResumen, represa: represaVigente,
     camellon: camellonResumen, riego: riegoResumen, cobertura: coberturaResumen,
     entorno: entornoResumen, economia: economiaResumen, carbono: carbonoResumen,
     zonas, plan, t,
@@ -3389,7 +3356,7 @@ export function MapaTerrenoApp({
             aguaUtil_mm={datosSuelo?.agua_util.total_mm_100 ?? null}
           /></div>}
           {tab === 'contexto' && <div className="px-4 py-4"><ContextoPanel mojones={mojones} datosClima={datosClima} datosTopo={datosTopografia} ubicacion={datosEntorno?.ubicacion ?? null} onIrAClima={() => setTab('clima')} /></div>}
-          {tab === 'topo'  && <div className="px-4 py-4"><TopografiaPanel mojones={mojones} datos={datosTopografia} onDatos={setDatosTopografia} cargando={topoLoading} onCargando={setTopoLoading} error={topoError ?? shaderError} onError={setTopoError} onFetchShader={handleFetchShader} shaderCargando={shaderLoading} shader={datosShader} /></div>}
+          {tab === 'topo'  && <div className="px-4 py-4"><TopografiaPanel relieve={muestreoRelieve} mojones={mojones} datos={datosTopografia} onDatos={setDatosTopografia} cargando={topoLoading} onCargando={setTopoLoading} error={topoError ?? shaderError} onError={setTopoError} onFetchShader={handleFetchShader} shaderCargando={shaderLoading} shader={datosShader} /></div>}
           {tab === 'suelo' && <div className="px-4 py-4"><SuelosPanel mojones={mojones} datos={datosSuelo} onDatos={setDatosSuelo} cargando={sueloLoading} onCargando={setSueloLoading} error={sueloError} onError={setSueloError} datosClima={datosClima} onIrAClima={() => setTab('clima')} /></div>}
           {tab === 'cobertura' && <div className="px-4 py-4"><CoberturaPanel mojones={mojones} datos={datosCobertura} onDatos={setDatosCobertura} onResumen={setCoberturaResumen} /></div>}
           {tab === 'entorno' && <div className="px-4 py-4"><EntornoPanel mojones={mojones} datos={datosEntorno} onDatos={setDatosEntorno} onResumen={setEntornoResumen} /></div>}
@@ -3589,7 +3556,7 @@ export function MapaTerrenoApp({
                   coefAnualPredio={datosCobertura ? hidroPredio.coefAnual : null}
                   composicionPredio={hidroPredio.composicion}
                   seccion={subRepresa === 'sugerencias' ? 'embalse' : subRepresa}
-                  mojones={mojones} datosShader={datosShader} poligonos={poligonosCutFill}
+                  mojones={mojones} datosShader={datosShader} relievePropio={demPropio} poligonos={poligonosCutFill}
                   onDibujarEspejo={handleDibujarEspejo}
                   datosClima={datosClima} cuencaHa={cuenca?.area_ha ?? null} muestreoRelieve={muestreoRelieve}
                   grupoHidro={datosSuelo?.grupo_hidro?.grupo ?? null}
@@ -3612,7 +3579,7 @@ export function MapaTerrenoApp({
           )}
           {tab === 'keyline' && (
             <div className="px-4 py-4">
-              <KeylinePanel mojones={mojones} datosShader={datosShader} parcelas={poligonosCutFill} grupoHidro={datosSuelo?.grupo_hidro?.grupo ?? null} lluvia10a24h_mm={datosExtremos?.tormenta.recurrencias.find(r => r.periodo_retorno === 10)?.mm ?? null} expansivo={datosSuelo?.expansivo ?? null} flujoLaminar={fichaBioma?.flujoLaminar ?? null} textura={claseTexturaUSDA(datosSuelo?.arcilla ?? NaN, datosSuelo?.arena ?? NaN, datosSuelo?.limo ?? NaN)} onAplicarGuias={handleAplicarKeyline} onAplicarComoCaminos={handleKeylineComoCaminos} onAplicarPatron={handleAplicarPatron} onCamellon={setCamellonResumen} onAplicarCamellon={handleAplicarCamellon} inicial={panelInputs['keyline'] as KeylineInputs ?? null} onInputs={usarInputs('keyline')} />
+              <KeylinePanel mojones={mojones} datosShader={datosShader} grillaPropia={demPropio?.grilla ?? null} relieve={muestreoRelieve} parcelas={poligonosCutFill} grupoHidro={datosSuelo?.grupo_hidro?.grupo ?? null} lluvia10a24h_mm={datosExtremos?.tormenta.recurrencias.find(r => r.periodo_retorno === 10)?.mm ?? null} expansivo={datosSuelo?.expansivo ?? null} flujoLaminar={fichaBioma?.flujoLaminar ?? null} textura={claseTexturaUSDA(datosSuelo?.arcilla ?? NaN, datosSuelo?.arena ?? NaN, datosSuelo?.limo ?? NaN)} onAplicarGuias={handleAplicarKeyline} onAplicarComoCaminos={handleKeylineComoCaminos} onAplicarPatron={handleAplicarPatron} onCamellon={setCamellonResumen} onAplicarCamellon={handleAplicarCamellon} inicial={panelInputs['keyline'] as KeylineInputs ?? null} onInputs={usarInputs('keyline')} />
             </div>
           )}
           {tab === 'caminos' && (
@@ -3731,7 +3698,7 @@ export function MapaTerrenoApp({
           {tab === 'economia' && (
             <div className="px-4 py-4">
               <EconomiaPanel
-                metricas={metricas} redAgua={redAguaResumen} represa={represaResumen} riego={riegoResumen}
+                metricas={metricas} redAgua={redAguaResumen} represa={represaVigente} riego={riegoResumen}
                 arsPorUsd={arsPorUsd} resumenInicial={economiaResumen}
                 onResumen={setEconomiaResumen}
               />
@@ -3750,7 +3717,8 @@ export function MapaTerrenoApp({
                 aviso={cuencaAviso}
                 poligonos={poligonosCutFill}
                 expandida={cuencaExpandida}
-                fuenteDem={grillaActiva?.fuente ?? datosShader?.fuente ?? null} relieve={muestreoRelieve}
+                fuenteDem={cuenca?.fuente ?? (demPropio ? null : grillaActiva?.fuente ?? datosShader?.fuente ?? null)}
+                relieve={demPropio ? { arbolado_pct: arboladoQueTapa(cuenca?.fuente, datosCobertura?.arbolado_pct) } : muestreoRelieve}
                 hidro={hidroPredio}
                 onPeriodoRetorno={setPeriodoRetorno}
                 onMarcar={() => setModo(m => m?.k === 'cuenca' ? null : { k: 'cuenca' })}
@@ -3867,6 +3835,11 @@ export function MapaTerrenoApp({
 
         {/* Momento "listo" — confirmación efímera de una acción completada
             (descarga, guardado). Se auto-centra y desaparece vía `ay-flash`. */}
+        {leyendoRelieve && (
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-[1100] flex items-center gap-1.5 px-4 py-2 rounded-full shadow-raised text-sm font-medium pointer-events-none bg-moss-700 text-bone-50 no-print">
+            <Loader2 className="w-4 h-4 animate-spin" /> {t('Leyendo el modelo de elevación…')}
+          </div>
+        )}
         {flashMsg && (
           <div key={flashMsg} className="ay-flash absolute top-3 left-1/2 z-[1100] flex items-center gap-1.5 px-4 py-2 rounded-full shadow-raised text-sm font-medium pointer-events-none bg-moss-700 text-bone-50 no-print">
             <Check className="w-4 h-4" /> {flashMsg}
@@ -4139,7 +4112,7 @@ export function MapaTerrenoApp({
         onCargarImagen={handleCargarOverlay}
         onCargarGeoTIFF={handleCargarGeoTIFF}
         onCargarDEM={handleCargarDEM}
-        onQuitarDEM={() => setDemPropio(null)}
+        onQuitarDEM={quitarRelievePropio}
         demCargado={!!demPropio}
         onOpacidadOverlay={op => setOverlay(prev => prev ? { ...prev, opacidad: op } : prev)}
         onQuitarOverlay={() => setOverlay(null)}

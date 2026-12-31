@@ -209,7 +209,7 @@ export const PLANTILLAS_LADO_MURO = {
   no_forma_vaso: 'Cerrando por este lado no se forma vaso: el terreno baja de los dos lados del eje o la arista cae fuera de la grilla.',
   pocas_celdas: 'El vaso de este lado son {celdas} celdas, menos de {minimo}: a esa escala la forma que se mide es la de la grilla y no la del terreno.',
   el_muro_sobra: 'Cerrando por acá el muro no embalsa nada: el terreno derrama a una cota que no llega al punto más bajo del eje, así que el agua que hay la sostiene la hoya y se va por otro lado. El muro sobra.',
-  sin_carga: 'La comparación no incluye la carga sobre el vertedero —todavía no se eligió el lado— así que los muros salen con el mínimo de altura y la tierra de todos está subestimada por igual. La relación entre lados se sostiene; los m³ de cada uno, no.',
+  sin_carga: 'La comparación no incluye la carga sobre el vertedero, así que los muros salen con el mínimo de altura y la tierra de todos está subestimada por igual. La relación entre lados se sostiene; los m³ de cada uno, no.',
   hasta_el_borde: 'Algún lado llena su vaso hasta el límite de la grilla en vez de hasta una silla de montar: ahí el volumen informado es un mínimo y la comparación lo favorece sin motivo. Conviene ampliar el área analizada.',
   ningun_lado: 'Ningún lado del polígono forma un vaso que se pueda medir sobre esta grilla.',
   empate: 'Los dos mejores lados dan casi lo mismo, así que elegí vos: el lado {lado} deja {relacion} m³ de agua por cada m³ de tierra movida, {agua} m³ embalsados con {muro} m de muro.',

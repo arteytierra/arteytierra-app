@@ -603,12 +603,6 @@ export const pt: Catalogo = {
   'Matriz polar': 'Matriz polar',
 
   // ─── /mapa · lo que la app contesta ───────────────────────────────────────
-  'Modelo de elevación cargado: {px} px, paso ≈ {paso}, cotas {min}–{max} m{epsg}. Ahora {derivados} salen de este archivo.':
-    'Modelo de elevação carregado: {px} px, passo ≈ {paso}, cotas {min}–{max} m{epsg}. Agora {derivados} saem deste arquivo.',
-  'las curvas de nivel': 'as curvas de nível',
-  'las curvas de nivel, el sombreado de pendientes y los análisis':
-    'as curvas de nível, o sombreamento de declividades e as análises',
-  'No se pudo leer el modelo de elevación.': 'Não foi possível ler o modelo de elevação.',
   'Se colocaron {cuantos} swales en el plano (pestaña Caminos). Podés editarlos o exportarlos.':
     'Foram colocados {cuantos} swales na planta (aba Caminhos). Você pode editar ou exportar.',
   'Primero calculá la topografía (Topografía → Calcular).':
@@ -4642,8 +4636,6 @@ export const pt: Catalogo = {
   'La grilla se pidió más fina que la fuente y los valores llegaron repetidos en vez de interpolados. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.':
     'A grade foi pedida mais fina que a fonte e os valores chegaram repetidos em vez de interpolados. Sobre esses patamares o modelo de fluxo não encontra por onde desce a água, de modo que tudo o que dependa de escoamentos —bacia, barragem, erosão, swales, keyline— pode sair vazio ou muito abaixo do real. Carregue a topografia de novo em alguns minutos: o relevo é pedido outra vez e, se o serviço responder, chega interpolado.',
   'DEM de {res} m para {objeto} de {area} ha': 'DEM de {res} m para {objeto} de {area} ha',
-  'Entra en unas {celdas} celdas de lado: cada celda del modelo cubre {ha} ha. El resultado es orientativo — para replantear, cargá un DEM propio (dron o LiDAR) en Topografía.':
-    'Entra em umas {celdas} células de lado: cada célula do modelo cobre {ha} ha. O resultado é orientativo — para locar, carregue um DEM próprio (drone ou LiDAR) em Topografia.',
   'DEM de {res} m: resolución justa para {area} ha':
     'DEM de {res} m: resolução no limite para {area} ha',
   'Alcanza para ver la forma del terreno y decidir, no para cotas de obra.':
@@ -6846,8 +6838,10 @@ export const pt: Catalogo = {
   'Ese es el número que decide hasta qué intervalo de curvas tiene sentido dibujar.':
     'Esse é o número que decide até que intervalo de curvas faz sentido desenhar.',
   '¿Tu país no está en la lista?': 'Seu país não está na lista?',
-  'Bajá el modelo oficial y subilo con *Importar GeoTIFF* desde la barra de dibujo: tu propio modelo tiene prioridad sobre todos los demás.':
-    'Baixe o modelo oficial e suba-o com *Importar GeoTIFF* na barra de desenho: o seu próprio modelo tem prioridade sobre todos os demais.',
+  'Conseguí el modelo oficial y cargalo desde *{menu} → {item}*: de ahí salen las curvas, los swales, el keyline y la represa. Tiene que ser un GeoTIFF; si viene en otro formato se convierte con QGIS, que es gratis.':
+    'Consiga o modelo oficial e carregue-o em *{menu} → {item}*: dali saem as curvas, os swales, o keyline e a barragem. Tem que ser um GeoTIFF; se vier em outro formato, converte-se com o QGIS, que é gratuito.',
+  'Uno de LiDAR mide el suelo entre los árboles; uno hecho con fotos aéreas lo estima. Y hay dos que circulan mucho y no suman nada: el de 12,5 m que acompaña a las imágenes de ALOS PALSAR y el TOPODATA de Brasil son el SRTM, de 30 y de 90 m, repartido en píxeles más chicos.':
+    'Um de LiDAR mede o solo entre as árvores; um feito com fotos aéreas o estima. E há dois que circulam muito e não acrescentam nada: o de 12,5 m que acompanha as imagens do ALOS PALSAR e o TOPODATA do Brasil são o SRTM, de 30 e de 90 m, repartido em pixels menores.',
   // 10 · Si algo no aparece
   'Casi todas las veces que la app parece rota, en realidad está avisando el límite del dato. Estos son los casos frecuentes.':
     'Quase todas as vezes que o app parece quebrado, na verdade ele está avisando o limite do dado. Estes são os casos frequentes.',
@@ -6901,8 +6895,8 @@ export const pt: Catalogo = {
     'Implantação: onde vai a casa, com que orientação, por onde se entra, como chega a água e o que se vê de lá.',
   'Topografía → Solar → Sombras → Visibilidad → Aptitud → Caminos → Red de servicios. El informe sale con tu logo y tus datos.':
     'Topografia → Solar → Sombras → Visibilidade → Aptidão → Caminhos → Rede de serviços. O relatório sai com o seu logo e os seus dados.',
-  'Las cotas vienen de un modelo de elevación, no de un relevamiento. Para proyecto ejecutivo necesitás medición propia — y si la tenés, la importás como GeoTIFF y la app la usa con prioridad sobre todo lo demás.':
-    'As cotas vêm de um modelo de elevação, não de um levantamento. Para projeto executivo você precisa de medição própria — e se tiver, importa como GeoTIFF e o app a usa com prioridade sobre todo o resto.',
+  'Las cotas vienen de un modelo de elevación, no de un relevamiento. Para proyecto ejecutivo necesitás medición propia — y si la tenés, la importás como GeoTIFF y de ahí salen las curvas, los swales, el keyline y la represa.':
+    'As cotas vêm de um modelo de elevação, não de um levantamento. Para projeto executivo você precisa de medição própria — e se tiver, importa como GeoTIFF e dali saem as curvas, os swales, o keyline e a barragem.',
   'Sos ingeniera o ingeniero agrónomo':
     'Você é engenheira ou engenheiro agrônomo',
   'Balance hídrico, lámina y turno de riego, receptividad, carbono del suelo. Números para dimensionar, con el método a la vista.':
@@ -7009,8 +7003,8 @@ export const pt: Catalogo = {
   'El arco del sol sobre el terreno y las horas de sol a lo largo del año, con los rumbos reales de salida y puesta en cada estación.':
     'O arco do sol sobre o terreno e as horas de sol ao longo do ano, com os azimutes reais de nascer e pôr em cada estação.',
   'arco solar · horas de sol': 'arco solar · horas de sol',
-  'El relieve, muestreado de un modelo de elevación. De acá salen la pendiente media, el desnivel, las curvas de nivel y las líneas de escurrimiento. Podés importar tu propio relevamiento en GeoTIFF y tiene prioridad sobre cualquier otra fuente.':
-    'O relevo, amostrado de um modelo de elevação. Daqui saem a declividade média, o desnível, as curvas de nível e as linhas de escoamento. Você pode importar o seu próprio levantamento em GeoTIFF e ele tem prioridade sobre qualquer outra fonte.',
+  'El relieve, muestreado de un modelo de elevación. De acá salen la pendiente media, el desnivel, las curvas de nivel y las líneas de escurrimiento. Podés importar tu propio relevamiento en GeoTIFF, y entonces todo eso sale de él.':
+    'O relevo, amostrado de um modelo de elevação. Daqui saem a declividade média, o desnível, as curvas de nível e as linhas de escoamento. Você pode importar o seu próprio levantamento em GeoTIFF, e então tudo isso sai dele.',
   'pendiente · curvas · escorrentía · relieve 3D':
     'declividade · curvas · escoamento · relevo 3D',
   'Corre el relieve completo y propone los mejores sitios de represa, ordenados por eficiencia —cuánta agua junta por metro cúbico de tierra movida—, y enciende el análisis hídrico de escorrentías. Acá también se ve el riesgo de erosión, cruzando pendiente con flujo acumulado.':
@@ -7359,16 +7353,19 @@ export const pt: Catalogo = {
   'Todo el territorio de Suiza': 'Todo o território da Suíça',
   'Donde vos lo importes — tiene prioridad sobre todos los demás':
     'Onde você o importar — tem prioridade sobre todos os demais',
-  // Los seis países con modelo oficial para importar. El nombre del producto
+  // Los cinco países con modelo oficial para importar. El nombre del producto
   // —`IGN — MDE-Ar, 5 m`— está declarado como dato en el guardia; el país y
   // la instrucción de descarga, no.
   'Argentina': 'Argentina',
   'Brasil': 'Brasil',
   'México': 'México',
-  'Chile': 'Chile',
   'Italia': 'Itália',
   'Portugal': 'Portugal',
-  'ign.gob.ar, descarga por hojas': 'ign.gob.ar, download por folhas',
+  'Se pide en ign.gob.ar y lo cotizan por superficie. Viene en .img':
+    'Pede-se em ign.gob.ar e o orçamento é por superfície. Vem em .img',
+  'inegi.org.mx, donde hubo vuelo. Elegí el de tipo Terreno: el de Superficie incluye árboles y techos':
+    'inegi.org.mx, onde houve voo. Escolha o de tipo Terreno: o de Superficie inclui árvores e telhados',
+  'cdd.dgterritorio.gov.pt, con una cuenta gratuita': 'cdd.dgterritorio.gov.pt, com uma conta gratuita',
   // ── `lib/guia.ts` · 10 · el texto alternativo de las ocho capturas ───────
   //
   // Se traduce porque es lo que lee un lector de pantalla, y porque es lo
@@ -7654,8 +7651,8 @@ export const pt: Catalogo = {
     'A locação vem antes de a máquina entrar, não em paralelo: «Each job must be adequately and clearly staked before construction is started» (AH-590).',
   'Las anotaciones apretadas producen errores. TR-62 lo dice así: «Crowded notes are difficult to read and can cause errors». Si la planilla no alcanza, se sigue en otra hoja con el número de página.':
     'Anotações apertadas produzem erros. A TR-62 diz assim: «Crowded notes are difficult to read and can cause errors». Se a planilha não bastar, segue-se em outra folha com o número da página.',
-  'La humedad del relleno se controla con la mano y no hace falta laboratorio: la especificación de terraplén dice que, bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Si está muy seco se moja por aspersión; si está muy mojado se espera a que seque. Las dos salidas no son simétricas, y eso decide el calendario de la obra (ver `etapas.ts`).':
-    'A umidade do aterro se controla com a mão e não precisa de laboratório: a especificação de aterro diz que, bem amassado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Se estiver muito seco, molha-se por aspersão; se estiver muito molhado, espera-se secar. As duas saídas não são simétricas, e é isso que decide o calendário da obra (ver `etapas.ts`).',
+  'La humedad del relleno se controla con la mano y no hace falta laboratorio: la especificación de terraplén dice que, bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Si está muy seco se moja por aspersión; si está muy mojado se espera a que seque. Las dos salidas no son simétricas, y eso decide el calendario de la obra.':
+    'A umidade do aterro se controla com a mão e não precisa de laboratório: a especificação de aterro diz que, bem amassado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Se estiver muito seco, molha-se por aspersão; se estiver muito molhado, espera-se secar. As duas saídas não são simétricas, e é isso que decide o calendário da obra.',
 
   // El armado genérico
   'Se pidieron estacas cada {pedido} m y la planilla las puso cada {puesto} m: AH-590 fija el intervalo en 100 pies o menos, y es un máximo, no una sugerencia.':
@@ -7878,8 +7875,8 @@ export const pt: Catalogo = {
     'Aterro compactado (núcleo, espaldares e preenchimento da trincheira)',
   'Colocado en capas delgadas con control de humedad. La humedad se controla con la mano: bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Muy seco se moja por aspersión; muy mojado se espera.':
     'Lançado em camadas finas com controle de umidade. A umidade se controla com a mão: bem amassado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Muito seco, molha-se por aspersão; muito molhado, espera-se.',
-  'Sección media del terraplén por el largo del eje, de `cutfill.ts` (`balanceTierra`). NO es el volumen embalsado.':
-    'Seção média do aterro vezes o comprimento do eixo, de `cutfill.ts` (`balanceTierra`). NÃO é o volume represado.',
+  'Sección media del terraplén por el largo del eje. NO es el volumen embalsado.':
+    'Seção média do aterro vezes o comprimento do eixo. NÃO é o volume represado.',
   'Excavación de préstamo medida en banco': 'Escavação de empréstimo medida no corte',
   '{compactado} m³ compactados × {factor} de factor de contracción del proyecto.':
     '{compactado} m³ compactados × {factor} de fator de contração do projeto.',
@@ -7893,8 +7890,8 @@ export const pt: Catalogo = {
     'Decapagem do solo vegetal, estocado para devolver',
   'Se acopia y se devuelve: AH-590 dice «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». No es material de descarte y no va al terraplén.':
     'Estoca-se e devolve-se: o AH-590 diz «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». Não é material de descarte e não vai para o aterro.',
-  'Huella del muro por el espesor de destape, de `cutfill.ts`.':
-    'Área de apoio da barragem vezes a espessura de decapagem, de `cutfill.ts`.',
+  'Huella del muro por el espesor de destape.':
+    'Área de apoio da barragem vezes a espessura de decapagem.',
   'Terraplén de la represa': 'Aterro da barragem',
   'Sin calcular.': 'Sem calcular.',
   'Falta el dimensionamiento del muro, así que el volumen de tierra no se puede dar. La capacidad embalsada ({capacidad} m³) NO sirve para esto: es el agua, y la tierra de un muro no guarda ninguna relación fija con ella. Volvé a la pestaña Represa, elegí el lado del muro y la cota, y el renglón sale con los tres volúmenes.':
@@ -7904,8 +7901,8 @@ export const pt: Catalogo = {
   'Cañería {material} {diametro}': 'Tubulação {material} {diametro}',
   'Clase de presión PN {pn} como mínimo. Sale de la presión estática máxima de la traza con el margen de la norma, que admite trabajar al 72 % de la presión nominal.':
     'Classe de pressão PN {pn} no mínimo. Sai da pressão estática máxima do traçado com a margem da norma, que admite trabalhar a 72 % da pressão nominal.',
-  'Largo de la traza y clase calculada en la pestaña Red de servicios (`hidraulica.ts`).':
-    'Comprimento do traçado e classe calculada na aba Rede de serviços (`hidraulica.ts`).',
+  'Largo de la traza y clase calculada en la pestaña Red de servicios.':
+    'Comprimento do traçado e classe calculada na aba Rede de serviços.',
   'Bomba': 'Bomba',
   '{kw} kW eléctricos para el caudal y la carga de la traza.':
     '{kw} kW elétricos para a vazão e a altura manométrica do traçado.',
@@ -9551,14 +9548,6 @@ export const pt: Catalogo = {
   'El servicio de suelo no respondió ({codigo}). Probá de nuevo en un minuto.':
     'O serviço de solo não respondeu ({codigo}). Tente de novo em um minuto.',
   'El servicio histórico respondió {codigo}.': 'O serviço histórico respondeu {codigo}.',
-  'El GeoTIFF no dice en qué proyección está. Reproyectalo a WGS84 o UTM WGS84.':
-    'O GeoTIFF não diz em que projeção está. Reprojete para WGS84 ou UTM WGS84.',
-  'Proyección no soportada (EPSG {epsg}). Reproyectá el GeoTIFF a WGS84 o UTM WGS84.':
-    'Projeção não suportada (EPSG {epsg}). Reprojete o GeoTIFF para WGS84 ou UTM WGS84.',
-  'El GeoTIFF no tiene bandas.': 'O GeoTIFF não tem bandas.',
-  'El archivo tiene {bandas} bandas: parece una imagen, no un modelo de elevación. Para calcarlo de fondo usá «Pegar plano».':
-    'O arquivo tem {bandas} bandas: parece uma imagem, não um modelo de elevação. Para decalcá-lo de fundo use «Colar planta».',
-  'El GeoTIFF no tiene cotas válidas.': 'O GeoTIFF não tem cotas válidas.',
   'No se pudo leer el archivo KMZ.': 'Não foi possível ler o arquivo KMZ.',
   'El KMZ no contiene un archivo .kml.': 'O KMZ não contém um arquivo .kml.',
   'Archivo .kml vacío.': 'Arquivo .kml vazio.',
@@ -9655,8 +9644,8 @@ export const pt: Catalogo = {
     'É o pré-diagnóstico de um ponto, não a análise da propriedade: ainda não há bacia de contribuição, nem declividade, nem linhas-chave, nem locais de barragem.',
   'NASA POWER — climatología 1981-2023, grilla de ~50 km, consultada por punto':
     'NASA POWER — climatologia 1981-2023, grade de ~50 km, consultada por ponto',
-  'Coeficiente de escorrentía anual orientativo por grupo hidrológico y cobertura (tabla de lib/cuenca.ts; es una fracción media del año y no el CN de una tormenta, y en suelos que se agrietan se sabe alta)':
-    'Coeficiente de escoamento anual orientativo por grupo hidrológico e cobertura (tabela de lib/cuenca.ts; é uma fração média do ano e não o CN de uma chuva, e em solos que racham sabe-se que é alta)',
+  'Coeficiente de escorrentía anual orientativo por grupo hidrológico y cobertura (es una fracción media del año y no el CN de una tormenta, y en suelos que se agrietan se sabe alta)':
+    'Coeficiente de escoamento anual orientativo por grupo hidrológico e cobertura (é uma fração média do ano e não o CN de uma chuva, e em solos que racham sabe-se que é alta)',
 
   // ─── Los modulos que el asistente dice que leyo ────────────────────────────
   'clima': 'clima',
@@ -10045,8 +10034,8 @@ export const pt: Catalogo = {
     'O reservatório deste lado são {celdas} células, menos de {minimo}: nessa escala a forma que se mede é a da grade e não a do terreno.',
   'Cerrando por acá el muro no embalsa nada: el terreno derrama a una cota que no llega al punto más bajo del eje, así que el agua que hay la sostiene la hoya y se va por otro lado. El muro sobra.':
     'Fechando por aqui o barramento não represa nada: o terreno verte a uma cota que não chega ao ponto mais baixo do eixo, então a água que há é sustentada pela depressão e sai por outro lado. O barramento sobra.',
-  'La comparación no incluye la carga sobre el vertedero —todavía no se eligió el lado— así que los muros salen con el mínimo de altura y la tierra de todos está subestimada por igual. La relación entre lados se sostiene; los m³ de cada uno, no.':
-    'A comparação não inclui a carga sobre o vertedouro —ainda não se escolheu o lado— então os barramentos saem com o mínimo de altura e a terra de todos está subestimada por igual. A relação entre lados se sustenta; os m³ de cada um, não.',
+  'La comparación no incluye la carga sobre el vertedero, así que los muros salen con el mínimo de altura y la tierra de todos está subestimada por igual. La relación entre lados se sostiene; los m³ de cada uno, no.':
+    'A comparação não inclui a carga sobre o vertedouro, então os barramentos saem com o mínimo de altura e a terra de todos está subestimada por igual. A relação entre lados se sustenta; os m³ de cada um, não.',
   'Algún lado llena su vaso hasta el límite de la grilla en vez de hasta una silla de montar: ahí el volumen informado es un mínimo y la comparación lo favorece sin motivo. Conviene ampliar el área analizada.':
     'Algum lado enche o seu reservatório até o limite da grade em vez de até uma sela: ali o volume informado é um mínimo e a comparação o favorece sem motivo. Convém ampliar a área analisada.',
   'Ningún lado del polígono forma un vaso que se pueda medir sobre esta grilla.':
@@ -12107,4 +12096,48 @@ export const pt: Catalogo = {
   'Escurren {mm} mm: con tan poca agua el método es menos exacto': 'Escoam {mm} mm: com tão pouca água o método é menos exato',
   'Su propio manual (USDA, TR-55, 1986) avisa que pierde exactitud con menos de media pulgada de escurrimiento, {min} mm, y pide contrastarlo con otro cálculo. Tomá el resultado como orden de magnitud.':
     'O próprio manual (USDA, TR-55, 1986) avisa que ele perde exatidão com menos de meia polegada de escoamento, {min} mm, e pede para conferir com outro cálculo. Tome o resultado como ordem de grandeza.',
+
+  // ─── El relieve propio y los árboles ───────────────────────────────────────
+  'Leyendo el modelo de elevación…': 'Lendo o modelo de elevação…',
+  'Modelo de elevación cargado: {px} px, paso ≈ {paso}, cotas {min}–{max} m{epsg}.':
+    'Modelo de elevação carregado: {px} px, passo ≈ {paso}, cotas {min}–{max} m{epsg}.',
+  'Cubre el {pct} % del terreno: en el resto no hay cotas, y ahí se cortan las curvas y los cálculos.':
+    'Cobre {pct} % do terreno: no resto não há cotas, e ali as curvas e os cálculos ficam interrompidos.',
+  'Es más fino de lo que entra en un terreno de este tamaño, así que se usa una cota cada {paso}.':
+    'É mais fino do que cabe em um terreno deste tamanho, então se usa uma cota a cada {paso}.',
+  'De acá salen las curvas, el sombreado, las escorrentías, los swales, el keyline y la represa. La cuenca, los caminos y los sitios sugeridos siguen con el relieve de la app, porque miran más allá del terreno.':
+    'Daqui saem as curvas, o sombreamento, os escoamentos, os swales, o keyline e a barragem. A bacia, os caminhos e os locais sugeridos seguem com o relevo do app, porque olham além do terreno.',
+  'Lo que ya habías calculado no cambia solo: calculalo otra vez.':
+    'O que você já tinha calculado não muda sozinho: calcule outra vez.',
+  'El archivo no se guarda con el proyecto: la próxima vez que lo abras, cargalo de nuevo.':
+    'O arquivo não é salvo com o projeto: da próxima vez que você o abrir, carregue-o de novo.',
+  'No se pudo leer el modelo de elevación.': 'Não foi possível ler o modelo de elevação.',
+  'Dejamos de usarlo, y el mapa sigue con el relieve de la app.':
+    'Deixamos de usá-lo, e o mapa segue com o relevo do app.',
+  'El GeoTIFF no dice en qué lugar del mapa va. Exportalo georreferenciado, en WGS84 o en UTM WGS84.':
+    'O GeoTIFF não diz em que lugar do mapa vai. Exporte-o georreferenciado, em WGS84 ou em UTM WGS84.',
+  'Proyección no soportada (EPSG {epsg}). Reproyectá el GeoTIFF a WGS84 o UTM WGS84.':
+    'Projeção não suportada (EPSG {epsg}). Reprojete o GeoTIFF para WGS84 ou UTM WGS84.',
+  'El archivo tiene {bandas} bandas: parece una imagen, no un modelo de elevación. Para calcarlo de fondo usá «{menu} → {item}».':
+    'O arquivo tem {bandas} bandas: parece uma imagem, não um modelo de elevação. Para decalcá-lo de fundo use «{menu} → {item}».',
+  'El GeoTIFF no tiene cotas válidas.': 'O GeoTIFF não tem cotas válidas.',
+  'El archivo no cubre el terreno que marcaste. Fijate que sea el de este predio.':
+    'O arquivo não cobre o terreno que você marcou. Confira se é o desta propriedade.',
+  'El relieve es el archivo que cargaste, y un GeoTIFF no dice con qué exactitud mide la altura. La informa quien hizo el relevamiento: sin ese dato, los desniveles y los volúmenes salen sin su ±.':
+    'O relevo é o arquivo que você carregou, e um GeoTIFF não diz com que exatidão mede a altura. Quem a informa é quem fez o levantamento: sem esse dado, os desníveis e os volumes saem sem o seu ±.',
+  'Esta represa se calculó con tu relieve «{archivo}». Cargalo de nuevo para seguir ajustándola: si la calculás sin él, sale con el relieve de la app y el nivel de agua vuelve a empezar.':
+    'Esta barragem foi calculada com o seu relevo «{archivo}». Carregue-o de novo para continuar ajustando: se você a calcular sem ele, ela sai com o relevo do app e o nível de água recomeça.',
+  'El relieve cambió desde que se calculó esta represa, y dos relieves no miden la altura desde el mismo cero. Calculala otra vez: el nivel de agua vuelve a empezar.':
+    'O relevo mudou desde que esta barragem foi calculada, e dois relevos não medem a altura a partir do mesmo zero. Calcule-a outra vez: o nível de água recomeça.',
+  'Ahí el terreno es plano y no hay vaso que llenar. Dibujá el espejo donde haya más desnivel.':
+    'Ali o terreno é plano e não há reservatório para encher. Desenhe o espelho onde houver mais desnível.',
+  'El nivel de agua quedó fuera del espejo. Calculá de nuevo.':
+    'O nível de água ficou fora do espelho. Calcule de novo.',
+  'relieve «{archivo}»': 'relevo «{archivo}»',
+  'Entra en unas {celdas} celdas de lado: cada celda del modelo cubre {ha} ha. El resultado es orientativo — para replantear, cargá un DEM propio (dron o LiDAR) desde el menú Importar.':
+    'Entra em umas {celdas} células de lado: cada célula do modelo cobre {ha} ha. O resultado é orientativo — para locar, carregue um DEM próprio (drone ou LiDAR) pelo menu Importar.',
+  '{pct} % del predio tiene árboles, y este relieve mide las copas':
+    '{pct} % da propriedade tem árvores, e este relevo mede as copas',
+  'El modelo global de 30 m es de superficie: donde hay árboles, la cota es la de la copa y no la del suelo. En el borde de un monte aparece un escalón que no existe, y desvía las curvas, la pendiente y el camino del agua. Lo comparamos con el modelo oficial de terreno de Uruguay en cuadros de 9 ha: con 10 % o más de árboles, la pendiente se equivocó entre dos y ocho veces más que en campo abierto. Donde la obra pase cerca de un monte, medila en el campo o cargá un relevamiento que vea el suelo (LiDAR o topografía). Uno hecho con fotos de dron también ve las copas.':
+    'O modelo global de 30 m é de superfície: onde há árvores, a cota é a da copa e não a do solo. Na borda de uma mata aparece um degrau que não existe, e ele desvia as curvas, a declividade e o caminho da água. Nós o comparamos com o modelo oficial de terreno do Uruguai em quadros de 9 ha: com 10 % ou mais de árvores, a declividade errou entre duas e oito vezes mais do que em campo aberto. Onde a obra passar perto de uma mata, meça em campo ou carregue um levantamento que enxergue o solo (LiDAR ou topografia). Um feito com fotos de drone também vê as copas.',
 };

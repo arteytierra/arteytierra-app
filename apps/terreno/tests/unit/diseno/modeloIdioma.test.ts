@@ -103,10 +103,10 @@ function avisosAlcanzados(): Aviso[] {
     out.push(d.modelo, leerDeclaracion(d), ...d.advertencias);
     for (const e of d.entradas) out.push(e.origen);
   }
-  // Las cuatro ramas de la exactitud del relieve, que no cuelgan de una
-  // magnitud: la que no publica base, la que no publica nada, la del mosaico y
-  // la que publica sólo la absoluta.
-  for (const f of ['srtm30', 'usgs3dep', 'terrarium', 'ideuy'] as const) {
+  // Las cinco ramas de la exactitud del relieve, que no cuelgan de una
+  // magnitud: la que no publica base, la que no publica nada, la del mosaico, la
+  // que publica sólo la absoluta y la del archivo propio.
+  for (const f of ['srtm30', 'usgs3dep', 'terrarium', 'ideuy', 'usuario'] as const) {
     const m = incertidumbreDeCota(f).motivo;
     if (m) out.push(m);
   }

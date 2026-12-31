@@ -25,6 +25,7 @@ análisis. El **fetch real suele vivir en el panel** correspondiente, no acá.
 | Hook | Qué hace |
 |---|---|
 | `useCuenca.ts` | Delineación de la cuenca de aporte: modo/resultado/carga/aviso + 3 flujos (adaptativa por clic, extender a divisoria, manual desde polígono). Lee `mojones`. `handleEditarCuenca` queda en el padre. |
+| `useRelievePropio.ts` | El GeoTIFF de relieve que carga la persona: lo lee, avisa qué cubre y con qué detalle quedó, lo vuelve a leer si cambian los mojones y lo saca si ya no cubre el terreno. No se guarda con el proyecto. |
 | `useSombras.ts` | Mapa de sombras + insolación: fecha/hora/objetos, animación del día, horas de sol acumuladas. Lee `datosShader`/`latCentro`/geometría. |
 | `usePerfilElevacion.ts` | Perfil de elevación interactivo (dock inferior estilo Google Earth Pro). Pide el perfil a la API y lo cachea dentro del camino vía `setCaminos`. |
 

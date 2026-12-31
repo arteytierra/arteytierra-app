@@ -200,7 +200,7 @@ export const PLANTILLAS_MATERIALES = {
   calidad_terraplen:
     'Colocado en capas delgadas con control de humedad. La humedad se controla con la mano: bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Muy seco se moja por aspersión; muy mojado se espera.',
   terraplen_de_donde:
-    'Sección media del terraplén por el largo del eje, de `cutfill.ts` (`balanceTierra`). NO es el volumen embalsado.',
+    'Sección media del terraplén por el largo del eje. NO es el volumen embalsado.',
   concepto_banco: 'Excavación de préstamo medida en banco',
   banco_de_donde:
     '{compactado} m³ compactados × {factor} de factor de contracción del proyecto.',
@@ -212,7 +212,7 @@ export const PLANTILLAS_MATERIALES = {
   concepto_destape: 'Destape de suelo vegetal, acopiado para devolver',
   calidad_destape:
     'Se acopia y se devuelve: AH-590 dice «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». No es material de descarte y no va al terraplén.',
-  destape_de_donde: 'Huella del muro por el espesor de destape, de `cutfill.ts`.',
+  destape_de_donde: 'Huella del muro por el espesor de destape.',
   concepto_terraplen_sin_muro: 'Terraplén de la represa',
   sin_calcular: 'Sin calcular.',
   tierra_sin_muro:
@@ -222,7 +222,7 @@ export const PLANTILLAS_MATERIALES = {
   calidad_caneria:
     'Clase de presión PN {pn} como mínimo. Sale de la presión estática máxima de la traza con el margen de la norma, que admite trabajar al 72 % de la presión nominal.',
   caneria_de_donde:
-    'Largo de la traza y clase calculada en la pestaña Red de servicios (`hidraulica.ts`).',
+    'Largo de la traza y clase calculada en la pestaña Red de servicios.',
   concepto_bomba: 'Bomba',
   calidad_bomba: '{kw} kW eléctricos para el caudal y la carga de la traza.',
   bomba_de_donde: 'Potencia calculada en la pestaña Red de servicios.',
