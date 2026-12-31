@@ -23,6 +23,7 @@ import {
   type Rodeo, type LoteRodeo,
 } from '@/lib/rodeo';
 import { useTextos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from '../EntradaNumero';
 
 interface Props {
   rodeo:   Rodeo;
@@ -114,23 +115,17 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
             <div className="grid grid-cols-2 gap-1.5">
               <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/60">
                 {t('Cabezas')}
-                <input
-                  type="number" min={0} step={1} value={lote.cabezas}
-                  onChange={e => {
-                    const v = parseFloat(e.target.value);
-                    if (Number.isFinite(v)) cambiar(lote.id, { cabezas: Math.max(0, Math.round(v)) });
-                  }}
+                <EntradaNumero
+                  valor={lote.cabezas} min={0}
+                  alCambiar={n => { if (n !== null) cambiar(lote.id, { cabezas: Math.max(0, Math.round(n)) }); }}
                   className="w-14 text-[10px] font-mono text-right bg-white border border-bone-200 rounded px-1 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500"
                 />
               </label>
               <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/60">
                 {t('L/cab./día')}
-                <input
-                  type="number" min={0} step={1} value={litrosDe(lote)}
-                  onChange={e => {
-                    const v = parseFloat(e.target.value);
-                    if (Number.isFinite(v)) cambiar(lote.id, { litros_animal_dia: Math.max(0, v) });
-                  }}
+                <EntradaNumero
+                  valor={litrosDe(lote)} min={0}
+                  alCambiar={n => { if (n !== null) cambiar(lote.id, { litros_animal_dia: Math.max(0, n) }); }}
                   className="w-14 text-[10px] font-mono text-right bg-white border border-bone-200 rounded px-1 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500"
                 />
               </label>
@@ -154,12 +149,9 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
       {conRiego && (
         <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/60 bg-white rounded-lg border border-bone-200 px-1.5 py-1">
           {t('Riego de la misma fuente (m³/mes)')}
-          <input
-            type="number" min={0} step={10} value={rodeo.riego_m3_mes}
-            onChange={e => {
-              const v = parseFloat(e.target.value);
-              if (Number.isFinite(v)) onRodeo({ ...rodeo, riego_m3_mes: Math.max(0, v) });
-            }}
+          <EntradaNumero
+            valor={rodeo.riego_m3_mes} min={0} paso={10}
+            alCambiar={n => { if (n !== null) onRodeo({ ...rodeo, riego_m3_mes: Math.max(0, n) }); }}
             className="w-16 text-[10px] font-mono text-right bg-white border border-bone-200 rounded px-1 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500"
           />
         </label>

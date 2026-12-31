@@ -30,6 +30,7 @@ import { confianzaRepresa } from '@/lib/saludCalculo';
 import type { RelieveMedido } from '@/lib/hidrologiaPredio';
 import { volumen, UNIDADES_VOLUMEN, type UnidadVolumen } from '@/lib/unidades';
 import { SaludCalculo } from './SaludCalculo';
+import { EntradaNumero } from './EntradaNumero';
 import { EscurrimientoTabla } from './EscurrimientoTabla';
 import type { Cuenca, GrupoHidro } from '@/lib/cuenca';
 import type { Mojon } from '@/lib/types';
@@ -1565,7 +1566,7 @@ function RepresaSimSection({
 
           <div className="grid grid-cols-2 gap-1.5 bg-bone-50 rounded-lg p-2">
             <ParamRow label={t('Cuenca aporte (ha)')} value={parseFloat(ha) || 0} onChange={v => onHa(String(v))} step={1} />
-            <ParamRow label={t('Coef. escorrentía')} value={parseFloat(coef) || 0} onChange={v => onCoef(String(v))} step={0.05} />
+            <ParamRow label={t('Coef. escorrentía')} value={parseFloat(coef) || 0} onChange={v => onCoef(String(v))} step={0.05} max={1} />
             <ParamRow label={t('Infiltr. (mm/día)')} value={parseFloat(seep) || 0} onChange={v => onSeep(String(v))} step={1} />
           </div>
 
@@ -1701,13 +1702,13 @@ function Paso({ n, titulo, hecho, children }: {
   );
 }
 
-function ParamRow({ label, value, onChange, step }: { label: string; value: number; onChange: (v: number) => void; step: number }) {
+function ParamRow({ label, value, onChange, step, max }: { label: string; value: number; onChange: (v: number) => void; step: number; max?: number }) {
   return (
     <div className="flex items-center justify-between gap-2">
       <span className="text-[10px] text-ink-700/60">{label}</span>
-      <input
-        type="number" step={step} min={0} value={value}
-        onChange={e => { const v = parseFloat(e.target.value); if (Number.isFinite(v)) onChange(v); }}
+      <EntradaNumero
+        valor={value} min={0} max={max} paso={step} rotulo={label}
+        alCambiar={n => { if (n !== null) onChange(n); }}
         className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500"
       />
     </div>

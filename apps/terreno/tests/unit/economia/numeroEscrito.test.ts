@@ -4,7 +4,9 @@
  */
 import { describe, it, expect } from 'vitest';
 import { formatearHasta } from '@arteytierra/i18n/numeros';
-import { leerNumeroEscrito, numeroParaEditar } from '@/lib/numeroEscrito';
+import {
+  leerNumeroEscrito, leerNumeroHasta, moverPorPaso, numeroParaEditar, numeroParaGuardar,
+} from '@/lib/numeroEscrito';
 
 describe('leerNumeroEscrito', () => {
   it.each([
@@ -48,5 +50,46 @@ describe('leerNumeroEscrito', () => {
     for (const v of [0, 0.5, 102.456, 943.2, 1000, 17046.5]) {
       expect(leerNumeroEscrito(numeroParaEditar(v))).toBeCloseTo(v, 2);
     }
+    // Con más decimales también: «0,125» no puede volver como ciento veinticinco.
+    expect(numeroParaEditar(0.125, 4)).toBe('0,125');
+    for (const v of [0.125, 1.25, 1.234, -3.5, 12345.6789]) {
+      expect(leerNumeroEscrito(numeroParaEditar(v, 4)), String(v)).toBeCloseTo(v, 4);
+    }
+  });
+});
+
+describe('un campo que no llega a mil', () => {
+  it('«1.250» ES UNO CON VEINTICINCO DONDE MIL NO ENTRA', () => {
+    expect(leerNumeroHasta('1.250', 1)).toBe(1.25);
+    expect(leerNumeroHasta('2.500', 100)).toBe(2.5);
+    // Con lugar para mil manda la regla del idioma.
+    expect(leerNumeroHasta('1.250', 1000)).toBe(1250);
+    expect(leerNumeroHasta('1.250', Infinity)).toBe(1250);
+    // El tope sólo decide cómo se lee: recortar es cosa de la pantalla.
+    expect(leerNumeroHasta('120', 100)).toBe(120);
+    expect(leerNumeroHasta('1.234.567', 100)).toBe(1234567);
+  });
+
+  it('leer una lista no toma el índice como tope', () => {
+    // Un segundo parámetro en `leerNumeroEscrito` haría que `.map` le pase la
+    // posición: los doce meses de lluvia se leerían con tope 0, 1, 2…
+    expect(leerNumeroEscrito.length).toBe(1);
+    expect(['1.250', '1.250'].map(leerNumeroEscrito)).toEqual([1250, 1250]);
+  });
+});
+
+describe('las flechas y lo que se guarda', () => {
+  it('sube y baja de a un paso, sin salirse ni arrastrar la coma flotante', () => {
+    expect(moverPorPaso(0.1, 0.2)).toBe(0.3);
+    expect(moverPorPaso(0.85, 0.05, 0, 1)).toBe(0.9);
+    expect(moverPorPaso(1, 0.05, 0, 1)).toBe(1);
+    expect(moverPorPaso(0, -1, 0)).toBe(0);
+    expect(moverPorPaso(-12, -1, -12, 14)).toBe(-12);
+    expect(moverPorPaso(null, 5)).toBe(5);
+  });
+
+  it('lo guardado como texto lo entiende `Number`', () => {
+    for (const v of [0, 0.5, 1200, 17046.5, -3]) expect(Number(numeroParaGuardar(v))).toBe(v);
+    expect(numeroParaGuardar(null)).toBe('');
   });
 });

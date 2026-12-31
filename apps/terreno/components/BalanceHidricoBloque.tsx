@@ -4,6 +4,7 @@ import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Droplets, Sprout, Scale, Info, ChevronDown, Gauge } from 'lucide-react';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 import type { Extremos } from '@/lib/climaExtremos';
 import {
@@ -417,10 +418,9 @@ export function BalanceHidricoBloque({
               <p className="text-[11px] font-semibold">{t('Agua útil del suelo')}</p>
             </div>
             <div className="flex items-center gap-1">
-              <input
-                type="number" min={0} max={600} step={10}
-                value={Math.round(awc)}
-                onChange={e => setAwcManual(e.target.value === '' ? null : Math.max(0, Number(e.target.value)))}
+              <EntradaNumero
+                valor={Math.round(awc)} min={0} max={600} paso={10}
+                alCambiar={n => setAwcManual(n === null ? null : Math.max(0, n))}
                 className="w-16 px-1.5 py-0.5 text-right font-mono text-[11px] border border-bone-300 rounded"
               />
               <span className="text-[10px] text-ink-700/60">mm</span>

@@ -36,6 +36,7 @@ import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Sun, ChevronDown, ChevronUp, Ruler } from 'lucide-react';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 import {
   ALERO_NO_ES_AISLACION,
@@ -211,9 +212,9 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
         <label className="flex items-center gap-2 text-[10px] text-ink-700/70">
           <Ruler className="w-3 h-3" />
           {t('Alto a sombrear, del borde del alero al piso de la abertura')}
-          <input
-            type="number" step="0.1" min="0.3" max="6" value={alto}
-            onChange={e => setAlto(Math.max(0.3, Math.min(6, Number(e.target.value) || 1.5)))}
+          <EntradaNumero
+            valor={alto} min={0.3} max={6} paso={0.1}
+            alCambiar={n => setAlto(Math.max(0.3, Math.min(6, n || 1.5)))}
             className="w-16 px-1.5 py-0.5 rounded border border-bone-300 font-mono text-[11px]"
           />
           m
@@ -355,9 +356,9 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
             </p>
             <label className="flex items-center gap-2">
               {t('Huso horario del predio (UTC)')}
-              <input
-                type="number" step="1" min="-12" max="14" value={utcEfectivo}
-                onChange={e => setUtc(Math.max(-12, Math.min(14, Number(e.target.value) || 0)))}
+              <EntradaNumero
+                valor={utcEfectivo} min={-12} max={14}
+                alCambiar={n => setUtc(Math.max(-12, Math.min(14, n ?? 0)))}
                 className="w-14 px-1.5 py-0.5 rounded border border-bone-300 font-mono text-[10px]"
               />
             </label>

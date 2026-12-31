@@ -32,6 +32,7 @@ import { useMemo, useState } from 'react';
 import { Wind, Waves, TriangleAlert } from 'lucide-react';
 import type { PuntoPerfilElevacion } from '@/lib/caminos';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 import {
   dimensionarManguera, C_CATALOGO_PLASTICO, C_MEDIDO, VEL_MAX_NRCS_MS,
@@ -57,8 +58,8 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
 }) {
   const t  = useTextos();
   const tr = useTextosRicos();
-  const [largo, setLargo] = useState('200');
-  const [prom, setProm]   = useState(String(PROMINENCIA_MIN_M));
+  const [largo, setLargo] = useState<number | null>(200);
+  const [prom, setProm]   = useState<number | null>(PROMINENCIA_MIN_M);
 
   const desnivel = useMemo(() => {
     if (perfil.length < 2) return 0;
@@ -67,7 +68,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
 
   const mang = useMemo(() => dimensionarManguera({
     caudal_m3s,
-    largo_m:            Math.max(1, Number(largo) || 200),
+    largo_m:            Math.max(1, largo || 200),
     carga_disponible_m: Math.max(0, carga_origen_m),
     desnivel_m:         desnivel,
     carga_min_punta_m:  2,
@@ -75,7 +76,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
 
   const vent = useMemo(() => ventosasEnPerfil({
     perfil,
-    prominencia_min_m: Math.max(0.05, Number(prom) || PROMINENCIA_MIN_M),
+    prominencia_min_m: Math.max(0.05, prom || PROMINENCIA_MIN_M),
   }), [perfil, prom]);
 
   return (
@@ -96,7 +97,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
 
             <div className="space-y-1">
               <label className="text-[10px] text-ink-700/60 block">{t('Largo de la manguera (m)')}</label>
-              <input type="number" min={1} step={10} value={largo} onChange={e => setLargo(e.target.value)}
+              <EntradaNumero valor={largo} alCambiar={setLargo} min={1} paso={10}
                 className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
             </div>
 
@@ -153,7 +154,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
               <label className="text-[10px] text-ink-700/60 block">
                 {t('Prominencia mínima para contar como punto alto (m)')}
               </label>
-              <input type="number" min={0.05} step={0.1} value={prom} onChange={e => setProm(e.target.value)}
+              <EntradaNumero valor={prom} alCambiar={setProm} min={0.05} max={100} paso={0.1}
                 className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
               <p className="text-[9px] text-ink-700/45 leading-relaxed">
                 {t('Este umbral es de acequia, no de la norma: la norma dice «todos los puntos altos» porque quien la escribió tenía un plano, no un modelo de elevación con ruido. Con un DEM de 30 m, bajarlo mucho marca ventosas que no existen; con un DEM de dron se puede bajar.')}

@@ -23,6 +23,8 @@ import type { FuenteRelieve } from '@/lib/grillaElevacion';
 import type { SueloExpansivo } from '@/lib/sueloExpansivo';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { SaludCalculo } from './SaludCalculo';
+import { EntradaNumero } from './EntradaNumero';
+import { numeroParaGuardar } from '@/lib/numeroEscrito';
 import { AlcantarillaBloque } from './AlcantarillaBloque';
 
 interface PoligonoOpcion { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }
@@ -401,14 +403,14 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                   </select>
                 </Campo>
                 <Campo label={t('Tormenta diseño (mm)')}>
-                  <input type="number" value={precip} onChange={e => setPrecip(e.target.value)} min="0" step="5"
+                  <EntradaNumero valor={precip} alCambiar={n => setPrecip(numeroParaGuardar(n))} min={0} paso={5}
                     className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5" />
                 </Campo>
                 </div>
                 {/* El vertedero es geometría de la obra, no hidrología del predio:
                     no lo decide el motor compartido y se edita siempre. */}
                 <Campo label={t('Carga s/ vertedero (m)')}>
-                  <input type="number" value={head} onChange={e => setHead(e.target.value)} min="0.05" step="0.05"
+                  <EntradaNumero valor={head} alCambiar={n => setHead(numeroParaGuardar(n))} min={0.05} max={50} paso={0.05}
                     className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5" />
                 </Campo>
               </div>

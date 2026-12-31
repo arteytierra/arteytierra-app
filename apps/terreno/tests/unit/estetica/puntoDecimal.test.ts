@@ -7,7 +7,8 @@
  * decimales la lectura equivocada es por mil, y nada falla.
  *
  * El arreglo fueron unos seiscientos sitios. Este archivo es para que no vuelva
- * a hacer falta: mira las dos maneras en que se cuela.
+ * a hacer falta: mira las dos maneras en que se cuela, y la inversa, que es un
+ * campo que no lee lo que se tipeó.
  */
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -96,5 +97,11 @@ describe('un decimal que se lee va con la coma', () => {
     const hallados = ARCHIVOS.flatMap(({ ruta, s }) =>
       [...s.matchAll(pelado)].filter(m => !ENTEROS.has(m[1]!)).map(m => `${ruta}: {${m[1]}}`));
     expect(hallados, 'va con `formatearNumero`').toEqual([]);
+  });
+
+  it('NI UN CAMPO QUE LEA «1.200» COMO UNO COMA DOS', () => {
+    // Lo que hacían los nativos está medido en la cabecera de `EntradaNumero`.
+    const nativos = ARCHIVOS.filter(({ s }) => /type=\{?["'`]number/.test(s)).map(({ ruta }) => ruta);
+    expect(nativos, 'va con `EntradaNumero`').toEqual([]);
   });
 });

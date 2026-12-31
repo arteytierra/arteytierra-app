@@ -16,6 +16,8 @@ import { ValidacionPatronBloque } from './ValidacionPatronBloque';
 import { PlanillaBloque } from './PlanillaBloque';
 import { AvisoSueloObra } from './AvisoSueloObra';
 import { CamellonBloque } from './CamellonBloque';
+import { EntradaNumero } from './EntradaNumero';
+import { numeroParaEditar } from '@/lib/numeroEscrito';
 import { avisoKeylineExpansivo, avisoFlujoLaminar } from '@/lib/saludCalculo';
 import type { FlujoLaminar } from '@/lib/biomaTipos';
 import type { SueloExpansivo } from '@/lib/sueloExpansivo';
@@ -357,8 +359,8 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
             </select>
             <div className="flex items-center gap-2">
               <span className="text-[10px] text-ink-700/60 shrink-0">{t('Espaciado')}</span>
-              <input type="number" min={2} step={1} value={espaciado}
-                onChange={e => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v >= 2) setEspaciado(v); }}
+              <EntradaNumero valor={espaciado} min={2}
+                alCambiar={n => { if (n !== null && n >= 2) setEspaciado(n); }}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
               <span className="text-[10px] text-ink-700/40">m</span>
               <button onClick={calcularPatron} disabled={cargandoPat || !parcelaId}
@@ -369,16 +371,16 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Directriz')}</span>
-              <input type="number" min={0} step={1} value={tolerancia ?? ''} placeholder={String(Math.max(2, Math.round(espaciado * 0.75)))}
-                onChange={e => { const v = parseFloat(e.target.value); setTolerancia(Number.isFinite(v) && v >= 0 ? v : null); }}
+              <EntradaNumero valor={tolerancia} min={0} vacio={String(Math.max(2, Math.round(espaciado * 0.75)))}
+                alCambiar={n => setTolerancia(n !== null && n >= 0 ? n : null)}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
               <span className="text-[10px] text-ink-700/40">{t('m de tolerancia')}</span>
               <span className="ml-auto text-[9px] text-ink-700/40">{t('0 = la curva cruda')}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Implemento')}</span>
-              <input type="number" min={1} step={0.5} value={implemento}
-                onChange={e => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v > 0) setImplemento(v); }}
+              <EntradaNumero valor={implemento} min={1} paso={0.5}
+                alCambiar={n => { if (n !== null && n > 0) setImplemento(n); }}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
               <span className="text-[10px] text-ink-700/40">{t('m de ancho')}</span>
               <span className="ml-auto text-[9px] text-ink-700/40">{t('de ahí sale la maniobra')}</span>
@@ -396,8 +398,8 @@ export function KeylinePanel({ mojones, datosShader, parcelas, grupoHidro = null
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Redondeo')}</span>
-              <input type="number" min={0} step={0.5} value={radio ?? ''} placeholder={String(implemento)}
-                onChange={e => { const v = parseFloat(e.target.value); setRadio(Number.isFinite(v) && v >= 0 ? v : null); }}
+              <EntradaNumero valor={radio} min={0} paso={0.5} vacio={numeroParaEditar(implemento)}
+                alCambiar={n => setRadio(n !== null && n >= 0 ? n : null)}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
               <span className="text-[10px] text-ink-700/40">{t('m de radio en los vértices')}</span>
             </div>

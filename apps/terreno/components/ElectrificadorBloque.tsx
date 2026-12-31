@@ -19,19 +19,20 @@ import {
   FUENTE_NRCS_382, FUENTE_KURTZ_FREY, FUENTE_BOOHER, FUENTE_ONTARIO,
 } from '@/lib/electrificador';
 import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from './EntradaNumero';
 
 export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
   const t = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
-  const [hilos, setHilos]   = useState('2');
+  const [hilos, setHilos]   = useState<number | null>(2);
   const [veg, setVeg]       = useState<CargaVegetacion>('media');
   const [alam, setAlam]     = useState('cal12_5');
   const [animal, setAnimal] = useState('vacunos');
 
   const r = useMemo(() => dimensionarElectrificador({
     largo_cerco_m: Math.max(0, alambrado_m),
-    hilos:         Math.max(1, Number(hilos) || 1),
+    hilos:         Math.max(1, hilos || 1),
     vegetacion:    veg,
     alambre_id:    alam,
     animal_id:     animal,
@@ -49,7 +50,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
       <div className="px-3 pb-3 space-y-3">
         <div className="grid grid-cols-2 gap-2">
           <Campo label={t('Hilos electrificados')}>
-            <input type="number" min={1} max={12} step={1} value={hilos} onChange={e => setHilos(e.target.value)}
+            <EntradaNumero valor={hilos} alCambiar={setHilos} min={1} max={12}
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
           </Campo>
           <Campo label={t('Vegetación sobre el alambre')}>

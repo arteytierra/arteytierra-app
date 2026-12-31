@@ -19,6 +19,7 @@ import { CLASES_EROSION, type DatosErosion } from '@/lib/erosion';
 import { type Confianza } from '@/lib/hidrologiaPredio';
 import { type CorrimientoDeTraza } from '@/lib/planilla';
 import { Cautela } from '../Cautela';
+import { EntradaNumero } from '../EntradaNumero';
 import { SaludCalculo } from '../SaludCalculo';
 import { type CuencaGuardada } from '@/lib/cuencasGuardadas';
 import { TOLERANCIA_T_HA, type PerdidaSuelo } from '@/lib/usle';
@@ -499,14 +500,9 @@ export function PanelCapas({
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-[9px] text-ink-700/60 shrink-0">{t('Otro:')}</span>
-                    <input
-                      type="number" min="0.05" step="0.05"
-                      value={intervaloContorno ?? ''}
-                      onChange={e => {
-                        const v = parseFloat(e.target.value);
-                        setIntervaloContorno(Number.isFinite(v) && v > 0 ? v : null);
-                      }}
-                      placeholder="m"
+                    <EntradaNumero
+                      valor={intervaloContorno} min={0.05} max={500} paso={0.05} vacio="m"
+                      alCambiar={n => setIntervaloContorno(n !== null && n > 0 ? n : null)}
                       className="w-16 px-1.5 py-0.5 rounded border border-bone-200 bg-white text-ink-900 text-[9px] font-mono focus:outline-none focus:border-moss-500"
                     />
                   </div>

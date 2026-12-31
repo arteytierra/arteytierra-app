@@ -19,14 +19,27 @@
  */
 
 /** Cuál de los separadores de `t` marca los decimales, o `null` si ninguno. */
-function separadorDecimal(t: string): ',' | '.' | null {
+function separadorDecimal(t: string, max: number): ',' | '.' | null {
   const coma = t.lastIndexOf(',');
   const punto = t.lastIndexOf('.');
   if (coma >= 0 && punto >= 0) return coma > punto ? ',' : '.';
   // Repetido, sólo puede separar miles.
   if (coma >= 0) return t.indexOf(',') === coma ? ',' : null;
   if (punto < 0 || t.indexOf('.') !== punto) return null;
-  return /^[1-9]\d{0,2}\.\d{3}$/.test(t) ? null : '.';
+  return max >= 1000 && /^[1-9]\d{0,2}\.\d{3}$/.test(t) ? null : '.';
+}
+
+function leer(texto: string, max: number): number | null {
+  const limpio = texto.replace(/\s|US\$|\$/gi, '');
+  if (!/^-?[\d.,]*\d[\d.,]*$/.test(limpio)) return null;
+  const negativo = limpio.startsWith('-');
+  const t = negativo ? limpio.slice(1) : limpio;
+  const sep = separadorDecimal(t, max);
+  const n = sep === null
+    ? Number(t.replace(/[.,]/g, ''))
+    : Number(t.split(sep === ',' ? '.' : ',').join('').replace(sep, '.'));
+  if (!Number.isFinite(n)) return null;
+  return negativo ? -n : n;
 }
 
 /**
@@ -37,25 +50,44 @@ function separadorDecimal(t: string): ',' | '.' | null {
  * `null`, y qué significa eso lo decide la pantalla.
  */
 export function leerNumeroEscrito(texto: string): number | null {
-  const limpio = texto.replace(/\s|US\$|\$/gi, '');
-  if (!/^-?[\d.,]*\d[\d.,]*$/.test(limpio)) return null;
-  const negativo = limpio.startsWith('-');
-  const t = negativo ? limpio.slice(1) : limpio;
-  const sep = separadorDecimal(t);
-  const n = sep === null
-    ? Number(t.replace(/[.,]/g, ''))
-    : Number(t.split(sep === ',' ? '.' : ',').join('').replace(sep, '.'));
-  if (!Number.isFinite(n)) return null;
-  return negativo ? -n : n;
+  return leer(texto, Infinity);
 }
 
 /**
- * El número tal como se deja en un campo para corregirlo: con la coma y sin
- * separar los miles, y con dos decimales a lo sumo.
+ * Lo mismo, en un campo que llega hasta `max`. Donde mil no entra, «1.250» sólo
+ * puede ser uno con veinticinco: un coeficiente, un porcentaje, la altura de un
+ * alero.
+ *
+ * Va aparte, y no como un segundo parámetro de `leerNumeroEscrito`, porque
+ * `textos.map(leerNumeroEscrito)` le pasaría el índice como tope.
+ */
+export function leerNumeroHasta(texto: string, max: number): number | null {
+  return leer(texto, max);
+}
+
+/**
+ * El número tal como se deja en un campo para corregirlo: con la coma, sin
+ * separar los miles y con `decimales` a lo sumo.
  *
  * Es la inversa de `leerNumeroEscrito` y por eso vive acá. Con `String(v)` el
  * campo muestra «102.456», y leído de vuelta son ciento dos **mil**.
  */
-export function numeroParaEditar(valor: number): string {
-  return String(Math.round(valor * 100) / 100).replace('.', ',');
+export function numeroParaEditar(valor: number, decimales = 2): string {
+  const f = 10 ** decimales;
+  return String(Math.round(valor * f) / f).replace('.', ',');
+}
+
+/**
+ * El número como lo guarda una pantalla que tiene el campo en un texto: con
+ * punto y sin miles, que es lo que después entiende `Number`.
+ */
+export function numeroParaGuardar(valor: number | null): string {
+  return valor === null ? '' : String(valor);
+}
+
+/** El valor que sigue al apretar una flecha: un paso más, sin salirse del rango. */
+export function moverPorPaso(valor: number | null, paso: number, min = -Infinity, max = Infinity): number {
+  // 0,1 + 0,2 da 0,30000000000000004, y así se vería en el campo.
+  const n = Math.round(((valor ?? 0) + paso) * 1e6) / 1e6;
+  return Math.min(max, Math.max(min, n));
 }

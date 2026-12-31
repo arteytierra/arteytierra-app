@@ -27,6 +27,8 @@ import {
 } from '@/lib/hidraulica';
 import { SERVICIOS, servicioPorId, type TipoServicio } from '@/lib/servicios';
 import { MangueraVentosasBloque } from './MangueraVentosasBloque';
+import { EntradaNumero } from './EntradaNumero';
+import { numeroParaGuardar } from '@/lib/numeroEscrito';
 import {
   ARTEFACTOS_DOMESTICOS, ARTEFACTOS_PRODUCCION, ARTEFACTOS_RIEGO,
   demandaRed, demandaConjunto, simultaneidadConjunto,
@@ -375,7 +377,7 @@ export function RedServiciosPanel({
                 {modoCaudal === 'manual' ? (
                   <>
                     <div className="flex gap-1">
-                      <input type="number" value={caudal} onChange={e => setCaudal(e.target.value)} min="0" step="0.1"
+                      <EntradaNumero valor={caudal} alCambiar={n => setCaudal(numeroParaGuardar(n))} min={0} paso={0.1}
                         className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5" />
                       <select value={unidad} onChange={e => setUnidad(e.target.value)}
                         className="text-xs rounded-lg border border-bone-200 px-1 py-1.5 bg-white">
@@ -438,11 +440,8 @@ export function RedServiciosPanel({
                           <span className="text-[10px] text-ink-700/70 mr-auto">
                             {tr('¿A cuántas viviendas *iguales* sirve esta red?')}
                           </span>
-                          <input type="number" min={1} step={1} value={viviendas}
-                            onChange={e => {
-                              const v = Math.round(parseFloat(e.target.value));
-                              setViviendas(Number.isFinite(v) && v >= 1 ? v : 1);
-                            }}
+                          <EntradaNumero valor={viviendas} min={1}
+                            alCambiar={n => setViviendas(Math.max(1, Math.round(n ?? 1)))}
                             className="w-16 text-[11px] font-mono text-right bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
                         </div>
                         <p className="text-[9px] text-ink-700/50 leading-relaxed">
@@ -487,11 +486,11 @@ export function RedServiciosPanel({
                   </select>
                 </Campo>
                 <Campo label={t('Carga en origen (m)')}>
-                  <input type="number" value={cargaOrigen} onChange={e => setCargaOrigen(e.target.value)} min="0" step="1"
+                  <EntradaNumero valor={cargaOrigen} alCambiar={n => setCargaOrigen(numeroParaGuardar(n))} min={0}
                     className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5" />
                 </Campo>
                 <Campo label={t('Pérdidas locales (%)')}>
-                  <input type="number" value={perdidasLocal} onChange={e => setPerdidasLocal(e.target.value)} min="0" step="5"
+                  <EntradaNumero valor={perdidasLocal} alCambiar={n => setPerdidasLocal(numeroParaGuardar(n))} min={0} paso={5}
                     className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5" />
                 </Campo>
                 <div className="col-span-2">
@@ -508,7 +507,7 @@ export function RedServiciosPanel({
                         )}
                       </p>
                     ) : (
-                      <input type="number" value={presionMinManual} onChange={e => setPresionMinManual(e.target.value)} min="0" step="1"
+                      <EntradaNumero valor={presionMinManual} alCambiar={n => setPresionMinManual(numeroParaGuardar(n))} min={0}
                         className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5" />
                     )}
                   </Campo>

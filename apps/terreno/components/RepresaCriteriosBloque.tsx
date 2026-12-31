@@ -35,6 +35,7 @@ import type { DatosClima } from '@/lib/clima';
 import type { RepresaGuardada } from '@/lib/represasGuardadas';
 import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { CampoNumero } from './CampoNumero';
+import { EntradaNumero } from './EntradaNumero';
 
 const n1 = (v: number) => formatearHasta(v, 1);
 const n2 = (v: number) => formatearDecimales(v, 2);
@@ -151,10 +152,9 @@ export function RepresaCriteriosBloque({
 
           <label className="flex items-center justify-between gap-2 pt-1">
             <span className="text-[10px] text-ink-700/70">{t('Carga sobre el vertedero (m)')}</span>
-            <input
-              type="number" step={0.05} min={0} max={3}
-              value={cargaVertedero}
-              onChange={e => onCargaVertedero(parseFloat(e.target.value) || 0)}
+            <EntradaNumero
+              valor={cargaVertedero} min={0} max={3} paso={0.05}
+              alCambiar={n => onCargaVertedero(n ?? 0)}
               className="w-20 px-1.5 py-0.5 text-[10px] font-mono text-right rounded border border-bone-200 focus:outline-none focus:border-moss-600"
             />
           </label>

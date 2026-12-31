@@ -17,6 +17,7 @@ import {
 import type { DatosClima } from '@/lib/clima';
 import type { DatosSuelo } from '@/lib/suelos';
 import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from './EntradaNumero';
 
 interface ParcelaRiego { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }
 
@@ -139,7 +140,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
         )}
         <div className="grid grid-cols-2 gap-2.5">
           <Campo label={zonaSel === 'manual' ? t('Sector (ha)') : t('Sector (ha) · de la zona')}><Num v={area} set={setArea} step={0.1} /></Campo>
-          <Campo label={t('Horas de riego/día')}><Num v={horas} set={setHoras} step={1} /></Campo>
+          <Campo label={t('Horas de riego/día')}><Num v={horas} set={setHoras} step={1} max={24} /></Campo>
         </div>
         <Campo label={t('Cultivo')}>
           <Sel v={cultivoId} set={setCultivoId} opts={CULTIVOS.map(c => ({ v: c.id, l: `${t(c.nombre)} · Kc ${formatearNumero(c.kc)}` }))} />
@@ -304,10 +305,9 @@ function Campo({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-function Num({ v, set, step }: { v: number; set: (n: number) => void; step: number }) {
+function Num({ v, set, step, max }: { v: number; set: (n: number) => void; step: number; max?: number }) {
   return (
-    <input type="number" value={v} min={0} step={step}
-      onChange={e => { const n = parseFloat(e.target.value); if (Number.isFinite(n)) set(n); }}
+    <EntradaNumero valor={v} alCambiar={n => { if (n !== null) set(n); }} min={0} max={max} paso={step}
       className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5 font-mono" />
   );
 }

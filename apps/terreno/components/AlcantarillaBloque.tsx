@@ -14,21 +14,22 @@ import { useMemo, useState } from 'react';
 import { ArrowRightLeft, TriangleAlert } from 'lucide-react';
 import { diametroAlcantarilla, BOCAS, HW_SOBRE_D_HABITUAL, FUENTE_HDS5 } from '@/lib/alcantarilla';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 
 export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: number }) {
   const t  = useTextos();
   const tr = useTextosRicos();
-  const [largo, setLargo]   = useState('12');
-  const [pend, setPend]     = useState('2');
-  const [carga, setCarga]   = useState('0.8');
+  const [largo, setLargo]   = useState<number | null>(12);
+  const [pend, setPend]     = useState<number | null>(2);
+  const [carga, setCarga]   = useState<number | null>(0.8);
   const [bocaId, setBocaId] = useState('hormigon_campana');
 
   const res = useMemo(() => diametroAlcantarilla({
     caudal_m3s:        caudal_pico_m3s,
-    largo_m:           Math.max(1, Number(largo) || 12),
-    pendiente_m_m:     Math.max(0, (Number(pend) || 0) / 100),
-    carga_admisible_m: Math.max(0.1, Number(carga) || 0.8),
+    largo_m:           Math.max(1, largo || 12),
+    pendiente_m_m:     Math.max(0, (pend || 0) / 100),
+    carga_admisible_m: Math.max(0.1, carga || 0.8),
     boca_id:           bocaId,
   }), [caudal_pico_m3s, largo, pend, carga, bocaId]);
 
@@ -49,15 +50,15 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
 
         <div className="grid grid-cols-3 gap-2">
           <Campo label={t('Largo del caño (m)')}>
-            <input type="number" min={1} step={1} value={largo} onChange={ev => setLargo(ev.target.value)}
+            <EntradaNumero valor={largo} alCambiar={setLargo} min={1}
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
           </Campo>
           <Campo label={t('Pendiente (%)')}>
-            <input type="number" min={0} step={0.5} value={pend} onChange={ev => setPend(ev.target.value)}
+            <EntradaNumero valor={pend} alCambiar={setPend} min={0} max={100} paso={0.5}
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
           </Campo>
           <Campo label={t('Agua admisible (m)')}>
-            <input type="number" min={0.1} step={0.1} value={carga} onChange={ev => setCarga(ev.target.value)}
+            <EntradaNumero valor={carga} alCambiar={setCarga} min={0.1} max={50} paso={0.1}
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
           </Campo>
         </div>

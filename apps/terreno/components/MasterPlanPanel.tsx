@@ -16,6 +16,7 @@ import {
 } from '@/lib/masterplan';
 import { formatearArea } from '@/lib/dibujos';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 import { avisoGuardado, avisosGuardados } from '@/lib/aviso';
 
@@ -229,8 +230,8 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
             {!TIPOS_ITEM[item.tipo].esArea && item.tipo !== 'reservorio' && (
               <div className="flex items-center gap-1.5">
                 <label className="text-[9px] text-ink-700/60 shrink-0">{t('Cantidad')}</label>
-                <input type="number" min={1} max={20} value={item.cantidad}
-                  onChange={e => actualizar(item.id, { cantidad: Math.max(1, parseInt(e.target.value) || 1) })}
+                <EntradaNumero valor={item.cantidad} min={1} max={20}
+                  alCambiar={n => actualizar(item.id, { cantidad: Math.max(1, Math.round(n ?? 1)) })}
                   className={inputMini + ' w-12'} />
                 {item.tipo === 'personalizado' && (
                   <input type="text" placeholder={t('¿Qué es?')} value={item.nombre ?? ''}
@@ -243,8 +244,8 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
               <div className="grid grid-cols-3 gap-1">
                 <div>
                   <label className="block text-[8px] text-ink-700/50">{t('Cabezas')}</label>
-                  <input type="number" min={1} value={item.cabezas ?? 20}
-                    onChange={e => actualizar(item.id, { cabezas: Math.max(1, parseInt(e.target.value) || 1) })}
+                  <EntradaNumero valor={item.cabezas ?? 20} min={1}
+                    alCambiar={n => actualizar(item.id, { cabezas: Math.max(1, Math.round(n ?? 1)) })}
                     className={inputMini} />
                 </div>
                 <div>
@@ -259,8 +260,8 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
                 </div>
                 <div>
                   <label className="block text-[8px] text-ink-700/50">EV/ha</label>
-                  <input type="number" min={0.1} step={0.1} value={item.receptividad ?? 0.7}
-                    onChange={e => actualizar(item.id, { receptividad: Math.max(0.1, parseFloat(e.target.value) || 0.7) })}
+                  <EntradaNumero valor={item.receptividad ?? 0.7} min={0.1} max={100} paso={0.1}
+                    alCambiar={n => actualizar(item.id, { receptividad: Math.max(0.1, n || 0.7) })}
                     className={inputMini} />
                 </div>
               </div>
@@ -268,16 +269,16 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
             {(item.tipo === 'cultivo' || item.tipo === 'frutales') && (
               <div className="flex items-center gap-1.5">
                 <label className="text-[9px] text-ink-700/60 shrink-0">{t('Hectáreas')}</label>
-                <input type="number" min={0.1} step={0.5} value={item.hectareas ?? 1}
-                  onChange={e => actualizar(item.id, { hectareas: Math.max(0.1, parseFloat(e.target.value) || 1) })}
+                <EntradaNumero valor={item.hectareas ?? 1} min={0.1} paso={0.5}
+                  alCambiar={n => actualizar(item.id, { hectareas: Math.max(0.1, n || 1) })}
                   className={inputMini + ' w-16'} />
               </div>
             )}
             {item.tipo === 'reservorio' && (
               <div className="flex items-center gap-1.5">
                 <label className="text-[9px] text-ink-700/60 shrink-0">{t('Ha a regar')}</label>
-                <input type="number" min={0.1} step={0.5} value={item.hectareas ?? 1}
-                  onChange={e => actualizar(item.id, { hectareas: Math.max(0.1, parseFloat(e.target.value) || 1) })}
+                <EntradaNumero valor={item.hectareas ?? 1} min={0.1} paso={0.5}
+                  alCambiar={n => actualizar(item.id, { hectareas: Math.max(0.1, n || 1) })}
                   className={inputMini + ' w-16'} />
               </div>
             )}

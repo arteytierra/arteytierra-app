@@ -173,7 +173,7 @@ indicador junta las tres cosas.
 | `cortinas.ts` | Cortinas rompevientos como franja multiestrato. La dirección la decide `viento.ts` y **es obligatoria**: sin viento medido y sin un rumbo elegido por quien conoce el predio, no se dibuja nada. Avisa cuando la cortina mide menos de **diez veces su altura**, que es cuando el aire da la vuelta por las puntas y las hectáreas resguardadas quedan sobreestimadas. Los estratos son alturas y funciones, **no especies**: las nativas las pone la ficha del ecosistema del predio, y la lista del espinal argentino que salía para cualquier predio del mundo se borró. |
 | `caminos.ts` | Trazado de caminos con perfil de elevación. |
 | `economia.ts` | Presupuesto de obras + análisis económico simple. Un precio sale de una fuente publicada o de la persona: son **tres** los que tienen fuente (`PRECIOS_DE_REFERENCIA`, trazados en `_research/PRECIOS_PRESUPUESTO.md`) y el resto sale vacío, con el total anunciado como **parcial** y el retorno como un mínimo. Cada importe recuerda en qué moneda se cargó: cambiar la moneda convierte, no cambia el signo. No cobra la capacidad embalsada como movimiento de suelo, ni los postes aparte del metro de alambrado que ya los incluye. |
-| `numeroEscrito.ts` | Leer un número escrito a mano. `parseFloat` lee «17.046» como diecisiete: mil veces menos, sin avisar. |
+| `numeroEscrito.ts` | Leer un número escrito a mano. `parseFloat` lee «17.046» como diecisiete: mil veces menos, sin avisar. Un `<input type="number">` hace lo mismo, así que los campos de número van con `components/EntradaNumero.tsx`. |
 
 ## Import · export · interoperabilidad
 

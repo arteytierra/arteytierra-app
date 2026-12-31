@@ -231,6 +231,8 @@ describe('el master plan habla portugués', () => {
     };
     expect(textoDeAviso(dimensionarItem(pastoreo).detalle))
       .toBe('20 cab. Bovino ≈ 20,0 EV ÷ 0,7 EV/ha = 28,6 ha');
+    expect(textoDeAviso(dimensionarItem({ ...pastoreo, cabezas: 1200 }).detalle))
+      .toBe('1.200 cab. Bovino ≈ 1.200,0 EV ÷ 0,7 EV/ha = 1.714,3 ha');
     expect(textoDeAviso({ clave: AVISOS.juntoA, rotulos: { que: 'Casa / vivienda' } }))
       .toBe('junto a Casa / vivienda');
   });

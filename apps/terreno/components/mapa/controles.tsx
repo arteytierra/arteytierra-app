@@ -4,7 +4,7 @@ import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useTextos } from '@/lib/contextoIdioma';
 import { useState, useEffect, useRef } from 'react';
 import { Trash2, Mountain, X, PenLine, FileDown, FileUp, ImagePlus } from 'lucide-react';
-import { decimalAGMS } from '@/lib/coordenadas';
+import { decimalAGMS, parsearDecimal } from '@/lib/coordenadas';
 import { leerNumeroEscrito } from '@/lib/numeroEscrito';
 import { ICONOS_PIN, type Pin } from '@/lib/pines';
 import type { OverlayImagen } from '../MapLeaflet';
@@ -50,12 +50,43 @@ export function MojonItem({ mojon, seleccionado, onSelect, onDelete }: {
 
 // ─── Fila de pin ──────────────────────────────────────────────────────────────
 
+/**
+ * La latitud o la longitud de un pin, corregida a mano.
+ *
+ * Se aplica al salir del campo o con Enter, y no tecla por tecla: a medio
+ * escribir, -31.42 es la latitud -3 y el pin cruzaría el mapa. Va con punto en
+ * todos los idiomas, que es como se pega en cualquier otro mapa.
+ *
+ * No es un `<input type="number">` porque ahí no se podía corregir: un signo menos
+ * solo no es un número, React reponía el valor de antes y lo tipeado quedaba
+ * pegado atrás («-31.423453155555»).
+ */
+function CampoGrados({ valor, rotulo, className, alAplicar }: {
+  valor: string; rotulo: string; className: string; alAplicar: (texto: string) => void;
+}) {
+  const [texto, setTexto] = useState<string | null>(null);
+  return (
+    // Sin `inputMode="decimal"`: el teclado decimal del iPhone no trae el signo menos.
+    <input type="text" autoComplete="off" title={rotulo} aria-label={rotulo} className={className}
+      value={texto ?? valor}
+      onChange={e => setTexto(e.target.value)}
+      onBlur={() => { if (texto !== null) alAplicar(texto); setTexto(null); }}
+      onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }}
+    />
+  );
+}
+
 export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
   pin: Pin; editando: boolean; onEdit: () => void;
   onUpdate: (campo: Partial<Pin>) => void; onDelete: () => void;
 }) {
   const t = useTextos();
   const inputCls = 'w-full px-2 py-1.5 rounded-md border border-bone-200 bg-white text-ink-950 text-xs focus:outline-none focus:ring-2 focus:ring-moss-500/30 focus:border-moss-500 transition-colors';
+  // Si lo escrito no es un punto del planeta, el pin se queda donde está.
+  const mover = (lat: string, lng: string) => {
+    const punto = parsearDecimal(lat, lng);
+    if (punto) onUpdate(punto);
+  };
   return (
     <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
       <div className="flex items-center gap-2 p-2.5">
@@ -102,18 +133,10 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
           <div>
             <label className="block text-[10px] text-ink-700/60 mb-1">{t('Coordenadas')}</label>
             <div className="flex gap-1">
-              <input type="number" step="0.00001"
-                value={pin.lat}
-                onChange={e => { const v = parseFloat(e.target.value); if (!isNaN(v)) onUpdate({ lat: v }); }}
-                className={inputCls + ' w-1/2'}
-                title={t('Latitud')}
-              />
-              <input type="number" step="0.00001"
-                value={pin.lng}
-                onChange={e => { const v = parseFloat(e.target.value); if (!isNaN(v)) onUpdate({ lng: v }); }}
-                className={inputCls + ' w-1/2'}
-                title={t('Longitud')}
-              />
+              <CampoGrados valor={pin.lat.toFixed(6)} rotulo={t('Latitud')} className={inputCls + ' w-1/2'}
+                alAplicar={lat => mover(lat, String(pin.lng))} />
+              <CampoGrados valor={pin.lng.toFixed(6)} rotulo={t('Longitud')} className={inputCls + ' w-1/2'}
+                alAplicar={lng => mover(String(pin.lat), lng)} />
             </div>
           </div>
         </div>

@@ -26,6 +26,7 @@ import {
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
 import { RodeoEditor } from './mapa/RodeoEditor';
 import { SombraGanadoBloque } from './SombraGanadoBloque';
+import { EntradaNumero } from './EntradaNumero';
 import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
@@ -186,10 +187,9 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
             </select>
             <div className="flex items-center gap-1 border border-bone-200 rounded px-2 py-1">
               <span className="text-[9px] text-ink-700/60">{t('Área:')}</span>
-              <input
-                type="number" min="0.1" step="0.1"
-                value={areaCult}
-                onChange={e => setAreaCult(parseFloat(e.target.value) || 1)}
+              <EntradaNumero
+                valor={areaCult} min={0.1} paso={0.1}
+                alCambiar={n => setAreaCult(n || 1)}
                 className="w-16 text-[10px] text-right focus:outline-none"
               />
               <span className="text-[9px] text-ink-700/60">ha</span>
@@ -705,9 +705,9 @@ function Campo({ label, valor, onValor, min, sufijo }: {
     <label className="flex items-center justify-between gap-1 border border-bone-200 rounded px-2 py-1">
       <span className="text-[9px] text-ink-700/60 truncate">{label}</span>
       <span className="flex items-center gap-1 shrink-0">
-        <input
-          type="number" min={min} step="1" value={valor}
-          onChange={e => onValor(Math.max(min, Math.round(parseFloat(e.target.value) || 0)))}
+        <EntradaNumero
+          valor={valor} min={min}
+          alCambiar={n => onValor(Math.max(min, Math.round(n ?? 0)))}
           className="w-14 text-[10px] text-right focus:outline-none bg-transparent"
         />
         {sufijo && <span className="text-[9px] text-ink-700/50">{sufijo}</span>}

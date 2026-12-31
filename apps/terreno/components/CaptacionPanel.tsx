@@ -20,6 +20,7 @@ import {
 import type { GrupoHidro } from '@/lib/cuenca';
 import type { DatosClima } from '@/lib/clima';
 import { MESES } from '@/lib/clima';
+import { EntradaNumero } from './EntradaNumero';
 import { EscurrimientoTabla } from './EscurrimientoTabla';
 import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
@@ -476,17 +477,17 @@ function SuperficieRow({
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label className="block text-xs text-ink-700/60 mb-1">{t('Área (m²)')}</label>
-          <input
-            type="number" min={0.1} step={0.5} value={superficie.area_m2}
-            onChange={e => onUpdate({ area_m2: parseFloat(e.target.value) || 0 })}
+          <EntradaNumero
+            valor={superficie.area_m2} min={0.1} paso={0.5}
+            alCambiar={n => onUpdate({ area_m2: n ?? 0 })}
             className={inputCls}
           />
         </div>
         <div>
           <label className="block text-xs text-ink-700/60 mb-1">{t('Coef. escorrentía')}</label>
-          <input
-            type="number" min={0} max={1} step={0.05} value={superficie.coef}
-            onChange={e => onUpdate({ coef: parseFloat(e.target.value) || 0, tipo: 'personalizado' })}
+          <EntradaNumero
+            valor={superficie.coef} min={0} max={1} paso={0.05}
+            alCambiar={n => onUpdate({ coef: n ?? 0, tipo: 'personalizado' })}
             className={inputCls}
           />
         </div>
@@ -562,19 +563,18 @@ function ConsumoRow({
           <label className="block text-xs text-ink-700/60 mb-1">
             {t('Cantidad ({unidad})', { unidad: t(ref.unidad) })}
           </label>
-          <input
-            type="number" min={0.1} step={consumo.tipo === 'huerta' || consumo.tipo === 'cultivo_extensivo' ? 0.5 : 1}
-            value={consumo.cantidad}
-            onChange={e => onUpdate({ cantidad: parseFloat(e.target.value) || 0 })}
+          <EntradaNumero
+            valor={consumo.cantidad}
+            min={0.1} paso={consumo.tipo === 'huerta' || consumo.tipo === 'cultivo_extensivo' ? 0.5 : 1}
+            alCambiar={n => onUpdate({ cantidad: n ?? 0 })}
             className={inputCls}
           />
         </div>
         <div>
           <label className="block text-xs text-ink-700/60 mb-1">{t('L/día por unidad')}</label>
-          <input
-            type="number" min={0.01} step={0.1}
-            value={consumo.litros_dia_por_unidad}
-            onChange={e => onUpdate({ litros_dia_por_unidad: parseFloat(e.target.value) || 0 })}
+          <EntradaNumero
+            valor={consumo.litros_dia_por_unidad} min={0.01} paso={0.1}
+            alCambiar={n => onUpdate({ litros_dia_por_unidad: n ?? 0 })}
             className={inputCls}
           />
         </div>

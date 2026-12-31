@@ -216,7 +216,7 @@ export function dimensionarItem(item: ItemPrograma): Dimensionado {
       area_m2: ha * 10_000,
       detalle: {
         clave:   AVISOS.pastoreo,
-        datos:   { cabezas, ev: formatearDecimales(ev, 1), recept, ha: formatearDecimales(ha, 1) },
+        datos:   { cabezas: formatearNumero(cabezas), ev: formatearDecimales(ev, 1), recept, ha: formatearDecimales(ha, 1) },
         rotulos: { especie: EQUIV_EV[especie].label },
       },
     };

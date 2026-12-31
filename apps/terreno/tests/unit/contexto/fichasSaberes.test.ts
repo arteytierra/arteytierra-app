@@ -65,7 +65,7 @@ describe('los saberes de las fichas', () => {
     // El número importa porque explica lo que se ve: en casi cualquier predio
     // del mundo esa sección del panel no tiene contenido, y no es un error.
     // BIOMAS_REGIONALES ya es la unión de los doce bloques: las 22 a mano más
-    // las 238 que no atribuyen saberes a nadie.
+    // las 360 que no atribuyen saberes a nadie.
     //
     // Eran 256 hasta el 23/11/2026, cuando `california_klamath_sierra_valle` se
     // partió en las cinco ecorregiones que cubría. Las cinco nuevas también

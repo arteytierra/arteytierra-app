@@ -13,6 +13,7 @@ import { PRESETS_OBJETO, type ObjetoSombra } from '@/lib/objetosSombra';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { DIAS_CLAVE, nombresDeFechasClave } from '@/lib/estaciones';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from './EntradaNumero';
 
 interface Zonita { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }
 
@@ -217,8 +218,8 @@ export function SombrasPanel({
                           ? <TreePine className="w-3 h-3 shrink-0 text-moss-700" />
                           : <Building2 className="w-3 h-3 shrink-0 text-clay-700" />}
                         <span className="flex-1 text-[10px] text-ink-700/80 truncate">{t(o.nombre)}</span>
-                        <input type="number" min={0.5} max={60} step={0.5} value={o.altura_m}
-                          onChange={e => onAlturaObjeto(o.id, Number(e.target.value))}
+                        <EntradaNumero valor={o.altura_m} min={0.5} max={60} paso={0.5}
+                          alCambiar={n => { if (n !== null) onAlturaObjeto(o.id, n); }}
                           className="w-14 text-[10px] font-mono text-right rounded border border-bone-200 px-1 py-0.5" />
                         <span className="text-[9px] text-ink-700/45">m</span>
                         <button onClick={() => onEliminarObjeto(o.id)} className="text-ink-700/40 hover:text-clay-700">

@@ -33,6 +33,7 @@ import type { DatosClima } from '@/lib/clima';
 import type { DatosSuelo } from '@/lib/suelos';
 import type { Mojon } from '@/lib/types';
 import { ElectrificadorBloque } from './ElectrificadorBloque';
+import { EntradaNumero } from './EntradaNumero';
 import { CorteDeForrajeBloque } from './CorteDeForrajeBloque';
 import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
@@ -252,9 +253,9 @@ export function PastoreoPanel({
         <Campo label={t('Superficie de pastoreo (ha)')}><Num v={area} set={n => { autoLlenar.current = false; setArea(n); }} step={1} /></Campo>
         <Campo label={t('Animales')}><Num v={animales} set={setAnimales} step={5} /></Campo>
         <Campo label={t('Peso prom. (kg)')}><Num v={peso} set={setPeso} step={20} /></Campo>
-        <Campo label={t('Consumo (% peso)')}><Num v={consumo} set={setConsumo} step={0.1} /></Campo>
+        <Campo label={t('Consumo (% peso)')}><Num v={consumo} set={setConsumo} step={0.1} max={100} /></Campo>
         <Campo label={t('Forraje (kg MS/ha·año)')}><Num v={forraje} set={n => { autoLlenar.current = false; setForraje(n); }} step={250} /></Campo>
-        <Campo label={t('Uso admisible (%)')}><Num v={efic} set={n => { autoLlenar.current = false; setEfic(n); }} step={5} /></Campo>
+        <Campo label={t('Uso admisible (%)')}><Num v={efic} set={n => { autoLlenar.current = false; setEfic(n); }} step={5} max={100} /></Campo>
         <Campo label={t('Ocupación (días)')}><Num v={ocup} set={setOcup} step={1} /></Campo>
         <Campo label={t('Rodeos en la secuencia')}><Num v={grupos} set={setGrupos} step={1} /></Campo>
       </div>
@@ -608,10 +609,9 @@ function Campo({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-function Num({ v, set, step }: { v: number; set: (n: number) => void; step: number }) {
+function Num({ v, set, step, max }: { v: number; set: (n: number) => void; step: number; max?: number }) {
   return (
-    <input type="number" value={v} min={0} step={step}
-      onChange={e => { const n = parseFloat(e.target.value); if (Number.isFinite(n)) set(n); }}
+    <EntradaNumero valor={v} alCambiar={n => { if (n !== null) set(n); }} min={0} max={max} paso={step}
       className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5 font-mono" />
   );
 }

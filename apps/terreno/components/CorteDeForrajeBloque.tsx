@@ -51,6 +51,7 @@ import type { Insumos } from '@/lib/forrajeMedido';
 import type { DatosSuelo } from '@/lib/suelos';
 import { avisoGuardado } from '@/lib/aviso';
 import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from './EntradaNumero';
 
 /**
  * Cuántos días antes del rebrote se trae la serie para calentar el perfil.
@@ -505,7 +506,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                 <Num v={gramos} set={setGramos} step={5} />
               </Campo>
               <Campo label={t('Superficie del aro (m²)')}>
-                <Num v={areaAro} set={setAreaAro} step={0.05} />
+                <Num v={areaAro} set={setAreaAro} step={0.05} max={100} />
               </Campo>
             </div>
           ) : (
@@ -855,10 +856,9 @@ function Campo({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-function Num({ v, set, step }: { v: number; set: (n: number) => void; step: number }) {
+function Num({ v, set, step, max }: { v: number; set: (n: number) => void; step: number; max?: number }) {
   return (
-    <input type="number" value={v} min={0} step={step}
-      onChange={e => { const n = parseFloat(e.target.value); if (Number.isFinite(n)) set(n); }}
+    <EntradaNumero valor={v} alCambiar={n => { if (n !== null) set(n); }} min={0} max={max} paso={step}
       className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5 font-mono" />
   );
 }

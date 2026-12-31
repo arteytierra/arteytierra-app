@@ -12,6 +12,7 @@ import { COLORES_DIBUJO } from '@/lib/dibujos';
 import { nombreDeCapa, type CapaUsuario } from '@/lib/capasUsuario';
 import type { TransformarOp } from '@/lib/transformaciones';
 import { useTextos } from '@/lib/contextoIdioma';
+import { leerNumeroEscrito, leerNumeroHasta } from '@/lib/numeroEscrito';
 
 type Modo = TipoDibujo | 'seleccion' | 'medir' | 'rectangulo' | 'mano_libre' | 'radio_accion' | null;
 
@@ -450,7 +451,10 @@ export function DibujoToolbar({
 
 // ─── Controles de transformación ──────────────────────────────────────────────
 
-const num = (s: string) => parseFloat(s.replace(',', '.'));
+/** Un campo de texto de la barra. `NaN` si no es un número: el botón no hace nada. */
+const num = (s: string) => leerNumeroEscrito(s.replace(/\D+$/, '')) ?? NaN;
+/** Un factor de escala o un ángulo: donde mil no entra, «1.250» es uno con veinticinco. */
+const numChico = (s: string) => leerNumeroHasta(s.replace(/\D+$/, ''), 999) ?? NaN;
 
 function TransformarControles({ onTransformar, disabled = false }: { onTransformar: (op: TransformarOp) => void; disabled?: boolean }) {
   const t = useTextos();
@@ -477,7 +481,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
         <Scaling className="w-3 h-3 text-ink-700/50 shrink-0" />
         <input className={inputCls} value={escala} onChange={e => setEscala(e.target.value)} title={t('Factor de escala')} />
         <span className="text-[8px] text-ink-700/40">×</span>
-        <button className={btnCls} title={t('Escalar')} onClick={() => { const f = num(escala); if (f > 0) onTransformar({ op: 'escala', factor: f }); }}>
+        <button className={btnCls} title={t('Escalar')} onClick={() => { const f = numChico(escala); if (f > 0) onTransformar({ op: 'escala', factor: f }); }}>
           <Check className="w-3 h-3" />
         </button>
       </div>
@@ -486,7 +490,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
         <RotateCw className="w-3 h-3 text-ink-700/50 shrink-0" />
         <input className={inputCls} value={rot} onChange={e => setRot(e.target.value)} title={t('Ángulo (° antihorario)')} />
         <span className="text-[8px] text-ink-700/40">°</span>
-        <button className={btnCls} title={t('Rotar')} onClick={() => { const g = num(rot); if (Number.isFinite(g)) onTransformar({ op: 'rotar', grados: g }); }}>
+        <button className={btnCls} title={t('Rotar')} onClick={() => { const g = numChico(rot); if (Number.isFinite(g)) onTransformar({ op: 'rotar', grados: g }); }}>
           <Check className="w-3 h-3" />
         </button>
       </div>
@@ -554,7 +558,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
             <input className="w-10 text-[10px] font-mono bg-white border border-bone-200 rounded px-1 py-0.5 focus:outline-none focus:border-moss-500" value={pAng} onChange={e => setPAng(e.target.value)} title={t('Ángulo total (°)')} />
             <span className="text-[8px] text-ink-700/40">°</span>
             <button className={btnCls} title={t('Matriz polar')}
-              onClick={() => { const n = num(pN), a = num(pAng); if (n >= 2 && Number.isFinite(a)) onTransformar({ op: 'matrizPolar', cantidad: n, anguloTotal: a }); }}>
+              onClick={() => { const n = num(pN), a = numChico(pAng); if (n >= 2 && Number.isFinite(a)) onTransformar({ op: 'matrizPolar', cantidad: n, anguloTotal: a }); }}>
               <Check className="w-3 h-3" />
             </button>
           </div>

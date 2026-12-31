@@ -41,6 +41,7 @@ import {
   type EscenarioRacha, type FuenteAgua, type ReservaSnapshot, type TipoFuente,
 } from '@/lib/reservaPredio';
 import { Cautela } from './Cautela';
+import { EntradaNumero } from './EntradaNumero';
 import { avisoGuardado } from '@/lib/aviso';
 import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
@@ -84,12 +85,9 @@ function NumeroCampo({ label, valor, sufijo, onCambio, paso = 1 }: {
     <label className="flex flex-col gap-0.5 min-w-0">
       <span className="text-[9px] uppercase text-ink-700/55 tracking-wide truncate">{label}</span>
       <span className="flex items-baseline gap-1">
-        <input
-          type="number" min={0} step={paso} value={Number.isFinite(valor) ? valor : 0}
-          onChange={e => {
-            const v = Number(e.target.value);
-            onCambio(Number.isFinite(v) && v >= 0 ? v : 0);
-          }}
+        <EntradaNumero
+          valor={Number.isFinite(valor) ? valor : 0} min={0} paso={paso}
+          alCambiar={n => onCambio(Math.max(0, n ?? 0))}
           className="w-full min-w-0 text-[11px] font-mono rounded border border-bone-300 px-1.5 py-1 focus:border-water-500 focus:outline-none"
         />
         <span className="text-[9px] text-ink-700/45 shrink-0">{sufijo}</span>

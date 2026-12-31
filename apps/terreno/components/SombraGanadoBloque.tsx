@@ -29,6 +29,7 @@ import { formatearHasta } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Sun, TriangleAlert, Trees, MapPin } from 'lucide-react';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 import type { Aviso } from '@/lib/aviso';
 import {
@@ -243,11 +244,8 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                     area: n1(arboles.area_copa_m2),
                   })}
                 </span>
-                <input type="number" min={1} max={40} step={1} value={copa}
-                  onChange={e => {
-                    const v = parseFloat(e.target.value);
-                    setCopa(Number.isFinite(v) && v > 0 ? v : 8);
-                  }}
+                <EntradaNumero valor={copa} min={1} max={40}
+                  alCambiar={n => setCopa(n !== null && n > 0 ? n : 8)}
                   className="w-12 text-[10px] font-mono text-right bg-white border border-bone-200 rounded px-1 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
               </div>
             )}
@@ -264,11 +262,8 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                   {t('Dónde cae la sombra en {mes}', { mes: t(piso.mes) })}
                 </span>
                 <span className="text-[9px] text-ink-700/55">{t('altura del techo')}</span>
-                <input type="number" min={1} max={12} step={0.1} value={altura}
-                  onChange={e => {
-                    const v = parseFloat(e.target.value);
-                    setAltura(Number.isFinite(v) && v > 0 ? v : 3);
-                  }}
+                <EntradaNumero valor={altura} min={1} max={12} paso={0.1}
+                  alCambiar={n => setAltura(n !== null && n > 0 ? n : 3)}
                   className="w-12 text-[10px] font-mono text-right bg-white border border-bone-200 rounded px-1 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
                 <span className="text-[9px] text-ink-700/55">m</span>
               </div>
