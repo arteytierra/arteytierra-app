@@ -217,14 +217,14 @@ describe('la manguera y las ventosas en dos idiomas', () => {
     );
   });
 
-  it('LOS CINCO RÓTULOS DE MOTIVO TIENEN PORTUGUÉS, Y «ENTRADA» SE ESCRIBE IGUAL', () => {
+  it('LOS CINCO RÓTULOS DE MOTIVO TIENEN PORTUGUÉS, Y LA ENTRADA DICE DE QUÉ', () => {
     expect(pt('Punto alto')).toBe('Ponto alto');
     expect(pt('Quiebre hacia abajo')).toBe('Quebra para baixo');
     expect(pt('Tramo largo')).toBe('Trecho longo');
     expect(pt('Extremo')).toBe('Extremidade');
-    // La única de las cinco que se escribe igual. Está en el catálogo porque
-    // el día que haya inglés deja de serlo.
-    expect(pt('Entrada')).toBe('Entrada');
+    // «Entrada» a secas es la de un modelo en el anexo, que en inglés es otra
+    // palabra. Con la misma clave, una de las dos salía mal.
+    expect(pt('Entrada de la línea')).toBe('Entrada da linha');
   });
 
   it('EL RENGLÓN DE LA TABLA SE ARMA CON UNA PLANTILLA, NO CON UN GUIÓN EN EL JSX', () => {

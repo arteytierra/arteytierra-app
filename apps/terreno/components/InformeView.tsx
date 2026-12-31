@@ -502,7 +502,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               {datos.clima.amplitud_anual_c !== undefined && <StatBlock label={t('Amplitud térmica')} value={`${formatearNumero(datos.clima.amplitud_anual_c, locale)}°C`} sub={t('media diaria')} />}
             </div>
             <Table
-              head={[t('Mes'), t('Precip.'), 'ETP', 'P − ETP', t('T med.'), 'HR', t('Viento')]}
+              head={[t('Mes'), t('Precip.'), t('ETP'), t('P − ETP'), t('T med.'), t('HR'), t('Viento')]}
               rows={datos.clima.meses.map(m => [
                 t(m.mes),
                 formatearNumero(m.precip_mm, locale),
@@ -688,7 +688,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
 
               <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('La forma del año promedio (mm por mes)')}</p>
               <Table
-                head={[t('Mes'), t('Precip.'), 'ETP', 'ETR', t('Déficit'), t('Excedente'), t('Reserva')]}
+                head={[t('Mes'), t('Precip.'), t('ETP'), t('ETR'), t('Déficit'), t('Excedente'), t('Reserva')]}
                 rows={promedio.meses.map(m => [
                   t(MESES[m.mesIndex] ?? ''),
                   mm(m.precip_mm), mm(m.etp_mm), mm(m.etr_mm), mm(m.deficit_mm), mm(m.excedente_mm), mm(m.almacenaje_mm),

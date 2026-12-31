@@ -12177,4 +12177,11 @@ export const pt: Catalogo = {
   'el muro no retiene ese nivel': 'o barramento não retém esse nível',
   '{nombre} se archivó con más agua de la que retiene su muro: según el relieve, a los {hasta} m ya se va. Acá entra con el volumen archivado, así que bajalo a mano o recalculala con un nivel que aguante.':
     '{nombre} foi arquivada com mais água do que o seu barramento retém: segundo o relevo, aos {hasta} m a água já vai embora. Aqui entra com o volume arquivado, então reduza-o à mão ou recalcule-a com um nível que ele aguente.',
+
+  // ─── La entrada de la línea, y las siglas del balance ──────────────────────
+  // En inglés son PET y AET: por eso pasan por acá aunque el portugués las repita.
+  'Entrada de la línea': 'Entrada da linha',
+  'ETP': 'ETP',
+  'ETR': 'ETR',
+  'P − ETP': 'P − ETP',
 };

@@ -47,7 +47,7 @@ const ROTULO_MOTIVO: Record<string, string> = {
   punto_alto:          'Punto alto',
   quiebre_descendente: 'Quiebre hacia abajo',
   tramo_largo:         'Tramo largo',
-  entrada:             'Entrada',
+  entrada:             'Entrada de la línea',
   extremo:             'Extremo',
 };
 

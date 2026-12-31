@@ -346,7 +346,7 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
             {datos.rh_anual_pct !== undefined && (
               <StatCard icon={<Droplets className="w-3.5 h-3.5" />} label={t('Humedad rel.')} value={`${formatearNumero(datos.rh_anual_pct, locale)}%`}    sub={t('media anual')} color="water" />
             )}
-            <StatCard icon={<Droplets className="w-3.5 h-3.5" />} label="ETP"           value={`${formatearNumero(datos.etp_anual_mm, locale)} mm`}     sub={t('anual Hargreaves')} color="clay" />
+            <StatCard icon={<Droplets className="w-3.5 h-3.5" />} label={t('ETP')}       value={`${formatearNumero(datos.etp_anual_mm, locale)} mm`}     sub={t('anual Hargreaves')} color="clay" />
             {datos.rad_anual_kwh !== undefined && (
               <StatCard icon={<Sun className="w-3.5 h-3.5" />}    label={t('Radiación')}      value={`${formatearNumero(datos.rad_anual_kwh, locale)}`}        sub={t('kWh/m²/día')} color="sun" />
             )}
@@ -709,7 +709,7 @@ function GraficoMensual({ meses }: { meses: MesDato[] }) {
         <p className="text-xs font-medium text-ink-700">{t('Precipitación vs ETP mensual')}</p>
         <div className="flex items-center gap-3 text-xs text-ink-700/60">
           <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-water-500 inline-block" />{t('Precip.')}</span>
-          <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-clay-500 inline-block" />ETP</span>
+          <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm bg-clay-500 inline-block" />{t('ETP')}</span>
         </div>
       </div>
       <div className="px-2 pt-2 pb-1">
@@ -852,7 +852,7 @@ function BalanceHidrico({ meses }: { meses: MesDato[] }) {
             <tr className="bg-bone-50">
               <th className="text-left px-3 py-1.5 text-ink-700/60 font-medium">{t('Mes')}</th>
               <th className="text-right px-2 py-1.5 text-water-500 font-medium">{t('Precip.')}</th>
-              <th className="text-right px-2 py-1.5 text-clay-700 font-medium">ETP</th>
+              <th className="text-right px-2 py-1.5 text-clay-700 font-medium">{t('ETP')}</th>
               <th className="text-right px-2 py-1.5 text-ink-700/60 font-medium">{t('Balance')}</th>
               <th className="text-right px-2 py-1.5 text-ink-700/60 font-medium">{t('T med.')}</th>
               {hayRH && <th className="text-right px-3 py-1.5 text-water-500 font-medium">{t('HR')}</th>}

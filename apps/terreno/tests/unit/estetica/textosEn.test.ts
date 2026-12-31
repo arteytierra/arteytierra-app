@@ -21,7 +21,6 @@ import { textos } from '@/lib/textos/servidor';
 /** Las secciones de `pt.ts` de las que el inglés trae sólo una parte. */
 const A_MEDIAS: readonly string[] = [
   // Los nombres de las carpetas de la Escala, que el panel de capas ya muestra.
-  '2d-17 · La red de servicios',
   '2d-38c · el master plan por etapas',
 ];
 
@@ -32,6 +31,13 @@ const IGUALES = new Set([
   'Master plan',
   'help shortcuts',
   'Ctrl + Shift + Z',
+  'Sep · Oct · Nov',
+  'Mar–May',
+  'Sep–Nov',
+  'Kirpich {min} min ×{factor}: {razon}',
+  'Precip: {mm}mm | Balance: {bal}mm',
+  'max − min',
+  'IDE Uruguay MDT',
 ]);
 
 const leer = (rel: string) => readFileSync(resolve(__dirname, '../../..', rel), 'utf8');
@@ -60,7 +66,7 @@ describe('el catálogo inglés', () => {
   });
 
   it('CADA CLAVE EXISTE EN EL PORTUGUÉS, QUE ES EL QUE SIGUE A LA PANTALLA', () => {
-    expect(pares.length).toBeGreaterThan(1300);
+    expect(pares.length).toBeGreaterThan(3700);
     expect(pares.map(([es]) => es).filter(es => !(es in pt))).toEqual([]);
   });
 
@@ -95,14 +101,19 @@ describe('el catálogo inglés', () => {
   it('LOS NÚMEROS SON LOS MISMOS, CON EL PUNTO DE DECIMAL', () => {
     // El que miente: «0,8 %» que sale «0,8%» son ocho, y nadie lo ve.
     const alReves = (n: string) => n.replace(/[.,]/g, c => (c === '.' ? ',' : '.'));
-    const cifras = (s: string) => (s.match(/\d+(?:[.,]\d+)*/g) ?? []).sort();
+    // Lo que lleva cifras y es un nombre: el escenario, una versión, una licencia,
+    // la tabla de un manual, un indicador. Se escribe igual en los dos idiomas.
+    const nombres = /SSP2-4\.5|v2\.0|BY 4\.0|Etalab 2\.0|forecast 2\.0|15\.3\.1|(?:tabla|table) 8\.3|(?:ecuación|equation) 3\.5/g;
+    const cifras = (s: string) => (s.replace(nombres, ' ').match(/\d+(?:[.,]\d+)*/g) ?? []).sort();
+    const malas: string[] = [];
     for (const [es, trad] of pares) {
       // Una coordenada ya se escribe con punto en los dos idiomas, y el número
       // de una ley no es una cantidad.
       const esperadas = cifras(es).map(n =>
         /^\d{2}\.\d{6}$/.test(n) || n === '24.240' ? n : alReves(n));
-      expect(cifras(trad), es).toEqual(esperadas.sort());
+      if (cifras(trad).join(' ') !== esperadas.sort().join(' ')) malas.push(`${es} => ${trad}`);
     }
+    expect(malas).toEqual([]);
   });
 
   it('EMPIEZA Y TERMINA CON LOS MISMOS ESPACIOS', () => {
@@ -125,7 +136,7 @@ describe('el catálogo inglés', () => {
 
   it('NO QUEDÓ CASTELLANO', () => {
     const letras = /[áéíóúñ¿¡«»]/i;
-    const propios = /Ana Pérez|Köppen/g;
+    const propios = /Ana Pérez|Köppen|Jobbágy|Paraná|IGN España|Vázquez Arenas/g;
     expect(pares.filter(([, trad]) => letras.test(trad.replace(propios, ''))).map(([es]) => es))
       .toEqual([]);
     const palabras = (s: string) => (s.replace(/\{\w+\}/g, ' ').match(/\p{L}{3,}/gu) ?? []).length;

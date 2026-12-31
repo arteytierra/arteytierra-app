@@ -92,6 +92,20 @@ tanda conviene buscarlas antes de traducir. `textosEn.test.ts` exige que una sec
 empezada esté terminada y que los números sean los mismos; `palabrasEn.test.ts` prohíbe
 las palabras que engañan y la ortografía de Estados Unidos.
 
+**Tanda 2 hecha el 31/12/2026:** el catálogo llega a 3.762 entradas de 7.328. Entraron clima,
+suelo, agua, riego, represa y cuenca, más la bitácora, el pronóstico, el espejo por
+satélite y el indicador de regeneración. Tres cosas que la traducción sola no arreglaba:
+
+- «Entrada» eran dos: la de la línea de agua (ahora «Entrada de la línea», *Line inlet*)
+  y la de un modelo en el anexo (*Input*).
+- Las siglas ETP y ETR estaban escritas a mano en el informe y en el panel de clima. En
+  inglés son PET y AET, así que ahora pasan por el catálogo.
+- La medición de suelo cubierto se reconoce por las palabras de la nota. Se sumó
+  «covered soil»: sin eso, las notas en inglés no contaban y nadie se enteraba.
+
+Donde el castellano nombraba una estación o un mes del hemisferio sur, el inglés dice lo
+que importa («the driest month»), porque el que lee puede estar en el norte.
+
 Los catálogos van en archivos aparte, así que quien usa la app en castellano no baja nada
 de más.
 

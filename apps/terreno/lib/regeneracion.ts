@@ -134,7 +134,7 @@ export const NOTA_DE_SUELO = 'Suelo cubierto, {puntos} puntos al paso.';
  * esas mediciones no cuenten y que nadie se entere.
  */
 export const hablaDeSueloCubierto = (nota: string): boolean =>
-  /suelo\s+cubierto|solo\s+coberto/i.test(nota);
+  /suelo\s+cubierto|solo\s+coberto|covered\s+soil/i.test(nota);
 
 /**
  * Las entradas de la bitácora que son una medición de suelo cubierto.
