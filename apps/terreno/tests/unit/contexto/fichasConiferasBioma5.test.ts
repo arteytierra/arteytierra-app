@@ -1,11 +1,13 @@
 /**
  * Las cuatro coníferas de Asia interior del bioma 5, y lo que enseñaron.
  *
- * El bioma 5 de RESOLVE tiene 48 ecorregiones y las catorce que seguían sin
- * ficha son todas paleárticas y todas asiáticas. Estas cuatro —Altái (690),
- * Khangai (700), Sayán (707) y Tian Shan (709)— son las de Asia interior, y
- * las diez que faltan quedan listadas abajo para que el próximo lote no tenga
- * que volver a cruzar el dataset.
+ * El bioma 5 de RESOLVE tiene 47 ecorregiones —acá decía 48 hasta el
+ * 30/12/2026, y nadie las había contado contra el índice— y las catorce que
+ * seguían sin ficha eran todas paleárticas y todas asiáticas. Estas cuatro
+ * —Altái (690), Khangai (700), Sayán (707) y Tian Shan (709)— son las de Asia
+ * interior; las otras diez entraron nueve días después y tienen sus redes en
+ * `fichasConiferasBioma5Cierre.test.ts`, que es donde se verifica que el bioma
+ * quedó completo.
  *
  * Cuatro hallazgos que estas redes fijan:
  *
@@ -53,20 +55,6 @@ const ECO: Record<number, string> = {
   709: 'tian_shan_coniferas_montano',
 };
 
-/** Las que siguen sin ficha en el bioma 5, todas Palearctic. */
-const SIN_FICHA_EN_EL_MUNDO: Record<number, string> = {
-  693: 'Da Hinggan-Dzhagdy Mountains conifer forests',
-  694: 'East Afghan montane conifer forests',
-  696: 'Helanshan montane conifer forests',
-  697: 'Hengduan Mountains subalpine conifer forests',
-  698: 'Hokkaido montane conifer forests',
-  699: 'Honshu alpine conifer forests',
-  702: 'Northeast Himalayan subalpine conifer forests',
-  704: 'Nujiang Langcang Gorge alpine conifer and mixed forests',
-  705: 'Qilian Mountains conifer forests',
-  706: 'Qionglai-Minshan conifer forests',
-};
-
 const BIOMA5 = BIOMAS_GLOBALES.resolve_bosque_coniferas_templado as BiomaFicha;
 
 function ficha(id: string): BiomaFicha {
@@ -92,14 +80,6 @@ describe('las cuatro coníferas de Asia interior del bioma 5', () => {
     for (const [eco, id] of Object.entries(ECO)) {
       expect(fichaDeEcorregion(Number(eco)), `ECO_ID ${eco}`).toBe(id);
       expect(fichaPorId(id), `ficha ${id}`).toBeTruthy();
-    }
-  });
-
-  it('el bioma 5 queda con diez faltantes y las diez son paleárticas', () => {
-    // 48 ecorregiones en RESOLVE, 34 con ficha antes de este lote.
-    expect(Object.keys(SIN_FICHA_EN_EL_MUNDO)).toHaveLength(10);
-    for (const eco of Object.keys(SIN_FICHA_EN_EL_MUNDO)) {
-      expect(fichaDeEcorregion(Number(eco)), `ECO_ID ${eco}`).toBeFalsy();
     }
   });
 
@@ -164,7 +144,9 @@ describe('las cuatro coníferas de Asia interior del bioma 5', () => {
     const r = ficha(ECO[707] as string).resumen;
     expect(r).toContain('359.444');
     expect(r).toContain('288.654');   // Rocosas del norte, la segunda
-    expect(r).toContain('254.190');   // Da Hinggan, la tercera
+    // El Gran Khingan, la tercera. Decía 254.190: esa cuenta plana le daba un
+    // 2 % de más, y la medición por píxel cierra con lo declarado (248.880).
+    expect(r).toContain('248.844');
   });
 
   // ── Hallazgo 4: la unicidad del 748 se venció ─────────────────────────────

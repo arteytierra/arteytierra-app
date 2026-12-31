@@ -121,3 +121,24 @@ tabaco. Manchuria es la cuna de la soja, así que ese sí va.
 2. Escribir las cinco fichas, el archivo de mapeo y el test.
 3. Sacar los cinco ECO_ID de `SIN_FICHA_EN_EL_MUNDO` y corregir la resta.
 4. Compuerta, commit, push y verificar los dos dominios.
+
+## Corrección del 31/12/2026: en el 748 sí hiela
+
+La ficha del mar Amarillo decía «tampoco hay helada: cero meses con la media bajo
+cero», y de ahí sacaba que «la ventana de huerta es todo el año». **La primera
+mitad no se sigue de la segunda**: una media mensual sobre cero no es una noche
+sobre cero. Con la serie diaria de NASA POWER (T2M_MIN, 1991-2020):
+
+| Punto | Noches bajo cero por año | Mínimo medio de enero | Mínimo absoluto |
+|---|---|---|---|
+| 33,55 N / 120,50 E (Yancheng) | 25,7 | 0,8 °C | −11,4 °C |
+| 33,00 N / 120,80 E (Dafeng Milu) | 52,2 | −0,8 °C | −13,7 °C |
+| 33,80 N / 120,45 E (costa) | 7,2 | 2,5 °C | −8,7 °C |
+
+Casi todas caen de diciembre a febrero. Los puntos están sobre el borde del mar y
+la celda mezcla agua, así que tierra adentro hiela más, no menos. El puntaje de
+huerta (−15) no se movió: lo que cambió es lo que la ficha dice que se puede
+hacer en invierno.
+
+**Regla para el próximo lote:** «no hiela» se afirma con mínimas diarias, no con
+medias mensuales.

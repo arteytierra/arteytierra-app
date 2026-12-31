@@ -4,13 +4,13 @@ Medido y escrito el 21/12/2026. Las cuatro fichas viven en
 `apps/terreno/lib/biomasRegionalesPalearticoAsia.ts` y los ECO_ID entraron en
 `ecorregionesPalearticoAsia.ts`, cuya tabla pasó de 14 a 18.
 
-El bioma 5 —bosque templado de coníferas— tiene 48 ecorregiones en RESOLVE y
+El bioma 5 —bosque templado de coníferas— tiene 47 ecorregiones en RESOLVE y
 catorce seguían sin ficha. **Las catorce son paleárticas y las catorce son
 asiáticas**: lo neártico (24 ecorregiones) está cubierto por las tablas de
 América y de Canadá, lo europeo por las de Europa, y las dos indomalayas del
 Himalaya ya tenían ficha. Este lote tomó las cuatro de Asia interior —Altái
-(690), Khangai (700), Sayán (707) y Tian Shan (709)— y quedan diez, listadas al
-final.
+(690), Khangai (700), Sayán (707) y Tian Shan (709)—. Las otras diez entraron el
+31/12/2026 y están en la segunda mitad de este archivo.
 
 ## Superficie medida contra la declarada
 
@@ -27,7 +27,7 @@ declara One Earth. Las cuatro cierran bien.
 **El 707 es la ecorregión más grande del bioma 5 en el mundo, y está medido.**
 Ordenadas por superficie en el dataset, las dos que le siguen son el 361,
 Northern Rockies conifer forests, con 288.654 km² medidos, y el 693, Da
-Hinggan-Dzhagdy, con 254.190. El 700, con 2.892 km², es la ficha más chica de la
+Hinggan-Dzhagdy, con 248.844 (acá decía 254.190, de la cuenta plana). El 700, con 2.892 km², es la ficha más chica de la
 tabla del Paleártico asiático.
 
 Los hoyos importan en dos de las cuatro: descuentan 11.156 km² en el 690 y
@@ -211,12 +211,7 @@ regional, un usuario con predio en el Gobi-Altái recibía el texto de Cascadia.
 
 ## Lo que queda abierto
 
-- **Las diez del bioma 5 que faltan**, todas paleárticas: 693 Da Hinggan, 694
-  montano afgano oriental, 696 Helanshan, 697 Hengduan, 698 Hokkaido, 699
-  Honshu, 702 Himalaya nororiental, 704 garganta del Nujiang-Lancang, 705
-  Qilian, 706 Qionglai-Minshan. Agrupan solas: cuatro del suroeste de China
-  (697, 702, 704, 706, que son el hotspot del panda), dos japonesas (698, 699),
-  dos secas del norte de China (696, 705), el Da Hinggan y Afganistán.
+- ~~**Las diez del bioma 5 que faltan**~~ **cerrado el 31/12/2026**, ver abajo.
 - **La lluvia de reanálisis en montaña.** Sheregesh salió +60 % contra la
   estación. Mientras no haya una fuente de estaciones, la lluvia de POWER en
   cordillera se publica como lo que es: el promedio de una celda de medio grado.
@@ -235,3 +230,145 @@ regional, un usuario con predio en el Gobi-Altái recibía el texto de Cascadia.
   anteriores iban por subconjunto y no por catálogo: las fichas en el techo son
   31** —29 regionales y dos biomas globales, el manglar y roca y hielo—, no doce
   ni dieciséis.
+
+---
+
+# Las diez que cierran el bioma, 30 y 31/12/2026
+
+Con estas diez el bioma 5 queda **completo: 47 de 47**. (Arriba decía 48; el
+índice de RESOLVE tiene 47, y ahora hay un test que los cuenta contra el
+archivo en vez de contra un comentario.) La tabla de ECO_ID del Paleártico
+asiático pasó de 18 a 28.
+
+## Superficie y altura, medidas por píxel
+
+La superficie se midió píxel por píxel sobre Copernicus GLO-30 en vez de con la
+cuenta plana del polígono. En el 693, que llega a 53° de latitud, la cuenta
+plana daba un 2,1 % de más (254.190 contra 248.844), y es el número que había
+quedado escrito en la ficha del Sayán y en su prueba.
+
+| ECO_ID | Ficha | Medido km² | Declarado km² | Parches |
+|---|---|---|---|---|
+| 693 | Gran Khingan | 248.844 | 248.880 | 4 (99,2 %) |
+| 694 | Este afgano | 20.105 | 20.130 | 5 (53,8 / 33,7 / 9,8 …); 36,4 % en Pakistán |
+| 696 | Helan | 24.748 | 24.740 | 1 |
+| 697 | Hengduan | 99.640 | 99.640 | 1 |
+| 698 | Hokkaido | 45.861 | 45.870 | 7 (91,7 %) |
+| 699 | Honshu | 11.475 | 11.520 | 29; seis en Oshima, 15,7 % |
+| 702 | Himalaya nororiental | 46.375 | 46.380 | 5 (81,6 / 12,4 / 5,5 …) |
+| 704 | Nujiang-Lancang | 82.993 | 82.990 | 2 (97,9 %) |
+| 705 | Qilian | 16.668 | 16.690 | 8; Gannan 53,7 %, Qilian 28,2 % |
+| 706 | Qionglai-Minshan | 80.388 | 80.390 | 2 (98,1 %) |
+
+Reparto de altura, en porcentaje de la superficie:
+
+| ECO_ID | Franjas |
+|---|---|
+| 693 | <500 m: 35,7 · 500–1.000: 55,8 · >1.000: 8,5 |
+| 694 | <2.100: 18,4 · 2.100–2.500: 37,0 · 2.500–3.300: 36,3 · >3.300: 8,3 |
+| 696 | <1.200: 29,8 · 1.200–1.700: 60,8 · 1.700–2.000: 5,1 · >2.000: 4,4 |
+| 697 | <2.800: 18,2 · 2.800–4.500: 66,6 · >4.500: 15,2 |
+| 698 | <300: 46,2 · 300–600: 31,1 · 600–1.000: 16,9 · >1.000: 5,9 |
+| 699 | <1.000: 58,9 · 1.000–1.500: 25,3 · >1.500: 15,8 · >2.500: 0,4 |
+| 702 | <2.500: 7,5 · 2.500–4.200: 49,6 · >4.200: 42,9 |
+| 704 | <2.000: 4,9 · 2.000–3.000: 22,2 · 3.000–4.000: 28,9 · >4.000: 44,0 |
+| 705 | <2.400: 5,4 · 2.400–3.200: 41,0 · 3.200–3.300: 9,0 · >3.300: 44,6 |
+| 706 | <2.500: 46,7 · 2.500–4.000: 41,7 · >4.000: 11,6 |
+
+**El hallazgo del lote es ése: el nombre no dice qué hay adentro.** El bosque
+del Helan es el 4,4 % de un polígono que es llanura regada del Hetao; la mitad
+de «las coníferas de montaña de Hokkaido» está por debajo de los 300 metros.
+
+## Lo que cae afuera, medido
+
+| Lugar | Devuelve | Lo atribuye la fuente a |
+|---|---|---|
+| Arxan | 734 | 693 |
+| Montes Dzhagdy (dos puntos) | 782 y 710 | 693, que los lleva en el nombre |
+| Safed Koh / Parun / Kamdesh | 766 / 753 / 814 | 694 |
+| Baima | 704 | 697 |
+| Obihiro | 666 | 698 |
+| Kamikochi, Norikura, Shirouma, Hakusan | 671 | 699 |
+| Tawang / Namcha Barwa | 309 / 751 | 702 |
+| Centro de la reserva Qilianshan, Pailugou | 763 | 705 |
+| Jiuzhaigou, Huanglong, Wanglang | 765 | 706 |
+
+Tres de las diez (697, 705 y 706) tienen un nivel de protección declarado que
+se apoya, en parte, en un área que está en la ecorregión de al lado. Es el
+patrón de Zhalong (743) y del Tomur (709).
+
+## Clima medido (NASA POWER, climatología 1991-2020)
+
+`cota/celda` es la altura del punto según GLO-30 y la de la celda de POWER.
+Donde se separan mucho, la ficha publica las dos.
+
+| Punto | Cota/celda m | Lluvia mm | Meses <25 mm | Meses <0 | T °C | GD5 |
+|---|---|---|---|---|---|---|
+| 693 interior | 1.086/759 | 571 | 5 | 7 | −3,5 | 1.201 |
+| 693 Mohe | 437/570 | 548 | 5 | 7 | −3,1 | 1.344 |
+| 693 Genhe | 721/940 | 512 | 5 | 7 | −3,2 | 1.181 |
+| 693 Hanma | 909/938 | 568 | 5 | 7 | −3,7 | 1.120 |
+| 693 Huzhong | 946/876 | 606 | 5 | 7 | −3,8 | 1.083 |
+| 694 interior | 2.703/2.276 | 439 | 4 | 1 | 11,6 | 2.789 |
+| 694 Pakistán | 2.625/2.085 | 186 | 10 | 0 | 14,2 | 3.483 |
+| 694 norte | 4.056/2.422 | 448 | 3 | 2 | 9,9 | 2.381 |
+| 696 interior | 2.981/1.445 | 169 | 9 | 4 | 8,5 | 2.573 |
+| 696 Yinchuan | 1.112/1.353 | 202 | 8 | 3 | 9,5 | 2.739 |
+| 697 interior | 3.392/3.254 | 786 | 4 | 1 | 7,6 | 1.475 |
+| 697 Pudacuo | 3.632/3.552 | 716 | 4 | 3 | 5,8 | 1.107 |
+| 698 Daisetsu | 931/872 | 1.063 | 0 | 6 | 1,9 | 1.184 |
+| 698 Shikotsu | 704/279 | 1.266 | 0 | 4 | 6,1 | 1.790 |
+| 698 Kushiro | 5/54 | 1.052 | 0 | 4 | 6,6 | 1.671 |
+| 699 parche 1 | 611/875 | 1.435 | 0 | 3 | 9,1 | 2.349 |
+| 699 Kusatsu | 1.352/784 | 1.816 | 0 | 4 | 8,9 | 2.255 |
+| 699 Oshima | 636/112 | 1.276 | 0 | 3 | 8,8 | 2.108 |
+| 702 interior | 4.706/4.090 | 810 | 5 | 5 | 2,5 | 451 |
+| 702 parche 3 | 4.437/4.605 | 504 | 6 | 6 | −0,2 | 158 |
+| 702 Medog | 1.073/3.290 | 718 | 5 | 2 | 6,6 | 1.213 |
+| 704 interior | 3.835/3.310 | 775 | 3 | 3 | 6,7 | 1.256 |
+| 704 Gaoligong | 2.595/1.980 | 1.033 | 4 | 0 | 15,1 | 3.697 |
+| 704 Deqin | 3.533/3.880 | 654 | 4 | 5 | 3,8 | 744 |
+| 705 Gannan | 3.593/3.441 | 564 | 5 | 5 | 1,5 | 602 |
+| 705 Menyuan-Huzhu | 3.531/2.976 | 474 | 7 | 5 | 3,1 | 1.000 |
+| 705 Sunan | — | 289 | 7 | 7 | −3,3 | 194 |
+| 706 Daliang | 1.834/1.949 | 1.052 | 4 | 0 | 10,4 | 2.318 |
+| 706 parche 2 | 2.934/3.301 | 645 | 5 | 5 | 3,4 | 805 |
+| 706 Wenchuan | 1.323/2.348 | 843 | 4 | 3 | 7,2 | 1.586 |
+
+## Suelo medido (SoilGrids WRB)
+
+693 Criosoles 31 y 44 % · 694 Calcisoles 26 y 27, Cambisoles 38 en el norte ·
+696 Cambisoles 22 en la cumbre, Fluvisoles 24 en la llanura, Calcisoles 30 en
+los viñedos · 697 Luvisoles 49 y 30 · 698 Podzoles 39 y 37 · 699 Cambisoles 31
+a 35, Podzoles 35 en Hachimantai · 702 sin dato en el interior, Cambisoles 18 y
+27 en los valles · 704 Cambisoles 27, Luvisoles 35 y 41 · 705 Leptosoles 31 y
+27, Chernozems 17 y 18 · 706 Luvisoles 39, 37 y 42, Cambisoles 37 en Wenchuan.
+
+El podzol que el bioma global da por hecho aparece sólo en las dos japonesas.
+Son también las únicas con forestal positivo (+10 y +5).
+
+## Lo que se corrigió antes de publicar
+
+Cada afirmación se cotejó con su página de origen. Una era **falsa**: el
+borrador decía que el parque nacional de Nuristán «se propuso en 1981 y no se
+creó», porque la fuente sólo cuenta la propuesta. Se nombró en 2020 (Pajhwok,
+6/8/2024). Otras doce eran más de lo que la fuente dice y se ajustaron.
+
+**No se escribió por no estar confirmado:** el umbral de 25° de Grain for Green,
+la fracción de cultivo en pendiente del Nujiang, los frutales de Ziarat, la
+superficie regada de Ningxia, las hectáreas salinas de Pingluo, los espesores de
+capa activa del Gran Khingan y la superficie de humedales de Hanma.
+
+## Las frases que se habían vencido
+
+Al buscar superlativos para no repetir el error del «único 10», aparecieron unas
+cuarenta afirmaciones viejas del tipo «el más alto de las nueve fichas del
+reino» que ya eran falsas, y varias que se contradecían entre sí: el objetivo de
+conservación más alto de África figuraba en 91, 94 y 99 %. Se sacaron todas, con
+sus parecidas, de las tablas de África, Australasia, Indomalaya, Paleártico
+asiático y Sudamérica. **No se tocó ningún dato: sólo la comparación.** Hay una
+guardia, `fichasSinRanking.test.ts`: una ficha describe su lugar, y si compara,
+compara con un vecino nombrado y con los dos números a la vista.
+
+De ese barrido salió además un error de otra clase, en el 748 (mar Amarillo).
+Está anotado en `NOTAS_PALEARTICAS_BIOMA9.md`.

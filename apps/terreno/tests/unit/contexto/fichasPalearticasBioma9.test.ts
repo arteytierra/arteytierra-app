@@ -175,12 +175,20 @@ describe('las cinco palearticas que cierran el bioma 9', () => {
   it('el invierno es el factor que las separa de las ocho africanas', () => {
     // Las cuatro continentales tienen que decir cuántos meses pasan bajo cero,
     // porque es lo que convierte un «pastizal inundable» templado en otra cosa
-    // que uno cálido. La del mar Amarillo es la excepción y lo dice al revés.
+    // que uno cálido. La del mar Amarillo es la excepción: ningún mes tiene la
+    // media bajo cero. Hasta el 31/12/2026 la ficha leía eso como «tampoco hay
+    // helada» y habilitaba huerta todo el año; con los datos diarios de 1991 a
+    // 2020 hiela entre 7 y 52 noches por año. Una media sobre cero no es una
+    // noche sobre cero.
     for (const [nombre, f] of [CINCO[0]!, CINCO[2]!, CINCO[3]!]) {
       expect(textoDe(f), `${nombre} declara el invierno`)
         .toMatch(/cinco meses (con la media )?bajo cero/);
     }
-    expect(AMARILLO.resumen).toContain('cero meses con la media bajo cero');
+    expect(AMARILLO.resumen).toContain('ningún mes con la media bajo cero');
+    expect(AMARILLO.resumen).toContain('entre 7 y 52 noches por año');
+    const huerta = AMARILLO.aptitud?.find((a) => a.uso === 'huerta')?.razon ?? '';
+    expect(huerta).toContain('hiela');
+    expect(textoDe(AMARILLO)).not.toMatch(/tampoco hay helada|sin helada|no se congela|todo el año/i);
     expect(AMARILLO.resumen).toContain('cero meses secos');
   });
 
