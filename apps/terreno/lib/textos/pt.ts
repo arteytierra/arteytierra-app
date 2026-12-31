@@ -1317,8 +1317,6 @@ export const pt: Catalogo = {
   'Balance hídrico y variabilidad entre años': 'Balanço hídrico e variabilidade entre anos',
   'Calculá primero los extremos (el botón de arriba): el balance se corre año por año sobre esa misma serie diaria, porque el balance del año promedio no es el promedio de los balances.':
     'Calcule primeiro os extremos (o botão de cima): o balanço roda ano por ano sobre essa mesma série diária, porque o balanço do ano médio não é a média dos balanços.',
-  'Esta serie se descargó antes de que el balance existiera y no trae los datos por década. Volvé a calcular los extremos para que aparezca.':
-    'Esta série foi baixada antes de o balanço existir e não traz os dados por década. Calcule os extremos novamente para que apareça.',
   'Balance hídrico del suelo': 'Balanço hídrico do solo',
   '{anios} años': '{anios} anos',
 
@@ -1330,7 +1328,6 @@ export const pt: Catalogo = {
   // El año que no es el promedio.
   'Déficit y excedente: el año promedio contra los años': 'Deficiência e excedente: o ano médio contra os anos',
   'Déficit': 'Deficiência',
-  '{p10}–{p90} entre el año de cada diez': '{p10}–{p90} entre o ano de cada dez',
   'El año promedio dice *{promedio}*': 'O ano médio diz *{promedio}*',
   'esconde *{brecha} mm*': 'esconde *{brecha} mm*',
   'Mismo clima y misma lluvia media: {serie} mm/año contra {promedio} del año promedio. Lo que cambia es que acá los años existen de a uno. El año arranca en {mes} y no en enero, para que la temporada seca entre entera en un año.':
@@ -1355,14 +1352,6 @@ export const pt: Catalogo = {
   // Las cuatro variantes del mismo contraste: singular y plural, más tarde y
   // más temprano. Son cuatro oraciones enteras porque el plural y la
   // dirección caen en lugares distintos según el idioma.
-  'El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea 1 década más tarde que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.':
-    'O critério de 1983 (chuva ≥ metade da ETP) começaria em {fecha}, ou seja 1 década mais tarde que o vigente. São dois critérios publicados da FAO sobre esta mesma série.',
-  'El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea 1 década más temprano que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.':
-    'O critério de 1983 (chuva ≥ metade da ETP) começaria em {fecha}, ou seja 1 década mais cedo que o vigente. São dois critérios publicados da FAO sobre esta mesma série.',
-  'El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea {cuantas} décadas más tarde que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.':
-    'O critério de 1983 (chuva ≥ metade da ETP) começaria em {fecha}, ou seja {cuantas} décadas mais tarde que o vigente. São dois critérios publicados da FAO sobre esta mesma série.',
-  'El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea {cuantas} décadas más temprano que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.':
-    'O critério de 1983 (chuva ≥ metade da ETP) começaria em {fecha}, ou seja {cuantas} décadas mais cedo que o vigente. São dois critérios publicados da FAO sobre esta mesma série.',
   'Con el suelo de referencia de los mapas globales ({ref} mm) serían *{dias} días* y régimen {regimen}. La diferencia es el suelo de este predio, que el mapa no conoce.':
     'Com o solo de referência dos mapas globais ({ref} mm) seriam *{dias} dias* e regime {regimen}. A diferença é o solo desta propriedade, que o mapa não conhece.',
 
@@ -1438,12 +1427,8 @@ export const pt: Catalogo = {
     'Faltam {cuantos} anos no meio da série. A contabilidade do solo se encadeia de um ano para o seguinte, portanto nessas emendas a reserva vem do ano errado.',
   'El largo sale con el criterio vigente de FAO ({gaez}): ETa ≥ 0,4 ETm con Kc = 1. El criterio de 1983 ({fao52}) pregunta otra cosa —P ≥ 0,5 ETP— y por eso puede dar otra fecha de arranque. Las dos salen de esta misma serie.':
     'O comprimento sai com o critério vigente da FAO ({gaez}): ETa ≥ 0,4 ETm com Kc = 1. O critério de 1983 ({fao52}) pergunta outra coisa —P ≥ 0,5 ETP— e por isso pode dar outra data de início. Os dois saem desta mesma série.',
-  'El cálculo va en décadas de diez días, que es la resolución de FAO Soils Bulletin 52. GAEZ v4 trabaja en días, así que las fechas de acá tienen la incertidumbre de una década.':
-    'O cálculo vai em décadas de dez dias, que é a resolução do FAO Soils Bulletin 52. O GAEZ v4 trabalha em dias, portanto as datas daqui têm a incerteza de uma década.',
   'Hay {cuantos} períodos de crecimiento separados y no uno. GAEZ v4 lo contempla —«may occur as two or more discontinuous growing periods»— y el total de días es la suma: no significa que se pueda hacer un cultivo de ese largo.':
     'Há {cuantos} períodos de crescimento separados e não um. O GAEZ v4 contempla isso —«may occur as two or more discontinuous growing periods»— e o total de dias é a soma: não significa que se possa fazer um cultivo desse comprimento.',
-  'En {cuantas} décadas el agua alcanza y la temperatura no (media bajo {tmin} °C). Esas décadas no cuentan, y es por frío y no por sequía.':
-    'Em {cuantas} décadas a água alcança e a temperatura não (média abaixo de {tmin} °C). Essas décadas não contam, e é por frio e não por seca.',
   'Sin capacidad de agua útil el período sale más corto de lo real: no hay reserva que estire la temporada.':
     'Sem capacidade de água disponível o período sai mais curto do que o real: não há reserva que alongue a estação.',
   'Con viento medio de {viento} m/s —arriba de los {umbral} m/s que marca FAO-56— la ecuación 52 tiende a quedarse corta.':
@@ -5849,7 +5834,6 @@ export const pt: Catalogo = {
   // del cuerpo; acá las dos oraciones hablan del volumen del cuerpo, así que
   // va `maciço`. El vaso que embalsa es `reservatório` y lo embalsado,
   // `represado`.
-  'el modelo de elevación': 'o modelo de elevação',
   'Volumen embalsado integrando la elevación de {relieve} bajo el nivel de agua (orientativo). El movimiento de tierra y la eficiencia del sitio están más abajo, según el tipo de obra.':
     'Volume represado integrando a elevação de {relieve} abaixo do nível de água (orientativo). A movimentação de terra e a eficiência do local estão mais abaixo, conforme o tipo de obra.',
   '{agua} m³ de agua ÷ {tierra} m³ de tierra movida (en banco, con factor de contracción {factor}).':
@@ -10150,7 +10134,8 @@ export const pt: Catalogo = {
   'Bebida, cocina, higiene (~80 L/p/día)': 'Bebida, cozinha, higiene (~80 L/p/dia)',
   'Huerta / jardín': 'Horta / jardim',
   'Riego promedio anual (~2 L/m²/día)': 'Rega média anual (~2 L/m²/dia)',
-  'Riego suplementario (~5 mm/día, 5.000 L/ha)': 'Irrigação suplementar (~5 mm/dia, 5.000 L/ha)',
+  'Riego suplementario de una parte del lote (~5.000 L/ha/día)':
+    'Irrigação suplementar de uma parte do talhão (~5.000 L/ha/dia)',
   'Ganadería bovina': 'Pecuária bovina',
   '15–80 L/animal/día': '15–80 L/animal/dia',
   'Ganadería caprina/ovina': 'Criação de caprinos/ovinos',
@@ -11942,4 +11927,160 @@ export const pt: Catalogo = {
     'Nenhuma ação foi concluída enquanto esta mensagem aparecia.',
   'Volver a intentar': 'Tentar de novo',
   'tu@email.com': 'seu@email.com',
+
+  // ─── El riego: de la fuente al sector ──────────────────────────────────────
+  // «Acequia» como zanja de riego es **canal de terra**: la palabra suelta es la
+  // marca. «Conducción» es **condução** y «aplicación», **aplicação**.
+  'Cómo llega el agua al sector': 'Como a água chega ao setor',
+  'No lo sé todavía': 'Ainda não sei',
+  'Por cañería': 'Por tubulação',
+  'Por canal revestido': 'Por canal revestido',
+  'Por acequia de tierra': 'Por canal de terra',
+  'Por acequia de tierra, {suelo}, {largo}': 'Por canal de terra, {suelo}, {largo}',
+  'Suelo de la acequia': 'Solo do canal',
+  'Largo de la acequia': 'Comprimento do canal',
+  'Elegí uno': 'Escolha um',
+  'suelo arenoso': 'solo arenoso',
+  'suelo franco': 'solo franco',
+  'suelo arcilloso': 'solo argiloso',
+  'menos de 200 m': 'menos de 200 m',
+  'de 200 a 2.000 m': 'de 200 a 2.000 m',
+  'más de 2.000 m': 'mais de 2.000 m',
+  'El suelo sale de la textura que trae la pestaña Suelo. Si la acequia corre por otro terreno, elegilo vos.':
+    'O solo sai da textura que a aba Solo traz. Se o canal corre por outro terreno, escolha você.',
+  'Lo que hay que sacar de la fuente': 'O que é preciso tirar da fonte',
+  'Llega al sector': 'Chega ao setor',
+  'De cada 100 litros que salen de la fuente, {llegan} llegan al sector y {usa} los aprovecha el cultivo: {conduccion} % de conducción por {aplicacion} % de aplicación del sistema.':
+    'De cada 100 litros que saem da fonte, {llegan} chegam ao setor e {usa} são aproveitados pela cultura: {conduccion} % de condução vezes {aplicacion} % de aplicação do sistema.',
+  'de dónde salen las eficiencias': 'de onde saem as eficiências',
+  '{sistema}: {usa} %. Lo publicado para {fila} va de {piso} a {techo} %, con equipos bien diseñados y bien manejados.':
+    '{sistema}: {usa} %. O publicado para {fila} vai de {piso} a {techo} %, com equipamentos bem projetados e bem manejados.',
+  '{sistema}: {usa} %. Lo publicado para {fila} es más de {piso} %, con equipos bien diseñados y bien manejados.':
+    '{sistema}: {usa} %. O publicado para {fila} é mais de {piso} %, com equipamentos bem projetados e bem manejados.',
+  'La tabla no trae una fila para este sistema: se usa la más parecida.':
+    'A tabela não traz uma linha para este sistema: usa-se a mais parecida.',
+  'Lo que se pierde en el canal sale de una tabla de la FAO, según el suelo y el largo. La cañería cerrada se cuenta sin pérdida.':
+    'O que se perde no canal sai de uma tabela da FAO, conforme o solo e o comprimento. A tubulação fechada é contada sem perda.',
+  'goteo superficial': 'gotejamento superficial',
+  'goteo subsuperficial': 'gotejamento subsuperficial',
+  'riego localizado en línea continua': 'irrigação localizada em linha contínua',
+  'microaspersores y microjets': 'microaspersores e microjets',
+  'aspersión de cobertura total': 'aspersão de cobertura total',
+  'cañón viajero': 'canhão autopropelido',
+  'pivote central': 'pivô central',
+  'surco convencional': 'sulco convencional',
+  'El volumen y el caudal son los que tienen que llegar al sector. No descuentan lo que se pierde en el camino, porque falta decir cómo llega el agua: en una acequia de tierra bien mantenida se pierde entre el {menos} y el {mas} %.':
+    'O volume e a vazão são os que têm de chegar ao setor. Não descontam o que se perde no caminho, porque falta dizer como a água chega: em um canal de terra bem mantido se perde entre {menos} e {mas} %.',
+  'Por cañería cerrada no se descuenta nada en el camino: lo que sale de la fuente llega al sector.':
+    'Por tubulação fechada não se desconta nada no caminho: o que sai da fonte chega ao setor.',
+  'De lo que sale de la fuente, el {perdida} % se pierde antes de llegar: para que al sector le entren {sector} m³ por año hay que sacar {toma} m³. Vale para un canal bien mantenido; mal mantenido, la misma tabla avisa que puede rendir hasta la mitad.':
+    'Do que sai da fonte, {perdida} % se perde antes de chegar: para que entrem {sector} m³ por ano no setor é preciso tirar {toma} m³. Vale para um canal bem mantido; mal mantido, a mesma tabela avisa que pode render até a metade.',
+  'El riego cuenta lo que sale de la fuente y no lo que entra al sector: el {perdida} % se pierde en el canal antes de llegar.':
+    'A irrigação conta o que sai da fonte e não o que entra no setor: {perdida} % se perde no canal antes de chegar.',
+  'Lo que llega de cada 100 litros que salen de la fuente':
+    'O que chega de cada 100 litros que saem da fonte',
+  'Caudal continuo que hay que sacar de la fuente': 'Vazão contínua que é preciso tirar da fonte',
+  'Volumen anual que hay que sacar de la fuente': 'Volume anual que é preciso tirar da fonte',
+  'Lo que se pierde en el canal sale de una tabla de la FAO para canales bien mantenidos, según el suelo y el largo. Mal mantenido, la misma tabla avisa que puede rendir hasta la mitad.':
+    'O que se perde no canal sai de uma tabela da FAO para canais bem mantidos, conforme o solo e o comprimento. Mal mantido, a mesma tabela avisa que pode render até a metade.',
+  'El caudal y el volumen son los que tienen que llegar al sector: no descuentan lo que se pierde en el camino desde la fuente.':
+    'A vazão e o volume são os que têm de chegar ao setor: não descontam o que se perde no caminho desde a fonte.',
+  'El riego sale *directo del caño*, sin un tanque en el sector: {ls} L/s durante {horas} h por día.':
+    'A irrigação sai *direto do cano*, sem uma caixa no setor: {ls} L/s durante {horas} h por dia.',
+  'Con {ls} L/s el caño tiene que correr las 24 horas y juntar el agua en un tanque en el sector. Si no va a haber tanque, marcalo: el agua del día pasa en {horas} h y hace falta un caño más grande.':
+    'Com {ls} L/s o cano tem de correr as 24 horas e juntar a água em uma caixa no setor. Se não vai haver caixa, marque: a água do dia passa em {horas} h e é preciso um cano maior.',
+  'Si el riego va por turnos, cargá sólo los emisores del turno que corre y no los de todos los sectores: el caudal de un sistema sale de regar toda la superficie adentro del intervalo, con los sectores turnándose (FAO, «Handbook on Pressurized Irrigation Techniques», 2007, capítulo 6).':
+    'Se a rega vai por turnos, carregue só os emissores do turno que corre e não os de todos os setores: a vazão de um sistema sai de regar toda a superfície dentro do intervalo, com os setores se revezando (FAO, «Handbook on Pressurized Irrigation Techniques», 2007, capítulo 6).',
+
+  // ─── Qué supone cada consumo ───────────────────────────────────────────────
+  'qué supone el valor que viene puesto': 'o que supõe o valor que já vem preenchido',
+  'Es un orden de magnitud para arrancar: no sale de una publicación.':
+    'É uma ordem de grandeza para começar: não sai de uma publicação.',
+  'Lo publicado va de {min} a {max} L por día.': 'O publicado vai de {min} a {max} L por dia.',
+  'Casa con agua adentro, inodoro, canilla y ducha. La misma tabla da 10–20 L/día si el agua está al lado de la casa pero no adentro, y 2–4 si hay que ir a buscarla a varios kilómetros: el consumo se adapta a la oferta, así que este número describe una instalación, no una necesidad.':
+    'Casa com água dentro, vaso sanitário, torneira e chuveiro. A mesma tabela dá 10–20 L/dia se a água está ao lado da casa mas não dentro, e 2–4 se é preciso buscá-la a vários quilômetros: o consumo se adapta à oferta, então este número descreve uma instalação, não uma necessidade.',
+  'Promedio grueso de todo el año: 2 L/m²/día son 2 mm/día, contando que parte del agua la pone la lluvia. No es el mes pico: con más de 25 °C de media, la FAO da para el pasto de referencia entre 5 y 6 mm/día en clima húmedo y entre 8 y 10 en clima seco. La cuenta de verdad la hace Riego, con el cultivo, el clima y la lluvia de cada mes; si está hecha, ese número manda sobre éste.':
+    'Média grosseira do ano inteiro: 2 L/m²/dia são 2 mm/dia, contando que parte da água vem da chuva. Não é o mês de pico: com mais de 25 °C de média, a FAO dá para a grama de referência entre 5 e 6 mm/dia em clima úmido e entre 8 e 10 em clima seco. A conta de verdade é feita em Irrigação, com a cultura, o clima e a chuva de cada mês; se estiver feita, esse número vale mais que este.',
+  'Regar una hectárea entera con 5 mm/día son 50.000 L, y acá se toma la décima parte porque se riega una fracción del lote. Vale como orden de magnitud; un proyecto de riego se dimensiona en Riego, con el cultivo y el clima, y no con esto.':
+    'Regar um hectare inteiro com 5 mm/dia são 50.000 L, e aqui se toma a décima parte porque se irriga uma fração do talhão. Vale como ordem de grandeza; um projeto de irrigação se dimensiona em Irrigação, com a cultura e o clima, e não com isto.',
+  'FAO da 50 L/día para una vaca de carne mejorada y 20 para ganado criollo; una lechera en producción llega a 70 y más. El rango ancho es de NDSU, que lo abre por peso, estado y temperatura: la misma vaca toma el doble a 32 °C que a 4 °C.':
+    'A FAO dá 50 L/dia para uma vaca de corte melhorada e 20 para gado crioulo; uma leiteira em lactação chega a 70 ou mais. A faixa larga é da NDSU, que a abre por peso, estado e temperatura: a mesma vaca bebe o dobro a 32 °C do que a 4 °C.',
+  'FAO da 5 L para oveja y 3 para cabra; el techo de 11 es de NDSU para una oveja en lactancia con calor. Los 6 L que vienen puestos son a propósito el lado alto de FAO: quedarse corto de agua para la majada es el error caro.':
+    'A FAO dá 5 L para ovelha e 3 para cabra; o teto de 11 é da NDSU para uma ovelha em lactação com calor. Os 6 L que já vêm preenchidos são de propósito o lado alto da FAO: ficar curto de água para o rebanho é o erro caro.',
+  'El rango cubre desde el lechón destetado hasta la cerda en lactancia, que es donde está el techo. 20 L corresponde a un capón de terminación; si son cerdas de cría, el número real es más alto.':
+    'A faixa cobre desde o leitão desmamado até a porca em lactação, que é onde está o teto. 20 L corresponde a um suíno em terminação; se são porcas de cria, o número real é mais alto.',
+  'Gallina ponedora adulta: 200 mL/día comiendo 100 g de alimento, y hasta 500 mL en verano. Los pollos jóvenes toman bastante menos, así que para un lote de recría esto sobreestima.':
+    'Galinha poedeira adulta: 200 mL/dia comendo 100 g de ração, e até 500 mL no verão. Os frangos jovens bebem bem menos, então para um lote de recria isto superestima.',
+  'Alcanza para un caballo adulto en reposo con 30 °C, que toma 48 L, o para una yegua en lactancia con 20 °C, que toma 51. En reposo y con 20 °C son 31. El techo del rango es trabajo moderado con 35 °C.':
+    'Basta para um cavalo adulto em repouso com 30 °C, que bebe 48 L, ou para uma égua em lactação com 20 °C, que bebe 51. Em repouso e com 20 °C são 31. O teto da faixa é trabalho moderado com 35 °C.',
+  'Lo pone el usuario.': 'É definido pelo usuário.',
+  '*{categoria}*: se usan {litros} L por día, un valor declarado que no se mueve con la temperatura. Lo publicado va de {min} a {max} L ({clase}).':
+    '*{categoria}*: usam-se {litros} L por dia, um valor declarado que não muda com a temperatura. O publicado vai de {min} a {max} L ({clase}).',
+  'caballo adulto de 500 kg, según el calor, el trabajo y la lactancia':
+    'cavalo adulto de 500 kg, conforme o calor, o trabalho e a lactação',
+  'potro de un año y 300 kg, sin calor': 'potro de um ano e 300 kg, sem calor',
+  'cabra que no está criando; en lactancia toma más':
+    'cabra que não está criando; em lactação bebe mais',
+
+  // ─── El forraje: la ventana de todos los años ──────────────────────────────
+  'La temporada de todos los años usa la misma ventana de calendario que declaraste para tu corte. El pastizal no rebrota el mismo día todos los años, y no hay forma de saber qué día rebrotó en un año pasado: corriendo el arranque quince días el índice del año seco se mueve hasta un 24 %, así que la ventana es una declaración y no un dato.':
+    'A temporada de todos os anos usa a mesma janela de calendário que você declarou para o seu corte. O campo não rebrota no mesmo dia todos os anos, e não há como saber em que dia rebrotou em um ano passado: deslocando o início em quinze dias o índice do ano seco se move até 24 %, então a janela é uma declaração e não um dado.',
+
+  // ─── El balance hídrico en el informe ──────────────────────────────────────
+  // El capítulo nuevo del informe, y la nota de las fechas del panel de clima.
+  'Las fechas son el primer día de cada período de diez días, y el último entra entero.':
+    'As datas são o primeiro dia de cada período de dez dias, e o último entra inteiro.',
+  'Sin período de crecimiento: cuando el agua alcanza hace demasiado frío, y cuando no hace frío el agua no alcanza.':
+    'Sem período de crescimento: quando a água é suficiente faz frio demais, e quando não faz frio a água não é suficiente.',
+  'Período de crecimiento': 'Período de crescimento',
+  'Lluvia de un año seco': 'Chuva de um ano seco',
+  'cuatro años de cada cinco llueve eso o más': 'em quatro anos de cada cinco chove isso ou mais',
+  'El déficit es el agua que les falta a las plantas y el excedente, la que el suelo ya no puede guardar. Los dos salen de hacer la cuenta año por año, con la serie de {desde} a {hasta}, y tomar el año del medio. El año promedio, que es el de la tabla, daría {deficit} mm de déficit y {excedente} de excedente: promediar la lluvia antes de hacer la cuenta tapa los años secos y los húmedos.':
+    'A deficiência é a água que falta às plantas e o excedente, a que o solo já não consegue guardar. Os dois saem de fazer a conta ano por ano, com a série de {desde} a {hasta}, e tomar o ano do meio. O ano médio, que é o da tabela, daria {deficit} mm de deficiência e {excedente} de excedente: tirar a média da chuva antes de fazer a conta esconde os anos secos e os úmidos.',
+  '*Sin riego, un cultivo puede crecer:* {tramos}.':
+    '*Sem irrigação, um cultivo pode crescer:* {tramos}.',
+  'Reserva': 'Reserva',
+  'ETP es lo que el aire podría evaporar y ETR, lo que evapora con el agua que hay. La reserva es el agua útil que queda en el suelo al cerrar el mes.':
+    'ETP é o que o ar poderia evaporar e ETR, o que evapora com a água que há. A reserva é a água disponível que fica no solo no fim do mês.',
+  'Corre con {mm} mm de agua útil en el primer metro, que salen del capítulo de suelo.':
+    'Usa {mm} mm de água disponível no primeiro metro, que saem do capítulo de solo.',
+  'Corre con {mm} mm de agua útil, que es el valor por defecto del USGS: el suelo de este predio no se calculó y es el número que más mueve el resultado.':
+    'Usa {mm} mm de água disponível, que é o valor padrão do USGS: o solo desta propriedade não foi calculado e é o número que mais altera o resultado.',
+  'Con la otra regla publicada, la de FAO-56, el déficit del año promedio sería de {fao} mm: ninguna de las dos es la correcta, y la distancia entre ellas es el margen de este número.':
+    'Com a outra regra publicada, a da FAO-56, a deficiência do ano médio seria de {fao} mm: nenhuma das duas é a correta, e a distância entre elas é a margem deste número.',
+  'Chance': 'Chance',
+  'Para qué': 'Para quê',
+  'Corre sobre la misma serie diaria del capítulo de extremos, con la ETP de Penman-Monteith.':
+    'Usa a mesma série diária do capítulo de extremos, com a ETP de Penman-Monteith.',
+
+  // ─── La red de agua con pocas llaves ───────────────────────────────────────
+  // La nota del caudal cuando la curva de Hunter pasa la suma de las llaves.
+  'Son pocas llaves, y la curva de Hunter da más que todas abiertas a la vez. Se usa igual ese número: el caño queda holgado y no corto.':
+    'São poucas torneiras, e a curva de Hunter dá mais do que todas abertas ao mesmo tempo. Usa-se esse número mesmo assim: o tubo fica folgado e não curto.',
+
+  // ─── El balance hídrico en el informe, cuando no hay estación seca ─────────
+  'Sin riego, un cultivo puede crecer todo el año.':
+    'Sem irrigação, um cultivo pode crescer o ano todo.',
+
+  // ─── El relieve sin fuente conocida ────────────────────────────────────────
+  // Va como oración aparte y no con «el modelo de elevación» adentro del hueco: daba «cotas de el modelo».
+  'Pérdida de carga por Hazen-Williams · cotas del modelo de elevación.':
+    'Perda de carga por Hazen-Williams · cotas do modelo de elevação.',
+  'Volumen embalsado integrando la elevación del modelo de relieve bajo el nivel de agua (orientativo). El movimiento de tierra y la eficiencia del sitio están más abajo, según el tipo de obra.':
+    'Volume represado integrando a elevação do modelo de relevo abaixo do nível de água (orientativo). A movimentação de terra e a eficiência do local estão mais abaixo, conforme o tipo de obra.',
+
+  // ─── El balance hídrico, sin «décadas» de diez días ────────────────────────
+  // En agrometeorología «década» son diez días y para cualquier otro son diez años. Acá se dice en días.
+  'de {p10} a {p90} en ocho de cada diez años': 'de {p10} a {p90} em oito de cada dez anos',
+  'Esta serie se descargó antes de que el balance existiera y no trae los datos cada diez días. Volvé a calcular los extremos para que aparezca.':
+    'Esta série foi baixada antes de o balanço existir e não traz os dados a cada dez dias. Calcule os extremos novamente para que apareça.',
+  'El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, unos {dias} días más tarde que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.':
+    'O critério de 1983 (chuva ≥ metade da ETP) começaria em {fecha}, uns {dias} dias mais tarde que o vigente. São dois critérios publicados da FAO sobre esta mesma série.',
+  'El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, unos {dias} días más temprano que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.':
+    'O critério de 1983 (chuva ≥ metade da ETP) começaria em {fecha}, uns {dias} dias mais cedo que o vigente. São dois critérios publicados da FAO sobre esta mesma série.',
+  'El cálculo va de a diez días, que es la resolución de FAO Soils Bulletin 52. GAEZ v4 trabaja día por día, así que las fechas de acá se pueden correr hasta diez días.':
+    'O cálculo vai de dez em dez dias, que é a resolução do FAO Soils Bulletin 52. O GAEZ v4 trabalha dia a dia, portanto as datas daqui podem se deslocar até dez dias.',
+  'Hay {dias} días en el año en que el agua alcanza y la temperatura no (media bajo {tmin} °C). Esos días no cuentan, y es por frío y no por sequía.':
+    'Há {dias} dias no ano em que a água é suficiente e a temperatura não (média abaixo de {tmin} °C). Esses dias não contam, e é por frio e não por seca.',
+  'Lo frena el frío': 'O frio o impede',
 };

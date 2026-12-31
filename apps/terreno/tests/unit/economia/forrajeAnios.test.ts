@@ -34,6 +34,7 @@ import {
   AVISO_DE_LA_VENTANA,
   AVISO_DEL_ANIO_SECO,
   AVISO_DEL_INVIERNO,
+  avisosPropiosDeLaSerie,
   ventanasDeCadaAnio,
   indicesPorAnio,
   distribucion,
@@ -561,6 +562,20 @@ describe('la temporada sembrada con el agua medida', () => {
     expect(aviso.sesgo).toBe('alto');
     // La advertencia de la cadena tampoco corresponde: no hubo cadena.
     expect(sem.advertencias.some(a => a === AVISO_DE_LA_CADENA.advertencia)).toBe(false);
+  });
+
+  it('en pantalla sale lo propio de la serie, sin repetir lo que ya dijo el corte', () => {
+    const entradas = { ventanas: VENTANAS, aw_por_capa_mm: AW, coeficientes_eo: COEF_DE_PRUEBA };
+    const conRadiacion = (s: DiaDeSerie[]) => s.map(d => ({ ...d, rs_mj_m2: 15, t_max_c: 20, t_min_c: 5 }));
+    const medida = indicesPorAnio({ serie: conRadiacion(conAgua([0.6, 0.4, 0.3])), ...entradas })!;
+    const encadenada = indicesPorAnio({ serie: conRadiacion(SERIE), ...entradas })!;
+    // El corte ya dijo lo de la Eo y lo del agua inicial; llega por la red, así
+    // que son otros objetos con el mismo texto.
+    const corte = JSON.parse(JSON.stringify(medida.avisos.filter(a => a.aviso !== AVISO_DE_LA_VENTANA.aviso))) as typeof medida.avisos;
+    expect(avisosPropiosDeLaSerie(medida.avisos, corte).map(a => a.aviso)).toEqual([AVISO_DE_LA_VENTANA.aviso]);
+    // Con el agua medida el aviso del invierno simulado es falso y no sale.
+    expect(avisosPropiosDeLaSerie(encadenada.avisos, corte).map(a => a.aviso))
+      .toEqual([AVISO_DE_LA_VENTANA.aviso, AVISO_DEL_INVIERNO.aviso]);
   });
 
   it('sin el dato, el aviso del invierno sigue saliendo', () => {

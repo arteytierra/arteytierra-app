@@ -36,7 +36,7 @@ import { useEffect, useState } from 'react';
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { ClipboardList, PackageCheck, CalendarRange, AlertTriangle } from 'lucide-react';
 
-import { planillaDeCierre, type Planilla } from '../lib/planilla';
+import { fechaDelDia, planillaDeCierre, type Planilla } from '../lib/planilla';
 // El nombre va aliasado porque en este archivo `Aviso` ya es el recuadro de
 // advertencia.
 import {
@@ -133,11 +133,13 @@ function AvisoSuelo({ aviso }: { aviso: AvisoCalculo | null }) {
 // ─── 1 · La planilla de replanteo ─────────────────────────────────────────────
 
 export function PlanillaDeReplanteo({
-  mojones, topo, suelo, numero = 'P',
+  mojones, topo, suelo, fecha, numero = 'P',
 }: {
   mojones: readonly Mojon[];
   topo?:   DatosTopografia | null;
   suelo?:  DatosSuelo | null;
+  /** La del informe: la hoja se imprime con él y no puede llevar otro día. */
+  fecha?:  string;
   numero?: string;
 }) {
   const t  = useTextos();
@@ -156,6 +158,7 @@ export function PlanillaDeReplanteo({
   const planilla: Planilla | null = planillaDeCierre({
     mojones: conCota,
     separacionPostes_m: sep.maximo_m,
+    ...(fecha ? { fecha: fechaDelDia(new Date(fecha)) } : {}),
     ...(topo?.fuenteRelieve != null ? { fuenteRelieve: topo.fuenteRelieve } : {}),
     ...(topo?.pasoFuenteM != null ? { pasoFuenteRelieveM: topo.pasoFuenteM } : {}),
     ...(topo?.pendiente_pct != null ? { pendienteTerreno_pct: topo.pendiente_pct } : {}),

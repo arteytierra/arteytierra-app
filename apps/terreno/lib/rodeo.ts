@@ -36,7 +36,7 @@
 
 import type { Aviso } from './aviso';
 import { categoriaPorId, type CategoriaAnimal } from './categorias';
-import { aguaAnimal } from './aguaGanado';
+import { aguaAnimal, type PublicadoAgua } from './aguaGanado';
 import type { PerfilRodeo } from './produccion';
 
 /** Un lote es un grupo de animales de la misma categoría. */
@@ -154,6 +154,8 @@ export interface AguaRodeo {
   sinCurva:    string[];
   /** Categorías sin ninguna fuente de consumo: conservan lo declarado. */
   sinFuente:   string[];
+  /** Categorías con un valor declarado que se puede poner al lado de uno publicado. */
+  declaradas:  Array<PublicadoAgua & { nombre: string; litros: number }>;
   /** Categorías con litros pisados a mano por el usuario. */
   aMano:       string[];
   /** `true` si alguna categoría quedó arriba del tope de la tabla (32,2 °C). */
@@ -163,6 +165,7 @@ export interface AguaRodeo {
 export function aguaRodeo(rodeo: Rodeo, tempC: number): AguaRodeo {
   const sinCurva = new Set<string>();
   const sinFuente = new Set<string>();
+  const declaradas = new Map<string, AguaRodeo['declaradas'][number]>();
   const aMano = new Set<string>();
   let extrapolado = false;
   let l_dia = 0;
@@ -184,14 +187,18 @@ export function aguaRodeo(rodeo: Rodeo, tempC: number): AguaRodeo {
       if (a.origen.extrapoladoPorCalor) extrapolado = true;
     } else {
       sinCurva.add(cat.nombre);
-      if (a.origen.tipo === 'declarado') sinFuente.add(cat.nombre);
+      if (a.origen.tipo === 'declarado') {
+        const { publicado } = a.origen;
+        if (publicado) declaradas.set(cat.id, { ...publicado, nombre: cat.nombre, litros: a.total_l_dia });
+        else sinFuente.add(cat.nombre);
+      }
     }
   }
 
   return {
     l_dia: Math.round(l_dia),
-    sinCurva: [...sinCurva], sinFuente: [...sinFuente], aMano: [...aMano],
-    extrapolado,
+    sinCurva: [...sinCurva], sinFuente: [...sinFuente], declaradas: [...declaradas.values()],
+    aMano: [...aMano], extrapolado,
   };
 }
 

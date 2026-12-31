@@ -656,6 +656,16 @@ function notasDeCampo(obra: ClaseDeObra): Aviso[] {
 }
 
 /**
+ * El día, en la hora de quien imprime, como `2026-12-30`.
+ *
+ * `toISOString()` lo da en UTC, y en la Argentina desde las 21 ya es mañana.
+ */
+export function fechaDelDia(d: Date): string {
+  const dos = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
+}
+
+/**
  * Arma la planilla de un eje.
  *
  * Devuelve `null` cuando la entrada no da para una planilla usable: menos de dos
@@ -819,7 +829,7 @@ export function armarPlanilla(e: EntradaPlanilla): Planilla | null {
     practica: e.practica,
     proposito,
     propositoTexto: PROPOSITO_TEXTO[proposito],
-    fecha: e.fecha ?? new Date().toISOString().slice(0, 10),
+    fecha: e.fecha ?? fechaDelDia(new Date()),
     responsable: e.responsable ?? null,
     obra,
     largo_m: Math.round(med.largo_m * 100) / 100,

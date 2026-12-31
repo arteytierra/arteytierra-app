@@ -3633,7 +3633,7 @@ export function MapaTerrenoApp({
                 onCargarPerfil={handleCargarPerfilCamino}
                 onIrACaminos={() => setTab('caminos')}
                 onMarcarServicio={handleMarcarServicio}
-                riego={riegoResumen ? { nombre: riegoResumen.cultivo, caudal_ls: riegoResumen.caudal_continuo_ls } : null}
+                riego={riegoResumen ? { nombre: riegoResumen.cultivo, caudal_ls: riegoResumen.caudal_continuo_ls, operativo_ls: riegoResumen.caudal_operativo_ls, horas: riegoResumen.horas_dia } : null}
                 onIrARiego={() => setTab('riego')}
                 onResumen={setRedAguaResumen}
                 inicial={redAguaInputs}

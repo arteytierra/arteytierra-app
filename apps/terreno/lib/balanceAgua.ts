@@ -251,10 +251,19 @@ export function reunirDemandas(e: EntradaDemandas): DemandaUnificada {
   // ── Riego: la lámina mes a mes del cultivo ──
   const riego = e.riego;
   if (riego && riego.volumen_anual_m3 > 0) {
-    const l_dia = (riego.volumen_anual_m3 * 1000) / 365;
+    // La reserva pone lo que sale de la fuente y no lo que entra al sector: si se
+    // cargó cómo llega el agua, cuenta también lo que se pierde en el canal.
+    const ec = riego.conduccion?.eficiencia ?? 1;
+    const l_dia = ((riego.conduccion?.volumen_toma_m3 ?? riego.volumen_anual_m3) * 1000) / 365;
     // El pico es la lámina neta del mes de más demanda sobre la superficie
     // regada: 1 mm sobre 1 ha son 10 m³, o sea 10.000 L.
-    const pico_l_dia = Math.max(l_dia, riego.neto_pico_mm_dia * riego.area_ha * 10_000);
+    const pico_l_dia = Math.max(l_dia, (riego.neto_pico_mm_dia * riego.area_ha * 10_000) / ec);
+    if (ec < 1) {
+      advertencias.push({
+        clave: 'El riego cuenta lo que sale de la fuente y no lo que entra al sector: el {perdida} % se pierde en el canal antes de llegar.',
+        datos: { perdida: Math.round((1 - ec) * 100) },
+      });
+    }
     aportes.push({
       id:     'riego',
       rubro:  'riego',

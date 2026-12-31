@@ -10,6 +10,7 @@ import {
   nuevaConsumoDefault,
   TIPOS_SUPERFICIE,
   CONSUMO_REFS,
+  FUENTES_CONSUMO,
   type Superficie,
   type TipoSuperficie,
   type ConsumoCategoria,
@@ -584,6 +585,20 @@ function ConsumoRow({
           volumen: formatearDecimales(totalLitros * 365 / 1000, 1),
         }, (x, i) => (i === 0 ? <span className="font-mono font-medium text-clay-700">{x}</span> : <span className="font-mono text-ink-700/40">{x}</span>))}
       </p>
+      {consumo.tipo !== 'personalizado' && (
+        <details className="text-[10px]">
+          <summary className="cursor-pointer select-none text-ink-700/45 hover:text-ink-700/70">{t('qué supone el valor que viene puesto')}</summary>
+          <p className="pt-1 text-ink-700/55 leading-relaxed">
+            {t(ref.supuesto)}{' '}
+            {ref.fuente && ref.rango
+              ? <>
+                  {t('Lo publicado va de {min} a {max} L por día.', { min: ref.rango[0], max: ref.rango[1] })}{' '}
+                  <a href={FUENTES_CONSUMO[ref.fuente].url} target="_blank" rel="noreferrer" className="underline text-ink-700/45 hover:text-ink-700/70">{FUENTES_CONSUMO[ref.fuente].label}</a>
+                </>
+              : t('Es un orden de magnitud para arrancar: no sale de una publicación.')}
+          </p>
+        </details>
+      )}
     </div>
   );
 }

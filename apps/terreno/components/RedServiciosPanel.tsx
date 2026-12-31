@@ -40,8 +40,12 @@ interface Props {
   onIrACaminos:   () => void;
   /** Marca una traza como red de un servicio (le pone el color que le toca). */
   onMarcarServicio?: (id: string, servicio: TipoServicio) => void;
-  /** Caudal continuo del sector de riego ya calculado, para sumarlo como nodo. */
-  riego?:         { nombre: string; caudal_ls: number } | null;
+  /**
+   * El sector de riego ya calculado, para sumarlo como nodo: el caudal si corre
+   * las 24 horas y el que hace falta en las horas de riego. Los dos últimos
+   * faltan en un proyecto guardado antes del 30/12/2026.
+   */
+  riego?:         { nombre: string; caudal_ls: number; operativo_ls?: number; horas?: number } | null;
   onIrARiego?:    () => void;
   onResumen?:     (r: RedAguaResumen | null) => void;
   /** Campos guardados: al volver a la pestaña vuelve lo que había, no se resetea. */
@@ -83,6 +87,7 @@ export function RedServiciosPanel({
   const [modoCaudal, setModoCaudal] = useState<'artefactos' | 'manual'>(inicial?.modoCaudal ?? 'artefactos');
   const [items, setItems]           = useState<ItemArtefacto[]>(inicial?.artefactos ?? []);
   const [sumarRiego, setSumarRiego] = useState(inicial?.sumarRiego ?? false);
+  const [riegoDirecto, setRiegoDirecto] = useState(inicial?.riegoDirecto ?? false);
   /**
    * Cuántas viviendas iguales cuelga esta red. 1 = la de siempre, y entonces el
    * cálculo es el que ya había. Con más de una entra el segundo nivel de
@@ -112,7 +117,10 @@ export function RedServiciosPanel({
       : null),
     [items, viviendas],
   );
-  const riegoLs = sumarRiego && riego ? riego.caudal_ls : 0;
+  // Regando menos de 24 horas, el caño tiene que mover lo del día en ese rato.
+  const enHoras = riego?.operativo_ls && riego.horas && riego.horas < 24
+    ? { ls: riego.operativo_ls, horas: riego.horas } : null;
+  const riegoLs = !sumarRiego || !riego ? 0 : riegoDirecto && enHoras ? enHoras.ls : riego.caudal_ls;
   const disenoLs = Math.round(((conjunto?.diseno_ls ?? demanda.diseno_ls) + riegoLs) * 1000) / 1000;
 
   // Presión requerida: la del artefacto más exigente, salvo que se pise a mano.
@@ -124,10 +132,10 @@ export function RedServiciosPanel({
     onInputs?.({
       caminoId, invertir, caudal, unidad, materialId, dn, cargaOrigen, perdidasLocal,
       presionMin: presionMinManual, servicio, modoCaudal, artefactos: items, sumarRiego,
-      viviendas,
+      riegoDirecto, viviendas,
     });
   }, [caminoId, invertir, caudal, unidad, materialId, dn, cargaOrigen, perdidasLocal,
-      presionMinManual, servicio, modoCaudal, items, sumarRiego, viviendas, onInputs]);
+      presionMinManual, servicio, modoCaudal, items, sumarRiego, riegoDirecto, viviendas, onInputs]);
 
   const camino = caminos.find(c => c.id === caminoId) ?? null;
   const material = MATERIALES.find(m => m.id === materialId)!;
@@ -390,13 +398,33 @@ export function RedServiciosPanel({
                       <label className="flex items-start gap-2 text-[11px] text-ink-700/75 bg-moss-50 border border-moss-200 rounded-lg px-2.5 py-2 cursor-pointer">
                         <input type="checkbox" checked={sumarRiego} onChange={e => setSumarRiego(e.target.checked)}
                           className="mt-0.5 accent-moss-700" />
-                        <span className="flex items-center gap-1 flex-wrap">
-                          <Sprout className="w-3 h-3 text-moss-700" />
+                        <span>
+                          <Sprout className="inline w-3 h-3 mr-1 -mt-0.5 text-moss-700" />
                           {tr('Sumar el sector de riego ya calculado: *{nombre}*, {ls} L/s continuos.', {
                             nombre: riego.nombre, ls: riego.caudal_ls,
                           })}
                         </span>
                       </label>
+                    )}
+                    {sumarRiego && riego && enHoras && (
+                      <div className="bg-bone-50 border border-bone-200 rounded-lg px-2.5 py-2 space-y-1">
+                        <label className="flex items-start gap-2 text-[11px] text-ink-700/75 cursor-pointer">
+                          <input type="checkbox" checked={riegoDirecto} onChange={e => setRiegoDirecto(e.target.checked)}
+                            className="mt-0.5 accent-moss-700" />
+                          <span>
+                            {tr('El riego sale *directo del caño*, sin un tanque en el sector: {ls} L/s durante {horas} h por día.', {
+                              ls: enHoras.ls, horas: enHoras.horas,
+                            })}
+                          </span>
+                        </label>
+                        {!riegoDirecto && (
+                          <p className="text-[9px] text-clay-700/80 leading-relaxed">
+                            {t('Con {ls} L/s el caño tiene que correr las 24 horas y juntar el agua en un tanque en el sector. Si no va a haber tanque, marcalo: el agua del día pasa en {horas} h y hace falta un caño más grande.', {
+                              ls: riego.caudal_ls, horas: enHoras.horas,
+                            })}
+                          </p>
+                        )}
+                      </div>
                     )}
 
                     {/* ── Cuántas viviendas iguales cuelgan de esta red ──
@@ -734,9 +762,10 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
   const oracion = useOracion();
   const [porQue, setPorQue] = useState(false);
   if (demanda.n_total === 0 && riegoLs === 0) return null;
+  // Con los mismos decimales que el de diseño: van uno al lado del otro.
   const maximo = Math.round(((conjunto
     ? demanda.maximo_ls * conjunto.viviendas_total
-    : demanda.maximo_ls) + riegoLs) * 100) / 100;
+    : demanda.maximo_ls) + riegoLs) * 1000) / 1000;
 
   return (
     <div className="bg-moss-50 border border-moss-200 rounded-lg p-2.5 space-y-1.5">
@@ -795,7 +824,8 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
             <p>
               {tr('*Consumo continuo* (riego, llenado de tanque): {ls} L/s, se suma entero — mientras corre, corre.', {
                 ls: Math.round((demanda.continuo_ls + riegoLs) * 1000) / 1000,
-              })}
+              })}{' '}
+              {t('Si el riego va por turnos, cargá sólo los emisores del turno que corre y no los de todos los sectores: el caudal de un sistema sale de regar toda la superficie adentro del intervalo, con los sectores turnándose (FAO, «Handbook on Pressurized Irrigation Techniques», 2007, capítulo 6).')}
             </p>
           )}
           {demanda.advertencias.map((a, i) => (

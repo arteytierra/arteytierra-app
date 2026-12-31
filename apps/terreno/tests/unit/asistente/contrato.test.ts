@@ -106,6 +106,29 @@ describe('el contexto declara los huecos', () => {
     expect(c.texto).not.toContain('promedio mensual');
   });
 
+  /**
+   * El déficit no sale de restar la lluvia y la ETP, así que el contexto lo da
+   * calculado por su motor o dice qué hay que pedir para tenerlo.
+   */
+  it('da el balance hídrico cuando está la serie, y si no dice qué falta', () => {
+    const sin = contextoDelProyecto(conClima());
+    expect(sin.texto).toContain('Falta la serie diaria');
+    expect(sin.texto).not.toContain('# Balance hídrico del suelo');
+
+    const anios = Array.from({ length: 20 }, (_, i) => 2000 + i);
+    const filas = (x: number) => anios.map(() => new Array<number>(36).fill(x));
+    const con = contextoDelProyecto({
+      ...conClima(),
+      extremos: {
+        dekadal: { anios, precip: filas(10), etp: filas(20), tmean: filas(18) },
+      } as unknown as NonNullable<InformeData['extremos']>,
+    });
+    // 360 mm de lluvia contra 720 de demanda, repartidos parejo: faltan 360.
+    expect(con.texto).toContain('Déficit anual, año del medio: 360 mm');
+    expect(con.texto).toContain('valor por defecto');
+    expect(con.texto).not.toContain('Falta la serie diaria');
+  });
+
   it('la superficie sale tal cual del polígono, con su unidad', () => {
     const c = contextoDelProyecto(conClima());
     expect(c.texto).toContain('12,4 ha');

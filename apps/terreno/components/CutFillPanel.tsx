@@ -137,9 +137,9 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
-  // El nombre de la fuente es un dato —«swissALTI3D (~2 m)»— pero el
-  // reemplazo de cuando no se sabe cuál es, es una oración de pantalla.
-  const relieve = useTextoRelieve(t('el modelo de elevación'));
+  // El nombre de la fuente es un dato: «swissALTI3D (~2 m)». Vacío si no se sabe
+  // cuál es, y entonces va otra oración: «de» y «el» se juntan.
+  const relieve = useTextoRelieve('');
   const [selId,    setSelId]    = useState<string>(inicial?.poligonoId ?? '');
   const [cargando, setCargando] = useState(false);
   const [error,    setError]    = useState<string | null>(null);
@@ -982,7 +982,9 @@ export function CutFillPanel({ mojones, datosShader, poligonos, onDibujarEspejo,
 
           <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1">
             <Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />
-            {t('Volumen embalsado integrando la elevación de {relieve} bajo el nivel de agua (orientativo). El movimiento de tierra y la eficiencia del sitio están más abajo, según el tipo de obra.', { relieve })}
+            {relieve
+              ? t('Volumen embalsado integrando la elevación de {relieve} bajo el nivel de agua (orientativo). El movimiento de tierra y la eficiencia del sitio están más abajo, según el tipo de obra.', { relieve })
+              : t('Volumen embalsado integrando la elevación del modelo de relieve bajo el nivel de agua (orientativo). El movimiento de tierra y la eficiencia del sitio están más abajo, según el tipo de obra.')}
           </p>
 
           {/* ── El vaso real, al lado del dibujado (paso 2 del plan del vaso) ── */}
@@ -1847,7 +1849,9 @@ function AguaDelRodeo({
   const minMes = demandaMeses ? Math.min(...demandaMeses) : null;
   const caudal = cabezas > 0 ? caudalPico_l_h(cabezas, llegada) : 0;
   const factor = detalle ? factorContraPromedio(detalle.l_dia, cabezas, llegada) : null;
-  const otrasSinCurva = detalle ? detalle.sinCurva.filter(n => !detalle.sinFuente.includes(n)) : [];
+  const otrasSinCurva = detalle
+    ? detalle.sinCurva.filter(n => !detalle.sinFuente.includes(n) && !detalle.declaradas.some(d => d.nombre === n))
+    : [];
 
   if (cabezas === 0) return null;
 
@@ -1907,7 +1911,7 @@ function AguaDelRodeo({
         </p>
       </div>
 
-      {detalle && (detalle.sinFuente.length > 0 || otrasSinCurva.length > 0 || detalle.aMano.length > 0 || detalle.extrapolado) && (
+      {detalle && (detalle.sinFuente.length > 0 || detalle.declaradas.length > 0 || otrasSinCurva.length > 0 || detalle.aMano.length > 0 || detalle.extrapolado) && (
         <div className="border-t border-bone-100 pt-1.5 space-y-0.5">
           {detalle.sinFuente.length > 0 && (
             <p className="text-[9px] text-clay-700/80 leading-relaxed flex gap-1">
@@ -1915,6 +1919,16 @@ function AguaDelRodeo({
               <span>{tr('*{categorias}*: el consumo es el valor declarado, sin fuente publicada, y no se mueve con la temperatura.', { categorias: detalle.sinFuente.map(c => t(c)).join(', ') })}</span>
             </p>
           )}
+          {detalle.declaradas.map(d => (
+            <p key={d.nombre} className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
+              <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
+              <span>
+                {tr('*{categoria}*: se usan {litros} L por día, un valor declarado que no se mueve con la temperatura. Lo publicado va de {min} a {max} L ({clase}).', {
+                  categoria: t(d.nombre), clase: t(d.clase), litros: d.litros, min: d.min_l_dia, max: d.max_l_dia,
+                })}{' '}{d.fuente}
+              </span>
+            </p>
+          ))}
           {otrasSinCurva.length > 0 && (
             <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
               <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />

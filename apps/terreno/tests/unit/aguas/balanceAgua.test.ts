@@ -160,6 +160,25 @@ describe('reunirDemandas · el pico, que es con lo que se dimensiona la racha', 
     expect(a.pico_l_dia).toBeCloseTo(50_000, 0);
   });
 
+  it('con acequia de tierra la reserva pone lo que sale de la fuente', () => {
+    // 75 % de conducción: de 730 m³ que entran al sector salen 973 de la fuente.
+    const conduccion = {
+      como: { clave: 'Por acequia de tierra, {suelo}, {largo}', rotulos: { suelo: 'suelo franco', largo: 'de 200 a 2.000 m' } },
+      eficiencia: 0.75, eficiencia_total: 0.675, caudal_toma_ls: 0.133, volumen_toma_m3: 973,
+    };
+    const sin = reunirDemandas({ riego: riego() });
+    const con = reunirDemandas({ riego: riego({ conduccion }) });
+    expect(con.aportes[0]!.l_dia).toBeCloseTo((973 * 1000) / 365, 3);
+    expect(con.pico_l_dia).toBeCloseTo(sin.pico_l_dia / 0.75, 3);
+    expect(textoDeParrafo(con.advertencias)).toContain('el 25 % se pierde en el canal');
+    expect(textoDeParrafo(sin.advertencias)).not.toContain('se pierde en el canal');
+  });
+
+  it('por cañería el balance es el de siempre', () => {
+    const conduccion = { como: { clave: 'Por cañería' }, eficiencia: 1, eficiencia_total: 0.9, caudal_toma_ls: 0.1, volumen_toma_m3: 730 };
+    expect(reunirDemandas({ riego: riego({ conduccion }) })).toEqual(reunirDemandas({ riego: riego() }));
+  });
+
   it('el pico nunca queda por debajo del promedio', () => {
     const d = reunirDemandas({
       captacion: captacion([categoria('c1', 'Casa', 'domestico', 320)]),

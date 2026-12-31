@@ -7,13 +7,14 @@ import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso } from '@/lib/textos';
 import type { Extremos } from '@/lib/climaExtremos';
 import {
-  balanceCiclico, balanceDeLosAnios, compararReglas, costoDeNoIterar,
+  balanceCiclico, balanceDeLosAnios, compararReglas, costoDeNoIterar, seriesDelBalance,
   periodoDeCrecimiento, lluviasDependientes, contrastarEtp, contrastarPrecip, partesDeDekada,
+  rotuloDelPeriodo,
   DIF_PRECIP_SIGNIFICATIVA_PCT,
   AWC_POR_DEFECTO_MM, AWC_REFERENCIA_GAEZ_MM, FRAC_AGOTAMIENTO_FAO56,
   FUENTE_TM, FUENTE_USGS_WB, FUENTE_SWB, FUENTE_DOURADO, FUENTE_FAO56,
   FUENTE_FAO52, FUENTE_GAEZ4, FUENTE_FAO25, EXCEDENTE_NO_ES_RECARGA, MESES_CORTOS,
-  type AnioMensual, type Aviso, type ReglaAgotamiento, type SerieDekadal,
+  type Aviso, type ReglaAgotamiento,
 } from '@/lib/balanceHidrico';
 
 /**
@@ -75,11 +76,6 @@ interface Props {
 const n0 = (x: number) => formatearNumero(Math.round(x));
 const n1 = (x: number) => formatearDecimales(Math.round(x * 10) / 10, 1);
 
-/** Suma las tres décadas de cada mes para pasar de 36 a 12. */
-function mensualizar(dek: readonly number[]): number[] {
-  return Array.from({ length: 12 }, (_, m) => (dek[m * 3] ?? 0) + (dek[m * 3 + 1] ?? 0) + (dek[m * 3 + 2] ?? 0));
-}
-
 export function BalanceHidricoBloque({
   extremos, etpHargreaves_mm, viento_ms, rh_pct, aguaUtil_mm,
   precipClimatologia_mm, precipCalibrada,
@@ -125,31 +121,11 @@ export function BalanceHidricoBloque({
 
   const dek = extremos?.dekadal ?? null;
 
-  // Años mensuales, que salen de sumar las décadas de tres en tres.
-  const anios = useMemo<AnioMensual[]>(() => {
-    if (!dek) return [];
-    return dek.anios.map((anio, i) => ({
-      anio,
-      precip: mensualizar(dek.precip[i] ?? []),
-      etp:    mensualizar(dek.etp[i] ?? []),
-    }));
-  }, [dek]);
-
-  // Climatología dekadal: la media de cada década entre todos los años.
-  const climDekadal = useMemo<SerieDekadal | null>(() => {
-    if (!dek || dek.anios.length === 0) return null;
-    const med = (xs: number[][], i: number) => xs.reduce((s, f) => s + (f[i] ?? 0), 0) / xs.length;
-    return {
-      precip: Array.from({ length: 36 }, (_, i) => med(dek.precip, i)),
-      etp:    Array.from({ length: 36 }, (_, i) => med(dek.etp, i)),
-      tmean:  Array.from({ length: 36 }, (_, i) => med(dek.tmean, i)),
-    };
-  }, [dek]);
-
-  const climMensual = useMemo(() => {
-    if (!climDekadal) return null;
-    return { precip: mensualizar(climDekadal.precip), etp: mensualizar(climDekadal.etp) };
-  }, [climDekadal]);
+  // Los años en meses, y la media por década y por mes.
+  const { anios, climDekadal, climMensual } = useMemo(
+    () => seriesDelBalance(dek) ?? { anios: [], climDekadal: null, climMensual: null },
+    [dek],
+  );
 
   const balance   = useMemo(() => (climMensual ? balanceCiclico(climMensual.precip, climMensual.etp, awc, { regla }) : null), [climMensual, awc, regla]);
   const porAnios  = useMemo(() => (anios.length >= 3 ? balanceDeLosAnios(anios, awc, { regla }) : null), [anios, awc, regla]);
@@ -199,7 +175,7 @@ export function BalanceHidricoBloque({
           <p className="text-xs font-semibold text-ink-700">{t('Balance hídrico y variabilidad entre años')}</p>
         </div>
         <p className="text-[11px] text-ink-700/70 leading-snug">
-          {t('Esta serie se descargó antes de que el balance existiera y no trae los datos por década. Volvé a calcular los extremos para que aparezca.')}
+          {t('Esta serie se descargó antes de que el balance existiera y no trae los datos cada diez días. Volvé a calcular los extremos para que aparezca.')}
         </p>
       </div>
     );
@@ -257,7 +233,7 @@ export function BalanceHidricoBloque({
                 <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t(rotulo)}</p>
                 <p className={claseNumero}>{n0(q.p50)} mm</p>
                 <p className="text-[9px] text-ink-700/55 font-mono">
-                  {t('{p10}–{p90} entre el año de cada diez', { p10: n0(q.p10), p90: n0(q.p90) })}
+                  {t('de {p10} a {p90} en ocho de cada diez años', { p10: n0(q.p10), p90: n0(q.p90) })}
                 </p>
                 <p className="text-[9px] text-ink-700/70 mt-1 leading-tight">
                   {tr('El año promedio dice *{promedio}*', { promedio: n0(promedio) }, mono)}
@@ -334,9 +310,11 @@ export function BalanceHidricoBloque({
           </div>
           <div className="flex items-baseline gap-2">
             <p className="font-mono text-sm font-bold text-moss-800">{t('{dias} días', { dias: periodo.dias })}</p>
-            <p className="text-[10px] text-ink-700/70">{t(periodo.regimen)}</p>
+            <p className="text-[10px] text-ink-700/70">{t(rotuloDelPeriodo(periodo))}</p>
           </div>
-          {periodo.tramos.length > 0 ? (
+          {periodo.dias >= 365 ? (
+            <p className="text-[10px] text-ink-700/70 mt-1">{t('Sin riego, un cultivo puede crecer todo el año.')}</p>
+          ) : periodo.tramos.length > 0 ? (
             <ul className="mt-1 space-y-0.5 text-[10px] text-ink-700/80">
               {/* El tramo se llama `tramo` y no `t`: el traductor se llama así,
                   y es el mismo tropiezo que ya hubo dos veces en esta fase. */}
@@ -346,24 +324,25 @@ export function BalanceHidricoBloque({
                   <span className="text-ink-700/50">({t('{dias} días', { dias: tramo.dias })})</span>
                 </li>
               ))}
+              <li className="text-[9px] text-ink-700/50">
+                {t('Las fechas son el primer día de cada período de diez días, y el último entra entero.')}
+              </li>
             </ul>
           ) : (
             <p className="text-[10px] text-ink-700/70 mt-1">
-              {t('Sin período de crecimiento de secano: la lluvia nunca llega a la mitad de la demanda.')}
+              {periodo.dekadas_frias > 0
+                ? t('Sin período de crecimiento: cuando el agua alcanza hace demasiado frío, y cuando no hace frío el agua no alcanza.')
+                : t('Sin período de crecimiento de secano: la lluvia nunca llega a la mitad de la demanda.')}
             </p>
           )}
           {periodo.dif_criterios_dekadas !== null && periodo.dif_criterios_dekadas !== 0 && (
             <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
-              {/* Cuatro oraciones enteras y no una armada con pedazos: el plural
-                  y la dirección caen en lugares distintos según el idioma, y un
-                  fragmento no se puede traducir solo. */}
-              {Math.abs(periodo.dif_criterios_dekadas) === 1
-                ? (periodo.dif_criterios_dekadas > 0
-                  ? t('El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea 1 década más tarde que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.', { fecha: fecha(periodo.inicio_fao52!) })
-                  : t('El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea 1 década más temprano que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.', { fecha: fecha(periodo.inicio_fao52!) }))
-                : (periodo.dif_criterios_dekadas > 0
-                  ? t('El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea {cuantas} décadas más tarde que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.', { fecha: fecha(periodo.inicio_fao52!), cuantas: Math.abs(periodo.dif_criterios_dekadas) })
-                  : t('El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, o sea {cuantas} décadas más temprano que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.', { fecha: fecha(periodo.inicio_fao52!), cuantas: Math.abs(periodo.dif_criterios_dekadas) }))}
+              {/* Dos oraciones enteras y no una armada con pedazos: la dirección
+                  cae en lugares distintos según el idioma, y un fragmento no se
+                  puede traducir solo. */}
+              {periodo.dif_criterios_dekadas > 0
+                ? t('El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, unos {dias} días más tarde que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.', { fecha: fecha(periodo.inicio_fao52!), dias: 10 * periodo.dif_criterios_dekadas })
+                : t('El criterio de 1983 (lluvia ≥ media ETP) arrancaría el {fecha}, unos {dias} días más temprano que el vigente. Son dos criterios publicados de FAO sobre esta misma serie.', { fecha: fecha(periodo.inicio_fao52!), dias: -10 * periodo.dif_criterios_dekadas })}
             </p>
           )}
           {periodoRef && periodoRef.dias !== periodo.dias && (

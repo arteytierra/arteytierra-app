@@ -43,6 +43,8 @@ import {
   CATEGORIAS_BITACORA, type EntradaBitacora,
 } from '../bitacora';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { balanceDelPredio, fechaDeDekada, rotuloDelPeriodo } from '../balanceHidrico';
+import { textoDeAviso } from '../aviso';
 
 /** Un número con su unidad, escrito como lo lee una persona. */
 function n(valor: number | null | undefined, unidad: string, decimales = 0): string {
@@ -114,6 +116,8 @@ export function contextoDelProyecto(
   const presentes: string[] = [];
   const ausentes: string[] = [];
 
+  const balance = balanceDelPredio(informe.extremos?.dekadal, informe.suelo?.agua_util?.total_mm_100);
+
   function marcar(clave: string, hay: boolean): boolean {
     (hay ? presentes : ausentes).push(clave);
     return hay;
@@ -153,12 +157,32 @@ export function contextoDelProyecto(
       'Lluvia y ETP mes a mes (mm):',
       c.meses.map(m => `  ${m.mes}: lluvia ${formatearNumero(m.precip_mm)}, ETP ${formatearNumero(m.etp_mm)}`).join('\n'),
       'Módulo: clima (lib/clima.ts). La ETP sale de Hargreaves.',
-      'El BALANCE HÍDRICO no está acá: el déficit, el excedente y la reserva '
-      + 'los calcula el panel de balance con el agua útil del suelo de ESTE '
-      + 'predio, y no se pueden sacar restando estas dos columnas. Si te '
-      + 'preguntan por el déficit, es ese panel.',
+      'El BALANCE HÍDRICO no se saca restando estas dos columnas: necesita el '
+      + 'agua útil del suelo y correr año por año. '
+      + (balance
+        ? 'Va en su propio bloque.'
+        : 'Falta la serie diaria, que se pide en Clima con el botón de los '
+          + 'extremos: sin ella no hay déficit ni excedente que dar.'),
     ];
     bloques.push(lineas.filter(Boolean).join('\n'));
+  }
+
+  if (balance) {
+    const { porAnios, periodo } = balance;
+    bloques.push([
+      '# Balance hídrico del suelo',
+      `Serie: ${balance.desde}–${balance.hasta}. Agua útil del suelo: ${n(balance.awc_mm, 'mm')} `
+      + (balance.awcDelSuelo ? '(del análisis de suelo)' : '(valor por defecto: el suelo no se calculó)'),
+      `Déficit anual, año del medio: ${n(porAnios.deficit.p50, 'mm')} `
+      + `(de ${n(porAnios.deficit.p10, 'mm')} a ${n(porAnios.deficit.p90, 'mm')} en ocho de cada diez años)`,
+      `Excedente anual, año del medio: ${n(porAnios.excedente.p50, 'mm')} `
+      + `(de ${n(porAnios.excedente.p10, 'mm')} a ${n(porAnios.excedente.p90, 'mm')})`,
+      `Período de crecimiento sin riego: ${periodo.dias} días — ${rotuloDelPeriodo(periodo)}`,
+      ...periodo.tramos.map(x => `  desde el ${fechaDeDekada(x.desde_dekada)} hasta los diez días que arrancan el ${fechaDeDekada(x.hasta_dekada)}, inclusive`),
+      'Módulo: balance hídrico (lib/balanceHidrico.ts), Thornthwaite-Mather año '
+      + 'por año. El excedente es agua que el suelo no retiene: no es recarga de '
+      + 'napa ni caudal de un arroyo.',
+    ].join('\n'));
   }
 
   if (marcar('topo', !!informe.topo)) {
@@ -244,6 +268,9 @@ export function contextoDelProyecto(
       `Mes pico: ${r.mes_pico}, con ${n(r.neto_pico_mm_dia, 'mm/día', 1)} netos.`,
       `Caudal continuo necesario: ${n(r.caudal_continuo_ls, 'L/s', 2)}`,
       `Volumen anual: ${n(r.volumen_anual_m3, 'm³')}`,
+      r.conduccion
+        ? `Cómo llega el agua: ${textoDeAviso(r.conduccion.como)}. De lo que sale de la fuente llega al sector el ${n(r.conduccion.eficiencia * 100, '%')}, así que hay que sacar ${n(r.conduccion.volumen_toma_m3, 'm³')} por año.`
+        : 'El caudal y el volumen son los de la cabecera del sector: no se cargó cómo llega el agua, así que no descuentan lo que se pierde desde la fuente.',
       `Riego cada ${formatearNumero(r.intervalo_dias)} días con una lámina de ${n(r.lamina_neta_mm, 'mm', 1)}.`,
       'Módulo: riego (lib/riego.ts), sobre la evapotranspiración del cultivo (FAO-56).',
     ].join('\n'));

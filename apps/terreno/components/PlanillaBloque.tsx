@@ -30,13 +30,14 @@
  * terreno. Una planilla que trae esas dos columnas llenas con lo que dice un
  * modelo de elevación satelital es una planilla que invita a no medir.
  */
+import { formatearFechaLarga } from '@arteytierra/i18n/fechas';
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useMemo } from 'react';
 import { ClipboardList, Ruler, TriangleAlert, Download } from 'lucide-react';
 
 import { type Planilla } from '@/lib/planilla';
 import { exportarPlanillaCSV } from '@/lib/exportar';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 import { traducirAviso, traducirParrafo } from '@/lib/textos';
 
 /**
@@ -68,6 +69,7 @@ export function PlanillaBloque({
   planilla, max = MAX_DEFAULT, descargable = true, nombreArchivo, children,
 }: Props) {
   const t = useTextos();
+  const locale = useLocale();
   const p = planilla.precision;
   // El nombre de la práctica se usa dos veces —el título y el nombre del
   // archivo— y las dos tienen que decir lo mismo.
@@ -91,7 +93,8 @@ export function PlanillaBloque({
             <span className="truncate">{practica}</span>
           </p>
           <p className="text-[9px] text-ink-700/55 mt-0.5">
-            {t(planilla.propositoTexto)} · {planilla.fecha} ·{' '}
+            {/* Al mediodía: una fecha sin hora se lee en UTC y acá sería el día antes. */}
+            {t(planilla.propositoTexto)} · {formatearFechaLarga(`${planilla.fecha}T12:00:00`, locale)} ·{' '}
             {t('{largo} m de eje · estacas cada {paso} m · {cuantas} estaciones', {
               largo: fmt(planilla.largo_m), paso: fmt(planilla.intervalo_m, 2),
               cuantas: planilla.renglones.length,

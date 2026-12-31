@@ -121,7 +121,7 @@ import {
   actividadDeLasCapas,
   AVISO_ACTIVIDAD_RADICULAR,
 } from './actividadRadicular';
-import type { Aviso } from './aviso';
+import { avisoGuardado, textoDeAviso, type Aviso } from './aviso';
 import { avisoDelAguaInicial } from './aguaDelPerfil';
 import { avisoDelEscurrimiento } from './escurrimientoForraje';
 
@@ -1121,6 +1121,27 @@ export const AVISO_DEL_INVIERNO: AvisoDeCorte = {
   aviso: 'Con cuánta agua arranca cada temporada sale de correr el balance fuera de temporada, que es la única forma de no inventar ese dato y es también lo que el trabajo original nunca hizo: ellos lo medían con sonda de neutrones el 15 de abril. Medido, según cómo se trate la demanda atmosférica de fuera de temporada el p10 de la distribución se mueve hasta 3,3 veces. La mediana y el orden de los años aguantan; el valor de la cola seca no es una cifra. Contra los doce índices que el trabajo publica la cadena lee ALTO, con un sesgo medido de +0,13.',
   sesgo: 'alto',
 };
+
+/**
+ * Los avisos de la serie que el corte no dijo ya.
+ *
+ * Las dos corridas comparten la `Eo`, el agua inicial, el escurrimiento y la
+ * actividad radicular, y el aviso de cada una de esas cosas es el mismo texto: en
+ * pantalla va una sola vez, con los del corte. Lo que queda es lo propio de
+ * repetir la temporada en todos los años.
+ *
+ * Hasta el 30/12/2026 la pantalla no leía esta lista y escribía a mano el aviso
+ * del invierno simulado, así que salía siempre: también cuando cada temporada
+ * había arrancado con el agua **medida**, que es el caso en que es falso.
+ */
+export function avisosPropiosDeLaSerie(
+  serie: readonly AvisoDeCorte[],
+  corte: readonly AvisoDeCorte[],
+): AvisoDeCorte[] {
+  const texto = (a: AvisoDeCorte) => textoDeAviso(avisoGuardado(a.aviso));
+  const dichos = new Set(corte.map(texto));
+  return serie.filter(a => !dichos.has(texto(a)));
+}
 
 const UN_DIA_MS = 86_400_000;
 

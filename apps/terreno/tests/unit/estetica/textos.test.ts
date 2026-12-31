@@ -637,6 +637,7 @@ const BLOQUES_INDIRECTOS: Array<{
   // red aparte. Ver el docblock de `lib/balanceHidrico.ts`.
   { rel: 'lib/balanceHidrico.ts',        nombre: 'AVISOS' },
   { rel: 'lib/balanceHidrico.ts',        nombre: 'REGIMENES_HUMEDAD' },
+  { rel: 'lib/balanceHidrico.ts',        nombre: 'LO_FRENA_EL_FRIO' },
   { rel: 'lib/balanceHidrico.ts',        nombre: 'NIVELES_LLUVIA' },
   // 2d-3 · el sol. `AVISOS` de `alero.ts` son plantillas, como las del
   // balance; el resto son tablas de rótulos.
@@ -997,7 +998,7 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/grillaElevacion.ts',        nombre: 'CREDITO_RELIEVE' },
   { rel: 'lib/topografia.ts',             nombre: 'PLANTILLA_RESOLUCION' },
   { rel: 'lib/captacion.ts',              nombre: 'TIPOS_SUPERFICIE' },
-  { rel: 'lib/captacion.ts',              nombre: 'CONSUMO_REFS', salvo: ['supuesto'] },
+  { rel: 'lib/captacion.ts',              nombre: 'CONSUMO_REFS' },
   { rel: 'lib/captacion.ts',              nombre: 'PLANTILLAS_CAPTACION' },
   { rel: 'lib/sectores.ts',               nombre: 'TIPOS_SECTOR' },
   { rel: 'lib/sectores.ts',               nombre: 'PLANTILLAS_SECTOR' },
@@ -1007,6 +1008,10 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/riego.ts',                  nombre: 'PLANTILLAS_RIEGO' },
   { rel: 'lib/riego.ts',                  nombre: 'CULTIVOS' },
   { rel: 'lib/riego.ts',                  nombre: 'SISTEMAS' },
+  { rel: 'lib/riego.ts',                  nombre: 'FORMAS_DE_LLEGAR' },
+  { rel: 'lib/riego.ts',                  nombre: 'SUELOS_DE_ACEQUIA' },
+  { rel: 'lib/riego.ts',                  nombre: 'LARGOS_DE_ACEQUIA' },
+  { rel: 'lib/aguaGanado.ts',             nombre: 'PUBLICADO' },
   { rel: 'lib/economia.ts',               nombre: 'RENGLONES_DEL_PROYECTO' },
   { rel: 'lib/economia.ts',               nombre: 'PRECIOS_DE_REFERENCIA' },
   { rel: 'lib/economia.ts',               nombre: 'CATEGORIA_SIN_CLASIFICAR', todo: true },
@@ -1031,6 +1036,7 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/forrajeAnios.ts',           nombre: 'AVISO_DE_LA_CADENA' },
   { rel: 'lib/forrajeAnios.ts',           nombre: 'AVISO_DEL_ANIO_SECO' },
   { rel: 'lib/forrajeAnios.ts',           nombre: 'AVISO_DEL_INVIERNO' },
+  { rel: 'lib/forrajeAnios.ts',           nombre: 'AVISO_DE_LA_VENTANA' },
   { rel: 'lib/forrajeAnios.ts',           nombre: 'indicesPorAnio' },
   { rel: 'lib/aguaDelPerfil.ts',          nombre: 'AVISO_AGUA_INICIAL' },
   // De esta tabla se muestra una sola; las otras cuatro documentan el motor.
@@ -1118,6 +1124,8 @@ const NO_SON_EL_PLAN = new Set([
 const IGUALES_A_PROPOSITO = new Set([
   // 28/12/2026 · un aparato de riego cuyas palabras son las mismas.
   'Aspersor de impacto 1500 L/h',
+  // 30/12/2026 · una forma de llevar el agua que se dice igual.
+  'Por canal revestido',
   // 28/12/2026 · dos nombres de pastura que se escriben igual.
   'tropical',
   'leguminosa',
@@ -1361,6 +1369,10 @@ const IGUALES_A_PROPOSITO = new Set([
   // traducido adentro de `{objeto}`. Está en el catálogo igual: el día que
   // haya inglés, el marco cambia entero.
   'DEM de {res} m para {objeto} de {area} ha',
+  // 30/12/2026 · dos encabezados de las tablas del balance hídrico en el
+  // informe, que se escriben igual en los dos idiomas.
+  'Reserva',
+  'Chance',
 ]);
 
 /**

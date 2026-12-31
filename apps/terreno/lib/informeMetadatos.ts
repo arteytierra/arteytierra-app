@@ -376,6 +376,13 @@ export const FORMAS = {
       caudal_continuo_ls: 'numero', volumen_anual_m3: 'numero',
       intervalo_dias: 'numero', lamina_neta_mm: 'numero',
     },
+    siEsta: {
+      caudal_operativo_ls: 'numero', horas_dia: 'numero',
+      conduccion: { forma: { exige: {
+        como: 'objeto', eficiencia: 'numero', eficiencia_total: 'numero',
+        caudal_toma_ls: 'numero', volumen_toma_m3: 'numero',
+      } } },
+    },
   },
 
   cobertura: {

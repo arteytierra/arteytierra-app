@@ -10,8 +10,9 @@ import { useMemo, useState, useEffect } from 'react';
 import { Droplets, TriangleAlert, Gauge, CalendarClock } from 'lucide-react';
 import {
   calcularRiego, seriesClima, aguaUtilPorMetro, CULTIVOS, SISTEMAS,
-  AGUA_UTIL_ASUMIDA_MM_M,
-  type ResultadoRiego, type RiegoResumen, type RiegoInputs,
+  AGUA_UTIL_ASUMIDA_MM_M, sueloDeAcequia,
+  FORMAS_DE_LLEGAR, SUELOS_DE_ACEQUIA, LARGOS_DE_ACEQUIA, FUENTES_EFICIENCIA, FUENTE_CONDUCCION,
+  type ResultadoRiego, type RiegoResumen, type RiegoInputs, type Conduccion,
 } from '@/lib/riego';
 import type { DatosClima } from '@/lib/clima';
 import type { DatosSuelo } from '@/lib/suelos';
@@ -62,13 +63,20 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
   const [cultivoId, setCultivoId] = useState(inicial?.cultivoId ?? CULTIVOS[0]!.id);
   const [sistemaId, setSistemaId] = useState(inicial?.sistemaId ?? SISTEMAS[0]!.id);
   const [horas,     setHoras]     = useState(inicial?.horas ?? 8);
+  const [conduccion, setConduccion] = useState<Conduccion>(inicial?.conduccion ?? { como: 'sin_dato' });
   const [zonaSel,   setZonaSel]   = useState('manual');   // 'manual' o id de parcela dibujada
 
-  useEffect(() => { onInputs?.({ area, cultivoId, sistemaId, horas }); }, [area, cultivoId, sistemaId, horas, onInputs]);
+  useEffect(() => { onInputs?.({ area, cultivoId, sistemaId, horas, conduccion }); }, [area, cultivoId, sistemaId, horas, conduccion, onInputs]);
 
   const cultivo = CULTIVOS.find(c => c.id === cultivoId)!;
   const sistema = SISTEMAS.find(s => s.id === sistemaId)!;
   const aguaUtil = datosSuelo ? aguaUtilPorMetro(datosSuelo) : AGUA_UTIL_ASUMIDA_MM_M;
+
+  // El suelo de la acequia lo da la pestaña Suelo mientras nadie elija otro. No
+  // se guarda como elegido: si después se carga un suelo mejor, cambia solo.
+  const sueloDelPredio = useMemo(() => sueloDeAcequia(datosSuelo), [datosSuelo]);
+  const sueloAcequia = conduccion.suelo ?? sueloDelPredio ?? undefined;
+  const llega = useMemo<Conduccion>(() => ({ ...conduccion, suelo: sueloAcequia }), [conduccion, sueloAcequia]);
 
   const res: ResultadoRiego | null = useMemo(() => {
     if (!datosClima) return null;
@@ -76,15 +84,17 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
     return calcularRiego({
       area_ha: area, cultivo, sistema,
       eto_mes_mm: eto, precip_mes_mm: precip,
-      agua_util_mm_m: aguaUtil, horas_dia: horas,
+      agua_util_mm_m: aguaUtil, horas_dia: horas, conduccion: llega,
     });
-  }, [datosClima, area, cultivo, sistema, aguaUtil, horas]);
+  }, [datosClima, area, cultivo, sistema, aguaUtil, horas, llega]);
 
   const resumen: RiegoResumen | null = useMemo(() => res ? {
     cultivo: cultivo.nombre, sistema: sistema.nombre, area_ha: area,
     mes_pico: res.mes_pico, neto_pico_mm_dia: res.neto_pico_mm_dia,
     caudal_continuo_ls: res.caudal_continuo_ls, volumen_anual_m3: res.volumen_anual_m3,
     intervalo_dias: res.intervalo_dias, lamina_neta_mm: res.lamina_neta_mm,
+    caudal_operativo_ls: res.caudal_operativo_ls, horas_dia: res.horas_dia,
+    conduccion: res.conduccion ?? undefined,
   } : null, [res, cultivo.nombre, sistema.nombre, area]);
 
   useEffect(() => { onResumen?.(resumen); }, [resumen, onResumen]);
@@ -137,6 +147,29 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
         <Campo label={t('Sistema de riego')}>
           <Sel v={sistemaId} set={setSistemaId} opts={SISTEMAS.map(s => ({ v: s.id, l: `${t(s.nombre)} · ${Math.round(s.eficiencia * 100)} %` }))} />
         </Campo>
+        <Campo label={t('Cómo llega el agua al sector')}>
+          <Sel v={conduccion.como} set={v => setConduccion(c => ({ ...c, como: v as Conduccion['como'] }))}
+            opts={FORMAS_DE_LLEGAR.map(f => ({ v: f.id, l: t(f.nombre) }))} />
+        </Campo>
+        {conduccion.como === 'tierra' && (
+          <>
+            <div className="grid grid-cols-2 gap-2.5">
+              <Campo label={t('Suelo de la acequia')}>
+                <Sel v={sueloAcequia ?? ''} set={v => setConduccion(c => ({ ...c, suelo: (v || undefined) as Conduccion['suelo'] }))}
+                  opts={[{ v: '', l: t('Elegí uno') }, ...SUELOS_DE_ACEQUIA.map(s => ({ v: s.id, l: t(s.nombre) }))]} />
+              </Campo>
+              <Campo label={t('Largo de la acequia')}>
+                <Sel v={conduccion.tramo ?? ''} set={v => setConduccion(c => ({ ...c, tramo: (v || undefined) as Conduccion['tramo'] }))}
+                  opts={[{ v: '', l: t('Elegí uno') }, ...LARGOS_DE_ACEQUIA.map(l => ({ v: l.id, l: t(l.nombre) }))]} />
+              </Campo>
+            </div>
+            {conduccion.suelo === undefined && sueloDelPredio && (
+              <p className="text-[9px] text-ink-700/50 leading-relaxed">
+                {t('El suelo sale de la textura que trae la pestaña Suelo. Si la acequia corre por otro terreno, elegilo vos.')}
+              </p>
+            )}
+          </>
+        )}
       </div>
       <p className="text-[10px] text-ink-700/55 flex gap-1.5">
         <Droplets className="w-3.5 h-3.5 shrink-0 text-moss-600" />
@@ -154,6 +187,26 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
             <Stat label={t('Caudal en {horas} h', { horas })} value={`${formatearNumero(res.caudal_operativo_ls)} L/s`} sub={t('si regás por turnos')} icon="gauge" />
             <Stat label={t('Volumen anual')} value={`${formatearNumero(res.volumen_anual_m3)} m³`} sub={t('{neto} mm/año netos', { neto: res.neto_anual_mm })} icon="drop" />
           </div>
+
+          {/* Lo que hay que sacar de la fuente */}
+          {res.conduccion && res.conduccion.eficiencia < 1 && (
+            <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
+              <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5"><Droplets className="w-3.5 h-3.5 text-moss-600" />{t('Lo que hay que sacar de la fuente')}</p>
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <MiniStat label={t('Caudal continuo')} value={`${formatearNumero(res.conduccion.caudal_toma_ls)} L/s`} />
+                <MiniStat label={t('Volumen anual')} value={`${formatearNumero(res.conduccion.volumen_toma_m3)} m³`} />
+                <MiniStat label={t('Llega al sector')} value={`${Math.round(res.conduccion.eficiencia * 100)} %`} />
+              </div>
+              <p className="text-[9px] text-ink-700/55 leading-relaxed">
+                {t('De cada 100 litros que salen de la fuente, {llegan} llegan al sector y {usa} los aprovecha el cultivo: {conduccion} % de conducción por {aplicacion} % de aplicación del sistema.', {
+                  llegan: Math.round(res.conduccion.eficiencia * 100),
+                  usa: Math.round(res.conduccion.eficiencia_total * 100),
+                  conduccion: Math.round(res.conduccion.eficiencia * 100),
+                  aplicacion: Math.round(sistema.eficiencia * 100),
+                })}
+              </p>
+            </div>
+          )}
 
           {/* Turno de riego */}
           <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
@@ -206,6 +259,29 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
           <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
             {t('FAO-56 · ETc = ETo·Kc, precipitación efectiva USDA-SCS, lámina por agua útil (Saxton-Rawls). El caudal continuo puede cargarse como consumo en la Red de agua para dimensionar la cañería.')}
           </p>
+
+          <details className="text-[9px]">
+            <summary className="cursor-pointer select-none text-ink-700/45 hover:text-ink-700/70">{t('de dónde salen las eficiencias')}</summary>
+            <div className="pt-1 space-y-1 text-ink-700/55 leading-relaxed">
+              <p>
+                {sistema.rango[1] < 1
+                  ? t('{sistema}: {usa} %. Lo publicado para {fila} va de {piso} a {techo} %, con equipos bien diseñados y bien manejados.', {
+                      sistema: t(sistema.nombre), fila: t(sistema.fila), usa: Math.round(sistema.eficiencia * 100),
+                      piso: Math.round(sistema.rango[0] * 100), techo: Math.round(sistema.rango[1] * 100),
+                    })
+                  : t('{sistema}: {usa} %. Lo publicado para {fila} es más de {piso} %, con equipos bien diseñados y bien manejados.', {
+                      sistema: t(sistema.nombre), fila: t(sistema.fila), usa: Math.round(sistema.eficiencia * 100),
+                      piso: Math.round(sistema.rango[0] * 100),
+                    })}
+                {sistema.prestada && <> {t('La tabla no trae una fila para este sistema: se usa la más parecida.')}</>}
+                {' '}<Cita de={FUENTES_EFICIENCIA[sistema.fuente]} />
+              </p>
+              <p>
+                {t('Lo que se pierde en el canal sale de una tabla de la FAO, según el suelo y el largo. La cañería cerrada se cuenta sin pérdida.')}
+                {' '}<Cita de={FUENTE_CONDUCCION} />
+              </p>
+            </div>
+          </details>
         </>
       )}
     </div>
@@ -213,6 +289,11 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
 }
 
 // ─── Internos ─────────────────────────────────────────────────────────────────
+
+/** Una cita con su enlace. No se traduce: traducida deja de poder buscarse. */
+function Cita({ de }: { de: { cita: string; url: string } }) {
+  return <a href={de.url} target="_blank" rel="noreferrer" className="underline text-ink-700/45 hover:text-ink-700/70">{de.cita}</a>;
+}
 
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (

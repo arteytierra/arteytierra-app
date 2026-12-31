@@ -33,8 +33,8 @@ import {
   type IndiceDeUnAnio,
   anioDelPercentil,
   forrajePorAnio,
+  avisosPropiosDeLaSerie,
   AVISO_DEL_ANIO_SECO,
-  AVISO_DEL_INVIERNO,
   EL_PROMEDIO_SOBREESTOCA,
 } from '@/lib/forrajeAnios';
 import type { CoeficientesEo } from '@/lib/eoJensenHaise';
@@ -43,7 +43,7 @@ import {
   evaluarCorte, aguaUtilEnTresCapas, ventanaDeBalance, ypDelCorte, kgHaDeAro,
   EL_PICO_NO_ES_LA_PRODUCCION_ANUAL,
   type CorteDeclarado, type CuandoSeCorto, type QueSeCorto, type BaseDePeso,
-  type QueHabia, type DiaDeSerie, type YpDelCorte, type DichoDeForraje,
+  type QueHabia, type DiaDeSerie, type YpDelCorte, type DichoDeForraje, type AvisoDeCorte,
 } from '@/lib/forrajeCorte';
 import { aguaInicialPorCapaMm } from '@/lib/aguaDelPerfil';
 import { cnDePastizal } from '@/lib/escurrimientoForraje';
@@ -109,6 +109,8 @@ interface RespuestaDeAnios {
   anios_sin_serie: number[];
   /** Una respuesta que quedó en caché puede traer la oración ya armada: sale tal cual. */
   advertencias: DichoDeForraje[];
+  /** Qué sesgo tiene la serie según con qué corrió: lo decide el motor. */
+  avisos?: AvisoDeCorte[];
   serie: { desde: string; hasta: string };
   /**
    * Los coeficientes de la `Eo` con los que corrió la cadena, o `null` si la ruta
@@ -774,9 +776,11 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                       <p className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
                         <span className="shrink-0">·</span><span>{oracion(avisoGuardado(AVISO_DEL_ANIO_SECO.aviso))}</span>
                       </p>
-                      <p className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
-                        <span className="shrink-0">·</span><span>{oracion(avisoGuardado(AVISO_DEL_INVIERNO.aviso))}</span>
-                      </p>
+                      {avisosPropiosDeLaSerie(anios.avisos ?? [], res.avisos).map((a, i) => (
+                        <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
+                          <span className="shrink-0">·</span><span>{oracion(avisoGuardado(a.aviso))}</span>
+                        </p>
+                      ))}
 
                       {anios.advertencias.length > 0 && (
                         <details className="text-[9px]">

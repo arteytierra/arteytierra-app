@@ -222,7 +222,7 @@ export type TipoConsumo =
   | 'equinos'
   | 'personalizado';
 
-/** Las cuatro publicaciones que sostienen CONSUMO_REFS. Se imprimen en el informe. */
+/** Las publicaciones que sostienen CONSUMO_REFS. Se muestran en cada fila del panel. */
 export const FUENTES_CONSUMO = {
   fao: {
     label: 'FAO — Rural structures in the tropics: design and development (2011), cap. 19, tablas 19.1 y 19.2',
@@ -247,7 +247,7 @@ export const CONSUMO_REFS: Record<TipoConsumo, {
   rango:                 [number, number] | null;
   /** Clave de `FUENTES_CONSUMO`, o `null` cuando el número no sale de una publicación. */
   fuente:                keyof typeof FUENTES_CONSUMO | null;
-  /** Qué asume el valor por defecto. Es lo que hay que leer antes de creerle. */
+  /** Qué asume el valor por defecto. Es lo que hay que leer antes de creerle, y se muestra. */
   supuesto:              string;
 }> = {
   domestico: {
@@ -259,14 +259,18 @@ export const CONSUMO_REFS: Record<TipoConsumo, {
   huerta: {
     label: 'Huerta / jardín', unidad: 'm²', litros_dia_por_unidad: 2,
     descripcion: 'Riego promedio anual (~2 L/m²/día)',
+    // El rango es la fila húmeda de la tabla 5 del Training Manual n.º 3 de la FAO
+    // (https://www.fao.org/4/s2022e/s2022e07.htm): 1–2 mm/día con menos de 15 °C,
+    // 5–6 con más de 25. Con más de 25 °C el semiárido da 8–9 y el árido 9–10. La
+    // tabla es de ETo y no de riego, y por eso el default no la cita.
     rango: [1, 6], fuente: null,
-    supuesto: 'Promedio anual grueso: 2 L/m²/día son 2 mm/día. La demanda real es la evapotranspiración del cultivo menos la lluvia efectiva, que acequia ya calcula mes a mes en el balance hídrico. Si el calendario está corrido, ese número manda sobre éste.',
+    supuesto: 'Promedio grueso de todo el año: 2 L/m²/día son 2 mm/día, contando que parte del agua la pone la lluvia. No es el mes pico: con más de 25 °C de media, la FAO da para el pasto de referencia entre 5 y 6 mm/día en clima húmedo y entre 8 y 10 en clima seco. La cuenta de verdad la hace Riego, con el cultivo, el clima y la lluvia de cada mes; si está hecha, ese número manda sobre éste.',
   },
   cultivo_extensivo: {
     label: 'Cultivo extensivo', unidad: 'ha', litros_dia_por_unidad: 5000,
-    descripcion: 'Riego suplementario (~5 mm/día, 5.000 L/ha)',
+    descripcion: 'Riego suplementario de una parte del lote (~5.000 L/ha/día)',
     rango: [2000, 8000], fuente: null,
-    supuesto: 'Riego suplementario de verano: 5 mm/día sobre una hectárea son 50.000 L, y acá se toma la décima parte porque se riega una fracción del lote. Vale como orden de magnitud; un proyecto de riego se dimensiona con la ETc del cultivo, no con esto.',
+    supuesto: 'Regar una hectárea entera con 5 mm/día son 50.000 L, y acá se toma la décima parte porque se riega una fracción del lote. Vale como orden de magnitud; un proyecto de riego se dimensiona en Riego, con el cultivo y el clima, y no con esto.',
   },
   bovinos: {
     label: 'Ganadería bovina', unidad: 'animales', litros_dia_por_unidad: 50,
@@ -278,13 +282,13 @@ export const CONSUMO_REFS: Record<TipoConsumo, {
     label: 'Ganadería caprina/ovina', unidad: 'animales', litros_dia_por_unidad: 6,
     descripcion: '3–11 L/animal/día',
     rango: [3, 11], fuente: 'fao',
-    supuesto: 'FAO da 5 L para oveja y 3 para cabra; el techo de 11 es de NDSU para una oveja en lactancia con calor. El default de 6 es deliberadamente el lado alto de FAO: quedarse corto de agua para el rodeo es el error caro.',
+    supuesto: 'FAO da 5 L para oveja y 3 para cabra; el techo de 11 es de NDSU para una oveja en lactancia con calor. Los 6 L que vienen puestos son a propósito el lado alto de FAO: quedarse corto de agua para la majada es el error caro.',
   },
   porcinos: {
     label: 'Ganadería porcina', unidad: 'animales', litros_dia_por_unidad: 20,
     descripcion: '1–30 L/animal/día',
     rango: [1, 30], fuente: 'ndsu',
-    supuesto: 'El rango cubre desde el lechón destetado hasta la cerda en lactancia, que es donde está el techo. 20 L corresponde a un capón de terminación; si el rodeo es de cría, el número real es más alto.',
+    supuesto: 'El rango cubre desde el lechón destetado hasta la cerda en lactancia, que es donde está el techo. 20 L corresponde a un capón de terminación; si son cerdas de cría, el número real es más alto.',
   },
   aves: {
     label: 'Aves de corral', unidad: 'animales', litros_dia_por_unidad: 0.3,
@@ -296,7 +300,9 @@ export const CONSUMO_REFS: Record<TipoConsumo, {
     label: 'Equinos', unidad: 'animales', litros_dia_por_unidad: 50,
     descripcion: '18–82 L/animal/día',
     rango: [18, 82], fuente: 'ndsu',
-    supuesto: 'Caballo adulto en mantenimiento a temperatura templada. El techo del rango es un animal en trabajo pesado con calor, que puede duplicar el default.',
+    // NRC (2007) en la tabla 3 de NDSU AS1763, 500 kg: reposo 8,2 gal a 68 °F y
+    // 12,7 a 86 °F; lactancia 13,5 a 68 °F; trabajo moderado 21,7 a 95 °F.
+    supuesto: 'Alcanza para un caballo adulto en reposo con 30 °C, que toma 48 L, o para una yegua en lactancia con 20 °C, que toma 51. En reposo y con 20 °C son 31. El techo del rango es trabajo moderado con 35 °C.',
   },
   personalizado: {
     label: 'Personalizado', unidad: 'unidades', litros_dia_por_unidad: 50,

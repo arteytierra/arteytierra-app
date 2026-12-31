@@ -6,8 +6,10 @@ import {
   DIF_PRECIP_SIGNIFICATIVA_PCT, fechaDeDekada, partesDeDekada, textoDeAviso,
   AWC_POR_DEFECTO_MM, AWC_REFERENCIA_GAEZ_MM, FRAC_AGOTAMIENTO_FAO56, FRAC_AGOTAMIENTO_RANGO,
   FRAC_INICIO_FAO52, FRAC_LGP_GAEZ4, T_MIN_CRECIMIENTO_C, DEKADAS_ANIO, DIAS_DEKADA,
+  seriesDelBalance, balanceDelPredio, rotuloDelPeriodo,
   type AnioMensual, type Aviso, type SerieDekadal,
 } from '@/lib/balanceHidrico';
+import type { SerieDekadalPorAnio } from '@/lib/climaExtremos';
 
 /**
  * El castellano de los avisos, que es lo que la pantalla imprimía antes de que
@@ -440,6 +442,29 @@ describe('periodoDeCrecimiento — los dos criterios publicados de FAO', () => {
     expect(r.dias).toBeLessThan(365);
     expect(prosa(r.advertencias)).toContain('por frío y no por sequía');
     expect(T_MIN_CRECIMIENTO_C).toBe(5);
+    // Los días que se nombran son los que faltan para el año, no nueve por diez.
+    expect(r.advertencias.find(a => a.datos && 'tmin' in a.datos)!.datos!.dias).toBe(365 - r.dias);
+    expect(rotuloDelPeriodo(r)).toBe(r.regimen);
+  });
+
+  it('CON CERO DÍAS POR FRÍO NO SE LO LLAMA HIPERÁRIDO', () => {
+    // Llueve el triple de lo que se evapora y nunca pasa de dos grados.
+    const helado = periodoDeCrecimiento(dekadal(plano(60), plano(20), plano(2)), 150)!;
+    expect(helado.dias).toBe(0);
+    expect(helado.regimen).toBe('Hiperárido');
+    expect(rotuloDelPeriodo(helado)).toBe('Lo frena el frío');
+    const desierto = periodoDeCrecimiento(dekadal(plano(2), plano(60), plano(25)), 100)!;
+    expect(rotuloDelPeriodo(desierto)).toBe('Hiperárido');
+  });
+
+  it('SI CRECE TODO EL AÑO NO HAY ARRANQUE QUE COMPARAR CON EL DE 1983', () => {
+    // Seis décadas casi sin lluvia en el medio, que un suelo hondo cubre entero.
+    const precip = plano(60);
+    for (let i = 14; i < 20; i++) precip[i] = 5;
+    const r = periodoDeCrecimiento(dekadal(precip, plano(20), plano(20)), 300)!;
+    expect(r.dias).toBe(365);
+    expect(r.inicio_fao52).toBe(20);
+    expect(r.dif_criterios_dekadas).toBeNull();
   });
 
   it('DOS TEMPORADAS DE LLUVIA DAN DOS PERÍODOS, Y NO UNO LARGO', () => {
@@ -648,5 +673,79 @@ describe('guardas y constantes', () => {
         expect(b.cierre_mm).toBeCloseTo(0, 2);
       }
     }
+  });
+});
+
+// ─── Lo que imprime el informe ───────────────────────────────────────────────
+
+describe('balanceDelPredio — el mismo balance, desde lo que guarda el proyecto', () => {
+  /** Un año en décadas, repartiendo cada mes en tres partes iguales. */
+  const enDekadas = (meses: readonly number[]) =>
+    Array.from({ length: DEKADAS_ANIO }, (_, d) => (meses[Math.floor(d / 3)] ?? 0) / 3);
+
+  /** Petrolina repetido `n` años: sin variabilidad, los años dan el caso resuelto. */
+  function petrolina(n: number, factor: (i: number) => number = () => 1): SerieDekadalPorAnio {
+    const indices = Array.from({ length: n }, (_, i) => i);
+    return {
+      anios:  indices.map(i => 1990 + i),
+      precip: indices.map(i => enDekadas(PETROLINA_P).map(x => x * factor(i))),
+      etp:    indices.map(() => enDekadas(PETROLINA_ET0)),
+      tmean:  indices.map(() => new Array<number>(DEKADAS_ANIO).fill(26)),
+    };
+  }
+
+  it('reproduce el caso resuelto de Petrolina mes a mes', () => {
+    const b = balanceDelPredio(petrolina(25), PETROLINA_AWC)!;
+    for (let i = 0; i < 12; i++) {
+      expect(b.promedio.meses[i]!.almacenaje_mm).toBeCloseTo(PETROLINA_A[i]!, 2);
+      expect(b.promedio.meses[i]!.deficit_mm).toBeCloseTo(PETROLINA_D[i]!, 0);
+    }
+    expect(b.awcDelSuelo).toBe(true);
+    expect([b.desde, b.hasta]).toEqual([1990, 2014]);
+  });
+
+  it('con todos los años iguales, el año del medio es el año promedio', () => {
+    const b = balanceDelPredio(petrolina(25), PETROLINA_AWC)!;
+    expect(b.porAnios.deficit.p50).toBeCloseTo(b.promedio.deficit_mm, 1);
+    expect(b.porAnios.deficit.p90 - b.porAnios.deficit.p10).toBeCloseTo(0, 1);
+  });
+
+  it('da lo mismo que correr cada motor por separado, que es lo que hace el panel', () => {
+    const dek = petrolina(20, i => 0.6 + 0.04 * i);
+    const s = seriesDelBalance(dek)!;
+    const b = balanceDelPredio(dek, 90)!;
+    expect(b.porAnios).toEqual(balanceDeLosAnios(s.anios, 90));
+    expect(b.promedio).toEqual(balanceCiclico(s.climMensual.precip, s.climMensual.etp, 90));
+    expect(b.reglas).toEqual(compararReglas(s.climMensual.precip, s.climMensual.etp, 90));
+    expect(b.periodo).toEqual(periodoDeCrecimiento(s.climDekadal, 90));
+    expect(b.lluvias).toEqual(lluviasDependientes(s.anios.map(a => a.precip.reduce((x, y) => x + y, 0))));
+  });
+
+  it('sin suelo calculado usa el valor por defecto y lo declara', () => {
+    for (const sinSuelo of [null, undefined, 0, Number.NaN]) {
+      const b = balanceDelPredio(petrolina(20), sinSuelo)!;
+      expect(b.awc_mm).toBe(AWC_POR_DEFECTO_MM);
+      expect(b.awcDelSuelo).toBe(false);
+    }
+  });
+
+  it('una serie que falta o está incompleta no se completa con ceros', () => {
+    const buena = petrolina(20);
+    expect(balanceDelPredio(undefined, 125)).toBeNull();
+    expect(balanceDelPredio(petrolina(2), 125)).toBeNull();
+    expect(seriesDelBalance({ ...buena, tmean: buena.tmean.slice(1) })).toBeNull();
+    expect(seriesDelBalance({ ...buena, precip: buena.precip.map((f, i) => (i === 3 ? f.slice(1) : f)) })).toBeNull();
+    // Un hueco guardado en JSON vuelve como `null`, no como `NaN`.
+    const conHueco = JSON.parse(JSON.stringify(buena)) as SerieDekadalPorAnio;
+    (conHueco.etp[4] as unknown[])[7] = null;
+    expect(seriesDelBalance(conHueco)).toBeNull();
+    expect(seriesDelBalance({ anios: buena.anios } as SerieDekadalPorAnio)).toBeNull();
+  });
+
+  it('pasa los cuidados de esta corrida y deja afuera la explicación del método', () => {
+    const cortos = balanceDelPredio(petrolina(12), 125)!;
+    expect(prosa(cortos.cuidados)).toContain('Con menos de veinte');
+    expect(prosa(cortos.cuidados)).not.toContain('no es el promedio de los balances');
+    expect(balanceDelPredio(petrolina(25), 125)!.cuidados).toEqual([]);
   });
 });

@@ -394,6 +394,10 @@ export function demandaRed(items: ItemArtefacto[]): DemandaRed {
     nota = { clave: 'De los {total} artefactos, {cuantos} son de uso intermitente (se les aplica simultaneidad) y el resto es consumo continuo, que se suma entero.', datos: { total: nTotal, cuantos: nInter } };
   } else if (continuo > 0) {
     nota = { clave: 'Todo el consumo es continuo (riego, llenado): no hay simultaneidad que descontar, se suma completo.' };
+  } else if (hunter > sumaInter) {
+    // Con pocas llaves la curva da más que la suma. No se recorta: el caño queda
+    // del lado holgado. Lo que no se puede es decir que se descontó algo.
+    nota = { clave: 'Son pocas llaves, y la curva de Hunter da más que todas abiertas a la vez. Se usa igual ese número: el caño queda holgado y no corto.' };
   } else {
     nota = { clave: 'Con {cuantos} artefactos la chance de que se abran todos juntos es baja: el caño se dimensiona por el caudal probable, no por la suma.', datos: { cuantos: nInter } };
   }

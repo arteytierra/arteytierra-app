@@ -165,10 +165,11 @@
  *
  * ## Quién lee esto
  *
- * `components/BalanceHidricoBloque.tsx`, en el panel de clima. El déficit es lo
- * que le entra al riego y a la elección de especies; el excedente es lo que le
- * entra a la recarga, a las represas y a los swales. Si se cambia una constante
- * de acá, se mueven los dos.
+ * `components/BalanceHidricoBloque.tsx`, en el panel de clima, y desde el
+ * 30/12/2026 el informe, por `balanceDelPredio`. El déficit es lo que le entra al
+ * riego y a la elección de especies; el excedente es lo que le entra a la recarga,
+ * a las represas y a los swales. Si se cambia una constante de acá, se mueven los
+ * dos.
  *
  * ## El idioma: este motor no escribe oraciones
  *
@@ -209,6 +210,7 @@
  */
 
 import { type Aviso } from './aviso';
+import type { SerieDekadalPorAnio } from './climaExtremos';
 
 // ─── Fuentes, para que la pantalla las pueda citar sin repetirlas ─────────────
 
@@ -292,9 +294,9 @@ const AVISOS = {
   faltanAnios: 'Faltan {cuantos} años en el medio de la serie. La contabilidad del suelo se encadena de un año al siguiente, así que en esos empalmes la reserva viene del año equivocado.',
 
   criterioVigente: 'El largo sale con el criterio vigente de FAO ({gaez}): ETa ≥ 0,4 ETm con Kc = 1. El criterio de 1983 ({fao52}) pregunta otra cosa —P ≥ 0,5 ETP— y por eso puede dar otra fecha de arranque. Las dos salen de esta misma serie.',
-  resolucionDekadal: 'El cálculo va en décadas de diez días, que es la resolución de FAO Soils Bulletin 52. GAEZ v4 trabaja en días, así que las fechas de acá tienen la incertidumbre de una década.',
+  resolucionDekadal: 'El cálculo va de a diez días, que es la resolución de FAO Soils Bulletin 52. GAEZ v4 trabaja día por día, así que las fechas de acá se pueden correr hasta diez días.',
   variosPeriodos: 'Hay {cuantos} períodos de crecimiento separados y no uno. GAEZ v4 lo contempla —«may occur as two or more discontinuous growing periods»— y el total de días es la suma: no significa que se pueda hacer un cultivo de ese largo.',
-  dekadasFrias: 'En {cuantas} décadas el agua alcanza y la temperatura no (media bajo {tmin} °C). Esas décadas no cuentan, y es por frío y no por sequía.',
+  dekadasFrias: 'Hay {dias} días en el año en que el agua alcanza y la temperatura no (media bajo {tmin} °C). Esos días no cuentan, y es por frío y no por sequía.',
   sinCapacidadPeriodo: 'Sin capacidad de agua útil el período sale más corto de lo real: no hay reserva que estire la temporada.',
 
   sesgoPorViento: 'Con viento medio de {viento} m/s —arriba de los {umbral} m/s que marca FAO-56— la ecuación 52 tiende a quedarse corta.',
@@ -980,7 +982,8 @@ export interface PeriodoCrecimiento {
   inicio_fao52:      number | null;
   /** Arranque por GAEZ v4 sobre el balance. */
   inicio_gaez:       number | null;
-  /** Décadas de diferencia entre los dos criterios publicados. */
+  /** Décadas de diferencia entre los dos criterios publicados. `null` si el
+   *  período es el año entero: ahí no arranca nunca y no hay qué comparar. */
   dif_criterios_dekadas: number | null;
   /** Décadas donde el agua alcanza pero la temperatura no. */
   dekadas_frias:     number;
@@ -1012,6 +1015,19 @@ export function regimenDeHumedad(dias: number): string {
   // `dias <= 0` el régimen es hiperárido. El último es `Infinity`, así que
   // siempre hay una fila y el `??` está por `noUncheckedIndexedAccess`.
   return REGIMENES_HUMEDAD.find(r => dias < r.hasta)?.regimen ?? 'Perhúmedo';
+}
+
+const LO_FRENA_EL_FRIO = ['Lo frena el frío'] as const;
+
+/**
+ * Lo que va escrito al lado de los días.
+ *
+ * La tabla 3-5 mira sólo el largo, y con cero días dice «Hiperárido». Si el
+ * período es cero porque cuando hay agua hace frío, eso sería falso: llamaría
+ * desierto a una cumbre nevada.
+ */
+export function rotuloDelPeriodo(p: Pick<PeriodoCrecimiento, 'dias' | 'dekadas_frias' | 'regimen'>): string {
+  return p.dias === 0 && p.dekadas_frias > 0 ? LO_FRENA_EL_FRIO[0] : p.regimen;
 }
 
 /** Décadas cíclicas: la 35 es vecina de la 0. */
@@ -1125,7 +1141,7 @@ export function periodoDeCrecimiento(
   }
 
   let dif_criterios_dekadas: number | null = null;
-  if (inicio_gaez !== null && inicio_fao52 !== null) {
+  if (!todas && inicio_gaez !== null && inicio_fao52 !== null) {
     const bruto = inicio_fao52 - inicio_gaez;
     dif_criterios_dekadas = bruto > 18 ? bruto - n : bruto < -18 ? bruto + n : bruto;
   }
@@ -1140,7 +1156,10 @@ export function periodoDeCrecimiento(
   if (dekadas_frias > 0) {
     advertencias.push({
       clave: AVISOS.dekadasFrias,
-      datos: { cuantas: dekadas_frias, tmin: T_MIN_CRECIMIENTO_C },
+      datos: {
+        dias: suma(DIAS_DEKADA.filter((_, i) => conAgua[i] && !calido[i])),
+        tmin: T_MIN_CRECIMIENTO_C,
+      },
     });
   }
   if (awc <= 0) {
@@ -1348,3 +1367,102 @@ export function contrastarPrecip(
  * sería exactamente el error que el modelo mensual habilita y nadie ve.
  */
 export const EXCEDENTE_NO_ES_RECARGA: Aviso = { clave: AVISOS.excedenteNoEsRecarga };
+
+// ─── El balance del predio, de una vez ───────────────────────────────────────
+
+/** Las series con las que corre el balance, sacadas de la serie por década. */
+export interface SeriesDelBalance {
+  /** Cada año en doce meses, sumando las décadas de tres en tres. */
+  anios:       AnioMensual[];
+  /** La media de cada década entre todos los años. */
+  climDekadal: SerieDekadal;
+  /** Y la de cada mes. */
+  climMensual: { precip: number[]; etp: number[] };
+}
+
+/** Suma las tres décadas de cada mes para pasar de 36 a 12. */
+function mensualizar(dek: readonly number[]): number[] {
+  return Array.from({ length: 12 }, (_, m) => (dek[m * 3] ?? 0) + (dek[m * 3 + 1] ?? 0) + (dek[m * 3 + 2] ?? 0));
+}
+
+/**
+ * De la serie año por año a las tres que usa el balance.
+ *
+ * Devuelve `null` si no hay serie o si le falta una década: el informe lee esto
+ * de un proyecto guardado, y completar el hueco con cero sería una década sin
+ * lluvia y sin demanda que nadie midió.
+ */
+export function seriesDelBalance(dek: SerieDekadalPorAnio | null | undefined): SeriesDelBalance | null {
+  if (!dek || !Array.isArray(dek.anios) || dek.anios.length === 0) return null;
+  const entera = (filas: unknown) => Array.isArray(filas) && filas.length === dek.anios.length
+    && filas.every(f => Array.isArray(f) && f.length === DEKADAS_ANIO && f.every(Number.isFinite));
+  if (!entera(dek.precip) || !entera(dek.etp) || !entera(dek.tmean)) return null;
+
+  const porDekada = (filas: readonly number[][]) =>
+    Array.from({ length: DEKADAS_ANIO }, (_, i) => media(filas.map(f => f[i] ?? 0)));
+  const climDekadal = { precip: porDekada(dek.precip), etp: porDekada(dek.etp), tmean: porDekada(dek.tmean) };
+  return {
+    anios: dek.anios.map((anio, i) => ({
+      anio, precip: mensualizar(dek.precip[i] ?? []), etp: mensualizar(dek.etp[i] ?? []),
+    })),
+    climDekadal,
+    climMensual: { precip: mensualizar(climDekadal.precip), etp: mensualizar(climDekadal.etp) },
+  };
+}
+
+export interface BalanceDelPredio {
+  awc_mm:      number;
+  /** `false` cuando no hay suelo calculado y se usó `AWC_POR_DEFECTO_MM`. */
+  awcDelSuelo: boolean;
+  /** El primer año y el último de la serie. */
+  desde:       number;
+  hasta:       number;
+  porAnios:    BalanceDeLosAnios;
+  /** El año promedio, mes a mes. */
+  promedio:    BalanceCiclico;
+  reglas:      ComparacionDeReglas;
+  periodo:     PeriodoCrecimiento;
+  lluvias:     LluviaDependiente[];
+  /** Lo que hay que saber antes de creerle a esta corrida en particular. */
+  cuidados:    Aviso[];
+}
+
+const CUIDADOS: ReadonlySet<string> = new Set([
+  AVISOS.pocosAnios, AVISOS.faltaUnAnio, AVISOS.faltanAnios, AVISOS.noConvergio,
+  AVISOS.sinCapacidad, AVISOS.variosPeriodos, AVISOS.dekadasFrias,
+]);
+
+/**
+ * Todo el balance de un predio con lo que se guarda de él, que es lo que imprime
+ * el informe.
+ *
+ * Es lo mismo que muestra el panel de clima al abrirse: el agua útil del suelo
+ * calculado y la regla de Thornthwaite-Mather. Lo que alguien haya cambiado a
+ * mano en el panel —otra agua útil, la otra regla— no se guarda en el proyecto,
+ * así que acá no llega; por eso el informe dice con qué agua útil corrió.
+ *
+ * `null` si no hay serie por década o si trae menos años de los que hacen falta.
+ */
+export function balanceDelPredio(
+  dek: SerieDekadalPorAnio | null | undefined, aguaUtil_mm: number | null | undefined,
+): BalanceDelPredio | null {
+  const series = seriesDelBalance(dek);
+  if (!series) return null;
+  const awcDelSuelo = typeof aguaUtil_mm === 'number' && Number.isFinite(aguaUtil_mm) && aguaUtil_mm > 0;
+  const awc_mm = awcDelSuelo ? aguaUtil_mm : AWC_POR_DEFECTO_MM;
+  const { anios, climDekadal, climMensual } = series;
+
+  const porAnios = balanceDeLosAnios(anios, awc_mm);
+  const promedio = balanceCiclico(climMensual.precip, climMensual.etp, awc_mm);
+  const reglas   = compararReglas(climMensual.precip, climMensual.etp, awc_mm);
+  const periodo  = periodoDeCrecimiento(climDekadal, awc_mm);
+  if (!porAnios || !promedio || !reglas || !periodo) return null;
+
+  return {
+    awc_mm, awcDelSuelo, porAnios, promedio, reglas, periodo,
+    desde: anios[0]!.anio, hasta: anios[anios.length - 1]!.anio,
+    lluvias: lluviasDependientes(anios.map(a => suma(a.precip))),
+    cuidados: [...porAnios.advertencias, ...promedio.advertencias, ...periodo.advertencias]
+      .filter(a => CUIDADOS.has(a.clave)),
+  };
+}

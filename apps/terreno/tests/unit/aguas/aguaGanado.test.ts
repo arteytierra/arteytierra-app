@@ -19,8 +19,9 @@
 import { describe, it, expect } from 'vitest';
 import {
   aguaAnimal, factorTermico, respondeALaTemperatura,
-  GALON_L, TEMP_TABLA_C, TEMP_TABLA_F,
+  GALON_L, PUBLICADO, TEMP_TABLA_C, TEMP_TABLA_F,
 } from '@/lib/aguaGanado';
+import { aguaRodeo } from '@/lib/rodeo';
 import { CATEGORIAS, categoriaPorId, type CategoriaAnimal } from '@/lib/categorias';
 
 const cat = (id: string): CategoriaAnimal => {
@@ -236,6 +237,46 @@ describe('las especies que la fuente da como rango', () => {
     const r = aguaAnimal(cat('porcino'), 20);
     expect(r.origen.tipo).toBe('rango');
     expect(r.total_l_dia).toBeCloseTo(aL(6.0), 1);
+  });
+});
+
+describe('lo publicado al lado de lo declarado', () => {
+  const publicado = (id: string) => {
+    const { origen } = aguaAnimal(cat(id), 25);
+    return origen.tipo === 'declarado' ? origen.publicado : undefined;
+  };
+
+  it('caballos: la tabla 3 de NDSU, en litros', () => {
+    // 8,1 galones la yegua preñada a 68 °F; 21,7 el trabajo moderado a 95 °F.
+    expect(publicado('equino_adulto')).toMatchObject({ min_l_dia: 30.7, max_l_dia: 82.1 });
+    // 4,8 a 14 °F y 5,0 a 68 °F para el potro de 661 libras.
+    expect(publicado('equino_crecimiento')).toMatchObject({ min_l_dia: 18.2, max_l_dia: 18.9 });
+  });
+
+  it('cabra en mantenimiento: 1,5 a 3,3 litros', () => {
+    expect(publicado('caprino')).toMatchObject({ min_l_dia: 1.5, max_l_dia: 3.3 });
+  });
+
+  it('del potrillo no hay nada publicado, y no se inventa', () => {
+    expect(publicado('equino_potrillo')).toBeUndefined();
+  });
+
+  it('lo declarado nunca queda por debajo del piso publicado', () => {
+    // Quedarse corto de agua es el error caro: lo declarado puede pecar de alto.
+    for (const id of Object.keys(PUBLICADO)) {
+      expect(cat(id).agua_l_dia, id).toBeGreaterThanOrEqual(PUBLICADO[id]!.min_l_dia);
+    }
+  });
+
+  it('el rodeo separa lo que tiene con qué compararse de lo que no', () => {
+    const lote = (categoriaId: string) => ({ id: categoriaId, categoriaId, cabezas: 10, litros_animal_dia: null });
+    const r = aguaRodeo({ lotes: [lote('equino_adulto'), lote('equino_potrillo'), lote('caprino')], riego_m3_mes: 0, origen: 'manual' }, 25);
+    expect(r.declaradas.map(d => [d.nombre, d.litros])).toEqual([
+      [cat('equino_adulto').nombre, 50], [cat('caprino').nombre, 5],
+    ]);
+    expect(r.sinFuente).toEqual([cat('equino_potrillo').nombre]);
+    // Y no mueve un litro: 10 × (50 + 25 + 5).
+    expect(r.l_dia).toBe(800);
   });
 });
 

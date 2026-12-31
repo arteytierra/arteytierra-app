@@ -6,7 +6,10 @@ import { FileDown, ArrowLeft, Lock } from 'lucide-react';
 import type { InformeData } from '@/lib/informe';
 import { ACEQUIA_APP_HOST } from '@/lib/sitio';
 import { calcularMetricas, formatearDistancia, formatearMetros, formatearHa, numeroConDecimales, type MetricasPoligono } from '@/lib/geometria';
-import { contrastarPrecip, DIF_PRECIP_SIGNIFICATIVA_PCT } from '@/lib/balanceHidrico';
+import {
+  balanceDelPredio, contrastarPrecip, partesDeDekada, rotuloDelPeriodo,
+  DIF_PRECIP_SIGNIFICATIVA_PCT, EXCEDENTE_NO_ES_RECARGA, FUENTE_FAO25, FUENTE_GAEZ4, FUENTE_TM,
+} from '@/lib/balanceHidrico';
 import { MESES, centroide } from '@/lib/clima';
 import { textoKoppen } from '@/lib/koppenTexto';
 import { aspectosAConsiderar } from '@/lib/aspectosInforme';
@@ -49,6 +52,7 @@ import { CENSO_MX_PAIS, AUTOADSCRIPCION_MX } from '@/lib/censoIndigena2020Mx';
 import { CENSO_GT_PAIS } from '@/lib/censoIndigena2018Gt';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import { TIPOS_SUPERFICIE } from '@/lib/captacion';
+import { FUENTE_CONDUCCION } from '@/lib/riego';
 import { rotuloResolucion } from '@/lib/topografia';
 import { ProveedorIdioma, useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso, traducirParrafo } from '@/lib/textos';
@@ -67,7 +71,8 @@ import { PlanillaDeReplanteo, ListaDeMaterialesSeccion, PlanDeEtapas } from './E
  * el borde, donde se dibuja.
  */
 const TITULOS: Record<string, string> = {
-  clima: 'Clima', extremos: 'Extremos y riesgo climático', contexto: 'Contexto ecológico y cultural',
+  clima: 'Clima', extremos: 'Extremos y riesgo climático', balance: 'Balance hídrico del suelo',
+  contexto: 'Contexto ecológico y cultural',
   entorno: 'Contexto vivo (biodiversidad)', topo: 'Topografía', captacion: 'Captación de agua de lluvia',
   suelo: 'Suelo', cobertura: 'Cobertura del suelo', carbono: 'Carbono', redAgua: 'Red de agua por tubería',
   represa: 'Represa / reservorio', riego: 'Riego por sector', economia: 'Presupuesto y retorno',
@@ -198,10 +203,15 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
   // sin los dos devuelve null y la subsección no se imprime.
   const porQue = porQueEsteSuelo(datos.suelo ?? null, datos.clima ?? null);
 
+  // El balance del suelo sale de la serie diaria de los extremos y del agua útil
+  // del suelo. Un proyecto guardado sin la serie por década no lo tiene.
+  const balance = balanceDelPredio(datos.extremos?.dekadal, datos.suelo?.agua_util?.total_mm_100);
+
   // Numeración dinámica de secciones según las presentes
   const presente = {
     clima:     !!datos.clima,
     extremos:  !!datos.extremos,
+    balance:   !!balance,
     contexto:  !!(datos.clima?.koppen && datos.mojones.length >= 3),
     topo:      !!datos.topo,
     captacion: !!datos.captacion?.resultado,
@@ -217,7 +227,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
   };
   const sec: Record<string, number> = {};
   let _c = 1; // 1 = Datos del terreno
-  (['clima', 'extremos', 'contexto', 'entorno', 'topo', 'captacion', 'suelo', 'cobertura', 'redAgua', 'represa', 'riego', 'zonas', 'carbono', 'economia'] as const).forEach(k => {
+  (['clima', 'extremos', 'balance', 'contexto', 'entorno', 'topo', 'captacion', 'suelo', 'cobertura', 'redAgua', 'represa', 'riego', 'zonas', 'carbono', 'economia'] as const).forEach(k => {
     if (presente[k]) sec[k] = ++_c;
   });
 
@@ -626,6 +636,87 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 })}{' '}
                 {t('Tormenta de diseño por {metodo}.', { metodo: t(ex.tormenta.metodo) })}{' '}
                 {t('ERA5 (~10 km) puede subestimar heladas en valles — orientativo.')}
+              </p>
+            </Section>
+          );
+        })()}
+
+        {/* ── Balance hídrico del suelo ── */}
+        {balance && (() => {
+          const { porAnios, promedio, periodo, reglas } = balance;
+          const mm = (x: number) => formatearNumero(Math.round(x));
+          const fecha = (i: number) => {
+            const { dia, mes } = partesDeDekada(i);
+            return `${dia} ${t(mes)}`;
+          };
+          const anioSeco = balance.lluvias.find(l => l.chance_pct === 80)?.mm ?? null;
+          return (
+            <Section numero={sec.balance!} titulo={t('Balance hídrico del suelo')}>
+              <div className="grid grid-cols-4 gap-3 mb-4">
+                <StatBlock label={t('Déficit')} value={`${mm(porAnios.deficit.p50)} mm`}
+                  sub={t('de {p10} a {p90} en ocho de cada diez años', { p10: mm(porAnios.deficit.p10), p90: mm(porAnios.deficit.p90) })} />
+                <StatBlock label={t('Excedente')} value={`${mm(porAnios.excedente.p50)} mm`}
+                  sub={t('de {p10} a {p90} en ocho de cada diez años', { p10: mm(porAnios.excedente.p10), p90: mm(porAnios.excedente.p90) })} />
+                <StatBlock label={t('Período de crecimiento')} value={t('{dias} días', { dias: periodo.dias })} sub={t(rotuloDelPeriodo(periodo))} />
+                <StatBlock label={t('Lluvia de un año seco')} value={anioSeco === null ? '—' : `${mm(anioSeco)} mm`} sub={t('cuatro años de cada cinco llueve eso o más')} />
+              </div>
+
+              <p className="text-sm text-ink-700/80">
+                {t('El déficit es el agua que les falta a las plantas y el excedente, la que el suelo ya no puede guardar. Los dos salen de hacer la cuenta año por año, con la serie de {desde} a {hasta}, y tomar el año del medio. El año promedio, que es el de la tabla, daría {deficit} mm de déficit y {excedente} de excedente: promediar la lluvia antes de hacer la cuenta tapa los años secos y los húmedos.', {
+                  // Los años van como texto: «2025» no lleva punto de miles.
+                  desde: String(balance.desde), hasta: String(balance.hasta),
+                  deficit: mm(porAnios.anioPromedio.deficit_mm), excedente: mm(porAnios.anioPromedio.excedente_mm),
+                })}
+              </p>
+              <p className="text-sm text-ink-700/80">
+                {periodo.dias >= 365
+                  ? t('Sin riego, un cultivo puede crecer todo el año.')
+                  : periodo.tramos.length > 0
+                  ? <>
+                      {tr('*Sin riego, un cultivo puede crecer:* {tramos}.', {
+                        tramos: periodo.tramos
+                          .map(x => `${fecha(x.desde_dekada)} → ${fecha(x.hasta_dekada)} (${t('{dias} días', { dias: x.dias })})`)
+                          .join(' · '),
+                      })}{' '}
+                      {t('Las fechas son el primer día de cada período de diez días, y el último entra entero.')}
+                    </>
+                  : periodo.dekadas_frias > 0
+                    ? t('Sin período de crecimiento: cuando el agua alcanza hace demasiado frío, y cuando no hace frío el agua no alcanza.')
+                    : t('Sin período de crecimiento de secano: la lluvia nunca llega a la mitad de la demanda.')}
+              </p>
+
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('La forma del año promedio (mm por mes)')}</p>
+              <Table
+                head={[t('Mes'), t('Precip.'), 'ETP', 'ETR', t('Déficit'), t('Excedente'), t('Reserva')]}
+                rows={promedio.meses.map(m => [
+                  t(MESES[m.mesIndex] ?? ''),
+                  mm(m.precip_mm), mm(m.etp_mm), mm(m.etr_mm), mm(m.deficit_mm), mm(m.excedente_mm), mm(m.almacenaje_mm),
+                ])}
+                colAlign={['left', 'right', 'right', 'right', 'right', 'right', 'right']}
+              />
+              <p className="text-xs text-ink-700/60 mt-1">
+                {t('ETP es lo que el aire podría evaporar y ETR, lo que evapora con el agua que hay. La reserva es el agua útil que queda en el suelo al cerrar el mes.')}{' '}
+                {balance.awcDelSuelo
+                  ? t('Corre con {mm} mm de agua útil en el primer metro, que salen del capítulo de suelo.', { mm: mm(balance.awc_mm) })
+                  : t('Corre con {mm} mm de agua útil, que es el valor por defecto del USGS: el suelo de este predio no se calculó y es el número que más mueve el resultado.', { mm: mm(balance.awc_mm) })}
+                {reglas.factor_deficit !== null && reglas.factor_deficit > 1.2 && ' '
+                  + t('Con la otra regla publicada, la de FAO-56, el déficit del año promedio sería de {fao} mm: ninguna de las dos es la correcta, y la distancia entre ellas es el margen de este número.', { fao: mm(reglas.fao56.deficit_mm) })}
+              </p>
+
+              <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Con qué lluvia conviene dimensionar')}</p>
+              <Table
+                head={[t('Chance'), t('Lluvia del año'), t('Para qué')]}
+                rows={balance.lluvias.map(l => [`${formatearNumero(l.chance_pct)} %`, l.mm === null ? '—' : `${mm(l.mm)} mm`, t(l.para)])}
+                colAlign={['left', 'right', 'left']}
+              />
+
+              {balance.cuidados.map((a, i) => (
+                <p key={i} className="text-xs text-ink-700/70 mt-1">{oracion(a)}</p>
+              ))}
+              <p className="text-xs text-ink-700/60 mt-2">{oracion(EXCEDENTE_NO_ES_RECARGA)}</p>
+              <p className="text-xs text-ink-700/50 mt-2 italic">
+                {t('Corre sobre la misma serie diaria del capítulo de extremos, con la ETP de Penman-Monteith.')}{' '}
+                {[FUENTE_TM, FUENTE_GAEZ4, FUENTE_FAO25].join('. ')}.
               </p>
             </Section>
           );
@@ -1962,9 +2053,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               colAlign={['left', 'right']}
             />
             <p className="text-xs text-ink-700/50 mt-2 italic">
-              {t('Pérdida de carga por Hazen-Williams · cotas de {fuente}.', {
-                fuente: datos.topo?.fuente ?? t('el modelo de elevación'),
-              })}{' '}
+              {datos.topo?.fuente
+                ? t('Pérdida de carga por Hazen-Williams · cotas de {fuente}.', { fuente: datos.topo.fuente })
+                : t('Pérdida de carga por Hazen-Williams · cotas del modelo de elevación.')}{' '}
               {t('Diseño preliminar.')}
             </p>
           </Section>
@@ -2023,9 +2114,22 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 [t('Superficie del sector'), `${formatearNumero(datos.riego.area_ha)} ha`],
                 [t('Mes de mayor demanda'), t(datos.riego.mes_pico)],
                 [t('Lámina neta por turno'), `${formatearNumero(datos.riego.lamina_neta_mm)} mm`],
+                ...(datos.riego.conduccion ? [
+                  [t('Cómo llega el agua al sector'), oracion(datos.riego.conduccion.como)],
+                  [t('Lo que llega de cada 100 litros que salen de la fuente'), `${formatearNumero(Math.round(datos.riego.conduccion.eficiencia * 100))} L`],
+                  [t('Caudal continuo que hay que sacar de la fuente'), `${formatearNumero(datos.riego.conduccion.caudal_toma_ls)} L/s`],
+                  [t('Volumen anual que hay que sacar de la fuente'), `${formatearNumero(datos.riego.conduccion.volumen_toma_m3)} m³`],
+                ] as Array<[string, string]> : []),
               ]}
               colAlign={['left', 'right']}
             />
+            {(datos.riego.conduccion?.eficiencia ?? 0) < 1 && (
+              <p className="text-xs text-ink-700/60 mt-2">
+                {datos.riego.conduccion
+                  ? <>{t('Lo que se pierde en el canal sale de una tabla de la FAO para canales bien mantenidos, según el suelo y el largo. Mal mantenido, la misma tabla avisa que puede rendir hasta la mitad.')}{' '}{FUENTE_CONDUCCION.cita}</>
+                  : t('El caudal y el volumen son los que tienen que llegar al sector: no descuentan lo que se pierde en el camino desde la fuente.')}
+              </p>
+            )}
             <p className="text-xs text-ink-700/50 mt-2 italic">
               {t('FAO-56 · ETc = ETo·Kc, precipitación efectiva y lámina según agua útil del suelo.')}{' '}
               {t('El caudal continuo dimensiona el consumo en la red de agua — orientativo.')}
@@ -2174,6 +2278,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             mojones={datos.mojones}
             topo={datos.topo ?? null}
             suelo={datos.suelo ?? null}
+            fecha={datos.fecha}
             numero="P"
           />
         )}

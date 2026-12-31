@@ -112,6 +112,22 @@ describe('demanda de la red', () => {
     expect(d.maximo_ls).toBe(0.2);
   });
 
+  it('LA NOTA NO DICE QUE SE DESCONTÓ ALGO CUANDO LA CURVA DA MÁS QUE LA SUMA', () => {
+    // Una canilla y dos lavatorios: 4 UG son 0,505 L/s y todo abierto da 0,4.
+    const pocas = demandaRed([
+      { artefactoId: 'canilla_cocina', cantidad: 1 }, { artefactoId: 'lavatorio', cantidad: 2 },
+    ]);
+    expect(pocas.diseno_ls).toBeGreaterThan(pocas.maximo_ls);
+    expect(textoDeAviso(pocas.nota)).toContain('da más que todas abiertas a la vez');
+    const casa = demandaRed([
+      { artefactoId: 'canilla_cocina', cantidad: 1 }, { artefactoId: 'lavatorio', cantidad: 2 },
+      { artefactoId: 'inodoro_deposito', cantidad: 2 }, { artefactoId: 'ducha', cantidad: 2 },
+      { artefactoId: 'lavarropas', cantidad: 1 },
+    ]);
+    expect(casa.diseno_ls).toBeLessThan(casa.maximo_ls);
+    expect(textoDeAviso(casa.nota)).toContain('se abran todos juntos es baja');
+  });
+
   it('el consumo continuo se suma entero, sin simultaneidad', () => {
     const soloGoteo = demandaRed([{ artefactoId: 'gotero_4', cantidad: 900 }]);
     // 900 goteros × 4 L/h = 3600 L/h = 1 L/s exacto.

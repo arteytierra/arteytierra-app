@@ -83,8 +83,10 @@
  *   `TOLERANCIA_PESO` se informa.
  * - **Especies:** el bovino tiene curva de temperatura. El ovino y el porcino
  *   tienen **rangos publicados sin respuesta térmica** (tablas 4 y 5 de AS1763).
- *   El equino y el caprino **no tienen fuente de consumo en este módulo** y
- *   conservan el valor declarado en `categorias.ts`, diciéndolo.
+ *   El equino y el caprino conservan el valor declarado en `categorias.ts`. Para
+ *   el caballo adulto, el potro y la cabra hay algo publicado, pero son valores
+ *   sueltos y no una curva: van al lado de lo declarado (`PUBLICADO`) y no entran
+ *   en la cuenta. El potrillo al pie no tiene nada publicado, y se dice.
  * - No cubre vaca lechera en producción (ver la tabla 2 de AS1763, que llega a
  *   36 a 41 galones por día) ni animales en confinamiento con dieta húmeda.
  *
@@ -285,11 +287,54 @@ export const FUENTE_TABLA =
 export const FUENTE_RANGOS =
   'Meehan et al., «Livestock Water Requirements», NDSU Extension AS1763 (2026), tablas 4 y 5.';
 
+export const FUENTE_EQUINOS =
+  'NRC (2007), Nutrient Requirements of Horses, 6.ª ed. rev., en Meehan et al., '
+  + '«Livestock Water Requirements», NDSU Extension AS1763 (2026), tabla 3.';
+
+export const FUENTE_CAPRINOS =
+  'Van Saun, «Nutritional Requirements of Goats», MSD Veterinary Manual (rev. 2025).';
+
+export interface PublicadoAgua {
+  /** A qué animal corresponde lo publicado. Se traduce. */
+  clase:     string;
+  min_l_dia: number;
+  max_l_dia: number;
+  /** La cita. No se traduce. */
+  fuente:    string;
+}
+
+/**
+ * Lo que sí está publicado para las categorías cuyo consumo es declarado.
+ *
+ * **No entra en ninguna cuenta.** Los caballos tienen nueve valores sueltos
+ * —entre dos y tres temperaturas por estado— y la cabra, un rango sin
+ * temperatura: con eso no se arma una curva sin inventar la mitad. Lo que
+ * permiten es decir dónde cae lo declarado, y cae siempre adentro o por encima,
+ * que es el lado seguro de una represa.
+ */
+export const PUBLICADO: Record<string, PublicadoAgua> = {
+  // 8,1 gal: yegua preñada a 68 °F. 21,7 gal: trabajo moderado a 95 °F. En
+  // reposo son 8,2 a 68 °F y 12,7 a 86 °F.
+  equino_adulto: {
+    clase: 'caballo adulto de 500 kg, según el calor, el trabajo y la lactancia',
+    min_l_dia: redondear(8.1 * GALON_L), max_l_dia: redondear(21.7 * GALON_L), fuente: FUENTE_EQUINOS,
+  },
+  // 4,8 gal a 14 °F y 5,0 a 68 °F: no hay ningún valor con calor.
+  equino_crecimiento: {
+    clase: 'potro de un año y 300 kg, sin calor',
+    min_l_dia: redondear(4.8 * GALON_L), max_l_dia: redondear(5.0 * GALON_L), fuente: FUENTE_EQUINOS,
+  },
+  caprino: {
+    clase: 'cabra que no está criando; en lactancia toma más',
+    min_l_dia: 1.5, max_l_dia: 3.3, fuente: FUENTE_CAPRINOS,
+  },
+};
+
 /** De dónde salió el número, para que la UI pueda decirlo sin adivinar. */
 export type OrigenAgua =
   | { tipo: 'tabla'; clase: ClaseAgua; serie_lb: number; extrapoladoPorCalor: boolean; pesoFueraDeTabla: boolean }
   | { tipo: 'rango'; clase: string; min_l_dia: number; max_l_dia: number }
-  | { tipo: 'declarado' };
+  | { tipo: 'declarado'; publicado?: PublicadoAgua };
 
 export interface AguaAnimal {
   /** Litros por cabeza y por día de agua **total** (bebida más la del alimento). */
@@ -347,9 +392,10 @@ export function aguaAnimal(cat: CategoriaAnimal, tempC: number): AguaAnimal {
     };
   }
 
-  // Equinos y caprinos: sin fuente de consumo en este módulo. Se conserva lo
-  // declarado y se dice que es declarado, que es la regla del silencio.
-  return { total_l_dia: cat.agua_l_dia, origen: { tipo: 'declarado' }, fuente: '' };
+  // Equinos y caprinos: se conserva lo declarado y se dice que es declarado, con
+  // lo publicado al lado si lo hay.
+  const publicado = PUBLICADO[cat.id];
+  return { total_l_dia: cat.agua_l_dia, origen: { tipo: 'declarado', ...(publicado && { publicado }) }, fuente: '' };
 }
 
 function redondear(l: number): number {

@@ -7,9 +7,12 @@
  * cortes y rellenos. Los pies convertidos a metros se escriben como la fuente
  * los da, en pies, para que el test se pueda leer contra el manual.
  */
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, it, expect } from 'vitest';
+import { PlanillaDeReplanteo } from '../../../components/EntregasDePapel';
 import {
-  progresivaTexto, varillaDeRasante, corteOrelleno, armarPlanilla, planillaDeCierre,
+  fechaDelDia, progresivaTexto, varillaDeRasante, corteOrelleno, armarPlanilla, planillaDeCierre,
   INTERVALO_ESTACA_MAX_M, MOJON_CADA_M, ESTACION_M,
   PRECISION_TIERRA_M, PRECISION_ESTRUCTURA_M,
   type PuntoEje,
@@ -308,5 +311,20 @@ describe('la planilla del cierre perimetral', () => {
   it('no sale sin separación de postes, porque la separación es el dato de la planilla', () => {
     expect(planillaDeCierre({ mojones: cuadrado(200), separacionPostes_m: 0 })).toBeNull();
     expect(planillaDeCierre({ mojones: [{ lat: 0, lng: 0 }], separacionPostes_m: 6 })).toBeNull();
+  });
+});
+
+describe('la fecha de la planilla', () => {
+  it('ES EL DÍA DE QUIEN IMPRIME, TAMBIÉN DESPUÉS DE LAS 21', () => {
+    // Sin zona, `Date` toma la hora de la máquina: en UTC esto ya es el 31.
+    expect(fechaDelDia(new Date(2026, 11, 30, 23, 30))).toBe('2026-12-30');
+    expect(fechaDelDia(new Date(2027, 0, 5, 0, 5))).toBe('2027-01-05');
+  });
+
+  it('en el informe lleva la del informe, y no la del día en que se abre', () => {
+    const mojones = [[0, 0], [0, 0.001], [0.001, 0.001], [0.001, 0]]
+      .map(([lat, lng], i) => ({ lat: lat!, lng: lng!, id: `m${i}`, numero: i + 1 }));
+    const h = renderToStaticMarkup(createElement(PlanillaDeReplanteo, { mojones, fecha: '2026-03-04T15:00:00.000Z' }));
+    expect(h.replace(/<[^>]+>/g, '')).toContain('Replanteo de construcción · 4 de marzo de 2026 ·');
   });
 });

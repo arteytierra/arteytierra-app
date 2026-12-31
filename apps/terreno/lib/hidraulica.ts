@@ -58,6 +58,12 @@ export interface RedAguaInputs {
   /** Sumar el caudal continuo del sector de riego ya calculado. */
   sumarRiego?:   boolean;
   /**
+   * El riego sale directo del caño, sin un tanque en el sector que se llene las
+   * 24 horas. Entonces el caño lleva el caudal de las horas de riego y no el
+   * continuo: con 8 horas por día, el triple.
+   */
+  riegoDirecto?: boolean;
+  /**
    * Cuántas viviendas IGUALES alimenta esta red. Con más de una entra el
    * coeficiente de simultaneidad entre viviendas (`simultaneidadConjunto`), que
    * es el que hace que la red de un loteo no se dimensione como N redes de una.

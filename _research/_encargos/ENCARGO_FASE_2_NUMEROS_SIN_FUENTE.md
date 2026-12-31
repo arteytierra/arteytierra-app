@@ -4,6 +4,29 @@
 `C:\Arte y Tierra\encargos-gpt\entregas\numeros\NN.json` — carpeta nueva, el
 primer lote es el **01**.*
 
+## Cómo quedó cada lote (30/12/2026)
+
+| Lote | Estado | Dónde |
+|---|---|---|
+| 01 · Triángulo textural | Cerrado | `lib/textura.ts`, las doce clases |
+| 02 · Eficiencia de aplicación | Cerrado: los once valores caen adentro de lo publicado y no se movió ninguno. Nebulización usa una fila prestada y lo dice | `SISTEMAS` en `lib/riego.ts`; UNL EC732 (2011) y FAO (Phocaides, 2007) |
+| 03 · Pérdida por conducción | Cerrado: se elige cómo llega el agua; sin eso no se descuenta y se avisa | `eficienciaConduccion` en `lib/riego.ts`; FAO, Training Manual n.º 4, anexo I, tabla 7 |
+| 04 · Agua de equinos y caprinos | Cerrado sin mover los valores: se muestran al lado del rango publicado. Del potrillo al pie no hay nada publicado | `PUBLICADO` en `lib/aguaGanado.ts`; NRC (2007) en NDSU AS1763, y MSD Veterinary Manual |
+| 05 · Equivalente vaca del caprino | **Abierto, lo decide Jonatan**: INTA Bariloche da 0,17 y acequia usa 0,12 en `categorias.ts` y 0,17 en `masterplan.ts` | ver abajo |
+| 06 · Postes de alambrado | Cerrado | `TABLA_CIERRE_382` en `lib/materiales.ts`; NRCS, código 382 |
+| 07 · Demanda de la huerta | Cerrado: el valor sigue siendo un orden de magnitud y ahora la pantalla lo dice, con lo que da la FAO para el mes pico | `CONSUMO_REFS.huerta` en `lib/captacion.ts`; FAO, Training Manual n.º 3, tabla 5 |
+| 08 · Simultaneidad del riego | Cerrado: no hay simultaneidad que estimar, los sectores se turnan. La red puede dimensionarse con el caudal de las horas de riego | `calcularRiego` y `RedServiciosPanel`; FAO (Phocaides, 2007), capítulo 6 |
+
+**Lo que se leyó para el lote 05.** Somlo y Bonvissuto (INTA Bariloche, 2006),
+«Factores de conversión entre caprinos y sp. simpátricas en sierras y mesetas
+occidentales»: caprino 0,17, ovino 0,2, con la vaca de 450 kg que come 12 kg de
+materia seca por día
+(<https://www.produccion-animal.com.ar/produccion_y_manejo_pasturas/pastoreo%20sistemas/118-SIMPATRICAS.pdf>).
+*Ciencia Veterinaria*, edición especial de diciembre de 2021: el equivalente
+cabra es un animal de 40 kg que come el 3 % de su peso, 1,2 kg de materia seca,
+que son 2,4 Mcal; sobre las 18,54 del EV da 0,13, y es la cabra sola
+(<http://dx.doi.org/10.19137/cienvet2021esp01-02>).
+
 ---
 
 ## Qué es esto y por qué importa
