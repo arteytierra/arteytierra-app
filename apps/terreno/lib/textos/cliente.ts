@@ -15,6 +15,7 @@ import type { Locale } from '@arteytierra/i18n/config';
  * que en el campo y sin señal sigue estando.
  */
 const APARTE: Partial<Record<Locale, () => Promise<Catalogo>>> = {
+  en: async () => (await import('./en')).en,
   pt: async () => (await import('./pt')).pt,
 };
 

@@ -559,6 +559,8 @@ export const pt: Catalogo = {
   'Curva': 'Curva',
   'Polígono': 'Polígono',
   'Cota': 'Cota',
+  // La altura de un sitio de represa. «Cota» es la medida dibujada: en inglés son dos palabras.
+  'Elevación': 'Elevação',
   'Punto': 'Ponto',
   'Rectángulo': 'Retângulo',
   'Mano libre': 'Mão livre',
@@ -1704,6 +1706,8 @@ export const pt: Catalogo = {
   'Transformar': 'Transformar',
   'Redond.': 'Arred.',
   'Espejo': 'Espelho',
+  // La herramienta de dibujo; «Espejo» es el de agua.
+  'Espejar': 'Espelhar',
   'Rectangular': 'Retangular',
   'Notas': 'Notas',
   'Coordenadas': 'Coordenadas',

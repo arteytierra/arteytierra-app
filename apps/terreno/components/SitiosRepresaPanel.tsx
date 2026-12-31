@@ -89,7 +89,7 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
                 <Mini label={t('Espejo')} valor={`${formatearNumero(s.area_ha, locale)} ha`} />
                 <Mini label={t('Ancho muro')} valor={`${formatearNumero(s.ancho_muro_m, locale)} m`} />
                 <Mini label={t('Altura')} valor={`${formatearNumero(s.altura_m, locale)} m`} />
-                <Mini label={t('Cota')} valor={`${formatearNumero(s.elev, locale)} m`} />
+                <Mini label={t('Elevación')} valor={`${formatearNumero(s.elev, locale)} m`} />
               </div>
               {/* Sólo el pin del muro. El espejo se llegó a dibujar como
                   polígono, pero el contorno sale del relieve global (~30 m) y a

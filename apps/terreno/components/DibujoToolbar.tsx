@@ -525,7 +525,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
       </div>
 
       <div className="flex items-center gap-1">
-        <span className="text-[8px] text-ink-700/40 mr-auto">{t('Espejo')}</span>
+        <span className="text-[8px] text-ink-700/40 mr-auto">{t('Espejar')}</span>
         <button className="w-6 h-6 rounded flex items-center justify-center bg-bone-100 hover:bg-bone-200 text-ink-700 transition-colors"
           title={t('Espejo horizontal')} onClick={() => onTransformar({ op: 'espejo', eje: 'vertical' })}>
           <FlipHorizontal2 className="w-3.5 h-3.5" />

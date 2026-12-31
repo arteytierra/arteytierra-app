@@ -9,6 +9,8 @@
  *
  * - `pt.ts`: el catálogo portugués. Pesa más de un mega y no se importa suelto:
  *   lo traen los dos archivos que siguen.
+ * - `en.ts`: el catálogo inglés, a medio escribir y apagado. Lo que le falta sale
+ *   en castellano.
  * - `servidor.ts`: `textos(locale)`, para las páginas y las rutas.
  * - `cliente.ts`: `useTextosDe(locale)`, para el componente cliente que recibe
  *   el idioma por prop. Baja el catálogo aparte y sólo si hace falta. De ahí

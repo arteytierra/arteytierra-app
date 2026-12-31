@@ -1,0 +1,144 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { marcasDe, partirEnfasis } from '@arteytierra/i18n/catalogo';
+import { describe, expect, it } from 'vitest';
+import { idKeyline, nombreDeCapa, PLANTILLA_KEYLINE } from '@/lib/capasUsuario';
+import { LOCALES_CON_INTERFAZ } from '@/lib/idiomas';
+import { en } from '@/lib/textos/en';
+import { pt } from '@/lib/textos/pt';
+import { textos } from '@/lib/textos/servidor';
+
+/**
+ * El catálogo inglés, mientras se escribe.
+ *
+ * Que cada oración de la pantalla esté en el catálogo lo cuida
+ * `textos.test.ts` sobre el portugués, que está entero. Acá se compara contra
+ * ése: toda clave inglesa tiene que existir allá, y una sección empezada tiene
+ * que estar terminada. Cuando el inglés esté completo, `A_MEDIAS` se vacía y
+ * la comparación pasa a ser de los dos catálogos enteros.
+ */
+
+/** Las secciones de `pt.ts` de las que el inglés trae sólo una parte. */
+const A_MEDIAS: readonly string[] = [
+  // Los nombres de las carpetas de la Escala, que el panel de capas ya muestra.
+  '2d-17 · La red de servicios',
+  '2d-38c · el master plan por etapas',
+];
+
+/** Lo que en inglés se escribe igual que en castellano. */
+const IGUALES = new Set([
+  'Swale {n} ({cota} m · {volumen} m³)',
+  'Mercado Pago · Argentina (AR$)',
+  'Master plan',
+  'help shortcuts',
+  'Ctrl + Shift + Z',
+]);
+
+const leer = (rel: string) => readFileSync(resolve(__dirname, '../../..', rel), 'utf8');
+
+/** Las claves de un catálogo, por sección, leídas del archivo. */
+function secciones(rel: string): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  let actual = '';
+  for (const linea of leer(rel).split('\n')) {
+    if (/^\s*\/\/ ?─{2,}/.test(linea)) {
+      actual = linea.replace(/─+/g, '').replace(/^[\s/]+|[\s/]+$/g, '');
+      out.set(actual, []);
+    }
+    const clave = /^ {2}('(?:[^'\\]|\\.)*')\s*:/.exec(linea)?.[1];
+    if (clave) out.get(actual)!.push(clave);
+  }
+  return out;
+}
+
+const pares = Object.entries(en);
+
+describe('el catálogo inglés', () => {
+  it('ESTÁ APAGADO MIENTRAS NO ESTÉ ENTERO', () => {
+    const completo = Object.keys(pt).every(k => k in en);
+    if (!completo) expect(LOCALES_CON_INTERFAZ).not.toContain('en');
+  });
+
+  it('CADA CLAVE EXISTE EN EL PORTUGUÉS, QUE ES EL QUE SIGUE A LA PANTALLA', () => {
+    expect(pares.length).toBeGreaterThan(1300);
+    expect(pares.map(([es]) => es).filter(es => !(es in pt))).toEqual([]);
+  });
+
+  it('UNA SECCIÓN EMPEZADA ESTÁ TERMINADA', () => {
+    const deEn = secciones('lib/textos/en.ts');
+    const dePt = secciones('lib/textos/pt.ts');
+    const faltan: string[] = [];
+    for (const [nombre, claves] of deEn) {
+      expect(dePt.has(nombre), nombre).toBe(true);
+      const tiene = new Set(claves);
+      const sin = dePt.get(nombre)!.filter(k => !tiene.has(k));
+      if (A_MEDIAS.includes(nombre)) expect(sin.length, `${nombre} ya está entera`).toBeGreaterThan(0);
+      else faltan.push(...sin.map(k => `${nombre}: ${k}`));
+    }
+    expect(faltan).toEqual([]);
+  });
+
+  it('NINGUNA CLAVE ESTÁ ESCRITA DOS VECES', () => {
+    const claves = [...secciones('lib/textos/en.ts').values()].flat();
+    expect(claves.filter((k, i) => claves.indexOf(k) !== i)).toEqual([]);
+  });
+
+  it('LAS MARCAS Y EL ÉNFASIS SOBREVIVEN', () => {
+    const fuertes = (s: string) => partirEnfasis(s).filter(t => t.fuerte).length;
+    for (const [es, trad] of pares) {
+      expect(marcasDe(trad).sort(), es).toEqual(marcasDe(es).sort());
+      expect(fuertes(trad), es).toBe(fuertes(es));
+      expect((trad.match(/\*/g) ?? []).length % 2, es).toBe(0);
+    }
+  });
+
+  it('LOS NÚMEROS SON LOS MISMOS, CON EL PUNTO DE DECIMAL', () => {
+    // El que miente: «0,8 %» que sale «0,8%» son ocho, y nadie lo ve.
+    const alReves = (n: string) => n.replace(/[.,]/g, c => (c === '.' ? ',' : '.'));
+    const cifras = (s: string) => (s.match(/\d+(?:[.,]\d+)*/g) ?? []).sort();
+    for (const [es, trad] of pares) {
+      // Una coordenada ya se escribe con punto en los dos idiomas, y el número
+      // de una ley no es una cantidad.
+      const esperadas = cifras(es).map(n =>
+        /^\d{2}\.\d{6}$/.test(n) || n === '24.240' ? n : alReves(n));
+      expect(cifras(trad), es).toEqual(esperadas.sort());
+    }
+  });
+
+  it('EMPIEZA Y TERMINA CON LOS MISMOS ESPACIOS', () => {
+    // « · {ha} ha» se pega a lo que viene antes.
+    const bordes = (s: string) => [/^\s*/.exec(s)![0], /\s*$/.exec(s)![0]];
+    for (const [es, trad] of pares) {
+      expect(trad.trim().length, es).toBeGreaterThan(0);
+      expect(bordes(trad), es).toEqual(bordes(es));
+    }
+  });
+
+  it('LO QUE NO SE TRADUCE SIGUE AHÍ', () => {
+    for (const [es, trad] of pares) {
+      for (const plan of ['Semilla', 'Profesional', 'Estudio']) {
+        if (es.includes(plan) && es !== 'Plano Profesional') expect(trad, es).toContain(plan);
+      }
+      if (es.includes('Ley 24.240')) expect(trad, es).toContain('Ley 24.240');
+    }
+  });
+
+  it('NO QUEDÓ CASTELLANO', () => {
+    const letras = /[áéíóúñ¿¡«»]/i;
+    const propios = /Ana Pérez|Köppen/g;
+    expect(pares.filter(([, trad]) => letras.test(trad.replace(propios, ''))).map(([es]) => es))
+      .toEqual([]);
+    const palabras = (s: string) => (s.replace(/\{\w+\}/g, ' ').match(/\p{L}{3,}/gu) ?? []).length;
+    expect(pares.filter(([es, trad]) => es === trad && palabras(es) > 1 && !IGUALES.has(es))
+      .map(([es]) => es)).toEqual([]);
+  });
+
+  it('EL AVISO DE RESTAURAR PROMETE LOS NOMBRES QUE VAN A QUEDAR', () => {
+    const [, aviso] = pares.find(([es]) => es.startsWith('Crea las 8 carpetas'))!;
+    PLANTILLA_KEYLINE.forEach((nombre, i) => {
+      const enElPanel = nombreDeCapa({ id: idKeyline(i), nombre: `${i + 1} · ${nombre}` }, textos('en'));
+      expect(enElPanel).toBe(`${i + 1} · ${en[nombre]}`);
+      expect(aviso).toContain(en[nombre]);
+    });
+  });
+});

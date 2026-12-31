@@ -15,7 +15,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import ts from 'typescript';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Locale } from '@arteytierra/i18n/config';
 import { traductor } from '@arteytierra/i18n/catalogo';
 import { leerNumeroEscrito, leerNumeroHasta, numeroParaEditar } from '@arteytierra/i18n/numeroEscrito';
@@ -27,6 +27,8 @@ import { azimutARumbo } from '@/lib/geometria';
 import type { InformeData } from '@/lib/informe';
 import type { RiegoResumen } from '@/lib/riego';
 import { oracionEn, traducirAviso } from '@/lib/textos';
+import { cargarCatalogo } from '@/lib/textos/cliente';
+import { en } from '@/lib/textos/en';
 import { pt } from '@/lib/textos/pt';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({}), usePathname: () => '/', useSearchParams: () => new URLSearchParams() }));
@@ -93,8 +95,8 @@ describe('toda pantalla dice en qué idioma escribe el número', () => {
   });
 });
 
-/** Lo que el castellano escribe a mano adentro de una oración: «(9,1 m)». Se traduce con el texto. */
-const A_MANO = Object.keys(pt).flatMap(k => k.split(/\{[^}]+\}|\*/)).map(x => x.trim())
+/** Lo que el catálogo escribe a mano adentro de una oración: «(9,1 m)». Lo cuida `textosEn.test.ts`. */
+const A_MANO = [...Object.keys(pt), ...Object.values(en)].flatMap(k => k.split(/\{[^}]+\}|\*/)).map(x => x.trim())
   .filter(x => /\d[.,]\d/.test(x) && /[a-záéíóúñ]{3}/i.test(x)).sort((a, b) => b.length - a.length);
 
 /** Lo impreso, renglón por renglón, sin lo escrito a mano ni los «§1.2» de una cita. */
@@ -125,6 +127,8 @@ const conSigno = (x: string) => (x.match(/\d[\d.,]*\d/g) ?? []).filter(n => /[.,
 const alReves = (n: string) => n.replace(/[.,]/g, c => (c === '.' ? ',' : '.'));
 
 describe('el informe dibujado en inglés', () => {
+  beforeAll(() => cargarCatalogo('en'));
+
   it('NO TRAE NINGÚN NÚMERO A LA CASTELLANA', () => {
     const es = renglones('es').map(conSigno), en = renglones('en').map(conSigno);
     expect(es.flat().length).toBeGreaterThan(20);

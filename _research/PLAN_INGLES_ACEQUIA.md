@@ -83,6 +83,15 @@ Cada una con sus pruebas y publicada con el inglés apagado:
 3. producción, diseño, plano, materiales y las entregas de papel;
 4. el informe, la guía y las legales, donde sigue rigiendo el castellano.
 
+**Tanda 1 hecha el 31/12/2026:** 1.331 entradas en `apps/terreno/lib/textos/en.ts`, con el
+inglés apagado. Entraron además los carteles del mapa, el pago, los asientos, el
+asistente y el prediagnóstico. Dos claves decían en inglés dos cosas distintas y se
+separaron: «Cota» (la medida dibujada, *dimension*; la altura de un sitio de represa pasó a
+«Elevación») y «Espejo» (el de agua; la herramienta de dibujo pasó a «Espejar»). En cada
+tanda conviene buscarlas antes de traducir. `textosEn.test.ts` exige que una sección
+empezada esté terminada y que los números sean los mismos; `palabrasEn.test.ts` prohíbe
+las palabras que engañan y la ortografía de Estados Unidos.
+
 Los catálogos van en archivos aparte, así que quien usa la app en castellano no baja nada
 de más.
 
