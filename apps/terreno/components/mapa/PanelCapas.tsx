@@ -32,7 +32,7 @@ import type { Sector } from '@/lib/sectores';
 import { TIPOS_SECTOR } from '@/lib/sectores';
 import type { CapasVisibles } from '../MapLeaflet';
 import type { Tab } from './riel';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso } from '@/lib/textos';
 /**
  * El panel de capas de /mapa —el árbol tipo Photoshop— y las filas que lo
@@ -216,6 +216,7 @@ export function PanelCapas({
   onResetTerrariumRango,
   bitacora,
 }: PanelCapasProps) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   // El énfasis de este panel ya venía en `<strong>`; se lo pasa explícito para
@@ -494,7 +495,7 @@ export function PanelCapas({
                       <button key={v}
                         onClick={() => setIntervaloContorno(v)}
                         className={`text-[9px] px-1.5 py-0.5 rounded font-mono font-semibold transition-colors ${intervaloContorno === v ? 'bg-moss-700 text-bone-50' : 'bg-bone-100 text-ink-700 hover:bg-bone-200'}`}
-                      >{v < 1 ? `${formatearNumero(v * 100)}cm` : `${formatearNumero(v)}m`}</button>
+                      >{v < 1 ? `${formatearNumero(v * 100, locale)}cm` : `${formatearNumero(v, locale)}m`}</button>
                     ))}
                     <button onClick={() => setIntervaloContorno(null)} className={`text-[9px] px-1.5 py-0.5 rounded font-semibold transition-colors ${intervaloContorno === null ? 'bg-moss-700 text-bone-50' : 'bg-bone-100 text-ink-700 hover:bg-bone-200'}`}>{t('Auto')}</button>
                   </div>
@@ -538,9 +539,9 @@ export function PanelCapas({
                   {fuenteRelieveNombre && (
                     <p className="text-[9px] text-moss-900 leading-relaxed">
                       {pasoRelieveM != null
-                        ? tr('Fuente: *{fuente}* (paso ≈ {paso}).', { fuente: fuenteRelieveNombre, paso: fmtPaso(pasoRelieveM) }, fuerte)
+                        ? tr('Fuente: *{fuente}* (paso ≈ {paso}).', { fuente: fuenteRelieveNombre, paso: fmtPaso(pasoRelieveM, locale) }, fuerte)
                         : tr('Fuente: *{fuente}*.', { fuente: fuenteRelieveNombre }, fuerte)}
-                      {' '}{t('Confiable hasta {piso}.', { piso: fmtPaso(pisoIntervalo) })}
+                      {' '}{t('Confiable hasta {piso}.', { piso: fmtPaso(pisoIntervalo, locale) })}
                     </p>
                   )}
                   {intervaloCurvas !== null && intervaloCurvas < pisoIntervalo && (
@@ -549,8 +550,8 @@ export function PanelCapas({
                       <span>
                         {!demPropio && fuenteRelieveNombre && pasoRelieveM != null
                           ? t('Por debajo de {piso} estas curvas ya no describen el terreno: el relieve es {fuente}, muestreado cada ~{paso}, y a esta escala lo que se dibuja es la interpolación.',
-                            { piso: fmtPaso(pisoIntervalo), fuente: fuenteRelieveNombre, paso: fmtPaso(pasoRelieveM) })
-                          : t('Por debajo de {piso} estas curvas ya no describen el terreno.', { piso: fmtPaso(pisoIntervalo) })}
+                            { piso: fmtPaso(pisoIntervalo, locale), fuente: fuenteRelieveNombre, paso: fmtPaso(pasoRelieveM, locale) })
+                          : t('Por debajo de {piso} estas curvas ya no describen el terreno.', { piso: fmtPaso(pisoIntervalo, locale) })}
                         {' '}{tr('Sirve para intuir la forma, *no para replantear*.', undefined, fuerte)}
                         {/* El camino del menú no se escribe a mano: se interpola
                             de los mismos rótulos que dibuja la barra, así no
@@ -566,7 +567,7 @@ export function PanelCapas({
                   )}
                   {corrimientoCurvas && (
                     <Cautela claim={corrimientoCurvas.corrimiento_m != null
-                      ? t('Estas curvas pueden estar corridas hasta {cuanto} en horizontal.', { cuanto: fmtPaso(corrimientoCurvas.corrimiento_m) })
+                      ? t('Estas curvas pueden estar corridas hasta {cuanto} en horizontal.', { cuanto: fmtPaso(corrimientoCurvas.corrimiento_m, locale) })
                       : t('En terreno plano estas curvas no tienen una posición definida.')}>
                       {traducirAviso(t, corrimientoCurvas.lectura)}
                       {' '}{t('El intervalo dice cada cuántos metros de altura se dibuja una curva; esto dice cuánto puede estar corrida de lugar. Son dos cosas distintas, y bajar el intervalo no mejora esto.')}
@@ -646,7 +647,7 @@ export function PanelCapas({
                           : t('{min}–{max} t/ha/año', { min: p.min_t_ha, max: p.max_t_ha })}
                       </span>}
                     </span>
-                    <span className="text-[10px] text-ink-700/50 tabular-nums shrink-0">{formatearNumero(r?.pct ?? 0)}% · {formatearNumero(r?.ha ?? 0)} ha</span>
+                    <span className="text-[10px] text-ink-700/50 tabular-nums shrink-0">{formatearNumero(r?.pct ?? 0, locale)}% · {formatearNumero(r?.ha ?? 0, locale)} ha</span>
                   </div>
                 );
               })}

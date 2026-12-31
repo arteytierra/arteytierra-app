@@ -117,3 +117,34 @@ export function formatearSinRedondear(valor: number, locale: Locale = DEFAULT_LO
 export function formatearEntero(valor: number, locale: Locale = DEFAULT_LOCALE): string {
   return formatearNumero(Math.round(valor), locale, { decimalesMax: 0 });
 }
+
+/**
+ * Un número a la castellana que ocupa todo el texto, con o sin su unidad detrás.
+ *
+ * Los miles van siempre separados, así que «2026» no entra: es un año. Y tiene
+ * que ser el texto entero, así que «Ley 24.240» y «FAO 56, §4.2» tampoco.
+ */
+const ESCRITO_EN_CASTELLANO = /^([~±+-]?)(\d{1,3}(?:\.\d{3})*)(?:,(\d+))?(?=$| ?[^\s\d.,]\S{0,7}$)/;
+
+const PROGRESIVA = /^\d+\+\d{2},\d+$/;
+
+/**
+ * Lo que un motor ya escribió en castellano, con los signos de otro idioma.
+ *
+ * Un motor no sabe en qué idioma se lo va a leer, y muchos mandan el número ya
+ * escrito —«1.418,4», «0,45 m»— porque los decimales los decide el cálculo. En
+ * inglés eso se lee mil veces menos. Se corrige en el borde, una vez, y con los
+ * mismos decimales que eligió el motor.
+ *
+ * Sólo vale para texto que **salió de un motor**: pasarle uno que ya está en
+ * inglés lo da vuelta de nuevo.
+ */
+export function reescribirNumero(texto: string, locale: Locale = DEFAULT_LOCALE): string {
+  if (locale === DEFAULT_LOCALE) return texto;
+  // Una progresiva de topografía, «9+08,30»: no lleva miles, sólo el decimal.
+  if (PROGRESIVA.test(texto)) return texto.replace(',', formatearNumero(0.5, locale).charAt(1));
+  return texto.replace(ESCRITO_EN_CASTELLANO, (_, signo: string, entera: string, decimal?: string) =>
+    signo + formatearNumero(
+      Number(`${entera.replace(/\./g, '')}.${decimal ?? 0}`), locale, { decimales: decimal?.length ?? 0 },
+    ));
+}

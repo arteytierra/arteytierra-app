@@ -1,3 +1,4 @@
+import type { Locale } from '@arteytierra/i18n/config';
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import L from 'leaflet';
 import type { Pin } from '@/lib/pines';
@@ -161,8 +162,8 @@ export function crearIconoTexto(texto: string, color: string, tamano: number, se
   return icon;
 }
 
-export function crearIconoLindero(longitud: number, rumbo: string): L.DivIcon {
-  const key = `${longitud.toFixed(0)}-${rumbo}`;
+export function crearIconoLindero(longitud: number, rumbo: string, locale: Locale): L.DivIcon {
+  const key = `${longitud.toFixed(0)}-${rumbo}-${locale}`;
   const cached = _cTexto.get(`lind-${key}`);
   if (cached) return cached;
   const icon = L.divIcon({
@@ -172,7 +173,7 @@ export function crearIconoLindero(longitud: number, rumbo: string): L.DivIcon {
       padding:1px 4px;border-radius:3px;white-space:nowrap;
       box-shadow:0 1px 3px rgba(0,0,0,0.2);border:1px solid rgba(0,0,0,0.08);
       text-align:center;line-height:1.4;
-    ">${formatearDecimales(longitud, 0)} m<br/><span style="color:#5D4037;font-size:7px;">${rumbo}</span></div>`,
+    ">${formatearDecimales(longitud, 0, locale)} m<br/><span style="color:#5D4037;font-size:7px;">${rumbo}</span></div>`,
     className: '',
     iconSize: undefined,
     iconAnchor: [0, 0],
@@ -215,11 +216,11 @@ export function iconoSunEvent(color: string, hora: number): L.DivIcon {
   });
 }
 
-export function iconoNoon(color: string, elevacion: number, labelCorto: string): L.DivIcon {
+export function iconoNoon(color: string, elevacion: number, labelCorto: string, locale: Locale): L.DivIcon {
   return L.divIcon({
     html: `<div style="display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;">
       <div style="font-size:16px;line-height:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.5));">☀</div>
-      <span style="font-size:8px;font-weight:700;color:${color};font-family:sans-serif;white-space:nowrap;background:rgba(255,255,255,0.9);padding:0 3px;border-radius:2px;line-height:1.4;box-shadow:0 1px 3px rgba(0,0,0,0.18);">${labelCorto} · ${formatearDecimales(elevacion, 0)}°</span>
+      <span style="font-size:8px;font-weight:700;color:${color};font-family:sans-serif;white-space:nowrap;background:rgba(255,255,255,0.9);padding:0 3px;border-radius:2px;line-height:1.4;box-shadow:0 1px 3px rgba(0,0,0,0.18);">${labelCorto} · ${formatearDecimales(elevacion, 0, locale)}°</span>
     </div>`,
     className: '',
     iconSize: [72, 28],

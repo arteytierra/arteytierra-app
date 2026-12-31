@@ -15,7 +15,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Mojon } from '@/lib/types';
 import { construirVectores3D, type DatosVectores } from '@/lib/vectores3d';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 interface Props extends DatosVectores {
   mojones: Mojon[];
@@ -25,6 +25,7 @@ interface Props extends DatosVectores {
 }
 
 export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const relieve = useTextoRelieve();
   const { mojones } = datos;
@@ -395,7 +396,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
           <input type="range" min={1} max={4} step={0.1} value={exag}
             onChange={e => setExag(parseFloat(e.target.value))}
             className="w-20 accent-sun-400" />
-          <span className="font-mono w-7">{formatearDecimales(exag, 1)}×</span>
+          <span className="font-mono w-7">{formatearDecimales(exag, 1, locale)}×</span>
         </label>
         <span className="text-bone-50/40 text-xs">·</span>
         {/* Girar la escena (rumbo de la cámara). */}

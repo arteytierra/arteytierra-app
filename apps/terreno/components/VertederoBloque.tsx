@@ -16,7 +16,7 @@
 import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { Info, TriangleAlert, Check, ArrowRightFromLine } from 'lucide-react';
 import type { LadoVertedero, CandidatoVertedero } from '@/lib/ladoDeObra';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 const APTITUD: Record<CandidatoVertedero['pendiente']['aptitud'], { rotulo: string; clase: string }> = {
   natural:        { rotulo: 'sirve sin excavar',  clase: 'text-moss-700' },
@@ -39,6 +39,7 @@ export interface Props {
 }
 
 export function VertederoBloque({ vertedero: v, rotuloA, rotuloB }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -74,9 +75,9 @@ export function VertederoBloque({ vertedero: v, rotuloA, rotuloB }: Props) {
                   {rotulo(c.extremo)}
                 </span>
                 <span className="font-mono font-bold text-ink-900">
-                  {formatearHasta(c.camino.pendiente_media_pct, 2)} %
+                  {formatearHasta(c.camino.pendiente_media_pct, 2, locale)} %
                 </span>
-                <span className="text-ink-700/45"> · {formatearNumero(c.camino.largo_m)} m</span>
+                <span className="text-ink-700/45"> · {formatearNumero(c.camino.largo_m, locale)} m</span>
                 <br />
                 <span className={`${ap.clase} font-medium`}>{t(ap.rotulo)}</span>
                 <span className="text-ink-700/40"> · {t(CORTE[c.camino.motivoCorte])}</span>

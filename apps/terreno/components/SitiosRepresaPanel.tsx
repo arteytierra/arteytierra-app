@@ -12,7 +12,7 @@ import { Loader2, Sparkles, MapPin, Waves, Check } from 'lucide-react';
 import { sugerirSitiosRepresa, bboxDeMojones, type SitioRepresa } from '@/lib/cuencaHidro';
 import { volumenM3, volumenEnLitros, miles } from '@/lib/unidades';
 import type { Mojon } from '@/lib/types';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 /**
  * La búsqueda de sitios tarda y pega contra el DEM: se guarda el resultado, no
@@ -32,6 +32,7 @@ interface Props {
 }
 
 export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const [puestos, setPuestos] = useState<Set<number>>(new Set(inicial?.puestos ?? []));
   const [cargando, setCargando] = useState(false);
@@ -77,18 +78,18 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
               <div className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-moss-700 text-bone-50 text-[9px] font-bold flex items-center justify-center shrink-0">{i + 1}</span>
-                  <span className="font-mono text-sm font-bold text-moss-700">{formatearNumero(s.eficiencia)} : 1</span>
+                  <span className="font-mono text-sm font-bold text-moss-700">{formatearNumero(s.eficiencia, locale)} : 1</span>
                   <span className="text-[9px] text-ink-700/50">{t('agua/muro')}</span>
                 </span>
                 <span className="text-[9px] text-ink-700/55 shrink-0">{volumenEnLitros(s.volumen_agua_m3, t)}</span>
               </div>
               <div className="grid grid-cols-3 gap-1.5 text-[9px]">
-                <Mini label={t('Agua')} valor={volumenM3(s.volumen_agua_m3)} />
-                <Mini label={t('Muro')} valor={`${miles(s.volumen_muro_m3)} m³`} />
-                <Mini label={t('Espejo')} valor={`${formatearNumero(s.area_ha)} ha`} />
-                <Mini label={t('Ancho muro')} valor={`${formatearNumero(s.ancho_muro_m)} m`} />
-                <Mini label={t('Altura')} valor={`${formatearNumero(s.altura_m)} m`} />
-                <Mini label={t('Cota')} valor={`${formatearNumero(s.elev)} m`} />
+                <Mini label={t('Agua')} valor={volumenM3(s.volumen_agua_m3, locale)} />
+                <Mini label={t('Muro')} valor={`${miles(s.volumen_muro_m3, locale)} m³`} />
+                <Mini label={t('Espejo')} valor={`${formatearNumero(s.area_ha, locale)} ha`} />
+                <Mini label={t('Ancho muro')} valor={`${formatearNumero(s.ancho_muro_m, locale)} m`} />
+                <Mini label={t('Altura')} valor={`${formatearNumero(s.altura_m, locale)} m`} />
+                <Mini label={t('Cota')} valor={`${formatearNumero(s.elev, locale)} m`} />
               </div>
               {/* Sólo el pin del muro. El espejo se llegó a dibujar como
                   polígono, pero el contorno sale del relieve global (~30 m) y a

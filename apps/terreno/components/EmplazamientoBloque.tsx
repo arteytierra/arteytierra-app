@@ -58,17 +58,19 @@ import {
   type PropositoBuffer,
 } from '@/lib/emplazamiento';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import type { Locale } from '@arteytierra/i18n/config';
 
 interface Props {
   grilla: GrillaElevacion | null;
   acceso: { lat: number; lng: number } | null;
 }
 
-const n0 = (v: number) => formatearNumero(Math.round(v));
-const n1 = (v: number) => formatearHasta(v, 1);
+const n0 = (v: number, locale: Locale) => formatearNumero(Math.round(v), locale);
+const n1 = (v: number, locale: Locale) => formatearHasta(v, 1, locale);
 
 export function EmplazamientoBloque({ grilla, acceso }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const [proposito, setProposito] = useState<PropositoBuffer>('sedimento');
@@ -126,14 +128,14 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
           </span>
           <span className="font-mono text-sm font-bold text-ink-900">
             {t('{libre} de {total} ha', {
-              libre: n1(resumen.superficie_libre_ha),
-              total: n1(resumen.superficie_total_ha),
+              libre: n1(resumen.superficie_libre_ha, locale),
+              total: n1(resumen.superficie_total_ha, locale),
             })}
           </span>
         </div>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
           {tr('El {pct} % del predio, medido sobre la grilla densa con un paso de *{paso} m*. Son reglas de sí o no, no un puntaje.', {
-            pct: n0(pctLibre), paso: n1(resumen.paso_m),
+            pct: n0(pctLibre, locale), paso: n1(resumen.paso_m, locale),
           })}
         </p>
       </div>
@@ -141,8 +143,8 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
       {resumen.paso_m > 15 && (
         <p className="text-[9px] text-clay-700 leading-relaxed bg-clay-700/5 border border-clay-700/20 rounded-lg px-2 py-1.5">
           {tr('Este cálculo está corriendo sobre la grilla gruesa, con celdas de *{paso} m*, y el retiro más chico que pide la norma mide {minimo} m: no se puede medir un retiro de diez metros con una regla de {redondo}. Prendé las *curvas de nivel* en el mapa y la app baja el relieve fino; el bloque se recalcula solo.', {
-            paso: n1(resumen.paso_m), minimo: n1(bufferCauce('sedimento').m),
-            redondo: n0(resumen.paso_m),
+            paso: n1(resumen.paso_m, locale), minimo: n1(bufferCauce('sedimento').m, locale),
+            redondo: n0(resumen.paso_m, locale),
           })}
         </p>
       )}
@@ -158,7 +160,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
                 <div className="h-full bg-clay-700/70 rounded-full"
                   style={{ width: `${Math.min(100, r.pct)}%` }} />
               </div>
-              <span className="font-mono text-[10px] text-ink-900 w-10 text-right">{n1(r.pct)} %</span>
+              <span className="font-mono text-[10px] text-ink-900 w-10 text-right">{n1(r.pct, locale)} %</span>
             </div>
           ))}
         </div>
@@ -188,7 +190,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
           >
             {BUFFERS_CAUCE.map(b => (
               <option key={b.id} value={b.id}>
-                {t('{m} m — {para}', { m: n1(b.m), para: t(b.para) })}
+                {t('{m} m — {para}', { m: n1(b.m, locale), para: t(b.para) })}
               </option>
             ))}
           </select>
@@ -228,8 +230,8 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
       {ctx.celdas_cauce === 0 && (
         <p className="text-[9px] text-clay-700 leading-relaxed bg-clay-700/5 border border-clay-700/20 rounded-lg px-2 py-1.5">
           {tr('El criterio no encontró *ningún cauce* acá, así que no hay retiro aplicado. Con la pendiente mediana del predio ({pend} %) harían falta *{ha} ha* de cuenca para que se abra uno. Si hay una zanja o un arroyo a la vista, hay que marcarlo a mano: el umbral describe dónde el flujo concentra lo suficiente para incidir, no dónde hay agua.', {
-            pend: n1(ctx.pend_mediana_pct),
-            ha: n0(areaParaCauce(ctx.paso_m, Math.max(0.001, ctx.pend_mediana_pct / 100)) / 10_000),
+            pend: n1(ctx.pend_mediana_pct, locale),
+            ha: n0(areaParaCauce(ctx.paso_m, Math.max(0.001, ctx.pend_mediana_pct / 100)) / 10_000, locale),
           })}
         </p>
       )}
@@ -247,10 +249,10 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
           </p>
           <p className="text-[9px] text-ink-700/70 leading-relaxed">
             {tr('*El retiro no es un número.* Entre el primer escalón y el último hay un factor *{factor}* sobre el mismo arroyo, según para qué se lo ponga: frenar sedimento pide {sedimento} m y dar hábitat a mamíferos grandes pide {fauna} m. Y es *por orilla*: el corredor completo mide el doble. Ahora mismo se está aplicando *{actual} m*, que es el de {para}.', {
-              factor:    n1(factorEscaleraBuffer()),
-              sedimento: n1(bufferCauce('sedimento').m),
-              fauna:     n1(bufferCauce('fauna_grande').m),
-              actual:    n1(ancho_buffer.m),
+              factor:    n1(factorEscaleraBuffer(), locale),
+              sedimento: n1(bufferCauce('sedimento').m, locale),
+              fauna:     n1(bufferCauce('fauna_grande').m, locale),
+              actual:    n1(ancho_buffer.m, locale),
               para:      t(ancho_buffer.para),
             })}
           </p>
@@ -265,8 +267,8 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
           </p>
           <p className="text-[9px] text-ink-700/70 leading-relaxed">
             {tr('*Lo que este bloque no puede resolver.* El retiro necesita metros y la fuente global de relieve da treinta: el borde de la banda tiene una incertidumbre de ±{borde} m, que con un modelo global es más que el propio retiro mínimo. Y la pendiente de camino se juzga con el paso *efectivo* ({efectivo} m), porque el error publicado está en metros y muestrear más fino la misma fuente la empeora en vez de mejorarla. Las dos reglas piden resoluciones opuestas y el mismo modelo no puede dar las dos; donde hay DEM nacional el problema desaparece.', {
-              borde:    n1(resumen.incertidumbre_borde_m),
-              efectivo: n1(ctx.paso_efectivo_m),
+              borde:    n1(resumen.incertidumbre_borde_m, locale),
+              efectivo: n1(ctx.paso_efectivo_m, locale),
             })}
           </p>
           <p className="text-[9px] text-ink-700/70 leading-relaxed">

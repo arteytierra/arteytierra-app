@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { ChevronLeft, Home, Droplets, Route, CheckCircle2, AlertCircle } from 'lucide-react';
 import type { ResultadoSugerencias, CandidatoUbicacion } from '@/lib/sugerencias';
+import { useLocale } from '@/lib/contextoIdioma';
 
 interface Props {
   datos:               ResultadoSugerencias;
@@ -16,6 +17,7 @@ interface Props {
 export function SugerenciasPanel({
   datos, onAgregarPin, onAgregarCamino, onVolver,
 }: Props) {
+  const locale = useLocale();
   const relieve = useTextoRelieve();
   const [agregados, setAgregados] = useState<Set<string>>(new Set());
 
@@ -108,10 +110,10 @@ export function SugerenciasPanel({
                 <div className="grid grid-cols-2 gap-1.5">
                   <Stat label="Longitud" value={
                     datos.caminoInfo.longitud_m >= 1000
-                      ? `${formatearDecimales(datos.caminoInfo.longitud_m / 1000, 2)} km`
-                      : `${formatearNumero(datos.caminoInfo.longitud_m)} m`
+                      ? `${formatearDecimales(datos.caminoInfo.longitud_m / 1000, 2, locale)} km`
+                      : `${formatearNumero(datos.caminoInfo.longitud_m, locale)} m`
                   } />
-                  <Stat label="Pendiente media" value={`${formatearNumero(datos.caminoInfo.pendiente_media_pct)}%`} />
+                  <Stat label="Pendiente media" value={`${formatearNumero(datos.caminoInfo.pendiente_media_pct, locale)}%`} />
                 </div>
                 <p className="text-[9px] text-ink-700/50 italic leading-tight">
                   Trazado por divisoria de aguas — sigue crestas para evitar barro y erosión.

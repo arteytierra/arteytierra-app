@@ -10,7 +10,7 @@ import {
   pieDePerpendicular, puntoMasCercanoEnSegmento, anguloEnVertice,
 } from '@/lib/dibujos';
 import type { TipoDibujo } from '@/lib/dibujos';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 /** Punto candidato de snap (vértices, puntos medios, centros) */
 export interface PuntoSnap { lat: number; lng: number }
@@ -38,6 +38,7 @@ export function CadInteractivo({
   colorPreview:    string;
   onCursor?:       (lat: number, lng: number) => void;
 }) {
+  const locale = useLocale();
   const t = useTextos();
   const map = useMap();
   const [cursor, setCursor] = useState<{ lat: number; lng: number; snap: boolean } | null>(null);
@@ -111,21 +112,21 @@ export function CadInteractivo({
     const az = azimutGrados(base.lat, base.lng, cursor.lat, cursor.lng);
     if (tipoActivo === 'circulo') {
       radioPreview = d;
-      lineasInfo.push(`r = ${formatearLongitud(d)}`);
-      lineasInfo.push(t('área {area}', { area: formatearArea(Math.PI * d * d) }));
+      lineasInfo.push(`r = ${formatearLongitud(d, locale)}`);
+      lineasInfo.push(t('área {area}', { area: formatearArea(Math.PI * d * d, locale) }));
     } else {
-      lineasInfo.push(`${formatearLongitud(d)} · ${formatearDecimales(az, 0)}°`);
+      lineasInfo.push(`${formatearLongitud(d, locale)} · ${formatearDecimales(az, 0, locale)}°`);
       const va = verticesActivos;
       const conArea = tipoActivo === 'poligono' || tipoActivo === 'zona' || tipoActivo === 'sector' || tipoActivo === 'medir';
       if (conArea && va && va.length >= 2) {
-        lineasInfo.push(t('área {area}', { area: formatearArea(areaPoligonoM2([...va, cursor])) }));
+        lineasInfo.push(t('área {area}', { area: formatearArea(areaPoligonoM2([...va, cursor]), locale) }));
       }
       if ((tipoActivo === 'linea' || tipoActivo === 'curva' || tipoActivo === 'camino' || tipoActivo === 'medir') && va && va.length >= 1) {
-        lineasInfo.push(t('total {largo}', { largo: formatearLongitud(longitudLineaM([...va, cursor])) }));
+        lineasInfo.push(t('total {largo}', { largo: formatearLongitud(longitudLineaM([...va, cursor]), locale) }));
       }
       // Ángulo en el vértice actual (acotación angular en vivo)
       if (va && va.length >= 2) {
-        lineasInfo.push(`∠ ${formatearDecimales(anguloEnVertice(va[va.length - 2]!, base, cursor), 0)}°`);
+        lineasInfo.push(`∠ ${formatearDecimales(anguloEnVertice(va[va.length - 2]!, base, cursor), 0, locale)}°`);
       }
     }
   }

@@ -170,7 +170,7 @@ export function construirVectores3D(d: DatosVectores, decir: Traductor = interpo
           color: maestra ? cc.maestra : cc.normal,
           grosor: maestra ? 2 : 1.1,
           opacidad: maestra ? 0.85 : 0.55,
-          nombre: `${formatearNumero(c.cota)} m`,
+          nombre: `${formatearNumero(c.cota, decir.locale)} m`,
         });
       }
     }

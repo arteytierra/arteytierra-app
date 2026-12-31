@@ -3,8 +3,8 @@
 import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { Lock } from 'lucide-react';
 import type { MetricasPoligono } from '@/lib/geometria';
-import { formatearDistancia, formatearMetros, formatearHa } from '@/lib/geometria';
-import { useTextos } from '@/lib/contextoIdioma';
+import { azimutARumbo, formatearDistancia, formatearMetros, formatearHa } from '@/lib/geometria';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 interface Props {
   metricas: MetricasPoligono;
@@ -18,6 +18,7 @@ interface Props {
 }
 
 export function PoligonoPanel({ metricas, rumbosBloqueados = false, onDesbloquearRumbos }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const { area_m2, area_ha, perimetro_m, linderos } = metricas;
 
@@ -32,22 +33,22 @@ export function PoligonoPanel({ metricas, rumbosBloqueados = false, onDesbloquea
         <div className="bg-white rounded-xl p-3 border border-bone-200">
           <p className="text-xs text-moss-700 mb-1">{t('Superficie')}</p>
           <p className="font-mono text-sm font-bold text-ink-900">
-            {formatearHa(area_ha)}
+            {formatearHa(area_ha, locale)}
           </p>
           {/* La segunda línea es la unidad chica, como en el perímetro: antes
               repetía hectáreas con cuatro decimales y ahora eso es el renglón
               de arriba, así que repetirlo no diría nada. */}
           <p className="font-mono text-xs text-ink-700/60">
-            {`${formatearNumero(Math.round(area_m2))} m²`}
+            {`${formatearNumero(Math.round(area_m2), locale)} m²`}
           </p>
         </div>
         <div className="bg-white rounded-xl p-3 border border-bone-200">
           <p className="text-xs text-moss-700 mb-1">{t('Perímetro')}</p>
           <p className="font-mono text-sm font-bold text-ink-900">
-            {formatearDistancia(perimetro_m)}
+            {formatearDistancia(perimetro_m, locale)}
           </p>
           <p className="font-mono text-xs text-ink-700/60">
-            {formatearMetros(perimetro_m)}
+            {formatearMetros(perimetro_m, locale)}
           </p>
         </div>
       </div>
@@ -79,17 +80,17 @@ export function PoligonoPanel({ metricas, rumbosBloqueados = false, onDesbloquea
                     {l.desde}→{l.hasta}
                   </td>
                   <td className="px-3 py-1.5 text-right font-mono text-ink-700">
-                    {formatearMetros(l.longitud)}
+                    {formatearMetros(l.longitud, locale)}
                   </td>
                   <td className="px-3 py-1.5 text-right font-mono text-ink-700">
                     {rumbosBloqueados
                       ? <span className="text-ink-700/25 select-none">···</span>
-                      : `${formatearDecimales(l.azimut, 1)}°`}
+                      : `${formatearDecimales(l.azimut, 1, locale)}°`}
                   </td>
                   <td className="px-3 py-1.5 text-right font-mono text-ink-700/80 whitespace-nowrap">
                     {rumbosBloqueados
                       ? <span className="text-ink-700/25 select-none">···</span>
-                      : l.rumbo}
+                      : azimutARumbo(l.azimut, locale)}
                   </td>
                 </tr>
               ))}

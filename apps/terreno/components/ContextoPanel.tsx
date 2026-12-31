@@ -45,7 +45,7 @@
  * cada cifra de este panel va a estar mal, y por mil.
  */
 
-import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearNumero, reescribirNumero } from '@arteytierra/i18n/numeros';
 import { DEFAULT_LOCALE } from '@arteytierra/i18n/config';
 import { useState } from 'react';
 import { Leaf, Sprout, Users, Globe2, ExternalLink, Cloud, BookOpen, Bird, Mountain, Compass, AlertTriangle, MapPin, History, Landmark } from 'lucide-react';
@@ -101,7 +101,8 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
   const oracion = useOracion();
   // El mismo caso legítimo de `useLocale()` que `MarcaCastellano`: la nota al
   // pie habla *de* un texto que no se tradujo, y en castellano no existe.
-  const enOtroIdioma = useLocale() !== DEFAULT_LOCALE;
+  const locale = useLocale();
+  const enOtroIdioma = locale !== DEFAULT_LOCALE;
   // La ecorregión se pide antes de los cortes de arriba porque es un hook y no
   // puede quedar detrás de un return condicional.
   const listo = mojones.length >= 3;
@@ -183,7 +184,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <div className="flex items-center gap-2 mt-2 pt-2 border-t border-bone-50/20 text-[10px] text-bone-50/80">
             <span className="font-mono font-bold">{datosClima.koppen.codigo}</span>
             <span>· {t(datosClima.koppen.descripcion)}</span>
-            {elev !== undefined && <span className="ml-auto flex items-center gap-0.5"><Mountain className="w-3 h-3" />{formatearNumero(Math.round(elev))} m</span>}
+            {elev !== undefined && <span className="ml-auto flex items-center gap-0.5"><Mountain className="w-3 h-3" />{formatearNumero(Math.round(elev), locale)} m</span>}
           </div>
         </div>
         <div className="space-y-2" aria-hidden>
@@ -342,7 +343,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
         <div className="flex items-center gap-2 mt-2 pt-2 border-t border-bone-50/20 text-[10px] text-bone-50/80">
           <span className="font-mono font-bold">{datosClima.koppen.codigo}</span>
           <span>· {t(datosClima.koppen.descripcion)}</span>
-          {elev !== undefined && <span className="ml-auto flex items-center gap-0.5"><Mountain className="w-3 h-3" />{formatearNumero(Math.round(elev))} m</span>}
+          {elev !== undefined && <span className="ml-auto flex items-center gap-0.5"><Mountain className="w-3 h-3" />{formatearNumero(Math.round(elev), locale)} m</span>}
         </div>
       </div>
 
@@ -600,13 +601,13 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {censo.departamento.indigena === 1
                   ? t('Una persona se reconoce indígena o descendiente de pueblos originarios: el {porcentaje}% de las {poblacion} que viven ahí en viviendas particulares.', {
-                    porcentaje: porcentaje(censo.departamento.indigena, censo.departamento.poblacion),
-                    poblacion:  formatearNumero(censo.departamento.poblacion),
+                    porcentaje: porcentaje(censo.departamento.indigena, censo.departamento.poblacion, locale),
+                    poblacion:  formatearNumero(censo.departamento.poblacion, locale),
                   })
                   : t('{personas} personas se reconocen indígenas o descendientes de pueblos originarios: el {porcentaje}% de las {poblacion} que viven ahí en viviendas particulares.', {
-                    personas:   formatearNumero(censo.departamento.indigena),
-                    porcentaje: porcentaje(censo.departamento.indigena, censo.departamento.poblacion),
-                    poblacion:  formatearNumero(censo.departamento.poblacion),
+                    personas:   formatearNumero(censo.departamento.indigena, locale),
+                    porcentaje: porcentaje(censo.departamento.indigena, censo.departamento.poblacion, locale),
+                    poblacion:  formatearNumero(censo.departamento.poblacion, locale),
                   })}
               </p>
             </div>
@@ -618,9 +619,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
 
           <p className="text-xs text-ink-700/80 leading-relaxed mt-2">
             {t('En toda la provincia son {personas} personas, el {porcentaje}% de la población en viviendas particulares. En todo el país el promedio es {pais}%.', {
-              personas:   formatearNumero(censo.provincia.indigena),
-              porcentaje: porcentaje(censo.provincia.indigena, censo.provincia.poblacion),
-              pais:       porcentaje(CENSO_PAIS.indigena, CENSO_PAIS.poblacion),
+              personas:   formatearNumero(censo.provincia.indigena, locale),
+              porcentaje: porcentaje(censo.provincia.indigena, censo.provincia.poblacion, locale),
+              pais:       porcentaje(CENSO_PAIS.indigena, CENSO_PAIS.poblacion, locale),
             })}
           </p>
 
@@ -635,7 +636,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <div className="flex flex-wrap gap-1">
             {censoPueblos.visibles.map(p => (
               <span key={p.pueblo} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                {p.pueblo} <span className="text-water-700/60">· {formatearNumero(p.personas)}</span>
+                {p.pueblo} <span className="text-water-700/60">· {formatearNumero(p.personas, locale)}</span>
               </span>
             ))}
           </div>
@@ -643,7 +644,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <p className="text-[10px] text-ink-700/55 leading-relaxed mt-1.5">
               {t('Y {pueblos} pueblos más, {personas} personas entre todos.', {
                 pueblos: censoPueblos.resto.pueblos,
-                personas: formatearNumero(censoPueblos.resto.personas),
+                personas: formatearNumero(censoPueblos.resto.personas, locale),
               })}
             </p>
           )}
@@ -651,8 +652,8 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           {censo.provincia.sinInformacion > 0 && (
             <p className="text-[10px] text-ink-700/55 leading-relaxed mt-2">
               {t('Otras {personas} personas —el {porcentaje}% de las que se reconocen indígenas en la provincia— no declararon a qué pueblo pertenecen. La lista de arriba es lo que contestó quien contestó, no un padrón.', {
-                personas:   formatearNumero(censo.provincia.sinInformacion),
-                porcentaje: porcentaje(censo.provincia.sinInformacion, censo.provincia.indigena),
+                personas:   formatearNumero(censo.provincia.sinInformacion, locale),
+                porcentaje: porcentaje(censo.provincia.sinInformacion, censo.provincia.indigena, locale),
               })}
             </p>
           )}
@@ -690,13 +691,13 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {censoCl.comuna.indigena === 1
                   ? t('Una persona es o se considera perteneciente a un pueblo indígena u originario: el {porcentaje}% de las {poblacion} censadas en la comuna.', {
-                    porcentaje: porcentaje(censoCl.comuna.indigena, censoCl.comuna.poblacion),
-                    poblacion:  formatearNumero(censoCl.comuna.poblacion),
+                    porcentaje: porcentaje(censoCl.comuna.indigena, censoCl.comuna.poblacion, locale),
+                    poblacion:  formatearNumero(censoCl.comuna.poblacion, locale),
                   })
                   : t('{personas} personas son o se consideran pertenecientes a un pueblo indígena u originario: el {porcentaje}% de las {poblacion} censadas en la comuna.', {
-                    personas:   formatearNumero(censoCl.comuna.indigena),
-                    porcentaje: porcentaje(censoCl.comuna.indigena, censoCl.comuna.poblacion),
-                    poblacion:  formatearNumero(censoCl.comuna.poblacion),
+                    personas:   formatearNumero(censoCl.comuna.indigena, locale),
+                    porcentaje: porcentaje(censoCl.comuna.indigena, censoCl.comuna.poblacion, locale),
+                    poblacion:  formatearNumero(censoCl.comuna.poblacion, locale),
                   })}
               </p>
             </div>
@@ -709,9 +710,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {t('{personas} personas —el {porcentaje}% de las {poblacion} censadas en sus {comunas} comunas—. La comuna exacta no se pudo fijar con lo que devolvió el geocodificador, así que la respuesta es provincial.', {
-                  personas:   formatearNumero(censoCl.provincia.indigena),
-                  porcentaje: porcentaje(censoCl.provincia.indigena, censoCl.provincia.poblacion),
-                  poblacion:  formatearNumero(censoCl.provincia.poblacion),
+                  personas:   formatearNumero(censoCl.provincia.indigena, locale),
+                  porcentaje: porcentaje(censoCl.provincia.indigena, censoCl.provincia.poblacion, locale),
+                  poblacion:  formatearNumero(censoCl.provincia.poblacion, locale),
                   comunas:    censoCl.provincia.comunas,
                 })}
               </p>
@@ -725,9 +726,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <p className="text-xs text-ink-700/80 leading-relaxed mt-2">
             {t('En toda la región {region} son {personas} personas, el {porcentaje}% de la población censada. En todo Chile el promedio es {pais}%.', {
               region:     censoCl.region.region,
-              personas:   formatearNumero(censoCl.region.indigena),
-              porcentaje: porcentaje(censoCl.region.indigena, censoCl.region.poblacion),
-              pais:       PORCENTAJE_PAIS_CL,
+              personas:   formatearNumero(censoCl.region.indigena, locale),
+              porcentaje: porcentaje(censoCl.region.indigena, censoCl.region.poblacion, locale),
+              pais:       reescribirNumero(PORCENTAJE_PAIS_CL, locale),
             })}
           </p>
 
@@ -737,7 +738,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <div className="flex flex-wrap gap-1">
             {censoClPueblos.visibles.map(p => (
               <span key={p.pueblo} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                {p.pueblo} <span className="text-water-700/60">· {formatearNumero(p.personas)}</span>
+                {p.pueblo} <span className="text-water-700/60">· {formatearNumero(p.personas, locale)}</span>
               </span>
             ))}
           </div>
@@ -745,7 +746,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           {censoCl.region.otroPueblo > 0 && (
             <p className="text-[10px] text-ink-700/55 leading-relaxed mt-2">
               {tr('Otras {personas} personas marcaron «otro pueblo», que el censo no abre. *La lista chilena es cerrada:* son las {pueblos} alternativas de la ley 19.253 y sus modificaciones, con Chango desde 2020 y Selk\'nam desde 2023. No se puede comparar con la lista argentina, que es abierta y la escribió quien respondía.', {
-                personas: formatearNumero(censoCl.region.otroPueblo),
+                personas: formatearNumero(censoCl.region.otroPueblo, locale),
                 pueblos:  CENSO_CL_PAIS.pueblos,
               }, texto => <strong className="text-ink-700/70">{texto}</strong>)}
             </p>
@@ -766,7 +767,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               {t('Censo levantado entre el 9 de marzo y el 31 de julio de 2024, tabla publicada el 30/06/2025 y actualizada el 04/12/2025 · {licencia}. El porcentaje se calcula sobre la población censada; el INE publica {pais}% para el país porque divide por las {respondieron} personas que respondieron la pregunta, y ese denominador no está publicado por comuna.', {
                 licencia:     FUENTE_CENSO_2024_CL.licencia,
                 pais:         CENSO_CL_PAIS.porcentajeIne,
-                respondieron: formatearNumero(CENSO_CL_PAIS.respondieron),
+                respondieron: formatearNumero(CENSO_CL_PAIS.respondieron, locale),
               })}
             </p>
           </div>
@@ -783,7 +784,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <p className="text-xs text-ink-700/70 leading-relaxed">
             {tr('El operativo del IV Censo Indígena 2022 no relevó comunidades en {jurisdiccion}: salió a censar catorce de los diecisiete departamentos del país, más Asunción. *Eso dice adónde fue el operativo, no que no haya gente.* De hecho, las {porCarnet} personas que el Censo Nacional contó aparte, por declarar que tienen carnet indígena, no están abiertas por departamento en ningún cuadro.', {
               jurisdiccion: censoPy.departamento,
-              porCarnet:    formatearNumero(CENSO_PY_PAIS.porCarnet),
+              porCarnet:    formatearNumero(CENSO_PY_PAIS.porCarnet, locale),
             }, texto => <strong className="text-ink-700/80">{texto}</strong>)}
           </p>
         )}
@@ -810,10 +811,10 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {censoPy.distrito.localidades.length === 1
                   ? t('{personas} personas censadas en una comunidad.', {
-                    personas: formatearNumero(censoPy.distrito.censadas),
+                    personas: formatearNumero(censoPy.distrito.censadas, locale),
                   })
                   : t('{personas} personas censadas en {localidades} comunidades, aldeas, barrios o núcleos de familias.', {
-                    personas:    formatearNumero(censoPy.distrito.censadas),
+                    personas:    formatearNumero(censoPy.distrito.censadas, locale),
                     localidades: censoPy.distrito.localidades.length,
                   })}
               </p>
@@ -824,7 +825,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                     <p key={`${l.nombre}-${l.censadas}`} className="text-[11px] text-ink-700/75 leading-snug">
                       <span className="font-medium text-ink-700">{l.nombre}</span>
                       <span className="text-ink-700/55"> · {t('{personas} personas · {viviendas} viviendas', {
-                        personas: formatearNumero(l.censadas), viviendas: formatearNumero(l.viviendas),
+                        personas: formatearNumero(l.censadas, locale), viviendas: formatearNumero(l.viviendas, locale),
                       })} · {l.urbana ? t('urbana') : t('rural')}</span>
                       <br />
                       {/* Los nombres de los pueblos van como los escribe el
@@ -839,7 +840,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 <p className="text-[10px] text-ink-700/50 leading-relaxed mt-1.5">
                   {t('Y {localidades} más, con {personas} personas entre todas.', {
                     localidades: localidadesPy.resto.localidades,
-                    personas:    formatearNumero(localidadesPy.resto.personas),
+                    personas:    formatearNumero(localidadesPy.resto.personas, locale),
                   })}
                 </p>
               )}
@@ -854,16 +855,16 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             {censoPy.departamento.distritos.length === 1
               ? t('En todo {departamento}, el operativo censó {personas} personas indígenas en un distrito.', {
                 departamento: censoPy.departamento.departamento,
-                personas:     formatearNumero(censoPy.departamento.indigena),
+                personas:     formatearNumero(censoPy.departamento.indigena, locale),
               })
               : t('En todo {departamento}, el operativo censó {personas} personas indígenas en {distritos} distritos.', {
                 departamento: censoPy.departamento.departamento,
-                personas:     formatearNumero(censoPy.departamento.indigena),
+                personas:     formatearNumero(censoPy.departamento.indigena, locale),
                 distritos:    censoPy.departamento.distritos.length,
               })}{' '}
             {censoPy.departamento.noIndigena > 0 && <>
               {t('Otras {personas} personas viven en esas mismas comunidades y el censo las cuenta como no indígenas.', {
-                personas: formatearNumero(censoPy.departamento.noIndigena),
+                personas: formatearNumero(censoPy.departamento.noIndigena, locale),
               })}{' '}
             </>}
             {tr('*Acá no va ningún porcentaje*, y no es un olvido: este censo es un operativo aparte del censo nacional, así que el único denominador disponible mediría otra cosa que el numerador.',
@@ -878,7 +879,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           <div className="flex flex-wrap gap-1">
             {censoPyPueblos.visibles.map(p => (
               <span key={p.pueblo} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                {p.pueblo} <span className="text-water-700/60">· {formatearNumero(p.personas)}</span>
+                {p.pueblo} <span className="text-water-700/60">· {formatearNumero(p.personas, locale)}</span>
               </span>
             ))}
           </div>
@@ -886,7 +887,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <p className="text-[10px] text-ink-700/50 leading-relaxed mt-1.5">
               {t('Y {pueblos} pueblos más, con {personas} personas entre todos.', {
                 pueblos:  censoPyPueblos.resto.pueblos,
-                personas: formatearNumero(censoPyPueblos.resto.personas),
+                personas: formatearNumero(censoPyPueblos.resto.personas, locale),
               })}
             </p>
           )}
@@ -914,11 +915,11 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               {t('Relevado desde el 9 de noviembre de 2022, durante quince días · {licencia}. El total oficial del país es {total} personas —el {porcentaje}% de {poblacion}—: las {operativo} de estas tablas más {porCarnet} que el Censo Nacional captó aparte, por declarar que tienen carnet indígena, y que ningún cuadro abre por departamento. Los nombres van como los escribe el cuadro: los archivos que publica el INE no traen tildes, aunque su propia publicación escriba Nivaclé, Angaité, Guaraní y Tavyterã.', {
                 licencia:   t(FUENTE_CENSO_2022_PY.licencia),
-                total:      formatearNumero(CENSO_PY_PAIS.total),
-                porcentaje: PORCENTAJE_PAIS_PY,
-                poblacion:  formatearNumero(CENSO_PY_PAIS.poblacionPais),
-                operativo:  formatearNumero(CENSO_PY_PAIS.operativo),
-                porCarnet:  formatearNumero(CENSO_PY_PAIS.porCarnet),
+                total:      formatearNumero(CENSO_PY_PAIS.total, locale),
+                porcentaje: reescribirNumero(PORCENTAJE_PAIS_PY, locale),
+                poblacion:  formatearNumero(CENSO_PY_PAIS.poblacionPais, locale),
+                operativo:  formatearNumero(CENSO_PY_PAIS.operativo, locale),
+                porCarnet:  formatearNumero(CENSO_PY_PAIS.porCarnet, locale),
               })}
             </p>
           </div>
@@ -939,15 +940,15 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </p>
             <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
               {tr('{personas} personas se declararon indígenas u originarias, sobre {censadas} censadas *de 12 y más años*: el {porcentaje}%.', {
-                personas:   formatearNumero(censoPe.departamento.indigena),
-                censadas:   formatearNumero(censoPe.departamento.censada12),
-                porcentaje: porcentaje(censoPe.departamento.indigena, censoPe.departamento.censada12),
+                personas:   formatearNumero(censoPe.departamento.indigena, locale),
+                censadas:   formatearNumero(censoPe.departamento.censada12, locale),
+                porcentaje: porcentaje(censoPe.departamento.indigena, censoPe.departamento.censada12, locale),
               }, texto => <strong className="text-ink-700">{texto}</strong>)}
             </p>
             <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
               {t('De los Andes {andes} · de la Amazonía {amazonia}. El INEI las publica separadas y acá van igual: el total no es una fila de ningún cuadro, es esta suma.', {
-                andes:    formatearNumero(censoPe.departamento.andes),
-                amazonia: formatearNumero(censoPe.departamento.amazonia),
+                andes:    formatearNumero(censoPe.departamento.andes, locale),
+                amazonia: formatearNumero(censoPe.departamento.amazonia, locale),
               })}
             </p>
           </div>
@@ -963,19 +964,19 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <div className="flex flex-wrap gap-1">
               {lenguasPe.originarias.map(l => (
                 <span key={l.lengua} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                  {l.lengua} <span className="text-water-700/60">· {formatearNumero(l.personas)}</span>
+                  {l.lengua} <span className="text-water-700/60">· {formatearNumero(l.personas, locale)}</span>
                 </span>
               ))}
               {lenguasPe.castellano > 0 && (
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-bone-200 text-ink-700/70 border border-bone-300">
-                  {t('Castellano')} <span className="text-ink-700/45">· {formatearNumero(lenguasPe.castellano)}</span>
+                  {t('Castellano')} <span className="text-ink-700/45">· {formatearNumero(lenguasPe.castellano, locale)}</span>
                 </span>
               )}
             </div>
             <Cautela claim={t('La lengua materna no es el pueblo.')}>
               {t('Es la que aprendió en la niñez, y en todo el país {castellano} de los {andes} indígenas de los Andes declaran castellano. Está acá porque el censo no publica un conteo comparable para cada uno de los 55 pueblos que reconoce el Ministerio de Cultura, y esto es lo más cerca que llega. Las barras —Awajún/Aguaruna, Shipibo/Konibo— son dos nombres de una lengua, no dos lenguas.', {
-                castellano: formatearNumero(CENSO_PE_PAIS.castellanoAndes),
-                andes:      formatearNumero(CENSO_PE_PAIS.andes),
+                castellano: formatearNumero(CENSO_PE_PAIS.castellanoAndes, locale),
+                andes:      formatearNumero(CENSO_PE_PAIS.andes, locale),
               })}
             </Cautela>
           </>}
@@ -995,9 +996,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               {t('Momento censal del 22 de octubre de 2017 · {licencia}. En todo el país son {personas} personas —el {porcentaje}% de {censadas} censadas de 12 y más años—. Los números son los de la publicación final, que recodifica las respuestas: dan 5.179.774 quechuas donde los primeros perfiles difundidos daban 5.176.809.', {
                 licencia:   t(FUENTE_CENSO_2017_PE.licencia),
-                personas:   formatearNumero(CENSO_PE_PAIS.indigena),
-                porcentaje: PORCENTAJE_PAIS_PE,
-                censadas:   formatearNumero(CENSO_PE_PAIS.censada12),
+                personas:   formatearNumero(CENSO_PE_PAIS.indigena, locale),
+                porcentaje: reescribirNumero(PORCENTAJE_PAIS_PE, locale),
+                censadas:   formatearNumero(CENSO_PE_PAIS.censada12, locale),
               })}
             </p>
           </div>
@@ -1021,17 +1022,17 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {t('{personas} personas indígenas sobre {poblacion} habitantes del municipio: el {porcentaje}%.', {
-                  personas:   formatearNumero(censoBr.municipio.indigena),
-                  poblacion:  formatearNumero(censoBr.municipio.poblacion),
-                  porcentaje: porcentaje(censoBr.municipio.indigena, censoBr.municipio.poblacion),
+                  personas:   formatearNumero(censoBr.municipio.indigena, locale),
+                  poblacion:  formatearNumero(censoBr.municipio.poblacion, locale),
+                  porcentaje: porcentaje(censoBr.municipio.indigena, censoBr.municipio.poblacion, locale),
                 })}
               </p>
               <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
                 {t('En todo {estado} son {personas} sobre {poblacion} —el {porcentaje}%—. El municipio brasileño incluye la ciudad y toda su zona rural, así que es la escala que le corresponde a un campo.', {
                   estado:     censoBr.uf.estado,
-                  personas:   formatearNumero(censoBr.uf.indigena),
-                  poblacion:  formatearNumero(censoBr.uf.poblacion),
-                  porcentaje: porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion),
+                  personas:   formatearNumero(censoBr.uf.indigena, locale),
+                  poblacion:  formatearNumero(censoBr.uf.poblacion, locale),
+                  porcentaje: porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion, locale),
                 })}
               </p>
             </> : <>
@@ -1040,9 +1041,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {t('{personas} personas indígenas sobre {poblacion} habitantes del estado: el {porcentaje}%.', {
-                  personas:   formatearNumero(censoBr.uf.indigena),
-                  poblacion:  formatearNumero(censoBr.uf.poblacion),
-                  porcentaje: porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion),
+                  personas:   formatearNumero(censoBr.uf.indigena, locale),
+                  poblacion:  formatearNumero(censoBr.uf.poblacion, locale),
+                  porcentaje: porcentaje(censoBr.uf.indigena, censoBr.uf.poblacion, locale),
                 })}
               </p>
               <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
@@ -1061,17 +1062,17 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
 
           <Cautela claim={t('El total son dos preguntas, no una.')}>
             {t('De los {total} del país, {corRaca} declararon «cor ou raça indígena» en la pregunta general y {seConsidera} no la declararon pero dijeron considerarse indígenas. Esa segunda pregunta sólo se hizo dentro de tierras y localidades indígenas, así que está concentrada donde hay tierras demarcadas y no se puede leer como si fuera comparable entre estados.', {
-              total:       formatearNumero(CENSO_BR_PAIS.indigena),
-              corRaca:     formatearNumero(CENSO_BR_PAIS.corRaca),
-              seConsidera: formatearNumero(CENSO_BR_PAIS.seConsidera),
+              total:       formatearNumero(CENSO_BR_PAIS.indigena, locale),
+              corRaca:     formatearNumero(CENSO_BR_PAIS.corRaca, locale),
+              seConsidera: formatearNumero(CENSO_BR_PAIS.seConsidera, locale),
             })}
           </Cautela>
 
           {censoBr.estado === 'con_censo' && censoBr.municipio.indigena === 0 && (
             <Cautela claim={t('Cero también es un dato.')}>
               {t('El censo no contó ninguna persona indígena en este municipio, y son {sinIndigenas} de los {municipios} del país. No dice que nunca haya habido nadie: dice qué contó este censo, en 2022, con estas preguntas.', {
-                sinIndigenas: formatearNumero(CENSO_BR_PAIS.municipiosSinIndigenas),
-                municipios:   formatearNumero(CENSO_BR_PAIS.municipios),
+                sinIndigenas: formatearNumero(CENSO_BR_PAIS.municipiosSinIndigenas, locale),
+                municipios:   formatearNumero(CENSO_BR_PAIS.municipios, locale),
               })}
             </Cautela>
           )}
@@ -1085,7 +1086,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <div className="flex flex-wrap gap-1">
                 {top.map(m => (
                   <span key={m.codigo} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                    {m.municipio} <span className="text-water-700/60">· {formatearNumero(m.indigena)}</span>
+                    {m.municipio} <span className="text-water-700/60">· {formatearNumero(m.indigena, locale)}</span>
                   </span>
                 ))}
               </div>
@@ -1107,10 +1108,10 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <p className="text-[10px] text-ink-700/50 leading-relaxed">
               {t('{licencia}. En todo el país son {personas} personas —el {porcentaje}% de {poblacion} habitantes—, en {municipios} municipios.', {
                 licencia:   t(FUENTE_CENSO_2022_BR.licencia),
-                personas:   formatearNumero(CENSO_BR_PAIS.indigena),
-                porcentaje: PORCENTAJE_PAIS_BR,
-                poblacion:  formatearNumero(CENSO_BR_PAIS.poblacion),
-                municipios: formatearNumero(CENSO_BR_PAIS.municipios),
+                personas:   formatearNumero(CENSO_BR_PAIS.indigena, locale),
+                porcentaje: reescribirNumero(PORCENTAJE_PAIS_BR, locale),
+                poblacion:  formatearNumero(CENSO_BR_PAIS.poblacion, locale),
+                municipios: formatearNumero(CENSO_BR_PAIS.municipios, locale),
               })}
             </p>
           </div>
@@ -1135,24 +1136,24 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {t('{personas} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad en el municipio: el {porcentaje}%.', {
-                  personas:   formatearNumero(censoMx.municipio.hablantes),
-                  tresYMas:   formatearNumero(censoMx.municipio.tresYMas),
-                  porcentaje: porcentaje(censoMx.municipio.hablantes, censoMx.municipio.tresYMas),
+                  personas:   formatearNumero(censoMx.municipio.hablantes, locale),
+                  tresYMas:   formatearNumero(censoMx.municipio.tresYMas, locale),
+                  porcentaje: porcentaje(censoMx.municipio.hablantes, censoMx.municipio.tresYMas, locale),
                 })}
               </p>
               {censoMx.municipio.monolingues > 0 && (
                 <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
                   {t('De esas, {monolingues} no hablan español. Es el dato que decide en qué lengua se habla una reunión, y si hace falta traducción para que el proyecto se discuta de verdad.', {
-                    monolingues: formatearNumero(censoMx.municipio.monolingues),
+                    monolingues: formatearNumero(censoMx.municipio.monolingues, locale),
                   })}
                 </p>
               )}
               <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
                 {t('En todo {entidad} son {personas} sobre {tresYMas} —el {porcentaje}%—.', {
                   entidad:    censoMx.entidad.entidad,
-                  personas:   formatearNumero(censoMx.entidad.hablantes),
-                  tresYMas:   formatearNumero(censoMx.entidad.tresYMas),
-                  porcentaje: porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas),
+                  personas:   formatearNumero(censoMx.entidad.hablantes, locale),
+                  tresYMas:   formatearNumero(censoMx.entidad.tresYMas, locale),
+                  porcentaje: porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas, locale),
                 })}
               </p>
             </> : censoMx.estado === 'municipio_ambiguo' ? <>
@@ -1161,10 +1162,10 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {t('{personas} personas de 3 años y más hablan una lengua indígena en {entidad}, sobre {tresYMas} de esa edad: el {porcentaje}%.', {
-                  personas:   formatearNumero(censoMx.entidad.hablantes),
+                  personas:   formatearNumero(censoMx.entidad.hablantes, locale),
                   entidad:    censoMx.entidad.entidad,
-                  tresYMas:   formatearNumero(censoMx.entidad.tresYMas),
-                  porcentaje: porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas),
+                  tresYMas:   formatearNumero(censoMx.entidad.tresYMas, locale),
+                  porcentaje: porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas, locale),
                 })}
               </p>
               <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
@@ -1178,9 +1179,9 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
                 {t('{personas} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad en la entidad: el {porcentaje}%.', {
-                  personas:   formatearNumero(censoMx.entidad.hablantes),
-                  tresYMas:   formatearNumero(censoMx.entidad.tresYMas),
-                  porcentaje: porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas),
+                  personas:   formatearNumero(censoMx.entidad.hablantes, locale),
+                  tresYMas:   formatearNumero(censoMx.entidad.tresYMas, locale),
+                  porcentaje: porcentaje(censoMx.entidad.hablantes, censoMx.entidad.tresYMas, locale),
                 })}
               </p>
               <p className="text-[11px] text-ink-700/65 leading-relaxed mt-1.5">
@@ -1201,7 +1202,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               mitad de la pregunta; sin esto se lee como si contestara toda. */}
           <Cautela claim={t('Esto cuenta lengua, no identidad.')}>
             {t('El cuestionario que se le hizo a toda la población pregunta si la persona habla una lengua indígena, y son {hablantes} en el país. La pregunta por considerarse indígena se hizo aparte, en el cuestionario ampliado —que es una muestra— y da alrededor de {aproximado}: cerca de tres veces más gente. Esa cifra no está acá porque {porQue}. Así que este número deja afuera a la mayoría de las personas indígenas de México, y no es un error del censo: es otra pregunta.', {
-              hablantes:  formatearNumero(CENSO_MX_PAIS.hablantes),
+              hablantes:  formatearNumero(CENSO_MX_PAIS.hablantes, locale),
               aproximado: t(AUTOADSCRIPCION_MX.aproximado),
               porQue:     t(AUTOADSCRIPCION_MX.porQueNoEstaPorMunicipio),
             })}
@@ -1211,7 +1212,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <Cautela claim={t('Cero también es un dato.')}>
               {t('En 2020 nadie declaró hablar una lengua indígena en este municipio, y son {sinHablantes} de los {municipios} del país. No dice que no haya pueblos originarios: dice que nadie declaró hablar la lengua.', {
                 sinHablantes: CENSO_MX_PAIS.municipiosSinHablantes,
-                municipios:   formatearNumero(CENSO_MX_PAIS.municipios),
+                municipios:   formatearNumero(CENSO_MX_PAIS.municipios, locale),
               })}
             </Cautela>
           )}
@@ -1219,8 +1220,8 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           {censoMx.estado === 'con_censo' && censoMx.municipio.afro > 0 && (
             <Cautela claim={t('Otra pregunta, otra población.')}>
               {t('{personas} personas del municipio se consideran afromexicanas o afrodescendientes. No es población indígena y no se suma con la de arriba: son {pais} en todo el país y el censo las cuenta con su propia pregunta.', {
-                personas: formatearNumero(censoMx.municipio.afro),
-                pais:     formatearNumero(CENSO_MX_PAIS.afro),
+                personas: formatearNumero(censoMx.municipio.afro, locale),
+                pais:     formatearNumero(CENSO_MX_PAIS.afro, locale),
               })}
             </Cautela>
           )}
@@ -1236,7 +1237,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <div className="flex flex-wrap gap-1">
                 {top.map(m => (
                   <span key={m.clave} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                    {m.municipio} <span className="text-water-700/60">· {formatearNumero(m.hablantes)}</span>
+                    {m.municipio} <span className="text-water-700/60">· {formatearNumero(m.hablantes, locale)}</span>
                   </span>
                 ))}
               </div>
@@ -1259,10 +1260,10 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               {t('{atribucion}. {licencia}. En todo el país son {personas} personas —el {porcentaje}% de {tresYMas} de 3 años y más—, en {municipios} municipios. {transformacion}.', {
                 atribucion:     FUENTE_CENSO_2020_MX.atribucion,
                 licencia:       t(FUENTE_CENSO_2020_MX.licencia),
-                personas:       formatearNumero(CENSO_MX_PAIS.hablantes),
-                porcentaje:     PORCENTAJE_PAIS_MX,
-                tresYMas:       formatearNumero(CENSO_MX_PAIS.tresYMas),
-                municipios:     formatearNumero(CENSO_MX_PAIS.municipios),
+                personas:       formatearNumero(CENSO_MX_PAIS.hablantes, locale),
+                porcentaje:     reescribirNumero(PORCENTAJE_PAIS_MX, locale),
+                tresYMas:       formatearNumero(CENSO_MX_PAIS.tresYMas, locale),
+                municipios:     formatearNumero(CENSO_MX_PAIS.municipios, locale),
                 transformacion: t(FUENTE_CENSO_2020_MX.transformacion),
               })}
             </p>
@@ -1309,18 +1310,18 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                     cobertura, que lee los argumentos literales de `t()`. */}
                 {censoGt.estado === 'con_censo'
                   ? tr('Sobre {poblacion} personas censadas en el municipio: *{maya} del pueblo Maya* —el {porcentaje}%—, {xinka} Xinka y {garifuna} Garífuna.', {
-                    poblacion:  formatearNumero(ambito.poblacion),
-                    maya:       formatearNumero(ambito.maya),
-                    porcentaje: porcentaje(ambito.maya, ambito.poblacion),
-                    xinka:      formatearNumero(ambito.xinka),
-                    garifuna:   formatearNumero(ambito.garifuna),
+                    poblacion:  formatearNumero(ambito.poblacion, locale),
+                    maya:       formatearNumero(ambito.maya, locale),
+                    porcentaje: porcentaje(ambito.maya, ambito.poblacion, locale),
+                    xinka:      formatearNumero(ambito.xinka, locale),
+                    garifuna:   formatearNumero(ambito.garifuna, locale),
                   }, texto => <strong className="text-ink-700">{texto}</strong>)
                   : tr('Sobre {poblacion} personas censadas en el departamento: *{maya} del pueblo Maya* —el {porcentaje}%—, {xinka} Xinka y {garifuna} Garífuna.', {
-                    poblacion:  formatearNumero(ambito.poblacion),
-                    maya:       formatearNumero(ambito.maya),
-                    porcentaje: porcentaje(ambito.maya, ambito.poblacion),
-                    xinka:      formatearNumero(ambito.xinka),
-                    garifuna:   formatearNumero(ambito.garifuna),
+                    poblacion:  formatearNumero(ambito.poblacion, locale),
+                    maya:       formatearNumero(ambito.maya, locale),
+                    porcentaje: porcentaje(ambito.maya, ambito.poblacion, locale),
+                    xinka:      formatearNumero(ambito.xinka, locale),
+                    garifuna:   formatearNumero(ambito.garifuna, locale),
                   }, texto => <strong className="text-ink-700">{texto}</strong>)}
               </p>
               {censoGt.estado === 'con_departamento' && (
@@ -1352,13 +1353,13 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <div className="flex flex-wrap gap-1">
                 {comunidades.map(([nombre, personas]) => (
                   <span key={nombre} className="text-[10px] px-2 py-0.5 rounded-full bg-water-400/10 text-water-700 border border-water-400/30">
-                    {nombre} <span className="text-water-700/60">· {formatearNumero(personas)}</span>
+                    {nombre} <span className="text-water-700/60">· {formatearNumero(personas, locale)}</span>
                   </span>
                 ))}
               </div>
               <Cautela claim={t('Estas 22 están adentro del pueblo Maya.')}>
                 {t('No son pueblos que se agreguen: son la subdivisión del cuadro A6 dentro de los {maya} mayas de acá, y suman exactamente ese número. Sumarlas al pueblo Maya contaría dos veces a la misma gente.', {
-                  maya: formatearNumero(ambito.maya),
+                  maya: formatearNumero(ambito.maya, locale),
                 })}
               </Cautela>
             </>}
@@ -1380,7 +1381,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <div className="flex flex-wrap gap-1">
                 {municipiosTop.map(m => (
                   <span key={m.codigo} className="text-[10px] px-2 py-0.5 rounded-full bg-earth-400/10 text-earth-700 border border-earth-400/30">
-                    {m.municipio} <span className="text-earth-700/60">· {formatearNumero(m[mayor])}</span>
+                    {m.municipio} <span className="text-earth-700/60">· {formatearNumero(m[mayor], locale)}</span>
                   </span>
                 ))}
               </div>
@@ -1406,12 +1407,12 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 {t('{atribucion}. {licencia}. En todo el país son {maya} personas del pueblo Maya —el {pctMaya}%—, {xinka} Xinka —el {pctXinka}%— y {garifuna} Garífuna, sobre {poblacion} personas censadas en {municipios} municipios. La pregunta se le hizo a toda la población y las categorías del cuadro suman exactamente ese total: no hay «no declarado».', {
                   atribucion: FUENTE_CENSO_2018_GT.atribucion,
                   licencia:   t(FUENTE_CENSO_2018_GT.licencia),
-                  maya:       formatearNumero(CENSO_GT_PAIS.maya),
-                  pctMaya:    PORCENTAJES_PAIS_GT.maya,
-                  xinka:      formatearNumero(CENSO_GT_PAIS.xinka),
-                  pctXinka:   PORCENTAJES_PAIS_GT.xinka,
-                  garifuna:   formatearNumero(CENSO_GT_PAIS.garifuna),
-                  poblacion:  formatearNumero(CENSO_GT_PAIS.poblacion),
+                  maya:       formatearNumero(CENSO_GT_PAIS.maya, locale),
+                  pctMaya:    reescribirNumero(PORCENTAJES_PAIS_GT.maya, locale),
+                  xinka:      formatearNumero(CENSO_GT_PAIS.xinka, locale),
+                  pctXinka:   reescribirNumero(PORCENTAJES_PAIS_GT.xinka, locale),
+                  garifuna:   formatearNumero(CENSO_GT_PAIS.garifuna, locale),
+                  poblacion:  formatearNumero(CENSO_GT_PAIS.poblacion, locale),
                   municipios: CENSO_GT_PAIS.municipios,
                 })}
               </p>
@@ -1443,21 +1444,21 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 idiomas. El énfasis viaja con `*…*`. */}
             <p className="text-xs text-ink-700/80 leading-relaxed">
               {paisNac.total !== null ? (() => {
-                const pct = porcentajeNacional(paisNac);
+                const pct = reescribirNumero(porcentajeNacional(paisNac) ?? '', locale) || null;
                 if (!pct) {
                   return tr('*{personas} personas* en todo el país.', {
-                    personas: formatearNumero(paisNac.total),
+                    personas: formatearNumero(paisNac.total, locale),
                   }, texto => <strong className="text-ink-700">{texto}</strong>);
                 }
                 return paisNac.base !== null && paisNac.baseDice !== null
                   ? tr('*{personas} personas* en todo el país: el {porcentaje}% de {base} {baseDice}.', {
-                    personas:   formatearNumero(paisNac.total),
+                    personas:   formatearNumero(paisNac.total, locale),
                     porcentaje: pct,
-                    base:       formatearNumero(paisNac.base),
+                    base:       formatearNumero(paisNac.base, locale),
                     baseDice:   t(paisNac.baseDice),
                   }, texto => <strong className="text-ink-700">{texto}</strong>)
                   : tr('*{personas} personas* en todo el país, el {porcentaje}% según {organismo}.', {
-                    personas:   formatearNumero(paisNac.total),
+                    personas:   formatearNumero(paisNac.total, locale),
                     porcentaje: pct,
                     organismo:  paisNac.organismoSigla,
                   }, texto => <strong className="text-ink-700">{texto}</strong>);
@@ -1475,7 +1476,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 }
                 return tr('El {porcentaje}% de las {base} {baseDice} contestó que sí. *{organismo} no publica un total de personas*, así que acá no hay uno: sacarlo del porcentaje sería una estimación nuestra.', {
                   porcentaje: pct,
-                  base:       formatearNumero(base),
+                  base:       formatearNumero(base, locale),
                   baseDice: t(baseDice),
                   organismo:  paisNac.organismoSigla,
                 }, texto => <strong className="text-ink-700">{texto}</strong>);
@@ -1496,7 +1497,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 {paisNac.desglose.map(d => (
                   <span key={d.etiqueta}
                     className="text-[10px] px-1.5 py-0.5 bg-white rounded border border-bone-200 text-ink-700/70">
-                    {t(d.etiqueta)} {formatearNumero(d.personas)}
+                    {t(d.etiqueta)} {formatearNumero(d.personas, locale)}
                   </span>
                 ))}
               </div>

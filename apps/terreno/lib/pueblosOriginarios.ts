@@ -1,3 +1,4 @@
+import type { Locale } from '@arteytierra/i18n/config';
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import type { Ubicacion } from './entorno';
 import { REGISTRO_AR } from './pueblosOriginariosAr';
@@ -358,9 +359,9 @@ export function casarNombre<T>(buscado: string, candidatos: T[], nombreDe: (t: T
  * Cuántos de cada cien. Una décima y no más: el censo publica enteros y el
  * denominador es de cientos de miles, así que el segundo decimal sería ruido.
  */
-export function porcentaje(parte: number, total: number): string {
+export function porcentaje(parte: number, total: number, locale?: Locale): string {
   if (!total) return '—';
-  return formatearDecimales(parte / total * 100, 1);
+  return formatearDecimales(parte / total * 100, 1, locale);
 }
 
 /**

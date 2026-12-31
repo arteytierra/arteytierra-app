@@ -1,7 +1,8 @@
 'use client';
 
 /**
- * El campo de número de la app: lee lo que se tipea como se escribe acá.
+ * El campo de número de la app: lee lo que se tipea como se escribe en
+ * el idioma de la pantalla.
  *
  * Un `<input type="number">` no lo hace, y no avisa. Medido en Chrome 156 en
  * español, con los paneles que lo usaban:
@@ -20,6 +21,7 @@
  */
 import { useLayoutEffect, useRef, useState } from 'react';
 import { formatearHasta } from '@arteytierra/i18n/numeros';
+import { useLocale } from '@/lib/contextoIdioma';
 import { leerNumeroHasta, moverPorPaso, numeroParaEditar } from '@arteytierra/i18n/numeroEscrito';
 
 export function EntradaNumero({ valor, alCambiar, min, max, paso = 1, decimales = 4, rotulo, vacio, className }: {
@@ -39,6 +41,7 @@ export function EntradaNumero({ valor, alCambiar, min, max, paso = 1, decimales 
   vacio?: string;
   className?: string;
 }) {
+  const locale = useLocale();
   const campo = useRef<HTMLInputElement>(null);
   const todoElegido = useRef(false);
   const [texto, setTexto] = useState<string | null>(null);
@@ -62,25 +65,25 @@ export function EntradaNumero({ valor, alCambiar, min, max, paso = 1, decimales 
       aria-label={rotulo}
       title={rotulo}
       placeholder={vacio}
-      value={texto ?? (actual === null ? '' : formatearHasta(actual, decimales))}
+      value={texto ?? (actual === null ? '' : formatearHasta(actual, decimales, locale))}
       onFocus={e => {
         if (editando) return;
         todoElegido.current = e.target.selectionEnd! - e.target.selectionStart! === e.target.value.length;
-        setTexto(actual === null ? '' : numeroParaEditar(actual, decimales));
+        setTexto(actual === null ? '' : numeroParaEditar(actual, decimales, locale));
       }}
       // Cambiar de ventana no es salir: el campo sigue siendo el activo.
       onBlur={e => { if (document.activeElement !== e.target) setTexto(null); }}
       onChange={e => {
         setTexto(e.target.value);
         if (e.target.value.trim() === '') { alCambiar(null); return; }
-        const leido = leerNumeroHasta(e.target.value, max ?? Infinity);
+        const leido = leerNumeroHasta(e.target.value, max ?? Infinity, locale);
         if (leido !== null) alCambiar(leido);
       }}
       onKeyDown={e => {
         if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
         e.preventDefault();
         const nuevo = moverPorPaso(actual, e.key === 'ArrowUp' ? paso : -paso, min, max);
-        setTexto(numeroParaEditar(nuevo, decimales));
+        setTexto(numeroParaEditar(nuevo, decimales, locale));
         alCambiar(nuevo);
       }}
       className={className}

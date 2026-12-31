@@ -196,7 +196,7 @@ export function BitacoraCampo({
       lng: punto?.lng ?? NaN,
       categoria,
       nota,
-      medicion_valor: valor.trim() === '' ? null : leerNumeroEscrito(valor) ?? NaN,
+      medicion_valor: valor.trim() === '' ? null : leerNumeroEscrito(valor, locale) ?? NaN,
       medicion_unidad: esUnidad(unidad) ? unidad : null,
       fotos: [] as string[],
     };

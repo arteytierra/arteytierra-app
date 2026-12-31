@@ -7,7 +7,7 @@ import { obtenerTopografia, rotuloResolucion, topografiaConGrillaDensa, type Dat
 import { avisoRelieveConArboles, type RelieveMedido } from '@/lib/hidrologiaPredio';
 import type { DatosShader } from '@/lib/shaders';
 import type { Mojon } from '@/lib/types';
-import { useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { AvisoSueloObra } from './AvisoSueloObra';
 
 interface Props {
@@ -46,10 +46,11 @@ interface Props {
  * Medido sobre todas las celdas casi nunca lo son: ahí van las dos cotas solas.
  */
 function PuntosExtremos({ datos }: { datos: DatosTopografia }) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
   const { desde, hacia } = datos.escurrimiento;
-  const cotas = { cota_alto: formatearDecimales(desde.elevation, 0), cota_bajo: formatearDecimales(hacia.elevation, 0) };
+  const cotas = { cota_alto: formatearDecimales(desde.elevation, 0, locale), cota_bajo: formatearDecimales(hacia.elevation, 0, locale) };
   const enMono = (x: string) => <span className="font-mono font-medium text-ink-900">{x}</span>;
   return (
     <span>
@@ -62,6 +63,7 @@ function PuntosExtremos({ datos }: { datos: DatosTopografia }) {
 }
 
 export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando, error, onError, onFetchShader, shaderCargando, shader, relieve = null }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const avisoArboles = avisoRelieveConArboles(relieve?.arbolado_pct);
   const oracion = useOracion();
@@ -152,10 +154,10 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
 
           {/* Tarjetas de resumen */}
           <div className="grid grid-cols-2 gap-2">
-            <TopoCard label={t('Elevación mín.')} value={`${formatearDecimales(datos.elev_min, 0)} m`}  sub="s.n.m." />
-            <TopoCard label={t('Elevación máx.')} value={`${formatearDecimales(datos.elev_max, 0)} m`}  sub="s.n.m." />
-            <TopoCard label={t('Desnivel')}        value={`${formatearDecimales(datos.desnivel, 1)} m`} sub={t('max − min')} />
-            <TopoCard label={t('Elev. media')}     value={`${formatearDecimales(datos.elev_media, 0)} m`}
+            <TopoCard label={t('Elevación mín.')} value={`${formatearDecimales(datos.elev_min, 0, locale)} m`}  sub="s.n.m." />
+            <TopoCard label={t('Elevación máx.')} value={`${formatearDecimales(datos.elev_max, 0, locale)} m`}  sub="s.n.m." />
+            <TopoCard label={t('Desnivel')}        value={`${formatearDecimales(datos.desnivel, 1, locale)} m`} sub={t('max − min')} />
+            <TopoCard label={t('Elev. media')}     value={`${formatearDecimales(datos.elev_media, 0, locale)} m`}
                       sub={datos.base === 'grilla_densa' ? t('del predio') : t('de la muestra')} />
           </div>
 
@@ -174,11 +176,11 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
                     la pantalla mostrara 3,2 % y 6,9 % con el mismo nombre. */}
                 <span className="text-ink-700/60">{t('Pendiente general')}</span>
                 <p className="font-mono font-bold text-sm text-ink-900">
-                  {formatearDecimales(datos.pendiente_pct, 1)}%
+                  {formatearDecimales(datos.pendiente_pct, 1, locale)}%
                 </p>
                 <p className="text-ink-700/50">
                   {t('{grados}° · de la punta más alta a la más baja', {
-                    grados: formatearDecimales(datos.pendiente_grados, 1),
+                    grados: formatearDecimales(datos.pendiente_grados, 1, locale),
                   })}
                 </p>
               </div>
@@ -229,6 +231,7 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
  * esos mismos dos puntos: 20,2 % contra 30,8 %.
  */
 function BaseDelDato({ datos }: { datos: DatosTopografia }) {
+  const locale = useLocale();
   const tr = useTextosRicos();
   const denso = datos.base === 'grilla_densa';
   return (
@@ -241,7 +244,7 @@ function BaseDelDato({ datos }: { datos: DatosTopografia }) {
         {denso ? (
           <>
             {tr('Medido sobre *{celdas}* celdas del relieve que caen adentro del perímetro. Es el mismo relieve que dibuja las curvas de nivel, así que el máximo de acá y el rótulo de la curva más alta coinciden.', {
-              celdas: formatearNumero(datos.celdas_densas ?? 0),
+              celdas: formatearNumero(datos.celdas_densas ?? 0, locale),
             }, (x) => <span className="font-mono font-medium text-ink-900">{x}</span>)}
           </>
         ) : (
@@ -271,6 +274,7 @@ function TopoCard({ label, value, sub }: { label: string; value: string; sub: st
 // ─── Gráfico de barras: elevación por mojón ───────────────────────────────────
 
 function ElevacionChart({ puntos }: { puntos: DatosTopografia['puntos'] }) {
+  const locale = useLocale();
   const t = useTextos();
   if (puntos.length === 0) return null;
 
@@ -291,9 +295,9 @@ function ElevacionChart({ puntos }: { puntos: DatosTopografia['puntos'] }) {
             const h = ((p.elevation - minE) / rango) * (HEIGHT - 10) + 10;
             return (
               <div key={i} className="flex-1 flex flex-col items-center gap-0.5"
-                title={`M${p.etiqueta}: ${formatearDecimales(p.elevation, 0)} m`}>
+                title={`M${p.etiqueta}: ${formatearDecimales(p.elevation, 0, locale)} m`}>
                 <span className="text-[9px] font-mono text-ink-700/70 leading-none">
-                  {formatearDecimales(p.elevation, 0)}
+                  {formatearDecimales(p.elevation, 0, locale)}
                 </span>
                 <div
                   className="w-full bg-moss-700 rounded-t-sm"
@@ -312,8 +316,8 @@ function ElevacionChart({ puntos }: { puntos: DatosTopografia['puntos'] }) {
           ))}
         </div>
         <div className="flex justify-between text-[9px] text-ink-700/40 mt-0.5">
-          <span>{t('min {cota} m', { cota: formatearDecimales(minE, 0) })}</span>
-          <span>{t('max {cota} m', { cota: formatearDecimales(maxE, 0) })}</span>
+          <span>{t('min {cota} m', { cota: formatearDecimales(minE, 0, locale) })}</span>
+          <span>{t('max {cota} m', { cota: formatearDecimales(maxE, 0, locale) })}</span>
         </div>
       </div>
     </div>

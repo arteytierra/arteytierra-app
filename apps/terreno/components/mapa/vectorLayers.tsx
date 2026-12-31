@@ -9,11 +9,12 @@ import {
   formatearLongitud, formatearArea, anguloEnVertice,
 } from '@/lib/dibujos';
 import type { Mojon } from '@/lib/types';
-import type { MetricasPoligono } from '@/lib/geometria';
+import { azimutARumbo, type MetricasPoligono } from '@/lib/geometria';
 import type { CurvaNivel } from '@/lib/curvasNivel';
 import type { DatosArcoSolar } from '@/lib/arco_solar';
 import { crearIconoLindero, iconoCardinal, iconoSunEvent, iconoNoon } from './iconos';
 import { chaikin } from './smoothing';
+import { useLocale } from '@/lib/contextoIdioma';
 
 /**
  * Capas vectoriales del mapa (react-leaflet). Extraídas de `MapLeaflet` (Fase 1);
@@ -22,12 +23,13 @@ import { chaikin } from './smoothing';
 
 // ─── Medición efímera (regla / área) ──────────────────────────────────────────
 export function MedicionLayer({ puntos }: { puntos: Array<{ lat: number; lng: number }> }) {
+  const locale = useLocale();
   if (puntos.length === 0) return null;
   const COLOR = '#0EA5E9';
   const tuplas = puntos.map(p => [p.lat, p.lng] as LatLngTuple);
   const total = longitudLineaM(puntos);
   const area  = puntos.length >= 3 ? areaPoligonoM2(puntos) : 0;
-  const resumen = `Σ ${formatearLongitud(total)}${area > 0 ? ` · ${formatearArea(area)}` : ''}`;
+  const resumen = `Σ ${formatearLongitud(total, locale)}${area > 0 ? ` · ${formatearArea(area, locale)}` : ''}`;
   const last = puntos[puntos.length - 1]!;
 
   const segLabels = puntos.slice(0, -1).map((a, i) => {
@@ -36,7 +38,7 @@ export function MedicionLayer({ puntos }: { puntos: Array<{ lat: number; lng: nu
     return (
       <Marker key={`s${i}`} position={[(a.lat + b.lat) / 2, (a.lng + b.lng) / 2]} interactive={false}
         icon={L.divIcon({ className: '', iconAnchor: [0, 0],
-          html: `<div style="background:rgba(14,165,233,0.92);color:#fff;font:600 9px monospace;padding:1px 4px;border-radius:3px;white-space:nowrap;">${formatearLongitud(d)}</div>` })} />
+          html: `<div style="background:rgba(14,165,233,0.92);color:#fff;font:600 9px monospace;padding:1px 4px;border-radius:3px;white-space:nowrap;">${formatearLongitud(d, locale)}</div>` })} />
     );
   });
   const angLabels = puntos.slice(1, -1).map((p, i) => {
@@ -44,7 +46,7 @@ export function MedicionLayer({ puntos }: { puntos: Array<{ lat: number; lng: nu
     return (
       <Marker key={`a${i}`} position={[p.lat, p.lng]} interactive={false}
         icon={L.divIcon({ className: '', iconAnchor: [-5, -5],
-          html: `<div style="background:rgba(15,20,16,0.8);color:#FFD166;font:600 8px monospace;padding:0 3px;border-radius:3px;">∠${formatearDecimales(ang, 0)}°</div>` })} />
+          html: `<div style="background:rgba(15,20,16,0.8);color:#FFD166;font:600 8px monospace;padding:0 3px;border-radius:3px;">∠${formatearDecimales(ang, 0, locale)}°</div>` })} />
     );
   });
 
@@ -67,6 +69,7 @@ export function MedicionLayer({ puntos }: { puntos: Array<{ lat: number; lng: nu
 
 // Etiquetas de longitud y rumbo sobre el centroide de cada segmento de lindero
 export function LinderoLabels({ mojones, metricas }: { mojones: Mojon[]; metricas: MetricasPoligono }) {
+  const locale = useLocale();
   return (
     <>
       {metricas.linderos.map((lindero, i) => {
@@ -79,7 +82,7 @@ export function LinderoLabels({ mojones, metricas }: { mojones: Mojon[]; metrica
           <Marker
             key={`lind-${i}`}
             position={[lat, lng]}
-            icon={crearIconoLindero(lindero.longitud, lindero.rumbo)}
+            icon={crearIconoLindero(lindero.longitud, azimutARumbo(lindero.azimut, locale), locale)}
             interactive={false}
           />
         );
@@ -91,6 +94,7 @@ export function LinderoLabels({ mojones, metricas }: { mojones: Mojon[]; metrica
 // Cotas automáticas: línea de cota acotada (tipo CAD) por cada lindero, offset
 // hacia afuera, con líneas de extensión, flechas y etiqueta de longitud rotada.
 export function CotasAutoLayer({ mojones, metricas }: { mojones: Mojon[]; metricas: MetricasPoligono }) {
+  const locale = useLocale();
   const COLOR = '#0277BD';
   const n = mojones.length;
   const latC = mojones.reduce((s, m) => s + m.lat, 0) / n;
@@ -156,7 +160,7 @@ export function CotasAutoLayer({ mojones, metricas }: { mojones: Mojon[]; metric
     if (ang > 90) ang -= 180; else if (ang < -90) ang += 180;
     const lbl = L.divIcon({
       className: '',
-      html: `<span style="display:inline-block;transform:rotate(${ang}deg);font-size:10px;font-weight:700;color:${COLOR};font-family:sans-serif;background:rgba(255,255,255,0.9);padding:0 3px;border-radius:2px;white-space:nowrap;">${formatearDecimales(metricas.linderos[i]!.longitud, 1)} m</span>`,
+      html: `<span style="display:inline-block;transform:rotate(${ang}deg);font-size:10px;font-weight:700;color:${COLOR};font-family:sans-serif;background:rgba(255,255,255,0.9);padding:0 3px;border-radius:2px;white-space:nowrap;">${formatearDecimales(metricas.linderos[i]!.longitud, 1, locale)} m</span>`,
       iconSize: [0, 0], iconAnchor: [0, 0],
     });
     elems.push(
@@ -173,6 +177,7 @@ export function CurvasNivelLayer({ curvas, colorNormal = '#E91E63', colorMaestra
   colorNormal?: string;
   colorMaestra?: string;
 }) {
+  const locale = useLocale();
   const map = useMap();
 
   useEffect(() => {
@@ -261,7 +266,7 @@ export function CurvasNivelLayer({ curvas, colorNormal = '#E91E63', colorMaestra
         if (!linea.cerrada || linea.puntos.length < 3) return;
         const norte = linea.puntos.reduce((best, p) => p.lat > best.lat ? p : best, linea.puntos[0]!);
         const marca = linea.tipo === 'cima' ? '▲ ' : linea.tipo === 'depresion' ? '▼ ' : '';
-        etiquetar(norte.lat, norte.lng, `${marca}${formatearNumero(curva.cota)} m`, color);
+        etiquetar(norte.lat, norte.lng, `${marca}${formatearNumero(curva.cota, locale)} m`, color);
         if (linea.tipo === 'depresion') marcarDepresion(linea.puntos, color);
       });
 
@@ -275,16 +280,16 @@ export function CurvasNivelLayer({ curvas, colorNormal = '#E91E63', colorMaestra
       if (masLarga && masLarga.puntos.length >= 2) {
         const n = masLarga.puntos.length;
         if (esMaestra) {
-          [0.33, 0.66].forEach(f => { const p = masLarga.puntos[Math.floor(n * f)]!; etiquetar(p.lat, p.lng, `${formatearNumero(curva.cota)} m`, color); });
+          [0.33, 0.66].forEach(f => { const p = masLarga.puntos[Math.floor(n * f)]!; etiquetar(p.lat, p.lng, `${formatearNumero(curva.cota, locale)} m`, color); });
         } else if (idx % 2 === 0 && n >= 24) {
           const p = masLarga.puntos[Math.floor(n / 2)]!;
-          etiquetar(p.lat, p.lng, `${formatearNumero(curva.cota)} m`, color);
+          etiquetar(p.lat, p.lng, `${formatearNumero(curva.cota, locale)} m`, color);
         }
       }
     });
 
     return () => { layers.forEach(l => map.removeLayer(l)); };
-  }, [map, curvas, colorNormal, colorMaestra]);
+  }, [map, curvas, colorNormal, colorMaestra, locale]);
 
   return null;
 }
@@ -378,6 +383,7 @@ export function TerrariumLayer({ elevMin, elevMax, onRangoDetectado }: {
 
 // ─── Arco solar (círculo del horizonte + arcos por fecha + cardinales) ────────
 export function ArcoSolarLayer({ datos }: { datos: DatosArcoSolar }) {
+  const locale = useLocale();
   const { centro, radio_m, arcos, brujula } = datos;
 
   return (
@@ -438,7 +444,7 @@ export function ArcoSolarLayer({ datos }: { datos: DatosArcoSolar }) {
           {/* Mediodía solar */}
           <Marker
             position={[arco.mediodia.lat, arco.mediodia.lng]}
-            icon={iconoNoon(arco.color, arco.mediodia.elevacion, arco.labelCorto)}
+            icon={iconoNoon(arco.color, arco.mediodia.elevacion, arco.labelCorto, locale)}
             interactive={false}
           />
         </React.Fragment>

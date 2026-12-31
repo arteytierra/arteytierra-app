@@ -17,9 +17,10 @@ import {
 import { centroide, type DatosClima } from '@/lib/clima';
 import { avisosGuardados } from '@/lib/aviso';
 import { decirFuente } from '@/lib/fuenteDicha';
-import { useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { Cautela } from './Cautela';
 import type { Mojon } from '@/lib/types';
+import type { Locale } from '@arteytierra/i18n/config';
 
 interface Props {
   mojones:    Mojon[];
@@ -38,6 +39,7 @@ export function SuelosPanel({
   mojones, datos, onDatos, cargando, onCargando, error, onError, datosClima, onIrAClima,
 }: Props) {
 
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const falla = useFalla();
@@ -115,10 +117,10 @@ export function SuelosPanel({
             <>
               {/* Propiedades principales */}
               <div className="grid grid-cols-2 gap-2">
-                <SueloStat label={t('pH')} value={formatearDecimales(datos.ph, 1)} interp={datos.interp.ph} />
-                <SueloStat label={t('Carbono org.')} value={`${formatearDecimales(datos.carbono_org, 1)} g/kg`} interp={datos.interp.carbono} />
+                <SueloStat label={t('pH')} value={formatearDecimales(datos.ph, 1, locale)} interp={datos.interp.ph} />
+                <SueloStat label={t('Carbono org.')} value={`${formatearDecimales(datos.carbono_org, 1, locale)} g/kg`} interp={datos.interp.carbono} />
                 <SueloStat label={t('Fertilidad')} value={t(datos.interp.fertilidad.clase)} interp={datos.interp.fertilidad} />
-                <SueloStat label={t('Densidad ap.')} value={`${formatearDecimales(datos.densidad_ap, 2)} g/cm³`} interp={null} />
+                <SueloStat label={t('Densidad ap.')} value={`${formatearDecimales(datos.densidad_ap, 2, locale)} g/cm³`} interp={null} />
               </div>
 
               {/* Textura */}
@@ -141,7 +143,7 @@ export function SuelosPanel({
               <div className="bg-white rounded-xl border border-bone-200 p-3">
                 <p className="text-xs font-medium text-ink-700 mb-1">{t('Nitrógeno total')}</p>
                 <p className="font-mono text-sm font-bold text-ink-900">
-                  {formatearDecimales(datos.nitrogeno, 2)} g/kg
+                  {formatearDecimales(datos.nitrogeno, 2, locale)} g/kg
                 </p>
                 <p className="text-[10px] text-ink-700/50 mt-0.5">
                   {datos.nitrogeno >= 1
@@ -235,11 +237,11 @@ export function SuelosPanel({
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-bone-50 rounded-lg p-2">
                     <p className="text-[9px] text-ink-700/60">{t('0–100 cm · zona radicular')}</p>
-                    <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(datos.agua_util.total_mm_100)} mm</p>
+                    <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(datos.agua_util.total_mm_100, locale)} mm</p>
                   </div>
                   <div className="bg-bone-50 rounded-lg p-2">
                     <p className="text-[9px] text-ink-700/60">{t('0–200 cm · perfil total')}</p>
-                    <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(datos.agua_util.total_mm_200)} mm</p>
+                    <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(datos.agua_util.total_mm_200, locale)} mm</p>
                   </div>
                 </div>
                 <p className="text-[10px] text-ink-700/60 leading-relaxed">{t(datos.agua_util.descripcion)}</p>
@@ -306,7 +308,7 @@ export function SuelosPanel({
 // ─── Componentes internos ─────────────────────────────────────────────────────
 
 /** Coma decimal, que es como se escribe un número en castellano. */
-const coma = (n: number, dec = 2) => formatearDecimales(n, dec);
+const coma = (n: number, dec = 2, locale: Locale) => formatearDecimales(n, dec, locale);
 
 /**
  * Una lectura: lo que el clima predice, lo que el dato mide, y qué significa que
@@ -366,6 +368,7 @@ function Lectura({ l }: { l: LecturaSuelo }) {
  * campo.
  */
 function RocaMadreCard({ r }: { r: RocaMadre }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const conf = confianzaDelMapa(r.mapa.poligono_km2);
@@ -423,7 +426,7 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
         {t(ROTULO_CONFIANZA[conf])}
         {r.mapa.poligono_km2 != null && (
           <> {tr('En este mapa el polígono promedio cubre *{km2} km²*, unos {lado} km de lado.', {
-            km2:  formatearNumero(r.mapa.poligono_km2),
+            km2:  formatearNumero(r.mapa.poligono_km2, locale),
             lado: ladoEquivalenteKm(r.mapa.poligono_km2),
           })}</>
         )}
@@ -467,6 +470,7 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
  * delata sobre la vegetación que lo construyó.
  */
 function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const v = p.biologia.velocidad;
@@ -485,12 +489,12 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
       <div className="grid grid-cols-2 gap-2">
         <div className="bg-water-500/10 rounded-lg p-2">
           <p className="text-[9px] text-ink-700/60">{t('Agua · P/ETP')}</p>
-          <p className="font-mono text-sm font-bold text-water-500">{coma(p.aridez.valor)}</p>
+          <p className="font-mono text-sm font-bold text-water-500">{coma(p.aridez.valor, undefined, locale)}</p>
           <p className="text-[9px] text-ink-700/70 leading-snug mt-0.5">{t(ROTULO_HUMEDAD[p.humedad])}</p>
         </div>
         <div className="bg-sun-300/20 rounded-lg p-2">
           <p className="text-[9px] text-ink-700/60">{t('Calor · media anual')}</p>
-          <p className="font-mono text-sm font-bold text-clay-700">{coma(p.tmedia_c, 1)} °C</p>
+          <p className="font-mono text-sm font-bold text-clay-700">{coma(p.tmedia_c, 1, locale)} °C</p>
           <p className="text-[9px] text-ink-700/70 leading-snug mt-0.5">{t(ROTULO_TERMICO[p.termico])}</p>
         </div>
       </div>
@@ -519,7 +523,7 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
           <p className="text-[10px] text-ink-700/70 leading-relaxed">
             {tr('*La arcilla bajó.* La capa {capa} tiene {razon} veces la arcilla de la superficie. Eso es el agua arrastrando arcilla hacia abajo durante mucho tiempo, y donde se deposita arma una capa más pesada que frena el agua y las raíces.', {
               capa: p.bt.capa,
-              razon: coma(p.bt.razon, 1),
+              razon: coma(p.bt.razon, 1, locale),
             })}
           </p>
           <Cautela claim={t('Es una sospecha, no un diagnóstico.')}>
@@ -539,7 +543,7 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
         {v && (
           <p className="text-[10px] text-moss-700">
             {tr('A esta temperatura la materia orgánica se descompone *{min}× a {max}×* respecto de un sitio de 10 °C.', {
-              min: coma(v.min), max: coma(v.max),
+              min: coma(v.min, undefined, locale), max: coma(v.max, undefined, locale),
             })}
           </p>
         )}
@@ -567,12 +571,12 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
           <div className="grid grid-cols-2 gap-1.5">
             <div className="bg-white rounded-md border border-bone-200 p-1.5">
               <p className="text-[9px] text-ink-700/50">{t('Carbono en los primeros 20 cm')}</p>
-              <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(p.huella.fraccion_0_20_pct)} %</p>
+              <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(p.huella.fraccion_0_20_pct, locale)} %</p>
               <p className="text-[9px] text-ink-700/50">{t('del primer metro')}</p>
             </div>
             <div className="bg-white rounded-md border border-bone-200 p-1.5">
               <p className="text-[9px] text-ink-700/50">{t('Stock 0–100 cm')}</p>
-              <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(p.huella.stock_t_ha_100)} t/ha</p>
+              <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(p.huella.stock_t_ha_100, locale)} t/ha</p>
               <p className="text-[9px] text-ink-700/50">{t('de carbono orgánico')}</p>
             </div>
           </div>
@@ -641,6 +645,7 @@ function colorTextura(c: CapaSuelo): string {
 }
 
 function PerfilSueloChart({ perfil }: { perfil: CapaSuelo[] }) {
+  const locale = useLocale();
   const t = useTextos();
   const H = 232, top = 6;
   const cmToPx = (H - top * 2) / 200;
@@ -675,7 +680,7 @@ function PerfilSueloChart({ perfil }: { perfil: CapaSuelo[] }) {
               <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ background: colorTextura(c) }} />
               <span className="font-mono text-ink-700/70 w-[52px] shrink-0">{c.label}</span>
               <span className="flex-1 truncate text-ink-800" title={t(c.clase_textura)}>{t(c.clase_textura)}</span>
-              <span className="font-mono text-moss-700 shrink-0 w-12 text-right">{formatearNumero(c.awc_mm)} mm</span>
+              <span className="font-mono text-moss-700 shrink-0 w-12 text-right">{formatearNumero(c.awc_mm, locale)} mm</span>
             </div>
           ))}
         </div>
@@ -688,6 +693,7 @@ function PerfilSueloChart({ perfil }: { perfil: CapaSuelo[] }) {
 }
 
 function TexturaBar({ label, valor, color }: { label: string; valor: number; color: string }) {
+  const locale = useLocale();
   return (
     <div className="flex items-center gap-2">
       <span className="text-[10px] text-ink-700/60 w-12 shrink-0">{label}</span>
@@ -697,7 +703,7 @@ function TexturaBar({ label, valor, color }: { label: string; valor: number; col
           style={{ width: `${Math.min(valor, 100)}%` }}
         />
       </div>
-      <span className="text-[10px] font-mono text-ink-700/70 w-8 text-right">{formatearDecimales(valor, 0)}%</span>
+      <span className="text-[10px] font-mono text-ink-700/70 w-8 text-right">{formatearDecimales(valor, 0, locale)}%</span>
     </div>
   );
 }

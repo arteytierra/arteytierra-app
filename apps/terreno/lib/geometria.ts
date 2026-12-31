@@ -3,6 +3,7 @@
  * Los resultados son aproximaciones basadas en el elipsoide terrestre — precisión
  * adecuada para predios rurales; no reemplaza un relevamiento topográfico oficial.
  */
+import type { Locale } from '@arteytierra/i18n/config';
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import * as turf from '@turf/turf';
 import type { Mojon } from './types';
@@ -64,12 +65,14 @@ export function calcularMetricas(mojones: Mojon[]): MetricasPoligono | null {
   return { area_m2, area_ha, perimetro_m, linderos };
 }
 
-function azimutARumbo(az: number): string {
-  const f = (n: number) => formatearDecimales(n, 1);
+/** El azimut dicho por cuadrante. En inglés el oeste es W: una «O» no se lee. */
+export function azimutARumbo(az: number, locale?: Locale): string {
+  const f = (n: number) => formatearDecimales(n, 1, locale);
+  const oeste = locale === 'en' ? 'W' : 'O';
   if (az <= 90)  return `N ${f(az)}° E`;
   if (az <= 180) return `S ${f(180 - az)}° E`;
-  if (az <= 270) return `S ${f(az - 180)}° O`;
-  return `N ${f(360 - az)}° O`;
+  if (az <= 270) return `S ${f(az - 180)}° ${oeste}`;
+  return `N ${f(360 - az)}° ${oeste}`;
 }
 
 /**
@@ -81,8 +84,8 @@ function azimutARumbo(az: number): string {
  * una función que no lo promete es la clase de cosa que después nadie
  * vuelve a mirar.
  */
-export function numeroConDecimales(n: number, decimales: number): string {
-  return formatearDecimales(n, decimales);
+export function numeroConDecimales(n: number, decimales: number, locale?: Locale): string {
+  return formatearDecimales(n, decimales, locale);
 }
 
 /**
@@ -96,14 +99,14 @@ export function numeroConDecimales(n: number, decimales: number): string {
  * carácter queriendo decir dos cosas distintas en la misma página es una
  * trampa, y la unidad grande es justo la que se lee mal por mil.
  */
-export function formatearDistancia(metros: number): string {
-  if (metros >= 1000) return `${formatearDecimales(metros / 1000, 3)} km`;
-  return `${formatearDecimales(metros, 1)} m`;
+export function formatearDistancia(metros: number, locale?: Locale): string {
+  if (metros >= 1000) return `${formatearDecimales(metros / 1000, 3, locale)} km`;
+  return `${formatearDecimales(metros, 1, locale)} m`;
 }
 
 /** Siempre en metros, para las tablas donde todas las filas tienen que medir igual. */
-export function formatearMetros(metros: number): string {
-  return `${formatearDecimales(metros, 1)} m`;
+export function formatearMetros(metros: number, locale?: Locale): string {
+  return `${formatearDecimales(metros, 1, locale)} m`;
 }
 
 /**
@@ -115,6 +118,6 @@ export function formatearMetros(metros: number): string {
  * hectárea es exactamente lo que ese anexo llama, textual, cifras que son
  * «ruido con aspecto de dato».
  */
-export function formatearHa(hectareas: number): string {
-  return `${formatearDecimales(hectareas, 2)} ha`;
+export function formatearHa(hectareas: number, locale?: Locale): string {
+  return `${formatearDecimales(hectareas, 2, locale)} ha`;
 }

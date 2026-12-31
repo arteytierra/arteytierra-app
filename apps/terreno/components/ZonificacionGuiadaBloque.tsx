@@ -16,7 +16,8 @@ import {
   FUENTE_TOBLER, LA_CARRETILLA_NO_ES_UN_EXCURSIONISTA, PENDIENTE_MAS_RAPIDA,
   VELOCIDAD_MAXIMA_KMH, numeroDeZona, revisarZonificacion, velocidadTobler,
 } from '@/lib/zonificacionGuiada';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import type { Locale } from '@arteytierra/i18n/config';
 
 interface Props {
   zonas:      Zona[];
@@ -29,9 +30,9 @@ interface Props {
   usle:       EntradaUSLE | null;
 }
 
-const n0 = (x: number) => formatearNumero(Math.round(x));
-const n1 = (x: number) => formatearDecimales(Math.round(x * 10) / 10, 1);
-const n2 = (x: number) => formatearDecimales(Math.round(x * 100) / 100, 2);
+const n0 = (x: number, locale: Locale) => formatearNumero(Math.round(x), locale);
+const n1 = (x: number, locale: Locale) => formatearDecimales(Math.round(x * 10) / 10, 1, locale);
+const n2 = (x: number, locale: Locale) => formatearDecimales(Math.round(x * 100) / 100, 2, locale);
 
 /** El rumbo en palabras, para no hacer leer grados. */
 function rumboEnPalabras(deg: number | null): string {
@@ -41,6 +42,7 @@ function rumboEnPalabras(deg: number | null): string {
 }
 
 export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -157,7 +159,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                     ? 'text-[9px] px-1.5 py-0.5 rounded border font-medium bg-water-500/15 text-water-800 border-water-500/40'
                     : 'text-[9px] px-1.5 py-0.5 rounded border font-medium bg-white text-ink-700/60 border-bone-300 hover:border-bone-400'}
                 >
-                  {t('{para} · {m} m', { para: t(b.para), m: n1(b.m) })}
+                  {t('{para} · {m} m', { para: t(b.para), m: n1(b.m, locale) })}
                 </button>
               ))}
             </div>
@@ -218,14 +220,14 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                         <span className="text-ink-700/50">
                           {' '}{v.caminata
                             ? t('Pendiente {pend} %, {ladera} m de ladera, {km_min}–{km_max} km de caminata al año.', {
-                              pend: n1(v.geometria.pend_mediana_pct),
-                              ladera: n0(v.geometria.lambda_m),
-                              km_min: n0(v.caminata.km_anio[0]),
-                              km_max: n0(v.caminata.km_anio[1]),
+                              pend: n1(v.geometria.pend_mediana_pct, locale),
+                              ladera: n0(v.geometria.lambda_m, locale),
+                              km_min: n0(v.caminata.km_anio[0], locale),
+                              km_max: n0(v.caminata.km_anio[1], locale),
                             })
                             : t('Pendiente {pend} %, {ladera} m de ladera.', {
-                              pend: n1(v.geometria.pend_mediana_pct),
-                              ladera: n0(v.geometria.lambda_m),
+                              pend: n1(v.geometria.pend_mediana_pct, locale),
+                              ladera: n0(v.geometria.lambda_m, locale),
                             })}
                         </span>
                       </span>
@@ -242,13 +244,13 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                         <Ruler className="w-3 h-3 shrink-0" />
                         <span>
                           {tr('Pendiente mediana *{mediana} %* (máxima {maxima} %) · baja al *{rumbo}* · mide *{ladera} m* pendiente abajo y *{ancho} m* sobre la curva · {elev_min}–{elev_max} m', {
-                            mediana: n1(v.geometria.pend_mediana_pct),
-                            maxima: n1(v.geometria.pend_max_pct),
+                            mediana: n1(v.geometria.pend_mediana_pct, locale),
+                            maxima: n1(v.geometria.pend_max_pct, locale),
                             rumbo: t(rumboEnPalabras(v.geometria.rumbo_bajada_deg)),
-                            ladera: n0(v.geometria.lambda_m),
-                            ancho: n0(v.geometria.ancho_m),
-                            elev_min: n0(v.geometria.elev_min_m),
-                            elev_max: n0(v.geometria.elev_max_m),
+                            ladera: n0(v.geometria.lambda_m, locale),
+                            ancho: n0(v.geometria.ancho_m, locale),
+                            elev_min: n0(v.geometria.elev_min_m, locale),
+                            elev_max: n0(v.geometria.elev_max_m, locale),
                           }, texto => <b className="font-mono">{texto}</b>)}
                         </span>
                       </div>
@@ -289,54 +291,54 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                               ? tr('Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.', {
                                 zona: v.caminata.zona,
                                 frecuencia: t(v.caminata.frecuencia.textual),
-                                viajes_min: n0(v.caminata.frecuencia.viajes_anio![0]),
-                                viajes_max: n0(v.caminata.frecuencia.viajes_anio![1]),
-                                dist: n0(v.caminata.viaje.dist_ida_m),
-                                km_min: n0(v.caminata.km_anio[0]),
-                                km_max: n0(v.caminata.km_anio[1]),
-                                horas_min: n0(v.caminata.horas_anio[0]),
-                                horas_max: n0(v.caminata.horas_anio[1]),
+                                viajes_min: n0(v.caminata.frecuencia.viajes_anio![0], locale),
+                                viajes_max: n0(v.caminata.frecuencia.viajes_anio![1], locale),
+                                dist: n0(v.caminata.viaje.dist_ida_m, locale),
+                                km_min: n0(v.caminata.km_anio[0], locale),
+                                km_max: n0(v.caminata.km_anio[1], locale),
+                                horas_min: n0(v.caminata.horas_anio[0], locale),
+                                horas_max: n0(v.caminata.horas_anio[1], locale),
                               }, texto => <b className="font-mono">{texto}</b>)
                               : v.caminata.viaje.desnivel_m > 0
                                 ? tr('Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro y subiendo {desnivel} m, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.', {
                                   zona: v.caminata.zona,
                                   frecuencia: t(v.caminata.frecuencia.textual),
-                                  viajes_min: n0(v.caminata.frecuencia.viajes_anio![0]),
-                                  viajes_max: n0(v.caminata.frecuencia.viajes_anio![1]),
-                                  dist: n0(v.caminata.viaje.dist_ida_m),
-                                  desnivel: n0(Math.abs(v.caminata.viaje.desnivel_m)),
-                                  km_min: n0(v.caminata.km_anio[0]),
-                                  km_max: n0(v.caminata.km_anio[1]),
-                                  horas_min: n0(v.caminata.horas_anio[0]),
-                                  horas_max: n0(v.caminata.horas_anio[1]),
+                                  viajes_min: n0(v.caminata.frecuencia.viajes_anio![0], locale),
+                                  viajes_max: n0(v.caminata.frecuencia.viajes_anio![1], locale),
+                                  dist: n0(v.caminata.viaje.dist_ida_m, locale),
+                                  desnivel: n0(Math.abs(v.caminata.viaje.desnivel_m), locale),
+                                  km_min: n0(v.caminata.km_anio[0], locale),
+                                  km_max: n0(v.caminata.km_anio[1], locale),
+                                  horas_min: n0(v.caminata.horas_anio[0], locale),
+                                  horas_max: n0(v.caminata.horas_anio[1], locale),
                                 }, texto => <b className="font-mono">{texto}</b>)
                                 : tr('Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro y bajando {desnivel} m, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.', {
                                   zona: v.caminata.zona,
                                   frecuencia: t(v.caminata.frecuencia.textual),
-                                  viajes_min: n0(v.caminata.frecuencia.viajes_anio![0]),
-                                  viajes_max: n0(v.caminata.frecuencia.viajes_anio![1]),
-                                  dist: n0(v.caminata.viaje.dist_ida_m),
-                                  desnivel: n0(Math.abs(v.caminata.viaje.desnivel_m)),
-                                  km_min: n0(v.caminata.km_anio[0]),
-                                  km_max: n0(v.caminata.km_anio[1]),
-                                  horas_min: n0(v.caminata.horas_anio[0]),
-                                  horas_max: n0(v.caminata.horas_anio[1]),
+                                  viajes_min: n0(v.caminata.frecuencia.viajes_anio![0], locale),
+                                  viajes_max: n0(v.caminata.frecuencia.viajes_anio![1], locale),
+                                  dist: n0(v.caminata.viaje.dist_ida_m, locale),
+                                  desnivel: n0(Math.abs(v.caminata.viaje.desnivel_m), locale),
+                                  km_min: n0(v.caminata.km_anio[0], locale),
+                                  km_max: n0(v.caminata.km_anio[1], locale),
+                                  horas_min: n0(v.caminata.horas_anio[0], locale),
+                                  horas_max: n0(v.caminata.horas_anio[1], locale),
                                 }, texto => <b className="font-mono">{texto}</b>)}
                           </p>
                           <p className="text-ink-700/60">
                             {Math.abs(v.caminata.viaje.asimetria_pct) < 1
                               ? t('La ida tarda {min_ida} min a {kmh_ida} km/h y la vuelta {min_vuelta} min a {kmh_vuelta} km/h: el viaje redondo es simétrico porque el terreno es llano.', {
-                                min_ida: n2(v.caminata.viaje.horas_ida * 60),
-                                kmh_ida: n1(v.caminata.viaje.kmh_ida),
-                                min_vuelta: n2(v.caminata.viaje.horas_vuelta * 60),
-                                kmh_vuelta: n1(v.caminata.viaje.kmh_vuelta),
+                                min_ida: n2(v.caminata.viaje.horas_ida * 60, locale),
+                                kmh_ida: n1(v.caminata.viaje.kmh_ida, locale),
+                                min_vuelta: n2(v.caminata.viaje.horas_vuelta * 60, locale),
+                                kmh_vuelta: n1(v.caminata.viaje.kmh_vuelta, locale),
                               })
                               : t('La ida tarda {min_ida} min a {kmh_ida} km/h y la vuelta {min_vuelta} min a {kmh_vuelta} km/h: el viaje redondo no es el doble de la ida, se desvía un {desvio} %.', {
-                                min_ida: n2(v.caminata.viaje.horas_ida * 60),
-                                kmh_ida: n1(v.caminata.viaje.kmh_ida),
-                                min_vuelta: n2(v.caminata.viaje.horas_vuelta * 60),
-                                kmh_vuelta: n1(v.caminata.viaje.kmh_vuelta),
-                                desvio: n1(Math.abs(v.caminata.viaje.asimetria_pct)),
+                                min_ida: n2(v.caminata.viaje.horas_ida * 60, locale),
+                                kmh_ida: n1(v.caminata.viaje.kmh_ida, locale),
+                                min_vuelta: n2(v.caminata.viaje.horas_vuelta * 60, locale),
+                                kmh_vuelta: n1(v.caminata.viaje.kmh_vuelta, locale),
+                                desvio: n1(Math.abs(v.caminata.viaje.asimetria_pct), locale),
                               })}
                           </p>
                         </div>
@@ -348,12 +350,12 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                           <span>
                             {v.giro.mejor === 'girada'
                               ? tr('Tendida sobre la curva de nivel, esta misma superficie perdería *{veces} veces* menos suelo: el factor topográfico baja de {actual} a {girada}.', {
-                                veces: n2(v.giro.factor),
-                                actual: n2(v.giro.ls_actual),
-                                girada: n2(v.giro.ls_girada),
+                                veces: n2(v.giro.factor, locale),
+                                actual: n2(v.giro.ls_actual, locale),
+                                girada: n2(v.giro.ls_girada, locale),
                               }, texto => <b className="font-mono">{texto}</b>)
                               : tr('Está bien orientada: girarla la pondría a perder *{veces} veces* más suelo.', {
-                                veces: n2(1 / Math.max(0.01, v.giro.factor)),
+                                veces: n2(1 / Math.max(0.01, v.giro.factor), locale),
                               }, texto => <b className="font-mono">{texto}</b>)}
                           </span>
                         </div>
@@ -363,8 +365,8 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                         <p className="text-clay-800">
                           {t('El {pct} % de esta zona cae afuera del perímetro: {afuera} m² de los {dibujados} dibujados.', {
                             pct: Math.round(v.recorte.frac_afuera * 100),
-                            afuera: n0(v.recorte.area_afuera_m2),
-                            dibujados: n0(v.recorte.area_dibujada_m2),
+                            afuera: n0(v.recorte.area_afuera_m2, locale),
+                            dibujados: n0(v.recorte.area_dibujada_m2, locale),
                           })}
                         </p>
                       )}
@@ -421,22 +423,22 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                 una clase interpolada no genera CSS. */}
             <div className="rounded-lg p-2 bg-bone-100 border border-bone-300">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Suma')}</p>
-              <p className="font-mono text-sm font-bold text-ink-700">{n2(balance.suma_ha)}</p>
+              <p className="font-mono text-sm font-bold text-ink-700">{n2(balance.suma_ha, locale)}</p>
               <p className="text-[9px] text-ink-700/50">{t('ha, una por una')}</p>
             </div>
             <div className="rounded-lg p-2 bg-moss-500/8 border border-moss-500/20">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Unión')}</p>
-              <p className="font-mono text-sm font-bold text-moss-800">{n2(balance.union_ha)}</p>
+              <p className="font-mono text-sm font-bold text-moss-800">{n2(balance.union_ha, locale)}</p>
               <p className="text-[9px] text-ink-700/50">{t('ha ocupadas')}</p>
             </div>
             <div className="rounded-lg p-2 bg-water-500/8 border border-water-500/20">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('En el predio')}</p>
-              <p className="font-mono text-sm font-bold text-water-800">{n2(balance.dentro_ha)}</p>
+              <p className="font-mono text-sm font-bold text-water-800">{n2(balance.dentro_ha, locale)}</p>
               <p className="text-[9px] text-ink-700/50">
                 {balance.predio_ha > 0
                   ? t('{pct} % de {ha} ha', {
                     pct: Math.round(balance.frac_zonificada * 100),
-                    ha: n1(balance.predio_ha),
+                    ha: n1(balance.predio_ha, locale),
                   })
                   : t('sin perímetro')}
               </p>
@@ -452,15 +454,15 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                 {balance.doble_conteo_ha > 0 && (
                   <>{balance.solapes.length === 1
                     ? tr('Hay *{ha} ha* contadas dos veces porque 1 par de zonas se pisa, y los porcentajes por categoría se dividen por ese total inflado.', {
-                      ha: n2(balance.doble_conteo_ha),
+                      ha: n2(balance.doble_conteo_ha, locale),
                     }, texto => <b className="font-mono">{texto}</b>)
                     : tr('Hay *{ha} ha* contadas dos veces porque {pares} pares de zonas se pisan, y los porcentajes por categoría se dividen por ese total inflado.', {
-                      ha: n2(balance.doble_conteo_ha), pares: balance.solapes.length,
+                      ha: n2(balance.doble_conteo_ha, locale), pares: balance.solapes.length,
                     }, texto => <b className="font-mono">{texto}</b>)}{' '}</>
                 )}
                 {balance.afuera_ha > 0 && (
                   <>{tr('Y *{ha} ha* de lo dibujado caen afuera del perímetro de los mojones.', {
-                    ha: n2(balance.afuera_ha),
+                    ha: n2(balance.afuera_ha, locale),
                   }, texto => <b className="font-mono">{texto}</b>)}</>
                 )}
               </p>
@@ -476,7 +478,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                 <li key={`${s.id_a}-${s.id_b}`} className="text-[9px] text-ink-700/65">
                   {t('· «{una}» y «{otra}» comparten {m2} m² ({pct} % de la más chica)', {
                     una: s.nombre_a, otra: s.nombre_b,
-                    m2: n0(s.area_m2),
+                    m2: n0(s.area_m2, locale),
                     pct: Math.round(s.frac_de_la_menor * 100),
                   })}
                 </li>
@@ -518,8 +520,8 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                   <p key={z} className="text-ink-700/70">
                     {tr('· Zona {zona}: «{textual}» → *{viajes_min}–{viajes_max}* viajes/año. {nota}', {
                       zona: z, textual: t(f.textual),
-                      viajes_min: n0(f.viajes_anio![0]),
-                      viajes_max: n0(f.viajes_anio![1]),
+                      viajes_min: n0(f.viajes_anio![0], locale),
+                      viajes_max: n0(f.viajes_anio![1], locale),
                       nota: t(f.nota),
                     }, texto => <span className="font-mono">{texto}</span>)}
                   </p>
@@ -537,9 +539,9 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
               {tr('La función de caminata publicada tiene su máximo en una *bajada del {pendiente} %* —{maxima} km/h exactos, no en el llano, donde da {llano}—, así que subir y bajar la misma ladera cuestan distinto. En una pendiente del 20 % son {subiendo} km/h contra {bajando}: un 42 % de diferencia en el mismo metro de terreno.', {
                 pendiente: Math.abs(PENDIENTE_MAS_RAPIDA) * 100,
                 maxima: VELOCIDAD_MAXIMA_KMH,
-                llano: n2(velocidadTobler(0)),
-                subiendo: n2(velocidadTobler(0.2)),
-                bajando: n2(velocidadTobler(-0.2)),
+                llano: n2(velocidadTobler(0), locale),
+                subiendo: n2(velocidadTobler(0.2), locale),
+                bajando: n2(velocidadTobler(-0.2), locale),
               }, texto => <b>{texto}</b>)}
             </p>
             <p>

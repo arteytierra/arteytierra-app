@@ -32,7 +32,7 @@
  * `lib/aviso.ts`. Las **citas** —el GUM, el manual de Copernicus, el paper de
  * SRTM— no se traducen nunca: una cita traducida deja de poder buscarse.
  */
-import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, formatearNumero, reescribirNumero } from '@arteytierra/i18n/numeros';
 import { Ruler, MountainSnow, ClipboardCheck, Scale } from 'lucide-react';
 
 import {
@@ -47,6 +47,8 @@ import { traducirAviso, traducirParrafo } from '../lib/textos';
 import type { Traductor } from '@arteytierra/i18n/catalogo';
 import type { DatosTopografia } from '../lib/topografia';
 import type { Mojon } from '../lib/types';
+import { useLocale } from '@/lib/contextoIdioma';
+import type { Locale } from '@arteytierra/i18n/config';
 
 /**
  * Cuánto puede estar corrido cada mojón dibujado sobre la imagen satelital.
@@ -95,6 +97,7 @@ interface Props {
 }
 
 export function ModeloDeclaradoAnexo({ mojones, topo, arboladoPct = null, numero = 'B' }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
 
@@ -158,8 +161,8 @@ export function ModeloDeclaradoAnexo({ mojones, topo, arboladoPct = null, numero
                   absoluta:   inc.exactitud!.le90_abs_m,
                   relativa:   inc.exactitud!.le90_rel_m!,
                   base:       t(inc.exactitud!.base_declarada!),
-                  uAbsoluta:  formatearDecimales(inc.u_absoluta!, 2),
-                  uRelativa:  formatearDecimales(inc.u_relativa!, 2),
+                  uAbsoluta:  formatearDecimales(inc.u_absoluta!, 2, locale),
+                  uRelativa:  formatearDecimales(inc.u_relativa!, 2, locale),
                 })}
             {inc.exactitud?.salvedad && <> {t(inc.exactitud.salvedad)}</>}
           </li>
@@ -274,6 +277,7 @@ function enOracion(magnitud: string): string {
 // ─── Una magnitud declarada ───────────────────────────────────────────────────
 
 function Magnitud({ d, icono, t }: { d: ModeloDeclarado; icono: React.ReactNode; t: Traductor }) {
+  const locale = useLocale();
   const r = d.redondeo;
   return (
     <div className="rounded-lg border border-bone-200 bg-white p-3 space-y-2">
@@ -283,10 +287,10 @@ function Magnitud({ d, icono, t }: { d: ModeloDeclarado; icono: React.ReactNode;
           {t(d.magnitud)}
         </p>
         <p className="font-mono text-sm font-bold text-ink-950">
-          {r.valorTexto} ± {r.uTexto} {d.unidad}
+          {reescribirNumero(r.valorTexto, locale)} ± {reescribirNumero(r.uTexto, locale)} {d.unidad}
           {d.relativa != null && (
             <span className="font-sans font-normal text-xs text-ink-700/50">
-              {' '}({formatearDecimales(d.relativa * 100, 0)} %, k = {formatearNumero(d.k)})
+              {' '}({formatearDecimales(d.relativa * 100, 0, locale)} %, k = {formatearNumero(d.k, locale)})
             </span>
           )}
         </p>
@@ -296,7 +300,7 @@ function Magnitud({ d, icono, t }: { d: ModeloDeclarado; icono: React.ReactNode;
           hectáreas son la unidad del campo, y el informe habla en hectáreas. */}
       {d.unidad === 'm²' && Math.abs(r.valor) >= 10_000 && (
         <p className="font-mono text-xs text-ink-700/60">
-          = {formatearDecimales(r.valor / 10_000, 2)} ± {formatearDecimales(r.u / 10_000, 2)} ha
+          = {formatearDecimales(r.valor / 10_000, 2, locale)} ± {formatearDecimales(r.u / 10_000, 2, locale)} ha
         </p>
       )}
 
@@ -324,12 +328,12 @@ function Magnitud({ d, icono, t }: { d: ModeloDeclarado; icono: React.ReactNode;
                     <span className="text-ink-700/40"> {t('· tipo {tipo}', { tipo: e?.tipo ?? 'B' })}</span>
                   </td>
                   <td className="py-1 px-2.5 text-xs font-mono text-ink-800 text-right">
-                    {e ? `${fmt(e.u)} ${e.unidad}` : '—'}
+                    {e ? `${fmt(e.u, locale)} ${e.unidad}` : '—'}
                   </td>
                   <td className={`py-1 px-2.5 text-xs font-mono text-right ${
                     c.fraccion < 0.005 ? 'text-moss-800' : 'text-ink-800'
                   }`}>
-                    {c.fraccion < 0.005 ? '0 %' : `${formatearDecimales(c.fraccion * 100, 0)} %`}
+                    {c.fraccion < 0.005 ? '0 %' : `${formatearDecimales(c.fraccion * 100, 0, locale)} %`}
                   </td>
                   <td className="py-1 px-2.5 text-xs text-ink-700/60 leading-snug">
                     {e ? traducirAviso(t, e.origen) : '—'}
@@ -356,11 +360,11 @@ function Magnitud({ d, icono, t }: { d: ModeloDeclarado; icono: React.ReactNode;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function fmt(n: number): string {
+function fmt(n: number, locale: Locale): string {
   if (!Number.isFinite(n)) return '—';
   if (n === 0) return '0';
   const dec = n < 0.1 ? 3 : n < 10 ? 2 : n < 1000 ? 1 : 0;
-  return formatearDecimales(n, dec);
+  return formatearDecimales(n, dec, locale);
 }
 
 function distanciaM(

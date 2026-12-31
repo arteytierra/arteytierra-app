@@ -4,7 +4,7 @@ import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useEffect } from 'react';
 import { Flame, MapPin, ArrowRight } from 'lucide-react';
 import type { ResultadoCortafuegos } from '@/lib/cortafuegos';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 /** Lo que el usuario ajusta acá; se guarda para no perderlo al cambiar de pestaña. */
 export interface CortafuegosInputs { anchoM: number }
@@ -20,6 +20,7 @@ interface Props {
 }
 
 export function CortafuegosPanel({ topoLista, cortafuegos, onGenerar, onColocar, onIrATopo, inicial, onInputs }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const [anchoM, setAnchoM] = useState(inicial?.anchoM ?? 8);
   useEffect(() => { onInputs?.({ anchoM }); }, [anchoM, onInputs]);
@@ -47,7 +48,7 @@ export function CortafuegosPanel({ topoLista, cortafuegos, onGenerar, onColocar,
           <label className="block">
             <span className="flex items-center justify-between text-[11px] text-ink-700/80">
               <span>{t('Ancho de la faja despejada')}</span>
-              <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(anchoM)} m</span>
+              <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(anchoM, locale)} m</span>
             </span>
             <input type="range" min={3} max={30} step={1} value={anchoM}
               onChange={e => setAnchoM(+e.target.value)} className="w-full accent-orange-700 mt-1" />
@@ -88,9 +89,10 @@ export function CortafuegosPanel({ topoLista, cortafuegos, onGenerar, onColocar,
 }
 
 function Stat({ n, u }: { n: number; u: string }) {
+  const locale = useLocale();
   return (
     <div className="rounded-md bg-white/70 py-1.5">
-      <div className="text-[15px] font-bold text-orange-800 tabular-nums leading-none">{formatearNumero(n)}</div>
+      <div className="text-[15px] font-bold text-orange-800 tabular-nums leading-none">{formatearNumero(n, locale)}</div>
       <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
     </div>
   );

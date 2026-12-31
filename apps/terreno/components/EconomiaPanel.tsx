@@ -62,7 +62,7 @@ export function EconomiaPanel({ metricas, redAgua, represa, riego, arsPorUsd, re
 
   const faltan = rubrosSinPrecio(resumen.rubros).length;
   const notas = notasDePrecio(entrada.rubros);
-  const plata = (v: number) => v === 0 ? '—' : formatearMoneda(v, moneda);
+  const plata = (v: number) => v === 0 ? '—' : formatearMoneda(v, moneda, locale);
   const anios = resumen.payback_anios != null ? formatearDecimales(resumen.payback_anios, 1, locale) : null;
 
   return (

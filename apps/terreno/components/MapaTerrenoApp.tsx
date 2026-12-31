@@ -48,7 +48,7 @@ import { SombrasPanel } from './SombrasPanel';
 import type { ObjetoSombra } from '@/lib/objetosSombra';
 import { calcularViewshed, type ResultadoViewshed } from '@/lib/viewshed';
 import { calcularMetricas } from '@/lib/geometria';
-import { ProveedorIdioma, rico, useTextos } from '@/lib/contextoIdioma';
+import { useLocale, ProveedorIdioma, rico, useTextos } from '@/lib/contextoIdioma';
 import type { Valores } from '@arteytierra/i18n/catalogo';
 import { traducirAviso } from '@/lib/textos';
 import { useTextosDe } from '@/lib/textos/cliente';
@@ -972,11 +972,11 @@ export function MapaTerrenoApp({
     if (!swales) return;
     const nuevos = swales.swales.map((sw, i) => {
       const cam = crearCamino(sw.puntos);
-      return { ...cam, nombre: t('Swale {n} ({cota} m · {volumen} m³)', { n: i + 1, cota: formatearDecimales(sw.cota, 0), volumen: sw.volumen_m3 }), color: '#00838F', longitud_m: sw.longitud_m };
+      return { ...cam, nombre: t('Swale {n} ({cota} m · {volumen} m³)', { n: i + 1, cota: formatearDecimales(sw.cota, 0, locale), volumen: sw.volumen_m3 }), color: '#00838F', longitud_m: sw.longitud_m };
     });
     setCaminos(prev => [...prev, ...nuevos]);
     setModal({ type: 'alert', message: t('Se colocaron {cuantos} swales en el plano (pestaña Caminos). Podés editarlos o exportarlos.', { cuantos: nuevos.length }) });
-  }, [swales, t]);
+  }, [swales, t, locale]);
 
   // ─── Cortafuegos (fajas sobre líneas de cresta) ──────────────────────────
   const [cortafuegos, setCortafuegos] = useState<ResultadoCortafuegos | null>(null);
@@ -1505,8 +1505,8 @@ export function MapaTerrenoApp({
     // escriben igual en todos los idiomas. Una entrada `'{km} km'` sería una
     // línea de catálogo que nadie va a traducir nunca.
     const largo = res.longitud_m >= 1000
-      ? `${formatearDecimales(res.longitud_m / 1000, 2)} km`
-      : `${formatearNumero(res.longitud_m)} m`;
+      ? `${formatearDecimales(res.longitud_m / 1000, 2, locale)} km`
+      : `${formatearNumero(res.longitud_m, locale)} m`;
     return {
       ok: true,
       msg: t('Trazado por crestas: {largo} · pend. media {media}% (máx {maxima}%) · {cresta}% por cresta{cruces}', {
@@ -1517,7 +1517,7 @@ export function MapaTerrenoApp({
         cruces: cruceTxt,
       }),
     };
-  }, [mojones, t]);
+  }, [mojones, t, locale]);
 
 
   // ─── Dibujo libre ─────────────────────────────────────────────────────────
@@ -2108,12 +2108,12 @@ export function MapaTerrenoApp({
         vertices: g.puntos,
         grosor: g.principal ? 3 : 2,
         color: g.principal ? '#5E35B1' : '#9575CD',
-        nombre: g.principal ? t('Keyline {cota} m (principal)', { cota: g.cota }) : `Keyline ${formatearNumero(g.cota)} m`,
+        nombre: g.principal ? t('Keyline {cota} m (principal)', { cota: g.cota }) : `Keyline ${formatearNumero(g.cota, locale)} m`,
         capaId: CAPA_KEYLINE,
       })),
     ]);
-    setPines(prev => [...prev, { id: crypto.randomUUID(), lat: res.keypoint.lat, lng: res.keypoint.lng, nombre: `Keypoint ${formatearDecimales(res.keypoint.elevation, 0)} m`, color: '#5E35B1', icono: '📍', notas: traducirAviso(t, res.nota) }]);
-  }, [t]);
+    setPines(prev => [...prev, { id: crypto.randomUUID(), lat: res.keypoint.lat, lng: res.keypoint.lng, nombre: `Keypoint ${formatearDecimales(res.keypoint.elevation, 0, locale)} m`, color: '#5E35B1', icono: '📍', notas: traducirAviso(t, res.nota) }]);
+  }, [t, locale]);
 
   /** Salida para el caso puntual en que una guía sí vaya a ser un camino. */
   const handleKeylineComoCaminos = useCallback((res: ResultadoKeyline) => {
@@ -2121,11 +2121,11 @@ export function MapaTerrenoApp({
       ...prev,
       ...res.guias.filter(g => g.puntos.length >= 2).map(g => {
         const c = crearCamino(g.puntos);
-        return { ...c, nombre: g.principal ? t('Keyline {cota} m (principal)', { cota: g.cota }) : `Keyline ${formatearNumero(g.cota)} m`, color: g.principal ? '#5E35B1' : '#9575CD' };
+        return { ...c, nombre: g.principal ? t('Keyline {cota} m (principal)', { cota: g.cota }) : `Keyline ${formatearNumero(g.cota, locale)} m`, color: g.principal ? '#5E35B1' : '#9575CD' };
       }),
     ]);
     setTab('caminos');
-  }, [t]);
+  }, [t, locale]);
 
   const handleAplicarPatron = useCallback((res: import('@/lib/keyline').ResultadoPatron) => {
     const nuevos: Camino[] = [];
@@ -2453,8 +2453,8 @@ export function MapaTerrenoApp({
     const unidades: number[] = [1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000];
     const nice = unidades.reduce((best, u) => Math.abs(u - metros80px) < Math.abs(best - metros80px) ? u : best, unidades[0]!);
     const pixeles = Math.round(nice / mpp);
-    return { metros: nice, pixeles, label: nice >= 1000 ? `${formatearNumero(nice / 1000)} km` : `${formatearNumero(nice)} m` };
-  }, [mapZoom, mapCenterLat]);
+    return { metros: nice, pixeles, label: nice >= 1000 ? `${formatearNumero(nice / 1000, locale)} km` : `${formatearNumero(nice, locale)} m` };
+  }, [mapZoom, mapCenterLat, locale]);
   const [shaderDetallado, setShaderDetallado] = useState(true); // grilla densa (tiles Terrarium) vs muestreo 10×10
 
   const handleFetchShader = useCallback(async () => {
@@ -2489,12 +2489,12 @@ export function MapaTerrenoApp({
       id: crypto.randomUUID(), lat: s.lat, lng: s.lng,
       nombre: t('Represa sugerida #{n} (ef. {eficiencia}:1)', { n: i + 1, eficiencia: s.eficiencia }), icono: '💧', color: '#1565C0',
       notas: [
-        t('Muro sugerido — {ancho} m de ancho por {alto} m de alto, {volumen} m³ de terraplén.', { ancho: s.ancho_muro_m, alto: s.altura_m, volumen: miles(s.volumen_muro_m3) }),
-        t('Embalsaría {agua} sobre un espejo de ~{area} ha.', { agua: volumenM3(s.volumen_agua_m3), area: s.area_ha }),
+        t('Muro sugerido — {ancho} m de ancho por {alto} m de alto, {volumen} m³ de terraplén.', { ancho: s.ancho_muro_m, alto: s.altura_m, volumen: miles(s.volumen_muro_m3, locale) }),
+        t('Embalsaría {agua} sobre un espejo de ~{area} ha.', { agua: volumenM3(s.volumen_agua_m3, locale), area: s.area_ha }),
       ].join(' '),
     }]);
     flyToRef.current?.(s.lat, s.lng);
-  }, [t]);
+  }, [t, locale]);
 
   // Análisis topográfico integral: vuelca al plano represas + viviendas + caminos por cresta + cruces.
   const handleAplicarAnalisisIntegral = useCallback((res: AnalisisTopoIntegral) => {
@@ -2505,7 +2505,7 @@ export function MapaTerrenoApp({
     const nuevosPines = res.represas.map((s, i) => ({
       id: crypto.randomUUID(), lat: s.lat, lng: s.lng,
       nombre: t('Represa {n} (ef. {eficiencia}:1)', { n: i + 1, eficiencia: s.eficiencia }), icono: '💧', color: '#1565C0',
-      notas: t('Sitio sugerido — agua {agua}, muro {muro} m³', { agua: volumenM3(s.volumen_agua_m3), muro: miles(s.volumen_muro_m3) }),
+      notas: t('Sitio sugerido — agua {agua}, muro {muro} m³', { agua: volumenM3(s.volumen_agua_m3, locale), muro: miles(s.volumen_muro_m3, locale) }),
       capa: CAPA_REPRESAS, origen: 'analisis' as const,
     }));
     if (nuevosPines.length === 0) return;
@@ -2514,7 +2514,7 @@ export function MapaTerrenoApp({
     // de nivel del vaso — ver `handlePonerSitioEnMapa`.
     setPines(prev => [...prev, ...nuevosPines]);
     flyToRef.current?.(nuevosPines[0]!.lat, nuevosPines[0]!.lng);
-  }, [t]);
+  }, [t, locale]);
 
   // Al correr el Análisis del predio: encender la capa de escorrentías (antes se
   // creaba pero quedaba apagada). Las sugerencias de programa las hace el master plan.
@@ -2545,10 +2545,10 @@ export function MapaTerrenoApp({
     const totalKm = r.caminos.reduce((s, c) => s + c.longitud_m, 0);
     return { ok: true, msg: t('{caminos} camino(s) por lomas · {km} km en total{cruces}. Se guardaron en Caminos.', {
       caminos: r.caminos.length,
-      km: formatearDecimales(totalKm / 1000, 2),
+      km: formatearDecimales(totalKm / 1000, 2, locale),
       cruces: cruces.length ? t(' · {cuantos} cruce(s) marcados', { cuantos: cruces.length }) : '',
     }) };
-  }, [mojones, t]);
+  }, [mojones, t, locale]);
 
   // ─── Master Plan: generar y convertir ─────────────────────────────────────
   const handleGenerarMasterPlan = useCallback(() => {
@@ -2910,7 +2910,7 @@ export function MapaTerrenoApp({
           colorSeleccionado: dibujoSel?.color,
           nombreSeleccionado: dibujoSel?.nombre,
           notasSeleccionado: dibujoSel?.notas,
-          medidasSeleccionado: dibujoSel ? medidasDibujo(dibujoSel) : undefined,
+          medidasSeleccionado: dibujoSel ? medidasDibujo(dibujoSel, locale) : undefined,
           capasUsuario,
           capaSeleccionado: dibujoSel ? capaDeElemento(dibujoSel.capaId, capasUsuario) : undefined,
           onMoverACapa: capaId => { if (dibujoSelId) handleMoverDibujoACapa(dibujoSelId, capaId); },
@@ -3315,7 +3315,7 @@ export function MapaTerrenoApp({
                   <span className="text-[11px] text-ink-900 flex-1 leading-tight">
                     {elementoActivo.forma === 'poligono'
                       ? <>{t('Dibujá el contorno de {elemento}', { elemento: t(elementoActivo.nombre) })} <span className="text-ink-700/50">{t('· Enter para cerrar')}</span></>
-                      : <>{t('Colocá en el mapa: {elemento}', { elemento: t(elementoActivo.nombre) })} <span className="text-ink-700/50">· {tamanoDeElemento(elementoActivo)}</span></>}
+                      : <>{t('Colocá en el mapa: {elemento}', { elemento: t(elementoActivo.nombre) })} <span className="text-ink-700/50">· {tamanoDeElemento(elementoActivo, locale)}</span></>}
                   </span>
                   <button onClick={() => { setElementoActivo(null); setElementoPoli(null); if (modoDibujo) handleCancelarDibujo(); else setModo(null); }} className="text-ink-700/40 hover:text-ink-700 transition-colors"><X className="w-3 h-3" /></button>
                 </div>
@@ -3409,7 +3409,7 @@ export function MapaTerrenoApp({
                   <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] text-ink-700/60">{t('Altura del observador (m)')}</span>
-                      <span className="font-mono text-xs text-moss-700">{formatearNumero(alturaObs)} m</span>
+                      <span className="font-mono text-xs text-moss-700">{formatearNumero(alturaObs, locale)} m</span>
                     </div>
                     <input type="range" min={1} max={30} step={0.5} value={alturaObs}
                       onChange={e => setAlturaObs(Number(e.target.value))} className="w-full accent-moss-700" />
@@ -3425,11 +3425,11 @@ export function MapaTerrenoApp({
                       <div className="grid grid-cols-2 gap-2">
                         <div className="rounded-xl border border-moss-200 bg-moss-50 p-2.5">
                           <p className="text-[10px] text-moss-700/70 mb-0.5">{t('Área visible')}</p>
-                          <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(viewshed.visibles_pct)}%</p>
+                          <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(viewshed.visibles_pct, locale)}%</p>
                         </div>
                         <div className="rounded-xl border border-bone-200 bg-white p-2.5">
                           <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Cota del punto')}</p>
-                          <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(Math.round(viewshed.origen.elev))} m</p>
+                          <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(Math.round(viewshed.origen.elev), locale)} m</p>
                         </div>
                       </div>
                       <button onClick={() => setViewshed(null)} className="w-full text-[11px] text-clay-700 bg-clay-100 border border-clay-200 rounded-lg px-3 py-1.5 hover:bg-clay-200 transition-colors">{t('Limpiar')}</button>

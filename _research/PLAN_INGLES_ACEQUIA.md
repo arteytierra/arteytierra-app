@@ -49,6 +49,18 @@ Por eso la fase 1 es ésta y no la traducción, y por eso el inglés no se prend
 El castellano y el portugués no cambian: las pruebas que ya existen lo garantizan. Se
 publica sola.
 
+**Hecha el 31/12/2026.** Más de mil llamadas de 73 archivos dicen ahora el idioma, y
+`tests/unit/estetica/numerosConIdioma.test.ts` falla si una pantalla nueva se lo olvida.
+La misma prueba dibuja el informe en inglés y lo compara cifra por cifra con el
+castellano. Lo que un motor ya había escrito se da vuelta en el borde, una sola vez
+(`reescribirNumero`); pasarle un número que ya está en inglés lo arruina.
+
+Queda para la fase 3, porque el número está adentro de una oración que hay que traducir
+igual: el criterio de confort del alero, la nota del paso de camellones, la de la franja de maniobra
+del Keyline, la fuente del clima corregido por altura, la del suelo cuando el píxel es
+vecino, y el resumen del entorno. En inglés saldrían a la castellana: hay que pasarlas a
+plantilla con datos antes de prenderlo.
+
 ### 2. El glosario
 
 Antes de traducir, unas 200 palabras de oficio con su fuente (USDA NRCS, FAO, Yeomans),

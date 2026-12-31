@@ -13,7 +13,9 @@
  * para nombrarlo en una nota al pie. Pasarlo prop a prop por MapaTerrenoApp
  * —que ya es demasiado grande— habría sumado ruido en cada capa intermedia.
  */
+import type { Locale } from '@arteytierra/i18n/config';
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
+import { useLocale } from '@/lib/contextoIdioma';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
 export interface FuenteRelieve {
@@ -37,9 +39,9 @@ export function useFuenteRelieve(): FuenteRelieve {
 }
 
 /** "50 cm", "2 m", "1,5 m" — el paso dicho en la unidad que se lee de un vistazo. */
-export function fmtPaso(m: number): string {
+export function fmtPaso(m: number, locale?: Locale): string {
   if (m < 1) return `${Math.round(m * 100)} cm`;
-  return `${Number.isInteger(m) ? m : formatearDecimales(m, 1)} m`;
+  return `${Number.isInteger(m) ? m : formatearDecimales(m, 1, locale)} m`;
 }
 
 /**
@@ -48,6 +50,7 @@ export function fmtPaso(m: number): string {
  */
 export function useTextoRelieve(cuandoNoSeSabe = 'el modelo de elevación'): string {
   const { nombre, pasoM } = useFuenteRelieve();
+  const locale = useLocale();
   if (!nombre) return cuandoNoSeSabe;
-  return pasoM != null ? `${nombre} (~${fmtPaso(pasoM)})` : nombre;
+  return pasoM != null ? `${nombre} (~${fmtPaso(pasoM, locale)})` : nombre;
 }

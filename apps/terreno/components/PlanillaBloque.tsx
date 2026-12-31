@@ -31,7 +31,7 @@
  * modelo de elevación satelital es una planilla que invita a no medir.
  */
 import { formatearFechaLarga } from '@arteytierra/i18n/fechas';
-import { formatearDecimales } from '@arteytierra/i18n/numeros';
+import { formatearDecimales, reescribirNumero } from '@arteytierra/i18n/numeros';
 import { useMemo } from 'react';
 import { ClipboardList, Ruler, TriangleAlert, Download } from 'lucide-react';
 
@@ -39,6 +39,7 @@ import { type Planilla } from '@/lib/planilla';
 import { exportarPlanillaCSV } from '@/lib/exportar';
 import { useLocale, useTextos } from '@/lib/contextoIdioma';
 import { traducirAviso, traducirParrafo } from '@/lib/textos';
+import type { Locale } from '@arteytierra/i18n/config';
 
 /**
  * Cuántas estaciones se muestran si quien llama no dice otra cosa.
@@ -50,8 +51,8 @@ import { traducirAviso, traducirParrafo } from '@/lib/textos';
  */
 const MAX_DEFAULT = 40;
 
-const fmt = (n: number, d = 0) =>
-  formatearDecimales(n, d);
+const fmt = (n: number, d = 0, locale: Locale) =>
+  formatearDecimales(n, d, locale);
 
 export interface Props {
   planilla: Planilla;
@@ -96,7 +97,7 @@ export function PlanillaBloque({
             {/* Al mediodía: una fecha sin hora se lee en UTC y acá sería el día antes. */}
             {t(planilla.propositoTexto)} · {formatearFechaLarga(`${planilla.fecha}T12:00:00`, locale)} ·{' '}
             {t('{largo} m de eje · estacas cada {paso} m · {cuantas} estaciones', {
-              largo: fmt(planilla.largo_m), paso: fmt(planilla.intervalo_m, 2),
+              largo: fmt(planilla.largo_m, undefined, locale), paso: fmt(planilla.intervalo_m, 2, locale),
               cuantas: planilla.renglones.length,
             })}
           </p>
@@ -119,18 +120,18 @@ export function PlanillaBloque({
         <div className="grid grid-cols-3 gap-1.5 text-[10px]">
           <div>
             <p className="text-ink-700/55">{t('Pide la norma')}</p>
-            <p className="font-mono font-semibold text-ink-950">{fmt(p.pedida_m * 100, p.pedida_m < 0.01 ? 2 : 1)} cm</p>
+            <p className="font-mono font-semibold text-ink-950">{fmt(p.pedida_m * 100, p.pedida_m < 0.01 ? 2 : 1, locale)} cm</p>
           </div>
           <div>
             <p className="text-ink-700/55">{t('Trae el dato')}</p>
             <p className="font-mono font-semibold text-ink-950">
-              {p.disponible_m != null ? `${fmt(p.disponible_m * 100, 0)} cm` : '—'}
+              {p.disponible_m != null ? `${fmt(p.disponible_m * 100, 0, locale)} cm` : '—'}
             </p>
           </div>
           <div>
             <p className="text-ink-700/55">{t('Razón')}</p>
             <p className="font-mono font-semibold text-ink-950">
-              {p.razon != null ? `${fmt(p.razon, 0)} ×` : '—'}
+              {p.razon != null ? `${fmt(p.razon, 0, locale)} ×` : '—'}
             </p>
           </div>
         </div>
@@ -178,7 +179,7 @@ export function PlanillaBloque({
         {recortada > 0 && (
           <p className="text-[9px] text-ink-700/65 leading-relaxed mb-1">
             {t('Se muestran las primeras {cuantas} estaciones —hasta la progresiva {hasta}— y quedan {faltan} más. El CSV las trae todas; en el terreno se replantea por tramos, reponiendo el mojón de referencia.', {
-              cuantas: max, hasta: visibles[visibles.length - 1]?.rotulo ?? '', faltan: recortada,
+              cuantas: max, hasta: reescribirNumero(visibles[visibles.length - 1]?.rotulo ?? '', locale), faltan: recortada,
             })}
           </p>
         )}
@@ -198,18 +199,18 @@ export function PlanillaBloque({
             <tbody>
               {visibles.map((r, i) => (
                 <tr key={r.rotulo + i} className={r.tipo === 'cruce' ? 'bg-sun-500/10 font-semibold' : i % 2 ? 'bg-bone-50' : ''}>
-                  <td className="px-1 py-1 font-mono border-b border-bone-200">{r.rotulo}</td>
+                  <td className="px-1 py-1 font-mono border-b border-bone-200">{reescribirNumero(r.rotulo, locale)}</td>
                   <td className="px-1 py-1 border-b border-bone-200">
                     {r.nota ? traducirAviso(t, r.nota) : '—'}
                   </td>
                   <td className="px-1 py-1 text-right font-mono border-b border-bone-200">{r.mojon ?? '—'}</td>
                   {conAltura && (
                     <td className="px-1 py-1 text-right font-mono border-b border-bone-200 font-semibold">
-                      {r.altura_sobre_mojon_m != null ? fmt(r.altura_sobre_mojon_m, 2) : '—'}
+                      {r.altura_sobre_mojon_m != null ? fmt(r.altura_sobre_mojon_m, 2, locale) : '—'}
                     </td>
                   )}
                   <td className="px-1 py-1 text-right font-mono border-b border-bone-200 text-ink-700/55">
-                    {r.cota_terreno_m != null ? fmt(r.cota_terreno_m, p.decimales) : '—'}
+                    {r.cota_terreno_m != null ? fmt(r.cota_terreno_m, p.decimales, locale) : '—'}
                   </td>
                   <td className="px-1 py-1 border-b border-l border-bone-300" />
                   <td className="px-1 py-1 border-b border-l border-bone-300" />

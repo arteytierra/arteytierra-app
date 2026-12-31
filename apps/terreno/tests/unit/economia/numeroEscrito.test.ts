@@ -70,10 +70,10 @@ describe('un campo que no llega a mil', () => {
     expect(leerNumeroHasta('1.234.567', 100)).toBe(1234567);
   });
 
-  it('leer una lista no toma el índice como tope', () => {
-    // Un segundo parámetro en `leerNumeroEscrito` haría que `.map` le pase la
-    // posición: los doce meses de lluvia se leerían con tope 0, 1, 2…
-    expect(leerNumeroEscrito.length).toBe(1);
+  it('leer una lista pasándola derecho no compila', () => {
+    // `.map` manda la posición como segundo argumento, que es el idioma: el tipo
+    // lo rechaza, y si alguien lo fuerza se lee en castellano y no por la posición.
+    // @ts-expect-error el índice no es un idioma
     expect(['1.250', '1.250'].map(leerNumeroEscrito)).toEqual([1250, 1250]);
   });
 });

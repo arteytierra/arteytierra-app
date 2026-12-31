@@ -42,7 +42,7 @@ import { fechaDelDia, planillaDeCierre, type Planilla } from '../lib/planilla';
 import {
   traducirAviso as traducirTitulo, traducirParrafo,
 } from '../lib/textos';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { PlanillaBloque } from './PlanillaBloque';
 import {
   armarLista, separacionDePostes, BASE_TEXTO, ESTADO_TEXTO, ESTADO_QUE_SIGNIFICA,
@@ -67,6 +67,7 @@ import type { MetricasPoligono } from '../lib/geometria';
 import type { RedAguaResumen } from '../lib/hidraulica';
 import type { CamellonResumen } from '../lib/camellon';
 import type { Mojon } from '../lib/types';
+import type { Locale } from '@arteytierra/i18n/config';
 
 /**
  * El cierre que el informe supone cuando nadie eligió uno.
@@ -89,8 +90,8 @@ const CIERRE_SUPUESTO: { especie: EspecieCierre; tipo: TipoDeCierre } = { especi
  */
 const MAX_RENGLONES = 150;
 
-const fmt = (n: number, d = 0) =>
-  formatearDecimales(n, d);
+const fmt = (n: number, d = 0, locale: Locale) =>
+  formatearDecimales(n, d, locale);
 
 function Encabezado({ numero, titulo, icono }: { numero: string; titulo: string; icono: React.ReactNode }) {
   return (
@@ -142,6 +143,7 @@ export function PlanillaDeReplanteo({
   fecha?:  string;
   numero?: string;
 }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   if (mojones.length < 3) return null;
@@ -192,16 +194,16 @@ export function PlanillaDeReplanteo({
                 los dos pedazos traducidos. */}
             <li>
               {tr('*Cierre de púa para bovinos sin varillas*, que da postes cada {sep} m. Es un supuesto: {motivo} Un cierre de caprinos o uno eléctrico cambian la cantidad de postes y por lo tanto las progresivas de esta planilla.',
-                  { sep: fmt(sep.maximo_m, 2), motivo: traducirTitulo(t, sep.porque) })}
+                  { sep: fmt(sep.maximo_m, 2, locale), motivo: traducirTitulo(t, sep.porque) })}
             </li>
             <li>
               {tr('Las estacas van cada *{intervalo} m* y los mojones de referencia cada *150 m o menos*: los dos son máximos publicados.',
-                  { intervalo: fmt(planilla.intervalo_m, 2) })}
+                  { intervalo: fmt(planilla.intervalo_m, 2, locale) })}
             </li>
             <li>
               {tr('Relieve: *{exactitud}*.', {
                 exactitud: p.disponible_m != null
-                  ? t('± {u} m punto a punto', { u: fmt(p.disponible_m, 2) })
+                  ? t('± {u} m punto a punto', { u: fmt(p.disponible_m, 2, locale) })
                   : t('sin exactitud publicada'),
               })}
             </li>
@@ -212,7 +214,7 @@ export function PlanillaDeReplanteo({
       {planilla.renglones.length > MAX_RENGLONES && (
         <p className="text-[10px] text-ink-700/70 leading-relaxed">
           {t('Un cierre de {largo} m lleva {estaciones} estaciones, que son más páginas de las que se llevan a un alambrado. El informe imprime las primeras {tope} y el resto se replantea por tramos, reponiendo el mojón de referencia: la planilla de un tramo se lee igual que la del primero.',
-             { largo: fmt(planilla.largo_m), estaciones: planilla.renglones.length, tope: MAX_RENGLONES })}
+             { largo: fmt(planilla.largo_m, undefined, locale), estaciones: planilla.renglones.length, tope: MAX_RENGLONES })}
         </p>
       )}
     </section>
@@ -233,6 +235,7 @@ export function ListaDeMaterialesSeccion({
   camellon?: CamellonResumen | null;
   numero?:   string;
 }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const lista: ListaDeMateriales = armarLista({
@@ -277,12 +280,12 @@ export function ListaDeMaterialesSeccion({
                     {/* La unidad pasa por el traductor como cualquier rótulo: casi
                         todas son símbolos del SI y vuelven tal cual, pero
                         «jornadas» es una palabra. */}
-                    {r.cantidad > 0 ? `${fmt(r.cantidad)} ${t(r.unidad)}` : `— ${t(r.unidad)}`}
+                    {r.cantidad > 0 ? `${fmt(r.cantidad, undefined, locale)} ${t(r.unidad)}` : `— ${t(r.unidad)}`}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-ink-700/70">
                   <span>{tr('Se mide: *{base}*', { base: t(BASE_TEXTO[r.base]) })}</span>
-                  {r.margen && <span>{tr('Margen: *× {factor}*', { factor: fmt(r.margen.factor, 2) })}</span>}
+                  {r.margen && <span>{tr('Margen: *× {factor}*', { factor: fmt(r.margen.factor, 2, locale) })}</span>}
                   <span className="flex gap-1 items-center">
                     {t('Estado:')}
                     {(['necesario', 'repuesto', 'pedido'] as const).map(e => (

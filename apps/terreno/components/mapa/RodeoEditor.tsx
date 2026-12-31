@@ -22,7 +22,7 @@ import {
   nuevoLote, litrosDe, evTotal, cabezasTotal, aguaHacienda_l_dia,
   type Rodeo, type LoteRodeo,
 } from '@/lib/rodeo';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from '../EntradaNumero';
 
 interface Props {
@@ -34,6 +34,7 @@ interface Props {
 
 /** Las categorías agrupadas por especie, para que el select no sea una lista de 18. */
 function OpcionesCategoria() {
+  const locale = useLocale();
   const t = useTextos();
   return (
     <>
@@ -45,7 +46,7 @@ function OpcionesCategoria() {
             {filas.map(c => (
               <option key={c.id} value={c.id}>
                 {c.ev !== null
-                  ? `${t(c.nombre)} · ${formatearNumero(c.ev)} EV`
+                  ? `${t(c.nombre)} · ${formatearNumero(c.ev, locale)} EV`
                   : t('{categoria} · no pastorea', { categoria: t(c.nombre) })}
               </option>
             ))}
@@ -57,6 +58,7 @@ function OpcionesCategoria() {
 }
 
 export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const cambiar = (id: string, cambios: Partial<LoteRodeo>) => {
     onRodeo({
@@ -132,7 +134,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
             </div>
             {cat && lote.cabezas > 0 && cat.ev !== null && (
               <p className="text-[9px] text-ink-700/45 font-mono">
-                {lote.cabezas} × {formatearNumero(cat.ev)} EV = {formatearHasta(lote.cabezas * cat.ev, 1)} EV
+                {lote.cabezas} × {formatearNumero(cat.ev, locale)} EV = {formatearHasta(lote.cabezas * cat.ev, 1, locale)} EV
               </p>
             )}
           </div>
@@ -158,9 +160,9 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
       )}
 
       <div className="flex items-center justify-between gap-2 bg-bone-100 rounded-lg px-2 py-1 text-[9px] text-ink-700/70">
-        <span className="font-mono">{t('{cabezas} cabezas', { cabezas: formatearNumero(cabezas) })}</span>
-        <span className="font-mono font-semibold text-moss-700">{formatearHasta(ev, 1)} EV</span>
-        <span className="font-mono">{t('{agua} L/día', { agua: formatearNumero(agua) })}</span>
+        <span className="font-mono">{t('{cabezas} cabezas', { cabezas: formatearNumero(cabezas, locale) })}</span>
+        <span className="font-mono font-semibold text-moss-700">{formatearHasta(ev, 1, locale)} EV</span>
+        <span className="font-mono">{t('{agua} L/día', { agua: formatearNumero(agua, locale) })}</span>
       </div>
 
       {notas.length > 0 && (

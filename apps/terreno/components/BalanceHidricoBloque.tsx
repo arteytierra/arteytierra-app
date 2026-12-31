@@ -3,7 +3,7 @@
 import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Droplets, Sprout, Scale, Info, ChevronDown, Gauge } from 'lucide-react';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 import type { Extremos } from '@/lib/climaExtremos';
@@ -17,6 +17,7 @@ import {
   FUENTE_FAO52, FUENTE_GAEZ4, FUENTE_FAO25, EXCEDENTE_NO_ES_RECARGA, MESES_CORTOS,
   type Aviso, type ReglaAgotamiento,
 } from '@/lib/balanceHidrico';
+import type { Locale } from '@arteytierra/i18n/config';
 
 /**
  * El balance hídrico del suelo, adentro del panel de clima.
@@ -74,13 +75,14 @@ interface Props {
   precipCalibrada:       boolean;
 }
 
-const n0 = (x: number) => formatearNumero(Math.round(x));
-const n1 = (x: number) => formatearDecimales(Math.round(x * 10) / 10, 1);
+const n0 = (x: number, locale: Locale) => formatearNumero(Math.round(x), locale);
+const n1 = (x: number, locale: Locale) => formatearDecimales(Math.round(x * 10) / 10, 1, locale);
 
 export function BalanceHidricoBloque({
   extremos, etpHargreaves_mm, viento_ms, rh_pct, aguaUtil_mm,
   precipClimatologia_mm, precipCalibrada,
 }: Props) {
+  const locale = useLocale();
   const [awcManual, setAwcManual] = useState<number | null>(null);
   const [regla, setRegla]         = useState<ReglaAgotamiento>('thornthwaite');
   const [porQue, setPorQue]       = useState(false);
@@ -206,8 +208,8 @@ export function BalanceHidricoBloque({
             <p className="text-[10px] text-ink-800 leading-snug">
               <b>{t('Esto corre sobre otra lluvia que el panel de arriba.')}</b>{' '}
               {tr('La climatología del predio da *{clim} mm/año* y la serie diaria de este balance, *{serie} mm/año*: *{dif} % de diferencia*. Son dos fuentes para el mismo punto. La aridez, la receptividad y la captación usan la primera; el período de crecimiento y las lluvias dependientes de acá, la segunda.',
-                  { clim: n0(contPrecip.climatologia_mm), serie: n0(contPrecip.serie_mm),
-                    dif: n0(Math.abs(contPrecip.dif_pct)) }, mono)}
+                  { clim: n0(contPrecip.climatologia_mm, locale), serie: n0(contPrecip.serie_mm, locale),
+                    dif: n0(Math.abs(contPrecip.dif_pct), locale) }, mono)}
             </p>
           </div>
         )}
@@ -232,20 +234,20 @@ export function BalanceHidricoBloque({
             ] as const).map(([rotulo, q, promedio, brecha, claseCaja, claseNumero]) => (
               <div key={rotulo} className={claseCaja}>
                 <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t(rotulo)}</p>
-                <p className={claseNumero}>{n0(q.p50)} mm</p>
+                <p className={claseNumero}>{n0(q.p50, locale)} mm</p>
                 <p className="text-[9px] text-ink-700/55 font-mono">
-                  {t('de {p10} a {p90} en ocho de cada diez años', { p10: n0(q.p10), p90: n0(q.p90) })}
+                  {t('de {p10} a {p90} en ocho de cada diez años', { p10: n0(q.p10, locale), p90: n0(q.p90, locale) })}
                 </p>
                 <p className="text-[9px] text-ink-700/70 mt-1 leading-tight">
-                  {tr('El año promedio dice *{promedio}*', { promedio: n0(promedio) }, mono)}
-                  {Math.abs(brecha) >= 5 && <> · {tr('esconde *{brecha} mm*', { brecha: n0(Math.abs(brecha)) }, mono)}</>}
+                  {tr('El año promedio dice *{promedio}*', { promedio: n0(promedio, locale) }, mono)}
+                  {Math.abs(brecha) >= 5 && <> · {tr('esconde *{brecha} mm*', { brecha: n0(Math.abs(brecha), locale) }, mono)}</>}
                 </p>
               </div>
             ))}
           </div>
           <p className="text-[9px] text-ink-700/50 mt-1.5 leading-tight">
             {t('Mismo clima y misma lluvia media: {serie} mm/año contra {promedio} del año promedio. Lo que cambia es que acá los años existen de a uno. El año arranca en {mes} y no en enero, para que la temporada seca entre entera en un año.',
-               { serie: n0(porAnios.precip.media), promedio: n0(porAnios.anioPromedio.precip_mm),
+               { serie: n0(porAnios.precip.media, locale), promedio: n0(porAnios.anioPromedio.precip_mm, locale),
                  mes: t(MESES_CORTOS[porAnios.mesInicio] ?? '') })}
           </p>
         </div>
@@ -264,10 +266,10 @@ export function BalanceHidricoBloque({
                   className="flex-1 flex flex-col justify-end gap-px"
                   title={t('{mes}: ETR {etr} · déficit {deficit} · excedente {excedente} · reserva {reserva} mm', {
                     mes:       t(MESES_CORTOS[m.mesIndex] ?? ''),
-                    etr:       n1(m.etr_mm),
-                    deficit:   n1(m.deficit_mm),
-                    excedente: n1(m.excedente_mm),
-                    reserva:   n1(m.almacenaje_mm),
+                    etr:       n1(m.etr_mm, locale),
+                    deficit:   n1(m.deficit_mm, locale),
+                    excedente: n1(m.excedente_mm, locale),
+                    reserva:   n1(m.almacenaje_mm, locale),
                   })}
                 >
                   {m.excedente_mm > 0 && <div className="w-full bg-water-500 rounded-t-sm" style={{ height: h(m.excedente_mm) }} />}
@@ -293,7 +295,7 @@ export function BalanceHidricoBloque({
           </div>
           <p className="text-[9px] text-ink-700/50 mt-1 leading-tight">
             {t('Reserva del suelo al cierre de cada mes, en mm:')}{' '}
-            <span className="font-mono">{balance.meses.map(m => n0(m.almacenaje_mm)).join(' · ')}</span>.{' '}
+            <span className="font-mono">{balance.meses.map(m => n0(m.almacenaje_mm, locale)).join(' · ')}</span>.{' '}
             {/* Singular y plural como dos oraciones enteras: un plural armado
                 con una concatenación no se puede traducir a un idioma que lo
                 resuelva en otro lugar de la frase. */}
@@ -366,13 +368,13 @@ export function BalanceHidricoBloque({
               {lluvias.map(l => (
                 <div key={l.chance_pct} className="bg-water-500/8 rounded-lg py-1.5 text-center" title={t(l.para)}>
                   <p className="text-[9px] text-ink-700/60">{t('{pct} % chance', { pct: l.chance_pct })}</p>
-                  <p className="font-mono text-xs font-bold text-water-800">{l.mm === null ? '—' : `${n0(l.mm)} mm`}</p>
+                  <p className="font-mono text-xs font-bold text-water-800">{l.mm === null ? '—' : `${n0(l.mm, locale)} mm`}</p>
                 </div>
               ))}
             </div>
             <p className="text-[9px] text-ink-700/50 mt-1 leading-tight">
               {tr('El 80 % de chance es un número *chico*: es la lluvia que se iguala o supera en cuatro años de cada cinco. La media anual ({media} mm) se supera en menos de la mitad de los años, así que dimensionar con la media deja el proyecto corto la mitad del tiempo.',
-                  { media: n0(porAnios.precip.media) })}
+                  { media: n0(porAnios.precip.media, locale) })}
             </p>
           </div>
         )}
@@ -386,7 +388,7 @@ export function BalanceHidricoBloque({
                   una cita con un número adentro. */}
               {([
                 ['Thornthwaite-Mather', reglas.thornthwaite, 'thornthwaite'],
-                [`FAO-56 (p = ${n1(FRAC_AGOTAMIENTO_FAO56)})`, reglas.fao56, 'fao56'],
+                [`FAO-56 (p = ${n1(FRAC_AGOTAMIENTO_FAO56, locale)})`, reglas.fao56, 'fao56'],
               ] as const).map(([rotulo, b, id]) => (
                 <button
                   key={id}
@@ -396,14 +398,14 @@ export function BalanceHidricoBloque({
                   }`}
                 >
                   <p className="text-[9px] uppercase tracking-wide opacity-70">{rotulo}</p>
-                  <p className="font-mono text-xs font-bold">{t('{mm} mm de déficit', { mm: n0(b.deficit_mm) })}</p>
-                  <p className="text-[9px] opacity-60 font-mono">{t('{mm} mm de excedente', { mm: n0(b.excedente_mm) })}</p>
+                  <p className="font-mono text-xs font-bold">{t('{mm} mm de déficit', { mm: n0(b.deficit_mm, locale) })}</p>
+                  <p className="text-[9px] opacity-60 font-mono">{t('{mm} mm de excedente', { mm: n0(b.excedente_mm, locale) })}</p>
                 </button>
               ))}
             </div>
             <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
               {reglas.factor_deficit !== null && reglas.factor_deficit > 1.2
-                ? <>{tr('Difieren por un factor *{factor}*.', { factor: n1(reglas.factor_deficit) })} </>
+                ? <>{tr('Difieren por un factor *{factor}*.', { factor: n1(reglas.factor_deficit, locale) })} </>
                 : <>{t('Acá las dos casi coinciden.')} </>}
               {aviso(reglas.porque)}
             </p>
@@ -431,7 +433,7 @@ export function BalanceHidricoBloque({
                { origen: origenAwc })}
             {awcManual !== null && awcSuelo !== null && (
               <> <button onClick={() => setAwcManual(null)} className="underline">
-                {t('Volver al {mm} mm del panel de suelo', { mm: n0(awcSuelo) })}
+                {t('Volver al {mm} mm del panel de suelo', { mm: n0(awcSuelo, locale) })}
               </button>.</>
             )}
           </p>
@@ -453,17 +455,17 @@ export function BalanceHidricoBloque({
               <p>
                 <b>{t('El suelo que se regala.')}</b>{' '}
                 {tr('El balance se itera hasta que la reserva deja de moverse de un año al siguiente. Corrido una sola vez desde capacidad de campo —que es lo que sale de no iterar— inventaría *{fantasma} mm* de evapotranspiración por año y daría un déficit de {sinIterar} mm en vez de {conIterar}.',
-                    { fantasma: n0(costo.agua_fantasma_mm),
-                      sinIterar: n0(costo.deficit_sin_iterar_mm),
-                      conIterar: n0(costo.deficit_mm) }, mono)}
+                    { fantasma: n0(costo.agua_fantasma_mm, locale),
+                      sinIterar: n0(costo.deficit_sin_iterar_mm, locale),
+                      conIterar: n0(costo.deficit_mm, locale) }, mono)}
               </p>
             )}
             {contraste && (
               <p>
                 <b>{t('Las dos ETP de la app.')}</b>{' '}
                 {tr('El panel de clima usa Hargreaves (FAO-56 ec. 52): *{hargreaves} mm/año*. Esta serie trae Penman-Monteith, que usa además viento, humedad y radiación: *{penman} mm/año*. Difieren *{dif} %*. El balance de acá usa la segunda.',
-                    { hargreaves: n0(contraste.hargreaves_mm), penman: n0(contraste.penman_mm),
-                      dif: n0(Math.abs(contraste.dif_pct)) }, mono)}
+                    { hargreaves: n0(contraste.hargreaves_mm, locale), penman: n0(contraste.penman_mm, locale),
+                      dif: n0(Math.abs(contraste.dif_pct), locale) }, mono)}
                 {contraste.sesgo_esperado && <> {aviso(contraste.sesgo_esperado)}</>}
                 {contraste.coincide === false && <> {t('Acá el sesgo medido va para el otro lado que el anticipado.')}</>}
               </p>

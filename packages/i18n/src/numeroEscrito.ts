@@ -16,7 +16,20 @@
  * | 0.125      | 0,125   | nadie escribe miles empezando en cero                |
  * | 17.046,50  | 17046,5 | con los dos separadores, el último es el decimal     |
  * | 1,234.5    | 1234,5  | ídem                                                 |
+ *
+ * En inglés los dos signos están cambiados, así que la tabla vale con la coma y
+ * el punto dados vuelta: «1,200» son mil doscientos y «10.5» diez y medio. Por eso
+ * cada función recibe el idioma de la pantalla y, sin él, lee en castellano.
  */
+
+import { DEFAULT_LOCALE, type Locale } from './config';
+
+/** ¿El punto marca los decimales? De los idiomas de la app, sólo en inglés. */
+const conPuntoDecimal = (locale: Locale) => locale === 'en';
+
+/** El texto como se escribiría en castellano: con la coma y el punto cambiados si hace falta. */
+const aLaCastellana = (texto: string, locale: Locale) =>
+  conPuntoDecimal(locale) ? texto.replace(/[.,]/g, (c) => (c === '.' ? ',' : '.')) : texto;
 
 /** Cuál de los separadores de `t` marca los decimales, o `null` si ninguno. */
 function separadorDecimal(t: string, max: number): ',' | '.' | null {
@@ -52,8 +65,8 @@ function leer(texto: string, max: number): number | null {
  * cero borraría un precio por una letra de más. Un campo vacío también da
  * `null`, y qué significa eso lo decide la pantalla.
  */
-export function leerNumeroEscrito(texto: string): number | null {
-  return leer(texto, Infinity);
+export function leerNumeroEscrito(texto: string, locale: Locale = DEFAULT_LOCALE): number | null {
+  return leer(aLaCastellana(texto, locale), Infinity);
 }
 
 /**
@@ -61,11 +74,13 @@ export function leerNumeroEscrito(texto: string): number | null {
  * puede ser uno con veinticinco: un coeficiente, un porcentaje, la altura de un
  * alero.
  *
- * Va aparte, y no como un segundo parámetro de `leerNumeroEscrito`, porque
- * `textos.map(leerNumeroEscrito)` le pasaría el índice como tope.
+ * Va aparte, y no como un segundo parámetro de `leerNumeroEscrito`, porque ahí un
+ * tope pasado por descuido cambiaría la lectura sin avisar.
  */
-export function leerNumeroHasta(texto: string, max: number): number | null {
-  return leer(texto, max);
+export function leerNumeroHasta(
+  texto: string, max: number, locale: Locale = DEFAULT_LOCALE,
+): number | null {
+  return leer(aLaCastellana(texto, locale), max);
 }
 
 /**
@@ -102,15 +117,18 @@ export function leerCentavos(texto: string): number | null {
 }
 
 /**
- * El número tal como se deja en un campo para corregirlo: con la coma, sin
+ * El número tal como se deja en un campo para corregirlo: con su decimal, sin
  * separar los miles y con `decimales` a lo sumo.
  *
  * Es la inversa de `leerNumeroEscrito` y por eso vive acá. Con `String(v)` el
  * campo muestra «102.456», y leído de vuelta son ciento dos **mil**.
  */
-export function numeroParaEditar(valor: number, decimales = 2): string {
+export function numeroParaEditar(
+  valor: number, decimales = 2, locale: Locale = DEFAULT_LOCALE,
+): string {
   const f = 10 ** decimales;
-  return String(Math.round(valor * f) / f).replace('.', ',');
+  const escrito = String(Math.round(valor * f) / f);
+  return conPuntoDecimal(locale) ? escrito : escrito.replace('.', ',');
 }
 
 /**

@@ -61,7 +61,7 @@ import {
   ArcoSolarLayer,
 } from './mapa/vectorLayers';
 import { CadInteractivo } from './mapa/cad';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 import { DibujosLayer, DibujoPreview } from './mapa/dibujosLayer';
 import { AguadasLayer } from './mapa/aguadasLayer';
 import { BitacoraLayer } from './mapa/bitacoraLayer';
@@ -328,6 +328,7 @@ function MapLeaflet({
   bitacora = [],
   bitacoraInteractiva = true,
 }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const positions: LatLngExpression[] = mojones.map(m => [m.lat, m.lng]);
   // Zoom local (solo para dimensionar los emojis de elementos a escala). El paneo
@@ -831,7 +832,7 @@ function MapLeaflet({
           const icon = L.divIcon({
             html: `<div style="display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;">
               <div style="font-size:16px;line-height:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.5));">${def.emoji}</div>
-              <span style="background:rgba(255,255,255,0.9);color:#1B3A2D;font-size:8px;font-weight:700;font-family:sans-serif;padding:0 3px;border-radius:2px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.2);">${el.rotulo} · ${formatearArea(el.area_m2)}</span>
+              <span style="background:rgba(255,255,255,0.9);color:#1B3A2D;font-size:8px;font-weight:700;font-family:sans-serif;padding:0 3px;border-radius:2px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.2);">${el.rotulo} · ${formatearArea(el.area_m2, locale)}</span>
             </div>`,
             className: '', iconSize: undefined, iconAnchor: [8, 10],
           });

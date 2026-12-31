@@ -13,11 +13,12 @@ import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { ArrowRightLeft, TriangleAlert } from 'lucide-react';
 import { diametroAlcantarilla, BOCAS, HW_SOBRE_D_HABITUAL, FUENTE_HDS5 } from '@/lib/alcantarilla';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 
 export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: number }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const [largo, setLargo]   = useState<number | null>(12);
@@ -84,17 +85,17 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
                 <p className="font-mono text-sm font-bold leading-tight">{e.diametro_mm} mm</p>
                 <p className="text-[9px] opacity-70 mt-0.5">
                   {t('{pulgadas}″ · el menor de la serie que cumple', {
-                    pulgadas: formatearDecimales(e.diametro_mm / 25.4, 0),
+                    pulgadas: formatearDecimales(e.diametro_mm / 25.4, 0, locale),
                   })}
                 </p>
               </div>
               <div className="rounded-xl border border-bone-200 bg-white p-2.5">
                 <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Agua arriba del cruce')}</p>
-                <p className="font-mono text-sm font-bold leading-tight">{formatearDecimales(e.hw_m, 2)} m</p>
+                <p className="font-mono text-sm font-bold leading-tight">{formatearDecimales(e.hw_m, 2, locale)} m</p>
                 <p className="text-[9px] text-ink-700/60 mt-0.5">
                   {e.hw_sobre_d > HW_SOBRE_D_HABITUAL[1]
-                    ? t('{veces} veces el diámetro — alto', { veces: formatearDecimales(e.hw_sobre_d, 2) })
-                    : t('{veces} veces el diámetro', { veces: formatearDecimales(e.hw_sobre_d, 2) })}
+                    ? t('{veces} veces el diámetro — alto', { veces: formatearDecimales(e.hw_sobre_d, 2, locale) })
+                    : t('{veces} veces el diámetro', { veces: formatearDecimales(e.hw_sobre_d, 2, locale) })}
                 </p>
               </div>
               <div className="rounded-xl border border-bone-200 bg-white p-2.5">
@@ -104,18 +105,18 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
                 </p>
                 <p className="text-[9px] text-ink-700/60 mt-0.5">
                   {t('entrada {entrada} m · salida {salida} m', {
-                    entrada: formatearDecimales(e.entrada.hw_m, 2), salida: formatearDecimales(e.salida.hw_m, 2),
+                    entrada: formatearDecimales(e.entrada.hw_m, 2, locale), salida: formatearDecimales(e.salida.hw_m, 2, locale),
                   })}
                 </p>
               </div>
               <div className="rounded-xl border border-bone-200 bg-white p-2.5">
                 <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Sale a')}</p>
                 <p className="font-mono text-sm font-bold leading-tight">
-                  {e.vel_salida_ms ? `${formatearDecimales(e.vel_salida_ms, 1)} m/s` : '—'}
+                  {e.vel_salida_ms ? `${formatearDecimales(e.vel_salida_ms, 1, locale)} m/s` : '—'}
                 </p>
                 <p className="text-[9px] text-ink-700/60 mt-0.5">
                   {t('al tirante normal, no a sección llena ({llena} m/s)', {
-                    llena: formatearDecimales(e.salida.vel_llena_ms, 1),
+                    llena: formatearDecimales(e.salida.vel_llena_ms, 1, locale),
                   })}
                 </p>
               </div>
@@ -124,7 +125,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
             {e.vel_salida_ms !== null && e.vel_salida_ms > 3 && (
               <p className="text-[10px] text-ink-700/70 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
                 {t('A {vel} m/s el agua sale con fuerza suficiente para cavar la salida. Ahí va enrocado, un cuenco disipador o un caño más rugoso — y el número que importa es éste, no el de sección llena, que da un tercio menos.', {
-                  vel: formatearDecimales(e.vel_salida_ms, 1),
+                  vel: formatearDecimales(e.vel_salida_ms, 1, locale),
                 })}
               </p>
             )}

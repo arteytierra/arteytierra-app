@@ -35,7 +35,7 @@
 import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Sun, ChevronDown, ChevronUp, Ruler } from 'lucide-react';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 import {
@@ -60,6 +60,7 @@ interface Props {
 const RUMBOS_BOTON = [0, 45, 90, 135, 180, 225, 270, 315];
 
 export function AleroBloque({ lat, lng, datosClima }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const aviso = (a: Aviso) => traducirAviso(t, a);
@@ -120,7 +121,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
   const nombreRumbo = ORIENTACIONES.find(o => o.az === rumboEfectivo)?.nombre ?? null;
   // Si el rumbo no es una de las dieciséis puntas, el rótulo es el azimut, que
   // es un número y no se traduce.
-  const rumboTexto = nombreRumbo ? t(nombreRumbo).toLowerCase() : `${formatearNumero(rumboEfectivo)}°`;
+  const rumboTexto = nombreRumbo ? t(nombreRumbo).toLowerCase() : `${formatearNumero(rumboEfectivo, locale)}°`;
   const pfMax = Math.max(...tabla.filas.map(f => f.pf));
   const pico = periodo.meses[periodo.mes_pico ?? 0]!;
 
@@ -145,7 +146,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
                 <span
                   key={m.mes}
                   title={t('máxima media {tmax} °C · techo de confort {limite} °C',
-                           { tmax: formatearDecimales(m.tmax_c, 1), limite: formatearDecimales(m.limite_c, 1) })}
+                           { tmax: formatearDecimales(m.tmax_c, 1, locale), limite: formatearDecimales(m.limite_c, 1, locale) })}
                   className={
                     m.sobrecalentado
                       ? 'px-1.5 py-0.5 rounded text-[10px] font-medium bg-clay-500 text-bone-50'
@@ -160,14 +161,14 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
             </div>
             <p className="text-[10px] text-clay-700/80 leading-relaxed">
               {t('Un mes pide sombra cuando su máxima media pasa el techo de confort adaptativo, que sube con el clima del lugar. En {mes} el techo está en {limite} °C y la máxima media en {tmax} °C.',
-                 { mes: t(pico.nombre), limite: formatearDecimales(pico.limite_c, 1), tmax: formatearDecimales(pico.tmax_c, 1) })}
+                 { mes: t(pico.nombre), limite: formatearDecimales(pico.limite_c, 1, locale), tmax: formatearDecimales(pico.tmax_c, 1, locale) })}
             </p>
           </>
         )}
         {control.costo_del_anio_entero && control.costo_del_anio_entero.factor > 1.2 && (
           <p className="text-[10px] text-clay-800 leading-relaxed border-t border-sun-200 pt-1.5">
             {tr('Dimensionar para los doce meses en vez de para estos pediría un alero *{factor} veces más profundo*, porque el año entero incluye el sol rasante del invierno, que es justamente el que se quiere dejar entrar.',
-                { factor: formatearDecimales(control.costo_del_anio_entero.factor, 1) })}
+                { factor: formatearDecimales(control.costo_del_anio_entero.factor, 1, locale) })}
           </p>
         )}
       </div>
@@ -200,12 +201,12 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
               {t('Alero para la pared al {rumbo}', { rumbo: rumboTexto })}
             </p>
             <p className="font-mono text-2xl font-bold text-ink-900 leading-none">
-              {formatearDecimales(pared.profundidad_m * 100, 0)} <span className="text-base">cm</span>
+              {formatearDecimales(pared.profundidad_m * 100, 0, locale)} <span className="text-base">cm</span>
             </p>
           </div>
           <div className="text-[10px] text-ink-700/60 leading-tight pb-1">
-            <p>{t('corte {grados}°', { grados: formatearDecimales(pared.vsa_corte, 0) })}</p>
-            <p>{t('{pf} × el alto', { pf: formatearDecimales(pared.pf, 2) })}</p>
+            <p>{t('corte {grados}°', { grados: formatearDecimales(pared.vsa_corte, 0, locale) })}</p>
+            <p>{t('{pf} × el alto', { pf: formatearDecimales(pared.pf, 2, locale) })}</p>
           </div>
         </div>
 
@@ -223,10 +224,10 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
         <p className="text-[10px] text-ink-700/70 leading-relaxed border-t border-bone-100 pt-1.5">
           {pared.decidido_al_mediodia
             ? t('Lo decide el sol del mediodía de {mes}, a {elev}° sobre el horizonte. Es el único caso en el que la latitud y la altura del mediodía alcanzan para dimensionar.',
-                { mes: t(pared.critico.mes_nombre), elev: formatearDecimales(pared.critico.elevacion, 0) })
+                { mes: t(pared.critico.mes_nombre), elev: formatearDecimales(pared.critico.elevacion, 0, locale) })
             : t('Lo decide el sol de las {hora} de {mes}, a {hsa}° del eje de la pared y {elev}° sobre el horizonte. La altura del mediodía no ve ese rato.',
                 { hora: hhmm(pared.critico.hora_reloj), mes: t(pared.critico.mes_nombre),
-                  hsa: formatearDecimales(Math.abs(pared.critico.hsa), 0), elev: formatearDecimales(pared.critico.elevacion, 0) })}
+                  hsa: formatearDecimales(Math.abs(pared.critico.hsa), 0, locale), elev: formatearDecimales(pared.critico.elevacion, 0, locale) })}
         </p>
         {pared.mas_profundo_que_alto && (
           <p className="text-[10px] text-clay-700 leading-relaxed">
@@ -241,7 +242,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
           <p className="text-xs font-medium text-ink-700">{t('Lo que pide cada rumbo de pared')}</p>
           <p className="text-[10px] text-ink-700/60 leading-relaxed mt-0.5">
             {tr('El peor rumbo pide *{factor} veces* más alero que el mejor en este mismo predio: {peor} contra {mejor}. La pared que mira al ecuador no es la que manda.',
-                { factor: formatearDecimales(tabla.factor, 1),
+                { factor: formatearDecimales(tabla.factor, 1, locale),
                   peor:   t(tabla.peor.nombre).toLowerCase(),
                   mejor:  t(tabla.mejor.nombre).toLowerCase() })}
           </p>
@@ -266,7 +267,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
                 />
               </div>
               <span className="w-20 text-[10px] font-mono text-ink-700/70 text-right">
-                {formatearDecimales(f.profundidad_m * 100, 0)} cm
+                {formatearDecimales(f.profundidad_m * 100, 0, locale)} cm
               </span>
             </div>
           ))}
@@ -311,7 +312,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
         {desempeno && (
           <p className="text-[11px] text-ink-700/80 leading-relaxed">
             {tr('Tapa el *{pct} %* del sol directo del período sobre esa pared.',
-                { pct: formatearDecimales(desempeno.sombra_pesada_pct, 0) })}
+                { pct: formatearDecimales(desempeno.sombra_pesada_pct, 0, locale) })}
             {' '}{aviso(desempeno.nota)}
           </p>
         )}
@@ -322,12 +323,12 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
         <p className="text-[10px] text-ink-700/60 uppercase tracking-wide">{t('Inclinación de panel')}</p>
         <p className="text-xs text-ink-700 leading-relaxed">
           {tr('*{grados}°* desde la horizontal, mirando al {lado}, para el máximo anual.',
-              { grados: formatearDecimales(panel.grados, 0), lado: t(panel.orientacion) },
+              { grados: formatearDecimales(panel.grados, 0, locale), lado: t(panel.orientacion) },
               x => <span className="font-mono font-bold text-base text-ink-900">{x}</span>)}
         </p>
         <p className="text-[10px] text-ink-700/60 leading-relaxed">
           {t('La app mostraba antes {grados}°, de una regla sin fuente que optimiza el invierno y no el año. El valor de acá sale del ajuste publicado sobre PVWatts, y sigue siendo una estimación por latitud: dos ciudades a la misma latitud pueden diferir once grados según la nubosidad.',
-             { grados: formatearDecimales(panel.grados_regla_vieja, 0) })}
+             { grados: formatearDecimales(panel.grados_regla_vieja, 0, locale) })}
         </p>
       </div>
 
@@ -351,8 +352,8 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
             <p>
               {tr('El mediodía solar de este punto cae a las *{hora}* del reloj de {huso}: {minutos} minutos de corrimiento. La ventana de sombra va de 9 a 16 de reloj, así que no está centrada en el sol, y eso cambia qué pared manda.',
                   { hora:    tabla.mediodia_reloj,
-                    huso:    `UTC${utcEfectivo >= 0 ? '+' : ''}${formatearNumero(utcEfectivo)}`,
-                    minutos: formatearDecimales(Math.abs(tabla.desfase_min), 0) })}
+                    huso:    `UTC${utcEfectivo >= 0 ? '+' : ''}${formatearNumero(utcEfectivo, locale)}`,
+                    minutos: formatearDecimales(Math.abs(tabla.desfase_min), 0, locale) })}
             </p>
             <label className="flex items-center gap-2">
               {t('Huso horario del predio (UTC)')}

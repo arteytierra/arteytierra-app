@@ -6,7 +6,7 @@ import { BrickWall, ChevronDown, Info, Ruler, Snowflake, Umbrella } from 'lucide
 import type { DatosClima } from '@/lib/clima';
 import type { Extremos } from '@/lib/climaExtremos';
 import { Cautela } from './Cautela';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso } from '@/lib/textos';
 import type { Aviso } from '@/lib/aviso';
 import {
@@ -15,6 +15,7 @@ import {
   ZONAS_MARINAS_TABULADAS, alturaMaximaMuroTierra, evaluarBioconstruccion,
   perdidaPorSismo, type IdTecnica, type Veredicto,
 } from '@/lib/bioconstruccion';
+import type { Locale } from '@arteytierra/i18n/config';
 
 interface Props {
   /** La serie climática mensual del panel. Sin ella no hay nada que evaluar. */
@@ -27,8 +28,8 @@ interface Props {
   extremos: Extremos | null;
 }
 
-const n0 = (x: number) => formatearNumero(Math.round(x));
-const n1 = (x: number) => formatearDecimales(Math.round(x * 10) / 10, 1);
+const n0 = (x: number, locale: Locale) => formatearNumero(Math.round(x), locale);
+const n1 = (x: number, locale: Locale) => formatearDecimales(Math.round(x * 10) / 10, 1, locale);
 
 /**
  * Las clases van escritas enteras y no armadas con una variable: Tailwind lee
@@ -67,6 +68,7 @@ const LAS_CINCO: readonly { que: string; puede: boolean; porque: string }[] = [
 ];
 
 export function BioconstruccionBloque({ datos, extremos }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   /** El motor no escribe oraciones: manda plantilla y valores. */
@@ -271,17 +273,17 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
           <div className="grid grid-cols-3 gap-2 mt-1">
             <div className="rounded-lg p-1.5 bg-clay-500/8 border border-clay-500/20">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Calefacción')}</p>
-              <p className="font-mono text-xs font-bold text-clay-800">{n0(zona.hdd18)}</p>
+              <p className="font-mono text-xs font-bold text-clay-800">{n0(zona.hdd18, locale)}</p>
               <p className="text-[9px] text-ink-700/50">{t('K·día, base 18,3 °C')}</p>
             </div>
             <div className="rounded-lg p-1.5 bg-water-500/8 border border-water-500/20">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Refrigeración')}</p>
-              <p className="font-mono text-xs font-bold text-water-800">{n0(zona.cdd10)}</p>
+              <p className="font-mono text-xs font-bold text-water-800">{n0(zona.cdd10, locale)}</p>
               <p className="text-[9px] text-ink-700/50">{t('K·día, base 10 °C')}</p>
             </div>
             <div className="rounded-lg p-1.5 bg-bone-100 border border-bone-300">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Al corte')}</p>
-              <p className="font-mono text-xs font-bold text-ink-700">{n0(zona.margen_al_limite)}</p>
+              <p className="font-mono text-xs font-bold text-ink-700">{n0(zona.margen_al_limite, locale)}</p>
               <p className="text-[9px] text-ink-700/50">{t('K·día de margen')}</p>
             </div>
           </div>
@@ -303,22 +305,22 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-lg p-2 bg-bone-100 border border-bone-300">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Línea del código')}</p>
-              <p className="font-mono text-sm font-bold text-ink-700">{n0(aridez.linea_codigo_mm)} mm</p>
+              <p className="font-mono text-sm font-bold text-ink-700">{n0(aridez.linea_codigo_mm, locale)} mm</p>
               <p className="text-[9px] text-ink-700/55">P &lt; 20·(T + 7)</p>
             </div>
             <div className="rounded-lg p-2 bg-bone-100 border border-bone-300">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Línea de Köppen')}</p>
-              <p className="font-mono text-sm font-bold text-ink-700">{n0(aridez.linea_koppen_mm)} mm</p>
+              <p className="font-mono text-sm font-bold text-ink-700">{n0(aridez.linea_koppen_mm, locale)} mm</p>
               <p className="text-[9px] text-ink-700/55">
                 {aridez.brecha_mm === 0
                   ? t('la misma línea, exactamente')
-                  : t('{mm} mm de diferencia', { mm: n0(aridez.brecha_mm) })}
+                  : t('{mm} mm de diferencia', { mm: n0(aridez.brecha_mm, locale) })}
               </p>
             </div>
           </div>
           <p className="text-[10px] text-ink-700/75 mt-1 leading-snug">
             {t('Con {mm} mm al año y {grados} °C de media, las dos líneas caen así.',
-               { mm: n0(datos.precip_anual_mm), grados: n1(datos.tmean_anual_c) })}{' '}
+               { mm: n0(datos.precip_anual_mm, locale), grados: n1(datos.tmean_anual_c, locale) })}{' '}
             {aviso(aridez.explicacion)}
           </p>
         </div>
@@ -351,7 +353,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
           {hielo.dias_cota_sup !== null && hielo.dias_cota_sup > 0 && (
             <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
               {tr('La serie diaria da *{dias}* días de helada al año: es una cota superior de los ciclos, porque un día de helada es un ciclo sólo si además deshiela.',
-                  { dias: n1(hielo.dias_cota_sup) }, MONO)}
+                  { dias: n1(hielo.dias_cota_sup, locale) }, MONO)}
             </p>
           )}
         </div>
@@ -366,13 +368,13 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
             <>
               <div className="flex items-baseline gap-2">
                 <p className={CLASE_EXPOSICION[lluvia.clase] ?? 'font-mono text-sm font-bold text-ink-700'}>
-                  {n1(lluvia.dri_m2s)} m²/s
+                  {n1(lluvia.dri_m2s, locale)} m²/s
                 </p>
                 <p className="text-[10px] text-ink-700/70">{t('exposición {clase}', { clase: t(lluvia.clase) })}</p>
               </div>
               <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
                 {tr('Es un *producto* de lluvia por viento: {mm} mm con {viento} m/s. Poca lluvia con mucho viento da lo mismo que mucha lluvia con aire quieto, así que «acá llueve poco» no alcanza como argumento. Cortes en 3 · 7 · 11.',
-                    { mm: n0(datos.precip_anual_mm), viento: n1(datos.viento_medio_ms ?? 0) })}
+                    { mm: n0(datos.precip_anual_mm, locale), viento: n1(datos.viento_medio_ms ?? 0, locale) })}
               </p>
             </>
           ) : (
@@ -400,7 +402,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
                 className="px-1.5 py-0.5 font-mono text-[11px] border border-bone-300 rounded bg-white"
               >
                 {ESPESORES_TABLA1_PULG.map(p => (
-                  <option key={p} value={p}>{p}″ · {n0(p * 2.54)} cm</option>
+                  <option key={p} value={p}>{p}″ · {n0(p * 2.54, locale)} cm</option>
                 ))}
               </select>
             </label>
@@ -412,14 +414,14 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
                 className="px-1.5 py-0.5 font-mono text-[11px] border border-bone-300 rounded bg-white"
               >
                 {SDS_TABLA1.map(s => (
-                  <option key={s} value={s}>{formatearNumero(s)}</option>
+                  <option key={s} value={s}>{formatearNumero(s, locale)}</option>
                 ))}
               </select>
             </label>
             <div className="rounded-lg p-1.5 bg-clay-500/8 border border-clay-500/20">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Altura admisible')}</p>
               <p className="font-mono text-sm font-bold text-clay-800">
-                {altura ? `${n1(altura.altura_m)} m` : '—'}
+                {altura ? `${n1(altura.altura_m, locale)} m` : '—'}
               </p>
             </div>
           </div>
@@ -428,9 +430,9 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
             {perdida !== null && (
               <>{' '}{perdida === 0
                 ? tr('Del Sds más bajo al más alto, un muro de {espesor}″ pierde *{pct} %* de altura admisible —o sea, nada: el muro grueso no es prolijidad, es lo que mantiene la altura cuando el sismo aprieta—.',
-                     { espesor, pct: n1(perdida) }, MONO)
+                     { espesor, pct: n1(perdida, locale) }, MONO)
                 : tr('Del Sds más bajo al más alto, un muro de {espesor}″ pierde *{pct} %* de altura admisible.',
-                     { espesor, pct: n1(perdida) }, MONO)}</>
+                     { espesor, pct: n1(perdida, locale) }, MONO)}</>
             )}
           </p>
           <p className="text-[9px] text-clay-800 mt-1 leading-tight">

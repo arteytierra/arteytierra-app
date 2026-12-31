@@ -1,7 +1,7 @@
 'use client';
 
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 import { useState, useEffect, useRef } from 'react';
 import { Trash2, Mountain, X, PenLine, FileDown, FileUp, ImagePlus } from 'lucide-react';
 import { decimalAGMS, parsearDecimal } from '@/lib/coordenadas';
@@ -155,6 +155,7 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
 
 // ─── Entrada por coordenadas relativas (distancia<azimut) ──────────────────────
 function EntradaCoordenada({ onEnviar }: { onEnviar: (distM: number, azDeg: number | null) => boolean }) {
+  const locale = useLocale();
   const t = useTextos();
   const [valor, setValor] = useState('');
   const [error, setError] = useState(false);
@@ -166,8 +167,8 @@ function EntradaCoordenada({ onEnviar }: { onEnviar: (distM: number, azDeg: numb
     const conAng = txt.match(/^([\d.,]+)\s*[<@ ]\s*(-?\d+(?:[.,]\d+)?)$/);
     const soloLargo = txt.match(/^([\d.,]+)$/);
     let dist: number | null, az: number | null;
-    if (conAng) { dist = leerNumeroEscrito(conAng[1]!); az = parseFloat(conAng[2]!.replace(',', '.')); }
-    else if (soloLargo) { dist = leerNumeroEscrito(soloLargo[1]!); az = null; }
+    if (conAng) { dist = leerNumeroEscrito(conAng[1]!, locale); az = parseFloat(conAng[2]!.replace(',', '.')); }
+    else if (soloLargo) { dist = leerNumeroEscrito(soloLargo[1]!, locale); az = null; }
     else { setError(true); return; }
     if (dist === null || dist <= 0) { setError(true); return; }
     const ok = onEnviar(dist, az);
@@ -253,6 +254,7 @@ export function BarraEstado({
   onAbrirPaleta:    () => void;
   onAbrirAyuda:     () => void;
 }) {
+  const locale = useLocale();
   const t = useTextos();
   const [cadOpen, setCadOpen] = useState(false);
   const tog = 'flex items-center gap-1 px-2 h-5 rounded text-[10px] font-bold tracking-wide transition-colors';
@@ -294,10 +296,10 @@ export function BarraEstado({
               acento y lo pierde, así que pegarle «es» imprimía «4 mojónes».
               Y la superficie con coma, que es el separador decimal de acá. */}
           {nMojones === 1
-            ? t('1 mojón{area}', { area: areaHa ? t(' · {ha} ha', { ha: formatearDecimales(areaHa, 2) }) : '' })
+            ? t('1 mojón{area}', { area: areaHa ? t(' · {ha} ha', { ha: formatearDecimales(areaHa, 2, locale) }) : '' })
             : t('{cuantos} mojones{area}', {
                 cuantos: nMojones,
-                area: areaHa ? t(' · {ha} ha', { ha: formatearDecimales(areaHa, 2) }) : '',
+                area: areaHa ? t(' · {ha} ha', { ha: formatearDecimales(areaHa, 2, locale) }) : '',
               })}
         </span>
       )}

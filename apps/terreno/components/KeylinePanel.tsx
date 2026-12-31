@@ -24,7 +24,7 @@ import type { FlujoLaminar } from '@/lib/biomaTipos';
 import type { SueloExpansivo } from '@/lib/sueloExpansivo';
 import type { ClaseUSDA } from '@/lib/textura';
 import type { CamellonResumen, ResultadoCamellon } from '@/lib/camellon';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso } from '@/lib/textos';
 import { avisoGuardado, avisosGuardados } from '@/lib/aviso';
 
@@ -154,6 +154,7 @@ interface Props {
 }
 
 export function KeylinePanel({ mojones, datosShader, grillaPropia = null, relieve = null, parcelas, grupoHidro = null, lluvia10a24h_mm = null, expansivo = null, textura = null, flujoLaminar = null, onAplicarGuias, onAplicarComoCaminos, onAplicarPatron, onCamellon, onAplicarCamellon, inicial, onInputs }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const [cargando, setCargando] = useState(false);
@@ -320,11 +321,11 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
         {res && (
           <div className="mt-3 space-y-2 bg-white rounded-xl border border-bone-200 p-3">
             <p className="text-xs font-semibold text-ink-900 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-moss-700" /> {t('Keypoint ~{cota} m', { cota: formatearDecimales(res.keypoint.elevation, 0) })}
+              <MapPin className="w-3.5 h-3.5 text-moss-700" /> {t('Keypoint ~{cota} m', { cota: formatearDecimales(res.keypoint.elevation, 0, locale) })}
             </p>
             <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. arriba')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(res.pendienteArriba_pct)}%</span></div>
-              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. abajo')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(res.pendienteAbajo_pct)}%</span></div>
+              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. arriba')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(res.pendienteArriba_pct, locale)}%</span></div>
+              <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. abajo')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(res.pendienteAbajo_pct, locale)}%</span></div>
             </div>
             <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1"><Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />{traducirAviso(t, avisoGuardado(res.nota))}</p>
             <button
@@ -407,7 +408,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Redondeo')}</span>
-              <EntradaNumero valor={radio} min={0} paso={0.5} vacio={numeroParaEditar(implemento)}
+              <EntradaNumero valor={radio} min={0} paso={0.5} vacio={numeroParaEditar(implemento, 2, locale)}
                 alCambiar={n => setRadio(n !== null && n >= 0 ? n : null)}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
               <span className="text-[10px] text-ink-700/40">{t('m de radio en los vértices')}</span>
@@ -430,7 +431,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
                 </p>
                 <div className="grid grid-cols-2 gap-1.5 text-[10px]">
                   <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Líneas')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.lineas.length}</span></div>
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Orient.')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(patron.orientacion_deg)}°</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Orient.')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(patron.orientacion_deg, locale)}°</span></div>
                 </div>
               </div>
             )}
@@ -439,8 +440,8 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
               <div className="space-y-2 bg-white rounded-xl border border-bone-200 p-3">
                 <div className="grid grid-cols-3 gap-1.5 text-[10px]">
                   <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Líneas')}</span><br /><span className="font-mono font-bold text-ink-900">{patron.lineas.length}</span></div>
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Deriva media')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(patron.resumen.deriva_media_pct)}%</span></div>
-                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Maniobra')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(patron.headland_m)} m</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Deriva media')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(patron.resumen.deriva_media_pct, locale)}%</span></div>
+                  <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Maniobra')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(patron.headland_m, locale)} m</span></div>
                 </div>
                 <div className="flex items-center gap-2 text-[10px] flex-wrap">
                   <span className={`px-2 py-0.5 rounded-full font-semibold ${VEREDICTO[patron.resumen.veredicto].clase}`}>
@@ -474,7 +475,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
                     <span>
                       {t('{cuantos} vértice(s) de la directriz piden hasta {giro}° de giro, más de los 50–55° que puede la mayoría de los tractores. A campo esos vértices no se trazan: hay que redondearlos o correr la directriz.', {
                         cuantos: patron.verticesCerrados.length,
-                        giro: formatearDecimales(Math.max(...patron.verticesCerrados.map(v => v.giro_deg)), 0),
+                        giro: formatearDecimales(Math.max(...patron.verticesCerrados.map(v => v.giro_deg)), 0, locale),
                       })}
                     </span>
                   </p>

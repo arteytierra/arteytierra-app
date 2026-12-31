@@ -56,8 +56,8 @@ represa y pendiente máxima en los predios de menos de unas 20 ha.
 
 ## 2. Sólo los puede hacer Jonatan
 
-- Que alguien del oficio, brasileño, lea el portugués. Después se prende
-  `ENABLE_LOCALES=pt` en `terreno` y se vuelve a deployar.
+- Que alguien del oficio, brasileño, lea el portugués, que está prendido desde el
+  31/12/2026 (`ENABLE_LOCALES=pt` en `terreno`).
 - Cuándo se abre acequia: sacar `PORTON_LLAVE`, o sumar gente a `PORTON_CUENTAS`.
 - Volver privado el repositorio `arteytierra-app`.
 - El segundo registro A del dominio en GoDaddy es un respaldo, no una falla: el 31/12
@@ -113,14 +113,15 @@ represa y pendiente máxima en los predios de menos de unas 20 ha.
 - **`MapaTerrenoApp.tsx`** tiene unas 4.160 líneas de un techo de 4.200: lo próximo que
   se le agregue obliga a sacar algo a un hook. El plan está en
   `apps/terreno/PLAN-fase1-modularizacion.md`.
-- **El inglés**: el plan está en `PLAN_INGLES_ACEQUIA.md`. Se empieza por los números,
-  no por las palabras.
+- **El inglés**: el plan está en `PLAN_INGLES_ACEQUIA.md`. La fase de los números
+  está hecha; sigue el glosario.
 - **Dependencias con salto de versión mayor**: zod 4 y maplibre 5.
 - **Pedidos de cambio superados** en GitHub: 11, 12, 13, 22 y 26.
 - **El esquema `respaldo_20260908`** sigue en la base. Borrarlo lo decide Jonatan.
-- **En arteytierra.org, dos tareas separadas**: hay acciones que sólo piden tener
-  cuenta (las clases en vivo, y los destinos de los avisos automáticos, que reciben los
-  de todos), y los formularios que se vacían cuando el envío falla.
+- **En arteytierra.org, dos tareas separadas**: los formularios que se vacían cuando
+  el envío falla, y el nombre de la sala de las clases en vivo, que la base deja leer
+  sin cuenta (hoy no hay ninguna cargada). Quién puede crear clases y avisos ya quedó
+  cerrado para el equipo.
 - **Un movimiento de Finanzas no puede pasar de $21.474.836,47**: la columna guarda
   centavos en un entero. Ampliarla es una migración.
 - **El CSV de Finanzas** separa con comas y pone punto decimal: un Excel en español lo
@@ -137,7 +138,7 @@ Para no volver a abrirlo:
   de acequia.app;
 - el balance hídrico en el informe, la pérdida por conducción en el riego y el
   aviso de suelo expansivo;
-- el portugués, completo y apagado; el pronóstico y los avisos por correo;
+- el portugués, completo y prendido; el pronóstico y los avisos por correo;
 - los números con coma, y los campos que no leían lo que se tipeaba;
 - el relieve de Uruguay cada 2,5 m, y el aviso de que una cuenca se corta donde el
   modelo se termina;

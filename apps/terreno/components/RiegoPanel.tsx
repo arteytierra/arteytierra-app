@@ -16,7 +16,7 @@ import {
 } from '@/lib/riego';
 import type { DatosClima } from '@/lib/clima';
 import type { DatosSuelo } from '@/lib/suelos';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from './EntradaNumero';
 
 interface ParcelaRiego { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }
@@ -57,6 +57,7 @@ function areaHaDe(v: Array<{ lat: number; lng: number }>): number {
 }
 
 export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parcelas = [], inicial, onInputs }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const oracion = useOracion();
   const tr = useTextosRicos();
@@ -135,7 +136,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
               }}
               className="w-full text-xs rounded-lg border border-bone-200 px-2 py-1.5 bg-white">
               <option value="manual">{t('Manual (ingresar ha)')}</option>
-              {parcelas.map(p => <option key={p.id} value={p.id}>{p.nombre} · {formatearDecimales(areaHaDe(p.vertices), 2)} ha</option>)}
+              {parcelas.map(p => <option key={p.id} value={p.id}>{p.nombre} · {formatearDecimales(areaHaDe(p.vertices), 2, locale)} ha</option>)}
             </select>
           </Campo>
         )}
@@ -144,7 +145,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
           <Campo label={t('Horas de riego/día')}><Num v={horas} set={setHoras} step={1} max={24} /></Campo>
         </div>
         <Campo label={t('Cultivo')}>
-          <Sel v={cultivoId} set={setCultivoId} opts={CULTIVOS.map(c => ({ v: c.id, l: `${t(c.nombre)} · Kc ${formatearNumero(c.kc)}` }))} />
+          <Sel v={cultivoId} set={setCultivoId} opts={CULTIVOS.map(c => ({ v: c.id, l: `${t(c.nombre)} · Kc ${formatearNumero(c.kc, locale)}` }))} />
         </Campo>
         <Campo label={t('Sistema de riego')}>
           <Sel v={sistemaId} set={setSistemaId} opts={SISTEMAS.map(s => ({ v: s.id, l: `${t(s.nombre)} · ${Math.round(s.eficiencia * 100)} %` }))} />
@@ -184,10 +185,10 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
         <>
           {/* Diseño en el mes pico */}
           <div className="grid grid-cols-2 gap-2">
-            <Stat label={t('Pico ({mes})', { mes: t(res.mes_pico) })} value={`${formatearNumero(res.neto_pico_mm_dia)} mm/d`} color="moss" sub={t('necesidad neta de riego')} icon="drop" />
-            <Stat label={t('Caudal continuo')} value={`${formatearNumero(res.caudal_continuo_ls)} L/s`} sub={t('nodo de consumo (red B1)')} icon="gauge" />
-            <Stat label={t('Caudal en {horas} h', { horas })} value={`${formatearNumero(res.caudal_operativo_ls)} L/s`} sub={t('si regás por turnos')} icon="gauge" />
-            <Stat label={t('Volumen anual')} value={`${formatearNumero(res.volumen_anual_m3)} m³`} sub={t('{neto} mm/año netos', { neto: res.neto_anual_mm })} icon="drop" />
+            <Stat label={t('Pico ({mes})', { mes: t(res.mes_pico) })} value={`${formatearNumero(res.neto_pico_mm_dia, locale)} mm/d`} color="moss" sub={t('necesidad neta de riego')} icon="drop" />
+            <Stat label={t('Caudal continuo')} value={`${formatearNumero(res.caudal_continuo_ls, locale)} L/s`} sub={t('nodo de consumo (red B1)')} icon="gauge" />
+            <Stat label={t('Caudal en {horas} h', { horas })} value={`${formatearNumero(res.caudal_operativo_ls, locale)} L/s`} sub={t('si regás por turnos')} icon="gauge" />
+            <Stat label={t('Volumen anual')} value={`${formatearNumero(res.volumen_anual_m3, locale)} m³`} sub={t('{neto} mm/año netos', { neto: res.neto_anual_mm })} icon="drop" />
           </div>
 
           {/* Lo que hay que sacar de la fuente */}
@@ -195,8 +196,8 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
             <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
               <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5"><Droplets className="w-3.5 h-3.5 text-moss-600" />{t('Lo que hay que sacar de la fuente')}</p>
               <div className="grid grid-cols-3 gap-2 text-center">
-                <MiniStat label={t('Caudal continuo')} value={`${formatearNumero(res.conduccion.caudal_toma_ls)} L/s`} />
-                <MiniStat label={t('Volumen anual')} value={`${formatearNumero(res.conduccion.volumen_toma_m3)} m³`} />
+                <MiniStat label={t('Caudal continuo')} value={`${formatearNumero(res.conduccion.caudal_toma_ls, locale)} L/s`} />
+                <MiniStat label={t('Volumen anual')} value={`${formatearNumero(res.conduccion.volumen_toma_m3, locale)} m³`} />
                 <MiniStat label={t('Llega al sector')} value={`${Math.round(res.conduccion.eficiencia * 100)} %`} />
               </div>
               <p className="text-[9px] text-ink-700/55 leading-relaxed">
@@ -214,9 +215,9 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
           <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
             <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5"><CalendarClock className="w-3.5 h-3.5 text-moss-600" />{t('Turno de riego (mes pico)')}</p>
             <div className="grid grid-cols-3 gap-2 text-center">
-              <MiniStat label={t('Cada')} value={`${formatearNumero(res.intervalo_dias)} d`} />
-              <MiniStat label={t('Lámina neta')} value={`${formatearNumero(res.lamina_neta_mm)} mm`} />
-              <MiniStat label={t('Lámina bruta')} value={`${formatearNumero(res.lamina_bruta_mm)} mm`} />
+              <MiniStat label={t('Cada')} value={`${formatearNumero(res.intervalo_dias, locale)} d`} />
+              <MiniStat label={t('Lámina neta')} value={`${formatearNumero(res.lamina_neta_mm, locale)} mm`} />
+              <MiniStat label={t('Lámina bruta')} value={`${formatearNumero(res.lamina_bruta_mm, locale)} mm`} />
             </div>
             <p className="text-[9px] text-ink-700/55 leading-relaxed">
               {t('La lámina neta = agua útil de la zona radicular × agotamiento permitido ({agotamiento} %). El intervalo se ajusta al consumo del mes de mayor demanda.', {
@@ -228,9 +229,9 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
           {/* Diseño de emisores */}
           {res.n_emisores !== null && (
             <div className="grid grid-cols-3 gap-2">
-              <Stat label={t('Emisores')} value={formatearNumero(res.n_emisores)} sub={t('{caudal} L/h cada uno', { caudal: sistema.caudal_lh })} />
-              <Stat label={t('Caudal sistema')} value={`${formatearNumero((res.caudal_sistema_lh ?? 0) / 1000)} m³/h`} sub={`${formatearNumero(res.caudal_sistema_lh ?? 0)} L/h`} />
-              <Stat label={t('Riego/día pico')} value={res.horas_riego_dia !== null ? `${formatearNumero(res.horas_riego_dia)} h` : '—'} sub={res.tiempo_turno_h !== null ? t('{horas} h por turno', { horas: res.tiempo_turno_h }) : undefined} />
+              <Stat label={t('Emisores')} value={formatearNumero(res.n_emisores, locale)} sub={t('{caudal} L/h cada uno', { caudal: sistema.caudal_lh })} />
+              <Stat label={t('Caudal sistema')} value={`${formatearNumero((res.caudal_sistema_lh ?? 0) / 1000, locale)} m³/h`} sub={`${formatearNumero(res.caudal_sistema_lh ?? 0, locale)} L/h`} />
+              <Stat label={t('Riego/día pico')} value={res.horas_riego_dia !== null ? `${formatearNumero(res.horas_riego_dia, locale)} h` : '—'} sub={res.tiempo_turno_h !== null ? t('{horas} h por turno', { horas: res.tiempo_turno_h }) : undefined} />
             </div>
           )}
 
@@ -244,8 +245,8 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
                   <div className="flex-1 h-3 bg-bone-100 rounded-full overflow-hidden">
                     <div className="h-full bg-moss-500 rounded-full" style={{ width: `${(m.volumen_m3 / maxVol) * 100}%` }} />
                   </div>
-                  <span className="w-12 text-right font-mono text-ink-700/70">{formatearNumero(m.neto_mm)} mm</span>
-                  <span className="w-16 text-right font-mono text-ink-700/50">{formatearNumero(m.volumen_m3)} m³</span>
+                  <span className="w-12 text-right font-mono text-ink-700/70">{formatearNumero(m.neto_mm, locale)} mm</span>
+                  <span className="w-16 text-right font-mono text-ink-700/50">{formatearNumero(m.volumen_m3, locale)} m³</span>
                 </div>
               ))}
             </div>

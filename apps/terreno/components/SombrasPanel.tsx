@@ -12,7 +12,7 @@ import type { ResultadoInsolacion } from '@/lib/insolacion';
 import { PRESETS_OBJETO, type ObjetoSombra } from '@/lib/objetosSombra';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { DIAS_CLAVE, nombresDeFechasClave } from '@/lib/estaciones';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from './EntradaNumero';
 
 interface Zonita { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }
@@ -53,6 +53,7 @@ export function SombrasPanel({
   onActivo, onDoy, onHora, onAnimar, onInsolacion, onLimpiarInsolacion,
   onAgregarObjeto, onAlturaObjeto, onEliminarObjeto, onIrATopo,
 }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
   const relieve = useTextoRelieve();
@@ -139,13 +140,13 @@ export function SombrasPanel({
                 {insolacion ? (
                   <>
                     <div className="grid grid-cols-3 gap-1.5">
-                      <Mini label={t('mín')} value={`${formatearDecimales(insolacion.min, 1)} h`} />
-                      <Mini label={t('prom')} value={`${formatearDecimales(insolacion.promedio, 1)} h`} />
-                      <Mini label={t('máx')} value={`${formatearDecimales(insolacion.max, 1)} h`} />
+                      <Mini label={t('mín')} value={`${formatearDecimales(insolacion.min, 1, locale)} h`} />
+                      <Mini label={t('prom')} value={`${formatearDecimales(insolacion.promedio, 1, locale)} h`} />
+                      <Mini label={t('máx')} value={`${formatearDecimales(insolacion.max, 1, locale)} h`} />
                     </div>
                     <p className="text-[9px] text-ink-700/50">
                       {t('Luz astronómica del día: {horas} h ({salida}–{puesta}).', {
-                        horas: formatearDecimales(insolacion.horas_luz, 1),
+                        horas: formatearDecimales(insolacion.horas_luz, 1, locale),
                         salida: horaStr(insolacion.salida), puesta: horaStr(insolacion.puesta),
                       })}
                       {insolacion.con_objetos && <>{' '}{t('Incluye la sombra de los objetos.')}</>}
@@ -179,7 +180,7 @@ export function SombrasPanel({
                       className="flex flex-col items-center gap-0.5 text-[9px] rounded-lg px-1 py-1.5 border border-bone-200 bg-bone-50 text-ink-700/80 hover:bg-moss-50 hover:border-moss-300">
                       <TreePine className="w-3.5 h-3.5 text-moss-700" />
                       <span className="leading-tight text-center">{t(p.etiqueta)}</span>
-                      <span className="font-mono text-ink-700/45">{formatearNumero(p.altura_m)} m</span>
+                      <span className="font-mono text-ink-700/45">{formatearNumero(p.altura_m, locale)} m</span>
                     </button>
                   ))}
                 </div>
@@ -191,7 +192,7 @@ export function SombrasPanel({
                       <details key={p.clave} className="group">
                         <summary className="flex items-center gap-1.5 text-[10px] cursor-pointer rounded-lg px-2 py-1.5 border border-bone-200 bg-bone-50 text-ink-700/80 hover:bg-bone-100 list-none">
                           <Building2 className="w-3.5 h-3.5 text-clay-700" />
-                          {t(p.etiqueta)} <span className="font-mono text-ink-700/45">{formatearNumero(p.altura_m)} m</span>
+                          {t(p.etiqueta)} <span className="font-mono text-ink-700/45">{formatearNumero(p.altura_m, locale)} m</span>
                         </summary>
                         <div className="pl-2 pt-1 space-y-1">
                           {poligonos.map(z => (

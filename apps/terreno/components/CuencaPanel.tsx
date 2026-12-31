@@ -21,7 +21,7 @@ import { PERIODOS_RETORNO, type HidrologiaPredio, type RelieveMedido } from '@/l
 import { volumenM3, volumenEnLitros, caudalM3s, duracionMin } from '@/lib/unidades';
 import type { FuenteRelieve } from '@/lib/grillaElevacion';
 import type { SueloExpansivo } from '@/lib/sueloExpansivo';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { SaludCalculo } from './SaludCalculo';
 import { EntradaNumero } from './EntradaNumero';
 import { numeroParaGuardar } from '@arteytierra/i18n/numeroEscrito';
@@ -85,6 +85,7 @@ export interface CuencaInputs {
 }
 
 export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null, precipT10, modoActivo, cargando, aviso, poligonos = [], expandida, fuenteDem = null, relieve = null, hidro, onPeriodoRetorno, onMarcar, onLimpiar, onIrATopo, onUsarPoligono, onEditarCuenca, onExtender, inicial, onInputs, guardadas = [], onGuardar, onAbrir, onEliminar }: Props & PropsArchivo) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const [coberturaId, setCoberturaId] = useState(inicial?.coberturaId ?? 'pastura_regular');
@@ -309,10 +310,10 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
             <>
               {/* Geometría */}
               <div className="grid grid-cols-2 gap-2">
-                <Stat label={t('Área de cuenca')} value={`${formatearNumero(cuenca.area_ha)} ha`} />
-                <Stat label={t('Recorrido de flujo')} value={`${formatearNumero(cuenca.long_flujo_m)} m`} />
-                <Stat label={t('Desnivel')} value={`${formatearNumero(cuenca.elev_max - cuenca.elev_salida)} m`} sub={`${formatearNumero(cuenca.elev_salida)}–${formatearNumero(cuenca.elev_max)} m`} />
-                <Stat label={t('Pendiente media')} value={`${formatearDecimales(cuenca.pendiente_m_m * 100, 1)} %`} />
+                <Stat label={t('Área de cuenca')} value={`${formatearNumero(cuenca.area_ha, locale)} ha`} />
+                <Stat label={t('Recorrido de flujo')} value={`${formatearNumero(cuenca.long_flujo_m, locale)} m`} />
+                <Stat label={t('Desnivel')} value={`${formatearNumero(cuenca.elev_max - cuenca.elev_salida, locale)} m`} sub={`${formatearNumero(cuenca.elev_salida, locale)}–${formatearNumero(cuenca.elev_max, locale)} m`} />
+                <Stat label={t('Pendiente media')} value={`${formatearDecimales(cuenca.pendiente_m_m * 100, 1, locale)} %`} />
               </div>
 
               {/* Acotada al terreno / extender a la divisoria real */}
@@ -358,19 +359,19 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                   {auto ? t('Calculado de tu predio') : t('Calculado del predio (referencia)')}
                 </p>
                 <div className="grid grid-cols-3 gap-1.5 text-center">
-                  <Auto n={formatearDecimales(hidro.cn, 0)} u={t('CN compuesto')}
+                  <Auto n={formatearDecimales(hidro.cn, 0, locale)} u={t('CN compuesto')}
                     nota={hidro.grupoAsumido
                       ? t('grupo {grupo} (asumido)', { grupo: hidro.grupo })
                       : t('grupo {grupo}', { grupo: hidro.grupo })} />
                   <Auto n={Math.round(hidro.precip_mm).toString()} u={t('mm de lluvia')}
                     nota={t('T{T} en 24 h', { T: hidro.periodoRetorno })} />
-                  <Auto n={formatearDecimales(hidro.coef, 2)} u={t('coef. escorrentía')}
+                  <Auto n={formatearDecimales(hidro.coef, 2, locale)} u={t('coef. escorrentía')}
                     nota={t('escurren {mm} mm', { mm: hidro.escurrimiento_mm })} />
                 </div>
                 {hidro.composicion.length > 0 && (
                   <p className="text-[9px] text-ink-700/55 leading-tight">
                     {t('CN ponderado por cobertura: {lista}', {
-                      lista: hidro.composicion.slice(0, 3).map(c => `${t(c.nombre)} ${formatearNumero(c.pct)}% (CN ${formatearNumero(c.cn)})`).join(' · '),
+                      lista: hidro.composicion.slice(0, 3).map(c => `${t(c.nombre)} ${formatearNumero(c.pct, locale)}% (CN ${formatearNumero(c.cn, locale)})`).join(' · '),
                     })}
                     {hidro.composicion.length > 3 && ' …'}
                   </p>
@@ -433,29 +434,29 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                     {tr('Dos escalas de tiempo distintas: el *volumen* es todo lo que escurre en el evento de 24 h; el *caudal pico* es el instante de máximo, dentro de la ráfaga corta.')}
                   </p>
                   <div className="grid grid-cols-2 gap-2">
-                    <Stat label={t('Curva número (CN)')} value={formatearNumero(resultado.cn)} color="moss" />
-                    <Stat label={t('Escurre')} value={`${formatearNumero(resultado.escurrimiento_mm)} mm`}
+                    <Stat label={t('Curva número (CN)')} value={formatearNumero(resultado.cn, locale)} color="moss" />
+                    <Stat label={t('Escurre')} value={`${formatearNumero(resultado.escurrimiento_mm, locale)} mm`}
                       sub={t('de {mm} mm de lluvia · {pct} %', {
                         mm: resultado.precip_mm, pct: Math.round(resultado.coef_evento * 100),
                       })} />
-                    <Stat label={t('Volumen que escurre')} value={volumenM3(resultado.volumen_m3)}
+                    <Stat label={t('Volumen que escurre')} value={volumenM3(resultado.volumen_m3, locale)}
                       sub={t('{litros} · todo el evento de 24 h', { litros: volumenEnLitros(resultado.volumen_m3, t) })} />
-                    <Stat label={t('Tiempo de concentración')} value={duracionMin(resultado.tc_min)}
+                    <Stat label={t('Tiempo de concentración')} value={duracionMin(resultado.tc_min, locale)}
                       sub={resultado.tc_factor === 1
                         ? t('del punto más lejano hasta la salida')
                         : t('Kirpich {min} min ×{factor}: {razon}', {
                             min: resultado.tc_kirpich_min, factor: resultado.tc_factor,
                             razon: t(resultado.tc_razon),
                           })} />
-                    <Stat label={t('Ráfaga de diseño')} value={duracionMin(resultado.duracion_min)}
+                    <Stat label={t('Ráfaga de diseño')} value={duracionMin(resultado.duracion_min, locale)}
                       sub={t('{int} mm/h · {lamina} mm — es la que hace el pico', {
                         int: resultado.intensidad_mm_h, lamina: resultado.lamina_rafaga_mm,
                       })} />
-                    <Stat label={t('Caudal pico')} value={caudalM3s(resultado.caudal_pico_m3s)}
+                    <Stat label={t('Caudal pico')} value={caudalM3s(resultado.caudal_pico_m3s, locale)}
                       sub={t('{ls} L/s por hectárea', {
                         ls: Math.round(resultado.caudal_pico_m3s * 1000 / Math.max(0.01, cuenca.area_ha)),
                       })} color="agua" />
-                    <Stat label={t('Ancho de vertedero')} value={`${formatearNumero(resultado.vertedero_m)} m`}
+                    <Stat label={t('Ancho de vertedero')} value={`${formatearNumero(resultado.vertedero_m, locale)} m`}
                       sub={t('para pasar el pico con {m} m de carga', { m: resultado.head_vertedero_m })} color="agua" />
                   </div>
 

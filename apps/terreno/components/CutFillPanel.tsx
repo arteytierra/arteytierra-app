@@ -40,7 +40,7 @@ import type { Mojon } from '@/lib/types';
 import type { DatosShader } from '@/lib/shaders';
 import type { DatosClima } from '@/lib/clima';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso } from '@/lib/textos';
 import { type Aviso } from '@/lib/aviso';
 
@@ -140,6 +140,7 @@ interface Props {
 }
 
 export function CutFillPanel({ mojones, datosShader, relievePropio = null, poligonos, onDibujarEspejo, seccion = 'embalse', datosClima = null, cuencaHa = null, grupoHidro = null, expansivo = null, muestreoRelieve = null, texturaSuelo = null, inicial = null, onInputs, guardadas = [], onGuardar, onAbrir, onEliminar, rodeo, onRodeo, onResumenRepresa, onCuencaCalculada, onMuroLinea, onPuntoDerrame, onSalidaVertedero, coefAnualPredio = null, composicionPredio = [] }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -850,13 +851,13 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                     }`}
                   >
                     <span className="font-bold">{t('Lado {n}', { n: l.i + 1 })}</span>
-                    <span className={elegido ? 'text-bone-50/75' : 'text-ink-700/45'}> · {formatearNumero(l.largo_m)} m</span>
+                    <span className={elegido ? 'text-bone-50/75' : 'text-ink-700/45'}> · {formatearNumero(l.largo_m, locale)} m</span>
                     {l.cotaMin !== null && (
-                      <span className={elegido ? 'text-bone-50/75' : 'text-ink-700/45'}> · {formatearNumero(l.cotaMin)} m</span>
+                      <span className={elegido ? 'text-bone-50/75' : 'text-ink-700/45'}> · {formatearNumero(l.cotaMin, locale)} m</span>
                     )}
                     {cmp?.relacion != null && (
                       <span className={`block font-mono ${elegido ? 'text-bone-50/90' : 'text-ink-900'}`}>
-                        {formatearHasta(cmp.relacion, 1)} m³/m³
+                        {formatearHasta(cmp.relacion, 1, locale)} m³/m³
                       </span>
                     )}
                     {cmp?.descartado && (
@@ -960,7 +961,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                   <p className="text-[9px] text-ink-700/40 leading-tight">
                     {[
                       g.poligonoNombre,
-                      t('nivel {metros} m', { metros: formatearHasta(g.ficha.nivel_m, 1) }),
+                      t('nivel {metros} m', { metros: formatearHasta(g.ficha.nivel_m, 1, locale) }),
                       g.inputs.relieve?.archivo && t('relieve «{archivo}»', { archivo: g.inputs.relieve.archivo }),
                       g.ficha.confiabilidad_pct !== undefined && t('aguanta el {pct} % de los meses', { pct: g.ficha.confiabilidad_pct }),
                       !g.ficha.perfilUsado && t('muro sin perfil del eje'),
@@ -1003,7 +1004,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
           <div>
             <div className="flex items-center justify-between text-[10px] mb-1">
               <span className="text-ink-700/55">{t('Nivel de agua')}</span>
-              <span className="font-mono font-bold text-ink-900">{formatearDecimales(nivel, 1)} m</span>
+              <span className="font-mono font-bold text-ink-900">{formatearDecimales(nivel, 1, locale)} m</span>
             </div>
             <input
               type="range"
@@ -1016,7 +1017,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
               className="w-full accent-moss-700"
             />
             <div className="flex justify-between text-[8px] font-mono text-ink-700/40">
-              <span>{t('{metros} m (fondo)', { metros: formatearDecimales(rango.min, 0) })}</span><span>{t('{metros} m (borde)', { metros: formatearDecimales(rango.max, 0) })}</span>
+              <span>{t('{metros} m (fondo)', { metros: formatearDecimales(rango.min, 0, locale) })}</span><span>{t('{metros} m (borde)', { metros: formatearDecimales(rango.max, 0, locale) })}</span>
             </div>
           </div>
 
@@ -1039,9 +1040,9 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
           {/* Resultados */}
           <div className="grid grid-cols-2 gap-1.5 text-[10px]">
             <Stat label={t('Volumen agua')} valor={volumen(res.volumen_m3, unidadVol, t)} />
-            <Stat label={t('Área inundada')} valor={`${formatearDecimales(res.area_inundada_m2 / 10000, 2)} ha`} />
-            <Stat label={t('Prof. máxima')} valor={`${formatearNumero(res.prof_max_m)} m`} />
-            <Stat label={t('Prof. media')} valor={`${formatearNumero(res.prof_media_m)} m`} />
+            <Stat label={t('Área inundada')} valor={`${formatearDecimales(res.area_inundada_m2 / 10000, 2, locale)} ha`} />
+            <Stat label={t('Prof. máxima')} valor={`${formatearNumero(res.prof_max_m, locale)} m`} />
+            <Stat label={t('Prof. media')} valor={`${formatearNumero(res.prof_media_m, locale)} m`} />
           </div>
 
           {sobreMuro && (
@@ -1112,16 +1113,16 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                 <text x="60" y="9" textAnchor="middle" fontSize="6" fill="#5D4037">{t('corona {metros} m', { metros: muro.anchoCorona_m })}</text>
                 <text x="60" y="59.5" textAnchor="middle" fontSize="6" fill="#5D4037">{t('base {metros} m (máx.)', { metros: muro.anchoBase_m })}</text>
                 <text x="20" y="36" textAnchor="middle" fontSize="6" fill="#1565C0">{t('agua')}</text>
-                <text x="98" y="36" textAnchor="start" fontSize="6" fill="#5D4037">h {formatearNumero(muro.alto_m)} m</text>
+                <text x="98" y="36" textAnchor="start" fontSize="6" fill="#5D4037">h {formatearNumero(muro.alto_m, locale)} m</text>
               </svg>
 
               <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-                <Stat label={t('Alto máx. / medio')} valor={`${formatearNumero(muro.alto_m)} / ${formatearNumero(muro.altoMedio_m)} m`} />
-                <Stat label={t('Base máx. / media')} valor={`${formatearNumero(muro.anchoBase_m)} / ${formatearNumero(muro.anchoBaseMedio_m)} m`} />
-                <Stat label={t('Áng. interno')} valor={`${formatearNumero(muro.anguloInterno_deg)}°`} />
-                <Stat label={t('Áng. externo')} valor={`${formatearNumero(muro.anguloExterno_deg)}°`} />
-                <Stat label={t('Sección máx. / media')} valor={`${formatearNumero(muro.seccion_m2)} / ${formatearNumero(muro.seccionMedia_m2)} m²`} />
-                <Stat label={t('Vol. terraplén')} valor={`${formatearNumero(muro.volumenTierra_m3)} m³`} />
+                <Stat label={t('Alto máx. / medio')} valor={`${formatearNumero(muro.alto_m, locale)} / ${formatearNumero(muro.altoMedio_m, locale)} m`} />
+                <Stat label={t('Base máx. / media')} valor={`${formatearNumero(muro.anchoBase_m, locale)} / ${formatearNumero(muro.anchoBaseMedio_m, locale)} m`} />
+                <Stat label={t('Áng. interno')} valor={`${formatearNumero(muro.anguloInterno_deg, locale)}°`} />
+                <Stat label={t('Áng. externo')} valor={`${formatearNumero(muro.anguloExterno_deg, locale)}°`} />
+                <Stat label={t('Sección máx. / media')} valor={`${formatearNumero(muro.seccion_m2, locale)} / ${formatearNumero(muro.seccionMedia_m2, locale)} m²`} />
+                <Stat label={t('Vol. terraplén')} valor={`${formatearNumero(muro.volumenTierra_m3, locale)} m³`} />
               </div>
 
               {/* Por qué hay dos números y no uno. El muro es una cuña en planta:
@@ -1169,7 +1170,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                 <div className="bg-bone-50 rounded-lg p-2 space-y-1">
                   <div className="flex items-center justify-between text-[10px]">
                     <span className="text-ink-700/60">{t('Ancho de corona')}</span>
-                    <span className="font-mono font-bold text-ink-900">{formatearNumero(muroP.anchoCorona)} m</span>
+                    <span className="font-mono font-bold text-ink-900">{formatearNumero(muroP.anchoCorona, locale)} m</span>
                   </div>
                   <input
                     type="range"
@@ -1179,11 +1180,11 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                     className="w-full accent-moss-700"
                   />
                   <div className="flex justify-between text-[8px] font-mono text-ink-700/40">
-                    <span>{formatearNumero(recCorona.min)} m</span>
+                    <span>{formatearNumero(recCorona.min, locale)} m</span>
                     <span className={evalCorona.estado === 'recomendado' ? 'text-moss-700 font-bold' : ''}>
                       {evalCorona.estado === 'recomendado' ? t('sugerido') : t('sugerido {metros} m', { metros: recCorona.valor })}
                     </span>
-                    <span>{formatearNumero(recCorona.max)} m</span>
+                    <span>{formatearNumero(recCorona.max, locale)} m</span>
                   </div>
                   {recCorona.criterio.map((parte: Aviso, i: number) => (
                     <p key={i} className="text-[9px] text-ink-700/55 leading-relaxed">
@@ -1275,20 +1276,20 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                 <span className="text-[10px] text-ink-700/70">
                   {t('Eficiencia del sitio (agua ÷ muro)')}
                 </span>
-                <span className="font-mono text-sm font-bold text-moss-700">{formatearDecimales(eficiencia, 1)} : 1</span>
+                <span className="font-mono text-sm font-bold text-moss-700">{formatearDecimales(eficiencia, 1, locale)} : 1</span>
               </div>
               {eficiencia > 0 && eficiencia <= RELACION_LADERA && (
                 <p className="text-[9px] text-clay-700/90 leading-relaxed">
                   {t('{relacion} m³ de agua por m³ de tierra movida es la eficiencia de una presa de ladera, que es la posición menos eficiente del paisaje. Vale la pena probar otro emplazamiento antes que afinar este muro.', {
-                    relacion: formatearDecimales(eficiencia, 1),
+                    relacion: formatearDecimales(eficiencia, 1, locale),
                   })}
                 </p>
               )}
               {balance && (
                 <p className="text-[9px] text-ink-700/50 leading-relaxed">
                   {t('{agua} m³ de agua ÷ {tierra} m³ de tierra movida (en banco, con factor de contracción {factor}).', {
-                    agua:   formatearNumero(balance.volumenAgua_m3),
-                    tierra: formatearNumero(balance.banco_m3),
+                    agua:   formatearNumero(balance.volumenAgua_m3, locale),
+                    tierra: formatearNumero(balance.banco_m3, locale),
                     factor: muro.factorContraccion,
                   })}
                 </p>
@@ -1299,19 +1300,19 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                 <div className="rounded-lg border border-water-200 bg-water-50/60 p-2 space-y-1">
                   <p className="text-[10px] font-semibold text-ink-700">{t('Balance de tierra')}</p>
                   <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-                    <Stat label={t('Compactado en obra')} valor={`${formatearNumero(balance.compactado_m3)} m³`} />
-                    <Stat label={t('A excavar (banco)')} valor={`${formatearNumero(balance.banco_m3)} m³`} />
-                    <Stat label={t('Agua que gana el vaso')} valor={`+${formatearNumero(balance.capacidadExtra_m3)} m³`} />
-                    <Stat label={t('Baja el fondo')} valor={`${formatearDecimales(balance.profundizacionMedia_m * 100, 0)} cm`} />
+                    <Stat label={t('Compactado en obra')} valor={`${formatearNumero(balance.compactado_m3, locale)} m³`} />
+                    <Stat label={t('A excavar (banco)')} valor={`${formatearNumero(balance.banco_m3, locale)} m³`} />
+                    <Stat label={t('Agua que gana el vaso')} valor={`+${formatearNumero(balance.capacidadExtra_m3, locale)} m³`} />
+                    <Stat label={t('Baja el fondo')} valor={`${formatearDecimales(balance.profundizacionMedia_m * 100, 0, locale)} cm`} />
                   </div>
                   <p className={`text-[9px] leading-relaxed ${balance.viable ? 'text-ink-700/55' : 'text-clay-700 font-medium'}`}>
                     {oracion(balance.nota)}
                   </p>
                   <p className="text-[9px] text-ink-700/45 leading-relaxed">
                     {tr('Agua sobre el terreno natural {natural} m³ + {extra} m³ que gana la excavación del préstamo = *{total} m³*.', {
-                      natural: formatearNumero(res.volumen_m3),
-                      extra: formatearNumero(balance.capacidadExtra_m3),
-                      total: formatearNumero(balance.volumenAgua_m3),
+                      natural: formatearNumero(res.volumen_m3, locale),
+                      extra: formatearNumero(balance.capacidadExtra_m3, locale),
+                      total: formatearNumero(balance.volumenAgua_m3, locale),
                     })}
                   </p>
                 </div>
@@ -1377,8 +1378,8 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                 </button>
                 {cuencaMuro && (
                   <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-                    <Stat label={t('Área de cuenca')} valor={`${formatearNumero(cuencaMuro.area_ha)} ha`} />
-                    <Stat label={t('Recorrido flujo')} valor={`${formatearNumero(cuencaMuro.long_flujo_m)} m`} />
+                    <Stat label={t('Área de cuenca')} valor={`${formatearNumero(cuencaMuro.area_ha, locale)} ha`} />
+                    <Stat label={t('Recorrido flujo')} valor={`${formatearNumero(cuencaMuro.long_flujo_m, locale)} m`} />
                   </div>
                 )}
                 {cuencaMuroAviso && <p className="text-[10px] text-clay-700 leading-relaxed">{cuencaMuroAviso}</p>}
@@ -1480,6 +1481,7 @@ function RepresaSimSection({
   composicionPredio: Array<{ nombre: string; pct: number }>;
   coefGuardado: string | null;
 }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -1629,7 +1631,7 @@ function RepresaSimSection({
           {cobertura === COBERTURA_PREDIO && composicionPredio.length > 0 && (
             <p className="text-[9px] text-ink-700/55 leading-tight px-2 -mt-1">
               {t('Ponderado por lo que ve el satélite: {clases}{mas}. Es el mismo criterio con el que se dimensionan swales y cuenca.', {
-                clases: composicionPredio.slice(0, 3).map(c => `${t(c.nombre)} ${formatearNumero(c.pct)}%`).join(' · '),
+                clases: composicionPredio.slice(0, 3).map(c => `${t(c.nombre)} ${formatearNumero(c.pct, locale)}%`).join(' · '),
                 mas:    composicionPredio.length > 3 ? ' …' : '',
               })}
             </p>
@@ -1663,12 +1665,12 @@ function RepresaSimSection({
                     <Droplets className="w-3 h-3" /> {sim.aguanta ? t('Aguanta todo el año') : t('No cubre la demanda')}
                   </span>
                   <span className={`font-mono text-base font-bold ${sim.aguanta ? 'text-moss-700' : 'text-clay-700'}`}>
-                    {formatearNumero(sim.confiabilidad_pct)}%
+                    {formatearNumero(sim.confiabilidad_pct, locale)}%
                   </span>
                 </div>
                 <p className="text-[9px] text-ink-700/55 mt-0.5">
                   {t('confiabilidad · mín {volumen} m³ ({mes})', {
-                    volumen: formatearNumero(sim.volumen_min_m3), mes: t(MESES_NOMBRE[sim.mes_critico]!),
+                    volumen: formatearNumero(sim.volumen_min_m3, locale), mes: t(MESES_NOMBRE[sim.mes_critico]!),
                   })}
                   {sim.meses_deficit > 0 && <> · {t('{meses} mes(es) con déficit', { meses: sim.meses_deficit })}</>}
                 </p>
@@ -1702,12 +1704,12 @@ function RepresaSimSection({
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-                <Stat label={t('Aporte anual')} valor={`${formatearNumero(sim.aporte_anual_m3)} m³`} />
-                <Stat label={t('Demanda anual')} valor={`${formatearNumero(sim.demanda_anual_m3)} m³`} />
-                <Stat label={t('Evaporación anual')} valor={`${formatearNumero(sim.meses.reduce((s, m) => s + m.evap_m3, 0))} m³`} />
-                <Stat label={t('Infiltración anual')} valor={`${formatearNumero(sim.meses.reduce((s, m) => s + m.infiltr_m3, 0))} m³`} />
-                <Stat label={t('Derrame anual')} valor={`${formatearNumero(sim.derrame_anual_m3)} m³`} />
-                <Stat label={t('Demanda mensual')} valor={`${formatearNumero(demanda)} m³`} />
+                <Stat label={t('Aporte anual')} valor={`${formatearNumero(sim.aporte_anual_m3, locale)} m³`} />
+                <Stat label={t('Demanda anual')} valor={`${formatearNumero(sim.demanda_anual_m3, locale)} m³`} />
+                <Stat label={t('Evaporación anual')} valor={`${formatearNumero(sim.meses.reduce((s, m) => s + m.evap_m3, 0), locale)} m³`} />
+                <Stat label={t('Infiltración anual')} valor={`${formatearNumero(sim.meses.reduce((s, m) => s + m.infiltr_m3, 0), locale)} m³`} />
+                <Stat label={t('Derrame anual')} valor={`${formatearNumero(sim.derrame_anual_m3, locale)} m³`} />
+                <Stat label={t('Demanda mensual')} valor={`${formatearNumero(demanda, locale)} m³`} />
               </div>
             </>
           )}
@@ -1738,7 +1740,7 @@ function RepresaSimSection({
                   ? tr('varía entre *0,65* mientras el agua se calienta y *1,25* cuando devuelve el calor, porque un embalse hondo en clima templado guarda la radiación de una estación para la otra.',
                     undefined, texto => <b>{texto}</b>)
                   : tr('acá es *{factor}* todo el año.', {
-                    factor: formatearNumero(factorEspejo.factor_mensual[0]!, undefined, { decimalesMin: 2 }),
+                    factor: formatearNumero(factorEspejo.factor_mensual[0]!, locale, { decimalesMin: 2 }),
                   }, texto => <b>{texto}</b>)}
               </p>
             </>
@@ -1803,6 +1805,7 @@ function Stat({ label, valor }: { label: string; valor: string }) {
  * arma con la tierra de arriba en vez de la profunda, filtra.
  */
 function Partida({ n, label, valor, nota }: { n: number; label: string; valor: number; nota: string }) {
+  const locale = useLocale();
   return (
     <div className="flex gap-1.5 items-baseline">
       <span className="font-mono text-[9px] text-ink-700/40 shrink-0 w-3">{n}.</span>
@@ -1810,7 +1813,7 @@ function Partida({ n, label, valor, nota }: { n: number; label: string; valor: n
         <div className="flex justify-between gap-2">
           <span className="text-[10px] text-ink-700/70">{label}</span>
           <span className="font-mono text-[10px] font-bold text-ink-900 shrink-0">
-            {formatearNumero(valor)} m³
+            {formatearNumero(valor, locale)} m³
           </span>
         </div>
         <p className="text-[9px] text-ink-700/45 leading-relaxed">{nota}</p>
@@ -1838,10 +1841,11 @@ function Partida({ n, label, valor, nota }: { n: number; label: string; valor: n
  * afuera sin el agua del vaso que la contenía—. Ese es el lado que desliza.
  */
 function TaludExplicado({ interno, externo, alto }: { interno: number; externo: number; alto: number }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const pct = (h: number) => (h > 0 ? Math.round(100 / h) : 0);
-  const grados = (h: number) => (h > 0 ? formatearDecimales(Math.atan(1 / h) * 180 / Math.PI, 0) : '0');
+  const grados = (h: number) => (h > 0 ? formatearDecimales(Math.atan(1 / h) * 180 / Math.PI, 0, locale) : '0');
   const corrida = (h: number) => Math.round(h * alto * 10) / 10;
 
   return (
@@ -1857,7 +1861,7 @@ function TaludExplicado({ interno, externo, alto }: { interno: number; externo: 
           <div className="bg-water-50/70 border border-water-200 rounded px-2 py-1.5">
             <p className="text-[9px] font-semibold text-ink-700">{t('Interno · {talud}:1', { talud: interno })}</p>
             <p className="text-ink-700/60">{t('lado del agua')}</p>
-            <p className="font-mono text-ink-900">{formatearNumero(pct(interno))} % · {grados(interno)}°</p>
+            <p className="font-mono text-ink-900">{formatearNumero(pct(interno), locale)} % · {grados(interno)}°</p>
             <p className="text-ink-700/55">{t('ocupa {ancho} m de ancho con {alto} m de alto', {
               ancho: corrida(interno), alto,
             })}</p>
@@ -1865,7 +1869,7 @@ function TaludExplicado({ interno, externo, alto }: { interno: number; externo: 
           <div className="bg-bone-50 border border-bone-200 rounded px-2 py-1.5">
             <p className="text-[9px] font-semibold text-ink-700">{t('Externo · {talud}:1', { talud: externo })}</p>
             <p className="text-ink-700/60">{t('lado seco')}</p>
-            <p className="font-mono text-ink-900">{formatearNumero(pct(externo))} % · {grados(externo)}°</p>
+            <p className="font-mono text-ink-900">{formatearNumero(pct(externo), locale)} % · {grados(externo)}°</p>
             <p className="text-ink-700/55">{t('ocupa {ancho} m de ancho con {alto} m de alto', {
               ancho: corrida(externo), alto,
             })}</p>
@@ -1903,6 +1907,7 @@ function AguaDelRodeo({
   llegada: LlegadaAlAgua;
   onLlegada: (l: LlegadaAlAgua) => void;
 }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const cabezas = cabezasTotal(rodeo);
@@ -1934,14 +1939,14 @@ function AguaDelRodeo({
       {demandaMeses && mesPico && minMes !== null && tPico ? (
         <>
           <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-            <Stat label={t('Mes de más calor ({mes})', { mes: t(MESES_NOMBRE[tPico.mes]!) })} valor={`${formatearNumero(mesPico.m3)} m³`} />
-            <Stat label={t('Mes de menos')} valor={`${formatearNumero(minMes)} m³`} />
+            <Stat label={t('Mes de más calor ({mes})', { mes: t(MESES_NOMBRE[tPico.mes]!) })} valor={`${formatearNumero(mesPico.m3, locale)} m³`} />
+            <Stat label={t('Mes de menos')} valor={`${formatearNumero(minMes, locale)} m³`} />
           </div>
           <p className="text-[9px] text-ink-700/55 leading-relaxed">
             {tr('El consumo sale de la *temperatura media de cada mes* y no de un litraje fijo por cabeza: entre el mes más fresco y el más caluroso hay *{diferencia}* de diferencia. A {grados} °C este rodeo toma {litros} L por día.', {
               diferencia: minMes > 0 ? `${Math.round((mesPico.m3 / minMes - 1) * 100)} %` : '—',
-              grados:     formatearHasta(tPico.t, 1),
-              litros:     detalle ? formatearNumero(detalle.l_dia) : '—',
+              grados:     formatearHasta(tPico.t, 1, locale),
+              litros:     detalle ? formatearNumero(detalle.l_dia, locale) : '—',
             }, texto => <b>{texto}</b>)}
           </p>
         </>
@@ -1971,12 +1976,12 @@ function AguaDelRodeo({
         </div>
         <div className="grid grid-cols-2 gap-1.5 text-[10px]">
           <Stat label={t('Beben a la vez')} valor={t('{beben} de {cabezas}', { beben: espaciosBebida(cabezas, llegada), cabezas })} />
-          <Stat label={t('Caudal de pico')} valor={`${formatearNumero(caudal)} L/h`} />
+          <Stat label={t('Caudal de pico')} valor={`${formatearNumero(caudal, locale)} L/h`} />
         </div>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
           {tr('Es el caudal que elige el diámetro del caño y el tamaño del bebedero, y *no es el consumo diario dividido 24*: así daría {cuanto}. «De a poco» vale cuando hay agua en cada potrero y ningún animal camina más de {umbral} m hasta ella; si el bebedero es uno solo y lejos, llegan juntos y se pelean el acceso.', {
             cuanto: factor
-              ? t('{veces} veces menos', { veces: formatearHasta(factor, 0) })
+              ? t('{veces} veces menos', { veces: formatearHasta(factor, 0, locale) })
               : t('mucho menos'),
             umbral: UMBRAL_DISTANCIA_M,
           }, texto => <b>{texto}</b>)}

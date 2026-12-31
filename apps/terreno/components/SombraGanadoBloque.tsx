@@ -28,7 +28,7 @@
 import { formatearHasta } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Sun, TriangleAlert, Trees, MapPin } from 'lucide-react';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 import type { Aviso } from '@/lib/aviso';
@@ -40,9 +40,10 @@ import {
 } from '@/lib/sombraGanado';
 import type { Rodeo } from '@/lib/rodeo';
 import type { MesDato } from '@/lib/clima';
+import type { Locale } from '@arteytierra/i18n/config';
 
-const n0 = (v: number) => formatearHasta(v, 0);
-const n1 = (v: number) => formatearHasta(v, 1);
+const n0 = (v: number, locale: Locale) => formatearHasta(v, 0, locale);
+const n1 = (v: number, locale: Locale) => formatearHasta(v, 1, locale);
 
 export interface Props {
   rodeo: Rodeo;
@@ -51,6 +52,7 @@ export interface Props {
 }
 
 export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   /** Los avisos del motor vienen como plantilla más valores; acá se cierran. */
@@ -102,13 +104,13 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 </span>
               </span>
               <span className="font-mono text-sm font-bold text-ink-900">
-                {n1(sombra.aen99_m2[0])}–{n1(sombra.aen99_m2[1])} m²
+                {n1(sombra.aen99_m2[0], locale)}–{n1(sombra.aen99_m2[1], locale)} m²
               </span>
             </div>
             <p className="text-[9px] text-ink-700/55 leading-relaxed">
               {tr('La banda es de la fuente que las otras dos citan y la única que explica de dónde sale su tabla. Las otras dos publican *{arizona} m²* y *{nrcs} m²* para el mismo rodeo, y las dos se presentan como mínimo.', {
-                arizona: n1(sombra.arizona_m2),
-                nrcs:    n1(sombra.nrcs_m2),
+                arizona: n1(sombra.arizona_m2, locale),
+                nrcs:    n1(sombra.nrcs_m2, locale),
               })}
             </p>
             {sombra.optimo_m2 && (
@@ -116,8 +118,8 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 {tr('Y lo que la misma publicación llama *óptimo* —{min}–{max} pies² por cabeza para vaca adulta a campo— son *{m2Min}–{m2Max} m²* para las {cabezas} adultas. El número más alto de la banda de arriba es el más bajo de este óptimo: no es un techo, es donde el óptimo empieza.', {
                   min:     OPTIMO_VACA_FT2[0],
                   max:     OPTIMO_VACA_FT2[1],
-                  m2Min:   n1(sombra.optimo_m2[0]),
-                  m2Max:   n1(sombra.optimo_m2[1]),
+                  m2Min:   n1(sombra.optimo_m2[0], locale),
+                  m2Max:   n1(sombra.optimo_m2[1], locale),
                   cabezas: sombra.cabezasConOptimo,
                 })}
               </p>
@@ -125,8 +127,8 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
             <p className="text-[9px] text-ink-700/45 leading-relaxed">
               {t('Si se le da sombra al {pct} % del rodeo y no a todo —que es lo que la fuente pide como mínimo para animales de alta producción— son {min}–{max} m².', {
                 pct: Math.round(FRAC_RODEO * 100),
-                min: n1(sombra.parcial_m2[0]),
-                max: n1(sombra.parcial_m2[1]),
+                min: n1(sombra.parcial_m2[0], locale),
+                max: n1(sombra.parcial_m2[1], locale),
               })}
             </p>
           </div>
@@ -155,8 +157,8 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                     <div key={m.mesIndex}
                       title={t('{mes}: índice {thi} · máxima {tmax} °C · humedad a esa hora {rh} %', {
                         mes:  t(m.mes),
-                        thi:  n1(m.thi),
-                        tmax: n1(m.tmax_c),
+                        thi:  n1(m.thi, locale),
+                        tmax: n1(m.tmax_c, locale),
                         rh:   m.rh_pico_pct,
                       })}
                       className={`text-center py-0.5 rounded-sm ${pide ? 'bg-clay-200' : 'bg-bone-100'}`}>
@@ -172,15 +174,15 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 <p className="text-[9px] text-ink-700/55 leading-relaxed">
                   {tr('El peor es {mes}, con índice {thi} —{margen} puntos arriba del umbral— con {tmax} °C de máxima media y {rh} % de humedad *a esa hora*.', {
                     mes:    t(clima.pico.mes),
-                    thi:    n1(clima.pico.thi),
-                    margen: n1(clima.margen_pico ?? 0),
-                    tmax:   n1(clima.pico.tmax_c),
+                    thi:    n1(clima.pico.thi, locale),
+                    margen: n1(clima.margen_pico ?? 0, locale),
+                    tmax:   n1(clima.pico.tmax_c, locale),
                     rh:     clima.pico.rh_pico_pct,
                   })}
                   {clima.pico.thi_humedad_media !== null && (
                     <> {t('Con la humedad media del día ({rhMedia} %) el índice daría {thi}: ésa es la cuenta que sobreestima, porque la humedad baja justo cuando sube la temperatura.', {
                       rhMedia: clima.pico.rh_media_pct ?? 0,
-                      thi:     n1(clima.pico.thi_humedad_media),
+                      thi:     n1(clima.pico.thi_humedad_media, locale),
                     })}</>
                   )}
                 </p>
@@ -206,7 +208,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 <p className="font-mono text-[11px] font-bold text-ink-900">
                   {estruct.n_aen99[0]}–{estruct.n_aen99[1]}
                   <span className="ml-1 font-normal text-ink-700/45">
-                    {t('de {m2} m²', { m2: n1(estruct.unidad_aen99_m2) })}
+                    {t('de {m2} m²', { m2: n1(estruct.unidad_aen99_m2, locale) })}
                   </span>
                 </p>
               </div>
@@ -219,7 +221,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 <p className="font-mono text-[11px] font-bold text-ink-900">
                   {estruct.n_nrcs[0]}–{estruct.n_nrcs[1]}
                   <span className="ml-1 font-normal text-ink-700/45">
-                    {t('de {m2} m²', { m2: n1(estruct.unidad_nrcs_m2) })}
+                    {t('de {m2} m²', { m2: n1(estruct.unidad_nrcs_m2, locale) })}
                   </span>
                 </p>
               </div>
@@ -240,8 +242,8 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                   {tr('O *{min}–{max} árboles* de copa madura de {copa} m ({area} m² cada uno)', {
                     min:  arboles.n[0],
                     max:  arboles.n[1],
-                    copa: n0(arboles.copa_m),
-                    area: n1(arboles.area_copa_m2),
+                    copa: n0(arboles.copa_m, locale),
+                    area: n1(arboles.area_copa_m2, locale),
                   })}
                 </span>
                 <EntradaNumero valor={copa} min={1} max={40}
@@ -269,19 +271,19 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
               </div>
               <p className="text-[9px] text-ink-700/70 leading-relaxed">
                 {tr('Al mediodía solar el sol está a {elevacion}° y la sombra queda *{corrimiento}* corrida.', {
-                  elevacion:   n0(piso.elevacion_mediodia),
-                  corrimiento: piso.corrimiento_mediodia_m === null ? '—' : `${n1(piso.corrimiento_mediodia_m)} m`,
+                  elevacion:   n0(piso.elevacion_mediodia, locale),
+                  corrimiento: piso.corrimiento_mediodia_m === null ? '—' : `${n1(piso.corrimiento_mediodia_m, locale)} m`,
                 })}{' '}
                 {tr('Tres horas después el sol está a {elevacion}° y la sombra está a *{corrimiento}*, hacia el este.', {
-                  elevacion:   n0(piso.elevacion_tarde),
-                  corrimiento: piso.corrimiento_tarde_m === null ? '—' : `${n1(piso.corrimiento_tarde_m)} m`,
+                  elevacion:   n0(piso.elevacion_tarde, locale),
+                  corrimiento: piso.corrimiento_tarde_m === null ? '—' : `${n1(piso.corrimiento_tarde_m, locale)} m`,
                 })}{' '}
                 {t('La máxima de temperatura del aire llega después del mediodía, así que la sombra que el animal usa es la segunda: si el techo es angosto, a esa hora no está debajo de la estructura.')}
               </p>
               {sombra.alturaMin_m !== null && (
                 <p className="text-[9px] text-ink-700/45 leading-relaxed">
                   {t('La altura mínima libre que publica la fuente para esta hacienda es {m} m, y no es por la cabeza del animal: es para que el aire corra.', {
-                    m: n1(sombra.alturaMin_m),
+                    m: n1(sombra.alturaMin_m, locale),
                   })}
                 </p>
               )}

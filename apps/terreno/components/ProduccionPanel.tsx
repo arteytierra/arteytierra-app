@@ -27,7 +27,7 @@ import type { GrillaElevacion } from '@/lib/grillaElevacion';
 import { RodeoEditor } from './mapa/RodeoEditor';
 import { SombraGanadoBloque } from './SombraGanadoBloque';
 import { EntradaNumero } from './EntradaNumero';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   datosClima:  DatosClima | null;
@@ -46,6 +46,7 @@ interface Props {
 }
 
 export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo, onRodeo, grilla, cobertura, onIrABalance }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -183,7 +184,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               onChange={e => setCultivoId(e.target.value)}
               className="flex-1 min-w-0 text-[10px] border border-bone-200 rounded px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-moss-500"
             >
-              {CULTIVOS_KC.map(c => <option key={c.id} value={c.id}>{t(c.nombre)} (Kc {formatearNumero(c.kc)})</option>)}
+              {CULTIVOS_KC.map(c => <option key={c.id} value={c.id}>{t(c.nombre)} (Kc {formatearNumero(c.kc, locale)})</option>)}
             </select>
             <div className="flex items-center gap-1 border border-bone-200 rounded px-2 py-1">
               <span className="text-[9px] text-ink-700/60">{t('Área:')}</span>
@@ -198,8 +199,8 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
 
           {/* Resumen */}
           <div className="grid grid-cols-2 gap-2">
-            <Chip label={t('Déficit anual')} value={`${formatearNumero(balance.deficit_anual_mm)} mm`} sub={t('{meses} meses con déficit', { meses: balance.meses_deficit })} color={balance.meses_deficit <= 3 ? 'verde' : balance.meses_deficit <= 6 ? 'amarillo' : 'rojo'} />
-            <Chip label={t('Reservorio necesario')} value={`${formatearNumero(balance.reservorio_m3)} m³`} sub={t('para {ha} ha de {cultivo}', { ha: areaCult, cultivo: t(cultivo.nombre) })} color={balance.reservorio_m3 > 0 ? 'amarillo' : 'verde'} />
+            <Chip label={t('Déficit anual')} value={`${formatearNumero(balance.deficit_anual_mm, locale)} mm`} sub={t('{meses} meses con déficit', { meses: balance.meses_deficit })} color={balance.meses_deficit <= 3 ? 'verde' : balance.meses_deficit <= 6 ? 'amarillo' : 'rojo'} />
+            <Chip label={t('Reservorio necesario')} value={`${formatearNumero(balance.reservorio_m3, locale)} m³`} sub={t('para {ha} ha de {cultivo}', { ha: areaCult, cultivo: t(cultivo.nombre) })} color={balance.reservorio_m3 > 0 ? 'amarillo' : 'verde'} />
           </div>
 
           {/* Gráfico de barras mensual */}
@@ -245,10 +246,10 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
                   {balance.meses.map((m, i) => (
                     <tr key={i} className={`border-t border-bone-200/50 ${i % 2 === 0 ? '' : 'bg-bone-50/40'}`}>
                       <td className="px-2 py-1 font-medium text-ink-700">{t(m.mes)}</td>
-                      <td className="px-2 py-1 text-right font-mono text-water-500">{formatearNumero(m.precip_mm)}</td>
-                      <td className="px-2 py-1 text-right font-mono text-moss-600">{formatearNumero(m.etc_mm)}</td>
-                      <td className={`px-2 py-1 text-right font-mono font-semibold ${m.deficit_mm > 0 ? 'text-clay-600' : 'text-ink-700/30'}`}>{m.deficit_mm > 0 ? formatearNumero(m.deficit_mm) : '—'}</td>
-                      <td className={`px-2 py-1 text-right font-mono ${m.volumen_deficit_m3 > 0 ? 'text-clay-600' : 'text-ink-700/30'}`}>{m.volumen_deficit_m3 > 0 ? formatearNumero(m.volumen_deficit_m3) : '—'}</td>
+                      <td className="px-2 py-1 text-right font-mono text-water-500">{formatearNumero(m.precip_mm, locale)}</td>
+                      <td className="px-2 py-1 text-right font-mono text-moss-600">{formatearNumero(m.etc_mm, locale)}</td>
+                      <td className={`px-2 py-1 text-right font-mono font-semibold ${m.deficit_mm > 0 ? 'text-clay-600' : 'text-ink-700/30'}`}>{m.deficit_mm > 0 ? formatearNumero(m.deficit_mm, locale) : '—'}</td>
+                      <td className={`px-2 py-1 text-right font-mono ${m.volumen_deficit_m3 > 0 ? 'text-clay-600' : 'text-ink-700/30'}`}>{m.volumen_deficit_m3 > 0 ? formatearNumero(m.volumen_deficit_m3, locale) : '—'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -265,28 +266,28 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
           <div className="grid grid-cols-2 gap-2">
             <Chip
               label={t('Prod. forrajera')}
-              value={`${formatearNumero(ganaderia.ef_kg_ha)} kg/ha`}
+              value={`${formatearNumero(ganaderia.ef_kg_ha, locale)} kg/ha`}
               sub={ganaderia.forraje.origen === 'cobertura_medida'
                 ? t('kg MS/ha·año — piso de la banda medida, techo {techo}', {
-                  techo: formatearNumero(ganaderia.forraje.max_kg_ha!),
+                  techo: formatearNumero(ganaderia.forraje.max_kg_ha!, locale),
                 })
                 : t('kg MS/ha·año — escalera por lluvia, sin fuente')}
               color={ganaderia.forraje.origen === 'cobertura_medida' ? 'neutro' : 'amarillo'}
             />
-            <Chip label={t('Aguanta el pasto')} value={`${formatearNumero(ganaderia.carga_ev)} EV`} sub={t('{min}–{max} según la calidad del forraje', {
+            <Chip label={t('Aguanta el pasto')} value={`${formatearNumero(ganaderia.carga_ev, locale)} EV`} sub={t('{min}–{max} según la calidad del forraje', {
               min: ganaderia.carga_ev_min, max: ganaderia.carga_ev_max,
             })} color={ganaderia.carga_ev > 0 ? 'verde' : 'rojo'} />
-            <Chip label={t('Rodeo del predio')} value={`${formatearNumero(evTotal(rodeo))} EV`} sub={rodeo.origen === 'receptividad'
+            <Chip label={t('Rodeo del predio')} value={`${formatearNumero(evTotal(rodeo), locale)} EV`} sub={rodeo.origen === 'receptividad'
               ? t('{cabezas} cabezas · de la receptividad', { cabezas: cabezasTotal(rodeo) })
               : t('{cabezas} cabezas · cargado a mano', { cabezas: cabezasTotal(rodeo) })} color="neutro" />
-            <Chip label={t('Agua necesaria')} value={t('{agua} L/día', { agua: formatearNumero(aguaHacienda_l_dia(rodeo, mesCaluroso?.t)) })}
+            <Chip label={t('Agua necesaria')} value={t('{agua} L/día', { agua: formatearNumero(aguaHacienda_l_dia(rodeo, mesCaluroso?.t), locale) })}
               sub={mesCaluroso
                 ? t('en {mes}, el mes de más calor · {litros} L por cabeza', {
                   mes: t(MESES[mesCaluroso.mes] ?? ''),
-                  litros: formatearHasta(perfil.agua_l_dia, 0),
+                  litros: formatearHasta(perfil.agua_l_dia, 0, locale),
                 })
                 : t('{litros} L por cabeza en promedio', {
-                  litros: formatearHasta(perfil.agua_l_dia, 0),
+                  litros: formatearHasta(perfil.agua_l_dia, 0, locale),
                 })}
               color="neutro" />
           </div>
@@ -347,7 +348,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               <span className="opacity-70">
                 {t('Miami Model (Lieth, 1975) sobre {lluvia} mm y {temp} °C de medias anuales. Es NPP total del ecosistema, no forraje: en un bosque la capa herbácea medida es del 0,4 % al 10 % de ese número.', {
                   lluvia: datosClima.precip_anual_mm,
-                  temp: formatearHasta(datosClima.tmean_anual_c, 1),
+                  temp: formatearHasta(datosClima.tmean_anual_c, 1, locale),
                 })}
               </span>
             </div>
@@ -383,14 +384,14 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
             {evTotal(rodeo) > ganaderia.carga_ev && ganaderia.carga_ev > 0 && (
               <p className="text-[9px] text-clay-700 leading-relaxed">
                 {t('El rodeo declarado pide {ev} EV más que la receptividad estimada. O el campo produce más forraje del que estima el modelo, o hace falta suplementar.', {
-                  ev: formatearHasta(evTotal(rodeo) - ganaderia.carga_ev, 1),
+                  ev: formatearHasta(evTotal(rodeo) - ganaderia.carga_ev, 1, locale),
                 })}
               </p>
             )}
             <p className="text-[9px] text-ink-700/50 leading-relaxed">
               {t('Este rodeo también dimensiona el agua de la represa: {m3} m³ en el mes de más calor entre bebida y riego. Una cabeza promedio de este rodeo pesa {ev} EV.', {
-                m3: formatearNumero(demandaMensual_m3(rodeo, mesCaluroso?.t)),
-                ev: formatearHasta(evPorCabeza(rodeo), 2),
+                m3: formatearNumero(demandaMensual_m3(rodeo, mesCaluroso?.t), locale),
+                ev: formatearHasta(evPorCabeza(rodeo), 2, locale),
               })}
             </p>
           </div>
@@ -517,6 +518,7 @@ function SuperficieYModulos({
   usoPct:       number;
   bandaUso:     string;
 }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -538,9 +540,9 @@ function SuperficieYModulos({
       <p className="text-[10px] font-semibold text-ink-700">{t('La superficie que el ganado usa')}</p>
 
       <div className="grid grid-cols-3 gap-1.5 text-[10px]">
-        <Mini label={t('Del plano')} valor={`${formatearNumero(superficie.ha_brutas)} ha`} />
-        <Mini label={t('De pastoreo')} valor={`${formatearNumero(superficie.ha_pastoreables)} ha`} />
-        <Mini label={t('Equivalente')} valor={`${formatearNumero(superficie.ha_equivalentes)} ha`} />
+        <Mini label={t('Del plano')} valor={`${formatearNumero(superficie.ha_brutas, locale)} ha`} />
+        <Mini label={t('De pastoreo')} valor={`${formatearNumero(superficie.ha_pastoreables, locale)} ha`} />
+        <Mini label={t('Equivalente')} valor={`${formatearNumero(superficie.ha_equivalentes, locale)} ha`} />
       </div>
 
       {superficie.exclusiones.length > 0 && (
@@ -606,8 +608,8 @@ function SuperficieYModulos({
       <div className="border-t border-bone-100 pt-1.5 space-y-1">
         <div className="grid grid-cols-3 gap-1.5 text-[10px]">
           <Mini label={t('Módulos')} valor={`${modul.modulos}`} />
-          <Mini label={t('Cada uno')} valor={`${formatearNumero(modul.ha_modulo)} ha`} />
-          <Mini label={t('Camina hasta')} valor={`${formatearNumero(modul.distancia_maxima_m)} m`} />
+          <Mini label={t('Cada uno')} valor={`${formatearNumero(modul.ha_modulo, locale)} ha`} />
+          <Mini label={t('Camina hasta')} valor={`${formatearNumero(modul.distancia_maxima_m, locale)} m`} />
         </div>
         <p className="text-[9px] text-ink-700/55 leading-relaxed">
           {tr('Es *el número más chico que cumple*, no el que queda lindo: cada subdivisión es alambre, portón y recorrido. Lo que obliga a ese número es *{traba}*.', {
@@ -637,11 +639,11 @@ function SuperficieYModulos({
         <p className="text-[9px] text-ink-700/50 leading-relaxed">
           {tr('Con el agua {donde} del potrero, un módulo de hasta *{ha} ha* no obliga a nadie a caminar más de 1,6 km, que es donde la tabla empieza a descontar.', {
             donde: aguaEn === 'centro' ? t('al medio') : aguaEn === 'borde' ? t('en un lado') : t('en una punta'),
-            ha: formatearNumero(topeHa),
+            ha: formatearNumero(topeHa, locale),
           }, texto => <b>{texto}</b>)}
           {aguaEn !== 'centro' && (
             <> {t('Al medio serían {ha} ha: mover el bebedero es más barato que un alambrado.', {
-              ha: formatearNumero(areaMaxima_ha(MILLA_M, 'centro')),
+              ha: formatearNumero(areaMaxima_ha(MILLA_M, 'centro'), locale),
             })}</>
           )}
         </p>

@@ -26,7 +26,7 @@ import { Isotipo } from '../Isotipo';
 import { can, type Plan } from '@/lib/entitlements';
 import { ETIQUETA_RELIEVE, type FuenteRelieve } from '@/lib/grillaElevacion';
 import type { ModalState } from '../Modal';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 /** El cajetín del plano. `marca` y `logo` son el white-label del plan Estudio. */
 export interface Rotulo {
@@ -99,6 +99,7 @@ export function OverlaysCaptura({
   leyenda, onLeyenda, rotulo, onRotulo, rotuloVisible, onRotuloVisible,
   areaHa, plan, guardandoPng, onGuardarPng, onCerrar, onModal,
 }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   return (
     <>
@@ -242,7 +243,7 @@ export function OverlaysCaptura({
               {([
                 [t('Propietario'),  rotulo.propietario],
                 [t('Ubicación'),    rotulo.ubicacion],
-                [t('Superficie'),   areaHa != null ? `${formatearDecimales(areaHa, 2)} ha` : ''],
+                [t('Superficie'),   areaHa != null ? `${formatearDecimales(areaHa, 2, locale)} ha` : ''],
                 [t('Fecha'),        rotulo.fecha],
                 [t('Escala'),       rotulo.escala || t('barra {escala}', { escala: escala.label })],
                 [t('Autor'),        rotulo.autor],

@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { Fence, MapPin, Sparkles, Pencil, X, AlertTriangle } from 'lucide-react';
 import type { CortinaResultado } from '@/lib/cortinas';
 import { FACTOR_PROTECCION, LARGO_MINIMO_H } from '@/lib/cortinas';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { RUMBOS, type RosaFria } from '@/lib/viento';
 
 /** Lo que el usuario ajusta acá; se guarda para no perderlo al cambiar de pestaña. */
@@ -274,11 +274,12 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
   label: string; sufijo: string; value: number; min: number; max: number; step: number;
   onChange: (v: number) => void; ayuda: string;
 }) {
+  const locale = useLocale();
   return (
     <label className="block">
       <span className="flex items-center justify-between text-[11px] text-ink-700/80">
         <span>{label}</span>
-        <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(value)}{sufijo && ` ${sufijo}`}</span>
+        <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(value, locale)}{sufijo && ` ${sufijo}`}</span>
       </span>
       <input type="range" min={min} max={max} step={step} value={value}
         onChange={e => onChange(+e.target.value)} className="w-full accent-green-800 mt-1" />
@@ -288,9 +289,10 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
 }
 
 function Stat({ n, u }: { n: number; u: string }) {
+  const locale = useLocale();
   return (
     <div className="rounded-md bg-white/70 py-1.5">
-      <div className="text-[15px] font-bold text-green-900 tabular-nums leading-none">{formatearNumero(n)}</div>
+      <div className="text-[15px] font-bold text-green-900 tabular-nums leading-none">{formatearNumero(n, locale)}</div>
       <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
     </div>
   );

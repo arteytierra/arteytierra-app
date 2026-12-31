@@ -18,7 +18,7 @@ import type { FuenteRelieve } from '@/lib/grillaElevacion';
 import { SaludCalculo } from './SaludCalculo';
 import { AvisoSueloObra } from './AvisoSueloObra';
 import { PlanillaBloque } from './PlanillaBloque';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso } from '@/lib/textos';
 import { type Aviso } from '@/lib/aviso';
 
@@ -82,6 +82,7 @@ export function SwalesPanel({
   onPeriodoRetorno, onGenerar, onColocar, onIrATopo, onIrAClima, onIrASuelo,
   inicial, onInputs,
 }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const [profMax, setProfMax] = useState(inicial?.profMax ?? 0.8);
 
@@ -229,20 +230,20 @@ export function SwalesPanel({
           {manual ? t('Calculado del predio (referencia)') : t('Calculado de tu predio')}
         </p>
         <div className="grid grid-cols-3 gap-1.5 text-center">
-          <Auto n={formatearDecimales(hidro.cn, 0)} u={t('CN compuesto')}
+          <Auto n={formatearDecimales(hidro.cn, 0, locale)} u={t('CN compuesto')}
             nota={hidro.grupoAsumido
               ? t('grupo {grupo} (asumido)', { grupo: hidro.grupo })
               : t('grupo {grupo}', { grupo: hidro.grupo })} />
           <Auto n={Math.round(hidro.precip_mm).toString()} u={t('mm de lluvia')}
             nota={t('T{T} en 24 h', { T: hidro.periodoRetorno })} />
-          <Auto n={formatearDecimales(hidro.coef, 2)} u={t('coef. escorrentía')}
+          <Auto n={formatearDecimales(hidro.coef, 2, locale)} u={t('coef. escorrentía')}
             nota={t('escurren {mm} mm', { mm: hidro.escurrimiento_mm })} />
         </div>
         {hidro.composicion.length > 0 && (
           <p className="text-[9px] text-ink-700/55 leading-tight">
             {t('CN ponderado por cobertura: {lista}', {
               lista: hidro.composicion.slice(0, 3)
-                .map(c => `${t(c.nombre)} ${formatearNumero(c.pct)}% (CN ${formatearNumero(c.cn)})`).join(' · ')
+                .map(c => `${t(c.nombre)} ${formatearNumero(c.pct, locale)}% (CN ${formatearNumero(c.cn, locale)})`).join(' · ')
                 + (hidro.composicion.length > 3 ? ' …' : ''),
             })}
           </p>
@@ -290,7 +291,7 @@ export function SwalesPanel({
           <Campo label={t('Coeficiente de escorrentía')} sufijo=""
             value={coef} min={0.05} max={0.95} step={0.05} onChange={setCoef}
             ayuda={t('Automático sería {coef} (SCS-CN {cn} sobre {mm} mm).', {
-              coef: formatearDecimales(hidro.coef, 2), cn: formatearDecimales(hidro.cn, 0),
+              coef: formatearDecimales(hidro.coef, 2, locale), cn: formatearDecimales(hidro.cn, 0, locale),
               mm: Math.round(hidro.precip_mm) })} />
         </div>
       )}
@@ -328,6 +329,7 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
   onAlternar: () => void;
   onValor: (v: number) => void;
 }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const [verCriterio, setVerCriterio] = useState(false);
@@ -383,13 +385,13 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
               className="w-full accent-teal-700 mt-1"
             />
             <span className="flex items-center justify-between text-[8px] text-ink-700/45 tabular-nums">
-              <span>{formatearNumero(rec.min)} m</span>
+              <span>{formatearNumero(rec.min, locale)} m</span>
               <span className={enSugerido ? 'text-teal-700 font-semibold' : ''}>
                 {enSugerido
                   ? t('valor recomendado')
                   : t('recomendado {m} m', { m: rec.valor })}
               </span>
-              <span>{formatearNumero(rec.max)} m</span>
+              <span>{formatearNumero(rec.max, locale)} m</span>
             </span>
           </div>
 
@@ -484,6 +486,7 @@ function BloqueDetalle({ b, solo, fuenteRelieve, pasoFuenteRelieveM }: {
   b: BloqueSwales; solo: boolean; fuenteRelieve: FuenteRelieve | null;
   pasoFuenteRelieveM: number | null;
 }) {
+  const locale = useLocale();
   const t = useTextos();
   const r = b.resultado!;
   return (
@@ -495,9 +498,9 @@ function BloqueDetalle({ b, solo, fuenteRelieve, pasoFuenteRelieveM }: {
       )}
       <p className="text-[10px] text-ink-700/70 tabular-nums leading-snug">
         {t('{n} swales · {largo} m lineales · separación {sep} m de desnivel ({franja} m de franja) · {vol} m³ interceptados', {
-          n: r.swales.length, largo: formatearNumero(r.total_long_m),
+          n: r.swales.length, largo: formatearNumero(r.total_long_m, locale),
           sep: r.intervaloV, franja: r.ancho_franja_m,
-          vol: formatearNumero(r.total_vol_m3),
+          vol: formatearNumero(r.total_vol_m3, locale),
         })}
       </p>
       {r.seccion && <Seccion s={r.seccion} rec={b.recomendacion} />}
@@ -524,6 +527,7 @@ function BloqueDetalle({ b, solo, fuenteRelieve, pasoFuenteRelieveM }: {
 function ReplanteoSwales({ b, fuenteRelieve, pasoFuenteRelieveM }: {
   b: BloqueSwales; fuenteRelieve: FuenteRelieve | null; pasoFuenteRelieveM: number | null;
 }) {
+  const locale = useLocale();
   const t = useTextos();
   const r = b.resultado!;
   const orden = useMemo(
@@ -572,7 +576,7 @@ function ReplanteoSwales({ b, fuenteRelieve, pasoFuenteRelieveM }: {
             {orden.map((o, k) => (
               <option key={o.i} value={k}>
                 {t('Cota {cota} m · {largo} m',
-                   { cota: formatearDecimales(o.s.cota, 2), largo: Math.round(o.s.longitud_m) })}
+                   { cota: formatearDecimales(o.s.cota, 2, locale), largo: Math.round(o.s.longitud_m) })}
               </option>
             ))}
           </select>
@@ -621,6 +625,7 @@ function Fallo({ b }: { b: BloqueSwales }) {
 // ─── Sección dimensionada ────────────────────────────────────────────────────
 
 function Seccion({ s, rec }: { s: SeccionSwale; rec: Recomendacion }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   return (
@@ -635,7 +640,7 @@ function Seccion({ s, rec }: { s: SeccionSwale; rec: Recomendacion }) {
       </p>
       <p className="text-[9px] text-ink-700/60 leading-snug">
         {t('Sección {area} m² · {vol} m³ de movimiento de suelo.',
-           { area: s.area_m2, vol: formatearNumero(s.capacidad_m3) })}
+           { area: s.area_m2, vol: formatearNumero(s.capacidad_m3, locale) })}
       </p>
       {!s.suficiente && (
         <div className="rounded border border-amber-300 bg-amber-50 p-2 space-y-1">
@@ -717,11 +722,12 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
   label: string; sufijo: string; value: number; min: number; max: number; step: number;
   onChange: (v: number) => void; ayuda: string;
 }) {
+  const locale = useLocale();
   return (
     <label className="block">
       <span className="flex items-center justify-between text-[11px] text-ink-700/80">
         <span>{label}</span>
-        <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(value)}{sufijo && ` ${sufijo}`}</span>
+        <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(value, locale)}{sufijo && ` ${sufijo}`}</span>
       </span>
       <input type="range" min={min} max={max} step={step} value={value}
         onChange={e => onChange(+e.target.value)}
@@ -732,9 +738,10 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
 }
 
 function Stat({ n, u }: { n: number; u: string }) {
+  const locale = useLocale();
   return (
     <div className="rounded-md bg-white/70 py-1.5">
-      <div className="text-[15px] font-bold text-teal-800 tabular-nums leading-none">{formatearNumero(n)}</div>
+      <div className="text-[15px] font-bold text-teal-800 tabular-nums leading-none">{formatearNumero(n, locale)}</div>
       <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
     </div>
   );

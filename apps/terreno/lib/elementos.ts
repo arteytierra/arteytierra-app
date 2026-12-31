@@ -8,6 +8,7 @@
  * radio de su copa, un auto ~2×4,5 m, una persona ~0,35 m.
  */
 
+import type { Locale } from '@arteytierra/i18n/config';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 
 export interface ElementoPreset {
@@ -49,8 +50,8 @@ export const ELEMENTOS: ElementoPreset[] = [
 ];
 
 /** El tamaño con el que se estampa: «4,5×1,9 m» o «r 2,5 m». Lo dibujado a mano no tiene uno. */
-export function tamanoDeElemento(e: ElementoPreset): string {
-  const m = (v: number | undefined) => (v === undefined ? '—' : formatearNumero(v));
+export function tamanoDeElemento(e: ElementoPreset, locale?: Locale): string {
+  const m = (v: number | undefined) => (v === undefined ? '—' : formatearNumero(v, locale));
   if (e.forma === 'poligono') return '';
   return e.forma === 'rect' ? `${m(e.largo_m)}×${m(e.ancho_m)} m` : `r ${m(e.radio_m)} m`;
 }

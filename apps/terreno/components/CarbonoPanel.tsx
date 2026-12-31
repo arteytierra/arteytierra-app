@@ -16,7 +16,7 @@ import { Wind, Info } from 'lucide-react';
 import { calcularCarbono, PRACTICAS, type CarbonoResumen } from '@/lib/carbono';
 import type { DatosSuelo } from '@/lib/suelos';
 import type { DatosCobertura } from '@/lib/cobertura';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface Props {
   areaHa: number;
@@ -26,6 +26,7 @@ interface Props {
 }
 
 export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
   const [activas, setActivas] = useState<string[]>(['pastoreo', 'cobertura']);
@@ -44,7 +45,7 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
 
   const toggle = (id: string) => setActivas(a => a.includes(id) ? a.filter(x => x !== id) : [...a, id]);
 
-  const fmt = (v: number) => formatearHasta(v, 1);
+  const fmt = (v: number) => formatearHasta(v, 1, locale);
 
   if (areaHa <= 0) {
     return <p className="text-sm text-ink-700/50">{t('Dibujá el predio (3+ mojones) para estimar el carbono.')}</p>;

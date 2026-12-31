@@ -31,7 +31,7 @@ import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { useMemo, useState } from 'react';
 import { Wind, Waves, TriangleAlert } from 'lucide-react';
 import type { PuntoPerfilElevacion } from '@/lib/caminos';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 import {
@@ -56,6 +56,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
   caudal_m3s:      number;
   carga_origen_m:  number;
 }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const [largo, setLargo] = useState<number | null>(200);
@@ -105,14 +106,14 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
               <div className="grid grid-cols-3 gap-2">
                 <Caja label={t('Diámetro')} valor={mang.elegida.diametro.pulgadas}
                   sub={t('{mm} mm interior', { mm: mang.elegida.diametro.interior_mm })} fuerte />
-                <Caja label={t('Pierde')} valor={`${formatearDecimales(mang.elegida.perdida.perdida_m, 1)} m`}
+                <Caja label={t('Pierde')} valor={`${formatearDecimales(mang.elegida.perdida.perdida_m, 1, locale)} m`}
                   sub={t('con el caño de catálogo daría {m} m', {
-                    m: formatearDecimales(mang.elegida.perdida.perdida_catalogo_m, 1),
+                    m: formatearDecimales(mang.elegida.perdida.perdida_catalogo_m, 1, locale),
                   })} />
-                <Caja label={t('Queda en la punta')} valor={`${formatearDecimales(mang.elegida.carga_final_m, 1)} m`}
+                <Caja label={t('Queda en la punta')} valor={`${formatearDecimales(mang.elegida.carga_final_m, 1, locale)} m`}
                   sub={t('a {v} m/s · techo {tope}', {
-                    v: formatearDecimales(mang.elegida.perdida.velocidad_ms, 2),
-                    tope: formatearDecimales(VEL_MAX_NRCS_MS, 2),
+                    v: formatearDecimales(mang.elegida.perdida.velocidad_ms, 2, locale),
+                    tope: formatearDecimales(VEL_MAX_NRCS_MS, 2, locale),
                   })} />
               </div>
             ) : (
@@ -165,7 +166,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
               {vent.puntos.map((q, i) => (
                 <div key={i} className={`px-2.5 py-1.5 text-[10px] flex items-baseline gap-2 ${i % 2 ? 'bg-bone-50' : 'bg-white'}`}>
                   <span className="font-mono text-ink-900 tabular-nums w-16 shrink-0">
-                    {formatearNumero(Math.round(q.distancia_m))} m
+                    {formatearNumero(Math.round(q.distancia_m), locale)} m
                   </span>
                   <span className="font-medium text-moss-800 w-10 shrink-0">{q.tipo}</span>
                   <span className="text-ink-700/75 leading-snug">

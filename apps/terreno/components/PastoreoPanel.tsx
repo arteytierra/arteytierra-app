@@ -35,7 +35,7 @@ import type { Mojon } from '@/lib/types';
 import { ElectrificadorBloque } from './ElectrificadorBloque';
 import { EntradaNumero } from './EntradaNumero';
 import { CorteDeForrajeBloque } from './CorteDeForrajeBloque';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface AreaSubdividible { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }
 
@@ -78,6 +78,7 @@ export function PastoreoPanel({
   parcelas = [], onCaminosAcceso, cobertura = null, inicial, onInputs,
   datosSuelo = null, onIrASuelo,
 }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -275,8 +276,8 @@ export function PastoreoPanel({
             cuales: noPast.exclusiones
               .map(e => t('{clase} {pct} %', { clase: t(e.nombre).toLowerCase(), pct: e.pct }))
               .join(', '),
-            ha:    formatearNumero(haPastoreables),
-            total: formatearNumero(areaHa),
+            ha:    formatearNumero(haPastoreables, locale),
+            total: formatearNumero(areaHa, locale),
           })}
         </p>
       )}
@@ -300,11 +301,11 @@ export function PastoreoPanel({
         <>
           {/* Balance + carga */}
           <div className="grid grid-cols-2 gap-2">
-            <Stat label={t('Balance forrajero')} value={`${formatearNumero(res.balance_pct)}%`} color={balColor}
+            <Stat label={t('Balance forrajero')} value={`${formatearNumero(res.balance_pct, locale)}%`} color={balColor}
               sub={res.balance_pct >= 100 ? t('oferta cubre demanda') : t('sobrepastoreo')} />
-            <Stat label={t('Carga instantánea')} value={`${formatearNumero(res.carga_ins_ev_ha)} EV/ha`} sub={t('en la parcela ocupada')} />
+            <Stat label={t('Carga instantánea')} value={`${formatearNumero(res.carga_ins_ev_ha, locale)} EV/ha`} sub={t('en la parcela ocupada')} />
             <Stat label={t('Parcelas')} value={String(res.n_potreros)} color="moss" sub={t('descanso {dias} d', { dias: res.descanso_logrado_d })} />
-            <Stat label={t('Cada una')} value={`${formatearNumero(res.area_potrero_ha)} ha`} sub={`${res.grilla.filas} × ${res.grilla.columnas}`} />
+            <Stat label={t('Cada una')} value={`${formatearNumero(res.area_potrero_ha, locale)} ha`} sub={`${res.grilla.filas} × ${res.grilla.columnas}`} />
           </div>
 
           {/* ── El calendario ── */}
@@ -363,7 +364,7 @@ export function PastoreoPanel({
                     <p className="text-[10px] text-ink-900">
                       {tr('*{parcelas} parcelas* · descanso de {dias} días · {alambre} m de alambre', {
                         parcelas: e.parcelas, dias: e.descanso_d,
-                        alambre: formatearNumero(e.alambre_m),
+                        alambre: formatearNumero(e.alambre_m, locale),
                       }, texto => <b>{texto}</b>)}
                     </p>
                     <p className="text-[9px] text-ink-700/55 leading-relaxed">{t(e.nota)}</p>
@@ -384,7 +385,7 @@ export function PastoreoPanel({
                     total:     res.n_potreros,
                     dias:      descansoCorto,
                     sobrantes: fusible.parcelas_sobrantes,
-                    ha:        formatearNumero(fusible.ha_sobrantes),
+                    ha:        formatearNumero(fusible.ha_sobrantes, locale),
                     pct:       fusible.pct_sobrante,
                   }, texto => <b>{texto}</b>)}
                 </p>
@@ -419,23 +420,23 @@ export function PastoreoPanel({
                 <div key={a.grupo} className="flex items-baseline justify-between gap-2 text-[9px]">
                   <span className="text-ink-700/70 min-w-0 truncate">{t(a.grupo)}</span>
                   <span className="font-mono shrink-0 text-ink-900">
-                    {formatearNumero(a.entrar_cm[0])}–{formatearNumero(a.entrar_cm[1])} → {formatearNumero(a.salir_cm[0])}
-                    {a.salir_cm[1] !== a.salir_cm[0] ? `–${formatearNumero(a.salir_cm[1])}` : ''} cm
+                    {formatearNumero(a.entrar_cm[0], locale)}–{formatearNumero(a.entrar_cm[1], locale)} → {formatearNumero(a.salir_cm[0], locale)}
+                    {a.salir_cm[1] !== a.salir_cm[0] ? `–${formatearNumero(a.salir_cm[1], locale)}` : ''} cm
                   </span>
                 </div>
               ))}
             </div>
             <p className="text-[9px] text-ink-700/55 leading-relaxed">
               {tr('La altura de salida es el fusible: comerla más abajo no ahorra superficie, *alarga el descanso*. En tu pastura dejá {cm} cm de hoja en pie.', {
-                cm: remanente[1] === remanente[0] ? remanente[0] : `${formatearNumero(remanente[0])}–${formatearNumero(remanente[1])}`,
+                cm: remanente[1] === remanente[0] ? remanente[0] : `${formatearNumero(remanente[0], locale)}–${formatearNumero(remanente[1], locale)}`,
               })}
             </p>
           </div>
 
           {/* Infraestructura */}
           <div className="grid grid-cols-3 gap-2">
-            <Stat label={t('Alambrado')} value={`${formatearNumero(res.alambrado_m)} m`} sub={t('subdivisión')} icon="fence" />
-            <Stat label={t('Forma')} value={`${formatearDecimales(res.grilla.relacion, 1)} : 1`}
+            <Stat label={t('Alambrado')} value={`${formatearNumero(res.alambrado_m, locale)} m`} sub={t('subdivisión')} icon="fence" />
+            <Stat label={t('Forma')} value={`${formatearDecimales(res.grilla.relacion, 1, locale)} : 1`}
               sub={res.grilla.relacion > RELACION_MAX ? t('pasa el tope') : t('largo / ancho')} icon="fence" />
             <Stat label={t('Puntos de agua')} value={String(res.bebederos)} sub={t('radio {metros} m', { metros: AGUA_INTENSIVA_M })} icon="water" />
           </div>
@@ -567,6 +568,7 @@ export function PastoreoPanel({
 // ─── Internos ─────────────────────────────────────────────────────────────────
 
 function FilaManejo({ m, elegido, onElegir }: { m: Manejo; elegido: boolean; onElegir: () => void }) {
+  const locale = useLocale();
   const t = useTextos();
   const oracion = useOracion();
   const EXIGENCIA: Record<Manejo['exigencia'], string> = {
@@ -584,7 +586,7 @@ function FilaManejo({ m, elegido, onElegir }: { m: Manejo; elegido: boolean; onE
             : t('{dias} días · {parcelas} parcelas', { dias: m.ocupacion_d, parcelas: m.parcelas })}
         </span>
         <span className="font-mono text-[9px] text-ink-700/60 shrink-0">
-          {formatearNumero(m.ha_parcela)} ha · {formatearNumero(m.alambre_m)} m
+          {formatearNumero(m.ha_parcela, locale)} ha · {formatearNumero(m.alambre_m, locale)} m
         </span>
       </div>
       <p className="text-[9px] text-ink-700/55">

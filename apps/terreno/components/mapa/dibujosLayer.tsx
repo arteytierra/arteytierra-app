@@ -11,6 +11,7 @@ import type { ElementoDibujo, DibujoEnCurso } from '@/lib/dibujos';
 import { crearIconoElemento, emojiPxElemento, crearIconoTexto, crearIconoMedida } from './iconos';
 import { chaikin } from './smoothing';
 import type { CapasVisibles } from '../MapLeaflet';
+import { useLocale } from '@/lib/contextoIdioma';
 
 /**
  * Capa de dibujo libre + sus mangos de edición, extraída del render de MapLeaflet
@@ -35,6 +36,7 @@ export function DibujosLayer({
   onInsertarVertice?:      (id: string, idxAfter: number, lat: number, lng: number) => void;
   onRedimensionarCirculo?: (id: string, radio: number) => void;
 }) {
+  const locale = useLocale();
   return (
     <>
       {/* ── Dibujos guardados ── */}
@@ -55,7 +57,7 @@ export function DibujosLayer({
               />
               {capas.medidas && medio && (
                 <Marker position={[medio.lat, medio.lng]} interactive={false}
-                  icon={crearIconoMedida(formatearLongitud(longitudLineaM(d.vertices)), d.color)} />
+                  icon={crearIconoMedida(formatearLongitud(longitudLineaM(d.vertices), locale), d.color)} />
               )}
             </React.Fragment>
           );
@@ -72,7 +74,7 @@ export function DibujosLayer({
               />
               {capas.medidas && medio && (
                 <Marker position={[medio.lat, medio.lng]} interactive={false}
-                  icon={crearIconoMedida(formatearLongitud(longitudLineaM(d.vertices)), d.color)} />
+                  icon={crearIconoMedida(formatearLongitud(longitudLineaM(d.vertices), locale), d.color)} />
               )}
             </React.Fragment>
           );
@@ -101,7 +103,7 @@ export function DibujosLayer({
                   icon={crearIconoElemento(d.simbolo, emojiPxElemento(ladoM, cLat, zoomElem))} />
               ) : capas.medidas && d.vertices.length >= 3 && (
                 <Marker position={[cLat, cLng]} interactive={false}
-                  icon={crearIconoMedida(formatearArea(areaPoligonoM2(d.vertices)), d.color)} />
+                  icon={crearIconoMedida(formatearArea(areaPoligonoM2(d.vertices), locale), d.color)} />
               )}
             </React.Fragment>
           );
@@ -119,7 +121,7 @@ export function DibujosLayer({
                 icon={crearIconoElemento(d.simbolo, emojiPxElemento(d.radio * 2, d.lat, zoomElem))} />
             ) : capas.medidas && (
               <Marker position={[d.lat, d.lng]} interactive={false}
-                icon={crearIconoMedida(`r ${formatearLongitud(d.radio)} · ${formatearArea(Math.PI * d.radio * d.radio)}`, d.color)} />
+                icon={crearIconoMedida(`r ${formatearLongitud(d.radio, locale)} · ${formatearArea(Math.PI * d.radio * d.radio, locale)}`, d.color)} />
             )}
           </React.Fragment>
         );
@@ -145,7 +147,7 @@ export function DibujosLayer({
               <Polyline positions={[[b.lat - pLat, b.lng - pLng], [b.lat + pLat, b.lng + pLng]]}
                 pathOptions={{ color: d.color, weight: 1.5, opacity: 0.95, interactive: false }} />
               <Marker position={[(a.lat + b.lat) / 2, (a.lng + b.lng) / 2]} interactive={false}
-                icon={crearIconoMedida(formatearLongitud(dist), d.color)} />
+                icon={crearIconoMedida(formatearLongitud(dist, locale), d.color)} />
             </React.Fragment>
           );
         }

@@ -10,7 +10,7 @@ import type { DatosEscorrentia } from '@/lib/escorrentias';
 import type { DatosClima } from '@/lib/clima';
 import { useFichaBioma } from '@/lib/useFichaBioma';
 import { MarcaCastellano } from '@/components/MarcaCastellano';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 interface Props {
   datosShader:     DatosShader | null;
@@ -22,6 +22,7 @@ interface Props {
 }
 
 export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrATopo }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const { ficha, resolviendo } = useFichaBioma(
     datosClima ?? null,
@@ -95,7 +96,7 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
                     advertencia del bioma acá no aplica, y por qué. Va en neutro para que
                     no se lea ni como premio ni como castigo. */}
                 <span className={`font-mono text-[10px] font-bold shrink-0 w-8 text-right ${m.delta === 0 ? 'text-ink-700/50' : m.delta > 0 ? 'text-moss-700' : 'text-clay-700'}`}>
-                  {m.delta > 0 ? '+' : ''}{formatearNumero(m.delta)}
+                  {m.delta > 0 ? '+' : ''}{formatearNumero(m.delta, locale)}
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold text-ink-700">{t(LABELS_APTITUD[m.uso])}</p>
@@ -119,7 +120,7 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
               esto contra la superficie del plano y crea que falta tierra. */}
           <p className="text-[9px] text-ink-700/50 leading-tight mt-0.5">
             {t('{area} analizados, en celdas de {celda} m²', {
-              area: [superficie(resultado.area_total_m2), superficieEnHa(resultado.area_total_m2)]
+              area: [superficie(resultado.area_total_m2, locale), superficieEnHa(resultado.area_total_m2, locale)]
                 .filter(Boolean).join(' · '),
               celda: Math.round(resultado.area_celda_m2),
             })}
@@ -133,11 +134,11 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
                 <div className="w-3 h-3 rounded-sm shrink-0" style={{ background: COLORES_APTITUD[tipo] }} />
                 <span className="text-[9px] text-ink-700 flex-1 leading-tight">{t(LABELS_APTITUD[tipo])}</span>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[9px] font-mono text-ink-700/55 w-16 text-right">{superficie(r.area_m2)}</span>
+                  <span className="text-[9px] font-mono text-ink-700/55 w-16 text-right">{superficie(r.area_m2, locale)}</span>
                   <div className="w-14 h-1.5 bg-bone-100 rounded-full overflow-hidden">
                     <div className="h-full rounded-full" style={{ width: `${r.pct}%`, background: COLORES_APTITUD[tipo] }} />
                   </div>
-                  <span className="text-[9px] font-mono text-ink-700/60 w-8 text-right">{formatearNumero(r.pct)}%</span>
+                  <span className="text-[9px] font-mono text-ink-700/60 w-8 text-right">{formatearNumero(r.pct, locale)}%</span>
                 </div>
               </div>
             );
@@ -153,9 +154,9 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
               <div className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ background: COLORES_APTITUD[tipo] }} />
               <p className="text-[10px] font-semibold text-ink-700">{t(LABELS_APTITUD[tipo])}</p>
               <span className="ml-auto text-[9px] font-mono text-ink-700/60 text-right shrink-0">
-                {superficie(resultado.resumen[tipo].area_m2)}
-                {superficieEnHa(resultado.resumen[tipo].area_m2) && ` · ${superficieEnHa(resultado.resumen[tipo].area_m2)}`}
-                {' · '}{formatearNumero(resultado.resumen[tipo].pct)}%
+                {superficie(resultado.resumen[tipo].area_m2, locale)}
+                {superficieEnHa(resultado.resumen[tipo].area_m2, locale) && ` · ${superficieEnHa(resultado.resumen[tipo].area_m2, locale)}`}
+                {' · '}{formatearNumero(resultado.resumen[tipo].pct, locale)}%
               </span>
             </div>
             <p className="text-[9px] text-ink-700/60 leading-relaxed">{t(DESCRIPCION_APTITUD[tipo])}</p>

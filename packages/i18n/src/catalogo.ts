@@ -160,7 +160,11 @@ export function partirEnfasis(texto: string): Tramo[] {
 }
 
 /** El tipo de la función que recibe cada pantalla. */
-export type Traductor = (es: string, valores?: Valores) => string;
+export interface Traductor {
+  (es: string, valores?: Valores): string;
+  /** En qué idioma escribe. Sin declarar, castellano. */
+  readonly locale?: Locale;
+}
 
 /**
  * La función `t` de un idioma.
@@ -175,5 +179,6 @@ export function traductor(
 ): Traductor {
   if (locale === DEFAULT_LOCALE) return (es, valores) => interpolar(es, valores);
   const catalogo = catalogos[locale];
-  return (es, valores) => traducir(catalogo, es, valores, locale);
+  const t = (es: string, valores?: Valores) => traducir(catalogo, es, valores, locale);
+  return Object.assign(t, { locale });
 }

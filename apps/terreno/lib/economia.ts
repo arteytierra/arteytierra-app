@@ -28,6 +28,7 @@
  * está a la vista, y volver devuelve el número original. Antes cambiaba nada
  * más que el signo, y un precio de US$ 3 pasaba a leerse $ 3.
  */
+import type { Locale } from '@arteytierra/i18n/config';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { oracion, type Aviso } from './aviso';
 import type { MetricasPoligono } from './geometria';
@@ -375,12 +376,12 @@ export function notasDePrecio(rubros: ReadonlyArray<Pick<RubroPresupuesto, 'prec
 }
 
 /** Un total, redondeado a la unidad. */
-export function formatearMoneda(v: number, moneda: Moneda): string {
-  return `${SIGNO[moneda]} ${formatearNumero(Math.round(v))}`;
+export function formatearMoneda(v: number, moneda: Moneda, locale?: Locale): string {
+  return `${SIGNO[moneda]} ${formatearNumero(Math.round(v), locale)}`;
 }
 
 /** Un precio unitario, con centavos si los tiene: redondeado, US$ 10,30 salía «US$ 10». */
-export function formatearPrecio(v: number, moneda: Moneda): string {
+export function formatearPrecio(v: number, moneda: Moneda, locale?: Locale): string {
   const c = centavos(v);
-  return `${SIGNO[moneda]} ${formatearNumero(c, undefined, { decimales: Number.isInteger(c) ? 0 : 2 })}`;
+  return `${SIGNO[moneda]} ${formatearNumero(c, locale, { decimales: Number.isInteger(c) ? 0 : 2 })}`;
 }

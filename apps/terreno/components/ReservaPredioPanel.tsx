@@ -43,7 +43,8 @@ import {
 import { Cautela } from './Cautela';
 import { EntradaNumero } from './EntradaNumero';
 import { avisoGuardado } from '@/lib/aviso';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import type { Locale } from '@arteytierra/i18n/config';
 
 interface Props {
   clima:     DatosClima | null;
@@ -66,8 +67,8 @@ interface Props {
   onIrACaptacion?: () => void;
 }
 
-const n0 = (x: number) => formatearNumero(Math.round(x));
-const n1 = (x: number) => formatearDecimales(Math.round(x * 10) / 10, 1);
+const n0 = (x: number, locale: Locale) => formatearNumero(Math.round(x), locale);
+const n1 = (x: number, locale: Locale) => formatearDecimales(Math.round(x * 10) / 10, 1, locale);
 
 /** Los tipos agrupados, para que el selector no sea una lista de nueve. */
 // Los títulos se traducen donde se dibujan, igual que los nueve tipos: esta
@@ -100,6 +101,7 @@ export function ReservaPredioPanel({
   clima, extremos, captacion, rodeo, riego, red, represas, aguadas,
   snapshotInicial, onSnapshot, onIrAClima, onIrACaptacion,
 }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -205,7 +207,7 @@ export function ReservaPredioPanel({
                 {v.aguanta && v.queda_al_final_m3 != null && (
                   <p className="text-[10px] text-ink-700/65 mt-0.5 leading-snug">
                     {tr('Al terminar la racha quedarían *{m3} m³* útiles.', {
-                      m3: n1(v.queda_al_final_m3),
+                      m3: n1(v.queda_al_final_m3, locale),
                     }, texto => <b className="font-mono">{texto}</b>)}
                   </p>
                 )}
@@ -216,17 +218,17 @@ export function ReservaPredioPanel({
                 <div className="mt-2 grid grid-cols-3 gap-2">
                   <div className="rounded-lg p-2 bg-bone-100 border border-bone-300">
                     <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Se consume')}</p>
-                    <p className="font-mono text-sm font-bold text-ink-700">{n1(r.demanda_m3_dia)}</p>
+                    <p className="font-mono text-sm font-bold text-ink-700">{n1(r.demanda_m3_dia, locale)}</p>
                     <p className="text-[9px] text-ink-700/50">{t('m³ el día pico')}</p>
                   </div>
                   <div className="rounded-lg p-2 bg-clay-500/8 border border-clay-500/20">
                     <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Se pierde')}</p>
-                    <p className="font-mono text-sm font-bold text-clay-800">{n1(v.perdida_dia1_m3)}</p>
+                    <p className="font-mono text-sm font-bold text-clay-800">{n1(v.perdida_dia1_m3, locale)}</p>
                     <p className="text-[9px] text-ink-700/50">{t('m³ el primer día')}</p>
                   </div>
                   <div className="rounded-lg p-2 bg-moss-500/8 border border-moss-500/20">
                     <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Entra firme')}</p>
-                    <p className="font-mono text-sm font-bold text-moss-800">{n1(r.caudal_firme_m3_dia)}</p>
+                    <p className="font-mono text-sm font-bold text-moss-800">{n1(r.caudal_firme_m3_dia, locale)}</p>
                     <p className="text-[9px] text-ink-700/50">{t('m³ por día')}</p>
                   </div>
                 </div>
@@ -243,17 +245,17 @@ export function ReservaPredioPanel({
 
               <Cautela claim={t('La autonomía no es el volumen dividido por el consumo.')}>
                 {tr('Dividir los *{util} m³* útiles por los *{demanda} m³* que se consumen por día daría *{ingenua} días*, y es optimista: deja afuera la evaporación del espejo y la infiltración del vaso, que son superficie por lámina y no dependen de cuánta agua haya debajo.', {
-                  util:    n1(r.util_m3),
-                  demanda: n1(r.demanda_m3_dia),
-                  ingenua: r.demanda_m3_dia > 0 ? n0(r.util_m3 / r.demanda_m3_dia) : '—',
+                  util:    n1(r.util_m3, locale),
+                  demanda: n1(r.demanda_m3_dia, locale),
+                  ingenua: r.demanda_m3_dia > 0 ? n0(r.util_m3 / r.demanda_m3_dia, locale) : '—',
                 }, texto => <b className="font-mono">{texto}</b>)}{' '}
                 {etp
                   ? tr('Con *{espejo} m²* de espejo al aire y la ETP de {mes}, el primer día se van *{perdida} m³* sin que nadie abra una canilla.', {
-                    espejo: n0(r.espejo_total_m2), mes: t(etp.mes),
-                    perdida: n1(v.perdida_dia1_m3),
+                    espejo: n0(r.espejo_total_m2, locale), mes: t(etp.mes),
+                    perdida: n1(v.perdida_dia1_m3, locale),
                   }, texto => <b className="font-mono">{texto}</b>)
                   : tr('Con *{espejo} m²* de espejo al aire, el primer día se van *{perdida} m³* sin que nadie abra una canilla.', {
-                    espejo: n0(r.espejo_total_m2), perdida: n1(v.perdida_dia1_m3),
+                    espejo: n0(r.espejo_total_m2, locale), perdida: n1(v.perdida_dia1_m3, locale),
                   }, texto => <b className="font-mono">{texto}</b>)}{' '}
                 {t('La pérdida baja a medida que el espejo se encoge, y por eso la cuenta va día por día.')}
               </Cautela>
@@ -294,10 +296,10 @@ export function ReservaPredioPanel({
                           {v.serie.slice(0, Math.max(racha.dias + 2, 10)).map(d => (
                             <tr key={d.dia} className={d.falto ? 'bg-clay-500/8' : 'border-t border-bone-200'}>
                               <td className="px-1.5 py-0.5">{d.dia}</td>
-                              <td className="px-1.5 py-0.5">{n1(d.queda_m3)}</td>
-                              <td className="px-1.5 py-0.5 text-ink-700/60">{n1(d.evaporado_m3)}</td>
-                              <td className="px-1.5 py-0.5 text-ink-700/60">{n1(d.infiltrado_m3)}</td>
-                              <td className="px-1.5 py-0.5">{n1(d.consumido_m3)}</td>
+                              <td className="px-1.5 py-0.5">{n1(d.queda_m3, locale)}</td>
+                              <td className="px-1.5 py-0.5 text-ink-700/60">{n1(d.evaporado_m3, locale)}</td>
+                              <td className="px-1.5 py-0.5 text-ink-700/60">{n1(d.infiltrado_m3, locale)}</td>
+                              <td className="px-1.5 py-0.5">{n1(d.consumido_m3, locale)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -358,7 +360,7 @@ export function ReservaPredioPanel({
           <p className="text-[11px] font-semibold text-ink-700">{t('Lo que el predio consume')}</p>
           <p className="text-[9px] font-mono text-ink-700/55">
             {t('{total} L/día · pico {pico}', {
-              total: n0(demanda.total_l_dia), pico: n0(demanda.pico_l_dia),
+              total: n0(demanda.total_l_dia, locale), pico: n0(demanda.pico_l_dia, locale),
             })}
           </p>
         </div>
@@ -386,7 +388,7 @@ export function ReservaPredioPanel({
                     <span className={`font-mono text-[10px] shrink-0 ${ap.descartado
                       ? 'text-ink-700/35 line-through'
                       : 'text-ink-900'}`}>
-                      {t('{litros} L/día', { litros: n0(ap.l_dia) })}
+                      {t('{litros} L/día', { litros: n0(ap.l_dia, locale) })}
                     </span>
                   </div>
                   <p className="text-[9px] text-ink-700/45">
@@ -394,9 +396,9 @@ export function ReservaPredioPanel({
                     {!ap.descartado && ap.pico_l_dia > ap.l_dia * 1.05 && (
                       <> · {ap.mes_pico !== null
                         ? t('pico {litros} L/día en {mes}', {
-                          litros: n0(ap.pico_l_dia), mes: t(mesAbr(ap.mes_pico) ?? ''),
+                          litros: n0(ap.pico_l_dia, locale), mes: t(mesAbr(ap.mes_pico) ?? ''),
                         })
-                        : t('pico {litros} L/día', { litros: n0(ap.pico_l_dia) })}</>
+                        : t('pico {litros} L/día', { litros: n0(ap.pico_l_dia, locale) })}</>
                     )}
                   </p>
                   {ap.descartado && (
@@ -468,8 +470,8 @@ export function ReservaPredioPanel({
           <p className="text-[11px] font-semibold text-ink-700">{t('Las fuentes del predio')}</p>
           <p className="text-[9px] font-mono text-ink-700/55">
             {r.muerto_m3 > 0
-              ? t('{m3} m³ útiles · {muertos} muertos', { m3: n1(r.util_m3), muertos: n1(r.muerto_m3) })
-              : t('{m3} m³ útiles', { m3: n1(r.util_m3) })}
+              ? t('{m3} m³ útiles · {muertos} muertos', { m3: n1(r.util_m3, locale), muertos: n1(r.muerto_m3, locale) })
+              : t('{m3} m³ útiles', { m3: n1(r.util_m3, locale) })}
           </p>
         </div>
 
@@ -478,14 +480,14 @@ export function ReservaPredioPanel({
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-lg p-2 bg-water-500/8 border border-water-500/20">
                 <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Al aire')}</p>
-                <p className="font-mono text-sm font-bold text-water-800">{n1(r.util_abierto_m3)}</p>
+                <p className="font-mono text-sm font-bold text-water-800">{n1(r.util_abierto_m3, locale)}</p>
                 <p className="text-[9px] text-ink-700/50">{t('m³ útiles · {espejo} m² de espejo', {
-                  espejo: n0(r.espejo_total_m2),
+                  espejo: n0(r.espejo_total_m2, locale),
                 })}</p>
               </div>
               <div className="rounded-lg p-2 bg-moss-500/8 border border-moss-500/20">
                 <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Tapado')}</p>
-                <p className="font-mono text-sm font-bold text-moss-800">{n1(r.util_cerrado_m3)}</p>
+                <p className="font-mono text-sm font-bold text-moss-800">{n1(r.util_cerrado_m3, locale)}</p>
                 <p className="text-[9px] text-ink-700/50">{t('m³ útiles · no evapora')}</p>
               </div>
             </div>
@@ -509,12 +511,12 @@ export function ReservaPredioPanel({
                         <span className="text-[9px] text-ink-700/55">
                           {t(ficha.label)} ·{' '}
                           {ficha.clase === 'caudal'
-                            ? <>{t('{caudal} L/min', { caudal: n1(f.caudal_l_min) })}{!f.medidoEnSeca && <span className="text-clay-800"> · {t('sin medir en la seca')}</span>}</>
+                            ? <>{t('{caudal} L/min', { caudal: n1(f.caudal_l_min, locale) })}{!f.medidoEnSeca && <span className="text-clay-800"> · {t('sin medir en la seca')}</span>}</>
                             : <>{ficha.abierta
                               ? t('{m3} m³ útiles · {espejo} m² de espejo', {
-                                m3: n1(volumenUtil_m3(f)), espejo: n0(f.espejo_m2),
+                                m3: n1(volumenUtil_m3(f), locale), espejo: n0(f.espejo_m2, locale),
                               })
-                              : t('{m3} m³ útiles', { m3: n1(volumenUtil_m3(f)) })}</>}
+                              : t('{m3} m³ útiles', { m3: n1(volumenUtil_m3(f), locale) })}</>}
                         </span>
                       </span>
                       <ChevronDown className={`w-3 h-3 text-ink-700/40 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -631,11 +633,11 @@ export function ReservaPredioPanel({
                           <span className="font-semibold text-ink-700">{t(trimestre.nombre)}</span>
                           <span className="text-ink-700/45"> {t(trimestre.meses_label)}</span>
                         </td>
-                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.captado_m3)}</td>
-                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.caudales_firmes_m3)}</td>
-                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.egreso_m3)}</td>
+                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.captado_m3, locale)}</td>
+                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.caudales_firmes_m3, locale)}</td>
+                        <td className="px-2 py-1 text-right font-mono text-ink-700/70">{n1(trimestre.egreso_m3, locale)}</td>
                         <td className={`px-2 py-1 text-right font-mono font-bold ${trimestre.balance_m3 < 0 ? 'text-clay-800' : 'text-moss-800'}`}>
-                          {trimestre.balance_m3 > 0 ? '+' : ''}{n1(trimestre.balance_m3)}
+                          {trimestre.balance_m3 > 0 ? '+' : ''}{n1(trimestre.balance_m3, locale)}
                         </td>
                       </tr>
                     ))}
@@ -653,15 +655,15 @@ export function ReservaPredioPanel({
               {r.trimestres.some(q => q.balance_m3 > r.util_m3 && r.util_m3 > 0) && (
                 <p className="text-[9px] text-ink-700/55 mt-1 leading-snug">
                   {t('Hay trimestres cuyo saldo positivo supera todo lo que el predio puede guardar ({util} m³). Un caudal que pasa no es agua almacenada: lo que no entra en la reserva sigue de largo, así que ese sobrante no se acumula para el trimestre siguiente. Para aprovecharlo hay que agrandar el almacenaje o usarlo cuando pasa.', {
-                    util: n1(r.util_m3),
+                    util: n1(r.util_m3, locale),
                   })}
                 </p>
               )}
               {r.caudal_declarado_m3_dia > r.caudal_firme_m3_dia && (
                 <p className="text-[9px] text-clay-800 mt-1 leading-snug">
                   {t('La columna de caudal cuenta sólo lo medido en la seca. Declarado hay {declarado} m³/día y firme {firme}.', {
-                    declarado: n1(r.caudal_declarado_m3_dia),
-                    firme:     n1(r.caudal_firme_m3_dia),
+                    declarado: n1(r.caudal_declarado_m3_dia, locale),
+                    firme:     n1(r.caudal_firme_m3_dia, locale),
                   })}
                 </p>
               )}

@@ -1,5 +1,6 @@
 /** Elementos de dibujo libre sobre el mapa. */
 
+import type { Locale } from '@arteytierra/i18n/config';
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 
 export type TipoDibujo = 'linea' | 'poligono' | 'curva' | 'circulo' | 'texto' | 'cota' | 'flecha' | 'punto';
@@ -129,14 +130,14 @@ export function longitudLineaM(vertices: Array<{ lat: number; lng: number }>, ce
   return total;
 }
 
-export function formatearLongitud(m: number): string {
-  if (m >= 1000) return `${formatearDecimales(m / 1000, 2)} km`;
-  return `${formatearDecimales(m, m < 100 ? 1 : 0)} m`;
+export function formatearLongitud(m: number, locale?: Locale): string {
+  if (m >= 1000) return `${formatearDecimales(m / 1000, 2, locale)} km`;
+  return `${formatearDecimales(m, m < 100 ? 1 : 0, locale)} m`;
 }
 
-export function formatearArea(m2: number): string {
-  if (m2 >= 10_000) return `${formatearDecimales(m2 / 10_000, 2)} ha`;
-  return `${formatearDecimales(m2, 0)} m²`;
+export function formatearArea(m2: number, locale?: Locale): string {
+  if (m2 >= 10_000) return `${formatearDecimales(m2 / 10_000, 2, locale)} ha`;
+  return `${formatearDecimales(m2, 0, locale)} m²`;
 }
 
 // ─── Geometría para snaps avanzados ────────────────────────────────────────────
@@ -199,35 +200,35 @@ export function anguloEnVertice(a: LL, b: LL, c: LL): number {
 export interface MedidaDibujo { label: string; valor: string }
 
 /** Medidas legibles de un elemento de dibujo (para toolbar y etiquetas). */
-export function medidasDibujo(d: ElementoDibujo): MedidaDibujo[] {
+export function medidasDibujo(d: ElementoDibujo, locale?: Locale): MedidaDibujo[] {
   switch (d.tipo) {
     case 'linea':
     case 'curva':
-      return [{ label: 'Longitud', valor: formatearLongitud(longitudLineaM(d.vertices)) }];
+      return [{ label: 'Longitud', valor: formatearLongitud(longitudLineaM(d.vertices), locale) }];
     case 'cota': {
       const [a, b] = d.vertices;
       if (!a || !b) return [];
       return [
-        { label: 'Distancia', valor: formatearLongitud(distanciaMetros(a.lat, a.lng, b.lat, b.lng)) },
-        { label: 'Azimut',    valor: `${formatearDecimales(azimutGrados(a.lat, a.lng, b.lat, b.lng), 1)}°` },
+        { label: 'Distancia', valor: formatearLongitud(distanciaMetros(a.lat, a.lng, b.lat, b.lng), locale) },
+        { label: 'Azimut',    valor: `${formatearDecimales(azimutGrados(a.lat, a.lng, b.lat, b.lng), 1, locale)}°` },
       ];
     }
     case 'poligono':
       return [
-        { label: 'Área',      valor: formatearArea(areaPoligonoM2(d.vertices)) },
-        { label: 'Perímetro', valor: formatearLongitud(longitudLineaM(d.vertices, true)) },
+        { label: 'Área',      valor: formatearArea(areaPoligonoM2(d.vertices), locale) },
+        { label: 'Perímetro', valor: formatearLongitud(longitudLineaM(d.vertices, true), locale) },
       ];
     case 'circulo':
       return [
-        { label: 'Radio', valor: formatearLongitud(d.radio) },
-        { label: 'Área',  valor: formatearArea(Math.PI * d.radio * d.radio) },
+        { label: 'Radio', valor: formatearLongitud(d.radio, locale) },
+        { label: 'Área',  valor: formatearArea(Math.PI * d.radio * d.radio, locale) },
       ];
     case 'flecha': {
       const [a, b] = d.vertices;
       if (!a || !b) return [];
       return [
-        { label: 'Longitud', valor: formatearLongitud(distanciaMetros(a.lat, a.lng, b.lat, b.lng)) },
-        { label: 'Azimut',   valor: `${formatearDecimales(azimutGrados(a.lat, a.lng, b.lat, b.lng), 1)}°` },
+        { label: 'Longitud', valor: formatearLongitud(distanciaMetros(a.lat, a.lng, b.lat, b.lng), locale) },
+        { label: 'Azimut',   valor: `${formatearDecimales(azimutGrados(a.lat, a.lng, b.lat, b.lng), 1, locale)}°` },
       ];
     }
     case 'texto':

@@ -50,7 +50,7 @@ import { cnDePastizal } from '@/lib/escurrimientoForraje';
 import type { Insumos } from '@/lib/forrajeMedido';
 import type { DatosSuelo } from '@/lib/suelos';
 import { avisoGuardado } from '@/lib/aviso';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from './EntradaNumero';
 
 /**
@@ -168,6 +168,7 @@ interface Props {
 }
 
 export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onIrASuelo }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -471,7 +472,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
       <div className="px-3 pb-3 space-y-3">
         <p className="text-[10px] text-ink-700/60 leading-relaxed">
           {tr('Los {kg} kg MS/ha·año de arriba salen de una escalera por lluvia anual *sin fuente*, y ese número multiplica la carga, el rodeo y el agua. Un corte de pasto de este campo lo reemplaza por una medición, y además deja despejar el techo del sitio con el balance hídrico diario de Wight y Hanks.', {
-            kg: formatearNumero(forrajeActual),
+            kg: formatearNumero(forrajeActual, locale),
           }, texto => <b>{texto}</b>)}
         </p>
 
@@ -517,7 +518,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
           {modo === 'aro' && (
             <p className="text-[9px] text-ink-700/50">
               {t('Son {kg} kg MS/ha. Un aro solo no alcanza: cortá varios y promedialos antes de cargar el número.', {
-                kg: formatearHasta(rendimiento, 0),
+                kg: formatearHasta(rendimiento, 0, locale),
               })}
             </p>
           )}
@@ -617,11 +618,11 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
           <div className="space-y-2.5">
             <div className="grid grid-cols-2 gap-2">
               <Dato label={t('El corte medido')}
-                valor={`${formatearNumero(Math.round(rendimiento))} kg/ha`}
+                valor={`${formatearNumero(Math.round(rendimiento), locale)} kg/ha`}
                 sub={t('{dias} días, {lluvia} mm de lluvia', {
                   dias: res.dias, lluvia: Math.round(res.lluvia_mm),
                 })} />
-              <Dato label={t('Sed de la temporada')} valor={res.indice !== null ? formatearDecimales(res.indice, 2) : '—'}
+              <Dato label={t('Sed de la temporada')} valor={res.indice !== null ? formatearDecimales(res.indice, 2, locale) : '—'}
                 sub={t('T/Tp: 1,00 es agua sin limitar')} />
             </div>
 
@@ -630,8 +631,8 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                 <p className="text-[10px] text-ink-700/60">{t('El techo del sitio (Yp), según el agua que tuviera el perfil')}</p>
                 <p className="font-mono text-sm text-ink-900">
                   {t('{desde} a {hasta} kg MS/ha', {
-                    desde: formatearNumero(Math.round(banda.perfil_lleno)),
-                    hasta: formatearNumero(Math.round(banda.perfil_seco)),
+                    desde: formatearNumero(Math.round(banda.perfil_lleno), locale),
+                    hasta: formatearNumero(Math.round(banda.perfil_seco), locale),
                   })}
                 </p>
                 <p className="text-[9px] text-ink-700/60 leading-relaxed">
@@ -640,7 +641,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                     <>
                       {' '}
                       {tr('La banda salió *{ancho} veces ancha* porque la temporada fue seca: ahí el perfil no se recarga y recuerda con qué empezó, así que ningún mes extra de historia la cierra. Lo que la cierra es medir el agua del suelo cuando arranca el rebrote.', {
-                        ancho: formatearDecimales(anchoBanda, 1),
+                        ancho: formatearDecimales(anchoBanda, 1, locale),
                       }, texto => <b>{texto}</b>)}
                     </>
                   )}
@@ -652,7 +653,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
               className="w-full text-[11px] rounded-lg border border-moss-200 bg-moss-50 text-moss-700 px-3 py-1.5 flex items-center justify-center gap-1.5">
               <ArrowDownToLine className="w-3 h-3" />
               {t('Usar los {kg} kg/ha del corte arriba', {
-                kg: formatearNumero(Math.round(rendimiento)),
+                kg: formatearNumero(Math.round(rendimiento), locale),
               })}
             </button>
             <p className="text-[9px] text-ink-700/50 leading-relaxed">
@@ -669,7 +670,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
             <div className="rounded-lg border border-bone-200 bg-white p-2.5 space-y-2">
               <p className="text-[10px] text-ink-700/70 leading-relaxed">
                 {tr('*Ese corte es de un año.* El techo del sitio repartido en las temporadas que de verdad pasaron dice cuánto forraje hubo en cada una, y con eso se puede elegir para qué año dimensionar el rodeo. En el sitio donde este modelo está validado, un año bueno dio *{ancho} veces* el forraje de uno malo.', {
-                  ancho: formatearDecimales(EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.ancho, 1),
+                  ancho: formatearDecimales(EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.ancho, 1, locale),
                 }, texto => <b>{texto}</b>)}
               </p>
 
@@ -732,10 +733,10 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                           })}{' '}
                         {ypParaRepartir!.indice !== null
                           ? tr('El techo que se reparte son *{kg} kg/ha*, y sale de la cadena: el balance continuo midió el agua que el perfil tenía cuando arrancó *tu* temporada, así que la banda se cierra en un punto.', {
-                            kg: formatearNumero(Math.round(ypParaRepartir!.yp)),
+                            kg: formatearNumero(Math.round(ypParaRepartir!.yp), locale),
                           }, texto => <b>{texto}</b>)
                           : tr('El techo que se reparte son *{kg} kg/ha*, y sale de la punta conservadora de la banda.', {
-                            kg: formatearNumero(Math.round(ypParaRepartir!.yp)),
+                            kg: formatearNumero(Math.round(ypParaRepartir!.yp), locale),
                           }, texto => <b>{texto}</b>)}
                       </p>
 
@@ -754,12 +755,12 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                                 <span className="text-[10px] text-ink-700/70">{rotulo}</span>
                                 <span className="block text-[9px] text-ink-700/50 leading-tight">
                                   {t('{glosa} — fue {anio}, índice {indice}', {
-                                    glosa, anio: a.anio, indice: formatearDecimales(a.indice, 2),
+                                    glosa, anio: a.anio, indice: formatearDecimales(a.indice, 2, locale),
                                   })}
                                 </span>
                               </span>
                               <span className="font-mono text-xs font-bold text-ink-900 shrink-0">
-                                {formatearNumero(Math.round(a.forraje_kg_ha))}
+                                {formatearNumero(Math.round(a.forraje_kg_ha), locale)}
                               </span>
                             </button>
                           );

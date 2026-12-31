@@ -18,10 +18,11 @@ import {
   type CargaVegetacion,
   FUENTE_NRCS_382, FUENTE_KURTZ_FREY, FUENTE_BOOHER, FUENTE_ONTARIO,
 } from '@/lib/electrificador';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from './EntradaNumero';
 
 export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -44,7 +45,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
     <details className="bg-white rounded-xl border border-bone-200 overflow-hidden group">
       <summary className="px-3 py-2 text-[11px] font-medium text-ink-700 cursor-pointer select-none flex items-center gap-1.5 hover:bg-bone-50">
         <Zap className="w-3 h-3 text-amber-600" />
-        {t('El electrificador para esos {alambrado} m', { alambrado: formatearNumero(alambrado_m) })}
+        {t('El electrificador para esos {alambrado} m', { alambrado: formatearNumero(alambrado_m, locale) })}
       </summary>
 
       <div className="px-3 pb-3 space-y-3">
@@ -75,18 +76,18 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
 
         {/* ── Energía: las dos cotas publicadas, y por qué son dos ───────── */}
         <div className="grid grid-cols-3 gap-2">
-          <Caja label={t('Equipo')} valor={`${formatearDecimales(r.joules.recomendado_j, 1)} J`}
+          <Caja label={t('Equipo')} valor={`${formatearDecimales(r.joules.recomendado_j, 1, locale)} J`}
             sub={t('joules de SALIDA, no almacenados')} fuerte />
-          <Caja label={t('Varilla de tierra')} valor={`${formatearDecimales(r.tierra.metros_varilla, 1)} m`}
-            sub={t('{varillas} varillas de {largo_varilla} m, cada {separacion} m', { varillas: r.tierra.varillas, largo_varilla: formatearDecimales(r.tierra.largo_varilla_m, 2), separacion: formatearDecimales(r.tierra.separacion_m, 1) })} />
-          <Caja label={t('A medir en la punta')} valor={`${formatearNumero(r.objetivo.volts)} V`}
+          <Caja label={t('Varilla de tierra')} valor={`${formatearDecimales(r.tierra.metros_varilla, 1, locale)} m`}
+            sub={t('{varillas} varillas de {largo_varilla} m, cada {separacion} m', { varillas: r.tierra.varillas, largo_varilla: formatearDecimales(r.tierra.largo_varilla_m, 2, locale), separacion: formatearDecimales(r.tierra.separacion_m, 1, locale) })} />
+          <Caja label={t('A medir en la punta')} valor={`${formatearNumero(r.objetivo.volts, locale)} V`}
             sub={t('con voltímetro, no con la cuenta')} />
         </div>
 
         <p className="text-[10px] text-ink-700/70 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
           {tr('*Las dos fuentes publicadas no coinciden, y las dos tienen razón.* Por recorrido de cerco —hilos unidos en las puntas, que trabajan en paralelo— dan *{cota_cerco_j} J*; por alambre energizado y fuga de vegetación dan *{cota_alambre_j} J*. La primera mira la resistencia del conductor, la segunda la fuga: con el alambre limpio manda una y con pasto encima manda la otra. {explicacion} Se recomienda la mayor.', {
-            cota_cerco_j: formatearDecimales(r.joules.cota_cerco_j, 1),
-            cota_alambre_j: formatearDecimales(r.joules.cota_alambre_j, 1),
+            cota_cerco_j: formatearDecimales(r.joules.cota_cerco_j, 1, locale),
+            cota_alambre_j: formatearDecimales(r.joules.cota_alambre_j, 1, locale),
             explicacion: oracion(r.joules.explicacion),
           })}
         </p>
@@ -97,12 +98,12 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
             ? t('Este alambre tiene la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.')
             : t('Este alambre tiene {veces} veces la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.', {
                 veces: r.conductor.veces_referencia < 10
-                  ? formatearDecimales(r.conductor.veces_referencia, 1)
+                  ? formatearDecimales(r.conductor.veces_referencia, 1, locale)
                   : Math.round(r.conductor.veces_referencia),
               })}{' '}
           {tr('Con {metros} m de alambre energizado, el circuito queda en *{ohm} Ω*.', {
-            metros: formatearNumero(r.conductor.alambre_total_m),
-            ohm: formatearDecimales(r.conductor.resistencia_ohm, 0),
+            metros: formatearNumero(r.conductor.alambre_total_m, locale),
+            ohm: formatearDecimales(r.conductor.resistencia_ohm, 0, locale),
           })}
         </p>
 
@@ -124,7 +125,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
           {t('Voltaje en la punta, salida mínima bajo carga y mínimo de varillas: {fuente_nrcs_382}. Resistencia por calibre, regla de varilla por joule y ensayo de la tierra: {fuente_kurtz_frey}. Las dos lecturas sobre los hilos: {fuente_booher} y {fuente_ontario}. El equipo tiene que entregar al menos {salida_min_bajo_carga_v} V con el alambrado cargado, y los aisladores aguantar 10.000 V.', {
             fuente_nrcs_382: FUENTE_NRCS_382, fuente_kurtz_frey: FUENTE_KURTZ_FREY,
             fuente_booher: FUENTE_BOOHER, fuente_ontario: FUENTE_ONTARIO,
-            salida_min_bajo_carga_v: formatearNumero(r.salida_min_bajo_carga_v),
+            salida_min_bajo_carga_v: formatearNumero(r.salida_min_bajo_carga_v, locale),
           })}
         </p>
       </div>

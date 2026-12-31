@@ -7,7 +7,7 @@ import {
   escurrimientoAnual, claseSueloSugerida, SUELOS_ESCURRIMIENTO,
   type SueloEscurrimiento, type Confiabilidad,
 } from '@/lib/criterios';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 import { traducirAviso } from '@/lib/textos';
 import { type Aviso } from '@/lib/aviso';
 
@@ -48,6 +48,7 @@ export function EscurrimientoTabla({
   precipAnualMm, evapAnualMm, areaHa, texturaSuelo = null, comparar = null,
   queCapta = 'la cuenca de aporte',
 }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const [abierto, setAbierto] = useState(false);
   const [clase, setClase] = useState<SueloEscurrimiento>('areno_arcilloso');
@@ -101,7 +102,7 @@ export function EscurrimientoTabla({
         </span>
         {!abierto && r.aplica && (
           <span className="ml-auto font-mono text-[10px] text-moss-700">
-            {formatearNumero(m3Min)}–{formatearNumero(m3Max)} m³
+            {formatearNumero(m3Min, locale)}–{formatearNumero(m3Max, locale)} m³
           </span>
         )}
         <ChevronDown className={`w-3 h-3 text-ink-700/40 transition-transform ${abierto ? 'rotate-180' : ''} ${!abierto && r.aplica ? '' : 'ml-auto'}`} />
@@ -154,12 +155,12 @@ export function EscurrimientoTabla({
                   {t('Escurrimiento anual de {queCapta}', { queCapta: t(queCapta) })}
                 </p>
                 <p className="font-mono text-base font-bold text-moss-700 leading-tight">
-                  {formatearNumero(m3Min)} – {formatearNumero(m3Max)} <span className="text-xs font-sans font-normal text-ink-700/60">{t('m³/año')}</span>
+                  {formatearNumero(m3Min, locale)} – {formatearNumero(m3Max, locale)} <span className="text-xs font-sans font-normal text-ink-700/60">{t('m³/año')}</span>
                 </p>
                 <p className="text-[9px] text-ink-700/55 mt-0.5">
                   {t('{lo}–{hi}% de la lluvia · {mm} mm de lámina en el punto medio · {ha} ha', {
                     lo: r.pct_min, hi: r.pct_max,
-                    mm: Math.round(r.lamina_mm), ha: formatearNumero(areaHa),
+                    mm: Math.round(r.lamina_mm), ha: formatearNumero(areaHa, locale),
                   })}
                 </p>
               </div>
@@ -170,14 +171,14 @@ export function EscurrimientoTabla({
                 }`}>
                   {dentro
                     ? t('El {metodo} da {m3} m³ y cae dentro de este rango: los dos métodos se dan la razón.', {
-                        metodo: t(comparar.label), m3: formatearNumero(comparar.m3),
+                        metodo: t(comparar.label), m3: formatearNumero(comparar.m3, locale),
                       })
                     : comparar.m3 > m3Max
                       ? t('El {metodo} da {m3} m³, por encima de lo que da la tabla. No quiere decir que uno esté mal: quiere decir que el número todavía no está firme y conviene mirar el campo antes de dimensionar la obra.', {
-                          metodo: t(comparar.label), m3: formatearNumero(comparar.m3),
+                          metodo: t(comparar.label), m3: formatearNumero(comparar.m3, locale),
                         })
                       : t('El {metodo} da {m3} m³, por debajo de lo que da la tabla. No quiere decir que uno esté mal: quiere decir que el número todavía no está firme y conviene mirar el campo antes de dimensionar la obra.', {
-                          metodo: t(comparar.label), m3: formatearNumero(comparar.m3),
+                          metodo: t(comparar.label), m3: formatearNumero(comparar.m3, locale),
                         })}
                 </div>
               )}

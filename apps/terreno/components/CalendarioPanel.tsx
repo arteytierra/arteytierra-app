@@ -245,7 +245,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
               : cal.horas_frio.banda === 'bajo'  ? 'text-sun-600'
               : 'text-moss-700'
             }`}>
-              {`${formatearNumero(cal.horas_frio.total)} h · ${t(LABEL_BANDA_FRIO[cal.horas_frio.banda])}`}
+              {`${formatearNumero(cal.horas_frio.total, locale)} h · ${t(LABEL_BANDA_FRIO[cal.horas_frio.banda])}`}
             </span>
           </div>
           <div className="px-3 py-2 space-y-1.5">
@@ -285,7 +285,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                     : m.tmean > 25 ? 'bg-orange-200 text-orange-800'
                     : 'bg-moss-100 text-moss-700'}`}
                 >
-                  {formatearNumero(m.tmean)}°
+                  {formatearNumero(m.tmean, locale)}°
                 </div>
 
                 {/* Barra de lluvia */}
@@ -298,7 +298,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                     : m.seco      ? 'bg-clay-200/60 text-clay-700'
                     : 'bg-bone-200 text-ink-700/40'}`}
                 >
-                  {formatearNumero(m.precip)}
+                  {formatearNumero(m.precip, locale)}
                 </div>
 
                 {/* Barra de luz — sólo donde el día llega a ser corto. En
@@ -505,7 +505,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
             <div className="px-3 py-2">
               <p className="text-[10px] text-ink-700/60 mb-2">
                 {tr('GDD anual: *{gdd}* °C·día',
-                  { gdd: formatearNumero(gddAnual) },
+                  { gdd: formatearNumero(gddAnual, locale) },
                   s => <span className="font-bold text-moss-700 font-mono">{s}</span>)}
               </p>
               <div className="flex items-end gap-0.5 h-16">
@@ -514,7 +514,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                     <div
                       className="w-full rounded-t-sm bg-moss-400/80"
                       style={{ height: `${Math.round((m.gdd / maxGdd) * 52)}px` }}
-                      title={`${mes(m.index)}: ${formatearNumero(m.gdd)} GDD`}
+                      title={`${mes(m.index)}: ${formatearNumero(m.gdd, locale)} GDD`}
                     />
                     {/* La inicial, del nombre **ya traducido**: la de «Enero» es
                         E y la de «Janeiro» es J. Tomarla antes de traducir deja
@@ -525,7 +525,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
               </div>
               <div className="flex gap-3 mt-1.5 text-[9px] text-ink-700/50 flex-wrap">
                 {gdd.map(m => m.gdd > 0 && (
-                  <span key={m.index} className="font-mono">{mes(m.index)}: {formatearNumero(m.gdd)}</span>
+                  <span key={m.index} className="font-mono">{mes(m.index)}: {formatearNumero(m.gdd, locale)}</span>
                 ))}
               </div>
             </div>
@@ -550,7 +550,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                 className="text-[10px] border border-bone-200 rounded px-1.5 py-0.5 bg-white text-ink-700 focus:outline-none focus:ring-1 focus:ring-moss-500"
               >
                 {cultivos.map(c => (
-                  <option key={c.id} value={c.id}>{`${t(c.nombre)} (Kc ${formatearNumero(c.kc)})`}</option>
+                  <option key={c.id} value={c.id}>{`${t(c.nombre)} (Kc ${formatearNumero(c.kc, locale)})`}</option>
                 ))}
               </select>
             </div>
@@ -586,10 +586,10 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                     {balanceCultivo.map((m, i) => (
                       <tr key={i} className={`border-t border-bone-200/50 ${i % 2 === 0 ? '' : 'bg-bone-50/40'}`}>
                         <td className="px-2 py-1 font-medium text-ink-700">{mes(m.index)}</td>
-                        <td className="px-2 py-1 text-right font-mono text-water-500">{formatearNumero(m.precip_mm)} mm</td>
-                        <td className="px-2 py-1 text-right font-mono text-moss-600">{formatearNumero(m.etc_mm)} mm</td>
+                        <td className="px-2 py-1 text-right font-mono text-water-500">{formatearNumero(m.precip_mm, locale)} mm</td>
+                        <td className="px-2 py-1 text-right font-mono text-moss-600">{formatearNumero(m.etc_mm, locale)} mm</td>
                         <td className={`px-2 py-1 text-right font-mono font-semibold ${m.balance >= 0 ? 'text-moss-700' : 'text-clay-600'}`}>
-                          {m.balance > 0 ? '+' : ''}{formatearNumero(m.balance)}
+                          {m.balance > 0 ? '+' : ''}{formatearNumero(m.balance, locale)}
                         </td>
                       </tr>
                     ))}
@@ -628,12 +628,12 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                     {mes(m.index)}
                     {m.helada && <span className="text-blue-500 text-[10px]">❄</span>}
                   </td>
-                  <td className={`px-2 py-1.5 text-right font-mono ${m.tmin <= 0 ? 'text-blue-600 font-bold' : 'text-blue-500'}`}>{formatearNumero(m.tmin)}°</td>
-                  <td className="px-2 py-1.5 text-right font-mono text-ink-700">{formatearNumero(m.tmean)}°</td>
-                  <td className={`px-2 py-1.5 text-right font-mono ${m.tmax >= 35 ? 'text-orange-600 font-bold' : 'text-orange-500'}`}>{formatearNumero(m.tmax)}°</td>
-                  <td className="px-2 py-1.5 text-right font-mono text-water-500">{formatearNumero(m.precip)} mm</td>
+                  <td className={`px-2 py-1.5 text-right font-mono ${m.tmin <= 0 ? 'text-blue-600 font-bold' : 'text-blue-500'}`}>{formatearNumero(m.tmin, locale)}°</td>
+                  <td className="px-2 py-1.5 text-right font-mono text-ink-700">{formatearNumero(m.tmean, locale)}°</td>
+                  <td className={`px-2 py-1.5 text-right font-mono ${m.tmax >= 35 ? 'text-orange-600 font-bold' : 'text-orange-500'}`}>{formatearNumero(m.tmax, locale)}°</td>
+                  <td className="px-2 py-1.5 text-right font-mono text-water-500">{formatearNumero(m.precip, locale)} mm</td>
                   <td className={`px-3 py-1.5 text-right font-mono font-semibold ${m.balance >= 0 ? 'text-moss-700' : 'text-clay-700'}`}>
-                    {m.balance > 0 ? '+' : ''}{formatearNumero(m.balance)}
+                    {m.balance > 0 ? '+' : ''}{formatearNumero(m.balance, locale)}
                   </td>
                 </tr>
               ))}

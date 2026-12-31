@@ -22,7 +22,7 @@ import type { DatosClima } from '@/lib/clima';
 import { MESES } from '@/lib/clima';
 import { EntradaNumero } from './EntradaNumero';
 import { EscurrimientoTabla } from './EscurrimientoTabla';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 /** Superficies que son ladera y no obra: las únicas que la tabla 8.3 cubre. */
 const SUELO_NATURAL = new Set<TipoSuperficie>(['suelo_pasto', 'suelo_bosque', 'suelo_cultivo']);
@@ -47,6 +47,7 @@ interface Props {
 }
 
 export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, grupoHidro = null, onSnapshot, snapshotInicial }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
   // El nombre de cada fila nace en el idioma de la pantalla y se guarda así: desde
@@ -220,8 +221,8 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
         {resultado && (
           <p className="text-xs text-ink-700/50 text-right">
             {tr('Total consumo: *{consumo_total_litros_dia} L/día · {consumo_anual} m³/año*', {
-              consumo_total_litros_dia: formatearDecimales(resultado.consumo_total_litros_dia, 0),
-              consumo_anual: formatearDecimales(resultado.consumo_anual_m3, 1),
+              consumo_total_litros_dia: formatearDecimales(resultado.consumo_total_litros_dia, 0, locale),
+              consumo_anual: formatearDecimales(resultado.consumo_anual_m3, 1, locale),
             }, (x) => <span className="font-mono font-medium text-ink-900">{x}</span>)}
           </p>
         )}
@@ -237,16 +238,16 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
                 <Droplets className="w-3 h-3" />{t('Captación anual')}
               </p>
               <p className="font-mono text-sm font-bold text-ink-900">
-                {formatearDecimales(resultado.captacion_anual_m3, 1)} m³
+                {formatearDecimales(resultado.captacion_anual_m3, 1, locale)} m³
               </p>
               <p className="text-xs text-ink-700/50">
-                {formatearNumero(resultado.captacion_anual_litros)} L
+                {formatearNumero(resultado.captacion_anual_litros, locale)} L
               </p>
             </div>
             <div className={`rounded-xl p-3 border ${resultado.balance_anual_m3 >= 0 ? 'bg-moss-50 border-moss-200' : 'bg-clay-100 border-clay-200'}`}>
               <p className="text-xs text-ink-700/60 mb-1">{t('Balance anual')}</p>
               <p className={`font-mono text-sm font-bold ${resultado.balance_anual_m3 >= 0 ? 'text-moss-700' : 'text-clay-700'}`}>
-                {resultado.balance_anual_m3 > 0 ? '+' : ''}{formatearDecimales(resultado.balance_anual_m3, 1)} m³
+                {resultado.balance_anual_m3 > 0 ? '+' : ''}{formatearDecimales(resultado.balance_anual_m3, 1, locale)} m³
               </p>
               <p className="text-xs text-ink-700/50">
                 {resultado.meses_deficit === 1
@@ -291,8 +292,8 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
                   {resultado.captacion_por_superficie.map((s, i) => (
                     <tr key={s.id} className={`border-t border-bone-200/50 ${i % 2 === 0 ? '' : 'bg-bone-50/60'}`}>
                       <td className="px-3 py-1.5 text-ink-700 truncate max-w-[120px]">{s.nombre}</td>
-                      <td className="px-2 py-1.5 text-right font-mono text-water-500">{formatearDecimales(s.anual_m3, 1)}</td>
-                      <td className="px-3 py-1.5 text-right font-mono text-ink-700/60">{formatearNumero(s.porcentaje)}%</td>
+                      <td className="px-2 py-1.5 text-right font-mono text-water-500">{formatearDecimales(s.anual_m3, 1, locale)}</td>
+                      <td className="px-3 py-1.5 text-right font-mono text-ink-700/60">{formatearNumero(s.porcentaje, locale)}%</td>
                     </tr>
                   ))}
                 </tbody>
@@ -319,9 +320,9 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
                   {resultado.consumo_por_categoria.map((c, i) => (
                     <tr key={c.id} className={`border-t border-bone-200/50 ${i % 2 === 0 ? '' : 'bg-bone-50/60'}`}>
                       <td className="px-3 py-1.5 text-ink-700 truncate max-w-[100px]">{c.nombre}</td>
-                      <td className="px-2 py-1.5 text-right font-mono text-clay-600">{formatearDecimales(c.litros_dia, 0)}</td>
-                      <td className="px-2 py-1.5 text-right font-mono text-clay-700">{formatearDecimales(c.anual_m3, 1)}</td>
-                      <td className="px-3 py-1.5 text-right font-mono text-ink-700/60">{formatearNumero(c.porcentaje)}%</td>
+                      <td className="px-2 py-1.5 text-right font-mono text-clay-600">{formatearDecimales(c.litros_dia, 0, locale)}</td>
+                      <td className="px-2 py-1.5 text-right font-mono text-clay-700">{formatearDecimales(c.anual_m3, 1, locale)}</td>
+                      <td className="px-3 py-1.5 text-right font-mono text-ink-700/60">{formatearNumero(c.porcentaje, locale)}%</td>
                     </tr>
                   ))}
                 </tbody>
@@ -343,11 +344,11 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
                     <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">{t(tri.nombre)}</p>
                     <p className="text-[9px] text-ink-700/50 mb-1">{t(tri.meses_label)}</p>
                     <p className={`font-mono text-xs font-bold ${ok ? 'text-moss-700' : 'text-clay-700'}`}>
-                      {tri.balance_m3 > 0 ? '+' : ''}{formatearDecimales(tri.balance_m3, 1)} m³
+                      {tri.balance_m3 > 0 ? '+' : ''}{formatearDecimales(tri.balance_m3, 1, locale)} m³
                     </p>
                     <div className="text-[9px] text-ink-700/50 mt-0.5 space-y-0.5">
-                      <div>{t('↓ {captacion} m³ capt.', { captacion: formatearDecimales(tri.captacion_m3, 1) })}</div>
-                      <div>{t('↑ {consumo} m³ cons.', { consumo: formatearDecimales(tri.consumo_m3, 1) })}</div>
+                      <div>{t('↓ {captacion} m³ capt.', { captacion: formatearDecimales(tri.captacion_m3, 1, locale) })}</div>
+                      <div>{t('↑ {consumo} m³ cons.', { consumo: formatearDecimales(tri.consumo_m3, 1, locale) })}</div>
                     </div>
                   </div>
                 );
@@ -430,6 +431,7 @@ function SuperficieRow({
   soloUna: boolean;
   grupoHidro: GrupoHidro | null;
 }) {
+  const locale = useLocale();
   const t = useTextos();
   const oracion = useOracion();
   const inputCls =
@@ -469,7 +471,7 @@ function SuperficieRow({
         {(Object.entries(TIPOS_SUPERFICIE) as [TipoSuperficie, typeof TIPOS_SUPERFICIE[TipoSuperficie]][]).map(
           ([key, info]) => (
             <option key={key} value={key}>
-              {t(info.label)} (C={formatearNumero(coefDeSuperficie(key, grupoHidro).coef)})
+              {t(info.label)} (C={formatearNumero(coefDeSuperficie(key, grupoHidro).coef, locale)})
             </option>
           ),
         )}
@@ -524,6 +526,7 @@ function ConsumoRow({
   onDelete: () => void;
   soloUna: boolean;
 }) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
   const inputCls =
@@ -581,8 +584,8 @@ function ConsumoRow({
       </div>
       <p className="text-xs text-ink-700/50">
         {tr('Total: *{litros} L/día* · *{volumen} m³/año*', {
-          litros: formatearDecimales(totalLitros, 1),
-          volumen: formatearDecimales(totalLitros * 365 / 1000, 1),
+          litros: formatearDecimales(totalLitros, 1, locale),
+          volumen: formatearDecimales(totalLitros * 365 / 1000, 1, locale),
         }, (x, i) => (i === 0 ? <span className="font-mono font-medium text-clay-700">{x}</span> : <span className="font-mono text-ink-700/40">{x}</span>))}
       </p>
       {consumo.tipo !== 'personalizado' && (
@@ -615,6 +618,7 @@ function TanqueCard({
   captacionAnual: number;
   techoNecesario: number | null;
 }) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
   const color = mesesDeficit === 0 ? 'moss' : mesesDeficit <= 3 ? 'sun' : 'clay';
@@ -626,9 +630,9 @@ function TanqueCard({
       <p className="text-xs font-semibold text-ink-700 mb-2">
         {cierra ? t('Tanque / cisterna recomendado') : t('Lo que falta en el año')}
       </p>
-      <p className={`font-mono text-xl font-bold ${txtMap[color]}`}>{formatearDecimales(volumen, 1)} m³</p>
+      <p className={`font-mono text-xl font-bold ${txtMap[color]}`}>{formatearDecimales(volumen, 1, locale)} m³</p>
       <p className="text-xs text-ink-700/60 mt-0.5">{t('= {volumen} litros', {
-        volumen: formatearNumero(Math.round(volumen * 1000)),
+        volumen: formatearNumero(Math.round(volumen * 1000), locale),
       })}</p>
       {diasCobertura > 0 && (
         <p className="text-xs text-ink-700/70 mt-2">
@@ -643,10 +647,10 @@ function TanqueCard({
       {!cierra && (
         <p className="text-xs text-ink-700/70 mt-2 leading-snug">
           {tr('Esto *no es un tanque*: sale de la misma cuenta, pero el año no cierra. Con {captacionAnual} m³ de captación anual, una cisterna más grande que eso no se llena nunca, y el problema no es dónde guardar el agua sino que no llega.', {
-            captacionAnual: formatearDecimales(captacionAnual, 1),
+            captacionAnual: formatearDecimales(captacionAnual, 1, locale),
           })}
           {techoNecesario != null && <>{' '}{tr('Para que cierre con lo que hoy se consume hacen falta unos *{techoNecesario} m²* de superficie captante —la que hay rinde eso—, o bajar el consumo, o traer agua de otro lado.', {
-            techoNecesario: formatearNumero(techoNecesario),
+            techoNecesario: formatearNumero(techoNecesario, locale),
           }, (x) => <b className="font-mono">{x}</b>)}</>}
         </p>
       )}
@@ -711,6 +715,7 @@ function TablaMensual({
   consumo: number[];
   balance: number[];
 }) {
+  const locale = useLocale();
   const t = useTextos();
   return (
     <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
@@ -733,10 +738,10 @@ function TablaMensual({
               return (
                 <tr key={i} className={`border-t border-bone-200/50 ${i % 2 === 0 ? '' : 'bg-bone-50/60'}`}>
                   <td className="px-3 py-1.5 font-medium text-ink-700">{t(mes)}</td>
-                  <td className="px-2 py-1.5 text-right font-mono text-water-500">{formatearDecimales(captacion[i] ?? 0, 1)}</td>
-                  <td className="px-2 py-1.5 text-right font-mono text-clay-700">{formatearDecimales(consumo[i] ?? 0, 1)}</td>
+                  <td className="px-2 py-1.5 text-right font-mono text-water-500">{formatearDecimales(captacion[i] ?? 0, 1, locale)}</td>
+                  <td className="px-2 py-1.5 text-right font-mono text-clay-700">{formatearDecimales(consumo[i] ?? 0, 1, locale)}</td>
                   <td className={`px-3 py-1.5 text-right font-mono font-semibold ${b >= 0 ? 'text-moss-700' : 'text-clay-700'}`}>
-                    {b > 0 ? '+' : ''}{formatearDecimales(b, 1)}
+                    {b > 0 ? '+' : ''}{formatearDecimales(b, 1, locale)}
                   </td>
                 </tr>
               );

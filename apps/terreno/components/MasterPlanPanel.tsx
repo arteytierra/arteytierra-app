@@ -15,7 +15,7 @@ import {
   type ItemPrograma, type TipoItemPrograma, type ElementoMasterPlan, type EspecieGanado,
 } from '@/lib/masterplan';
 import { formatearArea } from '@/lib/dibujos';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { EntradaNumero } from './EntradaNumero';
 import { traducirAviso } from '@/lib/textos';
 import { avisoGuardado, avisosGuardados } from '@/lib/aviso';
@@ -142,6 +142,7 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
   onMarcarAcceso:  () => void;
   onQuitarAcceso:  () => void;
 }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const [tipoNuevo, setTipoNuevo] = useState<TipoItemPrograma>('casa');
@@ -220,7 +221,7 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
             <div className="flex items-center gap-1.5">
               <span className="text-sm leading-none shrink-0">{def.emoji}</span>
               <span className="flex-1 text-[10px] font-semibold text-ink-900 truncate">{t(def.label)}</span>
-              <span className="text-[9px] font-mono font-bold text-moss-700 shrink-0">{formatearArea(dim.area_m2)}</span>
+              <span className="text-[9px] font-mono font-bold text-moss-700 shrink-0">{formatearArea(dim.area_m2, locale)}</span>
               <button onClick={() => quitar(item.id)} className="shrink-0 text-ink-700/25 hover:text-clay-500 transition-colors">
                 <Trash2 className="w-3 h-3" />
               </button>
@@ -305,9 +306,9 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
       {/* ── Total y validación ── */}
       {programa.length > 0 && (
         <div className={`rounded-lg px-2 py-1.5 text-[9px] leading-tight ${excede ? 'bg-clay-50 text-clay-700 border border-clay-200' : 'bg-bone-50 text-ink-700/60'}`}>
-          {tr('Superficie requerida: *{ha} ha*', { ha: formatearDecimales(totalHa, 1) }, x => <strong className="font-mono">{x}</strong>)}
+          {tr('Superficie requerida: *{ha} ha*', { ha: formatearDecimales(totalHa, 1, locale) }, x => <strong className="font-mono">{x}</strong>)}
           {areaPredioHa !== null
-            && tr(' · Predio: *{ha} ha*', { ha: formatearDecimales(areaPredioHa, 1) }, x => <strong className="font-mono">{x}</strong>)}
+            && tr(' · Predio: *{ha} ha*', { ha: formatearDecimales(areaPredioHa, 1, locale) }, x => <strong className="font-mono">{x}</strong>)}
           {excede && t(' — ⚠ el programa no entra completo en el predio')}
         </div>
       )}
@@ -360,6 +361,7 @@ function ResultadoMPRow({ el, def, scoreColor, onConvertir, onDescartar }: {
   onConvertir: () => void;
   onDescartar: () => void;
 }) {
+  const locale = useLocale();
   const t = useTextos();
   const [expandido, setExpandido] = useState(false);
   return (
@@ -368,7 +370,7 @@ function ResultadoMPRow({ el, def, scoreColor, onConvertir, onDescartar }: {
         <span className="text-sm leading-none shrink-0">{def.emoji}</span>
         <div className="flex-1 min-w-0">
           <p className="text-[10px] font-semibold text-ink-900 truncate">{traducirAviso(t, avisoGuardado(el.nombre))}</p>
-          <p className="text-[8px] font-mono text-ink-700/40">{formatearArea(el.area_m2)}</p>
+          <p className="text-[8px] font-mono text-ink-700/40">{formatearArea(el.area_m2, locale)}</p>
         </div>
         <span className="text-[10px] font-bold tabular-nums shrink-0" style={{ color: scoreColor }}>{el.score}%</span>
       </button>

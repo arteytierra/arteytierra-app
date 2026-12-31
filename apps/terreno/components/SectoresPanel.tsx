@@ -17,7 +17,7 @@ import type { Mojon } from '@/lib/types';
 import { centroide } from '@/lib/clima';
 import { calcularRadioArco } from '@/lib/arco_solar';
 import { sugerirViviendas, type ZonaVivienda } from '@/lib/cuencaHidro';
-import { useOracion, useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos } from '@/lib/contextoIdioma';
 
 interface ModoSector {
   tipo:     TipoSector;
@@ -59,6 +59,7 @@ export function SectoresPanel({
   onIniciarDibujo, onFinalizarSector, onCancelarSector, onAplicarSector, onAplicarViviendas,
   inicial, onInputs,
 }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const oracion = useOracion();
   const [menuAbierto,  setMenuAbierto]  = useState(false);
@@ -163,7 +164,7 @@ export function SectoresPanel({
               <div key={i} className="bg-bone-50 rounded-lg px-2.5 py-1.5">
                 <p className="text-[11px] font-semibold text-ink-900 flex items-center justify-between">
                   <span>{t('🏠 Vivienda {n}', { n: i + 1 })}</span>
-                  <span className="font-mono text-moss-700">{formatearNumero(v.score)}%</span>
+                  <span className="font-mono text-moss-700">{formatearNumero(v.score, locale)}%</span>
                 </p>
                 <p className="text-[9px] text-ink-700/55 leading-tight">{t('pend. {pendiente}% · {motivos}', {
                   pendiente: v.pendiente_pct, motivos: v.motivos.slice(0, 3).map(m => t(m)).join(', '),

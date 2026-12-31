@@ -13,7 +13,7 @@ import { analizarTopografiaIntegral, type AnalisisTopoIntegral } from '@/lib/cue
 import type { Mojon } from '@/lib/types';
 import { volumenM3, miles } from '@/lib/unidades';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 /**
  * El análisis integral tarda y descarga relieve: se guarda el resultado para
@@ -39,6 +39,7 @@ interface Props {
 }
 
 export function AnalisisRelievePanel({ mojones, onAplicar, topoLista = true, onIrATopo, onAnalizado, inicial, onInputs }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
   const relieve = useTextoRelieve();
@@ -107,7 +108,7 @@ export function AnalisisRelievePanel({ mojones, onAplicar, topoLista = true, onI
           {/* Represas */}
           <Grupo icono={<Droplets className="w-3.5 h-3.5 text-water-600" />} titulo={t('Represas ({n})', { n: res.represas.length })}>
             {res.represas.map((s, i) => (
-              <Fila key={i} izq={`#${i + 1} · ef. ${formatearNumero(s.eficiencia)}:1`} der={t('{agua} de agua · muro {muro} m³', { agua: volumenM3(s.volumen_agua_m3), muro: miles(s.volumen_muro_m3) })} />
+              <Fila key={i} izq={`#${i + 1} · ef. ${formatearNumero(s.eficiencia, locale)}:1`} der={t('{agua} de agua · muro {muro} m³', { agua: volumenM3(s.volumen_agua_m3, locale), muro: miles(s.volumen_muro_m3, locale) })} />
             ))}
           </Grupo>
 

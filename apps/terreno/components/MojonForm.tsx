@@ -6,7 +6,7 @@ import { parsearDecimal, parsearGMS, parsearPar, parsearUTM } from '@/lib/coorde
 import { importarKML, importarKMZ, importarCSV } from '@/lib/importar';
 import { leerNumeroEscrito } from '@arteytierra/i18n/numeroEscrito';
 import type { Mojon } from '@/lib/types';
-import { useFalla, useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useFalla, useTextos } from '@/lib/contextoIdioma';
 
 type Formato = 'decimal' | 'gms' | 'utm';
 
@@ -18,6 +18,7 @@ interface Props {
 }
 
 export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMojones }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const falla = useFalla();
   const [formato,   setFormato]   = useState<Formato>('decimal');
@@ -62,8 +63,8 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
       if (!coord) { setError(t('Formato inválido. Ejemplo: 31°14\'04"S / 64°07\'24"O')); return; }
     } else {
       // «6.541.200» es como se escribe un Norte, y con `parseFloat` son 6,5 m.
-      const este  = leerNumeroEscrito(utmEste);
-      const norte = leerNumeroEscrito(utmNorte);
+      const este  = leerNumeroEscrito(utmEste, locale);
+      const norte = leerNumeroEscrito(utmNorte, locale);
       if (este === null || norte === null) { setError(t('Ingresá Este y Norte como números.')); return; }
       coord = parsearUTM(utmZona, este, norte);
       if (!coord) { setError(t('Zona o coordenadas UTM inválidas. Ejemplo: Zona 20S, Este 398700, Norte 6541200')); return; }

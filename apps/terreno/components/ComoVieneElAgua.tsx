@@ -133,7 +133,7 @@ export function ComoVieneElAgua({
                     : m.motivo === 'nube' ? t('tapado') : t('muy chico')}
                 </td>
                 <td className="py-1.5 text-right tabular-nums">
-                  {formatearNumero(m.cobertura_clara_pct)} %
+                  {formatearNumero(m.cobertura_clara_pct, locale)} %
                 </td>
               </tr>
             ))}

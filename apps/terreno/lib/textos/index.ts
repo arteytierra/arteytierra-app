@@ -198,6 +198,7 @@
 
 import type { Traductor } from '@arteytierra/i18n/catalogo';
 import type { Locale } from '@arteytierra/i18n/config';
+import { reescribirNumero } from '@arteytierra/i18n/numeros';
 import { paraLeer, sinPartir, UNION_DE_LISTA, UNION_DE_ORACIONES, type Aviso } from '../aviso';
 
 /**
@@ -243,6 +244,27 @@ export function traducirParrafo(
  * nadie.
  */
 export function traducirAviso(t: Traductor, a: AvisoTraducible): string {
+  return cerrar(t, escritoEn(t.locale, a));
+}
+
+/**
+ * Los números que el motor ya escribió, con los signos del idioma.
+ *
+ * Va antes que nada y una sola vez: lo que escribe `paraLeer` ya sale en el
+ * idioma, y pasarlo por acá lo daría vuelta. La clave entra sólo si es un número
+ * pelado —«3,50 m» en una fila de la planilla—, que no es una oración ni está en
+ * ningún catálogo.
+ */
+function escritoEn<A extends AvisoTraducible>(locale: Locale | undefined, a: A): A {
+  if (!locale) return a;
+  const datos = a.datos && Object.fromEntries(Object.entries(a.datos).map(
+    ([k, v]) => [k, typeof v === 'string' ? reescribirNumero(v, locale) : v],
+  ));
+  return { ...a, clave: reescribirNumero(a.clave, locale), ...(datos && { datos }) };
+}
+
+function cerrar(t: Traductor, a: AvisoTraducible): string {
+  const rotulo = (x: string) => t(reescribirNumero(x, t.locale));
   const rotulos: Record<string, string> = {};
   for (const [k, v] of Object.entries(a.rotulos ?? {})) {
     // Una lista se traduce rótulo por rótulo y se une acá: unir es una
@@ -251,8 +273,8 @@ export function traducirAviso(t: Traductor, a: AvisoTraducible): string {
       // La unión también pasa por el traductor: «y» es una palabra y en
       // portugués es «e». Un separador que no lo es —`', '`, `'; '`— no está
       // en el catálogo y vuelve tal cual.
-      ? v.map(x => t(x)).join(t(a.union ?? UNION_DE_LISTA))
-      : t(v as string);
+      ? v.map(rotulo).join(t(a.union ?? UNION_DE_LISTA))
+      : rotulo(v as string);
   }
   return t(a.clave, { ...a.datos, ...rotulos });
 }
@@ -267,5 +289,5 @@ export function traducirAviso(t: Traductor, a: AvisoTraducible): string {
 export function oracionEn(
   t: Traductor, a: Aviso, opciones: { locale?: Locale; decimales?: number } = {},
 ): string {
-  return sinPartir(traducirAviso(t, paraLeer(a, { ...opciones, t })));
+  return sinPartir(cerrar(t, paraLeer(escritoEn(t.locale, a), { ...opciones, t })));
 }

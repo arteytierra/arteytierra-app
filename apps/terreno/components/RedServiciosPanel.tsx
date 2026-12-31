@@ -20,7 +20,7 @@ import {
   Plus, Minus, Calculator, Pencil, Sprout,
 } from 'lucide-react';
 import type { Camino, PerfilElevacion } from '@/lib/caminos';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import {
   analizarLinea, diametroMinimo, calcularBomba, MATERIALES, DIAMETROS, CAUDAL_UNIDADES,
   type ResultadoLinea, type RedAguaResumen, type RedAguaInputs,
@@ -77,6 +77,7 @@ export function RedServiciosPanel({
   caminos, onCargarPerfil, onIrACaminos, onMarcarServicio, riego, onIrARiego,
   onResumen, inicial, onInputs,
 }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -198,11 +199,11 @@ export function RedServiciosPanel({
   // nuevo por render haría que el panel le avisara a la app en cada render.
   const artefactos = demanda.n_total;
   const caudalTexto = useMemo((): RedAguaResumen['caudal'] => {
-    if (modoCaudal !== 'artefactos') return `${formatearNumero(parseFloat(caudal) || 0)} ${t(unidadCaudal.label)}`;
+    if (modoCaudal !== 'artefactos') return `${formatearNumero(parseFloat(caudal) || 0, locale)} ${t(unidadCaudal.label)}`;
     return viviendas > 1
       ? { clave: CAUDAL_DE_ARTEFACTOS.conjunto, datos: { caudal: disenoLs, artefactos, viviendas } }
       : { clave: CAUDAL_DE_ARTEFACTOS.una, datos: { caudal: disenoLs, artefactos } };
-  }, [modoCaudal, caudal, unidadCaudal.label, disenoLs, artefactos, viviendas, t]);
+  }, [modoCaudal, caudal, unidadCaudal.label, disenoLs, artefactos, viviendas, t, locale]);
   const resumen: RedAguaResumen | null = useMemo(() =>
     camino && resultado && Q_m3s > 0 ? {
       camino:            camino.nombre,
@@ -293,7 +294,7 @@ export function RedServiciosPanel({
               {trazasPropias.length > 0 && (
                 <optgroup label={t('Red de {servicio}', { servicio: t(ficha.nombre).toLowerCase() })}>
                   {trazasPropias.map(c => (
-                    <option key={c.id} value={c.id}>{c.nombre} ({c.longitud_m != null ? formatearNumero(c.longitud_m) : '?'} m)</option>
+                    <option key={c.id} value={c.id}>{c.nombre} ({c.longitud_m != null ? formatearNumero(c.longitud_m, locale) : '?'} m)</option>
                   ))}
                 </optgroup>
               )}
@@ -301,7 +302,7 @@ export function RedServiciosPanel({
                 <optgroup label={t('Otras trazas del predio')}>
                   {trazasOtras.map(c => (
                     <option key={c.id} value={c.id}>
-                      {c.nombre} ({c.longitud_m != null ? formatearNumero(c.longitud_m) : '?'} m)
+                      {c.nombre} ({c.longitud_m != null ? formatearNumero(c.longitud_m, locale) : '?'} m)
                       {c.servicio ? ` · ${t(servicioPorId(c.servicio)?.nombre ?? c.servicio)}` : ''}
                     </option>
                   ))}
@@ -533,15 +534,15 @@ export function RedServiciosPanel({
                 <>
                   {/* Resultados */}
                   <div className="grid grid-cols-2 gap-2">
-                    <Stat label={t('Presión en extremo')} value={`${formatearNumero(resultado.presion_final_mca)} m`}
+                    <Stat label={t('Presión en extremo')} value={`${formatearNumero(resultado.presion_final_mca, locale)} m`}
                       color={resultado.presion_final_mca >= (parseFloat(presionMin) || 0) ? 'verde' : 'rojo'} />
-                    <Stat label={t('Presión mínima')} value={`${formatearNumero(resultado.presion_min_mca)} m`}
+                    <Stat label={t('Presión mínima')} value={`${formatearNumero(resultado.presion_min_mca, locale)} m`}
                       sub={`@ ${Math.round(resultado.estacion_min)} m`}
                       color={resultado.presion_min_mca >= (parseFloat(presionMin) || 0) ? 'verde' : 'rojo'} />
-                    <Stat label={t('Velocidad')} value={`${formatearNumero(resultado.velocidad_ms)} m/s`}
+                    <Stat label={t('Velocidad')} value={`${formatearNumero(resultado.velocidad_ms, locale)} m/s`}
                       color={resultado.velocidad_ms > 2 ? 'rojo' : resultado.velocidad_ms < 0.5 ? 'amarillo' : 'verde'} />
-                    <Stat label={t('Pérdida de carga')} value={`${formatearNumero(resultado.perdida_total_m)} m`} />
-                    <Stat label={t('Estática máx.')} value={`${formatearNumero(resultado.presion_estatica_max)} m`}
+                    <Stat label={t('Pérdida de carga')} value={`${formatearNumero(resultado.perdida_total_m, locale)} m`} />
+                    <Stat label={t('Estática máx.')} value={`${formatearNumero(resultado.presion_estatica_max, locale)} m`}
                       sub={t('para clase de caño')} />
                     <Stat label={t('Caño recomendado')} value={`PN ${resultado.pn_recomendado}`} color="moss" />
                   </div>
@@ -592,13 +593,13 @@ export function RedServiciosPanel({
                         {t('Bombeo (si hiciera falta subir el agua)')}
                       </p>
                       <div className="grid grid-cols-2 gap-2">
-                        <Stat label={t('Altura dinámica (TDH)')} value={`${formatearNumero(bomba.altura_dinamica_m)} m`}
+                        <Stat label={t('Altura dinámica (TDH)')} value={`${formatearNumero(bomba.altura_dinamica_m, locale)} m`}
                           sub={t('subida + fricción + presión')} />
-                        <Stat label={t('Potencia eléctrica')} value={`${formatearDecimales(bomba.potencia_elec_w / 1000, 2)} kW`}
+                        <Stat label={t('Potencia eléctrica')} value={`${formatearDecimales(bomba.potencia_elec_w / 1000, 2, locale)} kW`}
                           sub={t('≈ {hp} HP', { hp: bomba.potencia_hp })} />
-                        <Stat label={t('Energía diaria')} value={`${formatearDecimales(bomba.energia_dia_wh / 1000, 1)} kWh`}
+                        <Stat label={t('Energía diaria')} value={`${formatearDecimales(bomba.energia_dia_wh / 1000, 1, locale)} kWh`}
                           sub={t('a 6 h/día')} />
-                        <Stat label={t('Solar FV')} value={`${formatearNumero(bomba.paneles_wp)} Wp`}
+                        <Stat label={t('Solar FV')} value={`${formatearNumero(bomba.paneles_wp, locale)} Wp`}
                           sub={t('~5 h sol pico')} />
                       </div>
                       <p className="text-[9px] text-ink-700/50">
@@ -705,13 +706,14 @@ function ListaArtefactos({ titulo, artefactos, items, onCambiar }: {
  * vivienda, y —cuando el piso muerde— por qué no es el que da la fórmula.
  */
 function BloqueConjunto({ conjunto }: { conjunto: DemandaConjunto }) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
   const g = conjunto.grupos[0];
   if (!g) return null;
   const kv = g.kv;
-  const n3 = (v: number) => formatearHasta(v, 3);
+  const n3 = (v: number) => formatearHasta(v, 3, locale);
 
   return (
     <div className="space-y-1 border-t border-bone-200 pt-1.5">
@@ -875,6 +877,7 @@ function Stat({ label, value, sub, color }: {
 }
 
 function PiezometricaChart({ resultado }: { resultado: ResultadoLinea }) {
+  const locale = useLocale();
   const t = useTextos();
   const W = 320, H = 150, PAD_L = 30, PAD_R = 8, PAD_T = 10, PAD_B = 20;
   const plotW = W - PAD_L - PAD_R, plotH = H - PAD_T - PAD_B;
@@ -903,7 +906,7 @@ function PiezometricaChart({ resultado }: { resultado: ResultadoLinea }) {
         {[yMin, (yMin + yMax) / 2, yMax].map((v, i) => (
           <g key={i}>
             <line x1={PAD_L} y1={yAt(v)} x2={W - PAD_R} y2={yAt(v)} stroke="#eee7dc" strokeWidth={1} />
-            <text x={PAD_L - 3} y={yAt(v) + 3} textAnchor="end" fontSize={7} fill="#9a958c" fontFamily="monospace">{formatearNumero(Math.round(v))}</text>
+            <text x={PAD_L - 3} y={yAt(v) + 3} textAnchor="end" fontSize={7} fill="#9a958c" fontFamily="monospace">{formatearNumero(Math.round(v), locale)}</text>
           </g>
         ))}
         <polygon points={terrenoArea} fill="#8B4513" fillOpacity={0.12} />
@@ -916,7 +919,7 @@ function PiezometricaChart({ resultado }: { resultado: ResultadoLinea }) {
         })()}
         <text x={PAD_L} y={H - 6} fontSize={7} fill="#9a958c" fontFamily="monospace">0</text>
         <text x={W - PAD_R} y={H - 6} textAnchor="end" fontSize={7} fill="#9a958c" fontFamily="monospace">
-          {distMax >= 1000 ? `${formatearDecimales(distMax / 1000, 1)} km` : `${Math.round(distMax)} m`}
+          {distMax >= 1000 ? `${formatearDecimales(distMax / 1000, 1, locale)} km` : `${Math.round(distMax)} m`}
         </text>
       </svg>
     </div>

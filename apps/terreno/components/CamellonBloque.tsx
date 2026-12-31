@@ -7,7 +7,7 @@ import * as turf from '@turf/turf';
 import { recortarGrillaA, type GrillaElevacion } from '@/lib/grillaElevacion';
 import { pendienteMediaPct } from '@/lib/swales';
 import { areaPoligonoM2 } from '@/lib/dibujos';
-import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso, traducirParrafo } from '@/lib/textos';
 import { avisoGuardado } from '@/lib/aviso';
 import {
@@ -72,6 +72,7 @@ function Dato({ rotulo, valor }: { rotulo: string; valor: string }) {
 }
 
 function SalidaBloque({ s }: { s: SalidaResumen }) {
+  const locale = useLocale();
   const t = useTextos();
   // Las dos salidas son dos nombres enteros y no un prefijo con el `cual`
   // pegado: en portugués el género del artículo cambia con el sustantivo.
@@ -87,7 +88,7 @@ function SalidaBloque({ s }: { s: SalidaResumen }) {
         <Dato rotulo={t('Pico')} valor={`${coma(s.caudal_m3s)} m³/s`} />
         <Dato rotulo={t('Largo')} valor={`${coma(s.largo_m)} m`} />
         <Dato rotulo={t('Velocidad')} valor={`${coma(s.velocidad_ms)} m/s`} />
-        <Dato rotulo={t('Excavación')} valor={`${formatearNumero(s.excavacion_m3)} m³`} />
+        <Dato rotulo={t('Excavación')} valor={`${formatearNumero(s.excavacion_m3, locale)} m³`} />
       </div>
       <p className="text-[9px] text-ink-700/55 leading-relaxed">
         {t('Para {area} ha de aporte con CN {cn} y la tormenta de 10 años y 24 h ({lluvia} mm). Esfuerzo sobre el suelo {efectivo} Pa de {admisible} Pa admisibles. Talud de orilla {talud}:1.', {
@@ -119,6 +120,7 @@ export function CamellonBloque({
   parcelas, parcelaId, obtenerGrilla, grupoHidro, lluvia10a24h_mm, textura,
   sueloExpansivo, flujoLaminar = null, onResumen, onAplicar,
 }: Props) {
+  const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
   const [cargando, setCargando] = useState(false);
@@ -206,7 +208,7 @@ export function CamellonBloque({
             <Dato rotulo={t('Pend. terreno')} valor={`${coma(resumen.pendienteTerreno_pct)} %`} />
             <Dato rotulo={t('Superficie')} valor={resumen.superficie_ha != null ? `${coma(resumen.superficie_ha)} ha` : '—'} />
             <Dato rotulo={t('Unidad de drenaje')} valor={resumen.anchoUnidad_m != null ? `${coma(resumen.anchoUnidad_m)} m` : '—'} />
-            <Dato rotulo={t('Surco')} valor={resumen.surco_m != null ? `${formatearNumero(resumen.surco_m)} m` : '—'} />
+            <Dato rotulo={t('Surco')} valor={resumen.surco_m != null ? `${formatearNumero(resumen.surco_m, locale)} m` : '—'} />
             <Dato
               rotulo={t('Yunta')}
               valor={resumen.jornadasYunta

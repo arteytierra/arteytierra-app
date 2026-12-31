@@ -14,7 +14,7 @@ import { ZonificacionGuiadaBloque } from './ZonificacionGuiadaBloque';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
 import type { EntradaUSLE } from '@/lib/usle';
 import type { Mojon } from '@/lib/types';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 interface ModoZona {
   categoria: CategoriaZona;
@@ -43,6 +43,7 @@ export function ZonificacionPanel({
   onIniciarDibujo, onFinalizarZona, onCancelarZona,
   mojones, grilla, zona0, usle,
 }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const [editandoId,   setEditandoId]   = useState<string | null>(null);
   const [categoriaNew, setCategoriaNew] = useState<CategoriaZona>('zona_0');
@@ -194,7 +195,7 @@ export function ZonificacionPanel({
         <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
           <div className="px-3 py-2 border-b border-bone-200">
             <p className="text-xs font-medium text-ink-700">
-              {t('Usos del suelo · {area} ha en total', { area: formatearDecimales(resumen.area_total_zonificada_ha, 4) })}
+              {t('Usos del suelo · {area} ha en total', { area: formatearDecimales(resumen.area_total_zonificada_ha, 4, locale) })}
             </p>
           </div>
           <table className="w-full text-xs">
@@ -215,8 +216,8 @@ export function ZonificacionPanel({
                       <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ background: colorCat }} />
                       {t(cat.label)}
                     </td>
-                    <td className="px-2 py-1.5 text-right font-mono text-ink-900">{formatearDecimales(cat.area_ha, 4)}</td>
-                    <td className="px-3 py-1.5 text-right font-mono text-ink-700/60">{formatearNumero(cat.porcentaje)}%</td>
+                    <td className="px-2 py-1.5 text-right font-mono text-ink-900">{formatearDecimales(cat.area_ha, 4, locale)}</td>
+                    <td className="px-3 py-1.5 text-right font-mono text-ink-700/60">{formatearNumero(cat.porcentaje, locale)}%</td>
                   </tr>
                 );
               })}
@@ -249,6 +250,7 @@ function ZonaRow({
   onUpdate: (campo: Partial<Zona>) => void;
   onDelete: () => void;
 }) {
+  const locale = useLocale();
   const t = useTextos();
   const info        = CATEGORIAS_ZONA[zona.categoria];
   const colorActual = zona.color ?? info.color;
@@ -262,7 +264,7 @@ function ZonaRow({
           <p className="text-xs font-medium text-ink-900 truncate">{zona.nombre}</p>
           <p className="text-[9px] text-ink-700/50">
             {t('{area} ha · {vertices} vértices', {
-              area: formatearDecimales(zona.area_ha, 4), vertices: zona.vertices.length,
+              area: formatearDecimales(zona.area_ha, 4, locale), vertices: zona.vertices.length,
             })}
           </p>
         </div>

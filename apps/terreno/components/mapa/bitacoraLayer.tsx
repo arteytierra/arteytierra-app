@@ -6,7 +6,7 @@ import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { CATEGORIAS_BITACORA, type EntradaBitacora } from '@/lib/bitacora';
 import { urlDeFoto } from '@/lib/bitacoraCliente';
 import { ICONOS_BITACORA, lugaresAnotados } from '@/lib/bitacoraEnMapa';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 import { fechaCorta } from '@/lib/fechaCorta';
 import { crearIconoBitacora } from './iconos';
 
@@ -56,6 +56,7 @@ export function BitacoraLayer({ entradas, interactivo }: {
 }
 
 function Entrada({ entrada: e }: { entrada: EntradaBitacora }) {
+  const locale = useLocale();
   const t = useTextos();
   return (
     <li className="border-bone-200 border-t pt-2.5 text-xs leading-relaxed first:border-t-0 first:pt-0">
@@ -66,7 +67,7 @@ function Entrada({ entrada: e }: { entrada: EntradaBitacora }) {
       {e.medicion_valor !== null && e.medicion_unidad && (
         <div className="text-water-700 mt-1">
           {t('Medido en el campo: {valor} {unidad}', {
-            valor:  formatearNumero(e.medicion_valor, undefined, { decimalesMax: 2 }),
+            valor:  formatearNumero(e.medicion_valor, locale, { decimalesMax: 2 }),
             unidad: e.medicion_unidad,
           })}
         </div>

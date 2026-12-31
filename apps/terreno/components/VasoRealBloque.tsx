@@ -25,10 +25,11 @@ import { formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { Info, TriangleAlert, ArrowDownToLine } from 'lucide-react';
 import { compararConPoligono, type Vaso, type NivelVaso } from '@/lib/vaso';
 import type { ResultadoEmbalse } from '@/lib/cutfill';
-import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import { useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
+import type { Locale } from '@arteytierra/i18n/config';
 
-const n0 = (v: number) => formatearNumero(Math.round(v));
-const ha = (m2: number) => formatearHasta(m2 / 10_000, 2);
+const n0 = (v: number, locale: Locale) => formatearNumero(Math.round(v), locale);
+const ha = (m2: number, locale: Locale) => formatearHasta(m2 / 10_000, 2, locale);
 
 export interface Props {
   vaso:  Vaso;
@@ -40,6 +41,7 @@ export interface Props {
 }
 
 export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
+  const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
   const oracion = useOracion();
@@ -67,9 +69,9 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
           {t('El vaso que encuentra el terreno')}
         </span>
         <span className="shrink-0 font-mono text-[10px] font-bold text-ink-900">
-          {n0(nv.volumen_m3)} m³
+          {n0(nv.volumen_m3, locale)} m³
           <span className="ml-1 font-normal text-ink-700/45">
-            {t('({veces}× el dibujado)', { veces: formatearHasta(cmp.razonVolumen, 2) })}
+            {t('({veces}× el dibujado)', { veces: formatearHasta(cmp.razonVolumen, 2, locale) })}
           </span>
         </span>
       </summary>
@@ -79,19 +81,19 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
         <div className="grid grid-cols-2 gap-1.5 text-[10px]">
           <div className="bg-bone-50 rounded px-2 py-1">
             <span className="text-ink-700/50">{t('Vaso real · agua')}</span><br />
-            <span className="font-mono font-bold text-ink-900">{n0(nv.volumen_m3)} m³</span>
+            <span className="font-mono font-bold text-ink-900">{n0(nv.volumen_m3, locale)} m³</span>
           </div>
           <div className="bg-bone-50 rounded px-2 py-1">
             <span className="text-ink-700/50">{t('Polígono · agua')}</span><br />
-            <span className="font-mono font-bold text-ink-900">{n0(res.volumen_m3)} m³</span>
+            <span className="font-mono font-bold text-ink-900">{n0(res.volumen_m3, locale)} m³</span>
           </div>
           <div className="bg-bone-50 rounded px-2 py-1">
             <span className="text-ink-700/50">{t('Vaso real · espejo')}</span><br />
-            <span className="font-mono font-bold text-ink-900">{ha(nv.area_inundada_m2)} ha</span>
+            <span className="font-mono font-bold text-ink-900">{ha(nv.area_inundada_m2, locale)} ha</span>
           </div>
           <div className="bg-bone-50 rounded px-2 py-1">
             <span className="text-ink-700/50">{t('Polígono · espejo')}</span><br />
-            <span className="font-mono font-bold text-ink-900">{ha(res.area_inundada_m2)} ha</span>
+            <span className="font-mono font-bold text-ink-900">{ha(res.area_inundada_m2, locale)} ha</span>
           </div>
         </div>
 
@@ -105,7 +107,7 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
               {vaso.tipoTope === 'derrame' ? t('Cota de derrame') : t('Límite del relieve disponible')}
             </span>
             <span className="shrink-0 font-mono text-[10px] font-bold text-ink-900">
-              {formatearHasta(vaso.cotaDerrame_m, 1)} m
+              {formatearHasta(vaso.cotaDerrame_m, 1, locale)} m
             </span>
           </div>
           {/* Un muro que no retiene nada no tiene margen ni vertedero: lo que hay
@@ -115,11 +117,11 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
               {vaso.tipoTope === 'derrame'
                 ? <>{porDonde}
                     {!derrama && margen >= 0 && <>{' '}{t('Al nivel actual quedan {margen} m de margen.', {
-                      margen: formatearHasta(margen, 1),
+                      margen: formatearHasta(margen, 1, locale),
                     })}</>}</>
                 : <>{t('El vaso llega al límite de la ventana de relieve antes de encontrar por dónde derramar, así que esa cota es lo que el modelo alcanza a ver y no la cota de derrame del terreno.')}
                     {vaso.cotaVuelta_m !== null && <>{' '}{t('Lo seguro es que arriba de los {cota} m no retiene: ahí el agua le da la vuelta al muro.', {
-                      cota: formatearHasta(vaso.cotaVuelta_m, 1),
+                      cota: formatearHasta(vaso.cotaVuelta_m, 1, locale),
                     })}</>}</>}
             </p>
           )}
@@ -137,11 +139,11 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
         <div className="border-t border-bone-200 pt-2 grid grid-cols-2 gap-1.5 text-[10px]">
           <div className="bg-bone-50 rounded px-2 py-1">
             <span className="text-ink-700/50">{t('Prof. contra el muro')}</span><br />
-            <span className="font-mono font-bold text-ink-900">{formatearNumero(nv.profEnMuro_m)} m</span>
+            <span className="font-mono font-bold text-ink-900">{formatearNumero(nv.profEnMuro_m, locale)} m</span>
           </div>
           <div className="bg-bone-50 rounded px-2 py-1">
             <span className="text-ink-700/50">{t('Prof. máxima del vaso')}</span><br />
-            <span className="font-mono font-bold text-ink-900">{formatearNumero(nv.prof_max_m)} m</span>
+            <span className="font-mono font-bold text-ink-900">{formatearNumero(nv.prof_max_m, locale)} m</span>
           </div>
         </div>
         {nv.prof_max_m > nv.profEnMuro_m && (
@@ -161,7 +163,7 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
           <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
           <span>
             {tr('El vaso real se inunda desde el muro con el método Priority-Flood (Barnes, Lehman y Mulla, 2014: *Computers & Geosciences* 62: 117–127) sobre {celdas} celdas de {paso} m. El polígono dibujado no define el volumen: define de qué lado del muro está el agua. *Los dos números se muestran juntos a propósito*, hasta validar el nuevo con predios medidos; el que sigue alimentando el movimiento de tierra y la simulación anual es el del polígono.', {
-              celdas: n0(nv.celdas), paso: formatearHasta(vaso.paso_m, 0),
+              celdas: n0(nv.celdas, locale), paso: formatearHasta(vaso.paso_m, 0, locale),
             }, (x, i) => (i === 0 ? <i>{x}</i> : <b>{x}</b>))}
           </span>
         </p>

@@ -4,7 +4,7 @@ import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { useState, useEffect } from 'react';
 import { Trees, MapPin, ArrowRight } from 'lucide-react';
 import type { ResultadoSilvo, OpcionesSilvo } from '@/lib/silvopastura';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 /** Lo que el usuario ajusta acá; se guarda para no perderlo al cambiar de pestaña. */
 export interface SilvoInputs { intervaloV: number; espaciamiento: number }
@@ -91,11 +91,12 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
   label: string; sufijo: string; value: number; min: number; max: number; step: number;
   onChange: (v: number) => void; ayuda: string;
 }) {
+  const locale = useLocale();
   return (
     <label className="block">
       <span className="flex items-center justify-between text-[11px] text-ink-700/80">
         <span>{label}</span>
-        <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(value)}{sufijo && ` ${sufijo}`}</span>
+        <span className="tabular-nums font-semibold text-ink-900">{formatearNumero(value, locale)}{sufijo && ` ${sufijo}`}</span>
       </span>
       <input type="range" min={min} max={max} step={step} value={value}
         onChange={e => onChange(+e.target.value)} className="w-full accent-green-800 mt-1" />
@@ -105,9 +106,10 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
 }
 
 function Stat({ n, u }: { n: number; u: string }) {
+  const locale = useLocale();
   return (
     <div className="rounded-md bg-white/70 py-1.5">
-      <div className="text-[15px] font-bold text-green-900 tabular-nums leading-none">{formatearNumero(n)}</div>
+      <div className="text-[15px] font-bold text-green-900 tabular-nums leading-none">{formatearNumero(n, locale)}</div>
       <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
     </div>
   );

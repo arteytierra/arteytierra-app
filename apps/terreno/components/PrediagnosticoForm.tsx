@@ -8,7 +8,7 @@ import { parsearDecimal } from '@/lib/coordenadaDecimal';
 import { leerNumeroEscrito } from '@arteytierra/i18n/numeroEscrito';
 import { MarcaCastellano } from '@/components/MarcaCastellano';
 import { useLocale, useTextos } from '@/lib/contextoIdioma';
-import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
+import type { Locale } from '@arteytierra/i18n/config';
 
 /**
  * El formulario del prediagnóstico y su resultado.
@@ -109,7 +109,7 @@ export function PrediagnosticoForm() {
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const ha = leerNumeroEscrito(superficie);
+    const ha = leerNumeroEscrito(superficie, locale);
     const punto = parsearDecimal(lat, lng);
     if (!punto) {
       setError(t('Elegí un lugar de la lista o escribí la latitud y la longitud, por ejemplo -31,42 y -64,18.'));
@@ -222,7 +222,7 @@ export function PrediagnosticoForm() {
               {t('El agua que cae')}
             </h2>
             <p className="text-ink-700/75 mt-2 text-sm">
-              {p.lat.toFixed(4)}, {p.lng.toFixed(4)} · {formatearNumero(p.superficie_ha)} ha
+              {p.lat.toFixed(4)}, {p.lng.toFixed(4)} · {formatearNumero(p.superficie_ha, locale)} ha
             </p>
             <dl className="mt-5 grid gap-5 sm:grid-cols-3">
               <div>
