@@ -37,35 +37,22 @@ bioma: 78 de bosque húmedo tropical, 40 de desierto, 33 de pastizal de montaña
 33 de bosque templado latifoliado, 32 de tundra, 31 de sabana, 19 de pastizal
 templado y 13 mediterráneas.
 
-## 1. Esperan una decisión de Jonatan, porque cambian un número impreso
+## 1. Los cinco números que esperaban una decisión: hechos
 
-| Qué | Hoy | Propuesta |
+Se aplicaron el 31/12/2026:
+
+| Qué | Antes | Ahora |
 |---|---|---|
-| Equivalente vaca del caprino en `lib/categorias.ts` | 0,12, sin fuente | 0,17, que es lo que ya usa el plan (`lib/masterplan.ts`) y lo que publica INTA Bariloche (Somlo y Bonvissuto, 2006) |
-| «El goteo puede ahorrar 30–40 %» en `lib/riego.ts` | sin fuente | lo que da la tabla de eficiencias de la propia app: 17 % contra aspersión, 28 % contra cañón, 39 % contra surco |
-| Día pico del riego en `lib/balanceAgua.ts` | sale de la lámina neta, y el total del año de la bruta | la bruta en los dos: en surco, hoy el pico sale casi a la mitad |
-| Red de agua | se dimensiona con el caudal repartido en 24 horas, y la casilla de las horas de riego arranca apagada | prenderla por defecto |
-| Redondeo de las alturas en `/api/dem` | a 10 cm en todas las fuentes menos Uruguay | al milímetro en todas |
+| Equivalente vaca del caprino | 0,12, sin fuente | 0,17 (Somlo y Bonvissuto, INTA Bariloche, 2006), con la aclaración de que su vaca es de 450 kg |
+| Lo que ahorra el goteo | «30–40 %», sin fuente | 17 % contra aspersión, 28 % contra cañón, 39 % contra surco: sale de la tabla de eficiencias |
+| Día pico del riego en la reserva | lámina neta | lámina bruta, como el total del año |
+| Red de agua | caudal repartido en 24 horas | caudal de las horas de riego, salvo que se diga que hay un tanque |
+| Alturas en `/api/dem` | a 10 cm | al milímetro, y lo guardado a 10 cm no se vuelve a servir |
 
-Lo del redondeo se midió el 31/12/2026 con GLO-30 en tres lugares (Traslasierra,
-Pergamino y Junín) y la grilla que la app usa por defecto, de 100 nodos por lado. En
-un predio chico los nodos quedan tan juntos que varios vecinos comparten la misma
-altura redondeada, y ahí el agua se para:
-
-| Predio | Celdas sin salida de agua, hoy | Con las alturas al milímetro |
-|---|---|---|
-| 0,5 ha | 50 a 72 % | casi ninguna |
-| 2 ha | 20 a 39 % | casi ninguna |
-| 10 ha | 5 a 14 % | casi ninguna |
-| 20 ha | 3 a 9 % | casi ninguna |
-| 100 ha | 2 a 5 % | casi ninguna |
-
-La línea principal de escurrimiento sale cortada: en 2 ha de pampa ondulada junta 149
-celdas en vez de 3.305. La pendiente media casi no cambia, y la máxima se exagera (en
-media hectárea, 24,9 % en vez de 14,1 %). Mueve swales, keyline, sitios de represa y
-la pendiente máxima de los predios de menos de unas 20 ha, incluidos informes ya
-hechos. Es una línea en `app/api/dem/route.ts`; las grillas guardadas se renuevan
-solas a los treinta días.
+Lo de las alturas se midió con GLO-30 en tres lugares y la grilla de 100 nodos por lado:
+a 10 cm quedaban sin salida de agua entre 50 y 72 % de las celdas en media hectárea, 20 a
+39 % en 2 ha, 5 a 14 % en 10 ha y 2 a 5 % en 100 ha. Mueve swales, keyline, sitios de
+represa y pendiente máxima en los predios de menos de unas 20 ha.
 
 ## 2. Sólo los puede hacer Jonatan
 
@@ -73,7 +60,8 @@ solas a los treinta días.
   `ENABLE_LOCALES=pt` en `terreno` y se vuelve a deployar.
 - Cuándo se abre acequia: sacar `PORTON_LLAVE`, o sumar gente a `PORTON_CUENTAS`.
 - Volver privado el repositorio `arteytierra-app`.
-- El segundo registro A del dominio en GoDaddy.
+- El segundo registro A del dominio en GoDaddy es un respaldo, no una falla: el 31/12
+  los tres dominios resolvían y contestaban. Lo que se ve es el 404 del portón.
 - Probar una compra real y el anual de Estudio por Mercado Pago, y confirmar la
   URL de los avisos de pago en los dos paneles.
 - Las banderas que faltan: `CHAT_SITIO_ENABLED` en la web, y `SATELITE_ENABLED`
@@ -125,6 +113,8 @@ solas a los treinta días.
 - **`MapaTerrenoApp.tsx`** tiene unas 4.160 líneas de un techo de 4.200: lo próximo que
   se le agregue obliga a sacar algo a un hook. El plan está en
   `apps/terreno/PLAN-fase1-modularizacion.md`.
+- **El inglés**: el plan está en `PLAN_INGLES_ACEQUIA.md`. Se empieza por los números,
+  no por las palabras.
 - **Dependencias con salto de versión mayor**: zod 4 y maplibre 5.
 - **Pedidos de cambio superados** en GitHub: 11, 12, 13, 22 y 26.
 - **El esquema `respaldo_20260908`** sigue en la base. Borrarlo lo decide Jonatan.

@@ -383,6 +383,7 @@ export const FORMAS = {
       intervalo_dias: 'numero', lamina_neta_mm: 'numero',
     },
     siEsta: {
+      bruto_pico_mm_dia: 'numero',
       caudal_operativo_ls: 'numero', horas_dia: 'numero',
       conduccion: { forma: { exige: {
         como: 'objeto', eficiencia: 'numero', eficiencia_total: 'numero',

@@ -178,15 +178,18 @@ export const CATEGORIAS: CategoriaAnimal[] = [
     ev: 0.60, pesoVivo_kg: 150, agua_l_dia: 25, fuente: `${AACREA} — incluye leche y pasto`,
   },
 
-  // ── Sin fuente auditada ────────────────────────────────────────────────────
-  // Las dos filas que siguen vienen de la tabla anterior de la app y no están en
-  // la fuente de equivalencias. Se conservan para no romper los proyectos
-  // guardados, pero lo dicen en pantalla.
+  // ── Las que no están en Cocimano y otros (1975) ───────────────────────────
+  // El caprino tenía 0,12, heredado y sin fuente. El 0,17 es el que publica INTA
+  // Bariloche y el que ya usaba el plan (`EQUIV_EV` de `masterplan.ts`; una
+  // prueba los mantiene iguales). Ojo con la unidad: la de ellos es una vaca de
+  // 450 kg y 12 kg de MS por día, y no se convirtió porque la fuente no da la
+  // energía con la que se define el EV de acá.
+  // https://www.produccion-animal.com.ar/produccion_y_manejo_pasturas/pastoreo%20sistemas/118-SIMPATRICAS.pdf
   {
     id: 'caprino', especie: 'caprino', nombre: 'Caprinos',
-    ev: 0.12, pesoVivo_kg: 45, agua_l_dia: 5,
-    fuente: 'Sin fuente publicada — valor heredado de la tabla anterior de acequia',
-    nota: 'El coeficiente no está auditado. El caprino además ramonea: come arbustos que el EV, pensado para forraje de pastizal, no representa bien.',
+    ev: 0.17, pesoVivo_kg: 45, agua_l_dia: 5,
+    fuente: 'Somlo y Bonvissuto (2006), INTA Bariloche — «Factores de conversión entre caprinos y especies simpátricas en sierras y mesetas occidentales»',
+    nota: 'El valor sale de sierras y mesetas de la Patagonia y está medido contra una vaca de 450 kg que come 12 kg de materia seca por día, algo más pesada que la de acá. El caprino además ramonea: come arbustos que el EV, pensado para forraje de pastizal, no representa bien.',
   },
   {
     id: 'porcino', especie: 'porcino', nombre: 'Porcinos',

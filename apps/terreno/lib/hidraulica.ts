@@ -60,7 +60,8 @@ export interface RedAguaInputs {
   /**
    * El riego sale directo del caño, sin un tanque en el sector que se llene las
    * 24 horas. Entonces el caño lleva el caudal de las horas de riego y no el
-   * continuo: con 8 horas por día, el triple.
+   * continuo: con 8 horas por día, el triple. Sin dato vale que sí: es el caso
+   * que pide el caño más grande, y un caño de más se paga una sola vez.
    */
   riegoDirecto?: boolean;
   /**

@@ -5,7 +5,7 @@ import { haDeBBox } from '@/lib/coordenadas';
 import { obtenerGrillaDEM } from '@/lib/elevacion/grilla';
 import { atribucionDe } from '@/lib/elevacion/atribucion';
 import { diagnosticarMuestreo } from '@/lib/elevacion/muestreo';
-import type { BBox, FuenteDEM } from '@/lib/elevacion/tipos';
+import type { BBox } from '@/lib/elevacion/tipos';
 
 // geotiff (lectura de COG por range request) requiere Node runtime.
 export const runtime = 'nodejs';
@@ -27,12 +27,11 @@ const MAX_NODOS = 90_000;            // tope de tamaño de grilla (cols × rows)
  * celdas contra el 0 % del dato crudo, y la mayor acumulación pasa de 3.305 a
  * 149; en 100 ha, de 219 a 145. A 1 mm ya no se distingue del crudo.
  *
- * Las fuentes que ya estaban siguen en 10 cm **a propósito**: corregirlas mueve
- * escorrentías, swales y sitios de represa de informes ya entregados, y eso lo
- * decide Jonatan. Uruguay es nueva y arranca bien.
+ * Hasta el 31/12/2026 todas menos Uruguay viajaban a 10 cm. Los milímetros no
+ * son precisión de la medición: son los que hacen falta para que la ladera
+ * interpolada entre dos píxeles no se vuelva una escalera.
  */
-const DECIMALES_COTA = 1;
-const DECIMALES_COTA_POR_FUENTE: Partial<Record<FuenteDEM, number>> = { ideuy: 3 };
+const DECIMALES_COTA = 3;
 
 /**
  * Grilla densa de elevación GLO-30 sobre un bbox. Devuelve `elev` row-major
@@ -59,7 +58,8 @@ export async function GET(req: Request) {
     return new Response(JSON.stringify({ ok: false, error: 'grilla inválida' }), { status: 400, headers: HDRS });
 
   const bbox: BBox = [w, s, e, n];
-  const dbKey = await claveHash('dem', `${w.toFixed(5)},${s.toFixed(5)},${e.toFixed(5)},${n.toFixed(5)}|${cols}x${rows}`);
+  // `dem3`: lo guardado con `dem` está redondeado a 10 cm y no se vuelve a servir.
+  const dbKey = await claveHash('dem3', `${w.toFixed(5)},${s.toFixed(5)},${e.toFixed(5)},${n.toFixed(5)}|${cols}x${rows}`);
 
   const hit = await cacheGet<{ raw: string }>(dbKey);
   if (hit?.raw) return new Response(hit.raw, { status: 200, headers: HDRS });
@@ -68,7 +68,7 @@ export async function GET(req: Request) {
   if (!grilla)
     return new Response(JSON.stringify({ ok: false, error: 'sin datos GLO-30' }), { status: 502, headers: HDRS });
 
-  const escala = 10 ** (DECIMALES_COTA_POR_FUENTE[grilla.fuente] ?? DECIMALES_COTA);
+  const escala = 10 ** DECIMALES_COTA;
   const elev = Array.from(grilla.elev, v => Number.isFinite(v) ? Math.round(v * escala) / escala : null);
   const diag = diagnosticarMuestreo(grilla);
   const payload = JSON.stringify({

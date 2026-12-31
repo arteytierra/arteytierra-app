@@ -75,10 +75,17 @@ describe('un predio en Uruguay', () => {
   });
 });
 
-describe('las fuentes que ya estaban', () => {
-  it('SIGUEN MANDANDO UN DECIMAL HASTA QUE SE DECIDA OTRA COSA', async () => {
+describe('el relieve global', () => {
+  it('TAMBIÉN VIAJA AL MILÍMETRO: A 10 CM LA LADERA ERA UNA ESCALERA', async () => {
     ideuy.mockResolvedValue(null);
     const r = await pedir(-56.5, -32.5);
-    expect(r.elev.every(v => v != null && Math.abs(v * 10 - Math.round(v * 10)) < 1e-6)).toBe(true);
+    expect(r.elev.every(v => v != null && Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-6)).toBe(true);
+    expect(r.elev.some(v => Math.abs(v! * 10 - Math.round(v! * 10)) > 1e-3)).toBe(true);
+  });
+
+  it('NO SIRVE LO QUE QUEDÓ GUARDADO A 10 CM', async () => {
+    ideuy.mockResolvedValue(null);
+    await pedir(-56.5, -32.5);
+    expect(cacheSet.mock.calls.at(-1)![0]).toMatch(/^dem3\|/);
   });
 });

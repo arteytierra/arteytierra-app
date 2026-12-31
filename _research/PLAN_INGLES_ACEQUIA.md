@@ -1,0 +1,107 @@
+# acequia en inglés: el plan
+
+Escrito el 31/12/2026, con el código de ese día. El plan general de idiomas y todo lo
+que se aprendió con el portugués están en `PLAN_IDIOMAS_ACEQUIA.md`; acá va sólo lo
+que el inglés tiene de distinto.
+
+## De dónde se parte
+
+| | Estado |
+|---|---|
+| La landing `acequia.app` | ya está en inglés desde el 28/11/2026 (`/en`), detrás del portón |
+| arteytierra.org | tiene inglés publicado, sin la ficha de acequia |
+| La app | no existe en inglés |
+| La maquinaria (catálogo, selector, pruebas de cobertura) | hecha con el portugués; sirve igual |
+
+El catálogo portugués tiene 7.321 oraciones, unas 92.700 palabras de castellano. **Ése es
+el tamaño del catálogo inglés**, y es el mismo corpus: no hay que volver a buscar qué se
+traduce.
+
+## Lo que el portugués no tuvo que resolver: los números
+
+En castellano y en portugués el punto separa los miles y la coma los decimales. En
+inglés es al revés. Con sólo traducir las palabras, un lector vería «1.418 m³» y leería
+un metro cúbico y pico en vez de mil cuatrocientos.
+
+- **Lo que se imprime.** Hay unas 1.020 llamadas a los tres formateadores en `lib/`,
+  `components/`, `app/` y `hooks/`, y apenas unas veinte reciben el idioma. Las demás
+  escriben a la argentina.
+- **Lo que se tipea.** `leerNumeroEscrito` lee «1,200» como 1,2. Una persona que
+  escribe en inglés 1,200 metros calcularía con mil veces menos. Son siete archivos,
+  y uno (`EntradaNumero`) cubre casi todos los campos.
+- **Las 97 oraciones del catálogo con una coma decimal adentro** («0,8 %»), que hay que
+  pasar a punto sin cambiar el número.
+
+Por eso la fase 1 es ésta y no la traducción, y por eso el inglés no se prende por partes.
+
+## Las fases
+
+### 1. Los números, sin una sola palabra en inglés
+
+1. Que los formateadores reciban el idioma: en los paneles, desde el contexto; en los
+   motores, mandando el número como número y dejando que la pantalla lo escriba, que es
+   lo que ya hace `paraLeer`.
+2. Que los campos lean según el idioma: en inglés «1,200» es mil doscientos y «0.5»,
+   medio.
+3. Una prueba que dibuje los paneles y el informe en inglés y falle si aparece un
+   número a la argentina, y otra que recorra lo que se tipea en los dos sentidos.
+
+El castellano y el portugués no cambian: las pruebas que ya existen lo garantizan. Se
+publica sola.
+
+### 2. El glosario
+
+Antes de traducir, unas 200 palabras de oficio con su fuente (USDA NRCS, FAO, Yeomans),
+como `GLOSARIO_PT_ACEQUIA.md`. Las que más engañan: *represa* (*farm dam* en Australia y
+Sudáfrica, *farm pond* en Estados Unidos), *vaso* (*reservoir*), *vertedero* (*spillway*),
+*monte* (*woodland* o *orchard*), *equivalente vaca* (no es el *animal unit* de Estados
+Unidos: la definición cambia), y los nombres comunes de las especies, que se buscan y no
+se traducen.
+
+### 3. El catálogo, en cuatro tandas
+
+Cada una con sus pruebas y publicada con el inglés apagado:
+
+1. cuenta, marco del mapa, capas y mensajes de error;
+2. clima, suelo, agua, riego y represa;
+3. producción, diseño, plano, materiales y las entregas de papel;
+4. el informe, la guía y las legales, donde sigue rigiendo el castellano.
+
+Los catálogos van en archivos aparte, así que quien usa la app en castellano no baja nada
+de más.
+
+### 4. Leerlo solo
+
+Una pasada leyendo únicamente el inglés, sin el castellano al lado: en portugués, así
+aparecieron 192 textos para corregir que ninguna prueba veía. Después, la app en local,
+pantalla por pantalla.
+
+### 5. Un lector del oficio, y prender
+
+`ENABLE_LOCALES=pt,en` en el proyecto `terreno` y volver a publicar.
+
+### 6. Las fichas del territorio, cuando haya usuarios
+
+Las cerca de 380 fichas quedan en castellano con la marca «ES», igual que en portugués. Se
+traducen por país y según de dónde venga la gente: Estados Unidos y Canadá primero, que
+son 68 fichas en los dos archivos de esos territorios y unas 15.000 palabras.
+
+## Lo que decide Jonatan
+
+1. **Unidades.** Recomendado: arrancar en métrico, que sirve en el Reino Unido, Irlanda,
+   Australia, Nueva Zelanda, Canadá, Sudáfrica y la India. Estados Unidos pide acres,
+   pies y pulgadas: es otro trabajo, toca cada pantalla y cada campo, y conviene hacerlo
+   sólo si se le va a vender a ese mercado.
+2. **Qué inglés.** Recomendado: ortografía británica, que es la de la landing («metres») y
+   la de los países que trabajan en métrico, con términos que se entiendan también en
+   Estados Unidos. Los números se escriben igual en los dos.
+3. **Quién lo lee.** Hace falta una persona del oficio con inglés nativo, por lo menos para
+   el glosario y un informe entero.
+
+## Lo que no haría
+
+- Prender el inglés con los números a la argentina, ni siquiera de prueba.
+- Traducir las fichas de entrada: son contenido con fuentes, y sin quien las revise un
+  error no se ve.
+- Copiar las pantallas a una carpeta en inglés: en arteytierra.org esas copias se
+  desfasaron.

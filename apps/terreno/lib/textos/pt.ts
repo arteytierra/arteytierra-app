@@ -10295,8 +10295,8 @@ export const pt: Catalogo = {
     'Pico de irrigação em {mes}: {neto} mm/dia líquidos ({bruto} mm/dia brutos com eficiência {eficiencia} %).',
   'El sistema necesita {necesita} h/día en el pico pero hay {hay} h disponibles: subí el caudal, agregá líneas o dividí el sector en turnos.':
     'O sistema precisa de {necesita} h/dia no pico mas há {hay} h disponíveis: suba a vazão, adicione linhas ou divida o setor em turnos.',
-  'Sistema de baja eficiencia: el goteo puede ahorrar 30–40 % de agua en clima seco y ventoso.':
-    'Sistema de baixa eficiência: o gotejamento pode economizar 30–40 % de água em clima seco e ventoso.',
+  'Sistema de baja eficiencia: para la misma lámina neta, el goteo pide un {ahorro} % menos de agua.':
+    'Sistema de baixa eficiência: para a mesma lâmina líquida, o gotejamento pede {ahorro} % menos de água.',
   'Turno de riego todos los días, con lámina neta de {lamina} mm (agua útil de la zona radicular).':
     'Turno de rega todos os dias, com lâmina líquida de {lamina} mm (água disponível da zona das raízes).',
   'Turno de riego cada {dias} días aproximadamente, con lámina neta de {lamina} mm (agua útil de la zona radicular).':
@@ -10690,8 +10690,8 @@ export const pt: Catalogo = {
     'Com trabalho pesado a tabela chega a 1,6–2,0 EV conforme o peso.',
   'Equino en crecimiento (hasta 3 años)': 'Equino em crescimento (até 3 anos)',
   'Potrillo hasta el destete': 'Potro até o desmame',
-  'El coeficiente no está auditado. El caprino además ramonea: come arbustos que el EV, pensado para forraje de pastizal, no representa bien.':
-    'O coeficiente não está auditado. O caprino, além disso, come folhas e brotos de arbustos, que o EV, pensado para a forragem do campo nativo, não representa bem.',
+  'El valor sale de sierras y mesetas de la Patagonia y está medido contra una vaca de 450 kg que come 12 kg de materia seca por día, algo más pesada que la de acá. El caprino además ramonea: come arbustos que el EV, pensado para forraje de pastizal, no representa bien.':
+    'O valor vem de serras e planaltos da Patagônia e foi medido contra uma vaca de 450 kg que come 12 kg de matéria seca por dia, um pouco mais pesada que a daqui. O caprino, além disso, come folhas e brotos de arbustos, que o EV, pensado para a forragem do campo nativo, não representa bem.',
   'No se cuenta en la carga del campo: el cerdo casi no pastorea y cubre su requerimiento con grano o descarte, así que un coeficiente EV diría que compite por el pasto cuando no lo hace. Suma en el agua, no en el forraje.':
     'Não conta na carga do campo: o suíno quase não pastoreia e cobre a sua exigência com grão ou descarte, então um coeficiente EV diria que ele compete pelo pasto quando não compete. Soma na água, não na forragem.',
 
@@ -11992,6 +11992,8 @@ export const pt: Catalogo = {
     'A vazão e o volume são os que têm de chegar ao setor: não descontam o que se perde no caminho desde a fonte.',
   'El riego sale *directo del caño*, sin un tanque en el sector: {ls} L/s durante {horas} h por día.':
     'A irrigação sai *direto do cano*, sem uma caixa no setor: {ls} L/s durante {horas} h por dia.',
+  'Si el sector va a tener un tanque que se llena las 24 horas, desmarcalo: alcanza con {ls} L/s.':
+    'Se o setor vai ter uma caixa que se enche nas 24 horas, desmarque: bastam {ls} L/s.',
   'Con {ls} L/s el caño tiene que correr las 24 horas y juntar el agua en un tanque en el sector. Si no va a haber tanque, marcalo: el agua del día pasa en {horas} h y hace falta un caño más grande.':
     'Com {ls} L/s o cano tem de correr as 24 horas e juntar a água em uma caixa no setor. Se não vai haver caixa, marque: a água do dia passa em {horas} h e é preciso um cano maior.',
   'Si el riego va por turnos, cargá sólo los emisores del turno que corre y no los de todos los sectores: el caudal de un sistema sale de regar toda la superficie adentro del intervalo, con los sectores turnándose (FAO, «Handbook on Pressurized Irrigation Techniques», 2007, capítulo 6).':

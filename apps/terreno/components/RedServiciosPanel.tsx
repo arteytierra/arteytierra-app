@@ -89,7 +89,7 @@ export function RedServiciosPanel({
   const [modoCaudal, setModoCaudal] = useState<'artefactos' | 'manual'>(inicial?.modoCaudal ?? 'artefactos');
   const [items, setItems]           = useState<ItemArtefacto[]>(inicial?.artefactos ?? []);
   const [sumarRiego, setSumarRiego] = useState(inicial?.sumarRiego ?? false);
-  const [riegoDirecto, setRiegoDirecto] = useState(inicial?.riegoDirecto ?? false);
+  const [riegoDirecto, setRiegoDirecto] = useState(inicial?.riegoDirecto ?? true);
   /**
    * Cuántas viviendas iguales cuelga esta red. 1 = la de siempre, y entonces el
    * cálculo es el que ya había. Con más de una entra el segundo nivel de
@@ -419,6 +419,11 @@ export function RedServiciosPanel({
                             })}
                           </span>
                         </label>
+                        {riegoDirecto && (
+                          <p className="text-[9px] text-ink-700/60 leading-relaxed">
+                            {t('Si el sector va a tener un tanque que se llena las 24 horas, desmarcalo: alcanza con {ls} L/s.', { ls: riego.caudal_ls })}
+                          </p>
+                        )}
                         {!riegoDirecto && (
                           <p className="text-[9px] text-clay-700/80 leading-relaxed">
                             {t('Con {ls} L/s el caño tiene que correr las 24 horas y juntar el agua en un tanque en el sector. Si no va a haber tanque, marcalo: el agua del día pasa en {horas} h y hace falta un caño más grande.', {

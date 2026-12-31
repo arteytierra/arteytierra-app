@@ -51,7 +51,7 @@ const rodeo = (cabezas: number): Rodeo => ({
 
 const riego = (over: Partial<RiegoResumen> = {}): RiegoResumen => ({
   cultivo: 'Huerta', sistema: 'Goteo', area_ha: 0.1, mes_pico: 'ene',
-  neto_pico_mm_dia: 5, caudal_continuo_ls: 0.1, volumen_anual_m3: 730,
+  neto_pico_mm_dia: 5, bruto_pico_mm_dia: 5.56, caudal_continuo_ls: 0.064, volumen_anual_m3: 730,
   intervalo_dias: 2, lamina_neta_mm: 12,
   ...over,
 });
@@ -153,11 +153,25 @@ describe('reunirDemandas · el pico, que es con lo que se dimensiona la racha', 
   });
 
   it('el pico del riego es la lámina del mes de más demanda, no el anual/365', () => {
-    // 5 mm/día sobre 1 ha son 50 m³/día = 50.000 L, contra 2.000 L de promedio.
-    const d = reunirDemandas({ riego: riego({ area_ha: 1, neto_pico_mm_dia: 5, volumen_anual_m3: 730 }) });
+    // 5 mm/día brutos sobre 1 ha son 50 m³/día = 50.000 L, contra 2.000 L de promedio.
+    const d = reunirDemandas({ riego: riego({ area_ha: 1, bruto_pico_mm_dia: 5, volumen_anual_m3: 730 }) });
     const a = d.aportes[0]!;
     expect(a.l_dia).toBeCloseTo(2000, 0);
     expect(a.pico_l_dia).toBeCloseTo(50_000, 0);
+  });
+
+  it('EL DÍA PICO LLEVA LO QUE PIERDE EL MÉTODO: EN SURCO, CASI EL DOBLE DE LA NETA', () => {
+    // Surco, 55 %: para que la planta reciba 5 mm hay que largar 9,09.
+    const d = reunirDemandas({ riego: riego({ area_ha: 1, neto_pico_mm_dia: 5, bruto_pico_mm_dia: 9.09 }) });
+    expect(d.pico_l_dia).toBeCloseTo(50_000 / 0.55, -2);
+  });
+
+  it('un riego guardado antes, sin la lámina bruta, la saca del caudal continuo', () => {
+    // 90,9 m³ por día repartidos en 86.400 segundos son 1,052 L/s.
+    const d = reunirDemandas({ riego: riego({
+      area_ha: 1, neto_pico_mm_dia: 5, bruto_pico_mm_dia: undefined, caudal_continuo_ls: 1.052,
+    }) });
+    expect(d.pico_l_dia).toBeCloseTo(90_900, -2);
   });
 
   it('con acequia de tierra la reserva pone lo que sale de la fuente', () => {
@@ -182,7 +196,7 @@ describe('reunirDemandas · el pico, que es con lo que se dimensiona la racha', 
   it('el pico nunca queda por debajo del promedio', () => {
     const d = reunirDemandas({
       captacion: captacion([categoria('c1', 'Casa', 'domestico', 320)]),
-      riego:     riego({ neto_pico_mm_dia: 0, area_ha: 0 }),
+      riego:     riego({ neto_pico_mm_dia: 0, bruto_pico_mm_dia: 0, area_ha: 0 }),
     });
     for (const a of d.aportes) expect(a.pico_l_dia).toBeGreaterThanOrEqual(a.l_dia);
   });

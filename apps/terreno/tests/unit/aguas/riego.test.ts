@@ -67,6 +67,21 @@ describe('la eficiencia de aplicación de cada sistema', () => {
   });
 });
 
+describe('cuánta agua menos pide el goteo', () => {
+  // Bruta = neta / eficiencia, con los valores de la tabla (goteo, 0,90).
+  it.each([['aspersion', 17], ['canon', 28], ['surco', 39]] as const)(
+    'contra %s, un %i %%', (id, ahorro) => {
+      const r = calcularRiego(enEnero(200, { sistema: SISTEMAS.find(s => s.id === id)! }))!;
+      expect(r.advertencias.find(a => a.clave.includes('el goteo pide'))?.datos?.ahorro).toBe(ahorro);
+    },
+  );
+
+  it('al que ya riega por goteo no se le dice nada', () => {
+    const r = calcularRiego(enEnero(200, { sistema: SISTEMAS.find(s => s.id === 'goteo')! }))!;
+    expect(r.advertencias.some(a => a.clave.includes('el goteo pide'))).toBe(false);
+  });
+});
+
 describe('el caudal en las horas de riego', () => {
   it('caso resuelto de la FAO: 26 m³/h para 1,5 ha de algodón', () => {
     // Phocaides (2007), cap. 6: Q = 10 × 1,5 ha × 85 mm / (7 días × 7 h) = 26 m³/h.

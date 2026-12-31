@@ -269,7 +269,7 @@ export const PLANTILLAS_RIEGO = {
   lluvia_alcanza: 'La lluvia efectiva cubre la demanda todo el año: riego sólo de apoyo en rachas secas.',
   pico: 'Pico de riego en {mes}: {neto} mm/día netos ({bruto} mm/día brutos con eficiencia {eficiencia} %).',
   faltan_horas: 'El sistema necesita {necesita} h/día en el pico pero hay {hay} h disponibles: subí el caudal, agregá líneas o dividí el sector en turnos.',
-  baja_eficiencia: 'Sistema de baja eficiencia: el goteo puede ahorrar 30–40 % de agua en clima seco y ventoso.',
+  baja_eficiencia: 'Sistema de baja eficiencia: para la misma lámina neta, el goteo pide un {ahorro} % menos de agua.',
   todos_los_dias: 'Turno de riego todos los días, con lámina neta de {lamina} mm (agua útil de la zona radicular).',
   cada_tantos: 'Turno de riego cada {dias} días aproximadamente, con lámina neta de {lamina} mm (agua útil de la zona radicular).',
   sin_conduccion: 'El volumen y el caudal son los que tienen que llegar al sector. No descuentan lo que se pierde en el camino, porque falta decir cómo llega el agua: en una acequia de tierra bien mantenida se pierde entre el {menos} y el {mas} %.',
@@ -375,7 +375,10 @@ export function calcularRiego(p: ParamsRiego): ResultadoRiego | null {
     advertencias.push({ clave: T.faltan_horas, datos: { necesita: horas_riego_dia, hay: horas } });
   }
   if (['surco', 'aspersion', 'canon'].includes(p.sistema.id)) {
-    advertencias.push({ clave: T.baja_eficiencia });
+    // Con las eficiencias de la propia tabla: la bruta es neta/ef, así que el
+    // cociente de las dos es lo único que decide y no depende del clima.
+    const goteo = SISTEMAS.find(s => s.id === 'goteo')!.eficiencia;
+    advertencias.push({ clave: T.baja_eficiencia, datos: { ahorro: Math.round((1 - ef / goteo) * 100) } });
   }
   if (intervalo >= 1) {
     advertencias.push({
@@ -457,6 +460,11 @@ export interface RiegoResumen {
   volumen_anual_m3:    number;
   intervalo_dias:      number;
   lamina_neta_mm:      number;
+  /**
+   * La lámina del mes pico con lo que pierde el método. Falta en lo guardado
+   * antes del 31/12/2026; ahí sale del caudal continuo, que es la misma cuenta.
+   */
+  bruto_pico_mm_dia?:  number;
   // Los tres que siguen faltan en lo guardado antes del 30/12/2026.
   /** El caudal mientras se riega, y las horas por día con las que sale. */
   caudal_operativo_ls?: number;

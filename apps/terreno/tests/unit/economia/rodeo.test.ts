@@ -7,6 +7,7 @@ import {
 } from '@/lib/rodeo';
 import { textoDeAviso } from '@/lib/aviso';
 import { categoriaPorId, mcalEM_dia, CATEGORIAS } from '@/lib/categorias';
+import { EQUIV_EV } from '@/lib/masterplan';
 import { EV_MCAL_EM_DIA } from '@/lib/produccion';
 
 /** Un rodeo de un solo lote, para los casos simples. */
@@ -180,10 +181,17 @@ describe('categorias', () => {
     }
   });
 
-  it('las dos categorías sin fuente publicada lo admiten en el texto', () => {
-    for (const id of ['caprino', 'porcino']) {
-      expect(categoriaPorId(id)!.fuente).toMatch(/[Ss]in fuente publicada/);
-    }
+  it('el porcino, que no tiene fuente publicada, lo admite en el texto', () => {
+    expect(categoriaPorId('porcino')!.fuente).toMatch(/[Ss]in fuente publicada/);
+  });
+
+  it('LA CABRA VALE 0,17, COMO PUBLICA INTA BARILOCHE, Y EL PLAN USA LO MISMO', () => {
+    const c = categoriaPorId('caprino')!;
+    expect(c.ev).toBe(0.17);
+    expect(c.fuente).toMatch(/Somlo y Bonvissuto \(2006\)/);
+    // La unidad de la fuente no es el EV de esta tabla, y eso se dice.
+    expect(c.nota).toMatch(/450 kg/);
+    expect(EQUIV_EV.caprino.factor).toBe(c.ev);
   });
 
   it('los ids son únicos', () => {

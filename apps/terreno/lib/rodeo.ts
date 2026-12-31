@@ -291,7 +291,7 @@ export function procedencia(rodeo: Rodeo): Aviso {
  *   bovino_j (0,50) → Ternero de destete a 1 año (0,60)    sube: el 0,50 no tenía fuente
  *   equino (1,25)   → Equino adulto (1,20)                 baja: valor general del yeguarizo
  *   ovino (0,15)    → Oveja de cría (0,16)                 1 EO = 0,16 EV
- *   caprino (0,12)  → Caprinos (0,12)                      igual, y sigue sin fuente
+ *   caprino (0,12)  → Caprinos (0,17)                      sube el 31/12/2026: ya tiene fuente
  *   porcino (0,30)  → Porcinos (sin EV)                    sale de la carga del campo
  */
 const MAPA_VIEJO: Record<string, string> = {

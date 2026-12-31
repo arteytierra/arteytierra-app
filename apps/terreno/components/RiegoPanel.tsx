@@ -92,6 +92,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
   const resumen: RiegoResumen | null = useMemo(() => res ? {
     cultivo: cultivo.nombre, sistema: sistema.nombre, area_ha: area,
     mes_pico: res.mes_pico, neto_pico_mm_dia: res.neto_pico_mm_dia,
+    bruto_pico_mm_dia: res.bruto_pico_mm_dia,
     caudal_continuo_ls: res.caudal_continuo_ls, volumen_anual_m3: res.volumen_anual_m3,
     intervalo_dias: res.intervalo_dias, lamina_neta_mm: res.lamina_neta_mm,
     caudal_operativo_ls: res.caudal_operativo_ls, horas_dia: res.horas_dia,

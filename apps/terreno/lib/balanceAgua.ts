@@ -255,9 +255,16 @@ export function reunirDemandas(e: EntradaDemandas): DemandaUnificada {
     // cargó cómo llega el agua, cuenta también lo que se pierde en el canal.
     const ec = riego.conduccion?.eficiencia ?? 1;
     const l_dia = ((riego.conduccion?.volumen_toma_m3 ?? riego.volumen_anual_m3) * 1000) / 365;
-    // El pico es la lámina neta del mes de más demanda sobre la superficie
-    // regada: 1 mm sobre 1 ha son 10 m³, o sea 10.000 L.
-    const pico_l_dia = Math.max(l_dia, (riego.neto_pico_mm_dia * riego.area_ha * 10_000) / ec);
+    // El pico es la lámina **bruta** del mes de más demanda sobre la superficie
+    // regada: 1 mm sobre 1 ha son 10 m³, o sea 10.000 L. Hasta el 31/12/2026 era
+    // la neta, mientras que el total del año ya salía de la bruta: en surco (55 %)
+    // el día pico quedaba casi a la mitad de lo que hay que sacar de la reserva.
+    // Un riego guardado antes no trae la bruta, pero sí el caudal continuo, que es
+    // esa misma lámina repartida en los 86.400 segundos del día.
+    const pico_sector_l = riego.bruto_pico_mm_dia !== undefined
+      ? riego.bruto_pico_mm_dia * riego.area_ha * 10_000
+      : riego.caudal_continuo_ls * 86_400;
+    const pico_l_dia = Math.max(l_dia, pico_sector_l / ec);
     if (ec < 1) {
       advertencias.push({
         clave: 'El riego cuenta lo que sale de la fuente y no lo que entra al sector: el {perdida} % se pierde en el canal antes de llegar.',
