@@ -155,7 +155,7 @@ interface Props {
   /** cuencas archivadas visibles (contorno lleno, cada una con su color) */
   cuencasGuardadas?:  Array<{ id: string; nombre: string; color: string; poligono: Array<{ lat: number; lng: number }>; outlet: { lat: number; lng: number } }>;
   muroLinea?:         Array<{ lat: number; lng: number }> | null;
-  /** por dónde se derrama el vaso del embalse: ahí va el vertedero */
+  /** por dónde se va el agua cuando el vaso del embalse llega a su tope */
   puntoDerrame?:      { lat: number; lng: number } | null;
   /** recorrido del vertido desde la punta del muro elegida hasta el cauce */
   salidaVertedero?:   Array<{ lat: number; lng: number }> | null;
@@ -597,7 +597,8 @@ function MapLeaflet({
         )}
         {/* Por dónde se derrama el vaso. Distinto color que la salida de la
             cuenca —que es azul y marca dónde entra el agua— porque éste marca
-            dónde se va, y es una decisión de obra: ahí va el vertedero. */}
+            dónde se va: por una silla del terreno, y ahí va el vertedero, o por
+            la punta del muro, y ahí lo que falta es muro. */}
         {puntoDerrame && (
           <CircleMarker
             center={[puntoDerrame.lat, puntoDerrame.lng]}

@@ -44,7 +44,8 @@ import {
 } from '../bitacora';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { balanceDelPredio, fechaDeDekada, rotuloDelPeriodo } from '../balanceHidrico';
-import { textoDeAviso } from '../aviso';
+import { textoDeAviso, textoDeParrafo } from '../aviso';
+import { avisosNivelSobreMuro } from '../represa';
 
 /** Un número con su unidad, escrito como lo lee una persona. */
 function n(valor: number | null | undefined, unidad: string, decimales = 0): string {
@@ -250,6 +251,7 @@ export function contextoDelProyecto(
     bloques.push([
       '# Represa',
       `Capacidad: ${n(r.capacidad_m3, 'm³')}`,
+      ...(r.sobre_muro ? [`OJO: ${textoDeParrafo(avisosNivelSobreMuro(r.sobre_muro))}`] : []),
       `Cuenca de aporte: ${n(r.cuenca_ha, 'ha', 1)}`,
       `Aporte anual: ${n(r.aporte_anual_m3, 'm³')}`,
       `Demanda media mensual: ${n(r.demanda_m3_mes, 'm³')}`,

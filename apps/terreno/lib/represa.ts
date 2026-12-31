@@ -57,6 +57,47 @@ export function demandaDelMes(demanda: number | number[], m: number): number {
   return demanda.find(x => Number.isFinite(x)) ?? 0;
 }
 
+/**
+ * El nivel de agua elegido está arriba de lo que el muro puede retener.
+ *
+ * El volumen, la simulación y el informe salen del polígono dibujado, que suma
+ * agua hasta el nivel que se le pida aunque el muro termine antes. A qué cota se
+ * va el agua lo sabe `lib/vaso.ts`. Esto no cambia ningún número: hace que el
+ * que no se alcanza no salga impreso solo.
+ */
+export interface NivelSobreMuro {
+  nivel_m: number;
+  /** Cota a la que el agua ya se va. */
+  hasta_m: number;
+  /** El muro no junta nada: `hasta_m` es donde el agua lo toca. */
+  nada:    boolean;
+  /**
+   * Cada cuántos metros mide el relieve y cuánto tiene el muro, sólo si el muro
+   * es corto para ese relieve. Entonces la cota es la del modelo, y el sitio
+   * puede aguantar más. Ver `Vaso.relieveGrueso`.
+   */
+  grueso?: { paso_m: number; muro_m: number };
+}
+
+export const PLANTILLAS_NIVEL_MURO = {
+  sobre: 'El nivel de agua elegido, {nivel} m, está arriba de lo que retiene este muro: según el relieve, a los {hasta} m el agua ya se va. Ni el volumen ni el balance se alcanzan así.',
+  nada: 'Según el relieve, este muro no junta agua: apenas lo toca, a los {hasta} m, ya encuentra por dónde irse. El volumen y el balance no describen una represa.',
+  grueso: 'El relieve mide cada {paso} m y este muro tiene {muro}: a esa escala puede no ver la quebrada que el muro cierra. Antes de decidir, medí el sitio con nivel.',
+} as const;
+
+export function avisosNivelSobreMuro(s: NivelSobreMuro): Aviso[] {
+  const m = (x: number) => Math.round(x * 10) / 10;
+  return [
+    s.nada
+      ? { clave: PLANTILLAS_NIVEL_MURO.nada, datos: { hasta: m(s.hasta_m) } }
+      : { clave: PLANTILLAS_NIVEL_MURO.sobre, datos: { nivel: m(s.nivel_m), hasta: m(s.hasta_m) } },
+    ...(s.grueso ? [{
+      clave: PLANTILLAS_NIVEL_MURO.grueso,
+      datos: { paso: m(s.grueso.paso_m), muro: Math.round(s.grueso.muro_m) },
+    }] : []),
+  ];
+}
+
 export interface RepresaResumen {
   capacidad_m3:      number;
   /** Promedio de los doce meses. Por doce da la demanda anual exacta. */
@@ -70,6 +111,8 @@ export interface RepresaResumen {
   volumen_min_m3:    number;
   mes_critico:       number;
   aporte_anual_m3:   number;
+  /** Sólo si el nivel elegido no se alcanza con el muro. */
+  sobre_muro?:       NivelSobreMuro;
 }
 
 /**

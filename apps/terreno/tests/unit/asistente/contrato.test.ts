@@ -48,6 +48,16 @@ describe('el contexto declara los huecos', () => {
     expect(c.ausentes).toContain('topo');
   });
 
+  it('un volumen que el muro no retiene llega al modelo con su aviso', () => {
+    const represa = {
+      capacidad_m3: 468_867, demanda_m3_mes: 120, cuenca_ha: 60, confiabilidad_pct: 100, aguanta: true,
+      volumen_min_m3: 300_000, mes_critico: 8, aporte_anual_m3: 90_000,
+    };
+    const con = contextoDelProyecto({ ...VACIO, represa: { ...represa, sobre_muro: { nivel_m: 637.4, hasta_m: 634.3, nada: false } } }).texto;
+    expect(con).toMatch(/Capacidad: 468\.867 m³\nOJO: El nivel de agua elegido, 637,4 m, está arriba de lo que retiene este muro/);
+    expect(contextoDelProyecto({ ...VACIO, represa }).texto).not.toContain('OJO');
+  });
+
   /**
    * Éste es el test que importa: cada módulo ausente tiene que explicar QUÉ
    * impide, no sólo que falta. Si alguien agrega un módulo al informe y se

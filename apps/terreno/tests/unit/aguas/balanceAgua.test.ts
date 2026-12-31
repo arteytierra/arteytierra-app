@@ -301,6 +301,16 @@ describe('reunirFuentes · lo ya diseñado entra; lo sólo marcado, no', () => {
     expect(f.sugeridas).toHaveLength(0);
   });
 
+  it('si se archivó con más agua de la que retiene el muro, entra avisando', () => {
+    const f = reunirFuentes({ represas: [
+      { id: 'r1', nombre: 'Represa 1', ficha: ficha({ sobre_muro: { nivel_m: 740, hasta_m: 738.26, nada: false } }) },
+      { id: 'r2', nombre: 'Represa 2', ficha: ficha() },
+    ] });
+    expect(f.sugeridas).toHaveLength(2);
+    expect(f.advertencias).toHaveLength(1);
+    expect(textoDeParrafo(f.advertencias)).toMatch(/^Represa 1 se archivó .* a los 738,3 m ya se va/);
+  });
+
   it('una represa sin capacidad no entra: no hay volumen que sumar', () => {
     const f = reunirFuentes({ represas: [{ id: 'r1', nombre: 'R', ficha: ficha({ capacidad_m3: 0 }) }] });
     expect(f.sugeridas).toHaveLength(0);

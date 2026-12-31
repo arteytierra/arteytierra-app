@@ -2,12 +2,12 @@
 
 import { formatearDecimales, formatearHasta, formatearNumero } from '@arteytierra/i18n/numeros';
 import { Fragment, useState, useCallback, useEffect, useMemo, useRef } from 'react';
-import { Loader2, Waves, Info, PenLine, CalendarClock, Droplets, Check, Archive } from 'lucide-react';
+import { Loader2, Waves, Info, PenLine, CalendarClock, Droplets, Check, Archive, TriangleAlert } from 'lucide-react';
 import { obtenerGrillaDensa, grillaDesdeShader, type GrillaElevacion } from '@/lib/grillaElevacion';
 import { calcularEmbalse, rangoElevacionPoligono, dimensionarMuro, perfilDeEje, balanceTierra, type ResultadoEmbalse } from '@/lib/cutfill';
 import {
-  avisoOtroRelieve, nivelDeArranque, nivelEnElEspejo, relieveDeRepresa, simularRepresaAnual, MESES_NOMBRE, PASO_NIVEL_M,
-  type RelieveDeRepresa, type RepresaResumen, type RepresaInputs,
+  avisosNivelSobreMuro, avisoOtroRelieve, nivelDeArranque, nivelEnElEspejo, relieveDeRepresa, simularRepresaAnual, MESES_NOMBRE, PASO_NIVEL_M,
+  type NivelSobreMuro, type RelieveDeRepresa, type RepresaResumen, type RepresaInputs,
 } from '@/lib/represa';
 import { yaArchivada, resumenRepresa, porEficiencia, type RepresaGuardada, type FichaRepresa } from '@/lib/represasGuardadas';
 import { anchoCorona, taludesSugeridos, claseSueloSugerida, evaluar, type Recomendacion } from '@/lib/criterios';
@@ -21,8 +21,8 @@ import { revanchaMinima, factorEvaporacionEspejo, TALUD_INTERNO_MIN_AH590, coron
 import { RepresaCriteriosBloque, ComparacionCandidatos } from './RepresaCriteriosBloque';
 import { VasoRealBloque } from './VasoRealBloque';
 import { VertederoBloque } from './VertederoBloque';
-import { vasoDesdeMuro, nivelVaso } from '@/lib/vaso';
-import { compararLadosDelMuro, ladoDelVertedero, RELACION_LADERA } from '@/lib/ladoDeObra';
+import { vasoDesdeMuro, nivelSobreMuro, nivelVaso } from '@/lib/vaso';
+import { compararLadosDelMuro, ladoDelVertedero, PLANTILLAS_LADO_MURO, RELACION_LADERA } from '@/lib/ladoDeObra';
 import { planillaDeMuro } from '@/lib/planilla';
 import { pendienteMediaPct } from '@/lib/swales';
 import { PlanillaBloque } from './PlanillaBloque';
@@ -455,6 +455,12 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
     [vaso, nivel],
   );
 
+  /** El nivel elegido no se alcanza con este muro: acompaña al volumen en la pantalla y en el informe. */
+  const sobreMuro = useMemo(
+    () => (vaso && nivelDelVaso ? nivelSobreMuro(vaso, nivelDelVaso) : null),
+    [vaso, nivelDelVaso],
+  );
+
   // El punto de derrame al mapa. Es donde va el vertedero, así que no alcanza
   // con informar la cota: hay que poder verlo en el terreno.
   useEffect(() => {
@@ -716,9 +722,10 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
       eficiencia:     balance.eficiencia,
       viable:         balance.viable,
       perfilUsado:    muro.perfilUsado,
+      ...(sobreMuro ? { sobre_muro: sobreMuro } : {}),
       ...(resumenSim ? { confiabilidad_pct: resumenSim.confiabilidad_pct, cuenca_ha: resumenSim.cuenca_ha } : {}),
     };
-  }, [res, muro, balance, nivel, resumenSim]);
+  }, [res, muro, balance, nivel, resumenSim, sobreMuro]);
 
   const yaEsta = ficha ? yaArchivada(inputsActuales, guardadas) : null;
 
@@ -853,7 +860,9 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                       </span>
                     )}
                     {cmp?.descartado && (
-                      <span className={`block ${elegido ? 'text-bone-50/75' : 'text-clay-700'}`}>{t('no cierra nada')}</span>
+                      <span className={`block ${elegido ? 'text-bone-50/75' : 'text-clay-700'}`}>
+                        {cmp.motivo?.clave === PLANTILLAS_LADO_MURO.pocas_celdas ? t('muy chico para medirlo') : t('no cierra nada')}
+                      </span>
                     )}
                     {reco && !elegido && <span className="block text-moss-700 font-semibold">{t('el que más agua deja')}</span>}
                     {sugerido && !elegido && !reco && <span className="block text-water-700">{t('el más bajo')}</span>}
@@ -938,13 +947,14 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
             const existe = poligonos.some(pg => pg.id === g.inputs.poligonoId);
             return (
               <div key={g.id} className="flex items-start gap-2 border-t border-bone-100 pt-2 first:border-0 first:pt-0">
-                <span className={`shrink-0 mt-0.5 w-3.5 text-center text-[9px] font-mono font-bold ${i === 0 && g.ficha.viable ? 'text-moss-700' : 'text-ink-700/35'}`}>
+                <span className={`shrink-0 mt-0.5 w-3.5 text-center text-[9px] font-mono font-bold ${i === 0 && g.ficha.viable && !g.ficha.sobre_muro ? 'text-moss-700' : 'text-ink-700/35'}`}>
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-semibold text-ink-900 truncate leading-tight">
                     {g.nombre}
                     {!g.ficha.viable && <span className="text-clay-700 font-normal"> · {t('el balance no cierra')}</span>}
+                    {g.ficha.sobre_muro && <span className="text-clay-700 font-normal"> · {t('el muro no retiene ese nivel')}</span>}
                   </p>
                   <p className="text-[9px] text-ink-700/55 leading-tight">{traducirAviso(t, resumenRepresa(g))}</p>
                   <p className="text-[9px] text-ink-700/40 leading-tight">
@@ -1033,6 +1043,13 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
             <Stat label={t('Prof. máxima')} valor={`${formatearNumero(res.prof_max_m)} m`} />
             <Stat label={t('Prof. media')} valor={`${formatearNumero(res.prof_media_m)} m`} />
           </div>
+
+          {sobreMuro && (
+            <p className="text-[10px] text-clay-700 leading-relaxed flex gap-1">
+              <TriangleAlert className="w-3 h-3 shrink-0 mt-0.5" />
+              <span>{avisosNivelSobreMuro(sobreMuro).map(a => oracion(a)).join(' ')}{' '}{t('El detalle está abajo, en «El vaso que encuentra el terreno».')}</span>
+            </p>
+          )}
 
           <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1">
             <Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />
@@ -1417,7 +1434,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
           seccion={seccion}
           res={res} datosClima={datosClima} cuencaHa={cuencaMuro?.area_ha ?? cuencaHa}
           grupoHidro={grupoHidro} expansivo={expansivo} texturaSuelo={texturaSuelo} fuenteDem={grilla?.fuente ?? null} pasoFuenteDemM={grilla?.paso_fuente_m ?? null}
-          relieve={muestreoRelieve} onResumen={recibirResumen}
+          relieve={muestreoRelieve} sobreMuro={sobreMuro} onResumen={recibirResumen}
           rodeo={rodeo} onRodeo={onRodeo}
           cobertura={coberturaCuenca} onCobertura={setCoberturaCuenca}
           coef={coefCuenca} onCoef={setCoefCuenca}
@@ -1441,7 +1458,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
 
 function RepresaSimSection({
   seccion,
-  res, datosClima, cuencaHa, grupoHidro = null, expansivo = null, texturaSuelo = null, fuenteDem = null, pasoFuenteDemM = null, relieve = null, onResumen,
+  res, datosClima, cuencaHa, grupoHidro = null, expansivo = null, texturaSuelo = null, fuenteDem = null, pasoFuenteDemM = null, relieve = null, sobreMuro, onResumen,
   rodeo, onRodeo, cobertura, onCobertura, coef, onCoef, ha, onHa, seep, onSeep,
   coefAnualPredio, composicionPredio, coefGuardado,
 }: {
@@ -1452,6 +1469,7 @@ function RepresaSimSection({
   fuenteDem?: DatosShader['fuente'] | null;
   pasoFuenteDemM?: number | null;
   relieve?: RelieveMedido | null;
+  sobreMuro: NivelSobreMuro | null;
   onResumen?: (r: RepresaResumen | null) => void;
   rodeo: Rodeo; onRodeo: (r: Rodeo) => void;
   cobertura: string; onCobertura: (v: string) => void;
@@ -1558,7 +1576,8 @@ function RepresaSimSection({
     volumen_min_m3:    sim.volumen_min_m3,
     mes_critico:       sim.mes_critico,
     aporte_anual_m3:   sim.aporte_anual_m3,
-  } : null, [sim, res.volumen_m3, ha, demanda, mesPico]);
+    ...(sobreMuro ? { sobre_muro: sobreMuro } : {}),
+  } : null, [sim, res.volumen_m3, ha, demanda, mesPico, sobreMuro]);
   useEffect(() => { onResumen?.(resumen); }, [resumen, onResumen]);
 
   // El área de aporte cuenta como calculada mientras siga siendo la que trajo
@@ -1570,10 +1589,10 @@ function RepresaSimSection({
     cuencaCalculada:     cuencaHa != null && Math.abs((parseFloat(ha) || 0) - cuencaHa) < 0.05,
     infiltracion_mm_dia: parseFloat(seep) || 0,
     grupo:               grupoHidro,
-    expansivo,
+    expansivo, sobreMuro,
     fuenteDem, pasoFuenteDemM,
     relieve,
-  }), [datosClima, res.area_inundada_m2, ha, cuencaHa, seep, grupoHidro, expansivo, fuenteDem, pasoFuenteDemM, relieve]);
+  }), [datosClima, res.area_inundada_m2, ha, cuencaHa, seep, grupoHidro, expansivo, sobreMuro, fuenteDem, pasoFuenteDemM, relieve]);
 
   return (
     <div className={seccion === 'embalse' ? 'hidden' : 'space-y-2'}>

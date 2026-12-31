@@ -188,7 +188,7 @@ export const PLANTILLAS_LADO_VERTEDERO = {
   vuelve_al_vaso: 'El agua que saliera por acá se vuelve al embalse en vez de irse: no es una salida.',
   contra_el_muro: 'El recorrido del vertido pasa pegado al muro. AH-590 lo prohíbe —«the direction of slope of the exit channel must be such that discharge does not flow against any part of the dam»— porque es así como se rompe el talud de aguas abajo. Se arregla con un dique de encauce, no eligiendo este lado.',
   derrame_natural: 'El terreno ya tiene por dónde derramar: la silla de montar que le pone el techo al vaso. Ese es el vertedero natural que AH-590 prefiere a cualquier canal excavado —«a natural spillway does not require excavation to provide enough capacity to conduct the pond outflow to a safe point of release»—, así que antes de elegir un estribo conviene ir a mirar ese punto.',
-  derrama_por_la_punta: 'Ojo que hoy el vaso derrama por una punta del muro, no por una silla: eso no es un vertedero, es el agua yéndose por el estribo. Se arregla alargando el muro.',
+  derrama_por_la_punta: 'Por encima de los {cota} m el agua le da la vuelta al muro por una punta. Eso no es un vertedero, es el agua comiéndose el estribo: el vertedero tiene que empezar a trabajar más abajo, o hay que alargar el muro.',
   estribo_no_se_sabe: 'El cierre entra en {celdas} celda(s) de {paso} m, así que no se puede saber si el agua se iría por una silla del vaso o por la punta del muro: a este paso de relieve las dos cosas caen en la misma celda. La elección del estribo que sigue vale para el recorrido del vertido; la cota de derrame hay que verificarla con relieve fino o en el campo.',
   ninguna: 'Ninguna de las dos puntas devuelve el agua a un lugar seguro: las dos la llevan contra el muro o de vuelta al embalse. La fuente tiene una salida para eso y es una obra, no una elección: un dique de encauce que lleve el vertido a un punto de descarga seguro aguas abajo.',
   empate: 'Las dos puntas dan parecido: {pendiente} % y {largo} m de vuelta al cauce de un lado, {otra_pendiente} % y {otro_largo} m del otro. En esa franja la grilla no alcanza para distinguirlas, así que la decisión es tuya: elegí por lo que viste en el campo.',
@@ -208,9 +208,10 @@ export const PLANTILLAS_LADO_MURO = {
   grilla_enorme: 'La grilla tiene {celdas} celdas y comparar los {lados} lados pide recorrerla una vez por lado. Se omite la comparación para no colgar la pantalla; el lado se elige a mano.',
   no_forma_vaso: 'Cerrando por este lado no se forma vaso: el terreno baja de los dos lados del eje o la arista cae fuera de la grilla.',
   pocas_celdas: 'El vaso de este lado son {celdas} celdas, menos de {minimo}: a esa escala la forma que se mide es la de la grilla y no la del terreno.',
+  no_retiene: 'Cerrando por este lado no se junta agua: apenas toca el muro ya encuentra por dónde irse.',
   el_muro_sobra: 'Cerrando por acá el muro no embalsa nada: el terreno derrama a una cota que no llega al punto más bajo del eje, así que el agua que hay la sostiene la hoya y se va por otro lado. El muro sobra.',
   sin_carga: 'La comparación no incluye la carga sobre el vertedero, así que los muros salen con el mínimo de altura y la tierra de todos está subestimada por igual. La relación entre lados se sostiene; los m³ de cada uno, no.',
-  hasta_el_borde: 'Algún lado llena su vaso hasta el límite de la grilla en vez de hasta una silla de montar: ahí el volumen informado es un mínimo y la comparación lo favorece sin motivo. Conviene ampliar el área analizada.',
+  hasta_el_borde: 'Algún lado llena su vaso hasta donde llega el relieve disponible, no hasta su derrame: ahí el volumen es un mínimo y la comparación con los otros lados no es pareja. Se resuelve cargando un relieve que cubra todo el valle que se inunda.',
   ningun_lado: 'Ningún lado del polígono forma un vaso que se pueda medir sobre esta grilla.',
   empate: 'Los dos mejores lados dan casi lo mismo, así que elegí vos: el lado {lado} deja {relacion} m³ de agua por cada m³ de tierra movida, {agua} m³ embalsados con {muro} m de muro.',
   conviene: 'Conviene cerrar por el lado {lado}: deja {relacion} m³ de agua por cada m³ de tierra movida, {agua} m³ embalsados con {muro} m de muro.',
@@ -517,7 +518,7 @@ export function ladoDelVertedero(
   };
   if (derrameNatural) decir(T.derrame_natural);
   if (vaso?.derramePorEstribo === true) {
-    decir(T.derrama_por_la_punta);
+    decir(T.derrama_por_la_punta, { cota: Math.round(vaso.cotaDerrame_m * 10) / 10 });
   } else if (vaso?.derramePorEstribo === null) {
     decir(T.estribo_no_se_sabe, { celdas: vaso.ejeCeldas, paso: Math.round(vaso.paso_m) });
   }
@@ -705,14 +706,25 @@ export function compararLadosDelMuro(
     }
 
     const nivel = nivelVaso(vaso, vaso.cotaDerrame_m);
-    if (nivel.celdas < CELDAS_MINIMAS_VASO) {
+    let motivo: Aviso | null = null;
+    if (nivel.celdas === 0 && vaso.cotaDerrame_m > vaso.cotaEjeMin_m) {
+      motivo = { clave: T.no_retiene };
+    } else if (nivel.profEnMuro_m <= 0) {
+      // El vaso derrama a una cota que no llega al punto más bajo del eje: si
+      // hay agua la sostiene el terreno y no el muro. El cociente saldría enorme
+      // —agua sobre un muro de altura cero— y es el número plausible y
+      // equivocado de siempre. Afuera del ranking, con motivo.
+      motivo = { clave: T.el_muro_sobra };
+    } else if (nivel.celdas < CELDAS_MINIMAS_VASO) {
+      motivo = { clave: T.pocas_celdas, datos: { celdas: nivel.celdas, minimo: CELDAS_MINIMAS_VASO } };
+    }
+    if (motivo) {
       candidatos.push({
         ...base, celdasVaso: nivel.celdas, cotaDerrame_m: Math.round(vaso.cotaDerrame_m * 10) / 10,
         tipoTope: vaso.tipoTope, volumenAgua_m3: nivel.volumen_m3, areaEspejo_m2: nivel.area_inundada_m2,
         profEnMuro_m: nivel.profEnMuro_m, profNatural_m: nivel.prof_max_m, tierra_m3: null,
         relacion: null, razonMuroEspejo: null, profundidadEnVentana: null, prestamoViable: null,
-        descartado: true,
-        motivo: { clave: T.pocas_celdas, datos: { celdas: nivel.celdas, minimo: CELDAS_MINIMAS_VASO } },
+        descartado: true, motivo,
       });
       continue;
     }
@@ -745,23 +757,6 @@ export function compararLadosDelMuro(
       ...(perfil ? { perfilTerreno_m: perfil } : {}),
     });
     if (r.cargaVertedero_m <= 0) faltaCarga = true;
-
-    // El lado que no cierra nada. Si el vaso derrama a una cota que no llega al
-    // punto más bajo del eje, el agua que se está contando la sostiene el
-    // terreno y no el muro: la hoya ya estaba y se vacía por otro lado. El
-    // cociente sale enorme —mucha agua sobre un muro de altura cero— y es el
-    // número plausible y equivocado de siempre. Afuera del ranking, con motivo.
-    if (nivel.profEnMuro_m <= 0) {
-      candidatos.push({
-        ...base, celdasVaso: nivel.celdas, cotaDerrame_m: Math.round(vaso.cotaDerrame_m * 10) / 10,
-        tipoTope: vaso.tipoTope, volumenAgua_m3: nivel.volumen_m3, areaEspejo_m2: nivel.area_inundada_m2,
-        profEnMuro_m: 0, profNatural_m: nivel.prof_max_m, tierra_m3: null,
-        relacion: null, razonMuroEspejo: null, profundidadEnVentana: null, prestamoViable: null,
-        descartado: true,
-        motivo: { clave: T.el_muro_sobra },
-      });
-      continue;
-    }
 
     // Y el movimiento de tierra en BANCO, con la capacidad extra que da
     // prestar el material de adentro del vaso. No es una cuenta nueva: es

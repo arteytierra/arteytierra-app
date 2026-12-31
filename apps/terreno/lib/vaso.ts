@@ -80,6 +80,7 @@
 import type { Aviso } from './aviso';
 import { N8, dimsCelda } from './cuencaHidro';
 import { pasoEfectivoM, type GrillaElevacion } from './grillaElevacion';
+import type { NivelSobreMuro } from './represa';
 
 export const FUENTE_PRIORITY_FLOOD =
   'Barnes, Lehman y Mulla (2014) — «Priority-Flood: An Optimal Depression-Filling and Watershed-Labeling Algorithm for Digital Elevation Models», Computers & Geosciences 62: 117–127';
@@ -90,18 +91,21 @@ export const FUENTE_EFM11 =
 
 /** Lo que el vaso tiene para avisar. La pantalla cierra cada oración: `lib/aviso.ts`. */
 export const PLANTILLAS_VASO = {
-  no_cierra: 'El muro no cierra el vaso: {seco} de las {celdas} celdas inundadas ({pct} %) caen del lado seco, o sea que el agua le da la vuelta al muro antes de llegar a los {cota} m. El volumen y la cota de derrame de este cálculo no describen un embalse sino hasta dónde se inunda el valle: para embalsar hay que alargar el muro o bajar el pelo de agua.',
-  toca_borde: 'El vaso llega al límite del modelo de elevación a los {cota} m. El volumen informado es un mínimo, no una estimación: hay que ampliar la ventana de relieve.',
+  no_retiene: 'Este muro no retiene agua: apenas lo toca, a los {cota} m, el agua ya encuentra por dónde irse. Probá con otro lado del polígono o con un muro más largo.',
+  toca_borde: 'A los {cota} m el vaso se sale del relieve disponible: de ahí para arriba el volumen es un mínimo, no una estimación. Para medirlo entero hace falta cargar un relieve que cubra todo el valle que se inunda.',
   pocas_celdas: 'El vaso entra en {celdas} celdas de {paso} m. Con tan pocas celdas la forma del vaso es la de la grilla y no la del terreno.',
-  por_la_punta: 'El agua se derrama por la punta del muro, no por una silla de montar del vaso. Eso no se arregla con un vertedero: hay que alargar el muro.',
   estribo_no_se_sabe: 'No se puede decidir si el agua se iría por la punta del muro: el eje ocupa {eje} celda(s) de {paso} m y la prueba necesita al menos {minimo} para distinguir una punta del medio del muro. Con un paso efectivo de {paso_fuente} m, un cierre de este largo no está representado en el relieve. No es un defecto del muro y no se arregla alargándolo: la verificación necesita relieve de paso fino sobre el cierre o un relevamiento.',
   eje_corto: 'El eje del muro ocupa {eje} celda(s) de {paso} m: más corto que el paso de la grilla, el cierre no está representado en el relieve.',
   lados_iguales: 'Los dos lados del muro tienen casi la misma cota: el relieve no alcanza para saber de qué lado queda el agua. Conviene dibujar el espejo para que el cálculo lo deduzca del polígono.',
   sobre_un_lomo: 'El terreno baja de los dos lados del eje elegido: ahí no hay vaso que cerrar, el muro está sobre un lomo y no sobre un cierre de valle.',
   poligono_vacio: 'El polígono no embalsa nada a este nivel; el vaso real sí.',
+  vaso_vacio: 'A este nivel no queda agua contra el muro: la que suma el polígono está en un bajo que este muro no cierra.',
+  vaso_lleno: 'Los dos números no son al mismo nivel: el polígono suma agua hasta el que elegiste, y el vaso real se llena antes.',
+  poligono_corrido: 'El polígono está corrido respecto del agua: tiene partes que no se inundan y deja afuera otras que sí.',
   vaso_mayor: 'El agua llega más allá de lo que dibujaste: el vaso real son {vaso} ha contra las {poligono} del polígono. Es terreno que el muro inunda igual.',
   vaso_menor: 'Parte de lo que dibujaste no se inunda: el vaso real son {vaso} ha contra las {poligono} del polígono. El agua no llega hasta ahí.',
   coinciden: 'Los dos cálculos coinciden: el polígono que dibujaste sigue bastante bien el borde del agua.',
+  mismo_volumen: 'El volumen da parecido, pero el borde del agua no es el que dibujaste: el vaso real son {vaso} ha contra las {poligono} del polígono.',
 } as const;
 
 const redondear = (n: number, decimales: number): number => {
@@ -111,6 +115,9 @@ const redondear = (n: number, decimales: number): number => {
 
 /** Debajo de esto el vaso tiene tan pocas celdas que su forma es la de la grilla. */
 export const CELDAS_MINIMAS_VASO = 30;
+
+/** Medio paso del deslizador del nivel: menos que esto es el mismo nivel. */
+const TOLERANCIA_NIVEL_M = 0.05;
 
 /** Un muro de menos de tres celdas de largo no está representado en la grilla. */
 export const CELDAS_MINIMAS_MURO = 3;
@@ -142,6 +149,10 @@ export const RADIO_ESTRIBO_CELDAS = 2;
  * `derramePorEstribo`. O sea que a esa resolución la app era incapaz de aprobar
  * una represa de chacra, y el motivo que mostraba —«hay que alargar el muro»—
  * invitaba a la obra equivocada: lo que fallaba era el paso del relieve.
+ *
+ * Esa medición es anterior al 31/12/2026, cuando el agua todavía se colaba por
+ * las esquinas de un muro en diagonal: parte de esos casos pudo ser eso. El
+ * mínimo no depende de ella, sale de la cuenta de arriba.
  */
 export const CELDAS_MINIMAS_PRUEBA_ESTRIBO = 2 * RADIO_ESTRIBO_CELDAS + 2;
 
@@ -173,6 +184,11 @@ export interface Vaso {
    * orden en que salen de la cola de prioridad, así que no hace falta
    * ordenarlas). De ese orden depende que `nivelVaso` resuelva cualquier nivel
    * con una búsqueda binaria en vez de recorrer la grilla de nuevo.
+   *
+   * Son las que el agua moja **antes** de llegar al tope. Las que se mojan justo
+   * a esa cota no están: o tienen cero de agua, o quedan del otro lado de la
+   * silla, por donde el agua pasa de largo. El tope es `cotaDerrame_m`, y con
+   * `borde_del_dem` es `cotaVuelta_m`.
    */
   celdas:        readonly CeldaVaso[];
   /** Suma acumulada de elevaciones: `prefijoElev[k]` = Σ elev de las primeras k celdas. */
@@ -184,12 +200,23 @@ export interface Vaso {
   /** Cota a la que el agua deja de quedarse. Ver `tipoTope`. */
   cotaDerrame_m: number;
   tipoTope:      TipoTope;
+  /**
+   * Sólo con `borde_del_dem`: a qué cota el agua le da la vuelta al muro por lo
+   * que se alcanza a ver. Dónde se derrama el vaso no se sabe —puede haber una
+   * silla más baja afuera—, pero **más que esto no retiene seguro**.
+   *
+   * Sin este número el límite del relieve tapaba al del muro: uno de 40 m, con
+   * las puntas 2 m arriba del fondo, informaba el agua de un pelo de 8 m.
+   * `null` si el agua no llega nunca a la cara seca adentro de la grilla.
+   */
+  cotaVuelta_m:  number | null;
   /** Dónde se derrama. `null` si no se pudo ubicar sobre la grilla. */
   puntoDerrame:  { lat: number; lng: number } | null;
   /**
    * true si el derrame cae sobre un estribo del muro, o sea si el agua se va
-   * **por la punta del muro**. No se arregla con un vertedero: se arregla
-   * alargando el muro, y son dos decisiones de obra distintas.
+   * **por la punta del muro**. Es lo normal en un valle: hasta esa cota el muro
+   * retiene, y para llenar más no alcanza con un vertedero, hay que alargarlo.
+   * Son dos decisiones de obra distintas.
    *
    * `null` cuando la prueba no puede contestar: el eje es más corto que
    * `CELDAS_MINIMAS_PRUEBA_ESTRIBO` y entonces toda celda del muro es «una
@@ -201,21 +228,21 @@ export interface Vaso {
   /** Celdas con dato del eje del muro: el largo del cierre tal como lo ve la grilla. */
   ejeCeldas:     number;
   /**
-   * Celdas del vaso que caen del lado **seco** del muro. Lo correcto es cero.
-   *
-   * Si hay alguna, el agua le dio la vuelta al muro y lo que el algoritmo llamó
-   * «vaso» incluye el valle de aguas abajo. `null` cuando no hay muro contra el
-   * que medirlo (`vasoDesdePunto`).
+   * El muro es corto para el paso **efectivo** del relieve, que no es el de la
+   * grilla: interpolar un modelo de 30 m a 3 m da más celdas y no más dato. El
+   * mínimo es el mismo de la prueba del estribo, medido en metros. `null` si el
+   * relieve alcanza, o si no hay muro.
    */
-  celdasLadoSeco: number | null;
+  relieveGrueso: { paso_m: number; muro_m: number } | null;
   /**
-   * El muro no cierra el vaso: hay agua del lado seco.
+   * El muro no retiene nada: apenas el agua lo toca ya tiene por dónde irse, y
+   * el vaso queda sin una sola celda.
    *
    * Es la pregunta que el usuario tiene —¿esta represa para el agua?— y se
    * contesta **a cualquier resolución**, sin depender del largo del eje ni de
-   * ningún radio. Cuando es true, el volumen y la cota de derrame no describen
-   * un embalse: describen hasta dónde se inunda el valle antes de que el agua
-   * encuentre la vuelta.
+   * ningún radio. Un muro corto en un valle NO es este caso: retiene hasta la
+   * cota de su punta más baja, que es `cotaDerrame_m`, y de ahí para arriba el
+   * agua le da la vuelta.
    */
   noCierra:      boolean;
   /** true si el vaso toca el borde del DEM o una celda sin dato. */
@@ -233,7 +260,10 @@ export interface Vaso {
 
 /** El vaso a un nivel de agua concreto. */
 export interface NivelVaso {
+  /** El nivel pedido. */
   nivel_m:          number;
+  /** Hasta dónde llega el agua: el nivel pedido, o el tope si está más abajo. */
+  pelo_m:           number;
   volumen_m3:       number;
   area_inundada_m2: number;
   /** Profundidad máxima en cualquier punto del vaso. */
@@ -250,7 +280,10 @@ export interface NivelVaso {
    */
   profEnMuro_m:     number;
   celdas:           number;
-  /** true si el nivel pedido está por encima de la cota de derrame: no existe. */
+  /**
+   * true si el nivel pedido está por encima de lo que el muro puede retener: ese
+   * embalse no existe, y los números son los del vaso lleno hasta ese tope.
+   */
   derrama:          boolean;
 }
 
@@ -339,9 +372,12 @@ function celdaDePunto(g: GrillaElevacion, p: { lat: number; lng: number }): { ro
 // ─── El núcleo: inundar desde un conjunto de semillas ────────────────────────
 
 interface Salida {
+  /** Lo que el agua moja ANTES de llegar a `cota`. */
   celdas: CeldaVaso[];
   cota: number;
   idxFuga: number;
+  /** true si la fuga es la cara seca del muro: el agua le dio la vuelta. */
+  dioLaVuelta: boolean;
   padre: Int32Array;
 }
 
@@ -349,14 +385,36 @@ interface Salida {
  * Priority-Flood sembrado en `semillas`, con `obra` como frontera cerrada.
  *
  * Devuelve las celdas en el orden en que el agua las alcanza, y se detiene en
- * la primera fuga: una celda del borde de la grilla o pegada a una celda sin
- * dato. Esa primera fuga es lo que define el techo del embalse; de qué tipo de
- * techo se trata lo decide `clasificarTope` mirando el camino, no la celda.
+ * la primera fuga: una celda del borde de la grilla, una pegada a una celda sin
+ * dato, o una de `caraSeca`. Esa primera fuga es lo que define el techo del
+ * embalse; de qué tipo de techo se trata lo decide `clasificarTope` mirando el
+ * camino, no la celda.
+ *
+ * Tres cosas que hacen que el muro sea un muro, y que faltaron hasta el
+ * 31/12/2026:
+ *
+ *   · **Por la esquina no pasa agua.** Sobre la grilla un muro en diagonal es
+ *     una hilera de celdas que se tocan sólo por la esquina. Con los ocho
+ *     vecinos el agua cruzaba por ahí: un muro que cierra un valle hasta los
+ *     2 m, girado 30°, «derramaba» a los 8 cm por el medio.
+ *   · **Con las dos caras mojadas el muro ya no retiene nada.** Cuando el agua
+ *     llega a la cara seca se terminó el embalse, aunque el valle de abajo
+ *     también junte agua y todavía falte para que rebalse.
+ *   · **Lo que se moja a la cota de la fuga no es vaso.** Una vez que el agua
+ *     pasó la silla baja por el valle, y todas las celdas de aguas abajo salen
+ *     de la cola a esa misma cota. Contarlas sumaba el valle seco: en uno de
+ *     3 % de pendiente, 1,43 millones de m³ donde el muro retiene 121 mil.
+ *
+ * Con `pasandoElBorde` el límite del relieve no es fuga y se sigue por lo que
+ * hay: es la segunda pasada, la que busca a qué cota el agua llega a la cara
+ * seca cuando el vaso ya se salió de la ventana.
  */
 function inundar(
   g: GrillaElevacion,
   semillas: readonly number[],
   obra: Uint8Array | null,
+  caraSeca: Uint8Array | null,
+  pasandoElBorde = false,
 ): Salida | null {
   const { rows, cols, elev } = g;
   const n = rows * cols;
@@ -386,9 +444,17 @@ function inundar(
     return false;
   };
 
+  /** El vaso hasta la fuga: las celdas salen ordenadas, así que sobra la cola. */
+  const hasta = (cota: number, idxFuga: number, dioLaVuelta: boolean): Salida => {
+    let k = celdas.length;
+    while (k > 0 && celdas[k - 1]!.cota_m >= cota) k--;
+    return { celdas: celdas.slice(0, k), cota, idxFuga, dioLaVuelta, padre };
+  };
+
   while (cola.size > 0) {
     const { cota, idx } = cola.pop();
-    if (esFuga(idx)) return { celdas, cota, idxFuga: idx, padre };
+    if (caraSeca?.[idx]) return hasta(cota, idx, true);
+    if (!pasandoElBorde && esFuga(idx)) return hasta(cota, idx, false);
     const r = (idx / cols) | 0, c = idx % cols;
     celdas.push({ row: r, col: c, elev_m: elev[idx]!, cota_m: cota });
     for (const [dr, dc] of N8) {
@@ -396,6 +462,8 @@ function inundar(
       if (nr < 0 || nc < 0 || nr >= rows || nc >= cols) continue;
       const ni = nr * cols + nc;
       if (cerrada[ni] || sinDato(ni)) continue;
+      // En diagonal, entre dos celdas del muro que se tocan por la esquina.
+      if (obra && dr !== 0 && dc !== 0 && obra[r * cols + nc] && obra[nr * cols + c]) continue;
       cerrada[ni] = 1;
       padre[ni] = idx;
       // El paso 11 del algoritmo 1: la cota de llegada de la vecina es el punto
@@ -404,10 +472,11 @@ function inundar(
     }
   }
 
-  // La cola se vació sin encontrar fuga. No debería pasar —el borde de la
-  // grilla siempre existe— pero si pasa, el techo es lo último que se alcanzó.
+  // La cola se vació sin encontrar fuga. En la primera pasada no debería ocurrir
+  // —el borde de la grilla siempre existe—; en la segunda es el muro que cierra
+  // de punta a punta de lo que se ve. El techo es lo último que se alcanzó.
   const ultima = celdas[celdas.length - 1];
-  return ultima ? { celdas, cota: ultima.cota_m, idxFuga: -1, padre } : null;
+  return ultima ? { celdas, cota: ultima.cota_m, idxFuga: -1, dioLaVuelta: false, padre } : null;
 }
 
 /**
@@ -447,7 +516,7 @@ function clasificarTope(g: GrillaElevacion, s: Salida): { tipoTope: TipoTope; si
     cur = p;
   }
   return {
-    tipoTope: silla === s.idxFuga ? 'borde_del_dem' : 'derrame',
+    tipoTope: silla === s.idxFuga && !s.dioLaVuelta ? 'borde_del_dem' : 'derrame',
     silla: { row: (silla / cols) | 0, col: silla % cols },
   };
 }
@@ -461,12 +530,13 @@ function armarVaso(
   ejeCeldas: ReadonlyArray<number>,
   ladoAguasArriba: 'referencia' | 'elevacion',
   advertencias: Aviso[],
-  /** Para saber si el vaso se fue al lado seco. `null` cuando no hay muro. */
-  lado?: Pick<LadoDelMuro, 'ladoDe' | 'signo'> | null,
+  /** La segunda pasada, si el vaso se salió del relieve. */
+  masAlla: Salida | null = null,
+  largoEje_m: number | null = null,
 ): Vaso {
   const { areaCelda, dx, dy } = dimsCelda(g);
   const paso_m = Math.max(Math.abs(dx), Math.abs(dy));
-  const celdas = s.celdas;
+  const celdas = masAlla?.celdas ?? s.celdas;
 
   const prefijoElev = new Float64Array(celdas.length + 1);
   const prefijoMin = new Float64Array(celdas.length + 1);
@@ -479,6 +549,7 @@ function armarVaso(
     if (e < fondo) fondo = e;
   }
 
+  const pasoDato = pasoEfectivoM(g);
   const { tipoTope, silla } = clasificarTope(g, s);
   const puntoDerrame = silla ? latLngDeCelda(g, silla.row, silla.col) : null;
 
@@ -492,7 +563,8 @@ function armarVaso(
   // por el estribo —el muro ahí está, bloqueado como obra— sino el borde bajo
   // del vaso al lado del muro. Sobre el predio real eso marcaba estribo en un
   // eje de 22 celdas con la silla en la celda 18, a tres de la punta más
-  // cercana: 271 m de muro y el aviso decía que había que alargarlo.
+  // cercana: 271 m de muro y el aviso decía que había que alargarlo. (Medido
+  // antes de cerrar el paso en diagonal; una silla así pudo ser ese hueco.)
   //
   // Y la prueba se abstiene cuando no puede contestar. Ver
   // `CELDAS_MINIMAS_PRUEBA_ESTRIBO`: con un eje corto, toda celda del muro está
@@ -514,57 +586,39 @@ function armarVaso(
     }
   }
 
-  // ¿El vaso se fue al lado seco del muro? Si hay una sola celda del otro lado,
-  // el agua le dio la vuelta y esto no es un embalse: es la inundación del valle
-  // hasta la cota en que encontró la vuelta. Se contesta a cualquier resolución
-  // —no depende del largo del eje ni de ningún radio— y por eso manda sobre
+  // ¿Retiene algo? Si el agua se va a la misma cota a la que toca el muro, no
+  // queda ni una celda: no hay vaso. Se contesta a cualquier resolución —no
+  // depende del largo del eje ni de ningún radio— y por eso manda sobre
   // `derramePorEstribo`, que puede quedar sin poder contestar.
-  let celdasLadoSeco: number | null = null;
-  if (lado && lado.signo !== 0) {
-    celdasLadoSeco = 0;
-    for (const c of celdas) {
-      const p = latLngDeCelda(g, c.row, c.col);
-      if (lado.ladoDe(p.lat, p.lng) * lado.signo < 0) celdasLadoSeco++;
-    }
-  }
-  const noCierra = (celdasLadoSeco ?? 0) > 0;
+  const noCierra = ejeCeldas.length > 0 && tipoTope === 'derrame' && celdas.length === 0;
   if (noCierra) {
-    const pct = Math.round((celdasLadoSeco! / Math.max(1, celdas.length)) * 100);
-    advertencias.push({
-      clave: PLANTILLAS_VASO.no_cierra,
-      datos: { seco: celdasLadoSeco!, celdas: celdas.length, pct, cota: redondear(s.cota, 1) },
-    });
+    advertencias.push({ clave: PLANTILLAS_VASO.no_retiene, datos: { cota: redondear(s.cota, 1) } });
   }
 
   const tocaBorde = tipoTope === 'borde_del_dem';
   if (tocaBorde) {
     advertencias.push({ clave: PLANTILLAS_VASO.toca_borde, datos: { cota: redondear(s.cota, 1) } });
   }
-  if (celdas.length < CELDAS_MINIMAS_VASO) {
+  // Se cuentan las del vaso que se ve entero: las de la segunda pasada están más
+  // arriba de donde el relieve se termina.
+  if (!noCierra && s.celdas.length < CELDAS_MINIMAS_VASO) {
     advertencias.push({
       clave: PLANTILLAS_VASO.pocas_celdas,
-      datos: { celdas: celdas.length, paso: Math.round(paso_m) },
+      datos: { celdas: s.celdas.length, paso: Math.round(paso_m) },
     });
   }
-  // El orden importa: si el vaso ya se fue al lado seco, la vuelta del agua está
-  // establecida y hablar del estribo —para afirmarlo o para decir que no se
-  // sabe— sólo agrega ruido encima de un hecho. Y si se dijeran las dos cosas,
-  // una mandaría a alargar el muro y la otra avisaría que alargarlo no arregla
-  // nada: los dos avisos son correctos por separado y juntos se contradicen.
-  if (noCierra) {
-    /* ya avisado arriba, con el porcentaje */
-  } else if (derramePorEstribo === true) {
-    advertencias.push({ clave: PLANTILLAS_VASO.por_la_punta });
-  } else if (derramePorEstribo === null) {
+  // Que el agua se vaya por la punta no es una advertencia: es lo normal, y lo
+  // dice el renglón de la cota de derrame. Lo que se avisa es cuando no se sabe,
+  // y sólo si hay vaso: sin una celda de agua, por dónde se iría es ruido.
+  if (!noCierra && derramePorEstribo === null) {
     // El aviso dice de QUÉ está hablando, que es lo que faltaba: antes, en este
     // mismo caso, decía «hay que alargar el muro» y mandaba a una obra que no
     // arregla nada. Alargar el muro no mejora el paso del relieve.
-    const pasoFuente = pasoEfectivoM(g);
     advertencias.push({
       clave: PLANTILLAS_VASO.estribo_no_se_sabe,
       datos: {
         eje: ejeCeldas.length, paso: Math.round(paso_m),
-        minimo: CELDAS_MINIMAS_PRUEBA_ESTRIBO, paso_fuente: Math.round(pasoFuente),
+        minimo: CELDAS_MINIMAS_PRUEBA_ESTRIBO, paso_fuente: Math.round(pasoDato),
       },
     });
   }
@@ -574,10 +628,12 @@ function armarVaso(
     cotaFondo_m: Number.isFinite(fondo) ? fondo : cotaEjeMin_m,
     cotaDerrame_m: s.cota,
     tipoTope,
+    cotaVuelta_m: masAlla?.dioLaVuelta ? masAlla.cota : null,
     puntoDerrame,
     derramePorEstribo,
     ejeCeldas: ejeCeldas.length,
-    celdasLadoSeco,
+    relieveGrueso: largoEje_m !== null && largoEje_m < CELDAS_MINIMAS_PRUEBA_ESTRIBO * pasoDato
+      ? { paso_m: pasoDato, muro_m: largoEje_m } : null,
     noCierra,
     tocaBorde,
     cotaEjeMin_m,
@@ -610,21 +666,44 @@ function celdasHasta(v: Vaso, nivel: number): number {
  * de llegada eso es una búsqueda binaria más una resta de sumas acumuladas. Por
  * eso el slider de nivel puede consultar sin recalcular nada: el recorrido del
  * terreno se hizo una sola vez.
+ *
+ * Por encima del derrame el agua no sube más, así que lo que se informa es el
+ * vaso lleno hasta ahí y `derrama` en true. Cuando el vaso se sale del relieve
+ * no se sabe por dónde derrama: se mide al nivel pedido sobre lo que se alcanza
+ * a ver, que es un mínimo, y nunca más arriba de donde le da la vuelta al muro.
  */
 export function nivelVaso(v: Vaso, nivel_m: number): NivelVaso {
-  const k = celdasHasta(v, nivel_m);
+  const tope = v.tipoTope === 'derrame' ? v.cotaDerrame_m : v.cotaVuelta_m ?? Infinity;
+  const derrama = nivel_m - tope > TOLERANCIA_NIVEL_M;
+  const pelo = Math.min(nivel_m, tope);
+  const k = celdasHasta(v, pelo);
   const area = k * v.areaCelda_m2;
-  const volumen = k > 0 ? (nivel_m * k - v.prefijoElev[k]!) * v.areaCelda_m2 : 0;
-  const minElev = k > 0 ? v.prefijoMin[k]! : nivel_m;
+  const volumen = k > 0 ? (pelo * k - v.prefijoElev[k]!) * v.areaCelda_m2 : 0;
+  const minElev = k > 0 ? v.prefijoMin[k]! : pelo;
+  // Sin una celda de agua no hay nada contra el muro, por más que el nivel esté
+  // por encima de su pie.
+  const enMuro = k > 0 ? Math.max(0, pelo - v.cotaEjeMin_m) : 0;
   return {
     nivel_m,
+    pelo_m:           pelo,
     volumen_m3:       Math.max(0, Math.round(volumen)),
     area_inundada_m2: Math.round(area),
-    prof_max_m:       Math.round(Math.max(0, nivel_m - minElev) * 10) / 10,
+    // El pie del muro también es vaso: en un valle es lo más hondo, y queda una
+    // celda más abajo que la última celda de agua.
+    prof_max_m:       Math.round(Math.max(pelo - minElev, enMuro) * 10) / 10,
     prof_media_m:     area > 0 ? Math.round((volumen / area) * 10) / 10 : 0,
-    profEnMuro_m:     Math.round(Math.max(0, nivel_m - v.cotaEjeMin_m) * 10) / 10,
+    profEnMuro_m:     Math.round(enMuro * 10) / 10,
     celdas:           k,
-    derrama:          nivel_m > v.cotaDerrame_m,
+    derrama,
+  };
+}
+
+/** Si el nivel pedido no se alcanza con este muro, hasta dónde sí. `null` si se alcanza. */
+export function nivelSobreMuro(v: Vaso, n: NivelVaso): NivelSobreMuro | null {
+  if (!n.derrama) return null;
+  return {
+    nivel_m: n.nivel_m, hasta_m: n.pelo_m, nada: v.noCierra,
+    ...(v.relieveGrueso ? { grueso: v.relieveGrueso } : {}),
   };
 }
 
@@ -645,7 +724,7 @@ export function vasoDesdePunto(
   const celda = celdaDePunto(g, punto);
   if (!celda) return null;
   const idx = celda.row * g.cols + celda.col;
-  const s = inundar(g, [idx], null);
+  const s = inundar(g, [idx], null, null);
   if (!s) return null;
   const elev = g.elev[idx]!;
   return armarVaso(g, s, elev, [], 'referencia', []);
@@ -670,13 +749,17 @@ export interface OpcionesVaso {
   referenciaAguasArriba?: { lat: number; lng: number };
 }
 
-/** Celdas que atraviesa el eje del muro, sin repetir. */
-function rasterizarEje(g: GrillaElevacion, muro: Muro, paso_m: number): number[] {
-  const latMid = (g.latMin + g.latMax) / 2 * Math.PI / 180;
-  const dxm = (muro.b.lng - muro.a.lng) * 111_320 * Math.cos(latMid);
-  const dym = (muro.b.lat - muro.a.lat) * 111_320;
-  const largo = Math.hypot(dxm, dym);
-  const n = Math.max(2, Math.ceil((largo / Math.max(paso_m, 0.1)) * 2) + 1);
+/**
+ * Celdas que atraviesa el eje del muro, en orden y sin repetir.
+ *
+ * Sin huecos: el paso es de media celda en la dirección que más avanza, así que
+ * cada celda toca a la siguiente por un lado o por la esquina. Medirlo en metros
+ * con el lado mayor de la celda se salteaba alguna si la celda no era cuadrada.
+ */
+function rasterizarEje(g: GrillaElevacion, muro: Muro): number[] {
+  const filas = Math.abs(muro.b.lat - muro.a.lat) / (g.latMax - g.latMin) * (g.rows - 1);
+  const columnas = Math.abs(muro.b.lng - muro.a.lng) / (g.lngMax - g.lngMin) * (g.cols - 1);
+  const n = Math.max(2, Math.ceil(2 * Math.max(filas, columnas)) + 1);
   const vistas = new Set<number>();
   const out: number[] = [];
   for (let i = 0; i < n; i++) {
@@ -738,7 +821,7 @@ export function ladoAguasArribaDeMuro(
   const { dx, dy } = dimsCelda(g);
   const paso_m = Math.max(Math.abs(dx), Math.abs(dy));
 
-  const eje = rasterizarEje(g, muro, paso_m);
+  const eje = rasterizarEje(g, muro);
   const ejeConDato = eje.filter(i => !Number.isNaN(elev[i]!));
   if (ejeConDato.length === 0) return null;
 
@@ -832,29 +915,35 @@ export function vasoDesdeMuro(g: GrillaElevacion, muro: Muro, opciones?: Opcione
   const obra = new Uint8Array(rows * cols);
   for (const i of eje) obra[i] = 1;
 
-  // ── Semillas: las celdas pegadas al muro, del lado del agua ───────────────
+  // ── Las dos caras del muro ─────────────────────────────────────────────────
+  // Las celdas pegadas al muro del lado del agua son las semillas; las del otro
+  // lado, la cara seca: si el agua llega ahí es que le dio la vuelta.
   const semillas: number[] = [];
-  const yaSemilla = new Set<number>();
+  const caraSeca = new Uint8Array(rows * cols);
+  const vista = new Uint8Array(rows * cols);
   for (const i of ejeConDato) {
     const r0 = (i / cols) | 0, c0 = i % cols;
     for (const [dr, dc] of N8) {
       const r = r0 + dr, c = c0 + dc;
       if (r < 0 || c < 0 || r >= rows || c >= cols) continue;
       const ni = r * cols + c;
-      if (obra[ni] || Number.isNaN(elev[ni]!) || yaSemilla.has(ni)) continue;
+      if (obra[ni] || vista[ni] || Number.isNaN(elev[ni]!)) continue;
+      vista[ni] = 1;
       const p = latLngDeCelda(g, r, c);
-      const s = ladoDe(p.lat, p.lng);
-      if (s * signo <= 0) continue;
-      yaSemilla.add(ni);
-      semillas.push(ni);
+      const s = ladoDe(p.lat, p.lng) * signo;
+      if (s > 0) semillas.push(ni);
+      else if (s < 0) caraSeca[ni] = 1;
     }
   }
   if (semillas.length === 0) return null;
 
-  const salida = inundar(g, semillas, obra);
+  const salida = inundar(g, semillas, obra, caraSeca);
   if (!salida) return null;
 
-  return armarVaso(g, salida, cotaEjeMin, ejeConDato, lado.modo, advertencias, lado);
+  const masAlla = clasificarTope(g, salida).tipoTope === 'borde_del_dem'
+    ? inundar(g, semillas, obra, caraSeca, true) : null;
+
+  return armarVaso(g, salida, cotaEjeMin, ejeConDato, lado.modo, advertencias, masAlla, lado.largoEje_m);
 }
 
 // ─── Comparación con el cálculo por polígono ─────────────────────────────────
@@ -880,6 +969,10 @@ export interface ComparacionVaso {
  * más grande, el usuario dibujó de menos y la app encontró una hoya que él no
  * vio; si es mucho más chico, dibujó de más y parte de lo que trazó no se
  * inunda.
+ *
+ * Se comparan las dos cosas, el agua y el espejo, porque la frase nombra
+ * hectáreas. Cuando no van para el mismo lado —más agua en menos espejo, o al
+ * revés— es que cada uno moja celdas que el otro no: el polígono está corrido.
  */
 export function compararConPoligono(p: {
   nivelMuro: NivelVaso;
@@ -888,19 +981,27 @@ export function compararConPoligono(p: {
 }): ComparacionVaso {
   const vm = p.nivelMuro.volumen_m3, vp = p.volumenPoligono_m3;
   const razon = vp > 0 ? vm / vp : 0;
+  const razonArea = p.areaPoligono_m2 > 0 ? p.nivelMuro.area_inundada_m2 / p.areaPoligono_m2 : 0;
+  const parecido = (r: number) => r > 0.85 && r < 1.15;
   const datos = {
     vaso: redondear(p.nivelMuro.area_inundada_m2 / 10_000, 2),
     poligono: redondear(p.areaPoligono_m2 / 10_000, 2),
   };
   let lectura: Aviso;
-  if (vp <= 0) {
+  if (p.nivelMuro.celdas === 0) {
+    lectura = { clave: PLANTILLAS_VASO.vaso_vacio };
+  } else if (vp <= 0) {
     lectura = { clave: PLANTILLAS_VASO.poligono_vacio };
-  } else if (razon >= 1.15) {
-    lectura = { clave: PLANTILLAS_VASO.vaso_mayor, datos };
-  } else if (razon <= 0.85) {
-    lectura = { clave: PLANTILLAS_VASO.vaso_menor, datos };
-  } else {
+  } else if (parecido(razon) && parecido(razonArea)) {
     lectura = { clave: PLANTILLAS_VASO.coinciden };
+  } else if (p.nivelMuro.derrama) {
+    lectura = { clave: PLANTILLAS_VASO.vaso_lleno };
+  } else if (parecido(razon)) {
+    lectura = { clave: PLANTILLAS_VASO.mismo_volumen, datos };
+  } else if ((razon > 1) !== (razonArea > 1)) {
+    lectura = { clave: PLANTILLAS_VASO.poligono_corrido };
+  } else {
+    lectura = { clave: razon > 1 ? PLANTILLAS_VASO.vaso_mayor : PLANTILLAS_VASO.vaso_menor, datos };
   }
   return {
     volumenMuro_m3: vm,

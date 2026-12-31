@@ -29,7 +29,7 @@
 import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
 import { formatearHasta } from '@arteytierra/i18n/numeros';
 import type { Aviso } from './aviso';
-import { mismoRelieve, type RepresaInputs } from './represa';
+import { mismoRelieve, type NivelSobreMuro, type RepresaInputs } from './represa';
 
 /**
  * Los resultados que distinguen a un emplazamiento de otro. Todo en unidades de
@@ -55,6 +55,12 @@ export interface FichaRepresa {
   viable:           boolean;
   /** `true` si el muro se integró sobre el perfil real del terreno del eje. */
   perfilUsado:      boolean;
+  /**
+   * El muro no retiene ese nivel, así que ni el agua ni la eficiencia de esta
+   * ficha se alcanzan. Falta en las archivadas antes del 31/12/2026, y ahí
+   * quiere decir que no se midió.
+   */
+  sobre_muro?:      NivelSobreMuro;
   /**
    * Los dos de la simulación anual, que sólo existen si el proyecto tiene clima
    * y demanda cargados. `undefined` significa "no se simuló", no "dio cero".
@@ -175,11 +181,14 @@ export const RESUMEN_REPRESA = '{agua} m³ · muro {alto} × {largo} m · {efici
  * Ordenar por eficiencia y no por capacidad es la decisión de fondo. El muro
  * más grande casi siempre embalsa más agua; lo que no es obvio —y es lo que
  * decide la obra— es cuál de los sitios la embalsa con menos movimiento de
- * suelo. Las no viables van al final, cualquiera sea su eficiencia.
+ * suelo. Las no viables van al final, cualquiera sea su eficiencia, y también
+ * las que piden más agua de la que su muro retiene: esa agua no está, y con ella
+ * ganarían la comparación.
  */
 export function porEficiencia(guardadas: RepresaGuardada[]): RepresaGuardada[] {
+  const cumple = (r: RepresaGuardada) => r.ficha.viable && !r.ficha.sobre_muro;
   return [...guardadas].sort((a, b) => {
-    if (a.ficha.viable !== b.ficha.viable) return a.ficha.viable ? -1 : 1;
+    if (cumple(a) !== cumple(b)) return cumple(a) ? -1 : 1;
     return b.ficha.eficiencia - a.ficha.eficiencia;
   });
 }

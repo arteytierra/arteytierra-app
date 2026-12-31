@@ -35,6 +35,7 @@ import type { FlujoLaminar, ObraQueIntercepta } from './biomaTipos';
 import {
   DERIVA_MAX_FRACCION_PENDIENTE, DERIVA_MIN_DRENAJE_PCT,
 } from './keylineGeometria';
+import { avisosNivelSobreMuro, type NivelSobreMuro } from './represa';
 import { DUR_MIN_MIN } from './tormenta';
 import { avisoGuardado, avisosGuardados, type Aviso } from './aviso';
 
@@ -111,6 +112,8 @@ const AVISOS = {
   amcIIDetalle: 'El método asume el suelo en estado medio al empezar a llover. Si el aguacero cae sobre suelo ya saturado —dos días de lluvia seguidos— el escurrimiento real puede ser cerca del doble. Para obras que no perdonan, dimensioná con la tormenta de mayor recurrencia.',
 
   // ── Represa ──
+  nivelSobreMuro: 'El muro no retiene el nivel elegido',
+
   sinClimaRepresa: 'Sin clima cargado no hay balance',
   sinClimaRepresaDetalle: 'La simulación necesita la lluvia y la evapotranspiración mes a mes. Cargá la pestaña Clima.',
 
@@ -417,6 +420,8 @@ export interface EntradaRepresaSalud {
    * este suelo la tabla por grupo hidrológico se equivoca para arriba.
    */
   expansivo?:          SueloExpansivo | null;
+  /** El nivel de agua elegido no se alcanza con el muro. */
+  sobreMuro?:          NivelSobreMuro | null;
   fuenteDem?:          FuenteRelieve | null;
   /** Paso del ráster de relieve realmente leído (m), si la fuente tiene más de uno. */
   pasoFuenteDemM?:  number | null;
@@ -426,6 +431,15 @@ export interface EntradaRepresaSalud {
 
 export function confianzaRepresa(e: EntradaRepresaSalud): Confianza {
   const avisos: AvisoCalculo[] = [];
+
+  // Primero lo que invalida el volumen: todo lo demás se calcula sobre él.
+  if (e.sobreMuro) {
+    avisos.push({
+      id: 'nivel_sobre_muro', nivel: 'alerta',
+      titulo: { clave: AVISOS.nivelSobreMuro },
+      detalle: avisosNivelSobreMuro(e.sobreMuro),
+    });
+  }
 
   if (!e.hayClima) {
     avisos.push({

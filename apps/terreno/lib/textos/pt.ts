@@ -8815,6 +8815,7 @@ export const pt: Catalogo = {
   'Verde = superficie visible desde el punto (línea de visión sobre el MDE{fuente}). No considera vegetación ni construcciones. Útil para miradores, torres de agua, cámaras y privacidad.':
     'Verde = área visível do ponto (linha de visada sobre o MDE{fuente}). Não considera vegetação nem construções. Útil para mirantes, torres de água, câmeras e privacidade.',
   'no cierra nada': 'não fecha nada',
+  'muy chico para medirlo': 'pequeno demais para medir',
   'Calculá': 'Calcule',
   'No se pudo consultar SoilGrids.': 'Não foi possível consultar o SoilGrids.',
   'L/día': 'L/dia',
@@ -9360,8 +9361,14 @@ export const pt: Catalogo = {
   'Al nivel actual quedan {margen} m de margen.': 'No nível atual restam {margen} m de margem.',
   'El vaso llega al límite de la ventana de relieve antes de encontrar por dónde derramar, así que esa cota es lo que el modelo alcanza a ver y no la cota de derrame del terreno.':
     'O reservatório chega ao limite da janela de relevo antes de encontrar por onde verter, então essa cota é o que o modelo consegue ver e não a cota de vertimento do terreno.',
-  'El nivel de agua que estás mirando está por encima de ese tope: el agua se iría antes de llegar ahí. El volumen del vaso real que figura arriba es el de un embalse que no se puede llenar tanto.':
-    'O nível de água que você está olhando está acima desse teto: a água sairia antes de chegar ali. O volume do reservatório real que aparece acima é o de um lago que não pode encher tanto.',
+  'Lo seguro es que arriba de los {cota} m no retiene: ahí el agua le da la vuelta al muro.':
+    'O certo é que acima dos {cota} m não retém: ali a água contorna o barramento.',
+  'Hasta ahí el muro retiene. Por encima el agua le da la vuelta por la punta, y eso no se arregla con un vertedero: para llenar más hay que alargarlo. El punto está marcado en el mapa.':
+    'Até ali o barramento retém. Acima, a água o contorna pela ponta, e isso não se resolve com um vertedouro: para encher mais é preciso alongá-lo. O ponto está marcado no mapa.',
+  'Por encima de esa cota el agua encuentra por dónde irse y el embalse no existe. El punto está marcado en el mapa.':
+    'Acima dessa cota a água encontra por onde sair e o reservatório não existe. O ponto está marcado no mapa.',
+  'El nivel que estás mirando está por encima de ese tope: el agua se iría antes de llegar ahí. Los números del vaso real son los del vaso lleno hasta el tope.':
+    'O nível que você está olhando está acima desse teto: a água sairia antes de chegar ali. Os números do reservatório real são os do reservatório cheio até o teto.',
   'Prof. contra el muro': 'Prof. contra o barramento',
   'Prof. máxima del vaso': 'Prof. máxima do reservatório',
   'No son el mismo número y el que decide la altura del muro es el primero. En un cuello de botella con hoya, el punto más hondo del vaso está lejos del muro; el muro sólo tiene que llegar al pelo de agua que toca su cara interna. El dimensionamiento de abajo todavía usa la profundidad máxima, que lo engorda.':
@@ -9946,14 +9953,12 @@ export const pt: Catalogo = {
     'Fertilidade, matéria orgânica, manejo regenerativo.',
 
   // ─── El motor del vaso ─────────────────────────────────────────────────────
-  'El muro no cierra el vaso: {seco} de las {celdas} celdas inundadas ({pct} %) caen del lado seco, o sea que el agua le da la vuelta al muro antes de llegar a los {cota} m. El volumen y la cota de derrame de este cálculo no describen un embalse sino hasta dónde se inunda el valle: para embalsar hay que alargar el muro o bajar el pelo de agua.':
-    'O barramento não fecha o reservatório: {seco} das {celdas} células inundadas ({pct} %) caem do lado seco, ou seja, a água contorna o barramento antes de chegar aos {cota} m. O volume e a cota de vertimento deste cálculo não descrevem um reservatório e sim até onde o vale se inunda: para represar é preciso alongar o barramento ou baixar o nível de água.',
-  'El vaso llega al límite del modelo de elevación a los {cota} m. El volumen informado es un mínimo, no una estimación: hay que ampliar la ventana de relieve.':
-    'O reservatório chega ao limite do modelo de elevação aos {cota} m. O volume informado é um mínimo, não uma estimativa: é preciso ampliar a janela de relevo.',
+  'Este muro no retiene agua: apenas lo toca, a los {cota} m, el agua ya encuentra por dónde irse. Probá con otro lado del polígono o con un muro más largo.':
+    'Este barramento não retém água: assim que o toca, aos {cota} m, a água já encontra por onde sair. Experimente outro lado do polígono ou um barramento mais longo.',
+  'A los {cota} m el vaso se sale del relieve disponible: de ahí para arriba el volumen es un mínimo, no una estimación. Para medirlo entero hace falta cargar un relieve que cubra todo el valle que se inunda.':
+    'Aos {cota} m o reservatório sai do relevo disponível: dali para cima o volume é um mínimo, não uma estimativa. Para medi-lo inteiro é preciso carregar um relevo que cubra todo o vale que se inunda.',
   'El vaso entra en {celdas} celdas de {paso} m. Con tan pocas celdas la forma del vaso es la de la grilla y no la del terreno.':
     'O reservatório cabe em {celdas} células de {paso} m. Com tão poucas células a forma do reservatório é a da grade e não a do terreno.',
-  'El agua se derrama por la punta del muro, no por una silla de montar del vaso. Eso no se arregla con un vertedero: hay que alargar el muro.':
-    'A água verte pela ponta do barramento, não por uma sela do reservatório. Isso não se resolve com um vertedouro: é preciso alongar o barramento.',
   'No se puede decidir si el agua se iría por la punta del muro: el eje ocupa {eje} celda(s) de {paso} m y la prueba necesita al menos {minimo} para distinguir una punta del medio del muro. Con un paso efectivo de {paso_fuente} m, un cierre de este largo no está representado en el relieve. No es un defecto del muro y no se arregla alargándolo: la verificación necesita relieve de paso fino sobre el cierre o un relevamiento.':
     'Não dá para decidir se a água sairia pela ponta do barramento: o eixo ocupa {eje} célula(s) de {paso} m e a prova precisa de pelo menos {minimo} para distinguir uma ponta do meio do barramento. Com um passo efetivo de {paso_fuente} m, um fechamento deste comprimento não está representado no relevo. Não é um defeito do barramento e não se resolve alongando-o: a verificação precisa de relevo de passo fino sobre o fechamento ou de um levantamento.',
   'El eje del muro ocupa {eje} celda(s) de {paso} m: más corto que el paso de la grilla, el cierre no está representado en el relieve.':
@@ -9964,10 +9969,18 @@ export const pt: Catalogo = {
     'O terreno desce dos dois lados do eixo escolhido: ali não há reservatório a fechar, o barramento está sobre uma crista e não sobre um fechamento de vale.',
   'El polígono no embalsa nada a este nivel; el vaso real sí.':
     'O polígono não represa nada neste nível; o reservatório real sim.',
+  'A este nivel no queda agua contra el muro: la que suma el polígono está en un bajo que este muro no cierra.':
+    'Neste nível não fica água contra o barramento: a que o polígono soma está em uma baixada que este barramento não fecha.',
+  'Los dos números no son al mismo nivel: el polígono suma agua hasta el que elegiste, y el vaso real se llena antes.':
+    'Os dois números não são no mesmo nível: o polígono soma água até o que você escolheu, e o reservatório real enche antes.',
+  'El polígono está corrido respecto del agua: tiene partes que no se inundan y deja afuera otras que sí.':
+    'O polígono está deslocado em relação à água: tem partes que não se inundam e deixa de fora outras que sim.',
   'El agua llega más allá de lo que dibujaste: el vaso real son {vaso} ha contra las {poligono} del polígono. Es terreno que el muro inunda igual.':
     'A água chega além do que você desenhou: o reservatório real são {vaso} ha contra os {poligono} do polígono. É terreno que o barramento inunda do mesmo jeito.',
   'Parte de lo que dibujaste no se inunda: el vaso real son {vaso} ha contra las {poligono} del polígono. El agua no llega hasta ahí.':
     'Parte do que você desenhou não se inunda: o reservatório real são {vaso} ha contra os {poligono} do polígono. A água não chega até ali.',
+  'El volumen da parecido, pero el borde del agua no es el que dibujaste: el vaso real son {vaso} ha contra las {poligono} del polígono.':
+    'O volume dá parecido, mas a borda da água não é a que você desenhou: o reservatório real são {vaso} ha contra os {poligono} do polígono.',
   'Los dos cálculos coinciden: el polígono que dibujaste sigue bastante bien el borde del agua.':
     'Os dois cálculos coincidem: o polígono que você desenhou segue bastante bem a borda da água.',
 
@@ -10002,8 +10015,8 @@ export const pt: Catalogo = {
     'O percurso do vertimento passa colado ao barramento. O AH-590 proíbe isso —«the direction of slope of the exit channel must be such that discharge does not flow against any part of the dam»— porque é assim que se rompe o talude de jusante. Resolve-se com um dique de encaminhamento, não escolhendo este lado.',
   'El terreno ya tiene por dónde derramar: la silla de montar que le pone el techo al vaso. Ese es el vertedero natural que AH-590 prefiere a cualquier canal excavado —«a natural spillway does not require excavation to provide enough capacity to conduct the pond outflow to a safe point of release»—, así que antes de elegir un estribo conviene ir a mirar ese punto.':
     'O terreno já tem por onde verter: a sela que põe o teto do reservatório. Esse é o vertedouro natural que o AH-590 prefere a qualquer canal escavado —«a natural spillway does not require excavation to provide enough capacity to conduct the pond outflow to a safe point of release»—, então antes de escolher uma ombreira convém ir olhar esse ponto.',
-  'Ojo que hoy el vaso derrama por una punta del muro, no por una silla: eso no es un vertedero, es el agua yéndose por el estribo. Se arregla alargando el muro.':
-    'Atenção: hoje o reservatório verte por uma ponta do barramento, não por uma sela: isso não é um vertedouro, é a água indo embora pela ombreira. Resolve-se alongando o barramento.',
+  'Por encima de los {cota} m el agua le da la vuelta al muro por una punta. Eso no es un vertedero, es el agua comiéndose el estribo: el vertedero tiene que empezar a trabajar más abajo, o hay que alargar el muro.':
+    'Acima dos {cota} m a água contorna o barramento por uma ponta. Isso não é um vertedouro, é a água comendo a ombreira: o vertedouro tem que começar a trabalhar mais abaixo, ou é preciso alongar o barramento.',
   'El cierre entra en {celdas} celda(s) de {paso} m, así que no se puede saber si el agua se iría por una silla del vaso o por la punta del muro: a este paso de relieve las dos cosas caen en la misma celda. La elección del estribo que sigue vale para el recorrido del vertido; la cota de derrame hay que verificarla con relieve fino o en el campo.':
     'O fechamento cabe em {celdas} célula(s) de {paso} m, então não dá para saber se a água sairia por uma sela do reservatório ou pela ponta do barramento: com este passo de relevo as duas coisas caem na mesma célula. A escolha da ombreira que segue vale para o percurso do vertimento; a cota de vertimento tem que ser verificada com relevo fino ou em campo.',
   'Ninguna de las dos puntas devuelve el agua a un lugar seguro: las dos la llevan contra el muro o de vuelta al embalse. La fuente tiene una salida para eso y es una obra, no una elección: un dique de encauce que lleve el vertido a un punto de descarga seguro aguas abajo.':
@@ -10030,14 +10043,16 @@ export const pt: Catalogo = {
     'A grade tem {celdas} células e comparar os {lados} lados pede percorrê-la uma vez por lado. A comparação é omitida para não travar a tela; o lado se escolhe à mão.',
   'Cerrando por este lado no se forma vaso: el terreno baja de los dos lados del eje o la arista cae fuera de la grilla.':
     'Fechando por este lado não se forma reservatório: o terreno desce dos dois lados do eixo ou a aresta cai fora da grade.',
+  'Cerrando por este lado no se junta agua: apenas toca el muro ya encuentra por dónde irse.':
+    'Fechando por este lado não se junta água: assim que toca o barramento já encontra por onde sair.',
   'El vaso de este lado son {celdas} celdas, menos de {minimo}: a esa escala la forma que se mide es la de la grilla y no la del terreno.':
     'O reservatório deste lado são {celdas} células, menos de {minimo}: nessa escala a forma que se mede é a da grade e não a do terreno.',
   'Cerrando por acá el muro no embalsa nada: el terreno derrama a una cota que no llega al punto más bajo del eje, así que el agua que hay la sostiene la hoya y se va por otro lado. El muro sobra.':
     'Fechando por aqui o barramento não represa nada: o terreno verte a uma cota que não chega ao ponto mais baixo do eixo, então a água que há é sustentada pela depressão e sai por outro lado. O barramento sobra.',
   'La comparación no incluye la carga sobre el vertedero, así que los muros salen con el mínimo de altura y la tierra de todos está subestimada por igual. La relación entre lados se sostiene; los m³ de cada uno, no.':
     'A comparação não inclui a carga sobre o vertedouro, então os barramentos saem com o mínimo de altura e a terra de todos está subestimada por igual. A relação entre lados se sustenta; os m³ de cada um, não.',
-  'Algún lado llena su vaso hasta el límite de la grilla en vez de hasta una silla de montar: ahí el volumen informado es un mínimo y la comparación lo favorece sin motivo. Conviene ampliar el área analizada.':
-    'Algum lado enche o seu reservatório até o limite da grade em vez de até uma sela: ali o volume informado é um mínimo e a comparação o favorece sem motivo. Convém ampliar a área analisada.',
+  'Algún lado llena su vaso hasta donde llega el relieve disponible, no hasta su derrame: ahí el volumen es un mínimo y la comparación con los otros lados no es pareja. Se resuelve cargando un relieve que cubra todo el valle que se inunda.':
+    'Algum lado enche o seu reservatório até onde chega o relevo disponível, não até o seu vertimento: ali o volume é um mínimo e a comparação com os outros lados não é pareada. Resolve-se carregando um relevo que cubra todo o vale que se inunda.',
   'Ningún lado del polígono forma un vaso que se pueda medir sobre esta grilla.':
     'Nenhum lado do polígono forma um reservatório que se possa medir sobre esta grade.',
   'Los dos mejores lados dan casi lo mismo, así que elegí vos: el lado {lado} deja {relacion} m³ de agua por cada m³ de tierra movida, {agua} m³ embalsados con {muro} m de muro.':
@@ -12140,4 +12155,20 @@ export const pt: Catalogo = {
     '{pct} % da propriedade tem árvores, e este relevo mede as copas',
   'El modelo global de 30 m es de superficie: donde hay árboles, la cota es la de la copa y no la del suelo. En el borde de un monte aparece un escalón que no existe, y desvía las curvas, la pendiente y el camino del agua. Lo comparamos con el modelo oficial de terreno de Uruguay en cuadros de 9 ha: con 10 % o más de árboles, la pendiente se equivocó entre dos y ocho veces más que en campo abierto. Donde la obra pase cerca de un monte, medila en el campo o cargá un relevamiento que vea el suelo (LiDAR o topografía). Uno hecho con fotos de dron también ve las copas.':
     'O modelo global de 30 m é de superfície: onde há árvores, a cota é a da copa e não a do solo. Na borda de uma mata aparece um degrau que não existe, e ele desvia as curvas, a declividade e o caminho da água. Nós o comparamos com o modelo oficial de terreno do Uruguai em quadros de 9 ha: com 10 % ou mais de árvores, a declividade errou entre duas e oito vezes mais do que em campo aberto. Onde a obra passar perto de uma mata, meça em campo ou carregue um levantamento que enxergue o solo (LiDAR ou topografia). Um feito com fotos de drone também vê as copas.',
+
+  // ─── El nivel que el muro no retiene ───────────────────────────────────────
+  'El muro no retiene el nivel elegido': 'O barramento não retém o nível escolhido',
+  'El nivel de agua elegido, {nivel} m, está arriba de lo que retiene este muro: según el relieve, a los {hasta} m el agua ya se va. Ni el volumen ni el balance se alcanzan así.':
+    'O nível de água escolhido, {nivel} m, está acima do que este barramento retém: segundo o relevo, aos {hasta} m a água já vai embora. Nem o volume nem o balanço se alcançam assim.',
+  'Según el relieve, este muro no junta agua: apenas lo toca, a los {hasta} m, ya encuentra por dónde irse. El volumen y el balance no describen una represa.':
+    'Segundo o relevo, este barramento não junta água: assim que o toca, aos {hasta} m, ela já encontra por onde sair. O volume e o balanço não descrevem uma represa.',
+  'El detalle está abajo, en «El vaso que encuentra el terreno».':
+    'O detalhe está abaixo, em «O reservatório que o relevo forma».',
+
+  // ─── El nivel que el muro no retiene, en el informe, el archivo y la reserva ───
+  'El relieve mide cada {paso} m y este muro tiene {muro}: a esa escala puede no ver la quebrada que el muro cierra. Antes de decidir, medí el sitio con nivel.':
+    'O relevo mede a cada {paso} m e este barramento tem {muro}: nessa escala pode não enxergar a grota que o barramento fecha. Antes de decidir, meça o local com nível.',
+  'el muro no retiene ese nivel': 'o barramento não retém esse nível',
+  '{nombre} se archivó con más agua de la que retiene su muro: según el relieve, a los {hasta} m ya se va. Acá entra con el volumen archivado, así que bajalo a mano o recalculala con un nivel que aguante.':
+    '{nombre} foi arquivada com mais água do que o seu barramento retém: segundo o relevo, aos {hasta} m a água já vai embora. Aqui entra com o volume arquivado, então reduza-o à mão ou recalcule-a com um nível que ele aguente.',
 };

@@ -31,7 +31,7 @@ import {
   CELDAS_MAX_COMPARACION, EMPATE_FRAC,
   type LadoVertedero,
 } from '@/lib/ladoDeObra';
-import { ladoAguasArribaDeMuro, vasoDesdeMuro } from '@/lib/vaso';
+import { ladoAguasArribaDeMuro, nivelVaso, vasoDesdeMuro } from '@/lib/vaso';
 
 /** El párrafo en castellano, con el espacio duro de las unidades vuelto común. */
 const leerTodo = (as: readonly Aviso[]) =>
@@ -60,6 +60,23 @@ function muroEnX(g: ReturnType<typeof grillaMetrica>, x = 400, ySur = 200, yNort
 }
 
 const cand = (r: LadoVertedero, e: 'a' | 'b') => r.candidatos.find(c => c.extremo === e)!;
+
+/**
+ * Valle en V que sube 2 % a lo largo y 10 % a los costados, girado, con un
+ * espejo de 120 × 200 m. El lado 0 lo cruza y es el único que lo cierra: retiene
+ * hasta sus puntas, 6 m, y con esa agua L³/(3·p·q) son 36.000 m³.
+ */
+const P_VALLE = 0.02, Q_VALLE = 0.1;
+function valleEnV(grados: number) {
+  const a = grados * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
+  const g = grillaMetrica(N, N, PASO, (x, y) => {
+    const dx = x - 400, dy = y - 400;
+    return 100 + P_VALLE * (dx * ux + dy * uy) + Q_VALLE * Math.abs(dy * ux - dx * uy);
+  });
+  const en = (alo: number, cruz: number) =>
+    puntoMetrico(g, 400 + alo * ux - cruz * uy, 400 + alo * uy + cruz * ux);
+  return { g, poligono: [en(0, -60), en(0, 60), en(200, 60), en(200, -60)], ref: en(100, 0) };
+}
 
 // ─── 1 · Las constantes contra lo impreso ────────────────────────────────────
 
@@ -230,18 +247,33 @@ describe('ladoDelVertedero', () => {
   });
 
   it('cuando el vaso ya derrama por una silla, eso le gana a los dos estribos', () => {
-    const g = valleAsimetrico(1.5e-4, 4e-4);
+    // Un valle con una abra en la ladera norte, 100 m aguas arriba del muro. El
+    // umbral está a 106 m, y las puntas del muro a 116: el agua se va por ahí.
+    const g = grillaMetrica(N, N, PASO, (x, y) => {
+      if (Math.abs(x - 300) < 1.5 * PASO && y > YC + 65) return 106 - 0.01 * Math.abs(y - (YC + 120));
+      return 112 - 0.03 * x + 4e-4 * (y - YC) ** 2;
+    });
     const { muro, ref } = muroEnX(g);
-    const vaso = vasoDesdeMuro(g, muro, { referenciaAguasArriba: ref });
+    const vaso = vasoDesdeMuro(g, muro, { referenciaAguasArriba: ref })!;
+    expect(vaso.cotaDerrame_m).toBeCloseTo(106, 6);
+    expect(vaso.derramePorEstribo).toBe(false);
     const r = ladoDelVertedero(g, muro, { referenciaAguasArriba: ref, vaso })!;
-    if (vaso && vaso.tipoTope === 'derrame' && !vaso.derramePorEstribo) {
-      expect(r.derrameNatural).not.toBeNull();
-      expect(leerTodo(r.lectura)).toContain('natural spillway');
-    } else {
-      // Si el tope de este terreno no es una silla, la salida es la otra: no se
-      // inventa un derrame natural que no existe.
-      expect(r.derrameNatural).toBeNull();
-    }
+    const abra = puntoMetrico(g, 300, YC + 120);
+    expect(largoSegmento_m(g, r.derrameNatural!, abra)).toBeLessThan(2 * PASO);
+    expect(leerTodo(r.lectura)).toContain('natural spillway');
+  });
+
+  it('un muro en diagonal no inventa un vertedero natural en el medio', () => {
+    // El agua cruzaba el muro por la esquina de sus celdas, y ese punto salía
+    // recomendado como el vertedero que no hay que excavar.
+    const { g, poligono, ref } = valleEnV(30);
+    const muro = { a: poligono[0]!, b: poligono[1]! };
+    const vaso = vasoDesdeMuro(g, muro, { referenciaAguasArriba: ref })!;
+    const r = ladoDelVertedero(g, muro, { referenciaAguasArriba: ref, vaso })!;
+    expect(r.derrameNatural).toBeNull();
+    const texto = leerTodo(r.lectura);
+    expect(texto).not.toContain('natural spillway');
+    expect(texto).toMatch(/Por encima de los 106(,\d)? m el agua le da la vuelta al muro por una punta/);
   });
 
   it('cita las dos fuentes, con la cadena del relevamiento a la vista', () => {
@@ -338,13 +370,31 @@ describe('compararLadosDelMuro', () => {
     }
   });
 
-  it('ese lado tiene agua embalsada y aun así no se lo premia', () => {
-    // Es el número plausible y equivocado que el descarte evita: 145.000 m³ de
-    // agua sobre un muro de altura cero daría la mejor relación de las cuatro.
-    const c = r.candidatos.find(x => x.i === 0)!;
-    expect(c.volumenAgua_m3!).toBeGreaterThan(100_000);
+  it('y no les cuenta como embalse el agua que se va por el canal', () => {
+    // Decía 145.000 m³: eran las celdas del canal de desagüe, por donde el agua
+    // pasa de largo. Ese muro no retiene una gota.
+    for (const i of [0, 2, 3]) expect(r.candidatos.find(x => x.i === i)!.volumenAgua_m3).toBe(0);
+  });
+
+  it('una hoya que junta agua sola no premia al muro que le pongan al lado', () => {
+    // Es el número plausible y equivocado que el descarte evita: el agua está,
+    // pero la sostiene el terreno. Sobre un muro de altura cero daría la mejor
+    // relación de las cuatro. La hoya, z = 100 + k·d², se vacía a los 106 m por
+    // el norte; el muro del sur, a 60 m del centro, arranca recién a 107,2.
+    const K = 0.002;
+    const cerrada = grillaMetrica(N, N, PASO, (x, y) => {
+      if (Math.abs(x - 400) < 1.5 * PASO && y > 455) return 106 - 0.01 * (y - 460);
+      return 100 + K * ((x - 400) ** 2 + (y - 400) ** 2);
+    });
+    const poly = [[340, 340], [460, 340], [460, 460], [340, 460]].map(([x, y]) => puntoMetrico(cerrada, x!, y!));
+    const c = compararLadosDelMuro(cerrada, poly)!.candidatos[0]!;
+    expect(c.cotaDerrame_m).toBe(106);
+    expect(c.cotaMin_m!).toBeGreaterThan(106);
+    // El volumen de un paraboloide lleno hasta 6 m: π·h²/(2·k) = 28.274 m³.
+    expect(Math.abs(c.volumenAgua_m3! / (Math.PI * 36 / (2 * K)) - 1)).toBeLessThan(0.05);
+    expect(c.descartado).toBe(true);
     expect(c.relacion).toBeNull();
-    expect(r.recomendado).not.toBe(0);
+    expect(oracion(c.motivo!)).toContain('El muro sobra');
   });
 
   it('la relación de almacenamiento es agua sobre tierra, con los dos números', () => {
@@ -378,6 +428,24 @@ describe('compararLadosDelMuro', () => {
     expect(c.profNatural_m).toBeGreaterThanOrEqual(c.profEnMuro_m!);
     expect(c.razonMuroEspejo).toBeGreaterThan(0);
     expect(typeof c.profundidadEnVentana).toBe('boolean');
+  });
+
+  it('el agua del lado que cierra es la de la fórmula, esté como esté girado', () => {
+    // Con el valle derecho el lado 0 contaba el valle seco; girado, no retenía
+    // nada y ganaba cualquier otro.
+    const esperado = 6 ** 3 / (3 * P_VALLE * Q_VALLE);   // 36.000 m³
+    for (const grados of [0, 20, 30, 45, 70, 90, 210]) {
+      const v = valleEnV(grados);
+      const rr = compararLadosDelMuro(v.g, v.poligono)!;
+      const c = rr.candidatos[0]!;
+      expect(rr.recomendado, `a ${grados}°`).toBe(0);
+      expect(c.profEnMuro_m!, `a ${grados}°`).toBeGreaterThan(5.8);
+      expect(c.profEnMuro_m!, `a ${grados}°`).toBeLessThan(7.5);
+      const L = c.cotaDerrame_m! - 100;
+      const agua = nivelVaso(vasoDesdeMuro(v.g, { a: v.poligono[0]!, b: v.poligono[1]! }, { referenciaAguasArriba: v.ref })!, 100 + L).volumen_m3;
+      expect(Math.abs(agua / (L ** 3 / (3 * P_VALLE * Q_VALLE)) - 1), `a ${grados}°`).toBeLessThan(0.12);
+      expect(agua).toBeGreaterThan(0.8 * esperado);
+    }
   });
 
   it('avisa que la tierra está subestimada por falta de carga del vertedero', () => {

@@ -460,6 +460,12 @@ export function reunirFuentes(e: EntradaFuentes): FuentesDelPredio {
       },
       de: { clave: 'Represas · {prof} m de profundidad máxima', datos: { prof: formatearHasta(r.ficha.prof_max_m, 1) } },
     });
+    if (r.ficha.sobre_muro) {
+      advertencias.push({
+        clave: '{nombre} se archivó con más agua de la que retiene su muro: según el relieve, a los {hasta} m ya se va. Acá entra con el volumen archivado, así que bajalo a mano o recalculala con un nivel que aguante.',
+        datos: { nombre: r.nombre, hasta: Math.round(r.ficha.sobre_muro.hasta_m * 10) / 10 },
+      });
+    }
   }
 
   const sin_dimensionar = (e.aguadas ?? []).filter(a => a.tipo === 'represa').length;

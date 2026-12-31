@@ -21,6 +21,7 @@ import {
   AVISOS_DECLARADOS as AVISOS_CAMELLON, avisosCamellon, bandaCamellon,
   trazarCamellon, type EntradaCamellon,
 } from '@/lib/camellon';
+import { PLANTILLAS_NIVEL_MURO } from '@/lib/represa';
 import { textoDeAviso, UNION_DE_LISTA, type Aviso } from '@/lib/aviso';
 import { textos, traducirAviso, traducirParrafo } from '@/lib/textos/servidor';
 import type { GrillaElevacion } from '@/lib/grillaElevacion';
@@ -31,7 +32,7 @@ import type { FlujoLaminar } from '@/lib/biomaTipos';
  * El test de idioma del contrato `AvisoCalculo` (2d-22).
  *
  * Los cinco motores juntos y no uno por archivo, porque lo que se prueba es el
- * contrato y no cada motor: que las ciento setenta y cinco oraciones salgan de
+ * contrato y no cada motor: que las ciento ochenta y una oraciones salgan de
  * una tabla declarada, que cada marca `{asi}`
  * tenga quién la llene, y que la prosa que estos motores **no** escriben
  * —la cautela del suelo expansivo, el mecanismo de una ficha, la nota de la
@@ -235,6 +236,8 @@ function todas(): { avisos: Aviso[]; rotulos: string[] } {
     juntaConfianza(confianzaRepresa({ ...REPRESA, ...e }));
   represa({});
   represa({ hayClima: false });
+  represa({ sobreMuro: { nivel_m: 637.4, hasta_m: 634.3, nada: false } });
+  represa({ sobreMuro: { nivel_m: 607.5, hasta_m: 601.8, nada: true, grueso: { paso_m: 30, muro_m: 45 } } });
   represa({ grupo: null });
   represa({ grupo: 'A' });
   represa({ grupo: 'B' });
@@ -359,7 +362,7 @@ function todas(): { avisos: Aviso[]; rotulos: string[] } {
 
 const DECLARADAS = new Set<string>([
   ...AVISOS_HIDRO, ...AVISOS_SALUD, ...AVISOS_CAUCE,
-  ...AVISOS_PAPEL, ...AVISOS_CAMELLON,
+  ...AVISOS_PAPEL, ...AVISOS_CAMELLON, ...Object.values(PLANTILLAS_NIVEL_MURO),
 ]);
 
 describe('el contrato AvisoCalculo habla por plantillas', () => {
@@ -395,16 +398,17 @@ describe('el contrato AvisoCalculo habla por plantillas', () => {
     expect(ajenas.sort()).toEqual(Object.values(PRESTADA).sort());
   });
 
-  it('LAS CIENTO SETENTA Y SIETE ORACIONES SON LAS QUE DICEN SER', () => {
+  it('LAS CIENTO OCHENTA Y UNA ORACIONES SON LAS QUE DICEN SER', () => {
     // El recuento no es decoración: es el que dice cuántas oraciones hay que
     // escribir en portugués, y el que avisa que una plantilla nueva entró sin
     // que nadie la cuente.
     expect(AVISOS_HIDRO).toHaveLength(39);
-    expect(AVISOS_SALUD).toHaveLength(83);
+    expect(AVISOS_SALUD).toHaveLength(84);
     expect(AVISOS_CAUCE).toHaveLength(16);
     expect(AVISOS_PAPEL).toHaveLength(12);
     expect(AVISOS_CAMELLON).toHaveLength(27);
-    expect(DECLARADAS.size).toBe(177);
+    expect(Object.values(PLANTILLAS_NIVEL_MURO)).toHaveLength(3);
+    expect(DECLARADAS.size).toBe(181);
   });
 });
 
@@ -523,7 +527,7 @@ const IGUAL_EN_LOS_DOS = new Set([
 ]);
 
 describe('los cuatro motores del bloque de confianza hablan portugués', () => {
-  it('LAS CIENTO SETENTA Y UNA ORACIONES DEL CONTRATO TIENEN PORTUGUÉS', () => {
+  it('LAS CIENTO OCHENTA Y UNA ORACIONES DEL CONTRATO TIENEN PORTUGUÉS', () => {
     const sinPt = [...DECLARADAS]
       .filter(c => enPt({ clave: c }) === c && !IGUAL_EN_LOS_DOS.has(c));
     expect(sinPt, `sin traducir:\n${sinPt.join('\n')}`).toEqual([]);

@@ -71,6 +71,34 @@ Este documento es la segunda, que es más de fondo.
 > menos filtrar los candidatos cuya silla más baja esté por debajo del nivel
 > probado.
 
+> **Lo que se corrigió el 31/12/2026**, antes de retomar los pasos 3 a 5. Ninguno
+> de estos errores tocaba el número principal, que sigue siendo el del polígono:
+>
+> - **El agua se colaba por las esquinas del muro.** Un muro en diagonal queda, en
+>   la grilla, como una escalera de celdas que se tocan por la punta, y la
+>   inundación pasaba entre dos de ellas. Un muro de 40 m que retiene 2 m
+>   «derramaba» a los 8 cm girado 30 a 60°, y el comparador ofrecía ese punto, en
+>   el medio del muro, como vertedero natural. Ahora el paso en diagonal entre dos
+>   celdas de obra está cerrado: el volumen da entre 0,97 y 0,99 de la fórmula
+>   exacta en todos los giros.
+> - **Al llegar al derrame sumaba el valle seco de abajo.** En el valle hondo de
+>   prueba daba 1.428.623 m³; la cuenta a mano da unos 121.000. La inundación
+>   termina en la cara seca del muro y el vaso se recorta en la cota de derrame.
+> - **Si el valle se sale del relieve cargado, el vaso no tenía techo**: un muro de
+>   2 m informaba el agua de un pelo de 8 m. Hay una segunda pasada que sigue más
+>   allá del borde y devuelve `cotaVuelta_m`, la cota a la que el agua le da la
+>   vuelta al muro por lo que se alcanza a ver.
+> - **`noCierra` ahora quiere decir que el vaso quedó sin celdas** con el tope en un
+>   derrame: el agua se va a la cota a la que toca el muro. No depende del largo del
+>   eje ni de la resolución.
+> - **El nivel pedido arriba del tope se dice.** El deslizador deja pedir más agua de
+>   la que el muro retiene y el volumen del polígono la suma. `sobre_muro` viaja con
+>   el resumen de la represa al panel, a la salud del cálculo, al asistente y al
+>   informe. No cambia ningún número.
+>
+> Lo que destraba los pasos 3 a 5 sigue siendo medir a campo: un embalse existente,
+> con el volumen conocido o al menos la cota y el contorno del espejo lleno.
+
 ---
 
 ## 1 · Qué hace hoy el cálculo

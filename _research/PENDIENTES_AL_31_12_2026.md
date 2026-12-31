@@ -80,6 +80,9 @@ solas a los treinta días.
   con las dos claves de Copernicus en `terreno`.
 - Los 22 mensajes a los pilotos, y las cartas a los organismos de estadística.
 - Pasar Open-Meteo al plan pago con el primer suscriptor.
+- Medir un embalse que ya exista: el volumen, o la cota y el contorno del espejo
+  lleno. Con eso el número principal de la represa puede pasar del polígono dibujado
+  al vaso que encierra el muro (`apps/terreno/PLAN-embalse-vaso-real.md`, pasos 3 a 5).
 - Un tercer espejo de Overpass: le manda coordenadas de predios a un tercero.
 
 ## 3. Con código
@@ -156,4 +159,7 @@ Para no volver a abrirlo:
   descuenta la altura, y no se adoptó: en campo abierto mide peor;
 - el relieve propio, que quedaba corrido hasta 10 m en un vuelo de 1 km y hasta 106 m en
   una hoja de 10 km, y que el keyline y la represa no usaban;
-- la represa, que desaparecía del informe y de lo guardado al cambiar de pestaña.
+- la represa, que desaparecía del informe y de lo guardado al cambiar de pestaña;
+- el vaso que encuentra el terreno, que con el muro en diagonal se vaciaba por las
+  esquinas y al llegar al derrame sumaba el valle seco; y el aviso, en el panel y en
+  el informe, de que el nivel elegido está arriba de lo que el muro retiene.

@@ -54,6 +54,7 @@ import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import { TIPOS_SUPERFICIE } from '@/lib/captacion';
 import { FUENTE_CONDUCCION } from '@/lib/riego';
 import { rotuloResolucion } from '@/lib/topografia';
+import { avisosNivelSobreMuro } from '@/lib/represa';
 import { ProveedorIdioma, useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { traducirAviso, traducirParrafo } from '@/lib/textos';
 import { avisoGuardado, avisosGuardados } from '@/lib/aviso';
@@ -2064,6 +2065,13 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
         {/* ── Simulación de represa ── */}
         {datos.represa && (
           <Section numero={sec.represa!} titulo={t('Represa / reservorio — balance anual')}>
+            {/* Antes de los números, por lo mismo que la turba. */}
+            {datos.represa.sobre_muro && (
+              <div className="mb-4 border-l-4 border-clay-700 bg-clay-100 px-3 py-2">
+                <p className="text-[11px] font-semibold text-clay-700 uppercase tracking-wide">{t('El muro no retiene el nivel elegido')}</p>
+                <p className="text-xs text-ink-900 leading-relaxed mt-0.5">{parrafo(avisosNivelSobreMuro(datos.represa.sobre_muro))}</p>
+              </div>
+            )}
             <div className="grid grid-cols-4 gap-3 mb-4">
               <StatBlock label={t('Confiabilidad')} value={`${formatearNumero(datos.represa.confiabilidad_pct)}%`} sub={datos.represa.aguanta ? t('aguanta el año') : t('con déficit')} />
               <StatBlock label={t('Capacidad')} value={volumenM3(datos.represa.capacidad_m3)} sub={volumenEnLitros(datos.represa.capacidad_m3, t)} />

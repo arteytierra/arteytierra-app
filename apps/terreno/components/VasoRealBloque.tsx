@@ -52,6 +52,14 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
   const derrama = nv.derrama;
   const margen = vaso.cotaDerrame_m - nivel;
 
+  // Por dónde se va el agua arriba de esa cota. No es lo mismo: por una silla del
+  // terreno va el vertedero; por la punta del muro, lo que falta es muro.
+  const porDonde = vaso.derramePorEstribo === true
+    ? t('Hasta ahí el muro retiene. Por encima el agua le da la vuelta por la punta, y eso no se arregla con un vertedero: para llenar más hay que alargarlo. El punto está marcado en el mapa.')
+    : vaso.derramePorEstribo === null
+      ? t('Por encima de esa cota el agua encuentra por dónde irse y el embalse no existe. El punto está marcado en el mapa.')
+      : t('Por encima de esa cota el agua se va por la silla de montar más baja del contorno y el embalse no existe. Ahí va el vertedero: el punto está marcado en el mapa.');
+
   return (
     <details className="bg-white rounded-xl border border-bone-200 overflow-hidden">
       <summary className="cursor-pointer select-none px-3 py-2 flex items-baseline justify-between gap-2 hover:bg-bone-50">
@@ -100,19 +108,26 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
               {formatearHasta(vaso.cotaDerrame_m, 1)} m
             </span>
           </div>
-          <p className="text-[9px] text-ink-700/55 leading-relaxed">
-            {vaso.tipoTope === 'derrame'
-              ? <>{t('Por encima de esa cota el agua se va por la silla de montar más baja del contorno y el embalse no existe. Ahí va el vertedero: el punto está marcado en el mapa.')}
-                  {!derrama && margen >= 0 && <>{' '}{t('Al nivel actual quedan {margen} m de margen.', {
-                    margen: formatearHasta(margen, 1),
-                  })}</>}</>
-              : <>{t('El vaso llega al límite de la ventana de relieve antes de encontrar por dónde derramar, así que esa cota es lo que el modelo alcanza a ver y no la cota de derrame del terreno.')}</>}
-          </p>
-          {derrama && (
+          {/* Un muro que no retiene nada no tiene margen ni vertedero: lo que hay
+              que leer es la advertencia de abajo. */}
+          {!vaso.noCierra && (
+            <p className="text-[9px] text-ink-700/55 leading-relaxed">
+              {vaso.tipoTope === 'derrame'
+                ? <>{porDonde}
+                    {!derrama && margen >= 0 && <>{' '}{t('Al nivel actual quedan {margen} m de margen.', {
+                      margen: formatearHasta(margen, 1),
+                    })}</>}</>
+                : <>{t('El vaso llega al límite de la ventana de relieve antes de encontrar por dónde derramar, así que esa cota es lo que el modelo alcanza a ver y no la cota de derrame del terreno.')}
+                    {vaso.cotaVuelta_m !== null && <>{' '}{t('Lo seguro es que arriba de los {cota} m no retiene: ahí el agua le da la vuelta al muro.', {
+                      cota: formatearHasta(vaso.cotaVuelta_m, 1),
+                    })}</>}</>}
+            </p>
+          )}
+          {derrama && !vaso.noCierra && (
             <p className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
               <TriangleAlert className="w-2.5 h-2.5 mt-[2px] shrink-0" />
               <span>
-                {t('El nivel de agua que estás mirando está por encima de ese tope: el agua se iría antes de llegar ahí. El volumen del vaso real que figura arriba es el de un embalse que no se puede llenar tanto.')}
+                {t('El nivel que estás mirando está por encima de ese tope: el agua se iría antes de llegar ahí. Los números del vaso real son los del vaso lleno hasta el tope.')}
               </span>
             </p>
           )}
@@ -129,9 +144,11 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
             <span className="font-mono font-bold text-ink-900">{formatearNumero(nv.prof_max_m)} m</span>
           </div>
         </div>
-        <p className="text-[9px] text-ink-700/55 leading-relaxed">
-          {t('No son el mismo número y el que decide la altura del muro es el primero. En un cuello de botella con hoya, el punto más hondo del vaso está lejos del muro; el muro sólo tiene que llegar al pelo de agua que toca su cara interna. El dimensionamiento de abajo todavía usa la profundidad máxima, que lo engorda.')}
-        </p>
+        {nv.prof_max_m > nv.profEnMuro_m && (
+          <p className="text-[9px] text-ink-700/55 leading-relaxed">
+            {t('No son el mismo número y el que decide la altura del muro es el primero. En un cuello de botella con hoya, el punto más hondo del vaso está lejos del muro; el muro sólo tiene que llegar al pelo de agua que toca su cara interna. El dimensionamiento de abajo todavía usa la profundidad máxima, que lo engorda.')}
+          </p>
+        )}
 
         {vaso.advertencias.map((a, i) => (
           <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed flex gap-1">
@@ -144,7 +161,7 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
           <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
           <span>
             {tr('El vaso real se inunda desde el muro con el método Priority-Flood (Barnes, Lehman y Mulla, 2014: *Computers & Geosciences* 62: 117–127) sobre {celdas} celdas de {paso} m. El polígono dibujado no define el volumen: define de qué lado del muro está el agua. *Los dos números se muestran juntos a propósito*, hasta validar el nuevo con predios medidos; el que sigue alimentando el movimiento de tierra y la simulación anual es el del polígono.', {
-              celdas: n0(vaso.celdas.length), paso: formatearHasta(vaso.paso_m, 0),
+              celdas: n0(nv.celdas), paso: formatearHasta(vaso.paso_m, 0),
             }, (x, i) => (i === 0 ? <i>{x}</i> : <b>{x}</b>))}
           </span>
         </p>

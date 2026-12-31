@@ -366,7 +366,13 @@ export const FORMAS = {
       volumen_min_m3: 'numero', mes_critico: 'numero',
       aporte_anual_m3: 'numero',
     },
-    siEsta: { demanda_m3_mes_max: 'numero', mes_demanda_max: 'numero' },
+    siEsta: {
+      demanda_m3_mes_max: 'numero', mes_demanda_max: 'numero',
+      sobre_muro: { forma: {
+        exige:  { nivel_m: 'numero', hasta_m: 'numero', nada: 'booleano' },
+        siEsta: { grueso: { forma: { exige: { paso_m: 'numero', muro_m: 'numero' } } } },
+      } },
+    },
   },
 
   riego: {

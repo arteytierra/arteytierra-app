@@ -134,6 +134,14 @@ describe('porEficiencia', () => {
     expect(porEficiencia([noViable, viable]).map(r => r.nombre)).toEqual(['viable', 'no viable']);
   });
 
+  it('y las que piden más agua de la que su muro retiene, también', () => {
+    // Con esa agua ganaría lejos, y esa agua no está.
+    const pasada = con('pasada', 9.9);
+    pasada.ficha.sobre_muro = { nivel_m: 112.4, hasta_m: 110.1, nada: false };
+    const real = con('real', 1.1), noViable = con('no viable', 5, false);
+    expect(porEficiencia([pasada, noViable, real]).map(r => r.nombre)).toEqual(['real', 'pasada', 'no viable']);
+  });
+
   it('no muta la lista que recibe', () => {
     const lista = [con('a', 1), con('b', 5)];
     porEficiencia(lista);
