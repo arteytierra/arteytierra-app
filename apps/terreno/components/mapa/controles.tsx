@@ -5,7 +5,7 @@ import { useTextos } from '@/lib/contextoIdioma';
 import { useState, useEffect, useRef } from 'react';
 import { Trash2, Mountain, X, PenLine, FileDown, FileUp, ImagePlus } from 'lucide-react';
 import { decimalAGMS, parsearDecimal } from '@/lib/coordenadas';
-import { leerNumeroEscrito } from '@/lib/numeroEscrito';
+import { leerNumeroEscrito } from '@arteytierra/i18n/numeroEscrito';
 import { ICONOS_PIN, type Pin } from '@/lib/pines';
 import type { OverlayImagen } from '../MapLeaflet';
 import type { Mojon } from '@/lib/types';

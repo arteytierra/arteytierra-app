@@ -24,7 +24,7 @@ import type { SueloExpansivo } from '@/lib/sueloExpansivo';
 import { useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { SaludCalculo } from './SaludCalculo';
 import { EntradaNumero } from './EntradaNumero';
-import { numeroParaGuardar } from '@/lib/numeroEscrito';
+import { numeroParaGuardar } from '@arteytierra/i18n/numeroEscrito';
 import { AlcantarillaBloque } from './AlcantarillaBloque';
 
 interface PoligonoOpcion { id: string; nombre: string; vertices: Array<{ lat: number; lng: number }> }

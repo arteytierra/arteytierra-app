@@ -29,8 +29,11 @@ function separadorDecimal(t: string, max: number): ',' | '.' | null {
   return max >= 1000 && /^[1-9]\d{0,2}\.\d{3}$/.test(t) ? null : '.';
 }
 
+/** El texto sin espacios ni el signo de la moneda. */
+const sinAdornos = (texto: string) => texto.replace(/\s|US\$|\$/gi, '');
+
 function leer(texto: string, max: number): number | null {
-  const limpio = texto.replace(/\s|US\$|\$/gi, '');
+  const limpio = sinAdornos(texto);
   if (!/^-?[\d.,]*\d[\d.,]*$/.test(limpio)) return null;
   const negativo = limpio.startsWith('-');
   const t = negativo ? limpio.slice(1) : limpio;
@@ -63,6 +66,39 @@ export function leerNumeroEscrito(texto: string): number | null {
  */
 export function leerNumeroHasta(texto: string, max: number): number | null {
   return leer(texto, max);
+}
+
+/**
+ * Lo mismo, donde se sabe cuántos decimales puede haber: un importe, o algo que se
+ * cuenta de a uno. Devuelve la cuenta en la unidad más chica, que es exacta.
+ *
+ * Saberlo atrapa el error del otro lado. En «14,490» la coma está puesta donde va el
+ * punto, y leer catorce con cuarenta y nueve es perder mil veces el importe: acá no
+ * se lee. Los miles, además, van de a tres: «1.234.56» no dice qué quiso ser.
+ */
+function leerUnidades(texto: string, decimales: number): number | null {
+  const limpio = sinAdornos(texto);
+  const negativo = limpio.startsWith('-');
+  const t = negativo ? limpio.slice(1) : limpio;
+  const sep = separadorDecimal(t, Infinity);
+  const corte = sep === null ? t.length : t.lastIndexOf(sep);
+  const entera = t.slice(0, corte), decimal = t.slice(corte + 1);
+  if (!/^(?:\d*|\d{1,3}([.,])\d{3}(?:\1\d{3})*)$/.test(entera)) return null;
+  if (!/^\d*$/.test(decimal) || decimal.length > decimales || entera + decimal === '') return null;
+  const n = Number(entera.replace(/\D/g, '') + decimal.padEnd(decimales, '0'));
+  if (!Number.isSafeInteger(n)) return null;
+  return negativo && n !== 0 ? -n : n;
+}
+
+/** El número escrito con `decimales` a lo sumo, o `null`. Con cero, un entero. */
+export function leerExacto(texto: string, decimales: number): number | null {
+  const n = leerUnidades(texto, decimales);
+  return n === null ? null : n / 10 ** decimales;
+}
+
+/** Un importe en centavos, que es como lo guarda la base: «14.490,50» son 1.449.050. */
+export function leerCentavos(texto: string): number | null {
+  return leerUnidades(texto, 2);
 }
 
 /**

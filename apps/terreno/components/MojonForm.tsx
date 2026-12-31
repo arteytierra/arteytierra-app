@@ -4,7 +4,7 @@ import { useState, useRef } from 'react';
 import { MapPin, Navigation, MousePointerClick, Upload, ChevronDown, List } from 'lucide-react';
 import { parsearDecimal, parsearGMS, parsearPar, parsearUTM } from '@/lib/coordenadas';
 import { importarKML, importarKMZ, importarCSV } from '@/lib/importar';
-import { leerNumeroEscrito } from '@/lib/numeroEscrito';
+import { leerNumeroEscrito } from '@arteytierra/i18n/numeroEscrito';
 import type { Mojon } from '@/lib/types';
 import { useFalla, useTextos } from '@/lib/contextoIdioma';
 

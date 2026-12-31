@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { X } from 'lucide-react';
 import { Button, Input, Select, Field } from '@arteytierra/ui';
+import { EntradaMonto, EntradaNumero, hayAlgoMalEscrito } from '@/components/forms/EntradaNumero';
 import { upsertCoupon, type CouponInput } from '@/lib/admin/coupons';
 
 interface Props {
@@ -10,9 +11,15 @@ interface Props {
   onClose: (updated?: CouponInput & { used: number }, originalCode?: string) => void;
 }
 
+/** Con el descuento borrado mientras se lo corrige, que no es lo mismo que un cero. */
+type Borrador = Omit<CouponInput, 'amount'> & { amount: number | null };
+
+/** Los otros tipos sacan el descuento de su configuración, y no miran el monto. */
+const usaMonto = (kind: CouponInput['kind']) => kind === 'percent' || kind === 'fixed';
+
 export function CouponDialog({ coupon, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [state, setState] = useState<CouponInput>(
+  const [state, setState] = useState<Borrador>(
     coupon ?? {
       code: '',
       name: '',
@@ -45,11 +52,13 @@ export function CouponDialog({ coupon, onClose }: Props) {
   }
 
   function save() {
+    if (hayAlgoMalEscrito(ref.current)) return;
+    const cupon = { ...state, amount: state.amount ?? 0 };
     start(async () => {
       setErr(null);
       try {
-        const res = await upsertCoupon(coupon?.code ?? null, state);
-        close({ ...state, code: res.code, used: coupon?.used ?? 0 });
+        const res = await upsertCoupon(coupon?.code ?? null, cupon);
+        close({ ...cupon, code: res.code, used: coupon?.used ?? 0 });
       } catch (e) {
         setErr(e instanceof Error ? e.message : 'Error');
       }
@@ -100,9 +109,11 @@ export function CouponDialog({ coupon, onClose }: Props) {
               <Select
                 id={id}
                 value={state.kind}
-                onChange={(e) =>
-                  setState((s) => ({ ...s, kind: e.target.value as CouponInput['kind'] }))
-                }
+                onChange={(e) => {
+                  const kind = e.target.value as CouponInput['kind'];
+                  // Un 10 % no son diez centavos: al cambiar de tipo se vuelve a escribir.
+                  setState((s) => ({ ...s, kind, amount: null }));
+                }}
               >
                 <option value="percent">Porcentaje</option>
                 <option value="fixed">Monto fijo</option>
@@ -112,18 +123,31 @@ export function CouponDialog({ coupon, onClose }: Props) {
               </Select>
             )}
           </Field>
-          <Field label={state.kind === 'percent' ? 'Porcentaje (1-100)' : 'Monto (centavos)'}>
-            {(id) => (
-              <Input
-                id={id}
-                type="number"
-                min={1}
-                max={state.kind === 'percent' ? 100 : undefined}
-                value={state.amount}
-                onChange={(e) => setState((s) => ({ ...s, amount: Number(e.target.value) }))}
-              />
-            )}
-          </Field>
+          {usaMonto(state.kind) && (
+            <Field label={state.kind === 'percent' ? 'Porcentaje (1-100)' : 'Monto'}>
+              {(id) => state.kind === 'percent' ? (
+                <EntradaNumero
+                  key="porcentaje"
+                  id={id}
+                  valor={state.amount}
+                  alCambiar={(amount) => setState((s) => ({ ...s, amount }))}
+                  min={1}
+                  max={100}
+                  required
+                />
+              ) : (
+                <EntradaMonto
+                  key="monto"
+                  id={id}
+                  centavos={state.amount}
+                  alCambiar={(amount) => setState((s) => ({ ...s, amount }))}
+                  moneda={state.currency ?? 'ARS'}
+                  min={0.01}
+                  required
+                />
+              )}
+            </Field>
+          )}
           {state.kind === 'fixed' && (
             <Field label="Moneda del descuento">
               {(id) => (
@@ -140,35 +164,24 @@ export function CouponDialog({ coupon, onClose }: Props) {
               )}
             </Field>
           )}
-          <Field label="Mínimo subtotal (centavos)">
+          <Field label="Subtotal mínimo (vacío = sin mínimo)">
             {(id) => (
-              <Input
+              <EntradaMonto
                 id={id}
-                type="number"
+                centavos={state.min_subtotal_cents ?? null}
+                alCambiar={(min_subtotal_cents) => setState((s) => ({ ...s, min_subtotal_cents }))}
+                moneda={state.currency ?? 'ARS'}
                 min={0}
-                value={state.min_subtotal_cents ?? ''}
-                onChange={(e) =>
-                  setState((s) => ({
-                    ...s,
-                    min_subtotal_cents: e.target.value === '' ? null : Number(e.target.value),
-                  }))
-                }
               />
             )}
           </Field>
           <Field label="Usos máximos (vacío = ∞)">
             {(id) => (
-              <Input
+              <EntradaNumero
                 id={id}
-                type="number"
+                valor={state.max_uses ?? null}
+                alCambiar={(max_uses) => setState((s) => ({ ...s, max_uses }))}
                 min={1}
-                value={state.max_uses ?? ''}
-                onChange={(e) =>
-                  setState((s) => ({
-                    ...s,
-                    max_uses: e.target.value === '' ? null : Number(e.target.value),
-                  }))
-                }
               />
             )}
           </Field>
@@ -196,12 +209,11 @@ export function CouponDialog({ coupon, onClose }: Props) {
           </Field>
           <Field label="Prioridad de stack (menor = primero)">
             {(id) => (
-              <Input
+              <EntradaNumero
                 id={id}
-                type="number"
+                valor={state.priority}
+                alCambiar={(n) => setState((s) => ({ ...s, priority: n ?? 100 }))}
                 min={0}
-                value={state.priority ?? 100}
-                onChange={(e) => setState((s) => ({ ...s, priority: Number(e.target.value) }))}
               />
             )}
           </Field>

@@ -1,6 +1,7 @@
 'use client';
 
 import { Input, Field } from '@arteytierra/ui';
+import { EntradaNumero } from '@/components/forms/EntradaNumero';
 
 /**
  * Editor de atributos polimórficos por `product.type`.
@@ -53,16 +54,12 @@ export function AttributesEditor({ type, value, onChange }: Props) {
         <>
           <Field label="Duración total (horas)">
             {(id) => (
-              <Input
+              <EntradaNumero
                 id={id}
-                type="number"
+                valor={(value.duration_hours as number | undefined) ?? null}
+                alCambiar={(n) => set({ duration_hours: n ?? undefined })}
+                decimales={2}
                 min={0}
-                value={(value.duration_hours as number | undefined) ?? ''}
-                onChange={(e) =>
-                  set({
-                    duration_hours: e.target.value === '' ? undefined : Number(e.target.value),
-                  })
-                }
               />
             )}
           </Field>
@@ -93,27 +90,21 @@ export function AttributesEditor({ type, value, onChange }: Props) {
         <>
           <Field label="Capacidad (huéspedes)">
             {(id) => (
-              <Input
+              <EntradaNumero
                 id={id}
-                type="number"
+                valor={(value.capacity as number | undefined) ?? null}
+                alCambiar={(n) => set({ capacity: n ?? undefined })}
                 min={1}
-                value={(value.capacity as number | undefined) ?? ''}
-                onChange={(e) =>
-                  set({ capacity: e.target.value === '' ? undefined : Number(e.target.value) })
-                }
               />
             )}
           </Field>
           <Field label="Mínimo de noches">
             {(id) => (
-              <Input
+              <EntradaNumero
                 id={id}
-                type="number"
+                valor={(value.min_nights as number | undefined) ?? 2}
+                alCambiar={(n) => set({ min_nights: n ?? 1 })}
                 min={1}
-                value={(value.min_nights as number | undefined) ?? 2}
-                onChange={(e) =>
-                  set({ min_nights: e.target.value === '' ? 1 : Number(e.target.value) })
-                }
               />
             )}
           </Field>
@@ -166,15 +157,11 @@ export function AttributesEditor({ type, value, onChange }: Props) {
       {type === 'consult' && (
         <Field label="Duración por sesión (minutos)">
           {(id) => (
-            <Input
+            <EntradaNumero
               id={id}
-              type="number"
+              valor={(value.session_minutes as number | undefined) ?? 60}
+              alCambiar={(n) => set({ session_minutes: n ?? 60 })}
               min={15}
-              step={15}
-              value={(value.session_minutes as number | undefined) ?? 60}
-              onChange={(e) =>
-                set({ session_minutes: e.target.value === '' ? 60 : Number(e.target.value) })
-              }
             />
           )}
         </Field>
@@ -184,14 +171,11 @@ export function AttributesEditor({ type, value, onChange }: Props) {
         <>
           <Field label="Peso (gramos)">
             {(id) => (
-              <Input
+              <EntradaNumero
                 id={id}
-                type="number"
+                valor={(value.weight_grams as number | undefined) ?? null}
+                alCambiar={(n) => set({ weight_grams: n ?? undefined })}
                 min={0}
-                value={(value.weight_grams as number | undefined) ?? ''}
-                onChange={(e) =>
-                  set({ weight_grams: e.target.value === '' ? undefined : Number(e.target.value) })
-                }
               />
             )}
           </Field>

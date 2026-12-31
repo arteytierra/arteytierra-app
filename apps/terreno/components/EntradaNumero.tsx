@@ -18,9 +18,9 @@
  *
  * Las flechas del teclado suben y bajan de a un `paso`, como en el campo nativo.
  */
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { formatearHasta } from '@arteytierra/i18n/numeros';
-import { leerNumeroHasta, moverPorPaso, numeroParaEditar } from '@/lib/numeroEscrito';
+import { leerNumeroHasta, moverPorPaso, numeroParaEditar } from '@arteytierra/i18n/numeroEscrito';
 
 export function EntradaNumero({ valor, alCambiar, min, max, paso = 1, decimales = 4, rotulo, vacio, className }: {
   /** El número, o el texto con el que la pantalla lo guarda («0.5»). Vacío es `null` o `''`. */
@@ -39,11 +39,22 @@ export function EntradaNumero({ valor, alCambiar, min, max, paso = 1, decimales 
   vacio?: string;
   className?: string;
 }) {
+  const campo = useRef<HTMLInputElement>(null);
+  const todoElegido = useRef(false);
   const [texto, setTexto] = useState<string | null>(null);
+  const editando = texto !== null;
   const n = valor === null || valor === '' ? null : Number(valor);
   const actual = n !== null && Number.isFinite(n) ? n : null;
+
+  // Al entrar se sacan los puntos, y eso suelta la selección que deja el Tab: escribir
+  // 850 sobre «1.200» daba 1200850.
+  useLayoutEffect(() => {
+    if (editando && todoElegido.current) campo.current?.select();
+  }, [editando]);
+
   return (
     <input
+      ref={campo}
       type="text"
       // El teclado decimal del iPhone no trae el signo menos.
       inputMode={min !== undefined && min < 0 ? 'text' : 'decimal'}
@@ -52,8 +63,13 @@ export function EntradaNumero({ valor, alCambiar, min, max, paso = 1, decimales 
       title={rotulo}
       placeholder={vacio}
       value={texto ?? (actual === null ? '' : formatearHasta(actual, decimales))}
-      onFocus={() => setTexto(actual === null ? '' : numeroParaEditar(actual, decimales))}
-      onBlur={() => setTexto(null)}
+      onFocus={e => {
+        if (editando) return;
+        todoElegido.current = e.target.selectionEnd! - e.target.selectionStart! === e.target.value.length;
+        setTexto(actual === null ? '' : numeroParaEditar(actual, decimales));
+      }}
+      // Cambiar de ventana no es salir: el campo sigue siendo el activo.
+      onBlur={e => { if (document.activeElement !== e.target) setTexto(null); }}
       onChange={e => {
         setTexto(e.target.value);
         if (e.target.value.trim() === '') { alCambiar(null); return; }

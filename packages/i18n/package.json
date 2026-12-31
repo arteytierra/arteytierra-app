@@ -13,6 +13,7 @@
     "./dictionaries/*": "./src/dictionaries/*.ts",
     "./fechas": "./src/fechas.ts",
     "./localize": "./src/localize.ts",
+    "./numeroEscrito": "./src/numeroEscrito.ts",
     "./numeros": "./src/numeros.ts",
     "./texto": "./src/texto.ts"
   },

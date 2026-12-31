@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { formatearHasta } from '@arteytierra/i18n/numeros';
 import {
   leerNumeroEscrito, leerNumeroHasta, moverPorPaso, numeroParaEditar, numeroParaGuardar,
-} from '@/lib/numeroEscrito';
+} from '@arteytierra/i18n/numeroEscrito';
 
 describe('leerNumeroEscrito', () => {
   it.each([

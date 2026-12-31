@@ -12,7 +12,7 @@ import { COLORES_DIBUJO } from '@/lib/dibujos';
 import { nombreDeCapa, type CapaUsuario } from '@/lib/capasUsuario';
 import type { TransformarOp } from '@/lib/transformaciones';
 import { useTextos } from '@/lib/contextoIdioma';
-import { leerNumeroEscrito, leerNumeroHasta } from '@/lib/numeroEscrito';
+import { leerNumeroEscrito, leerNumeroHasta } from '@arteytierra/i18n/numeroEscrito';
 
 type Modo = TipoDibujo | 'seleccion' | 'medir' | 'rectangulo' | 'mano_libre' | 'radio_accion' | null;
 

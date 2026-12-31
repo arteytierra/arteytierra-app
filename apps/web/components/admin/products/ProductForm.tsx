@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { Save } from 'lucide-react';
 import { Input, Textarea, Select, Field, Button } from '@arteytierra/ui';
+import { EntradaMonto, EntradaNumero, hayAlgoMalEscrito } from '@/components/forms/EntradaNumero';
 import { upsertProduct, type ProductInput } from '@/lib/admin/products';
 import { AttributesEditor } from './AttributesEditor';
 
@@ -22,20 +23,26 @@ const TYPE_OPTIONS = [
   { v: 'biocosmetic', l: 'Biocosmética' },
 ] as const;
 
+/** Con el precio borrado mientras se lo corrige, que no es lo mismo que un precio cero. */
+type Borrador = Omit<ProductInput, 'base_price_cents'> & { base_price_cents: number | null };
+
 export function ProductForm({ productId, initial }: Props) {
-  const [state, setState] = useState<ProductInput>(initial);
+  const [state, setState] = useState<Borrador>(initial);
+  const formulario = useRef<HTMLDivElement>(null);
   const [pending, start] = useTransition();
   const [msg, setMsg] = useState<{ ok?: string; err?: string } | null>(null);
 
-  function set<K extends keyof ProductInput>(key: K, value: ProductInput[K]) {
+  function set<K extends keyof Borrador>(key: K, value: Borrador[K]) {
     setState((s) => ({ ...s, [key]: value }));
   }
 
   function save() {
+    const { base_price_cents } = state;
+    setMsg(null);
+    if (hayAlgoMalEscrito(formulario.current) || base_price_cents === null) return;
     start(async () => {
-      setMsg(null);
       try {
-        await upsertProduct(productId, state);
+        await upsertProduct(productId, { ...state, base_price_cents });
         setMsg({ ok: 'Guardado' });
       } catch (e) {
         setMsg({ err: e instanceof Error ? e.message : 'Error' });
@@ -44,7 +51,7 @@ export function ProductForm({ productId, initial }: Props) {
   }
 
   return (
-    <div className="space-y-6">
+    <div ref={formulario} className="space-y-6">
       <section className="rounded-2xl border border-bone-200 bg-bone-50 p-6 space-y-4">
         <h2 className="font-display text-xl">Información básica</h2>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -111,27 +118,26 @@ export function ProductForm({ productId, initial }: Props) {
       <section className="rounded-2xl border border-bone-200 bg-bone-50 p-6 space-y-4">
         <h2 className="font-display text-xl">Precio e inventario</h2>
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Precio (centavos)">
+          <Field label="Precio">
             {(id) => (
-              <Input
+              <EntradaMonto
                 id={id}
-                type="number"
+                centavos={state.base_price_cents}
+                alCambiar={(c) => set('base_price_cents', c)}
+                moneda={state.currency}
                 min={0}
-                value={state.base_price_cents}
-                onChange={(e) => set('base_price_cents', Number(e.target.value))}
+                required
               />
             )}
           </Field>
           <Field label="Precio comparativo (opcional)">
             {(id) => (
-              <Input
+              <EntradaMonto
                 id={id}
-                type="number"
+                centavos={state.compare_at_cents ?? null}
+                alCambiar={(c) => set('compare_at_cents', c)}
+                moneda={state.currency}
                 min={0}
-                value={state.compare_at_cents ?? ''}
-                onChange={(e) =>
-                  set('compare_at_cents', e.target.value === '' ? null : Number(e.target.value))
-                }
               />
             )}
           </Field>
@@ -145,14 +151,11 @@ export function ProductForm({ productId, initial }: Props) {
           </Field>
           <Field label="Stock (vacío = ∞)">
             {(id) => (
-              <Input
+              <EntradaNumero
                 id={id}
-                type="number"
+                valor={state.stock ?? null}
+                alCambiar={(n) => set('stock', n)}
                 min={0}
-                value={state.stock ?? ''}
-                onChange={(e) =>
-                  set('stock', e.target.value === '' ? null : Number(e.target.value))
-                }
               />
             )}
           </Field>

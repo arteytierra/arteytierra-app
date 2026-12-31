@@ -135,6 +135,9 @@ export async function adminAdjustWallet(params: {
 }) {
   const staff = await requireStaff();
   if (!params.description.trim()) throw new Error('Especificá un motivo del ajuste.');
+  if (!Number.isSafeInteger(params.amountCents) || params.amountCents === 0) {
+    throw new Error('El importe del ajuste no es válido.');
+  }
   const res = await walletTransact({
     userId: params.userId,
     currency: params.currency,

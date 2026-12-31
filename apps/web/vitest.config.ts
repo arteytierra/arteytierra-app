@@ -5,6 +5,9 @@ import path from 'node:path';
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  // El JSX de Next: con el clásico, un `.tsx` importado desde una prueba revienta
+  // con «React is not defined».
+  esbuild: { jsx: 'automatic' },
   test: {
     environment: 'node',
     include: ['tests/unit/**/*.test.ts'],

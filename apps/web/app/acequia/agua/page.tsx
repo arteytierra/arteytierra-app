@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Container, Section, Eyebrow } from '@arteytierra/ui';
 import { Droplets, CloudRain, Waves, Sprout } from 'lucide-react';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { leerNumeroEscrito, numeroParaEditar } from '@arteytierra/i18n/numeroEscrito';
 import { buildMetadata } from '@/lib/seo/meta';
 import { ACEQUIA_APP_URL } from '@/lib/terreno/app-url';
 import { buscarLugar, pedirPrediagnostico } from '@/lib/terreno/prediagnostico';
@@ -55,7 +56,8 @@ interface Params {
   nombre?: string;
 }
 
-function num(v: string | undefined): number | null {
+/** Una coordenada va con punto en todos los idiomas: «-31.423» no son miles. */
+function coordenada(v: string | undefined): number | null {
   if (v === undefined || v.trim() === '') return null;
   const n = Number(v.replace(',', '.'));
   return Number.isFinite(n) ? n : null;
@@ -67,9 +69,11 @@ export default async function AguaDelCampoPage({
   searchParams: Promise<Params>;
 }) {
   const sp = await searchParams;
-  const ha = num(sp.ha) ?? 10;
-  const lat = num(sp.lat);
-  const lng = num(sp.lng);
+  const haEscrita = sp.ha?.trim() ?? '';
+  const haLeida = leerNumeroEscrito(haEscrita);
+  const ha = haLeida ?? 10;
+  const lat = coordenada(sp.lat);
+  const lng = coordenada(sp.lng);
   const consulta = sp.lugar?.trim() ?? '';
 
   // Tres estados, en el orden en que los ve quien entra: el formulario vacío,
@@ -108,7 +112,7 @@ export default async function AguaDelCampoPage({
               type="text"
               name="ha"
               inputMode="decimal"
-              defaultValue={String(ha)}
+              defaultValue={numeroParaEditar(ha, 4)}
               className="mt-1 w-28 rounded-xl border border-ink-950/10 bg-bone-50 px-3 py-2 text-ink-950"
             />
           </label>
@@ -119,6 +123,13 @@ export default async function AguaDelCampoPage({
             Ver el agua
           </button>
         </form>
+
+        {haEscrita !== '' && haLeida === null && (
+          <p className="mt-6 text-sm text-ink-950">
+            No entendimos «{haEscrita}» como superficie, así que va con {ha} hectáreas. Escribí
+            sólo el número, por ejemplo 1.200 o 12,5.
+          </p>
+        )}
 
         {busqueda && !busqueda.ok && (
           <p className="mt-6 rounded-xl border border-ink-950/10 bg-bone-50 p-4 text-sm text-ink-950">
@@ -139,7 +150,7 @@ export default async function AguaDelCampoPage({
               {busqueda.lugares.map(l => (
                 <li key={`${l.lat},${l.lng}`}>
                   <Link
-                    href={`/acequia/agua?lat=${l.lat}&lng=${l.lng}&ha=${ha}&nombre=${encodeURIComponent(l.nombre)}`}
+                    href={`/acequia/agua?lat=${l.lat}&lng=${l.lng}&ha=${encodeURIComponent(numeroParaEditar(ha, 4))}&nombre=${encodeURIComponent(l.nombre)}`}
                     className="block px-3 py-2 text-sm text-ink-950 hover:text-moss-700"
                   >
                     {l.nombre}

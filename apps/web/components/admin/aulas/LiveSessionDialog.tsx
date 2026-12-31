@@ -2,24 +2,25 @@
 
 import { useRef, useState, useTransition } from 'react';
 import { Button, Field, Input, Textarea } from '@arteytierra/ui';
+import { EntradaNumero } from '@/components/forms/EntradaNumero';
 import { upsertLiveSessionAction } from '@/lib/live/actions';
 
 export function LiveSessionDialog() {
   const ref = useRef<HTMLDialogElement | null>(null);
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [durationMin, setDurationMin] = useState<number | null>(60);
 
   function onSubmit(formData: FormData) {
     setError(null);
     const title = String(formData.get('title') ?? '').trim();
     const scheduledAt = String(formData.get('scheduled_at') ?? '');
-    const durationMin = Number(formData.get('duration_min') ?? 60);
     const courseId = String(formData.get('course_id') ?? '').trim();
     const description = String(formData.get('description') ?? '').trim();
     const recording = formData.get('recording_enabled') === 'on';
 
-    if (!title || !scheduledAt) {
-      setError('Falta título o fecha.');
+    if (!title || !scheduledAt || durationMin === null) {
+      setError('Falta el título, la fecha o la duración.');
       return;
     }
 
@@ -61,7 +62,9 @@ export function LiveSessionDialog() {
               {(id) => <Input id={id} name="scheduled_at" type="datetime-local" required />}
             </Field>
             <Field label="Duración (min)">
-              {(id) => <Input id={id} name="duration_min" type="number" defaultValue={60} min={5} max={600} />}
+              {(id) => (
+                <EntradaNumero id={id} valor={durationMin} alCambiar={setDurationMin} min={5} max={600} required />
+              )}
             </Field>
           </div>
 

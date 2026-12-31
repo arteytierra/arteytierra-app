@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import type { RespuestaPrediagnostico } from '@arteytierra/types/prediagnostico';
 import { parsearDecimal } from '@/lib/coordenadaDecimal';
-import { leerNumeroEscrito } from '@/lib/numeroEscrito';
+import { leerNumeroEscrito } from '@arteytierra/i18n/numeroEscrito';
 import { MarcaCastellano } from '@/components/MarcaCastellano';
 import { useLocale, useTextos } from '@/lib/contextoIdioma';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';

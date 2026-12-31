@@ -2,11 +2,12 @@
 
 import { useState, useTransition } from 'react';
 import { Button, Field, Input } from '@arteytierra/ui';
+import { EntradaNumero } from '@/components/forms/EntradaNumero';
 import { createReferralCode } from '@/lib/referrals';
 
 export function CreateReferralCodeForm() {
   const [code, setCode] = useState('');
-  const [discount, setDiscount] = useState('5');
+  const [discount, setDiscount] = useState<number | null>(5);
   const [error, setError] = useState<string | null>(null);
   const [okMsg, setOkMsg] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -20,7 +21,7 @@ export function CreateReferralCodeForm() {
         const res = await createReferralCode({
           code,
           commission_pct: 10,
-          discount_pct: Number(discount) || 0,
+          discount_pct: discount ?? 0,
           is_active: true,
         });
         setOkMsg(`Listo. Tu código ${res.code} está activo.`);
@@ -52,13 +53,13 @@ export function CreateReferralCodeForm() {
         </Field>
         <Field label="Descuento al referido (%)">
           {(id) => (
-            <Input
+            <EntradaNumero
               id={id}
-              type="number"
+              valor={discount}
+              alCambiar={setDiscount}
+              decimales={2}
               min={0}
               max={100}
-              value={discount}
-              onChange={(e) => setDiscount(e.target.value)}
             />
           )}
         </Field>

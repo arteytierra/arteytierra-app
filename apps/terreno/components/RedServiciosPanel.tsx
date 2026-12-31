@@ -28,7 +28,7 @@ import {
 import { SERVICIOS, servicioPorId, type TipoServicio } from '@/lib/servicios';
 import { MangueraVentosasBloque } from './MangueraVentosasBloque';
 import { EntradaNumero } from './EntradaNumero';
-import { numeroParaGuardar } from '@/lib/numeroEscrito';
+import { numeroParaGuardar } from '@arteytierra/i18n/numeroEscrito';
 import {
   ARTEFACTOS_DOMESTICOS, ARTEFACTOS_PRODUCCION, ARTEFACTOS_RIEGO,
   demandaRed, demandaConjunto, simultaneidadConjunto,

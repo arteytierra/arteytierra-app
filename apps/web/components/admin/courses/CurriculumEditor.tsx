@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { Plus, Trash2, ChevronUp, ChevronDown, BookOpen, Save } from 'lucide-react';
 import { Button, Input, Textarea, Select, Field } from '@arteytierra/ui';
+import { EntradaNumero } from '@/components/forms/EntradaNumero';
 import {
   saveModule,
   deleteModule,
@@ -300,17 +301,13 @@ export function CurriculumEditor({ courseId, productSlug, modules: initialMods, 
                           </option>
                         ))}
                       </Select>
-                      <Input
-                        type="number"
-                        min={0}
+                      <EntradaNumero
+                        rotulo="Duración en segundos"
                         placeholder="seg"
-                        value={l.duration_sec ?? ''}
-                        onChange={(e) =>
-                          setLesson(l.id, {
-                            duration_sec: e.target.value === '' ? null : Number(e.target.value),
-                          })
-                        }
-                        onBlur={() => persistLesson(l)}
+                        valor={l.duration_sec}
+                        alCambiar={(duration_sec) => setLesson(l.id, { duration_sec })}
+                        alSalir={() => persistLesson(l)}
+                        min={0}
                       />
                       <div className="flex items-center gap-1">
                         <button

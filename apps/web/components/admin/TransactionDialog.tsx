@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useMemo, useState } from 'react';
 import { Button, Field, Input, Select, Textarea, Dialog } from '@arteytierra/ui';
+import { EntradaMonto } from '@/components/forms/EntradaNumero';
 import { createTransaction, type FinanceState } from '@/lib/admin/finance-actions';
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
 export function TransactionDialog({ accounts, categories }: Props) {
   const [open, setOpen] = useState(false);
   const [type, setType] = useState<'income' | 'expense' | 'transfer'>('expense');
+  const [centavos, setCentavos] = useState<number | null>(null);
+  const [moneda, setMoneda] = useState('ARS');
   const [state, action, pending] = useActionState<FinanceState, FormData>(createTransaction, {});
 
   const visibleCategories = useMemo(
@@ -19,18 +22,24 @@ export function TransactionDialog({ accounts, categories }: Props) {
     [categories, type],
   );
 
+  // Depende del estado entero y no de `state.ok`, que al guardar dos seguidas sigue en
+  // `true`: el formulario quedaba abierto y vacío, como si la segunda no hubiera entrado.
   useEffect(() => {
-    if (state.ok) {
-      setOpen(false);
-    }
-  }, [state.ok]);
+    if (state.ok) setOpen(false);
+  }, [state]);
 
   return (
     <>
       <Button onClick={() => setOpen(true)}>Nueva transacción</Button>
 
       <Dialog open={open} onClose={() => setOpen(false)} title="Nueva transacción" className="max-w-xl">
-        <form action={action} encType="multipart/form-data" className="flex flex-col gap-4">
+        <form
+          action={action}
+          // React vacía el formulario después de cada envío, y la moneda vuelve a ser ésta.
+          onReset={() => setMoneda('ARS')}
+          encType="multipart/form-data"
+          className="flex flex-col gap-4"
+        >
           {/* Tabs tipo */}
           <div className="flex gap-1 p-1 rounded-full bg-bone-100">
             {(['expense', 'income', 'transfer'] as const).map((t) => (
@@ -68,7 +77,16 @@ export function TransactionDialog({ accounts, categories }: Props) {
             </Field>
             <Field label="Monto" error={state.fieldErrors?.amount} required>
               {(id) => (
-                <Input id={id} type="number" step="0.01" min="0" name="amount" placeholder="0.00" required />
+                <EntradaMonto
+                  id={id}
+                  name="amount"
+                  centavos={centavos}
+                  alCambiar={setCentavos}
+                  moneda={moneda}
+                  min={0.01}
+                  placeholder="0,00"
+                  required
+                />
               )}
             </Field>
           </div>
@@ -88,7 +106,7 @@ export function TransactionDialog({ accounts, categories }: Props) {
             </Field>
             <Field label="Moneda" required>
               {(id) => (
-                <Select id={id} name="currency" defaultValue="ARS">
+                <Select id={id} name="currency" defaultValue="ARS" onChange={(e) => setMoneda(e.target.value)}>
                   <option value="ARS">ARS</option>
                   <option value="USD">USD</option>
                   <option value="EUR">EUR</option>

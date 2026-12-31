@@ -14,9 +14,9 @@ void COOKIE_DAYS;
 
 const codeSchema = z.object({
   code: z.string().min(3).max(32).regex(/^[A-Z0-9_-]+$/),
-  commission_pct: z.coerce.number().min(0).max(100).default(10),
-  discount_pct: z.coerce.number().min(0).max(100).default(0),
-  max_uses: z.coerce.number().int().positive().optional().nullable(),
+  commission_pct: z.number().min(0).max(100).default(10),
+  discount_pct: z.number().min(0).max(100).default(0),
+  max_uses: z.number().int().positive().optional().nullable(),
   notes: z.string().max(500).optional().nullable(),
   is_active: z.boolean().default(true),
 });

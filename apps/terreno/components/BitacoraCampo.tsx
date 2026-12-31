@@ -13,7 +13,7 @@ import {
 } from '@/lib/bitacoraCliente';
 import { useFalla, useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { parsearDecimal } from '@/lib/coordenadaDecimal';
-import { leerNumeroEscrito } from '@/lib/numeroEscrito';
+import { leerNumeroEscrito } from '@arteytierra/i18n/numeroEscrito';
 import { hablaDeSueloCubierto, NOTA_DE_SUELO, PUNTOS_AL_PASO } from '@/lib/regeneracion';
 import { useSatelite } from '@/hooks/useSatelite';
 import { ComoVieneElAgua } from './ComoVieneElAgua';

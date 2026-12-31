@@ -8,16 +8,18 @@ import { revalidarProducto } from '@/lib/cache/rutas-publicas';
 
 const productType = z.enum(['course', 'ebook', 'physical', 'service', 'lodging', 'immersion', 'consult', 'biocosmetic']);
 
+// Los números llegan leídos del formulario: sin `z.coerce`, que a un precio que falta
+// lo hacía cero.
 const productSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/, 'Slug inválido (solo a-z 0-9 -)'),
   name: z.string().min(2).max(160),
   subtitle: z.string().max(300).optional(),
   description_mdx: z.string().optional(),
   type: productType,
-  base_price_cents: z.coerce.number().int().nonnegative(),
-  compare_at_cents: z.coerce.number().int().nonnegative().optional().nullable(),
+  base_price_cents: z.number().int().nonnegative(),
+  compare_at_cents: z.number().int().nonnegative().optional().nullable(),
   currency: z.enum(['ARS', 'USD']),
-  stock: z.coerce.number().int().nonnegative().optional().nullable(),
+  stock: z.number().int().nonnegative().optional().nullable(),
   is_active: z.boolean().default(true),
   category: z.string().optional().nullable(),
   attributes: z.record(z.unknown()).default({}),

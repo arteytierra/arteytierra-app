@@ -12,20 +12,22 @@ import { createSupabaseAdminClient } from '@/lib/db/admin';
  *   - currency / description / min_subtotal_cents agregados en migración 0005
  */
 
+// Los números llegan leídos del formulario. Con `z.coerce` un campo mal leído, que es
+// `null`, pasaba a ser cero: un cupón sin descuento, o un producto gratis.
 const couponSchema = z.object({
   code: z.string().min(3).max(40).regex(/^[A-Z0-9_-]+$/, 'Sólo A-Z, 0-9, _ y -'),
   name: z.string().optional().nullable(),
   description: z.string().optional().nullable(),
   kind: z.enum(['percent', 'fixed', 'bogo', 'bundle', 'free_shipping']),
-  amount: z.coerce.number().int().nonnegative().default(0),
+  amount: z.number().int().nonnegative().default(0),
   currency: z.enum(['ARS', 'USD']).optional().nullable(),
-  min_subtotal_cents: z.coerce.number().int().nonnegative().optional().nullable(),
-  max_uses: z.coerce.number().int().positive().optional().nullable(),
+  min_subtotal_cents: z.number().int().nonnegative().optional().nullable(),
+  max_uses: z.number().int().positive().optional().nullable(),
   valid_from: z.string().optional().nullable(),
   valid_to: z.string().optional().nullable(),
   is_active: z.boolean().default(true),
   stackable: z.boolean().default(false),
-  priority: z.coerce.number().int().nonnegative().default(100),
+  priority: z.number().int().nonnegative().default(100),
   conditions: z.record(z.unknown()).default({}),
   config: z.record(z.unknown()).default({}),
 });

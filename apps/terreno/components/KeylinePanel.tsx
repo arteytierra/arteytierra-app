@@ -17,7 +17,7 @@ import { PlanillaBloque } from './PlanillaBloque';
 import { AvisoSueloObra } from './AvisoSueloObra';
 import { CamellonBloque } from './CamellonBloque';
 import { EntradaNumero } from './EntradaNumero';
-import { numeroParaEditar } from '@/lib/numeroEscrito';
+import { numeroParaEditar } from '@arteytierra/i18n/numeroEscrito';
 import { avisoKeylineExpansivo, avisoFlujoLaminar } from '@/lib/saludCalculo';
 import type { FlujoLaminar } from '@/lib/biomaTipos';
 import type { SueloExpansivo } from '@/lib/sueloExpansivo';

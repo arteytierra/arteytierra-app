@@ -3,6 +3,7 @@
 import { useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button, Field, Input, Textarea } from '@arteytierra/ui';
+import { EntradaMonto } from '@/components/forms/EntradaNumero';
 import { applyToScholarshipAction, createScholarshipUploadUrlAction } from '@/lib/scholarships/actions';
 
 export function ScholarshipApplyForm({
@@ -14,6 +15,7 @@ export function ScholarshipApplyForm({
 }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [ingreso, setIngreso] = useState<number | null>(null);
   const [uploading, setUploading] = useState(false);
   const [evidencePath, setEvidencePath] = useState<string | null>(null);
   const [evidenceName, setEvidenceName] = useState<string | null>(null);
@@ -60,7 +62,7 @@ export function ScholarshipApplyForm({
       return;
     }
     const household = {
-      monthly_income_ars: Number(formData.get('income') ?? 0) || undefined,
+      monthly_income_ars: ingreso === null ? undefined : ingreso / 100,
       situation: String(formData.get('situation') ?? '').trim() || undefined,
       country: String(formData.get('country') ?? '').trim() || undefined,
     };
@@ -80,7 +82,11 @@ export function ScholarshipApplyForm({
   }
 
   return (
-    <form action={submit} className="space-y-6 rounded-2xl border border-ink-950/10 bg-bone-50 p-6">
+    <form
+      // Con `action`, React vacía el formulario aunque el envío se rechace, y se pierde la carta.
+      onSubmit={(e) => { e.preventDefault(); submit(new FormData(e.currentTarget)); }}
+      className="space-y-6 rounded-2xl border border-ink-950/10 bg-bone-50 p-6"
+    >
       <Field
         label="Carta de motivación"
         hint="Contanos por qué querés esta beca y cómo planeás usar lo que aprendas. Entre 100 y 5000 caracteres."
@@ -93,7 +99,7 @@ export function ScholarshipApplyForm({
           {(id) => <Input id={id} name="country" placeholder="ej: Argentina · NOA" />}
         </Field>
         <Field label="Ingresos mensuales aprox. ARS (opcional)" hint="Confidencial. Sólo para evaluación.">
-          {(id) => <Input id={id} name="income" type="number" min={0} />}
+          {(id) => <EntradaMonto id={id} centavos={ingreso} alCambiar={setIngreso} moneda="ARS" min={0} />}
         </Field>
       </div>
 

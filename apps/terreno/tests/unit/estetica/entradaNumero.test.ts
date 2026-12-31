@@ -1,6 +1,6 @@
 /**
  * El campo de número, como sale dibujado. Lo que pasa al tipear vive en
- * `lib/numeroEscrito.ts` y se prueba en `tests/unit/economia/numeroEscrito.test.ts`.
+ * `@arteytierra/i18n/numeroEscrito` y se prueba en `tests/unit/economia/numeroEscrito.test.ts`.
  */
 import { describe, expect, it } from 'vitest';
 import { createElement, type ComponentProps } from 'react';

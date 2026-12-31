@@ -13,7 +13,7 @@ import { Cautela } from './Cautela';
 import type { Mojon } from '@/lib/types';
 import { avisoGuardado, avisosGuardados } from '@/lib/aviso';
 import { diaYMes } from '@/lib/fechaCorta';
-import { leerNumeroEscrito, numeroParaEditar } from '@/lib/numeroEscrito';
+import { leerNumeroEscrito, numeroParaEditar } from '@arteytierra/i18n/numeroEscrito';
 import { decirFuente } from '@/lib/fuenteDicha';
 import { useFalla, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
