@@ -29,13 +29,12 @@ en varios lugares y nada los comparaba.
 **`packages/config/src/acequia.ts` es el único lugar donde se decide un precio,
 un tope de proyectos o una cantidad de asientos.** Todo lo demás lee de ahí.
 
-Los cinco lugares donde el mismo número aparece, y cómo se mantienen atados:
+Los lugares donde el mismo número aparece, y cómo se mantienen atados:
 
 | Dónde | Qué dice | Cómo se ata |
 |---|---|---|
 | `packages/config/src/acequia.ts` | la verdad | es el dueño |
 | `apps/terreno/lib/entitlements.ts` | topes y features por plan | importa `ACEQUIA_PLANS` |
-| `apps/web/lib/terreno/planes.ts` | la vidriera de arteytierra.org | importa `ACEQUIA_PLANS` |
 | `supabase/migrations/` (trigger de límite) | el tope que se aplica de verdad | **copia en SQL**, atada por test |
 | `lib/plans.ts` de `acequia-landing` | la vidriera de acequia.app | **copia a mano en otro repo, sin atar** |
 

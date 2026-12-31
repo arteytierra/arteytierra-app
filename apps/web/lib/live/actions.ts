@@ -3,11 +3,14 @@
 import 'server-only';
 import crypto from 'node:crypto';
 import { createSupabaseAdminClient } from '@/lib/db/admin';
-import { requireUser } from '@/lib/auth/session';
+import { requireStaff } from '@/lib/auth/session';
 
 /**
  * Server actions invocables desde client components.
  * Wrapper sobre admin client; `lib/live/index.ts` mantiene helpers puros.
+ *
+ * El admin client se saltea las políticas de la base, así que el permiso es el
+ * `requireStaff` de cada una: hasta el 31/12/2026 alcanzaba con tener cuenta.
  */
 
 export async function upsertLiveSessionAction(input: {
@@ -21,7 +24,7 @@ export async function upsertLiveSessionAction(input: {
   host_user_id?: string | null;
   recording_enabled?: boolean;
 }) {
-  const user = await requireUser();
+  const user = await requireStaff();
   const admin = createSupabaseAdminClient();
   const room = input.id
     ? (await admin.schema('edu').from('live_sessions').select('room').eq('id', input.id).single()).data?.room
@@ -51,7 +54,7 @@ export async function upsertLiveSessionAction(input: {
 }
 
 export async function cancelLiveSessionAction(id: string) {
-  await requireUser();
+  await requireStaff();
   const admin = createSupabaseAdminClient();
   await admin.schema('edu').from('live_sessions').update({ status: 'cancelled' }).eq('id', id);
 }

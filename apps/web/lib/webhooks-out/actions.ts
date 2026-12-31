@@ -1,11 +1,19 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { requireUser, requireStaff } from '@/lib/auth/session';
+import { requireStaff } from '@/lib/auth/session';
 import { createSupabaseAdminClient } from '@/lib/db/admin';
 import { recordAudit } from '@/lib/audit';
 import { entregarAhora, generateWebhookSecret } from './index';
 
+/**
+ * Los destinos a los que el sitio avisa cada venta, cada inscripción y cada
+ * certificado, con los datos de la persona adentro.
+ *
+ * Los administra sólo el equipo. Hasta el 31/12/2026 crear uno pedía apenas una
+ * cuenta, y un destino recibe los avisos de **todos**, no los de su dueño: con
+ * registrarse alcanzaba para recibir las ventas ajenas. No lo usó nadie.
+ */
 const VALID_EVENTS = new Set([
   '*',
   'order.paid', 'order.refunded', 'order.cancelled',
@@ -25,11 +33,11 @@ function parseEvents(raw: string): string[] {
 }
 
 export async function createWebhookEndpointAction(formData: FormData) {
-  const user = await requireUser();
+  const user = await requireStaff();
   const label = String(formData.get('label') ?? '').trim().slice(0, 80);
   const url = String(formData.get('url') ?? '').trim();
   const eventsRaw = String(formData.get('events') ?? '*');
-  const isAdmin = formData.get('admin') === 'on' && (user.role === 'admin' || user.role === 'staff');
+  const esGlobal = formData.get('admin') === 'on';
 
   if (!label || !/^https?:\/\//.test(url)) {
     return { ok: false, error: 'invalid-input' as const };
@@ -40,7 +48,7 @@ export async function createWebhookEndpointAction(formData: FormData) {
   const secret = generateWebhookSecret();
   const admin = createSupabaseAdminClient();
   const { data, error } = await admin.schema('app').from('webhook_endpoints').insert({
-    owner_user_id: isAdmin ? null : user.id,
+    owner_user_id: esGlobal ? null : user.id,
     label,
     url,
     secret,
@@ -56,47 +64,33 @@ export async function createWebhookEndpointAction(formData: FormData) {
     action: 'webhook.create',
     targetKind: 'webhook_endpoint',
     targetId: (data as { id: string }).id,
-    payload: { label, url, events, admin: isAdmin },
+    payload: { label, url, events, admin: esGlobal },
     severity: 'info',
   });
 
-  revalidatePath(isAdmin ? '/admin/webhooks' : '/partners/webhooks');
+  revalidatePath('/admin/webhooks');
   return { ok: true as const, id: (data as { id: string }).id, secret };
 }
 
 export async function toggleWebhookEndpointAction(id: string) {
-  const user = await requireUser();
+  await requireStaff();
   const admin = createSupabaseAdminClient();
   const { data: existing } = await admin
     .schema('app')
     .from('webhook_endpoints')
-    .select('owner_user_id, enabled')
+    .select('enabled')
     .eq('id', id)
     .maybeSingle();
-  const row = existing as { owner_user_id: string | null; enabled: boolean } | null;
+  const row = existing as { enabled: boolean } | null;
   if (!row) return { ok: false };
-  const canEdit = row.owner_user_id === user.id || user.role === 'admin' || user.role === 'staff';
-  if (!canEdit) return { ok: false };
   await admin.schema('app').from('webhook_endpoints').update({ enabled: !row.enabled, consecutive_failures: 0 }).eq('id', id);
-  revalidatePath('/partners/webhooks');
   revalidatePath('/admin/webhooks');
   return { ok: true };
 }
 
 export async function deleteWebhookEndpointAction(id: string) {
-  const user = await requireUser();
+  const user = await requireStaff();
   const admin = createSupabaseAdminClient();
-  const { data: existing } = await admin
-    .schema('app')
-    .from('webhook_endpoints')
-    .select('owner_user_id')
-    .eq('id', id)
-    .maybeSingle();
-  const row = existing as { owner_user_id: string | null } | null;
-  if (!row) return { ok: false };
-  if (row.owner_user_id !== user.id && user.role !== 'admin' && user.role !== 'staff') {
-    return { ok: false };
-  }
   await admin.schema('app').from('webhook_endpoints').delete().eq('id', id);
   void recordAudit({
     actorUserId: user.id,
@@ -106,38 +100,8 @@ export async function deleteWebhookEndpointAction(id: string) {
     targetId: id,
     severity: 'warning',
   });
-  revalidatePath('/partners/webhooks');
   revalidatePath('/admin/webhooks');
   return { ok: true };
-}
-
-export async function rotateWebhookSecretAction(id: string) {
-  const user = await requireUser();
-  const admin = createSupabaseAdminClient();
-  const { data: existing } = await admin
-    .schema('app')
-    .from('webhook_endpoints')
-    .select('owner_user_id')
-    .eq('id', id)
-    .maybeSingle();
-  const row = existing as { owner_user_id: string | null } | null;
-  if (!row) return { ok: false };
-  if (row.owner_user_id !== user.id && user.role !== 'admin' && user.role !== 'staff') {
-    return { ok: false };
-  }
-  const newSecret = generateWebhookSecret();
-  await admin.schema('app').from('webhook_endpoints').update({ secret: newSecret }).eq('id', id);
-  void recordAudit({
-    actorUserId: user.id,
-    actorRole: user.role,
-    action: 'webhook.rotate',
-    targetKind: 'webhook_endpoint',
-    targetId: id,
-    severity: 'warning',
-  });
-  revalidatePath('/partners/webhooks');
-  revalidatePath('/admin/webhooks');
-  return { ok: true, secret: newSecret };
 }
 
 export async function redeliverWebhookAction(deliveryId: string) {

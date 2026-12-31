@@ -20,7 +20,7 @@ import { buscarLugar, pedirPrediagnostico } from '@/lib/terreno/prediagnostico';
  * ## Por qué existe
  *
  * Hasta hoy arteytierra.org no tenía una sola página de acequia que se pudiera
- * probar: `/acequia` es un folleto y la app empieza en un login. Ésta devuelve
+ * probar: la app empieza en un login. Ésta devuelve
  * un resultado del campo de quien entra, sin pedirle nada, y por eso es también
  * la única de las dos que un buscador puede traer por una pregunta real.
  *

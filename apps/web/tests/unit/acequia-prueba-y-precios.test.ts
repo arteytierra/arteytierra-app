@@ -143,12 +143,3 @@ describe('el endpoint publica de qué plan es la prueba', () => {
     expect(acequiaTrialDays('personal')).toBeGreaterThan(0);
   });
 });
-
-describe('la vidriera de arteytierra.org no promete una prueba que no existe', () => {
-  it('ninguna respuesta de las FAQ ofrece probar Profesional o Estudio', () => {
-    const src = fuente('app', 'acequia', 'page.tsx');
-    const faqs = src.slice(src.indexOf('const FAQS'), src.indexOf('// ─── Página'));
-    expect(faqs).not.toMatch(/prob(ar|á) (el plan )?Profesional/i);
-    expect(faqs).not.toMatch(/prob(ar|á) (el plan )?Estudio/i);
-  });
-});

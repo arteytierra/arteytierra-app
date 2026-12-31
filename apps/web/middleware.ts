@@ -19,7 +19,6 @@ const PROTECTED_PREFIXES = [
   '/mi-saldo',
   '/mis-becas',
   '/partners/dashboard',
-  '/partners/webhooks',
   '/instructor',
   '/certificados',
   '/auth/nueva-password',
@@ -38,8 +37,9 @@ const ENABLED_LOCALES = new Set(
 /*
  * La ficha de acequia, detrás del portón (21/12/2026).
  *
- * Es la única parte de arteytierra.org que queda tapada: la página cuenta la
- * propuesta entera con los precios, y hasta hoy alcanzaba con tipear la URL.
+ * Es la única parte de arteytierra.org que queda tapada: el prediagnóstico y la
+ * vuelta del pago nombran el producto, y `/acequia` lleva a `acequia.app`. Hasta
+ * hoy alcanzaba con tipear la URL.
  * Era `noindex, nofollow`, estaba en el `Disallow` del robots y no la enlazaba
  * nada, pero eso esconde de los buscadores, no de una persona.
  *

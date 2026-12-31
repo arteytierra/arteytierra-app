@@ -60,6 +60,7 @@ const SIN_USAR_A_PROPOSITO: Record<string, string> = {
   '/img/logos/ayt-marron.png': 'logo Arte y Tierra',
   '/img/logos/tp-escuela.png': 'logo Tay Pichín Escuela',
   '/img/logos/tp-hostel.png': 'logo Tay Pichín Hostel',
+  '/img/acequia/logo-blanco.png': 'logo de acequia para fondo oscuro',
   '/img/acequia/isotipo-color.svg': 'isotipo de acequia',
   '/img/acequia/isotipo-blanco.svg': 'isotipo de acequia',
 };

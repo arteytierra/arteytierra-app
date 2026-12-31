@@ -44,11 +44,6 @@ línea que diga *qué se rompe si no se hace*, no sólo qué hay que tocar. Si u
   referencia (`CONSUMO_REFS`) de `lib/captacion.ts` no tienen fuente trazada.
   Con ellos se dimensiona un tanque. Están dentro de los rangos habituales y el
   encabezado del módulo lo dice, pero el informe los publica como propios. → *app*
-- [ ] La lista de `incluye` de cada plan en `apps/web/lib/terreno/planes.ts` no
-  se puede comparar con un test contra `apps/terreno/lib/entitlements.ts`, que es
-  lo que la app habilita: viven en apps distintas. La vidriera anunciaba la
-  exportación GIS como ventaja de Profesional cuando Personal ya la tenía, y no
-  hubo test que lo agarrara. Mover la matriz de features a `packages/config`. → *app*
 
 ### Deuda estructural
 - [ ] Partir `MapaTerrenoApp.tsx`: ~4.000 líneas, cierra sobre 393

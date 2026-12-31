@@ -30,7 +30,7 @@ import { tasaArsPorUsd } from './cotizacion';
 export type PlanPago = AcequiaPaidPlanId;
 export type Periodo = AcequiaBillingPeriod;
 
-/** Precio base en USD — debe coincidir con el landing (lib/terreno/planes.ts). */
+/** Precio base en USD. Sale del catálogo, que es lo mismo que publica la vidriera. */
 export const PRECIO_USD: Record<PlanPago, Record<Periodo, number>> = {
   personal:  { mensual: acequiaPlanPrice('personal', 'mensual'),  anual: acequiaPlanPrice('personal', 'anual') },
   profesional: { mensual: acequiaPlanPrice('profesional', 'mensual'), anual: acequiaPlanPrice('profesional', 'anual') },

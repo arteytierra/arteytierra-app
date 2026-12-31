@@ -69,7 +69,7 @@ export function WebhookForm({ admin = false }: { admin?: boolean }) {
           <div className="font-medium text-ink-950 mb-1">Endpoint creado · guardá tu secret ahora:</div>
           <code className="font-mono text-xs break-all">{secret}</code>
           <div className="text-xs text-ink-800/70 mt-2">
-            No volveremos a mostrarlo. Si lo perdés, podés rotarlo desde la lista.
+            No volveremos a mostrarlo. Si lo perdés, borrá el endpoint y creá otro.
           </div>
         </div>
       )}

@@ -1,7 +1,11 @@
 import { requireStaff } from '@/lib/auth/session';
 import { createSupabaseAdminClient } from '@/lib/db/admin';
 import { WebhookForm } from '@/components/webhooks/WebhookForm';
-import { redeliverWebhookAction, toggleWebhookEndpointAction } from '@/lib/webhooks-out/actions';
+import {
+  deleteWebhookEndpointAction,
+  redeliverWebhookAction,
+  toggleWebhookEndpointAction,
+} from '@/lib/webhooks-out/actions';
 
 export const metadata = { title: 'Webhooks' };
 
@@ -69,6 +73,9 @@ export default async function AdminWebhooksPage() {
                       <button className="text-xs rounded border border-ink-950/15 px-2 py-1">
                         {e.enabled ? 'Pausar' : 'Reactivar'}
                       </button>
+                    </form>
+                    <form className="mt-1" action={async () => { 'use server'; await deleteWebhookEndpointAction(e.id as string); }}>
+                      <button className="text-xs rounded border border-red-300 text-red-700 px-2 py-1">Borrar</button>
                     </form>
                   </td>
                 </tr>
