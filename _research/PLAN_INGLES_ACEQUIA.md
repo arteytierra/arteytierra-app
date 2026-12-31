@@ -70,6 +70,10 @@ Sudáfrica, *farm pond* en Estados Unidos), *vaso* (*reservoir*), *vertedero* (*
 Unidos: la definición cambia), y los nombres comunes de las especies, que se buscan y no
 se traducen.
 
+**Hecha el 31/12/2026:** `GLOSARIO_EN_ACEQUIA.md`. Trae las reglas, las palabras que
+engañan —que en la fase 3 pasan a una prueba, como en portugués— y siete preguntas para
+el lector del oficio. Falta esa lectura.
+
 ### 3. El catálogo, en cuatro tandas
 
 Cada una con sus pruebas y publicada con el inglés apagado:
