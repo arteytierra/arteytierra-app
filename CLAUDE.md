@@ -56,9 +56,15 @@ propios sobre la misma historia de git, así que ya no podés pisar a nadie ni
 que te pisen. Al terminar, conservalo si vas a volver.
 
 La excepción es el rol de orquestador —revisar, auditar, coordinar—, que se
-queda en el checkout principal y no crea worktree. Si ves worktrees viejos de
-sesiones muertas, avisá antes de borrarlos: pueden tener commits que no están
-en `main`.
+queda en el checkout principal y no crea worktree, y cuya rutina está en la
+skill `orquestador`. Si ves worktrees viejos de sesiones muertas, avisá antes de
+borrarlos: pueden tener commits que no están en `main`.
+
+**El estado de cada frente se lee y se escribe en `TABLERO.md`**, en la raíz.
+Es la memoria que comparten las sesiones: ahí están los traspasos, las
+decisiones que espera Jonatan y las trampas que no llegaron a este archivo.
+Leelo al arrancar, y cuando cerrés un tramo anotalo ahí en el mismo movimiento
+que el commit — una transcripción se compacta y se pierde; el tablero no.
 
 Un worktree nuevo **sólo trae lo que está en git**. Le faltan dos cosas y hay
 que reponerlas antes de arrancar, desde el checkout principal
