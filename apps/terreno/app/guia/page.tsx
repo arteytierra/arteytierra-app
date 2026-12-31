@@ -165,7 +165,7 @@ function saltoDeCapacidad(plan: AcequiaPlanId, t: Traductor): string | null {
 
 /** Las fuentes de relieve que se le pueden explicar a alguien, en orden útil. */
 const FUENTES_DEM: FuenteRelieve[] = (
-  ['glo30', 'usgs3dep', 'ignfr', 'ignes', 'hrdemca', 'ahnnl', 'swisstopo', 'usuario'] as const
+  ['glo30', 'usgs3dep', 'ignfr', 'ignes', 'hrdemca', 'ahnnl', 'swisstopo', 'ideuy', 'usuario'] as const
 ).filter(f => TERRITORIO_DEM[f] !== null);
 
 function Seccion({ id, num, titulo, bajada, children }: {

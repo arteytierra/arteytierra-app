@@ -103,9 +103,10 @@ function avisosAlcanzados(): Aviso[] {
     out.push(d.modelo, leerDeclaracion(d), ...d.advertencias);
     for (const e of d.entradas) out.push(e.origen);
   }
-  // Las tres ramas de la exactitud del relieve, que no cuelgan de una
-  // magnitud: la que no publica base, la que no publica nada y la del mosaico.
-  for (const f of ['srtm30', 'usgs3dep', 'terrarium'] as const) {
+  // Las cuatro ramas de la exactitud del relieve, que no cuelgan de una
+  // magnitud: la que no publica base, la que no publica nada, la del mosaico y
+  // la que publica sólo la absoluta.
+  for (const f of ['srtm30', 'usgs3dep', 'terrarium', 'ideuy'] as const) {
     const m = incertidumbreDeCota(f).motivo;
     if (m) out.push(m);
   }
@@ -256,6 +257,7 @@ describe('el anexo del modelo declarado en portugués', () => {
       if (e.base_declarada) {
         expect(pt(e.base_declarada), id).not.toBe(e.base_declarada);
       }
+      if (e.salvedad) expect(pt(e.salvedad), id).not.toBe(e.salvedad);
     }
     expect(pt(FUENTE_GUM)).toBe(FUENTE_GUM);
   });

@@ -10,7 +10,7 @@
  */
 import type { BBox } from './tipos';
 
-export type FuenteNacional = 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo';
+export type FuenteNacional = 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo' | 'ideuy';
 
 interface Cobertura { fuente: FuenteNacional; bbox: BBox } // bbox = [oeste, sur, este, norte]
 
@@ -23,6 +23,7 @@ const COBERTURAS: Cobertura[] = [
   { fuente: 'swisstopo', bbox: [5.9, 45.8, 10.5, 47.9] },      // Suiza (swissALTI3D 2 m; antes de Francia por el solape de Ginebra/Jura)
   { fuente: 'ignfr',    bbox: [-5.2, 41.3, 9.6, 51.1] },       // Francia metropolitana (+ Córcega)
   { fuente: 'ignes',    bbox: [-9.6, 35.8, 4.4, 43.9] },       // España peninsular + Baleares (Canarias → GLO-30)
+  { fuente: 'ideuy',    bbox: [-58.5, -35.1, -53.1, -30.0] },  // Uruguay (la caja pisa Entre Ríos y Rio Grande do Sul: ahí no hay hojas → GLO-30)
 ];
 
 /**

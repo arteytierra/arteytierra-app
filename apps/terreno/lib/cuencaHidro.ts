@@ -246,6 +246,38 @@ function tocaBorde(set: Set<number>, rows: number, cols: number): boolean {
   return false;
 }
 
+/**
+ * ¿La cuenca llega a donde el modelo se queda sin dato?
+ *
+ * Un modelo nacional se termina en la frontera, y del otro lado también baja
+ * agua. El relleno trata a la celda pegada al hueco como una salida, así que la
+ * divisoria se cierra sola contra el límite del país y el área sale chica sin
+ * que nada lo diga: con esa área se dimensiona un vertedero.
+ *
+ * Sólo cuentan los huecos que se escapan de la grilla. Uno cerrado es un galpón
+ * o una laguna —el AHN de Países Bajos los trae así— y no esconde una ladera.
+ */
+function llegaAlSinDato(set: Set<number>, g: GrillaElevacion): boolean {
+  const { rows, cols, elev } = g;
+  const afuera = new Uint8Array(rows * cols);
+  const pila: number[] = [];
+  const entrar = (i: number) => {
+    if (!afuera[i] && Number.isNaN(elev[i]!)) { afuera[i] = 1; pila.push(i); }
+  };
+  const vecinas = (i: number): number[] => {
+    const r = (i / cols) | 0, c = i % cols;
+    return N8
+      .filter(([dr, dc]) => r + dr >= 0 && r + dr < rows && c + dc >= 0 && c + dc < cols)
+      .map(([dr, dc]) => (r + dr) * cols + c + dc);
+  };
+  for (let c = 0; c < cols; c++) { entrar(c); entrar((rows - 1) * cols + c); }
+  for (let r = 0; r < rows; r++) { entrar(r * cols); entrar(r * cols + cols - 1); }
+  if (pila.length === 0) return false;   // el caso de casi todos los predios
+  while (pila.length > 0) for (const v of vecinas(pila.pop()!)) entrar(v);
+  for (const i of set) if (vecinas(i).some(v => afuera[v] === 1)) return true;
+  return false;
+}
+
 /** Reubica la salida a la celda de mayor acumulación en un radio (snap-to-stream). */
 function snapSalida(acum: Float64Array, rows: number, cols: number, idx: number, radio = 2): number {
   const r0 = (idx / cols) | 0, c0 = idx % cols;
@@ -450,13 +482,17 @@ function delinearEnGrilla(g: GrillaElevacion, outletLat: number, outletLng: numb
   idx = snapSalida(acum, rows, cols, idx, 3);
 
   const set = delimitar(fd, n, idx);
-  return { set, fd, filled, outlet: idx, toca: tocaBorde(set, rows, cols) };
+  return {
+    set, fd, filled, outlet: idx,
+    toca: tocaBorde(set, rows, cols),
+    sinDato: llegaAlSinDato(set, g),
+  };
 }
 
 // ─── 5. Orquestador adaptativo ────────────────────────────────────────────────
 export interface ResultadoCuencaAdaptativa {
   cuenca:      Cuenca;
-  completa:    boolean;   // false ⇒ la divisoria seguía tocando el borde del DEM
+  completa:    boolean;   // false ⇒ la divisoria llega al borde del DEM o a donde no tiene dato
   iteraciones: number;
 }
 
@@ -471,7 +507,10 @@ export function delinearCuencaEnGrilla(
 ): ResultadoCuencaAdaptativa | null {
   const res = delinearEnGrilla(g, outletLat, outletLng);
   if (!res) return null;
-  return { cuenca: construirCuenca(res.set, g, res.fd, res.outlet), completa: !res.toca, iteraciones: 1 };
+  return {
+    cuenca: construirCuenca(res.set, g, res.fd, res.outlet),
+    completa: !res.toca && !res.sinDato, iteraciones: 1,
+  };
 }
 
 /**
@@ -671,7 +710,7 @@ export async function cuencaAdaptativa(
   const maxLadoKm = opts?.maxLadoKm ?? 25;
 
   let bbox = conMargen(predio, 0.6, outlet);
-  let ultimo: { set: Set<number>; fd: Int32Array; filled: Float64Array; outlet: number; toca: boolean } | null = null;
+  let ultimo: ReturnType<typeof delinearEnGrilla> = null;
   let grillaUlt: GrillaElevacion | null = null;
   let iter = 0;
 
@@ -685,14 +724,16 @@ export async function cuencaAdaptativa(
     if (!res) return null;
     ultimo = res; grillaUlt = g;
 
-    if (!res.toca) break;                       // divisoria adentro ⇒ cuenca completa
+    // Divisoria adentro ⇒ cuenca completa. Si lo que la corta es la falta de dato,
+    // agrandar no la completa: el hueco sigue ahí y se declara al final.
+    if (!res.toca) break;
     if (ladoMayorKm(bbox) >= maxLadoKm) break;  // no seguir agrandando
     bbox = conMargen(bbox, 0.7);                // crecer y reintentar
   }
 
   if (!ultimo || !grillaUlt) return null;
   const cuenca = construirCuenca(ultimo.set, grillaUlt, ultimo.fd, ultimo.outlet);
-  return { cuenca, completa: !ultimo.toca, iteraciones: iter + 1 };
+  return { cuenca, completa: !ultimo.toca && !ultimo.sinDato, iteraciones: iter + 1 };
 }
 
 // ─── 6. Sugerencia de sitios de represa por eficiencia (agua ÷ muro) ───────────

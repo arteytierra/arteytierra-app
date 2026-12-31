@@ -25,7 +25,7 @@
  */
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import {
-  armarConfianza, avisosDeContexto,
+  armarConfianza, avisoMetodoSCS, avisosDeContexto,
   type AvisoCalculo, type Confianza, type RelieveMedido,
 } from './hidrologiaPredio';
 import type { FuenteRelieve } from './grillaElevacion';
@@ -283,6 +283,8 @@ export function confianzaCuenca(e: EntradaCuencaSalud): Confianza {
       }],
     });
   }
+
+  avisoMetodoSCS(e.cn, e.escurrimiento_mm, avisos);
 
   if (e.area_ha > KIRPICH_HA_MAX) {
     const tambienRacional = e.area_ha > RACIONAL_HA_MAX;

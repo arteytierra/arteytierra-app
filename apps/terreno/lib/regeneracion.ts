@@ -65,7 +65,9 @@
 import { UNION_Y, type Aviso } from './aviso';
 import { agruparPorLugar, type EntradaBitacora } from './bitacora';
 import { CLASES_ARIDEZ } from './clima';
-import { COBERTURAS, escurrimientoSCS, type GrupoHidro } from './cuenca';
+import {
+  CN_FLOJO, COBERTURAS, ESCURRIMIENTO_FLOJO_MM, escurrimientoSCS, type GrupoHidro,
+} from './cuenca';
 import type { MedicionAgua } from './satelite';
 import { ANIOS_MINIMOS, type Tendencia } from './tendencia';
 
@@ -224,13 +226,6 @@ export const ARIDEZ_ZONA_SECA = CLASES_ARIDEZ.find((c) => c.clase === 'Semiárid
 
 /** La tormenta con la que se compara: la que usa el resto de la app por defecto. */
 export const PERIODO_TORMENTA = 10;
-
-/**
- * Media pulgada de escurrimiento y un número de curva de 40: por debajo de
- * cualquiera de los dos, dice TR-55, conviene calcularlo de otra manera.
- */
-export const ESCURRIMIENTO_FLOJO_MM = 12.7;
-export const CN_FLOJO = 40;
 
 export type Condicion = 'pobre' | 'regular' | 'buena';
 

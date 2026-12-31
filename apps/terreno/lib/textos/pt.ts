@@ -7348,7 +7348,8 @@ export const pt: Catalogo = {
   // Sólo el territorio. El nombre de cada fuente y su línea de atribución
   // viven en `lib/grillaElevacion.ts` y no entran al catálogo: son nombres de
   // producto y la atribución que la licencia exige.
-  'Todo el planeta, por defecto': 'Todo o planeta, por padrão',
+  'Todo el planeta, por defecto. Mide la superficie y no el suelo: abajo de un monte o de un techo, la cota queda más alta que el terreno':
+    'Todo o planeta, por padrão. Mede a superfície e não o solo: embaixo de uma mata ou de um telhado, a cota fica mais alta que o terreno',
   'Estados Unidos, incluidos Alaska y Hawái':
     'Estados Unidos, incluindo Alasca e Havaí',
   'Francia metropolitana': 'França metropolitana',
@@ -12083,4 +12084,27 @@ export const pt: Catalogo = {
   'Hay {dias} días en el año en que el agua alcanza y la temperatura no (media bajo {tmin} °C). Esos días no cuentan, y es por frío y no por sequía.':
     'Há {dias} dias no ano em que a água é suficiente e a temperatura não (média abaixo de {tmin} °C). Esses dias não contam, e é por frio e não por seca.',
   'Lo frena el frío': 'O frio o impede',
+
+  // ─── El relieve nacional de Uruguay ────────────────────────────────────────
+  // El nombre del conjunto de datos y el de la licencia van en su idioma: son los
+  // que la licencia pide citar, y traducidos no se encuentran.
+  'IDE Uruguay MDT': 'IDE Uruguay MDT',
+  'Relieve: Modelo Digital de Terreno, cobertura nacional 2,5 m · AGESIC / IDE Uruguay (Licencia de Datos Abiertos – Uruguay) · remuestreado':
+    'Relevo: Modelo Digital de Terreno, cobertura nacional 2,5 m · AGESIC / IDE Uruguay (Licencia de Datos Abiertos – Uruguay) · reamostrado',
+  'Todo el territorio de Uruguay. Abajo de los montes de más de 10 hectáreas el terreno está estimado y no medido: sale de fotos aéreas, y ahí el suelo no se ve':
+    'Todo o território do Uruguai. Embaixo das matas com mais de 10 hectares o terreno está estimado, não medido: vem de fotos aéreas, e ali não se vê o solo',
+  '{modelo} publica su exactitud vertical absoluta, {absoluta} m al {confianza} %, pero no la relativa, que es la que vale entre dos puntos del mismo modelo. Sin ella no se sabe qué parte del error se cancela al restar dos cotas, así que ese número no se puede propagar a un desnivel ni a un volumen.':
+    '{modelo} publica sua exatidão vertical absoluta, {absoluta} m a {confianza} %, mas não a relativa, que é a que vale entre dois pontos do mesmo modelo. Sem ela não se sabe que parte do erro se cancela ao subtrair duas cotas, então esse número não pode ser propagado a um desnível nem a um volume.',
+  'Se hizo con fotos aéreas: abajo de los montes de más de 10 ha la cota está estimada y no medida, porque ahí el suelo no se ve.':
+    'Foi feito com fotos aéreas: embaixo das matas com mais de 10 ha a cota está estimada, não medida, porque ali não se vê o solo.',
+  'Es un modelo de superficie y no de terreno: incluye la vegetación y los edificios, así que abajo de un monte la cota queda por encima del suelo.':
+    'É um modelo de superfície e não de terreno: inclui a vegetação e os edifícios, então embaixo de uma mata a cota fica acima do solo.',
+
+  // ─── El número de curva fuera de su rango ──────────────────────────────────
+  'CN {cn}: debajo de {min} el método no corresponde': 'CN {cn}: abaixo de {min} o método não se aplica',
+  'Lo dice su propio manual (USDA, TR-55, 1986): con un número de curva menor que {min}, el escurrimiento se calcula de otra manera. Es un suelo que traga casi toda la lluvia. Tomá el resultado como orden de magnitud y no dimensiones una obra sólo con él.':
+    'É o próprio manual que diz (USDA, TR-55, 1986): com uma curva-número menor que {min}, o escoamento se calcula de outra maneira. É um solo que absorve quase toda a chuva. Tome o resultado como ordem de grandeza e não dimensione uma obra só com ele.',
+  'Escurren {mm} mm: con tan poca agua el método es menos exacto': 'Escoam {mm} mm: com tão pouca água o método é menos exato',
+  'Su propio manual (USDA, TR-55, 1986) avisa que pierde exactitud con menos de media pulgada de escurrimiento, {min} mm, y pide contrastarlo con otro cálculo. Tomá el resultado como orden de magnitud.':
+    'O próprio manual (USDA, TR-55, 1986) avisa que ele perde exatidão com menos de meia polegada de escoamento, {min} mm, e pede para conferir com outro cálculo. Tome o resultado como ordem de grandeza.',
 };

@@ -28,6 +28,7 @@ index.ts ──▶ router.ts ──▶ proveedor nacional (si aplica)
 | `glo30.ts` | Proveedor Copernicus GLO-30 (DEM global 30 m) directo de los COGs. |
 | `openmeteo.ts` | Respaldo Copernicus GLO-90 (90 m) vía Open-Meteo. |
 | `srtm.ts` | Respaldo SRTM 30 m vía OpenTopoData (lo que usaba `/api/elevacion`). |
+| `atribucion.ts` | Crédito legal por fuente. **Copernicus exige atribución** — no quitar. |
 
 ## Hasta dónde llega cada una
 
@@ -42,7 +43,6 @@ arriba de 60° N y de ahí se dedujo que la app no tenía fuente para esas
 latitudes. **Un script que no consulta lo mismo que la app no puede concluir
 nada sobre la app.** Verificado el 20/12/2026 leyendo el píxel: 66,5° N → 1.726
 m, 69,65° N → 6 m, 78,22° N (Svalbard) → 20 m, con SRTM en `null` en los tres.
-| `atribucion.ts` | Crédito legal por fuente. **Copernicus exige atribución** — no quitar. |
 
 ## Proveedores nacionales (`proveedores/`)
 
@@ -57,6 +57,13 @@ ya resuelta para el bbox y la normaliza al formato común.
 | `hrdemca.ts` | Canadá — HRDEM (CanElevation) | 1–2 m · OGL-Canada |
 | `ahnnl.ts` | Países Bajos — AHN | 0,5 m · datos abiertos |
 | `swisstopo.ts` | Suiza — swissALTI3D | 0,5 m / 2 m · © swisstopo |
+| `ideuy.ts` | Uruguay — MDT de cobertura nacional (IDE Uruguay) | 2,5 m · Licencia de Datos Abiertos – Uruguay |
+
+`ideuy.ts` es distinta en dos cosas. No es LiDAR sino fotogrametría, así que
+abajo de los montes de más de 10 ha la cota está estimada. Y no hay un servicio
+que devuelva la grilla hecha: se leen por tramos de bytes los GeoTIFF que la IDE
+publica para bajar. La trazabilidad está en
+`_research/fuentes-suelo-clima/sudamerica/uruguay-ideuy-mdt.md`.
 
 ## Al agregar un proveedor nacional
 
@@ -64,3 +71,7 @@ ya resuelta para el bbox y la normaliza al formato común.
 2. Registrar su cobertura geográfica en `router.ts`.
 3. Agregar el crédito legal en `atribucion.ts` (obligatorio).
 4. Degradar con gracia a GLO-30 si la fuente nacional falla o no cubre el bbox.
+   No son lo mismo: `null` es «acá no corresponde» y se guarda treinta días; una
+   **excepción** es «no contestó» y se guarda una hora (`deRespaldo`). Las seis
+   primeras fuentes todavía se tragan la falla y devuelven `null`.
+5. Declarar su exactitud publicada en `EXACTITUD_DEM` (`lib/modeloDeclarado.ts`).

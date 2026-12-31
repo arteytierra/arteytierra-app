@@ -6,6 +6,7 @@ import {
 import { BIOMAS_REGIONALES_AUSTRALASIA } from '@/lib/biomasRegionalesAustralasia';
 import type { FlujoLaminar } from '@/lib/biomaTipos';
 import { armarConfianza, type AvisoCalculo } from '@/lib/hidrologiaPredio';
+import { CN_FLOJO, ESCURRIMIENTO_FLOJO_MM } from '@/lib/cuenca';
 import { textoDeAviso, textoDeParrafo } from '@/lib/aviso';
 
 const ids = (c: { avisos: AvisoCalculo[] }) => c.avisos.map(a => a.id);
@@ -90,6 +91,25 @@ describe('confianzaCuenca', () => {
   it('avisa el escurrimiento cero, que da un vertedero de la nada', () => {
     const c = confianzaCuenca({ ...CUENCA_OK, escurrimiento_mm: 0 });
     expect(nivelDe(c, 'sin_escurrimiento')).toBe('alerta');
+  });
+
+  it('EL MÉTODO TIENE DOS LÍMITES PUBLICADOS Y SE AVISAN LOS DOS', () => {
+    // USDA, TR-55, 2.ª ed. (1986), p. 2-11: media pulgada y CN 40.
+    expect(ESCURRIMIENTO_FLOJO_MM).toBeCloseTo(0.5 * 25.4, 6);
+    expect(CN_FLOJO).toBe(40);
+    const titulo = (e: Partial<EntradaCuencaSalud>) => {
+      const a = confianzaCuenca({ ...CUENCA_OK, ...e }).avisos.find(x => x.id === 'scs_fuera_de_rango');
+      return a ? textoDeAviso(a.titulo) : null;
+    };
+    expect(titulo({})).toBeNull();
+    expect(titulo({ cn: 61, escurrimiento_mm: 8.3 })).toBe('Escurren 8,3 mm: con tan poca agua el método es menos exacto');
+    expect(titulo({ cn: 39, escurrimiento_mm: 20 })).toBe('CN 39: debajo de 40 el método no corresponde');
+    // En el límite justo el manual todavía lo da por bueno.
+    expect(titulo({ cn: 40, escurrimiento_mm: 12.7 })).toBeNull();
+    // Con cero manda la alerta que ya estaba, salvo que además el CN no valga.
+    expect(titulo({ cn: 61, escurrimiento_mm: 0 })).toBeNull();
+    expect(titulo({ cn: 30, escurrimiento_mm: 0 })).toContain('CN 30');
+    expect(confianzaCuenca({ ...CUENCA_OK, cn: 39 }).nivel).toBe('media');
   });
 
   it('juzga el DEM contra el tamaño de la cuenca, no del predio', () => {

@@ -12,6 +12,9 @@ export const ATRIBUCION: Record<FuenteDEM, string> = {
   hrdemca:  'HRDEM · CanElevation / Ressources naturelles Canada (Open Government Licence – Canada)',
   ahnnl:    'AHN (Actueel Hoogtebestand Nederland) · PDOK / Rijkswaterstaat (dominio público)',
   swisstopo:'swissALTI3D · © swisstopo (datos abiertos)',
+  // La licencia uruguaya pide tres cosas siempre —proveedor, licencia y conjunto
+  // de datos— y que se diga qué se modificó. Son las cuatro partes del renglón.
+  ideuy:    'Modelo Digital de Terreno, cobertura nacional 2,5 m · AGESIC / IDE Uruguay · Licencia de Datos Abiertos – Uruguay · remuestreado',
 };
 
 /** Etiqueta corta para la esquina del mapa. */
@@ -26,6 +29,7 @@ export const ATRIBUCION_CORTA: Record<FuenteDEM, string> = {
   hrdemca:  'HRDEM Canadá',
   ahnnl:    'AHN Países Bajos',
   swisstopo:'swissALTI3D',
+  ideuy:    'IDE Uruguay MDT',
 };
 
 export function atribucionDe(f: FuenteDEM): string { return ATRIBUCION[f]; }

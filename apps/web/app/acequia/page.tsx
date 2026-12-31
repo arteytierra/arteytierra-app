@@ -193,7 +193,7 @@ const FUENTES: Array<{
   evidencia: keyof typeof EVIDENCIA;
 }> = [
   { dato: 'Relieve', proveedor: 'Copernicus GLO-30 · ESA', resolucion: '30 m', periodo: 'Global', evidencia: 'observado' },
-  { dato: 'Relieve de detalle', proveedor: 'USGS 3DEP · IGN Francia · MDT España · HRDEM Canadá', resolucion: 'Según país', periodo: 'Donde existe', evidencia: 'observado' },
+  { dato: 'Relieve de detalle', proveedor: 'IDE Uruguay · USGS 3DEP · HRDEM Canadá · MDT España · IGN Francia · swissALTI3D · AHN Países Bajos', resolucion: 'Según país', periodo: 'Donde existe', evidencia: 'observado' },
   { dato: 'Suelo', proveedor: 'SoilGrids · ISRIC', resolucion: '250 m', periodo: 'Global', evidencia: 'modelado' },
   { dato: 'Clima e históricos', proveedor: 'Open-Meteo · reanálisis ERA5', resolucion: '~10 km', periodo: '1940 – hoy', evidencia: 'modelado' },
   { dato: 'Cobertura del suelo', proveedor: 'ESA WorldCover', resolucion: '10 m', periodo: '2021', evidencia: 'observado' },
@@ -227,7 +227,7 @@ const PERFILES = [
 const FAQS = [
   { q: '¿Qué necesito para usar acequia?', a: 'Sólo un navegador. Funciona online, sin instalar nada ni comprar instrumentos. Entrás, marcás tu terreno y empezás.' },
   { q: '¿Funciona en el celular?', a: 'Sí, podés medir y dibujar desde el celular. Para el trabajo de diseño y los informes largos se disfruta más en una pantalla grande.' },
-  { q: '¿Sirve fuera de Argentina?', a: 'Sí. Las fuentes de relieve, clima, suelo y biodiversidad tienen cobertura global, así que podés analizar un predio en cualquier parte del mundo. Lo que cambia es el detalle: en Estados Unidos, Francia, España o Canadá acequia usa los modelos de elevación nacionales, que son bastante más finos que el global. Cuando una fuente no alcanza para una zona, la plataforma lo avisa.' },
+  { q: '¿Sirve fuera de Argentina?', a: 'Sí. Las fuentes de relieve, clima, suelo y biodiversidad tienen cobertura global, así que podés analizar un predio en cualquier parte del mundo. Lo que cambia es el detalle: en Uruguay, Estados Unidos, Canadá, España, Francia, Suiza y Países Bajos acequia usa los modelos de elevación nacionales, que son bastante más finos que el global. Cuando una fuente no alcanza para una zona, la plataforma lo avisa.' },
   { q: '¿Qué pasa con mis datos y mis proyectos?', a: 'Son tuyos y privados. Se guardan en tu cuenta y sólo vos los ves, salvo que decidas compartir el informe por link.' },
   { q: '¿Puedo cancelar cuando quiera?', a: 'Sí, sin permanencia. Si dejás de pagar, tu cuenta vuelve al plan Semilla y conservás tu proyecto.' },
   // Este renglón decía tres cosas falsas a la vez: que Profesional no tiene

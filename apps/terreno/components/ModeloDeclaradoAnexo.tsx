@@ -149,11 +149,12 @@ export function ModeloDeclaradoAnexo({ mojones, topo, numero = 'B' }: Props) {
               ? <span className="text-clay-800">{traducirAviso(t, inc.motivo)}</span>
               : t('Exactitud vertical publicada: {absoluta} m absoluta y {relativa} m punto a punto, las dos al 90 % ({base}). Convertidas a incertidumbre típica: {uAbsoluta} m y {uRelativa} m.', {
                   absoluta:   inc.exactitud!.le90_abs_m,
-                  relativa:   inc.exactitud!.le90_rel_m,
+                  relativa:   inc.exactitud!.le90_rel_m!,
                   base:       t(inc.exactitud!.base_declarada!),
                   uAbsoluta:  formatearDecimales(inc.u_absoluta!, 2),
                   uRelativa:  formatearDecimales(inc.u_relativa!, 2),
                 })}
+            {inc.exactitud?.salvedad && <> {t(inc.exactitud.salvedad)}</>}
           </li>
           <li>
             <span className="font-medium text-ink-800">{t('Corrimiento de cada mojón:')}</span>{' '}

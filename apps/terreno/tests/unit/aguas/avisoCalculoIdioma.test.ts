@@ -31,7 +31,7 @@ import type { FlujoLaminar } from '@/lib/biomaTipos';
  * El test de idioma del contrato `AvisoCalculo` (2d-22).
  *
  * Los cinco motores juntos y no uno por archivo, porque lo que se prueba es el
- * contrato y no cada motor: que las ciento setenta y una oraciones salgan de
+ * contrato y no cada motor: que las ciento setenta y cinco oraciones salgan de
  * una tabla declarada, que cada marca `{asi}`
  * tenga quién la llene, y que la prosa que estos motores **no** escriben
  * —la cautela del suelo expansivo, el mecanismo de una ficha, la nota de la
@@ -216,6 +216,7 @@ function todas(): { avisos: Aviso[]; rotulos: string[] } {
   cuenca({ grupoDeSuelo: false });
   cuenca({ precipDeClima: false });
   cuenca({ cn: 30, precip_mm: 8, escurrimiento_mm: 0 });
+  cuenca({ cn: 60, precip_mm: 60, escurrimiento_mm: 3.5 });   // poca agua
   cuenca({ area_ha: 120 });                       // fuera de Kirpich
   cuenca({ area_ha: 300 });                       // y del racional
   cuenca({ pendiente_m_m: 0.01 });                // llano
@@ -393,16 +394,16 @@ describe('el contrato AvisoCalculo habla por plantillas', () => {
     expect(ajenas.sort()).toEqual(Object.values(PRESTADA).sort());
   });
 
-  it('LAS CIENTO SETENTA Y UNA ORACIONES SON LAS QUE DICEN SER', () => {
+  it('LAS CIENTO SETENTA Y CINCO ORACIONES SON LAS QUE DICEN SER', () => {
     // El recuento no es decoración: es el que dice cuántas oraciones hay que
     // escribir en portugués, y el que avisa que una plantilla nueva entró sin
     // que nadie la cuente.
-    expect(AVISOS_HIDRO).toHaveLength(33);
+    expect(AVISOS_HIDRO).toHaveLength(37);
     expect(AVISOS_SALUD).toHaveLength(83);
     expect(AVISOS_CAUCE).toHaveLength(16);
     expect(AVISOS_PAPEL).toHaveLength(12);
     expect(AVISOS_CAMELLON).toHaveLength(27);
-    expect(DECLARADAS.size).toBe(171);
+    expect(DECLARADAS.size).toBe(175);
   });
 });
 

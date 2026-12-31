@@ -57,7 +57,7 @@ semiárido o más seco.
 |---|---|
 | Naciones Unidas, metadatos del ODS 15.3.1 | Entero |
 | TR-55, 2.ª ed. (1986), tablas 2-1, 2-2c y 2-2d | El texto escaneado del ejemplar de govinfo.gov. El test las transcribe aparte y las compara celda por celda con las del motor |
-| TR-55, límites del método (p. 2-11): menos exacto con menos de media pulgada de escurrimiento o con un número de curva menor que 40 | **Sólo por un resumen.** Falta leer la página |
+| TR-55, límites del método (p. 2-11): menos exacto con menos de media pulgada de escurrimiento o con un número de curva menor que 40 | La página, en el texto del mismo ejemplar de govinfo.gov (31/12/2026). Desde ese día los dos límites se avisan también en Cuenca y en Swales |
 | Evans y Love (1957), el punto al paso | **Sólo el resumen del artículo** |
 
 ## Qué es criterio propio

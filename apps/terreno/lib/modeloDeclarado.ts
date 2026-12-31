@@ -107,6 +107,8 @@ export const PLANTILLAS_MODELO = {
     'No se leyó la exactitud vertical publicada de {modelo}. acequia tiene su propio criterio de intervalo de curva confiable ({intervalo} m para este modelo), pero eso dice cada cuánto tiene sentido dibujar una curva, no cuánto puede estar errada una cota: usarlo acá sería inventar una exactitud.',
   sin_base_declarada:
     '{modelo} publica una exactitud vertical relativa de {relativa} m al 90 %, pero sin decir sobre qué distancia vale. El error entre dos celdas vecinas no es el mismo que entre dos celdas a 100 km, así que ese número no se puede propagar a un desnivel ni a un volumen.',
+  sin_relativa_publicada:
+    '{modelo} publica su exactitud vertical absoluta, {absoluta} m al {confianza} %, pero no la relativa, que es la que vale entre dos puntos del mismo modelo. Sin ella no se sabe qué parte del error se cancela al restar dos cotas, así que ese número no se puede propagar a un desnivel ni a un volumen.',
   declaracion:
     '{magnitud}: {valor} ± {u} {unidad} (k = {k}, ≈{confianza} % de confianza).',
   declaracion_con_relativa:
@@ -203,6 +205,9 @@ export const FUENTE_COPERNICUS_DEM =
 
 export const FUENTE_SRTM =
   'Farr, T. G. et al. (2007), «The Shuttle Radar Topography Mission», Reviews of Geophysics 45, RG2004, §1.2 y tabla 1.';
+
+export const FUENTE_IDEUY =
+  'IDE Uruguay / Dirección de Cartografía, metadatos de las hojas del «Modelo Digital de Terreno Hidrológicamente Consistente» (17/06/2019), visualizador.ide.uy/geonetwork.';
 
 // ─── De una cota publicada a una incertidumbre típica ─────────────────────────
 
@@ -740,8 +745,13 @@ export function leerDeclaracion(d: ModeloDeclarado): Aviso {
 export interface ExactitudDem {
   /** error lineal al 90 % de la cota contra el datum vertical, en m */
   le90_abs_m: number;
-  /** error lineal al 90 % punto a punto, en m — pendientes suaves */
-  le90_rel_m: number;
+  /** El número tal como está publicado, si no es al 90 %. Es el que se imprime. */
+  abs_publicada?: { m: number; confianza_pct: NivelPublicado };
+  /**
+   * error lineal al 90 % punto a punto, en m — pendientes suaves. `null` si el
+   * proveedor publica sólo la absoluta: no es lo mismo que no haberla leído.
+   */
+  le90_rel_m: number | null;
   /** ídem, en pendiente fuerte, si el proveedor lo separa */
   le90_rel_fuerte_m?: number;
   /** umbral de pendiente (%) que separa los dos valores anteriores */
@@ -750,11 +760,18 @@ export interface ExactitudDem {
   base_declarada: string | null;
   fuente: string;
   nota?:  string;
+  /**
+   * Dónde la cota no es la del suelo aunque el modelo esté bien. Sale impresa en
+   * el anexo: un número de exactitud solo da a entender que vale en todas partes.
+   */
+  salvedad?: string;
 }
 
 export const EXACTITUD_DEM: Partial<Record<FuenteRelieve, ExactitudDem>> = {
   // Verificado en el manual del producto, §2.1 y §2.2. Es la fuente global por
   // defecto de acequia, así que es la que vale para la mayoría de los predios.
+  // Que es un modelo de superficie, con edificios y vegetación incluidos, lo dice
+  // la página de la colección en el Copernicus Data Space Ecosystem (COP-DEM).
   glo30: {
     le90_abs_m: 4,
     le90_rel_m: 2,
@@ -763,6 +780,7 @@ export const EXACTITUD_DEM: Partial<Record<FuenteRelieve, ExactitudDem>> = {
     base_declarada: 'punto a punto dentro de un área de 1° × 1°',
     fuente: FUENTE_COPERNICUS_DEM,
     nota: 'La exactitud absoluta MEDIDA es mejor que la especificada: el manual informa una media global de 2,57 m y de 1,92 m excluyendo Groenlandia y la Antártida. Acá se usa la especificación —4 m— porque es la que el proveedor garantiza en cualquier punto, y porque mezclar una media medida con un techo especificado daría una relativa peor que la absoluta.',
+    salvedad: 'Es un modelo de superficie y no de terreno: incluye la vegetación y los edificios, así que abajo de un monte la cota queda por encima del suelo.',
   },
 
   // SRTM publica los dos números, pero no dice sobre qué distancia vale el
@@ -783,6 +801,19 @@ export const EXACTITUD_DEM: Partial<Record<FuenteRelieve, ExactitudDem>> = {
     base_declarada: null,
     fuente: FUENTE_SRTM,
     nota: 'Terrarium es un mosaico: SRTM donde hay, GMTED y otras fuentes donde no. Los números son los de SRTM y valen sólo para la parte SRTM; el mosaico no publica una exactitud propia.',
+  },
+
+  // Uruguay publica la absoluta y no la relativa, así que un desnivel sigue sin
+  // poder declararse. Pero la entrada tiene que estar: sin ella el anexo dice
+  // «no se leyó la exactitud publicada», y se leyó.
+  ideuy: {
+    le90_abs_m: 1.5 * DIVISOR_POR_CONFIANZA[90] / DIVISOR_POR_CONFIANZA[95],
+    abs_publicada: { m: 1.5, confianza_pct: 95 },
+    le90_rel_m: null,
+    base_declarada: null,
+    fuente: FUENTE_IDEUY,
+    nota: 'El metadato de cada hoja declara 1,5 m de exactitud absoluta vertical y 1,0 m horizontal, las dos al 95 % de confianza. Se pasa a LE90 con los divisores de GUM 4.3.4. No publica una exactitud relativa.',
+    salvedad: 'Se hizo con fotos aéreas: abajo de los montes de más de 10 ha la cota está estimada y no medida, porque ahí el suelo no se ve.',
   },
 };
 
@@ -809,9 +840,9 @@ export interface IncertidumbreCota {
  * cualquier magnitud que dependa del relieve queda sin declarar. Es a propósito:
  * el criterio de curvas de nivel de la app existe y está a mano, pero es un
  * criterio de dibujo y usarlo acá sería fabricar una exactitud. Lo que falta
- * para cerrarlo es leer la especificación publicada de los siete modelos
- * nacionales —3DEP, IGN Francia, IGN España, HRDEM, AHN, swissALTI3D— y la del
- * relevamiento propio que trae el usuario.
+ * para cerrarlo es leer la especificación publicada de seis modelos nacionales
+ * —3DEP, IGN Francia, IGN España, HRDEM, AHN, swissALTI3D— y la del relevamiento
+ * propio que trae el usuario.
  */
 export function incertidumbreDeCota(
   fuente: FuenteRelieve | null | undefined,
@@ -838,6 +869,18 @@ export function incertidumbreDeCota(
       motivo: {
         clave: PLANTILLAS_MODELO.sin_exactitud_publicada,
         datos: { intervalo: intervaloConfiableRemoto(paso_m) },
+        rotulos: { modelo: etiqueta },
+      },
+    };
+  }
+  if (exactitud.le90_rel_m == null) {
+    const { m, confianza_pct } = exactitud.abs_publicada ?? { m: exactitud.le90_abs_m, confianza_pct: 90 };
+    return {
+      u_absoluta: uDeIntervalo(exactitud.le90_abs_m, 90),
+      u_relativa: null, u_sesgo: null, etiqueta, paso_m, exactitud,
+      motivo: {
+        clave: PLANTILLAS_MODELO.sin_relativa_publicada,
+        datos: { absoluta: m, confianza: confianza_pct },
         rotulos: { modelo: etiqueta },
       },
     };

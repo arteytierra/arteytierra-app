@@ -1171,8 +1171,10 @@ const IGUALES_A_PROPOSITO = new Set([
   // España MDT» a «IGN Espanha MDT» nombraría algo que no existe. Las otras
   // siete entradas de la tabla no están acá porque no llegan a tres palabras
   // y el test ni las mira; la única que es prosa, «DEM propio», se traduce.
+  // Y desde el 31/12/2026, el de Uruguay.
   'IGN RGE ALTI',
   'IGN España MDT',
+  'IDE Uruguay MDT',
   'AHN Países Bajos',
   // 2d-35 · seis del manual de uso. Las cuatro primeras son listas de lo que
   // una herramienta produce o de lo que un plan incluye, y están hechas de

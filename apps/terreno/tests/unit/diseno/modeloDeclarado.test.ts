@@ -263,6 +263,27 @@ describe('la exactitud publicada del relieve', () => {
     })).toBeNull();
   });
 
+  it('URUGUAY PUBLICA LA ABSOLUTA AL 95 % Y NO LA RELATIVA: SE DICE ESO Y NO QUE «NO SE LEYÓ»', () => {
+    // Metadato de cada hoja del MDTHC: 1,5 m vertical al 95 %.
+    const inc = incertidumbreDeCota('ideuy', 5, 2.5);
+    expect(inc.u_absoluta).toBeCloseTo(1.5 / 1.96, 4);    // 0,77 m
+    expect(inc.u_relativa).toBeNull();
+    const dicho = textoDeAviso(inc.motivo!);
+    expect(dicho).toContain('1,5 m al 95 %');
+    expect(dicho).toContain('no la relativa');
+    expect(dicho).not.toContain('No se leyó');
+    expect(EXACTITUD_DEM.ideuy!.salvedad).toContain('montes de más de 10 ha');
+    // Sin la relativa, un desnivel sigue sin poder declararse.
+    expect(declararDesnivel({
+      cota_alta_m: 120, cota_baja_m: 100, distancia_m: 200, fuente: 'ideuy',
+    })).toBeNull();
+  });
+
+  it('EL RELIEVE GLOBAL ES DE SUPERFICIE, Y EL ANEXO LO DICE AL LADO DE SU EXACTITUD', () => {
+    // Los 4 m publicados son contra la superficie medida, no contra el suelo.
+    expect(EXACTITUD_DEM.glo30!.salvedad).toContain('incluye la vegetación y los edificios');
+  });
+
   it('Y DONDE NO SE LEYÓ NINGUNA ESPECIFICACIÓN, ACEQUIA DICE QUE NO PUEDE EN VEZ DE USAR SU CRITERIO DE DIBUJO', () => {
     const inc = incertidumbreDeCota('usgs3dep');
     expect(inc.u_absoluta).toBeNull();

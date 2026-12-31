@@ -23,7 +23,10 @@
  * número. Todo orientativo: diseño preliminar, no proyecto ejecutivo.
  */
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
-import { COBERTURAS, coefEscorrentiaAnual, escurrimientoSCS, type GrupoHidro } from './cuenca';
+import {
+  CN_FLOJO, COBERTURAS, coefEscorrentiaAnual, ESCURRIMIENTO_FLOJO_MM,
+  escurrimientoSCS, type GrupoHidro,
+} from './cuenca';
 import type { FuenteRelieve } from './grillaElevacion';
 import { UMBRAL_MESETAS, type MuestreoDEM } from './elevacion/muestreo';
 import type { Aviso } from './aviso';
@@ -89,6 +92,7 @@ export const USLE_C_REF = 0.04;
 const RESOLUCION_DEM: Record<FuenteRelieve, number | null> = {
   glo30: 30, srtm30: 30, terrarium: 30, usuario: null,
   usgs3dep: 10, ignfr: 5, ignes: 5, hrdemca: 2, ahnnl: 0.5, swisstopo: 2,
+  ideuy: 2.5,
 };
 
 /**
@@ -325,6 +329,12 @@ const AVISOS = {
   sinEscurrimiento: 'Con este CN y esta lluvia, el SCS da escurrimiento cero',
   sinEscurrimientoDetalle: 'CN {cn} sobre {mm} mm: toda la lluvia se va en abstracción inicial e infiltración. Es un resultado válido (suelo permeable y bien cubierto) pero no sirve para dimensionar: subí el período de retorno.',
 
+  cnBajo: 'CN {cn}: debajo de {min} el método no corresponde',
+  cnBajoDetalle: 'Lo dice su propio manual (USDA, TR-55, 1986): con un número de curva menor que {min}, el escurrimiento se calcula de otra manera. Es un suelo que traga casi toda la lluvia. Tomá el resultado como orden de magnitud y no dimensiones una obra sólo con él.',
+
+  escurrePoco: 'Escurren {mm} mm: con tan poca agua el método es menos exacto',
+  escurrePocoDetalle: 'Su propio manual (USDA, TR-55, 1986) avisa que pierde exactitud con menos de media pulgada de escurrimiento, {min} mm, y pide contrastarlo con otro cálculo. Tomá el resultado como orden de magnitud.',
+
   completo: 'Suelo, cobertura y clima cargados',
   completoDetalle: 'El CN, la tormenta y el coeficiente salen de datos del predio, no de supuestos.',
 
@@ -494,6 +504,8 @@ export function hidrologiaPredio(entrada: EntradaHidro): HidrologiaPredio {
     });
   }
 
+  avisoMetodoSCS(cn, Q, avisos);
+
   // ── Avisos de contexto (DEM, pendiente, extensión) ──
   avisosDeContexto(entrada.contexto, avisos);
 
@@ -519,6 +531,30 @@ export function hidrologiaPredio(entrada: EntradaHidro): HidrologiaPredio {
     composicion: composicion.sort((a, b) => b.pct - a.pct),
     confianza,
   };
+}
+
+/**
+ * El número de curva usado donde su propio manual dice que no alcanza. Lo
+ * comparten el predio (swales) y la cuenca de aporte (`saludCalculo.ts`).
+ *
+ * Con un CN menor que 40 sale aunque el escurrimiento dé cero, porque ese cero
+ * es justamente lo que el manual pide calcular de otra manera. Con un CN mayor,
+ * el cero ya tiene su propio aviso, que es más fuerte.
+ */
+export function avisoMetodoSCS(cn: number, escurrimiento_mm: number, avisos: AvisoCalculo[]): void {
+  if (cn < CN_FLOJO) {
+    avisos.push({
+      id: 'scs_fuera_de_rango', nivel: 'aviso',
+      titulo:  { clave: AVISOS.cnBajo, datos: { cn, min: CN_FLOJO } },
+      detalle: [{ clave: AVISOS.cnBajoDetalle, datos: { min: CN_FLOJO } }],
+    });
+  } else if (escurrimiento_mm > 0.05 && escurrimiento_mm < ESCURRIMIENTO_FLOJO_MM) {
+    avisos.push({
+      id: 'scs_fuera_de_rango', nivel: 'aviso',
+      titulo:  { clave: AVISOS.escurrePoco, datos: { mm: Math.round(escurrimiento_mm * 10) / 10 } },
+      detalle: [{ clave: AVISOS.escurrePocoDetalle, datos: { min: ESCURRIMIENTO_FLOJO_MM } }],
+    });
+  }
 }
 
 /**

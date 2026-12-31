@@ -301,6 +301,18 @@ export interface ResultadoCuenca {
   head_vertedero_m: number;
 }
 
+/**
+ * Los dos límites que el método se pone a sí mismo (USDA, TR-55, 2.ª ed., 1986,
+ * p. 2-11, «Limitations»): pierde exactitud con menos de media pulgada de
+ * escurrimiento, y con un número de curva menor que 40 hay que usar otro
+ * procedimiento.
+ *
+ * No cambian ningún resultado. Los leen `avisoMetodoSCS` (`hidrologiaPredio.ts`)
+ * y `regeneracion.ts` para decirlo al lado del número.
+ */
+export const ESCURRIMIENTO_FLOJO_MM = 12.7;
+export const CN_FLOJO = 40;
+
 /** Escurrimiento directo por el método SCS-CN (mm). */
 export function escurrimientoSCS(precip_mm: number, cn: number): number {
   if (cn <= 0 || cn >= 100) return precip_mm;

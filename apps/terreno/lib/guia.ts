@@ -716,13 +716,14 @@ export const ROTULO_FEATURE: Record<AcequiaFeature, string> = {
  * dónde se usa.
  */
 export const TERRITORIO_DEM: Record<FuenteRelieve, string | null> = {
-  glo30:     'Todo el planeta, por defecto',
+  glo30:     'Todo el planeta, por defecto. Mide la superficie y no el suelo: abajo de un monte o de un techo, la cota queda más alta que el terreno',
   usgs3dep:  'Estados Unidos, incluidos Alaska y Hawái',
   ignfr:     'Francia metropolitana',
   ignes:     'España peninsular y Baleares',
   hrdemca:   'Canadá, donde hubo vuelo LiDAR',
   ahnnl:     'Todo el territorio de Países Bajos',
   swisstopo: 'Todo el territorio de Suiza',
+  ideuy:     'Todo el territorio de Uruguay. Abajo de los montes de más de 10 hectáreas el terreno está estimado y no medido: sale de fotos aéreas, y ahí el suelo no se ve',
   usuario:   'Donde vos lo importes — tiene prioridad sobre todos los demás',
   srtm30:    null,   // heredado; ya no se elige
   terrarium: null,   // respaldo interno

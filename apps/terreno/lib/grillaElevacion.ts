@@ -8,7 +8,7 @@ import * as turf from '@turf/turf';
 import { proporcionDeMesetas, type MuestreoDEM } from './elevacion/muestreo';
 export type { MuestreoDEM };
 
-export type FuenteRelieve = 'glo30' | 'srtm30' | 'terrarium' | 'usuario' | 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo';
+export type FuenteRelieve = 'glo30' | 'srtm30' | 'terrarium' | 'usuario' | 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo' | 'ideuy';
 
 /** Etiqueta corta de la fuente de relieve (chip del mapa). */
 export const ETIQUETA_RELIEVE: Record<FuenteRelieve, string> = {
@@ -22,6 +22,7 @@ export const ETIQUETA_RELIEVE: Record<FuenteRelieve, string> = {
   hrdemca:   'HRDEM Canadá',
   ahnnl:     'AHN Países Bajos',
   swisstopo: 'swissALTI3D',
+  ideuy:     'IDE Uruguay MDT',
 };
 
 /** Línea de crédito completa (atribución exigida por Copernicus). */
@@ -36,6 +37,9 @@ export const CREDITO_RELIEVE: Record<FuenteRelieve, string> = {
   hrdemca:   'Relieve: HRDEM · CanElevation / RNCan (Open Government Licence – Canada)',
   ahnnl:     'Relieve: AHN · PDOK / Rijkswaterstaat (Países Bajos, dominio público)',
   swisstopo: 'Relieve: swissALTI3D · © swisstopo (Suiza, datos abiertos)',
+  // No se acorta: la licencia pide proveedor, licencia, conjunto de datos y qué
+  // se modificó. Ver `lib/elevacion/proveedores/ideuy.ts`.
+  ideuy:     'Relieve: Modelo Digital de Terreno, cobertura nacional 2,5 m · AGESIC / IDE Uruguay (Licencia de Datos Abiertos – Uruguay) · remuestreado',
 };
 
 /**
@@ -61,6 +65,7 @@ export const PASO_RELIEVE: Record<FuenteRelieve, number> = {
   hrdemca:    2,
   ahnnl:      0.5,
   swisstopo:  2,
+  ideuy:      2.5,
 };
 
 /**

@@ -18,6 +18,7 @@ import { grillaIgnEs } from './proveedores/ignes';
 import { grillaHrdemCa } from './proveedores/hrdemca';
 import { grillaAhnNl } from './proveedores/ahnnl';
 import { grillaSwisstopo } from './proveedores/swisstopo';
+import { grillaIdeUy } from './proveedores/ideuy';
 
 const MAX_LADO = 2000;   // lado máx. de la ventana nativa por tile; si excede → muestreo por nodo
 
@@ -38,6 +39,12 @@ export interface GrillaDEM {
    * swisstopo, que publica 0,5 m y 2 m del mismo km². Ver `tipos.ts`.
    */
   pasoFuenteM?: number;
+  /**
+   * Hay un servicio nacional para este lugar y no contestó, así que esto es
+   * GLO-30 de respaldo y no la fuente que corresponde. No cambia ningún número;
+   * cambia cuánto tiempo vale la pena guardarlo. Ver `/api/dem`.
+   */
+  deRespaldo?: boolean;
 }
 
 interface Ventana {
@@ -179,23 +186,31 @@ export async function obtenerGrillaDEM(bbox: BBox, cols: number, rows: number): 
     hrdemca:   grillaHrdemCa,
     ahnnl:     grillaAhnNl,
     swisstopo: grillaSwisstopo,
+    ideuy:     grillaIdeUy,
   };
   // Prueba cada fuente nacional que cubre el predio (maneja solapes de frontera);
   // la primera con dato gana. Si ninguna responde, GLO-30 global.
+  let sinRespuesta = false;
   for (const fuente of fuentesNacionalesGrilla(bbox)) {
-    const r = await ADAPTER[fuente](bbox, cols, rows);
+    // `null` es «acá no corresponde» y una excepción es «no contestó». Hoy sólo
+    // `ideuy` distingue los dos casos; el resto se traga la falla y da `null`.
+    let r: Float32Array | GrillaProveedor | null;
+    try { r = await ADAPTER[fuente](bbox, cols, rows); }
+    catch { sinRespuesta = true; continue; }
     // Un proveedor con paso fijo devuelve la grilla pelada; swisstopo devuelve
     // también con qué paso la leyó, porque lo elige según el predio.
     const elev = r instanceof Float32Array ? r : r?.elev ?? null;
     const pasoFuenteM = r instanceof Float32Array ? undefined : r?.pasoFuenteM;
-    // `'servicio'` y no `'bilineal'`: el remuestreo lo hace el proveedor y el
-    // método no siempre se declara. 3DEP lo pide explícito
-    // (`RSP_BilinearInterpolation`), los WCS de España, Canadá y Países Bajos
-    // usan el de su servidor, y el IGN francés devuelve una cota por punto
-    // igual que el respaldo de GLO-30. Ponerles a todos la etiqueta buena
-    // sería afirmar algo que este repo no verificó; la medición de
+    const muestreo = r instanceof Float32Array ? undefined : r?.muestreo;
+    // `'servicio'` y no `'bilineal'`, salvo que el proveedor diga otra cosa: el
+    // remuestreo lo hace el de enfrente y el método no siempre se declara. 3DEP
+    // lo pide explícito (`RSP_BilinearInterpolation`), los WCS de España, Canadá
+    // y Países Bajos usan el de su servidor, y el IGN francés devuelve una cota
+    // por punto igual que el respaldo de GLO-30. Ponerles a todos la etiqueta
+    // buena sería afirmar algo que este repo no verificó; la medición de
     // `diagnosticarMuestreo` sí los cubre, porque mira el dato.
-    if (elev) return { rows, cols, bbox, elev, fuente, muestreo: 'servicio', pasoFuenteM };
+    if (elev) return { rows, cols, bbox, elev, fuente, muestreo: muestreo ?? 'servicio', pasoFuenteM };
   }
-  return grillaGlo30(bbox, cols, rows);
+  const global = await grillaGlo30(bbox, cols, rows);
+  return global && sinRespuesta ? { ...global, deRespaldo: true } : global;
 }

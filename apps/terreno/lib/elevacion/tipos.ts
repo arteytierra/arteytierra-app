@@ -5,12 +5,13 @@
  * En esta tanda solo hay GLO-30 (Copernicus, AWS COGs) con SRTM de respaldo;
  * los proveedores nacionales entran en la Tanda 2 reusando el mismo lector raster.
  */
+import type { MuestreoDEM } from './muestreo';
 
 export type BBox = [number, number, number, number]; // [oeste, sur, este, norte]
 
 export interface LatLng { lat: number; lng: number }
 
-export type FuenteDEM = 'usuario' | 'glo30' | 'openmeteo' | 'srtm30' | 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo';
+export type FuenteDEM = 'usuario' | 'glo30' | 'openmeteo' | 'srtm30' | 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo' | 'ideuy';
 
 /**
  * Lo que devuelve un proveedor nacional cuando el paso de la fuente NO es una
@@ -27,6 +28,11 @@ export interface GrillaProveedor {
   elev: Float32Array;
   /** Paso horizontal del ráster efectivamente leído, en metros. */
   pasoFuenteM: number;
+  /**
+   * Quién interpoló, si el proveedor lo sabe. Ausente = `'servicio'`: lo hizo el
+   * del otro lado y no siempre declara cómo.
+   */
+  muestreo?: MuestreoDEM;
 }
 
 export interface ResultadoPuntos {

@@ -2,7 +2,18 @@
 
 Reemplaza como lista a `PENDIENTES_ACEQUIA.md` (08/09) y a
 `PENDIENTES_AL_02_11_2026.md`, que quedan como detalle de lo que ya se hizo.
-Cada punto se comprobó hoy contra el código. Lo que no se comprobó, lo dice.
+Cada punto se comprobó hoy contra el código.
+
+Cuatro que esas listas daban por abiertos ya estaban resueltos:
+
+- **Swales adentro de un polígono**: el panel traza varias áreas a la vez, cada una
+  con la separación que pide su pendiente, desde agosto.
+- **Swales y keyline con la ficha de la ecorregión**: desde noviembre los dos
+  reciben de la ficha el aviso de flujo laminar, y del suelo el de arcilla expansiva.
+- **El candado de plan en `/api/terrarium`**: el 01/10 se decidió que no corresponde.
+  El motivo está escrito en la ruta.
+- **El cierre automático del trazo**: no pierde el sello del espejo ni el del
+  elemento, porque cambiar de herramienta ya los había borrado.
 
 ## Los números
 
@@ -34,6 +45,27 @@ templado y 13 mediterráneas.
 | «El goteo puede ahorrar 30–40 %» en `lib/riego.ts` | sin fuente | lo que da la tabla de eficiencias de la propia app: 17 % contra aspersión, 28 % contra cañón, 39 % contra surco |
 | Día pico del riego en `lib/balanceAgua.ts` | sale de la lámina neta, y el total del año de la bruta | la bruta en los dos: en surco, hoy el pico sale casi a la mitad |
 | Red de agua | se dimensiona con el caudal repartido en 24 horas, y la casilla de las horas de riego arranca apagada | prenderla por defecto |
+| Redondeo de las alturas en `/api/dem` | a 10 cm en todas las fuentes menos Uruguay | al milímetro en todas |
+
+Lo del redondeo se midió el 31/12/2026 con GLO-30 en tres lugares (Traslasierra,
+Pergamino y Junín) y la grilla que la app usa por defecto, de 100 nodos por lado. En
+un predio chico los nodos quedan tan juntos que varios vecinos comparten la misma
+altura redondeada, y ahí el agua se para:
+
+| Predio | Celdas sin salida de agua, hoy | Con las alturas al milímetro |
+|---|---|---|
+| 0,5 ha | 50 a 72 % | casi ninguna |
+| 2 ha | 20 a 39 % | casi ninguna |
+| 10 ha | 5 a 14 % | casi ninguna |
+| 20 ha | 3 a 9 % | casi ninguna |
+| 100 ha | 2 a 5 % | casi ninguna |
+
+La línea principal de escurrimiento sale cortada: en 2 ha de pampa ondulada junta 149
+celdas en vez de 3.305. La pendiente media casi no cambia, y la máxima se exagera (en
+media hectárea, 24,9 % en vez de 14,1 %). Mueve swales, keyline, sitios de represa y
+la pendiente máxima de los predios de menos de unas 20 ha, incluidos informes ya
+hechos. Es una línea en `app/api/dem/route.ts`; las grillas guardadas se renuevan
+solas a los treinta días.
 
 ## 2. Sólo los puede hacer Jonatan
 
@@ -57,38 +89,42 @@ templado y 13 mediterráneas.
 - **Carbono**: el método del IPCC multiplica factores (`FLU × FMG × FI`) sobre una
   existencia de referencia, y la app suma tasas. Está explicado en la cabecera de
   `lib/carbono.ts`. Cambia el número que sale.
-- **Swales adentro de un polígono**: hoy sólo se recortan al predio.
-- **Swales y keyline no miran la ficha** de la ecorregión. Sí avisan por suelo
-  expansivo.
-- **El comparador de represas arranca sin precio** aunque el presupuesto ya tenga
-  uno por metro cúbico, y la lista de materiales supone un alambrado distinto del
-  que tiene precio de INTA.
+- **El comparador de represas pide el precio del metro cúbico de tierra** aunque la
+  persona ya lo haya cargado en el presupuesto, y no lo guarda.
+- **La lista de materiales supone otro alambrado** (púa, sin varillas) que el del
+  precio de INTA (siete hilos lisos, con varillas).
 - **Captación** redondea mes por mes antes de sumar: 116,8 contra 116,7 m³ al año.
-- **Riesgo sísmico**: no aparece en el informe.
-- **TR-55, p. 2-11**: los límites del método están tomados de un resumen.
+- **Riesgo sísmico**: no aparece en el informe. Bioconstrucción lo nombra como límite
+  y avisa que la app no conoce la amenaza del lugar.
+- **El relieve global mide la superficie y no el suelo**: Copernicus GLO-30 incluye la
+  vegetación y los edificios. Desde hoy lo dicen la guía y el anexo del modelo
+  declarado. Falta un aviso en los análisis que siguen el agua cuando el predio tiene
+  monte: el borde del monte aparece como un escalón y el agua lo rodea. La app ya
+  tiene el porcentaje de árboles (WorldCover); falta un umbral con respaldo.
 
 ### Datos
 
-- **Relieve nacional fino** para Uruguay (IDEuy, 2,5 m), Noruega, Austria y
-  Portugal. Falta mirar licencia y forma de acceso. Hoy están Estados Unidos,
-  Canadá, España, Francia, Suiza y Países Bajos.
+- **Relieve nacional fino** para Noruega, Austria y Portugal. Falta mirar licencia y
+  forma de acceso. Hoy están Estados Unidos, Canadá, España, Francia, Suiza, Países
+  Bajos y, desde el 31/12, Uruguay.
 - **Cultivos que las fichas piden y `lib/especies.ts` no tiene**: mijo dedo,
   porotos urad y mung, *horsegram*, cártamo, tabaco, repollo, poroto arbustivo,
   trigo sarraceno tartárico y goji. Ver `CULTIVOS_SIN_CURAR.md`.
-- **`java_bali_montano` cubre dos ecorregiones**, la 229 y la 288, a mil
-  kilómetros una de la otra.
+- **`java_bali_montano` cubre dos ecorregiones**, la 229 y la 288: el talún de
+  bambú de una punta de Java y el *subak* de Bali salen en la misma ficha.
 - **Fichas flacas**: 232 con cinco especies o menos, 93 de ellas de Indomalaya, y
   45 con menos de 250 caracteres de suelos: 23 de América y 22 de la base global.
 - **Saberes territoriales**: dos con geometría.
 
 ### Código e infraestructura
 
-- **`terreno.limite_proyectos_semilla()` cuenta sin bloquear**: dos altas a la vez
-  pueden pasar el tope. Es una migración; la próxima libre es la 0075.
-- **`/api/terrarium` no mira el plan**: es el camino por el que se esquiva el tope
-  de superficie. Cerrarlo sin romper el mapa base es un trabajo propio.
-- **`MapaTerrenoApp.tsx`** tiene 4.185 líneas de un techo de 4.200. Lo que sigue
-  son los reducers del sombreado y del dibujo libre.
+- **`terreno.limite_proyectos()` cuenta sin bloquear**: dos altas a la vez pueden
+  pasar el tope. En los asientos la 0072 lo arregló bloqueando la suscripción del
+  titular; acá no alcanza, porque una cuenta gratis no tiene esa fila. Es una
+  migración; la próxima libre es la 0075.
+- **`MapaTerrenoApp.tsx`** tiene 4.185 líneas de un techo de 4.200: lo próximo que se
+  le agregue obliga a sacar algo a un hook. El plan está en
+  `apps/terreno/PLAN-fase1-modularizacion.md`.
 - **Dependencias con salto de versión mayor**: zod 4 y maplibre 5.
 - **Pedidos de cambio superados** en GitHub: 11, 12, 13, 22 y 26.
 - **El esquema `respaldo_20260908`** sigue en la base. Borrarlo lo decide Jonatan.
@@ -106,4 +142,8 @@ Para no volver a abrirlo:
 - el balance hídrico en el informe, la pérdida por conducción en el riego y el
   aviso de suelo expansivo;
 - el portugués, completo y apagado; el pronóstico y los avisos por correo;
-- los números con coma, y los campos que no leían lo que se tipeaba.
+- los números con coma, y los campos que no leían lo que se tipeaba;
+- el relieve de Uruguay cada 2,5 m, y el aviso de que una cuenca se corta donde el
+  modelo se termina;
+- los dos límites que se pone el método del número de curva (CN menor que 40, o menos
+  de 12,7 mm de escurrimiento), avisados al lado del resultado.

@@ -188,9 +188,22 @@ describe('hidrologiaPredio · avisos de contexto', () => {
     expect(textoDeParrafo(h.confianza.avisos.find(a => a.id === 'fuera_grilla')!.detalle)).toContain('SUBESTIMADO');
   });
 
+  it('EN UN MONTE SOBRE ARENA AVISA QUE EL MÉTODO NO CORRESPONDE', () => {
+    // Bosque en suelo A: CN 36, y el manual (TR-55, p. 2-11) pide 40.
+    const h = hidrologiaPredio({
+      ...COMPLETO, cobertura: [{ wc: 10, pct: 100 }], suelo: { ...SUELO_C, grupo: 'A' },
+    });
+    expect(h.cn).toBeLessThan(40);
+    const a = h.confianza.avisos.find(x => x.id === 'scs_fuera_de_rango')!;
+    expect(textoDeAviso(a.titulo)).toContain('debajo de 40');
+    // Y con todo cargado y un suelo común, no molesta.
+    expect(hidrologiaPredio(COMPLETO).confianza.avisos.map(x => x.id)).not.toContain('scs_fuera_de_rango');
+  });
+
   it('conoce la resolución de cada fuente de relieve', () => {
     expect(resolucionDem('glo30')).toBe(30);
     expect(resolucionDem('ignfr')).toBe(5);
+    expect(resolucionDem('ideuy')).toBe(2.5);
     expect(resolucionDem('usuario')).toBeNull();   // DEM propio: no se sabe
     expect(resolucionDem(undefined)).toBeNull();
     // El paso realmente leído le gana a la tabla: swissALTI3D tiene el mismo
