@@ -47,13 +47,19 @@ y **cómo se sabe que terminó**. Ejemplo:
 > No toques `pt.ts` ni regeneres `claves.json`. Terminás cuando la compuerta da
 > cero y `'en'` sigue fuera de `LOCALES_CON_INTERFAZ`.
 
-Dos reglas que no se rompen:
+Tres reglas que no se rompen:
 
 - **Un frente, una sesión, un worktree.** Si un pedido no entra en ningún frente
   abierto, se abre un frente nuevo — no se le cuelga al que esté a mano. Así se
   llegó a una sesión de 2,88 GB.
 - **Nunca le pidas a un par algo que a vos te negaron.** Un permiso denegado se
   le devuelve a Jonatan, no se rodea por otra sesión.
+- **Una migración la aplica una sola sesión: la que la escribió.** El 01/01/2027
+  Jonatan nos dio el sí a los dos y la 0077 se aplicó dos veces —no pasó nada
+  porque era idempotente, y el ensayo de la otra sesión corrió con la migración
+  ya puesta, así que no probó lo que creía probar—. Si el orquestador la va a
+  aplicar, avisa antes; si no avisó, la aplica quien la escribió, y el
+  orquestador verifica después que la fila tenga el número y no un timestamp.
 
 Para saber cuándo una sesión terminó, `SendMessage` con `notify_when_idle: true`.
 No preguntes «¿terminaste?» ni consultes `ListAgents` en loop.
