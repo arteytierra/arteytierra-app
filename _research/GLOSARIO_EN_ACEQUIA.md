@@ -9,9 +9,11 @@ final, en «Para el lector del oficio».
 
 ## Las reglas
 
-- **Ortografía británica** (*metres, organise, colour, fibre*) y unidades métricas, como la
-  landing `acequia.app/en`. Donde el nombre cambia en Estados Unidos, va el británico, y
-  el otro entre paréntesis sólo en el rótulo donde se elige: «Lucerne (alfalfa)».
+- **Ortografía estadounidense** (*meters, organize, color, fiber*) y unidades métricas.
+  Lo decidió Jonatan el 01/01/2027; hasta ese día era británica, como la landing
+  `acequia.app/en`, que todavía lo es. **Cambió la grafía y no las palabras**: los
+  términos que en Estados Unidos son otros (*dam, paddock, batter, lucerne*) siguen siendo
+  los de abajo, y están en `TERMINOS_EN_EEUU.md` esperando decisión.
 - **Los términos de la landing mandan**: ya están publicados. Van marcados con (L).
 - Segunda persona, frases cortas, sin tono corporativo. Botones en imperativo.
 - «acequia» en minúscula y sin artículo cuando habla de la app. La acequia de riego es
@@ -63,7 +65,7 @@ kilos de pasto. Escribir «AU» al lado de nuestro número lo haría comparable 
 que hablan de otra cosa, sin que nada avise. La sigla queda **EV**, explicada en la
 primera aparición de cada pantalla e informe:
 
-> EV (cow equivalent, from the Argentine *equivalente vaca*): 18.54 Mcal of metabolisable
+> EV (cow equivalent, from the Argentine *equivalente vaca*): 18.54 Mcal of metabolizable
 > energy per day.
 
 ## El predio y el terreno
@@ -76,7 +78,7 @@ primera aparición de cada pantalla e informe:
 | replanteo | stake-out (L); stake out (el verbo) |
 | progresiva | chainage |
 | estación (de la planilla) | station |
-| mira / lectura de mira | levelling staff / staff reading |
+| mira / lectura de mira | leveling staff / staff reading |
 | nivel óptico / nivel de manguera | optical level / water level |
 | cota de gabinete | desktop elevation |
 | mensura | cadastral survey |
@@ -163,7 +165,7 @@ Las siglas cambian: ETP es *PET* y ETR es *AET*. Van también adentro de los ró
 | manguera exudante | soaker hose |
 | microaspersión / aspersión | micro-sprinkler / sprinkler |
 | nebulización | misting |
-| pivote central / cañón viajero | centre pivot / travelling gun |
+| pivote central / cañón viajero | center pivot / traveling gun |
 | surco / manto | furrow / border strip |
 | emisores | emitters |
 | canal revestido / acequia de tierra | lined channel / earth channel |
@@ -208,7 +210,7 @@ Las siglas cambian: ETP es *PET* y ETR es *AET*. Van también adentro de los ró
 | evaporación del espejo | evaporation from the water surface |
 
 Los textos que citan el AH-590 del USDA dejan sus términos en inglés (*top width*, *pond*,
-*borrow*) **entre comillas**, y no se «corrigen» al británico: son la cita.
+*borrow*) **entre comillas**, y no se «corrigen» con este glosario: son la cita.
 
 ## Otras obras
 
@@ -229,7 +231,7 @@ Los textos que citan el AH-590 del USDA dejan sus términos en inglés (*top wid
 | movimiento de suelo | earthworks (L) |
 | alambrado | fence |
 | varilla de alambrado / esquinero | fence dropper / corner assembly |
-| electrificador | energiser |
+| electrificador | energizer |
 | puesta a tierra / varilla de tierra | earthing / earth rod |
 | alero | eave |
 | tapial / adobe / quincha | rammed earth / adobe / wattle and daub |
@@ -238,7 +240,7 @@ Los textos que citan el AH-590 del USDA dejan sus términos en inglés (*top wid
 | quincho / fogón (la construcción) | barbecue shelter / fire pit |
 | galpón | shed |
 | SUM | community hall |
-| mano de obra / jornada | labour / working day |
+| mano de obra / jornada | labor / working day |
 
 ## Keyline
 
@@ -288,7 +290,7 @@ Son los términos de Yeomans y no se cambian: **Keyline**, **keypoint**, **prima
 | labranza / siembra directa | tillage / no-till |
 | barbecho | fallow |
 | encalado | liming |
-| piso de arado | plough pan |
+| piso de arado | plow pan |
 
 ## Pasto y ganado
 
@@ -319,7 +321,7 @@ Son los términos de Yeomans y no se cambian: **Keyline**, **keypoint**, **prima
 | borrego / capón / carnero | hogget / wether / ram |
 | potrillo | foal |
 | destete | weaning |
-| corral / sala de ordeñe | yard / milking parlour |
+| corral / sala de ordeñe | yard / milking parlor |
 
 *Rotational stocking* es el término que recomienda la terminología de 2011; queda *grazing*
 porque es el que se busca y se entiende, y no cambia ningún cálculo.
@@ -454,7 +456,7 @@ evidentes; en el selector, el de Estados Unidos va entre paréntesis.
 | lámina (exportada) | sheet |
 | grilla / celda / píxel | grid / cell / pixel |
 | entrega (de papel) | works schedule (L) |
-| matrícula | licence number (L) |
+| matrícula | license number (L) |
 | profesional matriculado | licensed professional (L) |
 | pueblos originarios | Indigenous peoples |
 | saberes | local knowledge |

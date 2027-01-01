@@ -6,7 +6,7 @@ const UNO_DE_FEBRERO = new Date(2026, 1, 1, 12);
 
 describe('la fecha que va al plano', () => {
   it('EN INGLÉS LLEVA EL MES EN LETRAS: 1/2 es enero o febrero según quién lo lea', () => {
-    expect(fechaDelRotulo(UNO_DE_FEBRERO, 'en')).toBe('1 Feb 2026');
+    expect(fechaDelRotulo(UNO_DE_FEBRERO, 'en')).toBe('Feb 1, 2026');
   });
 
   it('en castellano queda como estaba', () => {

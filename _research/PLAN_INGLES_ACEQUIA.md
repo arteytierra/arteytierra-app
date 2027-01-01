@@ -161,7 +161,8 @@ son 68 fichas en los dos archivos de esos territorios y unas 15.000 palabras.
    Australia, Nueva Zelanda, Canadá, Sudáfrica y la India. Estados Unidos pide acres,
    pies y pulgadas: es otro trabajo, toca cada pantalla y cada campo, y conviene hacerlo
    sólo si se le va a vender a ese mercado.
-2. **Qué inglés.** Recomendado: ortografía británica, que es la de la landing («metres») y
+2. **Qué inglés.** *Resuelto el 01/01/2027: estadounidense, `en-US`; lo que sigue es lo que se
+   había recomendado.* Recomendado: ortografía británica, que es la de la landing («metres») y
    la de los países que trabajan en métrico, con términos que se entiendan también en
    Estados Unidos. Los números se escriben igual en los dos.
 3. **Quién lo lee.** Hace falta una persona del oficio con inglés nativo, por lo menos para

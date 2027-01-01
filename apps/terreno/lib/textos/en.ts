@@ -12,7 +12,7 @@ import type { Catalogo } from '@arteytierra/i18n/catalogo';
  * orden y con las mismas secciones. Qué palabra se eligió para cada término está en
  * `_research/GLOSARIO_EN_ACEQUIA.md`.
  *
- * Ortografía británica, unidades métricas, segunda persona. El decimal es el
+ * Ortografía estadounidense, unidades métricas, segunda persona. El decimal es el
  * punto: «0,5 %» es «0.5%». No se traducen los nombres de plan, `Ley 24.240`, las
  * citas ni los nombres de las fuentes.
  */
@@ -60,7 +60,7 @@ export const en: Catalogo = {
   'Creá tu cuenta': 'Create your account',
   'Ingresá para continuar con Acequia': 'Sign in to continue with acequia',
   'La prueba comercial ofrece {dias} días de acceso completo al plan Personal con un medio de pago autorizado. Si cancelás antes del primer cobro, continuás en Semilla con acceso limitado. Profesional y Estudio se cobran desde el primer día.':
-    'The trial gives {dias} days of full access to the Personal plan with an authorised payment method. If you cancel before the first charge, you carry on in Semilla with limited access. Profesional and Estudio are charged from day one.',
+    'The trial gives {dias} days of full access to the Personal plan with an authorized payment method. If you cancel before the first charge, you carry on in Semilla with limited access. Profesional and Estudio are charged from day one.',
   'Crear la cuenta es gratis. Empezás en Semilla, con un proyecto y sin ningún cobro asociado; los planes pagos se contratan después, desde tu cuenta.':
     'Creating an account is free. You start in Semilla, with one project and no charge attached; paid plans are taken out later, from your account.',
   'La contraseña necesita al menos 8 caracteres.': 'The password needs at least 8 characters.',
@@ -101,7 +101,7 @@ export const en: Catalogo = {
   // ── Bienvenida ──────────────────────────────────────────────────────────────
   'Ubicá el predio': 'Locate the site',
   'Buscá una localidad, dirección o coordenada y acercate hasta reconocer el lugar.':
-    'Search for a town, address or coordinate and zoom in until you recognise the place.',
+    'Search for a town, address or coordinate and zoom in until you recognize the place.',
   'Marcá sus límites': 'Mark its boundary',
   'Cargá al menos tres mojones. La superficie y el perímetro se actualizan mientras trazás.':
     'Place at least three markers. Area and perimeter update as you draw.',
@@ -117,7 +117,7 @@ export const en: Catalogo = {
   'Mi cuenta': 'My account',
   'Tu cuenta está casi lista.': 'Your account is almost ready.',
   'Completá tu nombre para personalizar la experiencia.':
-    'Add your name to personalise the experience.',
+    'Add your name to personalize the experience.',
   'Completar cuenta': 'Complete account',
   'Bienvenida': 'Welcome',
   'Bienvenida, {nombre}': 'Welcome, {nombre}',
@@ -142,7 +142,7 @@ export const en: Catalogo = {
   'El acceso volvió a Semilla. El detalle está más abajo.':
     'Your access went back to Semilla. The details are further down.',
   'Diste de baja la suscripción. El detalle está más abajo.':
-    'You cancelled the subscription. The details are further down.',
+    'You canceled the subscription. The details are further down.',
   'Volver al mapa': 'Back to the map',
   'Cuenta': 'Account',
   'Tu plan, tus datos y tus decisiones.': 'Your plan, your data and your decisions.',
@@ -154,7 +154,7 @@ export const en: Catalogo = {
   'Cobro': 'Billing',
   'Falta completar tu nombre.': 'Your name is missing.',
   'La cuenta funciona, pero la bienvenida y los mensajes no pueden personalizarse todavía.':
-    'The account works, but the welcome and the messages cannot be personalised yet.',
+    'The account works, but the welcome and the messages cannot be personalized yet.',
   'Estás en Semilla, sin ningún cobro': 'You are on Semilla, with no charge',
   'Semilla incluye un proyecto. Los planes pagos amplían el límite y las herramientas, y se dan de baja desde acá mismo, en un clic.':
     'Semilla includes one project. Paid plans raise the limit and add tools, and you can cancel them right here, in one click.',
@@ -180,7 +180,7 @@ export const en: Catalogo = {
   'Nombre completo': 'Full name',
   'Cómo querés que te llamemos': 'What you would like us to call you',
   'Lo usamos para personalizar la bienvenida y las comunicaciones de la cuenta. No modifica el correo con el que ingresás.':
-    'We use it to personalise the welcome and the account messages. It does not change the email you sign in with.',
+    'We use it to personalize the welcome and the account messages. It does not change the email you sign in with.',
   'No pudimos guardar los cambios.': 'We could not save the changes.',
   'Guardar y continuar': 'Save and continue',
 
@@ -201,10 +201,10 @@ export const en: Catalogo = {
   // ── Suscripción ─────────────────────────────────────────────────────────────
   'Suscripción': 'Subscription',
   'Listo. Cancelaste durante la prueba, así que no se te cobró nada.':
-    'Done. You cancelled during the trial, so nothing was charged.',
+    'Done. You canceled during the trial, so nothing was charged.',
   'Listo. No se renueva más, y tenés acceso hasta el {fecha}.':
     'Done. It will not renew again, and you have access until {fecha}.',
-  'Listo. La suscripción quedó dada de baja.': 'Done. The subscription is cancelled.',
+  'Listo. La suscripción quedó dada de baja.': 'Done. The subscription is canceled.',
   'No pudimos dar de baja la suscripción.': 'We could not cancel the subscription.',
   'Estás en la prueba de {dias} días': 'You are on the {dias}-day trial',
   'Tu suscripción': 'Your subscription',
@@ -236,7 +236,7 @@ export const en: Catalogo = {
     'No further charges. You keep your access until the period you already paid for ends.',
   'Las cuentas que invitaste siguen con el plan hasta esa misma fecha y después vuelven al suyo. No se borra ningún proyecto.':
     'The accounts you invited keep the plan until that same date and then go back to their own. No project is deleted.',
-  'Dando de baja…': 'Cancelling…',
+  'Dando de baja…': 'Canceling…',
   'Sí, dar de baja': 'Yes, cancel it',
   'Mejor no': 'Better not',
   'Podés arrepentirte dentro de los 10 días de contratado y pedir el reintegro, según el artículo 34 de la Ley 24.240.':
@@ -244,7 +244,7 @@ export const en: Catalogo = {
   'Activa, sin renovación': 'Active, not renewing',
   'Activa': 'Active',
   'Vencida': 'Expired',
-  'Dada de baja': 'Cancelled',
+  'Dada de baja': 'Canceled',
 
   // ── mapa · el riel de navegación ────────────────────────────────────────────
   'Tu terreno': 'Your land',
@@ -406,7 +406,7 @@ export const en: Catalogo = {
   'Agregar pin': 'Add pin',
   'Cancelar': 'Cancel',
   'Ícono': 'Icon',
-  'Color del marcador': 'Pin colour',
+  'Color del marcador': 'Pin color',
   'Elegí un símbolo y hacé clic en el mapa para colocar infraestructuras y elementos. Aparecen como pines editables (en Mojones · Puntos de referencia).':
     'Choose a symbol and click on the map to place infrastructure and elements. They appear as editable pins (in Markers · Reference points).',
   'Hacé clic en el mapa: {simbolo}': 'Click on the map: {simbolo}',
@@ -421,7 +421,7 @@ export const en: Catalogo = {
   'Ningún elemento seleccionado.': 'No element selected.',
   'Visibilidad (viewshed)': 'Visibility (viewshed)',
   'Calculá primero la *topografía* (grilla densa) para analizar la visibilidad del terreno.':
-    'Calculate the *topography* first (dense grid) to analyse visibility on the land.',
+    'Calculate the *topography* first (dense grid) to analyze visibility on the land.',
   'Altura del observador (m)': 'Observer height (m)',
   'Persona ≈ 1,7 m · vivienda ≈ 3–6 m · torre/molino ≈ 10–20 m.':
     'Person ≈ 1.7 m · house ≈ 3–6 m · tower/windpump ≈ 10–20 m.',
@@ -484,7 +484,7 @@ export const en: Catalogo = {
   'Paleta de comandos (Ctrl+K)': 'Command palette (Ctrl+K)',
   'Atajos de teclado (?)': 'Keyboard shortcuts (?)',
   'Escribí el largo en metros (usa la dirección del cursor) o largo<ángulo':
-    'Type the length in metres (uses the cursor direction) or length<angle',
+    'Type the length in meters (uses the cursor direction) or length<angle',
   '20 · 20<90': '20 · 20<90',
   '+punto': '+point',
 
@@ -528,7 +528,7 @@ export const en: Catalogo = {
   'Punto': 'Point',
   'Rectángulo': 'Rectangle',
   'Mano libre': 'Freehand',
-  'Clic: centro': 'Click: centre',
+  'Clic: centro': 'Click: center',
   'Clic: radio': 'Click: radius',
   'Clic: inicio': 'Click: start',
   'Clic: fin': 'Click: end',
@@ -538,11 +538,11 @@ export const en: Catalogo = {
   'Clic: colocar punto': 'Click: place point',
   '{puntos} pts': '{puntos} pts',
   '{puntos} pts / mín {minimo}': '{puntos} pts / min {minimo}',
-  'Color del elemento': 'Element colour',
+  'Color del elemento': 'Element color',
   'Mover atrás': 'Send backward',
   'Mover adelante': 'Bring forward',
   'Sin nombre…': 'Unnamed…',
-  'Elegir color de dibujo': 'Choose drawing colour',
+  'Elegir color de dibujo': 'Choose drawing color',
   'Finalizar (Enter)': 'Finish (Enter)',
   'Cancelar (Esc)': 'Cancel (Esc)',
   'Propiedades / transformar elemento': 'Properties / transform element',
@@ -632,7 +632,7 @@ export const en: Catalogo = {
   'Lluvia, temperatura, heladas y extremos climáticos del lugar.':
     'Rainfall, temperature, frosts and climate extremes of the place.',
   'El bioma, los saberes locales y análogos climáticos de tu territorio.':
-    'The biome, the local knowledge and the climate analogues of your area.',
+    'The biome, the local knowledge and the climate analogs of your area.',
   'Biodiversidad observada alrededor y el contexto vivo del predio.':
     'Biodiversity observed nearby and the living context of the site.',
   'Perfil del suelo, agua útil y grupo hidrológico.':
@@ -680,7 +680,7 @@ export const en: Catalogo = {
   'Descargá el informe sin la marca de agua de acequia.':
     'Download the report without the acequia watermark.',
   'El informe con tu propia marca, logo y matrícula.':
-    'The report with your own brand, logo and licence number.',
+    'The report with your own brand, logo and license number.',
   'Exportá el plano en PNG, con rótulo, leyenda, norte y escala.':
     'Export the plan as PNG, with title block, legend, north and scale.',
   'Exportá tu predio a GeoJSON, KML y GPX.': 'Export your site to GeoJSON, KML and GPX.',
@@ -725,9 +725,9 @@ export const en: Catalogo = {
   'Violeta abajo, verdes al medio, amarillos arriba y rojo en los picos.':
     'Violet at the bottom, greens in the middle, yellows higher up and red on the peaks.',
   'Perceptualmente uniforme: se lee igual en escala de grises y con daltonismo.':
-    'Perceptually uniform: it reads the same in greyscale and with colour blindness.',
+    'Perceptually uniform: it reads the same in grayscale and with color blindness.',
   'La de los mapas de relieve: verde abajo, ocres al medio, marrón y cumbres claras.':
-    'The one used in relief maps: green at the bottom, ochres in the middle, brown and pale summits.',
+    'The one used in relief maps: green at the bottom, ochers in the middle, brown and pale summits.',
   'Verde llano, amarillo laborable, rojo empinado.':
     'Green is flat, yellow is workable, red is steep.',
   'Sigue después del rojo: morado y negro para lo que ya no se trabaja.':
@@ -747,8 +747,8 @@ export const en: Catalogo = {
   'Otro:': 'Other:',
   'Normal:': 'Intermediate:',
   'Maestra:': 'Index:',
-  'Color curvas normales': 'Intermediate contour colour',
-  'Color curvas maestras (cada 5)': 'Index contour colour (every 5)',
+  'Color curvas normales': 'Intermediate contour color',
+  'Color curvas maestras (cada 5)': 'Index contour color (every 5)',
   'Calculando las curvas de nivel': 'Calculating the contour lines',
   'Agregá al menos 3 mojones para ver curvas de nivel.':
     'Add at least 3 markers to see contour lines.',
@@ -770,7 +770,7 @@ export const en: Catalogo = {
   'En terreno plano estas curvas no tienen una posición definida.':
     'On flat land these contours have no defined position.',
   'El intervalo dice cada cuántos metros de altura se dibuja una curva; esto dice cuánto puede estar corrida de lugar. Son dos cosas distintas, y bajar el intervalo no mejora esto.':
-    'The interval says how many metres of height separate one contour from the next; this says how far a contour may be out of place. They are two different things, and lowering the interval does not improve this one.',
+    'The interval says how many meters of height separate one contour from the next; this says how far a contour may be out of place. They are two different things, and lowering the interval does not improve this one.',
   'La pendiente de esa cuenta es la media de las celdas del modelo, y es más grande que la «pendiente general» de Topografía: ésa mide el desnivel entre las dos puntas del predio, y las ondas del terreno se le cancelan.':
     'The slope in that calculation is the mean of the model\'s cells, and it is larger than the “overall slope” in Topography: that one measures the elevation difference between the two ends of the site, and the undulations of the land cancel out.',
   'Análisis Hídrico': 'Water analysis',
@@ -801,7 +801,7 @@ export const en: Catalogo = {
   'Análisis del predio': 'Site analysis',
   'Arco solar': 'Sun path',
   'Arco Solar': 'Sun path',
-  'Radio: {radio} m · Centro: {lat}°': 'Radius: {radio} m · Centre: {lat}°',
+  'Radio: {radio} m · Centro: {lat}°': 'Radius: {radio} m · Center: {lat}°',
   'Casa / vivienda': 'House / dwelling',
   'Cabaña de alquiler': 'Rental cabin',
   'Galpón': 'Shed',
@@ -827,7 +827,7 @@ export const en: Catalogo = {
   'Dibujo {n}': 'Drawing {n}',
   '{nombre} · {area} ha': '{nombre} · {area} ha',
   'Doble clic: centrar en el mapa · arrastrar: mover de carpeta':
-    'Double click: centre on the map · drag: move to another folder',
+    'Double click: center on the map · drag: move to another folder',
   'Doble clic para renombrar': 'Double click to rename',
   'Mover a otra carpeta': 'Move to another folder',
   'Mover a otra carpeta o devolver al análisis': 'Move to another folder or return to the analysis',
@@ -848,7 +848,7 @@ export const en: Catalogo = {
   'Ocultar capa': 'Hide layer',
   'Capa activa (los nuevos dibujos van acá)': 'Active layer (new drawings go here)',
   'Hacer capa activa': 'Make layer active',
-  'Color de la capa (recolorea sus dibujos)': 'Layer colour (recolours its drawings)',
+  'Color de la capa (recolorea sus dibujos)': 'Layer color (recolors its drawings)',
   'Arrastrar para reordenar': 'Drag to reorder',
   'Subir capa': 'Move layer up',
   'Bajar capa': 'Move layer down',
@@ -911,7 +911,7 @@ export const en: Catalogo = {
   'No se pudieron calcular los extremos.': 'The extremes could not be calculated.',
   'No se pudo obtener los datos climáticos.': 'The climate data could not be retrieved.',
   'Trazá al menos 3 mojones para consultar el clima del centroide del terreno.':
-    'Set at least 3 markers to look up the climate at the centre of the land.',
+    'Set at least 3 markers to look up the climate at the center of the land.',
   'Clima del terreno': 'Climate of the land',
   'Cargando…': 'Loading…',
   'Actualizar': 'Refresh',
@@ -1007,7 +1007,7 @@ export const en: Catalogo = {
   'Viento predominante por mes': 'Prevailing wind by month',
   'máx': 'max',
   'La flecha indica la dirección desde la que sopla el viento (procedencia). Intensidad de color ∝ velocidad media (m/s).':
-    'The arrow shows the direction the wind blows from. Colour intensity ∝ mean speed (m/s).',
+    'The arrow shows the direction the wind blows from. Color intensity ∝ mean speed (m/s).',
   'Lluvia menos demanda mensual (P − ETP)': 'Monthly rainfall minus demand (P − PET)',
   'Llueve más que la demanda': 'It rains more than the demand',
   'La demanda supera la lluvia': 'Demand exceeds rainfall',
@@ -1035,7 +1035,7 @@ export const en: Catalogo = {
   'Lluvia anual conocida (mm)': 'Known annual rainfall (mm)',
   'Aplicar': 'Apply',
   'Fuente del dato (opcional)': 'Source of the figure (optional)',
-  'Estación INTA, vecino, pluviómetro propio…': 'INTA station, neighbour, your own rain gauge…',
+  'Estación INTA, vecino, pluviómetro propio…': 'INTA station, neighbor, your own rain gauge…',
   '− Ocultar': '− Hide',
   '+ Cargar los 12 meses': '+ Enter all 12 months',
   '(más preciso)': '(more accurate)',
@@ -1083,13 +1083,13 @@ export const en: Catalogo = {
   'Clima tropical: el mes más frío promedia 18 °C o más, así que no hay invierno térmico y ningún mes frena el crecimiento por frío.':
     'Tropical climate: the coldest month averages 18 °C or more, so there is no thermal winter and no month holds growth back through cold.',
   'Clima árido: lo que llueve en el año no alcanza para lo que ese calor evapora. El umbral con el que Köppen lo decide sube con la temperatura media y con la estación en que cae la lluvia, así que los mismos milímetros pueden ser sequía acá y suficiencia doscientos kilómetros más al sur.':
-    'Arid climate: the year\'s rainfall falls short of what that heat evaporates. The threshold Köppen uses to decide it rises with the mean temperature and with the season the rain falls in, so the same millimetres can be drought here and enough two hundred kilometres further from the equator.',
+    'Arid climate: the year\'s rainfall falls short of what that heat evaporates. The threshold Köppen uses to decide it rises with the mean temperature and with the season the rain falls in, so the same millimeters can be drought here and enough two hundred kilometers further from the equator.',
   'Clima templado: el mes más frío promedia entre 0 y 18 °C. Hiela, pero el invierno no llega a congelar el suelo de manera sostenida.':
     'Temperate climate: the coldest month averages between 0 and 18 °C. There is frost, but the winter does not keep the ground frozen for long.',
   'Clima continental: el mes más frío promedia 0 °C o menos y el más cálido pasa de 10 °C. Invierno con el suelo congelado y verano de crecimiento, con la amplitud que eso supone.':
     'Continental climate: the coldest month averages 0 °C or less and the warmest goes above 10 °C. A winter with frozen ground and a growing summer, with the temperature range that implies.',
   'Clima polar o de altura: ningún mes llega a 10 °C de media, que es el umbral por debajo del cual Köppen ya no reconoce bosque.':
-    'Polar or high-mountain climate: no month reaches a 10 °C mean, the threshold below which Köppen no longer recognises forest.',
+    'Polar or high-mountain climate: no month reaches a 10 °C mean, the threshold below which Köppen no longer recognizes forest.',
   'Llueve todo el año: hasta el mes más seco pasa los 60 mm.':
     'It rains all year: even the driest month goes above 60 mm.',
   'Monzónico: hay una estación seca corta —el mes más seco baja de 60 mm—, pero el total del año es tan alto que la compensa y el suelo no llega a secarse del todo.':
@@ -1191,7 +1191,7 @@ export const en: Catalogo = {
   'Con qué lluvia conviene dimensionar': 'Which rainfall to design for',
   '{pct} % chance': '{pct}% chance',
   'El 80 % de chance es un número *chico*: es la lluvia que se iguala o supera en cuatro años de cada cinco. La media anual ({media} mm) se supera en menos de la mitad de los años, así que dimensionar con la media deja el proyecto corto la mitad del tiempo.':
-    'An 80% chance is a *small* number: it is the rainfall equalled or exceeded in four years out of five. The annual mean ({media} mm) is exceeded in fewer than half the years, so designing with the mean leaves the works short half the time.',
+    'An 80% chance is a *small* number: it is the rainfall equaled or exceeded in four years out of five. The annual mean ({media} mm) is exceeded in fewer than half the years, so designing with the mean leaves the works short half the time.',
   'nueve años de cada diez — cultivo de alto valor, o lo que no puede fallar':
     'nine years out of ten — high-value crops, or whatever cannot fail',
   'cuatro de cada cinco — el nivel habitual de diseño de riego':
@@ -1235,7 +1235,7 @@ export const en: Catalogo = {
   'Acá las dos reglas dan casi lo mismo, y eso tiene explicación: el suelo se vacía de todos modos, así que toda el agua útil termina saliendo y el total anual no puede diferir. La regla sólo cambia en qué mes sale.':
     'Here the two rules give almost the same, and there is a reason: the soil empties either way, so all the available water ends up leaving and the yearly total cannot differ. The rule only changes in which month it leaves.',
   'Acá las dos reglas se separan porque el suelo nunca se vacía: FAO-56 no descuenta nada mientras el agotamiento no pase {p} % del agua útil, y Thornthwaite descuenta desde el primer milímetro. Cuanto más profundo el suelo y más suave el déficit, más se abre la banda.':
-    'Here the two rules part ways because the soil never empties: FAO-56 takes nothing off until depletion passes {p}% of the available water, and Thornthwaite takes off from the first millimetre. The deeper the soil and the milder the deficit, the wider the band opens.',
+    'Here the two rules part ways because the soil never empties: FAO-56 takes nothing off until depletion passes {p}% of the available water, and Thornthwaite takes off from the first millimeter. The deeper the soil and the milder the deficit, the wider the band opens.',
   'Las dos reglas son publicadas y ninguna es «la correcta»: Thornthwaite-Mather (1957) con la exponencial desde el arranque, y FAO-56 (ec. 84) con la meseta hasta p·TAW. acequia muestra las dos porque el déficit es lo que decide si hace falta riego, y elegir una sin decirlo es elegir un punto de la banda a escondidas.':
     'Both rules are published and neither is “the right one”: Thornthwaite-Mather (1957) with the exponential from the start, and FAO-56 (eq. 84) with the plateau up to p·TAW. acequia shows both because the deficit is what decides whether irrigation is needed, and picking one without saying so is picking a point in the band behind your back.',
   'El balance del año promedio no es el promedio de los balances. El excedente sólo existe cuando el suelo se llena y el déficit sólo cuando se vacía, así que promediar la lluvia antes de correr el balance recorta las dos colas a la vez: esconde el déficit de los años secos y el excedente de los húmedos. Por eso acá se corre año por año, como pide FAO ({fuente}).':
@@ -1336,7 +1336,7 @@ export const en: Catalogo = {
   'Paneles fotovoltaicos para autoconsumo': 'Photovoltaic panels for on-site use',
   'Invernadero solar pasivo orientado al sol del mediodía': 'Passive solar greenhouse facing the midday sun',
   'Diseño de espacios con ventanas al sol del mediodía': 'Rooms designed with windows facing the midday sun',
-  'Paneles FV con seguidor o ángulo optimizado': 'PV panels with a tracker or optimised angle',
+  'Paneles FV con seguidor o ángulo optimizado': 'PV panels with a tracker or optimized angle',
   'Cría de aves con aprovechamiento solar (pollos pastoriles)':
     'Poultry raised on sunlit range (pastured chickens)',
 
@@ -1400,7 +1400,7 @@ export const en: Catalogo = {
   'Lo decide el sol de las {hora} de {mes}, a {hsa}° del eje de la pared y {elev}° sobre el horizonte. La altura del mediodía no ve ese rato.':
     'It is set by the {hora} sun in {mes}, at {hsa}° from the axis of the wall and {elev}° above the horizon. Midday height does not see that stretch.',
   'El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías, que mantienen el mismo ángulo de corte repartido en piezas chicas, o con parasoles en cuadrícula.':
-    'The eave comes out deeper than the height of the opening. The source solves these cases with louvres, which keep the same cut-off angle spread over small pieces, or with egg-crate shading.',
+    'The eave comes out deeper than the height of the opening. The source solves these cases with louvers, which keep the same cut-off angle spread over small pieces, or with egg-crate shading.',
   'Lo que pide cada rumbo de pared': 'What each wall orientation needs',
   'El peor rumbo pide *{factor} veces* más alero que el mejor en este mismo predio: {peor} contra {mejor}. La pared que mira al ecuador no es la que manda.':
     'The worst orientation needs *{factor} times* the eave of the best one on this same site: {peor} against {mejor}. The wall facing the equator is not the one that governs.',
@@ -1417,19 +1417,19 @@ export const en: Catalogo = {
   '*{grados}°* desde la horizontal, mirando al {lado}, para el máximo anual.':
     '*{grados}°* from horizontal, facing {lado}, for the annual maximum.',
   'La app mostraba antes {grados}°, de una regla sin fuente que optimiza el invierno y no el año. El valor de acá sale del ajuste publicado sobre PVWatts, y sigue siendo una estimación por latitud: dos ciudades a la misma latitud pueden diferir once grados según la nubosidad.':
-    'The app used to show {grados}°, from a rule with no source that optimises winter and not the year. The value here comes from the published fit to PVWatts, and it is still an estimate by latitude: two cities at the same latitude can differ by eleven degrees depending on cloud cover.',
+    'The app used to show {grados}°, from a rule with no source that optimizes winter and not the year. The value here comes from the published fit to PVWatts, and it is still an estimate by latitude: two cities at the same latitude can differ by eleven degrees depending on cloud cover.',
   'Por qué sale este número': 'Why this number comes out',
   'Lo que tapa un alero horizontal no es la altura del sol sino el *ángulo de sombra vertical*: la altura proyectada sobre el plano perpendicular a la pared. Son dos números distintos en cuanto la pared no mira exactamente al ecuador, y por eso la tabla de arriba tiene dieciséis filas y no una.':
     'What a horizontal eave blocks is not the height of the sun but the *vertical shadow angle*: the height projected onto the plane perpendicular to the wall. They are two different numbers as soon as the wall does not face the equator exactly, and that is why the table above has sixteen rows and not one.',
   'La hora es hora solar, no de reloj': 'The time is solar time, not clock time',
   'El mediodía solar de este punto cae a las *{hora}* del reloj de {huso}: {minutos} minutos de corrimiento. La ventana de sombra va de 9 a 16 de reloj, así que no está centrada en el sol, y eso cambia qué pared manda.':
-    'Solar noon at this point falls at *{hora}* on the {huso} clock: an offset of {minutos} minutes. The shading window runs from 9 to 16 by the clock, so it is not centred on the sun, and that changes which wall governs.',
+    'Solar noon at this point falls at *{hora}* on the {huso} clock: an offset of {minutos} minutes. The shading window runs from 9 to 16 by the clock, so it is not centered on the sun, and that changes which wall governs.',
   'Huso horario del predio (UTC)': 'Site time zone (UTC)',
   'Por defecto se usa el huso nominal de la longitud. Varios países usan otro por ley —la Argentina entre ellos, con el huso de 45° O para un territorio que llega a 73° O—, y ahí el mediodía solar puede caer pasadas las 13:30. Con hora solar el mediodía estaría a las {hora} del huso nominal.':
     'By default the nominal time zone for the longitude is used. Several countries use another one by law —Argentina among them, with the 45° W zone for a territory that reaches 73° W—, and there solar noon can fall after 13:30. In solar time, noon would be at {hora} in the nominal zone.',
   'Lo que este cálculo no mira': 'What this calculation does not look at',
   'Es sombra geométrica del sol directo: sin radiación difusa, sin reflejo del piso ni de una pared vecina, y sin obstrucción del horizonte. Si hay monte alto al {lado}, el alero puede sobrar y eso lo ve la cuenca visual, no esto. También supone que el alero sobresale a los costados de la abertura: si no, el sol entra de flanco.':
-    'This is geometric shading of direct sun: no diffuse radiation, no reflection from the ground or a neighbouring wall, and no horizon obstruction. If there is tall woodland to the {lado}, the eave may be unnecessary; the viewshed sees that, this does not. It also assumes that the eave extends past the sides of the opening: otherwise, the sun comes in from the flank.',
+    'This is geometric shading of direct sun: no diffuse radiation, no reflection from the ground or a neighboring wall, and no horizon obstruction. If there is tall woodland to the {lado}, the eave may be unnecessary; the viewshed sees that, this does not. It also assumes that the eave extends past the sides of the opening: otherwise, the sun comes in from the flank.',
 
   // ── 2d-3 · Lo que el motor del alero tiene para decir ───────────────────────
   'El modelo adaptativo está calibrado con medias mensuales exteriores de {min} a {max} °C, y un mes del predio queda afuera ({meses}). Ahí el umbral es una extrapolación.':
@@ -1443,7 +1443,7 @@ export const en: Catalogo = {
   'El corte no lo decide el mediodía sino el sol de las {hora}, a {hsa}° del eje de la pared, que trae el {frente} % de la intensidad que tendría de frente. Un alero dimensionado con la altura del mediodía no cubre ese rato.':
     'The cut-off is not set by midday but by the {hora} sun, at {hsa}° from the axis of the wall, which brings {frente}% of the intensity it would have head-on. An eave sized with the midday height does not cover that stretch.',
   'El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías, que mantienen el mismo ángulo de corte en varias piezas chicas en vez de una sola pieza voladiza, o con parasoles en cuadrícula.':
-    'The eave comes out deeper than the height of the opening. The source solves these cases with louvres, which keep the same cut-off angle in several small pieces instead of a single cantilevered one, or with egg-crate shading.',
+    'The eave comes out deeper than the height of the opening. The source solves these cases with louvers, which keep the same cut-off angle in several small pieces instead of a single cantilevered one, or with egg-crate shading.',
   'El sol repite el recorrido del medio de {mes} el {dia} de {mesGemelo}, así que el alero da la misma sombra los dos días. En {mes} la máxima media es de {tmaxMes} °C y en {gemelo} de {tmaxGemelo} °C: {dif} °C que el alero no puede distinguir.':
     'The sun repeats its mid-{mes} path on {dia} {mesGemelo}, so the eave gives the same shade on both days. In {mes} the mean maximum is {tmaxMes} °C and in {gemelo} it is {tmaxGemelo} °C: {dif} °C that the eave cannot tell apart.',
   'El sol del mediodía queda {dias} días del año del lado del {ladoPolo}, así que la pared que mira al {ladoPolo} también recibe sol alto y también necesita alero.':
@@ -1459,7 +1459,7 @@ export const en: Catalogo = {
   'Por encima de 65° de latitud el ajuste publicado tiene pocos puntos y el óptimo depende más del clima que de la geometría.':
     'Above 65° of latitude the published fit has few points and the optimum depends more on climate than on geometry.',
   'El mediodía solar cae a las {hora} del reloj nominal del huso: {minutos} minutos de corrimiento. La ventana de 9 a 16 no está centrada en el sol, y eso mueve qué pared manda.':
-    'Solar noon falls at {hora} on the nominal clock of the zone: an offset of {minutos} minutes. The window from 9 to 16 is not centred on the sun, and that shifts which wall governs.',
+    'Solar noon falls at {hora} on the nominal clock of the zone: an offset of {minutos} minutes. The window from 9 to 16 is not centered on the sun, and that shifts which wall governs.',
   'El meridiano del huso se asume el nominal de la longitud. Varios países usan otro por ley —la Argentina entre ellos—, y en ese caso hay que pasarlo a mano.':
     'The time zone meridian is assumed to be the nominal one for the longitude. Several countries use another one by law —Argentina among them—, and in that case it has to be entered by hand.',
   'Norte': 'North',
@@ -1512,7 +1512,7 @@ export const en: Catalogo = {
   'Ecosistema': 'Ecosystem',
   'Saberes': 'Local knowledge',
   'Pueblos': 'Peoples',
-  'Análogos': 'Analogues',
+  'Análogos': 'Analogs',
   'Ecosistema natural': 'Natural ecosystem',
   'Vegetación': 'Vegetation',
   'Fauna': 'Wildlife',
@@ -1574,7 +1574,7 @@ export const en: Catalogo = {
   'El censo cuenta personas donde viven, no territorio.':
     'The census counts people where they live, not territory.',
   'Alguien que se reconoce parte de un pueblo del noroeste y vive en Rosario suma en Santa Fe, y eso no dice nada sobre la tierra de Santa Fe. Para saber si hay territorio en trámite al lado del predio, el dato es el del registro.':
-    'Someone who identifies with a people of the north-west and lives in Rosario counts towards Santa Fe, and that says nothing about the land in Santa Fe. To know whether there is territory under claim next to the site, the figure to look at is the register.',
+    'Someone who identifies with a people of the north-west and lives in Rosario counts toward Santa Fe, and that says nothing about the land in Santa Fe. To know whether there is territory under claim next to the site, the figure to look at is the register.',
   'Censo del 18 de mayo de 2022, resultados definitivos publicados en marzo de 2024. Cuadros 1, 8 y 10 de población indígena y cuadro 3 de estructura, por provincia.':
     'Census of 18 May 2022, final results published in March 2024. Tables 1, 8 and 10 on Indigenous population and table 3 on structure, by province.',
   'Pertenencia a un pueblo indígena · Censo 2024 · Chile':
@@ -1604,7 +1604,7 @@ export const en: Catalogo = {
   'Distrito de {distrito} · {departamento}': 'District of {distrito} · {departamento}',
   '{personas} personas censadas en una comunidad.': '{personas} people counted in one community.',
   '{personas} personas censadas en {localidades} comunidades, aldeas, barrios o núcleos de familias.':
-    '{personas} people counted in {localidades} communities, villages, neighbourhoods or family clusters.',
+    '{personas} people counted in {localidades} communities, villages, neighborhoods or family clusters.',
   'urbana': 'urban',
   'rural': 'rural',
   'y personas que el censo cuenta como no indígenas':
@@ -1628,7 +1628,7 @@ export const en: Catalogo = {
   'El INE conserva las dos formas porque el pueblo se cambió el nombre y quiere no perder la comparación con los censos anteriores: las comunidades de Casanillo y Pesempo\'o se autodenominaron Toba Enenlhet en este censo, y la Organización Pueblo Guaraní acordó en julio de 2022 llamarse Pueblo Guaraní en todas sus comunidades. El censo es por declaración.':
     'The INE keeps both forms because the people changed its name and it does not want to lose the comparison with earlier censuses: the communities of Casanillo and Pesempo\'o named themselves Toba Enenlhet in this census, and the Organización Pueblo Guaraní agreed in July 2022 to be called Pueblo Guaraní in all its communities. The census is by self-declaration.',
   'Y la otra fuente —el {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice si hay personería, liderazgo reconocido ni tierra titulada al lado del predio.':
-    'And the other source —the {organismo}, which is the equivalent of the Argentine register— is not here: {motivo}. So this section does not say whether there is legal status, recognised leadership or titled land next to the site.',
+    'And the other source —the {organismo}, which is the equivalent of the Argentine register— is not here: {motivo}. So this section does not say whether there is legal status, recognized leadership or titled land next to the site.',
   'Relevado desde el 9 de noviembre de 2022, durante quince días · {licencia}. El total oficial del país es {total} personas —el {porcentaje}% de {poblacion}—: las {operativo} de estas tablas más {porCarnet} que el Censo Nacional captó aparte, por declarar que tienen carnet indígena, y que ningún cuadro abre por departamento. Los nombres van como los escribe el cuadro: los archivos que publica el INE no traen tildes, aunque su propia publicación escriba Nivaclé, Angaité, Guaraní y Tavyterã.':
     'Surveyed from 9 November 2022, for fifteen days · {licencia}. The official total for the country is {total} people —{porcentaje}% of {poblacion}—: the {operativo} in these tables plus the {porCarnet} whom the National Census recorded separately, because they declared that they hold an Indigenous identity card, and whom no table breaks down by department. Names are written as in the table: the files the INE publishes carry no accents, although its own publication writes Nivaclé, Angaité, Guaraní and Tavyterã.',
   'Población indígena u originaria · Censo 2017 · Perú':
@@ -1644,7 +1644,7 @@ export const en: Catalogo = {
   'Castellano': 'Spanish',
   'La lengua materna no es el pueblo.': 'Mother tongue is not the people.',
   'Es la que aprendió en la niñez, y en todo el país {castellano} de los {andes} indígenas de los Andes declaran castellano. Está acá porque el censo no publica un conteo comparable para cada uno de los 55 pueblos que reconoce el Ministerio de Cultura, y esto es lo más cerca que llega. Las barras —Awajún/Aguaruna, Shipibo/Konibo— son dos nombres de una lengua, no dos lenguas.':
-    'It is the language learned in childhood, and across the country {castellano} of the {andes} Indigenous people of the Andes declare Spanish. It is here because the census does not publish a comparable count for each of the 55 peoples recognised by the Ministry of Culture, and this is the closest it gets. The slashes —Awajún/Aguaruna, Shipibo/Konibo— are two names for one language, not two languages.',
+    'It is the language learned in childhood, and across the country {castellano} of the {andes} Indigenous people of the Andes declare Spanish. It is here because the census does not publish a comparable count for each of the 55 peoples recognized by the Ministry of Culture, and this is the closest it gets. The slashes —Awajún/Aguaruna, Shipibo/Konibo— are two names for one language, not two languages.',
   'Esta respuesta es departamental y no baja.':
     'This answer is for the department and goes no lower.',
   'Los anexos del INEI abren por edad, por sexo y por área urbana o rural, pero no por provincia ni por distrito. Y la otra fuente —la {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice qué comunidades hay al lado del predio ni si están tituladas.':
@@ -1763,7 +1763,7 @@ export const en: Catalogo = {
   'Territorio según': 'Territory according to',
   'Aparece porque el predio cae dentro del territorio documentado, no por el país ni por la ecorregión. Es una descripción publicada, no una recomendación de manejo: lo que corresponda hacer se conversa con quienes portan el saber.':
     'It appears because the site falls within the documented territory, not because of the country or the ecoregion. It is a published description, not a management recommendation: what should be done is discussed with those who hold the knowledge.',
-  'Análogos en el mundo · {ficha}': 'Analogues around the world · {ficha}',
+  'Análogos en el mundo · {ficha}': 'Analogs around the world · {ficha}',
   'Regiones con clima parecido': 'Regions with a similar climate',
   'Técnicas y sistemas análogos': 'Analogous techniques and systems',
   'A dónde va este clima': 'Where this climate is heading',
@@ -1783,7 +1783,7 @@ export const en: Catalogo = {
   'El lado elegido no cae sobre datos de elevación.':
     'There is no elevation data along the chosen side.',
   'La cuenca puede estar incompleta: la divisoria llega al límite del área analizada.':
-    'The catchment may be incomplete: the drainage divide reaches the edge of the area analysed.',
+    'The catchment may be incomplete: the drainage divide reaches the edge of the area analyzed.',
   'No se pudo delinear la cuenca desde ese muro. Probá con otro lado.':
     'The catchment could not be delineated from that wall. Try another side.',
   'Error al calcular la cuenca. Reintentá.': 'Error calculating the catchment. Try again.',
@@ -1852,13 +1852,13 @@ export const en: Catalogo = {
   'Suelo vegetal retirado bajo el muro. No va adentro del terraplén: se pudre y deja huecos. Se acopia.':
     'Topsoil removed from under the wall. It does not go into the embankment: it rots and leaves voids. It is stockpiled.',
   'Se excava bajo el eje hasta material firme, antes de empezar el muro.':
-    'Dug under the centre line down to firm material, before starting the wall.',
+    'Dug under the center line down to firm material, before starting the wall.',
   'Relleno arcilloso de la zanja': 'Clay backfill of the trench',
   'Arcilla compactada en capas, para que el agua no se vaya por debajo del muro.':
     'Clay compacted in layers, so that water does not escape under the wall.',
   'Núcleo impermeable': 'Impervious core',
   'La tierra más profunda y arcillosa del préstamo, al centro de la contención.':
-    'The deepest, most clayey earth from the borrow area, at the centre of the wall.',
+    'The deepest, most clayey earth from the borrow area, at the center of the wall.',
   'Espaldones': 'Shoulders',
   'La tierra de profundidad media hace el cuerpo de los dos taludes.':
     'Earth from medium depth makes up the body of both batters.',
@@ -1884,11 +1884,11 @@ export const en: Catalogo = {
   'Baja el fondo': 'Lowers the bed',
   'Replanteo del muro': 'Stake-out of the wall',
   'Esto no es el plano en forma de tabla: es el papel con el que se pasa el plano al suelo. Trae dónde va cada estaca del eje del coronamiento, qué mojón de referencia la gobierna y cuánto relleno hay que levantar en cada una, medido desde ese mojón. Las estacas de talud no están: salen de la sección y de la altura de cada estación, no de la progresiva.':
-    'This is not the plan in table form: it is the sheet used to take the plan to the ground. It gives where each stake on the crest centre line goes, which reference marker governs it and how much fill has to be raised at each one, measured from that marker. The batter stakes are not here: they come from the section and the height at each station, not from the chainage.',
+    'This is not the plan in table form: it is the sheet used to take the plan to the ground. It gives where each stake on the crest center line goes, which reference marker governs it and how much fill has to be raised at each one, measured from that marker. The batter stakes are not here: they come from the section and the height at each station, not from the chainage.',
   'El perfil del terreno bajo el eje tenía {huecos} de {muestras} muestras sin dato en el modelo de elevación, y alguna en un extremo del eje. Se rellenaron por interpolación para que el perfil siga alineado con el eje, pero donde el hueco toca un estribo la cota de ese estribo es supuesta.':
-    'The ground profile under the centre line had {huecos} of {muestras} samples with no data in the elevation model, some at one end of the line. They were filled by interpolation so that the profile stays aligned with the centre line, but where the gap touches an abutment the elevation of that abutment is assumed.',
+    'The ground profile under the center line had {huecos} of {muestras} samples with no data in the elevation model, some at one end of the line. They were filled by interpolation so that the profile stays aligned with the center line, but where the gap touches an abutment the elevation of that abutment is assumed.',
   'El perfil del terreno bajo el eje tenía {huecos} de {muestras} muestras sin dato en el modelo de elevación. Se rellenaron por interpolación para que el perfil siga alineado con el eje.':
-    'The ground profile under the centre line had {huecos} of {muestras} samples with no data in the elevation model. They were filled by interpolation so that the profile stays aligned with the centre line.',
+    'The ground profile under the center line had {huecos} of {muestras} samples with no data in the elevation model. They were filled by interpolation so that the profile stays aligned with the center line.',
   'Cuenca de aporte': 'Contributing catchment',
   'Muro: *lado {n}*': 'Wall: *side {n}*',
   '(el más bajo)': '(the lowest)',
@@ -1932,12 +1932,12 @@ export const en: Catalogo = {
   'Externo · {talud}:1': 'Outer · {talud}:1',
   'lado seco': 'dry side',
   'El interno va siempre más tendido. Está saturado, le pega el oleaje y la condición que lo hace deslizar es el *vaciado rápido*: cuando la represa baja de golpe, el agua que quedó adentro del terraplén empuja hacia afuera y ya no está la del vaso sosteniéndola. Parar ese talud para ahorrar tierra es donde se rompen los muros.':
-    'The inner one is always flatter. It is saturated, waves hit it, and what makes it slide is *rapid drawdown*: when the dam drops suddenly, the water left inside the embankment pushes outwards and the water in the basin is no longer there to hold it. Steepening that batter to save earth is where dam walls fail.',
+    'The inner one is always flatter. It is saturated, waves hit it, and what makes it slide is *rapid drawdown*: when the dam drops suddenly, the water left inside the embankment pushes outward and the water in the basin is no longer there to hold it. Steepening that batter to save earth is where dam walls fail.',
   'El agua de esta hacienda': 'The water for this livestock',
   'Mes de más calor ({mes})': 'Hottest month ({mes})',
   'Mes de menos': 'Lowest month',
   'El consumo sale de la *temperatura media de cada mes* y no de un litraje fijo por cabeza: entre el mes más fresco y el más caluroso hay *{diferencia}* de diferencia. A {grados} °C este rodeo toma {litros} L por día.':
-    'Consumption comes from the *mean temperature of each month* and not from a fixed number of litres per head: between the coolest and the hottest month there is a difference of *{diferencia}*. At {grados} °C this herd drinks {litros} L a day.',
+    'Consumption comes from the *mean temperature of each month* and not from a fixed number of liters per head: between the coolest and the hottest month there is a difference of *{diferencia}*. At {grados} °C this herd drinks {litros} L a day.',
   'Sin clima cargado el consumo queda en el valor declarado de cada categoría, igual todo el año. Calculá el clima del predio y pasa a salir de la temperatura de cada mes.':
     'With no climate loaded, consumption stays at the declared value for each category, the same all year. Calculate the site\'s climate and it will come from each month\'s temperature.',
   'Llegan al agua': 'They come to the water',
@@ -2007,8 +2007,8 @@ export const en: Catalogo = {
   'Verdeo anual': 'Annual forage crop',
   '¿Recibió algo?': 'Did it receive anything?',
   'Nada: secano': 'Nothing: rainfed',
-  'Fertilizado': 'Fertilised',
-  'Riego y fertilizante': 'Irrigation and fertiliser',
+  'Fertilizado': 'Fertilized',
+  'Riego y fertilizante': 'Irrigation and fertilizer',
   'Arrancó a crecer': 'Started growing',
   'Día del corte': 'Day of the cut',
   'Esas dos fechas son la temporada que el balance va a correr día por día. Además se traen los {dias} días anteriores para arrancar el perfil con la lluvia real que hubo, en vez de suponer cuánta agua tenía.':
@@ -2029,7 +2029,7 @@ export const en: Catalogo = {
   'Se ofrece el corte y no el techo: el Yp es lo que el campo daría con el agua sin limitar, y cargarlo como forraje del año dimensionaría el rodeo para un año que puede no llegar. Y un corte es una temporada: con la de otro año el número cambia.':
     'The cut is offered and not the ceiling: Yp is what the land would yield with unlimited water, and entering it as the forage of the year would size the herd for a year that may never come. And a cut is one season: with another year\'s, the number changes.',
   '*El campo dice «por año» y esto es materia en pie*, que no es lo mismo: un pico de materia en pie es el {minima} a {maxima} % de lo que el pastizal produjo en la temporada, porque el resto murió o se cayó antes del corte. *Igual no hay que multiplicarlo*: el uso admisible que viene después está calibrado contra ensayos definidos por el forraje que dejan en pie, y corregir hacia arriba sumaría a la carga el pasto que se descompuso antes de que llegara el animal.':
-    '*The field says “per year” and this is standing matter*, which is not the same: a peak of standing matter is {minima} to {maxima}% of what the grassland produced in the season, because the rest died or fell before the cut. *Even so, it must not be multiplied*: the allowable use that comes next is calibrated against trials defined by the forage they leave standing, and correcting upwards would add to the stocking rate the grass that decomposed before the animal arrived.',
+    '*The field says “per year” and this is standing matter*, which is not the same: a peak of standing matter is {minima} to {maxima}% of what the grassland produced in the season, because the rest died or fell before the cut. *Even so, it must not be multiplied*: the allowable use that comes next is calibrated against trials defined by the forage they leave standing, and correcting upward would add to the stocking rate the grass that decomposed before the animal arrived.',
   '*Ese corte es de un año.* El techo del sitio repartido en las temporadas que de verdad pasaron dice cuánto forraje hubo en cada una, y con eso se puede elegir para qué año dimensionar el rodeo. En el sitio donde este modelo está validado, un año bueno dio *{ancho} veces* el forraje de uno malo.':
     '*That cut is from one year.* The site ceiling spread over the seasons that really happened says how much forage there was in each one, and with that you can choose which year to size the herd for. On the site where this model is validated, a good year gave *{ancho} times* the forage of a bad one.',
   'Corriendo el balance de sesenta temporadas…': 'Running the balance for sixty seasons…',
@@ -2121,7 +2121,7 @@ export const en: Catalogo = {
     'The rest period in days is an estimate; *height is a measurement*. The source puts it in one sentence: move them by the grass and not by the calendar. Go in and come out at these heights and the calendar sorts itself out.',
   'Puntos de agua': 'Water points',
   'La grilla más cuadrada no es sólo prolija: gasta menos alambre y se pastorea más pareja. Tanto que *dieciséis parcelas cuadradas pueden salir más baratas que doce en tiras* —un cuadrado tiene menos perímetro que un rectángulo de la misma superficie—. El agua se cuenta con un radio de {radio} m, que es el criterio del pastoreo manejado; los 1,6 km de la pestaña Producción contestan otra pregunta —si la hectárea cuenta para la carga— y por eso no se contradicen. Un bebedero en un cruce de alambres sirve a las cuatro parcelas que se tocan.':
-    'The squarest grid is not just tidy: it uses less fencing and is grazed more evenly. So much so that *sixteen square paddocks can cost less than twelve in strips* —a square has less perimeter than a rectangle of the same area—. Water is counted with a radius of {radio} m, which is the criterion of managed grazing; the 1.6 km in the Production tab answer another question —whether the hectare counts towards the stocking rate— and so the two do not contradict each other. A trough where fences cross serves the four paddocks that meet there.',
+    'The squarest grid is not just tidy: it uses less fencing and is grazed more evenly. So much so that *sixteen square paddocks can cost less than twelve in strips* —a square has less perimeter than a rectangle of the same area—. Water is counted with a radius of {radio} m, which is the criterion of managed grazing; the 1.6 km in the Production tab answer another question —whether the hectare counts toward the stocking rate— and so the two do not contradict each other. A trough where fences cross serves the four paddocks that meet there.',
   'Área a subdividir': 'Area to subdivide',
   'Redibujar parcelas': 'Redraw paddocks',
   'Dibujar parcelas en el mapa': 'Draw paddocks on the map',
@@ -2147,7 +2147,7 @@ export const en: Catalogo = {
     'That stocking rate matters more than rotation, and the dry-year buffer:',
   'Qué pastura sugiere el clima:': 'Which pasture the climate suggests:',
   'Un mes favorece a las gramíneas tropicales cuando su media llega a 22 °C y llueven 25 mm o más. El rango de validez —y que la temperatura de cruce se mueve con el CO2 de la atmósfera— sale de':
-    'A month favours tropical grasses when its mean reaches 22 °C and 25 mm or more of rain falls. The range of validity —and the fact that the crossover temperature moves with atmospheric CO2— comes from',
+    'A month favors tropical grasses when its mean reaches 22 °C and 25 mm or more of rain falls. The range of validity —and the fact that the crossover temperature moves with atmospheric CO2— comes from',
   'Lo que falta y conviene saber:': 'What is missing and worth knowing:',
   'la producción de forraje por hectárea es una escalera por lluvia sin fuente, y multiplica el balance de arriba. Está marcada como sugerencia editable por eso. El tope de ocupación interpolado entre los cuatro y los diez días es un puente de acequia entre dos párrafos de A3529: lo publicado son los extremos.':
     'forage production per hectare is a scale by rainfall with no source, and it multiplies the balance above. That is why it is marked as an editable suggestion. The occupation limit interpolated between four and ten days is acequia\'s own bridge between two paragraphs of A3529: what is published are the two ends.',
@@ -2166,7 +2166,7 @@ export const en: Catalogo = {
   'Ecocisterna': 'Eco-cistern',
   'Tanque': 'Tank',
   'Tapada: no evapora. Por eso el mismo metro cúbico rinde más días acá que en una represa.':
-    'Covered: it does not evaporate. That is why the same cubic metre lasts more days here than in a dam.',
+    'Covered: it does not evaporate. That is why the same cubic meter lasts more days here than in a dam.',
   'Se cuenta como cerrada: la cubierta vegetal o el sustrato cortan la evaporación libre. Lo que acequia no sabe es cuánta agua retiene el propio sustrato y no devuelve.':
     'It is counted as closed: the plant cover or the substrate cuts off free evaporation. What acequia does not know is how much water the substrate itself holds and does not give back.',
   'Cerrado. El volumen útil es el que queda sobre la salida, no el del tanque.':
@@ -2194,7 +2194,7 @@ export const en: Catalogo = {
   'La reserva aguanta *{dias} días* y la racha seca de este predio es de *{racha}*.':
     'The reserve lasts *{dias} days* and this site\'s dry spell is *{racha}* days.',
   'Faltan {dias} días de reserva. Eso se cubre con más volumen, con menos espejo por metro cúbico —un vaso más hondo pierde menos— o bajando la demanda del período seco.':
-    'The reserve is {dias} days short. That is covered with more volume, with less water surface per cubic metre —a deeper basin loses less— or by lowering demand in the dry period.',
+    'The reserve is {dias} days short. That is covered with more volume, with less water surface per cubic meter —a deeper basin loses less— or by lowering demand in the dry period.',
   'Al terminar la racha quedarían *{m3} m³* útiles.':
     'At the end of the dry spell *{m3} m³* of usable water would be left.',
   'Se consume': 'Used',
@@ -2220,7 +2220,7 @@ export const en: Catalogo = {
   'Gastar primero la reserva al aire da {dias} días más, con la misma agua.':
     'Using the open reserve first gives {dias} more days, with the same water.',
   'El litro que queda en una represa abierta se evapora en parte; el que queda en una cisterna, no. Así que el orden de uso cambia el resultado sin cambiar el agua: gastando primero el espejo aguanta *{abierto}* días y guardándolo para el final, *{cerrado}*. La cuenta de arriba usa el orden que rinde más, así que supone que el manejo se hace así.':
-    'A litre left in an open dam partly evaporates; one left in a cistern does not. So the order of use changes the result without changing the water: using the open water first it lasts *{abierto}* days, and keeping it for last, *{cerrado}*. The sum above uses the order that yields most, so it assumes the water is managed that way.',
+    'A liter left in an open dam partly evaporates; one left in a cistern does not. So the order of use changes the result without changing the water: using the open water first it lasts *{abierto}* days, and keeping it for last, *{cerrado}*. The sum above uses the order that yields most, so it assumes the water is managed that way.',
   'Ocultar el vaciado día por día': 'Hide the day-by-day drawdown',
   'Ver el vaciado día por día': 'See the day-by-day drawdown',
   'Día': 'Day',
@@ -2456,7 +2456,7 @@ export const en: Catalogo = {
   'De proyecto': 'As designed',
   'Total compactado en obra': 'Total compacted in place',
   'El sobrealto no es lo mismo que el factor de contracción, que ya estaba: ése dice cuánta tierra en banco hay que mover para dejar un metro cúbico compactado. Éste dice que el muro terminado es más grande que el dibujado, porque la fundación cede. El ejemplo de cómputo del manual cierra así: 7.029 yd³ + 10 % = 7.732 yd³.':
-    'The settlement allowance is not the same as the shrinkage factor, which was already there: that one says how much bank earth has to be moved to leave one compacted cubic metre. This one says the finished wall is larger than the one drawn, because the foundation yields. The manual\'s worked example closes like this: 7,029 yd³ + 10% = 7,732 yd³.',
+    'The settlement allowance is not the same as the shrinkage factor, which was already there: that one says how much bank earth has to be moved to leave one compacted cubic meter. This one says the finished wall is larger than the one drawn, because the foundation yields. The manual\'s worked example closes like this: 7,029 yd³ + 10% = 7,732 yd³.',
   'Zanja de anclaje': 'Cut-off trench',
   'fondo {fondo} m · boca {boca} m · {talud}:1': 'bottom {fondo} m · top {boca} m · {talud}:1',
   '{capas} capas': '{capas} layers',
@@ -2471,10 +2471,10 @@ export const en: Catalogo = {
     'The match between the moisture bands of figure 12 and the aridity classes acequia calculates is ours: the names agree but the two classifications are not defined alike, so where there is doubt the deeper end is taken.',
   'Comparar candidatos por cota': 'Compare candidates by elevation',
   'El archivo los ordena por agua sobre tierra movida. Acá se agrega la otra mitad: cuánta de esa agua se evapora en el año, que depende del *espejo* y no del volumen. Para el mismo volumen conviene el vaso concentrado, porque la evaporación se cobra por metro cuadrado y el almacenamiento se paga por metro cúbico.':
-    'The archive sorts them by water over earth moved. Here the other half is added: how much of that water evaporates in the year, which depends on the *water surface* and not on the volume. For the same volume a compact basin is better, because evaporation is charged per square metre and storage is paid for per cubic metre.',
+    'The archive sorts them by water over earth moved. Here the other half is added: how much of that water evaporates in the year, which depends on the *water surface* and not on the volume. For the same volume a compact basin is better, because evaporation is charged per square meter and storage is paid for per cubic meter.',
   'Movimiento de suelo (por m³)': 'Earthworks (per m³)',
   'El precio lo pone el usuario: cuánto cuesta mover un metro cúbico depende de la máquina, la distancia y el país, y eso no hay fuente que lo publique. Lo que sí es transferible es el número de al lado, *metros cúbicos de tierra por metro cúbico de agua*, que compara dos emplazamientos sin pasar por la moneda.':
-    'You set the price: what it costs to move a cubic metre depends on the machine, the distance and the country, and no source publishes that. What does carry over is the number beside it, *cubic metres of earth per cubic metre of water*, which compares two locations without going through the currency.',
+    'You set the price: what it costs to move a cubic meter depends on the machine, the distance and the country, and no source publishes that. What does carry over is the number beside it, *cubic meters of earth per cubic meter of water*, which compares two locations without going through the currency.',
 
   // ── 2d-11 · La zonificación guiada ──────────────────────────────────────────
   'sin dirección resoluble': 'no resolvable direction',
@@ -2489,7 +2489,7 @@ export const en: Catalogo = {
   'mamíferos grandes': 'large mammals',
   'the house itself': 'the house itself',
   'Es el centro. No se viaja a la zona 0: se viaja desde ella.':
-    'It is the centre. You do not travel to zone 0: you travel from it.',
+    'It is the center. You do not travel to zone 0: you travel from it.',
   'multiple times each day': 'multiple times each day',
   '«Multiple» se lee acá como 2 a 4 veces por día. La fuente no da el número.':
     '“Multiple” is read here as 2 to 4 times per day. The source does not give the number.',
@@ -2508,7 +2508,7 @@ export const en: Catalogo = {
     'The source says it is not managed, so it has no budget of work trips.',
   'Lo que el terreno dice de estas zonas': 'What the land says about these zones',
   'Dibujá una zona y acá aparece lo que el relieve, el suelo y la lluvia tienen que decir sobre ella: su pendiente, su longitud de ladera, si cae dentro del retiro de un curso de agua, y —si es una zona de permacultura— cuántos kilómetros por año cuesta llegar.':
-    'Draw a zone and what the terrain, the soil and the rain have to say about it appears here: its slope, its slope length, whether it falls inside the setback of a watercourse, and —if it is a permaculture zone— how many kilometres a year it costs to get there.',
+    'Draw a zone and what the terrain, the soil and the rain have to say about it appears here: its slope, its slope length, whether it falls inside the setback of a watercourse, and —if it is a permaculture zone— how many kilometers a year it costs to get there.',
   '1 medida · {excluidas} con exclusión': '1 measured · {excluidas} with an exclusion',
   '{cuantas} medidas · {excluidas} con exclusión':
     '{cuantas} measured · {excluidas} with an exclusion',
@@ -2544,11 +2544,11 @@ export const en: Catalogo = {
   '· *{titulo}.* {detalle}': '· *{titulo}.* {detalle}',
   'El presupuesto de viajes que su número declara': 'The travel budget its number declares',
   'Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.':
-    'A zone {zona} is visited “{frecuencia}”: *{viajes_min}–{viajes_max}* trips per year. At {dist} m from the centre, that is *{km_min}–{km_max} km* and *{horas_min}–{horas_max} hours* a year.',
+    'A zone {zona} is visited “{frecuencia}”: *{viajes_min}–{viajes_max}* trips per year. At {dist} m from the center, that is *{km_min}–{km_max} km* and *{horas_min}–{horas_max} hours* a year.',
   'Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro y subiendo {desnivel} m, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.':
-    'A zone {zona} is visited “{frecuencia}”: *{viajes_min}–{viajes_max}* trips per year. At {dist} m from the centre and climbing {desnivel} m, that is *{km_min}–{km_max} km* and *{horas_min}–{horas_max} hours* a year.',
+    'A zone {zona} is visited “{frecuencia}”: *{viajes_min}–{viajes_max}* trips per year. At {dist} m from the center and climbing {desnivel} m, that is *{km_min}–{km_max} km* and *{horas_min}–{horas_max} hours* a year.',
   'Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro y bajando {desnivel} m, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.':
-    'A zone {zona} is visited “{frecuencia}”: *{viajes_min}–{viajes_max}* trips per year. At {dist} m from the centre and descending {desnivel} m, that is *{km_min}–{km_max} km* and *{horas_min}–{horas_max} hours* a year.',
+    'A zone {zona} is visited “{frecuencia}”: *{viajes_min}–{viajes_max}* trips per year. At {dist} m from the center and descending {desnivel} m, that is *{km_min}–{km_max} km* and *{horas_min}–{horas_max} hours* a year.',
   'La ida tarda {min_ida} min a {kmh_ida} km/h y la vuelta {min_vuelta} min a {kmh_vuelta} km/h: el viaje redondo es simétrico porque el terreno es llano.':
     'The way out takes {min_ida} min at {kmh_ida} km/h and the way back {min_vuelta} min at {kmh_vuelta} km/h: the round trip is symmetrical because the land is flat.',
   'La ida tarda {min_ida} min a {kmh_ida} km/h y la vuelta {min_vuelta} min a {kmh_vuelta} km/h: el viaje redondo no es el doble de la ida, se desvía un {desvio} %.':
@@ -2563,9 +2563,9 @@ export const en: Catalogo = {
   '· {aviso}': '· {aviso}',
   'Sin medir: {cuales}. No pisan ninguna celda de la grilla de relieve, probablemente porque están dibujadas fuera del recorte.':
     'Not measured: {cuales}. They do not touch any cell of the terrain grid, probably because they are drawn outside the clip.',
-  'Falta el centro': 'The centre is missing',
+  'Falta el centro': 'The center is missing',
   'Las zonas de permacultura se miden desde la zona 0, que es la casa. Dibujala —o marcá el punto de la vivienda en el Master Plan— y acá aparece lo que cuesta llegar a cada zona todos los años. Sin centro, el número de zona es una etiqueta y nada más.':
-    'Permaculture zones are measured from zone 0, which is the house. Draw it —or mark the point of the dwelling in the Master Plan— and what it costs to reach each zone every year appears here. Without a centre, the zone number is a label and nothing more.',
+    'Permaculture zones are measured from zone 0, which is the house. Draw it —or mark the point of the dwelling in the Master Plan— and what it costs to reach each zone every year appears here. Without a center, the zone number is a label and nothing more.',
   'El resumen por categoría de arriba suma superficies, y la suma no es la superficie.':
     'The summary by category above adds up areas, and the sum is not the area.',
   'Las zonas no se pisan ni caen afuera, así que los porcentajes por categoría están bien.':
@@ -2594,7 +2594,7 @@ export const en: Catalogo = {
   'La zona de Mollison es una frecuencia, no un radio.':
     'Mollison\'s zone is a frequency, not a radius.',
   'Y de ahí sale algo que los anillos dicen al revés: con las bandas de la fuente, una zona 1 a 150 m del centro camina más kilómetros por año que una zona 3 a 500 m. A igual distancia, el factor entre la zona 1 y la zona 4 va de *61 a 365 veces*.':
-    'And from that comes something the rings say the wrong way round: with the bands in the source, a zone 1 at 150 m from the centre walks more kilometres per year than a zone 3 at 500 m. At equal distance, the factor between zone 1 and zone 4 runs from *61 to 365 times*.',
+    'And from that comes something the rings say the wrong way round: with the bands in the source, a zone 1 at 150 m from the center walks more kilometers per year than a zone 3 at 500 m. At equal distance, the factor between zone 1 and zone 4 runs from *61 to 365 times*.',
   'Las frecuencias, textuales': 'The frequencies, word for word',
   '· Zona {zona}: «{textual}» → *{viajes_min}–{viajes_max}* viajes/año. {nota}':
     '· Zone {zona}: “{textual}” → *{viajes_min}–{viajes_max}* trips/year. {nota}',
@@ -2602,7 +2602,7 @@ export const en: Catalogo = {
   '· Zona 5: {nota}': '· Zone 5: {nota}',
   'La ida y vuelta no es el doble de la ida.': 'The round trip is not twice the way out.',
   'La función de caminata publicada tiene su máximo en una *bajada del {pendiente} %* —{maxima} km/h exactos, no en el llano, donde da {llano}—, así que subir y bajar la misma ladera cuestan distinto. En una pendiente del 20 % son {subiendo} km/h contra {bajando}: un 42 % de diferencia en el mismo metro de terreno.':
-    'The published walking function peaks on a *{pendiente}% descent* —exactly {maxima} km/h, not on the flat, where it gives {llano}—, so climbing and descending the same hillside cost differently. On a 20% slope it is {subiendo} km/h against {bajando}: a 42% difference on the same metre of ground.',
+    'The published walking function peaks on a *{pendiente}% descent* —exactly {maxima} km/h, not on the flat, where it gives {llano}—, so climbing and descending the same hillside cost differently. On a 20% slope it is {subiendo} km/h against {bajando}: a 42% difference on the same meter of ground.',
   'La longitud de ladera es una propiedad de la zona, no del predio.':
     'Slope length belongs to the zone, not to the site.',
   'El factor topográfico de la USLE va con λᵐ, y λ es la dimensión medida *pendiente abajo*.':
@@ -2687,7 +2687,7 @@ export const en: Catalogo = {
   'Sds': 'Sds',
   'Altura admisible': 'Allowable height',
   'Tabla 1 de 14.7.4 NMAC, para hasta dos pisos, vivienda uni o bifamiliar y sitio sísmico clase D1. No se extrapola: fuera de los seis espesores y los seis valores de Sds publicados devuelve vacío.':
-    'Table 1 of 14.7.4 NMAC, for up to two storeys, one- or two-family dwellings and seismic site class D1. It is not extrapolated: outside the six thicknesses and the six Sds values published it returns nothing.',
+    'Table 1 of 14.7.4 NMAC, for up to two stories, one- or two-family dwellings and seismic site class D1. It is not extrapolated: outside the six thicknesses and the six Sds values published it returns nothing.',
   'Del Sds más bajo al más alto, un muro de {espesor}″ pierde *{pct} %* de altura admisible —o sea, nada: el muro grueso no es prolijidad, es lo que mantiene la altura cuando el sismo aprieta—.':
     'From the lowest Sds to the highest, a {espesor}″ wall loses *{pct}%* of its allowable height —that is, nothing: a thick wall is not there for looks: it is what keeps the height when the earthquake hits—.',
   'Del Sds más bajo al más alto, un muro de {espesor}″ pierde *{pct} %* de altura admisible.':
@@ -2729,7 +2729,7 @@ export const en: Catalogo = {
   'alto': 'high',
   'severo': 'severe',
   'El predio queda a {grados} grados-día del corte de zona, y los grados-día de acá salen de las medias mensuales, que los subestiman. Con esa cercanía la zona es una conjetura: dos zonas vecinas piden cosas distintas al fardo de paja.':
-    'The site is {grados} degree days from the zone cut-off, and the degree days here come from monthly means, which underestimate them. That close, the zone is a guess: two neighbouring zones ask different things of a straw bale wall.',
+    'The site is {grados} degree days from the zone cut-off, and the degree days here come from monthly means, which underestimate them. That close, the zone is a guess: two neighboring zones ask different things of a straw bale wall.',
   'Los grados-día salen de las medias mensuales, que es lo que la app tiene. Ese método subestima los dos —un mes con media de 18 °C aporta cero y en la realidad tiene noches de 10 °C—, y subestima más donde la amplitud térmica es grande, que es donde se construye con tierra.':
     'Degree days come from monthly means, which is what the app has. That method underestimates both —a month with a mean of 18 °C contributes zero and in reality has nights of 10 °C—, and it underestimates more where the temperature range is large, which is where people build with earth.',
   'El clima de acá cumple las cuatro condiciones de clima marino pero la zona térmica es {zona}, y la tabla del código sólo lista 3C, 4C y 5C. Para «{codigo}» no hay prescripciones escritas: la combinación existe en el clima y no en el código.':
@@ -2737,7 +2737,7 @@ export const en: Catalogo = {
   'Este predio cumple las tres condiciones térmicas de una zona marina y no la cuarta, que es la de verano seco. La zona marina no es una cuestión de estar cerca del mar.':
     'This site meets the three thermal conditions of a marine zone and not the fourth, which is a dry summer. The marine zone is not a matter of being near the sea.',
   'Köppen llama húmedo a este clima y el código de edificación lo llama seco: es la franja de la lluvia de invierno. El que decide la barrera de vapor y el revoque es el código.':
-    'Köppen calls this climate humid and the building code calls it dry: it is the winter rainfall band. The one that decides the vapour barrier and the render is the code.',
+    'Köppen calls this climate humid and the building code calls it dry: it is the winter rainfall band. The one that decides the vapor barrier and the render is the code.',
   'Köppen llama árido a este clima y el código de edificación lo llama húmedo: es la franja de la lluvia de verano. Lo que la app muestra como clima de estepa, el código lo trata como zona húmeda.':
     'Köppen calls this climate arid and the building code calls it humid: it is the summer rainfall band. What the app shows as a steppe climate, the code treats as a humid zone.',
   'Los dos sistemas coinciden en este punto.': 'The two systems agree at this point.',
@@ -2765,11 +2765,11 @@ export const en: Catalogo = {
     'The code advises against burned adobe outdoors “in climate zones with daily freeze-thaw cycles”, and here there are {cuantos} months that cross zero in both directions: {meses}.',
   'Zona climática {codigo}.': 'Climate zone {codigo}.',
   'En zona {codigo} el código pide barrera de vapor equivalente a clase III del lado interior del muro exterior, y sellar las penetraciones también por dentro. Es la única cláusula de estos códigos que se activa por zona climática.':
-    'In zone {codigo} the code requires a vapour barrier equivalent to class III on the inner side of the exterior wall, and penetrations sealed on the inside too. It is the only clause in these codes that is triggered by climate zone.',
+    'In zone {codigo} the code requires a vapor barrier equivalent to class III on the inner side of the exterior wall, and penetrations sealed on the inside too. It is the only clause in these codes that is triggered by climate zone.',
   'Con un índice de lluvia batiente de {dri} m²/s (exposición {clase}) la cláusula de protección contra la erosión deja de ser un trámite. La salida que los códigos nombran es revestir, estabilizar, o las dos.':
-    'With a driving rain index of {dri} m²/s ({clase} exposure) the clause on protection against erosion stops being a formality. The ways out the codes name are cladding, stabilising, or both.',
+    'With a driving rain index of {dri} m²/s ({clase} exposure) the clause on protection against erosion stops being a formality. The ways out the codes name are cladding, stabilizing, or both.',
   'La estabilización es precisamente la que levanta la exigencia de recubrimiento: con la prueba de absorción pasada, el código no pide protección adicional aunque la exposición sea alta.':
-    'Stabilisation is precisely what lifts the covering requirement: once the absorption test is passed, the code asks for no additional protection even if exposure is high.',
+    'Stabilization is precisely what lifts the covering requirement: once the absorption test is passed, the code asks for no additional protection even if exposure is high.',
   'Con esta exposición, el revoque de arcilla pide terminación de cal y las superficies horizontales su pendiente de 8 %: las dos cláusulas son del propio apéndice.':
     'With this exposure, clay render needs a lime finish and horizontal surfaces need their 8% slope: both clauses are from the appendix itself.',
   'Lo que los códigos piden acá es proteger el muro del agua, y el alero es la pieza que lo hace. acequia lo dimensiona en el panel Solar, con el rumbo de la pared.':
@@ -2780,22 +2780,22 @@ export const en: Catalogo = {
     'These codes are from the United States, because those are the ones that publish these techniques with the method in plain view. Local rules prevail, and raw earth is flatly forbidden in more than one municipal code: before designing, you have to ask.',
 
   // ── 2d-13 · Las ocho técnicas y lo que el código les fija ───────────────────
-  'Adobe sin estabilizar': 'Unstabilised adobe',
+  'Adobe sin estabilizar': 'Unstabilized adobe',
   'Hasta dos pisos. La altura de cada muro sale de la tabla 1, por espesor y por Sds.':
-    'Up to two storeys. The height of each wall comes from table 1, by thickness and by Sds.',
+    'Up to two stories. The height of each wall comes from table 1, by thickness and by Sds.',
   'Prohibido dentro de las primeras 4 pulgadas (10 cm) sobre el nivel del piso terminado: ahí va adobe estabilizado o mampostería impermeable.':
-    'Forbidden within the first 4 inches (10 cm) above finished floor level: stabilised adobe or waterproof masonry goes there.',
+    'Forbidden within the first 4 inches (10 cm) above finished floor level: stabilized adobe or waterproof masonry goes there.',
   'Resistencia a compresión media mínima de 300 psi (2,07 MPa), con una muestra de cinco que puede bajar a 250.':
     'Minimum mean compressive strength of 300 psi (2.07 MPa), with one sample in five allowed to drop to 250.',
   'El muro exterior sin estabilizar necesita revoque, y si el revoque es a base de portland hay que protegerlo con fieltro asfáltico y malla.':
-    'An unstabilised exterior wall needs render, and if the render is Portland-based it has to be protected with asphalt felt and mesh.',
-  'Adobe estabilizado': 'Stabilised adobe',
+    'An unstabilized exterior wall needs render, and if the render is Portland-based it has to be protected with asphalt felt and mesh.',
+  'Adobe estabilizado': 'Stabilized adobe',
   'La prueba es concreta: un cubo seco de 4 pulgadas no puede ganar más del 2,5 % de su peso en siete días sobre una superficie porosa saturada.':
     'The test is concrete: a dry 4-inch cube cannot gain more than 2.5% of its weight in seven days on a saturated porous surface.',
   'Si pasa esa prueba, el muro exterior «requiere no additional protection»: no hace falta revoque cementicio ni ningún recubrimiento impermeable.':
     'If it passes that test, the exterior wall “requires no additional protection”: neither cement render nor any waterproof covering is needed.',
   'Mismos límites de altura y de resistencia que el adobe sin estabilizar.':
-    'Same height and strength limits as unstabilised adobe.',
+    'Same height and strength limits as unstabilized adobe.',
   'Adobe quemado': 'Burned adobe',
   'Es adobe curado en horno a baja temperatura. El código advierte que no suele quedar lo bastante denso para ser a prueba de heladas.':
     'It is adobe cured in a kiln at low temperature. The code warns that it is not usually dense enough to be frost-proof.',
@@ -2806,25 +2806,25 @@ export const en: Catalogo = {
     'It uses the same height table (table 1) as adobe and rammed earth.',
   'El suelo no puede llevar piedra de más de 1½ pulgada ni más del 2 % de sales solubles.':
     'The soil cannot contain stone larger than 1½ inches or more than 2% of soluble salts.',
-  'Tapial sin estabilizar': 'Unstabilised rammed earth',
+  'Tapial sin estabilizar': 'Unstabilized rammed earth',
   'Muro exterior de 18 pulgadas (46 cm) como mínimo. La excepción son los muros de masa solar tipo trombe, que bajan a 10 pulgadas.':
     'Exterior wall of at least 18 inches (46 cm). The exception is Trombe-type solar mass walls, which go down to 10 inches.',
   'Resistencia última mínima de 300 psi, estabilizado o no.':
-    'Minimum ultimate strength of 300 psi, stabilised or not.',
+    'Minimum ultimate strength of 300 psi, stabilized or not.',
   'Mientras se construye, hay que tapar el muro al final de cada jornada y antes de cualquier pronóstico de lluvia.':
     'During construction, the wall has to be covered at the end of each working day and ahead of any rain forecast.',
   'La primera tongada arranca con tapial estabilizado u hormigón de 2.500 psi, 3½ pulgadas sobre el nivel del piso.':
-    'The first lift starts with stabilised rammed earth or 2,500 psi concrete, 3½ inches above floor level.',
-  'Tapial estabilizado': 'Stabilised rammed earth',
+    'The first lift starts with stabilized rammed earth or 2,500 psi concrete, 3½ inches above floor level.',
+  'Tapial estabilizado': 'Stabilized rammed earth',
   'Los muros plenamente estabilizados «may be left unprotected from the elements»: ni se tapan en obra ni se revocan después.':
-    'Fully stabilised walls “may be left unprotected from the elements”: they are neither covered on site nor rendered afterwards.',
+    'Fully stabilized walls “may be left unprotected from the elements”: they are neither covered on site nor rendered afterward.',
   'No se puede estabilizar con emulsión asfáltica.':
-    'It cannot be stabilised with asphalt emulsion.',
+    'It cannot be stabilized with asphalt emulsion.',
   'Mismo espesor mínimo y misma resistencia que el tapial sin estabilizar.':
-    'Same minimum thickness and same strength as unstabilised rammed earth.',
+    'Same minimum thickness and same strength as unstabilized rammed earth.',
   'Cob (adobe monolítico)': 'Cob (monolithic adobe)',
   'Un solo piso y 20 pies (6,10 m) de altura de edificio como máximo.':
-    'A single storey and a maximum building height of 20 feet (6.10 m).',
+    'A single story and a maximum building height of 20 feet (6.10 m).',
   'Categorías de diseño sísmico A, B y C solamente, salvo cálculo aprobado.':
     'Seismic design categories A, B and C only, unless an engineered design is approved.',
   'Espesor de muro no menor a 10 pulgadas (25 cm) ni mayor a 24 pulgadas (61 cm) en los dos tercios superiores.':
@@ -2839,7 +2839,7 @@ export const en: Catalogo = {
   'Densidad seca mínima de 6,5 lb/pie³ (104 kg/m³).':
     'Minimum dry density of 6.5 lb/ft³ (104 kg/m³).',
   'Nada con menos de 3 perms sobre un muro de fardos: prohibidas las barreras de vapor clase I y II.':
-    'Nothing below 3 perms on a bale wall: class I and II vapour barriers are forbidden.',
+    'Nothing below 3 perms on a bale wall: class I and II vapor barriers are forbidden.',
   'Los fardos tienen que estar a 20 cm (8 pulgadas) del suelo como mínimo.':
     'Bales have to be at least 20 cm (8 inches) off the ground.',
   'Las superficies horizontales expuestas —antepechos, nichos, contrafuertes— con pendiente de 1:12 (8 %) para afuera.':
@@ -2932,11 +2932,11 @@ export const en: Catalogo = {
   'Sección {area} m² · {vol} m³ de movimiento de suelo.':
     'Section {area} m² · {vol} m³ of earthworks.',
   'Con el tope de profundidad elegido la zanja entra *{pct} %* del agua interceptada (haría falta una sección de {req} m²). El excedente rebalsa hacia el swale de abajo.':
-    'With the depth limit you chose, the ditch holds *{pct}%* of the water intercepted (it would need a section of {req} m²). The excess overflows towards the swale below.',
+    'With the depth limit you chose, the ditch holds *{pct}%* of the water intercepted (it would need a section of {req} m²). The excess overflows toward the swale below.',
   'Bajá la separación de esta parcela a {m} m: entra en el rango del criterio y cada zanja recibe menos agua.':
     'Lower this parcel\'s spacing to {m} m: it is within the criterion\'s range and each ditch receives less water.',
   'Achicar la separación no alcanza sin salirse del criterio (mínimo {min} m). Subí la profundidad máxima o aceptá el rebalse controlado hacia el swale de abajo.':
-    'Tightening the spacing is not enough without leaving the criterion (minimum {min} m). Raise the maximum depth or accept controlled overflow towards the swale below.',
+    'Tightening the spacing is not enough without leaving the criterion (minimum {min} m). Raise the maximum depth or accept controlled overflow toward the swale below.',
   'Tiempo de vaciado': 'Emptying time',
   '{h} h para infiltrar la zanja llena': '{h} h to infiltrate the full ditch',
   'Ksat del perfil {perfil} mm/h, de diseño {diseno} mm/h (factor de seguridad 2: en campo siempre infiltra menos que en la estimación).':
@@ -3043,7 +3043,7 @@ export const en: Catalogo = {
   // ── 2d-16 · Dónde no va ─────────────────────────────────────────────────────
   'Dónde no va': 'Where not to build',
   'Hace falta el relieve fino del predio. Se baja solo al prender las curvas de nivel o al calcular la topografía: la grilla del master plan son 10 × 10 celdas y con eso no se puede medir un retiro de diez metros.':
-    'The detailed terrain of the site is needed. It downloads on its own when you turn on contour lines or calculate the topography: the master plan grid is 10 × 10 cells and a ten-metre setback cannot be measured with that.',
+    'The detailed terrain of the site is needed. It downloads on its own when you turn on contour lines or calculate the topography: the master plan grid is 10 × 10 cells and a ten-meter setback cannot be measured with that.',
   'El relieve de este predio tiene menos de veinte nodos con dato: por debajo de eso la acumulación no describe un terreno, describe el recorte.':
     'The terrain of this site has fewer than twenty nodes with data: below that, accumulation does not describe a piece of land, it describes the clip.',
   'Superficie que admite construir': 'Area where building is possible',
@@ -3051,7 +3051,7 @@ export const en: Catalogo = {
   'El {pct} % del predio, medido sobre la grilla densa con un paso de *{paso} m*. Son reglas de sí o no, no un puntaje.':
     '{pct}% of the site, measured on the dense grid with a spacing of *{paso} m*. These are yes-or-no rules, not a score.',
   'Este cálculo está corriendo sobre la grilla gruesa, con celdas de *{paso} m*, y el retiro más chico que pide la norma mide {minimo} m: no se puede medir un retiro de diez metros con una regla de {redondo}. Prendé las *curvas de nivel* en el mapa y la app baja el relieve fino; el bloque se recalcula solo.':
-    'This calculation is running on the coarse grid, with cells of *{paso} m*, and the smallest setback the standard asks for is {minimo} m: a ten-metre setback cannot be measured with a {redondo} ruler. Turn on *contour lines* on the map and the app downloads the detailed terrain; the block recalculates on its own.',
+    'This calculation is running on the coarse grid, with cells of *{paso} m*, and the smallest setback the standard asks for is {minimo} m: a ten-meter setback cannot be measured with a {redondo} ruler. Turn on *contour lines* on the map and the app downloads the detailed terrain; the block recalculates on its own.',
   'Qué saca cada regla': 'What each rule takes out',
   'Ninguna regla descarta nada en este predio.': 'No rule excludes anything on this site.',
   'Las dos reglas se pueden cambiar': 'Both rules can be changed',
@@ -3077,7 +3077,7 @@ export const en: Catalogo = {
   '*La posición en el paisaje.* La fuente pide evitar vaguadas y depresiones y preferir laderas convexas. Dos laderas con *la misma pendiente* se comportan al revés según sean cóncavas o convexas, y una tabla que sólo mira pendiente no puede ver eso. El umbral de clase es la desviación típica del propio índice en este predio, no un número fijo.':
     '*The position in the landscape.* The source asks to avoid valley lines and depressions and to prefer convex hillsides. Two hillsides with *the same slope* behave in opposite ways depending on whether they are concave or convex, and a table that only looks at slope cannot see that. The class threshold is the standard deviation of the index itself on this site, not a fixed number.',
   '*Lo que este bloque no puede resolver.* El retiro necesita metros y la fuente global de relieve da treinta: el borde de la banda tiene una incertidumbre de ±{borde} m, que con un modelo global es más que el propio retiro mínimo. Y la pendiente de camino se juzga con el paso *efectivo* ({efectivo} m), porque el error publicado está en metros y muestrear más fino la misma fuente la empeora en vez de mejorarla. Las dos reglas piden resoluciones opuestas y el mismo modelo no puede dar las dos; donde hay DEM nacional el problema desaparece.':
-    '*What this block cannot resolve.* The setback needs metres and the global terrain source gives thirty: the edge of the band has an uncertainty of ±{borde} m, which with a global model is more than the minimum setback itself. And road slope is judged with the *effective* spacing ({efectivo} m), because the published error is in metres and sampling the same source more finely makes it worse instead of better. The two rules ask for opposite resolutions and the same model cannot give both; where there is a national DEM the problem disappears.',
+    '*What this block cannot resolve.* The setback needs meters and the global terrain source gives thirty: the edge of the band has an uncertainty of ±{borde} m, which with a global model is more than the minimum setback itself. And road slope is judged with the *effective* spacing ({efectivo} m), because the published error is in meters and sampling the same source more finely makes it worse instead of better. The two rules ask for opposite resolutions and the same model cannot give both; where there is a national DEM the problem disappears.',
   '*Lo que no mira.* Napa freática, mancha de inundación de un río, amenaza sísmica, estabilidad de ladera, servidumbres, líneas de alta tensión y límites catastrales.':
     '*What it does not look at.* Water table, river flood extent, seismic hazard, hillside stability, easements, high-voltage lines and cadastral boundaries.',
   'El cauce': 'The channel',
@@ -3098,7 +3098,7 @@ export const en: Catalogo = {
   'Otras trazas del predio': 'Other routes on the site',
   'Cargando cotas del terreno…': 'Loading ground elevations…',
   'Marcar esta traza como red de {servicio} (se dibuja en su color)':
-    'Mark this route as a {servicio} network (it is drawn in its colour)',
+    'Mark this route as a {servicio} network (it is drawn in its color)',
   'Cargar cotas del DEM': 'Load elevations from the DEM',
   'Origen: fin → inicio (invertir)': 'Origin: end → start (reverse)',
   'Origen: inicio → fin (invertir)': 'Origin: start → end (reverse)',
@@ -3216,13 +3216,13 @@ export const en: Catalogo = {
   // ── 2d-18 · El análisis de suelo ────────────────────────────────────────────
   'Análisis de suelo': 'Soil analysis',
   'Agregá mojones al terreno para analizar su suelo.':
-    'Add markers to the land to analyse its soil.',
-  'Centroide del predio': 'Centre of the site',
+    'Add markers to the land to analyze its soil.',
+  'Centroide del predio': 'Center of the site',
   'Piso global: ISRIC SoilGrids v2.0, grilla de {paso}; donde hay relevamiento nacional de campo se usa ése. Valores orientativos — no reemplazan análisis de laboratorio.':
     'Global baseline: ISRIC SoilGrids v2.0, {paso} grid; where there is a national field survey, that one is used. Indicative values — they do not replace laboratory analysis.',
   'Consultando SoilGrids…': 'Querying SoilGrids…',
   'Actualizar datos': 'Refresh data',
-  'Analizar suelo': 'Analyse soil',
+  'Analizar suelo': 'Analyze soil',
   'pH': 'pH',
   'Carbono org.': 'Organic C',
   'Fertilidad': 'Fertility',
@@ -3280,7 +3280,7 @@ export const en: Catalogo = {
   '{lluvia} mm de lluvia contra {etp} mm que el sol y el aire pueden evaporar · {intensidad}.':
     '{lluvia} mm of rainfall against {etp} mm that sun and air can evaporate · {intensidad}.',
   '*La arcilla bajó.* La capa {capa} tiene {razon} veces la arcilla de la superficie. Eso es el agua arrastrando arcilla hacia abajo durante mucho tiempo, y donde se deposita arma una capa más pesada que frena el agua y las raíces.':
-    '*The clay moved down.* The {capa} layer has {razon} times the clay of the surface. That is water carrying clay downwards over a long time, and where it settles it builds a heavier layer that holds back water and roots.',
+    '*The clay moved down.* The {capa} layer has {razon} times the clay of the surface. That is water carrying clay downward over a long time, and where it settles it builds a heavier layer that holds back water and roots.',
   'Es una sospecha, no un diagnóstico.': 'It is a suspicion, not a diagnosis.',
   'El criterio del horizonte argílico de la taxonomía del USDA pide un aumento de al menos 1,2× y que ocurra dentro de 30 cm verticales, sobre horizontes descriptos a campo. Acá se compara entre las seis profundidades fijas de la fuente, que ya vienen suavizadas. Confirmarlo requiere abrir una calicata.':
     'The argillic horizon criterion in the USDA taxonomy asks for an increase of at least 1.2× and for it to occur within 30 cm vertically, on horizons described in the field. Here the comparison is between the source\'s six fixed depths, which are already smoothed. Confirming it means opening a test pit.',
@@ -3296,21 +3296,21 @@ export const en: Catalogo = {
   'Este suelo lo construyó algo que no es la vegetación de arriba':
     'Something other than the vegetation above built this soil',
   'Carbono en los primeros 20 cm': 'Carbon in the top 20 cm',
-  'del primer metro': 'of the first metre',
+  'del primer metro': 'of the first meter',
   'Stock 0–100 cm': 'Stock 0–100 cm',
   'de carbono orgánico': 'of organic carbon',
   'La referencia son 2.700 perfiles, no este predio.':
     'The reference is 2,700 profiles, not this site.',
   'Jobbágy y Jackson (2000) midieron que del carbono del primer metro está en los primeros 20 cm cerca del 50 % en bosques, el 42 % en pastizales y el 33 % en matorrales. Acá se compara contra esos valores. La distribución dice quién puso el carbono, no qué especie había: un suelo arado durante décadas puede haber perdido la firma original.':
-    'Jobbágy and Jackson (2000) measured that, of the carbon in the first metre, the top 20 cm hold about 50% in forests, 42% in grasslands and 33% in shrublands. Here it is compared against those values. The distribution says who put the carbon there, not which species there was: a soil ploughed for decades may have lost its original signature.',
+    'Jobbágy and Jackson (2000) measured that, of the carbon in the first meter, the top 20 cm hold about 50% in forests, 42% in grasslands and 33% in shrublands. Here it is compared against those values. The distribution says who put the carbon there, not which species there was: a soil plowed for decades may have lost its original signature.',
   'Ver las fuentes de esta sección': 'See the sources for this section',
   'Cerrar las fuentes': 'Close the sources',
   'Perfil del suelo · 0–200 cm': 'Soil profile · 0–200 cm',
   'Franja izquierda a escala de profundidad (cm). Color por textura; mm = agua útil de cada capa.':
-    'Left strip to depth scale (cm). Colour by texture; mm = available water in each layer.',
+    'Left strip to depth scale (cm). Color by texture; mm = available water in each layer.',
   'Baja': 'Low',
   'Poca reserva de agua en el suelo. Riego frecuente y en dosis chicas; priorizar materia orgánica y mulching para aumentar retención.':
-    'Little water stored in the soil. Irrigate often and in small doses; prioritise organic matter and mulching to raise retention.',
+    'Little water stored in the soil. Irrigate often and in small doses; prioritize organic matter and mulching to raise retention.',
   'Moderada': 'Moderate',
   'Reserva de agua media. Permite intervalos de riego razonables; cobertura para reducir evaporación.':
     'Medium water storage. It allows reasonable irrigation intervals; keep the soil covered to reduce evaporation.',
@@ -3344,7 +3344,7 @@ export const en: Catalogo = {
     'Good range. Watch the availability of Zn, Fe and Mn.',
   'Alcalino': 'Alkaline',
   'Puede limitar micronutrientes. Enmiendas con azufre o materia org.':
-    'May limit micronutrients. Amend with sulphur or organic matter.',
+    'May limit micronutrients. Amend with sulfur or organic matter.',
   'Muy alcalino': 'Very alkaline',
   'Riesgo de sodicidad. Consultar especialista.': 'Risk of sodicity. Consult a specialist.',
   'Muy bajo': 'Very low',
@@ -3365,7 +3365,7 @@ export const en: Catalogo = {
   'Buena estructura. Equilibrio entre retención de agua, drenaje y aireación.':
     'Good structure. Balance between water retention, drainage and aeration.',
   'Condiciones favorables. Mantener prácticas actuales.':
-    'Favourable conditions. Keep up current practices.',
+    'Favorable conditions. Keep up current practices.',
   'Media': 'Medium',
   'Potencial productivo con manejo orgánico y correcciones puntuales.':
     'Productive potential with organic management and specific corrections.',
@@ -3374,13 +3374,13 @@ export const en: Catalogo = {
   'Encalar con calcita o dolomita para subir pH a 6,0–6,5.':
     'Lime with calcite or dolomite to raise the pH to 6.0–6.5.',
   'Aplicar azufre elemental o materia orgánica ácida para bajar pH.':
-    'Apply elemental sulphur or acid organic matter to lower the pH.',
+    'Apply elemental sulfur or acid organic matter to lower the pH.',
   'Incorporar compost maduro, abonos verdes y coberturas permanentes.':
     'Add mature compost, green manures and permanent cover crops.',
   'Aumentar materia orgánica para mejorar retención de agua.':
     'Increase organic matter to improve water retention.',
   'Subsolado o biofumigación para romper piso de arado. Evitar labranza en húmedo.':
-    'Subsoiling or biofumigation to break the plough pan. Avoid tilling when wet.',
+    'Subsoiling or biofumigation to break the plow pan. Avoid tilling when wet.',
   'Incorporar leguminosas fijadoras de N₂ (abono verde o consociación).':
     'Bring in N₂-fixing legumes (green manure or intercropping).',
   'Suelo en buen estado. Mantener coberturas y aporte orgánico anual.':
@@ -3519,7 +3519,7 @@ export const en: Catalogo = {
   'La *curva número* es un índice de 30 a 98 que resume, en un solo valor, cuánta lluvia se va por arriba y cuánta entra en el suelo. Lo armó el Servicio de Conservación de Suelos de Estados Unidos cruzando el tipo de suelo con lo que hay plantado encima. *30* es monte sobre arena: se chupa casi todo. *98* es hormigón: no entra nada. No es un porcentaje y no se lee como tal.':
     'The *curve number* is an index from 30 to 98 that sums up, in a single value, how much rain runs off the top and how much goes into the soil. The United States Soil Conservation Service built it by crossing the soil type with what is planted on it. *30* is woodland on sand: almost everything soaks in. *98* is concrete: nothing goes in. It is not a percentage and is not read as one.',
   'Del CN sale *S*, que sí está en milímetros y es la parte que se entiende: cuánta agua puede guardar este suelo antes de que empiece a correr. S = 25.400 / {cn} − 254 = *{s} mm*.':
-    'From the CN comes *S*, which is in millimetres and is the part that makes sense: how much water this soil can hold before it starts to run. S = 25,400 / {cn} − 254 = *{s} mm*.',
+    'From the CN comes *S*, which is in millimeters and is the part that makes sense: how much water this soil can hold before it starts to run. S = 25,400 / {cn} − 254 = *{s} mm*.',
   'De esos, los primeros *{ia} mm* —el 20 % de S— se van en mojar el pasto, llenar los charcos y humedecer la superficie *antes* de que escurra una gota. Por eso una llovizna no hace nada y esta tormenta de {precip} mm escurre {escurre} mm: no es que se pierda el {resto} % en el aire, es que el suelo se lo queda.':
     'Of those, the first *{ia} mm* —20% of S— go into wetting the grass, filling the puddles and dampening the surface *before* a single drop runs off. That is why a drizzle does nothing and this {precip} mm storm runs off {escurre} mm: the other {resto}% is not lost into the air, the soil keeps it.',
   'Un CN más alto no es «peor»: es un suelo más duro o una cobertura más rala. La manera de bajarlo es cobertura viva, materia orgánica y menos compactación — y eso baja el pico y el volumen a la vez.':
@@ -3554,16 +3554,16 @@ export const en: Catalogo = {
   'Metal corrugado, con cabecero': 'Corrugated metal, with headwall',
   'Chapa corrugada contra un cabecero de hormigón o mampostería. Es la boca razonable de un caño de chapa: el mismo caño saliente pierde casi el doble.':
     'Corrugated sheet against a concrete or masonry headwall. It is the sensible inlet for a metal pipe: the same pipe projecting loses almost twice as much.',
-  'Metal corrugado, cortado al talud': 'Corrugated metal, mitred to the batter',
+  'Metal corrugado, cortado al talud': 'Corrugated metal, mitered to the batter',
   'La boca cortada en diagonal siguiendo el talud del terraplén. Es la única donde la pendiente SUMA carga en vez de restarla.':
     'The inlet cut on a diagonal following the embankment batter. It is the only one where the slope ADDS head instead of taking it away.',
   'Metal corrugado, saliente sin cabecero': 'Corrugated metal, projecting, no headwall',
   'El caño de chapa asomando del terraplén. Es la peor boca de la tabla: ke = 0,9 contra 0,2 de una campana.':
     'The metal pipe sticking out of the embankment. It is the worst inlet in the table: ke = 0.9 against 0.2 for a socket end.',
-  'Anillo biselado a 45°': 'Bevelled ring at 45°',
+  'Anillo biselado a 45°': 'Beveled ring at 45°',
   'Un anillo de hormigón biselado en la boca. Es obra extra, y a cambio tiene el mismo ke que una campana sobre un caño de chapa.':
-    'A bevelled concrete ring at the inlet. It is extra work, and in exchange it has the same ke as a socket end on a metal pipe.',
-  'Anillo biselado a 33,7°': 'Bevelled ring at 33.7°',
+    'A beveled concrete ring at the inlet. It is extra work, and in exchange it has the same ke as a socket end on a metal pipe.',
+  'Anillo biselado a 33,7°': 'Beveled ring at 33.7°',
   'El bisel más tendido. Es la boca más eficiente de la tabla A.1 para sección circular.':
     'The flattest bevel. It is the most efficient inlet in table A.1 for a circular section.',
   'Diámetro': 'Diameter',
@@ -3588,7 +3588,7 @@ export const en: Catalogo = {
   'Con pendiente cero el caño no desagota solo: el método supone una pendiente de escurrimiento y abajo de ~0,5 % conviene revisar el nivel de salida a mano.':
     'With zero slope the pipe does not drain by itself: the method assumes a flow slope, and below ~0.5% the outlet level should be checked by hand.',
   'Queda en la zona de transición de las ecuaciones: acequia toma la rama más desfavorable.':
-    'It falls in the transition zone of the equations: acequia takes the more unfavourable branch.',
+    'It falls in the transition zone of the equations: acequia takes the more unfavorable branch.',
   'Embalsa {veces} veces el diámetro arriba del cruce; las reparticiones de caminos suelen no admitir más de {tope}.':
     'It holds water {veces} times the diameter above the crossing; road authorities usually allow no more than {tope}.',
   'El control de salida se calculó con la aproximación de HDS-5, que vale hasta 0,75 del diámetro; abajo de eso haría falta cálculo de remanso.':
@@ -3604,7 +3604,7 @@ export const en: Catalogo = {
 
   // ── La pantalla: el keypoint ────────────────────────────────────────────────
   'Keyline desde topografía': 'Keyline from topography',
-  'Analizando relieve…': 'Analysing terrain…',
+  'Analizando relieve…': 'Analyzing terrain…',
   'Detectar keypoint y keylines': 'Detect keypoint and keylines',
   'Keypoint ~{cota} m': 'Keypoint ~{cota} m',
   'Pend. arriba': 'Slope above',
@@ -3612,9 +3612,9 @@ export const en: Catalogo = {
   'Guías aplicadas al plano ✓': 'Guides applied to the plan ✓',
   'Aplicar {cuantas} guías + keypoint al plano': 'Apply {cuantas} guides + keypoint to the plan',
   'Las guías van a su propia capa («Keyline — guías»), no a la lista de caminos: son líneas de referencia para arar y orientar cultivos, no trazas para transitar. El keypoint sí queda como pin.':
-    'The guides go to their own layer (“Keyline — guides”), not to the list of roads: they are reference lines for ploughing and orienting crops, not routes to travel. The keypoint does stay as a pin.',
+    'The guides go to their own layer (“Keyline — guides”), not to the list of roads: they are reference lines for plowing and orienting crops, not routes to travel. The keypoint does stay as a pin.',
   'Además, colocarlas como caminos (si alguna se va a transitar)':
-    'Also add them as roads (if any will be travelled)',
+    'Also add them as roads (if any will be traveled)',
 
   // ── La pantalla: el patrón de cultivo ───────────────────────────────────────
   'Patrón de cultivo por parcela': 'Cultivation pattern by field',
@@ -3633,14 +3633,14 @@ export const en: Catalogo = {
   'de ahí sale la maniobra': 'this sets the headland',
   'Pareo': 'Parallel runs',
   'los dos lados': 'both sides',
-  'hacia arriba': 'upwards',
-  'hacia abajo': 'downwards',
+  'hacia arriba': 'upward',
+  'hacia abajo': 'downward',
   'Redondeo': 'Rounding',
   'm de radio en los vértices': 'm of radius at the vertices',
   'Primero se simplifica la directriz a las formas principales del terreno y después se redondea: son dos pasos distintos y en ese orden. Suavizar sin simplificar deja los cincuenta vértices de la curva y el offset arrastra cada ondulación; y el redondeo tiene que ser *un radio acotado* y no un corte de esquina proporcional al tramo, porque sobre una directriz de tres vértices eso se come media arma y da vuelta la deriva. El radio por defecto es el ancho del implemento, que es más o menos lo que la máquina puede girar.':
     'First the guide line is simplified to the main shapes of the land and then it is rounded: they are two separate steps and in that order. Smoothing without simplifying leaves the fifty vertices of the contour and the offset carries every ripple along; and the rounding has to be *a bounded radius* and not a corner cut proportional to the segment, because on a guide line with three vertices that eats half of each arm and reverses the drift. The default radius is the width of the implement, which is more or less what the machine can turn.',
   'Del lado del pareo las fuentes no coinciden: Yeomans pide parear hacia arriba en los lomos y hacia abajo en las vertientes por debajo de la keyline, porque de cada lado la deriva sale con el signo contrario; Pavlov dice que con una directriz bien elegida se cubren los dos a la vez. El default son los dos y abajo figura qué fracción terminó derivando para el lado que corresponde.':
-    'On which side to run parallel the sources do not agree: Yeomans asks for running parallel upwards on the ridges and downwards on the drainage lines below the keyline, because on each side the drift comes out with the opposite sign; Pavlov says that with a well-chosen guide line both are covered at once. The default is both, and below you can see what fraction ended up drifting to the right side.',
+    'On which side to run parallel the sources do not agree: Yeomans asks for running parallel upward on the ridges and downward on the drainage lines below the keyline, because on each side the drift comes out with the opposite sign; Pavlov says that with a well-chosen guide line both are covered at once. The default is both, and below you can see what fraction ended up drifting to the right side.',
   'Este patrón se generó con los criterios anteriores: el offset salía de la curva de nivel cruda y la calidad se puntuaba por la pendiente residual, o sea premiando lo contrario de lo que el método busca. *Las líneas que ya están en el plano no se tocaron* —son tuyas— pero el veredicto no se puede mostrar porque nunca se midió así. Volvé a calcular para medirlo contra la fuente.':
     'This pattern was generated with the earlier criteria: the offset came from the raw contour line and quality was scored by residual slope, in other words rewarding the opposite of what the method seeks. *The lines already on the plan were not touched* —they are yours— but the verdict cannot be shown because it was never measured this way. Calculate again to measure it against the source.',
   'Líneas': 'Lines',
@@ -3648,7 +3648,7 @@ export const en: Catalogo = {
   'Deriva media': 'Mean drift',
   'Maniobra': 'Headland',
   '{ladera}% hacia la ladera · pend. {pendiente}% · directriz de {vertices} vértices':
-    '{ladera}% towards the hillside · slope {pendiente}% · guide line with {vertices} vertices',
+    '{ladera}% toward the hillside · slope {pendiente}% · guide line with {vertices} vertices',
   '{cuantos} vértice(s) de la directriz piden hasta {giro}° de giro, más de los 50–55° que puede la mayoría de los tractores. A campo esos vértices no se trazan: hay que redondearlos o correr la directriz.':
     '{cuantos} vertex(es) of the guide line need a turn of up to {giro}°, more than the 50–55° most tractors can manage. Those vertices are not driven in the field: they have to be rounded or the guide line moved.',
   'Patrón aplicado al plano ✓': 'Pattern applied to the plan ✓',
@@ -3667,7 +3667,7 @@ export const en: Catalogo = {
   'Necesitás al menos 3 mojones.': 'You need at least 3 markers.',
   'No se detectó un valle claro para trazar keyline (terreno muy plano o uniforme).':
     'No clear valley was detected for drawing a keyline (land too flat or uniform).',
-  'Error al analizar la topografía.': 'Error analysing the topography.',
+  'Error al analizar la topografía.': 'Error analyzing the topography.',
   'Elegí una parcela.': 'Choose a field.',
   'No se pudo calcular el patrón (parcela muy chica o sin datos de elevación).':
     'The pattern could not be calculated (field too small or no elevation data).',
@@ -3691,7 +3691,7 @@ export const en: Catalogo = {
   ' · D8 se desvía {desvio}° de media acá': ' · D8 is off by {desvio}° on average here',
   'Por qué se mide así': 'Why it is measured this way',
   '*Por facetas triangulares y no por ocho rumbos.* El «hacia qué lado» del veredicto de arriba sale de una acumulación de flujo que manda toda el agua de cada celda a uno de sus ocho vecinos, separados por {separacion}°: una ladera que mira al {error}° se resuelve como si mirara al 0 o al 45. El método de las ocho facetas arma planos exactos por tres puntos y devuelve un ángulo continuo.':
-    '*By triangular facets and not by eight directions.* The “to which side” in the verdict above comes from a flow accumulation that sends all the water of each cell to one of its eight neighbours, {separacion}° apart: a hillside facing {error}° is resolved as if it faced 0 or 45. The eight-facet method builds exact planes through three points and returns a continuous angle.',
+    '*By triangular facets and not by eight directions.* The “to which side” in the verdict above comes from a flow accumulation that sends all the water of each cell to one of its eight neighbors, {separacion}° apart: a hillside facing {error}° is resolved as if it faced 0 or 45. The eight-facet method builds exact planes through three points and returns a continuous angle.',
   '*Fila por fila y no un promedio.* El estándar limita el grado de cada surco, uno por uno. Un surco entero fuera de grado pesa 1/N del largo del patrón, así que con 40 líneas diez pueden estar enteras fuera y el conjunto sigue leyéndose bien.':
     '*Row by row and not an average.* The standard limits the grade of each furrow, one by one. A whole furrow out of grade weighs 1/N of the length of the pattern, so with 40 lines ten can be entirely out and the whole still reads well.',
   '*Un surco puede tener toda su deriva en la banda y no desaguar.* Si baja hacia un punto de su propio recorrido, el agua se junta ahí. Por eso se mira el perfil entero y no el valor absoluto de cada tramo.':
@@ -3747,13 +3747,13 @@ export const en: Catalogo = {
   'El {pct} del patrón corre con más del {techo} % de pendiente a lo largo del surco. Pasado ese grado el surco deja de repartir agua y se convierte en un canal que erosiona: hay que arrancar una directriz nueva más arriba o más abajo en vez de estirar esta.':
     '{pct} of the pattern runs at more than {techo}% slope along the furrow. Past that grade the furrow stops spreading water and becomes a channel that erodes: a new guide line has to be started higher up or lower down instead of stretching this one.',
   'Sólo el {pct} del patrón lleva el agua hacia la ladera: el resto la lleva hacia la vertiente, que es lo contrario de lo que el método busca. Dos cosas lo producen y las dos tienen remedio publicado. Si es el lado del pareo, la directriz se parea hacia arriba en los lomos y hacia abajo en las vertientes por debajo de la keyline. Si el patrón da la vuelta por el vértice de la directriz —el fondo de la vertiente—, ahí el método no manda seguir de largo: la vertiente se trabaja en dos mitades, con el eje del valle como línea divisoria.':
-    'Only {pct} of the pattern takes the water towards the hillside: the rest takes it towards the drainage line, which is the opposite of what the method seeks. Two things cause it and both have a published remedy. If it is the side of the parallel runs, the guide line is run parallel upwards on the ridges and downwards on the drainage lines below the keyline. If the pattern turns around the vertex of the guide line —the bottom of the drainage line—, the method does not say to carry straight on there: the drainage line is worked in two halves, with the valley axis as the dividing line.',
+    'Only {pct} of the pattern takes the water toward the hillside: the rest takes it toward the drainage line, which is the opposite of what the method seeks. Two things cause it and both have a published remedy. If it is the side of the parallel runs, the guide line is run parallel upward on the ridges and downward on the drainage lines below the keyline. If the pattern turns around the vertex of the guide line —the bottom of the drainage line—, the method does not say to carry straight on there: the drainage line is worked in two halves, with the valley axis as the dividing line.',
   'Esto es laboreo en contorno, no patrón Keyline: el {pct} del largo corre con menos de {piso} %, así que el surco no mueve el agua de lugar. Sirve para frenar la erosión; no reparte agua de la vertiente a la ladera.':
     'This is contour cultivation, not a Keyline pattern: {pct} of the length runs at less than {piso}%, so the furrow does not move the water anywhere. It helps to stop erosion; it does not spread water from the drainage line to the hillside.',
   'Esto es laboreo en contorno, no patrón Keyline: el {pct} del largo corre sin pendiente apreciable, así que el surco no mueve el agua de lugar. Sirve para frenar la erosión; no reparte agua de la vertiente a la ladera.':
     'This is contour cultivation, not a Keyline pattern: {pct} of the length runs with no appreciable slope, so the furrow does not move the water anywhere. It helps to stop erosion; it does not spread water from the drainage line to the hillside.',
   'El {ladera} del patrón lleva el agua hacia la ladera y el {banda} corre con una pendiente dentro de la banda publicada ({min}–{max} %). Es lo que el método pide: sacar el agua del eje del valle y repartirla en el lomo.':
-    '{ladera} of the pattern takes the water towards the hillside and {banda} runs with a slope within the published band ({min}–{max}%). That is what the method asks for: taking water out of the valley axis and spreading it over the ridge.',
+    '{ladera} of the pattern takes the water toward the hillside and {banda} runs with a slope within the published band ({min}–{max}%). That is what the method asks for: taking water out of the valley axis and spreading it over the ridge.',
 
   // ── El motor: el keypoint y el patrón dibujado ──────────────────────────────
   // Para qué alcanza el relieve (`lib/nivelRelieve.ts`).
@@ -3839,7 +3839,7 @@ export const en: Catalogo = {
   // ── La cáscara del bloque ───────────────────────────────────────────────────
   'Camellón ancho con surco a pendiente': 'Graded broadbed and furrow',
   'La variante para *suelo expansivo*: camellones de un metro separados cada {paso} m, con el surco corriendo entre el 0,4 y el 0,8 % hasta un desagüe de parcela y un cauce de salida. En un vertisol el problema no es retener agua, es sacarla sin romper nada, y un surco al 0,2 % no drena: encharca.':
-    'The variant for *expansive soil*: broadbeds one metre wide spaced every {paso} m, with the furrow running at between 0.4 and 0.8% to a field drain and an outlet waterway. In a Vertisol the problem is not holding water, it is getting it out without breaking anything, and a furrow at 0.2% does not drain: it holds water.',
+    'The variant for *expansive soil*: broadbeds one meter wide spaced every {paso} m, with the furrow running at between 0.4 and 0.8% to a field drain and an outlet waterway. In a Vertisol the problem is not holding water, it is getting it out without breaking anything, and a furrow at 0.2% does not drain: it holds water.',
   'Trazando…': 'Drawing…',
   'Trazar el camellón y sus salidas': 'Draw the broadbed and its outlets',
   'Elegí la parcela arriba.': 'Choose the field above.',
@@ -3922,7 +3922,7 @@ export const en: Catalogo = {
   'El cauce de salida pide {ancho} m de ancho y {profundo} m de profundidad':
     'The outlet waterway needs {ancho} m of width and {profundo} m of depth',
   'Es la sección mínima para el pico de {caudal} m³/s de la tormenta de 10 años y 24 h, con el tapiz más pobre que se espera decidiendo el ancho. Mueve del orden de {suelo} m³ de suelo por cada metro de cauce. El detalle, los avisos de rango y las dos condiciones de estabilidad salen con la sección.':
-    'It is the minimum section for the {caudal} m³/s peak flow of the 10-year, 24 h storm, with the poorest sward expected deciding the width. It moves around {suelo} m³ of soil for each metre of waterway. The detail, the range warnings and the two stability conditions come with the section.',
+    'It is the minimum section for the {caudal} m³/s peak flow of the 10-year, 24 h storm, with the poorest sward expected deciding the width. It moves around {suelo} m³ of soil for each meter of waterway. The detail, the range warnings and the two stability conditions come with the section.',
   'El surco no termina en una salida': 'The furrow does not end in an outlet',
   'El desagüe trazado desde el final de los camellones no llega a un cauce dentro del área. Es exactamente la falla documentada del sistema tradicional: «no outside drainage is constructed to take the field water», y entonces el agua se queda en el surco. El camellón sin desagüe de parcela y cauce de salida no es una obra de drenaje: es una pileta alargada.':
     'The drain laid out from the end of the broadbeds does not reach a waterway inside the area. This is exactly the documented failure of the traditional system: “no outside drainage is constructed to take the field water”, and then the water stays in the furrow. A broadbed without a field drain and an outlet waterway is not a drainage work: it is a long pool.',
@@ -3935,7 +3935,7 @@ export const en: Catalogo = {
   'Esta planilla dice cuánto subir o bajar desde un mojón, y en un suelo que se hincha y se contrae esa cota se mueve con el agua.':
     'This sheet says how much to go up or down from a marker, and in a soil that swells and shrinks that elevation moves with the water.',
   'La extensibilidad lineal medida acá es de {lep} %, que sobre el primer metro son del orden de {cm} cm. Es una cota superior y no un pronóstico —se mide sobre un terrón sin confinar y llevado a seco de estufa, y se toma el máximo del perfil—, pero da el orden de magnitud.':
-    'The linear extensibility measured here is {lep}%, which over the first metre is around {cm} cm. It is an upper bound and not a forecast —it is measured on an unconfined clod taken to oven dryness, and the maximum of the profile is used—, but it gives the order of magnitude.',
+    'The linear extensibility measured here is {lep}%, which over the first meter is around {cm} cm. It is an upper bound and not a forecast —it is measured on an unconfined clod taken to oven dryness, and the maximum of the profile is used—, but it gives the order of magnitude.',
   'Cuánto se mueve se mide con la extensibilidad lineal del perfil, que acá no está medida: el diagnóstico salió de la actividad de la arcilla.':
     'How much it moves is measured with the linear extensibility of the profile, which is not measured here: the diagnosis came from clay activity.',
   'Replantear en seco y construir en húmedo no dan la misma cota. Dos consecuencias para la hoja: anotar en qué estado estaba el suelo el día que se llenó, y renivelar el mojón de referencia al empezar cada tramo en vez de arrastrar la cota del primero. Y una para la estaca: en seco la superficie está partida por grietas cada {min} a {max} cm y los prismas que quedan entre ellas están sueltos, así que una estaca clavada junto a una grieta no marca nada.':
@@ -3945,13 +3945,13 @@ export const en: Catalogo = {
   'Puede ser suelo expansivo: esta lista no cotiza la obra que este suelo pide':
     'May be expansive soil: this list does not price the work this soil needs',
   'Dos cosas que la lista no sabe. La primera: el diseño publicado para un suelo expansivo —camellón ancho con el surco a pendiente, desagües de parcela y cauces empastados— no tiene acá ningún renglón, porque lo que se cotiza es la obra que el proyecto dibujó. Si esa obra cambia, la lista cambia entera, y el detalle está en «Análisis de suelo». La segunda, antes de comprar para mover tierra: sobre vertisoles de Etiopía central las obras físicas de conservación dieron resultados «no muy significativos» para mucha mano de obra, y la recomendación publicada fue correr el énfasis al manejo agronómico —materia orgánica, fajas de pasto, cultivo en callejones— antes que a excavar. En este suelo conviene mirar dos veces el renglón de movimiento de suelo y una vez más el de semilla de cobertura.':
-    'Two things the list does not know. The first: the published design for an expansive soil —graded broadbed and furrow, field drains and grassed waterways— has no line here, because what is priced is the work the project drew. If that work changes, the whole list changes, and the detail is in “Soil analysis”. The second, before buying to move earth: on Vertisols in central Ethiopia physical conservation works gave “not very significant” results for a lot of labour, and the published recommendation was to shift the emphasis to agronomic management —organic matter, grass strips, alley cropping— rather than digging. On this soil it is worth looking twice at the earthworks line and once more at the cover seed line.',
+    'Two things the list does not know. The first: the published design for an expansive soil —graded broadbed and furrow, field drains and grassed waterways— has no line here, because what is priced is the work the project drew. If that work changes, the whole list changes, and the detail is in “Soil analysis”. The second, before buying to move earth: on Vertisols in central Ethiopia physical conservation works gave “not very significant” results for a lot of labor, and the published recommendation was to shift the emphasis to agronomic management —organic matter, grass strips, alley cropping— rather than digging. On this soil it is worth looking twice at the earthworks line and once more at the cover seed line.',
   'Suelo expansivo: acá los dos modos de equivocarse cuestan caro':
     'Expansive soil: here both ways of getting it wrong are expensive',
   'Puede ser suelo expansivo: acá los dos modos de equivocarse cuestan caro':
     'May be expansive soil: here both ways of getting it wrong are expensive',
   'En un suelo común, llegar con el suelo demasiado seco se arregla mojando por aspersión. Acá no: el agua se mete por las grietas y moja las capas hondas dejando la superficie seca, y para mojar de verdad un perfil agrietado hace falta una cantidad grande de lluvia. Y seco, este suelo es imposible de arar con tracción animal y puede ser difícil hasta con maquinaria pesada. Del otro lado, mojado es plástico y pegajoso, y la estructura de la superficie se destruye al pisarla: el laboreo sólo es posible dentro de un rango de humedad angosto. Entonces la ventana no es una banda ancha con los costados peores, es angosta de los dos lados, y el mes bueno es el hombro de la temporada: en el altiplano etíope se ara con las lluvias cortas del arranque, cuando la trabajabilidad es razonable, y no en el centro de la seca ni en el de la lluvia. Si el calendario de abajo deja un solo mes verde, en este suelo ese mes es más corto de lo que parece.':
-    'In an ordinary soil, arriving with the soil too dry is fixed by wetting it with sprinklers. Not here: the water goes in through the cracks and wets the deep layers while leaving the surface dry, and really wetting a cracked profile takes a large amount of rain. And dry, this soil is impossible to plough with draught animals and can be hard even with heavy machinery. On the other side, when wet it is plastic and sticky, and the surface structure is destroyed by treading on it: tillage is only possible within a narrow moisture range. So the window is not a wide band with worse edges, it is narrow on both sides, and the good month is the shoulder of the season: in the Ethiopian highlands people plough with the short rains at the start, when workability is reasonable, and not in the middle of the dry season or of the rains. If the calendar below leaves a single green month, on this soil that month is shorter than it looks.',
+    'In an ordinary soil, arriving with the soil too dry is fixed by wetting it with sprinklers. Not here: the water goes in through the cracks and wets the deep layers while leaving the surface dry, and really wetting a cracked profile takes a large amount of rain. And dry, this soil is impossible to plow with draft animals and can be hard even with heavy machinery. On the other side, when wet it is plastic and sticky, and the surface structure is destroyed by treading on it: tillage is only possible within a narrow moisture range. So the window is not a wide band with worse edges, it is narrow on both sides, and the good month is the shoulder of the season: in the Ethiopian highlands people plow with the short rains at the start, when workability is reasonable, and not in the middle of the dry season or of the rains. If the calendar below leaves a single green month, on this soil that month is shorter than it looks.',
   'El caudal queda afuera de las tablas publicadas':
     'The flow rate is outside the published tables',
   'Las tablas de diseño del capítulo cubren de {min} a {max} m³/s y acá el pico es de {pico} m³/s. Las ecuaciones no tienen ese corte y la sección está calculada con ellas, pero afuera de ese rango no hay una tabla impresa contra la cual contrastar el resultado. Para un cauce de parcela el caudal suele caer por abajo, que es el lado bueno: la sección sale chica y la gobierna el ancho mínimo de la máquina que la va a mantener, no la hidráulica.':
@@ -4019,7 +4019,7 @@ export const en: Catalogo = {
   'El CN, la tormenta y el coeficiente salen de datos del predio, no de supuestos.':
     'The CN, the storm and the coefficient come from site data, not from assumptions.',
   'El relieve llegó escalonado: {pct} % de los nodos repite la cota de su vecino':
-    'The terrain arrived in steps: {pct}% of the nodes repeat their neighbour\'s elevation',
+    'The terrain arrived in steps: {pct}% of the nodes repeat their neighbor\'s elevation',
   'El servicio devolvió una cota por nodo en vez del ráster: cada valor es el píxel más cercano, sin interpolar. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.':
     'The service returned one elevation per node instead of the raster: each value is the nearest pixel, with no interpolation. On those plateaus the flow model cannot find where the water runs down, so everything that depends on runoff —catchment, dam, erosion, swales, keyline— may come out empty or far below reality. Load the topography again in a few minutes: the terrain is requested again and, if the service responds, it arrives interpolated.',
   'La grilla se pidió más fina que la fuente y los valores llegaron repetidos en vez de interpolados. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.':
@@ -4045,7 +4045,7 @@ export const en: Catalogo = {
     'It was cut at the site boundary, so the contributing area —and with it the volume and the peak flow— is UNDERESTIMATED. Use “Extend to the real drainage divide” so that it goes up to the ridge line, even if it leaves the site.',
   'Grupo hidrológico elegido a mano': 'Hydrologic soil group chosen by hand',
   'El grupo define cuánta lluvia infiltra antes de escurrir: entre A y D, el mismo aguacero puede escurrir el triple. Analizá el suelo (pestaña Suelo) para que salga del perfil real.':
-    'The group defines how much rain infiltrates before running off: between A and D, the same downpour can run off three times as much. Analyse the soil (Soil tab) so that it comes from the real profile.',
+    'The group defines how much rain infiltrates before running off: between A and D, the same downpour can run off three times as much. Analyze the soil (Soil tab) so that it comes from the real profile.',
   'Tormenta de diseño puesta a mano ({mm} mm)': 'Design storm entered by hand ({mm} mm)',
   'Es un número tuyo, no el de tu lugar. Cargá Clima → Extremos y la lluvia sale del ajuste de Gumbel sobre la serie de tu ubicación: el vertedero se dimensiona con eso.':
     'It is your number, not the one for your place. Load Climate → Extremes and the rain comes from the Gumbel fit to the series at your location: the spillway is sized with that.',
@@ -4064,7 +4064,7 @@ export const en: Catalogo = {
   'En terreno tan llano el agua no se encauza: se extiende en lámina y tarda bastante más de lo que dice la fórmula. El tiempo de concentración queda CORTO y el caudal pico, alto. Sirve para dimensionar del lado seguro; no lo tomes como el caudal que va a pasar.':
     'On land this flat the water does not gather into channels: it spreads as a sheet and takes much longer than the formula says. The time of concentration comes out SHORT and the peak flow, high. It works for sizing on the safe side; do not take it as the flow that will pass.',
   'En pendientes así de fuertes la fórmula extrapola hacia arriba. Con una obra que no perdone, verificá el tiempo de concentración con el método de velocidades del NRCS (NEH-630, cap. 15).':
-    'On slopes this steep the formula extrapolates upwards. For a work with no margin for error, check the time of concentration with the NRCS velocity method (NEH-630, chap. 15).',
+    'On slopes this steep the formula extrapolates upward. For a work with no margin for error, check the time of concentration with the NRCS velocity method (NEH-630, chap. 15).',
   'Tiempo de concentración ajustado ×{factor}: {sin} → {con} min':
     'Time of concentration adjusted ×{factor}: {sin} → {con} min',
   'Kirpich se calibró en cuencas con cauce definido, y el agua desparramada sobre el suelo tarda alrededor del doble. El factor es el publicado (FHWA HEC-22; Rossmiller 1980), no un ajuste nuestro. Si el recorrido de tu cuenca va por una cuneta, una zanja o un arroyito ya formado, el factor no corresponde y el tc real está más cerca del valor sin ajustar.':
@@ -4072,9 +4072,9 @@ export const en: Catalogo = {
   'CN {cn} elegido a mano · la cobertura satelital da {cnPredio}':
     'CN {cn} chosen by hand · satellite land cover gives {cnPredio}',
   'La cobertura que elegiste escurre MÁS que la que ve el satélite sobre el predio. Si la cuenca cae mayormente adentro del lote, revisá la cobertura; si viene de campos vecinos con otro uso, está bien que difieran.':
-    'The cover you chose runs off MORE than the one the satellite sees on the site. If most of the catchment falls inside the site, check the cover; if it comes from neighbouring land with another use, it is fine for them to differ.',
+    'The cover you chose runs off MORE than the one the satellite sees on the site. If most of the catchment falls inside the site, check the cover; if it comes from neighboring land with another use, it is fine for them to differ.',
   'La cobertura que elegiste escurre MENOS que la que ve el satélite sobre el predio. Si la cuenca cae mayormente adentro del lote, revisá la cobertura; si viene de campos vecinos con otro uso, está bien que difieran.':
-    'The cover you chose runs off LESS than the one the satellite sees on the site. If most of the catchment falls inside the site, check the cover; if it comes from neighbouring land with another use, it is fine for them to differ.',
+    'The cover you chose runs off LESS than the one the satellite sees on the site. If most of the catchment falls inside the site, check the cover; if it comes from neighboring land with another use, it is fine for them to differ.',
   'El pico sale de una ráfaga de {dur} min a {intensidad} mm/h':
     'The peak flow comes from a {dur} min burst at {intensidad} mm/h',
   'El volumen es de todo el evento de 24 h; el caudal pico, no: lo produce la ráfaga corta que coincide con el tiempo de concentración. Como el clima sólo da la lámina diaria, esa ráfaga se desagrega con la ley potencia P(d) = P(24h)·(d/24)^0,30, que es la aproximación empírica clásica. Si conseguís curvas IDF de una estación cercana, mandan ellas.':
@@ -4096,7 +4096,7 @@ export const en: Catalogo = {
   'Infiltración del vaso asumida en {mm} mm/día':
     'Infiltration of the reservoir basin assumed at {mm} mm/day',
   'Es el valor típico de un vaso en suelo medio. Analizá el suelo (pestaña Suelo) y sabrás si el terreno retiene o si hay que impermeabilizar: entre un vaso arcilloso y uno arenoso, la pérdida cambia de 1 a 10.':
-    'It is the typical value for a basin in a medium soil. Analyse the soil (Soil tab) and you will know whether the land holds water or has to be sealed: between a clay basin and a sandy one, the loss changes from 1 to 10.',
+    'It is the typical value for a basin in a medium soil. Analyze the soil (Soil tab) and you will know whether the land holds water or has to be sealed: between a clay basin and a sandy one, the loss changes from 1 to 10.',
   'Suelo grupo A (arenoso): el vaso pierde agua': 'Group A soil (sandy): the basin loses water',
   'Con {mm} mm/día el modelo está siendo optimista para un suelo así — es de los que se vacían solos. Contá con impermeabilizar (arcilla compactada, bentonita o membrana) o subí la infiltración a 8–15 mm/día para ver el caso realista.':
     'With {mm} mm/day the model is being optimistic for a soil like this — it is one of those that empty on their own. Count on sealing it (compacted clay, bentonite or liner) or raise infiltration to 8–15 mm/day to see the realistic case.',
@@ -4117,7 +4117,7 @@ export const en: Catalogo = {
   'Puede ser suelo expansivo, y entonces el aporte anual está sobreestimado':
     'May be expansive soil, and then the annual inflow is overestimated',
   'No cambia el vaso —un suelo así retiene—: cambia el agua que llega. Lo que hay que hacer es bajar el coeficiente a mano hacia el extremo inferior y ver si la represa sigue aguantando; si no aguanta, el dato que decide no es un pozo de infiltración sino el escurrimiento medido de una temporada en el mismo predio.':
-    'The basin does not change —a soil like this holds water—: what changes is the water that arrives. What to do is lower the coefficient by hand towards the lower end and see whether the dam still holds; if it does not, the figure that decides is not an infiltration test pit but runoff measured over one season on the site itself.',
+    'The basin does not change —a soil like this holds water—: what changes is the water that arrives. What to do is lower the coefficient by hand toward the lower end and see whether the dam still holds; if it does not, the figure that decides is not an infiltration test pit but runoff measured over one season on the site itself.',
   'Acá el coeficiente de escorrentía es ANUAL': 'Here the runoff coefficient is ANNUAL',
   'Es la fracción de la lluvia del año que llega al vaso, y es bastante menor que el coeficiente de un aguacero (el que usan Swales y Cuenca). No los mezcles: con el de evento, la represa se llenaría en la pantalla tres veces de más.':
     'It is the fraction of the year\'s rain that reaches the basin, and it is much lower than the coefficient of a downpour (the one used by Swales and Catchment). Do not mix them up: with the event one, the dam would fill three times too much on screen.',
@@ -4130,7 +4130,7 @@ export const en: Catalogo = {
     'WorldCover arrives as percentages of the site, not cell by cell, so C shifts the severity thresholds for the whole site — it cannot point out which corner is bare.',
   'El mapa es relativo a ESTE predio': 'The map is relative to THIS site',
   'El índice se normaliza contra el propio terreno, así que siempre va a haber celdas en rojo aunque el lote entero sea suave (y al revés). Sirve para decidir dónde proteger primero adentro del predio, no para comparar un campo con otro.':
-    'The index is normalised against the land itself, so there will always be red cells even if the whole site is gentle (and vice versa). It is for deciding where to protect first within the site, not for comparing one piece of land with another.',
+    'The index is normalized against the land itself, so there will always be red cells even if the whole site is gentle (and vice versa). It is for deciding where to protect first within the site, not for comparing one piece of land with another.',
   'La pérdida en t/ha/año es una banda, no un número':
     'The loss in t/ha/year is a band, not a number',
   'A = R·K·LS·C·P. La erosividad R sale de una regresión global sobre la lluvia anual{lluvia}, K de la tabla de valores típicos por textura corregida por materia orgánica, y LS de la pendiente media y la longitud de ladera de cada clase sobre el DEM.':
@@ -4182,7 +4182,7 @@ export const en: Catalogo = {
   'Acá el techo de la banda es {techo} %, así que la banda publicada entra entera: apuntá al {min} a {max} % y no al piso de {piso} % del estándar.':
     'Here the limit of the band is {techo}%, so the published band fits entirely: aim for {min} to {max}% and not for the {piso}% floor of the standard.',
   'Y lo que el arado de cincel busca —abrir el perfil en profundidad— acá lo hace la contracción sola en cada estación seca: son grietas de 0,5 cm o más que abren y cierran con el agua y que, dice WRB, controlan la infiltración y la percolación incluso rellenas de material de la superficie. Eso es una consecuencia de la definición y no una medición: ensayos de arado Yeomans sobre vertisol no se encontraron publicados, así que el beneficio de pasarlo no se puede dar por hecho ni descartar.':
-    'And what the chisel plough is after —opening the profile in depth— is done here by shrinkage alone every dry season: these are cracks of 0.5 cm or more that open and close with the water and that, says WRB, control infiltration and percolation even when filled with material from the surface. That is a consequence of the definition and not a measurement: no published trials of the Yeomans plough on Vertisols were found, so the benefit of using it can be neither taken for granted nor ruled out.',
+    'And what the chisel plow is after —opening the profile in depth— is done here by shrinkage alone every dry season: these are cracks of 0.5 cm or more that open and close with the water and that, says WRB, control infiltration and percolation even when filled with material from the surface. That is a consequence of the definition and not a measurement: no published trials of the Yeomans plow on Vertisols were found, so the benefit of using it can be neither taken for granted nor ruled out.',
   'Acá {obra} puede ser exactamente el error': 'Here {obra} may be exactly the mistake',
   'En este paisaje el objetivo correcto no es interceptar el escurrimiento: es no interrumpirlo.':
     'In this landscape the right aim is not to intercept runoff: it is not to interrupt it.',
@@ -4196,12 +4196,12 @@ export const en: Catalogo = {
 
   // ── 2d-25 · La cortina rompevientos: la pantalla y su motor ─────────────────
   'Franja multiestrato de árboles y arbustos (varias alturas) que frena el viento de forma porosa. Diseñá su *ancho* y *altura* y el sistema calcula los metros de protección a sotavento.':
-    'A multi-layer strip of trees and shrubs (several heights) that slows the wind porously. Design its *width* and *height* and the system calculates the metres of protection to leeward.',
+    'A multi-layer strip of trees and shrubs (several heights) that slows the wind porously. Design its *width* and *height* and the system calculates the meters of protection to leeward.',
   'Cargá el terreno (al menos 3 mojones) para diseñar cortinas.':
     'Load the land (at least 3 markers) to design windbreaks.',
   'Ancho de la franja': 'Width of the strip',
   'Cuántos metros de ancho ocupa la plantación (varias hileras).':
-    'How many metres wide the planting is (several rows).',
+    'How many meters wide the planting is (several rows).',
   'Altura a la madurez (estrato más alto)': 'Height at maturity (tallest layer)',
   'Define el alcance del reparo: la protección llega a ~{factor}× la altura.':
     'Defines the reach of the shelter: protection extends to ~{factor}× the height.',
@@ -4215,7 +4215,7 @@ export const en: Catalogo = {
   '«Sugerir» ubica la cortina aguas arriba de tu casa (zona 0) para protegerla del viento.':
     '“Suggest” places the windbreak upwind of your house (zone 0) to protect it from the wind.',
   '«Sugerir» ubica la cortina aguas arriba del centro del predio para protegerlo del viento; marcá la zona 0 en Master Plan para apuntar a la casa.':
-    '“Suggest” places the windbreak upwind of the centre of the site to protect it from the wind; mark zone 0 in Master Plan to aim at the house.',
+    '“Suggest” places the windbreak upwind of the center of the site to protect it from the wind; mark zone 0 in Master Plan to aim at the house.',
   'm de cortina': 'm of windbreak',
   'm protegidos': 'm protected',
   'ha resguardadas': 'ha sheltered',
@@ -4300,7 +4300,7 @@ export const en: Catalogo = {
   'Al mediodía solar el sol está a {elevacion}° y la sombra queda *{corrimiento}* corrida.':
     'At solar noon the sun is at {elevacion}° and the shade is shifted by *{corrimiento}*.',
   'Tres horas después el sol está a {elevacion}° y la sombra está a *{corrimiento}*, hacia el este.':
-    'Three hours later the sun is at {elevacion}° and the shade is *{corrimiento}* away, towards the east.',
+    'Three hours later the sun is at {elevacion}° and the shade is *{corrimiento}* away, toward the east.',
   'La máxima de temperatura del aire llega después del mediodía, así que la sombra que el animal usa es la segunda: si el techo es angosto, a esa hora no está debajo de la estructura.':
     'The maximum air temperature comes after midday, so the shade the animal uses is the second one: if the roof is narrow, at that hour the animal is not under the structure.',
   'La altura mínima libre que publica la fuente para esta hacienda es {m} m, y no es por la cabeza del animal: es para que el aire corra.':
@@ -4334,7 +4334,7 @@ export const en: Catalogo = {
   'El punto de rocío del mes es mayor que la máxima media, que no puede ser: la humedad quedó topeada en 100 % y el índice es el peor caso.':
     'The dew point of the month is higher than the mean maximum, which cannot be: humidity was capped at 100% and the index is the worst case.',
   'Este mes no trae punto de rocío, así que se usó la humedad relativa media de las 24 horas. A la hora de más calor la humedad real es menor, así que el índice sale alto: el error va para el lado de pedir más sombra.':
-    'This month has no dew point, so the 24-hour mean relative humidity was used. At the hottest hour the real humidity is lower, so the index comes out high: the error goes towards asking for more shade.',
+    'This month has no dew point, so the 24-hour mean relative humidity was used. At the hottest hour the real humidity is lower, so the index comes out high: the error goes toward asking for more shade.',
   'Sólo {n} de los 12 meses traen humedad; los otros quedaron sin índice.':
     'Only {n} of the 12 months have humidity; the others have no index.',
   'Hay meses calculados con la humedad media de las 24 horas en vez de la de la hora de calor: ésos salen altos.':
@@ -4354,7 +4354,7 @@ export const en: Catalogo = {
   'La sombra de un techo plano tiene el área del techo sea cual sea la altura del sol: lo que cambia es dónde cae. Por eso la tabla publicada está en superficie de techo y no depende de la latitud.':
     'The shade of a flat roof has the area of the roof whatever the height of the sun: what changes is where it falls. That is why the published table is in roof area and does not depend on latitude.',
   'Al mediodía solar la sombra está casi debajo de la estructura. La máxima de temperatura del aire llega después, con el sol más bajo, y ahí la sombra ya está corrida hacia el este: si el techo es angosto, a esa hora el animal tiene que salirse de abajo para estar a la sombra.':
-    'At solar noon the shade is almost under the structure. The maximum air temperature comes later, with the sun lower, and by then the shade has shifted towards the east: if the roof is narrow, at that hour the animal has to step out from under it to be in the shade.',
+    'At solar noon the shade is almost under the structure. The maximum air temperature comes later, with the sun lower, and by then the shade has shifted toward the east: if the roof is narrow, at that hour the animal has to step out from under it to be in the shade.',
   'Eje largo {aCampo} a campo, para que la faja sombreada barra y el suelo de abajo se seque; {encierre} sólo si los animales quedan confinados debajo.':
     'Long axis {aCampo} on range, so that the shaded strip sweeps across and the ground underneath dries; {encierre} only if the animals are confined underneath.',
   'Este mes el sol no pasa el horizonte al mediodía en esta latitud: no hay sombra que calcular.':
@@ -4484,13 +4484,13 @@ export const en: Catalogo = {
   'Cierra el ciclo en unos {meses} meses con la lluvia sola.':
     'It completes its cycle in some {meses} months on rainfall alone.',
   'La ecorregión todavía no tiene su lista de cultivos curada: estas especies salen del catálogo por clase climática, que es más grueso. Verificá con quien cultive en tu zona.':
-    'The ecoregion does not have a curated crop list yet: these species come from the catalogue by climate class, which is coarser. Check with people who grow crops in your area.',
+    'The ecoregion does not have a curated crop list yet: these species come from the catalog by climate class, which is coarser. Check with people who grow crops in your area.',
   'En esta ecorregión el sistema productivo documentado es {uso}, no la agricultura de cultivos.':
     'In this ecoregion the documented production system is {uso}, not crop farming.',
   'En esta ecorregión el uso agrícola no es la pregunta, y por eso la ficha no lleva lista de cultivos.':
     'In this ecoregion crop farming is not the question, and that is why the record has no crop list.',
   '{detalle} Lo que sigue sale del catálogo por clase climática —el clima solo— y se muestra porque el borde de un polígono no es el borde de un sistema productivo: si tu predio está en el sector que sí se trabaja, acá tenés de dónde arrancar.':
-    '{detalle} What follows comes from the catalogue by climate class —climate alone— and is shown because the edge of a polygon is not the edge of a production system: if your site is in the part that is worked, here is somewhere to start.',
+    '{detalle} What follows comes from the catalog by climate class —climate alone— and is shown because the edge of a polygon is not the edge of a production system: if your site is in the part that is worked, here is somewhere to start.',
   'Estos diez cultivos no son los de tu ecorregión: son la lista genérica de acequia —soja, girasol, olivo, alfalfa y otros del Cono Sur— y el Kc con que se calcula el balance es el de esa lista.':
     'These ten crops are not those of your ecoregion: they are acequia\'s generic list —soybean, sunflower, olive, lucerne and others from the Southern Cone— and the Kc used for the balance is the one in that list.',
   'La ecorregión todavía no tiene su lista de cultivos curada.':
@@ -4571,7 +4571,7 @@ export const en: Catalogo = {
     'Wants shade: in full sun it produces for more years but wears out sooner.',
   'Cacao': 'Cacao',
   'Sotobosque por naturaleza; no tolera sol directo ni estación seca larga.':
-    'An understorey plant by nature; it tolerates neither direct sun nor a long dry season.',
+    'An understory plant by nature; it tolerates neither direct sun nor a long dry season.',
   'Plátano (sombra temporaria)': 'Plantain (temporary shade)',
   'Da sombra y cosecha desde el primer año mientras el dosel definitivo crece.':
     'Gives shade and a harvest from the first year while the final canopy grows.',
@@ -4598,7 +4598,7 @@ export const en: Catalogo = {
     'Summer legume to turn in before flowering.',
   'Caña de azúcar': 'Sugar cane',
   'Rebrota de soca varios años; el problema no es plantarla sino que la cosecha quemada deja el suelo desnudo.':
-    'Ratoons for several years; the problem is not planting it but that burnt harvesting leaves the soil bare.',
+    'Ratoons for several years; the problem is not planting it but that burned harvesting leaves the soil bare.',
   'Arroz': 'Rice',
   'De secano en tierra alta o inundado: el consumo de agua lo decide el sistema, no la planta.':
     'Rainfed on high ground or flooded: water use is decided by the system, not the plant.',
@@ -4607,7 +4607,7 @@ export const en: Catalogo = {
     'Short-lived climber: it gives three or four years and is replanted; without a trellis there is no harvest.',
   'Vainilla': 'Vanilla',
   'Trepa un tutor vivo y se poliniza a mano: es cultivo de sotobosque, no de parcela abierta.':
-    'Climbs a living support and is pollinated by hand: it is an understorey crop, not one for an open field.',
+    'Climbs a living support and is pollinated by hand: it is an understory crop, not one for an open field.',
   'Nogal cafetero / laurel': 'Spanish elm (laurel)',
   'Sombra del cafetal que además se cosecha como madera; se regenera sola de semilla.':
     'Shade for the coffee that is also harvested as timber; it regenerates on its own from seed.',
@@ -4662,7 +4662,7 @@ export const en: Catalogo = {
   'Chía': 'Chia',
   'Florece por día corto: sembrada fuera de fecha crece mucho y no grana.':
     'Flowers under short days: sown out of season it grows a lot and sets no grain.',
-  'Chile / ají de secado': 'Drying chilli',
+  'Chile / ají de secado': 'Drying chili',
   'Se seca al sol después de cosechar: pide el final del ciclo sin lluvia.':
     'Dried in the sun after harvest: it needs the end of the cycle without rain.',
   'Guandul / gandul': 'Pigeon pea',
@@ -4679,13 +4679,13 @@ export const en: Catalogo = {
     'Resprouts from the root and forms a thorny screen; the fruit comes in the middle of the dry summer.',
   'Vetiver': 'Vetiver',
   'Barrera viva en curva de nivel: raíz vertical de metros que no compite de costado.':
-    'Living barrier along the contour: vertical roots metres deep that do not compete sideways.',
+    'Living barrier along the contour: vertical roots meters deep that do not compete sideways.',
   'Umbú': 'Umbu',
   'Guarda agua en tubérculos de raíz: da fruta en el año seco en que no da nada más.':
     'Stores water in root tubers: it bears fruit in the dry year when nothing else does.',
   'Sisal': 'Sisal',
   'Fibra sin riego: se corta hoja por hoja durante años antes de que la planta se vaya en flor.':
-    'Fibre without irrigation: cut leaf by leaf for years before the plant runs to flower.',
+    'Fiber without irrigation: cut leaf by leaf for years before the plant runs to flower.',
   'Caupí / poroto de vaca': 'Cowpea',
   'Poroto de secano corto: cierra el ciclo con la lluvia que queda y deja nitrógeno.':
     'Short rainfed bean: it completes its cycle with the rain that is left and leaves nitrogen.',
@@ -4779,7 +4779,7 @@ export const en: Catalogo = {
     'Flowers early: in a valley with late frost the harvest is lost, not the tree.',
   'Azafrán': 'Saffron',
   'Florece en otoño y se junta a mano flor por flor: renta altísima por hectárea, y jornal también.':
-    'Flowers in autumn and is picked by hand flower by flower: very high income per hectare, and very high labour too.',
+    'Flowers in autumn and is picked by hand flower by flower: very high income per hectare, and very high labor too.',
   'Manzano': 'Apple',
   'Pide horas de frío: en invierno tibio no cuaja aunque el verano sobre.':
     'Needs chill hours: in a mild winter it does not set fruit even if there is summer to spare.',
@@ -4802,7 +4802,7 @@ export const en: Catalogo = {
     'Screen for wet low ground; cut every year and the rods are used.',
   'Yerba mate': 'Yerba mate',
   'Nació de sotobosque: bajo dosel rinde menos por planta y el yerbal dura décadas más.':
-    'Born in the understorey: under a canopy it yields less per plant and the plantation lasts decades more.',
+    'Born in the understory: under a canopy it yields less per plant and the plantation lasts decades more.',
   'Naranjo': 'Sweet orange',
   'La helada arruina la fruta antes de matar el árbol: el bajo frío es el peor lugar del predio.':
     'Frost ruins the fruit before it kills the tree: the cold hollow is the worst place on the site.',
@@ -4831,10 +4831,10 @@ export const en: Catalogo = {
     'A root for deep, stone-free soil; if it is harvested in the rain the soil is left compacted.',
   'Lúpulo': 'Hops',
   'Trepa seis metros cada temporada sobre estructura fija: la inversión es el emparrado.':
-    'Climbs six metres every season on a fixed structure: the investment is the trellis.',
+    'Climbs six meters every season on a fixed structure: the investment is the trellis.',
   'Lino': 'Flax (linseed)',
   'Fibra o aceite según variedad; el textil se arranca de raíz, no se siega.':
-    'Fibre or oil depending on the variety; the textile one is pulled up by the root, not mown.',
+    'Fiber or oil depending on the variety; the textile one is pulled up by the root, not mown.',
   'Raigrás perenne': 'Perennial ryegrass',
   'Pastura de rotación corta: responde al pisoteo y al nitrógeno como pocas, y pide los dos.':
     'Short-rotation pasture: it responds to trampling and nitrogen like few others, and needs both.',
@@ -4892,17 +4892,17 @@ export const en: Catalogo = {
   // ── 2d-29 · La manguera móvil y las trampas de aire ─────────────────────────
   'Si el tramo final es manguera móvil': 'If the last stretch is a portable hose',
   'Una manguera no es un caño nuevo de catálogo. El único ensayo publicado que la midió da un coeficiente de rugosidad más desfavorable que el del caño, y la diferencia no es menor: la fórmula va a la potencia 1,852, así que pasar de {catalogo} a {medido} es un *21 % más de pérdida* sobre la misma manguera. Y el error está del lado peligroso: el número de catálogo hace parecer suficiente una manguera que no alcanza.':
-    'A hose is not a brand-new catalogue pipe. The only published trial that measured it gives a roughness coefficient less favourable than the pipe\'s, and the difference is not small: the formula is raised to the power 1.852, so going from {catalogo} to {medido} means *21% more loss* over the same hose. And the error is on the dangerous side: the catalogue number makes a hose that falls short look sufficient.',
+    'A hose is not a brand-new catalog pipe. The only published trial that measured it gives a roughness coefficient less favorable than the pipe\'s, and the difference is not small: the formula is raised to the power 1.852, so going from {catalogo} to {medido} means *21% more loss* over the same hose. And the error is on the dangerous side: the catalog number makes a hose that falls short look sufficient.',
   'Largo de la manguera (m)': 'Hose length (m)',
   '{mm} mm interior': '{mm} mm inner',
   'Pierde': 'Loses',
-  'con el caño de catálogo daría {m} m': 'with catalogue pipe it would give {m} m',
+  'con el caño de catálogo daría {m} m': 'with catalog pipe it would give {m} m',
   'Queda en la punta': 'Left at the end',
   'a {v} m/s · techo {tope}': 'at {v} m/s · limit {tope}',
   'Con esa carga y ese largo no llega ningún diámetro de la serie.':
     'With that head and that length no diameter in the series gets there.',
   '{tajrishy}. El ensayo midió 76 y 102 mm: para una manguera más fina acequia usa el más desfavorable de los dos en vez de extrapolar un valor que nadie midió. Los límites de velocidad y de presión de trabajo son de {nrcs}.':
-    '{tajrishy}. The trial measured 76 and 102 mm: for a thinner hose acequia uses the less favourable of the two instead of extrapolating a value nobody measured. The limits on velocity and working pressure come from {nrcs}.',
+    '{tajrishy}. The trial measured 76 and 102 mm: for a thinner hose acequia uses the less favorable of the two instead of extrapolating a value nobody measured. The limits on velocity and working pressure come from {nrcs}.',
   'Trampas de aire: 1 ventosa sobre esta traza': 'Air traps: 1 air valve on this route',
   'Trampas de aire: {n} ventosas sobre esta traza': 'Air traps: {n} air valves on this route',
   'Una cañería que sube y baja junta aire en los puntos altos, y una burbuja atrapada estrangula la sección: la línea pierde caudal sin que se rompa nada y sin que haya nada que ver. Es la falla más difícil de encontrar de una red rural, porque el síntoma es «llega menos que antes» y la causa está enterrada en una loma. La norma da tres criterios geométricos y acequia los aplica sobre este perfil.':
@@ -4922,7 +4922,7 @@ export const en: Catalogo = {
   'Interpolado entre los dos diámetros medidos en el ensayo.':
     'Interpolated between the two diameters measured in the trial.',
   'El ensayo midió 76 y 102 mm; {d} mm queda por debajo. Se usa C = {c}, el más desfavorable de los dos medidos, en lugar de extrapolar.':
-    'The trial measured 76 and 102 mm; {d} mm is below that. C = {c} is used, the less favourable of the two measured, instead of extrapolating.',
+    'The trial measured 76 and 102 mm; {d} mm is below that. C = {c} is used, the less favorable of the two measured, instead of extrapolating.',
   'El ensayo midió 76 y 102 mm; {d} mm queda por encima. Se usa C = {c} para no acreditarle a la manguera una lisura que no se midió.':
     'The trial measured 76 and 102 mm; {d} mm is above that. C = {c} is used so as not to credit the hose with a smoothness that was not measured.',
   'La velocidad es de {v} m/s y la norma de cañerías de riego pone el techo en {tope} m/s (5 pies/s) cuando la línea termina en una canilla, que es el caso de toda manguera. No es por fricción: es por el golpe al cerrar.':
@@ -4934,13 +4934,13 @@ export const en: Catalogo = {
   'Ningún diámetro de la serie llega con esa carga y esa longitud: hay que acortar la tirada, subir la toma o poner una bomba.':
     'No diameter in the series gets there with that head and that length: shorten the run, raise the intake or fit a pump.',
   'Con el coeficiente de catálogo (C = {c}) habría alcanzado la de {pulgadas}. Con el medido en manguera no alcanza: es el error que hace comprar una manguera chica.':
-    'With the catalogue coefficient (C = {c}) the {pulgadas} one would have been enough. With the one measured on hose it is not: that is the mistake that leads to buying too small a hose.',
+    'With the catalog coefficient (C = {c}) the {pulgadas} one would have been enough. With the one measured on hose it is not: that is the mistake that leads to buying too small a hose.',
   'El perfil no tiene suficientes puntos para analizar.':
-    'The profile does not have enough points to analyse.',
+    'The profile does not have enough points to analyze.',
   'Punto alto de {prominencia} m de prominencia. Acá se junta el aire mientras la línea trabaja: va una purga continua.':
     'High point with {prominencia} m of prominence. Air gathers here while the line is working: it needs a continuous release valve.',
   'La traza quiebra {grados}° hacia abajo. No es una loma, pero la norma pide ventosa de doble efecto igual: en el llenado el aire se queda acá.':
-    'The route breaks {grados}° downwards. It is not a rise, but the standard asks for a double-acting air valve anyway: on filling, the air stays here.',
+    'The route breaks {grados}° downward. It is not a rise, but the standard asks for a double-acting air valve anyway: on filling, the air stays here.',
   'Entrada de la línea: ventosa de doble efecto para el llenado y para que no se aplaste al vaciarse.':
     'Line inlet: double-acting air valve for filling and so that the pipe does not collapse on emptying.',
   'Extremo de la línea. Si termina en una salida abierta —un bebedero sin válvula— ya ventea y no hace falta.':
@@ -4957,13 +4957,13 @@ export const en: Catalogo = {
   // ── 2d-30 · la cobertura del suelo ──────────────────────────────────────────
   'Cobertura del suelo (satelital)': 'Land cover (satellite)',
   'Marcá los mojones del predio para analizar su cobertura vegetal.':
-    'Set the site\'s markers to analyse its plant cover.',
+    'Set the site\'s markers to analyze its plant cover.',
   'Marcá al menos 3 mojones para delimitar el predio.':
     'Set at least 3 markers to outline the site.',
   'No se pudo obtener la cobertura.': 'The land cover could not be retrieved.',
-  'Analizando cobertura…': 'Analysing land cover…',
-  'Volver a analizar': 'Analyse again',
-  'Analizar cobertura del predio': 'Analyse the site\'s land cover',
+  'Analizando cobertura…': 'Analyzing land cover…',
+  'Volver a analizar': 'Analyze again',
+  'Analizar cobertura del predio': 'Analyze the site\'s land cover',
   'Arbolado': 'Tree cover',
   'Construido / urbano': 'Built-up / urban',
   'Suelo desnudo / ralo': 'Bare / sparse soil',
@@ -5031,7 +5031,7 @@ export const en: Catalogo = {
   // ── 2d-33 · El master plan ──────────────────────────────────────────────────
   'Sugerencias Master Plan': 'Master Plan suggestions',
   'Marcá tu *zona 0* (casa / edificio principal) y el *punto de acceso* al terreno, declará el programa del predio con su superficie y el motor ubica las *viviendas y demás elementos* dentro del predio —en relación a la casa (zonas de permacultura)— y traza los *caminos* desde el acceso. Son sugerencias: creá zona, modificá o descartá.':
-    'Mark your *zone 0* (house / main building) and the *access point* to the land, declare the programme for the site with its area, and the engine places the *dwellings and other elements* within the site —in relation to the house (permaculture zones)— and draws the *roads* from the access. They are suggestions: create a zone, change them or discard them.',
+    'Mark your *zone 0* (house / main building) and the *access point* to the land, declare the program for the site with its area, and the engine places the *dwellings and other elements* within the site —in relation to the house (permaculture zones)— and draws the *roads* from the access. They are suggestions: create a zone, change them or discard them.',
   'Primero calculá la *topografía* del predio: el motor la usa para ubicar todo.':
     'First calculate the *topography* of the site: the engine uses it to place everything.',
   'Herramientas relacionadas': 'Related tools',
@@ -5062,7 +5062,7 @@ export const en: Catalogo = {
   'Superficie requerida: *{ha} ha*': 'Area required: *{ha} ha*',
   ' · Predio: *{ha} ha*': ' · Site: *{ha} ha*',
   ' — ⚠ el programa no entra completo en el predio':
-    ' — ⚠ the full programme does not fit on the site',
+    ' — ⚠ the full program does not fit on the site',
   'Marcá la *zona 0* y el *punto de acceso* arriba para poder generar el master plan.':
     'Mark *zone 0* and the *access point* above to be able to generate the master plan.',
   'Marcá la *zona 0* arriba para poder generar el master plan.':
@@ -5273,7 +5273,7 @@ export const en: Catalogo = {
   'En toda la región {region}: {personas} personas, el {porcentaje}% de la población censada, contra {pais}% en todo Chile.':
     'In the whole region of {region}: {personas} people, {porcentaje}% of the population counted, against {pais}% in the whole of Chile.',
   'Otras {personas} personas marcaron «otro pueblo»: la lista del censo chileno es cerrada, son las {alternativas} alternativas reconocidas por la ley 19.253 y sus modificaciones.':
-    'Another {personas} people ticked “another people”: the list in the Chilean census is closed, it is the {alternativas} options recognised by Ley 19.253 and its amendments.',
+    'Another {personas} people ticked “another people”: the list in the Chilean census is closed, it is the {alternativas} options recognized by Ley 19.253 and its amendments.',
   'El porcentaje se calcula sobre la población censada; el INE publica {porcentajeIne}% para el país porque divide por quienes respondieron la pregunta, y ese denominador no está publicado por comuna.':
     'The percentage is calculated over the population counted; the INE publishes {porcentajeIne}% for the country because it divides by those who answered the question, and that denominator is not published by commune.',
   'La segunda fuente —el {organismo}— no está incluida: {motivo}.':
@@ -5287,9 +5287,9 @@ export const en: Catalogo = {
   'Las {porCarnet} personas que el Censo Nacional contó aparte, por declarar que tienen carnet indígena, no están abiertas por departamento en ningún cuadro.':
     'The {porCarnet} people whom the National Census counted separately, because they declared that they hold an Indigenous identity card, are not broken down by department in any table.',
   'En el distrito de {distrito}, {departamento}: {personas} personas censadas en una comunidad, aldea, barrio o núcleo de familias.':
-    'In the district of {distrito}, {departamento}: {personas} people counted in one community, village, neighbourhood or family group.',
+    'In the district of {distrito}, {departamento}: {personas} people counted in one community, village, neighborhood or family group.',
   'En el distrito de {distrito}, {departamento}: {personas} personas censadas en {localidades} comunidades, aldeas, barrios o núcleos de familias.':
-    'In the district of {distrito}, {departamento}: {personas} people counted in {localidades} communities, villages, neighbourhoods or family groups.',
+    'In the district of {distrito}, {departamento}: {personas} people counted in {localidades} communities, villages, neighborhoods or family groups.',
   '{nombre} ({censadas} personas: {pueblos})': '{nombre} ({censadas} people: {pueblos})',
   '{lista}; y {resto} más, con {personas} personas entre todas.':
     '{lista}; and {resto} more, with {personas} people between them.',
@@ -5323,7 +5323,7 @@ export const en: Catalogo = {
   'El universo son las personas de 12 y más años, que es a quienes se les hizo la pregunta: en todo el país {indigena} de {censadas}.':
     'The population covered is people aged 12 and over, who are the ones who were asked the question: in the whole country, {indigena} of {censadas}.',
   'La respuesta es departamental porque los anexos del INEI no bajan a provincia ni a distrito, y el censo no publica un conteo comparable para cada uno de los 55 pueblos que reconoce el Ministerio de Cultura.':
-    'The answer is for the department because the INEI annexes do not go down to province or district, and the census does not publish a comparable count for each of the 55 peoples recognised by the Ministry of Culture.',
+    'The answer is for the department because the INEI annexes do not go down to province or district, and the census does not publish a comparable count for each of the 55 peoples recognized by the Ministry of Culture.',
   'La segunda fuente —la {organismo}— no está incluida: {motivo}.':
     'The second source —the {organismo}— is not included: {motivo}.',
   'En {municipio} ({sigla}): {personas} personas indígenas sobre {poblacion} habitantes, el {porcentaje}%.':
@@ -5425,12 +5425,12 @@ export const en: Catalogo = {
     'It appears because the site falls inside the documented territory, not because of the country or the ecoregion.',
   'Es una descripción publicada, no una recomendación de manejo.':
     'It is a published description, not a management recommendation.',
-  'Análogos en el mundo · {titulo} ({clase})': 'Analogues around the world · {titulo} ({clase})',
+  'Análogos en el mundo · {titulo} ({clase})': 'Analogs around the world · {titulo} ({clase})',
   '*Regiones similares:* {regiones}.': '*Similar regions:* {regiones}.',
   'Contenido de divulgación derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades de la zona.':
     'Outreach content derived from the climate and the location. For guidance only — check local knowledge with the communities of the area.',
   'La ficha del territorio —el ecosistema, las prácticas, los saberes y los análogos— está en castellano: todavía no se tradujo.':
-    'The territory profile —the ecosystem, the practices, the local knowledge and the analogues— is in Spanish: it has not been translated yet.',
+    'The territory profile —the ecosystem, the practices, the local knowledge and the analogs— is in Spanish: it has not been translated yet.',
 
   // ── 2d-34 · El informe · contexto vivo, topografía, captación y suelo ───────
   'Contexto vivo (biodiversidad y entorno)': 'Living context (biodiversity and surroundings)',
@@ -5450,11 +5450,11 @@ export const en: Catalogo = {
   'Cuántos': 'How many',
   'Distancia y rumbo': 'Distance and bearing',
   'Distancia al borde del rasgo mapeado y rumbo hacia su centro; en ductos y líneas de alta tensión, al punto más cercano de la traza.':
-    'Distance to the edge of the mapped feature and bearing towards its centre; for pipelines and high-voltage lines, to the nearest point of the route.',
+    'Distance to the edge of the mapped feature and bearing toward its center; for pipelines and high-voltage lines, to the nearest point of the route.',
   'La infraestructura eléctrica y los ductos se buscan en un radio de {km} km y no en el del resto: no contaminan, restringen, y una restricción lejos no restringe.':
     'Power infrastructure and pipelines are searched within a radius of {km} km and not within the one used for the rest: they do not pollute, they restrict, and a restriction far away does not restrict.',
   'Los cultivos se buscan en un radio menor, de {km} km, y sólo figuran los campos que declaran qué se siembra en ellos, que son una minoría: es un radio de vecindad y no un modelo de deriva de agroquímicos.':
-    'Crops are searched within a smaller radius, of {km} km, and only the fields that declare what is sown in them are listed, which are a minority: it is a neighbourhood radius and not a model of agrochemical drift.',
+    'Crops are searched within a smaller radius, of {km} km, and only the fields that declare what is sown in them are listed, which are a minority: it is a neighborhood radius and not a model of agrochemical drift.',
   'Se nombra la actividad y no a quien la realiza.':
     'The activity is named, not who carries it out.',
   'Las cantidades son un piso: hay más de los que entran en una consulta.':
@@ -5484,11 +5484,11 @@ export const en: Catalogo = {
   'de los puntos muestreados': 'of the points sampled',
   'Escurrimiento': 'Runoff',
   'escurrimiento': 'runoff',
-  'fluye hacia el {rumbo}': 'flows towards the {rumbo}',
+  'fluye hacia el {rumbo}': 'flows toward the {rumbo}',
   'Medido sobre {celdas} celdas del modelo de elevación que caen adentro del perímetro —el mismo relieve con el que se trazan las curvas de nivel—.':
     'Measured over {celdas} cells of the elevation model that fall inside the perimeter —the same terrain the contour lines are drawn from—.',
   '*Medido sobre una muestra* de {puntos} puntos —los mojones, el centro y una grilla interior—, y no sobre el relieve completo: un pico o una vaguada que caiga entre dos puntos no entra en estas cifras, y la pendiente general se calcula entre los dos extremos de esa muestra.':
-    '*Measured over a sample* of {puntos} points —the markers, the centre and an inner grid—, and not over the full terrain: a peak or a valley line that falls between two points is not included in these figures, and the overall slope is calculated between the two extremes of that sample.',
+    '*Measured over a sample* of {puntos} points —the markers, the center and an inner grid—, and not over the full terrain: a peak or a valley line that falls between two points is not included in these figures, and the overall slope is calculated between the two extremes of that sample.',
   'Mojón': 'Marker',
   'Elevación (m s.n.m.)': 'Elevation (m a.s.l.)',
   's.n.m.': 'a.s.l.',
@@ -5588,17 +5588,17 @@ export const en: Catalogo = {
     'They do not match, and that is the interesting part: {quienManda}',
   '*La arcilla bajó.*': '*The clay moved down.*',
   'La capa {capa} tiene {razon} veces la arcilla de la superficie: agua arrastrando arcilla hacia abajo durante mucho tiempo, que donde se deposita arma una capa más pesada y frena el agua y las raíces.':
-    'The {capa} layer has {razon} times the clay of the surface: water carrying clay downwards over a long time, and where it settles it builds a heavier layer that holds back water and roots.',
+    'The {capa} layer has {razon} times the clay of the surface: water carrying clay downward over a long time, and where it settles it builds a heavier layer that holds back water and roots.',
   'Es una sospecha y no un diagnóstico — el criterio del horizonte argílico (USDA) pide 1,2× dentro de 30 cm verticales, sobre horizontes descriptos a campo, y acá se compara entre profundidades fijas y suavizadas.':
     'It is a suspicion and not a diagnosis — the argillic horizon criterion (USDA) asks for 1.2× within 30 cm vertically, on horizons described in the field, and here the comparison is between fixed, smoothed depths.',
   'La banda es ancha a propósito: el factor Q10 está entre 1,5 y 2,5 según el sustrato y el sitio, y un solo número sería precisión falsa.':
     'The band is wide on purpose: the Q10 factor lies between 1.5 and 2.5 depending on the substrate and the site, and a single number would be false precision.',
   'El {fraccion} % del carbono del primer metro está en los primeros 20 cm, sobre un stock de {stock} t/ha.':
-    '{fraccion}% of the carbon in the first metre is in the top 20 cm, out of a stock of {stock} t/ha.',
+    '{fraccion}% of the carbon in the first meter is in the top 20 cm, out of a stock of {stock} t/ha.',
   'La referencia son 2.700 perfiles y no este predio: Jobbágy y Jackson (2000) midieron cerca del 50 % en bosques, 42 % en pastizales y 33 % en matorrales.':
     'The reference is 2,700 profiles and not this site: Jobbágy and Jackson (2000) measured about 50% in forests, 42% in grasslands and 33% in shrublands.',
   'La distribución dice quién puso el carbono, no qué especie había; un suelo arado durante décadas puede haber perdido la firma original.':
-    'The distribution says who put the carbon there, not which species there was; a soil ploughed for decades may have lost the original signature.',
+    'The distribution says who put the carbon there, not which species there was; a soil plowed for decades may have lost the original signature.',
   'Fuentes de esta sección: {citas}': 'Sources for this section: {citas}',
   'SoilGrids (ISRIC) · agua útil, Ksat y grupo hidrológico por pedotransferencia Saxton-Rawls (2006)':
     'SoilGrids (ISRIC) · available water, Ksat and hydrologic group by Saxton-Rawls pedotransfer (2006)',
@@ -5846,7 +5846,7 @@ export const en: Catalogo = {
     'The budget with its return, and the carbon with its equivalence.',
   'Anexo': 'Annex',
   'Fuentes, métodos, licencias y notas. Acá queda registrado, por ejemplo, si calibraste la lluvia con una estación propia.':
-    'Sources, methods, licences and notes. This is where it is recorded, for example, whether you calibrated the rainfall with a station of your own.',
+    'Sources, methods, licenses and notes. This is where it is recorded, for example, whether you calibrated the rainfall with a station of your own.',
   'Exportaciones': 'Exports',
   'Además del informe: imagen del plano, DXF para CAD, GeoJSON, KML y GPX.':
     'Besides the report: an image of the plan, DXF for CAD, GeoJSON, KML and GPX.',
@@ -5857,7 +5857,7 @@ export const en: Catalogo = {
   'Capturas sobre un predio de prueba. Hacé clic para verlas en grande.':
     'Screenshots of a test site. Click to see them larger.',
   'El plan {plan} empieza con {dias} días de acceso completo; si cancelás antes del primer cobro, la cuenta sigue en Semilla. Profesional y Estudio se cobran desde el primer día, y se puede pasar a ellos durante la prueba o después. Esta tabla se arma leyendo el mismo catálogo que aplica los permisos, así que no puede decir un precio que no sea el que se cobra.':
-    'The {plan} plan starts with {dias} days of full access; if you cancel before the first charge, the account stays on Semilla. Profesional and Estudio are charged from the first day, and you can move to them during the trial or afterwards. This table is built by reading the same catalogue that applies the permissions, so it cannot state a price other than the one charged.',
+    'The {plan} plan starts with {dias} days of full access; if you cancel before the first charge, the account stays on Semilla. Profesional and Estudio are charged from the first day, and you can move to them during the trial or afterward. This table is built by reading the same catalog that applies the permissions, so it cannot state a price other than the one charged.',
   'gratis': 'free',
   'US$ {mes}/mes · US$ {anual}/año': 'US$ {mes}/month · US$ {anual}/year',
   '1 proyecto activo': '1 active project',
@@ -5872,7 +5872,7 @@ export const en: Catalogo = {
   'El alta de este plan pasa por una persona: escribinos y lo damos de alta.':
     'This plan is set up by a person: write to us and we will set it up.',
   'Todo lo topográfico —curvas, escorrentías, cuencas, aptitud, keyline, master plan— sale de un modelo de elevación. Por defecto se usa el global; donde hay un servicio nacional de mayor resolución con licencia clara, la app lo elige sola. La fuente activa se muestra en el mapa y en el informe.':
-    'Everything topographic —contour lines, runoff lines, catchments, suitability, keyline, master plan— comes from an elevation model. By default the global one is used; where there is a national service with higher resolution and a clear licence, the app chooses it by itself. The active source is shown on the map and in the report.',
+    'Everything topographic —contour lines, runoff lines, catchments, suitability, keyline, master plan— comes from an elevation model. By default the global one is used; where there is a national service with higher resolution and a clear license, the app chooses it by itself. The active source is shown on the map and in the report.',
   'el paso del archivo que subas': 'the spacing of the file you upload',
   '~{fino} a {grueso} m de paso': '~{fino} to {grueso} m spacing',
   '~{paso} m de paso': '~{paso} m spacing',
@@ -5915,7 +5915,7 @@ export const en: Catalogo = {
     'It is a shortlist, not a valuation or a title report. And in the surroundings, a gap means “not mapped”, not “nothing there”.',
   'Trabajás el campo': 'You work the land',
   'Querés más pasto, mejor distribución del agua y menos pérdidas. La pregunta no es qué hay: es cuánto aguanta y cómo se ordena.':
-    'You want more grass, better distribution of water and fewer losses. The question is not what is there: it is how much it can take and how to organise it.',
+    'You want more grass, better distribution of water and fewer losses. The question is not what is there: it is how much it can take and how to organize it.',
   'Clima → Calendario → Producción (ganadería) → Pastoreo → Represas y aguadas → Red de servicios.':
     'Climate → Calendar → Production (livestock) → Grazing → Dams and watering points → Services network.',
   'La receptividad se estima desde la lluvia y la superficie, no desde tu potrero. Es un punto de partida para ajustar con lo que ves, no un número para comprar hacienda.':
@@ -5926,7 +5926,7 @@ export const en: Catalogo = {
   'El riel de /mapa está ordenado según la Escala de Permanencia de Yeomans: bajás peldaño por peldaño y el diseño sale en orden. Master Plan, Zonas, Sectores, Keyline y Swales cierran el trabajo.':
     'The rail in /mapa is ordered by Yeomans\' Scale of Permanence: you go down step by step and the design comes out in order. Master Plan, Zones, Sectors, Keyline and Swales complete the work.',
   'El Master Plan propone, no decide: ubica según zonas, aptitud y afinidades entre usos. El criterio de sitio —lo que sólo se sabe caminando— lo ponés vos.':
-    'The Master Plan proposes, it does not decide: it places things by zones, suitability and affinities between uses. The judgement of the site —what you only learn by walking it— is yours.',
+    'The Master Plan proposes, it does not decide: it places things by zones, suitability and affinities between uses. The judgment of the site —what you only learn by walking it— is yours.',
   'Sos arquitecta o arquitecto': 'You are an architect',
   'Implantación: dónde va la casa, con qué orientación, por dónde entra, cómo llega el agua y qué se ve desde ahí.':
     'Siting: where the house goes, which way it faces, where you come in, how the water arrives and what you see from there.',
@@ -5956,11 +5956,11 @@ export const en: Catalogo = {
   'acequia no hace mensura. No determina límites, no tiene validez catastral y toma como ciertas las coordenadas que le cargás. El valor está del otro lado: el análisis que se apoya sobre tu medición.':
     'acequia does not do cadastral surveys. It does not determine boundaries, has no cadastral validity and takes the coordinates you enter as true. The value is on the other side: the analysis that rests on your measurement.',
   'Trabajás con comunidades, cooperativas u organizaciones':
-    'You work with communities, cooperatives or organisations',
+    'You work with communities, cooperatives or organizations',
   'Necesitás una lectura del territorio que además diga de quién es el conocimiento que aparece y de dónde salió cada dato.':
     'You need a reading of the territory that also says whose knowledge is shown and where each figure came from.',
   'Contexto reúne la ecorregión, las prácticas fechadas del territorio, los saberes con licencia clara y, donde el censo del país lo publica, la presencia de pueblos originarios con su denominador explícito.':
-    'Context brings together the ecoregion, the dated practices of the territory, the local knowledge with a clear licence and, where the country\'s census publishes it, the presence of Indigenous peoples with its denominator made explicit.',
+    'Context brings together the ecoregion, the dated practices of the territory, the local knowledge with a clear license and, where the country\'s census publishes it, the presence of Indigenous peoples with its denominator made explicit.',
   'Hay ecorregiones donde la sección de saberes aparece vacía, y es una decisión: preferimos decir que no encontramos algo con atribución clara antes que llenar el hueco con algo que no podemos citar.':
     'There are ecoregions where the local knowledge section appears empty, and that is a decision: we prefer to say that we did not find anything with a clear attribution rather than fill the gap with something we cannot cite.',
   'Enseñás o estudiás': 'You teach or study',
@@ -5969,13 +5969,13 @@ export const en: Catalogo = {
   'Cualquier recorrido sirve, porque en cada panel se ve el número, su fuente, su escala y su límite. El informe imprime el método y las cautelas completas.':
     'Any route works, because each panel shows the number, its source, its scale and its limit. The report prints the method and the cautions in full.',
   'Las licencias de los datos son abiertas pero no son todas iguales. Si vas a publicar, respetá la atribución que la app declara en el anexo del informe.':
-    'The data licences are open but they are not all the same. If you are going to publish, respect the attribution the app declares in the annex to the report.',
+    'The data licenses are open but they are not all the same. If you are going to publish, respect the attribution the app declares in the annex to the report.',
 
   // ── `lib/guia.ts` · 02 · los siete peldaños de la Escala ────────────────────
   'Dónde está y hasta dónde llega. Los mojones cierran el polígono y de ahí salen superficie, perímetro y centroide.':
     'Where it is and how far it goes. The markers close the polygon and the area, perimeter and centroid come from there.',
   'Sin polígono no hay nada que analizar: todas las consultas de datos se hacen sobre este contorno.':
-    'Without a polygon there is nothing to analyse: all the data queries are made over this outline.',
+    'Without a polygon there is nothing to analyze: all the data queries are made over this outline.',
   'Cuánto llueve, cuánto pide la atmósfera, cuándo hiela, qué ecosistema es éste y qué hay alrededor.':
     'How much it rains, how much the atmosphere demands, when it freezes, what ecosystem this is and what is around it.',
   'El clima es lo único que no se puede cambiar. Define qué vegetación es posible, y la vegetación termina de definir el suelo.':
@@ -6013,12 +6013,12 @@ export const en: Catalogo = {
     'The climate of the place from satellite series, with rainfall refined by more detailed sources where they exist. It calculates temperatures, monthly rainfall, potential evapotranspiration (how much water the atmosphere “asks for”), the month-by-month water balance, the Köppen classification —read from the map, and with the drift between periods— and the aridity index.',
   'lluvia · ETP · balance · Köppen · aridez': 'rainfall · PET · balance · Köppen · aridity',
   'La línea de base viva y el vecindario. Trae las especies registradas en la zona con su estado de conservación, las referencias del entorno —localidades, rutas, cursos de agua— y el contexto actual: qué industria, qué ductos y qué líneas eléctricas hay alrededor, a cuántos kilómetros y en qué rumbo, sin nombrar a nadie.':
-    'The living baseline and the neighbourhood. It lists the species recorded in the area with their conservation status, the references of the surroundings —towns, roads, watercourses— and the current context: which industry, pipelines and power lines are around, how many kilometres away and in which direction, without naming anyone.',
+    'The living baseline and the neighborhood. It lists the species recorded in the area with their conservation status, the references of the surroundings —towns, roads, watercourses— and the current context: which industry, pipelines and power lines are around, how many kilometers away and in which direction, without naming anyone.',
   'biodiversidad registrada · entorno · contexto actual':
     'recorded biodiversity · surroundings · current context',
   'Qué ecosistema es éste. Clasifica el punto en su ecorregión y su bioma, describe la vegetación de base, y suma lo que se sabe del territorio: prácticas fechadas, saberes con licencia clara, y la presencia de pueblos originarios donde el censo del país la publica. También muestra a dónde va este clima y qué se cultiva en los lugares que ya tienen el clima que acá se viene.':
-    'What ecosystem this is. It classifies the point in its ecoregion and its biome, describes the baseline vegetation, and adds what is known of the territory: dated practices, local knowledge with a clear licence, and the presence of Indigenous peoples where the country\'s census publishes it. It also shows where this climate is heading and what is grown in the places that already have the climate that is coming here.',
-  'ecorregión · bioma · análogos climáticos': 'ecoregion · biome · climate analogues',
+    'What ecosystem this is. It classifies the point in its ecoregion and its biome, describes the baseline vegetation, and adds what is known of the territory: dated practices, local knowledge with a clear license, and the presence of Indigenous peoples where the country\'s census publishes it. It also shows where this climate is heading and what is grown in the places that already have the climate that is coming here.',
+  'ecorregión · bioma · análogos climáticos': 'ecoregion · biome · climate analogs',
   'Las ventanas del año: meses fríos y cálidos, época seca y húmeda, riesgo de helada. Ajustado al hemisferio que corresponde.':
     'The windows of the year: cold and warm months, dry and wet season, frost risk. Adjusted to the right hemisphere.',
   'ventanas estacionales': 'seasonal windows',
@@ -6029,7 +6029,7 @@ export const en: Catalogo = {
     'The terrain, sampled from an elevation model. The mean slope, the elevation difference, the contour lines and the runoff lines come from here. You can import your own survey as a GeoTIFF, and then all of that comes from it.',
   'pendiente · curvas · escorrentía · relieve 3D': 'slope · contour lines · runoff · 3D terrain',
   'Corre el relieve completo y propone los mejores sitios de represa, ordenados por eficiencia —cuánta agua junta por metro cúbico de tierra movida—, y enciende el análisis hídrico de escorrentías. Acá también se ve el riesgo de erosión, cruzando pendiente con flujo acumulado.':
-    'Runs the full terrain and proposes the best dam sites, ranked by efficiency —how much water they hold per cubic metre of earth moved—, and turns on the water analysis of runoff lines. Erosion risk can also be seen here, crossing slope with accumulated flow.',
+    'Runs the full terrain and proposes the best dam sites, ranked by efficiency —how much water they hold per cubic meter of earth moved—, and turns on the water analysis of runoff lines. Erosion risk can also be seen here, crossing slope with accumulated flow.',
   'sitios de represa · escorrentías · riesgo de erosión': 'dam sites · runoff lines · erosion risk',
   'El perfil del suelo por profundidad: pH, textura, carbono orgánico, densidad aparente y nitrógeno. Además explica por qué el suelo es así —predice qué suelo haría este clima y lo compara con el medido— y dice qué roca hay abajo y qué le hereda.':
     'The soil profile by depth: pH, texture, organic carbon, bulk density and nitrogen. It also explains why the soil is the way it is —it predicts what soil this climate would make and compares it with the measured one— and says what rock lies below and what the soil inherits from it.',
@@ -6051,12 +6051,12 @@ export const en: Catalogo = {
   'topografía · clima': 'topography · climate',
   'represas · aguadas · balance anual': 'dams · watering points · annual balance',
   'El trazado de caminos internos, con su perfil de elevación. Además de organizar la circulación, son el esqueleto por donde después corre la red de servicios.':
-    'The layout of internal roads, with their elevation profile. Besides organising movement, they are the backbone the services network later runs along.',
+    'The layout of internal roads, with their elevation profile. Besides organizing movement, they are the backbone the services network later runs along.',
   'se dibuja a mano (o lo propone el Master Plan)':
     'drawn by hand (or proposed by the Master Plan)',
   'trazas → Red de servicios': 'routes → Services network',
   'El patrón de líneas clave de Yeomans trazado sobre el relieve: guías para arar y mover el agua de los valles hacia las lomas, distribuyéndola pareja en la ladera.':
-    'Yeomans\' keyline pattern drawn on the terrain: guides for ploughing and moving water from the valleys towards the ridges, spreading it evenly over the hillside.',
+    'Yeomans\' keyline pattern drawn on the terrain: guides for plowing and moving water from the valleys toward the ridges, spreading it evenly over the hillside.',
   'guías keyline + keypoint': 'keyline guides + keypoint',
   'Zanjas de infiltración a nivel sobre las curvas, para frenar e infiltrar el agua de lluvia en la ladera. Calcula el largo, la franja de captación, la separación recomendada según la pendiente y el volumen que retiene.':
     'Level infiltration trenches along the contour lines, to slow rainwater and let it soak into the hillside. It calculates the length, the catching strip, the spacing recommended for the slope and the volume they hold.',
@@ -6076,7 +6076,7 @@ export const en: Catalogo = {
   'clima con extremos · Captación': 'climate with extremes · Harvesting',
   'balance trimestral · días de autonomía': 'quarterly balance · days of autonomy',
   'Marcás la zona 0 —la casa o el edificio principal— y el acceso, declarás el programa del predio con sus superficies, y el motor ubica cada elemento dentro del terreno según las zonas de permacultura, la aptitud y las afinidades entre usos, y traza los caminos que conectan todo desde el acceso.':
-    'You mark zone 0 —the house or the main building— and the access, declare the site\'s programme with its areas, and the engine places each element within the land by permaculture zones, suitability and affinities between uses, and draws the roads that connect everything from the access.',
+    'You mark zone 0 —the house or the main building— and the access, declare the site\'s program with its areas, and the engine places each element within the land by permaculture zones, suitability and affinities between uses, and draws the roads that connect everything from the access.',
   'topografía · zona 0 · acceso': 'topography · zone 0 · access',
   'ubicaciones + caminos sugeridos': 'suggested locations + roads',
   'La zonificación de permacultura, de la zona 0 a la 5, según la frecuencia con que vas a ir a cada lugar. Puede recibir directamente las zonas calculadas por Aptitud.':
@@ -6110,7 +6110,7 @@ export const en: Catalogo = {
     'Rows of trees on the contour, with grass between them: shade for livestock, forage and retention of water and soil without giving up grazing area. You choose the spacing between rows and between trees.',
   'hileras · cantidad de árboles': 'rows · number of trees',
   'Una franja multiestrato de árboles y arbustos que frena el viento de forma porosa. La dibujás o la sugiere el sistema aguas arriba de la casa, para protegerla del viento frío; elegís ancho y altura y te dice los metros protegidos a sotavento y las especies por estrato.':
-    'A multi-layer strip of trees and shrubs that slows the wind porously. You draw it or the system suggests it upwind of the house, to protect it from the cold wind; you choose the width and height and it tells you the metres protected to leeward and the species by layer.',
+    'A multi-layer strip of trees and shrubs that slows the wind porously. You draw it or the system suggests it upwind of the house, to protect it from the cold wind; you choose the width and height and it tells you the meters protected to leeward and the species by layer.',
   'mojones (clima para el rumbo del viento)': 'markers (climate for the wind direction)',
   'franja · zona protegida': 'strip · protected area',
   'Detecta las líneas de cresta del predio y propone fajas cortafuego sobre ellas: cortan la ladera arriba, son de fácil acceso y el fuego pierde impulso al llegar al filo. Elegís el ancho de la faja despejada.':
@@ -6136,7 +6136,7 @@ export const en: Catalogo = {
   'Un número puede ser correcto y no ser de tu predio':
     'A number can be correct and not be about your site',
   'Todo dato remoto tiene un tamaño de celda. Si el mapa que contesta promedia sobre cien kilómetros, el número está bien como encuadre regional y está mal como descripción de tu campo. Por eso, donde se puede, la app dice de qué tamaño es la celda que contestó: «~6 km de lado» y «~126 km de lado» no se leen igual.':
-    'All remote data have a cell size. If the map that answers averages over a hundred kilometres, the number is fine as a regional frame and wrong as a description of your land. That is why, where possible, the app says how big the answering cell is: “~6 km across” and “~126 km across” do not read the same.',
+    'All remote data have a cell size. If the map that answers averages over a hundred kilometers, the number is fine as a regional frame and wrong as a description of your land. That is why, where possible, the app says how big the answering cell is: “~6 km across” and “~126 km across” do not read the same.',
   'Si no hay dato, la sección no aparece': 'If there are no data, the section does not appear',
   'Un hueco no se rellena con el promedio de la región. Cuando algo no está, o no aparece, o aparece dicho: «acá no hay dato», que es distinto de «acá hay cero».':
     'A gap is not filled with the average for the region. When something is missing, either it does not appear or it is stated: “there are no data here”, which is different from “there is zero here”.',
@@ -6188,7 +6188,7 @@ export const en: Catalogo = {
   'El clima no coincide con mi estación meteorológica':
     'The climate does not match my weather station',
   'Son cosas distintas. Una estación mide un punto; la grilla satelital promedia una celda de varios kilómetros. Y la temperatura viene referida a la altura media de esa celda: en zona de montaña, la celda puede estar varios cientos de metros más abajo o más arriba que tu predio, y ahí la diferencia se vuelve grande.':
-    'They are different things. A station measures a point; the satellite grid averages a cell several kilometres across. And the temperature refers to the mean height of that cell: in mountain areas, the cell may be several hundred metres lower or higher than your site, and there the difference becomes large.',
+    'They are different things. A station measures a point; the satellite grid averages a cell several kilometers across. And the temperature refers to the mean height of that cell: in mountain areas, the cell may be several hundred meters lower or higher than your site, and there the difference becomes large.',
   'Si tenés serie propia, calibrá la lluvia con tu estación: queda registrado en el anexo del informe.':
     'If you have your own series, calibrate the rainfall with your station: it is recorded in the annex to the report.',
   'El suelo no coincide con mi análisis de laboratorio':
@@ -6206,7 +6206,7 @@ export const en: Catalogo = {
   // ── `lib/guia.ts` · 07 · el glosario, veintiocho términos ───────────────────
   'ETP — evapotranspiración potencial': 'PET — potential evapotranspiration',
   'Cuánta agua se evaporaría del suelo y de las plantas si nunca faltara. Es la demanda de la atmósfera, en milímetros.':
-    'How much water would evaporate from the soil and the plants if it were never short. It is the demand of the atmosphere, in millimetres.',
+    'How much water would evaporate from the soil and the plants if it were never short. It is the demand of the atmosphere, in millimeters.',
   'ETc y Kc': 'ETc and Kc',
   'La ETP ajustada a un cultivo concreto. El Kc es el coeficiente de ese cultivo en cada etapa: un maíz en pleno crecimiento pide más que un olivo.':
     'PET adjusted to a particular crop. Kc is that crop\'s coefficient at each stage: maize in full growth asks for more than an olive tree.',
@@ -6224,7 +6224,7 @@ export const en: Catalogo = {
   'Paso o resolución': 'Spacing or resolution',
   'Escorrentía': 'Runoff',
   'La distancia entre dos puntos vecinos del modelo. Un DEM de 30 m no puede ver un terraplén de 3 m.':
-    'The distance between two neighbouring points of the model. A 30 m DEM cannot see a 3 m embankment.',
+    'The distance between two neighboring points of the model. A 30 m DEM cannot see a 3 m embankment.',
   'El agua que no infiltra y corre por la superficie. Las líneas de escorrentía marcan por dónde va.':
     'The water that does not soak in and runs over the surface. The runoff lines show where it goes.',
   'Toda la superficie que drena hacia un punto. Es lo que define cuánta agua le llega a una represa.':
@@ -6240,13 +6240,13 @@ export const en: Catalogo = {
     'The instantaneous maximum of that flood. It is what defines the spillway, not the total volume.',
   'Keyline y keypoint': 'Keyline and keypoint',
   'El keypoint es el punto donde el fondo del valle deja de bajar empinado y se suaviza. Las líneas clave arrancan ahí y llevan agua del valle hacia las lomas.':
-    'The keypoint is the point where the valley floor stops falling steeply and eases off. The keylines start there and carry water from the valley towards the ridges.',
+    'The keypoint is the point where the valley floor stops falling steeply and eases off. The keylines start there and carry water from the valley toward the ridges.',
   'Swale': 'Swale',
   'Zanja a nivel con camellón, hecha para frenar el agua e infiltrarla en la ladera en vez de dejarla correr.':
     'A level ditch with a berm, made to slow water and let it soak into the hillside instead of letting it run.',
   'Zonas 0 a 5': 'Zones 0 to 5',
   'Ordenamiento por frecuencia de visita: la 0 es la casa, la 5 es el monte al que casi no vas. Ahorra caminatas y define qué se pone dónde.':
-    'Organisation by how often you visit: 0 is the house, 5 is the woodland you hardly ever go to. It saves walking and defines what goes where.',
+    'Organization by how often you visit: 0 is the house, 5 is the woodland you hardly ever go to. It saves walking and defines what goes where.',
   'Sector': 'Sector',
   'Una energía que entra al predio desde afuera y no se controla: sol, viento, fuego, ruido, inundación. Se diseña para recibirla o para desviarla.':
     'An energy that enters the site from outside and is not controlled: sun, wind, fire, noise, flooding. You design to receive it or to divert it.',
@@ -6269,7 +6269,7 @@ export const en: Catalogo = {
     'The water the soil holds and the plant can take out. It depends on texture, and it defines how many days apart to irrigate.',
   'Lámina neta y bruta': 'Net and gross depth',
   'Los milímetros que tiene que llegar a la raíz (neta) y los que hay que aplicar contando las pérdidas del sistema (bruta).':
-    'The millimetres that have to reach the root (net) and those that have to be applied counting the losses of the system (gross).',
+    'The millimeters that have to reach the root (net) and those that have to be applied counting the losses of the system (gross).',
   'Material parental': 'Parent material',
   'El material sobre el que se formó el suelo. No siempre es la roca de abajo: en buena parte de la tierra agrícola es un depósito de viento, de río o de ladera.':
     'The material the soil formed on. It is not always the rock below: in much agricultural land it is a deposit left by wind, a river or a hillside.',
@@ -6289,7 +6289,7 @@ export const en: Catalogo = {
   'El mismo relieve, en un predio de cualquier tamaño': 'The same terrain, on a site of any size',
   'Clima del sitio y calendario': 'Site climate and calendar',
   'Ecorregión, saberes del territorio y análogos climáticos':
-    'Ecoregion, local knowledge of the territory and climate analogues',
+    'Ecoregion, local knowledge of the territory and climate analogs',
   'Biodiversidad registrada y contexto del entorno':
     'Recorded biodiversity and context of the surroundings',
   'Perfil de suelo, roca madre y por qué el suelo es así':
@@ -6403,12 +6403,12 @@ export const en: Catalogo = {
   '*«acequia»* es una marca registrada ante el Instituto Nacional de la Propiedad Industrial (INPI) bajo los registros {registros}, clase {clase}, de la que es titular la misma persona.':
     '*“acequia”* is a trademark registered with the Instituto Nacional de la Propiedad Industrial (INPI) of Argentina under registrations {registros}, class {clase}, owned by the same person.',
   'El Servicio se explota comercialmente bajo licencia exclusiva de su titular.':
-    'The Service is operated commercially under an exclusive licence from its owner.',
+    'The Service is operated commercially under an exclusive license from its owner.',
   'No se te transfiere ningún derecho de propiedad: sólo recibís una licencia limitada de uso según estos Términos. Los datos y contenidos que cargás vos no están comprendidos acá: son tuyos, y de eso se ocupa el punto 6.':
-    'No ownership right is transferred to you: you only receive a limited licence of use under these Terms. The data and content you upload are not covered here: they are yours, and section 6 deals with that.',
-  '4. Licencia de uso': '4. Licence of use',
+    'No ownership right is transferred to you: you only receive a limited license of use under these Terms. The data and content you upload are not covered here: they are yours, and section 6 deals with that.',
+  '4. Licencia de uso': '4. License of use',
   'Te otorgamos una licencia personal, limitada, no exclusiva, intransferible y revocable para usar el Servicio con fines propios, conforme al plan que tengas activo. Esta licencia no incluye ningún derecho a copiar, distribuir, sublicenciar ni explotar comercialmente el Servicio.':
-    'We grant you a personal, limited, non-exclusive, non-transferable and revocable licence to use the Service for your own purposes, in accordance with your active plan. This licence does not include any right to copy, distribute, sublicense or commercially exploit the Service.',
+    'We grant you a personal, limited, non-exclusive, non-transferable and revocable license to use the Service for your own purposes, in accordance with your active plan. This license does not include any right to copy, distribute, sublicense or commercially exploit the Service.',
   '5. Usos prohibidos': '5. Prohibited uses',
   'No está permitido, ni por vos ni por terceros que actúen en tu nombre:':
     'The following are not allowed, either by you or by third parties acting on your behalf:',
@@ -6419,7 +6419,7 @@ export const en: Catalogo = {
   'Extraer datos de forma automatizada (scraping, crawling, bots, scripts) o acceder al Servicio por medios distintos a la interfaz provista.':
     'Extracting data by automated means (scraping, crawling, bots, scripts) or accessing the Service by means other than the interface provided.',
   'Revender, alquilar, sublicenciar, redistribuir o explotar comercialmente el Servicio o su contenido sin autorización escrita.':
-    'Reselling, renting, sublicensing, redistributing or commercially exploiting the Service or its content without written authorisation.',
+    'Reselling, renting, sublicensing, redistributing or commercially exploiting the Service or its content without written authorization.',
   'Eludir, desactivar o interferir con medidas de seguridad, límites de plan, marcas de agua o controles de acceso.':
     'Circumventing, disabling or interfering with security measures, plan limits, watermarks or access controls.',
   'Usar el Servicio para desarrollar un producto o servicio competidor.':
@@ -6428,7 +6428,7 @@ export const en: Catalogo = {
     'Overloading the infrastructure or attempting to access other users\' accounts or data.',
   '6. Cuentas y responsabilidad': '6. Accounts and responsibility',
   'Sos responsable de la información que cargás, de mantener la confidencialidad de tus credenciales y de toda la actividad de tu cuenta. Los datos y análisis que generás son tuyos; nos autorizás a procesarlos para prestarte el Servicio.':
-    'You are responsible for the information you upload, for keeping your credentials confidential and for all activity on your account. The data and analyses you generate are yours; you authorise us to process them in order to provide you with the Service.',
+    'You are responsible for the information you upload, for keeping your credentials confidential and for all activity on your account. The data and analyses you generate are yours; you authorize us to process them in order to provide you with the Service.',
   '7. Planes y pagos': '7. Plans and payments',
   'Los planes pagos se facturan de forma recurrente (mensual o anual) según el plan elegido, a través de los medios de pago habilitados (Mercado Pago para Argentina, PayPal para el resto del mundo). Podés cancelar la renovación en cualquier momento; el acceso continúa hasta el fin del período ya abonado. Los precios pueden actualizarse con aviso previo.':
     'Paid plans are billed on a recurring basis (monthly or annually) according to the plan chosen, through the payment methods available (Mercado Pago for Argentina, PayPal for the rest of the world). You can cancel the renewal at any time; access continues until the end of the period already paid for. Prices may be updated with prior notice.',
@@ -6475,7 +6475,7 @@ export const en: Catalogo = {
   '*Bitácora de campo:* la fecha, el lugar, la nota, las mediciones y las fotos que cargás de cada visita.':
     '*Field log:* the date, the place, the note, the measurements and the photos you upload from each visit.',
   '*Avisos de lluvia por correo:* si los prendés, el punto del predio y desde cuántos milímetros avisarte, que se borran cuando los apagás; y qué avisos ya te mandamos.':
-    '*Rain alerts by email:* if you turn them on, the point of the site and from how many millimetres to alert you, which are deleted when you turn them off; and which alerts we have already sent you.',
+    '*Rain alerts by email:* if you turn them on, the point of the site and from how many millimeters to alert you, which are deleted when you turn them off; and which alerts we have already sent you.',
   '*Plan y pagos:* qué plan tenés, desde cuándo y por qué medio. Los datos de tu tarjeta los procesan Mercado Pago o PayPal —*nosotros no los vemos ni los almacenamos*.':
     '*Plan and payments:* which plan you have, since when and by which method. Your card details are processed by Mercado Pago or PayPal —*we neither see them nor store them*.',
   '*Uso del Servicio:* registros técnicos y eventos mínimos —por ejemplo, que intentaste abrir una función que tu plan no incluye— para entender qué mejorar.':
@@ -6490,11 +6490,11 @@ export const en: Catalogo = {
   '*No vendemos ni cedemos* las coordenadas de tu predio a terceros, ni las usamos para publicidad.':
     '*We do not sell or hand over* the coordinates of your site to third parties, nor do we use them for advertising.',
   'Si usás «{boton}», el navegador te pide permiso y la posición se usa sólo para centrar el mapa en ese momento.':
-    'If you use “{boton}”, the browser asks you for permission and the position is used only to centre the map at that moment.',
+    'If you use “{boton}”, the browser asks you for permission and the position is used only to center the map at that moment.',
   'Mi ubicación': 'My location',
   '4. Servicios externos de datos': '4. External data services',
   'Para analizar tu predio, el Servicio consulta fuentes públicas de datos abiertos (clima, relieve, suelo, cobertura, biodiversidad, mapas base). Esas consultas se hacen *desde nuestros servidores*, no desde tu navegador, y viajan sólo las coordenadas del área a analizar: nunca tu nombre, tu correo ni el nombre de tu proyecto. Los resultados se guardan en una caché propia para no repetir pedidos.':
-    'To analyse your site, the Service queries public sources of open data (climate, terrain, soil, land cover, biodiversity, base maps). Those queries are made *from our servers*, not from your browser, and only the coordinates of the area to analyse are sent: never your name, your email or the name of your project. The results are kept in a cache of our own so as not to repeat requests.',
+    'To analyze your site, the Service queries public sources of open data (climate, terrain, soil, land cover, biodiversity, base maps). Those queries are made *from our servers*, not from your browser, and only the coordinates of the area to analyze are sent: never your name, your email or the name of your project. The results are kept in a cache of our own so as not to repeat requests.',
   '5. Con quién los compartimos': '5. Who we share them with',
   'Con nadie, salvo los proveedores necesarios para que el Servicio funcione: Supabase (base de datos y autenticación), Vercel (alojamiento), Resend (envío de correos), Anthropic (el asistente) y las plataformas de pago mencionadas. Cada uno trata los datos por nuestra cuenta y bajo sus propias obligaciones de seguridad. También podríamos compartirlos si nos lo exige una autoridad competente.':
     'With nobody, except the providers needed for the Service to work: Supabase (database and authentication), Vercel (hosting), Resend (email delivery), Anthropic (the assistant) and the payment platforms mentioned. Each one processes the data on our behalf and under its own security obligations. We might also share them if a competent authority requires us to.',
@@ -6669,7 +6669,7 @@ export const en: Catalogo = {
   'La zanja va A NIVEL en toda su traza, y eso es lo que se controla: la altura sobre el mojón es la misma en todas las estaciones. Si una estación da distinto, lo que está corrido es la traza, no la profundidad.':
     'The ditch runs LEVEL along its whole line, and that is what is checked: the height above the marker is the same at all stations. If a station gives something different, what is off is the line, not the depth.',
   'El nivel de manguera alcanza y es lo que conviene: toda la planilla se lee contra el mojón de referencia, así que no hace falta ninguna cota absoluta ni ningún instrumento calado.':
-    'A water level is enough and is the best choice: the whole sheet is read against the reference marker, so no absolute elevation or levelled instrument is needed.',
+    'A water level is enough and is the best choice: the whole sheet is read against the reference marker, so no absolute elevation or leveled instrument is needed.',
   'Si la traza cruza un camino, una alcantarilla, un alambrado o una zanja existente, esa progresiva se mide y se anota aunque no caiga en una estación: «Stations should always be measured and recorded at all important points along the profile line» (EFH cap. 1).':
     'If the line crosses a road, a culvert, a fence or an existing ditch, that chainage is measured and noted even if it does not fall on a station: “Stations should always be measured and recorded at all important points along the profile line” (EFH chap. 1).',
   'Sin profundidad de proyecto la planilla sale con las progresivas y los mojones y sin cota de fondo: dimensioná la sección para que la zanja tenga rasante.':
@@ -6766,10 +6766,10 @@ export const en: Catalogo = {
   'Alambre ({hilos} hilos)': 'Wire ({hilos} strands)',
   'Alambre': 'Wire',
   '{largo} m de cierre × {hilos} hilos. Un cierre de {hilos} hilos lleva {hilos} veces su largo en alambre, que es la cuenta que un renglón de «metros de alambrado» esconde.':
-    '{largo} m of fence × {hilos} strands. A fence with {hilos} strands takes {hilos} times its length in wire, which is the sum that a line reading “metres of fence” hides.',
+    '{largo} m of fence × {hilos} strands. A fence with {hilos} strands takes {hilos} times its length in wire, which is the sum that a line reading “meters of fence” hides.',
   'Falta la cantidad de hilos.': 'The number of strands is missing.',
   'La cantidad mínima de hilos está publicada por tipo de cierre en la misma tabla y acequia no la supone. Poné el número de hilos y el renglón sale: son metros de cierre por cantidad de hilos.':
-    'The minimum number of strands is published by type of fence in the same table and acequia does not assume it. Enter the number of strands and the line comes out: it is metres of fence times number of strands.',
+    'The minimum number of strands is published by type of fence in the same table and acequia does not assume it. Enter the number of strands and the line comes out: it is meters of fence times number of strands.',
   'Terraplén compactado (núcleo, espaldones y relleno de la zanja)':
     'Compacted embankment (core, shoulders and trench fill)',
   'Colocado en capas delgadas con control de humedad. La humedad se controla con la mano: bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Muy seco se moja por aspersión; muy mojado se espera.':
@@ -6807,9 +6807,9 @@ export const en: Catalogo = {
   'Carro de ruedas del ICRISAT, ancho de trabajo {ancho} cm. Es el implemento con el que se midió el rendimiento de la yunta.':
     'ICRISAT wheeled tool carrier, working width {ancho} cm. It is the implement with which the work rate of the ox team was measured.',
   'Broadbed maker de la ILCA: dos mareshas con las puntas separadas {ancho} cm, montadas sobre el arado tradicional.':
-    'ILCA broadbed maker: two mareshas with their points {ancho} cm apart, mounted on the traditional plough.',
+    'ILCA broadbed maker: two mareshas with their points {ancho} cm apart, mounted on the traditional plow.',
   'Trazado a mano, como el camellón de Inewari: surcos cada 0,8 a 1 m. No lleva implemento de tracción, lleva jornales.':
-    'Laid out by hand, like the Inewari broadbed: furrows every 0.8 to 1 m. It takes no drawn implement, it takes labour.',
+    'Laid out by hand, like the Inewari broadbed: furrows every 0.8 to 1 m. It takes no drawn implement, it takes labor.',
   'Surco al {grado} % entre camellones de {paso} m':
     'Furrow at {grado}% between broadbeds of {paso} m',
   'Surco trazado al {grado} % de pendiente, dentro de la banda publicada de {min} a {max} %. El grado se replantea con nivel: ningún modelo de elevación tiene la exactitud vertical que pide un surco de ese grado. El camellón dura {vidaMin} a {vidaMax} años antes de rehacerse.':
@@ -6821,7 +6821,7 @@ export const en: Catalogo = {
   'Con {pendiente} % de pendiente de terreno la banda de grado del surco sale vacía, así que no hay surco que trazar: el camellón publicado no se puede hacer acá. El motivo completo está en los avisos del camellón.':
     'With a {pendiente}% land slope the grade band of the furrow comes out empty, so there is no furrow to lay out: the published broadbed cannot be built here. The full reason is in the broadbed warnings.',
   'Falta la superficie del área que se va a trabajar, así que los metros de surco no se pueden dar. Es una identidad geométrica —un surco cada paso sobre la superficie—, no una estimación: con el área, el renglón sale exacto.':
-    'The area to be worked is missing, so the metres of furrow cannot be given. It is a geometric identity —one furrow every spacing over the area—, not an estimate: with the area, the line comes out exact.',
+    'The area to be worked is missing, so the meters of furrow cannot be given. It is a geometric identity —one furrow every spacing over the area—, not an estimate: with the area, the line comes out exact.',
   'Armado del camellón con yunta (jornadas de {horas} h)':
     'Building the broadbed with an ox team (working days of {horas} h)',
   'El rango publicado es de {haMin} a {haMax} ha por jornada de {horas} h de una yunta, o sea {jornadasMin} a {jornadasMax} jornadas para esta superficie. El renglón toma el techo. El rango es ancho en la fuente misma —depende de las pasadas, del estado del suelo y de los bueyes—, y darlo como un solo número sería inventarle precisión.':
@@ -6884,7 +6884,7 @@ export const en: Catalogo = {
   'Caño de acero, diámetro exterior mínimo 60 mm (2⅜ pulgadas), enterrado 0,61 m.':
     'Steel pipe, minimum outside diameter 60 mm (2⅜ inches), buried 0.61 m.',
   'Alambre galvanizado nuevo, según ASTM A 116 (tejido) o ASTM A 121 (púa). El galvanizado tiene que ser Clase I o Clase III: la fuente aclara que los grados «regular», «commercial» y «utility» no alcanzan para la vida útil esperada.':
-    'New galvanised wire, to ASTM A 116 (woven) or ASTM A 121 (barbed). The galvanising has to be Class I or Class III: the source explains that the “regular”, “commercial” and “utility” grades are not enough for the expected service life.',
+    'New galvanized wire, to ASTM A 116 (woven) or ASTM A 121 (barbed). The galvanizing has to be Class I or Class III: the source explains that the “regular”, “commercial” and “utility” grades are not enough for the expected service life.',
   '¿Se puede ubicar el predio desde el plano?': 'Can the site be located from the plan?',
   'El informe trae las coordenadas de cada mojón y el plano con la imagen satelital de fondo.':
     'The report gives the coordinates of each marker and the plan with satellite imagery as background.',
@@ -7053,7 +7053,7 @@ export const en: Catalogo = {
     'Published vertical accuracy: {absoluta} m absolute and {relativa} m point to point, both at 90% ({base}). Converted to standard uncertainty: {uAbsoluta} m and {uRelativa} m.',
   'Corrimiento de cada mojón:': 'Displacement of each marker:',
   '{metros} m. *Es un supuesto y no un dato publicado*: no existe una exactitud publicada para un clic sobre una imagen satelital. Va escrito para que se pueda corregir — con la mensura del lote son centímetros.':
-    '{metros} m. *It is an assumption and not a published figure*: there is no published accuracy for a click on a satellite image. It is written down so that it can be corrected — with the cadastral survey of the plot it is centimetres.',
+    '{metros} m. *It is an assumption and not a published figure*: there is no published accuracy for a click on a satellite image. It is written down so that it can be corrected — with the cadastral survey of the plot it is centimeters.',
   'Factor de cobertura:': 'Coverage factor:',
   'k = {k}, que da un intervalo de ≈95 % de confianza.':
     'k = {k}, which gives an interval of ≈95% confidence.',
@@ -7117,13 +7117,13 @@ export const en: Catalogo = {
   'Con celdas de {paso} m, un vaso de {espejo} m² entra en {celdas} celdas del modelo original: todo lo que se ve adentro es interpolación.':
     'With {paso} m cells, a {espejo} m² basin fits in {celdas} cells of the original model: everything seen inside it is interpolation.',
   'Cada mojón pesa según la distancia entre sus DOS vecinos, que es lo que dice la derivada: un mojón en un tramo recto casi no mueve la superficie y uno en una punta la mueve mucho.':
-    'Each marker weighs according to the distance between its TWO neighbours, which is what the derivative says: a marker on a straight section hardly moves the area and one at a corner moves it a lot.',
+    'Each marker weighs according to the distance between its TWO neighbors, which is what the derivative says: a marker on a straight section hardly moves the area and one at a corner moves it a lot.',
   'No hay una exactitud publicada para «un clic sobre una imagen satelital»: el corrimiento de cada mojón lo declara quien dibuja, y de ahí sale todo lo demás.':
     'There is no published accuracy for “a click on a satellite image”: the displacement of each marker is declared by whoever draws, and everything else comes from there.',
   'No se leyó la exactitud vertical publicada de {modelo}. acequia tiene su propio criterio de intervalo de curva confiable ({intervalo} m para este modelo), pero eso dice cada cuánto tiene sentido dibujar una curva, no cuánto puede estar errada una cota: usarlo acá sería inventar una exactitud.':
     'The published vertical accuracy of {modelo} was not read. acequia has its own criterion for a reliable contour interval ({intervalo} m for this model), but that says how far apart it makes sense to draw contour lines, not how wrong an elevation may be: using it here would be inventing an accuracy.',
   '{modelo} publica una exactitud vertical relativa de {relativa} m al 90 %, pero sin decir sobre qué distancia vale. El error entre dos celdas vecinas no es el mismo que entre dos celdas a 100 km, así que ese número no se puede propagar a un desnivel ni a un volumen.':
-    '{modelo} publishes a relative vertical accuracy of {relativa} m at 90%, but without saying over what distance it holds. The error between two neighbouring cells is not the same as between two cells 100 km apart, so that number cannot be propagated to an elevation difference or to a volume.',
+    '{modelo} publishes a relative vertical accuracy of {relativa} m at 90%, but without saying over what distance it holds. The error between two neighboring cells is not the same as between two cells 100 km apart, so that number cannot be propagated to an elevation difference or to a volume.',
   '{magnitud}: {valor} ± {u} {unidad} (k = {k}, ≈{confianza} % de confianza).':
     '{magnitud}: {valor} ± {u} {unidad} (k = {k}, ≈{confianza}% confidence).',
   '{magnitud}: {valor} ± {u} {unidad} (k = {k}, ≈{confianza} % de confianza — un {relativa} %).':
@@ -7179,7 +7179,7 @@ export const en: Catalogo = {
   'Una cárcava nueva, un socavón, una barranca que se corrió.':
     'A new gully, a washout, a bank that has moved.',
   'Una calicata, una capa dura, un piso de arado, dónde se encharca y no infiltra.':
-    'A test pit, a hard layer, a plough pan, where water stands and does not infiltrate.',
+    'A test pit, a hard layer, a plow pan, where water stands and does not infiltrate.',
   'Una plantación, el rebrote después del pastoreo, cobertura muerta, una especie que apareció.':
     'A planting, the regrowth after grazing, dead cover, a species that appeared.',
   'Ganado': 'Livestock',
@@ -7212,7 +7212,7 @@ export const en: Catalogo = {
   'Este navegador no sabe dónde está. Escribí las coordenadas.':
     'This browser does not know where it is. Type the coordinates.',
   'No se pudo tomar la ubicación. Escribí las coordenadas o usá el centro del predio.':
-    'Your location could not be obtained. Type the coordinates or use the centre of the site.',
+    'Your location could not be obtained. Type the coordinates or use the center of the site.',
   'Anotado.': 'Noted.',
   'No se pudo guardar la entrada.': 'The entry could not be saved.',
   '¿Borrar esta entrada y su foto? No se puede deshacer.':
@@ -7232,7 +7232,7 @@ export const en: Catalogo = {
   '¿Dónde?': 'Where?',
   'Buscando…': 'Searching…',
   'Estoy acá (GPS)': 'I am here (GPS)',
-  'El centro del predio': 'The centre of the site',
+  'El centro del predio': 'The center of the site',
   '¿Mediste algo? (opcional)': 'Did you measure anything? (optional)',
   'Unidad…': 'Unit…',
   'Lo que midas queda guardado como medición tuya, con la fecha, y no se mezcla nunca con lo que calcularon los análisis: son dos cosas distintas y la app las muestra separadas.':
@@ -7253,7 +7253,7 @@ export const en: Catalogo = {
   'No se puede anotar algo que todavía no pasó.':
     'You cannot note something that has not happened yet.',
   'Falta el punto donde pasó: tocá «Estoy acá», usá el centro del predio o escribí las coordenadas.':
-    'The point where it happened is missing: tap “I am here”, use the centre of the site or type the coordinates.',
+    'The point where it happened is missing: tap “I am here”, use the center of the site or type the coordinates.',
   'Elegí de qué se trata.': 'Choose what it is about.',
   'Escribí qué viste. Una foto sola no dice qué se estaba mirando.':
     'Write what you saw. A photo on its own does not say what was being looked at.',
@@ -7264,12 +7264,12 @@ export const en: Catalogo = {
     'A measurement without a unit is a number without meaning: choose the unit.',
   'Pusiste la unidad pero no el valor medido.': 'You entered the unit but not the measured value.',
   'Hasta {maximo} fotos por entrada.': 'Up to {maximo} photos per entry.',
-  'milímetros (lluvia del pluviómetro, espesor)': 'millimetres (rain gauge reading, thickness)',
-  'centímetros': 'centimetres',
-  'metros (profundidad, altura, largo)': 'metres (depth, height, length)',
-  'metros cúbicos': 'cubic metres',
+  'milímetros (lluvia del pluviómetro, espesor)': 'millimeters (rain gauge reading, thickness)',
+  'centímetros': 'centimeters',
+  'metros (profundidad, altura, largo)': 'meters (depth, height, length)',
+  'metros cúbicos': 'cubic meters',
   'litros por segundo (caudal de una vertiente o una salida)':
-    'litres per second (flow rate of a hillside spring or an outlet)',
+    'liters per second (flow rate of a hillside spring or an outlet)',
   'hectáreas': 'hectares',
   'por ciento (cobertura, humedad declarada por un aparato)':
     'per cent (cover, moisture given by an instrument)',
@@ -7311,7 +7311,7 @@ export const en: Catalogo = {
   'Mínima': 'Minimum',
   'Máxima': 'Maximum',
   'Sin la serie climática de este punto no se puede decir si una lluvia es grande acá: los milímetros están, los avisos de lluvia no. Los de helada no la necesitan.':
-    'Without this point\'s climate series it cannot be said whether a rainfall is heavy here: the millimetres are there, the rain warnings are not. The frost ones do not need it.',
+    'Without this point\'s climate series it cannot be said whether a rainfall is heavy here: the millimeters are there, the rain warnings are not. The frost ones do not need it.',
   'Buscando la serie climática del punto para saber si esta lluvia es grande acá…':
     'Looking up the point\'s climate series to know whether this rainfall is heavy here…',
   'modelo corrido {cuando}': 'model run {cuando}',
@@ -7390,22 +7390,22 @@ export const en: Catalogo = {
   '{min} a {max}': '{min} to {max}',
   'Cómo viene la vegetación': 'How the vegetation is doing',
   'Midiendo el vigor de la vegetación. La primera vez puede tardar casi un minuto: son unos diez años de imágenes de este predio.':
-    'Measuring the vigour of the vegetation. The first time can take almost a minute: it is some ten years of images of this site.',
-  'El vigor del campo, contra sus propios años': 'The land\'s vigour, against its own years',
+    'Measuring the vigor of the vegetation. The first time can take almost a minute: it is some ten years of images of this site.',
+  'El vigor del campo, contra sus propios años': 'The land\'s vigor, against its own years',
   'El servicio no alcanzó a entregar {anios}, así que la comparación está hecha con menos años. Volvé a abrir esta pantalla en un rato: lo que ya llegó queda guardado y se piden sólo los que faltan.':
     'The service did not manage to deliver {anios}, so the comparison is made with fewer years. Open this screen again in a while: what has already arrived is saved and only the missing ones are requested.',
-  'Vigor, mes por mes': 'Vigour, month by month',
+  'Vigor, mes por mes': 'Vigor, month by month',
   'Agua en la vegetación, mes por mes': 'Water in the vegetation, month by month',
   'Los mismos datos, en una tabla': 'The same data, in a table',
-  'Vigor': 'Vigour',
+  'Vigor': 'Vigor',
   'Otros años': 'Other years',
   'Fecha por fecha': 'Date by date',
   'Cada fila es una pasada del satélite. Las que dicen «tapado» tenían menos del {minimo} % del predio a la vista y no entran en ninguna cuenta.':
     'Each row is one satellite pass. The ones marked “clouded over” had less than {minimo}% of the site in view and do not enter any calculation.',
   '*El vigor no tiene un valor bueno.* Es el índice NDVI: qué tan verde y tupida está la vegetación, de 0 en el suelo pelado a cerca de 1 en un monte en plena hoja. Un pastizal sano de una zona seca da un número que en una húmeda sería malo, y por eso se compara con este mismo campo en los mismos meses. Un cambio se nombra recién cuando pasa de {cambio}, que es lo que la medición distingue.':
-    '*Vigour has no good value.* It is the NDVI index: how green and dense the vegetation is, from 0 on bare soil to nearly 1 in woodland in full leaf. A healthy grassland in a dry area gives a number that would be poor in a wet one, and that is why it is compared with this same land in the same months. A change is only named once it passes {cambio}, which is what the measurement can tell apart.',
+    '*Vigor has no good value.* It is the NDVI index: how green and dense the vegetation is, from 0 on bare soil to nearly 1 in woodland in full leaf. A healthy grassland in a dry area gives a number that would be poor in a wet one, and that is why it is compared with this same land in the same months. A change is only named once it passes {cambio}, which is what the measurement can tell apart.',
   'Es el promedio de todo el predio, sin el agua, en píxeles de {lado} m. Una cosecha, un lote arado o un cambio de cultivo lo mueven igual que una seca. El agua es el índice NDMI: la que hay en las hojas y en el suelo a la vista, no la que hay en profundidad. La lluvia sale de una grilla de unos 50 km: sirve para saber si llovió más o menos que otros años, no cuánto llovió en tu predio.':
-    'It is the average of the whole site, without the water, in {lado} m pixels. A harvest, a ploughed field or a change of crop moves it just as a drought does. The water is the NDMI index: what is in the leaves and in the soil in view, not what lies at depth. The rainfall comes from a grid of some 50 km: it serves to tell whether it rained more or less than in other years, not how much it rained on your site.',
+    'It is the average of the whole site, without the water, in {lado} m pixels. A harvest, a plowed field or a change of crop moves it just as a drought does. The water is the NDMI index: what is in the leaves and in the soil in view, not what lies at depth. The rainfall comes from a grid of some 50 km: it serves to tell whether it rained more or less than in other years, not how much it rained on your site.',
   'Los últimos doce meses': 'The last twelve months',
   'Entre qué valores anduvo en los años anteriores': 'The range it moved in during previous years',
   'El del medio': 'The middle one',
@@ -7419,19 +7419,19 @@ export const en: Catalogo = {
   'NASA POWER, precipitación diaria corregida (PRECTOTCORR)':
     'NASA POWER, corrected daily precipitation (PRECTOTCORR)',
   'Píxeles de {lado} m que entran en el predio: {pixeles}. Hacen falta {minimo}: con menos, casi todo lo que se mide es el borde, mezclado con lo del vecino.':
-    '{lado} m pixels that fit inside the site: {pixeles}. {minimo} are needed: with fewer, almost everything measured is the edge, mixed with the neighbour\'s land.',
+    '{lado} m pixels that fit inside the site: {pixeles}. {minimo} are needed: with fewer, almost everything measured is the edge, mixed with the neighbor\'s land.',
   'No hubo ninguna pasada con el predio despejado, así que no hay vigor para mostrar.':
-    'There was no pass with the site clear, so there is no vigour to show.',
+    'There was no pass with the site clear, so there is no vigor to show.',
   'En {mes} de {anio} no hubo ninguna pasada con el predio despejado. Ese mes no tiene medición y no se completa con los de al lado.':
-    'In {mes} {anio} there was no pass with the site clear. That month has no measurement and is not filled in with its neighbours.',
+    'In {mes} {anio} there was no pass with the site clear. That month has no measurement and is not filled in with its neighbors.',
   'En {mes} de {anio} el vigor fue {valor}. Para saber si es mucho o poco en este campo hacen falta {minimo} años anteriores con {mes} medido, y por ahora hay {n}.':
-    'In {mes} {anio} the vigour was {valor}. To know whether that is high or low for this land, {minimo} earlier years with {mes} measured are needed, and so far there are {n}.',
+    'In {mes} {anio} the vigor was {valor}. To know whether that is high or low for this land, {minimo} earlier years with {mes} measured are needed, and so far there are {n}.',
   'En {mes} de {anio} el vigor fue {valor}, más bajo que lo habitual: en {n} años anteriores {mes} dio entre {min} y {max}, con {mediana} al medio.':
-    'In {mes} {anio} the vigour was {valor}, lower than usual: in {n} earlier years {mes} gave between {min} and {max}, with {mediana} in the middle.',
+    'In {mes} {anio} the vigor was {valor}, lower than usual: in {n} earlier years {mes} gave between {min} and {max}, with {mediana} in the middle.',
   'En {mes} de {anio} el vigor fue {valor}, dentro de lo habitual: en {n} años anteriores {mes} dio entre {min} y {max}, con {mediana} al medio.':
-    'In {mes} {anio} the vigour was {valor}, within the usual range: in {n} earlier years {mes} gave between {min} and {max}, with {mediana} in the middle.',
+    'In {mes} {anio} the vigor was {valor}, within the usual range: in {n} earlier years {mes} gave between {min} and {max}, with {mediana} in the middle.',
   'En {mes} de {anio} el vigor fue {valor}, más alto que lo habitual: en {n} años anteriores {mes} dio entre {min} y {max}, con {mediana} al medio.':
-    'In {mes} {anio} the vigour was {valor}, higher than usual: in {n} earlier years {mes} gave between {min} and {max}, with {mediana} in the middle.',
+    'In {mes} {anio} the vigor was {valor}, higher than usual: in {n} earlier years {mes} gave between {min} and {max}, with {mediana} in the middle.',
   'La vegetación tiene menos agua que lo habitual para {mes}: {valor}, contra {mediana} al medio de los otros años.':
     'The vegetation holds less water than usual for {mes}: {valor}, against {mediana} in the middle of the other years.',
   'La vegetación tiene el agua habitual para {mes}: {valor}, contra {mediana} al medio de los otros años.':
@@ -7461,7 +7461,7 @@ export const en: Catalogo = {
   'Andá a ver por dónde se fue el agua después de la última lluvia fuerte: si corrió, si se encharcó o si el suelo está pelado.':
     'Go and see where the water went after the last heavy rain: whether it ran, whether it ponded or whether the soil is bare.',
   'No se pudo medir el vigor de la vegetación.':
-    'The vigour of the vegetation could not be measured.',
+    'The vigor of the vegetation could not be measured.',
 
   // ── El indicador de regeneración hídrica ────────────────────────────────────
   'Regeneración hídrica': 'Water regeneration',
@@ -7477,7 +7477,7 @@ export const en: Catalogo = {
   'Medir el suelo cubierto': 'Measure covered soil',
   'Cómo se arma y de dónde sale': 'How it is put together and where it comes from',
   '*No hay una nota, y es a propósito.* Para sumar todo en un número habría que decidir cuánto carbono vale un milímetro de agua, y eso no lo publicó nadie. Se usa la regla del indicador ODS 15.3.1 de Naciones Unidas para juntar partes que no se suman: si una empeora, el conjunto empeora. Las partes son otras, así que esto no es ese indicador.':
-    '*There is no score, and that is on purpose.* Adding everything into one number would mean deciding how much carbon a millimetre of water is worth, and nobody has published that. The rule of the United Nations SDG indicator 15.3.1 is used to bring together parts that cannot be added: if one gets worse, the whole gets worse. The parts are different, so this is not that indicator.',
+    '*There is no score, and that is on purpose.* Adding everything into one number would mean deciding how much carbon a millimeter of water is worth, and nobody has published that. The rule of the United Nations SDG indicator 15.3.1 is used to bring together parts that cannot be added: if one gets worse, the whole gets worse. The parts are different, so this is not that indicator.',
   'Se califican la cobertura y el agua que entra al suelo, porque se pueden volver a medir y se sabe cuánto error tienen. El agua guardada y el carbono se muestran sin calificar.':
     'Cover and the water entering the soil are rated, because they can be measured again and their error is known. Stored water and carbon are shown without a rating.',
   'El suelo cubierto se compara con el mismo lugar, a menos de {radio} m, y en la misma época de otro año, con hasta {dias} días de diferencia. Esos dos números son criterio de acequia. Un cambio se nombra desde {cambio} puntos: es lo que pueden diferir dos caminatas de {puntos} puntos sin que haya cambiado nada. Si mediste en varios lugares, cuenta el que más cayó.':
@@ -7491,7 +7491,7 @@ export const en: Catalogo = {
   'Evans y Love (1957), «The Step-Point Method of Sampling», J. Range Management 10, 208-212':
     'Evans and Love (1957), “The Step-Point Method of Sampling”, J. Range Management 10, 208-212',
   'Evans y Geerken (2004) y Wessels et al. (2007), J. Arid Environments 57 y 68: el vigor sin la lluvia':
-    'Evans and Geerken (2004) and Wessels et al. (2007), J. Arid Environments 57 and 68: vigour without the rainfall',
+    'Evans and Geerken (2004) and Wessels et al. (2007), J. Arid Environments 57 and 68: vigor without the rainfall',
   'Agua guardada': 'Stored water',
   'Agua que entra al suelo': 'Water entering the soil',
   'Carbono del suelo': 'Soil carbon',
@@ -7508,7 +7508,7 @@ export const en: Catalogo = {
   'Las reservas cargadas en el proyecto guardan {m3} m³ útiles: lo mismo que si {mm} mm de lluvia se quedaran en todo el predio.':
     'The storages entered in the project hold {m3} m³ of usable water: the same as if {mm} mm of rainfall stayed over the whole site.',
   'Las reservas cargadas en el proyecto guardan {m3} m³ útiles. Repartidos en todo el predio no llegan a una décima de milímetro de lluvia.':
-    'The storages entered in the project hold {m3} m³ of usable water. Spread over the whole site they do not reach a tenth of a millimetre of rainfall.',
+    'The storages entered in the project hold {m3} m³ of usable water. Spread over the whole site they do not reach a tenth of a millimeter of rainfall.',
   'Las reservas cargadas en el proyecto guardan {m3} m³ útiles.':
     'The storages entered in the project hold {m3} m³ of usable water.',
   'Desde el satélite se ve agua adentro del predio, pero el proyecto no tiene cargado cuánto guarda.':
@@ -7543,15 +7543,15 @@ export const en: Catalogo = {
   'Este suelo puede agrietarse al secarse. La cuenta es para cuando ya está mojado: con las grietas abiertas entra mucha más agua.':
     'This soil may crack as it dries. The sum is for when it is already wet: with the cracks open far more water goes in.',
   'En {anios} años el vigor de la vegetación subió, y la lluvia no alcanza para explicarlo.':
-    'Over {anios} years the vigour of the vegetation rose, and rainfall is not enough to explain it.',
+    'Over {anios} years the vigor of the vegetation rose, and rainfall is not enough to explain it.',
   'En {anios} años el vigor de la vegetación bajó, y la lluvia no alcanza para explicarlo.':
-    'Over {anios} years the vigour of the vegetation fell, and rainfall is not enough to explain it.',
+    'Over {anios} years the vigor of the vegetation fell, and rainfall is not enough to explain it.',
   'En {anios} años el vigor de la vegetación no muestra una tendencia que se distinga de lo que varía solo.':
-    'Over {anios} years the vigour of the vegetation shows no trend that can be told apart from its own variation.',
+    'Over {anios} years the vigor of the vegetation shows no trend that can be told apart from its own variation.',
   'El vigor de la vegetación cambió en {anios} años, pero no se puede separar de la lluvia: no se cuenta ni como mejora ni como retroceso.':
-    'The vigour of the vegetation changed over {anios} years, but it cannot be separated from rainfall: it counts neither as an improvement nor as a setback.',
+    'The vigor of the vegetation changed over {anios} years, but it cannot be separated from rainfall: it counts neither as an improvement nor as a setback.',
   'Para buscar una tendencia del vigor hacen falta {minimo} años de imágenes que se puedan comparar, y por ahora hay {anios}.':
-    'To look for a trend in vigour, {minimo} years of comparable images are needed, and so far there are {anios}.',
+    'To look for a trend in vigor, {minimo} years of comparable images are needed, and so far there are {anios}.',
   'El suelo cubierto subió de {antes} % a {ahora} % entre el {fecha_antes} y el {fecha}, en el mismo lugar.':
     'Covered soil rose from {antes}% to {ahora}% between {fecha_antes} and {fecha}, in the same place.',
   'El suelo cubierto bajó de {antes} % a {ahora} % entre el {fecha_antes} y el {fecha}, en el mismo lugar.':
@@ -7563,7 +7563,7 @@ export const en: Catalogo = {
   'Todavía no hay ninguna medición de la cobertura.': 'There is no cover measurement yet.',
   'Suelo cubierto el {fecha}: {pct} %.': 'Covered soil on {fecha}: {pct}%.',
   'Más verde no siempre es mejor: un arbusto que invade el pastizal también sube el vigor. Andá a ver qué fue lo que creció.':
-    'Greener is not always better: a shrub invading the grassland also raises the vigour. Go and see what it was that grew.',
+    'Greener is not always better: a shrub invading the grassland also raises the vigor. Go and see what it was that grew.',
   'Se estima que los primeros 30 cm de suelo guardan {stock} t de CO₂ equivalente por hectárea, y que las prácticas elegidas sumarían {captura} t por año en todo el predio.':
     'The top 30 cm of soil are estimated to hold {stock} t of CO₂ equivalent per hectare, and the chosen practices would add {captura} t a year over the whole site.',
   'Se estima que los primeros 30 cm de suelo guardan {stock} t de CO₂ equivalente por hectárea.':
@@ -7736,7 +7736,7 @@ export const en: Catalogo = {
   'Traé el clima del lugar y mirá en qué meses llueve menos de lo que pide la atmósfera: ése es el hueco que el diseño tiene que cubrir. Después pasá por Entorno y Contexto.':
     'Fetch the climate of the place and look at the months when it rains less than the atmosphere demands: that is the gap the design has to cover. Then go through Surroundings and Context.',
   'Analizá el relieve y mirá las curvas y por dónde corre el agua antes de dibujar nada. Después sumá Suelo y Cobertura, que afinan casi todo lo que sigue.':
-    'Analyse the terrain and look at the contours and where the water runs before drawing anything. Then add Soil and Land cover, which refine almost everything that follows.',
+    'Analyze the terrain and look at the contours and where the water runs before drawing anything. Then add Soil and Land cover, which refine almost everything that follows.',
   'Marcá en el mapa el punto por donde sale el agua y vas a ver toda la superficie que le aporta. Con eso a la vista, probá una represa, o la captación de lluvia si lo que tenés son techos.':
     'Mark on the map the point where the water leaves and you will see the whole area that contributes to it. With that in view, try a dam, or rainwater harvesting if what you have is roofs.',
   'Marcá la casa y el acceso, y declará lo que querés tener en el predio. El Master plan propone un lugar para cada cosa y vos lo corregís; si preferís, dibujá las zonas a mano.':
@@ -7811,19 +7811,19 @@ export const en: Catalogo = {
 
   // ── El analisis de relieve ──────────────────────────────────────────────────
   'No se pudo analizar el relieve (sin datos de elevación).':
-    'The terrain could not be analysed (no elevation data).',
+    'The terrain could not be analyzed (no elevation data).',
   'El relieve es muy plano o uniforme: sin sitios de represa claros. Igual se calcularon las escorrentías.':
     'The terrain is very flat or even: no clear dam sites. The runoff paths were calculated anyway.',
   'Hubo un error al analizar el relieve. Reintentá.':
-    'There was an error analysing the terrain. Try again.',
+    'There was an error analyzing the terrain. Try again.',
   'Acequia analiza el relieve de tu predio y sugiere los mejores sitios de *represas* por eficiencia agua/tierra, junto a un *análisis hídrico de escorrentías*. Son sugerencias orientativas: evaluá cuáles incorporás.':
-    'acequia analyses your site\'s terrain and suggests the best *dam* sites by water/earth efficiency, together with a *runoff analysis*. These are indicative suggestions: weigh up which ones to include.',
+    'acequia analyzes your site\'s terrain and suggests the best *dam* sites by water/earth efficiency, together with a *runoff analysis*. These are indicative suggestions: weigh up which ones to include.',
   'Las viviendas y los caminos los propone el *Master Plan*.':
     'Dwellings and roads are proposed by the *Master Plan*.',
   'Primero calculá la *topografía* del predio: de ahí salen las escorrentías y las sugerencias.':
     'First calculate the site\'s *topography*: the runoff paths and the suggestions come from there.',
-  'Analizando el relieve…': 'Analysing the terrain…',
-  'Analizar relieve completo': 'Analyse the whole terrain',
+  'Analizando el relieve…': 'Analyzing the terrain…',
+  'Analizar relieve completo': 'Analyze the whole terrain',
   'Represas ({n})': 'Dams ({n})',
   '{agua} de agua · muro {muro} m³': '{agua} of water · wall {muro} m³',
   'Represas colocadas ✓': 'Dams placed ✓',
@@ -7841,7 +7841,7 @@ export const en: Catalogo = {
   'El relieve no sabe en qué bioma está: una loma suave es igual de suave en cualquier parte del mundo. Estos ajustes ya están aplicados en los porcentajes y en el mapa.':
     'The terrain does not know which biome it is in: a gentle rise is just as gentle anywhere in the world. These adjustments are already applied in the percentages and on the map.',
   'Distribución por aptitud': 'Distribution by suitability',
-  '{area} analizados, en celdas de {celda} m²': '{area} analysed, in cells of {celda} m²',
+  '{area} analizados, en celdas de {celda} m²': '{area} analyzed, in cells of {celda} m²',
   'Crea zonas por aptitud dominante en base a pendiente, orientación y acumulación hídrica. No reemplaza relevamiento agronómico/edafológico profesional.':
     'Creates zones by dominant suitability based on slope, orientation and water accumulation. It does not replace a professional agronomic or soil survey.',
 
@@ -7849,7 +7849,7 @@ export const en: Catalogo = {
   'Error al trazar por crestas.': 'Error drawing along ridges.',
   'Caminos y senderos': 'Roads and tracks',
   '*━* Trazando camino': '*━* Drawing road',
-  'Color:': 'Colour:',
+  'Color:': 'Color:',
   'Hacé clic en el mapa para agregar puntos del recorrido.':
     'Click on the map to add points to the route.',
   '({vertices}/2 mínimo)': '({vertices}/2 minimum)',
@@ -7858,18 +7858,18 @@ export const en: Catalogo = {
   'Trazar nuevo camino': 'Draw new road',
   'Perfil interactivo: {error}': 'Interactive profile: {error}',
   'Con *⛰* optimizás el trazado entre el primer y último punto: va por crestas/parteaguas, con poca pendiente, y cruza las vertientes con puente/alcantarilla.':
-    'With *⛰* you optimise the route between the first and last point: it follows ridges/drainage divides, with little slope, and crosses the drainage lines with a bridge/culvert.',
+    'With *⛰* you optimize the route between the first and last point: it follows ridges/drainage divides, with little slope, and crosses the drainage lines with a bridge/culvert.',
   '{longitud} · {vertices} pts.': '{longitud} · {vertices} pts',
   'Optimizar por crestas / parteaguas (evita vertientes, poca pendiente)':
-    'Optimise along ridges / drainage divides (avoids drainage lines, little slope)',
+    'Optimize along ridges / drainage divides (avoids drainage lines, little slope)',
   'Ver perfil de elevación (en el panel)': 'View elevation profile (in the panel)',
   'Perfil interactivo abajo (cursor sincronizado con el mapa)':
-    'Interactive profile below (cursor synchronised with the map)',
+    'Interactive profile below (cursor synchronized with the map)',
   'Consultando el relieve…': 'Querying the terrain…',
   'Error al obtener el perfil': 'Error getting the profile',
   'Reintentar': 'Try again',
   'Hacé clic en 📈 para cargar.': 'Click on 📈 to load.',
-  'Color': 'Colour',
+  'Color': 'Color',
   'Trazá caminos, senderos o accesos.': 'Draw roads, tracks or accesses.',
   'Podés ver el perfil de elevación de cada uno.': 'You can see the elevation profile of each one.',
   '↑ Subida': '↑ Climb',
@@ -7896,7 +7896,7 @@ export const en: Catalogo = {
   'L/día por unidad': 'L/day per unit',
   'Total: *{litros} L/día* · *{volumen} m³/año*': 'Total: *{litros} L/day* · *{volumen} m³/year*',
   'Tanque / cisterna recomendado': 'Recommended tank / cistern',
-  '= {volumen} litros': '= {volumen} litres',
+  '= {volumen} litros': '= {volumen} liters',
   'En el mes más seco, la captación cubre alrededor de *1 día* de consumo.':
     'In the driest month, harvesting covers about *1 day* of consumption.',
   'En el mes más seco, la captación cubre alrededor de *{dias} días* de consumo.':
@@ -7984,7 +7984,7 @@ export const en: Catalogo = {
     'The quantities come from what the project has already calculated. Only items with a published price come with one, and it is for Argentina: adjust it to your area and your suppliers.',
 
   // ── El electrificador ───────────────────────────────────────────────────────
-  'El electrificador para esos {alambrado} m': 'The energiser for those {alambrado} m',
+  'El electrificador para esos {alambrado} m': 'The energizer for those {alambrado} m',
   'Hilos electrificados': 'Electrified strands',
   'Vegetación sobre el alambre': 'Vegetation on the wire',
   'Animal a contener': 'Animal to contain',
@@ -7996,7 +7996,7 @@ export const en: Catalogo = {
   'A medir en la punta': 'To measure at the far end',
   'con voltímetro, no con la cuenta': 'with a voltmeter, not with the calculation',
   '*Las dos fuentes publicadas no coinciden, y las dos tienen razón.* Por recorrido de cerco —hilos unidos en las puntas, que trabajan en paralelo— dan *{cota_cerco_j} J*; por alambre energizado y fuga de vegetación dan *{cota_alambre_j} J*. La primera mira la resistencia del conductor, la segunda la fuga: con el alambre limpio manda una y con pasto encima manda la otra. {explicacion} Se recomienda la mayor.':
-    '*The two published sources do not agree, and both are right.* By fence run —strands joined at the ends, working in parallel— they give *{cota_cerco_j} J*; by energised wire and vegetation leakage they give *{cota_alambre_j} J*. The first looks at the resistance of the conductor, the second at leakage: with clean wire one governs and with grass on it the other does. {explicacion} The higher one is recommended.',
+    '*The two published sources do not agree, and both are right.* By fence run —strands joined at the ends, working in parallel— they give *{cota_cerco_j} J*; by energized wire and vegetation leakage they give *{cota_alambre_j} J*. The first looks at the resistance of the conductor, the second at leakage: with clean wire one governs and with grass on it the other does. {explicacion} The higher one is recommended.',
   '*El alambre pesa más que el equipo en una tirada larga.*':
     '*On a long run the wire matters more than the unit.*',
   'Este alambre tiene la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.':
@@ -8004,7 +8004,7 @@ export const en: Catalogo = {
   'Este alambre tiene {veces} veces la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.':
     'This wire has {veces} times the resistance of the 12.5 gauge the source recommends for permanent fencing.',
   'Con {metros} m de alambre energizado, el circuito queda en *{ohm} Ω*.':
-    'With {metros} m of energised wire, the circuit comes to *{ohm} Ω*.',
+    'With {metros} m of energized wire, the circuit comes to *{ohm} Ω*.',
   '*El ensayo de la tierra*, que es la única verificación publicada que existe y la que casi nadie hace: {ensayo}':
     '*The earth test*, which is the only published check there is and the one almost nobody does: {ensayo}',
   'Voltaje en la punta, salida mínima bajo carga y mínimo de varillas: {fuente_nrcs_382}. Resistencia por calibre, regla de varilla por joule y ensayo de la tierra: {fuente_kurtz_frey}. Las dos lecturas sobre los hilos: {fuente_booher} y {fuente_ontario}. El equipo tiene que entregar al menos {salida_min_bajo_carga_v} V con el alambrado cargado, y los aisladores aguantar 10.000 V.':
@@ -8036,12 +8036,12 @@ export const en: Catalogo = {
   'Hay más de los que entran en una consulta: las cantidades son un piso, no un total.':
     'There are more than fit in one query: the quantities are a floor, not a total.',
   'OpenStreetMap (ODbL), radio de {radio} km. La distancia es al borde del rasgo mapeado y el rumbo, hacia su centro; en ductos y líneas, al punto más cercano de la traza. La infraestructura —ductos, líneas y estaciones transformadoras— se busca en {radio_infraestructura} km, porque no contamina sino que restringe, y una restricción lejos no restringe. Los cultivos se buscan en {radio_cultivo} km y sólo aparecen los campos que declaran qué se siembra, que son pocos. Es un radio de vecindad, no un modelo de deriva de agroquímicos. Se nombra la actividad, no a quien la realiza.':
-    'OpenStreetMap (ODbL), radius of {radio} km. The distance is to the edge of the mapped feature and the bearing is towards its centre; for pipelines and power lines, to the nearest point of the route. Infrastructure —pipelines, power lines and substations— is searched within {radio_infraestructura} km, because it does not pollute but restricts, and a restriction far away does not restrict. Crops are searched within {radio_cultivo} km and only the fields that declare what is sown appear, which are few. It is a neighbourhood radius, not an agrochemical drift model. The activity is named, not who carries it out.',
+    'OpenStreetMap (ODbL), radius of {radio} km. The distance is to the edge of the mapped feature and the bearing is toward its center; for pipelines and power lines, to the nearest point of the route. Infrastructure —pipelines, power lines and substations— is searched within {radio_infraestructura} km, because it does not pollute but restricts, and a restriction far away does not restrict. Crops are searched within {radio_cultivo} km and only the fields that declare what is sown appear, which are few. It is a neighborhood radius, not an agrochemical drift model. The activity is named, not who carries it out.',
 
   // ── La escala de permanencia ────────────────────────────────────────────────
   'Escala de permanencia': 'Scale of Permanence',
   'Los 8 factores de Yeomans para diseñar el predio, de lo más permanente a lo más cambiable. Marcá lo que ya analizaste o decidiste y anotá la decisión. Se guarda con el proyecto.':
-    'Yeomans\' 8 factors for designing the site, from the most permanent to the most changeable. Tick what you have already analysed or decided and write down the decision. It is saved with the project.',
+    'Yeomans\' 8 factors for designing the site, from the most permanent to the most changeable. Tick what you have already analyzed or decided and write down the decision. It is saved with the project.',
   'Nota / decisión…': 'Note / decision…',
   '{longitud} · ↑{sube} ↓{baja} m · {pendiente}% medio':
     '{longitud} · ↑{sube} ↓{baja} m · {pendiente}% mean',
@@ -8095,7 +8095,7 @@ export const en: Catalogo = {
   'Colocadas en el plano ✓': 'Placed on the plan ✓',
   'Colocar {viviendas} en el plano': 'Place {viviendas} on the plan',
   '{icono} Dibujando: {label}': '{icono} Drawing: {label}',
-  'Restaurar color por defecto': 'Restore default colour',
+  'Restaurar color por defecto': 'Restore default color',
   'Hacé clic en el mapa para delimitar el sector.': 'Click on the map to outline the sector.',
   '({vertices}/3 mínimo)': '({vertices}/3 minimum)',
   '{vertices} vértices — listo': '{vertices} vertices — ready',
@@ -8107,7 +8107,7 @@ export const en: Catalogo = {
   '+ Aplicar al plano': '+ Apply to the plan',
   'Sectores marcados': 'Marked sectors',
   '{vertices} vértices': '{vertices} vertices',
-  'Color personalizado': 'Custom colour',
+  'Color personalizado': 'Custom color',
   'restaurar': 'restore',
   'Usá el botón de arriba para marcar sectores en el mapa.':
     'Use the button above to mark sectors on the map.',
@@ -8135,7 +8135,7 @@ export const en: Catalogo = {
   'Buscando sitios…': 'Looking for sites…',
   'Sugerir mejores sitios de represa': 'Suggest the best dam sites',
   'Rankeados por eficiencia (agua embalsable ÷ muro): prioriza los cuellos de botella entre laderas, donde poco muro embalsa mucho.':
-    'Ranked by efficiency (storable water ÷ wall): it favours the bottlenecks between hillsides, where little wall stores a lot.',
+    'Ranked by efficiency (storable water ÷ wall): it favors the bottlenecks between hillsides, where little wall stores a lot.',
   'agua/muro': 'water/wall',
   'Muro': 'Wall',
   'Ancho muro': 'Wall width',
@@ -8185,15 +8185,15 @@ export const en: Catalogo = {
   '{resolucion} · enciende relieve + curvas': '{resolucion} · turns on terrain + contours',
   'Mejor modelo disponible del lugar · enciende relieve + curvas':
     'Best model available for the place · turns on terrain + contours',
-  'Analizando…': 'Analysing…',
-  'Analizar relieve': 'Analyse terrain',
+  'Analizando…': 'Analyzing…',
+  'Analizar relieve': 'Analyze terrain',
   'Elevación mín.': 'Min. elevation',
   'Elevación máx.': 'Max. elevation',
   'max − min': 'max − min',
   'de la muestra': 'of the sample',
   'Pendiente y escurrimiento': 'Slope and runoff',
   'Dirección escurrimiento': 'Runoff direction',
-  'agua fluye hacia {rumbo}': 'water flows towards {rumbo}',
+  'agua fluye hacia {rumbo}': 'water flows toward {rumbo}',
   'Punto más alto: *{alto}* ({cota_alto} m) → más bajo: *{bajo}* ({cota_bajo} m)':
     'Highest point: *{alto}* ({cota_alto} m) → lowest: *{bajo}* ({cota_bajo} m)',
   'Resolución {resolucion}. Puede diferir de la topografía actual. No apto para diseño de obras sin relevamiento GPS profesional.':
@@ -8201,7 +8201,7 @@ export const en: Catalogo = {
   'Medido sobre *{celdas}* celdas del relieve que caen adentro del perímetro. Es el mismo relieve que dibuja las curvas de nivel, así que el máximo de acá y el rótulo de la curva más alta coinciden.':
     'Measured over *{celdas}* terrain cells that fall inside the perimeter. It is the same terrain that draws the contour lines, so the maximum here and the label of the highest contour match.',
   '*Es una muestra* de *{puntos}* puntos —los mojones, el centro y una grilla interior—, no el relieve completo: un pico o una vaguada entre dos puntos no aparece, y la pendiente general sale de los dos extremos de esa muestra. Calculá el relieve para que estos números salgan de todas las celdas.':
-    '*This is a sample* of *{puntos}* points —the markers, the centre and an inner grid—, not the whole terrain: a peak or a valley line between two points does not show up, and the overall slope comes from the two ends of that sample. Calculate the terrain so that these numbers come from all the cells.',
+    '*This is a sample* of *{puntos}* points —the markers, the center and an inner grid—, not the whole terrain: a peak or a valley line between two points does not show up, and the overall slope comes from the two ends of that sample. Calculate the terrain so that these numbers come from all the cells.',
   'Perfil de elevación (mojones)': 'Elevation profile (markers)',
   'min {cota} m': 'min {cota} m',
   'max {cota} m': 'max {cota} m',
@@ -8245,7 +8245,7 @@ export const en: Catalogo = {
   'Los dos criterios son los de la fuente y en ese orden: primero la *pendiente*, porque es la que decide si el vertido encárcava, y después el *recorrido hasta el cauce*, que es costo. El recorrido se mide siguiendo el agua sobre el relieve desde cada punta hasta el curso que la represa interrumpe, y el camino del lado elegido se dibuja en el mapa: lo que hay que mirar es si el agua va para donde dice.':
     'Both criteria are the source\'s, and in that order: first the *slope*, because it decides whether the spill cuts a gully, and then the *path to the channel*, which is cost. The path is measured by following the water over the terrain from each end to the watercourse the dam interrupts, and the path for the chosen side is drawn on the map: what to look at is whether the water goes where it says.',
   'Lo que se mide es la pendiente del *terreno alrededor* de cada punta, no la del canal: con celdas de relieve de decenas de metros un canal de vertedero no existe en el modelo. Sirve para comparar las dos puntas entre sí, que es la pregunta de este paso; el vertedero se dimensiona aparte y el ancho se releva a campo. Fuentes: {fuentes}.':
-    'What is measured is the slope of the *ground around* each end, not that of the channel: with terrain cells tens of metres wide a spillway channel does not exist in the model. It serves to compare the two ends with each other, which is the question in this step; the spillway is sized separately and the width is surveyed in the field. Sources: {fuentes}.',
+    'What is measured is the slope of the *ground around* each end, not that of the channel: with terrain cells tens of meters wide a spillway channel does not exist in the model. It serves to compare the two ends with each other, which is the question in this step; the spillway is sized separately and the width is surveyed in the field. Sources: {fuentes}.',
 
   // ── La zonificacion ─────────────────────────────────────────────────────────
   'Zonificación del predio': 'Site zoning',
@@ -8374,7 +8374,7 @@ export const en: Catalogo = {
   'No se pudo calcular el prediagnóstico con esos datos.':
     'The preliminary diagnosis could not be calculated with those data.',
   'Esta ecorregión todavía no tiene ficha propia en el catálogo, así que lo que se muestra es el bioma global, que es más grueso.':
-    'This ecoregion has no record of its own in the catalogue yet, so what is shown is the global biome, which is coarser.',
+    'This ecoregion has no record of its own in the catalog yet, so what is shown is the global biome, which is coarser.',
   'No se pudo determinar la ecorregión: {detalle}':
     'The ecoregion could not be determined: {detalle}',
   'El pronóstico todavía no está disponible.': 'The forecast is not available yet.',
@@ -8385,7 +8385,7 @@ export const en: Catalogo = {
     'The satellite measurement is not available yet.',
   'SoilGrids rechazó la consulta ({codigo}).': 'SoilGrids rejected the query ({codigo}).',
   'No se pudo leer SoilGrids (ISRIC) ni desde los rásters ni desde la API de consulta. El dato del punto existe: volvé a tocar «Analizar suelo» en un minuto. Cuando entre queda guardado 30 días y no se vuelve a pedir.':
-    'SoilGrids (ISRIC) could not be read, neither from the rasters nor from the query API. The data for this point exists: press “Analyse soil” again in a minute. Once it comes through it is kept for 30 days and is not requested again.',
+    'SoilGrids (ISRIC) could not be read, neither from the rasters nor from the query API. The data for this point exists: press “Analyze soil” again in a minute. Once it comes through it is kept for 30 days and is not requested again.',
   'Soil Data Access no disponible.': 'Soil Data Access is not available.',
   'Soil Data Access respondió {codigo}.': 'Soil Data Access answered {codigo}.',
   'Wayback respondió {codigo}.': 'Wayback answered {codigo}.',
@@ -8526,13 +8526,13 @@ export const en: Catalogo = {
   '{veces} veces la resistencia del calibre 12,5 en una tirada de {km} km: la fuente dice textualmente que no hay que depender del polihilo en tiradas largas.':
     '{veces} times the resistance of 12.5 gauge over a {km} km run: the source says in so many words not to depend on polywire for long runs.',
   'Manda la fuga: con {hilos} hilos el alambre energizado son {millas} millas, y para la carga elegida —«{banda}»— la fuente da un joule por milla.':
-    'Leakage governs: with {hilos} strands the energised wire is {millas} miles, and for the load chosen —“{banda}”— the source gives one joule per mile.',
+    'Leakage governs: with {hilos} strands the energized wire is {millas} miles, and for the load chosen —“{banda}”— the source gives one joule per mile.',
   'Manda la fuga: con {hilos} hilos el alambre energizado son {millas} millas, y para la carga elegida —«{banda}»— la fuente da un joule cada {por_joule} millas.':
-    'Leakage governs: with {hilos} strands the energised wire is {millas} miles, and for the load chosen —“{banda}”— the source gives one joule every {por_joule} miles.',
+    'Leakage governs: with {hilos} strands the energized wire is {millas} miles, and for the load chosen —“{banda}”— the source gives one joule every {por_joule} miles.',
   'Manda el recorrido: con el alambre limpio los hilos unidos no suman carga, así que gobierna la regla de un joule por milla de cerco.':
     'The run governs: with clean wire the joined strands add no load, so the rule of one joule per mile of fence applies.',
   'No mezclar metales en el sistema de tierra: el par galvanizado-cobre se come las conexiones por electrólisis. La fuente pide el mismo metal en todo el circuito.':
-    'Do not mix metals in the earthing system: the galvanised-copper pair eats away the connections by electrolysis. The source asks for the same metal throughout the circuit.',
+    'Do not mix metals in the earthing system: the galvanized-copper pair eats away the connections by electrolysis. The source asks for the same metal throughout the circuit.',
   'El equipo de {joules} J pide {metros} m de varilla por la regla de 3 pies por joule, bastante más que el mínimo de tres varillas.':
     'The {joules} J unit needs {metros} m of rod by the rule of 3 feet per joule, well above the minimum of three rods.',
   'A 90 m del equipo, poner el alambre a tierra hasta que baje a 2.000 V o menos y medir la última varilla: tendría que dar 0 y se tolera hasta {tolerancia} V. Si da más, se agregan varillas.':
@@ -8542,7 +8542,7 @@ export const en: Catalogo = {
   'Con varios hilos y vegetación encima, la fuente menciona que algunos productores desconectan los hilos de abajo en la temporada de más pasto en vez de comprar más equipo.':
     'With several strands and vegetation on them, the source mentions that some producers disconnect the lower strands in the season of most grass instead of buying a bigger unit.',
   'Los joules son una estimación: nadie publica la fuga de un aislador ni de un metro de pasto mojado. Lo que está publicado es cuánto voltaje tiene que haber en la punta —{animal}: {volts} V— y eso se mide, no se calcula.':
-    'The joules are an estimate: nobody publishes the leakage of an insulator or of a metre of wet grass. What is published is how much voltage there has to be at the far end —{animal}: {volts} V— and that is measured, not calculated.',
+    'The joules are an estimate: nobody publishes the leakage of an insulator or of a meter of wet grass. What is published is how much voltage there has to be at the far end —{animal}: {volts} V— and that is measured, not calculated.',
   'Vacunos': 'Cattle',
   'Ovinos y caprinos de pelo': 'Sheep and hair goats',
   'Equinos, porcinos y caprinos de carne': 'Horses, pigs and meat goats',
@@ -8552,7 +8552,7 @@ export const en: Catalogo = {
   'Acero alta resistencia, calibre 10': 'High-tensile steel, 10 gauge',
   'Acero alta resistencia, calibre 12,5': 'High-tensile steel, 12.5 gauge',
   'El que la fuente recomienda para alambrado permanente y semipermanente, con galvanizado tipo III. Es la referencia contra la que se comparan los demás.':
-    'The one the source recommends for permanent and semi-permanent fencing, with type III galvanising. It is the reference the others are compared with.',
+    'The one the source recommends for permanent and semi-permanent fencing, with type III galvanizing. It is the reference the others are compared with.',
   'Acero alta resistencia, calibre 14': 'High-tensile steel, 14 gauge',
   'Más fino que lo recomendado: en tiradas largas puede obligar a un equipo más grande.':
     'Thinner than recommended: on long runs it may call for a bigger unit.',
@@ -8812,13 +8812,13 @@ export const en: Catalogo = {
   'El vaso entra en {celdas} celdas de {paso} m. Con tan pocas celdas la forma del vaso es la de la grilla y no la del terreno.':
     'The basin fits in {celdas} cells of {paso} m. With so few cells the shape of the basin is that of the grid and not that of the ground.',
   'No se puede decidir si el agua se iría por la punta del muro: el eje ocupa {eje} celda(s) de {paso} m y la prueba necesita al menos {minimo} para distinguir una punta del medio del muro. Con un paso efectivo de {paso_fuente} m, un cierre de este largo no está representado en el relieve. No es un defecto del muro y no se arregla alargándolo: la verificación necesita relieve de paso fino sobre el cierre o un relevamiento.':
-    'It cannot be decided whether the water would leave round the end of the wall: the centre line takes up {eje} cell(s) of {paso} m and the test needs at least {minimo} to tell an end from the middle of the wall. With an effective spacing of {paso_fuente} m, a closure of this length is not represented in the terrain. It is not a fault of the wall and lengthening it does not fix it: the check needs fine terrain over the closure, or a survey.',
+    'It cannot be decided whether the water would leave round the end of the wall: the center line takes up {eje} cell(s) of {paso} m and the test needs at least {minimo} to tell an end from the middle of the wall. With an effective spacing of {paso_fuente} m, a closure of this length is not represented in the terrain. It is not a fault of the wall and lengthening it does not fix it: the check needs fine terrain over the closure, or a survey.',
   'El eje del muro ocupa {eje} celda(s) de {paso} m: más corto que el paso de la grilla, el cierre no está representado en el relieve.':
-    'The wall\'s centre line takes up {eje} cell(s) of {paso} m: shorter than the grid spacing, the closure is not represented in the terrain.',
+    'The wall\'s center line takes up {eje} cell(s) of {paso} m: shorter than the grid spacing, the closure is not represented in the terrain.',
   'Los dos lados del muro tienen casi la misma cota: el relieve no alcanza para saber de qué lado queda el agua. Conviene dibujar el espejo para que el cálculo lo deduzca del polígono.':
     'Both sides of the wall have almost the same elevation: the terrain is not enough to tell which side the water stays on. Draw the water body so that the calculation works it out from the polygon.',
   'El terreno baja de los dos lados del eje elegido: ahí no hay vaso que cerrar, el muro está sobre un lomo y no sobre un cierre de valle.':
-    'The ground falls away on both sides of the chosen centre line: there is no basin to close there, the wall is on a ridge and not across a valley.',
+    'The ground falls away on both sides of the chosen center line: there is no basin to close there, the wall is on a ridge and not across a valley.',
   'El polígono no embalsa nada a este nivel; el vaso real sí.':
     'The polygon stores nothing at this level; the real basin does.',
   'A este nivel no queda agua contra el muro: la que suma el polígono está en un bajo que este muro no cierra.':
@@ -8844,7 +8844,7 @@ export const en: Catalogo = {
   '{pct} % es más plano que la fila más plana del cuadro 10 de AH-590 ({minimo} %): a esa pendiente el canal no evacúa.':
     '{pct}% is flatter than the flattest row of AH-590 table 10 ({minimo}%): at that slope the channel does not discharge.',
   'El terreno cae {pct} % de este lado, casi nada. No es el mejor candidato por ser el más plano: es uno que no drena. El manual pide {entrada} % hacia el vaso sólo para que el canal de entrada se vacíe, y su cuadro de vertederos naturales no tiene fila por debajo de {minimo} %. Acá el vertedero hay que excavarlo con pendiente de proyecto.':
-    'The ground falls {pct}% on this side, almost nothing. It is not the best candidate for being the flattest: it is one that does not drain. The manual asks for {entrada}% towards the basin only so that the inlet channel empties, and its table of natural spillways has no row below {minimo}%. Here the spillway has to be excavated to a design slope.',
+    'The ground falls {pct}% on this side, almost nothing. It is not the best candidate for being the flattest: it is one that does not drain. The manual asks for {entrada}% toward the basin only so that the inlet channel empties, and its table of natural spillways has no row below {minimo}%. Here the spillway has to be excavated to a design slope.',
   'El terreno cae {pct} % de este lado, dentro de las filas del cuadro 10 de AH-590 ({minimo} a {maximo} %): puede funcionar como vertedero natural, y ahí el manual se ahorra la obra entera del canal —«excavation of the inlet channel or the exit channel, or both, can be omitted where the natural slopes meet the minimum slope requirements»—. La consigna es tocarlo lo menos posible.':
     'The ground falls {pct}% on this side, within the rows of AH-590 table 10 ({minimo} to {maximo}%): it can work as a natural spillway, and there the manual saves the whole channel works —“excavation of the inlet channel or the exit channel, or both, can be omitted where the natural slopes meet the minimum slope requirements”—. The instruction is to touch it as little as possible.',
   'Con {pct} % el canal queda en la banda empinada del cuadro 8 (5 a 10 %), donde la velocidad admisible baja un escalón para toda cobertura y todo suelo.':
@@ -8894,13 +8894,13 @@ export const en: Catalogo = {
   'La grilla tiene {celdas} celdas y comparar los {lados} lados pide recorrerla una vez por lado. Se omite la comparación para no colgar la pantalla; el lado se elige a mano.':
     'The grid has {celdas} cells and comparing the {lados} sides means going over it once per side. The comparison is skipped so the screen does not freeze; the side is chosen by hand.',
   'Cerrando por este lado no se forma vaso: el terreno baja de los dos lados del eje o la arista cae fuera de la grilla.':
-    'Closing on this side forms no basin: the ground falls away on both sides of the centre line, or the edge falls outside the grid.',
+    'Closing on this side forms no basin: the ground falls away on both sides of the center line, or the edge falls outside the grid.',
   'Cerrando por este lado no se junta agua: apenas toca el muro ya encuentra por dónde irse.':
     'Closing on this side gathers no water: as soon as it touches the wall it already finds a way out.',
   'El vaso de este lado son {celdas} celdas, menos de {minimo}: a esa escala la forma que se mide es la de la grilla y no la del terreno.':
     'The basin on this side is {celdas} cells, fewer than {minimo}: at that scale the shape measured is that of the grid and not that of the ground.',
   'Cerrando por acá el muro no embalsa nada: el terreno derrama a una cota que no llega al punto más bajo del eje, así que el agua que hay la sostiene la hoya y se va por otro lado. El muro sobra.':
-    'Closing here the wall stores nothing: the ground spills at an elevation that does not reach the lowest point of the centre line, so the water there is held by the hollow and leaves elsewhere. The wall is not needed.',
+    'Closing here the wall stores nothing: the ground spills at an elevation that does not reach the lowest point of the center line, so the water there is held by the hollow and leaves elsewhere. The wall is not needed.',
   'La comparación no incluye la carga sobre el vertedero, así que los muros salen con el mínimo de altura y la tierra de todos está subestimada por igual. La relación entre lados se sostiene; los m³ de cada uno, no.':
     'The comparison does not include the head over the spillway, so the walls come out at minimum height and everyone\'s earthworks are underestimated alike. The ratio between sides holds; the m³ of each one do not.',
   'Algún lado llena su vaso hasta donde llega el relieve disponible, no hasta su derrame: ahí el volumen es un mínimo y la comparación con los otros lados no es pareja. Se resuelve cargando un relieve que cubra todo el valle que se inunda.':
@@ -8958,7 +8958,7 @@ export const en: Catalogo = {
   'Techo metálico / tejas': 'Metal / tiled roof',
   'Zinc, chapa, teja cerámica': 'Zinc, sheet metal, clay tile',
   'chapa galvanizada, el material de mayor rendimiento del catálogo; la pérdida es humectación y evaporación del primer milímetro':
-    'galvanised sheet, the highest-yielding material in the catalogue; the loss is wetting and evaporation of the first millimetre',
+    'galvanized sheet, the highest-yielding material in the catalog; the loss is wetting and evaporation of the first millimeter',
   'Techo paja / orgánico': 'Thatched / organic roof',
   'Paja, quincho, palma': 'Straw, thatch, palm',
   'rango muy ancho y muy dependiente del espesor, la pendiente y la edad del quincho: acá el default es el que menos hay que creerle':
@@ -9027,7 +9027,7 @@ export const en: Catalogo = {
   'Bolsón de helada': 'Frost pocket',
   'Acumulación de aire frío / heladas': 'Accumulation of cold air / frosts',
   'Deriva / contaminación': 'Drift / pollution',
-  'Agroquímicos, humo, polvo de vecinos': 'Agrochemicals, smoke, dust from neighbours',
+  'Agroquímicos, humo, polvo de vecinos': 'Agrochemicals, smoke, dust from neighbors',
   'Corredor de fauna': 'Wildlife corridor',
   'Paso de fauna nativa, biodiversidad': 'Passage of native wildlife, biodiversity',
   'Polinizadores': 'Pollinators',
@@ -9039,7 +9039,7 @@ export const en: Catalogo = {
   'Vista negativa': 'Bad view',
   'Ruta, industria, construcción fea': 'Road, industry, ugly building',
   'Fuente de ruido': 'Source of noise',
-  'Ruta, vecinos, actividad industrial': 'Road, neighbours, industrial activity',
+  'Ruta, vecinos, actividad industrial': 'Road, neighbors, industrial activity',
   'Acceso al predio': 'Access to the site',
   'Entrada, caminos, portal': 'Entrance, roads, gateway',
   'Sector de uso personalizado': 'Custom-use sector',
@@ -9071,9 +9071,9 @@ export const en: Catalogo = {
   'En el solsticio de verano el sol no se pone: da la vuelta completa al horizonte, y pasa por el {lado} a máxima elevación.':
     'At the summer solstice the sun does not set: it goes all the way around the horizon, and passes through the {lado} at its highest elevation.',
   'En el solsticio de invierno el sol sale por el {salida} y se pone por el {puesta}, con una trayectoria baja hacia el {lado}. Es la que manda para invernaderos, termosifones y sombra de invierno.':
-    'At the winter solstice the sun rises in the {salida} and sets in the {puesta}, with a low path towards the {lado}. It is the one that governs for greenhouses, solar water heaters and winter shade.',
+    'At the winter solstice the sun rises in the {salida} and sets in the {puesta}, with a low path toward the {lado}. It is the one that governs for greenhouses, solar water heaters and winter shade.',
   'Riesgo de fuego (ladera {rumbo})': 'Fire risk ({rumbo}-facing hillside)',
-  'Escurrimiento hacia el {rumbo}.': 'Runoff towards the {rumbo}.',
+  'Escurrimiento hacia el {rumbo}.': 'Runoff toward the {rumbo}.',
   'Ladera expuesta al sol → mayor desecación → riesgo alto.':
     'Hillside exposed to the sun → more drying → high risk.',
   'Ladera umbría → menor desecación → riesgo moderado.':
@@ -9096,7 +9096,7 @@ export const en: Catalogo = {
   'Represas, jagüeles, zanjas, arroyos': 'Dams, excavated dams, ditches, streams',
   'Compost / vivero': 'Compost / nursery',
   'Área de compostaje, propagación, semillero': 'Composting area, propagation, seedbeds',
-  'Zona 0 · Centro': 'Zone 0 · Centre',
+  'Zona 0 · Centro': 'Zone 0 · Center',
   'Casa / núcleo. Máxima frecuencia de uso': 'House / core. Highest frequency of use',
   'Zona 1 · Intensiva': 'Zone 1 · Intensive',
   'Huerta diaria, aromáticas, lo más visitado':
@@ -9170,7 +9170,7 @@ export const en: Catalogo = {
   'Nebulización (invernadero)': 'Misting (greenhouse)',
   'Aspersión': 'Sprinkler',
   'Cañón / aspersor grande': 'Gun / large sprinkler',
-  'Pivote central': 'Centre pivot',
+  'Pivote central': 'Center pivot',
   'Surco / manto': 'Furrow / border strip',
 
   // ── Los conceptos del presupuesto ───────────────────────────────────────────
@@ -9183,11 +9183,11 @@ export const en: Catalogo = {
 
   // ── De dónde sale cada precio del presupuesto ───────────────────────────────
   'Alambrado: 7 hilos de alambre liso, con postes cada 12 m, varillas cada 2 m y mano de obra; no incluye esquineros ni tranqueras. INTA Bordenave, marzo de 2026: 14.490 pesos argentinos por metro, US$ 10,30 al dólar de ese día.':
-    'Fence: 7 strands of plain wire, with posts every 12 m, droppers every 2 m and labour; corner posts and gates are not included. INTA Bordenave, March 2026: 14,490 Argentine pesos per metre, US$ 10.30 at that day\'s exchange rate.',
+    'Fence: 7 strands of plain wire, with posts every 12 m, droppers every 2 m and labor; corner posts and gates are not included. INTA Bordenave, March 2026: 14,490 Argentine pesos per meter, US$ 10.30 at that day\'s exchange rate.',
   'Riego por goteo enterrado: entre US$ 3.200 y US$ 3.300 por hectárea en cultivos extensivos, según un relevamiento del INTA entre proveedores publicado en abril de 2026. No aclara si incluye la perforación y la bomba.':
     'Buried drip irrigation: between US$ 3,200 and US$ 3,300 per hectare in broadacre crops, according to an INTA survey of suppliers published in April 2026. It does not say whether the borehole and the pump are included.',
   'Riego por pivote de dos o tres posiciones: unos US$ 2.500 por hectárea en cultivos extensivos, según un relevamiento del INTA entre proveedores publicado en abril de 2026. No aclara si incluye la perforación y la bomba.':
-    'Centre pivot irrigation with two or three positions: about US$ 2,500 per hectare in broadacre crops, according to an INTA survey of suppliers published in April 2026. It does not say whether the borehole and the pump are included.',
+    'Center pivot irrigation with two or three positions: about US$ 2,500 per hectare in broadacre crops, according to an INTA survey of suppliers published in April 2026. It does not say whether the borehole and the pump are included.',
 
   // ── Los simbolos y los elementos a escala ───────────────────────────────────
   'Construcción': 'Building',
@@ -9239,7 +9239,7 @@ export const en: Catalogo = {
 
   // ── Unidades del consumo de agua y categoria por defecto del presupuesto ────
   'personas': 'people',
-  'litros': 'litres',
+  'litros': 'liters',
   'animales': 'animals',
   'unidades': 'units',
   'Otros': 'Others',
@@ -9323,7 +9323,7 @@ export const en: Catalogo = {
     'They appear on the cover and in the footer of the report.',
   'Nombre o estudio': 'Name or studio',
   'Ej: Estudio Regenera / Ing. Ana Pérez': 'E.g. Estudio Regenera / Ana Pérez, engineer',
-  'Matrícula': 'Licence number',
+  'Matrícula': 'License number',
   'MP 1234': 'LN 1234',
   'Contacto': 'Contact',
   'tel / email': 'phone / email',
@@ -9404,7 +9404,7 @@ export const en: Catalogo = {
   'Título…': 'Title…',
   'Leyenda': 'Legend',
   '✏ Editar leyenda': '✏ Edit legend',
-  'Color del ítem': 'Item colour',
+  'Color del ítem': 'Item color',
   'Quitar de leyenda': 'Remove from legend',
   'Texto para el ítem de leyenda:': 'Text for the legend item:',
   'Etiqueta…': 'Label…',
@@ -9548,7 +9548,7 @@ export const en: Catalogo = {
   'El valor sale de sierras y mesetas de la Patagonia y está medido contra una vaca de 450 kg que come 12 kg de materia seca por día, algo más pesada que la de acá. El caprino además ramonea: come arbustos que el EV, pensado para forraje de pastizal, no representa bien.':
     'The value comes from hills and plateaus in Patagonia and is measured against a 450 kg cow eating 12 kg of dry matter per day, somewhat heavier than the one here. Goats also browse: they eat shrubs that the EV, designed for grassland forage, does not represent well.',
   'No se cuenta en la carga del campo: el cerdo casi no pastorea y cubre su requerimiento con grano o descarte, así que un coeficiente EV diría que compite por el pasto cuando no lo hace. Suma en el agua, no en el forraje.':
-    'It is not counted in the stocking rate of the land: pigs hardly graze and meet their needs with grain or waste, so an EV coefficient would say they compete for the grass when they do not. They count towards water, not forage.',
+    'It is not counted in the stocking rate of the land: pigs hardly graze and meet their needs with grain or waste, so an EV coefficient would say they compete for the grass when they do not. They count toward water, not forage.',
 
   // ── 28/12/2026 · los textos sueltos de represas, pastoreo, producción e informe ───
   '{personas} personas · {viviendas} viviendas': '{personas} people · {viviendas} dwellings',
@@ -9556,7 +9556,7 @@ export const en: Catalogo = {
   'el balance no cierra': 'the balance does not close',
   'nivel {metros} m': 'level {metros} m',
   'aguanta el {pct} % de los meses': 'lasts {pct}% of the months',
-  'muro sin perfil del eje': 'wall without a centre-line profile',
+  'muro sin perfil del eje': 'wall without a center-line profile',
   '{metros} m (fondo)': '{metros} m (bottom)',
   '{metros} m (borde)': '{metros} m (edge)',
   'corona {metros} m': 'crest {metros} m',
@@ -9564,7 +9564,7 @@ export const en: Catalogo = {
   'sugerido': 'suggested',
   'sugerido {metros} m': 'suggested {metros} m',
   'Al mover la corona cambia el ancho de base: base = corona + alto × (talud int. + talud ext.). En la sección más honda, {corona} + {alto} × ({interno} + {externo}) = *{base} m*; a lo largo del eje el promedio es *{media} m*, porque el muro se afina hacia los estribos.':
-    'Moving the crest changes the base width: base = crest + height × (inner batter + outer batter). At the deepest section, {corona} + {alto} × ({interno} + {externo}) = *{base} m*; along the centre line the average is *{media} m*, because the wall tapers towards the abutments.',
+    'Moving the crest changes the base width: base = crest + height × (inner batter + outer batter). At the deepest section, {corona} + {alto} × ({interno} + {externo}) = *{base} m*; along the center line the average is *{media} m*, because the wall tapers toward the abutments.',
   'Revancha (m)': 'Freeboard (m)',
   'Eficiencia del sitio (agua ÷ muro)': 'Site efficiency (water ÷ wall)',
   'Agua sobre el terreno natural {natural} m³ + {extra} m³ que gana la excavación del préstamo = *{total} m³*.':
@@ -9581,13 +9581,13 @@ export const en: Catalogo = {
   'El factor del espejo sobre la ETP sale del cuadro 12 de FAO-56 según la profundidad del vaso y el clima:':
     'The water surface factor on PET comes from FAO-56 table 12, according to the depth of the basin and the climate:',
   '*Metros horizontales por cada metro vertical.* Talud {interno} quiere decir que por cada metro que sube el muro, la cara se corre {interno} m hacia el costado. Número más grande = talud más tendido, no más parado.':
-    '*Horizontal metres for each vertical metre.* A {interno} batter means that for each metre the wall rises, the face moves {interno} m sideways. A larger number = a flatter batter, not a steeper one.',
+    '*Horizontal meters for each vertical meter.* A {interno} batter means that for each meter the wall rises, the face moves {interno} m sideways. A larger number = a flatter batter, not a steeper one.',
   '*{categorias}*: el consumo es el valor declarado, sin fuente publicada, y no se mueve con la temperatura.':
     '*{categorias}*: the consumption is the declared value, with no published source, and it does not move with temperature.',
   '*{categorias}*: la fuente publica un rango y no una curva, así que se toma el extremo alto y queda igual todo el año.':
     '*{categorias}*: the source publishes a range and not a curve, so the high end is taken and it stays the same all year.',
   '*{categorias}*: los litros los escribiste vos, así que mandan sobre la tabla.':
-    '*{categorias}*: you typed the litres yourself, so they override the table.',
+    '*{categorias}*: you typed the liters yourself, so they override the table.',
   '*Consumo:* NASEM (2016), *Nutrient Requirements of Beef Cattle*, 8.ª edición revisada; tabla reproducida por NDSU Extension AS1763. Las guías del NRC vienen de las mediciones de Winchester y Morris (1956). Es consumo *total*: incluye el agua del alimento, así que con pasto verde el animal toma menos de la canilla. Se usa el total a propósito, que es el lado seguro para dimensionar una represa.':
     '*Consumption:* NASEM (2016), *Nutrient Requirements of Beef Cattle*, 8th revised edition; table reproduced by NDSU Extension AS1763. The NRC guides come from the measurements of Winchester and Morris (1956). It is *total* consumption: it includes the water in the feed, so on green grass the animal drinks less from the trough. The total is used on purpose, as the safe side for sizing a dam.',
   'La punta baja es la conservadora.': 'The low end is the conservative one.',
@@ -9628,10 +9628,10 @@ export const en: Catalogo = {
     '{caudal} L/s ({artefactos} fixtures × {viviendas} dwellings)',
   'PVC': 'PVC',
   'PEAD / polietileno': 'HDPE / polyethylene',
-  'PRFV (fibra de vidrio)': 'GRP (fibreglass)',
+  'PRFV (fibra de vidrio)': 'GRP (fiberglass)',
   'Asbesto-cemento': 'Asbestos cement',
   'Acero nuevo': 'New steel',
-  'Hierro galvanizado': 'Galvanised iron',
+  'Hierro galvanizado': 'Galvanized iron',
   'Hierro galv. usado': 'Used galv. iron',
   '{agua} m³ · muro {alto} × {largo} m · {eficiencia} m³ agua/m³ tierra':
     '{agua} m³ · wall {alto} × {largo} m · {eficiencia} m³ water/m³ earth',
@@ -9646,7 +9646,7 @@ export const en: Catalogo = {
   'Los kilos de materia seca por hectárea del corte o, si cortaste con aro, los gramos secos y el área del aro.':
     'The kilos of dry matter per hectare from the cut or, if you cut with a quadrat, the dry grams and the area of the quadrat.',
   'Los cortes de la temporada tienen que ser un entero de 1 para arriba, y el corte informado tiene que ser uno de ellos.':
-    'The cuts in the season have to be a whole number from 1 upwards, and the cut reported has to be one of them.',
+    'The cuts in the season have to be a whole number from 1 upward, and the cut reported has to be one of them.',
   'Cuántas veces se cortó ese paño en la temporada, y cuál de esos cortes es el que estás informando.':
     'How many times that plot was cut in the season, and which of those cuts is the one you are reporting.',
   'El peso es seco al aire y el modelo midió seco en estufa: el corte todavía tiene la humedad que el aire no sacó, así que informa más kilos de los que hay y el Yp sale ALTO. acequia no aplica ningún factor porque no hay uno publicado para el pastizal de un predio cualquiera; la diferencia es chica frente al error del modelo, pero es de un solo lado.':
@@ -9654,9 +9654,9 @@ export const en: Catalogo = {
   'Una suma de {cortes} cortes no es el pico de materia en pie: cuenta el rebrote que volvió a crecer después de cada corte. Medido sobre las mismas cosechas, la suma de incrementos da {minimo} a {maximo} veces el pico, así que el Yp saldría alto.':
     'A sum of {cortes} cuts is not the peak of standing matter: it counts the regrowth that grew back after each cut. Measured on the same harvests, the sum of increments gives {minimo} to {maximo} times the peak, so the Yp would come out high.',
   'Un paño que se corte una sola vez en la temporada, al llegar las gramíneas principales a madurez. Alcanza con dejar sin cortar unos metros cuadrados —una jaula de exclusión, o un rincón alambrado— y cortar ahí ese único día.':
-    'A plot that is cut only once in the season, when the main grasses reach maturity. It is enough to leave a few square metres uncut —an exclusion cage, or a fenced corner— and cut there on that single day.',
+    'A plot that is cut only once in the season, when the main grasses reach maturity. It is enough to leave a few square meters uncut —an exclusion cage, or a fenced corner— and cut there on that single day.',
   'Es el corte número {orden} de la temporada: lo que se cortó es el rebrote de un paño al que ya se le había sacado la biomasa, no el pico de materia en pie. En las dos mediciones del catálogo que publican el reparto corte por corte, el corte más grande de la temporada fue el 30 % del total.':
-    'It is cut number {orden} of the season: what was cut is the regrowth of a plot whose biomass had already been removed, not the peak of standing matter. In the two measurements in the catalogue that publish the breakdown cut by cut, the largest cut of the season was 30% of the total.',
+    'It is cut number {orden} of the season: what was cut is the regrowth of a plot whose biomass had already been removed, not the peak of standing matter. In the two measurements in the catalog that publish the breakdown cut by cut, the largest cut of the season was 30% of the total.',
   'El primer corte de la temporada de un paño que no se había cortado, hecho al llegar las gramíneas principales a madurez.':
     'The first cut of the season on a plot that had not been cut, made when the main grasses reach maturity.',
   'El pastizal todavía estaba creciendo, así que el corte no mide el pico de materia en pie sino un punto cualquiera de la curva. Cuánto falta depende de cuándo se cortó y no se puede acotar: el Yp saldría bajo por un factor que nadie puede nombrar.':
@@ -9674,19 +9674,19 @@ export const en: Catalogo = {
   'Sólo lo herbáceo: pastos, graminoides y hierbas de hoja ancha. Lo leñoso se saca del aro antes de pesar.':
     'Only the herbaceous part: grasses, grass-like plants and broadleaf herbs. Woody material is taken out of the quadrat before weighing.',
   'Se cortaron sólo las especies que el animal come, y el modelo cortó todo lo herbáceo. En el Delta del Paraná, el único sitio del catálogo donde las dos cifras salen de la misma cosecha, el total herbáceo es {veces} veces la forrajera. El corte informa menos de lo que el modelo espera y el Yp sale BAJO. El uso admisible, que se aplica después, ya descuenta lo que el animal no come: acá no hay que descontar nada.':
-    'Only the species the animal eats were cut, and the model cut everything herbaceous. In the Paraná Delta, the only site in the catalogue where both figures come from the same harvest, the herbaceous total is {veces} times the forage one. The cut reports less than the model expects and the Yp comes out LOW. The allowable use, applied later, already subtracts what the animal does not eat: nothing has to be subtracted here.',
+    'Only the species the animal eats were cut, and the model cut everything herbaceous. In the Paraná Delta, the only site in the catalog where both figures come from the same harvest, the herbaceous total is {veces} times the forage one. The cut reports less than the model expects and the Yp comes out LOW. The allowable use, applied later, already subtracts what the animal does not eat: nothing has to be subtracted here.',
   'Quedaron {cm} cm en pie y el modelo cortó a nivel del suelo: esos centímetros son materia que el corte no pesó, así que el Yp sale BAJO. No se corrige porque no hay una relación publicada entre altura de remanente y masa para el pastizal de un predio cualquiera, y un Yp bajo es el lado conservador.':
-    '{cm} cm were left standing and the model cut at ground level: those centimetres are matter the cut did not weigh, so the Yp comes out LOW. It is not corrected because there is no published relation between residual height and mass for the grassland of any given site, and a low Yp is the conservative side.',
+    '{cm} cm were left standing and the model cut at ground level: those centimeters are matter the cut did not weigh, so the Yp comes out LOW. It is not corrected because there is no published relation between residual height and mass for the grassland of any given site, and a low Yp is the conservative side.',
   'El paño recibió riego, y el balance diario sólo conoce la lluvia: el agua que puso el riego nunca entra al perfil, así que T sale bajo, el índice T/Tp sale bajo y el Yp = Y·Tp/T sale ALTO. No es un matiz: la alfalfa de Curacó recibió 1.300 mm de riego en una temporada, más que la lluvia anual de cualquier sitio de secano del catálogo.':
-    'The plot was irrigated, and the daily balance only knows about rain: the water added by irrigation never enters the profile, so T comes out low, the T/Tp index comes out low and the Yp = Y·Tp/T comes out HIGH. It is not a nuance: the lucerne at Curacó received 1,300 mm of irrigation in one season, more than the annual rainfall of any rainfed site in the catalogue.',
+    'The plot was irrigated, and the daily balance only knows about rain: the water added by irrigation never enters the profile, so T comes out low, the T/Tp index comes out low and the Yp = Y·Tp/T comes out HIGH. It is not a nuance: the lucerne at Curacó received 1,300 mm of irrigation in one season, more than the annual rainfall of any rainfed site in the catalog.',
   'O un paño de secano, o la lámina de cada riego con su fecha, para sumarla a la lluvia diaria del balance.':
     'Either a rainfed plot, or the depth of each irrigation with its date, to add it to the daily rain in the balance.',
   'Un Yp de un paño fertilizado y un Yp de un paño de secano son dos números distintos, y sin saber cuál es no se puede decir a qué potrero se parece el resultado. Un sitio sin insumos declarados y un sitio declarado sin insumos no son lo mismo.':
-    'A Yp from a fertilised plot and a Yp from a rainfed plot are two different numbers, and without knowing which it is there is no way to say which paddock the result resembles. A site with no inputs declared and a site declared to have no inputs are not the same.',
+    'A Yp from a fertilized plot and a Yp from a rainfed plot are two different numbers, and without knowing which it is there is no way to say which paddock the result resembles. A site with no inputs declared and a site declared to have no inputs are not the same.',
   'Si ese paño recibió fertilizante o riego en la temporada que se midió.':
-    'Whether that plot received fertiliser or irrigation in the season that was measured.',
+    'Whether that plot received fertilizer or irrigation in the season that was measured.',
   'El paño estaba fertilizado. El Yp del modelo incluye la fertilidad del sitio, así que el número que sale es legítimo pero describe ese paño CON esa fertilización: no se puede trasladar a un potrero que no se fertiliza, y ahí el forraje saldría alto.':
-    'The plot was fertilised. The Yp in the model includes the fertility of the site, so the number that comes out is legitimate but describes that plot WITH that fertilisation: it cannot be transferred to a paddock that is not fertilised, and there the forage would come out high.',
+    'The plot was fertilized. The Yp in the model includes the fertility of the site, so the number that comes out is legitimate but describes that plot WITH that fertilization: it cannot be transferred to a paddock that is not fertilized, and there the forage would come out high.',
   'una pastura sembrada': 'a sown pasture',
   'un verdeo anual': 'an annual forage crop',
   'Lo que se cortó fue {que}, y el modelo se calibró en pradera mixta nativa. El Yp incluye la composición de especies, así que eso no es problema; lo que sí lo es: el b del dosel y el umbral c del balance son los de pradera nativa, y con otra cobertura el T/Tp por el que se divide ya está extrapolado antes de que entre el kilo. La dirección del error no se puede nombrar sin una curva de dosel de esa pastura.':
@@ -9772,7 +9772,7 @@ export const en: Catalogo = {
   '{n} sitios medidos con la misma clase de cobertura (ESA WorldCover)':
     '{n} sites measured with the same cover class (ESA WorldCover)',
   'La banda medida de esta cobertura va de {minimo} a {maximo} kg MS/ha·año sobre el {pct} % del predio. La carga se calcula con el extremo BAJO: adentro de la banda falta resolver un factor que la clase de cobertura no ve, y en una carga animal equivocarse para arriba es sobrecargar el campo.':
-    'The measured band for this cover runs from {minimo} to {maximo} kg DM/ha·year over {pct}% of the site. The stocking rate is calculated with the LOW end: within the band there is still a factor that the cover class does not see, and with a stocking rate erring upwards means overloading the land.',
+    'The measured band for this cover runs from {minimo} to {maximo} kg DM/ha·year over {pct}% of the site. The stocking rate is calculated with the LOW end: within the band there is still a factor that the cover class does not see, and with a stocking rate erring upward means overloading the land.',
 
   // ── El pastoreo: la carga, el descanso y las parcelas ───────────────────────
   'Sobrepastoreo: la demanda supera la oferta ({balance} %). Bajá la carga, suplementá o sumá superficie. Ajustar la carga rinde más que rotar: eso es lo que midieron los estudios de larga duración.':
@@ -9803,13 +9803,13 @@ export const en: Catalogo = {
   'Ningún mes llega a 25 mm de lluvia, así que el criterio no tiene con qué decidir: la pastura la define el riego o la especie implantada, no el clima.':
     'No month reaches 25 mm of rain, so the criterion has nothing to decide with: the pasture is set by irrigation or by the species sown, not by the climate.',
   '{meses} mes queda entre 20 y 22 °C, que es la franja donde las dos parametrizaciones publicadas de la temperatura de cruce no coinciden. Si tu pastura no se parece a lo que dice acá, mandá vos.':
-    '{meses} month falls between 20 and 22 °C, which is the range where the two published parametrisations of the crossover temperature do not agree. If your pasture is not like what it says here, you decide.',
+    '{meses} month falls between 20 and 22 °C, which is the range where the two published parametrizations of the crossover temperature do not agree. If your pasture is not like what it says here, you decide.',
   '{meses} meses quedan entre 20 y 22 °C, que es la franja donde las dos parametrizaciones publicadas de la temperatura de cruce no coinciden. Si tu pastura no se parece a lo que dice acá, mandá vos.':
-    '{meses} months fall between 20 and 22 °C, which is the range where the two published parametrisations of the crossover temperature do not agree. If your pasture is not like what it says here, you decide.',
+    '{meses} months fall between 20 and 22 °C, which is the range where the two published parametrizations of the crossover temperature do not agree. If your pasture is not like what it says here, you decide.',
   'El clima no decide: hay meses de las dos. Un predio así suele tener las dos pasturas y conviene manejarlas con calendarios distintos, no promediarlas.':
     'The climate does not decide: there are months of both. A site like this usually has both pastures and it is better to manage them with different calendars, not to average them.',
   'El criterio predice qué gramíneas favorece el clima, no qué hay sembrado. Si la pastura es implantada, la especie la elegiste vos y manda sobre esto.':
-    'The criterion predicts which grasses the climate favours, not what is sown. If the pasture is sown, you chose the species and that prevails over this.',
+    'The criterion predicts which grasses the climate favors, not what is sown. If the pasture is sown, you chose the species and that prevails over this.',
   'Gramíneas templadas de porte alto': 'Tall temperate grasses',
   'Leguminosas de porte alto': 'Tall legumes',
   'Raigrases': 'Ryegrasses',
@@ -9844,7 +9844,7 @@ export const en: Catalogo = {
   'Con los datos cargados ninguna restricción obliga a subdividir: un solo módulo cumple. Eso no significa que convenga un solo potrero —la rotación es otra cosa— sino que el agua y las distancias dan.':
     'With the data loaded no restriction forces a subdivision: a single module complies. That does not mean a single paddock is best —rotation is another matter— but that the water and the distances work.',
   'Con la aguada en una esquina el animal camina el doble que con la aguada en el centro, y el tope de superficie por módulo baja a la cuarta parte. Moverla al centro es la decisión más barata de todo este cálculo.':
-    'With the watering point in a corner the animal walks twice as far as with it in the centre, and the area limit per module drops to a quarter. Moving it to the centre is the cheapest decision in this whole calculation.',
+    'With the watering point in a corner the animal walks twice as far as with it in the center, and the area limit per module drops to a quarter. Moving it to the center is the cheapest decision in this whole calculation.',
   'Lo que obliga a subdividir es el caudal y no la superficie: antes de alambrar conviene ver si se puede agrandar la reserva del bebedero, que es mucho más barato que un módulo nuevo.':
     'What forces the subdivision is the flow rate and not the area: before fencing it is worth seeing whether the storage at the trough can be enlarged, which is much cheaper than a new module.',
 
@@ -9852,7 +9852,7 @@ export const en: Catalogo = {
   'Falta la carga sobre el vertedero. La revancha se mide desde el pelo de agua CON la crecida de diseño pasando, no desde el nivel normal, así que la cota de corona que sale de acá es un mínimo: en el ejemplo de AH-590 la carga sobre el vertedero (1,3 pies) es mayor que la propia revancha (1 pie). El número lo calcula la pestaña Cuenca.':
     'The head over the spillway is missing. Freeboard is measured from the water level WITH the design flood passing, not from the normal level, so the crest elevation given here is a minimum: in the AH-590 example the head over the spillway (1.3 feet) is greater than the freeboard itself (1 foot). The Catchment tab calculates that number.',
   'El terreno del eje ya está por encima del nivel de agua: la obra es excavación, no muro. Todo el movimiento de suelo se convierte en capacidad.':
-    'The ground along the centre line is already above the water level: the works are excavation, not a wall. All the earth moved becomes capacity.',
+    'The ground along the center line is already above the water level: the works are excavation, not a wall. All the earth moved becomes capacity.',
   'Sacando el material de adentro del vaso, del lado más alto, el fondo baja {baja} cm en promedio y el embalse gana {gana} m³.':
     'Taking the material from inside the basin, on the higher side, the bed drops {baja} cm on average and the storage gains {gana} m³.',
   'Para juntar el material habría que bajar el fondo {prof} m en promedio, que es demasiado para un préstamo interno: hay que traer material de un préstamo cercano o achicar el muro.':
@@ -9894,7 +9894,7 @@ export const en: Catalogo = {
   'La revancha puesta a mano ({revancha} m) es menor que el mínimo de AH-590 para un vaso de este largo ({minimo} m).':
     'The freeboard set by hand ({revancha} m) is less than the AH-590 minimum for a basin of this length ({minimo} m).',
   'Sin la cota del terreno en el punto más bajo del eje no se puede calcular el sobrealto por asentamiento, que se aplica a la ALTURA del muro y no a la cota. Se informa la corona asentada, que es la que hay que tener al final.':
-    'Without the ground elevation at the lowest point of the centre line the settlement allowance cannot be calculated, since it applies to the HEIGHT of the wall and not to the elevation. The settled crest is reported, which is the one you must have in the end.',
+    'Without the ground elevation at the lowest point of the center line the settlement allowance cannot be calculated, since it applies to the HEIGHT of the wall and not to the elevation. The settled crest is reported, which is the one you must have in the end.',
   'Sobre la cresta del vertedero hay que subir {suma} m antes del asentamiento: {carga} m de carga de la crecida de diseño más {revancha} m de revancha. Con el {pct} % de sobrealto por asentamiento sobre una altura de proyecto de {alto} m, el muro se construye a {construida} m y queda en {asentada} m.':
     'Above the spillway sill you have to go up {suma} m before settlement: {carga} m of design flood head plus {revancha} m of freeboard. With a {pct}% settlement allowance on a design height of {alto} m, the wall is built to {construida} m and ends up at {asentada} m.',
   'Sobre la cresta del vertedero hay que subir {suma} m antes del asentamiento: {carga} m de carga de la crecida de diseño más {revancha} m de revancha.':
@@ -9925,7 +9925,7 @@ export const en: Catalogo = {
   'Espejo somero: factor {factor} constante sobre la ETP de referencia, porque {razones}.':
     'Shallow water surface: a constant factor of {factor} on reference PET, because {razones}.',
   'Es la primera fila de agua libre del cuadro 12 de FAO-56, que cubre «< 2 m depth or in subhumid climates or tropics». Un vaso de pocos metros no guarda calor de una estación a la otra, así que el factor no tiene por qué cambiar con el mes.':
-    'It is the first open-water row of FAO-56 table 12, which covers “< 2 m depth or in subhumid climates or tropics”. A basin a few metres deep does not carry heat from one season to the next, so the factor has no reason to change with the month.',
+    'It is the first open-water row of FAO-56 table 12, which covers “< 2 m depth or in subhumid climates or tropics”. A basin a few meters deep does not carry heat from one season to the next, so the factor has no reason to change with the month.',
   'La mitad que se calienta sale de la serie de temperatura media del predio, mes contra mes.':
     'The warming half comes from the site\'s mean temperature series, month against month.',
   'Sin serie de temperatura, la mitad que se calienta se toma del hemisferio sur.':
@@ -9935,17 +9935,17 @@ export const en: Catalogo = {
   'Falta la temperatura mes a mes: la mitad del año que se calienta se dedujo del hemisferio. Cargá la pestaña Clima y sale del dato.':
     'The month-by-month temperature is missing: the warming half of the year was deduced from the hemisphere. Load the Climate tab and it comes from the data.',
   'Sin latitud ni temperatura no se puede saber qué mitad del año se calienta, y la fila de agua profunda de FAO-56 depende de eso. Se usa la fila somera (1,05), que en la mitad cálida es la más desfavorable.':
-    'Without latitude or temperature it cannot be known which half of the year warms up, and the deep-water row of FAO-56 depends on that. The shallow row (1.05) is used, which is the more unfavourable in the warm half.',
+    'Without latitude or temperature it cannot be known which half of the year warms up, and the deep-water row of FAO-56 depends on that. The shallow row (1.05) is used, which is the more unfavorable in the warm half.',
   'Vaso de {prof} m sin ubicación: se usa el factor somero {factor}, que es el conservador en la mitad cálida del año.':
     'Basin {prof} m deep with no location: the shallow factor {factor} is used, which is the conservative one in the warm half of the year.',
   'Embalse hondo ({prof} m de profundidad media) en clima templado: FAO-56 no le da un factor constante sino dos. Mientras el agua se calienta evapora {calentando} veces la ETP de referencia, porque la radiación se va en calentar la masa de agua en vez de en evaporar; cuando se enfría devuelve ese calor y evapora {enfriando} veces, más que el pasto. Un promedio anual ({medio}) borra las dos mitades.':
     'Deep storage ({prof} m mean depth) in a temperate climate: FAO-56 does not give it one constant factor but two. While the water warms up it evaporates {calentando} times the reference PET, because the radiation goes into heating the mass of water instead of evaporating it; when it cools it gives that heat back and evaporates {enfriando} times, more than grass. A yearly average ({medio}) wipes out both halves.',
   'El vaso tiene {prof} m de profundidad media, entre los 2 m de la fila somera y los 5 m de la fila profunda de FAO-56: la fuente no cubre ese tramo. Se usa la fila somera, que en la mitad cálida del año es la más desfavorable, y es la mitad en la que una represa se queda sin agua. No se interpola entre las dos filas: nadie midió el medio.':
-    'The basin has a mean depth of {prof} m, between the 2 m of the shallow row and the 5 m of the deep row in FAO-56: the source does not cover that stretch. The shallow row is used, which is the more unfavourable in the warm half of the year, and that is the half in which a dam runs out of water. There is no interpolation between the two rows: nobody measured the middle.',
+    'The basin has a mean depth of {prof} m, between the 2 m of the shallow row and the 5 m of the deep row in FAO-56: the source does not cover that stretch. The shallow row is used, which is the more unfavorable in the warm half of the year, and that is the half in which a dam runs out of water. There is no interpolation between the two rows: nobody measured the middle.',
   'Profundidad media de {prof} m: queda en el hueco entre las dos filas de agua libre de FAO-56. Se aplica el factor somero {factor} y se avisa.':
     'Mean depth of {prof} m: it falls in the gap between the two open-water rows of FAO-56. The shallow factor {factor} is applied, with this notice.',
   'Por evaporación conviene {candidato}: pierde el {pierde} % de lo embalsado en el año contra el {pierdeOtro} % de {otro}. Es el mismo volumen concentrado en menos espejo: la evaporación se cobra por metro cuadrado.':
-    'On evaporation, {candidato} is the better one: it loses {pierde}% of what it stores in the year against {pierdeOtro}% for {otro}. It is the same volume packed into less water surface: evaporation is charged per square metre.',
+    'On evaporation, {candidato} is the better one: it loses {pierde}% of what it stores in the year against {pierdeOtro}% for {otro}. It is the same volume packed into less water surface: evaporation is charged per square meter.',
   'Por movimiento de tierra conviene {candidato}, con {tierra} m³ de tierra por m³ de agua. No es el mismo candidato que gana por evaporación, y ahí la decisión deja de ser técnica: depende de si en este predio lo escaso es el agua o la plata.':
     'On earthworks, {candidato} is the better one, with {tierra} m³ of earth per m³ of water. It is not the same candidate that wins on evaporation, and there the decision stops being technical: it depends on whether water or money is what is scarce on this site.',
   'Sin ETP mensual no hay evaporación que comparar: cargá la pestaña Clima.':
@@ -9986,10 +9986,10 @@ export const en: Catalogo = {
   'Hacienda · {cabezas} cabeza': 'Livestock · {cabezas} head',
   'Hacienda · {cabezas} cabezas': 'Livestock · {cabezas} head',
   'El agua de la hacienda está saliendo del litraje declarado de cada categoría y no de la tabla por temperatura, porque este proyecto todavía no tiene clima. Entre 4 y 32 °C el consumo de un bovino se multiplica por 2,4: sin clima, el número de verano queda corto.':
-    'The livestock water is coming from the declared litres for each category and not from the temperature table, because this project has no climate yet. Between 4 and 32 °C the consumption of cattle multiplies by 2.4: without a climate, the summer number falls short.',
+    'The livestock water is coming from the declared liters for each category and not from the temperature table, because this project has no climate yet. Between 4 and 32 °C the consumption of cattle multiplies by 2.4: without a climate, the summer number falls short.',
   'Riego · {cultivo}, {ha} ha': 'Irrigation · {cultivo}, {ha} ha',
   'Ya está contada en la hacienda, que sale del rodeo cargado en Producción: lotes por categoría y agua por temperatura, en vez de un litraje fijo por cabeza.':
-    'Already counted under livestock, which comes from the herd entered in Production: groups by category and water by temperature, instead of a fixed number of litres per head.',
+    'Already counted under livestock, which comes from the herd entered in Production: groups by category and water by temperature, instead of a fixed number of liters per head.',
   'Ya está contada en el riego, que sale de la ETc del cultivo mes a mes en vez de un promedio anual.':
     'Already counted under irrigation, which comes from the crop\'s ETc month by month instead of a yearly average.',
   'Un consumo cargado en Captación describe agua que otra pestaña ya calcula mejor, así que no suma dos veces. Abajo está cuál y por qué.':
@@ -10066,9 +10066,9 @@ export const en: Catalogo = {
   '{largo} m desde el acceso sin pasar del {limite} % de pendiente. A {calzada} m de calzada, que es el mínimo de la norma para una mano de circulación, son {m2} m² de camino.':
     '{largo} m from the access without going over a {limite}% slope. With a {calzada} m carriageway, which is the minimum in the standard for one-way traffic, that is {m2} m² of road.',
   'El recorrido del camino tiene permitido salir del predio, así que estos metros pueden incluir tierra que no es de quien decide. Eso no es un camino: es una servidumbre de paso que hay que negociar antes de contarla como acceso.':
-    'The road route is allowed to leave the site, so these metres may include land that does not belong to whoever is deciding. That is not a road: it is a right of way that has to be negotiated before counting it as access.',
+    'The road route is allowed to leave the site, so these meters may include land that does not belong to whoever is deciding. That is not a road: it is a right of way that has to be negotiated before counting it as access.',
   'La grilla de relieve no trae el polígono del predio, así que el recorrido del camino no se pudo recortar: puede estar pasando por tierra de un vecino sin que se note.':
-    'The terrain grid does not include the site polygon, so the road route could not be clipped: it may be crossing a neighbour\'s land without it showing.',
+    'The terrain grid does not include the site polygon, so the road route could not be clipped: it may be crossing a neighbor\'s land without it showing.',
   'El punto de acceso marcado no cae sobre una celda utilizable del predio: el recorrido arranca {movido} m más adentro, en el nodo más cercano que sí lo es. Conviene volver a marcar la tranquera sobre el perímetro.':
     'The access point marked does not fall on a usable cell of the site: the route starts {movido} m further in, at the nearest node that is usable. It is worth marking the gate again on the perimeter.',
   'Ningún recorrido dentro del predio llega hasta acá sin pasar del {limite} % de pendiente. Ni zigzagueando.':
@@ -10125,7 +10125,7 @@ export const en: Catalogo = {
   'Esta zona mide {abajo} m pendiente abajo y {curva} m sobre la curva de nivel. Tendida al revés, el factor topográfico de la USLE baja de {actual} a {girada}: la misma superficie perdería {veces} veces menos suelo. Es la misma hectárea, girada.':
     'This zone measures {abajo} m downslope and {curva} m along the contour line. Laid the other way, the topographic factor of the USLE drops from {actual} to {girada}: the same area would lose {veces} times less soil. It is the same hectare, turned.',
   'La zona 0 es el centro desde el que se mide todo lo demás, y no está definida. Dibujala —o marcá la casa— y acá aparece lo que cuesta llegar a esta zona todos los años.':
-    'Zone 0 is the centre from which everything else is measured, and it is not defined. Draw it —or mark the house— and what it costs to reach this zone every year appears here.',
+    'Zone 0 is the center from which everything else is measured, and it is not defined. Draw it —or mark the house— and what it costs to reach this zone every year appears here.',
   'No hay ninguna cifra publicada que condicione una zona de «{categoria}» al terreno, así que acequia no le pone ninguna. Lo que se muestra es la geometría medida y nada más.':
     'There is no published figure that makes a “{categoria}” zone depend on the land, so acequia does not put one on it. What is shown is the measured geometry and nothing more.',
   'Sin la grilla densa del relieve no se puede medir ninguna zona: la pendiente, la longitud de ladera y el retiro de curso de agua salen de ahí. Prendé las curvas de nivel.':
@@ -10195,11 +10195,11 @@ export const en: Catalogo = {
 
   // ── Suelo expansivo ─────────────────────────────────────────────────────────
   'La actividad sale de la CEC y la arcilla de SoilGrids, que son dos valores modelados: la variabilidad entre laboratorios de la CEC a pH 7 ya es del 18 % (13 a 25 %) y se propaga entera al cociente, así que un valor pegado al umbral no decide nada. Y a 1 km la celda promedia, así que un vertisol chico en un paisaje de otra cosa queda diluido: esto subestima antes que sobreestimar.':
-    'The activity comes from SoilGrids\' CEC and clay, which are two modelled values: the variability between laboratories of CEC at pH 7 is already 18% (13 to 25%) and carries over in full to the ratio, so a value right at the threshold decides nothing. And at 1 km the cell averages, so a small Vertisol in a landscape of something else is diluted: this underestimates rather than overestimates.',
+    'The activity comes from SoilGrids\' CEC and clay, which are two modeled values: the variability between laboratories of CEC at pH 7 is already 18% (13 to 25%) and carries over in full to the ratio, so a value right at the threshold decides nothing. And at 1 km the cell averages, so a small Vertisol in a landscape of something else is diluted: this underestimates rather than overestimates.',
   'Se confirma en una calicata, no en un mapa: grietas de contracción de 0,5 cm o más que abren y cierran con el agua, agregados en cuña inclinados entre 10° y 60°, y caras de deslizamiento lustrosas (slickensides). Si el suelo está húmedo puede no verse nada hasta que seque.':
     'It is confirmed in a test pit, not on a map: shrinkage cracks of 0.5 cm or more that open and close with the water, wedge-shaped aggregates tilted between 10° and 60°, and polished slip faces (slickensides). If the soil is moist nothing may be visible until it dries.',
   'Toca el coeficiente de escorrentía ANUAL, que es el que alimenta el rendimiento de la represa, y lo toca para arriba. En las microcuencas del ICRISAT en Patancheru, con escurrimiento medido de 8 a 12 años, un vertisol con cultivo escurrió 7 a 11 % de la lluvia en años normales y 17 % en barbecho, mientras el alfisol arenoso de al lado —con conductividad MÁS alta— escurrió 16 a 17 %: la arcilla escurrió la mitad que la arena, porque se agrieta al principio de la temporada y guarda mucha agua. La tabla de la app, por grupo hidrológico, daría 32 % para ese mismo vertisol con cultivo. Para la tormenta de diseño, en cambio, el grupo D es razonable: cuando el perfil está húmedo las grietas están cerradas, y ahí la infiltración medida cae a 0,21 mm/h contra 76 mm/h en la primera media hora, un factor 360.':
-    'It affects the ANNUAL runoff coefficient, the one that feeds the dam\'s yield, and it pushes it upwards. In ICRISAT\'s micro-catchments at Patancheru, with runoff measured for 8 to 12 years, a cropped Vertisol shed 7 to 11% of the rainfall in normal years and 17% under fallow, while the sandy Alfisol next to it —with HIGHER conductivity— shed 16 to 17%: the clay shed half as much as the sand, because it cracks at the start of the season and holds a lot of water. The app\'s table, by hydrologic soil group, would give 32% for that same cropped Vertisol. For the design storm, on the other hand, group D is reasonable: when the profile is moist the cracks are closed, and there the measured infiltration drops to 0.21 mm/h against 76 mm/h in the first half hour, a factor of 360.',
+    'It affects the ANNUAL runoff coefficient, the one that feeds the dam\'s yield, and it pushes it upward. In ICRISAT\'s micro-catchments at Patancheru, with runoff measured for 8 to 12 years, a cropped Vertisol shed 7 to 11% of the rainfall in normal years and 17% under fallow, while the sandy Alfisol next to it —with HIGHER conductivity— shed 16 to 17%: the clay shed half as much as the sand, because it cracks at the start of the season and holds a lot of water. The app\'s table, by hydrologic soil group, would give 32% for that same cropped Vertisol. For the design storm, on the other hand, group D is reasonable: when the profile is moist the cracks are closed, and there the measured infiltration drops to 0.21 mm/h against 76 mm/h in the first half hour, a factor of 360.',
   'El perfil no llega al tramo de {desde} a {hasta} cm, así que no hay cociente que calcular.':
     'The profile does not reach the {desde} to {hasta} cm stretch, so there is no ratio to calculate.',
   'Arcilla de {arcilla} % entre {desde} y {hasta} cm.':
@@ -10227,15 +10227,15 @@ export const en: Catalogo = {
   'No drenar. Este perfil cumple el criterio de Histosol de WRB: es turba. Drenarla para cultivar la hunde unos 142 cm en los primeros cinco años y después alrededor de {cm} cm por año, y más del 90 % de ese hundimiento es oxidación y no compactación: el suelo no se asienta, se va. El diseño que funciona mantiene el nivel del agua alto y cultiva sobre camellones, nunca bajando la napa.':
     'Do not drain. This profile meets the WRB Histosol criterion: it is peat. Draining it for cropping sinks it some 142 cm in the first five years and then about {cm} cm a year, and more than 90% of that subsidence is oxidation and not compaction: the soil does not settle, it goes. The design that works keeps the water level high and crops on raised beds, never lowering the water table.',
   '{cm} cm de material orgánico en el primer metro, con hasta {pct} % de carbono orgánico. El umbral de WRB es 20 % en 40 cm.':
-    '{cm} cm of organic material in the first metre, with up to {pct}% organic carbon. The WRB threshold is 20% over 40 cm.',
+    '{cm} cm of organic material in the first meter, with up to {pct}% organic carbon. The WRB threshold is 20% over 40 cm.',
   'Tratar como suelo orgánico: hay un horizonte hístico de WRB en superficie. No llega a Histosol por espesor, pero ese carbono se oxida igual si se drena o se labra, y con él baja la cota. Conviene cobertura permanente y no bajar la napa.':
-    'Treat as organic soil: there is a WRB histic horizon at the surface. It does not reach Histosol by thickness, but that carbon oxidises just the same if it is drained or tilled, and the ground level drops with it. Keep permanent cover and do not lower the water table.',
+    'Treat as organic soil: there is a WRB histic horizon at the surface. It does not reach Histosol by thickness, but that carbon oxidizes just the same if it is drained or tilled, and the ground level drops with it. Keep permanent cover and do not lower the water table.',
   '{cm} cm contiguos de material orgánico desde la superficie, con hasta {pct} % de carbono orgánico.':
     '{cm} contiguous cm of organic material from the surface, with up to {pct}% organic carbon.',
   'Tratar como suelo orgánico. No alcanza el 20 % de carbono que pide WRB pero sí el 12 % de la taxonomía del USDA, y al drenarlo se comporta igual en grado menor: se oxida y pierde cota. Conviene cobertura permanente y no bajar la napa. Si el predio está en una turbera conocida, el valor real puede ser mayor que el que mide la celda.':
-    'Treat as organic soil. It does not reach the 20% carbon WRB asks for but it does reach the 12% of the USDA taxonomy, and when drained it behaves the same to a lesser degree: it oxidises and loses level. Keep permanent cover and do not lower the water table. If the site is in a known peatland, the true value may be higher than the one the cell measures.',
+    'Treat as organic soil. It does not reach the 20% carbon WRB asks for but it does reach the 12% of the USDA taxonomy, and when drained it behaves the same to a lesser degree: it oxidizes and loses level. Keep permanent cover and do not lower the water table. If the site is in a known peatland, the true value may be higher than the one the cell measures.',
   '{cm} cm de material orgánico del USDA en el primer metro, con hasta {pct} % de carbono orgánico; no alcanza el 20 % de WRB.':
-    '{cm} cm of USDA organic material in the first metre, with up to {pct}% organic carbon; it does not reach WRB\'s 20%.',
+    '{cm} cm of USDA organic material in the first meter, with up to {pct}% organic carbon; it does not reach WRB\'s 20%.',
 
   // ── Por qué este suelo es así: lo medido y quién manda ──────────────────────
   'pH {ph} en los primeros 5 cm.': 'pH {ph} in the top 5 cm.',
@@ -10243,7 +10243,7 @@ export const en: Catalogo = {
   'El clima lava y aun así el suelo no está ácido: alguien le repone bases. Los candidatos son un material parental calcáreo o basáltico, una ceniza volcánica reciente, un aporte de ladera arriba, una napa con bicarbonatos, o un encalado previo. En todos los casos es una buena noticia con fecha de vencimiento: el lavado sigue corriendo.':
     'The climate leaches and yet the soil is not acid: something is replacing its bases. The candidates are a calcareous or basaltic parent material, a recent volcanic ash, material brought in from upslope, groundwater with bicarbonates, or earlier liming. In every case it is good news with an expiry date: leaching is still running.',
   'Más ácido de lo que pide el balance. Suele significar un material parental pobre en bases desde el arranque —arenas cuarzosas, granitos ácidos, areniscas— o una superficie muy vieja que ya se lavó en otro clima. También lo produce décadas de fertilización nitrogenada o de extracción sin reposición.':
-    'More acid than the balance calls for. It usually means a parent material poor in bases from the start —quartz sands, acid granites, sandstones— or a very old surface already leached under another climate. Decades of nitrogen fertilising, or of extraction without replacement, also produce it.',
+    'More acid than the balance calls for. It usually means a parent material poor in bases from the start —quartz sands, acid granites, sandstones— or a very old surface already leached under another climate. Decades of nitrogen fertilizing, or of extraction without replacement, also produce it.',
   'Más alcalino de lo que pide el balance. Mirá si hay carbonato en el material parental, si el predio está en una posición baja donde se evapora agua de napa —ahí aparecen los parches sódicos— o si hubo riego con agua dura.':
     'More alkaline than the balance calls for. Check whether there is carbonate in the parent material, whether the site is in a low position where groundwater evaporates —that is where sodic patches appear— or whether it was irrigated with hard water.',
   'El balance no da para lavar y el suelo está ácido igual. Eso pasa sobre materiales que nunca tuvieron bases —arenas cuarzosas, granitos— o en superficies que se formaron bajo un clima más húmedo que el de hoy y conservan el suelo de entonces. Un suelo así es una pista de que el clima del lugar cambió.':
@@ -10269,7 +10269,7 @@ export const en: Catalogo = {
   'Reposición de pileta': 'Swimming pool top-up',
   'Bebedero automático a flotante': 'Automatic float trough',
   'Llenado de tanque australiano': 'Filling of round livestock tank',
-  'Lavado de sala de ordeñe': 'Milking parlour washdown',
+  'Lavado de sala de ordeñe': 'Milking parlor washdown',
   'Manguera de lavado 1 pulgada': '1-inch washdown hose',
   'Toma de incendio': 'Fire hydrant',
   'Gotero autocompensado 2 L/h': 'Pressure-compensating dripper 2 L/h',
@@ -10290,13 +10290,13 @@ export const en: Catalogo = {
 
   // ── Por qué este suelo es así: el lavado y la arcilla ───────────────────────
   'Todos los años sobra agua: llueve más de lo que el sol y el aire pueden evaporar, así que el excedente atraviesa el perfil y sale por abajo. No sale limpio: se lleva disueltos el calcio, el magnesio y el potasio del complejo de cambio, y en su lugar quedan hidrógeno y aluminio. Eso es acidificar un suelo, y es un proceso que no se detiene mientras siga sobrando agua.':
-    'Every year there is water to spare: it rains more than the sun and the air can evaporate, so the surplus passes through the profile and leaves at the bottom. It does not leave clean: it carries off, dissolved, the calcium, magnesium and potassium of the exchange complex, and hydrogen and aluminium are left in their place. That is what acidifying a soil means, and it is a process that does not stop as long as there is water to spare.',
+    'Every year there is water to spare: it rains more than the sun and the air can evaporate, so the surplus passes through the profile and leaves at the bottom. It does not leave clean: it carries off, dissolved, the calcium, magnesium and potassium of the exchange complex, and hydrogen and aluminum are left in their place. That is what acidifying a soil means, and it is a process that does not stop as long as there is water to spare.',
   'El agua que llueve y la que el ambiente puede evaporar están casi empatadas. En los meses húmedos el perfil se lava y en los secos el agua vuelve a subir por capilaridad trayendo bases de abajo. Ninguno de los dos procesos gana del todo, y el resultado suele ser el rango más cómodo para cultivar: no es casualidad que los suelos agrícolas más buscados del mundo estén en esta franja.':
     'The water that rains and the water the surroundings can evaporate are almost evenly matched. In the wet months the profile is leached and in the dry ones water climbs back by capillary rise, bringing bases from below. Neither process wins outright, and the result is usually the most comfortable range for growing crops: it is no accident that the most sought-after farming soils in the world lie in this band.',
   'La ETP le gana a la lluvia: casi nunca sobra agua para atravesar el perfil. El movimiento neto del agua es hacia arriba, no hacia abajo, y lo que el agua trae disuelto queda donde se evapora. Por eso las bases no se van: se concentran, y el carbonato de calcio precipita formando una capa endurecida —tosca, caliche— a la profundidad a la que llega el frente de humedecimiento.':
-    'PET beats rainfall: there is hardly ever spare water to pass through the profile. The net movement of water is upwards, not downwards, and what the water carries dissolved stays where it evaporates. That is why the bases do not leave: they concentrate, and calcium carbonate precipitates into a hardened layer —calcrete, caliche— at the depth the wetting front reaches.',
+    'PET beats rainfall: there is hardly ever spare water to pass through the profile. The net movement of water is upward, not downward, and what the water carries dissolved stays where it evaporates. That is why the bases do not leave: they concentrate, and calcium carbonate precipitates into a hardened layer —calcrete, caliche— at the depth the wetting front reaches.',
   'Agua en exceso y calor todo el año: la hidrólisis de los silicatos corre sin parar. Los minerales primarios se deshacen, la sílice y las bases se van con el agua y queda un residuo de caolinita y óxidos de hierro y aluminio. El suelo termina con mucha arcilla, y ahí viene la trampa: *es arcilla de baja actividad*. Un suelo tropical con 60 % de arcilla puede retener menos nutrientes que uno templado con 25 %, porque la caolinita tiene una fracción de la capacidad de intercambio que tiene una esmectita. Mucha arcilla no es mucha fertilidad; el color rojo tampoco.':
-    'Excess water and heat all year: the hydrolysis of silicates runs without a break. The primary minerals fall apart, silica and bases leave with the water, and a residue of kaolinite and iron and aluminium oxides is left. The soil ends up with a lot of clay, and here comes the trap: *it is low-activity clay*. A tropical soil with 60% clay may hold fewer nutrients than a temperate one with 25%, because kaolinite has a fraction of the exchange capacity of a smectite. A lot of clay is not a lot of fertility; nor is the red colour.',
+    'Excess water and heat all year: the hydrolysis of silicates runs without a break. The primary minerals fall apart, silica and bases leave with the water, and a residue of kaolinite and iron and aluminum oxides is left. The soil ends up with a lot of clay, and here comes the trap: *it is low-activity clay*. A tropical soil with 60% clay may hold fewer nutrients than a temperate one with 25%, because kaolinite has a fraction of the exchange capacity of a smectite. A lot of clay is not a lot of fertility; nor is the red color.',
   'Hay agua y hay calor suficiente para que la hidrólisis fabrique arcilla, pero no para llevarla al extremo: se forman arcillas de actividad media y alta, las que sí retienen nutrientes. Y como sobra agua en parte del año, esa arcilla además viaja: se lava de la capa superficial y se deposita más abajo, formando un horizonte de acumulación más pesado que el resto del perfil.':
     'There is enough water and enough heat for hydrolysis to make clay, but not to take it to the extreme: medium- and high-activity clays form, the ones that do hold nutrients. And since there is water to spare for part of the year, that clay also travels: it is washed out of the surface layer and settles lower down, forming an accumulation horizon heavier than the rest of the profile.',
   'Sin agua suficiente —o sin calor— la hidrólisis casi no corre. Los minerales primarios llegan enteros: cuarzo, feldespatos, micas. La fracción fina que hay no la fabricó el clima, la heredó el suelo del material sobre el que está, y la que se fabrica se queda arriba porque no hay agua que la arrastre. En estos climas la textura la decide el material parental, no el clima.':
@@ -10323,38 +10323,38 @@ export const en: Catalogo = {
   'Con esta temperatura media la descomposición es el cuello de botella: la planta produce más de lo que la biología alcanza a consumir, y la diferencia se queda en el suelo. Por eso los suelos fríos suelen ser los más ricos en materia orgánica del planeta aunque produzcan poca biomasa.':
     'At this mean temperature decomposition is the bottleneck: the plants produce more than the biology manages to consume, and the difference stays in the soil. That is why cold soils tend to be the richest in organic matter on the planet even though they produce little biomass.',
   'El carbono acá se acumula solo; lo que cuesta es liberar nutrientes. La mineralización es el límite, no la materia orgánica: compost maduro antes que material fresco, y cuidado con roturar, que despierta de golpe décadas de acumulación.':
-    'Carbon builds up by itself here; what is hard is releasing nutrients. Mineralisation is the limit, not organic matter: mature compost rather than fresh material, and care with breaking new ground, which suddenly wakes up decades of accumulation.',
+    'Carbon builds up by itself here; what is hard is releasing nutrients. Mineralization is the limit, not organic matter: mature compost rather than fresh material, and care with breaking new ground, which suddenly wakes up decades of accumulation.',
   'Acá la biología no es el límite de nada: con esta temperatura media, la materia orgánica que llega al suelo se mineraliza en meses. De ahí la paradoja de los suelos tropicales: el bosque encima es exuberante y el suelo debajo es pobre, porque la fertilidad no está guardada en el suelo sino circulando en la biomasa viva y en la hojarasca. Cortar ese ciclo lo vacía en dos o tres campañas.':
-    'Here biology limits nothing: at this mean temperature, the organic matter that reaches the soil is mineralised in months. Hence the paradox of tropical soils: the forest above is lush and the soil below is poor, because the fertility is not stored in the soil but circulating in the living biomass and the leaf litter. Breaking that cycle empties it in two or three seasons.',
+    'Here biology limits nothing: at this mean temperature, the organic matter that reaches the soil is mineralized in months. Hence the paradox of tropical soils: the forest above is lush and the soil below is poor, because the fertility is not stored in the soil but circulating in the living biomass and the leaf litter. Breaking that cycle empties it in two or three seasons.',
   'La materia orgánica es un flujo, no un stock: hay que reponerla todo el año, no una vez. El suelo desnudo es el peor enemigo —cobertura permanente, sombra, estratos— y la labranza acelera una pérdida que ya era rápida.':
     'Organic matter is a flow, not a stock: it has to be replaced all year, not once. Bare soil is the worst enemy —permanent cover, shade, layers— and tillage speeds up a loss that was already fast.',
   'La temperatura media deja la descomposición a medio camino: corre fuerte en la estación cálida y frena en la fría. Ese freno anual es la razón por la que los suelos de pastizal templado son los más profundos y negros del mundo: reciben raíz nueva todos los años y tienen unos meses en los que casi nada se descompone.':
     'The mean temperature leaves decomposition halfway: it runs hard in the warm season and slows in the cold one. That yearly brake is why temperate grassland soils are the deepest and blackest in the world: they receive new roots every year and have some months in which almost nothing decomposes.',
   'La temperatura media mantiene la biología trabajando casi todo el año, con un balance apretado entre lo que entra y lo que se mineraliza. El suelo responde rápido a lo que se le hace, para bien y para mal.':
-    'The mean temperature keeps the biology working almost all year, with a tight balance between what comes in and what is mineralised. The soil responds quickly to what is done to it, for better and for worse.',
+    'The mean temperature keeps the biology working almost all year, with a tight balance between what comes in and what is mineralized. The soil responds quickly to what is done to it, for better and for worse.',
   'Y como el agua es el factor escaso, la actividad no es constante sino a golpes: cada lluvia sobre suelo seco dispara una descarga de CO₂ y de nitrógeno mineral muy por encima del ritmo normal, el efecto Birch (Birch 1958). En la práctica, el nitrógeno aparece cuando llueve, no cuando el almanaque dice.':
     'And since water is the scarce factor, activity is not constant but comes in bursts: each rain on dry soil sets off a pulse of CO₂ and mineral nitrogen far above the normal rate, the Birch effect (Birch 1958). In practice, nitrogen appears when it rains, not when the calendar says.',
   'La materia orgánica se conserva porque falta agua, no porque sobre biología: si se riega sin reponer carbono, la mineralización se acelera y el suelo se descapitaliza rápido. Riego y aporte orgánico van juntos o no van.':
-    'Organic matter is preserved because water is short, not because biology is lacking: if you irrigate without replacing carbon, mineralisation speeds up and the soil quickly loses its capital. Irrigation and organic input go together or not at all.',
+    'Organic matter is preserved because water is short, not because biology is lacking: if you irrigate without replacing carbon, mineralization speeds up and the soil quickly loses its capital. Irrigation and organic input go together or not at all.',
   'Es el régimen más manejable de los cuatro: las coberturas y las raíces vivas aumentan el carbono en pocos años y se sostiene, porque el invierno hace de freno. Aprovechalo.':
     'It is the most manageable regime of the four: cover crops and living roots increase carbon in a few years and it holds, because winter acts as a brake. Make use of it.',
 
   // ── La huella de la vegetación ──────────────────────────────────────────────
   'El carbono está concentrado arriba, como en un suelo construido por hojarasca: la entrada viene de la superficie hacia abajo. Es la firma de un suelo de bosque o de monte. Tiene una consecuencia práctica inmediata: casi todo el capital está en los primeros veinte centímetros, que son los que se pierden primero si se descubre el suelo o se remueve.':
-    'The carbon is concentrated at the top, as in a soil built by leaf litter: the input comes from the surface downwards. It is the signature of a forest or woodland soil. It has an immediate practical consequence: almost all the capital is in the top twenty centimetres, the first to be lost if the soil is uncovered or turned over.',
+    'The carbon is concentrated at the top, as in a soil built by leaf litter: the input comes from the surface downward. It is the signature of a forest or woodland soil. It has an immediate practical consequence: almost all the capital is in the top twenty centimeters, the first to be lost if the soil is uncovered or turned over.',
   'El carbono está repartido en profundidad, no amontonado arriba. Ésa es la firma de un suelo hecho por raíces: un pastizal pone cerca de la mitad de su biomasa bajo tierra y la renueva cada año, y así construye un horizonte oscuro y espeso en vez de una capa fina. Son los suelos agrícolas más buscados del mundo, y la pampa es uno de ellos.':
     'The carbon is spread through the depth, not piled up at the top. That is the signature of a soil made by roots: a grassland puts about half its biomass below ground and renews it every year, and so builds a thick, dark horizon instead of a thin layer. They are the most sought-after farming soils in the world, and the Pampas are one of them.',
   'El carbono está repartido muy en profundidad, más de lo que haría un pastizal. Es lo que se ve donde el agua está lejos de la superficie y las raíces la van a buscar abajo: matorral y estepa. Significa que la fertilidad no está toda en el primer palmo, y que el sistema radicular profundo ya existe: conviene apoyarse en él antes que reemplazarlo.':
     'The carbon is spread very deep, more than a grassland would do. It is what is seen where water is far from the surface and roots go down to look for it: shrubland and steppe. It means the fertility is not all in the first hand\'s breadth, and that the deep root system already exists: better to lean on it than to replace it.',
   'La distribución del carbono no se parece a ninguno de los tres patrones de referencia. Suele pasar en suelos muy trabajados, donde la labranza homogeneizó la capa arable, o en perfiles jóvenes de aluvión donde el carbono vino con el sedimento y no lo puso la vegetación de arriba.':
-    'The distribution of the carbon does not resemble any of the three reference patterns. It usually happens in heavily worked soils, where tillage evened out the plough layer, or in young alluvial profiles where the carbon came with the sediment and was not put there by the vegetation above.',
+    'The distribution of the carbon does not resemble any of the three reference patterns. It usually happens in heavily worked soils, where tillage evened out the plow layer, or in young alluvial profiles where the carbon came with the sediment and was not put there by the vegetation above.',
 
   // ── La roca de abajo: qué le hereda al suelo ────────────────────────────────
   'Roca ácida: sílice y pocas bases': 'Acid rock: silica and few bases',
   'Granitos, riolitas, gneises y cuarcitas son en buena medida cuarzo y feldespatos pobres en calcio. Cuando se deshacen, el cuarzo no se deshace: queda como arena. El suelo que sale de acá tiende a ser arenoso o franco-arenoso, ácido desde el arranque, pobre en calcio y magnesio, y con poca capacidad de retener nutrientes.':
     'Granites, rhyolites, gneisses and quartzites are largely quartz and calcium-poor feldspars. When they break down, the quartz does not: it stays as sand. The soil that comes from this tends to be sand or sandy loam, acid from the start, poor in calcium and magnesium, and with little capacity to hold nutrients.',
   'Si el clima además lava, se juntan las dos cosas y el suelo se acidifica rápido: el encalado acá no es una corrección de una vez, es un mantenimiento. Y como la capacidad de intercambio es baja, el fertilizante soluble se va con el agua: la materia orgánica es la que tiene que sostener la fertilidad.':
-    'If the climate also leaches, the two things add up and the soil acidifies quickly: liming here is not a one-off correction, it is maintenance. And since the exchange capacity is low, soluble fertiliser leaves with the water: organic matter is what has to sustain the fertility.',
+    'If the climate also leaches, the two things add up and the soil acidifies quickly: liming here is not a one-off correction, it is maintenance. And since the exchange capacity is low, soluble fertilizer leaves with the water: organic matter is what has to sustain the fertility.',
   'Roca básica: la que da los suelos buenos': 'Basic rock: the one that gives the good soils',
   'Basaltos, gabros, andesitas y anfibolitas son ricos en calcio, magnesio y hierro y casi no tienen cuarzo. Al deshacerse no dejan arena: dejan arcillas, y arcillas de las que retienen nutrientes. Son los suelos rojos profundos y fértiles —la terra roxa del basalto del Paraná, los suelos del Deccan, los de las mesetas etíopes—, y aguantan un clima lavador mucho mejor que una roca ácida porque tienen bases de sobra para reponer.':
     'Basalts, gabbros, andesites and amphibolites are rich in calcium, magnesium and iron and have almost no quartz. When they break down they do not leave sand: they leave clays, and clays of the kind that hold nutrients. They are the deep, fertile red soils —the terra roxa on the Paraná basalt, the Deccan soils, those of the Ethiopian highlands—, and they stand up to a leaching climate far better than an acid rock because they have bases to spare.',
@@ -10387,7 +10387,7 @@ export const en: Catalogo = {
   'Areniscas, lutitas, limolitas y conglomerados están hechos de pedazos de otras rocas. Eso significa que el suelo no depende tanto de la roca como de qué estaba hecha la roca: una arenisca cuarzosa da un suelo arenoso y ácido, casi como un granito; una lutita da un suelo arcilloso y bastante más rico. Como regla gruesa, cuanto más fino el grano de la roca, más arcilloso y fértil el suelo.':
     'Sandstones, shales, siltstones and conglomerates are made of pieces of other rocks. That means the soil depends less on the rock than on what the rock was made of: a quartz sandstone gives a sandy, acid soil, almost like a granite; a shale gives a clay soil that is a good deal richer. As a rough rule, the finer the grain of the rock, the more clayey and fertile the soil.',
   'Es la familia menos predecible y la que más gana con una calicata. También es la que más suele alternar: bancos de arenisca y de lutita intercalados dan suelos muy distintos a pocos metros de distancia, y cambios de drenaje bruscos dentro del mismo predio.':
-    'It is the least predictable family and the one that gains most from a test pit. It is also the one that alternates most: interbedded layers of sandstone and shale give very different soils a few metres apart, and abrupt changes in drainage within the same site.',
+    'It is the least predictable family and the one that gains most from a test pit. It is also the one that alternates most: interbedded layers of sandstone and shale give very different soils a few meters apart, and abrupt changes in drainage within the same site.',
   'Sedimento suelto: acá sí es el material del suelo':
     'Loose sediment: here it is the material of the soil',
   'Arenas, gravas, limos y arcillas sin consolidar. Es la respuesta más útil que puede dar un mapa geológico para un suelo, porque *no hay intermediario*: esto no es la roca debajo del material parental, esto es el material parental. Lo que diga acá sobre textura se traslada bastante directo al suelo.':
@@ -10396,7 +10396,7 @@ export const en: Catalogo = {
     'That the map names the sediment does not say how it got there, and that changes the site: river alluvium leaves layers of alternating textures and a shallow water table; a hillside deposit leaves coarse material and slope; loess leaves even, deep silt, and also very high erodibility as soon as it is uncovered.',
   'Material orgánico: carbón o turba': 'Organic material: coal or peat',
   'Carbón, lignito o turba en el material de origen. Son suelos y sustratos con mucho carbono, típicamente ácidos, y con un comportamiento hidrológico propio.':
-    'Coal, lignite or peat in the source material. They are soils and substrates with a lot of carbon, typically acid, and with a water behaviour of their own.',
+    'Coal, lignite or peat in the source material. They are soils and substrates with a lot of carbon, typically acid, and with a water behavior of their own.',
   'Si hay turba, manda la regla de la turba sobre todo lo demás: drenarla libera el carbono acumulado durante milenios y el terreno se hunde de forma irreversible. El panel de suelo lo detecta aparte, y si lo dice, eso es lo que hay que leer.':
     'If there is peat, the rule for peat comes before everything else: draining it releases the carbon built up over millennia and the ground sinks irreversibly. The soil panel detects it separately, and if it says so, that is what to read.',
   'La unidad del mapa junta varias litologías': 'The map unit brings together several lithologies',
@@ -10415,9 +10415,9 @@ export const en: Catalogo = {
   'Período libre de heladas aproximado: {ini}–{fin} (~{meses} meses).':
     'Approximate frost-free period: {ini}–{fin} (~{meses} months).',
   'El predio está {desnivel} m más arriba que la celda de la que sale el dato climático ({celda} m), así que la temperatura se corrigió {delta} °C con el gradiente estándar de {gradiente} °C por kilómetro: acá hace más frío que en el promedio de la celda.':
-    'The site is {desnivel} m higher than the cell the climate data come from ({celda} m), so the temperature was corrected by {delta} °C with the standard gradient of {gradiente} °C per kilometre: it is colder here than the average for the cell.',
+    'The site is {desnivel} m higher than the cell the climate data come from ({celda} m), so the temperature was corrected by {delta} °C with the standard gradient of {gradiente} °C per kilometer: it is colder here than the average for the cell.',
   'El predio está {desnivel} m más abajo que la celda de la que sale el dato climático ({celda} m), así que la temperatura se corrigió +{delta} °C con el gradiente estándar de {gradiente} °C por kilómetro: acá hace más calor que en el promedio de la celda.':
-    'The site is {desnivel} m lower than the cell the climate data come from ({celda} m), so the temperature was corrected by +{delta} °C with the standard gradient of {gradiente} °C per kilometre: it is warmer here than the average for the cell.',
+    'The site is {desnivel} m lower than the cell the climate data come from ({celda} m), so the temperature was corrected by +{delta} °C with the standard gradient of {gradiente} °C per kilometer: it is warmer here than the average for the cell.',
   'La diferencia de altura es grande y el gradiente real varía con la humedad, así que esta corrección es gruesa: si tenés una estación cerca, cargá el dato.':
     'The elevation difference is large and the real gradient varies with humidity, so this correction is rough: if you have a station nearby, enter its figure.',
 
@@ -10429,11 +10429,11 @@ export const en: Catalogo = {
   'La tormenta de diseño no se calibró: sigue saliendo de la serie cruda. El escalado lineal corrige la media por construcción y no corrige la distribución: multiplicar el cuantil de Gumbel por el mismo factor sería afirmar que el sesgo del reanálisis es proporcional en toda la distribución, y para eso hace falta mapeo de cuantiles, que pide la serie diaria de la estación y no un total. Con esa tormenta se dimensionan vertederos y alcantarillas.':
     'The design storm was not calibrated: it still comes from the raw series. Linear scaling corrects the mean by construction and does not correct the distribution: multiplying the Gumbel quantile by the same factor would claim that the reanalysis bias is proportional across the whole distribution, and that takes quantile mapping, which needs the station\'s daily series and not a total. Spillways and culverts are sized with that storm.',
   'La racha seca tampoco se movió, y no por una decisión: multiplicar los milímetros de cada día no vuelve húmedo ningún día seco. Si el sesgo está en cuántos días llueve y no en cuánto, el escalado no lo ve.':
-    'The dry spell did not move either, and not by choice: multiplying each day\'s millimetres does not turn any dry day wet. If the bias is in how many days it rains and not in how much, scaling does not see it.',
+    'The dry spell did not move either, and not by choice: multiplying each day\'s millimeters does not turn any dry day wet. If the bias is in how many days it rains and not in how much, scaling does not see it.',
   'El total del año quedó donde estaba: lo que esta calibración corrigió es en qué meses llueve. El balance hídrico y el período de crecimiento sí cambian —son mes a mes—; los totales anuales, no.':
     'The year\'s total stayed where it was: what this calibration corrected is in which months it rains. The water balance and the growing period do change —they go month by month—; the yearly totals do not.',
   'El dato local es un {pct} % más lluvioso que la serie, así que la tormenta de diseño sin calibrar queda del lado corto. Para dimensionar lo que tiene que aguantar el agua conviene equivocarse para arriba: tomar el período de retorno siguiente es la forma barata de cubrirlo mientras no haya una serie diaria de estación.':
-    'The local figure is {pct}% rainier than the series, so the uncalibrated design storm falls on the short side. To size what has to withstand the water it is better to err upwards: taking the next return period is the cheap way to cover it as long as there is no daily station series.',
+    'The local figure is {pct}% rainier than the series, so the uncalibrated design storm falls on the short side. To size what has to withstand the water it is better to err upward: taking the next return period is the cheap way to cover it as long as there is no daily station series.',
   'El dato local es un {pct} % menos lluvioso que la serie, así que la tormenta de diseño sin calibrar queda del lado prudente para vertederos y alcantarillas. Para lo contrario —saber si el agua alcanza— el que manda es el total calibrado, y ese ya está aplicado.':
     'The local figure is {pct}% less rainy than the series, so the uncalibrated design storm falls on the prudent side for spillways and culverts. For the opposite —knowing whether there is enough water— the calibrated total is what counts, and it is already applied.',
   'El factor es {factor}×, fuera de la banda {min}–{max}× en la que un solo número describe el sesgo de una grilla. Una diferencia así no suele ser un sesgo: suele ser que la estación y el predio no están en el mismo régimen —otra ladera, otra altura, otro lado de la cuenca—. Vale la pena revisar de dónde salió el dato antes de apoyar una obra en esto.':
@@ -10508,12 +10508,12 @@ export const en: Catalogo = {
   'No se pudo consultar la ecorregión. Mostramos sólo la clasificación climática: fuera de Sudamérica la ficha del ecosistema se elige por la ecorregión, y sin ese dato preferimos no adivinarla.':
     'The ecoregion could not be queried. We show only the climate classification: outside South America the ecosystem profile is chosen by ecoregion, and without that figure we prefer not to guess it.',
   'Tu predio es {codigo} y todavía no tenemos análogos documentados para esa clase. Mostramos los de {clase}, la más parecida en régimen de temperatura y lluvia.':
-    'Your site is {codigo} and we do not have documented analogues for that class yet. We show those for {clase}, the most similar in temperature and rainfall regime.',
+    'Your site is {codigo} and we do not have documented analogs for that class yet. We show those for {clase}, the most similar in temperature and rainfall regime.',
 
   // ── Volúmenes en litros ─────────────────────────────────────────────────────
-  '1 millón de litros': '1 million litres',
-  '{n} millones de litros': '{n} million litres',
-  '{n} litros': '{n} litres',
+  '1 millón de litros': '1 million liters',
+  '{n} millones de litros': '{n} million liters',
+  '{n} litros': '{n} liters',
 
   // ── El límite del alero ─────────────────────────────────────────────────────
   'El alero decide cuánto sol directo entra por la abertura. No decide la temperatura adentro: eso lo deciden además la masa, la aislación y la ventilación, que este cálculo no mira.':
@@ -10526,7 +10526,7 @@ export const en: Catalogo = {
   'tapiz bueno, del orden de 15 a 20 cm, o más alto con semilla':
     'good sward, around 15 to 20 cm, or taller with seed heads',
   'tapiz bueno cortado, del orden de 5 a 15 cm': 'good mown sward, around 5 to 15 cm',
-  'cortado a 4 cm, o rastrojo quemado': 'cut to 4 cm, or burnt stubble',
+  'cortado a 4 cm, o rastrojo quemado': 'cut to 4 cm, or burned stubble',
   'Gramilla (Cynodon dactylon)': 'Bermuda grass (Cynodon dactylon)',
   'Eremochloa ophiuroides': 'Eremochloa ophiuroides',
   'Buchloe dactyloides': 'Buchloe dactyloides',
@@ -10558,15 +10558,15 @@ export const en: Catalogo = {
 
   // ── Los censos: por qué falta la segunda fuente y qué dice cada licencia ────
   'la consulta pública pide clave y la única copia abierta no declara licencia de reutilización':
-    'the public query asks for a password and the only open copy declares no reuse licence',
+    'the public query asks for a password and the only open copy declares no reuse license',
   'la ley y el decreto que lo crean están publicados, pero la base no: no hay tabla, consulta ni descarga':
     'the law and the decree that create it are published, but the database is not: there is no table, query or download',
   'el archivo de 9.332 localidades se baja entero, pero no declara ninguna licencia de reutilización':
-    'the file of 9,332 localities can be downloaded in full, but it declares no reuse licence',
+    'the file of 9,332 localities can be downloaded in full, but it declares no reuse license',
   'el sitio se publica bajo CC BY-ND 3.0, que prohíbe las obras derivadas: montar la capa sería una':
     'the site is published under CC BY-ND 3.0, which forbids derivative works: building the layer would be one',
   'el catálogo no declara qué se puede hacer con él y su sitio no abre desde acá: sin eso, montar los 71 pueblos sería publicar una lista de identidades sin permiso':
-    'the catalogue does not declare what may be done with it and its site does not open from here: without that, including the 71 peoples would be publishing a list of identities without permission',
+    'the catalog does not declare what may be done with it and its site does not open from here: without that, including the 71 peoples would be publishing a list of identities without permission',
   'un registro nacional de comunidades indígenas comparable al del INAI argentino':
     'a national register of Indigenous communities comparable to the Argentine INAI one',
   'no se encontró publicado; queda por revisar el Registro de Información Catastral, que inscribe tierras comunales y podría cambiar esta respuesta':
@@ -10576,7 +10576,7 @@ export const en: Catalogo = {
   'sale del cuestionario ampliado, que es una muestra, y el INEGI la publica redondeada: repartir un número redondeado por municipio sería inventarlo':
     'it comes from the extended questionnaire, which is a sample, and the INEGI publishes it rounded: splitting a rounded number by municipality would be making it up',
   'Licencia de Uso de la Información Pública del Gobierno Paraguayo (Decreto 4064/2015)':
-    'Licence for the Use of Public Information of the Paraguayan Government (Decree 4064/2015)',
+    'License for the Use of Public Information of the Paraguayan Government (Decree 4064/2015)',
   'uso comercial contemplado por el INEI, citando la fuente':
     'commercial use contemplated by the INEI, citing the source',
   'política de datos abiertos del IBGE, citando la fuente':
@@ -10594,9 +10594,9 @@ export const en: Catalogo = {
     'All the people counted. From the age of seven each person answered; for younger children, whoever was in charge answered.',
   'personas que respondieron la pregunta': 'people who answered the question',
   'Los términos del INE no otorgan una licencia abierta y condicionan el uso comercial':
-    'The INE terms do not grant an open licence and set conditions on commercial use',
+    'The INE terms do not grant an open license and set conditions on commercial use',
   'el INE publica los tabulados por departamento, provincia y municipio, pero sus términos no otorgan una licencia que permita montarlos en un producto pago. Se pidió la autorización por escrito':
-    'the INE publishes the tables by department, province and municipality, but its terms do not grant a licence that allows them to be included in a paid product. Authorisation has been requested in writing',
+    'the INE publishes the tables by department, province and municipality, but its terms do not grant a license that allows them to be included in a paid product. Authorization has been requested in writing',
   'La respuesta afirmativa incluye, en la misma pregunta, a quienes se autoidentifican como afrobolivianos: el número no separa unos de otros.':
     'The affirmative answer includes, in the same question, those who identify as Afro-Bolivian: the number does not separate one from the other.',
   'La base son 11.124.437 personas y no las 11.365.333 censadas, porque el cuadro excluye 240.896 casos sin respuesta.':
@@ -10609,9 +10609,9 @@ export const en: Catalogo = {
   'Todas las personas residentes habituales censadas, incluidas las de Lugares Especiales de Alojamiento.':
     'All usual residents counted, including those in Special Places of Accommodation.',
   'El DANE autoriza citar la información, pero pide visto bueno escrito para reproducir datos en un medio abierto a múltiples usuarios':
-    'The DANE authorises citing the information, but asks for written approval to reproduce data in a medium open to multiple users',
+    'The DANE authorizes citing the information, but asks for written approval to reproduce data in a medium open to multiple users',
   'el DANE autoriza citar, pero pide visto bueno escrito antes de reproducir los tabulados en un medio que los ponga a disposición de muchos usuarios. Se pidió esa autorización. Los resguardos indígenas de la ANT, que sí tienen licencia abierta, son otra capa y van aparte':
-    'the DANE authorises citing, but asks for written approval before reproducing the tables in a medium that makes them available to many users. That authorisation has been requested. The ANT Indigenous reserves, which do have an open licence, are another layer and go separately',
+    'the DANE authorizes citing, but asks for written approval before reproducing the tables in a medium that makes them available to many users. That authorization has been requested. The ANT Indigenous reserves, which do have an open license, are another layer and go separately',
   'No se muestra un porcentaje porque el 4,4 % que difunde el DANE usa como denominador a quienes informaron pertenencia étnica, no a las personas censadas. Dividir por la población daría otro número y contradiría a la fuente.':
     'No percentage is shown because the 4.4% released by the DANE uses as its denominator those who reported an ethnic affiliation, not the people counted. Dividing by the population would give another number and would contradict the source.',
   'Hay 22.298 personas registradas como indígenas sin pueblo especificado. No son un pueblo.':
@@ -10625,9 +10625,9 @@ export const en: Catalogo = {
     'All usual residents counted in Ecuador.',
   'personas censadas': 'people counted',
   'El archivo censal no adjunta una licencia estándar al recurso':
-    'The census file does not attach a standard licence to the resource',
+    'The census file does not attach a standard license to the resource',
   'el tabulado del INEC llega hasta la parroquia, pero el archivo no adjunta licencia y hace falta una confirmación escrita para redistribuirlo en un producto pago. Se pidió, junto con el turno en el formulario de requerimientos de información':
-    'the INEC table goes down to the parish, but the file attaches no licence and written confirmation is needed to redistribute it in a paid product. It has been requested, together with a slot in the information request form',
+    'the INEC table goes down to the parish, but the file attaches no license and written confirmation is needed to redistribute it in a paid product. It has been requested, together with a slot in the information request form',
   'El primer informe del censo difundió 1.301.887 personas y el tabulado publicado después da 1.302.057: una diferencia de 170. Va el número más nuevo.':
     'The first census report released 1,301,887 people and the table published later gives 1,302,057: a difference of 170. The newer number is used.',
   'Hay 17.675 personas en «No sabe/No responde» y 1.420 en «Otras nacionalidades/Otros Pueblos». Ninguna de las dos es un pueblo.':
@@ -10640,9 +10640,9 @@ export const en: Catalogo = {
   'personas, población ponderada al 31 de mayo de 2023':
     'people, population weighted to 31 May 2023',
   'Los cuadros del Anuario no adjuntan una licencia estándar de reutilización':
-    'The Yearbook tables do not attach a standard reuse licence',
+    'The Yearbook tables do not attach a standard reuse license',
   'los cuadros del Anuario dan porcentajes por departamento, pero no adjuntan licencia y no publican totales absolutos. Los microdatos, que sí los tendrían, exigen aceptar condiciones que prohíben redistribuirlos. Se pidió al INE el total oficial y la autorización':
-    'the Yearbook tables give percentages by department, but they attach no licence and do not publish absolute totals. The microdata, which would have them, require accepting conditions that forbid redistributing them. The official total and the authorisation have been requested from the INE',
+    'the Yearbook tables give percentages by department, but they attach no license and do not publish absolute totals. The microdata, which would have them, require accepting conditions that forbid redistributing them. The official total and the authorization have been requested from the INE',
   'Acá no hay un total de personas: el INE publica 6,3 % redondeado a un decimal y no un número absoluto. Multiplicarlo por la población daría una estimación nuestra, no el dato oficial.':
     'There is no total number of people here: the INE publishes 6.3% rounded to one decimal place and not an absolute number. Multiplying it by the population would give an estimate of ours, not the official figure.',
   'La pregunta es por ascendencia, no por pertenencia a un pueblo. El cuestionario no enumera Charrúa, Chaná ni ningún otro.':
@@ -10660,7 +10660,7 @@ export const en: Catalogo = {
   'Statistics Canada Open Licence: permite uso comercial, adaptación y redistribución con atribución':
     'Statistics Canada Open Licence: allows commercial use, adaptation and redistribution with attribution',
   'acá no falta permiso: la licencia de StatCan alcanza de sobra. Falta el relevamiento provincial y de las reservas, que es otro trabajo':
-    'no permission is missing here: the StatCan licence is more than enough. What is missing is the survey by province and of the reserves, which is another job',
+    'no permission is missing here: the StatCan license is more than enough. What is missing is the survey by province and of the reserves, which is another job',
   'Son tres pueblos distintos y no uno: First Nations, Métis e Inuit. El total no los reemplaza y StatCan no los funde en una palabra.':
     'They are three distinct peoples and not one: First Nations, Métis and Inuit. The total does not replace them and StatCan does not merge them into one word.',
   'Los tres números del desglose no suman el total. StatCan redondea a múltiplos de 5, y además 64.080 personas declararon más de una identidad indígena o una no contemplada en la lista.':
@@ -10673,7 +10673,7 @@ export const en: Catalogo = {
   'habitantes de los 50 estados y el Distrito de Columbia':
     'inhabitants of the 50 states and the District of Columbia',
   'ninguna de las páginas oficiales declara una licencia con esas palabras. Como obra del gobierno federal probablemente no tenga derecho de autor, pero eso es una deducción nuestra y no una autorización':
-    'none of the official pages declares a licence in those words. As a work of the federal government it probably has no copyright, but that is a deduction of ours and not an authorisation',
+    'none of the official pages declares a license in those words. As a work of the federal government it probably has no copyright, but that is a deduction of ours and not an authorization',
   'el dato local existe y está descargable —hay 704 áreas AIANNH en el archivo nacional, y baja hasta el bloque—, así que acá no falta trabajo: falta una declaración escrita de que se puede usar comercialmente':
     'the local data exist and can be downloaded —there are 704 AIANNH areas in the national file, and it goes down to the block—, so no work is missing here: what is missing is a written statement that they may be used commercially',
   'Hay dos cifras oficiales y ésta es la más chica. «AIAN alone» son 3.727.135 personas; «AIAN alone or in combination» son 9.666.058. Mostramos la primera porque cuenta personas que no se superponen con otra raza, mientras la segunda cuenta respuestas: la propia tabla del Census Bureau advierte que la suma de «alone or in combination» pasa la población total del país. Las dos son oficiales y no se suman entre sí.':
@@ -10683,16 +10683,16 @@ export const en: Catalogo = {
   'No hay desagregado por pueblo acá. El censo pide escribir la tribu, pero los conteos por tribu se publican en otro archivo que no relevamos.':
     'There is no breakdown by people here. The census asks for the tribe to be written in, but the counts by tribe are published in another file that we have not surveyed.',
   'La lista federal de 575 entidades tribales reconocidas (Federal Register, 30/01/2026) es otra cosa: son nombres legales de gobiernos tribales, no rótulos del censo, y no se emparejan con esta cifra.':
-    'The federal list of 575 recognised tribal entities (Federal Register, 30/01/2026) is another thing: they are legal names of tribal governments, not census labels, and they are not matched with this figure.',
+    'The federal list of 575 recognized tribal entities (Federal Register, 30/01/2026) is another thing: they are legal names of tribal governments, not census labels, and they are not matched with this figure.',
   'Esta cifra no dice dónde están las reservas ni si el predio cae en una.':
     'This figure does not say where the reservations are or whether the site falls in one.',
   'Panamá': 'Panama',
   'Población censada (4.064.780 personas).': 'Population counted (4,064,780 people).',
   'personas censadas en 2023': 'people counted in 2023',
   'La página de publicación declara CC BY 4.0 en su bloque de licencia y «Todos los derechos reservados» en el pie: se contradice, así que hasta confirmarlo por escrito se trata como cita':
-    'The publication page declares CC BY 4.0 in its licence block and “All rights reserved” in the footer: it contradicts itself, so until it is confirmed in writing it is treated as a citation',
+    'The publication page declares CC BY 4.0 in its license block and “All rights reserved” in the footer: it contradicts itself, so until it is confirmed in writing it is treated as a citation',
   'el Cuadro 20 desagrega por provincia y comarca indígena, pero la licencia de la publicación se contradice consigo misma y hasta aclararlo sólo se cita la cifra nacional':
-    'Table 20 breaks down by province and Indigenous comarca, but the licence of the publication contradicts itself and until that is cleared up only the national figure is cited',
+    'Table 20 breaks down by province and Indigenous comarca, but the license of the publication contradicts itself and until that is cleared up only the national figure is cited',
   'El 17,2 % es sobre la población censada del país, no sobre la población de las comarcas.':
     'The 17.2% is over the population counted in the country, not over the population of the comarcas.',
   '«Otro grupo indígena» son 45.498 personas: es una categoría grande que no es un pueblo y que no se reparte entre los demás.':
@@ -10705,9 +10705,9 @@ export const en: Catalogo = {
   'Todas las personas residentes en el país. El censo 2005 registró 5.142.098 personas.':
     'All the people resident in the country. The 2005 census recorded 5,142,098 people.',
   'No se encontró una licencia publicada del INIDE':
-    'No published licence from the INIDE was found',
+    'No published license from the INIDE was found',
   'el Resumen Censal sólo desagrega por área urbana y rural, no por territorio, y no declara licencia. Además el dato es de 2005: no se encontraron resultados étnicos de un censo posterior':
-    'the Census Summary only breaks down by urban and rural area, not by territory, and declares no licence. Also, the data are from 2005: no ethnic results from a later census were found',
+    'the Census Summary only breaks down by urban and rural area, not by territory, and declares no license. Also, the data are from 2005: no ethnic results from a later census were found',
   'Este total es de «pueblo indígena o comunidad étnica», no de población indígena: incluye Creole (Kriol), 19.890 personas, y Mestizo de la Costa Caribe, 112.253, que no son pueblos indígenas. Restarlos daría otro número y ese cálculo no se hace acá.':
     'This total is for “Indigenous people or ethnic community”, not Indigenous population: it includes Creole (Kriol), 19,890 people, and Mestizo of the Caribbean Coast, 112,253, which are not Indigenous peoples. Subtracting them would give another number and that calculation is not made here.',
   '«No sabe» (47.473) e «Ignorado» (19.460) están dentro del total: son personas que se reconocen parte de un pueblo o comunidad pero no dicen cuál.':
@@ -10724,7 +10724,7 @@ export const en: Catalogo = {
   'No verificada: inec.cr responde 403 desde acá y la publicación se abrió en un espejo de la Universidad de Costa Rica':
     'Not verified: inec.cr answers 403 from here and the publication was opened on a University of Costa Rica mirror',
   'la publicación 2011 sí desagrega por territorio indígena, pero el sitio del INEC no abre desde acá para verificar la licencia, y el archivo que se leyó es un espejo universitario y no la fuente':
-    'the 2011 publication does break down by Indigenous territory, but the INEC site does not open from here to verify the licence, and the file that was read is a university mirror and not the source',
+    'the 2011 publication does break down by Indigenous territory, but the INEC site does not open from here to verify the license, and the file that was read is a university mirror and not the source',
   'El dato es de 2011. El Censo 2022 tuvo cobertura parcial y no se publicaron resultados de etnicidad.':
     'The figure is from 2011. The 2022 Census had partial coverage and no ethnicity results were published.',
   'Las 26.070 personas «sin pueblo» se autoidentificaron indígenas sin pertenecer a un pueblo del país ni del extranjero, y están dentro del total.':
@@ -10739,7 +10739,7 @@ export const en: Catalogo = {
   'El ítem del portal declara licenseInfo: null, o sea ninguna':
     'The portal item declares licenseInfo: null, that is, none',
   'el portal es un ArcGIS Hub sin archivos descargables ni licencia declarada, y la página de etnia sólo publica el total nacional y porcentajes por pueblo':
-    'the portal is an ArcGIS Hub with no downloadable files and no licence declared, and the ethnicity page only publishes the national total and percentages by people',
+    'the portal is an ArcGIS Hub with no downloadable files and no license declared, and the ethnicity page only publishes the national total and percentages by people',
   'No hay cifras absolutas por pueblo: el BCR publica sólo porcentajes.':
     'There are no absolute figures by people: the BCR only publishes percentages.',
   'El 12,6 % que responde «No sabe cuál es su pueblo indígena» está dentro de las 68.148 personas: no es población no indígena.':
@@ -10751,9 +10751,9 @@ export const en: Catalogo = {
   'San Vicente y las Granadinas': 'Saint Vincent and the Grenadines',
   'Población en hogares (108.764 personas).': 'Population in households (108,764 people).',
   'personas en hogares, 2023': 'people in households, 2023',
-  'No se encontró una licencia publicada': 'No published licence was found',
+  'No se encontró una licencia publicada': 'No published license was found',
   'el informe da la categoría por census division, pero no declara licencia y el dato no viene en un archivo reutilizable':
-    'the report gives the category by census division, but it declares no licence and the data do not come in a reusable file',
+    'the report gives the category by census division, but it declares no license and the data do not come in a reusable file',
   'El censo no separa pueblos: «Indigenous People» es una sola categoría. El texto del informe habla de herencia Carib y Garifuna sin dar cifras por separado.':
     'The census does not separate peoples: “Indigenous People” is a single category. The text of the report speaks of Carib and Garifuna heritage without giving separate figures.',
   '«Not Stated» (134 personas) es no respuesta a la pregunta de etnicidad en general, no «indígena sin pueblo».':
@@ -10806,7 +10806,7 @@ export const en: Catalogo = {
   'Lo que hay que sacar de la fuente': 'What has to be drawn from the source',
   'Llega al sector': 'Reaches the sector',
   'De cada 100 litros que salen de la fuente, {llegan} llegan al sector y {usa} los aprovecha el cultivo: {conduccion} % de conducción por {aplicacion} % de aplicación del sistema.':
-    'Of every 100 litres leaving the source, {llegan} reach the sector and the crop uses {usa}: {conduccion}% conveyance times {aplicacion}% application of the system.',
+    'Of every 100 liters leaving the source, {llegan} reach the sector and the crop uses {usa}: {conduccion}% conveyance times {aplicacion}% application of the system.',
   'de dónde salen las eficiencias': 'where the efficiencies come from',
   '{sistema}: {usa} %. Lo publicado para {fila} va de {piso} a {techo} %, con equipos bien diseñados y bien manejados.':
     '{sistema}: {usa}%. What is published for {fila} ranges from {piso} to {techo}%, with well-designed and well-managed equipment.',
@@ -10818,11 +10818,11 @@ export const en: Catalogo = {
     'What is lost in the channel comes from an FAO table, by soil and length. Closed pipework is counted as having no loss.',
   'goteo superficial': 'surface drip',
   'goteo subsuperficial': 'subsurface drip',
-  'riego localizado en línea continua': 'continuous-line localised irrigation',
+  'riego localizado en línea continua': 'continuous-line localized irrigation',
   'microaspersores y microjets': 'micro-sprinklers and microjets',
   'aspersión de cobertura total': 'full-coverage sprinkler',
-  'cañón viajero': 'travelling gun',
-  'pivote central': 'centre pivot',
+  'cañón viajero': 'traveling gun',
+  'pivote central': 'center pivot',
   'surco convencional': 'conventional furrow',
   'El volumen y el caudal son los que tienen que llegar al sector. No descuentan lo que se pierde en el camino, porque falta decir cómo llega el agua: en una acequia de tierra bien mantenida se pierde entre el {menos} y el {mas} %.':
     'The volume and the flow rate are what has to reach the sector. They do not allow for what is lost on the way, because how the water arrives has not been stated: in a well-maintained earth channel between {menos} and {mas}% is lost.',
@@ -10833,7 +10833,7 @@ export const en: Catalogo = {
   'El riego cuenta lo que sale de la fuente y no lo que entra al sector: el {perdida} % se pierde en el canal antes de llegar.':
     'Irrigation counts what leaves the source and not what enters the sector: {perdida}% is lost in the channel before arriving.',
   'Lo que llega de cada 100 litros que salen de la fuente':
-    'What arrives of every 100 litres leaving the source',
+    'What arrives of every 100 liters leaving the source',
   'Caudal continuo que hay que sacar de la fuente':
     'Continuous flow rate to be drawn from the source',
   'Volumen anual que hay que sacar de la fuente': 'Annual volume to be drawn from the source',
@@ -10857,7 +10857,7 @@ export const en: Catalogo = {
   'Lo publicado va de {min} a {max} L por día.':
     'Published values range from {min} to {max} L a day.',
   'Casa con agua adentro, inodoro, canilla y ducha. La misma tabla da 10–20 L/día si el agua está al lado de la casa pero no adentro, y 2–4 si hay que ir a buscarla a varios kilómetros: el consumo se adapta a la oferta, así que este número describe una instalación, no una necesidad.':
-    'A house with water indoors, toilet, tap and shower. The same table gives 10–20 L/day if the water is beside the house but not inside, and 2–4 if it has to be fetched from several kilometres away: consumption adapts to supply, so this number describes an installation, not a need.',
+    'A house with water indoors, toilet, tap and shower. The same table gives 10–20 L/day if the water is beside the house but not inside, and 2–4 if it has to be fetched from several kilometers away: consumption adapts to supply, so this number describes an installation, not a need.',
   'Promedio grueso de todo el año: 2 L/m²/día son 2 mm/día, contando que parte del agua la pone la lluvia. No es el mes pico: con más de 25 °C de media, la FAO da para el pasto de referencia entre 5 y 6 mm/día en clima húmedo y entre 8 y 10 en clima seco. La cuenta de verdad la hace Riego, con el cultivo, el clima y la lluvia de cada mes; si está hecha, ese número manda sobre éste.':
     'Rough average for the whole year: 2 L/m²/day is 2 mm/day, counting that rainfall supplies part of the water. It is not the peak month: with a mean above 25 °C, FAO gives reference grass between 5 and 6 mm/day in a humid climate and between 8 and 10 in a dry one. The real sum is done in Irrigation, with the crop, the climate and each month\'s rainfall; if it has been done, that number overrides this one.',
   'Regar una hectárea entera con 5 mm/día son 50.000 L, y acá se toma la décima parte porque se riega una fracción del lote. Vale como orden de magnitud; un proyecto de riego se dimensiona en Riego, con el cultivo y el clima, y no con esto.':
@@ -10901,7 +10901,7 @@ export const en: Catalogo = {
   'ETP es lo que el aire podría evaporar y ETR, lo que evapora con el agua que hay. La reserva es el agua útil que queda en el suelo al cerrar el mes.':
     'PET is what the air could evaporate and AET, what evaporates with the water there is. Storage is the available water left in the soil at the end of the month.',
   'Corre con {mm} mm de agua útil en el primer metro, que salen del capítulo de suelo.':
-    'It runs with {mm} mm of available water in the first metre, which come from the soil chapter.',
+    'It runs with {mm} mm of available water in the first meter, which come from the soil chapter.',
   'Corre con {mm} mm de agua útil, que es el valor por defecto del USGS: el suelo de este predio no se calculó y es el número que más mueve el resultado.':
     'It runs with {mm} mm of available water, which is the USGS default value: this site\'s soil was not calculated, and it is the number that moves the result most.',
   'Con la otra regla publicada, la de FAO-56, el déficit del año promedio sería de {fao} mm: ninguna de las dos es la correcta, y la distancia entre ellas es el margen de este número.':

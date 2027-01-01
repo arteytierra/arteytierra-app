@@ -71,7 +71,7 @@ describe('el informe en inglés', () => {
     for (const resto of ['s.n.m.', 'c/8', '|ONO|', 'OSO 4', '|NO|', 'Conjuntos de esquina', '5 u|']) {
       expect(t, resto).not.toContain(resto);
     }
-    for (const bien of ['a.s.l.', '|every 8 d|', '|WNW|', '|WSW 4|', '|NW|', 'flows towards', '|Corner assemblies|5 no.|']) {
+    for (const bien of ['a.s.l.', '|every 8 d|', '|WNW|', '|WSW 4|', '|NW|', 'flows toward', '|Corner assemblies|5 no.|']) {
       expect(t, bien).toContain(bien);
     }
     // Lo que escribió una persona no se toca.
@@ -142,7 +142,7 @@ describe('las palabras sueltas en minúscula', () => {
     for (const [es, ing, por] of [
       ['suministrado', 'supplied', 'fornecido'], ['estructuras', 'structures', 'estruturas'],
       ['subdivisiones', 'subdivisions', 'subdivisões'], ['accesos', 'access', 'acessos'],
-      ['este', 'east', 'leste'], ['noreste', 'northeast', 'nordeste'], ['litros', 'litres', 'litros'],
+      ['este', 'east', 'leste'], ['noreste', 'northeast', 'nordeste'], ['litros', 'liters', 'litros'],
       ['techo', 'limit', 'teto'],
     ] as const) {
       expect(en(es)).toBe(ing);

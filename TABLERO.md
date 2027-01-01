@@ -119,9 +119,12 @@ El catálogo está entero y leído de corrido, pero **ningún nativo ni nadie de
 oficio leyó una línea**. Ése es el único bloqueo real; el código que falta es
 poco. En orden:
 
-1. ~~**Sesión — la etiqueta de idioma**~~ **Hecho el 01/01/2027: es `en-GB`.**
-   `arteytierra.org/en` sigue declarándose `en-US` con fechas americanas, y es a
-   propósito: no lee la tabla compartida, lo tiene escrito en sus archivos.
+1. ~~**Sesión — la etiqueta de idioma**~~ **Hecho el 01/01/2027: es `en-US`**, con
+   el catálogo pasado a ortografía estadounidense (454 palabras en 406 entradas).
+   A la mañana había quedado en `en-GB`; Jonatan lo cambió el mismo día. Cambió la
+   grafía y **no las palabras**: los términos que en Estados Unidos son otros están
+   en `_research/TERMINOS_EN_EEUU.md`, **esperando a Jonatan**. El que más pesa es
+   *dam*, que allá es sólo el muro.
 2. ~~**Sesión — las fechas que no reciben el idioma**~~ **Hecho el 01/01/2027.**
    Eran tres: también la de `AprobarEtapa.tsx`, que ve el cliente en el informe
    compartido. `fechasConIdioma.test.ts` cubre todas las pantallas.
@@ -227,10 +230,13 @@ Fechadas, para que nadie las vuelva a preguntar.
   pocos porque todavía no paga nadie. Se descartó el idioma del perfil del
   dueño, que puede trabajar en castellano y tener un cliente de afuera, y el
   parámetro en el enlace, que no deja registrado qué se mandó.
-- **01/01/2027 — El inglés de acequia es británico.** Se declara `en-GB` y se
-  corrige la etiqueta, no los términos: el catálogo ya está escrito así.
-  Americano habría sido reescribirlo. Las unidades siguen siendo métricas, así
-  que esto no abre el mercado de Estados Unidos y no pretende hacerlo.
+- **01/01/2027 — El inglés de acequia es estadounidense, `en-US`.** Reemplaza a la
+  decisión de la mañana del mismo día, que era británico (`en-GB`). La cambió
+  Jonatan, junto con querer prenderlo sin esperar al lector; llegó por la sesión
+  Orquestador. La etiqueta y el catálogo cambiaron juntos, porque declarar un inglés
+  y escribir otro es peor que cualquiera de los dos. `palabrasEn.test.ts` ahora
+  prohíbe la grafía británica. Las unidades siguen siendo métricas. La landing
+  `acequia.app/en`, en otro repositorio, **sigue en británico**.
 - **31/12/2026 — El remoto bueno de la landing es GitHub.** `origin` es
   `github.com/arteytierra/acequia-landing`, rama `main`, al día con lo que hay en
   disco (`748d8cda`). El remoto de chatgpt-team se sacó del clon: Jonatan no

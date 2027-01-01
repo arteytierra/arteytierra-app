@@ -1,4 +1,4 @@
-> **Before anything else: the units are metric, and they stay metric.** Hectares, metres and millimetres are deliberate, in every language. Please don't convert them to acres, feet or inches. Spelling is British on purpose, too.
+> **Before anything else: the units are metric, and they stay metric.** Hectares, meters and millimeters are deliberate, in every language. Please don't convert them to acres, feet or inches. Spelling is American on purpose, too. Some trade words are still the Australian or British ones (*dam*, *paddock*, *batter*): those are open questions, so tell us what you would say.
 
 # acequia: a reading request
 
@@ -89,12 +89,12 @@ Read it as if it were about your own land. Stop wherever you have to read a sent
 
 Four things to know first:
 
-- **Some Spanish is left on purpose.** The list of world analogues and some source notes are in Spanish. You can skip them.
+- **Some Spanish is left on purpose.** The list of world analogs and some source notes are in Spanish. You can skip them.
 - **Chapter 5 is nearly empty.** In a real report it describes the ecosystem and the people of the place. That part exists only in Spanish today, so there is nothing for you to read there.
 - **Phrases in quotation marks from American manuals** are quotations. They stay as they are.
 - **Keyline** is a method of laying out water and cultivation on a slope, developed by P. A. Yeomans in Australia. Its terms (*keyline*, *keypoint*) are his.
 
-- Arte y Tierra: 1 January 2027
+- Arte y Tierra: January 1, 2027
 
 #### Example Site
 
@@ -267,7 +267,7 @@ The shape of the average year (mm per month)
 | Nov | 81 | 142 | 96 | 46 | 0 | 19 |
 | Dec | 74 | 178 | 86 | 92 | 0 | 8 |
 
-PET is what the air could evaporate and AET, what evaporates with the water there is. Storage is the available water left in the soil at the end of the month. It runs with 110 mm of available water in the first metre, which come from the soil chapter.
+PET is what the air could evaporate and AET, what evaporates with the water there is. Storage is the available water left in the soil at the end of the month. It runs with 110 mm of available water in the first meter, which come from the soil chapter.
 
 Which rainfall to design for
 
@@ -290,7 +290,7 @@ It runs on the same daily series as the extremes chapter, with Penman-Monteith P
 
 The ecoregion could not be queried. We show only the climate classification: outside South America the ecosystem profile is chosen by ecoregion, and without that figure we prefer not to guess it.
 
-Analogues around the world · Oceánico templado (Cfb)
+Analogs around the world · Oceánico templado (Cfb)
 
 **Similar regions:** Irlanda, Bretaña, Galicia, Cornualles, Países Bajos, Pacífico noroeste costero.
 
@@ -301,7 +301,7 @@ Analogues around the world · Oceánico templado (Cfb)
 
 Sources: EU CAP Network — Agroforestry in the EU · UNESCO — Traditional irrigation: knowledge, technique, and organization · EU CAP Network — Agroforestry as a historical anchor for farm diversification · Beck et al. — High-resolution 1 km Köppen-Geiger maps.
 
-Outreach content derived from the climate and the location. For guidance only — check local knowledge with the communities of the area. The territory profile —the ecosystem, the practices, the local knowledge and the analogues— is in Spanish: it has not been translated yet.
+Outreach content derived from the climate and the location. For guidance only — check local knowledge with the communities of the area. The territory profile —the ecosystem, the practices, the local knowledge and the analogs— is in Spanish: it has not been translated yet.
 
 #### 6. Topography
 
@@ -310,9 +310,9 @@ Outreach content derived from the climate and the location. For guidance only �
 - Elevation difference: 28.1 m · max − min
 - Overall slope: 5.8% · 3.3° · from the highest point to the lowest
 - Mean elev.: 615 m · of the points sampled
-- Runoff: ENE · flows towards the ENE
+- Runoff: ENE · flows toward the ENE
 
-**Measured over a sample** of 85 points —the markers, the centre and an inner grid—, and not over the full terrain: a peak or a valley line that falls between two points is not included in these figures, and the overall slope is calculated between the two extremes of that sample.
+**Measured over a sample** of 85 points —the markers, the center and an inner grid—, and not over the full terrain: a peak or a valley line that falls between two points is not included in these figures, and the overall slope is calculated between the two extremes of that sample.
 
 | Marker | Elevation (m a.s.l.) |
 |---|---|
@@ -387,9 +387,9 @@ May be expansive soil
 
 It may be an expansive soil, and it is worth knowing before sizing a dam or laying foundations. It has the clay WRB asks for and that clay is of high activity, that is, 2:1. What the data cannot separate is smectite, which swells, from illite and vermiculite, which have a high CEC and do not. It is confirmed in a test pit, not on a map: shrinkage cracks of 0.5 cm or more that open and close with the water, wedge-shaped aggregates tilted between 10° and 60°, and polished slip faces (slickensides). If the soil is moist nothing may be visible until it dries.
 
-36.2% clay between 30 and 100 cm (WRB asks for ≥ 30% for the vertic horizon) and an activity of 48 cmol(c)/kg of clay, with a CEC of 17.2 cmol(c)/kg of soil (WRB calls < 24 low activity). The activity comes from SoilGrids' CEC and clay, which are two modelled values: the variability between laboratories of CEC at pH 7 is already 18% (13 to 25%) and carries over in full to the ratio, so a value right at the threshold decides nothing. And at 1 km the cell averages, so a small Vertisol in a landscape of something else is diluted: this underestimates rather than overestimates.
+36.2% clay between 30 and 100 cm (WRB asks for ≥ 30% for the vertic horizon) and an activity of 48 cmol(c)/kg of clay, with a CEC of 17.2 cmol(c)/kg of soil (WRB calls < 24 low activity). The activity comes from SoilGrids' CEC and clay, which are two modeled values: the variability between laboratories of CEC at pH 7 is already 18% (13 to 25%) and carries over in full to the ratio, so a value right at the threshold decides nothing. And at 1 km the cell averages, so a small Vertisol in a landscape of something else is diluted: this underestimates rather than overestimates.
 
-It affects the ANNUAL runoff coefficient, the one that feeds the dam's yield, and it pushes it upwards. In ICRISAT's micro-catchments at Patancheru, with runoff measured for 8 to 12 years, a cropped Vertisol shed 7 to 11% of the rainfall in normal years and 17% under fallow, while the sandy Alfisol next to it —with HIGHER conductivity— shed 16 to 17%: the clay shed half as much as the sand, because it cracks at the start of the season and holds a lot of water. The app's table, by hydrologic soil group, would give 32% for that same cropped Vertisol. For the design storm, on the other hand, group D is reasonable: when the profile is moist the cracks are closed, and there the measured infiltration drops to 0.21 mm/h against 76 mm/h in the first half hour, a factor of 360.
+It affects the ANNUAL runoff coefficient, the one that feeds the dam's yield, and it pushes it upward. In ICRISAT's micro-catchments at Patancheru, with runoff measured for 8 to 12 years, a cropped Vertisol shed 7 to 11% of the rainfall in normal years and 17% under fallow, while the sandy Alfisol next to it —with HIGHER conductivity— shed 16 to 17%: the clay shed half as much as the sand, because it cracks at the start of the season and holds a lot of water. The app's table, by hydrologic soil group, would give 32% for that same cropped Vertisol. For the design storm, on the other hand, group D is reasonable: when the profile is moist the cracks are closed, and there the measured infiltration drops to 0.21 mm/h against 76 mm/h in the first half hour, a factor of 360.
 
 - pH (0–5 cm): 5.6 · Acid
 - Organic C: 38.8 g/kg · Very high
@@ -430,7 +430,7 @@ A soil is the result of five factors: climate, organisms, relief, parent materia
 
 There is not enough water to leach
 
-PET beats rainfall: there is hardly ever spare water to pass through the profile. The net movement of water is upwards, not downwards, and what the water carries dissolved stays where it evaporates. That is why the bases do not leave: they concentrate, and calcium carbonate precipitates into a hardened layer —calcrete, caliche— at the depth the wetting front reaches.
+PET beats rainfall: there is hardly ever spare water to pass through the profile. The net movement of water is upward, not downward, and what the water carries dissolved stays where it evaporates. That is why the bases do not leave: they concentrate, and calcium carbonate precipitates into a hardened layer —calcrete, caliche— at the depth the wetting front reaches.
 
 This climate would make: A neutral to alkaline pH, 7.0 or more, and carbonate somewhere in the profile. The site measures: pH 5.6 in the top 5 cm.
 
@@ -442,7 +442,7 @@ Without enough water —or without heat— hydrolysis hardly runs. The primary m
 
 This climate would make: Little clay of climatic origin: whatever there is comes from the parent material. The site measures: 14% clay in the top 5 cm.
 
-The clay moved down. The 100-200cm layer has 2.7 times the clay of the surface: water carrying clay downwards over a long time, and where it settles it builds a heavier layer that holds back water and roots. It is a suspicion and not a diagnosis — the argillic horizon criterion (USDA) asks for 1.2× within 30 cm vertically, on horizons described in the field, and here the comparison is between fixed, smoothed depths.
+The clay moved down. The 100-200cm layer has 2.7 times the clay of the surface: water carrying clay downward over a long time, and where it settles it builds a heavier layer that holds back water and roots. It is a suspicion and not a diagnosis — the argillic horizon criterion (USDA) asks for 1.2× within 30 cm vertically, on horizons described in the field, and here the comparison is between fixed, smoothed depths.
 
 The life of the soil: seasonal and balanced
 
@@ -450,13 +450,13 @@ At this temperature organic matter breaks down 1.21× to 1.54× as fast as at a 
 
 The mean temperature leaves decomposition halfway: it runs hard in the warm season and slows in the cold one. That yearly brake is why temperate grassland soils are the deepest and blackest in the world: they receive new roots every year and have some months in which almost nothing decomposes. And since water is the scarce factor, activity is not constant but comes in bursts: each rain on dry soil sets off a pulse of CO₂ and mineral nitrogen far above the normal rate, the Birch effect (Birch 1958). In practice, nitrogen appears when it rains, not when the calendar says. Moisture matters as much as temperature, and not in a straight line: aerobic microbial activity peaks near 60% of the pore space filled with water (Linn & Doran 1984). Drier than that, the water films break and the microorganisms cannot reach their food; wetter, the problem is oxygen, which diffuses in water some ten thousand times more slowly than in air. A saturated soil does not decompose: it accumulates. That is how peat forms.
 
-→ Organic matter is preserved because water is short, not because biology is lacking: if you irrigate without replacing carbon, mineralisation speeds up and the soil quickly loses its capital. Irrigation and organic input go together or not at all.
+→ Organic matter is preserved because water is short, not because biology is lacking: if you irrigate without replacing carbon, mineralization speeds up and the soil quickly loses its capital. Irrigation and organic input go together or not at all.
 
 A deep-rooted shrubland built this soil
 
-35% of the carbon in the first metre is in the top 20 cm, out of a stock of 167 t/ha. The carbon is spread very deep, more than a grassland would do. It is what is seen where water is far from the surface and roots go down to look for it: shrubland and steppe. It means the fertility is not all in the first hand's breadth, and that the deep root system already exists: better to lean on it than to replace it.
+35% of the carbon in the first meter is in the top 20 cm, out of a stock of 167 t/ha. The carbon is spread very deep, more than a grassland would do. It is what is seen where water is far from the surface and roots go down to look for it: shrubland and steppe. It means the fertility is not all in the first hand's breadth, and that the deep root system already exists: better to lean on it than to replace it.
 
-The reference is 2,700 profiles and not this site: Jobbágy and Jackson (2000) measured about 50% in forests, 42% in grasslands and 33% in shrublands. The distribution says who put the carbon there, not which species there was; a soil ploughed for decades may have lost the original signature.
+The reference is 2,700 profiles and not this site: Jobbágy and Jackson (2000) measured about 50% in forests, 42% in grasslands and 33% in shrublands. The distribution says who put the carbon there, not which species there was; a soil plowed for decades may have lost the original signature.
 
 Sources for this section: Jenny, H. (1941). Factors of Soil Formation: A System of Quantitative Pedology. McGraw-Hill. · Jenny, H. & Leonard, C. D. (1934). Functional relationships between soil properties and rainfall. Soil Science 38:363-381. · UNEP, World Atlas of Desertification (1992), índice de aridez precipitación/evapotranspiración potencial. · Soil Survey Staff (2014). Keys to Soil Taxonomy, 12.ª ed., USDA-NRCS. Regímenes de temperatura del suelo. · Davidson, E. A. & Janssens, I. A. (2006). Temperature sensitivity of soil carbon decomposition and feedbacks to climate change. Nature 440:165-173. · Linn, D. M. & Doran, J. W. (1984). Effect of water-filled pore space on CO₂ and N₂O production in tilled and nontilled soils. Soil Science Society of America Journal 48:1267-1272. · Birch, H. F. (1958). The effect of soil drying on humus decomposition and nitrogen availability. Plant and Soil 10:9-31. · Jobbágy, E. G. & Jackson, R. B. (2000). The vertical distribution of soil organic carbon and its relation to climate and vegetation. Ecological Applications 10(2):423-436.
 
@@ -481,7 +481,7 @@ ESA WorldCover 10 m (2021) via Microsoft Planetary Computer — satellite classi
 #### 10. Dam / storage — annual balance
 
 - Reliability: 100% · lasts the year
-- Capacity: 5,662 m³ · 5.7 million litres
+- Capacity: 5,662 m³ · 5.7 million liters
 - Contributing catchment: 14 ha · runoff
 - Demand: 52.3 m³ · monthly average
 
@@ -549,7 +549,7 @@ Indicative estimate. Each rate travels with its source and its published range a
 
 - Partial investment: US$ 20,837 · 2 lines have no price
 
-Fence: 7 strands of plain wire, with posts every 12 m, droppers every 2 m and labour; corner posts and gates are not included. INTA Bordenave, March 2026: 14,490 Argentine pesos per metre, US$ 10.30 at that day's exchange rate.
+Fence: 7 strands of plain wire, with posts every 12 m, droppers every 2 m and labor; corner posts and gates are not included. INTA Bordenave, March 2026: 14,490 Argentine pesos per meter, US$ 10.30 at that day's exchange rate.
 
 Indicative prices; check with suppliers in the area.
 
@@ -564,7 +564,7 @@ What was assumed
 - **Barbed wire fence for cattle without droppers**, which gives posts every 6.10 m. It is an assumption: 20 feet is the maximum without droppers; with two or more droppers per span the table goes up to 30 feet. A goat fence or an electric one changes the number of posts and therefore the chainages in this sheet.
 - The stakes go every **6.10 m** and the reference markers every **150 m or less**: both are published maximums.
 - Terrain: **± 1.22 m point to point**.
-- Perimeter fence: Construction stake-out · 1 January 2027 · 2,023 m of axis · stakes every 6.10 m · 337 stations
+- Perimeter fence: Construction stake-out · January 1, 2027 · 2,023 m of axis · stakes every 6.10 m · 337 stations
 
 What governs: the data or the standard
 
@@ -622,7 +622,7 @@ A 2,023 m fence has 337 stations, which is more pages than anyone takes to a fen
 
 It is not the budget. The budget gives prices; this gives **quantity, where that quantity is measured and what quality the material has to meet**, which are the three things you buy with. A line that says “pipe 480 m” is a length; what makes it a list of materials is the pressure class that pipe has to withstand.
 
-**May be expansive soil: this list does not price the work this soil needs.** Two things the list does not know. The first: the published design for an expansive soil —graded broadbed and furrow, field drains and grassed waterways— has no line here, because what is priced is the work the project drew. If that work changes, the whole list changes, and the detail is in “Soil analysis”. The second, before buying to move earth: on Vertisols in central Ethiopia physical conservation works gave “not very significant” results for a lot of labour, and the published recommendation was to shift the emphasis to agronomic management —organic matter, grass strips, alley cropping— rather than digging. On this soil it is worth looking twice at the earthworks line and once more at the cover seed line.
+**May be expansive soil: this list does not price the work this soil needs.** Two things the list does not know. The first: the published design for an expansive soil —graded broadbed and furrow, field drains and grassed waterways— has no line here, because what is priced is the work the project drew. If that work changes, the whole list changes, and the detail is in “Soil analysis”. The second, before buying to move earth: on Vertisols in central Ethiopia physical conservation works gave “not very significant” results for a lot of labor, and the published recommendation was to shift the emphasis to agronomic management —organic matter, grass strips, alley cropping— rather than digging. On this soil it is worth looking twice at the earthworks line and once more at the cover seed line.
 
 **Needed:** it is needed and not there yet. **Replacement:** it is already on the site. **Ordered:** ordered, on its way.
 
@@ -651,9 +651,9 @@ It is the line that weighs most in a fence and the one the budget did not have. 
 
 Where it comes from: The number of strands is missing.
 
-**Quality required:** New galvanised wire, to ASTM A 116 (woven) or ASTM A 121 (barbed). The galvanising has to be Class I or Class III: the source explains that the “regular”, “commercial” and “utility” grades are not enough for the expected service life.
+**Quality required:** New galvanized wire, to ASTM A 116 (woven) or ASTM A 121 (barbed). The galvanizing has to be Class I or Class III: the source explains that the “regular”, “commercial” and “utility” grades are not enough for the expected service life.
 
-The minimum number of strands is published by type of fence in the same table and acequia does not assume it. Enter the number of strands and the line comes out: it is metres of fence times number of strands.
+The minimum number of strands is published by type of fence in the same table and acequia does not assume it. Enter the number of strands and the line comes out: it is meters of fence times number of strands.
 
 Earthworks
 
@@ -695,7 +695,7 @@ Sources
 
 The report says *where*. This says *when*, which is Monday's question. The order is not an opinion: it comes from the scale of permanence —from the most permanent to the most changeable— and from the precedences the standards publish, each with its source. The months come from the soil water balance of the site.
 
-**May be expansive soil: here both ways of getting it wrong are expensive.** In an ordinary soil, arriving with the soil too dry is fixed by wetting it with sprinklers. Not here: the water goes in through the cracks and wets the deep layers while leaving the surface dry, and really wetting a cracked profile takes a large amount of rain. And dry, this soil is impossible to plough with draught animals and can be hard even with heavy machinery. On the other side, when wet it is plastic and sticky, and the surface structure is destroyed by treading on it: tillage is only possible within a narrow moisture range. So the window is not a wide band with worse edges, it is narrow on both sides, and the good month is the shoulder of the season: in the Ethiopian highlands people plough with the short rains at the start, when workability is reasonable, and not in the middle of the dry season or of the rains. If the calendar below leaves a single green month, on this soil that month is shorter than it looks.
+**May be expansive soil: here both ways of getting it wrong are expensive.** In an ordinary soil, arriving with the soil too dry is fixed by wetting it with sprinklers. Not here: the water goes in through the cracks and wets the deep layers while leaving the surface dry, and really wetting a cracked profile takes a large amount of rain. And dry, this soil is impossible to plow with draft animals and can be hard even with heavy machinery. On the other side, when wet it is plastic and sticky, and the surface structure is destroyed by treading on it: tillage is only possible within a narrow moisture range. So the window is not a wide band with worse edges, it is narrow on both sides, and the good month is the shoulder of the season: in the Ethiopian highlands people plow with the short rains at the start, when workability is reasonable, and not in the middle of the dry season or of the rains. If the calendar below leaves a single green month, on this soil that month is shorter than it looks.
 
 - Stage 1: Dry assembly
 - 2 · Geography: Stake-out of the earthworks
@@ -771,7 +771,7 @@ The previous annex says where each figure came from. This one says how much each
 What was assumed
 
 - Elevation model: Copernicus GLO-30, 30 m cells. Published vertical accuracy: 4 m absolute and 2 m point to point, both at 90% (point to point within an area of 1° × 1°). Converted to standard uncertainty: 2.44 m and 1.22 m. It is a surface model and not a ground model: it includes vegetation and buildings, so under woodland the elevation comes out above the soil.
-- Displacement of each marker: 2 m. It is an assumption and not a published figure: there is no published accuracy for a click on a satellite image. It is written down so that it can be corrected — with the cadastral survey of the plot it is centimetres.
+- Displacement of each marker: 2 m. It is an assumption and not a published figure: there is no published accuracy for a click on a satellite image. It is written down so that it can be corrected — with the cadastral survey of the plot it is centimeters.
 - Coverage factor: k = 2, which gives an interval of ≈95% confidence.
 - Site area: 267,800 ± 2,900 m² (1 %, k = 2)
 
@@ -783,7 +783,7 @@ The model: shoelace formula over 5 markers; eq. (10) of the GUM applied to its d
 |---|---|---|---|
 | Displacement of each marker · type B | 2.00 m | 100 % | declared by whoever drew the site: there is no published accuracy for a click on a satellite image |
 
-- Each marker weighs according to the distance between its TWO neighbours, which is what the derivative says: a marker on a straight section hardly moves the area and one at a corner moves it a lot.
+- Each marker weighs according to the distance between its TWO neighbors, which is what the derivative says: a marker on a straight section hardly moves the area and one at a corner moves it a lot.
 - There is no published accuracy for “a click on a satellite image”: the displacement of each marker is declared by whoever draws, and everything else comes from there.
 
 Site area: 267,800 ± 2,900 m² (k = 2, ≈95% confidence — 1% of the value).
@@ -823,7 +823,7 @@ JCGM 100:2008, «Evaluation of measurement data — Guide to the expression of u
 
 - Arte y Tierra · arteytierra.org: Report generated with acequia. The data are for guidance only and do not replace a professional topographic or climate survey.
 
-1 January 2027
+January 1, 2027
 
 *End of the report.*
 

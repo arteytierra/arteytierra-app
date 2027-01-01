@@ -37,12 +37,13 @@ export const LOCALE_LABELS: Record<Locale, string> = {
  * El `es-AR` no es decorativo: en es-AR el punto separa los miles y la coma
  * es el decimal, y en inglés es al revés. Ver `numeros.ts`.
  *
- * El inglés es británico porque así está escrito el catálogo de acequia. El
- * sitio no lee esta tabla para el suyo: se declara `en-US` por su cuenta.
+ * El inglés es estadounidense, y así está escrito el catálogo de acequia: las
+ * dos cosas cambian juntas o la app declara un inglés y escribe otro. El sitio
+ * no lee esta tabla para el suyo: se declara `en-US` por su cuenta.
  */
 export const LOCALE_NATIVE_TAGS: Record<Locale, string> = {
   es: 'es-AR',
-  en: 'en-GB',
+  en: 'en-US',
   fr: 'fr-FR',
   pt: 'pt-BR',
 };
