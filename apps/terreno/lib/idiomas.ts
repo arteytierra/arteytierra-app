@@ -31,8 +31,11 @@ import { elegirLocale } from '@arteytierra/i18n/deteccion';
  * El portugués está escrito entero desde el 28/12/2026. Qué cubre y qué queda
  * en castellano a propósito está en `lib/textos/index.ts`; cómo se llegó, en
  * `_research/PLAN_IDIOMAS_ACEQUIA.md`.
+ *
+ * El inglés está escrito entero desde el 31/12/2026, en ortografía estadounidense,
+ * y se suma sin que lo haya leído alguien del oficio.
  */
-export const LOCALES_CON_INTERFAZ: readonly Locale[] = ['es', 'pt'];
+export const LOCALES_CON_INTERFAZ: readonly Locale[] = ['es', 'pt', 'en'];
 
 /** La bandera del panel, cruzada con lo que hay escrito de verdad. */
 export const idiomasHabilitados = (): Locale[] =>

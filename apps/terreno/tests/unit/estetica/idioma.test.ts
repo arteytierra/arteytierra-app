@@ -169,11 +169,11 @@ describe('el mismo número en otro idioma es otro string, y ahí está el riesgo
 });
 
 describe('la bandera no puede ofrecer un idioma que no existe', () => {
-  it('ACEQUIA TIENE INTERFAZ EN CASTELLANO Y EN PORTUGUÉS, Y EN NADA MÁS', () => {
+  it('ACEQUIA TIENE INTERFAZ EN CASTELLANO, PORTUGUÉS E INGLÉS, Y EN NADA MÁS', () => {
     // Cambió con la fase 2, que es lo que el test anterior anunciaba. Sumar un
     // idioma más acá sin traducir nada haría que la app saliera en castellano
     // con el `lang` de otro idioma.
-    expect([...LOCALES_CON_INTERFAZ]).toEqual(['es', 'pt']);
+    expect([...LOCALES_CON_INTERFAZ]).toEqual(['es', 'pt', 'en']);
   });
 
   it('ESTAR ESCRITO NO ES ESTAR PRENDIDO: SIN BANDERA SALE CASTELLANO', () => {
@@ -185,12 +185,12 @@ describe('la bandera no puede ofrecer un idioma que no existe', () => {
 
   it('ENABLE_LOCALES=fr NO ENCIENDE EL FRANCÉS, QUE NO ESTÁ ESCRITO', () => {
     expect(localesHabilitados('fr', LOCALES_CON_INTERFAZ)).toEqual(['es']);
-    expect(localesHabilitados('en,fr', LOCALES_CON_INTERFAZ)).toEqual(['es']);
+    expect(localesHabilitados('en,fr', LOCALES_CON_INTERFAZ)).toEqual(['es', 'en']);
   });
 
   it('ENABLE_LOCALES=pt SÍ ENCIENDE EL PORTUGUÉS, QUE SÍ LO ESTÁ', () => {
     expect(localesHabilitados('pt', LOCALES_CON_INTERFAZ)).toEqual(['es', 'pt']);
-    expect(localesHabilitados('en,fr,pt', LOCALES_CON_INTERFAZ)).toEqual(['es', 'pt']);
+    expect(localesHabilitados('pt,en', LOCALES_CON_INTERFAZ)).toEqual(['es', 'pt', 'en']);
   });
 
   it('PERO SÍ LO ENCIENDE CUANDO EL IDIOMA ESTÁ ESCRITO', () => {

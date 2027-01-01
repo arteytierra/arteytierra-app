@@ -1,12 +1,10 @@
 import type { Catalogo } from '@arteytierra/i18n/catalogo';
 
 /**
- * acequia en inglés. **Entero, y todavía apagado.**
+ * acequia en inglés. **Entero, y sin leer por alguien del oficio.**
  *
- * `en` no está en `LOCALES_CON_INTERFAZ` (`lib/idiomas.ts`), así que ninguna
- * persona lo puede elegir. Antes de sumarlo faltan tres cosas, que están en
- * `_research/PLAN_INGLES_ACEQUIA.md`: las seis oraciones con el número escrito
- * adentro, una lectura corrida del inglés solo, y la de alguien del oficio.
+ * Se sirve sólo si `ENABLE_LOCALES` lo nombra (`lib/idiomas.ts`). Los términos que
+ * en Estados Unidos son otra palabra están en `_research/TERMINOS_EN_EEUU.md`.
  *
  * La clave es la oración en castellano, igual que en `pt.ts`, y van en el mismo
  * orden y con las mismas secciones. Qué palabra se eligió para cada término está en

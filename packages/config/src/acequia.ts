@@ -499,7 +499,7 @@ export const ACEQUIA_LIBRE: readonly { id: string; etiqueta: string; salvedad: s
     etiqueta: 'Bitácora de campo: lo que viste, con fecha, lugar, foto y medición',
     salvedad: `Hasta ${ACEQUIA_BITACORA_SEMILLA} anotaciones en Semilla; en los planes pagos, sin tope.`,
   },
-  { id: 'idiomas',           etiqueta: 'En castellano y en portugués', salvedad: 'Las fichas de cada territorio están en castellano.' },
+  { id: 'idiomas',           etiqueta: 'En castellano, portugués e inglés', salvedad: 'Las fichas de cada territorio están en castellano.' },
 ] as const;
 
 /** Las features que un plan habilita, con la frase y la salvedad de cada una. */

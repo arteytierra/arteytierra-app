@@ -180,18 +180,14 @@ poco. En orden:
    el 01/01/2027: apareció y se corrigió la cobertura de la cuenca en castellano
    (también en portugués). Falta el resto de los paneles, con sesión. En local:
    `'en'` en `LOCALES_CON_INTERFAZ` y `ENABLE_LOCALES=pt,en`, sin commitear.
-7. **Sesión — prenderlo**: `'en'` a `LOCALES_CON_INTERFAZ`
-   (`apps/terreno/lib/idiomas.ts`) y corregir `idioma.test.ts`, que hoy exige que
-   NO esté. Más la etiqueta «En castellano y en portugués» de `ACEQUIA_LIBRE`, el
-   comentario de `lib/textos/index.ts` que dice «a medio escribir», y la copia de
-   la landing. **Escrito y probado el 01/01/2027, sin publicar**: rama local
-   `acequia-prender-ingles`, compuerta en cero y build con `ENABLE_LOCALES=pt,en`.
-   Espera el sí de Jonatan en la sesión de acequia: la variable ya está cargada, así
-   que publicarla lo prende. La etiqueta y la landing quedan para después.
-8. **Jonatan — `ENABLE_LOCALES=pt,en`** en el proyecto `terreno` de Vercel, y
-   volver a publicar. Sola, esa variable no prende nada sin el paso 7.
+7. ~~**Sesión — prenderlo**~~ **Hecho el 01/01/2027, con el sí de Jonatan**: `'en'` en
+   `LOCALES_CON_INTERFAZ` y la etiqueta de `ACEQUIA_LIBRE` en «En castellano, portugués
+   e inglés». **Se prendió antes de los pasos 3 a 6**: nadie del oficio lo leyó y los
+   diez términos de `TERMINOS_EN_EEUU.md` siguen sin respuesta. **Falta la copia de la
+   landing**, que es otro repositorio. Para apagarlo: sacar `'en'` de esa lista.
+8. ~~**Jonatan — `ENABLE_LOCALES=pt,en`** en Vercel~~ **Hecho.**
 
-**Si se prende antes de tiempo no se rompe nada técnico.** El riesgo es un
+**El riesgo de haberlo prendido sin lector no es técnico.** Es un
 término equivocado que se lee bien, en un informe con el que alguien hace una
 obra: *dam* es la obra entera en Australia y sólo el muro en Estados Unidos. Y
 las unidades son métricas, así que no sirve para vender en Estados Unidos.
@@ -236,9 +232,15 @@ Fechadas, para que nadie las vuelva a preguntar.
 
 - **A Semilla se le pide, para preguntarle al asistente, sólo lo que puede correr**
   (Jonatan, 01/01/2027): clima, y relieve si el predio entra en la muestra de media
-  hectárea. A los planes pagos, los cuatro: clima, relieve, suelo y agua. Las 15
-  preguntas por mes de Semilla quedan en el catálogo. La regla está en
-  `apps/terreno/lib/asistente/base.ts`.
+  hectárea. A los planes pagos, los cuatro: clima, relieve, suelo y agua. **El motivo:**
+  Semilla no tiene Suelo, ni Captación, ni Represas, ni Riego, y el relieve sólo hasta
+  media hectárea; exigirle los cuatro era apagarle el asistente a un plan que lo anuncia
+  con quince preguntas por mes. **Descartado:** sacarle las preguntas a Semilla del
+  catálogo y de la landing. La regla está en `apps/terreno/lib/asistente/base.ts`.
+- **El catálogo no se tocó cuando la guía dejó de gastar, y no es un olvido**
+  (01/01/2027): lo escrito de la guía no pasa por la ruta, así que no gasta cupo ni
+  tokens; la casilla libre sí le paga al modelo, así que contarla en el tope compartido
+  tiene causa. Para que contara sólo el asistente, la guía necesitaría otro tope.
 - **31/12/2026 — La casilla que manda es `info.arteytierra@gmail.com`.** Hecho
   el mismo día: sale de `apps/terreno/lib/titular.ts` para las legales y la guía,
   y de `DESTINO_DEFAULT` para el aviso de postulación, que es el que corre porque
@@ -327,12 +329,6 @@ y volver privado `arteytierra-app`**.
 - Compresión de fotos esperando su OK.
 - Vercel Pro, dar de baja Formspree, el plugin de ActiveCampaign en
   `INVALID_CONFIG`, reconectar Zoom.
-- **El tope mensual sigue siendo uno solo para el asistente y la guía.** No quedó ningún
-  cobro sin causa: lo que la guía contesta con texto escrito no gasta, y la casilla libre
-  sigue pagando modelo. Recomendación: dejarlo. Si se quisiera que cuente sólo el
-  asistente, hay que tocar el comentario de `ACEQUIA_PREGUNTAS_MES`, la etiqueta
-  `asistente` de `ACEQUIA_LIBRE`, el aviso de `cupo.ts` en tres idiomas y la copia de la
-  landing, y darle a la guía otro tope: sin ninguno, su gasto queda abierto.
 
 ## Lo que vive en el árbol y no debería
 
@@ -425,6 +421,9 @@ práctica de la idea 1; el semáforo es la otra.
 
 Las del repo están en `CLAUDE.md`. Éstas salieron del trabajo diario y no están ahí:
 
+- **La puerta del asistente le cree al pedido.** El análisis viaja en el cuerpo, así que
+  uno armado a mano que mienta pasa `faltaParaPreguntar` y lo frena sólo el cupo. Con
+  cinco cuentas es teórico; el día que acequia se abra, deja de serlo.
 - **Un mensaje de error que invita a reintentar algo que nunca va a andar multiplica
   las llamadas fallidas y esconde el problema real.** El 01/01/2027 caducó la clave del
   asistente (401) y la pantalla decía «Probá de nuevo»: fueron tres intentos y tres

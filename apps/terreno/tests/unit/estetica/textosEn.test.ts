@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { marcasDe, partirEnfasis } from '@arteytierra/i18n/catalogo';
 import { describe, expect, it } from 'vitest';
 import { idKeyline, nombreDeCapa, PLANTILLA_KEYLINE } from '@/lib/capasUsuario';
+import { localesHabilitados } from '@arteytierra/i18n';
 import { LOCALES_CON_INTERFAZ } from '@/lib/idiomas';
 import { en } from '@/lib/textos/en';
 import { pt } from '@/lib/textos/pt';
@@ -82,10 +83,9 @@ function secciones(rel: string): Map<string, string[]> {
 const pares = Object.entries(en);
 
 describe('el catálogo inglés', () => {
-  it('SIGUE APAGADO AUNQUE ESTÉ ENTERO', () => {
-    // Antes de prenderlo falta que lo lea alguien del oficio con inglés nativo:
-    // `_research/PLAN_INGLES_ACEQUIA.md`, fase 5.
-    expect(LOCALES_CON_INTERFAZ).not.toContain('en');
+  it('SE OFRECE, PERO SÓLO SI LA VARIABLE LO NOMBRA', () => {
+    expect(LOCALES_CON_INTERFAZ).toContain('en');
+    expect(localesHabilitados('pt', LOCALES_CON_INTERFAZ)).not.toContain('en');
   });
 
   it('TRAE LAS MISMAS CLAVES QUE EL PORTUGUÉS, QUE ES EL QUE SIGUE A LA PANTALLA', () => {
