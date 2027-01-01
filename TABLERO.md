@@ -76,31 +76,53 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 
 ---
 
+## Decisiones tomadas
+
+Fechadas, para que nadie las vuelva a preguntar.
+
+- **31/12/2026 — La casilla que manda es `info.arteytierra@gmail.com`.** El sitio
+  ya la usa en 26 archivos. Quedan tres lugares con la del dominio, todos en
+  acequia: `apps/terreno/lib/titular.ts:47` (la fuente única, de donde salen las
+  páginas legales), el `mailto` de `apps/terreno/app/guia/page.tsx:603`, y el
+  `DESTINO_DEFAULT` de `apps/web/app/api/acequia/aviso-postulacion/route.ts:20`,
+  que apunta a `acequia.app@gmail.com`. → encargo abierto.
+- **31/12/2026 — El CUIT no se purga de la historia de git.** Jonatan lo da por
+  dato suyo y no secreto. `HEAD` sigue limpio igual: no se vuelve a escribir en
+  una página pública ni en un archivo nuevo.
+- **31/12/2026 — Términos y Privacidad quedan como borrador.** Todavía no pagó
+  nadie. Los bloques que sacan la leyenda están listos en
+  `_legal/landing-bloques-para-pegar.md` y se pegan cuando haya primer cobro.
+
 ## Esperando una decisión de Jonatan
 
 Nada de esto avanza sin él. El detalle largo del producto está en
 `_research/PENDIENTES_AL_31_12_2026.md`; acá va lo que cruza frentes.
 
-- **Qué casilla manda.** La app usa `info@arteytierra.org`, la landing
-  `info.arteytierra@gmail.com` y el borrador legal `acequia.app@gmail.com`. Si no
-  gana la del dominio, hay que reemitir los bloques de la landing más
-  `components/AccountRequestForm.tsx` y `components/SiteChrome.tsx`.
-- **El CUIT en la historia de git.** `HEAD` está limpio; la historia no
-  (`_research/_encargos/REVISION_LEGAL_ACEQUIA.md`). Reescribirla toca una
-  historia compartida.
-- **Términos y Privacidad se declaran «borrador de preproducción»** mientras el
-  sistema cobra en producción. Los bloques que lo sacan están en
-  `_legal/landing-bloques-para-pegar.md`.
 - **`arteytierra.org/acequia`**: dijo que la descartaría si no afecta nada más.
   Sin verificar en qué quedó.
-- **El CLI de Supabase pesa 123 MB adentro del repo** (§7 del informe de PI).
+- **El CLI de Supabase pesa 124 MB adentro del repo** y son cuatro archivos:
+  `supabase/1/supabase.exe` más su `.tar.gz`, el LICENSE y el README (§7 del
+  informe de PI). Nadie lo usa: las migraciones se aplican con `npx supabase` o
+  con el conector. Sacarlo de `HEAD` e ignorarlo achica cada clon y cada
+  worktree; la historia lo sigue teniendo.
 - **DEM**: faltan Noruega, Austria y Portugal. Uruguay ya está en producción.
 - **Rotar la service-role key.**
 - **Migración 0075** es la próxima libre; aplicarla se pregunta.
-- Dos archivos sin trackear en `apps/web/public/img` que viven sólo en su
-  máquina. Compresión de fotos esperando su OK.
+- **Dos archivos siguen sin trackear en `apps/web/public/img`** —
+  `proyectos/alihuen/IMG_20240302_113305 (1).jpg` y
+  `servicios/Anteproyecto Lili.pdf`. Jonatan los creía borrados: existen. Viven
+  sólo en su máquina, así que borrarlos los pierde; o se mueven afuera del repo
+  o se commitean. Compresión de fotos esperando su OK.
 - Vercel Pro, dar de baja Formspree, el plugin de ActiveCampaign en
   `INVALID_CONFIG`, reconectar Zoom.
+
+## Encargos abiertos
+
+- **acequia — la casilla del titular.** Cambiar los tres lugares de la decisión
+  del 31/12 a `info.arteytierra@gmail.com`. El test
+  `apps/terreno/tests/unit/diseno/legalIdioma.test.ts` nombra la vieja en un
+  comentario: actualizarlo también. Compuerta completa antes de commitear.
+- **acequia — tanda 3 del inglés.** Ver el traspaso más arriba.
 
 ## De su puño y letra
 
