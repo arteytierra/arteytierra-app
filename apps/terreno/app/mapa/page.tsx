@@ -34,6 +34,7 @@ export default async function MapaPage() {
         sinTope={sinTope}
         locale={locale}
         arsPorUsd={arsPorUsd}
+        guiaVista={user.guiaVista}
       />
     </>
   );

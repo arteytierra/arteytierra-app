@@ -240,6 +240,7 @@ const TRADUCIDOS = [
   'components/PrediagnosticoForm.tsx',
   'components/MarcaCastellano.tsx',
   'components/AsistenteDelAgua.tsx',
+  'components/GuiaPrimerosPasos.tsx',
   'components/AsientosEstudio.tsx',
   'components/SuscribirConfirm.tsx',
   // Y los paneles de /mapa que seguían en castellano, con sus motores.
@@ -917,6 +918,7 @@ const BLOQUES_INDIRECTOS: Array<{
   // nuevo en vez de dejar que la guía y el mapa digan dos cosas.
   { rel: 'lib/guia.ts',                  nombre: 'PERFILES' },
   { rel: 'lib/guia.ts',                  nombre: 'PELDANOS' },
+  { rel: 'lib/guia.ts',                  nombre: 'PRIMEROS_PASOS' },
   { rel: 'lib/guia.ts',                  nombre: 'ROTULO_HERRAMIENTA' },
   { rel: 'lib/guia.ts',                  nombre: 'HERRAMIENTAS' },
   { rel: 'lib/guia.ts',                  nombre: 'REGLAS_DE_LECTURA' },

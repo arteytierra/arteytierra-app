@@ -164,6 +164,7 @@ import { descargarGeoTIFF, descargarMDE } from '@/lib/demExport';
 import { useHistory } from '@/lib/useHistory';
 import { FeatureLock } from './FeatureLock';
 import AsistenteDelAgua from './AsistenteDelAgua';
+import type { HechosDelProyecto } from '@/lib/primerosPasos';
 import { useArmarInforme } from '@/hooks/useArmarInforme';
 import { can, featureDeTab, tabBloqueada, tabBloqueadaConArea, planMinimo, NOMBRE_PLAN, BENEFICIO_FEATURE, type Feature, type Plan } from '@/lib/entitlements';
 import { registrarCandado } from '@/lib/telemetria';
@@ -234,6 +235,8 @@ interface Props {
   locale?: Locale;
   /** El dólar con el que cobra acequia, para arrancar el presupuesto en pesos. */
   arsPorUsd?: number | null;
+  /** La cuenta ya contestó si conoce la app. Sin el dato, la guía no se abre sola. */
+  guiaVista?: boolean;
 }
 
 /*
@@ -293,7 +296,7 @@ function zoomParaBbox(bbox?: [number, number, number, number]): number {
 }
 
 export function MapaTerrenoApp({
-  userName, plan, sinTope = false, locale = DEFAULT_LOCALE, arsPorUsd = null,
+  userName, plan, sinTope = false, locale = DEFAULT_LOCALE, arsPorUsd = null, guiaVista,
 }: Props) {
   const router = useRouter();
   // Este componente ES el que monta el proveedor, asi que no puede leer su
@@ -2722,6 +2725,20 @@ export function MapaTerrenoApp({
     zonas, plan, t,
   });
 
+  /** Qué pasos de la guía ya tiene resueltos este proyecto. */
+  const hechosGuia = useMemo<HechosDelProyecto>(() => ({
+    ubicacion: mojones.length >= 3,
+    clima: !!datosClima,
+    relieve: !!datosTopografia,
+    agua: !!cuenca || cuencasGuardadas.length > 0 || !!represaVigente || represasGuardadas.length > 0
+      || !!captacionSnap || !!redAguaResumen || !!camellonResumen || !!riegoResumen || aguadasLayer.length > 0,
+    zonas: zonas.length > 0 || sectores.length > 0 || pines.length > 0 || !!masterPlan?.length,
+    prod: !!potrerosLayer || !!pastoreoInputs || !!carbonoResumen,
+    presupuesto: !!economiaResumen,
+  }), [mojones, datosClima, datosTopografia, cuenca, cuencasGuardadas, represaVigente, represasGuardadas,
+    captacionSnap, redAguaResumen, camellonResumen, riegoResumen, aguadasLayer, zonas, sectores, pines,
+    masterPlan, potrerosLayer, pastoreoInputs, carbonoResumen, economiaResumen]);
+
   /** El mismo análisis, para el asistente: sin la imagen del mapa. */
   const informeParaAsistente = useMemo(() => armarInforme(), [armarInforme]);
 
@@ -4151,7 +4168,14 @@ export function MapaTerrenoApp({
       {showHistorico && mojones.length >= 3 && <VistaHistorica mojones={mojones} onClose={() => setShowHistorico(false)} />}
 
       {/* ─── Asistente del agua ─────────────────────────────────────────────── */}
-      <AsistenteDelAgua informe={informeParaAsistente} proyectoId={proyectoActual?.id} />
+      <AsistenteDelAgua
+        informe={informeParaAsistente} proyectoId={proyectoActual?.id}
+        hechos={hechosGuia} primeraVez={guiaVista === false}
+        onAbrir={destino => {
+          if (destino === 'informe') { void handleVerInforme(); return; }
+          setTab(destino); setPanelAbierto(true);
+        }}
+      />
 
       {/* ─── Modal global ──────────────────────────────────────────────────── */}
       <Modal modal={modal} onClose={() => setModal(null)} />

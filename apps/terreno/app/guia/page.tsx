@@ -9,7 +9,7 @@ import {
   ETIQUETA_RELIEVE, PASO_RELIEVE, PASO_FINO_RELIEVE, CREDITO_RELIEVE, type FuenteRelieve,
 } from '@/lib/grillaElevacion';
 import {
-  PERFILES, PELDANOS, HERRAMIENTAS, REGLAS_DE_LECTURA, LIMITES, SINTOMAS,
+  PERFILES, PELDANOS, PRIMEROS_PASOS, HERRAMIENTAS, REGLAS_DE_LECTURA, LIMITES, SINTOMAS,
   GLOSARIO, ROTULO_FEATURE, ROTULO_HERRAMIENTA, TERRITORIO_DEM, DEM_PARA_IMPORTAR,
   CAPTURAS, DATOS_GUIA,
 } from '@/lib/guia';
@@ -302,6 +302,11 @@ export default async function GuidePage() {
                   <p className="text-ink-700/55 mt-2 text-sm leading-relaxed">
                     <span className="font-medium">{t('Por qué acá')} · </span>{tg(p.porque)}
                   </p>
+                  {PRIMEROS_PASOS.filter(x => x.peldano === p.id).map(x => (
+                    <p key={x.id} className="text-ink-700/70 mt-2 text-sm leading-relaxed">
+                      <span className="text-moss-700 font-medium">{t('Para empezar')} · </span>{tg(x.ahora)}
+                    </p>
+                  ))}
                 </div>
               </li>
             ))}

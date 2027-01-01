@@ -215,6 +215,86 @@ export const PELDANOS: Peldano[] = [
   },
 ];
 
+/* ─── 02 bis · Los primeros pasos ─────────────────────────────────────────── */
+
+export type IdPaso =
+  'ubicacion' | 'clima' | 'relieve' | 'agua' | 'zonas' | 'prod' | 'presupuesto' | 'informe';
+
+/**
+ * Lo primero que se hace en cada peldaño, para quien abre la app por primera vez.
+ *
+ * Lo leen la página `/guia` y el panel flotante de `/mapa`. `entrega` se parte
+ * en dos porque son dos acciones: abrir el presupuesto y sacar el informe.
+ */
+export interface PrimerPaso {
+  id: IdPaso;
+  /** El peldaño al que pertenece, que es de donde sale su «para qué». */
+  peldano: string;
+  titulo: string;
+  ahora: string;
+  /** Qué abre en `/mapa`. */
+  abre: Tab | 'informe';
+}
+
+export const PRIMEROS_PASOS: PrimerPaso[] = [
+  {
+    id: 'ubicacion',
+    peldano: 'ubicacion',
+    titulo: 'Tu terreno',
+    ahora: 'Buscá el lugar por su nombre y marcá un mojón en cada esquina del terreno: con tres ya se cierra. También podés cargar las coordenadas o importar un archivo. Si sólo querés probar, ahí mismo hay un terreno de ejemplo.',
+    abre: 'mojones',
+  },
+  {
+    id: 'clima',
+    peldano: 'clima',
+    titulo: '1 · Clima y contexto',
+    ahora: 'Traé el clima del lugar y mirá en qué meses llueve menos de lo que pide la atmósfera: ése es el hueco que el diseño tiene que cubrir. Después pasá por Entorno y Contexto.',
+    abre: 'clima',
+  },
+  {
+    id: 'relieve',
+    peldano: 'relieve',
+    titulo: '2 · Relieve y suelo',
+    ahora: 'Analizá el relieve y mirá las curvas y por dónde corre el agua antes de dibujar nada. Después sumá Suelo y Cobertura, que afinan casi todo lo que sigue.',
+    abre: 'topo',
+  },
+  {
+    id: 'agua',
+    peldano: 'agua',
+    titulo: '3 · Agua',
+    ahora: 'Marcá en el mapa el punto por donde sale el agua y vas a ver toda la superficie que le aporta. Con eso a la vista, probá una represa, o la captación de lluvia si lo que tenés son techos.',
+    abre: 'cuenca',
+  },
+  {
+    id: 'zonas',
+    peldano: 'zonas',
+    titulo: '4 · Zonas, sectores e infraestructuras',
+    ahora: 'Marcá la casa y el acceso, y declará lo que querés tener en el predio. El Master plan propone un lugar para cada cosa y vos lo corregís; si preferís, dibujá las zonas a mano.',
+    abre: 'masterplan',
+  },
+  {
+    id: 'prod',
+    peldano: 'prod',
+    titulo: '5 · Sistemas productivos',
+    ahora: 'Abrí Pastoreo si va a haber animales, o Producción si vas a cultivar. Si el predio no va a producir, seguí de largo: este paso no traba nada.',
+    abre: 'pastoreo',
+  },
+  {
+    id: 'presupuesto',
+    peldano: 'entrega',
+    titulo: 'Presupuesto',
+    ahora: 'Revisá las cantidades que salen de lo que dibujaste y completá los precios que falten con los de tu zona.',
+    abre: 'economia',
+  },
+  {
+    id: 'informe',
+    peldano: 'entrega',
+    titulo: 'Informe',
+    ahora: 'Guardá el proyecto y abrí el informe: junta lo que calculaste, con la fuente de cada número. Desde ahí lo imprimís o lo guardás en PDF.',
+    abre: 'informe',
+  },
+];
+
 /* ─── 03 · Las herramientas, una por una ──────────────────────────────────── */
 
 export interface Herramienta {

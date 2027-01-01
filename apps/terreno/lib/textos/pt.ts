@@ -8923,6 +8923,39 @@ export const pt: Catalogo = {
   'Lee lo que acequia ya calculó para este predio y cita el módulo de cada número. No calcula, no estima y no dimensiona obra.':
     'Lê o que acequia já calculou para esta propriedade e cita o módulo de cada número. Não calcula, não estima e não dimensiona obra.',
 
+  // ── La guía de primeros pasos ──────────────────────────────────────────────
+  'Guía': 'Guia',
+  '¿Ya conocés acequia?': 'Você já conhece acequia?',
+  'Si es tu primera vez, te acompaño paso a paso: del mapa vacío al informe.':
+    'Se é a sua primeira vez, acompanho você passo a passo: do mapa vazio ao relatório.',
+  'No, mostrame cómo empezar': 'Não, me mostre como começar',
+  'Sí, ya la conozco': 'Sim, já conheço',
+  'La guía queda siempre a mano en el botón de abajo a la derecha.':
+    'O guia fica sempre à mão no botão de baixo à direita.',
+  'Ya lo tenés': 'Você já tem',
+  'Lo que sigue': 'O que vem agora',
+  'Más adelante': 'Mais adiante',
+  'Mostrar más': 'Mostrar mais',
+  'Abrir {herramienta}': 'Abrir {herramienta}',
+  'Sigue: {paso}': 'A seguir: {paso}',
+  'Para empezar': 'Para começar',
+  'Buscá el lugar por su nombre y marcá un mojón en cada esquina del terreno: con tres ya se cierra. También podés cargar las coordenadas o importar un archivo. Si sólo querés probar, ahí mismo hay un terreno de ejemplo.':
+    'Busque o lugar pelo nome e marque um marco em cada canto do terreno: com três já se fecha. Você também pode inserir as coordenadas ou importar um arquivo. Se só quer experimentar, ali mesmo há um terreno de exemplo.',
+  'Traé el clima del lugar y mirá en qué meses llueve menos de lo que pide la atmósfera: ése es el hueco que el diseño tiene que cubrir. Después pasá por Entorno y Contexto.':
+    'Traga o clima do lugar e veja em que meses chove menos do que a atmosfera pede: essa é a lacuna que o projeto tem que cobrir. Depois passe por Entorno e Contexto.',
+  'Analizá el relieve y mirá las curvas y por dónde corre el agua antes de dibujar nada. Después sumá Suelo y Cobertura, que afinan casi todo lo que sigue.':
+    'Analise o relevo e observe as curvas e por onde corre a água antes de desenhar qualquer coisa. Depois some Solo e Cobertura, que refinam quase tudo o que vem a seguir.',
+  'Marcá en el mapa el punto por donde sale el agua y vas a ver toda la superficie que le aporta. Con eso a la vista, probá una represa, o la captación de lluvia si lo que tenés son techos.':
+    'Marque no mapa o ponto por onde a água sai e você vai ver toda a superfície que contribui para ele. Com isso à vista, experimente uma represa, ou a captação de chuva se o que você tem são telhados.',
+  'Marcá la casa y el acceso, y declará lo que querés tener en el predio. El Master plan propone un lugar para cada cosa y vos lo corregís; si preferís, dibujá las zonas a mano.':
+    'Marque a casa e o acesso, e declare o que você quer ter na propriedade. O Master plan propõe um lugar para cada coisa e você corrige; se preferir, desenhe as zonas à mão.',
+  'Abrí Pastoreo si va a haber animales, o Producción si vas a cultivar. Si el predio no va a producir, seguí de largo: este paso no traba nada.':
+    'Abra Pastoreio se vai haver animais, ou Produção se você vai cultivar. Se a propriedade não vai produzir, siga em frente: este passo não trava nada.',
+  'Revisá las cantidades que salen de lo que dibujaste y completá los precios que falten con los de tu zona.':
+    'Revise as quantidades que saem do que você desenhou e complete os preços que faltarem com os da sua região.',
+  'Guardá el proyecto y abrí el informe: junta lo que calculaste, con la fuente de cada número. Desde ahí lo imprimís o lo guardás en PDF.':
+    'Salve o projeto e abra o relatório: ele reúne o que você calculou, com a fonte de cada número. Dali você imprime ou salva em PDF.',
+
   // ─── Los asientos de Estudio ───────────────────────────────────────────────
   'No se pudo invitar.': 'Não foi possível convidar.',
   'No se pudo invitar. Revisá la conexión.': 'Não foi possível convidar. Verifique a conexão.',

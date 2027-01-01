@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { esLocale, type Locale } from '@arteytierra/i18n/config';
 import { createSupabaseServerClient } from '@/lib/db/server';
 import { rutaInterna } from '@/lib/rutaInterna';
+import { MARCA_GUIA_VISTA } from '@/lib/primerosPasos';
 
 export interface SessionUser {
   id: string;
@@ -19,6 +20,8 @@ export interface SessionUser {
    * `lib/i18n.ts`.
    */
   locale: Locale | null;
+  /** Ya contestó si conoce la app: la guía no se le abre sola. */
+  guiaVista: boolean;
 }
 
 export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
@@ -37,6 +40,7 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
     email: user.email ?? '',
     fullName: profile?.full_name ?? null,
     locale: esLocale(profile?.locale) ? profile.locale : null,
+    guiaVista: user.user_metadata?.[MARCA_GUIA_VISTA] === true,
   };
 });
 

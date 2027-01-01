@@ -7647,6 +7647,39 @@ export const en: Catalogo = {
   'Lee lo que acequia ya calculó para este predio y cita el módulo de cada número. No calcula, no estima y no dimensiona obra.':
     'It reads what acequia already calculated for this site and cites the module behind every number. It does not calculate, estimate or size any works.',
 
+  // ── La guía de primeros pasos ──────────────────────────────────────────────
+  'Guía': 'Guide',
+  '¿Ya conocés acequia?': 'Do you already know acequia?',
+  'Si es tu primera vez, te acompaño paso a paso: del mapa vacío al informe.':
+    'If this is your first time, I will walk you through it step by step: from an empty map to the report.',
+  'No, mostrame cómo empezar': 'No, show me how to start',
+  'Sí, ya la conozco': 'Yes, I already know it',
+  'La guía queda siempre a mano en el botón de abajo a la derecha.':
+    'The guide is always at hand in the button at the bottom right.',
+  'Ya lo tenés': 'You already have it',
+  'Lo que sigue': 'What comes next',
+  'Más adelante': 'Further on',
+  'Mostrar más': 'Show more',
+  'Abrir {herramienta}': 'Open {herramienta}',
+  'Sigue: {paso}': 'Next: {paso}',
+  'Para empezar': 'To start',
+  'Buscá el lugar por su nombre y marcá un mojón en cada esquina del terreno: con tres ya se cierra. También podés cargar las coordenadas o importar un archivo. Si sólo querés probar, ahí mismo hay un terreno de ejemplo.':
+    'Search for the place by name and put a marker on each corner of the land: three are enough to close it. You can also enter the coordinates or import a file. If you only want to try it out, there is a sample site right there.',
+  'Traé el clima del lugar y mirá en qué meses llueve menos de lo que pide la atmósfera: ése es el hueco que el diseño tiene que cubrir. Después pasá por Entorno y Contexto.':
+    'Fetch the climate of the place and look at the months when it rains less than the atmosphere demands: that is the gap the design has to cover. Then go through Surroundings and Context.',
+  'Analizá el relieve y mirá las curvas y por dónde corre el agua antes de dibujar nada. Después sumá Suelo y Cobertura, que afinan casi todo lo que sigue.':
+    'Analyse the relief and look at the contours and where the water runs before drawing anything. Then add Soil and Land cover, which refine almost everything that follows.',
+  'Marcá en el mapa el punto por donde sale el agua y vas a ver toda la superficie que le aporta. Con eso a la vista, probá una represa, o la captación de lluvia si lo que tenés son techos.':
+    'Mark on the map the point where the water leaves and you will see the whole area that contributes to it. With that in view, try a dam, or rainwater harvesting if what you have is roofs.',
+  'Marcá la casa y el acceso, y declará lo que querés tener en el predio. El Master plan propone un lugar para cada cosa y vos lo corregís; si preferís, dibujá las zonas a mano.':
+    'Mark the house and the access, and declare what you want to have on the site. The Master plan proposes a place for each thing and you correct it; if you prefer, draw the zones by hand.',
+  'Abrí Pastoreo si va a haber animales, o Producción si vas a cultivar. Si el predio no va a producir, seguí de largo: este paso no traba nada.':
+    'Open Grazing if there will be animals, or Production if you are going to grow crops. If the site is not going to produce, carry on: this step does not block anything.',
+  'Revisá las cantidades que salen de lo que dibujaste y completá los precios que falten con los de tu zona.':
+    'Check the quantities that come from what you drew and fill in any missing prices with those of your area.',
+  'Guardá el proyecto y abrí el informe: junta lo que calculaste, con la fuente de cada número. Desde ahí lo imprimís o lo guardás en PDF.':
+    'Save the project and open the report: it brings together what you calculated, with the source of each number. From there you can print it or save it as a PDF.',
+
   // ── Los asientos de Estudio ─────────────────────────────────────────────────
   'No se pudo invitar.': 'The invitation could not be sent.',
   'No se pudo invitar. Revisá la conexión.':

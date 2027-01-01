@@ -1,11 +1,16 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { GripVertical, MessageCircleQuestion, X, CornerDownLeft } from 'lucide-react';
+import { GripVertical, X, CornerDownLeft } from 'lucide-react';
 import type { InformeData } from '@/lib/informe';
 import type { ClaudeMessage } from '@arteytierra/ia/claude';
 import { useVentanaFlotante } from '@/hooks/useVentanaFlotante';
 import { useTextos } from '@/lib/contextoIdioma';
+import type { PrimerPaso } from '@/lib/guia';
+import type { HechosDelProyecto } from '@/lib/primerosPasos';
+import { marcarGuiaVista } from '@/lib/guiaCuenta';
+import { GuiaPrimerosPasos } from './GuiaPrimerosPasos';
+import { Isotipo } from './Isotipo';
 
 /**
  * El asistente del agua: la ventanita que pregunta sobre ESTE predio.
@@ -27,6 +32,12 @@ import { useTextos } from '@/lib/contextoIdioma';
  * que el asistente tenía delante y de lo que le faltaba. Es lo que permite
  * discutirle: si contestó sobre el agua sin tener el suelo, se ve.
  *
+ * ## Dos solapas, dos cabezas
+ *
+ * «Guía» explica cómo se usa la app y «Preguntar» habla de este predio. Comparten
+ * el panel y nada más: la guía no recibe el análisis, así que no puede decir un
+ * número, y sigue estando aunque el asistente no esté prendido.
+ *
  * ## El idioma
  *
  * El asistente contesta en el idioma en el que se le pregunta, y eso lo decide
@@ -45,6 +56,11 @@ interface Props {
    * se cargan desde el teléfono y esta pantalla no las tiene.
    */
   proyectoId?: string;
+  /** Qué pasos de la guía ya están resueltos en el proyecto abierto. */
+  hechos: HechosDelProyecto;
+  /** La cuenta todavía no contestó si conoce la app: la guía se abre sola. */
+  primeraVez: boolean;
+  onAbrir: (destino: PrimerPaso['abre']) => void;
 }
 
 /**
@@ -77,15 +93,17 @@ interface Turno {
   faltaron?: string[];
 }
 
-export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
+export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraVez, onAbrir }: Props) {
   const t = useTextos();
   const nombrar = (claves: string[]) => claves.map(k => t(NOMBRE_MODULO[k] ?? k)).join(', ');
-  const [abierto, setAbierto] = useState(false);
+  const [abierto, setAbierto] = useState(primeraVez);
+  const [solapa, setSolapa] = useState<'guia' | 'preguntar'>('guia');
+  const [presentando, setPresentando] = useState(primeraVez);
   const [turnos, setTurnos] = useState<Turno[]>([]);
   const [pregunta, setPregunta] = useState('');
   const [esperando, setEsperando] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  /** El servidor dijo que el asistente no está prendido: el botón se va. */
+  /** El servidor dijo que el asistente no está prendido: queda sólo la guía. */
   const [noDisponible, setNoDisponible] = useState(false);
   const finRef = useRef<HTMLDivElement>(null);
   const ventana = useVentanaFlotante('acequia:asistente:lugar', abierto);
@@ -94,7 +112,13 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
     finRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [turnos, esperando]);
 
-  if (noDisponible) return null;
+  const abrir = (s: 'guia' | 'preguntar') => { setSolapa(s); setAbierto(true); };
+
+  function presentada() {
+    if (!presentando) return;
+    setPresentando(false);
+    void marcarGuiaVista();
+  }
 
   async function preguntar() {
     const texto = pregunta.trim();
@@ -121,7 +145,7 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
         modulos_presentes?: string[]; modulos_ausentes?: string[];
       };
 
-      if (res.status === 503) { setNoDisponible(true); return; }
+      if (res.status === 503) { setNoDisponible(true); setSolapa('guia'); return; }
       if (!res.ok || !data.respuesta) {
         setError(data.error ?? t('No se pudo responder.'));
         return;
@@ -142,17 +166,28 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
 
   if (!abierto) {
     return (
-      <button
-        type="button"
-        onClick={() => setAbierto(true)}
-        title={t('Preguntar sobre este predio')}
-        className="no-print fixed bottom-3 right-3 z-[1200] flex items-center gap-2 px-3 py-2
-                   bg-white border border-bone-200 rounded-full shadow-raised
-                   text-xs text-ink-700 hover:text-moss-700 hover:border-moss-700/40"
-      >
-        <MessageCircleQuestion className="w-4 h-4" />
-        {t('Preguntar sobre este predio')}
-      </button>
+      <div className="no-print fixed bottom-3 right-3 z-[1200] flex items-stretch overflow-hidden
+                      bg-white border border-bone-200 rounded-full shadow-raised text-xs text-ink-700">
+        <button
+          type="button"
+          onClick={() => abrir('guia')}
+          title={t('Primeros pasos')}
+          className="flex items-center gap-1.5 py-2 pl-3 pr-3 font-semibold hover:text-moss-700 hover:bg-bone-50"
+        >
+          <Isotipo className="w-4 h-4 text-water-500" />
+          {t('Guía')}
+        </button>
+        {!noDisponible && (
+          <button
+            type="button"
+            onClick={() => abrir('preguntar')}
+            title={t('Preguntar sobre este predio')}
+            className="border-l border-bone-200 py-2 pl-3 pr-3.5 hover:text-moss-700 hover:bg-bone-50"
+          >
+            {t('Preguntar')}
+          </button>
+        )}
+      </div>
     );
   }
 
@@ -176,11 +211,29 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
             <GripVertical className="w-4 h-4" />
           </button>
         )}
-        <span className="eyebrow text-ink-700/70 mr-auto">{t('Asistente del agua')}</span>
+        <Isotipo className="w-4 h-4 shrink-0 text-water-500" />
+        <div role="tablist" className="mr-auto flex items-center gap-1 pl-1">
+          {(noDisponible ? ['guia'] as const : ['guia', 'preguntar'] as const).map(s => (
+            <button
+              key={s}
+              type="button"
+              role="tab"
+              aria-selected={solapa === s}
+              data-no-arrastra
+              onClick={() => setSolapa(s)}
+              title={s === 'guia' ? t('Primeros pasos') : t('Asistente del agua')}
+              className={`rounded-lg px-2 py-1 text-xs font-semibold ${
+                solapa === s ? 'bg-water-50 text-water-700' : 'text-ink-700/60 hover:text-ink-950'
+              }`}
+            >
+              {s === 'guia' ? t('Guía') : t('Preguntar')}
+            </button>
+          ))}
+        </div>
         <button
           type="button"
           data-no-arrastra
-          onClick={() => setAbierto(false)}
+          onClick={() => { presentada(); setAbierto(false); }}
           title={t('Cerrar')}
           className="text-ink-700/60 hover:text-ink-950"
         >
@@ -188,7 +241,21 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
         </button>
       </header>
 
-      <div className="flex-1 overflow-y-auto max-h-[22rem] px-3 py-2 space-y-3 text-sm">
+      {solapa === 'guia' ? (
+        <div role="tabpanel" className="flex-1 overflow-y-auto max-h-[26rem] px-3 py-3 text-sm">
+          <GuiaPrimerosPasos
+            hechos={hechos}
+            presentando={presentando}
+            onPresentada={conoce => { presentada(); if (conoce) setAbierto(false); }}
+            onAbrir={destino => {
+              // En el teléfono el panel tapa la herramienta que acaba de abrir.
+              if (!ventana.seMueve) setAbierto(false);
+              onAbrir(destino);
+            }}
+          />
+        </div>
+      ) : (<>
+      <div role="tabpanel" className="flex-1 overflow-y-auto max-h-[22rem] px-3 py-2 space-y-3 text-sm">
         {turnos.length === 0 && (
           <p className="text-ink-700/70">
             {t('Preguntá sobre el análisis de este predio: qué significa un número, de dónde sale, qué conviene correr después.')}
@@ -251,6 +318,7 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
           {t('Lee lo que acequia ya calculó para este predio y cita el módulo de cada número. No calcula, no estima y no dimensiona obra.')}
         </p>
       </div>
+      </>)}
     </div>
   );
 }
