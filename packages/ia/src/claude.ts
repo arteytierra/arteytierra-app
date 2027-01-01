@@ -42,9 +42,31 @@ export interface OpcionesClaude {
   timeoutMs?: number;
 }
 
+/**
+ * Lo que contestó la API cuando no contestó bien.
+ *
+ * Lleva el `status` aparte porque quien llama tiene que poder distinguir un
+ * tropiezo de una clave vencida sin leer el texto del mensaje.
+ */
+export class ErrorDeClaude extends Error {
+  constructor(readonly status: number | null, detalle: string) {
+    super(detalle);
+    this.name = 'ErrorDeClaude';
+  }
+}
+
+/**
+ * ¿Falló por cómo está configurada la cuenta, y no por un tropiezo?
+ *
+ * Un 401, un 403 o la clave sin cargar no se arreglan reintentando: los arregla
+ * el dueño de la cuenta. Un 429, un 5xx o una demora sí pueden andar después.
+ */
+export const esFallaDeConfiguracion = (e: unknown): boolean =>
+  e instanceof ErrorDeClaude && (e.status === null || e.status === 401 || e.status === 403);
+
 export async function askClaude(opts: OpcionesClaude): Promise<string> {
   const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new Error('ANTHROPIC_API_KEY no configurada');
+  if (!key) throw new ErrorDeClaude(null, 'ANTHROPIC_API_KEY no configurada');
 
   const pedido = opts.model ?? process.env.ANTHROPIC_MODEL ?? DEFAULT_MODEL;
 
@@ -82,7 +104,7 @@ export async function askClaude(opts: OpcionesClaude): Promise<string> {
   }
 
   if (!res.ok) {
-    throw new Error(`Anthropic ${res.status}: ${await res.text()}`);
+    throw new ErrorDeClaude(res.status, `Anthropic ${res.status}: ${await res.text()}`);
   }
 
   const data = (await res.json()) as {

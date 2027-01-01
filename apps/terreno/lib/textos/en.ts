@@ -8280,6 +8280,8 @@ export const en: Catalogo = {
   'La pregunta no puede pasar de {tope} caracteres.':
     'The question cannot be longer than {tope} characters.',
   'Falta el análisis del proyecto.': 'The project analysis is missing.',
+  'El asistente está fuera de servicio. Avisanos con el código {codigo}.':
+    'The assistant is out of service. Let us know with the code {codigo}.',
   'No se pudo responder ahora. Probá de nuevo; si sigue pasando, avisanos con el código {codigo}.':
     'No answer could be given right now. Try again; if it keeps happening, let us know with the code {codigo}.',
   'El asistente no devolvió una respuesta.': 'The assistant did not return an answer.',

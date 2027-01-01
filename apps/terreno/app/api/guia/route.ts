@@ -4,6 +4,7 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { askClaude, type ClaudeMessage } from '@arteytierra/ia/claude';
 import { asistenteHabilitado, LIMITE_HISTORIAL, LIMITE_PREGUNTA } from '@/lib/asistente/contrato';
 import { tomarPregunta } from '@/lib/asistente/cupo';
+import { falloDelModelo } from '@/lib/asistente/falloDelModelo';
 import { promptDeLaGuia } from '@/lib/asistente/guia';
 import { PRIMEROS_PASOS } from '@/lib/guia';
 import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
@@ -74,12 +75,8 @@ export async function POST(req: Request) {
     return new Response(JSON.stringify({ respuesta }), { status: 200, headers: HDRS });
   } catch (e) {
     await cupo.devolver();
-    const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
-    console.error(`[guia ${ref}]`, e);
-    return err(
-      t => t('No se pudo responder ahora. Probá de nuevo; si sigue pasando, avisanos con el código {codigo}.', { codigo: ref }),
-      502,
-    );
+    const fallo = falloDelModelo(e, 'guia');
+    return err(fallo.decir, fallo.status);
   }
 }
 

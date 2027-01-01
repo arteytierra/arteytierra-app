@@ -164,7 +164,10 @@ poco. En orden:
    (`apps/terreno/lib/idiomas.ts`) y corregir `idioma.test.ts`, que hoy exige que
    NO esté. Más la etiqueta «En castellano y en portugués» de `ACEQUIA_LIBRE`, el
    comentario de `lib/textos/index.ts` que dice «a medio escribir», y la copia de
-   la landing.
+   la landing. **Escrito y probado el 01/01/2027, sin publicar**: rama local
+   `acequia-prender-ingles`, compuerta en cero y build con `ENABLE_LOCALES=pt,en`.
+   Espera el sí de Jonatan en la sesión de acequia: la variable ya está cargada, así
+   que publicarla lo prende. La etiqueta y la landing quedan para después.
 8. **Jonatan — `ENABLE_LOCALES=pt,en`** en el proyecto `terreno` de Vercel, y
    volver a publicar. Sola, esa variable no prende nada sin el paso 7.
 
@@ -177,14 +180,13 @@ informe leídos, y el resto después.
 
 ### Hallazgos anotados y sin arreglar
 
+Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
+
 - **La landing `acequia.app/en` está en inglés británico** y la app en estadounidense
   desde el 01/01/2027. Vive en el repositorio `acequia-landing`, que desde acá no se
   puede vigilar: ya estaba desincronizada en las funciones y ahora también en la
   ortografía. Pendiente, sin dueño. Si cambian los términos de `TERMINOS_EN_EEUU.md`,
   conviene hacer las dos cosas juntas.
-
-Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
-
 - `components/SugerenciasPanel.tsx` no lo importa nadie y está en castellano fijo.
 - `lib/captacion.ts` redondea cada mes antes de sumar.
 - El comparador de represas no toma el precio de `EconomiaPanel`.
@@ -388,6 +390,13 @@ práctica de la idea 1; el semáforo es la otra.
 
 Las del repo están en `CLAUDE.md`. Éstas salieron del trabajo diario y no están ahí:
 
+- **Un mensaje de error que invita a reintentar algo que nunca va a andar multiplica
+  las llamadas fallidas y esconde el problema real.** El 01/01/2027 caducó la clave del
+  asistente (401) y la pantalla decía «Probá de nuevo»: fueron tres intentos y tres
+  códigos para una sola falla. Antes de escribir «probá de nuevo», preguntate si
+  reintentar puede andar. El criterio del asistente y de la guía está en
+  `lib/asistente/falloDelModelo.ts`: 401, 403 o clave sin cargar dicen «fuera de
+  servicio»; lo demás, que se reintente.
 - **No regenerar `claves.json` ni editar `pt.ts`** mientras haya traducciones
   numeradas sin cargar: cambian los índices.
 - **Turbo da falso verde por caché**: `--force`, y leer «7 successful, 7 total».

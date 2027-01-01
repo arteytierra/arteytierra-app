@@ -9554,6 +9554,8 @@ export const pt: Catalogo = {
   'La pregunta no puede pasar de {tope} caracteres.':
     'A pergunta não pode passar de {tope} caracteres.',
   'Falta el análisis del proyecto.': 'Falta a análise do projeto.',
+  'El asistente está fuera de servicio. Avisanos con el código {codigo}.':
+    'O assistente está fora de serviço. Avise a gente com o código {codigo}.',
   'No se pudo responder ahora. Probá de nuevo; si sigue pasando, avisanos con el código {codigo}.':
     'Não foi possível responder agora. Tente de novo; se continuar acontecendo, avise a gente com o código {codigo}.',
   'El asistente no devolvió una respuesta.': 'O assistente não devolveu uma resposta.',

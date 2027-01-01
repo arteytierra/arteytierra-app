@@ -4,6 +4,7 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { askClaude, type ClaudeMessage } from '@arteytierra/ia/claude';
 import { contextoDelProyecto } from '@/lib/asistente/contexto';
 import { tomarPregunta } from '@/lib/asistente/cupo';
+import { falloDelModelo } from '@/lib/asistente/falloDelModelo';
 import { leerBitacoraDelProyecto } from '@/lib/bitacoraServidor';
 import {
   asistenteHabilitado, promptDelAsistente,
@@ -125,14 +126,8 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     await cupo.devolver();
-    // El detalle va al log de Vercel y no al cliente: el mensaje de error de la
-    // API puede traer fragmentos de la configuración.
-    const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
-    console.error(`[asistente ${ref}]`, e);
-    return err(
-      t => t('No se pudo responder ahora. Probá de nuevo; si sigue pasando, avisanos con el código {codigo}.', { codigo: ref }),
-      502,
-    );
+    const fallo = falloDelModelo(e, 'asistente');
+    return err(fallo.decir, fallo.status);
   }
 
   if (!respuesta) {
