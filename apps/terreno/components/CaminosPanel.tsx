@@ -308,7 +308,7 @@ function PerfilChart({ perfil, color }: { perfil: PerfilElevacion; color: string
       {/* Stats rápidas */}
       <div className="grid grid-cols-4 gap-1.5">
         {[
-          { label: t('Longitud'), value: perfil.longitud_m >= 1000 ? `${formatearDecimales(perfil.longitud_m/1000, 2, locale)}km` : `${formatearNumero(perfil.longitud_m, locale)}m` },
+          { label: t('Largo'), value: perfil.longitud_m >= 1000 ? `${formatearDecimales(perfil.longitud_m/1000, 2, locale)}km` : `${formatearNumero(perfil.longitud_m, locale)}m` },
           { label: t('↑ Subida'), value: `${formatearNumero(perfil.desnivel_pos, locale)}m` },
           { label: t('↓ Bajada'), value: `${formatearNumero(perfil.desnivel_neg, locale)}m` },
           { label: t('Pendiente'), value: `${formatearNumero(perfil.pendiente_media_pct, locale)}%` },

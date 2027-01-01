@@ -87,7 +87,7 @@ export function SombrasPanel({
                 {sombras?.hay_sol ? (
                   <>
                     <Stat label={t('Altura del sol')} value={`${Math.round(sombras.sol.elevacion)}°`} sub={t('sobre el horizonte')} icon="sun" />
-                    <Stat label={t('Azimut')} value={`${Math.round(sombras.sol.azimut)}° ${rumbo(sombras.sol.azimut)}`} sub={t('dirección del sol')} icon="sun" />
+                    <Stat label={t('Azimut')} value={`${Math.round(sombras.sol.azimut)}° ${t(rumbo(sombras.sol.azimut))}`} sub={t('dirección del sol')} icon="sun" />
                   </>
                 ) : (
                   <div className="col-span-2 bg-ink-900/90 text-bone-50 rounded-xl p-3 flex items-center gap-2 text-[11px]">

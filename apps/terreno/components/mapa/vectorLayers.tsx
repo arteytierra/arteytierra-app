@@ -14,7 +14,7 @@ import type { CurvaNivel } from '@/lib/curvasNivel';
 import type { DatosArcoSolar } from '@/lib/arco_solar';
 import { crearIconoLindero, iconoCardinal, iconoSunEvent, iconoNoon } from './iconos';
 import { chaikin } from './smoothing';
-import { useLocale } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 /**
  * Capas vectoriales del mapa (react-leaflet). Extraídas de `MapLeaflet` (Fase 1);
@@ -384,6 +384,7 @@ export function TerrariumLayer({ elevMin, elevMax, onRangoDetectado }: {
 // ─── Arco solar (círculo del horizonte + arcos por fecha + cardinales) ────────
 export function ArcoSolarLayer({ datos }: { datos: DatosArcoSolar }) {
   const locale = useLocale();
+  const t = useTextos();
   const { centro, radio_m, arcos, brujula } = datos;
 
   return (
@@ -410,7 +411,7 @@ export function ArcoSolarLayer({ datos }: { datos: DatosArcoSolar }) {
         <Marker
           key={`arc-dir-${dir}`}
           position={[pos.lat, pos.lng]}
-          icon={iconoCardinal(dir === 'O' ? 'O' : dir)}
+          icon={iconoCardinal(t(dir))}
           interactive={false}
         />
       ))}

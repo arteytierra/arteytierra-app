@@ -511,10 +511,10 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/materiales.ts',            nombre: 'PLANTILLAS_MATERIALES' },
   { rel: 'lib/materiales.ts',            nombre: 'RUBRO' },
   { rel: 'lib/materiales.ts',            nombre: 'SALIDA_TEXTO' },
-  { rel: 'lib/materiales.ts',            nombre: 'FORMA_TEXTO' },
+  { rel: 'lib/materiales.ts',            nombre: 'FORMA_TEXTO', todo: true },
   { rel: 'lib/materiales.ts',            nombre: 'ESTADO_TEXTO' },
   { rel: 'lib/materiales.ts',            nombre: 'ESTADO_QUE_SIGNIFICA' },
-  { rel: 'lib/materiales.ts',            nombre: 'BASE_TEXTO' },
+  { rel: 'lib/materiales.ts',            nombre: 'BASE_TEXTO', todo: true },
   { rel: 'lib/materiales.ts',            nombre: 'CALIDAD_POSTE' },
   { rel: 'lib/materiales.ts',            nombre: 'CALIDAD_ALAMBRE' },
   // Las ocho preguntas del cap. 5 del EFH: la pregunta y cómo la contesta
@@ -522,7 +522,8 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/materiales.ts',            nombre: 'CHECKLIST_EFH5', salvo: ['quien'] },
   { rel: 'lib/etapas.ts',                nombre: 'PLANTILLAS_ETAPAS' },
   { rel: 'lib/etapas.ts',                nombre: 'FACTOR_PERMANENCIA' },
-  { rel: 'lib/etapas.ts',                nombre: 'FACTOR_EN_ORACION' },
+  { rel: 'lib/etapas.ts',                nombre: 'FACTOR_EN_ORACION', todo: true },
+  { rel: 'lib/viento.ts',                nombre: 'RUMBOS', todo: true },
   { rel: 'lib/etapas.ts',                nombre: 'CLASE_TEXTO' },
   // El nombre de cada obra del proyecto, que el plan imprime en su lista. Está
   // escrito adentro de la función y no en una tabla, así que entra acá por el
@@ -586,7 +587,7 @@ const BLOQUES_INDIRECTOS: Array<{
   // nuevo: `rumboEnPalabras` es una **función** de módulo, no una tabla, y
   // entra por lo mismo que `rotuloEstado` --se evalúa al importar el archivo
   // y devuelve el castellano, que el uso envuelve con `t()`--.
-  { rel: 'components/ZonificacionGuiadaBloque.tsx', nombre: 'rumboEnPalabras' },
+  { rel: 'components/ZonificacionGuiadaBloque.tsx', nombre: 'rumboEnPalabras', todo: true },
   // Para qué sirve cada ancho de retiro ribereño. El `id` se guarda y el
   // `para` es lo único que se muestra.
   { rel: 'lib/emplazamiento.ts',         nombre: 'BUFFERS_CAUCE' },
@@ -791,7 +792,7 @@ const BLOQUES_INDIRECTOS: Array<{
   // traductor es un hook y una tabla del módulo no puede llamarlo.
   { rel: 'components/KeylinePanel.tsx',            nombre: 'VEREDICTO' },
   { rel: 'components/KeylinePanel.tsx',            nombre: 'ERRORES' },
-  { rel: 'components/ValidacionPatronBloque.tsx',  nombre: 'FILA' },
+  { rel: 'components/ValidacionPatronBloque.tsx',  nombre: 'FILA', salvo: ['clase'], todo: true },
   { rel: 'components/ValidacionPatronBloque.tsx',  nombre: 'DESTINO' },
   // 2d-23 · el camellón. `AVISOS` son las plantillas del contrato
   // `AvisoCalculo`; `FALTA` son las tres cláusulas de lo que falta, que son
@@ -824,9 +825,7 @@ const BLOQUES_INDIRECTOS: Array<{
   // rango de altura y lo que cada uno hace en la barrera. No son un aviso ni
   // un rótulo de menú: son el contenido de una lista que el panel imprime, y
   // se traducen en el borde porque la tabla es de módulo y no puede llamar al
-  // traductor. La sigla del rumbo de la rosa, en cambio, **no** entra acá y
-  // no es un olvido: es dato que `azimutDeRumbo` vuelve a leer. Las dos cosas
-  // las mira `tests/unit/diseno/cortinasIdioma.test.ts`.
+  // traductor. Las mira `tests/unit/diseno/cortinasIdioma.test.ts`.
   { rel: 'lib/cortinas.ts',              nombre: 'ESTRATOS_CORTINA' },
   // 2d-26 · la sombra para el ganado. `AVISOS` son plantillas, como las del
   // balance, el sol, la bioconstrucción y los criterios de obra: en este motor

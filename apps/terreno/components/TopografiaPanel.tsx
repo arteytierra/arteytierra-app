@@ -154,8 +154,8 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
 
           {/* Tarjetas de resumen */}
           <div className="grid grid-cols-2 gap-2">
-            <TopoCard label={t('Elevación mín.')} value={`${formatearDecimales(datos.elev_min, 0, locale)} m`}  sub="s.n.m." />
-            <TopoCard label={t('Elevación máx.')} value={`${formatearDecimales(datos.elev_max, 0, locale)} m`}  sub="s.n.m." />
+            <TopoCard label={t('Elevación mín.')} value={`${formatearDecimales(datos.elev_min, 0, locale)} m`}  sub={t('s.n.m.')} />
+            <TopoCard label={t('Elevación máx.')} value={`${formatearDecimales(datos.elev_max, 0, locale)} m`}  sub={t('s.n.m.')} />
             <TopoCard label={t('Desnivel')}        value={`${formatearDecimales(datos.desnivel, 1, locale)} m`} sub={t('max − min')} />
             <TopoCard label={t('Elev. media')}     value={`${formatearDecimales(datos.elev_media, 0, locale)} m`}
                       sub={datos.base === 'grilla_densa' ? t('del predio') : t('de la muestra')} />
@@ -188,9 +188,9 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
                 <span className="text-ink-700/60">{t('Dirección escurrimiento')}</span>
                 <p className="font-mono font-bold text-sm text-ink-900 flex items-center gap-1">
                   <ArrowDown className="w-3 h-3 text-water-500" />
-                  {datos.orientacion}
+                  {t(datos.orientacion)}
                 </p>
-                <p className="text-ink-700/50">{t('agua fluye hacia {rumbo}', { rumbo: datos.orientacion })}</p>
+                <p className="text-ink-700/50">{t('agua fluye hacia {rumbo}', { rumbo: t(datos.orientacion) })}</p>
               </div>
             </div>
 

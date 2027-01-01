@@ -287,7 +287,7 @@ describe('las tablas de rótulos del sol', () => {
     expect(pt('Sep · Oct · Nov')).toBe('Set · Out · Nov');
   });
 
-  it('LA ROSA: EL NOMBRE LARGO SE TRADUCE Y LA SIGLA NO', () => {
+  it('LA ROSA: EL NOMBRE LARGO SE TRADUCE Y LA SIGLA SE GUARDA EN CASTELLANO', () => {
     expect(ORIENTACIONES).toHaveLength(16);
     // Once de las dieciséis cambian; las cinco que no llevan «este» ni «sur»
     // adentro se escriben igual.
@@ -296,7 +296,7 @@ describe('las tablas de rótulos del sol', () => {
     expect(pt('Estenordeste')).toBe('Lés-nordeste');
     expect(pt('Sur')).toBe('Sul');
 
-    // Y la sigla NO se traduce, porque `azimutDeRumbo` la vuelve a leer: la
+    // Y la sigla no se traduce en el dato, porque `azimutDeRumbo` la vuelve a leer: la
     // sigla portuguesa de «Lés-nordeste» sería LNE, y una cortina orientada
     // con eso apuntaría al norte.
     for (const o of ORIENTACIONES) expect(RUMBOS).toContain(o.corto);

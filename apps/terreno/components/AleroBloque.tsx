@@ -16,15 +16,11 @@
  * plantilla castellana más los valores— y se cierran acá con `traducirAviso`.
  * El contrato y el porqué están en `lib/aviso.ts`.
  *
- * Tres cosas de esta pantalla no se traducen:
+ * Dos cosas de esta pantalla no se traducen:
  *
  * 1. **Las siete fuentes** (`control.fuentes`). Son citas: una cita traducida
  *    deja de poder buscarse, que es para lo único que está.
- * 2. **Los rumbos cortos** de la tabla de dieciséis (`f.corto`, `o.corto`).
- *    Son la rosa de los vientos, y en acequia la rosa es un dato: hay código
- *    que la vuelve a leer. El nombre largo —«Nornoroeste»— sí se traduce,
- *    porque ése sólo se muestra.
- * 3. **Los grados, las horas y los porcentajes.** Números.
+ * 2. **Los grados, las horas y los porcentajes.** Números.
  *
  * Y una regla de la casa que acá aparece cuatro veces: **una oración traducida
  * tiene un solo énfasis**. Donde el castellano mezclaba `<strong>` con
@@ -188,8 +184,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
                     : 'px-2 py-1 rounded-lg text-[10px] bg-bone-100 text-ink-700 hover:bg-bone-200'
                 }
               >
-                {/* El rumbo corto es dato: la rosa de los vientos se parsea. */}
-                {o.corto}
+                {t(o.corto)}
               </button>
             );
           })}
@@ -258,7 +253,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
                     : 'w-8 text-[10px] text-ink-700/60 text-right'
                 }
               >
-                {f.corto}
+                {t(f.corto)}
               </span>
               <div className="flex-1 h-3 bg-bone-100 rounded-sm overflow-hidden">
                 <div

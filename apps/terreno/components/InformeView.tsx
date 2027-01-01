@@ -25,7 +25,7 @@ import {
   CONSECUENCIA, confianzaDelMapa, ladoEquivalenteKm,
   ROTULO_CONFIANZA, ROCA_NO_ES_MATERIAL_PARENTAL, FUENTE_MACROSTRAT,
 } from '@/lib/rocaMadre';
-import { formatearMoneda, formatearPrecio, notasDePrecio, rubrosSinPrecio } from '@/lib/economia';
+import { conceptoDelRubro, formatearMoneda, formatearPrecio, notasDePrecio, rubrosSinPrecio } from '@/lib/economia';
 import { volumenM3, volumenEnLitros } from '@/lib/unidades';
 import { ROTULO_CLASE, titulo, ubicacionTexto, cantidadTexto, RADIO_CULTIVO_KM, RADIO_INFRAESTRUCTURA_KM } from '@/lib/contextoActual';
 import {
@@ -389,11 +389,11 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 <div className="mt-4">
                   <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2">{t('Linderos')}</p>
                   {/* Azimut y rumbo son datos de replanteo (`catastro.rumbos`);
-                      sin ese plan el informe lista sólo tramo y longitud. */}
+                      sin ese plan el informe lista sólo tramo y largo. */}
                   <Table
                     head={datos.sinRumbos
-                      ? [t('Tramo'), t('Longitud')]
-                      : [t('Tramo'), t('Longitud'), t('Azimut'), t('Rumbo cuadrantal')]}
+                      ? [t('Tramo'), t('Largo')]
+                      : [t('Tramo'), t('Largo'), t('Azimut'), t('Rumbo cuadrantal')]}
                     rows={metricas.linderos.map(l => datos.sinRumbos
                       ? [`M${l.desde} → M${l.hasta}`, formatearMetros(l.longitud, locale)]
                       : [
@@ -496,10 +496,10 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               <StatBlock label={t('ETP Hargreaves')} value={`${formatearNumero(datos.clima.etp_anual_mm, locale)} mm`} sub={t('anual')} />
               {datos.clima.rh_anual_pct !== undefined
                 ? <StatBlock label={t('Humedad rel.')} value={`${formatearNumero(datos.clima.rh_anual_pct, locale)}%`} sub={t('media anual')} />
-                : <StatBlock label={t('Viento ppal.')} value={datos.clima.viento_dir_ppal} sub={t('dirección')} />}
+                : <StatBlock label={t('Viento ppal.')} value={t(datos.clima.viento_dir_ppal)} sub={t('dirección')} />}
               {datos.clima.rad_anual_kwh !== undefined && <StatBlock label={t('Radiación')} value={`${formatearNumero(datos.clima.rad_anual_kwh, locale)}`} sub={t('kWh/m²/día')} />}
               {datos.clima.gdd_anual !== undefined && <StatBlock label={t('GDD (base 10)')} value={`${formatearNumero(datos.clima.gdd_anual, locale)}`} sub={t('grados-día anuales')} />}
-              {datos.clima.viento_medio_ms !== undefined && <StatBlock label={t('Viento')} value={`${datos.clima.viento_dir_ppal}`} sub={t('{v} m/s medio', { v: datos.clima.viento_medio_ms })} />}
+              {datos.clima.viento_medio_ms !== undefined && <StatBlock label={t('Viento')} value={t(datos.clima.viento_dir_ppal)} sub={t('{v} m/s medio', { v: datos.clima.viento_medio_ms })} />}
               {datos.clima.amplitud_anual_c !== undefined && <StatBlock label={t('Amplitud térmica')} value={`${formatearNumero(datos.clima.amplitud_anual_c, locale)}°C`} sub={t('media diaria')} />}
             </div>
             <Table
@@ -511,7 +511,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 `${m.balance_mm > 0 ? '+' : ''}${formatearNumero(m.balance_mm, locale)}`,
                 `${formatearNumero(m.tmean_c, locale)}°`,
                 m.rh_pct !== undefined ? `${formatearNumero(m.rh_pct, locale)}%` : '—',
-                m.viento_dir ? `${m.viento_dir} ${formatearNumero(m.viento_ms, locale)}` : `${formatearNumero(m.viento_ms, locale)}`,
+                m.viento_dir ? `${t(m.viento_dir)} ${formatearNumero(m.viento_ms, locale)}` : `${formatearNumero(m.viento_ms, locale)}`,
               ])}
               colAlign={['left', 'right', 'right', 'right', 'right', 'right', 'right']}
             />
@@ -1566,8 +1566,8 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
         {datos.topo && (
           <Section numero={sec.topo!} titulo={t('Topografía')}>
             <div className="grid grid-cols-4 gap-3 mb-4">
-              <StatBlock label={t('Elev. mínima')} value={`${formatearDecimales(datos.topo.elev_min, 0, locale)} m`} sub="s.n.m." />
-              <StatBlock label={t('Elev. máxima')} value={`${formatearDecimales(datos.topo.elev_max, 0, locale)} m`} sub="s.n.m." />
+              <StatBlock label={t('Elev. mínima')} value={`${formatearDecimales(datos.topo.elev_min, 0, locale)} m`} sub={t('s.n.m.')} />
+              <StatBlock label={t('Elev. máxima')} value={`${formatearDecimales(datos.topo.elev_max, 0, locale)} m`} sub={t('s.n.m.')} />
               <StatBlock label={t('Desnivel')} value={`${formatearDecimales(datos.topo.desnivel, 1, locale)} m`} sub={t('máx − mín')} />
               <StatBlock label={t('Pendiente general')} value={`${formatearDecimales(datos.topo.pendiente_pct, 1, locale)}%`}
                          sub={t('{grados}° · de la punta más alta a la más baja', { grados: formatearDecimales(datos.topo.pendiente_grados, 1, locale) })} />
@@ -1575,8 +1575,8 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             <div className="grid grid-cols-2 gap-3 mb-4">
               <StatBlock label={t('Elev. media')} value={`${formatearDecimales(datos.topo.elev_media, 0, locale)} m`}
                          sub={datos.topo.base === 'grilla_densa' ? t('de las celdas del predio') : t('de los puntos muestreados')} />
-              <StatBlock label={t('Escurrimiento')} value={datos.topo.orientacion}
-                         sub={t('fluye hacia el {rumbo}', { rumbo: datos.topo.orientacion })} />
+              <StatBlock label={t('Escurrimiento')} value={t(datos.topo.orientacion)}
+                         sub={t('fluye hacia el {rumbo}', { rumbo: t(datos.topo.orientacion) })} />
             </div>
             {/* De qué está hablando la tabla de arriba. Un informe que dice
                 «Elev. máxima 391 m» sin decir que salió de diecisiete puntos es
@@ -2049,7 +2049,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 [t('Material'), t(datos.redAgua.material)],
                 [t('Diámetro nominal'), `DN ${datos.redAgua.diametro}`],
                 [t('Caudal de diseño'), traducirAviso(t, avisoGuardado(datos.redAgua.caudal))],
-                [t('Longitud'), `${formatearNumero(datos.redAgua.longitud_m, locale)} m`],
+                [t('Largo'), `${formatearNumero(datos.redAgua.longitud_m, locale)} m`],
                 ...(datos.redAgua.bomba_kw != null ? [[t('Bombeo requerido'), `${formatearNumero(datos.redAgua.bomba_kw, locale)} kW`]] : []),
               ]}
               colAlign={['left', 'right']}
@@ -2112,7 +2112,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                          sub={t('neto · {mes}', { mes: t(datos.riego.mes_pico) })} />
               <StatBlock label={t('Caudal continuo')} value={`${formatearNumero(datos.riego.caudal_continuo_ls, locale)} L/s`} sub={t('nodo de consumo (red)')} />
               <StatBlock label={t('Volumen anual')} value={`${formatearNumero(datos.riego.volumen_anual_m3, locale)} m³`} sub={t('bruto de riego')} />
-              <StatBlock label={t('Turno de riego')} value={`c/${formatearNumero(datos.riego.intervalo_dias, locale)} d`}
+              <StatBlock label={t('Turno de riego')} value={t('c/{dias} d', { dias: formatearNumero(datos.riego.intervalo_dias, locale) })}
                          sub={t('lámina {mm} mm', { mm: datos.riego.lamina_neta_mm })} />
             </div>
             <Table
@@ -2230,11 +2230,12 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
         {/* ── Presupuesto y retorno ── */}
         {datos.economia && (
           <Section numero={sec.economia!} titulo={t('Presupuesto y retorno')}>
-            {/* El concepto de cada rubro es del usuario: se guarda como quedó escrito. */}
+            {/* El concepto que escribió una persona sale como lo escribió. El que puso
+                la app, en el idioma de quien lee: ver `conceptoDelRubro`. */}
             <Table
               head={[t('Concepto'), t('Cantidad'), t('Precio'), t('Subtotal')]}
               rows={datos.economia.rubros.map(r => [
-                r.concepto || '—',
+                conceptoDelRubro(t, r) || '—',
                 `${formatearNumero(r.cantidad, locale)} ${t(r.unidad)}`,
                 r.precioUnit === 0 ? t('sin precio') : formatearPrecio(r.precioUnit, datos.economia!.moneda, locale),
                 r.precioUnit === 0 ? '—' : formatearMoneda(r.subtotal, datos.economia!.moneda, locale),
@@ -2474,9 +2475,9 @@ function ResumenEjecutivo({ datos, metricas }: { datos: InformeData; metricas: M
     const p = datos.topo.pendiente_pct;
     // «General»: desnivel entre las dos puntas sobre su distancia. Ver el
     // comentario de `pendiente_pct` en `lib/topografia.ts`.
-    // La orientación es una sigla de la rosa (N, NNE, SO…) y es dato: viaja
-    // tal cual. Lo que se traduce es el aviso de que falta.
-    ind.push({ label: t('Pendiente general'), value: `${formatearDecimales(p, 1, locale)} %`, sub: datos.topo.orientacion ?? t('orientación s/d'), tono: p > 15 ? 'alert' : p > 8 ? 'warn' : 'ok' });
+    // La orientación es una sigla de la rosa (N, NNE, SO…): se guarda en
+    // castellano, porque `azimutDeRumbo` la vuelve a leer, y se traduce acá.
+    ind.push({ label: t('Pendiente general'), value: `${formatearDecimales(p, 1, locale)} %`, sub: datos.topo.orientacion ? t(datos.topo.orientacion) : t('orientación s/d'), tono: p > 15 ? 'alert' : p > 8 ? 'warn' : 'ok' });
   }
   if (datos.suelo) {
     const aw = datos.suelo.agua_util.total_mm_100;

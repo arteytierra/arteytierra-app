@@ -30,10 +30,10 @@ import { useLocale, useFalla, useOracion, useTextos, useTextosRicos } from '@/li
  *    las citas, como `FUENTE_ESCALADO_LINEAL`: una cita traducida deja de poder
  *    buscarse, que es para lo único que está. Lo que la app le agrega alrededor
  *    —«precipitación calibrada con…»— sí, y lo hace `decirFuente`.
- * 2. **Los rumbos de la rosa** —`m.viento_dir`, `datos.viento_dir_ppal`—. Se
- *    usan como dato: `azimutDeRumbo` los vuelve a leer para orientar una
- *    cortina. En portugués se escriben igual, pero el motivo para no tocarlos
- *    no es que coincidan: es que alguien los lee.
+ * 2. **Los rumbos de la rosa, en el dato** —`m.viento_dir`,
+ *    `datos.viento_dir_ppal`—: `azimutDeRumbo` los vuelve a leer para orientar
+ *    una cortina. Se traducen al escribirlos en la pantalla, porque en inglés
+ *    «ONO» no es un rumbo y el oeste es W.
  *
  * Y una que sí, por la puerta de al lado: **los nombres de los meses y la
  * clase de aridez** salen de `lib/clima.ts` y se traducen *acá*, en el borde,
@@ -350,9 +350,8 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
             {datos.rad_anual_kwh !== undefined && (
               <StatCard icon={<Sun className="w-3.5 h-3.5" />}    label={t('Radiación')}      value={`${formatearNumero(datos.rad_anual_kwh, locale)}`}        sub={t('kWh/m²/día')} color="sun" />
             )}
-            {/* El rumbo NO pasa por `t()`: lo vuelve a leer `azimutDeRumbo`
-                para orientar una cortina. Ver el docblock de arriba. */}
-            <StatCard icon={<Wind className="w-3.5 h-3.5" />}    label={t('Viento ppal.')}   value={datos.viento_dir_ppal}          sub={datos.viento_medio_ms !== undefined ? t('{ms} m/s medio', { ms: datos.viento_medio_ms }) : t('dirección')} color="moss" />
+            {/* El rumbo se traduce acá y no en el dato. Ver el docblock de arriba. */}
+            <StatCard icon={<Wind className="w-3.5 h-3.5" />}    label={t('Viento ppal.')}   value={t(datos.viento_dir_ppal)}          sub={datos.viento_medio_ms !== undefined ? t('{ms} m/s medio', { ms: datos.viento_medio_ms }) : t('dirección')} color="moss" />
           </div>
 
           {/* Una dirección predominante sin su concentración engaña: un predio
@@ -367,7 +366,7 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
                   partirla en tres literales la volvía intraducible. El énfasis
                   marcado es el número. */}
               {tr('La rosa del viento está partida (concentración *{valor}* de 1): el viento no entra siempre por el mismo lado, así que «{rumbo}» es un promedio de direcciones distintas. Mirá la columna de dirección mes a mes, y para orientar una cortina usá la pestaña Cortinas, que lee el trimestre más frío.',
-                  { valor: datos.viento_concentracion, rumbo: datos.viento_dir_ppal },
+                  { valor: datos.viento_concentracion, rumbo: t(datos.viento_dir_ppal) },
                   (x) => <b className="tabular-nums">{x}</b>)}
             </p>
           )}
@@ -751,14 +750,14 @@ function RosaVientos({ meses }: { meses: MesDato[] }) {
         {meses.map((m, i) => {
           const intensidad = m.viento_ms / maxV; // 0..1
           return (
-            <div key={i} className="flex flex-col items-center gap-0.5 py-1 rounded-lg bg-bone-50" title={`${t(m.mes)}: ${m.viento_dir ?? '—'} · ${formatearNumero(m.viento_ms, locale)} m/s${m.viento_max_ms ? ` (${t('máx')} ${formatearNumero(m.viento_max_ms, locale)})` : ''}`}>
+            <div key={i} className="flex flex-col items-center gap-0.5 py-1 rounded-lg bg-bone-50" title={`${t(m.mes)}: ${m.viento_dir ? t(m.viento_dir) : '—'} · ${formatearNumero(m.viento_ms, locale)} m/s${m.viento_max_ms ? ` (${t('máx')} ${formatearNumero(m.viento_max_ms, locale)})` : ''}`}>
               <span className="text-[9px] text-ink-700/60 font-medium">{t(m.mes)}</span>
               {/* Flecha de procedencia del viento */}
               <svg viewBox="0 0 24 24" className="w-5 h-5" style={{ transform: `rotate(${(m.viento_dir_deg ?? 0)}deg)` }}>
                 <path d="M12 3 L12 21 M12 3 L8 8 M12 3 L16 8" stroke="#2E7D32" strokeWidth={2} fill="none"
                   strokeLinecap="round" strokeLinejoin="round" opacity={0.4 + intensidad * 0.6} />
               </svg>
-              <span className="text-[9px] font-semibold text-moss-900">{m.viento_dir ?? '—'}</span>
+              <span className="text-[9px] font-semibold text-moss-900">{m.viento_dir ? t(m.viento_dir) : '—'}</span>
               <span className="text-[8px] font-mono text-ink-700/50">{formatearNumero(m.viento_ms, locale)}</span>
             </div>
           );

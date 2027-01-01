@@ -63,7 +63,7 @@ export function PoligonoPanel({ metricas, rumbosBloqueados = false, onDesbloquea
             <thead>
               <tr className="border-b border-bone-200">
                 <th className="text-left px-3 py-1.5 text-ink-700/60 font-medium">{t('Tramo')}</th>
-                <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">{t('Longitud')}</th>
+                <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">{t('Largo')}</th>
                 <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">{t('Az.')}</th>
                 <th className="text-right px-3 py-1.5 text-ink-700/60 font-medium">{t('Rumbo')}</th>
               </tr>

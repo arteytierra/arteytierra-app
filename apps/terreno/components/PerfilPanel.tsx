@@ -177,7 +177,7 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
             style={{ left: `calc(${(hover.x / W) * 100}% + 6px)`, transform: hover.x > W * 0.7 ? 'translateX(-100%)' : undefined }}
           >
             <div>{hover.dist >= 1000 ? `${formatearDecimales(hover.dist / 1000, 2, locale)} km` : `${Math.round(hover.dist)} m`}</div>
-            <div className="text-sun-300">{formatearNumero(Math.round(hover.elev), locale)} m s.n.m.</div>
+            <div className="text-sun-300">{t('{cota} m s.n.m.', { cota: formatearNumero(Math.round(hover.elev), locale) })}</div>
             <div style={{ color: colorPendiente(hover.pend) }}>{t('{pend}% local', {
               pend: formatearDecimales(hover.pend, 1, locale),
             })}</div>

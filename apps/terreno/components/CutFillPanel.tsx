@@ -1032,7 +1032,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                   unidadVol === u.id ? 'border-moss-700 bg-moss-700 text-bone-50' : 'border-bone-300 text-ink-700/65 hover:border-ink-400'
                 }`}
               >
-                {u.label}
+                {t(u.label)}
               </button>
             ))}
           </div>

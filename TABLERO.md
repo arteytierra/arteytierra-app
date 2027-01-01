@@ -134,11 +134,14 @@ poco. En orden:
    (01/01/2027): siete preguntas y un informe entero de un predio inventado.
    Faltan las capturas de los tres paneles, que las saca Jonatan; al final del
    archivo dice cuáles, y ese bloque se borra antes de mandarlo.
-   **Generarlo mostró restos en castellano que ninguna prueba ve**, a corregir
-   antes de prender: los rumbos del viento (ONO), «s.n.m.», «c/8 d»,
-   «suministrado», los rubros del presupuesto, tres peldaños de la escala en la
-   etapa 1, y «Longitud» del lindero, que sale *Longitude* y es *Length* (pasa
-   también en Caminos: son dos sentidos con una sola clave).
+   Generarlo mostró restos en castellano que ninguna prueba veía —rumbos,
+   «s.n.m.», «c/8 d», rubros, palabras sueltas—. **Corregidos el 01/01/2027**, y
+   el informe del paquete regenerado. Eran siglas y palabras en minúscula, que la
+   red de `textos.test.ts` descarta porque se parecen a un id: una tabla con
+   rótulos así se declara con `todo: true`. Varios estaban también **publicados
+   en portugués** («fornecido», «estruturas», *Longitude* por *Comprimento*). El
+   rumbo se guarda en castellano y se traduce al escribirlo; en un aviso va en
+   `rotulos`, nunca en `datos`.
 5. **Sesión — aplicar las correcciones**, primero al glosario y después al
    catálogo. **Trabado en el 3 y el 4**: sin lector no hay correcciones.
 6. **Ver los paneles con resultados en inglés**, que piden sesión. En local:

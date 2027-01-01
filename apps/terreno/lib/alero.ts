@@ -218,12 +218,9 @@ export const DOY_SOLSTICIOS: readonly [number, number] = [172, 355];
 /**
  * El nombre largo de cada punta de la rosa, en el orden de `RUMBOS`.
  *
- * Es lo único de la rosa que se traduce, y por eso está declarado aparte: el
- * rótulo corto —«NNO»— es **dato**, porque `azimutDeRumbo` lo vuelve a leer
- * para orientar una cortina, y el largo —«Nornoroeste»— sólo se muestra. Si
- * los dos vivieran en la misma tabla, el guardia de cobertura exigiría una
- * traducción para las dieciseis siglas, y una sigla traducida es justamente lo
- * que rompería el parseo.
+ * El rótulo corto —«NNO»— además de mostrarse es **dato**: `azimutDeRumbo` lo
+ * vuelve a leer para orientar una cortina. Por eso los dos se guardan en
+ * castellano y se traducen recién al escribirlos en la pantalla.
  */
 const NOMBRE_ORIENTACION = [
   'Norte', 'Nornordeste', 'Noreste', 'Estenordeste',

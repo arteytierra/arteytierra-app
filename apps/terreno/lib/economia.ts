@@ -118,6 +118,24 @@ export const RENGLONES_DEL_PROYECTO = {
 
 export type ClaveDeRenglon = keyof typeof RENGLONES_DEL_PROYECTO;
 
+/**
+ * El concepto de un renglón, en el idioma de quien lee.
+ *
+ * Sólo el que sigue como lo escribió la app en castellano; el que tocó una
+ * persona sale tal cual. El del caño lleva el diámetro y la presión adentro, así
+ * que se reconoce por la plantilla y no por el texto.
+ */
+export function conceptoDelRubro(
+  t: (es: string, valores?: Record<string, string>) => string,
+  r: { concepto: string; clave?: ClaveDeRenglon },
+): string {
+  if (!r.clave) return r.concepto;
+  const { concepto } = RENGLONES_DEL_PROYECTO[r.clave];
+  if (r.concepto === concepto) return t(concepto);
+  const cano = r.clave === 'caneria' ? /^Cañería (.+) PN (\S+)$/.exec(r.concepto) : null;
+  return cano ? t(concepto, { diametro: cano[1]!, presion: cano[2]! }) : r.concepto;
+}
+
 export interface RubroPresupuesto {
   id:         string;
   categoria:  string;

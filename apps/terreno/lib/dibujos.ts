@@ -204,7 +204,7 @@ export function medidasDibujo(d: ElementoDibujo, locale?: Locale): MedidaDibujo[
   switch (d.tipo) {
     case 'linea':
     case 'curva':
-      return [{ label: 'Longitud', valor: formatearLongitud(longitudLineaM(d.vertices), locale) }];
+      return [{ label: 'Largo', valor: formatearLongitud(longitudLineaM(d.vertices), locale) }];
     case 'cota': {
       const [a, b] = d.vertices;
       if (!a || !b) return [];
@@ -227,7 +227,7 @@ export function medidasDibujo(d: ElementoDibujo, locale?: Locale): MedidaDibujo[
       const [a, b] = d.vertices;
       if (!a || !b) return [];
       return [
-        { label: 'Longitud', valor: formatearLongitud(distanciaMetros(a.lat, a.lng, b.lat, b.lng), locale) },
+        { label: 'Largo', valor: formatearLongitud(distanciaMetros(a.lat, a.lng, b.lat, b.lng), locale) },
         { label: 'Azimut',   valor: `${formatearDecimales(azimutGrados(a.lat, a.lng, b.lat, b.lng), 1, locale)}°` },
       ];
     }

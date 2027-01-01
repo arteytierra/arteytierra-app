@@ -89,7 +89,7 @@ Read it as if it were about your own land. Stop wherever you have to read a sent
 
 Four things to know first:
 
-- **Some Spanish is still showing.** We have already noted it, so you can skip it: the wind directions *ONO* and *O* (WNW and W), *s.n.m.* (above sea level), the three lines of the budget, *c/8 d* (every 8 days), *suministrado* in the list of materials, the three Spanish words in Stage 1 of the master plan, and the world-analogues list and some source notes, which are in Spanish for now. The column headed “Longitude” in the table of boundary sides should say “Length”.
+- **Some Spanish is left on purpose.** The list of world analogues and some source notes are in Spanish. You can skip them.
 - **Chapter 5 is nearly empty.** In a real report it describes the ecosystem and the people of the place. That part exists only in Spanish today, so there is nothing for you to read there.
 - **Phrases in quotation marks from American manuals** are quotations. They stay as they are.
 - **Keyline** is a method of laying out water and cultivation on a slope, developed by P. A. Yeomans in Australia. Its terms (*keyline*, *keypoint*) are his.
@@ -122,7 +122,7 @@ Overview
 Points to consider
 
 - This may be expansive soil: water works here do not run level. The design published for this soil is the broadbed with a graded furrow, between 0.4 and 0.8%, which ends in field drains and grassed waterways; the furrow takes away the excess and prevents waterlogging, and the top of the broadbed is what keeps moisture. A level ditch does the opposite. Details in “Soil analysis”.
-- semi-arid climate: water storage still comes first, but on this soil it is stored in a dam or a tank and not in level works. The keyline pattern is just as useful, with the drift on a slope to move the water, not to hold it.
+- The climate is semi-arid: water storage still comes first, but on this soil it is stored in a dam or a tank and not in level works. The keyline pattern is just as useful, with the drift on a slope to move the water, not to hold it.
 - Frost risk (Jun, Jul, Aug): choose species and sowing dates to match.
 - Hydrologic group D: the table gives it low infiltration all year round, and this soil infiltrates much more when freshly cracked and much less when sealed. The annual runoff that comes out of that is on the optimistic side; size the storage with that margin.
 - Historical dry spell of 63 days: plan a water reserve for the critical period.
@@ -160,7 +160,7 @@ Contents
 
 Boundary sides
 
-| Section | Longitude | Azimuth | Quadrant bearing |
+| Section | Length | Azimuth | Quadrant bearing |
 |---|---|---|---|
 | M1 → M2 | 479.9 m | 82.0° | N 82.0° E |
 | M2 → M3 | 503.4 m | 173.7° | S 6.3° E |
@@ -193,7 +193,7 @@ Beck et al. (2023), the same 1 km map read in three periods. The future is the i
 - Rel. humidity: 66% · annual mean
 - Radiation: 5.14 · kWh/m²/day
 - GDD (base 10): 1,985 · growing degree days per year
-- Wind: ONO · 4.1 m/s mean
+- Wind: WNW · 4.1 m/s mean
 - Temperature range: 13°C · daily mean
 
 | Month | Precip. | PET | P − PET | Mean T | RH | Wind |
@@ -201,15 +201,15 @@ Beck et al. (2023), the same 1 km map read in three periods. The future is the i
 | Jan | 40.3 | 212.5 | -172.2 | 24.2° | 48% | N 4.5 |
 | Feb | 65.8 | 156.9 | -91.1 | 22.4° | 56% | E 4.5 |
 | Mar | 52.1 | 130 | -77.9 | 19.1° | 61% | E 4.1 |
-| Apr | 31.5 | 81.5 | -50 | 14.9° | 67% | ONO 3.7 |
-| May | 28.5 | 51 | -22.5 | 10.1° | 75% | O 3.6 |
-| Jun | 56.4 | 34.5 | +21.9 | 7.3° | 84% | ONO 3.8 |
-| Jul | 44 | 36.8 | +7.2 | 6.2° | 85% | ONO 3.8 |
-| Aug | 42.5 | 52.7 | -10.2 | 7° | 79% | ONO 4.1 |
-| Sep | 40.8 | 83.7 | -42.9 | 10.6° | 71% | ONO 4.2 |
-| Oct | 44 | 131.8 | -87.7 | 14.6° | 62% | ONO 4.2 |
-| Nov | 61.8 | 167.8 | -106 | 18.6° | 56% | ONO 4.3 |
-| Dec | 59.2 | 198.3 | -139.1 | 21.2° | 52% | ONO 4.4 |
+| Apr | 31.5 | 81.5 | -50 | 14.9° | 67% | WNW 3.7 |
+| May | 28.5 | 51 | -22.5 | 10.1° | 75% | W 3.6 |
+| Jun | 56.4 | 34.5 | +21.9 | 7.3° | 84% | WNW 3.8 |
+| Jul | 44 | 36.8 | +7.2 | 6.2° | 85% | WNW 3.8 |
+| Aug | 42.5 | 52.7 | -10.2 | 7° | 79% | WNW 4.1 |
+| Sep | 40.8 | 83.7 | -42.9 | 10.6° | 71% | WNW 4.2 |
+| Oct | 44 | 131.8 | -87.7 | 14.6° | 62% | WNW 4.2 |
+| Nov | 61.8 | 167.8 | -106 | 18.6° | 56% | WNW 4.3 |
+| Dec | 59.2 | 198.3 | -139.1 | 21.2° | 52% | WNW 4.4 |
 
 Frosts: Approximate frost-free period: Sep–May (~9 months). Months at risk: Jun, Jul, Aug.
 
@@ -305,8 +305,8 @@ Outreach content derived from the climate and the location. For guidance only �
 
 #### 6. Topography
 
-- Min. elev.: 601 m · s.n.m.
-- Max. elev.: 629 m · s.n.m.
+- Min. elev.: 601 m · a.s.l.
+- Max. elev.: 629 m · a.s.l.
 - Elevation difference: 28.1 m · max − min
 - Overall slope: 5.8% · 3.3° · from the highest point to the lowest
 - Mean elev.: 615 m · of the points sampled
@@ -498,7 +498,7 @@ Monthly balance: SCS + evaporation (PET) + infiltration − demand, converged to
 - Peak requirement: 6.67 mm/d · net · Jan
 - Continuous flow: 1.286 L/s · consumption node (network)
 - Annual volume: 17,136 m³ · gross irrigation
-- Irrigation interval: c/8 d · depth 55 mm
+- Irrigation interval: every 8 d · depth 55 mm
 
 | Parameter | Value |
 |---|---|
@@ -542,9 +542,9 @@ Indicative estimate. Each rate travels with its source and its published range a
 
 | Item | Quantity | Price | Subtotal |
 |---|---|---|---|
-| Alambrado perimetral | 2,023 m | US$ 10.30 | US$ 20,837 |
-| Conjuntos de esquina | 5 u | no price | — |
-| Instalación de riego | 1.5 ha | no price | — |
+| Perimeter fence | 2,023 m | US$ 10.30 | US$ 20,837 |
+| Corner assemblies | 5 no. | no price | — |
+| Irrigation installation | 1.5 ha | no price | — |
 
 - Partial investment: US$ 20,837 · 2 lines have no price
 
@@ -627,7 +627,7 @@ It is not the budget. The budget gives prices; this gives **quantity, where that
 
 Fences
 
-- Line posts (every 6.10 m at most): 327 u
+- Line posts (every 6.10 m at most): 327 no.
 - Measured as: per unit
 
 Where it comes from: 2023 m of fence / 6.10 m of maximum published spacing = 332 spans (and the fence returns to its start, so there are as many posts as spans), minus the 5 corners, which have a braced assembly.
@@ -636,7 +636,7 @@ Where it comes from: 2023 m of fence / 6.10 m of maximum published spacing = 332
 
 20 feet is the maximum without droppers; with two or more droppers per span the table goes up to 30 feet.
 
-- Braced corner assemblies: 5 u
+- Braced corner assemblies: 5 no.
 - Measured as: per unit
 
 Where it comes from: One assembly per change of direction of the fence: the source defines corners as the braces “located where there are changes in fence direction due to slope and alignment changes”.
@@ -646,7 +646,7 @@ Where it comes from: One assembly per change of direction of the fence: the sour
 It is the line that weighs most in a fence and the one the budget did not have. The source warns why it matters: if a brace fails the tension of the wire is lost and the whole fence fails.
 
 - Wire: — m
-- Measured as: suministrado
+- Measured as: supplied
 
 Where it comes from: The number of strands is missing.
 
@@ -702,7 +702,7 @@ The report says *where*. This says *when*, which is Monday's question. The order
 - 6 · Structures: Structures: dwelling, shed and services
 - 7 · Subdivisions: Perimeter fence
 
-It starts with geography and sistemas and estructuras and subdivisiones: they depend on nothing and are the most permanent on the list.
+It starts with geography and systems and structures and subdivisions: they depend on nothing and are the most permanent on the list.
 
 - Stage 2: Earthworks
 - 3 · Water: Dam: stripping, cut-off trench, embankment, spillway and its protection (fence, batter cover, riprap)

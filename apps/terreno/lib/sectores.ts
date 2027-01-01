@@ -126,10 +126,10 @@ export function calcularSectoresAuto(
       sectores.push({
         id:       'auto-viento',
         tipo:     'viento_ppal',
-        nombre:   { clave: T.viento, datos: { rumbo: anual.rumbo } },
+        nombre:   { clave: T.viento, rotulos: { rumbo: anual.rumbo } },
         vertices: [],  // no tiene geometría — mostrar como flecha/info
         notas: [
-          { clave: T.viento_de_donde, datos: { rumbo: anual.rumbo, azimut: anual.az_deg, meses: anual.n } },
+          { clave: T.viento_de_donde, rotulos: { rumbo: anual.rumbo }, datos: { azimut: anual.az_deg, meses: anual.n } },
           {
             clave: anual.disperso ? T.viento_partido : T.viento_parejo,
             datos: { concentracion: anual.concentracion },
@@ -144,13 +144,13 @@ export function calcularSectoresAuto(
       sectores.push({
         id:    'auto-viento-frio',
         tipo:  'viento_frio',
-        nombre: { clave: T.viento_frio, datos: { rumbo: fria.rumbo } },
+        nombre: { clave: T.viento_frio, rotulos: { rumbo: fria.rumbo } },
         vertices: [],
         notas: [
           fria.periodo === 'trimestre_frio'
             ? { clave: T.trimestre_frio, rotulos: { meses: fria.meses } }
             : { clave: T.anio_entero },
-          { clave: T.viento_entra, datos: { rumbo: fria.rumbo, azimut: fria.az_deg } },
+          { clave: T.viento_entra, rotulos: { rumbo: fria.rumbo }, datos: { azimut: fria.az_deg } },
           { clave: fria.disperso ? T.dos_cortinas : T.una_cortina },
         ],
         auto: true,
@@ -193,8 +193,8 @@ export function calcularSectoresAuto(
       notas: [alto && s.siempreArriba
         ? { clave: T.verano_sin_puesta, rotulos }
         : {
-          clave: alto ? T.verano : T.invierno, rotulos,
-          datos: { salida: rumboDeAzimut(s.amanecer), puesta: rumboDeAzimut(s.atardecer) },
+          clave: alto ? T.verano : T.invierno,
+          rotulos: { ...rotulos, salida: rumboDeAzimut(s.amanecer), puesta: rumboDeAzimut(s.atardecer) },
         }],
     });
   }
@@ -204,10 +204,10 @@ export function calcularSectoresAuto(
     sectores.push({
       id:    'auto-fuego',
       tipo:  'fuego',
-      nombre: { clave: T.fuego, datos: { rumbo: topo.orientacion } },
+      nombre: { clave: T.fuego, rotulos: { rumbo: topo.orientacion } },
       vertices: [],
       notas: [
-        { clave: T.escurre, datos: { rumbo: topo.orientacion } },
+        { clave: T.escurre, rotulos: { rumbo: topo.orientacion } },
         { clave: laderaAlSol(topo.orientacion, lat) ? T.ladera_al_sol : T.ladera_umbria },
         { clave: T.pendiente, datos: { pct: topo.pendiente_pct } },
       ],

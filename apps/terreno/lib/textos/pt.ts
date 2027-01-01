@@ -1674,6 +1674,12 @@ export const pt: Catalogo = {
   'Sur': 'Sul',
   'norte': 'norte',
   'sur': 'sul',
+  'noreste': 'nordeste',
+  'este': 'leste',
+  'sureste': 'sudeste',
+  'suroeste': 'sudoeste',
+  'oeste': 'oeste',
+  'noroeste': 'noroeste',
 
   // ── 2d-4 · Lo que el guardia no podía ver ───────────────────────────────
   //
@@ -4329,6 +4335,11 @@ export const pt: Catalogo = {
   'sin dato': 'sem dado',
   'debajo del piso': 'abaixo do piso',
   'pasa el techo': 'passa o teto',
+  'drena': 'drena',
+  'piso': 'piso',
+  'techo': 'teto',
+  'vertiente': 'vale',
+  'encharca': 'encharca',
   'va a la vertiente': 'vai para o vale',
 
   // ── Adónde va el agua que sale del surco ──
@@ -6439,6 +6450,28 @@ export const pt: Catalogo = {
     '*Medido sobre uma amostra* de {puntos} pontos —os marcos, o centro e uma grade interna—, e não sobre o relevo completo: um pico ou uma grota que caia entre dois pontos não entra nestes números, e a declividade geral é calculada entre os dois extremos dessa amostra.',
   'Mojón': 'Marco',
   'Elevación (m s.n.m.)': 'Elevação (m s.n.m.)',
+  's.n.m.': 's.n.m.',
+  '{cota} m s.n.m.': '{cota} m s.n.m.',
+  'c/{dias} d': 'c/{dias} d',
+  // Como unidad de un renglón del presupuesto.
+  'u': 'un',
+  // La rosa de los vientos. En portugués se escribe igual.
+  'N': 'N',
+  'NNE': 'NNE',
+  'NE': 'NE',
+  'ENE': 'ENE',
+  'E': 'E',
+  'ESE': 'ESE',
+  'SE': 'SE',
+  'SSE': 'SSE',
+  'S': 'S',
+  'SSO': 'SSO',
+  'SO': 'SO',
+  'OSO': 'OSO',
+  'O': 'O',
+  'ONO': 'ONO',
+  'NO': 'NO',
+  'NNO': 'NNO',
   'Resolución {resolucion}.': 'Resolução {resolucion}.',
 
   // Captación de agua de lluvia.
@@ -8032,6 +8065,7 @@ export const pt: Catalogo = {
   // «Parabólica» se escribe igual en los dos idiomas y entra igual al catálogo:
   // una entrada que falta no se nota, y una que sobra no molesta.
   'parabólica': 'parabólica',
+  'trapezoidal': 'trapezoidal',
   'Necesario': 'Necessário',
   'Repuesto': 'Já está',
   'Pedido': 'Encomendado',
@@ -8039,6 +8073,7 @@ export const pt: Catalogo = {
   'Ya está en el predio.': 'Já está na propriedade.',
   'Encargado, en camino.': 'Encomendado, a caminho.',
   'compactado en obra': 'compactado na obra',
+  'suministrado': 'fornecido',
   'banco excavado': 'escavado no corte',
   'disponible en el préstamo': 'disponível no empréstimo',
   'superficie tratada': 'superfície tratada',
@@ -8174,6 +8209,10 @@ export const pt: Catalogo = {
   'Estructuras': 'Estruturas',
   'Subdivisiones': 'Subdivisões',
   'geografía': 'geografia',
+  'accesos': 'acessos',
+  'sistemas': 'sistemas',
+  'estructuras': 'estruturas',
+  'subdivisiones': 'subdivisões',
   'Siembra y cobertura': 'Semeadura e cobertura',
   'Montaje en seco': 'Montagem a seco',
 
@@ -10483,6 +10522,7 @@ export const pt: Catalogo = {
 
   // ─── Unidades del consumo de agua y categoria por defecto del presupuesto ───
   'personas': 'pessoas',
+  'litros': 'litros',
   'animales': 'animais',
   'unidades': 'unidades',
   'Otros': 'Outros',

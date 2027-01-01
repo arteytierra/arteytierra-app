@@ -94,7 +94,12 @@
  * salía rotulada de dos maneras según la pantalla.
  */
 
-/** La rosa de 16 puntas, en español, en orden de azimut creciente. */
+/**
+ * La rosa de 16 puntas, en español, en orden de azimut creciente.
+ *
+ * En español es como se guarda y como lo lee `azimutDeRumbo`. En la pantalla pasa
+ * por `t()`, y en un aviso viaja en `rotulos`: el oeste es «O» acá y «W» en inglés.
+ */
 export const RUMBOS = [
   'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
   'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO',

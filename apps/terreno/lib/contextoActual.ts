@@ -861,5 +861,5 @@ export function ubicacionTexto(p: Presencia): Aviso {
   // la servidumbre, no la distancia.
   if (p.dist_km === 0 && p.clase === 'infraestructura') return { clave: T.cruza };
   if (p.dist_km === 0) return { clave: T.lindando };
-  return { clave: T.a_km, datos: { km: p.dist_km, rumbo: p.rumbo } };
+  return { clave: T.a_km, datos: { km: p.dist_km }, rotulos: { rumbo: p.rumbo } };
 }

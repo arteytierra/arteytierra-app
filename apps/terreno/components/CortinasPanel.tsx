@@ -123,7 +123,7 @@ export function CortinasPanel({ terrenoListo, tieneCasa, dibujando, cortina, vie
               <p className="text-[10px] text-ink-700/60 leading-snug">
                 {t('Franja de {ancho} m · altura {alto} m · reparo del viento que entra del {rumbo} ({az}°).', {
                   ancho: cortina.ancho_m, alto: cortina.alto_m,
-                  rumbo: cortina.dir_viento_frio, az: cortina.viento_az,
+                  rumbo: t(cortina.dir_viento_frio), az: cortina.viento_az,
                 })}
                 {cortina.origen === 'sugerida'
                   ? ' ' + t('Ubicación sugerida — ajustala o redibujala.')
@@ -190,13 +190,11 @@ export function CortinasPanel({ terrenoListo, tieneCasa, dibujando, cortina, vie
  * hay que decir de qué meses y con cuánta concentración —y dejar que lo cambie
  * quien vive ahí, que sabe más que una celda de 50 km—.
  *
- * ## Las dos siglas que no se traducen, y por qué
+ * ## El rumbo es dato y pantalla a la vez
  *
- * El rumbo corto —«NNO»— es **dato**: `azimutDeRumbo` lo vuelve a leer para
- * orientar la cortina, así que sale igual en todos los idiomas. La decisión y
- * su motivo están en `NOMBRE_ORIENTACION`, en `lib/alero.ts`. Los nombres de
- * mes de `viento.meses`, en cambio, son pantalla y pasan por `t()`: son los
- * abreviados de `MESES` de `lib/clima.ts`, que el catálogo traduce.
+ * `azimutDeRumbo` vuelve a leer la sigla —«NNO»— para orientar la cortina: el
+ * `value` de cada opción va en castellano y lo que se traduce es su texto. Si se
+ * tradujera el `value`, el motor recibiría «NNW» y la cortina no se dibujaría.
  */
 function ContraQueViento({ viento, rumboElegido, onRumbo, onIrAClima }: {
   viento: RosaFria | null;
@@ -217,11 +215,11 @@ function ContraQueViento({ viento, rumboElegido, onRumbo, onIrAClima }: {
         <p className="text-[10px] text-ink-700/70 leading-snug">
           {viento.periodo === 'trimestre_frio'
             ? tr('Medido: el viento entra del *{rumbo}* ({az}°), promedio del trimestre más frío ({meses}).', {
-                rumbo: viento.rumbo, az: viento.az_deg,
+                rumbo: t(viento.rumbo), az: viento.az_deg,
                 meses: viento.meses.map(m => t(m)).join(', '),
               }, fuerte)
             : tr('Medido: el viento entra del *{rumbo}* ({az}°), promedio del año, porque los meses fríos no traen dirección.', {
-                rumbo: viento.rumbo, az: viento.az_deg,
+                rumbo: t(viento.rumbo), az: viento.az_deg,
               }, fuerte)}
           {' '}
           {viento.disperso
@@ -248,16 +246,16 @@ function ContraQueViento({ viento, rumboElegido, onRumbo, onIrAClima }: {
           className="mt-1 w-full rounded-md border border-bone-300 bg-white px-2 py-1 text-[11px] text-ink-900"
         >
           <option value="">
-            {viento ? t('Usar el medido ({rumbo})', { rumbo: viento.rumbo }) : t('Elegí un rumbo…')}
+            {viento ? t('Usar el medido ({rumbo})', { rumbo: t(viento.rumbo) }) : t('Elegí un rumbo…')}
           </option>
-          {RUMBOS.map(r => <option key={r} value={r}>{r}</option>)}
+          {RUMBOS.map(r => <option key={r} value={r}>{t(r)}</option>)}
         </select>
       </label>
 
       {rumboElegido !== null && viento !== null && rumboElegido !== viento.rumbo && (
         <p className="text-[9px] text-ink-700/45 leading-tight">
           {t('Se usa el {elegido}, que elegiste vos, y no el {medido} que mide la serie.', {
-            elegido: rumboElegido, medido: viento.rumbo,
+            elegido: t(rumboElegido), medido: t(viento.rumbo),
           })}
         </p>
       )}

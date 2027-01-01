@@ -1466,6 +1466,12 @@ export const en: Catalogo = {
   'Sur': 'South',
   'norte': 'north',
   'sur': 'south',
+  'noreste': 'northeast',
+  'este': 'east',
+  'sureste': 'southeast',
+  'suroeste': 'southwest',
+  'oeste': 'west',
+  'noroeste': 'northwest',
 
   // ── 2d-4 · Lo que el guardia no podía ver ───────────────────────────────────
   'Trabajo sin guardar del {fecha}': 'Unsaved work from {fecha}',
@@ -3698,6 +3704,11 @@ export const en: Catalogo = {
   'sin dato': 'no data',
   'debajo del piso': 'below the floor',
   'pasa el techo': 'above the limit',
+  'drena': 'drains',
+  'piso': 'floor',
+  'techo': 'limit',
+  'vertiente': 'drainage line',
+  'encharca': 'waterlogs',
   'va a la vertiente': 'goes to the drainage line',
 
   // ── Adónde va el agua que sale del surco ────────────────────────────────────
@@ -5480,6 +5491,27 @@ export const en: Catalogo = {
     '*Measured over a sample* of {puntos} points —the markers, the centre and an inner grid—, and not over the full terrain: a peak or a valley line that falls between two points is not included in these figures, and the overall slope is calculated between the two extremes of that sample.',
   'Mojón': 'Marker',
   'Elevación (m s.n.m.)': 'Elevation (m a.s.l.)',
+  's.n.m.': 'a.s.l.',
+  '{cota} m s.n.m.': '{cota} m a.s.l.',
+  'c/{dias} d': 'every {dias} d',
+  'u': 'no.',
+  // La rosa de los vientos. El oeste es W.
+  'N': 'N',
+  'NNE': 'NNE',
+  'NE': 'NE',
+  'ENE': 'ENE',
+  'E': 'E',
+  'ESE': 'ESE',
+  'SE': 'SE',
+  'SSE': 'SSE',
+  'S': 'S',
+  'SSO': 'SSW',
+  'SO': 'SW',
+  'OSO': 'WSW',
+  'O': 'W',
+  'ONO': 'WNW',
+  'NO': 'NW',
+  'NNO': 'NNW',
   'Resolución {resolucion}.': 'Resolution {resolucion}.',
   'Consumo total': 'Total consumption',
   'Categorías': 'Categories',
@@ -5713,11 +5745,11 @@ export const en: Catalogo = {
   'Una zanja a nivel hace lo contrario.': 'A level ditch does the opposite.',
   'El detalle, en «Análisis de suelo».': 'Details in “Soil analysis”.',
   'Clima {clase}: la reserva de agua sigue siendo lo primero, pero sobre este suelo se guarda en represa o tanque y no en obras a nivel.':
-    '{clase} climate: water storage still comes first, but on this soil it is stored in a dam or a tank and not in level works.',
+    'The climate is {clase}: water storage still comes first, but on this soil it is stored in a dam or a tank and not in level works.',
   'El patrón de líneas clave sirve igual, con la deriva en pendiente para mover el agua, no para retenerla.':
     'The keyline pattern is just as useful, with the drift on a slope to move the water, not to hold it.',
   'Clima {clase}: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).':
-    '{clase} climate: give priority to harvesting, storing and retaining water (dams, keyline, soil cover).',
+    'The climate is {clase}: give priority to harvesting, storing and retaining water (dams, keyline, soil cover).',
   'Riesgo de heladas ({meses}): elegir especies y fechas de siembra acordes.':
     'Frost risk ({meses}): choose species and sowing dates to match.',
   'Pendiente general pronunciada ({pct} %): riesgo de erosión; considerar terrazas, keyline o cobertura permanente.':
@@ -6828,6 +6860,7 @@ export const en: Catalogo = {
   'cauce empastado de salida': 'outlet grassed waterway',
   'cauce de salida': 'outlet waterway',
   'parabólica': 'parabolic',
+  'trapezoidal': 'trapezoidal',
   'Necesario': 'Needed',
   'Repuesto': 'Replacement',
   'Pedido': 'Ordered',
@@ -6836,6 +6869,7 @@ export const en: Catalogo = {
   'Encargado, en camino.': 'Ordered, on its way.',
   'compactado en obra': 'compacted in place',
   'banco excavado': 'excavated bank',
+  'suministrado': 'supplied',
   'disponible en el préstamo': 'available in the borrow area',
   'superficie tratada': 'area treated',
   'largo trazado en obra': 'length laid out on site',
@@ -6941,6 +6975,10 @@ export const en: Catalogo = {
   'Estructuras': 'Structures',
   'Subdivisiones': 'Subdivisions',
   'geografía': 'geography',
+  'accesos': 'access',
+  'sistemas': 'systems',
+  'estructuras': 'structures',
+  'subdivisiones': 'subdivisions',
   'Siembra y cobertura': 'Sowing and cover',
   'Montaje en seco': 'Dry assembly',
   'Replanteo de las obras de tierra': 'Stake-out of the earthworks',
@@ -9201,6 +9239,7 @@ export const en: Catalogo = {
 
   // ── Unidades del consumo de agua y categoria por defecto del presupuesto ────
   'personas': 'people',
+  'litros': 'litres',
   'animales': 'animals',
   'unidades': 'units',
   'Otros': 'Others',

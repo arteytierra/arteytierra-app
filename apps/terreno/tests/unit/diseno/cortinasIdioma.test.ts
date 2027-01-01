@@ -21,13 +21,11 @@ import { RUMBOS, azimutDeRumbo } from '../../../lib/viento';
  * 2. **La altura de cada estrato, que sale igual en los dos idiomas.**
  *    «12–20 m» no tiene ninguna palabra que cambiar, y el test de «una
  *    oración igual a su clave» no la mira porque no llega a tres palabras.
- * 3. **La sigla del rumbo, que es dato y no pantalla.** Es el riesgo más caro
+ * 3. **La sigla del rumbo, que es dato además de pantalla.** Es el riesgo más caro
  *    de los cuatro y el único que rompe el cálculo: `azimutDeRumbo` vuelve a
- *    leer «NNO» para orientar la cortina, así que una entrada «'O': 'W'» en
- *    el catálogo dejaría el `<select>` ofreciendo rumbos que el motor no
- *    reconoce, y la cortina no se dibujaría. Nada más lo vigila. La decisión
- *    y su motivo están en `NOMBRE_ORIENTACION`, en `lib/alero.ts`: lo que se
- *    traduce de la rosa es el nombre largo.
+ *    leer «NNO» para orientar la cortina. Por eso el `<select>` traduce el texto
+ *    de cada opción y no su `value`. En inglés difieren, y lo mira
+ *    `estetica/restosDelCastellano.test.ts`.
  * 4. **Los meses que viajan adentro de una marca.** `viento.meses` son los
  *    abreviados de `MESES` de `lib/clima.ts` y el panel los pasa por `t()`
  *    uno por uno; sin eso el renglón portugués decía «média do trimestre
@@ -67,10 +65,9 @@ describe('la cortina rompevientos habla portugués', () => {
     expect(pt(ESTRATOS_CORTINA[1]!.funcion)).toContain('turbilhões');
   });
 
-  it('LA SIGLA DEL RUMBO ES DATO Y NO SE TRADUCE', () => {
+  it('LA SIGLA DEL RUMBO SE ESCRIBE IGUAL EN PORTUGUÉS', () => {
     for (const r of RUMBOS) {
       expect(pt(r), r).toBe(r);
-      // Y lo que importa de que no se traduzca: el motor la sigue leyendo.
       expect(azimutDeRumbo(pt(r)), r).toBe(azimutDeRumbo(r));
     }
   });
