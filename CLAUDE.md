@@ -66,6 +66,13 @@ decisiones que espera Jonatan y las trampas que no llegaron a este archivo.
 Leelo al arrancar, y cuando cerrés un tramo anotalo ahí en el mismo movimiento
 que el commit — una transcripción se compacta y se pierde; el tablero no.
 
+**El checkpoint del 70 %.** Cuando tu ventana de contexto pasa el 70 %, parás y
+volcás tu estado al tablero antes de seguir: qué quedó a medias, qué sigue, qué
+decidió Jonatan y qué trampa encontraste. No cierres la sesión por eso —
+seguí trabajando—: lo que importa es que, cuando llegue la compactación, lo que
+se pierda ya esté escrito. Si llegás al 85 % y el tramo no cerró, ahí sí se
+cierra la sesión y arranca una nueva, que con el tablero no empieza de cero.
+
 Un worktree nuevo **sólo trae lo que está en git**. Le faltan dos cosas y hay
 que reponerlas antes de arrancar, desde el checkout principal
 (`C:\Arte y Tierra\0. Claude`):

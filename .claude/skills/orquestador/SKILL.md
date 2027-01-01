@@ -58,6 +58,22 @@ Dos reglas que no se rompen:
 Para saber cuándo una sesión terminó, `SendMessage` con `notify_when_idle: true`.
 No preguntes «¿terminaste?» ni consultes `ListAgents` en loop.
 
+## El checkpoint del 70 %
+
+Una sesión no se cierra por llegar a un número de tokens: se cierra cuando cerró
+su tramo. Lo que sí se hace por número es **escribir**.
+
+- **70 % de la ventana** → la sesión para y vuelca su estado al tablero. Sigue
+  trabajando. Cuando llegue la compactación, lo que se pierda ya está escrito.
+- **85 % y el tramo no cerró** → ahí sí conviene cerrarla y abrir una nueva para
+  la misma tarea. Con el tablero escrito no empieza de cero: lee y sigue.
+- **Tramo cerrado** → se cierra la sesión, en cualquier punto de la ventana.
+
+El orquestador lo vigila: `get_usage` con el `session_id` de cada frente dice
+cuánto lleva. Si una pasó el 70 % y el tablero no se movió, pedile el volcado
+antes de darle trabajo nuevo. No bajes el umbral de compactación automática para
+esto: compactar antes no evita la pérdida, la hace más seguida.
+
 ## Cerrar una sesión sin perder lo que sabía
 
 El orden importa. Archivar primero borra el worktree y el scratchpad.
