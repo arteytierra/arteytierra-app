@@ -119,9 +119,12 @@ El catálogo está entero y leído de corrido, pero **ningún nativo ni nadie de
 oficio leyó una línea**. Ése es el único bloqueo real; el código que falta es
 poco. En orden:
 
-1. **Sesión — la etiqueta de idioma.** Hoy es `en: 'en-US'` con el catálogo
-   escrito en británico. Ver el hallazgo de abajo: decidir y corregir antes de
-   traducir nada más.
+1. **Sesión — la etiqueta de idioma: va a `en-GB`.** Jonatan lo decidió el
+   01/01/2027. El catálogo ya está escrito en británico, así que se corrige la
+   etiqueta y no los términos. Toca `packages/i18n/src/config.ts`, un test que
+   espera `en-US`, las fechas largas y la fecha numérica de
+   `lib/fechaCorta.ts:88`; y toca también `arteytierra.org/en`, porque el
+   paquete es compartido. Antes de traducir nada más.
 2. **Sesión — las dos fechas que no reciben el idioma** (`ProyectosPanel.tsx:479`
    y `EscenariosPanel.tsx:77`). Ya salen mal en portugués, que está prendido.
 3. **Jonatan — elegir al lector**: inglés nativo y del oficio.
@@ -206,6 +209,10 @@ Fechadas, para que nadie las vuelva a preguntar.
   espejo de agua por satélite **se habilita**, y la entrada del catálogo se
   publica recién cuando la pantalla abra de verdad. La bitácora quedó a medias:
   «tope sólo para pagos», pendiente de confirmar en qué sentido.
+- **01/01/2027 — El inglés de acequia es británico.** Se declara `en-GB` y se
+  corrige la etiqueta, no los términos: el catálogo ya está escrito así.
+  Americano habría sido reescribirlo. Las unidades siguen siendo métricas, así
+  que esto no abre el mercado de Estados Unidos y no pretende hacerlo.
 - **31/12/2026 — El remoto bueno de la landing es GitHub.** `origin` es
   `github.com/arteytierra/acequia-landing`, rama `main`, al día con lo que hay en
   disco (`748d8cda`). El remoto de chatgpt-team se sacó del clon: Jonatan no
