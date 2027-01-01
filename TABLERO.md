@@ -113,6 +113,41 @@ mensual se probó contra la base, no desde la app.
 Elección de la sesión, por si Jonatan la quiere cambiar: el contador mensual de
 preguntas **se renueva el día 1 en UTC**.
 
+### acequia — terminar el inglés y prenderlo (encargo del 01/01/2027)
+
+El catálogo está entero y leído de corrido, pero **ningún nativo ni nadie del
+oficio leyó una línea**. Ése es el único bloqueo real; el código que falta es
+poco. En orden:
+
+1. **Sesión — la etiqueta de idioma.** Hoy es `en: 'en-US'` con el catálogo
+   escrito en británico. Ver el hallazgo de abajo: decidir y corregir antes de
+   traducir nada más.
+2. **Sesión — las dos fechas que no reciben el idioma** (`ProyectosPanel.tsx:479`
+   y `EscenariosPanel.tsx:77`). Ya salen mal en portugués, que está prendido.
+3. **Jonatan — elegir al lector**: inglés nativo y del oficio.
+4. **Afuera — el lector**, y lo mínimo es poco: las siete preguntas del final de
+   `_research/GLOSARIO_EN_ACEQUIA.md` y su tabla «Las que engañan»; después un
+   informe entero con datos reales; después los paneles de represa, riego y
+   pastoreo. **No hace falta leer las 7.300 entradas.**
+5. **Sesión — aplicar las correcciones**, primero al glosario y después al
+   catálogo.
+6. **Ver los paneles con resultados en inglés**, que piden sesión. En local:
+   `'en'` en `LOCALES_CON_INTERFAZ` y `ENABLE_LOCALES=pt,en`, sin commitear.
+7. **Sesión — prenderlo**: `'en'` a `LOCALES_CON_INTERFAZ`
+   (`apps/terreno/lib/idiomas.ts`) y corregir `idioma.test.ts`, que hoy exige que
+   NO esté. Más la etiqueta «En castellano y en portugués» de `ACEQUIA_LIBRE`, el
+   comentario de `lib/textos/index.ts` que dice «a medio escribir», y la copia de
+   la landing.
+8. **Jonatan — `ENABLE_LOCALES=pt,en`** en el proyecto `terreno` de Vercel, y
+   volver a publicar. Sola, esa variable no prende nada sin el paso 7.
+
+**Si se prende antes de tiempo no se rompe nada técnico.** El riesgo es un
+término equivocado que se lee bien, en un informe con el que alguien hace una
+obra: *dam* es la obra entera en Australia y sólo el muro en Estados Unidos. Y
+las unidades son métricas, así que no sirve para vender en Estados Unidos.
+Una salida, si Jonatan lo quiere ver ya: prenderlo con las siete preguntas y un
+informe leídos, y el resto después.
+
 ### Hallazgos anotados y sin arreglar
 
 Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
@@ -126,6 +161,25 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 - `packages/types/src/domain.ts` declara `Locale` aparte — es una segunda fuente.
 - Los formularios se vacían cuando falla el envío.
 - La sala de clases en vivo se muestra y debería poder ocultarse.
+- **`en: 'en-US'` en `packages/i18n/src/config.ts`, con el catálogo escrito en
+  inglés británico.** Las fechas largas salen «January 1, 2027» y
+  `lib/fechaCorta.ts:88` arma una fecha numérica mes/día/año, que un británico
+  lee al revés. Pasarlo a `en-GB` toca también `arteytierra.org/en` —el paquete
+  es compartido— y un test que espera `en-US`.
+- **Dos fechas no reciben el idioma** y salen a la argentina también en
+  portugués: `ProyectosPanel.tsx:479` y `EscenariosPanel.tsx:77`. El nombre del
+  PNG (`useCapturaPng.ts:53`) tampoco, y eso es menor.
+- **`/informe/<token>` toma el idioma del navegador.** Está exento del portón a
+  propósito, así que el día que se prenda el inglés un cliente con el navegador
+  en inglés va a recibir el informe en inglés sin que nadie lo haya elegido. Es
+  la superficie a cuidar antes de prenderlo, no la app.
+- **Una cuenta Semilla en el satélite ve un error pelado.** Las rutas le
+  contestan «Esta función está incluida en el plan…», pero la pantalla lo trata
+  como error y no enlaza a planes. Importa porque la bitácora es libre y esa
+  cuenta llega hasta ahí.
+- **`terreno.limite_proyectos()` cuenta sin bloquear**: dos altas simultáneas
+  pueden pasar el tope. Se arregla con el mismo bloqueo por cuenta que usa la
+  0077. Sería la 0078.
 
 ---
 
@@ -179,17 +233,29 @@ Fechadas, para que nadie las vuelva a preguntar.
 ## Esperando una decisión de Jonatan
 
 Nada de esto avanza sin él. El detalle largo del producto está en
-`_research/PENDIENTES_AL_31_12_2026.md`; acá va lo que cruza frentes.
+`_research/PENDIENTES_AL_31_12_2026.md`, que al 01/01/2027 tiene **tres
+renglones vencidos**: dice que del inglés «sigue el glosario», que la próxima
+migración es la 0075 —son la 0078— y que falta cargar el satélite, que ya está.
+Acá va lo que cruza frentes.
+
+Lo que desbloquea más, en orden: **abrir acequia** (sacar `PORTON_LLAVE` o sumar
+gente a `PORTON_CUENTAS` — mientras siga no hay usuarios, ventas ni pilotos, y
+las historias de Instagram enlazan a una puerta tapada), **cobrar** una vez de
+verdad, **mandar los 22 mensajes de los pilotos**, y **rotar la service-role key
+y volver privado `arteytierra-app`**.
 
 - **`arteytierra.org/acequia`**: dijo que la descartaría si no afecta nada más.
   Sin verificar en qué quedó.
 - **DEM**: faltan Noruega, Austria y Portugal. Uruguay ya está en producción.
 - **Rotar la service-role key.**
-- **Satélite**: falta la credencial. En el proyecto `terreno` de Vercel,
-  `CDSE_CLIENT_ID` y `CDSE_CLIENT_SECRET` primero, después `SATELITE_ENABLED`
-  con el valor exacto `true`, y volver a publicar. Una sola cuenta del
-  Copernicus Data Space. Su renglón del catálogo se publica cuando la pantalla
-  abra.
+- **Satélite**: la credencial **ya está cargada** (01/01/2027) y el deployment
+  nuevo salió. Falta que Jonatan mire la pantalla; los pasos y la tabla de
+  errores están en el traspaso de arriba. Su renglón del catálogo se publica
+  cuando se compruebe que abre.
+- **El lector del inglés**: inglés nativo y del oficio (agua, suelo o ganado).
+  Es el único bloqueo real para prenderlo.
+- **El lector del portugués**: un brasileño del oficio. En un sentido es más
+  urgente que el inglés: el portugués ya está prendido y nadie lo leyó.
 - Compresión de fotos esperando su OK.
 - Vercel Pro, dar de baja Formspree, el plugin de ActiveCampaign en
   `INVALID_CONFIG`, reconectar Zoom.
