@@ -15,6 +15,8 @@ build
 .supabase
 supabase/.branches
 supabase/.temp
+# El binario del CLI de Supabase: se baja con npx, no se commitea (eran 124 MB)
+supabase/1/
 coverage
 
 # Local secrets / scratch (no commitear nunca)
