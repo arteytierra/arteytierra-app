@@ -125,6 +125,34 @@ Lo que **no** se tocó y conviene mirar alguna vez:
 - Los `areas_*.txt` y `eco_*_geom.json` de `_research/fuentes-suelo-clima/global/`
   son salidas de relevamiento: quedan como trazabilidad.
 
+## Ideas del relevamiento de Landform Planner (29/12/2026)
+
+El análisis vive en un doc de Claude que sólo abre Jonatan —
+`claude.ai/artifact/XpMncxWNqLpNjWK1Qkdk9T`— así que acá queda la lista para que
+las sesiones la vean. **Ninguna está hecha.** El código de Landform Planner no
+tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
+
+1. **Semáforo de resolución para Keyline** — decir en el panel y en el informe si
+   el relieve aguanta reconocimiento, anteproyecto u obra. Días.
+2. **GEM-15 de Google** (tierra desnuda, 15 m, CC BY 4.0) al router de relieve:
+   hoy Argentina cae en GLO-30, que mide la copa del monte. 1 a 2 semanas.
+3. **Tormenta animada con y sin obras**, y un solo número: cuánta agua se queda
+   en el predio. 3 a 5 semanas.
+4. **Seguir el agua en 3D y en perfil** — drapear escorrentías y cuencas en la
+   Vista 3D y recorrer un cauce. 1 a 2 semanas.
+5. **Mapa de humedad topográfica (TWI)**, leído junto a los saberes de la
+   ecorregión. Días a 1 semana.
+6. **Trazado manual a pendiente fija**, tipo nivel de manguera, exportable a GPX.
+   Días a 1 semana.
+7. **Pines del modelo como pendientes de la bitácora** para después de la lluvia.
+   1 semana.
+8. **Llenado de la represa en el tiempo**, en 3D. 1 semana.
+
+Lo más cerca que se estuvo: el 31/12 entró el relieve nacional de Uruguay
+(IDEUY) y quedó conectada la importación de relieve propio —dron, estación
+total, MDE-Ar del IGN— que el Keyline y la represa ya usan. Eso es la mitad
+práctica de la idea 1, sin el semáforo.
+
 ## Encargos abiertos
 
 - **acequia — la casilla del titular.** Cambiar los tres lugares de la decisión
