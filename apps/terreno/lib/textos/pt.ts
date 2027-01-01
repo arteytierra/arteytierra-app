@@ -7375,6 +7375,18 @@ export const pt: Catalogo = {
     'Você já fez as {tope} perguntas deste mês, entre o assistente e o guia. Elas se renovam no dia 1º; com o {plan} são {mas} por mês.',
   'Ya hiciste las {tope} preguntas de este mes, entre el asistente y la guía. Se renuevan el día 1.':
     'Você já fez as {tope} perguntas deste mês, entre o assistente e o guia. Elas se renovam no dia 1º.',
+  'No se guardó: ya llegaste al tope de anotaciones del plan {plan}. Con {pago} no tienen tope.':
+    'Não foi salvo: você já chegou ao limite de anotações do plano {plan}. Com o {pago} não há limite.',
+  'Ya hiciste las {tope} anotaciones que trae el plan {plan}.':
+    'Você já fez as {tope} anotações que o plano {plan} inclui.',
+  'Todo lo que anotaste sigue acá abajo y no se borra. Para seguir sumando, con {pago} la bitácora no tiene tope.':
+    'Tudo o que você anotou continua aqui embaixo e não se apaga. Para continuar anotando, com o {pago} o caderno não tem limite.',
+  'Llevás {hechas} de las {tope} anotaciones del plan {plan}.':
+    'Você já usou {hechas} das {tope} anotações do plano {plan}.',
+  '{n} anotaciones en la bitácora':
+    '{n} anotações no caderno de campo',
+  'bitácora sin tope':
+    'caderno de campo sem limite',
   'Informe con tu logo y tus datos':
     'Relatório com o seu logo e os seus dados',
   'Exportar el plano en PNG, con rótulo y leyenda':

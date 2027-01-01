@@ -119,8 +119,12 @@ Fechadas, para que nadie las vuelva a preguntar.
 
 - **01/01/2027 — Migraciones 0075 y 0076 aplicadas en producción**, con el sí de
   Jonatan y ensayadas antes. La base rechaza aprobar una etapa si el dueño no
-  tiene Profesional, y el tope mensual del asistente ya cuenta. La próxima libre
-  es la 0077; aplicarla se pregunta.
+  tiene Profesional, y el tope mensual del asistente ya cuenta.
+
+- **01/01/2027 — La bitácora es de cualquier cuenta**, con 20 anotaciones en
+  Semilla (por cuenta, sumando predios) y sin tope en los planes pagos. Pasado el
+  tope no se suma; lo anotado sigue visible y se edita o borra. El número está en
+  `ACEQUIA_BITACORA_SEMILLA` y en la migración 0077: cambiarlo pide otra.
 
 ## Esperando una decisión de Jonatan
 
@@ -136,7 +140,9 @@ Nada de esto avanza sin él. El detalle largo del producto está en
   con el valor exacto `true`, y volver a publicar. Una sola cuenta del
   Copernicus Data Space. Su renglón del catálogo se publica cuando la pantalla
   abra.
-- **Bitácora**: si lleva tope o no. No se toca hasta que lo confirme.
+- **Aplicar la migración 0077** (tope de la bitácora), escrita y sin correr ni
+  ensayar. Hasta entonces el tope lo avisa sólo la pantalla y se saltea con un
+  pedido a mano. La próxima libre es la 0078.
 - Compresión de fotos esperando su OK.
 - Vercel Pro, dar de baja Formspree, el plugin de ActiveCampaign en
   `INVALID_CONFIG`, reconectar Zoom.

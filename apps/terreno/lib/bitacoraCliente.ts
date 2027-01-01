@@ -41,6 +41,11 @@ export function faltaLaTabla(e: unknown): boolean {
   return code === '42P01' || code === 'PGRST205' || /does not exist/i.test(msg);
 }
 
+/** El trigger `terreno.limite_bitacora()` (migración 0077) rechazó sumar una más. */
+export function llegoAlTope(e: unknown): boolean {
+  return /^limite_bitacora:/.test((e as { message?: string } | null)?.message ?? '');
+}
+
 export async function listarBitacora(proyectoId: string): Promise<EntradaBitacora[]> {
   const { data, error } = await tabla()
     .select(COLUMNAS)

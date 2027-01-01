@@ -6294,6 +6294,18 @@ export const en: Catalogo = {
     'You have used this month’s {tope} questions, across the assistant and the guide. They renew on the 1st; with {plan} you get {mas} per month.',
   'Ya hiciste las {tope} preguntas de este mes, entre el asistente y la guía. Se renuevan el día 1.':
     'You have used this month’s {tope} questions, across the assistant and the guide. They renew on the 1st.',
+  'No se guardó: ya llegaste al tope de anotaciones del plan {plan}. Con {pago} no tienen tope.':
+    'Not saved: you have reached the limit of entries on the {plan} plan. With {pago} there is no limit.',
+  'Ya hiciste las {tope} anotaciones que trae el plan {plan}.':
+    'You have made all {tope} entries included in the {plan} plan.',
+  'Todo lo que anotaste sigue acá abajo y no se borra. Para seguir sumando, con {pago} la bitácora no tiene tope.':
+    'Everything you wrote is still here below and is not deleted. To keep adding, with {pago} the field log has no limit.',
+  'Llevás {hechas} de las {tope} anotaciones del plan {plan}.':
+    'You have used {hechas} of the {tope} entries on the {plan} plan.',
+  '{n} anotaciones en la bitácora':
+    '{n} field log entries',
+  'bitácora sin tope':
+    'field log with no limit',
   'Informe con tu logo y tus datos': 'Report with your logo and your details',
   'Exportar el plano en PNG, con rótulo y leyenda':
     'Export the plan as PNG, with title block and legend',

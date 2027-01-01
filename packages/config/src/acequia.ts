@@ -352,6 +352,18 @@ export const ACEQUIA_PREGUNTAS_MES: Record<AcequiaPlanId, number> = {
   estudio: 400,
 };
 
+/* ─── Cuántas anotaciones de bitácora entran en Semilla ───────────────────────
+ *
+ * Decisión de Jonatan, 01/01/2027: la bitácora es de cualquier cuenta, con un
+ * tope chico en Semilla y sin tope en los planes pagos. Veinte es una por
+ * quincena durante diez meses, o sea un ciclo de lluvias entero en un predio, y
+ * es también lo que el asistente lee de una vez (`LIMITE_BITACORA`).
+ *
+ * Lo aplica un trigger de la base (`terreno.limite_bitacora()`, migración 0077),
+ * que tiene el mismo número escrito: cambiarlo pide otra migración.
+ */
+export const ACEQUIA_BITACORA_SEMILLA = 20;
+
 /* ─── Cómo se dice cada cosa en una vidriera ──────────────────────────────────
  *
  * Esto existe por una falla concreta y repetida: la vidriera de `acequia.app`
@@ -481,6 +493,11 @@ export const ACEQUIA_LIBRE: readonly { id: string; etiqueta: string; salvedad: s
     id: 'avisos',
     etiqueta: 'Avisos por correo antes de una lluvia grande o una helada',
     salvedad: 'Sale de un pronóstico de nueve días: avisa para ir a mirar, no reemplaza una alerta oficial.',
+  },
+  {
+    id: 'bitacora',
+    etiqueta: 'Bitácora de campo: lo que viste, con fecha, lugar, foto y medición',
+    salvedad: `Hasta ${ACEQUIA_BITACORA_SEMILLA} anotaciones en Semilla; en los planes pagos, sin tope.`,
   },
   { id: 'idiomas',           etiqueta: 'En castellano y en portugués', salvedad: 'Las fichas de cada territorio están en castellano.' },
 ] as const;

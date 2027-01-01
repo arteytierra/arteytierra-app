@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { requireUser } from '@/lib/auth/session';
 import { avisosCorreoHabilitados } from '@/lib/avisosCorreo';
-import { leerProyectosDeBitacora } from '@/lib/bitacoraServidor';
+import { leerProyectosDeBitacora, usoDeBitacora } from '@/lib/bitacoraServidor';
 import { ProveedorIdioma } from '@/lib/contextoIdioma';
 import { rico, type TraductorRico } from '@/lib/enfasis';
 import { idiomaDeRenderizado } from '@/lib/i18n';
@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BitacoraPage() {
   const { id: userId, email } = await requireUser('/bitacora');
-  const proyectos = await leerProyectosDeBitacora();
+  const [proyectos, uso] = await Promise.all([leerProyectosDeBitacora(), usoDeBitacora(userId)]);
   const locale = await idiomaDeRenderizado();
   const t = textos(locale);
   const tr: TraductorRico = (es, valores, fuerte) => rico(t, es, valores, fuerte);
@@ -68,6 +68,7 @@ export default async function BitacoraPage() {
           <BitacoraCampo
             userId={userId}
             proyectos={proyectos}
+            uso={uso}
             correoAvisos={avisosCorreoHabilitados() ? email : null}
           />
         </ProveedorIdioma>

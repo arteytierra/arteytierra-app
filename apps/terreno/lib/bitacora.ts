@@ -126,6 +126,11 @@ export type EntradaNueva = Omit<
  * Vive acá y no en el componente porque lo arma el servidor: un modulo de
  * servidor no importa de uno `'use client'`.
  */
+export interface UsoDeBitacora {
+  hechas: number;
+  tope: number;
+}
+
 export interface ProyectoDeBitacora {
   id: string;
   nombre: string;

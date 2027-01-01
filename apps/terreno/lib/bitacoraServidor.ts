@@ -1,7 +1,9 @@
 import 'server-only';
+import { ACEQUIA_BITACORA_SEMILLA } from '@arteytierra/config/acequia';
+import { getPlan } from '@/lib/auth/plan';
 import { createSupabaseServerClient } from '@/lib/db/server';
 import {
-  aEntrada, puntoDelPredio, type EntradaBitacora, type ProyectoDeBitacora,
+  aEntrada, puntoDelPredio, type EntradaBitacora, type ProyectoDeBitacora, type UsoDeBitacora,
 } from '@/lib/bitacora';
 
 /**
@@ -38,6 +40,24 @@ export async function leerProyectosDeBitacora(): Promise<ProyectoDeBitacora[]> {
       lng: punto?.lng ?? null,
     };
   });
+}
+
+/**
+ * Cuántas anotaciones lleva una cuenta Semilla, sumando sus predios, o `null`
+ * si su plan no tiene tope.
+ *
+ * Es para avisar antes de que alguien escriba; el que decide es el trigger de
+ * la base. Por eso, si no se puede contar, también es `null` y se deja intentar.
+ */
+export async function usoDeBitacora(userId: string): Promise<UsoDeBitacora | null> {
+  if (await getPlan(userId) !== 'semilla') return null;
+  const supabase = await createSupabaseServerClient();
+  // La política sólo deja ver las propias, así que no hace falta filtrar.
+  const { count, error } = await supabase
+    .schema('terreno').from('bitacora')
+    .select('id', { count: 'exact', head: true });
+  if (error || count === null) return null;
+  return { hechas: count, tope: ACEQUIA_BITACORA_SEMILLA };
 }
 
 /**

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
   ACEQUIA_PLANS, ACEQUIA_FEATURES, ACEQUIA_PLAN_ORDER, ACEQUIA_TRIAL_DAYS,
   ACEQUIA_TRIAL_PLAN,
+  ACEQUIA_BITACORA_SEMILLA,
   ACEQUIA_PREGUNTAS_MES,
   ACEQUIA_TOPO_SEMILLA_HA,
   type AcequiaPlanId, type AcequiaFeature, type AcequiaPlanDefinition,
@@ -468,6 +469,9 @@ export default async function GuidePage() {
                         })}`
                       : ''}
                     {` · ${t('{n} preguntas al asistente por mes', { n: ACEQUIA_PREGUNTAS_MES[plan.id] })}`}
+                    {` · ${plan.id === 'semilla'
+                      ? t('{n} anotaciones en la bitácora', { n: ACEQUIA_BITACORA_SEMILLA })
+                      : t('bitácora sin tope')}`}
                   </p>
                   <p className="text-ink-700/55 mt-3 text-xs font-medium tracking-wide uppercase">
                     {plan.id === 'semilla' ? t('Incluye') : t('Suma al plan anterior')}

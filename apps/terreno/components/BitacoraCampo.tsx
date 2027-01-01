@@ -1,15 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ACEQUIA_PLANS } from '@arteytierra/config/acequia';
 import { formatearNumero } from '@arteytierra/i18n/numeros';
 import {
   CATEGORIAS, CATEGORIAS_BITACORA, UNIDADES, UNIDADES_BITACORA, MAX_FOTOS, MAX_NOTA,
   esUnidad, validarEntrada,
   type CategoriaBitacora, type EntradaBitacora, type ProyectoDeBitacora,
-  type UnidadBitacora,
+  type UnidadBitacora, type UsoDeBitacora,
 } from '@/lib/bitacora';
 import {
-  borrarEntrada, crearEntrada, faltaLaTabla, listarBitacora, subirFoto, urlDeFoto,
+  borrarEntrada, crearEntrada, faltaLaTabla, listarBitacora, llegoAlTope, subirFoto, urlDeFoto,
 } from '@/lib/bitacoraCliente';
 import { useFalla, useLocale, useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import { parsearDecimal } from '@/lib/coordenadaDecimal';
@@ -47,10 +48,12 @@ function fechaLegible(iso: string): string {
 }
 
 export function BitacoraCampo({
-  userId, proyectos, correoAvisos,
+  userId, proyectos, uso, correoAvisos,
 }: {
   userId: string;
   proyectos: ProyectoDeBitacora[];
+  /** Lo anotado contra el tope del plan, o `null` si el plan no tiene. */
+  uso: UsoDeBitacora | null;
   /** A dónde llegan los avisos de lluvia. `null` si la función está apagada. */
   correoAvisos: string | null;
 }) {
@@ -79,11 +82,13 @@ export function BitacoraCampo({
   const [listo, setListo] = useState<string | null>(null);
   const [ubicando, setUbicando] = useState(false);
   const [guia, setGuia] = useState(false);
+  const [hechas, setHechas] = useState(uso?.hechas ?? 0);
+  const lleno = uso !== null && hechas >= uso.tope;
 
   const proyecto = proyectos.find(p => p.id === proyectoId) ?? null;
   const satelite = useSatelite(proyecto?.id ?? null);
 
-  const formulario = useRef<HTMLFormElement>(null);
+  const formulario = useRef<HTMLDivElement>(null);
   const campoNota = useRef<HTMLTextAreaElement>(null);
   /** El predio que se está mirando, para no mezclar lo que llega tarde de otro. */
   const predioActual = useRef('');
@@ -214,6 +219,7 @@ export function BitacoraCampo({
         caminos.push(await subirFoto(archivo, userId, proyectoId));
       }
       const creada = await crearEntrada({ ...entrada, fotos: caminos });
+      setHechas(n => n + 1);
       if (predioActual.current === proyectoId) {
         setEntradas(prev => prev && [creada, ...prev]);
         if (!entradas) void cargar(proyectoId);
@@ -228,6 +234,8 @@ export function BitacoraCampo({
       setListo(t('Anotado.'));
     } catch (err) {
       if (faltaLaTabla(err)) setSinTabla(true);
+      // Se llenó desde otro lado con la pantalla abierta: lo escrito se queda.
+      else if (llegoAlTope(err)) setError(t('No se guardó: ya llegaste al tope de anotaciones del plan {plan}. Con {pago} no tienen tope.', { plan: ACEQUIA_PLANS.semilla.name, pago: ACEQUIA_PLANS.personal.name }));
       else setError(falla(err, 'No se pudo guardar la entrada.'));
     } finally {
       setGuardando(false);
@@ -238,6 +246,7 @@ export function BitacoraCampo({
     if (!window.confirm(t('¿Borrar esta entrada y su foto? No se puede deshacer.'))) return;
     try {
       await borrarEntrada(entrada);
+      setHechas(n => Math.max(0, n - 1));
       setEntradas(prev => prev && prev.filter(e => e.id !== entrada.id));
     } catch {
       setError(t('No se pudo borrar la entrada.'));
@@ -307,11 +316,30 @@ export function BitacoraCampo({
         </>
       )}
 
+      <div id="anotar" ref={formulario} className="mt-6 scroll-mt-4">
+      {lleno ? (
+        <div className="border-sun-500/40 text-ink-700 rounded-xl border bg-white p-5 text-sm leading-relaxed shadow-paper">
+          <p className="text-ink-950 font-medium">
+            {t('Ya hiciste las {tope} anotaciones que trae el plan {plan}.', { tope: uso.tope, plan: ACEQUIA_PLANS.semilla.name })}
+          </p>
+          <p className="mt-2">
+            {t('Todo lo que anotaste sigue acá abajo y no se borra. Para seguir sumando, con {pago} la bitácora no tiene tope.', { pago: ACEQUIA_PLANS.personal.name })}
+          </p>
+          <a href="/suscribir?plan=personal&periodo=anual" className="text-moss-700 mt-3 inline-block underline underline-offset-2">
+            {t('Ver planes')}
+          </a>
+        </div>
+      ) : (
       <form
-        id="anotar" ref={formulario} onSubmit={guardar}
-        className="border-bone-200 mt-6 scroll-mt-4 rounded-xl border bg-white p-5 shadow-paper"
+        onSubmit={guardar}
+        className="border-bone-200 rounded-xl border bg-white p-5 shadow-paper"
       >
         <p className="eyebrow">{t('Anotar lo que viste')}</p>
+        {uso && (
+          <p className="text-ink-700/60 mt-1 text-xs">
+            {t('Llevás {hechas} de las {tope} anotaciones del plan {plan}.', { hechas, tope: uso.tope, plan: ACEQUIA_PLANS.semilla.name })}
+          </p>
+        )}
 
         {guia && <GuiaSueloCubierto onCerrar={() => setGuia(false)} />}
 
@@ -449,6 +477,8 @@ export function BitacoraCampo({
           {guardando ? t('Guardando…') : t('Anotar')}
         </button>
       </form>
+      )}
+      </div>
 
       <h2 className="font-display text-ink-950 mt-12 text-2xl">{t('Lo anotado')}</h2>
       {leyendo && <p className="text-ink-700/60 mt-3 text-sm">{t('Leyendo…')}</p>}
