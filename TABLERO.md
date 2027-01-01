@@ -234,6 +234,11 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 
 Fechadas, para que nadie las vuelva a preguntar.
 
+- **A Semilla se le pide, para preguntarle al asistente, sólo lo que puede correr**
+  (Jonatan, 01/01/2027): clima, y relieve si el predio entra en la muestra de media
+  hectárea. A los planes pagos, los cuatro: clima, relieve, suelo y agua. Las 15
+  preguntas por mes de Semilla quedan en el catálogo. La regla está en
+  `apps/terreno/lib/asistente/base.ts`.
 - **31/12/2026 — La casilla que manda es `info.arteytierra@gmail.com`.** Hecho
   el mismo día: sale de `apps/terreno/lib/titular.ts` para las legales y la guía,
   y de `DESTINO_DEFAULT` para el aviso de postulación, que es el que corre porque
@@ -322,12 +327,6 @@ y volver privado `arteytierra-app`**.
 - Compresión de fotos esperando su OK.
 - Vercel Pro, dar de baja Formspree, el plugin de ActiveCampaign en
   `INVALID_CONFIG`, reconectar Zoom.
-- **¿Semilla pregunta con la base que puede cargar, o deja de preguntar?** Semilla no
-  tiene Suelo ni Captación, Represas o Riego, y el relieve sólo hasta media hectárea. Con
-  los cuatro exigidos a todos no podría preguntar nunca, y el catálogo le ofrece 15 por
-  mes. Por eso quedó publicado que a cada plan se le pide sólo lo que puede correr: en
-  Semilla, clima, y relieve si el predio entra en la muestra. Exigirle los cuatro obliga
-  a sacarle las preguntas del catálogo y de la landing.
 - **El tope mensual sigue siendo uno solo para el asistente y la guía.** No quedó ningún
   cobro sin causa: lo que la guía contesta con texto escrito no gasta, y la casilla libre
   sigue pagando modelo. Recomendación: dejarlo. Si se quisiera que cuente sólo el
