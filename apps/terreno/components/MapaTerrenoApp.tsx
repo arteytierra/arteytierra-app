@@ -120,6 +120,7 @@ import { CarbonoPanel } from './CarbonoPanel';
 import type { EconomiaResumen } from '@/lib/economia';
 import type { CarbonoResumen } from '@/lib/carbono';
 import { ComandoPalette, AtajosAyuda, type Comando } from './ComandoPalette';
+import { nivelDelKeyline, relieveDeGrilla } from '@/lib/nivelRelieve';
 import { KeylinePanel, type KeylineInputs } from './KeylinePanel';
 import type { CamellonResumen, ResultadoCamellon } from '@/lib/camellon';
 import { claseTexturaUSDA } from '@/lib/textura';
@@ -612,6 +613,8 @@ export function MapaTerrenoApp({
    */
   const pasoRelieveM  = useMemo(() => (grillaActiva ? pasoEfectivoM(grillaActiva) : null), [grillaActiva]);
   const pisoIntervalo = intervaloConfiable(pasoRelieveM);
+  const relieveActivo = useMemo(() => relieveDeGrilla(grillaActiva), [grillaActiva]);
+  const nivelRelieve  = useMemo(() => nivelDelKeyline(panelInputs['keyline'], relieveActivo), [panelInputs, relieveActivo]);
 
   /** Cómo se llama la fuente del relieve en uso, para decirlo en vez de "SRTM". */
   const fuenteRelieveNombre = useMemo(() => {
@@ -1114,6 +1117,7 @@ export function MapaTerrenoApp({
     if (datosClimaRaw)   m['clima']    = datosClimaRaw;
     if (calibracionPrecip) m['calibracion_precip'] = calibracionPrecip;
     if (datosTopografia) m['topo']     = datosTopografia;
+    if (relieveActivo)   m['relieve_activo'] = relieveActivo;
     if (captacionSnap)   m['captacion']= captacionSnap;
     if (reservaSnap)     m['reserva']  = reservaSnap;
     if (datosSuelo)      m['suelo']    = datosSuelo;
@@ -1165,7 +1169,7 @@ export function MapaTerrenoApp({
     return m;
   // Shader, clima crudo y calibración se leen arriba y faltaban acá: el shader
   // se guardaba de rebote, y cambiarlo solo dejaba guardado el relieve anterior.
-  }, [datosShader, datosClimaRaw, calibracionPrecip, datosTopografia, captacionSnap, reservaSnap, datosSuelo, datosExtremosRaw, cuenca, cuencasGuardadas, redAguaResumen, camellonResumen, represaVigente, riegoResumen, riegoInputs, redAguaInputs, represaInputs, represasGuardadas, panelInputs, rodeo, economiaResumen, carbonoResumen, potrerosLayer, pastoreoInputs, datosCobertura, datosEntorno, sombrasObjetos, zonas, sectores, pines, caminos, dibujos, aguadasLayer, capasUsuario, programaMP, masterPlan, capas, overlay, ocultosIds, capasOcultas, subCapasOcultas, rotulo, rotuloVisible, capturaTitulo, intervaloContorno, keylineCheck, escenarios, analisisHecho, zona0, acceso]);
+  }, [datosShader, datosClimaRaw, calibracionPrecip, datosTopografia, relieveActivo, captacionSnap, reservaSnap, datosSuelo, datosExtremosRaw, cuenca, cuencasGuardadas, redAguaResumen, camellonResumen, represaVigente, riegoResumen, riegoInputs, redAguaInputs, represaInputs, represasGuardadas, panelInputs, rodeo, economiaResumen, carbonoResumen, potrerosLayer, pastoreoInputs, datosCobertura, datosEntorno, sombrasObjetos, zonas, sectores, pines, caminos, dibujos, aguadasLayer, capasUsuario, programaMP, masterPlan, capas, overlay, ocultosIds, capasOcultas, subCapasOcultas, rotulo, rotuloVisible, capturaTitulo, intervaloContorno, keylineCheck, escenarios, analisisHecho, zona0, acceso]);
 
   // ─── Rango hipsométrico para TerrariumLayer ───────────────────────────────
   // Prioridad: shader (mejor fuente) → topografía → autodetectado → fallback
@@ -2711,7 +2715,7 @@ export function MapaTerrenoApp({
    */
   const armarInforme = useArmarInforme({
     proyecto: proyectoActual ?? null, mojones, metricas, clima: datosClima,
-    topo: datosTopografia, extremos: datosExtremos, captacion: captacionSnap,
+    topo: datosTopografia, nivelRelieve, extremos: datosExtremos, captacion: captacionSnap,
     suelo: datosSuelo, redAgua: redAguaResumen, represa: represaVigente,
     camellon: camellonResumen, riego: riegoResumen, cobertura: coberturaResumen,
     entorno: entornoResumen, economia: economiaResumen, carbono: carbonoResumen,
@@ -3579,7 +3583,7 @@ export function MapaTerrenoApp({
           )}
           {tab === 'keyline' && (
             <div className="px-4 py-4">
-              <KeylinePanel mojones={mojones} datosShader={datosShader} grillaPropia={demPropio?.grilla ?? null} relieve={muestreoRelieve} parcelas={poligonosCutFill} grupoHidro={datosSuelo?.grupo_hidro?.grupo ?? null} lluvia10a24h_mm={datosExtremos?.tormenta.recurrencias.find(r => r.periodo_retorno === 10)?.mm ?? null} expansivo={datosSuelo?.expansivo ?? null} flujoLaminar={fichaBioma?.flujoLaminar ?? null} textura={claseTexturaUSDA(datosSuelo?.arcilla ?? NaN, datosSuelo?.arena ?? NaN, datosSuelo?.limo ?? NaN)} onAplicarGuias={handleAplicarKeyline} onAplicarComoCaminos={handleKeylineComoCaminos} onAplicarPatron={handleAplicarPatron} onCamellon={setCamellonResumen} onAplicarCamellon={handleAplicarCamellon} inicial={panelInputs['keyline'] as KeylineInputs ?? null} onInputs={usarInputs('keyline')} />
+              <KeylinePanel mojones={mojones} datosShader={datosShader} grillaPropia={demPropio?.grilla ?? null} relieve={muestreoRelieve} nivel={nivelRelieve} parcelas={poligonosCutFill} grupoHidro={datosSuelo?.grupo_hidro?.grupo ?? null} lluvia10a24h_mm={datosExtremos?.tormenta.recurrencias.find(r => r.periodo_retorno === 10)?.mm ?? null} expansivo={datosSuelo?.expansivo ?? null} flujoLaminar={fichaBioma?.flujoLaminar ?? null} textura={claseTexturaUSDA(datosSuelo?.arcilla ?? NaN, datosSuelo?.arena ?? NaN, datosSuelo?.limo ?? NaN)} onAplicarGuias={handleAplicarKeyline} onAplicarComoCaminos={handleKeylineComoCaminos} onAplicarPatron={handleAplicarPatron} onCamellon={setCamellonResumen} onAplicarCamellon={handleAplicarCamellon} inicial={panelInputs['keyline'] as KeylineInputs ?? null} onInputs={usarInputs('keyline')} />
             </div>
           )}
           {tab === 'caminos' && (

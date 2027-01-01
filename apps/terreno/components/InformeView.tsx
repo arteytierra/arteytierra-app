@@ -60,6 +60,7 @@ import { traducirAviso, traducirParrafo } from '@/lib/textos';
 import { avisoGuardado, avisosGuardados } from '@/lib/aviso';
 import { diaYMes } from '@/lib/fechaCorta';
 import { decirFuente } from '@/lib/fuenteDicha';
+import { NivelRelieveBloque } from './NivelRelieveBloque';
 import { ModeloDeclaradoAnexo } from './ModeloDeclaradoAnexo';
 import { PlanillaDeReplanteo, ListaDeMaterialesSeccion, PlanDeEtapas } from './EntregasDePapel';
 
@@ -1602,9 +1603,9 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             />
             <p className="text-xs text-ink-700/50 mt-2 italic">
               {t('Fuente: {fuente}.', { fuente: t(datos.topo.fuente) })}{' '}
-              {t('Resolución {resolucion}.', { resolucion: oracion(rotuloResolucion(datos.topo.resolucion)) })}{' '}
-              {t('Datos de 2000 — orientativos. No apto para diseño de obras sin relevamiento GPS.')}
+              {t('Resolución {resolucion}.', { resolucion: oracion(rotuloResolucion(datos.topo.resolucion)) })}
             </p>
+            {datos.nivelRelieve && <div className="mt-3"><NivelRelieveBloque nivel={datos.nivelRelieve} enPapel /></div>}
           </Section>
         )}
 
@@ -2359,7 +2360,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             de elevacion del lugar no publica una exactitud vertical, el anexo lo
             dice en vez de declarar una incertidumbre inventada. */}
         {datos.mojones.length >= 3 && (
-          <ModeloDeclaradoAnexo mojones={datos.mojones} topo={datos.topo ?? null} arboladoPct={datos.cobertura?.arbolado_pct ?? null} numero="B" />
+          <ModeloDeclaradoAnexo mojones={datos.mojones} topo={datos.topo ?? null} arboladoPct={datos.cobertura?.arbolado_pct ?? null} nivel={datos.topo ? null : datos.nivelRelieve ?? null} numero="B" />
         )}
 
         {/* Pie de página */}

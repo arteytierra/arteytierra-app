@@ -182,6 +182,7 @@ const TRADUCIDOS = [
   // Lo que el guardia no ve de esta rebanada lo mira
   // `tests/unit/diseno/masterplanIdioma.test.ts`.
   'components/MasterPlanPanel.tsx',
+  'components/NivelRelieveBloque.tsx',
   'components/InformeView.tsx',
   'app/informe/borrador/InformeBorrador.tsx',
   // 2d-35 · la guía de uso, que es **la primera página estática** del lote:
@@ -456,6 +457,8 @@ const BLOQUES_INDIRECTOS: Array<{
   // indirecto y no como pantalla porque el motor es puro: declara la oración
   // con sus marcas y el anexo la cierra con `traducirAviso`.
   { rel: 'lib/modeloDeclarado.ts',       nombre: 'PLANTILLAS_MODELO' },
+  { rel: 'lib/nivelRelieve.ts',          nombre: 'PLANTILLAS_NIVEL' },
+  { rel: 'lib/nivelRelieve.ts',          nombre: 'ROTULO_NIVEL' },
   // Las tres magnitudes declaran adentro de la función el nombre de la
   // magnitud, el rótulo de cada entrada y qué hay que ir a medir con qué. Es
   // texto de pantalla escrito en el motor, igual que `rotuloEstado`.

@@ -42,6 +42,8 @@ import {
 } from '../lib/modeloDeclarado';
 import { useTextos, useTextosRicos } from '../lib/contextoIdioma';
 import { arboladoQueTapa } from '../lib/grillaElevacion';
+import { NivelRelieveBloque } from './NivelRelieveBloque';
+import type { NivelDeclarado } from '../lib/nivelRelieve';
 import { avisoRelieveConArboles } from '../lib/hidrologiaPredio';
 import { traducirAviso, traducirParrafo } from '../lib/textos';
 import type { Traductor } from '@arteytierra/i18n/catalogo';
@@ -92,11 +94,13 @@ interface Props {
   topo?:    DatosTopografia | null;
   /** Qué parte del predio tiene árboles, si se midió la cobertura. */
   arboladoPct?: number | null;
+  /** Para qué alcanza el relieve, si el informe no lo dijo ya en Topografía. */
+  nivel?: NivelDeclarado | null;
   /** número o letra de la sección, para encajar con la numeración del informe */
   numero?:  string;
 }
 
-export function ModeloDeclaradoAnexo({ mojones, topo, arboladoPct = null, numero = 'B' }: Props) {
+export function ModeloDeclaradoAnexo({ mojones, topo, arboladoPct = null, nivel = null, numero = 'B' }: Props) {
   const locale = useLocale();
   const t = useTextos();
   const tr = useTextosRicos();
@@ -185,6 +189,8 @@ export function ModeloDeclaradoAnexo({ mojones, topo, arboladoPct = null, numero
           </li>
         </ul>
       </div>
+
+      {nivel && <NivelRelieveBloque nivel={nivel} enPapel />}
 
       {/* ── Las magnitudes ── */}
       {declaradas.map(d => (

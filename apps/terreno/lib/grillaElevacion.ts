@@ -106,6 +106,8 @@ export function relieveMedido(
  */
 const RELIEVE_DE_SUPERFICIE: ReadonlySet<FuenteRelieve> = new Set(['glo30', 'srtm30', 'terrarium']);
 
+export const esDeSuperficie = (fuente: FuenteRelieve): boolean => RELIEVE_DE_SUPERFICIE.has(fuente);
+
 /** El arbolado del predio si este relieve mide las copas; `null` si no le hace nada. */
 export function arboladoQueTapa(
   fuente: FuenteRelieve | null | undefined, arbolado_pct: number | null | undefined,

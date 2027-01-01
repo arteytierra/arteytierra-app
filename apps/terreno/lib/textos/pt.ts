@@ -4375,10 +4375,39 @@ export const pt: Catalogo = {
     'O {ladera} do padrão leva a água para a encosta e o {banda} corre com um declive dentro da faixa publicada ({min}–{max} %). É o que o método pede: tirar a água do eixo do vale e repartí-la na crista.',
 
   // ── El motor: el keypoint y el patrón dibujado ──
-  'Keypoint a {cota} m: la pendiente del valle pasa de ~{arriba}% (arriba) a ~{abajo}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo. SRTM orientativo.':
-    'Keypoint a {cota} m: o declive do vale passa de ~{arriba}% (acima) a ~{abajo}% (abaixo). Para o que este ponto serve é para localizar água: é a cota mais alta em que um barramento represa neste vale, e a curva que passa por ele marca o espelho de água dessa barragem. O padrão de cultivo NÃO se desenha a partir daqui: sai de uma diretriz simplificada, mais abaixo. SRTM orientativo.',
-  '{lineas} líneas a {espaciado} m, paralelas a una directriz de {vertices} vértices (simplificada con {tolerancia} m de tolerancia y redondeada con {radio} m de radio), con {maniobra} m de maniobra libres en el borde. La deriva media del surco es {deriva} %. SRTM orientativo.':
-    '{lineas} linhas a {espaciado} m, paralelas a uma diretriz de {vertices} vértices (simplificada com {tolerancia} m de tolerância e arredondada com {radio} m de raio), com {maniobra} m de manobra livres na borda. A deriva média do sulco é {deriva} %. SRTM orientativo.',
+  // Para qué alcanza el relieve (`lib/nivelRelieve.ts`).
+  'Este relieve alcanza para: {nivel}': 'Este relevo serve para: {nivel}',
+  'Reconocimiento': 'Reconhecimento',
+  'Anteproyecto': 'Anteprojeto',
+  'Replanteo de obra': 'Locação da obra',
+  '{modelo} tiene una cota cada {paso} m y mide lo primero que encuentra desde arriba: donde hay árboles, es la copa.':
+    '{modelo} tem uma cota a cada {paso} m e mede a primeira coisa que encontra de cima: onde há árvores, é a copa.',
+  '{modelo} es un modelo del suelo, con una cota cada {paso} m.':
+    '{modelo} é um modelo do solo, com uma cota a cada {paso} m.',
+  'Es un relieve propio del proyecto, con una cota cada {paso} m.':
+    'É um relevo próprio do projeto, com uma cota a cada {paso} m.',
+  'En un terreno de este tamaño no se usan todas: se lee una cada {paso} m.':
+    'Em um terreno deste tamanho não se usam todas: lê-se uma a cada {paso} m.',
+  'Este trazado se hizo antes de que la app anotara con qué relieve. Calculalo otra vez para saberlo.':
+    'Este traçado foi feito antes de o app anotar com qual relevo. Calcule de novo para saber.',
+  'Alcanza para leer el paisaje: dónde están los valles y los lomos, y por dónde anda el keypoint. No alcanza para estacar.':
+    'Serve para ler a paisagem: onde estão os vales e os espigões, e por onde anda o keypoint. Não serve para estaquear.',
+  'Alcanza para elegir el trazado y comparar alternativas. No alcanza para estacar.':
+    'Serve para escolher o traçado e comparar alternativas. Não serve para estaquear.',
+  'Alcanza para llevar el trazado al campo, si el archivo mide el suelo y no las copas. Antes de mover tierra, controlá algunas cotas con nivel.':
+    'Serve para levar o traçado ao campo, se o arquivo mede o solo e não as copas. Antes de mover terra, confira algumas cotas com nível.',
+  'Para subir de nivel: un vuelo de dron, un relevamiento o, en la Argentina, la hoja de 5 m del MDE-Ar del IGN. Se carga desde {menu} → {item}.':
+    'Para subir de nível: um voo de drone, um levantamento ou, na Argentina, a folha de 5 m do MDE-Ar do IGN. Carrega-se em {menu} → {item}.',
+  'Para estacar: un vuelo de dron, una estación total o un RTK, con una cota cada {tope} m o menos. Se carga desde {menu} → {item}.':
+    'Para estaquear: um voo de drone, uma estação total ou um RTK, com uma cota a cada {tope} m ou menos. Carrega-se em {menu} → {item}.',
+  'El archivo es más fino que lo que se usa: trabajá el terreno por partes y se aprovecha entero.':
+    'O arquivo é mais fino do que o que se usa: trabalhe o terreno por partes e ele é aproveitado inteiro.',
+  'Lo que sigue es el campo: marcar la directriz y controlarla con nivel.':
+    'O próximo passo é o campo: marcar a diretriz e conferi-la com nível.',
+  'Keypoint a {cota} m: la pendiente del valle pasa de ~{arriba}% (arriba) a ~{abajo}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo.':
+    'Keypoint a {cota} m: o declive do vale passa de ~{arriba}% (acima) a ~{abajo}% (abaixo). Para o que este ponto serve é para localizar água: é a cota mais alta em que um barramento represa neste vale, e a curva que passa por ele marca o espelho de água dessa barragem. O padrão de cultivo NÃO se desenha a partir daqui: sai de uma diretriz simplificada, mais abaixo.',
+  '{lineas} líneas a {espaciado} m, paralelas a una directriz de {vertices} vértices (simplificada con {tolerancia} m de tolerancia y redondeada con {radio} m de radio), con {maniobra} m de maniobra libres en el borde. La deriva media del surco es {deriva} %.':
+    '{lineas} linhas a {espaciado} m, paralelas a uma diretriz de {vertices} vértices (simplificada com {tolerancia} m de tolerância e arredondada com {radio} m de raio), com {maniobra} m de manobra livres na borda. A deriva média do sulco é {deriva} %.',
   '{cuantos} vértice(s) de la directriz piden un giro mayor al que la mayoría de los tractores puede hacer: redondealos o corré la directriz. Por cada 10° que se abre un vértice, la pendiente de los rayos cambia unos {grados}°.':
     '{cuantos} vértice(s) da diretriz pedem um giro maior do que a maioria dos tratores consegue fazer: arredonde-os ou desloque a diretriz. Por cada 10° que um vértice se abre, o declive dos raios muda uns {grados}°.',
 
@@ -6410,8 +6439,6 @@ export const pt: Catalogo = {
   'Mojón': 'Marco',
   'Elevación (m s.n.m.)': 'Elevação (m s.n.m.)',
   'Resolución {resolucion}.': 'Resolução {resolucion}.',
-  'Datos de 2000 — orientativos. No apto para diseño de obras sin relevamiento GPS.':
-    'Dados de 2000 — orientativos. Não serve para projeto de obras sem levantamento GPS.',
 
   // Captación de agua de lluvia.
   'Consumo total': 'Consumo total',

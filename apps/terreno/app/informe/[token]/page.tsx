@@ -15,6 +15,7 @@ import type { CaptacionSnapshot } from '@/lib/captacion';
 import type { DatosSuelo } from '@/lib/suelos';
 import type { RedAguaResumen } from '@/lib/hidraulica';
 import type { CamellonResumen } from '@/lib/camellon';
+import { nivelDelProyecto } from '@/lib/nivelRelieve';
 import type { RepresaResumen } from '@/lib/represa';
 import type { RiegoResumen } from '@/lib/riego';
 import { resumirCobertura, type DatosCobertura } from '@/lib/cobertura';
@@ -110,6 +111,7 @@ export default async function InformeTokenPage({ params }: PageProps) {
   const locale = await idiomaDeRenderizado();
   const t = textos(locale);
 
+  const topo = leerSeccion<DatosTopografia>(meta, 'topo');
   const informeData: InformeData = {
     nombre:   String(data.nombre ?? t('Terreno sin nombre')),
     fecha:    String(data.updated_at ?? new Date().toISOString()),
@@ -120,7 +122,8 @@ export default async function InformeTokenPage({ params }: PageProps) {
     // el capítulo de clima y el del balance hídrico hablen de la misma lluvia.
     // Es idempotente: un snapshot que ya la traiga vuelve intacto.
     extremos: calibrarExtremos(leerSeccion<Extremos>(meta, 'extremos') ?? null, calibracion) ?? undefined,
-    topo: leerSeccion<DatosTopografia>(meta, 'topo'),
+    topo,
+    nivelRelieve: nivelDelProyecto(meta, topo, mojones) ?? undefined,
     captacion: leerSeccion<CaptacionSnapshot>(meta, 'captacion'),
     suelo:    leerSeccion<DatosSuelo>(meta, 'suelo'),
     redAgua:  leerSeccion<RedAguaResumen>(meta, 'red_agua'),

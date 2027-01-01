@@ -39,8 +39,8 @@ import type { Aviso } from './aviso';
  * veces se pega al final de otra no es una oración: es un pedazo.
  */
 const AVISOS = {
-  keypoint: 'Keypoint a {cota} m: la pendiente del valle pasa de ~{arriba}% (arriba) a ~{abajo}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo. SRTM orientativo.',
-  patron: '{lineas} líneas a {espaciado} m, paralelas a una directriz de {vertices} vértices (simplificada con {tolerancia} m de tolerancia y redondeada con {radio} m de radio), con {maniobra} m de maniobra libres en el borde. La deriva media del surco es {deriva} %. SRTM orientativo.',
+  keypoint: 'Keypoint a {cota} m: la pendiente del valle pasa de ~{arriba}% (arriba) a ~{abajo}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo.',
+  patron: '{lineas} líneas a {espaciado} m, paralelas a una directriz de {vertices} vértices (simplificada con {tolerancia} m de tolerancia y redondeada con {radio} m de radio), con {maniobra} m de maniobra libres en el borde. La deriva media del surco es {deriva} %.',
   verticesCerrados: '{cuantos} vértice(s) de la directriz piden un giro mayor al que la mayoría de los tractores puede hacer: redondealos o corré la directriz. Por cada 10° que se abre un vértice, la pendiente de los rayos cambia unos {grados}°.',
 } as const;
 

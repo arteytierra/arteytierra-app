@@ -16,6 +16,8 @@ import { ValidacionPatronBloque } from './ValidacionPatronBloque';
 import { PlanillaBloque } from './PlanillaBloque';
 import { AvisoSueloObra } from './AvisoSueloObra';
 import { avisoRelieveConArboles, type RelieveMedido } from '@/lib/hidrologiaPredio';
+import { NivelRelieveBloque } from './NivelRelieveBloque';
+import { relieveDeGrilla, type NivelDeclarado, type RelieveUsado } from '@/lib/nivelRelieve';
 import { CamellonBloque } from './CamellonBloque';
 import { EntradaNumero } from './EntradaNumero';
 import { numeroParaEditar } from '@arteytierra/i18n/numeroEscrito';
@@ -69,6 +71,9 @@ export interface KeylineInputs {
    */
   patron:      ResultadoPatron | null;
   patronAplic: boolean;
+  /** Con qué relieve se calculó cada uno. Ver `lib/nivelRelieve.ts`. */
+  relieveRes?:    RelieveUsado | null;
+  relievePatron?: RelieveUsado | null;
 }
 
 /**
@@ -109,6 +114,8 @@ interface Props {
   grillaPropia?: GrillaElevacion | null;
   /** Cómo llegó el relieve: de acá sale si está midiendo copas de árboles. */
   relieve?: RelieveMedido | null;
+  /** Para qué alcanza el relieve. Llega hecho: es el mismo que imprime el informe. */
+  nivel?: NivelDeclarado | null;
   parcelas:     PoligonoCutFill[];
   /**
    * Grupo hidrológico del suelo. Decide el piso de la banda de deriva: en un
@@ -153,7 +160,7 @@ interface Props {
   onInputs?: (i: KeylineInputs) => void;
 }
 
-export function KeylinePanel({ mojones, datosShader, grillaPropia = null, relieve = null, parcelas, grupoHidro = null, lluvia10a24h_mm = null, expansivo = null, textura = null, flujoLaminar = null, onAplicarGuias, onAplicarComoCaminos, onAplicarPatron, onCamellon, onAplicarCamellon, inicial, onInputs }: Props) {
+export function KeylinePanel({ mojones, datosShader, grillaPropia = null, relieve = null, nivel = null, parcelas, grupoHidro = null, lluvia10a24h_mm = null, expansivo = null, textura = null, flujoLaminar = null, onAplicarGuias, onAplicarComoCaminos, onAplicarPatron, onCamellon, onAplicarCamellon, inicial, onInputs }: Props) {
   const locale = useLocale();
   const t  = useTextos();
   const tr = useTextosRicos();
@@ -174,6 +181,8 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
   const [errorPat,    setErrorPat]    = useState<string | null>(null);
   const [patron,      setPatron]      = useState<ResultadoPatron | null>(inicial?.patron ?? null);
   const [patronAplic, setPatronAplic] = useState(inicial?.patronAplic ?? false);
+  const [relieveRes,    setRelieveRes]    = useState(inicial?.relieveRes ?? null);
+  const [relievePatron, setRelievePatron] = useState(inicial?.relievePatron ?? null);
   const [tolerancia,  setTolerancia]  = useState<number | null>(inicial?.tolerancia ?? null);
   const [implemento,  setImplemento]  = useState(inicial?.implemento ?? 3);
   const [radio,       setRadio]       = useState<number | null>(inicial?.radio ?? null);
@@ -213,9 +222,9 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
     onInputs?.({
       res, aplicado, parcelaId, espaciado, suavizado,
       tolerancia: tolerancia ?? undefined, implemento, radio: radio ?? undefined, lado,
-      patron, patronAplic,
+      patron, patronAplic, relieveRes, relievePatron,
     });
-  }, [res, aplicado, parcelaId, espaciado, suavizado, tolerancia, implemento, radio, lado, patron, patronAplic, onInputs]);
+  }, [res, aplicado, parcelaId, espaciado, suavizado, tolerancia, implemento, radio, lado, patron, patronAplic, relieveRes, relievePatron, onInputs]);
 
   const obtenerGrilla = useCallback(async (): Promise<GrillaElevacion | null> => {
     if (grilla) return grilla;
@@ -232,7 +241,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
       if (!g) { setError(ERRORES.sinElevacion); return; }
       const r = analizarKeyline(g);
       if (!r) { setError(ERRORES.sinValle); return; }
-      setRes(r);
+      setRes(r); setRelieveRes(relieveDeGrilla(g));
     } catch {
       setError(ERRORES.alAnalizar);
     } finally {
@@ -257,7 +266,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
         lado,
       });
       if (!p) { setErrorPat(ERRORES.sinPatron); return; }
-      setPatron(p);
+      setPatron(p); setRelievePatron(relieveDeGrilla(g));
     } catch {
       setErrorPat(ERRORES.alCalcular);
     } finally {
@@ -303,6 +312,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
       {avisoLamina && <AvisoSueloObra aviso={avisoLamina} />}
       {avisoExpansivo && <AvisoSueloObra aviso={avisoExpansivo} />}
       {avisoArboles && <AvisoSueloObra aviso={avisoArboles} />}
+      {nivel && <NivelRelieveBloque nivel={nivel} />}
 
       {/* ── Keyline real desde topografía ── */}
       <div>

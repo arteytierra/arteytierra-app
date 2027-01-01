@@ -127,11 +127,18 @@ Lo que **no** se tocó y conviene mirar alguna vez:
 
 El análisis vive en un doc de Claude que sólo abre Jonatan —
 `claude.ai/artifact/XpMncxWNqLpNjWK1Qkdk9T`— así que acá queda la lista para que
-las sesiones la vean. **Ninguna está hecha.** El código de Landform Planner no
+las sesiones la vean. **Hecha: la 1. En curso: la 2.** El código de Landform Planner no
 tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
 
-1. **Semáforo de resolución para Keyline** — decir en el panel y en el informe si
-   el relieve aguanta reconocimiento, anteproyecto u obra. Días.
+1. **Semáforo de resolución para Keyline** — **hecho el 31/12/2026.** El panel y
+   el informe muestran el mismo bloque, que sale de `lib/nivelRelieve.ts`:
+   *Reconocimiento* (todo lo que mide la copa, o más de 15 m), *Anteproyecto*
+   (terreno, hasta 15 m) y *Replanteo de obra* (relevamiento propio de 3 m o
+   menos; un modelo nacional fino no llega nunca). Se mira el paso **leído**, no
+   el del archivo: un campo grande diezma. Keyline guarda con qué relieve trazó,
+   así que importar un vuelo no mejora lo ya trazado: hay que recalcular. Los
+   cortes son criterio de acequia, no norma. De paso se fue del informe «Datos de
+   2000 — orientativos», que salía con cualquier fuente.
 2. **GEM-15 de Google** (tierra desnuda, 15 m, CC BY 4.0) al router de relieve:
    hoy Argentina cae en GLO-30, que mide la copa del monte. 1 a 2 semanas.
 3. **Tormenta animada con y sin obras**, y un solo número: cuánta agua se queda
@@ -149,7 +156,7 @@ tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
 Lo más cerca que se estuvo: el 31/12 entró el relieve nacional de Uruguay
 (IDEUY) y quedó conectada la importación de relieve propio —dron, estación
 total, MDE-Ar del IGN— que el Keyline y la represa ya usan. Eso es la mitad
-práctica de la idea 1, sin el semáforo.
+práctica de la idea 1; el semáforo es la otra.
 
 ## Encargos abiertos
 

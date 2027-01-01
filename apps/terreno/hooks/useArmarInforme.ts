@@ -8,6 +8,7 @@ import type { Mojon } from '@/lib/types';
 import type { MetricasPoligono } from '@/lib/geometria';
 import type { DatosClima } from '@/lib/clima';
 import type { DatosTopografia } from '@/lib/topografia';
+import type { NivelDeclarado } from '@/lib/nivelRelieve';
 import type { Extremos } from '@/lib/climaExtremos';
 import type { CaptacionSnapshot } from '@/lib/captacion';
 import type { DatosSuelo } from '@/lib/suelos';
@@ -42,6 +43,7 @@ export interface PartesDelInforme {
   metricas: MetricasPoligono | null;
   clima: DatosClima | null;
   topo: DatosTopografia | null;
+  nivelRelieve: NivelDeclarado | null;
   extremos: Extremos | null;
   captacion: CaptacionSnapshot | null;
   suelo: DatosSuelo | null;
@@ -61,7 +63,7 @@ export interface PartesDelInforme {
 
 export function useArmarInforme(p: PartesDelInforme) {
   const {
-    proyecto, mojones, metricas, clima, topo, extremos, captacion, suelo,
+    proyecto, mojones, metricas, clima, topo, nivelRelieve, extremos, captacion, suelo,
     redAgua, represa, camellon, riego, cobertura, entorno, economia, carbono,
     zonas, plan, t,
   } = p;
@@ -73,6 +75,7 @@ export function useArmarInforme(p: PartesDelInforme) {
     metricas:  metricas  ?? undefined,
     clima:     clima     ?? undefined,
     topo:      topo      ?? undefined,
+    nivelRelieve: nivelRelieve ?? undefined,
     extremos:  extremos  ?? undefined,
     captacion: captacion ?? undefined,
     suelo:     suelo     ?? undefined,
@@ -94,7 +97,7 @@ export function useArmarInforme(p: PartesDelInforme) {
     // a Semilla publicando un informe que nunca pudo mirar.
     sinDescarga: !can(plan, 'informe.descarga'),
   }), [
-    proyecto, mojones, metricas, clima, topo, extremos, captacion, suelo,
+    proyecto, mojones, metricas, clima, topo, nivelRelieve, extremos, captacion, suelo,
     redAgua, represa, camellon, riego, cobertura, entorno, economia, carbono,
     zonas, plan, t,
   ]);

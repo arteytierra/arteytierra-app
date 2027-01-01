@@ -3744,10 +3744,39 @@ export const en: Catalogo = {
     '{ladera} of the pattern takes the water towards the hillside and {banda} runs with a slope within the published band ({min}–{max}%). That is what the method asks for: taking water out of the valley axis and spreading it over the ridge.',
 
   // ── El motor: el keypoint y el patrón dibujado ──────────────────────────────
-  'Keypoint a {cota} m: la pendiente del valle pasa de ~{arriba}% (arriba) a ~{abajo}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo. SRTM orientativo.':
-    'Keypoint at {cota} m: the valley slope goes from ~{arriba}% (above) to ~{abajo}% (below). What this point is for is placing water: it is the highest elevation at which a dam wall stores water in this valley, and the contour through it marks the water level of that dam. The cultivation pattern is NOT drawn from here: it comes from a simplified guide line, further down. SRTM, for guidance only.',
-  '{lineas} líneas a {espaciado} m, paralelas a una directriz de {vertices} vértices (simplificada con {tolerancia} m de tolerancia y redondeada con {radio} m de radio), con {maniobra} m de maniobra libres en el borde. La deriva media del surco es {deriva} %. SRTM orientativo.':
-    '{lineas} lines at {espaciado} m, parallel to a guide line with {vertices} vertices (simplified with {tolerancia} m of tolerance and rounded with {radio} m of radius), with {maniobra} m of headland free at the edge. The mean drift of the furrow is {deriva}%. SRTM, for guidance only.',
+  // Para qué alcanza el relieve (`lib/nivelRelieve.ts`).
+  'Este relieve alcanza para: {nivel}': 'This terrain is good enough for: {nivel}',
+  'Reconocimiento': 'Reconnaissance',
+  'Anteproyecto': 'Preliminary design',
+  'Replanteo de obra': 'Construction stake-out',
+  '{modelo} tiene una cota cada {paso} m y mide lo primero que encuentra desde arriba: donde hay árboles, es la copa.':
+    '{modelo} has an elevation every {paso} m and measures the first thing it meets from above: where there are trees, that is the canopy.',
+  '{modelo} es un modelo del suelo, con una cota cada {paso} m.':
+    '{modelo} is a model of the ground, with an elevation every {paso} m.',
+  'Es un relieve propio del proyecto, con una cota cada {paso} m.':
+    'It is the project\'s own terrain, with an elevation every {paso} m.',
+  'En un terreno de este tamaño no se usan todas: se lee una cada {paso} m.':
+    'On a site of this size not all of them are used: one is read every {paso} m.',
+  'Este trazado se hizo antes de que la app anotara con qué relieve. Calculalo otra vez para saberlo.':
+    'This layout was made before the app recorded which terrain it used. Calculate it again to find out.',
+  'Alcanza para leer el paisaje: dónde están los valles y los lomos, y por dónde anda el keypoint. No alcanza para estacar.':
+    'Good enough to read the landscape: where the valleys and ridges are, and roughly where the keypoint is. Not good enough to stake out.',
+  'Alcanza para elegir el trazado y comparar alternativas. No alcanza para estacar.':
+    'Good enough to choose the layout and compare alternatives. Not good enough to stake out.',
+  'Alcanza para llevar el trazado al campo, si el archivo mide el suelo y no las copas. Antes de mover tierra, controlá algunas cotas con nivel.':
+    'Good enough to take the layout to the field, if the file measures the ground and not the canopy. Before moving earth, check some elevations with a level.',
+  'Para subir de nivel: un vuelo de dron, un relevamiento o, en la Argentina, la hoja de 5 m del MDE-Ar del IGN. Se carga desde {menu} → {item}.':
+    'To move up a level: a drone flight, a survey or, in Argentina, the 5 m sheet of the IGN\'s MDE-Ar. Load it from {menu} → {item}.',
+  'Para estacar: un vuelo de dron, una estación total o un RTK, con una cota cada {tope} m o menos. Se carga desde {menu} → {item}.':
+    'To stake out: a drone flight, a total station or an RTK receiver, with an elevation every {tope} m or less. Load it from {menu} → {item}.',
+  'El archivo es más fino que lo que se usa: trabajá el terreno por partes y se aprovecha entero.':
+    'The file is finer than what is being used: work the site in parts and all of it will be put to use.',
+  'Lo que sigue es el campo: marcar la directriz y controlarla con nivel.':
+    'The next step is the field: mark the guide line and check it with a level.',
+  'Keypoint a {cota} m: la pendiente del valle pasa de ~{arriba}% (arriba) a ~{abajo}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo.':
+    'Keypoint at {cota} m: the valley slope goes from ~{arriba}% (above) to ~{abajo}% (below). What this point is for is placing water: it is the highest elevation at which a dam wall stores water in this valley, and the contour through it marks the water level of that dam. The cultivation pattern is NOT drawn from here: it comes from a simplified guide line, further down.',
+  '{lineas} líneas a {espaciado} m, paralelas a una directriz de {vertices} vértices (simplificada con {tolerancia} m de tolerancia y redondeada con {radio} m de radio), con {maniobra} m de maniobra libres en el borde. La deriva media del surco es {deriva} %.':
+    '{lineas} lines at {espaciado} m, parallel to a guide line with {vertices} vertices (simplified with {tolerancia} m of tolerance and rounded with {radio} m of radius), with {maniobra} m of headland free at the edge. The mean drift of the furrow is {deriva}%.',
   '{cuantos} vértice(s) de la directriz piden un giro mayor al que la mayoría de los tractores puede hacer: redondealos o corré la directriz. Por cada 10° que se abre un vértice, la pendiente de los rayos cambia unos {grados}°.':
     '{cuantos} vertex(es) of the guide line need a turn greater than most tractors can make: round them or move the guide line. For every 10° a vertex opens, the slope of the rays changes by about {grados}°.',
 
@@ -5451,8 +5480,6 @@ export const en: Catalogo = {
   'Mojón': 'Marker',
   'Elevación (m s.n.m.)': 'Elevation (m a.s.l.)',
   'Resolución {resolucion}.': 'Resolution {resolucion}.',
-  'Datos de 2000 — orientativos. No apto para diseño de obras sin relevamiento GPS.':
-    'Data from 2000 — for guidance only. Not suitable for designing works without a GPS survey.',
   'Consumo total': 'Total consumption',
   'Categorías': 'Categories',
   'tipos de uso registrados': 'types of use recorded',

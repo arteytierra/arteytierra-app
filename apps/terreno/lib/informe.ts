@@ -3,6 +3,7 @@
  * Los datos del borrador se guardan en localStorage para pasarlos entre tabs.
  */
 import type { DatosClima }       from './clima';
+import type { NivelDeclarado } from './nivelRelieve';
 import type { DatosTopografia }  from './topografia';
 import type { CaptacionSnapshot } from './captacion';
 import type { DatosSuelo }       from './suelos';
@@ -28,6 +29,8 @@ export interface InformeData {
   clima?:     DatosClima;
   extremos?:  Extremos;
   topo?:      DatosTopografia;
+  /** Para qué alcanza el relieve con que se trazó. El mismo que muestra el panel. */
+  nivelRelieve?: NivelDeclarado;
   captacion?: CaptacionSnapshot;
   suelo?:     DatosSuelo;
   redAgua?:   RedAguaResumen;
