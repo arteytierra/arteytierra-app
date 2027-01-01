@@ -127,7 +127,9 @@ export function contextoDelProyecto(
   bloques.push(
     `# El predio\n`
     + `Nombre del proyecto: ${informe.nombre || 'sin nombre'}\n`
-    + `Fecha del análisis: ${informe.fecha}\n`
+    // Sólo el día: la hora cambia cada vez que se rearma el informe, y con ella
+    // el texto deja de ser idéntico y la API no puede leerlo del caché.
+    + `Fecha del análisis: ${informe.fecha.slice(0, 10)}\n`
     + (informe.metricas
       ? `Superficie: ${n(informe.metricas.area_ha, 'ha', 2)} `
         + `(${n(informe.metricas.area_m2, 'm²')})\n`

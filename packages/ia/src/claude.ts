@@ -36,8 +36,26 @@ export interface OpcionesClaude {
   system: string;
   messages: ClaudeMessage[];
   model?: string;
+  /** Tope de lo que escribe, y lo que el modelo piensa antes también cuenta. */
   maxTokens?: number;
-  temperature?: number;
+  /**
+   * Cuánto piensa antes de contestar. Sin esto va el del modelo, que es alto.
+   *
+   * No hay `temperature`: desde Sonnet 5 la API contesta 400 si se la mandan.
+   */
+  esfuerzo?: 'low' | 'medium' | 'high';
+  /**
+   * Guarda `system` en el caché de la API por cinco minutos.
+   *
+   * Sirve sólo si `system` es idéntico, byte a byte, entre una llamada y la
+   * siguiente: una hora o un contador adentro lo anulan sin avisar. Tampoco
+   * avisa si es más corto que el mínimo del modelo (1.024 tokens en Sonnet 5).
+   * Escribirlo cuesta 1,25 veces la entrada y leerlo 0,1: con una sola llamada
+   * sale más caro y desde la segunda conviene.
+   */
+  cachear?: boolean;
+  /** La parte de las instrucciones que cambia; va después de lo guardado. */
+  systemVariable?: string;
   /** Corta la espera. Sin esto, una API lenta cuelga la función hasta que la plataforma la mata. */
   timeoutMs?: number;
 }
@@ -80,8 +98,13 @@ export async function askClaude(opts: OpcionesClaude): Promise<string> {
     body: JSON.stringify({
       model,
       max_tokens: opts.maxTokens ?? 1024,
-      temperature: opts.temperature ?? 0.4,
-      system: opts.system,
+      ...(opts.esfuerzo ? { output_config: { effort: opts.esfuerzo } } : {}),
+      system: opts.cachear
+        ? [
+            { type: 'text', text: opts.system, cache_control: { type: 'ephemeral' } },
+            ...(opts.systemVariable ? [{ type: 'text', text: opts.systemVariable }] : []),
+          ]
+        : [opts.system, opts.systemVariable].filter(Boolean).join('\n'),
       messages: opts.messages,
     }),
     ...(opts.timeoutMs ? { signal: AbortSignal.timeout(opts.timeoutMs) } : {}),
@@ -109,7 +132,18 @@ export async function askClaude(opts: OpcionesClaude): Promise<string> {
 
   const data = (await res.json()) as {
     content?: Array<{ type: string; text?: string }>;
+    usage?: Record<string, unknown>;
   };
+
+  // La única prueba de que el caché anda es `leidos` mayor que cero en la
+  // segunda pregunta. Son cantidades: del texto no queda nada en el log.
+  if (opts.cachear) {
+    const u = data.usage ?? {};
+    console.info(
+      `[ia] cache leidos=${u.cache_read_input_tokens ?? '?'} escritos=${u.cache_creation_input_tokens ?? '?'} `
+      + `sin_cache=${u.input_tokens ?? '?'} salida=${u.output_tokens ?? '?'}`,
+    );
+  }
 
   return (data.content ?? [])
     .filter((b) => b.type === 'text' && b.text)

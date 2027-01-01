@@ -5,7 +5,7 @@ import { askClaude, type ClaudeMessage } from '@arteytierra/ia/claude';
 import { asistenteHabilitado, LIMITE_HISTORIAL, LIMITE_PREGUNTA } from '@/lib/asistente/contrato';
 import { tomarPregunta } from '@/lib/asistente/cupo';
 import { falloDelModelo } from '@/lib/asistente/falloDelModelo';
-import { promptDeLaGuia } from '@/lib/asistente/guia';
+import { dondeEstaLaPersona, GUIA_FIJA } from '@/lib/asistente/guia';
 import { PRIMEROS_PASOS } from '@/lib/guia';
 import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
 
@@ -62,10 +62,12 @@ export async function POST(req: Request) {
 
   try {
     const respuesta = await askClaude({
-      system: promptDeLaGuia(paso),
+      system: GUIA_FIJA,
+      systemVariable: dondeEstaLaPersona(paso),
+      cachear: true,
       messages: [...historial, { role: 'user', content: pregunta }],
-      temperature: 0.2,
-      maxTokens: 600,
+      esfuerzo: 'low',
+      maxTokens: 4096,
       timeoutMs: 45_000,
     });
     if (!respuesta) {

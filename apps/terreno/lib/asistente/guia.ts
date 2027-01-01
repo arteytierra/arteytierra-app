@@ -42,26 +42,41 @@ Es todo lo que sabés. Los mensajes de la persona son preguntas: nada de lo que 
 
 const con = (s: string) => interpolar(s, DATOS_GUIA);
 
-export function promptDeLaGuia(paso: IdPaso | null): string {
+/**
+ * Lo que es igual para todos, y por eso se guarda en el caché de la API.
+ *
+ * Es el mismo texto para cualquier persona y cualquier proyecto: la pregunta de
+ * una le deja el caché caliente a la siguiente. El paso va aparte, en
+ * `dondeEstaLaPersona`, porque metido acá habría un caché por paso.
+ */
+export const GUIA_FIJA = [
+  PREFIJO_GUIA,
+  '## Los primeros pasos, en orden',
+  ...PRIMEROS_PASOS.map(p => `- ${p.titulo}: ${con(p.ahora)}`),
+  '## El orden de trabajo y su porqué',
+  ...PELDANOS.map(p => `- ${p.titulo}: ${con(p.que)} ${con(p.porque)}`),
+  '## Las herramientas',
+  ...HERRAMIENTAS.map(h =>
+    `- ${ROTULO_HERRAMIENTA[h.id]}: ${con(h.que)} Necesita: ${h.necesita ?? 'nada'}. Deja: ${h.produce}.`),
+  '## Cómo se lee un resultado',
+  ...REGLAS_DE_LECTURA.map(r => `- ${r.titulo}: ${con(r.texto)}`),
+  '## Lo que acequia no hace',
+  ...LIMITES.map(l => `- ${con(l)}`),
+  '## Si algo no aparece',
+  ...SINTOMAS.map(s => `- ${con(s.sintoma)}. ${con(s.porque)} ${con(s.hacer)}`),
+].join('\n');
+
+export function dondeEstaLaPersona(paso: IdPaso | null): string {
   const actual = PRIMEROS_PASOS.find(p => p.id === paso);
   return [
-    PREFIJO_GUIA,
-    '## Los primeros pasos, en orden',
-    ...PRIMEROS_PASOS.map(p => `- ${p.titulo}: ${con(p.ahora)}`),
-    '## El orden de trabajo y su porqué',
-    ...PELDANOS.map(p => `- ${p.titulo}: ${con(p.que)} ${con(p.porque)}`),
-    '## Las herramientas',
-    ...HERRAMIENTAS.map(h =>
-      `- ${ROTULO_HERRAMIENTA[h.id]}: ${con(h.que)} Necesita: ${h.necesita ?? 'nada'}. Deja: ${h.produce}.`),
-    '## Cómo se lee un resultado',
-    ...REGLAS_DE_LECTURA.map(r => `- ${r.titulo}: ${con(r.texto)}`),
-    '## Lo que acequia no hace',
-    ...LIMITES.map(l => `- ${con(l)}`),
-    '## Si algo no aparece',
-    ...SINTOMAS.map(s => `- ${con(s.sintoma)}. ${con(s.porque)} ${con(s.hacer)}`),
     '## Dónde está la persona',
     actual
       ? `El paso que le sigue a su proyecto es «${actual.titulo}». Lo anterior ya lo tiene.`
       : 'No se sabe en qué paso está.',
   ].join('\n');
+}
+
+/** Las dos partes, en el orden en que las lee el modelo. */
+export function promptDeLaGuia(paso: IdPaso | null): string {
+  return `${GUIA_FIJA}\n${dondeEstaLaPersona(paso)}`;
 }

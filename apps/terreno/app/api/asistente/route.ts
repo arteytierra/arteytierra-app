@@ -117,11 +117,12 @@ export async function POST(req: Request) {
     respuesta = await askClaude({
       system: promptDelAsistente(contexto),
       messages: mensajes,
-      // Baja a propósito: este asistente no tiene que ser creativo, tiene que
-      // ser repetible. La misma pregunta sobre el mismo predio debería dar
-      // dos veces la misma respuesta.
-      temperature: 0.2,
-      maxTokens: 1024,
+      // El análisis es el mismo durante toda la conversación: se paga entero
+      // una vez y después se lee del caché.
+      cachear: true,
+      // Bajo a propósito: lee lo que ya está calculado, no resuelve nada.
+      esfuerzo: 'low',
+      maxTokens: 4096,
       timeoutMs: 45_000,
     });
   } catch (e) {

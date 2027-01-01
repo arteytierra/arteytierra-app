@@ -182,6 +182,10 @@ informe leídos, y el resto después.
 
 Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 
+- **El chat del estudio cierra el pedido con un turno del asistente** («{», para forzar
+  el JSON), y según la documentación Sonnet 5 lo rechaza con un 400. El error se ataja,
+  así que contestaría siempre el texto de respaldo. Está en
+  `apps/web/lib/chatbot/decidir.ts`; es del frente de la web. No se probó contra la API.
 - **La landing `acequia.app/en` está en inglés británico** y la app en estadounidense
   desde el 01/01/2027. Vive en el repositorio `acequia-landing`, que desde acá no se
   puede vigilar: ya estaba desincronizada en las funciones y ahora también en la
@@ -397,6 +401,15 @@ Las del repo están en `CLAUDE.md`. Éstas salieron del trabajo diario y no est�
   reintentar puede andar. El criterio del asistente y de la guía está en
   `lib/asistente/falloDelModelo.ts`: 401, 403 o clave sin cargar dicen «fuera de
   servicio»; lo demás, que se reintente.
+- **El caché de la API de Claude falla callado.** Si el texto fijo cambia un byte, o es
+  más corto que el mínimo (1.024 tokens en Sonnet 5), la respuesta llega igual y se paga
+  entera. Se comprueba haciendo dos preguntas seguidas, en menos de cinco minutos, y
+  buscando `[ia] cache` en el log de Vercel del proyecto `terreno`: en la segunda,
+  `leidos` tiene que ser mayor que cero. Lo que lo rompía en el asistente era la hora de
+  `informe.fecha`, que cambia cada vez que se rearma el informe; ahora va sólo el día.
+  **Falta esa comprobación**: pide la clave nueva y una sesión.
+- **Sonnet 5 contesta 400 si le mandan `temperature`**, y `askClaude` la mandaba siempre:
+  con la clave renovada el asistente iba a seguir sin contestar. Se sacó el 01/01/2027.
 - **No regenerar `claves.json` ni editar `pt.ts`** mientras haya traducciones
   numeradas sin cargar: cambian los índices.
 - **Turbo da falso verde por caché**: `--force`, y leer «7 successful, 7 total».
