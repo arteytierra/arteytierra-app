@@ -15,6 +15,9 @@ export interface Tamano { ancho: number; alto: number }
 export const MARGEN = 12;
 export const ESQUINA: Posicion = { derecha: MARGEN, abajo: MARGEN };
 
+/** El logo arranca más arriba: no tapa la barra de estado ni el crédito del mapa. */
+export const ESQUINA_LOGO: Posicion = { derecha: MARGEN, abajo: 52 };
+
 /** Cuánto lo mueve una flecha del teclado, en píxeles. */
 export const PASO_TECLA = 24;
 
@@ -42,13 +45,68 @@ export function conFlecha(p: Posicion, tecla: string): Posicion | null {
   }
 }
 
-/** Lo guardado, o la esquina si no hay nada que se pueda usar. */
-export function leerPosicion(crudo: string | null): Posicion {
+/** Lo guardado, o el lugar inicial si no hay nada que se pueda usar. */
+export function leerPosicion(crudo: string | null, siNo: Posicion = ESQUINA): Posicion {
   try {
     const v = JSON.parse(crudo ?? 'null') as Partial<Posicion> | null;
     if (Number.isFinite(v?.derecha) && Number.isFinite(v?.abajo)) {
       return { derecha: v!.derecha!, abajo: v!.abajo! };
     }
   } catch { /* guardado por otra versión, o a mano */ }
-  return ESQUINA;
+  return siNo;
+}
+
+/** Lo que eligió la persona. `null` = nunca lo tocó: manda el contenido. */
+export interface TamanoElegido { ancho: number | null; alto: number | null }
+export const SIN_ELEGIR: TamanoElegido = { ancho: null, alto: null };
+
+/** Abajo del mínimo no queda de dónde agarrarlo; arriba del máximo tapa el mapa. */
+export const MINIMO: Tamano = { ancho: 288, alto: 260 };
+export const MAXIMO: Tamano = { ancho: 720, alto: 900 };
+
+/** El tope de un lado. En una ventana muy chica gana la ventana, no el mínimo. */
+function medida(v: number, eje: keyof Tamano, lugar: number): number {
+  return Math.min(lugar, Math.max(MINIMO[eje], Math.min(v, MAXIMO[eje])));
+}
+
+/** El tamaño elegido, acotado a la ventana de este momento. */
+export function acotarTamano(t: TamanoElegido, ventana: Tamano): TamanoElegido {
+  const lado = (eje: keyof Tamano) =>
+    t[eje] === null ? null : medida(t[eje], eje, ventana[eje] - 2 * MARGEN);
+  return { ancho: lado('ancho'), alto: lado('alto') };
+}
+
+/** De qué borde se tira: norte, sur, este, oeste y las cuatro esquinas. */
+export const BORDES = ['n', 's', 'e', 'o', 'ne', 'no', 'se', 'so'] as const;
+export type Borde = (typeof BORDES)[number];
+
+/**
+ * La caja después de tirar de un borde. El borde de enfrente no se mueve, ni
+ * siquiera cuando el que se arrastra llega a un tope: si no, seguir empujando
+ * contra el mínimo arrastraría el panel entero.
+ */
+export function redimensionar(
+  caja: Posicion & Tamano, borde: Borde, dx: number, dy: number, ventana: Tamano,
+): Posicion & Tamano {
+  const q = { ...caja };
+  if (borde.includes('o')) q.ancho = medida(caja.ancho - dx, 'ancho', ventana.ancho - caja.derecha - MARGEN);
+  if (borde.includes('n')) q.alto  = medida(caja.alto - dy, 'alto', ventana.alto - caja.abajo - MARGEN);
+  if (borde.includes('e')) {
+    q.ancho = medida(caja.ancho + dx, 'ancho', caja.ancho + caja.derecha - MARGEN);
+    q.derecha = caja.derecha + caja.ancho - q.ancho;
+  }
+  if (borde.includes('s')) {
+    q.alto = medida(caja.alto + dy, 'alto', caja.alto + caja.abajo - MARGEN);
+    q.abajo = caja.abajo + caja.alto - q.alto;
+  }
+  return q;
+}
+
+/** Lo guardado, o nada elegido. Un lado roto no arrastra al otro. */
+export function leerTamano(crudo: string | null): TamanoElegido {
+  try {
+    const v = JSON.parse(crudo ?? 'null') as Partial<TamanoElegido> | null;
+    const lado = (n: unknown) => (typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : null);
+    return { ancho: lado(v?.ancho), alto: lado(v?.alto) };
+  } catch { return SIN_ELEGIR; }
 }

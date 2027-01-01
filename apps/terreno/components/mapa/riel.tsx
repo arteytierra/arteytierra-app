@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { MapPin, Cloud, FolderOpen, Mountain, Droplets, CalendarDays, Layers, Sun, LayoutGrid, Compass, Waves, Route, Eye, Wheat, Leaf, ChevronDown, Waypoints, Boxes, Spline, Sprout, Trees, Bird, SunDim, DollarSign, Wind, Lock, Ruler, Flame, Fence, CloudRain, Shapes, Target, Container, Sparkles, TreeDeciduous, ClipboardList, Scale } from 'lucide-react';
 import { type SeccionRepresa } from '../CutFillPanel';
 import { useTextos } from '@/lib/contextoIdioma';
+import { Isotipo } from '../Isotipo';
 import type { Traductor } from '@arteytierra/i18n/catalogo';
 
 /**
@@ -285,3 +286,22 @@ export function RielAcordeon({ grupo, abierto, tabActivo, onToggle, onElegir, bl
   );
 }
 
+/**
+ * Trae de vuelta la guía y el asistente cuando la persona los ocultó. Va en el
+ * pie del riel, a la vista: adentro de un menú no lo encuentra nadie.
+ */
+export function BotonMostrarAsistente({ oculto, onMostrar }: { oculto: boolean; onMostrar: () => void }) {
+  const t = useTextos();
+  if (!oculto) return null;
+  return (
+    <button
+      type="button"
+      onClick={onMostrar}
+      title={t('Mostrar la guía y el asistente')}
+      className="w-11 rounded-lg flex flex-col items-center gap-0.5 py-1 text-water-700 hover:bg-bone-200/60 transition-colors"
+    >
+      <Isotipo className="w-4 h-4" />
+      <span className="text-[7px] font-semibold uppercase tracking-tight leading-none">{t('Guía')}</span>
+    </button>
+  );
+}

@@ -1,10 +1,11 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { GripVertical, X, CornerDownLeft } from 'lucide-react';
+import { GripVertical, Minus, X, CornerDownLeft } from 'lucide-react';
 import type { InformeData } from '@/lib/informe';
 import type { ClaudeMessage } from '@arteytierra/ia/claude';
-import { useVentanaFlotante } from '@/hooks/useVentanaFlotante';
+import { useVentanaFlotante, type ModoVentana } from '@/hooks/useVentanaFlotante';
+import { BORDES, type Borde } from '@/lib/ventanaFlotante';
 import { useTextos } from '@/lib/contextoIdioma';
 import type { PrimerPaso } from '@/lib/guia';
 import { pasoActual, type HechosDelProyecto } from '@/lib/primerosPasos';
@@ -62,7 +63,27 @@ interface Props {
   /** La cuenta todavía no contestó si conoce la app: la guía se abre sola. */
   primeraVez: boolean;
   onAbrir: (destino: PrimerPaso['abre']) => void;
+  /**
+   * La persona lo escondió. Lo guarda `MapaTerrenoApp` porque el botón que lo
+   * trae de vuelta está en el riel; el componente sigue montado para que la
+   * charla no se pierda.
+   */
+  oculto: boolean;
+  onOcultar: () => void;
 }
+
+/** Dónde va cada borde y con qué cursor. Salen un poco del panel a propósito:
+ *  adentro taparían la barra de desplazamiento. */
+const TIRADOR: Record<Borde, string> = {
+  n:  'inset-x-3 -top-1.5 h-2.5 cursor-ns-resize',
+  s:  'inset-x-3 -bottom-1.5 h-2.5 cursor-ns-resize',
+  e:  'inset-y-3 -right-1.5 w-2.5 cursor-ew-resize',
+  o:  'inset-y-3 -left-1.5 w-2.5 cursor-ew-resize',
+  ne: '-right-1.5 -top-1.5 h-4 w-4 cursor-nesw-resize',
+  no: '-left-1.5 -top-1.5 h-4 w-4 cursor-nwse-resize',
+  se: '-bottom-1.5 -right-1.5 h-4 w-4 cursor-nwse-resize',
+  so: '-bottom-1.5 -left-1.5 h-4 w-4 cursor-nesw-resize',
+};
 
 /**
  * Cómo se nombra cada módulo en el pie de una respuesta.
@@ -94,7 +115,7 @@ interface Turno {
   faltaron?: string[];
 }
 
-export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraVez, onAbrir }: Props) {
+export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraVez, onAbrir, oculto, onOcultar }: Props) {
   const t = useTextos();
   const nombrar = (claves: string[]) => claves.map(k => t(NOMBRE_MODULO[k] ?? k)).join(', ');
   const [abierto, setAbierto] = useState(primeraVez);
@@ -108,13 +129,12 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
   /** El servidor dijo que el asistente no está prendido: queda sólo la guía. */
   const [noDisponible, setNoDisponible] = useState(false);
   const finRef = useRef<HTMLDivElement>(null);
-  const ventana = useVentanaFlotante('acequia:asistente:lugar', abierto);
+  const modo: ModoVentana = oculto ? 'oculta' : abierto ? 'abierta' : 'mini';
+  const ventana = useVentanaFlotante('acequia:asistente:lugar', modo);
 
   useEffect(() => {
     finRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [turnos, esperando]);
-
-  const abrir = (s: 'guia' | 'preguntar') => { setSolapa(s); setAbierto(true); };
 
   function presentada() {
     if (!presentando) return;
@@ -166,30 +186,24 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
     }
   }
 
-  if (!abierto) {
+  if (modo === 'oculta') return null;
+
+  if (modo === 'mini') {
     return (
-      <div className="no-print fixed bottom-3 right-3 z-[1200] flex items-stretch overflow-hidden
-                      bg-white border border-bone-200 rounded-full shadow-raised text-xs text-ink-700">
-        <button
-          type="button"
-          onClick={() => abrir('guia')}
-          title={t('Primeros pasos')}
-          className="flex items-center gap-1.5 py-2 pl-3 pr-3 font-semibold hover:text-moss-700 hover:bg-bone-50"
-        >
-          <Isotipo className="w-4 h-4 text-water-500" />
-          {t('Guía')}
-        </button>
-        {!noDisponible && (
-          <button
-            type="button"
-            onClick={() => abrir('preguntar')}
-            title={t('Preguntar sobre este predio')}
-            className="border-l border-bone-200 py-2 pl-3 pr-3.5 hover:text-moss-700 hover:bg-bone-50"
-          >
-            {t('Preguntar')}
-          </button>
-        )}
-      </div>
+      <button
+        ref={ventana.panel} style={ventana.estilo}
+        type="button"
+        {...ventana.arrastre}
+        onKeyDown={ventana.teclas}
+        onClick={() => { if (!ventana.fueArrastre()) setAbierto(true); }}
+        aria-label={t('Abrir la guía y el asistente')}
+        title={t('Guía y asistente: clic para abrir, arrastrá para mover')}
+        className="no-print fixed bottom-[52px] right-3 z-[1200] flex h-11 w-11 touch-none select-none items-center
+                   justify-center rounded-full border border-bone-200 bg-white text-water-500 shadow-raised
+                   hover:border-water-500 hover:text-water-700"
+      >
+        <Isotipo className="h-7 w-7" />
+      </button>
     );
   }
 
@@ -198,6 +212,10 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
          className="no-print fixed bottom-3 right-3 z-[1200] w-[22rem] max-w-[calc(100vw-1.5rem)]
                     max-h-[calc(100dvh-1.5rem)]
                     flex flex-col bg-bone-50 border border-bone-200 rounded-xl shadow-raised">
+      {ventana.seMueve && BORDES.map(b => (
+        <div key={b} aria-hidden {...ventana.estirar(b)}
+             className={`absolute z-10 touch-none select-none ${TIRADOR[b]}`} />
+      ))}
       <header
         {...ventana.arrastre}
         className={`flex items-center gap-1 px-3 py-2 border-b border-bone-200
@@ -207,7 +225,7 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
           <button
             type="button"
             onKeyDown={ventana.teclas}
-            title={t('Mover: arrastrá, o usá las flechas del teclado')}
+            title={t('Mover: arrastrá, o usá las flechas del teclado. Con Mayúsculas, las flechas cambian el tamaño.')}
             className="-ml-1.5 cursor-move rounded text-ink-700/40 hover:text-ink-700"
           >
             <GripVertical className="w-4 h-4" />
@@ -236,15 +254,24 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
           type="button"
           data-no-arrastra
           onClick={() => { presentada(); setAbierto(false); }}
-          title={t('Cerrar')}
-          className="text-ink-700/60 hover:text-ink-950"
+          title={t('Achicar al logo')}
+          className="rounded p-1 text-ink-700/60 hover:bg-bone-200/60 hover:text-ink-950"
+        >
+          <Minus className="w-4 h-4" />
+        </button>
+        <button
+          type="button"
+          data-no-arrastra
+          onClick={() => { presentada(); setAbierto(false); onOcultar(); }}
+          title={t('Ocultar: vuelve con el logo de la barra de la izquierda')}
+          className="rounded p-1 text-ink-700/60 hover:bg-bone-200/60 hover:text-ink-950"
         >
           <X className="w-4 h-4" />
         </button>
       </header>
 
       {solapa === 'guia' ? (
-        <div role="tabpanel" className="flex-1 overflow-y-auto max-h-[28rem] px-3 py-3 text-sm">
+        <div role="tabpanel" className={`min-h-0 flex-1 overflow-y-auto px-3 py-3 text-sm ${ventana.altoFijo ? '' : 'max-h-[28rem]'}`}>
           <GuiaPrimerosPasos
             hechos={hechos}
             presentando={presentando}
@@ -265,7 +292,7 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
           </GuiaPrimerosPasos>
         </div>
       ) : (<>
-      <div role="tabpanel" className="flex-1 overflow-y-auto max-h-[22rem] px-3 py-2 space-y-3 text-sm">
+      <div role="tabpanel" className={`min-h-0 flex-1 overflow-y-auto px-3 py-2 space-y-3 text-sm ${ventana.altoFijo ? '' : 'max-h-[22rem]'}`}>
         {turnos.length === 0 && (
           <p className="text-ink-700/70">
             {t('Preguntá sobre el análisis de este predio: qué significa un número, de dónde sale, qué conviene correr después.')}

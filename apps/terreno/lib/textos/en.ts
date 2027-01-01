@@ -7696,8 +7696,18 @@ export const en: Catalogo = {
   // ── El asistente del agua ───────────────────────────────────────────────────
   'No se pudo responder.': 'No answer could be given.',
   'Se cortó la conexión. Probá de nuevo.': 'The connection was cut. Try again.',
-  'Preguntar sobre este predio': 'Ask about this site',
-  'Mover: arrastrá, o usá las flechas del teclado': 'Move: drag, or use the arrow keys',
+  'Mover: arrastrá, o usá las flechas del teclado. Con Mayúsculas, las flechas cambian el tamaño.':
+    'Move: drag, or use the arrow keys. With Shift, the arrows change the size.',
+  'Abrir la guía y el asistente':
+    'Open the guide and the assistant',
+  'Guía y asistente: clic para abrir, arrastrá para mover':
+    'Guide and assistant: click to open, drag to move',
+  'Achicar al logo':
+    'Shrink to the logo',
+  'Ocultar: vuelve con el logo de la barra de la izquierda':
+    'Hide: bring it back with the logo in the left bar',
+  'Mostrar la guía y el asistente':
+    'Show the guide and the assistant',
   'Asistente del agua': 'Water assistant',
   'Cerrar': 'Close',
   'Preguntá sobre el análisis de este predio: qué significa un número, de dónde sale, qué conviene correr después.':
@@ -7722,8 +7732,8 @@ export const en: Catalogo = {
     'If this is your first time, I will walk you through it step by step: from an empty map to the report.',
   'No, mostrame cómo empezar': 'No, show me how to start',
   'Sí, ya la conozco': 'Yes, I already know it',
-  'La guía queda siempre a mano en el botón de abajo a la derecha.':
-    'The guide is always at hand in the button at the bottom right.',
+  'La guía queda siempre a mano en el logo que está sobre el mapa.':
+    'The guide is always at hand in the logo over the map.',
   'Ya lo tenés': 'You already have it',
   'Lo que sigue': 'What comes next',
   'Más adelante': 'Further on',

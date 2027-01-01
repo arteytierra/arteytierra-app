@@ -9,7 +9,7 @@ import dynamic from 'next/dynamic';
 import { useState, useReducer, useCallback, useMemo, useEffect, useRef } from 'react';
 import {
   TAB_DEFS, TAB_DEF, GRUPOS_RIEL, GRUPO_DE_TAB, SUBS_REPRESA,
-  RielAcordeon, type Tab, type SubRepresa,
+  RielAcordeon, type Tab, type SubRepresa, BotonMostrarAsistente,
 } from './mapa/riel';
 import { PanelCapas } from './mapa/PanelCapas';
 import { ExportItem, MojonItem, PinItem, BarraEstado } from './mapa/controles';
@@ -166,6 +166,7 @@ import { descargarGeoTIFF, descargarMDE } from '@/lib/demExport';
 import { useHistory } from '@/lib/useHistory';
 import { FeatureLock } from './FeatureLock';
 import AsistenteDelAgua from './AsistenteDelAgua';
+import { useOculto } from '@/hooks/useOculto';
 import type { HechosDelProyecto } from '@/lib/primerosPasos';
 import { useArmarInforme } from '@/hooks/useArmarInforme';
 import { candadoDelPanel, relieveDeLaMuestra } from '@/lib/relieve/topeDeMuestra';
@@ -2748,6 +2749,7 @@ export function MapaTerrenoApp({
     captacionSnap, redAguaResumen, camellonResumen, riegoResumen, aguadasLayer, zonas, sectores, pines,
     masterPlan, potrerosLayer, pastoreoInputs, carbonoResumen, economiaResumen]);
 
+  const [asistenteOculto, ocultarAsistente] = useOculto('acequia:asistente:oculto');
   /** El mismo análisis, para el asistente: sin la imagen del mapa. */
   const informeParaAsistente = useMemo(() => armarInforme(), [armarInforme]);
 
@@ -3009,6 +3011,7 @@ export function MapaTerrenoApp({
           <div className="mt-auto w-full flex flex-col items-center gap-0.5 pt-2">
             <span className="w-7 h-px bg-bone-200 my-1" aria-hidden />
 
+            <BotonMostrarAsistente oculto={asistenteOculto} onMostrar={() => ocultarAsistente(false)} />
             {/* Archivo: guardar · importar · exportar. */}
             <button
               onClick={() => { setArchivoOpen(o => !o); setConfigOpen(false); }}
@@ -4178,8 +4181,9 @@ export function MapaTerrenoApp({
 
       {/* ─── Asistente del agua ─────────────────────────────────────────────── */}
       <AsistenteDelAgua
-        informe={informeParaAsistente} proyectoId={proyectoActual?.id}
-        hechos={hechosGuia} primeraVez={guiaVista === false}
+        informe={informeParaAsistente} proyectoId={proyectoActual?.id} hechos={hechosGuia}
+        primeraVez={guiaVista === false} oculto={asistenteOculto}
+        onOcultar={() => ocultarAsistente(true)}
         onAbrir={destino => {
           if (destino === 'informe') { void handleVerInforme(); return; }
           setTab(destino); setPanelAbierto(true);

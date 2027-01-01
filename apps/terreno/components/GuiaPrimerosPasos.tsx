@@ -57,7 +57,7 @@ export function GuiaPrimerosPasos({ hechos, presentando, onPresentada, onAbrir, 
           </button>
         </div>
         <p className="text-[11px] text-ink-700/60">
-          {t('La guía queda siempre a mano en el botón de abajo a la derecha.')}
+          {t('La guía queda siempre a mano en el logo que está sobre el mapa.')}
         </p>
       </div>
     );

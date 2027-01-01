@@ -55,6 +55,17 @@ Lo que dejó la sesión larga antes de cerrarse:
   en inglés los paneles con resultados, que piden sesión. Los seis textos y la
   lectura corrida quedaron hechos el 31/12. Para verlo en local: `'en'` en
   `LOCALES_CON_INTERFAZ`, sin commitearlo, y `ENABLE_LOCALES=pt,en` al levantar.
+- **El panel del asistente se achica, se oculta y se estira** desde el 01/01/2027, pedido
+  de Jonatan. Cerrado es sólo el logo, y el logo también se arrastra: tapaba el panel de
+  datos satelitales. Con la X se oculta y vuelve con el botón «Guía» que aparece en el pie
+  del riel izquierdo, a la vista y no adentro de Ajustes. Abierto se estira de los cuatro
+  bordes y las esquinas (288×260 a 720×900), o con Mayúsculas y las flechas desde la
+  manija. Recuerda lugar, tamaño y si está oculto; el logo y el panel guardan lugares
+  distintos. Lo elegido se guarda sin acotar y se dibuja acotado: si se achica la ventana,
+  el panel entra, y al agrandarla recupera su lugar. En el teléfono el logo se mueve y el
+  panel abierto queda fijo. **Trampa al probarlo:** el navegador integrado no manda el
+  aviso de cambio de tamaño hasta que pinta; sin una captura antes de medir, el panel
+  parece salirse de la pantalla y no es cierto. Falta que lo mire Jonatan en `/mapa`.
 - **El Asistente del agua se arrastra** desde el 31/12 (`hooks/useVentanaFlotante.ts`,
   que sirve para cualquier otro panel). Se acuerda del lugar entre visitas; de si
   estaba abierto, no: eso nunca se guardó y al recargar arranca cerrado, para no

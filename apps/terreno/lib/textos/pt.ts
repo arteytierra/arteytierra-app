@@ -8971,8 +8971,18 @@ export const pt: Catalogo = {
   // ─── El asistente del agua ─────────────────────────────────────────────────
   'No se pudo responder.': 'Não foi possível responder.',
   'Se cortó la conexión. Probá de nuevo.': 'A conexão caiu. Tente de novo.',
-  'Preguntar sobre este predio': 'Perguntar sobre esta propriedade',
-  'Mover: arrastrá, o usá las flechas del teclado': 'Mover: arraste ou use as setas do teclado',
+  'Mover: arrastrá, o usá las flechas del teclado. Con Mayúsculas, las flechas cambian el tamaño.':
+    'Mover: arraste ou use as setas do teclado. Com Shift, as setas mudam o tamanho.',
+  'Abrir la guía y el asistente':
+    'Abrir o guia e o assistente',
+  'Guía y asistente: clic para abrir, arrastrá para mover':
+    'Guia e assistente: clique para abrir, arraste para mover',
+  'Achicar al logo':
+    'Reduzir ao logotipo',
+  'Ocultar: vuelve con el logo de la barra de la izquierda':
+    'Ocultar: volta com o logotipo da barra da esquerda',
+  'Mostrar la guía y el asistente':
+    'Mostrar o guia e o assistente',
   'Asistente del agua': 'Assistente da água',
   'Cerrar': 'Fechar',
   'Preguntá sobre el análisis de este predio: qué significa un número, de dónde sale, qué conviene correr después.':
@@ -8997,8 +9007,8 @@ export const pt: Catalogo = {
     'Se é a sua primeira vez, acompanho você passo a passo: do mapa vazio ao relatório.',
   'No, mostrame cómo empezar': 'Não, me mostre como começar',
   'Sí, ya la conozco': 'Sim, já conheço',
-  'La guía queda siempre a mano en el botón de abajo a la derecha.':
-    'O guia fica sempre à mão no botão de baixo à direita.',
+  'La guía queda siempre a mano en el logo que está sobre el mapa.':
+    'O guia fica sempre à mão no logotipo que está sobre o mapa.',
   'Ya lo tenés': 'Você já tem',
   'Lo que sigue': 'O que vem agora',
   'Más adelante': 'Mais adiante',
