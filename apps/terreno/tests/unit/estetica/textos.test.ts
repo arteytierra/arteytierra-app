@@ -288,7 +288,7 @@ const TRADUCIDOS = [
   'app/not-found.tsx',
   'app/informe/[token]/error.tsx',
   'app/informe/[token]/page.tsx',
-  'app/informe/layout.tsx',
+  'app/informe/metadatosDeLaPagina.ts',
   'app/canjear/page.tsx',
   'app/suscribir/page.tsx',
   'app/mapa/page.tsx',

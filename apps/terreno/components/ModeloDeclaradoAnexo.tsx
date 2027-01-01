@@ -18,9 +18,8 @@
  *
  * ## Qué cambió en la 2d-37, y por qué importaba
  *
- * Desde la 2d-34 el informe habla portugués, y el idioma lo resuelve el
- * **lector** —cookie, `Accept-Language`, castellano— porque es la única pantalla
- * que se comparte con alguien de afuera. Este anexo era una de las dos que
+ * Desde la 2d-34 el informe habla portugués, y el compartido va en el
+ * idioma que eligió el dueño. Este anexo era una de las dos que
  * seguían imprimiéndose en castellano adentro de esa hoja; la otra son las tres
  * entregas de papel. Una hoja impresa que cambia de idioma a la mitad no es una
  * traducción incompleta: es un error visible, y en la única página que el

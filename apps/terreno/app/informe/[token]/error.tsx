@@ -29,7 +29,7 @@ export default function ErrorInforme({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const t = useTextosDelDocumento();
+  const t = useTextosDelDocumento({ conCookie: false });
 
   useEffect(() => {
     // El `digest` es lo que permite encontrar el stack en el log del servidor:

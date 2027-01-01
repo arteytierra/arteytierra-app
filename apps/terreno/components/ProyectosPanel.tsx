@@ -1,6 +1,6 @@
 'use client';
 
-import { etiquetaIntl } from '@arteytierra/i18n/config';
+import { DEFAULT_LOCALE, LOCALE_LABELS, etiquetaIntl, type Locale } from '@arteytierra/i18n/config';
 import { useState, useEffect, useCallback } from 'react';
 import { Save, FolderOpen, Trash2, Download, Upload, Plus, Share2, Copy, Check, HardDrive } from 'lucide-react';
 import {
@@ -14,6 +14,7 @@ import {
 import { importarKML, importarKMZ, importarCSV, exportarCSV } from '@/lib/importar';
 import { exportarGeoJSON, exportarKML, exportarGPX, importarGeoJSON, importarGPX } from '@/lib/exportar';
 import { urlInforme } from '@/lib/informe';
+import { CLAVE_IDIOMA_INFORME, idiomaDelInforme } from '@/lib/idiomas';
 import type { Mojon } from '@/lib/types';
 import type { Zona } from '@/lib/zonificacion';
 import type { Pin } from '@/lib/pines';
@@ -53,6 +54,8 @@ interface Props {
   plan?: Plan;
   /** Cuenta interna del estudio: sin tope de proyectos (ver migración 0063). */
   sinTope?: boolean;
+  /** Los idiomas que se sirven hoy, que son los que se le pueden dar al informe. */
+  idiomas?: readonly Locale[];
 }
 
 export function ProyectosPanel({
@@ -64,6 +67,7 @@ export function ProyectosPanel({
   onConfirm,
   plan = 'estudio',
   sinTope = false,
+  idiomas = [DEFAULT_LOCALE],
 }: Props) {
   const t = useTextos();
   const locale = useLocale();
@@ -76,8 +80,17 @@ export function ProyectosPanel({
   const [error, setError]             = useState<string | null>(null);
   const [importando, setImportando]   = useState(false);
   const [compartiendo, setCompartiendo] = useState(false);
-  const [urlCompartida, setUrlCompartida] = useState<string | null>(null);
   const [copiado, setCopiado]         = useState(false);
+  const urlCompartida = proyectoActual?.informe_publico && proyectoActual.informe_token
+    ? urlInforme(proyectoActual.informe_token)
+    : null;
+  // Lo que se tocó en el selector y todavía no se guardó. Sin tocar, vale el
+  // idioma con que ya se abre el link y, si nunca se compartió, el de la pantalla.
+  const [idiomaElegido, setIdiomaElegido] = useState<Locale | null>(null);
+  const idiomaDelLink = proyectoActual?.informe_publico
+    ? idiomaDelInforme(proyectoActual.metadatos, idiomas)
+    : null;
+  const idiomaInforme = idiomaElegido ?? idiomaDelLink ?? locale;
 
   const recargar = useCallback(async () => {
     try {
@@ -93,15 +106,10 @@ export function ProyectosPanel({
   useEffect(() => { recargar(); }, [recargar]);
 
   useEffect(() => {
+    setIdiomaElegido(null);
     if (proyectoActual) {
       setNombre(proyectoActual.nombre);
       setDescripcion(proyectoActual.descripcion ?? '');
-      // Si ya era público, mostrar la URL
-      if (proyectoActual.informe_publico && proyectoActual.informe_token) {
-        setUrlCompartida(urlInforme(proyectoActual.informe_token));
-      } else {
-        setUrlCompartida(null);
-      }
     }
   }, [proyectoActual]);
 
@@ -135,11 +143,12 @@ export function ProyectosPanel({
     setError(null);
     try {
       // Actualizar con los metadatos más recientes antes de publicar
-      await actualizarProyecto(proyectoActual.id, proyectoActual.nombre, proyectoActual.descripcion ?? '', mojones, metadatos);
+      const conIdioma = { ...metadatos, [CLAVE_IDIOMA_INFORME]: idiomaInforme };
+      await actualizarProyecto(proyectoActual.id, proyectoActual.nombre, proyectoActual.descripcion ?? '', mojones, conIdioma);
       const token = await publicarInforme(proyectoActual.id);
-      const url = urlInforme(token);
-      setUrlCompartida(url);
-      onProyectoActualChange({ ...proyectoActual, informe_publico: true, informe_token: token });
+      onProyectoActualChange({ ...proyectoActual, metadatos: conIdioma, informe_publico: true, informe_token: token });
+      // Sin esto, volver a abrirlo desde la lista traía el de antes, sin el idioma.
+      await recargar();
     } catch (err) {
       setError(t('No se pudo generar el link: {motivo}', { motivo: motivo(err, falla) }));
     } finally {
@@ -161,7 +170,6 @@ export function ProyectosPanel({
   function handleNuevo() {
     setNombre('');
     setDescripcion('');
-    setUrlCompartida(null);
     onProyectoActualChange(null);
   }
 
@@ -182,7 +190,6 @@ export function ProyectosPanel({
         if (proyectoActual?.id === id) {
           onProyectoActualChange(null);
           setNombre('');
-          setUrlCompartida(null);
         }
         await recargar();
       } catch (err) {
@@ -382,6 +389,21 @@ export function ProyectosPanel({
           </button>
         </div>
 
+        {/* Idioma del informe compartido */}
+        {proyectoActual?.id && idiomas.length > 1 && (
+          <label className="flex items-center justify-between gap-2 text-xs text-ink-700">
+            {t('Idioma del informe')}
+            <select
+              value={idiomaInforme}
+              onChange={e => setIdiomaElegido(e.target.value as Locale)}
+              disabled={compartiendo}
+              className="text-xs bg-white border border-bone-200 rounded-lg px-2 py-1.5 text-ink-900 focus:outline-none focus:border-moss-500"
+            >
+              {idiomas.map(l => <option key={l} value={l}>{LOCALE_LABELS[l]}</option>)}
+            </select>
+          </label>
+        )}
+
         {/* Botón compartir informe */}
         {proyectoActual?.id && (
           <button
@@ -395,8 +417,15 @@ export function ProyectosPanel({
           </button>
         )}
 
+        {/* El link no se ofrece mientras diga un idioma y abra en otro */}
+        {urlCompartida && idiomaInforme !== idiomaDelLink && (
+          <p className="text-xs text-moss-700/70">
+            {t('Tocá «Compartir informe» para que el link se abra en este idioma.')}
+          </p>
+        )}
+
         {/* URL compartida */}
-        {urlCompartida && (
+        {urlCompartida && idiomaInforme === idiomaDelLink && (
           <div className="rounded-lg border border-moss-200 bg-moss-50 p-2.5 space-y-1.5">
             <p className="text-xs font-medium text-moss-700">{t('Link de sólo lectura:')}</p>
             <div className="flex items-center gap-1.5">
@@ -416,6 +445,9 @@ export function ProyectosPanel({
             </div>
             <p className="text-xs text-moss-700/70">
               {t('Cualquier persona con este link puede ver el informe.')}
+            </p>
+            <p className="text-xs font-medium text-moss-700">
+              {t('Se abre en este idioma: {idioma}.', { idioma: LOCALE_LABELS[idiomaInforme] })}
             </p>
           </div>
         )}

@@ -1,9 +1,9 @@
-import { Suspense } from 'react';
+import { Suspense, cache } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import { notFound } from 'next/navigation';
 import { InformeView } from '@/components/InformeView';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
-import { idiomaDeRenderizado } from '@/lib/i18n';
+import { idiomaDelInforme, idiomasHabilitados } from '@/lib/idiomas';
 import { textos } from '@/lib/textos/servidor';
 import type { InformeData } from '@/lib/informe';
 import type { CalibracionPrecip } from '@/lib/clima';
@@ -30,14 +30,18 @@ import { calcularMetricas } from '@/lib/geometria';
 import {
   FORMAS_ELEMENTO, leerLista, leerSeccion, seccionesDescartadas,
 } from '@/lib/informeMetadatos';
+import { metadatosDelInforme } from '../metadatosDeLaPagina';
+
+// El idioma ya no sale de la request, así que nada más obliga a renderizar en
+// cada visita: un informe que el dueño dejó de compartir no puede seguir en caché.
+export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{ token: string }>;
 }
 
-export default async function InformeTokenPage({ params }: PageProps) {
-  const { token } = await params;
-
+/** La fila del informe publicado, una vez por visita: la piden el título y el cuerpo. */
+const leerInforme = cache(async (token: string) => {
   // ── Esta pantalla le contestaba 404 a todo el que no tuviera sesión, que es
   //    exactamente la gente para la que existe.
   //
@@ -69,8 +73,18 @@ export default async function InformeTokenPage({ params }: PageProps) {
     .rpc('informe_por_token', { p_token: token });
 
   const data = Array.isArray(filas) ? filas[0] : null;
+  return data?.informe_publico ? data : null;
+});
 
-  if (!data || !data.informe_publico) return notFound();
+export async function generateMetadata({ params }: PageProps) {
+  const data = await leerInforme((await params).token);
+  return metadatosDelInforme(textos(idiomaDelInforme(data?.metadatos, idiomasHabilitados())));
+}
+
+export default async function InformeTokenPage({ params }: PageProps) {
+  const { token } = await params;
+  const data = await leerInforme(token);
+  if (!data) return notFound();
 
   const meta = (data.metadatos ?? {}) as Record<string, unknown>;
 
@@ -104,11 +118,9 @@ export default async function InformeTokenPage({ params }: PageProps) {
   // lluvia y la corrección por altura, que viajan aparte.
   const calibracion = leerSeccion<CalibracionPrecip>(meta, 'calibracion_precip');
 
-  // El idioma se resuelve acá porque es la última capa de servidor. Y para
-  // quien abre el link no hay perfil, así que la cadena cae en la cookie y en
-  // el `Accept-Language` del navegador: el informe compartido se lee en el
-  // idioma del lector, que es lo que corresponde —el dueño no es el lector—.
-  const locale = await idiomaDeRenderizado();
+  // El que eligió el dueño al compartir, y no el del navegador de quien abre:
+  // el lector no elige, pero tampoco puede recibir un idioma que nadie eligió.
+  const locale = idiomaDelInforme(meta, idiomasHabilitados());
   const t = textos(locale);
 
   const topo = leerSeccion<DatosTopografia>(meta, 'topo');
@@ -169,7 +181,7 @@ export default async function InformeTokenPage({ params }: PageProps) {
   //    misma respuesta.
   return (
     <>
-      <ScriptIdioma locale={locale} />
+      <ScriptIdioma locale={locale} recordar={false} />
       <Suspense fallback={<div />}>
         <InformeView datos={informeData} locale={locale} token={token} compartido />
       </Suspense>

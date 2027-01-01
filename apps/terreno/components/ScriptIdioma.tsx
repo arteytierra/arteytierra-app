@@ -62,15 +62,24 @@ if(c&&m[c[1]])document.documentElement.lang=m[c[1]];
 
 const UN_ANIO = 60 * 60 * 24 * 365;
 
-function resuelto(locale: Locale): string {
+function resuelto(locale: Locale, recordar: boolean): string {
+  const etiqueta = `document.documentElement.lang=${JSON.stringify(etiquetaIntl(locale))};`;
+  if (!recordar) return `(function(){try{${etiqueta}}catch(e){}})();`;
   return `(function(){try{
-document.documentElement.lang=${JSON.stringify(etiquetaIntl(locale))};
+${etiqueta}
 document.cookie='NEXT_LOCALE=${locale};path=/;max-age=${UN_ANIO};samesite=lax'
 +(location.protocol==='https:'?';secure':'');
 }catch(e){}})();`;
 }
 
-export function ScriptIdioma({ locale }: { locale?: Locale } = {}) {
+/**
+ * Con `recordar={false}` estampa la etiqueta y no toca la cookie: el idioma del
+ * informe compartido lo eligió el dueño, y quien lo abre no tiene por qué
+ * llevárselo a su propia sesión.
+ */
+export function ScriptIdioma(
+  { locale, recordar = true }: { locale?: Locale; recordar?: boolean } = {},
+) {
   // Con `locale` se estampa siempre, incluido el castellano, y no es de más:
   // el perfil le gana a la cookie, así que una cookie `pt` vieja en el
   // navegador de quien tiene castellano en el perfil pondría `lang="pt-BR"`
@@ -81,7 +90,7 @@ export function ScriptIdioma({ locale }: { locale?: Locale } = {}) {
   }
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: resuelto(locale) }} />
+      <script dangerouslySetInnerHTML={{ __html: resuelto(locale, recordar) }} />
       <EtiquetaIdioma locale={locale} />
     </>
   );

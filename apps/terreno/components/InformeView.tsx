@@ -112,12 +112,9 @@ interface Props {
  * rutas antes de la 2d-34: `ProveedorIdioma` lo montaba únicamente
  * `MapaTerrenoApp`.
  *
- * Y el informe compartido habla el idioma de **quien lo abre**, no el del
- * dueño del proyecto. No hay que hacer nada para que sea así —la cadena de
- * `idiomaDeRenderizado()` es perfil, cookie, `Accept-Language`— pero conviene
- * decirlo, porque el plan que decide la marca de agua y la descarga sí es el
- * del dueño. Son dos preguntas distintas: lo que se puede hacer con el informe
- * lo pagó el dueño; en qué idioma se lee es de quien lee.
+ * El informe compartido habla el idioma que **eligió el dueño** al compartirlo
+ * (`idiomaDelInforme`), no el del navegador de quien lo abre. El borrador, que
+ * sólo lo ve el dueño, va en el de su pantalla.
  */
 export function InformeView({ datos, compartido = false, locale = DEFAULT_LOCALE, token }: Props) {
   return (

@@ -9368,6 +9368,10 @@ export const en: Catalogo = {
   'Generar link público de sólo lectura': 'Generate a public read-only link',
   'Generando link…': 'Generating link…',
   'Compartir informe': 'Share report',
+  'Idioma del informe': 'Report language',
+  'Tocá «Compartir informe» para que el link se abra en este idioma.':
+    'Tap “Share report” so that the link opens in this language.',
+  'Se abre en este idioma: {idioma}.': 'Opens in this language: {idioma}.',
   'Link de sólo lectura:': 'Read-only link:',
   'Copiar link': 'Copy link',
   'Cualquier persona con este link puede ver el informe.':

@@ -3,6 +3,7 @@ import { getPlan, esCuentaInterna } from '@/lib/auth/plan';
 import { MapaTerrenoApp } from '@/components/MapaTerrenoApp';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
+import { idiomasHabilitados } from '@/lib/idiomas';
 import { leerEstadoPagos } from '@/lib/estadoPagos';
 import { textos } from '@/lib/textos/servidor';
 
@@ -33,6 +34,7 @@ export default async function MapaPage() {
         plan={plan}
         sinTope={sinTope}
         locale={locale}
+        idiomas={idiomasHabilitados()}
         arsPorUsd={arsPorUsd}
         guiaVista={user.guiaVista}
       />

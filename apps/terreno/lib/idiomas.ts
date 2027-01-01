@@ -7,6 +7,7 @@
  */
 
 import { localesHabilitados, type Locale } from '@arteytierra/i18n/config';
+import { elegirLocale } from '@arteytierra/i18n/deteccion';
 
 /**
  * Los idiomas en que existe la interfaz de acequia.
@@ -36,3 +37,18 @@ export const LOCALES_CON_INTERFAZ: readonly Locale[] = ['es', 'pt'];
 /** La bandera del panel, cruzada con lo que hay escrito de verdad. */
 export const idiomasHabilitados = (): Locale[] =>
   localesHabilitados(process.env.ENABLE_LOCALES, LOCALES_CON_INTERFAZ);
+
+/** Dónde queda guardado, en los metadatos del proyecto, el idioma del informe. */
+export const CLAVE_IDIOMA_INFORME = 'informe_idioma';
+
+/**
+ * En qué idioma se abre el informe compartido: el que eligió el dueño.
+ *
+ * No mira ni el navegador ni el perfil de quien lo abre: la regla es no mandar
+ * un idioma que nadie eligió. Sin elección guardada, o con una de un idioma que
+ * hoy no se sirve, sale en castellano.
+ */
+export function idiomaDelInforme(metadatos: unknown, habilitados: readonly Locale[]): Locale {
+  const elegido = (metadatos as Record<string, unknown> | null | undefined)?.[CLAVE_IDIOMA_INFORME];
+  return elegirLocale([typeof elegido === 'string' ? elegido : null], habilitados);
+}

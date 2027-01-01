@@ -4,6 +4,7 @@ import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
 import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import { formatearFechaHoraCorta } from '@arteytierra/i18n/fechas';
 import { fechaDelRotulo } from '@/lib/fechaCorta';
+import { CLAVE_IDIOMA_INFORME } from '@/lib/idiomas';
 import dynamic from 'next/dynamic';
 import { useState, useReducer, useCallback, useMemo, useEffect, useRef } from 'react';
 import {
@@ -235,6 +236,7 @@ interface Props {
   sinTope?: boolean;
   /** El idioma que resolvió `/mapa/page.tsx`. De acá abajo viaja por contexto. */
   locale?: Locale;
+  idiomas?: readonly Locale[];
   /** El dólar con el que cobra acequia, para arrancar el presupuesto en pesos. */
   arsPorUsd?: number | null;
   /** La cuenta ya contestó si conoce la app. Sin el dato, la guía no se abre sola. */
@@ -298,7 +300,7 @@ function zoomParaBbox(bbox?: [number, number, number, number]): number {
 }
 
 export function MapaTerrenoApp({
-  userName, plan, sinTope = false, locale = DEFAULT_LOCALE, arsPorUsd = null, guiaVista,
+  userName, plan, sinTope = false, locale = DEFAULT_LOCALE, idiomas, arsPorUsd = null, guiaVista,
 }: Props) {
   const router = useRouter();
   // Este componente ES el que monta el proveedor, asi que no puede leer su
@@ -1118,8 +1120,10 @@ export function MapaTerrenoApp({
   const represaVigente = represaInputs && !poligonosCutFill.some(p => p.id === represaInputs.poligonoId)
     ? null : represaResumen;
 
+  const idiomaInforme = proyectoActual?.metadatos?.[CLAVE_IDIOMA_INFORME];
   const metadatos = useMemo<Record<string, unknown>>(() => {
-    const m: Record<string, unknown> = {};
+    // Cada guardado reescribe los metadatos enteros: lo que no esté acá se borra.
+    const m: Record<string, unknown> = idiomaInforme ? { [CLAVE_IDIOMA_INFORME]: idiomaInforme } : {};
     // Se guarda el clima CRUDO; la calibración viaja aparte y se reaplica al cargar.
     if (datosClimaRaw)   m['clima']    = datosClimaRaw;
     if (calibracionPrecip) m['calibracion_precip'] = calibracionPrecip;
@@ -1176,7 +1180,7 @@ export function MapaTerrenoApp({
     return m;
   // Shader, clima crudo y calibración se leen arriba y faltaban acá: el shader
   // se guardaba de rebote, y cambiarlo solo dejaba guardado el relieve anterior.
-  }, [shaderCrudo, datosClimaRaw, calibracionPrecip, datosTopografia, relieveActivo, captacionSnap, reservaSnap, datosSuelo, datosExtremosRaw, cuenca, cuencasGuardadas, redAguaResumen, camellonResumen, represaVigente, riegoResumen, riegoInputs, redAguaInputs, represaInputs, represasGuardadas, panelInputs, rodeo, economiaResumen, carbonoResumen, potrerosLayer, pastoreoInputs, datosCobertura, datosEntorno, sombrasObjetos, zonas, sectores, pines, caminos, dibujos, aguadasLayer, capasUsuario, programaMP, masterPlan, capas, overlay, ocultosIds, capasOcultas, subCapasOcultas, rotulo, rotuloVisible, capturaTitulo, intervaloContorno, keylineCheck, escenarios, analisisHecho, zona0, acceso]);
+  }, [shaderCrudo, datosClimaRaw, calibracionPrecip, datosTopografia, relieveActivo, captacionSnap, reservaSnap, datosSuelo, datosExtremosRaw, cuenca, cuencasGuardadas, redAguaResumen, camellonResumen, represaVigente, riegoResumen, riegoInputs, redAguaInputs, represaInputs, represasGuardadas, panelInputs, rodeo, economiaResumen, carbonoResumen, potrerosLayer, pastoreoInputs, datosCobertura, datosEntorno, sombrasObjetos, zonas, sectores, pines, caminos, dibujos, aguadasLayer, capasUsuario, programaMP, masterPlan, capas, overlay, ocultosIds, capasOcultas, subCapasOcultas, rotulo, rotuloVisible, capturaTitulo, intervaloContorno, keylineCheck, escenarios, analisisHecho, zona0, acceso, idiomaInforme]);
 
   // ─── Rango hipsométrico para TerrariumLayer ───────────────────────────────
   // Prioridad: shader (mejor fuente) → topografía → autodetectado → fallback
@@ -3771,7 +3775,7 @@ export function MapaTerrenoApp({
                 metadatos={metadatos}
                 onConfirm={(msg, fn) => setModal({ type: 'confirm', message: msg, onConfirm: fn })}
                 plan={plan}
-                sinTope={sinTope}
+                sinTope={sinTope} idiomas={idiomas}
               />
               <div className="border-t border-bone-200 pt-4">
                 <EscenariosPanel

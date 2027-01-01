@@ -1,6 +1,12 @@
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import { idiomaDeRenderizado } from '@/lib/i18n';
+import { textos } from '@/lib/textos/servidor';
+import { metadatosDelInforme } from '../metadatosDeLaPagina';
 import { InformeBorrador } from './InformeBorrador';
+
+export async function generateMetadata() {
+  return metadatosDelInforme(textos(await idiomaDeRenderizado()));
+}
 
 /**
  * El idioma se resuelve acá porque es la última capa de servidor: abajo

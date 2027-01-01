@@ -6047,10 +6047,8 @@ export const pt: Catalogo = {
   //
   // Las dos rutas del informe —el borrador y el link compartido— no montaban
   // `ProveedorIdioma`, así que `useTextos()` devolvía castellano en silencio.
-  // Ahora lo monta `InformeView` y el informe compartido se lee en el idioma
-  // de **quien abre el link**: no hay perfil, así que la cadena cae en la
-  // cookie y en el `Accept-Language`. El plan que decide la marca de agua y
-  // la descarga sigue siendo el del dueño: son dos preguntas distintas.
+  // Ahora lo monta `InformeView`, y el compartido se lee en el idioma que
+  // eligió el dueño al compartirlo.
   'Bajar el informe es del plan Personal.': 'Baixar o relatório é do plano Personal.',
   'Descargar PDF': 'Baixar PDF',
   'Este informe no se puede descargar.': 'Este relatório não pode ser baixado.',
@@ -10651,6 +10649,10 @@ export const pt: Catalogo = {
   'Generar link público de sólo lectura': 'Gerar link público somente de leitura',
   'Generando link…': 'Gerando link…',
   'Compartir informe': 'Compartilhar relatório',
+  'Idioma del informe': 'Idioma do relatório',
+  'Tocá «Compartir informe» para que el link se abra en este idioma.':
+    'Toque em «Compartilhar relatório» para que o link abra neste idioma.',
+  'Se abre en este idioma: {idioma}.': 'Abre neste idioma: {idioma}.',
   'Link de sólo lectura:': 'Link somente de leitura:',
   'Copiar link': 'Copiar link',
   'Cualquier persona con este link puede ver el informe.':

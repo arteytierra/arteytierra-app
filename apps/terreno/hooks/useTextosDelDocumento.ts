@@ -11,11 +11,11 @@ import { cargarCatalogo, textosEnMemoria } from '@/lib/textos/cliente';
  * La cookie hace falta para `global-error`, que reemplaza el documento entero
  * y con él la etiqueta que había.
  */
-function idiomaDelDocumento(): Locale {
+function idiomaDelDocumento(conCookie: boolean): Locale {
   const idiomas = Object.keys(LOCALE_NATIVE_TAGS) as Locale[];
   const etiqueta = document.documentElement.lang;
   const delHtml = idiomas.find(l => LOCALE_NATIVE_TAGS[l] === etiqueta) ?? DEFAULT_LOCALE;
-  if (delHtml !== DEFAULT_LOCALE) return delHtml;
+  if (delHtml !== DEFAULT_LOCALE || !conCookie) return delHtml;
   try {
     const cookie = /(?:^|;\s*)NEXT_LOCALE=([a-z-]{2,5})/.exec(document.cookie)?.[1];
     return idiomas.find(l => l === cookie) ?? DEFAULT_LOCALE;
@@ -33,24 +33,28 @@ function idiomaDelDocumento(): Locale {
  * y si no llega se queda así: estas pantallas aparecen justo cuando algo se
  * cayó, y no pueden depender de nada. Por eso acá no se usa `useTextosDe`, que
  * hace esperar.
+ *
+ * `conCookie: false` es para el informe compartido, que no va en el idioma de
+ * quien lo abre: ahí un `es-AR` es una elección y no falta de dato.
  */
-export function useIdiomaDelDocumento(): { locale: Locale; t: Traductor } {
+export function useIdiomaDelDocumento({ conCookie = true } = {}): { locale: Locale; t: Traductor } {
   const [voz, setVoz] = useState<{ locale: Locale; t: Traductor }>(
     () => ({ locale: DEFAULT_LOCALE, t: textosEnMemoria(DEFAULT_LOCALE) }),
   );
 
   useEffect(() => {
-    const locale = idiomaDelDocumento();
+    const locale = idiomaDelDocumento(conCookie);
     if (locale === DEFAULT_LOCALE) return;
     let vivo = true;
     void cargarCatalogo(locale).then(() => {
       if (vivo) setVoz({ locale, t: textosEnMemoria(locale) });
     });
     return () => { vivo = false; };
-  }, []);
+  }, [conCookie]);
 
   return voz;
 }
 
 /** Sólo la función `t`. Ver `useIdiomaDelDocumento`. */
-export const useTextosDelDocumento = (): Traductor => useIdiomaDelDocumento().t;
+export const useTextosDelDocumento = (opciones?: { conCookie?: boolean }): Traductor =>
+  useIdiomaDelDocumento(opciones).t;

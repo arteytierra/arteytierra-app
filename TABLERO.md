@@ -28,7 +28,7 @@ frente. La rutina está en la skill `orquestador`.
 
 | Frente | Worktree / rama | Estado al 31/12/2026 |
 |---|---|---|
-| **acequia (app)** | `acequia` · `claude/acequia` | **Sesión activa desde el 01/01/2027**, con el encargo del inglés. Espera a Jonatan por dos cosas: el idioma del informe compartido y el lector. El satélite sigue pendiente. |
+| **acequia (app)** | `acequia` · `claude/acequia` | **Sesión activa desde el 01/01/2027**, con el encargo del inglés. Pasos 1 y 2 hechos; el 5 espera al lector, que lo elige Jonatan. El satélite sigue pendiente. |
 | **WEBS** | `arranque-arte-tierra-webs-c33984` | Sesión en pausa desde el 28/12. Punta `7db93d03`, mergeada. |
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
@@ -125,6 +125,11 @@ poco. En orden:
 2. ~~**Sesión — las fechas que no reciben el idioma**~~ **Hecho el 01/01/2027.**
    Eran tres: también la de `AprobarEtapa.tsx`, que ve el cliente en el informe
    compartido. `fechasConIdioma.test.ts` cubre todas las pantallas.
+   **Y el informe compartido ya no mira el navegador** (01/01/2027): sale en
+   `metadatos.informe_idioma`, o en castellano. Cada guardado reescribe los
+   metadatos enteros: una clave nueva tiene que entrar en el `useMemo` de
+   `MapaTerrenoApp` o el próximo guardado la borra. **Falta verlo con sesión**:
+   compartir en portugués, guardar y abrir el enlace en otro navegador.
 3. **Jonatan — elegir al lector**: inglés nativo y del oficio.
 4. **Afuera — el lector**, y lo mínimo es poco: las siete preguntas del final de
    `_research/GLOSARIO_EN_ACEQUIA.md` y su tabla «Las que engañan»; después un
@@ -180,21 +185,6 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 - `packages/types/src/domain.ts` declara `Locale` aparte — es una segunda fuente.
 - Los formularios se vacían cuando falla el envío.
 - La sala de clases en vivo se muestra y debería poder ocultarse.
-- **`/informe/<token>` toma el idioma del navegador.** Está exento del portón a
-  propósito, así que el día que se prenda el inglés un cliente con el navegador
-  en inglés va a recibir el informe en inglés sin que nadie lo haya elegido. Es
-  la superficie a cuidar antes de prenderlo, no la app. **Ya pasa hoy con el
-  portugués.** Propuesta del 01/01/2027, **en curso:
-  Jonatan la aprobó**: que lo
-  elija el dueño al compartir y quede en `metadatos.informe_idioma`, sin
-  migración, porque `informe_por_token` ya devuelve los metadatos; un informe sin
-  la clave sale en castellano, incluidos los enlaces que ya están afuera. La
-  variante es que los enlaces viejos sigan con el idioma del navegador. Tres cosas que no se ven a primera vista: cada
-  guardado reescribe `metadatos` entero, así que la clave tiene que entrar en el
-  `useMemo` de `MapaTerrenoApp` y volver al cargar, o se pierde; el título lo pone
-  `app/informe/layout.tsx` por su lado con el idioma del navegador; y
-  `ScriptIdioma` graba la cookie `NEXT_LOCALE` por un año, así que abrir un informe
-  en inglés le cambiaría el idioma de la app a quien no lo tenga en el perfil.
 - **Una cuenta Semilla en el satélite ve un error pelado.** Las rutas le
   contestan «Esta función está incluida en el plan…», pero la pantalla lo trata
   como error y no enlaza a planes. Importa porque la bitácora es libre y esa
