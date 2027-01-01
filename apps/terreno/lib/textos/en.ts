@@ -7634,6 +7634,7 @@ export const en: Catalogo = {
   'No se pudo responder.': 'No answer could be given.',
   'Se cortó la conexión. Probá de nuevo.': 'The connection was cut. Try again.',
   'Preguntar sobre este predio': 'Ask about this site',
+  'Mover: arrastrá, o usá las flechas del teclado': 'Move: drag, or use the arrow keys',
   'Asistente del agua': 'Water assistant',
   'Cerrar': 'Close',
   'Preguntá sobre el análisis de este predio: qué significa un número, de dónde sale, qué conviene correr después.':

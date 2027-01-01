@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { MessageCircleQuestion, X, CornerDownLeft } from 'lucide-react';
+import { GripVertical, MessageCircleQuestion, X, CornerDownLeft } from 'lucide-react';
 import type { InformeData } from '@/lib/informe';
 import type { ClaudeMessage } from '@arteytierra/ia/claude';
+import { useVentanaFlotante } from '@/hooks/useVentanaFlotante';
 import { useTextos } from '@/lib/contextoIdioma';
 
 /**
@@ -87,6 +88,7 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
   /** El servidor dijo que el asistente no está prendido: el botón se va. */
   const [noDisponible, setNoDisponible] = useState(false);
   const finRef = useRef<HTMLDivElement>(null);
+  const ventana = useVentanaFlotante('acequia:asistente:lugar', abierto);
 
   useEffect(() => {
     finRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -155,12 +157,29 @@ export default function AsistenteDelAgua({ informe, proyectoId }: Props) {
   }
 
   return (
-    <div className="no-print fixed bottom-3 right-3 z-[1200] w-[22rem] max-w-[calc(100vw-1.5rem)]
+    <div ref={ventana.panel} style={ventana.estilo}
+         className="no-print fixed bottom-3 right-3 z-[1200] w-[22rem] max-w-[calc(100vw-1.5rem)]
+                    max-h-[calc(100dvh-1.5rem)]
                     flex flex-col bg-bone-50 border border-bone-200 rounded-xl shadow-raised">
-      <header className="flex items-center justify-between px-3 py-2 border-b border-bone-200">
-        <span className="eyebrow text-ink-700/70">{t('Asistente del agua')}</span>
+      <header
+        {...ventana.arrastre}
+        className={`flex items-center gap-1 px-3 py-2 border-b border-bone-200
+                    ${ventana.seMueve ? 'cursor-move touch-none select-none' : ''}`}
+      >
+        {ventana.seMueve && (
+          <button
+            type="button"
+            onKeyDown={ventana.teclas}
+            title={t('Mover: arrastrá, o usá las flechas del teclado')}
+            className="-ml-1.5 cursor-move rounded text-ink-700/40 hover:text-ink-700"
+          >
+            <GripVertical className="w-4 h-4" />
+          </button>
+        )}
+        <span className="eyebrow text-ink-700/70 mr-auto">{t('Asistente del agua')}</span>
         <button
           type="button"
+          data-no-arrastra
           onClick={() => setAbierto(false)}
           title={t('Cerrar')}
           className="text-ink-700/60 hover:text-ink-950"

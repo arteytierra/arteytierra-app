@@ -8910,6 +8910,7 @@ export const pt: Catalogo = {
   'No se pudo responder.': 'Não foi possível responder.',
   'Se cortó la conexión. Probá de nuevo.': 'A conexão caiu. Tente de novo.',
   'Preguntar sobre este predio': 'Perguntar sobre esta propriedade',
+  'Mover: arrastrá, o usá las flechas del teclado': 'Mover: arraste ou use as setas do teclado',
   'Asistente del agua': 'Assistente da água',
   'Cerrar': 'Fechar',
   'Preguntá sobre el análisis de este predio: qué significa un número, de dónde sale, qué conviene correr después.':

@@ -54,6 +54,10 @@ Lo que dejó la sesión larga antes de cerrarse:
 - **Antes de prender `'en'`:** pasar a plantilla con datos los seis textos que
   lista la fase 1 del plan, leer el inglés solo de corrido (fase 4) y que lo lea
   alguien del oficio (fase 5).
+- **El Asistente del agua se arrastra** desde el 31/12 (`hooks/useVentanaFlotante.ts`,
+  que sirve para cualquier otro panel). Se acuerda del lugar entre visitas; de si
+  estaba abierto, no: eso nunca se guardó y al recargar arranca cerrado, para no
+  tapar el mapa.
 - **Las herramientas se rescataron** a `_research/herramientas/` (estaban sólo en
   el scratchpad de esa sesión, que se borra). Leé el `LEEME.md` de esa carpeta:
   cada script lleva escrita la ruta del worktree viejo.
