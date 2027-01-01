@@ -125,6 +125,8 @@ Fechadas, para que nadie las vuelva a preguntar.
   Semilla (por cuenta, sumando predios) y sin tope en los planes pagos. Pasado el
   tope no se suma; lo anotado sigue visible y se edita o borra. El número está en
   `ACEQUIA_BITACORA_SEMILLA` y en la migración 0077: cambiarlo pide otra.
+  La 0077 está aplicada en producción y comparada con el archivo. La próxima
+  libre es la 0078; aplicarla se pregunta.
 
 ## Esperando una decisión de Jonatan
 
@@ -140,9 +142,6 @@ Nada de esto avanza sin él. El detalle largo del producto está en
   con el valor exacto `true`, y volver a publicar. Una sola cuenta del
   Copernicus Data Space. Su renglón del catálogo se publica cuando la pantalla
   abra.
-- **Aplicar la migración 0077** (tope de la bitácora), escrita y sin correr ni
-  ensayar. Hasta entonces el tope lo avisa sólo la pantalla y se saltea con un
-  pedido a mano. La próxima libre es la 0078.
 - Compresión de fotos esperando su OK.
 - Vercel Pro, dar de baja Formspree, el plugin de ActiveCampaign en
   `INVALID_CONFIG`, reconectar Zoom.
