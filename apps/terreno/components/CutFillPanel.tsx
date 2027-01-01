@@ -1620,12 +1620,12 @@ function RepresaSimSection({
             <select
               value={cobertura}
               onChange={e => onCobertura(e.target.value)}
-              className="text-[10px] bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500"
+              className="min-w-0 text-[10px] bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500"
             >
               <option value={COBERTURA_PREDIO} disabled={coefAnualPredio === null}>
                 {coefAnualPredio === null ? t('Como el predio (falta Cobertura)') : t('Como el predio (satélite)')}
               </option>
-              {COBERTURAS.map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+              {COBERTURAS.map(c => <option key={c.id} value={c.id}>{t(c.nombre)}</option>)}
             </select>
           </div>
           {cobertura === COBERTURA_PREDIO && composicionPredio.length > 0 && (

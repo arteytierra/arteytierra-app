@@ -132,8 +132,12 @@ poco. En orden:
    pastoreo. **No hace falta leer las 7.300 entradas.**
    **El paquete para mandarle está en `_research/PAQUETE_LECTOR_INGLES.md`**
    (01/01/2027): siete preguntas y un informe entero de un predio inventado.
-   Faltan las capturas de los tres paneles, que las saca Jonatan; al final del
-   archivo dice cuáles, y ese bloque se borra antes de mandarlo.
+   **Está listo para mandar**: las nueve capturas de los tres paneles están en
+   `_research/paquete-ingles/` y ya no hay nada que borrar. Se sacaron en local,
+   sin sesión y sin tocar la base, con una página temporal que le pasaba
+   `locale="en"` a `MapaTerrenoApp` y el predio inventado. Sin sesión el relieve
+   sale de las teselas Terrarium, no de GLO-30: por eso la represa y el riego del
+   informe del paquete se igualaron a lo que muestran las pantallas.
    Generarlo mostró restos en castellano que ninguna prueba veía —rumbos,
    «s.n.m.», «c/8 d», rubros, palabras sueltas—. **Corregidos el 01/01/2027**, y
    el informe del paquete regenerado. Eran siglas y palabras en minúscula, que la
@@ -144,7 +148,9 @@ poco. En orden:
    `rotulos`, nunca en `datos`.
 5. **Sesión — aplicar las correcciones**, primero al glosario y después al
    catálogo. **Trabado en el 3 y el 4**: sin lector no hay correcciones.
-6. **Ver los paneles con resultados en inglés**, que piden sesión. En local:
+6. **Ver los paneles con resultados en inglés.** Represa, riego y pastoreo, vistos
+   el 01/01/2027: apareció y se corrigió la cobertura de la cuenca en castellano
+   (también en portugués). Falta el resto de los paneles, con sesión. En local:
    `'en'` en `LOCALES_CON_INTERFAZ` y `ENABLE_LOCALES=pt,en`, sin commitear.
 7. **Sesión — prenderlo**: `'en'` a `LOCALES_CON_INTERFAZ`
    (`apps/terreno/lib/idiomas.ts`) y corregir `idioma.test.ts`, que hoy exige que

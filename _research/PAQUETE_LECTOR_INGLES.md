@@ -481,23 +481,24 @@ ESA WorldCover 10 m (2021) via Microsoft Planetary Computer — satellite classi
 #### 10. Dam / storage — annual balance
 
 - Reliability: 100% · lasts the year
-- Capacity: 5,800 m³ · 5.8 million litres
+- Capacity: 5,662 m³ · 5.7 million litres
 - Contributing catchment: 14 ha · runoff
-- Demand: 52.5 m³ · monthly average
+- Demand: 52.3 m³ · monthly average
 
 | Parameter | Value |
 |---|---|
 | Estimated annual inflow | 6,350 m³ |
-| Minimum volume (critical month) | 5,032 m³ |
-| Annual demand | 630 m³ |
+| Minimum volume (critical month) | 1,869 m³ |
+| Annual demand | 627.6 m³ |
+| Demand in the hottest month (Jan) | 54.6 m³ |
 
 Monthly balance: SCS + evaporation (PET) + infiltration − demand, converged to a stable cycle. NASA POWER climate — for guidance only.
 
 #### 11. Irrigation by sector
 
-- Peak requirement: 6.67 mm/d · net · Jan
-- Continuous flow: 1.286 L/s · consumption node (network)
-- Annual volume: 17,136 m³ · gross irrigation
+- Peak requirement: 6.57 mm/d · net · Jan
+- Continuous flow: 1.267 L/s · consumption node (network)
+- Annual volume: 16,768 m³ · gross irrigation
 - Irrigation interval: every 8 d · depth 55 mm
 
 | Parameter | Value |
@@ -663,7 +664,7 @@ Where it comes from: Not calculated.
 
 **No declared quality.** The standard asks for the quality of manufactured material to be specified; this line has a quantity and no specification yet.
 
-The wall has not been sized, so the volume of earth cannot be given. The storage capacity (5,800 m³) is NO use for this: it is the water, and the earth in a wall has no fixed relation to it. Go back to the Dam tab, choose the side of the wall and the elevation, and the line comes out with the three volumes.
+The wall has not been sized, so the volume of earth cannot be given. The storage capacity (5,662 m³) is NO use for this: it is the water, and the earth in a wall has no fixed relation to it. Go back to the Dam tab, choose the side of the wall and the elevation, and the line comes out with the three volumes.
 
 The volume of earth for the dam is not here: the wall has to be sized. The storage capacity does not replace it.
 
@@ -834,19 +835,31 @@ These are three working screens from the tool, with results in them. Here the wo
 
 **Screen A. Dams**
 
-[screenshots go here]
+![Dams, screen 1: storage and dam wall](paquete-ingles/a1-storage-and-wall.png)
+
+![Dams, screen 2: earthworks and crest](paquete-ingles/a2-earthworks-and-crest.png)
+
+![Dams, screen 3: batters, freeboard and earth balance](paquete-ingles/a3-batters-and-earth-balance.png)
+
+![Dams, screen 4: what goes into the annual simulation](paquete-ingles/a4-year-inputs.png)
+
+![Dams, screen 5: the year, month by month](paquete-ingles/a5-year-results.png)
 
 → Your comments:
 
 **Screen B. Irrigation**
 
-[screenshots go here]
+![Irrigation, screen 1: crop, system and flow rate](paquete-ingles/b1-irrigation-design.png)
+
+![Irrigation, screen 2: requirement by month and notices](paquete-ingles/b2-irrigation-by-month.png)
 
 → Your comments:
 
 **Screen C. Grazing**
 
-[screenshots go here]
+![Grazing, screen 1: stocking density and rest periods](paquete-ingles/c1-stocking-and-rest.png)
+
+![Grazing, screen 2: paddock options](paquete-ingles/c2-paddock-options.png)
 
 → Your comments:
 
@@ -862,28 +875,3 @@ These are three working screens from the tool, with results in them. Here the wo
 - You don't have to finish. Part 2 on its own is already worth sending.
 
 Then reply to the email this came with and attach the file. Thank you.
-
----
-
-<!-- PARA JONATAN: BORRÁ TODO LO QUE SIGUE ANTES DE MANDARLO -->
-
-## Para Jonatan (borrar antes de mandar)
-
-Falta una sola cosa: **las capturas de la parte 4**. Piden sesión, así que las sacás vos.
-
-**Antes de empezar.** El inglés está apagado en producción y ahí no se puede ver. Pedile a la sesión `acequia` que levante la app en tu máquina con el inglés prendido, sin publicarlo. Después entrá a `http://localhost:3001`, iniciá sesión, y en **Mi cuenta → Idioma** elegí *English*.
-
-**Con qué proyecto.** Uno de prueba, nunca el de un cliente: el nombre y la ubicación salen en la captura. Tiene que tener cargados el clima, el relieve y el suelo, y un polígono dibujado para la represa. Si falta alguno, los paneles salen sin resultados y la captura no sirve.
-
-| # | Dónde | Qué tiene que verse |
-|---|---|---|
-| A1 | grupo 3 (Agua) → **Dams** | el espejo elegido y las medidas del muro: corona, taludes, revancha |
-| A2 | el mismo panel, más abajo | los volúmenes de tierra y la simulación mes a mes |
-| B1 | grupo 3 (Agua) → «Más…» → **Irrigation** | el cultivo, el sistema, cómo llega el agua y el caudal del mes pico |
-| B2 | el mismo panel, más abajo | el turno de riego, la tabla mensual y los avisos |
-| C1 | grupo 5 (Sistemas productivos) → **Grazing** | la carga animal en EV, con su explicación abierta |
-| C2 | el mismo panel, más abajo | los potreros, los días de ocupación y los de descanso |
-
-**Al sacarlas:** sólo el panel, sin la barra del navegador, sin tu mail y sin el nombre del proyecto. Pegá cada una donde dice *[screenshots go here]*.
-
-**Para mandarlo:** conviene pasarlo a Word o a un documento de Google, que es donde una persona escribe cómoda al lado del texto.
