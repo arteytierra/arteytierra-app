@@ -28,7 +28,7 @@ frente. La rutina está en la skill `orquestador`.
 
 | Frente | Worktree / rama | Estado al 31/12/2026 |
 |---|---|---|
-| **acequia (app)** | `acequia` · `claude/acequia` | Sesión nueva desde el 31/12. Hechas la casilla del titular y la tanda 3 del inglés. Sigue la 4. |
+| **acequia (app)** | `acequia` · `claude/acequia` | Sesión nueva desde el 31/12. Hechas la casilla del titular y las tandas 3 y 4 del inglés: el catálogo está entero y apagado. |
 | **WEBS** | `arranque-arte-tierra-webs-c33984` | Sesión en pausa desde el 28/12. Punta `7db93d03`, mergeada. |
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
@@ -44,16 +44,16 @@ Se avisa antes de borrarlos.
 
 Lo que dejó la sesión larga antes de cerrarse:
 
-- **Inglés, a medio hacer y apagado a propósito.** `apps/terreno/lib/textos/en.ts`
-  tiene 6.335 de 7.328 entradas; `'en'` no está en `LOCALES_CON_INTERFAZ`.
-  Hechas las tandas 1 a 3. Sigue la **tanda 4**, 993 entradas: informe, guía,
-  legales y el anexo. Mandan
+- **Inglés, catálogo entero y apagado a propósito.** `apps/terreno/lib/textos/en.ts`
+  tiene las mismas 7.330 claves que el portugués y una prueba lo exige: un texto
+  nuevo se escribe en los dos. `'en'` no está en `LOCALES_CON_INTERFAZ`. Mandan
   `_research/PLAN_INGLES_ACEQUIA.md` y `GLOSARIO_EN_ACEQUIA.md`.
 - **Antes de traducir:** buscar claves castellanas usadas con dos sentidos (ya
   pasó con *Cota*, *Espejo* y *Entrada*), siglas escritas a mano en el JSX y
   expresiones regulares que leen texto traducido.
 - **Antes de prender `'en'`:** pasar a plantilla con datos los seis textos que
-  lista la fase 1 del plan.
+  lista la fase 1 del plan, leer el inglés solo de corrido (fase 4) y que lo lea
+  alguien del oficio (fase 5).
 - **Las herramientas se rescataron** a `_research/herramientas/` (estaban sólo en
   el scratchpad de esa sesión, que se borra). Leé el `LEEME.md` de esa carpeta:
   cada script lleva escrita la ruta del worktree viejo.
@@ -64,6 +64,7 @@ Lo que dejó la sesión larga antes de cerrarse:
 
 Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 
+- `components/SugerenciasPanel.tsx` no lo importa nadie y está en castellano fijo.
 - `lib/captacion.ts` redondea cada mes antes de sumar.
 - El comparador de represas no toma el precio de `EconomiaPanel`.
 - `buscarSitiosRepresa` no calcula cota de derrame.
@@ -152,7 +153,8 @@ práctica de la idea 1, sin el semáforo.
 
 ## Encargos abiertos
 
-- **acequia — tanda 4 del inglés.** Ver el traspaso más arriba.
+- **acequia — los seis textos con el número adentro**, a plantilla con datos (fase 1
+  del plan), y después la lectura corrida del inglés. Es lo que falta para prenderlo.
 
 ## De su puño y letra
 

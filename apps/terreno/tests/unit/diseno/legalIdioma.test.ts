@@ -1,5 +1,5 @@
 /**
- * Las tres páginas legales en portugués, en lo que el guardia no puede ver.
+ * Las tres páginas legales en portugués y en inglés, en lo que el guardia no puede ver.
  *
  * `tests/unit/estetica/textos.test.ts` ya les exige catálogo a las 105 claves
  * que las tres pantallas y `IdentificacionProveedor` pasan por `t()`, y ya
@@ -35,6 +35,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { partirEnfasis } from '@arteytierra/i18n/catalogo';
 import { MARCA, PROVEEDOR } from '@/lib/titular';
+import { en } from '@/lib/textos/en';
 import { pt } from '@/lib/textos/pt';
 
 const RAIZ = join(__dirname, '..', '..', '..');
@@ -70,21 +71,24 @@ const NOMBRES_PROPIOS = [
  * Las oraciones que dibujan dos cosas distintas adentro, y qué es cada
  * énfasis. El orden es el que lee `fuerte(texto, i)`.
  */
-const ORDEN_DE_ENFASIS: Array<{ es: string; esperado: string[] }> = [
+const ORDEN_DE_ENFASIS: Array<{ es: string; esperado: string[]; enIngles: string[] }> = [
   {
     es: 'Para ejercerlo alcanza con escribir a *{correo}* desde el correo de tu cuenta, o usar el *botón de arrepentimiento*: devolvemos el importe por el mismo medio de pago.',
     // 0 · el correo (enlace mailto) · 1 · el botón (enlace a la página)
     esperado: ['{correo}', 'botão de arrependimento'],
+    enIngles: ['{correo}', 'right of withdrawal button'],
   },
   {
     es: 'Escribinos a *{correo}* y respondemos dentro de los plazos legales: *diez (10) días corridos* para el acceso y *cinco (5) días hábiles* para la rectificación o supresión.',
     // 0 · el correo (enlace mailto) · 1 y 2 · los dos plazos (negrita)
     esperado: ['{correo}', 'dez (10) dias corridos', 'cinco (5) dias úteis'],
+    enIngles: ['{correo}', 'ten (10) calendar days', 'five (5) working days'],
   },
   {
     es: 'Para *cancelar la renovación* sin pedir devolución, lo más rápido es hacerlo vos en *tu cuenta*, en un clic.',
     // 0 · la acción (negrita) · 1 · la cuenta (enlace a /cuenta)
     esperado: ['cancelar a renovação', 'sua conta'],
+    enIngles: ['cancel the renewal', 'your account'],
   },
 ];
 
@@ -96,7 +100,7 @@ function fechaDe(fuente: string): string | null {
 describe('las tres páginas legales en portugués', () => {
   it('EL NOMBRE DE LAS NORMAS NO SE TRADUCE', () => {
     const rotas: string[] = [];
-    for (const [es, trad] of Object.entries(pt)) {
+    for (const [es, trad] of [...Object.entries(pt), ...Object.entries(en)]) {
       for (const nombre of NOMBRES_PROPIOS) {
         if (es.includes(nombre) && !trad.includes(nombre)) {
           rotas.push(`${nombre} → ${trad}`);
@@ -106,8 +110,8 @@ describe('las tres páginas legales en portugués', () => {
     expect(rotas, `una norma cambió de nombre:\n${rotas.join('\n')}`).toEqual([]);
   });
 
-  it('EL ORDEN DE LOS ÉNFASIS NO CAMBIA EN PORTUGUÉS', () => {
-    for (const { es, esperado } of ORDEN_DE_ENFASIS) {
+  it('EL ORDEN DE LOS ÉNFASIS NO CAMBIA EN PORTUGUÉS NI EN INGLÉS', () => {
+    for (const { es, esperado, enIngles } of ORDEN_DE_ENFASIS) {
       // Que la oración siga estando escrita así: si le editaron una coma, el
       // resto de este test estaría mirando una clave que no existe.
       expect(pt[es], es).toBeTruthy();
@@ -115,13 +119,17 @@ describe('las tres páginas legales en portugués', () => {
       expect(enEs.length, es).toBe(esperado.length);
       const enPt = partirEnfasis(pt[es]!).filter((t) => t.fuerte).map((t) => t.texto);
       expect(enPt, es).toEqual(esperado);
+      expect(partirEnfasis(en[es]!).filter((t) => t.fuerte).map((t) => t.texto), es).toEqual(enIngles);
     }
   });
 
-  it('LAS TRES PÁGINAS DICEN QUÉ VERSIÓN RIGE, Y LO DICEN EN LOS DOS IDIOMAS', () => {
+  it('LAS TRES PÁGINAS DICEN QUÉ VERSIÓN RIGE, Y LO DICEN EN LOS TRES IDIOMAS', () => {
     for (const rel of PAGINAS) expect(FUENTE[rel].includes(RIGE), rel).toBe(true);
     expect(pt[RIGE]).toBe(
       'As traduções desta página são de referência: a versão em espanhol é a que vale.',
+    );
+    expect(en[RIGE]).toBe(
+      'Translations of this page are for reference: the Spanish version is the one that prevails.',
     );
   });
 

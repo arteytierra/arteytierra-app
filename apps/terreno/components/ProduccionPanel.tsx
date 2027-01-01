@@ -418,7 +418,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
           <SombraGanadoBloque rodeo={rodeo} meses={datosClima.meses} lat={datosClima.lat} />
 
           <div className="grid grid-cols-1 gap-2">
-            <Chip label={t('Potreros Voisin')} value={`${ganaderia.potreros_voisin} potreros`} sub={t('~{area} ha c/u · {dias} días ocup.', {
+            <Chip label={t('Potreros Voisin')} value={t('{n} potreros', { n: ganaderia.potreros_voisin })} sub={t('~{area} ha c/u · {dias} días ocup.', {
               area: ganaderia.area_potrero_ha, dias: ganaderia.dias_ocupacion,
             })} color="neutro" />
           </div>

@@ -9,17 +9,13 @@ import { pt } from '@/lib/textos/pt';
 import { textos } from '@/lib/textos/servidor';
 
 /**
- * El catálogo inglés, mientras se escribe.
+ * El catálogo inglés.
  *
  * Que cada oración de la pantalla esté en el catálogo lo cuida
  * `textos.test.ts` sobre el portugués, que está entero. Acá se compara contra
- * ése: toda clave inglesa tiene que existir allá, y una sección empezada tiene
- * que estar terminada. Cuando el inglés esté completo, `A_MEDIAS` se vacía y
- * la comparación pasa a ser de los dos catálogos enteros.
+ * ése, y los dos tienen que traer las mismas claves: un texto nuevo se escribe
+ * en portugués y en inglés en el mismo movimiento.
  */
-
-/** Las secciones de `pt.ts` de las que el inglés trae sólo una parte. */
-const A_MEDIAS: readonly string[] = [];
 
 /** Lo que en inglés se escribe igual que en castellano. */
 const IGUALES = new Set([
@@ -47,6 +43,12 @@ const IGUALES = new Set([
   'Yerba mate',
   'First Nations',
   'Costa Rica',
+  'GDD (base 10)',
+  'Cut & fill',
+  'Copernicus GLO-30',
+  'Terrarium (SRTM/GMTED)',
+  'USGS 3DEP',
+  'IGN RGE ALTI',
   'Eremochloa ophiuroides',
   'Buchloe dactyloides',
   'Poa pratensis',
@@ -58,7 +60,7 @@ const IGUALES = new Set([
 ]);
 
 /** Números de ley: el punto no es de miles ni decimal. */
-const LEYES = ['24.240', '26.160', '19.253'];
+const LEYES = ['24.240', '26.160', '19.253', '11.723', '25.326'];
 
 const leer = (rel: string) => readFileSync(resolve(__dirname, '../../..', rel), 'utf8');
 
@@ -80,17 +82,19 @@ function secciones(rel: string): Map<string, string[]> {
 const pares = Object.entries(en);
 
 describe('el catálogo inglés', () => {
-  it('ESTÁ APAGADO MIENTRAS NO ESTÉ ENTERO', () => {
-    const completo = Object.keys(pt).every(k => k in en);
-    if (!completo) expect(LOCALES_CON_INTERFAZ).not.toContain('en');
+  it('SIGUE APAGADO AUNQUE ESTÉ ENTERO', () => {
+    // Antes de prenderlo faltan las seis oraciones con número adentro que lista
+    // `_research/PLAN_INGLES_ACEQUIA.md`, una lectura corrida y alguien del oficio.
+    expect(LOCALES_CON_INTERFAZ).not.toContain('en');
   });
 
-  it('CADA CLAVE EXISTE EN EL PORTUGUÉS, QUE ES EL QUE SIGUE A LA PANTALLA', () => {
-    expect(pares.length).toBeGreaterThan(6300);
+  it('TRAE LAS MISMAS CLAVES QUE EL PORTUGUÉS, QUE ES EL QUE SIGUE A LA PANTALLA', () => {
+    expect(pares.length).toBeGreaterThan(7300);
     expect(pares.map(([es]) => es).filter(es => !(es in pt))).toEqual([]);
+    expect(Object.keys(pt).filter(es => !(es in en))).toEqual([]);
   });
 
-  it('UNA SECCIÓN EMPEZADA ESTÁ TERMINADA', () => {
+  it('CADA CLAVE ESTÁ EN LA MISMA SECCIÓN QUE EN EL PORTUGUÉS', () => {
     const deEn = secciones('lib/textos/en.ts');
     const dePt = secciones('lib/textos/pt.ts');
     const faltan: string[] = [];
@@ -98,8 +102,7 @@ describe('el catálogo inglés', () => {
       expect(dePt.has(nombre), nombre).toBe(true);
       const tiene = new Set(claves);
       const sin = dePt.get(nombre)!.filter(k => !tiene.has(k));
-      if (A_MEDIAS.includes(nombre)) expect(sin.length, `${nombre} ya está entera`).toBeGreaterThan(0);
-      else faltan.push(...sin.map(k => `${nombre}: ${k}`));
+      faltan.push(...sin.map(k => `${nombre}: ${k}`));
     }
     expect(faltan).toEqual([]);
   });
@@ -123,7 +126,7 @@ describe('el catálogo inglés', () => {
     const alReves = (n: string) => n.replace(/[.,]/g, c => (c === '.' ? ',' : '.'));
     // Lo que lleva cifras y es un nombre: el escenario, una versión, una licencia,
     // la tabla de un manual, un indicador. Se escribe igual en los dos idiomas.
-    const nombres = /SSP2-4\.5|v2\.0|BY(?:-ND)? [34]\.0|14\.7\.4|Etalab 2\.0|forecast 2\.0|15\.3\.1|(?:tabla|table) 8\.3|(?:ecuación|equation) 3\.5/g;
+    const nombres = /SSP2-4\.5|v2\.0|BY(?:-ND)? [34]\.0|14\.7\.4|Etalab 2\.0|forecast 2\.0|15\.3\.1|GUM 4\.3\.4|(?:tabla|table) 8\.3|(?:ecuación|equation) 3\.5/g;
     const cifras = (s: string) => (s.replace(nombres, ' ').match(/\d+(?:[.,]\d+)*/g) ?? []).sort();
     const malas: string[] = [];
     for (const [es, trad] of pares) {
@@ -162,6 +165,9 @@ describe('el catálogo inglés', () => {
       'Angaité', 'Awajún', 'Charrúa', 'Chaná', 'Métis',
       // La pregunta del censo brasileño, citada en su idioma.
       'cor ou raça indígena',
+      // Una norma y un organismo se nombran como se llaman, o no se pueden buscar.
+      'Resolución 424/2020', 'Agencia de Acceso a la Información Pública',
+      'Servicio de Conciliación Previa en las Relaciones de Consumo', 'Córdoba',
     ].join('|'), 'g');
     expect(pares.filter(([, trad]) => letras.test(trad.replace(propios, ''))).map(([es]) => es))
       .toEqual([]);

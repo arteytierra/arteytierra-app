@@ -2714,6 +2714,7 @@ export const pt: Catalogo = {
 
   // Los potreros de Voisin.
   'Potreros Voisin': 'Piquetes Voisin',
+  '{n} potreros': '{n} piquetes',
   'Pastoreo rotativo Voisin': 'Pastoreio rotativo Voisin',
   'Con {potreros} potreros de ~{ha} ha, el ganado rota cada {ocupacion} días y el pasto descansa ~{descanso} días entre pastoreos.':
     'Com {potreros} piquetes de ~{ha} ha, o gado roda a cada {ocupacion} dias e o pasto descansa ~{descanso} dias entre pastoreios.',
@@ -6448,6 +6449,7 @@ export const pt: Catalogo = {
   'C. orgánico': 'C. orgânico',
   'Textura': 'Textura',
   '{arcilla}% arc · {arena}% are': '{arcilla}% arg · {arena}% are',
+  'Arc/Are %': 'Arg/Are %',
   'estimada': 'estimada',
   'Propiedad': 'Propriedade',
   'Valor': 'Valor',

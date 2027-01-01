@@ -114,6 +114,15 @@ pueblos con la grafía de cada censo, los binomios, «Ley 26.160» y «Ley 19.25
 y las citas que el original ya traía en inglés. No aparecieron claves con dos sentidos ni
 siglas nuevas a mano: «MS» ya pasaba por el catálogo y en inglés es «DM»; «EV» no cambia.
 
+**Tanda 4 hecha el 31/12/2026, y con ella el catálogo entero:** 7.330 entradas. Entraron el
+informe, la guía, las tres páginas legales y el anexo del modelo declarado. Las normas y los
+organismos argentinos van con su nombre, aclarando que son de la Argentina, y las páginas
+legales dicen que rige el castellano. Tres rótulos estaban escritos a mano fuera del
+catálogo («Área (m²)», «Arc/Are %» y «N potreros») y ahora pasan por él, también en
+portugués. El porcentaje va siempre pegado al número: había 97 textos con un espacio.
+Desde ahora `textosEn.test.ts` exige las mismas claves que el portugués: **un texto nuevo se
+escribe en los dos idiomas en el mismo movimiento.**
+
 Los catálogos van en archivos aparte, así que quien usa la app en castellano no baja nada
 de más.
 

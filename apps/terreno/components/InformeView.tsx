@@ -1645,7 +1645,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
             {/* Superficies */}
             <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-2 mt-4">{t('Superficies de captación')}</p>
             <Table
-              head={[t('Nombre'), t('Tipo'), 'Área (m²)', t('Coef.'), t('Anual (m³)')]}
+              head={[t('Nombre'), t('Tipo'), t('Área (m²)'), t('Coef.'), t('Anual (m³)')]}
               rows={datos.captacion.resultado.captacion_por_superficie.map(s => {
                 const sup = datos.captacion!.superficies.find(x => x.id === s.id);
                 return [
@@ -1784,7 +1784,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 </div>
                 {datos.suelo.perfil && datos.suelo.perfil.length > 0 && (
                   <Table
-                    head={[t('Profundidad'), t('Textura'), 'Arc/Are %', t('Agua útil'), 'Ksat mm/h']}
+                    head={[t('Profundidad'), t('Textura'), t('Arc/Are %'), t('Agua útil'), 'Ksat mm/h']}
                     rows={datos.suelo.perfil.map(c => [
                       c.label,
                       t(c.clase_textura),

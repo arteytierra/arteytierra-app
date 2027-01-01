@@ -21,7 +21,7 @@ const PROHIBIDAS: { palabra: string; porque: string }[] = [
   { palabra: 'actual', porque: 'quiere decir «real»; actual es «current»' },
   { palabra: 'eventual', porque: 'quiere decir «final»; eventual es «possible»' },
   { palabra: 'farms?', porque: 'muchos predios no lo son: «site»' },
-  { palabra: 'property', porque: 'arrastra la propiedad legal: «site»' },
+  { palabra: '(?<!intellectual )property', porque: 'arrastra la propiedad legal: «site»' },
   { palabra: 'acequias', porque: 'es la marca; la de riego es «earth channel»' },
   { palabra: '(?:the|an) acequia(?! (?:watermark|report|account|team))', porque: 'la marca va sin artículo' },
   { palabra: 'ET[PR]', porque: 'las siglas cambian: «PET» y «AET»' },
