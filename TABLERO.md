@@ -28,7 +28,7 @@ frente. La rutina está en la skill `orquestador`.
 
 | Frente | Worktree / rama | Estado al 31/12/2026 |
 |---|---|---|
-| **acequia (app)** | `acequia` · `claude/acequia` | Sesión nueva desde el 31/12. La casilla del titular, hecha. En curso la tanda 3 del inglés. |
+| **acequia (app)** | `acequia` · `claude/acequia` | Sesión nueva desde el 31/12. Hechas la casilla del titular y la tanda 3 del inglés. Sigue la 4. |
 | **WEBS** | `arranque-arte-tierra-webs-c33984` | Sesión en pausa desde el 28/12. Punta `7db93d03`, mergeada. |
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
@@ -45,10 +45,9 @@ Se avisa antes de borrarlos.
 Lo que dejó la sesión larga antes de cerrarse:
 
 - **Inglés, a medio hacer y apagado a propósito.** `apps/terreno/lib/textos/en.ts`
-  tiene 3.762 de 7.328 entradas; `'en'` no está en `LOCALES_CON_INTERFAZ`.
-  Sigue la **tanda 3**: producción, diseño (alero, zonificación, bioconstrucción,
-  camellón, sombra, cortinas), plano, materiales, entregas de papel, contexto y
-  pueblos. Después la 4: informe, guía y legales. Mandan
+  tiene 6.335 de 7.328 entradas; `'en'` no está en `LOCALES_CON_INTERFAZ`.
+  Hechas las tandas 1 a 3. Sigue la **tanda 4**, 993 entradas: informe, guía,
+  legales y el anexo. Mandan
   `_research/PLAN_INGLES_ACEQUIA.md` y `GLOSARIO_EN_ACEQUIA.md`.
 - **Antes de traducir:** buscar claves castellanas usadas con dos sentidos (ya
   pasó con *Cota*, *Espejo* y *Entrada*), siglas escritas a mano en el JSX y
@@ -153,7 +152,7 @@ práctica de la idea 1, sin el semáforo.
 
 ## Encargos abiertos
 
-- **acequia — tanda 3 del inglés.** Ver el traspaso más arriba.
+- **acequia — tanda 4 del inglés.** Ver el traspaso más arriba.
 
 ## De su puño y letra
 

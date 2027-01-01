@@ -106,6 +106,14 @@ satélite y el indicador de regeneración. Tres cosas que la traducción sola no
 Donde el castellano nombraba una estación o un mes del hemisferio sur, el inglés dice lo
 que importa («the driest month»), porque el que lee puede estar en el norte.
 
+**Tanda 3 hecha el 31/12/2026:** el catálogo llega a 6.335 entradas de 7.328. Entraron
+producción y pastoreo, los motores de diseño, el plano y sus piezas, materiales, el master
+plan por etapas, el contexto del predio y los censos. Ya no queda ninguna sección a medias:
+faltan las 993 de la tanda 4. Lo que se dejó como está a propósito: los nombres de los
+pueblos con la grafía de cada censo, los binomios, «Ley 26.160» y «Ley 19.253» con su punto,
+y las citas que el original ya traía en inglés. No aparecieron claves con dos sentidos ni
+siglas nuevas a mano: «MS» ya pasaba por el catálogo y en inglés es «DM»; «EV» no cambia.
+
 Los catálogos van en archivos aparte, así que quien usa la app en castellano no baja nada
 de más.
 

@@ -118,6 +118,8 @@ function renglones(locale: Locale): string[] {
   } as unknown as InformeData;
   return renderToStaticMarkup(createElement(InformeView, { datos, locale }))
     .replace(/<style[\s\S]*?<\/style>/g, '').split(/<[^>]+>/)
+    // React escapa el apóstrofo como «&#x27;»: sin esto, «day's» trae un 27 que nadie imprimió.
+    .map(x => x.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'))
     .map(x => A_MANO.reduce((r, m) => r.replaceAll(m, ''), x.replace(/\u00a0/g, ' ').replace(/§[\w.]+/g, '')))
     .filter(x => /\d/.test(x));
 }

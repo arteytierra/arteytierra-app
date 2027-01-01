@@ -19,10 +19,7 @@ import { textos } from '@/lib/textos/servidor';
  */
 
 /** Las secciones de `pt.ts` de las que el inglés trae sólo una parte. */
-const A_MEDIAS: readonly string[] = [
-  // Los nombres de las carpetas de la Escala, que el panel de capas ya muestra.
-  '2d-38c · el master plan por etapas',
-];
+const A_MEDIAS: readonly string[] = [];
 
 /** Lo que en inglés se escribe igual que en castellano. */
 const IGUALES = new Set([
@@ -38,7 +35,30 @@ const IGUALES = new Set([
   'Precip: {mm}mm | Balance: {bal}mm',
   'max − min',
   'IDE Uruguay MDT',
+  // Las frecuencias de visita de cada zona, citadas del inglés en el original.
+  'the house itself',
+  'multiple times each day',
+  'about once a day',
+  'several times a week',
+  'monthly or seasonally',
+  'not managed at all, but a place to observe and learn from nature',
+  'Taro / malanga',
+  'Maguey / agave',
+  'Yerba mate',
+  'First Nations',
+  'Costa Rica',
+  'Eremochloa ophiuroides',
+  'Buchloe dactyloides',
+  'Poa pratensis',
+  'Bouteloua gracilis',
+  'Eragrostis curvula',
+  'Bothriochloa ischaemum',
+  'Lespedeza sericea',
+  'Lespedeza striata',
 ]);
+
+/** Números de ley: el punto no es de miles ni decimal. */
+const LEYES = ['24.240', '26.160', '19.253'];
 
 const leer = (rel: string) => readFileSync(resolve(__dirname, '../../..', rel), 'utf8');
 
@@ -66,7 +86,7 @@ describe('el catálogo inglés', () => {
   });
 
   it('CADA CLAVE EXISTE EN EL PORTUGUÉS, QUE ES EL QUE SIGUE A LA PANTALLA', () => {
-    expect(pares.length).toBeGreaterThan(3700);
+    expect(pares.length).toBeGreaterThan(6300);
     expect(pares.map(([es]) => es).filter(es => !(es in pt))).toEqual([]);
   });
 
@@ -103,14 +123,14 @@ describe('el catálogo inglés', () => {
     const alReves = (n: string) => n.replace(/[.,]/g, c => (c === '.' ? ',' : '.'));
     // Lo que lleva cifras y es un nombre: el escenario, una versión, una licencia,
     // la tabla de un manual, un indicador. Se escribe igual en los dos idiomas.
-    const nombres = /SSP2-4\.5|v2\.0|BY 4\.0|Etalab 2\.0|forecast 2\.0|15\.3\.1|(?:tabla|table) 8\.3|(?:ecuación|equation) 3\.5/g;
+    const nombres = /SSP2-4\.5|v2\.0|BY(?:-ND)? [34]\.0|14\.7\.4|Etalab 2\.0|forecast 2\.0|15\.3\.1|(?:tabla|table) 8\.3|(?:ecuación|equation) 3\.5/g;
     const cifras = (s: string) => (s.replace(nombres, ' ').match(/\d+(?:[.,]\d+)*/g) ?? []).sort();
     const malas: string[] = [];
     for (const [es, trad] of pares) {
       // Una coordenada ya se escribe con punto en los dos idiomas, y el número
       // de una ley no es una cantidad.
       const esperadas = cifras(es).map(n =>
-        /^\d{2}\.\d{6}$/.test(n) || n === '24.240' ? n : alReves(n));
+        /^\d{2}\.\d{6}$/.test(n) || LEYES.includes(n) ? n : alReves(n));
       if (cifras(trad).join(' ') !== esperadas.sort().join(' ')) malas.push(`${es} => ${trad}`);
     }
     expect(malas).toEqual([]);
@@ -136,7 +156,13 @@ describe('el catálogo inglés', () => {
 
   it('NO QUEDÓ CASTELLANO', () => {
     const letras = /[áéíóúñ¿¡«»]/i;
-    const propios = /Ana Pérez|Köppen|Jobbágy|Paraná|IGN España|Vázquez Arenas/g;
+    const propios = new RegExp([
+      'Ana Pérez', 'Köppen', 'Jobbágy', 'Paraná', 'IGN España', 'Vázquez Arenas',
+      'Asunción', 'Curacó', 'Chañar', 'Organización Pueblo Guaraní', 'Guaraní', 'Nivaclé',
+      'Angaité', 'Awajún', 'Charrúa', 'Chaná', 'Métis',
+      // La pregunta del censo brasileño, citada en su idioma.
+      'cor ou raça indígena',
+    ].join('|'), 'g');
     expect(pares.filter(([, trad]) => letras.test(trad.replace(propios, ''))).map(([es]) => es))
       .toEqual([]);
     const palabras = (s: string) => (s.replace(/\{\w+\}/g, ' ').match(/\p{L}{3,}/gu) ?? []).length;

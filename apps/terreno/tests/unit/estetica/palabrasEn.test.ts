@@ -27,9 +27,9 @@ const PROHIBIDAS: { palabra: string; porque: string }[] = [
   { palabra: 'ET[PR]', porque: 'las siglas cambian: «PET» y «AET»' },
 ];
 
-/** La ortografía es la británica, que es la de la landing. */
+/** La ortografía es la británica, que es la de la landing. «Organización» es un nombre propio. */
 const AMERICANAS =
-  /\b(?:colors?|centers?|centered|meters|kilometers|liters?|fibers?|gray|labor|neighbors?|analyz\w+|(?:organ|recogn|personal|optim|summar|util|minim|maxim)iz\w+|artifacts?|catalogs?|molds?|plow\w*|counterclockwise|canceled|canceling|labeled|modeled|modeling)\b/i;
+  /\b(?!Organización)(?:colors?|centers?|centered|meters|kilometers|liters?|fibers?|gray|labor|neighbors?|analyz\w+|(?:organ|recogn|personal|optim|summar|util|minim|maxim)iz\w+|artifacts?|catalogs?|molds?|plow\w*|counterclockwise|canceled|canceling|labeled|modeled|modeling)\b/i;
 
 /** Sin los datos entre llaves ni lo citado, que queda como está en la fuente. */
 const prosa = (s: string) => s.replace(/\{[^}]*\}/g, ' ').replace(/“[^”]*”/g, ' ');

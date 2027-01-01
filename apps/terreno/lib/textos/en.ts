@@ -1376,6 +1376,96 @@ export const en: Catalogo = {
   'Noroeste': 'Northwest',
   'Nornoroeste': 'North-northwest',
 
+  // ── El alero ────────────────────────────────────────────────────────────────
+  'Aleros y control solar': 'Eaves and solar control',
+  'Calculá primero el clima del predio. El alero no se dimensiona con el solsticio sino con los meses que realmente se calientan acá, y eso sale de la serie de temperaturas.':
+    'Calculate the site climate first. The eave is not sized with the solstice but with the months that really get hot here, and that comes from the temperature series.',
+  'Meses que piden sombra': 'Months that need shade',
+  'Ninguno. Acá el alero no está para tapar calor sino para no tapar el sol de invierno, y el criterio se da vuelta: conviene el alero más corto que igual proteja la lluvia.':
+    'None. Here the eave is not there to block heat but to avoid blocking the winter sun, and the criterion is reversed: the best eave is the shortest one that still protects from rain.',
+  'máxima media {tmax} °C · techo de confort {limite} °C':
+    'mean maximum {tmax} °C · comfort limit {limite} °C',
+  'Un mes pide sombra cuando su máxima media pasa el techo de confort adaptativo, que sube con el clima del lugar. En {mes} el techo está en {limite} °C y la máxima media en {tmax} °C.':
+    'A month needs shade when its mean maximum goes above the adaptive comfort limit, which rises with the local climate. In {mes} the limit is {limite} °C and the mean maximum is {tmax} °C.',
+  'Dimensionar para los doce meses en vez de para estos pediría un alero *{factor} veces más profundo*, porque el año entero incluye el sol rasante del invierno, que es justamente el que se quiere dejar entrar.':
+    'Sizing for all twelve months instead of these would need an eave *{factor} times deeper*, because the full year includes the low winter sun, which is exactly the sun you want to let in.',
+  'Alero para la pared al {rumbo}': 'Eave for the {rumbo}-facing wall',
+  'corte {grados}°': 'cut-off {grados}°',
+  '{pf} × el alto': '{pf} × the height',
+  'Alto a sombrear, del borde del alero al piso de la abertura':
+    'Height to shade, from the edge of the eave to the sill of the opening',
+  'Lo decide el sol del mediodía de {mes}, a {elev}° sobre el horizonte. Es el único caso en el que la latitud y la altura del mediodía alcanzan para dimensionar.':
+    'It is set by the midday sun in {mes}, at {elev}° above the horizon. This is the only case where latitude and midday height are enough for sizing.',
+  'Lo decide el sol de las {hora} de {mes}, a {hsa}° del eje de la pared y {elev}° sobre el horizonte. La altura del mediodía no ve ese rato.':
+    'It is set by the {hora} sun in {mes}, at {hsa}° from the axis of the wall and {elev}° above the horizon. Midday height does not see that stretch.',
+  'El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías, que mantienen el mismo ángulo de corte repartido en piezas chicas, o con parasoles en cuadrícula.':
+    'The eave comes out deeper than the height of the opening. The source solves these cases with louvres, which keep the same cut-off angle spread over small pieces, or with egg-crate shading.',
+  'Lo que pide cada rumbo de pared': 'What each wall orientation needs',
+  'El peor rumbo pide *{factor} veces* más alero que el mejor en este mismo predio: {peor} contra {mejor}. La pared que mira al ecuador no es la que manda.':
+    'The worst orientation needs *{factor} times* more eave than the best one on this same site: {peor} against {mejor}. The wall facing the equator is not the one that governs.',
+  'decide {mes} {hora}': 'set by {mes} {hora}',
+  'Lo que ningún alero fijo puede hacer': 'What no fixed eave can do',
+  'No se arregla con más profundidad: la geometría del sol es simétrica alrededor del solsticio y el clima no. Se arregla con una parte móvil, con una parra de hoja caduca, o aceptando el costo a sabiendas.':
+    'More depth does not fix it: the geometry of the sun is symmetrical around the solstice and the climate is not. It is fixed with a movable part, with a deciduous vine, or by knowingly accepting the cost.',
+  'Las dos paredes, no una': 'Both walls, not one',
+  '¿Y el alero que ya tengo?': 'What about the eave I already have?',
+  'Profundidad medida': 'Measured depth',
+  'Tapa el *{pct} %* del sol directo del período sobre esa pared.':
+    'It blocks *{pct}%* of the direct sun of the period on that wall.',
+  'Inclinación de panel': 'Panel tilt',
+  '*{grados}°* desde la horizontal, mirando al {lado}, para el máximo anual.':
+    '*{grados}°* from horizontal, facing {lado}, for the annual maximum.',
+  'La app mostraba antes {grados}°, de una regla sin fuente que optimiza el invierno y no el año. El valor de acá sale del ajuste publicado sobre PVWatts, y sigue siendo una estimación por latitud: dos ciudades a la misma latitud pueden diferir once grados según la nubosidad.':
+    'The app used to show {grados}°, from a rule with no source that optimises winter and not the year. The value here comes from the published fit to PVWatts, and it is still an estimate by latitude: two cities at the same latitude can differ by eleven degrees depending on cloud cover.',
+  'Por qué sale este número': 'Why this number comes out',
+  'Lo que tapa un alero horizontal no es la altura del sol sino el *ángulo de sombra vertical*: la altura proyectada sobre el plano perpendicular a la pared. Son dos números distintos en cuanto la pared no mira exactamente al ecuador, y por eso la tabla de arriba tiene dieciséis filas y no una.':
+    'What a horizontal eave blocks is not the height of the sun but the *vertical shadow angle*: the height projected onto the plane perpendicular to the wall. They are two different numbers as soon as the wall does not face the equator exactly, and that is why the table above has sixteen rows and not one.',
+  'La hora es hora solar, no de reloj': 'The time is solar time, not clock time',
+  'El mediodía solar de este punto cae a las *{hora}* del reloj de {huso}: {minutos} minutos de corrimiento. La ventana de sombra va de 9 a 16 de reloj, así que no está centrada en el sol, y eso cambia qué pared manda.':
+    'Solar noon at this point falls at *{hora}* on the {huso} clock: an offset of {minutos} minutes. The shading window runs from 9 to 16 by the clock, so it is not centred on the sun, and that changes which wall governs.',
+  'Huso horario del predio (UTC)': 'Site time zone (UTC)',
+  'Por defecto se usa el huso nominal de la longitud. Varios países usan otro por ley —la Argentina entre ellos, con el huso de 45° O para un territorio que llega a 73° O—, y ahí el mediodía solar puede caer pasadas las 13:30. Con hora solar el mediodía estaría a las {hora} del huso nominal.':
+    'By default the nominal time zone for the longitude is used. Several countries use another one by law —Argentina among them, with the 45° W zone for a territory that reaches 73° W—, and there solar noon can fall after 13:30. In solar time, noon would be at {hora} in the nominal zone.',
+  'Lo que este cálculo no mira': 'What this calculation does not look at',
+  'Es sombra geométrica del sol directo: sin radiación difusa, sin reflejo del piso ni de una pared vecina, y sin obstrucción del horizonte. Si hay monte alto al {lado}, el alero puede sobrar y eso lo ve la cuenca visual, no esto. También supone que el alero sobresale a los costados de la abertura: si no, el sol entra de flanco.':
+    'This is geometric shading of direct sun: no diffuse radiation, no reflection from the ground or a neighbouring wall, and no horizon obstruction. If there is tall woodland to the {lado}, the eave may be unnecessary; the viewshed sees that, this does not. It also assumes that the eave extends past the sides of the opening: otherwise, the sun comes in from the flank.',
+
+  // ── 2d-3 · Lo que el motor del alero tiene para decir ───────────────────────
+  'El modelo adaptativo está calibrado con medias mensuales exteriores de {min} a {max} °C, y un mes del predio queda afuera ({meses}). Ahí el umbral es una extrapolación.':
+    'The adaptive model is calibrated with outdoor monthly means from {min} to {max} °C, and one month of the site falls outside ({meses}). There the threshold is an extrapolation.',
+  'El modelo adaptativo está calibrado con medias mensuales exteriores de {min} a {max} °C, y {cuantos} meses del predio quedan afuera ({meses}). Ahí el umbral es una extrapolación.':
+    'The adaptive model is calibrated with outdoor monthly means from {min} to {max} °C, and {cuantos} months of the site fall outside ({meses}). There the threshold is an extrapolation.',
+  'Ningún mes supera el techo de confort: en este predio el alero no está para tapar calor sino para no tapar el sol de invierno, y el criterio de dimensionamiento es el opuesto.':
+    'No month goes above the comfort limit: on this site the eave is not there to block heat but to avoid blocking the winter sun, and the sizing criterion is the opposite one.',
+  'Los doce meses piden sombra, así que no hay un sol de invierno que convenga dejar entrar y el alero puede ser todo lo profundo que haga falta.':
+    'All twelve months need shade, so there is no winter sun worth letting in and the eave can be as deep as it needs to be.',
+  'El corte no lo decide el mediodía sino el sol de las {hora}, a {hsa}° del eje de la pared, que trae el {frente} % de la intensidad que tendría de frente. Un alero dimensionado con la altura del mediodía no cubre ese rato.':
+    'The cut-off is not set by midday but by the {hora} sun, at {hsa}° from the axis of the wall, which brings {frente}% of the intensity it would have head-on. An eave sized with the midday height does not cover that stretch.',
+  'El alero sale más profundo que el alto de la abertura. La fuente resuelve estos casos con celosías, que mantienen el mismo ángulo de corte en varias piezas chicas en vez de una sola pieza voladiza, o con parasoles en cuadrícula.':
+    'The eave comes out deeper than the height of the opening. The source solves these cases with louvres, which keep the same cut-off angle in several small pieces instead of a single cantilevered one, or with egg-crate shading.',
+  'El sol repite el recorrido del medio de {mes} el {dia} de {mesGemelo}, así que el alero da la misma sombra los dos días. En {mes} la máxima media es de {tmaxMes} °C y en {gemelo} de {tmaxGemelo} °C: {dif} °C que el alero no puede distinguir.':
+    'The sun repeats its mid-{mes} path on {dia} {mesGemelo}, so the eave gives the same shade on both days. In {mes} the mean maximum is {tmaxMes} °C and in {gemelo} it is {tmaxGemelo} °C: {dif} °C that the eave cannot tell apart.',
+  'El sol del mediodía queda {dias} días del año del lado del {ladoPolo}, así que la pared que mira al {ladoPolo} también recibe sol alto y también necesita alero.':
+    'The midday sun is on the {ladoPolo} side for {dias} days a year, so the wall facing {ladoPolo} also gets high sun and also needs an eave.',
+  'El sol del mediodía queda siempre del lado del {ladoEcuador}: la pared del {ladoPolo} nunca lo recibe al mediodía, pero sí de mañana y de tarde.':
+    'The midday sun is always on the {ladoEcuador} side: the {ladoPolo} wall never gets it at midday, but it does in the morning and in the afternoon.',
+  'Pesando por la intensidad con que llega el sol, este alero bloquea el {pesado} % del sol directo del período. Sin pesar, la cuenta da {crudo} %: la diferencia es el sol rasante, que tapa fácil y calienta poco.':
+    'Weighted by the intensity with which the sun arrives, this eave blocks {pesado}% of the direct sun of the period. Unweighted, the figure is {crudo}%: the difference is the low sun, which is easy to block and gives little heat.',
+  'El óptimo anual cae en {grados}°, casi plano. Se lleva a {piso}° porque un panel más acostado no se lava con la lluvia y el polvo cuesta más que los grados.':
+    'The annual optimum falls at {grados}°, almost flat. It is raised to {piso}° because a flatter panel is not washed by the rain, and dust costs more than the degrees.',
+  'Es una estimación por latitud. Dos ciudades a la misma latitud pueden tener óptimos separados por once grados según la nubosidad: Calgary 45° y Beek 34°, los dos a 51° N. Para una instalación conviene correr el cálculo del sitio.':
+    'This is an estimate by latitude. Two cities at the same latitude can have optimums eleven degrees apart depending on cloud cover: Calgary 45° and Beek 34°, both at 51° N. For an installation it is worth running the calculation for the site.',
+  'Por encima de 65° de latitud el ajuste publicado tiene pocos puntos y el óptimo depende más del clima que de la geometría.':
+    'Above 65° of latitude the published fit has few points and the optimum depends more on climate than on geometry.',
+  'El mediodía solar cae a las {hora} del reloj nominal del huso: {minutos} minutos de corrimiento. La ventana de 9 a 16 no está centrada en el sol, y eso mueve qué pared manda.':
+    'Solar noon falls at {hora} on the nominal clock of the zone: an offset of {minutos} minutes. The window from 9 to 16 is not centred on the sun, and that shifts which wall governs.',
+  'El meridiano del huso se asume el nominal de la longitud. Varios países usan otro por ley —la Argentina entre ellos—, y en ese caso hay que pasarlo a mano.':
+    'The time zone meridian is assumed to be the nominal one for the longitude. Several countries use another one by law —Argentina among them—, and in that case it has to be entered by hand.',
+  'Norte': 'North',
+  'Sur': 'South',
+  'norte': 'north',
+  'sur': 'south',
+
   // ── 2d-4 · Lo que el guardia no podía ver ───────────────────────────────────
   'Trabajo sin guardar del {fecha}': 'Unsaved work from {fecha}',
   'Restaurar': 'Restore',
@@ -1400,6 +1490,287 @@ export const en: Catalogo = {
   'Sugerencias': 'Suggestions',
   'Embalse': 'Storage',
   'Año': 'Year',
+
+  // ── 2d-4 · El contexto del predio ───────────────────────────────────────────
+  'Trazá al menos 3 mojones para identificar el ecosistema y los saberes de la región.':
+    'Draw at least 3 markers to identify the ecosystem and the local knowledge of the region.',
+  'El contexto se deriva de la clasificación climática. Cargá primero los datos de clima.':
+    'The context is derived from the climate classification. Load the climate data first.',
+  'Ir a Clima': 'Go to Climate',
+  'Ecosistema de base': 'Base ecosystem',
+  'Identificando la ecorregión…': 'Identifying the ecoregion…',
+  'El ecosistema del predio sale de su ecorregión, no del clima. Un segundo.':
+    'The ecosystem of the site comes from its ecoregion, not from the climate. One second.',
+  'Ecorregión {id} · {nombre}': 'Ecoregion {id} · {nombre}',
+  'Ecosistema': 'Ecosystem',
+  'Saberes': 'Local knowledge',
+  'Pueblos': 'Peoples',
+  'Análogos': 'Analogues',
+  'Ecosistema natural': 'Natural ecosystem',
+  'Vegetación': 'Vegetation',
+  'Fauna': 'Wildlife',
+  'Suelos': 'Soils',
+  'Especies nativas clave': 'Key native species',
+  'Prácticas documentadas en el territorio': 'Documented practices in the territory',
+  'En uso': 'In use',
+  'En retroceso': 'In decline',
+  'Documentada': 'Documented',
+  'Van fechadas y sin atribuir: lo que una excavación data es la obra, no quién la hizo, y a escala de ecorregión —que abarca muchos pueblos y ninguno la ocupa entera— ponerle un nombre sería inventarlo. Donde la fuente sí lo dice, está en el texto.':
+    'They are dated and not attributed: what an excavation dates is the work, not who made it, and at the scale of an ecoregion —which covers many peoples, none of whom occupies all of it— putting a name on it would be making it up. Where the source does say so, it is in the text.',
+  'Saberes ancestrales y tradicionales': 'Ancestral and traditional knowledge',
+  'Para profundizar': 'Further reading',
+
+  // ── Pueblos originarios ─────────────────────────────────────────────────────
+  'Pueblos originarios': 'Indigenous peoples',
+  'Comunidades registradas · INAI': 'Registered communities · INAI',
+  'En {jurisdiccion} el registro del INAI no tiene comunidades inscriptas ni relevadas, y es la única jurisdicción del país en esa situación. Es un dato del registro, no del territorio: dice que ninguna comunidad hizo ahí el trámite. El censo, más abajo, cuenta la gente que igual está.':
+    'In {jurisdiccion} the INAI register has no communities registered or surveyed, and it is the only jurisdiction in the country in that situation. It is a fact about the register, not about the territory: it says that no community went through the procedure there. The census, further down, counts the people who are there all the same.',
+  'Una comunidad registrada, de un pueblo:': 'One registered community, of one people:',
+  'Una comunidad registrada, de estos pueblos:': 'One registered community, of these peoples:',
+  '{cuantas} comunidades registradas, de un pueblo:':
+    '{cuantas} registered communities, of one people:',
+  '{cuantas} comunidades registradas, de estos pueblos:':
+    '{cuantas} registered communities, of these peoples:',
+  'El departamento que devolvió el geocodificador no coincide con ninguno del registro, así que la respuesta es provincial. Preferimos eso a elegir un departamento parecido.':
+    'The department returned by the geocoder does not match any in the register, so the answer is for the province. We prefer that to choosing a similar department.',
+  'En toda la provincia de {provincia}': 'In the whole province of {provincia}',
+  '{comunidades} comunidades registradas, {conPersoneria} con personería jurídica inscripta, y estos pueblos:':
+    '{comunidades} registered communities, {conPersoneria} with registered legal status, and these peoples:',
+  'Relevamiento territorial (Ley 26.160)': 'Territorial survey (Ley 26.160)',
+  '{culminado} culminado · {enCurso} en curso · {sinRelevar} sin relevar':
+    '{culminado} completed · {enCurso} in progress · {sinRelevar} not surveyed',
+  ' · {sinDato} sin dato': ' · {sinDato} no data',
+  'Es una lista, no un mapa.': 'It is a list, not a map.',
+  'No decimos dónde está cada comunidad. Los pueblos van escritos como los escribe el registro, con sus variantes, porque decidir cómo se llama un pueblo no es trabajo de una app. Y los números cuentan comunidades en las que el registro anota a ese pueblo, así que la columna puede sumar más que el total: hay comunidades anotadas con más de un pueblo.':
+    'We do not say where each community is. The peoples are written as the register writes them, with their variants, because deciding what a people is called is not a job for an app. And the numbers count communities where the register lists that people, so the column can add up to more than the total: some communities are listed with more than one people.',
+  'Un departamento que no figura no es un territorio sin pueblos originarios:':
+    'A department that is not listed is not a territory without Indigenous peoples:',
+  'es un territorio sin comunidades *registradas*. El registro depende de que una comunidad haya iniciado y sostenido un trámite ante el Estado, así que su ausencia habla del trámite y no de la gente.':
+    'it is a territory without *registered* communities. The register depends on a community having started and kept up a procedure with the State, so its absence speaks of the procedure and not of the people.',
+  'Foto del registro al {fecha} · {licencia}. El registro se mueve; esta tabla no.':
+    'Snapshot of the register on {fecha} · {licencia}. The register changes; this table does not.',
+  'Personas que se reconocen indígenas · Censo 2022':
+    'People who identify as Indigenous · 2022 Census',
+  'Una persona se reconoce indígena o descendiente de pueblos originarios: el {porcentaje}% de las {poblacion} que viven ahí en viviendas particulares.':
+    'One person identifies as Indigenous or as a descendant of Indigenous peoples: {porcentaje}% of the {poblacion} who live there in private dwellings.',
+  '{personas} personas se reconocen indígenas o descendientes de pueblos originarios: el {porcentaje}% de las {poblacion} que viven ahí en viviendas particulares.':
+    '{personas} people identify as Indigenous or as descendants of Indigenous peoples: {porcentaje}% of the {poblacion} who live there in private dwellings.',
+  'El departamento que devolvió el geocodificador no coincide con ninguno de los que publica el censo, así que la respuesta es provincial.':
+    'The department returned by the geocoder does not match any of those published by the census, so the answer is for the province.',
+  'En toda la provincia son {personas} personas, el {porcentaje}% de la población en viviendas particulares. En todo el país el promedio es {pais}%.':
+    'In the whole province there are {personas} people, {porcentaje}% of the population in private dwellings. Across the country the average is {pais}%.',
+  'Pueblos declarados en {provincia}': 'Peoples declared in {provincia}',
+  'Y {pueblos} pueblos más, {personas} personas entre todos.':
+    'And {pueblos} more peoples, {personas} people among them all.',
+  'Otras {personas} personas —el {porcentaje}% de las que se reconocen indígenas en la provincia— no declararon a qué pueblo pertenecen. La lista de arriba es lo que contestó quien contestó, no un padrón.':
+    'Another {personas} people —{porcentaje}% of those who identify as Indigenous in the province— did not declare which people they belong to. The list above is what those who answered said, not a roll.',
+  'El censo cuenta personas donde viven, no territorio.':
+    'The census counts people where they live, not territory.',
+  'Alguien que se reconoce parte de un pueblo del noroeste y vive en Rosario suma en Santa Fe, y eso no dice nada sobre la tierra de Santa Fe. Para saber si hay territorio en trámite al lado del predio, el dato es el del registro.':
+    'Someone who identifies with a people of the north-west and lives in Rosario counts towards Santa Fe, and that says nothing about the land in Santa Fe. To know whether there is territory under claim next to the site, the figure to look at is the register.',
+  'Censo del 18 de mayo de 2022, resultados definitivos publicados en marzo de 2024. Cuadros 1, 8 y 10 de población indígena y cuadro 3 de estructura, por provincia.':
+    'Census of 18 May 2022, final results published in March 2024. Tables 1, 8 and 10 on Indigenous population and table 3 on structure, by province.',
+  'Pertenencia a un pueblo indígena · Censo 2024 · Chile':
+    'Belonging to an Indigenous people · 2024 Census · Chile',
+  'Una persona es o se considera perteneciente a un pueblo indígena u originario: el {porcentaje}% de las {poblacion} censadas en la comuna.':
+    'One person belongs to, or considers themselves part of, an Indigenous people: {porcentaje}% of the {poblacion} counted in the commune.',
+  '{personas} personas son o se consideran pertenecientes a un pueblo indígena u originario: el {porcentaje}% de las {poblacion} censadas en la comuna.':
+    '{personas} people belong to, or consider themselves part of, an Indigenous people: {porcentaje}% of the {poblacion} counted in the commune.',
+  'Provincia de {provincia} · {region}': 'Province of {provincia} · {region}',
+  '{personas} personas —el {porcentaje}% de las {poblacion} censadas en sus {comunas} comunas—. La comuna exacta no se pudo fijar con lo que devolvió el geocodificador, así que la respuesta es provincial.':
+    '{personas} people —{porcentaje}% of the {poblacion} counted in its {comunas} communes—. The exact commune could not be determined from what the geocoder returned, so the answer is for the province.',
+  'No se pudo fijar ni la comuna ni la provincia con lo que devolvió el geocodificador, así que la respuesta es regional.':
+    'Neither the commune nor the province could be determined from what the geocoder returned, so the answer is for the region.',
+  'En toda la región {region} son {personas} personas, el {porcentaje}% de la población censada. En todo Chile el promedio es {pais}%.':
+    'In the whole {region} region there are {personas} people, {porcentaje}% of the population counted. Across Chile the average is {pais}%.',
+  'Pueblos declarados en {region}': 'Peoples declared in {region}',
+  'Otras {personas} personas marcaron «otro pueblo», que el censo no abre. *La lista chilena es cerrada:* son las {pueblos} alternativas de la ley 19.253 y sus modificaciones, con Chango desde 2020 y Selk\'nam desde 2023. No se puede comparar con la lista argentina, que es abierta y la escribió quien respondía.':
+    'Another {personas} people ticked “another people”, which the census does not break down. *The Chilean list is closed:* it is the {pueblos} options in Ley 19.253 and its amendments, with Chango since 2020 and Selk\'nam since 2023. It cannot be compared with the Argentine list, which is open and was written by the people answering.',
+  'Y la otra fuente —el {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice si hay tierra indígena inscripta al lado del predio.':
+    'And the other source —the {organismo}, which is the equivalent of the Argentine register— is not here: {motivo}. So this section does not say whether there is registered Indigenous land next to the site.',
+  'Censo levantado entre el 9 de marzo y el 31 de julio de 2024, tabla publicada el 30/06/2025 y actualizada el 04/12/2025 · {licencia}. El porcentaje se calcula sobre la población censada; el INE publica {pais}% para el país porque divide por las {respondieron} personas que respondieron la pregunta, y ese denominador no está publicado por comuna.':
+    'Census taken between 9 March and 31 July 2024, table published on 30/06/2025 and updated on 04/12/2025 · {licencia}. The percentage is calculated over the population counted; the INE publishes {pais}% for the country because it divides by the {respondieron} people who answered the question, and that denominator is not published by commune.',
+  'El operativo del IV Censo Indígena 2022 no relevó comunidades en {jurisdiccion}: salió a censar catorce de los diecisiete departamentos del país, más Asunción. *Eso dice adónde fue el operativo, no que no haya gente.* De hecho, las {porCarnet} personas que el Censo Nacional contó aparte, por declarar que tienen carnet indígena, no están abiertas por departamento en ningún cuadro.':
+    'The fieldwork for the 2022 Fourth Indigenous Census did not survey communities in {jurisdiccion}: it went out to count fourteen of the country\'s seventeen departments, plus Asunción. *That says where the fieldwork went, not that there are no people.* In fact, the {porCarnet} people whom the National Census counted separately, because they declared that they hold an Indigenous identity card, are not broken down by department in any table.',
+  'Población indígena · IV Censo Indígena 2022 · Paraguay':
+    'Indigenous population · 2022 Fourth Indigenous Census · Paraguay',
+  'Distrito de {distrito} · {departamento}': 'District of {distrito} · {departamento}',
+  '{personas} personas censadas en una comunidad.': '{personas} people counted in one community.',
+  '{personas} personas censadas en {localidades} comunidades, aldeas, barrios o núcleos de familias.':
+    '{personas} people counted in {localidades} communities, villages, neighbourhoods or family clusters.',
+  'urbana': 'urban',
+  'rural': 'rural',
+  'y personas que el censo cuenta como no indígenas':
+    'and people whom the census counts as non-Indigenous',
+  'Y {localidades} más, con {personas} personas entre todas.':
+    'And {localidades} more, with {personas} people among them all.',
+  'El distrito no se pudo fijar con lo que devolvió el geocodificador, así que la respuesta es departamental.':
+    'The district could not be determined from what the geocoder returned, so the answer is for the department.',
+  'En todo {departamento}, el operativo censó {personas} personas indígenas en un distrito.':
+    'In the whole of {departamento}, the fieldwork counted {personas} Indigenous people in one district.',
+  'En todo {departamento}, el operativo censó {personas} personas indígenas en {distritos} distritos.':
+    'In the whole of {departamento}, the fieldwork counted {personas} Indigenous people in {distritos} districts.',
+  'Otras {personas} personas viven en esas mismas comunidades y el censo las cuenta como no indígenas.':
+    'Another {personas} people live in those same communities and the census counts them as non-Indigenous.',
+  '*Acá no va ningún porcentaje*, y no es un olvido: este censo es un operativo aparte del censo nacional, así que el único denominador disponible mediría otra cosa que el numerador.':
+    '*No percentage is given here*, and that is not an oversight: this census is a separate operation from the national census, so the only denominator available would measure something other than the numerator.',
+  'Pueblos censados en {departamento}': 'Peoples counted in {departamento}',
+  'Y {pueblos} pueblos más, con {personas} personas entre todos.':
+    'And {pueblos} more peoples, with {personas} people among them all.',
+  'Los nombres con barra son un pueblo, no dos.': 'Names with a slash are one people, not two.',
+  'El INE conserva las dos formas porque el pueblo se cambió el nombre y quiere no perder la comparación con los censos anteriores: las comunidades de Casanillo y Pesempo\'o se autodenominaron Toba Enenlhet en este censo, y la Organización Pueblo Guaraní acordó en julio de 2022 llamarse Pueblo Guaraní en todas sus comunidades. El censo es por declaración.':
+    'The INE keeps both forms because the people changed its name and it does not want to lose the comparison with earlier censuses: the communities of Casanillo and Pesempo\'o named themselves Toba Enenlhet in this census, and the Organización Pueblo Guaraní agreed in July 2022 to be called Pueblo Guaraní in all its communities. The census is by self-declaration.',
+  'Y la otra fuente —el {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice si hay personería, liderazgo reconocido ni tierra titulada al lado del predio.':
+    'And the other source —the {organismo}, which is the equivalent of the Argentine register— is not here: {motivo}. So this section does not say whether there is legal status, recognised leadership or titled land next to the site.',
+  'Relevado desde el 9 de noviembre de 2022, durante quince días · {licencia}. El total oficial del país es {total} personas —el {porcentaje}% de {poblacion}—: las {operativo} de estas tablas más {porCarnet} que el Censo Nacional captó aparte, por declarar que tienen carnet indígena, y que ningún cuadro abre por departamento. Los nombres van como los escribe el cuadro: los archivos que publica el INE no traen tildes, aunque su propia publicación escriba Nivaclé, Angaité, Guaraní y Tavyterã.':
+    'Surveyed from 9 November 2022, for fifteen days · {licencia}. The official total for the country is {total} people —{porcentaje}% of {poblacion}—: the {operativo} in these tables plus the {porCarnet} whom the National Census recorded separately, because they declared that they hold an Indigenous identity card, and whom no table breaks down by department. Names are written as in the table: the files the INE publishes carry no accents, although its own publication writes Nivaclé, Angaité, Guaraní and Tavyterã.',
+  'Población indígena u originaria · Censo 2017 · Perú':
+    'Indigenous population · 2017 Census · Peru',
+  '{personas} personas se declararon indígenas u originarias, sobre {censadas} censadas *de 12 y más años*: el {porcentaje}%.':
+    '{personas} people declared themselves Indigenous, out of {censadas} counted *aged 12 and over*: {porcentaje}%.',
+  'De los Andes {andes} · de la Amazonía {amazonia}. El INEI las publica separadas y acá van igual: el total no es una fila de ningún cuadro, es esta suma.':
+    'From the Andes {andes} · from the Amazon {amazonia}. The INEI publishes them separately and they are shown that way here: the total is not a row in any table, it is this sum.',
+  'La edad del universo no es un detalle.': 'The age of the population asked is not a detail.',
+  'La pregunta por la autoidentificación se le hizo sólo a las personas de 12 y más años, así que el porcentaje es sobre ellas. Dividir por la población total del departamento daría un número más chico que no mide lo mismo.':
+    'The self-identification question was put only to people aged 12 and over, so the percentage is over them. Dividing by the total population of the department would give a smaller number that does not measure the same thing.',
+  'Lengua materna de esa población': 'Mother tongue of that population',
+  'Castellano': 'Spanish',
+  'La lengua materna no es el pueblo.': 'Mother tongue is not the people.',
+  'Es la que aprendió en la niñez, y en todo el país {castellano} de los {andes} indígenas de los Andes declaran castellano. Está acá porque el censo no publica un conteo comparable para cada uno de los 55 pueblos que reconoce el Ministerio de Cultura, y esto es lo más cerca que llega. Las barras —Awajún/Aguaruna, Shipibo/Konibo— son dos nombres de una lengua, no dos lenguas.':
+    'It is the language learned in childhood, and across the country {castellano} of the {andes} Indigenous people of the Andes declare Spanish. It is here because the census does not publish a comparable count for each of the 55 peoples recognised by the Ministry of Culture, and this is the closest it gets. The slashes —Awajún/Aguaruna, Shipibo/Konibo— are two names for one language, not two languages.',
+  'Esta respuesta es departamental y no baja.':
+    'This answer is for the department and goes no lower.',
+  'Los anexos del INEI abren por edad, por sexo y por área urbana o rural, pero no por provincia ni por distrito. Y la otra fuente —la {organismo}, que es el equivalente del registro argentino— no está acá: {motivo}. Así que esta sección no dice qué comunidades hay al lado del predio ni si están tituladas.':
+    'The INEI annexes break down by age, by sex and by urban or rural area, but not by province or district. And the other source —the {organismo}, which is the equivalent of the Argentine register— is not here: {motivo}. So this section does not say which communities are next to the site or whether they hold title.',
+  'Momento censal del 22 de octubre de 2017 · {licencia}. En todo el país son {personas} personas —el {porcentaje}% de {censadas} censadas de 12 y más años—. Los números son los de la publicación final, que recodifica las respuestas: dan 5.179.774 quechuas donde los primeros perfiles difundidos daban 5.176.809.':
+    'Census moment of 22 October 2017 · {licencia}. Across the country there are {personas} people —{porcentaje}% of {censadas} counted aged 12 and over—. The numbers are those of the final publication, which recodes the answers: it gives 5,179,774 Quechua where the first profiles released gave 5,176,809.',
+  'População indígena · Censo 2022 · Brasil': 'Indigenous population · 2022 Census · Brazil',
+  '{personas} personas indígenas sobre {poblacion} habitantes del municipio: el {porcentaje}%.':
+    '{personas} Indigenous people out of {poblacion} inhabitants of the municipality: {porcentaje}%.',
+  'En todo {estado} son {personas} sobre {poblacion} —el {porcentaje}%—. El municipio brasileño incluye la ciudad y toda su zona rural, así que es la escala que le corresponde a un campo.':
+    'In the whole of {estado} there are {personas} out of {poblacion} —{porcentaje}%—. A Brazilian municipality includes the town and all its rural area, so it is the right scale for a piece of land.',
+  '{personas} personas indígenas sobre {poblacion} habitantes del estado: el {porcentaje}%.':
+    '{personas} Indigenous people out of {poblacion} inhabitants of the state: {porcentaje}%.',
+  'Esta respuesta es del estado entero, no del municipio.':
+    'This answer is for the whole state, not the municipality.',
+  'El geocodificador devolvió «{localidad}», que no es ninguno de los {municipios} municipios de {estado} —suele pasar en zona rural, donde contesta con el nombre de un paraje—.':
+    'The geocoder returned “{localidad}”, which is not one of the {municipios} municipalities of {estado} —this often happens in rural areas, where it answers with the name of a locality—.',
+  'El geocodificador no devolvió localidad para este punto.':
+    'The geocoder returned no locality for this point.',
+  'A escala de estado el número dice poco: Brasil es grande y la población indígena está muy concentrada.':
+    'At state scale the number says little: Brazil is large and the Indigenous population is very concentrated.',
+  'El total son dos preguntas, no una.': 'The total is two questions, not one.',
+  'De los {total} del país, {corRaca} declararon «cor ou raça indígena» en la pregunta general y {seConsidera} no la declararon pero dijeron considerarse indígenas. Esa segunda pregunta sólo se hizo dentro de tierras y localidades indígenas, así que está concentrada donde hay tierras demarcadas y no se puede leer como si fuera comparable entre estados.':
+    'Of the {total} in the country, {corRaca} declared “cor ou raça indígena” in the general question and {seConsidera} did not declare it but said they consider themselves Indigenous. That second question was only asked inside Indigenous lands and localities, so it is concentrated where there are demarcated lands and cannot be read as if it were comparable between states.',
+  'Cero también es un dato.': 'Zero is also data.',
+  'El censo no contó ninguna persona indígena en este municipio, y son {sinIndigenas} de los {municipios} del país. No dice que nunca haya habido nadie: dice qué contó este censo, en 2022, con estas preguntas.':
+    'The census did not count any Indigenous person in this municipality, and that is the case in {sinIndigenas} of the country\'s {municipios}. It does not say there has never been anyone: it says what this census counted, in 2022, with these questions.',
+  'Municipios con más población indígena en {uf}':
+    'Municipalities with the largest Indigenous population in {uf}',
+  'Esto no dice dónde están las tierras indígenas.':
+    'This does not say where the Indigenous lands are.',
+  'Las demarca y publica la {organismo}, y no está acá: {motivo}. Así que esta sección no dice si el predio linda con una tierra demarcada ni en qué etapa está.':
+    'They are demarcated and published by the {organismo}, and that is not here: {motivo}. So this section does not say whether the site borders a demarcated land or what stage it is at.',
+  '{licencia}. En todo el país son {personas} personas —el {porcentaje}% de {poblacion} habitantes—, en {municipios} municipios.':
+    '{licencia}. Across the country there are {personas} people —{porcentaje}% of {poblacion} inhabitants—, in {municipios} municipalities.',
+  'Hablantes de lengua indígena · Censo 2020 · México':
+    'Speakers of an Indigenous language · 2020 Census · Mexico',
+  '{personas} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad en el municipio: el {porcentaje}%.':
+    '{personas} people aged 3 and over speak an Indigenous language, out of {tresYMas} of that age in the municipality: {porcentaje}%.',
+  'De esas, {monolingues} no hablan español. Es el dato que decide en qué lengua se habla una reunión, y si hace falta traducción para que el proyecto se discuta de verdad.':
+    'Of those, {monolingues} do not speak Spanish. This is the figure that decides which language a meeting is held in, and whether interpreting is needed for the project to be truly discussed.',
+  'En todo {entidad} son {personas} sobre {tresYMas} —el {porcentaje}%—.':
+    'In the whole of {entidad} there are {personas} out of {tresYMas} —{porcentaje}%—.',
+  '{personas} personas de 3 años y más hablan una lengua indígena en {entidad}, sobre {tresYMas} de esa edad: el {porcentaje}%.':
+    '{personas} people aged 3 and over speak an Indigenous language in {entidad}, out of {tresYMas} of that age: {porcentaje}%.',
+  '*Hay {cuantos} municipios que se llaman «{nombre}» y no sabemos en cuál está el predio.* El censo escribe el nombre sin el distrito que los distingue, y entre esos {cuantos} la proporción de hablantes va del 4 % al 95 %: contestar uno al azar sería errarle por mucho. Así que esta respuesta es de la entidad entera.':
+    '*There are {cuantos} municipalities called “{nombre}” and we do not know which one the site is in.* The census writes the name without the district that tells them apart, and among those {cuantos} the share of speakers runs from 4% to 95%: picking one at random would be badly wrong. So this answer is for the whole state.',
+  '{personas} personas de 3 años y más hablan una lengua indígena, sobre {tresYMas} de esa edad en la entidad: el {porcentaje}%.':
+    '{personas} people aged 3 and over speak an Indigenous language, out of {tresYMas} of that age in the state: {porcentaje}%.',
+  'Esta respuesta es de la entidad, no del municipio.':
+    'This answer is for the state, not the municipality.',
+  'El geocodificador devolvió «{localidad}», que no es ninguno de los {municipios} municipios de {entidad} —suele pasar en zona rural, donde contesta con el nombre de un paraje—.':
+    'The geocoder returned “{localidad}”, which is not one of the {municipios} municipalities of {entidad} —this often happens in rural areas, where it answers with the name of a locality—.',
+  'El geocodificador no devolvió ni municipio ni localidad para este punto.':
+    'The geocoder returned neither municipality nor locality for this point.',
+  'A escala de entidad el número dice poco: en Oaxaca hay municipios del 4 % y municipios del 99 %.':
+    'At state scale the number says little: in Oaxaca there are municipalities at 4% and municipalities at 99%.',
+  'Esto cuenta lengua, no identidad.': 'This counts language, not identity.',
+  'El cuestionario que se le hizo a toda la población pregunta si la persona habla una lengua indígena, y son {hablantes} en el país. La pregunta por considerarse indígena se hizo aparte, en el cuestionario ampliado —que es una muestra— y da alrededor de {aproximado}: cerca de tres veces más gente. Esa cifra no está acá porque {porQue}. Así que este número deja afuera a la mayoría de las personas indígenas de México, y no es un error del censo: es otra pregunta.':
+    'The questionnaire put to the whole population asks whether the person speaks an Indigenous language, and there are {hablantes} in the country. The question about considering oneself Indigenous was asked separately, in the extended questionnaire —which is a sample— and gives around {aproximado}: close to three times as many people. That figure is not here because {porQue}. So this number leaves out most of the Indigenous people of Mexico, and that is not an error in the census: it is another question.',
+  'En 2020 nadie declaró hablar una lengua indígena en este municipio, y son {sinHablantes} de los {municipios} del país. No dice que no haya pueblos originarios: dice que nadie declaró hablar la lengua.':
+    'In 2020 nobody declared speaking an Indigenous language in this municipality, and that is the case in {sinHablantes} of the country\'s {municipios}. It does not say there are no Indigenous peoples: it says that nobody declared speaking the language.',
+  'Otra pregunta, otra población.': 'Another question, another population.',
+  '{personas} personas del municipio se consideran afromexicanas o afrodescendientes. No es población indígena y no se suma con la de arriba: son {pais} en todo el país y el censo las cuenta con su propia pregunta.':
+    '{personas} people in the municipality consider themselves Afro-Mexican or of African descent. This is not Indigenous population and is not added to the figure above: there are {pais} across the country and the census counts them with their own question.',
+  'Municipios con más hablantes en {entidad}': 'Municipalities with the most speakers in {entidad}',
+  'Esto no dice qué pueblos son.': 'This does not say which peoples they are.',
+  'El censo no desagrega por pueblo, y la lista de los 71 pueblos la publica el {organismo}: no está acá porque {motivo}.':
+    'The census does not break down by people, and the list of the 71 peoples is published by the {organismo}: it is not here because {motivo}.',
+  '{atribucion}. {licencia}. En todo el país son {personas} personas —el {porcentaje}% de {tresYMas} de 3 años y más—, en {municipios} municipios. {transformacion}.':
+    '{atribucion}. {licencia}. Across the country there are {personas} people —{porcentaje}% of {tresYMas} aged 3 and over—, in {municipios} municipalities. {transformacion}.',
+  'Pueblo de pertenencia · Censo 2018 · Guatemala': 'People of belonging · 2018 Census · Guatemala',
+  'Sobre {poblacion} personas censadas en el municipio: *{maya} del pueblo Maya* —el {porcentaje}%—, {xinka} Xinka y {garifuna} Garífuna.':
+    'Out of {poblacion} people counted in the municipality: *{maya} of the Maya people* —{porcentaje}%—, {xinka} Xinka and {garifuna} Garifuna.',
+  'Sobre {poblacion} personas censadas en el departamento: *{maya} del pueblo Maya* —el {porcentaje}%—, {xinka} Xinka y {garifuna} Garífuna.':
+    'Out of {poblacion} people counted in the department: *{maya} of the Maya people* —{porcentaje}%—, {xinka} Xinka and {garifuna} Garifuna.',
+  'El geocodificador devolvió «{localidad}», que no es ninguno de los {municipios} municipios de {departamento}. La cifra es la del departamento entero.':
+    'The geocoder returned “{localidad}”, which is not one of the {municipios} municipalities of {departamento}. The figure is for the whole department.',
+  'No se pudo identificar el municipio, así que la cifra es la del departamento entero.':
+    'The municipality could not be identified, so the figure is for the whole department.',
+  'Acá no hay un total «indígena», y no es un olvido.':
+    'There is no “Indigenous” total here, and that is not an oversight.',
+  'El INE publica cada pueblo por su cuenta y no publica la suma. Sumarlos es fácil y por eso mismo no se hace: el resultado se vería igual de oficial que los otros tres números y no lo avala ningún cuadro del censo. Quien necesite el total lo suma sabiendo que lo está sumando.':
+    'The INE publishes each people on its own and does not publish the sum. Adding them up is easy, and that is precisely why it is not done: the result would look as official as the other three numbers and no census table backs it. Anyone who needs the total can add it up knowing that they are adding it up.',
+  'Comunidades lingüísticas mayas en {territorio}': 'Maya linguistic communities in {territorio}',
+  'Estas 22 están adentro del pueblo Maya.': 'These 22 are within the Maya people.',
+  'No son pueblos que se agreguen: son la subdivisión del cuadro A6 dentro de los {maya} mayas de acá, y suman exactamente ese número. Sumarlas al pueblo Maya contaría dos veces a la misma gente.':
+    'They are not additional peoples: they are the breakdown in table A6 within the {maya} Maya people here, and they add up to exactly that number. Adding them to the Maya people would count the same people twice.',
+  'En 2018 nadie declaró pertenecer a un pueblo originario en este territorio. La pregunta se le hizo a toda la población censada, así que el cero es una respuesta del censo y no un dato que falte.':
+    'In 2018 nobody declared belonging to an Indigenous people in this territory. The question was put to the whole population counted, so the zero is an answer from the census and not missing data.',
+  'Municipios con más población {pueblo} en {departamento}':
+    'Municipalities with the largest {pueblo} population in {departamento}',
+  'Esto es una jurisdicción, no un territorio.': 'This is a jurisdiction, not a territory.',
+  'El censo baja hasta lugar poblado y trae el centroide de cada uno, y eso no se usa: un centroide censal no dibuja dónde vive un pueblo. Lo que se muestra es el municipio, que es una división administrativa y contesta cuánta gente de cada pueblo fue censada ahí.':
+    'The census goes down to populated place and gives the centroid of each one, and that is not used: a census centroid does not draw where a people lives. What is shown is the municipality, which is an administrative division and answers how many people of each people were counted there.',
+  'Falta la otra fuente.': 'The other source is missing.',
+  'No se encontró {organismo}: {motivo}. O sea que acá hay censo y no hay registro, y las dos cosas contestan preguntas distintas.':
+    'No {organismo} was found: {motivo}. In other words, there is a census here and no register, and the two answer different questions.',
+  '{atribucion}. {licencia}. En todo el país son {maya} personas del pueblo Maya —el {pctMaya}%—, {xinka} Xinka —el {pctXinka}%— y {garifuna} Garífuna, sobre {poblacion} personas censadas en {municipios} municipios. La pregunta se le hizo a toda la población y las categorías del cuadro suman exactamente ese total: no hay «no declarado».':
+    '{atribucion}. {licencia}. Across the country there are {maya} people of the Maya people —{pctMaya}%—, {xinka} Xinka —{pctXinka}%— and {garifuna} Garifuna, out of {poblacion} people counted in {municipios} municipalities. The question was put to the whole population and the categories in the table add up to exactly that total: there is no “not declared”.',
+  '*{personas} personas* en todo el país.': '*{personas} people* across the country.',
+  '*{personas} personas* en todo el país: el {porcentaje}% de {base} {baseDice}.':
+    '*{personas} people* across the country: {porcentaje}% of {base} {baseDice}.',
+  '*{personas} personas* en todo el país, el {porcentaje}% según {organismo}.':
+    '*{personas} people* across the country, {porcentaje}% according to {organismo}.',
+  'El {porcentaje}% de las {base} {baseDice} contestó que sí. *{organismo} no publica un total de personas*, así que acá no hay uno: sacarlo del porcentaje sería una estimación nuestra.':
+    '{porcentaje}% of the {base} {baseDice} answered yes. *{organismo} does not publish a total number of people*, so there is none here: working it out from the percentage would be our own estimate.',
+  '*{organismo} no publica un total de personas*, así que acá no hay uno.':
+    '*{organismo} does not publish a total number of people*, so there is none here.',
+  'La pregunta fue «{pregunta}» · {universo}': 'The question was “{pregunta}” · {universo}',
+  'No hay dato del lugar del predio.': 'There is no data for the place where the site is.',
+  'Es el número de todo el país y nada más: {porQue}.':
+    'It is the number for the whole country and nothing more: {porQue}.',
+  'Saber territorial documentado acá': 'Territorial knowledge documented here',
+  'Portan: {quienes}': 'Held by: {quienes}',
+  'Territorio según': 'Territory according to',
+  'Aparece porque el predio cae dentro del territorio documentado, no por el país ni por la ecorregión. Es una descripción publicada, no una recomendación de manejo: lo que corresponda hacer se conversa con quienes portan el saber.':
+    'It appears because the site falls within the documented territory, not because of the country or the ecoregion. It is a published description, not a management recommendation: what should be done is discussed with those who hold the knowledge.',
+  'Análogos en el mundo · {ficha}': 'Analogues around the world · {ficha}',
+  'Regiones con clima parecido': 'Regions with a similar climate',
+  'Técnicas y sistemas análogos': 'Analogous techniques and systems',
+  'A dónde va este clima': 'Where this climate is heading',
+  'La clase no cambia. Eso es una buena noticia y vale escribirla: el sistema que diseñes hoy sigue siendo el que le corresponde al lugar dentro de varias décadas.':
+    'The class does not change. That is good news and worth writing down: the system you design today is still the right one for the place several decades from now.',
+  'Lo que se mueve es *{queCambia}*.': 'What moves is *{queCambia}*.',
+  'Ese clima hoy existe en · {ficha}': 'That climate exists today in · {ficha}',
+  'Y ahí se cultiva así': 'And this is how people grow food there',
+  'Contenido curado de divulgación, derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades y fuentes de tu zona, que siempre tienen el conocimiento más preciso del lugar.':
+    'Curated educational content, derived from climate and location. For guidance only — check local knowledge with the communities and sources in your area, who always have the most precise knowledge of the place.',
+  'Las secciones marcadas con «ES» están en castellano: las fichas del territorio todavía no se tradujeron.':
+    'Sections marked “ES” are in Spanish: the territory profiles have not been translated yet.',
+  'Este contenido está en castellano: las fichas del territorio todavía no se tradujeron.':
+    'This content is in Spanish: the territory profiles have not been translated yet.',
 
   // ── 2d-5 · El embalse: cuánta agua guarda y cuánta tierra hay que mover ─────
   'El lado elegido no cae sobre datos de elevación.':
@@ -1576,6 +1947,204 @@ export const en: Catalogo = {
   'de dónde salen estos números': 'where these numbers come from',
   'Caudal y bebedero:': 'Flow rate and trough:',
 
+  // ── 2d-5 · El corte de pasto: de dónde sale el kilo de forraje ──────────────
+  'No se pudo traer la serie diaria de este punto.':
+    'The daily series for this point could not be fetched.',
+  'La serie tiene {nulos} días incompletos en esa ventana. El reanálisis llega con unos días de atraso, así que si el corte es muy reciente hay que esperar; rellenar esos días con cero convertiría un hueco en una seca.':
+    'The series has {nulos} incomplete days in that window. The reanalysis arrives a few days late, so if the cut is very recent you have to wait; filling those days with zero would turn a gap into a drought.',
+  'La serie no cubre completa la temporada que declaraste.':
+    'The series does not fully cover the season you declared.',
+  'Falló el pedido de la serie diaria. Reintentá en unos segundos.':
+    'The request for the daily series failed. Try again in a few seconds.',
+  'No se pudo traer la serie completa de este punto.':
+    'The full series for this point could not be fetched.',
+  'Falló el pedido de la serie completa. Reintentá en unos segundos.':
+    'The request for the full series failed. Try again in a few seconds.',
+  '¿Cortaste pasto en el predio? El forraje puede salir de ahí':
+    'Did you cut grass on the site? The forage figure can come from there',
+  'Los {kg} kg MS/ha·año de arriba salen de una escalera por lluvia anual *sin fuente*, y ese número multiplica la carga, el rodeo y el agua. Un corte de pasto de este campo lo reemplaza por una medición, y además deja despejar el techo del sitio con el balance hídrico diario de Wight y Hanks.':
+    'The {kg} kg DM/ha·year above come from a scale by annual rainfall *with no source*, and that number multiplies the stocking rate, the herd and the water. A grass cut from this land replaces it with a measurement, and also makes it possible to work out the site ceiling with the daily water balance of Wight and Hanks.',
+  'Hace falta el *suelo*: el balance necesita el agua útil del perfil, capa por capa.':
+    'The *soil* is missing: the balance needs the available water of the profile, layer by layer.',
+  'El perfil de este punto no llega a los 90 cm que el modelo reparte en tres capas, o alguna capa quedó sin agua útil. No se puede correr el balance acá.':
+    'The profile at this point does not reach the 90 cm that the model splits into three layers, or one of the layers has no available water. The balance cannot be run here.',
+  'Pesé aros': 'I weighed quadrats',
+  'Tengo kg/ha': 'I have kg/ha',
+  'Materia seca del aro (g)': 'Dry matter in the quadrat (g)',
+  'Superficie del aro (m²)': 'Area of the quadrat (m²)',
+  'Materia seca cosechada (kg/ha)': 'Dry matter harvested (kg/ha)',
+  'Son {kg} kg MS/ha. Un aro solo no alcanza: cortá varios y promedialos antes de cargar el número.':
+    'That is {kg} kg DM/ha. A single quadrat is not enough: cut several and average them before entering the number.',
+  '¿Cuándo se cortó?': 'When was it cut?',
+  'En madurez de las gramíneas': 'At maturity of the grasses',
+  'Antes, todavía crecía': 'Earlier, it was still growing',
+  'Después, ya estaba seco': 'Later, it was already dry',
+  'No sé': 'I don\'t know',
+  'Cortes del paño en la temporada': 'Cuts of the plot in the season',
+  'El número de arriba es…': 'The number above is…',
+  'Un corte solo': 'A single cut',
+  'La suma de la temporada': 'The sum for the season',
+  '¿Qué corte de la temporada?': 'Which cut of the season?',
+  '¿Qué se levantó?': 'What was collected?',
+  'Todo lo herbáceo': 'Everything herbaceous',
+  'Sólo las forrajeras': 'Forage species only',
+  'Incluye ramas de arbustos': 'Includes shrub branches',
+  '¿Cómo se pesó?': 'How was it weighed?',
+  'Seco en estufa': 'Oven-dried',
+  'Seco al aire': 'Air-dried',
+  'Verde, recién cortado': 'Green, freshly cut',
+  'Remanente en pie (cm)': 'Standing residue (cm)',
+  '¿Qué había en el paño?': 'What was on the plot?',
+  'Pastizal natural': 'Native grassland',
+  'Pastura sembrada': 'Sown pasture',
+  'Verdeo anual': 'Annual forage crop',
+  '¿Recibió algo?': 'Did it receive anything?',
+  'Nada: secano': 'Nothing: rainfed',
+  'Fertilizado': 'Fertilised',
+  'Riego y fertilizante': 'Irrigation and fertiliser',
+  'Arrancó a crecer': 'Started growing',
+  'Día del corte': 'Day of the cut',
+  'Esas dos fechas son la temporada que el balance va a correr día por día. Además se traen los {dias} días anteriores para arrancar el perfil con la lluvia real que hubo, en vez de suponer cuánta agua tenía.':
+    'Those two dates are the season that the balance will run day by day. The {dias} days before it are also fetched, to start the profile with the rain that really fell instead of assuming how much water it held.',
+  'Ese corte no es la magnitud que el modelo necesita':
+    'That cut is not the quantity the model needs',
+  'Qué medir:': 'What to measure:',
+  'Corriendo el balance día por día…': 'Running the balance day by day…',
+  'Correr el balance de esa temporada': 'Run the balance for that season',
+  'El corte medido': 'The measured cut',
+  '{dias} días, {lluvia} mm de lluvia': '{dias} days, {lluvia} mm of rain',
+  'Sed de la temporada': 'Thirst of the season',
+  'T/Tp: 1,00 es agua sin limitar': 'T/Tp: 1.00 is unlimited water',
+  '{desde} a {hasta} kg MS/ha': '{desde} to {hasta} kg DM/ha',
+  'La banda salió *{ancho} veces ancha* porque la temporada fue seca: ahí el perfil no se recarga y recuerda con qué empezó, así que ningún mes extra de historia la cierra. Lo que la cierra es medir el agua del suelo cuando arranca el rebrote.':
+    'The band came out *{ancho} times wide* because the season was dry: then the profile does not recharge and it remembers what it started with, so no extra month of history closes it. What closes it is measuring the soil water when regrowth starts.',
+  'Usar los {kg} kg/ha del corte arriba': 'Use the {kg} kg/ha from the cut above',
+  'Se ofrece el corte y no el techo: el Yp es lo que el campo daría con el agua sin limitar, y cargarlo como forraje del año dimensionaría el rodeo para un año que puede no llegar. Y un corte es una temporada: con la de otro año el número cambia.':
+    'The cut is offered and not the ceiling: Yp is what the land would yield with unlimited water, and entering it as the forage of the year would size the herd for a year that may never come. And a cut is one season: with another year\'s, the number changes.',
+  '*El campo dice «por año» y esto es materia en pie*, que no es lo mismo: un pico de materia en pie es el {minima} a {maxima} % de lo que el pastizal produjo en la temporada, porque el resto murió o se cayó antes del corte. *Igual no hay que multiplicarlo*: el uso admisible que viene después está calibrado contra ensayos definidos por el forraje que dejan en pie, y corregir hacia arriba sumaría a la carga el pasto que se descompuso antes de que llegara el animal.':
+    '*The field says “per year” and this is standing matter*, which is not the same: a peak of standing matter is {minima} to {maxima}% of what the grassland produced in the season, because the rest died or fell before the cut. *Even so, it must not be multiplied*: the allowable use that comes next is calibrated against trials defined by the forage they leave standing, and correcting upwards would add to the stocking rate the grass that decomposed before the animal arrived.',
+  '*Ese corte es de un año.* El techo del sitio repartido en las temporadas que de verdad pasaron dice cuánto forraje hubo en cada una, y con eso se puede elegir para qué año dimensionar el rodeo. En el sitio donde este modelo está validado, un año bueno dio *{ancho} veces* el forraje de uno malo.':
+    '*That cut is from one year.* The site ceiling spread over the seasons that really happened says how much forage there was in each one, and with that you can choose which year to size the herd for. On the site where this model is validated, a good year gave *{ancho} times* the forage of a bad one.',
+  'Corriendo el balance de sesenta temporadas…': 'Running the balance for sixty seasons…',
+  'Repartir el techo en los años que pasaron': 'Spread the ceiling over the years that happened',
+  'El corte y la serie se corrieron con dos demandas atmosféricas distintas —una con la Eo de Jensen-Haise y la otra con la ETo de FAO-56— y los dos índices no son comparables: multiplicarlos daría kilos con un 16 % de error que no se ve. Volvé a pedir las dos cosas en un rato.':
+    'The cut and the series were run with two different atmospheric demands —one with the Jensen-Haise Eo and the other with the FAO-56 ETo— and the two indices are not comparable: multiplying them would give kilos with a 16% error that nobody can see. Request both again in a while.',
+  'Una de las dos corridas restringió la extracción de las capas profundas por temperatura de suelo y la otra no, así que los dos índices no son comparables. Volvé a pedir las dos cosas en un rato.':
+    'One of the two runs restricted extraction from the deep layers by soil temperature and the other did not, so the two indices are not comparable. Request both again in a while.',
+  'Una de las dos corridas arrancó la temporada con el agua del perfil medida y la otra con la que deja el balance de invierno, y entre las dos los kilos del año seco cambian hasta un 39 %. Volvé a pedir las dos cosas en un rato.':
+    'One of the two runs started the season with measured profile water and the other with what the winter balance leaves, and between the two the kilos of the dry year change by up to 39%. Request both again in a while.',
+  'Las dos corridas identificaron una clase de textura distinta para el mismo píxel, así que pasaron la humedad del reanalísis a agua útil con dos suelos distintos: entre las dos clases más parecidas el agua del mismo día cambia hasta 22 mm sobre 150. Volvé a pedir las dos cosas en un rato.':
+    'The two runs identified a different texture class for the same pixel, so they converted the reanalysis moisture into available water with two different soils: between the two most similar classes the water on the same day changes by up to 22 mm out of 150. Request both again in a while.',
+  'Una de las dos corridas le restó el escurrimiento a la lluvia de cada día y la otra no. El escurrimiento baja el índice y sube el Yp que se despeja dividiendo por él, así que mezclarlos se paga dos veces. Volvé a pedir las dos cosas en un rato.':
+    'One of the two runs subtracted runoff from each day\'s rain and the other did not. Runoff lowers the index and raises the Yp that is worked out by dividing by it, so mixing them costs twice. Request both again in a while.',
+  'Ninguna temporada de la serie sirve: en este punto el perfil nunca se llena, así que el agua con la que arranca cada año no se puede saber y la distribución no existe. Lo que la daría es medir el agua del suelo.':
+    'No season in the series is usable: at this point the profile never fills, so the water each year starts with cannot be known and the distribution does not exist. What would give it is measuring the soil water.',
+  '{n} temporadas de {desde} a {hasta} ({afuera} quedaron afuera porque todavía arrastraban el agua con la que arrancó la cadena).':
+    '{n} seasons from {desde} to {hasta} ({afuera} were left out because they still carried the water the chain started with).',
+  '{n} temporadas de {desde} a {hasta}.': '{n} seasons from {desde} to {hasta}.',
+  'El techo que se reparte son *{kg} kg/ha*, y sale de la cadena: el balance continuo midió el agua que el perfil tenía cuando arrancó *tu* temporada, así que la banda se cierra en un punto.':
+    'The ceiling being spread is *{kg} kg/ha*, and it comes from the chain: the continuous balance measured the water the profile held when *your* season started, so the band closes to a point.',
+  'El techo que se reparte son *{kg} kg/ha*, y sale de la punta conservadora de la banda.':
+    'The ceiling being spread is *{kg} kg/ha*, and it comes from the conservative end of the band.',
+  'Un año malo (p10)': 'A bad year (p10)',
+  'uno de cada diez años da esto o menos': 'one year in ten gives this or less',
+  'La mediana': 'The median',
+  'la mitad de los años queda por debajo': 'half the years fall below it',
+  'Un año bueno (p90)': 'A good year (p90)',
+  'sólo uno de cada diez lo supera': 'only one in ten exceeds it',
+  '{glosa} — fue {anio}, índice {indice}': '{glosa} — it was {anio}, index {indice}',
+  '*Cuál de los tres cargar es una decisión tuya y no hay un percentil publicado para tomarla.* Lo que sí está publicado es que la carga calculada con el año promedio «{cita}» —{fuente}—, y acá medido: en el sitio de validación {bajo} de {anios} temporadas quedaron por debajo del año promedio.':
+    '*Which of the three to enter is your decision, and there is no published percentile for making it.* What is published is that the stocking rate calculated with the average year “{cita}” —{fuente}—, and measured here: on the validation site {bajo} of {anios} seasons fell below the average year.',
+  'Los {cuantos} supuestos de la serie completa': 'The {cuantos} assumptions of the full series',
+  'Los {cuantos} supuestos que el balance no pudo traer':
+    'The {cuantos} assumptions that the balance could not fetch',
+
+  // ── 2d-6 · El pastoreo rotativo ─────────────────────────────────────────────
+  'Pastoreo rotativo': 'Rotational grazing',
+  'Antes de gastar en alambre: los estudios de pastizal de larga duración encontraron que *acertarle a la carga rinde más que rotar*. La rotación resuelve otras cosas —el parejo del pastoreo y la calidad de la dieta— pero si hay plata para una sola, va a ajustar la carga.':
+    'Before spending on fencing: long-term grassland studies found that *getting the stocking rate right pays more than rotating*. Rotation solves other things —even grazing and the quality of the diet— but if there is money for only one, spend it on adjusting the stocking rate.',
+  'Eso se hace en *{donde}*.': 'That is done in *{donde}*.',
+  'Producción → Ganadería': 'Production → Livestock',
+  'Qué pastura tenés': 'What pasture you have',
+  'Es la decisión que más mueve de esta pestaña, porque *las templadas y las tropicales piden lo contrario*: la templada necesita más descanso con calor —se frena— y la tropical menos, porque el calor es cuando crece. Un calendario copiado de un campo con una y aplicado a la otra queda exactamente al revés.':
+    'It is the decision that matters most in this tab, because *temperate and tropical pastures need the opposite*: the temperate one needs more rest in the heat —it slows down— and the tropical one less, because heat is when it grows. A calendar copied from land with one and applied to the other ends up exactly the wrong way round.',
+  'Por el clima de este punto, acequia sugiere *{pastura}*: de los {meses} meses con lluvia suficiente para crecer, {calurosos} llegan a los 22 °C a los que las gramíneas tropicales le ganan a las templadas.':
+    'From the climate at this point, acequia suggests *{pastura}*: of the {meses} months with enough rain for growth, {calurosos} reach the 22 °C at which tropical grasses outdo temperate ones.',
+  'Superficie de pastoreo (ha)': 'Grazing area (ha)',
+  'Peso prom. (kg)': 'Avg. weight (kg)',
+  'Consumo (% peso)': 'Intake (% of weight)',
+  'Forraje (kg MS/ha·año)': 'Forage (kg DM/ha·year)',
+  'Uso admisible (%)': 'Allowable use (%)',
+  'Ocupación (días)': 'Occupation (days)',
+  'Rodeos en la secuencia': 'Herds in the sequence',
+  'El uso admisible del {pct} % sale de la banda «{banda}» de este predio. La regla de cosechar la mitad vale, dice su propia fuente, sólo para pastizal húmedo y de anuales.':
+    'The allowable use of {pct}% comes from the “{banda}” band of this site. The rule of harvesting half holds, says its own source, only for humid and annual grassland.',
+  'Cargá el *clima* para que el descanso, el uso admisible y el tipo de pastura salgan de este punto. Mientras, editalos a mano.':
+    'Load the *climate* so that the rest period, the allowable use and the type of pasture come from this point. Meanwhile, edit them by hand.',
+  'Balance forrajero': 'Forage balance',
+  'Carga instantánea': 'Stocking density',
+  'Cada una': 'Each',
+  'El año de esta pastura': 'The year of this pasture',
+  'descanso': 'rest',
+  'tope {dias} d': 'limit {dias} d',
+  '*Lo que nadie espera: el tope de días en la parcela es más corto cuando el pasto crece más rápido.* En plena temporada de crecimiento la planta vuelve a tener hoja a los cuatro días, y si el rodeo todavía está ahí se la come por segunda vez antes de que haya rearmado nada. Eso —comerla corta y comerle el rebrote— es lo único que la fuente llama forma segura de matar una pastura.':
+    '*What nobody expects: the limit on days in the paddock is shorter when the grass grows faster.* In the middle of the growing season the plant has leaf again after four days, and if the herd is still there it eats it a second time before it has rebuilt anything. That —grazing it short and then eating the regrowth— is the only thing the source calls a sure way to kill a pasture.',
+  'Las parcelas se dimensionan con el descanso más largo del año ({dias} días), que es la temporada más lenta. Las temporadas en amarillo son las que pasan los 22 °C.':
+    'Paddocks are sized with the longest rest period of the year ({dias} days), which is the slowest season. The seasons in yellow are those above 22 °C.',
+  'El menú: todos cumplen, cuestan distinto': 'The menu: they all comply, they cost differently',
+  'No hay una opción correcta: todas dan el mismo descanso. Lo que cambia es cuánto alambre, cuántos puntos de agua y cuántas veces al año hay que ir a abrir un portón. Arriba del menú no hay nada: pasar el tope de rebrote no es una opción más agresiva, es daño.':
+    'There is no right option: they all give the same rest period. What changes is how much fencing, how many water points and how many times a year someone has to go and open a gate. Above the menu there is nothing: going past the regrowth limit is not a more aggressive option, it is damage.',
+  'No hace falta hacerlo todo de una': 'It does not have to be done all at once',
+  '*{parcelas} parcelas* · descanso de {dias} días · {alambre} m de alambre':
+    '*{parcelas} paddocks* · rest period of {dias} days · {alambre} m of fencing',
+  'todos los días': 'every day',
+  'cada pocos días': 'every few days',
+  'una vez por semana': 'once a week',
+  '{dias} día · {parcelas} parcelas': '{dias} day · {parcelas} paddocks',
+  '{dias} días · {parcelas} parcelas': '{dias} days · {parcelas} paddocks',
+  'El fusible del año seco': 'The dry-year buffer',
+  'En la temporada de crecimiento rápido la rotación sólo necesita *{enUso} de las {total} parcelas* para cubrir un descanso de {dias} días. Las otras {sobrantes} —{ha} ha, un {pct} %— no sobran: *ésas son el heno*, y vuelven a la rotación cuando el crecimiento cae. Es el mismo potrero cumpliendo dos funciones según la época.':
+    'In the fast growing season the rotation only needs *{enUso} of the {total} paddocks* to cover a rest period of {dias} days. The other {sobrantes} —{ha} ha, {pct}%— are not spare: *those are the hay*, and they return to the rotation when growth drops. It is the same paddock doing two jobs depending on the season.',
+  'Con este manejo no sobra ninguna parcela ni en la temporada más rápida: no hay de dónde sacar heno ni con qué amortiguar un año seco. Es señal de carga ajustada.':
+    'With this management no paddock is spare even in the fastest season: there is nowhere to take hay from and nothing to cushion a dry year with. It is a sign of a tight stocking rate.',
+  'La otra mitad del fusible no es superficie, es carga, y tiene números: el uso conservador del forraje —{uso} %— resigna del {resignaDesde} al {resignaHasta} % de la ganancia en años normales y devuelve del {ganaDesde} al {ganaHasta} % más en una sequía severa. Se paga poco todos los años y se cobra mucho el año que importa.':
+    'The other half of the buffer is not area, it is stocking rate, and it has numbers: conservative use of the forage —{uso}%— gives up {resignaDesde} to {resignaHasta}% of the gain in normal years and returns {ganaDesde} to {ganaHasta}% more in a severe drought. You pay a little every year and collect a lot in the year that matters.',
+  'Con qué se mide de verdad': 'What it is really measured with',
+  'El descanso en días es una estimación; *la altura es una medición*. La fuente lo pone en una frase: movelo según el pasto y no según el calendario. Entrá y salí con estas alturas y el calendario se acomoda solo.':
+    'The rest period in days is an estimate; *height is a measurement*. The source puts it in one sentence: move them by the grass and not by the calendar. Go in and come out at these heights and the calendar sorts itself out.',
+  'Puntos de agua': 'Water points',
+  'La grilla más cuadrada no es sólo prolija: gasta menos alambre y se pastorea más pareja. Tanto que *dieciséis parcelas cuadradas pueden salir más baratas que doce en tiras* —un cuadrado tiene menos perímetro que un rectángulo de la misma superficie—. El agua se cuenta con un radio de {radio} m, que es el criterio del pastoreo manejado; los 1,6 km de la pestaña Producción contestan otra pregunta —si la hectárea cuenta para la carga— y por eso no se contradicen. Un bebedero en un cruce de alambres sirve a las cuatro parcelas que se tocan.':
+    'The squarest grid is not just tidy: it uses less fencing and is grazed more evenly. So much so that *sixteen square paddocks can cost less than twelve in strips* —a square has less perimeter than a rectangle of the same area—. Water is counted with a radius of {radio} m, which is the criterion of managed grazing; the 1.6 km in the Production tab answer another question —whether the hectare counts towards the stocking rate— and so the two do not contradict each other. A trough where fences cross serves the four paddocks that meet there.',
+  'Área a subdividir': 'Area to subdivide',
+  'Redibujar parcelas': 'Redraw paddocks',
+  'Dibujar parcelas en el mapa': 'Draw paddocks on the map',
+  'Divide el predio en {parcelas} parcelas de superficie parecida.':
+    'Divides the site into {parcelas} paddocks of similar area.',
+  'Divide la parcela elegida en {parcelas} parcelas de superficie parecida.':
+    'Divides the chosen paddock into {parcelas} paddocks of similar area.',
+  '*Y acá hay algo que el dibujo no puede hacer todavía:* lo que conviene igualar no es la superficie sino la comida —la parcela de bajo dulce tiene que llevar menos hectáreas que la de loma arenosa para dar lo mismo—. Para repartir así hace falta producción de forraje por ambiente, que es el número que a acequia le falta. El esquema es orientativo: corregí a ojo con lo que sabés de tu campo.':
+    '*And here there is something the drawing cannot do yet:* what should be made equal is not the area but the feed —the paddock on rich low ground has to have fewer hectares than the one on a sandy rise to give the same—. Dividing it that way needs forage production by land type, which is the number acequia is missing. The layout is for guidance: correct it by eye with what you know of your land.',
+  'Error al trazar los caminos.': 'Error drawing the roads.',
+  'Trazando caminos…': 'Drawing roads…',
+  'Trazar caminos de acceso (por lomas)': 'Draw access roads (along ridges)',
+  'Parcelas, descanso, tope de rebrote y alturas:':
+    'Paddocks, rest period, regrowth limit and heights:',
+  'El tope de {dias} días, la forma y el alambre:':
+    'The {dias}-day limit, the shape and the fencing:',
+  'El rodeo arma querencia a los tres días y la repite en las vueltas siguientes; la parcela larga se come por el frente; el cuadrado gasta menos alambre.':
+    'The herd settles into habits after three days and repeats them on the following rounds; a long paddock is grazed from the front; a square one uses less fencing.',
+  'El trazado y la distancia al agua:': 'The layout and the distance to water:',
+  'El agua a menos de 800 pies y las parcelas lo más cuadradas posible, entre otros doce principios.':
+    'Water less than 800 feet away and paddocks as square as possible, among another twelve principles.',
+  'Que la carga importa más que la rotación, y el fusible del año seco:':
+    'That stocking rate matters more than rotation, and the dry-year buffer:',
+  'Qué pastura sugiere el clima:': 'Which pasture the climate suggests:',
+  'Un mes favorece a las gramíneas tropicales cuando su media llega a 22 °C y llueven 25 mm o más. El rango de validez —y que la temperatura de cruce se mueve con el CO2 de la atmósfera— sale de':
+    'A month favours tropical grasses when its mean reaches 22 °C and 25 mm or more of rain falls. The range of validity —and the fact that the crossover temperature moves with atmospheric CO2— comes from',
+  'Lo que falta y conviene saber:': 'What is missing and worth knowing:',
+  'la producción de forraje por hectárea es una escalera por lluvia sin fuente, y multiplica el balance de arriba. Está marcada como sugerencia editable por eso. El tope de ocupación interpolado entre los cuatro y los diez días es un puente de acequia entre dos párrafos de A3529: lo publicado son los extremos.':
+    'forage production per hectare is a scale by rainfall with no source, and it multiplies the balance above. That is why it is marked as an editable suggestion. The occupation limit interpolated between four and ten days is acequia\'s own bridge between two paragraphs of A3529: what is published are the two ends.',
+
   // ── 2d-7 · La reserva de agua del predio ────────────────────────────────────
   'Represa': 'Dam',
   'Espejo al aire: evapora e infiltra todos los días, llueva o no. El volumen y el espejo salen del vaso que calcula la pestaña Represas.':
@@ -1723,6 +2292,115 @@ export const en: Catalogo = {
   'Las fuentes cargadas acá se guardan con el proyecto. La autonomía se recalcula al abrirlo, porque depende del clima y de la captación: guardar el número sería guardar una conclusión vieja.':
     'The sources entered here are saved with the project. The autonomy is recalculated when it is opened, because it depends on the climate and on the harvesting: saving the number would mean saving an old conclusion.',
 
+  // ── 2d-9 · El rodeo y la producción ─────────────────────────────────────────
+  'Necesitás cargar los datos climáticos para el módulo de producción.':
+    'You need to load the climate data for the production module.',
+  'Producción agropecuaria': 'Agricultural production',
+  'Balance hídrico': 'Water balance',
+  'Ganadería': 'Livestock',
+  'Área:': 'Area:',
+  'Déficit anual': 'Annual deficit',
+  '{meses} meses con déficit': '{meses} months with a deficit',
+  'Reservorio necesario': 'Storage needed',
+  'Lluvia vs ETc mensual': 'Monthly rainfall vs ETc',
+  '{mes}: Lluvia {lluvia} mm · ETc {etc} mm': '{mes}: Rainfall {lluvia} mm · ETc {etc} mm',
+  'ETc': 'ETc',
+  'Vol. m³': 'Vol. m³',
+  'Prod. forrajera': 'Forage prod.',
+  'kg MS/ha·año — piso de la banda medida, techo {techo}':
+    'kg DM/ha·year — floor of the measured band, ceiling {techo}',
+  'kg MS/ha·año — escalera por lluvia, sin fuente': 'kg DM/ha·year — scale by rainfall, no source',
+  'Aguanta el pasto': 'The grass can carry',
+  '{min}–{max} según la calidad del forraje': '{min}–{max} depending on forage quality',
+  'Rodeo del predio': 'Herd on the site',
+  'Agua necesaria': 'Water needed',
+  'en {mes}, el mes de más calor · {litros} L por cabeza':
+    'in {mes}, the hottest month · {litros} L per head',
+  '{litros} L por cabeza en promedio': '{litros} L per head on average',
+  'Un equivalente vaca pide *{mcal} Mcal* de energía por día (vaca de 400 kg criando un ternero hasta el destete; Cocimano, Lange y Menvielle, 1975). Con un pastizal natural de {calidad} Mcal/kg eso son *{kilos} kg de materia seca por día*. De lo que crece se le asigna al animal el *{uso} %*, que es el uso admisible publicado para un {banda} de {lluvia} mm de lluvia: el resto queda en pie para que la planta rebrote. Si tu pasto es mejor o más grosero, el campo aguanta entre {min} y {max} EV: por eso el número de arriba es una referencia y no un permiso.':
+    'One cow equivalent (EV) needs *{mcal} Mcal* of energy per day (a 400 kg cow rearing a calf until weaning; Cocimano, Lange and Menvielle, 1975). With native grassland at {calidad} Mcal/kg that is *{kilos} kg of dry matter per day*. Of what grows, the animal is allotted *{uso}%*, which is the published allowable use for a {banda} with {lluvia} mm of rain: the rest stays standing so that the plant regrows. If your grass is better or coarser, the land can carry between {min} and {max} EV: that is why the number above is a reference and not a permit.',
+  'De dónde sale este número: cortes de pasto medidos.':
+    'Where this number comes from: measured grass cuts.',
+  'De dónde sale este número: de una escalera sin fuente.':
+    'Where this number comes from: a scale with no source.',
+  'Fuente: {fuente}.': 'Source: {fuente}.',
+  'El clima desmiente esta cifra.': 'The climate contradicts this figure.',
+  'Esta cifra queda arriba de lo que el clima explica.':
+    'This figure is above what the climate explains.',
+  'Contraste con el clima:': 'Check against the climate:',
+  'Miami Model (Lieth, 1975) sobre {lluvia} mm y {temp} °C de medias anuales. Es NPP total del ecosistema, no forraje: en un bosque la capa herbácea medida es del 0,4 % al 10 % de ese número.':
+    'Miami Model (Lieth, 1975) on annual means of {lluvia} mm and {temp} °C. It is total ecosystem NPP, not forage: in a forest the measured herbaceous layer is 0.4% to 10% of that number.',
+  'El rodeo del predio': 'The herd on the site',
+  'Llevarlo a las {cabezas} cabezas que aguanta el pasto':
+    'Set it to the {cabezas} head the grass can carry',
+  'El rodeo declarado pide {ev} EV más que la receptividad estimada. O el campo produce más forraje del que estima el modelo, o hace falta suplementar.':
+    'The declared herd needs {ev} EV more than the estimated carrying capacity. Either the land produces more forage than the model estimates, or supplementary feed is needed.',
+  'Este rodeo también dimensiona el agua de la represa: {m3} m³ en el mes de más calor entre bebida y riego. Una cabeza promedio de este rodeo pesa {ev} EV.':
+    'This herd also sizes the water in the dam: {m3} m³ in the hottest month between drinking and irrigation. An average head in this herd weighs {ev} EV.',
+  'Potreros Voisin': 'Voisin paddocks',
+  'Pastoreo rotativo Voisin': 'Voisin rotational grazing',
+  'Con {potreros} potreros de ~{ha} ha, el ganado rota cada {ocupacion} días y el pasto descansa ~{descanso} días entre pastoreos.':
+    'With {potreros} paddocks of ~{ha} ha, the livestock rotate every {ocupacion} days and the grass rests ~{descanso} days between grazings.',
+  'Basado en producción forrajera natural estimada por precipitación anual ({lluvia} mm). No reemplaza análisis de suelo ni asesoramiento.':
+    'Based on natural forage production estimated from annual rainfall ({lluvia} mm). It does not replace soil analysis or professional advice.',
+  '¿Alcanza el agua para todo esto?': 'Is there enough water for all this?',
+  'Lo que este rodeo toma por día ya viaja solo a *{destino}*, junto con el riego, los consumos de Captación y las represas dimensionadas. Ahí se compara contra la racha seca de este predio, que es la única pregunta que ninguna de estas pestañas puede contestar sola.':
+    'What this herd takes per day already goes on its own to *{destino}*, along with irrigation, the uses in Harvesting and the dams already sized. There it is compared with the dry spell of this site, which is the one question none of these tabs can answer alone.',
+  'Agua · Balance de agua': 'Water · Water balance',
+  'el caudal de la aguada: no alcanza a abrevar todo el rodeo junto en las dos horas que pide la norma':
+    'the flow rate of the watering point: it cannot water the whole herd together in the two hours the standard requires',
+  'la distancia al agua: una aguada sola no puede servir más superficie sin que el ganado deje de usar lo lejano':
+    'the distance to water: a single watering point cannot serve more area without the livestock no longer using the far end',
+  'el tope de cabezas por rodeo que declaraste': 'the limit on head per herd that you declared',
+  'ninguna, con los datos cargados': 'none, with the data loaded',
+  'La superficie que el ganado usa': 'The area the livestock use',
+  'Del plano': 'On the plan',
+  'De pastoreo': 'For grazing',
+  'Equivalente': 'Equivalent',
+  'Sale del plano un {pct} % que no es tierra de pastoreo: {cuales}. El suelo desnudo no se descuenta: sigue siendo campo, lo que pasa es que produce poco.':
+    '{pct}% of the plan is left out because it is not grazing land: {cuales}. Bare soil is not subtracted: it is still grazing land, it just produces little.',
+  '{clase} {pct} %': '{clase} {pct}%',
+  'De lo que queda, el ganado usa el equivalente a un *{factor} %*: las hectáreas siguen ahí y siguen produciendo pasto, pero el animal no las camina todas igual. Lo que más pesa es *{manda}* (pendiente {pendiente} %, agua {agua} %), y de los dos se toma el peor y *no el producto*: las dos reducciones describen al mismo animal que no camina, así que multiplicarlas lo descontaría dos veces. Son {perdido} % menos de carga que calcular sobre el plano.':
+    'Of what is left, the livestock use the equivalent of *{factor}%*: the hectares are still there and still producing grass, but the animal does not walk them all equally. What weighs most is *{manda}* (slope {pendiente}%, water {agua}%), and of the two the worse one is taken and *not the product*: both reductions describe the same animal that does not walk, so multiplying them would subtract it twice. That is {perdido}% less stocking than calculating on the plan.',
+  'De lo que queda, el ganado usa el equivalente a un *{factor} %*: las hectáreas siguen ahí y siguen produciendo pasto, pero el animal no las camina todas igual. Lo que más pesa es *{manda}*, y de los dos se toma el peor y *no el producto*: las dos reducciones describen al mismo animal que no camina, así que multiplicarlas lo descontaría dos veces. Son {perdido} % menos de carga que calcular sobre el plano.':
+    'Of what is left, the livestock use the equivalent of *{factor}%*: the hectares are still there and still producing grass, but the animal does not walk them all equally. What weighs most is *{manda}*, and of the two the worse one is taken and *not the product*: both reductions describe the same animal that does not walk, so multiplying them would subtract it twice. That is {perdido}% less stocking than calculating on the plan.',
+  'la pendiente': 'the slope',
+  'la distancia al agua': 'the distance to water',
+  'Aguadas': 'Watering points',
+  'El agua cae': 'The water is',
+  'Tope de cabezas por rodeo (opcional)': 'Limit on head per herd (optional)',
+  'Módulos': 'Modules',
+  'Cada uno': 'Each one',
+  'Camina hasta': 'Walks up to',
+  'Es *el número más chico que cumple*, no el que queda lindo: cada subdivisión es alambre, portón y recorrido. Lo que obliga a ese número es *{traba}*.':
+    'It is *the smallest number that complies*, not the one that looks neat: each subdivision means fencing, a gate and a walk. What forces that number is *{traba}*.',
+  'Por caudal pide {agua}, por distancia {distancia} y por tamaño de rodeo {rodeo}.':
+    'By flow rate it needs {agua}, by distance {distancia} and by herd size {rodeo}.',
+  'Por caudal pide {agua} y por distancia {distancia}.':
+    'By flow rate it needs {agua} and by distance {distancia}.',
+  'Una aguada de {caudal} L/min abreva *{cabezas} cabezas* de {litros} L por día, porque el ganado va dos veces y cada tanda tiene que entrar en dos horas. El tamaño del rodeo lo pone el agua, no el pasto.':
+    'A watering point of {caudal} L/min waters *{cabezas} head* at {litros} L per day, because livestock come twice and each group has to fit into two hours. Herd size is set by the water, not by the grass.',
+  'Con el agua {donde} del potrero, un módulo de hasta *{ha} ha* no obliga a nadie a caminar más de 1,6 km, que es donde la tabla empieza a descontar.':
+    'With the water {donde} of the paddock, a module of up to *{ha} ha* makes no animal walk more than 1.6 km, which is where the table starts to discount.',
+  'al medio': 'in the middle',
+  'en un lado': 'on one side',
+  'en una punta': 'at one end',
+  'Al medio serían {ha} ha: mover el bebedero es más barato que un alambrado.':
+    'In the middle it would be {ha} ha: moving the trough is cheaper than a fence.',
+  'Hoy, con {cuantas}, la distancia te saca {pct} % de la carga. Con *{hacen_falta} aguadas* ese descuento desaparece: no es un destino del campo, es una consecuencia de cuánta agua hay.':
+    'Today, with {cuantas}, distance takes away {pct}% of the stocking rate. With *{hacen_falta} watering points* that discount disappears: it is not the fate of the land, it is a consequence of how much water there is.',
+  'una sola aguada': 'a single watering point',
+  '{n} aguadas': '{n} watering points',
+  'Uso admisible, pendiente y distancia al agua:': 'Allowable use, slope and distance to water:',
+  'Acá el uso es del {pct} % porque el predio cae en la banda «{banda}»; la regla de dejar la mitad en pie, dice esa misma fuente, vale sólo para pastizales húmedos y de anuales.':
+    'Here the use is {pct}% because the site falls in the “{banda}” band; the rule of leaving half standing, says that same source, only holds for humid and annual grassland.',
+  'Cómo se combinan los dos ajustes:': 'How the two adjustments are combined:',
+  'De ahí sale que se toma el peor y no el producto.':
+    'That is where taking the worse one and not the product comes from.',
+  'Hasta dónde valen:': 'How far they hold:',
+  'Con collares GPS en seis campos encontraron que el ajuste por pendiente se sostiene —y que donde falla es por conservador— pero que el descuento por distancia *no se sostiene donde el agua es escasa*: con una sola aguada el ganado camina bastante más de la milla. Son guías para una carga inicial, no mediciones de este campo.':
+    'With GPS collars on six sites they found that the slope adjustment holds —and that where it fails it is on the conservative side— but that the distance discount *does not hold where water is scarce*: with a single watering point the livestock walk well over a mile. They are guides for an initial stocking rate, not measurements of this land.',
+
   // ── 2d-10 · Los criterios publicados de la represa ──────────────────────────
   'Criterios publicados del muro y del vaso': 'Published criteria for the wall and the basin',
   'A qué cota se construye la corona': 'What elevation the crest is built to',
@@ -1789,6 +2467,377 @@ export const en: Catalogo = {
   'Movimiento de suelo (por m³)': 'Earthworks (per m³)',
   'El precio lo pone el usuario: cuánto cuesta mover un metro cúbico depende de la máquina, la distancia y el país, y eso no hay fuente que lo publique. Lo que sí es transferible es el número de al lado, *metros cúbicos de tierra por metro cúbico de agua*, que compara dos emplazamientos sin pasar por la moneda.':
     'You set the price: what it costs to move a cubic metre depends on the machine, the distance and the country, and no source publishes that. What does carry over is the number beside it, *cubic metres of earth per cubic metre of water*, which compares two locations without going through the currency.',
+
+  // ── 2d-11 · La zonificación guiada ──────────────────────────────────────────
+  'sin dirección resoluble': 'no resolvable direction',
+  'frenar el sedimento y la materia orgánica que corren por la superficie':
+    'stop the sediment and organic matter that run over the surface',
+  'frenar también patógenos, agroquímicos y nutrientes':
+    'also stop pathogens, agrochemicals and nutrients',
+  'invertebrados, especies acuáticas, reptiles, anfibios y aves de borde':
+    'invertebrates, aquatic species, reptiles, amphibians and edge birds',
+  'aves que necesitan hábitat interior y mamíferos chicos':
+    'birds that need interior habitat and small mammals',
+  'mamíferos grandes': 'large mammals',
+  'the house itself': 'the house itself',
+  'Es el centro. No se viaja a la zona 0: se viaja desde ella.':
+    'It is the centre. You do not travel to zone 0: you travel from it.',
+  'multiple times each day': 'multiple times each day',
+  '«Multiple» se lee acá como 2 a 4 veces por día. La fuente no da el número.':
+    '“Multiple” is read here as 2 to 4 times per day. The source does not give the number.',
+  'about once a day': 'about once a day',
+  'Es el único caso donde la fuente da un número y no hay banda que inventar.':
+    'It is the only case where the source gives a number and there is no band to invent.',
+  'several times a week': 'several times a week',
+  '«Several times a week» se lee acá como 2 a 4 por semana.':
+    '“Several times a week” is read here as 2 to 4 per week.',
+  'monthly or seasonally': 'monthly or seasonally',
+  '«Monthly or seasonally» se lee acá como 4 (estacional) a 12 (mensual) por año.':
+    '“Monthly or seasonally” is read here as 4 (seasonal) to 12 (monthly) per year.',
+  'not managed at all, but a place to observe and learn from nature':
+    'not managed at all, but a place to observe and learn from nature',
+  'La fuente dice que no se maneja, así que no tiene presupuesto de viajes de trabajo.':
+    'The source says it is not managed, so it has no budget of work trips.',
+  'Lo que el terreno dice de estas zonas': 'What the land says about these zones',
+  'Dibujá una zona y acá aparece lo que el relieve, el suelo y la lluvia tienen que decir sobre ella: su pendiente, su longitud de ladera, si cae dentro del retiro de un curso de agua, y —si es una zona de permacultura— cuántos kilómetros por año cuesta llegar.':
+    'Draw a zone and what the terrain, the soil and the rain have to say about it appears here: its slope, its slope length, whether it falls inside the setback of a watercourse, and —if it is a permaculture zone— how many kilometres a year it costs to get there.',
+  '1 medida · {excluidas} con exclusión': '1 measured · {excluidas} with an exclusion',
+  '{cuantas} medidas · {excluidas} con exclusión':
+    '{cuantas} measured · {excluidas} with an exclusion',
+  '1 medida': '1 measured',
+  '{cuantas} medidas': '{cuantas} measured',
+  'La zona que dibujaste': 'The zone you drew',
+  'Las {cuantas} zonas que dibujaste': 'The {cuantas} zones you drew',
+  'no van donde están': 'do not belong where they are',
+  'van, pero cuestan algo': 'fit, but at a cost',
+  'sin objeción': 'no objection',
+  '«Sin objeción» es lo que el relieve, el suelo y la lluvia tienen para decir, que no es todo: no se mira napa, servidumbres, catastro ni la norma local.':
+    '“No objection” is what the terrain, the soil and the rain have to say, which is not everything: groundwater, easements, the land registry and local rules are not looked at.',
+  '¿Para qué es el retiro del curso de agua?': 'What is the watercourse setback for?',
+  '{para} · {m} m': '{para} · {m} m',
+  'Todavía no hay camino hecho hasta las zonas (la fuente multiplica la velocidad por 3/5)':
+    'There is no built path to the zones yet (the source multiplies speed by 3/5)',
+  'Una por una': 'One by one',
+  'No va ahí: {motivo} y {otras} más.': 'It does not belong there: {motivo} and {otras} more.',
+  'No va ahí: {motivo}.': 'It does not belong there: {motivo}.',
+  'Va, pero pide {motivo} y {otras} cosas más.':
+    'It fits, but it needs {motivo} and {otras} more things.',
+  'Va, pero pide {motivo} y 1 cosa más.': 'It fits, but it needs {motivo} and 1 more thing.',
+  'Va, pero pide {motivo}.': 'It fits, but it needs {motivo}.',
+  'Nada la objeta.': 'Nothing objects to it.',
+  'Pendiente {pend} %, {ladera} m de ladera, {km_min}–{km_max} km de caminata al año.':
+    'Slope {pend}%, {ladera} m of slope length, {km_min}–{km_max} km of walking per year.',
+  'Pendiente {pend} %, {ladera} m de ladera.': 'Slope {pend}%, {ladera} m of slope length.',
+  'Pendiente mediana *{mediana} %* (máxima {maxima} %) · baja al *{rumbo}* · mide *{ladera} m* pendiente abajo y *{ancho} m* sobre la curva · {elev_min}–{elev_max} m':
+    'Median slope *{mediana}%* (maximum {maxima}%) · falls to the *{rumbo}* · measures *{ladera} m* downslope and *{ancho} m* along the contour · {elev_min}–{elev_max} m',
+  'No va ahí': 'It does not belong there',
+  '· *{titulo}:* {motivo}': '· *{titulo}:* {motivo}',
+  'Lo que cuesta ponerla ahí': 'What it costs to put it there',
+  '· *{titulo}.* {detalle}': '· *{titulo}.* {detalle}',
+  'El presupuesto de viajes que su número declara': 'The travel budget its number declares',
+  'Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.':
+    'A zone {zona} is visited “{frecuencia}”: *{viajes_min}–{viajes_max}* trips per year. At {dist} m from the centre, that is *{km_min}–{km_max} km* and *{horas_min}–{horas_max} hours* a year.',
+  'Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro y subiendo {desnivel} m, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.':
+    'A zone {zona} is visited “{frecuencia}”: *{viajes_min}–{viajes_max}* trips per year. At {dist} m from the centre and climbing {desnivel} m, that is *{km_min}–{km_max} km* and *{horas_min}–{horas_max} hours* a year.',
+  'Una zona {zona} se visita «{frecuencia}»: *{viajes_min}–{viajes_max}* viajes por año. A {dist} m del centro y bajando {desnivel} m, eso son *{km_min}–{km_max} km* y *{horas_min}–{horas_max} horas* al año.':
+    'A zone {zona} is visited “{frecuencia}”: *{viajes_min}–{viajes_max}* trips per year. At {dist} m from the centre and descending {desnivel} m, that is *{km_min}–{km_max} km* and *{horas_min}–{horas_max} hours* a year.',
+  'La ida tarda {min_ida} min a {kmh_ida} km/h y la vuelta {min_vuelta} min a {kmh_vuelta} km/h: el viaje redondo es simétrico porque el terreno es llano.':
+    'The way out takes {min_ida} min at {kmh_ida} km/h and the way back {min_vuelta} min at {kmh_vuelta} km/h: the round trip is symmetrical because the land is flat.',
+  'La ida tarda {min_ida} min a {kmh_ida} km/h y la vuelta {min_vuelta} min a {kmh_vuelta} km/h: el viaje redondo no es el doble de la ida, se desvía un {desvio} %.':
+    'The way out takes {min_ida} min at {kmh_ida} km/h and the way back {min_vuelta} min at {kmh_vuelta} km/h: the round trip is not twice the way out, it deviates by {desvio}%.',
+  'Tendida sobre la curva de nivel, esta misma superficie perdería *{veces} veces* menos suelo: el factor topográfico baja de {actual} a {girada}.':
+    'Laid out along the contour line, this same area would lose *{veces} times* less soil: the topographic factor drops from {actual} to {girada}.',
+  'Está bien orientada: girarla la pondría a perder *{veces} veces* más suelo.':
+    'It is well oriented: turning it would make it lose *{veces} times* more soil.',
+  'El {pct} % de esta zona cae afuera del perímetro: {afuera} m² de los {dibujados} dibujados.':
+    '{pct}% of this zone falls outside the boundary: {afuera} m² of the {dibujados} drawn.',
+  'Lo que el método no resuelve': 'What the method does not resolve',
+  '· {aviso}': '· {aviso}',
+  'Sin medir: {cuales}. No pisan ninguna celda de la grilla de relieve, probablemente porque están dibujadas fuera del recorte.':
+    'Not measured: {cuales}. They do not touch any cell of the terrain grid, probably because they are drawn outside the clip.',
+  'Falta el centro': 'The centre is missing',
+  'Las zonas de permacultura se miden desde la zona 0, que es la casa. Dibujala —o marcá el punto de la vivienda en el Master Plan— y acá aparece lo que cuesta llegar a cada zona todos los años. Sin centro, el número de zona es una etiqueta y nada más.':
+    'Permaculture zones are measured from zone 0, which is the house. Draw it —or mark the point of the dwelling in the Master Plan— and what it costs to reach each zone every year appears here. Without a centre, the zone number is a label and nothing more.',
+  'El resumen por categoría de arriba suma superficies, y la suma no es la superficie.':
+    'The summary by category above adds up areas, and the sum is not the area.',
+  'Las zonas no se pisan ni caen afuera, así que los porcentajes por categoría están bien.':
+    'The zones do not overlap or fall outside, so the percentages by category are right.',
+  'Tres superficies que no son la misma': 'Three areas that are not the same',
+  'Suma': 'Sum',
+  'ha, una por una': 'ha, one by one',
+  'Unión': 'Union',
+  'ha ocupadas': 'ha occupied',
+  'En el predio': 'On the site',
+  '{pct} % de {ha} ha': '{pct}% of {ha} ha',
+  'sin perímetro': 'no boundary',
+  'El resumen de arriba suma, y la suma no es la superficie':
+    'The summary above adds up, and the sum is not the area',
+  'Hay *{ha} ha* contadas dos veces porque 1 par de zonas se pisa, y los porcentajes por categoría se dividen por ese total inflado.':
+    'There are *{ha} ha* counted twice because 1 pair of zones overlaps, and the percentages by category are divided by that inflated total.',
+  'Hay *{ha} ha* contadas dos veces porque {pares} pares de zonas se pisan, y los porcentajes por categoría se dividen por ese total inflado.':
+    'There are *{ha} ha* counted twice because {pares} pairs of zones overlap, and the percentages by category are divided by that inflated total.',
+  'Y *{ha} ha* de lo dibujado caen afuera del perímetro de los mojones.':
+    'And *{ha} ha* of what is drawn fall outside the boundary set by the markers.',
+  'Las tres coinciden: no hay zonas que se pisen ni nada dibujado afuera del predio, así que el resumen por categoría de arriba está bien calculado.':
+    'All three match: no zones overlap and nothing is drawn outside the site, so the summary by category above is calculated correctly.',
+  '· «{una}» y «{otra}» comparten {m2} m² ({pct} % de la más chica)':
+    '· “{una}” and “{otra}” share {m2} m² ({pct}% of the smaller one)',
+  '· y {otras} más': '· and {otras} more',
+  'La zona de Mollison es una frecuencia, no un radio.':
+    'Mollison\'s zone is a frequency, not a radius.',
+  'Y de ahí sale algo que los anillos dicen al revés: con las bandas de la fuente, una zona 1 a 150 m del centro camina más kilómetros por año que una zona 3 a 500 m. A igual distancia, el factor entre la zona 1 y la zona 4 va de *61 a 365 veces*.':
+    'And from that comes something the rings say the wrong way round: with the bands in the source, a zone 1 at 150 m from the centre walks more kilometres per year than a zone 3 at 500 m. At equal distance, the factor between zone 1 and zone 4 runs from *61 to 365 times*.',
+  'Las frecuencias, textuales': 'The frequencies, word for word',
+  '· Zona {zona}: «{textual}» → *{viajes_min}–{viajes_max}* viajes/año. {nota}':
+    '· Zone {zona}: “{textual}” → *{viajes_min}–{viajes_max}* trips/year. {nota}',
+  '· Zona 0: {nota}': '· Zone 0: {nota}',
+  '· Zona 5: {nota}': '· Zone 5: {nota}',
+  'La ida y vuelta no es el doble de la ida.': 'The round trip is not twice the way out.',
+  'La función de caminata publicada tiene su máximo en una *bajada del {pendiente} %* —{maxima} km/h exactos, no en el llano, donde da {llano}—, así que subir y bajar la misma ladera cuestan distinto. En una pendiente del 20 % son {subiendo} km/h contra {bajando}: un 42 % de diferencia en el mismo metro de terreno.':
+    'The published walking function peaks on a *{pendiente}% descent* —exactly {maxima} km/h, not on the flat, where it gives {llano}—, so climbing and descending the same hillside cost differently. On a 20% slope it is {subiendo} km/h against {bajando}: a 42% difference on the same metre of ground.',
+  'La longitud de ladera es una propiedad de la zona, no del predio.':
+    'Slope length belongs to the zone, not to the site.',
+  'El factor topográfico de la USLE va con λᵐ, y λ es la dimensión medida *pendiente abajo*.':
+    'The topographic factor of the USLE goes with λᵐ, and λ is the dimension measured *downslope*.',
+  'Así que la misma hectárea de cultivo girada 90° cambia su pérdida de suelo por la raíz de la relación de lados: una franja de 200 × 50 m pierde el *doble* cruzada que tendida sobre la curva. El mapa de erosión de la app nunca lo supo, porque nunca miró la zona.':
+    'So the same hectare of crop turned 90° changes its soil loss by the square root of the ratio of its sides: a strip of 200 × 50 m loses *twice* as much across the contour as laid along it. The app\'s erosion map never knew this, because it never looked at the zone.',
+  'Lo que este bloque no inventa.': 'What this block does not invent.',
+  'No hay una pendiente máxima publicada para una huerta ni una superficie mínima publicada para un bosque de alimento. Esas cifras circulan sin fuente primaria y acá no están: las categorías sin chequeo lo dicen en su propia fila. Lo que sí hay es lo que los motores de la app ya saben, apuntado a cada polígono.':
+    'There is no published maximum slope for a vegetable garden and no published minimum area for a food forest. Those figures circulate without a primary source and they are not here: the categories with no check say so in their own row. What there is is what the app\'s engines already know, aimed at each polygon.',
+  'Las operaciones de polígono se hacen en lat/lng y se tratan como planas: a escala de predio el error es despreciable frente al del propio dibujo a mano alzada. Y no mira napa, servidumbres, catastro, caminos existentes ni la norma local.':
+    'Polygon operations are done in lat/lng and treated as flat: at site scale the error is negligible next to that of the freehand drawing itself. And it does not look at groundwater, easements, the land registry, existing roads or local rules.',
+  '· La pérdida de suelo, el retiro ribereño y las exclusiones salen de los mismos cálculos que usa el resto de la app, con sus propias fuentes.':
+    '· Soil loss, the riparian setback and the exclusions come from the same calculations the rest of the app uses, with their own sources.',
+
+  // ── 2d-12 · La bioconstrucción: ocho técnicas y cinco variables ─────────────
+  'Bioconstrucción: tierra y paja': 'Natural building: earth and straw',
+  'La serie de este punto no trae los doce meses completos, y la zona climática del código no se arma con lo que haya: los grados-día son una suma anual y faltarían meses enteros.':
+    'The series for this point does not bring all twelve months, and the climate zone of the code cannot be put together with whatever there is: degree days are an annual sum and whole months would be missing.',
+  'zona {codigo}': 'zone {codigo}',
+  'Con este clima, de las ocho técnicas publicadas:':
+    'With this climate, of the eight published techniques:',
+  'admitidas sin condición climática': 'allowed with no climate condition',
+  'sólo con condiciones': 'only with conditions',
+  'desaconsejadas acá': 'advised against here',
+  'Y una queda sin evaluar: su cláusula se ata a una variable que acequia no calcula, no a este clima.':
+    'And one is not assessed: its clause depends on a variable that acequia does not calculate, not on this climate.',
+  'Y {cuantas} quedan sin evaluar: su cláusula se ata a una variable que acequia no calcula, no a este clima.':
+    'And {cuantas} are not assessed: their clause depends on a variable that acequia does not calculate, not on this climate.',
+  'Dos de las cinco variables que mandan acá no las calcula acequia.':
+    'Two of the five variables that govern here are not calculated by acequia.',
+  'Se leyeron los códigos que de verdad regulan estas técnicas y ninguno condiciona nada a una clase de Köppen —la de este predio es *{codigo}*—. Condicionan a estas cinco cosas:':
+    'We read the codes that really regulate these techniques and none of them makes anything conditional on a Köppen class —the one for this site is *{codigo}*—. They set conditions on these five things:',
+  'Se leyeron los códigos que de verdad regulan estas técnicas y ninguno condiciona nada a una clase de Köppen. Condicionan a estas cinco cosas:':
+    'We read the codes that really regulate these techniques and none of them makes anything conditional on a Köppen class. They set conditions on these five things:',
+  'Lo que decide:': 'What decides:',
+  'Condiciones que se activan acá': 'Conditions that apply here',
+  'Lo que el código fija, llueva o no': 'What the code requires, rain or no rain',
+  'Lo que acequia no puede verificar': 'What acequia cannot verify',
+  'De dónde sale esto: zona {codigo}, aridez, hielo y lluvia batiente.':
+    'Where this comes from: zone {codigo}, aridity, frost and driving rain.',
+  'ver': 'view',
+  'Las cuatro cosas de acá abajo no son el resultado: son las entradas con las que las tablas del código habilitan o condicionan cada técnica. La zona *{codigo}* sola no dice si se puede construir de tierra; dice en qué fila de la tabla hay que mirar.':
+    'The four things below are not the result: they are the inputs with which the tables of the code allow each technique or set conditions on it. Zone *{codigo}* alone does not say whether you can build with earth; it says which row of the table to look at.',
+  'Zona climática del código': 'Climate zone of the code',
+  'Calefacción': 'Heating',
+  'K·día, base 18,3 °C': 'K·day, base 18.3 °C',
+  'Refrigeración': 'Cooling',
+  'K·día, base 10 °C': 'K·day, base 10 °C',
+  'Al corte': 'To the cut-off',
+  'K·día de margen': 'K·day of margin',
+  'Régimen {regimen}. El número es puramente térmico y la letra se le agrega: la definición de seca dice literalmente «not marine», así que es un orden y no tres pruebas en paralelo.':
+    'Regime {regimen}. The number is purely thermal and the letter is added to it: the definition of dry literally says “not marine”, so it is an order and not three tests in parallel.',
+  'Y acá sale *{codigo}*, que el clima admite y la tabla del código no lista.':
+    'And here the result is *{codigo}*, which the climate allows and the table of the code does not list.',
+  'Köppen y el código no trazan la misma línea de aridez':
+    'Köppen and the code do not draw the same aridity line',
+  'Línea del código': 'Line of the code',
+  'Línea de Köppen': 'Köppen line',
+  'la misma línea, exactamente': 'the same line, exactly',
+  '{mm} mm de diferencia': '{mm} mm of difference',
+  'Con {mm} mm al año y {grados} °C de media, las dos líneas caen así.':
+    'With {mm} mm a year and a mean of {grados} °C, the two lines fall like this.',
+  'Ciclos de hielo y deshielo': 'Freeze-thaw cycles',
+  '*{cuantos}* mes cruza el cero en los dos sentidos: *{meses}*. Es el único gate explícitamente climático de estos códigos, y el que desaconseja el adobe quemado al aire libre.':
+    '*{cuantos}* month crosses zero in both directions: *{meses}*. It is the only explicitly climatic gate in these codes, and the one that advises against burned adobe outdoors.',
+  '*{cuantos}* meses cruzan el cero en los dos sentidos: *{meses}*. Es el único gate explícitamente climático de estos códigos, y el que desaconseja el adobe quemado al aire libre.':
+    '*{cuantos}* months cross zero in both directions: *{meses}*. It is the only explicitly climatic gate in these codes, and the one that advises against burned adobe outdoors.',
+  'Ningún mes cruza el cero en los dos sentidos con las medias mensuales. Eso levanta el gate del adobe quemado, con la reserva de que las medias de un mes esconden los días: un mes de media 2 °C tiene noches bajo cero.':
+    'No month crosses zero in both directions with the monthly means. That lifts the burned adobe gate, with the caveat that the means of a month hide its days: a month with a mean of 2 °C has nights below zero.',
+  'Y en *{meses}* la máxima media tampoco pasa de cero: ahí el muro queda congelado y no cicla, que es menos destructivo que alternar.':
+    'And in *{meses}* the mean maximum does not go above zero either: there the wall stays frozen and does not cycle, which is less destructive than alternating.',
+  'La serie diaria da *{dias}* días de helada al año: es una cota superior de los ciclos, porque un día de helada es un ciclo sólo si además deshiela.':
+    'The daily series gives *{dias}* frost days a year: that is an upper bound on the cycles, because a frost day is a cycle only if it also thaws.',
+  'Lluvia batiente (índice de Lacy)': 'Driving rain (Lacy index)',
+  'exposición {clase}': '{clase} exposure',
+  'Es un *producto* de lluvia por viento: {mm} mm con {viento} m/s. Poca lluvia con mucho viento da lo mismo que mucha lluvia con aire quieto, así que «acá llueve poco» no alcanza como argumento. Cortes en 3 · 7 · 11.':
+    'It is a *product* of rain and wind: {mm} mm with {viento} m/s. Little rain with a lot of wind gives the same as a lot of rain with still air, so “it rains little here” is not enough of an argument. Cut-offs at 3 · 7 · 11.',
+  'Esta serie no trae viento medio anual, y el índice es el producto de la lluvia por el viento: sin uno de los dos factores no hay índice. No se rellena con un viento típico.':
+    'This series does not bring a mean annual wind, and the index is the product of rain and wind: without one of the two factors there is no index. It is not filled in with a typical wind.',
+  'El espesor compra tolerancia sísmica': 'Thickness buys seismic tolerance',
+  'Espesor': 'Thickness',
+  'Sds': 'Sds',
+  'Altura admisible': 'Allowable height',
+  'Tabla 1 de 14.7.4 NMAC, para hasta dos pisos, vivienda uni o bifamiliar y sitio sísmico clase D1. No se extrapola: fuera de los seis espesores y los seis valores de Sds publicados devuelve vacío.':
+    'Table 1 of 14.7.4 NMAC, for up to two storeys, one- or two-family dwellings and seismic site class D1. It is not extrapolated: outside the six thicknesses and the six Sds values published it returns nothing.',
+  'Del Sds más bajo al más alto, un muro de {espesor}″ pierde *{pct} %* de altura admisible —o sea, nada: el muro grueso no es prolijidad, es lo que mantiene la altura cuando el sismo aprieta—.':
+    'From the lowest Sds to the highest, a {espesor}″ wall loses *{pct}%* of its allowable height —that is, nothing: a thick wall is not neatness, it is what keeps the height when the earthquake bites—.',
+  'Del Sds más bajo al más alto, un muro de {espesor}″ pierde *{pct} %* de altura admisible.':
+    'From the lowest Sds to the highest, a {espesor}″ wall loses *{pct}%* of its allowable height.',
+  'El Sds es un dato del mapa sísmico nacional y acequia no lo tiene: el selector sirve para leer la tabla, no para decir en qué fila cae este predio.':
+    'Sds is a figure from the national seismic map and acequia does not have it: the selector is for reading the table, not for saying which row this site falls in.',
+  '*Los cortes están en SI y son exactos.* Las zonas del IECC se publican en °F·día y acá se usan en K·día: son exactamente cinco novenos de los valores imperiales (5.400 °F·d = 3.000 K·d). No hay redondeo de por medio.':
+    '*The cut-offs are in SI and are exact.* The IECC zones are published in °F·day and used here in K·day: they are exactly five ninths of the imperial values (5,400 °F·d = 3,000 K·d). There is no rounding in between.',
+  '*Las dos líneas de aridez, con aritmética y no con ejemplos.* El código define seca como P < 20·T + 140 mm. Köppen define árido como P < 20·T + 280 si llueve en verano, 20·T si llueve en invierno y 20·T + 140 si está repartida. Así que son *la misma línea* con lluvia repartida y se separan *exactamente 140 mm* cuando es estacional, con el signo dado por la estación en que llueve.':
+    '*The two aridity lines, with arithmetic and not with examples.* The code defines dry as P < 20·T + 140 mm. Köppen defines arid as P < 20·T + 280 if it rains in summer, 20·T if it rains in winter and 20·T + 140 if rain is spread out. So they are *the same line* with evenly spread rain and they differ by *exactly 140 mm* when it is seasonal, with the sign given by the season in which it rains.',
+  '*Las medias mensuales subestiman los grados-día,* y más donde la amplitud térmica es grande, que es justamente el desierto, que es justamente donde se construye con tierra. Por eso el bloque publica el margen al corte: cerca del límite, la zona es una conjetura.':
+    '*Monthly means underestimate degree days,* and more so where the temperature range is large, which is precisely the desert, which is precisely where people build with earth. That is why the block publishes the margin to the cut-off: near the limit, the zone is a guess.',
+  '*Una zona que el clima admite y la tabla no lista.* La definición de clima marino son cuatro condiciones climáticas y no trae tope de zona.':
+    '*A zone that the climate allows and the table does not list.* The definition of marine climate is four climatic conditions and sets no upper zone.',
+  'Así que puede salir *{codigo}*: el código sólo tabula 3C, 4C y 5C, y para esta combinación no hay prescripciones escritas.':
+    'So the result can be *{codigo}*: the code only tabulates 3C, 4C and 5C, and for this combination there are no written requirements.',
+  'Admitida': 'Allowed',
+  'Con condiciones': 'With conditions',
+  'Desaconsejada': 'Advised against',
+  'No evaluable acá': 'Cannot be assessed here',
+  'Zona climática del IECC': 'IECC climate zone',
+  'sale de los grados-día de la serie mensual': 'comes from the degree days of the monthly series',
+  'salen de las mínimas y máximas medias de cada mes':
+    'come from the mean minimums and maximums of each month',
+  'Exposición a la lluvia batiente': 'Exposure to driving rain',
+  'es lluvia anual por viento medio, y los dos están':
+    'is annual rainfall times mean wind, and both are available',
+  'Categoría de diseño sísmico': 'Seismic design category',
+  'sale de un mapa nacional de amenaza sísmica que acequia no tiene':
+    'comes from a national seismic hazard map that acequia does not have',
+  'Zona inundable de diseño': 'Design flood zone',
+  'el modelo de elevación no trae la mancha de inundación':
+    'the elevation model does not include the flood extent',
+  'húmeda': 'humid',
+  'seca': 'dry',
+  'marina': 'marine',
+  'resguardado': 'sheltered',
+  'moderado': 'moderate',
+  'alto': 'high',
+  'severo': 'severe',
+  'El predio queda a {grados} grados-día del corte de zona, y los grados-día de acá salen de las medias mensuales, que los subestiman. Con esa cercanía la zona es una conjetura: dos zonas vecinas piden cosas distintas al fardo de paja.':
+    'The site is {grados} degree days from the zone cut-off, and the degree days here come from monthly means, which underestimate them. That close, the zone is a guess: two neighbouring zones ask different things of a straw bale wall.',
+  'Los grados-día salen de las medias mensuales, que es lo que la app tiene. Ese método subestima los dos —un mes con media de 18 °C aporta cero y en la realidad tiene noches de 10 °C—, y subestima más donde la amplitud térmica es grande, que es donde se construye con tierra.':
+    'Degree days come from monthly means, which is what the app has. That method underestimates both —a month with a mean of 18 °C contributes zero and in reality has nights of 10 °C—, and it underestimates more where the temperature range is large, which is where people build with earth.',
+  'El clima de acá cumple las cuatro condiciones de clima marino pero la zona térmica es {zona}, y la tabla del código sólo lista 3C, 4C y 5C. Para «{codigo}» no hay prescripciones escritas: la combinación existe en el clima y no en el código.':
+    'The climate here meets the four conditions of a marine climate but the thermal zone is {zona}, and the table of the code only lists 3C, 4C and 5C. For “{codigo}” there are no written requirements: the combination exists in the climate and not in the code.',
+  'Este predio cumple las tres condiciones térmicas de una zona marina y no la cuarta, que es la de verano seco. La zona marina no es una cuestión de estar cerca del mar.':
+    'This site meets the three thermal conditions of a marine zone and not the fourth, which is a dry summer. The marine zone is not a matter of being near the sea.',
+  'Köppen llama húmedo a este clima y el código de edificación lo llama seco: es la franja de la lluvia de invierno. El que decide la barrera de vapor y el revoque es el código.':
+    'Köppen calls this climate humid and the building code calls it dry: it is the winter rainfall band. The one that decides the vapour barrier and the render is the code.',
+  'Köppen llama árido a este clima y el código de edificación lo llama húmedo: es la franja de la lluvia de verano. Lo que la app muestra como clima de estepa, el código lo trata como zona húmeda.':
+    'Köppen calls this climate arid and the building code calls it humid: it is the summer rainfall band. What the app shows as a steppe climate, the code treats as a humid zone.',
+  'Los dos sistemas coinciden en este punto.': 'The two systems agree at this point.',
+  'La línea del código está en {codigo} mm de lluvia anual y la de Köppen en {koppen}: se separan {brecha} mm, y este predio cae justo en medio.':
+    'The line of the code is at {codigo} mm of annual rainfall and the Köppen line at {koppen}: they are {brecha} mm apart, and this site falls right in between.',
+  'Ningún mes tiene la mínima media bajo cero, pero hay meses con mínima media de 3 °C o menos: con medias mensuales eso igual significa mañanas de helada. El indicio es débil hacia este lado.':
+    'No month has a mean minimum below zero, but there are months with a mean minimum of 3 °C or less: with monthly means that still means frosty mornings. The evidence is weak on this side.',
+  'En un mes la máxima media tampoco pasa de cero: ahí el muro queda congelado y no cicla, que es menos destructivo que alternar. Ese mes no cuenta como ciclo.':
+    'In one month the mean maximum does not go above zero either: there the wall stays frozen and does not cycle, which is less destructive than alternating. That month does not count as a cycle.',
+  'En {cuantos} meses la máxima media tampoco pasa de cero: ahí el muro queda congelado y no cicla, que es menos destructivo que alternar. Esos meses no cuentan como ciclos.':
+    'In {cuantos} months the mean maximum does not go above zero either: there the wall stays frozen and does not cycle, which is less destructive than alternating. Those months do not count as cycles.',
+  'Los {dias} días de helada al año que publica la serie son una cota superior de los ciclos: un día de helada es un ciclo sólo si además deshiela.':
+    'The {dias} frost days a year published by the series are an upper bound on the cycles: a frost day is a cycle only if it also thaws.',
+  'El índice usa el viento medio anual y no el viento que acompaña a la lluvia. Lacy lo plantea así a propósito: sirve para comparar lugares, no para calcular el agua que pega en una pared. Y es un producto, así que poca lluvia con mucho viento da lo mismo que mucha lluvia con aire quieto.':
+    'The index uses the mean annual wind and not the wind that comes with the rain. Lacy sets it out that way on purpose: it is for comparing places, not for calculating the water that hits a wall. And it is a product, so little rain with a lot of wind gives the same as a lot of rain with still air.',
+  'Categoría de diseño sísmico máxima {sdc}, que acequia no puede calcular.':
+    'Maximum seismic design category {sdc}, which acequia cannot calculate.',
+  'El código limita esta técnica a categoría de diseño sísmico {sdc}, y acequia no conoce la amenaza sísmica del punto: eso sale de un mapa nacional y lo tiene que verificar quien firme el proyecto.':
+    'The code limits this technique to seismic design category {sdc}, and acequia does not know the seismic hazard at the point: that comes from a national map and has to be checked by whoever signs the design.',
+  'La altura admisible del muro sale de la tabla 1 por espesor y por Sds, y el Sds es un dato sísmico que acequia no tiene.':
+    'The allowable wall height comes from table 1 by thickness and by Sds, and Sds is a seismic figure that acequia does not have.',
+  'El código desaconseja el adobe quemado al aire libre «in climate zones with daily freeze-thaw cycles», y acá hay un mes que cruza el cero en los dos sentidos: {meses}.':
+    'The code advises against burned adobe outdoors “in climate zones with daily freeze-thaw cycles”, and here there is one month that crosses zero in both directions: {meses}.',
+  'El código desaconseja el adobe quemado al aire libre «in climate zones with daily freeze-thaw cycles», y acá hay {cuantos} meses que cruzan el cero en los dos sentidos: {meses}.':
+    'The code advises against burned adobe outdoors “in climate zones with daily freeze-thaw cycles”, and here there are {cuantos} months that cross zero in both directions: {meses}.',
+  'Zona climática {codigo}.': 'Climate zone {codigo}.',
+  'En zona {codigo} el código pide barrera de vapor equivalente a clase III del lado interior del muro exterior, y sellar las penetraciones también por dentro. Es la única cláusula de estos códigos que se activa por zona climática.':
+    'In zone {codigo} the code requires a vapour barrier equivalent to class III on the inner side of the exterior wall, and penetrations sealed on the inside too. It is the only clause in these codes that is triggered by climate zone.',
+  'Con un índice de lluvia batiente de {dri} m²/s (exposición {clase}) la cláusula de protección contra la erosión deja de ser un trámite. La salida que los códigos nombran es revestir, estabilizar, o las dos.':
+    'With a driving rain index of {dri} m²/s ({clase} exposure) the clause on protection against erosion stops being a formality. The ways out the codes name are cladding, stabilising, or both.',
+  'La estabilización es precisamente la que levanta la exigencia de recubrimiento: con la prueba de absorción pasada, el código no pide protección adicional aunque la exposición sea alta.':
+    'Stabilisation is precisely what lifts the covering requirement: once the absorption test is passed, the code asks for no additional protection even if exposure is high.',
+  'Con esta exposición, el revoque de arcilla pide terminación de cal y las superficies horizontales su pendiente de 8 %: las dos cláusulas son del propio apéndice.':
+    'With this exposure, clay render needs a lime finish and horizontal surfaces need their 8% slope: both clauses are from the appendix itself.',
+  'Lo que los códigos piden acá es proteger el muro del agua, y el alero es la pieza que lo hace. acequia lo dimensiona en el panel Solar, con el rumbo de la pared.':
+    'What the codes ask for here is to protect the wall from water, and the eave is the part that does it. acequia sizes it in the Solar panel, with the orientation of the wall.',
+  'Ninguno de estos códigos admite la técnica por debajo de la cota de inundación de diseño, y acequia no tiene la mancha de inundación: el modelo de elevación no la trae.':
+    'None of these codes allows the technique below the design flood level, and acequia does not have the flood extent: the elevation model does not include it.',
+  'Estos códigos son de los Estados Unidos, que son los que publican estas técnicas con el método a la vista. La norma local manda, y la tierra cruda está prohibida lisa y llanamente en más de un código municipal: antes de proyectar, hay que preguntar.':
+    'These codes are from the United States, which are the ones that publish these techniques with the method in plain view. Local rules prevail, and raw earth is flatly forbidden in more than one municipal code: before designing, you have to ask.',
+
+  // ── 2d-13 · Las ocho técnicas y lo que el código les fija ───────────────────
+  'Adobe sin estabilizar': 'Unstabilised adobe',
+  'Hasta dos pisos. La altura de cada muro sale de la tabla 1, por espesor y por Sds.':
+    'Up to two storeys. The height of each wall comes from table 1, by thickness and by Sds.',
+  'Prohibido dentro de las primeras 4 pulgadas (10 cm) sobre el nivel del piso terminado: ahí va adobe estabilizado o mampostería impermeable.':
+    'Forbidden within the first 4 inches (10 cm) above finished floor level: stabilised adobe or waterproof masonry goes there.',
+  'Resistencia a compresión media mínima de 300 psi (2,07 MPa), con una muestra de cinco que puede bajar a 250.':
+    'Minimum mean compressive strength of 300 psi (2.07 MPa), with one sample in five allowed to drop to 250.',
+  'El muro exterior sin estabilizar necesita revoque, y si el revoque es a base de portland hay que protegerlo con fieltro asfáltico y malla.':
+    'An unstabilised exterior wall needs render, and if the render is Portland-based it has to be protected with asphalt felt and mesh.',
+  'Adobe estabilizado': 'Stabilised adobe',
+  'La prueba es concreta: un cubo seco de 4 pulgadas no puede ganar más del 2,5 % de su peso en siete días sobre una superficie porosa saturada.':
+    'The test is concrete: a dry 4-inch cube cannot gain more than 2.5% of its weight in seven days on a saturated porous surface.',
+  'Si pasa esa prueba, el muro exterior «requiere no additional protection»: no hace falta revoque cementicio ni ningún recubrimiento impermeable.':
+    'If it passes that test, the exterior wall “requires no additional protection”: neither cement render nor any waterproof covering is needed.',
+  'Mismos límites de altura y de resistencia que el adobe sin estabilizar.':
+    'Same height and strength limits as unstabilised adobe.',
+  'Adobe quemado': 'Burned adobe',
+  'Es adobe curado en horno a baja temperatura. El código advierte que no suele quedar lo bastante denso para ser a prueba de heladas.':
+    'It is adobe cured in a kiln at low temperature. The code warns that it is not usually dense enough to be frost-proof.',
+  'Mismos límites de altura que el resto de la tierra.':
+    'Same height limits as the rest of the earth techniques.',
+  'Bloque de tierra comprimida': 'Compressed earth block',
+  'Entra en la misma tabla 1 de altura que el adobe y el tapial.':
+    'It uses the same height table 1 as adobe and rammed earth.',
+  'El suelo no puede llevar piedra de más de 1½ pulgada ni más del 2 % de sales solubles.':
+    'The soil cannot contain stone larger than 1½ inches or more than 2% of soluble salts.',
+  'Tapial sin estabilizar': 'Unstabilised rammed earth',
+  'Muro exterior de 18 pulgadas (46 cm) como mínimo. La excepción son los muros de masa solar tipo trombe, que bajan a 10 pulgadas.':
+    'Exterior wall of at least 18 inches (46 cm). The exception is Trombe-type solar mass walls, which go down to 10 inches.',
+  'Resistencia última mínima de 300 psi, estabilizado o no.':
+    'Minimum ultimate strength of 300 psi, stabilised or not.',
+  'Mientras se construye, hay que tapar el muro al final de cada jornada y antes de cualquier pronóstico de lluvia.':
+    'During construction, the wall has to be covered at the end of each working day and ahead of any rain forecast.',
+  'La primera tongada arranca con tapial estabilizado u hormigón de 2.500 psi, 3½ pulgadas sobre el nivel del piso.':
+    'The first lift starts with stabilised rammed earth or 2,500 psi concrete, 3½ inches above floor level.',
+  'Tapial estabilizado': 'Stabilised rammed earth',
+  'Los muros plenamente estabilizados «may be left unprotected from the elements»: ni se tapan en obra ni se revocan después.':
+    'Fully stabilised walls “may be left unprotected from the elements”: they are neither covered on site nor rendered afterwards.',
+  'No se puede estabilizar con emulsión asfáltica.':
+    'It cannot be stabilised with asphalt emulsion.',
+  'Mismo espesor mínimo y misma resistencia que el tapial sin estabilizar.':
+    'Same minimum thickness and same strength as unstabilised rammed earth.',
+  'Cob (adobe monolítico)': 'Cob (monolithic adobe)',
+  'Un solo piso y 20 pies (6,10 m) de altura de edificio como máximo.':
+    'A single storey and a maximum building height of 20 feet (6.10 m).',
+  'Categorías de diseño sísmico A, B y C solamente, salvo cálculo aprobado.':
+    'Seismic design categories A, B and C only, unless an engineered design is approved.',
+  'Espesor de muro no menor a 10 pulgadas (25 cm) ni mayor a 24 pulgadas (61 cm) en los dos tercios superiores.':
+    'Wall thickness of no less than 10 inches (25 cm) and no more than 24 inches (61 cm) in the upper two thirds.',
+  'El conjunto de materiales de terminación tiene que dar 5 perms o más, para que el muro transpire.':
+    'The set of finishing materials has to give 5 perms or more, so that the wall can breathe.',
+  'Los muros expuestos a lluvia tienen que terminarse o revestirse contra la erosión.':
+    'Walls exposed to rain have to be finished or clad against erosion.',
+  'Fardo de paja': 'Straw bale',
+  'La humedad del fardo al revocar no puede pasar del 20 % de su peso, medida con higrómetro de sonda larga en al menos el 5 % y no menos de 10 fardos.':
+    'Bale moisture at the time of rendering cannot exceed 20% of its weight, measured with a long-probe moisture meter in at least 5% and no fewer than 10 bales.',
+  'Densidad seca mínima de 6,5 lb/pie³ (104 kg/m³).':
+    'Minimum dry density of 6.5 lb/ft³ (104 kg/m³).',
+  'Nada con menos de 3 perms sobre un muro de fardos: prohibidas las barreras de vapor clase I y II.':
+    'Nothing below 3 perms on a bale wall: class I and II vapour barriers are forbidden.',
+  'Los fardos tienen que estar a 20 cm (8 pulgadas) del suelo como mínimo.':
+    'Bales have to be at least 20 cm (8 inches) off the ground.',
+  'Las superficies horizontales expuestas —antepechos, nichos, contrafuertes— con pendiente de 1:12 (8 %) para afuera.':
+    'Exposed horizontal surfaces —sills, niches, buttresses— with an outward slope of 1:12 (8%).',
+  'El revoque de arcilla expuesto a lluvia se termina con lechada o revoque de cal, y el portland no se admite como capa de terminación encima.':
+    'Clay render exposed to rain is finished with limewash or lime render, and Portland cement is not allowed as a finish coat over it.',
 
   // ── 2d-14 · Las zanjas de infiltración ──────────────────────────────────────
   'Primero calculá la topografía del predio para trazar los swales sobre las curvas de nivel.':
@@ -1982,6 +3031,53 @@ export const en: Catalogo = {
   'Arcilloso inelástico (polvoroso)': 'Inelastic clay (powdery)',
   'Arcilla que no se agrieta: sella la superficie y es la que más escurre.':
     'Clay that does not crack: it seals the surface and has the most runoff.',
+
+  // ── 2d-16 · Dónde no va ─────────────────────────────────────────────────────
+  'Dónde no va': 'Where not to build',
+  'Hace falta el relieve fino del predio. Se baja solo al prender las curvas de nivel o al calcular la topografía: la grilla del master plan son 10 × 10 celdas y con eso no se puede medir un retiro de diez metros.':
+    'The detailed terrain of the site is needed. It downloads on its own when you turn on contour lines or calculate the topography: the master plan grid is 10 × 10 cells and a ten-metre setback cannot be measured with that.',
+  'El relieve de este predio tiene menos de veinte nodos con dato: por debajo de eso la acumulación no describe un terreno, describe el recorte.':
+    'The terrain of this site has fewer than twenty nodes with data: below that, accumulation does not describe a piece of land, it describes the clip.',
+  'Superficie que admite construir': 'Area where building is possible',
+  '{libre} de {total} ha': '{libre} of {total} ha',
+  'El {pct} % del predio, medido sobre la grilla densa con un paso de *{paso} m*. Son reglas de sí o no, no un puntaje.':
+    '{pct}% of the site, measured on the dense grid with a spacing of *{paso} m*. These are yes-or-no rules, not a score.',
+  'Este cálculo está corriendo sobre la grilla gruesa, con celdas de *{paso} m*, y el retiro más chico que pide la norma mide {minimo} m: no se puede medir un retiro de diez metros con una regla de {redondo}. Prendé las *curvas de nivel* en el mapa y la app baja el relieve fino; el bloque se recalcula solo.':
+    'This calculation is running on the coarse grid, with cells of *{paso} m*, and the smallest setback the standard asks for is {minimo} m: a ten-metre setback cannot be measured with a {redondo} ruler. Turn on *contour lines* on the map and the app downloads the detailed terrain; the block recalculates on its own.',
+  'Qué saca cada regla': 'What each rule takes out',
+  'Ninguna regla descarta nada en este predio.': 'No rule excludes anything on this site.',
+  'Las dos reglas se pueden cambiar': 'Both rules can be changed',
+  'Retiro del cauce': 'Channel setback',
+  '{m} m — {para}': '{m} m — {para}',
+  'Camino hasta': 'Road up to',
+  '{pct} % (normal)': '{pct}% (normal)',
+  '{pct} % (tramos cortos)': '{pct}% (short stretches)',
+  'Marcá el *punto de acceso* al predio y la regla del camino se prende.':
+    'Mark the *access point* to the site and the road rule turns on.',
+  'El criterio no encontró *ningún cauce* acá, así que no hay retiro aplicado. Con la pendiente mediana del predio ({pend} %) harían falta *{ha} ha* de cuenca para que se abra uno. Si hay una zanja o un arroyo a la vista, hay que marcarlo a mano: el umbral describe dónde el flujo concentra lo suficiente para incidir, no dónde hay agua.':
+    'The criterion found *no channel* here, so no setback is applied. With the median slope of the site ({pend}%) it would take *{ha} ha* of catchment for one to form. If there is a ditch or a stream in sight, it has to be marked by hand: the threshold describes where flow concentrates enough to cut in, not where there is water.',
+  'Ocultar el por qué': 'Hide the reasons',
+  '¿Por qué estos números y no otros?': 'Why these numbers and not others?',
+  '*Por qué hay un bloque de sí o no.* Un retiro de un curso de agua no es una penalización: es una prohibición. El puntaje del master plan sumaba y restaba y nunca descartaba nada, así que un lugar con buenos bonos se quedaba con la casa aunque estuviera adentro del retiro.':
+    '*Why there is a yes-or-no block.* A watercourse setback is not a penalty: it is a prohibition. The master plan score added and subtracted and never ruled anything out, so a place with good bonuses kept the house even if it was inside the setback.',
+  '*El retiro no es un número.* Entre el primer escalón y el último hay un factor *{factor}* sobre el mismo arroyo, según para qué se lo ponga: frenar sedimento pide {sedimento} m y dar hábitat a mamíferos grandes pide {fauna} m. Y es *por orilla*: el corredor completo mide el doble. Ahora mismo se está aplicando *{actual} m*, que es el de {para}.':
+    '*The setback is not one number.* Between the first step and the last there is a factor of *{factor}* on the same stream, depending on what it is for: stopping sediment needs {sedimento} m and giving habitat to large mammals needs {fauna} m. And it is *per bank*: the full corridor is twice as wide. Right now *{actual} m* is applied, which is the one for {para}.',
+  '*El camino, con el acceso marcado.* Un lugar «sin camino posible» no es uno al que no se llega derecho: es uno al que no se llega *ni dando vueltas* dentro del predio. Sobre un plano uniforme se puede subir en diagonal al 71 % de la pendiente del terreno, y por eso un predio del 14 % es totalmente accesible con el límite del 10 %. Una casa a la que no se puede llegar con un acoplado no está emplazada.':
+    '*The road, with the access marked.* A place with “no possible road” is not one you cannot reach in a straight line: it is one you cannot reach *even by winding around* inside the site. On a uniform plane you can climb diagonally at 71% of the land slope, and that is why a 14% site is fully accessible with the 10% limit. A house that cannot be reached with a trailer has not been sited.',
+  '*Dónde empieza un cauce.* No por un umbral fijo de acumulación —el que la app usaba es relativo a la celda más cargada de la ventana, así que el mismo arroyo deja de ser arroyo cuando se agranda el recorte— sino por el criterio publicado: el área de aporte por unidad de curva de nivel, por la pendiente al cuadrado, pasando los 200 m. El área que abre un cauce baja con el *cuadrado* de la pendiente.':
+    '*Where a channel starts.* Not by a fixed accumulation threshold —the one the app used is relative to the most loaded cell in the window, so the same stream stops being a stream when the clip is enlarged— but by the published criterion: the contributing area per unit of contour length, times the slope squared, above 200 m. The area that opens a channel falls with the *square* of the slope.',
+  '*La posición en el paisaje.* La fuente pide evitar vaguadas y depresiones y preferir laderas convexas. Dos laderas con *la misma pendiente* se comportan al revés según sean cóncavas o convexas, y una tabla que sólo mira pendiente no puede ver eso. El umbral de clase es la desviación típica del propio índice en este predio, no un número fijo.':
+    '*The position in the landscape.* The source asks to avoid valley lines and depressions and to prefer convex hillsides. Two hillsides with *the same slope* behave in opposite ways depending on whether they are concave or convex, and a table that only looks at slope cannot see that. The class threshold is the standard deviation of the index itself on this site, not a fixed number.',
+  '*Lo que este bloque no puede resolver.* El retiro necesita metros y la fuente global de relieve da treinta: el borde de la banda tiene una incertidumbre de ±{borde} m, que con un modelo global es más que el propio retiro mínimo. Y la pendiente de camino se juzga con el paso *efectivo* ({efectivo} m), porque el error publicado está en metros y muestrear más fino la misma fuente la empeora en vez de mejorarla. Las dos reglas piden resoluciones opuestas y el mismo modelo no puede dar las dos; donde hay DEM nacional el problema desaparece.':
+    '*What this block cannot resolve.* The setback needs metres and the global terrain source gives thirty: the edge of the band has an uncertainty of ±{borde} m, which with a global model is more than the minimum setback itself. And road slope is judged with the *effective* spacing ({efectivo} m), because the published error is in metres and sampling the same source more finely makes it worse instead of better. The two rules ask for opposite resolutions and the same model cannot give both; where there is a national DEM the problem disappears.',
+  '*Lo que no mira.* Napa freática, mancha de inundación de un río, amenaza sísmica, estabilidad de ladera, servidumbres, líneas de alta tensión y límites catastrales.':
+    '*What it does not look at.* Water table, river flood extent, seismic hazard, hillside stability, easements, high-voltage lines and cadastral boundaries.',
+  'El cauce': 'The channel',
+  'Retiro del curso de agua': 'Watercourse setback',
+  'Posición cóncava': 'Concave position',
+  'Sin camino posible': 'No possible road',
+  'La norma local manda: los retiros y los límites de camino de este bloque salen de normas técnicas de los Estados Unidos, que son las publicadas con el método a la vista. Donde haya código de edificación, retiro municipal o ley de bosques, esos números reemplazan a estos, que quedan como referencia de orden de magnitud.':
+    'Local rules prevail: the setbacks and road limits in this block come from technical standards of the United States, which are the ones published with the method in plain view. Where there is a building code, a municipal setback or a forest law, those numbers replace these, which remain as an order-of-magnitude reference.',
 
   // ── 2d-17 · La red de servicios ─────────────────────────────────────────────
   'Servicio': 'Service',
@@ -2498,6 +3594,772 @@ export const en: Catalogo = {
   '{fuente}. Control de entrada por las ecuaciones del apéndice A con los coeficientes de la tabla A.1; control de salida por la ecuación 3.5 con los ke de la tabla C.2; n de Manning de la tabla B.1, en el extremo rugoso del rango. El manual avisa que el tope de agua embalsada —entre 1 y 1,5 diámetros— lo fija cada repartición de caminos; en un camino interno lo decide el dueño. Diseño preliminar.':
     '{fuente}. Inlet control by the equations in appendix A with the coefficients of table A.1; outlet control by equation 3.5 with the ke values of table C.2; Manning\'s n from table B.1, at the rough end of the range. The manual warns that the limit for ponded water —between 1 and 1.5 diameters— is set by each road authority; on an internal road the owner decides. Preliminary design.',
 
+  // ── La pantalla: el keypoint ────────────────────────────────────────────────
+  'Keyline desde topografía': 'Keyline from topography',
+  'Analizando relieve…': 'Analysing terrain…',
+  'Detectar keypoint y keylines': 'Detect keypoint and keylines',
+  'Keypoint ~{cota} m': 'Keypoint ~{cota} m',
+  'Pend. arriba': 'Slope above',
+  'Pend. abajo': 'Slope below',
+  'Guías aplicadas al plano ✓': 'Guides applied to the plan ✓',
+  'Aplicar {cuantas} guías + keypoint al plano': 'Apply {cuantas} guides + keypoint to the plan',
+  'Las guías van a su propia capa («Keyline — guías»), no a la lista de caminos: son líneas de referencia para arar y orientar cultivos, no trazas para transitar. El keypoint sí queda como pin.':
+    'The guides go to their own layer (“Keyline — guides”), not to the list of roads: they are reference lines for ploughing and orienting crops, not routes to travel. The keypoint does stay as a pin.',
+  'Además, colocarlas como caminos (si alguna se va a transitar)':
+    'Also add them as roads (if any will be travelled)',
+
+  // ── La pantalla: el patrón de cultivo ───────────────────────────────────────
+  'Patrón de cultivo por parcela': 'Cultivation pattern by field',
+  'Líneas paralelas a una *directriz simplificada* —no a la curva de nivel cruda, que es lo que la fuente dice que no se haga—. Al correrse de la curva, el surco desarrolla una pendiente propia, y eso no es el error del método: es el método. Esa deriva es la que saca el agua del eje del valle y la reparte en el lomo.':
+    'Lines parallel to a *simplified guide line* —not to the raw contour line, which is what the source says not to do—. As it moves away from the contour, the furrow develops a slope of its own, and that is not the error of the method: it is the method. That drift is what takes water out of the valley axis and spreads it over the ridge.',
+  'Dibujá un polígono o zona (la parcela) para calcular su patrón.':
+    'Draw a polygon or zone (the field) to calculate its pattern.',
+  'Elegí la parcela…': 'Choose the field…',
+  'Espaciado': 'Spacing',
+  'Calcular': 'Calculate',
+  'Directriz': 'Guide line',
+  'm de tolerancia': 'm of tolerance',
+  '0 = la curva cruda': '0 = the raw contour',
+  'Implemento': 'Implement',
+  'm de ancho': 'm wide',
+  'de ahí sale la maniobra': 'this sets the headland',
+  'Pareo': 'Parallel runs',
+  'los dos lados': 'both sides',
+  'hacia arriba': 'upwards',
+  'hacia abajo': 'downwards',
+  'Redondeo': 'Rounding',
+  'm de radio en los vértices': 'm of radius at the vertices',
+  'Primero se simplifica la directriz a las formas principales del terreno y después se redondea: son dos pasos distintos y en ese orden. Suavizar sin simplificar deja los cincuenta vértices de la curva y el offset arrastra cada ondulación; y el redondeo tiene que ser *un radio acotado* y no un corte de esquina proporcional al tramo, porque sobre una directriz de tres vértices eso se come media arma y da vuelta la deriva. El radio por defecto es el ancho del implemento, que es más o menos lo que la máquina puede girar.':
+    'First the guide line is simplified to the main shapes of the land and then it is rounded: they are two separate steps and in that order. Smoothing without simplifying leaves the fifty vertices of the contour and the offset carries every ripple along; and the rounding has to be *a bounded radius* and not a corner cut proportional to the segment, because on a guide line with three vertices that eats half of each arm and reverses the drift. The default radius is the width of the implement, which is more or less what the machine can turn.',
+  'Del lado del pareo las fuentes no coinciden: Yeomans pide parear hacia arriba en los lomos y hacia abajo en las vertientes por debajo de la keyline, porque de cada lado la deriva sale con el signo contrario; Pavlov dice que con una directriz bien elegida se cubren los dos a la vez. El default son los dos y abajo figura qué fracción terminó derivando para el lado que corresponde.':
+    'On which side to run parallel the sources do not agree: Yeomans asks for running parallel upwards on the ridges and downwards on the drainage lines below the keyline, because on each side the drift comes out with the opposite sign; Pavlov says that with a well-chosen guide line both are covered at once. The default is both, and below you can see what fraction ended up drifting to the right side.',
+  'Este patrón se generó con los criterios anteriores: el offset salía de la curva de nivel cruda y la calidad se puntuaba por la pendiente residual, o sea premiando lo contrario de lo que el método busca. *Las líneas que ya están en el plano no se tocaron* —son tuyas— pero el veredicto no se puede mostrar porque nunca se midió así. Volvé a calcular para medirlo contra la fuente.':
+    'This pattern was generated with the earlier criteria: the offset came from the raw contour line and quality was scored by residual slope, in other words rewarding the opposite of what the method seeks. *The lines already on the plan were not touched* —they are yours— but the verdict cannot be shown because it was never measured this way. Calculate again to measure it against the source.',
+  'Líneas': 'Lines',
+  'Orient.': 'Orient.',
+  'Deriva media': 'Mean drift',
+  'Maniobra': 'Headland',
+  '{ladera}% hacia la ladera · pend. {pendiente}% · directriz de {vertices} vértices':
+    '{ladera}% towards the hillside · slope {pendiente}% · guide line with {vertices} vertices',
+  '{cuantos} vértice(s) de la directriz piden hasta {giro}° de giro, más de los 50–55° que puede la mayoría de los tractores. A campo esos vértices no se trazan: hay que redondearlos o correr la directriz.':
+    '{cuantos} vertex(es) of the guide line need a turn of up to {giro}°, more than the 50–55° most tractors can manage. Those vertices are not driven in the field: they have to be rounded or the guide line moved.',
+  'Patrón aplicado al plano ✓': 'Pattern applied to the plan ✓',
+  'Aplicar patrón al plano': 'Apply pattern to the plan',
+  'Replanteo de la directriz': 'Stake-out of the guide line',
+  'La directriz es la única línea que se mide: las otras {cuantas} salen de ella por paralelismo con el ancho del implemento. Conviene marcarla con algo que sobreviva a la labor, porque se vuelve a usar cada temporada.':
+    'The guide line is the only line that is measured: the other {cuantas} come from it in parallel at the width of the implement. It is worth marking it with something that survives cultivation, because it is used again every season.',
+
+  // ── Los cuatro veredictos del conjunto, que son la píldora de color ─────────
+  'patrón Keyline': 'Keyline pattern',
+  'sólo en contorno': 'contour only',
+  'deriva invertida': 'reversed drift',
+  'deriva excedida': 'excessive drift',
+
+  // ── Los seis errores de la pantalla ─────────────────────────────────────────
+  'Necesitás al menos 3 mojones.': 'You need at least 3 markers.',
+  'No se detectó un valle claro para trazar keyline (terreno muy plano o uniforme).':
+    'No clear valley was detected for drawing a keyline (land too flat or uniform).',
+  'Error al analizar la topografía.': 'Error analysing the topography.',
+  'Elegí una parcela.': 'Choose a field.',
+  'No se pudo calcular el patrón (parcela muy chica o sin datos de elevación).':
+    'The pattern could not be calculated (field too small or no elevation data).',
+  'Error al calcular el patrón.': 'Error calculating the pattern.',
+
+  // ── El bloque que valida el patrón, fila por fila ───────────────────────────
+  'No se pudo medir ninguna fila contra el terreno: sin eso acequia no inventa un veredicto por surco.':
+    'No row could be measured against the land: without that acequia does not invent a verdict for each furrow.',
+  'Lo que el terreno dice, fila por fila': 'What the land says, row by row',
+  'Arriba está lo que el patrón *dice* que hace, promediado sobre todas las líneas. Acá se fue a *verificar* surco por surco: por dónde baja cada uno, dónde entrega el agua y adónde va esa agua después, con la dirección resuelta por facetas triangulares —que no redondea a ocho rumbos—.':
+    'Above is what the pattern *says* it does, averaged over all the lines. Here each furrow was *checked* one by one: where it runs downhill, where it delivers the water and where that water goes next, with the direction resolved by triangular facets —which does not round to eight directions—.',
+  'El veredicto de arriba dice que el patrón está bien y *{fuera} fila(s) no lo están*. No es una contradicción: ese veredicto suma largos y éste cuenta surcos.':
+    'The verdict above says the pattern is fine and *{fuera} row(s) are not*. It is not a contradiction: that verdict adds up lengths and this one counts furrows.',
+  'Tramos': 'Segments',
+  'Mínimo medible': 'Minimum measurable',
+  '{cuantos} punto(s) bajo(s) adentro del surco. El más hondo pide {agua} m de agua para rebalsar.':
+    '{cuantos} low point(s) inside the furrow. The deepest needs {agua} m of water to overflow.',
+  'Banda {min}–{max} % · el modelo resuelve {resolucion} m de desnivel':
+    'Band {min}–{max}% · the model resolves {resolucion} m of elevation difference',
+  ' · el piso necesita {largo} m de surco': ' · the floor needs {largo} m of furrow',
+  ' · D8 se desvía {desvio}° de media acá': ' · D8 is off by {desvio}° on average here',
+  'Por qué se mide así': 'Why it is measured this way',
+  '*Por facetas triangulares y no por ocho rumbos.* El «hacia qué lado» del veredicto de arriba sale de una acumulación de flujo que manda toda el agua de cada celda a uno de sus ocho vecinos, separados por {separacion}°: una ladera que mira al {error}° se resuelve como si mirara al 0 o al 45. El método de las ocho facetas arma planos exactos por tres puntos y devuelve un ángulo continuo.':
+    '*By triangular facets and not by eight directions.* The “to which side” in the verdict above comes from a flow accumulation that sends all the water of each cell to one of its eight neighbours, {separacion}° apart: a hillside facing {error}° is resolved as if it faced 0 or 45. The eight-facet method builds exact planes through three points and returns a continuous angle.',
+  '*Fila por fila y no un promedio.* El estándar limita el grado de cada surco, uno por uno. Un surco entero fuera de grado pesa 1/N del largo del patrón, así que con 40 líneas diez pueden estar enteras fuera y el conjunto sigue leyéndose bien.':
+    '*Row by row and not an average.* The standard limits the grade of each furrow, one by one. A whole furrow out of grade weighs 1/N of the length of the pattern, so with 40 lines ten can be entirely out and the whole still reads well.',
+  '*Un surco puede tener toda su deriva en la banda y no desaguar.* Si baja hacia un punto de su propio recorrido, el agua se junta ahí. Por eso se mira el perfil entero y no el valor absoluto de cada tramo.':
+    '*A furrow can have all its drift within the band and not drain.* If it runs down to a point along its own course, the water collects there. That is why the whole profile is looked at and not the absolute value of each segment.',
+  '*Y hay un piso que no es del método, es del dato.* Con {resolucion} m de resolución vertical, una deriva chica no se distingue de cero hasta que el surco es largo. Cuando no se distingue, acequia no imprime el número: dice que no lo puede medir.':
+    '*And there is a floor that does not come from the method, it comes from the data.* With {resolucion} m of vertical resolution, a small drift cannot be told apart from zero until the furrow is long. When it cannot be told apart, acequia does not print the number: it says it cannot measure it.',
+
+  // ── Los seis veredictos de cada fila, en la píldora y en el detalle ─────────
+  'no se puede medir': 'cannot be measured',
+  'sin dato': 'no data',
+  'debajo del piso': 'below the floor',
+  'pasa el techo': 'above the limit',
+  'va a la vertiente': 'goes to the drainage line',
+
+  // ── Adónde va el agua que sale del surco ────────────────────────────────────
+  'El agua que sale por acá baja {largo} m y se mete en el eje de un valle ({caida} m de caída).':
+    'The water leaving here runs down {largo} m and enters the axis of a valley ({caida} m of fall).',
+  'El agua que sale por acá recorre {largo} m y se va del terreno relevado.':
+    'The water leaving here travels {largo} m and goes out of the surveyed land.',
+  'El agua que sale por acá se queda sin pendiente a los {largo} m: un llano o un hoyo del modelo.':
+    'The water leaving here runs out of slope after {largo} m: a flat or a hole in the model.',
+  'El agua que sale por acá sigue bajando más allá de los {largo} m que se miraron.':
+    'The water leaving here keeps running down beyond the {largo} m that were looked at.',
+
+  // ── El motor: la banda de deriva del surco ──────────────────────────────────
+  'Con {pend} % de pendiente el surco no puede drenar al 0,2 % que pide el suelo sin pasarse del grado máximo (la mitad de la pendiente del terreno). En terreno así de plano el laboreo en contorno no es la herramienta: el estándar lo da por efectivo entre 2 y 10 % de pendiente.':
+    'With a {pend}% slope the furrow cannot drain at the 0.2% the soil needs without going over the maximum grade (half the land slope). On land this flat, contour cultivation is not the tool: the standard considers it effective between 2 and 10% slope.',
+  'El surco tiene que correr entre {min} % y {max} %: el piso es el drenaje que pide un suelo de infiltración lenta, y el techo es la mitad de la pendiente del terreno.':
+    'The furrow has to run between {min}% and {max}%: the floor is the drainage that a slow-infiltration soil needs, and the limit is half the land slope.',
+  'El surco puede correr hasta {max} %, la mitad de la pendiente del terreno con tope de 4 %. Sin suelo de infiltración lenta no hay piso de drenaje, pero sí lo hay de función: a cero no mueve agua.':
+    'The furrow can run at up to {max}%, half the land slope with a cap of 4%. Without a slow-infiltration soil there is no drainage floor, but there is one of function: at zero it moves no water.',
+
+  // ── El motor: si el patrón corresponde acá ──────────────────────────────────
+  '{pct} % de pendiente son {deg}°, arriba de los 20° en los que puede convenir otro patrón: surcos a 90° de las curvas, para que la máquina gire en lo plano de arriba y de abajo.':
+    'A {pct}% slope is {deg}°, above the 20° at which another pattern may be better: furrows at 90° to the contours, so that the machine turns on the flat ground at the top and the bottom.',
+  'Arriba del 10 % de pendiente el laboreo en contorno es menos efectivo para frenar la erosión; acá hay {pct} %.':
+    'Above a 10% slope contour cultivation is less effective at stopping erosion; here it is {pct}%.',
+  'Debajo del 2 % de pendiente la práctica pierde sentido —no hay escurrimiento que redirigir— y el surco apenas puede drenar; acá hay {pct} %.':
+    'Below a 2% slope the practice loses its point —there is no runoff to redirect— and the furrow can barely drain; here it is {pct}%.',
+  'La ladera mide {largo} m. Arriba de los 122 m (400 pies) «the volume and velocity of overland flow exceeds the capacity of the contour ridges to contain them»: hace falta cortar la ladera con otra práctica, no estirar el patrón.':
+    'The hillside is {largo} m long. Above 122 m (400 feet) “the volume and velocity of overland flow exceeds the capacity of the contour ridges to contain them”: the hillside has to be broken with another practice, not the pattern stretched.',
+  'La ladera mide {largo} m, debajo de los 30 m (100 pies) del rango de mayor efectividad. No invalida el patrón: lo vuelve poco relevante.':
+    'The hillside is {largo} m long, below the 30 m (100 feet) of the range of greatest effectiveness. It does not invalidate the pattern: it makes it less relevant.',
+  'La tormenta de 10 años y 24 h deja {mm} mm, por encima de los 165 mm (6,5 pulgadas) arriba de los cuales el estándar da la práctica por menos efectiva. El patrón sigue sirviendo para repartir el agua de las lluvias comunes, pero no es el que va a contener la grande.':
+    'The 10-year, 24 h storm leaves {mm} mm, above the 165 mm (6.5 inches) beyond which the standard considers the practice less effective. The pattern still works for spreading the water of ordinary rains, but it is not what will contain the big one.',
+
+  // ── El motor: qué está haciendo el patrón con el agua ───────────────────────
+  'El {pct} del patrón corre con más del {techo} % de pendiente a lo largo del surco. Pasado ese grado el surco deja de repartir agua y se convierte en un canal que erosiona: hay que arrancar una directriz nueva más arriba o más abajo en vez de estirar esta.':
+    '{pct} of the pattern runs at more than {techo}% slope along the furrow. Past that grade the furrow stops spreading water and becomes a channel that erodes: a new guide line has to be started higher up or lower down instead of stretching this one.',
+  'Sólo el {pct} del patrón lleva el agua hacia la ladera: el resto la lleva hacia la vertiente, que es lo contrario de lo que el método busca. Dos cosas lo producen y las dos tienen remedio publicado. Si es el lado del pareo, la directriz se parea hacia arriba en los lomos y hacia abajo en las vertientes por debajo de la keyline. Si el patrón da la vuelta por el vértice de la directriz —el fondo de la vertiente—, ahí el método no manda seguir de largo: la vertiente se trabaja en dos mitades, con el eje del valle como línea divisoria.':
+    'Only {pct} of the pattern takes the water towards the hillside: the rest takes it towards the drainage line, which is the opposite of what the method seeks. Two things cause it and both have a published remedy. If it is the side of the parallel runs, the guide line is run parallel upwards on the ridges and downwards on the drainage lines below the keyline. If the pattern turns around the vertex of the guide line —the bottom of the drainage line—, the method does not say to carry straight on there: the drainage line is worked in two halves, with the valley axis as the dividing line.',
+  'Esto es laboreo en contorno, no patrón Keyline: el {pct} del largo corre con menos de {piso} %, así que el surco no mueve el agua de lugar. Sirve para frenar la erosión; no reparte agua de la vertiente a la ladera.':
+    'This is contour cultivation, not a Keyline pattern: {pct} of the length runs at less than {piso}%, so the furrow does not move the water anywhere. It helps to stop erosion; it does not spread water from the drainage line to the hillside.',
+  'Esto es laboreo en contorno, no patrón Keyline: el {pct} del largo corre sin pendiente apreciable, así que el surco no mueve el agua de lugar. Sirve para frenar la erosión; no reparte agua de la vertiente a la ladera.':
+    'This is contour cultivation, not a Keyline pattern: {pct} of the length runs with no appreciable slope, so the furrow does not move the water anywhere. It helps to stop erosion; it does not spread water from the drainage line to the hillside.',
+  'El {ladera} del patrón lleva el agua hacia la ladera y el {banda} corre con una pendiente dentro de la banda publicada ({min}–{max} %). Es lo que el método pide: sacar el agua del eje del valle y repartirla en el lomo.':
+    '{ladera} of the pattern takes the water towards the hillside and {banda} runs with a slope within the published band ({min}–{max}%). That is what the method asks for: taking water out of the valley axis and spreading it over the ridge.',
+
+  // ── El motor: el keypoint y el patrón dibujado ──────────────────────────────
+  'Keypoint a {cota} m: la pendiente del valle pasa de ~{arriba}% (arriba) a ~{abajo}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo. SRTM orientativo.':
+    'Keypoint at {cota} m: the valley slope goes from ~{arriba}% (above) to ~{abajo}% (below). What this point is for is placing water: it is the highest elevation at which a dam wall stores water in this valley, and the contour through it marks the water level of that dam. The cultivation pattern is NOT drawn from here: it comes from a simplified guide line, further down. SRTM, for guidance only.',
+  '{lineas} líneas a {espaciado} m, paralelas a una directriz de {vertices} vértices (simplificada con {tolerancia} m de tolerancia y redondeada con {radio} m de radio), con {maniobra} m de maniobra libres en el borde. La deriva media del surco es {deriva} %. SRTM orientativo.':
+    '{lineas} lines at {espaciado} m, parallel to a guide line with {vertices} vertices (simplified with {tolerancia} m of tolerance and rounded with {radio} m of radius), with {maniobra} m of headland free at the edge. The mean drift of the furrow is {deriva}%. SRTM, for guidance only.',
+  '{cuantos} vértice(s) de la directriz piden un giro mayor al que la mayoría de los tractores puede hacer: redondealos o corré la directriz. Por cada 10° que se abre un vértice, la pendiente de los rayos cambia unos {grados}°.':
+    '{cuantos} vertex(es) of the guide line need a turn greater than most tractors can make: round them or move the guide line. For every 10° a vertex opens, the slope of the rays changes by about {grados}°.',
+
+  // ── El motor: el veredicto de cada fila ─────────────────────────────────────
+  'El surco baja hacia un punto de su propio recorrido y el agua se queda ahí: hay que llenar {prominencia} m para que rebalse. La deriva puede estar dentro de la banda en todos sus tramos y no desaguar igual, que es lo que el estándar pide cuando dice «positive row drainage».':
+    'The furrow runs down to a point along its own course and the water stays there: {prominencia} m have to fill before it overflows. The drift can be within the band in every segment and still not drain, which is what the standard means when it says “positive row drainage”.',
+  'El surco baja hacia {puntos} puntos de su propio recorrido y el agua se queda ahí: hay que llenar {prominencia} m para que rebalse. La deriva puede estar dentro de la banda en todos sus tramos y no desaguar igual, que es lo que el estándar pide cuando dice «positive row drainage».':
+    'The furrow runs down to {puntos} points along its own course and the water stays there: {prominencia} m have to fill before it overflows. The drift can be within the band in every segment and still not drain, which is what the standard means when it says “positive row drainage”.',
+  'Una rama corre con {deriva} % contra el techo de {techo} %. Pasado ese grado el surco deja de repartir agua y la concentra.':
+    'One branch runs at {deriva}% against the limit of {techo}%. Past that grade the furrow stops spreading water and concentrates it.',
+  'El surco varía {desnivel} m en {largo} m y este modelo resuelve {resolucion} m, así que a esa escala no se distingue si sube, baja o corre a nivel: harían falta {minima} % de deriva para despegarse del dato. El número sale de la cuenta pero no del terreno; eso lo dice un nivel a campo.':
+    'The furrow varies by {desnivel} m over {largo} m and this model resolves {resolucion} m, so at that scale it cannot be told whether it climbs, descends or runs level: it would take {minima}% of drift to stand out from the data. The number comes out of the calculation but not out of the land; that is for a level in the field to say.',
+  'Corre con {deriva} %, por debajo del piso de {piso} % que el estándar pide donde el encharcamiento preocupa.':
+    'It runs at {deriva}%, below the {piso}% floor the standard asks for where ponding is a concern.',
+  'El agua que sale de este surco llega al eje de un valle {largo} m más abajo. Es el camino que el método quiere cortar: en vez de repartirse en el lomo, se suma a la que ya corre concentrada.':
+    'The water leaving this furrow reaches the axis of a valley {largo} m further down. That is the path the method wants to cut: instead of spreading over the ridge, it joins the water already running concentrated.',
+  'Drena con {deriva} %, dentro de la banda, y entrega el agua afuera del eje.':
+    'It drains at {deriva}%, within the band, and delivers the water outside the axis.',
+
+  // ── El motor: lo que hay que saber de la medición entera ────────────────────
+  'El veredicto del patrón suma largos: la fracción excedida es largo excedido sobre largo total. Un surco entero fuera de grado pesa 1/N del patrón, así que con 40 líneas diez pueden estar enteras fuera y el conjunto sigue leyéndose bien. El estándar no limita un promedio: limita cada surco.':
+    'The verdict on the pattern adds up lengths: the excess fraction is excess length over total length. A whole furrow out of grade weighs 1/N of the pattern, so with 40 lines ten can be entirely out and the whole still reads well. The standard does not limit an average: it limits each furrow.',
+  'El piso publicado de {piso} % sobre un modelo que resuelve {resolucion} m de desnivel necesita {largo} m de surco para distinguirse de cero, y {cortas} de {filas} filas son más cortas que eso. En esas filas acequia no puede decir si el surco drena o encharca: lo dice un nivel a campo.':
+    'The published floor of {piso}% on a model that resolves {resolucion} m of elevation difference needs {largo} m of furrow to be told apart from zero, and {cortas} of {filas} rows are shorter than that. In those rows acequia cannot say whether the furrow drains or holds water: that is for a level in the field to say.',
+  '{cuantas} de {filas} filas tienen una deriva por debajo de lo que este modelo distingue. No se les imprime el número, que es distinto de decir que corren a nivel.':
+    '{cuantas} of {filas} rows have a drift below what this model can distinguish. The number is not printed for them, which is not the same as saying they run level.',
+  'Se validaron las primeras {validadas} filas de {total} por costo de cálculo.':
+    'The first {validadas} rows of {total} were validated, because of calculation cost.',
+  'La dirección del agua se resuelve por facetas triangulares, que no redondea a ocho rumbos; el eje del valle, en cambio, sigue saliendo de la acumulación D8, que sí redondea. Y todo esto es el modelo de elevación: un surco se replantea con nivel, no con un satélite.':
+    'The direction of the water is resolved by triangular facets, which does not round to eight directions; the valley axis, on the other hand, still comes from D8 accumulation, which does round. And all this is the elevation model: a furrow is staked out with a level, not with a satellite.',
+
+  // ── El motor: la lectura de la validación ───────────────────────────────────
+  'Las {filas} filas que se pudieron medir drenan y entregan el agua afuera del eje.':
+    'The {filas} rows that could be measured drain and deliver the water outside the axis.',
+  'Las {filas} filas que se pudieron medir drenan y entregan el agua afuera del eje, aunque en {dudosas} de ellas la deriva queda por debajo de lo que el modelo distingue.':
+    'The {filas} rows that could be measured drain and deliver the water outside the axis, although in {dudosas} of them the drift is below what the model can distinguish.',
+  '{fuera} de {filas} filas no hacen lo que el patrón dice.':
+    '{fuera} of {filas} rows do not do what the pattern says.',
+  '{n} fila(s) juntan el agua adentro del surco y no desaguan.':
+    '{n} row(s) collect the water inside the furrow and do not drain.',
+  '{n} fila(s) entregan el agua al eje de un valle.':
+    '{n} row(s) deliver the water to the axis of a valley.',
+  '{n} fila(s) pasan el techo de grado.': '{n} row(s) go over the grade limit.',
+  '{n} fila(s) corren por debajo del piso.': '{n} row(s) run below the floor.',
+  'Son el {pct} % del largo dibujado, y por eso el veredicto del conjunto puede no haberlas mostrado: ese veredicto promedia largos y el estándar limita cada surco.':
+    'They are {pct}% of the length drawn, and that is why the overall verdict may not have shown them: that verdict averages lengths and the standard limits each furrow.',
+
+  // ── La cáscara del bloque ───────────────────────────────────────────────────
+  'Camellón ancho con surco a pendiente': 'Graded broadbed and furrow',
+  'La variante para *suelo expansivo*: camellones de un metro separados cada {paso} m, con el surco corriendo entre el 0,4 y el 0,8 % hasta un desagüe de parcela y un cauce de salida. En un vertisol el problema no es retener agua, es sacarla sin romper nada, y un surco al 0,2 % no drena: encharca.':
+    'The variant for *expansive soil*: broadbeds one metre wide spaced every {paso} m, with the furrow running at between 0.4 and 0.8% to a field drain and an outlet waterway. In a Vertisol the problem is not holding water, it is getting it out without breaking anything, and a furrow at 0.2% does not drain: it holds water.',
+  'Trazando…': 'Drawing…',
+  'Trazar el camellón y sus salidas': 'Draw the broadbed and its outlets',
+  'Elegí la parcela arriba.': 'Choose the field above.',
+  'La parcela es más chica que el paso del modelo de elevación.':
+    'The field is smaller than the spacing of the elevation model.',
+  'Error al trazar el camellón.': 'Error drawing the broadbed.',
+  'Grado del surco': 'Furrow grade',
+  'Pend. terreno': 'Land slope',
+  'Superficie': 'Area',
+  'Unidad de drenaje': 'Drainage unit',
+  'Surco': 'Furrow',
+  'Yunta': 'Ox team',
+  'Trazo aplicado al plano ✓': 'Layout applied to the plan ✓',
+  'Aplicar la guía, el desagüe y el cauce al plano':
+    'Apply the guide, the drain and the waterway to the plan',
+  'Las tres líneas van como caminos a su propia capa para poder medirlas y exportarlas. Los camellones en sí no se dibujan uno por uno: son las paralelas a la guía cada {paso} m, y a campo las traza la máquina copiando la guía.':
+    'The three lines go as roads to their own layer so that they can be measured and exported. The broadbeds themselves are not drawn one by one: they are the parallels to the guide every {paso} m, and in the field the machine traces them by following the guide.',
+
+  // ── Las dos salidas y su sección ────────────────────────────────────────────
+  'Desagüe de parcela': 'Field drain',
+  'Cauce empastado de salida': 'Outlet grassed waterway',
+  'Ancho': 'Width',
+  'Profundidad': 'Depth',
+  'Pico': 'Peak flow',
+  'Largo': 'Length',
+  'Excavación': 'Excavation',
+  'Para {area} ha de aporte con CN {cn} y la tormenta de 10 años y 24 h ({lluvia} mm). Esfuerzo sobre el suelo {efectivo} Pa de {admisible} Pa admisibles. Talud de orilla {talud}:1.':
+    'For {area} ha of contributing area with CN {cn} and the 10-year, 24 h storm ({lluvia} mm). Stress on the soil {efectivo} Pa out of {admisible} Pa allowable. Side slope at the edge {talud}:1.',
+  'Ni el cauce más ancho que admite el método baja el esfuerzo del admisible: acá un cauce empastado no alcanza y hace falta revestimiento o estructuras de caída.':
+    'Not even the widest waterway the method allows brings the stress below the allowable one: here a grassed waterway is not enough and lining or drop structures are needed.',
+  'El esfuerzo pasa de lo que aguanta el pasto antes que de lo que aguanta el suelo.':
+    'The stress goes over what the grass withstands before it goes over what the soil withstands.',
+
+  // ── El motor: la banda del surco ────────────────────────────────────────────
+  'Acá el camellón publicado no se puede trazar': 'The published broadbed cannot be laid out here',
+  'El grado del surco sale recortado por la pendiente': 'The furrow grade is cut back by the slope',
+  'Con {pend} % de pendiente el camellón publicado no se puede trazar. El surco tiene que correr al {bandaMin} a {bandaMax} %, y el techo de cualquier surco es la mitad de la pendiente del terreno: acá eso da {techo} %, por debajo del piso. Hacen falta {paraElPiso} % de pendiente para que el piso sea alcanzable y {paraLaBanda} % para la banda entera. Y es el caso frecuente del suelo que motiva el camellón: los vertisoles se forman sobre pendientes suaves, en general de menos del 3 %, en llanuras y pisos de valle. Un surco sin pendiente suficiente no drena: encharca, que es exactamente la falla del sistema tradicional etiope.':
+    'With a {pend}% slope the published broadbed cannot be laid out. The furrow has to run at {bandaMin} to {bandaMax}%, and the limit for any furrow is half the land slope: here that gives {techo}%, below the floor. It takes a {paraElPiso}% slope for the floor to be reachable and {paraLaBanda}% for the full band. And it is the common case for the soil that motivates the broadbed: Vertisols form on gentle slopes, generally under 3%, on plains and valley floors. A furrow without enough slope does not drain: it holds water, which is exactly the failure of the traditional Ethiopian system.',
+  'El surco se traza al {grado} % y no al {construido} % construido por el ICRISAT: con {pend} % de pendiente de terreno el techo del estándar —la mitad— deja la banda en {min} a {max} %. La banda publicada es {bandaMin} a {bandaMax} %.':
+    'The furrow is laid out at {grado}% and not at the {construido}% built by ICRISAT: with a {pend}% land slope the limit in the standard —half of it— leaves the band at {min} to {max}%. The published band is {bandaMin} to {bandaMax}%.',
+  'El surco se traza al {grado} %, que es el grado del trazado que el ICRISAT construyó en 1975 y seguía en pie. La banda publicada es {bandaMin} a {bandaMax} % y acá entra completa: con {pend} % de pendiente de terreno, el techo del estándar no la recorta.':
+    'The furrow is laid out at {grado}%, which is the grade of the layout ICRISAT built in 1975 and that was still standing. The published band is {bandaMin} to {bandaMax}% and here it fits completely: with a {pend}% land slope, the limit in the standard does not cut it back.',
+
+  // ── El motor: cuándo el camellón no es la obra ──────────────────────────────
+  'Más de {max} % de pendiente': 'More than {max}% slope',
+  'El camellón se desarrolló para suelos que «seldom occur on slopes greater than {max}%», y acá la pendiente media es de {pct} %. No es que el surco no drene: drena de más, y el elemento que gobierna pasa a ser el cauce empastado que recibe la descarga, que este módulo ubica pero no dimensiona.':
+    'The broadbed was developed for soils that “seldom occur on slopes greater than {max}%”, and here the mean slope is {pct}%. It is not that the furrow does not drain: it drains too much, and the governing element becomes the grassed waterway that receives the discharge, which this module places but does not size.',
+  'Menos de {umbral} mm al año': 'Less than {umbral} mm a year',
+  'El camellón es la obra de la zona de lluvia asegurada, y el límite publicado está «approximately at {umbral} mm»: acá llueven {mm} mm. Por debajo de ese límite el camellón se recomendó «with limited success», y la razón es la misma que midieron en el altiplano etíope: la ventaja del surco aparece cuando hay exceso que drenar, y en el año seco del ensayo no hubo diferencia contra el laboreo tradicional «due to limited waterlogging». El surco cuesta igual.':
+    'The broadbed is the work for the assured rainfall zone, and the published limit is “approximately at {umbral} mm”: here it rains {mm} mm. Below that limit the broadbed was recommended “with limited success”, and the reason is the same one measured in the Ethiopian highlands: the advantage of the furrow appears when there is excess to drain, and in the dry year of the trial there was no difference against traditional tillage “due to limited waterlogging”. The furrow costs the same.',
+  'Este suelo no es el que motiva el camellón':
+    'This soil is not the one that motivates the broadbed',
+  'El camellón ancho con surco a pendiente se desarrolló para vertisoles, y el diagnóstico de suelo expansivo acá dio negativo. La geometría se traza igual —es un drenaje superficial y sirve en cualquier suelo de infiltración lenta—, pero los números publicados que la sostienen son de vertisol.':
+    'The graded broadbed and furrow was developed for Vertisols, and the expansive soil diagnosis came out negative here. The geometry is laid out all the same —it is surface drainage and works in any slow-infiltration soil—, but the published numbers that support it are for Vertisols.',
+
+  // ── El motor: el trazado y sus límites ──────────────────────────────────────
+  'No se pudo trazar la línea guía': 'The guide line could not be drawn',
+  'El modelo de elevación no alcanzó para resolver una línea al grado pedido dentro del área: o no hay dato, o el relieve es plano en la escala del modelo.':
+    'The elevation model was not enough to resolve a line at the grade requested inside the area: either there is no data, or the terrain is flat at the scale of the model.',
+  'Hay tramos más suaves que el grado pedido':
+    'Some stretches are gentler than the grade requested',
+  'En {suaves} de los {pasos} pasos del trazado el terreno es más suave que el {pedido} % que pide el surco, así que ahí la línea baja por la máxima pendiente y no al grado: el grado medido de la guía es {medido} %. No es un error del trazado, es el terreno, y el surco en esos tramos va a drenar menos de lo que el diseño supone.':
+    'In {suaves} of the {pasos} steps of the layout the land is gentler than the {pedido}% the furrow needs, so there the line follows the steepest slope and not the grade: the measured grade of the guide is {medido}%. It is not an error in the layout, it is the land, and the furrow will drain less in those stretches than the design assumes.',
+  'El grado se replantea con nivel, no sale del modelo':
+    'The grade is staked out with a level, it does not come from the model',
+  'Un surco al {grado} % baja {cm} cm cada {paso} m, y ningún modelo de elevación de los que usa la app tiene esa exactitud vertical. Esta geometría da la dirección, el trazado, el ancho de la unidad y dónde va el desagüe; la cota de cada estaca se fija con nivel en el campo. Es el mismo límite que la planilla de replanteo.':
+    'A furrow at {grado}% falls {cm} cm every {paso} m, and no elevation model the app uses has that vertical accuracy. This geometry gives the direction, the layout, the width of the unit and where the drain goes; the elevation of each stake is set with a level in the field. It is the same limit as the stake-out sheet.',
+
+  // ── El motor: las salidas ───────────────────────────────────────────────────
+  'El desagüe y el cauce están trazados, pero sin sección':
+    'The drain and the waterway are laid out, but with no section',
+  'Para decir cuánto miden falta {falta}. Por dónde van ya está resuelto; el ancho y la profundidad salen del pico de la tormenta de diseño y del esfuerzo que el suelo aguanta, y sin esos datos un ancho sería inventado.':
+    'To say how big they are, {falta} is missing. Where they run is already settled; the width and depth come from the peak flow of the design storm and the stress the soil withstands, and without those data a width would be made up.',
+  'la lámina de la tormenta de 10 años y 24 h': 'the depth of the 10-year, 24 h storm',
+  'el grupo hidrológico del suelo, para el número de curva':
+    'the hydrologic soil group, for the curve number',
+  'la clase textural del suelo del cauce': 'the texture class of the soil in the waterway',
+  'El pico de la tormenta no alcanza para dimensionar una sección en este trazo: o el recorrido no tiene pendiente, o el área de aporte es despreciable.':
+    'The peak flow of the storm is not enough to size a section on this layout: either the path has no slope, or the contributing area is negligible.',
+  'El cauce de salida pide {ancho} m de ancho y {profundo} m de profundidad':
+    'The outlet waterway needs {ancho} m of width and {profundo} m of depth',
+  'Es la sección mínima para el pico de {caudal} m³/s de la tormenta de 10 años y 24 h, con el tapiz más pobre que se espera decidiendo el ancho. Mueve del orden de {suelo} m³ de suelo por cada metro de cauce. El detalle, los avisos de rango y las dos condiciones de estabilidad salen con la sección.':
+    'It is the minimum section for the {caudal} m³/s peak flow of the 10-year, 24 h storm, with the poorest sward expected deciding the width. It moves around {suelo} m³ of soil for each metre of waterway. The detail, the range warnings and the two stability conditions come with the section.',
+  'El surco no termina en una salida': 'The furrow does not end in an outlet',
+  'El desagüe trazado desde el final de los camellones no llega a un cauce dentro del área. Es exactamente la falla documentada del sistema tradicional: «no outside drainage is constructed to take the field water», y entonces el agua se queda en el surco. El camellón sin desagüe de parcela y cauce de salida no es una obra de drenaje: es una pileta alargada.':
+    'The drain laid out from the end of the broadbeds does not reach a waterway inside the area. This is exactly the documented failure of the traditional system: “no outside drainage is constructed to take the field water”, and then the water stays in the furrow. A broadbed without a field drain and an outlet waterway is not a drainage work: it is a long pool.',
+
+  // ── 2d-24 · Los cuatro motores del bloque de confianza ──────────────────────
+  'Suelo expansivo: la cota de un mojón no es un número fijo':
+    'Expansive soil: the elevation of a marker is not a fixed number',
+  'Puede ser suelo expansivo: la cota de un mojón no es un número fijo':
+    'May be expansive soil: the elevation of a marker is not a fixed number',
+  'Esta planilla dice cuánto subir o bajar desde un mojón, y en un suelo que se hincha y se contrae esa cota se mueve con el agua.':
+    'This sheet says how much to go up or down from a marker, and in a soil that swells and shrinks that elevation moves with the water.',
+  'La extensibilidad lineal medida acá es de {lep} %, que sobre el primer metro son del orden de {cm} cm. Es una cota superior y no un pronóstico —se mide sobre un terrón sin confinar y llevado a seco de estufa, y se toma el máximo del perfil—, pero da el orden de magnitud.':
+    'The linear extensibility measured here is {lep}%, which over the first metre is around {cm} cm. It is an upper bound and not a forecast —it is measured on an unconfined clod taken to oven dryness, and the maximum of the profile is used—, but it gives the order of magnitude.',
+  'Cuánto se mueve se mide con la extensibilidad lineal del perfil, que acá no está medida: el diagnóstico salió de la actividad de la arcilla.':
+    'How much it moves is measured with the linear extensibility of the profile, which is not measured here: the diagnosis came from clay activity.',
+  'Replantear en seco y construir en húmedo no dan la misma cota. Dos consecuencias para la hoja: anotar en qué estado estaba el suelo el día que se llenó, y renivelar el mojón de referencia al empezar cada tramo en vez de arrastrar la cota del primero. Y una para la estaca: en seco la superficie está partida por grietas cada {min} a {max} cm y los prismas que quedan entre ellas están sueltos, así que una estaca clavada junto a una grieta no marca nada.':
+    'Staking out in dry conditions and building in wet ones do not give the same elevation. Two consequences for the sheet: note what state the soil was in on the day it was filled in, and re-level the reference marker at the start of each stretch instead of carrying over the elevation of the first. And one for the stake: when dry, the surface is split by cracks every {min} to {max} cm and the prisms left between them are loose, so a stake driven next to a crack marks nothing.',
+  'Suelo expansivo: esta lista no cotiza la obra que este suelo pide':
+    'Expansive soil: this list does not price the work this soil needs',
+  'Puede ser suelo expansivo: esta lista no cotiza la obra que este suelo pide':
+    'May be expansive soil: this list does not price the work this soil needs',
+  'Dos cosas que la lista no sabe. La primera: el diseño publicado para un suelo expansivo —camellón ancho con el surco a pendiente, desagües de parcela y cauces empastados— no tiene acá ningún renglón, porque lo que se cotiza es la obra que el proyecto dibujó. Si esa obra cambia, la lista cambia entera, y el detalle está en «Análisis de suelo». La segunda, antes de comprar para mover tierra: sobre vertisoles de Etiopía central las obras físicas de conservación dieron resultados «no muy significativos» para mucha mano de obra, y la recomendación publicada fue correr el énfasis al manejo agronómico —materia orgánica, fajas de pasto, cultivo en callejones— antes que a excavar. En este suelo conviene mirar dos veces el renglón de movimiento de suelo y una vez más el de semilla de cobertura.':
+    'Two things the list does not know. The first: the published design for an expansive soil —graded broadbed and furrow, field drains and grassed waterways— has no line here, because what is priced is the work the project drew. If that work changes, the whole list changes, and the detail is in “Soil analysis”. The second, before buying to move earth: on Vertisols in central Ethiopia physical conservation works gave “not very significant” results for a lot of labour, and the published recommendation was to shift the emphasis to agronomic management —organic matter, grass strips, alley cropping— rather than digging. On this soil it is worth looking twice at the earthworks line and once more at the cover seed line.',
+  'Suelo expansivo: acá los dos modos de equivocarse cuestan caro':
+    'Expansive soil: here both ways of getting it wrong are expensive',
+  'Puede ser suelo expansivo: acá los dos modos de equivocarse cuestan caro':
+    'May be expansive soil: here both ways of getting it wrong are expensive',
+  'En un suelo común, llegar con el suelo demasiado seco se arregla mojando por aspersión. Acá no: el agua se mete por las grietas y moja las capas hondas dejando la superficie seca, y para mojar de verdad un perfil agrietado hace falta una cantidad grande de lluvia. Y seco, este suelo es imposible de arar con tracción animal y puede ser difícil hasta con maquinaria pesada. Del otro lado, mojado es plástico y pegajoso, y la estructura de la superficie se destruye al pisarla: el laboreo sólo es posible dentro de un rango de humedad angosto. Entonces la ventana no es una banda ancha con los costados peores, es angosta de los dos lados, y el mes bueno es el hombro de la temporada: en el altiplano etíope se ara con las lluvias cortas del arranque, cuando la trabajabilidad es razonable, y no en el centro de la seca ni en el de la lluvia. Si el calendario de abajo deja un solo mes verde, en este suelo ese mes es más corto de lo que parece.':
+    'In an ordinary soil, arriving with the soil too dry is fixed by wetting it with sprinklers. Not here: the water goes in through the cracks and wets the deep layers while leaving the surface dry, and really wetting a cracked profile takes a large amount of rain. And dry, this soil is impossible to plough with draught animals and can be hard even with heavy machinery. On the other side, when wet it is plastic and sticky, and the surface structure is destroyed by treading on it: tillage is only possible within a narrow moisture range. So the window is not a wide band with worse edges, it is narrow on both sides, and the good month is the shoulder of the season: in the Ethiopian highlands people plough with the short rains at the start, when workability is reasonable, and not in the middle of the dry season or of the rains. If the calendar below leaves a single green month, on this soil that month is shorter than it looks.',
+  'El caudal queda afuera de las tablas publicadas':
+    'The flow rate is outside the published tables',
+  'Las tablas de diseño del capítulo cubren de {min} a {max} m³/s y acá el pico es de {pico} m³/s. Las ecuaciones no tienen ese corte y la sección está calculada con ellas, pero afuera de ese rango no hay una tabla impresa contra la cual contrastar el resultado. Para un cauce de parcela el caudal suele caer por abajo, que es el lado bueno: la sección sale chica y la gobierna el ancho mínimo de la máquina que la va a mantener, no la hidráulica.':
+    'The design tables in the chapter cover {min} to {max} m³/s and here the peak flow is {pico} m³/s. The equations do not have that cut-off and the section is calculated with them, but outside that range there is no printed table to check the result against. For a field waterway the flow rate usually falls below it, which is the good side: the section comes out small and it is governed by the minimum width of the machine that will maintain it, not by hydraulics.',
+  'La pendiente del cauce ({pct} %) está afuera del rango publicado':
+    'The slope of the waterway ({pct}%) is outside the published range',
+  'Las tablas del capítulo van del {min} al {max} %. Arriba del {max} % un cauce empastado deja de ser la obra que corresponde: el capítulo contempla tapiz de piedra, hormigón o bloques perforados, y eso es otro cálculo. Abajo del {min} % el problema es el inverso y es el mismo del surco del camellón: el agua no se va, se queda.':
+    'The tables in the chapter run from {min} to {max}%. Above {max}% a grassed waterway stops being the right work: the chapter covers linings of stone, concrete or perforated blocks, and that is another calculation. Below {min}% the problem is the reverse and is the same as with the furrow of the broadbed: the water does not leave, it stays.',
+  'Ni ensanchando el cauce el suelo aguanta el esfuerzo':
+    'Not even widening the waterway lets the soil withstand the stress',
+  'El esfuerzo efectivo que llega al suelo con el tapiz pobre sigue arriba del admisible ({efectivo} contra {admisible} Pa). Ensanchar no alcanza: hay que bajar la pendiente del cauce con saltos, mejorar el tapiz —el factor de cobertura entra en la ecuación— o cambiar de tapiz a piedra u hormigón, que es otro cálculo. Un cauce así se abre en cárcava justo por donde se concentró todo el escurrimiento del lote.':
+    'The effective stress reaching the soil with the poor sward is still above the allowable one ({efectivo} against {admisible} Pa). Widening is not enough: the slope of the waterway has to be reduced with drops, the sward improved —the cover factor goes into the equation— or the lining changed to stone or concrete, which is another calculation. A waterway like this opens into a gully right where all the runoff from the field was concentrated.',
+  'El esfuerzo arranca el pasto antes de mover el suelo':
+    'The stress pulls out the grass before it moves the soil',
+  'El esfuerzo total del agua ({total} Pa) pasa el que la vegetación aguanta ({admisible} Pa). Es el caso que el capítulo llama poco frecuente —en la mayoría de los suelos el grano se mueve antes de que el pasto se dañe— y pasa en suelos muy resistentes. La consecuencia es la misma: una vez que el tapiz se abre en un punto, se deshilacha rápido.':
+    'The total stress of the water ({total} Pa) goes over what the vegetation withstands ({admisible} Pa). It is the case the chapter calls uncommon —in most soils the grain moves before the grass is damaged— and it happens in very resistant soils. The consequence is the same: once the sward opens at one point, it unravels fast.',
+  'El talud en la orilla queda en {talud}:1': 'The side slope at the edge comes out at {talud}:1',
+  'El capítulo pide revisar el diseño cuando la orilla queda más empinada que {revisar}:1, y no por hidráulica: por el corte del pasto. Un cauce que no se puede cortar con la máquina que hay no mantiene el tapiz, y sin tapiz el cálculo de estabilidad no vale. Conviene ensanchar y achatar la sección.':
+    'The chapter asks for the design to be reviewed when the edge is steeper than {revisar}:1, and not because of hydraulics: because of mowing. A waterway that cannot be mown with the machine at hand does not keep its sward, and without a sward the stability calculation does not hold. It is worth widening and flattening the section.',
+  'La sección es la mínima hidráulica: no trae resguardo ni espacio para sedimento':
+    'The section is the hydraulic minimum: it includes no freeboard and no room for sediment',
+  'El capítulo lo dice así: las dimensiones calculadas son las mínimas para pasar el caudal y «no incluyen un factor por la profundidad extra que ocupa la sedimentación o el resguardo». Donde la norma local pida resguardo, se suma. Y hay una razón de obra para sumarlo igual: la profundidad tiene que alcanzar para que el surco del camellón descargue sin ahogarse en la boca.':
+    'The chapter puts it this way: the dimensions calculated are the minimum for passing the flow and “do not include a factor for the extra depth taken up by sedimentation or freeboard”. Where local rules ask for freeboard, it is added. And there is a construction reason to add it anyway: the depth has to be enough for the furrow of the broadbed to discharge without drowning at its mouth.',
+  'Dimensionado contra la tormenta de {anios} años y {horas} h':
+    'Sized against the {anios}-year, {horas} h storm',
+  'Es el criterio del capítulo: el cauce se construye para el pico de «al menos» una tormenta de {anios} años de recurrencia y {horas} h de duración. El «al menos» es del capítulo: varios estándares estatales piden 25 años para algunos usos, y donde haya norma local manda la local.':
+    'This is the criterion in the chapter: the waterway is built for the peak flow of “at least” a storm with a return period of {anios} years and a duration of {horas} h. The “at least” is the chapter\'s: several state standards ask for 25 years for some uses, and where there are local rules they prevail.',
+  'El esfuerzo admisible del suelo sale de la textura, no del ensayo':
+    'The allowable stress of the soil comes from texture, not from a test',
+  'Está tomado de la tabla 7–1, que reparte los suelos en cuatro categorías por clase textural. El capítulo ofrece una vía más fina —índice de plasticidad y relación de vacíos, con dos figuras y una corrección— que acequia no puede recorrer porque no tiene el índice de plasticidad del perfil. Si hay un ensayo de laboratorio del suelo del cauce, ese número manda sobre este.':
+    'It is taken from table 7–1, which splits soils into four categories by texture class. The chapter offers a finer route —plasticity index and void ratio, with two figures and a correction— that acequia cannot follow because it does not have the plasticity index of the profile. If there is a laboratory test of the soil in the waterway, that number prevails over this one.',
+  'Sin datos de suelo: asumí grupo hidrológico {grupo}':
+    'No soil data: I assumed hydrologic soil group {grupo}',
+  'El grupo define cuánta lluvia infiltra. Cargá Suelo para que el CN y la infiltración salgan del perfil real del predio.':
+    'The group defines how much rain infiltrates. Load Soil so that the CN and infiltration come from the real profile of the site.',
+  'Sin datos de cobertura: asumí pastura en estado regular':
+    'No cover data: I assumed pasture in fair condition',
+  'Cargá Cobertura para que el CN se componga con el bosque, pastizal y cultivo reales del predio en lugar de un valor único.':
+    'Load Land cover so that the CN is made up from the real forest, grassland and crops of the site instead of a single value.',
+  '{pct} % del predio con cobertura sin equivalencia SCS':
+    '{pct}% of the site has a cover with no SCS equivalent',
+  'Ese porcentaje quedó fuera del promedio ponderado. El CN sale del resto del predio.':
+    'That percentage was left out of the weighted average. The CN comes from the rest of the site.',
+  'CN compuesto por cobertura satelital': 'CN made up from satellite land cover',
+  'WorldCover no distingue el estado de manejo, así que pasturas y cultivos se toman en condición regular. Si tu manejo es mejor que eso, el CN real es más bajo (menos escorrentía).':
+    'WorldCover does not distinguish management condition, so pastures and crops are taken in fair condition. If your management is better than that, the real CN is lower (less runoff).',
+  'Sin tormenta de diseño: asumí {mm} mm': 'No design storm: I assumed {mm} mm',
+  'Es un número inventado, no el de tu lugar. Cargá Clima → Extremos para que la lluvia salga del ajuste de Gumbel sobre 30+ años de tu ubicación.':
+    'It is a made-up number, not the one for your place. Load Climate → Extremes so that the rain comes from the Gumbel fit to 30+ years at your location.',
+  'T{t} extrapolado desde {anios} años de serie': 'T{t} extrapolated from {anios} years of data',
+  'Estás pidiendo una recurrencia más larga que la serie disponible. El valor sale de la cola de la distribución, no de un evento observado. Para dimensionar, T{t} con {anios} años es una extrapolación fuerte.':
+    'You are asking for a return period longer than the series available. The value comes from the tail of the distribution, not from an observed event. For sizing, T{t} with {anios} years is a strong extrapolation.',
+  'Serie climática corta ({anios} años)': 'Short climate series ({anios} years)',
+  'Gumbel se banca series cortas pero pierde precisión en las recurrencias altas. Tomá el número como orden de magnitud.':
+    'Gumbel copes with short series but loses accuracy at high return periods. Take the number as an order of magnitude.',
+  'La tormenta no está calibrada y el dato local llueve un {pct} % más':
+    'The storm is not calibrated and the local data has {pct}% more rain',
+  'El total anual de esta serie se escaló a un pluviómetro, pero la tormenta de diseño sigue saliendo de la serie cruda: el escalado lineal corrige la media y no la distribución, así que multiplicar el cuantil de Gumbel por el mismo factor no tendría respaldo. El efecto práctico es que esta lluvia de diseño queda del lado corto. Mientras no haya una serie diaria de estación, subir un escalón el período de retorno es la forma barata de cubrirlo.':
+    'The annual total of this series was scaled to a rain gauge, but the design storm still comes from the raw series: linear scaling corrects the mean and not the distribution, so multiplying the Gumbel quantile by the same factor would have no backing. The practical effect is that this design rain falls on the short side. Until there is a daily station series, going up one step in return period is the cheap way to cover it.',
+  'Con este CN y esta lluvia, el SCS da escurrimiento cero':
+    'With this CN and this rain, the SCS method gives zero runoff',
+  'CN {cn} sobre {mm} mm: toda la lluvia se va en abstracción inicial e infiltración. Es un resultado válido (suelo permeable y bien cubierto) pero no sirve para dimensionar: subí el período de retorno.':
+    'CN {cn} on {mm} mm: all the rain goes into initial abstraction and infiltration. It is a valid result (permeable, well-covered soil) but it is no use for sizing: raise the return period.',
+  'Suelo, cobertura y clima cargados': 'Soil, land cover and climate loaded',
+  'El CN, la tormenta y el coeficiente salen de datos del predio, no de supuestos.':
+    'The CN, the storm and the coefficient come from site data, not from assumptions.',
+  'El relieve llegó escalonado: {pct} % de los nodos repite la cota de su vecino':
+    'The terrain arrived in steps: {pct}% of the nodes repeat their neighbour\'s elevation',
+  'El servicio devolvió una cota por nodo en vez del ráster: cada valor es el píxel más cercano, sin interpolar. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.':
+    'The service returned one elevation per node instead of the raster: each value is the nearest pixel, with no interpolation. On those plateaus the flow model cannot find where the water runs down, so everything that depends on runoff —catchment, dam, erosion, swales, keyline— may come out empty or far below reality. Load the topography again in a few minutes: the terrain is requested again and, if the service responds, it arrives interpolated.',
+  'La grilla se pidió más fina que la fuente y los valores llegaron repetidos en vez de interpolados. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.':
+    'The grid was requested finer than the source and the values arrived repeated instead of interpolated. On those plateaus the flow model cannot find where the water runs down, so everything that depends on runoff —catchment, dam, erosion, swales, keyline— may come out empty or far below reality. Load the topography again in a few minutes: the terrain is requested again and, if the service responds, it arrives interpolated.',
+  'DEM de {res} m para {objeto} de {area} ha': '{res} m DEM for {objeto} of {area} ha',
+  'DEM de {res} m: resolución justa para {area} ha':
+    '{res} m DEM: barely enough resolution for {area} ha',
+  'Alcanza para ver la forma del terreno y decidir, no para cotas de obra.':
+    'It is enough to see the shape of the land and decide, not for construction elevations.',
+  'Pendiente media {pct} %: fuera del rango de swales':
+    'Mean slope {pct}%: outside the range for swales',
+  'Por encima de 15 % las zanjas a nivel se vuelven inestables y el talud aguas abajo falla. En esa pendiente corresponden terrazas, andenes o forestación, no swales.':
+    'Above 15% level ditches become unstable and the downstream batter fails. At that slope the right choice is terraces, bench terraces or tree planting, not swales.',
+  'Pendiente media {pct} %: terreno casi llano': 'Mean slope {pct}%: almost flat land',
+  'Con tan poca pendiente el agua no se concentra: las curvas de nivel se separan muchísimo y el trazado pierde sentido. Revisá si el problema es de anegamiento (drenaje) y no de escorrentía.':
+    'With so little slope the water does not concentrate: the contour lines are very far apart and the layout loses its point. Check whether the problem is waterlogging (drainage) and not runoff.',
+  'La cuenca de aporte excede la grilla cargada':
+    'The contributing catchment goes beyond the grid loaded',
+  'Parte del agua que llega viene de afuera del área calculada, así que el volumen está SUBESTIMADO. Ampliá la topografía más allá del límite del predio.':
+    'Part of the water that arrives comes from outside the calculated area, so the volume is UNDERESTIMATED. Extend the topography beyond the site boundary.',
+  'La cuenca está acotada al terreno': 'The catchment is limited to the land',
+  'Se cortó en el límite del predio, así que el área de aporte —y con ella el volumen y el caudal pico— está SUBESTIMADA. Usá "Extender hasta la divisoria real" para que suba hasta el filo, aunque se salga del lote.':
+    'It was cut at the site boundary, so the contributing area —and with it the volume and the peak flow— is UNDERESTIMATED. Use "Extend to the real drainage divide" so that it goes up to the ridge line, even if it leaves the site.',
+  'Grupo hidrológico elegido a mano': 'Hydrologic soil group chosen by hand',
+  'El grupo define cuánta lluvia infiltra antes de escurrir: entre A y D, el mismo aguacero puede escurrir el triple. Analizá el suelo (pestaña Suelo) para que salga del perfil real.':
+    'The group defines how much rain infiltrates before running off: between A and D, the same downpour can run off three times as much. Analyse the soil (Soil tab) so that it comes from the real profile.',
+  'Tormenta de diseño puesta a mano ({mm} mm)': 'Design storm entered by hand ({mm} mm)',
+  'Es un número tuyo, no el de tu lugar. Cargá Clima → Extremos y la lluvia sale del ajuste de Gumbel sobre la serie de tu ubicación: el vertedero se dimensiona con eso.':
+    'It is your number, not the one for your place. Load Climate → Extremes and the rain comes from the Gumbel fit to the series at your location: the spillway is sized with that.',
+  'Con este CN y esta lluvia el SCS da escurrimiento cero':
+    'With this CN and this rain the SCS method gives zero runoff',
+  'CN {cn} sobre {mm} mm: toda la lluvia se va en abstracción inicial e infiltración. Es un resultado válido, pero no sirve para dimensionar nada: subí la tormenta de diseño al T50 o T100.':
+    'CN {cn} on {mm} mm: all the rain goes into initial abstraction and infiltration. It is a valid result, but it is no use for sizing anything: raise the design storm to T50 or T100.',
+  'Cuenca de {area} ha: fuera del rango de Kirpich':
+    'Catchment of {area} ha: outside the Kirpich range',
+  'La fórmula del tiempo de concentración se calibró en cuencas de hasta ~{max} ha. Más grande que eso, subestima el tc y por lo tanto SOBREESTIMA el caudal pico: queda del lado seguro para el vertedero, pero no es el caudal real.':
+    'The time of concentration formula was calibrated on catchments of up to ~{max} ha. Beyond that, it underestimates the tc and therefore OVERESTIMATES the peak flow: it falls on the safe side for the spillway, but it is not the real flow rate.',
+  'Arriba de ~{max} ha el método racional tampoco corresponde: en cuencas así hace falta un hidrograma con tránsito, no un pico de fórmula.':
+    'Above ~{max} ha the rational method is not appropriate either: catchments like these need a routed hydrograph, not a peak from a formula.',
+  'Pendiente media {pct} %: fuera del {min}–{max} % de Kirpich':
+    'Mean slope {pct}%: outside the {min}–{max}% of Kirpich',
+  'En terreno tan llano el agua no se encauza: se extiende en lámina y tarda bastante más de lo que dice la fórmula. El tiempo de concentración queda CORTO y el caudal pico, alto. Sirve para dimensionar del lado seguro; no lo tomes como el caudal que va a pasar.':
+    'On land this flat the water does not gather into channels: it spreads as a sheet and takes much longer than the formula says. The time of concentration comes out SHORT and the peak flow, high. It works for sizing on the safe side; do not take it as the flow that will pass.',
+  'En pendientes así de fuertes la fórmula extrapola hacia arriba. Con una obra que no perdone, verificá el tiempo de concentración con el método de velocidades del NRCS (NEH-630, cap. 15).':
+    'On slopes this steep the formula extrapolates upwards. For a work that forgives nothing, check the time of concentration with the NRCS velocity method (NEH-630, chap. 15).',
+  'Tiempo de concentración ajustado ×{factor}: {sin} → {con} min':
+    'Time of concentration adjusted ×{factor}: {sin} → {con} min',
+  'Kirpich se calibró en cuencas con cauce definido, y el agua desparramada sobre el suelo tarda alrededor del doble. El factor es el publicado (FHWA HEC-22; Rossmiller 1980), no un ajuste nuestro. Si el recorrido de tu cuenca va por una cuneta, una zanja o un arroyito ya formado, el factor no corresponde y el tc real está más cerca del valor sin ajustar.':
+    'Kirpich was calibrated on catchments with a defined channel, and water spread over the ground takes about twice as long. The factor is the published one (FHWA HEC-22; Rossmiller 1980), not an adjustment of ours. If the path in your catchment runs along a roadside drain, a ditch or a small stream already formed, the factor does not apply and the real tc is closer to the unadjusted value.',
+  'CN {cn} elegido a mano · la cobertura satelital da {cnPredio}':
+    'CN {cn} chosen by hand · satellite land cover gives {cnPredio}',
+  'La cobertura que elegiste escurre MÁS que la que ve el satélite sobre el predio. Si la cuenca cae mayormente adentro del lote, revisá la cobertura; si viene de campos vecinos con otro uso, está bien que difieran.':
+    'The cover you chose runs off MORE than the one the satellite sees on the site. If most of the catchment falls inside the site, check the cover; if it comes from neighbouring land with another use, it is fine for them to differ.',
+  'La cobertura que elegiste escurre MENOS que la que ve el satélite sobre el predio. Si la cuenca cae mayormente adentro del lote, revisá la cobertura; si viene de campos vecinos con otro uso, está bien que difieran.':
+    'The cover you chose runs off LESS than the one the satellite sees on the site. If most of the catchment falls inside the site, check the cover; if it comes from neighbouring land with another use, it is fine for them to differ.',
+  'El pico sale de una ráfaga de {dur} min a {intensidad} mm/h':
+    'The peak flow comes from a {dur} min burst at {intensidad} mm/h',
+  'El volumen es de todo el evento de 24 h; el caudal pico, no: lo produce la ráfaga corta que coincide con el tiempo de concentración. Como el clima sólo da la lámina diaria, esa ráfaga se desagrega con la ley potencia P(d) = P(24h)·(d/24)^0,30, que es la aproximación empírica clásica. Si conseguís curvas IDF de una estación cercana, mandan ellas.':
+    'The volume is for the whole 24 h event; the peak flow is not: it is produced by the short burst that matches the time of concentration. As the climate only gives the daily depth, that burst is broken down with the power law P(d) = P(24h)·(d/24)^0.30, which is the classic empirical approximation. If you can get IDF curves from a nearby station, they prevail.',
+  'Acá el tc dio menos de {dur} min y se recortó ahí: abajo de eso la ley se dispara y daría una intensidad irreal.':
+    'Here the tc came out at less than {dur} min and was cut there: below that the law shoots up and would give an unreal intensity.',
+  'Suelo expansivo: este perfil tiene dos infiltraciones, no una':
+    'Expansive soil: this profile has two infiltration rates, not one',
+  'Puede ser suelo expansivo: serían dos infiltraciones, no una':
+    'May be expansive soil: there would be two infiltration rates, not one',
+  'Las grietas de contracción controlan la infiltración mientras están abiertas, incluso rellenas de material de la superficie (WRB 2022). Medido en el vertisol del ICRISAT: 76 mm/h en la primera media hora, 34 en la segunda, 4 en la segunda hora y 0,21 ± 0,1 después de 144 h. Un factor 360 entre el suelo agrietado y el sellado, y el CN describe uno de los dos estados. Para la tormenta de diseño el estado sellado es el que corresponde —un T10 o un T50 cae con el perfil ya húmedo y las grietas cerradas—, así que este caudal pico no cambia. Lo que sí queda sobreestimado es el coeficiente ANUAL que usa la represa: miralo en esa pestaña.':
+    'Shrinkage cracks control infiltration while they are open, even when filled with material from the surface (WRB 2022). Measured on the ICRISAT Vertisol: 76 mm/h in the first half hour, 34 in the second, 4 in the second hour and 0.21 ± 0.1 after 144 h. A factor of 360 between the cracked soil and the sealed one, and the CN describes one of the two states. For the design storm the sealed state is the right one —a T10 or a T50 falls with the profile already wet and the cracks closed—, so this peak flow does not change. What does end up overestimated is the ANNUAL coefficient used by the dam: look at it in that tab.',
+  'CN en humedad antecedente media (AMC II)': 'CN at average antecedent moisture (AMC II)',
+  'El método asume el suelo en estado medio al empezar a llover. Si el aguacero cae sobre suelo ya saturado —dos días de lluvia seguidos— el escurrimiento real puede ser cerca del doble. Para obras que no perdonan, dimensioná con la tormenta de mayor recurrencia.':
+    'The method assumes the soil is in an average state when it starts to rain. If the downpour falls on soil that is already saturated —two days of rain in a row— the real runoff can be close to double. For works that forgive nothing, size with the storm of the longest return period.',
+  'Sin clima cargado no hay balance': 'Without climate loaded there is no balance',
+  'La simulación necesita la lluvia y la evapotranspiración mes a mes. Cargá la pestaña Clima.':
+    'The simulation needs rainfall and evapotranspiration month by month. Load the Climate tab.',
+  'Infiltración del vaso asumida en {mm} mm/día':
+    'Infiltration of the reservoir basin assumed at {mm} mm/day',
+  'Es el valor típico de un vaso en suelo medio. Analizá el suelo (pestaña Suelo) y sabrás si el terreno retiene o si hay que impermeabilizar: entre un vaso arcilloso y uno arenoso, la pérdida cambia de 1 a 10.':
+    'It is the typical value for a basin in a medium soil. Analyse the soil (Soil tab) and you will know whether the land holds water or has to be sealed: between a clay basin and a sandy one, the loss changes from 1 to 10.',
+  'Suelo grupo A (arenoso): el vaso pierde agua': 'Group A soil (sandy): the basin loses water',
+  'Con {mm} mm/día el modelo está siendo optimista para un suelo así — es de los que se vacían solos. Contá con impermeabilizar (arcilla compactada, bentonita o membrana) o subí la infiltración a 8–15 mm/día para ver el caso realista.':
+    'With {mm} mm/day the model is being optimistic for a soil like this — it is one of those that empty on their own. Count on sealing it (compacted clay, bentonite or liner) or raise infiltration to 8–15 mm/day to see the realistic case.',
+  'Suelo grupo B: vaso medianamente permeable': 'Group B soil: moderately permeable basin',
+  '{mm} mm/día es razonable, pero es el parámetro más incierto de toda la simulación. Si la represa es clave, hacé un pozo de infiltración en el sitio antes de excavar.':
+    '{mm} mm/day is reasonable, but it is the most uncertain parameter in the whole simulation. If the dam is key, dig an infiltration test pit on the site before excavating.',
+  'Suelo grupo {grupo}: buen vaso': 'Group {grupo} soil: good basin',
+  'Los suelos pesados retienen: la infiltración cargada probablemente esté del lado conservador. Lo mismo que hace bueno al vaso hace mala la infiltración de la cuenca — por eso también escurre más y la llena antes.':
+    'Heavy soils hold water: the infiltration entered is probably on the conservative side. The same thing that makes the basin good makes the infiltration of the catchment poor — that is also why it runs off more and fills it sooner.',
+  'Área de aporte puesta a mano ({ha} ha)': 'Contributing area entered by hand ({ha} ha)',
+  'Todo el llenado sale de ese número: si está al doble, la represa "aguanta" en la pantalla y se seca en el campo. Marcá la cuenca en la pestaña Cuenca o desde el muro para que la calcule el relieve.':
+    'All the filling comes from that number: if it is twice what it should be, the dam "holds" on screen and dries out on the ground. Mark the catchment in the Catchment tab or from the wall so that the terrain calculates it.',
+  'El balance corre sobre el año promedio': 'The balance runs on the average year',
+  'Son las normales mensuales, no una serie de años. Un año seco real cae bastante por debajo de esta curva: si la confiabilidad da justa en el año medio, en el año seco no alcanza. Miralo como el mejor caso razonable.':
+    'These are the monthly normals, not a series of years. A real dry year falls well below this curve: if reliability is tight in the average year, in the dry year it is not enough. See it as the best reasonable case.',
+  'Suelo expansivo: el aporte anual está sobreestimado':
+    'Expansive soil: the annual inflow is overestimated',
+  'Puede ser suelo expansivo, y entonces el aporte anual está sobreestimado':
+    'May be expansive soil, and then the annual inflow is overestimated',
+  'No cambia el vaso —un suelo así retiene—: cambia el agua que llega. Lo que hay que hacer es bajar el coeficiente a mano hacia el extremo inferior y ver si la represa sigue aguantando; si no aguanta, el dato que decide no es un pozo de infiltración sino el escurrimiento medido de una temporada en el mismo predio.':
+    'The basin does not change —a soil like this holds water—: what changes is the water that arrives. What to do is lower the coefficient by hand towards the lower end and see whether the dam still holds; if it does not, the figure that decides is not an infiltration test pit but runoff measured over one season on the site itself.',
+  'Acá el coeficiente de escorrentía es ANUAL': 'Here the runoff coefficient is ANNUAL',
+  'Es la fracción de la lluvia del año que llega al vaso, y es bastante menor que el coeficiente de un aguacero (el que usan Swales y Cuenca). No los mezcles: con el de evento, la represa se llenaría en la pantalla tres veces de más.':
+    'It is the fraction of the year\'s rain that reaches the basin, and it is much lower than the coefficient of a downpour (the one used by Swales and Catchment). Do not mix them up: with the event one, the dam would fill three times too much on screen.',
+  'Sin cobertura: el mapa es puro relieve': 'No land cover: the map is terrain alone',
+  'Con pendiente y flujo solos, un monte cerrado y un barbecho en la misma ladera se pintan igual. Cargá Cobertura y entra el factor C de la USLE, que es el que más mueve la erosión real.':
+    'With slope and flow alone, dense woodland and fallow on the same hillside are painted the same. Load Land cover and the C factor of the USLE comes in, which is the one that moves real erosion the most.',
+  'La cobertura entra como magnitud, no como dibujo':
+    'Land cover comes in as a magnitude, not as a drawing',
+  'WorldCover llega como porcentajes del predio, no celda por celda, así que C corre los umbrales de severidad para todo el lote — no puede señalar cuál rincón está pelado.':
+    'WorldCover arrives as percentages of the site, not cell by cell, so C shifts the severity thresholds for the whole site — it cannot point out which corner is bare.',
+  'El mapa es relativo a ESTE predio': 'The map is relative to THIS site',
+  'El índice se normaliza contra el propio terreno, así que siempre va a haber celdas en rojo aunque el lote entero sea suave (y al revés). Sirve para decidir dónde proteger primero adentro del predio, no para comparar un campo con otro.':
+    'The index is normalised against the land itself, so there will always be red cells even if the whole site is gentle (and vice versa). It is for deciding where to protect first within the site, not for comparing one piece of land with another.',
+  'La pérdida en t/ha/año es una banda, no un número':
+    'The loss in t/ha/year is a band, not a number',
+  'A = R·K·LS·C·P. La erosividad R sale de una regresión global sobre la lluvia anual{lluvia}, K de la tabla de valores típicos por textura corregida por materia orgánica, y LS de la pendiente media y la longitud de ladera de cada clase sobre el DEM.':
+    'A = R·K·LS·C·P. The erosivity R comes from a global regression on annual rainfall{lluvia}, K from the table of typical values by texture corrected for organic matter, and LS from the mean slope and the slope length of each class on the DEM.',
+  'A = R·K·LS·C·P. La erosividad R sale de una regresión global sobre la lluvia anual{lluvia}, K de la tabla de valores típicos por textura ({textura}) corregida por materia orgánica, y LS de la pendiente media y la longitud de ladera de cada clase sobre el DEM.':
+    'A = R·K·LS·C·P. The erosivity R comes from a global regression on annual rainfall{lluvia}, K from the table of typical values by texture ({textura}) corrected for organic matter, and LS from the mean slope and the slope length of each class on the DEM.',
+  'Por eso se muestra una banda de ×÷2: sirve para saber si estás arriba o abajo de la tolerancia, no para llevar al papel.':
+    'That is why a ×÷2 band is shown: it is for knowing whether you are above or below the tolerance, not for putting on paper.',
+  'Se asume P = 1: sin prácticas de conservación': 'P = 1 is assumed: no conservation practices',
+  'La app no sabe si hay terrazas, siembra en contorno o fajas. Si las hay, la pérdida real es menor —hasta la mitad con contorno en pendientes medias—. Se asume que no, porque suponer que sí subestimaría, que es el error caro.':
+    'The app does not know whether there are terraces, contour sowing or strips. If there are, the real loss is lower —down to half with contouring on medium slopes—. It is assumed that there are none, because assuming there are would underestimate, which is the expensive error.',
+  'Índice de relieve y cobertura, no USLE completa': 'Terrain and cover index, not the full USLE',
+  'Falta la erodabilidad del suelo (K) y las prácticas de conservación (P). Tu suelo es {textura}: los limosos se van con mucha menos energía que los arcillosos, así que la misma ladera puede erosionar bastante más o menos que lo que muestra el mapa. Cargá Clima y se completa la USLE con la pérdida en t/ha/año.':
+    'Soil erodibility (K) and conservation practices (P) are missing. Your soil is {textura}: silty soils wash away with much less energy than clay ones, so the same hillside can erode much more or much less than the map shows. Load Climate and the USLE is completed with the loss in t/ha/year.',
+  'Falta la erodabilidad del suelo (K) y las prácticas de conservación (P). Un suelo limoso se va con mucha menos energía que uno arcilloso sobre la misma pendiente. Con Clima y Suelo cargados, la app cierra la USLE y estima la pérdida en t/ha/año.':
+    'Soil erodibility (K) and conservation practices (P) are missing. A silty soil washes away with much less energy than a clay one on the same slope. With Climate and Soil loaded, the app completes the USLE and estimates the loss in t/ha/year.',
+  'El tiempo de vaciado de la zanja sale de un solo Ksat y este suelo tiene dos: medido en el mismo vertisol, {agrietado} mm/h en la primera media hora contra {sellado} mm/h después de 144 horas, un factor 360 entre el suelo agrietado y el sellado.':
+    'The emptying time of the ditch comes from a single Ksat and this soil has two: measured on the same Vertisol, {agrietado} mm/h in the first half hour against {sellado} mm/h after 144 hours, a factor of 360 between the cracked soil and the sealed one.',
+  'Cargá el suelo y el panel puede poner el vaciado entre los dos extremos.':
+    'Load the soil and the panel can place the emptying time between the two ends.',
+  'El perfil de acá declara {ksat} mm/h, así que la misma zanja se vaciaría unas {rapido} veces más rápido con el suelo recién agrietado. El número que muestra el panel no es ninguno de los dos.':
+    'The profile here declares {ksat} mm/h, so the same ditch would empty about {rapido} times faster with the soil freshly cracked. The number the panel shows is neither of the two.',
+  'El perfil de acá declara {ksat} mm/h, así que la misma zanja se vaciaría unas {lento} veces más lento con el perfil húmedo y las grietas cerradas. El número que muestra el panel no es ninguno de los dos.':
+    'The profile here declares {ksat} mm/h, so the same ditch would empty about {lento} times slower with the profile wet and the cracks closed. The number the panel shows is neither of the two.',
+  'El perfil de acá declara {ksat} mm/h, así que la misma zanja se vaciaría unas {rapido} veces más rápido con el suelo recién agrietado y unas {lento} veces más lento con el perfil húmedo y las grietas cerradas. El número que muestra el panel no es ninguno de los dos.':
+    'The profile here declares {ksat} mm/h, so the same ditch would empty about {rapido} times faster with the soil freshly cracked and about {lento} times slower with the profile wet and the cracks closed. The number the panel shows is neither of the two.',
+  'El diseño publicado para este suelo no es una zanja a nivel: es un camellón ancho con el surco a pendiente, entre {min} y {max} %, que termina en desagües de parcela y cauces empastados. El surco está ahí para sacar el exceso y evitar el encharcamiento, y el lomo del camellón es el que conserva humedad. En el altiplano etíope el mismo camellón sólo rindió más donde la lluvia era alta: en el año seco del ensayo no hubo diferencia, justamente porque no hubo exceso que drenar.':
+    'The published design for this soil is not a level ditch: it is a graded broadbed and furrow, between {min} and {max}%, ending in field drains and grassed waterways. The furrow is there to take out the excess and avoid waterlogging, and the top of the broadbed is what keeps moisture. In the Ethiopian highlands the same broadbed only yielded more where rainfall was high: in the dry year of the trial there was no difference, precisely because there was no excess to drain.',
+  'Suelo expansivo: la zanja a nivel no es la obra que se publica para este suelo':
+    'Expansive soil: a level ditch is not the work published for this soil',
+  'Puede ser suelo expansivo, y entonces la zanja a nivel no es la obra':
+    'May be expansive soil, and then a level ditch is not the right work',
+  'Lo que corresponde no es borrar la zanja sino decidirla por el clima y por el destino del agua. Si el limitante es la seca hay poco que juntar: en los años de menos de 500 mm el escurrimiento medido no llegó al 2 %. Si la lluvia se concentra, el riesgo es el contrario —agua parada sobre un perfil que ya está lleno—, y ahí el surco va con pendiente y termina en un cauce empastado, no cerrado a nivel. El dato que decide no es un ensayo de infiltración puntual, que daría cualquiera de los dos valores según el día, sino el escurrimiento medido de una temporada en el mismo predio.':
+    'The answer is not to delete the ditch but to decide it by the climate and by where the water goes. If the limiting factor is drought there is little to collect: in years under 500 mm the measured runoff did not reach 2%. If the rain is concentrated, the risk is the opposite —standing water on a profile that is already full—, and there the furrow is graded and ends in a grassed waterway, not closed and level. The figure that decides is not a spot infiltration test, which would give either of the two values depending on the day, but runoff measured over one season on the site itself.',
+  'Suelo expansivo: el surco necesita más pendiente que el piso del estándar':
+    'Expansive soil: the furrow needs more slope than the floor of the standard',
+  'Puede ser suelo expansivo, y entonces el surco necesita más pendiente':
+    'May be expansive soil, and then the furrow needs more slope',
+  'El patrón de líneas clave mueve el agua con una deriva, así que la geometría no es el problema acá: es la misma idea que el surco del camellón. El problema sería leerlo como obra de retención.':
+    'The keyline pattern moves water with a drift, so geometry is not the problem here: it is the same idea as the furrow of the broadbed. The problem would be reading it as a water-holding work.',
+  'Esa banda de {min} a {max} % es de dos a cuatro veces el piso de {piso} % que la app ya le aplica a cualquier suelo de infiltración lenta.':
+    'That band of {min} to {max}% is two to four times the {piso}% floor the app already applies to any slow-infiltration soil.',
+  'El techo de la deriva es la mitad de la pendiente del terreno, así que para que la banda llegue al {max} % del diseño publicado hace falta un {necesaria} % de pendiente. Generá el patrón y el panel compara la banda de acá contra esa.':
+    'The limit on drift is half the land slope, so for the band to reach the {max}% of the published design a {necesaria}% slope is needed. Generate the pattern and the panel compares the band here with that one.',
+  'Acá el techo de la banda es {techo} % y no llega ni al piso de {min} % de ese diseño: con esta pendiente de terreno el surco no puede drenar como el diseño pide, porque el techo es la mitad de la pendiente y harían falta {necesaria} % para llegar al extremo superior. En un terreno así de plano la herramienta no es el patrón de cultivo sino el desagüe de parcela.':
+    'Here the limit of the band is {techo}% and it does not even reach the {min}% floor of that design: with this land slope the furrow cannot drain as the design asks, because the limit is half the slope and it would take {necesaria}% to reach the upper end. On land this flat the tool is not the cultivation pattern but the field drain.',
+  'Acá el techo de la banda es {techo} %, así que entra en la mitad baja de la banda publicada: el surco puede drenar, pero sin margen. Llevalo al techo y no al piso.':
+    'Here the limit of the band is {techo}%, so it falls in the lower half of the published band: the furrow can drain, but with no margin. Take it to the limit and not to the floor.',
+  'Acá el techo de la banda es {techo} %, así que la banda publicada entra entera: apuntá al {min} a {max} % y no al piso de {piso} % del estándar.':
+    'Here the limit of the band is {techo}%, so the published band fits entirely: aim for {min} to {max}% and not for the {piso}% floor of the standard.',
+  'Y lo que el arado de cincel busca —abrir el perfil en profundidad— acá lo hace la contracción sola en cada estación seca: son grietas de 0,5 cm o más que abren y cierran con el agua y que, dice WRB, controlan la infiltración y la percolación incluso rellenas de material de la superficie. Eso es una consecuencia de la definición y no una medición: ensayos de arado Yeomans sobre vertisol no se encontraron publicados, así que el beneficio de pasarlo no se puede dar por hecho ni descartar.':
+    'And what the chisel plough is after —opening the profile in depth— is done here by shrinkage alone every dry season: these are cracks of 0.5 cm or more that open and close with the water and that, says WRB, control infiltration and percolation even when filled with material from the surface. That is a consequence of the definition and not a measurement: no published trials of the Yeomans plough on Vertisols were found, so the benefit of using it can be neither taken for granted nor ruled out.',
+  'Acá {obra} puede ser exactamente el error': 'Here {obra} may be exactly the mistake',
+  'En este paisaje el objetivo correcto no es interceptar el escurrimiento: es no interrumpirlo.':
+    'In this landscape the right aim is not to intercept runoff: it is not to interrupt it.',
+  'Lo dice el relevamiento oficial de la región, no acequia: {fuente}':
+    'The official survey of the region says so, not acequia: {fuente}',
+  'La geometría que la app calcula está bien calculada; lo que está en discusión es si la obra corresponde. Y esto vale para el paisaje que el relevamiento describe —una planicie de lámina con vegetación en bandas—, no para cualquier punto de la ecorregión: si estás en una quebrada o en un pie de sierra del mismo polígono, el mecanismo es otro.':
+    'The geometry the app calculates is calculated correctly; what is in question is whether the work is the right one. And this holds for the landscape the survey describes —a sheet-flow plain with banded vegetation—, not for any point in the ecoregion: if you are in a ravine or at the foot of a range within the same polygon, the mechanism is another.',
+  'un predio': 'a site',
+  'una cuenca': 'a catchment',
+  'un espejo de agua': 'a water body',
+
+  // ── 2d-25 · La cortina rompevientos: la pantalla y su motor ─────────────────
+  'Franja multiestrato de árboles y arbustos (varias alturas) que frena el viento de forma porosa. Diseñá su *ancho* y *altura* y el sistema calcula los metros de protección a sotavento.':
+    'A multi-layer strip of trees and shrubs (several heights) that slows the wind porously. Design its *width* and *height* and the system calculates the metres of protection to leeward.',
+  'Cargá el terreno (al menos 3 mojones) para diseñar cortinas.':
+    'Load the land (at least 3 markers) to design windbreaks.',
+  'Ancho de la franja': 'Width of the strip',
+  'Cuántos metros de ancho ocupa la plantación (varias hileras).':
+    'How many metres wide the planting is (several rows).',
+  'Altura a la madurez (estrato más alto)': 'Height at maturity (tallest layer)',
+  'Define el alcance del reparo: la protección llega a ~{factor}× la altura.':
+    'Defines the reach of the shelter: protection extends to ~{factor}× the height.',
+  'Protección estimada a sotavento: *{alcance} m* (≈{factor}× la altura). Y para que el aire no dé la vuelta por las puntas, la cortina tendría que medir al menos *{largo} m* de largo.':
+    'Estimated protection to leeward: *{alcance} m* (≈{factor}× the height). And so that the air does not go around the ends, the windbreak should be at least *{largo} m* long.',
+  'Hacé clic en el mapa para marcar el *eje* de la cortina. *Enter* finaliza · *Esc* cancela.':
+    'Click on the map to mark the *axis* of the windbreak. *Enter* finishes · *Esc* cancels.',
+  'Cancelar dibujo': 'Cancel drawing',
+  'Sugerir': 'Suggest',
+  'Dibujar': 'Draw',
+  '«Sugerir» ubica la cortina aguas arriba de tu casa (zona 0) para protegerla del viento.':
+    '“Suggest” places the windbreak upwind of your house (zone 0) to protect it from the wind.',
+  '«Sugerir» ubica la cortina aguas arriba del centro del predio para protegerlo del viento; marcá la zona 0 en Master Plan para apuntar a la casa.':
+    '“Suggest” places the windbreak upwind of the centre of the site to protect it from the wind; mark zone 0 in Master Plan to aim at the house.',
+  'm de cortina': 'm of windbreak',
+  'm protegidos': 'm protected',
+  'ha resguardadas': 'ha sheltered',
+  'Franja de {ancho} m · altura {alto} m · reparo del viento que entra del {rumbo} ({az}°).':
+    'Strip of {ancho} m · height {alto} m · shelter from the wind coming from the {rumbo} ({az}°).',
+  'Ubicación sugerida — ajustala o redibujala.': 'Suggested location — adjust it or redraw it.',
+  'Le faltan *{falta} m* de largo para llegar a {veces} veces su altura. Por debajo de eso el aire da la vuelta por las puntas, así que las *hectáreas resguardadas de arriba están sobreestimadas*.':
+    'It is *{falta} m* short of {veces} times its height in length. Below that the air goes around the ends, so the *sheltered hectares above are overestimated*.',
+  'Los tres estratos, y para qué sirve cada uno': 'The three layers, and what each one is for',
+  'Flora nativa de este ecosistema': 'Native flora of this ecosystem',
+  'Sale de la ficha del ecosistema del predio (pestaña Contexto), que no dice la altura de cada una: cuál va en cada estrato lo decide el vivero, no la app.':
+    'It comes from the profile of the site\'s ecosystem (Context tab), which does not say how tall each one grows: which goes in each layer is for the nursery to decide, not the app.',
+  'Las especies no se sugieren: la ficha del ecosistema de este predio todavía no trae flora nativa, y una lista de otra región no es una lista de nativas.':
+    'Species are not suggested: the profile of this site\'s ecosystem does not include native flora yet, and a list from another region is not a list of natives.',
+  'Orientativo — no elige el vivero real ni valida densidades. La protección es una estimación (≈{factor}× la altura, dentro de la banda de 10 a 30 que publica la literatura).':
+    'For guidance only — it does not choose the real nursery stock or validate densities. The protection is an estimate (≈{factor}× the height, within the band of 10 to 30 published in the literature).',
+  'Contra qué viento se orienta': 'Which wind it faces',
+  'Medido: el viento entra del *{rumbo}* ({az}°), promedio del trimestre más frío ({meses}).':
+    'Measured: the wind comes from the *{rumbo}* ({az}°), averaged over the coldest quarter ({meses}).',
+  'Medido: el viento entra del *{rumbo}* ({az}°), promedio del año, porque los meses fríos no traen dirección.':
+    'Measured: the wind comes from the *{rumbo}* ({az}°), averaged over the year, because the cold months carry no direction.',
+  'La rosa de esos meses está partida (concentración {r} de 1): entra por más de un lado, y una sola cortina no alcanza.':
+    'The wind rose of those months is split (concentration {r} out of 1): it comes from more than one side, and a single windbreak is not enough.',
+  'Concentración {r} de 1.': 'Concentration {r} out of 1.',
+  'No hay viento medido todavía. *Calculá el clima* o elegí abajo el rumbo del que entra. Sin una de las dos cosas la cortina no se dibuja: el default por hemisferio que había acá erraba por más de 130° en dos de los tres predios que la app tiene medidos.':
+    'There is no measured wind yet. *Calculate the climate* or choose below the direction it comes from. Without one of the two the windbreak is not drawn: the default by hemisphere that used to be here was off by more than 130° on two of the three sites the app has measured.',
+  'Corregilo si conocés el predio': 'Correct it if you know the site',
+  'Rumbo del que entra el viento': 'Direction the wind comes from',
+  'Usar el medido ({rumbo})': 'Use the measured one ({rumbo})',
+  'Elegí un rumbo…': 'Choose a direction…',
+  'Se usa el {elegido}, que elegiste vos, y no el {medido} que mide la serie.':
+    'The {elegido}, which you chose, is used and not the {medido} measured by the series.',
+  'Falta esto para poder sugerir o dibujar.': 'This is needed before you can suggest or draw.',
+  'Emergente (alto)': 'Emergent (tall)',
+  '12–20 m': '12–20 m',
+  'Fija la altura H de la barrera, que es lo que decide hasta dónde llega el reparo.':
+    'Sets the height H of the barrier, which is what decides how far the shelter reaches.',
+  'Dosel medio': 'Middle canopy',
+  '6–12 m': '6–12 m',
+  'Da la porosidad del cuerpo: una barrera cerrada genera remolinos y protege menos que una porosa.':
+    'Gives the porosity of the body: a closed barrier creates eddies and protects less than a porous one.',
+  'Arbustivo / borde': 'Shrub / edge',
+  '1–4 m': '1–4 m',
+  'Cierra el pie, por donde el aire se cuela y acelera. Es el estrato que falta cuando el caducifolio pierde la hoja.':
+    'Closes the foot, where the air slips through and speeds up. It is the layer that is missing when the deciduous trees lose their leaves.',
+
+  // ── 2d-26 · La sombra para el ganado: la pantalla y su motor ────────────────
+  'Sombra para el ganado': 'Shade for livestock',
+  'Ninguna de las categorías cargadas tiene superficie de sombra publicada en las tres tablas leídas, así que acá no hay número.':
+    'None of the categories loaded has a published shade area in the three tables read, so there is no number here.',
+  'Sombra que pide el rodeo': 'Shade the herd needs',
+  '({cabezas} cabezas)': '({cabezas} head)',
+  'La banda es de la fuente que las otras dos citan y la única que explica de dónde sale su tabla. Las otras dos publican *{arizona} m²* y *{nrcs} m²* para el mismo rodeo, y las dos se presentan como mínimo.':
+    'The band is from the source the other two cite and the only one that explains where its table comes from. The other two publish *{arizona} m²* and *{nrcs} m²* for the same herd, and both present themselves as a minimum.',
+  'Y lo que la misma publicación llama *óptimo* —{min}–{max} pies² por cabeza para vaca adulta a campo— son *{m2Min}–{m2Max} m²* para las {cabezas} adultas. El número más alto de la banda de arriba es el más bajo de este óptimo: no es un techo, es donde el óptimo empieza.':
+    'And what the same publication calls *optimum* —{min}–{max} ft² per head for an adult cow on range— is *{m2Min}–{m2Max} m²* for the {cabezas} adults. The highest number in the band above is the lowest of this optimum: it is not an upper limit, it is where the optimum starts.',
+  'Si se le da sombra al {pct} % del rodeo y no a todo —que es lo que la fuente pide como mínimo para animales de alta producción— son {min}–{max} m².':
+    'If shade is given to {pct}% of the herd and not to all of it —which is what the source asks for as a minimum for high-producing animals— it is {min}–{max} m².',
+  'Meses que la piden': 'Months that need it',
+  '(umbral {umbral}, {categoria})': '(threshold {umbral}, {categoria})',
+  '{piden} de {total}': '{piden} of {total}',
+  '{mes}: índice {thi} · máxima {tmax} °C · humedad a esa hora {rh} %':
+    '{mes}: index {thi} · maximum {tmax} °C · humidity at that hour {rh}%',
+  'El peor es {mes}, con índice {thi} —{margen} puntos arriba del umbral— con {tmax} °C de máxima media y {rh} % de humedad *a esa hora*.':
+    'The worst is {mes}, with index {thi} —{margen} points above the threshold— with a mean maximum of {tmax} °C and {rh}% humidity *at that hour*.',
+  'Con la humedad media del día ({rhMedia} %) el índice daría {thi}: ésa es la cuenta que sobreestima, porque la humedad baja justo cuando sube la temperatura.':
+    'With the mean humidity of the day ({rhMedia}%) the index would give {thi}: that is the calculation that overestimates, because humidity drops just when the temperature rises.',
+  'Para decir en qué meses hace falta hay que cargar el clima del predio.':
+    'To say in which months it is needed, the site climate has to be loaded.',
+  'Con qué se hace esa sombra': 'What to make that shade with',
+  'Sombras de {ancho} × {largo} pies': 'Shades of {ancho} × {largo} ft',
+  'de {m2} m²': 'of {m2} m²',
+  'O de {ancho} × {largo} pies': 'Or of {ancho} × {largo} ft',
+  'Los dos topes son publicados y miden cosas distintas: uno es lo que resiste el marco de caño y el otro lo que una persona puede mover entre potreros.':
+    'Both limits are published and they measure different things: one is what the pipe frame withstands and the other what a person can move between paddocks.',
+  'La tela tiene que cortar al menos el {pct} % de la luz; bien hecha, la sombra portátil baja la carga térmica del animal entre {min} y {max} %.':
+    'The cloth has to cut at least {pct}% of the light; well made, portable shade lowers the heat load on the animal by between {min} and {max}%.',
+  'O *{min}–{max} árboles* de copa madura de {copa} m ({area} m² cada uno)':
+    'Or *{min}–{max} trees* with a mature canopy of {copa} m ({area} m² each)',
+  'Dónde cae la sombra en {mes}': 'Where the shade falls in {mes}',
+  'altura del techo': 'roof height',
+  'Al mediodía solar el sol está a {elevacion}° y la sombra queda *{corrimiento}* corrida.':
+    'At solar noon the sun is at {elevacion}° and the shade is shifted by *{corrimiento}*.',
+  'Tres horas después el sol está a {elevacion}° y la sombra está a *{corrimiento}*, hacia el este.':
+    'Three hours later the sun is at {elevacion}° and the shade is *{corrimiento}* away, towards the east.',
+  'La máxima de temperatura del aire llega después del mediodía, así que la sombra que el animal usa es la segunda: si el techo es angosto, a esa hora no está debajo de la estructura.':
+    'The maximum air temperature comes after midday, so the shade the animal uses is the second one: if the roof is narrow, at that hour the animal is not under the structure.',
+  'La altura mínima libre que publica la fuente para esta hacienda es {m} m, y no es por la cabeza del animal: es para que el aire corra.':
+    'The minimum clear height published by the source for this livestock is {m} m, and it is not for the animal\'s head: it is so that the air can flow.',
+  'Dónde va': 'Where it goes',
+  'qué hay que mirar con cuidado acá': 'what to look at carefully here',
+  'Fuentes: {citas}': 'Sources: {citas}',
+  'Ninguna de las tres tablas leídas publica una superficie de sombra para ovinos. Las fuentes coinciden en que la oveja y la cabra toleran el calor mejor que el bovino, pero eso no es un número: acá no se inventa uno y los ovinos se cuentan aparte.':
+    'None of the three tables read publishes a shade area for sheep. The sources agree that sheep and goats tolerate heat better than cattle, but that is not a number: none is made up here and sheep are counted separately.',
+  '«{categoria}» no tiene fila en ninguna de las tres tablas, así que no entra en la superficie y se cuenta aparte.':
+    '“{categoria}” has no row in any of the three tables, so it does not go into the area and is counted separately.',
+  'La norma de la NRCS no tiene fila para «{categoria}»; en su columna se usó el techo de AEN-99.':
+    'The NRCS standard has no row for “{categoria}”; the upper end of AEN-99 was used in its column.',
+  'La tabla de Arizona no tiene fila para «{categoria}»; en su columna se usó el piso de AEN-99.':
+    'The Arizona table has no row for “{categoria}”; the lower end of AEN-99 was used in its column.',
+  '{categoria}: {nota}': '{categoria}: {nota}',
+  'Ojo con leer el número más alto como un techo: la tabla de diseño es, según su propia fuente, el {pct} % del óptimo, y ese {pct} % cierra en el extremo de abajo del óptimo ({optimo} × 0,75 = {piso} pies²) y no en el de arriba, donde daría {esperado} pies² y la tabla dice {techo}. El techo de la tabla es el piso del óptimo.':
+    'Careful with reading the highest number as an upper limit: the design table is, according to its own source, {pct}% of the optimum, and that {pct}% matches at the lower end of the optimum ({optimo} × 0.75 = {piso} ft²) and not at the upper one, where it would give {esperado} ft² and the table says {techo}. The top of the table is the bottom of the optimum.',
+  'Las otras dos tablas no coinciden entre sí: {bajo} m² contra {alto} m² (un factor {factor}), y las dos se presentan como mínimo.':
+    'The other two tables do not agree with each other: {bajo} m² against {alto} m² (a factor of {factor}), and both present themselves as a minimum.',
+  'La superficie no es sólo para que entren: si el ganado se apiña bajo una sombra chica se corta el movimiento de aire, que es la mitad del enfriamiento. Por eso el número es por cabeza y no por rodeo.':
+    'The area is not just so that they fit: if the livestock crowd under a small shade the air movement is cut, and that is half of the cooling. That is why the number is per head and not per herd.',
+  'Los dos topes de unidad portátil que publican las fuentes difieren {veces} veces: {anchoManejo} × {largoManejo} pies por manejo (lo que se puede mover) y {anchoMarco} × {largoMarco} pies por estructura (lo que resiste el marco).':
+    'The two limits for a portable unit published by the sources differ by {veces} times: {anchoManejo} × {largoManejo} ft for handling (what can be moved) and {anchoMarco} × {largoMarco} ft for structure (what the frame withstands).',
+  'La tela tiene que cortar al menos el {pct} % de la luz, y la estructura portátil se mueve de lugar cada tanto: si se queda, abajo no hay más pasto y hay barro.':
+    'The cloth has to cut at least {pct}% of the light, and the portable structure is moved every so often: if it stays, there is no grass left underneath and there is mud.',
+  'El ganado prefiere la sombra de árbol a la construida, y ahí está la trampa: si los árboles no alcanzan para el rodeo, el ganado se amontona abajo, compacta, deja las raíces a la vista y los árboles se mueren. Poner de menos no da menos sombra: da menos árboles.':
+    'Livestock prefer tree shade to built shade, and there lies the trap: if the trees are not enough for the herd, the animals crowd underneath, compact the soil, expose the roots and the trees die. Providing too few does not give less shade: it gives fewer trees.',
+  'La cuenta vale para copa madura. Un monte recién plantado no da esta sombra por años, y mientras tanto hace falta otra.':
+    'The calculation holds for a mature canopy. Newly planted trees do not give this shade for years, and meanwhile another one is needed.',
+  'El punto de rocío del mes es mayor que la máxima media, que no puede ser: la humedad quedó topeada en 100 % y el índice es el peor caso.':
+    'The dew point of the month is higher than the mean maximum, which cannot be: humidity was capped at 100% and the index is the worst case.',
+  'Este mes no trae punto de rocío, así que se usó la humedad relativa media de las 24 horas. A la hora de más calor la humedad real es menor, así que el índice sale alto: el error va para el lado de pedir más sombra.':
+    'This month has no dew point, so the 24-hour mean relative humidity was used. At the hottest hour the real humidity is lower, so the index comes out high: the error goes towards asking for more shade.',
+  'Sólo {n} de los 12 meses traen humedad; los otros quedaron sin índice.':
+    'Only {n} of the 12 months have humidity; the others have no index.',
+  'Hay meses calculados con la humedad media de las 24 horas en vez de la de la hora de calor: ésos salen altos.':
+    'Some months were calculated with the 24-hour mean humidity instead of the one at the hot hour: those come out high.',
+  'Ningún mes pasa el umbral de {umbral} para {categoria}. Eso no significa que la sombra no sirva: el índice es un promedio de días medios, y un día de ola de calor pasa el umbral igual. La sombra además corre al ganado del arroyo y reparte el pastoreo, que es razón suficiente.':
+    'No month goes over the threshold of {umbral} for {categoria}. That does not mean shade is useless: the index is an average of average days, and a heatwave day goes over the threshold all the same. Shade also draws the livestock away from the stream and spreads the grazing, which is reason enough.',
+  'Los doce meses pasan el umbral. Acá la sombra no es un refugio de verano: es parte de la infraestructura del campo.':
+    'All twelve months go over the threshold. Here shade is not a summer refuge: it is part of the infrastructure of the land.',
+  'El umbral está calibrado sobre razas británicas y continentales. Un rodeo cebú o cruza índica tolera más, y ninguna de las fuentes leídas publica un umbral corregido por raza.':
+    'The threshold is calibrated on British and continental breeds. A zebu herd or an indicine cross tolerates more, and none of the sources read publishes a threshold corrected by breed.',
+  'Esto sale de las medias mensuales del predio. Los días de ola de calor —que son los que matan animales— no están acá: están en los extremos de la serie diaria.':
+    'This comes from the monthly means of the site. Heatwave days —which are the ones that kill animals— are not here: they are in the extremes of the daily series.',
+  'Hay novillos en engorde, y la fuente les da el umbral más bajo de las categorías de carne: manda el más sensible y no el promedio.':
+    'There are finishing steers, and the source gives them the lowest threshold of the beef categories: the most sensitive one governs and not the average.',
+  'Rodeo de carne. Si hubiera vacas de tambo en producción el umbral bajaría a {umbralTambo}, pero acequia todavía no tiene esa categoría.':
+    'Beef herd. If there were dairy cows in production the threshold would drop to {umbralTambo}, but acequia does not have that category yet.',
+  'La sombra de un techo plano tiene el área del techo sea cual sea la altura del sol: lo que cambia es dónde cae. Por eso la tabla publicada está en superficie de techo y no depende de la latitud.':
+    'The shade of a flat roof has the area of the roof whatever the height of the sun: what changes is where it falls. That is why the published table is in roof area and does not depend on latitude.',
+  'Al mediodía solar la sombra está casi debajo de la estructura. La máxima de temperatura del aire llega después, con el sol más bajo, y ahí la sombra ya está corrida hacia el este: si el techo es angosto, a esa hora el animal tiene que salirse de abajo para estar a la sombra.':
+    'At solar noon the shade is almost under the structure. The maximum air temperature comes later, with the sun lower, and by then the shade has shifted towards the east: if the roof is narrow, at that hour the animal has to step out from under it to be in the shade.',
+  'Eje largo {aCampo} a campo, para que la faja sombreada barra y el suelo de abajo se seque; {encierre} sólo si los animales quedan confinados debajo.':
+    'Long axis {aCampo} on range, so that the shaded strip sweeps across and the ground underneath dries; {encierre} only if the animals are confined underneath.',
+  'Este mes el sol no pasa el horizonte al mediodía en esta latitud: no hay sombra que calcular.':
+    'This month the sun does not rise above the horizon at midday at this latitude: there is no shade to calculate.',
+  'La sombra no va al lado del agua ni del bloque de sal, y eso es textual en las dos normas: la proximidad al agua y a los minerales se planifica «para crear el patrón de pastoreo que se busca». Juntar las tres cosas concentra el pisoteo, el estiércol y el sobrepastoreo en un solo lugar.':
+    'Shade does not go next to the water or the salt block, and that is word for word in both standards: closeness to water and minerals is planned “to create the desired grazing pattern”. Putting the three together concentrates trampling, manure and overgrazing in a single place.',
+  'Va, al contrario, a correr al rodeo de la costa del arroyo: con calor el ganado se mete al agua y a la ribera, y ahí es donde el campo pierde suelo y el agua se ensucia. Una sombra lejos del arroyo es una obra de calidad de agua.':
+    'It is there, on the contrary, to draw the herd away from the stream bank: in the heat livestock go into the water and the riparian strip, and that is where the land loses soil and the water gets dirty. Shade away from the stream is a water quality work.',
+  'A {superficial} m o más de cualquier agua superficial, {pozoArriba} m de un pozo que esté aguas arriba y {pozoAbajo} m de uno aguas abajo.':
+    'At {superficial} m or more from any surface water, {pozoArriba} m from a well that is upstream and {pozoAbajo} m from one downstream.',
+  'A {m} m o más de cualquier construcción que corte el aire. El alambrado no cuenta como obstrucción, salvo que impida llegar a la sombra.':
+    'At {m} m or more from any building that blocks the air. Fences do not count as an obstruction, unless they prevent access to the shade.',
+  'Sitio bien drenado; si no lo hay, que la sombra sea portátil. Y moverla cada tanto, porque abajo se termina el pasto.':
+    'A well-drained place; if there is none, make the shade portable. And move it every so often, because the grass underneath runs out.',
+  'Repartida por el potrero en vez de junta: un solo grupo de árboles en el medio de un potrero grande junta todo el estiércol y toda la compactación en un punto.':
+    'Spread over the paddock instead of together: a single group of trees in the middle of a large paddock collects all the manure and all the compaction at one point.',
+  'Ninguna de las fuentes leídas publica a qué distancia tiene que estar la sombra para que el rodeo la use. Lo que publican es a qué distancia tiene que estar el AGUA —más de {m} m y el pastoreo deja de ser parejo— y la regla de no pegar la sombra al agua. acequia no convierte eso en un radio de sombra: diría un número que nadie publicó.':
+    'None of the sources read publishes how close shade has to be for the herd to use it. What they publish is how close the WATER has to be —more than {m} m and grazing stops being even— and the rule of not putting the shade next to the water. acequia does not turn that into a shade radius: it would be stating a number nobody published.',
+  'Con los árboles hay un orden que la fuente marca y es fácil invertir: plantarlos del lado oeste del potrero, que es de donde viene el sol de la tarde.':
+    'With trees there is an order the source points out and that is easy to reverse: plant them on the west side of the paddock, which is where the afternoon sun comes from.',
+  'La vaca lactando produce más calor metabólico y es más sensible —AEN-99 lo dice— pero la tabla no tiene una fila aparte: el número es el de la vaca adulta.':
+    'A lactating cow produces more metabolic heat and is more sensitive —AEN-99 says so— but the table has no separate row: the number is that of the adult cow.',
+  'A 250 kg queda entre las dos filas de recría (181 y 363 kg); se lee la de arriba, que es la que no desprovee.':
+    'At 250 kg it falls between the two growing-stock rows (181 and 363 kg); the upper one is read, which is the one that does not under-provide.',
+  'A 200 kg está apenas arriba de los 181 kg de la fila; es la que corresponde.':
+    'At 200 kg it is just above the 181 kg of the row; that is the right one.',
+  'A 250 kg queda entre las dos filas de recría; se lee la de arriba.':
+    'At 250 kg it falls between the two growing-stock rows; the upper one is read.',
+  'A 430 kg pasa los 363 kg de la fila de novillo, así que se lee la del animal adulto.':
+    'At 430 kg it goes over the 363 kg of the steer row, so the one for the adult animal is read.',
+  'La tabla se termina en la vaca adulta y el toro pesa 700 kg. AEN-99 avisa que el animal más pesado es MÁS sensible al calor por la grasa de cobertura, así que este número es un piso y no el requerimiento.':
+    'The table ends at the adult cow and a bull weighs 700 kg. AEN-99 warns that a heavier animal is MORE sensitive to heat because of its fat cover, so this number is a floor and not the requirement.',
+  'La tabla no distingue edad en el equino.': 'The table does not distinguish age in horses.',
+  'La tabla no distingue edad en el equino; para un potrillo de 150 kg el número queda holgado.':
+    'The table does not distinguish age in horses; for a 150 kg foal the number is generous.',
+  'Arizona es la única de las tres que nombra a la cabra, y la agrupa con el cerdo en 10 pies². Virginia da 20 para el cerdo adulto: entre las dos hay un factor 2 para la misma fila.':
+    'Arizona is the only one of the three that names goats, and it groups them with pigs at 10 ft². Virginia gives 20 for the adult pig: between the two there is a factor of 2 for the same row.',
+  'Virginia publica 20 pies² para el cerdo adulto y Arizona 10 para «cerdo o cabra»: un factor 2 en la misma fila, y las dos se presentan como mínimo.':
+    'Virginia publishes 20 ft² for the adult pig and Arizona 10 for “pig or goat”: a factor of 2 in the same row, and both present themselves as a minimum.',
+  'Bovino de carne': 'Beef cattle',
+  'Bovino de carne en terminación': 'Beef cattle, finishing',
+  'Vaca de tambo en producción': 'Dairy cow in production',
+  'Vaquillona de tambo, hasta 1 año': 'Dairy heifer, up to 1 year',
+  'Vaquillona de tambo, de 1 a 2 años': 'Dairy heifer, 1 to 2 years',
+  'norte-sur': 'north-south',
+  'este-oeste': 'east-west',
+
   // ── 2d-27 · El calendario agroclimático: la pantalla y sus cuatro motores ───
   'Hortalizas de hoja': 'Leafy vegetables',
   'lechuga, espinaca, acelga, rúcula': 'lettuce, spinach, chard, rocket',
@@ -2661,6 +4523,330 @@ export const en: Catalogo = {
   'Fuente: {fuente}. Temperaturas promedio históricas — orientativas.':
     'Source: {fuente}. Historical average temperatures — indicative.',
 
+  // ── 2d-28 · Las 109 especies del catálogo productivo ────────────────────────
+  'Café arábigo': 'Arabica coffee',
+  'Quiere sombra: a pleno sol produce más años pero se agota antes.':
+    'Wants shade: in full sun it produces for more years but wears out sooner.',
+  'Cacao': 'Cacao',
+  'Sotobosque por naturaleza; no tolera sol directo ni estación seca larga.':
+    'An understorey plant by nature; it tolerates neither direct sun nor a long dry season.',
+  'Plátano (sombra temporaria)': 'Plantain (temporary shade)',
+  'Da sombra y cosecha desde el primer año mientras el dosel definitivo crece.':
+    'Gives shade and a harvest from the first year while the final canopy grows.',
+  'Plátano / banano': 'Plantain / banana',
+  'Exige agua pareja todo el año; el viento le rompe la hoja.':
+    'Needs even water all year; wind tears its leaves.',
+  'Guaba / pacay': 'Ice-cream bean',
+  'Sombra permanente que además fija nitrógeno y se poda para mulch.':
+    'Permanent shade that also fixes nitrogen and is pruned for mulch.',
+  'Yuca / mandioca': 'Cassava',
+  'Aguanta suelos pobres y sequía; se cosecha cuando hace falta, no en fecha.':
+    'Copes with poor soils and drought; harvested when needed, not on a date.',
+  'Maíz de ciclo corto': 'Short-season maize (corn)',
+  'Primer piso de la milpa: da el soporte a la trepadora.':
+    'First layer of the milpa: it gives the climber its support.',
+  'Poroto trepador': 'Climbing bean',
+  'Trepa el maíz y le devuelve nitrógeno; la milpa es un sistema, no dos cultivos.':
+    'Climbs the maize and gives it back nitrogen; the milpa is a system, not two crops.',
+  'Zapallo de guía': 'Trailing squash',
+  'Tapa el suelo entre las matas: menos maleza y menos evaporación.':
+    'Covers the soil between the plants: fewer weeds and less evaporation.',
+  'Canavalia': 'Jack bean',
+  'Leguminosa de verano para incorporar antes de floración.':
+    'Summer legume to turn in before flowering.',
+  'Caña de azúcar': 'Sugar cane',
+  'Rebrota de soca varios años; el problema no es plantarla sino que la cosecha quemada deja el suelo desnudo.':
+    'Ratoons for several years; the problem is not planting it but that burnt harvesting leaves the soil bare.',
+  'Arroz': 'Rice',
+  'De secano en tierra alta o inundado: el consumo de agua lo decide el sistema, no la planta.':
+    'Rainfed on high ground or flooded: water use is decided by the system, not the plant.',
+  'Maracuyá': 'Passion fruit',
+  'Trepadora de vida corta: da tres o cuatro años y se replanta; sin espaldera no hay cosecha.':
+    'Short-lived climber: it gives three or four years and is replanted; without a trellis there is no harvest.',
+  'Vainilla': 'Vanilla',
+  'Trepa un tutor vivo y se poliniza a mano: es cultivo de sotobosque, no de parcela abierta.':
+    'Climbs a living support and is pollinated by hand: it is an understorey crop, not one for an open field.',
+  'Nogal cafetero / laurel': 'Spanish elm (laurel)',
+  'Sombra del cafetal que además se cosecha como madera; se regenera sola de semilla.':
+    'Shade for the coffee that is also harvested as timber; it regenerates on its own from seed.',
+  'Pasto elefante': 'Elephant grass (Napier grass)',
+  'Corte y acarreo: mucha biomasa por hectárea para forraje o mulch, a cambio de exigir fertilidad.':
+    'Cut and carry: a lot of biomass per hectare for forage or mulch, in exchange for demanding fertility.',
+  'Crotalaria': 'Sunn hemp',
+  'Abono verde de verano que además baja la población de nematodos del suelo.':
+    'Summer green manure that also lowers the nematode population in the soil.',
+  'Açaí': 'Acai',
+  'Palma de várzea: aguanta el pie inundado meses, que es justo lo que mata a casi todo lo demás.':
+    'Floodplain palm: it copes with its foot under water for months, which is just what kills almost everything else.',
+  'Pupunha / chontaduro': 'Peach palm',
+  'Fruto y palmito del mismo pie, que rebrota: se cosecha sin voltear la planta.':
+    'Fruit and palm heart from the same plant, which resprouts: harvested without felling it.',
+  'Castaña de Brasil': 'Brazil nut',
+  'No se planta en cuadros: da en pie de bosque, con la abeja grande y el dosel alrededor.':
+    'Not planted in blocks: it bears in standing forest, with the large bee and the canopy around it.',
+  'Cocotero': 'Coconut palm',
+  'Banca arena y salpicadura salina: primera línea de costa donde no entra otra cosa.':
+    'Stands sand and salt spray: the first line of the coast where nothing else will go.',
+  'Ñame': 'Water yam',
+  'Tubérculo trepador: pide tutor y después guarda meses sin necesidad de frío.':
+    'Climbing tuber: it needs a support and then keeps for months without cold.',
+  'Taro / malanga': 'Taro / malanga',
+  'Se cultiva en pileta inundada: es el cultivo del suelo que la huerta descarta por mojado.':
+    'Grown in a flooded bed: it is the crop for the soil the vegetable garden rejects as too wet.',
+  'Árbol del pan': 'Breadfruit',
+  'Un árbol adulto da el almidón de una familia: despensa que no se vuelve a sembrar.':
+    'One adult tree gives a family\'s starch: a larder that is never sown again.',
+  'Maguey / agave': 'Maguey / agave',
+  'Borde vivo del metepantle: corta el viento, frena la erosión y da aguamiel.':
+    'Living edge of the metepantle: it cuts the wind, stops erosion and gives aguamiel.',
+  'Nopal': 'Prickly pear',
+  'Verdura, fruta y forraje de reserva en el año seco.':
+    'Vegetable, fruit and reserve forage in the dry year.',
+  'Sorgo': 'Sorghum',
+  'Donde el maíz se corta por seca, el sorgo todavía cierra ciclo.':
+    'Where maize is cut short by drought, sorghum still completes its cycle.',
+  'Mijo perla': 'Pearl millet',
+  'El cereal de las lluvias cortas: ciclo breve y raíz profunda.':
+    'The cereal of the short rains: a brief cycle and deep roots.',
+  'Madre de cacao': 'Gliricidia (quickstick)',
+  'Se planta de estaca, rebrota a la poda y el corte va al suelo como abono.':
+    'Planted from cuttings, it resprouts after pruning and the cut goes to the soil as manure.',
+  'Palta / aguacate': 'Avocado',
+  'Raíz superficial que se ahoga: el drenaje decide más que la lluvia.':
+    'Shallow roots that drown: drainage decides more than rainfall.',
+  'Amaranto / kiwicha': 'Grain amaranth',
+  'Grano de la milpa de altura: cierra ciclo con poca agua y la hoja se come tierna.':
+    'Grain of the highland milpa: it completes its cycle with little water and the leaf is eaten young.',
+  'Chía': 'Chia',
+  'Florece por día corto: sembrada fuera de fecha crece mucho y no grana.':
+    'Flowers under short days: sown out of season it grows a lot and sets no grain.',
+  'Chile / ají de secado': 'Drying chilli',
+  'Se seca al sol después de cosechar: pide el final del ciclo sin lluvia.':
+    'Dried in the sun after harvest: it needs the end of the cycle without rain.',
+  'Guandul / gandul': 'Pigeon pea',
+  'Arbusto leguminoso que da grano y sombra baja; la raíz rompe el piso duro.':
+    'Leguminous shrub that gives grain and low shade; its root breaks the hard pan.',
+  'Mezquite': 'Smooth mesquite',
+  'El algarrobo del altiplano: sombra, vaina de forraje y nitrógeno donde no llueve.':
+    'The mesquite of the Mexican highlands: shade, forage pods and nitrogen where it does not rain.',
+  'Mistol': 'Mistol',
+  'Fruta de secano del monte chaqueño; se aprovecha en arrope y en harina.':
+    'Rainfed fruit of the Chaco woodland; used in syrup and in flour.',
+  'Chañar': 'Chañar',
+  'Rebrota de raíz y arma cortina espinosa; el fruto llega en pleno verano seco.':
+    'Resprouts from the root and forms a thorny screen; the fruit comes in the middle of the dry summer.',
+  'Vetiver': 'Vetiver',
+  'Barrera viva en curva de nivel: raíz vertical de metros que no compite de costado.':
+    'Living barrier along the contour: vertical roots metres deep that do not compete sideways.',
+  'Umbú': 'Umbu',
+  'Guarda agua en tubérculos de raíz: da fruta en el año seco en que no da nada más.':
+    'Stores water in root tubers: it bears fruit in the dry year when nothing else does.',
+  'Sisal': 'Sisal',
+  'Fibra sin riego: se corta hoja por hoja durante años antes de que la planta se vaya en flor.':
+    'Fibre without irrigation: cut leaf by leaf for years before the plant runs to flower.',
+  'Caupí / poroto de vaca': 'Cowpea',
+  'Poroto de secano corto: cierra el ciclo con la lluvia que queda y deja nitrógeno.':
+    'Short rainfed bean: it completes its cycle with the rain that is left and leaves nitrogen.',
+  'Maní': 'Peanut (groundnut)',
+  'Fructifica bajo tierra: quiere suelo suelto, no el que se compacta con la máquina.':
+    'Fruits underground: it wants loose soil, not the kind that compacts under machinery.',
+  'Lablab / poroto chaucha': 'Lablab (hyacinth bean)',
+  'Fija nitrógeno, tapa el suelo y da grano y forraje; una vez prendido aguanta la seca.':
+    'Fixes nitrogen, covers the soil and gives grain and forage; once established it stands drought.',
+  'Poroto bambara': 'Bambara groundnut',
+  'Fructifica bajo tierra en suelo arenoso y pobre: da cosecha donde el maní ya no.':
+    'Fruits underground in poor, sandy soil: it gives a harvest where peanut no longer does.',
+  'Batata / camote': 'Sweet potato',
+  'Tapa el suelo mientras engorda raíz y se replanta de guía, sin semilla.':
+    'Covers the soil while its roots swell and is replanted from vines, without seed.',
+  'Sésamo / ajonjolí': 'Sesame',
+  'Aceite de cola de temporada: aguanta el calor seco que ya voltea al maíz.':
+    'A late-season oil crop: it stands the dry heat that already brings maize down.',
+  'Fija nitrógeno, pero sola se lleva el suelo: vale como rotación, no como sistema.':
+    'Fixes nitrogen, but on its own it takes the soil with it: it works as a rotation, not as a system.',
+  'Algodón': 'Cotton',
+  'Ciclo largo de calor; sin manejo de plaga se come todo el margen del año.':
+    'Long, hot cycle; without pest management it eats up the whole margin of the year.',
+  'Moringa': 'Moringa',
+  'Hoja comestible todo el año y rebrote rápido: se maneja podada, como forraje, no como árbol.':
+    'Edible leaves all year and fast regrowth: it is managed pruned, as forage, not as a tree.',
+  'Acacia de goma arábiga': 'Gum arabic acacia',
+  'Da goma en plena estación seca y fija nitrógeno donde la lluvia no llega a 400 mm.':
+    'Gives gum in the middle of the dry season and fixes nitrogen where rain does not reach 400 mm.',
+  'Lulo / naranjilla': 'Naranjilla (lulo)',
+  'Quiere media sombra y humedad pareja: a pleno sol se le quema la hoja.':
+    'Wants half shade and even moisture: in full sun its leaves burn.',
+  'Mora de Castilla': 'Andean blackberry',
+  'Se conduce en espaldera y se poda cada año; sin poda se cierra y deja de producir.':
+    'Trained on a trellis and pruned every year; without pruning it closes in and stops producing.',
+  'Uchuva / aguaymanto': 'Cape gooseberry',
+  'Perenne que conviene manejar como bienal: rinde dos años y después decae.':
+    'A perennial best managed as a biennial: it yields for two years and then declines.',
+  'Tomate de árbol': 'Tamarillo (tree tomato)',
+  'Raíz superficial y copa pesada: sin cortina de viento se tumba cargado.':
+    'Shallow roots and a heavy crown: without a windbreak it falls over when laden.',
+  'Arracacha': 'Arracacha',
+  'Ciclo de diez a doce meses: ocupa la parcela el año entero.':
+    'A cycle of ten to twelve months: it occupies the field all year.',
+  'Oca': 'Oca',
+  'Tuberiza por día corto, después de la papa: alarga la cosecha del año andino.':
+    'Forms tubers under short days, after the potato: it extends the harvest of the Andean year.',
+  'Ulluco / papa lisa': 'Ulluco',
+  'Aguanta la helada mejor que la papa, pero se guarda bastante menos tiempo.':
+    'Stands frost better than the potato, but keeps for much less time.',
+  'Tarwi / chocho': 'Andean lupin (tarwi)',
+  'Fija nitrógeno en altura y además da grano; el amargor se saca lavando, no cocinando.':
+    'Fixes nitrogen at altitude and gives grain too; the bitterness is removed by washing, not by cooking.',
+  'Necesita frío de invierno para florecer y aguanta la seca de verano.':
+    'Needs winter cold to flower and stands summer drought.',
+  'Vid': 'Grapevine',
+  'La calidad sale del déficit controlado, no del riego pleno.':
+    'Quality comes from a controlled deficit, not from full irrigation.',
+  'Almendro': 'Almond',
+  'Florece temprano: la helada tardía es el riesgo real, no el frío.':
+    'Flowers early: late frost is the real risk, not the cold.',
+  'Higuera': 'Fig',
+  'Se conforma con poco y da sombra de copa baja al ganado.':
+    'Makes do with little and gives livestock low-canopy shade.',
+  'Algarrobo europeo': 'Carob',
+  'Cortina de secano y vaina de forraje para el verano sin pasto.':
+    'Rainfed windbreak and forage pods for the summer without grass.',
+  'Veza': 'Common vetch',
+  'Cobertura de invierno bajo frutales: se siega antes del verano seco.':
+    'Winter cover under fruit trees: mown before the dry summer.',
+  'Alcornoque': 'Cork oak',
+  'Se saca corcho cada nueve años: la renta no es anual y el árbol queda en pie.':
+    'Cork is stripped every nine years: the income is not annual and the tree stays standing.',
+  'Encina': 'Holm oak',
+  'Dosel de la dehesa: bellota para el cerdo y sombra que le baja el golpe de agosto al pasto.':
+    'Canopy of the dehesa: acorns for the pigs and shade that softens the blow of August on the grass.',
+  'Lavanda': 'Lavender',
+  'Renta de secano en suelo pobre y calcáreo, donde el cereal ya no paga la labor.':
+    'Rainfed income on poor, limy soil, where cereal no longer pays for the work.',
+  'Garbanzo': 'Chickpea',
+  'Legumbre de invierno: vive de la humedad guardada en el perfil, no de la lluvia del ciclo.':
+    'Winter pulse: it lives on the moisture stored in the profile, not on the rain of its cycle.',
+  'Lenteja': 'Lentil',
+  'La más sobria de las legumbres de secano: se cosecha antes del primer golpe de calor.':
+    'The most sober of the rainfed pulses: harvested before the first hot spell.',
+  'Pistacho': 'Pistachio',
+  'Verano largo y seco con invierno frío; la humedad en floración le arruina el año entero.':
+    'Long, dry summer with a cold winter; humidity at flowering ruins its whole year.',
+  'Damasco / albaricoque': 'Apricot',
+  'Florece temprano: en valle con helada tardía se pierde la cosecha, no el árbol.':
+    'Flowers early: in a valley with late frost the harvest is lost, not the tree.',
+  'Azafrán': 'Saffron',
+  'Florece en otoño y se junta a mano flor por flor: renta altísima por hectárea, y jornal también.':
+    'Flowers in autumn and is picked by hand flower by flower: very high income per hectare, and very high labour too.',
+  'Manzano': 'Apple',
+  'Pide horas de frío: en invierno tibio no cuaja aunque el verano sobre.':
+    'Needs chill hours: in a mild winter it does not set fruit even if there is summer to spare.',
+  'Nogal': 'Walnut',
+  'Dosel de dehesa y madera; su hoja inhibe a la vecina de abajo.':
+    'Dehesa canopy and timber; its leaves inhibit the plant below.',
+  'Avellano': 'Hazel',
+  'Estrato medio de setos productivos; rebrota de cepa para leña.':
+    'Middle layer of productive hedges; it resprouts from the stump for firewood.',
+  'Trigo de invierno': 'Winter wheat',
+  'Se siembra en otoño y usa el agua del invierno; escapa a la seca de verano.':
+    'Sown in autumn, it uses the winter water; it escapes the summer drought.',
+  'La helada le quema la planta; el tubérculo aguanta si el suelo no congela.':
+    'Frost burns the plant; the tuber holds if the soil does not freeze.',
+  'Trébol blanco': 'White clover',
+  'Tapiz permanente entre frutales: fija nitrógeno y aguanta el pisoteo.':
+    'Permanent carpet between fruit trees: it fixes nitrogen and stands trampling.',
+  'Sauce mimbre': 'Osier',
+  'Cortina de bajo húmedo; se corta cada año y la vara se usa.':
+    'Screen for wet low ground; cut every year and the rods are used.',
+  'Yerba mate': 'Yerba mate',
+  'Nació de sotobosque: bajo dosel rinde menos por planta y el yerbal dura décadas más.':
+    'Born in the understorey: under a canopy it yields less per plant and the plantation lasts decades more.',
+  'Naranjo': 'Sweet orange',
+  'La helada arruina la fruta antes de matar el árbol: el bajo frío es el peor lugar del predio.':
+    'Frost ruins the fruit before it kills the tree: the cold hollow is the worst place on the site.',
+  'Durazno': 'Peach',
+  'Pide menos frío que el manzano, pero florece antes y por eso se hiela más seguido.':
+    'Needs less cold than the apple, but flowers earlier and so gets frosted more often.',
+  'Cerezo': 'Cherry',
+  'La lluvia sobre la fruta madura la parte: el riesgo es la primavera húmeda, no el invierno.':
+    'Rain on ripe fruit splits it: the risk is a wet spring, not the winter.',
+  'Avellano chileno': 'Chilean hazel',
+  'Estrato medio del bosque valdiviano: crece a la sombra del renoval y fructifica en otoño.':
+    'Middle layer of the Valdivian forest: it grows in the shade of young forest and fruits in autumn.',
+  'Avena': 'Oats',
+  'Cobertura de invierno que se pastorea o se rola: tapa el suelo hasta la siembra de verano.':
+    'Winter cover that is grazed or rolled: it covers the soil until summer sowing.',
+  'Raíz pivotante que busca agua profunda: entra donde el maíz ya no cierra el ciclo.':
+    'Taproot that seeks deep water: it fits where maize no longer completes its cycle.',
+  'Castaño': 'Sweet chestnut',
+  'Pan de monte: quiere suelo ácido y profundo, y no perdona ni la cal ni el pie encharcado.':
+    'Bread of the woods: it wants deep, acid soil, and forgives neither lime nor a waterlogged foot.',
+  'Colza': 'Oilseed rape (rapeseed)',
+  'Cabeza de rotación de invierno: corta el ciclo de enfermedad que arrastra el cereal.':
+    'Head of the winter rotation: it breaks the disease cycle that cereal carries along.',
+  'Remolacha azucarera': 'Sugar beet',
+  'Raíz de suelo profundo y sin piedra; si se entra a cosechar con lluvia queda compactado.':
+    'A root for deep, stone-free soil; if it is harvested in the rain the soil is left compacted.',
+  'Lúpulo': 'Hops',
+  'Trepa seis metros cada temporada sobre estructura fija: la inversión es el emparrado.':
+    'Climbs six metres every season on a fixed structure: the investment is the trellis.',
+  'Lino': 'Flax (linseed)',
+  'Fibra o aceite según variedad; el textil se arranca de raíz, no se siega.':
+    'Fibre or oil depending on the variety; the textile one is pulled up by the root, not mown.',
+  'Raigrás perenne': 'Perennial ryegrass',
+  'Pastura de rotación corta: responde al pisoteo y al nitrógeno como pocas, y pide los dos.':
+    'Short-rotation pasture: it responds to trampling and nitrogen like few others, and needs both.',
+  'Pecán': 'Pecan',
+  'Verano largo y caliente con agua: más al norte cuaja igual, pero no llega a llenar la nuez.':
+    'Long, hot summer with water: in a shorter one it still sets fruit, but never fills the nut.',
+  'Arce azucarero': 'Sugar maple',
+  'La savia sube cuando la noche hiela y el día deshiela: sin esa alternancia no hay zafra.':
+    'The sap rises when the night freezes and the day thaws: without that alternation there is no sugaring season.',
+  'Centeno': 'Rye',
+  'El cereal del suelo pobre y el invierno duro; también cobertura de otoño.':
+    'The cereal of poor soil and hard winters; also an autumn cover.',
+  'Cebada': 'Barley',
+  'Ciclo más corto que el trigo: entra donde el verano es breve.':
+    'A shorter cycle than wheat: it fits where summer is brief.',
+  'Quinoa': 'Quinoa',
+  'De altura y de salobre: aguanta lo que casi ningún grano aguanta.':
+    'For altitude and for saline ground: it stands what almost no grain stands.',
+  'Arándano': 'Blueberry',
+  'Quiere suelo ácido y mucho frío invernal; no se adapta al pH alto.':
+    'Wants acid soil and a lot of winter cold; it does not adapt to high pH.',
+  'Aliso': 'Common alder',
+  'Fija nitrógeno y sostiene la barranca del arroyo con la raíz.':
+    'Fixes nitrogen and holds the stream bank with its roots.',
+  'Alforfón / trigo sarraceno': 'Buckwheat',
+  'Setenta días en suelo pobre y ácido: tapa el hueco que deja un cultivo perdido.':
+    'Seventy days on poor, acid soil: it fills the gap left by a lost crop.',
+  'Espino amarillo': 'Sea buckthorn',
+  'Fija nitrógeno y sujeta duna o talud salino donde ningún frutal se queda parado.':
+    'Fixes nitrogen and holds a dune or a saline bank where no fruit tree stays standing.',
+  'Arroz salvaje / manoomin': 'Northern wild rice (manoomin)',
+  'Crece en lago poco hondo de agua limpia y se cosecha desde canoa: no es cultivo de tierra.':
+    'Grows in shallow lakes of clean water and is harvested from a canoe: it is not a crop for dry land.',
+  'Palmera datilera': 'Date palm',
+  'Dosel del oasis: los pies en el agua, la cabeza en el fuego del sol.':
+    'Canopy of the oasis: feet in the water, head in the fire of the sun.',
+  'Granado': 'Pomegranate',
+  'Segundo estrato del oasis, bajo la palmera y sobre la huerta.':
+    'Second layer of the oasis, under the palm and above the vegetable garden.',
+  'Raíz profunda y forraje de corte; en árido sólo cierra con riego.':
+    'Deep roots and forage for cutting; in arid land it only works with irrigation.',
+  'Algarrobo criollo': 'Algarrobo blanco',
+  'Sombra, vaina, madera y nitrógeno en el monte seco.':
+    'Shade, pods, timber and nitrogen in the dry woodland.',
+  'Cebolla': 'Onion',
+  'Bulbifica por largo del día: la variedad tiene que ser de la latitud.':
+    'Forms bulbs by day length: the variety has to be the right one for the latitude.',
+  'Tamarugo': 'Tamarugo',
+  'Vive de la napa salina, no de la lluvia: se planta donde hay agua abajo, no donde llueve.':
+    'Lives on saline groundwater, not on rain: it is planted where there is water below, not where it rains.',
+  'Trébol de Alejandría (berseem)': 'Berseem clover',
+  'Trébol de invierno bajo riego: cuatro cortes de forraje y nitrógeno antes del cultivo de verano.':
+    'Winter clover under irrigation: four cuts of forage and nitrogen before the summer crop.',
+
   // ── 2d-29 · La manguera móvil y las trampas de aire ─────────────────────────
   'Si el tramo final es manguera móvil': 'If the last stretch is a portable hose',
   'Una manguera no es un caño nuevo de catálogo. El único ensayo publicado que la midió da un coeficiente de rugosidad más desfavorable que el del caño, y la diferencia no es menor: la fórmula va a la potencia 1,852, así que pasar de {catalogo} a {medido} es un *21 % más de pérdida* sobre la misma manguera. Y el error está del lado peligroso: el número de catálogo hace parecer suficiente una manguera que no alcanza.':
@@ -2800,12 +4986,587 @@ export const en: Catalogo = {
   'El techo del sitio (Yp), según el agua que tuviera el perfil':
     'The site\'s upper limit (Yp), according to the water the profile held',
 
+  // ── 2d-33 · El master plan ──────────────────────────────────────────────────
+  'Sugerencias Master Plan': 'Master Plan suggestions',
+  'Marcá tu *zona 0* (casa / edificio principal) y el *punto de acceso* al terreno, declará el programa del predio con su superficie y el motor ubica las *viviendas y demás elementos* dentro del predio —en relación a la casa (zonas de permacultura)— y traza los *caminos* desde el acceso. Son sugerencias: creá zona, modificá o descartá.':
+    'Mark your *zone 0* (house / main building) and the *access point* to the land, declare the programme for the site with its area, and the engine places the *dwellings and other elements* within the site —in relation to the house (permaculture zones)— and draws the *roads* from the access. They are suggestions: create a zone, change them or discard them.',
+  'Primero calculá la *topografía* del predio: el motor la usa para ubicar todo.':
+    'First calculate the *topography* of the site: the engine uses it to place everything.',
+  'Herramientas relacionadas': 'Related tools',
+  'sol · viento · fuego': 'sun · wind · fire',
+  'captación · riego': 'harvesting · irrigation',
+  'Potreros': 'Paddocks',
+  'pastoreo rotativo': 'rotational grazing',
+  'El master plan ubica los elementos; estas herramientas complementan el diseño con sus propios análisis.':
+    'The master plan places the elements; these tools complete the design with their own analyses.',
+  'Zona 0 — casa / edificio principal': 'Zone 0 — house / main building',
+  'Quitar zona 0': 'Remove zone 0',
+  'Marcá el punto central de tu casa: el motor ubica todo lo demás en relación a esta referencia (zonas de permacultura).':
+    'Mark the central point of your house: the engine places everything else in relation to this reference (permaculture zones).',
+  'Reubicar zona 0': 'Relocate zone 0',
+  'Marcar zona 0 en el mapa': 'Mark zone 0 on the map',
+  'Punto de acceso al terreno': 'Access point to the land',
+  'Quitar acceso': 'Remove access',
+  'Marcá por dónde se entra al predio (tranquera / portón): los caminos del plan arrancan desde ahí.':
+    'Mark where you enter the site (gate): the roads in the plan start from there.',
+  'Reubicar acceso': 'Relocate access',
+  'Marcar acceso en el mapa': 'Mark access on the map',
+  'Cantidad': 'Quantity',
+  '¿Qué es?': 'What is it?',
+  'Cabezas': 'Head',
+  'Especie': 'Species',
+  'Hectáreas': 'Hectares',
+  'Ha a regar': 'Ha to irrigate',
+  'Superficie requerida: *{ha} ha*': 'Area required: *{ha} ha*',
+  ' · Predio: *{ha} ha*': ' · Site: *{ha} ha*',
+  ' — ⚠ el programa no entra completo en el predio':
+    ' — ⚠ the full programme does not fit on the site',
+  'Marcá la *zona 0* y el *punto de acceso* arriba para poder generar el master plan.':
+    'Mark *zone 0* and the *access point* above to be able to generate the master plan.',
+  'Marcá la *zona 0* arriba para poder generar el master plan.':
+    'Mark *zone 0* above to be able to generate the master plan.',
+  'Marcá el *punto de acceso* arriba para poder generar el master plan.':
+    'Mark the *access point* above to be able to generate the master plan.',
+  'Regenerar master plan': 'Regenerate master plan',
+  'Generar master plan': 'Generate master plan',
+  'Ubicaciones sugeridas': 'Suggested locations',
+  'Línea punteada en el mapa = sugerencia. «Crear zona» la convierte en zona editable.':
+    'Dashed line on the map = suggestion. “Create zone” turns it into an editable zone.',
+  '✓ Crear zona': '✓ Create zone',
+
+  // ── El dimensionado de cada ítem y el nombre del elemento ubicado. Cinco ────
+  '{cabezas} cab. {especie} ≈ {ev} EV ÷ {recept} EV/ha = {ha} ha':
+    '{cabezas} head {especie} ≈ {ev} EV ÷ {recept} EV/ha = {ha} ha',
+  '{ha} ha declaradas': '{ha} ha declared',
+  'riego de {ha} ha ≈ {m3} m³ → espejo {espejo} ha (prof. {prof} m)':
+    'irrigation of {ha} ha ≈ {m3} m³ → water surface {espejo} ha (depth {prof} m)',
+  '{n} × {m2} m² (huella + entorno)': '{n} × {m2} m² (footprint + surroundings)',
+  '{que}': '{que}',
+  '{que} {n}': '{que} {n}',
+  '{que} ({ha} ha)': '{que} ({ha} ha)',
+
+  // ── Por qué esa celda ganó: lo que el terreno tiene a favor o en contra. ────
+  'terreno casi plano': 'almost flat land',
+  'pendiente suave': 'gentle slope',
+  'pendiente alta': 'steep slope',
+  'fuera de drenajes': 'away from drainage lines',
+  'zona de escorrentía': 'runoff zone',
+  'ladera al {lado}, al sol': '{lado}-facing hillside, in the sun',
+  'ladera sombría': 'shaded hillside',
+  'cerca del acceso': 'close to the access',
+  'posición elevada protegida': 'sheltered high position',
+  'posición baja (humedad)': 'low position (moisture)',
+  'con vistas': 'with views',
+  'agua cercana sin riesgo': 'water nearby without risk',
+  'reparo del viento': 'shelter from the wind',
+  'alta captación de flujos': 'high flow collection',
+  'captación media': 'medium collection',
+  'poca acumulación': 'little accumulation',
+  'plano para excavar': 'flat for excavating',
+  'punto bajo natural': 'natural low point',
+  'apto pastizal': 'suitable for grassland',
+  'plano, apto maquinaria': 'flat, suitable for machinery',
+  'pendiente leve': 'slight slope',
+  'pendiente excesiva para cultivo': 'slope too steep for crops',
+  'a media ladera, sin heladas de fondo': 'mid-hillside, no valley-floor frosts',
+
+  // ── Y lo que tiene a favor o en contra el conjunto. «Junto a» existe en ─────
+  'a la distancia adecuada de la casa': 'at the right distance from the house',
+  'lejos de su zona ideal respecto de la casa': 'far from its ideal zone in relation to the house',
+  'junto a {que}': 'next to {que}',
+  'demasiado cerca de la casa': 'too close to the house',
+  '⚠ solo entró el {pct}% de la superficie requerida': '⚠ only {pct}% of the required area fitted',
+  'Bovino': 'Cattle',
+  'Ovino': 'Sheep',
+  'Caprino': 'Goats',
+  'Equino': 'Horses',
+
+  // ── 2d-33 · Las siete que escondía el rango del guardia ─────────────────────
+  'El espejo de agua ya no está en el mapa: la ficha queda, pero no se puede volver a abrir.':
+    'The water body is no longer on the map: the record stays, but it cannot be opened again.',
+  'El muro se calcula punto por punto sobre el perfil del terreno bajo el eje elegido, no como un prisma de altura constante: por eso hay un máximo y un promedio. El volumen del terraplén es la integral de la sección a lo largo del eje.':
+    'The wall is calculated point by point on the land profile under the chosen axis, not as a prism of constant height: that is why there is a maximum and an average. The embankment volume is the integral of the section along the axis.',
+  'Sin perfil del terreno bajo el eje: el muro se estima como un prisma de altura constante, que sobredimensiona el terraplén. Elegí el lado del polígono que hace de muro para afinar el cálculo.':
+    'No land profile under the axis: the wall is estimated as a prism of constant height, which oversizes the embankment. Choose the side of the polygon that acts as the wall to refine the calculation.',
+  'Con este nivel de agua el terreno del eje ya está por encima: la obra es una excavación, no un muro. Todo el suelo que saques se convierte en capacidad.':
+    'With this water level the land along the axis is already above it: the work is an excavation, not a wall. All the soil you take out becomes capacity.',
+  'Queda en la lista con sus parámetros y sus números. Después podés mover el nivel o probar otro espejo sin perder ésta.':
+    'It stays in the list with its parameters and its numbers. You can then move the level or try another water surface without losing this one.',
+  'Simulación anual del embalse': 'Annual simulation of the storage',
+  'De dónde salen estos números': 'Where these numbers come from',
+
+  // ── 2d-38a · la planilla de replanteo ───────────────────────────────────────
+  '{largo} m de eje · estacas cada {paso} m · {cuantas} estaciones':
+    '{largo} m of axis · stakes every {paso} m · {cuantas} stations',
+  'Qué manda: el dato o la norma': 'What governs: the data or the standard',
+  'Pide la norma': 'The standard asks for',
+  'Trae el dato': 'The data brings',
+  'Razón': 'Ratio',
+  'Lo que se entrega con la planilla': 'What is delivered with the sheet',
+  'Mojones de referencia ({cuantos})': 'Reference markers ({cuantos})',
+  'Se clavan a ras de suelo antes de empezar y toda la planilla se lee contra ellos. Por eso no hace falta ninguna cota absoluta: una altura sobre un mojón es una resta, y en una resta el error común del modelo de elevación se cancela entero.':
+    'They are driven in flush with the ground before starting and the whole sheet is read against them. That is why no absolute elevation is needed: a height above a marker is a subtraction, and in a subtraction the common error of the elevation model cancels out entirely.',
+  'Se muestran las primeras {cuantas} estaciones —hasta la progresiva {hasta}— y quedan {faltan} más. El CSV las trae todas; en el terreno se replantea por tramos, reponiendo el mojón de referencia.':
+    'The first {cuantas} stations are shown —up to chainage {hasta}— and there are {faltan} more. The CSV has them all; on the ground you stake out by stretches, resetting the reference marker.',
+  'Progr.': 'Chain.',
+  'Cota gab.': 'Desktop el.',
+  'Mira': 'Staff',
+  'Qué hay': 'What is there',
+  'Δ mojón': 'Δ marker',
+  'Corte/rell.': 'Cut/fill',
+  'Las dos últimas columnas van vacías a propósito: se llenan en el campo con el nivel. La cota de gabinete es la del modelo de elevación y está para ubicarse, no para replantear.':
+    'The last two columns are left empty on purpose: they are filled in on the ground with the level. The desktop elevation is the one from the elevation model and is there for orientation, not for staking out.',
+  'La columna Δ es la cota de diseño menos la del mojón, y es la que se usa para sacar la varilla de rasante.':
+    'The Δ column is the design elevation minus that of the marker, and it is the one used to work out the grade rod.',
+  'Cómo se llena, según la norma': 'How to fill it in, according to the standard',
+  'Izquierda y derecha se leen caminando en el sentido en que CRECE la progresiva, no mirando aguas abajo: es la convención explícita de TR-62 para secciones, estacas de talud y notas, y es distinta de la que se usa para las márgenes de un arroyo.':
+    'Left and right are read walking in the direction in which the chainage INCREASES, not looking downstream: it is the explicit convention of TR-62 for sections, slope stakes and notes, and it is different from the one used for the banks of a stream.',
+  'Para sacar el corte o el relleno no hace falta convertir ninguna lectura a cota. Se cala el nivel donde convenga, se lee la mira sobre el mojón de referencia, y la varilla de rasante de cada estación es esa lectura menos la columna «altura sobre el mojón». Después, varilla menos lectura en la estación: si da positivo es corte, si da negativo es relleno (TR-62).':
+    'To work out cut or fill there is no need to convert any reading into an elevation. Set the level wherever it suits, read the staff on the reference marker, and the grade rod for each station is that reading minus the “height above the marker” column. Then, grade rod minus the reading at the station: if it is positive it is cut, if it is negative it is fill (TR-62).',
+  'Toda estaca de construcción se marca con la cota terminada: «All construction stakes should be set and marked to show finish elevation» (TR-62).':
+    'Every construction stake is marked with the finished elevation: “All construction stakes should be set and marked to show finish elevation” (TR-62).',
+  'El replanteo va antes de que entre la máquina, no en paralelo: «Each job must be adequately and clearly staked before construction is started» (AH-590).':
+    'Staking out comes before the machine goes in, not in parallel: “Each job must be adequately and clearly staked before construction is started” (AH-590).',
+  'Las anotaciones apretadas producen errores. TR-62 lo dice así: «Crowded notes are difficult to read and can cause errors». Si la planilla no alcanza, se sigue en otra hoja con el número de página.':
+    'Cramped notes produce errors. TR-62 puts it this way: “Crowded notes are difficult to read and can cause errors”. If the sheet is not enough, continue on another one with the page number.',
+  'La humedad del relleno se controla con la mano y no hace falta laboratorio: la especificación de terraplén dice que, bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Si está muy seco se moja por aspersión; si está muy mojado se espera a que seque. Las dos salidas no son simétricas, y eso decide el calendario de la obra.':
+    'The moisture of the fill is checked by hand and no laboratory is needed: the embankment specification says that, well kneaded, “the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly”. If it is too dry it is wetted by sprinkling; if it is too wet you wait for it to dry. The two ways out are not symmetrical, and that decides the calendar of the work.',
+  'Se pidieron estacas cada {pedido} m y la planilla las puso cada {puesto} m: AH-590 fija el intervalo en 100 pies o menos, y es un máximo, no una sugerencia.':
+    'Stakes were requested every {pedido} m and the sheet placed them every {puesto} m: AH-590 sets the interval at 100 feet or less, and it is a maximum, not a suggestion.',
+  'Sin ese número no se puede comparar el dato con la precisión que pide la norma, así que las cotas de terreno van como referencia de gabinete y se llenan en el campo.':
+    'Without that number the data cannot be compared with the accuracy the standard asks for, so the ground elevations are given as a desktop reference and are filled in on the ground.',
+  'La norma de campo pide anotar esta cota al {pedida} cm y el modelo de elevación la trae con {disponible} cm de incertidumbre punto a punto: {razon} veces más gruesa. Las progresivas, los mojones y la rasante de diseño son geometría y valen; la columna de cota de terreno se llena con el nivel.':
+    'The field standard asks for this elevation to be noted to {pedida} cm and the elevation model brings it with {disponible} cm of point-to-point uncertainty: {razon} times coarser. The chainages, the markers and the design grade are geometry and hold; the ground elevation column is filled in with the level.',
+  'El modelo de elevación trae la cota con {disponible} cm de incertidumbre punto a punto, por debajo de los {pedida} cm que pide la norma: acá manda la norma y la cota se imprime con su precisión.':
+    'The elevation model brings the elevation with {disponible} cm of point-to-point uncertainty, below the {pedida} cm the standard asks for: here the standard governs and the elevation is printed to its accuracy.',
+  'Esta planilla NO es un relevamiento: es la lista de dónde ir a medir. La cota de terreno que trae el modelo de elevación es {razon} veces más gruesa que la precisión con la que la norma pide anotarla.':
+    'This sheet is NOT a survey: it is the list of where to go and measure. The ground elevation brought by the elevation model is {razon} times coarser than the accuracy with which the standard asks for it to be noted.',
+  '{mojon} en {progresiva}': '{mojon} at {progresiva}',
+  'Fin del eje': 'End of the axis',
+  'Quiebre del terreno: {desvio} cm respecto de la recta entre estaciones':
+    'Break in the land: {desvio} cm from the straight line between stations',
+  'Sin rasante de diseño la planilla sale con las progresivas y los mojones y sin corte ni relleno: es la planilla del relevamiento, no la del replanteo.':
+    'Without a design grade the sheet comes out with the chainages and the markers and with no cut or fill: it is the survey sheet, not the stake-out one.',
+  'El eje llegó sin cotas de terreno, así que la columna va vacía para llenar en el campo.':
+    'The axis arrived without ground elevations, so the column is left empty to be filled in on the ground.',
+  'Cierre perimetral': 'Perimeter fence',
+  'Mojón {n} — conjunto de esquina arriostrado': 'Marker {n} — braced corner assembly',
+  'Los postes van cada {sep} m como MÁXIMO, no exactamente: la especificación de alambrados dice «spacing may need to be narrower depending on terrain and pressure from livestock». En un quiebre de pendiente el poste va en el quiebre.':
+    'The posts go every {sep} m at MOST, not exactly: the fencing specification says “spacing may need to be narrower depending on terrain and pressure from livestock”. At a break in slope the post goes at the break.',
+  'La separación de postes de este cierre ({sep} m) supera el tope de replanteo de 30,48 m, así que cada claro se partió en {estaciones} estaciones de {intervalo} m: el poste va cada {estaciones} renglones y las intermedias son para controlar la línea. Un poste sostiene el alambre y una estaca controla la traza: son dos topes publicados que miden cosas distintas.':
+    'The post spacing of this fence ({sep} m) exceeds the stake-out limit of 30.48 m, so each span was split into {estaciones} stations of {intervalo} m: the post goes every {estaciones} rows and the ones in between are for checking the line. A post holds the wire and a stake checks the line: they are two published limits that measure different things.',
+  'Cada mojón del polígono es un conjunto de esquina arriostrado y no un poste de línea: la especificación define las esquinas como «braces located where there are changes in fence direction due to slope and alignment changes», y aclara que si un arriostramiento falla se pierde la tensión de todo el hilo.':
+    'Each marker of the polygon is a braced corner assembly and not a line post: the specification defines corners as “braces located where there are changes in fence direction due to slope and alignment changes”, and explains that if a brace fails the tension of the whole wire is lost.',
+  'Sin pendiente del terreno no se puede decir cuánto se corre una traza de nivel, y no porque falte el dato: sobre un plano horizontal una curva de nivel no tiene posición definida. Es el caso en el que el plano no sirve para ubicar nada a una cota y lo que ubica es el nivel.':
+    'Without the land slope it is not possible to say how far a level line shifts, and not because the figure is missing: on a horizontal plane a contour line has no defined position. It is the case where the plan is no use for placing anything at an elevation and what places it is the level.',
+  'Con {u} cm de incertidumbre vertical punto a punto y una pendiente del {pendiente} %, una curva de nivel leída de este modelo puede estar hasta {corrimiento} m corrida ladera arriba o ladera abajo respecto de donde la imprime el plano. No es un error del dibujo: es la pendiente convirtiendo el error vertical del modelo en error horizontal. El plano dice por dónde pasa la curva; el nivel dice dónde.':
+    'With {u} cm of point-to-point vertical uncertainty and a {pendiente}% slope, a contour line read from this model can be up to {corrimiento} m uphill or downhill from where the plan prints it. It is not a drawing error: it is the slope turning the vertical error of the model into a horizontal one. The plan says where the contour runs; the level says where it is.',
+  'Muro de represa — eje del coronamiento': 'Dam wall — crest axis',
+  'Eje del vertedero principal — estribo {estribo} · arranque del eje del muro':
+    'Axis of the main spillway — {estribo} abutment · start of the wall axis',
+  'Eje del vertedero principal — estribo {estribo} · fin del eje del muro':
+    'Axis of the main spillway — {estribo} abutment · end of the wall axis',
+  'columna Δ menos la lectura de mira en esa estación, las dos respecto del mismo mojón':
+    'Δ column minus the staff reading at that station, both from the same marker',
+  'columna Δ menos la lectura de mira en esa estación, las dos respecto del mismo mojón; el Δ ya trae el sobrealto por asentamiento de {sobrealto} m':
+    'Δ column minus the staff reading at that station, both from the same marker; the Δ already includes the settlement allowance of {sobrealto} m',
+  'sin cota de coronamiento no se puede imprimir': 'without a crest elevation it cannot be printed',
+  '{diseno} m de proyecto · se construye a {construida} m':
+    '{diseno} m in the design · built at {construida} m',
+  '{interno}:1 aguas arriba · {externo}:1 aguas abajo':
+    '{interno}:1 upstream · {externo}:1 downstream',
+  'cota {cota} m — falta la cota del mojón M1 para darla relativa':
+    'elevation {cota} m — the elevation of marker M1 is missing to give it as relative',
+  '{prof} m de profundidad por {fondo} m de fondo': '{prof} m deep by {fondo} m at the base',
+  'se retiran pasto, piedras y suelo vegetal de toda la huella del terraplén, y el suelo vegetal se acopia en el sitio para devolverlo después sobre el talud externo (AH-590)':
+    'grass, stones and topsoil are removed from the whole footprint of the embankment, and the topsoil is stockpiled on site to be put back later on the outer batter (AH-590)',
+  'La corona se replantea a la cota CONSTRUIDA, que es más alta que la de proyecto: el terraplén asienta. TR-62 lo pone en la primera línea de lo que se entrega —«design height plus allowance for settlement»— y AH-590 aplica el mismo sobrealto al cómputo del volumen.':
+    'The crest is staked out at the BUILT elevation, which is higher than the design one: the embankment settles. TR-62 puts it in the first line of what is delivered —“design height plus allowance for settlement”— and AH-590 applies the same settlement allowance to the volume count.',
+  'Esta planilla trae el eje del coronamiento y nada más. Las estacas de talud —el pie del terraplén de cada lado— salen de la sección y no de la progresiva: TR-62 las enumera aparte («slope (toe of slope or edge of cut) and offset reference stakes»), y su posición depende del talud y de la altura de esa estación.':
+    'This sheet brings the crest axis and nothing more. The slope stakes —the toe of the embankment on each side— come from the section and not from the chainage: TR-62 lists them separately (“slope (toe of slope or edge of cut) and offset reference stakes”), and their position depends on the batter and on the height at that station.',
+  'La progresiva del eje del vertedero va marcada en el terreno antes de mover tierra: CPS 378 pide «show stations of intersections of principal and auxiliary spillway centerlines» y «establish stationing ground control» en el mismo renglón.':
+    'The chainage of the spillway axis is marked on the ground before moving earth: CPS 378 asks for “show stations of intersections of principal and auxiliary spillway centerlines” and “establish stationing ground control” in the same line.',
+  'Sin cota de coronamiento no hay altura de relleno por estación, que es el primer renglón de lo que la norma pide entregar. Elegí el lado del muro y el nivel de agua para que el cálculo la devuelva.':
+    'Without a crest elevation there is no fill height by station, which is the first line of what the standard asks to be delivered. Choose the side of the wall and the water level so that the calculation returns it.',
+  'El muro se dimensionó con {dimensionado} m de coronamiento y el eje dibujado mide {dibujado} m. Esta planilla replantea el eje dibujado, que es el que existe en el terreno: si el largo de proyecto es el otro, el volumen y el replanteo están hablando de dos muros distintos.':
+    'The wall was sized with {dimensionado} m of crest and the axis drawn measures {dibujado} m. This sheet stakes out the axis drawn, which is the one that exists on the ground: if the design length is the other one, the volume and the stake-out are talking about two different walls.',
+  'Sin perfil del terreno bajo el eje la planilla sale con las progresivas y los mojones, y la altura de relleno queda sin número: la altura de cada estación es la corona menos el terreno, y el terreno falta.':
+    'Without the land profile under the axis the sheet comes out with the chainages and the markers, and the fill height has no number: the height at each station is the crest minus the ground, and the ground is missing.',
+  'Swale en la cota {cota} m': 'Swale at elevation {cota} m',
+  '−{prof} m, igual en toda la traza (zanja a nivel)':
+    '−{prof} m, the same along the whole line (level ditch)',
+  '0 %. El redondeo de la anotación ya puede meter {estructura} % entre estacas; con la precisión de movimiento de suelo serían {tierra} %.':
+    '0%. Rounding in the notes can already put in {estructura}% between stakes; with earthworks accuracy it would be {tierra}%.',
+  'La zanja va A NIVEL en toda su traza, y eso es lo que se controla: la altura sobre el mojón es la misma en todas las estaciones. Si una estación da distinto, lo que está corrido es la traza, no la profundidad.':
+    'The ditch runs LEVEL along its whole line, and that is what is checked: the height above the marker is the same at all stations. If a station gives something different, what is off is the line, not the depth.',
+  'El nivel de manguera alcanza y es lo que conviene: toda la planilla se lee contra el mojón de referencia, así que no hace falta ninguna cota absoluta ni ningún instrumento calado.':
+    'A water level is enough and is the best choice: the whole sheet is read against the reference marker, so no absolute elevation or levelled instrument is needed.',
+  'Si la traza cruza un camino, una alcantarilla, un alambrado o una zanja existente, esa progresiva se mide y se anota aunque no caiga en una estación: «Stations should always be measured and recorded at all important points along the profile line» (EFH cap. 1).':
+    'If the line crosses a road, a culvert, a fence or an existing ditch, that chainage is measured and noted even if it does not fall on a station: “Stations should always be measured and recorded at all important points along the profile line” (EFH chap. 1).',
+  'Sin profundidad de proyecto la planilla sale con las progresivas y los mojones y sin cota de fondo: dimensioná la sección para que la zanja tenga rasante.':
+    'Without a design depth the sheet comes out with the chainages and the markers and with no base elevation: size the section so that the ditch has a grade.',
+  'Las cotas de esta planilla son la cota de la curva de nivel sobre la que se trazó el swale ({cota} m), no una medición: por construcción el eje entero está a una sola cota. Los quiebres del terreno no pueden aparecer acá, los va a encontrar el que camine la traza con el nivel.':
+    'The elevations in this sheet are the elevation of the contour line on which the swale was drawn ({cota} m), not a measurement: by construction the whole axis is at a single elevation. Breaks in the land cannot appear here; whoever walks the line with the level will find them.',
+  'Para esta zanja: la traza dice por dónde va, y el nivel dice dónde.':
+    'For this ditch: the line says where it runs, and the level says where it is.',
+  'Para esta zanja: la ubica el nivel, no el plano.':
+    'For this ditch: it is placed by the level, not by the plan.',
+  'Directriz del patrón keyline': 'Guide line of the keyline pattern',
+  '{esp} m, paralelas a esta directriz': '{esp} m, parallel to this guide line',
+  '{deriva} % a lo largo de la línea': '{deriva}% along the line',
+  '{giro}° · {cerrados} vértice(s) de la directriz lo pasan y hay que redondearlos en el terreno':
+    '{giro}° · {cerrados} vertex(es) of the guide line exceed it and have to be rounded on the ground',
+  '{giro}° · ningún vértice de la directriz lo pasa':
+    '{giro}° · no vertex of the guide line exceeds it',
+  'Esta planilla no lleva cota de diseño y no le falta nada: un surco del patrón sigue el terreno con la deriva que el método busca, así que no hay rasante que replantear. Lo que se replantea es la traza, y de la directriz salen todas las demás líneas por paralelismo.':
+    'This sheet has no design elevation and nothing is missing from it: a furrow of the pattern follows the land with the drift the method seeks, so there is no grade to stake out. What is staked out is the line, and from the guide line come all the other lines in parallel.',
+  '{cerrados} vértice(s) de la directriz piden un giro mayor a {giro}°, que es más de lo que la mayoría de los tractores puede trazar. En el terreno hay que redondearlos, y redondear un vértice cambia la pendiente de las líneas que salen de él: conviene revisar el patrón antes de marcar la directriz, no después.':
+    '{cerrados} vertex(es) of the guide line need a turn greater than {giro}°, which is more than most tractors can manage. On the ground they have to be rounded, and rounding a vertex changes the slope of the lines that come from it: it is worth checking the pattern before marking the guide line, not after.',
+  'La directriz es la única línea que se replantea. Las demás salen de ella por paralelismo con el ancho del implemento, y por eso un error en la directriz se copia en todo el lote: vale la pena medirla dos veces.':
+    'The guide line is the only line that is staked out. The others come from it in parallel at the width of the implement, and that is why an error in the guide line is copied across the whole field: it is worth measuring it twice.',
+  'Las progresivas de esta planilla se marcan con algo que sobreviva a la labor —estaca, mojón a ras de suelo o par de referencias fuera del lote—, porque la directriz se vuelve a usar cada temporada.':
+    'The chainages in this sheet are marked with something that survives cultivation —a stake, a marker flush with the ground or a pair of references outside the field—, because the guide line is used again every season.',
+  'Altura de relleno en cada estación': 'Fill height at each station',
+  'Corona de proyecto contra corona construida': 'Design crest against built crest',
+  'Ancho de coronamiento': 'Crest width',
+  'Taludes (H:1V)': 'Batters (H:1V)',
+  'Cresta del vertedero respecto del mojón M1': 'Spillway sill from marker M1',
+  'Zanja de anclaje, bajo todo el eje': 'Cut-off trench, under the whole axis',
+  'Preparación del sitio': 'Site preparation',
+  'Fondo de la zanja respecto del mojón': 'Base of the ditch from the marker',
+  'Ancho de fondo': 'Base width',
+  'Talud de las paredes (H:1V)': 'Side batter (H:1V)',
+  'Ancho de boca': 'Top width',
+  'Pendiente admitida a lo largo de la zanja': 'Slope allowed along the ditch',
+  'Separación entre líneas': 'Spacing between lines',
+  'Franja de maniobra libre en el borde': 'Free turning strip at the edge',
+  'Orientación general de la directriz': 'General orientation of the guide line',
+  'Deriva media del surco': 'Mean drift of the furrow',
+  'Giro máximo en un vértice': 'Maximum turn at a vertex',
+  'Relevamiento de diseño': 'Design survey',
+  'Replanteo de construcción': 'Construction stake-out',
+  'Verificación de obra construida': 'As-built check',
+  'Práctica': 'Practice',
+  'Propósito': 'Purpose',
+  'Fecha': 'Date',
+  'Responsable': 'Person in charge',
+  'Largo del eje (m)': 'Length of the axis (m)',
+  'Intervalo entre estacas (m)': 'Interval between stakes (m)',
+  'Precisión que pide la norma (m)': 'Accuracy the standard asks for (m)',
+  'Incertidumbre del modelo de elevación (m)': 'Uncertainty of the elevation model (m)',
+  'Progresiva': 'Chainage',
+  'Progresiva (m)': 'Chainage (m)',
+  'Altura sobre el mojón (m)': 'Height above the marker (m)',
+  'Cota de gabinete (m)': 'Desktop elevation (m)',
+  'Lectura de mira (m)': 'Staff reading (m)',
+  'Corte (+) / relleno (-) (m)': 'Cut (+) / fill (-) (m)',
+  'Cómo se llena': 'How to fill it in',
+  'Avisos': 'Warnings',
+
+  // ── 2d-38b · la lista de materiales ─────────────────────────────────────────
+  'Lo que tiene que HABER disponible en el préstamo, no lo que queda en la obra: contracción por compactación más el material que al abrirlo resulta inservible más el desperdicio.':
+    'What HAS to be available in the borrow area, not what ends up in the work: shrinkage from compaction plus the material that turns out to be unusable once opened plus waste.',
+  'Contracción del banco al compactarse.': 'Shrinkage of bank material when compacted.',
+  'La tabla no da la columna pedida para este cierre (dice N/A), así que se usa la otra: {pies} pies.':
+    'The table does not give the column requested for this fence (it says N/A), so the other one is used: {pies} feet.',
+  '{pies} pies es el máximo con dos o más varillas por claro; sin varillas la tabla baja a {otros} pies.':
+    '{pies} feet is the maximum with two or more droppers per span; without droppers the table goes down to {otros} feet.',
+  '{pies} pies es el máximo con dos o más varillas por claro; sin varillas la tabla baja a N/A.':
+    '{pies} feet is the maximum with two or more droppers per span; without droppers the table goes down to N/A.',
+  '{pies} pies es el máximo sin varillas; con dos o más varillas por claro la tabla sube a {otros} pies.':
+    '{pies} feet is the maximum without droppers; with two or more droppers per span the table goes up to {otros} feet.',
+  '{pies} pies es el máximo sin varillas; con dos o más varillas por claro la tabla sube a N/A.':
+    '{pies} feet is the maximum without droppers; with two or more droppers per span the table goes up to N/A.',
+  'Postes de línea (cada {sep} m como máximo)': 'Line posts (every {sep} m at most)',
+  '{largo} m de cierre / {sep} m de separación máxima publicada = {claros} claros (y el cierre vuelve sobre sí mismo, así que son tantos postes como claros), menos las {esquinas} esquinas, que llevan conjunto arriostrado.':
+    '{largo} m of fence / {sep} m of maximum published spacing = {claros} spans (and the fence returns to its start, so there are as many posts as spans), minus the {esquinas} corners, which have a braced assembly.',
+  '{largo} m de cierre / {sep} m de separación máxima publicada = {claros} claros, más el poste de la punta, menos las {esquinas} esquinas, que llevan conjunto arriostrado.':
+    '{largo} m of fence / {sep} m of maximum published spacing = {claros} spans, plus the end post, minus the {esquinas} corners, which have a braced assembly.',
+  'Varillas (dos por claro)': 'Droppers (two per span)',
+  'Largo igual a la altura del cierre más 50 mm ({largo} m), colgadas libres del suelo para que el cierre ceda cuando el animal lo toca.':
+    'Length equal to the height of the fence plus 50 mm ({largo} m), hung clear of the ground so that the fence gives when an animal touches it.',
+  '{claros} claros × {porClaro} varillas: la columna larga de la tabla exige «2 o más varillas» por claro.':
+    '{claros} spans × {porClaro} droppers: the long column of the table requires “2 or more” droppers per span.',
+  'Conjuntos de esquina arriostrados': 'Braced corner assemblies',
+  'Postes del conjunto enterrados un mínimo de {enterrado} m (3 pies) salvo que se claven. En arriostre H, travesaño horizontal de 100 mm (4 pulgadas) de diámetro y 1,83 m (6 pies) de largo dentro de cada vertical.':
+    'Posts of the assembly buried at least {enterrado} m (3 feet) unless they are driven. In an H brace, a horizontal rail 100 mm (4 inches) in diameter and 1.83 m (6 feet) long within each upright.',
+  'Un conjunto por cambio de dirección del cierre: la fuente define las esquinas como los arriostres «located where there are changes in fence direction due to slope and alignment changes».':
+    'One assembly per change of direction of the fence: the source defines corners as the braces “located where there are changes in fence direction due to slope and alignment changes”.',
+  'Es el renglón que más pesa en un alambrado y el que el presupuesto no tenía. La fuente avisa por qué importa: si un arriostre falla se pierde la tensión del hilo y falla el cierre entero.':
+    'It is the line that weighs most in a fence and the one the budget did not have. The source warns why it matters: if a brace fails the tension of the wire is lost and the whole fence fails.',
+  'Alambre ({hilos} hilos)': 'Wire ({hilos} strands)',
+  'Alambre': 'Wire',
+  '{largo} m de cierre × {hilos} hilos. Un cierre de {hilos} hilos lleva {hilos} veces su largo en alambre, que es la cuenta que un renglón de «metros de alambrado» esconde.':
+    '{largo} m of fence × {hilos} strands. A fence with {hilos} strands takes {hilos} times its length in wire, which is the sum that a line reading “metres of fence” hides.',
+  'Falta la cantidad de hilos.': 'The number of strands is missing.',
+  'La cantidad mínima de hilos está publicada por tipo de cierre en la misma tabla y acequia no la supone. Poné el número de hilos y el renglón sale: son metros de cierre por cantidad de hilos.':
+    'The minimum number of strands is published by type of fence in the same table and acequia does not assume it. Enter the number of strands and the line comes out: it is metres of fence times number of strands.',
+  'Terraplén compactado (núcleo, espaldones y relleno de la zanja)':
+    'Compacted embankment (core, shoulders and trench fill)',
+  'Colocado en capas delgadas con control de humedad. La humedad se controla con la mano: bien amasado, «the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly». Muy seco se moja por aspersión; muy mojado se espera.':
+    'Placed in thin layers with moisture control. Moisture is checked by hand: well kneaded, “the soil will form a ball which does not readily separate and will not extrude out of the hand when squeezed tightly”. Too dry, it is wetted by sprinkling; too wet, you wait.',
+  'Sección media del terraplén por el largo del eje. NO es el volumen embalsado.':
+    'Mean section of the embankment times the length of the axis. It is NOT the volume of water stored.',
+  'Excavación de préstamo medida en banco': 'Borrow excavation, bank measure',
+  '{compactado} m³ compactados × {factor} de factor de contracción del proyecto.':
+    '{compactado} m³ compacted × {factor} shrinkage factor of the design.',
+  'Material que tiene que HABER disponible en el préstamo':
+    'Material that HAS to be available in the borrow area',
+  '{compactado} m³ compactados × {factor} del mínimo publicado. El ejemplo resuelto de la fuente va de 8.099 a 12.148 yd³ ({desde} a {hasta} m³).':
+    '{compactado} m³ compacted × {factor} from the published minimum. The worked example in the source goes from 8,099 to 12,148 yd³ ({desde} to {hasta} m³).',
+  'El proyecto prevé {previsto} m³ disponibles y el mínimo publicado son {minimo} m³: faltan {faltante} m³ de material a la vista. No es un error del factor de contracción —ese mide la contracción y está bien—: son dos cosas distintas, y la que decide si la obra se queda sin tierra es esta.':
+    'The design provides for {previsto} m³ available and the published minimum is {minimo} m³: {faltante} m³ of material in sight are missing. It is not an error in the shrinkage factor —that one measures shrinkage and is fine—: they are two different things, and the one that decides whether the work runs out of earth is this one.',
+  'Destape de suelo vegetal, acopiado para devolver':
+    'Topsoil stripping, stockpiled to be put back',
+  'Se acopia y se devuelve: AH-590 dice «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». No es material de descarte y no va al terraplén.':
+    'It is stockpiled and put back: AH-590 says “Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site”. It is not waste material and it does not go into the embankment.',
+  'Huella del muro por el espesor de destape.': 'Footprint of the wall times the stripping depth.',
+  'Terraplén de la represa': 'Embankment of the dam',
+  'Sin calcular.': 'Not calculated.',
+  'Falta el dimensionamiento del muro, así que el volumen de tierra no se puede dar. La capacidad embalsada ({capacidad} m³) NO sirve para esto: es el agua, y la tierra de un muro no guarda ninguna relación fija con ella. Volvé a la pestaña Represa, elegí el lado del muro y la cota, y el renglón sale con los tres volúmenes.':
+    'The wall has not been sized, so the volume of earth cannot be given. The storage capacity ({capacidad} m³) is NO use for this: it is the water, and the earth in a wall has no fixed relation to it. Go back to the Dam tab, choose the side of the wall and the elevation, and the line comes out with the three volumes.',
+  'Cañería {material} {diametro}': '{material} pipe {diametro}',
+  'Clase de presión PN {pn} como mínimo. Sale de la presión estática máxima de la traza con el margen de la norma, que admite trabajar al 72 % de la presión nominal.':
+    'Pressure class PN {pn} at least. It comes from the maximum static pressure of the line with the margin in the standard, which allows working at 72% of the nominal pressure.',
+  'Largo de la traza y clase calculada en la pestaña Red de servicios.':
+    'Length of the line and class calculated in the Services network tab.',
+  'Bomba': 'Pump',
+  '{kw} kW eléctricos para el caudal y la carga de la traza.':
+    '{kw} kW electric for the flow rate and the head of the line.',
+  'Potencia calculada en la pestaña Red de servicios.':
+    'Power calculated in the Services network tab.',
+  'Carro de ruedas del ICRISAT, ancho de trabajo {ancho} cm. Es el implemento con el que se midió el rendimiento de la yunta.':
+    'ICRISAT wheeled tool carrier, working width {ancho} cm. It is the implement with which the work rate of the ox team was measured.',
+  'Broadbed maker de la ILCA: dos mareshas con las puntas separadas {ancho} cm, montadas sobre el arado tradicional.':
+    'ILCA broadbed maker: two mareshas with their points {ancho} cm apart, mounted on the traditional plough.',
+  'Trazado a mano, como el camellón de Inewari: surcos cada 0,8 a 1 m. No lleva implemento de tracción, lleva jornales.':
+    'Laid out by hand, like the Inewari broadbed: furrows every 0.8 to 1 m. It takes no drawn implement, it takes labour.',
+  'Surco al {grado} % entre camellones de {paso} m':
+    'Furrow at {grado}% between broadbeds of {paso} m',
+  'Surco trazado al {grado} % de pendiente, dentro de la banda publicada de {min} a {max} %. El grado se replantea con nivel: ningún modelo de elevación tiene la exactitud vertical que pide un surco de ese grado. El camellón dura {vidaMin} a {vidaMax} años antes de rehacerse.':
+    'Furrow laid out at a {grado}% slope, within the published band of {min} to {max}%. The grade is staked out with a level: no elevation model has the vertical accuracy that a furrow of that grade needs. The broadbed lasts {vidaMin} to {vidaMax} years before it is rebuilt.',
+  'Un surco cada {paso} m son {porHa} m de surco por hectárea, por {superficie} ha (metrosDeSurcoPorHa).':
+    'One furrow every {paso} m is {porHa} m of furrow per hectare, times {superficie} ha (metrosDeSurcoPorHa).',
+  'Cantidades del camellón.': 'Broadbed quantities.',
+  'Surco entre camellones': 'Furrow between broadbeds',
+  'Con {pendiente} % de pendiente de terreno la banda de grado del surco sale vacía, así que no hay surco que trazar: el camellón publicado no se puede hacer acá. El motivo completo está en los avisos del camellón.':
+    'With a {pendiente}% land slope the grade band of the furrow comes out empty, so there is no furrow to lay out: the published broadbed cannot be built here. The full reason is in the broadbed warnings.',
+  'Falta la superficie del área que se va a trabajar, así que los metros de surco no se pueden dar. Es una identidad geométrica —un surco cada paso sobre la superficie—, no una estimación: con el área, el renglón sale exacto.':
+    'The area to be worked is missing, so the metres of furrow cannot be given. It is a geometric identity —one furrow every spacing over the area—, not an estimate: with the area, the line comes out exact.',
+  'Armado del camellón con yunta (jornadas de {horas} h)':
+    'Building the broadbed with an ox team (working days of {horas} h)',
+  'El rango publicado es de {haMin} a {haMax} ha por jornada de {horas} h de una yunta, o sea {jornadasMin} a {jornadasMax} jornadas para esta superficie. El renglón toma el techo. El rango es ancho en la fuente misma —depende de las pasadas, del estado del suelo y de los bueyes—, y darlo como un solo número sería inventarle precisión.':
+    'The published range is {haMin} to {haMax} ha per {horas} h working day of one ox team, that is {jornadasMin} to {jornadasMax} working days for this area. The line takes the upper end. The range is wide in the source itself —it depends on the passes, the state of the soil and the oxen—, and giving it as a single number would be inventing precision.',
+  'Ningún implemento publicado traza un paso de {paso} m: los publicados son {bbf} m (carro de ruedas), {bbm} m (broadbed maker) y {manualMin} a {manualMax} m a mano. El rendimiento de la yunta se midió con el primero, así que para otro paso esta cantidad es una referencia.':
+    'No published implement lays out a spacing of {paso} m: the published ones are {bbf} m (wheeled tool carrier), {bbm} m (broadbed maker) and {manualMin} to {manualMax} m by hand. The work rate of the ox team was measured with the first, so for another spacing this quantity is a reference.',
+  'Excavación del {salida}': 'Excavation of the {salida}',
+  'Sección {forma} de {ancho} m de ancho superior y {profundidad} m de profundidad, con talud de orilla {talud}:1. Es la sección MÍNIMA: más angosta, el esfuerzo sobre el suelo pasa del admisible.':
+    '{forma} section {ancho} m wide at the top and {profundidad} m deep, with a side slope at the edge of {talud}:1. It is the MINIMUM section: any narrower, and the stress on the soil goes over the allowable one.',
+  'Sección por el largo del trazo ({largo} m al {pendiente} %), dimensionada para el pico de {caudal} m³/s de la tormenta de 10 años y 24 h sobre {area} ha de aporte (CN {cn}).':
+    'Section times the length of the line ({largo} m at {pendiente}%), sized for the {caudal} m³/s peak flow of the 10-year, 24 h storm over {area} ha of contributing area (CN {cn}).',
+  'A esta pendiente el suelo no aguanta el esfuerzo ni con el cauce más ancho que el método admite ({efectivo} Pa contra {admisible} Pa admisibles). La sección está, pero un cauce empastado no es la obra: hace falta revestimiento o estructuras de caída.':
+    'At this slope the soil does not withstand the stress even with the widest waterway the method allows ({efectivo} Pa against {admisible} Pa allowable). The section is there, but a grassed waterway is not the right work: lining or drop structures are needed.',
+  'El esfuerzo pasa de lo que aguanta el pasto, no de lo que aguanta el suelo: el tapiz se levanta antes de que el suelo se desprenda. Hace falta un tapiz mejor que el supuesto o un revestimiento.':
+    'The stress goes over what the grass withstands, not over what the soil withstands: the sward lifts before the soil comes loose. It needs a better sward than the one assumed, or a lining.',
+  'Empastado del desagüe y del cauce de salida': 'Grassing of the drain and the outlet waterway',
+  'Empastado del {salida}': 'Grassing of the {salida}',
+  '{cobertura}. El ancho se calculó con el tapiz MÁS POBRE que se espera (clase {clasePobre}: {retardanciaPobre}) y la profundidad con el más denso (clase {claseDensa}: {retardanciaDensa}). El mantenimiento del tapiz es parte del cálculo y no del cuidado: con pasto más corto que esa clase el agua corre más rápido y el esfuerzo que llega al suelo sube con el cuadrado de la rugosidad que se pierde.':
+    '{cobertura}. The width was calculated with the POOREST sward expected (class {clasePobre}: {retardanciaPobre}) and the depth with the densest (class {claseDensa}: {retardanciaDensa}). Maintaining the sward is part of the calculation and not of the upkeep: with grass shorter than that class the water runs faster and the stress reaching the soil rises with the square of the roughness that is lost.',
+  'Ancho superior por el largo de cada trazo. Es la superficie que tiene que estar empastada ANTES de que el cauce reciba la primera tormenta: un cauce recién excavado y sin tapiz no tiene la rugosidad con la que se calculó.':
+    'Top width times the length of each line. It is the area that has to be grassed BEFORE the waterway receives its first storm: a freshly excavated waterway with no sward does not have the roughness it was calculated with.',
+  'La combinación de especie y tipo de cierre no está en la tabla publicada, así que la lista no trae postes: una separación de referencia sería inventar el renglón más numeroso del alambrado.':
+    'The combination of species and type of fence is not in the published table, so the list has no posts: a reference spacing would be making up the largest line in the fence.',
+  'El camellón entra en la lista con el surco y la yunta, pero sin las dos salidas: el desagüe de parcela y el cauce de salida están trazados y no dimensionados. Un sistema de camellones sin salida no es una obra de drenaje, así que esos dos renglones no son opcionales. Lo que falta para calcularlos está en los avisos del camellón.':
+    'The broadbed enters the list with the furrow and the ox team, but without the two outlets: the field drain and the outlet waterway are laid out and not sized. A broadbed system with no outlet is not a drainage work, so those two lines are not optional. What is missing to calculate them is in the broadbed warnings.',
+  'El volumen de tierra de la represa no está: hace falta el dimensionamiento del muro. La capacidad embalsada no lo reemplaza.':
+    'The volume of earth for the dam is not here: the wall has to be sized. The storage capacity does not replace it.',
+  '1 renglón va sin calidad declarada. El cap. 5 del EFH pide «the listing of the required quality of the manufactured materials»: ese renglón tiene cantidad pero no todavía especificación.':
+    '1 line has no declared quality. Chap. 5 of the EFH asks for “the listing of the required quality of the manufactured materials”: that line has a quantity but no specification yet.',
+  '{cuantos} renglones van sin calidad declarada. El cap. 5 del EFH pide «the listing of the required quality of the manufactured materials»: esos renglones tienen cantidad pero no todavía especificación.':
+    '{cuantos} lines have no declared quality. Chap. 5 of the EFH asks for “the listing of the required quality of the manufactured materials”: those lines have a quantity but no specification yet.',
+  'Cierres': 'Fences',
+  'Movimiento de suelo': 'Earthworks',
+  'Camellón': 'Broadbed',
+  'desagüe de parcela': 'field drain',
+  'cauce empastado de salida': 'outlet grassed waterway',
+  'cauce de salida': 'outlet waterway',
+  'parabólica': 'parabolic',
+  'Necesario': 'Needed',
+  'Repuesto': 'Replacement',
+  'Pedido': 'Ordered',
+  'Hace falta y todavía no está.': 'It is needed and not there yet.',
+  'Ya está en el predio.': 'It is already on the site.',
+  'Encargado, en camino.': 'Ordered, on its way.',
+  'compactado en obra': 'compacted in place',
+  'banco excavado': 'excavated bank',
+  'disponible en el préstamo': 'available in the borrow area',
+  'superficie tratada': 'area treated',
+  'largo trazado en obra': 'length laid out on site',
+  'por unidad': 'per unit',
+  'jornadas': 'working days',
+  'Perfil T o U de acero, largo mínimo 1,83 m (6 pies), enterrado 0,61 m (24 pulgadas). En suelo pedregoso la fuente admite 1,68 m enterrado 0,46 m.':
+    'Steel T or U post, minimum length 1.83 m (6 feet), buried 0.61 m (24 inches). In stony soil the source allows 1.68 m buried 0.46 m.',
+  'Madera tratada a presión, diámetro mínimo de cabeza 64 mm (2½ pulgadas), largo mínimo 1,83 m, enterrada o clavada 0,61 m.':
+    'Pressure-treated timber, minimum top diameter 64 mm (2½ inches), minimum length 1.83 m, buried or driven 0.61 m.',
+  'Madera naturalmente durable sin tratar, diámetro mínimo de cabeza 76 mm (3 pulgadas), largo mínimo 1,83 m, enterrada o clavada 0,61 m.':
+    'Naturally durable untreated timber, minimum top diameter 76 mm (3 inches), minimum length 1.83 m, buried or driven 0.61 m.',
+  'Caño de acero, diámetro exterior mínimo 60 mm (2⅜ pulgadas), enterrado 0,61 m.':
+    'Steel pipe, minimum outside diameter 60 mm (2⅜ inches), buried 0.61 m.',
+  'Alambre galvanizado nuevo, según ASTM A 116 (tejido) o ASTM A 121 (púa). El galvanizado tiene que ser Clase I o Clase III: la fuente aclara que los grados «regular», «commercial» y «utility» no alcanzan para la vida útil esperada.':
+    'New galvanised wire, to ASTM A 116 (woven) or ASTM A 121 (barbed). The galvanising has to be Class I or Class III: the source explains that the “regular”, “commercial” and “utility” grades are not enough for the expected service life.',
+  '¿Se puede ubicar el predio desde el plano?': 'Can the site be located from the plan?',
+  'El informe trae las coordenadas de cada mojón y el plano con la imagen satelital de fondo.':
+    'The report gives the coordinates of each marker and the plan with satellite imagery as background.',
+  '¿Está claramente marcado el sitio de la obra?': 'Is the site of the work clearly marked?',
+  'El plano marca lo que se dibujó en el mapa. Lo que se diseñó en una pestaña y no se dibujó, no aparece.':
+    'The plan marks what was drawn on the map. What was designed in a tab and not drawn does not appear.',
+  '¿Se pueden reponer las líneas del relevamiento y replantear la obra como fue diseñada?':
+    'Can the survey lines be re-established and the work staked out as designed?',
+  'Es para lo que existe la planilla de replanteo: progresivas, mojones de referencia cada 150 m y la altura de cada estación sobre su mojón. Las cotas de terreno las tiene que poner un nivel, porque el modelo de elevación es más grueso que la precisión que pide la norma.':
+    'That is what the stake-out sheet is for: chainages, reference markers every 150 m and the height of each station above its marker. The ground elevations have to come from a level, because the elevation model is coarser than the accuracy the standard asks for.',
+  '¿Están todas las dimensiones y detalles de construcción?':
+    'Are all the dimensions and construction details there?',
+  'Las secciones y los mínimos del muro, del vertedero y de las zanjas están calculados. Los detalles de armadura, juntas y piezas prefabricadas, no.':
+    'The sections and the minimums for the wall, the spillway and the ditches are calculated. The details of reinforcement, joints and precast parts are not.',
+  '¿Están completas las especificaciones de material y construcción para todas las partes de la obra?':
+    'Are the material and construction specifications complete for all parts of the work?',
+  'La lista declara la calidad publicada donde acequia la conoce, y marca los renglones que van sin calidad declarada. Esos son los que hay que completar antes de comprar.':
+    'The list declares the published quality where acequia knows it, and marks the lines that have no declared quality. Those are the ones to complete before buying.',
+  '¿Están las cantidades de material?': 'Are the material quantities there?',
+  'Es esta lista, con la base de medición de cada renglón.':
+    'It is this list, with the basis of measurement for each line.',
+  '¿Está completa la carátula, con la fecha y quién diseñó, dibujó y aprobó la obra?':
+    'Is the cover sheet complete, with the date and who designed, drew and approved the work?',
+  'No hay forma de que lo firme un programa. Y la fuente agrega que la revisión la tiene que hacer alguien distinto del que hizo el diseño.':
+    'There is no way for a program to sign it. And the source adds that the review has to be done by someone other than the person who did the design.',
+  '¿Está hecho el presupuesto?': 'Is the budget done?',
+  'La pestaña Presupuesto arma el costo sobre estas mismas cantidades; los precios son del lugar y los pone el usuario.':
+    'The Budget tab builds the cost on these same quantities; prices are local and the user enters them.',
+
   // ── 2d-38c · el master plan por etapas ──────────────────────────────────────
+  ' y ': ' and ',
+  'El suelo pasó capacidad de campo y largó {excedente} mm: el relleno llega más mojado que la humedad óptima, y a eso la especificación le contesta esperar, no corregir.':
+    'The soil went past field capacity and released {excedente} mm: the fill arrives wetter than the optimum moisture, and the specification\'s answer to that is to wait, not to correct.',
+  'El mes cierra con {almacenaje} mm almacenados, abajo de los {piso} mm de agua fácilmente aprovechable: lo que queda no sale solo. Se puede trabajar, pero hay que mojar por aspersión, y eso es un renglón de la lista de materiales.':
+    'The month closes with {almacenaje} mm stored, below the {piso} mm of readily available water: what is left does not come out on its own. Work is possible, but the soil has to be wetted by sprinkling, and that is a line in the list of materials.',
+  'El suelo cierra con {almacenaje} mm almacenados, sin excedente y arriba de los {piso} mm del piso: entre los dos extremos.':
+    'The soil closes with {almacenaje} mm stored, with no surplus and above the {piso} mm floor: between the two ends.',
+  'Llueven {precip} mm contra {umbral} mm de umbral (media de la ETP): el período de crecimiento está abierto.':
+    '{precip} mm of rain falls against a threshold of {umbral} mm (half of PET): the growing period is open.',
+  'Llueven {precip} mm y el umbral son {umbral} mm: se puede sembrar con riego de implantación, que es lo que la fuente pide cuando la obra termina con el suelo seco.':
+    '{precip} mm of rain falls and the threshold is {umbral} mm: sowing is possible with establishment irrigation, which is what the source asks for when the work ends with the soil dry.',
+  'Los doce meses cierran con excedente: no hay ventana de movimiento de suelo en el año promedio. El relleno se compacta con material traído o acondicionado, y eso cambia el presupuesto, no el calendario.':
+    'All twelve months close with a surplus: there is no earthworks window in the average year. The fill is compacted with imported or conditioned material, and that changes the budget, not the calendar.',
+  'Sin meses entre los dos extremos. Los posibles son {meses} y todos piden mojar el relleno.':
+    'No months between the two ends. The possible ones are {meses} and they all need the fill to be wetted.',
+  'La ventana son {meses}.': 'The window is {meses}.',
+  'Se suma {meses}, con agua.': '{meses} is added, with water.',
+  'Se suman {meses}, con agua.': '{meses} are added, with water.',
+  'Bloqueados: {meses}.': 'Blocked: {meses}.',
+  'Ningún mes del año promedio alcanza el umbral de arranque del período de crecimiento: toda siembra va con riego de implantación.':
+    'No month of the average year reaches the threshold at which the growing period starts: all sowing needs establishment irrigation.',
+  'Se siembra en {meses}.': 'Sow in {meses}.',
+  'El resto del año, con riego de implantación.':
+    'The rest of the year, with establishment irrigation.',
+  'El replanteo va antes de que entre la máquina: «Each job must be adequately and clearly staked before construction is started».':
+    'Staking out comes before the machine goes in: “Each job must be adequately and clearly staked before construction is started”.',
+  'La cama de siembra se prepara «as soon after construction as practicable»: la siembra sigue al movimiento de suelo, no espera la temporada que viene.':
+    'The seedbed is prepared “as soon after construction as practicable”: sowing follows the earthworks, it does not wait for the next season.',
+  'Las dos ventanas no se tocan: en este clima no hay mes en que se pueda compactar la tierra y además prenda la cobertura enseguida. No es un error del cronograma, es el clima, y la norma ya trae la salida: mulch, cultivo niñera, piedra o desviar el escurrimiento hasta que la cobertura esté establecida. Eso entra en la lista de materiales.':
+    'The two windows do not touch: in this climate there is no month in which the earth can be compacted and the cover also establishes straight away. It is not an error in the schedule, it is the climate, and the standard already brings the way out: mulch, a nurse crop, stone or diverting the runoff until the cover is established. That goes into the list of materials.',
+  'La obra se puede cerrar en cualquiera de sus meses de movimiento de suelo ({meses}): la cobertura prende enseguida.':
+    'The work can be closed in any of its earthworks months ({meses}): the cover establishes straight away.',
+  'De los meses en que se puede mover tierra, la obra se puede CERRAR en {meses}: son los que dejan la cobertura prendiendo sin riego. En los otros hay que proteger el cauce hasta la próxima lluvia.':
+    'Of the months in which earth can be moved, the work can be CLOSED in {meses}: those are the ones that leave the cover establishing without irrigation. In the others the waterway has to be protected until the next rain.',
+  'Arranca con {grupos}: no dependen de nada y son lo más permanente de la lista.':
+    'It starts with {grupos}: they depend on nothing and are the most permanent on the list.',
+  'Entran cuando lo de la etapa {anterior} está hecho. Orden interno por la escala de permanencia: {grupos}.':
+    'They come in when stage {anterior} is done. Internal order by the scale of permanence: {grupos}.',
+  'Esta obra incluye su propia cobertura o protección y no está terminada sin ella: {obras}. Por eso la ventana que manda acá no es la de mover tierra: es la compuesta.':
+    'This work includes its own cover or protection and is not finished without it: {obras}. That is why the window that governs here is not the one for moving earth: it is the combined one.',
+  'Estas obras incluyen su propia cobertura o protección y no están terminadas sin ella: {obras}. Por eso la ventana que manda acá no es la de mover tierra: es la compuesta.':
+    'These works include their own cover or protection and are not finished without it: {obras}. That is why the window that governs here is not the one for moving earth: it is the combined one.',
+  'Mientras esta etapa dura, la superficie queda desnuda y escurre distinto de como va a escurrir la obra terminada. La fuente pide medidas temporarias de control de erosión y sedimentación durante la construcción; acequia no les pone número porque el escurrimiento de una superficie en obra se calcula con otra tabla.':
+    'While this stage lasts, the surface is left bare and runs off differently from how the finished work will. The source asks for temporary erosion and sediment control measures during construction; acequia puts no number on them because the runoff of a surface under construction is calculated with another table.',
+  'Hay 1 mes bloqueado en el año promedio. Un mes bloqueado no se compensa trabajando más: se espera, y si la etapa no entra en la ventana, se parte.':
+    'There is 1 blocked month in the average year. A blocked month is not made up for by working more: you wait, and if the stage does not fit in the window, it is split.',
+  'Hay {cuantos} meses bloqueados en el año promedio. Un mes bloqueado no se compensa trabajando más: se espera, y si la etapa no entra en la ventana, se parte.':
+    'There are {cuantos} blocked months in the average year. A blocked month is not made up for by working more: you wait, and if the stage does not fit in the window, it is split.',
+  'Sin balance hídrico del predio no hay ventana: falta correr el panel de clima y el de suelo.':
+    'Without the water balance of the site there is no window: the climate and soil panels still have to be run.',
+  '{cuantas} obras quedaron fuera del orden porque sus dependencias forman un ciclo: {obras}. Hay que cortar una dependencia a mano; elegirla al azar daría un cronograma imprimible e inejecutable.':
+    '{cuantas} works were left out of the order because their dependencies form a loop: {obras}. One dependency has to be cut by hand; choosing it at random would give a schedule that prints and cannot be carried out.',
+  'Sin balance hídrico el plan trae el orden y no los meses: el orden sale de las precedencias publicadas, los meses salen del clima del predio.':
+    'Without a water balance the plan gives the order and not the months: the order comes from the published precedences, the months come from the site climate.',
   'Geografía': 'Geography',
   'Accesos': 'Access',
   'Sistemas': 'Systems',
   'Estructuras': 'Structures',
   'Subdivisiones': 'Subdivisions',
+  'geografía': 'geography',
+  'Siembra y cobertura': 'Sowing and cover',
+  'Montaje en seco': 'Dry assembly',
+  'Replanteo de las obras de tierra': 'Stake-out of the earthworks',
+  'Represa: destape, zanja de anclaje, terraplén, vertedero y su protección (cierre, cubierta del talud, escollera)':
+    'Dam: stripping, cut-off trench, embankment, spillway and its protection (fence, batter cover, riprap)',
+  'Swales: excavación, camellón y empaste del cauce':
+    'Swales: excavation, berm and grassing of the channel',
+  'Patrón keyline: trazado y laboreo': 'Keyline pattern: layout and cultivation',
+  'Caminos y alcantarillas': 'Roads and culverts',
+  'Cobertura vegetal de taludes, cauces y banquinas':
+    'Plant cover for batters, channels and road shoulders',
+  'Cortinas y montes de abrigo': 'Windbreaks and shelter plantings',
+  'Estructuras: vivienda, galpón y servicios': 'Structures: dwelling, shed and services',
+  'Subdivisión en potreros y bebederos': 'Subdivision into paddocks and troughs',
+
+  // ── 2d-38d · la cáscara de las tres entregas de papel ───────────────────────
+  'Planilla de replanteo': 'Stake-out sheet',
+  'Esta hoja va al lado del plano, no dentro del informe. Replantear es el acto de pasar el plano al suelo: lo que la planilla hace es decir dónde va cada estaca, qué mojón de referencia la gobierna y cuánto hay que subir o bajar desde ese mojón. El replanteo que trae el informe es el del *cierre perimetral*, que es el único que se puede armar con los mojones del predio y además es el primero que se hace en el campo. Los del muro de la represa, de cada swale y de la directriz keyline salen de las pestañas que tienen esa geometría, con la misma tabla.':
+    'This sheet goes beside the plan, not inside the report. Staking out is the act of taking the plan to the ground: what the sheet does is say where each stake goes, which reference marker governs it and how much to go up or down from that marker. The stake-out included in the report is the one for the *perimeter fence*, which is the only one that can be put together with the site markers and is also the first one done on the ground. Those for the dam wall, for each swale and for the keyline guide line come from the tabs that hold that geometry, with the same table.',
+  'Lo que se asumió': 'What was assumed',
+  '*Cierre de púa para bovinos sin varillas*, que da postes cada {sep} m. Es un supuesto: {motivo} Un cierre de caprinos o uno eléctrico cambian la cantidad de postes y por lo tanto las progresivas de esta planilla.':
+    '*Barbed wire fence for cattle without droppers*, which gives posts every {sep} m. It is an assumption: {motivo} A goat fence or an electric one changes the number of posts and therefore the chainages in this sheet.',
+  'Las estacas van cada *{intervalo} m* y los mojones de referencia cada *150 m o menos*: los dos son máximos publicados.':
+    'The stakes go every *{intervalo} m* and the reference markers every *150 m or less*: both are published maximums.',
+  'Relieve: *{exactitud}*.': 'Terrain: *{exactitud}*.',
+  '± {u} m punto a punto': '± {u} m point to point',
+  'sin exactitud publicada': 'no published accuracy',
+  'Un cierre de {largo} m lleva {estaciones} estaciones, que son más páginas de las que se llevan a un alambrado. El informe imprime las primeras {tope} y el resto se replantea por tramos, reponiendo el mojón de referencia: la planilla de un tramo se lee igual que la del primero.':
+    'A {largo} m fence has {estaciones} stations, which is more pages than anyone takes to a fencing job. The report prints the first {tope} and the rest is staked out by stretches, resetting the reference marker: the sheet for one stretch reads the same as the one for the first.',
+  'Lista de materiales': 'List of materials',
+  'No es el presupuesto. El presupuesto pone precios; esto pone *cantidad, dónde se mide esa cantidad y qué calidad tiene que cumplir el material*, que son las tres cosas con las que se compra. Un renglón que dice «cañería 480 m» es una longitud; lo que lo vuelve una lista de materiales es la clase de presión que ese caño tiene que aguantar.':
+    'It is not the budget. The budget gives prices; this gives *quantity, where that quantity is measured and what quality the material has to meet*, which are the three things you buy with. A line that says “pipe 480 m” is a length; what makes it a list of materials is the pressure class that pipe has to withstand.',
+  'Se mide: *{base}*': 'Measured as: *{base}*',
+  'Margen: *× {factor}*': 'Margin: *× {factor}*',
+  'Estado:': 'Status:',
+  'De dónde sale: {de}': 'Where it comes from: {de}',
+  '*Calidad requerida:* {calidad}': '*Quality required:* {calidad}',
+  '*Sin calidad declarada.* La norma pide especificar la calidad del material manufacturado; este renglón tiene cantidad y todavía no tiene especificación.':
+    '*No declared quality.* The standard asks for the quality of manufactured material to be specified; this line has a quantity and no specification yet.',
+  'Las ocho preguntas con las que se revisa un juego de planos':
+    'The eight questions for reviewing a set of plans',
+  'No son de acequia: son la lista con la que la norma dice que hay que revisar un plano antes de entregarlo. Va acá, con los puntos que un programa no puede contestar marcados como lo que son.':
+    'They are not acequia\'s: they are the list the standard says a plan has to be reviewed with before it is delivered. It is included here, with the points a program cannot answer marked as what they are.',
+  'a medias': 'partly',
+  'una persona': 'a person',
+  'Master plan por etapas': 'Master plan by stages',
+  'El informe dice *dónde*. Esto dice *cuándo*, que es la pregunta del lunes. El orden no es una opinión: sale de la escala de permanencia —de lo más permanente a lo más cambiable— y de las precedencias que las normas publican, cada una con su fuente. Los meses salen del balance de agua del suelo del predio.':
+    'The report says *where*. This says *when*, which is Monday\'s question. The order is not an opinion: it comes from the scale of permanence —from the most permanent to the most changeable— and from the precedences the standards publish, each with its source. The months come from the soil water balance of the site.',
+  'Los dos modos de equivocarse con el mes no cuestan lo mismo':
+    'The two ways of getting the month wrong do not cost the same',
+  'Si el suelo está *demasiado seco*, la norma dice mojarlo por aspersión: es una partida de la lista de materiales y un camión. Si está *demasiado mojado*, la norma dice esperar: es un mes perdido, y si el que sigue también está mojado, son dos. Por eso el calendario no es una banda de meses buenos con los costados peor: es un conjunto de meses bloqueados, que no se discuten, y un resto en el que algunos piden agua.':
+    'If the soil is *too dry*, the standard says to wet it by sprinkling: it is an item in the list of materials and a lorry. If it is *too wet*, the standard says to wait: it is a month lost, and if the next one is also wet, it is two. That is why the calendar is not a band of good months with worse edges: it is a set of blocked months, which are not up for discussion, and a remainder in which some need water.',
+  'Etapa {n}': 'Stage {n}',
+  'se puede': 'possible',
+  'hay que mojar': 'needs wetting',
+  'bloqueado: se espera': 'blocked: wait',
+  'En qué meses se puede CERRAR la obra': 'In which months the work can be CLOSED',
+  '{obras} no está terminada sin su cobertura o su protección, así que hace falta un mes en que se pueda mover la tierra *y* que la cobertura prenda enseguida. No son los mismos meses.':
+    '{obras} is not finished without its cover or its protection, so it takes a month in which earth can be moved *and* the cover establishes straight away. They are not the same months.',
+  '{obras} no están terminadas sin su cobertura o su protección, así que hace falta un mes en que se pueda mover la tierra *y* que la cobertura prenda enseguida. No son los mismos meses.':
+    '{obras} are not finished without their cover or their protection, so it takes a month in which earth can be moved *and* the cover establishes straight away. They are not the same months.',
+  'Ninguno': 'None',
+  'Por qué este orden y no otro': 'Why this order and not another',
 
   // ── La bitácora de campo sobre el mapa ──────────────────────────────────────
   'No se pudo leer lo que anotaste en este predio.':
@@ -3440,6 +6201,52 @@ export const en: Catalogo = {
   'Sobre {relieve} — orientativo. Verificá en campo antes de construir.':
     'On {relieve} — indicative. Check in the field before building.',
 
+  // ── La aptitud de uso ───────────────────────────────────────────────────────
+  'Identificando la ecorregión para corregir la aptitud. El relieve ya está calculado; falta saber en qué ecosistema cae, que es lo que decide si una ladera de este porte es para huerta, para pastura o para monte.':
+    'Identifying the ecoregion to correct the suitability. The terrain is already calculated; what is missing is which ecosystem it falls in, which is what decides whether a hillside like this is for a vegetable garden, for pasture or for woodland.',
+  'Calculá la topografía del predio para obtener la aptitud de uso del suelo.':
+    'Calculate the site topography to get the land suitability.',
+  'Aptitud de uso del suelo': 'Land suitability',
+  'Corregido por el ecosistema': 'Corrected by the ecosystem',
+  'El relieve no sabe en qué bioma está: una loma suave es igual de suave en cualquier parte del mundo. Estos ajustes ya están aplicados en los porcentajes y en el mapa.':
+    'The terrain does not know which biome it is in: a gentle rise is just as gentle anywhere in the world. These adjustments are already applied in the percentages and on the map.',
+  'Distribución por aptitud': 'Distribution by suitability',
+  '{area} analizados, en celdas de {celda} m²': '{area} analysed, in cells of {celda} m²',
+  'Crea zonas por aptitud dominante en base a pendiente, orientación y acumulación hídrica. No reemplaza relevamiento agronómico/edafológico profesional.':
+    'Creates zones by dominant suitability based on slope, orientation and water accumulation. It does not replace a professional agronomic or soil survey.',
+
+  // ── Los caminos y el perfil ─────────────────────────────────────────────────
+  'Error al trazar por crestas.': 'Error drawing along ridges.',
+  'Caminos y senderos': 'Roads and tracks',
+  '*━* Trazando camino': '*━* Drawing road',
+  'Color:': 'Colour:',
+  'Hacé clic en el mapa para agregar puntos del recorrido.':
+    'Click on the map to add points to the route.',
+  '({vertices}/2 mínimo)': '({vertices}/2 minimum)',
+  '{vertices} puntos — listo': '{vertices} points — ready',
+  'Guardar camino ({vertices} pts.)': 'Save road ({vertices} pts)',
+  'Trazar nuevo camino': 'Draw new road',
+  'Perfil interactivo: {error}': 'Interactive profile: {error}',
+  'Con *⛰* optimizás el trazado entre el primer y último punto: va por crestas/parteaguas, con poca pendiente, y cruza las vertientes con puente/alcantarilla.':
+    'With *⛰* you optimise the route between the first and last point: it follows ridges/drainage divides, with little slope, and crosses the drainage lines with a bridge/culvert.',
+  '{longitud} · {vertices} pts.': '{longitud} · {vertices} pts',
+  'Optimizar por crestas / parteaguas (evita vertientes, poca pendiente)':
+    'Optimise along ridges / drainage divides (avoids drainage lines, little slope)',
+  'Ver perfil de elevación (en el panel)': 'View elevation profile (in the panel)',
+  'Perfil interactivo abajo (cursor sincronizado con el mapa)':
+    'Interactive profile below (cursor synchronised with the map)',
+  'Consultando el relieve…': 'Querying the terrain…',
+  'Error al obtener el perfil': 'Error getting the profile',
+  'Reintentar': 'Try again',
+  'Hacé clic en 📈 para cargar.': 'Click on 📈 to load.',
+  'Color': 'Colour',
+  'Trazá caminos, senderos o accesos.': 'Draw roads, tracks or accesses.',
+  'Podés ver el perfil de elevación de cada uno.': 'You can see the elevation profile of each one.',
+  '↑ Subida': '↑ Climb',
+  '↓ Bajada': '↓ Descent',
+  'Pendiente': 'Slope',
+  'Perfil sobre {relieve} — orientativo.': 'Profile over {relieve} — for guidance only.',
+
   // ── La captacion ────────────────────────────────────────────────────────────
   'Superficie {n}': 'Surface {n}',
   'Para calcular la captación necesitás cargar los datos climáticos del terreno.':
@@ -3477,6 +6284,129 @@ export const en: Catalogo = {
   'Consumo {mes}: {volumen} m³': 'Consumption {mes}: {volumen} m³',
   'Detalle mensual (m³)': 'Monthly detail (m³)',
   'Bal.': 'Bal.',
+
+  // ── El carbono ──────────────────────────────────────────────────────────────
+  'Dibujá el predio (3+ mojones) para estimar el carbono.':
+    'Draw the site (3+ markers) to estimate the carbon.',
+  'Carbono del predio': 'Site carbon',
+  'Stock actual en el suelo (0–30 cm)': 'Current stock in the soil (0–30 cm)',
+  'Cargá el análisis de *Suelo* para estimar el stock (usa carbono orgánico y densidad aparente).':
+    'Load the *Soil* analysis to estimate the stock (it uses organic carbon and bulk density).',
+  'Prácticas a implementar': 'Practices to implement',
+  'tC/ha por aplicación': 'tC/ha per application',
+  'Potencial de captura': 'Capture potential',
+  't CO₂e / año': 't CO₂e / year',
+  't CO₂e en 10 años': 't CO₂e in 10 years',
+  'Más *{pulso_unico} t CO₂e* por cada aplicación de enmienda, que no se repite sola: ya está contada una vez en los diez años.':
+    'Plus *{pulso_unico} t CO₂e* for each application of amendment, which does not repeat on its own: it is already counted once in the ten years.',
+  '≈ compensar {autos} autos por año.': '≈ offsetting {autos} cars per year.',
+  'Con tres o más prácticas de manejo a la vez, este total es un *techo y no una expectativa*: la literatura muestra sinergia entre pares de prácticas, pero nadie publicó el apilado de todas, y sumar las tasas da por encima de lo observado.':
+    'With three or more management practices at once, this total is *an upper limit and not an expectation*: the literature shows synergy between pairs of practices, but nobody has published the stacking of all of them, and adding up the rates gives more than what has been observed.',
+  'No suma carbono al perfil: *{sin_captura}*. Con muestreo profundo la siembra directa redistribuye el carbono —gana arriba y pierde abajo— en vez de agregarlo. Vale por la erosión, la infiltración y la estructura, no por el carbono.':
+    'It adds no carbon to the profile: *{sin_captura}*. With deep sampling, no-till redistributes carbon —gains above and loses below— instead of adding it. It is worth it for erosion, infiltration and structure, not for carbon.',
+  'Cobertura arbolada actual: *{arbolado} %* del predio (contexto para agroforestería).':
+    'Current tree cover: *{arbolado}%* of the site (context for agroforestry).',
+  'Estimación orientativa. Cada tasa viaja con su fuente y su rango publicado, y ninguna fuente es argentina: en agroforestería el rango abarca un factor 20, así que el valor del medio no se lee solo. Para créditos de carbono o reportes formales se requiere muestreo de suelo y una metodología certificada.':
+    'Estimate for guidance only. Each rate travels with its source and its published range, and no source is Argentine: in agroforestry the range covers a factor of 20, so the middle value cannot be read on its own. Carbon credits or formal reports require soil sampling and a certified methodology.',
+
+  // ── Los cortafuegos ─────────────────────────────────────────────────────────
+  'Fajas cortafuego sobre las líneas de cresta (divisorias): cortan la ladera arriba, son de fácil acceso y el fuego pierde impulso al llegar al filo.':
+    'Firebreak strips along the ridge lines (divides): they cut the hillside at the top, are easy to reach, and fire loses momentum on reaching the ridge.',
+  'Primero calculá la topografía para detectar las líneas de cresta.':
+    'First calculate the topography to detect the ridge lines.',
+  'Ancho de la faja despejada': 'Width of the cleared strip',
+  'Según combustible y pendiente: 4–8 m en pastizal, 10–20 m en monte.':
+    'Depending on fuel and slope: 4–8 m in grassland, 10–20 m in woodland.',
+  'Detectar cortafuegos': 'Detect firebreaks',
+  'fajas': 'strips',
+  'ha despejadas': 'ha cleared',
+  'Ancho {ancho} m. Orientativo — no reemplaza un plan de manejo del fuego.':
+    'Width {ancho} m. For guidance only — it does not replace a fire management plan.',
+
+  // ── El presupuesto ──────────────────────────────────────────────────────────
+  'Traer cantidades del proyecto': 'Bring quantities from the project',
+  'Fila': 'Row',
+  'El movimiento de suelo de la represa no entra acá: el volumen de tierra del muro no se puede deducir de la capacidad embalsada. Dimensioná el muro en la pestaña Represa y traé el volumen medido en banco desde ahí.':
+    'The earthworks for the dam are not included here: the volume of earth in the wall cannot be worked out from the storage capacity. Size the wall in the Dam tab and bring the volume in bank measure from there.',
+  'Traé las cantidades del proyecto (perímetro, cañerías, represa, riego) o agregá filas manualmente. Los precios son editables.':
+    'Bring the project quantities (perimeter, pipework, dam, irrigation) or add rows by hand. Prices are editable.',
+  'Total': 'Total',
+  'Retorno estimado': 'Estimated return',
+  'Ingreso anual esperado': 'Expected annual income',
+  'Costo operativo anual': 'Annual operating cost',
+  'Recuperación de la inversión': 'Return of the investment',
+  '{payback} años': '{payback} years',
+  'al menos {payback} años': 'at least {payback} years',
+  'Cargá un margen anual positivo (ingreso > costo) para calcular el repago.':
+    'Enter a positive annual margin (income > cost) to calculate the payback.',
+  'Pesos por dólar': 'Pesos per dollar',
+  'Con este valor se pasa de una moneda a la otra. De entrada viene el que usa acequia para cobrar: cambialo por el tuyo.':
+    'This value is used to convert from one currency to the other. It starts with the one acequia uses for charging: change it for yours.',
+  'Poné a cuánto está el dólar para pasar los precios de una moneda a la otra.':
+    'Enter the dollar rate to convert prices from one currency to the other.',
+  'Total parcial': 'Partial total',
+  'Falta el precio de 1 renglón: la inversión es mayor que este total.':
+    'The price of 1 line is missing: the investment is higher than this total.',
+  'Faltan los precios de {n} renglones: la inversión es mayor que este total.':
+    'The prices of {n} lines are missing: the investment is higher than this total.',
+  'De dónde salen los precios': 'Where the prices come from',
+  'Las cantidades salen de lo ya calculado en el proyecto. Viene con precio sólo lo que tiene uno publicado, y es de Argentina: ajustalo a tu zona y a tus proveedores.':
+    'The quantities come from what the project has already calculated. Only items with a published price come with one, and it is for Argentina: adjust it to your area and your suppliers.',
+
+  // ── El electrificador ───────────────────────────────────────────────────────
+  'El electrificador para esos {alambrado} m': 'The energiser for those {alambrado} m',
+  'Hilos electrificados': 'Electrified strands',
+  'Vegetación sobre el alambre': 'Vegetation on the wire',
+  'Animal a contener': 'Animal to contain',
+  'Equipo': 'Unit',
+  'joules de SALIDA, no almacenados': 'OUTPUT joules, not stored',
+  'Varilla de tierra': 'Earth rod',
+  '{varillas} varillas de {largo_varilla} m, cada {separacion} m':
+    '{varillas} rods of {largo_varilla} m, every {separacion} m',
+  'A medir en la punta': 'To measure at the far end',
+  'con voltímetro, no con la cuenta': 'with a voltmeter, not with the calculation',
+  '*Las dos fuentes publicadas no coinciden, y las dos tienen razón.* Por recorrido de cerco —hilos unidos en las puntas, que trabajan en paralelo— dan *{cota_cerco_j} J*; por alambre energizado y fuga de vegetación dan *{cota_alambre_j} J*. La primera mira la resistencia del conductor, la segunda la fuga: con el alambre limpio manda una y con pasto encima manda la otra. {explicacion} Se recomienda la mayor.':
+    '*The two published sources do not agree, and both are right.* By fence run —strands joined at the ends, working in parallel— they give *{cota_cerco_j} J*; by energised wire and vegetation leakage they give *{cota_alambre_j} J*. The first looks at the resistance of the conductor, the second at leakage: with clean wire one governs and with grass on it the other does. {explicacion} The higher one is recommended.',
+  '*El alambre pesa más que el equipo en una tirada larga.*':
+    '*On a long run the wire matters more than the unit.*',
+  'Este alambre tiene la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.':
+    'This wire has the resistance of the 12.5 gauge the source recommends for permanent fencing.',
+  'Este alambre tiene {veces} veces la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.':
+    'This wire has {veces} times the resistance of the 12.5 gauge the source recommends for permanent fencing.',
+  'Con {metros} m de alambre energizado, el circuito queda en *{ohm} Ω*.':
+    'With {metros} m of energised wire, the circuit comes to *{ohm} Ω*.',
+  '*El ensayo de la tierra*, que es la única verificación publicada que existe y la que casi nadie hace: {ensayo}':
+    '*The earth test*, which is the only published check there is and the one almost nobody does: {ensayo}',
+  'Voltaje en la punta, salida mínima bajo carga y mínimo de varillas: {fuente_nrcs_382}. Resistencia por calibre, regla de varilla por joule y ensayo de la tierra: {fuente_kurtz_frey}. Las dos lecturas sobre los hilos: {fuente_booher} y {fuente_ontario}. El equipo tiene que entregar al menos {salida_min_bajo_carga_v} V con el alambrado cargado, y los aisladores aguantar 10.000 V.':
+    'Voltage at the far end, minimum output under load and minimum number of rods: {fuente_nrcs_382}. Resistance by gauge, rod rule per joule and earth test: {fuente_kurtz_frey}. The two readings on the strands: {fuente_booher} and {fuente_ontario}. The unit has to deliver at least {salida_min_bajo_carga_v} V with the fence loaded, and the insulators have to withstand 10,000 V.',
+
+  // ── El entorno y el contexto actual ─────────────────────────────────────────
+  'Marcá al menos 3 mojones.': 'Mark at least 3 markers.',
+  'No se pudo obtener el contexto.': 'The context could not be obtained.',
+  'Marcá los mojones del predio para consultar su entorno.':
+    'Place the site markers to query its surroundings.',
+  'Consultando datos abiertos…': 'Querying open data…',
+  'Volver a consultar': 'Query again',
+  'Consultar el entorno del predio': 'Query the site surroundings',
+  'en {radio} km': 'within {radio} km',
+  '*{amenazadas}* registros de especies con algún grado de amenaza (IUCN) en la zona. Verificá presencia de especies protegidas antes de intervenir.':
+    '*{amenazadas}* records of species with some degree of threat (IUCN) in the area. Check for protected species before intervening.',
+  'Estado de conservación (IUCN)': 'Conservation status (IUCN)',
+  'Especies más observadas': 'Most observed species',
+  'Entorno (OpenStreetMap)': 'Surroundings (OpenStreetMap)',
+  'Poblados': 'Settlements',
+  'Áreas protegidas': 'Protected areas',
+  'Cursos de agua': 'Watercourses',
+  'Cuerpos de agua': 'Water bodies',
+  'Contexto actual — qué hay alrededor': 'Current context — what is around',
+  'No se pudo consultar el servicio de mapas en este momento. No es que no haya nada: es que no se pudo preguntar. Volvé a intentar en un rato.':
+    'The map service could not be queried just now. It is not that there is nothing: it is that the question could not be asked. Try again in a while.',
+  'No hay actividad industrial, agroindustria ni infraestructura de paso *mapeada* en {radio} km a la redonda, ni cultivos declarados en {radio_cultivo} km. OpenStreetMap se releva a mano y su cobertura es despareja: en buena parte del continente la minería chica y los pozos todavía no están cargados, y casi ningún campo dice qué se siembra en él. Que no aparezca no quiere decir que no exista.':
+    'There is no *mapped* industrial activity, agro-industry or through infrastructure within {radio} km, and no declared crops within {radio_cultivo} km. OpenStreetMap is surveyed by hand and its coverage is uneven: in much of the continent small-scale mining and wells have not been entered yet, and almost no field says what is sown in it. Not appearing does not mean not existing.',
+  'Hay más de los que entran en una consulta: las cantidades son un piso, no un total.':
+    'There are more than fit in one query: the quantities are a floor, not a total.',
+  'OpenStreetMap (ODbL), radio de {radio} km. La distancia es al borde del rasgo mapeado y el rumbo, hacia su centro; en ductos y líneas, al punto más cercano de la traza. La infraestructura —ductos, líneas y estaciones transformadoras— se busca en {radio_infraestructura} km, porque no contamina sino que restringe, y una restricción lejos no restringe. Los cultivos se buscan en {radio_cultivo} km y sólo aparecen los campos que declaran qué se siembra, que son pocos. Es un radio de vecindad, no un modelo de deriva de agroquímicos. Se nombra la actividad, no a quien la realiza.':
+    'OpenStreetMap (ODbL), radius of {radio} km. The distance is to the edge of the mapped feature and the bearing is towards its centre; for pipelines and power lines, to the nearest point of the route. Infrastructure —pipelines, power lines and substations— is searched within {radio_infraestructura} km, because it does not pollute but restricts, and a restriction far away does not restrict. Crops are searched within {radio_cultivo} km and only the fields that declare what is sown appear, which are few. It is a neighbourhood radius, not an agrochemical drift model. The activity is named, not who carries it out.',
 
   // ── La escala de permanencia ────────────────────────────────────────────────
   'Escala de permanencia': 'Scale of Permanence',
@@ -3521,6 +6451,52 @@ export const en: Catalogo = {
   'Necesidad de riego por mes': 'Irrigation requirement by month',
   'FAO-56 · ETc = ETo·Kc, precipitación efectiva USDA-SCS, lámina por agua útil (Saxton-Rawls). El caudal continuo puede cargarse como consumo en la Red de agua para dimensionar la cañería.':
     'FAO-56 · ETc = ETo·Kc, effective precipitation USDA-SCS, depth by available water (Saxton-Rawls). The continuous flow rate can be entered as a consumption in the Water network to size the pipework.',
+
+  // ── El emplazamiento y los sectores ─────────────────────────────────────────
+  'El relieve es muy plano o uniforme: sin sitios claros.':
+    'The terrain is very flat or uniform: no clear sites.',
+  'Análisis de sectores': 'Sector analysis',
+  'Emplazamiento de vivienda': 'Siting the dwelling',
+  'La casa es la zona 0 del diseño. Sugerimos los mejores sitios por pendiente suave, orientación al sol, fuera de drenajes y posición media-alta.':
+    'The house is zone 0 of the design. We suggest the best sites by gentle slope, orientation to the sun, away from drainage lines and in a mid-to-high position.',
+  'Sugerir zona de vivienda': 'Suggest dwelling area',
+  '🏠 Vivienda {n}': '🏠 Dwelling {n}',
+  'pend. {pendiente}% · {motivos}': 'slope {pendiente}% · {motivos}',
+  'Colocadas en el plano ✓': 'Placed on the plan ✓',
+  'Colocar {viviendas} en el plano': 'Place {viviendas} on the plan',
+  '{icono} Dibujando: {label}': '{icono} Drawing: {label}',
+  'Restaurar color por defecto': 'Restore default colour',
+  'Hacé clic en el mapa para delimitar el sector.': 'Click on the map to outline the sector.',
+  '({vertices}/3 mínimo)': '({vertices}/3 minimum)',
+  '{vertices} vértices — listo': '{vertices} vertices — ready',
+  'Guardar sector ({vertices} vért.)': 'Save sector ({vertices} vert.)',
+  'Marcar sector en mapa': 'Mark sector on map',
+  'Sectores detectados automáticamente ({n})': 'Sectors detected automatically ({n})',
+  'Aplicar todos al plano': 'Apply all to the plan',
+  'Aplicado al plano ✓': 'Applied to the plan ✓',
+  '+ Aplicar al plano': '+ Apply to the plan',
+  'Sectores marcados': 'Marked sectors',
+  '{vertices} vértices': '{vertices} vertices',
+  'Color personalizado': 'Custom colour',
+  'restaurar': 'restore',
+  'Usá el botón de arriba para marcar sectores en el mapa.':
+    'Use the button above to mark sectors on the map.',
+
+  // ── La silvopastura ─────────────────────────────────────────────────────────
+  'Hileras de árboles a nivel sobre las curvas, con pasto entre ellas: sombra para el ganado, forraje, cortina interna y retención de agua y suelo sin perder superficie de pastoreo.':
+    'Rows of trees laid level along the contours, with grass between them: shade for the livestock, forage, an internal windbreak and retention of water and soil without losing grazing area.',
+  'Primero calculá la topografía para trazar las hileras sobre las curvas de nivel.':
+    'First calculate the topography to lay out the rows along the contour lines.',
+  'Separación entre hileras (vertical)': 'Spacing between rows (vertical)',
+  'Desnivel entre una hilera y la siguiente ladera abajo.':
+    'Elevation difference between one row and the next one downhill.',
+  'Distancia entre árboles': 'Distance between trees',
+  'Espaciamiento de plantación dentro de cada hilera.': 'Planting spacing within each row.',
+  'Generar hileras': 'Generate rows',
+  'hileras': 'rows',
+  'árboles': 'trees',
+  'Hileras cada {desnivel} m de desnivel · árboles cada {espaciamiento} m. Orientativo — no elige especie ni valida densidad.':
+    'Rows every {desnivel} m of elevation difference · trees every {espaciamiento} m. For guidance only — it does not choose species or validate density.',
 
   // ── Los sitios de represa ───────────────────────────────────────────────────
   'No se encontraron sitios claros dentro del terreno. Probá con la cuenca a mano.':
@@ -3640,6 +6616,20 @@ export const en: Catalogo = {
     'Both criteria are the source\'s, and in that order: first the *slope*, because it decides whether the spill cuts a gully, and then the *path to the channel*, which is cost. The path is measured by following the water over the terrain from each end to the watercourse the dam interrupts, and the path for the chosen side is drawn on the map: what to look at is whether the water goes where it says.',
   'Lo que se mide es la pendiente del *terreno alrededor* de cada punta, no la del canal: con celdas de relieve de decenas de metros un canal de vertedero no existe en el modelo. Sirve para comparar las dos puntas entre sí, que es la pregunta de este paso; el vertedero se dimensiona aparte y el ancho se releva a campo. Fuentes: {fuentes}.':
     'What is measured is the slope of the *ground around* each end, not that of the channel: with terrain cells tens of metres wide a spillway channel does not exist in the model. It serves to compare the two ends with each other, which is the question in this step; the spillway is sized separately and the width is surveyed in the field. Sources: {fuentes}.',
+
+  // ── La zonificacion ─────────────────────────────────────────────────────────
+  'Zonificación del predio': 'Site zoning',
+  'Dibujando: {label}': 'Drawing: {label}',
+  'Hacé clic en el mapa para agregar vértices.': 'Click on the map to add vertices.',
+  '{vertices} vértices — listo para guardar': '{vertices} vertices — ready to save',
+  'Guardar zona ({vertices} vért.)': 'Save zone ({vertices} vert.)',
+  'Nueva zona': 'New zone',
+  'Aún no hay zonas. Creá la primera usando el botón de arriba.':
+    'There are no zones yet. Create the first one using the button above.',
+  'Usos del suelo · {area} ha en total': 'Land uses · {area} ha in total',
+  'Uso': 'Use',
+  '{area} ha · {vertices} vértices': '{area} ha · {vertices} vertices',
+  'Observaciones, plan de uso...': 'Observations, plan of use...',
 
   // ── Lo que contestan las rutas ──────────────────────────────────────────────
   'Necesitás iniciar sesión.': 'You need to sign in.',
@@ -3900,6 +6890,233 @@ export const en: Catalogo = {
   'camellones': 'broadbeds',
   'zonificación': 'zoning',
 
+  // ── El motor del electrificador ─────────────────────────────────────────────
+  'Los {hilos} hilos no están unidos en las puntas, así que no trabajan en paralelo: unirlos divide la resistencia por {hilos} y no cuesta nada.':
+    'The {hilos} strands are not joined at the ends, so they do not work in parallel: joining them divides the resistance by {hilos} and costs nothing.',
+  '{veces} veces la resistencia del calibre 12,5 en una tirada de {km} km: la fuente dice textualmente que no hay que depender del polihilo en tiradas largas.':
+    '{veces} times the resistance of 12.5 gauge over a {km} km run: the source says in so many words not to depend on polywire for long runs.',
+  'Manda la fuga: con {hilos} hilos el alambre energizado son {millas} millas, y para la carga elegida —«{banda}»— la fuente da un joule por milla.':
+    'Leakage governs: with {hilos} strands the energised wire is {millas} miles, and for the load chosen —“{banda}”— the source gives one joule per mile.',
+  'Manda la fuga: con {hilos} hilos el alambre energizado son {millas} millas, y para la carga elegida —«{banda}»— la fuente da un joule cada {por_joule} millas.':
+    'Leakage governs: with {hilos} strands the energised wire is {millas} miles, and for the load chosen —“{banda}”— the source gives one joule every {por_joule} miles.',
+  'Manda el recorrido: con el alambre limpio los hilos unidos no suman carga, así que gobierna la regla de un joule por milla de cerco.':
+    'The run governs: with clean wire the joined strands add no load, so the rule of one joule per mile of fence applies.',
+  'No mezclar metales en el sistema de tierra: el par galvanizado-cobre se come las conexiones por electrólisis. La fuente pide el mismo metal en todo el circuito.':
+    'Do not mix metals in the earthing system: the galvanised-copper pair eats away the connections by electrolysis. The source asks for the same metal throughout the circuit.',
+  'El equipo de {joules} J pide {metros} m de varilla por la regla de 3 pies por joule, bastante más que el mínimo de tres varillas.':
+    'The {joules} J unit needs {metros} m of rod by the rule of 3 feet per joule, well above the minimum of three rods.',
+  'A 90 m del equipo, poner el alambre a tierra hasta que baje a 2.000 V o menos y medir la última varilla: tendría que dar 0 y se tolera hasta {tolerancia} V. Si da más, se agregan varillas.':
+    'At 90 m from the unit, short the wire to earth until it drops to 2,000 V or less and measure the last rod: it should give 0, and up to {tolerancia} V is tolerated. If it gives more, add rods.',
+  'El alambrado es corto: cualquier equipo del mercado alcanza en energía, así que lo que decide es la puesta a tierra.':
+    'The fence is short: any unit on the market has enough energy, so what decides is the earthing.',
+  'Con varios hilos y vegetación encima, la fuente menciona que algunos productores desconectan los hilos de abajo en la temporada de más pasto en vez de comprar más equipo.':
+    'With several strands and vegetation on them, the source mentions that some producers disconnect the lower strands in the season of most grass instead of buying a bigger unit.',
+  'Los joules son una estimación: nadie publica la fuga de un aislador ni de un metro de pasto mojado. Lo que está publicado es cuánto voltaje tiene que haber en la punta —{animal}: {volts} V— y eso se mide, no se calcula.':
+    'The joules are an estimate: nobody publishes the leakage of an insulator or of a metre of wet grass. What is published is how much voltage there has to be at the far end —{animal}: {volts} V— and that is measured, not calculated.',
+  'Vacunos': 'Cattle',
+  'Ovinos y caprinos de pelo': 'Sheep and hair goats',
+  'Equinos, porcinos y caprinos de carne': 'Horses, pigs and meat goats',
+  'Acero alta resistencia, calibre 8': 'High-tensile steel, 8 gauge',
+  'El de menor resistencia de la tabla. Se usa en tiradas largas o como conductor de bajada.':
+    'The one with the lowest resistance in the table. Used on long runs or as a lead-out conductor.',
+  'Acero alta resistencia, calibre 10': 'High-tensile steel, 10 gauge',
+  'Acero alta resistencia, calibre 12,5': 'High-tensile steel, 12.5 gauge',
+  'El que la fuente recomienda para alambrado permanente y semipermanente, con galvanizado tipo III. Es la referencia contra la que se comparan los demás.':
+    'The one the source recommends for permanent and semi-permanent fencing, with type III galvanising. It is the reference the others are compared with.',
+  'Acero alta resistencia, calibre 14': 'High-tensile steel, 14 gauge',
+  'Más fino que lo recomendado: en tiradas largas puede obligar a un equipo más grande.':
+    'Thinner than recommended: on long runs it may call for a bigger unit.',
+  'Acero alta resistencia, calibre 16': 'High-tensile steel, 16 gauge',
+  '2,4 veces más resistente que el de 12,5. La fuente lo nombra justamente para mostrar lo que se paga por ahorrar en el alambre.':
+    '2.4 times more resistive than 12.5 gauge. The source mentions it precisely to show what is paid for saving on wire.',
+  'Polihilo de 6 conductores': '6-conductor polywire',
+  'Alambrado temporario. Sirve para dividir una parcela, no para una tirada larga.':
+    'Temporary fencing. It works for dividing a paddock, not for a long run.',
+  'Polihilo de 3 conductores': '3-conductor polywire',
+  'El más resistivo de todos: casi 300 veces el de 12,5. Para tramos cortos y nada más.':
+    'The most resistive of all: almost 300 times that of 12.5 gauge. For short stretches and nothing more.',
+  'Alambre limpio, sin pasto tocando': 'Clean wire, no grass touching it',
+  'Algo de pasto en la base': 'Some grass at the base',
+  'Pasto y ramas sobre el alambre': 'Grass and branches on the wire',
+
+  // ── Las practicas de carbono ────────────────────────────────────────────────
+  'Pastoreo regenerativo (AMP)': 'Regenerative grazing (AMP)',
+  'Johnson et al. (2022), PeerJ — ranchos AMP del sudeste de EE. UU., 17,6 años de adopción':
+    'Johnson et al. (2022), PeerJ — AMP ranches in the south-eastern US, 17.6 years of adoption',
+  'Cobertura permanente del suelo': 'Permanent soil cover',
+  'Poeplau & Don (2015), metaanálisis de 33 estudios, 0,32 ± 0,08 tC/ha/año a 22 cm':
+    'Poeplau & Don (2015), meta-analysis of 33 studies, 0.32 ± 0.08 tC/ha/year at 22 cm',
+  'Agroforestería / silvopastoril': 'Agroforestry / silvopasture',
+  'Revisión de 27 estudios de suelo, 1,4 tC/ha/año; el rango publicado va de 0,23 a 4,38':
+    'Review of 27 soil studies, 1.4 tC/ha/year; the published range runs from 0.23 to 4.38',
+  'Compost / enmiendas orgánicas': 'Compost / organic amendments',
+  'Silver et al. (2018), pastizales de California: 2,1 ± 1,0 tC/ha por aplicación':
+    'Silver et al. (2018), California grasslands: 2.1 ± 1.0 tC/ha per application',
+  'Siembra directa / sin laboreo': 'Direct drilling / no-till',
+  'Luo, Wang & Sun (2010), 69 experimentos pareados con muestreo a más de 40 cm: redistribuye el carbono en el perfil, no lo agrega':
+    'Luo, Wang & Sun (2010), 69 paired experiments with sampling below 40 cm: it redistributes carbon in the profile, it does not add any',
+
+  // ── El contexto actual, rasgo por rasgo ─────────────────────────────────────
+  '1 tramo mapeado': '1 stretch mapped',
+  '{n} tramos mapeados': '{n} stretches mapped',
+  '1 parcela mapeada': '1 field mapped',
+  '{n} parcelas mapeadas': '{n} fields mapped',
+  '{n} en el radio': '{n} within the radius',
+  'cruza el predio o pasa al lado': 'crosses the site or runs beside it',
+  'dentro del predio o lindando': 'inside the site or next to it',
+  'a {km} km al {rumbo}': '{km} km to the {rumbo}',
+  'áridos': 'aggregates',
+  'carbón': 'coal',
+  'arcilla': 'clay',
+  'oro': 'gold',
+  'arena': 'sand',
+  'hierro': 'iron',
+  'ripio': 'gravel',
+  'turba': 'peat',
+  'caliza': 'limestone',
+  'petróleo': 'oil',
+  'piedra': 'stone',
+  'sal': 'salt',
+  'cobre': 'copper',
+  'litio': 'lithium',
+  'plata': 'silver',
+  'mármol': 'marble',
+  'granito': 'granite',
+  'piedra de corte': 'dimension stone',
+  'solar': 'solar',
+  'hidroeléctrica': 'hydroelectric',
+  'eólica': 'wind',
+  'a gas': 'gas-fired',
+  'a biomasa': 'biomass',
+  'a carbón': 'coal-fired',
+  'a fuel oil': 'fuel oil',
+  'de baterías': 'battery',
+  'por quema de residuos': 'waste incineration',
+  'a biogás': 'biogas',
+  'a gasoil': 'diesel',
+  'geotérmica': 'geothermal',
+  'nuclear': 'nuclear',
+  'Estación transformadora de alta tensión': 'High-voltage substation',
+  'Subestación de tracción ferroviaria': 'Railway traction substation',
+  'Estación convertidora (corriente continua)': 'Converter station (direct current)',
+  'gas': 'gas',
+  'gas natural': 'natural gas',
+  'hidrocarburos': 'hydrocarbons',
+  'líquidos de gas natural': 'natural gas liquids',
+  'GLP': 'LPG',
+  'GNL': 'LNG',
+  'combustible': 'fuel',
+  'agua': 'water',
+  'agua caliente': 'hot water',
+  'agua de lluvia': 'rainwater',
+  'cloacal': 'sewer',
+  'efluentes': 'effluent',
+  'desagüe': 'drainage',
+  'calor': 'heat',
+  'vapor': 'steam',
+  'salmuera': 'brine',
+  'pulpa mineral (mineroducto)': 'mineral slurry (slurry pipeline)',
+  'productos químicos': 'chemicals',
+  'amoníaco': 'ammonia',
+  'hidrógeno': 'hydrogen',
+  'etileno': 'ethylene',
+  'propileno': 'propylene',
+  'arroz': 'rice',
+  'cereal': 'cereal',
+  'trigo': 'wheat',
+  'cebada': 'barley',
+  'avena': 'oats',
+  'centeno': 'rye',
+  'maíz': 'maize',
+  'soja': 'soybean',
+  'girasol': 'sunflower',
+  'colza': 'oilseed rape',
+  'algodón': 'cotton',
+  'caña de azúcar': 'sugar cane',
+  'remolacha azucarera': 'sugar beet',
+  'remolacha': 'beet',
+  'papa': 'potato',
+  'mandioca': 'cassava',
+  'sorgo': 'sorghum',
+  'pastura': 'pasture',
+  'forraje': 'forage',
+  'alfalfa': 'lucerne (alfalfa)',
+  'hortalizas': 'vegetables',
+  'huerta': 'vegetable garden',
+  'espárrago': 'asparagus',
+  'frutilla': 'strawberry',
+  'arándanos': 'blueberries',
+  'uva': 'grapes',
+  'olivo': 'olive',
+  'café': 'coffee',
+  'té': 'tea',
+  'cacao': 'cacao',
+  'tabaco': 'tobacco',
+  'lúpulo': 'hops',
+  'lavanda': 'lavender',
+  'flores': 'flowers',
+  'banana': 'banana',
+  'coco': 'coconut',
+  'dátil': 'date',
+  'palma': 'palm',
+  'palma aceitera': 'oil palm',
+  'caucho': 'rubber',
+  'agave': 'agave',
+  'propano': 'propane',
+  'purines': 'slurry',
+  'estiércol': 'manure',
+  'líquido cloacal': 'sewage',
+  'ensilaje': 'silage',
+  'grano': 'grain',
+  'cosecha': 'harvest',
+  'alimento balanceado': 'compound feed',
+  'vino': 'wine',
+  'cerveza': 'beer',
+  'agua potable': 'drinking water',
+  'Cantera a cielo abierto': 'Open-cast quarry',
+  'Relleno sanitario o basural': 'Landfill or dump',
+  'Invernaderos': 'Greenhouses',
+  'Cría de animales a corral': 'Confined livestock operation',
+  'Vivero': 'Nursery',
+  'Viñedo': 'Vineyard',
+  'Plantación frutal': 'Fruit plantation',
+  'Campo de cultivo': 'Crop field',
+  'Mina': 'Mine',
+  'Aserradero': 'Sawmill',
+  'Frigorífico o matadero': 'Meat plant or abattoir',
+  'Molino': 'Mill',
+  'Planta agroindustrial': 'Agro-industrial plant',
+  'Depósito de chatarra': 'Scrapyard',
+  'Ladrillería': 'Brickworks',
+  'Pozo de mina': 'Mine shaft',
+  'Socavón de mina': 'Mine adit',
+  'Dique de colas (residuo minero)': 'Tailings dam (mining waste)',
+  'Pozo de petróleo o gas': 'Oil or gas well',
+  'Antorcha de quema de gas': 'Gas flare',
+  'Gasómetro': 'Gasometer',
+  'Planta de tratamiento de efluentes': 'Wastewater treatment plant',
+  'Planta industrial': 'Industrial plant',
+  'Chimenea industrial': 'Industrial chimney',
+  'Silo': 'Silo',
+  'Silo bunker (forraje)': 'Bunker silo (forage)',
+  'Tanque de almacenamiento': 'Storage tank',
+  'Ducto': 'Pipeline',
+  'Central eléctrica': 'Power station',
+  'Línea de alta tensión': 'High-voltage line',
+
+  // ── Las categorias de conservacion ──────────────────────────────────────────
+  'En peligro crítico': 'Critically endangered',
+  'En peligro': 'Endangered',
+  'Vulnerable': 'Vulnerable',
+  'Casi amenazada': 'Near threatened',
+  'Preocupación menor': 'Least concern',
+  'Datos insuficientes': 'Data deficient',
+  'Animalia': 'Animalia',
+  'Fungi': 'Fungi',
+  'Plantae': 'Plantae',
+  'GBIF (biodiversidad) · OpenStreetMap/Nominatim + Overpass (ubicación, entorno y contexto actual) — datos abiertos, orientativos':
+    'GBIF (biodiversity) · OpenStreetMap/Nominatim + Overpass (location, surroundings and current context) — open data, for guidance only',
+
   // ── Las fechas clave del sol ────────────────────────────────────────────────
   '21 dic (verano)': '21 Dec (summer)',
   '21 mar (otoño)': '21 Mar (autumn)',
@@ -3918,6 +7135,23 @@ export const en: Catalogo = {
   'Algarrobo maduro': 'Mature algarrobo',
   'Vivienda': 'House',
   'Muro / tapia': 'Wall / garden wall',
+
+  // ── Las clases de aptitud ───────────────────────────────────────────────────
+  'A — Huerta intensiva': 'A — Intensive vegetable garden',
+  'B — Frutales': 'B — Fruit trees',
+  'C — Pasturas / silvopastoril': 'C — Pastures / silvopasture',
+  'D — Forestal / conservación': 'D — Forestry / conservation',
+  'E — Reserva / sin uso': 'E — Reserve / no use',
+  'Zonas planas en la ladera asoleada y con acceso al agua. Aptas para horticultura intensiva, jardines productivos y cultivos de ciclo corto.':
+    'Flat areas on the sunny hillside with access to water. Suitable for intensive horticulture, productive gardens and short-cycle crops.',
+  'Laderas suaves que miran al sol del mediodía. Buenas condiciones de temperatura y drenaje para árboles frutales y viña.':
+    'Gentle hillsides facing the midday sun. Good temperature and drainage conditions for fruit trees and vines.',
+  'Áreas moderadamente planas a inclinadas. Adecuadas para pasturas naturales o implantadas, silvopastoril y cultivos extensivos.':
+    'Moderately flat to sloping areas. Suitable for native or sown pastures, silvopasture and broadacre crops.',
+  'Pendientes pronunciadas y laderas con menos insolación. Conservación de monte nativo, forestación productiva o cortafuegos.':
+    'Steep slopes and hillsides with less sun. Conservation of native woodland, productive forestry or firebreaks.',
+  'Zonas con limitaciones severas: pendiente muy alta, fondos de valle inundables o posición expuesta. Reserva ecológica o sin uso.':
+    'Areas with severe limitations: very steep slope, valley floors prone to flooding or an exposed position. Ecological reserve or no use.',
 
   // ── Los ocho factores de la Escala ──────────────────────────────────────────
   '1 · Clima': '1 · Climate',
@@ -4145,6 +7379,138 @@ export const en: Catalogo = {
   'Sin análisis de suelo todavía: este coeficiente es el de un suelo pesado y puede sobreestimar lo que junta una ladera arenosa hasta tres veces. Corré el análisis de suelo antes de dimensionar el tanque con esto.':
     'No soil analysis yet: this coefficient is that of a heavy soil and may overestimate what a sandy hillside collects by up to three times. Run the soil analysis before sizing the tank with this.',
 
+  // ── Los sectores ────────────────────────────────────────────────────────────
+  'Sol de verano': 'Summer sun',
+  'Trayectoria alta del sol, verano': 'High path of the sun, summer',
+  'Sol de invierno': 'Winter sun',
+  'Trayectoria baja del sol, invierno': 'Low path of the sun, winter',
+  'Viento predominante': 'Prevailing wind',
+  'Dirección del viento principal': 'Direction of the main wind',
+  'Viento de la estación fría': 'Cold season wind',
+  'Viento predominante del trimestre más frío': 'Prevailing wind of the coldest quarter',
+  'Brisa cálida': 'Warm breeze',
+  'Viento cálido / brisa de verano': 'Warm wind / summer breeze',
+  'Riesgo de incendio': 'Fire risk',
+  'Zona de mayor riesgo de incendio': 'Area of highest fire risk',
+  'Riesgo de inundación': 'Flood risk',
+  'Área susceptible a anegamiento': 'Area prone to waterlogging',
+  'Bolsón de helada': 'Frost pocket',
+  'Acumulación de aire frío / heladas': 'Accumulation of cold air / frosts',
+  'Deriva / contaminación': 'Drift / pollution',
+  'Agroquímicos, humo, polvo de vecinos': 'Agrochemicals, smoke, dust from neighbours',
+  'Corredor de fauna': 'Wildlife corridor',
+  'Paso de fauna nativa, biodiversidad': 'Passage of native wildlife, biodiversity',
+  'Polinizadores': 'Pollinators',
+  'Flujo de abejas y polinizadores': 'Flow of bees and pollinators',
+  'Privacidad / miradas': 'Privacy / overlooking',
+  'Miradas externas a tapar con vegetación': 'Views from outside to be screened with vegetation',
+  'Vista positiva': 'Good view',
+  'Paisaje, cerros, vegetación linda': 'Landscape, hills, attractive vegetation',
+  'Vista negativa': 'Bad view',
+  'Ruta, industria, construcción fea': 'Road, industry, ugly building',
+  'Fuente de ruido': 'Source of noise',
+  'Ruta, vecinos, actividad industrial': 'Road, neighbours, industrial activity',
+  'Acceso al predio': 'Access to the site',
+  'Entrada, caminos, portal': 'Entrance, roads, gateway',
+  'Sector de uso personalizado': 'Custom-use sector',
+  'Viento {rumbo}': 'Wind {rumbo}',
+  'Dirección predominante del viento: {rumbo} ({azimut}°), media de los {meses} meses medidos.':
+    'Prevailing wind direction: {rumbo} ({azimut}°), mean of the {meses} months measured.',
+  'La rosa está partida (concentración {concentracion}): en el año el viento entra por más de un lado y una sola flecha no lo describe.':
+    'The wind rose is split (concentration {concentracion}): over the year the wind comes from more than one side and a single arrow does not describe it.',
+  'Concentración {concentracion} de 1: el viento entra casi siempre por el mismo lado.':
+    'Concentration {concentracion} out of 1: the wind almost always comes from the same side.',
+  'Viento de la estación fría ({rumbo})': 'Cold season wind ({rumbo})',
+  'Trimestre más frío: {meses}.': 'Coldest quarter: {meses}.',
+  'Esos meses no traen dirección, así que se usó el año entero.':
+    'Those months carry no direction, so the whole year was used.',
+  'El viento entra del {rumbo} ({azimut}°), medido.':
+    'The wind comes from the {rumbo} ({azimut}°), measured.',
+  'La rosa de esos meses está partida: una sola cortina perpendicular no alcanza, hacen falta dos con orientaciones distintas.':
+    'The wind rose of those months is split: a single perpendicular windbreak is not enough, it takes two with different orientations.',
+  'Una cortina forestal perpendicular a ese rumbo es la que más resguardo da.':
+    'A tree windbreak perpendicular to that direction is the one that gives the most shelter.',
+  'Sol del solsticio alto': 'Sun at the high solstice',
+  'Noche polar': 'Polar night',
+  'En esta latitud el sol no sale ese día: no hay recorrido que dibujar.':
+    'At this latitude the sun does not rise that day: there is no path to draw.',
+  'Sol de verano (trayectoria alta)': 'Summer sun (high path)',
+  'Sol de invierno (trayectoria baja)': 'Winter sun (low path)',
+  'En el solsticio de verano el sol sale por el {salida} y se pone por el {puesta}, y pasa por el {lado} a máxima elevación.':
+    'At the summer solstice the sun rises in the {salida} and sets in the {puesta}, and passes through the {lado} at its highest elevation.',
+  'En el solsticio de verano el sol no se pone: da la vuelta completa al horizonte, y pasa por el {lado} a máxima elevación.':
+    'At the summer solstice the sun does not set: it goes all the way around the horizon, and passes through the {lado} at its highest elevation.',
+  'En el solsticio de invierno el sol sale por el {salida} y se pone por el {puesta}, con una trayectoria baja hacia el {lado}. Es la que manda para invernaderos, termosifones y sombra de invierno.':
+    'At the winter solstice the sun rises in the {salida} and sets in the {puesta}, with a low path towards the {lado}. It is the one that governs for greenhouses, solar water heaters and winter shade.',
+  'Riesgo de fuego (ladera {rumbo})': 'Fire risk ({rumbo}-facing hillside)',
+  'Escurrimiento hacia el {rumbo}.': 'Runoff towards the {rumbo}.',
+  'Ladera expuesta al sol → mayor desecación → riesgo alto.':
+    'Hillside exposed to the sun → more drying → high risk.',
+  'Ladera umbría → menor desecación → riesgo moderado.':
+    'Shaded hillside → less drying → moderate risk.',
+  'Pendiente: {pct} %.': 'Slope: {pct}%.',
+
+  // ── Las categorias de zona ──────────────────────────────────────────────────
+  'Zona de vivienda': 'Dwelling area',
+  'Casa, galpón, construcciones principales': 'House, shed, main buildings',
+  'Horticultura intensiva, aromáticas, flores': 'Intensive horticulture, herbs, flowers',
+  'Frutales, berries, árboles productivos': 'Fruit trees, berries, productive trees',
+  'Monte nativo / bosque': 'Native woodland / forest',
+  'Vegetación nativa, reserva ecológica': 'Native vegetation, ecological reserve',
+  'Pasturas / ganadería': 'Pastures / livestock',
+  'Pastizal, paddocks, manejo rotacional': 'Grassland, paddocks, rotational management',
+  'Granos, forraje, siembra directa': 'Grains, forage, no-till',
+  'Infraestructura / caminos': 'Infrastructure / roads',
+  'Caminos, alambrados, instalaciones': 'Roads, fences, installations',
+  'Cuerpo de agua': 'Water body',
+  'Represas, jagüeles, zanjas, arroyos': 'Dams, excavated dams, ditches, streams',
+  'Compost / vivero': 'Compost / nursery',
+  'Área de compostaje, propagación, semillero': 'Composting area, propagation, seedbeds',
+  'Zona 0 · Centro': 'Zone 0 · Centre',
+  'Casa / núcleo. Máxima frecuencia de uso': 'House / core. Highest frequency of use',
+  'Zona 1 · Intensiva': 'Zone 1 · Intensive',
+  'Huerta diaria, aromáticas, lo más visitado':
+    'Daily vegetable garden, herbs, what is visited most',
+  'Zona 2 · Semi-intensiva': 'Zone 2 · Semi-intensive',
+  'Frutales, animales menores, riego': 'Fruit trees, small animals, irrigation',
+  'Zona 3 · Granja': 'Zone 3 · Main crops',
+  'Cultivos, pasturas, producción comercial': 'Crops, pastures, commercial production',
+  'Zona 4 · Semi-silvestre': 'Zone 4 · Semi-wild',
+  'Forraje, leña, manejo extensivo': 'Forage, firewood, extensive management',
+  'Zona 5 · Silvestre': 'Zone 5 · Wild',
+  'Reserva, observación, sin intervención': 'Reserve, observation, no intervention',
+  'Bosque de alimento': 'Food forest',
+  'Food forest: estratos comestibles': 'Food forest: edible layers',
+  'Silvopastoril': 'Silvopasture',
+  'Árboles + pastura + animales integrados': 'Trees + pasture + animals integrated',
+  'Acuicultura': 'Aquaculture',
+  'Estanque productivo, peces, plantas acuát.': 'Productive fish ponds, aquatic plants',
+  'Apiario': 'Apiary',
+  'Colmenas, flora melífera': 'Hives, bee forage flowers',
+  'Cortina / barrera': 'Windbreak / barrier',
+  'Cortina rompevientos, barrera viva': 'Windbreak, living barrier',
+  'Recreación': 'Recreation',
+  'Descanso, juegos, fogón, camping': 'Rest, games, fire pit, camping',
+  'Uso personalizado': 'Custom use',
+  'Definí el uso específico': 'Define the specific use',
+
+  // ── Por que un sitio sirve para la vivienda ─────────────────────────────────
+  'casi plano': 'almost flat',
+  'pendiente moderada': 'moderate slope',
+  'orientación norte': 'north-facing',
+  'orientación sur': 'south-facing',
+  'buena orientación solar': 'good solar orientation',
+  'orientación fría': 'cold orientation',
+  'en zona de escorrentía': 'in a runoff zone',
+  'posición media-alta': 'mid-to-high position',
+  'cima expuesta': 'exposed hilltop',
+  'fondo de valle (húmedo)': 'valley floor (damp)',
+  'sobre loma bien drenada': 'on a well-drained rise',
+  'Puente': 'Bridge',
+  'puente': 'bridge',
+  'Alcantarilla / tubo': 'Culvert / pipe',
+  'alcantarilla': 'culvert',
+
   // ── El motor del riego ──────────────────────────────────────────────────────
   'La lluvia efectiva cubre la demanda todo el año: riego sólo de apoyo en rachas secas.':
     'Effective rainfall covers the demand all year: irrigation only as support in dry spells.',
@@ -4176,6 +7542,22 @@ export const en: Catalogo = {
   'Cañón / aspersor grande': 'Gun / large sprinkler',
   'Pivote central': 'Centre pivot',
   'Surco / manto': 'Furrow / border strip',
+
+  // ── Los conceptos del presupuesto ───────────────────────────────────────────
+  'Cañería {diametro} PN {presion}': 'Pipe {diametro} PN {presion}',
+  'Movimiento de suelo (banco excavado)': 'Earthworks (excavated bank)',
+  'Alambrado perimetral': 'Perimeter fence',
+  'Conjuntos de esquina': 'Corner assemblies',
+  'Movimiento': 'Movement',
+  'Instalación de riego': 'Irrigation installation',
+
+  // ── De dónde sale cada precio del presupuesto ───────────────────────────────
+  'Alambrado: 7 hilos de alambre liso, con postes cada 12 m, varillas cada 2 m y mano de obra; no incluye esquineros ni tranqueras. INTA Bordenave, marzo de 2026: 14.490 pesos argentinos por metro, US$ 10,30 al dólar de ese día.':
+    'Fence: 7 strands of plain wire, with posts every 12 m, droppers every 2 m and labour; corner posts and gates are not included. INTA Bordenave, March 2026: 14,490 Argentine pesos per metre, US$ 10.30 at that day\'s exchange rate.',
+  'Riego por goteo enterrado: entre US$ 3.200 y US$ 3.300 por hectárea en cultivos extensivos, según un relevamiento del INTA entre proveedores publicado en abril de 2026. No aclara si incluye la perforación y la bomba.':
+    'Buried drip irrigation: between US$ 3,200 and US$ 3,300 per hectare in broadacre crops, according to an INTA survey of suppliers published in April 2026. It does not say whether the borehole and the pump are included.',
+  'Riego por pivote de dos o tres posiciones: unos US$ 2.500 por hectárea en cultivos extensivos, según un relevamiento del INTA entre proveedores publicado en abril de 2026. No aclara si incluye la perforación y la bomba.':
+    'Centre pivot irrigation with two or three positions: about US$ 2,500 per hectare in broadacre crops, according to an INTA survey of suppliers published in April 2026. It does not say whether the borehole and the pump are included.',
 
   // ── Los simbolos y los elementos a escala ───────────────────────────────────
   'Construcción': 'Building',
@@ -4493,6 +7875,46 @@ export const en: Catalogo = {
   'No se pudo guardar la imagen. Usá el botón "Imprimir" y guardá como PDF.':
     'The image could not be saved. Use the "Print" button and save as PDF.',
 
+  // ── 28/12/2026 · las categorías del rodeo ───────────────────────────────────
+  'Bovinos': 'Cattle',
+  'Ovinos': 'Sheep',
+  'Caprinos': 'Goats',
+  'Porcinos': 'Pigs',
+  'Vaca de cría (promedio anual)': 'Breeding cow (annual average)',
+  'Es la definición de 1 EV: promedia los seis meses con ternero al pie y los seis secos.':
+    'It is the definition of 1 EV: it averages the six months with a calf at foot and the six dry ones.',
+  'Vaca con cría al pie': 'Cow with calf at foot',
+  'Del parto al destete (6 meses). Incluye el forraje que come el ternero.':
+    'From calving to weaning (6 months). Includes the forage eaten by the calf.',
+  'Vaca seca': 'Dry cow',
+  'Del destete al parto (6 meses).': 'From weaning to calving (6 months).',
+  'Vaquillona de 1 a 2 años': 'Heifer, 1 to 2 years',
+  'Vaquillona de 2 a 3 años o preñada': 'Heifer, 2 to 3 years or in calf',
+  'Desde los 2 años, más de 300 kg o preñada.': 'From 2 years, over 300 kg or in calf.',
+  'Ternero o ternera de destete a 1 año': 'Calf, weaning to 1 year',
+  'Novillito de 1 a 2 años': 'Young steer, 1 to 2 years',
+  'Novillo de más de 300 kg': 'Steer over 300 kg',
+  'Desde los 2 años o más de 300 kg.': 'From 2 years or over 300 kg.',
+  'Novillo en engorde': 'Finishing steer',
+  'Desde los 400 kg hasta terminación.': 'From 400 kg to finish.',
+  'Toro': 'Bull',
+  'En lotes de toros adultos en descanso entre servicios, la fuente recomienda contarlos como 2 EV: no sólo por lo que comen, también por el pasto que destruyen y los pozos que hacen al pelear.':
+    'In groups of adult bulls resting between service periods, the source recommends counting them as 2 EV: not only for what they eat, but also for the grass they destroy and the holes they dig when fighting.',
+  'Oveja de cría (promedio anual)': 'Breeding ewe (annual average)',
+  'La relación 1 EV = 6,3 ovejas sirve para sumar la carga, no para reemplazar: el vacuno tiene menos aptitud que el ovino para usar pastos cortos y duros.':
+    'The ratio 1 EV = 6.3 ewes is for adding up the stocking rate, not for substituting: cattle are less suited than sheep to using short, tough grass.',
+  'Borrego o capón de 40 kg': 'Hogget or wether, 40 kg',
+  'Carnero de 70 kg': 'Ram, 70 kg',
+  'Equino adulto': 'Adult horse',
+  'Con trabajo pesado la tabla llega a 1,6–2,0 EV según el peso.':
+    'With heavy work the table goes up to 1.6–2.0 EV depending on weight.',
+  'Equino en crecimiento (hasta 3 años)': 'Growing horse (up to 3 years)',
+  'Potrillo hasta el destete': 'Foal until weaning',
+  'El valor sale de sierras y mesetas de la Patagonia y está medido contra una vaca de 450 kg que come 12 kg de materia seca por día, algo más pesada que la de acá. El caprino además ramonea: come arbustos que el EV, pensado para forraje de pastizal, no representa bien.':
+    'The value comes from hills and plateaus in Patagonia and is measured against a 450 kg cow eating 12 kg of dry matter per day, somewhat heavier than the one here. Goats also browse: they eat shrubs that the EV, designed for grassland forage, does not represent well.',
+  'No se cuenta en la carga del campo: el cerdo casi no pastorea y cubre su requerimiento con grano o descarte, así que un coeficiente EV diría que compite por el pasto cuando no lo hace. Suma en el agua, no en el forraje.':
+    'It is not counted in the stocking rate of the land: pigs hardly graze and meet their needs with grain or waste, so an EV coefficient would say they compete for the grass when they do not. They count towards water, not forage.',
+
   // ── 28/12/2026 · los textos sueltos de represas, pastoreo, producción e informe ───
   '{personas} personas · {viviendas} viviendas': '{personas} people · {viviendas} dwellings',
   'Represas calculadas ({n})': 'Calculated dams ({n})',
@@ -4578,6 +8000,218 @@ export const en: Catalogo = {
   'Hierro galv. usado': 'Used galv. iron',
   '{agua} m³ · muro {alto} × {largo} m · {eficiencia} m³ agua/m³ tierra':
     '{agua} m³ · wall {alto} × {largo} m · {eficiencia} m³ water/m³ earth',
+
+  // ── Los motores de forraje: el corte, los años, el balance y el agua del perfil ───
+  'La fracción de materia seca de un pasto cortado va de alrededor de un quinto a cerca de la mitad según la especie, el estado y la hora del corte, y no hay un factor publicado para el pastizal de un predio cualquiera.':
+    'The dry matter fraction of cut grass runs from about a fifth to close to half depending on the species, the stage and the time of the cut, and there is no published factor for the grassland of any given site.',
+  'Pesá una muestra verde, secala —estufa a 60-65 °C hasta peso constante, o al sol bajo techo hasta que deje de bajar— y volvé a pesarla. La fracción seca de esa muestra aplicada al corte entero da los kilos de materia seca.':
+    'Weigh a green sample, dry it —oven at 60-65 °C to constant weight, or in the sun under cover until it stops losing weight— and weigh it again. The dry fraction of that sample applied to the whole cut gives the kilos of dry matter.',
+  'El rendimiento tiene que ser un número mayor que cero.':
+    'The yield has to be a number greater than zero.',
+  'Los kilos de materia seca por hectárea del corte o, si cortaste con aro, los gramos secos y el área del aro.':
+    'The kilos of dry matter per hectare from the cut or, if you cut with a quadrat, the dry grams and the area of the quadrat.',
+  'Los cortes de la temporada tienen que ser un entero de 1 para arriba, y el corte informado tiene que ser uno de ellos.':
+    'The cuts in the season have to be a whole number from 1 upwards, and the cut reported has to be one of them.',
+  'Cuántas veces se cortó ese paño en la temporada, y cuál de esos cortes es el que estás informando.':
+    'How many times that plot was cut in the season, and which of those cuts is the one you are reporting.',
+  'El peso es seco al aire y el modelo midió seco en estufa: el corte todavía tiene la humedad que el aire no sacó, así que informa más kilos de los que hay y el Yp sale ALTO. acequia no aplica ningún factor porque no hay uno publicado para el pastizal de un predio cualquiera; la diferencia es chica frente al error del modelo, pero es de un solo lado.':
+    'The weight is air-dried and the model measured oven-dried: the cut still holds the moisture the air did not take out, so it reports more kilos than there are and the Yp comes out HIGH. acequia applies no factor because none is published for the grassland of any given site; the difference is small next to the error of the model, but it is one-sided.',
+  'Una suma de {cortes} cortes no es el pico de materia en pie: cuenta el rebrote que volvió a crecer después de cada corte. Medido sobre las mismas cosechas, la suma de incrementos da {minimo} a {maximo} veces el pico, así que el Yp saldría alto.':
+    'A sum of {cortes} cuts is not the peak of standing matter: it counts the regrowth that grew back after each cut. Measured on the same harvests, the sum of increments gives {minimo} to {maximo} times the peak, so the Yp would come out high.',
+  'Un paño que se corte una sola vez en la temporada, al llegar las gramíneas principales a madurez. Alcanza con dejar sin cortar unos metros cuadrados —una jaula de exclusión, o un rincón alambrado— y cortar ahí ese único día.':
+    'A plot that is cut only once in the season, when the main grasses reach maturity. It is enough to leave a few square metres uncut —an exclusion cage, or a fenced corner— and cut there on that single day.',
+  'Es el corte número {orden} de la temporada: lo que se cortó es el rebrote de un paño al que ya se le había sacado la biomasa, no el pico de materia en pie. En las dos mediciones del catálogo que publican el reparto corte por corte, el corte más grande de la temporada fue el 30 % del total.':
+    'It is cut number {orden} of the season: what was cut is the regrowth of a plot whose biomass had already been removed, not the peak of standing matter. In the two measurements in the catalogue that publish the breakdown cut by cut, the largest cut of the season was 30% of the total.',
+  'El primer corte de la temporada de un paño que no se había cortado, hecho al llegar las gramíneas principales a madurez.':
+    'The first cut of the season on a plot that had not been cut, made when the main grasses reach maturity.',
+  'El pastizal todavía estaba creciendo, así que el corte no mide el pico de materia en pie sino un punto cualquiera de la curva. Cuánto falta depende de cuándo se cortó y no se puede acotar: el Yp saldría bajo por un factor que nadie puede nombrar.':
+    'The grassland was still growing, so the cut does not measure the peak of standing matter but some point on the curve. How much is missing depends on when it was cut and cannot be bounded: the Yp would come out low by a factor nobody can name.',
+  'Esperar a que las gramíneas principales lleguen a madurez —espiga y grano formándose, el pastizal dejando de verdear— y cortar ahí.':
+    'Wait for the main grasses to reach maturity —heads and grain forming, the grassland losing its green— and cut then.',
+  'Sin saber cuándo se cortó no hay forma de saber si el número es el pico de materia en pie, y los dos errores posibles van para lados distintos.':
+    'Without knowing when it was cut there is no way to know whether the number is the peak of standing matter, and the two possible errors go in different directions.',
+  'La fecha del corte, y en qué estaba el pastizal ese día: creciendo todavía, en madurez de las gramíneas, o ya seco.':
+    'The date of the cut, and what stage the grassland was at that day: still growing, at maturity of the grasses, or already dry.',
+  'Se cortó con el pastizal ya seco, y a esa altura del año el canopeo pierde más material del que genera —medido en el Delta del Paraná, donde la tasa de crecimiento se vuelve negativa en otoño—. Parte del pico ya se cayó, así que el corte informa menos kilos de los que hubo y el Yp sale BAJO.':
+    'It was cut with the grassland already dry, and by that time of year the canopy loses more material than it produces —measured in the Paraná Delta, where the growth rate turns negative in autumn—. Part of the peak had already fallen, so the cut reports fewer kilos than there were and the Yp comes out LOW.',
+  'El modelo mide materia en pie herbácea. Con ramas y hojas de arbustos adentro el número es de otra magnitud, y el aporte leñoso de un arbustal puede ser varias veces el herbáceo.':
+    'The model measures standing herbaceous matter. With shrub branches and leaves in it the number is of another magnitude, and the woody share of a shrubland can be several times the herbaceous one.',
+  'Sólo lo herbáceo: pastos, graminoides y hierbas de hoja ancha. Lo leñoso se saca del aro antes de pesar.':
+    'Only the herbaceous part: grasses, grass-like plants and broadleaf herbs. Woody material is taken out of the quadrat before weighing.',
+  'Se cortaron sólo las especies que el animal come, y el modelo cortó todo lo herbáceo. En el Delta del Paraná, el único sitio del catálogo donde las dos cifras salen de la misma cosecha, el total herbáceo es {veces} veces la forrajera. El corte informa menos de lo que el modelo espera y el Yp sale BAJO. El uso admisible, que se aplica después, ya descuenta lo que el animal no come: acá no hay que descontar nada.':
+    'Only the species the animal eats were cut, and the model cut everything herbaceous. In the Paraná Delta, the only site in the catalogue where both figures come from the same harvest, the herbaceous total is {veces} times the forage one. The cut reports less than the model expects and the Yp comes out LOW. The allowable use, applied later, already subtracts what the animal does not eat: nothing has to be subtracted here.',
+  'Quedaron {cm} cm en pie y el modelo cortó a nivel del suelo: esos centímetros son materia que el corte no pesó, así que el Yp sale BAJO. No se corrige porque no hay una relación publicada entre altura de remanente y masa para el pastizal de un predio cualquiera, y un Yp bajo es el lado conservador.':
+    '{cm} cm were left standing and the model cut at ground level: those centimetres are matter the cut did not weigh, so the Yp comes out LOW. It is not corrected because there is no published relation between residual height and mass for the grassland of any given site, and a low Yp is the conservative side.',
+  'El paño recibió riego, y el balance diario sólo conoce la lluvia: el agua que puso el riego nunca entra al perfil, así que T sale bajo, el índice T/Tp sale bajo y el Yp = Y·Tp/T sale ALTO. No es un matiz: la alfalfa de Curacó recibió 1.300 mm de riego en una temporada, más que la lluvia anual de cualquier sitio de secano del catálogo.':
+    'The plot was irrigated, and the daily balance only knows about rain: the water added by irrigation never enters the profile, so T comes out low, the T/Tp index comes out low and the Yp = Y·Tp/T comes out HIGH. It is not a nuance: the lucerne at Curacó received 1,300 mm of irrigation in one season, more than the annual rainfall of any rainfed site in the catalogue.',
+  'O un paño de secano, o la lámina de cada riego con su fecha, para sumarla a la lluvia diaria del balance.':
+    'Either a rainfed plot, or the depth of each irrigation with its date, to add it to the daily rain in the balance.',
+  'Un Yp de un paño fertilizado y un Yp de un paño de secano son dos números distintos, y sin saber cuál es no se puede decir a qué potrero se parece el resultado. Un sitio sin insumos declarados y un sitio declarado sin insumos no son lo mismo.':
+    'A Yp from a fertilised plot and a Yp from a rainfed plot are two different numbers, and without knowing which it is there is no way to say which paddock the result resembles. A site with no inputs declared and a site declared to have no inputs are not the same.',
+  'Si ese paño recibió fertilizante o riego en la temporada que se midió.':
+    'Whether that plot received fertiliser or irrigation in the season that was measured.',
+  'El paño estaba fertilizado. El Yp del modelo incluye la fertilidad del sitio, así que el número que sale es legítimo pero describe ese paño CON esa fertilización: no se puede trasladar a un potrero que no se fertiliza, y ahí el forraje saldría alto.':
+    'The plot was fertilised. The Yp in the model includes the fertility of the site, so the number that comes out is legitimate but describes that plot WITH that fertilisation: it cannot be transferred to a paddock that is not fertilised, and there the forage would come out high.',
+  'una pastura sembrada': 'a sown pasture',
+  'un verdeo anual': 'an annual forage crop',
+  'Lo que se cortó fue {que}, y el modelo se calibró en pradera mixta nativa. El Yp incluye la composición de especies, así que eso no es problema; lo que sí lo es: el b del dosel y el umbral c del balance son los de pradera nativa, y con otra cobertura el T/Tp por el que se divide ya está extrapolado antes de que entre el kilo. La dirección del error no se puede nombrar sin una curva de dosel de esa pastura.':
+    'What was cut was {que}, and the model was calibrated on native mixed prairie. The Yp includes the species composition, so that is not a problem; what is one: the canopy b and the threshold c of the balance are those of native prairie, and with another cover the T/Tp being divided by is already extrapolated before the kilo comes in. The direction of the error cannot be named without a canopy curve for that pasture.',
+  'La Eo del balance se llenó con la ETo de referencia de FAO-56 de la serie diaria, que no es la Eo que usaron Wight y Hanks: son dos superficies de referencia y dos métodos distintos. Esto es el respaldo para cuando la serie no trae radiación y temperaturas; con ellas la Eo se calcula por Jensen-Haise, que es el método del trabajo. Medido en su sitio de validación, la ETo lee 1,166 veces la Eo del método y con el b publicado infla la Tp un 16,5 %, así que la Tp sale ALTA y el índice T/Tp sale BAJO, o sea que el Yp despejado de un corte sale ALTO.':
+    'The Eo of the balance was filled in with the FAO-56 reference ETo from the daily series, which is not the Eo that Wight and Hanks used: they are two different reference surfaces and two different methods. This is the fallback for when the series brings no radiation and temperatures; with them the Eo is calculated by Jensen-Haise, which is the method in the paper. Measured on their validation site, the ETo reads 1.166 times the Eo of the method and with the published b it inflates the Tp by 16.5%, so the Tp comes out HIGH and the T/Tp index comes out LOW, meaning that the Yp worked out from a cut comes out HIGH.',
+  'El agua del perfil al arranque de la temporada no se midió: se simuló corriendo el balance con la lluvia real de los días previos y la pastura dormida. Eso cierra la incertidumbre en una temporada húmeda —medido, a 180 días las dos puntas coinciden— pero casi no la cierra en una seca, donde las capas profundas no se recargan y el perfil recuerda con qué empezó.':
+    'The profile water at the start of the season was not measured: it was simulated by running the balance with the real rain of the preceding days and the pasture dormant. That closes the uncertainty in a wet season —measured, at 180 days the two ends coincide— but hardly closes it in a dry one, where the deep layers do not recharge and the profile remembers what it started with.',
+  'No se declaró cuánta agua tenía el perfil cuando arrancó la temporada, que es el dato que más mueve este cálculo, así que lo que se devuelve es la banda entre las dos puntas —{veces} veces de ancho—. La punta conservadora es la del perfil lleno: con más agua el índice T/Tp sube, y como el despeje divide por el índice, el Yp baja. Si la banda salió ancha es porque la temporada fue seca, y ahí lo único que la cierra es medir el agua del suelo: simular más historia previa no alcanza.':
+    'How much water the profile held when the season started was not declared, and that is the figure that moves this calculation the most, so what is returned is the band between the two ends —{veces} times wide—. The conservative end is that of the full profile: with more water the T/Tp index rises, and as the calculation divides by the index, the Yp falls. If the band came out wide it is because the season was dry, and then the only thing that closes it is measuring the soil water: simulating more previous history is not enough.',
+  'No se declaró cuánta agua tenía el perfil cuando arrancó la temporada, que es el dato que más mueve este cálculo, así que lo que se devuelve es la banda entre las dos puntas. La punta conservadora es la del perfil lleno: con más agua el índice T/Tp sube, y como el despeje divide por el índice, el Yp baja. Si la banda salió ancha es porque la temporada fue seca, y ahí lo único que la cierra es medir el agua del suelo: simular más historia previa no alcanza.':
+    'How much water the profile held when the season started was not declared, and that is the figure that moves this calculation the most, so what is returned is the band between the two ends. The conservative end is that of the full profile: with more water the T/Tp index rises, and as the calculation divides by the index, the Yp falls. If the band came out wide it is because the season was dry, and then the only thing that closes it is measuring the soil water: simulating more previous history is not enough.',
+  'El balance no corrió con las entradas dadas: revisá el agua útil de las capas y la serie.':
+    'The balance did not run with the inputs given: check the available water of the layers and the series.',
+  'El agua del perfil al arranque de cada temporada no se midió: sale del balance continuo, o sea de lo que dejó la temporada anterior, y por eso las primeras temporadas de la serie no entran. La cadena no acumula nieve, pero con la Eo del modelo eso mueve el p10 menos del 1 %. Lo que sí pesa es la demanda atmosférica de fuera de temporada, que el trabajo original nunca corrió: según cómo se la trate, el p10 se mueve hasta 3,3 veces.':
+    'The profile water at the start of each season was not measured: it comes from the continuous balance, that is, from what the previous season left, and that is why the first seasons of the series are not included. The chain does not accumulate snow, but with the Eo of the model that moves the p10 by less than 1%. What does matter is the off-season atmospheric demand, which the original paper never ran: depending on how it is treated, the p10 moves by up to 3.3 times.',
+  'El número del año seco es el que sirve para dimensionar la carga, y es también el más frágil: medido, un 14 % de error en la demanda atmosférica mueve el forraje de la mediana un 16 % y el del peor año hasta un 55 %, porque con el agua muy limitada el índice no responde en proporción. Tomalo como un orden de magnitud del año malo, no como una cifra.':
+    'The number for the dry year is the one that is useful for sizing the stocking rate, and it is also the most fragile: measured, a 14% error in atmospheric demand moves the forage of the median by 16% and that of the worst year by up to 55%, because with very limited water the index does not respond in proportion. Take it as an order of magnitude of the bad year, not as a figure.',
+  'Con cuánta agua arranca cada temporada sale de correr el balance fuera de temporada, que es la única forma de no inventar ese dato y es también lo que el trabajo original nunca hizo: ellos lo medían con sonda de neutrones el 15 de abril. Medido, según cómo se trate la demanda atmosférica de fuera de temporada el p10 de la distribución se mueve hasta 3,3 veces. La mediana y el orden de los años aguantan; el valor de la cola seca no es una cifra. Contra los doce índices que el trabajo publica la cadena lee ALTO, con un sesgo medido de +0,13.':
+    'How much water each season starts with comes from running the balance off season, which is the only way not to invent that figure and is also what the original paper never did: they measured it with a neutron probe on 15 April. Measured, depending on how the off-season atmospheric demand is treated, the p10 of the distribution moves by up to 3.3 times. The median and the order of the years hold; the value of the dry tail is not a figure. Against the twelve indices published in the paper the chain reads HIGH, with a measured bias of +0.13.',
+  '{afuera} de las {total} temporadas quedan marcadas y no entran en la distribución: el índice todavía se mueve más del umbral según con cuánta agua se arranque la cadena.':
+    '{afuera} of the {total} seasons are flagged and do not enter the distribution: the index still moves by more than the threshold depending on how much water the chain starts with.',
+  'Ninguna temporada converge: en este punto el perfil nunca se llena, así que el agua inicial no se olvida y la serie no alcanza para dar una distribución. Hace falta medir el agua del suelo.':
+    'No season converges: at this point the profile never fills, so the initial water is not forgotten and the series is not enough to give a distribution. The soil water has to be measured.',
+  'El agua con la que arranca la temporada sale de la humedad de suelo de ERA5-Land, no de una medición del predio. Contra las 158 mediciones con sonda de neutrones que publica la Figura 5 del trabajo, el reanálisis lee 0,046 de agua útil alto —unos 7 mm sobre 150— y en el día del rebrote erra 9,65 mm sin signo. Un segundo modelo de suelo (MERRA-2) coincide sólo a medias: de los seis arranques más secos de 44 años no comparten ninguno, así que el arranque de una temporada puntual puede estar errado aunque la distribución de la serie no lo esté.':
+    'The water the season starts with comes from ERA5-Land soil moisture, not from a measurement on the site. Against the 158 neutron probe measurements published in Figure 5 of the paper, the reanalysis reads 0.046 of available water high —some 7 mm out of 150— and on the day of regrowth it is off by 9.65 mm, unsigned. A second soil model (MERRA-2) agrees only halfway: of the six driest starts in 44 years they share none, so the start of a particular season may be wrong even if the distribution of the series is not.',
+  'La textura del píxel quedó identificada pero no sola: hay otra clase cuya saturación la serie no alcanza a descartar, porque una serie puede quedarse unas milésimas corta de su propio techo. Se tomó la de techo más ajustado. Las 159 mediciones con sonda de la Figura 5 tampoco separan al único par que cae acá —`media` y `media-fina`—, y aguas abajo elegir mal mueve los kilos de la cola seca un 2 %, contra el 33 % que mueve no elegir.':
+    'The texture of the pixel was identified but not uniquely: there is another class whose saturation the series cannot rule out, because a series can fall a few thousandths short of its own ceiling. The one with the tightest ceiling was taken. The 159 probe measurements in Figure 5 do not separate the only pair that falls here either —`medium` and `medium-fine`—, and downstream choosing wrongly moves the kilos of the dry tail by 2%, against the 33% moved by not choosing.',
+  'El escurrimiento sale de la curva número con la retención ligada al agua del perfil, que es lo que hace ERHYM-II, el modelo del mismo autor del balance. El manual de la NRCS dice que usar la curva número en simulación continua no es el uso previsto del método, y la única evaluación independiente que existe midió que sobreestima el escurrimiento entre dos y tres veces en pastizal semiárido —ocho a doce con el CN de tabla sin calibrar—. Así que el escurrimiento es una cota superior: el índice T/Tp sale BAJO y el Yp que se despeja dividiendo por él sale ALTO. Además el CN no tiene término de pendiente: las tablas suponen 5 %, y en un predio más empinado el escurrimiento real es mayor.':
+    'Runoff comes from the curve number with retention tied to the profile water, which is what ERHYM-II does, the model by the same author as the balance. The NRCS manual says that using the curve number in continuous simulation is not the intended use of the method, and the only independent evaluation there is measured that it overestimates runoff by two to three times in semi-arid grassland —eight to twelve with the uncalibrated table CN—. So the runoff is an upper bound: the T/Tp index comes out LOW and the Yp worked out by dividing by it comes out HIGH. Also, the CN has no slope term: the tables assume 5%, and on a steeper site the real runoff is higher.',
+  'La Eo del balance se calculó por Jensen-Haise modificada, que es el método con el que Wight y Hanks ajustaron su Kc y su b, así que el b publicado reproduce la Tp de su Tabla 1 con +1,6 % de error medio. Los coeficientes CT y Tx salen de las normales del mes más cálido de la misma serie de reanálisis, que achata la oscilación diaria: eso baja la Eo, empuja el índice T/Tp para ARRIBA y por lo tanto el Yp despejado de un corte para ABAJO. La superficie de referencia del método es alfalfa y se derivó en el oeste árido de Estados Unidos.':
+    'The Eo of the balance was calculated by modified Jensen-Haise, which is the method with which Wight and Hanks fitted their Kc and their b, so the published b reproduces the Tp of their Table 1 with a mean error of +1.6%. The CT and Tx coefficients come from the normals of the warmest month in the same reanalysis series, which flattens the daily swing: that lowers the Eo, pushes the T/Tp index UP and therefore the Yp worked out from a cut DOWN. The reference surface of the method is lucerne and it was derived in the arid western United States.',
+  'La extracción de las capas de 30-60 y 60-90 cm se restringió por temperatura de suelo, como en el trabajo original. La temperatura sale de ERA5-Land, que tiene una sola capa entre 28 y 100 cm para las dos.':
+    'Extraction from the 30-60 and 60-90 cm layers was restricted by soil temperature, as in the original paper. The temperature comes from ERA5-Land, which has a single layer between 28 and 100 cm for both.',
+  'El b (0,5 × LAI relativo) salió del promedio de temporada de Sidney, Montana, porque la curva del trabajo es una figura y sus autores piden construir una propia por región. Fuera de pradera mixta templada es extrapolación.':
+    'The b (0.5 × relative LAI) came from the seasonal average at Sidney, Montana, because the curve in the paper is a figure and its authors ask for a separate one to be built for each region. Outside temperate mixed prairie it is extrapolation.',
+  'No se aplicó el factor de actividad radicular por temperatura de suelo, que el trabajo usa en las capas de 30-60 y 60-90 cm. Sin él esas capas entregan agua que en suelo frío no entregarían: el índice sale ALTO.':
+    'The root activity factor by soil temperature, which the paper uses in the 30-60 and 60-90 cm layers, was not applied. Without it those layers deliver water they would not deliver in cold soil: the index comes out HIGH.',
+  'No se declaró cuánta agua puede sacar la evaporación por debajo del límite inferior en la capa superficial. Sin eso el suelo se seca menos, la lluvia siguiente no tiene que reponer ese déficit y el índice sale ALTO.':
+    'How much water evaporation can take below the lower limit in the surface layer was not declared. Without that the soil dries less, the next rain does not have to make up that deficit and the index comes out HIGH.',
+  'El modelo asume escurrimiento nulo, como la prueba original. En pendiente, con suelo sellado o con lluvias intensas parte de esa lluvia no entra al perfil: el índice sale ALTO.':
+    'The model assumes zero runoff, like the original test. On a slope, with sealed soil or with intense rain, part of that rain does not enter the profile: the index comes out HIGH.',
+  'El escurrimiento salió de la curva número con la retención ligada al agua del perfil, como en ERHYM-II. El manual de la NRCS dice que ese no es el uso previsto del método y la única evaluación independiente midió que escurre dos a tres veces de más en pastizal semiárido, así que esta vez el índice sale BAJO.':
+    'Runoff came from the curve number with retention tied to the profile water, as in ERHYM-II. The NRCS manual says that is not the intended use of the method and the only independent evaluation measured that it gives two to three times too much runoff in semi-arid grassland, so this time the index comes out LOW.',
+  'El CN declarado no deja una retención definida —en 0 es infinita y en 100 es cero—, así que el escurrimiento quedó en cero y el índice sale ALTO.':
+    'The CN declared leaves no defined retention —at 0 it is infinite and at 100 it is zero—, so runoff was set to zero and the index comes out HIGH.',
+  'La temporada queda fuera de los 68 a 99 días de la validación.':
+    'The season falls outside the 68 to 99 days of the validation.',
+  'Una capa arrancó con más agua útil que su capacidad de almacenaje y se recortó al tope.':
+    'One layer started with more available water than its storage capacity and was cut to the limit.',
+  'La Eo media diaria queda fuera de los 3,5 a 4,2 mm/día que se deducen de la Tabla 1.':
+    'The mean daily Eo falls outside the 3.5 to 4.2 mm/day deduced from Table 1.',
+  'Yp despejado de una sola temporada: el error mediano contra el valor publicado fue del 3,3 % y el peor del 6,1 %. Con varias temporadas promediadas baja mucho.':
+    'Yp worked out from a single season: the median error against the published value was 3.3% and the worst 6.1%. With several seasons averaged it drops a lot.',
+  'La temporada medida tuvo T/Tp abajo de 0,5. Dividir por un índice chico amplifica el error de la cosecha y del balance: el único año así de la serie de prueba despejó 13,9 % abajo del Yp publicado. El Yp que sale de acá puede estar bajo.':
+    'The season measured had T/Tp below 0.5. Dividing by a small index amplifies the error of the harvest and of the balance: the only year like this in the test series gave 13.9% below the published Yp. The Yp that comes out of here may be low.',
+  'El balance devolvió T/Tp arriba de 1, que no puede pasar: T no puede superar a Tp. El Yp despejado sale bajo. Revisar las entradas del balance antes de usarlo.':
+    'The balance returned T/Tp above 1, which cannot happen: T cannot exceed Tp. The Yp worked out comes out low. Check the inputs to the balance before using it.',
+
+  // ── El contraste contra el clima y de dónde sale el kilo ────────────────────
+  'Con {mm} mm al año el sitio queda arriba de los 3.000 mm que Lieth excluyó de la correlación: el modelo devuelve un número cerca de su asíntota y deja de distinguir climas.':
+    'With {mm} mm a year the site is above the 3,000 mm that Lieth excluded from the correlation: the model returns a number close to its asymptote and stops telling climates apart.',
+  'Las dos ramas del modelo dan casi lo mismo, así que no dice si limita el frío o el agua.':
+    'The two branches of the model give almost the same, so it does not say whether cold or water is the limit.',
+  'Es NPP total —aérea y subterránea, leñosa y herbácea—, no forraje. Donde están medidas las dos cosas, la capa herbácea de un bosque es del 0,4 % al 10 % de este número.':
+    'It is total NPP —above and below ground, woody and herbaceous—, not forage. Where both are measured, the herbaceous layer of a forest is 0.4% to 10% of this number.',
+  'y lo que limita es la temperatura, no el agua': 'and what limits it is temperature, not water',
+  'y lo que limita es el agua': 'and what limits it is water',
+  'sin que el modelo distinga si limita el frío o el agua':
+    'without the model telling whether cold or water is the limit',
+  'La cifra de {kg} kg MS/ha/año de forraje pide {veces} veces toda la materia seca que ese clima produce según el Miami Model ({npp} kg MS/ha/año de NPP total, {porQue}). Está mal por un margen que ningún sesgo del modelo explica.':
+    'The figure of {kg} kg DM/ha/year of forage needs {veces} times all the dry matter that climate produces according to the Miami Model ({npp} kg DM/ha/year of total NPP, {porQue}). It is wrong by a margin that no bias in the model explains.',
+  'La cifra de {kg} kg MS/ha/año supera la NPP total del Miami Model para ese clima ({npp} kg MS/ha/año, {porQue}). Puede ser real —el modelo lee bajo en pastizal, hasta la mitad— pero no se puede sostener sin una medición del lugar.':
+    'The figure of {kg} kg DM/ha/year exceeds the total NPP of the Miami Model for that climate ({npp} kg DM/ha/year, {porQue}). It may be real —the model reads low in grassland, down to half— but it cannot be upheld without a measurement from the place.',
+  'El Miami Model da {npp} kg MS/ha/año de NPP total para ese clima, {porQue}. La cifra de forraje es el {pct} % de eso, que es un orden de magnitud posible; el contraste no la confirma, sólo no la descarta.':
+    'The Miami Model gives {npp} kg DM/ha/year of total NPP for that climate, {porQue}. The forage figure is {pct}% of that, which is a possible order of magnitude; the check does not confirm it, it only does not rule it out.',
+  'hasta 11 veces alto en el altiplano de Puno': 'up to 11 times too high in the Puno highlands',
+  '2,3 veces bajo en Dakota del Norte': '2.3 times too low in North Dakota',
+  'Sale de una escalera de cinco escalones por lluvia anual que no tiene fuente, y las mediciones la contradicen en las dos direcciones: {arriba} y {abajo}. Cargá la cobertura del predio y la cifra pasa a salir de cortes de pasto publicados de sitios con la misma clase de cobertura.':
+    'It comes from a five-step scale by annual rainfall that has no source, and measurements contradict it in both directions: {arriba} and {abajo}. Load the site\'s land cover and the figure will come from published grass cuts on sites with the same cover class.',
+  '{n} sitio medido con la misma clase de cobertura (ESA WorldCover)':
+    '{n} site measured with the same cover class (ESA WorldCover)',
+  '{n} sitios medidos con la misma clase de cobertura (ESA WorldCover)':
+    '{n} sites measured with the same cover class (ESA WorldCover)',
+  'La banda medida de esta cobertura va de {minimo} a {maximo} kg MS/ha·año sobre el {pct} % del predio. La carga se calcula con el extremo BAJO: adentro de la banda falta resolver un factor que la clase de cobertura no ve, y en una carga animal equivocarse para arriba es sobrecargar el campo.':
+    'The measured band for this cover runs from {minimo} to {maximo} kg DM/ha·year over {pct}% of the site. The stocking rate is calculated with the LOW end: within the band there is still a factor that the cover class does not see, and with a stocking rate erring upwards means overloading the land.',
+
+  // ── El pastoreo: la carga, el descanso y las parcelas ───────────────────────
+  'Sobrepastoreo: la demanda supera la oferta ({balance} %). Bajá la carga, suplementá o sumá superficie. Ajustar la carga rinde más que rotar: eso es lo que midieron los estudios de larga duración.':
+    'Overgrazing: demand exceeds supply ({balance}%). Lower the stocking rate, give supplementary feed or add area. Adjusting the stocking rate pays more than rotating: that is what the long-term studies measured.',
+  'Carga ajustada ({balance} %): poco margen para años secos. El uso conservador del forraje resigna del 10 al 25 % de la ganancia en años normales y devuelve del 30 al 60 % más en una sequía severa.':
+    'Tight stocking rate ({balance}%): little margin for dry years. Conservative use of the forage gives up 10 to 25% of the gain in normal years and returns 30 to 60% more in a severe drought.',
+  'Con {ocupacion} días en cada parcela el rebrote vuelve a estar al alcance del diente antes de que el rodeo salga: en esta temporada el tope es {tope} días. Sumá parcelas o acortá la ocupación.':
+    'With {ocupacion} days in each paddock the regrowth is back within reach of the animals before the herd leaves: in this season the limit is {tope} days. Add paddocks or shorten the occupation.',
+  'Pasando los {dias} días la planta todavía aguanta, pero el rodeo arma querencia: la parcela queda pastoreada desparejo y en las vueltas siguientes repite las mismas sendas.':
+    'Past {dias} days the plant still holds, but the herd settles into habits: the paddock is grazed unevenly and on the following rounds it repeats the same trails.',
+  'El descanso de {descanso} días cae fuera de la banda de reposición de reservas de la planta ({minimo} a {maximo} días). Puede estar bien —con mucho crecimiento alcanzan 20 y en pleno verano una pastura templada pide más de 40— pero conviene mirarlo.':
+    'The rest period of {descanso} days falls outside the band in which the plant restores its reserves ({minimo} to {maximo} days). It may be fine —with strong growth 20 are enough and at the height of summer a temperate pasture needs more than 40— but it is worth a look.',
+  'Las parcelas quedan {veces} veces más largas que anchas y el tope publicado es {tope}: el frente se sobrepastorea y el fondo queda sin comer. Probá otra grilla.':
+    'The paddocks are {veces} times longer than wide and the published limit is {tope}: the front is overgrazed and the back is left uneaten. Try another grid.',
+  'Parcelas de menos de 1.000 m²: considerá menos parcelas con más días de ocupación.':
+    'Paddocks under 1,000 m²: consider fewer paddocks with more days of occupation.',
+  'El manejo cierra con la oferta estimada. Movelo igual por la altura del pasto y no por el calendario: el descanso en días es una estimación, la altura es una medición.':
+    'The management fits the estimated supply. Move them by the height of the grass anyway and not by the calendar: the rest period in days is an estimate, height is a measurement.',
+  'templada': 'temperate',
+  'tropical': 'tropical',
+  'leguminosa': 'legume',
+  'mixta': 'mixed',
+  'pasto ovillo, cebadilla, festuca alta, falaris, raigrás, poa':
+    'cocksfoot (orchardgrass), brome, tall fescue, phalaris, ryegrass, bluegrass',
+  'gramón, pasto llorón, sorgo forrajero, panicum, setaria':
+    'Bermuda grass, weeping lovegrass, forage sorghum, panicum, setaria',
+  'alfalfa, trébol rojo, lotus': 'lucerne (alfalfa), red clover, lotus',
+  'Ningún mes llega a 25 mm de lluvia, así que el criterio no tiene con qué decidir: la pastura la define el riego o la especie implantada, no el clima.':
+    'No month reaches 25 mm of rain, so the criterion has nothing to decide with: the pasture is set by irrigation or by the species sown, not by the climate.',
+  '{meses} mes queda entre 20 y 22 °C, que es la franja donde las dos parametrizaciones publicadas de la temperatura de cruce no coinciden. Si tu pastura no se parece a lo que dice acá, mandá vos.':
+    '{meses} month falls between 20 and 22 °C, which is the range where the two published parametrisations of the crossover temperature do not agree. If your pasture is not like what it says here, you decide.',
+  '{meses} meses quedan entre 20 y 22 °C, que es la franja donde las dos parametrizaciones publicadas de la temperatura de cruce no coinciden. Si tu pastura no se parece a lo que dice acá, mandá vos.':
+    '{meses} months fall between 20 and 22 °C, which is the range where the two published parametrisations of the crossover temperature do not agree. If your pasture is not like what it says here, you decide.',
+  'El clima no decide: hay meses de las dos. Un predio así suele tener las dos pasturas y conviene manejarlas con calendarios distintos, no promediarlas.':
+    'The climate does not decide: there are months of both. A site like this usually has both pastures and it is better to manage them with different calendars, not to average them.',
+  'El criterio predice qué gramíneas favorece el clima, no qué hay sembrado. Si la pastura es implantada, la especie la elegiste vos y manda sobre esto.':
+    'The criterion predicts which grasses the climate favours, not what is sown. If the pasture is sown, you chose the species and that prevails over this.',
+  'Gramíneas templadas de porte alto': 'Tall temperate grasses',
+  'Leguminosas de porte alto': 'Tall legumes',
+  'Raigrases': 'Ryegrasses',
+  'Gramíneas y leguminosas templadas de porte bajo': 'Short temperate grasses and legumes',
+  'Gramíneas tropicales': 'Tropical grasses',
+  'Más de {dias} días en la misma parcela: la planta todavía no corre riesgo, pero el rodeo arma querencia y la parcela queda pastoreada desparejo, con sendas que vuelve a usar en las vueltas siguientes.':
+    'More than {dias} days in the same paddock: the plant is not at risk yet, but the herd settles into habits and the paddock is grazed unevenly, with trails it uses again on the following rounds.',
+  'Con esta grilla las parcelas quedan {veces} veces más largas que anchas, y el tope publicado es 4: el frente se sobrepastorea y el fondo queda sin comer.':
+    'With this grid the paddocks are {veces} times longer than wide, and the published limit is 4: the front is overgrazed and the back is left uneaten.',
+  'Parcelas de menos de 1.000 m²: conviene menos parcelas con más días, o un rodeo más chico.':
+    'Paddocks under 1,000 m²: fewer paddocks with more days, or a smaller herd, work better.',
+  'Con los alambres que ya están y el relieve, sin comprar nada: la fuente dice que incluso este paso mejora mucho la pastura y el animal.':
+    'With the fences already there and the terrain, without buying anything: the source says that even this step improves the pasture and the animal a lot.',
+  'El escalón que la literatura señala como el que paga en cría: de 8 a 12 parcelas.':
+    'The step the literature points to as the one that pays in breeding herds: from 8 to 12 paddocks.',
+  'La etapa intensiva, donde el descanso lo deciden la ocupación y las parcelas y no los alambres viejos.':
+    'The intensive stage, where the rest period is decided by the occupation and the paddocks and not by the old fences.',
+
+  // ── La capacidad de carga: el terreno, el agua y los módulos ────────────────
+  'Sin relieve cargado no se puede repartir el predio en bandas de pendiente, así que la capacidad se toma sin ajuste por terreno. En un campo quebrado eso la sobreestima.':
+    'Without terrain loaded the site cannot be split into slope bands, so the capacity is taken with no terrain adjustment. On broken land that overestimates it.',
+  'El relieve se midió con un paso de {paso} m, que alisa las pendientes cortas: las bandas empinadas salen más chicas de lo que son en el campo.':
+    'The terrain was measured with a spacing of {paso} m, which smooths out short slopes: the steep bands come out smaller than they are on the ground.',
+  'Sin la distancia del predio a las aguadas no se aplica el ajuste por agua, que en campo extensivo suele ser el que manda.':
+    'Without the distance from the site to the watering points the water adjustment is not applied, and on extensive grazing land it is usually the one that governs.',
+  'Con una sola aguada esta reducción es la más conservadora de las dos tablas: medido con GPS, el ganado con poca agua camina bastante más de la milla. Tomalo como piso, no como medición.':
+    'With a single watering point this reduction is the more conservative of the two tables: measured with GPS, livestock with little water walk well over a mile. Take it as a floor, not as a measurement.',
+  'Para ovinos y caprinos no corren las tablas de bovinos: el límite es 45 % de pendiente y la distancia al agua no reduce, porque no beben todos los días.':
+    'For sheep and goats the cattle tables do not apply: the limit is a 45% slope and distance to water does not reduce anything, because they do not drink every day.',
+  'El caudal declarado no alcanza para abrevar ni una cabeza en la ventana de dos horas: revisá el número o poné reserva en el bebedero.':
+    'The flow rate declared is not enough to water even one head in the two-hour window: check the number or add storage at the trough.',
+  'Con los datos cargados ninguna restricción obliga a subdividir: un solo módulo cumple. Eso no significa que convenga un solo potrero —la rotación es otra cosa— sino que el agua y las distancias dan.':
+    'With the data loaded no restriction forces a subdivision: a single module complies. That does not mean a single paddock is best —rotation is another matter— but that the water and the distances work.',
+  'Con la aguada en una esquina el animal camina el doble que con la aguada en el centro, y el tope de superficie por módulo baja a la cuarta parte. Moverla al centro es la decisión más barata de todo este cálculo.':
+    'With the watering point in a corner the animal walks twice as far as with it in the centre, and the area limit per module drops to a quarter. Moving it to the centre is the cheapest decision in this whole calculation.',
+  'Lo que obliga a subdividir es el caudal y no la superficie: antes de alambrar conviene ver si se puede agrandar la reserva del bebedero, que es mucho más barato que un módulo nuevo.':
+    'What forces the subdivision is the flow rate and not the area: before fencing it is worth seeing whether the storage at the trough can be enlarged, which is much cheaper than a new module.',
 
   // ── El muro, el vaso y el vertedero: lo que dice el manual ──────────────────
   'Falta la carga sobre el vertedero. La revancha se mide desde el pelo de agua CON la crecida de diseño pasando, no desde el nivel normal, así que la cota de corona que sale de acá es un mínimo: en el ejemplo de AH-590 la carga sobre el vertedero (1,3 pies) es mayor que la propia revancha (1 pie). El número lo calcula la pestaña Cuenca.':
@@ -4692,6 +8326,27 @@ export const en: Catalogo = {
   'el predio está en el trópico': 'the site is in the tropics',
   'el clima es subhúmedo o más húmedo': 'the climate is sub-humid or wetter',
 
+  // ── El rodeo, y el año que se está mirando ──────────────────────────────────
+  'Sin la lluvia de los últimos doce meses, el forraje se toma como el del año medio.':
+    'Without the rain of the last twelve months, the forage is taken as that of the average year.',
+  'La lluvia de los últimos doce meses se apartó {desvio} % de la media: con ese desvío la fuente dice que no se puede estimar la capacidad de carga de forma confiable.':
+    'The rain of the last twelve months was {desvio}% away from the mean: with that deviation the source says that carrying capacity cannot be estimated reliably.',
+  'Vino un año húmedo: el pasto que se ve hoy es más que el del año medio, así que se baja un 30 % para no cargar sobre una excepción.':
+    'It was a wet year: the grass seen today is more than that of the average year, so it is lowered by 30% so as not to stock on an exception.',
+  'Vino un año seco: lo que se ve hoy subestima al año medio, así que se sube un 30 %.':
+    'It was a dry year: what is seen today underestimates the average year, so it is raised by 30%.',
+  'La lluvia de los últimos doce meses estuvo cerca de la media: el pasto en pie se toma tal cual.':
+    'The rain of the last twelve months was close to the mean: the standing grass is taken as it is.',
+  '{cabezas} cabezas ({categoria}) sugeridas por la receptividad del campo (Producción).':
+    '{cabezas} head ({categoria}) suggested by the carrying capacity of the land (Production).',
+  '{cabezas} cabezas ({categoria}) cargadas a mano.':
+    '{cabezas} head ({categoria}) entered by hand.',
+  '{cabezas} cabezas ({lotes} lotes) sugeridas por la receptividad del campo (Producción).':
+    '{cabezas} head ({lotes} groups) suggested by the carrying capacity of the land (Production).',
+  '{cabezas} cabezas ({lotes} lotes) cargadas a mano.':
+    '{cabezas} head ({lotes} groups) entered by hand.',
+  '{beben} de {cabezas}': '{beben} of {cabezas}',
+
   // ── La reserva de agua del predio: lo que consume, lo que guarda y cuánto aguanta ───
   'Hacienda · {cabezas} cabeza': 'Livestock · {cabezas} head',
   'Hacienda · {cabezas} cabezas': 'Livestock · {cabezas} head',
@@ -4753,6 +8408,99 @@ export const en: Catalogo = {
   'La racha seca sale de la serie diaria del propio predio (días con menos de 1 mm). No hay norma leída que publique cuántos días de reserva tiene que tener un predio: el período de diseño es el que midió el clima del lugar.':
     'The dry spell comes from the site\'s own daily series (days with less than 1 mm). No standard we have read publishes how many days of reserve a site should have: the design period is the one the local climate measured.',
   'Producción · hacienda': 'Production · livestock',
+
+  // ── Dónde conviene construir: el cauce, el camino, la plataforma y el desagüe ───
+  'Con {personas} personas en {dorm} dormitorio la ocupación pasa de dos por dormitorio, y ahí la regla cambia de base: el caudal se calcula por persona.':
+    'With {personas} people in {dorm} bedroom the occupancy goes over two per bedroom, and there the rule changes its basis: the flow rate is calculated per person.',
+  'Con {personas} personas en {dorm} dormitorios la ocupación pasa de dos por dormitorio, y ahí la regla cambia de base: el caudal se calcula por persona.':
+    'With {personas} people in {dorm} bedrooms the occupancy goes over two per bedroom, and there the rule changes its basis: the flow rate is calculated per person.',
+  'El caudal de diseño sale de los dormitorios, no de la gente, y lleva un factor de seguridad implícito de {desde} a {hasta} sobre el consumo medido. Las tasas publicadas se calibraron con ese caudal inflado, así que los dos errores se cancelan en una vivienda. En un salón, una escuela o un conjunto de cabañas no se cancelan, y la fuente atribuye a eso fallas de sistemas grandes.':
+    'The design flow comes from the bedrooms, not from the people, and carries an implicit safety factor of {desde} to {hasta} over measured use. The published rates were calibrated with that inflated flow, so the two errors cancel out in a dwelling. In a hall, a school or a group of cabins they do not cancel out, and the source attributes failures of large systems to that.',
+  'La tasa del grupo {grupo} va de {alta} a {baja} gpd/ft²: un factor {factor}. La fuente la condiciona a la estructura y la mineralogía de arcilla del suelo, que no se leen de un mapa. Por eso esto es un rango.':
+    'The rate for group {grupo} runs from {alta} to {baja} gpd/ft²: a factor of {factor}. The source makes it depend on the structure and the clay mineralogy of the soil, which cannot be read off a map. That is why this is a range.',
+  'La regla manda tomar el horizonte más limitante de los primeros 90 cm, no el de la superficie. Donde haya un horizonte B arcilloso, la textura superficial sobreestima la tasa y el campo sale chico.':
+    'The rule says to take the most limiting horizon in the first 90 cm, not the surface one. Where there is a clay B horizon, the surface texture overestimates the rate and the drain field comes out small.',
+  'Es el cauce': 'It is the channel',
+  'El relieve marca esta celda como fondo de valle con cauce. No es cuestión de retiro: es el lugar por donde pasa el agua.':
+    'The terrain marks this cell as a valley floor with a channel. It is not a matter of setback: it is the place where the water passes.',
+  'Dentro del retiro del curso de agua': 'Inside the watercourse setback',
+  'Hay {hay} m hasta el cauce más cercano y el retiro para {para} es de {pide} m ({pies} pies), por orilla.':
+    'It is {hay} m to the nearest channel and the setback for {para} is {pide} m ({pies} feet), per bank.',
+  'La celda está {baja} m por debajo del promedio de su entorno. La fuente pide evitar vaguadas, depresiones y planicies de inundación y preferir laderas convexas o planos: una concavidad junta el flujo subsuperficial de toda la ladera de arriba, y ahí no se trata un desagüe ni se seca un cimiento.':
+    'The cell is {baja} m below the average of its surroundings. The source asks to avoid valley lines, depressions and floodplains and to prefer convex hillsides or flat ground: a hollow collects the subsurface flow of the whole hillside above, and there you can neither treat wastewater nor keep a foundation dry.',
+  '{largo} m desde el acceso sin pasar del {limite} % de pendiente. A {calzada} m de calzada, que es el mínimo de la norma para una mano de circulación, son {m2} m² de camino.':
+    '{largo} m from the access without going over a {limite}% slope. With a {calzada} m carriageway, which is the minimum in the standard for one-way traffic, that is {m2} m² of road.',
+  'El recorrido del camino tiene permitido salir del predio, así que estos metros pueden incluir tierra que no es de quien decide. Eso no es un camino: es una servidumbre de paso que hay que negociar antes de contarla como acceso.':
+    'The road route is allowed to leave the site, so these metres may include land that does not belong to whoever is deciding. That is not a road: it is a right of way that has to be negotiated before counting it as access.',
+  'La grilla de relieve no trae el polígono del predio, así que el recorrido del camino no se pudo recortar: puede estar pasando por tierra de un vecino sin que se note.':
+    'The terrain grid does not include the site polygon, so the road route could not be clipped: it may be crossing a neighbour\'s land without it showing.',
+  'El punto de acceso marcado no cae sobre una celda utilizable del predio: el recorrido arranca {movido} m más adentro, en el nodo más cercano que sí lo es. Conviene volver a marcar la tranquera sobre el perímetro.':
+    'The access point marked does not fall on a usable cell of the site: the route starts {movido} m further in, at the nearest node that is usable. It is worth marking the gate again on the perimeter.',
+  'Ningún recorrido dentro del predio llega hasta acá sin pasar del {limite} % de pendiente. Ni zigzagueando.':
+    'No route within the site gets here without going over a {limite}% slope. Not even by zigzagging.',
+  'Ningún recorrido llega hasta acá —y la búsqueda ni siquiera se limitó al predio— sin pasar del {limite} % de pendiente. Ni zigzagueando.':
+    'No route gets here —and the search was not even limited to the site— without going over a {limite}% slope. Not even by zigzagging.',
+  'Muro de contención': 'Retaining wall',
+  'Con {pend} % de pendiente y {ancho} m de ancho el corte llega a {corte} m, y el talud de 2H:1V que pide la norma no cierra. Hay que sostener la tierra con una obra.':
+    'With a {pend}% slope and {ancho} m of width the cut reaches {corte} m, and the 2H:1V batter the standard asks for does not close. The earth has to be held by a structure.',
+  '{m3} m³ de corte y otro tanto de relleno, con un corte máximo de {corte} m. Contando los taludes se toca {toca} m² para un edificio de {edificio} m²: {veces} veces la huella.':
+    '{m3} m³ of cut and the same again of fill, with a maximum cut of {corte} m. Counting the batters, {toca} m² are disturbed for a {edificio} m² building: {veces} times the footprint.',
+  'El corte pasa de {tope} m, y a esa profundidad la norma de seguridad de obra exige que el talud lo diseñe un profesional matriculado.':
+    'The cut goes over {tope} m, and at that depth the site safety standard requires the batter to be designed by a licensed professional.',
+  'El talud de corte se extiende {alcance} m hacia arriba, que es {veces} veces el ancho del propio edificio. Lo que se toca no es la huella: es la huella más los taludes.':
+    'The cut batter extends {alcance} m uphill, which is {veces} times the width of the building itself. What is disturbed is not the footprint: it is the footprint plus the batters.',
+  'El relieve de este predio tiene un paso efectivo de {paso} m y el error punto a punto que publica el proveedor equivale a {ruido} % de pendiente, contra el {limite} % que se está probando. Sirve para descartar lo imposible, no para aprobar lo justo.':
+    'The terrain of this site has an effective spacing of {paso} m and the point-to-point error published by the provider is equivalent to a {ruido}% slope, against the {limite}% being tested. It works for ruling out the impossible, not for approving what is borderline.',
+  'El criterio no encontró ningún cauce en este predio, y por eso no hay ningún retiro aplicado. Con la pendiente mediana de acá ({pend} %) harían falta {ha} ha de cuenca para que se abra uno. Si hay una zanja o un arroyo a la vista, hay que marcarlo a mano: el umbral describe dónde el flujo concentra lo suficiente para incidir, no dónde hay agua.':
+    'The criterion found no channel on this site, and that is why no setback is applied. With the median slope here ({pend}%) it would take {ha} ha of catchment for one to form. If there is a ditch or a stream in sight, it has to be marked by hand: the threshold describes where flow concentrates enough to cut in, not where there is water.',
+  'El retiro se mide desde el eje del valle que ve el relieve, no desde el borde del cauce: en el terreno el punto de partida está medio ancho de cauce más afuera.':
+    'The setback is measured from the valley axis the terrain sees, not from the edge of the channel: on the ground the starting point is half a channel width further out.',
+  'Y el cauce está ubicado con la resolución de la fuente, así que el borde de la banda de retiro tiene una incertidumbre de ±{borde} m. Con un modelo global eso es más que el propio retiro mínimo: la banda se dibuja, no se replantea con una cinta.':
+    'And the channel is placed with the resolution of the source, so the edge of the setback band has an uncertainty of ±{borde} m. With a global model that is more than the minimum setback itself: the band is drawn, it is not staked out with a tape.',
+
+  // ── Las zonas dibujadas, medidas contra el terreno ──────────────────────────
+  'La suma de las superficies de las zonas da {suma} ha y lo que ocupan de verdad son {ocupan}: {doble} ha están contadas dos veces porque hay zonas que se pisan. Los porcentajes por categoría del resumen de arriba se calculan sobre la suma, así que están divididos por un total que no existe.':
+    'The sum of the areas of the zones gives {suma} ha and what they really occupy is {ocupan}: {doble} ha are counted twice because some zones overlap. The percentages by category in the summary above are calculated on the sum, so they are divided by a total that does not exist.',
+  '{afuera} ha de lo dibujado caen afuera del perímetro de los mojones. Eso puede ser un mojón mal puesto o una zona mal cerrada, pero no es superficie del predio y no debería estar en el balance de usos.':
+    '{afuera} ha of what is drawn fall outside the boundary set by the markers. That may be a misplaced marker or a badly closed zone, but it is not site area and it should not be in the land use balance.',
+  'Sin el perímetro del predio (hacen falta tres mojones) no se puede saber qué parte de lo dibujado está adentro. Las superficies de acá son del dibujo, no del predio.':
+    'Without the site boundary (it takes three markers) there is no way to know which part of what is drawn is inside. The areas here are those of the drawing, not of the site.',
+  'El predio está zonificado casi por completo. Vale recordar que los caminos, los alambrados y los retiros de curso de agua también ocupan superficie: si no tienen zona propia, están contados dentro de otro uso.':
+    'The site is almost completely zoned. It is worth remembering that roads, fences and watercourse setbacks also take up area: if they have no zone of their own, they are counted inside another use.',
+  'La función de caminata se ajustó sobre datos de excursionismo a pie y sin carga. Llevar una carretilla de compost o un balde de agua es más lento, y cuánto más no está publicado: acá no se corrige con un factor inventado. Los tiempos son un piso, no una estimación de la jornada.':
+    'The walking function was fitted to hiking data, on foot and without a load. Taking a barrow of compost or a bucket of water is slower, and how much slower is not published: it is not corrected here with an invented factor. The times are a floor, not an estimate of the working day.',
+  'Calculado fuera de sendero: la fuente multiplica la velocidad por 3/5. Un camino hecho devuelve ese 40 %, y es la cuenta que justifica abrir el camino antes que mover la zona.':
+    'Calculated off path: the source multiplies speed by 3/5. A built path gives back that 40%, and it is the sum that justifies opening the path before moving the zone.',
+  'El {pct} % de esta zona cae afuera del perímetro de los mojones. Lo que se mide acá es sólo la parte de adentro.':
+    '{pct}% of this zone falls outside the boundary set by the markers. What is measured here is only the part inside.',
+  'El centro de masa de esta zona cae fuera de la grilla de relieve, así que no se pudo chequear el emplazamiento. Puede pasar con una zona en forma de C, cuyo centro de masa queda en el hueco.':
+    'The centroid of this zone falls outside the terrain grid, so its siting could not be checked. It can happen with a C-shaped zone, whose centroid ends up in the gap.',
+  'El retiro que se está aplicando es el de {para} ({m} m) y es por orilla: el corredor mide el doble. Cambiar el propósito cambia el retiro por un factor de hasta 4,7.':
+    'The setback being applied is the one for {para} ({m} m) and it is per bank: the corridor is twice as wide. Changing the purpose changes the setback by a factor of up to 4.7.',
+  'Pérdida de suelo: {tasa} t/ha/año, {veces}× la tolerancia':
+    'Soil loss: {tasa} t/ha/year, {veces}× the tolerance',
+  'Con la pendiente mediana de esta zona ({pend} %) y su propia longitud de ladera ({ladera} m), la USLE da {tasa} t/ha/año, contra la tolerancia de referencia de {tolerancia} t/ha/año. La banda va de {desde} a {hasta}: el producto de cinco aproximaciones no da un punto.':
+    'With the median slope of this zone ({pend}%) and its own slope length ({ladera} m), the USLE gives {tasa} t/ha/year, against the reference tolerance of {tolerancia} t/ha/year. The band runs from {desde} to {hasta}: the product of five approximations does not give a point.',
+  'La longitud de ladera de esta zona llega al tope de {tope} m que la USLE admite. Arriba de eso el flujo se concentra en cárcavas, que es otro proceso: el número quedó recortado y es una cota inferior.':
+    'The slope length of this zone reaches the {tope} m limit the USLE allows. Above that the flow concentrates in gullies, which is another process: the number was cut and is a lower bound.',
+  'Sin el factor C de la cobertura y sin la textura del suelo no se puede estimar la pérdida de suelo de esta zona. Corré los paneles de Suelo y de Cobertura: el número no se rellena con un promedio.':
+    'Without the C factor of the land cover and without the soil texture, the soil loss of this zone cannot be estimated. Run the Soil and Land cover panels: the number is not filled in with an average.',
+  'La zona está cruzada a la pendiente: {veces}× más pérdida que tendida':
+    'The zone runs across the contour: {veces}× more loss than laid along it',
+  'Esta zona mide {abajo} m pendiente abajo y {curva} m sobre la curva de nivel. Tendida al revés, el factor topográfico de la USLE baja de {actual} a {girada}: la misma superficie perdería {veces} veces menos suelo. Es la misma hectárea, girada.':
+    'This zone measures {abajo} m downslope and {curva} m along the contour line. Laid the other way, the topographic factor of the USLE drops from {actual} to {girada}: the same area would lose {veces} times less soil. It is the same hectare, turned.',
+  'La zona 0 es el centro desde el que se mide todo lo demás, y no está definida. Dibujala —o marcá la casa— y acá aparece lo que cuesta llegar a esta zona todos los años.':
+    'Zone 0 is the centre from which everything else is measured, and it is not defined. Draw it —or mark the house— and what it costs to reach this zone every year appears here.',
+  'No hay ninguna cifra publicada que condicione una zona de «{categoria}» al terreno, así que acequia no le pone ninguna. Lo que se muestra es la geometría medida y nada más.':
+    'There is no published figure that makes a “{categoria}” zone depend on the land, so acequia does not put one on it. What is shown is the measured geometry and nothing more.',
+  'Sin la grilla densa del relieve no se puede medir ninguna zona: la pendiente, la longitud de ladera y el retiro de curso de agua salen de ahí. Prendé las curvas de nivel.':
+    'Without the dense terrain grid no zone can be measured: the slope, the slope length and the watercourse setback come from there. Turn on the contour lines.',
+  'El relieve de acá tiene un paso efectivo de {paso} m. Las pendientes por zona y las longitudes de ladera heredan ese paso, y el borde de un retiro arrastra la mitad de la resolución de la fuente: ±{borde} m.':
+    'The terrain here has an effective spacing of {paso} m. The slopes by zone and the slope lengths inherit that spacing, and the edge of a setback carries half the resolution of the source: ±{borde} m.',
+  'La fuente dice que los anillos concéntricos son una convención de dibujo: «zones often are shown as concentric circles. This may not always be the case, depending on the site». Lo que define la zona es la frecuencia de visita, y el terreno decide dónde se puede ir seguido.':
+    'The source says that concentric rings are a drawing convention: “zones often are shown as concentric circles. This may not always be the case, depending on the site”. What defines the zone is how often it is visited, and the land decides where you can go often.',
+  'Imhof, E. (1950), Gelaende und Karte, Rentsch, Zúrich, pp. 217-220 (los datos sobre los que Tobler ajustó la función)':
+    'Imhof, E. (1950), Gelaende und Karte, Rentsch, Zurich, pp. 217-220 (the data to which Tobler fitted the function)',
 
   // ── La red de servicios: cuánta agua pide y con qué presión llega ───────────
   'Una sola vivienda: no hay conjunto. La simultaneidad que corresponde acá es la de los artefactos.':
@@ -5119,10 +8867,264 @@ export const en: Catalogo = {
   'Lo que se planta hoy y tarda décadas —monte, frutales, cortinas— conviene elegirlo con la lista del clima futuro, aunque la huerta anual se siga manejando con la del presente.':
     'What is planted today and takes decades —woodland, fruit trees, windbreaks— is best chosen from the future climate\'s list, even if the annual vegetable garden is still run with the present one.',
 
+  // ── El contexto del predio: qué falta y con qué se reemplaza ────────────────
+  'Descripción a escala de bioma: todavía no tenemos ficha regional para {ecorregion}, así que no listamos especies ni saberes locales.':
+    'Description at biome scale: we do not have a regional profile for {ecorregion} yet, so we do not list species or local knowledge.',
+  'No se pudo consultar la ecorregión. Mostramos sólo la clasificación climática: fuera de Sudamérica la ficha del ecosistema se elige por la ecorregión, y sin ese dato preferimos no adivinarla.':
+    'The ecoregion could not be queried. We show only the climate classification: outside South America the ecosystem profile is chosen by ecoregion, and without that figure we prefer not to guess it.',
+  'Tu predio es {codigo} y todavía no tenemos análogos documentados para esa clase. Mostramos los de {clase}, la más parecida en régimen de temperatura y lluvia.':
+    'Your site is {codigo} and we do not have documented analogues for that class yet. We show those for {clase}, the most similar in temperature and rainfall regime.',
+
   // ── Volúmenes en litros ─────────────────────────────────────────────────────
   '1 millón de litros': '1 million litres',
   '{n} millones de litros': '{n} million litres',
   '{n} litros': '{n} litres',
+
+  // ── El límite del alero ─────────────────────────────────────────────────────
+  'El alero decide cuánto sol directo entra por la abertura. No decide la temperatura adentro: eso lo deciden además la masa, la aislación y la ventilación, que este cálculo no mira.':
+    'The eave decides how much direct sun comes in through the opening. It does not decide the temperature inside: that is also decided by mass, insulation and ventilation, which this calculation does not look at.',
+
+  // ── El tapiz del cauce empastado ────────────────────────────────────────────
+  'tapiz excelente y muy alto, del orden de 75 a 90 cm':
+    'excellent, very tall sward, around 75 to 90 cm',
+  'tapiz bueno sin cortar, del orden de 30 a 50 cm': 'good uncut sward, around 30 to 50 cm',
+  'tapiz bueno, del orden de 15 a 20 cm, o más alto con semilla':
+    'good sward, around 15 to 20 cm, or taller with seed heads',
+  'tapiz bueno cortado, del orden de 5 a 15 cm': 'good mown sward, around 5 to 15 cm',
+  'cortado a 4 cm, o rastrojo quemado': 'cut to 4 cm, or burnt stubble',
+  'Gramilla (Cynodon dactylon)': 'Bermuda grass (Cynodon dactylon)',
+  'Eremochloa ophiuroides': 'Eremochloa ophiuroides',
+  'Buchloe dactyloides': 'Buchloe dactyloides',
+  'Poa pratensis': 'Poa pratensis',
+  'Bouteloua gracilis': 'Bouteloua gracilis',
+  'Mezcla de gramíneas': 'Grass mixture',
+  'Eragrostis curvula': 'Eragrostis curvula',
+  'Bothriochloa ischaemum': 'Bothriochloa ischaemum',
+  'Alfalfa (Medicago sativa)': 'Lucerne (Medicago sativa)',
+  'Lespedeza sericea': 'Lespedeza sericea',
+  'Lespedeza striata': 'Lespedeza striata',
+  'Pasto sudán (Sorghum × drummondii)': 'Sudan grass (Sorghum × drummondii)',
+
+  // ── Los biomas de RESOLVE ───────────────────────────────────────────────────
+  'Bosque tropical y subtropical húmedo': 'Tropical and subtropical moist forest',
+  'Bosque tropical y subtropical seco': 'Tropical and subtropical dry forest',
+  'Bosque tropical de coníferas': 'Tropical coniferous forest',
+  'Bosque templado caducifolio y mixto': 'Temperate broadleaf and mixed forest',
+  'Bosque templado de coníferas': 'Temperate coniferous forest',
+  'Bosque boreal / taiga': 'Boreal forest / taiga',
+  'Sabana y pastizal tropical': 'Tropical savanna and grassland',
+  'Pastizal templado': 'Temperate grassland',
+  'Pastizal y sabana inundable': 'Flooded grassland and savanna',
+  'Pastizal y matorral montano': 'Montane grassland and shrubland',
+  'Tundra': 'Tundra',
+  'Bosque y matorral mediterráneo': 'Mediterranean forest and shrubland',
+  'Desierto y matorral xerófilo': 'Desert and xeric shrubland',
+  'Roca y hielo': 'Rock and ice',
+
+  // ── Los censos: por qué falta la segunda fuente y qué dice cada licencia ────
+  'la consulta pública pide clave y la única copia abierta no declara licencia de reutilización':
+    'the public query asks for a password and the only open copy declares no reuse licence',
+  'la ley y el decreto que lo crean están publicados, pero la base no: no hay tabla, consulta ni descarga':
+    'the law and the decree that create it are published, but the database is not: there is no table, query or download',
+  'el archivo de 9.332 localidades se baja entero, pero no declara ninguna licencia de reutilización':
+    'the file of 9,332 localities can be downloaded in full, but it declares no reuse licence',
+  'el sitio se publica bajo CC BY-ND 3.0, que prohíbe las obras derivadas: montar la capa sería una':
+    'the site is published under CC BY-ND 3.0, which forbids derivative works: building the layer would be one',
+  'el catálogo no declara qué se puede hacer con él y su sitio no abre desde acá: sin eso, montar los 71 pueblos sería publicar una lista de identidades sin permiso':
+    'the catalogue does not declare what may be done with it and its site does not open from here: without that, including the 71 peoples would be publishing a list of identities without permission',
+  'un registro nacional de comunidades indígenas comparable al del INAI argentino':
+    'a national register of Indigenous communities comparable to the Argentine INAI one',
+  'no se encontró publicado; queda por revisar el Registro de Información Catastral, que inscribe tierras comunales y podría cambiar esta respuesta':
+    'none was found published; the Cadastral Information Register, which records communal lands and could change this answer, is still to be checked',
+  '23 de febrero de 2024': '23 February 2024',
+  '23,2 millones': '23.2 million',
+  'sale del cuestionario ampliado, que es una muestra, y el INEGI la publica redondeada: repartir un número redondeado por municipio sería inventarlo':
+    'it comes from the extended questionnaire, which is a sample, and the INEGI publishes it rounded: splitting a rounded number by municipality would be making it up',
+  'Licencia de Uso de la Información Pública del Gobierno Paraguayo (Decreto 4064/2015)':
+    'Licence for the Use of Public Information of the Paraguayan Government (Decree 4064/2015)',
+  'uso comercial contemplado por el INEI, citando la fuente':
+    'commercial use contemplated by the INEI, citing the source',
+  'política de datos abiertos del IBGE, citando la fuente':
+    'IBGE open data policy, citing the source',
+  'Términos de Libre Uso de la Información del INEGI, que permiten la explotación comercial citando la fuente':
+    'INEGI Terms of Free Use of Information, which allow commercial exploitation citing the source',
+  'las sumas por entidad y por país las hace acequia a partir de los municipios del ITER; el INEGI no las avala':
+    'the sums by state and for the country are made by acequia from the ITER municipalities; the INEGI does not endorse them',
+  'Creative Commons Attribution, declarada en el propio dataset del portal de datos abiertos del INE':
+    'Creative Commons Attribution, declared in the dataset itself on the INE open data portal',
+
+  // ── Los países que entran con la cifra nacional ─────────────────────────────
+  'Bolivia': 'Bolivia',
+  'Todas las personas censadas. Desde los siete años respondía cada persona; por los menores informaba quien estaba a cargo.':
+    'All the people counted. From the age of seven each person answered; for younger children, whoever was in charge answered.',
+  'personas que respondieron la pregunta': 'people who answered the question',
+  'Los términos del INE no otorgan una licencia abierta y condicionan el uso comercial':
+    'The INE terms do not grant an open licence and set conditions on commercial use',
+  'el INE publica los tabulados por departamento, provincia y municipio, pero sus términos no otorgan una licencia que permita montarlos en un producto pago. Se pidió la autorización por escrito':
+    'the INE publishes the tables by department, province and municipality, but its terms do not grant a licence that allows them to be included in a paid product. Authorisation has been requested in writing',
+  'La respuesta afirmativa incluye, en la misma pregunta, a quienes se autoidentifican como afrobolivianos: el número no separa unos de otros.':
+    'The affirmative answer includes, in the same question, those who identify as Afro-Bolivian: the number does not separate one from the other.',
+  'La base son 11.124.437 personas y no las 11.365.333 censadas, porque el cuadro excluye 240.896 casos sin respuesta.':
+    'The base is 11,124,437 people and not the 11,365,333 counted, because the table excludes 240,896 cases with no answer.',
+  'De las respuestas afirmativas, 83.684 no nombran un pueblo. Eso no es lo mismo que no haber contestado.':
+    'Of the affirmative answers, 83,684 do not name a people. That is not the same as not having answered.',
+  'El listado de pueblos del INE es referencial y no vinculante: el propio organismo aclara que Bolivia no tiene un listado oficial.':
+    'The INE list of peoples is for reference and not binding: the agency itself explains that Bolivia has no official list.',
+  'Colombia': 'Colombia',
+  'Todas las personas residentes habituales censadas, incluidas las de Lugares Especiales de Alojamiento.':
+    'All usual residents counted, including those in Special Places of Accommodation.',
+  'El DANE autoriza citar la información, pero pide visto bueno escrito para reproducir datos en un medio abierto a múltiples usuarios':
+    'The DANE authorises citing the information, but asks for written approval to reproduce data in a medium open to multiple users',
+  'el DANE autoriza citar, pero pide visto bueno escrito antes de reproducir los tabulados en un medio que los ponga a disposición de muchos usuarios. Se pidió esa autorización. Los resguardos indígenas de la ANT, que sí tienen licencia abierta, son otra capa y van aparte':
+    'the DANE authorises citing, but asks for written approval before reproducing the tables in a medium that makes them available to many users. That authorisation has been requested. The ANT Indigenous reserves, which do have an open licence, are another layer and go separately',
+  'No se muestra un porcentaje porque el 4,4 % que difunde el DANE usa como denominador a quienes informaron pertenencia étnica, no a las personas censadas. Dividir por la población daría otro número y contradiría a la fuente.':
+    'No percentage is shown because the 4.4% released by the DANE uses as its denominator those who reported an ethnic affiliation, not the people counted. Dividing by the population would give another number and would contradict the source.',
+  'Hay 22.298 personas registradas como indígenas sin pueblo especificado. No son un pueblo.':
+    'There are 22,298 people recorded as Indigenous with no people specified. They are not a people.',
+  'El cuadro de hogares particulares da 1.876.752 personas sobre otro universo. No contradice este total: mide otra cosa.':
+    'The table for private households gives 1,876,752 people over another population. It does not contradict this total: it measures something else.',
+  'Esta cifra no dice dónde están los resguardos ni si el predio linda con uno.':
+    'This figure does not say where the reserves are or whether the site borders one.',
+  'Ecuador': 'Ecuador',
+  'Todas las personas residentes habituales censadas en el Ecuador.':
+    'All usual residents counted in Ecuador.',
+  'personas censadas': 'people counted',
+  'El archivo censal no adjunta una licencia estándar al recurso':
+    'The census file does not attach a standard licence to the resource',
+  'el tabulado del INEC llega hasta la parroquia, pero el archivo no adjunta licencia y hace falta una confirmación escrita para redistribuirlo en un producto pago. Se pidió, junto con el turno en el formulario de requerimientos de información':
+    'the INEC table goes down to the parish, but the file attaches no licence and written confirmation is needed to redistribute it in a paid product. It has been requested, together with a slot in the information request form',
+  'El primer informe del censo difundió 1.301.887 personas y el tabulado publicado después da 1.302.057: una diferencia de 170. Va el número más nuevo.':
+    'The first census report released 1,301,887 people and the table published later gives 1,302,057: a difference of 170. The newer number is used.',
+  'Hay 17.675 personas en «No sabe/No responde» y 1.420 en «Otras nacionalidades/Otros Pueblos». Ninguna de las dos es un pueblo.':
+    'There are 17,675 people under “Does not know/No answer” and 1,420 under “Other nationalities/Other Peoples”. Neither of the two is a people.',
+  'Esta cifra no dice dónde están las comunas, comunidades, pueblos o nacionalidades: el registro de la SGDPN no tiene geometría.':
+    'This figure does not say where the communes, communities, peoples or nationalities are: the SGDPN register has no geometry.',
+  'Uruguay': 'Uruguay',
+  'Población total. Cada persona marca Sí o No en cada una de las cinco ascendencias.':
+    'Total population. Each person ticks Yes or No for each of the five ancestries.',
+  'personas, población ponderada al 31 de mayo de 2023':
+    'people, population weighted to 31 May 2023',
+  'Los cuadros del Anuario no adjuntan una licencia estándar de reutilización':
+    'The Yearbook tables do not attach a standard reuse licence',
+  'los cuadros del Anuario dan porcentajes por departamento, pero no adjuntan licencia y no publican totales absolutos. Los microdatos, que sí los tendrían, exigen aceptar condiciones que prohíben redistribuirlos. Se pidió al INE el total oficial y la autorización':
+    'the Yearbook tables give percentages by department, but they attach no licence and do not publish absolute totals. The microdata, which would have them, require accepting conditions that forbid redistributing them. The official total and the authorisation have been requested from the INE',
+  'Acá no hay un total de personas: el INE publica 6,3 % redondeado a un decimal y no un número absoluto. Multiplicarlo por la población daría una estimación nuestra, no el dato oficial.':
+    'There is no total number of people here: the INE publishes 6.3% rounded to one decimal place and not an absolute number. Multiplying it by the population would give an estimate of ours, not the official figure.',
+  'La pregunta es por ascendencia, no por pertenencia a un pueblo. El cuestionario no enumera Charrúa, Chaná ni ningún otro.':
+    'The question is about ancestry, not about belonging to a people. The questionnaire does not list Charrúa, Chaná or any other.',
+  'Cada persona podía responder Sí a más de una ascendencia, así que las cinco categorías no son excluyentes y no se suman.':
+    'Each person could answer Yes to more than one ancestry, so the five categories are not exclusive and are not added up.',
+  'No se encontró un padrón nacional de comunidades. Eso no dice que no existan: dice que no encontramos un registro administrativo reutilizable.':
+    'No national roll of communities was found. That does not say there are none: it says we did not find a reusable administrative register.',
+  'Canadá': 'Canada',
+  'Población en hogares particulares. El porcentaje que publica StatCan se calcula sobre ese universo y no sobre la población total censada, así que acá no se recalcula.':
+    'Population in private households. The percentage StatCan publishes is calculated over that population and not over the total population counted, so it is not recalculated here.',
+  'First Nations': 'First Nations',
+  'Métis': 'Métis',
+  'Inuit': 'Inuit',
+  'Statistics Canada Open Licence: permite uso comercial, adaptación y redistribución con atribución':
+    'Statistics Canada Open Licence: allows commercial use, adaptation and redistribution with attribution',
+  'acá no falta permiso: la licencia de StatCan alcanza de sobra. Falta el relevamiento provincial y de las reservas, que es otro trabajo':
+    'no permission is missing here: the StatCan licence is more than enough. What is missing is the survey by province and of the reserves, which is another job',
+  'Son tres pueblos distintos y no uno: First Nations, Métis e Inuit. El total no los reemplaza y StatCan no los funde en una palabra.':
+    'They are three distinct peoples and not one: First Nations, Métis and Inuit. The total does not replace them and StatCan does not merge them into one word.',
+  'Los tres números del desglose no suman el total. StatCan redondea a múltiplos de 5, y además 64.080 personas declararon más de una identidad indígena o una no contemplada en la lista.':
+    'The three numbers in the breakdown do not add up to the total. StatCan rounds to multiples of 5, and in addition 64,080 people declared more than one Indigenous identity or one not included in the list.',
+  'Esta cifra no dice dónde están las reservas ni los territorios de los tratados, ni si el predio cae en uno.':
+    'This figure does not say where the reserves or the treaty territories are, or whether the site falls in one.',
+  'Estados Unidos': 'United States',
+  'Toda la población residente de los 50 estados y el Distrito de Columbia. Puerto Rico se releva aparte y no está en el total.':
+    'The whole resident population of the 50 states and the District of Columbia. Puerto Rico is surveyed separately and is not in the total.',
+  'habitantes de los 50 estados y el Distrito de Columbia':
+    'inhabitants of the 50 states and the District of Columbia',
+  'ninguna de las páginas oficiales declara una licencia con esas palabras. Como obra del gobierno federal probablemente no tenga derecho de autor, pero eso es una deducción nuestra y no una autorización':
+    'none of the official pages declares a licence in those words. As a work of the federal government it probably has no copyright, but that is a deduction of ours and not an authorisation',
+  'el dato local existe y está descargable —hay 704 áreas AIANNH en el archivo nacional, y baja hasta el bloque—, así que acá no falta trabajo: falta una declaración escrita de que se puede usar comercialmente':
+    'the local data exist and can be downloaded —there are 704 AIANNH areas in the national file, and it goes down to the block—, so no work is missing here: what is missing is a written statement that they may be used commercially',
+  'Hay dos cifras oficiales y ésta es la más chica. «AIAN alone» son 3.727.135 personas; «AIAN alone or in combination» son 9.666.058. Mostramos la primera porque cuenta personas que no se superponen con otra raza, mientras la segunda cuenta respuestas: la propia tabla del Census Bureau advierte que la suma de «alone or in combination» pasa la población total del país. Las dos son oficiales y no se suman entre sí.':
+    'There are two official figures and this is the smaller one. “AIAN alone” is 3,727,135 people; “AIAN alone or in combination” is 9,666,058. We show the first because it counts people who do not overlap with another race, while the second counts answers: the Census Bureau table itself warns that the sum of “alone or in combination” exceeds the total population of the country. Both are official and they are not added together.',
+  'La casilla del censo incluye expresamente a indígenas de América Latina —da como ejemplos «Mayan» y «Aztec»—, así que no todas las personas contadas pertenecen a pueblos de Estados Unidos.':
+    'The census box expressly includes Indigenous people of Latin America —it gives “Mayan” and “Aztec” as examples—, so not all the people counted belong to peoples of the United States.',
+  'No hay desagregado por pueblo acá. El censo pide escribir la tribu, pero los conteos por tribu se publican en otro archivo que no relevamos.':
+    'There is no breakdown by people here. The census asks for the tribe to be written in, but the counts by tribe are published in another file that we have not surveyed.',
+  'La lista federal de 575 entidades tribales reconocidas (Federal Register, 30/01/2026) es otra cosa: son nombres legales de gobiernos tribales, no rótulos del censo, y no se emparejan con esta cifra.':
+    'The federal list of 575 recognised tribal entities (Federal Register, 30/01/2026) is another thing: they are legal names of tribal governments, not census labels, and they are not matched with this figure.',
+  'Esta cifra no dice dónde están las reservas ni si el predio cae en una.':
+    'This figure does not say where the reservations are or whether the site falls in one.',
+  'Panamá': 'Panama',
+  'Población censada (4.064.780 personas).': 'Population counted (4,064,780 people).',
+  'personas censadas en 2023': 'people counted in 2023',
+  'La página de publicación declara CC BY 4.0 en su bloque de licencia y «Todos los derechos reservados» en el pie: se contradice, así que hasta confirmarlo por escrito se trata como cita':
+    'The publication page declares CC BY 4.0 in its licence block and “All rights reserved” in the footer: it contradicts itself, so until it is confirmed in writing it is treated as a citation',
+  'el Cuadro 20 desagrega por provincia y comarca indígena, pero la licencia de la publicación se contradice consigo misma y hasta aclararlo sólo se cita la cifra nacional':
+    'Table 20 breaks down by province and Indigenous comarca, but the licence of the publication contradicts itself and until that is cleared up only the national figure is cited',
+  'El 17,2 % es sobre la población censada del país, no sobre la población de las comarcas.':
+    'The 17.2% is over the population counted in the country, not over the population of the comarcas.',
+  '«Otro grupo indígena» son 45.498 personas: es una categoría grande que no es un pueblo y que no se reparte entre los demás.':
+    '“Other Indigenous group” is 45,498 people: it is a large category that is not a people and is not shared out among the others.',
+  'El cuadro lista «Naso» y «Teribe» como filas separadas. Son los rótulos de la fuente y no se unifican acá, aunque otras fuentes los traten como un mismo pueblo.':
+    'The table lists “Naso” and “Teribe” as separate rows. They are the labels in the source and are not merged here, although other sources treat them as the same people.',
+  'La población afrodescendiente (1.286.857 según el comentario del INEC) es otra pregunta y no está incluida en este total.':
+    'The population of African descent (1,286,857 according to the INEC commentary) is another question and is not included in this total.',
+  'Nicaragua': 'Nicaragua',
+  'Todas las personas residentes en el país. El censo 2005 registró 5.142.098 personas.':
+    'All the people resident in the country. The 2005 census recorded 5,142,098 people.',
+  'No se encontró una licencia publicada del INIDE':
+    'No published licence from the INIDE was found',
+  'el Resumen Censal sólo desagrega por área urbana y rural, no por territorio, y no declara licencia. Además el dato es de 2005: no se encontraron resultados étnicos de un censo posterior':
+    'the Census Summary only breaks down by urban and rural area, not by territory, and declares no licence. Also, the data are from 2005: no ethnic results from a later census were found',
+  'Este total es de «pueblo indígena o comunidad étnica», no de población indígena: incluye Creole (Kriol), 19.890 personas, y Mestizo de la Costa Caribe, 112.253, que no son pueblos indígenas. Restarlos daría otro número y ese cálculo no se hace acá.':
+    'This total is for “Indigenous people or ethnic community”, not Indigenous population: it includes Creole (Kriol), 19,890 people, and Mestizo of the Caribbean Coast, 112,253, which are not Indigenous peoples. Subtracting them would give another number and that calculation is not made here.',
+  '«No sabe» (47.473) e «Ignorado» (19.460) están dentro del total: son personas que se reconocen parte de un pueblo o comunidad pero no dicen cuál.':
+    '“Does not know” (47,473) and “Not known” (19,460) are within the total: they are people who identify as part of a people or community but do not say which.',
+  'El dato es de 2005, o sea de hace veinte años: es el más reciente que se encontró con resultados étnicos.':
+    'The figure is from 2005, that is, from twenty years ago: it is the most recent one found with ethnic results.',
+  'No se encontró un registro administrativo de comunidades ni una capa de territorios.':
+    'No administrative register of communities and no layer of territories was found.',
+  'Costa Rica': 'Costa Rica',
+  'Población total (4.301.712 personas).': 'Total population (4,301,712 people).',
+  'personas censadas en 2011': 'people counted in 2011',
+  'con pueblo declarado': 'with a people declared',
+  'sin pueblo': 'with no people',
+  'No verificada: inec.cr responde 403 desde acá y la publicación se abrió en un espejo de la Universidad de Costa Rica':
+    'Not verified: inec.cr answers 403 from here and the publication was opened on a University of Costa Rica mirror',
+  'la publicación 2011 sí desagrega por territorio indígena, pero el sitio del INEC no abre desde acá para verificar la licencia, y el archivo que se leyó es un espejo universitario y no la fuente':
+    'the 2011 publication does break down by Indigenous territory, but the INEC site does not open from here to verify the licence, and the file that was read is a university mirror and not the source',
+  'El dato es de 2011. El Censo 2022 tuvo cobertura parcial y no se publicaron resultados de etnicidad.':
+    'The figure is from 2011. The 2022 Census had partial coverage and no ethnicity results were published.',
+  'Las 26.070 personas «sin pueblo» se autoidentificaron indígenas sin pertenecer a un pueblo del país ni del extranjero, y están dentro del total.':
+    'The 26,070 people “with no people” identified themselves as Indigenous without belonging to a people of the country or from abroad, and they are within the total.',
+  'Las 78.073 «con pueblo» incluyen personas de pueblos indígenas de otros países que viven en Costa Rica: no es la suma de los ocho pueblos costarricenses.':
+    'The 78,073 “with a people” include members of Indigenous peoples of other countries who live in Costa Rica: it is not the sum of the eight Costa Rican peoples.',
+  'La población que vive en territorios indígenas no es la población indígena: la misma publicación informa población no indígena dentro de los territorios.':
+    'The population living in Indigenous territories is not the Indigenous population: the same publication reports non-Indigenous population within the territories.',
+  'El Salvador': 'El Salvador',
+  'No declarado en la página consultada: el BCR no publica ahí la población total del censo.':
+    'Not declared on the page consulted: the BCR does not publish the total census population there.',
+  'El ítem del portal declara licenseInfo: null, o sea ninguna':
+    'The portal item declares licenseInfo: null, that is, none',
+  'el portal es un ArcGIS Hub sin archivos descargables ni licencia declarada, y la página de etnia sólo publica el total nacional y porcentajes por pueblo':
+    'the portal is an ArcGIS Hub with no downloadable files and no licence declared, and the ethnicity page only publishes the national total and percentages by people',
+  'No hay cifras absolutas por pueblo: el BCR publica sólo porcentajes.':
+    'There are no absolute figures by people: the BCR only publishes percentages.',
+  'El 12,6 % que responde «No sabe cuál es su pueblo indígena» está dentro de las 68.148 personas: no es población no indígena.':
+    'The 12.6% who answer “Does not know which Indigenous people they belong to” are within the 68,148 people: they are not non-Indigenous population.',
+  'El 1,1 % lo publica el BCR, pero en la página consultada no figura sobre qué población total está calculado.':
+    'The 1.1% is published by the BCR, but the page consulted does not say over which total population it is calculated.',
+  'La página presenta además población afrodescendiente, que es otra pregunta y no está incluida acá.':
+    'The page also presents the population of African descent, which is another question and is not included here.',
+  'San Vicente y las Granadinas': 'Saint Vincent and the Grenadines',
+  'Población en hogares (108.764 personas).': 'Population in households (108,764 people).',
+  'personas en hogares, 2023': 'people in households, 2023',
+  'No se encontró una licencia publicada': 'No published licence was found',
+  'el informe da la categoría por census division, pero no declara licencia y el dato no viene en un archivo reutilizable':
+    'the report gives the category by census division, but it declares no licence and the data do not come in a reusable file',
+  'El censo no separa pueblos: «Indigenous People» es una sola categoría. El texto del informe habla de herencia Carib y Garifuna sin dar cifras por separado.':
+    'The census does not separate peoples: “Indigenous People” is a single category. The text of the report speaks of Carib and Garifuna heritage without giving separate figures.',
+  '«Not Stated» (134 personas) es no respuesta a la pregunta de etnicidad en general, no «indígena sin pueblo».':
+    '“Not Stated” (134 people) is non-response to the ethnicity question in general, not “Indigenous with no people”.',
+  'El aumento del 70 % entre 2012 y 2023 lo atribuye el propio informe, entre otras cosas, a un mayor autorreconocimiento: no es sólo crecimiento demográfico.':
+    'The 70% increase between 2012 and 2023 is attributed by the report itself, among other things, to greater self-recognition: it is not just population growth.',
 
   // ── Nombres que la app genera, bandas de uso y las obras que interceptan la lámina ───
   'm³/día': 'm³/day',
@@ -5243,6 +9245,10 @@ export const en: Catalogo = {
   'potro de un año y 300 kg, sin calor': 'yearling of 300 kg, no heat',
   'cabra que no está criando; en lactancia toma más':
     'goat not rearing young; when lactating it drinks more',
+
+  // ── El forraje: la ventana de todos los años ────────────────────────────────
+  'La temporada de todos los años usa la misma ventana de calendario que declaraste para tu corte. El pastizal no rebrota el mismo día todos los años, y no hay forma de saber qué día rebrotó en un año pasado: corriendo el arranque quince días el índice del año seco se mueve hasta un 24 %, así que la ventana es una declaración y no un dato.':
+    'The season of every year uses the same calendar window you declared for your cut. Grassland does not regrow on the same day every year, and there is no way to know which day it regrew in a past year: shifting the start by fifteen days moves the dry-year index by up to 24%, so the window is a declaration and not a measured figure.',
 
   // ── El balance hídrico en el informe ────────────────────────────────────────
   'Las fechas son el primer día de cada período de diez días, y el último entra entero.':
