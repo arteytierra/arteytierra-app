@@ -61,6 +61,7 @@ export const ROTULO_NIVEL: Record<NivelRelieve, string> = {
 export const PLANTILLAS_NIVEL = {
   superficie: '{modelo} tiene una cota cada {paso} m y mide lo primero que encuentra desde arriba: donde hay árboles, es la copa.',
   terreno: '{modelo} es un modelo del suelo, con una cota cada {paso} m.',
+  estimado: '{modelo} estima el suelo con un modelo, una cota cada {paso} m. Donde hay monte la altura está deducida y no medida: ahí tomá el trazado como un reconocimiento.',
   propio: 'Es un relieve propio del proyecto, con una cota cada {paso} m.',
   muestreo: 'En un terreno de este tamaño no se usan todas: se lee una cada {paso} m.',
   sin_anotar: 'Este trazado se hizo antes de que la app anotara con qué relieve. Calculalo otra vez para saberlo.',
@@ -120,7 +121,7 @@ export function nivelDeRelieve(r: RelieveUsado): NivelDeclarado {
     r.fuente === 'usuario'
       ? { clave: P.propio, datos: { paso } }
       : {
-          clave: esDeSuperficie(r.fuente) ? P.superficie : P.terreno,
+          clave: esDeSuperficie(r.fuente) ? P.superficie : r.fuente === 'gem15' ? P.estimado : P.terreno,
           datos: { paso }, rotulos: { modelo: ETIQUETA_RELIEVE[r.fuente] },
         },
     ...(diezmado ? [{ clave: P.muestreo, datos: { paso: aLaVista(r.paso_m) } }] : []),

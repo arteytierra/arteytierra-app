@@ -279,6 +279,14 @@ describe('la exactitud publicada del relieve', () => {
     })).toBeNull();
   });
 
+  it('GEM-15 publica un RMSE, que ya es la incertidumbre típica', () => {
+    const inc = incertidumbreDeCota('gem15', 30, 15);
+    expect(inc.u_absoluta).toBeCloseTo(2.20, 6);
+    expect(inc.u_relativa).toBeCloseTo(1.55, 6);
+    expect(inc.u_sesgo).toBeCloseTo(Math.sqrt(2.20 ** 2 - 1.55 ** 2), 6);
+    expect(EXACTITUD_DEM.gem15!.salvedad).toContain('estimado por un modelo y no medido');
+  });
+
   it('EL RELIEVE GLOBAL ES DE SUPERFICIE, Y EL ANEXO LO DICE AL LADO DE SU EXACTITUD', () => {
     // Los 4 m publicados son contra la superficie medida, no contra el suelo.
     expect(EXACTITUD_DEM.glo30!.salvedad).toContain('incluye la vegetación y los edificios');

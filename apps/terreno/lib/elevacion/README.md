@@ -12,6 +12,7 @@ grilla; no elige proveedor.
 
 ```
 index.ts ──▶ router.ts ──▶ proveedor nacional (si aplica)
+   │                    └─▶ proveedores/gem15.ts (casi global 15 m, sólo la grilla)
    │                    └─▶ glo30.ts / grilla.ts (global 30 m)
    │                    └─▶ srtm.ts (respaldo OpenTopoData)
    └──▶ atribucion.ts  (crédito legal obligatorio por fuente)
@@ -65,12 +66,25 @@ que devuelva la grilla hecha: se leen por tramos de bytes los GeoTIFF que la IDE
 publica para bajar. La trazabilidad está en
 `_research/fuentes-suelo-clima/sudamerica/uruguay-ideuy-mdt.md`.
 
+## GEM-15, el escalón del medio
+
+`proveedores/gem15.ts` no está en `COBERTURAS` porque no es de un país: se prueba
+después de las nacionales y antes de GLO-30. Estima el suelo y no la copa, a 15 m.
+Es un modelo de aprendizaje automático publicado como experimental, no una medición.
+
+Devuelve `null` —y sigue GLO-30— si el archivo no existe (mar, Rusia, China,
+Groenlandia) o si le falta **una sola** cota en el recuadro, que es lo que pasa en
+los espejos de agua. Los puntos sueltos (`obtenerElevacionPuntos`) no pasan por acá.
+
+El contraste contra modelos oficiales y contra los pilares de nivelación del IGN
+argentino está en `_research/fuentes-suelo-clima/global/gem-15.md`.
+
 ## Al agregar un proveedor nacional
 
 1. Nuevo archivo en `proveedores/` que devuelva la grilla normalizada del bbox.
 2. Registrar su cobertura geográfica en `router.ts`.
 3. Agregar el crédito legal en `atribucion.ts` (obligatorio).
-4. Degradar con gracia a GLO-30 si la fuente nacional falla o no cubre el bbox.
+4. Degradar con gracia al global si la fuente nacional falla o no cubre el bbox.
    No son lo mismo: `null` es «acá no corresponde» y se guarda treinta días; una
    **excepción** es «no contestó» y se guarda una hora (`deRespaldo`). Las seis
    primeras fuentes todavía se tragan la falla y devuelven `null`.

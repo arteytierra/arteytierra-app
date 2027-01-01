@@ -34,7 +34,7 @@ const MAX_NODOS = 90_000;            // tope de tamaño de grilla (cols × rows)
 const DECIMALES_COTA = 3;
 
 /**
- * Grilla densa de elevación GLO-30 sobre un bbox. Devuelve `elev` row-major
+ * Grilla densa de elevación sobre un bbox, del mejor modelo del lugar. Devuelve `elev` row-major
  * (fila 0 = sur), con null en los nodos sin dato. El cliente (grillaElevacion.ts)
  * la usa y, si falla, cae a los tiles Terrarium.
  */
@@ -58,15 +58,15 @@ export async function GET(req: Request) {
     return new Response(JSON.stringify({ ok: false, error: 'grilla inválida' }), { status: 400, headers: HDRS });
 
   const bbox: BBox = [w, s, e, n];
-  // `dem3`: lo guardado con `dem` está redondeado a 10 cm y no se vuelve a servir.
-  const dbKey = await claveHash('dem3', `${w.toFixed(5)},${s.toFixed(5)},${e.toFixed(5)},${n.toFixed(5)}|${cols}x${rows}`);
+  // `dem4`: lo guardado antes es GLO-30 en lugares que hoy tienen GEM-15.
+  const dbKey = await claveHash('dem4', `${w.toFixed(5)},${s.toFixed(5)},${e.toFixed(5)},${n.toFixed(5)}|${cols}x${rows}`);
 
   const hit = await cacheGet<{ raw: string }>(dbKey);
   if (hit?.raw) return new Response(hit.raw, { status: 200, headers: HDRS });
 
   const grilla = await obtenerGrillaDEM(bbox, cols, rows);
   if (!grilla)
-    return new Response(JSON.stringify({ ok: false, error: 'sin datos GLO-30' }), { status: 502, headers: HDRS });
+    return new Response(JSON.stringify({ ok: false, error: 'sin datos de relieve' }), { status: 502, headers: HDRS });
 
   const escala = 10 ** DECIMALES_COTA;
   const elev = Array.from(grilla.elev, v => Number.isFinite(v) ? Math.round(v * escala) / escala : null);
@@ -101,8 +101,8 @@ export async function GET(req: Request) {
   // Es el mismo criterio que ya se aplicó en /api/entorno: un fracaso no se
   // cachea como un éxito.
   //
-  // Y lo mismo con el GLO-30 que salió porque el servicio nacional no contestó:
-  // es un relieve correcto, pero es el de 30 m en un lugar que tiene el de 2,5.
+  // Y lo mismo con el global que salió porque el modelo que correspondía no
+  // contestó: es un relieve correcto, pero más grueso que el que tiene el lugar.
   const provisorio = diag.escalonado || grilla.deRespaldo === true;
   await cacheSet(dbKey, { raw: payload }, provisorio ? TTL_DEGRADADO : CACHE_TTL);
   return new Response(payload, { status: 200, headers: HDRS });

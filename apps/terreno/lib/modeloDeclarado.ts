@@ -208,6 +208,9 @@ export const FUENTE_COPERNICUS_DEM =
 export const FUENTE_SRTM =
   'Farr, T. G. et al. (2007), «The Shuttle Radar Topography Mission», Reviews of Geophysics 45, RG2004, §1.2 y tabla 1.';
 
+export const FUENTE_GEM15 =
+  'Batchu, V. et al. (2026), «GEM-15: Global surface and terrain elevation models (15 meters)», EarthArXiv, doi:10.31223/X55N75; errores de la v1.1 según su ficha en el catálogo de Earth Engine.';
+
 export const FUENTE_IDEUY =
   'IDE Uruguay / Dirección de Cartografía, metadatos de las hojas del «Modelo Digital de Terreno Hidrológicamente Consistente» (17/06/2019), visualizador.ide.uy/geonetwork.';
 
@@ -749,6 +752,8 @@ export interface ExactitudDem {
   le90_abs_m: number;
   /** El número tal como está publicado, si no es al 90 %. Es el que se imprime. */
   abs_publicada?: { m: number; confianza_pct: NivelPublicado };
+  /** Lo publicado es un error cuadrático medio y no un LE90. Es el que se imprime. */
+  rmse_publicado?: { abs_m: number; rel_m: number };
   /**
    * error lineal al 90 % punto a punto, en m — pendientes suaves. `null` si el
    * proveedor publica sólo la absoluta: no es lo mismo que no haberla leído.
@@ -803,6 +808,21 @@ export const EXACTITUD_DEM: Partial<Record<FuenteRelieve, ExactitudDem>> = {
     base_declarada: null,
     fuente: FUENTE_SRTM,
     nota: 'Terrarium es un mosaico: SRTM donde hay, GMTED y otras fuentes donde no. Los números son los de SRTM y valen sólo para la parte SRTM; el mosaico no publica una exactitud propia.',
+  },
+
+  // No publica un LE90: publica el RMSE contra nueve vuelos LiDAR y el mismo error
+  // sin el corrimiento medio de cada zona (DRMSE). Son las dos partes que separa
+  // este archivo, y un RMSE ya es una incertidumbre típica: se pasan a LE90 sólo
+  // para que entren por la misma puerta. Acá no hace falta que el error relativo
+  // tenga una distancia: lo que queda al sacar la media es lo propio de cada celda.
+  gem15: {
+    le90_abs_m: 2.20 * DIVISOR_POR_CONFIANZA[90],
+    le90_rel_m: 1.55 * DIVISOR_POR_CONFIANZA[90],
+    rmse_publicado: { abs_m: 2.20, rel_m: 1.55 },
+    base_declarada: 'contra LiDAR aéreo, con el corrimiento medio de cada zona descontado',
+    fuente: FUENTE_GEM15,
+    nota: 'DTM v1.1: DRMSE 1,55 m, NMAD 0,69 m y RMSE 2,20 m sobre 100 millones de píxeles de nueve vuelos LiDAR. Parte de esos vuelos cae en los Estados Unidos, de donde salen también los datos de entrenamiento, así que afuera puede ser peor. El contraste propio está en _research/fuentes-suelo-clima/global/gem-15.md.',
+    salvedad: 'El suelo está estimado por un modelo y no medido: donde hay monte el error es mayor. Sus autores lo publican como experimental.',
   },
 
   // Uruguay publica la absoluta y no la relativa, así que un desnivel sigue sin

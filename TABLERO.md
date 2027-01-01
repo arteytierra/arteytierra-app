@@ -131,7 +131,7 @@ Lo que **no** se tocó y conviene mirar alguna vez:
 
 El análisis vive en un doc de Claude que sólo abre Jonatan —
 `claude.ai/artifact/XpMncxWNqLpNjWK1Qkdk9T`— así que acá queda la lista para que
-las sesiones la vean. **Hecha: la 1. En curso: la 2.** El código de Landform Planner no
+las sesiones la vean. **Hechas: la 1 y la 2.** El código de Landform Planner no
 tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
 
 1. **Semáforo de resolución para Keyline** — **hecho el 31/12/2026.** El panel y
@@ -143,8 +143,14 @@ tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
    así que importar un vuelo no mejora lo ya trazado: hay que recalcular. Los
    cortes son criterio de acequia, no norma. De paso se fue del informe «Datos de
    2000 — orientativos», que salía con cualquier fuente.
-2. **GEM-15 de Google** (tierra desnuda, 15 m, CC BY 4.0) al router de relieve:
-   hoy Argentina cae en GLO-30, que mide la copa del monte. 1 a 2 semanas.
+2. **GEM-15 de Google** al router de relieve — **hecho el 31/12/2026.** Terreno
+   estimado a 15 m, entre las nacionales y GLO-30, sin cuenta ni clave. Si al
+   recuadro le falta una sola cota (tajamar, río ancho) sigue GLO-30: un hueco
+   corta el arroyo. Por eso dos predios vecinos pueden salir de modelos distintos.
+   Keyline pasa a decir *Anteproyecto* en campos de hasta 1,8 km de lado, con el
+   aviso de que abajo del monte está deducido. Lo medido, con los pilares del IGN
+   argentino, en `_research/fuentes-suelo-clima/global/gem-15.md`. Falta verlo en
+   `/mapa`, que lo valida Jonatan.
 3. **Tormenta animada con y sin obras**, y un solo número: cuánta agua se queda
    en el predio. 3 a 5 semanas.
 4. **Seguir el agua en 3D y en perfil** — drapear escorrentías y cuencas en la

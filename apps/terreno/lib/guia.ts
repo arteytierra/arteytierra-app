@@ -716,7 +716,8 @@ export const ROTULO_FEATURE: Record<AcequiaFeature, string> = {
  * dónde se usa.
  */
 export const TERRITORIO_DEM: Record<FuenteRelieve, string | null> = {
-  glo30:     'Todo el planeta, por defecto. Mide la superficie y no el suelo: abajo de un monte o de un techo, la cota queda más alta que el terreno',
+  gem15:     'Casi todo el mundo donde no hay un modelo nacional, salvo Rusia, China, Mongolia y Groenlandia. Estima el suelo y no la copa, pero es experimental: abajo del monte se equivoca más. Si en el recuadro hay una laguna o un río ancho, se usa Copernicus GLO-30',
+  glo30:     'Todo el planeta, donde no llega ninguno de los otros. Mide la superficie y no el suelo: abajo de un monte o de un techo, la cota queda más alta que el terreno',
   usgs3dep:  'Estados Unidos, incluidos Alaska y Hawái',
   ignfr:     'Francia metropolitana',
   ignes:     'España peninsular y Baleares',

@@ -58,6 +58,8 @@ describe('en el anexo del informe', () => {
     expect(anexo('glo30', 35)).toMatch(DICHO);
     expect(anexo('glo30', 4)).not.toMatch(DICHO);
     expect(anexo('ideuy', 35)).not.toMatch(DICHO);
+    expect(anexo('gem15', 35)).not.toMatch(DICHO);
+    expect(anexo('gem15', 35)).toMatch(/2,20\s?m de error cuadrático medio, y 1,55.*estimado por un modelo y no medido/);
   });
 
   it('con un archivo propio no hay ± publicado, y se dice por qué', () => {

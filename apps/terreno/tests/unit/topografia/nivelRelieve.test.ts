@@ -35,6 +35,13 @@ describe('los tres cortes', () => {
     expect(nivel('usuario', 30)).toBe('reconocimiento');
   });
 
+  it('GEM-15 llega a anteproyecto y avisa que abajo del monte está deducido', () => {
+    const n = nivelDeRelieve(con('gem15', 15));
+    expect(n.nivel).toBe('anteproyecto');
+    expect(n.porque[0]!.clave).toBe(PLANTILLAS_NIVEL.estimado);
+    expect(nivel('gem15', 20, 15)).toBe('reconocimiento');
+  });
+
   it('SÓLO UN RELEVAMIENTO PROPIO DE 3 M O MENOS SIRVE PARA REPLANTEAR', () => {
     expect(nivel('usuario', PASO_REPLANTEO_M)).toBe('replanteo');
     expect(nivel('usuario', PASO_REPLANTEO_M + 0.1)).toBe('anteproyecto');

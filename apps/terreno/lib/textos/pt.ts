@@ -6655,8 +6655,8 @@ export const pt: Catalogo = {
   'Imagen satelital': 'Imagem de satélite',
   'modelo de elevación Copernicus GLO-30 (~30 m) — © DLR/Airbus (COPERNICUS · UE · ESA).':
     'modelo de elevação Copernicus GLO-30 (~30 m) — © DLR/Airbus (COPERNICUS · UE · ESA).',
-  'La app elige el mejor modelo disponible del lugar: servicios nacionales donde existen, Copernicus GLO-30 en el resto y SRTM de respaldo.':
-    'O app escolhe o melhor modelo disponível do lugar: serviços nacionais onde existem, Copernicus GLO-30 no resto e SRTM de reserva.',
+  'La app elige el mejor modelo disponible del lugar: servicios nacionales donde existen, GEM-15 o Copernicus GLO-30 en el resto y SRTM de respaldo.':
+    'O app escolhe o melhor modelo disponível do lugar: serviços nacionais onde existem, GEM-15 ou Copernicus GLO-30 no resto e SRTM de reserva.',
   'Extremos': 'Extremos',
   'SoilGrids (ISRIC); agua útil por pedotransferencia Saxton-Rawls (2006).':
     'SoilGrids (ISRIC); água disponível por pedotransferência Saxton-Rawls (2006).',
@@ -7375,8 +7375,8 @@ export const pt: Catalogo = {
   // Sólo el territorio. El nombre de cada fuente y su línea de atribución
   // viven en `lib/grillaElevacion.ts` y no entran al catálogo: son nombres de
   // producto y la atribución que la licencia exige.
-  'Todo el planeta, por defecto. Mide la superficie y no el suelo: abajo de un monte o de un techo, la cota queda más alta que el terreno':
-    'Todo o planeta, por padrão. Mede a superfície e não o solo: embaixo de uma mata ou de um telhado, a cota fica mais alta que o terreno',
+  'Todo el planeta, donde no llega ninguno de los otros. Mide la superficie y no el suelo: abajo de un monte o de un techo, la cota queda más alta que el terreno':
+    'Todo o planeta, onde nenhum dos outros chega. Mede a superfície e não o solo: embaixo de uma mata ou de um telhado, a cota fica mais alta que o terreno',
   'Estados Unidos, incluidos Alaska y Hawái':
     'Estados Unidos, incluindo Alasca e Havaí',
   'Francia metropolitana': 'França metropolitana',
@@ -12137,6 +12137,22 @@ export const pt: Catalogo = {
     '{modelo} publica sua exatidão vertical absoluta, {absoluta} m a {confianza} %, mas não a relativa, que é a que vale entre dois pontos do mesmo modelo. Sem ela não se sabe que parte do erro se cancela ao subtrair duas cotas, então esse número não pode ser propagado a um desnível nem a um volume.',
   'Se hizo con fotos aéreas: abajo de los montes de más de 10 ha la cota está estimada y no medida, porque ahí el suelo no se ve.':
     'Foi feito com fotos aéreas: embaixo das matas com mais de 10 ha a cota está estimada, não medida, porque ali não se vê o solo.',
+
+  // GEM-15, el relieve casi global de 15 m.
+  'GEM-15':
+    'GEM-15',
+  'Relieve: GEM-15 v1.1, modelo de terreno de 15 m (experimental) · This dataset is produced by Google · CC BY 4.0 · remuestreado':
+    'Relevo: GEM-15 v1.1, modelo de terreno de 15 m (experimental) · This dataset is produced by Google · CC BY 4.0 · reamostrado',
+  '{modelo} estima el suelo con un modelo, una cota cada {paso} m. Donde hay monte la altura está deducida y no medida: ahí tomá el trazado como un reconocimiento.':
+    '{modelo} estima o solo com um modelo, uma cota a cada {paso} m. Onde há mata a altura é deduzida, não medida: ali tome o traçado como um reconhecimento.',
+  'Casi todo el mundo donde no hay un modelo nacional, salvo Rusia, China, Mongolia y Groenlandia. Estima el suelo y no la copa, pero es experimental: abajo del monte se equivoca más. Si en el recuadro hay una laguna o un río ancho, se usa Copernicus GLO-30':
+    'Quase todo o mundo onde não há um modelo nacional, exceto Rússia, China, Mongólia e Groenlândia. Estima o solo e não a copa, mas é experimental: embaixo da mata erra mais. Se no recorte houver uma lagoa ou um rio largo, usa-se o Copernicus GLO-30',
+  'contra LiDAR aéreo, con el corrimiento medio de cada zona descontado':
+    'contra LiDAR aéreo, descontado o deslocamento médio de cada zona',
+  'El suelo está estimado por un modelo y no medido: donde hay monte el error es mayor. Sus autores lo publican como experimental.':
+    'O solo é estimado por um modelo, não medido: onde há mata o erro é maior. Seus autores o publicam como experimental.',
+  'Error publicado contra LiDAR aéreo: {absoluta} m de error cuadrático medio, y {relativa} m al descontar el corrimiento medio de cada zona. Son las incertidumbres típicas que se usan acá.':
+    'Erro publicado contra LiDAR aéreo: {absoluta} m de erro quadrático médio, e {relativa} m ao descontar o deslocamento médio de cada zona. São as incertezas-padrão usadas aqui.',
   'Es un modelo de superficie y no de terreno: incluye la vegetación y los edificios, así que abajo de un monte la cota queda por encima del suelo.':
     'É um modelo de superfície e não de terreno: inclui a vegetação e os edifícios, então embaixo de uma mata a cota fica acima do solo.',
 

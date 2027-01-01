@@ -161,6 +161,11 @@ export function ModeloDeclaradoAnexo({ mojones, topo, arboladoPct = null, nivel 
             {t('{modelo}, celdas de {paso} m.', { modelo: t(inc.etiqueta), paso: inc.paso_m })}{' '}
             {inc.motivo
               ? <span className="text-clay-800">{traducirAviso(t, inc.motivo)}</span>
+              : inc.exactitud!.rmse_publicado
+              ? t('Error publicado contra LiDAR aéreo: {absoluta} m de error cuadrático medio, y {relativa} m al descontar el corrimiento medio de cada zona. Son las incertidumbres típicas que se usan acá.', {
+                  absoluta: formatearDecimales(inc.exactitud!.rmse_publicado.abs_m, 2, locale),
+                  relativa: formatearDecimales(inc.exactitud!.rmse_publicado.rel_m, 2, locale),
+                })
               : t('Exactitud vertical publicada: {absoluta} m absoluta y {relativa} m punto a punto, las dos al 90 % ({base}). Convertidas a incertidumbre típica: {uAbsoluta} m y {uRelativa} m.', {
                   absoluta:   inc.exactitud!.le90_abs_m,
                   relativa:   inc.exactitud!.le90_rel_m!,

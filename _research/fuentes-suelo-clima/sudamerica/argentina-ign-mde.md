@@ -37,6 +37,10 @@ El que interesa es el de 5 m.
 Atribución que piden: «FUENTE: Instituto Geográfico Nacional de la República Argentina»,
 con la fecha del dato, y sin sugerir que el IGN patrocina el uso.
 
+Desde el 31/12/2026 la Argentina sale de GEM-15 (15 m, terreno estimado), contrastado
+con los pilares de nivelación del propio IGN: [`gem-15.md`](../global/gem-15.md). El MDE-Ar
+de 5 m sigue siendo mejor para quien lo consiga.
+
 ## Qué lo destrabaría
 
 Que el IGN conteste por escrito dos cosas: si servir el recorte de un predio adentro de

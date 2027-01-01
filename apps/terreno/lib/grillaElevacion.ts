@@ -3,7 +3,7 @@
  * terreno.
  *
  * Se pide a `/api/dem`, que elige el mejor modelo del lugar —el nacional donde
- * hay uno, GLO-30 en el resto—. Si esa ruta no contesta, el respaldo son las
+ * hay uno, GEM-15 o GLO-30 en el resto—. Si esa ruta no contesta, el respaldo son las
  * teselas Terrarium (AWS elevation-tiles-prod, vía `/api/terrarium`), que se
  * decodifican en un canvas y se leen con interpolación bilineal.
  */
@@ -12,7 +12,7 @@ import { proporcionDeMesetas, type MuestreoDEM } from './elevacion/muestreo';
 import { cotaDeNodo, lecturasDeNodo } from './elevacion/remuestreo';
 export type { MuestreoDEM };
 
-export type FuenteRelieve = 'glo30' | 'srtm30' | 'terrarium' | 'usuario' | 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo' | 'ideuy';
+export type FuenteRelieve = 'glo30' | 'srtm30' | 'terrarium' | 'usuario' | 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo' | 'ideuy' | 'gem15';
 
 /** Etiqueta corta de la fuente de relieve (chip del mapa). */
 export const ETIQUETA_RELIEVE: Record<FuenteRelieve, string> = {
@@ -27,6 +27,7 @@ export const ETIQUETA_RELIEVE: Record<FuenteRelieve, string> = {
   ahnnl:     'AHN Países Bajos',
   swisstopo: 'swissALTI3D',
   ideuy:     'IDE Uruguay MDT',
+  gem15:     'GEM-15',
 };
 
 /** Línea de crédito completa (atribución exigida por Copernicus). */
@@ -44,6 +45,8 @@ export const CREDITO_RELIEVE: Record<FuenteRelieve, string> = {
   // No se acorta: la licencia pide proveedor, licencia, conjunto de datos y qué
   // se modificó. Ver `lib/elevacion/proveedores/ideuy.ts`.
   ideuy:     'Relieve: Modelo Digital de Terreno, cobertura nacional 2,5 m · AGESIC / IDE Uruguay (Licencia de Datos Abiertos – Uruguay) · remuestreado',
+  // La frase en inglés es la atribución que exige la ficha de GEM-15.
+  gem15:     'Relieve: GEM-15 v1.1, modelo de terreno de 15 m (experimental) · This dataset is produced by Google · CC BY 4.0 · remuestreado',
 };
 
 /**
@@ -70,6 +73,7 @@ export const PASO_RELIEVE: Record<FuenteRelieve, number> = {
   ahnnl:      0.5,
   swisstopo:  2,
   ideuy:      2.5,
+  gem15:     15,
 };
 
 /**
@@ -102,7 +106,7 @@ export function relieveMedido(
 
 /**
  * Los modelos que miden lo primero que encuentran desde arriba: donde hay árboles
- * es la copa. Los nacionales son de terreno, y el propio no se sabe.
+ * es la copa. Los nacionales y GEM-15 son de terreno, y el propio no se sabe.
  */
 const RELIEVE_DE_SUPERFICIE: ReadonlySet<FuenteRelieve> = new Set(['glo30', 'srtm30', 'terrarium']);
 

@@ -1,9 +1,8 @@
 /**
  * Capa de proveedores de elevación (DEM multi-fuente). Server-side.
  *
- * Ruteo (regla del audit B): DEM del usuario > servicio nacional > GLO-30 global.
- * En esta tanda solo hay GLO-30 (Copernicus, AWS COGs) con SRTM de respaldo;
- * los proveedores nacionales entran en la Tanda 2 reusando el mismo lector raster.
+ * Ruteo: DEM del usuario > servicio nacional > GEM-15 > GLO-30 > SRTM. GEM-15 es
+ * sólo para la grilla; los puntos sueltos saltan de la nacional a GLO-30.
  */
 import type { MuestreoDEM } from './muestreo';
 
@@ -11,7 +10,7 @@ export type BBox = [number, number, number, number]; // [oeste, sur, este, norte
 
 export interface LatLng { lat: number; lng: number }
 
-export type FuenteDEM = 'usuario' | 'glo30' | 'openmeteo' | 'srtm30' | 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo' | 'ideuy';
+export type FuenteDEM = 'usuario' | 'glo30' | 'openmeteo' | 'srtm30' | 'usgs3dep' | 'ignfr' | 'ignes' | 'hrdemca' | 'ahnnl' | 'swisstopo' | 'ideuy' | 'gem15';
 
 /**
  * Lo que devuelve un proveedor nacional cuando el paso de la fuente NO es una

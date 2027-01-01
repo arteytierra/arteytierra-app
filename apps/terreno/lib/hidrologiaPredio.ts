@@ -92,7 +92,7 @@ export const USLE_C_REF = 0.04;
 const RESOLUCION_DEM: Record<FuenteRelieve, number | null> = {
   glo30: 30, srtm30: 30, terrarium: 30, usuario: null,
   usgs3dep: 10, ignfr: 5, ignes: 5, hrdemca: 2, ahnnl: 0.5, swisstopo: 2,
-  ideuy: 2.5,
+  ideuy: 2.5, gem15: 15,
 };
 
 /**

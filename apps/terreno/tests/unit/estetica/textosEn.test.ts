@@ -126,7 +126,7 @@ describe('el catálogo inglés', () => {
     const alReves = (n: string) => n.replace(/[.,]/g, c => (c === '.' ? ',' : '.'));
     // Lo que lleva cifras y es un nombre: el escenario, una versión, una licencia,
     // la tabla de un manual, un indicador. Se escribe igual en los dos idiomas.
-    const nombres = /SSP2-4\.5|v2\.0|BY(?:-ND)? [34]\.0|14\.7\.4|Etalab 2\.0|forecast 2\.0|15\.3\.1|GUM 4\.3\.4|(?:tabla|table) 8\.3|(?:ecuación|equation) 3\.5/g;
+    const nombres = /SSP2-4\.5|v2\.0|v1\.1|BY(?:-ND)? [34]\.0|14\.7\.4|Etalab 2\.0|forecast 2\.0|15\.3\.1|GUM 4\.3\.4|(?:tabla|table) 8\.3|(?:ecuación|equation) 3\.5/g;
     const cifras = (s: string) => (s.replace(nombres, ' ').match(/\d+(?:[.,]\d+)*/g) ?? []).sort();
     const malas: string[] = [];
     for (const [es, trad] of pares) {

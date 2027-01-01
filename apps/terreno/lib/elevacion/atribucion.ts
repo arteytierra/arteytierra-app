@@ -15,6 +15,8 @@ export const ATRIBUCION: Record<FuenteDEM, string> = {
   // La licencia uruguaya pide tres cosas siempre —proveedor, licencia y conjunto
   // de datos— y que se diga qué se modificó. Son las cuatro partes del renglón.
   ideuy:    'Modelo Digital de Terreno, cobertura nacional 2,5 m · AGESIC / IDE Uruguay · Licencia de Datos Abiertos – Uruguay · remuestreado',
+  // La frase en inglés es la atribución que pide la ficha: no se traduce.
+  gem15:    'GEM-15 v1.1, modelo de terreno de 15 m (experimental) · This dataset is produced by Google · CC BY 4.0 · remuestreado',
 };
 
 /** Etiqueta corta para la esquina del mapa. */
@@ -30,6 +32,7 @@ export const ATRIBUCION_CORTA: Record<FuenteDEM, string> = {
   ahnnl:    'AHN Países Bajos',
   swisstopo:'swissALTI3D',
   ideuy:    'IDE Uruguay MDT',
+  gem15:    'GEM-15',
 };
 
 export function atribucionDe(f: FuenteDEM): string { return ATRIBUCION[f]; }

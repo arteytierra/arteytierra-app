@@ -19,6 +19,7 @@ import { grillaHrdemCa } from './proveedores/hrdemca';
 import { grillaAhnNl } from './proveedores/ahnnl';
 import { grillaSwisstopo } from './proveedores/swisstopo';
 import { grillaIdeUy } from './proveedores/ideuy';
+import { grillaGem15 } from './proveedores/gem15';
 
 const MAX_LADO = 2000;   // lado máx. de la ventana nativa por tile; si excede → muestreo por nodo
 
@@ -40,8 +41,8 @@ export interface GrillaDEM {
    */
   pasoFuenteM?: number;
   /**
-   * Hay un servicio nacional para este lugar y no contestó, así que esto es
-   * GLO-30 de respaldo y no la fuente que corresponde. No cambia ningún número;
+   * Hay un modelo mejor para este lugar —el nacional o GEM-15— y no contestó, así
+   * que esto es el respaldo y no la fuente que corresponde. No cambia ningún número;
    * cambia cuánto tiempo vale la pena guardarlo. Ver `/api/dem`.
    */
   deRespaldo?: boolean;
@@ -173,7 +174,8 @@ export async function grillaGlo30(bbox: BBox, cols: number, rows: number): Promi
 
 /**
  * Grilla DEM ruteada: si el predio cae en un país con servicio nacional (router),
- * se usa esa fuente de mayor resolución; si falla o no hay, cae a GLO-30 global.
+ * se usa esa fuente de mayor resolución; si falla o no hay, sigue GEM-15 (15 m, de
+ * terreno) y después GLO-30 (30 m, de superficie).
  */
 export async function obtenerGrillaDEM(bbox: BBox, cols: number, rows: number): Promise<GrillaDEM | null> {
   const ADAPTER: Record<
@@ -189,11 +191,11 @@ export async function obtenerGrillaDEM(bbox: BBox, cols: number, rows: number): 
     ideuy:     grillaIdeUy,
   };
   // Prueba cada fuente nacional que cubre el predio (maneja solapes de frontera);
-  // la primera con dato gana. Si ninguna responde, GLO-30 global.
+  // la primera con dato gana. Si ninguna responde, las globales.
   let sinRespuesta = false;
   for (const fuente of fuentesNacionalesGrilla(bbox)) {
     // `null` es «acá no corresponde» y una excepción es «no contestó». Hoy sólo
-    // `ideuy` distingue los dos casos; el resto se traga la falla y da `null`.
+    // `ideuy` y `gem15` distinguen los dos casos; el resto se traga la falla y da `null`.
     let r: Float32Array | GrillaProveedor | null;
     try { r = await ADAPTER[fuente](bbox, cols, rows); }
     catch { sinRespuesta = true; continue; }
@@ -211,6 +213,15 @@ export async function obtenerGrillaDEM(bbox: BBox, cols: number, rows: number): 
     // `diagnosticarMuestreo` sí los cubre, porque mira el dato.
     if (elev) return { rows, cols, bbox, elev, fuente, muestreo: muestreo ?? 'servicio', pasoFuenteM };
   }
+  try {
+    const g = await grillaGem15(bbox, cols, rows);
+    if (g) {
+      return {
+        rows, cols, bbox, elev: g.elev, fuente: 'gem15', muestreo: g.muestreo ?? 'servicio', pasoFuenteM: g.pasoFuenteM,
+        ...(sinRespuesta ? { deRespaldo: true } : {}),
+      };
+    }
+  } catch { sinRespuesta = true; }
   const global = await grillaGlo30(bbox, cols, rows);
   return global && sinRespuesta ? { ...global, deRespaldo: true } : global;
 }

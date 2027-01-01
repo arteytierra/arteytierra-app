@@ -1,11 +1,12 @@
 /**
  * Ruteo de fuente DEM por ubicación (regla del audit B): donde hay un servicio
- * nacional en vivo con licencia comercial clara, se usa; si no, GLO-30 global.
+ * nacional en vivo con licencia comercial clara, se usa; si no, GEM-15 y después
+ * GLO-30, que son globales y no pasan por esta tabla (`grilla.ts`).
  *
  * Las coberturas se chequean por bounding box aproximado del centro del predio.
  * No hace falta precisión de frontera: si el servicio nacional falla, el llamador
- * cae a GLO-30 igual. Argentina y Ecuador NO se listan a propósito y quedan en
- * GLO-30 más la vía de import del usuario. El IGN argentino no publica un servicio
+ * cae al global igual. Argentina y Ecuador NO se listan a propósito y quedan en
+ * el global más la vía de import del usuario. El IGN argentino no publica un servicio
  * de alturas, cotiza el de 5 m por superficie y sólo admite el uso comercial en
  * obras derivadas, sin definirlas
  * (`_research/fuentes-suelo-clima/sudamerica/argentina-ign-mde.md`). El de Ecuador

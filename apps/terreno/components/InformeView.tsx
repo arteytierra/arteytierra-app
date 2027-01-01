@@ -2326,7 +2326,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               {fuente(t('Topografía'), datos.topo
                 ? `${t(datos.topo.fuente)} (${oracion(rotuloResolucion(datos.topo.resolucion))}).`
                 : t('modelo de elevación Copernicus GLO-30 (~30 m) — © DLR/Airbus (COPERNICUS · UE · ESA).'))}{' '}
-              {t('La app elige el mejor modelo disponible del lugar: servicios nacionales donde existen, Copernicus GLO-30 en el resto y SRTM de respaldo.')}
+              {t('La app elige el mejor modelo disponible del lugar: servicios nacionales donde existen, GEM-15 o Copernicus GLO-30 en el resto y SRTM de respaldo.')}
             </li>
             {datos.clima && <li>{fuente(t('Clima'), `${datos.clima.fuente ? decirFuente(datos.clima.fuente, oracion) : 'NASA POWER / Open-Meteo'}.`)}</li>}
             {datos.extremos && <li>{fuente(t('Extremos'), `${decirFuente(datos.extremos.fuente, oracion)} (${datos.extremos.periodo}).`)}</li>}

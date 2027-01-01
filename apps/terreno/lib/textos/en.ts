@@ -5672,8 +5672,8 @@ export const en: Catalogo = {
   'Imagen satelital': 'Satellite image',
   'modelo de elevación Copernicus GLO-30 (~30 m) — © DLR/Airbus (COPERNICUS · UE · ESA).':
     'Copernicus GLO-30 elevation model (~30 m) — © DLR/Airbus (COPERNICUS · EU · ESA).',
-  'La app elige el mejor modelo disponible del lugar: servicios nacionales donde existen, Copernicus GLO-30 en el resto y SRTM de respaldo.':
-    'The app chooses the best model available for the place: national services where they exist, Copernicus GLO-30 elsewhere and SRTM as a backup.',
+  'La app elige el mejor modelo disponible del lugar: servicios nacionales donde existen, GEM-15 o Copernicus GLO-30 en el resto y SRTM de respaldo.':
+    'The app chooses the best model available for the place: national services where they exist, GEM-15 or Copernicus GLO-30 elsewhere and SRTM as a backup.',
   'Extremos': 'Extremes',
   'SoilGrids (ISRIC); agua útil por pedotransferencia Saxton-Rawls (2006).':
     'SoilGrids (ISRIC); available water by Saxton-Rawls pedotransfer (2006).',
@@ -6290,8 +6290,8 @@ export const en: Catalogo = {
     'Accounts for your team, each with its own projects',
 
   // ── `lib/guia.ts` · 09 · dónde aplica cada fuente de relieve ────────────────
-  'Todo el planeta, por defecto. Mide la superficie y no el suelo: abajo de un monte o de un techo, la cota queda más alta que el terreno':
-    'The whole planet, by default. It measures the surface and not the ground: under woodland or a roof, the elevation comes out higher than the land',
+  'Todo el planeta, donde no llega ninguno de los otros. Mide la superficie y no el suelo: abajo de un monte o de un techo, la cota queda más alta que el terreno':
+    'The whole planet, where none of the others reach. It measures the surface and not the ground: under woodland or a roof, the elevation comes out higher than the land',
   'Estados Unidos, incluidos Alaska y Hawái': 'United States, including Alaska and Hawaii',
   'Francia metropolitana': 'Metropolitan France',
   'España peninsular y Baleares': 'Mainland Spain and the Balearic Islands',
@@ -10843,6 +10843,22 @@ export const en: Catalogo = {
     '{modelo} publishes its absolute vertical accuracy, {absoluta} m at {confianza}%, but not the relative one, which is what counts between two points of the same model. Without it there is no knowing what part of the error cancels out when two elevations are subtracted, so that number cannot be carried over to an elevation difference or to a volume.',
   'Se hizo con fotos aéreas: abajo de los montes de más de 10 ha la cota está estimada y no medida, porque ahí el suelo no se ve.':
     'It was made from aerial photos: under woodlands of more than 10 ha the elevation is estimated and not measured, because the ground cannot be seen there.',
+
+  // GEM-15, el relieve casi global de 15 m.
+  'GEM-15':
+    'GEM-15',
+  'Relieve: GEM-15 v1.1, modelo de terreno de 15 m (experimental) · This dataset is produced by Google · CC BY 4.0 · remuestreado':
+    'Terrain: GEM-15 v1.1, 15 m terrain model (experimental) · This dataset is produced by Google · CC BY 4.0 · resampled',
+  '{modelo} estima el suelo con un modelo, una cota cada {paso} m. Donde hay monte la altura está deducida y no medida: ahí tomá el trazado como un reconocimiento.':
+    '{modelo} estimates the ground with a model, one elevation every {paso} m. Under woodland the height is inferred and not measured: treat the layout there as reconnaissance.',
+  'Casi todo el mundo donde no hay un modelo nacional, salvo Rusia, China, Mongolia y Groenlandia. Estima el suelo y no la copa, pero es experimental: abajo del monte se equivoca más. Si en el recuadro hay una laguna o un río ancho, se usa Copernicus GLO-30':
+    'Almost anywhere without a national model, except Russia, China, Mongolia and Greenland. It estimates the ground and not the canopy, but it is experimental: under woodland it is less accurate. If there is a lake or a wide river in the area, Copernicus GLO-30 is used',
+  'contra LiDAR aéreo, con el corrimiento medio de cada zona descontado':
+    'against airborne LiDAR, with the mean offset of each area removed',
+  'El suelo está estimado por un modelo y no medido: donde hay monte el error es mayor. Sus autores lo publican como experimental.':
+    'The ground is estimated by a model and not measured: under woodland the error is larger. Its authors publish it as experimental.',
+  'Error publicado contra LiDAR aéreo: {absoluta} m de error cuadrático medio, y {relativa} m al descontar el corrimiento medio de cada zona. Son las incertidumbres típicas que se usan acá.':
+    'Published error against airborne LiDAR: {absoluta} m root mean square error, and {relativa} m once the mean offset of each area is removed. These are the standard uncertainties used here.',
   'Es un modelo de superficie y no de terreno: incluye la vegetación y los edificios, así que abajo de un monte la cota queda por encima del suelo.':
     'It is a surface model and not a ground model: it includes vegetation and buildings, so under woodland the elevation comes out above the soil.',
 
