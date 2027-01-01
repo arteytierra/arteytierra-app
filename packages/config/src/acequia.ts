@@ -100,7 +100,8 @@ export function acequiaPlanPrice(plan: AcequiaPaidPlanId, period: AcequiaBilling
  * Por qué eso no deja a nadie sin poder mirar antes de pagar: Personal ya
  * habilita TODO el análisis y TODO el diseño —las 27 funciones con candado que
  * arrancan en `personal`—. Lo que Profesional agrega encima son los diez
- * proyectos y el informe con marca propia, que son cosas de cartera y no de
+ * proyectos, el informe con marca propia y la aprobación de etapas por el
+ * cliente, que son cosas de cartera y de entrega y no de
  * herramienta. Así que la prueba de Personal muestra el producto completo, y al
  * terminarla se contrata el plan que se quiera, incluido uno superior: eso lo
  * resuelve el checkout, que cierra la suscripción anterior antes de abrir la
@@ -201,6 +202,7 @@ export type AcequiaFeature =
   | 'informe.descarga'
   | 'informe.sin_marca'
   | 'informe.white_label'
+  | 'informe.aprobacion'
   | 'export.imagen'
   | 'export.gis'
   | 'export.dxf'
@@ -276,6 +278,9 @@ export const ACEQUIA_FEATURES: Record<AcequiaFeature, AcequiaPlanId> = {
   'informe.descarga':    'personal',
   'informe.sin_marca':   'personal',
   'informe.white_label': 'profesional',
+  // Decisión de Jonatan, 31/12/2026. Lo repite `terreno.aprobar_etapa()` en la
+  // migración 0075, porque al botón del cliente se entra sin cuenta.
+  'informe.aprobacion':  'profesional',
   // Capturar el plano: el PNG y el editor de plano con rótulo y leyenda. Es la
   // única exportación que además CUESTA: compone la imagen pidiendo teselas
   // satelitales de Esri, así que cada captura es tráfico contra un servicio de
@@ -331,6 +336,22 @@ export function acequiaTopoPermitida(plan: AcequiaPlanId, ha: number | null): bo
   return ha == null || ha <= ACEQUIA_TOPO_SEMILLA_HA;
 }
 
+/* ─── Cuántas preguntas al asistente trae cada plan ───────────────────────────
+ *
+ * Decisión de Jonatan, 31/12/2026. Por mes y por cuenta, sumando las preguntas
+ * al asistente del agua y a la guía: las dos se pagan de la misma cuenta. En
+ * Estudio es por cada una de las cinco cuentas.
+ *
+ * Es el único lugar donde están los números: el servidor se los pasa a la base
+ * en cada pedido, así que cambiarlos no pide una migración.
+ */
+export const ACEQUIA_PREGUNTAS_MES: Record<AcequiaPlanId, number> = {
+  semilla: 15,
+  personal: 150,
+  profesional: 400,
+  estudio: 400,
+};
+
 /* ─── Cómo se dice cada cosa en una vidriera ──────────────────────────────────
  *
  * Esto existe por una falla concreta y repetida: la vidriera de `acequia.app`
@@ -369,7 +390,11 @@ export const ACEQUIA_FEATURES_VITRINA: Record<AcequiaFeature, AcequiaFeatureVitr
     salvedad: 'La muestra gratis se limita a predios de hasta 0,5 ha, que es un cuadrado de 70 m de lado.',
     tarjeta: true,
   },
-  'analisis.topo_sin_limite': { etiqueta: 'Topografía en un predio de cualquier tamaño', salvedad: null, tarjeta: true },
+  'analisis.topo_sin_limite': {
+    etiqueta: 'Topografía de un predio de cualquier tamaño, también con tu propio relevamiento',
+    salvedad: 'Sin relevamiento propio, la precisión depende del modelo que haya en tu zona. Donde no hay uno nacional se usan modelos globales de 15 o 30 m, que bajo el monte se equivocan más.',
+    tarjeta: true,
+  },
   'analisis.clima':     { etiqueta: 'Muestra de clima: temperatura, lluvia y calendario local', salvedad: null, tarjeta: true },
   'analisis.contexto':  { etiqueta: 'Ecorregión, bioma y ficha del lugar', salvedad: null, tarjeta: false },
   'analisis.entorno':   { etiqueta: 'Qué hay alrededor del predio y a qué distancia', salvedad: 'Sale de OpenStreetMap: vacío significa «no mapeado», no «no hay».', tarjeta: false },
@@ -392,7 +417,11 @@ export const ACEQUIA_FEATURES_VITRINA: Record<AcequiaFeature, AcequiaFeatureVitr
   'diseno.cuenca':      { etiqueta: 'Muestra de cuenca: hacia dónde va el agua', salvedad: null, tarjeta: true },
   'diseno.pastoreo':    { etiqueta: 'Parcelas de pastoreo y rotación', salvedad: null, tarjeta: false },
   'diseno.riego':       { etiqueta: 'Dimensionado del riego', salvedad: null, tarjeta: false },
-  'diseno.keyline':     { etiqueta: 'Patrón keyline y líneas guía', salvedad: null, tarjeta: false },
+  'diseno.keyline':     {
+    etiqueta: 'Patrón keyline y camellones, con aviso de si el relieve alcanza para replantear',
+    salvedad: 'El camellón necesita entre 0,8 % y 8 % de pendiente: por debajo, el método publicado no se puede trazar.',
+    tarjeta: false,
+  },
   'diseno.economia':    { etiqueta: 'Presupuesto de obra y movimiento de suelo', salvedad: null, tarjeta: false },
   'sugerencias':        { etiqueta: 'Plan maestro sugerido para el predio', salvedad: null, tarjeta: false },
   // Entrega.
@@ -405,6 +434,11 @@ export const ACEQUIA_FEATURES_VITRINA: Record<AcequiaFeature, AcequiaFeatureVitr
   },
   'informe.sin_marca':  { etiqueta: 'Informe sin marca de agua', salvedad: null, tarjeta: true },
   'informe.white_label':{ etiqueta: 'Informe con tu logo, tu marca y tu matrícula', salvedad: null, tarjeta: true },
+  'informe.aprobacion': {
+    etiqueta: 'Tu cliente aprueba cada etapa de la obra desde el enlace del informe',
+    salvedad: 'Deja constancia con nombre y fecha; no verifica la identidad ni vale como firma.',
+    tarjeta: true,
+  },
   'export.imagen':      {
     etiqueta: 'Capturar el plano en PNG, con rótulo y leyenda',
     salvedad: 'Es la única exportación que compone la imagen pidiendo teselas satelitales a un tercero.',
@@ -436,7 +470,19 @@ export const ACEQUIA_LIBRE: readonly { id: string; etiqueta: string; salvedad: s
   { id: 'superficie',        etiqueta: 'Superficie y perímetro mientras trazás', salvedad: null },
   { id: 'satelital',         etiqueta: 'Mapa satelital', salvedad: null },
   { id: 'informe_publico',   etiqueta: 'Informe publicado por link, con marca de agua', salvedad: 'Se ve y se comparte; bajarlo en archivo pide Personal.' },
-  { id: 'guia',              etiqueta: 'La guía de uso completa, sin cuenta', salvedad: null },
+  // Decía «sin cuenta», y con el portón armado la guía no se abre desde afuera.
+  { id: 'guia',              etiqueta: 'La guía de uso completa, paso a paso', salvedad: null },
+  {
+    id: 'asistente',
+    etiqueta: 'Preguntale al asistente sobre tu predio o sobre cómo se usa la app',
+    salvedad: `Hasta ${ACEQUIA_PREGUNTAS_MES.semilla} preguntas por mes en Semilla, ${ACEQUIA_PREGUNTAS_MES.personal} en Personal, ${ACEQUIA_PREGUNTAS_MES.profesional} en Profesional y ${ACEQUIA_PREGUNTAS_MES.estudio} por cuenta en Estudio. Contesta con lo que la app ya calculó; no reemplaza a un profesional en obra.`,
+  },
+  {
+    id: 'avisos',
+    etiqueta: 'Avisos por correo antes de una lluvia grande o una helada',
+    salvedad: 'Sale de un pronóstico de nueve días: avisa para ir a mirar, no reemplaza una alerta oficial.',
+  },
+  { id: 'idiomas',           etiqueta: 'En castellano y en portugués', salvedad: 'Las fichas de cada territorio están en castellano.' },
 ] as const;
 
 /** Las features que un plan habilita, con la frase y la salvedad de cada una. */

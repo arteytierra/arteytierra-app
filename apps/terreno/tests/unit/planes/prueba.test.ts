@@ -64,8 +64,8 @@ describe('la prueba sin cargo es de un solo plan', () => {
 /*
  * Por qué la decisión no deja a nadie sin poder mirar antes de pagar: el plan
  * que se prueba es el que trae las herramientas. Lo que Profesional agrega es
- * de cartera —diez proyectos— y de entrega —el informe con marca propia—, no
- * una función de análisis ni de diseño.
+ * de cartera —diez proyectos— y de entrega —el informe con marca propia, y que el cliente apruebe las etapas
+ * desde el enlace—, no una función de análisis ni de diseño.
  *
  * Si algún día una función de análisis o de diseño pasara a Profesional, este
  * test falla, y hay que decidir a conciencia: o la función baja a Personal, o
@@ -73,11 +73,11 @@ describe('la prueba sin cargo es de un solo plan', () => {
  * se puede escribir en la vidriera.
  */
 describe('la prueba muestra el producto, no una parte', () => {
-  it('lo único que Profesional agrega sobre Personal es el informe con marca propia', () => {
+  it('lo que Profesional agrega sobre Personal es de entrega: la marca propia y la aprobación del cliente', () => {
     const suma = (Object.keys(ACEQUIA_FEATURES) as AcequiaFeature[]).filter(
       (f) => acequiaPlanHabilita('profesional', f) && !acequiaPlanHabilita(ACEQUIA_TRIAL_PLAN, f),
     );
-    expect(suma).toEqual(['informe.white_label']);
+    expect(suma).toEqual(['informe.white_label', 'informe.aprobacion']);
   });
 
   it('todo el análisis y todo el diseño entran en el plan que se prueba', () => {

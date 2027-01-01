@@ -2302,6 +2302,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
         />
         <PlanDeEtapas
           token={token}
+          sinAprobacion={datos.sinAprobacion}
           clima={datos.clima ?? null}
           suelo={datos.suelo ?? null}
           hay={{

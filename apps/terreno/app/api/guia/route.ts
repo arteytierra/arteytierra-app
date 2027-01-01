@@ -3,6 +3,7 @@ import { limitar } from '@/lib/rateLimit';
 import { getCurrentUser } from '@/lib/auth/session';
 import { askClaude, type ClaudeMessage } from '@arteytierra/ia/claude';
 import { asistenteHabilitado, LIMITE_HISTORIAL, LIMITE_PREGUNTA } from '@/lib/asistente/contrato';
+import { tomarPregunta } from '@/lib/asistente/cupo';
 import { promptDeLaGuia } from '@/lib/asistente/guia';
 import { PRIMEROS_PASOS } from '@/lib/guia';
 import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
@@ -13,7 +14,8 @@ import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
  * Recibe la pregunta y en qué paso está el proyecto, y **nada del análisis**:
  * es lo que garantiza que no pueda decir un número (ver `lib/asistente/guia.ts`).
  * Las puertas son las del asistente del agua —la misma bandera, porque la cuenta
- * de la API es la misma; la sesión; y el límite por usuario—.
+ * de la API es la misma; la sesión; y los dos límites por usuario,
+ * con el mensual contado junto con el del asistente—.
  */
 
 const HDRS = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': SITE_ORIGIN };
@@ -54,6 +56,9 @@ export async function POST(req: Request) {
     .slice(-LIMITE_HISTORIAL)
     .map(m => ({ role: m.role, content: m.content }));
 
+  const cupo = await tomarPregunta(user.id);
+  if (!cupo.ok) return err(cupo.decir, cupo.status);
+
   try {
     const respuesta = await askClaude({
       system: promptDeLaGuia(paso),
@@ -62,9 +67,13 @@ export async function POST(req: Request) {
       maxTokens: 600,
       timeoutMs: 45_000,
     });
-    if (!respuesta) return err(t => t('El asistente no devolvió una respuesta.'), 502);
+    if (!respuesta) {
+      await cupo.devolver();
+      return err(t => t('El asistente no devolvió una respuesta.'), 502);
+    }
     return new Response(JSON.stringify({ respuesta }), { status: 200, headers: HDRS });
   } catch (e) {
+    await cupo.devolver();
     const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
     console.error(`[guia ${ref}]`, e);
     return err(

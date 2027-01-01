@@ -6,6 +6,7 @@ import {
   OBRAS_APROBABLES, estadoDeEtapa, contarAprobadas, esObraAprobable,
   nombreValido, NOMBRE_MIN, NOMBRE_MAX, type AprobacionEtapa,
 } from '@/lib/aprobacion';
+import { PLANES, can } from '@/lib/entitlements';
 import { obrasDelProyecto, type Obra } from '@/lib/etapas';
 
 /*
@@ -31,16 +32,16 @@ import { obrasDelProyecto, type Obra } from '@/lib/etapas';
 const raiz = join(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..', '..', '..');
 
 /** La migración se busca por contenido y no por número: ya se renumeraron una vez. */
-function sqlDeLaAprobacion(): string {
+function sqlDeLaAprobacion(marca = 'TABLE IF NOT EXISTS terreno.aprobaciones_etapa'): string {
   const dir = join(raiz, 'supabase/migrations');
   const archivo = readdirSync(dir)
     .filter((n) => n.endsWith('.sql'))
     .sort()
     .reverse()
     .find((n) =>
-      readFileSync(join(dir, n), 'utf8').includes('FUNCTION terreno.aprobar_etapa'),
+      readFileSync(join(dir, n), 'utf8').includes(marca),
     );
-  expect(archivo, 'ninguna migración define terreno.aprobar_etapa').toBeTruthy();
+  expect(archivo, `ninguna migración dice «${marca}»`).toBeTruthy();
   return readFileSync(join(dir, archivo as string), 'utf8');
 }
 
@@ -133,6 +134,36 @@ describe('desde afuera sólo se entra por las funciones', () => {
     expect(sql).toMatch(/FOR DELETE USING[\s\S]{0,200}p\.user_id = auth\.uid\(\)/);
     // No hay función de borrado por token: desde el enlace no se deshace.
     expect(sql).not.toMatch(/FUNCTION terreno\.desaprobar/);
+  });
+});
+
+describe('la versión vigente de aprobar_etapa', () => {
+  // Una migración posterior la reescribe entera, y las reglas de la primera se
+  // pierden si alguien copia mal.
+  const archivo = sqlDeLaAprobacion('FUNCTION terreno.aprobar_etapa');
+  const sql = archivo.slice(archivo.indexOf('FUNCTION terreno.aprobar_etapa('));
+
+  it('conserva las reglas de la primera', () => {
+    for (const id of OBRAS_APROBABLES) expect(sql, id).toContain(`'${id}'`);
+    expect(sql).toContain('SECURITY DEFINER');
+    expect(sql).toContain("SET search_path = ''");
+    expect(sql).toContain('p.informe_token = p_token');
+    expect(sql).toContain('p.informe_publico = true');
+    expect(sql).toContain('ON CONFLICT (proyecto_id, obra_id) DO NOTHING');
+    expect(sql).toContain(`length(btrim(p_nombre)) < ${NOMBRE_MIN}`);
+    expect(sql).toContain(`length(btrim(p_nombre)) > ${NOMBRE_MAX}`);
+  });
+
+  it('pide el plan del dueño, y son los mismos planes que dice el catálogo', () => {
+    const conPlan = PLANES.filter(p => can(p, 'informe.aprobacion'));
+    expect(conPlan).toEqual(['profesional', 'estudio']);
+    const lista = conPlan.map(p => `'${p}'`).join(', ');
+    expect(sql).toContain(`terreno.plan_vigente(v_dueno) NOT IN (${lista})`);
+    expect(sql.indexOf('plan_vigente')).toBeLessThan(sql.indexOf('INSERT INTO'));
+  });
+
+  it('el plan de una cuenta ajena no se puede preguntar desde afuera', () => {
+    expect(archivo).toContain('REVOKE ALL ON FUNCTION terreno.plan_vigente(uuid) FROM PUBLIC, anon, authenticated');
   });
 });
 

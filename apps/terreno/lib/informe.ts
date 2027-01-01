@@ -62,6 +62,12 @@ export interface InformeData {
    * Decidirlo en la vista obligaría a leer una sesión que ahí no existe.
    */
   sinDescarga?: boolean;
+  /**
+   * Sin `informe.aprobacion` en el plan del dueño → el enlace muestra las etapas
+   * que ya se aprobaron y no deja aprobar otras. El candado que vale es el de la
+   * base (migración 0075); esto evita ofrecer un botón que va a fallar.
+   */
+  sinAprobacion?: boolean;
 }
 
 const LS_KEY = 'terreno_informe_borrador';

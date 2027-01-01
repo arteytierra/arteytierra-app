@@ -361,7 +361,7 @@ export function ListaDeMaterialesSeccion({
 // ─── 3 · El plan por etapas ───────────────────────────────────────────────────
 
 export function PlanDeEtapas({
-  clima, suelo, hay, numero = 'E', token,
+  clima, suelo, hay, numero = 'E', token, sinAprobacion = false,
 }: {
   clima?: DatosClima | null;
   suelo?: DatosSuelo | null;
@@ -373,6 +373,8 @@ export function PlanDeEtapas({
    * ahí no hay comitente a quien preguntarle.
    */
   token?: string;
+  /** El plan del dueño no la incluye: lo ya aprobado se lee y no se aprueba más. */
+  sinAprobacion?: boolean;
 }) {
   const t  = useTextos();
   const tr = useTextosRicos();
@@ -434,7 +436,7 @@ export function PlanDeEtapas({
         </div>
       )}
 
-      {token && plan.etapas.length > 0 && (
+      {token && plan.etapas.length > 0 && (!sinAprobacion || aprobaciones.length > 0) && (
         <p className="text-[11px] text-ink-800">
           {t('Aprobadas {hechas} de {total} etapas.', {
             hechas: String(contarAprobadas(plan.etapas, aprobaciones)),
@@ -529,7 +531,7 @@ export function PlanDeEtapas({
                 Se aprueban las obras de la etapa una por una porque el número
                 de etapa se recalcula y el id de obra no; ver
                 `lib/aprobacion.ts`. */}
-            {token && (
+            {token && (!sinAprobacion || estadoDeEtapa(e.obras, aprobaciones).aprobada) && (
               <div className="border-t border-bone-200 pt-2">
                 <AprobarEtapa
                   estado={estadoDeEtapa(e.obras, aprobaciones)}

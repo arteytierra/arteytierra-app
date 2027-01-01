@@ -167,7 +167,8 @@ import { FeatureLock } from './FeatureLock';
 import AsistenteDelAgua from './AsistenteDelAgua';
 import type { HechosDelProyecto } from '@/lib/primerosPasos';
 import { useArmarInforme } from '@/hooks/useArmarInforme';
-import { can, featureDeTab, tabBloqueada, tabBloqueadaConArea, planMinimo, NOMBRE_PLAN, BENEFICIO_FEATURE, type Feature, type Plan } from '@/lib/entitlements';
+import { candadoDelPanel, relieveDeLaMuestra } from '@/lib/relieve/topeDeMuestra';
+import { can, tabBloqueada, tabBloqueadaConArea, planMinimo, NOMBRE_PLAN, BENEFICIO_FEATURE, type Feature, type Plan } from '@/lib/entitlements';
 import { registrarCandado } from '@/lib/telemetria';
 
 /**
@@ -377,7 +378,7 @@ export function MapaTerrenoApp({
   // sin que se haya apagado el spinner, ni un error sobreviviendo a un cálculo
   // que salió bien. Por eso van en un reducer y no en tres useState sueltos.
   const [relieve, dispatchRelieve] = useReducer(reducerRelieve, RELIEVE_VACIO);
-  const datosShader   = datosDe(relieve);
+  const shaderCrudo   = datosDe(relieve); // se guarda; lo que se ve es `datosShader`
   const shaderLoading = relieve.fase === 'calculando';
   const shaderError   = relieve.fase === 'error' ? relieve.mensaje : null;
 
@@ -414,6 +415,16 @@ export function MapaTerrenoApp({
   const { present: doc, commit, replace: replaceDoc, undo, redo, canUndo, canRedo } = useHistory<DocDiseno>(DOC_INICIAL);
   const { mojones, zonas, sectores, pines, caminos, aguadasLayer, dibujos } = doc;
   const capasUsuario = doc.capasUsuario ?? CAPAS_USUARIO_INICIAL;
+  const metricas = useMemo(() => calcularMetricas(mojones), [mojones]);
+
+  /** El candado de topografía, que además del plan mira el tamaño del predio:
+   *  la muestra gratis de Semilla está acotada por superficie. Se calcula una
+   *  vez porque lo consultan el riel, la vista 3D y el histórico. */
+  const topoBloqueada = useMemo(
+    () => tabBloqueadaConArea(plan, 'topo', metricas?.area_ha ?? null),
+    [plan, metricas],
+  );
+  const datosShader = relieveDeLaMuestra(topoBloqueada, shaderCrudo);
 
   // ─── Capa de clima (hook useCapaClima) ────────────────────────────────────
   // Clima crudo (POWER) + calibración de lluvia (manual/CHIRPS) + corrección de
@@ -580,7 +591,7 @@ export function MapaTerrenoApp({
   const mojonesKey = useMemo(() => claveDePredio(mojones), [mojones]);
 
   useEffect(() => {
-    if (!capas.curvasNivel || mojones.length < 3) return;
+    if (!capas.curvasNivel || topoBloqueada || mojones.length < 3) return;
     if (grillaCurvas && grillaKeyRef.current === mojonesKey) return;
     let cancelado = false;
     setCurvasLoading(true);
@@ -591,23 +602,22 @@ export function MapaTerrenoApp({
       })
       .finally(() => { if (!cancelado) setCurvasLoading(false); });
     return () => { cancelado = true; };
-  }, [capas.curvasNivel, mojonesKey, mojones, grillaCurvas]);
-
-  const metricas = useMemo(() => calcularMetricas(mojones), [mojones]);
+  }, [capas.curvasNivel, topoBloqueada, mojonesKey, mojones, grillaCurvas]);
 
   // Relieve propio (un vuelo, un relevamiento). Si está cargado manda sobre el de
   // la app: es la única forma de tener curvas por debajo del par de metros.
   const { demPropio, leyendoRelieve, cargarRelievePropio, quitarRelievePropio } = useRelievePropio({
-    mojones, datosShader,
+    mojones, datosShader: shaderCrudo,
     ponerRelieve: datos => dispatchRelieve({ t: 'poner', datos }),
     avisar: avisos => setModal({ type: 'alert', message: avisos.map(a => traducirAviso(t, a)).join('\n\n') }),
   });
 
-  const grillaActiva = useMemo(() => {
+  const grillaCruda = useMemo(() => {
     if (demPropio) return demPropio.grilla;
     if (grillaCurvas && grillaKeyRef.current === mojonesKey) return grillaCurvas;
-    return datosShader ? grillaDesdeShader(datosShader) : null;
-  }, [demPropio, grillaCurvas, mojonesKey, datosShader]);
+    return shaderCrudo ? grillaDesdeShader(shaderCrudo) : null;
+  }, [demPropio, grillaCurvas, mojonesKey, shaderCrudo]);
+  const grillaActiva = relieveDeLaMuestra(topoBloqueada, grillaCruda);
 
   /**
    * Hasta qué intervalo de curvas tiene sentido dibujar. Manda el paso efectivo de
@@ -617,7 +627,7 @@ export function MapaTerrenoApp({
    */
   const pasoRelieveM  = useMemo(() => (grillaActiva ? pasoEfectivoM(grillaActiva) : null), [grillaActiva]);
   const pisoIntervalo = intervaloConfiable(pasoRelieveM);
-  const relieveActivo = useMemo(() => relieveDeGrilla(grillaActiva), [grillaActiva]);
+  const relieveActivo = useMemo(() => relieveDeGrilla(grillaCruda), [grillaCruda]);
   const nivelRelieve  = useMemo(() => nivelDelKeyline(panelInputs['keyline'], relieveActivo), [panelInputs, relieveActivo]);
 
   /** Cómo se llama la fuente del relieve en uso, para decirlo en vez de "SRTM". */
@@ -626,14 +636,6 @@ export function MapaTerrenoApp({
     const f = grillaActiva?.fuente;
     return f ? t(ETIQUETA_RELIEVE[f]) : null;
   }, [demPropio, grillaActiva, t]);
-
-  /** El candado de topografía, que además del plan mira el tamaño del predio:
-   *  la muestra gratis de Semilla está acotada por superficie. Se calcula una
-   *  vez porque lo consultan el riel, la vista 3D y el histórico. */
-  const topoBloqueada = useMemo(
-    () => tabBloqueadaConArea(plan, 'topo', metricas?.area_ha ?? null),
-    [plan, metricas],
-  );
 
   /**
    * Las curvas se calculan por tandas, cediendo el hilo entre una y otra.
@@ -687,10 +689,11 @@ export function MapaTerrenoApp({
   }, [grillaActiva, intervaloCurvasEfectivo]);
 
   const handleCargarDEM = useCallback(async (file: File) => {
+    if (topoBloqueada) { setTab('topo'); setPanelAbierto(true); return; }
     if (!await cargarRelievePropio(file)) return;
     setIntervaloContorno(null); // que el automático aproveche la resolución nueva
     setCapas(prev => ({ ...prev, curvasNivel: true, shaderElev: true }));
-  }, [cargarRelievePropio, setCapas]);
+  }, [cargarRelievePropio, setCapas, topoBloqueada]);
 
   // ─── Dibujo libre ─────────────────────────────────────────────────────────
   const [dibujoEnCurso,  setDibujoEnCurso]  = useState<DibujoEnCurso | null>(null);
@@ -1150,7 +1153,7 @@ export function MapaTerrenoApp({
     if (sectores.length) m['sectores'] = sectores;
     if (pines.length)    m['pines']    = pines;
     if (caminos.length)  m['caminos']  = caminos;
-    if (datosShader)     m['shader']   = datosShader;
+    if (shaderCrudo)     m['shader']   = shaderCrudo;
     if (dibujos.length)       m['dibujos']       = dibujos;
     if (aguadasLayer.length)  m['aguadas_layer'] = aguadasLayer;
     if (capasUsuario.length > 1 || capasUsuario[0]?.nombre !== 'Dibujos') m['capas_usuario'] = capasUsuario;
@@ -1173,7 +1176,7 @@ export function MapaTerrenoApp({
     return m;
   // Shader, clima crudo y calibración se leen arriba y faltaban acá: el shader
   // se guardaba de rebote, y cambiarlo solo dejaba guardado el relieve anterior.
-  }, [datosShader, datosClimaRaw, calibracionPrecip, datosTopografia, relieveActivo, captacionSnap, reservaSnap, datosSuelo, datosExtremosRaw, cuenca, cuencasGuardadas, redAguaResumen, camellonResumen, represaVigente, riegoResumen, riegoInputs, redAguaInputs, represaInputs, represasGuardadas, panelInputs, rodeo, economiaResumen, carbonoResumen, potrerosLayer, pastoreoInputs, datosCobertura, datosEntorno, sombrasObjetos, zonas, sectores, pines, caminos, dibujos, aguadasLayer, capasUsuario, programaMP, masterPlan, capas, overlay, ocultosIds, capasOcultas, subCapasOcultas, rotulo, rotuloVisible, capturaTitulo, intervaloContorno, keylineCheck, escenarios, analisisHecho, zona0, acceso]);
+  }, [shaderCrudo, datosClimaRaw, calibracionPrecip, datosTopografia, relieveActivo, captacionSnap, reservaSnap, datosSuelo, datosExtremosRaw, cuenca, cuencasGuardadas, redAguaResumen, camellonResumen, represaVigente, riegoResumen, riegoInputs, redAguaInputs, represaInputs, represasGuardadas, panelInputs, rodeo, economiaResumen, carbonoResumen, potrerosLayer, pastoreoInputs, datosCobertura, datosEntorno, sombrasObjetos, zonas, sectores, pines, caminos, dibujos, aguadasLayer, capasUsuario, programaMP, masterPlan, capas, overlay, ocultosIds, capasOcultas, subCapasOcultas, rotulo, rotuloVisible, capturaTitulo, intervaloContorno, keylineCheck, escenarios, analisisHecho, zona0, acceso]);
 
   // ─── Rango hipsométrico para TerrariumLayer ───────────────────────────────
   // Prioridad: shader (mejor fuente) → topografía → autodetectado → fallback
@@ -2466,6 +2469,7 @@ export function MapaTerrenoApp({
   const [shaderDetallado, setShaderDetallado] = useState(true); // grilla densa (tiles Terrarium) vs muestreo 10×10
 
   const handleFetchShader = useCallback(async () => {
+    if (topoBloqueada) { setTab('topo'); setPanelAbierto(true); return; }
     if (mojones.length < 3) return;
     dispatchRelieve({ t: 'calcular' });
 
@@ -2477,7 +2481,7 @@ export function MapaTerrenoApp({
     // Motor único de relieve: encendemos el shader de altimetría + las curvas
     // de nivel (en auto). Escorrentías/sugerencias quedan como toggles aparte.
     if (res.ok) setCapas(prev => ({ ...prev, shaderElev: true, shaderPend: false, curvasNivel: true }));
-  }, [mojones, shaderDetallado, demPropio]);
+  }, [mojones, shaderDetallado, demPropio, topoBloqueada]);
 
   /**
    * Vuelca un sitio sugerido al mapa: vuela al punto y deja el pin del muro.
@@ -3138,7 +3142,7 @@ export function MapaTerrenoApp({
           {(() => {
             // Si el tab está bloqueado para el plan, mostramos el candado en vez
             // del panel — así no se monta (ni dispara sus APIs) una feature paga.
-            const fLock = featureDeTab(tab);
+            const fLock = candadoDelPanel(tab, topoBloqueada);
             if (fLock && !can(plan, fLock)) {
               const label = t(TAB_DEF.get(tab)?.label ?? '');
               return <FeatureLock feature={fLock} plan={plan} titulo={label} beneficio={t(BENEFICIO_FEATURE[fLock])} />;

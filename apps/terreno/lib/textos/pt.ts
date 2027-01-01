@@ -7363,6 +7363,18 @@ export const pt: Catalogo = {
     'Master Plan e sugestões automáticas',
   'Bajar el informe en PDF': 'Baixar o relatório em PDF',
   'Informe sin marca de agua': 'Relatório sem marca de água',
+  'Tu cliente aprueba cada etapa de la obra desde el enlace del informe.':
+    'Seu cliente aprova cada etapa da obra pelo link do relatório.',
+  'Aprobación de etapas desde el enlace del informe':
+    'Aprovação de etapas pelo link do relatório',
+  '{n} preguntas al asistente por mes':
+    '{n} perguntas ao assistente por mês',
+  'No se pudo responder ahora. Probá de nuevo en un rato.':
+    'Não foi possível responder agora. Tente de novo daqui a pouco.',
+  'Ya hiciste las {tope} preguntas de este mes, entre el asistente y la guía. Se renuevan el día 1; con {plan} son {mas} por mes.':
+    'Você já fez as {tope} perguntas deste mês, entre o assistente e o guia. Elas se renovam no dia 1º; com o {plan} são {mas} por mês.',
+  'Ya hiciste las {tope} preguntas de este mes, entre el asistente y la guía. Se renuevan el día 1.':
+    'Você já fez as {tope} perguntas deste mês, entre o assistente e o guia. Elas se renovam no dia 1º.',
   'Informe con tu logo y tus datos':
     'Relatório com o seu logo e os seus dados',
   'Exportar el plano en PNG, con rótulo y leyenda':

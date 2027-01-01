@@ -28,7 +28,7 @@ frente. La rutina está en la skill `orquestador`.
 
 | Frente | Worktree / rama | Estado al 31/12/2026 |
 |---|---|---|
-| **acequia (app)** | `acequia` · `claude/acequia` | Sesión nueva desde el 31/12. Hechas la casilla del titular y las tandas 3 y 4 del inglés: el catálogo está entero y apagado. |
+| **acequia (app)** | `acequia` · `claude/acequia` | Sesión nueva desde el 31/12. Hechas la casilla del titular, el inglés (entero y apagado) y el catálogo de planes del 01/01/2027. Espera aplicar las migraciones 0075 y 0076. |
 | **WEBS** | `arranque-arte-tierra-webs-c33984` | Sesión en pausa desde el 28/12. Punta `7db93d03`, mergeada. |
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
@@ -111,6 +111,12 @@ Fechadas, para que nadie las vuelva a preguntar.
   que apunta al mismo commit que `main`; quien trabaje ahí que se pase a `main`
   primero.
 
+- **01/01/2027 — El tope de media hectárea vale venga la cota de donde venga.**
+  Se esquivaba por tres lados: cargando un relevamiento propio, por las teselas
+  que se usan cuando `/api/dem` rechaza, y porque la pestaña mostraba el candado
+  y se abría igual. La regla está en `lib/relieve/topeDeMuestra.ts`. El relieve
+  guardado no se borra: quien baja de plan deja de verlo.
+
 ## Esperando una decisión de Jonatan
 
 Nada de esto avanza sin él. El detalle largo del producto está en
@@ -120,7 +126,17 @@ Nada de esto avanza sin él. El detalle largo del producto está en
   Sin verificar en qué quedó.
 - **DEM**: faltan Noruega, Austria y Portugal. Uruguay ya está en producción.
 - **Rotar la service-role key.**
-- **Migración 0075** es la próxima libre; aplicarla se pregunta.
+- **Aplicar las migraciones 0075 y 0076**, escritas y sin correr en ninguna base.
+  La 0075 hace que la base rechace aprobar etapas si el dueño no tiene
+  Profesional; hasta entonces sólo lo corta la pantalla. La 0076 cuenta las
+  preguntas al asistente; hasta entonces **no hay tope mensual**. La app funciona
+  igual sin las dos. La próxima libre es la 0077.
+- **Satélite**: falta la credencial. En el proyecto `terreno` de Vercel,
+  `CDSE_CLIENT_ID` y `CDSE_CLIENT_SECRET` primero, después `SATELITE_ENABLED`
+  con el valor exacto `true`, y volver a publicar. Una sola cuenta del
+  Copernicus Data Space. Su renglón del catálogo se publica cuando la pantalla
+  abra.
+- **Bitácora**: si lleva tope o no. No se toca hasta que lo confirme.
 - Compresión de fotos esperando su OK.
 - Vercel Pro, dar de baja Formspree, el plugin de ActiveCampaign en
   `INVALID_CONFIG`, reconectar Zoom.

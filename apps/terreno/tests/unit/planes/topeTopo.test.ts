@@ -9,11 +9,13 @@
  * y el guard de `/api/dem` tienen que decidir igual: si divergen, el usuario ve
  * una pestaña abierta que después devuelve 403, o al revés.
  */
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import {
   ACEQUIA_TOPO_SEMILLA_HA, acequiaTopoPermitida, tabBloqueadaConArea, tabBloqueada,
 } from '@/lib/entitlements';
 import { haDeBBox, haDePuntos } from '@/lib/coordenadas';
+import { candadoDelPanel, relieveDeLaMuestra } from '@/lib/relieve/topeDeMuestra';
 
 describe('acequiaTopoPermitida', () => {
   it('Semilla ve la topografía de un predio chico', () => {
@@ -128,5 +130,44 @@ describe('haDePuntos', () => {
     const ha = haDePuntos([{ lat: -30, lng: -64 }, { lat: -30 + d, lng: -64 + d }]);
     expect(ha).toBeLessThan(ACEQUIA_TOPO_SEMILLA_HA);
     expect(acequiaTopoPermitida('semilla', ha)).toBe(true);
+  });
+});
+
+/**
+ * El 31/12/2026: el tope valía en el servidor y se esquivaba en la pantalla.
+ * Un relevamiento propio se lee en el navegador, y un 403 de `/api/dem` caía
+ * solo a las teselas Terrarium.
+ */
+describe('el tope vale igual venga la cota de donde venga', () => {
+  const mapa = readFileSync('components/MapaTerrenoApp.tsx', 'utf8');
+
+  it('pasado el tope no hay relieve, y abajo del tope no se toca', () => {
+    const grilla = { elev: [1, 2] };
+    expect(relieveDeLaMuestra(tabBloqueadaConArea('semilla', 'topo', 0.51), grilla)).toBeNull();
+    expect(relieveDeLaMuestra(tabBloqueadaConArea('semilla', 'topo', 0.5), grilla)).toBe(grilla);
+    expect(relieveDeLaMuestra(tabBloqueadaConArea('personal', 'topo', 5_000), grilla)).toBe(grilla);
+  });
+
+  it('LAS DOS SALIDAS DEL RELIEVE PASAN POR EL TOPE, no cada fuente por su lado', () => {
+    expect(mapa).toContain('const datosShader = relieveDeLaMuestra(topoBloqueada, shaderCrudo);');
+    expect(mapa).toContain('const grillaActiva = relieveDeLaMuestra(topoBloqueada, grillaCruda);');
+  });
+
+  it('CARGAR UN ARCHIVO Y CALCULAR PREGUNTAN ANTES de leer nada', () => {
+    for (const accion of ['handleCargarDEM', 'handleFetchShader']) {
+      const cuerpo = mapa.slice(mapa.indexOf(`const ${accion} = useCallback`)).split('\n').slice(1, 2).join('');
+      expect(cuerpo, accion).toContain('if (topoBloqueada)');
+    }
+  });
+
+  it('bajar de plan no borra el relieve guardado: se guarda el crudo', () => {
+    expect(mapa).toContain("m['shader']   = shaderCrudo");
+  });
+
+  it('el panel nombra el tamaño y no la función entera', () => {
+    expect(candadoDelPanel('topo', true)).toBe('analisis.topo_sin_limite');
+    expect(candadoDelPanel('topo', false)).toBe('analisis.topo');
+    expect(candadoDelPanel('clima', true)).toBe('analisis.clima');
+    expect(candadoDelPanel('mojones', true)).toBeNull();
   });
 });

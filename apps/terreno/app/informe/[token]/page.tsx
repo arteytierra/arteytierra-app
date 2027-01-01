@@ -149,6 +149,7 @@ export default async function InformeTokenPage({ params }: PageProps) {
     // link. Si no fuera así, el informe de un Semilla se bajaría desde su
     // propio link compartido y el candado de la app no serviría para nada.
     sinDescarga: !can(planDueno, 'informe.descarga'),
+    sinAprobacion: !can(planDueno, 'informe.aprobacion'),
   };
 
   // ── El `Suspense` es lo que hace que `error.tsx` sirva de algo.

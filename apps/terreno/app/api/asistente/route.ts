@@ -3,6 +3,7 @@ import { limitar } from '@/lib/rateLimit';
 import { getCurrentUser } from '@/lib/auth/session';
 import { askClaude, type ClaudeMessage } from '@arteytierra/ia/claude';
 import { contextoDelProyecto } from '@/lib/asistente/contexto';
+import { tomarPregunta } from '@/lib/asistente/cupo';
 import { leerBitacoraDelProyecto } from '@/lib/bitacoraServidor';
 import {
   asistenteHabilitado, promptDelAsistente,
@@ -45,12 +46,10 @@ import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
  *
  * 1. **La bandera**, que falla cerrada: sin `ASISTENTE_ENABLED=true` esto no
  *    habla. Cada consulta le cuesta plata a quien paga la cuenta de la API.
- * 2. **La sesión.** No hay asistente sin cuenta. Todavía NO hay un entitlement
- *    por plan —cuántas preguntas trae Personal, cuántas Profesional— y eso es a
- *    propósito: es un tope comercial y lo decide Jonatan, no este archivo. Hasta
- *    que esté, la puerta es tener cuenta.
- * 3. **El límite por usuario**, que frena el bucle accidental de un cliente que
- *    reintenta solo.
+ * 2. **La sesión.** No hay asistente sin cuenta.
+ * 3. **Los dos límites por usuario**: el de por minuto frena el bucle accidental
+ *    de un cliente que reintenta solo, y el mensual es el que trae cada plan
+ *    (`lib/asistente/cupo.ts`), compartido con las preguntas a la guía.
  */
 
 const HDRS = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': SITE_ORIGIN };
@@ -109,6 +108,9 @@ export async function POST(req: Request) {
 
   const mensajes: ClaudeMessage[] = [...historial, { role: 'user', content: pregunta }];
 
+  const cupo = await tomarPregunta(user.id);
+  if (!cupo.ok) return err(cupo.decir, cupo.status);
+
   let respuesta: string;
   try {
     respuesta = await askClaude({
@@ -122,6 +124,7 @@ export async function POST(req: Request) {
       timeoutMs: 45_000,
     });
   } catch (e) {
+    await cupo.devolver();
     // El detalle va al log de Vercel y no al cliente: el mensaje de error de la
     // API puede traer fragmentos de la configuración.
     const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -132,7 +135,10 @@ export async function POST(req: Request) {
     );
   }
 
-  if (!respuesta) return err(t => t('El asistente no devolvió una respuesta.'), 502);
+  if (!respuesta) {
+    await cupo.devolver();
+    return err(t => t('El asistente no devolvió una respuesta.'), 502);
+  }
 
   return new Response(
     JSON.stringify({

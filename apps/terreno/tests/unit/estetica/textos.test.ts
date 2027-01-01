@@ -301,6 +301,7 @@ const TRADUCIDOS = [
   'app/api/asientos/route.ts',
   'app/api/asistente/route.ts',
   'app/api/guia/route.ts',
+  'lib/asistente/cupo.ts',
   'app/api/bioma/route.ts',
   'app/api/canjear/route.ts',
   'app/api/clima-diario/indices/route.ts',

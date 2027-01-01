@@ -26,7 +26,8 @@ export type Plan = AcequiaPlanId;
 
 /** Orden de los planes: un plan habilita todo lo de los planes inferiores.
  *  Personal y Profesional comparten la capa de análisis y diseño; se
- *  diferencian en LIMITE_PROYECTOS y en el informe con marca propia. */
+ *  diferencian en LIMITE_PROYECTOS y en lo que se le entrega al cliente:
+ *  la marca propia y la aprobación de etapas. */
 const ORDEN = ACEQUIA_PLAN_ORDER;
 
 export const PLANES: Plan[] = ['semilla', 'personal', 'profesional', 'estudio'];
@@ -154,6 +155,7 @@ export const BENEFICIO_FEATURE: Record<Feature, string> = {
   'informe.descarga':     'Descargá el informe completo en PDF para imprimirlo o mandarlo.',
   'informe.sin_marca':    'Descargá el informe sin la marca de agua de acequia.',
   'informe.white_label':  'El informe con tu propia marca, logo y matrícula.',
+  'informe.aprobacion':   'Tu cliente aprueba cada etapa de la obra desde el enlace del informe.',
   'export.imagen':        'Exportá el plano en PNG, con rótulo, leyenda, norte y escala.',
   'export.gis':           'Exportá tu predio a GeoJSON, KML y GPX.',
   'export.dxf':           'Exportá a DXF/CAD por capas para tu estudio.',
