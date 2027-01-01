@@ -220,6 +220,15 @@ Fechadas, para que nadie las vuelva a preguntar.
   espejo de agua por satélite **se habilita**, y la entrada del catálogo se
   publica recién cuando la pantalla abra de verdad. La bitácora quedó a medias:
   «tope sólo para pagos», pendiente de confirmar en qué sentido.
+- **01/01/2027 — El idioma del informe compartido lo elige el dueño al
+  compartir**, con el de su pantalla preseleccionado, guardado en
+  `metadatos.informe_idioma` (sin migración). Los informes **ya compartidos, sin
+  esa clave, salen en castellano**: Jonatan lo eligió sabiendo que eso le cambia
+  hoy lo que ve un cliente con el navegador en portugués. La regla pesa más —no
+  se manda un idioma que nadie eligió— y los informes que ya están afuera son
+  pocos porque todavía no paga nadie. Se descartó el idioma del perfil del
+  dueño, que puede trabajar en castellano y tener un cliente de afuera, y el
+  parámetro en el enlace, que no deja registrado qué se mandó.
 - **01/01/2027 — El inglés de acequia es británico.** Se declara `en-GB` y se
   corrige la etiqueta, no los términos: el catálogo ya está escrito así.
   Americano habría sido reescribirlo. Las unidades siguen siendo métricas, así
