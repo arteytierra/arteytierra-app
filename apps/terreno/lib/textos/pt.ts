@@ -8977,6 +8977,14 @@ export const pt: Catalogo = {
     'Abrir o guia e o assistente',
   'Guía y asistente: clic para abrir, arrastrá para mover':
     'Guia e assistente: clique para abrir, arraste para mover',
+  'El asistente contesta con lo que la app ya calculó de este predio. Para que la respuesta sirva, todavía falta:':
+    'O assistente responde com o que o app já calculou deste terreno. Para que a resposta sirva, ainda falta:',
+  'Alcanza con una de estas herramientas.':
+    'Basta uma destas ferramentas.',
+  'Las herramientas de este paso':
+    'As ferramentas deste passo',
+  'Para contestar sobre este predio todavía falta calcular: {faltan}.':
+    'Para responder sobre este terreno ainda falta calcular: {faltan}.',
   'Achicar al logo':
     'Reduzir ao logotipo',
   'Ocultar: vuelve con el logo de la barra de la izquierda':

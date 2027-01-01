@@ -2,6 +2,8 @@ import { SITE_ORIGIN } from '@/lib/http';
 import { limitar } from '@/lib/rateLimit';
 import { getCurrentUser } from '@/lib/auth/session';
 import { askClaude, type ClaudeMessage } from '@arteytierra/ia/claude';
+import { getPlan } from '@/lib/auth/plan';
+import { faltaParaPreguntar } from '@/lib/asistente/base';
 import { contextoDelProyecto } from '@/lib/asistente/contexto';
 import { tomarPregunta } from '@/lib/asistente/cupo';
 import { falloDelModelo } from '@/lib/asistente/falloDelModelo';
@@ -43,12 +45,14 @@ import { decirEnLaRuta, type Decir } from '@/lib/idiomaRuta';
  * a mano en el cuerpo del pedido devuelva la bitácora de otra persona. La
  * política de `terreno.bitacora` es la que decide, no este archivo.
  *
- * ## Las tres puertas antes de gastar un peso
+ * ## Las cuatro puertas antes de gastar un peso
  *
  * 1. **La bandera**, que falla cerrada: sin `ASISTENTE_ENABLED=true` esto no
  *    habla. Cada consulta le cuesta plata a quien paga la cuenta de la API.
  * 2. **La sesión.** No hay asistente sin cuenta.
- * 3. **Los dos límites por usuario**: el de por minuto frena el bucle accidental
+ * 3. **La base**: sin los análisis de `lib/asistente/base.ts` no hay nada que
+ *    contestar. Va antes del cupo, así que no le gasta la pregunta a nadie.
+ * 4. **Los dos límites por usuario**: el de por minuto frena el bucle accidental
  *    de un cliente que reintenta solo, y el mensual es el que trae cada plan
  *    (`lib/asistente/cupo.ts`), compartido con las preguntas a la guía.
  */
@@ -90,6 +94,13 @@ export async function POST(req: Request) {
     return err(t => t('La pregunta no puede pasar de {tope} caracteres.', { tope: LIMITE_PREGUNTA }), 400);
   }
   if (!body.informe) return err(t => t('Falta el análisis del proyecto.'), 400);
+
+  const faltan = faltaParaPreguntar(body.informe, await getPlan(user.id));
+  if (faltan.length > 0) {
+    return err(t => t('Para contestar sobre este predio todavía falta calcular: {faltan}.', {
+      faltan: faltan.map(p => t(p.nombre)).join(', '),
+    }), 422);
+  }
 
   // Sin proyecto guardado va `undefined`, que el contexto dice como «todavía
   // no se puede tener bitácora» y no como «no hay entradas».

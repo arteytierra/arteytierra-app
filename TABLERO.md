@@ -55,6 +55,15 @@ Lo que dejó la sesión larga antes de cerrarse:
   en inglés los paneles con resultados, que piden sesión. Los seis textos y la
   lectura corrida quedaron hechos el 31/12. Para verlo en local: `'en'` en
   `LOCALES_CON_INTERFAZ`, sin commitearlo, y `ENABLE_LOCALES=pt,en` al levantar.
+- **El asistente no contesta hasta que haya base** desde el 01/01/2027, decisión de
+  Jonatan: clima, relieve, suelo y agua. La regla está una sola vez, en
+  `lib/asistente/base.ts`, y la aplican la ruta (422, antes del cupo y del modelo) y la
+  pantalla, que dice qué falta y lo abre. «Agua» es captación, represa o riego; la cuenca
+  sola no cuenta porque no viaja en el informe y el asistente no la ve. El análisis viaja
+  en el pedido: a un cuerpo armado a mano que mienta lo frena sólo el cupo.
+- **La guía contesta con texto escrito** desde el 01/01/2027: qué hace cada herramienta
+  del paso y qué hacer si algo no aparece, sacado de `lib/guia.ts`, sin modelo y sin
+  gastar pregunta. La casilla libre sigue abajo, y ésa sí llama al modelo y cuenta.
 - **El panel del asistente se achica, se oculta y se estira** desde el 01/01/2027, pedido
   de Jonatan. Cerrado es sólo el logo, y el logo también se arrastra: tapaba el panel de
   datos satelitales. Con la X se oculta y vuelve con el botón «Guía» que aparece en el pie
@@ -313,6 +322,18 @@ y volver privado `arteytierra-app`**.
 - Compresión de fotos esperando su OK.
 - Vercel Pro, dar de baja Formspree, el plugin de ActiveCampaign en
   `INVALID_CONFIG`, reconectar Zoom.
+- **¿Semilla pregunta con la base que puede cargar, o deja de preguntar?** Semilla no
+  tiene Suelo ni Captación, Represas o Riego, y el relieve sólo hasta media hectárea. Con
+  los cuatro exigidos a todos no podría preguntar nunca, y el catálogo le ofrece 15 por
+  mes. Por eso quedó publicado que a cada plan se le pide sólo lo que puede correr: en
+  Semilla, clima, y relieve si el predio entra en la muestra. Exigirle los cuatro obliga
+  a sacarle las preguntas del catálogo y de la landing.
+- **El tope mensual sigue siendo uno solo para el asistente y la guía.** No quedó ningún
+  cobro sin causa: lo que la guía contesta con texto escrito no gasta, y la casilla libre
+  sigue pagando modelo. Recomendación: dejarlo. Si se quisiera que cuente sólo el
+  asistente, hay que tocar el comentario de `ACEQUIA_PREGUNTAS_MES`, la etiqueta
+  `asistente` de `ACEQUIA_LIBRE`, el aviso de `cupo.ts` en tres idiomas y la copia de la
+  landing, y darle a la guía otro tope: sin ninguno, su gasto queda abierto.
 
 ## Lo que vive en el árbol y no debería
 

@@ -9,9 +9,12 @@ import { BORDES, type Borde } from '@/lib/ventanaFlotante';
 import { useTextos } from '@/lib/contextoIdioma';
 import type { PrimerPaso } from '@/lib/guia';
 import { pasoActual, type HechosDelProyecto } from '@/lib/primerosPasos';
+import { faltaParaPreguntar } from '@/lib/asistente/base';
+import type { Plan } from '@/lib/entitlements';
 import { marcarGuiaVista } from '@/lib/guiaCuenta';
 import { GuiaPrimerosPasos } from './GuiaPrimerosPasos';
 import { PreguntaALaGuia } from './PreguntaALaGuia';
+import { FaltaParaPreguntar } from './FaltaParaPreguntar';
 import { Isotipo } from './Isotipo';
 
 /**
@@ -58,6 +61,8 @@ interface Props {
    * se cargan desde el teléfono y esta pantalla no las tiene.
    */
   proyectoId?: string;
+  /** Decide qué análisis se le piden antes de dejarlo preguntar. */
+  plan: Plan;
   /** Qué pasos de la guía ya están resueltos en el proyecto abierto. */
   hechos: HechosDelProyecto;
   /** La cuenta todavía no contestó si conoce la app: la guía se abre sola. */
@@ -115,7 +120,7 @@ interface Turno {
   faltaron?: string[];
 }
 
-export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraVez, onAbrir, oculto, onOcultar }: Props) {
+export default function AsistenteDelAgua({ informe, proyectoId, plan, hechos, primeraVez, onAbrir, oculto, onOcultar }: Props) {
   const t = useTextos();
   const nombrar = (claves: string[]) => claves.map(k => t(NOMBRE_MODULO[k] ?? k)).join(', ');
   const [abierto, setAbierto] = useState(primeraVez);
@@ -131,6 +136,13 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
   const finRef = useRef<HTMLDivElement>(null);
   const modo: ModoVentana = oculto ? 'oculta' : abierto ? 'abierta' : 'mini';
   const ventana = useVentanaFlotante('acequia:asistente:lugar', modo);
+
+  const faltan = faltaParaPreguntar(informe, plan);
+  const abrirHerramienta = (destino: PrimerPaso['abre']) => {
+    // En el teléfono el panel tapa la herramienta que acaba de abrir.
+    if (!ventana.seMueve) setAbierto(false);
+    onAbrir(destino);
+  };
 
   useEffect(() => {
     finRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -242,7 +254,7 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
               data-no-arrastra
               onClick={() => setSolapa(s)}
               title={s === 'guia' ? t('Primeros pasos') : t('Asistente del agua')}
-              className={`rounded-lg px-2 py-1 text-xs font-semibold ${
+              className={`rounded-lg px-2 py-1 text-xs font-semibold ${s === 'preguntar' && faltan.length > 0 ? 'opacity-50' : ''} ${
                 solapa === s ? 'bg-water-50 text-water-700' : 'text-ink-700/60 hover:text-ink-950'
               }`}
             >
@@ -276,11 +288,7 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
             hechos={hechos}
             presentando={presentando}
             onPresentada={conoce => { presentada(); if (conoce) setAbierto(false); }}
-            onAbrir={destino => {
-              // En el teléfono el panel tapa la herramienta que acaba de abrir.
-              if (!ventana.seMueve) setAbierto(false);
-              onAbrir(destino);
-            }}
+            onAbrir={abrirHerramienta}
           >
             {!noDisponible && (
               <PreguntaALaGuia
@@ -293,7 +301,8 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
         </div>
       ) : (<>
       <div role="tabpanel" className={`min-h-0 flex-1 overflow-y-auto px-3 py-2 space-y-3 text-sm ${ventana.altoFijo ? '' : 'max-h-[22rem]'}`}>
-        {turnos.length === 0 && (
+        {faltan.length > 0 && <FaltaParaPreguntar faltan={faltan} onAbrir={abrirHerramienta} />}
+        {turnos.length === 0 && faltan.length === 0 && (
           <p className="text-ink-700/70">
             {t('Preguntá sobre el análisis de este predio: qué significa un número, de dónde sale, qué conviene correr después.')}
           </p>
@@ -325,7 +334,7 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
         <div ref={finRef} />
       </div>
 
-      <div className="px-3 py-2 border-t border-bone-200">
+      {faltan.length === 0 && <div className="px-3 py-2 border-t border-bone-200">
         <div className="flex items-end gap-2">
           <textarea
             value={pregunta}
@@ -354,7 +363,7 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
         <p className="mt-1.5 text-[11px] text-ink-700/60">
           {t('Lee lo que acequia ya calculó para este predio y cita el módulo de cada número. No calcula, no estima y no dimensiona obra.')}
         </p>
-      </div>
+      </div>}
       </>)}
     </div>
   );

@@ -4181,7 +4181,7 @@ export function MapaTerrenoApp({
 
       {/* ─── Asistente del agua ─────────────────────────────────────────────── */}
       <AsistenteDelAgua
-        informe={informeParaAsistente} proyectoId={proyectoActual?.id} hechos={hechosGuia}
+        informe={informeParaAsistente} proyectoId={proyectoActual?.id} plan={plan} hechos={hechosGuia}
         primeraVez={guiaVista === false} oculto={asistenteOculto}
         onOcultar={() => ocultarAsistente(true)}
         onAbrir={destino => {

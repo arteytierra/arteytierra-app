@@ -1,4 +1,4 @@
-import { HERRAMIENTAS, PELDANOS, PRIMEROS_PASOS, type IdPaso, type PrimerPaso } from './guia';
+import { HERRAMIENTAS, PELDANOS, PRIMEROS_PASOS, type Herramienta, type IdPaso, type PrimerPaso } from './guia';
 
 /**
  * En qué paso de la guía está un proyecto.
@@ -35,6 +35,12 @@ export function paraQue(paso: PrimerPaso): string[] {
     return HERRAMIENTAS.filter(h => h.id === 'economia').map(h => h.que);
   }
   return PELDANOS.filter(p => p.id === paso.peldano).flatMap(p => [p.que, p.porque]);
+}
+
+/** Las herramientas del peldaño, con la que abre el paso adelante. */
+export function herramientasDelPaso(paso: PrimerPaso): Herramienta[] {
+  const suyas = HERRAMIENTAS.filter(h => h.peldano === paso.peldano);
+  return [...suyas.filter(h => h.id === paso.abre), ...suyas.filter(h => h.id !== paso.abre)];
 }
 
 /**

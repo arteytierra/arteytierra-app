@@ -242,6 +242,8 @@ const TRADUCIDOS = [
   'components/AsistenteDelAgua.tsx',
   'components/GuiaPrimerosPasos.tsx',
   'components/PreguntaALaGuia.tsx',
+  'components/RespuestasDeLaGuia.tsx',
+  'components/FaltaParaPreguntar.tsx',
   'components/AsientosEstudio.tsx',
   'components/SuscribirConfirm.tsx',
   // Y los paneles de /mapa que seguían en castellano, con sus motores.

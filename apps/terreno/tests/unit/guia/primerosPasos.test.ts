@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { PELDANOS, PRIMEROS_PASOS } from '@/lib/guia';
+import { readFileSync } from 'node:fs';
+import { HERRAMIENTAS, PELDANOS, PRIMEROS_PASOS } from '@/lib/guia';
 import {
-  paraQue, pasoActual, pasoSiguiente, type HechosDelProyecto,
+  herramientasDelPaso, paraQue, pasoActual, pasoSiguiente, type HechosDelProyecto,
 } from '@/lib/primerosPasos';
 
 const NADA: HechosDelProyecto = {
@@ -50,5 +51,25 @@ describe('los pasos y los peldaños dicen lo mismo', () => {
 
   it('todo paso tiene su «para qué»', () => {
     for (const p of PRIMEROS_PASOS) expect(paraQue(p).length, p.id).toBeGreaterThan(0);
+  });
+});
+
+describe('lo que la guía contesta sin modelo', () => {
+  it('cada paso trae sus herramientas, con la suya primera', () => {
+    for (const p of PRIMEROS_PASOS) {
+      const hs = herramientasDelPaso(p);
+      expect(hs.length, p.id).toBeGreaterThan(0);
+      if (p.abre !== 'informe') expect(hs[0]!.id, p.id).toBe(p.abre);
+    }
+  });
+
+  it('entre todos los pasos no queda herramienta sin explicar', () => {
+    const vistas = new Set(PRIMEROS_PASOS.flatMap(p => herramientasDelPaso(p).map(h => h.id)));
+    expect(vistas.size).toBe(HERRAMIENTAS.length);
+  });
+
+  it('LAS RESPUESTAS ESCRITAS NO GASTAN: el componente no le pega a ninguna ruta', () => {
+    const src = readFileSync('components/RespuestasDeLaGuia.tsx', 'utf8');
+    expect(src).not.toMatch(/fetch\(|\/api\//);
   });
 });

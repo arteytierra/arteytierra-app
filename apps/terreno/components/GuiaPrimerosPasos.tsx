@@ -7,6 +7,7 @@ import {
   estaHecho, paraQue, pasoActual, pasoSiguiente, type HechosDelProyecto,
 } from '@/lib/primerosPasos';
 import { useTextos } from '@/lib/contextoIdioma';
+import { RespuestasDeLaGuia } from './RespuestasDeLaGuia';
 
 /**
  * La solapa «Guía» del panel flotante: los primeros pasos, en el orden de la
@@ -136,6 +137,8 @@ export function GuiaPrimerosPasos({ hechos, presentando, onPresentada, onAbrir, 
           </button>
         )}
       </div>
+
+      <RespuestasDeLaGuia key={paso.id} paso={paso} onAbrir={onAbrir} />
 
       <a href="/guia" target="_blank" rel="noopener" className="inline-block text-[11px] text-ink-700/60 underline hover:text-ink-950">
         {t('Abrir la guía de uso')}

@@ -7702,6 +7702,14 @@ export const en: Catalogo = {
     'Open the guide and the assistant',
   'Guía y asistente: clic para abrir, arrastrá para mover':
     'Guide and assistant: click to open, drag to move',
+  'El asistente contesta con lo que la app ya calculó de este predio. Para que la respuesta sirva, todavía falta:':
+    'The assistant answers with what the app has already calculated for this site. For the answer to be useful, this is still missing:',
+  'Alcanza con una de estas herramientas.':
+    'One of these tools is enough.',
+  'Las herramientas de este paso':
+    'The tools in this step',
+  'Para contestar sobre este predio todavía falta calcular: {faltan}.':
+    'To answer about this site, these still need to be calculated: {faltan}.',
   'Achicar al logo':
     'Shrink to the logo',
   'Ocultar: vuelve con el logo de la barra de la izquierda':
