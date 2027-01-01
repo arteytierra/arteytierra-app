@@ -130,6 +130,15 @@ poco. En orden:
    `_research/GLOSARIO_EN_ACEQUIA.md` y su tabla «Las que engañan»; después un
    informe entero con datos reales; después los paneles de represa, riego y
    pastoreo. **No hace falta leer las 7.300 entradas.**
+   **El paquete para mandarle está en `_research/PAQUETE_LECTOR_INGLES.md`**
+   (01/01/2027): siete preguntas y un informe entero de un predio inventado.
+   Faltan las capturas de los tres paneles, que las saca Jonatan; al final del
+   archivo dice cuáles, y ese bloque se borra antes de mandarlo.
+   **Generarlo mostró restos en castellano que ninguna prueba ve**, a corregir
+   antes de prender: los rumbos del viento (ONO), «s.n.m.», «c/8 d»,
+   «suministrado», los rubros del presupuesto, tres peldaños de la escala en la
+   etapa 1, y «Longitud» del lindero, que sale *Longitude* y es *Length* (pasa
+   también en Caminos: son dos sentidos con una sola clave).
 5. **Sesión — aplicar las correcciones**, primero al glosario y después al
    catálogo. **Trabado en el 3 y el 4**: sin lector no hay correcciones.
 6. **Ver los paneles con resultados en inglés**, que piden sesión. En local:
