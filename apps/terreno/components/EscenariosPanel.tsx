@@ -3,7 +3,7 @@
 import { formatearFechaHoraCorta } from '@arteytierra/i18n/fechas';
 import { useState } from 'react';
 import { Plus, Check, Trash2, PenLine, Copy, RefreshCw } from 'lucide-react';
-import { useTextos } from '@/lib/contextoIdioma';
+import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 export interface EscenarioMeta { id: string; nombre: string; creado: string }
 
@@ -19,6 +19,7 @@ interface Props {
 
 export function EscenariosPanel({ escenarios, activoId, onGuardarNuevo, onCargar, onActualizar, onRenombrar, onEliminar }: Props) {
   const t = useTextos();
+  const locale = useLocale();
   const [nuevo, setNuevo]       = useState('');
   const [editId, setEditId]     = useState<string | null>(null);
   const [editNom, setEditNom]   = useState('');
@@ -74,7 +75,7 @@ export function EscenariosPanel({ escenarios, activoId, onGuardarNuevo, onCargar
                         {activo && <span className="w-1.5 h-1.5 rounded-full bg-moss-600 shrink-0" />}
                         {esc.nombre}
                       </p>
-                      <p className="text-[9px] text-ink-700/45 font-mono">{formatearFechaHoraCorta(esc.creado)}</p>
+                      <p className="text-[9px] text-ink-700/45 font-mono">{formatearFechaHoraCorta(esc.creado, locale)}</p>
                     </div>
                     <button onClick={() => { setEditId(esc.id); setEditNom(esc.nombre); }} title={t('Renombrar')} className="shrink-0 text-ink-700/30 hover:text-moss-700 transition-colors"><PenLine className="w-3.5 h-3.5" /></button>
                     <button onClick={() => onEliminar(esc.id)} title={t('Eliminar')} className="shrink-0 text-ink-700/30 hover:text-clay-500 transition-colors"><Trash2 className="w-3.5 h-3.5" /></button>

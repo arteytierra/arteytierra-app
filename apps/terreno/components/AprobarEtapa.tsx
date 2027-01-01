@@ -46,7 +46,7 @@ export function AprobarEtapa({ estado, onAprobar }: Props) {
         <span>
           {t('Aprobada por {nombre} el {fecha}', {
             nombre: estado.nombre ?? '',
-            fecha:  estado.fecha ? fechaCorta(estado.fecha) : '',
+            fecha:  estado.fecha ? fechaCorta(estado.fecha, t) : '',
           })}
         </span>
       </div>

@@ -20,7 +20,7 @@ import type { Pin } from '@/lib/pines';
 import type { Camino } from '@/lib/caminos';
 import type { Sector } from '@/lib/sectores';
 import type { Plan } from '@/lib/entitlements';
-import { useFalla, useTextos } from '@/lib/contextoIdioma';
+import { useFalla, useLocale, useTextos } from '@/lib/contextoIdioma';
 
 /**
  * El motivo legible de cualquier error, en el idioma de la pantalla.
@@ -66,6 +66,7 @@ export function ProyectosPanel({
   sinTope = false,
 }: Props) {
   const t = useTextos();
+  const locale = useLocale();
   const falla = useFalla();
   const [proyectos, setProyectos]     = useState<Proyecto[]>([]);
   const [cargando, setCargando]       = useState(true);
@@ -476,7 +477,7 @@ export function ProyectosPanel({
                     {[
                       p.mojones.length === 1 ? t('1 mojón') : t('{n} mojones', { n: p.mojones.length }),
                       p.informe_publico ? t('compartido') : null,
-                      new Date(p.updated_at).toLocaleDateString(etiquetaIntl(), {
+                      new Date(p.updated_at).toLocaleDateString(etiquetaIntl(locale), {
                         day: '2-digit', month: '2-digit', year: '2-digit',
                       }),
                     ].filter(Boolean).join(' · ')}
