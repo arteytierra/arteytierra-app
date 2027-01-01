@@ -95,6 +95,21 @@ Fechadas, para que nadie las vuelva a preguntar.
 - **31/12/2026 — Términos y Privacidad quedan como borrador.** Todavía no pagó
   nadie. Los bloques que sacan la leyenda están listos en
   `_legal/landing-bloques-para-pegar.md` y se pegan cuando haya primer cobro.
+- **31/12/2026 — El catálogo de la vidriera suma lo nuevo.** Los avisos por
+  correo quedan **libres** (es el gancho que hace volver y cuesta un correo); la
+  aprobación de etapas es de **Profesional**, aun sabiendo que se la saca a
+  Personal, porque hoy no hay nadie pagando; el asistente lleva **tope mensual
+  por plan** —15 / 150 / 400 / 400 por cuenta, contando juntas las preguntas al
+  asistente y a la guía— y no se anuncia como ilimitado en ningún idioma; el
+  espejo de agua por satélite **se habilita**, y la entrada del catálogo se
+  publica recién cuando la pantalla abra de verdad. La bitácora quedó a medias:
+  «tope sólo para pagos», pendiente de confirmar en qué sentido.
+- **31/12/2026 — El remoto bueno de la landing es GitHub.** `origin` es
+  `github.com/arteytierra/acequia-landing`, rama `main`, al día con lo que hay en
+  disco (`748d8cda`). El remoto de chatgpt-team se sacó del clon: Jonatan no
+  desarrolla ahí. Ojo: el clon está parado en la rama `codex/vercel-foundation`,
+  que apunta al mismo commit que `main`; quien trabaje ahí que se pase a `main`
+  primero.
 
 ## Esperando una decisión de Jonatan
 
