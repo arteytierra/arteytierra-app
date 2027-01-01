@@ -177,6 +177,12 @@ informe leídos, y el resto después.
 
 ### Hallazgos anotados y sin arreglar
 
+- **La landing `acequia.app/en` está en inglés británico** y la app en estadounidense
+  desde el 01/01/2027. Vive en el repositorio `acequia-landing`, que desde acá no se
+  puede vigilar: ya estaba desincronizada en las funciones y ahora también en la
+  ortografía. Pendiente, sin dueño. Si cambian los términos de `TERMINOS_EN_EEUU.md`,
+  conviene hacer las dos cosas juntas.
+
 Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 
 - `components/SugerenciasPanel.tsx` no lo importa nadie y está en castellano fijo.
@@ -233,10 +239,10 @@ Fechadas, para que nadie las vuelva a preguntar.
 - **01/01/2027 — El inglés de acequia es estadounidense, `en-US`.** Reemplaza a la
   decisión de la mañana del mismo día, que era británico (`en-GB`). La cambió
   Jonatan, junto con querer prenderlo sin esperar al lector; llegó por la sesión
-  Orquestador. La etiqueta y el catálogo cambiaron juntos, porque declarar un inglés
+  Orquestador, **sin motivo registrado**: no lo dijo, no es que se haya perdido. La etiqueta y el catálogo cambiaron juntos, porque declarar un inglés
   y escribir otro es peor que cualquiera de los dos. `palabrasEn.test.ts` ahora
   prohíbe la grafía británica. Las unidades siguen siendo métricas. La landing
-  `acequia.app/en`, en otro repositorio, **sigue en británico**.
+  `acequia.app/en` **sigue en británico** (ver «Hallazgos anotados»).
 - **31/12/2026 — El remoto bueno de la landing es GitHub.** `origin` es
   `github.com/arteytierra/acequia-landing`, rama `main`, al día con lo que hay en
   disco (`748d8cda`). El remoto de chatgpt-team se sacó del clon: Jonatan no
