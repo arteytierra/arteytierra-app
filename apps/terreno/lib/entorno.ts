@@ -5,11 +5,9 @@
  * Orientativo — depende de la densidad de observaciones ciudadanas (iNaturalist,
  * eBird…) agregadas por GBIF.
  */
-import { formatearNumero } from '@arteytierra/i18n/numeros';
-import { oracion } from './aviso';
 import { Falla } from './falla';
 import type { Mojon } from './types';
-import { titulo, ubicacionTexto, type ContextoActual } from './contextoActual';
+import type { ContextoActual } from './contextoActual';
 
 export interface Ubicacion {
   localidad:    string | null;
@@ -57,7 +55,6 @@ export interface DatosEntorno {
   hongos:        number;
   amenazadas:    number;   // VU + EN + CR + NT
   especies_top:  Array<{ nombre: string; obs: number }>;   // nombre sin autor
-  resumen_texto: string[];
   fuente:        string;
 }
 
@@ -114,33 +111,9 @@ export async function obtenerEntorno(mojones: Mojon[]): Promise<DatosEntorno> {
   const amenazadas = ['CR', 'EN', 'VU', 'NT'].reduce((s, k) => s + (bio?.iucn?.[k] ?? 0), 0);
   const especies_top = (bio?.especies ?? []).map(e => ({ nombre: nombreLimpio(e.nombre), obs: e.obs }));
 
-  const resumen_texto: string[] = [];
   const u = json.ubicacion;
-  if (u) {
-    const partes = [u.localidad, u.departamento, u.provincia, u.pais].filter(Boolean);
-    if (partes.length) resumen_texto.push(`Ubicación: ${partes.join(', ')}.`);
-  }
-  if (bio && bio.total > 0) {
-    resumen_texto.push(`${formatearNumero(bio.total)} registros de biodiversidad en ${formatearNumero(radio_km)} km: ${formatearNumero(fauna)} de fauna, ${formatearNumero(flora)} de flora${hongos ? `, ${formatearNumero(hongos)} de hongos` : ''}.`);
-    if (amenazadas > 0) {
-      const criticas = ['CR', 'EN'].reduce((s, k) => s + (bio.iucn?.[k] ?? 0), 0);
-      resumen_texto.push(`${amenazadas} registros de especies con algún grado de amenaza (IUCN)${criticas ? `, ${criticas} en peligro o crítico` : ''}. Verificá presencia de especies protegidas antes de intervenir.`);
-    }
-  } else {
-    resumen_texto.push('Pocas o ninguna observación de biodiversidad en la zona (área poco muestreada). Sumá tus registros en iNaturalist/eBird.');
-  }
   const osm = json.osm;
-  if (osm) {
-    if (osm.areas_protegidas.length) resumen_texto.push(`Áreas protegidas cercanas: ${osm.areas_protegidas.slice(0, 3).join(', ')}.`);
-    if (osm.cursos_agua.length) resumen_texto.push(`Cursos de agua próximos: ${osm.cursos_agua.slice(0, 4).join(', ')}.`);
-  }
-
   const ctx = json.contexto_actual ?? null;
-  if (ctx?.consultado && ctx.presencias.length) {
-    const tres = ctx.presencias.slice(0, 3).map(p => `${oracion(titulo(p)).toLowerCase()} ${oracion(ubicacionTexto(p))}`);
-    resumen_texto.push(`Actividad e infraestructura mapeadas en ${formatearNumero(ctx.radio_km)} km: ${tres.join('; ')}.`);
-  }
-
   return {
     ubicacion: u ?? null,
     biodiversidad: bio,
@@ -148,7 +121,6 @@ export async function obtenerEntorno(mojones: Mojon[]): Promise<DatosEntorno> {
     contexto_actual: ctx,
     radio_km,
     fauna, flora, hongos, amenazadas, especies_top,
-    resumen_texto,
     fuente: FUENTE_ENTORNO,
   };
 }

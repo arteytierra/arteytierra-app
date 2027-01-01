@@ -83,8 +83,8 @@ const pares = Object.entries(en);
 
 describe('el catálogo inglés', () => {
   it('SIGUE APAGADO AUNQUE ESTÉ ENTERO', () => {
-    // Antes de prenderlo faltan las seis oraciones con número adentro que lista
-    // `_research/PLAN_INGLES_ACEQUIA.md`, una lectura corrida y alguien del oficio.
+    // Antes de prenderlo falta que lo lea alguien del oficio con inglés nativo:
+    // `_research/PLAN_INGLES_ACEQUIA.md`, fase 5.
     expect(LOCALES_CON_INTERFAZ).not.toContain('en');
   });
 

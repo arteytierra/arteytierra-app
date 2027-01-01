@@ -139,7 +139,6 @@
  *   vía `lib/keylineGeometria.ts`: el techo de la mitad de la pendiente y la
  *   regla de la directriz nueva.
  */
-import { formatearNumero } from '@arteytierra/i18n/numeros';
 import { elevEnGrilla, pasoEfectivoM, type GrillaElevacion } from './grillaElevacion';
 import { flujoD8 } from './cuencaHidro';
 import {
@@ -377,7 +376,6 @@ export interface CantidadesCamellon {
   surco_m: number;
   /** Jornadas de seis horas de una yunta, como rango publicado. */
   jornadasYunta: { min: number; max: number };
-  nota: string;
 }
 
 /**
@@ -410,8 +408,6 @@ export function cantidadesCamellon(p: {
       min: r1(p.superficie_ha / JORNADA_YUNTA_HA_MAX),
       max: r1(p.superficie_ha / JORNADA_YUNTA_HA_MIN),
     },
-    nota: `Con un paso de ${coma(paso_m)} m son ${formatearNumero(surcoPorHa)} m de surco por hectárea. `
-      + `El camellón dura ${VIDA_CAMELLON_ANIOS_MIN} a ${VIDA_CAMELLON_ANIOS_MAX} años antes de rehacerse.`,
   };
 }
 
@@ -651,7 +647,6 @@ export interface UnidadDeDrenaje {
   /** El paso con el que se midió la deriva, que es el del DEM y no el del surco. */
   pasoMedicion_m: number;
   offsets: OffsetGuia[];
-  nota: string;
 }
 
 /**
@@ -695,17 +690,9 @@ export function anchoUnidadDeDrenaje(
   const ancho = izq + der;
   const camellones = Math.floor(ancho / pasoSurco);
 
-  const nota = ancho <= 0
-    ? 'La deriva saca al surco de la banda en el primer paso medible del modelo de elevación: la línea guía '
-      + 'no admite paralelas acá, y cada tanda de camellones necesita su propia guía replanteada.'
-    : `Se pueden correr camellones hasta ${coma(r1(ancho))} m a los costados de la línea guía —${coma(r1(izq))} m `
-      + `de un lado y ${coma(r1(der))} m del otro— antes de que la deriva saque el surco de la banda. `
-      + `Son ${camellones} camellones de ${coma(pasoSurco)} m, y en ese límite va el desagüe de parcela: el `
-      + 'estándar pide empezar de una directriz nueva, no seguir derecho.';
-
   return {
     ancho_m: r1(ancho), ancho_izquierda_m: r1(izq), ancho_derecha_m: r1(der),
-    camellones, motivo, pasoMedicion_m: r1(pasoMed), offsets, nota,
+    camellones, motivo, pasoMedicion_m: r1(pasoMed), offsets,
   };
 }
 

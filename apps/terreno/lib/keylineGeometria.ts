@@ -100,7 +100,7 @@
  *   · USDA NRCS, Conservation Practice Standard 386 «Field Border»,
  *     NHCP, enero 2024.
  */
-import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { PIE_M, PULGADA_M } from './represaDiseno';
 import type { GrupoHidro } from './cuenca';
 import type { Aviso } from './aviso';
@@ -372,7 +372,8 @@ export interface Headland {
   /** Lo que acequia propone: el extremo bajo de la banda, redondeado al metro. */
   sugerido_m: number;
   fuente: string;
-  nota: string;
+  /** El mínimo lo pone el borde de lote y no la maniobra. */
+  mandaBordeDeLote: boolean;
 }
 
 /**
@@ -399,12 +400,7 @@ export function headland(p: { anchoImplemento_m: number; tambienBordeDeLote?: bo
     max_m: Math.round(max_m * 10) / 10,
     sugerido_m,
     fuente: FUENTE_PAVLOV,
-    nota: manda
-      ? `Con un implemento de ${formatearNumero(ancho)} m la maniobra pide de ${formatearDecimales(min_m, 0)} a ${formatearDecimales(max_m, 0)} m, pero `
-        + 'como esta franja también va a hacer de borde de lote manda el mínimo de 30 pies (9,1 m) del estándar '
-        + 'de borde de lote.'
-      : `Con un implemento de ${formatearNumero(ancho)} m la franja de maniobra va de ${formatearDecimales(min_m, 0)} a ${formatearDecimales(max_m, 0)} m. `
-        + 'El headland va en el borde del área y también entre conjuntos de patrones.',
+    mandaBordeDeLote: manda,
   };
 }
 

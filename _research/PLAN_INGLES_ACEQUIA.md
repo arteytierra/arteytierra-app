@@ -55,11 +55,13 @@ La misma prueba dibuja el informe en inglés y lo compara cifra por cifra con el
 castellano. Lo que un motor ya había escrito se da vuelta en el borde, una sola vez
 (`reescribirNumero`); pasarle un número que ya está en inglés lo arruina.
 
-Queda para la fase 3, porque el número está adentro de una oración que hay que traducir
-igual: el criterio de confort del alero, la nota del paso de camellones, la de la franja de maniobra
-del Keyline, la fuente del clima corregido por altura, la del suelo cuando el píxel es
-vecino, y el resumen del entorno. En inglés saldrían a la castellana: hay que pasarlas a
-plantilla con datos antes de prenderlo.
+Quedaban seis oraciones con el número adentro, y el mismo día se buscó quién las
+mostraba. **Cuatro no llegaban a ninguna pantalla**: el criterio de confort del alero, la
+nota del paso de camellones, la de la franja de maniobra del Keyline y el resumen del
+entorno. Se sacaron, con una quinta del mismo caso (la nota del ancho de la unidad de
+drenaje). Las otras dos —la fuente del clima corregido por altura y la del suelo cuando el
+píxel es vecino— ya se decían por `lib/fuenteDicha.ts` con el número dado vuelta, y ahora
+hay una prueba en inglés que lo exige.
 
 ### 2. El glosario
 
@@ -131,6 +133,17 @@ de más.
 Una pasada leyendo únicamente el inglés, sin el castellano al lado: en portugués, así
 aparecieron 192 textos para corregir que ninguna prueba veía. Después, la app en local,
 pantalla por pantalla.
+
+**Hecha el 31/12/2026, salvo los paneles con resultados.** Se leyeron las 7.378 entradas y
+se corrigieron 63: calcos del castellano («the series brings»), «relief» donde va «terrain»,
+la marca con mayúscula. Dos eran errores también en castellano y en portugués: el *keypoint*
+estaba definido al revés («de cóncavo a convexo»; es donde el fondo del valle deja de bajar
+empinado y se suaviza) y los usos del sol decían «al norte» en los dos hemisferios. Mirando
+la app aparecieron tres textos fuera del catálogo: el botón ORTO, los créditos del relieve en
+la guía y el mes de la fecha del plano, que salía en castellano.
+
+Se recorrieron las siete páginas públicas y los paneles del mapa. **Los análisis piden sesión**, así
+que los paneles con resultados no se vieron en inglés: eso lo mira Jonatan, o el lector.
 
 ### 5. Un lector del oficio, y prender
 

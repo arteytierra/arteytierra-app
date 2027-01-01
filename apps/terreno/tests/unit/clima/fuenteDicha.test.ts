@@ -15,6 +15,7 @@ import { calibrarExtremos } from '@/lib/climaCalibracionSerie';
 import type { Extremos } from '@/lib/climaExtremos';
 import { decirFuente } from '@/lib/fuenteDicha';
 import { fuenteSoilGrids, fuenteSsurgo } from '@/lib/suelos';
+import { oracionEn } from '@/lib/textos';
 import { textos, traducirAviso } from '@/lib/textos/servidor';
 
 const pt = textos('pt');
@@ -97,6 +98,24 @@ describe('la fuente que arman los motores', () => {
     expect(enPortugues(calibrada!)).toContain('CHIRPS ~5 km (43 anos)');
     expect(enPortugues(masFrio!)).toMatch(/\(-\d,\d °C\)/);
     expect(enPortugues(masCalor!)).toMatch(/\(\+\d,\d °C\)/);
+  });
+});
+
+describe('en inglés', () => {
+  const en = textos('en');
+  const enIngles = (f: string) => decirFuente(f, a => oracionEn(en, a));
+
+  it('NO QUEDA NADA EN CASTELLANO, NI LA COMA DECIMAL', async () => {
+    for (const f of await fuentesDeLosMotores()) {
+      expect(enIngles(f), f).not.toMatch(CASTELLANO);
+      expect(enIngles(f), f).not.toMatch(/\d,\d{1,2}\b/);
+    }
+  });
+
+  it('la corrección por altura y el píxel vecino llevan punto decimal', async () => {
+    const fuentes = (await fuentesDeLosMotores()).map(enIngles);
+    expect(fuentes.filter(f => /\([+-]\d\.\d\s°C\)/.test(f))).toHaveLength(2);
+    expect(fuentes.some(f => /2\.4\skm/.test(f))).toBe(true);
   });
 });
 

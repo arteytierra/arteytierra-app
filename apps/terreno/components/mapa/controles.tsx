@@ -276,7 +276,7 @@ export function BarraEstado({
       </button>
       <button onClick={onToggleOrtho} title={t('Modo ortogonal 90° (F8)')}
         className={`${tog} ${orthoActivo ? 'bg-moss-700 text-bone-50' : 'text-bone-50/40 hover:bg-ink-800'}`}>
-        ORTO
+        {t('ORTO')}
       </button>
 
       {/* Entrada dinámica de medidas (solo dibujando/midiendo) */}

@@ -126,7 +126,7 @@
  * fuente que `solar.ts` publicaba como «ángulo óptimo».
  */
 
-import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
+import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { declinacion, posicionSolar } from './arco_solar';
 import type { Aviso } from './aviso';
 import { AZIMUT_DE_RUMBO, RUMBOS } from './viento';
@@ -436,7 +436,6 @@ export interface PeriodoSobrecalentado {
   indices: number[];
   /** El mes de mayor exceso, o `null` si ninguno pasa el límite. */
   mes_pico: number | null;
-  criterio: string;
   fuente: string;
   advertencias: Aviso[];
 }
@@ -513,7 +512,6 @@ export function periodoSobrecalentado(
     meses,
     indices,
     mes_pico,
-    criterio: `Máxima media del mes por encima de Tcomf + ${formatearNumero(BANDA_80_C / 2)} °C, con Tcomf = ${formatearNumero(ADAPTATIVO_PENDIENTE)}·Tmedia + ${formatearNumero(ADAPTATIVO_CONSTANTE_C)} °C`,
     fuente: FUENTE_ADAPTATIVO,
     advertencias,
   };

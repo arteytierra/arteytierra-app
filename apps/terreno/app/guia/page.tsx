@@ -524,7 +524,7 @@ export default async function GuidePage() {
                   </span>
                 </div>
                 <p className="text-ink-700/70 mt-1 text-sm leading-relaxed">{tg(TERRITORIO_DEM[f] ?? '')}</p>
-                <p className="text-ink-700/50 mt-1 text-xs leading-relaxed">{CREDITO_RELIEVE[f]}</p>
+                <p className="text-ink-700/50 mt-1 text-xs leading-relaxed">{t(CREDITO_RELIEVE[f])}</p>
               </div>
             ))}
           </div>

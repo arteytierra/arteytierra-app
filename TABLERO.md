@@ -51,9 +51,10 @@ Lo que dejó la sesión larga antes de cerrarse:
 - **Antes de traducir:** buscar claves castellanas usadas con dos sentidos (ya
   pasó con *Cota*, *Espejo* y *Entrada*), siglas escritas a mano en el JSX y
   expresiones regulares que leen texto traducido.
-- **Antes de prender `'en'`:** pasar a plantilla con datos los seis textos que
-  lista la fase 1 del plan, leer el inglés solo de corrido (fase 4) y que lo lea
-  alguien del oficio (fase 5).
+- **Antes de prender `'en'`:** falta que lo lea alguien del oficio (fase 5) y mirar
+  en inglés los paneles con resultados, que piden sesión. Los seis textos y la
+  lectura corrida quedaron hechos el 31/12. Para verlo en local: `'en'` en
+  `LOCALES_CON_INTERFAZ`, sin commitearlo, y `ENABLE_LOCALES=pt,en` al levantar.
 - **El Asistente del agua se arrastra** desde el 31/12 (`hooks/useVentanaFlotante.ts`,
   que sirve para cualquier otro panel). Se acuerda del lugar entre visitas; de si
   estaba abierto, no: eso nunca se guardó y al recargar arranca cerrado, para no
@@ -170,8 +171,8 @@ práctica de la idea 1; el semáforo es la otra.
 
 ## Encargos abiertos
 
-- **acequia — los seis textos con el número adentro**, a plantilla con datos (fase 1
-  del plan), y después la lectura corrida del inglés. Es lo que falta para prenderlo.
+- **acequia — el lector del oficio para el inglés** (fase 5 del plan). Lo elige
+  Jonatan; es lo que falta para prenderlo, junto con ver los paneles con resultados.
 - **acequia — la guía adentro del panel del asistente.** Publicada el 31/12/2026: dos solapas, «Guía» y «Preguntar»; ocho pasos que salen de
   `PRIMEROS_PASOS` en `lib/guia.ts` y los lee también `/guia`; sabe en qué paso está
   el proyecto (`lib/primerosPasos.ts`). Que alguien ya la vio se guarda en los

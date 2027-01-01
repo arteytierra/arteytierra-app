@@ -14,6 +14,7 @@
  * usa el correo de los avisos, escrito en un solo idioma.
  */
 import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
+import { etiquetaIntl, type Locale } from '@arteytierra/i18n/config';
 
 /**
  * Enteros, y `diaCorto` abrevia el nombre **ya traducido**: el martes es «mar» en
@@ -75,4 +76,14 @@ export function fechaCorta(iso: string, t: Traductor = interpolar): string {
  */
 export function diaYMes(guardado: string, t: Traductor = interpolar): string {
   return guardado.replace(/[a-z]{3}$/, mes => t(mes));
+}
+
+/**
+ * La fecha con que arranca el rótulo del plano. En inglés va con el mes en
+ * letras: «1/2/2026» es enero o febrero según de qué país sea el que lo lee.
+ */
+export function fechaDelRotulo(hoy: Date, locale: Locale): string {
+  return locale === 'en'
+    ? hoy.toLocaleDateString(etiquetaIntl(locale), { day: 'numeric', month: 'short', year: 'numeric' })
+    : hoy.toLocaleDateString(etiquetaIntl(locale));
 }

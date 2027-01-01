@@ -322,6 +322,15 @@ describe('las tablas de rótulos del sol', () => {
   });
 });
 
+describe('los usos del sol no suponen el hemisferio', () => {
+  it.each([-54.8, -34.6, -24, 24, 40, 60])('a %s° de latitud no nombran un rumbo', lat => {
+    // En el hemisferio norte las ventanas al norte son las de la sombra.
+    for (const u of calcularSolar(lat, -64)!.interpretacion.usos_optimos) {
+      expect(u).not.toMatch(/norte|sur|orientación [NS]/i);
+    }
+  });
+});
+
 describe('lo que el motor NO traduce', () => {
   it('LAS SIETE FUENTES SALEN EN CASTELLANO, PORQUE SON CITAS', () => {
     const ba = controlSolar(-34.6, -58.5, BA_TMEAN, BA_TMAX, 1.5, { meridiano: -45 })!;

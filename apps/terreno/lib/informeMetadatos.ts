@@ -406,7 +406,7 @@ export const FORMAS = {
       ubicacion: 'objeto|nulo', biodiversidad: 'objeto|nulo',
       osm: 'objeto|nulo',
       radio_km: 'numero', fauna: 'numero', flora: 'numero', hongos: 'numero',
-      amenazadas: 'numero', resumen_texto: 'lista', fuente: 'texto',
+      amenazadas: 'numero', fuente: 'texto',
       especies_top: {
         cada: { exige: { nombre: 'texto', obs: 'numero' } },
       },

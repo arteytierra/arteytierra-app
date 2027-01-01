@@ -24,6 +24,7 @@ const PROHIBIDAS: { palabra: string; porque: string }[] = [
   { palabra: '(?<!intellectual )property', porque: 'arrastra la propiedad legal: «site»' },
   { palabra: 'acequias', porque: 'es la marca; la de riego es «earth channel»' },
   { palabra: '(?:the|an) acequia(?! (?:watermark|report|account|team))', porque: 'la marca va sin artículo' },
+  { palabra: '(?<!organisms, |terrain )reliefs?(?! maps)', porque: 'el relieve es «terrain»; queda en los cinco factores de Jenny y en «relief maps»' },
   { palabra: 'ET[PR]', porque: 'las siglas cambian: «PET» y «AET»' },
 ];
 
@@ -38,6 +39,10 @@ describe('el inglés no usa palabras que dicen otra cosa', () => {
   it.each(PROHIBIDAS)('$palabra: $porque', ({ palabra }) => {
     const re = new RegExp(`(?<!\\p{L})(?:${palabra})(?!\\p{L})`, 'iu');
     expect(Object.values(en).filter(t => re.test(prosa(t)))).toEqual([]);
+  });
+
+  it('LA MARCA VA EN MINÚSCULA, también al empezar la oración', () => {
+    expect(Object.values(en).filter(t => /\bAcequia\b/.test(prosa(t)))).toEqual([]);
   });
 
   it('LA ORTOGRAFÍA ES LA BRITÁNICA', () => {

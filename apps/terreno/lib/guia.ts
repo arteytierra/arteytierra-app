@@ -722,7 +722,7 @@ export const GLOSARIO: TerminoGlosario[] = [
   { termino: 'Curva Número (CN)', definicion: 'Método que combina tipo de suelo y cobertura para estimar cuánto de una lluvia escurre y cuánto infiltra.' },
   { termino: 'Tormenta de diseño', definicion: 'La lluvia contra la que dimensionás la obra, elegida por período de retorno: «la que se repite una vez cada diez años».' },
   { termino: 'Caudal pico', definicion: 'El máximo instantáneo de esa crecida. Es lo que define el vertedero, no el volumen total.' },
-  { termino: 'Keyline y keypoint', definicion: 'El keypoint es el punto donde el valle cambia de cóncavo a convexo. Las líneas clave arrancan ahí y llevan agua del valle hacia las lomas.' },
+  { termino: 'Keyline y keypoint', definicion: 'El keypoint es el punto donde el fondo del valle deja de bajar empinado y se suaviza. Las líneas clave arrancan ahí y llevan agua del valle hacia las lomas.' },
   { termino: 'Swale', definicion: 'Zanja a nivel con camellón, hecha para frenar el agua e infiltrarla en la ladera en vez de dejarla correr.' },
   { termino: 'Zonas 0 a 5', definicion: 'Ordenamiento por frecuencia de visita: la 0 es la casa, la 5 es el monte al que casi no vas. Ahorra caminatas y define qué se pone dónde.' },
   { termino: 'Sector', definicion: 'Una energía que entra al predio desde afuera y no se controla: sol, viento, fuego, ruido, inundación. Se diseña para recibirla o para desviarla.' },

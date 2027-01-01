@@ -1,8 +1,9 @@
 'use client';
 
 import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
-import { etiquetaIntl, DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
+import { DEFAULT_LOCALE, type Locale } from '@arteytierra/i18n/config';
 import { formatearFechaHoraCorta } from '@arteytierra/i18n/fechas';
+import { fechaDelRotulo } from '@/lib/fechaCorta';
 import dynamic from 'next/dynamic';
 import { useState, useReducer, useCallback, useMemo, useEffect, useRef } from 'react';
 import {
@@ -395,7 +396,7 @@ export function MapaTerrenoApp({
   const [mostrarAptitud, setMostrarAptitud] = useState(false);
 
   // ─── Rótulo de plano ──────────────────────────────────────────────────────
-  const [rotulo,        setRotulo]        = useState<Rotulo>({ nombre: '', propietario: '', ubicacion: '', fecha: new Date().toLocaleDateString(etiquetaIntl()), escala: '', autor: '' });
+  const [rotulo,        setRotulo]        = useState<Rotulo>({ nombre: '', propietario: '', ubicacion: '', fecha: fechaDelRotulo(new Date(), locale), escala: '', autor: '' });
   const [rotuloVisible, setRotuloVisible] = useState(false);
 
   // ─── Documento de diseño con historial (undo/redo) ───────────────────────

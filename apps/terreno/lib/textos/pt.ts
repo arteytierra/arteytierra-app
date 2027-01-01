@@ -379,6 +379,7 @@ export const pt: Catalogo = {
   'yeomans capas': 'yeomans camadas',
   'Activar / desactivar SNAP': 'Ativar / desativar SNAP',
   'f3 imán': 'f3 ima',
+  'ORTO': 'ORTO',
   'Activar / desactivar ORTO': 'Ativar / desativar ORTO',
   'Vista': 'Exibição',
   'Mostrar panel de Capas': 'Mostrar painel de Camadas',
@@ -1523,8 +1524,8 @@ export const pt: Catalogo = {
   'Secado solar de alimentos y semillas': 'Secagem solar de alimentos e sementes',
   'Calentador solar de agua (termotanque)': 'Aquecedor solar de água (boiler)',
   'Paneles fotovoltaicos para autoconsumo': 'Painéis fotovoltaicos para autoconsumo',
-  'Invernadero solar pasivo con orientación N': 'Estufa solar passiva com orientação N',
-  'Diseño de espacios con ventanas al norte': 'Projeto de espaços com janelas ao norte',
+  'Invernadero solar pasivo orientado al sol del mediodía': 'Estufa solar passiva voltada para o sol do meio-dia',
+  'Diseño de espacios con ventanas al sol del mediodía': 'Projeto de espaços com janelas para o sol do meio-dia',
   'Paneles FV con seguidor o ángulo optimizado': 'Painéis FV com rastreador ou ângulo otimizado',
   'Cría de aves con aprovechamiento solar (pollos pastoriles)':
     'Criação de aves com aproveitamento solar (frangos de pasto)',
@@ -7275,8 +7276,8 @@ export const pt: Catalogo = {
   'El máximo instantáneo de esa crecida. Es lo que define el vertedero, no el volumen total.':
     'O máximo instantâneo dessa cheia. É o que define o vertedouro, não o volume total.',
   'Keyline y keypoint': 'Keyline e keypoint',
-  'El keypoint es el punto donde el valle cambia de cóncavo a convexo. Las líneas clave arrancan ahí y llevan agua del valle hacia las lomas.':
-    'O keypoint é o ponto onde o vale muda de côncavo para convexo. As linhas-chave arrancam de lá e levam água do vale para as elevações.',
+  'El keypoint es el punto donde el fondo del valle deja de bajar empinado y se suaviza. Las líneas clave arrancan ahí y llevan agua del valle hacia las lomas.':
+    'O keypoint é o ponto onde o fundo do vale deixa de descer íngreme e se suaviza. As linhas-chave arrancam de lá e levam água do vale para as elevações.',
   'Swale': 'Swale',
   'Zanja a nivel con camellón, hecha para frenar el agua e infiltrarla en la ladera en vez de dejarla correr.':
     'Vala em nível com camalhão, feita para frear a água e infiltrá-la na encosta em vez de deixá-la correr.',

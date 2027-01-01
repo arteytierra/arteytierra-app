@@ -189,8 +189,9 @@ const USOS = {
   secado:       'Secado solar de alimentos y semillas',
   termotanque:  'Calentador solar de agua (termotanque)',
   fvAutoconsumo: 'Paneles fotovoltaicos para autoconsumo',
-  invernadero:  'Invernadero solar pasivo con orientación N',
-  ventanas:     'Diseño de espacios con ventanas al norte',
+  // Sin nombrar el norte: en el otro hemisferio el sol del mediodía está al sur.
+  invernadero:  'Invernadero solar pasivo orientado al sol del mediodía',
+  ventanas:     'Diseño de espacios con ventanas al sol del mediodía',
   fvSeguidor:   'Paneles FV con seguidor o ángulo optimizado',
   aves:         'Cría de aves con aprovechamiento solar (pollos pastoriles)',
 } as const;

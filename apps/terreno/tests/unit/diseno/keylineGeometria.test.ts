@@ -243,13 +243,13 @@ describe('headland', () => {
     const h = headland({ anchoImplemento_m: 3, tambienBordeDeLote: true });
     expect(h.min_m).toBeCloseTo(6, 6);
     expect(h.sugerido_m).toBe(9);        // 30 pies = 9,14 m
-    expect(h.nota).toMatch(/30 pies/);
+    expect(h.mandaBordeDeLote).toBe(true);
   });
 
   it('con un implemento grande manda el implemento y no el borde de lote', () => {
     const h = headland({ anchoImplemento_m: 6, tambienBordeDeLote: true });
     expect(h.sugerido_m).toBe(12);
-    expect(h.nota).not.toMatch(/30 pies/);
+    expect(h.mandaBordeDeLote).toBe(false);
   });
 
   it('un ancho inválido cae a 3 m en vez de devolver NaN', () => {
