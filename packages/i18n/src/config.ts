@@ -35,11 +35,14 @@ export const LOCALE_LABELS: Record<Locale, string> = {
  * que usa `Intl` para formatear números y fechas.
  *
  * El `es-AR` no es decorativo: en es-AR el punto separa los miles y la coma
- * es el decimal, y en en-US es al revés. Ver `numeros.ts`.
+ * es el decimal, y en inglés es al revés. Ver `numeros.ts`.
+ *
+ * El inglés es británico porque así está escrito el catálogo de acequia. El
+ * sitio no lee esta tabla para el suyo: se declara `en-US` por su cuenta.
  */
 export const LOCALE_NATIVE_TAGS: Record<Locale, string> = {
   es: 'es-AR',
-  en: 'en-US',
+  en: 'en-GB',
   fr: 'fr-FR',
   pt: 'pt-BR',
 };

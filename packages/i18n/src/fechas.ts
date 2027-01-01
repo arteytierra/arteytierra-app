@@ -1,7 +1,7 @@
 /**
  * Fechas y mayúsculas, que también dependen del idioma.
  *
- * Una fecha corta en castellano es `28/11/26` y en inglés `11/28/26`: el mismo
+ * Una fecha corta en castellano es `28/11/26` y en `en-US` `11/28/26`: el mismo
  * string con los campos permutados, y nada avisa. El mes largo cambia de
  * palabra, y `toLocaleLowerCase` cambia de reglas —en turco la `I` baja a `ı`,
  * que es otra letra—.
@@ -14,7 +14,7 @@
 
 import { DEFAULT_LOCALE, etiquetaIntl, type Locale } from './config';
 
-/** «28 de noviembre de 2026» · «November 28, 2026». */
+/** «28 de noviembre de 2026» · «28 November 2026». */
 export function formatearFechaLarga(
   fecha: Date | number | string,
   locale: Locale = DEFAULT_LOCALE,
@@ -27,7 +27,7 @@ export function formatearFechaLarga(
   });
 }
 
-/** «28/11, 16:55» · «11/28, 04:55 PM». Día, mes, hora y minuto con dos dígitos. */
+/** «28/11, 04:55 p. m.» · «28/11, 16:55». Día, mes, hora y minuto con dos dígitos. */
 export function formatearFechaHoraCorta(
   fecha: Date | number | string,
   locale: Locale = DEFAULT_LOCALE,

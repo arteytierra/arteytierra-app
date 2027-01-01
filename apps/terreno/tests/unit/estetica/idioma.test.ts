@@ -95,7 +95,7 @@ describe('la etiqueta del idioma vive en @arteytierra/i18n y en ningún otro lad
 
   it('LAS CUATRO ETIQUETAS SALEN DE etiquetaIntl', () => {
     expect(etiquetaIntl('es')).toBe('es-AR');
-    expect(etiquetaIntl('en')).toBe('en-US');
+    expect(etiquetaIntl('en')).toBe('en-GB');
     expect(etiquetaIntl('fr')).toBe('fr-FR');
     expect(etiquetaIntl('pt')).toBe('pt-BR');
     expect(etiquetaIntl()).toBe('es-AR');

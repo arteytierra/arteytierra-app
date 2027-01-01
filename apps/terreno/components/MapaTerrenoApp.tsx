@@ -2767,7 +2767,7 @@ export function MapaTerrenoApp({
   // Exporta #print-capture-root a PNG vía html-to-image; el nombre sale del
   // título de captura y los errores se muestran en el modal compartido.
   const { guardandoPng, handleGuardarPng } = useCapturaPng(
-    capturaTitulo,
+    capturaTitulo, locale,
     (mensaje) => setModal({ type: 'alert', message: t(mensaje) }),
   );
 

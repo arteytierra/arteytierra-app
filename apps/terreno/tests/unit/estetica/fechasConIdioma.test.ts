@@ -16,13 +16,13 @@ function pantallas(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.posix.join(dir, e.name);
     if (e.isDirectory()) return p === 'app/api' ? [] : pantallas(p);
-    return p.endsWith('.tsx') ? [p] : [];
+    return /\.tsx?$/.test(p) ? [p] : [];
   });
 }
 
 describe('las fechas de las pantallas dicen en qué idioma van', () => {
   it('NINGUNA SE ESCRIBE SIN PASAR EL IDIOMA', () => {
-    const archivos = [...pantallas('components'), ...pantallas('app')];
+    const archivos = [...pantallas('components'), ...pantallas('app'), ...pantallas('hooks')];
     expect(archivos.length).toBeGreaterThan(50);
     const culpables = archivos.flatMap((p) =>
       (fs.readFileSync(p, 'utf8').match(SIN_IDIOMA) ?? []).map((m) => `${p}: ${m}`),

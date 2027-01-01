@@ -28,7 +28,7 @@ frente. La rutina está en la skill `orquestador`.
 
 | Frente | Worktree / rama | Estado al 31/12/2026 |
 |---|---|---|
-| **acequia (app)** | `acequia` · `claude/acequia` | **Sesión activa desde el 01/01/2027**, con el encargo del inglés. Espera dos respuestas del Orquestador: `en-GB` y el idioma del informe compartido. El satélite sigue pendiente. |
+| **acequia (app)** | `acequia` · `claude/acequia` | **Sesión activa desde el 01/01/2027**, con el encargo del inglés. Espera a Jonatan por dos cosas: el idioma del informe compartido y el lector. El satélite sigue pendiente. |
 | **WEBS** | `arranque-arte-tierra-webs-c33984` | Sesión en pausa desde el 28/12. Punta `7db93d03`, mergeada. |
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
@@ -119,11 +119,9 @@ El catálogo está entero y leído de corrido, pero **ningún nativo ni nadie de
 oficio leyó una línea**. Ése es el único bloqueo real; el código que falta es
 poco. En orden:
 
-1. **Sesión — la etiqueta de idioma: va a `en-GB`.** Jonatan lo decidió el
-   01/01/2027. El catálogo ya está escrito en británico, así que se corrige la
-   etiqueta y no los términos. **Medido y sin tocar todavía**: el Orquestador
-   pidió saber qué rompe antes del cambio. No toca `arteytierra.org/en` y son
-   dos tests, no uno; el detalle está en el hallazgo de abajo.
+1. ~~**Sesión — la etiqueta de idioma**~~ **Hecho el 01/01/2027: es `en-GB`.**
+   `arteytierra.org/en` sigue declarándose `en-US` con fechas americanas, y es a
+   propósito: no lee la tabla compartida, lo tiene escrito en sus archivos.
 2. ~~**Sesión — las fechas que no reciben el idioma**~~ **Hecho el 01/01/2027.**
    Eran tres: también la de `AprobarEtapa.tsx`, que ve el cliente en el informe
    compartido. `fechasConIdioma.test.ts` cubre todas las pantallas.
@@ -164,24 +162,16 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 - `packages/types/src/domain.ts` declara `Locale` aparte — es una segunda fuente.
 - Los formularios se vacían cuando falla el envío.
 - La sala de clases en vivo se muestra y debería poder ocultarse.
-- **`en: 'en-US'` en `packages/i18n/src/config.ts`, con el catálogo escrito en
-  inglés británico.** Las fechas largas salen «January 1, 2027» y
-  `lib/fechaCorta.ts:88` arma una fecha numérica mes/día/año, que un británico
-  lee al revés. **Pasarlo a `en-GB` no cambia nada en `arteytierra.org/en`**: el
-  sitio reexporta la tabla y no la usa; tiene `en-US` escrito a mano en
-  `ScriptArranque.tsx`, `lib/courses/formato.ts`, `lib/certificates/index.ts`,
-  `en/becas` y `en/blog`. Con la tabla cambiada, sus 438 tests pasan. En acequia
-  fallan **dos**: `idioma.test.ts:98` y `fechaDelRotulo.test.ts:9`, que pasa de
-  «Feb 1, 2026» a «1 Feb 2026». Los números salen iguales.
-- El nombre del PNG (`useCapturaPng.ts:53`) no recibe el idioma. Es menor.
 - **`/informe/<token>` toma el idioma del navegador.** Está exento del portón a
   propósito, así que el día que se prenda el inglés un cliente con el navegador
   en inglés va a recibir el informe en inglés sin que nadie lo haya elegido. Es
   la superficie a cuidar antes de prenderlo, no la app. **Ya pasa hoy con el
-  portugués.** Propuesta del 01/01/2027, **sin hacer y esperando el sí**: que lo
+  portugués.** Propuesta del 01/01/2027, **en curso:
+  Jonatan la aprobó**: que lo
   elija el dueño al compartir y quede en `metadatos.informe_idioma`, sin
   migración, porque `informe_por_token` ya devuelve los metadatos; un informe sin
-  la clave sale en castellano. Tres cosas que no se ven a primera vista: cada
+  la clave sale en castellano, incluidos los enlaces que ya están afuera. La
+  variante es que los enlaces viejos sigan con el idioma del navegador. Tres cosas que no se ven a primera vista: cada
   guardado reescribe `metadatos` entero, así que la clave tiene que entrar en el
   `useMemo` de `MapaTerrenoApp` y volver al cargar, o se pierde; el título lo pone
   `app/informe/layout.tsx` por su lado con el idioma del navegador; y

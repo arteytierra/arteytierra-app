@@ -42,7 +42,7 @@ análisis. El **fetch real suele vivir en el panel** correspondiente, no acá.
 | Hook | Qué hace |
 |---|---|
 | `useCadSnap.ts` | Puntos y segmentos candidatos de snap para el CAD (alimenta a `CadInteractivo`). Importa `SnapSegmento` de MapLeaflet. |
-| `useCapturaPng.ts` | Export del mapa a PNG (`html-to-image` sobre `#print-capture-root`). Interfaz angosta: recibe `capturaTitulo` + `onError` (en ref para preservar memoización). |
+| `useCapturaPng.ts` | Export del mapa a PNG (`html-to-image` sobre `#print-capture-root`). Interfaz angosta: recibe `capturaTitulo` + `locale` + `onError` (en ref para preservar memoización). |
 | `useAutosave.ts` | Autoguardado local del proyecto (mojones + metadatos + título). Envuelve `@/lib/autosave`. |
 
 > Nota: `useHistory.ts` (undo/redo genérico) vive en **`lib/`**, no acá.

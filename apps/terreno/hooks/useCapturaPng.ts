@@ -1,7 +1,8 @@
 'use client';
 
-import { etiquetaIntl } from '@arteytierra/i18n/config';
+import type { Locale } from '@arteytierra/i18n/config';
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { fechaDelRotulo } from '@/lib/fechaCorta';
 
 /** En castellano, que es la clave del catálogo: la traduce quien arma el cartel. */
 export const FALLA_CAPTURA = 'No se pudo guardar la imagen. Usá el botón "Imprimir" y guardá como PDF.';
@@ -11,14 +12,14 @@ export const FALLA_CAPTURA = 'No se pudo guardar la imagen. Usá el botón "Impr
  * mapa) con `html-to-image`, descartando los controles de Leaflet y lo marcado
  * como `.no-print`, y dispara la descarga nombrada por el título de captura.
  *
- * Interfaz angosta: recibe el `capturaTitulo` (nombre de archivo) y un `onError`
- * para avisar si la captura falla; el error se mantiene en un ref para no
- * recrear `handleGuardarPng` si el caller pasa una arrow inline (misma
- * memoización que antes: sólo depende de `capturaTitulo` y `guardandoPng`).
+ * Interfaz angosta: recibe el `capturaTitulo` (nombre de archivo), el `locale`
+ * con que se escribe la fecha del nombre y un `onError` para avisar si la
+ * captura falla; el error se mantiene en un ref para no recrear `handleGuardarPng` si el caller pasa una arrow inline (misma
+ * memoización que antes: sólo depende de `capturaTitulo`, `guardandoPng` y `locale`).
  *
  * Extraído de `MapaTerrenoApp` (Fase 1, etapa 5). No cambia comportamiento.
  */
-export function useCapturaPng(capturaTitulo: string, onError: (mensaje: string) => void) {
+export function useCapturaPng(capturaTitulo: string, locale: Locale, onError: (mensaje: string) => void) {
   const [guardandoPng, setGuardandoPng] = useState(false);
 
   const onErrorRef = useRef(onError);
@@ -50,7 +51,7 @@ export function useCapturaPng(capturaTitulo: string, onError: (mensaje: string) 
       });
       const a = document.createElement('a');
       a.href = dataUrl;
-      a.download = `${capturaTitulo || 'mapa'}-${new Date().toLocaleDateString(etiquetaIntl()).replace(/\//g, '-')}.png`;
+      a.download = `${capturaTitulo || 'mapa'}-${fechaDelRotulo(new Date(), locale).replace(/\//g, '-')}.png`;
       a.click();
     } catch (e) {
       onErrorRef.current(FALLA_CAPTURA);
@@ -58,7 +59,7 @@ export function useCapturaPng(capturaTitulo: string, onError: (mensaje: string) 
     } finally {
       setGuardandoPng(false);
     }
-  }, [capturaTitulo, guardandoPng]);
+  }, [capturaTitulo, guardandoPng, locale]);
 
   return { guardandoPng, handleGuardarPng };
 }
