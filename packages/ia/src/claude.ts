@@ -32,18 +32,17 @@ export interface ClaudeMessage {
   content: string;
 }
 
+/**
+ * No hay `temperature` ni `effort`: qué acepta cada modelo cambia, el que corre
+ * lo decide `ANTHROPIC_MODEL`, y uno que sobre hace que la API rechace el pedido
+ * entero con un 400. Un parámetro nuevo va solo, en su propio commit.
+ */
 export interface OpcionesClaude {
   system: string;
   messages: ClaudeMessage[];
   model?: string;
   /** Tope de lo que escribe, y lo que el modelo piensa antes también cuenta. */
   maxTokens?: number;
-  /**
-   * Cuánto piensa antes de contestar. Sin esto va el del modelo, que es alto.
-   *
-   * No hay `temperature`: desde Sonnet 5 la API contesta 400 si se la mandan.
-   */
-  esfuerzo?: 'low' | 'medium' | 'high';
   /**
    * Guarda `system` en el caché de la API por cinco minutos.
    *
@@ -98,7 +97,6 @@ export async function askClaude(opts: OpcionesClaude): Promise<string> {
     body: JSON.stringify({
       model,
       max_tokens: opts.maxTokens ?? 1024,
-      ...(opts.esfuerzo ? { output_config: { effort: opts.esfuerzo } } : {}),
       system: opts.cachear
         ? [
             { type: 'text', text: opts.system, cache_control: { type: 'ephemeral' } },

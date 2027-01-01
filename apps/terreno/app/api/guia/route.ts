@@ -66,7 +66,6 @@ export async function POST(req: Request) {
       systemVariable: dondeEstaLaPersona(paso),
       cachear: true,
       messages: [...historial, { role: 'user', content: pregunta }],
-      esfuerzo: 'low',
       maxTokens: 4096,
       timeoutMs: 45_000,
     });

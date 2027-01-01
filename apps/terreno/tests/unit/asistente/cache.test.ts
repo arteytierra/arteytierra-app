@@ -40,8 +40,11 @@ describe('lo que se le manda a la API', () => {
     ]);
   });
 
-  it('NO MANDA temperature: Sonnet 5 contesta 400 y el asistente no anda', async () => {
-    expect((await pedido({ esfuerzo: 'low' })).cuerpo).not.toHaveProperty('temperature');
+  // Un campo que el modelo configurado no acepta hace que la API rechace el
+  // pedido entero: con `effort` el asistente dejó de contestar en producción.
+  it('MANDA SÓLO ESTOS CAMPOS: ni temperature ni output_config', async () => {
+    const { cuerpo } = await pedido({ cachear: true, systemVariable: 'PASO' });
+    expect(Object.keys(cuerpo).sort()).toEqual(['max_tokens', 'messages', 'model', 'system']);
   });
 
   it('deja en el log cuánto leyó del caché, y nada de lo preguntado', async () => {

@@ -410,6 +410,14 @@ Las del repo están en `CLAUDE.md`. Éstas salieron del trabajo diario y no est�
   **Falta esa comprobación**: pide la clave nueva y una sesión.
 - **Sonnet 5 contesta 400 si le mandan `temperature`**, y `askClaude` la mandaba siempre:
   con la clave renovada el asistente iba a seguir sin contestar. Se sacó el 01/01/2027.
+- **Un parámetro de la API que la tarea no pide no se toca.** El 01/01/2027 el encargo
+  era cachear, y el mismo commit (`2ca96a75`) agregó `effort`: el modelo configurado no
+  lo acepta («This model does not support the effort parameter») y el asistente dejó de
+  contestar en producción. `ANTHROPIC_MODEL` pisa el modelo por defecto del paquete, así
+  que la documentación del modelo por defecto no dice qué corre: lo dice la API. Un
+  cambio en la forma del pedido va en su propio commit, avisado antes. `temperature`
+  también salió por documentación y no por haberla visto fallar; no se repuso porque un
+  pedido sin ella lo aceptan todos.
 - **No regenerar `claves.json` ni editar `pt.ts`** mientras haya traducciones
   numeradas sin cargar: cambian los índices.
 - **Turbo da falso verde por caché**: `--force`, y leer «7 successful, 7 total».
