@@ -7648,6 +7648,11 @@ export const en: Catalogo = {
     'It reads what acequia already calculated for this site and cites the module behind every number. It does not calculate, estimate or size any works.',
 
   // ── La guía de primeros pasos ──────────────────────────────────────────────
+  'Buscando en la guía…': 'Searching the guide…',
+  'Preguntar cómo se usa la app': 'Ask how to use the app',
+  '¿Cómo importo mi plano?': 'How do I import my plan?',
+  'Explica cómo se usa la app. Para hablar de los números de este predio está la solapa Preguntar.':
+    'It explains how to use the app. To talk about the numbers of this site there is the Ask tab.',
   'Guía': 'Guide',
   '¿Ya conocés acequia?': 'Do you already know acequia?',
   'Si es tu primera vez, te acompaño paso a paso: del mapa vacío al informe.':

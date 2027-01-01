@@ -8924,6 +8924,11 @@ export const pt: Catalogo = {
     'Lê o que acequia já calculou para esta propriedade e cita o módulo de cada número. Não calcula, não estima e não dimensiona obra.',
 
   // ── La guía de primeros pasos ──────────────────────────────────────────────
+  'Buscando en la guía…': 'Procurando no guia…',
+  'Preguntar cómo se usa la app': 'Perguntar como se usa o app',
+  '¿Cómo importo mi plano?': 'Como importo minha planta?',
+  'Explica cómo se usa la app. Para hablar de los números de este predio está la solapa Preguntar.':
+    'Explica como se usa o app. Para falar dos números desta propriedade existe a aba Perguntar.',
   'Guía': 'Guia',
   '¿Ya conocés acequia?': 'Você já conhece acequia?',
   'Si es tu primera vez, te acompaño paso a paso: del mapa vacío al informe.':

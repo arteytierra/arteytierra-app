@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { PRIMEROS_PASOS, ROTULO_HERRAMIENTA, type IdPaso, type PrimerPaso } from '@/lib/guia';
 import {
@@ -23,9 +23,11 @@ interface Props {
   presentando: boolean;
   onPresentada: (conoce: boolean) => void;
   onAbrir: (destino: PrimerPaso['abre']) => void;
+  /** El campo para preguntar, si hay quien conteste. */
+  children?: ReactNode;
 }
 
-export function GuiaPrimerosPasos({ hechos, presentando, onPresentada, onAbrir }: Props) {
+export function GuiaPrimerosPasos({ hechos, presentando, onPresentada, onAbrir, children }: Props) {
   const t = useTextos();
   const actual = pasoActual(hechos);
   /** El paso que la persona fue a mirar, y cuál era el actual en ese momento. */
@@ -138,6 +140,8 @@ export function GuiaPrimerosPasos({ hechos, presentando, onPresentada, onAbrir }
       <a href="/guia" target="_blank" rel="noopener" className="inline-block text-[11px] text-ink-700/60 underline hover:text-ink-950">
         {t('Abrir la guía de uso')}
       </a>
+
+      {children}
     </div>
   );
 }

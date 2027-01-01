@@ -172,13 +172,14 @@ práctica de la idea 1; el semáforo es la otra.
 
 - **acequia — los seis textos con el número adentro**, a plantilla con datos (fase 1
   del plan), y después la lectura corrida del inglés. Es lo que falta para prenderlo.
-- **acequia — la guía adentro del panel del asistente.** Publicada la primera mitad
-  el 31/12/2026: dos solapas, «Guía» y «Preguntar»; ocho pasos que salen de
+- **acequia — la guía adentro del panel del asistente.** Publicada el 31/12/2026: dos solapas, «Guía» y «Preguntar»; ocho pasos que salen de
   `PRIMEROS_PASOS` en `lib/guia.ts` y los lee también `/guia`; sabe en qué paso está
   el proyecto (`lib/primerosPasos.ts`). Que alguien ya la vio se guarda en los
   metadatos de la cuenta de Supabase (`acequia_guia_vista`): **no hizo falta la
-  migración 0075**, que sigue libre. Falta la otra cabeza: preguntarle a la guía
-  cómo se usa la app, con su propio prompt. Validarla en `/mapa` es de Jonatan.
+  migración 0075**, que sigue libre. A la guía también se le pregunta cómo se usa
+  la app: es otro prompt y otra ruta (`/api/guia`), que no recibe el análisis y por
+  eso no puede decir un número del predio. Usa la bandera del asistente. **Falta que
+  Jonatan la valide en `/mapa`**, con una pregunta de verdad incluida.
 
 ## De su puño y letra
 

@@ -7,9 +7,10 @@ import type { ClaudeMessage } from '@arteytierra/ia/claude';
 import { useVentanaFlotante } from '@/hooks/useVentanaFlotante';
 import { useTextos } from '@/lib/contextoIdioma';
 import type { PrimerPaso } from '@/lib/guia';
-import type { HechosDelProyecto } from '@/lib/primerosPasos';
+import { pasoActual, type HechosDelProyecto } from '@/lib/primerosPasos';
 import { marcarGuiaVista } from '@/lib/guiaCuenta';
 import { GuiaPrimerosPasos } from './GuiaPrimerosPasos';
+import { PreguntaALaGuia } from './PreguntaALaGuia';
 import { Isotipo } from './Isotipo';
 
 /**
@@ -100,6 +101,7 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
   const [solapa, setSolapa] = useState<'guia' | 'preguntar'>('guia');
   const [presentando, setPresentando] = useState(primeraVez);
   const [turnos, setTurnos] = useState<Turno[]>([]);
+  const [charlaGuia, setCharlaGuia] = useState<ClaudeMessage[]>([]);
   const [pregunta, setPregunta] = useState('');
   const [esperando, setEsperando] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -242,7 +244,7 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
       </header>
 
       {solapa === 'guia' ? (
-        <div role="tabpanel" className="flex-1 overflow-y-auto max-h-[26rem] px-3 py-3 text-sm">
+        <div role="tabpanel" className="flex-1 overflow-y-auto max-h-[28rem] px-3 py-3 text-sm">
           <GuiaPrimerosPasos
             hechos={hechos}
             presentando={presentando}
@@ -252,7 +254,15 @@ export default function AsistenteDelAgua({ informe, proyectoId, hechos, primeraV
               if (!ventana.seMueve) setAbierto(false);
               onAbrir(destino);
             }}
-          />
+          >
+            {!noDisponible && (
+              <PreguntaALaGuia
+                paso={pasoActual(hechos).id}
+                charla={charlaGuia} onCharla={setCharlaGuia}
+                onApagado={() => setNoDisponible(true)}
+              />
+            )}
+          </GuiaPrimerosPasos>
         </div>
       ) : (<>
       <div role="tabpanel" className="flex-1 overflow-y-auto max-h-[22rem] px-3 py-2 space-y-3 text-sm">

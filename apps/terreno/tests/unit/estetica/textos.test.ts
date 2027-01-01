@@ -241,6 +241,7 @@ const TRADUCIDOS = [
   'components/MarcaCastellano.tsx',
   'components/AsistenteDelAgua.tsx',
   'components/GuiaPrimerosPasos.tsx',
+  'components/PreguntaALaGuia.tsx',
   'components/AsientosEstudio.tsx',
   'components/SuscribirConfirm.tsx',
   // Y los paneles de /mapa que seguían en castellano, con sus motores.
@@ -299,6 +300,7 @@ const TRADUCIDOS = [
   'lib/rateLimit.ts',
   'app/api/asientos/route.ts',
   'app/api/asistente/route.ts',
+  'app/api/guia/route.ts',
   'app/api/bioma/route.ts',
   'app/api/canjear/route.ts',
   'app/api/clima-diario/indices/route.ts',
