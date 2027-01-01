@@ -28,7 +28,7 @@ frente. La rutina está en la skill `orquestador`.
 
 | Frente | Worktree / rama | Estado al 31/12/2026 |
 |---|---|---|
-| **acequia (app)** | `acequia` · `claude/acequia` | Sesión nueva desde el 31/12. Hechas la casilla del titular, el inglés (entero y apagado) y el catálogo de planes del 01/01/2027. |
+| **acequia (app)** | `acequia` · `claude/acequia` | **Sin sesión viva.** La segunda se archivó el 01/01/2027 al 91 % de su ventana, con todo publicado. Traspaso abajo: queda el satélite. |
 | **WEBS** | `arranque-arte-tierra-webs-c33984` | Sesión en pausa desde el 28/12. Punta `7db93d03`, mergeada. |
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
@@ -64,6 +64,54 @@ Lo que dejó la sesión larga antes de cerrarse:
   cada script lleva escrita la ruta del worktree viejo.
 - **El portugués está completo y prendido** desde el 31/12. Falta que lo lea
   alguien del oficio, empezando por el glosario.
+
+### acequia (app) — traspaso del 01/01/2027
+
+La segunda sesión se cerró al 91 % de su ventana, con el tramo cerrado y nada
+sin publicar. Lo que hizo: panel arrastrable, semáforo de Keyline, GEM-15, la
+guía de primeros pasos, el inglés leído de corrido, el catálogo con lo nuevo y
+sus topes, y las migraciones **0075, 0076 y 0077 aplicadas** (la próxima libre
+es la 0078).
+
+**Lo único a medias es el satélite**, y arranca por Jonatan:
+
+1. Abrir `/bitacora` con una cuenta Personal o superior y un predio con
+   polígono. Tienen que aparecer los dos paneles con fechas y valores: el agua
+   (`/api/satelite`) y la vegetación (`/api/satelite/vegetacion`).
+2. Si no aparecen: **404** = la bandera no vale `true` exacto, o el deployment
+   es anterior a la variable. **«No está configurada todavía»** = falta una
+   credencial *o* Copernicus rechazó el token, porque el código contesta lo
+   mismo en los dos casos: hay que buscar en el log de Vercel
+   `[satelite] el token del CDSE falló con`. **«Rechazó las credenciales»** =
+   401/403 de la API de estadística, ya con token. **429** = cuota del mes.
+3. Comprobar que una fecha con nubes dice «tapado» y no cero, y contrastar los
+   valores con un predio conocido: un espejo que exista, y un techo metálico,
+   que se puede confundir con agua.
+4. Mirar qué ve una cuenta Semilla en `/bitacora`, que ahora es libre: las rutas
+   le contestan 403 y **no está verificado si la pantalla lo explica o tira un
+   error pelado**.
+5. **Recién ahí el catálogo.** `analisis.satelite` todavía no existe como
+   función: hoy las dos rutas piden `analisis.cobertura`. Hay que sumarla en
+   `AcequiaFeature`, `ACEQUIA_FEATURES` (personal) y la vitrina, en
+   `BENEFICIO_FEATURE` (`lib/entitlements.ts`), en `ROTULO_FEATURE`
+   (`lib/guia.ts`), en `pt` y `en`, y pasar las dos rutas a pedirla, con test.
+   La salvedad tiene que decir las tres cosas: nubes, 0,1 ha de mínimo y la
+   confusión con techos metálicos o nieve. Antes de escribirla, releer
+   `_research/fuentes-suelo-clima/global/copernicus-sentinel2-agua.md`.
+
+Además, **cinco cosas que sólo se pueden mirar con sesión real** y que validá
+Jonatan: `/mapa` con Semilla en un predio de más de 0,5 ha (candado de
+topografía y relieve propio), `/bitacora` con Semilla (contador y aviso del
+tope), un informe compartido (el botón de aprobar sólo si el dueño es
+Profesional o Estudio), y una respuesta de verdad del asistente — el contador
+mensual se probó contra la base, no desde la app.
+
+**La landing quedó con la copia vieja del catálogo.** Se regenera allá con
+`npm run planes:traer`, en `github.com/arteytierra/acequia-landing`, rama
+`main`.
+
+Elección de la sesión, por si Jonatan la quiere cambiar: el contador mensual de
+preguntas **se renueva el día 1 en UTC**.
 
 ### Hallazgos anotados y sin arreglar
 
@@ -249,6 +297,23 @@ Las del repo están en `CLAUDE.md`. Éstas salieron del trabajo diario y no est�
   viva**: no tocarlo.
 - `vercel link` baja un `.env.local` con token: no usarlo. El conector MCP de
   Vercel da 404 para «terreno»; el CLI anda.
+- **El conector MCP de Supabase no siempre corre SQL.** En algunas sesiones sólo
+  trae cuadernos y diagnósticos. El camino que anda es el CLI:
+  `npx supabase db push --remote` (pide `--yes`, y el sí de Jonatan para *esa*
+  migración), `migration list --remote` para ver qué está aplicado y
+  `db query --remote --read-only` para leer. El CLI además estampa la fila con
+  el **número** del archivo, así que no deja la deriva del timestamp.
+- **Antes de ensayar una migración, mirá cuál es la última aplicada.** Un ensayo
+  sobre una base que ya tiene el cambio no prueba nada: parece que pasó.
+- **Después de un push, mirá la hora de creación del deployment.** El primer id
+  «nuevo» puede ser de un commit anterior. `_research/herramientas/compuerta/dominios.sh`
+  espera a que los dos dominios cambien de verdad.
+- Un archivo nuevo con `t()` se suma a la lista de
+  `tests/unit/estetica/textos.test.ts`, y sus textos van en `pt` y `en`. Ahí un
+  `console.warn` escrito como oración también falla.
+- **`MapaTerrenoApp.tsx` va por 4.190 líneas y el test corta en 4.200.** Lo
+  próximo que se sume tiene que ir afuera.
+- `git add` con `[token]` en la ruta pide `--literal-pathspecs`.
 
 ---
 
