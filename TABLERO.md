@@ -28,7 +28,7 @@ frente. La rutina está en la skill `orquestador`.
 
 | Frente | Worktree / rama | Estado al 31/12/2026 |
 |---|---|---|
-| **acequia (app)** | `acequia` · `claude/acequia` | Sesión nueva desde el 31/12. Hechas la casilla del titular, el inglés (entero y apagado) y el catálogo de planes del 01/01/2027. Espera aplicar las migraciones 0075 y 0076. |
+| **acequia (app)** | `acequia` · `claude/acequia` | Sesión nueva desde el 31/12. Hechas la casilla del titular, el inglés (entero y apagado) y el catálogo de planes del 01/01/2027. |
 | **WEBS** | `arranque-arte-tierra-webs-c33984` | Sesión en pausa desde el 28/12. Punta `7db93d03`, mergeada. |
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
@@ -117,6 +117,11 @@ Fechadas, para que nadie las vuelva a preguntar.
   y se abría igual. La regla está en `lib/relieve/topeDeMuestra.ts`. El relieve
   guardado no se borra: quien baja de plan deja de verlo.
 
+- **01/01/2027 — Migraciones 0075 y 0076 aplicadas en producción**, con el sí de
+  Jonatan y ensayadas antes. La base rechaza aprobar una etapa si el dueño no
+  tiene Profesional, y el tope mensual del asistente ya cuenta. La próxima libre
+  es la 0077; aplicarla se pregunta.
+
 ## Esperando una decisión de Jonatan
 
 Nada de esto avanza sin él. El detalle largo del producto está en
@@ -126,11 +131,6 @@ Nada de esto avanza sin él. El detalle largo del producto está en
   Sin verificar en qué quedó.
 - **DEM**: faltan Noruega, Austria y Portugal. Uruguay ya está en producción.
 - **Rotar la service-role key.**
-- **Aplicar las migraciones 0075 y 0076**, escritas y sin correr en ninguna base.
-  La 0075 hace que la base rechace aprobar etapas si el dueño no tiene
-  Profesional; hasta entonces sólo lo corta la pantalla. La 0076 cuenta las
-  preguntas al asistente; hasta entonces **no hay tope mensual**. La app funciona
-  igual sin las dos. La próxima libre es la 0077.
 - **Satélite**: falta la credencial. En el proyecto `terreno` de Vercel,
   `CDSE_CLIENT_ID` y `CDSE_CLIENT_SECRET` primero, después `SATELITE_ENABLED`
   con el valor exacto `true`, y volver a publicar. Una sola cuenta del
