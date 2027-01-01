@@ -16,6 +16,7 @@ import {
 import { idiomaDeRenderizado } from '@/lib/i18n';
 import { textos } from '@/lib/textos/servidor';
 import { rico, type TraductorRico } from '@/lib/enfasis';
+import { PROVEEDOR } from '@/lib/titular';
 import { ScriptIdioma } from '@/components/ScriptIdioma';
 import type { Metadata } from 'next';
 import type { Traductor } from '@arteytierra/i18n/catalogo';
@@ -600,7 +601,7 @@ export default async function GuidePage() {
             {t('Aplicarlo en el mapa')}
           </Link>
           <a
-            href="mailto:info@arteytierra.org?subject=Consulta%20sobre%20acequia"
+            href={`mailto:${PROVEEDOR.email}?subject=Consulta%20sobre%20acequia`}
             className="border-bone-200 text-ink-700 hover:border-moss-500 rounded-lg border bg-white px-5 py-3 text-sm font-semibold transition-colors"
           >
             {t('Preguntar por una fuente')}

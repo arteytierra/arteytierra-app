@@ -26,8 +26,8 @@
  *    texto legal que decidió Jonatan el 12/12/2026, cuando mandó traducir el
  *    contrato. Borrarla por error es perder la decisión, así que está fijada.
  * 5. **Que el correo salga de una sola fuente.** `/terminos` y `/privacidad`
- *    lo tenían escrito a mano —`info@arteytierra.org`, tres veces entre las
- *    dos— al lado de `PROVEEDOR.email`, que es el mismo dato. Ahora sale de
+ *    lo tenían escrito a mano, tres veces entre las
+ *    dos, al lado de `PROVEEDOR.email`, que es el mismo dato. Ahora sale de
  *    `lib/titular.ts` en los cuatro lugares.
  */
 import { describe, it, expect } from 'vitest';

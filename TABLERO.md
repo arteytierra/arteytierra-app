@@ -28,7 +28,7 @@ frente. La rutina está en la skill `orquestador`.
 
 | Frente | Worktree / rama | Estado al 31/12/2026 |
 |---|---|---|
-| **acequia (app)** | `arranque-acequia-bb4563` · `claude/acequia-portugues-motores` | Sesión cerrada el 31/12. Worktree limpio, todo publicado. Sigue la tanda 3 del inglés. |
+| **acequia (app)** | `acequia` · `claude/acequia` | Sesión nueva desde el 31/12. La casilla del titular, hecha. En curso la tanda 3 del inglés. |
 | **WEBS** | `arranque-arte-tierra-webs-c33984` | Sesión en pausa desde el 28/12. Punta `7db93d03`, mergeada. |
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
@@ -80,12 +80,10 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 
 Fechadas, para que nadie las vuelva a preguntar.
 
-- **31/12/2026 — La casilla que manda es `info.arteytierra@gmail.com`.** El sitio
-  ya la usa en 26 archivos. Quedan tres lugares con la del dominio, todos en
-  acequia: `apps/terreno/lib/titular.ts:47` (la fuente única, de donde salen las
-  páginas legales), el `mailto` de `apps/terreno/app/guia/page.tsx:603`, y el
-  `DESTINO_DEFAULT` de `apps/web/app/api/acequia/aviso-postulacion/route.ts:20`,
-  que apunta a `acequia.app@gmail.com`. → encargo abierto.
+- **31/12/2026 — La casilla que manda es `info.arteytierra@gmail.com`.** Hecho
+  el mismo día: sale de `apps/terreno/lib/titular.ts` para las legales y la guía,
+  y de `DESTINO_DEFAULT` para el aviso de postulación, que es el que corre porque
+  `ACEQUIA_AVISOS_EMAIL` no está cargada en Vercel.
 - **31/12/2026 — El CUIT no se purga de la historia de git.** Jonatan lo da por
   dato suyo y no secreto. `HEAD` sigue limpio igual: no se vuelve a escribir en
   una página pública ni en un archivo nuevo.
@@ -155,10 +153,6 @@ práctica de la idea 1, sin el semáforo.
 
 ## Encargos abiertos
 
-- **acequia — la casilla del titular.** Cambiar los tres lugares de la decisión
-  del 31/12 a `info.arteytierra@gmail.com`. El test
-  `apps/terreno/tests/unit/diseno/legalIdioma.test.ts` nombra la vieja en un
-  comentario: actualizarlo también. Compuerta completa antes de commitear.
 - **acequia — tanda 3 del inglés.** Ver el traspaso más arriba.
 
 ## De su puño y letra

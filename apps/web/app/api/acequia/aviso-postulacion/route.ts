@@ -17,7 +17,7 @@ export const runtime = 'nodejs';
  * anotada en la base.
  */
 
-const DESTINO_DEFAULT = 'acequia.app@gmail.com';
+const DESTINO_DEFAULT = 'info.arteytierra@gmail.com';
 
 function escapar(v: unknown): string {
   return String(v ?? '—').replace(/[<>&]/g, (c) => (c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&amp;'));

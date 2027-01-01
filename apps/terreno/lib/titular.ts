@@ -44,7 +44,7 @@ export const PROVEEDOR: Proveedor = {
   razonSocial: 'Jonatan Gabriel Palma',
   nombreComercial: 'Arte y Tierra',
   domicilio: 'San Marcos Sierras, Provincia de Córdoba, República Argentina',
-  email: 'info@arteytierra.org',
+  email: 'info.arteytierra@gmail.com',
   forma: 'persona_humana',
 };
 
