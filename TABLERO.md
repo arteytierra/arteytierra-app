@@ -100,21 +100,30 @@ Nada de esto avanza sin él. El detalle largo del producto está en
 
 - **`arteytierra.org/acequia`**: dijo que la descartaría si no afecta nada más.
   Sin verificar en qué quedó.
-- **El CLI de Supabase pesa 124 MB adentro del repo** y son cuatro archivos:
-  `supabase/1/supabase.exe` más su `.tar.gz`, el LICENSE y el README (§7 del
-  informe de PI). Nadie lo usa: las migraciones se aplican con `npx supabase` o
-  con el conector. Sacarlo de `HEAD` e ignorarlo achica cada clon y cada
-  worktree; la historia lo sigue teniendo.
 - **DEM**: faltan Noruega, Austria y Portugal. Uruguay ya está en producción.
 - **Rotar la service-role key.**
 - **Migración 0075** es la próxima libre; aplicarla se pregunta.
-- **Dos archivos siguen sin trackear en `apps/web/public/img`** —
-  `proyectos/alihuen/IMG_20240302_113305 (1).jpg` y
-  `servicios/Anteproyecto Lili.pdf`. Jonatan los creía borrados: existen. Viven
-  sólo en su máquina, así que borrarlos los pierde; o se mueven afuera del repo
-  o se commitean. Compresión de fotos esperando su OK.
+- Compresión de fotos esperando su OK.
 - Vercel Pro, dar de baja Formspree, el plugin de ActiveCampaign en
   `INVALID_CONFIG`, reconectar Zoom.
+
+## Lo que vive en el árbol y no debería
+
+Limpieza del 31/12/2026: salió el binario del CLI de Supabase (`supabase/1/`,
+124 MB, ya ignorado), se borró el `__pycache__` de `_research` y el
+`.vercelignore` suelto de la raíz —que ya rompió el deploy una vez y no se
+repone—, y se movieron afuera, a
+`C:\Arte y Tierra\_archivo\sacado-del-repo-2026-12-31\`, los dos archivos de
+`apps/web/public/img` y las tres planillas de leads que estaban en la raíz.
+
+Lo que **no** se tocó y conviene mirar alguna vez:
+
+- `_flyers/` (389 MB sólo en su `.claude/`, más unos 350 MB de piezas) es
+  trabajo real y su worktree tiene 6 commits sin mergear.
+- `catalogo-plantas-acuaticas/`, 66 MB sin trackear en la raíz: es la guía de 30
+  plantas acuáticas con sus generadores. Hay que decidir si entra al repo o sale.
+- Los `areas_*.txt` y `eco_*_geom.json` de `_research/fuentes-suelo-clima/global/`
+  son salidas de relevamiento: quedan como trazabilidad.
 
 ## Encargos abiertos
 
