@@ -106,7 +106,7 @@ export function SolarPanel({ mojones, datosClima, arcSolarVisible, onMostrarEnMa
           {/* Decía «óptimo» de un número sin fuente que era |lat| + 12. Ahora sale
               del ajuste publicado sobre PVWatts, y sigue siendo una estimación:
               dos ciudades a la misma latitud pueden diferir once grados. */}
-          <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Inclinación de panel estimada')}</p>
+          <p className="text-[10px] text-ink-700/75 mb-0.5">{t('Inclinación de panel estimada')}</p>
           <p className="font-mono text-base font-bold text-ink-900">{formatearNumero(solar.angulo_optimo_panel, locale)}°</p>
           <p className="text-[9px] text-ink-700/75">
             {/* Dos oraciones enteras y no una con un pedazo pegado: en otro
@@ -117,19 +117,19 @@ export function SolarPanel({ mojones, datosClima, arcSolarVisible, onMostrarEnMa
           </p>
         </div>
         <div className="bg-white rounded-xl border border-bone-200 p-2.5">
-          <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Orientación óptima')}</p>
+          <p className="text-[10px] text-ink-700/75 mb-0.5">{t('Orientación óptima')}</p>
           <p className="font-mono text-base font-bold text-ink-900">{t(solar.orientacion_optima)}</p>
           <p className="text-[9px] text-ink-700/75">{t('paneles, ventanas, invernáculos')}</p>
         </div>
         <div className="bg-white rounded-xl border border-bone-200 p-2.5">
-          <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Horas de luz máx.')}</p>
+          <p className="text-[10px] text-ink-700/75 mb-0.5">{t('Horas de luz máx.')}</p>
           <p className="font-mono text-base font-bold text-ink-900">{formatearNumero(solar.horas_luz_max, locale)} h</p>
           <p className="text-[9px] text-ink-700/75">
             {t('{mes} (solsticio de verano)', { mes: t(MESES[solar.mes_max_radiacion] ?? '') })}
           </p>
         </div>
         <div className="bg-white rounded-xl border border-bone-200 p-2.5">
-          <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Horas de luz mín.')}</p>
+          <p className="text-[10px] text-ink-700/75 mb-0.5">{t('Horas de luz mín.')}</p>
           <p className="font-mono text-base font-bold text-ink-900">{formatearNumero(solar.horas_luz_min, locale)} h</p>
           <p className="text-[9px] text-ink-700/75">
             {t('{mes} (solsticio de invierno)', { mes: t(MESES[solar.mes_min_radiacion] ?? '') })}
@@ -204,7 +204,7 @@ export function SolarPanel({ mojones, datosClima, arcSolarVisible, onMostrarEnMa
           <Map className="w-3.5 h-3.5" />
           {t('Arco solar en el mapa')}
         </p>
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">
           {t('Trayectoria del sol para solsticios y equinoccios, proyectada sobre el terreno. Mostrá cuándo y dónde entra luz a cada punto del predio en distintas épocas del año.')}
         </p>
         {/* Leyenda de colores */}

@@ -313,10 +313,10 @@ export function BalanceHidricoBloque({
           </div>
           <div className="flex items-baseline gap-2">
             <p className="font-mono text-sm font-bold text-moss-800">{t('{dias} días', { dias: periodo.dias })}</p>
-            <p className="text-[10px] text-ink-700/70">{t(rotuloDelPeriodo(periodo))}</p>
+            <p className="text-[10px] text-ink-700/75">{t(rotuloDelPeriodo(periodo))}</p>
           </div>
           {periodo.dias >= 365 ? (
-            <p className="text-[10px] text-ink-700/70 mt-1">{t('Sin riego, un cultivo puede crecer todo el año.')}</p>
+            <p className="text-[10px] text-ink-700/75 mt-1">{t('Sin riego, un cultivo puede crecer todo el año.')}</p>
           ) : periodo.tramos.length > 0 ? (
             <ul className="mt-1 space-y-0.5 text-[10px] text-ink-700/80">
               {/* El tramo se llama `tramo` y no `t`: el traductor se llama así,
@@ -332,7 +332,7 @@ export function BalanceHidricoBloque({
               </li>
             </ul>
           ) : (
-            <p className="text-[10px] text-ink-700/70 mt-1">
+            <p className="text-[10px] text-ink-700/75 mt-1">
               {periodo.dekadas_frias > 0
                 ? t('Sin período de crecimiento: cuando el agua alcanza hace demasiado frío, y cuando no hace frío el agua no alcanza.')
                 : t('Sin período de crecimiento de secano: la lluvia nunca llega a la mitad de la demanda.')}
@@ -425,7 +425,7 @@ export function BalanceHidricoBloque({
                 alCambiar={n => setAwcManual(n === null ? null : Math.max(0, n))}
                 className="w-16 px-1.5 py-0.5 text-right font-mono text-[11px] border border-bone-300 rounded"
               />
-              <span className="text-[10px] text-ink-700/60">mm</span>
+              <span className="text-[10px] text-ink-700/75">mm</span>
             </div>
           </div>
           <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
@@ -442,7 +442,7 @@ export function BalanceHidricoBloque({
         {/* ── Por qué ── */}
         <button
           onClick={() => setPorQue(v => !v)}
-          className="w-full flex items-center justify-center gap-1 pt-1 text-[10px] text-ink-700/60 hover:text-ink-700"
+          className="w-full flex items-center justify-center gap-1 pt-1 text-[10px] text-ink-700/75 hover:text-ink-700"
         >
           <Info className="w-3 h-3" />
           {t('Por qué estos números')}

@@ -212,7 +212,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                 ? <><span className="w-3.5 h-3.5 border-2 border-bone-50 border-t-transparent rounded-full animate-spin" />{t('Calculando cuenca…')}</>
                 : <><MousePointerClick className="w-3.5 h-3.5" />{modoActivo ? t('Hacé clic en el punto de salida…') : cuenca ? t('Marcar otra salida') : t('Marcar punto de salida')}</>}
             </button>
-            <p className="text-[10px] text-ink-700/55 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('Marcá dónde cierra la cuenca (donde iría la represa o el cruce de camino). El clic se ajusta al cauce más cercano y sube hasta la divisoria, aunque pase los límites del terreno.')}
             </p>
             {aviso && (
@@ -236,7 +236,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
               </p>
               {onUsarPoligono && (
                 poligonos.length === 0 ? (
-                  <p className="text-[10px] text-ink-700/55 leading-relaxed">
+                  <p className="text-[10px] text-ink-700/75 leading-relaxed">
                     {t('Dibujá un polígono con la herramienta de dibujo (o editá la calculada) y elegilo acá para usarlo como cuenca.')}
                   </p>
                 ) : (
@@ -338,7 +338,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                   que dimensiona swales y represas. Los desplegables siguen ahí
                   para pisarlos, pero dejaron de ser el punto de partida. */}
               <label className={auto ? 'block' : 'hidden'}>
-                <span className="text-[10px] text-ink-700/60 block mb-0.5">{t('Tormenta de diseño')}</span>
+                <span className="text-[10px] text-ink-700/75 block mb-0.5">{t('Tormenta de diseño')}</span>
                 <select
                   value={hidro.periodoRetorno}
                   onChange={e => onPeriodoRetorno(+e.target.value)}
@@ -548,7 +548,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <label className="text-[10px] text-ink-700/60 block">{label}</label>
+      <label className="text-[10px] text-ink-700/75 block">{label}</label>
       {children}
     </div>
   );
@@ -577,7 +577,7 @@ function Auto({ n, u, nota }: { n: string; u: string; nota: string }) {
     <div className="rounded bg-white/80 py-1.5 px-1">
       <div className="text-[14px] font-bold text-moss-800 tabular-nums leading-none">{n}</div>
       <div className="text-[9px] text-ink-700/75 mt-0.5 leading-tight">{u}</div>
-      <div className="text-[8px] text-ink-700/45 leading-tight">{nota}</div>
+      <div className="text-[8px] text-ink-700/75 leading-tight">{nota}</div>
     </div>
   );
 }

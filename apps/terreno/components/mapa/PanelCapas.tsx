@@ -87,7 +87,7 @@ function SelectorPaleta<K extends string>({ paletas, valor, onElegir }: {
                 activa ? 'ring-1 ring-moss-700' : 'opacity-55 hover:opacity-100'}`}
             >
               <span className="block h-2.5" style={{ background: gradienteCss(p.ramp) }} />
-              <span className="block px-0.5 text-[8px] leading-tight text-ink-700/70 truncate">{t(p.nombre)}</span>
+              <span className="block px-0.5 text-[8px] leading-tight text-ink-700/75 truncate">{t(p.nombre)}</span>
             </button>
           );
         })}
@@ -325,17 +325,17 @@ export function PanelCapas({
             las carpetas de trabajo. */}
         <div style={{ order: -1 }} className="px-3 pt-2 pb-1 flex items-center gap-1.5 border-b border-bone-100">
           <Mountain className="w-2.5 h-2.5 text-ink-700/40" />
-          <p className="text-[8px] font-bold uppercase tracking-widest text-ink-700/45 flex-1">{t('Análisis del mapa')}</p>
+          <p className="text-[8px] font-bold uppercase tracking-widest text-ink-700/75 flex-1">{t('Análisis del mapa')}</p>
           <button
             onClick={onAislarAnalisis}
             title={aislado === '__analisis__' ? t('Mostrar todo de nuevo') : t('Aislar: ver sólo el análisis (esconde tus carpetas)')}
-            className={`shrink-0 flex items-center gap-0.5 px-1 py-0.5 rounded text-[8px] font-semibold transition-colors ${aislado === '__analisis__' ? 'bg-moss-700 text-bone-50' : 'text-ink-700/40 hover:text-moss-700 hover:bg-bone-100'}`}
+            className={`shrink-0 flex items-center gap-0.5 px-1 py-0.5 rounded text-[8px] font-semibold transition-colors ${aislado === '__analisis__' ? 'bg-moss-700 text-bone-50' : 'text-ink-700/75 hover:text-moss-700 hover:bg-bone-100'}`}
           >
             <Target className="w-2.5 h-2.5" />
             {aislado === '__analisis__' ? t('Aislado') : t('Aislar')}
           </button>
         </div>
-        <p style={{ order: -1 }} className="px-3 pb-1 text-[8px] text-ink-700/35 italic leading-tight">
+        <p style={{ order: -1 }} className="px-3 pb-1 text-[8px] text-ink-700/75 italic leading-tight">
           {t('Arrastrá un análisis (escorrentías, erosión, swales…) a una de tus carpetas para archivarlo ahí.')}
         </p>
 
@@ -652,7 +652,7 @@ export function PanelCapas({
                 return (
                   <div key={cl.clase} className="flex items-baseline gap-2">
                     <span className="w-3 h-3 rounded-sm shrink-0 self-center" style={{ background: cl.color }} />
-                    <span className="text-[10px] text-ink-700/70 flex-1 min-w-0">
+                    <span className="text-[10px] text-ink-700/75 flex-1 min-w-0">
                       {t(cl.label)}
                       {p && <span className="block text-[9px] text-ink-700/75 tabular-nums leading-tight">
                         {p.veces_tolerancia >= 1
@@ -660,7 +660,7 @@ export function PanelCapas({
                           : t('{min}–{max} t/ha/año', { min: p.min_t_ha, max: p.max_t_ha })}
                       </span>}
                     </span>
-                    <span className="text-[10px] text-ink-700/50 tabular-nums shrink-0">{formatearNumero(r?.pct ?? 0, locale)}% · {formatearNumero(r?.ha ?? 0, locale)} ha</span>
+                    <span className="text-[10px] text-ink-700/75 tabular-nums shrink-0">{formatearNumero(r?.pct ?? 0, locale)}% · {formatearNumero(r?.ha ?? 0, locale)} ha</span>
                   </div>
                 );
               })}
@@ -821,7 +821,7 @@ export function PanelCapas({
         >
           <div className="flex items-center gap-2 pl-7 pr-3 py-1 pb-2">
             <span className="w-5 h-3 rounded-sm shrink-0 border-2" style={{ borderColor: '#D9A441', background: 'rgba(58,90,64,0.15)' }} />
-            <span className="text-[10px] text-ink-700/60">{t('Polígono del predio')}</span>
+            <span className="text-[10px] text-ink-700/75">{t('Polígono del predio')}</span>
           </div>
         </CapaGrupo>
         </div>{/* /terreno */}
@@ -874,7 +874,7 @@ export function PanelCapas({
         <div {...makeDrag('dibujos')}>
         <div className="px-3 pt-2 pb-1 flex items-center gap-1.5">
           <Layers className="w-2.5 h-2.5 text-ink-700/40" />
-          <p className="text-[8px] font-bold uppercase tracking-widest text-ink-700/45">{t('Tus capas')}</p>
+          <p className="text-[8px] font-bold uppercase tracking-widest text-ink-700/75">{t('Tus capas')}</p>
         </div>
         {capasOrdenadas.map((capa, idx, arr) => {
           type Fila = { id: string; tipo: TipoElementoCapa; label: string; swatch: React.ReactNode; onRen: (n: string) => void; onDel: () => void; pt: { lat: number; lng: number } | null };
@@ -979,7 +979,7 @@ export function PanelCapas({
                           value={capa.id}
                           onChange={e => onMoverElemento(fila.tipo, fila.id, e.target.value)}
                           title={t('Mover a otra carpeta')}
-                          className="shrink-0 text-[8px] bg-bone-50 border border-bone-200 rounded px-0.5 py-0 max-w-[56px] text-ink-700/70 focus:outline-none cursor-pointer"
+                          className="shrink-0 text-[8px] bg-bone-50 border border-bone-200 rounded px-0.5 py-0 max-w-[56px] text-ink-700/75 focus:outline-none cursor-pointer"
                           onClick={e => e.stopPropagation()}
                           onMouseDown={e => e.stopPropagation()}
                         >
@@ -1011,7 +1011,7 @@ export function PanelCapas({
                       value={capa.id}
                       onChange={e => e.target.value === '__analisis__' ? desvincularOverlay(o.key) : setOverlayFolder(prev => ({ ...prev, [o.key]: e.target.value }))}
                       title={t('Mover a otra carpeta o devolver al análisis')}
-                      className="shrink-0 text-[8px] bg-bone-50 border border-bone-200 rounded px-0.5 py-0 max-w-[56px] text-ink-700/70 focus:outline-none cursor-pointer"
+                      className="shrink-0 text-[8px] bg-bone-50 border border-bone-200 rounded px-0.5 py-0 max-w-[56px] text-ink-700/75 focus:outline-none cursor-pointer"
                       onClick={e => e.stopPropagation()}
                       onMouseDown={e => e.stopPropagation()}
                     >
@@ -1075,7 +1075,7 @@ export function PanelCapas({
                     primero, y lo dibujan también `vectorLayers` e `iconos`.
                     La cañería queda puesta; el catálogo viene con esa
                     rebanada. */}
-                <span className="text-[10px] text-ink-700/70 leading-tight">{t(arco.label)}</span>
+                <span className="text-[10px] text-ink-700/75 leading-tight">{t(arco.label)}</span>
               </div>
             ))}
             <div className="px-3 pb-2 pt-1">
@@ -1113,7 +1113,7 @@ function CapaGrupo({ label, count, visible, onToggleVisible, expanded, onExpand,
           <ChevronRight className={`w-2.5 h-2.5 text-ink-700/30 shrink-0 transition-transform ${expanded ? 'rotate-90' : ''}`} />
           <span className="text-[10px] font-semibold text-ink-800 uppercase tracking-wider truncate">{label}</span>
           {count != null && count > 0 && (
-            <span className="text-[8px] bg-bone-200 text-ink-700/50 px-1 py-0.5 rounded-full shrink-0">{count}</span>
+            <span className="text-[8px] bg-bone-200 text-ink-700/75 px-1 py-0.5 rounded-full shrink-0">{count}</span>
           )}
         </button>
         <span title={t('Arrastrar para reordenar')} className="shrink-0 cursor-grab"><GripVertical className="w-3 h-3 text-ink-700/35" /></span>
@@ -1160,7 +1160,7 @@ function CapaItem({ visible, onToggle, label, swatch, onRenombrar, onEliminar, e
         />
       ) : (
         <span
-          className={`flex-1 text-[10px] truncate leading-tight min-w-0 ${visible ? 'text-ink-800' : 'text-ink-700/60'}`}
+          className={`flex-1 text-[10px] truncate leading-tight min-w-0 ${visible ? 'text-ink-800' : 'text-ink-700/75'}`}
           onDoubleClick={() => onRenombrar && setEditando(true)}
           title={onRenombrar ? t('Doble clic para renombrar') : undefined}
         >{label}</span>
@@ -1233,7 +1233,7 @@ function CapaUsuarioGrupo({ capa, count, visible, activa, esDefault, aislada, on
               title={t('Doble clic para renombrar')}
             >{rotulo}</span>
             {count > 0 && (
-              <span className="text-[8px] bg-bone-200 text-ink-700/50 px-1 py-0.5 rounded-full shrink-0">{count}</span>
+              <span className="text-[8px] bg-bone-200 text-ink-700/75 px-1 py-0.5 rounded-full shrink-0">{count}</span>
             )}
           </button>
         )}

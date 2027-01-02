@@ -139,17 +139,17 @@ export function SuscribirConfirm({ plan, periodo, pagos, diasPrueba, fechaPrimer
             <p className="text-sm text-danger-500 bg-danger-500/10 px-3 py-2 rounded-lg">{error}</p>
           )}
 
-          <p className="text-[10px] text-center text-ink-700/45 leading-relaxed">
+          <p className="text-[10px] text-center text-ink-700/75 leading-relaxed">
             {t('La renovación es automática. Podés cancelar antes del primer cobro o más adelante; tu cuenta vuelve a Semilla y conservás tus proyectos.')}
           </p>
-          <p className="text-[10px] text-center text-ink-700/45 leading-relaxed">
+          <p className="text-[10px] text-center text-ink-700/75 leading-relaxed">
             {tr('Al suscribirte aceptás los *Términos de Servicio* y la *Política de Privacidad*.', undefined, (x, i) => (
               <a href={i === 0 ? '/terminos' : '/privacidad'} target="_blank" rel="noopener" className="underline hover:text-moss-700">
                 {x}
               </a>
             ))}
           </p>
-          <p className="text-[10px] text-center text-ink-700/45 leading-relaxed">
+          <p className="text-[10px] text-center text-ink-700/75 leading-relaxed">
             {tr('Tenés diez días corridos para arrepentirte y que te devolvamos el importe: *botón de arrepentimiento*.', undefined, x => (
               <a href="/arrepentimiento" target="_blank" rel="noopener" className="underline hover:text-moss-700">
                 {x}

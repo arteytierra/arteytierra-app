@@ -67,7 +67,7 @@ export function FeatureLock({ feature, plan, titulo, beneficio, previewSrc }: Pr
         {t('Desbloqueá con {plan}', { plan: NOMBRE_PLAN[min] })}
         <ArrowRight className="w-3.5 h-3.5" />
       </a>
-      <p className="text-[10px] text-center text-ink-700/45">
+      <p className="text-[10px] text-center text-ink-700/75">
         {t('Tu plan actual es {plan}.', { plan: NOMBRE_PLAN[plan] })}
       </p>
     </div>

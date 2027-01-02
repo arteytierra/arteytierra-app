@@ -107,7 +107,7 @@ export function CaminosPanel({
           </p>
 
           <div className="flex items-center gap-2">
-            <label className="text-[10px] text-ink-700/60 shrink-0">{t('Color:')}</label>
+            <label className="text-[10px] text-ink-700/75 shrink-0">{t('Color:')}</label>
             <input
               type="color"
               value={colorModo}
@@ -119,7 +119,7 @@ export function CaminosPanel({
             </button>
           </div>
 
-          <p className="text-[10px] text-ink-700/70">
+          <p className="text-[10px] text-ink-700/75">
             {t('Hacé clic en el mapa para agregar puntos del recorrido.')}{' '}
             {modoCamino.vertices.length < 2
               ? t('({vertices}/2 mínimo)', { vertices: modoCamino.vertices.length })
@@ -159,7 +159,7 @@ export function CaminosPanel({
       )}
 
       {onOptimizarCresta && caminos.length > 0 && (
-        <p className="text-[10px] text-ink-700/55 bg-moss-50/60 rounded-lg px-2 py-1.5 leading-tight flex items-start gap-1">
+        <p className="text-[10px] text-ink-700/75 bg-moss-50/60 rounded-lg px-2 py-1.5 leading-tight flex items-start gap-1">
           <Mountain className="w-3 h-3 shrink-0 mt-0.5 text-moss-700" />
           <span>{tr('Con *⛰* optimizás el trazado entre el primer y último punto: va por crestas/parteaguas, con poca pendiente, y cruza las vertientes con puente/alcantarilla.', undefined, (x) => <span className="font-medium">{x}</span>)}</span>
         </p>
@@ -262,11 +262,11 @@ export function CaminosPanel({
               {editandoId === c.id && (
                 <div className="border-t border-bone-200 p-2.5 space-y-2">
                   <div>
-                    <label className="block text-[10px] text-ink-700/60 mb-1">{t('Nombre')}</label>
+                    <label className="block text-[10px] text-ink-700/75 mb-1">{t('Nombre')}</label>
                     <input className={inputCls} value={c.nombre} onChange={e => actualizarCamino(c.id, { nombre: e.target.value })} />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-ink-700/60 mb-1">{t('Color')}</label>
+                    <label className="block text-[10px] text-ink-700/75 mb-1">{t('Color')}</label>
                     <div className="flex items-center gap-2">
                       <input
                         type="color"
@@ -274,11 +274,11 @@ export function CaminosPanel({
                         onChange={e => actualizarCamino(c.id, { color: e.target.value })}
                         className="w-8 h-8 rounded cursor-pointer border border-bone-200 p-0.5 bg-white"
                       />
-                      <span className="text-[10px] font-mono text-ink-700/50">{c.color}</span>
+                      <span className="text-[10px] font-mono text-ink-700/75">{c.color}</span>
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] text-ink-700/60 mb-1">{t('Notas')}</label>
+                    <label className="block text-[10px] text-ink-700/75 mb-1">{t('Notas')}</label>
                     <textarea className={inputCls + ' resize-none'} rows={2} value={c.notas} onChange={e => actualizarCamino(c.id, { notas: e.target.value })} />
                   </div>
                 </div>
@@ -329,7 +329,7 @@ function PerfilChart({ perfil, color }: { perfil: PerfilElevacion; color: string
           { label: t('Pendiente'), value: `${formatearNumero(perfil.pendiente_media_pct, locale)}%` },
         ].map(s => (
           <div key={s.label} className="bg-bone-50 rounded-lg p-1.5 text-center">
-            <p className="text-[8px] text-ink-700/50">{s.label}</p>
+            <p className="text-[8px] text-ink-700/75">{s.label}</p>
             <p className="text-[10px] font-mono font-bold text-ink-900">{s.value}</p>
           </div>
         ))}
@@ -346,8 +346,8 @@ function PerfilChart({ perfil, color }: { perfil: PerfilElevacion; color: string
           <path d={pathD} fill="none" stroke={color} strokeWidth="1.5" />
         </svg>
         {/* Etiquetas elevación */}
-        <div className="absolute left-1 top-0.5 text-[8px] font-mono text-ink-700/40">{formatearDecimales(elev_max, 0, locale)}m</div>
-        <div className="absolute left-1 bottom-4 text-[8px] font-mono text-ink-700/40">{formatearDecimales(elev_min, 0, locale)}m</div>
+        <div className="absolute left-1 top-0.5 text-[8px] font-mono text-ink-700/75">{formatearDecimales(elev_max, 0, locale)}m</div>
+        <div className="absolute left-1 bottom-4 text-[8px] font-mono text-ink-700/75">{formatearDecimales(elev_min, 0, locale)}m</div>
       </div>
       <p className="text-[9px] text-ink-700/75 italic">{t('Perfil sobre {relieve} — orientativo.', { relieve })}</p>
     </div>

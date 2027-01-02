@@ -83,7 +83,7 @@ export function ZonificacionPanel({
 
           {/* Color picker en modo dibujo */}
           <div className="flex items-center gap-2">
-            <label className="text-[10px] text-ink-700/60 shrink-0">{t('Color:')}</label>
+            <label className="text-[10px] text-ink-700/75 shrink-0">{t('Color:')}</label>
             <input
               type="color"
               value={colorModo}
@@ -97,10 +97,10 @@ export function ZonificacionPanel({
             >
               <RotateCcw className="w-3 h-3" />
             </button>
-            <span className="text-[10px] font-mono text-ink-700/40">{colorModo}</span>
+            <span className="text-[10px] font-mono text-ink-700/75">{colorModo}</span>
           </div>
 
-          <p className="text-[10px] text-ink-700/70">
+          <p className="text-[10px] text-ink-700/75">
             {t('Hacé clic en el mapa para agregar vértices.')}{' '}
             {modoZona.vertices.length < 3
               ? t('({vertices}/3 mínimo)', { vertices: modoZona.vertices.length })
@@ -157,7 +157,7 @@ export function ZonificacionPanel({
                       <span className="w-3 h-3 rounded-sm shrink-0" style={{ background: info.color }} />
                       <div>
                         <span className="font-medium text-ink-900">{t(info.label)}</span>
-                        <span className="block text-ink-700/50 text-[10px]">{t(info.descripcion)}</span>
+                        <span className="block text-ink-700/75 text-[10px]">{t(info.descripcion)}</span>
                       </div>
                     </button>
                   );
@@ -279,11 +279,11 @@ function ZonaRow({
       {editando && (
         <div className="border-t border-bone-200 p-2.5 space-y-2">
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Nombre')}</label>
+            <label className="block text-[10px] text-ink-700/75 mb-1">{t('Nombre')}</label>
             <input className={inputCls} value={zona.nombre} onChange={e => onUpdate({ nombre: e.target.value })} />
           </div>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Categoría')}</label>
+            <label className="block text-[10px] text-ink-700/75 mb-1">{t('Categoría')}</label>
             <select className={inputCls} value={zona.categoria} onChange={e => onUpdate({ categoria: e.target.value as CategoriaZona })}>
               {ORDEN_CATEGORIAS_ZONA.map(key => (
                 <option key={key} value={key}>{t(CATEGORIAS_ZONA[key].label)}</option>
@@ -291,7 +291,7 @@ function ZonaRow({
             </select>
           </div>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Color personalizado')}</label>
+            <label className="block text-[10px] text-ink-700/75 mb-1">{t('Color personalizado')}</label>
             <div className="flex items-center gap-2">
               <input
                 type="color"
@@ -299,11 +299,11 @@ function ZonaRow({
                 onChange={e => onUpdate({ color: e.target.value })}
                 className="w-8 h-8 rounded cursor-pointer border border-bone-200 p-0.5 bg-white"
               />
-              <span className="text-[10px] font-mono text-ink-700/50">{colorActual}</span>
+              <span className="text-[10px] font-mono text-ink-700/75">{colorActual}</span>
               {zona.color && (
                 <button
                   onClick={() => onUpdate({ color: undefined })}
-                  className="text-[10px] text-ink-700/40 hover:text-ink-700 flex items-center gap-1 transition-colors"
+                  className="text-[10px] text-ink-700/75 hover:text-ink-700 flex items-center gap-1 transition-colors"
                 >
                   <RotateCcw className="w-3 h-3" />{' '}{t('restaurar')}
                 </button>
@@ -311,7 +311,7 @@ function ZonaRow({
             </div>
           </div>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Notas')}</label>
+            <label className="block text-[10px] text-ink-700/75 mb-1">{t('Notas')}</label>
             <textarea
               className={inputCls + ' resize-none'}
               rows={2}

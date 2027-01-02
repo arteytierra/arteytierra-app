@@ -255,7 +255,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
                 </tbody>
               </table>
             </div>
-            <p className="px-3 py-1.5 text-[8px] text-ink-700/40 italic">{t('ETc = ETP × Kc {kc} (FAO-56 simplificado). Valores promedio históricos NASA POWER.', { kc: cultivo.kc })}</p>
+            <p className="px-3 py-1.5 text-[8px] text-ink-700/75 italic">{t('ETc = ETP × Kc {kc} (FAO-56 simplificado). Valores promedio históricos NASA POWER.', { kc: cultivo.kc })}</p>
           </div>
         </div>
       )}
@@ -435,7 +435,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
             </p>
           </div>
 
-          <p className="text-[8px] text-ink-700/40 italic px-1">{t('Basado en producción forrajera natural estimada por precipitación anual ({lluvia} mm). No reemplaza análisis de suelo ni asesoramiento.', {
+          <p className="text-[8px] text-ink-700/75 italic px-1">{t('Basado en producción forrajera natural estimada por precipitación anual ({lluvia} mm). No reemplaza análisis de suelo ni asesoramiento.', {
             lluvia: datosClima.precip_anual_mm,
           })}</p>
         </div>
@@ -473,7 +473,7 @@ function Chip({ label, value, sub, color }: { label: string; value: string; sub:
   const txt = { verde: 'text-moss-700', amarillo: 'text-clay-700', rojo: 'text-clay-700', neutro: 'text-ink-900' }[color];
   return (
     <div className={`rounded-xl border p-2.5 ${cls}`}>
-      <p className="text-[10px] text-ink-700/60 mb-0.5">{label}</p>
+      <p className="text-[10px] text-ink-700/75 mb-0.5">{label}</p>
       <p className={`font-mono text-sm font-bold ${txt}`}>{value}</p>
       <p className="text-[9px] text-ink-700/75 mt-0.5">{sub}</p>
     </div>
@@ -586,7 +586,7 @@ function SuperficieYModulos({
           <Campo label={t('Caudal')} valor={caudal} onValor={onCaudal} min={0} sufijo="L/min" />
         </div>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] text-ink-700/60">{t('El agua cae')}</span>
+          <span className="text-[10px] text-ink-700/75">{t('El agua cae')}</span>
           <div className="flex rounded-md overflow-hidden border border-bone-200">
             {([['centro', 'al medio'], ['borde', 'en un lado'], ['esquina', 'en una punta']] as const).map(([v, rotulo]) => (
               <button

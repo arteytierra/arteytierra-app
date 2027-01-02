@@ -90,14 +90,14 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
             {t('Si el tramo final es manguera móvil')}
           </summary>
           <div className="px-3 pb-3 space-y-2">
-            <p className="text-[10px] text-ink-700/70 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {tr('Una manguera no es un caño nuevo de catálogo. El único ensayo publicado que la midió da un coeficiente de rugosidad más desfavorable que el del caño, y la diferencia no es menor: la fórmula va a la potencia 1,852, así que pasar de {catalogo} a {medido} es un *21 % más de pérdida* sobre la misma manguera. Y el error está del lado peligroso: el número de catálogo hace parecer suficiente una manguera que no alcanza.', {
                 catalogo: C_CATALOGO_PLASTICO, medido: C_MEDIDO[0]!.C,
               })}
             </p>
 
             <div className="space-y-1">
-              <label className="text-[10px] text-ink-700/60 block">{t('Largo de la manguera (m)')}</label>
+              <label className="text-[10px] text-ink-700/75 block">{t('Largo de la manguera (m)')}</label>
               <EntradaNumero valor={largo} alCambiar={setLargo} min={1} paso={10}
                 className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
             </div>
@@ -117,13 +117,13 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
                   })} />
               </div>
             ) : (
-              <p className="text-[10px] text-ink-700/70 bg-amber-50 rounded-lg px-2.5 py-2 leading-relaxed">
+              <p className="text-[10px] text-ink-700/75 bg-amber-50 rounded-lg px-2.5 py-2 leading-relaxed">
                 {t('Con esa carga y ese largo no llega ningún diámetro de la serie.')}
               </p>
             )}
 
             {mang.avisos.map((a, i) => (
-              <p key={i} className="text-[10px] text-ink-700/70 leading-relaxed flex gap-1.5">
+              <p key={i} className="text-[10px] text-ink-700/75 leading-relaxed flex gap-1.5">
                 <TriangleAlert className="w-3 h-3 shrink-0 mt-0.5 text-amber-600" />{traducirAviso(t, a)}
               </p>
             ))}
@@ -147,12 +147,12 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
               : t('Trampas de aire: {n} ventosas sobre esta traza', { n: vent.puntos.length })}
           </summary>
           <div className="px-3 pb-3 space-y-2">
-            <p className="text-[10px] text-ink-700/70 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('Una cañería que sube y baja junta aire en los puntos altos, y una burbuja atrapada estrangula la sección: la línea pierde caudal sin que se rompa nada y sin que haya nada que ver. Es la falla más difícil de encontrar de una red rural, porque el síntoma es «llega menos que antes» y la causa está enterrada en una loma. La norma da tres criterios geométricos y acequia los aplica sobre este perfil.')}
             </p>
 
             <div className="space-y-1">
-              <label className="text-[10px] text-ink-700/60 block">
+              <label className="text-[10px] text-ink-700/75 block">
                 {t('Prominencia mínima para contar como punto alto (m)')}
               </label>
               <EntradaNumero valor={prom} alCambiar={setProm} min={0.05} max={100} paso={0.1}
@@ -186,7 +186,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
             </div>
 
             {vent.avisos.map((a, i) => (
-              <p key={i} className="text-[10px] text-ink-700/70 leading-relaxed flex gap-1.5">
+              <p key={i} className="text-[10px] text-ink-700/75 leading-relaxed flex gap-1.5">
                 <TriangleAlert className="w-3 h-3 shrink-0 mt-0.5 text-amber-600" />{traducirAviso(t, a)}
               </p>
             ))}

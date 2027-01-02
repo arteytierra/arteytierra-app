@@ -45,7 +45,7 @@ export function EscalaPermanenciaPanel({ check, onCheck, onVolver }: Props) {
       </div>
 
       <div className="flex-1 overflow-y-auto p-3 space-y-2">
-        <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1.5">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed flex gap-1.5">
           <ListChecks className="w-3.5 h-3.5 shrink-0 mt-0.5 text-moss-700" />
           {t('Los 8 factores de Yeomans para diseñar el predio, de lo más permanente a lo más cambiable. Marcá lo que ya analizaste o decidiste y anotá la decisión. Se guarda con el proyecto.')}
         </p>
@@ -60,7 +60,7 @@ export function EscalaPermanenciaPanel({ check, onCheck, onVolver }: Props) {
                   </span>
                   <div className="flex-1 min-w-0">
                     <p className={`text-xs font-semibold ${st.hecho ? 'text-moss-900' : 'text-ink-900'}`}>{t(f.nombre)}</p>
-                    <p className="text-[10px] text-ink-700/55 leading-tight">{t(f.desc)}</p>
+                    <p className="text-[10px] text-ink-700/75 leading-tight">{t(f.desc)}</p>
                   </div>
                 </button>
                 {st.hecho && (

@@ -87,7 +87,7 @@ export function EconomiaPanel({ metricas, redAgua, represa, riego, arsPorUsd, re
             <CampoNumero valor={entrada.arsPorUsd ?? 0} alCambiar={n => cambiar({ arsPorUsd: n > 0 ? n : null })}
               rotulo={t('Pesos por dólar')} vacio="$" falta={entrada.arsPorUsd === null} />
           </label>
-          <p className="text-[10px] text-ink-700/50 leading-relaxed">
+          <p className="text-[10px] text-ink-700/75 leading-relaxed">
             {arsPorUsd !== null
               ? t('Con este valor se pasa de una moneda a la otra. De entrada viene el que usa acequia para cobrar: cambialo por el tuyo.')
               : t('Poné a cuánto está el dólar para pasar los precios de una moneda a la otra.')}
@@ -165,7 +165,7 @@ export function EconomiaPanel({ metricas, redAgua, represa, riego, arsPorUsd, re
 
           {/* Retorno */}
           <div className="rounded-lg border border-bone-200 bg-white p-3 space-y-2">
-            <p className="text-[10px] uppercase tracking-wide text-ink-700/50">{t('Retorno estimado')}</p>
+            <p className="text-[10px] uppercase tracking-wide text-ink-700/75">{t('Retorno estimado')}</p>
             <label className="flex items-center justify-between text-[11px] text-ink-700/70">
               {t('Ingreso anual esperado')}
               <CampoNumero valor={resumen.ingresoAnual} alCambiar={valor => cambiar({ ingreso: { valor, moneda } })}
@@ -183,7 +183,7 @@ export function EconomiaPanel({ metricas, redAgua, represa, riego, arsPorUsd, re
               </span>
             </div>
             {anios === null && resumen.total > 0 && (
-              <p className="text-[10px] text-ink-700/40">{t('Cargá un margen anual positivo (ingreso > costo) para calcular el repago.')}</p>
+              <p className="text-[10px] text-ink-700/75">{t('Cargá un margen anual positivo (ingreso > costo) para calcular el repago.')}</p>
             )}
           </div>
         </>
@@ -191,11 +191,11 @@ export function EconomiaPanel({ metricas, redAgua, represa, riego, arsPorUsd, re
 
       {notas.length > 0 && (
         <div className="space-y-1">
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50">{t('De dónde salen los precios')}</p>
-          {notas.map(n => <p key={n} className="text-[10px] text-ink-700/60 leading-relaxed">{t(n)}</p>)}
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75">{t('De dónde salen los precios')}</p>
+          {notas.map(n => <p key={n} className="text-[10px] text-ink-700/75 leading-relaxed">{t(n)}</p>)}
         </div>
       )}
-      <p className="text-[10px] text-ink-700/50 leading-relaxed">
+      <p className="text-[10px] text-ink-700/75 leading-relaxed">
         {t('Las cantidades salen de lo ya calculado en el proyecto. Viene con precio sólo lo que tiene uno publicado, y es de Argentina: ajustalo a tu zona y a tus proveedores.')}
       </p>
     </div>

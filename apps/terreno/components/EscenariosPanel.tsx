@@ -28,7 +28,7 @@ export function EscenariosPanel({ escenarios, activoId, onGuardarNuevo, onCargar
     <div className="space-y-3">
       <div>
         <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">{t('Escenarios')}</p>
-        <p className="text-[10px] text-ink-700/55 leading-relaxed mt-0.5">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed mt-0.5">
           {t('Guardá variantes del diseño (Opción A, B…) y alterná entre ellas sin perder ninguna.')}
         </p>
       </div>

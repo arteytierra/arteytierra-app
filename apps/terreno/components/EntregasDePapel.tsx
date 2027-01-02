@@ -187,7 +187,7 @@ export function PlanillaDeReplanteo({
           `PlanillaBloque`. */}
       <PlanillaBloque planilla={planilla} max={MAX_RENGLONES} descargable={false}>
         <div className="bg-bone-50 border border-bone-200 rounded-xl p-3 space-y-1.5">
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 font-semibold">{t('Lo que se asumió')}</p>
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 font-semibold">{t('Lo que se asumió')}</p>
           <ul className="text-[11px] text-ink-800 space-y-1 leading-relaxed">
             {/* El motivo de la separación lo escribe el motor y llega traducido:
                 se pasa por parámetro y no se pega en el JSX, que es la regla de
@@ -212,7 +212,7 @@ export function PlanillaDeReplanteo({
       </PlanillaBloque>
 
       {planilla.renglones.length > MAX_RENGLONES && (
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">
           {t('Un cierre de {largo} m lleva {estaciones} estaciones, que son más páginas de las que se llevan a un alambrado. El informe imprime las primeras {tope} y el resto se replantea por tramos, reponiendo el mojón de referencia: la planilla de un tramo se lee igual que la del primero.',
              { largo: fmt(planilla.largo_m, undefined, locale), estaciones: planilla.renglones.length, tope: MAX_RENGLONES })}
         </p>
@@ -283,7 +283,7 @@ export function ListaDeMaterialesSeccion({
                     {r.cantidad > 0 ? `${fmt(r.cantidad, undefined, locale)} ${t(r.unidad)}` : `— ${t(r.unidad)}`}
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-ink-700/70">
+                <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-ink-700/75">
                   <span>{tr('Se mide: *{base}*', { base: t(BASE_TEXTO[r.base]) })}</span>
                   {r.margen && <span>{tr('Margen: *× {factor}*', { factor: fmt(r.margen.factor, 2, locale) })}</span>}
                   <span className="flex gap-1 items-center">
@@ -295,7 +295,7 @@ export function ListaDeMaterialesSeccion({
                     ))}
                   </span>
                 </div>
-                <p className="text-[10px] text-ink-700/60 leading-relaxed">
+                <p className="text-[10px] text-ink-700/75 leading-relaxed">
                   {t('De dónde sale: {de}', { de: traducirTitulo(t, r.deDonde) })}
                 </p>
                 {r.calidad
@@ -316,7 +316,7 @@ export function ListaDeMaterialesSeccion({
 
       {/* La verificación publicada */}
       <div>
-        <p className="text-[10px] uppercase tracking-wide text-ink-700/50 font-semibold mb-1">
+        <p className="text-[10px] uppercase tracking-wide text-ink-700/75 font-semibold mb-1">
           {t('Las ocho preguntas con las que se revisa un juego de planos')}
         </p>
         <p className="text-[11px] text-ink-700 leading-relaxed mb-1.5">
@@ -462,7 +462,7 @@ export function PlanDeEtapas({
                 </li>
               ))}
             </ul>
-            <p className="text-[10px] text-ink-700/60 leading-relaxed">{traducirTitulo(t, e.porque)}</p>
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">{traducirTitulo(t, e.porque)}</p>
 
             {/* El calendario */}
             {e.ventana && (
@@ -477,7 +477,7 @@ export function PlanDeEtapas({
                       {/* La inicial del mes se toma del nombre ya traducido:
                           recortar el castellano dejaría «Ene» arriba de una
                           columna portuguesa. */}
-                      <p className="text-[8px] text-ink-700/60 mt-0.5">{t(MESES_CORTOS[m.mesIndex] ?? '').slice(0, 3)}</p>
+                      <p className="text-[8px] text-ink-700/75 mt-0.5">{t(MESES_CORTOS[m.mesIndex] ?? '').slice(0, 3)}</p>
                     </div>
                   ))}
                 </div>
@@ -493,7 +493,7 @@ export function PlanDeEtapas({
             {/* La ventana compuesta, cuando la etapa tiene una obra que no termina con la tierra */}
             {e.compuesta && (
               <div className="bg-bone-50 border border-bone-200 rounded-lg p-2 space-y-1">
-                <p className="text-[10px] uppercase tracking-wide text-ink-700/50 font-semibold">
+                <p className="text-[10px] uppercase tracking-wide text-ink-700/75 font-semibold">
                   {t('En qué meses se puede CERRAR la obra')}
                 </p>
                 {/* El singular y el plural son dos oraciones enteras: hasta la
@@ -555,7 +555,7 @@ export function PlanDeEtapas({
 
       {/* Las precedencias, con su fuente */}
       <div>
-        <p className="text-[10px] uppercase tracking-wide text-ink-700/50 font-semibold mb-1">
+        <p className="text-[10px] uppercase tracking-wide text-ink-700/75 font-semibold mb-1">
           {t('Por qué este orden y no otro')}
         </p>
         <ul className="text-[10px] text-ink-700 space-y-1 leading-relaxed">

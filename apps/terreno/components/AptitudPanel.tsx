@@ -95,7 +95,7 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
                 {/* Un delta 0 no es un ajuste que no pasó: es la región diciendo que la
                     advertencia del bioma acá no aplica, y por qué. Va en neutro para que
                     no se lea ni como premio ni como castigo. */}
-                <span className={`font-mono text-[10px] font-bold shrink-0 w-8 text-right ${m.delta === 0 ? 'text-ink-700/50' : m.delta > 0 ? 'text-moss-700' : 'text-clay-700'}`}>
+                <span className={`font-mono text-[10px] font-bold shrink-0 w-8 text-right ${m.delta === 0 ? 'text-ink-700/75' : m.delta > 0 ? 'text-moss-700' : 'text-clay-700'}`}>
                   {m.delta > 0 ? '+' : ''}{formatearNumero(m.delta, locale)}
                 </span>
                 <div className="min-w-0">
@@ -164,7 +164,7 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
         ))}
       </div>
 
-      <p className="text-[8px] text-ink-700/40 italic px-1">
+      <p className="text-[8px] text-ink-700/75 italic px-1">
         {t('Crea zonas por aptitud dominante en base a pendiente, orientación y acumulación hídrica. No reemplaza relevamiento agronómico/edafológico profesional.')}
       </p>
     </div>

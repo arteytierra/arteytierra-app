@@ -252,7 +252,7 @@ export function RedServiciosPanel({
 
       {/* ── Qué servicio se está trazando ── */}
       <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-        <label className="text-[10px] text-ink-700/60">{t('Servicio')}</label>
+        <label className="text-[10px] text-ink-700/75">{t('Servicio')}</label>
         <div className="flex flex-wrap gap-1.5">
           {SERVICIOS.map(s => (
             <button
@@ -267,7 +267,7 @@ export function RedServiciosPanel({
             </button>
           ))}
         </div>
-        <p className="text-[10px] text-ink-700/55 leading-relaxed">{t(ficha.nota)}</p>
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">{t(ficha.nota)}</p>
       </div>
 
       {caminos.length === 0 ? (
@@ -284,7 +284,7 @@ export function RedServiciosPanel({
         <>
           {/* Selección de traza */}
           <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-            <label className="text-[10px] text-ink-700/60">{t('Traza de la red')}</label>
+            <label className="text-[10px] text-ink-700/75">{t('Traza de la red')}</label>
             <select
               value={caminoId}
               onChange={e => handleSeleccionar(e.target.value)}
@@ -310,7 +310,7 @@ export function RedServiciosPanel({
               )}
             </select>
             {cargando && (
-              <p className="text-[10px] text-ink-700/60 flex items-center gap-1">
+              <p className="text-[10px] text-ink-700/75 flex items-center gap-1">
                 <Loader2 className="w-3 h-3 animate-spin" /> {t('Cargando cotas del terreno…')}
               </p>
             )}
@@ -332,7 +332,7 @@ export function RedServiciosPanel({
             {camino?.perfil && ficha.calcula && (
               <button
                 onClick={() => setInvertir(v => !v)}
-                className="text-[10px] text-ink-700/70 hover:text-ink-900 flex items-center gap-1"
+                className="text-[10px] text-ink-700/75 hover:text-ink-900 flex items-center gap-1"
               >
                 <ArrowLeftRight className="w-3 h-3" />
                 {invertir
@@ -362,15 +362,15 @@ export function RedServiciosPanel({
               {/* ── Caudal: de los artefactos o a mano ── */}
               <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-ink-700/60 mr-auto">
+                  <span className="text-[10px] text-ink-700/75 mr-auto">
                     {t('¿Cuánta agua pide la red?')}
                   </span>
                   <button onClick={() => setModoCaudal('artefactos')}
-                    className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] border transition-colors ${modoCaudal === 'artefactos' ? 'border-moss-700 bg-moss-700 text-bone-50' : 'border-bone-300 text-ink-700/70'}`}>
+                    className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] border transition-colors ${modoCaudal === 'artefactos' ? 'border-moss-700 bg-moss-700 text-bone-50' : 'border-bone-300 text-ink-700/75'}`}>
                     <Calculator className="w-2.5 h-2.5" /> {t('Por artefactos')}
                   </button>
                   <button onClick={() => setModoCaudal('manual')}
-                    className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] border transition-colors ${modoCaudal === 'manual' ? 'border-moss-700 bg-moss-700 text-bone-50' : 'border-bone-300 text-ink-700/70'}`}>
+                    className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] border transition-colors ${modoCaudal === 'manual' ? 'border-moss-700 bg-moss-700 text-bone-50' : 'border-bone-300 text-ink-700/75'}`}>
                     <Pencil className="w-2.5 h-2.5" /> {t('A mano')}
                   </button>
                 </div>
@@ -387,7 +387,7 @@ export function RedServiciosPanel({
                         ))}
                       </select>
                     </div>
-                    <p className="text-[10px] text-ink-700/55 leading-relaxed">
+                    <p className="text-[10px] text-ink-700/75 leading-relaxed">
                       {tr('Este número es el que *circula por el caño*: el caudal de diseño, no lo que entrega la fuente. Si no sabés cuánto poner, armalo con los artefactos.')}
                     </p>
                   </>
@@ -443,7 +443,7 @@ export function RedServiciosPanel({
                     {demanda.n_total > 0 && (
                       <div className="bg-bone-50 rounded-lg border border-bone-200 px-2.5 py-2 space-y-1.5">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] text-ink-700/70 mr-auto">
+                          <span className="text-[10px] text-ink-700/75 mr-auto">
                             {tr('¿A cuántas viviendas *iguales* sirve esta red?')}
                           </span>
                           <EntradaNumero valor={viviendas} min={1}
@@ -460,7 +460,7 @@ export function RedServiciosPanel({
                     <ResumenDemanda demanda={demanda} riegoLs={riegoLs} disenoLs={disenoLs} conjunto={conjunto} />
 
                     {demanda.n_total === 0 && (
-                      <p className="text-[10px] text-ink-700/50 italic">
+                      <p className="text-[10px] text-ink-700/75 italic">
                         {t('Sumá lo que va a colgar de esta red y la app calcula el caudal.')}
                         {onIrARiego && ` ${t('Los sectores de riego se cargan en la pestaña Riego.')}`}
                       </p>
@@ -521,11 +521,11 @@ export function RedServiciosPanel({
               </div>
 
               {!camino?.perfil ? (
-                <p className="text-[10px] text-ink-700/50 italic">
+                <p className="text-[10px] text-ink-700/75 italic">
                   {t('Elegí una traza y cargá sus cotas para calcular.')}
                 </p>
               ) : Q_m3s <= 0 ? (
-                <p className="text-[10px] text-ink-700/50 italic">
+                <p className="text-[10px] text-ink-700/75 italic">
                   {modoCaudal === 'artefactos'
                     ? t('Agregá al menos un artefacto.')
                     : t('Ingresá un caudal mayor a cero.')}
@@ -625,7 +625,7 @@ export function RedServiciosPanel({
                   </p>
                 </>
               ) : (
-                <p className="text-[10px] text-ink-700/50 italic">
+                <p className="text-[10px] text-ink-700/75 italic">
                   {t('Perfil insuficiente para calcular.')}
                 </p>
               )}
@@ -656,7 +656,7 @@ function ListaArtefactos({ titulo, artefactos, items, onCambiar }: {
       <button onClick={() => setAbierto(v => !v)}
         className="w-full flex items-center justify-between px-2.5 py-1.5 bg-bone-50 text-[11px] font-medium text-ink-700">
         <span>{t(titulo)}</span>
-        <span className="text-[10px] text-ink-700/55">
+        <span className="text-[10px] text-ink-700/75">
           {cuenta > 0 ? t('{cuantos} conectados', { cuantos: cuenta }) : t('ninguno')}
           {' '}{abierto ? '−' : '+'}
         </span>
@@ -718,7 +718,7 @@ function BloqueConjunto({ conjunto }: { conjunto: DemandaConjunto }) {
   return (
     <div className="space-y-1 border-t border-bone-200 pt-1.5">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[10px] text-ink-700/70">
+        <span className="text-[10px] text-ink-700/75">
           {t('Coeficiente entre viviendas')} <span className="text-ink-700/45">(Kv)</span>
         </span>
         <span className="font-mono text-[11px] font-bold text-ink-900">
@@ -729,7 +729,7 @@ function BloqueConjunto({ conjunto }: { conjunto: DemandaConjunto }) {
         </span>
       </div>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[10px] text-ink-700/70">{t('Caudal de la red del conjunto')}</span>
+        <span className="text-[10px] text-ink-700/75">{t('Caudal de la red del conjunto')}</span>
         <span className="font-mono text-[11px] font-bold text-moss-800">
           {t('{ls} L/s', { ls: n3(conjunto.diseno_ls) })}
           <span className="ml-1 font-normal text-ink-700/45">
@@ -795,14 +795,14 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
           </p>
         </div>
       </div>
-      <p className="text-[10px] text-ink-700/65 leading-relaxed">
+      <p className="text-[10px] text-ink-700/75 leading-relaxed">
         {oracion(conjunto ? conjunto.nota : demanda.nota)}
       </p>
       <button onClick={() => setPorQue(v => !v)} className="text-[10px] text-moss-700 underline">
         {porQue ? t('ocultar') : t('por qué no se suma todo')}
       </button>
       {porQue && (
-        <div className="text-[10px] text-ink-700/70 leading-relaxed space-y-1 pt-1 border-t border-moss-200">
+        <div className="text-[10px] text-ink-700/75 leading-relaxed space-y-1 pt-1 border-t border-moss-200">
           <p>
             {t('El caño no se dimensiona por la suma de todas las canillas: la probabilidad de que se abran todas en el mismo segundo es ínfima, y ese caño sería caro, pesado y tan lento por dentro que sedimenta. Se dimensiona por el caudal que sí tiene chance de darse.')}
           </p>
@@ -851,7 +851,7 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <label className="text-[10px] text-ink-700/60 block">{label}</label>
+      <label className="text-[10px] text-ink-700/75 block">{label}</label>
       {children}
     </div>
   );
@@ -899,7 +899,7 @@ function PiezometricaChart({ resultado }: { resultado: ResultadoLinea }) {
 
   return (
     <div className="bg-white rounded-xl border border-bone-200 p-2">
-      <p className="text-[10px] text-ink-700/60 px-1 pb-1">
+      <p className="text-[10px] text-ink-700/75 px-1 pb-1">
         {t('Línea piezométrica (azul) sobre el terreno (marrón)')}
       </p>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full block" style={{ height: 150 }}>

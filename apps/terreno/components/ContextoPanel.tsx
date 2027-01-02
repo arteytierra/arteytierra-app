@@ -413,7 +413,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                   {t(ROTULO_VIGENCIA[p.vigencia])}
                 </span>
               </div>
-              <p className="text-[10px] text-ink-700/55 mt-0.5">{p.periodo}</p>
+              <p className="text-[10px] text-ink-700/75 mt-0.5">{p.periodo}</p>
               <p className="text-xs text-ink-700/75 leading-relaxed mt-1.5">{p.detalle}</p>
               <div className="mt-2 flex flex-col gap-1">
                 {p.fuentes.map(f => (
@@ -426,7 +426,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </div>
           ))}
         </div>
-        <p className="text-[10px] text-ink-700/50 leading-relaxed mt-2.5">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed mt-2.5">
           {t('Van fechadas y sin atribuir: lo que una excavación data es la obra, no quién la hizo, y a escala de ecorregión —que abarca muchos pueblos y ninguno la ocupa entera— ponerle un nombre sería inventarlo. Donde la fuente sí lo dice, está en el texto.')}
         </p>
       </Seccion>}
@@ -477,7 +477,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             que le digan que está vacía. Lo que quedó acá adentro es lo que
             alguna fuente sí contesta. */}
         {(registro.estado === 'sin_comunidades' || registro.estado === 'con_registro') && (
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
             {t('Comunidades registradas · INAI')}
           </p>
         )}
@@ -494,7 +494,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               que el dato sirve. La provincia queda de marco. */}
           {registro.departamento ? (
             <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {registro.departamento.departamento} · {registro.provincia.provincia}
               </p>
               {/* Cuatro oraciones enteras y no dos pedazos pegados. Estaban
@@ -526,7 +526,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </p>
           )}
 
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-3 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-3 mb-1">
             {t('En toda la provincia de {provincia}', { provincia: registro.provincia.provincia })}
           </p>
           <p className="text-xs text-ink-700/80 leading-relaxed">
@@ -545,7 +545,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
 
           {/* El relevamiento de la Ley 26.160 es el dato que le sirve a quien va
               a intervenir: dice si el territorio de al lado está medido o no. */}
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-3 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-3 mb-1">
             {t('Relevamiento territorial (Ley 26.160)')}
           </p>
           <p className="text-xs text-ink-700/75 leading-relaxed">
@@ -576,7 +576,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               className="flex items-center gap-1.5 text-[11px] text-water-500 hover:text-water-700 transition-colors">
               <ExternalLink className="w-3 h-3 shrink-0" /> {MAPA_INAI.label}
             </a>
-            <p className="text-[10px] text-ink-700/50 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('Foto del registro al {fecha} · {licencia}. El registro se mueve; esta tabla no.', {
                 fecha: t(FECHA_REGISTRO_AR), licencia: FUENTE_REGISTRO_AR.licencia,
               })}
@@ -589,13 +589,13 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             Ciudad de Buenos Aires no hay ninguna inscripta y el censo cuenta
             74.724 personas, y esa diferencia es justamente el aporte. */}
         {censo.estado === 'con_censo' && censoPueblos && <>
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-4 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-4 mb-1">
             {t('Personas que se reconocen indígenas · Censo 2022')}
           </p>
 
           {censo.departamento ? (
             <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {censo.departamento.departamento} · {censo.provincia.provincia}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
@@ -625,7 +625,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             })}
           </p>
 
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-3 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-3 mb-1">
             {t('Pueblos declarados en {provincia}', { provincia: censo.provincia.provincia })}
           </p>
           {/* El color va con opacidad y no con water-100/200. Se escribió así
@@ -641,7 +641,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             ))}
           </div>
           {censoPueblos.resto.pueblos > 0 && (
-            <p className="text-[10px] text-ink-700/55 leading-relaxed mt-1.5">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed mt-1.5">
               {t('Y {pueblos} pueblos más, {personas} personas entre todos.', {
                 pueblos: censoPueblos.resto.pueblos,
                 personas: formatearNumero(censoPueblos.resto.personas, locale),
@@ -650,7 +650,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           )}
 
           {censo.provincia.sinInformacion > 0 && (
-            <p className="text-[10px] text-ink-700/55 leading-relaxed mt-2">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed mt-2">
               {t('Otras {personas} personas —el {porcentaje}% de las que se reconocen indígenas en la provincia— no declararon a qué pueblo pertenecen. La lista de arriba es lo que contestó quien contestó, no un padrón.', {
                 personas:   formatearNumero(censo.provincia.sinInformacion, locale),
                 porcentaje: porcentaje(censo.provincia.sinInformacion, censo.provincia.indigena, locale),
@@ -667,7 +667,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               className="flex items-center gap-1.5 text-[11px] text-water-500 hover:text-water-700 transition-colors">
               <ExternalLink className="w-3 h-3 shrink-0" /> {FUENTE_CENSO_2022.label}
             </a>
-            <p className="text-[10px] text-ink-700/50 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('Censo del 18 de mayo de 2022, resultados definitivos publicados en marzo de 2024. Cuadros 1, 8 y 10 de población indígena y cuadro 3 de estructura, por provincia.')}
             </p>
           </div>
@@ -677,7 +677,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             pregunta; lo que cambia es el organismo, la unidad territorial y
             que acá hay una sola de las dos fuentes. */}
         {censoCl.estado === 'con_censo' && censoClPueblos && <>
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
             {t('Pertenencia a un pueblo indígena · Censo 2024 · Chile')}
           </p>
 
@@ -685,7 +685,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               pudo fijar se baja a la provincia, y si tampoco, a la región. */}
           {censoCl.comuna ? (
             <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {censoCl.comuna.comuna} · {censoCl.comuna.provincia} · {censoCl.region.region}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
@@ -703,7 +703,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </div>
           ) : censoCl.provincia ? (
             <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {t('Provincia de {provincia} · {region}', {
                   provincia: censoCl.provincia.provincia, region: censoCl.region.region,
                 })}
@@ -732,7 +732,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             })}
           </p>
 
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-3 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-3 mb-1">
             {t('Pueblos declarados en {region}', { region: censoCl.region.region })}
           </p>
           <div className="flex flex-wrap gap-1">
@@ -744,7 +744,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           </div>
 
           {censoCl.region.otroPueblo > 0 && (
-            <p className="text-[10px] text-ink-700/55 leading-relaxed mt-2">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed mt-2">
               {tr('Otras {personas} personas marcaron «otro pueblo», que el censo no abre. *La lista chilena es cerrada:* son las {pueblos} alternativas de la ley 19.253 y sus modificaciones, con Chango desde 2020 y Selk\'nam desde 2023. No se puede comparar con la lista argentina, que es abierta y la escribió quien respondía.', {
                 personas: formatearNumero(censoCl.region.otroPueblo, locale),
                 pueblos:  CENSO_CL_PAIS.pueblos,
@@ -763,7 +763,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               className="flex items-center gap-1.5 text-[11px] text-water-500 hover:text-water-700 transition-colors">
               <ExternalLink className="w-3 h-3 shrink-0" /> {FUENTE_CENSO_2024_CL.label}
             </a>
-            <p className="text-[10px] text-ink-700/50 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('Censo levantado entre el 9 de marzo y el 31 de julio de 2024, tabla publicada el 30/06/2025 y actualizada el 04/12/2025 · {licencia}. El porcentaje se calcula sobre la población censada; el INE publica {pais}% para el país porque divide por las {respondieron} personas que respondieron la pregunta, y ese denominador no está publicado por comuna.', {
                 licencia:     FUENTE_CENSO_2024_CL.licencia,
                 pais:         CENSO_CL_PAIS.porcentajeIne,
@@ -790,7 +790,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
         )}
 
         {censoPy.estado === 'con_censo' && censoPyPueblos && <>
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
             {t('Población indígena · IV Censo Indígena 2022 · Paraguay')}
           </p>
 
@@ -800,7 +800,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               departamento alcanza y se dice que la respuesta es departamental. */}
           {censoPy.distrito && localidadesPy ? (
             <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {t('Distrito de {distrito} · {departamento}', {
                   distrito: censoPy.distrito.distrito,
                   departamento: censoPy.departamento.departamento,
@@ -837,7 +837,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 })}
               </div>
               {localidadesPy.resto.localidades > 0 && (
-                <p className="text-[10px] text-ink-700/50 leading-relaxed mt-1.5">
+                <p className="text-[10px] text-ink-700/75 leading-relaxed mt-1.5">
                   {t('Y {localidades} más, con {personas} personas entre todas.', {
                     localidades: localidadesPy.resto.localidades,
                     personas:    formatearNumero(localidadesPy.resto.personas, locale),
@@ -871,7 +871,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               undefined, texto => <strong className="text-ink-700/70">{texto}</strong>)}
           </p>
 
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-3 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-3 mb-1">
             {t('Pueblos censados en {departamento}', {
               departamento: censoPy.departamento.departamento,
             })}
@@ -884,7 +884,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             ))}
           </div>
           {censoPyPueblos.resto.pueblos > 0 && (
-            <p className="text-[10px] text-ink-700/50 leading-relaxed mt-1.5">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed mt-1.5">
               {t('Y {pueblos} pueblos más, con {personas} personas entre todos.', {
                 pueblos:  censoPyPueblos.resto.pueblos,
                 personas: formatearNumero(censoPyPueblos.resto.personas, locale),
@@ -912,7 +912,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               className="flex items-center gap-1.5 text-[11px] text-water-500 hover:text-water-700 transition-colors">
               <ExternalLink className="w-3 h-3 shrink-0" /> {FUENTE_CENSO_2022_PY.label}
             </a>
-            <p className="text-[10px] text-ink-700/50 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('Relevado desde el 9 de noviembre de 2022, durante quince días · {licencia}. El total oficial del país es {total} personas —el {porcentaje}% de {poblacion}—: las {operativo} de estas tablas más {porCarnet} que el Censo Nacional captó aparte, por declarar que tienen carnet indígena, y que ningún cuadro abre por departamento. Los nombres van como los escribe el cuadro: los archivos que publica el INE no traen tildes, aunque su propia publicación escriba Nivaclé, Angaité, Guaraní y Tavyterã.', {
                 licencia:   t(FUENTE_CENSO_2022_PY.licencia),
                 total:      formatearNumero(CENSO_PY_PAIS.total, locale),
@@ -930,12 +930,12 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             territorial es la lengua materna, que sí viene abierta y que no se
             presenta como si fuera la lista de pueblos. */}
         {censoPe.estado === 'con_censo' && lenguasPe && <>
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
             {t('Población indígena u originaria · Censo 2017 · Perú')}
           </p>
 
           <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
-            <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+            <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
               {censoPe.departamento.departamento}
             </p>
             <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
@@ -958,7 +958,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           </Cautela>
 
           {lenguasPe.originarias.length > 0 && <>
-            <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-3 mb-1">
+            <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-3 mb-1">
               {t('Lengua materna de esa población')}
             </p>
             <div className="flex flex-wrap gap-1">
@@ -968,7 +968,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 </span>
               ))}
               {lenguasPe.castellano > 0 && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-bone-200 text-ink-700/70 border border-bone-300">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-bone-200 text-ink-700/75 border border-bone-300">
                   {t('Castellano')} <span className="text-ink-700/45">· {formatearNumero(lenguasPe.castellano, locale)}</span>
                 </span>
               )}
@@ -993,7 +993,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               className="flex items-center gap-1.5 text-[11px] text-water-500 hover:text-water-700 transition-colors">
               <ExternalLink className="w-3 h-3 shrink-0" /> {FUENTE_CENSO_2017_PE.label}
             </a>
-            <p className="text-[10px] text-ink-700/50 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('Momento censal del 22 de octubre de 2017 · {licencia}. En todo el país son {personas} personas —el {porcentaje}% de {censadas} censadas de 12 y más años—. Los números son los de la publicación final, que recodifica las respuestas: dan 5.179.774 quechuas donde los primeros perfiles difundidos daban 5.176.809.', {
                 licencia:   t(FUENTE_CENSO_2017_PE.licencia),
                 personas:   formatearNumero(CENSO_PE_PAIS.indigena, locale),
@@ -1011,13 +1011,13 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             estado y se dice que es más grueso, en vez de arriesgar el municipio
             equivocado. */}
         {(censoBr.estado === 'con_censo' || censoBr.estado === 'con_estado') && <>
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
             {t('População indígena · Censo 2022 · Brasil')}
           </p>
 
           <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
             {censoBr.estado === 'con_censo' ? <>
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {censoBr.municipio.municipio} · {censoBr.uf.sigla}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
@@ -1036,7 +1036,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 })}
               </p>
             </> : <>
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {censoBr.uf.estado} · {censoBr.uf.sigla}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
@@ -1080,7 +1080,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           {censoBr.uf.indigena > 0 && (() => {
             const top = municipiosDestacadosBr(censoBr.uf);
             return top.length > 0 ? <>
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-3 mb-1">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-3 mb-1">
                 {t('Municipios con más población indígena en {uf}', { uf: censoBr.uf.sigla })}
               </p>
               <div className="flex flex-wrap gap-1">
@@ -1105,7 +1105,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               className="flex items-center gap-1.5 text-[11px] text-water-500 hover:text-water-700 transition-colors">
               <ExternalLink className="w-3 h-3 shrink-0" /> {FUENTE_CENSO_2022_BR.label}
             </a>
-            <p className="text-[10px] text-ink-700/50 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('{licencia}. En todo el país son {personas} personas —el {porcentaje}% de {poblacion} habitantes—, en {municipios} municipios.', {
                 licencia:   t(FUENTE_CENSO_2022_BR.licencia),
                 personas:   formatearNumero(CENSO_BR_PAIS.indigena, locale),
@@ -1125,13 +1125,13 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             exacta y engañosa a la vez. */}
         {(censoMx.estado === 'con_censo' || censoMx.estado === 'con_entidad'
           || censoMx.estado === 'municipio_ambiguo') && <>
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
             {t('Hablantes de lengua indígena · Censo 2020 · México')}
           </p>
 
           <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
             {censoMx.estado === 'con_censo' ? <>
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {censoMx.municipio.municipio} · {censoMx.entidad.entidad}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
@@ -1157,7 +1157,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 })}
               </p>
             </> : censoMx.estado === 'municipio_ambiguo' ? <>
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {censoMx.entidad.entidad}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
@@ -1174,7 +1174,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 }, texto => <strong className="text-ink-700">{texto}</strong>)}
               </p>
             </> : <>
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {censoMx.entidad.entidad}
               </p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1">
@@ -1229,7 +1229,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           {censoMx.entidad.hablantes > 0 && (() => {
             const top = municipiosDestacadosMx(censoMx.entidad);
             return top.length > 0 ? <>
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-3 mb-1">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-3 mb-1">
                 {t('Municipios con más hablantes en {entidad}', {
                   entidad: censoMx.entidad.entidad,
                 })}
@@ -1256,7 +1256,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               className="flex items-center gap-1.5 text-[11px] text-water-500 hover:text-water-700 transition-colors">
               <ExternalLink className="w-3 h-3 shrink-0" /> {FUENTE_CENSO_2020_MX.label}
             </a>
-            <p className="text-[10px] text-ink-700/50 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('{atribucion}. {licencia}. En todo el país son {personas} personas —el {porcentaje}% de {tresYMas} de 3 años y más—, en {municipios} municipios. {transformacion}.', {
                 atribucion:     FUENTE_CENSO_2020_MX.atribucion,
                 licencia:       t(FUENTE_CENSO_2020_MX.licencia),
@@ -1294,12 +1294,12 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           const municipiosTop = municipiosDestacadosGt(depto, mayor);
           const comunidades = comunidadesDestacadasGt(ambito.comunidades);
           return <>
-            <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+            <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
               {t('Pueblo de pertenencia · Censo 2018 · Guatemala')}
             </p>
 
             <div className="bg-bone-50 rounded-lg p-2.5 border border-bone-200">
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75">
                 {censoGt.estado === 'con_censo'
                   ? <>{censoGt.municipio.municipio} · {depto.departamento}</>
                   : depto.departamento}
@@ -1344,7 +1344,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </Cautela>
 
             {comunidades.length > 0 && <>
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-3 mb-1">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-3 mb-1">
                 {t('Comunidades lingüísticas mayas en {territorio}', {
                   territorio: censoGt.estado === 'con_censo'
                     ? censoGt.municipio.municipio : depto.departamento,
@@ -1371,7 +1371,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             )}
 
             {municipiosTop.length > 0 && <>
-              <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mt-3 mb-1">
+              <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mt-3 mb-1">
                 {/* El nombre del pueblo no se traduce: Maya, Garífuna y Xinka
                     son nombres propios. Ver el encabezado del archivo. */}
                 {t('Municipios con más población {pueblo} en {departamento}', {
@@ -1403,7 +1403,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 className="flex items-center gap-1.5 text-[11px] text-water-500 hover:text-water-700 transition-colors">
                 <ExternalLink className="w-3 h-3 shrink-0" /> {FUENTE_CENSO_2018_GT.label}
               </a>
-              <p className="text-[10px] text-ink-700/50 leading-relaxed">
+              <p className="text-[10px] text-ink-700/75 leading-relaxed">
                 {t('{atribucion}. {licencia}. En todo el país son {maya} personas del pueblo Maya —el {pctMaya}%—, {xinka} Xinka —el {pctXinka}%— y {garifuna} Garífuna, sobre {poblacion} personas censadas en {municipios} municipios. La pregunta se le hizo a toda la población y las categorías del cuadro suman exactamente ese total: no hay «no declarado».', {
                   atribucion: FUENTE_CENSO_2018_GT.atribucion,
                   licencia:   t(FUENTE_CENSO_2018_GT.licencia),
@@ -1433,7 +1433,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             lea como más de lo que es: va con la pregunta literal, con el universo
             y con la lista de lo que no dice, que es la parte importante. */}
         {paisNac && <>
-          <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+          <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
             {paisNac.operativo} · {t(paisNac.pais)}
           </p>
 
@@ -1496,7 +1496,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               <div className="flex flex-wrap gap-1 mt-2">
                 {paisNac.desglose.map(d => (
                   <span key={d.etiqueta}
-                    className="text-[10px] px-1.5 py-0.5 bg-white rounded border border-bone-200 text-ink-700/70">
+                    className="text-[10px] px-1.5 py-0.5 bg-white rounded border border-bone-200 text-ink-700/75">
                     {t(d.etiqueta)} {formatearNumero(d.personas, locale)}
                   </span>
                 ))}
@@ -1525,13 +1525,13 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               className="flex items-center gap-1.5 text-[11px] text-water-500 hover:text-water-700 transition-colors">
               <ExternalLink className="w-3 h-3 shrink-0" /> {paisNac.fuente.label}
             </a>
-            <p className="text-[10px] text-ink-700/50 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {paisNac.organismo} ({paisNac.organismoSigla}). {t(paisNac.licencia)}.
             </p>
             {/* Statistics Canada exige esta frase textual en cualquier producto
                 derivado. No es decorativa: es la condición de la licencia. */}
             {paisNac.atribucionExigida && (
-              <p className="text-[10px] text-ink-700/45 leading-relaxed italic">
+              <p className="text-[10px] text-ink-700/75 leading-relaxed italic">
                 {paisNac.atribucionExigida}
               </p>
             )}
@@ -1548,7 +1548,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
           {saberesTerritorio.map(({ saber, geometria }) => (
             <div key={saber.id} className="bg-white rounded-lg p-3 border border-clay-200">
               <p className="text-xs font-semibold text-ink-700">{saber.nombre}</p>
-              <p className="text-[10px] text-ink-700/60 mt-0.5">{t('Portan: {quienes}', { quienes: saber.portadores })}</p>
+              <p className="text-[10px] text-ink-700/75 mt-0.5">{t('Portan: {quienes}', { quienes: saber.portadores })}</p>
               <p className="text-xs text-ink-700/80 leading-relaxed mt-1.5">{saber.sintesisPublica}</p>
               {saber.cautelas.length > 0 && (
                 <ul className="mt-2 space-y-1">
@@ -1566,7 +1566,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                     <ExternalLink className="w-3 h-3 shrink-0" /> {f.label}
                   </a>
                 ))}
-                <p className="text-[10px] text-ink-700/50 leading-relaxed">
+                <p className="text-[10px] text-ink-700/75 leading-relaxed">
                   {t('Territorio según')}{' '}
                   <a href={geometria.url} target="_blank" rel="noreferrer" className="underline">{geometria.fuente}</a> · {geometria.licencia}
                 </p>
@@ -1574,7 +1574,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </div>
           ))}
         </div>
-        <p className="text-[10px] text-ink-700/55 leading-relaxed mt-2">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed mt-2">
           {t('Aparece porque el predio cae dentro del territorio documentado, no por el país ni por la ecorregión. Es una descripción publicada, no una recomendación de manejo: lo que corresponda hacer se conversa con quienes portan el saber.')}
         </p>
       </Seccion>}
@@ -1582,7 +1582,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
       {/* Análogos del mundo — dependen del clima, no de la ficha. Pueden faltar:
           el hielo permanente no tiene sistema agrícola análogo. */}
       {pestana === 'analogos' && analogos && <Seccion icon={<Globe2 className="w-3.5 h-3.5" />} titulo={t('Análogos en el mundo · {ficha}', { ficha: analogos.titulo })} enCastellano>
-        <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+        <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
           {t('Regiones con clima parecido')} <span className="font-mono text-ink-700/40">{analogos.clase}</span>
         </p>
         <div className="flex flex-wrap gap-1 mb-2">
@@ -1590,7 +1590,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <span key={r} className="text-[10px] px-2 py-0.5 rounded-full bg-water-500/10 text-water-700 border border-water-500/20">{r}</span>
           ))}
         </div>
-        <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">{t('Técnicas y sistemas análogos')}</p>
+        <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">{t('Técnicas y sistemas análogos')}</p>
         <ul className="space-y-1">
           {analogos.tecnicas.map((tecnica, i) => (
             <li key={i} className="text-xs text-ink-700/75 leading-relaxed flex gap-1.5">
@@ -1607,7 +1607,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             </a>
           ))}
         </div>
-        {analogos.aviso && <p className="text-[10px] text-ink-700/60 leading-relaxed mt-2">{oracion(analogos.aviso)}</p>}
+        {analogos.aviso && <p className="text-[10px] text-ink-700/75 leading-relaxed mt-2">{oracion(analogos.aviso)}</p>}
       </Seccion>}
 
       {/* ── El clima al que va el predio ────────────────────────────────────
@@ -1638,7 +1638,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
               </div>
               {/* La descripción de la clase futura viene de las tablas de
                   Köppen, que son un bloque declarado desde la 2d-1. */}
-              <p className="text-[10px] text-ink-700/65 leading-tight ml-1">{t(futuro.futuro.descripcion)}</p>
+              <p className="text-[10px] text-ink-700/75 leading-tight ml-1">{t(futuro.futuro.descripcion)}</p>
             </div>
 
             {futuro.estable ? (
@@ -1669,7 +1669,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             {/* Los análogos del futuro: el puente entre un código y una decisión. */}
             {futuro.analogos && (
               <div className="border-t border-water-200 pt-2">
-                <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+                <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
                   {t('Ese clima hoy existe en · {ficha}', { ficha: futuro.analogos.titulo })}
                 </p>
                 <div className="flex flex-wrap gap-1 mb-2">
@@ -1677,7 +1677,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                     <span key={r} className="text-[10px] px-2 py-0.5 rounded-full bg-white text-water-700 border border-water-200">{r}</span>
                   ))}
                 </div>
-                <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">{t('Y ahí se cultiva así')}</p>
+                <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">{t('Y ahí se cultiva así')}</p>
                 <ul className="space-y-1">
                   {futuro.analogos.tecnicas.map((tecnica, i) => (
                     <li key={i} className="text-xs text-ink-700/75 leading-relaxed flex gap-1.5">
@@ -1686,7 +1686,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                   ))}
                 </ul>
                 {futuro.analogos.aviso && (
-                  <p className="text-[10px] text-ink-700/60 leading-relaxed mt-2">{oracion(futuro.analogos.aviso)}</p>
+                  <p className="text-[10px] text-ink-700/75 leading-relaxed mt-2">{oracion(futuro.analogos.aviso)}</p>
                 )}
               </div>
             )}
@@ -1694,7 +1694,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             {/* El desfasaje de horizonte y las tres advertencias. No son letra
                 chica: sin ellas el bloque se lee como un pronóstico, y no lo es. */}
             <div className="border-t border-water-200 pt-2 space-y-1.5">
-              <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1">
+              <p className="text-[10px] text-ink-700/75 leading-relaxed flex gap-1">
                 <AlertTriangle className="w-3 h-3 shrink-0 mt-0.5 text-clay-700/60" />
                 {t(futuro.horizonte)}
               </p>

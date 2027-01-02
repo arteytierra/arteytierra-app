@@ -174,7 +174,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
           </>
         )}
       </div>
-      <p className="text-[10px] text-ink-700/55 flex gap-1.5">
+      <p className="text-[10px] text-ink-700/75 flex gap-1.5">
         <Droplets className="w-3.5 h-3.5 shrink-0 text-moss-600" />
         {datosSuelo
           ? t('Agua útil del suelo: {agua} mm/m (de Suelo → agua útil 0–100 cm).', { agua: aguaUtil })
@@ -301,7 +301,7 @@ function Cita({ de }: { de: { cita: string; url: string } }) {
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <label className="text-[10px] text-ink-700/60 block leading-tight">{label}</label>
+      <label className="text-[10px] text-ink-700/75 block leading-tight">{label}</label>
       {children}
     </div>
   );

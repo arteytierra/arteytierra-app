@@ -87,7 +87,7 @@ export function VertederoBloque({ vertedero: v, rotuloA, rotuloB }: Props) {
         </div>
 
         {v.lectura.length > 0 && (
-          <p className="text-[10px] text-ink-700/70 leading-relaxed">{v.lectura.map(a => oracion(a)).join(' ')}</p>
+          <p className="text-[10px] text-ink-700/75 leading-relaxed">{v.lectura.map(a => oracion(a)).join(' ')}</p>
         )}
 
         {/* ── Por qué estos dos números y no otros ── */}

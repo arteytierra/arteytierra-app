@@ -105,11 +105,11 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
       {editando && (
         <div className="border-t border-bone-200 p-2.5 space-y-2">
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Nombre')}</label>
+            <label className="block text-[10px] text-ink-700/75 mb-1">{t('Nombre')}</label>
             <input className={inputCls} value={pin.nombre} onChange={e => onUpdate({ nombre: e.target.value })} />
           </div>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Ícono')}</label>
+            <label className="block text-[10px] text-ink-700/75 mb-1">{t('Ícono')}</label>
             <div className="flex flex-wrap gap-1">
               {ICONOS_PIN.map(ic => (
                 <button key={ic} onClick={() => onUpdate({ icono: ic })}
@@ -120,14 +120,14 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
             </div>
           </div>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Color del marcador')}</label>
+            <label className="block text-[10px] text-ink-700/75 mb-1">{t('Color del marcador')}</label>
             <div className="flex items-center gap-2">
               <input type="color" value={pin.color} onChange={e => onUpdate({ color: e.target.value })} className="w-8 h-8 rounded cursor-pointer border border-bone-200 p-0.5" />
-              <span className="text-[10px] font-mono text-ink-700/50">{pin.color}</span>
+              <span className="text-[10px] font-mono text-ink-700/75">{pin.color}</span>
             </div>
           </div>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Notas')}</label>
+            <label className="block text-[10px] text-ink-700/75 mb-1">{t('Notas')}</label>
             <textarea className={inputCls + ' resize-none'} rows={2} value={pin.notas} onChange={e => onUpdate({ notas: e.target.value })} />
           </div>
           <label className="flex items-start gap-2 text-[11px] leading-snug text-ink-700">
@@ -135,7 +135,7 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
             {t('Ir a verlo después de la lluvia. Queda en la bitácora hasta que anotes algo ahí.')}
           </label>
           <div>
-            <label className="block text-[10px] text-ink-700/60 mb-1">{t('Coordenadas')}</label>
+            <label className="block text-[10px] text-ink-700/75 mb-1">{t('Coordenadas')}</label>
             <div className="flex gap-1">
               <CampoGrados valor={pin.lat.toFixed(6)} rotulo={t('Latitud')} className={inputCls + ' w-1/2'}
                 alAplicar={lat => mover(lat, String(pin.lng))} />
@@ -389,7 +389,7 @@ function PanelArchivoCAD({
 
   return (
     <div className="flex flex-col gap-1 p-1.5 bg-white/95 backdrop-blur-sm rounded-xl shadow-paper border border-bone-200 w-44">
-      <p className="text-[8px] uppercase tracking-wide text-ink-700/50 px-0.5">{t('Archivo CAD / plano')}</p>
+      <p className="text-[8px] uppercase tracking-wide text-ink-700/75 px-0.5">{t('Archivo CAD / plano')}</p>
       <div className="flex gap-1">
         <button onClick={onExportarDXF} title={t('Exportar dibujos a DXF (AutoCAD)')} className={`${btn} bg-moss-700 hover:bg-moss-600 text-white`}>
           <FileDown className="w-3 h-3" /> DXF
@@ -416,7 +416,7 @@ function PanelArchivoCAD({
           </div>
           <input type="range" min={0} max={1} step={0.05} value={overlay.opacidad}
             onChange={e => onOpacidad(parseFloat(e.target.value))} className="w-full accent-moss-700" />
-          <p className="text-[8px] text-ink-700/40 leading-tight">{t('Arrastrá ↙ ↗ para escalar y ✥ para mover.')}</p>
+          <p className="text-[8px] text-ink-700/75 leading-tight">{t('Arrastrá ↙ ↗ para escalar y ✥ para mover.')}</p>
         </div>
       )}
       <input ref={imgRef} type="file" accept="image/*" className="hidden"

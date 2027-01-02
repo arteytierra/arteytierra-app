@@ -146,7 +146,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
                   className={
                     m.sobrecalentado
                       ? 'px-1.5 py-0.5 rounded text-[10px] font-medium bg-clay-500 text-bone-50'
-                      : 'px-1.5 py-0.5 rounded text-[10px] bg-bone-200 text-ink-700/50'
+                      : 'px-1.5 py-0.5 rounded text-[10px] bg-bone-200 text-ink-700/75'
                   }
                 >
                   {/* Se abrevia el nombre TRADUCIDO: cortar el castellano y
@@ -192,20 +192,20 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
 
         <div className="flex items-end gap-3">
           <div>
-            <p className="text-[10px] text-ink-700/60">
+            <p className="text-[10px] text-ink-700/75">
               {t('Alero para la pared al {rumbo}', { rumbo: rumboTexto })}
             </p>
             <p className="font-mono text-2xl font-bold text-ink-900 leading-none">
               {formatearDecimales(pared.profundidad_m * 100, 0, locale)} <span className="text-base">cm</span>
             </p>
           </div>
-          <div className="text-[10px] text-ink-700/60 leading-tight pb-1">
+          <div className="text-[10px] text-ink-700/75 leading-tight pb-1">
             <p>{t('corte {grados}°', { grados: formatearDecimales(pared.vsa_corte, 0, locale) })}</p>
             <p>{t('{pf} × el alto', { pf: formatearDecimales(pared.pf, 2, locale) })}</p>
           </div>
         </div>
 
-        <label className="flex items-center gap-2 text-[10px] text-ink-700/70">
+        <label className="flex items-center gap-2 text-[10px] text-ink-700/75">
           <Ruler className="w-3 h-3" />
           {t('Alto a sombrear, del borde del alero al piso de la abertura')}
           <EntradaNumero
@@ -216,7 +216,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
           m
         </label>
 
-        <p className="text-[10px] text-ink-700/70 leading-relaxed border-t border-bone-100 pt-1.5">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed border-t border-bone-100 pt-1.5">
           {pared.decidido_al_mediodia
             ? t('Lo decide el sol del mediodía de {mes}, a {elev}° sobre el horizonte. Es el único caso en el que la latitud y la altura del mediodía alcanzan para dimensionar.',
                 { mes: t(pared.critico.mes_nombre), elev: formatearDecimales(pared.critico.elevacion, 0, locale) })
@@ -235,7 +235,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
       <div className="rounded-xl border border-bone-200 bg-white overflow-hidden">
         <div className="px-3 py-2 border-b border-bone-200">
           <p className="text-xs font-medium text-ink-700">{t('Lo que pide cada rumbo de pared')}</p>
-          <p className="text-[10px] text-ink-700/60 leading-relaxed mt-0.5">
+          <p className="text-[10px] text-ink-700/75 leading-relaxed mt-0.5">
             {tr('El peor rumbo pide *{factor} veces* más alero que el mejor en este mismo predio: {peor} contra {mejor}. La pared que mira al ecuador no es la que manda.',
                 { factor: formatearDecimales(tabla.factor, 1, locale),
                   peor:   t(tabla.peor.nombre).toLowerCase(),
@@ -250,7 +250,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
                 className={
                   f.az === rumboEfectivo
                     ? 'w-8 text-[10px] font-bold text-moss-700 text-right'
-                    : 'w-8 text-[10px] text-ink-700/60 text-right'
+                    : 'w-8 text-[10px] text-ink-700/75 text-right'
                 }
               >
                 {t(f.corto)}
@@ -261,7 +261,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
                   style={{ width: `${(f.pf / pfMax) * 100}%` }}
                 />
               </div>
-              <span className="w-20 text-[10px] font-mono text-ink-700/70 text-right">
+              <span className="w-20 text-[10px] font-mono text-ink-700/75 text-right">
                 {formatearDecimales(f.profundidad_m * 100, 0, locale)} cm
               </span>
             </div>
@@ -292,7 +292,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
 
       {/* ── El alero que ya está ────────────────────────────────────────────── */}
       <div className="rounded-xl border border-bone-200 bg-bone-50 p-3 space-y-1.5">
-        <p className="text-[10px] text-ink-700/60 uppercase tracking-wide">
+        <p className="text-[10px] text-ink-700/75 uppercase tracking-wide">
           {t('¿Y el alero que ya tengo?')}
         </p>
         <label className="flex items-center gap-2 text-[11px] text-ink-700">
@@ -315,13 +315,13 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
 
       {/* ── Panel fotovoltaico ──────────────────────────────────────────────── */}
       <div className="rounded-xl border border-bone-200 bg-white p-3 space-y-1">
-        <p className="text-[10px] text-ink-700/60 uppercase tracking-wide">{t('Inclinación de panel')}</p>
+        <p className="text-[10px] text-ink-700/75 uppercase tracking-wide">{t('Inclinación de panel')}</p>
         <p className="text-xs text-ink-700 leading-relaxed">
           {tr('*{grados}°* desde la horizontal, mirando al {lado}, para el máximo anual.',
               { grados: formatearDecimales(panel.grados, 0, locale), lado: t(panel.orientacion) },
               x => <span className="font-mono font-bold text-base text-ink-900">{x}</span>)}
         </p>
-        <p className="text-[10px] text-ink-700/60 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">
           {t('La app mostraba antes {grados}°, de una regla sin fuente que optimiza el invierno y no el año. El valor de acá sale del ajuste publicado sobre PVWatts, y sigue siendo una estimación por latitud: dos ciudades a la misma latitud pueden diferir once grados según la nubosidad.',
              { grados: formatearDecimales(panel.grados_regla_vieja, 0, locale) })}
         </p>
@@ -330,7 +330,7 @@ export function AleroBloque({ lat, lng, datosClima }: Props) {
       {/* ── Por qué ─────────────────────────────────────────────────────────── */}
       <button
         onClick={() => setPorQue(v => !v)}
-        className="flex items-center gap-1 text-[10px] text-ink-700/60 hover:text-ink-700"
+        className="flex items-center gap-1 text-[10px] text-ink-700/75 hover:text-ink-700"
       >
         {porQue ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
         {t('Por qué sale este número')}

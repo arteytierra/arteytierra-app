@@ -97,7 +97,7 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
           </div>
         </div>
 
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">{oracion(cmp.lectura)}</p>
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">{oracion(cmp.lectura)}</p>
 
         {/* ── Hasta dónde se puede llenar ── */}
         <div className="border-t border-bone-200 pt-2 space-y-1">

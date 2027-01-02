@@ -28,7 +28,7 @@ export function Cautela({ claim, children }: { claim: string; children: React.Re
   const t = useTextos();
   return (
     <details className="group mt-2">
-      <summary className="list-none cursor-pointer text-[10px] leading-relaxed text-ink-700/70 marker:content-none [&::-webkit-details-marker]:hidden">
+      <summary className="list-none cursor-pointer text-[10px] leading-relaxed text-ink-700/75 marker:content-none [&::-webkit-details-marker]:hidden">
         <span className="font-semibold text-ink-700/80">{claim}</span>{' '}
         <span className="text-water-500 group-open:hidden">{t('por qué')}</span>
         <span className="text-water-500 hidden group-open:inline">{t('cerrar')}</span>
@@ -36,7 +36,7 @@ export function Cautela({ claim, children }: { claim: string; children: React.Re
       {/* `div` y no `p`: alguna cautela trae una lista adentro —lo que el
           número nacional no dice— y un `ul` dentro de un `p` es HTML inválido
           que React desarma en la hidratación. */}
-      <div className="text-[10px] text-ink-700/55 leading-relaxed mt-1">{children}</div>
+      <div className="text-[10px] text-ink-700/75 leading-relaxed mt-1">{children}</div>
     </details>
   );
 }

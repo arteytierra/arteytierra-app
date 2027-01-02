@@ -84,7 +84,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
             sub={t('con voltímetro, no con la cuenta')} />
         </div>
 
-        <p className="text-[10px] text-ink-700/70 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
           {tr('*Las dos fuentes publicadas no coinciden, y las dos tienen razón.* Por recorrido de cerco —hilos unidos en las puntas, que trabajan en paralelo— dan *{cota_cerco_j} J*; por alambre energizado y fuga de vegetación dan *{cota_alambre_j} J*. La primera mira la resistencia del conductor, la segunda la fuga: con el alambre limpio manda una y con pasto encima manda la otra. {explicacion} Se recomienda la mayor.', {
             cota_cerco_j: formatearDecimales(r.joules.cota_cerco_j, 1, locale),
             cota_alambre_j: formatearDecimales(r.joules.cota_alambre_j, 1, locale),
@@ -92,7 +92,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
           })}
         </p>
 
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">
           {tr('*El alambre pesa más que el equipo en una tirada larga.*')}{' '}
           {r.conductor.veces_referencia < 1.05
             ? t('Este alambre tiene la resistencia del calibre 12,5 que la fuente recomienda para alambrado permanente.')
@@ -107,16 +107,16 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
           })}
         </p>
 
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">{oracion(r.a_medir)}</p>
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">{oracion(r.a_medir)}</p>
 
-        <p className="text-[10px] text-ink-700/70 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
           {tr('*El ensayo de la tierra*, que es la única verificación publicada que existe y la que casi nadie hace: {ensayo}', {
             ensayo: oracion(r.tierra.ensayo),
           })}
         </p>
 
         {r.avisos.map((a, i) => (
-          <p key={i} className="text-[10px] text-ink-700/70 leading-relaxed flex gap-1.5">
+          <p key={i} className="text-[10px] text-ink-700/75 leading-relaxed flex gap-1.5">
             <TriangleAlert className="w-3 h-3 shrink-0 mt-0.5 text-amber-600" />{oracion(a)}
           </p>
         ))}
@@ -136,7 +136,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <label className="text-[10px] text-ink-700/60 block">{label}</label>
+      <label className="text-[10px] text-ink-700/75 block">{label}</label>
       {children}
     </div>
   );

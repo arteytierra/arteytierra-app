@@ -88,7 +88,7 @@ export function PerfilProfesionalModal({ onClose }: Props) {
         </div>
 
         <div className="flex items-center justify-between pt-1">
-          <p className="text-[10px] text-ink-700/40 max-w-[55%]">{t('Si dejás el nombre vacío, el informe usa la marca Arte y Tierra.')}</p>
+          <p className="text-[10px] text-ink-700/75 max-w-[55%]">{t('Si dejás el nombre vacío, el informe usa la marca Arte y Tierra.')}</p>
           <button onClick={guardar} className="px-4 py-2 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded-lg text-sm font-medium transition-colors">
             {t('Guardar')}
           </button>

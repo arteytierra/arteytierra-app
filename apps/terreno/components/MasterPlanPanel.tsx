@@ -98,7 +98,7 @@ export function MasterPlanPanel({
           <AccesoHerramienta icon={<Droplets className="w-3.5 h-3.5" />}   label={t('Balance hídrico')} detalle={t('captación · riego')}    onClick={() => onIrAHerramienta('agua')} />
           <AccesoHerramienta icon={<LayoutGrid className="w-3.5 h-3.5" />} label={t('Potreros')}        detalle={t('pastoreo rotativo')}    onClick={() => onIrAHerramienta('pastoreo')} />
         </div>
-        <p className="text-[8px] text-ink-700/40 italic leading-tight">
+        <p className="text-[8px] text-ink-700/75 italic leading-tight">
           {t('El master plan ubica los elementos; estas herramientas complementan el diseño con sus propios análisis.')}
         </p>
       </div>
@@ -115,7 +115,7 @@ function AccesoHerramienta({ icon, label, detalle, onClick }: {
       <span className="text-clay-700 shrink-0">{icon}</span>
       <span className="min-w-0">
         <span className="block text-[10px] font-semibold text-ink-900 truncate">{label}</span>
-        <span className="block text-[8px] text-ink-700/50 truncate">{detalle}</span>
+        <span className="block text-[8px] text-ink-700/75 truncate">{detalle}</span>
       </span>
     </button>
   );
@@ -244,13 +244,13 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
             {item.tipo === 'pastoreo' && (
               <div className="grid grid-cols-3 gap-1">
                 <div>
-                  <label className="block text-[8px] text-ink-700/50">{t('Cabezas')}</label>
+                  <label className="block text-[8px] text-ink-700/75">{t('Cabezas')}</label>
                   <EntradaNumero valor={item.cabezas ?? 20} min={1}
                     alCambiar={n => actualizar(item.id, { cabezas: Math.max(1, Math.round(n ?? 1)) })}
                     className={inputMini} />
                 </div>
                 <div>
-                  <label className="block text-[8px] text-ink-700/50">{t('Especie')}</label>
+                  <label className="block text-[8px] text-ink-700/75">{t('Especie')}</label>
                   <select value={item.especie ?? 'bovino'}
                     onChange={e => actualizar(item.id, { especie: e.target.value as EspecieGanado })}
                     className={inputMini + ' cursor-pointer'}>
@@ -260,7 +260,7 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[8px] text-ink-700/50">EV/ha</label>
+                  <label className="block text-[8px] text-ink-700/75">EV/ha</label>
                   <EntradaNumero valor={item.receptividad ?? 0.7} min={0.1} max={100} paso={0.1}
                     alCambiar={n => actualizar(item.id, { receptividad: Math.max(0.1, n || 0.7) })}
                     className={inputMini} />
@@ -284,7 +284,7 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
               </div>
             )}
 
-            <p className="text-[8px] text-ink-700/45 italic leading-tight">{traducirAviso(t, dim.detalle)}</p>
+            <p className="text-[8px] text-ink-700/75 italic leading-tight">{traducirAviso(t, dim.detalle)}</p>
           </div>
         );
       })}
@@ -345,7 +345,7 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
                 onConvertir={() => onConvertirZona(el)} onDescartar={() => onDescartar(el.id)} />
             );
           })}
-          <p className="text-[8px] text-ink-700/40 italic leading-tight">
+          <p className="text-[8px] text-ink-700/75 italic leading-tight">
             {t('Línea punteada en el mapa = sugerencia. «Crear zona» la convierte en zona editable.')}
           </p>
         </div>
@@ -370,7 +370,7 @@ function ResultadoMPRow({ el, def, scoreColor, onConvertir, onDescartar }: {
         <span className="text-sm leading-none shrink-0">{def.emoji}</span>
         <div className="flex-1 min-w-0">
           <p className="text-[10px] font-semibold text-ink-900 truncate">{traducirAviso(t, avisoGuardado(el.nombre))}</p>
-          <p className="text-[8px] font-mono text-ink-700/40">{formatearArea(el.area_m2, locale)}</p>
+          <p className="text-[8px] font-mono text-ink-700/75">{formatearArea(el.area_m2, locale)}</p>
         </div>
         <span className="text-[10px] font-bold tabular-nums shrink-0" style={{ color: scoreColor }}>{el.score}%</span>
       </button>
@@ -378,7 +378,7 @@ function ResultadoMPRow({ el, def, scoreColor, onConvertir, onDescartar }: {
         <div className="px-2 pb-2 space-y-1.5 border-t border-bone-100 pt-1.5">
           <div className="flex flex-wrap gap-1">
             {avisosGuardados(el.motivos).map((m, i) => (
-              <span key={i} className="text-[8px] bg-bone-50 text-ink-700/70 px-1.5 py-0.5 rounded-full border border-bone-200">{traducirAviso(t, m)}</span>
+              <span key={i} className="text-[8px] bg-bone-50 text-ink-700/75 px-1.5 py-0.5 rounded-full border border-bone-200">{traducirAviso(t, m)}</span>
             ))}
           </div>
           <div className="flex gap-1">

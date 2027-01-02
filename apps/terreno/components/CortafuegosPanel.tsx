@@ -71,7 +71,7 @@ export function CortafuegosPanel({ topoLista, cortafuegos, onGenerar, onColocar,
                 <Stat n={cortafuegos.total_long_m} u={t('m lineales')} />
                 <Stat n={cortafuegos.total_area_ha} u={t('ha despejadas')} />
               </div>
-              <p className="text-[10px] text-ink-700/60 leading-snug">
+              <p className="text-[10px] text-ink-700/75 leading-snug">
                 {t('Ancho {ancho} m. Orientativo — no reemplaza un plan de manejo del fuego.', { ancho: cortafuegos.anchoM })}
               </p>
               <button

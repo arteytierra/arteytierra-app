@@ -68,7 +68,7 @@ export function SilvopasturaPanel({ grillaLista, silvopastura, onGenerar, onColo
                 <Stat n={silvopastura.total_long_m} u={t('m lineales')} />
                 <Stat n={silvopastura.total_arboles} u={t('árboles')} />
               </div>
-              <p className="text-[10px] text-ink-700/60 leading-snug">
+              <p className="text-[10px] text-ink-700/75 leading-snug">
                 {t('Hileras cada {desnivel} m de desnivel · árboles cada {espaciamiento} m. Orientativo — no elige especie ni valida densidad.', {
                   desnivel: silvopastura.intervaloV, espaciamiento: silvopastura.espaciamiento,
                 })}

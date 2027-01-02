@@ -3053,19 +3053,19 @@ export function MapaTerrenoApp({
               <>
                 <div className="fixed inset-0 z-[1250]" onClick={() => setArchivoOpen(false)} />
                 <div className="fixed bottom-2 left-[60px] w-60 max-h-[85vh] overflow-y-auto bg-white border border-bone-200 rounded-xl shadow-raised z-[1300] py-1.5">
-                  <p className="px-3 pt-0.5 pb-1 text-[10px] uppercase tracking-wider text-ink-700/50">{t('Proyecto')}</p>
+                  <p className="px-3 pt-0.5 pb-1 text-[10px] uppercase tracking-wider text-ink-700/75">{t('Proyecto')}</p>
                   <ExportItem icon={<Save className="w-3.5 h-3.5" />} label={t('Guardar en la nube')} onClick={() => { setArchivoOpen(false); void handleGuardarNube(); }} />
                   <ExportItem icon={<FolderOpen className="w-3.5 h-3.5" />} label={proyectoActual ? t('Guardar como…') : t('Mis proyectos')} onClick={() => { setArchivoOpen(false); setTab('proyectos'); setPanelAbierto(true); }} />
 
                   <div className="h-px bg-bone-100 my-1" />
-                  <p className="px-3 py-1 text-[10px] uppercase tracking-wider text-ink-700/50 flex items-center gap-1.5"><Upload className="w-3 h-3" /> {t('Importar')}</p>
+                  <p className="px-3 py-1 text-[10px] uppercase tracking-wider text-ink-700/75 flex items-center gap-1.5"><Upload className="w-3 h-3" /> {t('Importar')}</p>
                   <ExportItem icon={<FileUp className="w-3.5 h-3.5" />} label="DXF (AutoCAD)" onClick={() => { setArchivoOpen(false); impDxfRef.current?.click(); }} />
                   <ExportItem icon={<ImagePlus className="w-3.5 h-3.5" />} label={t('Imagen (PNG/JPG)')} onClick={() => { setArchivoOpen(false); impImgRef.current?.click(); }} />
                   <ExportItem icon={<ImageIcon className="w-3.5 h-3.5" />} label={t('GeoTIFF (dron / IGN)')} onClick={() => { setArchivoOpen(false); impTifRef.current?.click(); }} />
                   <ExportItem icon={<Mountain className="w-3.5 h-3.5" />} label={t('MDE propio (relieve)')} onClick={() => { setArchivoOpen(false); impDemRef.current?.click(); }} />
 
                   <div className="h-px bg-bone-100 my-1" />
-                  <p className="px-3 py-1 text-[10px] uppercase tracking-wider text-ink-700/50 flex items-center gap-1.5"><Download className="w-3 h-3" /> {t('Exportar')}</p>
+                  <p className="px-3 py-1 text-[10px] uppercase tracking-wider text-ink-700/75 flex items-center gap-1.5"><Download className="w-3 h-3" /> {t('Exportar')}</p>
                   <ExportItem icon={<FileText className="w-3.5 h-3.5" />} label={t('Informe PDF')} onClick={() => { setArchivoOpen(false); handleVerInforme(); }} />
                   <ExportItem icon={<Camera className="w-3.5 h-3.5" />} label={t('Imagen PNG del plano')} onClick={() => { setArchivoOpen(false); iniciarCaptura(); }} />
                   <ExportItem icon={<FileDown className="w-3.5 h-3.5" />} label="DXF (AutoCAD)" onClick={() => { setArchivoOpen(false); handleExportarDXF(); }} />
@@ -3199,7 +3199,7 @@ export function MapaTerrenoApp({
                           <span className="shrink-0 w-5 h-5 rounded-full bg-moss-100 text-moss-700 text-[10px] font-bold flex items-center justify-center mt-0.5">{n}</span>
                           <div className="min-w-0">
                             <p className="text-[11px] font-semibold text-ink-800 leading-tight">{t(titulo)}</p>
-                            <p className="text-[10px] text-ink-700/55 leading-snug">{t(d)}</p>
+                            <p className="text-[10px] text-ink-700/75 leading-snug">{t(d)}</p>
                           </div>
                         </li>
                       ))}
@@ -3208,7 +3208,7 @@ export function MapaTerrenoApp({
                       className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sun-500 text-ink-900 hover:brightness-95 transition-all shadow-paper">
                       <Sparkles className="w-3.5 h-3.5" /> {t('Cargar terreno de ejemplo')}
                     </button>
-                    <p className="text-[10px] text-ink-700/45 text-center leading-relaxed">
+                    <p className="text-[10px] text-ink-700/75 text-center leading-relaxed">
                       {t('…o agregá tus mojones abajo o haciendo clic en el mapa.')}
                     </p>
                   </div>
@@ -3296,7 +3296,7 @@ export function MapaTerrenoApp({
                   <button onClick={() => { setBloqueActivo(null); setModo(null); }} className="text-ink-700/40 hover:text-ink-700 transition-colors"><X className="w-3 h-3" /></button>
                 </div>
               ) : (
-                <p className="text-[10px] text-ink-700/50 leading-tight">{t('Ningún símbolo seleccionado.')}</p>
+                <p className="text-[10px] text-ink-700/75 leading-tight">{t('Ningún símbolo seleccionado.')}</p>
               )}
               {/* Con qué se construye, al lado de qué se construye. Vivió en el
                   panel de Clima hasta el 07/10/2026 porque de ahí salen sus tres
@@ -3307,7 +3307,7 @@ export function MapaTerrenoApp({
                   <BioconstruccionBloque datos={datosClima} extremos={datosExtremos} />
                 </div>
               ) : (
-                <p className="text-[10px] text-ink-700/50 leading-snug pt-1">
+                <p className="text-[10px] text-ink-700/75 leading-snug pt-1">
                   {tr(
                     'Con qué técnica de tierra o de paja se puede construir acá sale de la serie climática mensual. *Traela desde Clima* y vuelve.',
                     undefined,
@@ -3353,7 +3353,7 @@ export function MapaTerrenoApp({
                   <button onClick={() => { setElementoActivo(null); setElementoPoli(null); if (modoDibujo) handleCancelarDibujo(); else setModo(null); }} className="text-ink-700/40 hover:text-ink-700 transition-colors"><X className="w-3 h-3" /></button>
                 </div>
               ) : (
-                <p className="text-[10px] text-ink-700/50 leading-tight">{t('Ningún elemento seleccionado.')}</p>
+                <p className="text-[10px] text-ink-700/75 leading-tight">{t('Ningún elemento seleccionado.')}</p>
               )}
               {GRUPOS_ELEMENTO.map(grupo => (
                 <div key={grupo}>
@@ -3441,7 +3441,7 @@ export function MapaTerrenoApp({
                 <>
                   <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] text-ink-700/60">{t('Altura del observador (m)')}</span>
+                      <span className="text-[10px] text-ink-700/75">{t('Altura del observador (m)')}</span>
                       <span className="font-mono text-xs text-moss-700">{formatearNumero(alturaObs, locale)} m</span>
                     </div>
                     <input type="range" min={1} max={30} step={0.5} value={alturaObs}
@@ -3461,7 +3461,7 @@ export function MapaTerrenoApp({
                           <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(viewshed.visibles_pct, locale)}%</p>
                         </div>
                         <div className="rounded-xl border border-bone-200 bg-white p-2.5">
-                          <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Cota del punto')}</p>
+                          <p className="text-[10px] text-ink-700/75 mb-0.5">{t('Cota del punto')}</p>
                           <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(Math.round(viewshed.origen.elev), locale)} m</p>
                         </div>
                       </div>

@@ -97,7 +97,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
           {/* ── La banda, que es el número de diseño ── */}
           <div className="bg-sun-300/15 border border-sun-300/60 rounded-lg px-2.5 py-2 space-y-1">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[10px] text-ink-700/70">
+              <span className="text-[10px] text-ink-700/75">
                 {t('Sombra que pide el rodeo')}{' '}
                 <span className="text-ink-700/45">
                   {t('({cabezas} cabezas)', { cabezas: sombra.cabezasConFila })}
@@ -137,7 +137,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
           {clima && (
             <div className="space-y-1">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[10px] text-ink-700/70">
+                <span className="text-[10px] text-ink-700/75">
                   {t('Meses que la piden')}{' '}
                   <span className="text-ink-700/45">
                     {t('(umbral {umbral}, {categoria})', {
@@ -162,7 +162,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                         rh:   m.rh_pico_pct,
                       })}
                       className={`text-center py-0.5 rounded-sm ${pide ? 'bg-clay-200' : 'bg-bone-100'}`}>
-                      <p className="text-[8px] text-ink-700/60 leading-none">{t(m.mes)[0]}</p>
+                      <p className="text-[8px] text-ink-700/75 leading-none">{t(m.mes)[0]}</p>
                       <p className={`text-[9px] font-mono leading-tight ${pide ? 'font-bold text-clay-800' : 'text-ink-700/75'}`}>
                         {Math.round(m.thi)}
                       </p>

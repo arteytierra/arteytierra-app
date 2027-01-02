@@ -45,7 +45,7 @@ const n0 = (v: number, locale: Locale) => formatearNumero(Math.round(v), locale)
 function Fila({ rotulo, valor, detalle, fuerte }: { rotulo: string; valor: string; detalle?: string; fuerte?: boolean }) {
   return (
     <div className="flex items-baseline justify-between gap-2 py-0.5">
-      <span className={`text-[10px] ${fuerte ? 'font-semibold text-ink-900' : 'text-ink-700/65'}`}>
+      <span className={`text-[10px] ${fuerte ? 'font-semibold text-ink-900' : 'text-ink-700/75'}`}>
         {rotulo}
         {detalle && <span className="text-ink-700/40"> · {detalle}</span>}
       </span>
@@ -153,7 +153,7 @@ export function RepresaCriteriosBloque({
           </div>
 
           <label className="flex items-center justify-between gap-2 pt-1">
-            <span className="text-[10px] text-ink-700/70">{t('Carga sobre el vertedero (m)')}</span>
+            <span className="text-[10px] text-ink-700/75">{t('Carga sobre el vertedero (m)')}</span>
             <EntradaNumero
               valor={cargaVertedero} min={0} max={3} paso={0.05}
               alCambiar={n => onCargaVertedero(n ?? 0)}
@@ -168,7 +168,7 @@ export function RepresaCriteriosBloque({
 
           <label className="flex items-center gap-1.5 pt-0.5">
             <input type="checkbox" checked={compactadoEnCapas} onChange={e => onCompactado(e.target.checked)} className="accent-moss-700" />
-            <span className="text-[10px] text-ink-700/70">{t('Terraplén compactado en capas con rodillo')}</span>
+            <span className="text-[10px] text-ink-700/75">{t('Terraplén compactado en capas con rodillo')}</span>
           </label>
           <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {compactadoEnCapas
@@ -371,7 +371,7 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
       </div>
 
       <label className="flex items-center justify-between gap-2 border-t border-bone-100 pt-1.5">
-        <span className="text-[10px] text-ink-700/70">{t('Movimiento de suelo (por m³)')}</span>
+        <span className="text-[10px] text-ink-700/75">{t('Movimiento de suelo (por m³)')}</span>
         <CampoNumero valor={precio_m3_tierra ?? 0} alCambiar={v => onPrecio(v > 0 ? v : null)}
           rotulo={t('Movimiento de suelo (por m³)')} vacio="—" />
       </label>

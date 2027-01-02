@@ -249,7 +249,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
             </span>
           </div>
           <div className="px-3 py-2 space-y-1.5">
-            <p className="text-[10px] text-ink-700/70 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t(cal.horas_frio.lectura)}
             </p>
             <p className="text-[9px] text-ink-700/75 leading-relaxed">
@@ -436,13 +436,13 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
           </div>
 
           <div className="p-3 space-y-3">
-            <p className="text-[10px] text-ink-700/55 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('Cada especie se cruza con los doce meses del predio en el orden en que decide cualquiera que planifica: primero si sobrevive a la mínima, después si junta el calor que su ciclo pide, y recién al final cuánta agua falta. Un cultivo que no sobrevive no se salva con riego, así que el agua no decide.')}
             </p>
 
             {cal.ecorregion.porRol.map(g => (
               <div key={g.rol}>
-                <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+                <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
                   {t(LABEL_ROL[g.rol as RolEspecie])}
                 </p>
                 <div className="space-y-1.5">
@@ -460,10 +460,10 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                 el valle de al lado no tenía forma de recuperar el café. */}
             {cal.ecorregion.tambienPorClima.length > 0 && (
               <div className="border-t border-bone-200 pt-2.5">
-                <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">
+                <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
                   {t('El clima también permite')}
                 </p>
-                <p className="text-[10px] text-ink-700/55 leading-relaxed mb-1.5">
+                <p className="text-[10px] text-ink-700/75 leading-relaxed mb-1.5">
                   {t('Estas no figuran en la ficha de la ecorregión y el clima del predio las banca. Son una pista, no una recomendación: preguntá en la zona antes de plantar cualquiera de éstas.')}
                 </p>
                 <div className="space-y-1.5">
@@ -503,7 +503,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
               </div>
             </div>
             <div className="px-3 py-2">
-              <p className="text-[10px] text-ink-700/60 mb-2">
+              <p className="text-[10px] text-ink-700/75 mb-2">
                 {tr('GDD anual: *{gdd}* °C·día',
                   { gdd: formatearNumero(gddAnual, locale) },
                   s => <span className="font-bold text-moss-700 font-mono">{s}</span>)}
@@ -565,7 +565,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                   {parrafo(cultivosPredio.aviso)}
                 </p>
               )}
-              <p className="text-[10px] text-ink-700/60">
+              <p className="text-[10px] text-ink-700/75">
                 {mesesDeficit === 0
                   ? tr('ETc = ETP × Kc {kc} — *Sin déficit hídrico*', { kc: cultivo.kc }, fuerte)
                   : mesesDeficit === 1
@@ -596,7 +596,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                   </tbody>
                 </table>
               </div>
-              <p className="text-[8px] text-ink-700/40 italic">
+              <p className="text-[8px] text-ink-700/75 italic">
                 {t('Kc promedio FAO-56 simplificado. No reemplaza diseño agronómico específico.')}
               </p>
             </div>
@@ -673,7 +673,7 @@ function StatChip({
 
   return (
     <div className={`rounded-xl border p-2.5 ${cls}`}>
-      <p className="text-[10px] text-ink-700/60 mb-0.5">{label}</p>
+      <p className="text-[10px] text-ink-700/75 mb-0.5">{label}</p>
       <p className={`font-mono text-sm font-bold ${txt}`}>{value}</p>
       <p className="text-[9px] text-ink-700/75 mt-0.5">{sub}</p>
     </div>
@@ -701,7 +701,7 @@ function Cultivo({ e }: { e: EvaluacionEspecie }) {
         </p>
         <span className="text-[9px] italic text-ink-700/75 shrink-0">{sp.cientifico}</span>
       </div>
-      <p className={`text-[10px] leading-relaxed ${e.viable ? 'text-ink-700/70' : 'text-ink-700/45'}`}>
+      <p className={`text-[10px] leading-relaxed ${e.viable ? 'text-ink-700/75' : 'text-ink-700/75'}`}>
         {traducirParrafo(t, e.razon)}
       </p>
       {e.viable && <p className="text-[9px] text-ink-700/75 leading-relaxed mt-0.5">{t(sp.nota)}</p>}

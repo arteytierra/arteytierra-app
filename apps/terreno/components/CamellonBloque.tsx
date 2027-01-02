@@ -182,7 +182,7 @@ export function CamellonBloque({
       <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-1">
         {t('Camellón ancho con surco a pendiente')}
       </p>
-      <p className="text-[10px] text-ink-700/55 mb-2 leading-relaxed">
+      <p className="text-[10px] text-ink-700/75 mb-2 leading-relaxed">
         {tr('La variante para *suelo expansivo*: camellones de un metro separados cada {paso} m, con el surco corriendo entre el 0,4 y el 0,8 % hasta un desagüe de parcela y un cauce de salida. En un vertisol el problema no es retener agua, es sacarla sin romper nada, y un surco al 0,2 % no drena: encharca.', { paso: coma(PASO_BBF_M) })}
       </p>
       {avisoLamina && <div className="mb-2"><AvisoSueloObra aviso={avisoLamina} /></div>}
@@ -195,7 +195,7 @@ export function CamellonBloque({
         {cargando ? t('Trazando…') : t('Trazar el camellón y sus salidas')}
       </button>
       {!parcelaId && (
-        <p className="text-[10px] text-ink-700/40 text-center mt-1">
+        <p className="text-[10px] text-ink-700/75 text-center mt-1">
           {t('Elegí la parcela arriba.')}
         </p>
       )}

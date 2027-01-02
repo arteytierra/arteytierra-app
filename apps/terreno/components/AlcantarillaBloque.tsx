@@ -45,7 +45,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
       </summary>
 
       <div className="px-3 pb-3 space-y-3">
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">
           {tr('Con el caudal pico de esta cuenca, el método estándar de alcantarillas devuelve el diámetro. Calcula las *dos* formas de ahogarse que tiene un caño —que la boca no deje entrar el agua, o que el caño no la pueda sacar— y manda la peor, porque es la razón por la que un caño que «da bien» por una cuenta rebalsa el camino.')}
         </p>
 
@@ -90,7 +90,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
                 </p>
               </div>
               <div className="rounded-xl border border-bone-200 bg-white p-2.5">
-                <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Agua arriba del cruce')}</p>
+                <p className="text-[10px] text-ink-700/75 mb-0.5">{t('Agua arriba del cruce')}</p>
                 <p className="font-mono text-sm font-bold leading-tight">{formatearDecimales(e.hw_m, 2, locale)} m</p>
                 <p className="text-[9px] text-ink-700/75 mt-0.5">
                   {e.hw_sobre_d > HW_SOBRE_D_HABITUAL[1]
@@ -99,7 +99,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
                 </p>
               </div>
               <div className="rounded-xl border border-bone-200 bg-white p-2.5">
-                <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Manda')}</p>
+                <p className="text-[10px] text-ink-700/75 mb-0.5">{t('Manda')}</p>
                 <p className="font-mono text-sm font-bold leading-tight">
                   {e.manda === 'entrada' ? t('La boca') : t('El caño')}
                 </p>
@@ -110,7 +110,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
                 </p>
               </div>
               <div className="rounded-xl border border-bone-200 bg-white p-2.5">
-                <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Sale a')}</p>
+                <p className="text-[10px] text-ink-700/75 mb-0.5">{t('Sale a')}</p>
                 <p className="font-mono text-sm font-bold leading-tight">
                   {e.vel_salida_ms ? `${formatearDecimales(e.vel_salida_ms, 1, locale)} m/s` : '—'}
                 </p>
@@ -123,7 +123,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
             </div>
 
             {e.vel_salida_ms !== null && e.vel_salida_ms > 3 && (
-              <p className="text-[10px] text-ink-700/70 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
+              <p className="text-[10px] text-ink-700/75 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2">
                 {t('A {vel} m/s el agua sale con fuerza suficiente para cavar la salida. Ahí va enrocado, un cuenco disipador o un caño más rugoso — y el número que importa es éste, no el de sección llena, que da un tercio menos.', {
                   vel: formatearDecimales(e.vel_salida_ms, 1, locale),
                 })}
@@ -131,19 +131,19 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
             )}
 
             {e.avisos.map((a, i) => (
-              <p key={i} className="text-[10px] text-ink-700/70 leading-relaxed flex gap-1.5">
+              <p key={i} className="text-[10px] text-ink-700/75 leading-relaxed flex gap-1.5">
                 <TriangleAlert className="w-3 h-3 shrink-0 mt-0.5 text-amber-600" />{traducirAviso(t, a)}
               </p>
             ))}
           </>
         ) : (
-          <p className="text-[10px] text-ink-700/70 leading-relaxed bg-amber-50 rounded-lg px-2.5 py-2">
+          <p className="text-[10px] text-ink-700/75 leading-relaxed bg-amber-50 rounded-lg px-2.5 py-2">
             {t('Ningún diámetro de la serie entra con esa agua admisible.')}
           </p>
         )}
 
         {res.avisos.map((a, i) => (
-          <p key={i} className="text-[10px] text-ink-700/70 leading-relaxed">{traducirAviso(t, a)}</p>
+          <p key={i} className="text-[10px] text-ink-700/75 leading-relaxed">{traducirAviso(t, a)}</p>
         ))}
 
         <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
@@ -157,7 +157,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <label className="text-[10px] text-ink-700/60 block">{label}</label>
+      <label className="text-[10px] text-ink-700/75 block">{label}</label>
       {children}
     </div>
   );

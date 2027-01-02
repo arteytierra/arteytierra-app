@@ -410,7 +410,7 @@ function AgregarConsumoMenu({ onAgregar }: { onAgregar: (t: TipoConsumo) => void
                 className="w-full text-left px-3 py-2 text-xs hover:bg-bone-50 transition-colors"
               >
                 <span className="font-medium text-ink-900">{t(info.label)}</span>
-                <span className="block text-ink-700/50 text-[10px]">{t(info.descripcion)}</span>
+                <span className="block text-ink-700/75 text-[10px]">{t(info.descripcion)}</span>
               </button>
             ))}
           </div>
@@ -503,10 +503,10 @@ function SuperficieRow({
         </p>
       )}
       {resuelto.aviso && !editado && (
-        <p className="text-[10px] leading-relaxed text-ink-700/60">{oracion(resuelto.aviso)}</p>
+        <p className="text-[10px] leading-relaxed text-ink-700/75">{oracion(resuelto.aviso)}</p>
       )}
       {editado && (
-        <p className="text-[10px] leading-relaxed text-ink-700/60">
+        <p className="text-[10px] leading-relaxed text-ink-700/75">
           {t('Coeficiente puesto a mano. Para «{superficie}», acá corresponde {coef}.', {
             superficie: t(TIPOS_SUPERFICIE[superficie.tipo].label), coef: resuelto.coef,
           })}

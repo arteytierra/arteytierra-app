@@ -80,7 +80,7 @@ export function AprobarEtapa({ estado, onAprobar }: Props) {
           {t('Aprobar esta etapa')}
         </button>
         {estado.aprobadas > 0 && (
-          <p className="text-[10px] text-ink-700/60">
+          <p className="text-[10px] text-ink-700/75">
             {t('Aprobadas {hechas} de {total} obras de esta etapa.', {
               hechas: String(estado.aprobadas),
               total:  String(estado.total),
@@ -94,7 +94,7 @@ export function AprobarEtapa({ estado, onAprobar }: Props) {
   return (
     <div className="space-y-1.5 print:hidden">
       <label className="block">
-        <span className="block text-[10px] uppercase tracking-wide text-ink-700/60 mb-1">
+        <span className="block text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">
           {t('Tu nombre, o el de tu empresa')}
         </span>
         <input
@@ -128,7 +128,7 @@ export function AprobarEtapa({ estado, onAprobar }: Props) {
           {t('No se pudo registrar la aprobación. Puede que el informe ya no esté compartido.')}
         </p>
       )}
-      <p className="text-[10px] text-ink-700/60 leading-snug">
+      <p className="text-[10px] text-ink-700/75 leading-snug">
         {t('Queda registrado el nombre que escribas y la fecha, sin verificar de quién es: cualquiera con este enlace puede aprobar. Sirve como constancia, no como firma.')}
       </p>
     </div>

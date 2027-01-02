@@ -109,7 +109,7 @@ export function OverlaysCaptura({
         <p className="font-display text-base font-bold text-ink-950 leading-tight truncate">
           {titulo || t('Mapa del terreno')}
         </p>
-        <p className="text-[10px] text-ink-700/55 font-mono shrink-0">
+        <p className="text-[10px] text-ink-700/75 font-mono shrink-0">
           {new Date().toLocaleDateString(etiquetaIntl(locale), { year: 'numeric', month: 'short', day: 'numeric' })}
         </p>
         {/* Campo de edición — filtrado en PNG */}
@@ -141,7 +141,7 @@ export function OverlaysCaptura({
         {/* Crédito de relieve (atribución en el PNG) */}
         {fuenteShader && (
           <div className="bg-white border border-bone-200 rounded-lg px-2 py-1.5 shadow">
-            <span className="text-[8px] text-ink-700/70 font-mono">{t(ETIQUETA_RELIEVE[fuenteShader])}</span>
+            <span className="text-[8px] text-ink-700/75 font-mono">{t(ETIQUETA_RELIEVE[fuenteShader])}</span>
           </div>
         )}
       </div>
@@ -166,7 +166,7 @@ export function OverlaysCaptura({
               </div>
             ))}
           </div>
-          <p className="text-[8px] text-ink-700/30 mt-1.5 font-mono italic">Arte y Tierra</p>
+          <p className="text-[8px] text-ink-700/75 mt-1.5 font-mono italic">Arte y Tierra</p>
 
           {/* ─ Panel edición (no-print) — scrollable ─ */}
           <div className="no-print mt-2.5 pt-2.5 border-t border-bone-200 space-y-1 max-h-48 overflow-y-auto">
@@ -310,7 +310,7 @@ export function OverlaysCaptura({
                 </div>
               </div>
             ) : (
-              <p className="pt-1 mt-1 border-t border-bone-200 text-[8px] text-ink-700/50 leading-tight">
+              <p className="pt-1 mt-1 border-t border-bone-200 text-[8px] text-ink-700/75 leading-tight">
                 {t('🔒 Logo y marca propios todavía no forman parte de los planes públicos.')}
               </p>
             )}

@@ -776,7 +776,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
         <Waves className="w-3.5 h-3.5 text-water-600" />
         <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide">{t('Calcular el embalse')}</p>
       </div>
-      <p className="text-[10px] text-ink-700/55 leading-relaxed">
+      <p className="text-[10px] text-ink-700/75 leading-relaxed">
         {t('Cuánta agua guarda y cuánta tierra hay que mover: integra la elevación bajo el pelo de agua y dimensiona el muro.')}
       </p>
 
@@ -794,7 +794,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
 
       <Paso n={2} hecho={!!sel} titulo={t('Elegí cuál es')}>
         {poligonos.length === 0 ? (
-          <p className="text-[10px] text-ink-700/50 bg-bone-100 rounded-lg px-2.5 py-1.5 leading-relaxed">
+          <p className="text-[10px] text-ink-700/75 bg-bone-100 rounded-lg px-2.5 py-1.5 leading-relaxed">
             {t('Todavía no hay ningún polígono ni zona sobre el mapa. Cuando dibujes uno, aparece acá.')}
           </p>
         ) : (
@@ -817,7 +817,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
           Ahora cada lado trae su relación de almacenamiento. */}
       <Paso n={3} hecho={muroIdx !== null} titulo={t('Elegí de qué lado va el muro')}>
         {!sel ? (
-          <p className="text-[10px] text-ink-700/50 bg-bone-100 rounded-lg px-2.5 py-1.5 leading-relaxed">
+          <p className="text-[10px] text-ink-700/75 bg-bone-100 rounded-lg px-2.5 py-1.5 leading-relaxed">
             {t('Primero elegí el polígono del espejo (paso 2).')}
           </p>
         ) : (
@@ -1016,7 +1016,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
               onChange={e => setNivel(parseFloat(e.target.value))}
               className="w-full accent-moss-700"
             />
-            <div className="flex justify-between text-[8px] font-mono text-ink-700/40">
+            <div className="flex justify-between text-[8px] font-mono text-ink-700/75">
               <span>{t('{metros} m (fondo)', { metros: formatearDecimales(rango.min, 0, locale) })}</span><span>{t('{metros} m (borde)', { metros: formatearDecimales(rango.max, 0, locale) })}</span>
             </div>
           </div>
@@ -1052,7 +1052,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
             </p>
           )}
 
-          <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1">
+          <p className="text-[10px] text-ink-700/75 leading-relaxed flex gap-1">
             <Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />
             {relieve
               ? t('Volumen embalsado integrando la elevación de {relieve} bajo el nivel de agua (orientativo). El movimiento de tierra y la eficiencia del sitio están más abajo, según el tipo de obra.', { relieve })
@@ -1179,7 +1179,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                     onChange={e => { setMuroAuto(false); setMuroP(p => ({ ...p, anchoCorona: parseFloat(e.target.value) })); }}
                     className="w-full accent-moss-700"
                   />
-                  <div className="flex justify-between text-[8px] font-mono text-ink-700/40">
+                  <div className="flex justify-between text-[8px] font-mono text-ink-700/75">
                     <span>{formatearNumero(recCorona.min, locale)} m</span>
                     <span className={evalCorona.estado === 'recomendado' ? 'text-moss-700 font-bold' : ''}>
                       {evalCorona.estado === 'recomendado' ? t('sugerido') : t('sugerido {metros} m', { metros: recCorona.valor })}
@@ -1273,7 +1273,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                   Es la «relación de almacenamiento» de la fuente, y ahora tiene
                   contra qué leerse: una presa de ladera queda en 1 o menos. */}
               <div className="rounded-lg border border-moss-200 bg-moss-50 px-2.5 py-1.5 flex items-center justify-between">
-                <span className="text-[10px] text-ink-700/70">
+                <span className="text-[10px] text-ink-700/75">
                   {t('Eficiencia del sitio (agua ÷ muro)')}
                 </span>
                 <span className="font-mono text-sm font-bold text-moss-700">{formatearDecimales(eficiencia, 1, locale)} : 1</span>
@@ -1336,7 +1336,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                 planilla={planillaMuro}
                 nombreArchivo={`muro_${sel?.nombre ?? 'represa'}`}
               >
-                <p className="text-[10px] text-ink-700/70 leading-relaxed">
+                <p className="text-[10px] text-ink-700/75 leading-relaxed">
                   {t('Esto no es el plano en forma de tabla: es el papel con el que se pasa el plano al suelo. Trae dónde va cada estaca del eje del coronamiento, qué mojón de referencia la gobierna y cuánto relleno hay que levantar en cada una, medido desde ese mojón. Las estacas de talud no están: salen de la sección y de la altura de cada estación, no de la progresiva.')}
                 </p>
               </PlanillaBloque>
@@ -1358,15 +1358,15 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
           <div className="border-t border-bone-200 pt-2.5 mt-1 space-y-2">
             <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">{t('Cuenca de aporte')}</p>
             {muroIdx === null ? (
-              <p className="text-[10px] text-ink-700/55 leading-relaxed">{t('Elegí el lado del muro (paso 3) para delinear su cuenca de aporte.')}</p>
+              <p className="text-[10px] text-ink-700/75 leading-relaxed">{t('Elegí el lado del muro (paso 3) para delinear su cuenca de aporte.')}</p>
             ) : (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] text-ink-700/70">
+                  <span className="text-[10px] text-ink-700/75">
                     {tr('Muro: *lado {n}*', { n: muroIdx + 1 }, texto => <b>{texto}</b>)}/{sel?.vertices.length}
                     {muroSugerido === muroIdx && <span className="text-ink-700/45"> {t('(el más bajo)')}</span>}
                   </span>
-                  <span className="text-[10px] text-ink-700/45">{t('se cambia en el paso 3')}</span>
+                  <span className="text-[10px] text-ink-700/75">{t('se cambia en el paso 3')}</span>
                 </div>
                 <button
                   onClick={calcularCuencaMuro}
@@ -1445,7 +1445,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
           seep={seep} onSeep={setSeep}
         />
       ) : seccion !== 'embalse' && (
-        <p className="text-[10px] text-ink-700/55 bg-bone-50 rounded-lg px-2.5 py-2 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 bg-bone-50 rounded-lg px-2.5 py-2 leading-relaxed">
           {tr('Todavía no hay embalse calculado. Andá a *{pestana}*, dibujá el espejo de agua y calculalo: con eso se llena esta pestaña.', {
             pestana: t('Cálculo de embalse'),
           }, texto => <b>{texto}</b>)}
@@ -1607,7 +1607,7 @@ function RepresaSimSection({
       </p>
 
       {!datosClima ? (
-        <p className="text-[10px] text-ink-700/55 bg-bone-50 rounded-lg px-2 py-1.5">
+        <p className="text-[10px] text-ink-700/75 bg-bone-50 rounded-lg px-2 py-1.5">
           {t('Cargá el clima (pestaña Clima) para simular el balance mensual de agua.')}
         </p>
       ) : (
@@ -1618,7 +1618,7 @@ function RepresaSimSection({
               se lee una vez, no en cada ajuste. */}
           <div className={seccion === 'simulacion' ? 'space-y-2' : 'hidden'}>
           <div className="flex items-center justify-between gap-2 bg-bone-50 rounded-lg px-2 py-1.5">
-            <span className="text-[10px] text-ink-700/60 shrink-0">{t('Cobertura de la cuenca')}</span>
+            <span className="text-[10px] text-ink-700/75 shrink-0">{t('Cobertura de la cuenca')}</span>
             <select
               value={cobertura}
               onChange={e => onCobertura(e.target.value)}
@@ -1647,7 +1647,7 @@ function RepresaSimSection({
 
           {/* ── El consumo: es el mismo rodeo que Producción ── */}
           <div className="bg-bone-50 rounded-lg p-2 space-y-1.5">
-            <span className="text-[10px] text-ink-700/60">{t('Hacienda que bebe de acá')}</span>
+            <span className="text-[10px] text-ink-700/75">{t('Hacienda que bebe de acá')}</span>
             <RodeoEditor rodeo={rodeo} onRodeo={onRodeo} conRiego />
             <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {oracion(procedencia(rodeo))} {t('Es el mismo rodeo que usa Producción: lo que cambies acá se ve allá, y al revés.')}
@@ -1663,7 +1663,7 @@ function RepresaSimSection({
             <>
               <div className={`rounded-xl border p-2.5 ${sim.aguanta ? 'bg-moss-50 border-moss-200' : 'bg-clay-100 border-clay-200'}`}>
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] text-ink-700/60 flex items-center gap-1">
+                  <span className="text-[10px] text-ink-700/75 flex items-center gap-1">
                     <Droplets className="w-3 h-3" /> {sim.aguanta ? t('Aguanta todo el año') : t('No cubre la demanda')}
                   </span>
                   <span className={`font-mono text-base font-bold ${sim.aguanta ? 'text-moss-700' : 'text-clay-700'}`}>
@@ -1699,7 +1699,7 @@ function RepresaSimSection({
                 <text x={15} y={11} textAnchor="end" fontSize={5.5} fill="#9a958c" fontFamily="monospace">100</text>
                 <text x={15} y={68} textAnchor="end" fontSize={5.5} fill="#9a958c" fontFamily="monospace">0</text>
               </svg>
-              <div className="flex items-center gap-3 text-[8px] text-ink-700/55">
+              <div className="flex items-center gap-3 text-[8px] text-ink-700/75">
                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm inline-block" style={{ background: '#2E7D32' }} />{t('normal')}</span>
                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm inline-block" style={{ background: '#64B5F6' }} />{t('derrama')}</span>
                 <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm inline-block" style={{ background: '#C62828' }} />{t('déficit')}</span>
@@ -1770,7 +1770,7 @@ function Paso({ n, titulo, hecho, children }: {
         }`}>
           {hecho ? <Check className="w-2.5 h-2.5" /> : n}
         </span>
-        <span className={`text-[10px] font-semibold ${hecho ? 'text-moss-700' : 'text-ink-700/70'}`}>{titulo}</span>
+        <span className={`text-[10px] font-semibold ${hecho ? 'text-moss-700' : 'text-ink-700/75'}`}>{titulo}</span>
       </div>
       <div className="pl-[22px] space-y-1.5">{children}</div>
     </div>
@@ -1780,7 +1780,7 @@ function Paso({ n, titulo, hecho, children }: {
 function ParamRow({ label, value, onChange, step, max }: { label: string; value: number; onChange: (v: number) => void; step: number; max?: number }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="text-[10px] text-ink-700/60">{label}</span>
+      <span className="text-[10px] text-ink-700/75">{label}</span>
       <EntradaNumero
         valor={value} min={0} max={max} paso={step} rotulo={label}
         alCambiar={n => { if (n !== null) onChange(n); }}
@@ -1813,7 +1813,7 @@ function Partida({ n, label, valor, nota }: { n: number; label: string; valor: n
       <span className="font-mono text-[9px] text-ink-700/75 shrink-0 w-3">{n}.</span>
       <div className="min-w-0 flex-1">
         <div className="flex justify-between gap-2">
-          <span className="text-[10px] text-ink-700/70">{label}</span>
+          <span className="text-[10px] text-ink-700/75">{label}</span>
           <span className="font-mono text-[10px] font-bold text-ink-900 shrink-0">
             {formatearNumero(valor, locale)} m³
           </span>
@@ -1961,7 +1961,7 @@ function AguaDelRodeo({
       {/* ── Caudal de pico: lo que elige el caño y el bebedero ── */}
       <div className="border-t border-bone-100 pt-1.5 space-y-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] text-ink-700/60">{t('Llegan al agua')}</span>
+          <span className="text-[10px] text-ink-700/75">{t('Llegan al agua')}</span>
           <div className="flex rounded-md overflow-hidden border border-bone-200">
             {([['rodeo', t('todo junto')], ['individual', t('de a poco')]] as const).map(([v, rotulo]) => (
               <button

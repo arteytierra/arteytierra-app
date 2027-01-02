@@ -92,7 +92,7 @@ export function ComandoPalette({ comandos, onClose }: { comandos: Comando[]; onC
           )}
         </div>
 
-        <div className="flex items-center gap-3 px-4 h-8 border-t border-bone-200 bg-bone-50 text-[10px] text-ink-700/45 font-mono">
+        <div className="flex items-center gap-3 px-4 h-8 border-t border-bone-200 bg-bone-50 text-[10px] text-ink-700/75 font-mono">
           <span>{t('↑↓ navegar')}</span><span>{t('⏎ ejecutar')}</span>
           <span className="ml-auto">
             {filtrados.length === 1 ? t('1 acción') : t('{n} acciones', { n: filtrados.length })}

@@ -92,7 +92,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
         <p className="text-[11px] font-medium text-ink-700 flex items-center gap-1.5">
           <Ban className="w-3 h-3 text-clay-700" /> {t('Dónde no va')}
         </p>
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">
           {t('Hace falta el relieve fino del predio. Se baja solo al prender las curvas de nivel o al calcular la topografía: la grilla del master plan son 10 × 10 celdas y con eso no se puede medir un retiro de diez metros.')}
         </p>
       </div>
@@ -102,7 +102,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
   if (!ctx || !resumen) {
     return (
       <div className="bg-white rounded-xl border border-bone-200 px-3 py-2.5">
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">
           {t('El relieve de este predio tiene menos de veinte nodos con dato: por debajo de eso la acumulación no describe un terreno, describe el recorte.')}
         </p>
       </div>
@@ -123,7 +123,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
       {/* ── Cuánto predio queda ── */}
       <div className="bg-sun-300/15 border border-sun-300/60 rounded-lg px-2.5 py-2 space-y-1">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[10px] text-ink-700/70">
+          <span className="text-[10px] text-ink-700/75">
             {t('Superficie que admite construir')}
           </span>
           <span className="font-mono text-sm font-bold text-ink-900">
@@ -152,7 +152,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
       {/* ── Qué regla saca qué ── */}
       {resumen.por_regla.length > 0 ? (
         <div className="space-y-1">
-          <span className="text-[10px] text-ink-700/70">{t('Qué saca cada regla')}</span>
+          <span className="text-[10px] text-ink-700/75">{t('Qué saca cada regla')}</span>
           {resumen.por_regla.map(r => (
             <div key={r.regla} className="flex items-center gap-2">
               <span className="text-[10px] text-ink-800 flex-1 truncate">{t(r.titulo)}</span>
@@ -165,7 +165,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
           ))}
         </div>
       ) : (
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">
           {t('Ninguna regla descarta nada en este predio.')}
         </p>
       )}
@@ -175,7 +175,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
           separados: lo que se ve arriba cambia al tocarlos, y ése es todo el
           sentido de que estén. */}
       <div className="space-y-1.5 border-t border-bone-200 pt-2">
-        <span className="text-[10px] text-ink-700/70">
+        <span className="text-[10px] text-ink-700/75">
           {t('Las dos reglas se pueden cambiar')}
         </span>
 
@@ -279,7 +279,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
           </p>
           <div className="space-y-0.5 pt-1 border-t border-bone-200">
             {[FUENTE_CPS391, FUENTE_CPS560, FUENTE_EPA_OWTS, FUENTE_MD92, FUENTE_COPDEM].map(f => (
-              <p key={f} className="text-[8px] text-ink-700/45 leading-snug">{f}</p>
+              <p key={f} className="text-[8px] text-ink-700/75 leading-snug">{f}</p>
             ))}
           </div>
         </div>

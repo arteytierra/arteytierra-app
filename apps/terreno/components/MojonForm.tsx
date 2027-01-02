@@ -208,7 +208,7 @@ export function MojonForm({ modoClick, onToggleModoClick, onAgregar, onCargarMoj
       {/* ─── Importar archivo (KML/KMZ/CSV) ─────────────────────────── */}
       {onCargarMojones && (
         <div className="space-y-1.5 border-t border-bone-200 pt-3">
-          <p className="text-[10px] text-ink-700/50 uppercase tracking-wide font-semibold">{t('Importar límites del terreno')}</p>
+          <p className="text-[10px] text-ink-700/75 uppercase tracking-wide font-semibold">{t('Importar límites del terreno')}</p>
           <label className="w-full flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium border border-dashed border-bone-200 hover:border-moss-300 text-moss-700 transition-colors cursor-pointer">
             <Upload className="w-3.5 h-3.5" />
             {t('Abrir KML / KMZ / CSV')}

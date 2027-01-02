@@ -198,7 +198,7 @@ export function PastoreoPanel({
       </p>
 
       {/* ── Lo primero, porque es lo que dice la literatura ── */}
-      <p className="text-[10px] text-ink-700/60 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2 border border-bone-200">
+      <p className="text-[10px] text-ink-700/75 leading-relaxed bg-bone-50 rounded-lg px-2.5 py-2 border border-bone-200">
         {tr('Antes de gastar en alambre: los estudios de pastizal de larga duración encontraron que *acertarle a la carga rinde más que rotar*. La rotación resuelve otras cosas —el parejo del pastoreo y la calidad de la dieta— pero si hay plata para una sola, va a ajustar la carga.',
           undefined, texto => <b>{texto}</b>)}{' '}
         {tr('Eso se hace en *{donde}*.', { donde: t('Producción → Ganadería') },
@@ -289,7 +289,7 @@ export function PastoreoPanel({
         </p>
       )}
       {!datosClima && (
-        <p className="text-[10px] text-ink-700/55 flex gap-1.5">
+        <p className="text-[10px] text-ink-700/75 flex gap-1.5">
           <TriangleAlert className="w-3.5 h-3.5 shrink-0 text-sun-500" />
           {tr('Cargá el *clima* para que el descanso, el uso admisible y el tipo de pastura salgan de este punto. Mientras, editalos a mano.',
             undefined,
@@ -318,8 +318,8 @@ export function PastoreoPanel({
                     {/* El nombre de la temporada sale de `lib/pastoreo.ts`. */}
                     <p className="text-[9px] text-ink-700/75">{t(temporada.nombre)}</p>
                     <p className="font-mono text-xs font-bold text-moss-700">{temporada.descanso_objetivo_d} d</p>
-                    <p className="text-[8px] text-ink-700/50">{t('descanso')}</p>
-                    <p className={`text-[8px] mt-0.5 ${temporada.excede_rebrote ? 'text-clay-700 font-semibold' : 'text-ink-700/50'}`}>
+                    <p className="text-[8px] text-ink-700/75">{t('descanso')}</p>
+                    <p className={`text-[8px] mt-0.5 ${temporada.excede_rebrote ? 'text-clay-700 font-semibold' : 'text-ink-700/75'}`}>
                       {t('tope {dias} d', { dias: temporada.tope_rebrote_d })}
                     </p>
                   </div>
@@ -379,7 +379,7 @@ export function PastoreoPanel({
             <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
               <p className="text-xs font-medium text-ink-700">{t('El fusible del año seco')}</p>
               {fusible.parcelas_sobrantes > 0 ? (
-                <p className="text-[10px] text-ink-700/70 leading-relaxed">
+                <p className="text-[10px] text-ink-700/75 leading-relaxed">
                   {tr('En la temporada de crecimiento rápido la rotación sólo necesita *{enUso} de las {total} parcelas* para cubrir un descanso de {dias} días. Las otras {sobrantes} —{ha} ha, un {pct} %— no sobran: *ésas son el heno*, y vuelven a la rotación cuando el crecimiento cae. Es el mismo potrero cumpliendo dos funciones según la época.', {
                     enUso:     fusible.parcelas_en_uso,
                     total:     res.n_potreros,
@@ -411,7 +411,7 @@ export function PastoreoPanel({
             <p className="text-xs font-medium text-ink-700 flex items-center gap-1.5">
               <Ruler className="w-3 h-3" /> {t('Con qué se mide de verdad')}
             </p>
-            <p className="text-[10px] text-ink-700/70 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {tr('El descanso en días es una estimación; *la altura es una medición*. La fuente lo pone en una frase: movelo según el pasto y no según el calendario. Entrá y salí con estas alturas y el calendario se acomoda solo.',
                 undefined, texto => <b>{texto}</b>)}
             </p>
@@ -455,7 +455,7 @@ export function PastoreoPanel({
             <div className="space-y-2">
               {parcelas.length > 0 && (
                 <label className="block">
-                  <span className="text-[10px] text-ink-700/60 block mb-0.5">{t('Área a subdividir')}</span>
+                  <span className="text-[10px] text-ink-700/75 block mb-0.5">{t('Área a subdividir')}</span>
                   <select
                     value={areaSel}
                     onChange={e => setAreaSel(e.target.value)}
@@ -605,7 +605,7 @@ function FilaManejo({ m, elegido, onElegir }: { m: Manejo; elegido: boolean; onE
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <label className="text-[10px] text-ink-700/60 block leading-tight">{label}</label>
+      <label className="text-[10px] text-ink-700/75 block leading-tight">{label}</label>
       {children}
     </div>
   );

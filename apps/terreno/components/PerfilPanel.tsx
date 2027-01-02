@@ -121,7 +121,7 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose,
           {acciones}
           <RouteIcon className="w-3.5 h-3.5 shrink-0" style={{ color }} />
           <span className="text-xs font-semibold text-ink-800 truncate">{nombre}</span>
-          <span className="text-[10px] font-mono text-ink-700/55 shrink-0">
+          <span className="text-[10px] font-mono text-ink-700/75 shrink-0">
             {t('{longitud} · ↑{sube} ↓{baja} m · {pendiente}% medio', {
               longitud: longitud_m >= 1000 ? `${formatearDecimales(longitud_m / 1000, 2, locale)} km` : `${formatearNumero(longitud_m, locale)} m`,
               sube: perfil.desnivel_pos, baja: perfil.desnivel_neg, pendiente: perfil.pendiente_media_pct,
@@ -196,7 +196,7 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose,
           </div>
         )}
       </div>
-      {nota && <p className="px-3 pb-1.5 text-[10px] leading-snug text-ink-700/70">{nota}</p>}
+      {nota && <p className="px-3 pb-1.5 text-[10px] leading-snug text-ink-700/75">{nota}</p>}
     </div>
   );
 }

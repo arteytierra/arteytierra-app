@@ -99,7 +99,7 @@ export function SombrasPanel({
               {/* Fecha */}
               <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] text-ink-700/60">{t('Fecha (día del año)')}</span>
+                  <span className="text-[10px] text-ink-700/75">{t('Fecha (día del año)')}</span>
                   <span className="font-mono text-xs text-moss-700">{t('día {doy}', { doy })}</span>
                 </div>
                 <input type="range" min={1} max={365} step={1} value={doy}
@@ -107,7 +107,7 @@ export function SombrasPanel({
                 <div className="grid grid-cols-2 gap-1.5">
                   {DIAS_CLAVE.map((dia, i) => (
                     <button key={dia} onClick={() => onDoy(dia)}
-                      className={`text-[10px] rounded-lg px-2 py-1 border transition-colors ${Math.abs(doy - dia) < 3 ? 'bg-moss-50 border-moss-300 text-moss-700' : 'bg-bone-50 border-bone-200 text-ink-700/70 hover:bg-bone-100'}`}>
+                      className={`text-[10px] rounded-lg px-2 py-1 border transition-colors ${Math.abs(doy - dia) < 3 ? 'bg-moss-50 border-moss-300 text-moss-700' : 'bg-bone-50 border-bone-200 text-ink-700/75 hover:bg-bone-100'}`}>
                       {t(fechas[i] ?? '')}
                     </button>
                   ))}
@@ -117,7 +117,7 @@ export function SombrasPanel({
               {/* Hora + animación */}
               <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] text-ink-700/60">{t('Hora solar')}</span>
+                  <span className="text-[10px] text-ink-700/75">{t('Hora solar')}</span>
                   <span className="font-mono text-xs text-moss-700">{horaStr(hora)}</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -134,7 +134,7 @@ export function SombrasPanel({
 
               {/* Horas de sol acumuladas */}
               <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2">
-                <p className="text-[10px] text-ink-700/60 flex items-center gap-1.5">
+                <p className="text-[10px] text-ink-700/75 flex items-center gap-1.5">
                   <Timer className="w-3 h-3 text-sun-500" />{' '}{t('Horas de sol del día')}
                 </p>
                 {insolacion ? (
@@ -152,7 +152,7 @@ export function SombrasPanel({
                       {insolacion.con_objetos && <>{' '}{t('Incluye la sombra de los objetos.')}</>}
                     </p>
                     <button onClick={onLimpiarInsolacion}
-                      className="w-full text-[10px] rounded-lg px-2 py-1.5 border border-bone-200 bg-bone-50 text-ink-700/70 hover:bg-bone-100">
+                      className="w-full text-[10px] rounded-lg px-2 py-1.5 border border-bone-200 bg-bone-50 text-ink-700/75 hover:bg-bone-100">
                       {t('Ocultar mapa de horas de sol')}
                     </button>
                   </>
@@ -166,7 +166,7 @@ export function SombrasPanel({
 
               {/* Objetos con altura */}
               <div className="bg-white rounded-xl border border-bone-200 p-3 space-y-2.5">
-                <p className="text-[10px] text-ink-700/60">{t('Objetos que dan sombra')}</p>
+                <p className="text-[10px] text-ink-700/75">{t('Objetos que dan sombra')}</p>
 
                 {modoArbol && (
                   <p className="text-[10px] bg-clay-100 border border-clay-300 text-clay-700 rounded-lg px-2 py-1.5">
@@ -197,7 +197,7 @@ export function SombrasPanel({
                         <div className="pl-2 pt-1 space-y-1">
                           {poligonos.map(z => (
                             <button key={z.id} onClick={() => onAgregarObjeto(p, z.vertices)}
-                              className="w-full text-left text-[10px] rounded px-2 py-1 hover:bg-moss-50 text-ink-700/70">
+                              className="w-full text-left text-[10px] rounded px-2 py-1 hover:bg-moss-50 text-ink-700/75">
                               → {z.nombre || t('Polígono')}
                             </button>
                           ))}
@@ -248,7 +248,7 @@ export function SombrasPanel({
 function Stat({ label, value, sub, icon }: { label: string; value: string; sub?: string; icon?: 'sun' }) {
   return (
     <div className="rounded-xl border border-bone-200 bg-white p-2.5">
-      <p className="text-[10px] text-ink-700/60 mb-0.5 flex items-center gap-1">{icon === 'sun' && <Sun className="w-2.5 h-2.5 text-sun-500" />}{label}</p>
+      <p className="text-[10px] text-ink-700/75 mb-0.5 flex items-center gap-1">{icon === 'sun' && <Sun className="w-2.5 h-2.5 text-sun-500" />}{label}</p>
       <p className="font-mono text-sm font-bold text-ink-900 leading-tight">{value}</p>
       {sub && <p className="text-[9px] text-ink-700/75 mt-0.5">{sub}</p>}
     </div>
@@ -258,7 +258,7 @@ function Stat({ label, value, sub, icon }: { label: string; value: string; sub?:
 function Mini({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg bg-bone-50 border border-bone-200 px-1.5 py-1 text-center">
-      <p className="text-[8px] text-ink-700/50 uppercase">{label}</p>
+      <p className="text-[8px] text-ink-700/75 uppercase">{label}</p>
       <p className="font-mono text-[11px] font-bold text-ink-900">{value}</p>
     </div>
   );

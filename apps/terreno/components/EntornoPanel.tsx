@@ -206,7 +206,7 @@ function ContextoActualBloque({ ctx }: { ctx: ContextoActual }) {
             const Ico = ICONO_CLASE[clase];
             return (
               <div key={clase} className="space-y-1">
-                <p className="text-[10px] uppercase tracking-wide text-ink-700/55 flex items-center gap-1">
+                <p className="text-[10px] uppercase tracking-wide text-ink-700/75 flex items-center gap-1">
                   <Ico className="w-3 h-3" />{t(ROTULO_CLASE[clase])}
                 </p>
                 {lista.map((p, i) => (
@@ -222,7 +222,7 @@ function ContextoActualBloque({ ctx }: { ctx: ContextoActual }) {
             );
           })}
           {ctx.truncado && (
-            <p className="text-[10px] text-ink-700/60 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('Hay más de los que entran en una consulta: las cantidades son un piso, no un total.')}
             </p>
           )}

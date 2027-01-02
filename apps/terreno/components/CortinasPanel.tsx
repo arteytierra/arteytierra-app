@@ -72,7 +72,7 @@ export function CortinasPanel({ terrenoListo, tieneCasa, dibujando, cortina, vie
             <Campo label={t('Altura a la madurez (estrato más alto)')} sufijo="m"
               value={alto} min={3} max={25} step={1} onChange={setAlto}
               ayuda={t('Define el alcance del reparo: la protección llega a ~{factor}× la altura.', { factor: FACTOR_PROTECCION })} />
-            <div className="rounded-md bg-green-50/60 border border-green-200 px-2.5 py-1.5 text-[10px] text-ink-700/70">
+            <div className="rounded-md bg-green-50/60 border border-green-200 px-2.5 py-1.5 text-[10px] text-ink-700/75">
               {tr('Protección estimada a sotavento: *{alcance} m* (≈{factor}× la altura). Y para que el aire no dé la vuelta por las puntas, la cortina tendría que medir al menos *{largo} m* de largo.', {
                 alcance: alto * FACTOR_PROTECCION,
                 factor:  FACTOR_PROTECCION,
@@ -120,7 +120,7 @@ export function CortinasPanel({ terrenoListo, tieneCasa, dibujando, cortina, vie
                 <Stat n={cortina.proteccion_m} u={t('m protegidos')} />
                 <Stat n={cortina.area_protegida_ha} u={t('ha resguardadas')} />
               </div>
-              <p className="text-[10px] text-ink-700/60 leading-snug">
+              <p className="text-[10px] text-ink-700/75 leading-snug">
                 {t('Franja de {ancho} m · altura {alto} m · reparo del viento que entra del {rumbo} ({az}°).', {
                   ancho: cortina.ancho_m, alto: cortina.alto_m,
                   rumbo: t(cortina.dir_viento_frio), az: cortina.viento_az,
@@ -212,7 +212,7 @@ function ContraQueViento({ viento, rumboElegido, onRumbo, onIrAClima }: {
       <p className="text-[10px] font-semibold text-ink-900">{t('Contra qué viento se orienta')}</p>
 
       {viento ? (
-        <p className="text-[10px] text-ink-700/70 leading-snug">
+        <p className="text-[10px] text-ink-700/75 leading-snug">
           {viento.periodo === 'trimestre_frio'
             ? tr('Medido: el viento entra del *{rumbo}* ({az}°), promedio del trimestre más frío ({meses}).', {
                 rumbo: t(viento.rumbo), az: viento.az_deg,
@@ -227,7 +227,7 @@ function ContraQueViento({ viento, rumboElegido, onRumbo, onIrAClima }: {
             : t('Concentración {r} de 1.', { r: viento.concentracion })}
         </p>
       ) : (
-        <p className="text-[10px] text-ink-700/70 leading-snug">
+        <p className="text-[10px] text-ink-700/75 leading-snug">
           {tr('No hay viento medido todavía. *Calculá el clima* o elegí abajo el rumbo del que entra. Sin una de las dos cosas la cortina no se dibuja: el default por hemisferio que había acá erraba por más de 130° en dos de los tres predios que la app tiene medidos.', {}, texto => (
             <button onClick={onIrAClima} className="text-water-600 hover:underline font-semibold">
               {texto}

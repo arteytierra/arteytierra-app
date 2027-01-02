@@ -66,7 +66,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
 
   if (!validacion) {
     return (
-      <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1 border-t border-bone-200 pt-2">
+      <p className="text-[10px] text-ink-700/75 leading-relaxed flex gap-1 border-t border-bone-200 pt-2">
         <Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />
         {t('No se pudo medir ninguna fila contra el terreno: sin eso acequia no inventa un veredicto por surco.')}
       </p>
@@ -79,7 +79,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
   return (
     <div className="border-t border-bone-200 pt-2 space-y-2">
       <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">{t('Lo que el terreno dice, fila por fila')}</p>
-      <p className="text-[10px] text-ink-700/55 leading-relaxed">
+      <p className="text-[10px] text-ink-700/75 leading-relaxed">
         {tr('Arriba está lo que el patrón *dice* que hace, promediado sobre todas las líneas. Acá se fue a *verificar* surco por surco: por dónde baja cada uno, dónde entrega el agua y adónde va esa agua después, con la dirección resuelta por facetas triangulares —que no redondea a ocho rumbos—.')}
       </p>
 
@@ -101,7 +101,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
         </p>
       )}
 
-      <p className="text-[10px] text-ink-700/70 leading-relaxed">
+      <p className="text-[10px] text-ink-700/75 leading-relaxed">
         {leerValidacion(v).map(a => traducirAviso(t, a)).join(' ')}
       </p>
 
@@ -190,7 +190,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
 
       <button
         onClick={() => setPorQue(!porQue)}
-        className="w-full flex items-center justify-center gap-1 py-1 text-[10px] text-ink-700/50 hover:text-moss-700 transition-colors"
+        className="w-full flex items-center justify-center gap-1 py-1 text-[10px] text-ink-700/75 hover:text-moss-700 transition-colors"
       >
         {t('Por qué se mide así')}
         <ChevronDown className={`w-3 h-3 transition-transform ${porQue ? 'rotate-180' : ''}`} />

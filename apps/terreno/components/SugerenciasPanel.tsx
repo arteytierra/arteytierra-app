@@ -48,7 +48,7 @@ export function SugerenciasPanel({
           color="#2E7D32"
         >
           {datos.viviendas.length === 0
-            ? <p className="text-[10px] text-ink-700/40 px-3 py-3 text-center">Sin candidatos válidos</p>
+            ? <p className="text-[10px] text-ink-700/75 px-3 py-3 text-center">Sin candidatos válidos</p>
             : datos.viviendas.map((v, i) => {
               const key = `viv-${i}`;
               return (
@@ -76,7 +76,7 @@ export function SugerenciasPanel({
           color="#1565C0"
         >
           {datos.reservorios.length === 0
-            ? <p className="text-[10px] text-ink-700/40 px-3 py-3 text-center">Sin candidatos válidos</p>
+            ? <p className="text-[10px] text-ink-700/75 px-3 py-3 text-center">Sin candidatos válidos</p>
             : datos.reservorios.map((r, i) => {
               const key = `res-${i}`;
               return (
@@ -104,7 +104,7 @@ export function SugerenciasPanel({
           color="#E65100"
         >
           {datos.camino.length < 2
-            ? <p className="text-[10px] text-ink-700/40 px-3 py-3 text-center">Se necesitan candidatos de vivienda o reservorio</p>
+            ? <p className="text-[10px] text-ink-700/75 px-3 py-3 text-center">Se necesitan candidatos de vivienda o reservorio</p>
             : (
               <div className="px-3 pb-3 pt-1 space-y-2">
                 <div className="grid grid-cols-2 gap-1.5">
@@ -213,7 +213,7 @@ function CandidatoRow({ candidato, rank, tipo, agregado, onAgregar }: {
           {/* Motivos */}
           <div className="flex flex-wrap gap-1">
             {candidato.motivos.map((m, i) => (
-              <span key={i} className="text-[8px] bg-white/70 text-ink-700/70 px-1.5 py-0.5 rounded-full border border-bone-200">
+              <span key={i} className="text-[8px] bg-white/70 text-ink-700/75 px-1.5 py-0.5 rounded-full border border-bone-200">
                 {m}
               </span>
             ))}
@@ -253,7 +253,7 @@ function ScoreBar({ score }: { score: number }) {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-white/70 rounded-md p-1.5 text-center">
-      <p className="text-[8px] text-ink-700/50">{label}</p>
+      <p className="text-[8px] text-ink-700/75">{label}</p>
       <p className="text-[10px] font-mono font-bold text-ink-900">{value}</p>
     </div>
   );

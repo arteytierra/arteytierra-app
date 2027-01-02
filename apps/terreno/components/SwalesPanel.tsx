@@ -208,7 +208,7 @@ export function SwalesPanel({
 
       {/* ── Tormenta de diseño ─────────────────────────────────────────────── */}
       <label className="block">
-        <span className="text-[10px] text-ink-700/60 block mb-0.5">{t('Tormenta de diseño')}</span>
+        <span className="text-[10px] text-ink-700/75 block mb-0.5">{t('Tormenta de diseño')}</span>
         <select
           value={hidro.periodoRetorno}
           onChange={e => onPeriodoRetorno(+e.target.value)}
@@ -384,7 +384,7 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
               onChange={e => onValor(+e.target.value)}
               className="w-full accent-teal-700 mt-1"
             />
-            <span className="flex items-center justify-between text-[8px] text-ink-700/45 tabular-nums">
+            <span className="flex items-center justify-between text-[8px] text-ink-700/75 tabular-nums">
               <span>{formatearNumero(rec.min, locale)} m</span>
               <span className={enSugerido ? 'text-teal-700 font-semibold' : ''}>
                 {enSugerido
@@ -420,7 +420,7 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
                   · {traducirAviso(t, ajuste)}
                 </p>
               ))}
-              <p className="text-[8px] text-ink-700/45 leading-tight">
+              <p className="text-[8px] text-ink-700/75 leading-tight">
                 {t('El deslizador se mueve entre {min} y {max} m: es el margen que admite el criterio.',
                    { min: rec.min, max: rec.max })}{' '}
                 {t('Fuente: {fuente}.', { fuente: rec.fuente })}
@@ -460,7 +460,7 @@ function Resultados({ multi, onColocar, fuenteRelieve, pasoFuenteRelieveM }: {
         <Stat n={multi.total_vol_m3} u={t('m³ interceptados')} />
         <Stat n={multi.total_excavacion_m3} u={t('m³ a excavar')} />
       </div>
-      <p className="text-[10px] text-ink-700/60 leading-snug">
+      <p className="text-[10px] text-ink-700/75 leading-snug">
         {salieron.length === 1
           ? t('{ha} ha de captación en un área.', { ha: multi.total_capt_ha })
           : t('{ha} ha de captación en {cuantas} áreas.',
@@ -496,7 +496,7 @@ function BloqueDetalle({ b, solo, fuenteRelieve, pasoFuenteRelieveM }: {
           {b.nombre} <span className="font-normal text-ink-700/55">{t('· pendiente {pct}%', { pct: b.pendiente_pct })}</span>
         </p>
       )}
-      <p className="text-[10px] text-ink-700/70 tabular-nums leading-snug">
+      <p className="text-[10px] text-ink-700/75 tabular-nums leading-snug">
         {t('{n} swales · {largo} m lineales · separación {sep} m de desnivel ({franja} m de franja) · {vol} m³ interceptados', {
           n: r.swales.length, largo: formatearNumero(r.total_long_m, locale),
           sep: r.intervaloV, franja: r.ancho_franja_m,
@@ -583,7 +583,7 @@ function ReplanteoSwales({ b, fuenteRelieve, pasoFuenteRelieveM }: {
         )}
       </div>
       <PlanillaBloque planilla={planilla} nombreArchivo={`swale_${sw.cota.toFixed(2)}`}>
-        <p className="text-[10px] text-ink-700/70 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">
           {t('La zanja va a nivel, así que toda la planilla se lee contra el mojón de referencia y no hace falta ninguna cota absoluta: la altura sobre el mojón es la profundidad, igual en todas las estaciones.')}
           {orden.length > 1 && <>{' '}{t('Hay {n} zanjas en {nombre} y cada una lleva su planilla.',
             { n: orden.length, nombre: b.nombre.toLowerCase() })}</>}
@@ -713,7 +713,7 @@ function Auto({ n, u, nota }: { n: string; u: string; nota: string }) {
     <div className="rounded bg-white/80 py-1.5 px-1">
       <div className="text-[14px] font-bold text-teal-800 tabular-nums leading-none">{n}</div>
       <div className="text-[9px] text-ink-700/75 mt-0.5 leading-tight">{u}</div>
-      <div className="text-[8px] text-ink-700/45 leading-tight">{nota}</div>
+      <div className="text-[8px] text-ink-700/75 leading-tight">{nota}</div>
     </div>
   );
 }

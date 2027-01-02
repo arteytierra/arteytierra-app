@@ -205,7 +205,7 @@ export function ReservaPredioPanel({
                   </p>
                 )}
                 {v.aguanta && v.queda_al_final_m3 != null && (
-                  <p className="text-[10px] text-ink-700/65 mt-0.5 leading-snug">
+                  <p className="text-[10px] text-ink-700/75 mt-0.5 leading-snug">
                     {tr('Al terminar la racha quedarían *{m3} m³* útiles.', {
                       m3: n1(v.queda_al_final_m3, locale),
                     }, texto => <b className="font-mono">{texto}</b>)}
@@ -367,7 +367,7 @@ export function ReservaPredioPanel({
 
         <div className="p-3 space-y-2">
           {demanda.aportes.length === 0 ? (
-            <p className="text-[10px] text-ink-700/65 leading-snug">
+            <p className="text-[10px] text-ink-700/75 leading-snug">
               {tr('Todavía no hay ningún consumo declarado. Sale solo de tres lados: los consumos de *{captacion}*, el rodeo de *{produccion}* y la lámina de *{riego}*. Lo que cargues allá aparece acá sin volver a escribirlo.', {
                 captacion: t('Captación'), produccion: t('Producción'), riego: t('Riego'),
               }, texto => <b>{texto}</b>)}
@@ -703,7 +703,7 @@ export function ReservaPredioPanel({
       {/* ── Por qué ── */}
       <button
         onClick={() => setPorQue(v2 => !v2)}
-        className="w-full flex items-center justify-center gap-1 pt-1 text-[10px] text-ink-700/60 hover:text-ink-700"
+        className="w-full flex items-center justify-center gap-1 pt-1 text-[10px] text-ink-700/75 hover:text-ink-700"
       >
         <Info className="w-3 h-3" />
         {t('Por qué estos números')}

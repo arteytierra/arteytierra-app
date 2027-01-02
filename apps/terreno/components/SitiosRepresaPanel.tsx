@@ -65,7 +65,7 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
         {cargando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
         {cargando ? t('Buscando sitios…') : t('Sugerir mejores sitios de represa')}
       </button>
-      <p className="text-[10px] text-ink-700/55 leading-relaxed">
+      <p className="text-[10px] text-ink-700/75 leading-relaxed">
         {t('Rankeados por eficiencia (agua embalsable ÷ muro): prioriza los cuellos de botella entre laderas, donde poco muro embalsa mucho.')}
       </p>
 

@@ -80,7 +80,7 @@ export function SaludCalculo({ confianza, titulo = 'Salud del cálculo', plegada
       >
         <Icono className={`w-3.5 h-3.5 shrink-0 ${est.texto}`} />
         <span className={`text-[11px] font-semibold ${est.texto}`}>{t(est.label)}</span>
-        <span className="text-[10px] text-ink-700/55 ml-auto mr-1">
+        <span className="text-[10px] text-ink-700/75 ml-auto mr-1">
           {/* Tres oraciones y no una con una `s` pegada: el plural es
               gramática, no interpolación. */}
           {pendientes === 0

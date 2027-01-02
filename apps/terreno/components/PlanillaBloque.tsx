@@ -147,7 +147,7 @@ export function PlanillaBloque({
           <dl className="space-y-0.5">
             {planilla.entrega.map((it, i) => (
               <div key={i} className="flex items-baseline justify-between gap-2">
-                <dt className="text-[10px] text-ink-700/70">{t(it.que)}</dt>
+                <dt className="text-[10px] text-ink-700/75">{t(it.que)}</dt>
                 <dd className="text-[10px] text-ink-900 font-medium text-right">
                   {traducirAviso(t, it.valor)}
                 </dd>
@@ -162,7 +162,7 @@ export function PlanillaBloque({
         <p className="text-[9px] uppercase tracking-wide text-ink-700/75 font-semibold mb-1">
           {t('Mojones de referencia ({cuantos})', { cuantos: planilla.mojones.length })}
         </p>
-        <p className="text-[10px] text-ink-700/70 leading-relaxed mb-1">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed mb-1">
           {t('Se clavan a ras de suelo antes de empezar y toda la planilla se lee contra ellos. Por eso no hace falta ninguna cota absoluta: una altura sobre un mojón es una resta, y en una resta el error común del modelo de elevación se cancela entero.')}
         </p>
         <div className="flex flex-wrap gap-1">
@@ -243,8 +243,8 @@ export function PlanillaBloque({
       ))}
 
       <div className="border-t border-bone-200 pt-1.5">
-        <p className="text-[8px] uppercase tracking-wide text-ink-700/40 font-semibold mb-0.5">{t('Fuentes')}</p>
-        <ul className="text-[8px] text-ink-700/55 space-y-0.5 leading-relaxed">
+        <p className="text-[8px] uppercase tracking-wide text-ink-700/75 font-semibold mb-0.5">{t('Fuentes')}</p>
+        <ul className="text-[8px] text-ink-700/75 space-y-0.5 leading-relaxed">
           {planilla.fuentes.map((f, i) => <li key={i}>{f}</li>)}
         </ul>
       </div>

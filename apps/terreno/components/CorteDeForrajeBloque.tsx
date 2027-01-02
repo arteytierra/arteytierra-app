@@ -470,14 +470,14 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
       </summary>
 
       <div className="px-3 pb-3 space-y-3">
-        <p className="text-[10px] text-ink-700/60 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 leading-relaxed">
           {tr('Los {kg} kg MS/ha·año de arriba salen de una escalera por lluvia anual *sin fuente*, y ese número multiplica la carga, el rodeo y el agua. Un corte de pasto de este campo lo reemplaza por una medición, y además deja despejar el techo del sitio con el balance hídrico diario de Wight y Hanks.', {
             kg: formatearNumero(forrajeActual, locale),
           }, texto => <b>{texto}</b>)}
         </p>
 
         {!datosSuelo && (
-          <p className="text-[10px] text-ink-700/55 flex gap-1.5">
+          <p className="text-[10px] text-ink-700/75 flex gap-1.5">
             <TriangleAlert className="w-3.5 h-3.5 shrink-0 text-sun-500" />
             {tr('Hace falta el *suelo*: el balance necesita el agua útil del perfil, capa por capa.',
               undefined,
@@ -628,7 +628,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
 
             {banda && (
               <div className="rounded-lg border border-bone-200 bg-bone-50 p-2.5 space-y-1">
-                <p className="text-[10px] text-ink-700/60">{t('El techo del sitio (Yp), según el agua que tuviera el perfil')}</p>
+                <p className="text-[10px] text-ink-700/75">{t('El techo del sitio (Yp), según el agua que tuviera el perfil')}</p>
                 <p className="font-mono text-sm text-ink-900">
                   {t('{desde} a {hasta} kg MS/ha', {
                     desde: formatearNumero(Math.round(banda.perfil_lleno), locale),
@@ -668,7 +668,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
 
             {/* ── El tercer paso: el forraje año por año ── */}
             <div className="rounded-lg border border-bone-200 bg-white p-2.5 space-y-2">
-              <p className="text-[10px] text-ink-700/70 leading-relaxed">
+              <p className="text-[10px] text-ink-700/75 leading-relaxed">
                 {tr('*Ese corte es de un año.* El techo del sitio repartido en las temporadas que de verdad pasaron dice cuánto forraje hubo en cada una, y con eso se puede elegir para qué año dimensionar el rodeo. En el sitio donde este modelo está validado, un año bueno dio *{ancho} veces* el forraje de uno malo.', {
                   ancho: formatearDecimales(EL_PROMEDIO_SOBREESTOCA.medido_en_sidney.ancho, 1, locale),
                 }, texto => <b>{texto}</b>)}
@@ -718,7 +718,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                     </p>
                   ) : (
                     <>
-                      <p className="text-[10px] text-ink-700/70 leading-relaxed">
+                      <p className="text-[10px] text-ink-700/75 leading-relaxed">
                         {anios.anios_descartados > 0
                           ? t('{n} temporadas de {desde} a {hasta} ({afuera} quedaron afuera porque todavía arrastraban el agua con la que arrancó la cadena).', {
                             n: anios.distribucion.n,
@@ -752,7 +752,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                             <button key={q} onClick={() => onForraje(Math.round(a.forraje_kg_ha))}
                               className="w-full text-left rounded-lg border border-bone-200 hover:border-moss-200 hover:bg-moss-50/40 px-2.5 py-1.5 flex items-baseline justify-between gap-2">
                               <span className="min-w-0">
-                                <span className="text-[10px] text-ink-700/70">{rotulo}</span>
+                                <span className="text-[10px] text-ink-700/75">{rotulo}</span>
                                 <span className="block text-[9px] text-ink-700/75 leading-tight">
                                   {t('{glosa} — fue {anio}, índice {indice}', {
                                     glosa, anio: a.anio, indice: formatearDecimales(a.indice, 2, locale),
@@ -851,7 +851,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <label className="text-[10px] text-ink-700/60 block leading-tight">{label}</label>
+      <label className="text-[10px] text-ink-700/75 block leading-tight">{label}</label>
       {children}
     </div>
   );
@@ -882,7 +882,7 @@ function Sel<T extends string>({ v, set, ops }: {
 function Dato({ label, valor, sub }: { label: string; valor: string; sub: string }) {
   return (
     <div className="rounded-xl border border-bone-200 bg-white p-2.5">
-      <p className="text-[10px] text-ink-700/60 mb-0.5">{label}</p>
+      <p className="text-[10px] text-ink-700/75 mb-0.5">{label}</p>
       <p className="font-mono text-sm font-bold text-ink-900 leading-tight">{valor}</p>
       <p className="text-[9px] text-ink-700/75 mt-0.5">{sub}</p>
     </div>

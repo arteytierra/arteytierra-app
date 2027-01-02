@@ -415,7 +415,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   <p className="text-xs text-ink-700/60 uppercase tracking-wide">{t('Clasificación climática')}</p>
                   <p className="font-mono font-bold text-lg text-moss-900">{datos.clima.koppen.codigo}
                     <span className="text-sm font-normal text-ink-700 ml-2">{t(datos.clima.koppen.descripcion)}</span></p>
-                  <p className="text-[10px] text-ink-700/60 mt-0.5">
+                  <p className="text-[10px] text-ink-700/75 mt-0.5">
                     {datos.clima.koppen_fuente === 'mapa'
                       ? t('Mapa de 1 km — Beck et al. (2023), período 1991–2020')
                       : t('Calculado con las medias mensuales del predio')}
@@ -457,7 +457,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   <span className="text-ink-700/40 mx-1.5">→</span>
                   {datos.clima.koppen_deriva.futuro?.codigo ?? '—'}
                 </p>
-                <p className="text-[10px] text-ink-700/60 mt-0.5">
+                <p className="text-[10px] text-ink-700/75 mt-0.5">
                   {datos.clima.koppen_deriva.etiquetas.pasado} ·{' '}
                   {t('{periodo} (hoy)', { periodo: datos.clima.koppen_deriva.etiquetas.presente })} ·{' '}
                   {datos.clima.koppen_deriva.etiquetas.futuro}
@@ -482,7 +482,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                       </p>
                     );
                   })()}
-                <p className="text-[10px] text-ink-700/50 mt-1 leading-relaxed">
+                <p className="text-[10px] text-ink-700/75 mt-1 leading-relaxed">
                   {t('Beck et al. (2023), mismo mapa de 1 km leído en tres períodos. El futuro es el escenario intermedio SSP2-4.5: es una proyección climática, no un pronóstico.')}
                 </p>
               </div>
@@ -775,13 +775,13 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                     <span className="font-semibold text-moss-700">{pr.practica}</span>
                     <span className="text-ink-700/60"> · {pr.periodo}</span>
                     <p className="text-ink-700/80">{pr.detalle}</p>
-                    <p className="text-[10px] text-ink-700/50 mt-0.5">
+                    <p className="text-[10px] text-ink-700/75 mt-0.5">
                       {t('Fuente: {fuente}', { fuente: pr.fuentes.map(f => f.label).join(' · ') })}
                     </p>
                   </div>
                 ))}
               </div>
-              <p className="text-[10px] text-ink-700/50 mt-1.5">{t('Fechadas y sin atribución de autoría: el registro data la obra, no quién la hizo.')}</p>
+              <p className="text-[10px] text-ink-700/75 mt-1.5">{t('Fechadas y sin atribución de autoría: el registro data la obra, no quién la hizo.')}</p>
               </> : null}
               {/* Pueblos originarios con comunidades registradas. Va acá, pegado a
                   las prácticas, pero no sale de la ficha del bioma: sale del
@@ -824,7 +824,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   pueblos: registroPueblos.provincia.pueblos.map(p => p.pueblo).join(', '),
                 })}
               </p>
-              <p className="text-[10px] text-ink-700/50 mt-1.5">
+              <p className="text-[10px] text-ink-700/75 mt-1.5">
                 {t('Fuente: {fuente} · {licencia}.', {
                   fuente: FUENTE_REGISTRO_AR.label, licencia: FUENTE_REGISTRO_AR.licencia,
                 })}{' '}
@@ -871,7 +871,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                     personas: formatearNumero(censoPueblos.provincia.sinInformacion, locale),
                   })}
               </p>
-              <p className="text-[10px] text-ink-700/50 mt-1.5">
+              <p className="text-[10px] text-ink-700/75 mt-1.5">
                 {t('Fuente: {fuente}.', { fuente: FUENTE_CENSO_2022.label })}{' '}
                 {t('El censo cuenta autorreconocimiento donde la persona vive, no territorio: no dice de quién es la tierra ni quién estuvo antes.')}
               </p>
@@ -922,7 +922,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                     alternativas: CENSO_CL_PAIS.pueblos,
                   })}
               </p>
-              <p className="text-[10px] text-ink-700/50 mt-1.5">
+              <p className="text-[10px] text-ink-700/75 mt-1.5">
                 {t('Fuente: {fuente} · {licencia}.', {
                   fuente: FUENTE_CENSO_2024_CL.label, licencia: FUENTE_CENSO_2024_CL.licencia,
                 })}{' '}
@@ -1019,7 +1019,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                     })}{' '}
                 {t('Los nombres con barra son un pueblo y no dos: el INE conserva las dos formas porque el pueblo se cambió el nombre y no quiere perder la comparación con los censos anteriores.')}
               </p>
-              <p className="text-[10px] text-ink-700/50 mt-1.5">
+              <p className="text-[10px] text-ink-700/75 mt-1.5">
                 {t('Fuente: {fuente} · {licencia}.', {
                   fuente: FUENTE_CENSO_2022_PY.label, licencia: t(FUENTE_CENSO_2022_PY.licencia),
                 })}{' '}
@@ -1070,7 +1070,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   {t('La lengua materna no es el pueblo: es la que se aprendió en la niñez.')}
                 </p>
               )}
-              <p className="text-[10px] text-ink-700/50 mt-1.5">
+              <p className="text-[10px] text-ink-700/75 mt-1.5">
                 {t('Fuente: {fuente} · {licencia}.', {
                   fuente: FUENTE_CENSO_2017_PE.label, licencia: t(FUENTE_CENSO_2017_PE.licencia),
                 })}{' '}
@@ -1132,7 +1132,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   {t('A escala de estado el número dice poco, porque la población indígena de Brasil está muy concentrada.')}
                 </p>
               )}
-              <p className="text-[10px] text-ink-700/50 mt-1.5">
+              <p className="text-[10px] text-ink-700/75 mt-1.5">
                 {t('Fuente: {fuente} · {licencia}.', {
                   fuente: FUENTE_CENSO_2022_BR.label, licencia: t(FUENTE_CENSO_2022_BR.licencia),
                 })}{' '}
@@ -1229,7 +1229,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 })}{' '}
                 {t('Esa cifra no se puede repartir por municipio porque el INEGI la publica redondeada, así que el número de arriba deja afuera a la mayoría de las personas indígenas de México.')}
               </p>
-              <p className="text-[10px] text-ink-700/50 mt-1.5">
+              <p className="text-[10px] text-ink-700/75 mt-1.5">
                 {t('{atribucion} · {licencia}.', {
                   atribucion: FUENTE_CENSO_2020_MX.atribucion, licencia: t(FUENTE_CENSO_2020_MX.licencia),
                 })}{' '}
@@ -1315,7 +1315,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                     </p>
                   ) : null;
                 })()}
-                <p className="text-[10px] text-ink-700/50 mt-1.5">
+                <p className="text-[10px] text-ink-700/75 mt-1.5">
                   {t('{atribucion} · {licencia}.', {
                     atribucion: FUENTE_CENSO_2018_GT.atribucion, licencia: t(FUENTE_CENSO_2018_GT.licencia),
                   })}{' '}
@@ -1402,10 +1402,10 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               </p>
               <ul className="mt-1.5 space-y-0.5">
                 {paisNac.loQueNoDice.map((linea, i) => (
-                  <li key={i} className="text-[10px] text-ink-700/55 leading-relaxed">· {t(linea)}</li>
+                  <li key={i} className="text-[10px] text-ink-700/75 leading-relaxed">· {t(linea)}</li>
                 ))}
               </ul>
-              <p className="text-[10px] text-ink-700/50 mt-1.5">
+              <p className="text-[10px] text-ink-700/75 mt-1.5">
                 {t('Fuente: {fuente} · {organismo} ({sigla}).', {
                   fuente: paisNac.fuente.label,
                   organismo: paisNac.organismo,
@@ -1737,7 +1737,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   {datos.suelo.organico.nivel === 'turba' ? t('Turba: no drenar') : t('Suelo orgánico')}
                 </p>
                 <p className="text-xs text-ink-900 leading-relaxed mt-0.5">{parrafo(datos.suelo.organico.cautela)}</p>
-                <p className="text-[10px] text-ink-700/70 leading-relaxed mt-1">{parrafo(datos.suelo.organico.detalle)}</p>
+                <p className="text-[10px] text-ink-700/75 leading-relaxed mt-1">{parrafo(datos.suelo.organico.detalle)}</p>
               </div>
             )}
             {/* Y el de suelo expansivo, por lo mismo: el informe se discute sin
@@ -1749,8 +1749,8 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   {datos.suelo.expansivo.nivel === 'medido' ? t('Suelo expansivo') : t('Puede ser suelo expansivo')}
                 </p>
                 <p className="text-xs text-ink-900 leading-relaxed mt-0.5">{parrafo(datos.suelo.expansivo.cautela)}</p>
-                <p className="text-[10px] text-ink-700/70 leading-relaxed mt-1">{parrafo(datos.suelo.expansivo.detalle)}</p>
-                <p className="text-[10px] text-ink-700/70 leading-relaxed mt-1">{parrafo(datos.suelo.expansivo.efecto_hidrologico)}</p>
+                <p className="text-[10px] text-ink-700/75 leading-relaxed mt-1">{parrafo(datos.suelo.expansivo.detalle)}</p>
+                <p className="text-[10px] text-ink-700/75 leading-relaxed mt-1">{parrafo(datos.suelo.expansivo.efecto_hidrologico)}</p>
               </div>
             )}
             <div className="grid grid-cols-4 gap-3 mb-4">
@@ -1856,7 +1856,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                 <p className="text-xs text-ink-700/70 leading-relaxed">
                   {t(ROCA_NO_ES_MATERIAL_PARENTAL)}
                 </p>
-                <p className="text-[10px] text-ink-700/50 leading-relaxed italic">
+                <p className="text-[10px] text-ink-700/75 leading-relaxed italic">
                   {t('{nombre} · {cita} — vía {fuente}, {licencia}.', {
                     nombre: t(datos.suelo.roca.mapa.nombre),
                     cita: t(datos.suelo.roca.mapa.cita),
@@ -1975,7 +1975,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
                   </div>
                 )}
 
-                <p className="text-[10px] text-ink-700/50 leading-relaxed">
+                <p className="text-[10px] text-ink-700/75 leading-relaxed">
                   {t('Fuentes de esta sección: {citas}', {
                     citas: FUENTES_POR_QUE.map(f => f.cita).join(' · '),
                   })}
@@ -2428,7 +2428,7 @@ function Portada({ datos, metricas, fechaLarga }: { datos: InformeData; metricas
             <img src={datos.profesional.logoDataUrl} alt="" className="h-12 w-12 object-contain shrink-0" />
           )}
           <div>
-            <p className="text-[10px] uppercase tracking-wide text-ink-700/40">{t('Elaborado por')}</p>
+            <p className="text-[10px] uppercase tracking-wide text-ink-700/75">{t('Elaborado por')}</p>
             {datos.profesional ? (
               <>
                 <p className="text-sm font-semibold text-ink-950 mt-0.5">{datos.profesional.nombre}</p>
@@ -2445,7 +2445,7 @@ function Portada({ datos, metricas, fechaLarga }: { datos: InformeData; metricas
             )}
           </div>
         </div>
-        <p className="text-[10px] text-ink-700/40 text-right max-w-[45%]">
+        <p className="text-[10px] text-ink-700/75 text-right max-w-[45%]">
           {datos.profesional && <>{t('Con tecnología de acequia · un desarrollo de Arte y Tierra.')}{' '}</>}
           {t('Análisis orientativo a partir de imágenes satelitales y modelos públicos.')}{' '}
           {t('Verificar en campo antes de ejecutar obras.')}

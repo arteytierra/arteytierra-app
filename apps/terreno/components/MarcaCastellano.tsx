@@ -25,7 +25,7 @@ export function MarcaCastellano() {
   if (useLocale() === DEFAULT_LOCALE) return null;
   return (
     <span
-      className="ml-1 align-middle text-[8px] font-semibold tracking-wide px-1 py-px rounded border border-bone-300 bg-bone-100 text-ink-700/55"
+      className="ml-1 align-middle text-[8px] font-semibold tracking-wide px-1 py-px rounded border border-bone-300 bg-bone-100 text-ink-700/75"
       title={t('Este contenido está en castellano: las fichas del territorio todavía no se tradujeron.')}
     >
       ES

@@ -60,7 +60,7 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
 
       {/* Stock actual del suelo */}
       <div className="rounded-lg border border-bone-200 bg-white p-3">
-        <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1">{t('Stock actual en el suelo (0–30 cm)')}</p>
+        <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1">{t('Stock actual en el suelo (0–30 cm)')}</p>
         {resumen?.stock_suelo_tCO2e != null ? (
           <div className="flex items-end justify-between">
             <p className="text-2xl font-semibold text-moss-900">{fmt(resumen.stock_suelo_tCO2e)} <span className="text-sm font-normal text-ink-700/60">t CO₂e</span></p>
@@ -73,14 +73,14 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
 
       {/* Prácticas regenerativas */}
       <div>
-        <p className="text-[10px] uppercase tracking-wide text-ink-700/50 mb-1.5">{t('Prácticas a implementar')}</p>
+        <p className="text-[10px] uppercase tracking-wide text-ink-700/75 mb-1.5">{t('Prácticas a implementar')}</p>
         <div className="space-y-1">
           {PRACTICAS.map(p => (
             <label key={p.id} className="flex items-start gap-2 text-sm text-ink-800 cursor-pointer">
               <input type="checkbox" checked={activas.includes(p.id)} onChange={() => toggle(p.id)} className="accent-moss-700 mt-1" />
               <span className="flex-1">
                 {t(p.nombre)}
-                <span className="block text-[10px] text-ink-700/50 leading-snug">{t(p.fuente)}</span>
+                <span className="block text-[10px] text-ink-700/75 leading-snug">{t(p.fuente)}</span>
               </span>
               <span className="text-[11px] font-mono text-ink-700/50 shrink-0 text-right">
                 {fmt(p.valor_tC_ha)}
@@ -99,11 +99,11 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
         <div className="grid grid-cols-2 gap-3">
           <div>
             <p className="text-xl font-semibold text-moss-900">{fmt(resumen?.captura_anual_tCO2e ?? 0)}</p>
-            <p className="text-[10px] text-ink-700/60">{t('t CO₂e / año')}</p>
+            <p className="text-[10px] text-ink-700/75">{t('t CO₂e / año')}</p>
           </div>
           <div>
             <p className="text-xl font-semibold text-moss-900">{fmt(resumen?.captura_10anios_tCO2e ?? 0)}</p>
-            <p className="text-[10px] text-ink-700/60">{t('t CO₂e en 10 años')}</p>
+            <p className="text-[10px] text-ink-700/75">{t('t CO₂e en 10 años')}</p>
           </div>
         </div>
         {resumen != null && (resumen.pulso_unico_tCO2e ?? 0) > 0 && (
@@ -140,7 +140,7 @@ export function CarbonoPanel({ areaHa, datosSuelo, datosCobertura, onResumen }: 
         </p>
       )}
 
-      <p className="text-[10px] text-ink-700/50 flex gap-1.5 leading-relaxed">
+      <p className="text-[10px] text-ink-700/75 flex gap-1.5 leading-relaxed">
         <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
         {t('Estimación orientativa. Cada tasa viaja con su fuente y su rango publicado, y ninguna fuente es argentina: en agroforestería el rango abarca un factor 20, así que el valor del medio no se lee solo. Para créditos de carbono o reportes formales se requiere muestreo de suelo y una metodología certificada.')}
       </p>

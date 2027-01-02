@@ -135,7 +135,7 @@ describe('la paleta de acequia', () => {
     expect(perdidas, `opacidades que no generan CSS:\n${perdidas.join('\n')}`).toEqual([]);
   });
 
-  it('las etiquetas grises de 9 px se leen', () => {
+  it('los grises de 8, 9 y 10 px se leen', () => {
     // WCAG 2.1, criterio 1.4.3: 4,5 a 1. El peor fondo claro donde van es moss-100.
     const rgb = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
     const luz = (c: number[]) => c.map(v => v / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
@@ -151,13 +151,15 @@ describe('la paleta de acequia', () => {
     const flojas: string[] = [];
     for (const archivo of fuentes()) {
       readFileSync(archivo, 'utf8').split('\n').forEach((l, i) => {
-        if (!l.includes('text-[9px]')) return;
+        if (!/text-\[(8|9|10)px\]/.test(l)) return;
+        // Estos dos esperan que Jonatan los mire con sesión: sólo se exige el de 9 px.
+        if (/(TormentaDock|LlenadoDock)\.tsx$/.test(archivo) && !l.includes('text-[9px]')) return;
         for (const m of l.matchAll(/text-ink-700\/([0-9]+)/g)) {
           if (contraste(Number(m[1])) < 4.5) flojas.push(`${relative(APP, archivo)}:${i + 1} — ${m[0]}`);
         }
       });
     }
-    expect(flojas, 'usá text-ink-700/75 en las etiquetas de 9 px').toEqual([]);
+    expect(flojas, 'usá text-ink-700/75 en los textos de 10 px o menos').toEqual([]);
   });
 
   it('water tiene la rampa entera, que es la familia que se rompió', () => {

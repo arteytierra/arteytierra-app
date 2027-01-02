@@ -361,7 +361,7 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
               (ver `lib/viento.ts`), y debajo de 0,66 la flecha deja de
               describir el año; el umbral es CONCENTRACION_MINIMA. */}
           {datos.viento_concentracion !== undefined && datos.viento_concentracion < CONCENTRACION_MINIMA && (
-            <p className="mt-2 text-[10px] text-ink-700/70 leading-snug rounded-md bg-amber-50 border border-amber-200 px-2.5 py-1.5">
+            <p className="mt-2 text-[10px] text-ink-700/75 leading-snug rounded-md bg-amber-50 border border-amber-200 px-2.5 py-1.5">
               {/* La oración viaja entera con la concentración y el rumbo adentro:
                   partirla en tres literales la volvía intraducible. El énfasis
                   marcado es el número. */}
@@ -393,10 +393,10 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
                       {formatearNumero(datos.correccion_altura.delta_c, locale)} °C
                     </span>
                   </p>
-                  <p className="text-[10px] text-ink-700/70 leading-relaxed mt-0.5">
+                  <p className="text-[10px] text-ink-700/75 leading-relaxed mt-0.5">
                     {avisosGuardados(datos.correccion_altura.leyenda).map(a => oracion(a)).join(' ')}
                   </p>
-                  <p className="text-[10px] text-ink-700/50 leading-relaxed mt-1">
+                  <p className="text-[10px] text-ink-700/75 leading-relaxed mt-1">
                     {t('La lluvia no se corrige así: cambia con la altura pero no con un gradiente, y eso lo resuelve la calibración de abajo.')}
                   </p>
                 </div>
@@ -448,7 +448,7 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
               salen de esta misma serie, pero eso es de dónde sale el dato y no
               dónde se toma la decisión: nadie entra a Clima a elegir con qué
               levanta una pared. Sigue alimentándose de esta serie, desde allá. */}
-          <p className="text-[10px] text-ink-700/50 leading-snug">
+          <p className="text-[10px] text-ink-700/75 leading-snug">
             {/* El nombre de la pestaña se pide aparte, con la misma clave que
                 usa el riel: así la oración no promete un nombre que la pestaña
                 no tiene. */}
@@ -633,7 +633,7 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
               <p className="text-[9px] text-ink-700/75 italic leading-tight">{t('El reanálisis (~10 km) suele subestimar heladas en valles y hondonadas — verificá con registros locales.')}</p>
             </div>
           ) : (
-            <p className="text-[10px] text-ink-700/60">{t('Sin heladas registradas en el período (zona libre de heladas según ERA5).')}</p>
+            <p className="text-[10px] text-ink-700/75">{t('Sin heladas registradas en el período (zona libre de heladas según ERA5).')}</p>
           )}
         </div>
 
@@ -758,7 +758,7 @@ function RosaVientos({ meses }: { meses: MesDato[] }) {
                   strokeLinecap="round" strokeLinejoin="round" opacity={0.4 + intensidad * 0.6} />
               </svg>
               <span className="text-[9px] font-semibold text-moss-900">{m.viento_dir ? t(m.viento_dir) : '—'}</span>
-              <span className="text-[8px] font-mono text-ink-700/50">{formatearNumero(m.viento_ms, locale)}</span>
+              <span className="text-[8px] font-mono text-ink-700/75">{formatearNumero(m.viento_ms, locale)}</span>
             </div>
           );
         })}
@@ -953,9 +953,9 @@ function CalibracionPrecipBloque({
           </p>
           {/* El nombre de la fuente lo escribe quien calibra —«estación del
               vecino»—, así que no pasa por `t()`: es un dato, no un rótulo. */}
-          {calibracion.fuente && <p className="text-[10px] text-ink-700/60">{t('Fuente: {fuente}', { fuente: decirFuente(calibracion.fuente, oracion) })}</p>}
+          {calibracion.fuente && <p className="text-[10px] text-ink-700/75">{t('Fuente: {fuente}', { fuente: decirFuente(calibracion.fuente, oracion) })}</p>}
           {esAuto && (
-            <p className="text-[10px] text-ink-700/60 leading-relaxed">
+            <p className="text-[10px] text-ink-700/75 leading-relaxed">
               {t('Dato satelital de ~5 km, mucho más fino que el de POWER. Si tenés el de una estación cercana, cargalo abajo y tiene prioridad.')}
             </p>
           )}
@@ -985,7 +985,7 @@ function CalibracionPrecipBloque({
           )}
           <div className="flex items-end gap-1.5">
             <label className="flex-1">
-              <span className="block text-[10px] text-ink-700/50 uppercase tracking-wide mb-0.5">{t('Lluvia anual conocida (mm)')}</span>
+              <span className="block text-[10px] text-ink-700/75 uppercase tracking-wide mb-0.5">{t('Lluvia anual conocida (mm)')}</span>
               <input className={inputCls} value={anual} onChange={e => setAnual(e.target.value)} placeholder={precipCruda ? numeroParaEditar(precipCruda, 2, locale) : '850'} inputMode="decimal" />
             </label>
             <button onClick={aplicarAnual} className="px-2.5 py-1 rounded bg-moss-700 hover:bg-moss-900 text-bone-50 text-xs font-medium transition-colors">
@@ -993,7 +993,7 @@ function CalibracionPrecipBloque({
             </button>
           </div>
           <label className="block">
-            <span className="block text-[10px] text-ink-700/50 uppercase tracking-wide mb-0.5">{t('Fuente del dato (opcional)')}</span>
+            <span className="block text-[10px] text-ink-700/75 uppercase tracking-wide mb-0.5">{t('Fuente del dato (opcional)')}</span>
             <input className={inputCls} value={fuente} onChange={e => setFuente(e.target.value)} placeholder={t('Estación INTA, vecino, pluviómetro propio…')} />
           </label>
 
@@ -1022,7 +1022,7 @@ function CalibracionPrecipBloque({
           )}
         </>
       )}
-      <p className="text-[10px] text-ink-700/40 leading-relaxed">
+      <p className="text-[10px] text-ink-700/75 leading-relaxed">
         {t('Sólo cambia la lluvia. La ETP no se toca, y el balance, la aridez y el Köppen se recalculan.')}
       </p>
     </div>

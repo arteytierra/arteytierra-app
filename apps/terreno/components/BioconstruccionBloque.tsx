@@ -252,7 +252,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
 
         {/* ── De dónde sale: las cuatro entradas del veredicto ── */}
         <details className="group border-t border-bone-200 pt-2">
-          <summary className="list-none cursor-pointer text-[10px] text-ink-700/70 marker:content-none [&::-webkit-details-marker]:hidden">
+          <summary className="list-none cursor-pointer text-[10px] text-ink-700/75 marker:content-none [&::-webkit-details-marker]:hidden">
             <span className="font-semibold text-ink-700/80">
               {t('De dónde sale esto: zona {codigo}, aridez, hielo y lluvia batiente.', { codigo: zona.codigo })}
             </span>{' '}
@@ -370,7 +370,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
                 <p className={CLASE_EXPOSICION[lluvia.clase] ?? 'font-mono text-sm font-bold text-ink-700'}>
                   {n1(lluvia.dri_m2s, locale)} m²/s
                 </p>
-                <p className="text-[10px] text-ink-700/70">{t('exposición {clase}', { clase: t(lluvia.clase) })}</p>
+                <p className="text-[10px] text-ink-700/75">{t('exposición {clase}', { clase: t(lluvia.clase) })}</p>
               </div>
               <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
                 {tr('Es un *producto* de lluvia por viento: {mm} mm con {viento} m/s. Poca lluvia con mucho viento da lo mismo que mucha lluvia con aire quieto, así que «acá llueve poco» no alcanza como argumento. Cortes en 3 · 7 · 11.',
@@ -378,7 +378,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
               </p>
             </>
           ) : (
-            <p className="text-[10px] text-ink-700/70 leading-snug">
+            <p className="text-[10px] text-ink-700/75 leading-snug">
               {t('Esta serie no trae viento medio anual, y el índice es el producto de la lluvia por el viento: sin uno de los dos factores no hay índice. No se rellena con un viento típico.')}
             </p>
           )}
@@ -443,7 +443,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
         {/* ── Por qué ── */}
         <button
           onClick={() => setPorQue(v => !v)}
-          className="w-full flex items-center justify-center gap-1 pt-1 text-[10px] text-ink-700/60 hover:text-ink-700"
+          className="w-full flex items-center justify-center gap-1 pt-1 text-[10px] text-ink-700/75 hover:text-ink-700"
         >
           <Info className="w-3 h-3" />
           {t('Por qué estos números')}

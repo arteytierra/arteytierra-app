@@ -110,12 +110,12 @@ export function EscurrimientoTabla({
 
       {abierto && (
         <div className="p-2.5 space-y-2">
-          <p className="text-[10px] text-ink-700/65 leading-relaxed">
+          <p className="text-[10px] text-ink-700/75 leading-relaxed">
             {t('Otra manera de estimar lo mismo: en vez de un coeficiente de escorrentía, la tabla entra por la lluvia, la evaporación y la clase de suelo, y devuelve un rango.')}
           </p>
 
           <div className="flex items-center justify-between gap-2 bg-bone-50 rounded-lg px-2 py-1.5">
-            <span className="text-[10px] text-ink-700/60 shrink-0">{t('Suelo')}</span>
+            <span className="text-[10px] text-ink-700/75 shrink-0">{t('Suelo')}</span>
             <select
               value={clase}
               onChange={e => { elegidaAMano.current = true; setClase(e.target.value as SueloEscurrimiento); }}
@@ -128,7 +128,7 @@ export function EscurrimientoTabla({
           </div>
 
           <div className="flex items-center justify-between gap-2 bg-bone-50 rounded-lg px-2 py-1.5">
-            <span className="text-[10px] text-ink-700/60 shrink-0">{t('Confiabilidad')}</span>
+            <span className="text-[10px] text-ink-700/75 shrink-0">{t('Confiabilidad')}</span>
             <div className="flex gap-1">
               {([8, 9] as const).map(c => (
                 <button

@@ -499,7 +499,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
         {/* ── Por qué ── */}
         <button
           onClick={() => setPorQue(v => !v)}
-          className="w-full flex items-center justify-center gap-1 pt-1 text-[10px] text-ink-700/60 hover:text-ink-700"
+          className="w-full flex items-center justify-center gap-1 pt-1 text-[10px] text-ink-700/75 hover:text-ink-700"
         >
           <Info className="w-3 h-3" />
           {t('Por qué estos números')}

@@ -325,7 +325,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
           {cargando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Waypoints className="w-3.5 h-3.5" />}
           {cargando ? t('Analizando relieve…') : t('Detectar keypoint y keylines')}
         </button>
-        {mojones.length < 3 && <p className="text-[10px] text-ink-700/40 text-center mt-1">{t(ERRORES.sinMojones)}</p>}
+        {mojones.length < 3 && <p className="text-[10px] text-ink-700/75 text-center mt-1">{t(ERRORES.sinMojones)}</p>}
         {error && <p className="text-[10px] text-clay-600 mt-2 leading-tight">{t(error)}</p>}
 
         {res && (
@@ -337,7 +337,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
               <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. arriba')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(res.pendienteArriba_pct, locale)}%</span></div>
               <div className="bg-bone-50 rounded px-2 py-1"><span className="text-ink-700/50">{t('Pend. abajo')}</span><br /><span className="font-mono font-bold text-ink-900">{formatearNumero(res.pendienteAbajo_pct, locale)}%</span></div>
             </div>
-            <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1"><Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />{traducirAviso(t, avisoGuardado(res.nota))}</p>
+            <p className="text-[10px] text-ink-700/75 leading-relaxed flex gap-1"><Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />{traducirAviso(t, avisoGuardado(res.nota))}</p>
             <button
               onClick={() => { onAplicarGuias(res); setAplicado(true); }}
               disabled={aplicado}
@@ -353,7 +353,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
             {aplicado && onAplicarComoCaminos && (
               <button
                 onClick={() => onAplicarComoCaminos(res)}
-                className="w-full py-1 rounded-lg border border-bone-300 text-[10px] font-medium text-ink-700/70 hover:border-moss-500 hover:text-moss-700 transition-colors"
+                className="w-full py-1 rounded-lg border border-bone-300 text-[10px] font-medium text-ink-700/75 hover:border-moss-500 hover:text-moss-700 transition-colors"
               >
                 {t('Además, colocarlas como caminos (si alguna se va a transitar)')}
               </button>
@@ -365,7 +365,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
       {/* ── Patrón de cultivo por parcela ── */}
       <div className="border-t border-bone-200 pt-4">
         <p className="text-xs font-semibold text-ink-700 uppercase tracking-wide mb-1">{t('Patrón de cultivo por parcela')}</p>
-        <p className="text-[10px] text-ink-700/55 mb-2 leading-relaxed">
+        <p className="text-[10px] text-ink-700/75 mb-2 leading-relaxed">
           {tr('Líneas paralelas a una *directriz simplificada* —no a la curva de nivel cruda, que es lo que la fuente dice que no se haga—. Al correrse de la curva, el surco desarrolla una pendiente propia, y eso no es el error del método: es el método. Esa deriva es la que saca el agua del eje del valle y la reparte en el lomo.')}
         </p>
         {parcelas.length === 0 ? (
@@ -378,11 +378,11 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
               {parcelas.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
             </select>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-700/60 shrink-0">{t('Espaciado')}</span>
+              <span className="text-[10px] text-ink-700/75 shrink-0">{t('Espaciado')}</span>
               <EntradaNumero valor={espaciado} min={2}
                 alCambiar={n => { if (n !== null && n >= 2) setEspaciado(n); }}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
-              <span className="text-[10px] text-ink-700/40">m</span>
+              <span className="text-[10px] text-ink-700/75">m</span>
               <button onClick={calcularPatron} disabled={cargandoPat || !parcelaId}
                 className="ml-auto flex items-center gap-1.5 px-3 py-1.5 bg-moss-700 hover:bg-moss-900 disabled:opacity-40 text-bone-50 rounded-lg text-xs font-medium transition-colors">
                 {cargandoPat ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Grid3x3 className="w-3.5 h-3.5" />}
@@ -390,23 +390,23 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
               </button>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Directriz')}</span>
+              <span className="text-[10px] text-ink-700/75 shrink-0 w-16">{t('Directriz')}</span>
               <EntradaNumero valor={tolerancia} min={0} vacio={String(Math.max(2, Math.round(espaciado * 0.75)))}
                 alCambiar={n => setTolerancia(n !== null && n >= 0 ? n : null)}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
-              <span className="text-[10px] text-ink-700/40">{t('m de tolerancia')}</span>
+              <span className="text-[10px] text-ink-700/75">{t('m de tolerancia')}</span>
               <span className="ml-auto text-[9px] text-ink-700/75">{t('0 = la curva cruda')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Implemento')}</span>
+              <span className="text-[10px] text-ink-700/75 shrink-0 w-16">{t('Implemento')}</span>
               <EntradaNumero valor={implemento} min={1} paso={0.5}
                 alCambiar={n => { if (n !== null && n > 0) setImplemento(n); }}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
-              <span className="text-[10px] text-ink-700/40">{t('m de ancho')}</span>
+              <span className="text-[10px] text-ink-700/75">{t('m de ancho')}</span>
               <span className="ml-auto text-[9px] text-ink-700/75">{t('de ahí sale la maniobra')}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Pareo')}</span>
+              <span className="text-[10px] text-ink-700/75 shrink-0 w-16">{t('Pareo')}</span>
               <div className="flex-1 flex gap-1 bg-bone-100 rounded-lg p-0.5">
                 {([['ambos', 'los dos lados'], ['arriba', 'hacia arriba'], ['abajo', 'hacia abajo']] as const).map(([v, rot]) => (
                   <button key={v} onClick={() => setLado(v)}
@@ -417,11 +417,11 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Redondeo')}</span>
+              <span className="text-[10px] text-ink-700/75 shrink-0 w-16">{t('Redondeo')}</span>
               <EntradaNumero valor={radio} min={0} paso={0.5} vacio={numeroParaEditar(implemento, 2, locale)}
                 alCambiar={n => setRadio(n !== null && n >= 0 ? n : null)}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
-              <span className="text-[10px] text-ink-700/40">{t('m de radio en los vértices')}</span>
+              <span className="text-[10px] text-ink-700/75">{t('m de radio en los vértices')}</span>
             </div>
             <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {tr('Primero se simplifica la directriz a las formas principales del terreno y después se redondea: son dos pasos distintos y en ese orden. Suavizar sin simplificar deja los cincuenta vértices de la curva y el offset arrastra cada ondulación; y el redondeo tiene que ser *un radio acotado* y no un corte de esquina proporcional al tramo, porque sobre una directriz de tres vértices eso se come media arma y da vuelta la deriva. El radio por defecto es el ancho del implemento, que es más o menos lo que la máquina puede girar.')}
@@ -465,7 +465,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
                     })}
                   </span>
                 </div>
-                <p className="text-[10px] text-ink-700/70 leading-relaxed">{traducirAviso(t, avisoGuardado(patron.lectura))}</p>
+                <p className="text-[10px] text-ink-700/75 leading-relaxed">{traducirAviso(t, avisoGuardado(patron.lectura))}</p>
                 <p className="text-[9px] text-ink-700/75 leading-relaxed border-t border-bone-200 pt-2">{traducirAviso(t, avisoGuardado(patron.banda.nota))}</p>
 
                 {/* Etapa I — el patrón validado contra el terreno, surco por surco.
@@ -496,7 +496,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
                     <span>{traducirAviso(t, m)}</span>
                   </p>
                 ))}
-                <p className="text-[10px] text-ink-700/60 leading-relaxed flex gap-1">
+                <p className="text-[10px] text-ink-700/75 leading-relaxed flex gap-1">
                   <Info className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />
                   <span>{avisosGuardados(patron.nota).map(n => traducirAviso(t, n)).join(' ')}</span>
                 </p>
@@ -515,7 +515,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
                       {t('Replanteo de la directriz')}
                     </p>
                     <PlanillaBloque planilla={planillaDirectriz} nombreArchivo="directriz_keyline">
-                      <p className="text-[10px] text-ink-700/70 leading-relaxed">
+                      <p className="text-[10px] text-ink-700/75 leading-relaxed">
                         {t('La directriz es la única línea que se mide: las otras {cuantas} salen de ella por paralelismo con el ancho del implemento. Conviene marcarla con algo que sobreviva a la labor, porque se vuelve a usar cada temporada.', {
                           cuantas: patron.lineas.length - 1,
                         })}
