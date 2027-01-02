@@ -17,6 +17,7 @@ afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(
 async function pedido(opts: Partial<OpcionesClaude>) {
   const f = vi.fn(async (_url: string, _init: RequestInit) => new Response(JSON.stringify({
     content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: 'hola' }],
+    model: 'claude-de-prueba',
     usage: { input_tokens: 9, output_tokens: 5, cache_read_input_tokens: 2500, cache_creation_input_tokens: 0 },
   })));
   vi.stubGlobal('fetch', f);
@@ -40,6 +41,18 @@ describe('lo que se le manda a la API', () => {
     ]);
   });
 
+  // Haiku 4.5 no guarda nada más corto que 4.096 tokens y no avisa: con las
+  // instrucciones solas el caché estuvo en cero desde que se prendió.
+  it('marca también la última pregunta, y sólo la última', async () => {
+    const { cuerpo } = await pedido({ cachear: true, messages: [
+      { role: 'user', content: 'A' }, { role: 'assistant', content: 'B' }, { role: 'user', content: 'C' },
+    ] });
+    expect(cuerpo.messages).toEqual([
+      { role: 'user', content: 'A' }, { role: 'assistant', content: 'B' },
+      { role: 'user', content: [{ type: 'text', text: 'C', cache_control: { type: 'ephemeral' } }] },
+    ]);
+  });
+
   // Un campo que el modelo configurado no acepta hace que la API rechace el
   // pedido entero: con `effort` el asistente dejó de contestar en producción.
   it('MANDA SÓLO ESTOS CAMPOS: ni temperature ni output_config', async () => {
@@ -50,7 +63,7 @@ describe('lo que se le manda a la API', () => {
   it('deja en el log cuánto leyó del caché, y nada de lo preguntado', async () => {
     const { log, texto } = await pedido({ cachear: true });
     expect(texto).toBe('hola');
-    expect(log).toHaveBeenCalledWith('[ia] cache leidos=2500 escritos=0 sin_cache=9 salida=5');
+    expect(log).toHaveBeenCalledWith('[ia] cache leidos=2500 escritos=0 sin_cache=9 salida=5 modelo=claude-de-prueba');
   });
 });
 

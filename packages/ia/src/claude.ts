@@ -44,11 +44,13 @@ export interface OpcionesClaude {
   /** Tope de lo que escribe, y lo que el modelo piensa antes también cuenta. */
   maxTokens?: number;
   /**
-   * Guarda `system` en el caché de la API por cinco minutos.
+   * Guarda `system` y la conversación en el caché de la API por cinco minutos.
    *
    * Sirve sólo si `system` es idéntico, byte a byte, entre una llamada y la
    * siguiente: una hora o un contador adentro lo anulan sin avisar. Tampoco
-   * avisa si es más corto que el mínimo del modelo (1.024 tokens en Sonnet 5).
+   * avisa si es más corto que el mínimo, que depende del modelo: 512 tokens en
+   * Haiku 5.5, 1.024 en Sonnet 5 y 4.096 en Haiku 4.5. Por eso son dos marcas:
+   * si las instrucciones solas no llegan, llega la conversación cuando crece.
    * Escribirlo cuesta 1,25 veces la entrada y leerlo 0,1: con una sola llamada
    * sale más caro y desde la segunda conviene.
    */
@@ -81,6 +83,13 @@ export class ErrorDeClaude extends Error {
 export const esFallaDeConfiguracion = (e: unknown): boolean =>
   e instanceof ErrorDeClaude && (e.status === null || e.status === 401 || e.status === 403);
 
+/** La segunda marca: lo que se lleva conversado, hasta la pregunta de ahora. */
+function conLaUltimaMarcada(mensajes: ClaudeMessage[]) {
+  return mensajes.map((m, i) => (i === mensajes.length - 1
+    ? { role: m.role, content: [{ type: 'text', text: m.content, cache_control: { type: 'ephemeral' } }] }
+    : m));
+}
+
 export async function askClaude(opts: OpcionesClaude): Promise<string> {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) throw new ErrorDeClaude(null, 'ANTHROPIC_API_KEY no configurada');
@@ -103,7 +112,7 @@ export async function askClaude(opts: OpcionesClaude): Promise<string> {
             ...(opts.systemVariable ? [{ type: 'text', text: opts.systemVariable }] : []),
           ]
         : [opts.system, opts.systemVariable].filter(Boolean).join('\n'),
-      messages: opts.messages,
+      messages: opts.cachear ? conLaUltimaMarcada(opts.messages) : opts.messages,
     }),
     ...(opts.timeoutMs ? { signal: AbortSignal.timeout(opts.timeoutMs) } : {}),
   });
@@ -131,15 +140,17 @@ export async function askClaude(opts: OpcionesClaude): Promise<string> {
   const data = (await res.json()) as {
     content?: Array<{ type: string; text?: string }>;
     usage?: Record<string, unknown>;
+    model?: string;
   };
 
   // La única prueba de que el caché anda es `leidos` mayor que cero en la
-  // segunda pregunta. Son cantidades: del texto no queda nada en el log.
+  // segunda pregunta. Son cantidades: del texto no queda nada en el log. El
+  // modelo va porque lo decide el panel y el mínimo para guardar depende de él.
   if (opts.cachear) {
     const u = data.usage ?? {};
     console.info(
       `[ia] cache leidos=${u.cache_read_input_tokens ?? '?'} escritos=${u.cache_creation_input_tokens ?? '?'} `
-      + `sin_cache=${u.input_tokens ?? '?'} salida=${u.output_tokens ?? '?'}`,
+      + `sin_cache=${u.input_tokens ?? '?'} salida=${u.output_tokens ?? '?'} modelo=${data.model ?? '?'}`,
     );
   }
 
