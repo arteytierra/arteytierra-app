@@ -10,8 +10,8 @@ import { describe, expect, it } from 'vitest';
 import { en } from '@/lib/textos/en';
 
 const PROHIBIDAS: { palabra: string; porque: string }[] = [
-  { palabra: '(?<!fish )ponds?', porque: 'la represa es «dam»' },
-  { palabra: 'reservoirs?(?! basin)', porque: 'el vaso es «reservoir basin» y lo que guarda, «storage»' },
+  { palabra: '(?<!tailings )dams?', porque: 'en Estados Unidos es sólo el muro: la obra es «pond» y el muro, «embankment»' },
+  { palabra: 'reservoirs?', porque: 'suena a embalse público: el vaso es «pond basin» y lo que guarda, «storage»' },
   { palabra: 'borrow pits?', porque: 'es el pozo donde queda el agua; el préstamo es «borrow area»' },
   { palabra: '(?:animal|livestock) units?', porque: 'es otra unidad: el EV es «cow equivalent (EV)»' },
   { palabra: 'irrigation (?:shift|turn)s?', porque: 'son los días entre riegos: «irrigation interval»' },

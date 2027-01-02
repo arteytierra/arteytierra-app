@@ -266,7 +266,7 @@ export const en: Catalogo = {
   'Clima': 'Climate',
   'Calendario': 'Calendar',
   'Cuenca': 'Catchment',
-  'Represas': 'Dams',
+  'Represas': 'Ponds',
   'Red de servicios': 'Services network',
   'Riego': 'Irrigation',
   'Swales': 'Swales',
@@ -662,7 +662,7 @@ export const en: Catalogo = {
   'Dimensioná la red de agua por tubería (presión y caudal).':
     'Size the piped water network (pressure and flow rate).',
   'Delimitá cuencas de aporte y dimensioná represas.':
-    'Delineate contributing catchments and size dams.',
+    'Delineate contributing catchments and size ponds.',
   'Diseñá el pastoreo rotativo (PRV) con potreros y rotación.':
     'Design rotational grazing (Voisin) with paddocks and rotation.',
   'Calculá el riego por sector (necesidad, caudal y turno).':
@@ -965,7 +965,7 @@ export const en: Catalogo = {
   'Ver en Weather Spark': 'View on Weather Spark',
   'Extremos y clima de riesgo': 'Extremes and climate risk',
   'Serie diaria (ERA5, 1991–2025): tormenta de diseño, heladas con percentiles, rachas secas y variabilidad — para dimensionar represas, vertederos y swales con criterio.':
-    'Daily series (ERA5, 1991–2025): design storm, frosts with percentiles, dry spells and variability — to size dams, spillways and swales on a sound basis.',
+    'Daily series (ERA5, 1991–2025): design storm, frosts with percentiles, dry spells and variability — to size ponds, spillways and swales on a sound basis.',
   'Calculando 35 años…': 'Calculating 35 years…',
   'Calcular extremos y riesgo': 'Calculate extremes and risk',
   'Extremos y riesgo': 'Extremes and risk',
@@ -1793,7 +1793,7 @@ export const en: Catalogo = {
   'Error al calcular el embalse.': 'Error calculating the storage.',
   'Calcular el embalse': 'Calculate the storage',
   'Cuánta agua guarda y cuánta tierra hay que mover: integra la elevación bajo el pelo de agua y dimensiona el muro.':
-    'How much water it holds and how much earth has to be moved: it integrates the elevation below the water level and sizes the dam wall.',
+    'How much water it holds and how much earth has to be moved: it integrates the elevation below the water level and sizes the embankment.',
   'Poné el espejo de agua en el mapa': 'Put the water surface on the map',
   'Dibujar espejo de agua': 'Draw the water body',
   'Los sitios sugeridos dejan un pin donde iría el muro: dibujá el espejo alrededor de ese pin, siguiendo las curvas de nivel.':
@@ -1801,7 +1801,7 @@ export const en: Catalogo = {
   'Elegí cuál es': 'Choose which one it is',
   'Todavía no hay ningún polígono ni zona sobre el mapa. Cuando dibujes uno, aparece acá.':
     'There is no polygon or zone on the map yet. When you draw one, it shows up here.',
-  'Elegí el polígono de la represa…': 'Choose the dam\'s polygon…',
+  'Elegí el polígono de la represa…': 'Choose the pond\'s polygon…',
   'Elegí de qué lado va el muro': 'Choose which side the wall goes on',
   'Primero elegí el polígono del espejo (paso 2).': 'First choose the water body polygon (step 2).',
   'Lado {n} · {largo} m · cota mínima {cota} m': 'Side {n} · {largo} m · lowest elevation {cota} m',
@@ -1815,7 +1815,7 @@ export const en: Catalogo = {
   'Las cotas aparecen después de calcular, o si ya pasaste por Topografía.':
     'Elevations appear after calculating, or if you have already been through Topography.',
   '*m³/m³* es la relación de almacenamiento: agua embalsada sobre tierra movida, con el muro en los mínimos publicados y el vaso que encuentra el terreno. Es el mismo número que más abajo figura como «eficiencia del sitio», calculado antes de elegir. Por debajo de {umbral} el cierre se porta como una presa de ladera, que es la posición menos eficiente del paisaje.':
-    '*m³/m³* is the storage ratio: water stored over earth moved, with the wall at the published minimums and the basin the terrain happens to give. It is the same number shown further down as “site efficiency”, calculated before choosing. Below {umbral} the closure behaves like a hillside dam, the least efficient position in the landscape.',
+    '*m³/m³* is the storage ratio: water stored over earth moved, with the wall at the published minimums and the basin the terrain happens to give. It is the same number shown further down as “site efficiency”, calculated before choosing. Below {umbral} the closure behaves like a hillside pond, the least efficient position in the landscape.',
   'Por qué algunos lados no sirven': 'Why some sides do not work',
   'Primero elegí el polígono del espejo (paso 2)': 'First choose the water body polygon (step 2)',
   'Primero elegí el lado del muro (paso 3)': 'First choose the side for the wall (step 3)',
@@ -1837,8 +1837,8 @@ export const en: Catalogo = {
   'Prof. media': 'Mean depth',
   'Lado {lado}, vértice {vertice}': 'Side {lado}, vertex {vertice}',
   'Muro / terraplén': 'Wall / embankment',
-  'Aguada / tajamar': 'Watering point / excavated dam',
-  'Represa de ladera': 'Hillside dam',
+  'Aguada / tajamar': 'Watering point / excavated pond',
+  'Represa de ladera': 'Hillside pond',
   'Alto máx. / medio': 'Max. / mean height',
   'Base máx. / media': 'Max. / mean base',
   'Áng. interno': 'Inner angle',
@@ -1874,7 +1874,7 @@ export const en: Catalogo = {
     'No soil data loaded: a sand-clay mix is assumed. Load the soil (Soil tab) to refine it.',
   'Volver a la geometría que sugiere el criterio': 'Go back to the geometry the criterion suggests',
   '{relacion} m³ de agua por m³ de tierra movida es la eficiencia de una presa de ladera, que es la posición menos eficiente del paisaje. Vale la pena probar otro emplazamiento antes que afinar este muro.':
-    '{relacion} m³ of water per m³ of earth moved is the efficiency of a hillside dam, the least efficient position in the landscape. It is worth trying another location before fine-tuning this wall.',
+    '{relacion} m³ of water per m³ of earth moved is the efficiency of a hillside pond, the least efficient position in the landscape. It is worth trying another location before fine-tuning this wall.',
   'Balance de tierra': 'Earth balance',
   'Compactado en obra': 'Compacted in place',
   'A excavar (banco)': 'To be excavated (bank)',
@@ -1895,7 +1895,7 @@ export const en: Catalogo = {
   'Área de cuenca': 'Catchment area',
   'Recorrido flujo': 'Flow path',
   'Guardada como «{nombre}»': 'Saved as “{nombre}”',
-  'Guardar esta represa': 'Save this dam',
+  'Guardar esta represa': 'Save this pond',
   'Todavía no hay embalse calculado. Andá a *{pestana}*, dibujá el espejo de agua y calculalo: con eso se llena esta pestaña.':
     'No storage calculated yet. Go to *{pestana}*, draw the water body and calculate it: that fills in this tab.',
   'Cálculo de embalse': 'Storage calculation',
@@ -1930,7 +1930,7 @@ export const en: Catalogo = {
   'Externo · {talud}:1': 'Outer · {talud}:1',
   'lado seco': 'dry side',
   'El interno va siempre más tendido. Está saturado, le pega el oleaje y la condición que lo hace deslizar es el *vaciado rápido*: cuando la represa baja de golpe, el agua que quedó adentro del terraplén empuja hacia afuera y ya no está la del vaso sosteniéndola. Parar ese talud para ahorrar tierra es donde se rompen los muros.':
-    'The inner one is always flatter. It is saturated, waves hit it, and what makes it slide is *rapid drawdown*: when the dam drops suddenly, the water left inside the embankment pushes outward and the water in the basin is no longer there to hold it. Steepening that batter to save earth is where dam walls fail.',
+    'The inner one is always flatter. It is saturated, waves hit it, and what makes it slide is *rapid drawdown*: when the pond drops suddenly, the water left inside the embankment pushes outward and the water in the basin is no longer there to hold it. Steepening that batter to save earth is where embankments fail.',
   'El agua de esta hacienda': 'The water for this livestock',
   'Mes de más calor ({mes})': 'Hottest month ({mes})',
   'Mes de menos': 'Lowest month',
@@ -2151,12 +2151,12 @@ export const en: Catalogo = {
     'forage production per hectare is a scale by rainfall with no source, and it multiplies the balance above. That is why it is marked as an editable suggestion. The occupation limit interpolated between four and ten days is acequia\'s own bridge between two paragraphs of A3529: what is published are the two ends.',
 
   // ── 2d-7 · La reserva de agua del predio ────────────────────────────────────
-  'Represa': 'Dam',
+  'Represa': 'Pond',
   'Espejo al aire: evapora e infiltra todos los días, llueva o no. El volumen y el espejo salen del vaso que calcula la pestaña Represas.':
-    'Open water surface: it evaporates and infiltrates every day, rain or no rain. The volume and the water surface come from the basin calculated in the Dams tab.',
-  'Tajamar': 'Excavated dam',
+    'Open water surface: it evaporates and infiltrates every day, rain or no rain. The volume and the water surface come from the basin calculated in the Ponds tab.',
+  'Tajamar': 'Excavated pond',
   'Igual que una represa pero más somero, así que la relación espejo/volumen es peor y pierde proporcionalmente más.':
-    'Same as a dam but shallower, so the surface-to-volume ratio is worse and it loses proportionally more.',
+    'Same as a pond but shallower, so the surface-to-volume ratio is worse and it loses proportionally more.',
   'Aguada / bebedero': 'Watering point / trough',
   'Volumen chico y al aire. Casi nunca es reserva: es el punto de entrega. Si se cuenta como reserva, la autonomía sale optimista.':
     'Small volume, open to the air. It is hardly ever a reserve: it is the delivery point. If it is counted as a reserve, the autonomy comes out optimistic.',
@@ -2164,7 +2164,7 @@ export const en: Catalogo = {
   'Ecocisterna': 'Eco-cistern',
   'Tanque': 'Tank',
   'Tapada: no evapora. Por eso el mismo metro cúbico rinde más días acá que en una represa.':
-    'Covered: it does not evaporate. That is why the same cubic meter lasts more days here than in a dam.',
+    'Covered: it does not evaporate. That is why the same cubic meter lasts more days here than in a pond.',
   'Se cuenta como cerrada: la cubierta vegetal o el sustrato cortan la evaporación libre. Lo que acequia no sabe es cuánta agua retiene el propio sustrato y no devuelve.':
     'It is counted as closed: the plant cover or the substrate cuts off free evaporation. What acequia does not know is how much water the substrate itself holds and does not give back.',
   'Cerrado. El volumen útil es el que queda sobre la salida, no el del tanque.':
@@ -2218,7 +2218,7 @@ export const en: Catalogo = {
   'Gastar primero la reserva al aire da {dias} días más, con la misma agua.':
     'Using the open reserve first gives {dias} more days, with the same water.',
   'El litro que queda en una represa abierta se evapora en parte; el que queda en una cisterna, no. Así que el orden de uso cambia el resultado sin cambiar el agua: gastando primero el espejo aguanta *{abierto}* días y guardándolo para el final, *{cerrado}*. La cuenta de arriba usa el orden que rinde más, así que supone que el manejo se hace así.':
-    'A liter left in an open dam partly evaporates; one left in a cistern does not. So the order of use changes the result without changing the water: using the open water first it lasts *{abierto}* days, and keeping it for last, *{cerrado}*. The sum above uses the order that yields most, so it assumes the water is managed that way.',
+    'A liter left in an open pond partly evaporates; one left in a cistern does not. So the order of use changes the result without changing the water: using the open water first it lasts *{abierto}* days, and keeping it for last, *{cerrado}*. The sum above uses the order that yields most, so it assumes the water is managed that way.',
   'Ocultar el vaciado día por día': 'Hide the day-by-day drawdown',
   'Ver el vaciado día por día': 'See the day-by-day drawdown',
   'Día': 'Day',
@@ -2227,7 +2227,7 @@ export const en: Catalogo = {
   'Infiltr.': 'Infiltr.',
   'Consumo': 'Consumption',
   'Cargá abajo las fuentes de agua del predio —las represas que ya diseñaste, las cisternas, y las nacientes o pozos con su caudal— y acá aparece cuántos días aguantan la racha seca de este lugar.':
-    'Enter the site\'s water sources below —the dams you have already designed, the cisterns, and the springs or wells with their flow rate— and this shows how many days they last through this place\'s dry spell.',
+    'Enter the site\'s water sources below —the ponds you have already designed, the cisterns, and the springs or wells with their flow rate— and this shows how many days they last through this place\'s dry spell.',
   'No hay demanda declarada ni pérdidas, así que la autonomía no es un número grande: es una pregunta sin plantear. Cargá los consumos en Captación.':
     'There is no declared demand and there are no losses, so the autonomy is not a large number: it is a question not yet asked. Enter the consumption in Harvesting.',
   'Falta la racha seca medida. Traé los extremos climáticos desde Clima.':
@@ -2244,12 +2244,12 @@ export const en: Catalogo = {
   'El caudal de una traza es un caudal de diseño del caño y no un consumo: no se suma a lo de arriba.':
     'The flow rate of a route is a design flow for the pipe and not a consumption: it is not added to the figure above.',
   'Hay 1 represa dimensionada que todavía no está en el inventario de abajo.':
-    'There is 1 sized dam that is not yet in the inventory below.',
+    'There is 1 sized pond that is not yet in the inventory below.',
   'Hay {cuantas} represas dimensionadas que todavía no están en el inventario de abajo.':
-    'There are {cuantas} sized dams that are not yet in the inventory below.',
+    'There are {cuantas} sized ponds that are not yet in the inventory below.',
   'Traer {cuales}': 'Bring in {cuales}',
   'Entra el volumen y el espejo que calculó Represas. El *volumen muerto* hay que ponerlo a mano: es la lámina que no se puede usar y sale de la misma pestaña.':
-    'The volume and water surface calculated in Dams are brought in. The *dead storage* has to be entered by hand: it is the depth that cannot be used, and it comes from the same tab.',
+    'The volume and water surface calculated in Ponds are brought in. The *dead storage* has to be entered by hand: it is the depth that cannot be used, and it comes from the same tab.',
   'Las fuentes del predio': 'The site\'s sources',
   'Al aire': 'Open',
   'm³ útiles · {espejo} m² de espejo': 'usable m³ · {espejo} m² of water surface',
@@ -2279,10 +2279,10 @@ export const en: Catalogo = {
   'Este panel no calcula nada nuevo.': 'This panel calculates nothing new.',
   'La autonomía no es volumen sobre consumo.': 'Autonomy is not volume over consumption.',
   'La evaporación y la infiltración son superficie por lámina: no les importa cuánta agua haya abajo. En una represa somera de verano pueden superar la demanda de todo el predio, y una cuenta que las ignora da un número grande y equivocado del lado peligroso.':
-    'Evaporation and infiltration are area times depth: they do not care how much water lies below. In a shallow dam in summer they can exceed the demand of the whole site, and a sum that ignores them gives a large number that is wrong on the dangerous side.',
+    'Evaporation and infiltration are area times depth: they do not care how much water lies below. In a shallow pond in summer they can exceed the demand of the whole site, and a sum that ignores them gives a large number that is wrong on the dangerous side.',
   'El volumen útil no es el volumen.': 'The usable volume is not the volume.',
   'Esa lámina permanente no es reserva: es lo que tiene que seguir habiendo para que la represa no se arruine. La pestaña Represas calcula cuánta pide este clima.':
-    'That permanent depth is not a reserve: it is what must always be there so the dam does not fail. The Dams tab calculates how much this climate calls for.',
+    'That permanent depth is not a reserve: it is what must always be there so the pond does not fail. The Ponds tab calculates how much this climate calls for.',
   'Una naciente no es firme hasta que se mide en la seca.':
     'A spring is not firm until it is measured in the dry season.',
   'Es la fuente que más se sobreestima, y el error va del lado caro: se dimensiona la reserva contando con un caudal que en febrero no está. Medirla es barato —un balde de volumen conocido y un reloj— y hay que hacerlo dos veces en la parte seca del año.':
@@ -2291,7 +2291,7 @@ export const en: Catalogo = {
   'La ETP que se usa.': 'The PET that is used.',
   'Lo que este panel no sabe.': 'What this panel does not know.',
   'No modela la napa que puede alimentar un vaso ni la que puede vaciarlo, no sabe la calidad del agua —dos represas con el mismo volumen pueden no servir para lo mismo—, no considera la pérdida en la conducción entre la fuente y el punto de uso, y toma el espejo proporcional al llenado, que es la misma aproximación de la simulación anual de la represa.':
-    'It does not model the groundwater that may feed a basin or drain it, it does not know the water quality —two dams with the same volume may not serve the same purpose—, it does not count conveyance losses between the source and the point of use, and it takes the water surface as proportional to how full it is, the same approximation as in the dam\'s yearly simulation.',
+    'It does not model the groundwater that may feed a basin or drain it, it does not know the water quality —two ponds with the same volume may not serve the same purpose—, it does not count conveyance losses between the source and the point of use, and it takes the water surface as proportional to how full it is, the same approximation as in the pond\'s yearly simulation.',
   'Los consumos por categoría y la captación por superficie salen de la pestaña Captación, con sus propias fuentes publicadas.':
     'Consumption by category and harvesting by surface come from the Harvesting tab, with their own published sources.',
   'Las fuentes cargadas acá se guardan con el proyecto. La autonomía se recalcula al abrirlo, porque depende del clima y de la captación: guardar el número sería guardar una conclusión vieja.':
@@ -2341,7 +2341,7 @@ export const en: Catalogo = {
   'El rodeo declarado pide {ev} EV más que la receptividad estimada. O el campo produce más forraje del que estima el modelo, o hace falta suplementar.':
     'The declared herd needs {ev} EV more than the estimated carrying capacity. Either the land produces more forage than the model estimates, or supplementary feed is needed.',
   'Este rodeo también dimensiona el agua de la represa: {m3} m³ en el mes de más calor entre bebida y riego. Una cabeza promedio de este rodeo pesa {ev} EV.':
-    'This herd also sizes the water in the dam: {m3} m³ in the hottest month between drinking and irrigation. An average head in this herd weighs {ev} EV.',
+    'This herd also sizes the water in the pond: {m3} m³ in the hottest month between drinking and irrigation. An average head in this herd weighs {ev} EV.',
   'Potreros Voisin': 'Voisin paddocks',
   '{n} potreros': '{n} paddocks',
   'Pastoreo rotativo Voisin': 'Voisin rotational grazing',
@@ -2351,7 +2351,7 @@ export const en: Catalogo = {
     'Based on natural forage production estimated from annual rainfall ({lluvia} mm). It does not replace soil analysis or professional advice.',
   '¿Alcanza el agua para todo esto?': 'Is there enough water for all this?',
   'Lo que este rodeo toma por día ya viaja solo a *{destino}*, junto con el riego, los consumos de Captación y las represas dimensionadas. Ahí se compara contra la racha seca de este predio, que es la única pregunta que ninguna de estas pestañas puede contestar sola.':
-    'What this herd takes per day already goes on its own to *{destino}*, along with irrigation, the uses in Harvesting and the dams already sized. There it is compared with the dry spell of this site, which is the one question none of these tabs can answer alone.',
+    'What this herd takes per day already goes on its own to *{destino}*, along with irrigation, the uses in Harvesting and the ponds already sized. There it is compared with the dry spell of this site, which is the one question none of these tabs can answer alone.',
   'Agua · Balance de agua': 'Water · Water balance',
   'el caudal de la aguada: no alcanza a abrevar todo el rodeo junto en las dos horas que pide la norma':
     'the flow rate of the watering point: it cannot water the whole herd together in the two hours the standard requires',
@@ -2428,7 +2428,7 @@ export const en: Catalogo = {
   'Con rodillo y control de humedad el sobrealto baja al {pct} %.':
     'With a roller and moisture control the settlement allowance falls to {pct}%.',
   'Sin rodillo el sobrealto es del {pct} %, que es lo que el manual asume para casi toda represa de predio: «Most pond dams less than 20 feet high, however, are not rolled fill».':
-    'Without a roller the settlement allowance is {pct}%, which is what the manual assumes for almost every small dam: “Most pond dams less than 20 feet high, however, are not rolled fill”.',
+    'Without a roller the settlement allowance is {pct}%, which is what the manual assumes for almost every small pond: “Most pond dams less than 20 feet high, however, are not rolled fill”.',
   'Cuánta agua permanente pide este clima': 'How much permanent water this climate calls for',
   'Pide': 'Needs',
   'Tiene': 'Has',
@@ -2951,7 +2951,7 @@ export const en: Catalogo = {
   'Entre 24 y 48 h. Aceptable, pero dos lluvias seguidas la encuentran llena. Considerá menos profundidad o más swales.':
     'Between 24 and 48 h. Acceptable, but two rains in a row find it full. Consider less depth or more swales.',
   'Más de 48 h de agua estancada: mosquitos, anaerobiosis y muerte de la vegetación de la zanja. Este suelo no es apto para infiltrar así — replanteá con más swales chicos, o llevá el agua a una represa.':
-    'More than 48 h of standing water: mosquitoes, anaerobic conditions and death of the vegetation in the ditch. This soil is not suited to infiltrating this way — rethink it with more, smaller swales, or take the water to a dam.',
+    'More than 48 h of standing water: mosquitoes, anaerobic conditions and death of the vegetation in the ditch. This soil is not suited to infiltrating this way — rethink it with more, smaller swales, or take the water to a pond.',
 
   // ── 2d-15 · Lo que dicen los criterios de obra ──────────────────────────────
   '{valor} {unidad} queda por debajo del mínimo de {min} {unidad} que admite el criterio.':
@@ -3442,7 +3442,7 @@ export const en: Catalogo = {
   'Marcar otra salida': 'Mark another outlet',
   'Marcar punto de salida': 'Mark outlet point',
   'Marcá dónde cierra la cuenca (donde iría la represa o el cruce de camino). El clic se ajusta al cauce más cercano y sube hasta la divisoria, aunque pase los límites del terreno.':
-    'Mark where the catchment closes (where the dam or the road crossing would go). The click snaps to the nearest channel and works up to the drainage divide, even beyond the boundary of the land.',
+    'Mark where the catchment closes (where the pond or the road crossing would go). The click snaps to the nearest channel and works up to the drainage divide, even beyond the boundary of the land.',
   'Borrar cuenca': 'Delete catchment',
   'Dibujá un polígono con la herramienta de dibujo (o editá la calculada) y elegilo acá para usarlo como cuenca.':
     'Draw a polygon with the drawing tool (or edit the calculated one) and choose it here to use it as the catchment.',
@@ -3784,7 +3784,7 @@ export const en: Catalogo = {
   'Lo que sigue es el campo: marcar la directriz y controlarla con nivel.':
     'The next step is the field: mark the guide line and check it with a level.',
   'Keypoint a {cota} m: la pendiente del valle pasa de ~{arriba}% (arriba) a ~{abajo}% (abajo). Para lo que sirve este punto es para ubicar agua: es la cota más alta a la que un muro embalsa en este valle, y la curva que pasa por él marca el pelo de agua de esa represa. El patrón de cultivo NO se dibuja desde acá: sale de una directriz simplificada, más abajo.':
-    'Keypoint at {cota} m: the valley slope goes from ~{arriba}% (above) to ~{abajo}% (below). What this point is for is placing water: it is the highest elevation at which a dam wall stores water in this valley, and the contour through it marks the water level of that dam. The cultivation pattern is NOT drawn from here: it comes from a simplified guide line, further down.',
+    'Keypoint at {cota} m: the valley slope goes from ~{arriba}% (above) to ~{abajo}% (below). What this point is for is placing water: it is the highest elevation at which an embankment stores water in this valley, and the contour through it marks the water level of that pond. The cultivation pattern is NOT drawn from here: it comes from a simplified guide line, further down.',
   '{lineas} líneas a {espaciado} m, paralelas a una directriz de {vertices} vértices (simplificada con {tolerancia} m de tolerancia y redondeada con {radio} m de radio), con {maniobra} m de maniobra libres en el borde. La deriva media del surco es {deriva} %.':
     '{lineas} lines at {espaciado} m, parallel to a guide line with {vertices} vertices (simplified with {tolerancia} m of tolerance and rounded with {radio} m of radius), with {maniobra} m of headland free at the edge. The mean drift of the furrow is {deriva}%.',
   '{cuantos} vértice(s) de la directriz piden un giro mayor al que la mayoría de los tractores puede hacer: redondealos o corré la directriz. Por cada 10° que se abre un vértice, la pendiente de los rayos cambia unos {grados}°.':
@@ -4019,9 +4019,9 @@ export const en: Catalogo = {
   'El relieve llegó escalonado: {pct} % de los nodos repite la cota de su vecino':
     'The terrain arrived in steps: {pct}% of the nodes repeat their neighbor\'s elevation',
   'El servicio devolvió una cota por nodo en vez del ráster: cada valor es el píxel más cercano, sin interpolar. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.':
-    'The service returned one elevation per node instead of the raster: each value is the nearest pixel, with no interpolation. On those plateaus the flow model cannot find where the water runs down, so everything that depends on runoff —catchment, dam, erosion, swales, keyline— may come out empty or far below reality. Load the topography again in a few minutes: the terrain is requested again and, if the service responds, it arrives interpolated.',
+    'The service returned one elevation per node instead of the raster: each value is the nearest pixel, with no interpolation. On those plateaus the flow model cannot find where the water runs down, so everything that depends on runoff —catchment, pond, erosion, swales, keyline— may come out empty or far below reality. Load the topography again in a few minutes: the terrain is requested again and, if the service responds, it arrives interpolated.',
   'La grilla se pidió más fina que la fuente y los valores llegaron repetidos en vez de interpolados. Sobre esas mesetas el modelo de flujo no encuentra por dónde baja el agua, así que todo lo que dependa de escorrentías —cuenca, represa, erosión, swales, keyline— puede salir vacío o muy por debajo de lo real. Volvé a cargar la topografía en unos minutos: el relieve se vuelve a pedir y, si el servicio responde, llega interpolado.':
-    'The grid was requested finer than the source and the values arrived repeated instead of interpolated. On those plateaus the flow model cannot find where the water runs down, so everything that depends on runoff —catchment, dam, erosion, swales, keyline— may come out empty or far below reality. Load the topography again in a few minutes: the terrain is requested again and, if the service responds, it arrives interpolated.',
+    'The grid was requested finer than the source and the values arrived repeated instead of interpolated. On those plateaus the flow model cannot find where the water runs down, so everything that depends on runoff —catchment, pond, erosion, swales, keyline— may come out empty or far below reality. Load the topography again in a few minutes: the terrain is requested again and, if the service responds, it arrives interpolated.',
   'DEM de {res} m para {objeto} de {area} ha': '{res} m DEM for {objeto} of {area} ha',
   'DEM de {res} m: resolución justa para {area} ha':
     '{res} m DEM: barely enough resolution for {area} ha',
@@ -4084,7 +4084,7 @@ export const en: Catalogo = {
   'Puede ser suelo expansivo: serían dos infiltraciones, no una':
     'May be expansive soil: there would be two infiltration rates, not one',
   'Las grietas de contracción controlan la infiltración mientras están abiertas, incluso rellenas de material de la superficie (WRB 2022). Medido en el vertisol del ICRISAT: 76 mm/h en la primera media hora, 34 en la segunda, 4 en la segunda hora y 0,21 ± 0,1 después de 144 h. Un factor 360 entre el suelo agrietado y el sellado, y el CN describe uno de los dos estados. Para la tormenta de diseño el estado sellado es el que corresponde —un T10 o un T50 cae con el perfil ya húmedo y las grietas cerradas—, así que este caudal pico no cambia. Lo que sí queda sobreestimado es el coeficiente ANUAL que usa la represa: miralo en esa pestaña.':
-    'Shrinkage cracks control infiltration while they are open, even when filled with material from the surface (WRB 2022). Measured on the ICRISAT Vertisol: 76 mm/h in the first half hour, 34 in the second, 4 in the second hour and 0.21 ± 0.1 after 144 h. A factor of 360 between the cracked soil and the sealed one, and the CN describes one of the two states. For the design storm the sealed state is the right one —a T10 or a T50 falls with the profile already wet and the cracks closed—, so this peak flow does not change. What does end up overestimated is the ANNUAL coefficient used by the dam: look at it in that tab.',
+    'Shrinkage cracks control infiltration while they are open, even when filled with material from the surface (WRB 2022). Measured on the ICRISAT Vertisol: 76 mm/h in the first half hour, 34 in the second, 4 in the second hour and 0.21 ± 0.1 after 144 h. A factor of 360 between the cracked soil and the sealed one, and the CN describes one of the two states. For the design storm the sealed state is the right one —a T10 or a T50 falls with the profile already wet and the cracks closed—, so this peak flow does not change. What does end up overestimated is the ANNUAL coefficient used by the pond: look at it in that tab.',
   'CN en humedad antecedente media (AMC II)': 'CN at average antecedent moisture (AMC II)',
   'El método asume el suelo en estado medio al empezar a llover. Si el aguacero cae sobre suelo ya saturado —dos días de lluvia seguidos— el escurrimiento real puede ser cerca del doble. Para obras que no perdonan, dimensioná con la tormenta de mayor recurrencia.':
     'The method assumes the soil is in an average state when it starts to rain. If the downpour falls on soil that is already saturated —two days of rain in a row— the real runoff can be close to double. For works with no margin for error, size with the storm of a longer return period.',
@@ -4092,7 +4092,7 @@ export const en: Catalogo = {
   'La simulación necesita la lluvia y la evapotranspiración mes a mes. Cargá la pestaña Clima.':
     'The simulation needs rainfall and evapotranspiration month by month. Load the Climate tab.',
   'Infiltración del vaso asumida en {mm} mm/día':
-    'Infiltration of the reservoir basin assumed at {mm} mm/day',
+    'Infiltration of the pond basin assumed at {mm} mm/day',
   'Es el valor típico de un vaso en suelo medio. Analizá el suelo (pestaña Suelo) y sabrás si el terreno retiene o si hay que impermeabilizar: entre un vaso arcilloso y uno arenoso, la pérdida cambia de 1 a 10.':
     'It is the typical value for a basin in a medium soil. Analyze the soil (Soil tab) and you will know whether the land holds water or has to be sealed: between a clay basin and a sandy one, the loss changes from 1 to 10.',
   'Suelo grupo A (arenoso): el vaso pierde agua': 'Group A soil (sandy): the basin loses water',
@@ -4100,13 +4100,13 @@ export const en: Catalogo = {
     'With {mm} mm/day the model is being optimistic for a soil like this — it is one of those that empty on their own. Count on sealing it (compacted clay, bentonite or liner) or raise infiltration to 8–15 mm/day to see the realistic case.',
   'Suelo grupo B: vaso medianamente permeable': 'Group B soil: moderately permeable basin',
   '{mm} mm/día es razonable, pero es el parámetro más incierto de toda la simulación. Si la represa es clave, hacé un pozo de infiltración en el sitio antes de excavar.':
-    '{mm} mm/day is reasonable, but it is the most uncertain parameter in the whole simulation. If the dam is key, dig an infiltration test pit on the site before excavating.',
+    '{mm} mm/day is reasonable, but it is the most uncertain parameter in the whole simulation. If the pond is key, dig an infiltration test pit on the site before excavating.',
   'Suelo grupo {grupo}: buen vaso': 'Group {grupo} soil: good basin',
   'Los suelos pesados retienen: la infiltración cargada probablemente esté del lado conservador. Lo mismo que hace bueno al vaso hace mala la infiltración de la cuenca — por eso también escurre más y la llena antes.':
     'Heavy soils hold water: the infiltration entered is probably on the conservative side. The same thing that makes the basin good makes the infiltration of the catchment poor — that is also why it runs off more and fills it sooner.',
   'Área de aporte puesta a mano ({ha} ha)': 'Contributing area entered by hand ({ha} ha)',
   'Todo el llenado sale de ese número: si está al doble, la represa "aguanta" en la pantalla y se seca en el campo. Marcá la cuenca en la pestaña Cuenca o desde el muro para que la calcule el relieve.':
-    'All the filling comes from that number: if it is twice what it should be, the dam “holds” on screen and dries out on the ground. Mark the catchment in the Catchment tab or from the wall so that the terrain calculates it.',
+    'All the filling comes from that number: if it is twice what it should be, the pond “holds” on screen and dries out on the ground. Mark the catchment in the Catchment tab or from the wall so that the terrain calculates it.',
   'El balance corre sobre el año promedio': 'The balance runs on the average year',
   'Son las normales mensuales, no una serie de años. Un año seco real cae bastante por debajo de esta curva: si la confiabilidad da justa en el año medio, en el año seco no alcanza. Miralo como el mejor caso razonable.':
     'These are the monthly normals, not a series of years. A real dry year falls well below this curve: if reliability is tight in the average year, in the dry year it is not enough. See it as the best reasonable case.',
@@ -4115,10 +4115,10 @@ export const en: Catalogo = {
   'Puede ser suelo expansivo, y entonces el aporte anual está sobreestimado':
     'May be expansive soil, and then the annual inflow is overestimated',
   'No cambia el vaso —un suelo así retiene—: cambia el agua que llega. Lo que hay que hacer es bajar el coeficiente a mano hacia el extremo inferior y ver si la represa sigue aguantando; si no aguanta, el dato que decide no es un pozo de infiltración sino el escurrimiento medido de una temporada en el mismo predio.':
-    'The basin does not change —a soil like this holds water—: what changes is the water that arrives. What to do is lower the coefficient by hand toward the lower end and see whether the dam still holds; if it does not, the figure that decides is not an infiltration test pit but runoff measured over one season on the site itself.',
+    'The basin does not change —a soil like this holds water—: what changes is the water that arrives. What to do is lower the coefficient by hand toward the lower end and see whether the pond still holds; if it does not, the figure that decides is not an infiltration test pit but runoff measured over one season on the site itself.',
   'Acá el coeficiente de escorrentía es ANUAL': 'Here the runoff coefficient is ANNUAL',
   'Es la fracción de la lluvia del año que llega al vaso, y es bastante menor que el coeficiente de un aguacero (el que usan Swales y Cuenca). No los mezcles: con el de evento, la represa se llenaría en la pantalla tres veces de más.':
-    'It is the fraction of the year\'s rain that reaches the basin, and it is much lower than the coefficient of a downpour (the one used by Swales and Catchment). Do not mix them up: with the event one, the dam would fill three times too much on screen.',
+    'It is the fraction of the year\'s rain that reaches the basin, and it is much lower than the coefficient of a downpour (the one used by Swales and Catchment). Do not mix them up: with the event one, the pond would fill three times too much on screen.',
   'Sin cobertura: el mapa es puro relieve': 'No land cover: the map is terrain alone',
   'Con pendiente y flujo solos, un monte cerrado y un barbecho en la misma ladera se pintan igual. Cargá Cobertura y entra el factor C de la USLE, que es el que más mueve la erosión real.':
     'With slope and flow alone, dense woodland and fallow on the same hillside are painted the same. Load Land cover and the C factor of the USLE comes in, which is the one that moves real erosion the most.',
@@ -5147,7 +5147,7 @@ export const en: Catalogo = {
   'Contexto vivo (biodiversidad)': 'Living context (biodiversity)',
   'Captación de agua de lluvia': 'Rainwater harvesting',
   'Red de agua por tubería': 'Piped water network',
-  'Represa / reservorio': 'Dam / storage',
+  'Represa / reservorio': 'Pond / storage',
   'Riego por sector': 'Irrigation by sector',
   'Presupuesto y retorno': 'Budget and return',
   'Zonificación predial': 'Site zoning',
@@ -5623,7 +5623,7 @@ export const en: Catalogo = {
   'Pérdida de carga por Hazen-Williams · cotas de {fuente}.':
     'Head loss by Hazen-Williams · elevations from {fuente}.',
   'Diseño preliminar.': 'Preliminary design.',
-  'Represa / reservorio — balance anual': 'Dam / storage — annual balance',
+  'Represa / reservorio — balance anual': 'Pond / storage — annual balance',
   'aguanta el año': 'lasts the year',
   'con déficit': 'with a deficit',
   'Capacidad': 'Capacity',
@@ -5743,11 +5743,11 @@ export const en: Catalogo = {
   'Una zanja a nivel hace lo contrario.': 'A level ditch does the opposite.',
   'El detalle, en «Análisis de suelo».': 'Details in “Soil analysis”.',
   'Clima {clase}: la reserva de agua sigue siendo lo primero, pero sobre este suelo se guarda en represa o tanque y no en obras a nivel.':
-    'The climate is {clase}: water storage still comes first, but on this soil it is stored in a dam or a tank and not in level works.',
+    'The climate is {clase}: water storage still comes first, but on this soil it is stored in a pond or a tank and not in level works.',
   'El patrón de líneas clave sirve igual, con la deriva en pendiente para mover el agua, no para retenerla.':
     'The keyline pattern is just as useful, with the drift on a slope to move the water, not to hold it.',
   'Clima {clase}: priorizar captación, almacenamiento y retención de agua (represas, keyline, cobertura).':
-    'The climate is {clase}: give priority to harvesting, storing and retaining water (dams, keyline, soil cover).',
+    'The climate is {clase}: give priority to harvesting, storing and retaining water (ponds, keyline, soil cover).',
   'Riesgo de heladas ({meses}): elegir especies y fechas de siembra acordes.':
     'Frost risk ({meses}): choose species and sowing dates to match.',
   'Pendiente general pronunciada ({pct} %): riesgo de erosión; considerar terrazas, keyline o cobertura permanente.':
@@ -5882,7 +5882,7 @@ export const en: Catalogo = {
     'That is the number that decides down to which contour interval it makes sense to draw.',
   '¿Tu país no está en la lista?': 'Is your country not on the list?',
   'Conseguí el modelo oficial y cargalo desde *{menu} → {item}*: de ahí salen las curvas, los swales, el keyline y la represa. Tiene que ser un GeoTIFF; si viene en otro formato se convierte con QGIS, que es gratis.':
-    'Get the official model and load it from *{menu} → {item}*: the contour lines, swales, keyline and dam come from there. It has to be a GeoTIFF; if it comes in another format it can be converted with QGIS, which is free.',
+    'Get the official model and load it from *{menu} → {item}*: the contour lines, swales, keyline and pond come from there. It has to be a GeoTIFF; if it comes in another format it can be converted with QGIS, which is free.',
   'Uno de LiDAR mide el suelo entre los árboles; uno hecho con fotos aéreas lo estima. Y hay dos que circulan mucho y no suman nada: el de 12,5 m que acompaña a las imágenes de ALOS PALSAR y el TOPODATA de Brasil son el SRTM, de 30 y de 90 m, repartido en píxeles más chicos.':
     'A LiDAR model measures the ground between the trees; one made from aerial photos estimates it. And there are two that circulate widely and add nothing: the 12.5 m one that comes with ALOS PALSAR images and Brazil\'s TOPODATA are SRTM, at 30 and 90 m, split into smaller pixels.',
   'Casi todas las veces que la app parece rota, en realidad está avisando el límite del dato. Estos son los casos frecuentes.':
@@ -5915,7 +5915,7 @@ export const en: Catalogo = {
   'Querés más pasto, mejor distribución del agua y menos pérdidas. La pregunta no es qué hay: es cuánto aguanta y cómo se ordena.':
     'You want more grass, better distribution of water and fewer losses. The question is not what is there: it is how much it can take and how to organize it.',
   'Clima → Calendario → Producción (ganadería) → Pastoreo → Represas y aguadas → Red de servicios.':
-    'Climate → Calendar → Production (livestock) → Grazing → Dams and watering points → Services network.',
+    'Climate → Calendar → Production (livestock) → Grazing → Ponds and watering points → Services network.',
   'La receptividad se estima desde la lluvia y la superficie, no desde tu potrero. Es un punto de partida para ajustar con lo que ves, no un número para comprar hacienda.':
     'Carrying capacity is estimated from rainfall and area, not from your paddock. It is a starting point to adjust with what you see, not a number for buying livestock.',
   'Diseñás sistemas regenerativos': 'You design regenerative systems',
@@ -5931,7 +5931,7 @@ export const en: Catalogo = {
   'Topografía → Solar → Sombras → Visibilidad → Aptitud → Caminos → Red de servicios. El informe sale con tu logo y tus datos.':
     'Topography → Solar → Shade → Visibility → Suitability → Roads → Services network. The report comes out with your logo and your details.',
   'Las cotas vienen de un modelo de elevación, no de un relevamiento. Para proyecto ejecutivo necesitás medición propia — y si la tenés, la importás como GeoTIFF y de ahí salen las curvas, los swales, el keyline y la represa.':
-    'The elevations come from an elevation model, not from a survey. For construction drawings you need your own measurement — and if you have it, you import it as a GeoTIFF and the contour lines, swales, keyline and dam come from there.',
+    'The elevations come from an elevation model, not from a survey. For construction drawings you need your own measurement — and if you have it, you import it as a GeoTIFF and the contour lines, swales, keyline and pond come from there.',
   'Sos ingeniera o ingeniero agrónomo': 'You are an agronomist',
   'Balance hídrico, lámina y turno de riego, receptividad, carbono del suelo. Números para dimensionar, con el método a la vista.':
     'Water balance, irrigation depth and interval, carrying capacity, soil carbon. Numbers for sizing, with the method in view.',
@@ -5983,7 +5983,7 @@ export const en: Catalogo = {
   'La forma casi no se cambia, y cuando se cambia cuesta movimiento de suelo. Todo lo que viene después se apoya acá.':
     'The shape hardly changes, and changing it costs earthworks. Everything that comes later rests here.',
   'De dónde viene, adónde va y dónde se guarda: cuenca de aporte, represas, aguadas, keyline, swales, red y riego.':
-    'Where it comes from, where it goes and where it is stored: contributing catchment, dams, watering points, keyline, swales, network and irrigation.',
+    'Where it comes from, where it goes and where it is stored: contributing catchment, ponds, watering points, keyline, swales, network and irrigation.',
   'El agua es el tercer peldaño porque depende del relieve y del clima, y porque define los caminos: en un diseño bien hecho, el camino y la línea de agua son casi la misma traza.':
     'Water is the third step because it depends on terrain and climate, and because it defines the roads: in a well-made design, the road and the water line are almost the same route.',
   'Dónde va cada cosa. Zonas de permacultura, sectores de energía que entran al predio, y los elementos construidos ubicados a escala.':
@@ -6027,8 +6027,8 @@ export const en: Catalogo = {
     'The terrain, sampled from an elevation model. The mean slope, the elevation difference, the contour lines and the runoff lines come from here. You can import your own survey as a GeoTIFF, and then all of that comes from it.',
   'pendiente · curvas · escorrentía · relieve 3D': 'slope · contour lines · runoff · 3D terrain',
   'Corre el relieve completo y propone los mejores sitios de represa, ordenados por eficiencia —cuánta agua junta por metro cúbico de tierra movida—, y enciende el análisis hídrico de escorrentías. Acá también se ve el riesgo de erosión, cruzando pendiente con flujo acumulado.':
-    'Runs the full terrain and proposes the best dam sites, ranked by efficiency —how much water they hold per cubic meter of earth moved—, and turns on the water analysis of runoff lines. Erosion risk can also be seen here, crossing slope with accumulated flow.',
-  'sitios de represa · escorrentías · riesgo de erosión': 'dam sites · runoff lines · erosion risk',
+    'Runs the full terrain and proposes the best pond sites, ranked by efficiency —how much water they hold per cubic meter of earth moved—, and turns on the water analysis of runoff lines. Erosion risk can also be seen here, crossing slope with accumulated flow.',
+  'sitios de represa · escorrentías · riesgo de erosión': 'pond sites · runoff lines · erosion risk',
   'El perfil del suelo por profundidad: pH, textura, carbono orgánico, densidad aparente y nitrógeno. Además explica por qué el suelo es así —predice qué suelo haría este clima y lo compara con el medido— y dice qué roca hay abajo y qué le hereda.':
     'The soil profile by depth: pH, texture, organic carbon, bulk density and nitrogen. It also explains why the soil is the way it is —it predicts what soil this climate would make and compares it with the measured one— and says what rock lies below and what the soil inherits from it.',
   'mojones (y clima, para la lectura del porqué)': 'markers (and climate, for the reading of why)',
@@ -6045,9 +6045,9 @@ export const en: Catalogo = {
   'área · tiempo de concentración · volumen · caudal pico':
     'area · time of concentration · volume · peak flow',
   'Ubica el agua sobre el relieve: sitios de represa por eficiencia, dimensionado del embalse de ladera con su balance de excavación y relleno, el muro, la simulación del año mes a mes, y las aguadas y bebederos con su radio de cobertura.':
-    'It places water on the terrain: dam sites by efficiency, sizing of the hillside dam with its cut and fill balance, the dam wall, the month-by-month simulation of the year, and the watering points and troughs with their radius of coverage.',
+    'It places water on the terrain: pond sites by efficiency, sizing of the hillside pond with its cut and fill balance, the embankment, the month-by-month simulation of the year, and the watering points and troughs with their radius of coverage.',
   'topografía · clima': 'topography · climate',
-  'represas · aguadas · balance anual': 'dams · watering points · annual balance',
+  'represas · aguadas · balance anual': 'ponds · watering points · annual balance',
   'El trazado de caminos internos, con su perfil de elevación. Además de organizar la circulación, son el esqueleto por donde después corre la red de servicios.':
     'The layout of internal roads, with their elevation profile. Besides organizing movement, they are the backbone the services network later runs along.',
   'se dibuja a mano (o lo propone el Master Plan)':
@@ -6070,7 +6070,7 @@ export const en: Catalogo = {
     'How much rainwater you can harvest from roofs and hard surfaces, month by month. The basis for sizing tanks and cisterns.',
   'agua cosechable por mes': 'harvestable water by month',
   'La pregunta que las demás herramientas de agua contestan por partes: ¿alcanza? Cargás todo lo que guarda agua en el predio —las represas que diseñaste, las cisternas, los tanques— y todo lo que la entrega —nacientes, vertientes, pozos, con su caudal—, y lo cruza contra el consumo de Captación: ingresos y egresos por trimestre, y cuántos días aguanta la reserva en la racha seca medida de este predio. Descuenta la evaporación del espejo y la infiltración del vaso, que en una represa somera de verano pueden superar el consumo de todo el predio.':
-    'The question the other water tools answer in parts: is there enough? You enter everything that stores water on the site —the dams you designed, the cisterns, the tanks— and everything that supplies it —springs, hillside springs, wells, with their flow rate—, and it is set against the consumption from Harvesting: inflows and outflows by quarter, and how many days the reserve lasts through the measured dry spell of this site. It subtracts evaporation from the water surface and infiltration from the basin, which in a shallow dam in summer can exceed the consumption of the whole site.',
+    'The question the other water tools answer in parts: is there enough? You enter everything that stores water on the site —the ponds you designed, the cisterns, the tanks— and everything that supplies it —springs, hillside springs, wells, with their flow rate—, and it is set against the consumption from Harvesting: inflows and outflows by quarter, and how many days the reserve lasts through the measured dry spell of this site. It subtracts evaporation from the water surface and infiltration from the basin, which in a shallow pond in summer can exceed the consumption of the whole site.',
   'clima con extremos · Captación': 'climate with extremes · Harvesting',
   'balance trimestral · días de autonomía': 'quarterly balance · days of autonomy',
   'Marcás la zona 0 —la casa o el edificio principal— y el acceso, declarás el programa del predio con sus superficies, y el motor ubica cada elemento dentro del terreno según las zonas de permacultura, la aptitud y las afinidades entre usos, y traza los caminos que conectan todo desde el acceso.':
@@ -6156,7 +6156,7 @@ export const en: Catalogo = {
   'No tasa. No dice cuánto vale un campo ni cuánto valdría después de la intervención.':
     'It does not do valuations. It does not say what a piece of land is worth or what it would be worth after the work.',
   'No reemplaza el cálculo hidráulico de una obra. Una represa se predimensiona acá y se calcula con un profesional antes de mover tierra.':
-    'It does not replace the hydraulic calculation of a structure. A dam is roughly sized here and calculated with a professional before moving earth.',
+    'It does not replace the hydraulic calculation of a structure. A pond is roughly sized here and calculated with a professional before moving earth.',
   'No reemplaza la calicata ni el análisis de laboratorio. La estimación de suelo sirve para dimensionar y para saber qué ir a buscar.':
     'It does not replace the test pit or the laboratory analysis. The soil estimate is useful for sizing and for knowing what to go and look for.',
   'No conoce la normativa local: ordenamiento territorial, retiros, servidumbres, habilitaciones ni estudios de impacto ambiental.':
@@ -6226,7 +6226,7 @@ export const en: Catalogo = {
   'El agua que no infiltra y corre por la superficie. Las líneas de escorrentía marcan por dónde va.':
     'The water that does not soak in and runs over the surface. The runoff lines show where it goes.',
   'Toda la superficie que drena hacia un punto. Es lo que define cuánta agua le llega a una represa.':
-    'All the area that drains to a point. It is what defines how much water reaches a dam.',
+    'All the area that drains to a point. It is what defines how much water reaches a pond.',
   'Cuánto tarda el agua del punto más lejano de la cuenca en llegar al cierre. Define el pico de la crecida.':
     'How long the water from the farthest point of the catchment takes to reach the outlet. It defines the peak of the flood.',
   'Curva Número (CN)': 'Curve Number (CN)',
@@ -6302,7 +6302,7 @@ export const en: Catalogo = {
   'Carbono del suelo y captura potencial': 'Soil carbon and potential capture',
   'Zonas de permacultura': 'Permaculture zones',
   'Sectores de energía (sol, viento, fuego)': 'Energy sectors (sun, wind, fire)',
-  'Represas, aguadas y bebederos': 'Dams, watering points and troughs',
+  'Represas, aguadas y bebederos': 'Ponds, watering points and troughs',
   'Trazado de caminos': 'Road layout',
   'Red de servicios y dimensionado hidráulico': 'Services network and hydraulic sizing',
   'Cuenca de aporte y tormenta de diseño': 'Contributing catchment and design storm',
@@ -6372,7 +6372,7 @@ export const en: Catalogo = {
   'Topografía con curvas de nivel': 'Topography with contour lines',
   'Vista 3D del relieve con el diseño encima': '3D view of the terrain with the design on top',
   'Sectores de energía: sol, viento y fuego': 'Energy sectors: sun, wind and fire',
-  'Represa de ladera y aguadas': 'Hillside dam and watering points',
+  'Represa de ladera y aguadas': 'Hillside pond and watering points',
   'Caminos con su perfil de elevación': 'Roads with their elevation profile',
   'Red de agua con el dimensionado de la tubería': 'Water network with pipe sizing',
   'Una página del informe generado': 'A page of the generated report',
@@ -6628,7 +6628,7 @@ export const en: Catalogo = {
     'Without the land slope it is not possible to say how far a level line shifts, and not because the figure is missing: on a horizontal plane a contour line has no defined position. It is the case where the plan is no use for placing anything at an elevation and what places it is the level.',
   'Con {u} cm de incertidumbre vertical punto a punto y una pendiente del {pendiente} %, una curva de nivel leída de este modelo puede estar hasta {corrimiento} m corrida ladera arriba o ladera abajo respecto de donde la imprime el plano. No es un error del dibujo: es la pendiente convirtiendo el error vertical del modelo en error horizontal. El plano dice por dónde pasa la curva; el nivel dice dónde.':
     'With {u} cm of point-to-point vertical uncertainty and a {pendiente}% slope, a contour line read from this model can be up to {corrimiento} m uphill or downhill from where the plan prints it. It is not a drawing error: it is the slope turning the vertical error of the model into a horizontal one. The plan says where the contour runs; the level says where it is.',
-  'Muro de represa — eje del coronamiento': 'Dam wall — crest axis',
+  'Muro de represa — eje del coronamiento': 'Embankment — crest axis',
   'Eje del vertedero principal — estribo {estribo} · arranque del eje del muro':
     'Axis of the main spillway — {estribo} abutment · start of the wall axis',
   'Eje del vertedero principal — estribo {estribo} · fin del eje del muro':
@@ -6788,10 +6788,10 @@ export const en: Catalogo = {
   'Se acopia y se devuelve: AH-590 dice «Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site». No es material de descarte y no va al terraplén.':
     'It is stockpiled and put back: AH-590 says “Remove sod, boulders, and topsoil from the entire area over which the embankment is to be placed […] The topsoil should be stockpiled temporarily for later use on the site”. It is not waste material and it does not go into the embankment.',
   'Huella del muro por el espesor de destape.': 'Footprint of the wall times the stripping depth.',
-  'Terraplén de la represa': 'Embankment of the dam',
+  'Terraplén de la represa': 'Pond embankment',
   'Sin calcular.': 'Not calculated.',
   'Falta el dimensionamiento del muro, así que el volumen de tierra no se puede dar. La capacidad embalsada ({capacidad} m³) NO sirve para esto: es el agua, y la tierra de un muro no guarda ninguna relación fija con ella. Volvé a la pestaña Represa, elegí el lado del muro y la cota, y el renglón sale con los tres volúmenes.':
-    'The wall has not been sized, so the volume of earth cannot be given. The storage capacity ({capacidad} m³) is NO use for this: it is the water, and the earth in a wall has no fixed relation to it. Go back to the Dam tab, choose the side of the wall and the elevation, and the line comes out with the three volumes.',
+    'The wall has not been sized, so the volume of earth cannot be given. The storage capacity ({capacidad} m³) is NO use for this: it is the water, and the earth in a wall has no fixed relation to it. Go back to the Ponds tab, choose the side of the wall and the elevation, and the line comes out with the three volumes.',
   'Cañería {material} {diametro}': '{material} pipe {diametro}',
   'Clase de presión PN {pn} como mínimo. Sale de la presión estática máxima de la traza con el margen de la norma, que admite trabajar al 72 % de la presión nominal.':
     'Pressure class PN {pn} at least. It comes from the maximum static pressure of the line with the margin in the standard, which allows working at 72% of the nominal pressure.',
@@ -6846,7 +6846,7 @@ export const en: Catalogo = {
   'El camellón entra en la lista con el surco y la yunta, pero sin las dos salidas: el desagüe de parcela y el cauce de salida están trazados y no dimensionados. Un sistema de camellones sin salida no es una obra de drenaje, así que esos dos renglones no son opcionales. Lo que falta para calcularlos está en los avisos del camellón.':
     'The broadbed enters the list with the furrow and the ox team, but without the two outlets: the field drain and the outlet waterway are laid out and not sized. A broadbed system with no outlet is not a drainage work, so those two lines are not optional. What is missing to calculate them is in the broadbed warnings.',
   'El volumen de tierra de la represa no está: hace falta el dimensionamiento del muro. La capacidad embalsada no lo reemplaza.':
-    'The volume of earth for the dam is not here: the wall has to be sized. The storage capacity does not replace it.',
+    'The volume of earth for the pond is not here: the wall has to be sized. The storage capacity does not replace it.',
   '1 renglón va sin calidad declarada. El cap. 5 del EFH pide «the listing of the required quality of the manufactured materials»: ese renglón tiene cantidad pero no todavía especificación.':
     '1 line has no declared quality. Chap. 5 of the EFH asks for “the listing of the required quality of the manufactured materials”: that line has a quantity but no specification yet.',
   '{cuantos} renglones van sin calidad declarada. El cap. 5 del EFH pide «the listing of the required quality of the manufactured materials»: esos renglones tienen cantidad pero no todavía especificación.':
@@ -6981,7 +6981,7 @@ export const en: Catalogo = {
   'Montaje en seco': 'Dry assembly',
   'Replanteo de las obras de tierra': 'Stake-out of the earthworks',
   'Represa: destape, zanja de anclaje, terraplén, vertedero y su protección (cierre, cubierta del talud, escollera)':
-    'Dam: stripping, cut-off trench, embankment, spillway and its protection (fence, batter cover, riprap)',
+    'Pond: stripping, cut-off trench, embankment, spillway and its protection (fence, batter cover, riprap)',
   'Swales: excavación, camellón y empaste del cauce':
     'Swales: excavation, berm and grassing of the channel',
   'Patrón keyline: trazado y laboreo': 'Keyline pattern: layout and cultivation',
@@ -6995,7 +6995,7 @@ export const en: Catalogo = {
   // ── 2d-38d · la cáscara de las tres entregas de papel ───────────────────────
   'Planilla de replanteo': 'Stake-out sheet',
   'Esta hoja va al lado del plano, no dentro del informe. Replantear es el acto de pasar el plano al suelo: lo que la planilla hace es decir dónde va cada estaca, qué mojón de referencia la gobierna y cuánto hay que subir o bajar desde ese mojón. El replanteo que trae el informe es el del *cierre perimetral*, que es el único que se puede armar con los mojones del predio y además es el primero que se hace en el campo. Los del muro de la represa, de cada swale y de la directriz keyline salen de las pestañas que tienen esa geometría, con la misma tabla.':
-    'This sheet goes beside the plan, not inside the report. Staking out is the act of taking the plan to the ground: what the sheet does is say where each stake goes, which reference marker governs it and how much to go up or down from that marker. The stake-out included in the report is the one for the *perimeter fence*, which is the only one that can be put together with the site markers and is also the first one done on the ground. Those for the dam wall, for each swale and for the keyline guide line come from the tabs that hold that geometry, with the same table.',
+    'This sheet goes beside the plan, not inside the report. Staking out is the act of taking the plan to the ground: what the sheet does is say where each stake goes, which reference marker governs it and how much to go up or down from that marker. The stake-out included in the report is the one for the *perimeter fence*, which is the only one that can be put together with the site markers and is also the first one done on the ground. Those for the embankment, for each swale and for the keyline guide line come from the tabs that hold that geometry, with the same table.',
   'Lo que se asumió': 'What was assumed',
   '*Cierre de púa para bovinos sin varillas*, que da postes cada {sep} m. Es un supuesto: {motivo} Un cierre de caprinos o uno eléctrico cambian la cantidad de postes y por lo tanto las progresivas de esta planilla.':
     '*Barbed wire fence for cattle without droppers*, which gives posts every {sep} m. It is an assumption: {motivo} A goat fence or an electric one changes the number of posts and therefore the chainages in this sheet.',
@@ -7044,7 +7044,7 @@ export const en: Catalogo = {
   // ── 2d-37 · el anexo del modelo declarado ───────────────────────────────────
   'Anexo — el modelo declarado': 'Annex — the declared model',
   'El anexo anterior dice de dónde salió cada dato. Este dice cuánto puede valer cada número. Los dos de abajo están arriba de todo el resto del informe: la superficie, de la que cuelgan la receptividad, el agua y el presupuesto, y el desnivel, del que cuelgan la pendiente, las curvas de nivel, los swales y la represa. Todo lo que se multiplica por ellos hereda su intervalo.':
-    'The previous annex says where each figure came from. This one says how much each number can be worth. The two below sit above all the rest of the report: the area, on which carrying capacity, water and the budget hang, and the elevation difference, on which the slope, the contour lines, the swales and the dam hang. Everything multiplied by them inherits their interval.',
+    'The previous annex says where each figure came from. This one says how much each number can be worth. The two below sit above all the rest of the report: the area, on which carrying capacity, water and the budget hang, and the elevation difference, on which the slope, the contour lines, the swales and the pond hang. Everything multiplied by them inherits their interval.',
   'Modelo de elevación:': 'Elevation model:',
   '{modelo}, celdas de {paso} m.': '{modelo}, {paso} m cells.',
   'Exactitud vertical publicada: {absoluta} m absoluta y {relativa} m punto a punto, las dos al 90 % ({base}). Convertidas a incertidumbre típica: {uAbsoluta} m y {uRelativa} m.':
@@ -7077,8 +7077,8 @@ export const en: Catalogo = {
   'superficie del predio': 'site area',
   'Desnivel entre los dos puntos': 'Elevation difference between the two points',
   'desnivel entre los dos puntos': 'elevation difference between the two points',
-  'Volumen del vaso': 'Reservoir basin volume',
-  'volumen del vaso': 'reservoir basin volume',
+  'Volumen del vaso': 'Pond basin volume',
+  'volumen del vaso': 'pond basin volume',
   'Cota del punto alto': 'Elevation of the high point',
   'Cota del punto bajo': 'Elevation of the low point',
   'Sesgo del modelo contra el nivel del mar': 'Bias of the model against sea level',
@@ -7093,7 +7093,7 @@ export const en: Catalogo = {
   'la cota del vertedero y tres o cuatro cotas del fondo del vaso, referidas entre sí':
     'the spillway elevation and three or four elevations of the bottom of the basin, referred to each other',
   'nivel óptico con mira desde el eje del muro, o nivel de manguera si el vaso es chico':
-    'optical level with a staff from the dam wall axis, or a water level if the basin is small',
+    'optical level with a staff from the embankment axis, or a water level if the basin is small',
   'medio día con un ayudante': 'half a day with a helper',
   'la posición de cada mojón': 'the position of each marker',
   'GPS diferencial o RTK, o la plancha catastral si el lote está mensurado':
@@ -7170,9 +7170,9 @@ export const en: Catalogo = {
   'No se pudieron traer todas las fotos.': 'Not all the photos could be retrieved.',
   'Obra de agua': 'Water works',
   'Cómo respondió una zanja, un camellón, un canal o el vertedero de una represa.':
-    'How a ditch, a berm, a channel or a dam\'s spillway responded.',
+    'How a ditch, a berm, a channel or a pond\'s spillway responded.',
   'Nivel de la represa, una vertiente que apareció, un bajo anegado, un pozo.':
-    'The dam\'s level, a hillside spring that appeared, a waterlogged low area, a well.',
+    'The pond\'s level, a hillside spring that appeared, a waterlogged low area, a well.',
   'Erosión': 'Erosion',
   'Una cárcava nueva, un socavón, una barranca que se corrió.':
     'A new gully, a washout, a bank that has moved.',
@@ -7204,7 +7204,7 @@ export const en: Catalogo = {
   // ── La bitácora de campo ────────────────────────────────────────────────────
   'La memoria del predio': 'The site\'s memory',
   'Lo que viste parado en el lugar: cómo trabajó una zanja en la tormenta, hasta dónde llegó el agua en la represa, la cárcava que antes no estaba. Todo lo demás que acequia sabe de este predio lo calculó a partir de datos de satélite; esto lo sabe porque fuiste.':
-    'What you saw standing there: how a ditch worked in the storm, how far the water reached in the dam, the gully that was not there before. Everything else acequia knows about this site it calculated from satellite data; this it knows because you went.',
+    'What you saw standing there: how a ditch worked in the storm, how far the water reached in the pond, the gully that was not there before. Everything else acequia knows about this site it calculated from satellite data; this it knows because you went.',
   '*No es la bitácora de diseño.* Esa es la Escala de permanencia del mapa, donde se anota lo que se decidió. Acá va lo que pasó, y no se deshace: una decisión se revisa, una tormenta no.':
     '*This is not the design log.* That one is the map\'s Scale of Permanence, where decisions are noted. Here goes what happened, and it cannot be undone: a decision can be revised, a storm cannot.',
   'Este navegador no sabe dónde está. Escribí las coordenadas.':
@@ -7327,7 +7327,7 @@ export const en: Catalogo = {
     '{mm} mm of rain are forecast for the day, more than the daily rainfall that returns every 100 years at this point.',
   'La mínima baja a {tmin} °C.': 'The minimum drops to {tmin} °C.',
   'Es el día de ir a ver la obra trabajando: por dónde entra el agua, si el vertedero descarga, hasta dónde sube la represa. Miralo desde un lugar alto: no cruces agua que corre ni te pares aguas abajo de un muro. Si hay movimiento de tierra abierto, conviene taparlo antes.':
-    'This is the day to go and see the works in action: where the water comes in, whether the spillway discharges, how high the dam rises. Watch from high ground: do not cross running water or stand downstream of a dam wall. If there are open earthworks, cover them beforehand.',
+    'This is the day to go and see the works in action: where the water comes in, whether the spillway discharges, how high the pond rises. Watch from high ground: do not cross running water or stand downstream of an embankment. If there are open earthworks, cover them beforehand.',
   'Mirá la plantación nueva y dónde se queda el aire frío. Lo que veas, anotalo.':
     'Look at the new planting and at where the cold air settles. Whatever you see, note it.',
 
@@ -7381,7 +7381,7 @@ export const en: Catalogo = {
   'Si el agua subió, es el momento de ver hasta dónde llegó y si el vertedero trabajó. Sacá la foto desde el mismo lugar de la vez anterior.':
     'If the water rose, now is the time to see how far it reached and whether the spillway worked. Take the photo from the same place as last time.',
   'Una bajada fuerte puede ser consumo, evaporación o una pérdida. Mirá el pie del muro y el vaso.':
-    'A sharp fall may be use, evaporation or a leak. Look at the toe of the dam wall and the basin.',
+    'A sharp fall may be use, evaporation or a leak. Look at the toe of the embankment and the basin.',
   'No se pudo medir el espejo de agua.': 'The water surface could not be measured.',
 
   // ── El vigor de la vegetación, desde el satélite ────────────────────────────
@@ -7517,7 +7517,7 @@ export const en: Catalogo = {
     'The largest of the last twelve months was {ha} ha, on {fecha}.',
   'En este punto llueven unos {mm} mm por año.': 'Some {mm} mm a year fall at this point.',
   'No se califica: el espejo sube y baja con la lluvia y con el uso, y un año con más agua no es una obra que funciona mejor.':
-    'It is not rated: the water surface rises and falls with rainfall and use, and a year with more water is not a dam that works better.',
+    'It is not rated: the water surface rises and falls with rainfall and use, and a year with more water is not a pond that works better.',
   'Con {ahora} % de suelo cubierto, de una tormenta de {mm} mm en un día entran {entra} mm y se van {escurre}.':
     'With {ahora}% covered soil, of a {mm} mm storm in one day {entra} mm go in and {escurre} run off.',
   'Con {ahora} % de suelo cubierto, de una tormenta de {mm} mm en un día entran {entra} mm y se van {escurre}. Con el {antes} % de antes entraban {entra_antes}.':
@@ -7580,7 +7580,7 @@ export const en: Catalogo = {
   'Para calcular cuánta agua entra al suelo falta correr en el mapa: {que}.':
     'To calculate how much water enters the soil, you still have to run on the map: {que}.',
   'Si tenés represas, tanques o cisternas, cargalos en el mapa, en Agua → Balance de agua.':
-    'If you have dams, tanks or cisterns, enter them on the map, under Water → Water balance.',
+    'If you have ponds, tanks or cisterns, enter them on the map, under Water → Water balance.',
   'el clima (pestaña Clima)': 'the climate (Climate tab)',
   'los extremos (pestaña Clima, «Calcular extremos y riesgo»)':
     'the extremes (Climate tab, “Calculate extremes and risk”)',
@@ -7615,14 +7615,14 @@ export const en: Catalogo = {
   'Camellón — cauce empastado de salida': 'Broadbed — grassed outlet waterway',
   'Zona: {nombre}': 'Zone: {nombre}',
   'Sector: {nombre}': 'Sector: {nombre}',
-  'Represa sugerida #{n} (ef. {eficiencia}:1)': 'Suggested dam #{n} (eff. {eficiencia}:1)',
+  'Represa sugerida #{n} (ef. {eficiencia}:1)': 'Suggested pond #{n} (eff. {eficiencia}:1)',
   'Muro sugerido — {ancho} m de ancho por {alto} m de alto, {volumen} m³ de terraplén.':
-    'Suggested dam wall — {ancho} m wide by {alto} m high, {volumen} m³ of fill.',
+    'Suggested embankment — {ancho} m wide by {alto} m high, {volumen} m³ of fill.',
   'Embalsaría {agua} sobre un espejo de ~{area} ha.':
     'It would hold {agua} with a water surface of ~{area} ha.',
-  'Represa {n} (ef. {eficiencia}:1)': 'Dam {n} (eff. {eficiencia}:1)',
+  'Represa {n} (ef. {eficiencia}:1)': 'Pond {n} (eff. {eficiencia}:1)',
   'Sitio sugerido — agua {agua}, muro {muro} m³':
-    'Suggested site — water {agua}, dam wall {muro} m³',
+    'Suggested site — water {agua}, embankment {muro} m³',
   'Vivienda {n} ({puntaje}%)': 'House {n} ({puntaje}%)',
   'Acceso bebedero {n}': 'Trough access {n}',
   'Cruce de vertiente ({tipo}) — acceso bebedero {n}':
@@ -7687,7 +7687,7 @@ export const en: Catalogo = {
   'De dónde salen': 'Where they come from',
   'Y esto es sólo el punto': 'And this is only the point',
   'Dibujando el predio, acequia calcula por dónde corre el agua: la cuenca que aporta a cada punto, cuánto escurre, dónde da el nivel para una represa y cuánta tierra hay que mover, las líneas clave con los criterios de Yeomans, el riego desde la evapotranspiración, el suelo con datos y el master plan por etapas. Eso ya necesita una cuenta, y la primera es gratis.':
-    'Once you draw the site, acequia works out where the water runs: the catchment that contributes to each point, how much runs off, where the levels allow a dam and how much earth has to be moved, the keylines by Yeomans\' criteria, irrigation from evapotranspiration, the soil with data and the master plan by stages. That does need an account, and the first one is free.',
+    'Once you draw the site, acequia works out where the water runs: the catchment that contributes to each point, how much runs off, where the levels allow a pond and how much earth has to be moved, the keylines by Yeomans\' criteria, irrigation from evapotranspiration, the soil with data and the master plan by stages. That does need an account, and the first one is free.',
   'Dibujar el predio': 'Draw the site',
   'Cómo se lee un predio': 'How to read a piece of land',
 
@@ -7754,7 +7754,7 @@ export const en: Catalogo = {
   'Analizá el relieve y mirá las curvas y por dónde corre el agua antes de dibujar nada. Después sumá Suelo y Cobertura, que afinan casi todo lo que sigue.':
     'Analyze the terrain and look at the contours and where the water runs before drawing anything. Then add Soil and Land cover, which refine almost everything that follows.',
   'Marcá en el mapa el punto por donde sale el agua y vas a ver toda la superficie que le aporta. Con eso a la vista, probá una represa, o la captación de lluvia si lo que tenés son techos.':
-    'Mark on the map the point where the water leaves and you will see the whole area that contributes to it. With that in view, try a dam, or rainwater harvesting if what you have is roofs.',
+    'Mark on the map the point where the water leaves and you will see the whole area that contributes to it. With that in view, try a pond, or rainwater harvesting if what you have is roofs.',
   'Marcá la casa y el acceso, y declará lo que querés tener en el predio. El Master plan propone un lugar para cada cosa y vos lo corregís; si preferís, dibujá las zonas a mano.':
     'Mark the house and the access, and declare what you want to have on the site. The Master plan proposes a place for each thing and you correct it; if you prefer, draw the zones by hand.',
   'Abrí Pastoreo si va a haber animales, o Producción si vas a cultivar. Si el predio no va a producir, seguí de largo: este paso no traba nada.':
@@ -7829,21 +7829,21 @@ export const en: Catalogo = {
   'No se pudo analizar el relieve (sin datos de elevación).':
     'The terrain could not be analyzed (no elevation data).',
   'El relieve es muy plano o uniforme: sin sitios de represa claros. Igual se calcularon las escorrentías.':
-    'The terrain is very flat or even: no clear dam sites. The runoff paths were calculated anyway.',
+    'The terrain is very flat or even: no clear pond sites. The runoff paths were calculated anyway.',
   'Hubo un error al analizar el relieve. Reintentá.':
     'There was an error analyzing the terrain. Try again.',
   'Acequia analiza el relieve de tu predio y sugiere los mejores sitios de *represas* por eficiencia agua/tierra, junto a un *análisis hídrico de escorrentías*. Son sugerencias orientativas: evaluá cuáles incorporás.':
-    'acequia analyzes your site\'s terrain and suggests the best *dam* sites by water/earth efficiency, together with a *runoff analysis*. These are indicative suggestions: weigh up which ones to include.',
+    'acequia analyzes your site\'s terrain and suggests the best *pond* sites by water/earth efficiency, together with a *runoff analysis*. These are indicative suggestions: weigh up which ones to include.',
   'Las viviendas y los caminos los propone el *Master Plan*.':
     'Dwellings and roads are proposed by the *Master Plan*.',
   'Primero calculá la *topografía* del predio: de ahí salen las escorrentías y las sugerencias.':
     'First calculate the site\'s *topography*: the runoff paths and the suggestions come from there.',
   'Analizando el relieve…': 'Analyzing the terrain…',
   'Analizar relieve completo': 'Analyze the whole terrain',
-  'Represas ({n})': 'Dams ({n})',
+  'Represas ({n})': 'Ponds ({n})',
   '{agua} de agua · muro {muro} m³': '{agua} of water · wall {muro} m³',
-  'Represas colocadas ✓': 'Dams placed ✓',
-  'Colocar represas en el plano': 'Place dams on the plan',
+  'Represas colocadas ✓': 'Ponds placed ✓',
+  'Colocar represas en el plano': 'Place ponds on the plan',
   'Sobre {relieve} — orientativo. Verificá en campo antes de construir.':
     'On {relieve} — indicative. Check in the field before building.',
 
@@ -7973,9 +7973,9 @@ export const en: Catalogo = {
   'Traer cantidades del proyecto': 'Bring quantities from the project',
   'Fila': 'Row',
   'El movimiento de suelo de la represa no entra acá: el volumen de tierra del muro no se puede deducir de la capacidad embalsada. Dimensioná el muro en la pestaña Represa y traé el volumen medido en banco desde ahí.':
-    'The earthworks for the dam are not included here: the volume of earth in the wall cannot be worked out from the storage capacity. Size the wall in the Dam tab and bring the volume in bank measure from there.',
+    'The earthworks for the pond are not included here: the volume of earth in the wall cannot be worked out from the storage capacity. Size the wall in the Ponds tab and bring the volume in bank measure from there.',
   'Traé las cantidades del proyecto (perímetro, cañerías, represa, riego) o agregá filas manualmente. Los precios son editables.':
-    'Bring the project quantities (perimeter, pipework, dam, irrigation) or add rows by hand. Prices are editable.',
+    'Bring the project quantities (perimeter, pipework, pond, irrigation) or add rows by hand. Prices are editable.',
   'Total': 'Total',
   'Retorno estimado': 'Estimated return',
   'Ingreso anual esperado': 'Expected annual income',
@@ -8149,7 +8149,7 @@ export const en: Catalogo = {
     'No clear sites were found inside the land. Try with the catchment by hand.',
   'Hubo un error al buscar sitios. Reintentá.': 'There was an error looking for sites. Try again.',
   'Buscando sitios…': 'Looking for sites…',
-  'Sugerir mejores sitios de represa': 'Suggest the best dam sites',
+  'Sugerir mejores sitios de represa': 'Suggest the best pond sites',
   'Rankeados por eficiencia (agua embalsable ÷ muro): prioriza los cuellos de botella entre laderas, donde poco muro embalsa mucho.':
     'Ranked by efficiency (storable water ÷ wall): it favors the bottlenecks between hillsides, where little wall stores a lot.',
   'agua/muro': 'water/wall',
@@ -8259,7 +8259,7 @@ export const en: Catalogo = {
   'ninguna': 'none',
   'De qué lado va el vertedero': 'Which side the spillway goes on',
   'Los dos criterios son los de la fuente y en ese orden: primero la *pendiente*, porque es la que decide si el vertido encárcava, y después el *recorrido hasta el cauce*, que es costo. El recorrido se mide siguiendo el agua sobre el relieve desde cada punta hasta el curso que la represa interrumpe, y el camino del lado elegido se dibuja en el mapa: lo que hay que mirar es si el agua va para donde dice.':
-    'Both criteria are the source\'s, and in that order: first the *slope*, because it decides whether the spill cuts a gully, and then the *path to the channel*, which is cost. The path is measured by following the water over the terrain from each end to the watercourse the dam interrupts, and the path for the chosen side is drawn on the map: what to look at is whether the water goes where it says.',
+    'Both criteria are the source\'s, and in that order: first the *slope*, because it decides whether the spill cuts a gully, and then the *path to the channel*, which is cost. The path is measured by following the water over the terrain from each end to the watercourse the embankment interrupts, and the path for the chosen side is drawn on the map: what to look at is whether the water goes where it says.',
   'Lo que se mide es la pendiente del *terreno alrededor* de cada punta, no la del canal: con celdas de relieve de decenas de metros un canal de vertedero no existe en el modelo. Sirve para comparar las dos puntas entre sí, que es la pregunta de este paso; el vertedero se dimensiona aparte y el ancho se releva a campo. Fuentes: {fuentes}.':
     'What is measured is the slope of the *ground around* each end, not that of the channel: with terrain cells tens of meters wide a spillway channel does not exist in the model. It serves to compare the two ends with each other, which is the question in this step; the spillway is sized separately and the width is surveyed in the field. Sources: {fuentes}.',
 
@@ -8512,13 +8512,13 @@ export const en: Catalogo = {
 
   // ── Lo que el prediagnostico no sabe ────────────────────────────────────────
   'Es un rango porque el coeficiente de escurrimiento lo decide el suelo, y este prediagnóstico no lo mide: entre un suelo arenoso y uno arcilloso hay un factor {factor}, sobre pastura en estado regular. En suelos que se agrietan —vertisoles— hasta el extremo bajo puede quedar alto: con escurrimiento medido durante años en Patancheru, un vertisol escurrió entre el 7 y el 11 % de la lluvia donde esta tabla da 32 %. Para dimensionar un tanque o una represa hace falta el análisis de suelo del predio.':
-    'It is a range because the runoff coefficient is decided by the soil, and this preliminary diagnosis does not measure it: between a sandy soil and a clay one there is a factor of {factor}, on pasture in fair condition. On soils that crack —Vertisols— even the low end can turn out high: with runoff measured over years at Patancheru, a Vertisol shed between 7 and 11% of the rainfall where this table gives 32%. Sizing a tank or a dam takes the soil analysis of the site.',
+    'It is a range because the runoff coefficient is decided by the soil, and this preliminary diagnosis does not measure it: between a sandy soil and a clay one there is a factor of {factor}, on pasture in fair condition. On soils that crack —Vertisols— even the low end can turn out high: with runoff measured over years at Patancheru, a Vertisol shed between 7 and 11% of the rainfall where this table gives 32%. Sizing a tank or a pond takes the soil analysis of the site.',
   'La lluvia y la temperatura salen de una grilla de unos 50 km, así que en montaña o cerca de la costa pueden diferir bastante de las del predio. Adentro de acequia se calibran con el dato de una estación cercana.':
     'Rainfall and temperature come from a grid of about 50 km, so in the mountains or near the coast they can differ quite a lot from those of the site. Inside acequia they are calibrated with data from a nearby station.',
   'El déficit se calculó suponiendo una capacidad de agua útil de {awc} mm, que es un valor medio: el suelo real del predio puede guardar la mitad o el doble, y eso mueve el déficit.':
     'The deficit was calculated assuming an available water capacity of {awc} mm, which is a middle value: the real soil of the site may hold half or double that, and it shifts the deficit.',
   'Es el prediagnóstico de un punto, no el análisis del predio: todavía no hay cuenca de aporte, ni pendiente, ni líneas clave, ni sitios de represa.':
-    'This is the preliminary diagnosis of one point, not the site analysis: there is no contributing catchment yet, no slope, no keylines and no dam sites.',
+    'This is the preliminary diagnosis of one point, not the site analysis: there is no contributing catchment yet, no slope, no keylines and no pond sites.',
   'NASA POWER — climatología 1981-2023, grilla de ~50 km, consultada por punto':
     'NASA POWER — 1981-2023 climatology, ~50 km grid, queried by point',
   'Coeficiente de escorrentía anual orientativo por grupo hidrológico y cobertura (es una fracción media del año y no el CN de una tormenta, y en suelos que se agrietan se sabe alta)':
@@ -8529,7 +8529,7 @@ export const en: Catalogo = {
   'relieve': 'terrain',
   'suelo': 'soil',
   'captación': 'harvesting',
-  'represa': 'dam',
+  'represa': 'pond',
   'riego': 'irrigation',
   'cobertura': 'land cover',
   'carbono': 'carbon',
@@ -8809,7 +8809,7 @@ export const en: Catalogo = {
   'Relieve, pendientes, orientación, curvas de nivel.':
     'Terrain, slopes, orientation, contour lines.',
   'Keyline, represas, swales, cosecha y distribución.':
-    'Keyline, dams, swales, harvesting and distribution.',
+    'Keyline, ponds, swales, harvesting and distribution.',
   '4 · Accesos': '4 · Access',
   'Caminos principales por lomas y divisorias.': 'Main roads along ridges and drainage divides.',
   '5 · Sistemas': '5 · Systems',
@@ -8898,7 +8898,7 @@ export const en: Catalogo = {
   'El vertido vuelve al cauce en {largo} m, bajando {desnivel} m.':
     'The spill returns to the channel in {largo} m, dropping {desnivel} m.',
   'Pero el agua no llega al cauce: se queda en una hoya a los {largo} m. Eso es un encharcamiento al pie de la represa, y la fuente pide descargar «at a point well downstream».':
-    'But the water does not reach the channel: it stays in a hollow at {largo} m. That is ponding at the foot of the dam, and the source asks for discharge “at a point well downstream”.',
+    'But the water does not reach the channel: it stays in a hollow at {largo} m. That is ponding at the foot of the embankment, and the source asks for discharge “at a point well downstream”.',
   'El recorrido llega al límite de la grilla a los {largo} m sin encontrar el cauce: más allá el modelo no sabe, así que ese número es un mínimo.':
     'The path reaches the edge of the grid at {largo} m without finding the channel: beyond that the model does not know, so that number is a minimum.',
   'La otra punta queda descartada.': 'The other end is ruled out.',
@@ -8930,7 +8930,7 @@ export const en: Catalogo = {
   'Conviene cerrar por el lado {lado}: deja {relacion} m³ de agua por cada m³ de tierra movida, {agua} m³ embalsados con {muro} m de muro.':
     'Close on side {lado}: it leaves {relacion} m³ of water for each m³ of earth moved, {agua} m³ stored with {muro} m of wall.',
   'Aun así es el mejor de los lados y no un buen cierre: con {relacion} m³ de agua por m³ de tierra se está portando como una presa de ladera, que es la posición de menor eficiencia que describe la fuente. Vale la pena probar otro lugar del predio antes que otro lado de este polígono.':
-    'Even so it is the best of the sides and not a good closure: with {relacion} m³ of water per m³ of earth it is behaving like a hillside dam, the least efficient position the source describes. It is worth trying another place on the site before another side of this polygon.',
+    'Even so it is the best of the sides and not a good closure: with {relacion} m³ of water per m³ of earth it is behaving like a hillside pond, the least efficient position the source describes. It is worth trying another place on the site before another side of this polygon.',
   'El muro mide {veces} veces el largo del espejo: es la relación que la fuente manda mirar, y cuanto más chica, más cuello de botella y menos ladera.':
     'The wall is {veces} times the length of the water surface: it is the ratio the source says to look at, and the smaller it is, the more bottleneck and the less hillside.',
   'El vaso llega a {prof} m de profundidad natural, menos de los {minimo} m que pide la fuente: a esa profundidad el agua se calienta, pierde calidad y la evaporación se lleva una fracción grande de lo embalsado.':
@@ -9111,7 +9111,7 @@ export const en: Catalogo = {
   'Infraestructura / caminos': 'Infrastructure / roads',
   'Caminos, alambrados, instalaciones': 'Roads, fences, installations',
   'Cuerpo de agua': 'Water body',
-  'Represas, jagüeles, zanjas, arroyos': 'Dams, excavated dams, ditches, streams',
+  'Represas, jagüeles, zanjas, arroyos': 'Ponds, excavated ponds, ditches, streams',
   'Compost / vivero': 'Compost / nursery',
   'Área de compostaje, propagación, semillero': 'Composting area, propagation, seedbeds',
   'Zona 0 · Centro': 'Zone 0 · Center',
@@ -9570,7 +9570,7 @@ export const en: Catalogo = {
 
   // ── 28/12/2026 · los textos sueltos de represas, pastoreo, producción e informe ───
   '{personas} personas · {viviendas} viviendas': '{personas} people · {viviendas} dwellings',
-  'Represas calculadas ({n})': 'Calculated dams ({n})',
+  'Represas calculadas ({n})': 'Calculated ponds ({n})',
   'el balance no cierra': 'the balance does not close',
   'nivel {metros} m': 'level {metros} m',
   'aguanta el {pct} % de los meses': 'lasts {pct}% of the months',
@@ -9607,7 +9607,7 @@ export const en: Catalogo = {
   '*{categorias}*: los litros los escribiste vos, así que mandan sobre la tabla.':
     '*{categorias}*: you typed the liters yourself, so they override the table.',
   '*Consumo:* NASEM (2016), *Nutrient Requirements of Beef Cattle*, 8.ª edición revisada; tabla reproducida por NDSU Extension AS1763. Las guías del NRC vienen de las mediciones de Winchester y Morris (1956). Es consumo *total*: incluye el agua del alimento, así que con pasto verde el animal toma menos de la canilla. Se usa el total a propósito, que es el lado seguro para dimensionar una represa.':
-    '*Consumption:* NASEM (2016), *Nutrient Requirements of Beef Cattle*, 8th revised edition; table reproduced by NDSU Extension AS1763. The NRC guides come from the measurements of Winchester and Morris (1956). It is *total* consumption: it includes the water in the feed, so on green grass the animal drinks less from the trough. The total is used on purpose, as the safe side for sizing a dam.',
+    '*Consumption:* NASEM (2016), *Nutrient Requirements of Beef Cattle*, 8th revised edition; table reproduced by NDSU Extension AS1763. The NRC guides come from the measurements of Winchester and Morris (1956). It is *total* consumption: it includes the water in the feed, so on green grass the animal drinks less from the trough. The total is used on purpose, as the safe side for sizing a pond.',
   'La punta baja es la conservadora.': 'The low end is the conservative one.',
   'oferta cubre demanda': 'supply covers demand',
   'sobrepastoreo': 'overgrazing',
@@ -9631,7 +9631,7 @@ export const en: Catalogo = {
   'Infiltración': 'Infiltration',
   'mm/día': 'mm/day',
   'La captación y el consumo salen de la pestaña Captación con sus fuentes publicadas; la racha seca, de la serie diaria del predio; la ETP, del clima; y la evaporación del espejo, del coeficiente de FAO-56 que la pestaña Represas ya usaba. Lo único que estaba faltando era sumarlos.':
-    'The harvesting and the consumption come from the Harvesting tab with their published sources; the dry spell, from the site\'s daily series; PET, from the climate; and evaporation from the water surface, from the FAO-56 coefficient the Dams tab already used. The only thing missing was adding them up.',
+    'The harvesting and the consumption come from the Harvesting tab with their published sources; the dry spell, from the site\'s daily series; PET, from the climate; and evaporation from the water surface, from the FAO-56 coefficient the Ponds tab already used. The only thing missing was adding them up.',
   'para {ha} ha de {cultivo}': 'for {ha} ha of {cultivo}',
   'ETc (sin déficit)': 'ETc (no deficit)',
   'ETc (déficit)': 'ETc (deficit)',
@@ -9904,7 +9904,7 @@ export const en: Catalogo = {
   'Terraplén compactado en capas delgadas con control de humedad: el sobrealto por asentamiento es del {pct} % de la altura de proyecto.':
     'Embankment compacted in thin layers with moisture control: the settlement allowance is {pct}% of the design height.',
   'Sin compactación en capas con rodillo el sobrealto es del {pct} %, que es lo que AH-590 asume para casi toda represa de predio: los muros de menos de {alto} m (20 pies) por lo general no son rolled fill.':
-    'Without compaction in layers with a roller the settlement allowance is {pct}%, which is what AH-590 assumes for almost every small dam: walls under {alto} m (20 feet) are generally not rolled fill.',
+    'Without compaction in layers with a roller the settlement allowance is {pct}%, which is what AH-590 assumes for almost every small pond: walls under {alto} m (20 feet) are generally not rolled fill.',
   'Sin compactación en capas con rodillo el sobrealto es del {pct} %. Para un muro de esta altura vale la pena compactar en capas y bajar el sobrealto al 5 %.':
     'Without compaction in layers with a roller the settlement allowance is {pct}%. For a wall this high it is worth compacting in layers and bringing the settlement allowance down to 5%.',
   'Falta la carga sobre el vertedero. La revancha de AH-590 se mide desde el pelo de agua CON la crecida de diseño pasando, no desde el nivel normal: sin ese número la cota de corona sale corta. En el ejemplo del manual la carga sobre el vertedero (1,3 pies) es mayor que la propia revancha (1 pie). acequia ya la calcula en la pestaña Cuenca.':
@@ -9939,7 +9939,7 @@ export const en: Catalogo = {
   'La infiltración del vaso ({infiltracion} mm/mes) pasa las 3 pulgadas por mes ({normal} mm/mes) que AH-590 considera normales: la figura 12 deja de valer y el vaso tiene que ser más hondo que esto, o impermeabilizarse. El manual no dice cuánto más, así que acequia tampoco: el camino es bajar la infiltración, no inventar una profundidad.':
     'The basin\'s infiltration ({infiltracion} mm/month) goes past the 3 inches a month ({normal} mm/month) AH-590 considers normal: figure 12 no longer holds and the basin has to be deeper than this, or be sealed. The manual does not say how much deeper, so neither does acequia: the way forward is to reduce the infiltration, not to invent a depth.',
   'Para un clima así AH-590 recomienda entre {minPies} y {maxPies} pies de agua permanente ({min} a {max} m); acequia informa el extremo profundo. No es la profundidad del vaso: es la lámina que tiene que seguir habiendo cuando la represa está en su mínimo, para que la evaporación y la infiltración no se la lleven. La correspondencia entre la banda del manual y la clase de aridez que calcula acequia es de acequia: los nombres coinciden, las definiciones no.':
-    'For a climate like this AH-590 recommends between {minPies} and {maxPies} feet of permanent water ({min} to {max} m); acequia reports the deep end. It is not the depth of the basin: it is the depth of water that must still be there when the dam is at its minimum, so that evaporation and infiltration do not take it. The match between the manual\'s band and the aridity class acequia calculates is acequia\'s own: the names agree, the definitions do not.',
+    'For a climate like this AH-590 recommends between {minPies} and {maxPies} feet of permanent water ({min} to {max} m); acequia reports the deep end. It is not the depth of the basin: it is the depth of water that must still be there when the pond is at its minimum, so that evaporation and infiltration do not take it. The match between the manual\'s band and the aridity class acequia calculates is acequia\'s own: the names agree, the definitions do not.',
   'Espejo somero: factor {factor} constante sobre la ETP de referencia, porque {razones}.':
     'Shallow water surface: a constant factor of {factor} on reference PET, because {razones}.',
   'Es la primera fila de agua libre del cuadro 12 de FAO-56, que cubre «< 2 m depth or in subhumid climates or tropics». Un vaso de pocos metros no guarda calor de una estación a la otra, así que el factor no tiene por qué cambiar con el mes.':
@@ -9959,7 +9959,7 @@ export const en: Catalogo = {
   'Embalse hondo ({prof} m de profundidad media) en clima templado: FAO-56 no le da un factor constante sino dos. Mientras el agua se calienta evapora {calentando} veces la ETP de referencia, porque la radiación se va en calentar la masa de agua en vez de en evaporar; cuando se enfría devuelve ese calor y evapora {enfriando} veces, más que el pasto. Un promedio anual ({medio}) borra las dos mitades.':
     'Deep storage ({prof} m mean depth) in a temperate climate: FAO-56 does not give it one constant factor but two. While the water warms up it evaporates {calentando} times the reference PET, because the radiation goes into heating the mass of water instead of evaporating it; when it cools it gives that heat back and evaporates {enfriando} times, more than grass. A yearly average ({medio}) wipes out both halves.',
   'El vaso tiene {prof} m de profundidad media, entre los 2 m de la fila somera y los 5 m de la fila profunda de FAO-56: la fuente no cubre ese tramo. Se usa la fila somera, que en la mitad cálida del año es la más desfavorable, y es la mitad en la que una represa se queda sin agua. No se interpola entre las dos filas: nadie midió el medio.':
-    'The basin has a mean depth of {prof} m, between the 2 m of the shallow row and the 5 m of the deep row in FAO-56: the source does not cover that stretch. The shallow row is used, which is the more unfavorable in the warm half of the year, and that is the half in which a dam runs out of water. There is no interpolation between the two rows: nobody measured the middle.',
+    'The basin has a mean depth of {prof} m, between the 2 m of the shallow row and the 5 m of the deep row in FAO-56: the source does not cover that stretch. The shallow row is used, which is the more unfavorable in the warm half of the year, and that is the half in which a pond runs out of water. There is no interpolation between the two rows: nobody measured the middle.',
   'Profundidad media de {prof} m: queda en el hueco entre las dos filas de agua libre de FAO-56. Se aplica el factor somero {factor} y se avisa.':
     'Mean depth of {prof} m: it falls in the gap between the two open-water rows of FAO-56. The shallow factor {factor} is applied, with this notice.',
   'Por evaporación conviene {candidato}: pierde el {pierde} % de lo embalsado en el año contra el {pierdeOtro} % de {otro}. Es el mismo volumen concentrado en menos espejo: la evaporación se cobra por metro cuadrado.':
@@ -10020,13 +10020,13 @@ export const en: Catalogo = {
     'The route is sized for {caudal} L/min. Open 24 h it moves {techo} L and the peak day needs {pide}: the bottleneck is not the water, it is the pipe.',
   'Con {caudal} L/min, el caño cubre el día pico en {horas} h de bombeo.':
     'At {caudal} L/min, the pipe covers the peak day in {horas} h of pumping.',
-  'Represas · {prof} m de profundidad máxima': 'Dams · {prof} m maximum depth',
+  'Represas · {prof} m de profundidad máxima': 'Ponds · {prof} m maximum depth',
   'Hay {cuantas} represa marcada en el plano sin dimensionar. Un marcador no tiene volumen ni espejo, así que no entra acá: pasala por Represas y el volumen aparece solo.':
-    'There is {cuantas} dam marked on the plan that has not been sized. A marker has neither volume nor water surface, so it does not count here: run it through Dams and the volume appears by itself.',
+    'There is {cuantas} pond marked on the plan that has not been sized. A marker has neither volume nor water surface, so it does not count here: run it through Ponds and the volume appears by itself.',
   'Hay {cuantas} represas marcadas en el plano sin dimensionar. Un marcador no tiene volumen ni espejo, así que no entran acá: pasalas por Represas y el volumen aparece solo.':
-    'There are {cuantas} dams marked on the plan that have not been sized. A marker has neither volume nor water surface, so they do not count here: run them through Dams and the volume appears by itself.',
+    'There are {cuantas} ponds marked on the plan that have not been sized. A marker has neither volume nor water surface, so they do not count here: run them through Ponds and the volume appears by itself.',
   'No hay ninguna fuente cargada, así que no hay nada que comparar. La represa que se diseñó en la pestaña Represas no entra sola: se carga acá con su volumen y su espejo, porque un vaso calculado y un vaso construido no son lo mismo.':
-    'No source has been entered, so there is nothing to compare. The dam designed in the Dams tab does not come in by itself: it is entered here with its volume and its water surface, because a calculated basin and a built basin are not the same.',
+    'No source has been entered, so there is nothing to compare. The pond designed in the Ponds tab does not come in by itself: it is entered here with its volume and its water surface, because a calculated basin and a built basin are not the same.',
   'Hay una fuente de caudal ({nombres}) cuyo caudal no se midió en la época seca, así que no entra en la cuenta de autonomía: una vertiente que da {caudal} L/min en primavera puede dar cero en febrero, y febrero es cuando se la necesita. Medila dos veces en la seca —con balde y reloj alcanza— y marcala como medida.':
     'There is one flow source ({nombres}) whose flow rate was not measured in the dry season, so it does not enter the autonomy sum: a hillside spring that gives {caudal} L/min in the wet months can give zero in the driest one, and that is when it is needed. Measure it twice in the dry season —a bucket and a watch are enough— and mark it as measured.',
   'Hay {cuantas} fuentes de caudal ({nombres}) cuyo caudal no se midió en la época seca, así que no entran en la cuenta de autonomía: una vertiente que da {caudal} L/min en primavera puede dar cero en febrero, y febrero es cuando se la necesita. Medila dos veces en la seca —con balde y reloj alcanza— y marcala como medida.':
@@ -10036,7 +10036,7 @@ export const en: Catalogo = {
   '{nombres} guardan agua al aire y no tienen cargada la superficie del espejo, así que la evaporación de esas fuentes sale cero y la autonomía sale optimista. El espejo es el dato que más mueve esta cuenta.':
     '{nombres} store water open to the air and have no water surface area entered, so the evaporation from those sources comes out as zero and the autonomy comes out optimistic. The water surface is the figure that moves this sum most.',
   'Hay represas con volumen muerto en cero. AH-590 pide una lámina permanente que no se puede usar —«the water must be deep enough to meet the intended use requirements and to offset probable seepage and evaporation losses»—, y la pestaña Represas calcula cuánta pide este clima. Sin descontarla, la reserva disponible queda sobrestimada en el fondo del vaso.':
-    'There are dams with dead storage at zero. AH-590 asks for a permanent depth that cannot be used —“the water must be deep enough to meet the intended use requirements and to offset probable seepage and evaporation losses”—, and the Dams tab calculates how much this climate calls for. Without taking it off, the available reserve is overestimated at the bottom of the basin.',
+    'There are ponds with dead storage at zero. AH-590 asks for a permanent depth that cannot be used —“the water must be deep enough to meet the intended use requirements and to offset probable seepage and evaporation losses”—, and the Ponds tab calculates how much this climate calls for. Without taking it off, the available reserve is overestimated at the bottom of the basin.',
   'Las pérdidas solas vacían la reserva dentro de la racha, sin que nadie consuma una gota: la evaporación y la infiltración se la llevan. Acá el problema no es el consumo, es la relación entre el espejo y el volumen: el mismo agua en un vaso más hondo y más chico de boca dura más.':
     'Losses alone empty the reserve within the dry spell, without anyone using a drop: evaporation and infiltration take it. Here the problem is not consumption, it is the ratio between the water surface and the volume: the same water in a deeper basin with a smaller opening lasts longer.',
   'Sin la serie diaria no hay racha seca medida, y el período de diseño no se inventa. Traé los extremos climáticos desde Clima y la autonomía se compara contra la racha de este predio.':
@@ -10217,7 +10217,7 @@ export const en: Catalogo = {
   'Se confirma en una calicata, no en un mapa: grietas de contracción de 0,5 cm o más que abren y cierran con el agua, agregados en cuña inclinados entre 10° y 60°, y caras de deslizamiento lustrosas (slickensides). Si el suelo está húmedo puede no verse nada hasta que seque.':
     'It is confirmed in a test pit, not on a map: shrinkage cracks of 0.5 cm or more that open and close with the water, wedge-shaped aggregates tilted between 10° and 60°, and polished slip faces (slickensides). If the soil is moist nothing may be visible until it dries.',
   'Toca el coeficiente de escorrentía ANUAL, que es el que alimenta el rendimiento de la represa, y lo toca para arriba. En las microcuencas del ICRISAT en Patancheru, con escurrimiento medido de 8 a 12 años, un vertisol con cultivo escurrió 7 a 11 % de la lluvia en años normales y 17 % en barbecho, mientras el alfisol arenoso de al lado —con conductividad MÁS alta— escurrió 16 a 17 %: la arcilla escurrió la mitad que la arena, porque se agrieta al principio de la temporada y guarda mucha agua. La tabla de la app, por grupo hidrológico, daría 32 % para ese mismo vertisol con cultivo. Para la tormenta de diseño, en cambio, el grupo D es razonable: cuando el perfil está húmedo las grietas están cerradas, y ahí la infiltración medida cae a 0,21 mm/h contra 76 mm/h en la primera media hora, un factor 360.':
-    'It affects the ANNUAL runoff coefficient, the one that feeds the dam\'s yield, and it pushes it upward. In ICRISAT\'s micro-catchments at Patancheru, with runoff measured for 8 to 12 years, a cropped Vertisol shed 7 to 11% of the rainfall in normal years and 17% under fallow, while the sandy Alfisol next to it —with HIGHER conductivity— shed 16 to 17%: the clay shed half as much as the sand, because it cracks at the start of the season and holds a lot of water. The app\'s table, by hydrologic soil group, would give 32% for that same cropped Vertisol. For the design storm, on the other hand, group D is reasonable: when the profile is moist the cracks are closed, and there the measured infiltration drops to 0.21 mm/h against 76 mm/h in the first half hour, a factor of 360.',
+    'It affects the ANNUAL runoff coefficient, the one that feeds the pond\'s yield, and it pushes it upward. In ICRISAT\'s micro-catchments at Patancheru, with runoff measured for 8 to 12 years, a cropped Vertisol shed 7 to 11% of the rainfall in normal years and 17% under fallow, while the sandy Alfisol next to it —with HIGHER conductivity— shed 16 to 17%: the clay shed half as much as the sand, because it cracks at the start of the season and holds a lot of water. The app\'s table, by hydrologic soil group, would give 32% for that same cropped Vertisol. For the design storm, on the other hand, group D is reasonable: when the profile is moist the cracks are closed, and there the measured infiltration drops to 0.21 mm/h against 76 mm/h in the first half hour, a factor of 360.',
   'El perfil no llega al tramo de {desde} a {hasta} cm, así que no hay cociente que calcular.':
     'The profile does not reach the {desde} to {hasta} cm stretch, so there is no ratio to calculate.',
   'Arcilla de {arcilla} % entre {desde} y {hasta} cm.':
@@ -10235,7 +10235,7 @@ export const en: Catalogo = {
   'Extensibilidad lineal de {lep} % medida por SSURGO en {capa}, contra el {umbral} % que equivale al COLE ≥ 0,06 del horizonte vértico de WRB, y {arcilla} % de arcilla en ese mismo horizonte (WRB pide ≥ {pide} %).':
     'Linear extensibility of {lep}% measured by SSURGO at {capa}, against the {umbral}% equivalent to the COLE ≥ 0.06 of the WRB vertic horizon, and {arcilla}% clay in that same horizon (WRB asks for ≥ {pide}%).',
   'Puede ser un suelo expansivo, y conviene saberlo antes de dimensionar una represa o cimentar. Tiene la arcilla que pide WRB y esa arcilla es de alta actividad, o sea 2:1. Lo que el dato no puede separar es la esmectita, que se hincha, de la ilita y la vermiculita, que tienen CEC alta y no.':
-    'It may be an expansive soil, and it is worth knowing before sizing a dam or laying foundations. It has the clay WRB asks for and that clay is of high activity, that is, 2:1. What the data cannot separate is smectite, which swells, from illite and vermiculite, which have a high CEC and do not.',
+    'It may be an expansive soil, and it is worth knowing before sizing a pond or laying foundations. It has the clay WRB asks for and that clay is of high activity, that is, 2:1. What the data cannot separate is smectite, which swells, from illite and vermiculite, which have a high CEC and do not.',
   'Arcilla de {arcilla} % entre {desde} y {hasta} cm (WRB pide ≥ {pide} % para el horizonte vértico) y actividad de {actividad} cmol(c)/kg de arcilla, con CEC de {cec} cmol(c)/kg de suelo (WRB llama baja actividad a < {baja}).':
     '{arcilla}% clay between {desde} and {hasta} cm (WRB asks for ≥ {pide}% for the vertic horizon) and an activity of {actividad} cmol(c)/kg of clay, with a CEC of {cec} cmol(c)/kg of soil (WRB calls < {baja} low activity).',
 
@@ -10394,7 +10394,7 @@ export const en: Catalogo = {
   'Calizas, dolomías y mármoles son carbonato de calcio y magnesio. El suelo que dejan es alcalino, rico en calcio, y llamativamente *delgado*: la roca se disuelve casi entera en el agua de lluvia y deja muy poco residuo sólido, así que hace falta muchísima roca para hacer poco suelo. Suelen ser suelos pardos o rojos, arcillosos, de poca profundidad y apoyados directamente sobre la roca.':
     'Limestones, dolomites and marbles are calcium and magnesium carbonate. The soil they leave is alkaline, rich in calcium, and strikingly *thin*: the rock dissolves almost whole in rainwater and leaves very little solid residue, so it takes a great deal of rock to make a little soil. They tend to be brown or red soils, clayey, shallow and lying directly on the rock.',
   'Dos cosas. El pH alto bloquea hierro, zinc y manganeso, y eso se ve como clorosis aunque el análisis diga que están. Y el agua: el carbonato se disuelve formando conductos, así que el agua superficial se va para abajo y desaparece. Una represa sobre calizas puede no llenarse nunca, y conviene verificar antes de excavar.':
-    'Two things. The high pH locks up iron, zinc and manganese, and that shows as chlorosis even if the analysis says they are there. And the water: the carbonate dissolves forming conduits, so surface water goes down and disappears. A dam on limestone may never fill, and it is worth checking before digging.',
+    'Two things. The high pH locks up iron, zinc and manganese, and that shows as chlorosis even if the analysis says they are there. And the water: the carbonate dissolves forming conduits, so surface water goes down and disappears. A pond on limestone may never fill, and it is worth checking before digging.',
   'Evaporitas: sal en el material de origen': 'Evaporites: salt in the source material',
   'Yeso, anhidrita y halita son sales precipitadas. Un suelo formado sobre esto, o regado con agua que las atravesó, arrastra el problema de la salinidad y a veces el de la sodicidad, que es peor porque destruye la estructura del suelo.':
     'Gypsum, anhydrite and halite are precipitated salts. A soil formed on this, or irrigated with water that passed through it, carries the problem of salinity and sometimes that of sodicity, which is worse because it destroys the soil\'s structure.',
@@ -10784,7 +10784,7 @@ export const en: Catalogo = {
   'Ecorregiones: RESOLVE Ecoregions 2017 (Dinerstein et al.), CC BY 4.0.':
     'Ecoregions: RESOLVE Ecoregions 2017 (Dinerstein et al.), CC BY 4.0.',
   'Mojón {n}': 'Marker {n}',
-  'Represa {n}': 'Dam {n}',
+  'Represa {n}': 'Pond {n}',
   'Cuenca {n}': 'Catchment {n}',
   'Techo principal': 'Main roof',
   'Arbustal desértico': 'Desert shrubland',
@@ -11005,7 +11005,7 @@ export const en: Catalogo = {
   'Es más fino de lo que entra en un terreno de este tamaño, así que se usa una cota cada {paso}.':
     'It is finer than fits on a piece of land this size, so one elevation every {paso} is used.',
   'De acá salen las curvas, el sombreado, las escorrentías, los swales, el keyline y la represa. La cuenca, los caminos y los sitios sugeridos siguen con el relieve de la app, porque miran más allá del terreno.':
-    'The contours, the hillshade, the runoff paths, the swales, the keyline and the dam come from here. The catchment, the roads and the suggested sites stay with the app\'s terrain, because they look beyond the land.',
+    'The contours, the hillshade, the runoff paths, the swales, the keyline and the pond come from here. The catchment, the roads and the suggested sites stay with the app\'s terrain, because they look beyond the land.',
   'Lo que ya habías calculado no cambia solo: calculalo otra vez.':
     'What you had already calculated does not change by itself: calculate it again.',
   'El archivo no se guarda con el proyecto: la próxima vez que lo abras, cargalo de nuevo.':
@@ -11025,9 +11025,9 @@ export const en: Catalogo = {
   'El relieve es el archivo que cargaste, y un GeoTIFF no dice con qué exactitud mide la altura. La informa quien hizo el relevamiento: sin ese dato, los desniveles y los volúmenes salen sin su ±.':
     'The terrain is the file you loaded, and a GeoTIFF does not say how accurately it measures elevation. Whoever did the survey reports that: without it, elevation differences and volumes come out without their ±.',
   'Esta represa se calculó con tu relieve «{archivo}». Cargalo de nuevo para seguir ajustándola: si la calculás sin él, sale con el relieve de la app y el nivel de agua vuelve a empezar.':
-    'This dam was calculated with your terrain “{archivo}”. Load it again to keep adjusting it: if you calculate it without it, it uses the app\'s terrain and the water level starts over.',
+    'This pond was calculated with your terrain “{archivo}”. Load it again to keep adjusting it: if you calculate it without it, it uses the app\'s terrain and the water level starts over.',
   'El relieve cambió desde que se calculó esta represa, y dos relieves no miden la altura desde el mismo cero. Calculala otra vez: el nivel de agua vuelve a empezar.':
-    'The terrain has changed since this dam was calculated, and two terrains do not measure elevation from the same zero. Calculate it again: the water level starts over.',
+    'The terrain has changed since this pond was calculated, and two terrains do not measure elevation from the same zero. Calculate it again: the water level starts over.',
   'Ahí el terreno es plano y no hay vaso que llenar. Dibujá el espejo donde haya más desnivel.':
     'The ground is flat there and there is no basin to fill. Draw the water body where there is more elevation difference.',
   'El nivel de agua quedó fuera del espejo. Calculá de nuevo.':
@@ -11045,7 +11045,7 @@ export const en: Catalogo = {
   'El nivel de agua elegido, {nivel} m, está arriba de lo que retiene este muro: según el relieve, a los {hasta} m el agua ya se va. Ni el volumen ni el balance se alcanzan así.':
     'The chosen water level, {nivel} m, is above what this wall holds: according to the terrain, at {hasta} m the water already escapes. Neither the volume nor the balance is reached that way.',
   'Según el relieve, este muro no junta agua: apenas lo toca, a los {hasta} m, ya encuentra por dónde irse. El volumen y el balance no describen una represa.':
-    'According to the terrain, this wall gathers no water: as soon as it touches it, at {hasta} m, it already finds a way out. The volume and the balance do not describe a dam.',
+    'According to the terrain, this wall gathers no water: as soon as it touches it, at {hasta} m, it already finds a way out. The volume and the balance do not describe a pond.',
   'El detalle está abajo, en «El vaso que encuentra el terreno».':
     'The detail is below, in “The basin the terrain gives”.',
 
