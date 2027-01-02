@@ -26,6 +26,7 @@ libremente; tocar sólo con intención explícita y validación:
 |---|---|
 | `types.ts` | Tipos núcleo (`Mojon`, etc.). |
 | `pines.ts` | Tipo `Pin` y helpers de pines. |
+| `irAVer.ts` | Los pines que falta ir a ver después de la lluvia, y cuáles ya están vistos: los que tienen una anotación de la bitácora a 50 m o menos. |
 | `informe.ts` | Tipos y helpers del informe de análisis. |
 | `proyectos.ts` | Acceso al schema `terreno` en Supabase (cast a `any`, sin tipos generados). |
 | `profesional.ts` | Perfil del profesional que firma el informe (white-label). |

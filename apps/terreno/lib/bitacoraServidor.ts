@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from '@/lib/db/server';
 import {
   aEntrada, puntoDelPredio, type EntradaBitacora, type ProyectoDeBitacora, type UsoDeBitacora,
 } from '@/lib/bitacora';
+import { puntosAVer } from '@/lib/irAVer';
 
 /**
  * La bitácora leída desde el servidor, con la sesión de quien pregunta.
@@ -31,6 +32,13 @@ export async function leerProyectosDeBitacora(): Promise<ProyectoDeBitacora[]> {
     .order('updated_at', { ascending: false });
   if (error || !data) return [];
 
+  // Aparte a propósito: si los pines no se pueden leer, la bitácora abre igual.
+  const { data: conPines } = await supabase
+    .schema('terreno').from('proyectos')
+    .select('id, pines:metadatos->pines')
+    .not('metadatos->pines', 'is', null);
+  const pines = new Map(((conPines ?? []) as Record<string, unknown>[]).map(r => [String(r['id']), r['pines']]));
+
   return (data as Record<string, unknown>[]).map(r => {
     const punto = puntoDelPredio(r['mojones']);
     return {
@@ -38,6 +46,7 @@ export async function leerProyectosDeBitacora(): Promise<ProyectoDeBitacora[]> {
       nombre: String(r['nombre'] ?? 'Sin nombre'),
       lat: punto?.lat ?? null,
       lng: punto?.lng ?? null,
+      aVer: puntosAVer(pines.get(String(r['id']))),
     };
   });
 }

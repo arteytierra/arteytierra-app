@@ -9164,6 +9164,27 @@ export const pt: Catalogo = {
   '({vertices}/2 mínimo)': '({vertices}/2 mínimo)',
   '{vertices} puntos — listo': '{vertices} pontos — pronto',
   'Guardar camino ({vertices} pts.)': 'Salvar caminho ({vertices} pts.)',
+  // Los puntos del modelo que falta ir a ver.
+  '¿Pasó agua por acá? Fijate hasta dónde subió y si arrastró tierra.':
+    'Passou água por aqui? Veja até onde subiu e se arrastou terra.',
+  '¿Se junta agua en este lugar? Fijate por dónde entra y cuánto tarda en irse.':
+    'Junta água neste lugar? Veja por onde entra e quanto demora para ir embora.',
+  'Acá la ladera tendría que pasar de empinada a suave. Fijate si el agua afloja y deja tierra.':
+    'Aqui a encosta deveria passar de íngreme a suave. Veja se a água perde força e deixa terra.',
+  'Fijate qué hizo el agua en este punto.':
+    'Veja o que a água fez neste ponto.',
+  'Para ir a ver después de la lluvia':
+    'Para ir ver depois da chuva',
+  'Ya fuiste a ver todo lo que marcaste en el mapa.':
+    'Você já foi ver tudo o que está marcado no mapa.',
+  'Son puntos marcados en el mapa. Andá cuando haya bajado el agua y anotá qué encontraste.':
+    'São pontos marcados no mapa. Vá quando a água tiver baixado e anote o que encontrou.',
+  'Anotar lo que vi':
+    'Anotar o que vi',
+  'Ya vistos: {vistos} de {total}.':
+    'Já vistos: {vistos} de {total}.',
+  'Ir a verlo después de la lluvia. Queda en la bitácora hasta que anotes algo ahí.':
+    'Ir vê-lo depois da chuva. Fica no caderno de campo até você anotar algo ali.',
   // La línea a pendiente fija.
   'La pendiente tiene que estar entre 0 y {max} %.':
     'A declividade tem que estar entre 0 e {max} %.',

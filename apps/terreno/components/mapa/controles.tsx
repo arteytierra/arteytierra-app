@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Trash2, Mountain, X, PenLine, FileDown, FileUp, ImagePlus } from 'lucide-react';
 import { decimalAGMS, parsearDecimal } from '@/lib/coordenadas';
 import { leerNumeroEscrito } from '@arteytierra/i18n/numeroEscrito';
-import { ICONOS_PIN, type Pin } from '@/lib/pines';
+import { ICONOS_PIN, paraMirar, type Pin } from '@/lib/pines';
 import type { OverlayImagen } from '../MapLeaflet';
 import type { Mojon } from '@/lib/types';
 
@@ -130,6 +130,10 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
             <label className="block text-[10px] text-ink-700/60 mb-1">{t('Notas')}</label>
             <textarea className={inputCls + ' resize-none'} rows={2} value={pin.notas} onChange={e => onUpdate({ notas: e.target.value })} />
           </div>
+          <label className="flex items-start gap-2 text-[11px] leading-snug text-ink-700">
+            <input type="checkbox" className="mt-0.5" checked={!!pin.mirar} onChange={e => onUpdate({ mirar: e.target.checked ? paraMirar('otro') : undefined })} />
+            {t('Ir a verlo después de la lluvia. Queda en la bitácora hasta que anotes algo ahí.')}
+          </label>
           <div>
             <label className="block text-[10px] text-ink-700/60 mb-1">{t('Coordenadas')}</label>
             <div className="flex gap-1">

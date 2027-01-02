@@ -71,7 +71,7 @@ import { useCapaSuelo } from '@/hooks/useCapaSuelo';
 import { useCapaTopografia } from '@/hooks/useCapaTopografia';
 import { useCapturaPng } from '@/hooks/useCapturaPng';
 import { crearZona, CATEGORIAS_ZONA, type Zona, type CategoriaZona } from '@/lib/zonificacion';
-import { crearPin, type Pin } from '@/lib/pines';
+import { crearPin, paraMirar, type Pin } from '@/lib/pines';
 import { crearCamino, type Camino } from '@/lib/caminos';
 import { PerfilPanel } from './PerfilPanel';
 import { calcularArcoSolar, calcularRadioArco, type DatosArcoSolar } from '@/lib/arco_solar';
@@ -1500,7 +1500,7 @@ export function MapaTerrenoApp({
     if (res.cruces.length) {
       setPines(prev => [...prev, ...res.cruces.map(cr => ({
         id: crypto.randomUUID(), lat: cr.lat, lng: cr.lng,
-        nombre: t(CRUCE[cr.tipo].nombre), icono: CRUCE[cr.tipo].icono, color: '#6D4C41',
+        nombre: t(CRUCE[cr.tipo].nombre), icono: CRUCE[cr.tipo].icono, color: '#6D4C41', mirar: paraMirar('cruce'),
         notas: t('Cruce de vertiente ({tipo}) sobre el camino "{camino}"', { tipo: t(CRUCE[cr.tipo].corto), camino: camino.nombre }),
       }))]);
     }
@@ -2129,7 +2129,7 @@ export function MapaTerrenoApp({
         capaId: CAPA_KEYLINE,
       })),
     ]);
-    setPines(prev => [...prev, { id: crypto.randomUUID(), lat: res.keypoint.lat, lng: res.keypoint.lng, nombre: `Keypoint ${formatearDecimales(res.keypoint.elevation, 0, locale)} m`, color: '#5E35B1', icono: '📍', notas: traducirAviso(t, res.nota) }]);
+    setPines(prev => [...prev, { id: crypto.randomUUID(), lat: res.keypoint.lat, lng: res.keypoint.lng, nombre: `Keypoint ${formatearDecimales(res.keypoint.elevation, 0, locale)} m`, color: '#5E35B1', icono: '📍', mirar: paraMirar('keypoint'), notas: traducirAviso(t, res.nota) }]);
   }, [t, locale]);
 
   /** Salida para el caso puntual en que una guía sí vaya a ser un camino. */
@@ -2505,7 +2505,7 @@ export function MapaTerrenoApp({
   const handlePonerSitioEnMapa = useCallback((s: SitioRepresa, i: number) => {
     setPines(prev => [...prev, {
       id: crypto.randomUUID(), lat: s.lat, lng: s.lng,
-      nombre: t('Represa sugerida #{n} (ef. {eficiencia}:1)', { n: i + 1, eficiencia: s.eficiencia }), icono: '💧', color: '#1565C0',
+      nombre: t('Represa sugerida #{n} (ef. {eficiencia}:1)', { n: i + 1, eficiencia: s.eficiencia }), icono: '💧', color: '#1565C0', mirar: paraMirar('represa'),
       notas: [
         t('Muro sugerido — {ancho} m de ancho por {alto} m de alto, {volumen} m³ de terraplén.', { ancho: s.ancho_muro_m, alto: s.altura_m, volumen: miles(s.volumen_muro_m3, locale) }),
         t('Embalsaría {agua} sobre un espejo de ~{area} ha.', { agua: volumenM3(s.volumen_agua_m3, locale), area: s.area_ha }),
@@ -2522,7 +2522,7 @@ export function MapaTerrenoApp({
     const CAPA_REPRESAS = 'Represas';
     const nuevosPines = res.represas.map((s, i) => ({
       id: crypto.randomUUID(), lat: s.lat, lng: s.lng,
-      nombre: t('Represa {n} (ef. {eficiencia}:1)', { n: i + 1, eficiencia: s.eficiencia }), icono: '💧', color: '#1565C0',
+      nombre: t('Represa {n} (ef. {eficiencia}:1)', { n: i + 1, eficiencia: s.eficiencia }), icono: '💧', color: '#1565C0', mirar: paraMirar('represa'),
       notas: t('Sitio sugerido — agua {agua}, muro {muro} m³', { agua: volumenM3(s.volumen_agua_m3, locale), muro: miles(s.volumen_muro_m3, locale) }),
       capa: CAPA_REPRESAS, origen: 'analisis' as const,
     }));
@@ -2558,7 +2558,7 @@ export function MapaTerrenoApp({
     if (!r || r.caminos.length === 0) return { ok: false, msg: t('No se pudieron trazar los caminos (relieve insuficiente).') };
     const nuevosCaminos = r.caminos.map((c, i) => { const cam = crearCamino(c.vertices); return { ...cam, nombre: t('Acceso bebedero {n}', { n: i + 1 }), color: '#8B4513', longitud_m: c.longitud_m }; });
     setCaminos(prev => [...prev, ...nuevosCaminos]);
-    const cruces = r.caminos.flatMap((c, i) => c.cruces.map(cr => ({ id: crypto.randomUUID(), lat: cr.lat, lng: cr.lng, nombre: t(CRUCE[cr.tipo].nombre), icono: CRUCE[cr.tipo].icono, color: '#6D4C41', notas: t('Cruce de vertiente ({tipo}) — acceso bebedero {n}', { tipo: t(CRUCE[cr.tipo].corto), n: i + 1 }) })));
+    const cruces = r.caminos.flatMap((c, i) => c.cruces.map(cr => ({ id: crypto.randomUUID(), lat: cr.lat, lng: cr.lng, nombre: t(CRUCE[cr.tipo].nombre), icono: CRUCE[cr.tipo].icono, color: '#6D4C41', mirar: paraMirar('cruce'), notas: t('Cruce de vertiente ({tipo}) — acceso bebedero {n}', { tipo: t(CRUCE[cr.tipo].corto), n: i + 1 }) })));
     if (cruces.length) setPines(prev => [...prev, ...cruces]);
     const totalKm = r.caminos.reduce((s, c) => s + c.longitud_m, 0);
     return { ok: true, msg: t('{caminos} camino(s) por lomas · {km} km en total{cruces}. Se guardaron en Caminos.', {

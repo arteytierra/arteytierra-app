@@ -19,6 +19,8 @@ import { hablaDeSueloCubierto, NOTA_DE_SUELO, PUNTOS_AL_PASO } from '@/lib/regen
 import { useSatelite } from '@/hooks/useSatelite';
 import { ComoVieneElAgua } from './ComoVieneElAgua';
 import { ComoVieneLaVegetacion } from './ComoVieneLaVegetacion';
+import { QUE_MIRAR, type PuntoAVer } from '@/lib/irAVer';
+import { IrAVer } from './IrAVer';
 import { GuiaSueloCubierto } from './GuiaSueloCubierto';
 import { LoQueViene } from './LoQueViene';
 import { RegeneracionHidrica } from './RegeneracionHidrica';
@@ -107,6 +109,13 @@ export function BitacoraCampo({
     setCategoria(c);
     irAlFormulario();
     campoNota.current?.focus({ preventScroll: true });
+  };
+
+  /** Anota sobre un punto del mapa: el lugar ya se sabe, y con ese lugar queda visto. */
+  const anotarPunto = (p: PuntoAVer) => {
+    setLat(p.lat.toFixed(6));
+    setLng(p.lng.toFixed(6));
+    anotar(QUE_MIRAR[p.que].categoria);
   };
 
   /**
@@ -298,6 +307,8 @@ export function BitacoraCampo({
           avisosDe={correoAvisos ? { proyectoId: proyecto.id, correo: correoAvisos } : null}
         />
       )}
+
+      {proyecto && entradas && <IrAVer puntos={proyecto.aVer} entradas={entradas} onAnotar={anotarPunto} />}
 
       {/*
         El satélite no necesita el punto: necesita el predio, y lo lee del

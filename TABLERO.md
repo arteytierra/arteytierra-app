@@ -33,7 +33,7 @@ frente. La rutina está en la skill `orquestador`.
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
 | **Chatbot** | `apps/chatbot` | Idle desde el 29/12. |
-| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Sesión activa desde el 02/01/2027.** Orden: 4, 3, 8, 5 y 6 (hechas), 7. |
+| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Terminada el 02/01/2027**: las seis ideas (4, 3, 8, 5, 6 y 7) publicadas. Falta que Jonatan las mire en `/mapa`. |
 | **Orquestador** | checkout principal, `main` | Esta sesión. No escribe código. |
 
 Worktrees viejos que **nadie está usando pero tienen commits sin mergear**:
@@ -446,8 +446,21 @@ tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
    - De paso: un predio con «&» en el nombre daba un GPX y un KML que no se abrían.
    - **Trampa de la compuerta: los tests de la web corridos junto con lint y typecheck
      dan fallas que no existen.** Van solos.
-7. **Pines del modelo como pendientes de la bitácora** para después de la lluvia.
-   1 semana.
+7. **Pines del modelo como pendientes de la bitácora** — **hecho el 02/01/2027.** Los
+   cruces de agua, las represas sugeridas y el keypoint que la app pone en el mapa salen
+   en `/bitacora` como «Para ir a ver después de la lluvia», cada uno con qué mirar.
+   «Anotar lo que vi» abre el formulario con el lugar puesto. Cualquier pin se marca o
+   se desmarca al editarlo. Reglas en `lib/irAVer.ts`, sin migración: viven en
+   `metadatos.pines`. Visto en local con datos de prueba; **falta que Jonatan lo mire
+   con un proyecto suyo**: la lectura de los pines desde la base no se pudo probar sin
+   sesión. Si fallara, la bitácora abre igual y la lista no aparece. Lo que hay que saber:
+   - **Nadie tilda nada**: un punto está visto cuando hay una anotación a 50 m o menos,
+     de ese día en adelante. Borrarla lo devuelve a la lista. Una anotación vale para un
+     solo punto, el más cercano.
+   - **Los pines puestos antes de hoy no entran solos**: hay que marcarlos, y quedan con
+     la pregunta general.
+   - Hay que guardar el proyecto para que aparezcan: la bitácora lee lo guardado.
+   - En Semilla cada punto visto gasta una de las 20 anotaciones.
 8. **Llenado de la represa en el tiempo** — **hecho el 02/01/2027.** «Llenar la
    represa» en la Vista 3D: en cuántos meses se llena recién hecha y vacía, según
    el mes en que se termina la obra, o cómo le va en un año cualquiera; el agua sube

@@ -229,6 +229,7 @@ const TRADUCIDOS = [
   // La bitácora de campo, con el pronóstico, el satélite y el indicador.
   'app/bitacora/page.tsx',
   'components/BitacoraCampo.tsx',
+  'components/IrAVer.tsx',
   'components/GuiaSueloCubierto.tsx',
   'components/LoQueViene.tsx',
   'components/AvisosPorCorreo.tsx',
@@ -465,6 +466,7 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_ELEV' },
   { rel: 'lib/humedadTopografica.ts',    nombre: 'PLANTILLAS_HUMEDAD' },
   { rel: 'lib/trazaPendiente.ts',        nombre: 'PLANTILLAS_TRAZA' },
+  { rel: 'lib/irAVer.ts',                nombre: 'QUE_MIRAR' },
   // ── 2d-37 · el modelo declarado ────────────────────────────────────────────
   //
   // Las plantillas del motor y los rótulos de sus entradas. Van como bloque

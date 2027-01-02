@@ -7888,6 +7888,27 @@ export const en: Catalogo = {
   '({vertices}/2 mínimo)': '({vertices}/2 minimum)',
   '{vertices} puntos — listo': '{vertices} points — ready',
   'Guardar camino ({vertices} pts.)': 'Save road ({vertices} pts)',
+  // Los puntos del modelo que falta ir a ver.
+  '¿Pasó agua por acá? Fijate hasta dónde subió y si arrastró tierra.':
+    'Did water run through here? See how high it got and whether it carried soil.',
+  '¿Se junta agua en este lugar? Fijate por dónde entra y cuánto tarda en irse.':
+    'Does water collect here? See where it comes in and how long it takes to drain.',
+  'Acá la ladera tendría que pasar de empinada a suave. Fijate si el agua afloja y deja tierra.':
+    'The hillside should go from steep to gentle here. See whether the water slows down and drops soil.',
+  'Fijate qué hizo el agua en este punto.':
+    'See what the water did at this point.',
+  'Para ir a ver después de la lluvia':
+    'To go and see after the rain',
+  'Ya fuiste a ver todo lo que marcaste en el mapa.':
+    'You have been to see everything marked on the map.',
+  'Son puntos marcados en el mapa. Andá cuando haya bajado el agua y anotá qué encontraste.':
+    'These points are marked on the map. Go once the water has gone down and write down what you found.',
+  'Anotar lo que vi':
+    'Write down what I saw',
+  'Ya vistos: {vistos} de {total}.':
+    'Already seen: {vistos} of {total}.',
+  'Ir a verlo después de la lluvia. Queda en la bitácora hasta que anotes algo ahí.':
+    'Go and see it after the rain. It stays in the field log until you write something down there.',
   // La línea a pendiente fija.
   'La pendiente tiene que estar entre 0 y {max} %.':
     'The slope has to be between 0 and {max} %.',

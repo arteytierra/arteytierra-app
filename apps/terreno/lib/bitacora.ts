@@ -29,6 +29,7 @@
 import type { Aviso } from './aviso';
 import { distanciaMetros } from './dibujos';
 import type { Mojon } from './types';
+import type { PuntoAVer } from './irAVer';
 
 /** Las categorías, con lo que cada una registra. Lista cerrada: la base la repite en un CHECK. */
 export const CATEGORIAS_BITACORA = {
@@ -137,6 +138,8 @@ export interface ProyectoDeBitacora {
   /** Ver `puntoDelPredio`. */
   lat: number | null;
   lng: number | null;
+  /** Lo que el modelo marcó y falta ir a ver. */
+  aVer: PuntoAVer[];
 }
 
 /**
