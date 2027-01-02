@@ -22,6 +22,10 @@ describe('cuándo un punto está visto', () => {
     expect(faltan([P('a'), P('b', 40)], [E(35)])).toEqual(['a']);
     expect(faltan([P('a'), P('b', 40)], [E(35), E(2)])).toEqual([]);
   });
+  it('dos pines encimados son un solo lugar, salvo el que se puso después de ir', () => {
+    expect(faltan([P('a'), P('b', 3)], [E(20)])).toEqual([]);
+    expect(faltan([P('a'), { ...P('b', 3), desde: '2027-02-01' }], [E(0)])).toEqual(['b']);
+  });
 });
 
 describe('lo que viene del proyecto guardado', () => {

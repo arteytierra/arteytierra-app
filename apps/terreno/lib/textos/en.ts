@@ -7916,6 +7916,8 @@ export const en: Catalogo = {
     'There is no terrain loaded there. Mark both points inside the site.',
   'Desde ese punto el terreno no baja al {pendiente} %. Probá con menos pendiente o con otro arranque.':
     'From that point the ground does not fall at {pendiente} %. Try a gentler slope or another starting point.',
+  'El destino está muy cerca del arranque: marcalo más lejos.':
+    'The destination is very close to the start: mark it farther away.',
   'A esa pendiente la línea se va para el otro lado. Marcá un destino más bajo que el arranque, o cambiá la pendiente.':
     'At that slope the line goes the other way. Mark a destination lower than the start, or change the slope.',
   'A esa pendiente la línea no llega al destino: pasa a {falta} m.':

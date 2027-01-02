@@ -10,6 +10,7 @@
  * borrar la anotación lo devuelve a la lista.
  */
 import type { CategoriaBitacora } from './bitacora';
+import { RADIO_MISMO_MARCADOR_M } from './bitacoraEnMapa';
 import { distanciaMetros } from './dibujos';
 import type { Pin, QueMirar } from './pines';
 
@@ -41,8 +42,10 @@ export function puntosAVer(pines: unknown): PuntoAVer[] {
 }
 
 /**
- * Separa lo que falta de lo visto. Cada anotación cuenta para un solo punto, el más
- * cercano: dos cruces a 40 m son dos cosas distintas que hay que mirar.
+ * Separa lo que falta de lo visto. Cada anotación cuenta para un solo lugar, el más
+ * cercano: dos cruces a 40 m son dos cosas distintas que hay que mirar. Los puntos
+ * encimados son el mismo lugar: repetir un análisis deja otro pin arriba del anterior,
+ * y quien fue vio los dos.
  */
 export function separarVistos(
   puntos: readonly PuntoAVer[],
@@ -55,7 +58,10 @@ export function separarVistos(
       const d = distanciaMetros(p.lat, p.lng, e.lat, e.lng);
       if (e.fecha >= p.desde && d <= a) { cerca = p; a = d; }
     }
-    if (cerca) vistos.add(cerca.id);
+    if (!cerca) continue;
+    for (const p of puntos) {
+      if (e.fecha >= p.desde && distanciaMetros(p.lat, p.lng, cerca.lat, cerca.lng) <= RADIO_MISMO_MARCADOR_M) vistos.add(p.id);
+    }
   }
   return { faltan: puntos.filter(p => !vistos.has(p.id)), vistos: puntos.filter(p => vistos.has(p.id)) };
 }

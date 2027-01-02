@@ -461,6 +461,8 @@ tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
      la pregunta general.
    - Hay que guardar el proyecto para que aparezcan: la bitácora lee lo guardado.
    - En Semilla cada punto visto gasta una de las 20 anotaciones.
+   - **Repetir un análisis deja otro pin arriba del anterior**, pendiente desde ese día. Si
+     después se anota ahí, quedan vistos los dos; una visita de antes no vale para el nuevo.
 8. **Llenado de la represa en el tiempo** — **hecho el 02/01/2027.** «Llenar la
    represa» en la Vista 3D: en cuántos meses se llena recién hecha y vacía, según
    el mes en que se termina la obra, o cómo le va en un año cualquiera; el agua sube
@@ -544,6 +546,14 @@ Las del repo están en `CLAUDE.md`. Éstas salieron del trabajo diario y no est�
   ni clima futuro. Desde el 02/01/2027 los arma `lib/asistente/territorio.ts`. Antes de
   corregir cómo contesta, leer el prompt **armado** y ver si tiene con qué. Sigue afuera
   el saber con polígono propio, que pide el país a otro servicio.
+- **De Sonnet 4.6 en adelante la API contesta 400 si el último turno es del asistente.**
+  El del sitio agregaba uno con `{` para forzar el JSON, y por eso devolvía siempre el
+  texto de emergencia. Arreglado el 02/01/2027 en `apps/web/lib/chatbot/decidir.ts`, que
+  también usan WhatsApp, Messenger e Instagram. Probado con respuestas de mentira: **falta
+  una pregunta de verdad en el chat del sitio**.
+- **Quedan 335 etiquetas grises de 9 px por debajo de `text-ink-700/75`** en los demás
+  paneles de acequia; seis ya se corrigieron. `paleta.test.ts` no deja sumar: al arreglar
+  alguna, bajar ese número.
 - **Sonnet 5 contesta 400 si le mandan `temperature`**, y `askClaude` la mandaba siempre:
   con la clave renovada el asistente iba a seguir sin contestar. Se sacó el 01/01/2027.
 - **Un parámetro de la API que la tarea no pide no se toca.** El 01/01/2027 el encargo

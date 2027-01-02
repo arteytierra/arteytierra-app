@@ -9192,6 +9192,8 @@ export const pt: Catalogo = {
     'Aí não há relevo carregado. Marque os dois pontos dentro da propriedade.',
   'Desde ese punto el terreno no baja al {pendiente} %. Probá con menos pendiente o con otro arranque.':
     'A partir desse ponto o terreno não desce a {pendiente} %. Tente com menos declividade ou com outro ponto de partida.',
+  'El destino está muy cerca del arranque: marcalo más lejos.':
+    'O destino está muito perto do ponto de partida: marque-o mais longe.',
   'A esa pendiente la línea se va para el otro lado. Marcá un destino más bajo que el arranque, o cambiá la pendiente.':
     'Com essa declividade a linha vai para o outro lado. Marque um destino mais baixo que o ponto de partida, ou mude a declividade.',
   'A esa pendiente la línea no llega al destino: pasa a {falta} m.':

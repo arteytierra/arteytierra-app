@@ -52,7 +52,7 @@ export interface Estacion {
   cota_m: number;
 }
 
-export type PorQueNo = 'pendiente' | 'sin_dato' | 'no_baja' | 'otro_lado';
+export type PorQueNo = 'pendiente' | 'sin_dato' | 'no_baja' | 'otro_lado' | 'cerca';
 
 export interface TrazaPendiente {
   estaciones: Estacion[];
@@ -70,6 +70,7 @@ export const PLANTILLAS_TRAZA = {
   sin_dato:   'Ahí no hay relieve cargado. Marcá los dos puntos adentro del predio.',
   no_baja:    'Desde ese punto el terreno no baja al {pendiente} %. Probá con menos pendiente o con otro arranque.',
   otro_lado:  'A esa pendiente la línea se va para el otro lado. Marcá un destino más bajo que el arranque, o cambiá la pendiente.',
+  cerca:      'El destino está muy cerca del arranque: marcalo más lejos.',
   lejos:      'A esa pendiente la línea no llega al destino: pasa a {falta} m.',
   desnivel:   'La línea baja {baja} m en total y este relieve se puede equivocar {error} m entre dos puntos: en el campo el agua puede correr para el otro lado.',
   sin_exactitud: 'No se conoce el error de este relieve: no se puede decir cuánto se corre la línea en el campo.',
@@ -125,7 +126,8 @@ export function trazarPendienteFija(
 
   const aDestino = pts.map(p => Math.hypot(p.x - dx, p.y - dy));
   const fin = aDestino.indexOf(Math.min(...aDestino));
-  if (fin === 0) return 'otro_lado';
+  // Más cerca que un paso, no es que la línea se vaya para otro lado: no hay lugar para una estación.
+  if (fin === 0) return Math.hypot(dx, dy) < paso ? 'cerca' : 'otro_lado';
   return {
     pendiente_pct, paso_m: paso, falta_m: aDestino[fin]!,
     estaciones: pts.slice(0, fin + 1).map((p, i) => ({

@@ -76,6 +76,10 @@ describe('cuándo no hay línea', () => {
     expect(trazarPendienteFija(grilla(101, 2, (_, y) => 100 + y * 0.001), A, B, 2)).toBe('no_baja');
     expect(trazarPendienteFija(ladera, en(0, 0), en(0, 100), 9.5)).toBe('otro_lado');
   });
+  it('con el destino a menos de un paso lo dice, y no que la línea se va para otro lado', () => {
+    expect(trazarPendienteFija(ladera, en(0, 0), en(2, 0), 1)).toBe('cerca');
+    ok(trazarPendienteFija(ladera, en(0, 0), en(9, 0), 1));
+  });
 });
 
 describe('lo que se dice y lo que sale en el archivo', () => {
