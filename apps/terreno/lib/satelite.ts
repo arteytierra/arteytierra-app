@@ -57,6 +57,7 @@
  * la etapa deje de estar apagada.
  */
 
+import { errorDeRuta } from './faltaPlan';
 import type { Aviso } from './aviso';
 
 /** Cómo se nombra la fuente donde el número aparece impreso. */
@@ -568,10 +569,7 @@ export async function obtenerEspejo(
     `/api/satelite?proyecto=${encodeURIComponent(proyectoId)}&meses=${meses}`,
   );
   if (r.status === 404) return null;
-  if (!r.ok) {
-    const cuerpo = (await r.json().catch(() => null)) as { error?: string } | null;
-    throw new Error(cuerpo?.error ?? 'No se pudo medir el espejo de agua.');
-  }
+  if (!r.ok) throw await errorDeRuta(r, 'No se pudo medir el espejo de agua.');
   return (await r.json()) as SerieEspejo;
 }
 

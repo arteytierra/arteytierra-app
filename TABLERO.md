@@ -217,13 +217,13 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 - `packages/types/src/domain.ts` declara `Locale` aparte — es una segunda fuente.
 - Los formularios se vacían cuando falla el envío.
 - La sala de clases en vivo se muestra y debería poder ocultarse.
-- **Una cuenta Semilla en el satélite ve un error pelado.** Las rutas le
-  contestan «Esta función está incluida en el plan…», pero la pantalla lo trata
-  como error y no enlaza a planes. Importa porque la bitácora es libre y esa
-  cuenta llega hasta ahí.
+- ~~**Una cuenta Semilla en el satélite ve un error pelado.**~~ **Hecho el 02/01/2027**:
+  la bitácora dice qué plan lo trae y enlaza (`lib/faltaPlan.ts`). Falta verlo con una
+  cuenta Semilla.
 - **`terreno.limite_proyectos()` cuenta sin bloquear**: dos altas simultáneas
   pueden pasar el tope. Se arregla con el mismo bloqueo por cuenta que usa la
-  0077. Sería la 0078.
+  0077. **La 0078 está escrita en el worktree `landform-planner-ideas-0c4720`, sin
+  commitear ni aplicar**: se publica y se aplica junta, con el sí de Jonatan.
 
 ---
 
@@ -551,11 +551,11 @@ Las del repo están en `CLAUDE.md`. Éstas salieron del trabajo diario y no est�
   texto de emergencia. Arreglado el 02/01/2027 en `apps/web/lib/chatbot/decidir.ts`, que
   también usan WhatsApp, Messenger e Instagram. Probado con respuestas de mentira: **falta
   una pregunta de verdad en el chat del sitio**.
-- **Las etiquetas grises de 9 px van en `text-ink-700/75` o más oscuras**, en toda acequia
-  (437 corregidas el 02/01/2027; `paleta.test.ts` no deja volver atrás). Jonatan pidió
-  incluir las pantallas que le falta mirar. **Las de 8 y 10 px no se tocaron**: hay unas
-  359 líneas con grises más claros que ése, y ahora una de 10 px puede verse más tenue que
-  la de 9 px de al lado.
+- **Los grises de 8, 9 y 10 px van en `text-ink-700/75` o más oscuros**, en toda acequia
+  (903 corregidos el 02/01/2027; `paleta.test.ts` no deja volver atrás). Faltan nueve de
+  8 y 10 px en `TormentaDock` y `LlenadoDock`, que esperan que Jonatan las mire: después
+  se corrigen y se borra esa excepción del test. Los tonos de arcilla y musgo con opacidad
+  no se revisaron.
 - **Sonnet 5 contesta 400 si le mandan `temperature`**, y `askClaude` la mandaba siempre:
   con la clave renovada el asistente iba a seguir sin contestar. Se sacó el 01/01/2027.
 - **Un parámetro de la API que la tarea no pide no se toca.** El 01/01/2027 el encargo

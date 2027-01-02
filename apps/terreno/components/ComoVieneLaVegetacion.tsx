@@ -61,7 +61,8 @@ export function ComoVieneLaVegetacion({
     `${t(MESES_ABR[Number(mes.slice(5, 7)) - 1] ?? '')} ${mes.slice(0, 4)}`;
 
   // Con la bandera apagada no se dibuja nada: no hay falla que contar.
-  if (pedido.estado === 'no_hay') return null;
+  // Y si falta el plan, ya lo dice el bloque del agua, que pide el mismo.
+  if (pedido.estado === 'no_hay' || pedido.estado === 'plan') return null;
 
   if (pedido.estado !== 'listo') {
     return (

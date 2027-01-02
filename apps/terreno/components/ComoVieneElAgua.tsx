@@ -1,6 +1,7 @@
 'use client';
 
 import { formatearNumero } from '@arteytierra/i18n/numeros';
+import { NOMBRE_PLAN } from '@/lib/entitlements';
 import { useLocale, useOracion, useTextos } from '@/lib/contextoIdioma';
 import { fechaCorta } from '@/lib/fechaCorta';
 import {
@@ -56,6 +57,21 @@ export function ComoVieneElAgua({
 
   // Con la bandera apagada no se dibuja nada: no hay falla que contar.
   if (pedido.estado === 'no_hay') return null;
+
+  // Habla también por el bloque de la vegetación, que en este caso no se dibuja.
+  if (pedido.estado === 'plan') {
+    return (
+      <section className="border-bone-200 mt-6 rounded-xl border bg-white p-5 shadow-paper">
+        <p className="eyebrow">{t('Cómo viene el agua')}</p>
+        <p className="text-ink-700/75 mt-2 text-sm leading-relaxed">
+          {t('El espejo de agua y el vigor de la vegetación, medidos desde satélite, están incluidos en el plan {plan}.', { plan: NOMBRE_PLAN[pedido.plan] })}
+        </p>
+        <a href={`/suscribir?plan=${pedido.plan}&periodo=anual`} className="text-moss-700 mt-3 inline-block text-sm underline underline-offset-2">
+          {t('Ver planes')}
+        </a>
+      </section>
+    );
+  }
 
   if (pedido.estado === 'error') {
     return (

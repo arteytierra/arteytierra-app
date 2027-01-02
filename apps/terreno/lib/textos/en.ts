@@ -7486,6 +7486,10 @@ export const en: Catalogo = {
   'Esperando lo que mide el satélite. El resultado sale cuando llega todo, para no decir una cosa ahora y otra en un minuto.':
     'Waiting for what the satellite measures. The result comes out when everything has arrived, so as not to say one thing now and another in a minute.',
   'Leyendo el proyecto…': 'Reading the project…',
+  'El espejo de agua y el vigor de la vegetación, medidos desde satélite, están incluidos en el plan {plan}.':
+    'The water surface and the vigor of the vegetation, measured by satellite, are included in the {plan} plan.',
+  'Falta lo que mide el satélite, que está incluido en el plan {plan}.':
+    'What the satellite measures is missing: it is included in the {plan} plan.',
   'El satélite no contestó del todo, así que falta parte de lo que mide.':
     'The satellite did not answer in full, so part of what it measures is missing.',
   'Para saberlo mejor': 'To know it better',

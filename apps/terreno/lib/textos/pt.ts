@@ -8763,6 +8763,10 @@ export const pt: Catalogo = {
   'Esperando lo que mide el satélite. El resultado sale cuando llega todo, para no decir una cosa ahora y otra en un minuto.':
     'Esperando o que o satélite mede. O resultado sai quando chega tudo, para não dizer uma coisa agora e outra daqui a um minuto.',
   'Leyendo el proyecto…': 'Lendo o projeto…',
+  'El espejo de agua y el vigor de la vegetación, medidos desde satélite, están incluidos en el plan {plan}.':
+    'O espelho de água e o vigor da vegetação, medidos por satélite, estão incluídos no plano {plan}.',
+  'Falta lo que mide el satélite, que está incluido en el plan {plan}.':
+    'Falta o que o satélite mede, que está incluído no plano {plan}.',
   'El satélite no contestó del todo, así que falta parte de lo que mide.':
     'O satélite não respondeu por completo, então falta parte do que ele mede.',
   'Para saberlo mejor': 'Para saber melhor',

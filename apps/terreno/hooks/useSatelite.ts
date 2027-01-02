@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { textoDeAviso } from '@/lib/aviso';
+import type { Plan } from '@/lib/entitlements';
 import { avisoDeFalla } from '@/lib/falla';
+import { FaltaPlan } from '@/lib/faltaPlan';
 import { obtenerEspejo, type SerieEspejo } from '@/lib/satelite';
 import { obtenerVegetacion, type SerieVegetacion } from '@/lib/vegetacion';
 
@@ -18,6 +20,8 @@ export type Pedido<T> =
   | { estado: 'cargando' }
   /** La ruta contestó que la medición satelital está apagada. No es una falla. */
   | { estado: 'no_hay' }
+  /** La cuenta no lo tiene incluido. Tampoco es una falla: lleva el plan que lo trae. */
+  | { estado: 'plan'; plan: Plan }
   | { estado: 'error'; mensaje: string }
   | { estado: 'listo'; serie: T };
 
@@ -30,11 +34,12 @@ const EMPEZANDO: PedidosDelSatelite = {
   agua: { estado: 'cargando' }, vegetacion: { estado: 'cargando' },
 };
 
-async function resolver<T>(pedir: Promise<T | null>, sino: string): Promise<Pedido<T>> {
+export async function resolver<T>(pedir: Promise<T | null>, sino: string): Promise<Pedido<T>> {
   try {
     const serie = await pedir;
     return serie === null ? { estado: 'no_hay' } : { estado: 'listo', serie };
   } catch (e) {
+    if (e instanceof FaltaPlan) return { estado: 'plan', plan: e.plan };
     return { estado: 'error', mensaje: textoDeAviso(avisoDeFalla(e, sino)) };
   }
 }

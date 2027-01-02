@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CircleHelp, Equal, Info, TrendingDown, TrendingUp, type LucideIcon } from 'lucide-react';
 import type { EntradaBitacora } from '@/lib/bitacora';
+import { NOMBRE_PLAN } from '@/lib/entitlements';
 import { useOracion, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 import {
   indicadorRegeneracion, obtenerDatosDelProyecto,
@@ -151,6 +152,11 @@ export function RegeneracionHidrica({
           <p className={`text-ink-950 mt-4 rounded-lg border p-4 text-sm leading-relaxed ${RECUADRO[indicador.sentido]}`}>
             {decir(indicador.titular)}
           </p>
+          {agua.estado === 'plan' && (
+            <p className="text-ink-700/80 mt-3 text-sm leading-relaxed">
+              {t('Falta lo que mide el satélite, que está incluido en el plan {plan}.', { plan: NOMBRE_PLAN[agua.plan] })}
+            </p>
+          )}
           {sinSatelite && (
             <p className="text-ink-700/80 mt-3 text-sm leading-relaxed">
               {t('El satélite no contestó del todo, así que falta parte de lo que mide.')}

@@ -52,6 +52,7 @@
  * `lib/regeneracion.ts` toma de acá la serie anual para el indicador.
  */
 
+import { errorDeRuta } from './faltaPlan';
 import type { Aviso } from './aviso';
 import { MESES_NOMBRE } from './alero';
 import { CLASES_SCL_EXCLUIDAS } from './satelite';
@@ -770,9 +771,6 @@ export interface SerieVegetacion {
 export async function obtenerVegetacion(proyectoId: string): Promise<SerieVegetacion | null> {
   const r = await fetch(`/api/satelite/vegetacion?proyecto=${encodeURIComponent(proyectoId)}`);
   if (r.status === 404) return null;
-  if (!r.ok) {
-    const cuerpo = (await r.json().catch(() => null)) as { error?: string } | null;
-    throw new Error(cuerpo?.error ?? 'No se pudo medir el vigor de la vegetación.');
-  }
+  if (!r.ok) throw await errorDeRuta(r, 'No se pudo medir el vigor de la vegetación.');
   return (await r.json()) as SerieVegetacion;
 }
