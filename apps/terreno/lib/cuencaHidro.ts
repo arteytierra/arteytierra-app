@@ -122,7 +122,7 @@ export function flujoD8(g: GrillaElevacion): { down: Int32Array; acc: Float64Arr
 }
 
 // ─── 1. Relleno de depresiones (Priority-Flood + ε, Barnes 2014) ──────────────
-function rellenarDepresiones(g: GrillaElevacion): Float64Array {
+export function rellenarDepresiones(g: GrillaElevacion): Float64Array {
   const { rows, cols, elev } = g;
   const n = rows * cols;
   const filled = new Float64Array(n);
@@ -171,7 +171,7 @@ function rellenarDepresiones(g: GrillaElevacion): Float64Array {
 }
 
 // ─── 2. D8 sobre el terreno rellenado ─────────────────────────────────────────
-function direccionFlujo(g: GrillaElevacion, filled: Float64Array): Int32Array {
+export function direccionFlujo(g: GrillaElevacion, filled: Float64Array): Int32Array {
   const { rows, cols } = g;
   const { dist } = dimsCelda(g);
   const n = rows * cols;

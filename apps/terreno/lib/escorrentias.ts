@@ -17,6 +17,15 @@ export interface DatosEscorrentia {
   flowDir:      Map<string, string | null>;
 }
 
+/** Cómo se dibuja un curso según cuánta agua junta. Lo usan el plano y la Vista 3D. */
+export function estiloDeCurso(acum: number, acumMax: number): { color: string; grosor: number } {
+  const t = acumMax > 0 ? acum / acumMax : 0;
+  return {
+    color:  t > 0.6 ? '#0D47A1' : t > 0.3 ? '#1976D2' : '#64B5F6',
+    grosor: 1 + Math.round(t * 4),
+  };
+}
+
 const DIRS_8 = [
   { dr: -1, dc: -1 }, { dr: -1, dc:  0 }, { dr: -1, dc:  1 },
   { dr:  0, dc: -1 },                       { dr:  0, dc:  1 },

@@ -4168,10 +4168,10 @@ export function MapaTerrenoApp({
           pines={pinesFiltrados}
           aguadas={aguadasFiltradas}
           dibujos={dibujosFiltrados}
-          curvas={curvasNivel}
-          colorCurvas={colorCurvas}
-          capas={capas}
-          zoomSatelital={zoomSatelital}
+          curvas={curvasNivel} colorCurvas={colorCurvas}
+          datosShader={datosShader} datosEscorrentia={datosEscorrentia}
+          cuencas={cuencasVisibles} cuencaActiva={cuenca}
+          capas={capas} zoomSatelital={zoomSatelital}
           onClose={() => setShow3D(false)}
         />
       )}

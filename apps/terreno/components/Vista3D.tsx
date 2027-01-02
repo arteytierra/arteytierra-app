@@ -9,16 +9,21 @@
  */
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { X, Loader2, Mountain, Layers, Compass, RotateCw, Pause } from 'lucide-react';
+import { X, Loader2, Mountain, Layers, Compass, RotateCw, Pause, Droplets } from 'lucide-react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Mojon } from '@/lib/types';
 import { construirVectores3D, type DatosVectores } from '@/lib/vectores3d';
+import type { DatosShader } from '@/lib/shaders';
+import { useSeguirAgua } from '@/hooks/useSeguirAgua';
+import { RecorridoAguaDock } from './RecorridoAguaDock';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
 interface Props extends DatosVectores {
   mojones: Mojon[];
+  /** El relieve calculado del predio; sin él no se puede seguir el agua. */
+  datosShader?: DatosShader | null;
   /** Zoom máximo con imagen satelital real en esta zona. */
   zoomSatelital?: number;
   onClose: () => void;
@@ -27,7 +32,7 @@ interface Props extends DatosVectores {
 export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
   const locale = useLocale();
   const t = useTextos();
-  const relieve = useTextoRelieve();
+  const relieve = useTextoRelieve(t('el modelo de elevación'));
   const { mojones } = datos;
   const contRef = useRef<HTMLDivElement>(null);
   const mapRef  = useRef<maplibregl.Map | null>(null);
@@ -54,10 +59,14 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
 
   // `datos` es un objeto nuevo en cada render (viene de un rest spread), así que
   // memorizamos contra sus campos y no contra su identidad.
-  const { zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas } = datos;
+  const { zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas, datosShader, datosEscorrentia, cuencas, cuencaActiva } = datos;
+  const agua = useSeguirAgua({ mapRef, listo: estiloListo, datosShader, datosEscorrentia });
+  // Siguiendo el agua se ven las escorrentías aunque en el plano estén apagadas: son la referencia.
+  const capasVistas = useMemo(
+    () => (agua.activo && capas ? { ...capas, escorrentias: true } : capas), [agua.activo, capas]);
   const vectores = useMemo(
-    () => construirVectores3D({ mojones, zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas }, t),
-    [mojones, zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas, t],
+    () => construirVectores3D({ mojones, zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas: capasVistas, colorCurvas, datosEscorrentia, cuencas, cuencaActiva }, t),
+    [mojones, zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capasVistas, colorCurvas, datosEscorrentia, cuencas, cuencaActiva, t],
   );
 
   useEffect(() => {
@@ -167,6 +176,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
       const vacio: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
       map.addSource('v-poly',  { type: 'geojson', data: vacio });
       map.addSource('v-line',  { type: 'geojson', data: vacio });
+      map.addSource('v-agua',  { type: 'geojson', data: vacio });
 
       // El estilo sale de las propiedades de cada feature: una capa por geometría
       // alcanza para zonas, sectores, caminos, aguadas, curvas, pines y dibujos.
@@ -194,6 +204,11 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
         id: 'v-line-rayada', type: 'line', source: 'v-line',
         filter: ['==', ['get', 'dash'], 'rayada'],
         paint: { ...pintaLinea, 'line-dasharray': [6, 2] },
+      });
+      map.addLayer({
+        id: 'v-agua', type: 'line', source: 'v-agua',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { ...pintaLinea },
       });
       // Los puntos (mojones, pines, represas, textos) van como Marker de HTML y no
       // como capa `symbol`: esta última exigiría un servidor de glyphs, y los
@@ -315,6 +330,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
     const s = (id: string) => map.getSource(id) as maplibregl.GeoJSONSource | undefined;
     s('v-poly')?.setData(vectores.poligonos);
     s('v-line')?.setData(vectores.lineas);
+    s('v-agua')?.setData(vectores.agua);
 
     const marcadores = vectores.puntos.features.map(f => {
       const { color, simbolo, nombre } = f.properties;
@@ -347,7 +363,8 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
       if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis);
     }
     for (const m of marcadoresRef.current) {
-      m.getElement().style.display = verVectores ? '' : 'none';
+      // Con `visibility` y no con `display`: vaciar el display borra el flex que centra el número.
+      m.getElement().style.visibility = verVectores ? '' : 'hidden';
     }
   }, [verVectores, estiloListo, vectores]);
 
@@ -376,7 +393,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
       )}
       {/* La imagen ya se ve; el relieve llega después (el MDE tarda unos segundos). */}
       {!cargando && !relieveListo && (
-        <div className="absolute bottom-9 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-ink-900/80 backdrop-blur rounded-full px-3 py-1.5 border border-bone-50/15 pointer-events-none">
+        <div className="absolute bottom-16 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-ink-900/80 backdrop-blur rounded-full px-3 py-1.5 border border-bone-50/15 pointer-events-none">
           <Loader2 className="w-3.5 h-3.5 animate-spin text-bone-50/70" />
           <span className="text-bone-50/80 text-[11px]">{t('Levantando el relieve…')}</span>
         </div>
@@ -389,7 +406,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
 
       {/* Barra superior */}
       <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-ink-900/80 backdrop-blur rounded-full px-4 py-2 border border-bone-50/15">
-        <span className="text-bone-50 text-xs font-medium flex items-center gap-1.5"><Mountain className="w-3.5 h-3.5" />{t('Vista 3D')}</span>
+        <span className="text-bone-50 text-xs font-medium whitespace-nowrap flex items-center gap-1.5"><Mountain className="w-3.5 h-3.5" />{t('Vista 3D')}</span>
         <span className="text-bone-50/40 text-xs">·</span>
         <label className="text-bone-50/80 text-[11px] flex items-center gap-2">
           {t('Relieve')}
@@ -423,6 +440,20 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
           }`}>
           {orbita ? <Pause className="w-3.5 h-3.5" /> : <RotateCw className="w-3.5 h-3.5" />}
         </button>
+        <span className="text-bone-50/40 text-xs">·</span>
+        <button
+          onClick={agua.alternar}
+          disabled={!agua.disponible}
+          aria-pressed={agua.activo}
+          title={agua.disponible ? t('Tocá el terreno y se dibuja por dónde corre el agua') : t('Primero calculá el relieve en Topografía')}
+          className={`flex items-center gap-1.5 text-[11px] whitespace-nowrap rounded-full px-2 py-1 border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+            agua.activo
+              ? 'bg-sun-400/90 border-sun-400 text-ink-900'
+              : 'bg-bone-50/10 border-bone-50/20 text-bone-50/80 hover:bg-bone-50/20'
+          }`}>
+          <Droplets className="w-3.5 h-3.5" />
+          {t('Seguir el agua')}
+        </button>
         {vectores.total > 0 && (
           <>
             <span className="text-bone-50/40 text-xs">·</span>
@@ -443,6 +474,20 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
         )}
       </div>
 
+      {agua.activo && !agua.recorrido && (
+        <p className="absolute top-16 left-1/2 -translate-x-1/2 bg-ink-900/80 backdrop-blur rounded-full px-4 py-1.5 border border-bone-50/15 text-bone-50 text-[11px] pointer-events-none">
+          {agua.sinRelieve
+            ? t('Ahí no hay relieve calculado. Tocá adentro del predio o cerca de su borde.')
+            : t('Tocá un punto del terreno para ver por dónde corre el agua.')}
+        </p>
+      )}
+      {agua.recorrido && (
+        <RecorridoAguaDock
+          recorrido={agua.recorrido} posicion={agua.posicion} andando={agua.andando}
+          onMarcha={agua.alternarMarcha} onHover={agua.setPuntoPerfil} onClose={agua.limpiar}
+        />
+      )}
+
       {/* Cerrar */}
       <button onClick={onClose}
         className="absolute top-3 right-3 flex items-center gap-1.5 bg-ink-900/80 hover:bg-ink-900 text-bone-50 text-xs font-medium rounded-full px-3 py-2 border border-bone-50/15 transition-colors">
@@ -450,7 +495,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
       </button>
 
       <p className="absolute bottom-2 left-1/2 -translate-x-1/2 text-bone-50/45 text-[10px] text-center">
-        {t('Girá e incliná con la ruedita del mouse apretada + arrastrar (o botón derecho) · arrastrá para desplazar · rueda para zoom · relieve: {relieve}, orientativo', {
+        {t('Girá e incliná con la ruedita del mouse apretada + arrastrar (o botón derecho) · arrastrá para desplazar · rueda para zoom · el relieve que se ve sale de teselas globales y es sólo para mirar; el agua y las curvas, de {relieve}', {
           relieve,
         })}
       </p>

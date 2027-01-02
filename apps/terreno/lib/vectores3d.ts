@@ -27,6 +27,7 @@ import type { Pin } from './pines';
 import type { ElementoAguada } from './aguadas';
 import type { CurvaNivel } from './curvasNivel';
 import type { ElementoDibujo } from './dibujos';
+import { estiloDeCurso, type DatosEscorrentia } from './escorrentias';
 
 type LL = { lat: number; lng: number };
 const pos = (v: LL): [number, number] => [v.lng, v.lat];
@@ -61,6 +62,8 @@ export interface Vectores3D {
   poligonos: FC<GeoJSON.Polygon>;
   lineas:    FC<GeoJSON.LineString>;
   puntos:    FC<GeoJSON.Point>;
+  /** Las escorrentías, aparte del resto: no son un dibujo del plano sino un cálculo, y se animan. */
+  agua:      FC<GeoJSON.LineString>;
   /** Cuántos elementos se drapearon (para el cartel de la Vista 3D). */
   total: number;
 }
@@ -77,9 +80,15 @@ export interface DatosVectores {
   curvas?:   CurvaNivel[];
   colorCurvas?: { normal: string; maestra: string };
   capas?:    CapasVisibles;
+  datosEscorrentia?: DatosEscorrentia | null;
+  /** Las archivadas, ya filtradas por el panel de Capas. */
+  cuencas?:  Array<{ nombre: string; color: string; poligono: LL[]; outlet: LL }>;
+  /** La que se está midiendo, que todavía no tiene nombre ni color propios. */
+  cuencaActiva?: { poligono: LL[]; outlet: LL } | null;
 }
 
 const COLOR_PREDIO = '#D9A441';
+const COLOR_CUENCA_ACTIVA = '#1565C0';
 
 /** Un círculo geodésico aproximado, para los dibujos de tipo círculo. */
 function circulo(lat: number, lng: number, radio_m: number, lados = 48): LL[] {
@@ -96,6 +105,7 @@ export function construirVectores3D(d: DatosVectores, decir: Traductor = interpo
   const poligonos: Feat<GeoJSON.Polygon>[] = [];
   const lineas:    Feat<GeoJSON.LineString>[] = [];
   const puntos:    Feat<GeoJSON.Point>[] = [];
+  const agua:      Feat<GeoJSON.LineString>[] = [];
 
   const capas = d.capas;
   const visible = (grupo: keyof CapasVisibles) => !capas || capas[grupo];
@@ -126,6 +136,28 @@ export function construirVectores3D(d: DatosVectores, decir: Traductor = interpo
     line([...d.mojones, d.mojones[0]!], { color: COLOR_PREDIO, grosor: 3 });
   }
   for (const m of d.mojones) point(m, { color: COLOR_PREDIO, simbolo: String(m.numero), nombre: nombreDeMojon(m.numero, decir) });
+
+  // ── Cuencas (debajo de todo lo demás: cubren mucho) ──
+  const cuenca = (c: { poligono: LL[]; outlet: LL }, color: string, nombre: string, dash?: EstiloTrazo) => {
+    if (c.poligono.length < 3) return;
+    poly(c.poligono, { color, opacidad: 0.14, nombre });
+    line([...c.poligono, c.poligono[0]!], { color, grosor: 2, nombre, dash });
+    point(c.outlet, { color, simbolo: '▼', nombre: decir('{cuenca} · salida', { cuenca: nombre }) });
+  };
+  for (const c of d.cuencas ?? []) cuenca(c, c.color, c.nombre);
+  if (d.cuencaActiva) cuenca(d.cuencaActiva, COLOR_CUENCA_ACTIVA, decir('Cuenca'), 'rayada');
+
+  // ── Escorrentías ──
+  if (d.datosEscorrentia && visible('escorrentias')) {
+    const { cadenas, acum_max } = d.datosEscorrentia;
+    for (const c of cadenas) {
+      if (c.puntos.length < 2) continue;
+      agua.push({
+        type: 'Feature', properties: estilo(0.85, estiloDeCurso(c.acum_max, acum_max)),
+        geometry: { type: 'LineString', coordinates: c.puntos.map(pos) },
+      });
+    }
+  }
 
   // ── Zonas ──
   for (const z of d.zonas ?? []) {
@@ -224,6 +256,7 @@ export function construirVectores3D(d: DatosVectores, decir: Traductor = interpo
     poligonos: { type: 'FeatureCollection', features: poligonos },
     lineas:    { type: 'FeatureCollection', features: lineas },
     puntos:    { type: 'FeatureCollection', features: puntos },
+    agua:      { type: 'FeatureCollection', features: agua },
     total: poligonos.length + lineas.length + puntos.length,
   };
 }

@@ -33,6 +33,7 @@ frente. La rutina está en la skill `orquestador`.
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
 | **Chatbot** | `apps/chatbot` | Idle desde el 29/12. |
+| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Sesión activa desde el 02/01/2027.** Orden: 4 (hecha), 3, 8, 5, 6, 7. |
 | **Orquestador** | checkout principal, `main` | Esta sesión. No escribe código. |
 
 Worktrees viejos que **nadie está usando pero tienen commits sin mergear**:
@@ -207,6 +208,10 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
   Son 193.000 palabras por idioma, medidas en
   `_research/RELEVAMIENTO_FICHAS_EN_OTROS_IDIOMAS.md`. Si algún día se traduce, es por
   ficha y cotejando con la fuente.
+- **43 opacidades de Tailwind no generan CSS** (02/01/2027): `bg-white/97`, `bg-clay-500/8`,
+  `/12`… La escala va de 5 en 5, así que esos fondos salen transparentes, entre ellos la
+  barra de dibujo. Se corrigió sólo el del perfil. Sumar los valores a `theme.opacity` lo
+  arregla de una, pero cambia el aspecto de muchas pantallas.
 - `components/SugerenciasPanel.tsx` no lo importa nadie y está en castellano fijo.
 - `lib/captacion.ts` redondea cada mes antes de sumar.
 - El comparador de represas no toma el precio de `EconomiaPanel`.
@@ -381,8 +386,20 @@ tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
    `/mapa`, que lo valida Jonatan.
 3. **Tormenta animada con y sin obras**, y un solo número: cuánta agua se queda
    en el predio. 3 a 5 semanas.
-4. **Seguir el agua en 3D y en perfil** — drapear escorrentías y cuencas en la
-   Vista 3D y recorrer un cauce. 1 a 2 semanas.
+4. **Seguir el agua en 3D y en perfil** — **hecho el 02/01/2027.** La Vista 3D
+   drapea escorrentías (si la capa está prendida en el plano) y cuencas, y con
+   «Seguir el agua» un toque dibuja el recorrido, con el perfil al pie y un punto
+   que lo recorre. El motor es `lib/recorridoAgua.ts`; las escorrentías van en su
+   propia fuente (`v-agua`) para que la idea 3 las anime. No dice caudal, ni
+   velocidad, ni aporte: la grilla se recorta cerca del predio. Visto en local
+   sobre teselas Terrarium; **falta que Jonatan lo mire en `/mapa`**. Trampas:
+   - **El relieve que se ve en 3D no es el de los cálculos**: son teselas
+     Terrarium, aunque el pie decía GLO-30 o el nacional. Ahora lo aclara. Una
+     línea puede no calzar con el valle dibujado. Importa para la 8: un pelo de
+     agua a una cota de GLO-30 sobre esa malla queda corrido.
+   - **El D8 sin rellenar se corta en cada hoya** (12 en 2,9 km de prueba). El
+     recorrido las cruza por donde desbordan y las cuenta; no se sabe desde acá
+     si son bajos o ruido.
 5. **Mapa de humedad topográfica (TWI)**, leído junto a los saberes de la
    ecorregión. Días a 1 semana.
 6. **Trazado manual a pendiente fija**, tipo nivel de manguera, exportable a GPX.

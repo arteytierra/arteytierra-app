@@ -280,6 +280,7 @@ const TRADUCIDOS = [
   'components/PoligonoPanel.tsx',
   'components/ProyectosPanel.tsx',
   'components/Vista3D.tsx',
+  'components/RecorridoAguaDock.tsx',
   'components/VistaHistorica.tsx',
   'components/mapa/OverlaysCaptura.tsx',
   'components/mapa/RodeoEditor.tsx',

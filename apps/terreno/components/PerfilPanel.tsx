@@ -8,7 +8,7 @@
  * (verde <8 %, amarillo 8–15 %, rojo >15 %) — criterio de caminos rurales.
  */
 import { formatearDecimales, formatearNumero } from '@arteytierra/i18n/numeros';
-import { useMemo, useRef, useState, useCallback } from 'react';
+import { useMemo, useRef, useState, useCallback, type ReactNode } from 'react';
 import * as turf from '@turf/turf';
 import { X, Route as RouteIcon } from 'lucide-react';
 import type { PerfilElevacion } from '@/lib/caminos';
@@ -21,6 +21,15 @@ interface Props {
   color:    string;
   onHover:  (p: { lat: number; lng: number } | null) => void;
   onClose:  () => void;
+  /**
+   * Los cortes de 8 y 15 % son de camino: dicen dónde se complica transitar. Sobre
+   * un curso de agua no significan nada, así que ahí el trazo va de un solo color.
+   */
+  tono?:    'camino' | 'agua';
+  /** Cursor puesto desde afuera (m desde el arranque); el mouse manda sobre él. */
+  posicion_m?: number;
+  acciones?: ReactNode;
+  nota?:     ReactNode;
 }
 
 const W = 1000, H = 152, PAD_L = 46, PAD_R = 14, PAD_T = 12, PAD_B = 24;
@@ -31,11 +40,12 @@ function colorPendiente(pct: number): string {
   return pct < 8 ? '#2E7D32' : pct < 15 ? '#F9A825' : '#C62828';
 }
 
-export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose }: Props) {
+export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose, tono = 'camino', posicion_m, acciones, nota }: Props) {
   const locale = useLocale();
   const t = useTextos();
   const { puntos, elev_min, elev_max, longitud_m } = perfil;
-  const [hover, setHover] = useState<{ x: number; dist: number; elev: number; pend: number } | null>(null);
+  const esAgua = tono === 'agua';
+  const [raton, setRaton] = useState<{ x: number; dist: number; elev: number; pend: number } | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
   const line = useMemo(() => {
@@ -64,9 +74,9 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
     return {
       x1: xAt(prev.distancia_m), y1: yAt(prev.elevation),
       x2: xAt(p.distancia_m),    y2: yAt(p.elevation),
-      col: colorPendiente(pend),
+      col: esAgua ? color : colorPendiente(pend),
     };
-  }), [puntos, xAt, yAt]);
+  }), [puntos, xAt, yAt, esAgua, color]);
 
   // Interpola cota + pendiente local a una distancia dada
   const muestrear = useCallback((dist: number) => {
@@ -89,7 +99,7 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
     const t = Math.max(0, Math.min(1, (xSvg - PAD_L) / plotW));
     const dist = t * longitud_m;
     const { elev, pend } = muestrear(dist);
-    setHover({ x: xAt(dist), dist, elev, pend });
+    setRaton({ x: xAt(dist), dist, elev, pend });
     try {
       const pt = turf.along(line, dist / 1000, { units: 'kilometers' });
       const c = pt.geometry.coordinates;
@@ -97,16 +107,18 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
     } catch { /* ignora puntos fuera de rango */ }
   }, [line, longitud_m, muestrear, xAt, onHover]);
 
-  const handleLeave = useCallback(() => { setHover(null); onHover(null); }, [onHover]);
+  const handleLeave = useCallback(() => { setRaton(null); onHover(null); }, [onHover]);
+  const hover = raton ?? (posicion_m != null ? { x: xAt(posicion_m), dist: posicion_m, ...muestrear(posicion_m) } : null);
 
   // Ticks de cota (3 niveles)
   const ticks = [elev_min, (elev_min + elev_max) / 2, elev_max];
 
   return (
-    <div className="absolute left-0 right-0 bottom-0 z-[1150] no-print bg-white/96 backdrop-blur-sm border-t-2 border-ink-200 shadow-[0_-8px_24px_rgba(0,0,0,0.12)]">
+    <div className="absolute left-0 right-0 bottom-0 z-[1150] no-print bg-white/95 backdrop-blur-sm border-t-2 border-ink-200 shadow-[0_-8px_24px_rgba(0,0,0,0.12)]">
       {/* Header */}
       <div className="flex items-center justify-between px-3 py-1.5 border-b border-bone-200">
         <div className="flex items-center gap-2 min-w-0">
+          {acciones}
           <RouteIcon className="w-3.5 h-3.5 shrink-0" style={{ color }} />
           <span className="text-xs font-semibold text-ink-800 truncate">{nombre}</span>
           <span className="text-[10px] font-mono text-ink-700/55 shrink-0">
@@ -117,11 +129,11 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
           </span>
         </div>
         <div className="flex items-center gap-3 shrink-0">
-          <div className="hidden sm:flex items-center gap-2 text-[9px] text-ink-700/60">
+          {!esAgua && <div className="hidden sm:flex items-center gap-2 text-[9px] text-ink-700/60">
             <span className="flex items-center gap-1"><span className="w-2.5 h-1.5 rounded-sm inline-block" style={{ background: '#2E7D32' }} />&lt;8%</span>
             <span className="flex items-center gap-1"><span className="w-2.5 h-1.5 rounded-sm inline-block" style={{ background: '#F9A825' }} />8–15%</span>
             <span className="flex items-center gap-1"><span className="w-2.5 h-1.5 rounded-sm inline-block" style={{ background: '#C62828' }} />&gt;15%</span>
-          </div>
+          </div>}
           <button onClick={onClose} className="text-ink-700/40 hover:text-ink-800 transition-colors" title={t('Cerrar perfil')}>
             <X className="w-4 h-4" />
           </button>
@@ -173,17 +185,18 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose 
         {/* Tooltip flotante */}
         {hover && (
           <div
-            className="absolute top-1 pointer-events-none bg-ink-950 text-bone-50 rounded-md px-2 py-1 text-[10px] font-mono leading-tight shadow-lg"
+            className="absolute top-1 whitespace-nowrap pointer-events-none bg-ink-950 text-bone-50 rounded-md px-2 py-1 text-[10px] font-mono leading-tight shadow-lg"
             style={{ left: `calc(${(hover.x / W) * 100}% + 6px)`, transform: hover.x > W * 0.7 ? 'translateX(-100%)' : undefined }}
           >
             <div>{hover.dist >= 1000 ? `${formatearDecimales(hover.dist / 1000, 2, locale)} km` : `${Math.round(hover.dist)} m`}</div>
             <div className="text-sun-300">{t('{cota} m s.n.m.', { cota: formatearNumero(Math.round(hover.elev), locale) })}</div>
-            <div style={{ color: colorPendiente(hover.pend) }}>{t('{pend}% local', {
+            <div style={esAgua ? undefined : { color: colorPendiente(hover.pend) }}>{t('{pend}% local', {
               pend: formatearDecimales(hover.pend, 1, locale),
             })}</div>
           </div>
         )}
       </div>
+      {nota && <p className="px-3 pb-1.5 text-[10px] leading-snug text-ink-700/70">{nota}</p>}
     </div>
   );
 }

@@ -9404,14 +9404,37 @@ export const en: Catalogo = {
   'Cargando la imagen satelital…': 'Loading the satellite image…',
   'Levantando el relieve…': 'Building the terrain…',
   'Vista 3D': '3D view',
+  'el modelo de elevación': 'the elevation model',
+  'Seguir el agua':
+    'Follow the water',
+  'Tocá el terreno y se dibuja por dónde corre el agua':
+    'Tap the land to draw where the water runs',
+  'Primero calculá el relieve en Topografía':
+    'Run the terrain in Topography first',
+  'Ahí no hay relieve calculado. Tocá adentro del predio o cerca de su borde.':
+    'There is no terrain calculated there. Tap inside the site or close to its boundary.',
+  'Tocá un punto del terreno para ver por dónde corre el agua.':
+    'Tap a point on the land to see where the water runs.',
+  'Por dónde corre el agua':
+    'Where the water runs',
+  'Pausar el recorrido':
+    'Pause the run',
+  'Recorrer el cauce':
+    'Run along the channel',
+  'Sale del predio a los {distancia}.':
+    'It leaves the site at {distancia}.',
+  'Hoyas en el camino: {n}; la más honda tiene {profundidad} m y está a los {distancia}. Puede ser un bajo donde el agua se junta o un error del modelo: se resuelve yendo a verla.':
+    'Depressions along the way: {n}; the deepest is {profundidad} m, at {distancia}. It may be a low spot where water collects or an error in the model: go and look.',
+  'Cotas de {relieve}. Es un recorrido: no dice cuánta agua pasa ni a qué velocidad.':
+    'Elevations from {relieve}. This is a path: it does not say how much water flows or how fast.',
   'Girar': 'Rotate',
   'Volver al norte': 'Back to north',
   'Detener el giro': 'Stop rotating',
   'Giro automático': 'Rotate automatically',
   'Mostrar u ocultar lo dibujado en el plano': 'Show or hide what is drawn on the plan',
   'Plano': 'Plan',
-  'Girá e incliná con la ruedita del mouse apretada + arrastrar (o botón derecho) · arrastrá para desplazar · rueda para zoom · relieve: {relieve}, orientativo':
-    'Rotate and tilt by holding the mouse wheel + dragging (or right button) · drag to pan · wheel to zoom · terrain: {relieve}, indicative',
+  'Girá e incliná con la ruedita del mouse apretada + arrastrar (o botón derecho) · arrastrá para desplazar · rueda para zoom · el relieve que se ve sale de teselas globales y es sólo para mirar; el agua y las curvas, de {relieve}':
+    'Rotate and tilt by holding the mouse wheel + dragging (or right button) · drag to pan · wheel to zoom · the terrain you see comes from global tiles and is only for viewing; water and contours come from {relieve}',
   'No se pudo cargar el histórico de imágenes.': 'The image history could not be loaded.',
   'Cargando imágenes históricas…': 'Loading historical imagery…',
   'Imagen histórica': 'Historical image',

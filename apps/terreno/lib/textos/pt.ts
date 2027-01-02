@@ -10687,14 +10687,37 @@ export const pt: Catalogo = {
   'Cargando la imagen satelital…': 'Carregando a imagem de satélite…',
   'Levantando el relieve…': 'Erguendo o relevo…',
   'Vista 3D': 'Vista 3D',
+  'el modelo de elevación': 'o modelo de elevação',
+  'Seguir el agua':
+    'Seguir a água',
+  'Tocá el terreno y se dibuja por dónde corre el agua':
+    'Toque no terreno e aparece por onde a água corre',
+  'Primero calculá el relieve en Topografía':
+    'Primeiro calcule o relevo em Topografia',
+  'Ahí no hay relieve calculado. Tocá adentro del predio o cerca de su borde.':
+    'Aí não há relevo calculado. Toque dentro da propriedade ou perto do limite.',
+  'Tocá un punto del terreno para ver por dónde corre el agua.':
+    'Toque num ponto do terreno para ver por onde a água corre.',
+  'Por dónde corre el agua':
+    'Por onde a água corre',
+  'Pausar el recorrido':
+    'Pausar o percurso',
+  'Recorrer el cauce':
+    'Percorrer o curso d’água',
+  'Sale del predio a los {distancia}.':
+    'Sai da propriedade aos {distancia}.',
+  'Hoyas en el camino: {n}; la más honda tiene {profundidad} m y está a los {distancia}. Puede ser un bajo donde el agua se junta o un error del modelo: se resuelve yendo a verla.':
+    'Depressões no caminho: {n}; a mais funda tem {profundidad} m e fica aos {distancia}. Pode ser uma baixada onde a água se junta ou um erro do modelo: só indo até lá para saber.',
+  'Cotas de {relieve}. Es un recorrido: no dice cuánta agua pasa ni a qué velocidad.':
+    'Cotas de {relieve}. É um percurso: não diz quanta água passa nem a que velocidade.',
   'Girar': 'Girar',
   'Volver al norte': 'Voltar ao norte',
   'Detener el giro': 'Parar o giro',
   'Giro automático': 'Giro automático',
   'Mostrar u ocultar lo dibujado en el plano': 'Mostrar ou ocultar o que foi desenhado na planta',
   'Plano': 'Planta',
-  'Girá e incliná con la ruedita del mouse apretada + arrastrar (o botón derecho) · arrastrá para desplazar · rueda para zoom · relieve: {relieve}, orientativo':
-    'Gire e incline com a rodinha do mouse pressionada + arrastar (ou botão direito) · arraste para deslocar · rodinha para zoom · relevo: {relieve}, orientativo',
+  'Girá e incliná con la ruedita del mouse apretada + arrastrar (o botón derecho) · arrastrá para desplazar · rueda para zoom · el relieve que se ve sale de teselas globales y es sólo para mirar; el agua y las curvas, de {relieve}':
+    'Gire e incline com a rodinha do mouse pressionada + arrastar (ou botão direito) · arraste para deslocar · rodinha para zoom · o relevo que se vê vem de blocos globais e serve só para olhar; a água e as curvas, de {relieve}',
   'No se pudo cargar el histórico de imágenes.':
     'Não foi possível carregar o histórico de imagens.',
   'Cargando imágenes históricas…': 'Carregando imagens históricas…',

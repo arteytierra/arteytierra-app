@@ -32,7 +32,7 @@ import type { ResultadoSombras } from '@/lib/sombras';
 import type { ResultadoInsolacion } from '@/lib/insolacion';
 import type { ObjetoSombra } from '@/lib/objetosSombra';
 import type { ResultadoViewshed } from '@/lib/viewshed';
-import type { DatosEscorrentia } from '@/lib/escorrentias';
+import { estiloDeCurso, type DatosEscorrentia } from '@/lib/escorrentias';
 import type { DatosErosion } from '@/lib/erosion';
 import type { ResultadoSwales } from '@/lib/swales';
 import type { ResultadoCortafuegos } from '@/lib/cortafuegos';
@@ -540,14 +540,12 @@ function MapLeaflet({
 
         {/* ── Escorrentías ── */}
         {capas.escorrentias && datosEscorrentia && datosEscorrentia.cadenas.map((cadena, i) => {
-          const t = cadena.acum_max / datosEscorrentia.acum_max;
-          const weight = 1 + Math.round(t * 4);
-          const color  = t > 0.6 ? '#0D47A1' : t > 0.3 ? '#1976D2' : '#64B5F6';
+          const { color, grosor } = estiloDeCurso(cadena.acum_max, datosEscorrentia.acum_max);
           return (
             <Polyline
               key={`esc-${i}`}
               positions={cadena.puntos.map(p => [p.lat, p.lng] as LatLngTuple)}
-              pathOptions={{ color, weight, opacity: 0.75, interactive: false, lineCap: 'round', lineJoin: 'round' }}
+              pathOptions={{ color, weight: grosor, opacity: 0.75, interactive: false, lineCap: 'round', lineJoin: 'round' }}
             />
           );
         })}
