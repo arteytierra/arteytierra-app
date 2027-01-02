@@ -218,8 +218,8 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 - Los formularios se vacían cuando falla el envío.
 - La sala de clases en vivo se muestra y debería poder ocultarse.
 - ~~**Una cuenta Semilla en el satélite ve un error pelado.**~~ **Hecho el 02/01/2027**:
-  la bitácora dice qué plan lo trae y enlaza (`lib/faltaPlan.ts`). Falta verlo con una
-  cuenta Semilla.
+  la bitácora dice qué plan lo trae y enlaza (`lib/faltaPlan.ts`). Cerrado con un test
+  que le da a la pantalla lo que contestan las dos rutas de verdad a una cuenta Semilla.
 - **`terreno.limite_proyectos()` cuenta sin bloquear**: dos altas simultáneas
   pueden pasar el tope. Se arregla con el mismo bloqueo por cuenta que usa la
   0077. **La 0078 está escrita en el worktree `landform-planner-ideas-0c4720`, sin
@@ -549,8 +549,9 @@ Las del repo están en `CLAUDE.md`. Éstas salieron del trabajo diario y no est�
 - **De Sonnet 4.6 en adelante la API contesta 400 si el último turno es del asistente.**
   El del sitio agregaba uno con `{` para forzar el JSON, y por eso devolvía siempre el
   texto de emergencia. Arreglado el 02/01/2027 en `apps/web/lib/chatbot/decidir.ts`, que
-  también usan WhatsApp, Messenger e Instagram. Probado con respuestas de mentira: **falta
-  una pregunta de verdad en el chat del sitio**.
+  también usan WhatsApp, Messenger e Instagram. Probado con respuestas de mentira: una
+  pregunta de verdad espera a que **Jonatan cargue `CHAT_SITIO_ENABLED`** en Vercel. El
+  orquestador vio el 02/01/2027 que no existe en producción, y sin ella el chat no se dibuja.
 - **Los grises de 8, 9 y 10 px van en `text-ink-700/75` o más oscuros**, en toda acequia
   (903 corregidos el 02/01/2027; `paleta.test.ts` no deja volver atrás). Faltan nueve de
   8 y 10 px en `TormentaDock` y `LlenadoDock`, que esperan que Jonatan las mire: después
