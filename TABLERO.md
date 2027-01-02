@@ -92,7 +92,7 @@ La segunda sesión se cerró al 91 % de su ventana, con el tramo cerrado y nada
 sin publicar. Lo que hizo: panel arrastrable, semáforo de Keyline, GEM-15, la
 guía de primeros pasos, el inglés leído de corrido, el catálogo con lo nuevo y
 sus topes, y las migraciones **0075, 0076 y 0077 aplicadas** (la próxima libre
-es la 0078).
+es la 0079).
 
 **Lo único a medias es el satélite**, y arranca por Jonatan:
 
@@ -220,10 +220,11 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 - ~~**Una cuenta Semilla en el satélite ve un error pelado.**~~ **Hecho el 02/01/2027**:
   la bitácora dice qué plan lo trae y enlaza (`lib/faltaPlan.ts`). Cerrado con un test
   que le da a la pantalla lo que contestan las dos rutas de verdad a una cuenta Semilla.
-- **`terreno.limite_proyectos()` cuenta sin bloquear**: dos altas simultáneas
-  pueden pasar el tope. Se arregla con el mismo bloqueo por cuenta que usa la
-  0077. **La 0078 está escrita en el worktree `landform-planner-ideas-0c4720`, sin
-  commitear ni aplicar**: se publica y se aplica junta, con el sí de Jonatan.
+- ~~**`terreno.limite_proyectos()` cuenta sin bloquear**~~ **Hecho el 02/01/2027**: la
+  0078 cuenta las altas de una cuenta de a una. Aplicada en producción con el sí de
+  Jonatan, ensayada antes y comparada con el archivo. No se probaron dos altas a la vez.
+  **Trampa del ensayo:** en la base no hay ninguna cuenta con el cupo lleno, así que el
+  primero salió «bien» sin probar el rechazo; hubo que armar el caso en una tabla temporal.
 
 ---
 
@@ -306,14 +307,14 @@ Fechadas, para que nadie las vuelva a preguntar.
   tope no se suma; lo anotado sigue visible y se edita o borra. El número está en
   `ACEQUIA_BITACORA_SEMILLA` y en la migración 0077: cambiarlo pide otra.
   La 0077 está aplicada en producción y comparada con el archivo. La próxima
-  libre es la 0078; aplicarla se pregunta.
+  libre es la 0079; aplicarla se pregunta.
 
 ## Esperando una decisión de Jonatan
 
 Nada de esto avanza sin él. El detalle largo del producto está en
 `_research/PENDIENTES_AL_31_12_2026.md`, que al 01/01/2027 tiene **tres
 renglones vencidos**: dice que del inglés «sigue el glosario», que la próxima
-migración es la 0075 —son la 0078— y que falta cargar el satélite, que ya está.
+migración es la 0075 —son la 0079— y que falta cargar el satélite, que ya está.
 Acá va lo que cruza frentes.
 
 Lo que desbloquea más, en orden: **abrir acequia** (sacar `PORTON_LLAVE` o sumar

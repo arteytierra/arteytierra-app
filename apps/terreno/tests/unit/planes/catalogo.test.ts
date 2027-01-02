@@ -135,6 +135,9 @@ describe('catálogo de planes', () => {
     const cuerpo = sql.slice(sql.indexOf('CREATE OR REPLACE FUNCTION terreno.limite_proyectos()'));
     expect(cuerpo).toContain('lim := CASE plan_usuario');
     expect(cuerpo.indexOf('RETURN NEW;')).toBeLessThan(cuerpo.indexOf('lim := CASE plan_usuario'));
+    // Y bloquea antes de contar, o dos altas juntas pasan el tope.
+    expect(cuerpo.indexOf('pg_advisory_xact_lock')).toBeGreaterThan(0);
+    expect(cuerpo.indexOf('pg_advisory_xact_lock')).toBeLessThan(cuerpo.indexOf('SELECT count(*)'));
   });
 
   it('el informe con marca propia arranca en Profesional', () => {
