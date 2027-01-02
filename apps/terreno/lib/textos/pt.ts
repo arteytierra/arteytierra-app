@@ -10704,6 +10704,50 @@ export const pt: Catalogo = {
     '{m3} m³',
   '{pct} % de lo que cae':
     '{pct} % do que cai',
+  'Llenar la represa':
+    'Encher a barragem',
+  'La represa mes a mes, desde que se termina la obra':
+    'A barragem mês a mês, desde que a obra termina',
+  'Primero calculá la represa en la pestaña Represa, con el clima cargado':
+    'Primeiro calcule a barragem na aba Barragem, com o clima carregado',
+  'Llenado de la represa: entran {m3} m³':
+    'Enchimento da barragem: cabem {m3} m³',
+  'Cerrar el llenado':
+    'Fechar o enchimento',
+  'Faltan datos para la cuenta: revisá la cuenca de aporte y el coeficiente en la pestaña Represa.':
+    'Faltam dados para a conta: revise a bacia de contribuição e o coeficiente na aba Barragem.',
+  'Recién hecha':
+    'Recém-feita',
+  'Un año cualquiera':
+    'Um ano qualquer',
+  'Vacía, con años promedio, se llena en':
+    'Vazia, com anos médios, enche em',
+  'No se llena':
+    'Não enche',
+  '1 mes':
+    '1 mês',
+  'En {n} meses lo más que junta es el {pct} % de lo que entra.':
+    'Em {n} meses, o máximo que junta é {pct} % do que cabe.',
+  'La obra se termina en':
+    'A obra termina em',
+  'En el peor mes, {mes}, le queda':
+    'No pior mês, {mes}, sobram',
+  '{pct} % de lo que entra':
+    '{pct} % do que cabe',
+  'Pausar el llenado':
+    'Pausar o enchimento',
+  'Correr el llenado':
+    'Rodar o enchimento',
+  'Mes del llenado':
+    'Mês do enchimento',
+  'Fin de {mes}: {volumen} m³ ({pct} %). Entraron {aporte} m³; se fueron {perdida} m³ por evaporación e infiltración y {uso} m³ de consumo.':
+    'Fim de {mes}: {volumen} m³ ({pct} %). Entraram {aporte} m³; saíram {perdida} m³ por evaporação e infiltração e {uso} m³ de consumo.',
+  'Faltan {m3} m³ para lo que se consume.':
+    'Faltam {m3} m³ para o que se consome.',
+  'El agua no se dibuja: el relieve cargado no da la misma represa que la calculada. Volvé a calcularla en la pestaña Represa.':
+    'A água não é desenhada: o relevo carregado não dá a mesma barragem que a calculada. Calcule de novo na aba Barragem.',
+  'Son doce meses promedio repetidos: un año seco tarda más y uno lluvioso, menos. El consumo cuenta desde el primer mes. El borde del agua tiene la precisión del relieve y no sirve para replantear la obra.':
+    'São doze meses médios repetidos: um ano seco demora mais e um chuvoso, menos. O consumo conta desde o primeiro mês. A borda da água tem a precisão do relevo e não serve para locar a obra.',
   'De eso, {obras} m³ los frenan las obras; el resto lo absorbe el suelo.':
     'Disso, {obras} m³ são retidos pelas obras; o resto o solo absorve.',
   'Sin contar las obras: sólo lo que absorbe el suelo.':

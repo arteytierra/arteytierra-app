@@ -9421,6 +9421,50 @@ export const en: Catalogo = {
     '{m3} m³',
   '{pct} % de lo que cae':
     '{pct}% of what falls',
+  'Llenar la represa':
+    'Fill the pond',
+  'La represa mes a mes, desde que se termina la obra':
+    'The pond month by month, from the day it is built',
+  'Primero calculá la represa en la pestaña Represa, con el clima cargado':
+    'First calculate the pond in the Ponds tab, with climate loaded',
+  'Llenado de la represa: entran {m3} m³':
+    'Filling the pond: it holds {m3} m³',
+  'Cerrar el llenado':
+    'Close the filling view',
+  'Faltan datos para la cuenta: revisá la cuenca de aporte y el coeficiente en la pestaña Represa.':
+    'Some data is missing: check the contributing watershed and the coefficient in the Ponds tab.',
+  'Recién hecha':
+    'Newly built',
+  'Un año cualquiera':
+    'Any given year',
+  'Vacía, con años promedio, se llena en':
+    'Starting empty, in average years, it fills in',
+  'No se llena':
+    'It does not fill',
+  '1 mes':
+    '1 month',
+  'En {n} meses lo más que junta es el {pct} % de lo que entra.':
+    'In {n} months, the most it collects is {pct}% of what it holds.',
+  'La obra se termina en':
+    'Construction ends in',
+  'En el peor mes, {mes}, le queda':
+    'In the worst month, {mes}, it is down to',
+  '{pct} % de lo que entra':
+    '{pct}% of what it holds',
+  'Pausar el llenado':
+    'Pause the filling',
+  'Correr el llenado':
+    'Play the filling',
+  'Mes del llenado':
+    'Filling month',
+  'Fin de {mes}: {volumen} m³ ({pct} %). Entraron {aporte} m³; se fueron {perdida} m³ por evaporación e infiltración y {uso} m³ de consumo.':
+    'End of {mes}: {volumen} m³ ({pct}%). {aporte} m³ came in; {perdida} m³ were lost to evaporation and seepage and {uso} m³ were used.',
+  'Faltan {m3} m³ para lo que se consume.':
+    '{m3} m³ short of what is used.',
+  'El agua no se dibuja: el relieve cargado no da la misma represa que la calculada. Volvé a calcularla en la pestaña Represa.':
+    'The water is not drawn: the loaded terrain does not give the same pond as the calculated one. Recalculate it in the Ponds tab.',
+  'Son doce meses promedio repetidos: un año seco tarda más y uno lluvioso, menos. El consumo cuenta desde el primer mes. El borde del agua tiene la precisión del relieve y no sirve para replantear la obra.':
+    'These are twelve average months repeated: a dry year takes longer, a wet one less. Use counts from the first month. The water line is only as accurate as the terrain data and is not suitable for staking out the work.',
   'De eso, {obras} m³ los frenan las obras; el resto lo absorbe el suelo.':
     'Of that, the earthworks hold back {obras} m³; the soil absorbs the rest.',
   'Sin contar las obras: sólo lo que absorbe el suelo.':

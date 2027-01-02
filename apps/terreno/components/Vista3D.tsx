@@ -9,7 +9,7 @@
  */
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { X, Loader2, Mountain, Layers, Compass, RotateCw, Pause, Droplets, CloudRain } from 'lucide-react';
+import { X, Loader2, Mountain, Layers, Compass, RotateCw, Pause, Droplets, CloudRain, Waves, type LucideIcon } from 'lucide-react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Mojon } from '@/lib/types';
@@ -17,8 +17,10 @@ import { construirVectores3D, type DatosVectores } from '@/lib/vectores3d';
 import type { DatosShader } from '@/lib/shaders';
 import { useSeguirAgua } from '@/hooks/useSeguirAgua';
 import { useTormenta, type DatosTormenta } from '@/hooks/useTormenta';
+import { useLlenado } from '@/hooks/useLlenado';
 import { RecorridoAguaDock } from './RecorridoAguaDock';
 import { TormentaDock } from './TormentaDock';
+import { LlenadoDock } from './LlenadoDock';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
@@ -29,6 +31,22 @@ interface Props extends DatosVectores, DatosTormenta {
   /** Zoom máximo con imagen satelital real en esta zona. */
   zoomSatelital?: number;
   onClose: () => void;
+}
+
+function BotonModo({ Icono, rotulo, ayuda, activo, disponible, onClick }: {
+  Icono: LucideIcon; rotulo: string; ayuda: string; activo: boolean; disponible: boolean; onClick: () => void;
+}) {
+  return (
+    <button onClick={onClick} disabled={!disponible} aria-pressed={activo} title={ayuda}
+      className={`flex items-center gap-1.5 text-[11px] whitespace-nowrap rounded-full px-3 py-1.5 border backdrop-blur transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+        activo
+          ? 'bg-sun-400/90 border-sun-400 text-ink-900'
+          : 'bg-ink-900/80 border-bone-50/15 text-bone-50/80 hover:bg-ink-900'
+      }`}>
+      <Icono className="w-3.5 h-3.5" />
+      {rotulo}
+    </button>
+  );
 }
 
 export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
@@ -65,6 +83,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
   const agua = useSeguirAgua({ mapRef, listo: estiloListo, datosShader, datosEscorrentia });
   const tormenta = useTormenta({ mapRef, listo: estiloListo, mojones, datosShader, datosEscorrentia, hidro, swales, represa, espejo });
   // Siguiendo el agua se ven las escorrentías aunque en el plano estén apagadas: son la referencia.
+  const llenado = useLlenado({ mapRef, listo: estiloListo, datosShader, represa, espejo });
   const capasVistas = useMemo(
     // Con la tormenta andando, el agua que se ve es la suya.
     () => (capas && (agua.activo || tormenta.activo) ? { ...capas, escorrentias: agua.activo } : capas), [agua.activo, tormenta.activo, capas]);
@@ -444,33 +463,6 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
           }`}>
           {orbita ? <Pause className="w-3.5 h-3.5" /> : <RotateCw className="w-3.5 h-3.5" />}
         </button>
-        <span className="text-bone-50/40 text-xs">·</span>
-        <button
-          onClick={() => { tormenta.apagar(); agua.alternar(); }}
-          disabled={!agua.disponible}
-          aria-pressed={agua.activo}
-          title={agua.disponible ? t('Tocá el terreno y se dibuja por dónde corre el agua') : t('Primero calculá el relieve en Topografía')}
-          className={`flex items-center gap-1.5 text-[11px] whitespace-nowrap rounded-full px-2 py-1 border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
-            agua.activo
-              ? 'bg-sun-400/90 border-sun-400 text-ink-900'
-              : 'bg-bone-50/10 border-bone-50/20 text-bone-50/80 hover:bg-bone-50/20'
-          }`}>
-          <Droplets className="w-3.5 h-3.5" />
-          {t('Seguir el agua')}
-        </button>
-        <button
-          onClick={() => { if (agua.activo) agua.alternar(); tormenta.alternar(); }}
-          disabled={!tormenta.disponible}
-          aria-pressed={tormenta.activo}
-          title={tormenta.disponible ? t('La tormenta de diseño sobre el predio, con y sin obras') : t('Primero calculá el relieve en Topografía')}
-          className={`flex items-center gap-1.5 text-[11px] whitespace-nowrap rounded-full px-2 py-1 border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
-            tormenta.activo
-              ? 'bg-sun-400/90 border-sun-400 text-ink-900'
-              : 'bg-bone-50/10 border-bone-50/20 text-bone-50/80 hover:bg-bone-50/20'
-          }`}>
-          <CloudRain className="w-3.5 h-3.5" />
-          {t('Tormenta')}
-        </button>
         {vectores.total > 0 && (
           <>
             <span className="text-bone-50/40 text-xs">·</span>
@@ -491,6 +483,19 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
         )}
       </div>
 
+      {/* Lo que hace correr el agua. De a uno: los tres usan el pie de la pantalla. */}
+      <div className="absolute top-16 right-3 flex flex-col items-end gap-1.5">
+        <BotonModo Icono={Droplets} rotulo={t('Seguir el agua')} activo={agua.activo} disponible={agua.disponible}
+          ayuda={agua.disponible ? t('Tocá el terreno y se dibuja por dónde corre el agua') : t('Primero calculá el relieve en Topografía')}
+          onClick={() => { tormenta.apagar(); llenado.apagar(); agua.alternar(); }} />
+        <BotonModo Icono={CloudRain} rotulo={t('Tormenta')} activo={tormenta.activo} disponible={tormenta.disponible}
+          ayuda={tormenta.disponible ? t('La tormenta de diseño sobre el predio, con y sin obras') : t('Primero calculá el relieve en Topografía')}
+          onClick={() => { if (agua.activo) agua.alternar(); llenado.apagar(); tormenta.alternar(); }} />
+        <BotonModo Icono={Waves} rotulo={t('Llenar la represa')} activo={llenado.activo} disponible={llenado.disponible}
+          ayuda={llenado.disponible ? t('La represa mes a mes, desde que se termina la obra') : t('Primero calculá la represa en la pestaña Represa, con el clima cargado')}
+          onClick={() => { if (agua.activo) agua.alternar(); tormenta.apagar(); llenado.alternar(); }} />
+      </div>
+
       {agua.activo && !agua.recorrido && (
         <p className="absolute top-16 left-1/2 -translate-x-1/2 bg-ink-900/80 backdrop-blur rounded-full px-4 py-1.5 border border-bone-50/15 text-bone-50 text-[11px] pointer-events-none">
           {agua.sinRelieve
@@ -508,6 +513,8 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
       {tormenta.activo && hidro && (
         <TormentaDock tormenta={tormenta} hidro={hidro} represaNoCuenta={!!represa?.sobre_muro} />
       )}
+
+      {llenado.activo && represa && <LlenadoDock llenado={llenado} represa={represa} />}
 
       {/* Cerrar */}
       <button onClick={onClose}

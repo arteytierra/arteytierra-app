@@ -16,6 +16,7 @@
  */
 import type { Aviso } from './aviso';
 import type { FuenteRelieve, GrillaElevacion } from './grillaElevacion';
+import type { Confianza } from './hidrologiaPredio';
 import { KC_ESPEJO_SOMERO } from './represaDiseno';
 
 export interface MesRepresa {
@@ -113,6 +114,8 @@ export interface RepresaResumen {
   aporte_anual_m3:   number;
   /** Sólo si el nivel elegido no se alcanza con el muro. */
   sobre_muro?:       NivelSobreMuro;
+  /** Con qué se simuló, para llenarla en la Vista 3D. Falta en lo guardado antes de enero de 2027. */
+  llenado?:          { params: ParamsRepresa; nivel_m: number; confianza: Confianza };
 }
 
 /**
@@ -280,17 +283,50 @@ export interface ParamsRepresa {
 
 const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
+/**
+ * Un mes del balance: con cuánta agua termina la represa si empezó con `vol`.
+ *
+ * `volumen` va sin redondear, para encadenar meses; `mes` es lo que se muestra.
+ */
+export function balanceDelMes(p: ParamsRepresa, m: number, vol: number): { volumen: number; mes: MesRepresa } {
+  const cap = p.capacidad_m3;
+  const md = p.meses[m]!;
+  const dias = DIAS_MES[m]!;
+  const propio = p.factorEvap_mensual?.length === 12 ? p.factorEvap_mensual[m] : undefined;
+  const fEvap = Number.isFinite(propio) ? propio as number : p.factorEvap ?? KC_ESPEJO_SOMERO;
+
+  // Superficie efectiva del espejo, proporcional al llenado (aprox).
+  const areaEf = p.area_espejo_m2 * (cap > 0 ? Math.min(1, vol / cap) : 0);
+
+  const aporte  = p.cuencaArea_m2 * (md.precip_mm / 1000) * p.coefEscorrentia;
+  const evap    = areaEf * (md.etp_mm / 1000) * fEvap;
+  const infiltr = areaEf * (p.infiltracion_mm_dia * dias / 1000);
+  const demanda = demandaDelMes(p.demanda_m3_mes, m);
+
+  let v = vol + aporte - evap - infiltr - demanda;
+  let derrame = 0, deficit = 0;
+  if (v > cap) { derrame = v - cap; v = cap; }
+  if (v < 0)   { deficit = -v; v = 0; }
+
+  return {
+    volumen: v,
+    mes: {
+      mes: m,
+      volumen_m3:  Math.round(v),
+      llenado_pct: Math.round((v / cap) * 100),
+      aporte_m3:   Math.round(aporte),
+      evap_m3:     Math.round(evap),
+      factor_evap: fEvap,
+      infiltr_m3:  Math.round(infiltr),
+      demanda_m3:  Math.round(demanda),
+      deficit_m3:  Math.round(deficit),
+      derrame_m3:  Math.round(derrame),
+    },
+  };
+}
+
 export function simularRepresaAnual(p: ParamsRepresa): ResultadoRepresa | null {
   if (p.capacidad_m3 <= 0 || p.meses.length !== 12) return null;
-
-  const mensual = p.factorEvap_mensual;
-  const fEvapMes = (m: number): number => {
-    if (mensual && mensual.length === 12) {
-      const v = mensual[m];
-      if (Number.isFinite(v)) return v as number;
-    }
-    return p.factorEvap ?? KC_ESPEJO_SOMERO;
-  };
   const cap = p.capacidad_m3;
 
   // Itera 3 ciclos anuales para converger; guarda el último.
@@ -300,37 +336,9 @@ export function simularRepresaAnual(p: ParamsRepresa): ResultadoRepresa | null {
   for (let año = 0; año < 3; año++) {
     ciclo = [];
     for (let m = 0; m < 12; m++) {
-      const md = p.meses[m]!;
-      const dias = DIAS_MES[m]!;
-
-      // Superficie efectiva del espejo, proporcional al llenado (aprox).
-      const llenado = cap > 0 ? Math.min(1, vol / cap) : 0;
-      const areaEf = p.area_espejo_m2 * llenado;
-
-      const aporte  = p.cuencaArea_m2 * (md.precip_mm / 1000) * p.coefEscorrentia;
-      const fEvap   = fEvapMes(m);
-      const evap    = areaEf * (md.etp_mm / 1000) * fEvap;
-      const infiltr = areaEf * (p.infiltracion_mm_dia * dias / 1000);
-      const demanda = demandaDelMes(p.demanda_m3_mes, m);
-
-      let v = vol + aporte - evap - infiltr - demanda;
-      let derrame = 0, deficit = 0;
-      if (v > cap) { derrame = v - cap; v = cap; }
-      if (v < 0)   { deficit = -v; v = 0; }
-
-      vol = v;
-      ciclo.push({
-        mes: m,
-        volumen_m3:  Math.round(v),
-        llenado_pct: Math.round((v / cap) * 100),
-        aporte_m3:   Math.round(aporte),
-        evap_m3:     Math.round(evap),
-        factor_evap: fEvap,
-        infiltr_m3:  Math.round(infiltr),
-        demanda_m3:  Math.round(demanda),
-        deficit_m3:  Math.round(deficit),
-        derrame_m3:  Math.round(derrame),
-      });
+      const r = balanceDelMes(p, m, vol);
+      vol = r.volumen;
+      ciclo.push(r.mes);
     }
   }
 

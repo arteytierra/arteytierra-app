@@ -282,6 +282,7 @@ const TRADUCIDOS = [
   'components/Vista3D.tsx',
   'components/RecorridoAguaDock.tsx',
   'components/TormentaDock.tsx',
+  'components/LlenadoDock.tsx',
   'components/VistaHistorica.tsx',
   'components/mapa/OverlaysCaptura.tsx',
   'components/mapa/RodeoEditor.tsx',

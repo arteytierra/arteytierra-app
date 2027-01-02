@@ -129,7 +129,7 @@ export interface ResultadoMuro {
   advertencias:     Aviso[];
 }
 
-function puntoEnPoligono(lat: number, lng: number, poly: Array<{ lat: number; lng: number }>): boolean {
+export function puntoEnPoligono(lat: number, lng: number, poly: Array<{ lat: number; lng: number }>): boolean {
   let dentro = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
     const xi = poly[i]!.lng, yi = poly[i]!.lat;

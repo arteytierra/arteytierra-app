@@ -33,7 +33,7 @@ frente. La rutina está en la skill `orquestador`.
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
 | **Chatbot** | `apps/chatbot` | Idle desde el 29/12. |
-| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Sesión activa desde el 02/01/2027.** Orden: 4 y 3 (hechas), 8, 5, 6, 7. |
+| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Sesión activa desde el 02/01/2027.** Orden: 4, 3 y 8 (hechas), 5, 6, 7. |
 | **Orquestador** | checkout principal, `main` | Esta sesión. No escribe código. |
 
 Worktrees viejos que **nadie está usando pero tienen commits sin mergear**:
@@ -417,7 +417,22 @@ tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
    Días a 1 semana.
 7. **Pines del modelo como pendientes de la bitácora** para después de la lluvia.
    1 semana.
-8. **Llenado de la represa en el tiempo**, en 3D. 1 semana.
+8. **Llenado de la represa en el tiempo** — **hecho el 02/01/2027.** «Llenar la
+   represa» en la Vista 3D: en cuántos meses se llena recién hecha y vacía, según
+   el mes en que se termina la obra, o cómo le va en un año cualquiera; el agua sube
+   mes a mes sobre el terreno. Motor en `lib/llenadoRepresa.ts`, con el mismo
+   balance que el panel. Visto en local con una represa de prueba; **falta que
+   Jonatan lo mire en `/mapa`**. Lo que hay que saber:
+   - **Los proyectos guardados antes de hoy muestran el botón apagado** hasta que se
+     abra la pestaña Represa: la simulación no guardaba con qué se había hecho.
+   - Son meses promedio repetidos: un año seco tarda más. Lo dice el pie.
+   - **El agua se pinta sobre el terreno y no como un plano a su cota**: el relieve que
+     se ve no es el de la cuenta, y un plano quedaría corrido. Si el relieve cargado
+     no da la misma represa (más de 1,5 veces de diferencia) no se dibuja y se avisa.
+   - Los tres modos del agua pasaron a una columna abajo de «Cerrar»: en la barra de
+     arriba ya no entraban.
+   - Al preguntarle al dominio, comparar la **fecha** del deployment con la del
+     commit: que el id haya cambiado no alcanza, puede ser otro anterior.
 
 Lo más cerca que se estuvo: el 31/12 entró el relieve nacional de Uruguay
 (IDEUY) y quedó conectada la importación de relieve propio —dron, estación

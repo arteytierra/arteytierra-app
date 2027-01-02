@@ -7,7 +7,7 @@ import { obtenerGrillaDensa, grillaDesdeShader, type GrillaElevacion } from '@/l
 import { calcularEmbalse, rangoElevacionPoligono, dimensionarMuro, perfilDeEje, balanceTierra, type ResultadoEmbalse } from '@/lib/cutfill';
 import {
   avisosNivelSobreMuro, avisoOtroRelieve, nivelDeArranque, nivelEnElEspejo, relieveDeRepresa, simularRepresaAnual, MESES_NOMBRE, PASO_NIVEL_M,
-  type NivelSobreMuro, type RelieveDeRepresa, type RepresaResumen, type RepresaInputs,
+  type NivelSobreMuro, type RelieveDeRepresa, type ParamsRepresa, type RepresaResumen, type RepresaInputs,
 } from '@/lib/represa';
 import { yaArchivada, resumenRepresa, porEficiencia, type RepresaGuardada, type FichaRepresa } from '@/lib/represasGuardadas';
 import { anchoCorona, taludesSugeridos, claseSueloSugerida, evaluar, type Recomendacion } from '@/lib/criterios';
@@ -1433,7 +1433,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
       {rango && nivel !== null && res ? (
         <RepresaSimSection
           seccion={seccion}
-          res={res} datosClima={datosClima} cuencaHa={cuencaMuro?.area_ha ?? cuencaHa}
+          res={res} nivel={nivel} datosClima={datosClima} cuencaHa={cuencaMuro?.area_ha ?? cuencaHa}
           grupoHidro={grupoHidro} expansivo={expansivo} texturaSuelo={texturaSuelo} fuenteDem={grilla?.fuente ?? null} pasoFuenteDemM={grilla?.paso_fuente_m ?? null}
           relieve={muestreoRelieve} sobreMuro={sobreMuro} onResumen={recibirResumen}
           rodeo={rodeo} onRodeo={onRodeo}
@@ -1459,12 +1459,12 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
 
 function RepresaSimSection({
   seccion,
-  res, datosClima, cuencaHa, grupoHidro = null, expansivo = null, texturaSuelo = null, fuenteDem = null, pasoFuenteDemM = null, relieve = null, sobreMuro, onResumen,
+  res, nivel, datosClima, cuencaHa, grupoHidro = null, expansivo = null, texturaSuelo = null, fuenteDem = null, pasoFuenteDemM = null, relieve = null, sobreMuro, onResumen,
   rodeo, onRodeo, cobertura, onCobertura, coef, onCoef, ha, onHa, seep, onSeep,
   coefAnualPredio, composicionPredio, coefGuardado,
 }: {
   seccion: SeccionRepresa;
-  res: ResultadoEmbalse; datosClima: DatosClima | null; cuencaHa: number | null; grupoHidro?: GrupoHidro | null;
+  res: ResultadoEmbalse; nivel: number; datosClima: DatosClima | null; cuencaHa: number | null; grupoHidro?: GrupoHidro | null;
   expansivo?: SueloExpansivo | null;
   texturaSuelo?: { arcilla_pct: number; arena_pct: number } | null;
   fuenteDem?: DatosShader['fuente'] | null;
@@ -1553,9 +1553,9 @@ function RepresaSimSection({
     temp_mensual_c: datosClima ? datosClima.meses.map(m => m.tmean_c) : null,
   }), [res.prof_media_m, datosClima]);
 
-  const sim = useMemo(() => {
+  const params = useMemo<ParamsRepresa | null>(() => {
     if (!datosClima) return null;
-    return simularRepresaAnual({
+    return {
       capacidad_m3:        res.volumen_m3,
       area_espejo_m2:      res.area_inundada_m2,
       cuencaArea_m2:       (parseFloat(ha) || 0) * 10000,
@@ -1564,23 +1564,9 @@ function RepresaSimSection({
       demanda_m3_mes:      demandaMeses ?? demandaConstante,
       infiltracion_mm_dia: parseFloat(seep) || 0,
       factorEvap_mensual:  factorEspejo.factor_mensual,
-    });
+    };
   }, [res, datosClima, ha, coef, demandaMeses, demandaConstante, seep, factorEspejo]);
-
-  // Emite el resumen hacia arriba, para el informe y para lo que se guarda.
-  const resumen: RepresaResumen | null = useMemo(() => sim ? {
-    capacidad_m3:      res.volumen_m3,
-    cuenca_ha:         parseFloat(ha) || 0,
-    demanda_m3_mes:    demanda,
-    ...(mesPico ? { demanda_m3_mes_max: mesPico.m3, mes_demanda_max: mesPico.mes } : {}),
-    confiabilidad_pct: sim.confiabilidad_pct,
-    aguanta:           sim.aguanta,
-    volumen_min_m3:    sim.volumen_min_m3,
-    mes_critico:       sim.mes_critico,
-    aporte_anual_m3:   sim.aporte_anual_m3,
-    ...(sobreMuro ? { sobre_muro: sobreMuro } : {}),
-  } : null, [sim, res.volumen_m3, ha, demanda, mesPico, sobreMuro]);
-  useEffect(() => { onResumen?.(resumen); }, [resumen, onResumen]);
+  const sim = useMemo(() => (params ? simularRepresaAnual(params) : null), [params]);
 
   // El área de aporte cuenta como calculada mientras siga siendo la que trajo
   // el relieve (B2 o el muro); si la tocaste a mano, el llenado es tu supuesto.
@@ -1595,6 +1581,22 @@ function RepresaSimSection({
     fuenteDem, pasoFuenteDemM,
     relieve,
   }), [datosClima, res.area_inundada_m2, ha, cuencaHa, seep, grupoHidro, expansivo, sobreMuro, fuenteDem, pasoFuenteDemM, relieve]);
+
+  // Emite el resumen hacia arriba, para el informe y para lo que se guarda.
+  const resumen: RepresaResumen | null = useMemo(() => sim ? {
+    capacidad_m3:      res.volumen_m3,
+    cuenca_ha:         parseFloat(ha) || 0,
+    demanda_m3_mes:    demanda,
+    ...(mesPico ? { demanda_m3_mes_max: mesPico.m3, mes_demanda_max: mesPico.mes } : {}),
+    confiabilidad_pct: sim.confiabilidad_pct,
+    aguanta:           sim.aguanta,
+    volumen_min_m3:    sim.volumen_min_m3,
+    mes_critico:       sim.mes_critico,
+    aporte_anual_m3:   sim.aporte_anual_m3,
+    ...(sobreMuro ? { sobre_muro: sobreMuro } : {}),
+    ...(params ? { llenado: { params, nivel_m: nivel, confianza: salud } } : {}),
+  } : null, [sim, params, nivel, salud, res.volumen_m3, ha, demanda, mesPico, sobreMuro]);
+  useEffect(() => { onResumen?.(resumen); }, [resumen, onResumen]);
 
   return (
     <div className={seccion === 'embalse' ? 'hidden' : 'space-y-2'}>
