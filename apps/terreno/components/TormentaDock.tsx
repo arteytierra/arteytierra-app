@@ -124,7 +124,7 @@ export function TormentaDock({ tormenta, hidro, represaNoCuenta }: Props) {
         </div>
       </div>
 
-      <p className="px-3 pb-2 text-[9px] text-ink-700/65 leading-snug">
+      <p className="px-3 pb-2 text-[9px] text-ink-700/75 leading-snug">
         {t('Cuenta sólo la lluvia que cae adentro: si una ladera vecina descarga en tus obras, les queda menos lugar y el número baja. Cómo se reparte la lluvia en el día es un supuesto. No dice caudales ni a qué hora llega el agua, y no sirve para dimensionar un vertedero.')}
       </p>
     </div>

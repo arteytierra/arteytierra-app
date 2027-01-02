@@ -100,7 +100,7 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
       </span>
       <input type="range" min={min} max={max} step={step} value={value}
         onChange={e => onChange(+e.target.value)} className="w-full accent-green-800 mt-1" />
-      <span className="text-[9px] text-ink-700/45 leading-tight block">{ayuda}</span>
+      <span className="text-[9px] text-ink-700/75 leading-tight block">{ayuda}</span>
     </label>
   );
 }
@@ -110,7 +110,7 @@ function Stat({ n, u }: { n: number; u: string }) {
   return (
     <div className="rounded-md bg-white/70 py-1.5">
       <div className="text-[15px] font-bold text-green-900 tabular-nums leading-none">{formatearNumero(n, locale)}</div>
-      <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
+      <div className="text-[9px] text-ink-700/75 mt-0.5">{u}</div>
     </div>
   );
 }

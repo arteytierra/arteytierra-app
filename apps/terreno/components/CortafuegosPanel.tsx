@@ -52,7 +52,7 @@ export function CortafuegosPanel({ topoLista, cortafuegos, onGenerar, onColocar,
             </span>
             <input type="range" min={3} max={30} step={1} value={anchoM}
               onChange={e => setAnchoM(+e.target.value)} className="w-full accent-orange-700 mt-1" />
-            <span className="text-[9px] text-ink-700/45 leading-tight block">
+            <span className="text-[9px] text-ink-700/75 leading-tight block">
               {t('Según combustible y pendiente: 4–8 m en pastizal, 10–20 m en monte.')}
             </span>
           </label>
@@ -93,7 +93,7 @@ function Stat({ n, u }: { n: number; u: string }) {
   return (
     <div className="rounded-md bg-white/70 py-1.5">
       <div className="text-[15px] font-bold text-orange-800 tabular-nums leading-none">{formatearNumero(n, locale)}</div>
-      <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
+      <div className="text-[9px] text-ink-700/75 mt-0.5">{u}</div>
     </div>
   );
 }

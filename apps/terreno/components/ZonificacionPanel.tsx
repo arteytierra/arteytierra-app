@@ -262,7 +262,7 @@ function ZonaRow({
         <span className="w-3 h-3 rounded-sm shrink-0 border border-black/10" style={{ background: colorActual }} />
         <div className="flex-1 min-w-0">
           <p className="text-xs font-medium text-ink-900 truncate">{zona.nombre}</p>
-          <p className="text-[9px] text-ink-700/50">
+          <p className="text-[9px] text-ink-700/75">
             {t('{area} ha · {vertices} vértices', {
               area: formatearDecimales(zona.area_ha, 4, locale), vertices: zona.vertices.length,
             })}

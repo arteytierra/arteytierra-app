@@ -787,7 +787,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
         >
           <PenLine className="w-3.5 h-3.5" /> {t('Dibujar espejo de agua')}
         </button>
-        <p className="text-[9px] text-ink-700/50 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {t('Los sitios sugeridos dejan un pin donde iría el muro: dibujá el espejo alrededor de ese pin, siguiendo las curvas de nivel.')}
         </p>
       </Paso>
@@ -871,7 +871,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                 );
               })}
             </div>
-            <p className="text-[9px] text-ink-700/50 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Es el lado que vas a cerrar: el cuello de botella entre las laderas. Pasá el mouse por encima para verlo en el mapa.')}
               {muroSugerido === null && <> {t('Las cotas aparecen después de calcular, o si ya pasaste por Topografía.')}</>}
             </p>
@@ -881,7 +881,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
             {!!comparacionLados?.lectura.length && (
               <div className="rounded-lg border border-moss-200 bg-moss-50/60 px-2.5 py-1.5 space-y-1">
                 <p className="text-[9px] text-ink-700/75 leading-relaxed">{comparacionLados.lectura.map(a => oracion(a)).join(' ')}</p>
-                <p className="text-[9px] text-ink-700/45 leading-relaxed">
+                <p className="text-[9px] text-ink-700/75 leading-relaxed">
                   {tr('*m³/m³* es la relación de almacenamiento: agua embalsada sobre tierra movida, con el muro en los mínimos publicados y el vaso que encuentra el terreno. Es el mismo número que más abajo figura como «eficiencia del sitio», calculado antes de elegir. Por debajo de {umbral} el cierre se porta como una presa de ladera, que es la posición menos eficiente del paisaje.', {
                     umbral: RELACION_LADERA,
                   }, texto => <b>{texto}</b>)}
@@ -892,7 +892,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
               <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed">{oracion(a)}</p>
             ))}
             {comparacionLados && comparacionLados.candidatos.some(c => c.descartado) && (
-              <details className="text-[9px] text-ink-700/55">
+              <details className="text-[9px] text-ink-700/75">
                 <summary className="cursor-pointer select-none hover:text-ink-700">
                   {t('Por qué algunos lados no sirven')}
                 </summary>
@@ -918,7 +918,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
           {cargando ? t('Calculando…') : t('Calcular embalse')}
         </button>
         {(!sel || muroIdx === null) && (
-          <p className="text-[9px] text-ink-700/45 text-center">
+          <p className="text-[9px] text-ink-700/75 text-center">
             {poligonos.length === 0
               ? t('Falta el espejo (paso 1).')
               : !sel
@@ -948,7 +948,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
             const existe = poligonos.some(pg => pg.id === g.inputs.poligonoId);
             return (
               <div key={g.id} className="flex items-start gap-2 border-t border-bone-100 pt-2 first:border-0 first:pt-0">
-                <span className={`shrink-0 mt-0.5 w-3.5 text-center text-[9px] font-mono font-bold ${i === 0 && g.ficha.viable && !g.ficha.sobre_muro ? 'text-moss-700' : 'text-ink-700/35'}`}>
+                <span className={`shrink-0 mt-0.5 w-3.5 text-center text-[9px] font-mono font-bold ${i === 0 && g.ficha.viable && !g.ficha.sobre_muro ? 'text-moss-700' : 'text-ink-700/75'}`}>
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -957,8 +957,8 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                     {!g.ficha.viable && <span className="text-clay-700 font-normal"> · {t('el balance no cierra')}</span>}
                     {g.ficha.sobre_muro && <span className="text-clay-700 font-normal"> · {t('el muro no retiene ese nivel')}</span>}
                   </p>
-                  <p className="text-[9px] text-ink-700/55 leading-tight">{traducirAviso(t, resumenRepresa(g))}</p>
-                  <p className="text-[9px] text-ink-700/40 leading-tight">
+                  <p className="text-[9px] text-ink-700/75 leading-tight">{traducirAviso(t, resumenRepresa(g))}</p>
+                  <p className="text-[9px] text-ink-700/75 leading-tight">
                     {[
                       g.poligonoNombre,
                       t('nivel {metros} m', { metros: formatearHasta(g.ficha.nivel_m, 1, locale) }),
@@ -984,7 +984,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
               </div>
             );
           })}
-          <p className="text-[9px] text-ink-700/40 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {t('Ordenadas por agua embalsada sobre tierra movida: la primera es la que mejor paga el movimiento de suelo, que no siempre es la más grande. Abrir una repone sus parámetros y la vuelve a calcular.')}
           </p>
         </div>
@@ -1023,7 +1023,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
 
           {/* Unidad en que se lee el agua embalsada */}
           <div className="flex items-center gap-1.5">
-            <span className="text-[9px] text-ink-700/50 mr-auto">{t('Mostrar el agua en')}</span>
+            <span className="text-[9px] text-ink-700/75 mr-auto">{t('Mostrar el agua en')}</span>
             {UNIDADES_VOLUMEN.map(u => (
               <button
                 key={u.id}
@@ -1131,7 +1131,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                   se hacía— hacía leer la base más ancha como si fuera el ancho
                   del muro en todo su largo. */}
               {muro.perfilUsado ? (
-                <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
+                <p className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1">
                   <Info className="w-3 h-3 shrink-0 mt-0.5 text-moss-700/50" />
                   {t('El muro se calcula punto por punto sobre el perfil del terreno bajo el eje elegido, no como un prisma de altura constante: por eso hay un máximo y un promedio. El volumen del terraplén es la integral de la sección a lo largo del eje.')}
                 </p>
@@ -1187,12 +1187,12 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                     <span>{formatearNumero(recCorona.max, locale)} m</span>
                   </div>
                   {recCorona.criterio.map((parte: Aviso, i: number) => (
-                    <p key={i} className="text-[9px] text-ink-700/55 leading-relaxed">
+                    <p key={i} className="text-[9px] text-ink-700/75 leading-relaxed">
                       {traducirAviso(t, parte)}
                     </p>
                   ))}
                   {recCorona.ajustes.map((ajuste: Aviso, i: number) => (
-                    <p key={i} className="text-[9px] text-ink-700/45 leading-relaxed">
+                    <p key={i} className="text-[9px] text-ink-700/75 leading-relaxed">
                       · {traducirAviso(t, ajuste)}
                     </p>
                   ))}
@@ -1201,7 +1201,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                       {traducirAviso(t, evalCorona.mensaje)}
                     </p>
                   )}
-                  <p className="text-[9px] text-ink-700/45 leading-relaxed">
+                  <p className="text-[9px] text-ink-700/75 leading-relaxed">
                     {tr('Al mover la corona cambia el ancho de base: base = corona + alto × (talud int. + talud ext.). En la sección más honda, {corona} + {alto} × ({interno} + {externo}) = *{base} m*; a lo largo del eje el promedio es *{media} m*, porque el muro se afina hacia los estribos.', {
                       corona: muroP.anchoCorona, alto: muro.alto_m,
                       interno: muroP.taludInterno, externo: muroP.taludExterno,
@@ -1228,7 +1228,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                   pendiente es y cuántos metros de campo ocupa cada cara. */}
               <TaludExplicado interno={muroP.taludInterno} externo={muroP.taludExterno} alto={muro.alto_m} />
 
-              <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1">
                 <Info className="w-3 h-3 shrink-0 mt-0.5 text-ink-700/40" />
                 <span>
                   {t('Taludes sugeridos {interno}:1 aguas arriba y {externo}:1 aguas abajo.', {
@@ -1286,7 +1286,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                 </p>
               )}
               {balance && (
-                <p className="text-[9px] text-ink-700/50 leading-relaxed">
+                <p className="text-[9px] text-ink-700/75 leading-relaxed">
                   {t('{agua} m³ de agua ÷ {tierra} m³ de tierra movida (en banco, con factor de contracción {factor}).', {
                     agua:   formatearNumero(balance.volumenAgua_m3, locale),
                     tierra: formatearNumero(balance.banco_m3, locale),
@@ -1305,10 +1305,10 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                     <Stat label={t('Agua que gana el vaso')} valor={`+${formatearNumero(balance.capacidadExtra_m3, locale)} m³`} />
                     <Stat label={t('Baja el fondo')} valor={`${formatearDecimales(balance.profundizacionMedia_m * 100, 0, locale)} cm`} />
                   </div>
-                  <p className={`text-[9px] leading-relaxed ${balance.viable ? 'text-ink-700/55' : 'text-clay-700 font-medium'}`}>
+                  <p className={`text-[9px] leading-relaxed ${balance.viable ? 'text-ink-700/75' : 'text-clay-700 font-medium'}`}>
                     {oracion(balance.nota)}
                   </p>
-                  <p className="text-[9px] text-ink-700/45 leading-relaxed">
+                  <p className="text-[9px] text-ink-700/75 leading-relaxed">
                     {tr('Agua sobre el terreno natural {natural} m³ + {extra} m³ que gana la excavación del préstamo = *{total} m³*.', {
                       natural: formatearNumero(res.volumen_m3, locale),
                       extra: formatearNumero(balance.capacidadExtra_m3, locale),
@@ -1317,7 +1317,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                   </p>
                 </div>
               )}
-              <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1">
                 <Info className="w-3 h-3 shrink-0 mt-0.5 text-moss-700/50" />
                 {t('m³ de agua embalsada ÷ m³ del muro (terraplén). Cuanto más agua se embalsa con menos muro —un buen cuello de botella entre laderas— mayor la eficiencia y mejor el sitio elegido.')}
               </p>
@@ -1383,7 +1383,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                   </div>
                 )}
                 {cuencaMuroAviso && <p className="text-[10px] text-clay-700 leading-relaxed">{cuencaMuroAviso}</p>}
-                <p className="text-[9px] text-ink-700/45 leading-relaxed">
+                <p className="text-[9px] text-ink-700/75 leading-relaxed">
                   {t('La salida es el punto más bajo del muro; la cuenca sube hasta la divisoria real y se dibuja en el mapa. El área alimenta el balance de abajo.')}
                 </p>
               </>
@@ -1412,7 +1412,7 @@ export function CutFillPanel({ mojones, datosShader, relievePropio = null, polig
                   : <><Archive className="w-3.5 h-3.5" /> {t('Guardar esta represa')}</>}
               </button>
               {!yaEsta && (
-                <p className="text-[9px] text-ink-700/45 leading-relaxed text-center">
+                <p className="text-[9px] text-ink-700/75 leading-relaxed text-center">
                   {t('Queda en la lista con sus parámetros y sus números. Después podés mover el nivel o probar otro espejo sin perder ésta.')}
                 </p>
               )}
@@ -1631,7 +1631,7 @@ function RepresaSimSection({
             </select>
           </div>
           {cobertura === COBERTURA_PREDIO && composicionPredio.length > 0 && (
-            <p className="text-[9px] text-ink-700/55 leading-tight px-2 -mt-1">
+            <p className="text-[9px] text-ink-700/75 leading-tight px-2 -mt-1">
               {t('Ponderado por lo que ve el satélite: {clases}{mas}. Es el mismo criterio con el que se dimensionan swales y cuenca.', {
                 clases: composicionPredio.slice(0, 3).map(c => `${t(c.nombre)} ${formatearNumero(c.pct, locale)}%`).join(' · '),
                 mas:    composicionPredio.length > 3 ? ' …' : '',
@@ -1649,7 +1649,7 @@ function RepresaSimSection({
           <div className="bg-bone-50 rounded-lg p-2 space-y-1.5">
             <span className="text-[10px] text-ink-700/60">{t('Hacienda que bebe de acá')}</span>
             <RodeoEditor rodeo={rodeo} onRodeo={onRodeo} conRiego />
-            <p className="text-[9px] text-ink-700/50 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {oracion(procedencia(rodeo))} {t('Es el mismo rodeo que usa Producción: lo que cambies acá se ve allá, y al revés.')}
             </p>
           </div>
@@ -1670,7 +1670,7 @@ function RepresaSimSection({
                     {formatearNumero(sim.confiabilidad_pct, locale)}%
                   </span>
                 </div>
-                <p className="text-[9px] text-ink-700/55 mt-0.5">
+                <p className="text-[9px] text-ink-700/75 mt-0.5">
                   {t('confiabilidad · mín {volumen} m³ ({mes})', {
                     volumen: formatearNumero(sim.volumen_min_m3, locale), mes: t(MESES_NOMBRE[sim.mes_critico]!),
                   })}
@@ -1735,7 +1735,7 @@ function RepresaSimSection({
 
               <SaludCalculo key={salud.nivel} confianza={salud} />
 
-              <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
                 {t('Balance mensual: escorrentía − evaporación (ETP×espejo) − infiltración − demanda, convergido a ciclo estable. Clima NASA POWER · orientativo.')}{' '}
                 {t('El factor del espejo sobre la ETP sale del cuadro 12 de FAO-56 según la profundidad del vaso y el clima:')}{' '}
                 {factorEspejo.regimen === 'profundo_templado'
@@ -1810,7 +1810,7 @@ function Partida({ n, label, valor, nota }: { n: number; label: string; valor: n
   const locale = useLocale();
   return (
     <div className="flex gap-1.5 items-baseline">
-      <span className="font-mono text-[9px] text-ink-700/40 shrink-0 w-3">{n}.</span>
+      <span className="font-mono text-[9px] text-ink-700/75 shrink-0 w-3">{n}.</span>
       <div className="min-w-0 flex-1">
         <div className="flex justify-between gap-2">
           <span className="text-[10px] text-ink-700/70">{label}</span>
@@ -1818,7 +1818,7 @@ function Partida({ n, label, valor, nota }: { n: number; label: string; valor: n
             {formatearNumero(valor, locale)} m³
           </span>
         </div>
-        <p className="text-[9px] text-ink-700/45 leading-relaxed">{nota}</p>
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">{nota}</p>
       </div>
     </div>
   );
@@ -1944,7 +1944,7 @@ function AguaDelRodeo({
             <Stat label={t('Mes de más calor ({mes})', { mes: t(MESES_NOMBRE[tPico.mes]!) })} valor={`${formatearNumero(mesPico.m3, locale)} m³`} />
             <Stat label={t('Mes de menos')} valor={`${formatearNumero(minMes, locale)} m³`} />
           </div>
-          <p className="text-[9px] text-ink-700/55 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('El consumo sale de la *temperatura media de cada mes* y no de un litraje fijo por cabeza: entre el mes más fresco y el más caluroso hay *{diferencia}* de diferencia. A {grados} °C este rodeo toma {litros} L por día.', {
               diferencia: minMes > 0 ? `${Math.round((mesPico.m3 / minMes - 1) * 100)} %` : '—',
               grados:     formatearHasta(tPico.t, 1, locale),
@@ -1980,7 +1980,7 @@ function AguaDelRodeo({
           <Stat label={t('Beben a la vez')} valor={t('{beben} de {cabezas}', { beben: espaciosBebida(cabezas, llegada), cabezas })} />
           <Stat label={t('Caudal de pico')} valor={`${formatearNumero(caudal, locale)} L/h`} />
         </div>
-        <p className="text-[9px] text-ink-700/55 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {tr('Es el caudal que elige el diámetro del caño y el tamaño del bebedero, y *no es el consumo diario dividido 24*: así daría {cuanto}. «De a poco» vale cuando hay agua en cada potrero y ningún animal camina más de {umbral} m hasta ella; si el bebedero es uno solo y lejos, llegan juntos y se pelean el acceso.', {
             cuanto: factor
               ? t('{veces} veces menos', { veces: formatearHasta(factor, 0, locale) })
@@ -1999,7 +1999,7 @@ function AguaDelRodeo({
             </p>
           )}
           {detalle.declaradas.map(d => (
-            <p key={d.nombre} className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
+            <p key={d.nombre} className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1">
               <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
               <span>
                 {tr('*{categoria}*: se usan {litros} L por día, un valor declarado que no se mueve con la temperatura. Lo publicado va de {min} a {max} L ({clase}).', {
@@ -2009,13 +2009,13 @@ function AguaDelRodeo({
             </p>
           ))}
           {otrasSinCurva.length > 0 && (
-            <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1">
               <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
               <span>{tr('*{categorias}*: la fuente publica un rango y no una curva, así que se toma el extremo alto y queda igual todo el año.', { categorias: otrasSinCurva.map(c => t(c)).join(', ') })}</span>
             </p>
           )}
           {detalle.aMano.length > 0 && (
-            <p className="text-[9px] text-ink-700/50 leading-relaxed flex gap-1">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1">
               <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
               <span>{tr('*{categorias}*: los litros los escribiste vos, así que mandan sobre la tabla.', { categorias: detalle.aMano.map(c => t(c)).join(', ') })}</span>
             </p>

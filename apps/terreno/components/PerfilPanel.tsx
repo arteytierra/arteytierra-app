@@ -129,7 +129,7 @@ export function PerfilPanel({ perfil, vertices, nombre, color, onHover, onClose,
           </span>
         </div>
         <div className="flex items-center gap-3 shrink-0">
-          {!esAgua && <div className="hidden sm:flex items-center gap-2 text-[9px] text-ink-700/60">
+          {!esAgua && <div className="hidden sm:flex items-center gap-2 text-[9px] text-ink-700/75">
             <span className="flex items-center gap-1"><span className="w-2.5 h-1.5 rounded-sm inline-block" style={{ background: '#2E7D32' }} />&lt;8%</span>
             <span className="flex items-center gap-1"><span className="w-2.5 h-1.5 rounded-sm inline-block" style={{ background: '#F9A825' }} />8–15%</span>
             <span className="flex items-center gap-1"><span className="w-2.5 h-1.5 rounded-sm inline-block" style={{ background: '#C62828' }} />&gt;15%</span>

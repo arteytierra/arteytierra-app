@@ -121,7 +121,7 @@ export function ElectrificadorBloque({ alambrado_m }: { alambrado_m: number }) {
           </p>
         ))}
 
-        <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
           {t('Voltaje en la punta, salida mínima bajo carga y mínimo de varillas: {fuente_nrcs_382}. Resistencia por calibre, regla de varilla por joule y ensayo de la tierra: {fuente_kurtz_frey}. Las dos lecturas sobre los hilos: {fuente_booher} y {fuente_ontario}. El equipo tiene que entregar al menos {salida_min_bajo_carga_v} V con el alambrado cargado, y los aisladores aguantar 10.000 V.', {
             fuente_nrcs_382: FUENTE_NRCS_382, fuente_kurtz_frey: FUENTE_KURTZ_FREY,
             fuente_booher: FUENTE_BOOHER, fuente_ontario: FUENTE_ONTARIO,

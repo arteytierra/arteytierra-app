@@ -516,7 +516,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
             </Campo>
           )}
           {modo === 'aro' && (
-            <p className="text-[9px] text-ink-700/50">
+            <p className="text-[9px] text-ink-700/75">
               {t('Son {kg} kg MS/ha. Un aro solo no alcanza: cortá varios y promedialos antes de cargar el número.', {
                 kg: formatearHasta(rendimiento, 0, locale),
               })}
@@ -576,7 +576,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
           </Campo>
         </div>
-        <p className="text-[9px] text-ink-700/50 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {t('Esas dos fechas son la temporada que el balance va a correr día por día. Además se traen los {dias} días anteriores para arrancar el perfil con la lluvia real que hubo, en vez de suponer cuánta agua tenía.', {
             dias: DIAS_CALENTAMIENTO,
           })}
@@ -592,7 +592,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
             {compuerta.rechazos.map(r => (
               <div key={r.motivo} className="space-y-0.5">
                 <p className="text-[9px] text-clay-700 leading-relaxed">{oracion(avisoGuardado(r.por_que))}</p>
-                <p className="text-[9px] text-ink-700/70 leading-relaxed">
+                <p className="text-[9px] text-ink-700/75 leading-relaxed">
                   <b>{t('Qué medir:')}</b> {t(r.que_medir)}
                 </p>
               </div>
@@ -635,7 +635,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                     hasta: formatearNumero(Math.round(banda.perfil_seco), locale),
                   })}
                 </p>
-                <p className="text-[9px] text-ink-700/60 leading-relaxed">
+                <p className="text-[9px] text-ink-700/75 leading-relaxed">
                   {t('La punta baja es la conservadora.')}
                   {anchoBanda !== null && anchoBanda > 1.3 && (
                     <>
@@ -656,10 +656,10 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                 kg: formatearNumero(Math.round(rendimiento), locale),
               })}
             </button>
-            <p className="text-[9px] text-ink-700/50 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Se ofrece el corte y no el techo: el Yp es lo que el campo daría con el agua sin limitar, y cargarlo como forraje del año dimensionaría el rodeo para un año que puede no llegar. Y un corte es una temporada: con la de otro año el número cambia.')}
             </p>
-            <p className="text-[9px] text-ink-700/50 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {tr('*El campo dice «por año» y esto es materia en pie*, que no es lo mismo: un pico de materia en pie es el {minima} a {maxima} % de lo que el pastizal produjo en la temporada, porque el resto murió o se cayó antes del corte. *Igual no hay que multiplicarlo*: el uso admisible que viene después está calibrado contra ensayos definidos por el forraje que dejan en pie, y corregir hacia arriba sumaría a la carga el pasto que se descompuso antes de que llegara el animal.', {
                 minima: Math.round(EL_PICO_NO_ES_LA_PRODUCCION_ANUAL.fraccion.minima * 100),
                 maxima: Math.round(EL_PICO_NO_ES_LA_PRODUCCION_ANUAL.fraccion.maxima * 100),
@@ -753,7 +753,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                               className="w-full text-left rounded-lg border border-bone-200 hover:border-moss-200 hover:bg-moss-50/40 px-2.5 py-1.5 flex items-baseline justify-between gap-2">
                               <span className="min-w-0">
                                 <span className="text-[10px] text-ink-700/70">{rotulo}</span>
-                                <span className="block text-[9px] text-ink-700/50 leading-tight">
+                                <span className="block text-[9px] text-ink-700/75 leading-tight">
                                   {t('{glosa} — fue {anio}, índice {indice}', {
                                     glosa, anio: a.anio, indice: formatearDecimales(a.indice, 2, locale),
                                   })}
@@ -767,7 +767,7 @@ export function CorteDeForrajeBloque({ datosSuelo, forrajeActual, onForraje, onI
                         })}
                       </div>
 
-                      <p className="text-[9px] text-ink-700/55 leading-relaxed">
+                      <p className="text-[9px] text-ink-700/75 leading-relaxed">
                         {tr('*Cuál de los tres cargar es una decisión tuya y no hay un percentil publicado para tomarla.* Lo que sí está publicado es que la carga calculada con el año promedio «{cita}» —{fuente}—, y acá medido: en el sitio de validación {bajo} de {anios} temporadas quedaron por debajo del año promedio.', {
                           cita:   EL_PROMEDIO_SOBREESTOCA.cita,
                           fuente: EL_PROMEDIO_SOBREESTOCA.fuente,
@@ -884,7 +884,7 @@ function Dato({ label, valor, sub }: { label: string; valor: string; sub: string
     <div className="rounded-xl border border-bone-200 bg-white p-2.5">
       <p className="text-[10px] text-ink-700/60 mb-0.5">{label}</p>
       <p className="font-mono text-sm font-bold text-ink-900 leading-tight">{valor}</p>
-      <p className="text-[9px] text-ink-700/55 mt-0.5">{sub}</p>
+      <p className="text-[9px] text-ink-700/75 mt-0.5">{sub}</p>
     </div>
   );
 }

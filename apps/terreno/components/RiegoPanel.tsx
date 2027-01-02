@@ -167,7 +167,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
               </Campo>
             </div>
             {conduccion.suelo === undefined && sueloDelPredio && (
-              <p className="text-[9px] text-ink-700/50 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {t('El suelo sale de la textura que trae la pestaña Suelo. Si la acequia corre por otro terreno, elegilo vos.')}
               </p>
             )}
@@ -200,7 +200,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
                 <MiniStat label={t('Volumen anual')} value={`${formatearNumero(res.conduccion.volumen_toma_m3, locale)} m³`} />
                 <MiniStat label={t('Llega al sector')} value={`${Math.round(res.conduccion.eficiencia * 100)} %`} />
               </div>
-              <p className="text-[9px] text-ink-700/55 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {t('De cada 100 litros que salen de la fuente, {llegan} llegan al sector y {usa} los aprovecha el cultivo: {conduccion} % de conducción por {aplicacion} % de aplicación del sistema.', {
                   llegan: Math.round(res.conduccion.eficiencia * 100),
                   usa: Math.round(res.conduccion.eficiencia_total * 100),
@@ -219,7 +219,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
               <MiniStat label={t('Lámina neta')} value={`${formatearNumero(res.lamina_neta_mm, locale)} mm`} />
               <MiniStat label={t('Lámina bruta')} value={`${formatearNumero(res.lamina_bruta_mm, locale)} mm`} />
             </div>
-            <p className="text-[9px] text-ink-700/55 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('La lámina neta = agua útil de la zona radicular × agotamiento permitido ({agotamiento} %). El intervalo se ajusta al consumo del mes de mayor demanda.', {
                 agotamiento: Math.round(cultivo.agotamiento * 100),
               })}
@@ -259,7 +259,7 @@ export function RiegoPanel({ datosClima, datosSuelo, onIrAClima, onResumen, parc
             ))}
           </div>
 
-          <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
             {t('FAO-56 · ETc = ETo·Kc, precipitación efectiva USDA-SCS, lámina por agua útil (Saxton-Rawls). El caudal continuo puede cargarse como consumo en la Red de agua para dimensionar la cañería.')}
           </p>
 
@@ -326,7 +326,7 @@ function Sel({ v, set, opts }: { v: string; set: (s: string) => void; opts: Arra
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-bone-50 rounded-lg p-1.5">
-      <p className="text-[9px] text-ink-700/60">{label}</p>
+      <p className="text-[9px] text-ink-700/75">{label}</p>
       <p className="font-mono text-xs font-bold text-moss-700">{value}</p>
     </div>
   );

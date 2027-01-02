@@ -72,7 +72,7 @@ function SelectorPaleta<K extends string>({ paletas, valor, onElegir }: {
   const t = useTextos();
   return (
     <div className="mx-3 mb-2 flex items-start gap-2">
-      <span className="text-[9px] text-ink-700/60 w-16 shrink-0 pt-0.5">{t('Paleta:')}</span>
+      <span className="text-[9px] text-ink-700/75 w-16 shrink-0 pt-0.5">{t('Paleta:')}</span>
       <div className="flex-1 flex gap-1">
         {(Object.keys(paletas) as K[]).map(k => {
           const p = paletas[k];
@@ -365,7 +365,7 @@ export function PanelCapas({
                 {t('↺ Recalcular rango desde vista actual')}
               </button>
               {terrariumElevMin === 0 && terrariumElevMax === 500 && (
-                <p className="text-[9px] text-ink-700/50 leading-tight">{t('Sin topografía calculada, el rango es 0–500 m. Acercate al terreno y recalculá, o calculá la topografía primero.')}</p>
+                <p className="text-[9px] text-ink-700/75 leading-tight">{t('Sin topografía calculada, el rango es 0–500 m. Acercate al terreno y recalculá, o calculá la topografía primero.')}</p>
               )}
             </div>
           )}
@@ -382,12 +382,12 @@ export function PanelCapas({
               {capas.shaderElev && (
                 <>
                   <div className="mx-3 mb-1 flex items-center gap-2">
-                    <span className="text-[9px] text-ink-700/60 w-16 shrink-0">{t('Intensidad:')}</span>
+                    <span className="text-[9px] text-ink-700/75 w-16 shrink-0">{t('Intensidad:')}</span>
                     <input type="range" min="0.1" max="1" step="0.05" {...bloquearDrag}
                       value={opacidadShader.elev}
                       onChange={e => onOpacidadShader({ ...opacidadShader, elev: parseFloat(e.target.value) })}
                       className="flex-1 h-1.5 accent-moss-700 cursor-pointer" />
-                    <span className="text-[9px] font-mono text-ink-700/60 w-8 text-right">{Math.round(opacidadShader.elev * 100)}%</span>
+                    <span className="text-[9px] font-mono text-ink-700/75 w-8 text-right">{Math.round(opacidadShader.elev * 100)}%</span>
                   </div>
                   <SelectorPaleta
                     paletas={PALETAS_ELEV}
@@ -407,12 +407,12 @@ export function PanelCapas({
               {capas.shaderPend && (
                 <>
                   <div className="mx-3 mb-1 flex items-center gap-2">
-                    <span className="text-[9px] text-ink-700/60 w-16 shrink-0">{t('Intensidad:')}</span>
+                    <span className="text-[9px] text-ink-700/75 w-16 shrink-0">{t('Intensidad:')}</span>
                     <input type="range" min="0.1" max="1" step="0.05" {...bloquearDrag}
                       value={opacidadShader.pend}
                       onChange={e => onOpacidadShader({ ...opacidadShader, pend: parseFloat(e.target.value) })}
                       className="flex-1 h-1.5 accent-moss-700 cursor-pointer" />
-                    <span className="text-[9px] font-mono text-ink-700/60 w-8 text-right">{Math.round(opacidadShader.pend * 100)}%</span>
+                    <span className="text-[9px] font-mono text-ink-700/75 w-8 text-right">{Math.round(opacidadShader.pend * 100)}%</span>
                   </div>
                   <SelectorPaleta
                     paletas={PALETAS_PEND}
@@ -440,7 +440,7 @@ export function PanelCapas({
             </>
           ) : (
             <div className="px-3 pt-1 pb-2.5 space-y-1.5">
-              <p className="text-[9px] text-ink-700/50 leading-tight">
+              <p className="text-[9px] text-ink-700/75 leading-tight">
                 {tr('El relieve (shader de altura, pendiente y curvas) se calcula desde la herramienta *Topo*.',
                   undefined,
                   (x) => <span className="font-semibold text-moss-700">{x}</span>)}
@@ -503,7 +503,7 @@ export function PanelCapas({
               {capas.curvasNivel && (
                 <div className="mx-3 mb-2 space-y-1.5">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[9px] text-ink-700/60">{t('Cada:')}</span>
+                    <span className="text-[9px] text-ink-700/75">{t('Cada:')}</span>
                     {[0.1, 0.25, 0.5, 1, 2, 5, 10, 20, 50].map(v => (
                       <button key={v}
                         onClick={() => setIntervaloContorno(v)}
@@ -513,7 +513,7 @@ export function PanelCapas({
                     <button onClick={() => setIntervaloContorno(null)} className={`text-[9px] px-1.5 py-0.5 rounded font-semibold transition-colors ${intervaloContorno === null ? 'bg-moss-700 text-bone-50' : 'bg-bone-100 text-ink-700 hover:bg-bone-200'}`}>{t('Auto')}</button>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] text-ink-700/60 shrink-0">{t('Otro:')}</span>
+                    <span className="text-[9px] text-ink-700/75 shrink-0">{t('Otro:')}</span>
                     <EntradaNumero
                       valor={intervaloContorno} min={0.05} max={500} paso={0.05} vacio="m"
                       alCambiar={n => setIntervaloContorno(n !== null && n > 0 ? n : null)}
@@ -535,7 +535,7 @@ export function PanelCapas({
                           style={{ width: `${Math.round(progresoCurvas * 100)}%` }}
                         />
                       </div>
-                      <span className="text-[9px] font-mono text-ink-700/60 tabular-nums shrink-0">
+                      <span className="text-[9px] font-mono text-ink-700/75 tabular-nums shrink-0">
                         {Math.round(progresoCurvas * 100)}%
                       </span>
                     </div>
@@ -594,11 +594,11 @@ export function PanelCapas({
                     </Cautela>
                   )}
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] text-ink-700/60 w-14">{t('Normal:')}</span>
+                    <span className="text-[9px] text-ink-700/75 w-14">{t('Normal:')}</span>
                     <input type="color" value={colorCurvas.normal} {...bloquearDrag}
                       onChange={e => onColorCurvas({ ...colorCurvas, normal: e.target.value })}
                       className="w-6 h-5 rounded cursor-pointer border border-bone-200 p-0" title={t('Color curvas normales')} />
-                    <span className="text-[9px] text-ink-700/60 w-14">{t('Maestra:')}</span>
+                    <span className="text-[9px] text-ink-700/75 w-14">{t('Maestra:')}</span>
                     <input type="color" value={colorCurvas.maestra} {...bloquearDrag}
                       onChange={e => onColorCurvas({ ...colorCurvas, maestra: e.target.value })}
                       className="w-6 h-5 rounded cursor-pointer border border-bone-200 p-0" title={t('Color curvas maestras (cada 5)')} />
@@ -607,7 +607,7 @@ export function PanelCapas({
               )}
             </>
           ) : (
-            <p className="px-3 pb-2 text-[9px] text-ink-700/40">{t('Agregá al menos 3 mojones para ver curvas de nivel.')}</p>
+            <p className="px-3 pb-2 text-[9px] text-ink-700/75">{t('Agregá al menos 3 mojones para ver curvas de nivel.')}</p>
           )}
         </CapaGrupo>
         </div>{/* /plano */}
@@ -654,7 +654,7 @@ export function PanelCapas({
                     <span className="w-3 h-3 rounded-sm shrink-0 self-center" style={{ background: cl.color }} />
                     <span className="text-[10px] text-ink-700/70 flex-1 min-w-0">
                       {t(cl.label)}
-                      {p && <span className="block text-[9px] text-ink-700/45 tabular-nums leading-tight">
+                      {p && <span className="block text-[9px] text-ink-700/75 tabular-nums leading-tight">
                         {p.veces_tolerancia >= 1
                           ? t('{min}–{max} t/ha/año · {veces}× la tolerancia', { min: p.min_t_ha, max: p.max_t_ha, veces: p.veces_tolerancia })
                           : t('{min}–{max} t/ha/año', { min: p.min_t_ha, max: p.max_t_ha })}
@@ -664,7 +664,7 @@ export function PanelCapas({
                   </div>
                 );
               })}
-              <p className="text-[9px] text-ink-700/40 pt-1 leading-snug">
+              <p className="text-[9px] text-ink-700/75 pt-1 leading-snug">
                 {datosErosion.usle_c !== null
                   ? t('Pendiente × flujo acumulado (relativo al predio) × factor C de cobertura.')
                   : t('Pendiente × flujo acumulado (relativo al predio).')}
@@ -846,7 +846,7 @@ export function PanelCapas({
                 />
               );
             })}
-            <p className="pl-6 pr-3 pb-2 pt-1 text-[9px] text-ink-700/45 leading-relaxed">
+            <p className="pl-6 pr-3 pb-2 pt-1 text-[9px] text-ink-700/75 leading-relaxed">
               {bitacora.fallo ? (
                 <>
                   {t('No se pudo leer lo que anotaste en este predio.')}{' '}
@@ -1026,7 +1026,7 @@ export function PanelCapas({
                   </div>
                 ))}
                 {filas.length === 0 && overlaysDeCarpeta.length === 0 && (
-                  <p className="pl-7 pr-3 py-1 text-[9px] text-ink-700/30 italic">{t('Carpeta vacía · soltá una capa o un análisis acá')}</p>
+                  <p className="pl-7 pr-3 py-1 text-[9px] text-ink-700/75 italic">{t('Carpeta vacía · soltá una capa o un análisis acá')}</p>
                 )}
               </CapaUsuarioGrupo>
             </div>
@@ -1079,7 +1079,7 @@ export function PanelCapas({
               </div>
             ))}
             <div className="px-3 pb-2 pt-1">
-              <p className="text-[9px] text-ink-700/40 leading-tight">
+              <p className="text-[9px] text-ink-700/75 leading-tight">
                 {t('Radio: {radio} m · Centro: {lat}°', { radio: datosArcoSolar.radio_m, lat: datosArcoSolar.centro.lat.toFixed(4) })}
               </p>
             </div>
@@ -1252,8 +1252,8 @@ function CapaUsuarioGrupo({ capa, count, visible, activa, esDefault, aislada, on
               <Target className="w-2.5 h-2.5" />
             </button>
             {/* Reordenar */}
-            <button onClick={e => { e.stopPropagation(); onSubir(); }} disabled={!puedeSubir} title={t('Subir capa')} className="shrink-0 text-ink-700/25 hover:text-ink-700 disabled:opacity-20 leading-none text-[9px]">▲</button>
-            <button onClick={e => { e.stopPropagation(); onBajar(); }} disabled={!puedeBajar} title={t('Bajar capa')} className="shrink-0 text-ink-700/25 hover:text-ink-700 disabled:opacity-20 leading-none text-[9px]">▼</button>
+            <button onClick={e => { e.stopPropagation(); onSubir(); }} disabled={!puedeSubir} title={t('Subir capa')} className="shrink-0 text-ink-700/75 hover:text-ink-700 disabled:opacity-20 leading-none text-[9px]">▲</button>
+            <button onClick={e => { e.stopPropagation(); onBajar(); }} disabled={!puedeBajar} title={t('Bajar capa')} className="shrink-0 text-ink-700/75 hover:text-ink-700 disabled:opacity-20 leading-none text-[9px]">▼</button>
           </>
         )}
         {!esDefault && !editando && (

@@ -127,7 +127,7 @@ export function LlenadoDock({ llenado, represa }: Props) {
         </div>
       )}
 
-      <p className="px-3 pb-2 text-[9px] text-ink-700/65 leading-snug">
+      <p className="px-3 pb-2 text-[9px] text-ink-700/75 leading-snug">
         {t('Son doce meses promedio repetidos: un año seco tarda más y uno lluvioso, menos. El consumo cuenta desde el primer mes. El borde del agua tiene la precisión del relieve y no sirve para replantear la obra.')}
       </p>
     </div>

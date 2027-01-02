@@ -95,7 +95,7 @@ export function SaludCalculo({ confianza, titulo = 'Salud del cálculo', plegada
       {abierto && (
         <div className="px-3 pb-3 space-y-2">
           <Fuentes fuentes={confianza.fuentes} />
-          <p className="text-[9px] uppercase tracking-wide text-ink-700/45 font-semibold pt-0.5">{t(titulo)}</p>
+          <p className="text-[9px] uppercase tracking-wide text-ink-700/75 font-semibold pt-0.5">{t(titulo)}</p>
           <ul className="space-y-1.5">
             {confianza.avisos.map(a => {
               const { Icono: I, color } = ICONO_AVISO[a.nivel];
@@ -104,7 +104,7 @@ export function SaludCalculo({ confianza, titulo = 'Salud del cálculo', plegada
                   <I className={`w-3 h-3 shrink-0 mt-[2px] ${color}`} />
                   <div className="min-w-0">
                     <p className="text-[10px] font-semibold text-ink-900 leading-snug">{traducirAviso(t, a.titulo)}</p>
-                    <p className="text-[9px] text-ink-700/65 leading-snug mt-0.5">{traducirParrafo(t, a.detalle)}</p>
+                    <p className="text-[9px] text-ink-700/75 leading-snug mt-0.5">{traducirParrafo(t, a.detalle)}</p>
                   </div>
                 </li>
               );

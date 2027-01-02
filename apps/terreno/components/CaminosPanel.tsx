@@ -178,7 +178,7 @@ export function CaminosPanel({
                 />
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium text-ink-900 truncate">{c.nombre}</p>
-                  <p className="text-[9px] text-ink-700/50">
+                  <p className="text-[9px] text-ink-700/75">
                     {t('{longitud} · {vertices} pts.', {
                       longitud: c.longitud_m != null ? `${c.longitud_m >= 1000 ? formatearDecimales(c.longitud_m / 1000, 2, locale) + ' km' : formatearNumero(c.longitud_m, locale) + ' m'}` : '—',
                       vertices: c.vertices.length,
@@ -349,7 +349,7 @@ function PerfilChart({ perfil, color }: { perfil: PerfilElevacion; color: string
         <div className="absolute left-1 top-0.5 text-[8px] font-mono text-ink-700/40">{formatearDecimales(elev_max, 0, locale)}m</div>
         <div className="absolute left-1 bottom-4 text-[8px] font-mono text-ink-700/40">{formatearDecimales(elev_min, 0, locale)}m</div>
       </div>
-      <p className="text-[9px] text-ink-700/40 italic">{t('Perfil sobre {relieve} — orientativo.', { relieve })}</p>
+      <p className="text-[9px] text-ink-700/75 italic">{t('Perfil sobre {relieve} — orientativo.', { relieve })}</p>
     </div>
   );
 }

@@ -135,7 +135,7 @@ describe('la paleta de acequia', () => {
     expect(perdidas, `opacidades que no generan CSS:\n${perdidas.join('\n')}`).toEqual([]);
   });
 
-  it('las etiquetas grises de 9 px se leen, y las que faltan sólo pueden bajar', () => {
+  it('las etiquetas grises de 9 px se leen', () => {
     // WCAG 2.1, criterio 1.4.3: 4,5 a 1. El peor fondo claro donde van es moss-100.
     const rgb = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
     const luz = (c: number[]) => c.map(v => v / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
@@ -148,7 +148,6 @@ describe('la paleta de acequia', () => {
     expect(contraste(75)).toBeGreaterThan(4.5);
     expect(contraste(70)).toBeLessThan(4.5);
 
-    const LISTOS = /(BalanceHidricoBloque|BioconstruccionBloque|ClimaPanel|ReservaPredioPanel|TopografiaPanel|ZonificacionGuiadaBloque)\.tsx$/;
     const flojas: string[] = [];
     for (const archivo of fuentes()) {
       readFileSync(archivo, 'utf8').split('\n').forEach((l, i) => {
@@ -158,9 +157,7 @@ describe('la paleta de acequia', () => {
         }
       });
     }
-    expect(flojas.filter(f => LISTOS.test(f.split(':')[0]!))).toEqual([]);
-    // Las de los demás paneles. Al arreglar alguna, bajar este número.
-    expect(flojas.length, 'usá text-ink-700/75 en las etiquetas de 9 px').toBeLessThanOrEqual(335);
+    expect(flojas, 'usá text-ink-700/75 en las etiquetas de 9 px').toEqual([]);
   });
 
   it('water tiene la rampa entera, que es la familia que se rompió', () => {

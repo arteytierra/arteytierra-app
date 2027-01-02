@@ -218,7 +218,7 @@ export function SwalesPanel({
             <option key={T} value={T}>{t('Recurrencia {T} años (T{T})', { T })}</option>
           ))}
         </select>
-        <span className="text-[9px] text-ink-700/45 leading-tight block mt-0.5">
+        <span className="text-[9px] text-ink-700/75 leading-tight block mt-0.5">
           {t('Cada cuánto se espera una lluvia así. T10 es el estándar para obras rurales de conservación.')}
         </span>
       </label>
@@ -240,7 +240,7 @@ export function SwalesPanel({
             nota={t('escurren {mm} mm', { mm: hidro.escurrimiento_mm })} />
         </div>
         {hidro.composicion.length > 0 && (
-          <p className="text-[9px] text-ink-700/55 leading-tight">
+          <p className="text-[9px] text-ink-700/75 leading-tight">
             {t('CN ponderado por cobertura: {lista}', {
               lista: hidro.composicion.slice(0, 3)
                 .map(c => `${t(c.nombre)} ${formatearNumero(c.pct, locale)}% (CN ${formatearNumero(c.cn, locale)})`).join(' · ')
@@ -262,7 +262,7 @@ export function SwalesPanel({
       {/* ── Áreas, cada una con su pendiente y su separación ───────────────── */}
       <div className="space-y-2">
         <p className="text-[11px] font-semibold text-ink-900">{t('Dónde trazar')}</p>
-        <p className="text-[9px] text-ink-700/55 leading-tight -mt-1">
+        <p className="text-[9px] text-ink-700/75 leading-tight -mt-1">
           {t('Cada ladera pide su propia separación: cuanto más empinada, más rápido y más agua escurre, así que las zanjas van más juntas. Podés marcar varias parcelas y se trazan todas de una vez, cada una con su criterio.')}
         </p>
         {analisis.map(a => (
@@ -345,7 +345,7 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
         <p className="text-[10px] text-amber-900 leading-snug">
           {rec.motivo ? traducirAviso(t, rec.motivo) : null}
         </p>
-        <p className="text-[9px] text-ink-700/55">
+        <p className="text-[9px] text-ink-700/75">
           {t('Pendiente media medida: {pct}% · desnivel {m} m.',
              { pct: a.pendiente_pct, m: a.desnivel_m })}
         </p>
@@ -362,7 +362,7 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
         <input type="checkbox" checked={elegida} onChange={onAlternar} className="mt-0.5 accent-teal-700" />
         <span className="flex-1">
           <span className="text-[11px] font-semibold text-ink-900 block leading-tight">{a.nombre}</span>
-          <span className="text-[9px] text-ink-700/55">
+          <span className="text-[9px] text-ink-700/75">
             {t('pendiente media {pct}% · desnivel {m} m',
                { pct: a.pendiente_pct, m: a.desnivel_m })}
           </span>
@@ -416,7 +416,7 @@ function AreaFila({ a, elegida, valor, onAlternar, onValor }: {
                 </p>
               ))}
               {rec.ajustes.map((ajuste: Aviso, i: number) => (
-                <p key={i} className="text-[9px] text-ink-700/65 leading-snug">
+                <p key={i} className="text-[9px] text-ink-700/75 leading-snug">
                   · {traducirAviso(t, ajuste)}
                 </p>
               ))}
@@ -638,7 +638,7 @@ function Seccion({ s, rec }: { s: SeccionSwale; rec: Recomendacion }) {
             { base: s.base_m, prof: s.prof_m, talud: s.talud_z, boca: s.ancho_sup_m },
             texto => <strong>{texto}</strong>)}
       </p>
-      <p className="text-[9px] text-ink-700/60 leading-snug">
+      <p className="text-[9px] text-ink-700/75 leading-snug">
         {t('Sección {area} m² · {vol} m³ de movimiento de suelo.',
            { area: s.area_m2, vol: formatearNumero(s.capacidad_m3, locale) })}
       </p>
@@ -683,7 +683,7 @@ function Infiltracion({ i }: { i: InfiltracionSwale }) {
         {t('{h} h para infiltrar la zanja llena', { h: i.horas_vaciado })}
       </p>
       <p className={`text-[9px] leading-snug ${d.cls}`}>{t(d.txt)}</p>
-      <p className="text-[9px] text-ink-700/50 leading-tight">
+      <p className="text-[9px] text-ink-700/75 leading-tight">
         {t('Ksat del perfil {perfil} mm/h, de diseño {diseno} mm/h (factor de seguridad 2: en campo siempre infiltra menos que en la estimación).', {
           perfil: i.ksat_suelo_mm_h, diseno: i.ksat_diseno_mm_h })}{' '}
         {t('El agua se va por el fondo y por los taludes —éstos contados al 50 %—, así que el tiempo baja a medida que el pelo de agua desciende y la zanja se angosta.')}
@@ -712,7 +712,7 @@ function Auto({ n, u, nota }: { n: string; u: string; nota: string }) {
   return (
     <div className="rounded bg-white/80 py-1.5 px-1">
       <div className="text-[14px] font-bold text-teal-800 tabular-nums leading-none">{n}</div>
-      <div className="text-[9px] text-ink-700/65 mt-0.5 leading-tight">{u}</div>
+      <div className="text-[9px] text-ink-700/75 mt-0.5 leading-tight">{u}</div>
       <div className="text-[8px] text-ink-700/45 leading-tight">{nota}</div>
     </div>
   );
@@ -732,7 +732,7 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
       <input type="range" min={min} max={max} step={step} value={value}
         onChange={e => onChange(+e.target.value)}
         className="w-full accent-teal-700 mt-1" />
-      <span className="text-[9px] text-ink-700/45 leading-tight block">{ayuda}</span>
+      <span className="text-[9px] text-ink-700/75 leading-tight block">{ayuda}</span>
     </label>
   );
 }
@@ -742,7 +742,7 @@ function Stat({ n, u }: { n: number; u: string }) {
   return (
     <div className="rounded-md bg-white/70 py-1.5">
       <div className="text-[15px] font-bold text-teal-800 tabular-nums leading-none">{formatearNumero(n, locale)}</div>
-      <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
+      <div className="text-[9px] text-ink-700/75 mt-0.5">{u}</div>
     </div>
   );
 }

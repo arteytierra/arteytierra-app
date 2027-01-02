@@ -282,8 +282,8 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                   <span className="w-2.5 h-2.5 rounded-sm shrink-0 mt-1 border" style={{ background: `${g.color}44`, borderColor: g.color }} />
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-semibold text-ink-900 truncate leading-tight">{g.nombre}</p>
-                    <p className="text-[9px] text-ink-700/55 leading-tight">{resumenCuenca(g, t)}</p>
-                    <p className="text-[9px] text-ink-700/40 leading-tight">
+                    <p className="text-[9px] text-ink-700/75 leading-tight">{resumenCuenca(g, t)}</p>
+                    <p className="text-[9px] text-ink-700/75 leading-tight">
                       {t('{mm} mm · CN según {cobertura} (grupo {grupo})', {
                         mm: g.params.precip_mm,
                         cobertura: t(COBERTURAS.find(c => c.id === g.params.coberturaId)?.nombre ?? g.params.coberturaId),
@@ -300,7 +300,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                   </div>
                 </div>
               ))}
-              <p className="text-[9px] text-ink-700/40 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {tr('Se dibujan todas juntas en el mapa. El ojo, el nombre y la carpeta se manejan desde *Capas*.')}
               </p>
             </div>
@@ -327,10 +327,10 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                 </button>
               )}
               {expandida && (
-                <p className="text-[9px] text-ink-700/50 text-center">{t('Cuenca completa hasta la divisoria. Puede exceder el terreno.')}</p>
+                <p className="text-[9px] text-ink-700/75 text-center">{t('Cuenca completa hasta la divisoria. Puede exceder el terreno.')}</p>
               )}
               {onExtender && !expandida && (
-                <p className="text-[9px] text-ink-700/45 leading-relaxed text-center">{t('Acotada al terreno. Extendé si querés el aporte de toda la cuenca aguas-arriba.')}</p>
+                <p className="text-[9px] text-ink-700/75 leading-relaxed text-center">{t('Acotada al terreno. Extendé si querés el aporte de toda la cuenca aguas-arriba.')}</p>
               )}
 
               {/* Parámetros hidrológicos.
@@ -348,7 +348,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                     <option key={T} value={T}>{t('Recurrencia {T} años (T{T})', { T })}</option>
                   ))}
                 </select>
-                <span className="text-[9px] text-ink-700/45 leading-tight block mt-0.5">
+                <span className="text-[9px] text-ink-700/75 leading-tight block mt-0.5">
                   {t('El vertedero se dimensiona con el evento raro: T50 o T100 si abajo hay gente o camino.')}
                 </span>
               </label>
@@ -369,7 +369,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                     nota={t('escurren {mm} mm', { mm: hidro.escurrimiento_mm })} />
                 </div>
                 {hidro.composicion.length > 0 && (
-                  <p className="text-[9px] text-ink-700/55 leading-tight">
+                  <p className="text-[9px] text-ink-700/75 leading-tight">
                     {t('CN ponderado por cobertura: {lista}', {
                       lista: hidro.composicion.slice(0, 3).map(c => `${t(c.nombre)} ${formatearNumero(c.pct, locale)}% (CN ${formatearNumero(c.cn, locale)})`).join(' · '),
                     })}
@@ -430,7 +430,7 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                   lectura más fácil de cometer, así que va escrito. */}
               {resultado && (
                 <>
-                  <p className="text-[9px] text-ink-700/50 leading-relaxed">
+                  <p className="text-[9px] text-ink-700/75 leading-relaxed">
                     {tr('Dos escalas de tiempo distintas: el *volumen* es todo lo que escurre en el evento de 24 h; el *caudal pico* es el instante de máximo, dentro de la ráfaga corta.')}
                   </p>
                   <div className="grid grid-cols-2 gap-2">
@@ -525,12 +525,12 @@ export function CuencaPanel({ tieneShader, cuenca, grupoHidro, expansivo = null,
                     </button>
                   )}
                   {onGuardar && !yaEsta && (
-                    <p className="text-[9px] text-ink-700/45 leading-relaxed text-center">
+                    <p className="text-[9px] text-ink-700/75 leading-relaxed text-center">
                       {tr('Queda en la carpeta *3 · Agua* con el contorno y toda la ficha: cobertura, grupo, tormenta y resultados.')}
                     </p>
                   )}
 
-                  <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
+                  <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
                     {t('Volumen por SCS-CN (AMC II) · tc de Kirpich (1940) con el factor de ajuste por tipo de recorrido de FHWA HEC-22 · caudal pico por método racional sobre la ráfaga de duración tc, desagregada de la lámina de 24 h · vertedero de cresta ancha (C=1,7). Diseño preliminar — verificá con estudio hidrológico local.')}
                   </p>
                 </>
@@ -576,7 +576,7 @@ function Auto({ n, u, nota }: { n: string; u: string; nota: string }) {
   return (
     <div className="rounded bg-white/80 py-1.5 px-1">
       <div className="text-[14px] font-bold text-moss-800 tabular-nums leading-none">{n}</div>
-      <div className="text-[9px] text-ink-700/65 mt-0.5 leading-tight">{u}</div>
+      <div className="text-[9px] text-ink-700/75 mt-0.5 leading-tight">{u}</div>
       <div className="text-[8px] text-ink-700/45 leading-tight">{nota}</div>
     </div>
   );

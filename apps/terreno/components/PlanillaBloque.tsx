@@ -93,7 +93,7 @@ export function PlanillaBloque({
             <ClipboardList className="w-3.5 h-3.5 text-moss-700 shrink-0" />
             <span className="truncate">{practica}</span>
           </p>
-          <p className="text-[9px] text-ink-700/55 mt-0.5">
+          <p className="text-[9px] text-ink-700/75 mt-0.5">
             {/* Al mediodía: una fecha sin hora se lee en UTC y acá sería el día antes. */}
             {t(planilla.propositoTexto)} · {formatearFechaLarga(`${planilla.fecha}T12:00:00`, locale)} ·{' '}
             {t('{largo} m de eje · estacas cada {paso} m · {cuantas} estaciones', {
@@ -141,7 +141,7 @@ export function PlanillaBloque({
       {/* Lo que se entrega además de la tabla (TR-62, fig. 2-1) */}
       {planilla.entrega.length > 0 && (
         <div className="bg-bone-50 border border-bone-200 rounded-lg p-2">
-          <p className="text-[9px] uppercase tracking-wide text-ink-700/50 font-semibold mb-1">
+          <p className="text-[9px] uppercase tracking-wide text-ink-700/75 font-semibold mb-1">
             {t('Lo que se entrega con la planilla')}
           </p>
           <dl className="space-y-0.5">
@@ -159,7 +159,7 @@ export function PlanillaBloque({
 
       {/* Mojones de referencia */}
       <div>
-        <p className="text-[9px] uppercase tracking-wide text-ink-700/50 font-semibold mb-1">
+        <p className="text-[9px] uppercase tracking-wide text-ink-700/75 font-semibold mb-1">
           {t('Mojones de referencia ({cuantos})', { cuantos: planilla.mojones.length })}
         </p>
         <p className="text-[10px] text-ink-700/70 leading-relaxed mb-1">
@@ -177,7 +177,7 @@ export function PlanillaBloque({
       {/* La tabla */}
       <div>
         {recortada > 0 && (
-          <p className="text-[9px] text-ink-700/65 leading-relaxed mb-1">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed mb-1">
             {t('Se muestran las primeras {cuantas} estaciones —hasta la progresiva {hasta}— y quedan {faltan} más. El CSV las trae todas; en el terreno se replantea por tramos, reponiendo el mojón de referencia.', {
               cuantas: max, hasta: reescribirNumero(visibles[visibles.length - 1]?.rotulo ?? '', locale), faltan: recortada,
             })}
@@ -219,7 +219,7 @@ export function PlanillaBloque({
             </tbody>
           </table>
         </div>
-        <p className="text-[9px] text-ink-700/55 mt-1 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 mt-1 leading-relaxed">
           {t('Las dos últimas columnas van vacías a propósito: se llenan en el campo con el nivel. La cota de gabinete es la del modelo de elevación y está para ubicarse, no para replantear.')}
           {conAltura && ' ' + t('La columna Δ es la cota de diseño menos la del mojón, y es la que se usa para sacar la varilla de rasante.')}
         </p>
@@ -227,7 +227,7 @@ export function PlanillaBloque({
 
       {/* Instrucciones de campo */}
       <div>
-        <p className="text-[9px] uppercase tracking-wide text-ink-700/50 font-semibold mb-1">
+        <p className="text-[9px] uppercase tracking-wide text-ink-700/75 font-semibold mb-1">
           {t('Cómo se llena, según la norma')}
         </p>
         <ol className="text-[10px] text-ink-800 space-y-1 leading-relaxed list-decimal pl-4">

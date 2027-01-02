@@ -90,7 +90,7 @@ function SalidaBloque({ s }: { s: SalidaResumen }) {
         <Dato rotulo={t('Velocidad')} valor={`${coma(s.velocidad_ms)} m/s`} />
         <Dato rotulo={t('Excavación')} valor={`${formatearNumero(s.excavacion_m3, locale)} m³`} />
       </div>
-      <p className="text-[9px] text-ink-700/55 leading-relaxed">
+      <p className="text-[9px] text-ink-700/75 leading-relaxed">
         {t('Para {area} ha de aporte con CN {cn} y la tormenta de 10 años y 24 h ({lluvia} mm). Esfuerzo sobre el suelo {efectivo} Pa de {admisible} Pa admisibles. Talud de orilla {talud}:1.', {
           area: coma(s.area_ha), cn: s.cn, lluvia: coma(s.lluvia_mm),
           efectivo: coma(s.esfuerzoEfectivo_pa),
@@ -216,7 +216,7 @@ export function CamellonBloque({
                 : '—'}
             />
           </div>
-          <p className="text-[9px] text-ink-700/55 leading-relaxed border-t border-bone-200 pt-2">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed border-t border-bone-200 pt-2">
             {traducirAviso(t, avisoGuardado(resumen.banda.nota))}
           </p>
 
@@ -254,7 +254,7 @@ export function CamellonBloque({
                 : t('Aplicar la guía, el desagüe y el cauce al plano')}
             </button>
           )}
-          <p className="text-[9px] text-ink-700/45 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {t('Las tres líneas van como caminos a su propia capa para poder medirlas y exportarlas. Los camellones en sí no se dibujan uno por uno: son las paralelas a la guía cada {paso} m, y a campo las traza la máquina copiando la guía.', { paso: coma(resumen.paso_m) })}
           </p>
         </div>

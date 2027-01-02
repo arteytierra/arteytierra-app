@@ -421,7 +421,7 @@ export function RedServiciosPanel({
                           </span>
                         </label>
                         {riegoDirecto && (
-                          <p className="text-[9px] text-ink-700/60 leading-relaxed">
+                          <p className="text-[9px] text-ink-700/75 leading-relaxed">
                             {t('Si el sector va a tener un tanque que se llena las 24 horas, desmarcalo: alcanza con {ls} L/s.', { ls: riego.caudal_ls })}
                           </p>
                         )}
@@ -450,7 +450,7 @@ export function RedServiciosPanel({
                             alCambiar={n => setViviendas(Math.max(1, Math.round(n ?? 1)))}
                             className="w-16 text-[11px] font-mono text-right bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
                         </div>
-                        <p className="text-[9px] text-ink-700/50 leading-relaxed">
+                        <p className="text-[9px] text-ink-700/75 leading-relaxed">
                           {tr('La lista de arriba es la de *una* vivienda. Si la red alimenta un loteo, cabañas o las casas del personal, acá va cuántas hay: diez casas no piden diez veces una, porque no tienen el pico a la misma hora. Es el mismo argumento que adentro de cada casa, un nivel más arriba.')}
                         </p>
                         {viviendas > 1 && conjunto && <BloqueConjunto conjunto={conjunto} />}
@@ -602,7 +602,7 @@ export function RedServiciosPanel({
                         <Stat label={t('Solar FV')} value={`${formatearNumero(bomba.paneles_wp, locale)} Wp`}
                           sub={t('~5 h sol pico')} />
                       </div>
-                      <p className="text-[9px] text-ink-700/50">
+                      <p className="text-[9px] text-ink-700/75">
                         {t('η bomba 60% × motor 90%. Referencia para bomba centrífuga / solar; para ariete o sifón el criterio cambia.')}
                       </p>
                     </div>
@@ -618,7 +618,7 @@ export function RedServiciosPanel({
                     />
                   )}
 
-                  <p className="text-[9px] text-ink-700/40 italic">
+                  <p className="text-[9px] text-ink-700/75 italic">
                     {t('Hazen-Williams (C={c}) · cotas del DEM · valores orientativos de diseño preliminar.', {
                       c: material.C,
                     })}
@@ -669,7 +669,7 @@ function ListaArtefactos({ titulo, artefactos, items, onCambiar }: {
               <div key={a.id} className={`flex items-center gap-2 px-2.5 py-1.5 ${n > 0 ? 'bg-moss-50/50' : ''}`}>
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] text-ink-900 leading-tight truncate">{t(a.nombre)}</p>
-                  <p className="text-[9px] text-ink-700/50 font-mono">
+                  <p className="text-[9px] text-ink-700/75 font-mono">
                     {a.caudal_ls < 0.1
                       ? t('{lh} L/h', { lh: Math.round(a.caudal_ls * 3600) })
                       : t('{ls} L/s', { ls: a.caudal_ls })}
@@ -744,11 +744,11 @@ function BloqueConjunto({ conjunto }: { conjunto: DemandaConjunto }) {
           })}
         </p>
       )}
-      <p className="text-[9px] text-ink-700/55 leading-relaxed">{oracion(kv.nota)}</p>
+      <p className="text-[9px] text-ink-700/75 leading-relaxed">{oracion(kv.nota)}</p>
       {kv.advertencias.map((a, i) => (
         <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed">{oracion(a)}</p>
       ))}
-      <p className="text-[9px] text-ink-700/40 leading-relaxed">
+      <p className="text-[9px] text-ink-700/75 leading-relaxed">
         {tr('Kv = (19 + N) / (10·(N + 1)), acotado a {piso}. Se aplica *encima* de la simultaneidad de los artefactos de cada vivienda, no en su lugar. Las viviendas tienen que ser del mismo tipo: ocho cabañas más la casa principal son dos conjuntos y no uno de nueve. Fuente: {fuente}.', {
           piso: KV_MINIMO, fuente: t(kv.fuente),
         })}
@@ -781,7 +781,7 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
           <p className="font-mono text-sm font-bold text-ink-900">
             {t('{ls} L/s', { ls: maximo })}
           </p>
-          <p className="text-[9px] text-ink-700/50">
+          <p className="text-[9px] text-ink-700/75">
             {t('{lmin} L/min', { lmin: Math.round(maximo * 60 * 10) / 10 })}
           </p>
         </div>
@@ -790,7 +790,7 @@ function ResumenDemanda({ demanda, riegoLs, disenoLs, conjunto = null }: {
           <p className="font-mono text-sm font-bold text-moss-800">
             {t('{ls} L/s', { ls: disenoLs })}
           </p>
-          <p className="text-[9px] text-ink-700/50">
+          <p className="text-[9px] text-ink-700/75">
             {t('{lmin} L/min', { lmin: Math.round(disenoLs * 60 * 10) / 10 })}
           </p>
         </div>

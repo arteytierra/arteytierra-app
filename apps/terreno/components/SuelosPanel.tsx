@@ -236,11 +236,11 @@ export function SuelosPanel({
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-bone-50 rounded-lg p-2">
-                    <p className="text-[9px] text-ink-700/60">{t('0–100 cm · zona radicular')}</p>
+                    <p className="text-[9px] text-ink-700/75">{t('0–100 cm · zona radicular')}</p>
                     <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(datos.agua_util.total_mm_100, locale)} mm</p>
                   </div>
                   <div className="bg-bone-50 rounded-lg p-2">
-                    <p className="text-[9px] text-ink-700/60">{t('0–200 cm · perfil total')}</p>
+                    <p className="text-[9px] text-ink-700/75">{t('0–200 cm · perfil total')}</p>
                     <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(datos.agua_util.total_mm_200, locale)} mm</p>
                   </div>
                 </div>
@@ -296,7 +296,7 @@ export function SuelosPanel({
                 ))}
               </div>
 
-              <p className="text-[9px] text-ink-700/40 italic">{decirFuente(datos.fuente, oracion)}</p>
+              <p className="text-[9px] text-ink-700/75 italic">{decirFuente(datos.fuente, oracion)}</p>
             </>
           )}
         </>
@@ -330,11 +330,11 @@ function Lectura({ l }: { l: LecturaSuelo }) {
 
       <div className="grid grid-cols-2 gap-1.5 pt-0.5">
         <div className="bg-white rounded-md border border-bone-200 p-1.5">
-          <p className="text-[9px] text-ink-700/50 mb-0.5">{t('Lo que haría este clima')}</p>
+          <p className="text-[9px] text-ink-700/75 mb-0.5">{t('Lo que haría este clima')}</p>
           <p className="text-[10px] text-ink-800 leading-snug">{t(l.esperado)}</p>
         </div>
         <div className="bg-white rounded-md border border-bone-200 p-1.5">
-          <p className="text-[9px] text-ink-700/50 mb-0.5">{t('Lo que mide el predio')}</p>
+          <p className="text-[9px] text-ink-700/75 mb-0.5">{t('Lo que mide el predio')}</p>
           <p className="text-[10px] text-ink-800 leading-snug">{oracion(l.medido)}</p>
         </div>
       </div>
@@ -446,7 +446,7 @@ function RocaMadreCard({ r }: { r: RocaMadre }) {
         </details>
       )}
 
-      <p className="text-[9px] text-ink-700/40 leading-relaxed italic">
+      <p className="text-[9px] text-ink-700/75 leading-relaxed italic">
         {t('{mapa} · {cita} — vía {fuente}, {licencia}.', {
           mapa:     t(r.mapa.nombre),
           cita:     t(r.mapa.cita),
@@ -488,17 +488,17 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
       {/* ── Los dos manubrios ───────────────────────────────────────────────── */}
       <div className="grid grid-cols-2 gap-2">
         <div className="bg-water-500/10 rounded-lg p-2">
-          <p className="text-[9px] text-ink-700/60">{t('Agua · P/ETP')}</p>
+          <p className="text-[9px] text-ink-700/75">{t('Agua · P/ETP')}</p>
           <p className="font-mono text-sm font-bold text-water-500">{coma(p.aridez.valor, undefined, locale)}</p>
-          <p className="text-[9px] text-ink-700/70 leading-snug mt-0.5">{t(ROTULO_HUMEDAD[p.humedad])}</p>
+          <p className="text-[9px] text-ink-700/75 leading-snug mt-0.5">{t(ROTULO_HUMEDAD[p.humedad])}</p>
         </div>
         <div className="bg-sun-300/20 rounded-lg p-2">
-          <p className="text-[9px] text-ink-700/60">{t('Calor · media anual')}</p>
+          <p className="text-[9px] text-ink-700/75">{t('Calor · media anual')}</p>
           <p className="font-mono text-sm font-bold text-clay-700">{coma(p.tmedia_c, 1, locale)} °C</p>
-          <p className="text-[9px] text-ink-700/70 leading-snug mt-0.5">{t(ROTULO_TERMICO[p.termico])}</p>
+          <p className="text-[9px] text-ink-700/75 leading-snug mt-0.5">{t(ROTULO_TERMICO[p.termico])}</p>
         </div>
       </div>
-      <p className="text-[9px] text-ink-700/50 leading-relaxed">
+      <p className="text-[9px] text-ink-700/75 leading-relaxed">
         {p.koppen
           ? t('{lluvia} mm de lluvia contra {etp} mm que el sol y el aire pueden evaporar · Köppen {koppen} · {intensidad}.', {
               lluvia: Math.round(p.precip_mm),
@@ -570,14 +570,14 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
           </p>
           <div className="grid grid-cols-2 gap-1.5">
             <div className="bg-white rounded-md border border-bone-200 p-1.5">
-              <p className="text-[9px] text-ink-700/50">{t('Carbono en los primeros 20 cm')}</p>
+              <p className="text-[9px] text-ink-700/75">{t('Carbono en los primeros 20 cm')}</p>
               <p className="font-mono text-sm font-bold text-ink-900">{formatearNumero(p.huella.fraccion_0_20_pct, locale)} %</p>
-              <p className="text-[9px] text-ink-700/50">{t('del primer metro')}</p>
+              <p className="text-[9px] text-ink-700/75">{t('del primer metro')}</p>
             </div>
             <div className="bg-white rounded-md border border-bone-200 p-1.5">
-              <p className="text-[9px] text-ink-700/50">{t('Stock 0–100 cm')}</p>
+              <p className="text-[9px] text-ink-700/75">{t('Stock 0–100 cm')}</p>
               <p className="font-mono text-sm font-bold text-moss-700">{formatearNumero(p.huella.stock_t_ha_100, locale)} t/ha</p>
-              <p className="text-[9px] text-ink-700/50">{t('de carbono orgánico')}</p>
+              <p className="text-[9px] text-ink-700/75">{t('de carbono orgánico')}</p>
             </div>
           </div>
           <p className="text-[10px] text-ink-700/70 leading-relaxed">{t(p.huella.lectura)}</p>
@@ -595,7 +595,7 @@ function PorQueSuelo({ p }: { p: PorQueEsteSuelo }) {
         </summary>
         <ul className="mt-1.5 space-y-1">
           {FUENTES_POR_QUE.map((f, i) => (
-            <li key={i} className="text-[9px] text-ink-700/55 leading-relaxed">
+            <li key={i} className="text-[9px] text-ink-700/75 leading-relaxed">
               <span className="text-ink-700/80">{t(f.tema)}:</span> {f.cita}
             </li>
           ))}
@@ -685,7 +685,7 @@ function PerfilSueloChart({ perfil }: { perfil: CapaSuelo[] }) {
           ))}
         </div>
       </div>
-      <p className="text-[9px] text-ink-700/50 leading-relaxed">
+      <p className="text-[9px] text-ink-700/75 leading-relaxed">
         {t('Franja izquierda a escala de profundidad (cm). Color por textura; mm = agua útil de cada capa.')}
       </p>
     </div>

@@ -79,9 +79,9 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
                 <span className="flex items-center gap-1.5">
                   <span className="w-4 h-4 rounded-full bg-moss-700 text-bone-50 text-[9px] font-bold flex items-center justify-center shrink-0">{i + 1}</span>
                   <span className="font-mono text-sm font-bold text-moss-700">{formatearNumero(s.eficiencia, locale)} : 1</span>
-                  <span className="text-[9px] text-ink-700/50">{t('agua/muro')}</span>
+                  <span className="text-[9px] text-ink-700/75">{t('agua/muro')}</span>
                 </span>
-                <span className="text-[9px] text-ink-700/55 shrink-0">{volumenEnLitros(s.volumen_agua_m3, t)}</span>
+                <span className="text-[9px] text-ink-700/75 shrink-0">{volumenEnLitros(s.volumen_agua_m3, t)}</span>
               </div>
               <div className="grid grid-cols-3 gap-1.5 text-[9px]">
                 <Mini label={t('Agua')} valor={volumenM3(s.volumen_agua_m3, locale)} />
@@ -112,7 +112,7 @@ export function SitiosRepresaPanel({ mojones, onPonerEnMapa, inicial, onInputs }
               )}
             </div>
           ))}
-          <p className="text-[9px] text-ink-700/45 leading-relaxed flex gap-1">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1">
             <Waves className="w-3 h-3 shrink-0 mt-0.5 text-water-500" />
             {t('Las cifras salen del relieve global (~30 m) con la altura de muro mejor rankeada: sirven para ordenar los sitios entre sí, no como proyecto. El pin marca dónde iría el muro; el espejo lo dibujás vos en «Cálculo de embalse», sobre las curvas de nivel finas.')}
           </p>

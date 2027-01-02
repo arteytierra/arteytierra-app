@@ -349,8 +349,8 @@ export function ListaDeMaterialesSeccion({
       </div>
 
       <div className="border-t border-bone-200 pt-2">
-        <p className="text-[9px] uppercase tracking-wide text-ink-700/40 font-semibold mb-1">{t('Fuentes')}</p>
-        <ul className="text-[9px] text-ink-700/60 space-y-0.5 leading-relaxed">
+        <p className="text-[9px] uppercase tracking-wide text-ink-700/75 font-semibold mb-1">{t('Fuentes')}</p>
+        <ul className="text-[9px] text-ink-700/75 space-y-0.5 leading-relaxed">
           {lista.fuentes.map((f, i) => <li key={i}>{f}</li>)}
         </ul>
       </div>
@@ -481,7 +481,7 @@ export function PlanDeEtapas({
                     </div>
                   ))}
                 </div>
-                <div className="flex flex-wrap gap-2 text-[9px] text-ink-700/60">
+                <div className="flex flex-wrap gap-2 text-[9px] text-ink-700/75">
                   <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-moss-500/40 border border-moss-500/50 inline-block" /> {t('se puede')}</span>
                   <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-sun-500/40 border border-sun-500/50 inline-block" /> {t('hay que mojar')}</span>
                   <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-clay-700/40 border border-clay-700/50 inline-block" /> {t('bloqueado: se espera')}</span>
@@ -571,8 +571,8 @@ export function PlanDeEtapas({
       {plan.advertencias.map((a, i) => <Aviso key={i}>{traducirTitulo(t, a)}</Aviso>)}
 
       <div className="border-t border-bone-200 pt-2">
-        <p className="text-[9px] uppercase tracking-wide text-ink-700/40 font-semibold mb-1">{t('Fuentes')}</p>
-        <ul className="text-[9px] text-ink-700/60 space-y-0.5 leading-relaxed">
+        <p className="text-[9px] uppercase tracking-wide text-ink-700/75 font-semibold mb-1">{t('Fuentes')}</p>
+        <ul className="text-[9px] text-ink-700/75 space-y-0.5 leading-relaxed">
           {plan.fuentes.map((f, i) => <li key={i}>{f}</li>)}
         </ul>
       </div>

@@ -134,7 +134,7 @@ export function RepresaCriteriosBloque({
         {/* ── 1 · La cota del coronamiento ── */}
         <div className="space-y-1">
           <p className="text-[10px] font-semibold text-ink-900">{t('A qué cota se construye la corona')}</p>
-          <p className="text-[9px] text-ink-700/55 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('Entre el pelo de agua normal y la corona hay *tres* cosas apiladas, no una. AH-590 define la revancha como la distancia entre el pelo de agua *con el vertedero descargando a su carga de diseño* y la corona *después de todo el asentamiento*. acequia sumaba sólo la revancha.', {}, texto => <b>{texto}</b>)}
           </p>
 
@@ -160,7 +160,7 @@ export function RepresaCriteriosBloque({
               className="w-20 px-1.5 py-0.5 text-[10px] font-mono text-right rounded border border-bone-200 focus:outline-none focus:border-moss-600"
             />
           </label>
-          <p className="text-[9px] text-ink-700/45 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('Es cuánto deja subir el agua el vertedero cuando pasa la crecida de diseño: una decisión de obra, no un dato del predio. La pestaña *{cuenca}* calcula el ancho de vertedero que hace falta para esa carga y para el caudal de pico de la cuenca de aporte, así que los dos números van juntos: más carga, vertedero más angosto y muro más alto.', {
               cuenca: t('Cuenca'),
             }, texto => <b>{texto}</b>)}
@@ -170,7 +170,7 @@ export function RepresaCriteriosBloque({
             <input type="checkbox" checked={compactadoEnCapas} onChange={e => onCompactado(e.target.checked)} className="accent-moss-700" />
             <span className="text-[10px] text-ink-700/70">{t('Terraplén compactado en capas con rodillo')}</span>
           </label>
-          <p className="text-[9px] text-ink-700/45 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {compactadoEnCapas
               ? t('Con rodillo y control de humedad el sobrealto baja al {pct} %.', {
                 pct: ASENTAMIENTO_RODILLO_PCT,
@@ -182,7 +182,7 @@ export function RepresaCriteriosBloque({
 
           {cota.advertencias.map((a, i) => <Aviso key={i}>{oracion(a)}</Aviso>)}
           {rMin.fueraDeTabla || (
-            <p className="text-[9px] text-ink-700/45 leading-relaxed">{oracion(rMin.nota)}</p>
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">{oracion(rMin.nota)}</p>
           )}
         </div>
 
@@ -203,7 +203,7 @@ export function RepresaCriteriosBloque({
                 tiene: n1(res.prof_max_m, locale), pide: n1(profUtil.minimo_m, locale),
               })}
           </p>
-          <p className="text-[9px] text-ink-700/45 leading-relaxed">{profUtil.nota.map(a => oracion(a)).join(' ')}</p>
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">{profUtil.nota.map(a => oracion(a)).join(' ')}</p>
           {profUtil.advertencias.map((a, i) => <Aviso key={i}>{oracion(a)}</Aviso>)}
         </div>
 
@@ -220,12 +220,12 @@ export function RepresaCriteriosBloque({
               fuerte
             />
           </div>
-          <p className="text-[9px] text-ink-700/55 leading-relaxed">{espejo.nota.map(a => oracion(a)).join(' ')}</p>
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">{espejo.nota.map(a => oracion(a)).join(' ')}</p>
 
           {espejo.regimen === 'profundo_templado' && (
             <div className="flex flex-wrap gap-x-2 gap-y-0.5 pt-0.5">
               {espejo.factor_mensual.map((f, m) => (
-                <span key={m} className="text-[9px] font-mono text-ink-700/55">
+                <span key={m} className="text-[9px] font-mono text-ink-700/75">
                   {t(MESES_NOMBRE[m] ?? '')} <b className={f > 1 ? 'text-clay-700' : 'text-moss-700'}>{n2(f, locale)}</b>
                 </span>
               ))}
@@ -238,7 +238,7 @@ export function RepresaCriteriosBloque({
                 <Fila rotulo={t('Lámina evaporada al año')} valor={`${n0(evap.lamina_mm, locale)} mm`} />
                 <Fila rotulo={t('Sobre el espejo lleno')} valor={`${n0(evap.m3, locale)} m³`} />
               </div>
-              <p className={`text-[9px] leading-relaxed ${evap.frac > 0.5 ? 'text-clay-700' : 'text-ink-700/55'}`}>
+              <p className={`text-[9px] leading-relaxed ${evap.frac > 0.5 ? 'text-clay-700' : 'text-ink-700/75'}`}>
                 {tr('Es el *{pct} %* de lo embalsado, en un año, si el espejo se mantuviera lleno.', {
                   pct: formatearDecimales(evap.frac * 100, 0, locale),
                 }, texto => <b>{texto}</b>)}{' '}
@@ -249,7 +249,7 @@ export function RepresaCriteriosBloque({
             </>
           )}
           {!datosClima && (
-            <p className="text-[9px] text-ink-700/45 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Sin clima cargado no hay ETP mensual: el factor se informa igual, pero la lámina evaporada sale de la pestaña Clima.')}
             </p>
           )}
@@ -264,7 +264,7 @@ export function RepresaCriteriosBloque({
             pct: muro.asentamiento_pct,
           })} valor={`${n0(muro.volumenTierra_m3 - muro.volumenTierraDisenado_m3, locale)} m³`} />
           <Fila rotulo={t('Total compactado en obra')} valor={`${n0(muro.volumenTierra_m3, locale)} m³`} fuerte />
-          <p className="text-[9px] text-ink-700/45 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {t('El sobrealto no es lo mismo que el factor de contracción, que ya estaba: ése dice cuánta tierra en banco hay que mover para dejar un metro cúbico compactado. Éste dice que el muro terminado es más grande que el dibujado, porque la fundación cede. El ejemplo de cómputo del manual cierra así: 7.029 yd³ + 10 % = 7.732 yd³.')}
           </p>
           <Fila
@@ -276,7 +276,7 @@ export function RepresaCriteriosBloque({
             })}
             valor={t('{capas} capas', { capas: muro.zanja.capas })}
           />
-          <p className="text-[9px] text-ink-700/45 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {t('El fondo no baja de {m} m —8 pies, ancho de hoja de topadora— porque más angosto no se puede compactar, y una zanja sin compactar es un camino para el agua: exactamente lo que vino a cortar. El relleno va en capas de 23 cm, que es lo que una pasada de compactador densifica de verdad.', {
               m: n2(8 * PIE_M, locale),
             })}
@@ -350,7 +350,7 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
       <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">
         {t('Comparar candidatos por cota')}
       </p>
-      <p className="text-[9px] text-ink-700/55 leading-relaxed">
+      <p className="text-[9px] text-ink-700/75 leading-relaxed">
         {tr('El archivo los ordena por agua sobre tierra movida. Acá se agrega la otra mitad: cuánta de esa agua se evapora en el año, que depende del *espejo* y no del volumen. Para el mismo volumen conviene el vaso concentrado, porque la evaporación se cobra por metro cuadrado y el almacenamiento se paga por metro cúbico.', {}, texto => <b>{texto}</b>)}
       </p>
 
@@ -358,7 +358,7 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
         {ordenados.map(c => (
           <div key={c.etiqueta} className="flex items-baseline justify-between gap-2">
             <span className="text-[10px] text-ink-900 truncate">{c.etiqueta}</span>
-            <span className="shrink-0 font-mono text-[9px] text-ink-700/70">
+            <span className="shrink-0 font-mono text-[9px] text-ink-700/75">
               {t('{m3} m³/año · {pct} %', {
                 m3:  n0(c.evaporacion_anual_m3, locale),
                 pct: formatearDecimales(c.perdida_anual_frac * 100, 0, locale),
@@ -375,7 +375,7 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
         <CampoNumero valor={precio_m3_tierra ?? 0} alCambiar={v => onPrecio(v > 0 ? v : null)}
           rotulo={t('Movimiento de suelo (por m³)')} vacio="—" />
       </label>
-      <p className="text-[9px] text-ink-700/45 leading-relaxed flex gap-1">
+      <p className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1">
         <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
         <span>
           {tr('El precio lo pone el usuario: cuánto cuesta mover un metro cúbico depende de la máquina, la distancia y el país, y eso no hay fuente que lo publique. Lo que sí es transferible es el número de al lado, *metros cúbicos de tierra por metro cúbico de agua*, que compara dos emplazamientos sin pasar por la moneda.', {}, texto => <b>{texto}</b>)}
@@ -383,7 +383,7 @@ export function ComparacionCandidatos({ guardadas, datosClima, precio_m3_tierra,
       </p>
 
       {comp.nota.length > 0 && (
-        <p className="text-[9px] text-ink-700/60 leading-relaxed">{comp.nota.map(a => oracion(a)).join(' ')}</p>
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">{comp.nota.map(a => oracion(a)).join(' ')}</p>
       )}
     </div>
   );

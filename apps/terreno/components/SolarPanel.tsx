@@ -108,7 +108,7 @@ export function SolarPanel({ mojones, datosClima, arcSolarVisible, onMostrarEnMa
               dos ciudades a la misma latitud pueden diferir once grados. */}
           <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Inclinación de panel estimada')}</p>
           <p className="font-mono text-base font-bold text-ink-900">{formatearNumero(solar.angulo_optimo_panel, locale)}°</p>
-          <p className="text-[9px] text-ink-700/50">
+          <p className="text-[9px] text-ink-700/75">
             {/* Dos oraciones enteras y no una con un pedazo pegado: en otro
                 idioma el pedazo no cae en el mismo lugar de la frase. */}
             {solar.angulo_piso_lluvia
@@ -119,19 +119,19 @@ export function SolarPanel({ mojones, datosClima, arcSolarVisible, onMostrarEnMa
         <div className="bg-white rounded-xl border border-bone-200 p-2.5">
           <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Orientación óptima')}</p>
           <p className="font-mono text-base font-bold text-ink-900">{t(solar.orientacion_optima)}</p>
-          <p className="text-[9px] text-ink-700/50">{t('paneles, ventanas, invernáculos')}</p>
+          <p className="text-[9px] text-ink-700/75">{t('paneles, ventanas, invernáculos')}</p>
         </div>
         <div className="bg-white rounded-xl border border-bone-200 p-2.5">
           <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Horas de luz máx.')}</p>
           <p className="font-mono text-base font-bold text-ink-900">{formatearNumero(solar.horas_luz_max, locale)} h</p>
-          <p className="text-[9px] text-ink-700/50">
+          <p className="text-[9px] text-ink-700/75">
             {t('{mes} (solsticio de verano)', { mes: t(MESES[solar.mes_max_radiacion] ?? '') })}
           </p>
         </div>
         <div className="bg-white rounded-xl border border-bone-200 p-2.5">
           <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Horas de luz mín.')}</p>
           <p className="font-mono text-base font-bold text-ink-900">{formatearNumero(solar.horas_luz_min, locale)} h</p>
-          <p className="text-[9px] text-ink-700/50">
+          <p className="text-[9px] text-ink-700/75">
             {t('{mes} (solsticio de invierno)', { mes: t(MESES[solar.mes_min_radiacion] ?? '') })}
           </p>
         </div>
@@ -170,7 +170,7 @@ export function SolarPanel({ mojones, datosClima, arcSolarVisible, onMostrarEnMa
                     {t(m.mes)}
                     {/* La estación se abrevia DESPUÉS de traducirse: cortar el
                         castellano y traducir el pedazo no da nada. */}
-                    <span className="text-[9px] text-ink-700/40 ml-1">({t(m.estacion).slice(0, 3)})</span>
+                    <span className="text-[9px] text-ink-700/75 ml-1">({t(m.estacion).slice(0, 3)})</span>
                   </td>
                   <td className="px-2 py-1.5 text-right font-mono text-sun-600">{formatearNumero(m.horas_luz, locale)}</td>
                   <td className="px-2 py-1.5 text-right font-mono text-sun-600">{formatearNumero(m.radiacion_mj, locale)}</td>
@@ -230,7 +230,7 @@ export function SolarPanel({ mojones, datosClima, arcSolarVisible, onMostrarEnMa
         </button>
       </div>
 
-      <p className="text-[9px] text-ink-700/40 italic">
+      <p className="text-[9px] text-ink-700/75 italic">
         {t('Cálculo astronómico puro basado en latitud ({lat}°). Radiación extraterrestre — no incluye nubosidad local.',
            { lat: centro.lat.toFixed(3) })}
       </p>
@@ -267,7 +267,7 @@ function GraficoSolar({ meses }: { meses: DatosSolar['meses'] }) {
             <div key={i} className="flex-1 text-center">
               {/* La inicial sale del nombre TRADUCIDO: en otro idioma el mes
                   puede empezar con otra letra. */}
-              <span className="text-[9px] text-ink-700/50">{t(m).slice(0, 1)}</span>
+              <span className="text-[9px] text-ink-700/75">{t(m).slice(0, 1)}</span>
             </div>
           ))}
         </div>

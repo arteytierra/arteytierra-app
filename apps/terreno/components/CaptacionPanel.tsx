@@ -342,11 +342,11 @@ export function CaptacionPanel({ datosClima, onIrAClima, texturaSuelo = null, gr
                     className={`rounded-xl p-2.5 border ${ok ? 'bg-moss-50 border-moss-200' : 'bg-clay-100 border-clay-200'}`}
                   >
                     <p className="text-[10px] font-semibold text-ink-700 uppercase tracking-wide">{t(tri.nombre)}</p>
-                    <p className="text-[9px] text-ink-700/50 mb-1">{t(tri.meses_label)}</p>
+                    <p className="text-[9px] text-ink-700/75 mb-1">{t(tri.meses_label)}</p>
                     <p className={`font-mono text-xs font-bold ${ok ? 'text-moss-700' : 'text-clay-700'}`}>
                       {tri.balance_m3 > 0 ? '+' : ''}{formatearDecimales(tri.balance_m3, 1, locale)} m³
                     </p>
-                    <div className="text-[9px] text-ink-700/50 mt-0.5 space-y-0.5">
+                    <div className="text-[9px] text-ink-700/75 mt-0.5 space-y-0.5">
                       <div>{t('↓ {captacion} m³ capt.', { captacion: formatearDecimales(tri.captacion_m3, 1, locale) })}</div>
                       <div>{t('↑ {consumo} m³ cons.', { consumo: formatearDecimales(tri.consumo_m3, 1, locale) })}</div>
                     </div>
@@ -697,7 +697,7 @@ function GraficoCaptacion({ captacion, consumo }: { captacion: number[]; consumo
         <div className="flex mt-1">
           {MESES.map((m, i) => (
             <div key={i} className="flex-1 text-center">
-              <span className="text-[9px] text-ink-700/50">{t(m).slice(0, 1)}</span>
+              <span className="text-[9px] text-ink-700/75">{t(m).slice(0, 1)}</span>
             </div>
           ))}
         </div>

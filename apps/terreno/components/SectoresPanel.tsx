@@ -166,7 +166,7 @@ export function SectoresPanel({
                   <span>{t('🏠 Vivienda {n}', { n: i + 1 })}</span>
                   <span className="font-mono text-moss-700">{formatearNumero(v.score, locale)}%</span>
                 </p>
-                <p className="text-[9px] text-ink-700/55 leading-tight">{t('pend. {pendiente}% · {motivos}', {
+                <p className="text-[9px] text-ink-700/75 leading-tight">{t('pend. {pendiente}% · {motivos}', {
                   pendiente: v.pendiente_pct, motivos: v.motivos.slice(0, 3).map(m => t(m)).join(', '),
                 })}</p>
               </div>
@@ -340,7 +340,7 @@ export function SectoresPanel({
                   <span className="w-3 h-3 rounded-sm shrink-0 border border-black/10" style={{ background: s.color ?? info.color }} />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-medium text-ink-900 truncate">{s.nombre}</p>
-                    <p className="text-[9px] text-ink-700/50">{t('{vertices} vértices', {
+                    <p className="text-[9px] text-ink-700/75">{t('{vertices} vértices', {
                       vertices: s.vertices.length,
                     })}</p>
                   </div>

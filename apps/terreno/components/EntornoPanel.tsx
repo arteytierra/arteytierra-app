@@ -117,7 +117,7 @@ export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
                   </div>
                   <div className="flex flex-wrap gap-x-3 gap-y-1">
                     {iucnOrden.filter(k => bio.iucn[k]).map(k => (
-                      <span key={k} className="text-[9px] text-ink-700/70 flex items-center gap-1">
+                      <span key={k} className="text-[9px] text-ink-700/75 flex items-center gap-1">
                         <span className="w-2 h-2 rounded-sm" style={{ background: IUCN_COLOR[k] }} />{t(etiquetaIUCN(k))} ({bio.iucn[k]})
                       </span>
                     ))}
@@ -153,7 +153,7 @@ export function EntornoPanel({ mojones, datos, onDatos, onResumen }: Props) {
 
           {datos.contexto_actual && <ContextoActualBloque ctx={datos.contexto_actual} />}
 
-          <p className="text-[9px] text-ink-700/45 italic leading-relaxed">{t(datos.fuente)}</p>
+          <p className="text-[9px] text-ink-700/75 italic leading-relaxed">{t(datos.fuente)}</p>
         </>
       )}
     </div>
@@ -229,7 +229,7 @@ function ContextoActualBloque({ ctx }: { ctx: ContextoActual }) {
         </>
       )}
 
-      <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
+      <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
         {t('OpenStreetMap (ODbL), radio de {radio} km. La distancia es al borde del rasgo mapeado y el rumbo, hacia su centro; en ductos y líneas, al punto más cercano de la traza. La infraestructura —ductos, líneas y estaciones transformadoras— se busca en {radio_infraestructura} km, porque no contamina sino que restringe, y una restricción lejos no restringe. Los cultivos se buscan en {radio_cultivo} km y sólo aparecen los campos que declaran qué se siembra, que son pocos. Es un radio de vecindad, no un modelo de deriva de agroquímicos. Se nombra la actividad, no a quien la realiza.', {
           radio: ctx.radio_km, radio_infraestructura: RADIO_INFRAESTRUCTURA_KM,
           radio_cultivo: RADIO_CULTIVO_KM,

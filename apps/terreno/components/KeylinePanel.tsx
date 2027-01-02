@@ -347,7 +347,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
                 ? t('Guías aplicadas al plano ✓')
                 : t('Aplicar {cuantas} guías + keypoint al plano', { cuantas: res.guias.length })}
             </button>
-            <p className="text-[9px] text-ink-700/45 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Las guías van a su propia capa («Keyline — guías»), no a la lista de caminos: son líneas de referencia para arar y orientar cultivos, no trazas para transitar. El keypoint sí queda como pin.')}
             </p>
             {aplicado && onAplicarComoCaminos && (
@@ -395,7 +395,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
                 alCambiar={n => setTolerancia(n !== null && n >= 0 ? n : null)}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
               <span className="text-[10px] text-ink-700/40">{t('m de tolerancia')}</span>
-              <span className="ml-auto text-[9px] text-ink-700/40">{t('0 = la curva cruda')}</span>
+              <span className="ml-auto text-[9px] text-ink-700/75">{t('0 = la curva cruda')}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Implemento')}</span>
@@ -403,14 +403,14 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
                 alCambiar={n => { if (n !== null && n > 0) setImplemento(n); }}
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
               <span className="text-[10px] text-ink-700/40">{t('m de ancho')}</span>
-              <span className="ml-auto text-[9px] text-ink-700/40">{t('de ahí sale la maniobra')}</span>
+              <span className="ml-auto text-[9px] text-ink-700/75">{t('de ahí sale la maniobra')}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] text-ink-700/60 shrink-0 w-16">{t('Pareo')}</span>
               <div className="flex-1 flex gap-1 bg-bone-100 rounded-lg p-0.5">
                 {([['ambos', 'los dos lados'], ['arriba', 'hacia arriba'], ['abajo', 'hacia abajo']] as const).map(([v, rot]) => (
                   <button key={v} onClick={() => setLado(v)}
-                    className={`flex-1 text-[9px] font-medium py-1 rounded-md transition-colors ${lado === v ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-700/55 hover:text-ink-700'}`}>
+                    className={`flex-1 text-[9px] font-medium py-1 rounded-md transition-colors ${lado === v ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-700/75 hover:text-ink-700'}`}>
                     {t(rot)}
                   </button>
                 ))}
@@ -423,10 +423,10 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
                 className="w-16 text-[10px] font-mono bg-white border border-bone-200 rounded px-1.5 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
               <span className="text-[10px] text-ink-700/40">{t('m de radio en los vértices')}</span>
             </div>
-            <p className="text-[9px] text-ink-700/45 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {tr('Primero se simplifica la directriz a las formas principales del terreno y después se redondea: son dos pasos distintos y en ese orden. Suavizar sin simplificar deja los cincuenta vértices de la curva y el offset arrastra cada ondulación; y el redondeo tiene que ser *un radio acotado* y no un corte de esquina proporcional al tramo, porque sobre una directriz de tres vértices eso se come media arma y da vuelta la deriva. El radio por defecto es el ancho del implemento, que es más o menos lo que la máquina puede girar.')}
             </p>
-            <p className="text-[9px] text-ink-700/45 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Del lado del pareo las fuentes no coinciden: Yeomans pide parear hacia arriba en los lomos y hacia abajo en las vertientes por debajo de la keyline, porque de cada lado la deriva sale con el signo contrario; Pavlov dice que con una directriz bien elegida se cubren los dos a la vez. El default son los dos y abajo figura qué fracción terminó derivando para el lado que corresponde.')}
             </p>
             {errorPat && <p className="text-[10px] text-clay-600 leading-tight">{t(errorPat)}</p>}
@@ -466,7 +466,7 @@ export function KeylinePanel({ mojones, datosShader, grillaPropia = null, reliev
                   </span>
                 </div>
                 <p className="text-[10px] text-ink-700/70 leading-relaxed">{traducirAviso(t, avisoGuardado(patron.lectura))}</p>
-                <p className="text-[9px] text-ink-700/55 leading-relaxed border-t border-bone-200 pt-2">{traducirAviso(t, avisoGuardado(patron.banda.nota))}</p>
+                <p className="text-[9px] text-ink-700/75 leading-relaxed border-t border-bone-200 pt-2">{traducirAviso(t, avisoGuardado(patron.banda.nota))}</p>
 
                 {/* Etapa I — el patrón validado contra el terreno, surco por surco.
                     Va DESPUÉS del veredicto del conjunto a propósito: lo primero

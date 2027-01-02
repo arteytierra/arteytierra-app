@@ -66,7 +66,7 @@ export function ComandoPalette({ comandos, onClose }: { comandos: Comando[]; onC
             placeholder={t('Buscar acción… (ir a, herramienta, exportar…)')}
             className="flex-1 text-sm bg-transparent text-ink-950 placeholder-ink-700/35 focus:outline-none"
           />
-          <kbd className="text-[9px] font-mono text-ink-700/40 border border-bone-200 rounded px-1 py-0.5">ESC</kbd>
+          <kbd className="text-[9px] font-mono text-ink-700/75 border border-bone-200 rounded px-1 py-0.5">ESC</kbd>
         </div>
 
         {/* Resultados */}

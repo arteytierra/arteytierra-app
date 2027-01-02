@@ -132,7 +132,7 @@ export function DibujoToolbar({
       </div>
 
       {!editando && (
-        <p className="text-[9px] text-ink-700/50 leading-relaxed px-0.5">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed px-0.5">
           {t('Seleccioná un dibujo en el mapa para rotar, escalar, desfasar y más.')}
         </p>
       )}
@@ -290,7 +290,7 @@ export function DibujoToolbar({
         {dibujando && (
           <>
             <div className="w-px h-5 bg-bone-200 mx-0.5 shrink-0" />
-            <span className="text-[9px] text-ink-700/60 leading-tight px-1 whitespace-nowrap">
+            <span className="text-[9px] text-ink-700/75 leading-tight px-1 whitespace-nowrap">
               {hintText}
             </span>
             {puedeF && (
@@ -400,7 +400,7 @@ export function DibujoToolbar({
         {dibujando && (
           <>
             <div className="w-px h-5 bg-bone-200 mx-0.5 shrink-0" />
-            <span className="text-[9px] text-ink-700/60 leading-tight px-1 whitespace-nowrap">
+            <span className="text-[9px] text-ink-700/75 leading-tight px-1 whitespace-nowrap">
               {hintText}
             </span>
             {puedeF && (
@@ -536,7 +536,7 @@ function TransformarControles({ onTransformar, disabled = false }: { onTransform
         </button>
       </div>
 
-      <button className={`w-full flex items-center gap-1 text-[9px] px-1 py-0.5 rounded transition-colors ${matriz ? 'bg-moss-100 text-moss-900' : 'text-ink-700/60 hover:bg-bone-100'}`}
+      <button className={`w-full flex items-center gap-1 text-[9px] px-1 py-0.5 rounded transition-colors ${matriz ? 'bg-moss-100 text-moss-900' : 'text-ink-700/75 hover:bg-bone-100'}`}
         onClick={() => setMatriz(m => !m)}>
         <Grid2x2 className="w-3 h-3" /> {t('Copiar / Matriz')}
       </button>

@@ -63,7 +63,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
               className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
           </Campo>
         </div>
-        <p className="text-[9px] text-ink-700/50 leading-relaxed -mt-1">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed -mt-1">
           {t('«Agua admisible» es cuánto se puede dejar embalsar arriba del cruce antes de que moje la calzada: la altura del terraplén menos una revancha. El manual usa 0,61 m de revancha bajo el hombro del camino.')}
         </p>
 
@@ -73,7 +73,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
             {BOCAS.map(b => <option key={b.id} value={b.id}>{t(b.nombre)}</option>)}
           </select>
         </Campo>
-        <p className="text-[9px] text-ink-700/55 leading-relaxed -mt-1">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed -mt-1">
           {t(res.boca.nota)}
         </p>
 
@@ -92,7 +92,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
               <div className="rounded-xl border border-bone-200 bg-white p-2.5">
                 <p className="text-[10px] text-ink-700/60 mb-0.5">{t('Agua arriba del cruce')}</p>
                 <p className="font-mono text-sm font-bold leading-tight">{formatearDecimales(e.hw_m, 2, locale)} m</p>
-                <p className="text-[9px] text-ink-700/60 mt-0.5">
+                <p className="text-[9px] text-ink-700/75 mt-0.5">
                   {e.hw_sobre_d > HW_SOBRE_D_HABITUAL[1]
                     ? t('{veces} veces el diámetro — alto', { veces: formatearDecimales(e.hw_sobre_d, 2, locale) })
                     : t('{veces} veces el diámetro', { veces: formatearDecimales(e.hw_sobre_d, 2, locale) })}
@@ -103,7 +103,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
                 <p className="font-mono text-sm font-bold leading-tight">
                   {e.manda === 'entrada' ? t('La boca') : t('El caño')}
                 </p>
-                <p className="text-[9px] text-ink-700/60 mt-0.5">
+                <p className="text-[9px] text-ink-700/75 mt-0.5">
                   {t('entrada {entrada} m · salida {salida} m', {
                     entrada: formatearDecimales(e.entrada.hw_m, 2, locale), salida: formatearDecimales(e.salida.hw_m, 2, locale),
                   })}
@@ -114,7 +114,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
                 <p className="font-mono text-sm font-bold leading-tight">
                   {e.vel_salida_ms ? `${formatearDecimales(e.vel_salida_ms, 1, locale)} m/s` : '—'}
                 </p>
-                <p className="text-[9px] text-ink-700/60 mt-0.5">
+                <p className="text-[9px] text-ink-700/75 mt-0.5">
                   {t('al tirante normal, no a sección llena ({llena} m/s)', {
                     llena: formatearDecimales(e.salida.vel_llena_ms, 1, locale),
                   })}
@@ -146,7 +146,7 @@ export function AlcantarillaBloque({ caudal_pico_m3s }: { caudal_pico_m3s: numbe
           <p key={i} className="text-[10px] text-ink-700/70 leading-relaxed">{traducirAviso(t, a)}</p>
         ))}
 
-        <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
           {t('{fuente}. Control de entrada por las ecuaciones del apéndice A con los coeficientes de la tabla A.1; control de salida por la ecuación 3.5 con los ke de la tabla C.2; n de Manning de la tabla B.1, en el extremo rugoso del rango. El manual avisa que el tope de agua embalsada —entre 1 y 1,5 diámetros— lo fija cada repartición de caminos; en un camino interno lo decide el dueño. Diseño preliminar.', { fuente: FUENTE_HDS5 })}
         </p>
       </div>

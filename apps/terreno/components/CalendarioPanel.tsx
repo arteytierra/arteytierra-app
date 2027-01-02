@@ -252,7 +252,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
             <p className="text-[10px] text-ink-700/70 leading-relaxed">
               {t(cal.horas_frio.lectura)}
             </p>
-            <p className="text-[9px] text-ink-700/45 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Horas entre 0 y 7,2 °C acumuladas de {desde} a {hasta}, estimadas desde las medias mensuales. Es el modelo en el que están publicados los requerimientos del frutal caduco, y sirve para comparar y descartar — no reemplaza una medición con registro horario en el predio.', {
                 desde: mes(cal.horas_frio.ventana.inicio),
                 hasta: mes(cal.horas_frio.ventana.fin),
@@ -272,7 +272,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
             {cal.meses.map(m => (
               <div key={m.index} className="flex-1 space-y-0.5">
                 {/* Nombre */}
-                <p className="text-[9px] text-center text-ink-700/50 font-medium">{mes(m.index)}</p>
+                <p className="text-[9px] text-center text-ink-700/75 font-medium">{mes(m.index)}</p>
 
                 {/* Barra de temperatura */}
                 <div
@@ -328,7 +328,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
             {LEYENDA
               .filter(l => !l.soloDiaCorto || cal.fotoperiodo.limita)
               .map(l => (
-                <span key={l.label} className="flex items-center gap-1 text-[9px] text-ink-700/60">
+                <span key={l.label} className="flex items-center gap-1 text-[9px] text-ink-700/75">
                   <span className={`w-2.5 h-2.5 rounded-sm ${l.cls} inline-block`} />
                   {t(l.label)}
                 </span>
@@ -341,7 +341,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
       <div className="bg-white rounded-xl border border-bone-200 overflow-hidden">
         <div className="px-3 py-2 border-b border-bone-200 flex items-center justify-between">
           <p className="text-xs font-medium text-ink-700">{t('Ventanas de siembra')}</p>
-          <div className="flex items-center gap-2 text-[9px] text-ink-700/60">
+          <div className="flex items-center gap-2 text-[9px] text-ink-700/75">
             <span className="flex items-center gap-1">
               <span className="w-2 h-2 rounded-sm bg-moss-400 inline-block" />{t(APTITUD_NOMBRE.optimo)}
             </span>
@@ -397,20 +397,20 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
         {/* Ejemplos de cada familia */}
         <div className="px-3 py-2 border-t border-bone-200 space-y-1">
           {familias.map(f => (
-            <p key={f.id} className="text-[9px] text-ink-700/50">
+            <p key={f.id} className="text-[9px] text-ink-700/75">
               <span className="font-medium text-ink-700/70">{t(f.nombre)}:</span>{' '}
               {t(f.ejemplos)}
             </p>
           ))}
           {familiasOcultas > 0 && (
-            <p className="text-[9px] text-ink-700/40 pt-1">
+            <p className="text-[9px] text-ink-700/75 pt-1">
               {familiasOcultas === 1
                 ? t('No se lista 1 familia más: en este clima no tiene ningún mes posible.')
                 : t('No se listan {n} familias más: en este clima no tienen ningún mes posible.', { n: familiasOcultas })}
             </p>
           )}
           {cal.fotoperiodo.limita && (
-            <p className="text-[9px] text-ink-700/50 pt-1 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 pt-1 leading-relaxed">
               {aviso(cal.fotoperiodo.lectura)}{' '}
               {t('Los meses de día corto ya están descontados de la tabla: la temperatura sola los daba por buenos.')}
             </p>
@@ -427,7 +427,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
           <div className="px-3 py-2 border-b border-bone-200 flex items-center gap-1.5 text-moss-700">
             <Sprout className="w-3.5 h-3.5" />
             <p className="text-xs font-medium text-ink-700">{t('En esta ecorregión')}</p>
-            <span className="ml-auto text-[9px] text-ink-700/50">
+            <span className="ml-auto text-[9px] text-ink-700/75">
               {t('{viables} de {total} cierran acá', {
                 viables: cal.ecorregion.viables,
                 total:   cal.ecorregion.evaluadas.length,
@@ -490,7 +490,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
             <div className="px-3 py-2 border-b border-bone-200 flex items-center justify-between gap-2 flex-wrap">
               <p className="text-xs font-medium text-ink-700">{t('Grados-día de crecimiento')}</p>
               <div className="flex items-center gap-1.5">
-                <span className="text-[9px] text-ink-700/50">{t('Base:')}</span>
+                <span className="text-[9px] text-ink-700/75">{t('Base:')}</span>
                 {[5, 7, 10, 15].map(b => (
                   <button
                     key={b}
@@ -523,7 +523,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
                   </div>
                 ))}
               </div>
-              <div className="flex gap-3 mt-1.5 text-[9px] text-ink-700/50 flex-wrap">
+              <div className="flex gap-3 mt-1.5 text-[9px] text-ink-700/75 flex-wrap">
                 {gdd.map(m => m.gdd > 0 && (
                   <span key={m.index} className="font-mono">{mes(m.index)}: {formatearNumero(m.gdd, locale)}</span>
                 ))}
@@ -640,7 +640,7 @@ export function CalendarioPanel({ datosClima, onIrAClima, inicial, onInputs }: P
             </tbody>
           </table>
         </div>
-        <p className="px-3 pb-2 text-[9px] text-ink-700/40 italic">
+        <p className="px-3 pb-2 text-[9px] text-ink-700/75 italic">
           {t('Fuente: {fuente}. Temperaturas promedio históricas — orientativas.', {
             fuente: datosClima.fuente,
           })}
@@ -675,7 +675,7 @@ function StatChip({
     <div className={`rounded-xl border p-2.5 ${cls}`}>
       <p className="text-[10px] text-ink-700/60 mb-0.5">{label}</p>
       <p className={`font-mono text-sm font-bold ${txt}`}>{value}</p>
-      <p className="text-[9px] text-ink-700/50 mt-0.5">{sub}</p>
+      <p className="text-[9px] text-ink-700/75 mt-0.5">{sub}</p>
     </div>
   );
 }
@@ -699,12 +699,12 @@ function Cultivo({ e }: { e: EvaluacionEspecie }) {
         <p className={`text-xs font-semibold ${e.viable ? 'text-moss-900' : 'text-ink-700/45'}`}>
           {t(sp.nombre)}
         </p>
-        <span className="text-[9px] italic text-ink-700/40 shrink-0">{sp.cientifico}</span>
+        <span className="text-[9px] italic text-ink-700/75 shrink-0">{sp.cientifico}</span>
       </div>
       <p className={`text-[10px] leading-relaxed ${e.viable ? 'text-ink-700/70' : 'text-ink-700/45'}`}>
         {traducirParrafo(t, e.razon)}
       </p>
-      {e.viable && <p className="text-[9px] text-ink-700/45 leading-relaxed mt-0.5">{t(sp.nota)}</p>}
+      {e.viable && <p className="text-[9px] text-ink-700/75 leading-relaxed mt-0.5">{t(sp.nota)}</p>}
     </div>
   );
 }

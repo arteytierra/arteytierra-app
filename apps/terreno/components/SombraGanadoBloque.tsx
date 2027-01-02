@@ -107,14 +107,14 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 {n1(sombra.aen99_m2[0], locale)}–{n1(sombra.aen99_m2[1], locale)} m²
               </span>
             </div>
-            <p className="text-[9px] text-ink-700/55 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {tr('La banda es de la fuente que las otras dos citan y la única que explica de dónde sale su tabla. Las otras dos publican *{arizona} m²* y *{nrcs} m²* para el mismo rodeo, y las dos se presentan como mínimo.', {
                 arizona: n1(sombra.arizona_m2, locale),
                 nrcs:    n1(sombra.nrcs_m2, locale),
               })}
             </p>
             {sombra.optimo_m2 && (
-              <p className="text-[9px] text-ink-700/55 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {tr('Y lo que la misma publicación llama *óptimo* —{min}–{max} pies² por cabeza para vaca adulta a campo— son *{m2Min}–{m2Max} m²* para las {cabezas} adultas. El número más alto de la banda de arriba es el más bajo de este óptimo: no es un techo, es donde el óptimo empieza.', {
                   min:     OPTIMO_VACA_FT2[0],
                   max:     OPTIMO_VACA_FT2[1],
@@ -124,7 +124,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 })}
               </p>
             )}
-            <p className="text-[9px] text-ink-700/45 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Si se le da sombra al {pct} % del rodeo y no a todo —que es lo que la fuente pide como mínimo para animales de alta producción— son {min}–{max} m².', {
                 pct: Math.round(FRAC_RODEO * 100),
                 min: n1(sombra.parcial_m2[0], locale),
@@ -163,7 +163,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                       })}
                       className={`text-center py-0.5 rounded-sm ${pide ? 'bg-clay-200' : 'bg-bone-100'}`}>
                       <p className="text-[8px] text-ink-700/60 leading-none">{t(m.mes)[0]}</p>
-                      <p className={`text-[9px] font-mono leading-tight ${pide ? 'font-bold text-clay-800' : 'text-ink-700/45'}`}>
+                      <p className={`text-[9px] font-mono leading-tight ${pide ? 'font-bold text-clay-800' : 'text-ink-700/75'}`}>
                         {Math.round(m.thi)}
                       </p>
                     </div>
@@ -171,7 +171,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 })}
               </div>
               {clima.pico && (
-                <p className="text-[9px] text-ink-700/55 leading-relaxed">
+                <p className="text-[9px] text-ink-700/75 leading-relaxed">
                   {tr('El peor es {mes}, con índice {thi} —{margen} puntos arriba del umbral— con {tmax} °C de máxima media y {rh} % de humedad *a esa hora*.', {
                     mes:    t(clima.pico.mes),
                     thi:    n1(clima.pico.thi, locale),
@@ -190,7 +190,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
             </div>
           )}
           {!clima && (
-            <p className="text-[9px] text-ink-700/50 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Para decir en qué meses hace falta hay que cargar el clima del predio.')}
             </p>
           )}
@@ -226,7 +226,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 </p>
               </div>
             </div>
-            <p className="text-[9px] text-ink-700/45 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Los dos topes son publicados y miden cosas distintas: uno es lo que resiste el marco de caño y el otro lo que una persona puede mover entre potreros.')}{' '}
               {t('La tela tiene que cortar al menos el {pct} % de la luz; bien hecha, la sombra portátil baja la carga térmica del animal entre {min} y {max} %.', {
                 pct: CORTE_LUZ_MIN_PCT,
@@ -238,7 +238,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
             {arboles && (
               <div className="flex items-center gap-2 pt-1 border-t border-bone-200">
                 <Trees className="w-3 h-3 text-moss-600 shrink-0" />
-                <span className="text-[9px] text-ink-700/70 mr-auto tabular-nums">
+                <span className="text-[9px] text-ink-700/75 mr-auto tabular-nums">
                   {tr('O *{min}–{max} árboles* de copa madura de {copa} m ({area} m² cada uno)', {
                     min:  arboles.n[0],
                     max:  arboles.n[1],
@@ -263,13 +263,13 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 <span className="text-[10px] font-semibold text-ink-700/80 mr-auto">
                   {t('Dónde cae la sombra en {mes}', { mes: t(piso.mes) })}
                 </span>
-                <span className="text-[9px] text-ink-700/55">{t('altura del techo')}</span>
+                <span className="text-[9px] text-ink-700/75">{t('altura del techo')}</span>
                 <EntradaNumero valor={altura} min={1} max={12} paso={0.1}
                   alCambiar={n => setAltura(n !== null && n > 0 ? n : 3)}
                   className="w-12 text-[10px] font-mono text-right bg-white border border-bone-200 rounded px-1 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500" />
-                <span className="text-[9px] text-ink-700/55">m</span>
+                <span className="text-[9px] text-ink-700/75">m</span>
               </div>
-              <p className="text-[9px] text-ink-700/70 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {tr('Al mediodía solar el sol está a {elevacion}° y la sombra queda *{corrimiento}* corrida.', {
                   elevacion:   n0(piso.elevacion_mediodia, locale),
                   corrimiento: piso.corrimiento_mediodia_m === null ? '—' : `${n1(piso.corrimiento_mediodia_m, locale)} m`,
@@ -281,7 +281,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
                 {t('La máxima de temperatura del aire llega después del mediodía, así que la sombra que el animal usa es la segunda: si el techo es angosto, a esa hora no está debajo de la estructura.')}
               </p>
               {sombra.alturaMin_m !== null && (
-                <p className="text-[9px] text-ink-700/45 leading-relaxed">
+                <p className="text-[9px] text-ink-700/75 leading-relaxed">
                   {t('La altura mínima libre que publica la fuente para esta hacienda es {m} m, y no es por la cabeza del animal: es para que el aire corra.', {
                     m: n1(sombra.alturaMin_m, locale),
                   })}
@@ -296,7 +296,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
               <MapPin className="w-3 h-3 text-water-600" /> {t('Dónde va')}
             </p>
             {ubic.reglas.map((r, i) => (
-              <p key={i} className="text-[9px] text-ink-700/70 leading-relaxed">· {aviso(r)}</p>
+              <p key={i} className="text-[9px] text-ink-700/75 leading-relaxed">· {aviso(r)}</p>
             ))}
             {ubic.advertencias.map((a, i) => (
               <p key={i} className="text-[9px] text-clay-700/90 leading-relaxed">{aviso(a)}</p>
@@ -308,7 +308,7 @@ export function SombraGanadoBloque({ rodeo, meses, lat }: Props) {
             {porQue ? t('ocultar') : t('qué hay que mirar con cuidado acá')}
           </button>
           {porQue && (
-            <div className="text-[9px] text-ink-700/70 leading-relaxed space-y-1 pt-1 border-t border-bone-200">
+            <div className="text-[9px] text-ink-700/75 leading-relaxed space-y-1 pt-1 border-t border-bone-200">
               {sombra.advertencias.map((a, i) => (
                 <p key={i} className="flex gap-1.5">
                   <TriangleAlert className="w-3 h-3 text-clay-600 shrink-0 mt-px" /><span>{aviso(a)}</span>

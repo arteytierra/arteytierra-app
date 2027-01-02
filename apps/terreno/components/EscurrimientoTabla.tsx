@@ -151,13 +151,13 @@ export function EscurrimientoTabla({
           ) : (
             <>
               <div className="rounded-xl border border-moss-200 bg-moss-50 p-2.5">
-                <p className="text-[9px] uppercase tracking-wide text-ink-700/50">
+                <p className="text-[9px] uppercase tracking-wide text-ink-700/75">
                   {t('Escurrimiento anual de {queCapta}', { queCapta: t(queCapta) })}
                 </p>
                 <p className="font-mono text-base font-bold text-moss-700 leading-tight">
                   {formatearNumero(m3Min, locale)} – {formatearNumero(m3Max, locale)} <span className="text-xs font-sans font-normal text-ink-700/60">{t('m³/año')}</span>
                 </p>
-                <p className="text-[9px] text-ink-700/55 mt-0.5">
+                <p className="text-[9px] text-ink-700/75 mt-0.5">
                   {t('{lo}–{hi}% de la lluvia · {mm} mm de lámina en el punto medio · {ha} ha', {
                     lo: r.pct_min, hi: r.pct_max,
                     mm: Math.round(r.lamina_mm), ha: formatearNumero(areaHa, locale),
@@ -184,19 +184,19 @@ export function EscurrimientoTabla({
               )}
 
               {sugerida && !elegidaAMano.current && (
-                <p className="text-[9px] text-ink-700/50 leading-relaxed">
+                <p className="text-[9px] text-ink-700/75 leading-relaxed">
                   {traducirAviso(t, sugerida.nota)}
                 </p>
               )}
               {r.nota.map((parte: Aviso, i: number) => (
-                <p key={i} className="text-[9px] text-ink-700/50 leading-relaxed">
+                <p key={i} className="text-[9px] text-ink-700/75 leading-relaxed">
                   {traducirAviso(t, parte)}
                 </p>
               ))}
             </>
           )}
 
-          <p className="text-[9px] text-ink-700/45 italic leading-relaxed">{r.fuente}</p>
+          <p className="text-[9px] text-ink-700/75 italic leading-relaxed">{r.fuente}</p>
         </div>
       )}
     </div>

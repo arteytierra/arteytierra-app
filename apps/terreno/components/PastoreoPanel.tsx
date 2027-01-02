@@ -220,11 +220,11 @@ export function PastoreoPanel({
             ))}
           </div>
         </div>
-        <p className="text-[9px] text-ink-700/55 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {tr('Es la decisión que más mueve de esta pestaña, porque *las templadas y las tropicales piden lo contrario*: la templada necesita más descanso con calor —se frena— y la tropical menos, porque el calor es cuando crece. Un calendario copiado de un campo con una y aplicado a la otra queda exactamente al revés.',
             undefined, texto => <b>{texto}</b>)}
         </p>
-        <p className="text-[9px] text-ink-700/55 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {t('Vos tenés: {ejemplos}. Descanso de {fresco} días con tiempo fresco y {caluroso} con calor.', {
             ejemplos: t(pastura(tipo).ejemplos),
             fresco:   rangoDeDias(pastura(tipo).fresco_d),
@@ -270,7 +270,7 @@ export function PastoreoPanel({
       />
 
       {noPast.exclusiones.length > 0 && (
-        <p className="text-[9px] text-ink-700/55 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {t('Del plano salen {pct} % que no es tierra de pastoreo ({cuales}), así que la superficie arranca en {ha} ha y no en {total}.', {
             pct:    Math.round(noPast.fraccion * 100),
             cuales: noPast.exclusiones
@@ -282,7 +282,7 @@ export function PastoreoPanel({
         </p>
       )}
       {banda && (
-        <p className="text-[9px] text-ink-700/55 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {t('El uso admisible del {pct} % sale de la banda «{banda}» de este predio. La regla de cosechar la mitad vale, dice su propia fuente, sólo para pastizal húmedo y de anuales.', {
             pct: eficSugerida, banda: t(banda.nombre).toLowerCase(),
           })}
@@ -316,7 +316,7 @@ export function PastoreoPanel({
                 {calendario.map(temporada => (
                   <div key={temporada.nombre} className={`rounded-lg p-1.5 ${temporada.caluroso ? 'bg-sun-300/20' : 'bg-bone-50'}`}>
                     {/* El nombre de la temporada sale de `lib/pastoreo.ts`. */}
-                    <p className="text-[9px] text-ink-700/60">{t(temporada.nombre)}</p>
+                    <p className="text-[9px] text-ink-700/75">{t(temporada.nombre)}</p>
                     <p className="font-mono text-xs font-bold text-moss-700">{temporada.descanso_objetivo_d} d</p>
                     <p className="text-[8px] text-ink-700/50">{t('descanso')}</p>
                     <p className={`text-[8px] mt-0.5 ${temporada.excede_rebrote ? 'text-clay-700 font-semibold' : 'text-ink-700/50'}`}>
@@ -325,11 +325,11 @@ export function PastoreoPanel({
                   </div>
                 ))}
               </div>
-              <p className="text-[9px] text-ink-700/55 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {tr('*Lo que nadie espera: el tope de días en la parcela es más corto cuando el pasto crece más rápido.* En plena temporada de crecimiento la planta vuelve a tener hoja a los cuatro días, y si el rodeo todavía está ahí se la come por segunda vez antes de que haya rearmado nada. Eso —comerla corta y comerle el rebrote— es lo único que la fuente llama forma segura de matar una pastura.',
                   undefined, texto => <b>{texto}</b>)}
               </p>
-              <p className="text-[9px] text-ink-700/50 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {t('Las parcelas se dimensionan con el descanso más largo del año ({dias} días), que es la temporada más lenta. Las temporadas en amarillo son las que pasan los 22 °C.', {
                   dias: descansoLargo,
                 })}
@@ -347,7 +347,7 @@ export function PastoreoPanel({
                     onElegir={() => setOcup(m.ocupacion_d)} />
                 ))}
               </div>
-              <p className="text-[9px] text-ink-700/55 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {t('No hay una opción correcta: todas dan el mismo descanso. Lo que cambia es cuánto alambre, cuántos puntos de agua y cuántas veces al año hay que ir a abrir un portón. Arriba del menú no hay nada: pasar el tope de rebrote no es una opción más agresiva, es daño.')}
               </p>
             </div>
@@ -367,7 +367,7 @@ export function PastoreoPanel({
                         alambre: formatearNumero(e.alambre_m, locale),
                       }, texto => <b>{texto}</b>)}
                     </p>
-                    <p className="text-[9px] text-ink-700/55 leading-relaxed">{t(e.nota)}</p>
+                    <p className="text-[9px] text-ink-700/75 leading-relaxed">{t(e.nota)}</p>
                   </div>
                 </div>
               ))}
@@ -394,7 +394,7 @@ export function PastoreoPanel({
                   {t('Con este manejo no sobra ninguna parcela ni en la temporada más rápida: no hay de dónde sacar heno ni con qué amortiguar un año seco. Es señal de carga ajustada.')}
                 </p>
               )}
-              <p className="text-[9px] text-ink-700/55 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {t('La otra mitad del fusible no es superficie, es carga, y tiene números: el uso conservador del forraje —{uso} %— resigna del {resignaDesde} al {resignaHasta} % de la ganancia en años normales y devuelve del {ganaDesde} al {ganaHasta} % más en una sequía severa. Se paga poco todos los años y se cobra mucho el año que importa.', {
                   uso:          fusible.uso_conservador_pct,
                   resignaDesde: fusible.resigna_pct[0],
@@ -426,7 +426,7 @@ export function PastoreoPanel({
                 </div>
               ))}
             </div>
-            <p className="text-[9px] text-ink-700/55 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {tr('La altura de salida es el fusible: comerla más abajo no ahorra superficie, *alarga el descanso*. En tu pastura dejá {cm} cm de hoja en pie.', {
                 cm: remanente[1] === remanente[0] ? remanente[0] : `${formatearNumero(remanente[0], locale)}–${formatearNumero(remanente[1], locale)}`,
               })}
@@ -440,7 +440,7 @@ export function PastoreoPanel({
               sub={res.grilla.relacion > RELACION_MAX ? t('pasa el tope') : t('largo / ancho')} icon="fence" />
             <Stat label={t('Puntos de agua')} value={String(res.bebederos)} sub={t('radio {metros} m', { metros: AGUA_INTENSIVA_M })} icon="water" />
           </div>
-          <p className="text-[9px] text-ink-700/50 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('La grilla más cuadrada no es sólo prolija: gasta menos alambre y se pastorea más pareja. Tanto que *dieciséis parcelas cuadradas pueden salir más baratas que doce en tiras* —un cuadrado tiene menos perímetro que un rectángulo de la misma superficie—. El agua se cuenta con un radio de {radio} m, que es el criterio del pastoreo manejado; los 1,6 km de la pestaña Producción contestan otra pregunta —si la hectárea cuenta para la carga— y por eso no se contradicen. Un bebedero en un cruce de alambres sirve a las cuatro parcelas que se tocan.', {
               radio: AGUA_INTENSIVA_M,
             }, texto => <b>{texto}</b>)}
@@ -489,7 +489,7 @@ export function PastoreoPanel({
                 )}
               </div>
 
-              <p className="text-[9px] text-ink-700/50 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {areaSel === 'predio'
                   ? t('Divide el predio en {parcelas} parcelas de superficie parecida.', { parcelas: res.n_potreros })
                   : t('Divide la parcela elegida en {parcelas} parcelas de superficie parecida.', { parcelas: res.n_potreros })}{' '}
@@ -585,11 +585,11 @@ function FilaManejo({ m, elegido, onElegir }: { m: Manejo; elegido: boolean; onE
             ? t('{dias} día · {parcelas} parcelas', { dias: m.ocupacion_d, parcelas: m.parcelas })
             : t('{dias} días · {parcelas} parcelas', { dias: m.ocupacion_d, parcelas: m.parcelas })}
         </span>
-        <span className="font-mono text-[9px] text-ink-700/60 shrink-0">
+        <span className="font-mono text-[9px] text-ink-700/75 shrink-0">
           {formatearNumero(m.ha_parcela, locale)} ha · {formatearNumero(m.alambre_m, locale)} m
         </span>
       </div>
-      <p className="text-[9px] text-ink-700/55">
+      <p className="text-[9px] text-ink-700/75">
         {m.grilla.filas} × {m.grilla.columnas} ·{' '}
         {m.bebederos === 1
           ? t('1 punto de agua · mover {cuando}', { cuando: EXIGENCIA[m.exigencia] })

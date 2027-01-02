@@ -115,7 +115,7 @@ export function SugerenciasPanel({
                   } />
                   <Stat label="Pendiente media" value={`${formatearNumero(datos.caminoInfo.pendiente_media_pct, locale)}%`} />
                 </div>
-                <p className="text-[9px] text-ink-700/50 italic leading-tight">
+                <p className="text-[9px] text-ink-700/75 italic leading-tight">
                   Trazado por divisoria de aguas — sigue crestas para evitar barro y erosión.
                 </p>
                 {caminoAgregado
@@ -147,7 +147,7 @@ export function SugerenciasPanel({
         <div className="px-3 py-3">
           <div className="flex items-start gap-2 bg-bone-50 rounded-lg p-2">
             <AlertCircle className="w-3 h-3 text-ink-700/30 shrink-0 mt-0.5" />
-            <p className="text-[9px] text-ink-700/50 leading-tight italic">
+            <p className="text-[9px] text-ink-700/75 leading-tight italic">
               Sugerencias basadas en la topografía de {relieve} y criterios permaculturales.
               Verificar en campo antes de construir.
             </p>
@@ -174,7 +174,7 @@ function SeccionSugerencia({ titulo, icono, descripcion, color, children }: {
         <span style={{ color }} className="shrink-0 mt-0.5">{icono}</span>
         <div className="flex-1 min-w-0">
           <p className="text-[11px] font-semibold text-ink-900">{titulo}</p>
-          <p className="text-[9px] text-ink-700/50 leading-tight mt-0.5">{descripcion}</p>
+          <p className="text-[9px] text-ink-700/75 leading-tight mt-0.5">{descripcion}</p>
         </div>
         <span className={`text-ink-700/30 text-xs transition-transform shrink-0 ${expandido ? '' : '-rotate-90'}`}>▾</span>
       </button>
@@ -200,7 +200,7 @@ function CandidatoRow({ candidato, rank, tipo, agregado, onAgregar }: {
         <span className="text-base leading-none shrink-0">{icono}</span>
         <div className="flex-1 min-w-0">
           <p className="text-[10px] font-semibold text-ink-900">{label}</p>
-          <p className="text-[9px] font-mono text-ink-700/40">{candidato.lat.toFixed(5)}, {candidato.lng.toFixed(5)}</p>
+          <p className="text-[9px] font-mono text-ink-700/75">{candidato.lat.toFixed(5)}, {candidato.lng.toFixed(5)}</p>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           <span className="text-[11px] font-bold tabular-nums" style={{ color: scoreColor }}>{candidato.score}%</span>

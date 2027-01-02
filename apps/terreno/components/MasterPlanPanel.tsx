@@ -182,8 +182,8 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
           )}
         </div>
         {zona0
-          ? <p className="text-[9px] font-mono text-ink-700/50">{zona0.lat.toFixed(5)}, {zona0.lng.toFixed(5)}</p>
-          : <p className="text-[9px] text-ink-700/60 leading-tight">{t('Marcá el punto central de tu casa: el motor ubica todo lo demás en relación a esta referencia (zonas de permacultura).')}</p>}
+          ? <p className="text-[9px] font-mono text-ink-700/75">{zona0.lat.toFixed(5)}, {zona0.lng.toFixed(5)}</p>
+          : <p className="text-[9px] text-ink-700/75 leading-tight">{t('Marcá el punto central de tu casa: el motor ubica todo lo demás en relación a esta referencia (zonas de permacultura).')}</p>}
         <button onClick={onMarcarZona0}
           className={`w-full flex items-center justify-center gap-1 py-1.5 rounded-lg text-[10px] font-semibold transition-colors ${modoMarcarZona0 ? 'bg-sun-400 text-ink-950' : 'bg-ink-900 hover:bg-ink-700 text-bone-50'}`}>
           <Target className="w-3 h-3" />
@@ -203,8 +203,8 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
           )}
         </div>
         {acceso
-          ? <p className="text-[9px] font-mono text-ink-700/50">{acceso.lat.toFixed(5)}, {acceso.lng.toFixed(5)}</p>
-          : <p className="text-[9px] text-ink-700/60 leading-tight">{t('Marcá por dónde se entra al predio (tranquera / portón): los caminos del plan arrancan desde ahí.')}</p>}
+          ? <p className="text-[9px] font-mono text-ink-700/75">{acceso.lat.toFixed(5)}, {acceso.lng.toFixed(5)}</p>
+          : <p className="text-[9px] text-ink-700/75 leading-tight">{t('Marcá por dónde se entra al predio (tranquera / portón): los caminos del plan arrancan desde ahí.')}</p>}
         <button onClick={onMarcarAcceso}
           className={`w-full flex items-center justify-center gap-1 py-1.5 rounded-lg text-[10px] font-semibold transition-colors ${modoMarcarAcceso ? 'bg-sun-400 text-ink-950' : 'bg-ink-900 hover:bg-ink-700 text-bone-50'}`}>
           <DoorOpen className="w-3 h-3" />
@@ -230,7 +230,7 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
             {/* Parámetros según tipo */}
             {!TIPOS_ITEM[item.tipo].esArea && item.tipo !== 'reservorio' && (
               <div className="flex items-center gap-1.5">
-                <label className="text-[9px] text-ink-700/60 shrink-0">{t('Cantidad')}</label>
+                <label className="text-[9px] text-ink-700/75 shrink-0">{t('Cantidad')}</label>
                 <EntradaNumero valor={item.cantidad} min={1} max={20}
                   alCambiar={n => actualizar(item.id, { cantidad: Math.max(1, Math.round(n ?? 1)) })}
                   className={inputMini + ' w-12'} />
@@ -269,7 +269,7 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
             )}
             {(item.tipo === 'cultivo' || item.tipo === 'frutales') && (
               <div className="flex items-center gap-1.5">
-                <label className="text-[9px] text-ink-700/60 shrink-0">{t('Hectáreas')}</label>
+                <label className="text-[9px] text-ink-700/75 shrink-0">{t('Hectáreas')}</label>
                 <EntradaNumero valor={item.hectareas ?? 1} min={0.1} paso={0.5}
                   alCambiar={n => actualizar(item.id, { hectareas: Math.max(0.1, n || 1) })}
                   className={inputMini + ' w-16'} />
@@ -277,7 +277,7 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
             )}
             {item.tipo === 'reservorio' && (
               <div className="flex items-center gap-1.5">
-                <label className="text-[9px] text-ink-700/60 shrink-0">{t('Ha a regar')}</label>
+                <label className="text-[9px] text-ink-700/75 shrink-0">{t('Ha a regar')}</label>
                 <EntradaNumero valor={item.hectareas ?? 1} min={0.1} paso={0.5}
                   alCambiar={n => actualizar(item.id, { hectareas: Math.max(0.1, n || 1) })}
                   className={inputMini + ' w-16'} />
@@ -305,7 +305,7 @@ function MasterPlanWizard({ programa, onPrograma, masterPlan, onGenerar, onConve
 
       {/* ── Total y validación ── */}
       {programa.length > 0 && (
-        <div className={`rounded-lg px-2 py-1.5 text-[9px] leading-tight ${excede ? 'bg-clay-50 text-clay-700 border border-clay-200' : 'bg-bone-50 text-ink-700/60'}`}>
+        <div className={`rounded-lg px-2 py-1.5 text-[9px] leading-tight ${excede ? 'bg-clay-50 text-clay-700 border border-clay-200' : 'bg-bone-50 text-ink-700/75'}`}>
           {tr('Superficie requerida: *{ha} ha*', { ha: formatearDecimales(totalHa, 1, locale) }, x => <strong className="font-mono">{x}</strong>)}
           {areaPredioHa !== null
             && tr(' · Predio: *{ha} ha*', { ha: formatearDecimales(areaPredioHa, 1, locale) }, x => <strong className="font-mono">{x}</strong>)}

@@ -105,7 +105,7 @@ export function CortinasPanel({ terrenoListo, tieneCasa, dibujando, cortina, vie
             </div>
           )}
           {!dibujando && (
-            <p className="text-[9px] text-ink-700/45 leading-tight">
+            <p className="text-[9px] text-ink-700/75 leading-tight">
               {tieneCasa
                 ? t('«Sugerir» ubica la cortina aguas arriba de tu casa (zona 0) para protegerla del viento.')
                 : t('«Sugerir» ubica la cortina aguas arriba del centro del predio para protegerlo del viento; marcá la zona 0 en Master Plan para apuntar a la casa.')}
@@ -144,7 +144,7 @@ export function CortinasPanel({ terrenoListo, tieneCasa, dibujando, cortina, vie
               <div className="space-y-1">
                 <p className="text-[10px] font-semibold text-ink-900">{t('Los tres estratos, y para qué sirve cada uno')}</p>
                 {cortina.estratos.map((e, i) => (
-                  <div key={i} className="text-[9px] text-ink-700/70 leading-snug">
+                  <div key={i} className="text-[9px] text-ink-700/75 leading-snug">
                     <span className="font-semibold text-ink-800">{t(e.estrato)}</span> <span className="text-ink-700/40">({t(e.altura)})</span>: {t(e.funcion)}
                   </div>
                 ))}
@@ -153,15 +153,15 @@ export function CortinasPanel({ terrenoListo, tieneCasa, dibujando, cortina, vie
               {cortina.flora_nativa.length > 0 ? (
                 <div className="space-y-0.5">
                   <p className="text-[10px] font-semibold text-ink-900">{t('Flora nativa de este ecosistema')}</p>
-                  <p className="text-[9px] text-ink-700/70 leading-snug">
+                  <p className="text-[9px] text-ink-700/75 leading-snug">
                     {cortina.flora_nativa.map(s => s.split(' (')[0]).join(', ')}.
                   </p>
-                  <p className="text-[9px] text-ink-700/45 leading-tight">
+                  <p className="text-[9px] text-ink-700/75 leading-tight">
                     {t('Sale de la ficha del ecosistema del predio (pestaña Contexto), que no dice la altura de cada una: cuál va en cada estrato lo decide el vivero, no la app.')}
                   </p>
                 </div>
               ) : (
-                <p className="text-[9px] text-ink-700/45 leading-tight">
+                <p className="text-[9px] text-ink-700/75 leading-tight">
                   {t('Las especies no se sugieren: la ficha del ecosistema de este predio todavía no trae flora nativa, y una lista de otra región no es una lista de nativas.')}
                 </p>
               )}
@@ -170,7 +170,7 @@ export function CortinasPanel({ terrenoListo, tieneCasa, dibujando, cortina, vie
                 className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-green-800 text-green-900 text-[12px] font-semibold py-1.5 hover:bg-green-100 transition-colors">
                 <MapPin className="w-3.5 h-3.5" /> {t('Colocar en el plano')}
               </button>
-              <p className="text-[9px] text-ink-700/45 leading-tight">
+              <p className="text-[9px] text-ink-700/75 leading-tight">
                 {t('Orientativo — no elige el vivero real ni valida densidades. La protección es una estimación (≈{factor}× la altura, dentro de la banda de 10 a 30 que publica la literatura).', { factor: FACTOR_PROTECCION })}
               </p>
             </div>
@@ -253,14 +253,14 @@ function ContraQueViento({ viento, rumboElegido, onRumbo, onIrAClima }: {
       </label>
 
       {rumboElegido !== null && viento !== null && rumboElegido !== viento.rumbo && (
-        <p className="text-[9px] text-ink-700/45 leading-tight">
+        <p className="text-[9px] text-ink-700/75 leading-tight">
           {t('Se usa el {elegido}, que elegiste vos, y no el {medido} que mide la serie.', {
             elegido: t(rumboElegido), medido: t(viento.rumbo),
           })}
         </p>
       )}
       {usado === null && (
-        <p className="text-[9px] text-ink-700/45 leading-tight">
+        <p className="text-[9px] text-ink-700/75 leading-tight">
           {t('Falta esto para poder sugerir o dibujar.')}
         </p>
       )}
@@ -281,7 +281,7 @@ function Campo({ label, sufijo, value, min, max, step, onChange, ayuda }: {
       </span>
       <input type="range" min={min} max={max} step={step} value={value}
         onChange={e => onChange(+e.target.value)} className="w-full accent-green-800 mt-1" />
-      <span className="text-[9px] text-ink-700/45 leading-tight block">{ayuda}</span>
+      <span className="text-[9px] text-ink-700/75 leading-tight block">{ayuda}</span>
     </label>
   );
 }
@@ -291,7 +291,7 @@ function Stat({ n, u }: { n: number; u: string }) {
   return (
     <div className="rounded-md bg-white/70 py-1.5">
       <div className="text-[15px] font-bold text-green-900 tabular-nums leading-none">{formatearNumero(n, locale)}</div>
-      <div className="text-[9px] text-ink-700/60 mt-0.5">{u}</div>
+      <div className="text-[9px] text-ink-700/75 mt-0.5">{u}</div>
     </div>
   );
 }

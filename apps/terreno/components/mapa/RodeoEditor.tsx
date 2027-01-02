@@ -115,7 +115,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
               )}
             </div>
             <div className="grid grid-cols-2 gap-1.5">
-              <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/60">
+              <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/75">
                 {t('Cabezas')}
                 <EntradaNumero
                   valor={lote.cabezas} min={0}
@@ -123,7 +123,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
                   className="w-14 text-[10px] font-mono text-right bg-white border border-bone-200 rounded px-1 py-0.5 text-ink-900 focus:outline-none focus:border-moss-500"
                 />
               </label>
-              <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/60">
+              <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/75">
                 {t('L/cab./día')}
                 <EntradaNumero
                   valor={litrosDe(lote)} min={0}
@@ -133,7 +133,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
               </label>
             </div>
             {cat && lote.cabezas > 0 && cat.ev !== null && (
-              <p className="text-[9px] text-ink-700/45 font-mono">
+              <p className="text-[9px] text-ink-700/75 font-mono">
                 {lote.cabezas} × {formatearNumero(cat.ev, locale)} EV = {formatearHasta(lote.cabezas * cat.ev, 1, locale)} EV
               </p>
             )}
@@ -149,7 +149,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
       </button>
 
       {conRiego && (
-        <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/60 bg-white rounded-lg border border-bone-200 px-1.5 py-1">
+        <label className="flex items-center justify-between gap-1 text-[9px] text-ink-700/75 bg-white rounded-lg border border-bone-200 px-1.5 py-1">
           {t('Riego de la misma fuente (m³/mes)')}
           <EntradaNumero
             valor={rodeo.riego_m3_mes} min={0} paso={10}
@@ -159,7 +159,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
         </label>
       )}
 
-      <div className="flex items-center justify-between gap-2 bg-bone-100 rounded-lg px-2 py-1 text-[9px] text-ink-700/70">
+      <div className="flex items-center justify-between gap-2 bg-bone-100 rounded-lg px-2 py-1 text-[9px] text-ink-700/75">
         <span className="font-mono">{t('{cabezas} cabezas', { cabezas: formatearNumero(cabezas, locale) })}</span>
         <span className="font-mono font-semibold text-moss-700">{formatearHasta(ev, 1, locale)} EV</span>
         <span className="font-mono">{t('{agua} L/día', { agua: formatearNumero(agua, locale) })}</span>
@@ -168,7 +168,7 @@ export function RodeoEditor({ rodeo, onRodeo, conRiego = false }: Props) {
       {notas.length > 0 && (
         <div className="space-y-1">
           {notas.map(n => (
-            <p key={n} className="flex gap-1 text-[9px] text-ink-700/50 leading-relaxed">
+            <p key={n} className="flex gap-1 text-[9px] text-ink-700/75 leading-relaxed">
               <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
               <span>{n}</span>
             </p>

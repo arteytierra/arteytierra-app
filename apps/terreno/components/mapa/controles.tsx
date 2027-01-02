@@ -93,7 +93,7 @@ export function PinItem({ pin, editando, onEdit, onUpdate, onDelete }: {
         <span className="text-base leading-none">{pin.icono}</span>
         <div className="flex-1 min-w-0">
           <p className="text-xs font-medium text-ink-900 truncate">{pin.nombre}</p>
-          <p className="text-[9px] font-mono text-ink-700/40">{pin.lat.toFixed(5)}, {pin.lng.toFixed(5)}</p>
+          <p className="text-[9px] font-mono text-ink-700/75">{pin.lat.toFixed(5)}, {pin.lng.toFixed(5)}</p>
         </div>
         <button onClick={onEdit} className="shrink-0 text-ink-700/30 hover:text-moss-700 transition-colors">
           <PenLine className="w-3.5 h-3.5" />
@@ -409,7 +409,7 @@ function PanelArchivoCAD({
       ) : (
         <div className="space-y-1 px-0.5 pt-0.5 border-t border-bone-200">
           <div className="flex items-center justify-between">
-            <span className="text-[9px] text-ink-700/60">{t('Opacidad plano')}</span>
+            <span className="text-[9px] text-ink-700/75">{t('Opacidad plano')}</span>
             <button onClick={onQuitarImagen} title={t('Quitar plano')} className="text-ink-700/40 hover:text-clay-500">
               <X className="w-3 h-3" />
             </button>

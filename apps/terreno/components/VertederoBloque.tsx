@@ -91,7 +91,7 @@ export function VertederoBloque({ vertedero: v, rotuloA, rotuloB }: Props) {
         )}
 
         {/* ── Por qué estos dos números y no otros ── */}
-        <p className="text-[9px] text-ink-700/55 leading-relaxed flex gap-1 border-t border-bone-200 pt-2">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1 border-t border-bone-200 pt-2">
           <ArrowRightFromLine className="w-2.5 h-2.5 mt-[2px] shrink-0 text-water-500" />
           <span>
             {tr('Los dos criterios son los de la fuente y en ese orden: primero la *pendiente*, porque es la que decide si el vertido encárcava, y después el *recorrido hasta el cauce*, que es costo. El recorrido se mide siguiendo el agua sobre el relieve desde cada punta hasta el curso que la represa interrumpe, y el camino del lado elegido se dibuja en el mapa: lo que hay que mirar es si el agua va para donde dice.')}
@@ -117,7 +117,7 @@ export function VertederoBloque({ vertedero: v, rotuloA, rotuloB }: Props) {
           </p>
         ))}
 
-        <p className="text-[9px] text-ink-700/45 leading-relaxed flex gap-1 border-t border-bone-200 pt-2">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1 border-t border-bone-200 pt-2">
           <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
           <span>
             {tr('Lo que se mide es la pendiente del *terreno alrededor* de cada punta, no la del canal: con celdas de relieve de decenas de metros un canal de vertedero no existe en el modelo. Sirve para comparar las dos puntas entre sí, que es la pregunta de este paso; el vertedero se dimensiona aparte y el ancho se releva a campo. Fuentes: {fuentes}.', {

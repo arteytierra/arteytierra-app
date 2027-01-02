@@ -113,7 +113,7 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
           {/* Un muro que no retiene nada no tiene margen ni vertedero: lo que hay
               que leer es la advertencia de abajo. */}
           {!vaso.noCierra && (
-            <p className="text-[9px] text-ink-700/55 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {vaso.tipoTope === 'derrame'
                 ? <>{porDonde}
                     {!derrama && margen >= 0 && <>{' '}{t('Al nivel actual quedan {margen} m de margen.', {
@@ -147,7 +147,7 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
           </div>
         </div>
         {nv.prof_max_m > nv.profEnMuro_m && (
-          <p className="text-[9px] text-ink-700/55 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {t('No son el mismo número y el que decide la altura del muro es el primero. En un cuello de botella con hoya, el punto más hondo del vaso está lejos del muro; el muro sólo tiene que llegar al pelo de agua que toca su cara interna. El dimensionamiento de abajo todavía usa la profundidad máxima, que lo engorda.')}
           </p>
         )}
@@ -159,7 +159,7 @@ export function VasoRealBloque({ vaso, nivelVaso: nv, res, nivel }: Props) {
           </p>
         ))}
 
-        <p className="text-[9px] text-ink-700/45 leading-relaxed flex gap-1 border-t border-bone-200 pt-2">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1 border-t border-bone-200 pt-2">
           <Info className="w-2.5 h-2.5 mt-[2px] shrink-0" />
           <span>
             {tr('El vaso real se inunda desde el muro con el método Priority-Flood (Barnes, Lehman y Mulla, 2014: *Computers & Geosciences* 62: 117–127) sobre {celdas} celdas de {paso} m. El polígono dibujado no define el volumen: define de qué lado del muro está el agua. *Los dos números se muestran juntos a propósito*, hasta validar el nuevo con predios medidos; el que sigue alimentando el movimiento de tierra y la simulación anual es el del polígono.', {

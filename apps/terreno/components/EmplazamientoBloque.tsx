@@ -133,7 +133,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
             })}
           </span>
         </div>
-        <p className="text-[9px] text-ink-700/55 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {tr('El {pct} % del predio, medido sobre la grilla densa con un paso de *{paso} m*. Son reglas de sí o no, no un puntaje.', {
             pct: n0(pctLibre, locale), paso: n1(resumen.paso_m, locale),
           })}
@@ -217,7 +217,7 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
         </label>
 
         {!acceso && (
-          <p className="text-[9px] text-ink-700/55 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('Marcá el *punto de acceso* al predio y la regla del camino se prende.')}
           </p>
         )}
@@ -244,10 +244,10 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
 
       {porQue && (
         <div className="space-y-2 bg-bone-50 border border-bone-200 rounded-lg px-2.5 py-2">
-          <p className="text-[9px] text-ink-700/70 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('*Por qué hay un bloque de sí o no.* Un retiro de un curso de agua no es una penalización: es una prohibición. El puntaje del master plan sumaba y restaba y nunca descartaba nada, así que un lugar con buenos bonos se quedaba con la casa aunque estuviera adentro del retiro.')}
           </p>
-          <p className="text-[9px] text-ink-700/70 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('*El retiro no es un número.* Entre el primer escalón y el último hay un factor *{factor}* sobre el mismo arroyo, según para qué se lo ponga: frenar sedimento pide {sedimento} m y dar hábitat a mamíferos grandes pide {fauna} m. Y es *por orilla*: el corredor completo mide el doble. Ahora mismo se está aplicando *{actual} m*, que es el de {para}.', {
               factor:    n1(factorEscaleraBuffer(), locale),
               sedimento: n1(bufferCauce('sedimento').m, locale),
@@ -256,22 +256,22 @@ export function EmplazamientoBloque({ grilla, acceso }: Props) {
               para:      t(ancho_buffer.para),
             })}
           </p>
-          <p className="text-[9px] text-ink-700/70 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('*El camino, con el acceso marcado.* Un lugar «sin camino posible» no es uno al que no se llega derecho: es uno al que no se llega *ni dando vueltas* dentro del predio. Sobre un plano uniforme se puede subir en diagonal al 71 % de la pendiente del terreno, y por eso un predio del 14 % es totalmente accesible con el límite del 10 %. Una casa a la que no se puede llegar con un acoplado no está emplazada.')}
           </p>
-          <p className="text-[9px] text-ink-700/70 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('*Dónde empieza un cauce.* No por un umbral fijo de acumulación —el que la app usaba es relativo a la celda más cargada de la ventana, así que el mismo arroyo deja de ser arroyo cuando se agranda el recorte— sino por el criterio publicado: el área de aporte por unidad de curva de nivel, por la pendiente al cuadrado, pasando los 200 m. El área que abre un cauce baja con el *cuadrado* de la pendiente.')}
           </p>
-          <p className="text-[9px] text-ink-700/70 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('*La posición en el paisaje.* La fuente pide evitar vaguadas y depresiones y preferir laderas convexas. Dos laderas con *la misma pendiente* se comportan al revés según sean cóncavas o convexas, y una tabla que sólo mira pendiente no puede ver eso. El umbral de clase es la desviación típica del propio índice en este predio, no un número fijo.')}
           </p>
-          <p className="text-[9px] text-ink-700/70 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('*Lo que este bloque no puede resolver.* El retiro necesita metros y la fuente global de relieve da treinta: el borde de la banda tiene una incertidumbre de ±{borde} m, que con un modelo global es más que el propio retiro mínimo. Y la pendiente de camino se juzga con el paso *efectivo* ({efectivo} m), porque el error publicado está en metros y muestrear más fino la misma fuente la empeora en vez de mejorarla. Las dos reglas piden resoluciones opuestas y el mismo modelo no puede dar las dos; donde hay DEM nacional el problema desaparece.', {
               borde:    n1(resumen.incertidumbre_borde_m, locale),
               efectivo: n1(ctx.paso_efectivo_m, locale),
             })}
           </p>
-          <p className="text-[9px] text-ink-700/70 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('*Lo que no mira.* Napa freática, mancha de inundación de un río, amenaza sísmica, estabilidad de ladera, servidumbres, líneas de alta tensión y límites catastrales.')}
           </p>
           <p className="text-[9px] text-clay-700 leading-relaxed">

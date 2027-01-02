@@ -120,7 +120,7 @@ export function AnalisisRelievePanel({ mojones, onAplicar, topoLista = true, onI
             <MapPin className="w-3.5 h-3.5" />
             {colocado ? t('Represas colocadas ✓') : t('Colocar represas en el plano')}
           </button>
-          <p className="text-[9px] text-ink-700/45 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {t('Sobre {relieve} — orientativo. Verificá en campo antes de construir.', { relieve })}
           </p>
         </div>

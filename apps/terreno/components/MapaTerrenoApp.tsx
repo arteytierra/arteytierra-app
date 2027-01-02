@@ -3131,7 +3131,7 @@ export function MapaTerrenoApp({
           )}
           <div className="px-4 h-12 flex items-center justify-between border-b border-bone-200 shrink-0">
             <div className="min-w-0">
-              <p className="text-[9px] font-medium text-ink-700/40 uppercase tracking-[0.12em] leading-none">
+              <p className="text-[9px] font-medium text-ink-700/75 uppercase tracking-[0.12em] leading-none">
                 {t(GRUPOS_RIEL.find(g => g.tabs.includes(tab))?.label ?? '') || (tab === 'proyectos' ? t('Proyectos') : tab === 'economia' ? t('Presupuesto') : t('Predio'))}
               </p>
               <p className="text-[13px] font-semibold text-ink-900 truncate leading-tight mt-0.5 font-display">
@@ -3321,7 +3321,7 @@ export function MapaTerrenoApp({
               )}
               {GRUPOS_BLOQUE.map(grupo => (
                 <div key={grupo}>
-                  <p className="text-[9px] uppercase tracking-wide text-ink-700/45 mb-1">{t(grupo)}</p>
+                  <p className="text-[9px] uppercase tracking-wide text-ink-700/75 mb-1">{t(grupo)}</p>
                   <div className="grid grid-cols-4 gap-1">
                     {BLOQUES.filter(b => b.grupo === grupo).map(b => (
                       <button key={b.id} title={t(b.nombre)}
@@ -3357,7 +3357,7 @@ export function MapaTerrenoApp({
               )}
               {GRUPOS_ELEMENTO.map(grupo => (
                 <div key={grupo}>
-                  <p className="text-[9px] uppercase tracking-wide text-ink-700/45 mb-1">{t(grupo)}</p>
+                  <p className="text-[9px] uppercase tracking-wide text-ink-700/75 mb-1">{t(grupo)}</p>
                   <div className="grid grid-cols-4 gap-1">
                     {ELEMENTOS.filter(e => e.grupo === grupo).map(e => (
                       <button key={e.id} title={t(e.nombre)}
@@ -3446,7 +3446,7 @@ export function MapaTerrenoApp({
                     </div>
                     <input type="range" min={1} max={30} step={0.5} value={alturaObs}
                       onChange={e => setAlturaObs(Number(e.target.value))} className="w-full accent-moss-700" />
-                    <p className="text-[9px] text-ink-700/45">{t('Persona ≈ 1,7 m · vivienda ≈ 3–6 m · torre/molino ≈ 10–20 m.')}</p>
+                    <p className="text-[9px] text-ink-700/75">{t('Persona ≈ 1,7 m · vivienda ≈ 3–6 m · torre/molino ≈ 10–20 m.')}</p>
                   </div>
                   <button onClick={() => setModo(m => m?.k === 'viewshed' ? null : { k: 'viewshed' })}
                     className={`w-full flex items-center justify-center gap-2 text-xs font-medium rounded-xl px-3 py-2.5 transition-colors border ${modoViewshed ? 'bg-clay-100 text-clay-700 border-clay-300' : 'bg-moss-700 text-bone-50 border-moss-700 hover:bg-moss-800'}`}>
@@ -3468,7 +3468,7 @@ export function MapaTerrenoApp({
                       <button onClick={() => setViewshed(null)} className="w-full text-[11px] text-clay-700 bg-clay-100 border border-clay-200 rounded-lg px-3 py-1.5 hover:bg-clay-200 transition-colors">{t('Limpiar')}</button>
                     </>
                   )}
-                  <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
+                  <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
                     {t('Verde = superficie visible desde el punto (línea de visión sobre el MDE{fuente}). No considera vegetación ni construcciones. Útil para miradores, torres de agua, cámaras y privacidad.', { fuente: fuenteRelieveNombre ? `: ${fuenteRelieveNombre}` : '' })}
                   </p>
                 </>
@@ -4013,7 +4013,7 @@ export function MapaTerrenoApp({
         {/* Crédito de la fuente de relieve (atribución dinámica DEM) */}
         {!capturaActiva && datosShader?.fuente && (
           <div className="no-print absolute bottom-1.5 left-3 z-[900] pointer-events-none">
-            <span className="text-[9px] text-ink-700/70 bg-white/85 backdrop-blur-sm rounded px-1.5 py-0.5 border border-bone-200/70 shadow-sm">
+            <span className="text-[9px] text-ink-700/75 bg-white/85 backdrop-blur-sm rounded px-1.5 py-0.5 border border-bone-200/70 shadow-sm">
               {t(ETIQUETA_RELIEVE[datosShader.fuente])}
             </span>
           </div>

@@ -187,13 +187,13 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               {CULTIVOS_KC.map(c => <option key={c.id} value={c.id}>{t(c.nombre)} (Kc {formatearNumero(c.kc, locale)})</option>)}
             </select>
             <div className="flex items-center gap-1 border border-bone-200 rounded px-2 py-1">
-              <span className="text-[9px] text-ink-700/60">{t('Área:')}</span>
+              <span className="text-[9px] text-ink-700/75">{t('Área:')}</span>
               <EntradaNumero
                 valor={areaCult} min={0.1} paso={0.1}
                 alCambiar={n => setAreaCult(n || 1)}
                 className="w-16 text-[10px] text-right focus:outline-none"
               />
-              <span className="text-[9px] text-ink-700/60">ha</span>
+              <span className="text-[9px] text-ink-700/75">ha</span>
             </div>
           </div>
 
@@ -222,7 +222,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
                 );
               })}
             </div>
-            <div className="flex gap-3 mt-1 text-[9px] text-ink-700/60">
+            <div className="flex gap-3 mt-1 text-[9px] text-ink-700/75">
               <span className="flex items-center gap-1"><span className="w-2 h-2 bg-water-400/60 rounded-sm inline-block"/>{t('Lluvia')}</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 bg-moss-400/60 rounded-sm inline-block"/>{t('ETc (sin déficit)')}</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 bg-clay-400/80 rounded-sm inline-block"/>{t('ETc (déficit)')}</span>
@@ -299,7 +299,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
               supuesto, porque es el supuesto el que mueve el resultado: el
               requerimiento del animal está bien medido, lo que no se sabe es
               cuánta energía tiene el pasto de ESTE campo. */}
-          <p className="text-[9px] text-ink-700/55 leading-relaxed bg-bone-100 rounded-lg px-2.5 py-1.5">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed bg-bone-100 rounded-lg px-2.5 py-1.5">
             {tr('Un equivalente vaca pide *{mcal} Mcal* de energía por día (vaca de 400 kg criando un ternero hasta el destete; Cocimano, Lange y Menvielle, 1975). Con un pastizal natural de {calidad} Mcal/kg eso son *{kilos} kg de materia seca por día*. De lo que crece se le asigna al animal el *{uso} %*, que es el uso admisible publicado para un {banda} de {lluvia} mm de lluvia: el resto queda en pie para que la planta rebrote. Si tu pasto es mejor o más grosero, el campo aguanta entre {min} y {max} EV: por eso el número de arriba es una referencia y no un permiso.', {
               mcal: EV_MCAL_EM_DIA, calidad: ganaderia.em_mcal_kg,
               kilos: ganaderia.consumo_ev_kg_dia,
@@ -388,7 +388,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
                 })}
               </p>
             )}
-            <p className="text-[9px] text-ink-700/50 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Este rodeo también dimensiona el agua de la represa: {m3} m³ en el mes de más calor entre bebida y riego. Una cabeza promedio de este rodeo pesa {ev} EV.', {
                 m3: formatearNumero(demandaMensual_m3(rodeo, mesCaluroso?.t), locale),
                 ev: formatearHasta(evPorCabeza(rodeo), 2, locale),
@@ -425,7 +425,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
 
           <div className="bg-bone-50 rounded-xl border border-bone-200 p-3 space-y-1.5">
             <p className="text-[10px] font-semibold text-ink-700">{t('Pastoreo rotativo Voisin')}</p>
-            <p className="text-[9px] text-ink-700/70 leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">
               {t('Con {potreros} potreros de ~{ha} ha, el ganado rota cada {ocupacion} días y el pasto descansa ~{descanso} días entre pastoreos.', {
                 potreros: ganaderia.potreros_voisin,
                 ha: ganaderia.area_potrero_ha,
@@ -457,7 +457,7 @@ export function ProduccionPanel({ datosClima, mojones, areaHa, onIrAClima, rodeo
         <p className="text-[10px] font-semibold text-ink-700 flex items-center gap-1.5">
           <Droplets className="w-3 h-3 text-water-700" /> {t('¿Alcanza el agua para todo esto?')}
         </p>
-        <p className="text-[9px] text-ink-700/60 leading-relaxed mt-0.5">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed mt-0.5">
           {tr('Lo que este rodeo toma por día ya viaja solo a *{destino}*, junto con el riego, los consumos de Captación y las represas dimensionadas. Ahí se compara contra la racha seca de este predio, que es la única pregunta que ninguna de estas pestañas puede contestar sola.', {
             destino: t('Agua · Balance de agua'),
           }, texto => <b>{texto}</b>)}
@@ -475,7 +475,7 @@ function Chip({ label, value, sub, color }: { label: string; value: string; sub:
     <div className={`rounded-xl border p-2.5 ${cls}`}>
       <p className="text-[10px] text-ink-700/60 mb-0.5">{label}</p>
       <p className={`font-mono text-sm font-bold ${txt}`}>{value}</p>
-      <p className="text-[9px] text-ink-700/50 mt-0.5">{sub}</p>
+      <p className="text-[9px] text-ink-700/75 mt-0.5">{sub}</p>
     </div>
   );
 }
@@ -546,7 +546,7 @@ function SuperficieYModulos({
       </div>
 
       {superficie.exclusiones.length > 0 && (
-        <p className="text-[9px] text-ink-700/55 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {t('Sale del plano un {pct} % que no es tierra de pastoreo: {cuales}. El suelo desnudo no se descuenta: sigue siendo campo, lo que pasa es que produce poco.', {
             pct: Math.round(superficie.exclusiones.reduce((suma, e) => suma + e.pct, 0)),
             cuales: superficie.exclusiones
@@ -559,7 +559,7 @@ function SuperficieYModulos({
       )}
 
       {superficie.manda !== 'ninguno' && (
-        <p className="text-[9px] text-ink-700/55 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {/* Dos formas enteras, no una con un parentesis opcional pegado:
               el parentesis lleva adentro los dos factores y en portugues no
               cae en el mismo lugar de la oracion. */}
@@ -611,7 +611,7 @@ function SuperficieYModulos({
           <Mini label={t('Cada uno')} valor={`${formatearNumero(modul.ha_modulo, locale)} ha`} />
           <Mini label={t('Camina hasta')} valor={`${formatearNumero(modul.distancia_maxima_m, locale)} m`} />
         </div>
-        <p className="text-[9px] text-ink-700/55 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {tr('Es *el número más chico que cumple*, no el que queda lindo: cada subdivisión es alambre, portón y recorrido. Lo que obliga a ese número es *{traba}*.', {
             traba: TRABA_TEXTO[modul.traba],
           }, texto => <b>{texto}</b>)}
@@ -630,13 +630,13 @@ function SuperficieYModulos({
           )}
         </p>
         {maxPorAgua !== null && maxPorAgua > 0 && (
-          <p className="text-[9px] text-ink-700/50 leading-relaxed">
+          <p className="text-[9px] text-ink-700/75 leading-relaxed">
             {tr('Una aguada de {caudal} L/min abreva *{cabezas} cabezas* de {litros} L por día, porque el ganado va dos veces y cada tanda tiene que entrar en dos horas. El tamaño del rodeo lo pone el agua, no el pasto.', {
               caudal, cabezas: maxPorAgua, litros: Math.round(litrosCabeza),
             }, texto => <b>{texto}</b>)}
           </p>
         )}
-        <p className="text-[9px] text-ink-700/50 leading-relaxed">
+        <p className="text-[9px] text-ink-700/75 leading-relaxed">
           {tr('Con el agua {donde} del potrero, un módulo de hasta *{ha} ha* no obliga a nadie a caminar más de 1,6 km, que es donde la tabla empieza a descontar.', {
             donde: aguaEn === 'centro' ? t('al medio') : aguaEn === 'borde' ? t('en un lado') : t('en una punta'),
             ha: formatearNumero(topeHa, locale),
@@ -694,7 +694,7 @@ function SuperficieYModulos({
 function Mini({ label, valor }: { label: string; valor: string }) {
   return (
     <div className="bg-bone-50 rounded-lg px-2 py-1">
-      <p className="text-[9px] text-ink-700/55">{label}</p>
+      <p className="text-[9px] text-ink-700/75">{label}</p>
       <p className="font-mono text-[11px] font-bold text-ink-900">{valor}</p>
     </div>
   );
@@ -705,14 +705,14 @@ function Campo({ label, valor, onValor, min, sufijo }: {
 }) {
   return (
     <label className="flex items-center justify-between gap-1 border border-bone-200 rounded px-2 py-1">
-      <span className="text-[9px] text-ink-700/60 truncate">{label}</span>
+      <span className="text-[9px] text-ink-700/75 truncate">{label}</span>
       <span className="flex items-center gap-1 shrink-0">
         <EntradaNumero
           valor={valor} min={min}
           alCambiar={n => onValor(Math.max(min, Math.round(n ?? 0)))}
           className="w-14 text-[10px] text-right focus:outline-none bg-transparent"
         />
-        {sufijo && <span className="text-[9px] text-ink-700/50">{sufijo}</span>}
+        {sufijo && <span className="text-[9px] text-ink-700/75">{sufijo}</span>}
       </span>
     </label>
   );

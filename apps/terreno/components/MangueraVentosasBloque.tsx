@@ -128,7 +128,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
               </p>
             ))}
 
-            <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
               {t('{tajrishy}. El ensayo midió 76 y 102 mm: para una manguera más fina acequia usa el más desfavorable de los dos en vez de extrapolar un valor que nadie midió. Los límites de velocidad y de presión de trabajo son de {nrcs}.', {
                 tajrishy: FUENTE_TAJRISHY, nrcs: FUENTE_NRCS_430,
               })}
@@ -157,7 +157,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
               </label>
               <EntradaNumero valor={prom} alCambiar={setProm} min={0.05} max={100} paso={0.1}
                 className="w-full px-2 py-1.5 text-xs rounded-lg border border-bone-200 bg-white" />
-              <p className="text-[9px] text-ink-700/45 leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 leading-relaxed">
                 {t('Este umbral es de acequia, no de la norma: la norma dice «todos los puntos altos» porque quien la escribió tenía un plano, no un modelo de elevación con ruido. Con un DEM de 30 m, bajarlo mucho marca ventosas que no existen; con un DEM de dron se puede bajar.')}
               </p>
             </div>
@@ -191,7 +191,7 @@ export function MangueraVentosasBloque({ perfil, caudal_m3s, carga_origen_m }: {
               </p>
             ))}
 
-            <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
+            <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
               {tr('{nrcs}: ventosa en todos los puntos altos; una cada {espaciado} m (2.500 pies) en tramos parejos; y de doble efecto en los quiebres hacia abajo de más de {grados}°. El orificio de purga continua va de {orificioMin} a {orificioMax} mm. *CAV* purga aire con la línea en presión, *AVR* lo saca al llenar y lo deja entrar al vaciar. Si en un punto alto ya hay un bebedero o un hidrante, la salida ventea y la norma no pide ventosa. El perfil es el del terreno: la cañería se supone enterrada a tapada constante.', {
                 nrcs:        FUENTE_NRCS_430,
                 espaciado:   Math.round(ESPACIADO_MAX_M),

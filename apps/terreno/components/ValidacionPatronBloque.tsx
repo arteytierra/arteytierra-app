@@ -151,7 +151,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
                   </p>
                 )}
                 {f.destinos.map((d, k) => (
-                  <p key={k} className="text-[9px] text-ink-700/60 leading-relaxed flex gap-1">
+                  <p key={k} className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1">
                     <Compass className="w-2.5 h-2.5 mt-[2px] shrink-0" />
                     <span>
                       {t(DESTINO[d.final] ?? DESTINO['sigue']!, {
@@ -166,7 +166,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
         ))}
       </div>
 
-      <div className="flex items-center gap-2 text-[9px] text-ink-700/50">
+      <div className="flex items-center gap-2 text-[9px] text-ink-700/75">
         <Ruler className="w-2.5 h-2.5 shrink-0" />
         <span>
           {t('Banda {min}–{max} % · el modelo resuelve {resolucion} m de desnivel', {
@@ -182,7 +182,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
       </div>
 
       {avisosGuardados(v.advertencias).map((a, i) => (
-        <p key={i} className="text-[9px] text-ink-700/60 leading-relaxed flex gap-1">
+        <p key={i} className="text-[9px] text-ink-700/75 leading-relaxed flex gap-1">
           <Info className="w-2.5 h-2.5 mt-[2px] shrink-0 text-water-500" />
           <span>{traducirAviso(t, a)}</span>
         </p>
@@ -196,7 +196,7 @@ export function ValidacionPatronBloque({ validacion, banda, resumen }: Props) {
         <ChevronDown className={`w-3 h-3 transition-transform ${porQue ? 'rotate-180' : ''}`} />
       </button>
       {porQue && (
-        <div className="space-y-1.5 text-[9px] text-ink-700/65 leading-relaxed bg-bone-50 rounded-lg p-2">
+        <div className="space-y-1.5 text-[9px] text-ink-700/75 leading-relaxed bg-bone-50 rounded-lg p-2">
           <p>
             {tr('*Por facetas triangulares y no por ocho rumbos.* El «hacia qué lado» del veredicto de arriba sale de una acumulación de flujo que manda toda el agua de cada celda a uno de sus ocho vecinos, separados por {separacion}°: una ladera que mira al {error}° se resuelve como si mirara al 0 o al 45. El método de las ocho facetas arma planos exactos por tres puntos y devuelve un ángulo continuo.', {
               separacion: D8_SEPARACION_DEG, error: D8_ERROR_MAX_DEG,

@@ -100,11 +100,11 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
                 </span>
                 <div className="min-w-0">
                   <p className="text-[10px] font-semibold text-ink-700">{t(LABELS_APTITUD[m.uso])}</p>
-                  <p className="text-[9px] text-ink-700/60 leading-relaxed">{m.razon}</p>
+                  <p className="text-[9px] text-ink-700/75 leading-relaxed">{m.razon}</p>
                 </div>
               </div>
             ))}
-            <p className="text-[9px] text-ink-700/45 leading-relaxed border-t border-moss-200 pt-2">
+            <p className="text-[9px] text-ink-700/75 leading-relaxed border-t border-moss-200 pt-2">
               {t('El relieve no sabe en qué bioma está: una loma suave es igual de suave en cualquier parte del mundo. Estos ajustes ya están aplicados en los porcentajes y en el mapa.')}
             </p>
           </div>
@@ -118,7 +118,7 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
           {/* La superficie analizada, no la del predio: la grilla del relieve
               puede no llegar a los bordes. Decirlo acá evita que alguien reste
               esto contra la superficie del plano y crea que falta tierra. */}
-          <p className="text-[9px] text-ink-700/50 leading-tight mt-0.5">
+          <p className="text-[9px] text-ink-700/75 leading-tight mt-0.5">
             {t('{area} analizados, en celdas de {celda} m²', {
               area: [superficie(resultado.area_total_m2, locale), superficieEnHa(resultado.area_total_m2, locale)]
                 .filter(Boolean).join(' · '),
@@ -134,11 +134,11 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
                 <div className="w-3 h-3 rounded-sm shrink-0" style={{ background: COLORES_APTITUD[tipo] }} />
                 <span className="text-[9px] text-ink-700 flex-1 leading-tight">{t(LABELS_APTITUD[tipo])}</span>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[9px] font-mono text-ink-700/55 w-16 text-right">{superficie(r.area_m2, locale)}</span>
+                  <span className="text-[9px] font-mono text-ink-700/75 w-16 text-right">{superficie(r.area_m2, locale)}</span>
                   <div className="w-14 h-1.5 bg-bone-100 rounded-full overflow-hidden">
                     <div className="h-full rounded-full" style={{ width: `${r.pct}%`, background: COLORES_APTITUD[tipo] }} />
                   </div>
-                  <span className="text-[9px] font-mono text-ink-700/60 w-8 text-right">{formatearNumero(r.pct, locale)}%</span>
+                  <span className="text-[9px] font-mono text-ink-700/75 w-8 text-right">{formatearNumero(r.pct, locale)}%</span>
                 </div>
               </div>
             );
@@ -153,13 +153,13 @@ export function AptitudPanel({ datosShader, datosEscorrentia, datosClima, onIrAT
             <div className="flex items-center gap-2 mb-1">
               <div className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ background: COLORES_APTITUD[tipo] }} />
               <p className="text-[10px] font-semibold text-ink-700">{t(LABELS_APTITUD[tipo])}</p>
-              <span className="ml-auto text-[9px] font-mono text-ink-700/60 text-right shrink-0">
+              <span className="ml-auto text-[9px] font-mono text-ink-700/75 text-right shrink-0">
                 {superficie(resultado.resumen[tipo].area_m2, locale)}
                 {superficieEnHa(resultado.resumen[tipo].area_m2, locale) && ` · ${superficieEnHa(resultado.resumen[tipo].area_m2, locale)}`}
                 {' · '}{formatearNumero(resultado.resumen[tipo].pct, locale)}%
               </span>
             </div>
-            <p className="text-[9px] text-ink-700/60 leading-relaxed">{t(DESCRIPCION_APTITUD[tipo])}</p>
+            <p className="text-[9px] text-ink-700/75 leading-relaxed">{t(DESCRIPCION_APTITUD[tipo])}</p>
           </div>
         ))}
       </div>

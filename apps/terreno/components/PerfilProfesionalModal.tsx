@@ -72,7 +72,7 @@ export function PerfilProfesionalModal({ onClose }: Props) {
               {p.logoDataUrl ? (
                 <img src={p.logoDataUrl} alt={t('logo')} className="h-12 w-12 object-contain rounded border border-bone-200" />
               ) : (
-                <div className="h-12 w-12 rounded border border-dashed border-bone-300 flex items-center justify-center text-ink-700/30 text-[9px]">{t('sin logo')}</div>
+                <div className="h-12 w-12 rounded border border-dashed border-bone-300 flex items-center justify-center text-ink-700/75 text-[9px]">{t('sin logo')}</div>
               )}
               <label className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-bone-200 hover:bg-bone-50 text-ink-700 cursor-pointer transition-colors">
                 <Upload className="w-3.5 h-3.5" />{' '}{t('Subir')}

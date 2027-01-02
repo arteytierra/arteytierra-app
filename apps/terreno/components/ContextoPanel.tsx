@@ -1627,14 +1627,14 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
             <div className="flex items-center gap-2">
               <div className="text-center">
                 <p className="font-mono text-sm font-bold text-ink-700">{futuro.presente.codigo}</p>
-                <p className="text-[9px] text-ink-700/50">{t('hoy')}</p>
+                <p className="text-[9px] text-ink-700/75">{t('hoy')}</p>
               </div>
               <span className="text-ink-700/30">→</span>
               <div className="text-center">
                 <p className={`font-mono text-sm font-bold ${futuro.estable ? 'text-ink-700' : 'text-clay-700'}`}>
                   {futuro.futuro.codigo}
                 </p>
-                <p className="text-[9px] text-ink-700/50">2071-2099</p>
+                <p className="text-[9px] text-ink-700/75">2071-2099</p>
               </div>
               {/* La descripción de la clase futura viene de las tablas de
                   Köppen, que son un bloque declarado desde la 2d-1. */}
@@ -1699,7 +1699,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
                 {t(futuro.horizonte)}
               </p>
               {futuro.advertencias.map((aviso, i) => (
-                <p key={i} className="text-[9px] text-ink-700/50 leading-relaxed pl-4">{t(aviso)}</p>
+                <p key={i} className="text-[9px] text-ink-700/75 leading-relaxed pl-4">{t(aviso)}</p>
               ))}
             </div>
           </div>
@@ -1720,7 +1720,7 @@ export function ContextoPanel({ mojones, datosClima, datosTopo, ubicacion, onIrA
 
       {/* La nota al pie, y la oración que explica la marca «ES». Va una vez
           acá abajo y no al lado de cada párrafo: ver el encabezado. */}
-      <p className="text-[9px] text-ink-700/45 leading-tight pt-1 border-t border-bone-200">
+      <p className="text-[9px] text-ink-700/75 leading-tight pt-1 border-t border-bone-200">
         {t('Contenido curado de divulgación, derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades y fuentes de tu zona, que siempre tienen el conocimiento más preciso del lugar.')}
         {enOtroIdioma && <> {t('Las secciones marcadas con «ES» están en castellano: las fichas del territorio todavía no se tradujeron.')}</>}
         {bioma.ecorregion && <> {t(ATRIBUCION_RESOLVE)}</>}

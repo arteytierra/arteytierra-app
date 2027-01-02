@@ -129,7 +129,7 @@ export function SombrasPanel({
                   <input type="range" min={4} max={20} step={0.25} value={hora}
                     onChange={e => onHora(Number(e.target.value))} className="flex-1 accent-sun-400" />
                 </div>
-                <div className="flex justify-between text-[9px] text-ink-700/45"><span>04:00</span><span>12:00</span><span>20:00</span></div>
+                <div className="flex justify-between text-[9px] text-ink-700/75"><span>04:00</span><span>12:00</span><span>20:00</span></div>
               </div>
 
               {/* Horas de sol acumuladas */}
@@ -144,7 +144,7 @@ export function SombrasPanel({
                       <Mini label={t('prom')} value={`${formatearDecimales(insolacion.promedio, 1, locale)} h`} />
                       <Mini label={t('máx')} value={`${formatearDecimales(insolacion.max, 1, locale)} h`} />
                     </div>
-                    <p className="text-[9px] text-ink-700/50">
+                    <p className="text-[9px] text-ink-700/75">
                       {t('Luz astronómica del día: {horas} h ({salida}–{puesta}).', {
                         horas: formatearDecimales(insolacion.horas_luz, 1, locale),
                         salida: horaStr(insolacion.salida), puesta: horaStr(insolacion.puesta),
@@ -187,7 +187,7 @@ export function SombrasPanel({
 
                 {poligonos.length > 0 ? (
                   <div className="space-y-1.5">
-                    <p className="text-[9px] text-ink-700/45">{t('Levantar un polígono del plano como volumen:')}</p>
+                    <p className="text-[9px] text-ink-700/75">{t('Levantar un polígono del plano como volumen:')}</p>
                     {volumenes.map(p => (
                       <details key={p.clave} className="group">
                         <summary className="flex items-center gap-1.5 text-[10px] cursor-pointer rounded-lg px-2 py-1.5 border border-bone-200 bg-bone-50 text-ink-700/80 hover:bg-bone-100 list-none">
@@ -206,7 +206,7 @@ export function SombrasPanel({
                     ))}
                   </div>
                 ) : (
-                  <p className="text-[9px] text-ink-700/45 italic">
+                  <p className="text-[9px] text-ink-700/75 italic">
                     {t('Dibujá una zona o un polígono (la casa, el galpón, una tapia) y vas a poder levantarlo acá con su altura.')}
                   </p>
                 )}
@@ -222,7 +222,7 @@ export function SombrasPanel({
                         <EntradaNumero valor={o.altura_m} min={0.5} max={60} paso={0.5}
                           alCambiar={n => { if (n !== null) onAlturaObjeto(o.id, n); }}
                           className="w-14 text-[10px] font-mono text-right rounded border border-bone-200 px-1 py-0.5" />
-                        <span className="text-[9px] text-ink-700/45">m</span>
+                        <span className="text-[9px] text-ink-700/75">m</span>
                         <button onClick={() => onEliminarObjeto(o.id)} className="text-ink-700/40 hover:text-clay-700">
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -232,7 +232,7 @@ export function SombrasPanel({
                 )}
               </div>
 
-              <p className="text-[9px] text-ink-700/45 italic leading-relaxed">
+              <p className="text-[9px] text-ink-700/75 italic leading-relaxed">
                 {t('Sombras del terreno por ray-march sobre el MDE ({relieve}). Las sombras de árboles y construcciones se proyectan geométricamente (mucho más finas que la celda del MDE) y suponen suelo plano bajo el objeto. Hora solar, sin nubes. Orientativo para ubicar cultivos, invernaderos, viviendas y paneles.', {
                   relieve,
                 })}
@@ -250,7 +250,7 @@ function Stat({ label, value, sub, icon }: { label: string; value: string; sub?:
     <div className="rounded-xl border border-bone-200 bg-white p-2.5">
       <p className="text-[10px] text-ink-700/60 mb-0.5 flex items-center gap-1">{icon === 'sun' && <Sun className="w-2.5 h-2.5 text-sun-500" />}{label}</p>
       <p className="font-mono text-sm font-bold text-ink-900 leading-tight">{value}</p>
-      {sub && <p className="text-[9px] text-ink-700/50 mt-0.5">{sub}</p>}
+      {sub && <p className="text-[9px] text-ink-700/75 mt-0.5">{sub}</p>}
     </div>
   );
 }

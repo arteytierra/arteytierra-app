@@ -169,7 +169,7 @@ export function CoberturaPanel({ mojones, datos, onDatos, onResumen }: Props) {
             )}
           </div>
 
-          <p className="text-[9px] text-ink-700/45 italic leading-relaxed">{decirFuente(datos.fuente, aviso)}</p>
+          <p className="text-[9px] text-ink-700/75 italic leading-relaxed">{decirFuente(datos.fuente, aviso)}</p>
         </>
       )}
     </div>
