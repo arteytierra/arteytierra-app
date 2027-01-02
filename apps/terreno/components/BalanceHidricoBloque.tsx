@@ -228,9 +228,9 @@ export function BalanceHidricoBloque({
                 identidad de la fila no cambia con el idioma. */}
             {([
               ['Déficit', porAnios.deficit, porAnios.anioPromedio.deficit_mm, porAnios.brecha_deficit_mm,
-               'rounded-lg p-2 bg-clay-500/8 border border-clay-500/20', 'font-mono text-sm font-bold text-clay-800'],
+               'rounded-lg p-2 bg-clay-500/10 border border-clay-500/20', 'font-mono text-sm font-bold text-clay-800'],
               ['Excedente', porAnios.excedente, porAnios.anioPromedio.excedente_mm, porAnios.brecha_excedente_mm,
-               'rounded-lg p-2 bg-water-500/8 border border-water-500/20', 'font-mono text-sm font-bold text-water-800'],
+               'rounded-lg p-2 bg-water-500/10 border border-water-500/20', 'font-mono text-sm font-bold text-water-800'],
             ] as const).map(([rotulo, q, promedio, brecha, claseCaja, claseNumero]) => (
               <div key={rotulo} className={claseCaja}>
                 <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t(rotulo)}</p>
@@ -366,7 +366,7 @@ export function BalanceHidricoBloque({
             </div>
             <div className="grid grid-cols-4 gap-1">
               {lluvias.map(l => (
-                <div key={l.chance_pct} className="bg-water-500/8 rounded-lg py-1.5 text-center" title={t(l.para)}>
+                <div key={l.chance_pct} className="bg-water-500/10 rounded-lg py-1.5 text-center" title={t(l.para)}>
                   <p className="text-[9px] text-ink-700/60">{t('{pct} % chance', { pct: l.chance_pct })}</p>
                   <p className="font-mono text-xs font-bold text-water-800">{l.mm === null ? '—' : `${n0(l.mm, locale)} mm`}</p>
                 </div>

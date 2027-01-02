@@ -37,9 +37,9 @@ const n1 = (x: number, locale: Locale) => formatearDecimales(Math.round(x * 10) 
  * sin color.
  */
 const CHIP_VEREDICTO: Readonly<Record<Veredicto, { clase: string; rotulo: string }>> = {
-  apta:            { clase: 'bg-moss-500/12 text-moss-800 border-moss-500/30',  rotulo: 'Admitida' },
-  con_condiciones: { clase: 'bg-sun-500/12 text-sun-700 border-sun-500/30',     rotulo: 'Con condiciones' },
-  desaconsejada:   { clase: 'bg-clay-500/12 text-clay-800 border-clay-500/30',  rotulo: 'Desaconsejada' },
+  apta:            { clase: 'bg-moss-500/10 text-moss-800 border-moss-500/30',  rotulo: 'Admitida' },
+  con_condiciones: { clase: 'bg-sun-500/10 text-sun-700 border-sun-500/30',     rotulo: 'Con condiciones' },
+  desaconsejada:   { clase: 'bg-clay-500/10 text-clay-800 border-clay-500/30',  rotulo: 'Desaconsejada' },
   no_evaluable:    { clase: 'bg-bone-200 text-ink-700/70 border-bone-300',      rotulo: 'No evaluable acá' },
 };
 
@@ -148,15 +148,15 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
             {t('Con este clima, de las ocho técnicas publicadas:')}
           </p>
           <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-lg p-2 bg-moss-500/8 border border-moss-500/20">
+            <div className="rounded-lg p-2 bg-moss-500/10 border border-moss-500/20">
               <p className="font-mono text-base font-bold text-moss-800">{cuenta.apta}</p>
               <p className="text-[9px] text-ink-700/60 leading-tight">{t('admitidas sin condición climática')}</p>
             </div>
-            <div className="rounded-lg p-2 bg-sun-500/8 border border-sun-500/20">
+            <div className="rounded-lg p-2 bg-sun-500/10 border border-sun-500/20">
               <p className="font-mono text-base font-bold text-sun-700">{cuenta.con_condiciones}</p>
               <p className="text-[9px] text-ink-700/60 leading-tight">{t('sólo con condiciones')}</p>
             </div>
-            <div className="rounded-lg p-2 bg-clay-500/8 border border-clay-500/20">
+            <div className="rounded-lg p-2 bg-clay-500/10 border border-clay-500/20">
               <p className="font-mono text-base font-bold text-clay-800">{cuenta.desaconsejada}</p>
               <p className="text-[9px] text-ink-700/60 leading-tight">{t('desaconsejadas acá')}</p>
             </div>
@@ -271,12 +271,12 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
             <p className="font-mono text-base font-bold text-water-700">{zona.codigo}</p>
           </div>
           <div className="grid grid-cols-3 gap-2 mt-1">
-            <div className="rounded-lg p-1.5 bg-clay-500/8 border border-clay-500/20">
+            <div className="rounded-lg p-1.5 bg-clay-500/10 border border-clay-500/20">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Calefacción')}</p>
               <p className="font-mono text-xs font-bold text-clay-800">{n0(zona.hdd18, locale)}</p>
               <p className="text-[9px] text-ink-700/50">{t('K·día, base 18,3 °C')}</p>
             </div>
-            <div className="rounded-lg p-1.5 bg-water-500/8 border border-water-500/20">
+            <div className="rounded-lg p-1.5 bg-water-500/10 border border-water-500/20">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Refrigeración')}</p>
               <p className="font-mono text-xs font-bold text-water-800">{n0(zona.cdd10, locale)}</p>
               <p className="text-[9px] text-ink-700/50">{t('K·día, base 10 °C')}</p>
@@ -418,7 +418,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
                 ))}
               </select>
             </label>
-            <div className="rounded-lg p-1.5 bg-clay-500/8 border border-clay-500/20">
+            <div className="rounded-lg p-1.5 bg-clay-500/10 border border-clay-500/20">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Altura admisible')}</p>
               <p className="font-mono text-sm font-bold text-clay-800">
                 {altura ? `${n1(altura.altura_m, locale)} m` : '—'}

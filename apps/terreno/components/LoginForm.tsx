@@ -164,7 +164,7 @@ export function LoginForm({ initialState, nextPath = '/mapa', locale = DEFAULT_L
         </div>
 
         {(error || initialMessage) && (
-          <p role="status" className={`px-3 py-2 text-sm rounded-lg ${!error && initialMessage?.positive ? 'bg-moss-50 text-moss-900' : 'text-danger-500 bg-danger-500/8'}`}>
+          <p role="status" className={`px-3 py-2 text-sm rounded-lg ${!error && initialMessage?.positive ? 'bg-moss-50 text-moss-900' : 'text-danger-500 bg-danger-500/10'}`}>
             {error || initialMessage?.text}
           </p>
         )}

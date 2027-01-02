@@ -75,7 +75,7 @@ export function CanjearForm({ codigoInicial, locale = DEFAULT_LOCALE }: { codigo
               </div>
 
               {error && (
-                <p className="text-sm text-danger-500 bg-danger-500/8 px-3 py-2 rounded-lg">{error}</p>
+                <p className="text-sm text-danger-500 bg-danger-500/10 px-3 py-2 rounded-lg">{error}</p>
               )}
 
               <button

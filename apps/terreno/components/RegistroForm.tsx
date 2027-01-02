@@ -178,7 +178,7 @@ export function RegistroForm({ locale = DEFAULT_LOCALE }: { locale?: Locale } = 
         </div>
 
         {error && (
-          <p className="text-sm text-danger-500 bg-danger-500/8 px-3 py-2 rounded-lg">
+          <p className="text-sm text-danger-500 bg-danger-500/10 px-3 py-2 rounded-lg">
             {error}
           </p>
         )}

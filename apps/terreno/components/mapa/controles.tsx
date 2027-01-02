@@ -384,7 +384,7 @@ function PanelArchivoCAD({
   const btn = 'flex-1 flex items-center justify-center gap-1 px-1.5 py-1 rounded-md text-[10px] font-medium transition-colors';
 
   return (
-    <div className="flex flex-col gap-1 p-1.5 bg-white/97 backdrop-blur-sm rounded-xl shadow-paper border border-bone-200 w-44">
+    <div className="flex flex-col gap-1 p-1.5 bg-white/95 backdrop-blur-sm rounded-xl shadow-paper border border-bone-200 w-44">
       <p className="text-[8px] uppercase tracking-wide text-ink-700/50 px-0.5">{t('Archivo CAD / plano')}</p>
       <div className="flex gap-1">
         <button onClick={onExportarDXF} title={t('Exportar dibujos a DXF (AutoCAD)')} className={`${btn} bg-moss-700 hover:bg-moss-600 text-white`}>

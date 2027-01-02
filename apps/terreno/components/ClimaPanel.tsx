@@ -148,7 +148,7 @@ export function ClimaPanel({ mojones, datos, onDatos, extremos, onExtremos, cali
       </div>
 
       {error && (
-        <p className="text-xs text-danger-500 bg-danger-500/8 px-3 py-2 rounded-lg">{error}</p>
+        <p className="text-xs text-danger-500 bg-danger-500/10 px-3 py-2 rounded-lg">{error}</p>
       )}
 
       {datos && (
@@ -594,7 +594,7 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
           </div>
           <div className="grid grid-cols-3 gap-1">
             {tormenta.recurrencias.map(r => (
-              <div key={r.periodo_retorno} className="bg-water-500/8 rounded-lg py-1.5 text-center">
+              <div key={r.periodo_retorno} className="bg-water-500/10 rounded-lg py-1.5 text-center">
                 <p className="text-[9px] text-ink-700/60">{t('T {n} años', { n: r.periodo_retorno })}</p>
                 <p className="font-mono text-xs font-bold text-water-800">{formatearNumero(r.mm, locale)} mm</p>
               </div>

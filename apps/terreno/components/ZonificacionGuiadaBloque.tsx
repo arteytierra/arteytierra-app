@@ -128,15 +128,15 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
               : t('Las {cuantas} zonas que dibujaste', { cuantas: rev.zonas.length })}
           </p>
           <div className="grid grid-cols-3 gap-2">
-            <div className="rounded-lg p-2 bg-clay-500/8 border border-clay-500/20">
+            <div className="rounded-lg p-2 bg-clay-500/10 border border-clay-500/20">
               <p className="font-mono text-base font-bold text-clay-800">{cuenta.noVan}</p>
               <p className="text-[9px] text-ink-700/60 leading-tight">{t('no van donde están')}</p>
             </div>
-            <div className="rounded-lg p-2 bg-sun-500/8 border border-sun-500/20">
+            <div className="rounded-lg p-2 bg-sun-500/10 border border-sun-500/20">
               <p className="font-mono text-base font-bold text-sun-700">{cuenta.conRequisito}</p>
               <p className="text-[9px] text-ink-700/60 leading-tight">{t('van, pero cuestan algo')}</p>
             </div>
-            <div className="rounded-lg p-2 bg-moss-500/8 border border-moss-500/20">
+            <div className="rounded-lg p-2 bg-moss-500/10 border border-moss-500/20">
               <p className="font-mono text-base font-bold text-moss-800">{cuenta.sinObjecion}</p>
               <p className="text-[9px] text-ink-700/60 leading-tight">{t('sin objeción')}</p>
             </div>
@@ -426,12 +426,12 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
               <p className="font-mono text-sm font-bold text-ink-700">{n2(balance.suma_ha, locale)}</p>
               <p className="text-[9px] text-ink-700/50">{t('ha, una por una')}</p>
             </div>
-            <div className="rounded-lg p-2 bg-moss-500/8 border border-moss-500/20">
+            <div className="rounded-lg p-2 bg-moss-500/10 border border-moss-500/20">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Unión')}</p>
               <p className="font-mono text-sm font-bold text-moss-800">{n2(balance.union_ha, locale)}</p>
               <p className="text-[9px] text-ink-700/50">{t('ha ocupadas')}</p>
             </div>
-            <div className="rounded-lg p-2 bg-water-500/8 border border-water-500/20">
+            <div className="rounded-lg p-2 bg-water-500/10 border border-water-500/20">
               <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('En el predio')}</p>
               <p className="font-mono text-sm font-bold text-water-800">{n2(balance.dentro_ha, locale)}</p>
               <p className="text-[9px] text-ink-700/50">
@@ -445,7 +445,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
             </div>
           </div>
           {hayDiferencia ? (
-            <div className="mt-1.5 rounded-lg p-2 bg-clay-500/8 border border-clay-500/20">
+            <div className="mt-1.5 rounded-lg p-2 bg-clay-500/10 border border-clay-500/20">
               <div className="flex items-center gap-1 mb-0.5 text-clay-800">
                 <TriangleAlert className="w-3 h-3" />
                 <p className="text-[10px] font-semibold">{t('El resumen de arriba suma, y la suma no es la superficie')}</p>

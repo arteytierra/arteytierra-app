@@ -140,7 +140,7 @@ export function TopografiaPanel({ mojones, datos, onDatos, cargando, onCargando,
       </div>
 
       {error && (
-        <p className="text-xs text-danger-500 bg-danger-500/8 px-3 py-2 rounded-lg">{error}</p>
+        <p className="text-xs text-danger-500 bg-danger-500/10 px-3 py-2 rounded-lg">{error}</p>
       )}
 
       {datos && avisoArboles && <AvisoSueloObra aviso={avisoArboles} />}
@@ -236,7 +236,7 @@ function BaseDelDato({ datos }: { datos: DatosTopografia }) {
   const denso = datos.base === 'grilla_densa';
   return (
     <div className={`rounded-lg px-2.5 py-2 text-[11px] leading-relaxed flex items-start gap-1.5 ${
-      denso ? 'bg-moss-700/8 text-ink-700/80' : 'bg-clay-700/8 text-ink-700/80'}`}>
+      denso ? 'bg-moss-700/10 text-ink-700/80' : 'bg-clay-700/10 text-ink-700/80'}`}>
       {denso
         ? <Grid3x3 className="w-3 h-3 text-moss-700 shrink-0 mt-0.5" />
         : <Mountain className="w-3 h-3 text-clay-700 shrink-0 mt-0.5" />}

@@ -121,7 +121,7 @@ export function DibujoToolbar({
 
   // ── Panel de propiedades (shared content) ──────────────────────────────────
   const propPanel = (
-    <div className={`bg-white/97 backdrop-blur-sm rounded-xl shadow-raised border border-bone-200 p-2 space-y-2 min-w-[160px] ${inHeader ? 'fixed top-12 left-1/2 -translate-x-1/2 z-[1300] max-h-[calc(100vh-4rem)] overflow-y-auto overflow-x-hidden' : 'max-h-[calc(100vh-12rem)] overflow-y-auto overflow-x-hidden'}`}>
+    <div className={`bg-white/95 backdrop-blur-sm rounded-xl shadow-raised border border-bone-200 p-2 space-y-2 min-w-[160px] ${inHeader ? 'fixed top-12 left-1/2 -translate-x-1/2 z-[1300] max-h-[calc(100vh-4rem)] overflow-y-auto overflow-x-hidden' : 'max-h-[calc(100vh-12rem)] overflow-y-auto overflow-x-hidden'}`}>
       <div className="flex items-center justify-between">
         <span className="text-[9px] font-bold text-ink-700 uppercase tracking-wide">
           {editando ? t('Elemento') : t('Transformar')}
@@ -269,7 +269,7 @@ export function DibujoToolbar({
             <span className="w-5 h-5 rounded border border-bone-300/50 block" style={{ background: colorActivo }} />
           </button>
           {colorPickerOpen && (
-            <div className="absolute top-10 left-1/2 -translate-x-1/2 z-[1300] bg-white/97 backdrop-blur-sm rounded-xl shadow-raised border border-bone-200 p-2">
+            <div className="absolute top-10 left-1/2 -translate-x-1/2 z-[1300] bg-white/95 backdrop-blur-sm rounded-xl shadow-raised border border-bone-200 p-2">
               <div className="grid grid-cols-4 gap-1.5">
                 {COLORES_DIBUJO.map(c => (
                   <button
@@ -341,7 +341,7 @@ export function DibujoToolbar({
         <button
           onClick={() => setColapsada(false)}
           title={t('Mostrar herramientas de dibujo')}
-          className="flex items-center gap-1.5 px-3 h-7 rounded-lg bg-white/97 backdrop-blur-sm shadow-paper border border-bone-200 text-[10px] text-ink-700/70 hover:text-moss-700 transition-colors"
+          className="flex items-center gap-1.5 px-3 h-7 rounded-lg bg-white/95 backdrop-blur-sm shadow-paper border border-bone-200 text-[10px] text-ink-700/70 hover:text-moss-700 transition-colors"
         >
           <ChevronDown className="w-3.5 h-3.5" />
           {t('Dibujo')}
@@ -354,7 +354,7 @@ export function DibujoToolbar({
     <div className="flex flex-col gap-1" style={{ pointerEvents: 'auto' }}>
 
       {/* ── Barra horizontal principal ── */}
-      <div className="flex items-center gap-0.5 px-1.5 h-10 bg-white/97 backdrop-blur-sm rounded-xl shadow-paper border border-bone-200">
+      <div className="flex items-center gap-0.5 px-1.5 h-10 bg-white/95 backdrop-blur-sm rounded-xl shadow-paper border border-bone-200">
 
         {HERRAMIENTAS.map(({ modo, icon, title }) => (
           <button
@@ -380,7 +380,7 @@ export function DibujoToolbar({
             <span className="w-5 h-5 rounded border border-bone-300/50 block" style={{ background: colorActivo }} />
           </button>
           {colorPickerOpen && (
-            <div className="absolute top-10 left-1/2 -translate-x-1/2 z-50 bg-white/97 backdrop-blur-sm rounded-xl shadow-raised border border-bone-200 p-2">
+            <div className="absolute top-10 left-1/2 -translate-x-1/2 z-50 bg-white/95 backdrop-blur-sm rounded-xl shadow-raised border border-bone-200 p-2">
               <div className="grid grid-cols-4 gap-1.5">
                 {COLORES_DIBUJO.map(c => (
                   <button

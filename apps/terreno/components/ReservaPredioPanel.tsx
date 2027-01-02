@@ -178,8 +178,8 @@ export function ReservaPredioPanel({
           {racha && v.dias !== null ? (
             <div>
               <div className={v.aguanta
-                ? 'rounded-lg p-2.5 bg-moss-500/8 border border-moss-500/25'
-                : 'rounded-lg p-2.5 bg-clay-500/8 border border-clay-500/25'}>
+                ? 'rounded-lg p-2.5 bg-moss-500/10 border border-moss-500/25'
+                : 'rounded-lg p-2.5 bg-clay-500/10 border border-clay-500/25'}>
                 <p className="text-[11px] font-semibold text-ink-700 leading-snug">
                   {v.aguanta
                     ? (v.llegoAlTope
@@ -221,12 +221,12 @@ export function ReservaPredioPanel({
                     <p className="font-mono text-sm font-bold text-ink-700">{n1(r.demanda_m3_dia, locale)}</p>
                     <p className="text-[9px] text-ink-700/50">{t('m³ el día pico')}</p>
                   </div>
-                  <div className="rounded-lg p-2 bg-clay-500/8 border border-clay-500/20">
+                  <div className="rounded-lg p-2 bg-clay-500/10 border border-clay-500/20">
                     <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Se pierde')}</p>
                     <p className="font-mono text-sm font-bold text-clay-800">{n1(v.perdida_dia1_m3, locale)}</p>
                     <p className="text-[9px] text-ink-700/50">{t('m³ el primer día')}</p>
                   </div>
-                  <div className="rounded-lg p-2 bg-moss-500/8 border border-moss-500/20">
+                  <div className="rounded-lg p-2 bg-moss-500/10 border border-moss-500/20">
                     <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Entra firme')}</p>
                     <p className="font-mono text-sm font-bold text-moss-800">{n1(r.caudal_firme_m3_dia, locale)}</p>
                     <p className="text-[9px] text-ink-700/50">{t('m³ por día')}</p>
@@ -294,7 +294,7 @@ export function ReservaPredioPanel({
                         </thead>
                         <tbody className="font-mono">
                           {v.serie.slice(0, Math.max(racha.dias + 2, 10)).map(d => (
-                            <tr key={d.dia} className={d.falto ? 'bg-clay-500/8' : 'border-t border-bone-200'}>
+                            <tr key={d.dia} className={d.falto ? 'bg-clay-500/10' : 'border-t border-bone-200'}>
                               <td className="px-1.5 py-0.5">{d.dia}</td>
                               <td className="px-1.5 py-0.5">{n1(d.queda_m3, locale)}</td>
                               <td className="px-1.5 py-0.5 text-ink-700/60">{n1(d.evaporado_m3, locale)}</td>
@@ -478,14 +478,14 @@ export function ReservaPredioPanel({
         <div className="p-3 space-y-2">
           {fuentes.length > 0 && (
             <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-lg p-2 bg-water-500/8 border border-water-500/20">
+              <div className="rounded-lg p-2 bg-water-500/10 border border-water-500/20">
                 <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Al aire')}</p>
                 <p className="font-mono text-sm font-bold text-water-800">{n1(r.util_abierto_m3, locale)}</p>
                 <p className="text-[9px] text-ink-700/50">{t('m³ útiles · {espejo} m² de espejo', {
                   espejo: n0(r.espejo_total_m2, locale),
                 })}</p>
               </div>
-              <div className="rounded-lg p-2 bg-moss-500/8 border border-moss-500/20">
+              <div className="rounded-lg p-2 bg-moss-500/10 border border-moss-500/20">
                 <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Tapado')}</p>
                 <p className="font-mono text-sm font-bold text-moss-800">{n1(r.util_cerrado_m3, locale)}</p>
                 <p className="text-[9px] text-ink-700/50">{t('m³ útiles · no evapora')}</p>

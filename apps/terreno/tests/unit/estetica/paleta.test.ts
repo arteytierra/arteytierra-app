@@ -20,6 +20,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import defaultTheme from 'tailwindcss/defaultTheme';
 import { colors } from '@arteytierra/config/tokens';
 
 /** La raíz de la app, desde este archivo. */
@@ -110,6 +111,28 @@ describe('la paleta de acequia', () => {
       }
     }
     expect(huerfanas, `clases sin tono en la paleta:\n${huerfanas.join('\n')}`).toEqual([]);
+  });
+
+  it('ninguna opacidad cae fuera de la escala de Tailwind', () => {
+    // `bg-clay-500/8` no da error: la escala va de 5 en 5 y la clase desaparece.
+    // Entre corchetes, `/[0.08]`, sí vale cualquier número.
+    const escala = new Set(Object.keys(defaultTheme.opacity));
+    const conOpacidad = new RegExp(
+      `(?<![A-Za-z0-9_-])(?:(?:${UTILIDADES})-[a-z]+(?:-[0-9]+)?/|opacity-)([0-9]+)(?![0-9A-Za-z_/.-])`, 'g',
+    );
+    const perdidas: string[] = [];
+    let vistas = 0;
+    for (const archivo of fuentes()) {
+      const texto = readFileSync(archivo, 'utf8');
+      for (const m of texto.matchAll(conOpacidad)) {
+        vistas++;
+        if (escala.has(m[1]!)) continue;
+        perdidas.push(`${relative(APP, archivo)}:${texto.slice(0, m.index).split('\n').length} — ${m[0]}`);
+      }
+    }
+    // Si el patrón dejara de agarrar, el test pasaría sin mirar nada.
+    expect(vistas).toBeGreaterThan(100);
+    expect(perdidas, `opacidades que no generan CSS:\n${perdidas.join('\n')}`).toEqual([]);
   });
 
   it('water tiene la rampa entera, que es la familia que se rompió', () => {
