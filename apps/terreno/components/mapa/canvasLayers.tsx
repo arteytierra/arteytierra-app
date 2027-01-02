@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useMap } from 'react-leaflet';
 import L from 'leaflet';
 import {
-  colorElevacion, colorPendiente,
+  colorElevacion, colorHumedad, colorPendiente,
   PALETA_ELEV_POR_DEFECTO, PALETA_PEND_POR_DEFECTO,
   type DatosShader, type PaletaElev, type PaletaPend,
 } from '@/lib/shaders';
@@ -24,14 +24,16 @@ import type { ResultadoViewshed } from '@/lib/viewshed';
 // ─── Shader suavizado (canvas + ImageOverlay) ────────────────────────────────
 export function ShaderCanvasLayer({
   celdas, tipo, elevMin, elevMax, pendMax, opacidad = 0.65,
-  paletaElev = PALETA_ELEV_POR_DEFECTO, paletaPend = PALETA_PEND_POR_DEFECTO,
+  paletaElev = PALETA_ELEV_POR_DEFECTO, paletaPend = PALETA_PEND_POR_DEFECTO, humedad,
 }: {
   celdas: DatosShader['celdas'];
-  tipo: 'elev' | 'pend';
+  tipo: 'elev' | 'pend' | 'humedad';
   elevMin: number; elevMax: number; pendMax: number;
   opacidad?: number;
   paletaElev?: PaletaElev;
   paletaPend?: PaletaPend;
+  /** Con `tipo="humedad"`: el orden de cada celda. La que no está no se pinta. */
+  humedad?: ReadonlyMap<string, number>;
 }) {
   const map = useMap();
   useEffect(() => {
@@ -75,8 +77,9 @@ export function ShaderCanvasLayer({
         const x  = col - minCol;
         const y  = maxRow - row;          // flip Y: lat↑ = canvas↓
         const px = (y * W + x) * 4;
-        if (cell) {
-          const colorStr = tipo === 'elev'
+        const orden = humedad?.get(`${row},${col}`);
+        if (cell && (tipo !== 'humedad' || orden != null)) {
+          const colorStr = tipo === 'humedad' ? colorHumedad(orden!) : tipo === 'elev'
             ? colorElevacion(cell.elevation, elevMin, elevMax, paletaElev)
             : colorPendiente(cell.pendiente_pct, pendMax, paletaPend);
           const [r, g, b] = parseRgb(colorStr);
@@ -101,7 +104,7 @@ export function ShaderCanvasLayer({
     });
     ov.addTo(map);
     return () => { map.removeLayer(ov); };
-  }, [map, celdas, tipo, elevMin, elevMax, pendMax, opacidad, paletaElev, paletaPend]);
+  }, [map, celdas, tipo, elevMin, elevMax, pendMax, opacidad, paletaElev, paletaPend, humedad]);
   return null;
 }
 

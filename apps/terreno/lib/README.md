@@ -79,6 +79,7 @@ libremente; tocar sólo con intención explícita y validación:
 | `cuencaHidro.ts` | Delineación de cuenca sobre DEM propio de hidrología (el motor grande). |
 | `escorrentias.ts` | Escorrentías superficiales por algoritmo D8. |
 | `recorridoAgua.ts` | Por dónde corre el agua desde un punto hasta el borde del relieve: D8 sobre el terreno, y al llegar a una hoya la cruza por donde desborda y anota su profundidad. Lo usa «Seguir el agua» de la Vista 3D. No da caudal, velocidad ni superficie de aporte. |
+| `humedadTopografica.ts` | Dónde se junta la humedad: el índice ln(a/tan β) con el agua repartida entre vecinas (MFD-md). Entrega un orden entre lugares del mismo predio, no un valor; no dibuja si el desnivel no supera el error del relieve. | Beven y Kirkby 1979 · Quinn et al. 1991 · Qin et al. 2007 y 2009 (reparto y plano resueltos) |
 | `tormentaPredio.ts` | La tormenta de diseño sobre el predio, con y sin obras: cuánta agua se queda. Bloques alternos, CN acumulado (NEH 630, ej. 10-6) y cada obra como un balde que se llena al cruzarla el agua. Lo usa «Tormenta» de la Vista 3D. No da caudal ni hora de llegada, ni cuenta el agua que entra de los vecinos. |
 | `llenadoRepresa.ts` | La represa recién hecha, desde vacía: en cuántos meses promedio se llena y hasta dónde llega el agua cada mes. El balance es el de `represa.ts` y el contorno sale de la curva cota–volumen del espejo. Lo usa «Llenar la represa» de la Vista 3D. |
 | `captacion.ts` | Captación pluvial + dimensionamiento de tanque. |

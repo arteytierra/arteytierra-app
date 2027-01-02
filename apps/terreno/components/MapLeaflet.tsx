@@ -28,6 +28,7 @@ import type { Pin } from '@/lib/pines';
 import type { EntradaBitacora } from '@/lib/bitacora';
 import type { Camino } from '@/lib/caminos';
 import type { DatosShader, PaletaElev, PaletaPend } from '@/lib/shaders';
+import { humedadDelPredio } from '@/lib/humedadTopografica';
 import type { ResultadoSombras } from '@/lib/sombras';
 import type { ResultadoInsolacion } from '@/lib/insolacion';
 import type { ObjetoSombra } from '@/lib/objetosSombra';
@@ -78,6 +79,7 @@ export interface CapasVisibles {
   caminos:        boolean;
   shaderElev:     boolean;
   shaderPend:     boolean;
+  shaderHumedad:  boolean;
   terrariumElev:  boolean;
   escorrentias:   boolean;
   erosion:        boolean;
@@ -245,7 +247,7 @@ interface Props {
 const CENTRO_INICIAL: LatLngExpression = [15, -30];
 const ZOOM_INICIAL = 3;
 
-const CAPAS_DEFAULT: CapasVisibles = { terreno: true, zonas: true, sectores: true, pines: true, caminos: true, shaderElev: false, shaderPend: false, terrariumElev: false, escorrentias: false, erosion: false, swales: true, cortinas: true, cortafuegos: true, silvopastura: true, sugerencias: false, analisisPredio: true, aguadas: true, dibujos: true, arcSolar: false, linderoLabels: false, curvasNivel: false, cotas: true, cotasAuto: false, medidas: true, bitacora: true };
+const CAPAS_DEFAULT: CapasVisibles = { terreno: true, zonas: true, sectores: true, pines: true, caminos: true, shaderElev: false, shaderPend: false, shaderHumedad: false, terrariumElev: false, escorrentias: false, erosion: false, swales: true, cortinas: true, cortafuegos: true, silvopastura: true, sugerencias: false, analisisPredio: true, aguadas: true, dibujos: true, arcSolar: false, linderoLabels: false, curvasNivel: false, cotas: true, cotasAuto: false, medidas: true, bitacora: true };
 
 function MapLeaflet({
   mojones, seleccionado, onClickMapa, onSeleccionar,
@@ -467,6 +469,12 @@ function MapLeaflet({
             elevMin={datosShader.elev_min} elevMax={datosShader.elev_max}
             pendMax={datosShader.pend_max} opacidad={opacidadShaderPend}
             paletaPend={paletaShaderPend}
+          />
+        )}
+        {datosShader && capas.shaderHumedad && (
+          <ShaderCanvasLayer
+            celdas={datosShader.celdas} tipo="humedad" elevMin={0} elevMax={0} pendMax={0}
+            humedad={humedadDelPredio(datosShader).orden ?? undefined}
           />
         )}
         {capas.erosion && datosErosion && datosErosion.celdas.length > 0 && (

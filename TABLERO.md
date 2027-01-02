@@ -33,7 +33,7 @@ frente. La rutina está en la skill `orquestador`.
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
 | **Chatbot** | `apps/chatbot` | Idle desde el 29/12. |
-| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Sesión activa desde el 02/01/2027.** Orden: 4, 3 y 8 (hechas), 5, 6, 7. |
+| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Sesión activa desde el 02/01/2027.** Orden: 4, 3, 8 y 5 (hechas), 6, 7. |
 | **Orquestador** | checkout principal, `main` | Esta sesión. No escribe código. |
 
 Worktrees viejos que **nadie está usando pero tienen commits sin mergear**:
@@ -411,8 +411,24 @@ tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
    - **El D8 sin rellenar se corta en cada hoya** (12 en 2,9 km de prueba). El
      recorrido las cruza por donde desbordan y las cuenta; no se sabe desde acá
      si son bajos o ruido.
-5. **Mapa de humedad topográfica (TWI)**, leído junto a los saberes de la
-   ecorregión. Días a 1 semana.
+5. **Mapa de humedad topográfica (TWI)** — **hecho el 02/01/2027.** En Capas →
+   Topografía, «Dónde se junta la humedad»: de ocre a azul, lugares del mismo predio
+   comparados entre sí. Abajo salen los avisos y lo que la ficha de la ecorregión
+   dice de los bajos, tal cual está escrito. Motor en `lib/humedadTopografica.ts`.
+   Visto en local: el azul sigue los arroyos de la cartografía; **falta que Jonatan
+   lo mire en `/mapa`**. Lo que hay que saber:
+   - **Un predio casi llano con GLO-30 no se dibuja**: abajo de 3,4 m de desnivel el
+     modelo no separa un bajo de su propio error. Lo dice con los dos números.
+   - **No sale ningún valor del índice**, sólo el orden: cambia con la celda.
+   - **El borde de la grilla es donde el método se equivoca**: si el agua no puede
+     salir por el borde bajo corre pegada al marco, y el error contra el plano
+     publicado se multiplicaba por cinco. Se prolonga el terreno una celda.
+   - El plano de prueba da 0,09 a 0,11 de error contra 0,076 a 0,086 publicado; el
+     paper no dice en qué punto de la celda toma la cota. Los tres repartos de agua
+     resueltos sí dan exactos.
+   - **Sólo 11 de los 66 saberes de las fichas nombran un lugar húmedo**; en las demás
+     ecorregiones esa caja no aparece. Se buscan por palabra: uno nuevo que diga
+     «pajonal húmedo» no entra solo.
 6. **Trazado manual a pendiente fija**, tipo nivel de manguera, exportable a GPX.
    Días a 1 semana.
 7. **Pines del modelo como pendientes de la bitácora** para después de la lluvia.

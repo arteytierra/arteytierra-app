@@ -770,6 +770,23 @@ export const pt: Catalogo = {
   'Elevación del predio ({min}–{max} m)':
     'Elevação da propriedade ({min}–{max} m)',
   'Pendiente (0–{max} %)': 'Declividade (0–{max} %)',
+  // El mapa de dónde se junta la humedad.
+  'El relieve tiene muy pocos puntos adentro del predio para comparar un lugar con otro.':
+    'O relevo tem muito poucos pontos dentro da propriedade para comparar um lugar com outro.',
+  'El predio tiene {desnivel} m de desnivel y este relieve puede errar {error} m entre dos puntos: no separa un bajo de un error, así que no se dibuja.':
+    'A propriedade tem {desnivel} m de desnível e este relevo pode errar {error} m entre dois pontos: não separa uma baixada de um erro, por isso não se desenha.',
+  'El predio es casi llano y este relieve no publica cuánto puede errar entre dos puntos: puede estar dibujando un error y no un bajo.':
+    'A propriedade é quase plana e este relevo não publica quanto pode errar entre dois pontos: pode estar desenhando um erro e não uma baixada.',
+  'Al {pct} % de lo más húmedo le llega agua de laderas que quedaron afuera del recorte: puede ser más húmedo de lo que se ve.':
+    '{pct} % do mais úmido recebe água de encostas que ficaram fora do recorte: pode ser mais úmido do que aparece.',
+  'Este relieve incluye árboles y edificios: un monte se lee como una loma seca.':
+    'Este relevo inclui árvores e edifícios: uma mata é lida como uma elevação seca.',
+  'Dónde se junta la humedad (de seco a húmedo)':
+    'Onde a umidade se junta (de seco a úmido)',
+  'Compara lugares de este predio entre sí según el relieve. No es humedad medida: supone suelo parejo y agua que corre cerca de la superficie.':
+    'Compara lugares desta propriedade entre si segundo o relevo. Não é umidade medida: supõe solo uniforme e água que corre perto da superfície.',
+  'Los bajos en esta ecorregión':
+    'As baixadas nesta ecorregião',
   'Intensidad:': 'Intensidade:',
   'Paleta:': 'Paleta:',
   'Recalcular en Topo →': 'Recalcular em Topo →',

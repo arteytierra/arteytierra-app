@@ -242,6 +242,18 @@ export function colorPendiente(
   return interpolarColor(PALETAS_PEND[paleta].ramp, maxPct > 0 ? Math.min(pct / maxPct, 1) : 0);
 }
 
+/** De lo más seco a lo más húmedo del predio. Ocre y azul: se distinguen con daltonismo. */
+export const RAMPA_HUMEDAD: Ramp = [
+  { t: 0.00, hex: '#B98A4A' },
+  { t: 0.35, hex: '#E6D3A8' },
+  { t: 0.60, hex: '#DDE8E4' },
+  { t: 0.80, hex: '#6BAED6' },
+  { t: 1.00, hex: '#08519C' },
+];
+
+/** @param orden de 0 (lo más seco) a 1 (lo más húmedo), de `humedadTopografica.ts`. */
+export const colorHumedad = (orden: number): string => interpolarColor(RAMPA_HUMEDAD, orden);
+
 // ─── Fetch grilla ─────────────────────────────────────────────────────────────
 
 const GRID_N = 10;  // 10×10 = 100 puntos, exactamente el límite de la API

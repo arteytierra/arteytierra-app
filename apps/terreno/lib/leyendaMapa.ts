@@ -1,6 +1,6 @@
 import type { Traductor } from '@arteytierra/i18n/catalogo';
 import { EQUINOCCIOS, nombreDelSolsticio } from './estaciones';
-import { gradienteCss, PALETAS_ELEV, PALETAS_PEND } from './shaders';
+import { gradienteCss, PALETAS_ELEV, PALETAS_PEND, RAMPA_HUMEDAD } from './shaders';
 import { CATEGORIAS_ZONA, type CategoriaZona } from './zonificacion';
 import { TIPOS_SECTOR, type TipoSector } from './sectores';
 
@@ -55,6 +55,8 @@ export interface DatosLeyenda {
     terrariumElev: boolean;
     shaderElev:    boolean;
     shaderPend:    boolean;
+    /** Prendida y con qué dibujar: sin desnivel no se pinta nada. */
+    shaderHumedad: boolean;
     curvasNivel:   boolean;
     arcSolar:      boolean;
   };
@@ -116,6 +118,9 @@ export function construirLeyenda(d: DatosLeyenda, t: Traductor): ItemLeyenda[] {
       color: gradienteCss(PALETAS_PEND[d.paleta.pend].ramp),
       label: t('Pendiente (0–{max} %)', { max: Math.round(d.shader.pend_max) }),
     });
+  }
+  if (d.capas.shaderHumedad) {
+    items.push({ color: gradienteCss(RAMPA_HUMEDAD), label: t('Dónde se junta la humedad (de seco a húmedo)') });
   }
   // Dos oraciones enteras y no una con un pedazo pegado: el intervalo es
   // opcional y el paréntesis no va en el mismo lugar en todos los idiomas.

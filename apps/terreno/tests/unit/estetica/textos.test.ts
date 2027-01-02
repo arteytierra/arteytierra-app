@@ -99,6 +99,7 @@ const TRADUCIDOS = [
   'components/mapa/controles.tsx',
   // 2c · el panel de capas
   'components/mapa/PanelCapas.tsx',
+  'components/mapa/LecturaHumedad.tsx',
   'components/mapa/bitacoraLayer.tsx',
   // 2d · el escalón 1 de la Escala: el clima del terreno.
   'components/ClimaPanel.tsx',
@@ -461,6 +462,7 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'components/RegeneracionHidrica.tsx', nombre: 'DISTINTIVOS' },
   { rel: 'components/RegeneracionHidrica.tsx', nombre: 'DE_DONDE' },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_ELEV' },
+  { rel: 'lib/humedadTopografica.ts',    nombre: 'PLANTILLAS_HUMEDAD' },
   // ── 2d-37 · el modelo declarado ────────────────────────────────────────────
   //
   // Las plantillas del motor y los rótulos de sus entradas. Van como bloque

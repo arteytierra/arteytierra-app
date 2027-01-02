@@ -80,6 +80,7 @@ import { gradienteCss, PALETAS_ELEV, PALETAS_PEND, type DatosShader } from '@/li
 import { calcularCurvasProgresivo, intervaloAutomatico, intervaloConfiable, nivelesEstimados, NIVELES_MUCHOS, type CurvaNivel } from '@/lib/curvasNivel';
 import { incertidumbreDeCota } from '@/lib/modeloDeclarado';
 import { corrimientoDeTraza } from '@/lib/planilla';
+import { humedadDelPredio } from '@/lib/humedadTopografica';
 import { useRelievePropio } from '@/hooks/useRelievePropio';
 import { arboladoQueTapa, claveDePredio, obtenerGrillaDensa, grillaDesdeShader, pasoEfectivoM, relieveMedido, ETIQUETA_RELIEVE, type GrillaElevacion } from '@/lib/grillaElevacion';
 import { obtenerShader } from '@/lib/relieve/obtenerShader';
@@ -2485,7 +2486,7 @@ export function MapaTerrenoApp({
 
     // Motor único de relieve: encendemos el shader de altimetría + las curvas
     // de nivel (en auto). Escorrentías/sugerencias quedan como toggles aparte.
-    if (res.ok) setCapas(prev => ({ ...prev, shaderElev: true, shaderPend: false, curvasNivel: true }));
+    if (res.ok) setCapas(prev => ({ ...prev, shaderElev: true, shaderPend: false, shaderHumedad: false, curvasNivel: true }));
   }, [mojones, shaderDetallado, demPropio, topoBloqueada]);
 
   /**
@@ -2842,9 +2843,8 @@ export function MapaTerrenoApp({
       terreno:       capas.terreno,
       terrariumElev: capas.terrariumElev,
       shaderElev:    capas.shaderElev,
-      shaderPend:    capas.shaderPend,
-      curvasNivel:   capas.curvasNivel,
-      arcSolar:      capas.arcSolar,
+      shaderPend:    capas.shaderPend, shaderHumedad: capas.shaderHumedad && !!datosShader && !!humedadDelPredio(datosShader).orden,
+      curvasNivel:   capas.curvasNivel, arcSolar: capas.arcSolar,
     },
     hayPredio: mojones.length >= 3,
     terrarium: { min: terrariumElevMin, max: terrariumElevMax },
@@ -4084,7 +4084,7 @@ export function MapaTerrenoApp({
               onConfirm: nombre => handleCrearCapa(nombre),
             })}
             onCargarPlantillaKeyline={handleCargarPlantillaKeyline}
-            datosShader={datosShader} analisisHecho={analisisHecho} onIrATopo={() => setTab('topo')} mojones={mojones}
+            datosShader={datosShader} ficha={fichaBioma} analisisHecho={analisisHecho} onIrATopo={() => setTab('topo')} mojones={mojones}
             masterPlanHay={!!masterPlan && masterPlan.length > 0}
             masterPlan={masterPlan}
             hayConectoresMP={mpCaminos.length > 0}

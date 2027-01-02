@@ -710,6 +710,23 @@ export const en: Catalogo = {
     'With no topography calculated, the range is 0–500 m. Zoom in to the site and recalculate, or calculate the topography first.',
   'Elevación del predio ({min}–{max} m)': 'Site elevation ({min}–{max} m)',
   'Pendiente (0–{max} %)': 'Slope (0–{max}%)',
+  // El mapa de dónde se junta la humedad.
+  'El relieve tiene muy pocos puntos adentro del predio para comparar un lugar con otro.':
+    'The terrain has too few points inside the site to compare one place with another.',
+  'El predio tiene {desnivel} m de desnivel y este relieve puede errar {error} m entre dos puntos: no separa un bajo de un error, así que no se dibuja.':
+    'The site has a height difference of {desnivel} m and this terrain model can be off by {error} m between two points: it cannot tell a low spot from an error, so nothing is drawn.',
+  'El predio es casi llano y este relieve no publica cuánto puede errar entre dos puntos: puede estar dibujando un error y no un bajo.':
+    'The site is almost flat and this terrain model does not publish how far off it can be between two points: it may be drawing an error rather than a low spot.',
+  'Al {pct} % de lo más húmedo le llega agua de laderas que quedaron afuera del recorte: puede ser más húmedo de lo que se ve.':
+    '{pct}% of the wettest ground receives water from slopes outside the clipped area: it may be wetter than it looks.',
+  'Este relieve incluye árboles y edificios: un monte se lee como una loma seca.':
+    'This terrain model includes trees and buildings: a stand of trees reads as a dry rise.',
+  'Dónde se junta la humedad (de seco a húmedo)':
+    'Where moisture gathers (dry to wet)',
+  'Compara lugares de este predio entre sí según el relieve. No es humedad medida: supone suelo parejo y agua que corre cerca de la superficie.':
+    'Compares places within this site by their terrain. It is not measured moisture: it assumes even soil and water moving near the surface.',
+  'Los bajos en esta ecorregión':
+    'Low ground in this ecoregion',
   'Intensidad:': 'Intensity:',
   'Paleta:': 'Palette:',
   'Recalcular en Topo →': 'Recalculate in Topo →',

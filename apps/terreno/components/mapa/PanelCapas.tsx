@@ -8,13 +8,16 @@ import { CATEGORIAS_ZONA } from '@/lib/zonificacion';
 import { type Pin } from '@/lib/pines';
 import { type Camino } from '@/lib/caminos';
 import { type DatosArcoSolar } from '@/lib/arco_solar';
-import { gradienteCss, PALETAS_ELEV, PALETAS_PEND, type DatosShader, type Paleta, type PaletaElev, type PaletaPend } from '@/lib/shaders';
+import { gradienteCss, PALETAS_ELEV, PALETAS_PEND, RAMPA_HUMEDAD, type DatosShader, type Paleta, type PaletaElev, type PaletaPend } from '@/lib/shaders';
 
 import type { BitacoraEnMapa } from '@/hooks/useBitacoraEnMapa';
 import { CATEGORIAS_BITACORA } from '@/lib/bitacora';
 import { categoriasAnotadas, claveDeCategoria, ICONOS_BITACORA } from '@/lib/bitacoraEnMapa';
 import type { DEMImportado } from '@/lib/demImport';
 import { fmtPaso } from '@/lib/contextoRelieve';
+import { humedadDelPredio } from '@/lib/humedadTopografica';
+import type { BiomaFicha } from '@/lib/biomaTipos';
+import { LecturaHumedad } from './LecturaHumedad';
 import { CLASES_EROSION, type DatosErosion } from '@/lib/erosion';
 import { type Confianza } from '@/lib/hidrologiaPredio';
 import { type CorrimientoDeTraza } from '@/lib/planilla';
@@ -161,6 +164,7 @@ interface PanelCapasProps {
   onCrearCapa:         () => void;
   onCargarPlantillaKeyline: () => void;
   datosShader:         DatosShader | null;
+  ficha:               BiomaFicha | null;
   datosErosion:        DatosErosion | null;
   saludErosion:        Confianza | null;
   perdidaErosion:      Record<number, PerdidaSuelo> | null;
@@ -203,7 +207,7 @@ export function PanelCapas({
   cuencasGuardadas, onRenombrarCuenca, onEliminarCuenca,
   capasUsuario, capasOcultas, capaActivaId, onSetCapaActiva,
   onToggleCapaOculta, onRenombrarCapa, onEliminarCapa, onColorCapa, onReordenarCapa, onMoverDibujoACapa, onMoverElemento, aislado, onAislarCarpeta, onAislarAnalisis, onFlyTo, onCrearCapa, onCargarPlantillaKeyline,
-  datosShader, datosErosion, saludErosion, perdidaErosion, haySwales, hayCortinas, hayCortafuegos, haySilvopastura, analisisHecho, onIrATopo, mojones,
+  datosShader, ficha, datosErosion, saludErosion, perdidaErosion, haySwales, hayCortinas, hayCortafuegos, haySilvopastura, analisisHecho, onIrATopo, mojones,
   masterPlanHay, masterPlan, hayConectoresMP, subCapasOcultas, onToggleSubCapa,
   onCerrar, escalaAbierta, onEscala,
   terrariumElevMin, terrariumElevMax,
@@ -339,8 +343,8 @@ export function PanelCapas({
         <div {...makeDrag('topo')}>
         <CapaGrupo
           label={t('Topografía')}
-          visible={capas.shaderElev || capas.shaderPend || capas.terrariumElev}
-          onToggleVisible={() => onCapas({ ...capas, shaderElev: false, shaderPend: false, terrariumElev: false })}
+          visible={capas.shaderElev || capas.shaderPend || capas.shaderHumedad || capas.terrariumElev}
+          onToggleVisible={() => onCapas({ ...capas, shaderElev: false, shaderPend: false, shaderHumedad: false, terrariumElev: false })}
           expanded={exp.topo} onExpand={() => tog('topo')}
         >
           {/* Terrarium: siempre disponible, no requiere cálculo */}
@@ -371,7 +375,7 @@ export function PanelCapas({
                 visible={capas.shaderElev}
                 onToggle={() => capas.shaderElev
                   ? onCapas({ ...capas, shaderElev: false })
-                  : onCapas({ ...capas, shaderElev: true, shaderPend: false })}
+                  : onCapas({ ...capas, shaderElev: true, shaderPend: false, shaderHumedad: false })}
                 label={t('Elevación del predio ({min}–{max} m)', { min: Math.round(datosShader.elev_min), max: Math.round(datosShader.elev_max) })}
                 swatch={<span className="w-5 h-2.5 rounded-sm shrink-0" style={{ background: gradienteCss(PALETAS_ELEV[paletaShader.elev].ramp) }} />}
               />
@@ -396,7 +400,7 @@ export function PanelCapas({
                 visible={capas.shaderPend}
                 onToggle={() => capas.shaderPend
                   ? onCapas({ ...capas, shaderPend: false })
-                  : onCapas({ ...capas, shaderPend: true, shaderElev: false })}
+                  : onCapas({ ...capas, shaderPend: true, shaderElev: false, shaderHumedad: false })}
                 label={t('Pendiente (0–{max} %)', { max: Math.round(datosShader.pend_max) })}
                 swatch={<span className="w-5 h-2.5 rounded-sm shrink-0" style={{ background: gradienteCss(PALETAS_PEND[paletaShader.pend].ramp) }} />}
               />
@@ -417,6 +421,15 @@ export function PanelCapas({
                   />
                 </>
               )}
+              <CapaItem
+                visible={capas.shaderHumedad}
+                onToggle={() => onCapas(capas.shaderHumedad
+                  ? { ...capas, shaderHumedad: false }
+                  : { ...capas, shaderHumedad: true, shaderElev: false, shaderPend: false })}
+                label={t('Dónde se junta la humedad (de seco a húmedo)')}
+                swatch={<span className="w-5 h-2.5 rounded-sm shrink-0" style={{ background: gradienteCss(RAMPA_HUMEDAD) }} />}
+              />
+              {capas.shaderHumedad && <LecturaHumedad humedad={humedadDelPredio(datosShader)} ficha={ficha} />}
               {/* El relieve se computa desde Topo (motor único); acá solo se muestra/oculta. */}
               <button
                 onClick={onIrATopo}

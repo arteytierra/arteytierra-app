@@ -28,7 +28,7 @@ function base(): DatosLeyenda {
   return {
     capas: {
       terreno: false, terrariumElev: false, shaderElev: false,
-      shaderPend: false, curvasNivel: false, arcSolar: false,
+      shaderPend: false, shaderHumedad: false, curvasNivel: false, arcSolar: false,
     },
     hayPredio: true,
     terrarium: { min: 0, max: 500 },
@@ -100,11 +100,11 @@ describe('la leyenda del plano', () => {
 
   // ── Que todo lo nuestro pase por el traductor ───────────────────────────
 
-  it('LAS SEIS CAPAS DE RELIEVE HABLAN PORTUGUÉS', () => {
+  it('LAS SIETE CAPAS DE RELIEVE HABLAN PORTUGUÉS', () => {
     const d = base();
     d.capas = {
       terreno: true, terrariumElev: true, shaderElev: true,
-      shaderPend: true, curvasNivel: true, arcSolar: false,
+      shaderPend: true, shaderHumedad: true, curvasNivel: true, arcSolar: false,
     };
     d.shader = { elev_min: 120.4, elev_max: 340.7, pend_max: 12.3 };
     d.curvas = { hay: true, color: '#E91E63', intervaloM: 5 };
@@ -113,6 +113,7 @@ describe('la leyenda del plano', () => {
       'Hipsométrico global (0–500 m)',
       'Elevação da propriedade (120–341 m)',
       'Declividade (0–12 %)',
+      'Onde a umidade se junta (de seco a úmido)',
       'Curvas de nível (a cada 5 m)',
     ]);
   });
