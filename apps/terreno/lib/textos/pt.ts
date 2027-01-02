@@ -6382,8 +6382,8 @@ export const pt: Catalogo = {
   '*Regiones similares:* {regiones}.': '*Regiões similares:* {regiones}.',
   'Contenido de divulgación derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades de la zona.':
     'Conteúdo de divulgação derivado do clima e da localização. Orientativo — verifique os saberes locais com as comunidades da região.',
-  'La ficha del territorio —el ecosistema, las prácticas, los saberes y los análogos— está en castellano: todavía no se tradujo.':
-    'A ficha do território —o ecossistema, as práticas, os saberes e os análogos— está em espanhol: ainda não foi traduzida.',
+  'Lo que este capítulo cuenta del territorio —el ecosistema, las prácticas, los saberes y los análogos— es un resumen nuestro y está en castellano: todavía no se tradujo.':
+    'O que este capítulo conta do território —o ecossistema, as práticas, os saberes e os análogos— é um resumo nosso e está em espanhol: ainda não foi traduzido.',
 
   // ─── 2d-34 · El informe · contexto vivo, topografía, captación y suelo ───
   'Contexto vivo (biodiversidad y entorno)': 'Contexto vivo (biodiversidade e entorno)',

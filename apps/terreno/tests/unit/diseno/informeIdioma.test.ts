@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Aviso } from '../../../lib/aviso';
 import {
@@ -194,5 +196,21 @@ describe('el resumen ejecutivo del informe habla portugués', () => {
     expect(texto).toContain('0,8');
     // Y la clave del renglón es la del nivel medido, no la del inferido.
     expect(parrafo[0]!.clave).toBe(ASPECTOS.EXPANSIVO_MEDIDO);
+  });
+});
+
+/**
+ * El aviso de que la ficha del territorio está en castellano va antes que la
+ * ficha. Estuvo al pie hasta el 01/01/2027: quien leía en inglés se cruzaba el
+ * bloque entero en castellano y recién después encontraba por qué.
+ */
+describe('El aviso del castellano abre el capítulo del territorio', () => {
+  it('se dice una sola vez y antes de la primera palabra de la ficha', () => {
+    const fuente = readFileSync(resolve(__dirname, '../../../components/InformeView.tsx'), 'utf8');
+    const capitulo = fuente.slice(fuente.indexOf("titulo={t('Contexto ecológico y cultural')}"));
+    const aviso = 'Lo que este capítulo cuenta del territorio';
+    expect(fuente.split(aviso)).toHaveLength(2);
+    expect(capitulo.indexOf(aviso)).toBeGreaterThan(-1);
+    expect(capitulo.indexOf(aviso)).toBeLessThan(capitulo.indexOf('{res.titulo}'));
   });
 });

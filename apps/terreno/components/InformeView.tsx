@@ -729,6 +729,15 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
           const analogos = analogosDeKoppen(datos.clima.koppen);
           return (
             <Section numero={sec.contexto!} titulo={t('Contexto ecológico y cultural')}>
+              {/* La ficha del territorio es contenido y no cáscara, y sale en
+                  castellano en cualquier idioma. Se dice antes de empezar y en
+                  una oración: un sello «ES» en cada párrafo sería ruido en un
+                  papel, y al pie llegaba después de leer el bloque entero. */}
+              {enOtroIdioma && (
+                <p className="mb-3 rounded-lg border border-ink-700/15 bg-bone-50 p-2.5 text-xs text-ink-700/80 leading-relaxed">
+                  {t('Lo que este capítulo cuenta del territorio —el ecosistema, las prácticas, los saberes y los análogos— es un resumen nuestro y está en castellano: todavía no se tradujo.')}
+                </p>
+              )}
               <div className="mb-3">
                 <p className="font-semibold text-base text-ink-950">{res.emoji} {res.titulo}</p>
                 {bioma && <p className="text-sm text-ink-700/80 mt-0.5">{bioma.resumen}</p>}
@@ -743,7 +752,7 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               </div>
               {/* La columna de la derecha es la ficha de la ecorregión:
                   contenido, no cáscara, y sale en castellano en cualquier
-                  idioma. Lo dice la nota al pie de la sección. */}
+                  idioma. Lo dice el aviso que abre la sección. */}
               {bioma && <Table
                 head={[t('Aspecto'), t('Descripción')]}
                 rows={[
@@ -1472,12 +1481,6 @@ function InformeCuerpo({ datos, compartido, token }: { datos: InformeData; compa
               <p className="text-xs text-ink-700/50 mt-3 italic">
                 {t('Contenido de divulgación derivado del clima y la ubicación. Orientativo — verificá los saberes locales con las comunidades de la zona.')}
                 {res.ecorregion && ` ${t(ATRIBUCION_RESOLVE)}`}
-                {/* La ficha del territorio es contenido y no cáscara: se dice
-                    acá, en una oración, y no con una marca al lado de cada
-                    párrafo como en el panel. Un informe se imprime: un sello
-                    «ES» repetido veinte veces es ruido, y una nota al pie es
-                    exactamente lo que un documento sabe hacer. */}
-                {enOtroIdioma && ' ' + t('La ficha del territorio —el ecosistema, las prácticas, los saberes y los análogos— está en castellano: todavía no se tradujo.')}
               </p>
             </Section>
           );

@@ -286,6 +286,8 @@ It runs on the same daily series as the extremes chapter, with Penman-Monteith P
 
 #### 5. Ecological and cultural context
 
+What this chapter says about the territory —the ecosystem, the practices, the local knowledge and the analogs— is our own summary and is in Spanish: it has not been translated yet.
+
 🌍 Oceánico templado
 
 The ecoregion could not be queried. We show only the climate classification: outside South America the ecosystem profile is chosen by ecoregion, and without that figure we prefer not to guess it.
@@ -301,7 +303,7 @@ Analogs around the world · Oceánico templado (Cfb)
 
 Sources: EU CAP Network — Agroforestry in the EU · UNESCO — Traditional irrigation: knowledge, technique, and organization · EU CAP Network — Agroforestry as a historical anchor for farm diversification · Beck et al. — High-resolution 1 km Köppen-Geiger maps.
 
-Outreach content derived from the climate and the location. For guidance only — check local knowledge with the communities of the area. The territory profile —the ecosystem, the practices, the local knowledge and the analogs— is in Spanish: it has not been translated yet.
+Outreach content derived from the climate and the location. For guidance only — check local knowledge with the communities of the area.
 
 #### 6. Topography
 

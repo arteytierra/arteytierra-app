@@ -202,10 +202,11 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 - **La landing `acequia.app/en` sigue con ortografía británica** («licence», «enrolment»)
   y la app en estadounidense. Los términos ya son los mismos (*pond*, *watershed*) desde el
   01/01/2027. Pendiente, sin dueño.
-- **El informe en inglés y en portugués imprime la ficha del territorio en castellano**, y
-  el aviso está recién al final del capítulo. Medido: 193.000 palabras por idioma, una
-  ficha por informe. Recomendación en `_research/RELEVAMIENTO_FICHAS_EN_OTROS_IDIOMAS.md`:
-  subir el aviso y traducir por ficha, a pedido. **Espera a Jonatan.**
+- **El informe en inglés y en portugués imprime la ficha del territorio en castellano**, a
+  propósito: Jonatan decidió el 01/01/2027 avisarlo al empezar el capítulo y no traducir.
+  Son 193.000 palabras por idioma, medidas en
+  `_research/RELEVAMIENTO_FICHAS_EN_OTROS_IDIOMAS.md`. Si algún día se traduce, es por
+  ficha y cotejando con la fuente.
 - `components/SugerenciasPanel.tsx` no lo importa nadie y está en castellano fijo.
 - `lib/captacion.ts` redondea cada mes antes de sumar.
 - El comparador de represas no toma el precio de `EconomiaPanel`.

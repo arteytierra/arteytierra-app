@@ -1,7 +1,8 @@
 # Lo que el informe imprime en castellano cuando se pide en otro idioma
 
-Medido el 01/01/2027 recorriendo los catálogos que lee `InformeView`. Es un relevamiento:
-**no se cambió nada**. Decide Jonatan.
+Medido el 01/01/2027 recorriendo los catálogos que lee `InformeView`. **Jonatan decidió
+el mismo día:** el aviso sube al principio del capítulo, en inglés y portugués, y no se
+traduce nada. Lo que sigue describe cómo estaba antes de ese cambio.
 
 ## Lo que se encontró
 
