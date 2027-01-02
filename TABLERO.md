@@ -460,13 +460,15 @@ Las del repo están en `CLAUDE.md`. Éstas salieron del trabajo diario y no est�
   entera. El mínimo es 512 tokens en Haiku 5.5, 1.024 en Sonnet 5 y **4.096 en Haiku 4.5**.
   Con `escritos=0` en todas, es el mínimo; con escritos y sin leídos, cambió el texto. El
   02/01/2027 las cuatro preguntas de Jonatan dieron cero y cero: eran ~3.100 tokens de
-  instrucciones, y el modelo es Haiku 4.5 por descarte (no acepta `effort`, y el otro que
-  no lo acepta guarda desde 1.024). Ahora se marca también la conversación y el log dice
+  instrucciones, y el modelo que corre es Haiku 4.5. Ahora se marca también la conversación y el log dice
   `modelo=`. Se comprueba haciendo dos preguntas seguidas, en menos de cinco minutos, y
   buscando `[ia] cache` en el log de Vercel del proyecto `terreno`: en la segunda,
   `leidos` tiene que ser mayor que cero. Lo que lo rompía en el asistente era la hora de
   `informe.fecha`, que cambia cada vez que se rearma el informe; ahora va sólo el día.
-  **Falta esa comprobación**: dos preguntas seguidas de Jonatan.
+  **Comprobado el 02/01/2027** con dos preguntas de Jonatan: `leidos=0 escritos=5913` y,
+  dos minutos después, `leidos=5913 escritos=484`. El log de Vercel se guarda una hora:
+  `npx vercel@latest logs runtime --scope jonatan-ayt --project terreno -e production
+  --since 59m --json -q 'requestPath:*asistente*'`.
 - **El contrato del asistente prometía un catálogo que el contexto no le daba.** Le
   preguntaron qué plantar y mandó a dibujar la huerta: no tenía ecorregión, ni especies,
   ni clima futuro. Desde el 02/01/2027 los arma `lib/asistente/territorio.ts`. Antes de
