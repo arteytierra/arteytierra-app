@@ -504,9 +504,9 @@ function StatCard({ icon, label, value, sub, color }: {
 function MiniStat({ icon, label, value, sub }: { icon: React.ReactNode; label: string; value: string; sub: string }) {
   return (
     <div className="bg-bone-50 rounded-lg p-2 border border-bone-200 text-center">
-      <div className="flex items-center justify-center gap-1 text-ink-700/60 mb-0.5">{icon}<span className="text-[9px] uppercase">{label}</span></div>
+      <div className="flex items-center justify-center gap-1 text-ink-700/75 mb-0.5">{icon}<span className="text-[9px] uppercase">{label}</span></div>
       <p className="font-mono text-xs font-bold text-ink-900">{value}</p>
-      <p className="text-[9px] text-ink-700/50">{sub}</p>
+      <p className="text-[9px] text-ink-700/75">{sub}</p>
     </div>
   );
 }
@@ -579,7 +579,7 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
             </p>
             <Cautela claim={t('Por qué la tormenta queda sin calibrar.')}>
               {avisosGuardados(cs.advertencias).map((a, i) => <p key={i} className="mb-1">{oracion(a)}</p>)}
-              <p className="text-[9px] text-ink-700/45 mt-1">{FUENTE_ESCALADO_LINEAL}</p>
+              <p className="text-[9px] text-ink-700/75 mt-1">{FUENTE_ESCALADO_LINEAL}</p>
             </Cautela>
           </div>
         )}
@@ -595,12 +595,12 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
           <div className="grid grid-cols-3 gap-1">
             {tormenta.recurrencias.map(r => (
               <div key={r.periodo_retorno} className="bg-water-500/10 rounded-lg py-1.5 text-center">
-                <p className="text-[9px] text-ink-700/60">{t('T {n} años', { n: r.periodo_retorno })}</p>
+                <p className="text-[9px] text-ink-700/75">{t('T {n} años', { n: r.periodo_retorno })}</p>
                 <p className="font-mono text-xs font-bold text-water-800">{formatearNumero(r.mm, locale)} mm</p>
               </div>
             ))}
           </div>
-          <p className="text-[9px] text-ink-700/50 mt-1 leading-tight">
+          <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
             {t('Máx. registrada {mm} mm. Base para vertederos, alcantarillas y separación de swales.',
                { mm: tormenta.p24h_max_registrada })}
           </p>
@@ -630,7 +630,7 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
                   <span className="text-ink-700/40">({heladas.periodo_libre_dias.p10}–{heladas.periodo_libre_dias.p90})</span></p>
               )}
               <p className="text-ink-700/50">{t('{n} días de helada/año promedio.', { n: heladas.dias_helada_anio })}</p>
-              <p className="text-[9px] text-ink-700/40 italic leading-tight">{t('El reanálisis (~10 km) suele subestimar heladas en valles y hondonadas — verificá con registros locales.')}</p>
+              <p className="text-[9px] text-ink-700/75 italic leading-tight">{t('El reanálisis (~10 km) suele subestimar heladas en valles y hondonadas — verificá con registros locales.')}</p>
             </div>
           ) : (
             <p className="text-[10px] text-ink-700/60">{t('Sin heladas registradas en el período (zona libre de heladas según ERA5).')}</p>
@@ -644,7 +644,7 @@ function ExtremosBloque({ extremos, cargando, error, onCargar }: {
           <MiniStat icon={<Thermometer className="w-3 h-3" />} label={t('Calor')} value={`${calor.dias_ge_35}d`} sub={t('≥35°C/año')} />
         </div>
 
-        <p className="text-[9px] text-ink-700/45 italic leading-tight border-t border-bone-200 pt-2">
+        <p className="text-[9px] text-ink-700/75 italic leading-tight border-t border-bone-200 pt-2">
           {/* «de esta serie» y no «del predio»: estos dos números salen del reanálisis y
               no de la climatología que imprime el panel unos centímetros más arriba.
               Sin esa aclaración se leían como el mismo dato, y acá diferían un 59 %. */}
@@ -725,7 +725,7 @@ function GraficoMensual({ meses }: { meses: MesDato[] }) {
           ))}
         </div>
         <div className="flex mt-1">
-          {meses.map((m, i) => <div key={i} className="flex-1 text-center"><span className="text-[9px] text-ink-700/50">{t(m.mes).slice(0,1)}</span></div>)}
+          {meses.map((m, i) => <div key={i} className="flex-1 text-center"><span className="text-[9px] text-ink-700/75">{t(m.mes).slice(0,1)}</span></div>)}
         </div>
       </div>
     </div>
@@ -751,7 +751,7 @@ function RosaVientos({ meses }: { meses: MesDato[] }) {
           const intensidad = m.viento_ms / maxV; // 0..1
           return (
             <div key={i} className="flex flex-col items-center gap-0.5 py-1 rounded-lg bg-bone-50" title={`${t(m.mes)}: ${m.viento_dir ? t(m.viento_dir) : '—'} · ${formatearNumero(m.viento_ms, locale)} m/s${m.viento_max_ms ? ` (${t('máx')} ${formatearNumero(m.viento_max_ms, locale)})` : ''}`}>
-              <span className="text-[9px] text-ink-700/60 font-medium">{t(m.mes)}</span>
+              <span className="text-[9px] text-ink-700/75 font-medium">{t(m.mes)}</span>
               {/* Flecha de procedencia del viento */}
               <svg viewBox="0 0 24 24" className="w-5 h-5" style={{ transform: `rotate(${(m.viento_dir_deg ?? 0)}deg)` }}>
                 <path d="M12 3 L12 21 M12 3 L8 8 M12 3 L16 8" stroke="#2E7D32" strokeWidth={2} fill="none"
@@ -763,7 +763,7 @@ function RosaVientos({ meses }: { meses: MesDato[] }) {
           );
         })}
       </div>
-      <p className="px-3 pb-2 text-[9px] text-ink-700/45 leading-tight">
+      <p className="px-3 pb-2 text-[9px] text-ink-700/75 leading-tight">
         {t('La flecha indica la dirección desde la que sopla el viento (procedencia). Intensidad de color ∝ velocidad media (m/s).')}
       </p>
     </div>
@@ -787,13 +787,13 @@ function Heladas({ heladas }: { heladas: NonNullable<DatosClima['heladas']> }) {
           {heladas.meses_riesgo.map(m => (
             /* El `includes` compara el nombre del mes en castellano, que es
                como lo guarda el motor: la traducción va recién al dibujarlo. */
-            <span key={m} className={`text-[9px] px-1.5 py-0.5 rounded ${heladas.meses_seguras.includes(m) ? 'bg-water-500/15 text-water-700 font-semibold' : 'bg-bone-100 text-ink-700/60'}`}>
+            <span key={m} className={`text-[9px] px-1.5 py-0.5 rounded ${heladas.meses_seguras.includes(m) ? 'bg-water-500/15 text-water-700 font-semibold' : 'bg-bone-100 text-ink-700/75'}`}>
               {t(m)}
             </span>
           ))}
         </div>
       )}
-      <p className="text-[9px] text-ink-700/45 mt-2 leading-tight">
+      <p className="text-[9px] text-ink-700/75 mt-2 leading-tight">
         {t('Riesgo estimado a partir de la temperatura mínima media mensual (azul intenso = mínima media ≤ 0 °C). Orientativo.')}
       </p>
     </div>
@@ -834,7 +834,7 @@ function BalanceHidrico({ meses }: { meses: MesDato[] }) {
           </div>
         </div>
         <div className="flex mt-0.5">
-          {meses.map((m, i) => <div key={i} className="flex-1 text-center"><span className="text-[9px] text-ink-700/50">{t(m.mes).slice(0,1)}</span></div>)}
+          {meses.map((m, i) => <div key={i} className="flex-1 text-center"><span className="text-[9px] text-ink-700/75">{t(m.mes).slice(0,1)}</span></div>)}
         </div>
         {/* Estas barras NO son el excedente ni el déficit, y así se llamaban.
             Son lluvia menos demanda: el primer paso del procedimiento, antes de
@@ -1005,7 +1005,7 @@ function CalibracionPrecipBloque({
               <div className="grid grid-cols-6 gap-1">
                 {MESES.map((m, i) => (
                   <label key={m} className="block">
-                    <span className="block text-[9px] text-ink-700/40 text-center">{t(m)}</span>
+                    <span className="block text-[9px] text-ink-700/75 text-center">{t(m)}</span>
                     <input
                       className="w-full px-1 py-0.5 rounded border border-bone-200 bg-white text-ink-900 text-[10px] font-mono text-center focus:outline-none focus:border-moss-500"
                       value={mensual[i]}

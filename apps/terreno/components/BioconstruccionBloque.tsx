@@ -150,19 +150,19 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-lg p-2 bg-moss-500/10 border border-moss-500/20">
               <p className="font-mono text-base font-bold text-moss-800">{cuenta.apta}</p>
-              <p className="text-[9px] text-ink-700/60 leading-tight">{t('admitidas sin condición climática')}</p>
+              <p className="text-[9px] text-ink-700/75 leading-tight">{t('admitidas sin condición climática')}</p>
             </div>
             <div className="rounded-lg p-2 bg-sun-500/10 border border-sun-500/20">
               <p className="font-mono text-base font-bold text-sun-700">{cuenta.con_condiciones}</p>
-              <p className="text-[9px] text-ink-700/60 leading-tight">{t('sólo con condiciones')}</p>
+              <p className="text-[9px] text-ink-700/75 leading-tight">{t('sólo con condiciones')}</p>
             </div>
             <div className="rounded-lg p-2 bg-clay-500/10 border border-clay-500/20">
               <p className="font-mono text-base font-bold text-clay-800">{cuenta.desaconsejada}</p>
-              <p className="text-[9px] text-ink-700/60 leading-tight">{t('desaconsejadas acá')}</p>
+              <p className="text-[9px] text-ink-700/75 leading-tight">{t('desaconsejadas acá')}</p>
             </div>
           </div>
           {cuenta.no_evaluable > 0 && (
-            <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+            <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
               {cuenta.no_evaluable === 1
                 ? t('Y una queda sin evaluar: su cláusula se ata a una variable que acequia no calcula, no a este clima.')
                 : t('Y {cuantas} quedan sin evaluar: su cláusula se ata a una variable que acequia no calcula, no a este clima.', { cuantas: cuenta.no_evaluable })}
@@ -259,7 +259,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
             <span className="text-water-500 group-open:hidden">{t('ver')}</span>
             <span className="text-water-500 hidden group-open:inline">{t('cerrar')}</span>
           </summary>
-          <p className="text-[9px] text-ink-700/55 leading-snug mt-1">
+          <p className="text-[9px] text-ink-700/75 leading-snug mt-1">
             {tr('Las cuatro cosas de acá abajo no son el resultado: son las entradas con las que las tablas del código habilitan o condicionan cada técnica. La zona *{codigo}* sola no dice si se puede construir de tierra; dice en qué fila de la tabla hay que mirar.',
                 { codigo: zona.codigo }, MONO)}
           </p>
@@ -272,22 +272,22 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
           </div>
           <div className="grid grid-cols-3 gap-2 mt-1">
             <div className="rounded-lg p-1.5 bg-clay-500/10 border border-clay-500/20">
-              <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Calefacción')}</p>
+              <p className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('Calefacción')}</p>
               <p className="font-mono text-xs font-bold text-clay-800">{n0(zona.hdd18, locale)}</p>
-              <p className="text-[9px] text-ink-700/50">{t('K·día, base 18,3 °C')}</p>
+              <p className="text-[9px] text-ink-700/75">{t('K·día, base 18,3 °C')}</p>
             </div>
             <div className="rounded-lg p-1.5 bg-water-500/10 border border-water-500/20">
-              <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Refrigeración')}</p>
+              <p className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('Refrigeración')}</p>
               <p className="font-mono text-xs font-bold text-water-800">{n0(zona.cdd10, locale)}</p>
-              <p className="text-[9px] text-ink-700/50">{t('K·día, base 10 °C')}</p>
+              <p className="text-[9px] text-ink-700/75">{t('K·día, base 10 °C')}</p>
             </div>
             <div className="rounded-lg p-1.5 bg-bone-100 border border-bone-300">
-              <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Al corte')}</p>
+              <p className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('Al corte')}</p>
               <p className="font-mono text-xs font-bold text-ink-700">{n0(zona.margen_al_limite, locale)}</p>
-              <p className="text-[9px] text-ink-700/50">{t('K·día de margen')}</p>
+              <p className="text-[9px] text-ink-700/75">{t('K·día de margen')}</p>
             </div>
           </div>
-          <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+          <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
             {t('Régimen {regimen}. El número es puramente térmico y la letra se le agrega: la definición de seca dice literalmente «not marine», así que es un orden y no tres pruebas en paralelo.',
                { regimen: t(zona.regimen) })}
             {marinaSinTabla && (
@@ -304,14 +304,14 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
           </p>
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-lg p-2 bg-bone-100 border border-bone-300">
-              <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Línea del código')}</p>
+              <p className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('Línea del código')}</p>
               <p className="font-mono text-sm font-bold text-ink-700">{n0(aridez.linea_codigo_mm, locale)} mm</p>
-              <p className="text-[9px] text-ink-700/55">P &lt; 20·(T + 7)</p>
+              <p className="text-[9px] text-ink-700/75">P &lt; 20·(T + 7)</p>
             </div>
             <div className="rounded-lg p-2 bg-bone-100 border border-bone-300">
-              <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Línea de Köppen')}</p>
+              <p className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('Línea de Köppen')}</p>
               <p className="font-mono text-sm font-bold text-ink-700">{n0(aridez.linea_koppen_mm, locale)} mm</p>
-              <p className="text-[9px] text-ink-700/55">
+              <p className="text-[9px] text-ink-700/75">
                 {aridez.brecha_mm === 0
                   ? t('la misma línea, exactamente')
                   : t('{mm} mm de diferencia', { mm: n0(aridez.brecha_mm, locale) })}
@@ -345,13 +345,13 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
             </p>
           )}
           {hielo.meses_congelados.length > 0 && (
-            <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+            <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
               {tr('Y en *{meses}* la máxima media tampoco pasa de cero: ahí el muro queda congelado y no cicla, que es menos destructivo que alternar.',
                   { meses: mesesEnLinea(hielo.meses_congelados) }, MONO)}
             </p>
           )}
           {hielo.dias_cota_sup !== null && hielo.dias_cota_sup > 0 && (
-            <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+            <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
               {tr('La serie diaria da *{dias}* días de helada al año: es una cota superior de los ciclos, porque un día de helada es un ciclo sólo si además deshiela.',
                   { dias: n1(hielo.dias_cota_sup, locale) }, MONO)}
             </p>
@@ -372,7 +372,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
                 </p>
                 <p className="text-[10px] text-ink-700/70">{t('exposición {clase}', { clase: t(lluvia.clase) })}</p>
               </div>
-              <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+              <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
                 {tr('Es un *producto* de lluvia por viento: {mm} mm con {viento} m/s. Poca lluvia con mucho viento da lo mismo que mucha lluvia con aire quieto, así que «acá llueve poco» no alcanza como argumento. Cortes en 3 · 7 · 11.',
                     { mm: n0(datos.precip_anual_mm, locale), viento: n1(datos.viento_medio_ms ?? 0, locale) })}
               </p>
@@ -395,7 +395,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
           </div>
           <div className="flex flex-wrap items-end gap-2">
             <label className="flex flex-col gap-0.5">
-              <span className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Espesor')}</span>
+              <span className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('Espesor')}</span>
               <select
                 value={espesor}
                 onChange={e => setEspesor(Number(e.target.value))}
@@ -407,7 +407,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
               </select>
             </label>
             <label className="flex flex-col gap-0.5">
-              <span className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Sds')}</span>
+              <span className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('Sds')}</span>
               <select
                 value={sds}
                 onChange={e => setSds(Number(e.target.value))}
@@ -419,13 +419,13 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
               </select>
             </label>
             <div className="rounded-lg p-1.5 bg-clay-500/10 border border-clay-500/20">
-              <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Altura admisible')}</p>
+              <p className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('Altura admisible')}</p>
               <p className="font-mono text-sm font-bold text-clay-800">
                 {altura ? `${n1(altura.altura_m, locale)} m` : '—'}
               </p>
             </div>
           </div>
-          <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+          <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
             {t('Tabla 1 de 14.7.4 NMAC, para hasta dos pisos, vivienda uni o bifamiliar y sitio sísmico clase D1. No se extrapola: fuera de los seis espesores y los seis valores de Sds publicados devuelve vacío.')}
             {perdida !== null && (
               <>{' '}{perdida === 0
@@ -451,7 +451,7 @@ export function BioconstruccionBloque({ datos, extremos }: Props) {
         </button>
 
         {porQue && (
-          <div className="space-y-2 text-[9px] text-ink-700/70 leading-relaxed border-t border-bone-200 pt-2">
+          <div className="space-y-2 text-[9px] text-ink-700/75 leading-relaxed border-t border-bone-200 pt-2">
             <p>
               {tr('*Los cortes están en SI y son exactos.* Las zonas del IECC se publican en °F·día y acá se usan en K·día: son exactamente cinco novenos de los valores imperiales (5.400 °F·d = 3.000 K·d). No hay redondeo de por medio.')}
             </p>

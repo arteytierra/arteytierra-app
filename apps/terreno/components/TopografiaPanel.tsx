@@ -296,7 +296,7 @@ function ElevacionChart({ puntos }: { puntos: DatosTopografia['puntos'] }) {
             return (
               <div key={i} className="flex-1 flex flex-col items-center gap-0.5"
                 title={`M${p.etiqueta}: ${formatearDecimales(p.elevation, 0, locale)} m`}>
-                <span className="text-[9px] font-mono text-ink-700/70 leading-none">
+                <span className="text-[9px] font-mono text-ink-700/75 leading-none">
                   {formatearDecimales(p.elevation, 0, locale)}
                 </span>
                 <div
@@ -311,11 +311,11 @@ function ElevacionChart({ puntos }: { puntos: DatosTopografia['puntos'] }) {
         <div className="flex mt-0.5">
           {puntos.map((p, i) => (
             <div key={i} className="flex-1 text-center">
-              <span className="text-[9px] text-ink-700/50">{p.etiqueta}</span>
+              <span className="text-[9px] text-ink-700/75">{p.etiqueta}</span>
             </div>
           ))}
         </div>
-        <div className="flex justify-between text-[9px] text-ink-700/40 mt-0.5">
+        <div className="flex justify-between text-[9px] text-ink-700/75 mt-0.5">
           <span>{t('min {cota} m', { cota: formatearDecimales(minE, 0, locale) })}</span>
           <span>{t('max {cota} m', { cota: formatearDecimales(maxE, 0, locale) })}</span>
         </div>

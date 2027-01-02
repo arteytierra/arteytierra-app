@@ -130,18 +130,18 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-lg p-2 bg-clay-500/10 border border-clay-500/20">
               <p className="font-mono text-base font-bold text-clay-800">{cuenta.noVan}</p>
-              <p className="text-[9px] text-ink-700/60 leading-tight">{t('no van donde están')}</p>
+              <p className="text-[9px] text-ink-700/75 leading-tight">{t('no van donde están')}</p>
             </div>
             <div className="rounded-lg p-2 bg-sun-500/10 border border-sun-500/20">
               <p className="font-mono text-base font-bold text-sun-700">{cuenta.conRequisito}</p>
-              <p className="text-[9px] text-ink-700/60 leading-tight">{t('van, pero cuestan algo')}</p>
+              <p className="text-[9px] text-ink-700/75 leading-tight">{t('van, pero cuestan algo')}</p>
             </div>
             <div className="rounded-lg p-2 bg-moss-500/10 border border-moss-500/20">
               <p className="font-mono text-base font-bold text-moss-800">{cuenta.sinObjecion}</p>
-              <p className="text-[9px] text-ink-700/60 leading-tight">{t('sin objeción')}</p>
+              <p className="text-[9px] text-ink-700/75 leading-tight">{t('sin objeción')}</p>
             </div>
           </div>
-          <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+          <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
             {t('«Sin objeción» es lo que el relieve, el suelo y la lluvia tienen para decir, que no es todo: no se mira napa, servidumbres, catastro ni la norma local.')}
           </p>
         </div>
@@ -157,7 +157,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                   onClick={() => setBuffer(b.id)}
                   className={buffer === b.id
                     ? 'text-[9px] px-1.5 py-0.5 rounded border font-medium bg-water-500/15 text-water-800 border-water-500/40'
-                    : 'text-[9px] px-1.5 py-0.5 rounded border font-medium bg-white text-ink-700/60 border-bone-300 hover:border-bone-400'}
+                    : 'text-[9px] px-1.5 py-0.5 rounded border font-medium bg-white text-ink-700/75 border-bone-300 hover:border-bone-400'}
                 >
                   {t('{para} · {m} m', { para: t(b.para), m: n1(b.m, locale) })}
                 </button>
@@ -386,7 +386,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
             })}
           </div>
           {rev.sin_medir.length > 0 && (
-            <p className="text-[9px] text-ink-700/55 mt-1.5 leading-tight">
+            <p className="text-[9px] text-ink-700/75 mt-1.5 leading-tight">
               {t('Sin medir: {cuales}. No pisan ninguna celda de la grilla de relieve, probablemente porque están dibujadas fuera del recorte.', {
                 cuales: rev.sin_medir.map(z => `«${z.nombre}»`).join(', '),
               })}
@@ -422,19 +422,19 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
             {/* Las clases van escritas enteras: Tailwind lee el código fuente y
                 una clase interpolada no genera CSS. */}
             <div className="rounded-lg p-2 bg-bone-100 border border-bone-300">
-              <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Suma')}</p>
+              <p className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('Suma')}</p>
               <p className="font-mono text-sm font-bold text-ink-700">{n2(balance.suma_ha, locale)}</p>
-              <p className="text-[9px] text-ink-700/50">{t('ha, una por una')}</p>
+              <p className="text-[9px] text-ink-700/75">{t('ha, una por una')}</p>
             </div>
             <div className="rounded-lg p-2 bg-moss-500/10 border border-moss-500/20">
-              <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('Unión')}</p>
+              <p className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('Unión')}</p>
               <p className="font-mono text-sm font-bold text-moss-800">{n2(balance.union_ha, locale)}</p>
-              <p className="text-[9px] text-ink-700/50">{t('ha ocupadas')}</p>
+              <p className="text-[9px] text-ink-700/75">{t('ha ocupadas')}</p>
             </div>
             <div className="rounded-lg p-2 bg-water-500/10 border border-water-500/20">
-              <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t('En el predio')}</p>
+              <p className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t('En el predio')}</p>
               <p className="font-mono text-sm font-bold text-water-800">{n2(balance.dentro_ha, locale)}</p>
-              <p className="text-[9px] text-ink-700/50">
+              <p className="text-[9px] text-ink-700/75">
                 {balance.predio_ha > 0
                   ? t('{pct} % de {ha} ha', {
                     pct: Math.round(balance.frac_zonificada * 100),
@@ -468,14 +468,14 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
               </p>
             </div>
           ) : (
-            <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+            <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
               {t('Las tres coinciden: no hay zonas que se pisen ni nada dibujado afuera del predio, así que el resumen por categoría de arriba está bien calculado.')}
             </p>
           )}
           {balance.solapes.length > 0 && (
             <ul className="mt-1 space-y-0.5">
               {balance.solapes.slice(0, 4).map(s => (
-                <li key={`${s.id_a}-${s.id_b}`} className="text-[9px] text-ink-700/65">
+                <li key={`${s.id_a}-${s.id_b}`} className="text-[9px] text-ink-700/75">
                   {t('· «{una}» y «{otra}» comparten {m2} m² ({pct} % de la más chica)', {
                     una: s.nombre_a, otra: s.nombre_b,
                     m2: n0(s.area_m2, locale),
@@ -484,7 +484,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
                 </li>
               ))}
               {balance.solapes.length > 4 && (
-                <li className="text-[9px] text-ink-700/45">{t('· y {otras} más', {
+                <li className="text-[9px] text-ink-700/75">{t('· y {otras} más', {
                   otras: balance.solapes.length - 4,
                 })}</li>
               )}
@@ -507,7 +507,7 @@ export function ZonificacionGuiadaBloque({ zonas, mojones, grilla, zona0, usle }
         </button>
 
         {porQue && (
-          <div className="space-y-2 text-[9px] text-ink-700/70 leading-relaxed border-t border-bone-200 pt-2">
+          <div className="space-y-2 text-[9px] text-ink-700/75 leading-relaxed border-t border-bone-200 pt-2">
             <p>
               <b>{t('La zona de Mollison es una frecuencia, no un radio.')}</b> {t(EL_ANILLO_NO_ES_LA_ZONA)}{' '}
               {tr('Y de ahí sale algo que los anillos dicen al revés: con las bandas de la fuente, una zona 1 a 150 m del centro camina más kilómetros por año que una zona 3 a 500 m. A igual distancia, el factor entre la zona 1 y la zona 4 va de *61 a 365 veces*.', {}, texto => <b>{texto}</b>)}

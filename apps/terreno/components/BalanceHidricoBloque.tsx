@@ -233,19 +233,19 @@ export function BalanceHidricoBloque({
                'rounded-lg p-2 bg-water-500/10 border border-water-500/20', 'font-mono text-sm font-bold text-water-800'],
             ] as const).map(([rotulo, q, promedio, brecha, claseCaja, claseNumero]) => (
               <div key={rotulo} className={claseCaja}>
-                <p className="text-[9px] uppercase text-ink-700/55 tracking-wide">{t(rotulo)}</p>
+                <p className="text-[9px] uppercase text-ink-700/75 tracking-wide">{t(rotulo)}</p>
                 <p className={claseNumero}>{n0(q.p50, locale)} mm</p>
-                <p className="text-[9px] text-ink-700/55 font-mono">
+                <p className="text-[9px] text-ink-700/75 font-mono">
                   {t('de {p10} a {p90} en ocho de cada diez años', { p10: n0(q.p10, locale), p90: n0(q.p90, locale) })}
                 </p>
-                <p className="text-[9px] text-ink-700/70 mt-1 leading-tight">
+                <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
                   {tr('El año promedio dice *{promedio}*', { promedio: n0(promedio, locale) }, mono)}
                   {Math.abs(brecha) >= 5 && <> · {tr('esconde *{brecha} mm*', { brecha: n0(Math.abs(brecha), locale) }, mono)}</>}
                 </p>
               </div>
             ))}
           </div>
-          <p className="text-[9px] text-ink-700/50 mt-1.5 leading-tight">
+          <p className="text-[9px] text-ink-700/75 mt-1.5 leading-tight">
             {t('Mismo clima y misma lluvia media: {serie} mm/año contra {promedio} del año promedio. Lo que cambia es que acá los años existen de a uno. El año arranca en {mes} y no en enero, para que la temporada seca entre entera en un año.',
                { serie: n0(porAnios.precip.media, locale), promedio: n0(porAnios.anioPromedio.precip_mm, locale),
                  mes: t(MESES_CORTOS[porAnios.mesInicio] ?? '') })}
@@ -284,16 +284,16 @@ export function BalanceHidricoBloque({
               <div key={m.mesIndex} className="flex-1 text-center">
                 {/* La inicial sale del mes YA traducido: en portugués no son
                     las mismas doce letras. */}
-                <span className="text-[9px] text-ink-700/50">{t(MESES_CORTOS[m.mesIndex] ?? '').slice(0, 1).toUpperCase()}</span>
+                <span className="text-[9px] text-ink-700/75">{t(MESES_CORTOS[m.mesIndex] ?? '').slice(0, 1).toUpperCase()}</span>
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[9px] text-ink-700/60 mt-1">
+          <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[9px] text-ink-700/75 mt-1">
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-moss-500/80 inline-block" />{t('Lo que se evaporó de verdad')}</span>
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-clay-500/80 inline-block" />{t('Déficit (ETP − ETR)')}</span>
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-water-500 inline-block" />{t('Excedente')}</span>
           </div>
-          <p className="text-[9px] text-ink-700/50 mt-1 leading-tight">
+          <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
             {t('Reserva del suelo al cierre de cada mes, en mm:')}{' '}
             <span className="font-mono">{balance.meses.map(m => n0(m.almacenaje_mm, locale)).join(' · ')}</span>.{' '}
             {/* Singular y plural como dos oraciones enteras: un plural armado
@@ -327,7 +327,7 @@ export function BalanceHidricoBloque({
                   <span className="text-ink-700/50">({t('{dias} días', { dias: tramo.dias })})</span>
                 </li>
               ))}
-              <li className="text-[9px] text-ink-700/50">
+              <li className="text-[9px] text-ink-700/75">
                 {t('Las fechas son el primer día de cada período de diez días, y el último entra entero.')}
               </li>
             </ul>
@@ -339,7 +339,7 @@ export function BalanceHidricoBloque({
             </p>
           )}
           {periodo.dif_criterios_dekadas !== null && periodo.dif_criterios_dekadas !== 0 && (
-            <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+            <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
               {/* Dos oraciones enteras y no una armada con pedazos: la dirección
                   cae en lugares distintos según el idioma, y un fragmento no se
                   puede traducir solo. */}
@@ -349,7 +349,7 @@ export function BalanceHidricoBloque({
             </p>
           )}
           {periodoRef && periodoRef.dias !== periodo.dias && (
-            <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+            <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
               {tr('Con el suelo de referencia de los mapas globales ({ref} mm) serían *{dias} días* y régimen {regimen}. La diferencia es el suelo de este predio, que el mapa no conoce.',
                   { ref: AWC_REFERENCIA_GAEZ_MM, dias: periodoRef.dias,
                     regimen: t(periodoRef.regimen).toLowerCase() }, mono)}
@@ -367,12 +367,12 @@ export function BalanceHidricoBloque({
             <div className="grid grid-cols-4 gap-1">
               {lluvias.map(l => (
                 <div key={l.chance_pct} className="bg-water-500/10 rounded-lg py-1.5 text-center" title={t(l.para)}>
-                  <p className="text-[9px] text-ink-700/60">{t('{pct} % chance', { pct: l.chance_pct })}</p>
+                  <p className="text-[9px] text-ink-700/75">{t('{pct} % chance', { pct: l.chance_pct })}</p>
                   <p className="font-mono text-xs font-bold text-water-800">{l.mm === null ? '—' : `${n0(l.mm, locale)} mm`}</p>
                 </div>
               ))}
             </div>
-            <p className="text-[9px] text-ink-700/50 mt-1 leading-tight">
+            <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
               {tr('El 80 % de chance es un número *chico*: es la lluvia que se iguala o supera en cuatro años de cada cinco. La media anual ({media} mm) se supera en menos de la mitad de los años, así que dimensionar con la media deja el proyecto corto la mitad del tiempo.',
                   { media: n0(porAnios.precip.media, locale) })}
             </p>
@@ -403,7 +403,7 @@ export function BalanceHidricoBloque({
                 </button>
               ))}
             </div>
-            <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+            <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
               {reglas.factor_deficit !== null && reglas.factor_deficit > 1.2
                 ? <>{tr('Difieren por un factor *{factor}*.', { factor: n1(reglas.factor_deficit, locale) })} </>
                 : <>{t('Acá las dos casi coinciden.')} </>}
@@ -428,7 +428,7 @@ export function BalanceHidricoBloque({
               <span className="text-[10px] text-ink-700/60">mm</span>
             </div>
           </div>
-          <p className="text-[9px] text-ink-700/55 mt-1 leading-tight">
+          <p className="text-[9px] text-ink-700/75 mt-1 leading-tight">
             {t('{origen}. Es el número que más mueve el resultado: con un suelo más profundo el déficit baja, el excedente baja y la temporada se estira.',
                { origen: origenAwc })}
             {awcManual !== null && awcSuelo !== null && (
@@ -450,7 +450,7 @@ export function BalanceHidricoBloque({
         </button>
 
         {porQue && (
-          <div className="space-y-2 text-[9px] text-ink-700/70 leading-relaxed border-t border-bone-200 pt-2">
+          <div className="space-y-2 text-[9px] text-ink-700/75 leading-relaxed border-t border-bone-200 pt-2">
             {costo && Math.abs(costo.agua_fantasma_mm) >= 1 && (
               <p>
                 <b>{t('El suelo que se regala.')}</b>{' '}
