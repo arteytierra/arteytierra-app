@@ -11,10 +11,11 @@ final, en «Para el lector del oficio».
 
 - **Ortografía estadounidense** (*meters, organize, color, fiber*) y unidades métricas.
   Lo decidió Jonatan el 01/01/2027; hasta ese día era británica, como la landing
-  `acequia.app/en`, que todavía lo es. **Cambió la grafía y no las palabras**: los
-  términos que en Estados Unidos son otros (*dam, paddock, batter, lucerne*) siguen siendo
-  los de abajo, y están en `TERMINOS_EN_EEUU.md` esperando decisión.
-- **Los términos de la landing mandan**: ya están publicados. Van marcados con (L).
+  `acequia.app/en`, que todavía lo es. El mismo día decidió las diez
+  palabras que allá son otras: cambiaron todas menos *paddock*. El detalle y lo que queda
+  sin decidir (*lucerne, maize, autumn…*) están en `TERMINOS_EN_EEUU.md`.
+- **Los términos de la landing mandan**, salvo los decididos el 01/01/2027: la landing
+  todavía dice *dam* y *catchment*, y está en otro repositorio. Van marcados con (L).
 - Segunda persona, frases cortas, sin tono corporativo. Botones en imperativo.
 - «acequia» en minúscula y sin artículo cuando habla de la app. La acequia de riego es
   *earth channel*: nunca «acequia», que en inglés se leería como la marca.
@@ -30,12 +31,15 @@ Existen o parecen obvias, y dicen otra cosa. En la fase 3 van a una prueba como
 
 | castellano | no va | porque | va |
 |---|---|---|---|
-| represa | pond, reservoir | *pond* es el término de Estados Unidos | **dam** (L), la obra entera |
-| muro (de la represa) | dam, a secas | en Estados Unidos *dam* es sólo el muro; acá es la obra | **dam wall** |
-| vaso | glass, vessel | es un recipiente | **reservoir basin**; «the basin» si ya se nombró |
+| represa | dam, reservoir | en Estados Unidos *dam* es sólo el muro, y *reservoir* suena a embalse público | **pond**, la obra entera |
+| muro (de la represa) | dam, dam wall | se confunde con la obra | **embankment**; «the wall» si ya se nombró |
+| vaso | glass, vessel | es un recipiente | **pond basin**; «the basin» si ya se nombró |
+| dique de colas | tailings pond | es otra obra, minera | **tailings dam**: la única que sigue siendo *dam* |
+| cuenca | catchment | allá suena a captación de techo | **watershed**; la superficie en hectáreas, **drainage area** |
+| talud | batter; slope, a secas | *batter* no se usa allá; *slope* es la pendiente del terreno | **side slope**, siempre entero |
 | préstamo | loan; borrow pit | en Australia Meridional *borrow pit* es el pozo donde queda el agua | **borrow area** |
-| tajamar | tank | *tank* en Australia Occidental es esto mismo; en el resto, un depósito | **excavated dam** |
-| tanque | dam | | **tank** |
+| tajamar | tank | *tank* en Australia Occidental es esto mismo; en el resto, un depósito | **excavated pond** |
+| tanque | pond | | **tank** |
 | monte | mount, mountain | es vegetación | **woodland**; monte frutal, **orchard** |
 | equivalente vaca (EV) | animal unit, AU, livestock unit | ver abajo: es otra unidad | **cow equivalent (EV)** |
 | franco-arenoso | loam sandy | el orden se da vuelta | **sandy loam** |
@@ -76,7 +80,7 @@ primera aparición de cada pantalla e informe:
 | mojón | marker (L) |
 | lindero | boundary; boundary side (cada lado) |
 | replanteo | stake-out (L); stake out (el verbo) |
-| progresiva | chainage |
+| progresiva | stationing |
 | estación (de la planilla) | station |
 | mira / lectura de mira | leveling staff / staff reading |
 | nivel óptico / nivel de manguera | optical level / water level |
@@ -110,8 +114,9 @@ primera aparición de cada pantalla e informe:
 
 | castellano | inglés |
 |---|---|
-| cuenca | catchment (L) |
-| cuenca de aporte | contributing catchment |
+| cuenca | watershed |
+| cuenca de aporte | contributing watershed |
+| superficie de la cuenca, hectáreas de aporte | drainage area |
 | escorrentía, escurrimiento | runoff (L) |
 | coeficiente de escorrentía | runoff coefficient |
 | Curva Número (CN) | curve number (CN) |
@@ -183,15 +188,16 @@ Las siglas cambian: ETP es *PET* y ETR es *AET*. Van también adentro de los ró
 
 | castellano | inglés |
 |---|---|
-| represa / represa de ladera | dam (L) / hillside dam |
-| muro | dam wall |
+| represa / represa de ladera | pond / hillside pond |
+| muro | embankment; wall (si ya se nombró) |
 | terraplén | embankment (como obra de tierra); fill (el volumen) |
 | corona, coronamiento | crest |
 | ancho de corona | crest width |
 | cresta del vertedero | spillway sill |
 | estribo | abutment |
-| talud | batter |
-| talud de aguas arriba / abajo | upstream / downstream batter |
+| talud | side slope |
+| talud de aguas arriba / abajo | upstream / downstream side slope |
+| estaca de talud | slope stake |
 | pie del talud | toe |
 | revancha | freeboard |
 | vertedero | spillway |
@@ -209,7 +215,7 @@ Las siglas cambian: ETP es *PET* y ETR es *AET*. Van también adentro de los ró
 | escollera | riprap |
 | evaporación del espejo | evaporation from the water surface |
 
-Los textos que citan el AH-590 del USDA dejan sus términos en inglés (*top width*, *pond*,
+Los textos que citan el AH-590 del USDA dejan sus términos en inglés (*top width*, *dam*,
 *borrow*) **entre comillas**, y no se «corrigen» con este glosario: son la cita.
 
 ## Otras obras
@@ -232,7 +238,7 @@ Los textos que citan el AH-590 del USDA dejan sus términos en inglés (*top wid
 | alambrado | fence |
 | varilla de alambrado / esquinero | fence dropper / corner assembly |
 | electrificador | energizer |
-| puesta a tierra / varilla de tierra | earthing / earth rod |
+| puesta a tierra / varilla de tierra | grounding / ground rod |
 | alero | eave |
 | tapial / adobe / quincha | rammed earth / adobe / wattle and daub |
 | fardo de paja | straw bale |
@@ -284,7 +290,7 @@ Son los términos de Yeomans y no se cambian: **Keyline**, **keypoint**, **prima
 | meteorización | weathering |
 | arenisca / limolita / lutita | sandstone / siltstone / shale |
 | yeso / ceniza / toba | gypsum / ash / tuff |
-| tosca (del camino) | compacted calcrete |
+| tosca (del camino) | compacted caliche |
 | suelo cubierto / desnudo / ralo | covered / bare / sparse |
 | hojarasca / rastrojo | leaf litter / crop residue |
 | labranza / siembra directa | tillage / no-till |
@@ -468,16 +474,16 @@ evidentes; en el selector, el de Estados Unidos va entre paréntesis.
 
 Son las decisiones con más de una respuesta buena. Con que opine sobre éstas, alcanza:
 
-1. **dam / dam wall.** Funciona en Australia, Nueva Zelanda y Sudáfrica. En el Reino Unido
-   se dice también *farm reservoir*; en Estados Unidos, *farm pond*.
-2. **batter** para el talud. Es australiano; *slope* se entiende en todos lados, pero ya es la
-   pendiente del terreno y en la planilla aparecen los dos juntos.
-3. **chainage** para la progresiva, *station* en Estados Unidos.
-4. **excavated dam** para el tajamar y **hillside spring** para la vertiente que da agua: la app
+1. **pond / embankment.** Es lo de Estados Unidos. En Australia, Nueva Zelanda y Sudáfrica la
+   obra entera es *dam*.
+2. **side slope** para el talud, siempre entero: *slope* solo ya es la pendiente del terreno y
+   en la planilla aparecen los dos juntos.
+3. **stationing** para la progresiva, con *station* para cada punto.
+4. **excavated pond** para el tajamar y **hillside spring** para la vertiente que da agua: la app
    distingue *naciente* de *vertiente* y el inglés no tiene un par igual.
 5. **cow equivalent (EV)**: si se entiende con la aclaración de una línea.
 6. **berm** para el camellón del swale: también se dice *bank* o *mound*.
-7. **compacted calcrete** para la tosca de los caminos: *gravel* se entiende más, pero es otro
+7. **compacted caliche** para la tosca de los caminos: *gravel* se entiende más, pero es otro
    material.
 
 ## Fuentes

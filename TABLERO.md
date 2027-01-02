@@ -141,10 +141,8 @@ poco. En orden:
 
 1. ~~**Sesión — la etiqueta de idioma**~~ **Hecho el 01/01/2027: es `en-US`**, con
    el catálogo pasado a ortografía estadounidense (454 palabras en 406 entradas).
-   A la mañana había quedado en `en-GB`; Jonatan lo cambió el mismo día. Cambió la
-   grafía y **no las palabras**: los términos que en Estados Unidos son otros están
-   en `_research/TERMINOS_EN_EEUU.md`, **esperando a Jonatan**. El que más pesa es
-   *dam*, que allá es sólo el muro.
+   A la mañana había quedado en `en-GB`; Jonatan lo cambió el mismo día. Ese
+   día cambiaron también las palabras que allá son otras (ver «Decisiones tomadas»).
 2. ~~**Sesión — las fechas que no reciben el idioma**~~ **Hecho el 01/01/2027.**
    Eran tres: también la de `AprobarEtapa.tsx`, que ve el cliente en el informe
    compartido. `fechasConIdioma.test.ts` cubre todas las pantallas.
@@ -182,14 +180,13 @@ poco. En orden:
    `'en'` en `LOCALES_CON_INTERFAZ` y `ENABLE_LOCALES=pt,en`, sin commitear.
 7. ~~**Sesión — prenderlo**~~ **Hecho el 01/01/2027, con el sí de Jonatan**: `'en'` en
    `LOCALES_CON_INTERFAZ` y la etiqueta de `ACEQUIA_LIBRE` en «En castellano, portugués
-   e inglés». **Se prendió antes de los pasos 3 a 6**: nadie del oficio lo leyó y los
-   diez términos de `TERMINOS_EN_EEUU.md` siguen sin respuesta. **Falta la copia de la
+   e inglés». **Se prendió antes de los pasos 3 a 6**: nadie del oficio lo leyó. **Falta la copia de la
    landing**, que es otro repositorio. Para apagarlo: sacar `'en'` de esa lista.
 8. ~~**Jonatan — `ENABLE_LOCALES=pt,en`** en Vercel~~ **Hecho.**
 
 **El riesgo de haberlo prendido sin lector no es técnico.** Es un
 término equivocado que se lee bien, en un informe con el que alguien hace una
-obra: *dam* es la obra entera en Australia y sólo el muro en Estados Unidos. Y
+obra. Y
 las unidades son métricas, así que no sirve para vender en Estados Unidos.
 Una salida, si Jonatan lo quiere ver ya: prenderlo con las siete preguntas y un
 informe leídos, y el resto después.
@@ -205,8 +202,8 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
 - **La landing `acequia.app/en` está en inglés británico** y la app en estadounidense
   desde el 01/01/2027. Vive en el repositorio `acequia-landing`, que desde acá no se
   puede vigilar: ya estaba desincronizada en las funciones y ahora también en la
-  ortografía. Pendiente, sin dueño. Si cambian los términos de `TERMINOS_EN_EEUU.md`,
-  conviene hacer las dos cosas juntas.
+  ortografía y en los términos (*dam*, *catchment*): conviene hacer las dos cosas
+  juntas. Pendiente, sin dueño.
 - `components/SugerenciasPanel.tsx` no lo importa nadie y está en castellano fijo.
 - `lib/captacion.ts` redondea cada mes antes de sumar.
 - El comparador de represas no toma el precio de `EconomiaPanel`.
@@ -237,6 +234,13 @@ Fechadas, para que nadie las vuelva a preguntar.
   media hectárea; exigirle los cuatro era apagarle el asistente a un plan que lo anuncia
   con quince preguntas por mes. **Descartado:** sacarle las preguntas a Semilla del
   catálogo y de la landing. La regla está en `apps/terreno/lib/asistente/base.ts`.
+- **El inglés usa los términos de Estados Unidos** (Jonatan, 01/01/2027, por la sesión
+  Orquestador): *pond* y *embankment*, *excavated pond*, *pond basin*, *side slope*,
+  *watershed* y *drainage area*, *stationing*, *caliche*, *ground rod*. *Paddock* queda.
+  **El motivo:** allá *dam* es sólo el muro, y «dam volume» se lee como tierra y no como
+  agua. `palabrasEn.test.ts` prohíbe los viejos. Siguen igual las citas del USDA y
+  *tailings dam*. **Falta la landing** `acequia.app/en`, en otro repositorio, que dice
+  *dam* y *catchment*. La segunda tabla de `TERMINOS_EN_EEUU.md` no está decidida.
 - **El catálogo no se tocó cuando la guía dejó de gastar, y no es un olvido**
   (01/01/2027): lo escrito de la guía no pasa por la ruta, así que no gasta cupo ni
   tokens; la casilla libre sí le paga al modelo, así que contarla en el tope compartido

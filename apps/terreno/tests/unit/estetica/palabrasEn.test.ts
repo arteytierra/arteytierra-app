@@ -12,6 +12,11 @@ import { en } from '@/lib/textos/en';
 const PROHIBIDAS: { palabra: string; porque: string }[] = [
   { palabra: '(?<!tailings )dams?', porque: 'en Estados Unidos es sólo el muro: la obra es «pond» y el muro, «embankment»' },
   { palabra: 'reservoirs?', porque: 'suena a embalse público: el vaso es «pond basin» y lo que guarda, «storage»' },
+  { palabra: '(?:micro-)?catchments?', porque: 'en Estados Unidos la cuenca es «watershed» y sus hectáreas, «drainage area»' },
+  { palabra: 'batters?', porque: 'el talud es «side slope», entero: «slope» solo es la pendiente del terreno' },
+  { palabra: 'chainages?', porque: 'la progresiva es «stationing»; cada punto, «station»' },
+  { palabra: 'compacted calcrete', porque: 'la tosca del camino es «compacted caliche»' },
+  { palabra: 'earth rods?|earthing', porque: 'son «ground rod» y «grounding»' },
   { palabra: 'borrow pits?', porque: 'es el pozo donde queda el agua; el préstamo es «borrow area»' },
   { palabra: '(?:animal|livestock) units?', porque: 'es otra unidad: el EV es «cow equivalent (EV)»' },
   { palabra: 'irrigation (?:shift|turn)s?', porque: 'son los días entre riegos: «irrigation interval»' },

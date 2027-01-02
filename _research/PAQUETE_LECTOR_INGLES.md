@@ -1,4 +1,4 @@
-> **Before anything else: the units are metric, and they stay metric.** Hectares, meters and millimeters are deliberate, in every language. Please don't convert them to acres, feet or inches. Spelling is American on purpose, too. Some trade words are still the Australian or British ones (*dam*, *paddock*, *batter*): those are open questions, so tell us what you would say.
+> **Before anything else: the units are metric, and they stay metric.** Hectares, meters and millimeters are deliberate, in every language. Please don't convert them to acres, feet or inches. Spelling is American on purpose, too. The trade words are meant to be American too (*pond*, *side slope*, *watershed*), with a few exceptions we have not settled: tell us what you would say.
 
 # acequia: a reading request
 
@@ -10,11 +10,11 @@ Thank you for doing this. We need someone who works with water, soil or livestoc
 
 ## Part 1. What this is
 
-acequia is a tool for reading a piece of land before working on it. Someone draws the boundary of a site on a map, and the tool brings together climate, terrain, soil and land cover from public data. From that it works out things like how much water runs off a hillside, how big a dam could be, how often an orchard needs watering or how many animals the grass can carry. It was written in Spanish, in Argentina. The English is our own translation, and nobody in the trade has read it yet.
+acequia is a tool for reading a piece of land before working on it. Someone draws the boundary of a site on a map, and the tool brings together climate, terrain, soil and land cover from public data. From that it works out things like how much water runs off a hillside, how big a pond could be, how often an orchard needs watering or how many animals the grass can carry. It was written in Spanish, in Argentina. The English is our own translation, and nobody in the trade has read it yet.
 
-The result is a report. The people who read it are a farmer deciding where to put a dam, a technician checking the figures, or a contractor about to move earth with the sheet in hand. Many of them will never speak to us. The words on the page are all they have.
+The result is a report. The people who read it are a farmer deciding where to put a pond, a technician checking the figures, or a contractor about to move earth with the sheet in hand. Many of them will never speak to us. The words on the page are all they have.
 
-That is why the exact term matters. Here a badly chosen word is more than clumsy: it can make someone dig in the wrong place. If “batter” is read as the slope of the land, or “dam” as the wall when we mean the whole structure with its water, the number beside it is still correct and the work still comes out wrong. So please be blunt. “Nobody says that” is exactly the kind of answer we need.
+That is why the exact term matters. Here a badly chosen word is more than clumsy: it can make someone dig in the wrong place. If “side slope” is read as the slope of the land, or “pond” as just the water when we mean the whole structure with its embankment, the number beside it is still correct and the work still comes out wrong. So please be blunt. “Nobody says that” is exactly the kind of answer we need.
 
 ---
 
@@ -24,35 +24,35 @@ These are the seven choices we are least sure of. Write your answer after each a
 
 **1. The structure that holds water on a farm**
 
-- We wrote: **dam** for the whole thing, and **dam wall** for the bank of earth.
-- We rejected: *farm pond*, *farm reservoir*.
-- Why: “dam” is the everyday word in Australia, New Zealand and South Africa; “pond” is mainly American.
-- As it appears: “It integrates the elevation below the water level and sizes the dam wall.”
+- We wrote: **pond** for the whole thing, and **embankment** for the bank of earth. Where the screen is already about the embankment, we also say “the wall”.
+- We rejected: *dam*, *farm reservoir*.
+- Why: in the United States “dam” is only the wall, so “dam volume” would read as earth, not water.
+- As it appears: “It integrates the elevation below the water level and sizes the embankment.”
 - → Your answer:
 
 **2. The sloping face of that wall**
 
-- We wrote: **batter** (upstream batter, downstream batter).
-- We rejected: *slope*, *side slope*.
+- We wrote: **side slope**, always both words.
+- We rejected: *batter*, and *slope* on its own.
 - Why: “slope” is already the slope of the land, and both appear on the same sheet.
-- As it appears: “Suggested batters 3:1 upstream and 2:1 downstream.”
+- As it appears: “Suggested side slopes 3:1 upstream and 2:1 downstream.”
 - → Your answer:
 
 **3. Distance measured along a line when staking out**
 
-- We wrote: **chainage**.
-- We rejected: *station*, *stationing*.
-- Why: “station” is the American usage, and we use it for each individual point on the line.
-- As it appears: “The first 150 stations are shown, up to chainage 9+02.21.”
+- We wrote: **stationing** for the distance, and **station** for each point on the line.
+- We rejected: *chainage*.
+- Why: “chainage” is not used in the United States.
+- As it appears: “The first 150 stations are shown, up to stationing 9+02.21.”
 - → Your answer:
 
 **4. Two water sources that Spanish names and English may not**
 
-- We wrote: **excavated dam** for a hole dug in flat ground to hold water for stock, and **hillside spring** for water that comes out of a slope, as opposed to a **spring** where a stream begins.
+- We wrote: **excavated pond** for a hole dug in flat ground to hold water for stock, and **hillside spring** for water that comes out of a slope, as opposed to a **spring** where a stream begins.
 - We rejected: *tank* and *dugout* for the first; plain *spring* for both of the others.
 - Why: a “tank” is also a container, and we need to tell the two kinds of spring apart.
 - As it appears: “A hillside spring that gives 12 L/min in the wet months can give zero in the driest one.”
-- → Your answer (excavated dam):
+- → Your answer (excavated pond):
 - → Your answer (hillside spring):
 
 **5. The unit for how many animals the land carries**
@@ -73,10 +73,10 @@ These are the seven choices we are least sure of. Write your answer after each a
 
 **7. The hard, pale, lime-cemented material used to surface farm tracks**
 
-- We wrote: **compacted calcrete**.
-- We rejected: *gravel*, *caliche*.
-- Why: more people understand “gravel”, but it is a different material and sheds water differently.
-- As it appears: “Compacted calcrete, rammed ground.”
+- We wrote: **compacted caliche**.
+- We rejected: *gravel*, *calcrete*.
+- Why: more people understand “gravel”, but it is a different material and sheds water differently. “Calcrete” is the Australian and South African word.
+- As it appears: “Compacted caliche, rammed ground.”
 - → Your answer:
 
 ---
@@ -122,7 +122,7 @@ Overview
 Points to consider
 
 - This may be expansive soil: water works here do not run level. The design published for this soil is the broadbed with a graded furrow, between 0.4 and 0.8%, which ends in field drains and grassed waterways; the furrow takes away the excess and prevents waterlogging, and the top of the broadbed is what keeps moisture. A level ditch does the opposite. Details in “Soil analysis”.
-- The climate is semi-arid: water storage still comes first, but on this soil it is stored in a dam or a tank and not in level works. The keyline pattern is just as useful, with the drift on a slope to move the water, not to hold it.
+- The climate is semi-arid: water storage still comes first, but on this soil it is stored in a pond or a tank and not in level works. The keyline pattern is just as useful, with the drift on a slope to move the water, not to hold it.
 - Frost risk (Jun, Jul, Aug): choose species and sowing dates to match.
 - Hydrologic group D: the table gives it low infiltration all year round, and this soil infiltrates much more when freshly cracked and much less when sealed. The annual runoff that comes out of that is on the optimistic side; size the storage with that margin.
 - Historical dry spell of 63 days: plan a water reserve for the critical period.
@@ -138,7 +138,7 @@ Contents
 - 7 Rainwater harvesting
 - 8 Soil
 - 9 Land cover
-- 10 Dam / storage
+- 10 Pond / storage
 - 11 Irrigation by sector
 - 12 Site zoning
 - 13 Carbon
@@ -385,11 +385,11 @@ Monthly detail
 
 May be expansive soil
 
-It may be an expansive soil, and it is worth knowing before sizing a dam or laying foundations. It has the clay WRB asks for and that clay is of high activity, that is, 2:1. What the data cannot separate is smectite, which swells, from illite and vermiculite, which have a high CEC and do not. It is confirmed in a test pit, not on a map: shrinkage cracks of 0.5 cm or more that open and close with the water, wedge-shaped aggregates tilted between 10° and 60°, and polished slip faces (slickensides). If the soil is moist nothing may be visible until it dries.
+It may be an expansive soil, and it is worth knowing before sizing a pond or laying foundations. It has the clay WRB asks for and that clay is of high activity, that is, 2:1. What the data cannot separate is smectite, which swells, from illite and vermiculite, which have a high CEC and do not. It is confirmed in a test pit, not on a map: shrinkage cracks of 0.5 cm or more that open and close with the water, wedge-shaped aggregates tilted between 10° and 60°, and polished slip faces (slickensides). If the soil is moist nothing may be visible until it dries.
 
 36.2% clay between 30 and 100 cm (WRB asks for ≥ 30% for the vertic horizon) and an activity of 48 cmol(c)/kg of clay, with a CEC of 17.2 cmol(c)/kg of soil (WRB calls < 24 low activity). The activity comes from SoilGrids' CEC and clay, which are two modeled values: the variability between laboratories of CEC at pH 7 is already 18% (13 to 25%) and carries over in full to the ratio, so a value right at the threshold decides nothing. And at 1 km the cell averages, so a small Vertisol in a landscape of something else is diluted: this underestimates rather than overestimates.
 
-It affects the ANNUAL runoff coefficient, the one that feeds the dam's yield, and it pushes it upward. In ICRISAT's micro-catchments at Patancheru, with runoff measured for 8 to 12 years, a cropped Vertisol shed 7 to 11% of the rainfall in normal years and 17% under fallow, while the sandy Alfisol next to it —with HIGHER conductivity— shed 16 to 17%: the clay shed half as much as the sand, because it cracks at the start of the season and holds a lot of water. The app's table, by hydrologic soil group, would give 32% for that same cropped Vertisol. For the design storm, on the other hand, group D is reasonable: when the profile is moist the cracks are closed, and there the measured infiltration drops to 0.21 mm/h against 76 mm/h in the first half hour, a factor of 360.
+It affects the ANNUAL runoff coefficient, the one that feeds the pond's yield, and it pushes it upward. In ICRISAT's micro-watersheds at Patancheru, with runoff measured for 8 to 12 years, a cropped Vertisol shed 7 to 11% of the rainfall in normal years and 17% under fallow, while the sandy Alfisol next to it —with HIGHER conductivity— shed 16 to 17%: the clay shed half as much as the sand, because it cracks at the start of the season and holds a lot of water. The app's table, by hydrologic soil group, would give 32% for that same cropped Vertisol. For the design storm, on the other hand, group D is reasonable: when the profile is moist the cracks are closed, and there the measured infiltration drops to 0.21 mm/h against 76 mm/h in the first half hour, a factor of 360.
 
 - pH (0–5 cm): 5.6 · Acid
 - Organic C: 38.8 g/kg · Very high
@@ -478,11 +478,11 @@ Source: ISRIC SoilGrids v2.0 (0–200 cm, ~1 km) · available water and hydrolog
 
 ESA WorldCover 10 m (2021) via Microsoft Planetary Computer — satellite classification, for guidance only.
 
-#### 10. Dam / storage — annual balance
+#### 10. Pond / storage — annual balance
 
 - Reliability: 100% · lasts the year
 - Capacity: 5,662 m³ · 5.7 million liters
-- Contributing catchment: 14 ha · runoff
+- Contributing watershed: 14 ha · runoff
 - Demand: 52.3 m³ · monthly average
 
 | Parameter | Value |
@@ -555,13 +555,13 @@ Indicative prices; check with suppliers in the area.
 
 #### P. Stake-out sheet
 
-This sheet goes beside the plan, not inside the report. Staking out is the act of taking the plan to the ground: what the sheet does is say where each stake goes, which reference marker governs it and how much to go up or down from that marker. The stake-out included in the report is the one for the **perimeter fence**, which is the only one that can be put together with the site markers and is also the first one done on the ground. Those for the dam wall, for each swale and for the keyline guide line come from the tabs that hold that geometry, with the same table.
+This sheet goes beside the plan, not inside the report. Staking out is the act of taking the plan to the ground: what the sheet does is say where each stake goes, which reference marker governs it and how much to go up or down from that marker. The stake-out included in the report is the one for the **perimeter fence**, which is the only one that can be put together with the site markers and is also the first one done on the ground. Those for the embankment, for each swale and for the keyline guide line come from the tabs that hold that geometry, with the same table.
 
 **May be expansive soil: the elevation of a marker is not a fixed number.** This sheet says how much to go up or down from a marker, and in a soil that swells and shrinks that elevation moves with the water. How much it moves is measured with the linear extensibility of the profile, which is not measured here: the diagnosis came from clay activity. Staking out in dry conditions and building in wet ones do not give the same elevation. Two consequences for the sheet: note what state the soil was in on the day it was filled in, and re-level the reference marker at the start of each stretch instead of carrying over the elevation of the first. And one for the stake: when dry, the surface is split by cracks every 20 to 30 cm and the prisms left between them are loose, so a stake driven next to a crack marks nothing.
 
 What was assumed
 
-- **Barbed wire fence for cattle without droppers**, which gives posts every 6.10 m. It is an assumption: 20 feet is the maximum without droppers; with two or more droppers per span the table goes up to 30 feet. A goat fence or an electric one changes the number of posts and therefore the chainages in this sheet.
+- **Barbed wire fence for cattle without droppers**, which gives posts every 6.10 m. It is an assumption: 20 feet is the maximum without droppers; with two or more droppers per span the table goes up to 30 feet. A goat fence or an electric one changes the number of posts and therefore the stationing in this sheet.
 - The stakes go every **6.10 m** and the reference markers every **150 m or less**: both are published maximums.
 - Terrain: **± 1.22 m point to point**.
 - Perimeter fence: Construction stake-out · January 1, 2027 · 2,023 m of axis · stakes every 6.10 m · 337 stations
@@ -572,7 +572,7 @@ What governs: the data or the standard
 - The data gives: 122 cm
 - Ratio: 40 ×
 
-The field standard asks for this elevation to be noted to 3.0 cm and the elevation model gives it with 122 cm of point-to-point uncertainty: 40 times coarser. The chainages, the markers and the design grade are geometry and hold; the ground elevation column is filled in with the level.
+The field standard asks for this elevation to be noted to 3.0 cm and the elevation model gives it with 122 cm of point-to-point uncertainty: 40 times coarser. The stationing, the markers and the design grade are geometry and hold; the ground elevation column is filled in with the level.
 
 Reference markers (14)
 
@@ -580,7 +580,7 @@ They are driven in flush with the ground before starting and the whole sheet is 
 
 - M1 at 0+00: M2 at 1+50 · M3 at 3+00 · M4 at 4+50 · M5 at 6+00 · M6 at 7+50 · M7 at 9+00 · M8 at 10+50 · M9 at 12+00 · M10 at 13+50 · M11 at 15+00 · M12 at 16+50 · M13 at 18+00 · M14 at 19+50
 
-The first 150 stations are shown —up to chainage 9+02.21— and there are 187 more. The CSV has them all; on the ground you stake out by stretches, resetting the reference marker.
+The first 150 stations are shown —up to stationing 9+02.21— and there are 187 more. The CSV has them all; on the ground you stake out by stretches, resetting the reference marker.
 
 | Chain. | What is there | Marker | Desktop el. | Staff | Cut/fill |
 |---|---|---|---|---|---|
@@ -599,7 +599,7 @@ How to fill it in, according to the standard
 
 - The posts go every 6.10 m at MOST, not exactly: the fencing specification says “spacing may need to be narrower depending on terrain and pressure from livestock”. At a break in slope the post goes at the break.
 - Each marker of the polygon is a braced corner assembly and not a line post: the specification defines corners as “braces located where there are changes in fence direction due to slope and alignment changes”, and explains that if a brace fails the tension of the whole wire is lost.
-- Left and right are read walking in the direction in which the chainage INCREASES, not looking downstream: it is the explicit convention of TR-62 for sections, slope stakes and notes, and it is different from the one used for the banks of a stream.
+- Left and right are read walking in the direction in which the stationing INCREASES, not looking downstream: it is the explicit convention of TR-62 for sections, slope stakes and notes, and it is different from the one used for the banks of a stream.
 - To work out cut or fill there is no need to convert any reading into an elevation. Set the level wherever it suits, read the staff on the reference marker, and the grade rod for each station is that reading minus the “height above the marker” column. Then, grade rod minus the reading at the station: if it is positive it is cut, if it is negative it is fill (TR-62).
 - Every construction stake is marked with the finished elevation: “All construction stakes should be set and marked to show finish elevation” (TR-62).
 - Staking out comes before the machine goes in, not in parallel: “Each job must be adequately and clearly staked before construction is started” (AH-590).
@@ -657,16 +657,16 @@ The minimum number of strands is published by type of fence in the same table an
 
 Earthworks
 
-- Embankment of the dam: — m³
+- Pond embankment: — m³
 - Measured as: compacted in place
 
 Where it comes from: Not calculated.
 
 **No declared quality.** The standard asks for the quality of manufactured material to be specified; this line has a quantity and no specification yet.
 
-The wall has not been sized, so the volume of earth cannot be given. The storage capacity (5,662 m³) is NO use for this: it is the water, and the earth in a wall has no fixed relation to it. Go back to the Dam tab, choose the side of the wall and the elevation, and the line comes out with the three volumes.
+The wall has not been sized, so the volume of earth cannot be given. The storage capacity (5,662 m³) is NO use for this: it is the water, and the earth in a wall has no fixed relation to it. Go back to the Ponds tab, choose the side of the wall and the elevation, and the line comes out with the three volumes.
 
-The volume of earth for the dam is not here: the wall has to be sized. The storage capacity does not replace it.
+The volume of earth for the pond is not here: the wall has to be sized. The storage capacity does not replace it.
 
 1 line has no declared quality. Chap. 5 of the EFH asks for “the listing of the required quality of the manufactured materials”: that line has a quantity but no specification yet.
 
@@ -677,7 +677,7 @@ They are not acequia's: they are the list the standard says a plan has to be rev
 | 1 | Can the site be located from the plan? The report gives the coordinates of each marker and the plan with satellite imagery as background. | acequia |
 |---|---|---|
 | 2 | Is the site of the work clearly marked? The plan marks what was drawn on the map. What was designed in a tab and not drawn does not appear. | partly |
-| 3 | Can the survey lines be re-established and the work staked out as designed? That is what the stake-out sheet is for: chainages, reference markers every 150 m and the height of each station above its marker. The ground elevations have to come from a level, because the elevation model is coarser than the accuracy the standard asks for. | partly |
+| 3 | Can the survey lines be re-established and the work staked out as designed? That is what the stake-out sheet is for: stationing, reference markers every 150 m and the height of each station above its marker. The ground elevations have to come from a level, because the elevation model is coarser than the accuracy the standard asks for. | partly |
 | 4 | Are all the dimensions and construction details there? The sections and the minimums for the wall, the spillway and the ditches are calculated. The details of reinforcement, joints and precast parts are not. | partly |
 | 5 | Are the material and construction specifications complete for all parts of the work? The list declares the published quality where acequia knows it, and marks the lines that have no declared quality. Those are the ones to complete before buying. | partly |
 | 6 | Are the material quantities there? It is this list, with the basis of measurement for each line. | acequia |
@@ -706,7 +706,7 @@ The report says *where*. This says *when*, which is Monday's question. The order
 It starts with geography and systems and structures and subdivisions: they depend on nothing and are the most permanent on the list.
 
 - Stage 2: Earthworks
-- 3 · Water: Dam: stripping, cut-off trench, embankment, spillway and its protection (fence, batter cover, riprap)
+- 3 · Water: Pond: stripping, cut-off trench, embankment, spillway and its protection (fence, side slope cover, riprap)
 
 They come in when stage 1 is done. Internal order by the scale of permanence: water.
 
@@ -718,18 +718,18 @@ No months between the two ends. The possible ones are January, February, March, 
 
 In which months the work can be CLOSED
 
-Dam: stripping, cut-off trench, embankment, spillway and its protection (fence, batter cover, riprap) is not finished without its cover or its protection, so it takes a month in which earth can be moved **and** the cover establishes straight away. They are not the same months.
+Pond: stripping, cut-off trench, embankment, spillway and its protection (fence, side slope cover, riprap) is not finished without its cover or its protection, so it takes a month in which earth can be moved **and** the cover establishes straight away. They are not the same months.
 
 April · May · June · July · August
 
 Of the months in which earth can be moved, the work can be CLOSED in April, May, June, July, August: those are the ones that leave the cover establishing without irrigation. In the others the waterway has to be protected until the next rain.
 
-This work includes its own cover or protection and is not finished without it: Dam: stripping, cut-off trench, embankment, spillway and its protection (fence, batter cover, riprap). That is why the window that governs here is not the one for moving earth: it is the combined one.
+This work includes its own cover or protection and is not finished without it: Pond: stripping, cut-off trench, embankment, spillway and its protection (fence, side slope cover, riprap). That is why the window that governs here is not the one for moving earth: it is the combined one.
 
 While this stage lasts, the surface is left bare and runs off differently from how the finished work will. The source asks for temporary erosion and sediment control measures during construction; acequia puts no number on them because the runoff of a surface under construction is calculated with another table.
 
 - Stage 3: Sowing and cover
-- 8 · Soil: Plant cover for batters, channels and road shoulders
+- 8 · Soil: Plant cover for side slopes, channels and road shoulders
 
 They come in when stage 2 is done. Internal order by the scale of permanence: soil.
 
@@ -766,7 +766,7 @@ The values are for guidance only and do not replace a professional topographic, 
 
 #### B. Annex — the declared model
 
-The previous annex says where each figure came from. This one says how much each number can be worth. The two below sit above all the rest of the report: the area, on which carrying capacity, water and the budget hang, and the elevation difference, on which the slope, the contour lines, the swales and the dam hang. Everything multiplied by them inherits their interval.
+The previous annex says where each figure came from. This one says how much each number can be worth. The two below sit above all the rest of the report: the area, on which carrying capacity, water and the budget hang, and the elevation difference, on which the slope, the contour lines, the swales and the pond hang. Everything multiplied by them inherits their interval.
 
 What was assumed
 
@@ -833,17 +833,17 @@ January 1, 2027
 
 These are three working screens from the tool, with results in them. Here the words are short and have no sentence around them to help, so they are the easiest to get wrong. For each one: is there a label you would not understand, or would misread?
 
-**Screen A. Dams**
+**Screen A. Ponds**
 
-![Dams, screen 1: storage and dam wall](paquete-ingles/a1-storage-and-wall.png)
+![Ponds, screen 1: storage and embankment](paquete-ingles/a1-storage-and-wall.png)
 
-![Dams, screen 2: earthworks and crest](paquete-ingles/a2-earthworks-and-crest.png)
+![Ponds, screen 2: earthworks and crest](paquete-ingles/a2-earthworks-and-crest.png)
 
-![Dams, screen 3: batters, freeboard and earth balance](paquete-ingles/a3-batters-and-earth-balance.png)
+![Ponds, screen 3: side slopes, freeboard and earth balance](paquete-ingles/a3-side-slopes-and-earth-balance.png)
 
-![Dams, screen 4: what goes into the annual simulation](paquete-ingles/a4-year-inputs.png)
+![Ponds, screen 4: what goes into the annual simulation](paquete-ingles/a4-year-inputs.png)
 
-![Dams, screen 5: the year, month by month](paquete-ingles/a5-year-results.png)
+![Ponds, screen 5: the year, month by month](paquete-ingles/a5-year-results.png)
 
 → Your comments:
 
