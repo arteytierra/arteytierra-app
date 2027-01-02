@@ -4169,8 +4169,8 @@ export function MapaTerrenoApp({
           aguadas={aguadasFiltradas}
           dibujos={dibujosFiltrados}
           curvas={curvasNivel} colorCurvas={colorCurvas}
-          datosShader={datosShader} datosEscorrentia={datosEscorrentia}
-          cuencas={cuencasVisibles} cuencaActiva={cuenca}
+          datosShader={datosShader} datosEscorrentia={datosEscorrentia} hidro={hidroPredio} swales={swalesMulti}
+          represa={represaVigente} espejo={poligonosCutFill.find(p => p.id === represaInputs?.poligonoId)?.vertices} cuencas={cuencasVisibles} cuencaActiva={cuenca}
           capas={capas} zoomSatelital={zoomSatelital}
           onClose={() => setShow3D(false)}
         />

@@ -58,12 +58,14 @@ const ICONO_AVISO: Record<NivelAviso, { Icono: typeof ShieldCheck; color: string
   alerta: { Icono: OctagonAlert,  color: 'text-orange-600' },
 };
 
-export function SaludCalculo({ confianza, titulo = 'Salud del cálculo' }: {
+export function SaludCalculo({ confianza, titulo = 'Salud del cálculo', plegada = false }: {
   confianza: Confianza;
   titulo?: string;
+  /** Arranca cerrada aunque haya observaciones: el nivel y cuántas son se ven igual. */
+  plegada?: boolean;
 }) {
   const t = useTextos();
-  const [abierto, setAbierto] = useState(confianza.nivel !== 'alta');
+  const [abierto, setAbierto] = useState(!plegada && confianza.nivel !== 'alta');
   const est = ESTILO[confianza.nivel];
   const { Icono } = est;
 

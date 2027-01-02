@@ -9,18 +9,20 @@
  */
 import { formatearDecimales } from '@arteytierra/i18n/numeros';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { X, Loader2, Mountain, Layers, Compass, RotateCw, Pause, Droplets } from 'lucide-react';
+import { X, Loader2, Mountain, Layers, Compass, RotateCw, Pause, Droplets, CloudRain } from 'lucide-react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Mojon } from '@/lib/types';
 import { construirVectores3D, type DatosVectores } from '@/lib/vectores3d';
 import type { DatosShader } from '@/lib/shaders';
 import { useSeguirAgua } from '@/hooks/useSeguirAgua';
+import { useTormenta, type DatosTormenta } from '@/hooks/useTormenta';
 import { RecorridoAguaDock } from './RecorridoAguaDock';
+import { TormentaDock } from './TormentaDock';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { useLocale, useTextos } from '@/lib/contextoIdioma';
 
-interface Props extends DatosVectores {
+interface Props extends DatosVectores, DatosTormenta {
   mojones: Mojon[];
   /** El relieve calculado del predio; sin él no se puede seguir el agua. */
   datosShader?: DatosShader | null;
@@ -59,11 +61,13 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
 
   // `datos` es un objeto nuevo en cada render (viene de un rest spread), así que
   // memorizamos contra sus campos y no contra su identidad.
-  const { zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas, datosShader, datosEscorrentia, cuencas, cuencaActiva } = datos;
+  const { zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas, colorCurvas, datosShader, datosEscorrentia, cuencas, cuencaActiva, hidro, swales, represa, espejo } = datos;
   const agua = useSeguirAgua({ mapRef, listo: estiloListo, datosShader, datosEscorrentia });
+  const tormenta = useTormenta({ mapRef, listo: estiloListo, mojones, datosShader, datosEscorrentia, hidro, swales, represa, espejo });
   // Siguiendo el agua se ven las escorrentías aunque en el plano estén apagadas: son la referencia.
   const capasVistas = useMemo(
-    () => (agua.activo && capas ? { ...capas, escorrentias: true } : capas), [agua.activo, capas]);
+    // Con la tormenta andando, el agua que se ve es la suya.
+    () => (capas && (agua.activo || tormenta.activo) ? { ...capas, escorrentias: agua.activo } : capas), [agua.activo, tormenta.activo, capas]);
   const vectores = useMemo(
     () => construirVectores3D({ mojones, zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capas: capasVistas, colorCurvas, datosEscorrentia, cuencas, cuencaActiva }, t),
     [mojones, zonas, sectores, caminos, pines, aguadas, curvas, dibujos, capasVistas, colorCurvas, datosEscorrentia, cuencas, cuencaActiva, t],
@@ -405,7 +409,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
       )}
 
       {/* Barra superior */}
-      <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-ink-900/80 backdrop-blur rounded-full px-4 py-2 border border-bone-50/15">
+      <div className="absolute top-3 left-14 right-28 mx-auto w-fit max-w-[calc(100%-10.5rem)] overflow-x-auto [scrollbar-width:none] flex items-center gap-3 bg-ink-900/80 backdrop-blur rounded-full px-4 py-2 border border-bone-50/15">
         <span className="text-bone-50 text-xs font-medium whitespace-nowrap flex items-center gap-1.5"><Mountain className="w-3.5 h-3.5" />{t('Vista 3D')}</span>
         <span className="text-bone-50/40 text-xs">·</span>
         <label className="text-bone-50/80 text-[11px] flex items-center gap-2">
@@ -442,7 +446,7 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
         </button>
         <span className="text-bone-50/40 text-xs">·</span>
         <button
-          onClick={agua.alternar}
+          onClick={() => { tormenta.apagar(); agua.alternar(); }}
           disabled={!agua.disponible}
           aria-pressed={agua.activo}
           title={agua.disponible ? t('Tocá el terreno y se dibuja por dónde corre el agua') : t('Primero calculá el relieve en Topografía')}
@@ -453,6 +457,19 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
           }`}>
           <Droplets className="w-3.5 h-3.5" />
           {t('Seguir el agua')}
+        </button>
+        <button
+          onClick={() => { if (agua.activo) agua.alternar(); tormenta.alternar(); }}
+          disabled={!tormenta.disponible}
+          aria-pressed={tormenta.activo}
+          title={tormenta.disponible ? t('La tormenta de diseño sobre el predio, con y sin obras') : t('Primero calculá el relieve en Topografía')}
+          className={`flex items-center gap-1.5 text-[11px] whitespace-nowrap rounded-full px-2 py-1 border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+            tormenta.activo
+              ? 'bg-sun-400/90 border-sun-400 text-ink-900'
+              : 'bg-bone-50/10 border-bone-50/20 text-bone-50/80 hover:bg-bone-50/20'
+          }`}>
+          <CloudRain className="w-3.5 h-3.5" />
+          {t('Tormenta')}
         </button>
         {vectores.total > 0 && (
           <>
@@ -486,6 +503,10 @@ export function Vista3D({ onClose, zoomSatelital = 18, ...datos }: Props) {
           recorrido={agua.recorrido} posicion={agua.posicion} andando={agua.andando}
           onMarcha={agua.alternarMarcha} onHover={agua.setPuntoPerfil} onClose={agua.limpiar}
         />
+      )}
+
+      {tormenta.activo && hidro && (
+        <TormentaDock tormenta={tormenta} hidro={hidro} represaNoCuenta={!!represa?.sobre_muro} />
       )}
 
       {/* Cerrar */}

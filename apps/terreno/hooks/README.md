@@ -28,6 +28,7 @@ análisis. El **fetch real suele vivir en el panel** correspondiente, no acá.
 | `useRelievePropio.ts` | El GeoTIFF de relieve que carga la persona: lo lee, avisa qué cubre y con qué detalle quedó, lo vuelve a leer si cambian los mojones y lo saca si ya no cubre el terreno. No se guarda con el proyecto. |
 | `useSombras.ts` | Mapa de sombras + insolación: fecha/hora/objetos, animación del día, horas de sol acumuladas. Lee `datosShader`/`latCentro`/geometría. |
 | `usePerfilElevacion.ts` | Perfil de elevación interactivo (dock inferior estilo Google Earth Pro). Pide el perfil a la API y lo cachea dentro del camino vía `setCaminos`. |
+| `useTormenta.ts` | «Tormenta» en la Vista 3D: el modo, el momento, con o sin obras y sus capas de MapLibre. La cuenta está en `lib/tormentaPredio.ts`. |
 | `useSeguirAgua.ts` | «Seguir el agua» en la Vista 3D: el modo, el recorrido, el punto que lo recorre y sus capas de MapLibre. La cuenta está en `lib/recorridoAgua.ts`. |
 
 ## Estado de UI / vista

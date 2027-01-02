@@ -33,7 +33,7 @@ frente. La rutina está en la skill `orquestador`.
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
 | **Chatbot** | `apps/chatbot` | Idle desde el 29/12. |
-| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Sesión activa desde el 02/01/2027.** Orden: 4 (hecha), 3, 8, 5, 6, 7. |
+| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Sesión activa desde el 02/01/2027.** Orden: 4 y 3 (hechas), 8, 5, 6, 7. |
 | **Orquestador** | checkout principal, `main` | Esta sesión. No escribe código. |
 
 Worktrees viejos que **nadie está usando pero tienen commits sin mergear**:
@@ -208,10 +208,6 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
   Son 193.000 palabras por idioma, medidas en
   `_research/RELEVAMIENTO_FICHAS_EN_OTROS_IDIOMAS.md`. Si algún día se traduce, es por
   ficha y cotejando con la fuente.
-- **43 opacidades de Tailwind no generan CSS** (02/01/2027): `bg-white/97`, `bg-clay-500/8`,
-  `/12`… La escala va de 5 en 5, así que esos fondos salen transparentes, entre ellos la
-  barra de dibujo. Se corrigió sólo el del perfil. Sumar los valores a `theme.opacity` lo
-  arregla de una, pero cambia el aspecto de muchas pantallas.
 - `components/SugerenciasPanel.tsx` no lo importa nadie y está en castellano fijo.
 - `lib/captacion.ts` redondea cada mes antes de sumar.
 - El comparador de represas no toma el precio de `EconomiaPanel`.
@@ -384,8 +380,23 @@ tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
    aviso de que abajo del monte está deducido. Lo medido, con los pilares del IGN
    argentino, en `_research/fuentes-suelo-clima/global/gem-15.md`. Falta verlo en
    `/mapa`, que lo valida Jonatan.
-3. **Tormenta animada con y sin obras**, y un solo número: cuánta agua se queda
-   en el predio. 3 a 5 semanas.
+3. **Tormenta animada con y sin obras** — **hecho el 02/01/2027.** Botón «Tormenta»
+   en la Vista 3D: la lluvia de diseño del predio cae en un día, los cursos se
+   engrosan, las obras se llenan, y queda un número: cuánta agua se queda. Cuenta
+   los swales trazados y la represa calculada; el motor es `lib/tormentaPredio.ts`.
+   Visto en local con zanjas y espejo de prueba; **falta que Jonatan lo mire en
+   `/mapa`** con obras de verdad. Lo que hay que saber:
+   - **Cuánta agua tiene la represa al empezar no se sabe** y cambia el número: se
+     elige en el panel (vacía, a la mitad, llena) y arranca en la mitad.
+   - **No cuenta el agua que entra de los vecinos.** Si una ladera de afuera
+     descarga en una obra, el número queda alto. Lo dice el pie.
+   - De un swale cuenta sección por largo, no su `volumen_m3`, que es lo que
+     intercepta la franja aunque no le quepa.
+   - **Con el relieve puesto, MapLibre no redibuja una línea si sólo cambia su
+     `feature-state`**: el estado estaba bien cargado y no se veía nada. Hay que
+     ir por `setData`. La 8 va a tropezar con lo mismo.
+   - Los trazos no llevan hora ni caudal a propósito: cada media hora de lluvia se
+     dibuja como si recorriera el predio entera en esa media hora.
 4. **Seguir el agua en 3D y en perfil** — **hecho el 02/01/2027.** La Vista 3D
    drapea escorrentías (si la capa está prendida en el plano) y cuencas, y con
    «Seguir el agua» un toque dibuja el recorrido, con el perfil al pie y un punto

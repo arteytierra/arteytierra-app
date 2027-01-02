@@ -10688,6 +10688,52 @@ export const pt: Catalogo = {
   'Levantando el relieve…': 'Erguendo o relevo…',
   'Vista 3D': 'Vista 3D',
   'el modelo de elevación': 'o modelo de elevação',
+  'La tormenta de diseño sobre el predio, con y sin obras':
+    'A chuva de projeto sobre a propriedade, com e sem obras',
+  'Tormenta':
+    'Tempestade',
+  '{mm} mm en un día (supuesto: no hay serie de lluvia cargada)':
+    '{mm} mm em um dia (suposição: não há série de chuva carregada)',
+  '{mm} mm en un día: la tormenta de 1 cada {anios} años':
+    '{mm} mm em um dia: a tempestade de 1 a cada {anios} anos',
+  'Cerrar la tormenta':
+    'Fechar a tempestade',
+  'De esta tormenta se queda en el predio':
+    'Desta tempestade fica na propriedade',
+  '{m3} m³':
+    '{m3} m³',
+  '{pct} % de lo que cae':
+    '{pct} % do que cai',
+  'De eso, {obras} m³ los frenan las obras; el resto lo absorbe el suelo.':
+    'Disso, {obras} m³ são retidos pelas obras; o resto o solo absorve.',
+  'Sin contar las obras: sólo lo que absorbe el suelo.':
+    'Sem contar as obras: só o que o solo absorve.',
+  'Sin obras':
+    'Sem obras',
+  'Con obras':
+    'Com obras',
+  'Es lo que absorbe el suelo. Para comparar con obras, trazá swales o calculá una represa.':
+    'É o que o solo absorve. Para comparar com obras, trace swales ou calcule uma represa.',
+  'Pausar la tormenta':
+    'Pausar a tempestade',
+  'Correr la tormenta':
+    'Rodar a tempestade',
+  'Momento de la tormenta':
+    'Momento da tempestade',
+  'A las {hora} de empezada: cayeron {llovido} m³ y se fueron {salio} m³.':
+    'Com {hora} de chuva: caíram {llovido} m³ e saíram {salio} m³.',
+  'La represa, cuando empieza a llover, está:':
+    'A represa, quando começa a chover, está:',
+  'vacía':
+    'vazia',
+  'a la mitad':
+    'pela metade',
+  'llena':
+    'cheia',
+  'La represa no entra en la cuenta: el nivel elegido está arriba de lo que su muro retiene.':
+    'A represa não entra na conta: o nível escolhido está acima do que a barragem retém.',
+  'Cuenta sólo la lluvia que cae adentro: si una ladera vecina descarga en tus obras, les queda menos lugar y el número baja. Cómo se reparte la lluvia en el día es un supuesto. No dice caudales ni a qué hora llega el agua, y no sirve para dimensionar un vertedero.':
+    'Conta só a chuva que cai dentro: se uma encosta vizinha descarrega nas suas obras, sobra menos espaço nelas e o número diminui. Como a chuva se distribui no dia é uma suposição. Não informa vazões nem a que hora a água chega, e não serve para dimensionar um vertedouro.',
   'Seguir el agua':
     'Seguir a água',
   'Tocá el terreno y se dibuja por dónde corre el agua':

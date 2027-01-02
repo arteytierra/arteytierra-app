@@ -9405,6 +9405,52 @@ export const en: Catalogo = {
   'Levantando el relieve…': 'Building the terrain…',
   'Vista 3D': '3D view',
   'el modelo de elevación': 'the elevation model',
+  'La tormenta de diseño sobre el predio, con y sin obras':
+    'The design storm over the site, with and without earthworks',
+  'Tormenta':
+    'Storm',
+  '{mm} mm en un día (supuesto: no hay serie de lluvia cargada)':
+    '{mm} mm in one day (assumed: no rainfall series loaded)',
+  '{mm} mm en un día: la tormenta de 1 cada {anios} años':
+    '{mm} mm in one day: the 1-in-{anios}-year storm',
+  'Cerrar la tormenta':
+    'Close the storm',
+  'De esta tormenta se queda en el predio':
+    'Of this storm, what stays on the site',
+  '{m3} m³':
+    '{m3} m³',
+  '{pct} % de lo que cae':
+    '{pct}% of what falls',
+  'De eso, {obras} m³ los frenan las obras; el resto lo absorbe el suelo.':
+    'Of that, the earthworks hold back {obras} m³; the soil absorbs the rest.',
+  'Sin contar las obras: sólo lo que absorbe el suelo.':
+    'Not counting the earthworks: only what the soil absorbs.',
+  'Sin obras':
+    'Without earthworks',
+  'Con obras':
+    'With earthworks',
+  'Es lo que absorbe el suelo. Para comparar con obras, trazá swales o calculá una represa.':
+    'This is what the soil absorbs. To compare with earthworks, lay out swales or calculate a pond.',
+  'Pausar la tormenta':
+    'Pause the storm',
+  'Correr la tormenta':
+    'Run the storm',
+  'Momento de la tormenta':
+    'Moment of the storm',
+  'A las {hora} de empezada: cayeron {llovido} m³ y se fueron {salio} m³.':
+    '{hora} into the storm: {llovido} m³ have fallen and {salio} m³ have left.',
+  'La represa, cuando empieza a llover, está:':
+    'When the rain starts, the pond is:',
+  'vacía':
+    'empty',
+  'a la mitad':
+    'half full',
+  'llena':
+    'full',
+  'La represa no entra en la cuenta: el nivel elegido está arriba de lo que su muro retiene.':
+    'The pond is not counted: the chosen level is above what its embankment can hold.',
+  'Cuenta sólo la lluvia que cae adentro: si una ladera vecina descarga en tus obras, les queda menos lugar y el número baja. Cómo se reparte la lluvia en el día es un supuesto. No dice caudales ni a qué hora llega el agua, y no sirve para dimensionar un vertedero.':
+    'It counts only the rain that falls on the site: if a neighboring slope drains into your earthworks, they have less room and the number drops. How the rain is spread over the day is an assumption. It gives no flow rates or arrival times, and it cannot be used to size a spillway.',
   'Seguir el agua':
     'Follow the water',
   'Tocá el terreno y se dibuja por dónde corre el agua':
