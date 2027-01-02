@@ -14,8 +14,8 @@ final, en «Para el lector del oficio».
   `acequia.app/en`, que todavía lo es. El mismo día decidió las diez
   palabras que allá son otras: cambiaron todas menos *paddock*. El detalle y lo que queda
   sin decidir (*lucerne, maize, autumn…*) están en `TERMINOS_EN_EEUU.md`.
-- **Los términos de la landing mandan**, salvo los decididos el 01/01/2027: la landing
-  todavía dice *dam* y *catchment*, y está en otro repositorio. Van marcados con (L).
+- **Los términos de la landing mandan**, salvo los decididos el 01/01/2027: que
+  ya cambiaron en los dos lados. Van marcados con (L).
 - Segunda persona, frases cortas, sin tono corporativo. Botones en imperativo.
 - «acequia» en minúscula y sin artículo cuando habla de la app. La acequia de riego es
   *earth channel*: nunca «acequia», que en inglés se leería como la marca.

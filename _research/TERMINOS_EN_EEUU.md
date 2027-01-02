@@ -55,4 +55,5 @@ La segunda tabla se puede aprobar en bloque.
 - *Tailings dam*, que es un dique minero, y *fish pond*, que ya era *pond*.
 - *Calcrete* en la explicación de cómo se forma el horizonte duro: ahí van los dos nombres.
 - «The batter stakes» pasó a *slope stakes*, que es como las llama el TR-62 citado al lado.
-- **Falta la landing** `acequia.app/en`, que está en otro repositorio y sigue en británico.
+- La landing `acequia.app/en` tiene los mismos términos desde el 01/01/2027; su ortografía
+  sigue siendo británica.

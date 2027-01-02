@@ -126,9 +126,9 @@ tope), un informe compartido (el botón de aprobar sólo si el dueño es
 Profesional o Estudio), y una respuesta de verdad del asistente — el contador
 mensual se probó contra la base, no desde la app.
 
-**La landing quedó con la copia vieja del catálogo.** Se regenera allá con
-`npm run planes:traer`, en `github.com/arteytierra/acequia-landing`, rama
-`main`.
+**La landing tiene el catálogo al día** desde el 01/01/2027 (`a53236c` en
+`acequia-landing`), con lo nuevo en portugués, francés e inglés. Cuando cambie
+`acequia.ts` se vuelve a correr allá `npm run planes:traer`.
 
 Elección de la sesión, por si Jonatan la quiere cambiar: el contador mensual de
 preguntas **se renueva el día 1 en UTC**.
@@ -199,11 +199,13 @@ Ninguno rompe nada hoy; están acá para que no se vuelvan a descubrir.
   el JSON), y según la documentación Sonnet 5 lo rechaza con un 400. El error se ataja,
   así que contestaría siempre el texto de respaldo. Está en
   `apps/web/lib/chatbot/decidir.ts`; es del frente de la web. No se probó contra la API.
-- **La landing `acequia.app/en` está en inglés británico** y la app en estadounidense
-  desde el 01/01/2027. Vive en el repositorio `acequia-landing`, que desde acá no se
-  puede vigilar: ya estaba desincronizada en las funciones y ahora también en la
-  ortografía y en los términos (*dam*, *catchment*): conviene hacer las dos cosas
-  juntas. Pendiente, sin dueño.
+- **La landing `acequia.app/en` sigue con ortografía británica** («licence», «enrolment»)
+  y la app en estadounidense. Los términos ya son los mismos (*pond*, *watershed*) desde el
+  01/01/2027. Pendiente, sin dueño.
+- **El informe en inglés y en portugués imprime la ficha del territorio en castellano**, y
+  el aviso está recién al final del capítulo. Medido: 193.000 palabras por idioma, una
+  ficha por informe. Recomendación en `_research/RELEVAMIENTO_FICHAS_EN_OTROS_IDIOMAS.md`:
+  subir el aviso y traducir por ficha, a pedido. **Espera a Jonatan.**
 - `components/SugerenciasPanel.tsx` no lo importa nadie y está en castellano fijo.
 - `lib/captacion.ts` redondea cada mes antes de sumar.
 - El comparador de represas no toma el precio de `EconomiaPanel`.
@@ -239,8 +241,8 @@ Fechadas, para que nadie las vuelva a preguntar.
   *watershed* y *drainage area*, *stationing*, *caliche*, *ground rod*. *Paddock* queda.
   **El motivo:** allá *dam* es sólo el muro, y «dam volume» se lee como tierra y no como
   agua. `palabrasEn.test.ts` prohíbe los viejos. Siguen igual las citas del USDA y
-  *tailings dam*. **Falta la landing** `acequia.app/en`, en otro repositorio, que dice
-  *dam* y *catchment*. La segunda tabla de `TERMINOS_EN_EEUU.md` no está decidida.
+  *tailings dam*. La landing dice lo mismo, salvo *catchment* en las superficies de
+  captación de lluvia, que ahí es lo correcto. La segunda tabla de `TERMINOS_EN_EEUU.md` no está decidida.
 - **El catálogo no se tocó cuando la guía dejó de gastar, y no es un olvido**
   (01/01/2027): lo escrito de la guía no pasa por la ruta, así que no gasta cupo ni
   tokens; la casilla libre sí le paga al modelo, así que contarla en el tope compartido
