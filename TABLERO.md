@@ -33,7 +33,7 @@ frente. La rutina está en la skill `orquestador`.
 | **Flyers** | `_flyers/.claude/worktrees/arte-tierra-graphic-pieces-e9dc13` | Idle. **6 commits que no están en `main`** — no borrar el worktree. |
 | **Video** | `arte-tierra-video-editing-5ca3bf` | Sesión activa. |
 | **Chatbot** | `apps/chatbot` | Idle desde el 29/12. |
-| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Sesión activa desde el 02/01/2027.** Orden: 4, 3, 8 y 5 (hechas), 6, 7. |
+| **Ideas de Landform** | `landform-planner-ideas-0c4720` | **Sesión activa desde el 02/01/2027.** Orden: 4, 3, 8, 5 y 6 (hechas), 7. |
 | **Orquestador** | checkout principal, `main` | Esta sesión. No escribe código. |
 
 Worktrees viejos que **nadie está usando pero tienen commits sin mergear**:
@@ -429,8 +429,23 @@ tiene licencia: cualquier idea se reescribe desde las fuentes publicadas.
    - **Sólo 11 de los 66 saberes de las fichas nombran un lugar húmedo**; en las demás
      ecorregiones esa caja no aparece. Se buscan por palabra: uno nuevo que diga
      «pajonal húmedo» no entra solo.
-6. **Trazado manual a pendiente fija**, tipo nivel de manguera, exportable a GPX.
-   Días a 1 semana.
+6. **Trazado manual a pendiente fija, exportable a GPX** — **hecho el 02/01/2027.** En
+   Caminos, «Línea a pendiente fija»: se pone la pendiente, se tocan arranque y destino
+   y la línea queda como un camino más. Motor en `lib/trazaPendiente.ts`. Visto en
+   local; **falta que Jonatan lo mire en `/mapa` y abra un GPX en su GPS**. Lo que
+   hay que saber:
+   - **El GPX se baja con cualquier relieve, y dice para qué alcanza en el nombre del
+     trazo** («Reconocimiento, no estacar · Canal · 0,5 %»), que es lo único que muestra
+     un GPS de mano. Con qué relieve se trazó va en la descripción. Sólo con relevamiento
+     propio de 3 m o menos dice «Replanteo de obra».
+   - **No lleva cotas del modelo**: cada punto dice cuánto más abajo que el arranque va,
+     que es lo que se lleva con el nivel y no depende del relieve.
+   - El destino dice para qué lado, no obliga: si a esa pendiente no llega, avisa a
+     cuántos metros pasa. Optimizar el camino por crestas le saca la pendiente fija.
+   - Pide el plan de las demás descargas (`export.gis`).
+   - De paso: un predio con «&» en el nombre daba un GPX y un KML que no se abrían.
+   - **Trampa de la compuerta: los tests de la web corridos junto con lint y typecheck
+     dan fallas que no existen.** Van solos.
 7. **Pines del modelo como pendientes de la bitácora** para después de la lluvia.
    1 semana.
 8. **Llenado de la represa en el tiempo** — **hecho el 02/01/2027.** «Llenar la

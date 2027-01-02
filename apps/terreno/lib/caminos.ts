@@ -4,6 +4,7 @@
  */
 import * as turf from '@turf/turf';
 import { FALLAS_RELIEVE } from './falla';
+import type { TrazaGuardada } from './trazaPendiente';
 
 export interface Camino {
   id:         string;
@@ -25,6 +26,8 @@ export interface Camino {
    * sabe dimensionarla.
    */
   servicio?:  string;
+  /** Si se trazó a pendiente fija: a cuál y con qué relieve. Ver `lib/trazaPendiente.ts`. */
+  traza?:     TrazaGuardada;
 }
 
 export interface PuntoPerfilElevacion {

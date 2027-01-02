@@ -1469,9 +1469,9 @@ export function MapaTerrenoApp({
   }, []);
 
   // ─── Caminos ──────────────────────────────────────────────────────────────
-  const handleIniciarCamino   = useCallback(() => { setModo({ k: 'camino', vertices: [] }); }, []);
+  const handleIniciarCamino   = useCallback((proposito?: 'pendiente') => { setModo({ k: 'camino', vertices: [], proposito }); }, []);
   const handleFinalizarCamino = useCallback((color?: string) => {
-    if (!modoCamino || modoCamino.vertices.length < 2) return;
+    if (!modoCamino || modoCamino.vertices.length < 2 || modoCamino.proposito === 'pendiente') return;
     // Reutiliza el modo de trazado para dibujar el eje de una cortina.
     if (modoCamino.proposito === 'cortina') {
       const r = construirCortina(modoCamino.vertices, cortinaParamsRef.current, mojones, 'dibujada');
@@ -1495,7 +1495,7 @@ export function MapaTerrenoApp({
     const res = await sugerirCaminoRelieve(vs[0]!, vs[vs.length - 1]!, undefined, mojones.length >= 3 ? mojones : undefined);
     if (!res || res.vertices.length < 2) return { ok: false, msg: t('No se pudo trazar por crestas (relieve insuficiente o sin datos).') };
     setCaminos(prev => prev.map(c => c.id === camino.id
-      ? { ...c, vertices: res.vertices, longitud_m: res.longitud_m, perfil: undefined }
+      ? { ...c, vertices: res.vertices, longitud_m: res.longitud_m, perfil: undefined, traza: undefined }
       : c));
     if (res.cruces.length) {
       setPines(prev => [...prev, ...res.cruces.map(cr => ({
@@ -3618,7 +3618,7 @@ export function MapaTerrenoApp({
           {tab === 'caminos' && (
             <div className="px-4 py-4">
               <CaminosPanel
-                caminos={caminos} onCaminos={setCaminos} modoCamino={modoCamino}
+                caminos={caminos} onCaminos={setCaminos} modoCamino={modoCamino} grilla={grillaActiva} onPedirPlan={() => pedirPlan('export.gis')}
                 onIniciarDibujo={handleIniciarCamino} onFinalizarCamino={handleFinalizarCamino} onCancelarCamino={handleCancelarCamino}
                 onAbrirPerfil={handleAbrirPerfilDock} perfilDockId={perfilDock?.nombre ?? null}
                 perfilCargando={perfilCargando} perfilError={perfilError}
@@ -3847,7 +3847,7 @@ export function MapaTerrenoApp({
              modoZona    ? t('Dibujando zona — {vertices} vértices · Enter finaliza · Esc cancela', { vertices: modoZona.vertices.length })   :
              modoSector  ? t('Dibujando sector — {vertices} vértices · Enter finaliza · Esc cancela', { vertices: modoSector.vertices.length }) :
              modoCamino  ? t('{trazando} — {puntos} puntos · Enter finaliza · Esc cancela', {
-                             trazando: modoCamino.proposito === 'cortina' ? t('Trazando cortina') : t('Trazando camino'),
+                             trazando: modoCamino.proposito === 'cortina' ? t('Trazando cortina') : modoCamino.proposito === 'pendiente' ? t('Trazando a pendiente fija') : t('Trazando camino'),
                              puntos: modoCamino.vertices.length,
                            })  :
              modoPinClick? t('Hacé clic en el mapa para colocar el pin') :

@@ -181,7 +181,7 @@ const R = 111_320;
  * dato se cae a `elevEnGrilla`, que es el borde del dato y ahí vecino más
  * cercano es mejor que nada.
  */
-function cotaBilineal(g: GrillaElevacion, lat: number, lng: number): number {
+export function cotaBilineal(g: GrillaElevacion, lat: number, lng: number): number {
   const { rows, cols, latMin, latMax, lngMin, lngMax, elev } = g;
   if (lat < latMin || lat > latMax || lng < lngMin || lng > lngMax) return NaN;
   if (rows < 2 || cols < 2) return elevEnGrilla(g, lat, lng);

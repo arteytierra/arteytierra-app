@@ -7888,6 +7888,52 @@ export const en: Catalogo = {
   '({vertices}/2 mínimo)': '({vertices}/2 minimum)',
   '{vertices} puntos — listo': '{vertices} points — ready',
   'Guardar camino ({vertices} pts.)': 'Save road ({vertices} pts)',
+  // La línea a pendiente fija.
+  'La pendiente tiene que estar entre 0 y {max} %.':
+    'The slope has to be between 0 and {max} %.',
+  'Ahí no hay relieve cargado. Marcá los dos puntos adentro del predio.':
+    'There is no terrain loaded there. Mark both points inside the site.',
+  'Desde ese punto el terreno no baja al {pendiente} %. Probá con menos pendiente o con otro arranque.':
+    'From that point the ground does not fall at {pendiente} %. Try a gentler slope or another starting point.',
+  'A esa pendiente la línea se va para el otro lado. Marcá un destino más bajo que el arranque, o cambiá la pendiente.':
+    'At that slope the line goes the other way. Mark a destination lower than the start, or change the slope.',
+  'A esa pendiente la línea no llega al destino: pasa a {falta} m.':
+    'At that slope the line does not reach the destination: it passes {falta} m away.',
+  'La línea baja {baja} m en total y este relieve se puede equivocar {error} m entre dos puntos: en el campo el agua puede correr para el otro lado.':
+    'The line falls {baja} m in total and this terrain model can be off by {error} m between two points: on the ground the water may run the other way.',
+  'No se conoce el error de este relieve: no se puede decir cuánto se corre la línea en el campo.':
+    'The error of this terrain model is not known: there is no way to say how far off the line is on the ground.',
+  'En el campo, usá el GPS sólo para encontrar el arranque y el rumbo. Las estacas van con el nivel: cada {cuerda} m, {caida} cm más abajo.':
+    'On the ground, use the GPS only to find the start and the direction. Set the stakes with a level: every {cuerda} m, {caida} cm lower.',
+  'En el campo, usá el GPS sólo para encontrar el arranque y el rumbo. Las estacas van con el nivel: todas a la misma altura.':
+    'On the ground, use the GPS only to find the start and the direction. Set the stakes with a level: all at the same height.',
+  '{nivel}, no estacar':
+    '{nivel}, do not stake out',
+  'Arranque': 'Start',
+  '{caida} cm más abajo que el arranque':
+    '{caida} cm lower than the start',
+  'A la misma altura que el arranque':
+    'At the same height as the start',
+  'Línea a pendiente':
+    'Graded line',
+  'Línea a pendiente fija':
+    'Line at a fixed slope',
+  'Trazando a pendiente fija':
+    'Laying out at a fixed slope',
+  'Tocá en el mapa dónde arranca, del lado alto.':
+    'Tap the map where it starts, on the high side.',
+  'Ahora tocá hacia dónde va.':
+    'Now tap where it is heading.',
+  'Para un canal, una acequia o un camino que baje siempre igual. Con 0 % sigue la curva de nivel.':
+    'For a channel, a ditch or a road that falls evenly all the way. At 0 % it follows the contour line.',
+  'Trazar en el mapa':
+    'Draw on the map',
+  'Primero cargá el relieve, en Topografía.':
+    'First load the terrain, in Topography.',
+  'Baja al {pendiente} %, con un punto cada {paso} m.':
+    'Falls at {pendiente} %, with a point every {paso} m.',
+  'Descargar GPX':
+    'Download GPX',
   'Trazar nuevo camino': 'Draw new road',
   'Perfil interactivo: {error}': 'Interactive profile: {error}',
   'Con *⛰* optimizás el trazado entre el primer y último punto: va por crestas/parteaguas, con poca pendiente, y cruza las vertientes con puente/alcantarilla.':

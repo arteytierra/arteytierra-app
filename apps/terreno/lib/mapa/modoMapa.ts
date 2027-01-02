@@ -63,7 +63,7 @@ export type ModoMapa =
   | { k: 'arbol' }                                                    // plantar el árbol pendiente de sombras
   | { k: 'zona';    categoria: CategoriaZona; vertices: Punto[] }
   | { k: 'sector';  tipo: TipoSector;         vertices: Punto[] }
-  | { k: 'camino';  proposito?: 'camino' | 'cortina'; vertices: Punto[] }
+  | { k: 'camino';  proposito?: 'camino' | 'cortina' | 'pendiente'; vertices: Punto[] }
   | { k: 'dibujo';  tipo: HerramientaDibujo };
 
 /** Los modos que se dibujan vértice a vértice. */
@@ -103,7 +103,7 @@ export function etiquetaModo(m: ModoMapa): string | null {
   switch (m.k) {
     case 'zona':     return 'Dibujando zona';
     case 'sector':   return 'Dibujando sector';
-    case 'camino':   return m.proposito === 'cortina' ? 'Trazando cortina' : 'Trazando camino';
+    case 'camino':   return m.proposito === 'cortina' ? 'Trazando cortina' : m.proposito === 'pendiente' ? 'Trazando a pendiente fija' : 'Trazando camino';
     case 'pin':      return 'Colocando pin';
     case 'elemento': return 'Colocando elemento';
     case 'cuenca':   return 'Marcá el punto de cierre';

@@ -251,6 +251,7 @@ const TRADUCIDOS = [
   'components/AnalisisRelievePanel.tsx',
   'components/AptitudPanel.tsx',
   'components/CaminosPanel.tsx',
+  'components/TrazaPendienteBloque.tsx',
   'components/CaptacionPanel.tsx',
   'components/CarbonoPanel.tsx',
   'components/CortafuegosPanel.tsx',
@@ -463,6 +464,7 @@ const BLOQUES_INDIRECTOS: Array<{
   { rel: 'components/RegeneracionHidrica.tsx', nombre: 'DE_DONDE' },
   { rel: 'lib/shaders.ts',               nombre: 'PALETAS_ELEV' },
   { rel: 'lib/humedadTopografica.ts',    nombre: 'PLANTILLAS_HUMEDAD' },
+  { rel: 'lib/trazaPendiente.ts',        nombre: 'PLANTILLAS_TRAZA' },
   // ── 2d-37 · el modelo declarado ────────────────────────────────────────────
   //
   // Las plantillas del motor y los rótulos de sus entradas. Van como bloque

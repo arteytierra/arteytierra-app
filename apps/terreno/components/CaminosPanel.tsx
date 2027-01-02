@@ -5,9 +5,12 @@ import { useState, useCallback, useEffect } from 'react';
 import { useTextoRelieve } from '@/lib/contextoRelieve';
 import { Plus, Trash2, PenLine, Check, X, RotateCcw, TrendingUp, Ruler, Maximize2, Loader2, Mountain } from 'lucide-react';
 import { crearCamino, fetchPerfilElevacion, type Camino, type PerfilElevacion } from '@/lib/caminos';
+import type { GrillaElevacion } from '@/lib/grillaElevacion';
+import { FichaTraza, TrazaPendienteBloque } from './TrazaPendienteBloque';
 import { useLocale, useTextos, useTextosRicos } from '@/lib/contextoIdioma';
 
 interface ModoCamino {
+  proposito?: 'camino' | 'cortina' | 'pendiente';
   vertices: Array<{ lat: number; lng: number }>;
 }
 
@@ -15,7 +18,7 @@ interface Props {
   caminos:           Camino[];
   onCaminos:         (c: Camino[]) => void;
   modoCamino:        ModoCamino | null;
-  onIniciarDibujo:   () => void;
+  onIniciarDibujo:   (proposito?: 'pendiente') => void;
   onFinalizarCamino: (color?: string) => void;
   onCancelarCamino:  () => void;
   onAbrirPerfil?:    (camino: Camino) => void;
@@ -23,13 +26,17 @@ interface Props {
   perfilCargando?:   boolean;
   perfilError?:      string | null;
   onOptimizarCresta?: (camino: Camino) => Promise<{ ok: boolean; msg: string }>;
+  /** El relieve activo, para trazar a pendiente fija. */
+  grilla?:           GrillaElevacion | null;
+  /** `true` si el plan no incluye bajar archivos. */
+  onPedirPlan?:      () => boolean;
 }
 
 export function CaminosPanel({
   caminos, onCaminos, modoCamino,
   onIniciarDibujo, onFinalizarCamino, onCancelarCamino,
   onAbrirPerfil, perfilDockId = null, perfilCargando = false, perfilError = null,
-  onOptimizarCresta,
+  onOptimizarCresta, grilla = null, onPedirPlan,
 }: Props) {
   const locale = useLocale();
   const t = useTextos();
@@ -83,6 +90,7 @@ export function CaminosPanel({
     }
   }, [perfilId, actualizarCamino]);
 
+  const aPendiente = modoCamino?.proposito === 'pendiente';
   const inputCls = 'w-full px-2 py-1.5 rounded-md border border-bone-200 bg-white text-ink-950 text-xs focus:outline-none focus:ring-2 focus:ring-moss-500/30 focus:border-moss-500 transition-colors';
 
   return (
@@ -92,7 +100,7 @@ export function CaminosPanel({
       </p>
 
       {/* ── Modo dibujo activo ───────────────────────────────────────────────── */}
-      {modoCamino ? (
+      {aPendiente ? null : modoCamino ? (
         <div className="bg-sun-300/20 rounded-xl border border-sun-300 p-3 space-y-2.5">
           <p className="text-xs font-semibold text-ink-900 flex items-center gap-1.5">
             {tr('*━* Trazando camino', undefined, (x) => <span style={{ color: colorModo }}>{x}</span>)}
@@ -133,12 +141,17 @@ export function CaminosPanel({
         </div>
       ) : (
         <button
-          onClick={onIniciarDibujo}
+          onClick={() => onIniciarDibujo()}
           className="w-full flex items-center justify-center gap-1.5 px-3 py-2 bg-moss-700 hover:bg-moss-900 text-bone-50 rounded-xl text-xs font-medium transition-colors"
         >
           <Plus className="w-3.5 h-3.5" />
           {t('Trazar nuevo camino')}
         </button>
+      )}
+
+      {(aPendiente || !modoCamino) && (
+        <TrazaPendienteBloque grilla={grilla} vertices={aPendiente ? modoCamino!.vertices : null}
+          onIniciar={() => onIniciarDibujo('pendiente')} onCancelar={onCancelarCamino} onCamino={c => onCaminos([...caminos, c])} />
       )}
 
       {perfilError && (
@@ -205,6 +218,8 @@ export function CaminosPanel({
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
+
+              {c.traza && <FichaTraza camino={c} traza={c.traza} onPedirPlan={onPedirPlan} />}
 
               {/* Resultado de optimización por crestas */}
               {optResultado[c.id] && (

@@ -9164,6 +9164,52 @@ export const pt: Catalogo = {
   '({vertices}/2 mínimo)': '({vertices}/2 mínimo)',
   '{vertices} puntos — listo': '{vertices} pontos — pronto',
   'Guardar camino ({vertices} pts.)': 'Salvar caminho ({vertices} pts.)',
+  // La línea a pendiente fija.
+  'La pendiente tiene que estar entre 0 y {max} %.':
+    'A declividade tem que estar entre 0 e {max} %.',
+  'Ahí no hay relieve cargado. Marcá los dos puntos adentro del predio.':
+    'Aí não há relevo carregado. Marque os dois pontos dentro da propriedade.',
+  'Desde ese punto el terreno no baja al {pendiente} %. Probá con menos pendiente o con otro arranque.':
+    'A partir desse ponto o terreno não desce a {pendiente} %. Tente com menos declividade ou com outro ponto de partida.',
+  'A esa pendiente la línea se va para el otro lado. Marcá un destino más bajo que el arranque, o cambiá la pendiente.':
+    'Com essa declividade a linha vai para o outro lado. Marque um destino mais baixo que o ponto de partida, ou mude a declividade.',
+  'A esa pendiente la línea no llega al destino: pasa a {falta} m.':
+    'Com essa declividade a linha não chega ao destino: passa a {falta} m.',
+  'La línea baja {baja} m en total y este relieve se puede equivocar {error} m entre dos puntos: en el campo el agua puede correr para el otro lado.':
+    'A linha desce {baja} m no total e este relevo pode errar {error} m entre dois pontos: no campo a água pode correr para o outro lado.',
+  'No se conoce el error de este relieve: no se puede decir cuánto se corre la línea en el campo.':
+    'Não se conhece o erro deste relevo: não dá para dizer quanto a linha se desloca no campo.',
+  'En el campo, usá el GPS sólo para encontrar el arranque y el rumbo. Las estacas van con el nivel: cada {cuerda} m, {caida} cm más abajo.':
+    'No campo, use o GPS só para encontrar o ponto de partida e o rumo. As estacas vão com o nível: a cada {cuerda} m, {caida} cm mais abaixo.',
+  'En el campo, usá el GPS sólo para encontrar el arranque y el rumbo. Las estacas van con el nivel: todas a la misma altura.':
+    'No campo, use o GPS só para encontrar o ponto de partida e o rumo. As estacas vão com o nível: todas na mesma altura.',
+  '{nivel}, no estacar':
+    '{nivel}, não estaquear',
+  'Arranque': 'Ponto de partida',
+  '{caida} cm más abajo que el arranque':
+    '{caida} cm mais abaixo que o ponto de partida',
+  'A la misma altura que el arranque':
+    'Na mesma altura que o ponto de partida',
+  'Línea a pendiente':
+    'Linha em declive',
+  'Línea a pendiente fija':
+    'Linha com declividade fixa',
+  'Trazando a pendiente fija':
+    'Traçando com declividade fixa',
+  'Tocá en el mapa dónde arranca, del lado alto.':
+    'Toque no mapa onde começa, do lado alto.',
+  'Ahora tocá hacia dónde va.':
+    'Agora toque para onde vai.',
+  'Para un canal, una acequia o un camino que baje siempre igual. Con 0 % sigue la curva de nivel.':
+    'Para um canal, uma vala ou um caminho que desça sempre igual. Com 0 % segue a curva de nível.',
+  'Trazar en el mapa':
+    'Traçar no mapa',
+  'Primero cargá el relieve, en Topografía.':
+    'Primeiro carregue o relevo, em Topografia.',
+  'Baja al {pendiente} %, con un punto cada {paso} m.':
+    'Desce a {pendiente} %, com um ponto a cada {paso} m.',
+  'Descargar GPX':
+    'Baixar GPX',
   'Trazar nuevo camino': 'Traçar novo caminho',
   'Perfil interactivo: {error}': 'Perfil interativo: {error}',
   'Con *⛰* optimizás el trazado entre el primer y último punto: va por crestas/parteaguas, con poca pendiente, y cruza las vertientes con puente/alcantarilla.':

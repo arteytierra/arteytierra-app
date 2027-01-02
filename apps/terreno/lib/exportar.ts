@@ -9,6 +9,11 @@ import type { Camino } from './caminos';
 import type { Sector } from './sectores';
 import { planillaCSV, type Planilla } from './planilla';
 import { interpolar, type Traductor } from '@arteytierra/i18n/catalogo';
+import { formatearNumero } from '@arteytierra/i18n/numeros';
+import type { Locale } from '@arteytierra/i18n/config';
+import { oracionEn } from './textos';
+import { PLANTILLAS_NIVEL, ROTULO_NIVEL, nivelDeRelieve } from './nivelRelieve';
+import { PLANTILLAS_TRAZA, avisosDeTraza, type TrazaGuardada } from './trazaPendiente';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -19,6 +24,9 @@ function descargar(contenido: string, nombre: string, mime: string) {
   a.href = url; a.download = nombre; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
+
+/** Un nombre con `&` o `<` rompe el XML entero: el GPS no abre el archivo. */
+const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ─── GeoJSON ──────────────────────────────────────────────────────────────────
 
@@ -85,12 +93,12 @@ export function exportarKML(mojones: Mojon[], nombre = 'predio', t: Traductor = 
   let polygon = '';
   if (mojones.length >= 3) {
     const coords = [...mojones, mojones[0]!].map(m => `${m.lng},${m.lat},0`).join(' ');
-    polygon = `  <Placemark><name>${nombre}</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${coords}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`;
+    polygon = `  <Placemark><name>${xml(nombre)}</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${coords}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`;
   }
 
   const kml = `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
-<Document><name>${nombre}</name>
+<Document><name>${xml(nombre)}</name>
 ${polygon}
 ${placemarks}
 </Document></kml>`;
@@ -107,7 +115,7 @@ export function exportarGPX(mojones: Mojon[], nombre = 'predio', t: Traductor = 
   let rte = '';
   if (mojones.length >= 2) {
     const rtepts = mojones.map(m => `    <rtept lat="${m.lat}" lon="${m.lng}"><name>${nombreDeMojon(m.numero, t)}</name></rtept>`).join('\n');
-    rte = `  <rte><name>${nombre}</name>\n${rtepts}\n  </rte>`;
+    rte = `  <rte><name>${xml(nombre)}</name>\n${rtepts}\n  </rte>`;
   }
 
   const gpx = `<?xml version="1.0" encoding="UTF-8"?>
@@ -116,6 +124,52 @@ ${wpts}
 ${rte}
 </gpx>`;
   descargar(gpx, `${nombre}.gpx`, 'application/gpx+xml');
+}
+
+/**
+ * Una línea a pendiente fija, para el GPS.
+ *
+ * Un GPX promete precisión de estaca y el relieve casi nunca la tiene. Por eso para
+ * qué alcanza va en el **nombre del trazo**, que es lo único que muestra un GPS de
+ * mano, y con qué relieve se hizo va en la descripción. Las cotas del modelo no
+ * salen: lo que sirve en el campo es cuánto más abajo que el arranque va cada estaca.
+ */
+export function gpxDeTraza(
+  camino: Pick<Camino, 'nombre' | 'vertices'>, traza: TrazaGuardada, t: Traductor = interpolar, locale: Locale = 'es',
+): string {
+  const P = PLANTILLAS_TRAZA;
+  const nivel = traza.relieve && nivelDeRelieve(traza.relieve);
+  const rotulo = t(ROTULO_NIVEL[nivel?.nivel ?? 'reconocimiento']);
+  const alcance = nivel?.nivel === 'replanteo' ? rotulo : t(P.no_estacar, { nivel: rotulo });
+  const nombre = xml(`${alcance} · ${camino.nombre} · ${formatearNumero(traza.pendiente_pct, locale)} %`);
+  const largo = (camino.vertices.length - 1) * traza.paso_m;
+  const desc = xml([
+    ...(nivel ? [nivel.alcanza, ...nivel.porque] : [{ clave: PLANTILLAS_NIVEL.sin_anotar }]),
+    ...avisosDeTraza(traza, largo),
+  ].map(a => oracionEn(t, a, { locale })).join(' '));
+  const grado = (x: number) => Math.round(x * 1e7) / 1e7;
+  const en = (v: { lat: number; lng: number }) => `lat="${grado(v.lat)}" lon="${grado(v.lng)}"`;
+  const estacas = camino.vertices.map((v, i) => {
+    const d = i * traza.paso_m;
+    const caida = Math.round(d * traza.pendiente_pct);
+    const baja = i === 0 ? { clave: P.arranque } : caida > 0 ? { clave: P.estacion, datos: { caida } } : { clave: P.estacion_nivel };
+    return `  <wpt ${en(v)}><name>${Math.round(d)} m</name><desc>${xml(oracionEn(t, baja, { locale }))}</desc></wpt>`;
+  }).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="acequia" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>${nombre}</name><desc>${desc}</desc></metadata>
+${estacas}
+  <trk>
+    <name>${nombre}</name><desc>${desc}</desc>
+    <trkseg>
+${camino.vertices.map(v => `      <trkpt ${en(v)}/>`).join('\n')}
+    </trkseg>
+  </trk>
+</gpx>`;
+}
+
+export function exportarTrazaGPX(camino: Camino, traza: TrazaGuardada, t: Traductor, locale: Locale): void {
+  descargar(gpxDeTraza(camino, traza, t, locale), `${camino.nombre}.gpx`, 'application/gpx+xml');
 }
 
 // ─── Import GeoJSON ───────────────────────────────────────────────────────────
