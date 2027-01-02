@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { promptDelBot } from '@/lib/chatbot/knowledge-base';
@@ -183,6 +183,47 @@ describe('cuando el modelo falla', () => {
   });
 });
 
+describe('cuando el modelo contesta', () => {
+  const pedidos: Array<{ messages: Array<{ role: string }>; max_tokens: number }> = [];
+  const contesta = (texto: string) => vi.stubGlobal('fetch', vi.fn((_: string, o: RequestInit) => {
+    pedidos.push(JSON.parse(String(o.body)));
+    return Promise.resolve(Response.json({ content: [{ type: 'text', text: texto }] }));
+  }));
+  const preguntar = (canal: 'web' | 'whatsapp') =>
+    decidirRespuesta({ canal, mensajes: [{ role: 'user', content: 'hola' }] });
+  const BUENA = '{"reply": "Hola, {qué} tal", "escalate": true, "reason": "obra"}';
+
+  beforeEach(() => { process.env.ANTHROPIC_API_KEY = 'de-prueba'; pedidos.length = 0; });
+  afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+  /** De Sonnet 4.6 en adelante la API contesta 400 si el último turno es del asistente. */
+  it('EL PEDIDO TERMINA EN EL TURNO DE LA PERSONA', async () => {
+    contesta(BUENA);
+    await preguntar('web');
+    expect(pedidos[0]!.messages.at(-1)!.role).toBe('user');
+  });
+
+  it.each([BUENA, `Claro:\n${BUENA}`, '```json\n' + BUENA + '\n```'])('lee el JSON aunque venga acompañado: %s', async (texto) => {
+    contesta(texto);
+    expect(await preguntar('whatsapp')).toEqual({ reply: 'Hola, {qué} tal', escalate: true, reason: 'obra' });
+  });
+
+  it('sin JSON, en el sitio se muestra y por WhatsApp pasa al equipo', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    contesta('El próximo curso es en marzo.');
+    expect((await preguntar('web')).reply).toBe('El próximo curso es en marzo.');
+    expect((await preguntar('whatsapp')).escalate).toBe(true);
+  });
+
+  it('un JSON cortado o sin respuesta cae en el texto de emergencia', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    for (const roto of ['{"reply": "Hola, el cur', '{"escalate": false}', '']) {
+      contesta(roto);
+      expect((await preguntar('web')).reply).toContain('se me trabó');
+    }
+  });
+});
+
 describe('el bot de Meta y el del sitio no se desincronizan', () => {
   const lib = join(process.cwd(), 'lib', 'chatbot');
 
@@ -196,7 +237,7 @@ describe('el bot de Meta y el del sitio no se desincronizan', () => {
     expect(reply).not.toContain("'whatsapp' | 'messenger' | 'instagram'");
   });
 
-  /** El prefill y el parseo del JSON viven en un solo lado. */
+  /** El pedido y el parseo del JSON viven en un solo lado. */
   it('los dos canales usan el mismo cerebro', () => {
     const reply = readFileSync(join(lib, 'reply.ts'), 'utf8');
     const ruta = readFileSync(join(process.cwd(), 'app', 'api', 'chat', 'route.ts'), 'utf8');

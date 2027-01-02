@@ -134,7 +134,7 @@ export async function generateAndSendReply(opts: {
     messages.push({ role: 'user', content: opts.text });
   }
 
-  // 2. Cerebro: el mismo que atiende en el sitio. El prefill, el parseo del
+  // 2. Cerebro: el mismo que atiende en el sitio. El pedido, el parseo del
   //    JSON y qué contestar si el modelo falla viven en `decidir.ts`.
   const decision = await decidirRespuesta({ canal: channel, mensajes: messages });
 

@@ -58,11 +58,28 @@ const FALLBACK: Record<CanalDelBot, DecisionDelBot> = {
 };
 
 /**
+ * Saca la decisión de lo que escribió el modelo, o `null` si no se entiende.
+ *
+ * El JSON se busca adentro del texto porque a veces viene con una frase adelante o
+ * entre comillas triples. En el sitio, una respuesta sin JSON se muestra tal cual:
+ * es lo que la persona iba a leer. Por WhatsApp, Messenger e Instagram no, porque
+ * ahí falta saber si había que avisarle al equipo.
+ */
+function leerDecision(texto: string, canal: CanalDelBot): DecisionDelBot | null {
+  const desde = texto.indexOf('{'), hasta = texto.lastIndexOf('}');
+  if (desde < 0) return canal === 'web' && texto.trim() ? { reply: texto.trim(), escalate: false, reason: '' } : null;
+  const d = JSON.parse(texto.slice(desde, hasta + 1)) as Partial<DecisionDelBot>;
+  if (typeof d.reply !== 'string' || !d.reply.trim()) return null;
+  return { reply: d.reply, escalate: d.escalate === true, reason: typeof d.reason === 'string' ? d.reason : '' };
+}
+
+/**
  * Le pide a Claude la próxima respuesta del asistente.
  *
- * `mensajes` es el hilo en orden, terminando en el turno de la persona. El
- * prefill con `{` fuerza el JSON: sin él el modelo a veces antepone una
- * explicación y el parseo revienta.
+ * `mensajes` es el hilo en orden y **tiene que terminar en el turno de la persona**.
+ * Hasta el 02/01/2027 se agregaba un turno del asistente con `{` para forzar el JSON:
+ * de Sonnet 4.6 en adelante la API contesta 400 a eso, y salía
+ * siempre el texto de emergencia de abajo.
  *
  * No tira nunca: un fallo del modelo devuelve el fallback del canal, porque
  * dejar sin respuesta a alguien que escribió es peor que una respuesta tibia.
@@ -72,19 +89,16 @@ export async function decidirRespuesta(opts: {
   mensajes: ClaudeMessage[];
   maxTokens?: number;
 }): Promise<DecisionDelBot> {
-  const mensajes: ClaudeMessage[] = [...opts.mensajes, { role: 'assistant', content: '{' }];
-
   try {
     const raw = await askClaude({
       system: promptDelBot(opts.canal),
-      messages: mensajes,
-      maxTokens: opts.maxTokens ?? 1024,
+      messages: opts.mensajes,
+      // Lo que el modelo piensa antes de escribir también cuenta: con 1.024 el JSON podía llegar cortado.
+      maxTokens: opts.maxTokens ?? 4096,
     });
-    const decision = JSON.parse('{' + raw) as DecisionDelBot;
-    if (!decision || typeof decision.reply !== 'string' || !decision.reply.trim()) {
-      return FALLBACK[opts.canal];
-    }
-    return decision;
+    const decision = leerDecision(raw, opts.canal);
+    if (!decision) console.error('[bot] el modelo contestó algo que no se entiende');
+    return decision ?? FALLBACK[opts.canal];
   } catch (err) {
     console.error('[bot] fallo generando/parseando respuesta', err);
     return FALLBACK[opts.canal];
