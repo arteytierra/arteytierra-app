@@ -439,12 +439,22 @@ Las del repo están en `CLAUDE.md`. Éstas salieron del trabajo diario y no est�
   `lib/asistente/falloDelModelo.ts`: 401, 403 o clave sin cargar dicen «fuera de
   servicio»; lo demás, que se reintente.
 - **El caché de la API de Claude falla callado.** Si el texto fijo cambia un byte, o es
-  más corto que el mínimo (1.024 tokens en Sonnet 5), la respuesta llega igual y se paga
-  entera. Se comprueba haciendo dos preguntas seguidas, en menos de cinco minutos, y
+  más corto que el mínimo **del modelo que corre**, la respuesta llega igual y se paga
+  entera. El mínimo es 512 tokens en Haiku 5.5, 1.024 en Sonnet 5 y **4.096 en Haiku 4.5**.
+  Con `escritos=0` en todas, es el mínimo; con escritos y sin leídos, cambió el texto. El
+  02/01/2027 las cuatro preguntas de Jonatan dieron cero y cero: eran ~3.100 tokens de
+  instrucciones, y el modelo es Haiku 4.5 por descarte (no acepta `effort`, y el otro que
+  no lo acepta guarda desde 1.024). Ahora se marca también la conversación y el log dice
+  `modelo=`. Se comprueba haciendo dos preguntas seguidas, en menos de cinco minutos, y
   buscando `[ia] cache` en el log de Vercel del proyecto `terreno`: en la segunda,
   `leidos` tiene que ser mayor que cero. Lo que lo rompía en el asistente era la hora de
   `informe.fecha`, que cambia cada vez que se rearma el informe; ahora va sólo el día.
-  **Falta esa comprobación**: pide la clave nueva y una sesión.
+  **Falta esa comprobación**: dos preguntas seguidas de Jonatan.
+- **El contrato del asistente prometía un catálogo que el contexto no le daba.** Le
+  preguntaron qué plantar y mandó a dibujar la huerta: no tenía ecorregión, ni especies,
+  ni clima futuro. Desde el 02/01/2027 los arma `lib/asistente/territorio.ts`. Antes de
+  corregir cómo contesta, leer el prompt **armado** y ver si tiene con qué. Sigue afuera
+  el saber con polígono propio, que pide el país a otro servicio.
 - **Sonnet 5 contesta 400 si le mandan `temperature`**, y `askClaude` la mandaba siempre:
   con la clave renovada el asistente iba a seguir sin contestar. Se sacó el 01/01/2027.
 - **Un parámetro de la API que la tarea no pide no se toca.** El 01/01/2027 el encargo

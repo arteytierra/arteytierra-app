@@ -108,10 +108,13 @@ const SIN_MODULO: Record<string, string> = {
  * @param bitacora Las entradas de campo del proyecto. `undefined` si el
  *   proyecto todavía no está guardado (y entonces no puede tener ninguna),
  *   `null` si no se pudieron leer, una lista —acaso vacía— si se leyeron.
+ * @param territorio Los bloques de `bloquesDelTerritorio`. Van antes de los
+ *   huecos, para que se lea primero lo que hay.
  */
 export function contextoDelProyecto(
   informe: InformeData,
   bitacora?: EntradaBitacora[] | null,
+  territorio: readonly string[] = [],
 ): ContextoAsistente {
   const bloques: string[] = [];
   const presentes: string[] = [];
@@ -309,12 +312,15 @@ export function contextoDelProyecto(
   marcar('entorno', !!informe.entorno);
   marcar('zonas', !!informe.zonas?.length);
 
+  bloques.push(...territorio);
+
   if (ausentes.length > 0) {
     bloques.push([
       '# Lo que este proyecto todavía no tiene',
-      'Cada línea de acá es una pregunta que NO se puede contestar con este '
-      + 'proyecto. Si te preguntan algo que caiga en una de ellas, decí qué '
-      + 'falta correr y por qué, y no estimes el valor.',
+      'Cada línea de acá es un dato que NO tenés. Si te piden justo ese dato, '
+      + 'decí que no lo podés dar, cuál falta y por qué, y no lo estimes. Lo que '
+      + 'falta no te frena para contestar el resto: si la pregunta se responde '
+      + 'con lo de arriba, respondela.',
       ...ausentes.map(k => `- ${SIN_MODULO[k] ?? `Falta el módulo ${k}.`}`),
     ].join('\n'));
   }

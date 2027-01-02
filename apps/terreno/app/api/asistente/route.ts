@@ -5,6 +5,7 @@ import { askClaude, type ClaudeMessage } from '@arteytierra/ia/claude';
 import { getPlan } from '@/lib/auth/plan';
 import { faltaParaPreguntar } from '@/lib/asistente/base';
 import { contextoDelProyecto } from '@/lib/asistente/contexto';
+import { bloquesDelTerritorio, ecorregionDelPredio } from '@/lib/asistente/territorio';
 import { tomarPregunta } from '@/lib/asistente/cupo';
 import { falloDelModelo } from '@/lib/asistente/falloDelModelo';
 import { leerBitacoraDelProyecto } from '@/lib/bitacoraServidor';
@@ -95,7 +96,8 @@ export async function POST(req: Request) {
   }
   if (!body.informe) return err(t => t('Falta el análisis del proyecto.'), 400);
 
-  const faltan = faltaParaPreguntar(body.informe, await getPlan(user.id));
+  const plan = await getPlan(user.id);
+  const faltan = faltaParaPreguntar(body.informe, plan);
   if (faltan.length > 0) {
     return err(t => t('Para contestar sobre este predio todavía falta calcular: {faltan}.', {
       faltan: faltan.map(p => t(p.nombre)).join(', '),
@@ -105,11 +107,12 @@ export async function POST(req: Request) {
   // Sin proyecto guardado va `undefined`, que el contexto dice como «todavía
   // no se puede tener bitácora» y no como «no hay entradas».
   const proyectoId = typeof body.proyectoId === 'string' ? body.proyectoId.trim() : '';
-  const bitacora = proyectoId
-    ? await leerBitacoraDelProyecto(proyectoId, LIMITE_BITACORA)
-    : undefined;
+  const [bitacora, donde] = await Promise.all([
+    proyectoId ? leerBitacoraDelProyecto(proyectoId, LIMITE_BITACORA) : undefined,
+    ecorregionDelPredio(body.informe, plan),
+  ]);
 
-  const contexto = contextoDelProyecto(body.informe, bitacora);
+  const contexto = contextoDelProyecto(body.informe, bitacora, bloquesDelTerritorio(body.informe, donde));
 
   // El historial se recorta acá y no en el cliente: lo que el cliente mande es
   // una sugerencia, y un historial largo es la forma más fácil de inflar el

@@ -163,7 +163,7 @@ describe('las cinco reglas llegan enteras', () => {
   });
 
   it('el contrato obliga a decir lo que no sabe', () => {
-    expect(PREFIJO_SISTEMA).toContain('Decís lo que no sabés');
+    expect(PREFIJO_SISTEMA).toContain('decís lo que no sabés');
   });
 
   it('el contrato le prohíbe dimensionar obra', () => {
